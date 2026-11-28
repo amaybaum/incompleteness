@@ -4,12 +4,13 @@ the direct review checks over R*, the result fields and an unreadable history.
 
 The OBL-29 cases use the post-freeze synthetic world of postfreeze_controls.py, where `f` is an invalidating entry of
 a reconciliation record landed on main. The local control ids are those of CONTROLS.json. The gate also receives
-the SCAN-PARSE executions and the amendment-7 executions of FINDING-FORM, FINDING-KEYS, FINDING-LINEAGE and
-REASSESS-KEYS from the corresponding local cases.
+the SCAN-PARSE executions and the amendment-6 and amendment-7 executions of FINDING-FORM, FINDING-KEYS,
+FINDING-LINEAGE and REASSESS-KEYS from the corresponding local cases.
 
 Usage: python3 -I -B tools/ledger_coverage/adapters/obl29_controls.py OUT
 Writes OUT/obl29-controls.json and exits 0 when every control holds, 1 otherwise.
 """
+import copy
 import importlib.util
 import json
 import os
@@ -31,6 +32,7 @@ from ledger_coverage.adapters import synthetic_fixture as sf  # noqa: E402
 from ledger_coverage.adapters import postfreeze_controls as pfc  # noqa: E402
 from ledger_coverage.engine import records as rec  # noqa: E402
 from ledger_coverage.engine import category3 as c3  # noqa: E402
+from ledger_coverage.engine import gitobj  # noqa: E402
 
 RESULTS = []
 # R6.GATE.5 and R6.GATE.7: the runs captured since the previous case are its evidence
@@ -2065,6 +2067,682 @@ def scan_parse_controls(r):
          all(result['holds'] for result in cases.values()))
 
 
+# The amendment-6 cases of FINDING-FORM, FINDING-KEYS, FINDING-LINEAGE and REASSESS-KEYS (r6 amendment 6:
+# R6.RECON.25-27, .32, .33, R6.REC.2, R6.REC.6). Each local case captures the one engine run that is the evidence of
+# its expectation case (A6_ROW_CASES below); its predicate states what the run must show beyond the row's expectation.
+OTHER = 'doc/other.md'
+ZP = pfc.RD + 'q.second.review.json'
+QP = pfc.RD + 'q.json'
+X_REVIEWER = 'session.fixture-reviewer-x'
+
+
+def run6(w, classify=(), harness=True):
+    """One engine run with the custody bootstrap of with_custody when the world has one; the facts the A6 predicates
+    read."""
+    saved = pfc.ra.custody_bootstrap_blob
+    if getattr(w, 'custody_boot', None):
+        pfc.ra.custody_bootstrap_blob = w.custody_boot
+    try:
+        code, out = w.run(list(classify), harness=harness, extra=getattr(w, 'run_extra', ()))
+    finally:
+        pfc.ra.custody_bootstrap_blob = saved
+    out = out or {}
+    cat = out.get('category3') or {}
+    inv = [(i.get('subject'), d) for i in out.get('items', []) if i['class'] == 'record-invalid'
+           for d in (i.get('detail') or [])]
+    return {'exit': code, 'stop': (out.get('stop') or {}).get('class'),
+            'classes': sorted({i['class'] for i in out.get('items', [])}),
+            'blocked': [((b.get('record') or {}).get('path'), b.get('item'), b.get('edit'))
+                        for b in cat.get('blocked') or []],
+            'findings': [((f.get('record') or {}).get('path'), f.get('kind'), f.get('item'))
+                         for f in cat.get('findings') or []],
+            'reassessments': len(cat.get('reassessments') or []), 'invalid': inv,
+            'ra_why': [d for s, d in inv if isinstance(s, str) and s.startswith('syn/cfg/reassessment')],
+            'reconciled': {s.get('path'): s.get('reconciled') for s in out.get('side_changes') or []}}
+
+
+def bound(o, path, edit, item=None):
+    return any(p == path and e == edit and (item is None or i == item) for p, i, e in o['blocked'])
+
+
+def form_failure(o, subject, phrase):
+    return any(s == subject and 'form failure of a category-3' in d and phrase in d for s, d in o['invalid'])
+
+
+def refused(o, phrase):
+    """A cited reassessment refused for `phrase` alone: custody is established, so the key failure is the reason."""
+    return o['exit'] == 20 and 'retirement-blocked' in o['classes'] and 'record-invalid' in o['classes'] and \
+        o['reassessments'] == 0 and any(phrase in d for d in o['ra_why']) and \
+        not any(d.startswith('custody-') for d in o['ra_why'])
+
+
+def lifted(o, n=1):
+    """Every cited reassessment applies and nothing stays blocked."""
+    return 'retirement-blocked' not in o['classes'] and not o['blocked'] and o['reassessments'] == n and \
+        not o['ra_why']
+
+
+def entry_record(w, path, record_id, author=sf.WRITER, **eff):
+    doc = pfc.rcmod.draft(w.repo, w.ctx, w.syn.H, w.M, w.X, w.led, path,
+                          scientific_effect=dict(pfc.CONTROL_EFFECT, **eff))
+    doc.update(record_id=record_id, author=author, supersedes=None, M=w.M, X=w.X)
+    return doc
+
+
+def base_effect(r):
+    """The scientific effect of a first-kind finding of E1 under the base configuration (its invalidated element and
+    configuration), the one a second-kind review carries."""
+    return pfc.invalidating(pfc.World(r), sf.DOC)['paths'][0]['scientific_effect']
+
+
+def land_base(w, r):
+    """The base configuration's files land on w's main, so that a finding naming it resolves (R6.RECON.33) whatever
+    configuration variant the run is under."""
+    bw = pfc.World(r)
+    step(w, {q: b for q, b in bw.files.items() if isinstance(b, bytes)}, 'the base configuration lands')
+
+
+def repair_on(w, path, record_id='syn-repair'):
+    """A repair of the change on `path` on main and its own reviewed no-effect entry by REPAIR_AUTHOR."""
+    step(w, {path: w.repo.read(w.M, path).replace(b'changed on main', b'repaired on main')}, 'repair')
+    w.repair_commit = w.M
+    rep = entry_record(w, path, record_id, author=pfc.REPAIR_AUTHOR)
+    rp = 'verification/audits/syn-repair/repair.json'
+    pfc.land(w, [(rp, rep)], 'the repair record')
+    w.repair_entry = {'path': rp, 'blob_sha256': sf.sha(pfc.jb(rep))}
+
+
+def sk_world(r, variant=None, path=sf.DOC, mutate=None, reviewer=X_REVIEWER, repair=False):
+    """A second-kind finding on main: the writer's reviewed no-effect record q of `path`, then a non-author review Z
+    of q whose verdict on <path>:scientific_effect is invalidates, naming E1 of the base configuration (which lands
+    on main first). mutate(z) edits Z before it lands. With repair=True a repair and its record follow."""
+    w = pfc.World(r, variant=variant)
+    land_base(w, r)
+    if path != sf.DOC:
+        step(w, {path: b'# other\n\nA corpus file changed on main.\n'}, 'a corpus change')
+    q = entry_record(w, path, 'syn-recon-q')
+    qb = pfc.jb(q)
+    pfc.land(w, [(QP, q)], 'a reviewed no-effect record q')
+    eff = base_effect(r)
+    verdicts = [{'item': i, 'verdict': 'accept', 'reason': ''} for i in rec.item_ids(q)]
+    for v in verdicts:
+        if v['item'] == path + ':scientific_effect':
+            v.update(verdict='invalidates', reason='the change invalidates the planned edit',
+                     invalidated=[dict(x) for x in eff['invalidated']], configuration=dict(eff['configuration']))
+    z = review_record({'schema': rec.review_schema, 'reviewer': reviewer, 'reviewed': {'path': QP,
+                                                                                    'blob_sha256': sf.sha(qb)},
+                       'method': 'read ' + 'a' * 40, 'verdicts': verdicts})
+    if mutate:
+        mutate(z)
+    step(w, {ZP: pfc.jb(z)}, 'a review of q finds invalidation')
+    w.z = json.loads(w.repo.read(w.M, ZP))
+    w.findings = [{'path': ZP, 'blob_sha256': sf.sha(w.repo.read(w.M, ZP))}]
+    if repair:
+        repair_on(w, path)
+    return w
+
+
+def verdict_of(z, item):
+    return [v for v in z['verdicts'] if v['item'] == item][0]
+
+
+def two_pass(build, mk, n_cite=1, reviewer=sf.REVIEWER):
+    """The finding world built twice: the first gives the references a reassessment names (main's commits do not
+    depend on the configuration), the second is frozen anew citing mk(first world), with custody on main."""
+    w1 = build(None)
+    docs = mk(w1)
+    if isinstance(docs, dict):
+        docs = [docs]
+
+    def variant(w_):
+        files, recs = {}, []
+        for i, d in enumerate(docs):
+            p_ = pfc.RA_PATH if i == 0 else 'syn/cfg/reassessment-%d.json' % i
+            b = pfc.jb(d)
+            files[p_] = b
+            recs.append({'kind': 'reassessment', 'path': p_, 'blob_sha256': sf.sha(b)})
+            recs += sf.Syn.chain(None, files, p_, reviewer)
+        return {'files': files, 'add_records': recs}
+    return pfc.with_custody(build(variant))
+
+
+def a6_form_controls(r):
+    """FINDING-FORM (R6.RECON.26 Form of a finding (i), R6.REC.2, R6.REC.6): second-kind findings and their form."""
+    D = sf.DOC + ':scientific_effect'
+
+    def well_formed(o, edit='E1', item=D):
+        return o['exit'] == 20 and bound(o, ZP, edit, item) and (ZP, 2, item) in o['findings']
+
+    o = run6(sk_world(r))
+    case('A6-FORM-1', 'a non-author review of a no-effect record whose verdict on <path>:scientific_effect is '
+                      'invalidates with a well-formed invalidated element and configuration: a second-kind finding '
+                      'binding E1; the review passes lint (no record-invalid at all)', o,
+         well_formed(o) and 'record-invalid' not in o['classes'])
+
+    # case 2: the record and that review read by the post-freeze route (the review its only review): the record fails
+    # its own chain lint for the invalidates verdict and does not apply; the review itself is not record-invalid
+    def route_q(kind, reviewer=X_REVIEWER):
+        w = pfc.World(r)
+        q = w.record(record_id='syn-recon-q')
+        qb = pfc.jb(q)
+        eff = base_effect(r)
+        verdicts = [{'item': i, 'verdict': 'accept', 'reason': ''} for i in rec.item_ids(q)]
+        if kind == 'invalidates':
+            verdict_of({'verdicts': verdicts}, D).update(verdict='invalidates', reason='x',
+                                                         invalidated=eff['invalidated'],
+                                                         configuration=eff['configuration'])
+        elif kind == 'reject':
+            verdict_of({'verdicts': verdicts}, D).update(verdict='reject', reason='the effect is not shown')
+        z = pfc.jb(review_record({'schema': rec.review_schema, 'reviewer': reviewer,
+                                  'reviewed': {'path': QP, 'blob_sha256': sf.sha(qb)}, 'method': 'read ' + 'a' * 40,
+                                  'verdicts': verdicts}))
+        rv, _p, _d = w.standard(q, path=QP, review_path=False, extra={QP[:-5] + '.review.json': z})
+        return run6(w, ['%s:%s' % (rv, QP)])
+    RV = QP[:-5] + '.review.json'
+    o = route_q('accept')
+    case('A6-FORM-ROUTE-ACCEPT', 'countercontrol of cases 2, 11 and 12: the same record read by the post-freeze '
+                                 'route with one accepting review applies (the path reconciled, no record-invalid)',
+         o, o['reconciled'].get(sf.DOC) is True and 'record-invalid' not in o['classes'])
+    o = route_q('invalidates')
+    case('A6-FORM-2', 'the same review as the record\'s one review, read by the post-freeze route: the record fails its '
+                      'chain lint for the non-accept verdict and does not apply; the finding blocks; the review is not '
+                      'record-invalid', o,
+         bound(o, RV, 'E1') and o['reconciled'].get(sf.DOC) is False and
+         any(s == QP and 'an item is not accepted' in d for s, d in o['invalid']) and
+         not any(s == RV for s, _d in o['invalid']))
+
+    def set_se(**kw):
+        def m(z):
+            verdict_of(z, D).update(kw)
+        return m
+    o = run6(sk_world(r, mutate=set_se(invalidated=[])))
+    case('A6-FORM-3', 'invalidates with an empty invalidated list: a form failure; the fallback binds every edit of '
+                      'the path (the entry\'s conclusions are none), E1', o,
+         well_formed(o) and form_failure(o, ZP, 'an empty or malformed invalidated'))
+
+    def accept_carrying(z):
+        verdict_of(z, D)['verdict'] = 'accept'
+    o = run6(sk_world(r, mutate=accept_carrying))
+    case('A6-FORM-4', 'a verdict accept carrying invalidated: a finding with a form failure, still binding E1', o,
+         well_formed(o) and form_failure(o, ZP, 'invalidated with a verdict value other than invalidates'))
+
+    def omit(z):
+        z['verdicts'] = [v for v in z['verdicts'] if v['item'] != sf.DOC]
+
+    def duplicate(z):
+        z['verdicts'].append(dict(verdict_of(z, sf.DOC)))
+
+    def no_method(z):
+        z.pop('method')
+    for cid, m, phrase, what in (('A6-FORM-5', omit, 'verdicts that omit or duplicate an item',
+                                  'verdicts omitting the unrelated item <path>'),
+                                 ('A6-FORM-6', duplicate, 'verdicts that omit or duplicate an item',
+                                  'verdicts duplicating the unrelated item <path>'),
+                                 ('A6-FORM-7', no_method, 'a missing method', 'no method')):
+        o = run6(sk_world(r, mutate=m))
+        case(cid, 'a well-formed invalidates verdict in a review with %s: detection precedes lint, a form failure, '
+                  'E1 still bound' % what, o, well_formed(o) and form_failure(o, ZP, phrase))
+
+    def other_item(z):
+        se, pv = verdict_of(z, D), verdict_of(z, sf.DOC)
+        pv.update(verdict='invalidates', reason='x', invalidated=se.pop('invalidated'),
+                  configuration=se.pop('configuration'))
+        se['verdict'] = 'accept'
+    o = run6(sk_world(r, mutate=other_item))
+    case('A6-FORM-8', 'the invalidates verdict and invalidated list on the item <path> instead of '
+                      '<path>:scientific_effect: a form failure; bound through the fallback (E1)', o,
+         well_formed(o, item=sf.DOC) and
+         form_failure(o, ZP, 'invalidates on an item other than <path>:scientific_effect'))
+
+    def empty_other(z):
+        verdict_of(z, OTHER + ':scientific_effect')['invalidated'] = []
+    o = run6(sk_world(r, path=OTHER, mutate=empty_other))
+    case('A6-FORM-9', 'invalidates with an empty invalidated list on an entry of an unledgered corpus path with '
+                      'conclusions none: the fallback set is empty, so it binds the lineage at run level (edit null), '
+                      'with the form failure', o,
+         o['exit'] == 20 and bound(o, ZP, None, OTHER + ':scientific_effect') and
+         [b for b in o['blocked'] if b[0] == ZP] == [(ZP, OTHER + ':scientific_effect', None)] and
+         form_failure(o, ZP, 'an empty or malformed invalidated'))
+
+    # case 10: case 9's finding under a configuration frozen anew citing an applying reassessment that names it with
+    # edit null (the reviewer is independent, so the reassessment names the repair)
+    def build9(variant):
+        return sk_world(r, variant=variant, path=OTHER, mutate=empty_other, repair=True)
+
+    def null_edit(w1):
+        return pfc.reassessment(w1, edit=None, finding=dict(w1.findings[0], item=OTHER + ':scientific_effect'),
+                                repair={'commits': [w1.repair_commit], 'entry': dict(w1.repair_entry,
+                                                                                    entry_path=OTHER)})
+    o = run6(two_pass(build9, null_edit))
+    case('A6-FORM-10', 'case 9\'s finding, the configuration frozen anew citing an applying reassessment naming it with '
+                       'edit null: the run-level binding is lifted, nothing blocked', o, lifted(o))
+    o = run6(pfc.with_custody(build9(None)))
+    case('A6-FORM-10-UNCITED', 'countercontrol of case 10: the same world (custody included) citing nothing stays '
+                               'blocked at run level', o, bound(o, ZP, None))
+
+    o = route_q('reject')
+    case('A6-FORM-11', 'a verdict reject without invalidated on <path>:scientific_effect, the record\'s one review, '
+                       'read by the post-freeze route: no finding, the path not reconciled (base-drift), not blocked',
+         o, 'base-drift' in o['classes'] and o['reconciled'].get(sf.DOC) is False and not o['findings'] and
+         'retirement-blocked' not in o['classes'] and any(s == QP and 'an item is not accepted' in d
+                                                          for s, d in o['invalid']))
+    o = route_q('invalidates', reviewer=sf.WRITER)
+    case('A6-FORM-12', 'a well-formed invalidates verdict by the reviewed record\'s author (the identical identity '
+                       'string), the record\'s one review: an independence failure, not a finding; the record fails '
+                       'lint for it; not blocked', o,
+         not o['findings'] and 'retirement-blocked' not in o['classes'] and
+         any(s == QP and 'the same identity as a party it must be independent of' in d for s, d in o['invalid']))
+
+    # case 13: an accepting non-author review and a second non-author review of the same blob, in the record's
+    # directory, rejecting the item <path>
+    w = pfc.World(r)
+    q = w.record(record_id='syn-recon-q')
+    qb = pfc.jb(q)
+    second = pfc.jb(review_record({'schema': rec.review_schema, 'reviewer': X_REVIEWER,
+                                   'reviewed': {'path': QP, 'blob_sha256': sf.sha(qb)}, 'method': 'read',
+                                   'verdicts': [{'item': i, 'verdict': 'reject' if i == sf.DOC else 'accept',
+                                                 'reason': 'x'} for i in rec.item_ids(q)]}))
+    rv, _p, _d = w.standard(q, path=QP, extra={ZP: second})
+    o = run6(w, ['%s:%s' % (rv, QP)])
+    case('A6-FORM-13', 'an accepting non-author review and a second non-author review of the same blob rejecting '
+                       'another item: the record fails lint and does not apply; no finding, not blocked', o,
+         'record-invalid' in o['classes'] and any(s == QP for s, _d in o['invalid']) and
+         o['reconciled'].get(sf.DOC) is False and not o['findings'] and 'retirement-blocked' not in o['classes'])
+
+
+FORK = {'config_id': 'synthetic-fork-config', 'retirement': {'name': 'fork', 'issue': 'fork'}}
+
+
+def fork_variant(w_):
+    return {'extra': dict(FORK)}
+
+
+def first_kind(r, mutate=None, world=None, pre=None, path=sf.DOC):
+    """A first-kind finding of E1 under the run's world, its entry for `path` (changed on main when it is not
+    doc/s.md), landed on main with its review; mutate(se) edits its scientific effect before it lands; pre(w) runs
+    before it is drafted."""
+    w = world() if world else pfc.World(r)
+    if pre:
+        pre(w)
+    if path != sf.DOC:
+        step(w, {path: b'# other\n\nA corpus file changed on main.\n'}, 'a corpus change')
+    doc = pfc.invalidating(w, path)
+    if mutate:
+        mutate(doc['paths'][0]['scientific_effect'])
+    pfc.land(w, [(FP, doc)])
+    return w, doc
+
+
+def witness_patch(w, eid):
+    """w's configuration rebuilt (at w.c) with one edit `eid` on syn/witness.md (another path than doc/s.md), its
+    candidate rebuilt to match; extra (path, bytes) records and their references join the configuration."""
+    original = w.repo.read(w.syn.H, sf.WITNESS).rstrip(b'\n')
+    replacement = b'A separate witness is preserved.'
+    patch = pfc.jb({'schema': 'line patch v1', 'base': w.syn.H, 'edits': [
+        {'id': eid, 'file': sf.WITNESS, 'old_line_sha256': sf.sha(original), 'new_lines': [replacement.decode()]}]})
+    spec = copy.deepcopy(w.build_spec)
+    spec['files']['syn/patch.json'] = patch
+    spec['patch_sha'] = sf.sha(patch)
+    w.X = w.repo.derive(w.syn.H, {sf.WITNESS: replacement + b'\n',
+                                 'out/digest.txt': (sf.sha(w.repo.read(w.syn.H, sf.DOC)) + '\n').encode()},
+                        parents=[w.syn.H], subject='an edit on another path')
+    return spec
+
+
+def a6_keys_controls(r):
+    """FINDING-KEYS (R6.RECON.26 Form (ii), R6.RECON.25): the invalidated element {id, sha256, target}."""
+    w, doc = first_kind(r)
+    o = run6(w)
+    el = doc['paths'][0]['scientific_effect']['invalidated'][0]
+    case('A6-KEYS-1', 'an element {id, sha256, target: {path, start_H, old_sha256}} matching the ledger edit E1 at '
+                      'the named configuration\'s H: E1 bound, no form failure', o,
+         o['exit'] == 20 and bound(o, FP, 'E1') and set(el) == {'id', 'sha256', 'target'} and
+         set(el['target']) == {'path', 'start_H', 'old_sha256'} and 'record-invalid' not in o['classes'])
+
+    def tgt(**kw):
+        def m(se):
+            se['invalidated'][0]['target'] = dict(se['invalidated'][0]['target'], **kw)
+        return m
+    o = run6(first_kind(r, tgt(old_sha256='1' * 64))[0])
+    case('A6-KEYS-2', 'an element whose target (old_sha256) differs from the ledger edit of its id: a form failure; '
+                      'E1 bound through the fallback', o,
+         bound(o, FP, 'E1') and form_failure(o, FP, 'differs from the named configuration'))
+
+    def absent_id(se):
+        se['invalidated'][0]['id'] = 'E9'
+    o = run6(first_kind(r, absent_id)[0])
+    case('A6-KEYS-3', 'an element whose id (E9) is absent from the named configuration\'s ledger, its target E1\'s: '
+                      'the fallback binds E1 (the target) and the lineage at run level, with a form failure', o,
+         bound(o, FP, 'E1') and bound(o, FP, None) and form_failure(o, FP, 'names no edit id'))
+
+    def no_target(se):
+        se['invalidated'][0].pop('target')
+        se['conclusions'] = 'none'
+    o = run6(first_kind(r, no_target, path=OTHER)[0])
+    case('A6-KEYS-4', 'an element {id, sha256} without target, on an entry of a path without edits whose conclusions '
+                      'are none (so that only the id can bind): a form failure; the id still binds E1', o,
+         bound(o, FP, 'E1') and form_failure(o, FP, 'target: missing'))
+
+    # case 5: the target computed at another commit, whose doc/s.md carries a preamble and another first line
+    probe = pfc.World(r)
+    pre = b'Preamble at another commit.\n\n'
+    line = b'# synthetic, at another commit'
+    other = probe.repo.derive(probe.syn.H, {sf.DOC: pre + line + probe.repo.read(probe.syn.H, sf.DOC)[11:]},
+                              parents=[probe.syn.H], subject='another commit')
+    odata = probe.repo.read(other, sf.DOC)
+    at = odata.index(line)
+    o = run6(first_kind(r, tgt(start_H=at, old_sha256=sf.sha(odata[at:at + len(line)])))[0])
+    case('A6-KEYS-5', 'an element whose start_H and old_sha256 are those of another commit than the named '
+                      'configuration\'s H: a form failure; E1 still bound', o,
+         at != 0 and bound(o, FP, 'E1') and form_failure(o, FP, 'differs from the named configuration'))
+
+    a6_retained_case(r)
+
+    # case 7: a revised configuration keeping only E2 (another id, the same path, other old bytes), no reassessment
+    w = pfc.finding_world(r, edits=pfc.EDITS_OTHER, first_id=2)
+    o = run6(w)
+    rec_old = base_effect(r)['invalidated'][0]['target']['old_sha256']
+    kept = [s for s in w.led['splices'] if s['file'] == sf.DOC]
+    case('A6-KEYS-7', 'a revised configuration keeping only E2 of the same path, whose old bytes\' sha256 differs from '
+                      'the recorded old_sha256, citing no reassessment: the finding is found and binds nothing', o,
+         (FP, 1, sf.DOC) in o['findings'] and 'retirement-blocked' not in o['classes'] and
+         [s['id'] for s in kept] == ['E2'] and all(s['old_sha256'] != rec_old for s in kept))
+
+
+def a6_lineage_controls(r):
+    """FINDING-LINEAGE (R6.RECON.26 (iii)-(v), R6.RECON.33): the lineage, the global matches and the fallback."""
+    w = pfc.finding_world(r, edits=pfc.EDITS_REWORDED, variant=fork_variant)
+    o = run6(w)
+    case('A6-LIN-1', 'a fork (supersedes null, a new config_id, retirement name and Issue) carrying E1 under the same '
+                     'id and target, reworded, citing no reassessment: E1 bound', o,
+         w.ctx.config['supersedes'] is None and bound(o, FP, 'E1'))
+    w = pfc.finding_world(r, edits=pfc.EDITS_REWORDED, first_id=2, variant=fork_variant)
+    o = run6(w)
+    case('A6-LIN-2', 'the same fork carrying E1\'s target (path and old bytes) under the id E2: E2 bound (the global '
+                     'target match)', o, bound(o, FP, 'E2') and not bound(o, FP, 'E1'))
+    # case 3: a repair on main changed the old bytes of E1's span; a fork frozen on that new H carries E1 on the path
+    landed_on = pfc.finding_world(r)
+    later = sf.Syn()
+    later.repo = landed_on.repo
+    first = b'# synthetic, repaired'
+    later.H = later.repo.derive(landed_on.M, {sf.DOC: first + later.repo.read(landed_on.M, sf.DOC)[11:]},
+                                parents=[landed_on.M], subject='a repair of the edit\'s span, a new scientific base')
+    w = pfc.World(r, syn=later, edits=[(first.decode(), [first.decode(), '', 'Preface line one.'])],
+                  variant=fork_variant)
+    o = run6(w)
+    sp = [s for s in w.led['splices'] if s['id'] == 'E1']
+    case('A6-LIN-3', 'a fork frozen on a new H after a repair changed E1\'s old bytes, carrying E1 on the same path: '
+                     'E1 bound by the id-and-path match', o,
+         bound(o, FP, 'E1') and bool(sp) and sp[0]['old_sha256'] != base_effect(r)['invalidated'][0]['target'][
+             'old_sha256'])
+    # case 4: another retirement outside the lineage reusing the id E1 on syn/witness.md, no edit of doc/s.md
+    w = pfc.finding_world(r, variant=fork_variant)
+    w.c = w.syn.build(witness_patch(w, 'E1'), at=w.c)[0]
+    o = run6(w)
+    case('A6-LIN-4', 'a configuration of another retirement whose ledger reuses E1 on another path and holds no edit '
+                     'of the target path with the recorded old bytes: the finding is found and binds nothing', o,
+         (FP, 1, sf.DOC) in o['findings'] and 'retirement-blocked' not in o['classes'])
+
+    # case 5: a finding naming no configuration, the run under that other retirement (E1 on another path)
+    def no_cfg(se):
+        se.pop('configuration')
+        se['invalidated'] = [dict(x) for x in base_effect(r)['invalidated']]
+    w, _doc = first_kind(r, no_cfg, world=lambda: pfc.World(r, variant=fork_variant))
+    w.c = w.syn.build(witness_patch(w, 'E1'), at=w.c)[0]
+    o = run6(w)
+    case('A6-LIN-5', 'a finding naming no configuration, the run under another retirement whose ledger has E1 on '
+                     'another path: E1 bound by the id collision and the configuration bound at run level, with the '
+                     'form failure', o,
+         bound(o, FP, 'E1') and bound(o, FP, None) and form_failure(o, FP, 'configuration is absent'))
+    # case 6: a finding naming no configuration; a superseding configuration renames E1 to E2 (old bytes kept), no
+    # migration
+    bw = pfc.World(r)
+    sup = {'path': bw.p, 'blob_sha256': sf.sha(bw.files[bw.p])}
+    w, _doc = first_kind(r, no_cfg, world=lambda: pfc.World(r, first_id=2, variant=lambda w_: {
+        'extra': {'version': 2, 'supersedes': sup}}), pre=lambda w_: land_base(w_, r))
+    o = run6(w)
+    case('A6-LIN-6', 'a finding naming no configuration; a superseding configuration renames E1 to E2 keeping its old '
+                     'bytes, with no migration: E2 bound (the target) and the run-level binding, with the form failure',
+         o, w.ctx.config['supersedes'] == sup and bound(o, FP, 'E2') and bound(o, FP, None) and
+         form_failure(o, FP, 'configuration is absent'))
+    # case 7: the finding names a readable configuration of another lineage holding the same id and target; the
+    # retirement's own configuration carries the target
+    w = pfc.World(r)
+    pd = w.files['syn/patch.json']
+    _c, op_, os_, ofiles = w.syn.build({'patch_sha': sf.sha(pd), 'files': {'syn/patch.json': pd},
+                                        'config_path': 'syn/other/config.json', 'extra': dict(FORK)})
+    step(w, {q: b for q, b in ofiles.items() if isinstance(b, bytes)}, 'another lineage\'s configuration on main')
+
+    def other_cfg(se):
+        se['configuration'] = {'path': op_, 'blob_sha256': os_}
+    w, _doc = first_kind(r, other_cfg, world=lambda: w)
+    o = run6(w)
+    case('A6-LIN-7', 'a finding naming a readable configuration of another lineage with the same id and target: the '
+                     'retirement\'s own configuration, carrying the target, is bound on E1', o,
+         bound(o, FP, 'E1') and not any('differs from the named configuration' in d for _s, d in o['invalid']))
+
+    # case 8: the other retirement bound only by the fallback's id collision, then frozen anew with the colliding
+    # id renamed (E1 to E7) under a recorded migration, its target different
+    def mismatched(se):
+        eff = base_effect(r)
+        se.update(configuration=dict(eff['configuration']), invalidated=[dict(x) for x in eff['invalidated']])
+        se['invalidated'][0]['target'] = dict(se['invalidated'][0]['target'], start_H=1)
+
+    def collision_world():
+        w_, _d = first_kind(r, mismatched, world=lambda: pfc.World(r, variant=fork_variant),
+                            pre=lambda x: land_base(x, r))
+        return w_
+    w = collision_world()
+    w.c = w.syn.build(witness_patch(w, 'E1'), at=w.c)[0]
+    o = run6(w)
+    case('A6-LIN-8-COLLISION', 'countercontrol of case 8: before the rename the other retirement is bound on E1 by the '
+                               'fallback\'s id collision alone (the element differs from the readable named '
+                               'configuration)', o,
+         bound(o, FP, 'E1') and not bound(o, FP, None) and form_failure(o, FP, 'differs from the named configuration'))
+    w = collision_world()
+    spec = witness_patch(w, 'E7')
+    path, raw, review = pfc.migration_record(w, 1, [{'old': 'E1', 'new': 'E7'}])
+    spec['files'].update({path: raw, path[:-5] + '.review.json': review})
+    spec.setdefault('add_records', []).extend([{'kind': rec.migration_kind, 'path': path, 'blob_sha256': sf.sha(raw)},
+                                               {'kind': 'review', 'path': path[:-5] + '.review.json',
+                                                'blob_sha256': sf.sha(review)}])
+    w.c = w.syn.build(spec, at=w.c)[0]
+    o = run6(w)
+    case('A6-LIN-8', 'the same, frozen anew with the colliding id renamed to E7 under a recorded migration, its target '
+                     'on another path: not bound', o,
+         (FP, 1, sf.DOC) in o['findings'] and 'retirement-blocked' not in o['classes'])
+
+
+RETAINED_TEXT = 'Remark two notes a side fact.'
+
+
+def exact_variant(retained, extra=None):
+    """A configuration variant whose ledger adapter is the exact-edit adapter of the A1 plan (a1exit-exact-edit/2):
+    E1 as a splice (the line patch's E1) and `retained` = (id, text) as a retained edit (no splice) of doc/s.md."""
+    from ledger_coverage.adapters import a1exit_exact_edit as ee
+    rid, text = retained
+
+    def variant(w_):
+        module = sf.module_bytes('a1exit_exact_edit.py')
+        h = w_.repo.read(w_.syn.H, sf.DOC)
+        new = '# synthetic\n\nPreface line one.'
+        edits = [{'id': 'E1', 'file': sf.DOC, 'site': 's-def', 'part': 'text', 'old': '# synthetic', 'new': new},
+                 {'id': rid, 'file': sf.DOC, 'site': 's-rem', 'part': 'text', 'old': text, 'new': text}]
+        eb = sf.jb({'schema': ee.EDITS_SCHEMA, 'edits': edits})
+        x = h.replace(b'# synthetic', new.encode(), 1)
+        lb = sf.jb({'schema': ee.LEDGER_SCHEMA, 'base': w_.syn.H, 'edits_sha256': sf.sha(eb),
+                    'splices': [{'id': 'E1', 'file': sf.DOC, 'start': 0, 'end': 11, 'new': new,
+                                 'old_sha256': sf.sha(b'# synthetic'), 'new_sha256': sf.sha(new.encode())}],
+                    'files': {sf.DOC: {'base_sha256': sf.sha(h), 'expected_sha256': sf.sha(x)}},
+                    'retained_unchanged': [rid]})
+        spec = {'adapter': ee.NAME, 'adapter_version': ee.VERSION,
+                'module': {'path': sf.AD + 'a1exit_exact_edit.py', 'blob_sha256': sf.sha(module)},
+                'path': 'syn/patch.json', 'blob_sha256': sf.sha(lb),
+                'companion': [{'role': 'edits', 'path': 'syn/edits.json', 'blob_sha256': sf.sha(eb)}]}
+        return {'files': {'syn/patch.json': lb, 'syn/edits.json': eb, sf.AD + 'a1exit_exact_edit.py': module},
+                'extra': dict(extra or {}, adapters={'ledger': spec, 'sitemap': None, 'replay': None})}
+    return variant
+
+
+def a6_retained_case(r):
+    """FINDING-KEYS case 6: an element naming a retained edit (R1, no splice) of the named configuration, its target
+    the occurrence of the retained text at H, matched in a later configuration (another retirement, outside the
+    lineage) whose retained edit, under another id, has the same text; the countercontrol's retained text differs."""
+    named = pfc.World(r, variant=exact_variant(('R1', RETAINED_TEXT)))
+    h = named.repo.read(named.syn.H, sf.DOC)
+    elem = {'id': 'R1', 'sha256': pfc.rcmod.edit_key(named.led, 'R1'),
+            'target': {'path': sf.DOC, 'start_H': h.index(RETAINED_TEXT.encode()),
+                       'old_sha256': sf.sha(RETAINED_TEXT.encode())}}
+    cref = {'path': named.p, 'blob_sha256': sf.sha(named.files[named.p])}
+    files = {q: b for q, b in named.files.items() if isinstance(b, bytes)}
+
+    def later(text, rid='R2'):
+        w = pfc.World(r, variant=exact_variant((rid, text), FORK))
+        step(w, {q: b for q, b in files.items() if w.repo.read(w.M, q) != b}, 'the named configuration lands')
+        doc = pfc.rcmod.draft(w.repo, w.ctx, w.syn.H, w.M, w.X, named.led, sf.DOC, scientific_effect=dict(
+            pfc.CONTROL_EFFECT, conclusions=['R1'], verdict='invalidates', invalidated=[dict(elem)],
+            configuration=dict(cref), assessment='control fixture: the change invalidates the retained edit'))
+        doc.update(record_id='syn-finding-retained', author=sf.WRITER, supersedes=None, M=w.M, X=w.X)
+        pfc.land(w, [(FP, doc)])
+        # the exact-edit adapter's edit list is a run input beside the ledger
+        w.run_extra = ['--edits', '%s:syn/edits.json' % w.c]
+        return w
+    o = run6(later(RETAINED_TEXT))
+    case('A6-KEYS-6', 'an element naming the retained edit R1 (no splice) of the named configuration, its target the '
+                      'retained text\'s occurrence at H: a later configuration of another retirement whose retained '
+                      'edit R2 has the same text is bound on R2; the element has no form failure', o,
+         named.led['retained'] and not [s for s in named.led['splices'] if s['id'] == 'R1'] and
+         bound(o, FP, 'R2') and not bound(o, FP, None) and not any(s == FP for s, _d in o['invalid']))
+    o = run6(later('Definition one states the base object.'))
+    case('A6-KEYS-6-OTHER-TEXT', 'countercontrol of case 6: the later configuration\'s retained edit has another text: '
+                                 'not bound', o, (FP, 1, sf.DOC) in o['findings'] and
+         'retirement-blocked' not in o['classes'])
+
+
+def fk_world(r, variant=None, edits=pfc.EDITS_REWORDED, review='accept', two=False):
+    """postfreeze_controls.finding_world with the finding's review chosen: 'accept' (its accepting review), None (no
+    review), or 'reject-se' (a non-author review rejecting <path>:scientific_effect). With two=True the record carries
+    a second entry, for doc/other.md, invalidating E1 as well."""
+    w = pfc.World(r, variant=variant, edits=edits)
+    if two:
+        step(w, {OTHER: b'# other\n\nA corpus file changed on main.\n'}, 'a corpus change')
+    land_base(w, r)
+    eff = base_effect(r)
+    f = pfc.invalidating(w, sf.DOC)
+    if two:
+        f['paths'] += pfc.invalidating(w, OTHER)['paths']
+    for e in f['paths']:
+        e['scientific_effect'].update(invalidated=[dict(x) for x in eff['invalidated']],
+                                      configuration=dict(eff['configuration']))
+    fb = pfc.jb(f)
+    files = {FP: fb}
+    if review is not None:
+        verdicts = [{'item': i, 'verdict': 'accept', 'reason': ''} for i in rec.item_ids(f)]
+        if review == 'reject-se':
+            verdict_of({'verdicts': verdicts}, sf.DOC + ':scientific_effect').update(
+                verdict='reject', reason='the invalidation is not shown')
+        files[FP[:-5] + '.review.json'] = pfc.jb(review_record(
+            {'schema': rec.review_schema, 'reviewer': sf.REVIEWER, 'reviewed': {'path': FP, 'blob_sha256': sf.sha(fb)},
+             'method': 'read every object the record names', 'verdicts': verdicts}))
+    step(w, files, 'the finding lands')
+    w.findings = [{'path': FP, 'blob_sha256': sf.sha(fb)}]
+    repair_on(w, sf.DOC)
+    return w
+
+
+def a6_reassess_controls(r):
+    """REASSESS-KEYS (R6.RECON.27 Keys, R6.RECON.32): the keys of a cited reassessment. Every cited reassessment is
+    reviewed and custody is on main, so that a refusal is the key's."""
+    def ra(**upd):
+        return lambda w1: pfc.reassessment(w1, **upd)
+
+    def fk(**kw):
+        return lambda variant: fk_world(r, variant=variant, **kw)
+    o = run6(two_pass(fk(), ra()))
+    case('A6-RK-RESTORED', 'countercontrol of the refusals: the finding world with an applying reassessment of E1 as '
+                           'now worded: nothing blocked', o, lifted(o))
+    o = run6(two_pass(fk(two=True), ra()))
+    case('A6-RK-1', 'one record with findings on two entries (doc/s.md and doc/other.md) against E1; one reassessment '
+                    'naming the record with item doc/s.md: it applies, and the doc/other.md finding still binds E1', o,
+         o['reassessments'] == 1 and not o['ra_why'] and bound(o, FP, 'E1', OTHER) and
+         not bound(o, FP, 'E1', sf.DOC))
+
+    def no_item(w1):
+        d = pfc.reassessment(w1)
+        d['finding'].pop('item')
+        return d
+    for cid, mk, phrase, what in (
+            ('A6-RK-2', no_item, '$.finding.item: missing', 'whose finding lacks item'),
+            ('A6-RK-3', lambda w1: pfc.reassessment(w1, repair={'commits': [w1.repair_commit[:12]],
+                                                                'entry': dict(w1.repair_entry, entry_path=sf.DOC)}),
+             '$.repair: of no admitted type', 'whose repair.commits holds an abbreviated commit id'),
+            ('A6-RK-4', lambda w1: pfc.reassessment(w1, repair={'commits': [w1.repair_commit],
+                                                                'entry': dict(w1.repair_entry, entry_path=OTHER)}),
+             "the repair's reconciliation record has no entry for entry_path",
+             'whose repair.entry names an entry_path the record has no entry for'),
+            ('A6-RK-5', lambda w1: pfc.reassessment(w1, edit_sha=sf.sha(json.dumps(
+                pfc.rcmod.ledger_edits(w1.led)['E1'], indent=1).encode())),
+             "the edit is not an edit of the citing configuration's ledger as worded",
+             'whose edit.sha256 is computed over a non-canonical serialization of the edit-list entry'),
+            ('A6-RK-6', ra(edit=None), 'edit is null for a finding not bound at run level',
+             'with edit null for a finding bound to E1'),
+            ('A6-RK-7', ra(rederivation=5), 'rederivation', 'whose rederivation is not a string'),
+            ('A6-RK-11', lambda w1: pfc.reassessment(w1, finding=dict(w1.findings[0], item=None)),
+             'the named finding is not a finding', 'with item null for a finding of a well-formed record')):
+        o = run6(two_pass(fk(), mk))
+        case(cid, 'a reassessment %s: refused for that reason alone (custody established), the block stands' % what,
+             o, refused(o, phrase))
+
+    D = sf.DOC + ':scientific_effect'
+
+    def sk(**kw):
+        return lambda variant: sk_world(r, variant=variant, repair=True, **kw)
+
+    def sk_ra(**upd):
+        return lambda w1: pfc.reassessment(w1, finding=dict(w1.findings[0], item=D), **upd)
+    o = run6(two_pass(sk(), sk_ra()))
+    case('A6-RK-SK-RESTORED', 'countercontrol of cases 8 and 9: the second-kind finding with an applying reassessment '
+                              'naming its repair: nothing blocked', o, lifted(o))
+    o = run6(two_pass(sk(), sk_ra(repair=None)))
+    case('A6-RK-8', 'a reassessment with repair null for a well-formed second-kind finding: refused, the block stands',
+         o, refused(o, 'repair is null where an independent reviewer asserts the invalidation'))
+
+    def no_method(z):
+        z.pop('method')
+    o = run6(two_pass(sk(mutate=no_method), sk_ra(repair=None)))
+    case('A6-RK-9', 'a reassessment with repair null for a second-kind finding by an independent reviewer whose review '
+                    'lacks method (malformed): refused, the block stands', o,
+         refused(o, 'repair is null where an independent reviewer asserts the invalidation'))
+    o = run6(two_pass(fk(review=None), ra(repair=None)))
+    case('A6-RK-10', 'a reassessment with repair null for a first-kind finding whose entry has no review: refused, the '
+                     'block stands', o, refused(o, 'repair is null where an independent reviewer asserts the invalidation'))
+    o = run6(two_pass(fk(review='reject-se'), ra(repair=None)))
+    case('A6-RK-12', 'a reassessment with repair null for a first-kind finding whose non-author review rejects '
+                     '<path>:scientific_effect, re-derived, reviewed and cited: nothing blocked', o, lifted(o))
+
+    # case 13: a class (b) malformed file with an invalidation signal, the finding the whole file
+    MP = pfc.RD + 'malformed.json'
+    data = b'{"schema":"oi-review-record/1","verdict":"invalidates","n":1,"n":2}'
+
+    def malformed(variant):
+        w = pfc.World(r, variant=variant)
+        w.M = gitobj.Overlay.derive(w.repo, w.M, {MP: data}, subject='a malformed finding')
+        w.findings = [{'path': MP, 'blob_sha256': sf.sha(data)}]
+        w.repair_commit, w.repair_entry = None, {}  # the reassessment's repair is null (Keys (c))
+        return w
+    o = run6(pfc.with_custody(malformed(None)))
+    case('A6-RK-13-UNCITED', 'countercontrol of case 13: the malformed finding with nothing cited binds at run level',
+         o, bound(o, MP, None))
+    o = run6(two_pass(malformed, lambda w1: pfc.reassessment(w1, finding=dict(w1.findings[0], item=None), repair=None,
+                                                             edit=None)))
+    case('A6-RK-13', 'a reassessment with item null and repair null for a class (b) malformed file, the finding the '
+                     'whole file, with edit null, re-derived, reviewed and cited: nothing blocked', o, lifted(o))
+    o = run6(two_pass(fk(two=True), lambda w1: [pfc.reassessment(w1), pfc.reassessment(
+        w1, finding=dict(w1.findings[0], item=OTHER), record_id='syn-reassessment-other')]))
+    case('A6-RK-14', 'two reassessments, one for each finding of the two-entry record, each naming its record and item '
+                     'with repair and edit: nothing blocked', o, lifted(o, 2))
+
+
 # The expectation cases of r6 amendment 7 (EXPECTATIONS.json, generator-amendment7) and the local case whose
 # engine run is their evidence: (row, case name, local case id, index of the run among the case's captured runs).
 A7 = 'amendment 7, sec. %s, case %s: '
@@ -2133,34 +2811,232 @@ A7_ROW_CASES = [
 ]
 # the second variant of FINDING-KEYS case 5 (the numeric id), kept beside the case under a name of its own
 A7_ROW_EXTRA = [('FINDING-KEYS', A7_ROW_CASES[16][1] + ' [the variant whose id is a number]', 'A7-II-5', 1)]
+# The amendment-6 expectation cases of the same rows (EXPECTATIONS.json, generator-amendment6) and the local case
+# whose engine run is their evidence, in the form of A7_ROW_CASES; a fifth element gives the case's bindings.
+A6_ROW_CASES = [
+    ('FINDING-FORM',
+     "a writer's verdict no-effect and a non-author review whose verdict on the item <path>:scientific_effect "
+     'is invalidates with a well-formed invalidated list and configuration, the review passing review-record '
+     'lint',
+     'A6-FORM-1', 0),
+    ('FINDING-FORM',
+     'the same review: the reviewed entry fails its own chain lint and does not apply, and the review stays '
+     'valid',
+     'A6-FORM-2', 0, {'review': QP[:-5] + '.review.json'}),
+    ('FINDING-FORM',
+     "a review verdict invalidates with an empty invalidated list (blocks every edit the entry's conclusions "
+     'name, or every edit of the path)',
+     'A6-FORM-3', 0),
+    ('FINDING-FORM',
+     'a review verdict accept carrying an invalidated list',
+     'A6-FORM-4', 0),
+    ('FINDING-FORM',
+     'a non-author review with a well-formed invalidates verdict whose verdicts omit an unrelated item of the '
+     'reviewed record (review-record lint fails elsewhere; detection precedes lint)',
+     'A6-FORM-5', 0),
+    ('FINDING-FORM',
+     'the same, the verdicts duplicating an unrelated item',
+     'A6-FORM-6', 0),
+    ('FINDING-FORM',
+     'the same, the review without method',
+     'A6-FORM-7', 0),
+    ('FINDING-FORM',
+     'a well-formed invalidates verdict and invalidated list placed on an item other than '
+     '<path>:scientific_effect (for example <path>:resolution:<splice>)',
+     'A6-FORM-8', 0),
+    ('FINDING-FORM',
+     'a review verdict invalidates with an empty invalidated list on an entry with conclusions none for an '
+     'unledgered corpus path (the fallback set is empty): a run-level retirement-blocked item binds the '
+     'lineage',
+     'A6-FORM-9', 0),
+    ('FINDING-FORM',
+     'countercase: the same finding, the configuration frozen anew citing an applying reassessment that names '
+     'the finding with edit null (positive)',
+     'A6-FORM-10', 0),
+    ('FINDING-FORM',
+     'countercase: a review verdict reject without invalidated on the scientific_effect item (the path is not '
+     'reconciled and is not blocked)',
+     'A6-FORM-11', 0),
+    ('FINDING-FORM',
+     "countercase: a review with a well-formed invalidates verdict whose reviewer equals the reviewed record's"
+     ' author after trimming and case-folding (an independence failure: not a finding; the record fails lint)',
+     'A6-FORM-12', 0),
+    ('FINDING-FORM',
+     'countercase: an accepting non-author review and a second non-author review of the same blob whose '
+     'verdict on another item is reject (every review naming the blob counts; the record fails lint and is not'
+     ' blocked)',
+     'A6-FORM-13', 0),
+    ('FINDING-KEYS',
+     'an invalidated element {id, sha256, target: {path, start_H, old_sha256}} matching the ledger edit of '
+     "that id at the named configuration's H",
+     'A6-KEYS-1', 0),
+    ('FINDING-KEYS',
+     'an element whose target differs from the ledger edit of its id (form failure; the element blocks through'
+     ' the fallback)',
+     'A6-KEYS-2', 0),
+    ('FINDING-KEYS',
+     "an element whose id is absent from the named configuration's ledger: the fallback binds every "
+     'configuration carrying the id, a migrated id or the target, and binds the lineage at run level',
+     'A6-KEYS-3', 0),
+    ('FINDING-KEYS',
+     'an element {id, sha256} without target (form failure; the id still blocks)',
+     'A6-KEYS-4', 0),
+    ('FINDING-KEYS',
+     "an element whose start_H and old_sha256 are those of a commit other than the named configuration's H",
+     'A6-KEYS-5', 0),
+    ('FINDING-KEYS',
+     'an element naming a retained edit (no splice), its target the occurrence of the retained text at H, '
+     'matched in a later configuration whose retained edit has the same text',
+     'A6-KEYS-6', 0),
+    ('FINDING-KEYS',
+     'countercase: a revised configuration keeping only an edit of the same path that no finding names, under '
+     "another id, whose old bytes' sha256 differs from every recorded old_sha256, without a reassessment "
+     '(positive)',
+     'A6-KEYS-7', 0),
+    ('FINDING-LINEAGE',
+     'a fork outside the lineage (supersedes null, a new config_id, a new retirement name and Issue) carrying '
+     'the invalidated edit under the same id and target with reworded new text, citing no reassessment',
+     'A6-LIN-1', 0),
+    ('FINDING-LINEAGE',
+     "the same fork carrying the invalidated edit's target (the same path and old bytes) under another id",
+     'A6-LIN-2', 0),
+    ('FINDING-LINEAGE',
+     "a fork frozen on a new H after a repair changed the old bytes of the edit's span, carrying the edit "
+     'under the same id on the same path (the id-and-path match)',
+     'A6-LIN-3', 0),
+    ('FINDING-LINEAGE',
+     'countercase: a configuration of another retirement, outside the lineage, whose ledger reuses the edit id'
+     ' on another path, and holds no edit of the target path with the recorded old bytes (positive)',
+     'A6-LIN-4', 0),
+    ('FINDING-LINEAGE',
+     'a finding naming no configuration, or one that cannot be read: it binds every configuration whose ledger'
+     " carries the edit by id, a migrated id or the target, the other retirement's id collision included, and "
+     'every configuration at run level',
+     'A6-LIN-5', 0),
+    ('FINDING-LINEAGE',
+     'a finding naming no configuration; a superseding configuration renames the edit id, keeps its old bytes '
+     'and records no migration',
+     'A6-LIN-6', 0),
+    ('FINDING-LINEAGE',
+     'a finding naming a readable configuration of another lineage whose ledger holds the same id and target: '
+     "the retirement's own configuration carrying the target is still blocked",
+     'A6-LIN-7', 0),
+    ('FINDING-LINEAGE',
+     "countercase: the other retirement bound only by the fallback's id collision, the finding naming a "
+     'readable configuration with which an element differs, frozen anew with the colliding id renamed under a '
+     'recorded migration, its target different (positive)',
+     'A6-LIN-8', 0),
+    ('REASSESS-KEYS',
+     'one record carrying findings on two entries (paths p and q) against the same edit; the revised '
+     'configuration cites one reassessment whose finding names the record with item p only',
+     'A6-RK-1', 0),
+    ('REASSESS-KEYS',
+     'a reassessment whose finding lacks item',
+     'A6-RK-2', 0),
+    ('REASSESS-KEYS',
+     'a reassessment whose repair.commits holds an abbreviated commit id',
+     'A6-RK-3', 0),
+    ('REASSESS-KEYS',
+     'a reassessment whose repair.entry names an entry_path that the named reconciliation record has no entry '
+     'for',
+     'A6-RK-4', 0),
+    ('REASSESS-KEYS',
+     'a reassessment whose edit.sha256 is computed over a non-canonical serialization of the edit-list entry '
+     '(it differs from the canonical sha256)',
+     'A6-RK-5', 0),
+    ('REASSESS-KEYS',
+     'a reassessment with edit null for a finding bound to an edit (not at run level)',
+     'A6-RK-6', 0),
+    ('REASSESS-KEYS',
+     'a reassessment whose rederivation is not a string, or which carries a key outside its table',
+     'A6-RK-7', 0),
+    ('REASSESS-KEYS',
+     'a reassessment with repair null for a well-formed finding of the second kind',
+     'A6-RK-8', 0),
+    ('REASSESS-KEYS',
+     'a reassessment with repair null for a second-kind finding by an independent reviewer that is malformed '
+     '(its review lacks method, or omits an unrelated verdict)',
+     'A6-RK-9', 0),
+    ('REASSESS-KEYS',
+     'a reassessment with repair null for a first-kind finding whose entry has no review',
+     'A6-RK-10', 0),
+    ('REASSESS-KEYS',
+     'a reassessment with item null for a finding read from a well-formed record (class (a) of R6.RECON.35)',
+     'A6-RK-11', 0),
+    ('REASSESS-KEYS',
+     "countercase: a reassessment with repair null for a first-kind finding whose entry's non-author review "
+     'rejects <path>:scientific_effect, with a non-empty rederivation at M, an accepting non-author review and'
+     ' a new freeze citing it (positive)',
+     'A6-RK-12', 0),
+    ('REASSESS-KEYS',
+     'countercase: a reassessment with item null and repair null for a malformed file of class (c) of '
+     'R6.RECON.35, the finding being the whole file, with its rederivation, review and new freeze (positive)',
+     'A6-RK-13', 0),
+    ('REASSESS-KEYS',
+     'countercase: two reassessments, one for each finding, each naming its record and item, with repair and '
+     'edit as defined (positive)',
+     'A6-RK-14', 0),
+]
 # the number of engine runs each mapped local case captures; another count means the mapping no longer holds
 A7_RUNS = {'A7-II-5': 2}
 
 
+# local cases whose control fails until the engine changes that the report of this suite names; their rows stay FAIL
+# and the cases keep their FAIL status, but the suite's exit status is that of the other controls
+ENGINE_HOOKS = {
+    'A6-FORM-2': 'category3 checks the revision of a review read from the record commit REV that adds its reviewed '
+                 'record against the roots, not as the post-freeze route binds it (the record base, r6 Amendment 10): '
+                 'the record\'s one review is a form failure',
+    'A6-LIN-8': 'the Form (iii) fallback follows the run configuration\'s edit-id migrations outside the plan '
+                'lineage, which R6.RECON.26 (v) scopes the migration match to',
+}
+
+
+def expectation_cases(row, repo_root=None):
+    """The case names of an expectation row in the runner's own tree (None when the file or row is absent)."""
+    root = repo_root or os.path.dirname(os.path.dirname(os.path.dirname(here)))
+    try:
+        with open(os.path.join(root, control_records.EXPECTATIONS), encoding='utf-8') as f:
+            rows = {r_['id']: r_ for r_ in json.load(f)['rows']}
+        return [c['case'] for c in rows[row]['expect']['cases']]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def amendment_7_rows(repo_root=None):
     """Records the rows FINDING-FORM, FINDING-KEYS, FINDING-LINEAGE and REASSESS-KEYS with the engine runs of the local
-    cases above as their amendment-7 cases. Each row's runner status is FAIL because the amendment-6 cases have no
-    runner here. The gate evaluates the retained cases and reports the others missing."""
+    cases above as their cases (amendment 6 and amendment 7). A row's runner status is PASS only when every case of
+    its expectation row has its run and every local case it maps holds; the gate evaluates the retained runs."""
     rows = control_records.expectation_ids(repo_root)
     by = {c['id']: c for c in RESULTS}
     per_row = {}
-    for row, name, cid, idx in A7_ROW_CASES + A7_ROW_EXTRA:
+    for entry in A7_ROW_CASES + A7_ROW_EXTRA + A6_ROW_CASES:
+        row, name, cid, idx = entry[:4]
         runs = LOCAL.runs.get(cid) or []
         ent = per_row.setdefault(row, {'runs': [], 'cases': [], 'problems': []})
         if len(runs) != A7_RUNS.get(cid, 1) or cid not in by:
             ent['problems'].append('%s: %d runs captured, %d expected' % (cid, len(runs), A7_RUNS.get(cid, 1)))
             continue
         run = dict(runs[idx], case=name)
+        if len(entry) > 4:
+            run['bindings'] = dict(entry[4])
         ent['runs'].append(run)
         ent['cases'].append({'case': name, 'local': cid, 'local_status': by[cid]['status']})
     for row, ent in sorted(per_row.items()):
         if row not in rows:
             continue
+        want = expectation_cases(row, repo_root)
+        have = {c['case'] for c in ent['cases']}
+        missing = [c for c in want or [] if c not in have]
+        if want is None:
+            ent['problems'].append('the expectation row cannot be read')
+        holds = not ent['problems'] and not missing and all(c['local_status'] == 'PASS' for c in ent['cases'])
         LOCAL.runs[row] = ent['runs']
-        RESULTS.append({'id': row, 'status': 'FAIL', 'attested': None,
-                        'expected': 'the amendment-7 cases of %s, each from the engine run of its local case; the '
-                                    'row\'s other cases have no runner in this suite' % row,
-                        'actual': {'cases': ent['cases'], 'problems': ent['problems']}})
+        RESULTS.append({'id': row, 'status': 'PASS' if holds else 'FAIL', 'attested': None,
+                        'expected': 'every case of %s from the engine run of its local case, each local case '
+                                    'holding' % row,
+                        'actual': {'cases': ent['cases'], 'problems': ent['problems'], 'missing': missing,
+                                   'failing': [c['local'] for c in ent['cases'] if c['local_status'] != 'PASS']}})
 
 
 SUITES = [('removal', removal_controls), ('topology', topology_controls), ('unreadable', unreadable_controls),
@@ -2176,7 +3052,9 @@ SUITES = [('removal', removal_controls), ('topology', topology_controls), ('unre
           ('amendment-7-reassess', amendment_7_reassess_controls),
           ('read-domain', read_domain_controls), ('milestone', milestone_controls),
           ('explicit-review', explicit_review_controls), ('nits-0cafbdc0', nits_0cafbdc0_controls),
-          ('amendment-7-scope', amendment_7_scope_controls)]
+          ('amendment-7-scope', amendment_7_scope_controls), ('amendment-6-form', a6_form_controls),
+          ('amendment-6-keys', a6_keys_controls), ('amendment-6-lineage', a6_lineage_controls),
+          ('amendment-6-reassess', a6_reassess_controls)]
 
 
 def main(out):
@@ -2203,11 +3081,13 @@ def main(out):
                   sort_keys=True, default=str)
         f.write('\n')
     LOCAL.write(out, RESULTS)
-    # the amendment-7 row records are FAIL while their rows hold cases with no runner here; the gate evaluates them,
-    # and the suite's own exit status stays that of its local controls
-    rows = {row for row, _n, _c, _i in A7_ROW_CASES}
-    bad = [c['id'] for c in RESULTS if c['status'] != 'PASS' and c['id'] not in rows]
-    print(json.dumps({'cases': len(RESULTS), 'failed': bad, 'rows_recorded': sorted(LOCAL.rec.ids)}))
+    # a row record is FAIL while one of its local cases fails; the gate evaluates it, and the suite's own exit status
+    # stays that of its local controls, a case awaiting a named engine change excepted (ENGINE_HOOKS)
+    rows = {entry[0] for entry in A7_ROW_CASES + A6_ROW_CASES}
+    bad = [c['id'] for c in RESULTS if c['status'] != 'PASS' and c['id'] not in rows and c['id'] not in ENGINE_HOOKS]
+    hooks = [c['id'] for c in RESULTS if c['status'] != 'PASS' and c['id'] in ENGINE_HOOKS]
+    print(json.dumps({'cases': len(RESULTS), 'failed': bad, 'awaiting_engine': hooks,
+                      'rows_recorded': sorted(LOCAL.rec.ids)}))
     return 0 if not bad else 1
 
 
