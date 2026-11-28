@@ -2862,8 +2862,8 @@ A6_ROW_CASES = [
      'reconciled and is not blocked)',
      'A6-FORM-11', 0),
     ('FINDING-FORM',
-     "countercase: a review with a well-formed invalidates verdict whose reviewer equals the reviewed record's"
-     ' author after trimming and case-folding (an independence failure: not a finding; the record fails lint)',
+     "countercase: a review with a well-formed invalidates verdict whose reviewer is byte-equal to the reviewed"
+     " record's author (an independence failure: not a finding; the record fails lint)",
      'A6-FORM-12', 0),
     ('FINDING-FORM',
      'countercase: an accepting non-author review and a second non-author review of the same blob whose '

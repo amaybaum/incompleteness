@@ -335,7 +335,8 @@ def s11_2c(a):
         def __init__(self):
             self.repo = a.repo
             files = {sf.DOC: sf.TEXT.encode(), sf.WITNESS: b'Axiom Z holds in the witness text.\n'}
-            for m in ('line_patch.py', 'artifact_hash.py', 'a1exit_sitemap.py', 'python_frozen_replay.py'):
+            for m in ('line_patch.py', 'artifact_hash.py', 'a1exit_sitemap.py', 'python_frozen_replay.py',
+                      'declared_sitemap.py'):
                 files[sf.AD + m] = sf.module_bytes(m)
             self.pin = self.repo.derive(E, files, parents=[E], subject='S11-2c synthetic pin over E')
             self.m1 = self.repo.derive(self.pin, {'syn/note.txt': b'merge one\n'}, parents=[self.pin],
@@ -883,7 +884,11 @@ def retired_lines(a, *, fixed=False):
 
 def v3_countercontrol(a, retired):
     """Both directions: under item 7 without --final the retired lines are REVIEW, with --final FAIL."""
-    code, res, t = a.run(['terms', '--commit', H, '--base', H, '--ledger', LEDGER, '--check', 'item7'],
+    # the ledger the configuration names (its adapters.ledger path, read at the configuration's commit); the historical
+    # path at P is refused as SOURCE_CHANGED when the configuration's ledger is the representative copy
+    led = json.loads(a.repo.read(a.crev, a.cpath))['adapters']['ledger']
+    ledger = '%s:%s' % (led.get('commit') or a.crev, led['path'])
+    code, res, t = a.run(['terms', '--commit', H, '--base', H, '--ledger', ledger, '--check', 'item7'],
                          control={'without_allow_rules': True})
     rv = {(i['file'], i['line']) for i in res.get('items', []) if i['class'] == 'unclassified'}
     return {'passed': all(x in rv for x in retired) and code == 20,

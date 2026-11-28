@@ -654,7 +654,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/a1_controls.py",
-    "blob_sha256": "847ec495878a6ce18476e158a166d2b0452361a1fa51e88ff4e1c8dffd7ebb20"
+    "blob_sha256": "aff78ed7129f33aea4ee1ce256be9866ad1e59289907ba37df328466b3989c91"
    },
    {
     "path": "tools/ledger_coverage/adapters/a1exit_exact_edit.py",
@@ -730,7 +730,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/obl29_controls.py",
-    "blob_sha256": "acd89d203396b372239c2023d20aa8d8f1592da5832896e84a7f3436be5ed3b6"
+    "blob_sha256": "0e315fa224662028c1384c8ac4dd7212e9238fa1a183e07742bd12bd800c2877"
    },
    {
     "path": "tools/ledger_coverage/adapters/postfreeze_controls.py",
