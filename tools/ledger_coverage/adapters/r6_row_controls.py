@@ -815,10 +815,89 @@ def review_schema(r, check, rec):
           'configuration ERROR CONFIG_INVALID', got, holds, cases=cases)
 
 
+RS_CASES = [
+    'a record that conforms to every key table of R6.RECON.30 and to the conditions stated beside them (positive)',
+    'countercase: changes_decisions_on_X missing, null, {} or ""',
+    'countercase: an offset written 5.0, or true, in a splice, a protected range or a resolution',
+    'countercase: a splice translation "shift"',
+    'countercase: a record of schema oi-reconciliation/1 read by the run',
+    'countercase: two entries with one path',
+    'countercase: an entry whose splices list holds an element for a splice the ledger does not have for the path',
+    "countercase: an entry whose splices list holds the path's splices in another order than the ledger's",
+    'countercase: a splice translation given as an integer other than start_M - start_H',
+    "an equal-length change on M before a splice, the splice's translation 0 (positive)",
+    'countercase: the same change with translation "identity" (the prefix agreement fails)']
+RS_NOT_BUILT = [
+    'a review record, a reassessment, an edit-id migration record and a side-change class record, each conforming to '
+    'its key tables of R6.RECON.31, R6.RECON.32 and R6.RECON.34 (positive, one record per kind)',
+    'countercase (conformance mutants): each mutant of CONFORMANCE-MUTANTS.json (sha256 '
+    '2420f2042525b99fcc615d174257d6395535dc6712893991787738f014f4a486), applied (R6.RECON.29) to the positive record '
+    'of its kind, run separately and recorded with its id (table, key path, violation); the recorded ids equal the '
+    'list']
+RS_EDITS = [('# synthetic', ['# synthetic', '', 'Preface line one.']),
+            ('Intro to the list:', ['Intro to the list, revised:'])]
+
+
+def recon_schema(r, check, rec):
+    """The drafted reconciliation record of a two-splice ledger (the post-freeze world with two edits), and each
+    countercase applied to it, one op C run per case. The records of the other kinds and the 950 conformance mutants
+    are not built here: those two cases are not run, and the control fails until they are."""
+    pfc = _pfc()
+    got, cases = {}, []
+
+    def run(case, mutate=None, world=None):
+        w = world or pfc.World(r, edits=RS_EDITS)
+        doc = w.record()
+        if mutate:
+            mutate(doc)
+        rev, path, _ = w.standard(doc)
+        code, res = w.run(['%s:%s' % (rev, path)])
+        got[case] = {'exit': code, 'classes': classes(res), 'failed': _failed(res),
+                     'disposition': _disposition(res, sf.DOC)}
+        cases.append((case, {}))
+        return res
+
+    def splice(doc, k=0):
+        return doc['paths'][0]['splices'][k]
+    run(RS_CASES[0])
+    run(RS_CASES[1], lambda d: d.pop('changes_decisions_on_X'))
+    run(RS_CASES[2], lambda d: splice(d, 1).update(end_H=float(splice(d, 1)['end_H'])))
+    run(RS_CASES[3], lambda d: splice(d).update(translation='shift'))
+    run(RS_CASES[4], lambda d: d.update(schema='oi-reconciliation/1'))
+    run(RS_CASES[5], lambda d: d['paths'].append(copy.deepcopy(d['paths'][0])))
+    run(RS_CASES[6], lambda d: d['paths'][0]['splices'].append(dict(splice(d, 1), id='E9')))
+    run(RS_CASES[7], lambda d: d['paths'][0]['splices'].reverse())
+    run(RS_CASES[8], lambda d: splice(d, 1).update(translation=7))
+    # an equal-length change on M before the second splice ('# synthetic' -> '# SYNTHETIC')
+
+    def eq_world():
+        w = pfc.World(r, edits=RS_EDITS[1:])
+        h = w.repo.read(w.syn.H, sf.DOC)
+        w.M = w.repo.derive(w.syn.H, {sf.DOC: h.replace(b'# synthetic', b'# SYNTHETIC')}, parents=[w.syn.H],
+                            subject='an equal-length change on main before the splice')
+        return w
+    run(RS_CASES[9], lambda d: splice(d).update(translation=0), world=eq_world())
+    run(RS_CASES[10], lambda d: splice(d).update(translation='identity'), world=eq_world())
+    bad = RS_CASES[1:9]
+    holds = (not {'base-drift', 'record-invalid'} & set(got[RS_CASES[0]]['classes']) and
+             all({'base-drift', 'record-invalid'} <= set(got[c]['classes']) for c in bad[:-1]) and
+             'base-drift' in got[RS_CASES[8]]['classes'] and 'RC5' in got[RS_CASES[8]]['failed'] and
+             got[RS_CASES[9]]['disposition'] == 'reconciled, category 1' and
+             not {'base-drift', 'record-invalid'} & set(got[RS_CASES[9]]['classes']) and
+             'RC5' in got[RS_CASES[10]]['failed'])
+    got['not run (fixture not built)'] = RS_NOT_BUILT
+    check('RECON-SCHEMA', 'R6.RECON.29-34 key tables of the reconciliation record', 'positives clean; each '
+          'countercase record-invalid and base-drift (RC5 for a wrong translation); the other kinds and the '
+          'conformance mutants run', got, False if RS_NOT_BUILT else holds, cases=cases,
+          attested={RS_CASES[9]: {'equals': "the path's disposition is reconciled, category 1"
+                                  if got[RS_CASES[9]]['disposition'] == 'reconciled, category 1'
+                                  else got[RS_CASES[9]]['disposition']}})
+
+
 GROUPS = [('CTX-INDICATOR', ctx_indicator), ('HP-SEMCLASS', hp_semclass), ('HP-RECORDS', hp_records),
           ('OUT-EXPLAIN', out_explain), ('REPRO-PYVER', repro_pyver),
           ('CONFIG-REFS', config_refs), ('LC-7', lc7), ('DELEG-RECDIR', deleg_recdir),
           ('HIT-REPLACEMENT', hit_replacement), ('RECON-FIELDS', recon_fields),
-          ('REVIEW-SCHEMA', review_schema)]
+          ('REVIEW-SCHEMA', review_schema), ('RECON-SCHEMA', recon_schema)]
 IDS = [g[0] for g in GROUPS]
 
