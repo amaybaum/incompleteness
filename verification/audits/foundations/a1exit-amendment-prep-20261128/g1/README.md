@@ -1,4 +1,4 @@
-# DRAFT: the G1 amendment of the frozen A1 plan (not the plan commit; not adopted, not reviewed)
+# DRAFT: the G1 amendment of the frozen A1 plan (not the plan commit; not adopted)
 
 This directory drafts the amendment that owner decision G1 authorizes (#1477 comment 7243278198, `amaybaum`,
 2026-11-28T17:46:36Z). It amends the frozen plan P = `4c79be642ca631573f06b444903be75ec4f5e2b6` at
@@ -67,3 +67,11 @@ H, 0 validation findings.
 9. **Gap 8, the docstring.** `preserve_check.py`'s docstring says "four coverage entries". Correcting it would change
    the checker, so §32.4 governs instead and the docstring is left as it is. Point 1 may reopen this.
 10. **Pins.** The `edits.json` and `ledger.json` pins in §32.10 are PENDING until D2. The checker pins equal §31.31's.
+
+## Independent review
+
+The draft at `c20f1fb412815d587663f3990874422beb7692ca` was reviewed independently: verdict ACCEPT-WITH-NITS, review
+`evidence/reviews-20261128/g1-amendment-review.md` on branch `tools/a1-evidence-reviews-20261128`, sha256
+`20ca8f266486197f37c27ae1a37bbec7f60b022a06723bb49c8aa539d09aa45a`. Its corrections C1–C6 are applied in
+`S32-PROPOSED.md` and `PREREG-s32.diff`. It rules points 2 and 6–10 fine as drafted, and points 1 and 3–5 a
+verification gap needing an owner decision: P's frozen checkers cannot return PASS at H without a scoped correction.
