@@ -1,0 +1,466 @@
+{
+ "_PROVISIONAL": "Draft site entries for hp.json (R6.HP.4), for the sites whose region changes on a first-parent merge after 53c6601a, computed at main 9be526b6 by an independent restatement of the R6.HP.2 walk. Not a record: no author, no review, not admitted. Steps on E..53c6601a are included for each site because R6.HP.6 compares the whole walk. Every PENDING value waits on the final H, the re-based ledger or the reviewer.",
+ "schema": "oi-hp-adjudication/1",
+ "sites": [
+  {
+   "site_id": "PENDING-site-id (site-map index 87: book/The-Incompleteness-of-Observation-FULL.md line 2451 at E)",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "steps": [
+    {
+     "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+     "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+     "position": 34,
+     "pre_sha256": "4f03d950b6e61f8de3db511d6a6d82e0a95784c90ba881a0f332ebb76f64ae4c",
+     "post_sha256": "05ef60e7c1f8288b1c870dd95c49a9ffb915932a7981d99f52e53f957fa085d3"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1591"
+   ],
+   "row": "X-46",
+   "code": "ptr",
+   "owner": "final deletion",
+   "region_shared_with": [],
+   "own_lines": [
+    "05ef60e7c1f8288b1c870dd95c49a9ffb915932a7981d99f52e53f957fa085d3"
+   ],
+   "semantic_classification": "PROVISIONAL: #1591 rewrites the Level G2 description (structural content derived for the lattice realization under the construction inputs of Chapters 5-6) and removes the count of six properties. The G1 clause \"with the open hypothesis A1 (finite substratum)\" is unchanged and remains a retirement site. The step adds no finiteness premise.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 89: book/The-Incompleteness-of-Observation-FULL.md line 2521 at E)",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "steps": [
+    {
+     "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+     "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+     "position": 34,
+     "pre_sha256": "6a28e1dcab7dbf4650083f5753ec4db83f24a7c7000ea2003047446dc3c5371e",
+     "post_sha256": "400b986ad1be4e86e8ff0d7c1e3c86b2df9be6767f52aa7f3767a31493f44294"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1591"
+   ],
+   "row": "X-46",
+   "code": "ptr",
+   "owner": "final deletion",
+   "region_shared_with": [],
+   "own_lines": [
+    "89df319b8f0c331557264aa2a8bbcdc3beead2c219b897a6c453758156cf5f60",
+    "5e80f592ba12c0e547f09776567a1b14d59f9b828446f4b041228b6caf6bd32f",
+    "be8fe78d7e9aac7bfa2038855239b552a52efa3ad092efc4f389b887b57579d5"
+   ],
+   "semantic_classification": "PROVISIONAL: #1591 replaces the membership definition by six structural properties with three kinds of commitments, finiteness among them as \"a sufficient condition used only by the results that name it\"; the Finiteness paragraph gains the qualifier \"exact-return form of the\" recurrence route and the near-return condition as a weaker sufficient condition; a C4 paragraph is added. Finiteness is stated as a scoped sufficient condition, not as a posit. The sentence \"the open hypothesis A1, not adopted\" is unchanged and remains a retirement site.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 94: book/The-Incompleteness-of-Observation-FULL.md line 2711 at E)",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "steps": [
+    {
+     "commit": "4c3ad0796b578c6258d5aae58c9502d5155d74dc",
+     "parent": "e2e2a623265187a28ebec604ab8bcc672742888f",
+     "position": 20,
+     "pre_sha256": "f82be207c32b60faca4798f24d803d6667e3948350fc0b73debf0310d787b462",
+     "post_sha256": "5dfddd9d43a013ab8aae0b804594ac67866b65ebe65e16f478e8479a02ebe377"
+    },
+    {
+     "commit": "38f018c0c240df8a8bfa21d8a276dc6b65d98b6a",
+     "parent": "02b8e20839d4700de721f8427b3fe9f3c746b71f",
+     "position": 28,
+     "pre_sha256": "5dfddd9d43a013ab8aae0b804594ac67866b65ebe65e16f478e8479a02ebe377",
+     "post_sha256": "f82be207c32b60faca4798f24d803d6667e3948350fc0b73debf0310d787b462"
+    },
+    {
+     "commit": "eb3a69f402e9dcbe50f47e916b45c2b72772553b",
+     "parent": "b6c6b80bbd4a878452e54759cc85f16c9ffb72da",
+     "position": 30,
+     "pre_sha256": "f82be207c32b60faca4798f24d803d6667e3948350fc0b73debf0310d787b462",
+     "post_sha256": "5dfddd9d43a013ab8aae0b804594ac67866b65ebe65e16f478e8479a02ebe377"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1560",
+    "#1580",
+    "#1582"
+   ],
+   "row": "-",
+   "code": "none",
+   "owner": "none",
+   "region_shared_with": [],
+   "own_lines": [
+    "bdb057875c0d8935796afef3d232ba57bc9b85e0644d660047e77f5b18e1d445",
+    "8494b16745eb62d5f5e6e849bb97a4e3f5c212ac0ec9b0c35d53e04633aa50d2",
+    "452f6edb37b17b72b5cec641bde1fe34e20414ad8c545af1e1984facacfa9f90"
+   ],
+   "semantic_classification": "PROVISIONAL: #1560 rewrites the CLPW paragraph (renormalized entropy; the full matrix algebra as the exact finite observable algebra; the operational limits of the stated observer); #1580 reverts it byte for byte; #1582 reapplies it. \"finite\" here qualifies a matrix algebra, not the substratum. No finiteness premise about the substratum is added.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 130: book/The-Incompleteness-of-Observation-FULL.md line 5268 at E)",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "steps": [
+    {
+     "commit": "0cd5d5bfb4f6641c8b08706c4eb636ee730ebbf0",
+     "parent": "1c7eedc402eafd2bac654484fa790874a33f444d",
+     "position": 3,
+     "pre_sha256": "e81659bc654b90af2f4008937db3b5880ca700c4860096fb77272383a0e9e962",
+     "post_sha256": "f78a6dad79a99a76aa37a5c43087baa1358510c83ffed9dcfa33fdc591e28130"
+    },
+    {
+     "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+     "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+     "position": 34,
+     "pre_sha256": "f78a6dad79a99a76aa37a5c43087baa1358510c83ffed9dcfa33fdc591e28130",
+     "post_sha256": "04b5e937ce4c9b699061edb272c42c28c65dceea7a1fe7a6edf51045c964ddd3"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1591"
+   ],
+   "row": "X-40",
+   "code": "unit",
+   "owner": "Q1 corrections (Step 2)",
+   "region_shared_with": [],
+   "own_lines": [
+    "04b5e937ce4c9b699061edb272c42c28c65dceea7a1fe7a6edf51045c964ddd3"
+   ],
+   "semantic_classification": "PROVISIONAL: #1591 replaces \"(one of the framework's six structural properties of the bijection)\" with \"(an assumption about the initial state, beyond the empirical isotropy input E4, which concerns the dynamics)\". The finite periodic quotient is a qualified case of A4, unchanged. No finiteness content is added or removed.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 131: book/The-Incompleteness-of-Observation-FULL.md line 5282 at E)",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "steps": [
+    {
+     "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+     "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+     "position": 34,
+     "pre_sha256": "fc180b48633cd22af5332adab1e3b74d9e49134ba8dd2ebd79e2cc110faec4d4",
+     "post_sha256": "494157ed655de7a1f010a794e5338cb216d517e3e08fdb5940263c90a7def3f8"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1591"
+   ],
+   "row": "X-01",
+   "code": "ptr",
+   "owner": "final deletion",
+   "region_shared_with": [],
+   "own_lines": [
+    "494157ed655de7a1f010a794e5338cb216d517e3e08fdb5940263c90a7def3f8"
+   ],
+   "semantic_classification": "PROVISIONAL: #1591 removes \"together with the open hypothesis A1 of finiteness\" (the clause D184/D185 delete) and replaces the six-properties count with the reconstruction's model-class assumptions and construction inputs. The step removes the A1 pointer; the region carries no finiteness premise afterwards.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 295: book/ch09-universality.md line 36 at E)",
+   "file": "book/ch09-universality.md",
+   "steps": [
+    {
+     "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+     "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+     "position": 34,
+     "pre_sha256": "4f03d950b6e61f8de3db511d6a6d82e0a95784c90ba881a0f332ebb76f64ae4c",
+     "post_sha256": "05ef60e7c1f8288b1c870dd95c49a9ffb915932a7981d99f52e53f957fa085d3"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1591"
+   ],
+   "row": "X-46",
+   "code": "ptr",
+   "owner": "final deletion",
+   "region_shared_with": [],
+   "own_lines": [
+    "05ef60e7c1f8288b1c870dd95c49a9ffb915932a7981d99f52e53f957fa085d3"
+   ],
+   "semantic_classification": "PROVISIONAL: #1591 rewrites the Level G2 description (structural content derived for the lattice realization under the construction inputs of Chapters 5-6) and removes the count of six properties. The G1 clause \"with the open hypothesis A1 (finite substratum)\" is unchanged and remains a retirement site. The step adds no finiteness premise.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 297: book/ch09-universality.md line 106 at E)",
+   "file": "book/ch09-universality.md",
+   "steps": [
+    {
+     "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+     "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+     "position": 34,
+     "pre_sha256": "6a28e1dcab7dbf4650083f5753ec4db83f24a7c7000ea2003047446dc3c5371e",
+     "post_sha256": "400b986ad1be4e86e8ff0d7c1e3c86b2df9be6767f52aa7f3767a31493f44294"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1591"
+   ],
+   "row": "X-46",
+   "code": "ptr",
+   "owner": "final deletion",
+   "region_shared_with": [],
+   "own_lines": [
+    "89df319b8f0c331557264aa2a8bbcdc3beead2c219b897a6c453758156cf5f60",
+    "5e80f592ba12c0e547f09776567a1b14d59f9b828446f4b041228b6caf6bd32f",
+    "be8fe78d7e9aac7bfa2038855239b552a52efa3ad092efc4f389b887b57579d5"
+   ],
+   "semantic_classification": "PROVISIONAL: #1591 replaces the membership definition by six structural properties with three kinds of commitments, finiteness among them as \"a sufficient condition used only by the results that name it\"; the Finiteness paragraph gains the qualifier \"exact-return form of the\" recurrence route and the near-return condition as a weaker sufficient condition; a C4 paragraph is added. Finiteness is stated as a scoped sufficient condition, not as a posit. The sentence \"the open hypothesis A1, not adopted\" is unchanged and remains a retirement site.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 302: book/ch09-universality.md line 296 at E)",
+   "file": "book/ch09-universality.md",
+   "steps": [
+    {
+     "commit": "4c3ad0796b578c6258d5aae58c9502d5155d74dc",
+     "parent": "e2e2a623265187a28ebec604ab8bcc672742888f",
+     "position": 20,
+     "pre_sha256": "f82be207c32b60faca4798f24d803d6667e3948350fc0b73debf0310d787b462",
+     "post_sha256": "5dfddd9d43a013ab8aae0b804594ac67866b65ebe65e16f478e8479a02ebe377"
+    },
+    {
+     "commit": "38f018c0c240df8a8bfa21d8a276dc6b65d98b6a",
+     "parent": "02b8e20839d4700de721f8427b3fe9f3c746b71f",
+     "position": 28,
+     "pre_sha256": "5dfddd9d43a013ab8aae0b804594ac67866b65ebe65e16f478e8479a02ebe377",
+     "post_sha256": "f82be207c32b60faca4798f24d803d6667e3948350fc0b73debf0310d787b462"
+    },
+    {
+     "commit": "eb3a69f402e9dcbe50f47e916b45c2b72772553b",
+     "parent": "b6c6b80bbd4a878452e54759cc85f16c9ffb72da",
+     "position": 30,
+     "pre_sha256": "f82be207c32b60faca4798f24d803d6667e3948350fc0b73debf0310d787b462",
+     "post_sha256": "5dfddd9d43a013ab8aae0b804594ac67866b65ebe65e16f478e8479a02ebe377"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1560",
+    "#1580",
+    "#1582"
+   ],
+   "row": "-",
+   "code": "none",
+   "owner": "none",
+   "region_shared_with": [],
+   "own_lines": [
+    "bdb057875c0d8935796afef3d232ba57bc9b85e0644d660047e77f5b18e1d445",
+    "8494b16745eb62d5f5e6e849bb97a4e3f5c212ac0ec9b0c35d53e04633aa50d2",
+    "452f6edb37b17b72b5cec641bde1fe34e20414ad8c545af1e1984facacfa9f90"
+   ],
+   "semantic_classification": "PROVISIONAL: #1560 rewrites the CLPW paragraph (renormalized entropy; the full matrix algebra as the exact finite observable algebra; the operational limits of the stated observer); #1580 reverts it byte for byte; #1582 reapplies it. \"finite\" here qualifies a matrix algebra, not the substratum. No finiteness premise about the substratum is added.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 338: book/ch19-open-problems.md line 198 at E)",
+   "file": "book/ch19-open-problems.md",
+   "steps": [
+    {
+     "commit": "0cd5d5bfb4f6641c8b08706c4eb636ee730ebbf0",
+     "parent": "1c7eedc402eafd2bac654484fa790874a33f444d",
+     "position": 3,
+     "pre_sha256": "e81659bc654b90af2f4008937db3b5880ca700c4860096fb77272383a0e9e962",
+     "post_sha256": "f78a6dad79a99a76aa37a5c43087baa1358510c83ffed9dcfa33fdc591e28130"
+    },
+    {
+     "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+     "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+     "position": 34,
+     "pre_sha256": "f78a6dad79a99a76aa37a5c43087baa1358510c83ffed9dcfa33fdc591e28130",
+     "post_sha256": "04b5e937ce4c9b699061edb272c42c28c65dceea7a1fe7a6edf51045c964ddd3"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1591"
+   ],
+   "row": "X-40",
+   "code": "unit",
+   "owner": "Q1 corrections (Step 2)",
+   "region_shared_with": [],
+   "own_lines": [
+    "04b5e937ce4c9b699061edb272c42c28c65dceea7a1fe7a6edf51045c964ddd3"
+   ],
+   "semantic_classification": "PROVISIONAL: #1591 replaces \"(one of the framework's six structural properties of the bijection)\" with \"(an assumption about the initial state, beyond the empirical isotropy input E4, which concerns the dynamics)\". The finite periodic quotient is a qualified case of A4, unchanged. No finiteness content is added or removed.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 339: book/ch19-open-problems.md line 212 at E)",
+   "file": "book/ch19-open-problems.md",
+   "steps": [
+    {
+     "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+     "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+     "position": 34,
+     "pre_sha256": "fc180b48633cd22af5332adab1e3b74d9e49134ba8dd2ebd79e2cc110faec4d4",
+     "post_sha256": "494157ed655de7a1f010a794e5338cb216d517e3e08fdb5940263c90a7def3f8"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1591"
+   ],
+   "row": "X-01",
+   "code": "ptr",
+   "owner": "final deletion",
+   "region_shared_with": [],
+   "own_lines": [
+    "494157ed655de7a1f010a794e5338cb216d517e3e08fdb5940263c90a7def3f8"
+   ],
+   "semantic_classification": "PROVISIONAL: #1591 removes \"together with the open hypothesis A1 of finiteness\" (the clause D184/D185 delete) and replaces the six-properties count with the reconstruction's model-class assumptions and construction inputs. The step removes the A1 pointer; the region carries no finiteness premise afterwards.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 457: papers/Main.md line 356 at E)",
+   "file": "papers/Main.md",
+   "steps": [
+    {
+     "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+     "parent": "a8d4ab969e274dc6ba25cbc6021da909d5aec814",
+     "position": 44,
+     "pre_sha256": "20dada89dfd07c38f7b0e15538a47494b687a163e1f2ea6ddab3c50fdac60d3d",
+     "post_sha256": "57b04cc0e0a5bed504aaf1d503a418283c95be70e84b4e727f4c35ff9e96bb88"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1606"
+   ],
+   "row": "X-20",
+   "code": "unit",
+   "owner": "R1/R2 scoping",
+   "region_shared_with": [],
+   "own_lines": [
+    "57b04cc0e0a5bed504aaf1d503a418283c95be70e84b4e727f4c35ff9e96bb88"
+   ],
+   "semantic_classification": "PROVISIONAL: #1606 deletes \", and it is narrower than earlier versions of this paper claimed\". No finiteness content changes; the finite-horizon equivalence is unchanged.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 527: papers/SM.md line 14 at E)",
+   "file": "papers/SM.md",
+   "steps": [
+    {
+     "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+     "parent": "a8d4ab969e274dc6ba25cbc6021da909d5aec814",
+     "position": 44,
+     "pre_sha256": "42482f492d6a7824b3ad40037059fefb3e3f8e34fd6eac195ce87aeb0267905d",
+     "post_sha256": "eb6b78e1311487e03461d6bf05da9af77a2d0ad0f836f285f7bc48ec317101be"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1606"
+   ],
+   "row": "X-47",
+   "code": "unit",
+   "owner": "regression audit (#1468)",
+   "region_shared_with": [],
+   "own_lines": [
+    "0b7d26f1f73d7887f0713ee889e372549bd9ccaf26a61eddebb63e6d2135363e",
+    "596f4162a52f315b2ad0fa53fd30a2769d02a41ed7439123790966eee4ceb5cd"
+   ],
+   "semantic_classification": "PROVISIONAL: #1606 replaces \"compression and interpretation,\" with \"interpretation (the $\\leq n^3$ bound standing as the source's own result),\". No finiteness content changes.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 591: papers/Structure.md line 206 at E)",
+   "file": "papers/Structure.md",
+   "steps": [
+    {
+     "commit": "ebf190ae1b11d9939501dffda2bba6a254b16cd8",
+     "parent": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+     "position": 45,
+     "pre_sha256": "d76c2bdbb9482763a5dc4d3e0736398a6764ec2d82e06e78712608925567fc44",
+     "post_sha256": "884cc2118c82b7965a47bc2e5014bdafb190b5caeee3f5e6b26fa456ad657acf"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1607"
+   ],
+   "row": "X-46",
+   "code": "ptr",
+   "owner": "final deletion",
+   "region_shared_with": [],
+   "own_lines": [
+    "884cc2118c82b7965a47bc2e5014bdafb190b5caeee3f5e6b26fa456ad657acf"
+   ],
+   "semantic_classification": "PROVISIONAL: #1607 replaces \"(iii) deep-sector enlargement/reduction;\" with \"(iii) decoupled ancillary enlargement/reduction (Theorem 24(iii));\". No finiteness content changes in this region; the sentence's \"satisfying A1-A6\" clause is unchanged and remains a retirement site.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 647: papers/Structure.md line 1249 at E)",
+   "file": "papers/Structure.md",
+   "steps": [
+    {
+     "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+     "parent": "a8d4ab969e274dc6ba25cbc6021da909d5aec814",
+     "position": 44,
+     "pre_sha256": "0a39fb6c2a6e6d7ed5f23381613e0008d0d8ebbea9f7ed8a06a14a2e1caf754b",
+     "post_sha256": "a5fa84f8508d7eb42e3316b96bb7ff6829132f9a1b1e5ea1eb8ac0058c24ff6b"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1606"
+   ],
+   "row": "-",
+   "code": "none",
+   "owner": "none",
+   "region_shared_with": [],
+   "own_lines": [
+    "a5fa84f8508d7eb42e3316b96bb7ff6829132f9a1b1e5ea1eb8ac0058c24ff6b"
+   ],
+   "semantic_classification": "PROVISIONAL: #1606 deletes \"the compressed form and\". No finiteness content changes.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  },
+  {
+   "site_id": "PENDING-site-id (site-map index 653: papers/Substratum.md line 60 at E)",
+   "file": "papers/Substratum.md",
+   "steps": [
+    {
+     "commit": "ebf190ae1b11d9939501dffda2bba6a254b16cd8",
+     "parent": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+     "position": 45,
+     "pre_sha256": "755d34d945c195c7fc8e2723e7c2a17fb783a383f37ef7a84bae4f24ee19669a",
+     "post_sha256": "1365286ea36563c1e48bb472dc9bac878738f327bc5ff0e53d224a007b45689e"
+    }
+   ],
+   "steps_after_53c6601a": [
+    "#1607"
+   ],
+   "row": "-",
+   "code": "none",
+   "owner": "none",
+   "region_shared_with": [],
+   "own_lines": [
+    "1365286ea36563c1e48bb472dc9bac878738f327bc5ff0e53d224a007b45689e"
+   ],
+   "semantic_classification": "PROVISIONAL: #1607 deletes \"finite\" in \"Theorem 24(iii)'s independently prepared finite decoupled enlargement\", aligning the summary with Theorem 24(iii)'s enlargement of any cardinality. The step removes a finiteness qualifier and adds none.",
+   "splice_attribution": "PENDING (H..X splices of the ledger re-based at the final H)",
+   "hit_classifications": "PENDING (profile hits in the final region at the final H)",
+   "context": "PENDING (required only where sec. 6 marks the site and its context changed in E..H)"
+  }
+ ]
+}

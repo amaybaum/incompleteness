@@ -1,0 +1,429 @@
+[
+ {
+  "commit": "4c3ad0796b578c6258d5aae58c9502d5155d74dc",
+  "first_parent": "e2e2a623265187a28ebec604ab8bcc672742888f",
+  "subject": "Merge pull request #1560 from amaybaum/corrections/i1558-manuscript-20261125",
+  "pr": "1560",
+  "files_changed": 14,
+  "corpus_files": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/appendix-c-objections.md",
+   "book/ch01-observation.md",
+   "book/ch07-gravity.md",
+   "book/ch09-universality.md",
+   "book/ch18-beyond.md",
+   "papers/Main.md",
+   "papers/SM.md",
+   "papers/Substratum.md"
+  ],
+  "ledgered_files_changed": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/appendix-c-objections.md",
+   "book/ch01-observation.md",
+   "book/ch07-gravity.md",
+   "book/ch09-universality.md",
+   "book/ch18-beyond.md",
+   "papers/Main.md",
+   "papers/SM.md",
+   "papers/Substratum.md"
+  ],
+  "other_files": [
+   "book/The-Incompleteness-of-Observation-FULL.tex",
+   "papers/Main.tex",
+   "papers/SM.tex",
+   "papers/Substratum.tex",
+   "verification/audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-result.json"
+  ],
+  "edit_old_removed": [],
+  "edit_old_restored": [],
+  "pattern_hits_added": [
+   "finit"
+  ],
+  "pattern_hits_removed": [
+   "finit"
+  ],
+  "hp_site_steps": [
+   [
+    94,
+    "book/The-Incompleteness-of-Observation-FULL.md",
+    2711,
+    "-",
+    "none"
+   ],
+   [
+    302,
+    "book/ch09-universality.md",
+    296,
+    "-",
+    "none"
+   ]
+  ]
+ },
+ {
+  "commit": "38f018c0c240df8a8bfa21d8a276dc6b65d98b6a",
+  "first_parent": "02b8e20839d4700de721f8427b3fe9f3c746b71f",
+  "subject": "Merge pull request #1580 from amaybaum/revert/1560-ledger-20261126",
+  "pr": "1580",
+  "files_changed": 14,
+  "corpus_files": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/appendix-c-objections.md",
+   "book/ch01-observation.md",
+   "book/ch07-gravity.md",
+   "book/ch09-universality.md",
+   "book/ch18-beyond.md",
+   "papers/Main.md",
+   "papers/SM.md",
+   "papers/Substratum.md"
+  ],
+  "ledgered_files_changed": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/appendix-c-objections.md",
+   "book/ch01-observation.md",
+   "book/ch07-gravity.md",
+   "book/ch09-universality.md",
+   "book/ch18-beyond.md",
+   "papers/Main.md",
+   "papers/SM.md",
+   "papers/Substratum.md"
+  ],
+  "other_files": [
+   "book/The-Incompleteness-of-Observation-FULL.tex",
+   "papers/Main.tex",
+   "papers/SM.tex",
+   "papers/Substratum.tex",
+   "verification/audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-result.json"
+  ],
+  "edit_old_removed": [],
+  "edit_old_restored": [],
+  "pattern_hits_added": [
+   "finit"
+  ],
+  "pattern_hits_removed": [
+   "finit"
+  ],
+  "hp_site_steps": [
+   [
+    94,
+    "book/The-Incompleteness-of-Observation-FULL.md",
+    2711,
+    "-",
+    "none"
+   ],
+   [
+    302,
+    "book/ch09-universality.md",
+    296,
+    "-",
+    "none"
+   ]
+  ]
+ },
+ {
+  "commit": "eb3a69f402e9dcbe50f47e916b45c2b72772553b",
+  "first_parent": "b6c6b80bbd4a878452e54759cc85f16c9ffb72da",
+  "subject": "Merge pull request #1582 from amaybaum/reapply/1560-witten-20261126",
+  "pr": "1582",
+  "files_changed": 14,
+  "corpus_files": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/appendix-c-objections.md",
+   "book/ch01-observation.md",
+   "book/ch07-gravity.md",
+   "book/ch09-universality.md",
+   "book/ch18-beyond.md",
+   "papers/Main.md",
+   "papers/SM.md",
+   "papers/Substratum.md"
+  ],
+  "ledgered_files_changed": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/appendix-c-objections.md",
+   "book/ch01-observation.md",
+   "book/ch07-gravity.md",
+   "book/ch09-universality.md",
+   "book/ch18-beyond.md",
+   "papers/Main.md",
+   "papers/SM.md",
+   "papers/Substratum.md"
+  ],
+  "other_files": [
+   "book/The-Incompleteness-of-Observation-FULL.tex",
+   "papers/Main.tex",
+   "papers/SM.tex",
+   "papers/Substratum.tex",
+   "verification/audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-result.json"
+  ],
+  "edit_old_removed": [],
+  "edit_old_restored": [],
+  "pattern_hits_added": [
+   "finit"
+  ],
+  "pattern_hits_removed": [
+   "finit"
+  ],
+  "hp_site_steps": [
+   [
+    94,
+    "book/The-Incompleteness-of-Observation-FULL.md",
+    2711,
+    "-",
+    "none"
+   ],
+   [
+    302,
+    "book/ch09-universality.md",
+    296,
+    "-",
+    "none"
+   ]
+  ]
+ },
+ {
+  "commit": "c31d739c02911faaa9612824c48977b39717de05",
+  "first_parent": "83e08bd9a1b3bd343e805316668cdb2b7e3cb0c0",
+  "subject": "Merge pull request #1589 from amaybaum/fix/sm1394-six-properties-20261126",
+  "pr": "1589",
+  "files_changed": 3,
+  "corpus_files": [
+   "papers/SM.md"
+  ],
+  "ledgered_files_changed": [
+   "papers/SM.md"
+  ],
+  "other_files": [
+   "papers/SM.pdf",
+   "papers/SM.tex"
+  ],
+  "edit_old_removed": [
+   "D402"
+  ],
+  "edit_old_restored": [],
+  "pattern_hits_added": [],
+  "pattern_hits_removed": [
+   "six structural"
+  ],
+  "hp_site_steps": []
+ },
+ {
+  "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+  "first_parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+  "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+  "pr": "1591",
+  "files_changed": 6,
+  "corpus_files": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/ch09-universality.md",
+   "book/ch19-open-problems.md"
+  ],
+  "ledgered_files_changed": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/ch09-universality.md",
+   "book/ch19-open-problems.md"
+  ],
+  "other_files": [
+   "book/The-Incompleteness-of-Observation-FULL.pdf",
+   "book/The-Incompleteness-of-Observation-FULL.tex",
+   "verification/audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-result.json"
+  ],
+  "edit_old_removed": [
+   "D184",
+   "D185",
+   "D255",
+   "D256",
+   "D404",
+   "D405",
+   "D406",
+   "D407",
+   "D408",
+   "D409"
+  ],
+  "edit_old_restored": [],
+  "pattern_hits_added": [
+   "A1",
+   "finit"
+  ],
+  "pattern_hits_removed": [
+   "A1",
+   "finit",
+   "six structural"
+  ],
+  "hp_site_steps": [
+   [
+    87,
+    "book/The-Incompleteness-of-Observation-FULL.md",
+    2451,
+    "X-46",
+    "ptr"
+   ],
+   [
+    89,
+    "book/The-Incompleteness-of-Observation-FULL.md",
+    2521,
+    "X-46",
+    "ptr"
+   ],
+   [
+    130,
+    "book/The-Incompleteness-of-Observation-FULL.md",
+    5268,
+    "X-40",
+    "unit"
+   ],
+   [
+    131,
+    "book/The-Incompleteness-of-Observation-FULL.md",
+    5282,
+    "X-01",
+    "ptr"
+   ],
+   [
+    295,
+    "book/ch09-universality.md",
+    36,
+    "X-46",
+    "ptr"
+   ],
+   [
+    297,
+    "book/ch09-universality.md",
+    106,
+    "X-46",
+    "ptr"
+   ],
+   [
+    338,
+    "book/ch19-open-problems.md",
+    198,
+    "X-40",
+    "unit"
+   ],
+   [
+    339,
+    "book/ch19-open-problems.md",
+    212,
+    "X-01",
+    "ptr"
+   ]
+  ]
+ },
+ {
+  "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+  "first_parent": "a8d4ab969e274dc6ba25cbc6021da909d5aec814",
+  "subject": "Merge pull request #1606: settled wording for the n^3 bound import (#924)",
+  "pr": "1606",
+  "files_changed": 6,
+  "corpus_files": [
+   "papers/Main.md",
+   "papers/SM.md",
+   "papers/Structure.md"
+  ],
+  "ledgered_files_changed": [
+   "papers/Main.md",
+   "papers/SM.md",
+   "papers/Structure.md"
+  ],
+  "other_files": [
+   "papers/Main.tex",
+   "papers/SM.tex",
+   "papers/Structure.tex"
+  ],
+  "edit_old_removed": [],
+  "edit_old_restored": [],
+  "pattern_hits_added": [
+   "finit"
+  ],
+  "pattern_hits_removed": [
+   "finit"
+  ],
+  "hp_site_steps": [
+   [
+    457,
+    "papers/Main.md",
+    356,
+    "X-20",
+    "unit"
+   ],
+   [
+    527,
+    "papers/SM.md",
+    14,
+    "X-47",
+    "unit"
+   ],
+   [
+    647,
+    "papers/Structure.md",
+    1249,
+    "-",
+    "none"
+   ]
+  ]
+ },
+ {
+  "commit": "ebf190ae1b11d9939501dffda2bba6a254b16cd8",
+  "first_parent": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+  "subject": "Merge pull request #1607: current generator names and Theorem 24(iii) scope (#979)",
+  "pr": "1607",
+  "files_changed": 13,
+  "corpus_files": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/ch02-substratum.md",
+   "book/ch04-methodology.md",
+   "book/ch14-quantum-computing.md",
+   "papers/Computation.md",
+   "papers/Methodology.md",
+   "papers/Structure.md",
+   "papers/Substratum.md"
+  ],
+  "ledgered_files_changed": [
+   "book/The-Incompleteness-of-Observation-FULL.md",
+   "book/ch02-substratum.md",
+   "book/ch04-methodology.md",
+   "papers/Computation.md",
+   "papers/Methodology.md",
+   "papers/Structure.md",
+   "papers/Substratum.md"
+  ],
+  "other_files": [
+   "book/The-Incompleteness-of-Observation-FULL.tex",
+   "papers/Computation.tex",
+   "papers/Methodology.tex",
+   "papers/Structure.tex",
+   "papers/Substratum.tex"
+  ],
+  "edit_old_removed": [
+   "D366",
+   "D369",
+   "D375",
+   "D376",
+   "D385",
+   "D386"
+  ],
+  "edit_old_restored": [],
+  "pattern_hits_added": [
+   "A1",
+   "finit"
+  ],
+  "pattern_hits_removed": [
+   "A1",
+   "finit"
+  ],
+  "hp_site_steps": [
+   [
+    591,
+    "papers/Structure.md",
+    206,
+    "X-46",
+    "ptr"
+   ],
+   [
+    653,
+    "papers/Substratum.md",
+    60,
+    "-",
+    "none"
+   ]
+  ]
+ }
+]
