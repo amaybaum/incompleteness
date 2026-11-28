@@ -1,0 +1,232 @@
+extra ids (not in r7 619): ['GV-CACHE-group', 'GV-group', 'O3-group', 'REPRO-PYVER-group'] [('FAIL', 'unexpected-id'), ('FAIL', 'unexpected-id'), ('FAIL', 'unexpected-id'), ('FAIL', 'unexpected-id')]
+r7 ids missing in final: []
+v1 extra ids: ['GV-CACHE-group', 'GV-group', 'O3-group'] [('FAIL', 'unexpected-id'), ('FAIL', 'unexpected-id'), ('FAIL', 'unexpected-id')]
+== vs V1 run3 e9d75a32 {('FAIL', 'PASS'): 14}
+  BLOCK-KEY: FAIL -> PASS []
+  CTX-INDICATOR: FAIL -> PASS []
+  FINDING-FORM: FAIL -> PASS []
+  FINDING-KEYS: FAIL -> PASS []
+  HP-RECORDS: FAIL -> PASS []
+  HP-SEMCLASS: FAIL -> PASS []
+  REASSESS-KEYS: FAIL -> PASS []
+  RECON-OVERLAP: FAIL -> PASS []
+  RT-M: FAIL -> PASS []
+  RTL2-BIND: FAIL -> PASS []
+  TT14: FAIL -> PASS []
+  VD2-HP-SEARCH: FAIL -> PASS []
+  VD3-CONTEXT: FAIL -> PASS []
+  VD3-COUNT: FAIL -> PASS []
+  same status, different findings: ['CONFIG-REFS', 'DELEG-RECDIR', 'FINDING-LINEAGE', 'HIT-REPLACEMENT', 'LC-7', 'OUT-ADAPTERS', 'OUT-EXPLAIN', 'RDIR-25', 'RECON-FIELDS', 'RECON-SCHEMA', 'REPRO-PYVER', 'REVIEW-SCHEMA', 'RT-SHIFT', 'SUPERSEDES-RESOLVE']
+== vs fixture-independent r7 67a38b20 {('FAIL', 'PASS'): 61, ('FAIL', 'NOT RUN'): 80, ('PASS', 'FAIL'): 18, ('NOT RUN', 'FAIL'): 1}
+  A10r: FAIL -> PASS []
+  A11r: FAIL -> NOT RUN []
+  A1r: FAIL -> PASS []
+  A2r: FAIL -> NOT RUN []
+  A3r: FAIL -> PASS []
+  A4r: FAIL -> NOT RUN []
+  A5r: FAIL -> NOT RUN []
+  A6r: FAIL -> PASS []
+  A7r: FAIL -> NOT RUN []
+  A8r: FAIL -> PASS []
+  A9r: FAIL -> NOT RUN []
+  CHAIN-REFUSAL: FAIL -> PASS []
+  EI11: PASS -> FAIL [declarative-mismatch,status-not-allowed]
+  EI14: NOT RUN -> FAIL [declarative-mismatch,status-not-allowed]
+  EI15: PASS -> FAIL [declarative-mismatch,status-not-allowed]
+  EI8: PASS -> FAIL [declarative-mismatch,raw-evidence-missing,status-not-allowed]
+  G1: FAIL -> NOT RUN []
+  G2: FAIL -> NOT RUN []
+  G3: FAIL -> NOT RUN []
+  G4: PASS -> FAIL [declarative-mismatch,status-not-allowed]
+  G5: PASS -> FAIL [declarative-mismatch,status-not-allowed]
+  G6: PASS -> FAIL [declarative-mismatch,status-not-allowed]
+  G9: PASS -> FAIL [declarative-mismatch,status-not-allowed]
+  GV-CACHE: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  GV-CACHE-AFTER-READ: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  GV-CACHE-IMMUTABLE: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  GV-CACHE-KEY: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  GV3: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  GV4: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  GV5: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  GV6: PASS -> FAIL [procedural-failed,status-not-allowed]
+  GV6-disk: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  K1-GRAPH: FAIL -> PASS []
+  L1: FAIL -> NOT RUN []
+  L2: FAIL -> NOT RUN []
+  L3: FAIL -> NOT RUN []
+  L4: FAIL -> NOT RUN []
+  M7: FAIL -> PASS []
+  M8: FAIL -> PASS []
+  M9: FAIL -> PASS []
+  N-W: FAIL -> NOT RUN []
+  N10: FAIL -> PASS []
+  N11: FAIL -> PASS []
+  N12: FAIL -> PASS []
+  N13: FAIL -> PASS []
+  N14: FAIL -> PASS []
+  N15: FAIL -> PASS []
+  N16: FAIL -> PASS []
+  N16-file: FAIL -> PASS []
+  N17: FAIL -> PASS []
+  N18: FAIL -> PASS []
+  N18-record: FAIL -> PASS []
+  N3: FAIL -> PASS []
+  N3-config-route: FAIL -> NOT RUN []
+  N4: FAIL -> PASS []
+  N5: FAIL -> PASS []
+  N6: FAIL -> PASS []
+  N7: FAIL -> PASS []
+  N8: FAIL -> PASS []
+  N9: FAIL -> PASS []
+  OUT-CONFINED: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  R18: FAIL -> PASS []
+  R19: FAIL -> PASS []
+  REP-BUILD: FAIL -> NOT RUN []
+  REPRO-PYVER: PASS -> FAIL [raw-evidence-missing,status-not-allowed]
+  RT-A: FAIL -> NOT RUN []
+  RT-C: FAIL -> NOT RUN []
+  RT-D: FAIL -> NOT RUN []
+  RT-D-gr58: FAIL -> NOT RUN []
+  RT-DR: FAIL -> NOT RUN []
+  RT-DR3W: FAIL -> PASS []
+  RT-E: FAIL -> NOT RUN []
+  RT-H0: FAIL -> NOT RUN []
+  RT-I7: FAIL -> PASS []
+  RT-L: FAIL -> NOT RUN []
+  RT-L2: FAIL -> NOT RUN []
+  RT-M: FAIL -> PASS []
+  RT-O9: FAIL -> NOT RUN []
+  RT-O9-L2: FAIL -> NOT RUN []
+  RT-T: FAIL -> NOT RUN []
+  RT-T0: FAIL -> NOT RUN []
+  RT-X: FAIL -> NOT RUN []
+  S11-1: FAIL -> PASS []
+  S11-10: FAIL -> PASS []
+  S11-11: FAIL -> NOT RUN []
+  S11-12: FAIL -> PASS []
+  S11-13: FAIL -> PASS []
+  S11-14: FAIL -> NOT RUN []
+  S11-2: FAIL -> NOT RUN []
+  S11-2a: FAIL -> NOT RUN []
+  S11-2b: FAIL -> PASS []
+  S11-2c: FAIL -> PASS []
+  S11-3: FAIL -> NOT RUN []
+  S11-4: FAIL -> NOT RUN []
+  S11-5: FAIL -> PASS []
+  S11-56: FAIL -> NOT RUN []
+  S11-57a: FAIL -> PASS []
+  S11-57b: FAIL -> PASS []
+  S11-57c: FAIL -> PASS []
+  S11-57d: FAIL -> PASS []
+  S11-58a-f: FAIL -> PASS []
+  S11-58g: FAIL -> PASS []
+  S11-58h: FAIL -> PASS []
+  S11-58i: FAIL -> PASS []
+  S11-58j: FAIL -> PASS []
+  S11-58k: FAIL -> PASS []
+  S11-6: FAIL -> PASS []
+  S11-8: FAIL -> PASS []
+  S11-9: FAIL -> PASS []
+  S2r: FAIL -> NOT RUN []
+  V1: FAIL -> NOT RUN []
+  V10: FAIL -> NOT RUN []
+  V11: FAIL -> NOT RUN []
+  V12: FAIL -> NOT RUN []
+  V13: FAIL -> NOT RUN []
+  V14: FAIL -> NOT RUN []
+  V15: FAIL -> NOT RUN []
+  V16: FAIL -> NOT RUN []
+  V17: FAIL -> NOT RUN []
+  V18: FAIL -> NOT RUN []
+  V19: FAIL -> NOT RUN []
+  V2: FAIL -> NOT RUN []
+  V20: FAIL -> NOT RUN []
+  V21: FAIL -> NOT RUN []
+  V22: FAIL -> NOT RUN []
+  V23: FAIL -> PASS []
+  V24: FAIL -> PASS []
+  V25: FAIL -> NOT RUN []
+  V26: FAIL -> NOT RUN []
+  V27: FAIL -> NOT RUN []
+  V27-glossary: FAIL -> NOT RUN []
+  V3: FAIL -> NOT RUN []
+  V4: FAIL -> NOT RUN []
+  V5: FAIL -> NOT RUN []
+  V6: FAIL -> NOT RUN []
+  V7a: FAIL -> NOT RUN []
+  V7b: FAIL -> NOT RUN []
+  V7c: FAIL -> NOT RUN []
+  V9: FAIL -> NOT RUN []
+  WB1: FAIL -> NOT RUN []
+  WB10: FAIL -> NOT RUN []
+  WB11: FAIL -> PASS []
+  WB12: FAIL -> NOT RUN []
+  WB13: FAIL -> NOT RUN []
+  WB14: FAIL -> NOT RUN []
+  WB15: FAIL -> NOT RUN []
+  WB2: FAIL -> NOT RUN []
+  WB3: FAIL -> NOT RUN []
+  WB4: FAIL -> NOT RUN []
+  WB5: FAIL -> NOT RUN []
+  WB6: FAIL -> NOT RUN []
+  WB7: FAIL -> NOT RUN []
+  WB8: FAIL -> NOT RUN []
+  WB9: FAIL -> NOT RUN []
+  X1: FAIL -> PASS []
+  Y8: FAIL -> PASS []
+  Z9-STAGED: FAIL -> PASS []
+  Z9g: FAIL -> PASS []
+  Z9h: FAIL -> PASS []
+  item11-T1p: FAIL -> NOT RUN []
+  same status, different findings: ['REPRO-DOUBLE', 'RT-I7A', 'RT-SHIFT', 'S11-7', 'S1r', 'V3-countercontrol']
+== FAIL rows (final)
+  CONFIG-REFS	declarative-mismatch,status-not-allowed
+  DELEG-RECDIR	declarative-mismatch,status-not-allowed
+  DELEG-REGEN	missing-id
+  EI11	declarative-mismatch,status-not-allowed
+  EI14	declarative-mismatch,status-not-allowed
+  EI15	declarative-mismatch,status-not-allowed
+  EI8	declarative-mismatch,raw-evidence-missing,status-not-allowed
+  FINDING-LINEAGE	declarative-mismatch,status-not-allowed
+  G4	declarative-mismatch,status-not-allowed
+  G5	declarative-mismatch,status-not-allowed
+  G6	declarative-mismatch,status-not-allowed
+  G9	declarative-mismatch,status-not-allowed
+  GV-CACHE	raw-evidence-missing,status-not-allowed
+  GV-CACHE-AFTER-READ	raw-evidence-missing,status-not-allowed
+  GV-CACHE-IMMUTABLE	raw-evidence-missing,status-not-allowed
+  GV-CACHE-KEY	raw-evidence-missing,status-not-allowed
+  GV-CACHE-group	unexpected-id
+  GV-group	unexpected-id
+  GV3	raw-evidence-missing,status-not-allowed
+  GV4	raw-evidence-missing,status-not-allowed
+  GV5	raw-evidence-missing,status-not-allowed
+  GV6	procedural-failed,status-not-allowed
+  GV6-disk	raw-evidence-missing,status-not-allowed
+  HIT-REPLACEMENT	declarative-mismatch,status-not-allowed
+  LC-7	declarative-mismatch,status-not-allowed
+  O3-FILTER	raw-evidence-missing,status-not-allowed
+  O3-group	unexpected-id
+  OUT-ADAPTERS	declarative-mismatch,status-not-allowed
+  OUT-CONFINED	raw-evidence-missing,status-not-allowed
+  OUT-EXPLAIN	declarative-mismatch,status-not-allowed
+  PROF-LANDING-LIST	missing-id
+  PROF-PARAMS-LINT	missing-id
+  RDIR-25	declarative-mismatch,status-actual-inconsistent
+  RECON-ENUM	raw-evidence-missing,status-not-allowed
+  RECON-FIELDS	raw-evidence-missing,status-not-allowed
+  RECON-SCHEMA	raw-evidence-missing,declarative-mismatch,status-not-allowed
+  RECON-TRIAL	raw-evidence-missing,status-not-allowed
+  REPRO-DOUBLE	raw-evidence-missing,status-not-allowed
+  REPRO-PYVER	raw-evidence-missing,status-not-allowed
+  REPRO-PYVER-group	unexpected-id
+  RESOLUTION-SCHEMA	missing-id
+  REVIEW-SCHEMA	declarative-mismatch,status-not-allowed
+  RT-I7A	declarative-mismatch,status-actual-inconsistent
+  RT-SHIFT	declarative-mismatch,status-not-allowed
+  S11-7	declarative-mismatch,status-not-allowed
+  S1r	declarative-mismatch,status-not-allowed
+  SUPERSEDES-RESOLVE	declarative-mismatch,raw-evidence-missing,status-not-allowed
+  SW1	missing-id
+  SW2	missing-id
+  V3-countercontrol	declarative-mismatch,raw-evidence-missing,status-not-allowed
