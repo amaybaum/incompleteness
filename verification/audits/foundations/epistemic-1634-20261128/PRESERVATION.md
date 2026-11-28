@@ -44,12 +44,13 @@ Each extract is an inclusive slice of the original Git blob, with original line 
 | Delgado v2 §2 Eqs. (2.4)–(2.6), Halpern and Moses §6, Rothenberg §2 and Breuer's state-self-measurement paper | Spectral inputs and attribution of the scope of earlier methods | The report states the conditional model, mass equation, level matching and transformation and proves its two-sector result. The literature references identify the exact version and sections and assign prior results to their stated settings. |
 | [Exact plan][plan] and [report][proof] | Contract, tested examples, proof and original order | Support carried by a normal merge of the full candidate ancestry. |
 | [#1634][issue], [writer scope][owner], [common research authority][common], and [string case decision][case] | Accountability, paper scope and case study selection | Provenance of planning and authority. |
+| [Guiding draft #1637][pr] and the plan's `research/epistemic-1634-20261128` branch | Location of draft review and custody, writer assignment and publication | Coordination provenance. The plan, report and exact excerpts are retained by commit. |
 | [Plan review][plan-review], [report review][proof-review], [original CI][ci] and [closeout][closeout] | Independent review, repository checks and completion | Provenance of review and coordination. |
 | [Preparation authority][prep] and the [verbatim common decision][verbatim] | Authorized custody addition and exact retained excerpts | Provenance of preservation preparation. |
 
 ## Landing conditions
 
-The full change carries the reviewed plan and report, two byte-exact source excerpts and this custody record. A separate owner merge decision is required on the independently reviewed, green exact head. The draft adds historical research records outside the active retirement corpus and the DP-1 protected paths. O-4 controls any landing that remains after H designation. [DP-1][dp1] · [O-4][o4]
+The full change carries five historical research records. It retains the reviewed plan and report, two byte-exact source excerpts and this custody record. A separate owner merge decision is required on the independently reviewed, green exact head. The landing review records the current protected-path comparison and whether O-4 is in force.
 
 [issue]: https://github.com/amaybaum/incompleteness/issues/1634
 [pr]: https://github.com/amaybaum/incompleteness/pull/1637
@@ -72,5 +73,3 @@ The full change carries the reviewed plan and report, two byte-exact source exce
 [rothenberg]: https://doi.org/10.2307/1913267
 [prep]: https://github.com/amaybaum/incompleteness/pull/1637#issuecomment-7242704506
 [verbatim]: https://github.com/amaybaum/incompleteness/pull/1636#issuecomment-7242667944
-[dp1]: https://github.com/amaybaum/incompleteness/issues/1169#issuecomment-7214186738
-[o4]: https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7239387841
