@@ -390,7 +390,6 @@ def ei4_controls(t, w):
     # a second configuration (another tool pin set) and its review, placed in the plan directory and listed only by
     # the PREREG.md of a second directory
     other = json.loads(cfg)
-    other['notes'] = 'a second configuration'
     other['config_id'] = 'synthetic-retirement-config-b'
     ob = sf.jb(other)
     orv = sf.jb(review_record({'schema': 'oi-review-record/1', 'reviewer': sf.REVIEWER, 'method': 'read',

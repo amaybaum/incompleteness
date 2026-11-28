@@ -133,7 +133,8 @@ class Syn:
         self.repo = idf.BindingOverlay(None)
         base = {DOC: TEXT.encode(), WITNESS: b'Axiom Z holds in the witness text.\n',
                 AD + 'line_patch.py': module_bytes('line_patch.py'),
-                AD + 'artifact_hash.py': module_bytes('artifact_hash.py')}
+                AD + 'artifact_hash.py': module_bytes('artifact_hash.py'),
+                AD + 'declared_sitemap.py': module_bytes('declared_sitemap.py')}
         self.pin = self.repo.add_commit(base, [], 'synthetic pin')
         self.m1 = self.repo.derive(self.pin, {'syn/note.txt': b'merge one\n'}, parents=[self.pin],
                                    subject='Merge #7: synthetic merge')
@@ -193,6 +194,15 @@ class Syn:
         pats, allow = self.rule_files(v.get('allow_scope'), v0_ref)
         files['syn/rules-pat.json'] = jb(pats)
         files['syn/rules-allow.json'] = jb(allow)
+        # the declared site list, a pinned input of the declared-sitemap adapter (R6.CFG.4 refuses a top-level sites)
+        files['syn/sites.json'] = jb({
+            'schema': 'declared site list v1', 'pin': self.pin, 'context_field': 'kind',
+            'sites': [{'site_id': 's-def', 'file': DOC, 'line_sha256': sha(b'Definition one states the base object.'),
+                       'carried': {'row': 'r', 'code': 'c', 'owner': 'o'}, 'kind': 'definition'},
+                      {'site_id': 's-rem', 'file': DOC, 'line_sha256': sha(b'Remark two notes a side fact.'),
+                       'carried': {'row': 'r', 'code': 'c', 'owner': 'o'}, 'kind': 'remark'},
+                      {'site_id': 's-item', 'file': DOC, 'line_sha256': sha(b'- item first here'),
+                       'carried': {'row': 'r', 'code': 'c', 'owner': 'o'}, 'kind': 'remark'}]})
         recs = []
         recs += [dict(r_) for r_ in v.get('add_records', [])]  # copies: binding repins them, a rebuild reuses the spec
         for p in ('syn/rules-pat.json', 'syn/rules-allow.json'):
@@ -305,13 +315,13 @@ class Syn:
                                        'module': {'path': lp, 'blob_sha256': sha(self.repo.read(self.pin, lp))},
                                        'path': 'syn/patch.json', 'blob_sha256': v.get('patch_sha', '0' * 64),
                                        'companion': []},
-                            'sitemap': None, 'replay': None},
-               'sites': [{'site_id': 's-def', 'file': DOC, 'line_sha256': sha(b'Definition one states the base object.'),
-                          'carried': {'row': 'r', 'code': 'c', 'owner': 'o'}, 'kind': 'definition'},
-                         {'site_id': 's-rem', 'file': DOC, 'line_sha256': sha(b'Remark two notes a side fact.'),
-                          'carried': {'row': 'r', 'code': 'c', 'owner': 'o'}, 'kind': 'remark'},
-                         {'site_id': 's-item', 'file': DOC, 'line_sha256': sha(b'- item first here'),
-                          'carried': {'row': 'r', 'code': 'c', 'owner': 'o'}, 'kind': 'remark'}],
+                            'sitemap': {'adapter': 'declared-sitemap', 'adapter_version': 1,
+                                        'module': {'path': AD + 'declared_sitemap.py',
+                                                   'blob_sha256': sha(self.repo.read(self.pin,
+                                                                                     AD + 'declared_sitemap.py'))},
+                                        'path': 'syn/sites.json', 'blob_sha256': sha(files['syn/sites.json']),
+                                        'companion': []},
+                            'replay': None},
                'profiles': profiles,
                'checks': [{'id': 'zc', 'profiles': ['axiom-Z', 'beta-word', 'Z-premise'],
                            'final_profiles': v.get('final', ['axiom-Z'])}],
@@ -333,7 +343,7 @@ class Syn:
                'records': recs, 'tool': v.get('tool', hf.tool_pins()), 'repository_id': v.get('repository_id', hf.REPO_ID),
                'operations': v.get('operations', ['coverage', 'execution', 'terms']),
                'controls': {'path': 'syn/controls.json', 'blob_sha256': sha(files['syn/controls.json'])},
-               'author': WRITER}
+               'author': WRITER, 'executed_suffixes': ['.py', '.lean', '.yml', '.yaml', '.sh']}
         if v.get('widening_review_cfg'):
             cfg['widening_review'] = v['widening_review_cfg']
         for k in v.get('drop', []):

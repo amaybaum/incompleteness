@@ -1068,22 +1068,6 @@ def lookups(ctx, loaded):
             'checker': checker, 'profiles': lambda: ctx.profiles}
 
 
-def declared_sites(repo, loaded):
-    """Sites declared in the configuration (no site map): located at the pin by their unique line hash."""
-    cfg = loaded.config
-    pin = cfg['roles']['pin']
-    out = []
-    for s in cfg.get('sites', []):
-        data = repo.read(pin, s['file'])
-        lines = util.lines_of(util.decode(data, s['file'])) if data is not None else []
-        hits = [i for i, l in enumerate(lines) if util.sha256(l) == s['line_sha256']]
-        if len(hits) != 1:
-            raise oc.Stop(oc.error, 'CONFIG_INCONSISTENT', 'declared site %s is not unique at the pin' % s['site_id'])
-        out.append({'file': s['file'], 'line': hits[0] + 1, 'carried': s['carried'],
-                    'context_field_value': s[cfg['context_mapping']['source_field']], 'quote': None})
-    return {'pin': pin, 'sites': out, 'override_anchors': {}, 'read_entries': [], 'errors': []}
-
-
 def _canonical_ledger_value(value):
     """The raw values hashed for ledger bindings contain only integer numbers."""
     if isinstance(value, dict):
@@ -1098,8 +1082,6 @@ def load_adapter_input(repo, loaded, iface, rev_path=None, correspondence_contex
     ov = getattr(loaded, 'control_overrides', {}).get(iface)
     if ov is not None:
         return ov
-    if iface == 'sitemap' and loaded.config['adapters'].get('sitemap') is None and 'sites' in loaded.config:
-        return declared_sites(repo, loaded)
     spec = loaded.config['adapters'][iface]
     if spec is None:
         raise oc.Stop(oc.error, 'CONFIG_UNSUPPORTED', 'no %s adapter configured' % iface)

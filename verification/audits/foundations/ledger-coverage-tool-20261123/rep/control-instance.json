@@ -104,6 +104,13 @@
    ]
   }
  ],
+ "executed_suffixes": [
+  ".py",
+  ".lean",
+  ".yml",
+  ".yaml",
+  ".sh"
+ ],
  "config_id": "a1exit-retirement-config",
  "context_mapping": {
   "default": "invalid",
@@ -270,7 +277,6 @@
   ],
   "table_row_pattern": "^\\s*\\|"
  },
- "notes": "The fixed historical ledger and edit list supply the representative construction. The verified binding fills the class and allow references. The assessed configuration supplies the records for controls that read its scope.",
  "operations": [
   "record",
   "coverage",
@@ -668,7 +674,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/conformance_controls.py",
-    "blob_sha256": "e0925731b8ac4d5fbaaefb1237b9c865e8e54fdc6811d44448deb647d4cc64bf"
+    "blob_sha256": "ec2eb52e3720031e344b44f192c9231bdb03908e0849fd8454490477c662dd9f"
    },
    {
     "path": "tools/ledger_coverage/adapters/control_records.py",
@@ -677,6 +683,10 @@
    {
     "path": "tools/ledger_coverage/adapters/custody_controls.py",
     "blob_sha256": "39e1e5d28170767b77999cf72eb57b242eea20198c58e69f75075c8aab316c52"
+   },
+   {
+    "path": "tools/ledger_coverage/adapters/declared_sitemap.py",
+    "blob_sha256": "ac65d27e5c0b2d7a325227ff8aefd59bf55d4c94e3a850af6c9637a355fa1d15"
    },
    {
     "path": "tools/ledger_coverage/adapters/deleg_fingerprint_regen.py",
@@ -768,7 +778,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/synthetic_fixture.py",
-    "blob_sha256": "4c684e658b30074941b05bd901dad69f2784bd2df4886b07fbc93b4632420134"
+    "blob_sha256": "a7c4830f9f4dafc8d1eb5930b7f935127b2f50cbf5ce14546781b096659efbc2"
    },
    {
     "path": "tools/ledger_coverage/engine/__init__.py",
@@ -788,11 +798,11 @@
    },
    {
     "path": "tools/ledger_coverage/engine/cli.py",
-    "blob_sha256": "172946273f54f4fcdf893c49b2d937b680378a16dbde9b1fd62863fc9e95a2c5"
+    "blob_sha256": "9eeeac8f27191df989242ea97c054c144c82dc22ad936e90d3035e7994452459"
    },
    {
     "path": "tools/ledger_coverage/engine/config.py",
-    "blob_sha256": "eaa84f76aca543a81a1bab76bd71f39af6feb1dad7e89527b6c0f65a9b0b64e7"
+    "blob_sha256": "1513bcf3d88a721d48e7118268d1ce9eb5b353c187681b79ea712d8e56fb3b71"
    },
    {
     "path": "tools/ledger_coverage/engine/context.py",

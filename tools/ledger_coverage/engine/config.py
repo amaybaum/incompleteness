@@ -16,8 +16,8 @@ from .gitobj import Unresolvable, on_first_parent_chain
 config_schema = 'oi-retirement-config/1'
 required = ['schema', 'config_id', 'version', 'supersedes', 'retirement', 'roles', 'corpus', 'adapters', 'profiles',
             'checks', 'rules', 'context_mapping', 'indicators', 'sentence', 'hp_obligations', 'delegation', 'records',
-            'tool', 'repository_id', 'operations', 'controls', 'author']
-optional = ['notes', 'sites']
+            'tool', 'repository_id', 'operations', 'controls', 'author', 'executed_suffixes']
+optional = []
 operations = ('record', 'coverage', 'execution', 'terms')
 interfaces = ('ledger', 'sitemap', 'replay', 'delegation')
 
@@ -250,6 +250,12 @@ def load(repo, rev, path, expected_sha, operation, mode, extra_records=(), admis
     unknown = [k for k in cfg if k not in required and k not in optional]
     if missing or unknown:
         raise stop('CONFIG_INVALID', 'missing %s; unknown %s' % (missing, unknown))
+    # R6.CFG.4 executed_suffixes: a non-empty array of file-name suffixes containing the design's floor
+    es = cfg['executed_suffixes']
+    if not isinstance(es, list) or not es or not all(isinstance(x, str) and x for x in es) or \
+            not set(fd.executed_floor) <= set(es):
+        raise stop('CONFIG_INVALID', 'executed_suffixes must be a non-empty array of suffixes containing %s'
+                   % ', '.join(fd.executed_floor))
     if not isinstance(cfg['retirement'], dict) or set(cfg['retirement']) - set(retirement_fields):
         raise stop('CONFIG_INVALID', 'unknown retirement field: %s'
                    % sorted(set(cfg['retirement']) - set(retirement_fields)))
