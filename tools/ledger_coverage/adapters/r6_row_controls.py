@@ -463,7 +463,89 @@ def repro_pyver(r, check, rec):
           procedure={'name': 'pyver', 'lib': 'hash', 'run_cases': ['', 'run2']})
 
 
+# ---- CONFIG-REFS (R6.RECON.33, R6.CFG.4) -----------------------------------------------------------------------
+
+CFG_POS = ('a configuration whose records entries each carry a kind of the enumeration with a record of the mapped '
+           'schema, roles.side_change_classes also listed in records with the same blob, retirement {name, issue}, '
+           'executed_suffixes holding the design floor and .js added (positive)')
+CFG_SUFFIX = 'countercase: executed_suffixes lacking .py, or set to [".none"] (it must contain the design floor)'
+CFG_KIND = 'countercase: a records entry of a kind outside the enumeration'
+CFG_SCHEMA = "countercase: a records entry whose record has a schema other than its kind's"
+CFG_ROLE = 'countercase: roles.side_change_classes not listed in records, or listed with another blob'
+CFG_RET = 'countercase: retirement.issue a string, or retirement without name'
+CFG_DEFAULT = 'countercase: a check carrying default_for (a key outside R6.CFG.4)'
+CFG_TOP = 'countercase: a configuration with a top-level notes or sites key'
+CFG_USAGE = 'countercase: an op B or op D run without --check'
+FLOOR = ['.py', '.lean', '.yml', '.yaml', '.sh']
+
+
+def config_refs(r, check, rec):
+    """Each case is one coverage run of a configuration built on the synthetic one with every records entry of an
+    enumerated kind (its reviews, kind review, and one side-change class record, kind side-change-classes, that
+    roles.side_change_classes names), retirement {name, issue} with an integer issue and executed_suffixes."""
+    syn = sf.Syn()
+    pd = sf.patch_doc(syn.H, [])
+    classes_path = 'syn/side-classes.json'
+    cls_doc = {'schema': 'oi-side-change-classes/1', 'record_id': 'syn-classes', 'author': sf.WRITER,
+               'supersedes': None, 'classes': [{'id': 'notes', 'prefixes': ['syn/note.txt'],
+                                                 'pins': [{'path': 'syn/note.txt',
+                                                           'blob_sha256': sha(b'merge one\n')}]}]}
+    hits_doc = {'schema': 'oi-hit-classification/1', 'record_id': 'syn-hits', 'author': sf.WRITER,
+                'supersedes': None, 'classifications': []}
+
+    def run(case, suffixes=FLOOR + ['.js'], kind=None, cls_ref=True, cls_listed=True, retirement=None, check_key=None,
+            top=None, argv_tail=('--check', 'zc')):
+        files = {'syn/patch.json': pd, classes_path: jb(cls_doc)}
+        ref = {'path': classes_path, 'blob_sha256': sha(files[classes_path])}
+        records = []
+        if cls_listed:
+            listed = dict(ref) if cls_listed is True else dict(ref, blob_sha256=cls_listed)
+            records.append(dict(kind='side-change-classes', **listed))
+        records.extend(syn.chain(files, classes_path, sf.REVIEWER))
+        if kind is not None:
+            # one further reference: (kind, schema of the record it names)
+            files['syn/extra-record.json'] = jb(hits_doc)
+            records.append({'kind': kind, 'path': 'syn/extra-record.json',
+                            'blob_sha256': sha(files['syn/extra-record.json'])})
+            records.extend(syn.chain(files, 'syn/extra-record.json', sf.REVIEWER))
+        extra = {'retirement': retirement or {'name': 'synthetic', 'issue': 1593},
+                 'roles': {'scientific_base': syn.H, 'pin': syn.pin, 'side_change_classes': ref if cls_ref else None}}
+        if suffixes is not None:
+            extra['executed_suffixes'] = suffixes
+        extra.update(top or {})
+        v = {'patch_sha': sha(pd), 'files': files, 'add_records': records, 'extra': extra}
+        if check_key:
+            c0, p0, _, _ = syn.build(dict(v))
+            checks = json.loads(syn.repo.read(c0, p0))['checks']
+            v['extra'] = dict(extra, checks=[dict(checks[0], **check_key)])
+        c, p, h, _ = syn.build(v)
+        code, res = r.cli(syn.repo, ['coverage', '--commit', syn.H] + list(argv_tail), c, p, h)
+        return case, code, res
+
+    runs = [run(CFG_POS),
+            run(CFG_SUFFIX, suffixes=['.lean', '.yml', '.yaml', '.sh', '.js']), run(None, suffixes=['.none']),
+            run(CFG_KIND, kind='owner-authorization'),
+            run(CFG_SCHEMA, kind='hp-adjudication'),
+            run(CFG_ROLE, cls_listed=False), run(None, cls_listed='0' * 64),
+            run(CFG_RET, retirement={'name': 'synthetic', 'issue': '1593'}), run(None, retirement={'issue': 1593}),
+            run(CFG_DEFAULT, check_key={'default_for': 'coverage'}),
+            run(CFG_TOP, top={'notes': 'a note'}), run(None, top={'sites': []}),
+            run(CFG_USAGE, argv_tail=())]
+    got = {}
+    for i, (case, code, res) in enumerate(runs):
+        got['%02d %s' % (i, case or '(further variant of the case before)')] = (
+            code, stop_class(res), ((res or {}).get('stop') or {}).get('message', '')[:160])
+    pos = runs[0]
+    holds = pos[1] in (0, 10, 20) and not stop_class(pos[2]) and \
+        all((c, stop_class(x)) == (65, 'CONFIG_INVALID') for _, c, x in runs[1:-1]) and runs[-1][1] == 64
+    check('CONFIG-REFS', 'R6.RECON.33: enumerated record kinds and their schemas, roles.side_change_classes listed '
+          'with its blob, retirement {name, issue}, executed_suffixes with the floor; unknown keys refused; no default '
+          'check', 'the positive configuration runs without a stop; each countercase ERROR CONFIG_INVALID; no '
+          '--check USAGE', got, holds, cases=[(c, {}) if c else None for c, _, _ in runs])
+
+
 GROUPS = [('CTX-INDICATOR', ctx_indicator), ('HP-SEMCLASS', hp_semclass), ('HP-RECORDS', hp_records),
-          ('OUT-EXPLAIN', out_explain), ('REPRO-PYVER', repro_pyver)]
+          ('OUT-EXPLAIN', out_explain), ('REPRO-PYVER', repro_pyver),
+          ('CONFIG-REFS', config_refs)]
 IDS = [g[0] for g in GROUPS]
 
