@@ -21950,7 +21950,8 @@
   {
    "id": "RT-SHIFT",
    "requirements": [
-    "R6.CTRL.11"
+    "R6.CTRL.11",
+    "R6.PROF.4"
    ],
    "runner": null,
    "operations": [
@@ -28023,6 +28024,15 @@
        }
       ]
      }
+    ]
+   },
+   "procedure": {
+    "name": "op-b-equality",
+    "lib": "site-equal",
+    "evidence": [
+     "op C's result.json, with the site states, inputs and site-state digest it records for its in-process op B",
+     "the standalone coverage run's result.json, with the site states it records, and its argv",
+     "per countercase, each retained inconsistent copy of op C's result"
     ]
    },
    "source": "r6 amendment 12 (owner decisions of 2026-11-28, #1577 comments 7240128780 and 7240799485)",

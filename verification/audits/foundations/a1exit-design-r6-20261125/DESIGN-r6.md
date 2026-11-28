@@ -2042,14 +2042,16 @@ Sources: E-113, V2-023, V2-024. Controls: U12, V7b, V15, V21, V26, RT-D.
 line and on every sentence (splitter version 2, sec. 8) of every in-scope file of every tree on which
 deny profiles run, not only on hits of other profiles. Deny profiles run on every tree an operation
 evaluates except `E` and `H`, the retired-form trees named in the configuration (`roles.pin` and
-`roles.scientific_base`); in op D they run on the named commit, whatever it is (sec. 3). A deny
+`roles.scientific_base`), and the shifted tree `E'` of the RT-SHIFT control (R6.CTRL.11): `E` with one blank line
+prepended to `papers/Main.md` and to the FULL book file and every other byte equal to `E`'s; a tree that differs
+from `E` in any other byte is not exempt (amendment 13); in op D they run on the named commit, whatever it is (sec. 3). A deny
 matcher is a reviewed regular expression or two-part sentence test with the scope its rule record
 states (sec. 10); the production scope is configuration content (sec. 27). The A1 configuration's deny
 profiles are: the deny rules of the plan's rule record (sec. 12); `register` and `register-caps`
 (`REG`, and `CAPS` less `CAPS_OK`, from P's `edits_check.py`); and `infinity` (`INF` less the
 `NEUTRAL` disclaimer, from P's `edits_check.py`). `register`, `register-caps` and `infinity` apply to
 added text only, by the per-edit unit of sec. 9.4.
-Sources: E-114, RV-048. Controls: RT-E, RT-DR, V1, Y3, S11-5, S11-6.
+Sources: E-114, RV-048. Controls: RT-E, RT-DR, V1, Y3, S11-5, S11-6, RT-SHIFT.
 
 ### 9.4 The per-edit unit of `register`, `register-caps` and `infinity`
 
@@ -2373,7 +2375,7 @@ I2-3, Y10, M3, M4, M5, Z1, Z11, I2-4, I2-5, GV6, POSTF-3.
 a missing field; no review record naming exactly this record's blob, or a review record naming another
 blob; `reviewer` equal to `author`; a review whose `verdicts` do not cover every item id of the record,
 or any item not `accept`; a duplicated item id or verdict; a `reviewer` value that points to a tool
-run, a CI run, a check run or an Issue (a URL or run id rather than a person); a record entry at a
+run, a CI run, a check run or an Issue (a URL or run id rather than a person or an agent session); a record entry at a
 path that is not a regular file (R6.REC.17); a record not read from the git object store. Every review
 record that names the record's reference, among the records the run reads and the scanned sets of
 R6.RECON.35, is a review of it and is checked here: a second review whose verdict on any item is not
@@ -3317,7 +3319,11 @@ It imports nothing from `tools/ledger_coverage/`.
     directories (REPRO-DOUBLE, R6.REPRO.2);
   - `ast`: the gate's own parser or regex applied to retained inputs (a widened rule against its
     negative examples, the workflow arm text, the clean-path predicate);
-  - `rtl2`: the three-valued RT-L2 predicate (R6.GATE.16).
+  - `rtl2`: the three-valued RT-L2 predicate (R6.GATE.16);
+  - `site-equal`: for RECON-OPB (R6.RECON.23), the site states that op C's result records for its in-process op B
+    equal, site by site, the site states that the standalone `coverage` run records; the recorded site-state digest
+    equals the canonical sha256 (R6.RECON.29) of the recorded site states; and op C's recorded op B inputs equal the
+    standalone run's inputs. A retained copy of op C's result that fails any of these is rejected (amendment 13).
 - **Procedural, attested with checked evidence.** Where re-execution is impractical, the gate verifies
   the retained evidence named by the library:
   - `prerun`: step exit file, marker listing, sentinel, import trace;
@@ -3961,7 +3967,7 @@ row with a recorded restored case. Kind: `decl` declarative, `proc` procedural.
 | M10 | R6.OUT.6, R6.OUT.7, R6.CTRL.10, R6.CTRL.12 | synthetic_fixture.py:543 | decl | adv | `--out` inside the repository checkout |
 | M11 | R6.ANCH.5, R6.OUT.5, R6.CTRL.10 | controls_engine.py:258 | decl | adv | CR inserted into a corpus file |
 | RT-M | R6.CTRL.11 | to be implemented (tool revision) | decl | adv | RT-T0 with mutation M1 applied to the in-memory T1' `papers/Main.md` |
-| RT-SHIFT | R6.CTRL.11 | to be implemented (tool revision) | decl | pos | a shift-only mutant of E: one blank line prepended to `papers/Main.md` and to the FULL book file, in memory |
+| RT-SHIFT | R6.CTRL.11, R6.PROF.4 | to be implemented (tool revision) | decl | pos | a shift-only mutant of E: one blank line prepended to `papers/Main.md` and to the FULL book file, in memory |
 | OUT-CONFINED | R6.OUT.7, R6.CTRL.12, R6.CORE.8, R6.ADAPT.5, R6.REPRO.4 | to be implemented (tool revision) | proc | both | a run whose tree listing and git state of the clone are taken before and after, with `--out` outside every worktree |
 | REPRO-DOUBLE | R6.OUT.20, R6.CTRL.12, R6.REPRO.2 | to be implemented (tool revision) | proc | both | one operation run twice on the same inputs into two fresh `--out` directories |
 | REPRO-PYVER | R6.CTRL.12, R6.REPRO.3 | to be implemented (tool revision) | proc | both | the anchor and sitemap build run under two supported Python versions on the same inputs |
@@ -5708,7 +5714,7 @@ normative. Each definition below is stated once and cited elsewhere.
 | offset | a JSON number written as an integer, with no fraction or exponent (not `5.0`, a boolean or a string), at least 0, counting bytes from 0; a span `[start, end)` excludes `end`, as the ledger's byte spans do (R6.ADAPT.2) |
 | path | a JSON string giving the exact git tree path: relative to the repository root, `/`-separated, with no leading or trailing `/` and no empty, `.` or `..` component; compared byte for byte, without case folding or Unicode normalization |
 | reference | `{path, blob_sha256}`: a path and the sha256 of the blob's raw bytes. A record's identity is its reference in every rule: two byte-identical copies at two paths are two records |
-| identity string | `author` and `reviewer`: a GitHub login, not a run, check, Issue or URL (R6.REC.6). Two identity strings are equal when they are equal after removing leading and trailing whitespace and Unicode case folding |
+| identity string | `author` and `reviewer`: a GitHub login or a stable agent-session identifier, not a run, check, Issue or URL (R6.REC.6); a stable agent-session identifier is the session or subagent identifier the agent's platform assigns, recorded as one string with no whitespace, `/` or `#` and not made only of digits, so that it is never a URL, a run or check id, or an Issue reference (amendment 13). Two identity strings are equal when they are equal after removing leading and trailing whitespace and Unicode case folding |
 | time | `YYYY-MM-DDTHH:MMZ` or `YYYY-MM-DDTHH:MM:SSZ`, in UTC |
 | canonical base64 | RFC 4648 sec. 4, standard alphabet, `=` padding, no other character, and equal to the re-encoding of its decoded bytes |
 | canonical JSON | the bytes that Python's `json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False)` produces, encoded as UTF-8: keys sorted by code point, no whitespace, non-ASCII characters written as themselves; a hashed value holds no number other than an integer. The canonical sha256 of a value is the sha256 of these bytes (R6.RECON.5, R6.RECON.25, R6.RECON.26, R6.RECON.27) |
@@ -6234,7 +6240,9 @@ with the extended value set gives no finding (Z9g). Confirmed by owner decision 
   `oi-side-change-classes/1`, `oi-reconciliation/2` (amendment 3, sec. 0.4: pending independent review and the owner's acceptance), `oi-review-record/1`);
 - the engine's own enumerations: outcome names, sec. 15 class names, ERROR and configuration class
   names, extractor kinds, `review`, `deny`, `tree`, `added-text`, `accept`, `reject`, `dissent`, and the
-  enumerations named in R6.CORE.2.
+  enumerations named in R6.CORE.2;
+- the five suffixes of the executed-path floor that R6.CFG.4 fixes, `.py`, `.lean`, `.yml`, `.yaml` and `.sh`;
+  a suffix a configuration adds to `executed_suffixes` is not on the allowlist (amendment 13).
 
 Allowlisting a value that also occurs in a companion (for example a control id equal to a row code)
 requires that the value be an engine enumeration listed by name. Confirmed by owner decision A4 of 2026-11-25 (sec. 0.1), within the reviewed r6 scope and subject to previously approved deferrals. Sources: E-1379, E-1378, RD-20,

@@ -2710,7 +2710,8 @@
    "V1",
    "Y3",
    "S11-5",
-   "S11-6"
+   "S11-6",
+   "RT-SHIFT"
   ],
   "verification": [
    "controls"
