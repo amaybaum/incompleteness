@@ -888,8 +888,17 @@ def v3_countercontrol(a, retired):
     # path at P is refused as SOURCE_CHANGED when the configuration's ledger is the representative copy
     led = json.loads(a.repo.read(a.crev, a.cpath))['adapters']['ledger']
     ledger = '%s:%s' % (led.get('commit') or a.crev, led['path'])
+
+    def observed(result):
+        # the row's two invariants, measured on this run's items and the listed retired lines (sec. 0.3)
+        got = {(i['file'], i['line']) for i in (result or {}).get('items', []) if i['class'] == 'unclassified'}
+        each = json.dumps({'each_listed_line': 'the 95 retired lines of sec. 0.3', 'has': {'class': 'unclassified'}},
+                          sort_keys=True)
+        return {each: bool(retired) and all(x in got for x in retired), 'retired_lines_count': len(retired),
+                'retired_lines': ['%s:%d' % x for x in retired]}
+
     code, res, t = a.run(['terms', '--commit', H, '--base', H, '--ledger', ledger, '--check', 'item7'],
-                         control={'without_allow_rules': True})
+                         control={'without_allow_rules': True}, attested=observed)
     rv = {(i['file'], i['line']) for i in res.get('items', []) if i['class'] == 'unclassified'}
     return {'passed': all(x in rv for x in retired) and code == 20,
             'expected': 'without --final each of the 95 is REVIEW (unclassified); with --final FAIL (RT-I7A)',

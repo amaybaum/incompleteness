@@ -654,7 +654,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/a1_controls.py",
-    "blob_sha256": "aff78ed7129f33aea4ee1ce256be9866ad1e59289907ba37df328466b3989c91"
+    "blob_sha256": "61d751890808a234dbd7a9bc95b44352b9b7c55e4d48917526289b90ac644b3e"
    },
    {
     "path": "tools/ledger_coverage/adapters/a1exit_exact_edit.py",
