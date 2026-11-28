@@ -469,8 +469,9 @@ def lint_chain(ref, store, admitted_shas, predecessor=False, *, observed_reviews
             bad.append('the review does not parse as a strict object')
         # r6 Amendment 10 binds the admitted review of the post-freeze route; a predecessor's review keeps S-1 sec. 3
         bad += revision_problems(store.repo, roots, rv, None if predecessor else store.record_commit)
+        # R6.RECON.31: every review record's key tables (reason in every verdict, method naming a full object id)
+        bad += fd.review_schema_problems(rv)
         if doc.get('schema') == migration_schema:
-            bad += fd.review_schema_problems(rv)
             if plan_directory and not path.startswith(plan_directory + '/'):
                 bad.append('the migration review is outside the plan record directory')
             if isinstance(rv.get('dissent'), str) and rv['dissent'].strip():

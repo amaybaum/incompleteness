@@ -781,9 +781,11 @@ def review_schema(r, check, rec):
               'method': 'read every object the record names, at main %s' % w.M,
               'verdicts': [{'item': i, 'verdict': 'accept', 'reason': 'recomputed from git objects'}
                            for i in recmod.item_ids(doc)]}
+        rv = review_record(rv)
         if mutate:
-            mutate(rv)
-        return jb(review_record(rv))
+            # applied to the constructed review, so that the fixture defaults (a verdict's reason) do not undo it
+            mutate(rv, w)
+        return jb(rv)
 
     def run(case, mutate=None, reviewed_path=None, review_dir=None):
         w = pfc.World(r)
@@ -796,11 +798,12 @@ def review_schema(r, check, rec):
             'exit': code, 'classes': classes(res), 'record_invalid': pfc.invalid(res, path)}
         cases.append((case, {}) if case else None)
     run(RV_POS)
-    run(RV_REASON, lambda rv: rv['verdicts'][0].pop('reason'))
-    run(None, lambda rv: rv['verdicts'][0].update(note='a key outside the table'))
+    run(RV_REASON, lambda rv, w: rv['verdicts'][0].pop('reason'))
+    run(None, lambda rv, w: rv['verdicts'][0].update(note='a key outside the table'))
     run(RV_PATH, reviewed_path=pfc.RD + 'other.json')
-    run(RV_METHOD, lambda rv: rv.update(method='read every object the record names'))
-    run(RV_ITEMS, lambda rv: rv['verdicts'][0].update(item='entry 1'))
+    # the method countercase is bound to the record base here, so that the record commit does not complete its method
+    run(RV_METHOD, lambda rv, w: rv.update(method='read every object the record names', revision=w.M))
+    run(RV_ITEMS, lambda rv, w: rv['verdicts'][0].update(item='entry 1'))
     run(RV_DIR, review_dir=pfc.RD2)
     # widening reviews: the synthetic allow rule file widened to a second file, with its widening review
     syn = sf.Syn()

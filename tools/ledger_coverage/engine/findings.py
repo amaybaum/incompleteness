@@ -336,6 +336,9 @@ def record_schema_problems(doc):
     return out
 
 
+_hex40_in = re.compile(r'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])')
+
+
 def review_schema_problems(doc):
     # R6.RECON.31 key tables of a review record, with its conditional presence (`replaces` exactly when the kind
     # is widening; `invalidated` and `configuration` only with `invalidates`).
@@ -343,12 +346,19 @@ def review_schema_problems(doc):
     validate(review_keys, doc, '$', out)
     if isinstance(doc, dict) and ('replaces' in doc) != (doc.get('kind') == 'widening'):
         out.append('$.replaces: present exactly when the kind is widening')
+    # `method` contains at least one full 40-character object id the reviewer read
+    if isinstance(doc, dict) and isinstance(doc.get('method'), str) and not _hex40_in.search(doc['method']):
+        out.append('$.method: names no full 40-character object id')
     verdicts = doc.get('verdicts') if isinstance(doc, dict) else None
     for i, v in enumerate(verdicts if isinstance(verdicts, list) else []):
         if isinstance(v, dict) and v.get('verdict') != 'invalidates':
             for k in ('invalidated', 'configuration'):
                 if k in v:
                     out.append('$.verdicts[%d].%s: only with the verdict invalidates' % (i, k))
+        # `reason` is non-empty for a verdict other than accept
+        if isinstance(v, dict) and v.get('verdict') != 'accept' and isinstance(v.get('reason'), str) and \
+                not v['reason'].strip():
+            out.append('$.verdicts[%d].reason: empty for a verdict other than accept' % i)
     return out
 
 

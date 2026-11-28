@@ -3,6 +3,7 @@ fixture parties, the one constructor of a review record, which carries S2.3's in
 binding of a review to the commit its reviewer read (`revision`, S-1 sec. 3 as S-2 S2.3 keeps it).
 """
 import json
+import re
 
 from ledger_coverage import record_authority as ra
 from ledger_coverage.engine import gitobj, util
@@ -14,18 +15,36 @@ OWNER = ra.OWNER_IDENTITIES[0]
 REVIEW_SCHEMA = 'oi-review-record/1'
 
 
+FIXTURE_REASON = 'control fixture: recomputed from git objects'
+_hex40 = re.compile(r'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])')
+
+
 def review_record(fields):
     """Every review record the fixtures and controls construct is built here, from its fields. It carries staging S-2
-    S2.3's independence declaration, {not_author: true, depends_on: []}, unless the fields give one."""
+    S2.3's independence declaration, {not_author: true, depends_on: []}, unless the fields give one, and, as
+    R6.RECON.31 requires of every verdict entry, a `reason` in each verdict that has none."""
     out = dict(fields)
     out.setdefault('independence', {'not_author': True, 'depends_on': []})
+    if isinstance(out.get('verdicts'), list):
+        out['verdicts'] = [dict(v, reason=FIXTURE_REASON) if isinstance(v, dict) and 'reason' not in v else v
+                           for v in out['verdicts']]
     return out
+
+
+def with_method_id(review, revision):
+    # R6.RECON.31: `method` names a full object id the reviewer read; a fixture method naming none names the review's
+    # revision, the commit it read the reviewed bytes from
+    m = review.get('method')
+    if isinstance(m, str) and m and isinstance(revision, str) and not _hex40.search(m):
+        review = dict(review, method='%s at %s' % (m, revision))
+    return review
 
 
 def bind(review, revision):
     """A review carrying `revision`, a commit holding the reviewed bytes and reachable from the root the review is
-    read from (S-1 sec. 3), and its independence declaration (S-2 S2.3)."""
-    out = review_record(review)
+    read from (S-1 sec. 3), and its independence declaration (S-2 S2.3); a method naming no full object id names the
+    revision (R6.RECON.31)."""
+    out = with_method_id(review_record(review), revision)
     out['revision'] = revision
     return out
 
@@ -53,6 +72,7 @@ def bind_files(files, revision):
         if d.get('revision') == UNBOUND:
             d.pop('revision')
         else:
+            d = with_method_id(d, revision)
             d['revision'] = revision
         out[p] = _same_format(v, d)
     return out
@@ -95,7 +115,7 @@ def commit_bound(repo, base, files, parents, subject, config_path=None):
     shas = {}
     for q, d in unbound.items():
         if q not in cfg_reviews:
-            new = _same_format(files[q], dict(d, revision=l1))
+            new = _same_format(files[q], dict(with_method_id(d, l1), revision=l1))
             shas[q] = util.sha256(new)
             files[q] = new
     top = l1
@@ -111,7 +131,7 @@ def commit_bound(repo, base, files, parents, subject, config_path=None):
             top = gitobj.Overlay.derive(repo, l1, {config_path: files[config_path]}, parents=[l1],
                                         subject=subject + ' (configuration)')
             for q in cfg_reviews:
-                d = dict(unbound[q], revision=top)
+                d = dict(with_method_id(unbound[q], top), revision=top)
                 d['reviewed'] = dict(d['reviewed'], blob_sha256=csha)
                 files[q] = _same_format(files[q], d)
     return gitobj.Overlay.derive(repo, top, files, parents=[top], subject=subject), files

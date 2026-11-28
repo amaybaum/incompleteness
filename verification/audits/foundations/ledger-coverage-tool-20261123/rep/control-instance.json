@@ -728,7 +728,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/identity_fixture.py",
-    "blob_sha256": "867aad6299a218b850809048f931a7995aefccd32729f74b48e958b785b38e2f"
+    "blob_sha256": "7a62f7a142eb23b074d30cfe6a61b02f2449e91947c3be6eba7248a0e53075a8"
    },
    {
     "path": "tools/ledger_coverage/adapters/line_patch.py",
@@ -748,7 +748,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/r6_row_controls.py",
-    "blob_sha256": "b26ccde8a744c2ec51bd88cab5d5907088cb3a1d9d2434b5ddbb63df7e0a564b"
+    "blob_sha256": "9065d45c0fdda42527db36641b5d6124128a37349596d51e641d0bb2066953dd"
    },
    {
     "path": "tools/ledger_coverage/adapters/read_domain.py",
@@ -816,7 +816,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/controls_engine.py",
-    "blob_sha256": "359b28cc8920b8d0fa51aa4661d8b35274bb2256e8069fe6daf05ab551084952"
+    "blob_sha256": "c129b3cbfef5f16633826099bba8a7dd4573ed9d50ed7417a32adb6d80360627"
    },
    {
     "path": "tools/ledger_coverage/engine/custody.py",
@@ -832,7 +832,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/findings.py",
-    "blob_sha256": "e60c5ab8ccf053c73921ddfaba41c0d601445ff86fece6ea9460e77c4d87e3e1"
+    "blob_sha256": "fef08e82418c063808fed1ea9e4d1cf71a5443c87f8170d912756a2c82fc168f"
    },
    {
     "path": "tools/ledger_coverage/engine/gitobj.py",
@@ -876,7 +876,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/records.py",
-    "blob_sha256": "11bdc4db7306aef9e37acf4e6834a2c7f24a05b3867c6a3147c7d1c3bd90f06b"
+    "blob_sha256": "4975bbaf604800e2a6fc4c2f42897c70dc8fb507e5d6492e1235cf1709f6ea3a"
    },
    {
     "path": "tools/ledger_coverage/engine/replay.py",

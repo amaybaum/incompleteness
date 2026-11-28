@@ -715,9 +715,10 @@ def chain_world():
     ov = Overlay()
     root = ov.add_commit({'rec/r.json': rb}, [], 'record')
     chain_root[:] = [ov, root]
-    review = {'schema': rec.review_schema, 'reviewer': 'eng-reviewer', 'reviewed': ref, 'method': 'read the objects',
-              'verdicts': [{'item': 'q1', 'verdict': 'accept'}], 'independence': {'not_author': True, 'depends_on': []},
-              'revision': root}
+    review = {'schema': rec.review_schema, 'reviewer': 'eng-reviewer', 'reviewed': ref,
+              'method': 'read the objects at %s' % root,
+              'verdicts': [{'item': 'q1', 'verdict': 'accept', 'reason': 'read at the revision'}],
+              'independence': {'not_author': True, 'depends_on': []}, 'revision': root}
     vb = util.canonical(review)
     vref = {'path': 'rec/r.review.json', 'blob_sha256': util.sha256(vb)}
     return rule, review, ref, vref
