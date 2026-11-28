@@ -594,13 +594,32 @@ def postf_controls(r, check):
         not resb[BIND[0]].get('fail_items') and all(c == 'delegated-evidence-missing' for c in pos_items) and \
         all(resb[k]['drift_state'] == 'unresolved' and resb[k]['exit'] == 20 for k in BIND[1:]) and \
         all(resb[k]['invalid'] for k in BIND[4:]) and diag_ok
-    resb['not_built'] = [BIND_PLANTED]
-    resb['built_cases_hold'] = okb
-    okb = False  # the planted case is not built
+    # amendment 5's planted case: a review profile present only in this configuration hits a line unchanged across
+    # H, M and X; the reconciled-state trial's evaluation at X reports it unclassified (R6.RECON.23 (a)), and the drift
+    # stays reconciled (the line is matched at the landing, so it is no new finding)
+    base_profiles = json.loads(wb.repo.read(wb.c, wb.p))['profiles']
+    planted_line = 'Remark two notes a side fact.'
+    planted = {'name': 'planted-review', 'kind': 'review', 'applies_to': 'tree', 'scope': 'corpus',
+               'source': {'path': 'syn/rules-pat.json', 'blob_sha256': base_profiles[0]['source']['blob_sha256'],
+                          'extractor': {'kind': 'literal-list', 'selector': ['Remark two notes']}},
+               'pattern_sha256': sha(util.canonical(['Remark two notes'])), 'combine': 'any', 'levels': ['line']}
+    wp = World(r, variant=lambda w_: {'extra': {'profiles': base_profiles + [planted]}})
+    rv, pth, data = wp.standard()
+    code, res = wp.run(['%s:%s' % (rv, pth)], harness=True)
+    x_lines = wp.repo.read(wp.X, sf.DOC).decode().split('\n')
+    subject = '%s:%d' % (sf.DOC, x_lines.index(planted_line) + 1)
+    sc = [x for x in (res or {}).get('side_changes') or [] if x.get('path') == sf.DOC]
+    resb[BIND_PLANTED] = {'exit': code, 'outcome': (res or {}).get('outcome'), 'classes': classes(res),
+                          'drift_state': 'reconciled' if sc and sc[0].get('reconciled') else 'unresolved',
+                          'planted': [i for i in (res or {}).get('items', []) if i.get('subject') == subject]}
+    namesb.append((BIND_PLANTED, {'record': pth, 'planted': subject}))
+    p_ = resb[BIND_PLANTED]
+    okb = okb and p_['drift_state'] == 'reconciled' and p_['outcome'] == 'REVIEW_REQUIRED' and \
+        any(i['decision'] == 'REVIEW_REQUIRED' and i['class'] == 'unclassified' for i in p_['planted'])
     check('RTL2-BIND', "the binding of R6.RECON.21 in the control harness: only a reviewed record naming the run's M "
           "and X, passing record lint and read from a REV tied to the run, reconciles", 'positive reconciled and PASS; '
           'every countercase unresolved', resb, okb, cases=namesb,
-          attested={n: {'drift_state_in': [v['drift_state']]} for n, v in resb.items() if n in BIND},
+          attested={n: {'drift_state_in': [v['drift_state']]} for n, v in resb.items() if n in BIND + [BIND_PLANTED]},
           files={'rtl2-drift.json': proc_in['drift'], 'rtl2-records.json': proc_in['records'],
                  'rtl2-roles.json': proc_in['roles']},
           procedure={'name': 'rtl2-binding', 'lib': 'rtl2', 'drift': 'rtl2-drift.json',
@@ -655,9 +674,13 @@ BIND = [
     "countercase: the same record, in harness mode, with a review record whose reviewer equals the record's author (record lint fails)",
     "countercase: the same record read from a REV whose single parent is neither M0 nor the run's M",
 ]
-# amendment 5's planted non-delegated REVIEW case: not built (op C runs no review profile; the planted unclassified
-# hit arises only from the reconciled-state trial, R6.RECON.23, which this tool revision does not implement)
-BIND_PLANTED = 'countercase: the same reconciled drift with a planted non-delegated REVIEW item that touches no reconciliation (an unclassified review hit on an unledgered line): the drift stays reconciled and the positive predicate (REVIEW_REQUIRED only from delegated classes) fails'
+# amendment 5's planted non-delegated REVIEW case (its unclassified hit is reported by the reconciled-state trial's
+# evaluation at X, R6.RECON.23 (a))
+BIND_PLANTED = ('countercase: the same reconciled drift with a planted non-delegated REVIEW item that touches no '
+                'reconciliation: a hit on a line unchanged across H, M and X, surfaced by a review profile present only '
+                'in the countercase configuration, so that no path changes and no side change is added, and '
+                'unclassified: the drift stays reconciled and the positive predicate (REVIEW_REQUIRED only from '
+                'delegated classes) fails')
 
 
 # RECORD-BASE (design r6 as amended by amendment 4: R6.RECON.2 (c), R6.RECON.21, R6.GATE.16)
