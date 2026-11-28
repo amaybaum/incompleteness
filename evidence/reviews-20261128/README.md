@@ -17,3 +17,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | integration-9104bc5e.md | `764d0d51e9c93158b0ca8b802975b567d14c42e0f1086c589b59a2ae513ea51d` | `764d0d51e9c93158b0ca8b802975b567d14c42e0f1086c589b59a2ae513ea51d` |
 | amendment12-draft-4979edd5.md | `964f815f2874ba53986c6f823260a1f57a824b8dc75259a8c1679bdc8ea31ff4` | `964f815f2874ba53986c6f823260a1f57a824b8dc75259a8c1679bdc8ea31ff4` |
 | amendment12-final-66cbd43c.md | `e137ba2a4e54f994fdfac8a4a1ce7c9ca4efe36cfa4308d73f9ddaf9dcf2c8d6` | `e137ba2a4e54f994fdfac8a4a1ce7c9ca4efe36cfa4308d73f9ddaf9dcf2c8d6` |
+| route-assessment.md | `6d7ae71a4ff17f9e4d414bd739bc3ccff65db6a01d10551bb0b6131be704c3c8` | `6d7ae71a4ff17f9e4d414bd739bc3ccff65db6a01d10551bb0b6131be704c3c8` |
