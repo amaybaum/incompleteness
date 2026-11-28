@@ -652,9 +652,173 @@ def hit_replacement(r, check, rec):
           cases=[(HITR_NEW, {}), (HITR_OLD, {})])
 
 
+# ---- RECON-FIELDS and REVIEW-SCHEMA (R6.RECON.30, R6.RECON.31, R6.RECON.21): op C on the post-freeze world -------
+
+def _pfc():
+    from ledger_coverage.adapters import postfreeze_controls as pfc
+    return pfc
+
+
+def _disposition(res, path):
+    """'<disposition>, category <n>' of the path in the result's dispositions, or None."""
+    d = [x for x in (res or {}).get('dispositions') or [] if x.get('path') == path]
+    return '%s, category %s' % (d[0].get('disposition'), d[0].get('category')) if len(d) == 1 else None
+
+
+def _failed(res):
+    return sorted({str(x) for sc in (res or {}).get('side_changes') or [] for ev in sc.get('record_conditions') or []
+                   for x in ev.get('failed') or []})
+
+
+RF_POS = ('a mode-only change of a ledgered path on M (100644 to 100755), the commit listed in side_change_commits and '
+          'every other condition holding (positive)')
+RF_EMPTY = 'countercase: the same mode-only change with side_change_commits empty'
+RF_DELETED = 'countercase: a ledgered path deleted at M'
+RF_X = "countercase: x naming the path's blob at C where C differs from X"
+RF_NOT_BUILT = [
+    'a no-effect entry whose conclusions name an edit removed by a revised plan, read against the configuration it '
+    'names (positive: no form failure)',
+    "countercase: an entry for a path with a suffix of the configuration's executed_suffixes whose method does not "
+    'contain the l blob id',
+    'countercase: an entry for a path a delegation class covers whose method does not contain the l blob id',
+    'an entry for an executed path outside the suffix floor (an extensionless script a workflow runs) whose method names '
+    'the check re-run at l, accepted by the review (positive)']
+
+
+def recon_fields(r, check, rec):
+    """Cases 1 to 4 on the post-freeze world: M changes only the ledgered file's mode, or deletes it; the drafted
+    record (engine/reconcile.py draft) as the case states. Cases 5 to 8 need a revised plan, an executed ledgered path
+    and a delegated ledgered path in the synthetic ledger, which this fixture does not build: they are not run, and the
+    control fails until they are."""
+    pfc = _pfc()
+    got, cases = {}, []
+
+    def mode_world():
+        w = pfc.World(r)
+        w.M = w.repo.derive(w.syn.H, {sf.DOC: ('exec', w.repo.read(w.syn.H, sf.DOC))}, parents=[w.syn.H],
+                            subject='mode-only change on main')
+        return w
+
+    def run(case, w, doc):
+        rev, path, _ = w.standard(doc)
+        code, res = w.run(['%s:%s' % (rev, path)])
+        got[case] = {'exit': code, 'classes': classes(res), 'failed': _failed(res),
+                     'disposition': _disposition(res, sf.DOC)}
+        cases.append((case, {}))
+        return res
+    w = mode_world()
+    res = run(RF_POS, w, w.record())
+    rec.pending[-1]['attested'] = {'equals': "the path's disposition is reconciled, category 1"
+                                   if _disposition(res, sf.DOC) == 'reconciled, category 1' else _disposition(res, sf.DOC)}
+    w = mode_world()
+    doc = w.record()
+    doc['paths'][0]['side_change_commits'] = []
+    run(RF_EMPTY, w, doc)
+    w = pfc.World(r)
+    doc = w.record()
+    w.M = w.repo.derive(w.M, {sf.DOC: None}, parents=[w.M], subject='ledgered path deleted on main')
+    doc['M'] = w.M
+    doc['paths'][0]['side_change_commits'] = doc['paths'][0]['side_change_commits'] + [w.M]
+    run(RF_DELETED, w, doc)
+    w = pfc.World(r)
+    doc = w.record()
+    C = w.repo.derive(w.X, {sf.DOC: w.repo.read(w.X, sf.DOC) + b'\nA line added after X.\n'}, parents=[w.X],
+                      subject='C')
+    doc['paths'][0]['x'] = w.repo.blob_id(C, sf.DOC)
+    doc['paths'][0]['x_sha256'] = sha(w.repo.read(C, sf.DOC))
+    run(RF_X, w, doc)
+    holds = (not {'base-drift', 'record-invalid'} & set(got[RF_POS]['classes']) and
+             got[RF_POS]['disposition'] == 'reconciled, category 1' and
+             'base-drift' in got[RF_EMPTY]['classes'] and 'RC1' in got[RF_EMPTY]['failed'] and
+             'base-drift' in got[RF_DELETED]['classes'] and 'RC2' in got[RF_DELETED]['failed'] and
+             'base-drift' in got[RF_X]['classes'] and 'RC8' in got[RF_X]['failed'])
+    got['not run (fixture not built)'] = RF_NOT_BUILT
+    check('RECON-FIELDS', 'R6.RECON.30 entry fields: side_change_commits (RC1), m (RC2), x (RC8), the executed-path '
+          'method rule', 'cases 1 to 4 as stated; cases 5 to 8 run', got, False if RF_NOT_BUILT else holds, cases=cases)
+
+
+RV_POS = ('a review record with reviewer, reviewed {path, blob_sha256} matching the record, method naming a full object '
+          'id, and verdicts {item, verdict, reason} covering the item ids of the table, for each reviewed kind of the '
+          'table (an HP record by sites[].site_id; a context or hit-classification record by each element\'s id) '
+          '(positive)')
+RV_REASON = 'countercase: a verdict entry without reason, or with a key outside the table'
+RV_PATH = "countercase: reviewed naming the record's blob under another path"
+RV_METHOD = 'countercase: method naming no full object id'
+RV_ITEMS = ('countercase: verdicts whose item strings are not the item ids of the table (for example "entry 1", or an '
+            'HP review keyed by entries)')
+RV_DIR = 'countercase: a reconciliation record without a review in its own directory, its only review lying in another directory'
+RV_WIDE_POS = ('a widening review of kind widening with replaces naming the superseded blob and one verdict for each item '
+               'id of the difference rule, all accept (positive)')
+RV_WIDE_KIND = 'countercase: a widening review without kind widening, or without replaces'
+RV_WIDE_ITEM = 'countercase: a widening review that omits the item field:<key> of a changed top-level key'
+RV_WIDE_CFG = 'countercase: a configuration carrying a widening_review key'
+
+
+def review_schema(r, check, rec):
+    """The review of a reconciliation record on the post-freeze world (op C), one run per case; the widening cases
+    on the synthetic configuration's widened allow rule file (op D, terms)."""
+    from ledger_coverage.engine import records as recmod
+    from ledger_coverage.adapters.identity_fixture import review_record
+    pfc = _pfc()
+    got, cases = {}, []
+
+    def review(w, path, data, mutate=None, reviewed_path=None):
+        doc = json.loads(data)
+        rv = {'schema': recmod.review_schema, 'reviewer': sf.REVIEWER,
+              'reviewed': {'path': reviewed_path or path, 'blob_sha256': sha(data)},
+              'method': 'read every object the record names, at main %s' % w.M,
+              'verdicts': [{'item': i, 'verdict': 'accept', 'reason': 'recomputed from git objects'}
+                           for i in recmod.item_ids(doc)]}
+        if mutate:
+            mutate(rv)
+        return jb(review_record(rv))
+
+    def run(case, mutate=None, reviewed_path=None, review_dir=None):
+        w = pfc.World(r)
+        data = jb(w.record())
+        path = pfc.RD + 'rec.json'
+        rp = (review_dir or pfc.RD) + 'rec.review.json'
+        rev = w.rev({path: data, rp: review(w, path, data, mutate, reviewed_path)})
+        code, res = w.run(['%s:%s' % (rev, path)])
+        got[case or 'the same countercase: a verdict key outside the table'] = {
+            'exit': code, 'classes': classes(res), 'record_invalid': pfc.invalid(res, path)}
+        cases.append((case, {}) if case else None)
+    run(RV_POS)
+    run(RV_REASON, lambda rv: rv['verdicts'][0].pop('reason'))
+    run(None, lambda rv: rv['verdicts'][0].update(note='a key outside the table'))
+    run(RV_PATH, reviewed_path=pfc.RD + 'other.json')
+    run(RV_METHOD, lambda rv: rv.update(method='read every object the record names'))
+    run(RV_ITEMS, lambda rv: rv['verdicts'][0].update(item='entry 1'))
+    run(RV_DIR, review_dir=pfc.RD2)
+    # widening reviews: the synthetic allow rule file widened to a second file, with its widening review
+    syn = sf.Syn()
+    pd = sf.patch_doc(syn.H, [])
+    base = {'patch_sha': sha(pd), 'files': {'syn/patch.json': pd}, 'allow_widened': True, 'widening_review': True}
+
+    def wide(case, **v):
+        c, p, h, _ = syn.build(dict(base, **v))
+        code, res = r.cli(syn.repo, ['terms', '--commit', syn.H], c, p, h)
+        got[case] = {'exit': code, 'classes': classes(res), 'stop': stop_class(res)}
+        cases.append((case, {}) if case else None)
+    wide(RV_WIDE_POS)
+    wide(RV_WIDE_KIND, widening_replaces=None)
+    wide(RV_WIDE_ITEM, widening_items=[])
+    wide(RV_WIDE_CFG, widening_review_cfg={'path': 'syn/rules-allow-v2.widen.json'})
+    bad = [RV_REASON, RV_PATH, RV_METHOD, RV_ITEMS, RV_DIR]
+    holds = (not {'base-drift', 'record-invalid'} & set(got[RV_POS]['classes']) and
+             all({'base-drift', 'record-invalid'} <= set(got[c]['classes']) for c in bad) and
+             not {'base-drift', 'record-invalid'} & set(got[RV_WIDE_POS]['classes']) and not got[RV_WIDE_POS]['stop'] and
+             'record-invalid' in got[RV_WIDE_KIND]['classes'] and 'record-invalid' in got[RV_WIDE_ITEM]['classes'] and
+             (got[RV_WIDE_CFG]['exit'], got[RV_WIDE_CFG]['stop']) == (65, 'CONFIG_INVALID'))
+    check('REVIEW-SCHEMA', 'R6.RECON.31 review records and widening reviews', 'positives without record-invalid; each '
+          'countercase record-invalid (and base-drift for the reconciliation review); widening_review in the '
+          'configuration ERROR CONFIG_INVALID', got, holds, cases=cases)
+
+
 GROUPS = [('CTX-INDICATOR', ctx_indicator), ('HP-SEMCLASS', hp_semclass), ('HP-RECORDS', hp_records),
           ('OUT-EXPLAIN', out_explain), ('REPRO-PYVER', repro_pyver),
           ('CONFIG-REFS', config_refs), ('LC-7', lc7), ('DELEG-RECDIR', deleg_recdir),
-          ('HIT-REPLACEMENT', hit_replacement)]
+          ('HIT-REPLACEMENT', hit_replacement), ('RECON-FIELDS', recon_fields),
+          ('REVIEW-SCHEMA', review_schema)]
 IDS = [g[0] for g in GROUPS]
 
