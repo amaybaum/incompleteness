@@ -39,14 +39,14 @@ class World:
     default), so that a configuration can be frozen on a later scientific base of another world's history."""
 
     def __init__(self, r, pre_change=False, side=False, config_records=None, variant=None, edits=None, first_id=1,
-                 syn=None):
+                 syn=None, spec=None):
         self.r = r
         syn = self.syn = syn or sf.Syn()
         repo = self.repo = syn.repo
         edits = edits or EDITS
         self.edits = edits
         pd = sf.patch_doc(syn.H, edits, first_id)
-        base = {'patch_sha': sha(pd), 'files': {'syn/patch.json': pd}}
+        base = dict(spec or {}, patch_sha=sha(pd), files={'syn/patch.json': pd})
         h_doc = repo.read(syn.H, sf.DOC)
         # M adds a line after the closing line; it edits no tracked site's line or context (the list site's trailing
         # line stays), so that op B's site verdicts at X carry over to the landing (R6.RECON.23)
@@ -139,12 +139,74 @@ def opb_segments(w, cfg):
     return ([[pin, H, None]] if pin != H else []), [H, w.X]
 
 
-def standalone_coverage(w, cfg, ledger_ref):
+def standalone_coverage(w, cfg, ledger_ref, records=()):
+    """A standalone op B run on R6.PLAN.4's inputs: the segments, and the HP, context and hit-classification records
+    (given by `--hp` and `--classify` at the configuration commit, the same blobs as the configuration's records)."""
     pin, H = cfg['roles']['pin'], w.syn.H
     segs = (['--segment', '%s..%s' % (pin, H)] if pin != H else []) + \
         ['--segment', '%s..%s=%s' % (H, w.X, ledger_ref)]
-    return w.r.cli(w.repo, ['coverage', '--commit', w.X] + segs + ['--check', cfg['checks'][0]['id']],
+    recs = []
+    for kind, path in records:
+        recs += ['--hp' if kind == 'hp-adjudication' else '--classify', '%s:%s' % (w.c, path)]
+    return w.r.cli(w.repo, ['coverage', '--commit', w.X] + segs + recs + ['--check', cfg['checks'][0]['id']],
                    w.c, w.p, None, harness=True)
+
+
+OPB_SITE_DEF, OPB_SITE_REM, OPB_SITE_ITEM = 5, 7, 11  # the declared sites' lines (s-def, s-rem, s-item) at the pin
+OPB_EDITS = [('- item first here', ['- item first here, revised on X'])]
+
+
+def opb_world(r, drop=()):
+    """RECON-OPB's world, in which op B's site verdicts at X depend on its inputs: the HP segment pin..H holds a second
+    merge that changes the line of the site s-rem, adjudicated by an HP record; that change also changes the
+    meaning-bearing context of the site s-def, decided by a context adjudication record for the HP segment; the ledgered
+    segment H..X replaces the line of the site s-item, authorized only by the ledger; and a hit classification record
+    classifies the review hit on the Axiom Z line. The three records are configuration `records` (chain mode reads
+    them as op B's records, amendment 12 D3). `drop`: record kinds left out of the configuration."""
+    from ledger_coverage.engine import segments as sgm
+    syn = sf.Syn(two_merges=True)
+    pin, H, doc = syn.pin, syn.H, sf.DOC
+    fts = {}
+
+    def dec(cm, pth):
+        if (cm, pth) not in fts:
+            fts[(cm, pth)] = sgm.FileText(syn.repo.read(cm, pth), pth)
+        return fts[(cm, pth)]
+    pin_lines = util.lines_of(syn.repo.read(pin, doc).decode())
+    h_lines = util.lines_of(syn.repo.read(H, doc).decode())
+    _st, steps, _region, _det = sgm.walk_region(syn.repo, [syn.m1, H], {syn.m1: pin, H: syn.m1}, doc,
+                                                [pin_lines[OPB_SITE_REM - 1]], dec)
+    site = lambda n: '%s:%d@%s' % (doc, n, pin[:8])
+    hp = {'schema': 'oi-hp-adjudication/1', 'record_id': 'syn-opb-hp', 'author': sf.WRITER, 'supersedes': None,
+          'sites': [{'site_id': site(OPB_SITE_REM), 'steps': [{k: v for k, v in x.items() if k != 'post'}
+                                                               for x in steps],
+                     'carried': {'row': 'r', 'code': 'c', 'owner': 'o'}, 'semantic_classification': 'restated',
+                     'author': sf.WRITER}]}
+    k = OPB_SITE_DEF - 1
+    ctx_doc = {'schema': 'oi-context-adjudication/1', 'record_id': 'syn-opb-ctx', 'author': sf.WRITER,
+               'supersedes': None,
+               'entries': [{'id': 'c1', 'site_id': site(OPB_SITE_DEF), 'segment': '%s..%s' % (pin[:8], H[:8]),
+                            'from_context_sha256': util.context_hash_block(pin_lines, k, k + 1),
+                            'to_context_sha256': util.context_hash_block(h_lines, k, k + 1),
+                            'statement': 'the definition is still stated', 'author': sf.WRITER}]}
+    hits = {'schema': 'oi-hit-classification/1', 'record_id': 'syn-opb-hits', 'author': sf.WRITER, 'supersedes': None,
+            'classifications': [{'id': 'h1', 'file': doc,
+                                 'line_sha256': sha(b'Axiom Z is the named premise of the synthetic world.'),
+                                 'segment': None, 'profiles': ['axiom-Z'], 'semantic_classification': 'unrelated',
+                                 'author': sf.WRITER}]}
+    docs = [d for d in (('hp-adjudication', 'syn/opb-hp.json', hp),
+                        ('context-adjudications', 'syn/opb-ctx.json', ctx_doc),
+                        ('hit-classifications', 'syn/opb-hits.json', hits)) if d[0] not in drop]
+
+    def variant(w_):
+        files = {path: jb(d) for _k, path, d in docs}
+        recs = []
+        for kind, path, _d in docs:
+            recs.append({'kind': kind, 'path': path, 'blob_sha256': sha(files[path])})
+            recs += w_.syn.chain(files, path, sf.REVIEWER)
+        return {'files': files, 'add_records': recs}
+    w = World(r, syn=syn, edits=OPB_EDITS, variant=variant, spec={'second_merge': True})
+    return w, [(kind, path) for kind, path, _d in docs]
 
 
 # RECON-OPB (amendment 12 D3; R6.RECON.23): op C's in-process op B for the reconciled-state trial
@@ -161,17 +223,27 @@ OPB_EQUALS = ["op C's in-process op B site verdicts at X equal the site verdicts
 
 def opb_controls(r, check):
     from ledger_coverage.engine import schema as schmod
-    w = World(r)
+    # the positive: a chain-admitted op C run whose op B site verdicts at X depend on the ledger and on the
+    # configuration's HP, context and hit-classification records (opb_world), and a standalone coverage run on the
+    # same segments and record blobs
+    w, op_b_records = opb_world(r)
     cfg = json.loads(w.repo.read(w.c, w.p))
     rv, pth, _ = w.standard()
-    code, res = w.run(['%s:%s' % (rv, pth)], harness=True)
+    code, res = w.run(['%s:%s' % (rv, pth)])
     op_b = ((res or {}).get('reconciled_state_trial') or {}).get('op_b') or {}
     ledger_ref = (op_b.get('segments') or [[None, None, None]])[-1][2]
     head, last = opb_segments(w, cfg)
     want = head + [last + [ledger_ref]]
-    c_code, cov = standalone_coverage(w, cfg, ledger_ref)
+    c_code, cov = standalone_coverage(w, cfg, ledger_ref, op_b_records)
     pos = schmod.op_b_problems(res, cov, want)
-    # countercase (a): an op B input that differs from R6.PLAN.4's: in a chain-admitted run, the configuration's
+    # the recorded op B records are the configuration's HP, context and hit-classification records (D3, chain mode)
+    want_records = sorted(path for _kind, path in op_b_records)
+    got_records = sorted(x.get('path') for x in op_b.get('records') or [] if isinstance(x, dict))
+    if op_b.get('mode') != 'chain' or got_records != want_records:
+        pos = pos + ['the recorded op B records are not the configuration\'s records in chain mode']
+    # countercase (a): an op B input that differs from R6.PLAN.4's. Op C chooses its own op B inputs (D3), so the
+    # differing input is realized as an unusable configuration record, which is D3's invalid-evidence condition
+    # ("missing, invalid or unresolved op B evidence stays fail-closed"): in a chain-admitted run, the configuration's
     # records include a hit classification whose review is by its author, so it fails its chain lint and the
     # in-process op B cannot run on the configuration's records
     hit = {'schema': 'oi-hit-classification/1', 'record_id': 'syn-hits-opb', 'author': sf.WRITER, 'supersedes': None,
@@ -204,13 +276,14 @@ def opb_controls(r, check):
                 [[w.syn.pin, w.X, ledger_ref]]
         copies.append((mutate, schmod.op_b_problems(doc, cov, want)))
     rejected = all(p for _, p in copies)
-    ok_pos = code in (0, 10) and c_code in (0, 10, 20) and not pos and \
-        'context-meaning-unverified' not in classes(res)
+    ok_pos = code in (0, 10) and c_code == 0 and not pos and 'context-meaning-unverified' not in classes(res)
     ok_neg = n_code == 20 and bool(not_est) and not held and rejected
     got = {OPB[0]: {'exit': code, 'classes': classes(res), 'coverage_exit': c_code, 'problems': pos,
                     'op_b': {k: v for k, v in op_b.items() if k != 'sites'}, 'expected_segments': want},
            OPB[1]: {'exit': n_code, 'classes': classes(neg), 'not_established': len(not_est), 'kept': len(held),
-                    'copies': copies}}
+                    'copies': copies,
+                    'differing_input': 'realized as an unusable configuration record (a hit classification failing '
+                                       'its chain lint): the invalid-evidence condition of amendment 12 D3'}}
     check('RECON-OPB', "amendment 12 D3: op C's in-process op B on R6.PLAN.4's inputs equals a standalone coverage "
           'run and is recorded with its inputs and digest; a differing input fails closed; an inconsistent copy is '
           'rejected', 'the positive without context-meaning-unverified and with equal site states; the countercase '

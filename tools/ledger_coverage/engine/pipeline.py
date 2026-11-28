@@ -516,12 +516,17 @@ def site_fields(so, status, det, splices=()):
 
 
 def site_states(cv):
-    # op B's site states at its commit (amendment 12 D3): per site, its id, whether it is resolved, and its current
-    # file, lines and bytes, in site-id order
+    # op B's site states at its commit (amendment 12 D3): per site, its id, whether it is resolved, its current file,
+    # lines and bytes, and its verdict, the classes of the items that name it (a site with no item holds), in site-id
+    # order
+    verdict = {}
+    for i in cv.items:
+        verdict.setdefault(i.get('subject'), set()).add(i.get('class'))
     return sorted(
         ({'site_id': st.site['site_id'], 'resolved': bool(st.resolved and st.block), 'file': st.file,
           'lines': [st.start + 1, st.start + len(st.block)] if st.resolved and st.block else None,
-          'sha256': sg.block_sha(st.block) if st.resolved and st.block else None} for st in cv.states),
+          'sha256': sg.block_sha(st.block) if st.resolved and st.block else None,
+          'items': sorted(verdict.get(st.site['site_id'], ()))} for st in cv.states),
         key=lambda x: x['site_id'])
 
 

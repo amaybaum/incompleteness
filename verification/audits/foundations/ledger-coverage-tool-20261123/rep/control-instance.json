@@ -740,7 +740,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/postfreeze_controls.py",
-    "blob_sha256": "7dc82537e9d0225deb62f2ca05e7b8ef677bc913c5cb199419bb8c0322539694"
+    "blob_sha256": "a9b916b4d50cf0050289e722ea11c796a44d6c47af0fd9c3212361e1a4105aae"
    },
    {
     "path": "tools/ledger_coverage/adapters/python_frozen_replay.py",
@@ -856,7 +856,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/pipeline.py",
-    "blob_sha256": "a684e8ba7d8bf8a4a961a611f3dee51b30b03cceac7ba2a8c25dd79542737500"
+    "blob_sha256": "9cf9ed94efce087a6055464472f79226a7d0bcaad0b2083a29afc86ddb8fc70d"
    },
    {
     "path": "tools/ledger_coverage/engine/profiles.py",
