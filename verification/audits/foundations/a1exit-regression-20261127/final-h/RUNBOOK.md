@@ -41,7 +41,7 @@ echo $?
 ```
 
 Steps it runs: `git diff --stat d7794dc9..H` on `papers/*.md book/*.md` (§8 step 1) → `drift.py d7794dc9 H`
-(number tokens and table lines of every changed line, the mechanical form of "read directly") → patched
+(number tokens and table lines of every changed line, the mechanical form of "read directly") →
 `delta.py --rev H --plan-dir … --prev-edits … --json` (§8 step 2) → `evaluate.py` (the §8 rule).
 
 `delta.py`'s change key compares every field of an edit record except `reason` (a field absent from one
@@ -71,9 +71,14 @@ argument, malformed input, a failed step or any exception; `recheck.json` is the
   Read each listed item, reread §§3.2–6 where `site_edits` is non-empty, and rerun the integrated
   `baseline.py --compare-tree` where a row or lost token is listed (§8 step 3; build the tree with
   `delta.py --tree-out`).
-- **CLEAN** — the mechanical conditions hold, including an empty drift and no edit at an X-47, X-48,
-  X-11 or X-71 site; only `read.added`, `read.changed`, `read.removed` and `read.reason_only` are read
-  and classified by PLAN §3, one §3.1 row each, in a short delta note.
+- **CLEAN** — the mechanical conditions hold, including an empty drift and no added or changed edit whose
+  record names an X-47, X-48, X-11 or X-71 row. The site test is weak in practice: no record of the frozen
+  list names those rows, and REPORT §§4–6 identify sites by file and line. So every CLEAN also requires
+  the §3.1 reading to check each added, changed and removed edit against the §§4–6 site lists by file and
+  line; a hit there is read as READ. Only `read.added`, `read.changed`, `read.removed` and
+  `read.reason_only` are then classified by PLAN §3, one §3.1 row each, in a short delta note. Removed
+  edits are not in `site_edits` (REPORT §8 names added or changed edits); a withdrawn edit at a §§4–6
+  site is caught by this reading.
 
 ## 4. Output files (in `OUT_DIR`)
 
@@ -128,6 +133,6 @@ reviewed.
 | branch `research/a1exit-amendment-prep-20261128` @ `ae4d7368` | §1: the amended plan is not drafted (its `edits.json` is PENDING and still the frozen `ec384fdf`) | support off `main`: a gap for the status cell; it lapses once the amended plan head exists and is cited instead |
 | `records/a1-retirement-preservation-20261124`, `diffs-r5/EDITS-P-to-r5.diff` | §1: the content of the O-13 records D402–D412 and the r5 list; §5: the r5 dry run | support off `main`: a gap |
 | local r5 reconstruction, sha256 `f99d705a…` | §1 and §5: that the reconstructed list is the r5 list and that D402–D412 match the O-13 table | support off `main`: a gap; the reconstructed file is not committed anywhere, so §5's dry run is not reproducible from this commit |
-| #1169 comments 7132479512, 7214186738 | §1: O-13 adoption; the re-check's timing (DP-1) | provenance; owner records |
+| #1169 comments 7132479512, 7214186738 | §1: O-13 adoption; the re-check's timing (DP-1) | owner records: 7132479512 supports the O-13 adoption and is quoted with its author and time when this lands; 7214186738 is provenance |
 | `4c79be64` (PR #1477 head) | §1 `PREV_EDITS` | as REPORT §9: support off `main`, closing when #1477's record lands |
 | `1a3d3dc3`, `da883076` | §§1, 3, 6: the delta key and the byte-identity control | audit-branch commits: support off `main` until the audit branch lands |
