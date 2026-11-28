@@ -396,7 +396,7 @@ def _hex64(v):
 
 
 def _b64(v):
-    """The decoded bytes of a canonical RFC 4648 sec. 4 base64 string, or None."""
+    # The decoded bytes of a canonical RFC 4648 sec. 4 base64 string, or None.
     import base64
     import binascii
     if not isinstance(v, str):
@@ -409,13 +409,13 @@ def _b64(v):
 
 
 def _boundary(m, i):
-    """Whether byte offset i of the valid UTF-8 bytes m is a character boundary."""
+    # Whether byte offset i of the valid UTF-8 bytes m is a character boundary.
     return i == 0 or i == len(m) or (m[i] & 0xC0) != 0x80
 
 
 def splice_conflicts(h, m, sps, windows):
-    """{splice id: why} of the splices of a path for which RC14 (a) fails at M or whose old bytes do not occur
-    exactly once at M (R6.RECON.24: the splices a resolution may name)."""
+    # {splice id: why} of the splices of a path for which RC14 (a) fails at M or whose old bytes do not occur
+    # exactly once at M (R6.RECON.24: the splices a resolution may name).
     out = {}
     win = {sp['id']: (ws, we) for sp, ws, we in windows}
     for sp in sps:
@@ -431,10 +431,10 @@ def splice_conflicts(h, m, sps, windows):
 
 
 def resolutions_check(h, m, sps, windows, resolutions):
-    """The mechanical verification of an entry's `resolutions` (R6.RECON.24, resolution schema), from the path's
-    bytes at H and M alone. Returns {'form': [problem] (FAIL record-invalid), 'rc14': [problem] (RC14 fails),
-    'resolved': {splice id: (start_M, end_M, decoded bytes)} (the resolutions that pass every check),
-    'conflicts': {splice id: why}}. A malformed resolution never applies."""
+    # The mechanical verification of an entry's `resolutions` (R6.RECON.24, resolution schema), from the path's
+    # bytes at H and M alone. Returns {'form': [problem] (FAIL record-invalid), 'rc14': [problem] (RC14 fails),
+    # 'resolved': {splice id: (start_M, end_M, decoded bytes)} (the resolutions that pass every check),
+    # 'conflicts': {splice id: why}}. A malformed resolution never applies.
     conflicts = splice_conflicts(h, m, sps, windows)
     out = {'form': [], 'rc14': [], 'resolved': {}, 'conflicts': conflicts}
     if resolutions is None:
@@ -475,10 +475,10 @@ def resolutions_check(h, m, sps, windows, resolutions):
             out['form'].append('%s: %s has no conflict to resolve' % (where, sid))
             continue
         if not utf8:
-            out['form'].append('%s: the blob at M is not valid UTF-8' % where)
+            out['form'].append('%s: the blob at M is not valid utf-8' % where)
             continue
         if not (0 <= a < e <= len(m)) or not (_boundary(m, a) and _boundary(m, e)):
-            out['form'].append('%s: the window boundaries are not valid offsets at UTF-8 character boundaries' % where)
+            out['form'].append('%s: the window boundaries are not valid offsets at utf-8 character boundaries' % where)
             continue
         if util.sha256(m[a:e]) != r['sha256']:
             out['form'].append('%s: sha256 is not the sha256 of the window' % where)
@@ -520,9 +520,9 @@ def resolutions_check(h, m, sps, windows, resolutions):
 
 
 def resolved_compose(repo, H, M, path, splices, resolved):
-    """The resolved composition (R6.TREE.12): M's bytes with each resolution window replaced by its resolved bytes
-    and every other splice at its M-translated offset (R6.TREE.13). Returns (bytes, pieces) or (None, why); pieces:
-    [(splice, start_M, end_M, new bytes, resolved)] in M order."""
+    # The resolved composition (R6.TREE.12): M's bytes with each resolution window replaced by its resolved bytes
+    # and every other splice at its M-translated offset (R6.TREE.13). Returns (bytes, pieces) or (None, why); pieces:
+    # [(splice, start_M, end_M, new bytes, resolved)] in M order.
     m = repo.read(M, path) or b''
     h = repo.read(H, path) or b''
     pieces = []
@@ -774,12 +774,12 @@ def evaluate(repo, ctx, H, M, X, led, rdoc, entry, classes, record_refs, rd=None
 
 
 def resolution_problems(rdoc, entry, ev):
-    """The FAIL record-invalid conditions of an entry's resolutions (R6.RECON.24): the mechanical form checks of
-    resolutions_check, the renewed scientific review (the entry's scientific_effect names each resolved splice in
-    `conclusions` with verdict no-effect), and the review confirmation: the record's review gives the item
-    `<path>:resolution:<splice>` the verdict accept with `confirms` equal to the resolution's window and
-    resolved_sha256. `rdoc['_review']` is the review document the run read with the record; a record read without
-    one confirms no resolution."""
+    # The FAIL record-invalid conditions of an entry's resolutions (R6.RECON.24): the mechanical form checks of
+    # resolutions_check, the renewed scientific review (the entry's scientific_effect names each resolved splice in
+    # `conclusions` with verdict no-effect), and the review confirmation: the record's review gives the item
+    # `<path>:resolution:<splice>` the verdict accept with `confirms` equal to the resolution's window and
+    # resolved_sha256. `rdoc['_review']` is the review document the run read with the record; a record read without
+    # one confirms no resolution.
     res = entry.get('resolutions')
     if not res:
         return []
@@ -849,11 +849,11 @@ def assess(repo, ctx, H, M, X, led, records, classes, record_refs, rd, paths, re
 
 def draft(repo, ctx, H, M, X, led, path, protected=(), classes=(), record_refs=None, scientific_effect=None,
           resolutions=None):
-    """A draft reconciliation record (oi-reconciliation/2) for one path, every value derived from git objects (for
-    writers and controls). A draft is never admitted without its review chain (sec. 6.3). The scientific effect is the
-    writer's statement, never derived: without one the draft carries an empty statement, which fails its form.
-    `resolutions`: the writer's [(splice id, start_M, end_M, resolved bytes)] of a category-2 path (R6.RECON.24); the
-    draft's `l` is then the resolved composition and a resolved splice's entry names its window."""
+    # A draft reconciliation record (oi-reconciliation/2) for one path, every value derived from git objects (for
+    # writers and controls). A draft is never admitted without its review chain (sec. 6.3). The scientific effect is the
+    # writer's statement, never derived: without one the draft carries an empty statement, which fails its form.
+    # `resolutions`: the writer's [(splice id, start_M, end_M, resolved bytes)] of a category-2 path (R6.RECON.24); the
+    # draft's `l` is then the resolved composition and a resolved splice's entry names its window.
     b = binding(led, path)
     listed = ledger_lists(led, path)
     sps = [s for s in led['splices'] if s['file'] == path]

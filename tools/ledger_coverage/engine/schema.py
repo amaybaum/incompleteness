@@ -39,16 +39,17 @@ def disposition_problems(doc):
 
 
 def recon36_problems(doc, sch=None):
-    """R6.RECON.36's result fields, named as the result's JSON Schema rejects them: a dispositions entry not of the
-    {path, disposition, category, record, failed: [{record, conditions}], conflicts, why} form, and an item whose
-    resolution_validity is outside its enum."""
+    # R6.RECON.36's result fields, named as the result's JSON Schema rejects them: a dispositions entry not of the
+    # {path, disposition, category, record, failed: [{record, conditions}], conflicts, why} form, and an item whose
+    # resolution_validity is outside its enum.
     if not isinstance(doc, dict):
         return []
     sch = sch or load()
     out = []
     entry = sch['properties']['dispositions']['items']
     if any(validate(d, entry) for d in doc.get('dispositions') or []):
-        out.append('dispositions entry not of the R6.RECON.36 form')
+        # the schema names the rejection (its `rejection` annotation, which validation does not read)
+        out.append(entry['rejection'])
     enum = sch['properties']['items']['items']['properties']['resolution_validity']
     if any(isinstance(i, dict) and 'resolution_validity' in i and validate(i['resolution_validity'], enum)
            for i in doc.get('items') or []):

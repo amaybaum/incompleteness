@@ -11,6 +11,10 @@ from . import pipeline as pl
 from .gitobj import Overlay, Unresolvable, on_first_parent_chain
 
 
+# the splice or site id that opens a conflict RC14 states ('<id>: <why>')
+_conflict_id = re.compile(r'(?s)(.*?): ')
+
+
 def comment_strip(text):
     """Source with nested block comments /- -/ and line comments -- removed."""
     out, i, depth, n = [], 0, 0, len(text)
@@ -368,7 +372,7 @@ class Execution:
                         'record': (rec or {}).get('_ref'),
                         'failed': [{'record': e.get('record'), 'conditions': list(e['failed'])} for e in ev] or
                         [{'record': None, 'conditions': ['no-record']}],
-                        'conflicts': sorted({c.split(': ', 1)[0] for c in conflict if ': ' in c}),
+                        'conflicts': sorted({m_.group(1) for m_ in map(_conflict_id.match, conflict) if m_}),
                         'why': '; '.join(conflict) if conflict else None}
                 if not rec and not ev:
                     disp['why'] = 'no admitted record covers the path'
@@ -446,8 +450,8 @@ class Execution:
         return None, evs
 
     def resolved_splices(self, path):
-        """{splice id: (start_M, end_M, bytes)} of the applying entry's resolutions for a category-2 path
-        (R6.RECON.24), read from the main role's assessment; {} without one."""
+        # {splice id: (start_M, end_M, bytes)} of the applying entry's resolutions for a category-2 path
+        # (R6.RECON.24), read from the main role's assessment; {} without one.
         a = (getattr(self, 'assessment', None) or {}).get(path) or {}
         e = a.get('applies')
         if not e or not e.get('resolutions'):
@@ -460,8 +464,8 @@ class Execution:
         return chk['resolved'] if not chk['form'] and not chk['rc14'] else {}
 
     def composition(self, path, splices):
-        """The composition of R6.TREE.12 for a ledgered path: the resolved composition for a path with an applying
-        category-2 resolution, otherwise M's bytes with the splices at their M-translated offsets."""
+        # The composition of R6.TREE.12 for a ledgered path: the resolved composition for a path with an applying
+        # category-2 resolution, otherwise M's bytes with the splices at their M-translated offsets.
         resolved = self.resolved_splices(path)
         if resolved:
             comp, pieces = rc.resolved_compose(self.repo, self.H, self.M, path, splices, resolved)
@@ -562,12 +566,12 @@ def compose_landing(repo, H, M, C, ledger, overlay, composition=None):
 # each fingerprint used once), and the pin postconditions (anew). Records of any other kind keep no resolution at the
 # landing (R6.RECON.23: "A record of any other kind keeps no resolution at the landing").
 
-TRIAL_CONDITION = 'reconciled-state'
+trial_condition = 'reconciled-state'
 
 
 def _trial_findings(ctx, tree, review, deny, hit_records):
-    """[finding] of op D's evaluation at one tree: every review hit (resolved or not) and every deny match.
-    A finding: {key, file, line, resolved, route, item}."""
+    # [finding] of op D's evaluation at one tree: every review hit (resolved or not) and every deny match.
+    # A finding: {key, file, line, resolved, route, item}.
     tm = pl.Terms(ctx, tree, review, deny, hit_records=hit_records, chain_segments=None)
     tm.deny()
     tm.review()
@@ -579,7 +583,7 @@ def _trial_findings(ctx, tree, review, deny, hit_records):
         line = ctx.ft(tree, h['file']).lines[h['line'] - 1]
         route = None
         if h.get('state') == 'PASS':
-            route = 'hit-classification' if h.get('classified_by') is not None else 'allow'
+            route = 'classified' if h.get('classified_by') is not None else 'allow'
         item = None
         if h.get('state') == 'REVIEW_REQUIRED' or (h.get('state') == 'FAIL' and h.get('cls') != 'deny-match'):
             item = by_subject.get(('%s:%d' % (h['file'], h['line']), h.get('cls')))
@@ -606,11 +610,11 @@ def _trial_line_span(data, line):
 
 
 def trial_located(ctx, X, L, path, x_line, l_line):
-    """Whether the line at X is located at the landing at `l_line` (R6.RECON.23): (i) the path's blob at L equals
-    its blob at X and the line keeps its position; or (ii) its window, built as RC14 (a) builds a splice's context
-    window with the line in place of the span, occurs exactly once in X's blob and exactly once in L's blob, with the
-    same bytes, its position at L being that occurrence. RC14's own keep (iii) is not used here: without it a line
-    is not located, which fails closed."""
+    # Whether the line at X is located at the landing at `l_line` (R6.RECON.23): (i) the path's blob at L equals
+    # its blob at X and the line keeps its position; or (ii) its window, built as RC14 (a) builds a splice's context
+    # window with the line in place of the span, occurs exactly once in X's blob and exactly once in L's blob, with the
+    # same bytes, its position at L being that occurrence. RC14's own keep (iii) is not used here: without it a line
+    # is not located, which fails closed.
     repo = ctx.repo
     if repo.blob_id(X, path) == repo.blob_id(L, path):
         return x_line == l_line
@@ -651,7 +655,7 @@ def trial_evaluate(ex, X, L, review, deny, hit_records):
                 continue
             if not lf['resolved']:
                 new.append((lf, 'does-not-hold'))
-            elif xf['route'] == 'hit-classification' and \
+            elif xf['route'] == 'classified' and \
                     not trial_located(ctx, X, L, lf['file'], xf['line'], lf['line']):
                 new.append((lf, 'not-established'))
         for lf in ls[n:]:
@@ -661,7 +665,7 @@ def trial_evaluate(ex, X, L, review, deny, hit_records):
 
 
 def trial_landing(ex):
-    """The landing the trial evaluates: the run's L, or the in-memory landing composed from M and C (R6.TREE.15)."""
+    # The landing the trial evaluates: the run's L, or the in-memory landing composed from M and C (R6.TREE.15).
     if ex.L is not None:
         return ex.L, None
     repo = ex.repo
@@ -673,8 +677,8 @@ def trial_landing(ex):
 
 
 def trial(ex, review, deny, hit_records=(), pin_rules=None):
-    """The trial of one op C run with M, after its main role. Adds its items to ex.trial_items and the condition
-    `reconciled-state` to every drifted path's disposition while a new finding stands; returns the trial report."""
+    # The trial of one op C run with M, after its main role. Adds its items to ex.trial_items and the condition
+    # `reconciled-state` to every drifted path's disposition while a new finding stands; returns the trial report.
     ex.trial_items = []
     drifted = [d['path'] for d in getattr(ex, 'dispositions', [])]
     if not drifted:
@@ -722,10 +726,10 @@ def trial(ex, review, deny, hit_records=(), pin_rules=None):
                 (hit_paths.add(path) if path in drifted else run_level.append(path))
     report['new'] = out_new
     if run_level:
-        ex.trial_items.append(oc.make_item('MAIN', 'base-drift', TRIAL_CONDITION, None, {'paths': sorted(drifted)},
+        ex.trial_items.append(oc.make_item('MAIN', 'base-drift', trial_condition, None, {'paths': sorted(drifted)},
                                            why='a new finding at the landing in a path that does not differ',
                                            paths=sorted(set(run_level)), drifted=sorted(drifted),
-                                           failed_conditions=[[TRIAL_CONDITION]]))
+                                           failed_conditions=[[trial_condition]]))
         _trial_block(ex, drifted, drifted, 'a run-level finding at the landing')
     elif hit_paths:
         _trial_block(ex, drifted, sorted(hit_paths), 'a new finding at the landing in the path')
@@ -738,12 +742,12 @@ def _trial_block(ex, drifted, paths, why):
         if d['path'] not in paths:
             continue
         was = d['disposition']
-        d['failed'] = [dict(f, conditions=list(f['conditions']) + [TRIAL_CONDITION]) for f in d['failed']]
+        d['failed'] = [dict(f, conditions=list(f['conditions']) + [trial_condition]) for f in d['failed']]
         if was in ('reconciled', 'reconciled-resolved'):
             d['disposition'] = 'base-drift'
             d['record'] = None
-            ex.trial_items.append(oc.make_item('MAIN', 'base-drift', d['path'], None, {'condition': TRIAL_CONDITION},
-                                               file=d['path'], failed_conditions=[[TRIAL_CONDITION]], why=why))
+            ex.trial_items.append(oc.make_item('MAIN', 'base-drift', d['path'], None, {'condition': trial_condition},
+                                               file=d['path'], failed_conditions=[[trial_condition]], why=why))
         d['why'] = d.get('why') or why
     for sc in ex.side_changes:
         if sc.get('path') not in paths or sc.get('class') != 'base-drift':
@@ -751,7 +755,7 @@ def _trial_block(ex, drifted, paths, why):
         evs = sc.setdefault('record_conditions', [])
         if evs:
             for ev in evs:
-                ev['failed'] = list(ev.get('failed') or []) + [TRIAL_CONDITION]
+                ev['failed'] = list(ev.get('failed') or []) + [trial_condition]
         else:
-            evs.append({'record': None, 'failed': [TRIAL_CONDITION], 'holds': {}})
+            evs.append({'record': None, 'failed': [trial_condition], 'holds': {}})
         sc['reconciled'] = False

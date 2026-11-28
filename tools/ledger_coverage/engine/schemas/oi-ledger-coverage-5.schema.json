@@ -256,6 +256,7 @@
    "description": "R6.RECON.22, R6.RECON.36: one entry per drifted ledgered or corpus path",
    "items": {
     "type": "object",
+    "rejection": "dispositions entry not of the R6.RECON.36 form",
     "required": [
      "path",
      "disposition",

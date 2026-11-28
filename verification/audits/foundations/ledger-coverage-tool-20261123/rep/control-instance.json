@@ -812,7 +812,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/execution.py",
-    "blob_sha256": "cb37b0f1acf1fb10b567977c7c68a951deb337f15d3646d522e5d52f68499dac"
+    "blob_sha256": "cdf7d8af5de9a2fbcca87f29d76de15784065b9f5baec8a2d4bb288e58e4ec5c"
    },
    {
     "path": "tools/ledger_coverage/engine/findings.py",
@@ -856,7 +856,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/reconcile.py",
-    "blob_sha256": "6ebf621eaf841d84094e0c3f22b3d449d05c73e80a8c426ad6a1235e7bc41333"
+    "blob_sha256": "05a7a2b4409d963328dae6f7b26b3421f088fa79d3fd8eba9736ddf1d66f09ea"
    },
    {
     "path": "tools/ledger_coverage/engine/records.py",
@@ -872,11 +872,11 @@
    },
    {
     "path": "tools/ledger_coverage/engine/schema.py",
-    "blob_sha256": "5389213038fcfacf16afe73d6ae85b60c544996b4e054702ad0d5edf1b396008"
+    "blob_sha256": "c66ac83702471a0ee8539ed0fb288e54c92b3fea2755bca53eec48132ee3638d"
    },
    {
     "path": "tools/ledger_coverage/engine/schemas/oi-ledger-coverage-5.schema.json",
-    "blob_sha256": "8125bd03ab3b99bf47e11189bb7a017584f7b86b765df09b6cc49de5f2fc0a32"
+    "blob_sha256": "ed249b3aa941bcfa36ee32bf13ab7d30b83924d931d1b7048e40e5a5054aac89"
    },
    {
     "path": "tools/ledger_coverage/engine/segments.py",
