@@ -6187,9 +6187,11 @@
    },
    "procedure": {
     "name": "smudge-filter",
-    "lib": "oracle",
+    "lib": "prerun",
     "evidence": [
-     "marker listing per case"
+     "step exit file per case",
+     "marker listing per case, taken after the step",
+     "the clone's checked-out commit and tree ids per case"
     ]
    },
    "source": "none (runner-only: none)"
@@ -21898,7 +21900,8 @@
     "name": "pyver",
     "lib": "hash",
     "evidence": [
-     "result.json of each run under each of the two CPython minor versions"
+     "result.json of each run under each of the two CPython minor versions",
+     "per run, an interpreter-identity file (sys.implementation.name and sys.version_info) written in the same job by the executable that the run's retained argv names"
     ],
     "note": "the library entry hash names engine.blob_sha256; this row compares record_checks.anchors_sha256"
    },
@@ -24136,7 +24139,7 @@
         ]
        },
        {
-        "equals": "the result lists exactly one disposition for each path that differs between H and M and is ledgered or corpus: two reconciled, each naming its record, and one base-drift naming that no admitted record covers it; no other path has one"
+        "equals": "the result lists exactly one disposition for each path that differs between H and M and is ledgered or corpus: three base-drift; for each of the two covered paths, `record` null and `failed` holding one element naming its covering record whose conditions include RC10; for the uncovered path, `failed` [{record: null, conditions: [\"no-record\"]}]; no other path has one"
        }
       ]
      },
@@ -26272,7 +26275,7 @@
       ]
      },
      {
-      "case": "countercase: a review with a well-formed invalidates verdict whose reviewer equals the reviewed record's author after trimming and case-folding (an independence failure: not a finding; the record fails lint)",
+      "case": "countercase: a review with a well-formed invalidates verdict whose reviewer is byte-equal to the reviewed record's author (an independence failure: not a finding; the record fails lint)",
       "outcome": "FAIL",
       "classes_include": [
        "record-invalid"

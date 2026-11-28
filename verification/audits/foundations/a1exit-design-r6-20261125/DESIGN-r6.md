@@ -4217,7 +4217,7 @@ row with a recorded restored case. Kind: `decl` declarative, `proc` procedural.
 | GV-CACHE-IMMUTABLE | R6.REC.17, R6.CTRL.23, R6.CTRL.28 | conformance_controls.py:1154 | decl | adv | assignment, deletion and update attempts on the cached tree and path mappings, and on a copy of them |
 | GV-CACHE-KEY | R6.REC.17, R6.CTRL.23, R6.CTRL.28 | conformance_controls.py:1122 | decl | adv | cached tree mappings for two commits, compared with `git ls-tree` of each exact commit |
 | K1-GRAPH | R6.REC.17, R6.CTRL.23, R6.CTRL.28 | a1_controls.py:1139 | decl | adv | the dependency graph between the configuration, its review record and the class records in the actual layout, and in each countercontrol layout that introduces a hash cycle |
-| O3-FILTER | R6.DELEG.3, R6.CTRL.23, R6.CTRL.28 | conformance_controls.py:719 | decl | adv | a clone made by the native delegation runner from a repository whose configuration names a smudge filter |
+| O3-FILTER | R6.DELEG.3, R6.CTRL.23, R6.CTRL.28 | conformance_controls.py:719 | proc | adv | a clone made by the native delegation runner from a repository whose configuration names a smudge filter |
 | TR1 | R6.REC.16, R6.CTRL.23, R6.CFG.8 | conformance_controls.py:157 | decl | adv | a run without `--freeze` |
 | TR2 | R6.REC.5, R6.REC.16, R6.CTRL.23, R6.CFG.1, R6.CFG.2, R6.CFG.3, R6.VALID.3 | conformance_controls.py:164 | decl | adv | a configuration whose sha256 is not in the pin table of the `PREREG.md` beside it |
 | TR3 | R6.REC.5, R6.REC.16, R6.CTRL.23, R6.CFG.2 | conformance_controls.py:170 | decl | adv | a review record placed beside the configuration, naming its blob, but not in `F`'s pin table |
