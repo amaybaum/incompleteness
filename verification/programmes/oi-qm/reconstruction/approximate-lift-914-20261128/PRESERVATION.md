@@ -37,13 +37,14 @@ The preservation basis is a paper proof with independent model review. An indepe
 | [Exact approximate LIFT plan][plan] | Fixed model, test contract and prior choice of the threshold, margin and target accuracy | Support carried by the proposed normal merge. The plan commit is an ancestor of the report and candidate. |
 | [Exact approximate LIFT report][proof] | Analytic argument, inequality and controls | Complete proof text carried by the proposed normal merge. |
 | [#914][issue] and the [original authorization][owner] | Responsible Issue and authority for the bounded paper test | Provenance of planning and authority. |
+| [Guiding draft #1636][pr] and the plan's `research/approximate-lift-914-20261128` branch | Location of the paper review and draft history | Coordination provenance. The plan and proof are retained by commit. |
 | [Plan review][plan-review] and [report review][proof-review] | Independent ACCEPT at the exact plan and report commits | Provenance of review. The proof text and its imported argument are retained in Git. |
 | [Proof-head CI][ci] and the [Issue closeout][closeout] | Repository checks and completed test status | Provenance of checks and coordination. |
 | [Preservation-preparation decision][prep] | Owner scope for adding this record | Provenance of preparation authority. |
 
 ## Landing conditions
 
-The proposed change is confined to this custody file and the two byte-identical reviewed files. A normal merge preserves their ancestry. The separate owner merge decision, focused exact-head preservation review, green exact-head CI and current A1 gate check are required at landing. The added research files lie outside the active retirement corpus and protected path classes under the currently recorded DP-1 rules. O-4 controls any remaining landing after H designation. [DP-1][dp1] · [O-4][o4]
+The proposed change is confined to this custody file and the two byte-identical reviewed files. A normal merge preserves their ancestry. The separate owner merge decision, focused exact-head preservation review, green exact-head CI and current A1 gate check are required at landing. The landing review records the current protected-path comparison and whether O-4 is in force.
 
 [issue]: https://github.com/amaybaum/incompleteness/issues/914
 [pr]: https://github.com/amaybaum/incompleteness/pull/1636
@@ -57,5 +58,3 @@ The proposed change is confined to this custody file and the two byte-identical 
 [exact]: https://github.com/amaybaum/incompleteness/blob/feca0cd4368d8845ea9570f77844df19098b81d8/verification/programmes/oi-qm/reconstruction/lift-914-20261128/REPORT.md#L7-L82
 [l3]: https://github.com/amaybaum/incompleteness/blob/feca0cd4368d8845ea9570f77844df19098b81d8/verification/audits/foundations/lift-source-audit.md#L293-L324
 [prep]: https://github.com/amaybaum/incompleteness/pull/1636#issuecomment-7242667944
-[dp1]: https://github.com/amaybaum/incompleteness/issues/1169#issuecomment-7214186738
-[o4]: https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7239387841
