@@ -123,6 +123,14 @@ class Loaded:
 
 
 retirement_fields = ('name', 'issue')
+# R6.RECON.33's kind table: the kinds of `records` (R6.CFG.4) and the schema each requires, with the row
+# `adjudication` of the adjudication design (#1605 sec. 6)
+record_kind_schemas = {
+    'review': 'oi-review-record/1', 'hp-adjudication': 'oi-hp-adjudication/1',
+    'context-adjudications': 'oi-context-adjudication/1', 'hit-classifications': 'oi-hit-classification/1',
+    'scope': 'oi-scope/1', 'side-change-classes': 'oi-side-change-classes/1', 'reconciliation': 'oi-reconciliation/2',
+    'reassessment': 'oi-reassessment/1', 'edit-id-migration': 'oi-edit-id-migration/1',
+    'adjudication': 'oi-adjudication/1'}
 _sha = re.compile(r'^[0-9a-f]{64}$')
 
 
@@ -259,6 +267,25 @@ def load(repo, rev, path, expected_sha, operation, mode, extra_records=(), admis
     if not isinstance(cfg['retirement'], dict) or set(cfg['retirement']) - set(retirement_fields):
         raise stop('CONFIG_INVALID', 'unknown retirement field: %s'
                    % sorted(set(cfg['retirement']) - set(retirement_fields)))
+    # R6.RECON.33: retirement is {name, issue}, name a non-empty string, issue a positive integer (the Issue's number)
+    rname, rissue = cfg['retirement'].get('name'), cfg['retirement'].get('issue')
+    if not (isinstance(rname, str) and rname.strip()) or type(rissue) is not int or rissue <= 0:
+        raise stop('CONFIG_INVALID', 'retirement must be {name: a non-empty string, issue: a positive integer}')
+    # R6.RECON.33: every records entry carries a kind of the kind table
+    recs_ = cfg['records'] if isinstance(cfg['records'], list) else []
+    bad_kind = [r.get('path') if isinstance(r, dict) else r for r in recs_
+                if not isinstance(r, dict) or r.get('kind') not in record_kind_schemas]
+    if bad_kind or not isinstance(cfg['records'], list):
+        raise stop('CONFIG_INVALID', 'a records entry has a kind this design does not define: %s' % bad_kind[:3])
+    # R6.RECON.33: roles.side_change_classes names a reference also listed in records with kind side-change-classes
+    # and the same blob (a null role names no class record)
+    role_cls = (cfg.get('roles') or {}).get('side_change_classes') if isinstance(cfg.get('roles'), dict) else None
+    if role_cls is not None and not any(
+            r.get('kind') == 'side-change-classes' and isinstance(role_cls, dict) and
+            (r.get('path'), r.get('blob_sha256')) == (role_cls.get('path'), role_cls.get('blob_sha256'))
+            for r in recs_):
+        raise stop('CONFIG_INVALID', 'roles.side_change_classes is not listed in records with kind '
+                   'side-change-classes and the same blob')
     tp = tool_problems(cfg['tool'], cfg['repository_id'])
     if tp:
         raise stop('CONFIG_INVALID', '; '.join(tp[:4]))
@@ -312,6 +339,10 @@ def load(repo, rev, path, expected_sha, operation, mode, extra_records=(), admis
                 doc['schema'] not in rec.record_schemas + (rec.review_schema,):
             raise stop('CONFIG_INVALID', 'record %s has a kind this design does not define: %r'
                        % (r['path'], doc['schema']))
+        # R6.RECON.33: a referenced record whose schema is not its kind's is CONFIG_INVALID
+        if isinstance(doc, dict) and doc.get('schema') != record_kind_schemas[r['kind']]:
+            raise stop('CONFIG_INVALID', 'record %s: kind %s requires schema %s, not %r'
+                       % (r['path'], r['kind'], record_kind_schemas[r['kind']], doc.get('schema')))
         # #1605 sec. 6, R6.RECON.33 and R6.CFG.4 kind row: kind adjudication -> oi-adjudication/1, both ways
         if isinstance(doc, dict) and ((r.get('kind') == 'adjudication') != (doc.get('schema') == 'oi-adjudication/1')):
             raise stop('CONFIG_INVALID', 'record %s: the kind adjudication and the schema oi-adjudication/1 go '

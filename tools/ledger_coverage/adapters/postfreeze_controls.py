@@ -1566,7 +1566,7 @@ def bk_controls(r, check):
                                 parents=[landed_on.M], subject='a new scientific base')
     run(res, names, BK[7], World(r, first_id=2, syn=later))
     run(res, names, BK[8], finding_world(r, variant=lambda w_: {'extra': {'retirement': {'name': 'renamed',
-                                                                                         'issue': 'other'}}}))
+                                                                                         'issue': 9005}}}))
     run(res, names, BK[9], revised(lambda w1: reassessment(w1), two=True))
     run(res, names, BK[10], revised(lambda w1: reassessment(w1)))
     run(res, names, BK[11], finding_world(r, edits=EDITS_OTHER, first_id=2))

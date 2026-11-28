@@ -702,7 +702,7 @@ class ChainWorld:
             pp, pb = pin
             rv = pp.rsplit('/', 1)[0] + '/reviews/' + pp.rsplit('/', 1)[1][:-5] + '.pin-review.json'
             files[rv] = sf.jb(review_doc(pp, pb))
-            recs = [{'kind': 'record', 'path': pp, 'blob_sha256': sf.sha(pb)},
+            recs = [{'kind': sf.kind_of(pb), 'path': pp, 'blob_sha256': sf.sha(pb)},
                     {'kind': 'review', 'path': rv, 'blob_sha256': sf.sha(files[rv])}]
         recs += list(records_extra)
         v = {'patch_sha': sf.sha(self.pd), 'files': dict({'syn/patch.json': self.pd}, **files), 'add_records': recs}

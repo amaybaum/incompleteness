@@ -1277,7 +1277,7 @@ def nits_0cafbdc0_controls(r):
         pd = w.files['syn/patch.json']
         oc_, op_, os_, ofiles = w.syn.build({'patch_sha': sf.sha(pd), 'files': {'syn/patch.json': pd},
                                              'config_path': 'syn/other/config.json',
-                                             'extra': {'retirement': {'name': 'other', 'issue': 'other'},
+                                             'extra': {'retirement': {'name': 'other', 'issue': 9002},
                                                        'config_id': 'other-retirement-config'}})
         step(w, {q: b for q, b in ofiles.items() if isinstance(b, bytes)}, 'another retirement\'s configuration on main')
         return w, {'path': op_, 'blob_sha256': os_}
@@ -1325,7 +1325,7 @@ def nits_0cafbdc0_controls(r):
     pd2 = sf.patch_doc(w.syn.H, two, 1)
     oc2, op2, os2, of2 = w.syn.build({'patch_sha': sf.sha(pd2), 'files': {'syn/patch.json': pd2},
                                       'config_path': 'syn/other2/config.json',
-                                      'extra': {'retirement': {'name': 'other2', 'issue': 'other2'},
+                                      'extra': {'retirement': {'name': 'other2', 'issue': 9003},
                                                 'config_id': 'other2-retirement-config'}})
     step(w, {q: b for q, b in of2.items() if isinstance(b, bytes)}, 'another retirement\'s configuration (E2)')
     w2 = pfc.World(r, edits=two, first_id=1)
@@ -1630,7 +1630,7 @@ def amendment_7_controls(r):
                     'target match does not keep it below run level)', o, run_level(o))
 
     def other_retirement():
-        return pfc.World(r, variant=lambda w_: {'extra': {'retirement': {'name': 'other', 'issue': 'other'},
+        return pfc.World(r, variant=lambda w_: {'extra': {'retirement': {'name': 'other', 'issue': 9002},
                                                            'config_id': 'other-retirement-config'}})
     o = with_elems(lambda e: [dict(unknown)], world=other_retirement,
                    cfg={'path': 'syn/none/config.json', 'blob_sha256': '0' * 64})
@@ -1760,7 +1760,7 @@ def run_level_ledger_controls(r):
     pd = w.files['syn/patch.json']
     oc_, op_, os_, ofiles = w.syn.build({'patch_sha': '0' * 64, 'files': {'syn/patch.json': pd},
                                          'config_path': 'syn/other/config.json',
-                                         'extra': {'retirement': {'name': 'other', 'issue': 'other'},
+                                         'extra': {'retirement': {'name': 'other', 'issue': 9002},
                                                    'config_id': 'other-retirement-config'}})
     step(w, {q: b for q, b in ofiles.items() if isinstance(b, bytes)}, 'another retirement\'s configuration on main')
     doc = pfc.invalidating(w, sf.DOC)
@@ -2357,7 +2357,7 @@ def a6_form_controls(r):
          o['reconciled'].get(sf.DOC) is False and not o['findings'] and 'retirement-blocked' not in o['classes'])
 
 
-FORK = {'config_id': 'synthetic-fork-config', 'retirement': {'name': 'fork', 'issue': 'fork'}}
+FORK = {'config_id': 'synthetic-fork-config', 'retirement': {'name': 'fork', 'issue': 9004}}
 
 
 def fork_variant(w_):

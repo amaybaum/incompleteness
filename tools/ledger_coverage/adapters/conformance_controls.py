@@ -2554,7 +2554,7 @@ def config_lint_controls(r):
                 'repository_id zero': {'repository_id': 0},
                 'repository_id a string': {'repository_id': '77'},
                 'tool missing': {'drop': ['tool']},
-                'retirement.owner present': {'extra': {'retirement': {'name': 'synthetic', 'issue': 'none',
+                'retirement.owner present': {'extra': {'retirement': {'name': 'synthetic', 'issue': 9001,
                                                                        'owner': 4242}}},
                 'a record of the retired kind oi-owner-authorization/1': {'records_extra': {'syn/auth.json': auth_doc}}}
     out = {}

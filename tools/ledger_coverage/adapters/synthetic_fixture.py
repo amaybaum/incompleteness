@@ -115,6 +115,14 @@ def jb(obj):
     return (json.dumps(obj, indent=1, sort_keys=True) + '\n').encode()
 
 
+def kind_of(data):
+    """The records kind R6.RECON.33's kind table gives the schema of a record's bytes (a record of a schema outside
+    the table keeps no kind: None)."""
+    from ledger_coverage.engine import config as cfgmod
+    schema = json.loads(data).get('schema')
+    return next((k for k, v in cfgmod.record_kind_schemas.items() if v == schema), None)
+
+
 def module_bytes(name):
     with open(os.path.join(here, name), 'rb') as f:
         return f.read()
@@ -216,7 +224,7 @@ class Syn:
                      'blob_sha256': sha(files['syn/rules-allow.widen.json'])})
         for rp_, rd_ in sorted(v.get('records_extra', {}).items()):
             files[rp_] = jb(rd_)
-            recs.append({'kind': 'record', 'path': rp_, 'blob_sha256': sha(files[rp_])})
+            recs.append({'kind': kind_of(files[rp_]), 'path': rp_, 'blob_sha256': sha(files[rp_])})
             recs += self.chain(files, rp_, REVIEWER)
         if v.get('allow_widened'):
             old_ref = {'path': 'syn/rules-allow.json', 'blob_sha256': sha(files['syn/rules-allow.json'])}
@@ -248,9 +256,8 @@ class Syn:
                  {'path': 'syn/rules-allow-v2.json' if v.get('allow_widened') else 'syn/rules-allow.json',
                   'blob_sha256': sha(files['syn/rules-allow-v2.json' if v.get('allow_widened') else
                                          'syn/rules-allow.json'])}]
-        if v.get('allow_widened'):
-            recs.append({'kind': 'superseded-rules', 'path': 'syn/rules-allow.json',
-                         'blob_sha256': sha(files['syn/rules-allow.json'])})
+        # the superseded allow rule file is not a records entry (R6.RECON.33's kind table has no rule-file kind):
+        # its widening review names it by `replaces`, resolved from the configuration commit, which holds it
         merges = [{'pr': '#7', 'commit': self.m1, 'first_parent': self.pin}]
         if v.get('second_merge'):
             merges.append({'pr': '#8', 'commit': self.H, 'first_parent': self.m1})
@@ -308,7 +315,7 @@ class Syn:
         lp = AD + 'line_patch.py'
         cfg = {'schema': 'oi-retirement-config/1', 'config_id': 'synthetic-retirement-config',
                'version': v.get('version', 1), 'supersedes': v.get('supersedes'),
-               'retirement': {'name': 'synthetic', 'issue': 'none'},
+               'retirement': {'name': 'synthetic', 'issue': 9001},
                'roles': {'scientific_base': self.H, 'pin': self.pin, 'side_change_classes': None},
                'corpus': {'patterns': [r'^doc/[^/]+\.md$']},
                'adapters': {'ledger': {'adapter': 'line-patch', 'adapter_version': 1,

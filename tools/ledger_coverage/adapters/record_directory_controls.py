@@ -17,6 +17,9 @@ from ledger_coverage.engine import cli, execution as exmod, outcome as oc, pipel
 from ledger_coverage.engine import controls_engine as ce
 from ledger_coverage.engine.gitobj import Overlay
 from ledger_coverage.adapters import control_records, host_fixture as hf, synthetic_fixture as sf
+from ledger_coverage.adapters import identity_fixture as idf
+from ledger_coverage.adapters.identity_fixture import review_record
+from ledger_coverage.engine import records as rec
 
 AUTH = record_authority.authorized_record_directories[0]
 CFG = AUTH + '/retirement-config.json'
@@ -194,26 +197,22 @@ def without_rule(fn):
 
 
 def o98_run(r, case, rc11=True):
-    """RDIR-8, one case: the synthetic host world with the configuration in the authorized directory and a reconciliation
-    record for the corpus file (referenced by the configuration and reviewed); M = H plus the plan directory as F holds
-    it, with the case's change, plus a change of the corpus file, so that the M role evaluates the record's RC11. Runs
-    `execution --main` through cli.run. case None: the baseline, D equal to F. rc11 False: the M-role run of the same
-    world without the corpus change, so that no record is evaluated and the case path is the run's only finding; the
-    candidate is a child of H in both runs (R6.TREE.11: X's parent is H)."""
+    """RDIR-8, one case: the synthetic host world with the configuration in the authorized directory; M = H plus the
+    plan directory as F holds it, with the case's change, plus a change of the corpus file, covered by a reviewed
+    oi-reconciliation/2 record for the corpus file admitted by the post-freeze route (a record commit REV whose single
+    parent is M, read by --classify), so that the M role evaluates the record's RC11 (R6.RECON.33's kind table admits
+    no oi-reconciliation/1 record in `records`). Runs `execution --main` through cli.run. case None: the baseline, D
+    equal to F. rc11 False: the M-role run of the same world without the corpus change, so that no record is
+    evaluated and the case path is the run's only finding; the candidate is a child of H in both runs (R6.TREE.11:
+    X's parent is H)."""
+    from ledger_coverage.adapters import postfreeze_controls as pfc
+    from ledger_coverage.engine import config as cfgmod
     path = AUTH + {'mode': '/mode.sh', 'symlink': '/link', 'submodule': '/sub', None: '/mode.sh'}[case]
     syn = sf.Syn()
     pd = sf.patch_doc(syn.H, [])
-    rec_doc = {'schema': 'oi-reconciliation/1', 'record_id': 'o98-recon', 'author': sf.WRITER, 'supersedes': None,
-               'ledger_binding': {}, 'changes_decisions_on_X': [],
-               'paths': [{'id': 'doc', 'path': sf.DOC, 'side_change_commits': [], 'splices': [], 'protected': []}]}
     files = {'syn/patch.json': pd, path: b'#!/bin/sh\ntarget bytes\n'}
-    files['syn/o98-recon.json'] = sf.jb(rec_doc)
     base = {'patch_sha': sha(pd), 'files': {'syn/patch.json': pd}, 'config_path': CFG}
-    c0, p0, s0, f0 = syn.build(base)
-    recs = json.loads(f0[p0])['records'] + \
-        [{'kind': 'reconciliation', 'path': 'syn/o98-recon.json', 'blob_sha256': sha(files['syn/o98-recon.json'])}] + \
-        syn.chain(files, 'syn/o98-recon.json', sf.REVIEWER)
-    c, p, s, f = syn.build(dict(base, files=files, extra={'records': recs}))
+    c, p, s, f = syn.build(dict(base, files=files))
     w = hf.World(syn.repo, syn.H)
     F = hf.freeze(syn.repo, c, p)
     d = p.rsplit('/', 1)[0]
@@ -226,9 +225,27 @@ def o98_run(r, case, rc11=True):
         plan[sf.DOC] = syn.repo.read(syn.H, sf.DOC) + b'\nA change on main.\n'
     X = syn.repo.derive(syn.H, {}, parents=[syn.H], subject='X')
     M = syn.repo.derive(syn.H, plan, parents=[syn.H], subject='M with the plan directory and a corpus change')
-    repo = ModeOverlay(syn.repo, [(M, path)] if case == 'mode' else [])
+    classify, exec_entries = [], [(M, path)] if case == 'mode' else []
+    if rc11:
+        loaded = cfgmod.load(syn.repo, c, p, None, 'execution', 'harness')
+        ctx = pl.RunContext(syn.repo, loaded.config, loaded.profiles, [], {}, None)
+        led = cli.load_adapter_input(syn.repo, loaded, 'ledger', '%s:syn/patch.json' % c)
+        doc = rc.draft(syn.repo, ctx, syn.H, M, X, led, sf.DOC, scientific_effect=dict(pfc.CONTROL_EFFECT))
+        doc.update(record_id='o98-recon', author=sf.WRITER, supersedes=None, M=M, X=X)
+        rp = pfc.RD + 'o98-recon.json'
+        data = sf.jb(doc)
+        review = sf.jb(review_record({'schema': 'oi-review-record/1', 'reviewer': sf.REVIEWER,
+                                      'reviewed': {'path': rp, 'blob_sha256': sha(data)},
+                                      'method': 'read every object the record names',
+                                      'verdicts': [{'item': i, 'verdict': 'accept', 'reason': ''}
+                                                   for i in rec.item_ids(doc)]}))
+        REV = syn.repo.derive(M, idf.bind_files({rp: data, rp[:-5] + '.review.json': review}, M), parents=[M],
+                              subject='record commit')
+        classify = ['--classify', '%s:%s' % (REV, rp)]
+        exec_entries += [(REV, path)] if case == 'mode' else []
+    repo = ModeOverlay(syn.repo, exec_entries)
     argv = ['execution', '--config', '%s:%s' % (F, p), '--out', r.out()] + w.args(F) + \
-        ['--scientific-base', syn.H, '--candidate', X, '--ledger', '%s:syn/patch.json' % F, '--main', M]
+        ['--scientific-base', syn.H, '--candidate', X, '--ledger', '%s:syn/patch.json' % F, '--main', M] + classify
     try:
         code, res = cli.run(argv, repo=repo, stderr=io.StringIO(), control=w.control(w.checkout()), environ={})
     except Exception as exc:
@@ -520,7 +537,7 @@ def o9_controls(r, check, recorder):
 
     def extra_cls(files):
         files[cp] = sf.jb(cls_doc)
-        return [{'kind': 'classification', 'path': cp, 'blob_sha256': sha(files[cp])}] + \
+        return [{'kind': 'side-change-classes', 'path': cp, 'blob_sha256': sha(files[cp])}] + \
             syn_.chain(files, cp, sf.REVIEWER)
     syn_ = sf.Syn()
     pd = sf.patch_doc(syn_.H, [])
@@ -697,7 +714,8 @@ def i2_world(ctx_doc, hit_doc, reference=True, review=True, drop=(), unref=()):
             if k in unref:
                 continue
             if reference:
-                out.append({'kind': 'record', 'path': names[k], 'blob_sha256': sha(files[names[k]])})
+                out.append({'kind': sf.kind_of(files[names[k]]), 'path': names[k],
+                            'blob_sha256': sha(files[names[k]])})
             if review:
                 out += syn.chain(files, names[k], sf.REVIEWER)
         return out
