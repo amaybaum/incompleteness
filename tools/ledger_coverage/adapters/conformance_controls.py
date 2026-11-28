@@ -50,6 +50,7 @@ from ledger_coverage.adapters import control_records  # noqa: E402
 from ledger_coverage.adapters import identity_fixture as idf_  # noqa: E402
 from ledger_coverage.adapters.identity_fixture import review_record  # noqa: E402
 from ledger_coverage.adapters import postfreeze_controls as pfc  # noqa: E402
+from ledger_coverage.adapters import r6_row_controls as r6rc  # noqa: E402
 
 RESULTS = []
 # R6.GATE.7: the tool runs captured since the previous record are the evidence of the next one
@@ -3582,7 +3583,7 @@ ALL_IDS = ['TR5-sim', 'TR5', 'TR1', 'TR2', 'TR3', 'TR13', 'TR14-tool', 'TR14', '
            'S4a', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G-A1', 'R3-F2', 'R4-B3', 'R4-B3-DUP', 'R5-N6', 'R6-G6',
            'LN1', 'LN2', 'LN3', 'LN4', 'LN5', 'LN6', 'LN7', 'LN8', 'LN10', 'O3-FILTER',
            'PIPE-REPO', 'PIPE-CHAIN', 'PIPE-STAGES', 'PIPE-PRIOR',
-           'RULE-MINLIT', 'RULE-ZEROFP', 'CANON-JSON'] + rdc.IDS
+           'RULE-MINLIT', 'RULE-ZEROFP', 'CANON-JSON'] + rdc.IDS + r6rc.IDS
 
 
 def write(out_root):
@@ -3652,6 +3653,8 @@ def main(out_root, native_tr5=False):
               ('MIGRATION-RECORD', lambda: pfc.migration_controls(r, check)),
               # design amendment 3: the scientific effect, through the post-freeze route
               ('RECON-SCI', lambda: pfc.sci_controls(r, check))]
+    # the r6 rows that had no runner (amendments 1 and 6 and named obligations)
+    groups += [(n, (lambda f=f: f(r, check))) for n, f in r6rc.GROUPS]
     for name, fn in groups:
         try:
             got = fn()

@@ -483,6 +483,12 @@ def main(out_dir):
         extra.update(recon_controls.landing_controls(cap))
     except Exception as exc:
         extra['landing-group-error'] = '%s: %s' % (type(exc).__name__, exc)
+    from ledger_coverage.adapters import r6_row_controls
+    try:
+        extra.update(r6_row_controls.anchor_controls(cap))
+    except Exception as exc:
+        cap.rec.discard()
+        extra['anchor-group-error'] = '%s: %s' % (type(exc).__name__, exc)
     for cid, v in sorted(extra.items()):
         if cid.startswith('_'):
             continue
