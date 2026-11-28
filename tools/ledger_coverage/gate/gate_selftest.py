@@ -445,6 +445,61 @@ def case_19(fx):
                        'H': 'h' * 40, 'M': 'm' * 40, 'C': 'c' * 40}])
 
 
+def site_equal_fixture(fx, mutate=None, copies=None, standalone=True):
+    # amendment 13 (R6.GATE.8 site-equal): op C's result recording its in-process op B, the standalone coverage run
+    # with its argv, and the retained inconsistent copies; `mutate` alters op C's recorded op B
+    sites = [{'site_id': 'p.md:1@pin', 'resolved': True, 'file': 'p.md', 'lines': [1, 1], 'sha256': 'a' * 64,
+              'items': []}]
+    digest = sha(json.dumps(sites, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8'))
+    op_b = {'segments': [['h' * 40, 'x' * 40, 'c' * 40 + ':led.json']], 'records': [{'path': 'r.json',
+                                                                                     'blob_sha256': 'b' * 64}],
+            'sites': sites, 'site_states_sha256': digest}
+    if mutate:
+        mutate(op_b)
+    op_c = tool_result('PASS', reconciled_state_trial={'op_b': op_b})
+    sa = tool_result('PASS', site_states=copy.deepcopy(sites), site_states_sha256=digest,
+                     records_used=[{'path': 'r.json', 'blob_sha256': 'b' * 64}])
+    bad = copy.deepcopy(op_c)
+    bad['reconciled_state_trial']['op_b']['site_states_sha256'] = '0' * 64
+    cases = {'positive': {'exit': 0, 'result': op_c}}
+    if standalone:
+        cases[''] = {'exit': 0, 'result': sa, 'argv': ['coverage', '--commit', 'x' * 40, '--segment',
+                                                       '%s..%s=%s:led.json' % ('h' * 40, 'x' * 40, 'c' * 40),
+                                                       '--classify', '%s:r.json' % ('c' * 40)]}
+    fx.row('OPB', {'cases': [{'case': 'positive', 'outcome': 'PASS'}]}, predicate_kind='procedural',
+           procedure={'lib': 'site-equal'})
+    if copies == 'positive':
+        copies = [copy.deepcopy(op_c)]  # a copy equal to op C's result: not inconsistent, so not rejected
+    ev = fx.evidence('OPB', cases, procedure={'lib': 'site-equal', 'op_c': 'positive', 'standalone': '',
+                                              'copies': 'copies.json'},
+                     files={'copies.json': copies if copies is not None else [bad]})
+    fx.record('OPB', 'PASS', ev)
+
+
+def case_19_site_equal(fx):
+    site_equal_fixture(fx)
+
+
+def case_10_site(fx):
+    site_equal_fixture(fx, lambda b: b['sites'][0].update(resolved=False))
+
+
+def case_10_digest(fx):
+    site_equal_fixture(fx, lambda b: b.update(site_states_sha256='0' * 64))
+
+
+def case_10_inputs(fx):
+    site_equal_fixture(fx, lambda b: b.update(records=[]))
+
+
+def case_10_no_standalone(fx):
+    site_equal_fixture(fx, standalone=False)
+
+
+def case_10_copy_accepted(fx):
+    site_equal_fixture(fx, copies='positive')
+
+
 def case_20(fx):
     clean(fx)
     fx.records['job'][0]['status'] = 'FAIL'
@@ -581,7 +636,9 @@ TABLE = {
     'GATE-7': [('', [case_7], 'GATE_FAIL', ['correspondence-orphan-row'], None)],
     'GATE-8': [('', [case_8], 'GATE_FAIL', ['correspondence-orphan-requirement'], None)],
     'GATE-9': [('', [case_9], 'GATE_FAIL', ['raw-evidence-missing'], None)],
-    'GATE-10': [('', [case_10], 'GATE_FAIL', ['procedural-failed'], None)],
+    'GATE-10': [('', [case_10, case_10_site, case_10_digest, case_10_inputs, case_10_no_standalone,
+                       case_10_copy_accepted],
+                 'GATE_FAIL', ['procedural-failed'], None)],
     'GATE-11': [('', [case_11, case_11_predicted_main], 'GATE_FAIL', ['status-not-allowed'], None),
                 ('(b)', [case_11b, case_11_legacy_schema, case_11_foreign_main, case_11_separate_directory],
                  'GATE_HOLDS', [], []),
@@ -594,7 +651,7 @@ TABLE = {
     'GATE-16': [('', [case_16], 'GATE_HOLDS', [], ['reference-difference'])],
     'GATE-17': [('', [case_17, case_17b, case_17c], 'GATE_ERROR', ['file-invalid'], None)],
     'GATE-18': [('', [case_18, case_18b], 'GATE_HOLDS', [], [])],
-    'GATE-19': [('', [case_19], 'GATE_HOLDS', [], [])],
+    'GATE-19': [('', [case_19, case_19_site_equal], 'GATE_HOLDS', [], [])],
     'GATE-20': [('', [case_20], 'GATE_FAIL', ['status-actual-inconsistent'], None)],
     'GATE-21': [('', [case_21], 'GATE_FAIL', ['status-not-allowed'], None)],
     'GATE-22': [('', [case_22], 'GATE_FAIL', ['missing-id'], None)],

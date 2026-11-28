@@ -263,7 +263,7 @@ def opb_controls(r, check):
                and i.get('resolution_validity') == 'not-established']
     held = [sc for sc in (neg or {}).get('side_changes') or [] if sc.get('reconciled')]
     # countercase (b): copies of the positive result with the recorded digest, a site state or the inputs changed
-    copies = []
+    copies, copy_docs = [], []
     for mutate in ('digest', 'site', 'inputs'):
         doc = copy.deepcopy(res)
         b = doc['reconciled_state_trial']['op_b']
@@ -275,6 +275,7 @@ def opb_controls(r, check):
             b['segments'] = b['segments'][-1:] + b['segments'][:-1] if len(b['segments']) > 1 else \
                 [[w.syn.pin, w.X, ledger_ref]]
         copies.append((mutate, schmod.op_b_problems(doc, cov, want)))
+        copy_docs.append(doc)
     rejected = all(p for _, p in copies)
     ok_pos = code in (0, 10) and c_code == 0 and not pos and 'context-meaning-unverified' not in classes(res)
     ok_neg = n_code == 20 and bool(not_est) and not held and rejected
@@ -290,7 +291,12 @@ def opb_controls(r, check):
           'FAIL context-meaning-unverified not-established, every copy rejected', got, ok_pos and ok_neg,
           cases=[(OPB[0], {'record': pth}), None, (OPB[1], {'record': hpth})],
           attested={OPB[0]: {'equals': OPB_EQUALS[0]} if ok_pos else {},
-                    OPB[1]: {'equals': OPB_EQUALS[1]} if ok_neg else {}})
+                    OPB[1]: {'equals': OPB_EQUALS[1]} if ok_neg else {}},
+          # amendment 13 (R6.GATE.8 site-equal): op C's result (the positive case), the standalone coverage run (the
+          # unnamed case, with its argv) and the countercase's inconsistent copies of op C's result
+          files={'opb-copies.json': copy_docs},
+          procedure={'name': 'op-b-equality', 'lib': 'site-equal', 'op_c': OPB[0], 'standalone': '',
+                     'copies': 'opb-copies.json'})
 
 
 def classes(res):

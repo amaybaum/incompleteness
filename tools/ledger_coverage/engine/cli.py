@@ -1429,6 +1429,9 @@ def op_coverage(a, repo, ctx, loaded, records, result, commit, segment_refs):
     result['file_conformance'] = getattr(cv, 'file_conformance', [])
     result['segments'] = [{'name': s['name'], 'from': s['from'], 'to': s['to'], 'kind': s['kind']} for s in segs]
     result['site_counts'] = site_counts(cv)
+    # amendment 12 D3 and amendment 13 (site-equal): the site states whose digest this is, compared by the gate with
+    # those op C records for its in-process op B
+    result['site_states'] = pl.site_states(cv)
     result['site_states_sha256'] = pl.site_states_digest(cv)
     result['hit_counts'] = hit_counts(tm.hits)
     result['merger_groups'] = [list(x) for x in getattr(cv, 'merger_groups', [])]

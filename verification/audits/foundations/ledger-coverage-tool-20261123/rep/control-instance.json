@@ -740,7 +740,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/postfreeze_controls.py",
-    "blob_sha256": "533e7407e6b1ab0863efefe063eb404191de0cfa241776a4cca860645ac3fb67"
+    "blob_sha256": "86f14b7fbe2c35ef0568c5c3903433f6d4253172c834af43b949fdf9b207c228"
    },
    {
     "path": "tools/ledger_coverage/adapters/python_frozen_replay.py",
@@ -804,7 +804,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/cli.py",
-    "blob_sha256": "0d8d51c416f2a1c127c2cca05d5512274f23d2c790e4b260a8462a7e50716fd5"
+    "blob_sha256": "cdfba7f348cac8b020f692c9bb3e9de9754bc6a1d8cd3e58efb1f3bad56abf23"
    },
    {
     "path": "tools/ledger_coverage/engine/config.py",
@@ -916,11 +916,11 @@
    },
    {
     "path": "tools/ledger_coverage/gate/control_gate.py",
-    "blob_sha256": "86bf4704a0b4d85d07d181a56158dfa737e297ba1f7159b9943d8e5f01c69409"
+    "blob_sha256": "bb50dbfcbceb47350621a395a2a7c419dfe0969bf8e73b4d4862060c287fd388"
    },
    {
     "path": "tools/ledger_coverage/gate/gate_selftest.py",
-    "blob_sha256": "308ba288f719aaa7a8f5936fec80e31f5f191546ad540d1573d8dfe18f550a8b"
+    "blob_sha256": "964a3d15dea03cef8f9a21a6814022efd10193f70dfb3077382acbd9164da622"
    },
    {
     "path": "tools/ledger_coverage/record_authority.py",

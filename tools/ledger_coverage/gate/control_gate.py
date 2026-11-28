@@ -57,8 +57,8 @@ CASE_FIELDS = EXPECT_FIELDS - {'cases'} | {'case'}
 RECORD_STATUSES = frozenset(['PASS', 'FAIL', 'NOT RUN'])
 MUT_STATUSES = frozenset(['KILLED', 'SURVIVED', 'NOT APPLIED'])
 ROW_STATUSES = RECORD_STATUSES | MUT_STATUSES
-LIBS = frozenset(['rel-equal', 'sweep', 'set', 'replay', 'hash', 'double-run', 'ast', 'rtl2', 'prerun', 'consumer',
-                  'lint', 'oracle', 'fixture'])
+LIBS = frozenset(['rel-equal', 'sweep', 'set', 'replay', 'hash', 'double-run', 'ast', 'rtl2', 'site-equal', 'prerun',
+                  'consumer', 'lint', 'oracle', 'fixture'])
 REQ_KINDS = frozenset(['testable', 'obligation', 'definition', 'governance', 'scope', 'status'])
 REQ_ID = re.compile(r'R6\.[A-Z0-9]+\.[0-9]+\Z')
 MUT_ID = re.compile(r'MUT:[a-z0-9]+:[A-Za-z0-9-]+\Z')
@@ -106,6 +106,9 @@ LIB_INPUTS = {
     'double-run': ('runs',),
     'ast': ('inputs', 'attested'),
     'rtl2': ('drift', 'records', 'roles'),
+    # amendment 13 (R6.GATE.8 site-equal): the case naming op C's result, the case naming the standalone coverage run,
+    # and the file of the inconsistent copies of op C's result the countercases retain
+    'site-equal': ('op_c', 'standalone', 'copies'),
     'prerun': ('step_exit', 'marker_listing', 'sentinel', 'import_trace'),
     'consumer': ('results', 'landing_record', 'snapshot', 'attested'),
     'lint': ('findings', 'source_map'),
@@ -4851,6 +4854,58 @@ def eval_reproducibility(row, ev, ctx, findings):
     return actual
 
 
+def _site_equal_inputs(argv, result):
+    # the standalone coverage run's op B inputs, read from its argv and result: its segments [from, to, ledger ref or
+    # None] in order, and the records it reads by --hp and --classify as {path, blob_sha256} (the blob from the
+    # result's records_used)
+    argv = list(argv or [])
+    if argv[:1] != ['coverage']:
+        return None
+    segs, paths = [], []
+    for i, a in enumerate(argv[:-1]):
+        v = argv[i + 1]
+        if a == '--segment' and isinstance(v, str):
+            rng, _, ref = v.partition('=')
+            frm, sep, to = rng.partition('..')
+            if not sep:
+                return None
+            segs.append([frm, to, ref or None])
+        elif a in ('--hp', '--classify') and isinstance(v, str):
+            paths.append(v.split(':', 1)[1] if ':' in v else v)
+    used = {u.get('path'): u.get('blob_sha256') for u in result.get('records_used') or [] if isinstance(u, dict)}
+    if any(p not in used for p in paths):
+        return None
+    return {'segments': segs, 'records': sorted([p, used[p]] for p in paths)}
+
+
+def _site_equal_problems(op_c, standalone, inputs):
+    # R6.GATE.8 site-equal (amendment 13): the reasons a copy of op C's result is rejected against the standalone run
+    b = ((op_c.get('reconciled_state_trial') or {}).get('op_b') if isinstance(op_c, dict) else None)
+    if not isinstance(b, dict):
+        return ['no op B run is recorded']
+    out = []
+    sites, digest = b.get('sites'), b.get('site_states_sha256')
+    canon = None
+    if isinstance(sites, list):
+        canon = hashlib.sha256(json.dumps(sites, sort_keys=True, separators=(',', ':'),
+                                          ensure_ascii=False).encode('utf-8')).hexdigest()
+    if canon is None or digest != canon:
+        out.append('the recorded site-state digest is not the canonical sha256 of the recorded site states')
+    theirs = standalone.get('site_states')
+    if not isinstance(sites, list) or not isinstance(theirs, list):
+        out.append('site states are not recorded')
+    else:
+        mine = {x.get('site_id'): x for x in sites if isinstance(x, dict)}
+        other = {x.get('site_id'): x for x in theirs if isinstance(x, dict)}
+        differ = sorted(str(k) for k in set(mine) | set(other) if mine.get(k) != other.get(k))
+        if differ or len(mine) != len(sites) or len(other) != len(theirs):
+            out.append('site states differ from the standalone run at %s' % differ[:5])
+    recs = sorted([r.get('path'), r.get('blob_sha256')] for r in b.get('records') or [] if isinstance(r, dict))
+    if inputs is None or b.get('segments') != inputs['segments'] or recs != inputs['records']:
+        out.append("op C's recorded op B inputs differ from the standalone run's inputs")
+    return out
+
+
 def eval_procedure(row, ev, findings_out, repo=None, ctx=None):
     if is_line_patch_rc8(row):
         return eval_line_patch_oracle(row, ev, findings_out)
@@ -5005,6 +5060,27 @@ def eval_procedure(row, ev, findings_out, repo=None, ctx=None):
             fail('drifted paths not validly reconciled: %s' % uncovered)
         if base_wrong:
             fail("the record base is not the runner's pinned main, or no M0 is named, in cases %s" % base_wrong)
+    elif lib == 'site-equal':
+        oc_case, sa_case = ev.case(proc['op_c']), ev.case(proc['standalone'])
+        op_c = ev.json(oc_case['result_file']) if oc_case and oc_case.get('result_file') else None
+        sa = ev.json(sa_case['result_file']) if sa_case and sa_case.get('result_file') else None
+        copies = ev.json(proc['copies']) if isinstance(proc['copies'], str) else None
+        if not isinstance(op_c, dict) or not isinstance(sa, dict):
+            fail("op C's result or the standalone coverage run's result is not retained")
+            return actual
+        if not isinstance(copies, list) or not copies:
+            fail('no inconsistent copy of op C\'s result is retained')
+            return actual
+        standalone_inputs = _site_equal_inputs(sa_case.get('argv'), sa)
+        problems = _site_equal_problems(op_c, sa, standalone_inputs)
+        actual['problems'] = problems
+        if problems:
+            fail("op C's result: %s" % '; '.join(problems))
+        accepted = [i for i, c in enumerate(copies) if not _site_equal_problems(c, sa, standalone_inputs)]
+        actual['copies'] = len(copies)
+        actual['copies_accepted'] = accepted
+        if accepted:
+            fail('inconsistent copies of op C\'s result are not rejected: %s' % accepted)
     elif lib == 'lint':
         findings = ev.json(proc['findings'])
         smap = ev.json(proc['source_map'])
