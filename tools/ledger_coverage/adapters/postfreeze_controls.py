@@ -132,20 +132,92 @@ class World:
         return cli.run(full, repo=self.repo, stderr=stderr or io.StringIO(), control=w.control(w.checkout()), environ={})
 
 
-def op_b_equality(w, res):
-    """Amendment 12 D3's control: the site-state digest op C's internal op B records for the reconciled-state trial
-    equals that of a standalone `coverage` run at X on R6.PLAN.4's inputs (the pin..H segment when the pin is not H,
-    then H..X ledgered by the same ledger; the same harness records, here none)."""
-    cfg = json.loads(w.repo.read(w.c, w.p))
+def opb_segments(w, cfg):
+    """R6.PLAN.4's op B segments for the world's run: pin..H when the pin is not H, then H..X ledgered by the
+    configuration's ledger (the reference op C's run gives), as op C records them."""
     pin, H = cfg['roles']['pin'], w.syn.H
-    op_b = ((res or {}).get('reconciled_state_trial') or {}).get('op_b') or {}
+    return ([[pin, H, None]] if pin != H else []), [H, w.X]
+
+
+def standalone_coverage(w, cfg, ledger_ref):
+    pin, H = cfg['roles']['pin'], w.syn.H
     segs = (['--segment', '%s..%s' % (pin, H)] if pin != H else []) + \
-        ['--segment', '%s..%s=%s:syn/patch.json' % (H, w.X, w.c)]
-    code, cov = w.r.cli(w.repo, ['coverage', '--commit', w.X] + segs + ['--check', cfg['checks'][0]['id']],
-                        w.c, w.p, None, harness=True)
-    got = (cov or {}).get('site_states_sha256')
-    return {'op_c_digest': op_b.get('site_states_sha256'), 'coverage_digest': got, 'coverage_exit': code,
-            'op_c_segments': op_b.get('segments'), 'equal': bool(got) and got == op_b.get('site_states_sha256')}
+        ['--segment', '%s..%s=%s' % (H, w.X, ledger_ref)]
+    return w.r.cli(w.repo, ['coverage', '--commit', w.X] + segs + ['--check', cfg['checks'][0]['id']],
+                   w.c, w.p, None, harness=True)
+
+
+# RECON-OPB (amendment 12 D3; R6.RECON.23): op C's in-process op B for the reconciled-state trial
+OPB = ["the reconciled-state trial with op C's in-process op B run at X on exactly R6.PLAN.4's inputs: its site "
+       "verdicts equal those of a standalone coverage run on the same inputs (positive)",
+       "countercase: an input of op C's in-process op B differs from R6.PLAN.4's inputs: every hold or resolution "
+       "that depends on an op B site verdict is not established; and a copy of op C's result whose recorded op B "
+       "inputs or site-state digest are inconsistent with its op B site verdicts or with the standalone coverage run "
+       "is rejected"]
+OPB_EQUALS = ["op C's in-process op B site verdicts at X equal the site verdicts of the standalone coverage run, and "
+              "op C's result records the in-process op B's inputs and a digest of its site states",
+              "the inconsistent result is rejected and no hold or resolution is kept on it"]
+
+
+def opb_controls(r, check):
+    from ledger_coverage.engine import schema as schmod
+    w = World(r)
+    cfg = json.loads(w.repo.read(w.c, w.p))
+    rv, pth, _ = w.standard()
+    code, res = w.run(['%s:%s' % (rv, pth)], harness=True)
+    op_b = ((res or {}).get('reconciled_state_trial') or {}).get('op_b') or {}
+    ledger_ref = (op_b.get('segments') or [[None, None, None]])[-1][2]
+    head, last = opb_segments(w, cfg)
+    want = head + [last + [ledger_ref]]
+    c_code, cov = standalone_coverage(w, cfg, ledger_ref)
+    pos = schmod.op_b_problems(res, cov, want)
+    # countercase (a): an op B input that differs from R6.PLAN.4's: in a chain-admitted run, the configuration's
+    # records include a hit classification whose review is by its author, so it fails its chain lint and the
+    # in-process op B cannot run on the configuration's records
+    hit = {'schema': 'oi-hit-classification/1', 'record_id': 'syn-hits-opb', 'author': sf.WRITER, 'supersedes': None,
+           'classifications': []}
+
+    def bad_input(w_):
+        files = {'syn/opb-hits.json': jb(hit)}
+        recs = [{'kind': 'hit-classifications', 'path': 'syn/opb-hits.json', 'blob_sha256': sha(files['syn/opb-hits.json'])}]
+        recs += w_.syn.chain(files, 'syn/opb-hits.json', sf.WRITER)
+        return {'files': files, 'add_records': recs}
+    wn = World(r, variant=bad_input)
+    nrv, npth, _ = wn.standard()
+    n_code, neg = wn.run(['%s:%s' % (nrv, npth)])
+    hpth = 'syn/opb-hits.json'
+    neg_items = (neg or {}).get('items') or []
+    not_est = [i for i in neg_items if i.get('class') == 'context-meaning-unverified'
+               and i.get('resolution_validity') == 'not-established']
+    held = [sc for sc in (neg or {}).get('side_changes') or [] if sc.get('reconciled')]
+    # countercase (b): copies of the positive result with the recorded digest, a site state or the inputs changed
+    copies = []
+    for mutate in ('digest', 'site', 'inputs'):
+        doc = copy.deepcopy(res)
+        b = doc['reconciled_state_trial']['op_b']
+        if mutate == 'digest':
+            b['site_states_sha256'] = '0' * 64
+        elif mutate == 'site' and b.get('sites'):
+            b['sites'][0]['resolved'] = not b['sites'][0]['resolved']
+        else:
+            b['segments'] = b['segments'][-1:] + b['segments'][:-1] if len(b['segments']) > 1 else \
+                [[w.syn.pin, w.X, ledger_ref]]
+        copies.append((mutate, schmod.op_b_problems(doc, cov, want)))
+    rejected = all(p for _, p in copies)
+    ok_pos = code in (0, 10) and c_code in (0, 10, 20) and not pos and \
+        'context-meaning-unverified' not in classes(res)
+    ok_neg = n_code == 20 and bool(not_est) and not held and rejected
+    got = {OPB[0]: {'exit': code, 'classes': classes(res), 'coverage_exit': c_code, 'problems': pos,
+                    'op_b': {k: v for k, v in op_b.items() if k != 'sites'}, 'expected_segments': want},
+           OPB[1]: {'exit': n_code, 'classes': classes(neg), 'not_established': len(not_est), 'kept': len(held),
+                    'copies': copies}}
+    check('RECON-OPB', "amendment 12 D3: op C's in-process op B on R6.PLAN.4's inputs equals a standalone coverage "
+          'run and is recorded with its inputs and digest; a differing input fails closed; an inconsistent copy is '
+          'rejected', 'the positive without context-meaning-unverified and with equal site states; the countercase '
+          'FAIL context-meaning-unverified not-established, every copy rejected', got, ok_pos and ok_neg,
+          cases=[(OPB[0], {'record': pth}), None, (OPB[1], {'record': hpth})],
+          attested={OPB[0]: {'equals': OPB_EQUALS[0]} if ok_pos else {},
+                    OPB[1]: {'equals': OPB_EQUALS[1]} if ok_neg else {}})
 
 
 def classes(res):
@@ -565,14 +637,12 @@ def postf_controls(r, check):
     wb = World(r)
 
     proc_in = {}
-    opb_equal = {}
 
     def bind_case(name, doc=None, reviewer=sf.REVIEWER, parent=None):
         rv, pth, data = wb.standard(doc, reviewer=reviewer, parent=parent)
         code, res = wb.run(['%s:%s' % (rv, pth)], harness=True)
         if name == BIND[0]:
             proc_in.update(rtl2_inputs(res, wb, pth, json.loads(data)))
-            opb_equal.update(op_b_equality(wb, res))
         sc = [x for x in (res or {}).get('side_changes') or [] if x.get('path') == sf.DOC]
         state = 'reconciled' if sc and sc[0].get('reconciled') else ('none' if not sc else 'unresolved')
         resb[name] = {'exit': code, 'classes': classes(res), 'drift_state': state, 'invalid': invalid(res, pth),
@@ -581,8 +651,6 @@ def postf_controls(r, check):
                       'review_classes': sorted({i['class'] for i in (res or {}).get('items', [])
                                                 if i['decision'] == 'REVIEW_REQUIRED'})}
         namesb.append((name, {'record': pth}))
-        if name == BIND[0]:
-            namesb.append(None)  # the standalone coverage run of the D3 equality control, captured after the case
     bind_case(BIND[0])
     bind_case(BIND[1], wb.record(M=wb.syn.H))
     bind_case(BIND[2], wb.record(X=wb.syn.H))
@@ -638,9 +706,7 @@ def postf_controls(r, check):
                           'planted': [i for i in (res or {}).get('items', []) if i.get('subject') == subject]}
     namesb.append((BIND_PLANTED, {'record': pth, 'planted': subject}))
     p_ = resb[BIND_PLANTED]
-    # amendment 12 D3's control, recorded with the positive case whose op C run it compares
-    resb[BIND[0]]['op_b_equality'] = opb_equal
-    okb = okb and opb_equal.get('equal') is True and p_['drift_state'] == 'reconciled' and p_['outcome'] == 'REVIEW_REQUIRED' and \
+    okb = okb and p_['drift_state'] == 'reconciled' and p_['outcome'] == 'REVIEW_REQUIRED' and \
         any(i['decision'] == 'REVIEW_REQUIRED' and i['class'] == 'unclassified' for i in p_['planted'])
     check('RTL2-BIND', "the binding of R6.RECON.21 in the control harness: only a reviewed record naming the run's M "
           "and X, passing record lint and read from a REV tied to the run, reconciles", 'positive reconciled and PASS; '

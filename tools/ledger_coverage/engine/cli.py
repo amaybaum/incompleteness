@@ -1646,6 +1646,7 @@ def trial_op_b(a, repo, ctx, loaded, records, H, X, harness_docs):
     except oc.Stop as exc:
         report['not_established'] = 'op B does not run on these inputs: %s' % (exc,)
         return None, report
+    report['sites'] = pl.site_states(cv)
     report['site_states_sha256'] = pl.site_states_digest(cv)
     report['unresolved_sites'] = sorted(st.site['site_id'] for st in cv.states if not st.resolved)
     return cv, report
@@ -1849,7 +1850,8 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
         items += [i for i in ex.items if i['obligation'] in ('MAIN', 'RECORD') and i not in items]
         # R6.RECON.23: the reconciled-state trial, with the deny profiles and the tree review profiles, and op B's
         # site verdicts at X from op B run in-process with R6.PLAN.4's inputs (amendment 12 D3)
-        cv, opb = (trial_op_b(a, repo, ctx, loaded, records, H, X, opb_docs) if getattr(ex, 'dispositions', None)
+        cv, opb = (trial_op_b(a, repo, ctx, loaded, records, H, X, opb_docs)
+                   if getattr(ex, 'dispositions', None)
                    else (None, None))
         trial = exmod.trial(ex, [p for p in ctx.profiles.values() if p.kind == 'review' and p.applies_to == 'tree'],
                              [p for p in ctx.profiles.values() if p.kind == 'deny' and p.applies_to == 'tree'],

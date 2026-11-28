@@ -3647,6 +3647,7 @@ def main(out_root, native_tr5=False):
               ('RECORD-BASE', lambda: pfc.rb_controls(r, check)),
               # design amendments 3 and 4: the category-3 block
               ('RECON-BLOCK', lambda: pfc.block_controls(r, check)),
+              ('RECON-OPB', lambda: pfc.opb_controls(r, check)),
               # design amendment 4: the category-3 keying and the reassessment
               ('BLOCK-KEY', lambda: pfc.bk_controls(r, check)),
               ('MIGRATION-RECORD', lambda: pfc.migration_controls(r, check)),

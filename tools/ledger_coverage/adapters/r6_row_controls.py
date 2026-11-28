@@ -950,12 +950,12 @@ RT_FILES = ('papers/Main.md', 'book/The-Incompleteness-of-Observation-FULL.md')
 
 
 def rt_shift(a, E):
-    """RT-SHIFT: RT-E's coverage run on E with one blank line prepended in memory to papers/Main.md and the FULL book
-    file, over the segment E..E'. `a` is a1_controls' A1 context (its repo overlay, `run` and `record`)."""
+    """RT-SHIFT: RT-E's coverage run (the same arguments: no --segment, so op B's one segment runs from the pin E to
+    the named commit, R6.PIPE.6) on E with one blank line prepended in memory to papers/Main.md and the FULL book file.
+    `a` is a1_controls' A1 context (its repo overlay, `run` and `record`)."""
     shifted = a.repo.derive(E, {f: b'\n' + a.repo.read(E, f) for f in RT_FILES}, parents=[E],
                             subject='RT-SHIFT: one blank line prepended')
-    code, res, t = a.run(['coverage', '--commit', shifted, '--check', 'item2', '--segment', '%s..%s' % (E, shifted)],
-                         case='')
+    code, res, t = a.run(['coverage', '--commit', shifted, '--check', 'item2'], case='')
     sites = [s for s in res.get('sites', []) if s.get('file') in RT_FILES]
     bad = [s['site_id'] for s in sites if s.get('state') != 'moved' or s.get('line_delta') != 1]
     a.record('RT-SHIFT', code == 0 and bool(sites) and not bad, 'PASS; every site in papers/Main.md and the FULL book '

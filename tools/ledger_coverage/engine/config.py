@@ -409,6 +409,8 @@ def load(repo, rev, path, expected_sha, operation, mode, extra_records=(), admis
         L.transition = transition_admission(repo, commit, cfg_dir, path, sha, cfg, table)
         L.store.designated_roots = {(r['path'], r['blob_sha256'])
                                     for r in (L.transition or {}).get('roots', [])}
+    else:
+        L.store.designated_roots = harness_roots(repo, commit, cfg_dir)
     # review chain of the configuration itself
     if mode == 'chain':
         own_review_problems(path, sha, cfg, table, L.store)
@@ -544,6 +546,45 @@ def _defines_class(b, cid):
         return False
     return isinstance(d, dict) and d.get('schema') == 'oi-side-change-classes/1' and isinstance(d.get('classes'), list) \
         and any(isinstance(c, dict) and c.get('id') == cid for c in d['classes'])
+
+
+def harness_roots(repo, S, rec_dir):
+    # The designated roots of a control-harness run (review item D6; staging r2 sec. 2, its representative-controls
+    # paragraph; amendment 11 sec. 2.1): derived only from the verified B..S objects of the fixture, never from caller
+    # input. The configuration's commit S holds the transition descriptor in the plan record directory; S's single
+    # parent is the descriptor's base B; B's tree holds the custody archive with its pinned digest and each root at
+    # its role's root path with the descriptor's digest, a record of its role's schema and record_id with supersedes
+    # null, unchanged at S. Any failed condition designates no root, so a root-only form stays refused.
+    from .. import record_authority as ra
+    from . import transition as tr
+    try:
+        data = repo.read(S, rec_dir + ra.transition_descriptor)
+        if data is None:
+            return set()
+        desc = tr.parse_descriptor(data, ra.transition_descriptor_schema)
+        B = desc['base']
+        if repo.parents(S) != [B]:
+            return set()
+        cust = repo.read(B, desc['custody']['path'])
+        if cust is None or util.sha256(cust) != desc['custody']['blob_sha256']:
+            return set()
+        out = set()
+        for role in ra.transition_roles:
+            ref = desc['%s_root' % role['role']]
+            path = role['directory'] + role['root']
+            b = repo.read(B, path)
+            if ref.get('path') != path or b is None or util.sha256(b) != ref.get('blob_sha256') or \
+                    repo.read(S, path) != b or repo.mode(B, path) not in tr.regular_modes:
+                return set()
+            doc = json.loads(b.decode('utf-8'))
+            if not isinstance(doc, dict) or doc.get('schema') != role['schema'] or \
+                    doc.get('record_id') != role['record_id'] or 'supersedes' not in doc or \
+                    doc['supersedes'] is not None:
+                return set()
+            out.add((path, ref['blob_sha256']))
+        return out
+    except (tr.Refused, Unresolvable, ValueError, UnicodeDecodeError, KeyError, TypeError, AttributeError):
+        return set()
 
 
 def transition_admission(repo, F, rec_dir, cpath, csha, cfg, table):
