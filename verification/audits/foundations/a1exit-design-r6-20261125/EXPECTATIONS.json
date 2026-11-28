@@ -24124,7 +24124,7 @@
    "expect": {
     "cases": [
      {
-      "case": "three ledgered paths changed on M, two covered by applying records and one by none",
+      "case": "three ledgered paths changed on M, two covered by locally valid entries and one by none",
       "outcome": "FAIL",
       "classes_include": [
        "base-drift"
@@ -27974,6 +27974,58 @@
    "source": "r6 amendment 6 (owner directions of 2026-11-26, #1169 comments 7187418279, item 4, 7188752730, item 2, and 7189470338, items 1, 3 and 4; reviews on PR #1593: 7189446310, 7189621405, 7190234470 and 7190255132)",
    "flags": [
     "added by amendment 6 (a proposal); no runner records it before the tool revision implements it"
+   ]
+  },
+  {
+   "id": "RECON-OPB",
+   "requirements": [
+    "R6.RECON.23"
+   ],
+   "runner": null,
+   "operations": [
+    "execution"
+   ],
+   "direction": "both",
+   "expect": {
+    "cases": [
+     {
+      "case": "the reconciled-state trial with op C's in-process op B run at X on exactly R6.PLAN.4's inputs: its site verdicts equal those of a standalone coverage run on the same inputs (positive)",
+      "outcome": "ANY",
+      "invariants": [
+       {
+        "not_class": [
+         "context-meaning-unverified"
+        ]
+       },
+       {
+        "equals": "op C's in-process op B site verdicts at X equal the site verdicts of the standalone coverage run, and op C's result records the in-process op B's inputs and a digest of its site states"
+       }
+      ]
+     },
+     {
+      "case": "countercase: an input of op C's in-process op B differs from R6.PLAN.4's inputs: every hold or resolution that depends on an op B site verdict is not established; and a copy of op C's result whose recorded op B inputs or site-state digest are inconsistent with its op B site verdicts or with the standalone coverage run is rejected",
+      "outcome": "FAIL",
+      "classes_include": [
+       "context-meaning-unverified"
+      ],
+      "invariants": [
+       {
+        "items_include": [
+         {
+          "resolution_validity": "not-established"
+         }
+        ]
+       },
+       {
+        "equals": "the inconsistent result is rejected and no hold or resolution is kept on it"
+       }
+      ]
+     }
+    ]
+   },
+   "source": "r6 amendment 12 (owner decisions of 2026-11-28, #1577 comments 7240128780 and 7240799485)",
+   "flags": [
+    "added by amendment 12; no runner records it before the tool revision implements it"
    ]
   }
  ],

@@ -11,6 +11,19 @@ The approved items are those of the independent confirmation review of commit
 for D2, D3 and D4 its option A, with the D3 and D4 conditions the record states, and for D5, E1, E2 and E3 its
 row corrections.
 
+**Owner decision, Q1 and Q2.** amaybaum, in the coordinating session, 2026-11-28, recorded at #1577 comment
+7240799485 (2026-11-28T14:36:44Z). The owner's answer, verbatim:
+
+> Approved:
+>
+> * Q1: Reword RECON-ENUM case 1 to “two covered by locally valid entries”. Retain the approved E2 expectation unchanged.
+>
+> * Q2: Add the D3 equality control as a new expectation row and catalogue entry under R6.RECON.23, with the two proposed cases. The control must verify equality with standalone op B and reject inconsistent results.
+>
+> Complete V7, independently verify the final amendment and integrate it alongside V6.
+>
+> No other design or expectation changes are authorized. All existing verification requirements and reserved owner gates remain unchanged.
+
 **Status.** Draft r1, recording the approved items for the independent review against the owner record that the
 decision requires. It changes nothing else in r6, its amendments 1 to 11, or the staging supplements S-1 and S-2.
 Adoption authorizes no merge, dispatch, freeze, trial or reserved gate, DP-2 included.
@@ -57,7 +70,7 @@ continue to identify the same checks.
 - The internal op B's items are not op C items. Op C's result records the internal op B's inputs and a digest of
   its site states.
 - A control checks that, for equal inputs, the internal op B's site verdicts equal those of a standalone
-  `coverage` run.
+  `coverage` run: RECON-OPB (sec. 2).
 - R6.PIPE.2: op C's roles are `E` (read only), `H`, `X`, `C`, `M` and `L`. R6.PIPE.3: op C's flags are
   unchanged.
 - Condition. Missing, invalid or unresolved op B evidence stays fail-closed: where the internal op B cannot run on
@@ -96,11 +109,27 @@ change; the rows keep every other key, case, outcome and invariant.
 
   > the result lists exactly one disposition for each path that differs between H and M and is ledgered or corpus: three base-drift; for each of the two covered paths, `record` null and `failed` holding one element naming its covering record whose conditions include RC10; for the uncovered path, `failed` [{record: null, conditions: ["no-record"]}]; no other path has one
 
+  In the case text, "two covered by applying records" reads "two covered by locally valid entries" (R6.RECON.15;
+  Q1, #1577 comment 7240799485).
+
 - **FINDING-FORM case 12 (E3).** Governing: R6.RECON.26 Form (i) as replaced by S-2 S2.5 and S-2 sec. 5. In the
   case text, "whose reviewer equals the reviewed record's author after trimming and case-folding" reads "whose
   reviewer is byte-equal to the reviewed record's author".
 
-DESIGN-r6.md, control catalogue: the O3-FILTER entry's kind reads `proc`. The R6.GATE.12 correspondence does not
+- **RECON-OPB (Q2, new row).** Governing: R6.RECON.23, with sec. 1.3 (R6.PLAN.4, R6.PIPE.2, R6.PIPE.3); #1577
+  comment 7240799485. The D3 equality control, appended to EXPECTATIONS.json with two cases: equal inputs give op
+  C's in-process op B site verdicts equal to a standalone op B run (positive); a differing input leaves the
+  dependent holds not established, FAIL `context-meaning-unverified` with `resolution_validity: not-established`,
+  and an inconsistent result is rejected (adverse). Its `runner` is null until the tool revision implements it, as
+  for the other rows of Table 17.1 that no runner implements yet (R6.CTRL.1); the runner to be implemented is
+  `opb_equality_controls` in `tools/ledger_coverage/adapters/recon_controls.py`. R6.RECON.23's control list, in
+  DESIGN-r6.md and REQUIREMENTS.json, reads RECON-TRIAL, RECON-OPB.
+
+DESIGN-r6.md, control catalogue: the O3-FILTER entry's kind reads `proc`, and Table 17.1 gains the entry:
+
+> | RECON-OPB | R6.RECON.23 | to be implemented (tool revision) | decl | both | op C's in-process op B in the reconciled-state trial: on R6.PLAN.4's inputs its site verdicts at X equal a standalone op B run; a differing input leaves the dependent holds not established, and an inconsistent result is rejected (amendment 12) |
+
+ The R6.GATE.12 correspondence does not
 compare kinds and is unaffected.
 
 Row digests (SHA-256 of each row's canonical JSON: sorted keys, no whitespace, UTF-8):
@@ -109,12 +138,14 @@ Row digests (SHA-256 of each row's canonical JSON: sorted keys, no whitespace, U
 |---|---|---|
 | REPRO-PYVER | `553bbe9325cf470274096a760065215a97d881984e7d9cc88c46f9c04965e365` | `4852bb42f26af15b04042cac67e349029a6106f89c13bc65f1430f8434fa74b6` |
 | O3-FILTER | `95bb1567ee711052971c1c5e395126a0a06e3863c54a22d4b43f4bbe2bc48503` | `9455011a9c3aff12be221a01e0d2852d47b15fb80707aa28f6b59ca2206aead1` |
-| RECON-ENUM | `77bd4b389ed7d1e5d605ec65e2e2ef5556fc6d4c356f55a2fea178a5c86c4f2e` | `1e37b9f5f24dc0c53916166b1237785e316f9abe2c2da853efef7cf80da3843d` |
+| RECON-ENUM | `77bd4b389ed7d1e5d605ec65e2e2ef5556fc6d4c356f55a2fea178a5c86c4f2e` | `96edbfe2772fd77e2475a71016e41813e9b76fc27121942624f03808dd19689e` |
 | FINDING-FORM | `f807349e70869af487b3bf9e140d60977d3fc10554a9caaa05112b0d1661d294` | `094e181d29e8cb60f8b04c969e4ccea6950c27a5e39b97282520c8ea810ba871` |
+| RECON-OPB | none (new row) | `fa42afeb75868fcedbfba540c274353993a656d2133fc7ae478dbf45bc5e1222` |
 
 ## 3. Preservation
 
-No other requirement, expectation row, case, control or catalogue entry changes. No acceptance criterion is
+No other requirement, expectation row, case, control or catalogue entry changes; R6.RECON.23 changes only in
+naming RECON-OPB among its controls. No acceptance criterion is
 weakened and no mandatory control is removed. D6, D7 and the review's implementation findings are made under the
 existing text and are not part of this amendment. DP-2 and every other reserved gate remain separately gated.
 
@@ -123,6 +154,7 @@ existing text and are not part of this amendment. DP-2 and every other reserved 
 | Reference | Used for | Classification |
 |---|---|---|
 | #1577 comment 7240128780 | the owner decision, quoted with author and time | support: the owner's answer, quoted verbatim above with author and time (sec. A.42 item 7); the comment is provenance for the quotation |
+| #1577 comment 7240799485 | the owner decision on Q1 and Q2, quoted with author and time | support: the owner's answer, quoted verbatim above with author and time (sec. A.42 item 7); the comment is provenance for the quotation |
 | the independent confirmation review (SHA-256 above), on branch `tools/a1-evidence-reviews-20261128` | the proposed text of each approved item | support off main until it lands: it fixes the scope of the owner's "as drafted" (the options and row texts approved). Each approved rule and row change is stated in full here. The review file lands on main no later than this amendment |
 | commit `67a38b20c8078fefb5a5d3e2dc90a6683f131171` | the design text and rows the review read, and the base of this amendment | support on main once this amendment lands (its parent): the "Before" row digests and the reviewed text |
 | staging S-2 `AMENDMENT-S-2.md` (S2.5, sec. 5), on the #1577 tool branch | the governing text of E3 | support off `main` until it lands with the tool (Amendment 8, M8-11) |

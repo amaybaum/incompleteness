@@ -4448,6 +4448,7 @@ row with a recorded restored case. Kind: `decl` declarative, `proc` procedural.
 | SUPERSEDES-RESOLVE | R6.RECON.33, R6.REC.7, R6.REC.17 | to be implemented (tool revision) | decl | both | the resolution of a reference in each admission mode, the whole-chain walk, the lineage direction (amendment 6) |
 | CLASS-SCHEMA | R6.RECON.34, R6.TREE.5 | to be implemented (tool revision) | decl | both | side-change class record keys and widening (amendment 6) |
 | SCAN-PARSE | R6.RECON.35, R6.RECON.2 | to be implemented (tool revision) | decl | both | detection over every JSON-shaped file, D_rec included; near-miss schemas; strict parsing; record identity (amendment 6) |
+| RECON-OPB | R6.RECON.23 | to be implemented (tool revision) | decl | both | op C's in-process op B in the reconciled-state trial: on R6.PLAN.4's inputs its site verdicts at X equal a standalone op B run; a differing input leaves the dependent holds not established, and an inconsistent result is rejected (amendment 12) |
 
 **Table 17.2. Record-directory mutants** (set `o9`; each row names the change and the controls
 that distinguish it; the results on the correct implementation and on the mutant are in the
@@ -5449,7 +5450,7 @@ landing tree and inherits nothing. Cases are numbered within RECON-TRIAL.
 | deny match (R6.HIT.2) | none: never resolved | not applicable | not applicable | 2 |
 | reconciliation records, side-change class records, scope records (R6.RECON.4, R6.TREE.5, R6.RULE.13) | anew: decided at the landing by their own conditions; they resolve drift, side changes and scope, not trial findings | not applicable (anew) | not applicable (anew) | the RECON-* rows |
 
-Sources: amendment 3 (#1169 comments 7184569981 and 7184626125). Controls: RECON-TRIAL.
+Sources: amendment 3 (#1169 comments 7184569981 and 7184626125). Controls: RECON-TRIAL, RECON-OPB.
 
 **R6.RECON.24** **Conflict detection: RC14** (amendment 3, sec. 0.4: pending independent review and the owner's acceptance). For each entry of a reconciliation record:
 (a) each splice's context window at `H` (the bytes from the start of the first line that overlaps the splice's span
