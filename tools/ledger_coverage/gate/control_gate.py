@@ -4397,7 +4397,10 @@ def eval_case(exp, case_name, ev, row, record, findings_out, ctx=None, phase=Non
             elif rid == 'RDIR-25' and k == 'existing_conformance_controls_unchanged':
                 deps = getattr(ctx, 'freeze_controls', None) or []
                 got = {d: ctx.row_status.get(d) for d in deps}
-                holds = bool(deps) and all(st == 'PASS' for st in got.values()) and v is True
+                missing = getattr(ctx, 'freeze_missing', None) or []
+                holds = bool(deps) and all(st == 'PASS' for st in got.values()) and v is True and not missing
+                if missing:
+                    got = dict(got, missing_records=missing)
                 src = 'gate results of the job' if deps else 'unattested'
                 got = True if holds else got
             elif rid == 'TT7' and k in ('L_blob', 'composed_blob'):
@@ -4882,6 +4885,13 @@ def eval_procedure(row, ev, findings_out, repo=None, ctx=None):
             actual['hashes'] = hs
             if None in hs or len(set(hs)) != 1:
                 fail('engine.blob_sha256 differs or is absent')
+            if proc.get('name') == 'pyver':
+                # REPRO-PYVER compares record_checks.anchors_sha256 (its procedure note), read from the retained
+                # results of the runs, not from the runner's attestation
+                an = [((ev.json(r) or {}).get('record_checks') or {}).get('anchors_sha256') for r in runs]
+                actual['anchors_sha256'] = an
+                if None in an or len(set(an)) != 1:
+                    fail('record_checks.anchors_sha256 differs or is absent')
     elif lib == 'sweep':
         base = set(_tuples(ev.json(proc['base']), 'FAIL'))
         want = proc.get('new_fail_per_site', 1)
@@ -5122,6 +5132,16 @@ def evaluate(exp_doc, rows, retired, reqs, records, mutations, ctx):
             if any(isinstance(c.get('argv'), list) and c['argv'][:1] == ['execution'] and
                    {'--main', '--freeze'} <= set(c['argv']) for c in man.get('cases', [])):
                 freeze_controls.append(cid)
+        # the set is read from the records present; so that a missing record cannot shrink it, every expectation row
+        # of an execution operation whose runner module is a module of the job's rows must have a record in the job
+        job = recs['RDIR-25'][0]
+        in_job = {cid for cid, (j, _r, _b) in recs.items() if j == job}
+        modules = {str(rows[c].get('runner') or '').split(':')[0] for c in in_job if c in rows} - {''}
+        freeze_missing = sorted(c for c, row in rows.items() if c != 'RDIR-25' and c not in in_job and
+                                'execution' in (row.get('operations') or []) and
+                                str(row.get('runner') or '').split(':')[0] in modules)
+    else:
+        freeze_missing = []
     for subj, f, d in dup + mdup:
         add(subj, f, d)
     for rid in sorted(set(recs) | set(muts)):
@@ -5151,6 +5171,7 @@ def evaluate(exp_doc, rows, retired, reqs, records, mutations, ctx):
     if ctx is not None:
         ctx.landing_check = subject.get('landing_check') if subject else None
         ctx.freeze_controls, ctx.row_status = freeze_controls, status
+        ctx.freeze_missing = freeze_missing
     for rid in order:
         row = rows[rid]
         e = entry(rid)

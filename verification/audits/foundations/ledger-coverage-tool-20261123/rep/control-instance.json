@@ -900,7 +900,7 @@
    },
    {
     "path": "tools/ledger_coverage/gate/control_gate.py",
-    "blob_sha256": "20da8ab95d60496c6daec5428bd08705c098d972caf03c3206b7ff2236d86aff"
+    "blob_sha256": "2d713e870de1059bbd6ca86c739dde2d01ecca1ce8d3a867b87a91a775d585f8"
    },
    {
     "path": "tools/ledger_coverage/gate/gate_selftest.py",
