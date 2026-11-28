@@ -544,8 +544,117 @@ def config_refs(r, check, rec):
           '--check USAGE', got, holds, cases=[(c, {}) if c else None for c, _, _ in runs])
 
 
+# ---- LC-7 (R6.TREE.12), DELEG-RECDIR (R6.DELEG.14) and HIT-REPLACEMENT (R6.HIT.2) ----------------------------------
+
+LC7_C = ('derived artifact gen.txt (in the configuration\'s derived set) changed on both sides: H "v0\\n", C "v1\\n", '
+         'M "v2\\n"; L carrying C\'s bytes')
+LC7_M = "the same with L carrying M's bytes"
+# the entry point's generated-artifact argument of the landing check (cli.op_execution: `ex.landing(...)`); the
+# configuration has no field that names a derived set, so the tool decides gen.txt by this argument alone
+LANDING_GENERATED = r'\.(tex|pdf)$'
+
+
+def lc7(r, check, rec):
+    """The landing check (execution.Execution.landing) on an in-memory H, C, M and L for a derived artifact changed on
+    both sides; gen.txt is not a ledgered path."""
+    import re
+    from types import SimpleNamespace
+    from ledger_coverage.engine import controls_engine as ce, execution as exmod, gitobj
+    from ledger_coverage.adapters import control_records
+    repo = gitobj.Overlay(None)
+    H = repo.add_commit({'gen.txt': b'v0\n', 'src.md': b'source\n'}, [], 'H')
+    C = repo.add_commit({'gen.txt': b'v1\n', 'src.md': b'source\n'}, [H], 'C')
+    M = repo.add_commit({'gen.txt': b'v2\n', 'src.md': b'source\n'}, [H], 'M')
+    led = ce.ledger(H, [], repo)
+    got = {}
+    for case, blob in ((LC7_C, b'v1\n'), (LC7_M, b'v2\n')):
+        L = repo.derive(M, {'gen.txt': blob}, parents=[M, C], subject='landing')
+        ex = exmod.Execution(SimpleNamespace(repo=repo), H, C, led, M=M, L=L, C=C)
+        ex.landing(re.compile(LANDING_GENERATED))
+        rec.capture_doc('execution landing checker (engine/execution.py)', control_records.stage_doc(
+            ex.items, operation='execution.landing', roles={'H': H, 'C': C, 'M': M, 'L': L},
+            landing={'path': 'gen.txt', 'bytes': blob.decode(), 'parents': repo.parents(L)},
+            landing_compositions=ex.compositions, generated_argument=LANDING_GENERATED))
+        got[case] = [(i['obligation'], i['class'], i['decision']) for i in ex.items]
+    want = [('MAIN', 'delegated-evidence-missing', 'REVIEW_REQUIRED')]
+    check('LC-7', 'a derived artifact changed on both sides is REVIEW_REQUIRED delegated-evidence-missing (MAIN) for '
+          'every candidate L', 'each landing: exactly one MAIN REVIEW_REQUIRED delegated-evidence-missing', got,
+          all(v == want for v in got.values()), cases=[(LC7_C, {}), (LC7_M, {})])
+
+
+RECDIR_BAD = ['a path under the record directory whose blob at the evaluated tree differs from F',
+              'an addition outside the subdirectory execution/ of the record directory',
+              'an addition under execution/ that the contract does not enumerate']
+RECDIR_POS = ('additions under execution/ limited to the files the contract enumerates (A1: execution/RESULT.md and '
+              'the two result.json files) (positive)')
+RECDIR = 'syn/plan/'
+# the contract's enumeration of the files execution/ may add (A1: execution/RESULT.md and the two result.json files),
+# stated in the class's params
+RECDIR_FILES = ['execution/RESULT.md', 'execution/coverage/result.json', 'execution/execution/result.json']
+
+
+def deleg_recdir(r, check, rec):
+    """The delegation contract's class record-dir (adapters/deleg_record_dir.py, admitted by its blob as the
+    configuration admits a class adapter) verified natively by engine/delegation.py at an evaluated tree X against F."""
+    from ledger_coverage.engine import config as cfgmod, delegation as delmod, gitobj
+    from ledger_coverage.adapters import control_records
+    mod_path = sf.AD + 'deleg_record_dir.py'
+    module = sf.module_bytes('deleg_record_dir.py')
+    repo = gitobj.Overlay(None)
+    plan = {RECDIR + 'PREREG.md': b'# plan\n', RECDIR + 'records.json': b'{}\n'}
+    F = repo.add_commit(dict(plan, **{mod_path: module}), [], 'F')
+    mod, _ = cfgmod.admit_module(repo, F, {'adapter': 'record-dir', 'adapter_version': 2,
+                                            'module': {'path': mod_path, 'blob_sha256': sha(module)}}, 'delegation')
+    doc = {'schema': delmod.delegation_schema, 'classes': [
+        {'id': 'record-dir', 'adapter': 'record-dir', 'kind': 'record-dir', 'paths': [RECDIR],
+         'params': {'execution_files': RECDIR_FILES}, 'evidence': []}]}
+    dele = delmod.Delegation(doc, {'record-dir': mod})
+    trees = [(RECDIR_BAD[0], {RECDIR + 'records.json': b'{"changed": true}\n'}),
+             (RECDIR_BAD[1], {RECDIR + 'notes.md': b'added outside execution/\n'}),
+             (RECDIR_BAD[2], {RECDIR + 'execution/extra.txt': b'not enumerated\n'}),
+             (RECDIR_POS, {RECDIR + p: b'result\n' for p in RECDIR_FILES})]
+    got = {}
+    for case, change in trees:
+        X = repo.derive(F, change, parents=[F], subject='evaluated tree')
+        items, report = dele.verify(repo, {'freeze': F, 'candidate': X}, None, {'splices': []})
+        rec.capture_doc('delegation record-dir (engine/delegation.py)', control_records.stage_doc(
+            items, operation='execution delegation', roles={'F': F, 'X': X}, delegation=report,
+            changed_paths=sorted(change)))
+        got[case] = sorted({i['class'] for i in items})
+    holds = all('delegated-evidence-invalid' in got[c] for c in RECDIR_BAD) and \
+        'delegated-evidence-invalid' not in got[RECDIR_POS]
+    check('DELEG-RECDIR', 'record-dir: the record directory equals F; additions only under execution/ and only the '
+          'enumerated files', 'three FAIL delegated-evidence-invalid; the enumerated additions none', got, holds,
+          cases=[(c, {}) for c, _ in trees])
+
+
+HITR_NEW = ('a hit in a ledgered replacement image whose profile pattern is absent from the FROM region, with no record '
+            'or rule')
+HITR_OLD = ('a hit in a ledgered replacement image whose profile pattern is present in the FROM region, with no record '
+            'or rule')
+
+
+def hit_replacement(r, check, rec):
+    """Op C on the synthetic configuration, X replacing one unsited line by a ledgered splice whose image carries a
+    review-profile hit: `beta` (absent from the FROM line) and `Axiom Z` (present in it)."""
+    syn = sf.Syn()
+    got = {}
+    for case, edit in ((HITR_NEW, ('Closing words of the file.', ['Closing words with a beta word.'])),
+                       (HITR_OLD, ('Axiom Z is the named premise of the synthetic world.',
+                                   ['Axiom Z is restated in the synthetic world.']))):
+        X, c, p, h = sf.y_world(syn, [edit])
+        code, res = sf.run_exec(r, syn, X, c, p, h)
+        got[case] = (code, classes(res))
+    holds = 'new-pattern-in-replacement' in got[HITR_NEW][1] and 'unclassified-in-replacement' in got[HITR_OLD][1] \
+        and all(v[0] == 10 for v in got.values())
+    check('HIT-REPLACEMENT', 'R6.HIT.2: op C decides a hit in a replacement image by the FROM region',
+          'REVIEW_REQUIRED new-pattern-in-replacement; REVIEW_REQUIRED unclassified-in-replacement', got, holds,
+          cases=[(HITR_NEW, {}), (HITR_OLD, {})])
+
+
 GROUPS = [('CTX-INDICATOR', ctx_indicator), ('HP-SEMCLASS', hp_semclass), ('HP-RECORDS', hp_records),
           ('OUT-EXPLAIN', out_explain), ('REPRO-PYVER', repro_pyver),
-          ('CONFIG-REFS', config_refs)]
+          ('CONFIG-REFS', config_refs), ('LC-7', lc7), ('DELEG-RECDIR', deleg_recdir),
+          ('HIT-REPLACEMENT', hit_replacement)]
 IDS = [g[0] for g in GROUPS]
 
