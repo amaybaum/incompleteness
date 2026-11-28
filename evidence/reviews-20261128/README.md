@@ -1,0 +1,15 @@
+# Independent reviews of 2026-11-28 (A1 retirement workstreams)
+
+Preservation copies for PR #1577, #1631 and #1477, not for merge. Local paths are replaced by placeholders, so each copy
+differs from its original where noted; the hashes quoted in the PR records refer to the originals.
+
+| File | Original SHA-256 | Copy SHA-256 |
+|---|---|---|
+| design-confirmation.md | `8e01877aa3897721c8411ca3835ce9cfbd9afd9620ee1ef7d9d595f8da75819b` | `8e01877aa3897721c8411ca3835ce9cfbd9afd9620ee1ef7d9d595f8da75819b` |
+| fixture.md | `9eab5e9cdb1678847e0ecc67a21b13768fdae5d3cb9895c18eb53fbd7b231332` | `9eab5e9cdb1678847e0ecc67a21b13768fdae5d3cb9895c18eb53fbd7b231332` |
+| integration-9f7a4ed9.md | `a2a14153dc90862e9bb5de399b3338c471837884a73b4d26b004a1c88bfbf237` | `a2a14153dc90862e9bb5de399b3338c471837884a73b4d26b004a1c88bfbf237` |
+| regression-audit-b6751e37.md | `b293af5799fa13120afbfc475f6f056838ed85a98eee7d225f5e4bfc7a4591ac` | `56b670cf8f826bb21f2f1de73cca10307bf72f40408eaf84f60fa73f1eddae06` |
+| regression-audit-c39824cb.md | `021cfea74165630d1bed6ff37ce589732dc62231a123731fd49fcbc2e002428e` | `021cfea74165630d1bed6ff37ce589732dc62231a123731fd49fcbc2e002428e` |
+| retirement-prep-2ef98d33.md | `673aeef9d42695bbd51a1b03a9e4dc044bf0a6424fd0d32add39af6d87a47703` | `eda842e408ccc80674f284e24c8525333ea4d55cd7333289ce5b0de1a8e28731` |
+| v2-report.md | `2b33b5b2f1f633b999428303f837903b5a7b64635b3367bfa8b275187ce44a5e` | `2b33b5b2f1f633b999428303f837903b5a7b64635b3367bfa8b275187ce44a5e` |
+| v3-report.md | `326f3b9a50166d45f39ed7b5994c07d82f66c8585e0e9e70e3a5a057dea7901a` | `326f3b9a50166d45f39ed7b5994c07d82f66c8585e0e9e70e3a5a057dea7901a` |
