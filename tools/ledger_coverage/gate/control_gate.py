@@ -1538,6 +1538,24 @@ def _first_parent_delta(base, after):
     return {p for p in base.keys() | after.keys() if base.get(p) != after.get(p)}
 
 
+def _landing_scope_problem(delta, scope):
+    """R6.PLACE.8 on a landing's first-parent delta: `base-drift` when it touches a path of the edit scope, a reason
+    when it leaves the tool's landing paths, None otherwise."""
+    if delta & scope:
+        return 'base-drift'
+    if any(p != WORKFLOW_PATH and not p.startswith(REP_LANDING_PREFIXES) for p in delta):
+        return 'outside the tool landing paths'
+    return None
+
+
+def _tt14_landing_check(scope):
+    """TT14 in the landing check of the tool pull request (R6.PLACE.8): the check applied to the exact proposed
+    landing, and to the same landing with one edit path added (the adverse case)."""
+    delta, edits = set(scope['delta']), scope['edit_paths']
+    return {'landing': _landing_scope_problem(delta, set(edits)), 'edit_path': edits[0],
+            'with_edit_path': _landing_scope_problem(delta | {edits[0]}, set(edits))}
+
+
 def _tool_acceptance_scope(ctx, candidate, *, current_main):
     """Compare the complete proposed landing tree with its first parent and the existing reviewed edit scope."""
     repo, base, preview = ctx.repo, ctx.tool_base, ctx.tool_preview
@@ -1564,7 +1582,7 @@ def _tool_acceptance_scope(ctx, candidate, *, current_main):
             ledger['edits_sha256'] != edit_entry['blob_sha256'] or not scope or
             scope != {item['file'] for item in plan['edits']}):
         raise ValueError('the checkout lacks the existing complete approved edit-path scope')
-    if delta & scope or any(p != WORKFLOW_PATH and not p.startswith(REP_LANDING_PREFIXES) for p in delta):
+    if _landing_scope_problem(delta, scope):
         raise ValueError('the proposed tool landing touches an edit path or exceeds the authorized landing scope')
     if any(p not in proposed or proposed[p][0] not in REGULAR_MODES or proposed[p] != accepted.get(p)
            for p in delta):
@@ -4358,6 +4376,16 @@ def eval_case(exp, case_name, ev, row, record, findings_out, ctx=None, phase=Non
                 holds, got, src = fixed_bound, v if fixed_bound else None, 'verified fixed inputs and reads'
             elif rid == 'RT-I7A' and phase in ('tool-acceptance', 'candidate-F') and 'each_listed_line' in inv:
                 holds, got, src = retired_hold, retired_hold, 'result'
+            elif rid == 'TT14' and k == 'evaluated_in':
+                landing = getattr(ctx, 'landing_check', None) if phase == 'tool-acceptance' else None
+                holds = bool(landing) and landing['landing'] is None and landing['with_edit_path'] == 'base-drift'
+                got, src = (v if holds else landing), 'gate landing check' if landing else 'unattested'
+            elif rid == 'RDIR-25' and k == 'existing_conformance_controls_unchanged':
+                deps = getattr(ctx, 'freeze_controls', None) or []
+                got = {d: ctx.row_status.get(d) for d in deps}
+                holds = bool(deps) and all(st == 'PASS' for st in got.values()) and v is True
+                src = 'gate results of the job' if deps else 'unattested'
+                got = True if holds else got
             elif rid == 'TT7' and k in ('L_blob', 'composed_blob'):
                 roles = _tt7_landing_roles(result)
                 blobs = _tt7_landing_blobs(result, roles, bindings)
@@ -5026,11 +5054,22 @@ def evaluate(exp_doc, rows, retired, reqs, records, mutations, ctx):
     except (ValueError, TypeError, AttributeError):
         rules_at_f = False
     scope_problem = None
-    if phase == 'tool-acceptance' and ('REP-BUILD' in rows or tool_drift_scope):
+    if phase == 'tool-acceptance' and ('REP-BUILD' in rows or 'TT14' in rows or tool_drift_scope):
         try:
             subject['landing_scope'] = _tool_acceptance_scope(ctx, ctx.tool_candidate, current_main=True)
+            subject['landing_check'] = _tt14_landing_check(subject['landing_scope'])
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             scope_problem = str(exc)
+    # R6.SYN.3: RDIR-25 is decided after every other control of its job that runs execution --main --freeze
+    freeze_controls = []
+    if 'RDIR-25' in recs:
+        for cid, (job, rec, base) in sorted(recs.items()):
+            if job != recs['RDIR-25'][0] or cid == 'RDIR-25' or cid not in rows:
+                continue
+            man = Evidence(base, rec.get('evidence'), cid).man or {}
+            if any(isinstance(c.get('argv'), list) and c['argv'][:1] == ['execution'] and
+                   {'--main', '--freeze'} <= set(c['argv']) for c in man.get('cases', [])):
+                freeze_controls.append(cid)
     for subj, f, d in dup + mdup:
         add(subj, f, d)
     for rid in sorted(set(recs) | set(muts)):
@@ -5046,7 +5085,8 @@ def evaluate(exp_doc, rows, retired, reqs, records, mutations, ctx):
             return
         if rid in stack:
             raise FileInvalid('composition or dependency cycle at %s' % rid)
-        for c in rows[rid].get('composed_of', []) + rows[rid].get('depends_on', []):
+        for c in rows[rid].get('composed_of', []) + rows[rid].get('depends_on', []) + \
+                (freeze_controls if rid == 'RDIR-25' else []):
             visit(c, stack + (rid,))
         if rows[rid].get('not_run', {}).get('release_check') == RC_TR5_PASS and 'TR5' in rows:
             visit('TR5', stack + (rid,))
@@ -5056,6 +5096,9 @@ def evaluate(exp_doc, rows, retired, reqs, records, mutations, ctx):
         visit(rid)
 
     status = {}
+    if ctx is not None:
+        ctx.landing_check = subject.get('landing_check') if subject else None
+        ctx.freeze_controls, ctx.row_status = freeze_controls, status
     for rid in order:
         row = rows[rid]
         e = entry(rid)
