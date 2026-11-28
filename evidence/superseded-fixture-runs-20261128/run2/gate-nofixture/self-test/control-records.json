@@ -1,0 +1,622 @@
+{
+ "job": "gate-self-test",
+ "records": [
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "declarative-mismatch",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-1",
+   "id": "GATE-1",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "missing-id"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-2",
+   "id": "GATE-2",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "duplicate-id",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-3",
+   "id": "GATE-3",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "unexpected-id"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-4",
+   "id": "GATE-4",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "status-not-allowed"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-5",
+   "id": "GATE-5",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "declarative-mismatch",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": [
+       "GATE_FAIL",
+       "GATE_FAIL"
+      ]
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-6",
+   "id": "GATE-6",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "correspondence-orphan-row",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-7",
+   "id": "GATE-7",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "correspondence-orphan-requirement"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-8",
+   "id": "GATE-8",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "raw-evidence-missing",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-9",
+   "id": "GATE-9",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "procedural-failed",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-10",
+   "id": "GATE-10",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "status-not-allowed"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": [
+       "GATE_FAIL"
+      ]
+     },
+     "(b)": {
+      "exit": 0,
+      "gate_findings": [],
+      "outcome": "GATE_HOLDS",
+      "variants": [
+       "GATE_HOLDS",
+       "GATE_HOLDS",
+       "GATE_HOLDS"
+      ]
+     },
+     "(c)": {
+      "exit": 0,
+      "gate_findings": [],
+      "outcome": "GATE_HOLDS",
+      "variants": []
+     },
+     "(d)": {
+      "exit": 0,
+      "gate_findings": [],
+      "outcome": "GATE_HOLDS",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-11",
+   "id": "GATE-11",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "declarative-mismatch",
+       "missing-id",
+       "status-actual-inconsistent",
+       "status-not-allowed"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-12",
+   "id": "GATE-12",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "procedural-failed",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-13",
+   "id": "GATE-13",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "procedural-failed",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-14",
+   "id": "GATE-14",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "procedural-failed",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-15",
+   "id": "GATE-15",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 0,
+      "gate_findings": [
+       "reference-difference"
+      ],
+      "outcome": "GATE_HOLDS",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-16",
+   "id": "GATE-16",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 65,
+      "gate_findings": [
+       "file-invalid"
+      ],
+      "outcome": "GATE_ERROR",
+      "variants": [
+       "GATE_ERROR",
+       "GATE_ERROR"
+      ]
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-17",
+   "id": "GATE-17",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 0,
+      "gate_findings": [],
+      "outcome": "GATE_HOLDS",
+      "variants": [
+       "GATE_HOLDS"
+      ]
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-18",
+   "id": "GATE-18",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 0,
+      "gate_findings": [],
+      "outcome": "GATE_HOLDS",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-19",
+   "id": "GATE-19",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "status-actual-inconsistent",
+       "status-not-allowed"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-20",
+   "id": "GATE-20",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "status-not-allowed"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-21",
+   "id": "GATE-21",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "missing-id"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-22",
+   "id": "GATE-22",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 0,
+      "gate_findings": [
+       "limitation-reported"
+      ],
+      "outcome": "GATE_HOLDS",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-23",
+   "id": "GATE-23",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "status-not-allowed"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-24",
+   "id": "GATE-24",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "procedural-failed",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-25",
+   "id": "GATE-25",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "declarative-mismatch",
+       "procedural-failed",
+       "status-not-allowed"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-26",
+   "id": "GATE-26",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "(a)": {
+      "exit": 20,
+      "gate_findings": [
+       "direction-missing",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     },
+     "(b)": {
+      "exit": 20,
+      "gate_findings": [
+       "direction-missing",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-27",
+   "id": "GATE-27",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "(a)": {
+      "exit": 20,
+      "gate_findings": [
+       "declarative-mismatch",
+       "status-not-allowed"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": [
+       "GATE_FAIL",
+       "GATE_FAIL",
+       "GATE_FAIL",
+       "GATE_FAIL",
+       "GATE_FAIL"
+      ]
+     },
+     "(b)": {
+      "exit": 0,
+      "gate_findings": [],
+      "outcome": "GATE_HOLDS",
+      "variants": [
+       "GATE_HOLDS"
+      ]
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-28",
+   "id": "GATE-28",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "": {
+      "exit": 20,
+      "gate_findings": [
+       "deferred-expectation",
+       "status-actual-inconsistent"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-29",
+   "id": "GATE-29",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": {
+     "(a)": {
+      "exit": 20,
+      "gate_findings": [
+       "correspondence-orphan-requirement"
+      ],
+      "outcome": "GATE_FAIL",
+      "variants": []
+     },
+     "(b)": {
+      "exit": 0,
+      "gate_findings": [],
+      "outcome": "GATE_HOLDS",
+      "variants": []
+     }
+    }
+   },
+   "evidence": "evidence/gate-self-test/GATE-30",
+   "id": "GATE-30",
+   "predicate": "each case gives its expected gate verdict and findings",
+   "status": "PASS"
+  }
+ ],
+ "schema": "oi-control-records/1"
+}

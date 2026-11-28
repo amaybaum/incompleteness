@@ -1,0 +1,842 @@
+[
+ {
+  "id": "BLOCK-KEY",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case 'the edit id renamed in a revised configuration, the rename recorded under AGENTS.md sec. A.48 item 3'",
+   "raw-evidence-missing: no evidence for case 'the edit id renamed with no recorded migration (the target unchanged)'",
+   "raw-evidence-missing: no evidence for case 'an unrecorded rename on a new H: the edit renumbered, start_H moved, its old bytes unchanged'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "CONFIG-REFS",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "CTX-INDICATOR",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "DELEG-RECDIR",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "DELEG-REGEN",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "EI11",
+  "fixture_records": null,
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case '': invariant message_names does not hold (None)",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "EI14",
+  "fixture_records": null,
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case 'same file at an on-main T': attested outcome 'PRE_RUN_FAILED', expected 'PRE_RUN_PASSED'",
+   "status-not-allowed: FAIL not allowed",
+   "status-not-allowed: composite aggregate FAIL"
+  ]
+ },
+ {
+  "id": "EI15",
+  "fixture_records": null,
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case 'plan F on refs/heads/main (countercontrol)': attested outcome 'PRE_RUN_FAILED', expected 'PRE_RUN_PASSED'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "EI8",
+  "fixture_records": null,
+  "findings": [
+   "declarative-mismatch",
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case '': attested outcome 'PRE_RUN_FAILED', expected 'PRE_RUN_PASSED'",
+   "declarative-mismatch: case '': invariant entry_point_ran does not hold (False)",
+   "raw-evidence-missing: case '': invariant entry_exit not attested",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "FINDING-FORM",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case \"a writer's verdict no-effect and a non-author review whose verdict on the item <path>:scientific_effect is invalidates with a well-formed invalidated list and configuration, the review passing review-record lint\"",
+   "raw-evidence-missing: no evidence for case 'the same review: the reviewed entry fails its own chain lint and does not apply, and the review stays valid'",
+   "raw-evidence-missing: no evidence for case \"a review verdict invalidates with an empty invalidated list (blocks every edit the entry's conclusions name, or every edit of the path)\"",
+   "raw-evidence-missing: no evidence for case 'a review verdict accept carrying an invalidated list'",
+   "raw-evidence-missing: no evidence for case 'a non-author review with a well-formed invalidates verdict whose verdicts omit an unrelated item of the reviewed record (review-record lint fails elsewhere; detection precedes lint)'",
+   "raw-evidence-missing: no evidence for case 'the same, the verdicts duplicating an unrelated item'",
+   "raw-evidence-missing: no evidence for case 'the same, the review without method'",
+   "raw-evidence-missing: no evidence for case 'a well-formed invalidates verdict and invalidated list placed on an item other than <path>:scientific_effect (for example <path>:resolution:<splice>)'",
+   "raw-evidence-missing: no evidence for case 'a review verdict invalidates with an empty invalidated list on an entry with conclusions none for an unledgered corpus path (the fallback set is empty): a run-level retirement-blocked item binds the lineage'",
+   "raw-evidence-missing: no evidence for case 'countercase: the same finding, the configuration frozen anew citing an applying reassessment that names the finding with edit null (positive)'",
+   "raw-evidence-missing: no evidence for case 'countercase: a review verdict reject without invalidated on the scientific_effect item (the path is not reconciled and is not blocked)'",
+   "raw-evidence-missing: no evidence for case \"countercase: a review with a well-formed invalidates verdict whose reviewer equals the reviewed record's author after trimming and case-folding (an independence failure: not a finding; the record fails lint)\"",
+   "raw-evidence-missing: no evidence for case 'countercase: an accepting non-author review and a second non-author review of the same blob whose verdict on another item is reject (every review naming the blob counts; the record fails lint and is not blocked)'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "FINDING-KEYS",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case \"an invalidated element {id, sha256, target: {path, start_H, old_sha256}} matching the ledger edit of that id at the named configuration's H\"",
+   "raw-evidence-missing: no evidence for case 'an element whose target differs from the ledger edit of its id (form failure; the element blocks through the fallback)'",
+   "raw-evidence-missing: no evidence for case \"an element whose id is absent from the named configuration's ledger: the fallback binds every configuration carrying the id, a migrated id or the target, and binds the lineage at run level\"",
+   "raw-evidence-missing: no evidence for case 'an element {id, sha256} without target (form failure; the id still blocks)'",
+   "raw-evidence-missing: no evidence for case \"an element whose start_H and old_sha256 are those of a commit other than the named configuration's H\"",
+   "raw-evidence-missing: no evidence for case 'an element naming a retained edit (no splice), its target the occurrence of the retained text at H, matched in a later configuration whose retained edit has the same text'",
+   "raw-evidence-missing: no evidence for case \"countercase: a revised configuration keeping only an edit of the same path that no finding names, under another id, whose old bytes' sha256 differs from every recorded old_sha256, without a reassessment (positive)\"",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "FINDING-LINEAGE",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case 'a fork outside the lineage (supersedes null, a new config_id, a new retirement name and Issue) carrying the invalidated edit under the same id and target with reworded new text, citing no reassessment'",
+   "raw-evidence-missing: no evidence for case \"the same fork carrying the invalidated edit's target (the same path and old bytes) under another id\"",
+   "raw-evidence-missing: no evidence for case \"a fork frozen on a new H after a repair changed the old bytes of the edit's span, carrying the edit under the same id on the same path (the id-and-path match)\"",
+   "raw-evidence-missing: no evidence for case 'countercase: a configuration of another retirement, outside the lineage, whose ledger reuses the edit id on another path, and holds no edit of the target path with the recorded old bytes (positive)'",
+   "raw-evidence-missing: no evidence for case \"a finding naming no configuration, or one that cannot be read: it binds every configuration whose ledger carries the edit by id, a migrated id or the target, the other retirement's id collision included, and every configuration at run level\"",
+   "raw-evidence-missing: no evidence for case 'a finding naming no configuration; a superseding configuration renames the edit id, keeps its old bytes and records no migration'",
+   "raw-evidence-missing: no evidence for case \"a finding naming a readable configuration of another lineage whose ledger holds the same id and target: the retirement's own configuration carrying the target is still blocked\"",
+   "raw-evidence-missing: no evidence for case \"countercase: the other retirement bound only by the fallback's id collision, the finding naming a readable configuration with which an element differs, frozen anew with the colliding id renamed under a recorded migration, its target different (positive)\"",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "G4",
+  "fixture_records": null,
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case 'positive': ITEM, expected NO_ITEM",
+   "declarative-mismatch: case 'positive': site sc42 does not meet {'classes_exact': []}",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "G5",
+  "fixture_records": null,
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case 'census equal': ITEM, expected NO_ITEM",
+   "declarative-mismatch: case 'census equal': site coverage-ledger does not meet {'classes_exact': []}",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "G6",
+  "fixture_records": null,
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case 'right stamp': ITEM, expected NO_ITEM",
+   "declarative-mismatch: case 'right stamp': site tex does not meet {'classes_exact': []}",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "G9",
+  "fixture_records": null,
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case 'class run at X': ITEM, expected NO_ITEM",
+   "declarative-mismatch: case 'class run at X': site sc42 does not meet {'classes_exact': []}",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "GV-CACHE",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case ''",
+   "raw-evidence-missing: procedure oracle: inputs ['tool_output', 'oracle_output'] absent",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "GV-CACHE-AFTER-READ",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case ''",
+   "raw-evidence-missing: procedure oracle: inputs ['tool_output', 'oracle_output'] absent",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "GV-CACHE-IMMUTABLE",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case ''",
+   "raw-evidence-missing: procedure oracle: inputs ['tool_output', 'oracle_output'] absent",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "GV-CACHE-KEY",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case ''",
+   "raw-evidence-missing: procedure oracle: inputs ['tool_output', 'oracle_output'] absent",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "GV-CACHE-group",
+  "fixture_records": null,
+  "findings": [
+   "unexpected-id"
+  ],
+  "details": [
+   "unexpected-id: recorded but not in the expectation file"
+  ]
+ },
+ {
+  "id": "GV-group",
+  "fixture_records": null,
+  "findings": [
+   "unexpected-id"
+  ],
+  "details": [
+   "unexpected-id: recorded but not in the expectation file"
+  ]
+ },
+ {
+  "id": "GV3",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case ''",
+   "raw-evidence-missing: no evidence for case 'restored'",
+   "raw-evidence-missing: procedure rel-equal: inputs ['runs'] absent",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "GV4",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case 'configuration blob at F'",
+   "raw-evidence-missing: no evidence for case 'pin table blob'",
+   "raw-evidence-missing: no evidence for case 'tree of X'",
+   "raw-evidence-missing: no evidence for case 'commit of E..H'",
+   "raw-evidence-missing: no evidence for case 'tool blob at T'",
+   "raw-evidence-missing: no evidence for case 'HP merge'",
+   "raw-evidence-missing: no evidence for case 'restored'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "GV5",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case 'shallow boundary inside E..H'",
+   "raw-evidence-missing: no evidence for case 'partial store lacking a blob'",
+   "raw-evidence-missing: no evidence for case 'shallow store holding every needed object'",
+   "raw-evidence-missing: no evidence for case 'restored'",
+   "raw-evidence-missing: procedure rel-equal: inputs ['runs'] absent",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "GV6",
+  "fixture_records": null,
+  "findings": [
+   "procedural-failed",
+   "status-not-allowed"
+  ],
+  "details": [
+   "procedural-failed: its own record holds while a component does not",
+   "status-not-allowed: composite aggregate FAIL"
+  ]
+ },
+ {
+  "id": "GV6-disk",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case ''",
+   "raw-evidence-missing: no evidence for case 'restored'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "HIT-REPLACEMENT",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "HP-RECORDS",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "HP-SEMCLASS",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "LC-7",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "O3-FILTER",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case 'filter in a global configuration file'",
+   "raw-evidence-missing: no evidence for case 'filter in a system configuration file'",
+   "raw-evidence-missing: no evidence for case 'plain clone and checkout with that configuration (countercontrol)'",
+   "raw-evidence-missing: procedure oracle: inputs ['tool_output', 'oracle_output'] absent",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "O3-group",
+  "fixture_records": null,
+  "findings": [
+   "unexpected-id"
+  ],
+  "details": [
+   "unexpected-id: recorded but not in the expectation file"
+  ]
+ },
+ {
+  "id": "OUT-ADAPTERS",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "OUT-CONFINED",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: out-confined: scope.json",
+   "raw-evidence-missing: file scope.json not named by the manifest",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "OUT-EXPLAIN",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "PROF-LANDING-LIST",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "PROF-PARAMS-LINT",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "RDIR-25",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-actual-inconsistent"
+  ],
+  "details": [
+   "raw-evidence-missing: case '': invariant existing_conformance_controls_unchanged not attested",
+   "status-actual-inconsistent: runner PASS, the gate does not hold"
+  ]
+ },
+ {
+  "id": "REASSESS-KEYS",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case 'one record carrying findings on two entries (paths p and q) against the same edit; the revised configuration cites one reassessment whose finding names the record with item p only'",
+   "raw-evidence-missing: no evidence for case 'a reassessment whose finding lacks item'",
+   "raw-evidence-missing: no evidence for case 'a reassessment whose repair.commits holds an abbreviated commit id'",
+   "raw-evidence-missing: no evidence for case 'a reassessment whose repair.entry names an entry_path that the named reconciliation record has no entry for'",
+   "raw-evidence-missing: no evidence for case 'a reassessment whose edit.sha256 is computed over a non-canonical serialization of the edit-list entry (it differs from the canonical sha256)'",
+   "raw-evidence-missing: no evidence for case 'a reassessment with edit null for a finding bound to an edit (not at run level)'",
+   "raw-evidence-missing: no evidence for case 'a reassessment whose rederivation is not a string, or which carries a key outside its table'",
+   "raw-evidence-missing: no evidence for case 'a reassessment with repair null for a well-formed finding of the second kind'",
+   "raw-evidence-missing: no evidence for case 'a reassessment with repair null for a second-kind finding by an independent reviewer that is malformed (its review lacks method, or omits an unrelated verdict)'",
+   "raw-evidence-missing: no evidence for case 'a reassessment with repair null for a first-kind finding whose entry has no review'",
+   "raw-evidence-missing: no evidence for case 'a reassessment with item null for a finding read from a well-formed record (class (a) of R6.RECON.35)'",
+   "raw-evidence-missing: no evidence for case \"countercase: a reassessment with repair null for a first-kind finding whose entry's non-author review rejects <path>:scientific_effect, with a non-empty rederivation at M, an accepting non-author review and a new freeze citing it (positive)\"",
+   "raw-evidence-missing: no evidence for case 'countercase: a reassessment with item null and repair null for a malformed file of class (c) of R6.RECON.35, the finding being the whole file, with its rederivation, review and new freeze (positive)'",
+   "raw-evidence-missing: no evidence for case 'countercase: two reassessments, one for each finding, each naming its record and item, with repair and edit as defined (positive)'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "RECON-ENUM",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: case 'three ledgered paths changed on M, two covered by applying records and one by none': invariant equals not attested",
+   "raw-evidence-missing: no evidence for case 'the same result: each dispositions entry carries path, disposition, category, record, failed (one element per covering record, or no-record), conflicts and why; category3 carries findings, blocked and reassessments; inputs.classify_records entries carry the review, and inputs.record_base is present (R6.RECON.36) (positive)'",
+   "raw-evidence-missing: no evidence for case 'countercase: the same result with a dispositions entry whose failed is a flat list of condition names, or whose record is missing'",
+   "raw-evidence-missing: no evidence for case \"countercase: the JSON Schema checks a copy of the case 7 result with the carried site's resolution_validity changed to a value outside the enum\"",
+   "raw-evidence-missing: no evidence for case 'placement (R6.SYN.1, R6.SYN.3): the sole tracked site is a kind=definition on line 2 of papers/recon-enum-site.md, with pin and X holding the same three consecutive nonblank lines. The site is outside the edit list and every splice window, and its path has no term hits, context adjudication or HP record. M changes only the first line of the site path, leaving the site line unique and unchanged. On the separate untracked corpus path papers/recon-enum-deny.md, M replaces a neutral line 1 with \"Axiom Z is assumed.\" under the tree-scan line-level Z-premise deny profile. Each path has a reviewed no-splice reconciliation entry that meets the mechanical conditions. Retain the unmodified aggregate op C control-result.json and the fixture inputs specified in R6.RECON.36'",
+   "raw-evidence-missing: no evidence for case 'placement (R6.SYN.1, R6.SYN.3): the sole tracked site is a kind=definition on line 2 of papers/recon-enum-site.md, with pin and X holding the same three consecutive nonblank lines. The site is outside the edit list and every splice window, and its path has no term hits, context adjudication or HP record. M appends a blank line and an exact copy of the three-line block on the site path. On the separate untracked corpus path papers/recon-enum-deny.md, M replaces a neutral line 1 with \"Axiom Z is assumed.\" under the tree-scan line-level Z-premise deny profile. Each path has a reviewed no-splice reconciliation entry that meets the mechanical conditions. Retain the unmodified aggregate op C control-result.json and the fixture inputs specified in R6.RECON.36'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "RECON-FIELDS",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "RECON-OVERLAP",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case \"a category-2 path whose entry carries a resolution for the conflicting splice: its window is the conflicting context window at M, its resolved bytes contain the splice's approved new bytes exactly once, l equals the composition outside the window, scientific_effect names the splice with verdict no-effect, and the review accepts the resolution and the scientific_effect (positive)\"",
+   "raw-evidence-missing: no evidence for case 'countercase: the same entry without the resolution'",
+   "raw-evidence-missing: no evidence for case \"countercase: resolved bytes that do not contain the splice's new bytes\"",
+   "raw-evidence-missing: no evidence for case 'countercase: l differing from the composition outside the resolution window'",
+   "raw-evidence-missing: no evidence for case 'countercase: a resolution window other than the conflicting context window'",
+   "raw-evidence-missing: no evidence for case \"a category-2 path whose change on M rewrote a splice's span (its old bytes no longer occur at M), resolved by a reviewed resolution whose window occurs once at M and whose resolved bytes carry the new bytes once; RC4 to RC6 read on the window and RC9 outside it (positive)\"",
+   "raw-evidence-missing: no evidence for case 'countercase: a resolution window that occurs twice at M'",
+   "raw-evidence-missing: no evidence for case 'a splice whose H context window occurs twice at M (identical table rows), resolved through a writer-chosen window that occurs exactly once at M, confirmed by the review item (positive)'",
+   "raw-evidence-missing: no evidence for case 'countercase: a changed-span resolution whose writer-chosen window the review does not confirm (no review item that the window covers every changed byte and keeps or justifies each)'",
+   "raw-evidence-missing: no evidence for case \"countercase: a conflict on a retained site's line with a resolution offered for it (no resolution route)\"",
+   "raw-evidence-missing: no evidence for case 'countercase: scientific_effect that does not name the overlapped splice'",
+   "raw-evidence-missing: no evidence for case 'countercase: a review whose verdicts do not cover the resolution'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "RECON-SCHEMA",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "RECON-TRIAL",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case \"two drifted ledgered corpus paths with applying records; M's changes add text no profile matches (positive)\"",
+   "raw-evidence-missing: no evidence for case \"countercase: M's change adds, outside every context window, a sentence a deny profile matches\"",
+   "raw-evidence-missing: no evidence for case \"countercase: M's change adds an unclassified hit of a review profile with applies_to tree\"",
+   "raw-evidence-missing: no evidence for case 'countercase: M changes one file of a mirror pair and not the other (a run-level item naming the drifted file)'",
+   "raw-evidence-missing: no evidence for case 'countercase: M adds a second occurrence of a deny match that X already has once (multiplicity)'",
+   "raw-evidence-missing: no evidence for case 'countercase: M removes a literal that a pin of the configuration requires at X'",
+   "raw-evidence-missing: no evidence for case 'countercase: RT-L2 with every drifted path covered by an applying record and the reconciled-state trial failing'",
+   "raw-evidence-missing: no evidence for case \"a finding at X on a line that M's changes move (lines inserted above it): matched at the landing by its key, the line number excluded; no new finding (positive)\"",
+   "raw-evidence-missing: no evidence for case \"a finding resolved at X by a context adjudication, on a line that M's changes move with its relevant context unchanged: matched by its key, and the adjudication's condition holds on the landing content, so it keeps its resolution (positive)\"",
+   "raw-evidence-missing: no evidence for case \"countercase: a hit resolved at X by a context adjudication, whose line M moves and whose context M changes while the matched sentence stays the same: the adjudication's condition fails on the landing content and the resolution is not preserved\"",
+   "raw-evidence-missing: no evidence for case \"countercase (does not hold): a hit on a TABLE site whose meaning_context is true, resolved at X by a context adjudication, where M turns the neighbouring table rows into plain paragraphs and leaves the site's own line byte-identical: the structure and context hashes are computed at the landing and differ, so the adjudication does not hold, and R6.CTX.6 gives FAIL context-meaning-unverified\"",
+   "raw-evidence-missing: no evidence for case \"countercase: a hit resolved at X by an allow rule, moved unchanged into a context where the rule's context matcher fails: the resolution is not kept\"",
+   "raw-evidence-missing: no evidence for case \"countercase: a hit resolved at X by a hit classification whose line M duplicates: the record's uniqueness condition fails at the landing, so the original's resolution is not kept\"",
+   "raw-evidence-missing: no evidence for case 'countercase: a site resolved at X by an HP adjudication whose byte-identical line is not located at the landing (M edits, on another line, part of a sentence that overlaps the line, so that its window changes; the path is changed, and RC14 does not keep the line), so that its segment condition is not established'",
+   "raw-evidence-missing: no evidence for case \"a hit resolved at X by an allow rule, unchanged at the landing: its sentence and context, the rule's scope, literal, context matcher and deny precedence all hold there and the fingerprint is used once, so it keeps its resolution (positive)\"",
+   "raw-evidence-missing: no evidence for case 'a hit resolved at X by a hit classification whose line M moves with its window byte-identical, the window occurring exactly once at X and at the landing, the line unique in the landing tree and hit by the same profiles: it keeps its resolution (positive)'",
+   "raw-evidence-missing: no evidence for case 'a site resolved at X by an HP adjudication whose line RC14 keeps intact and whose bound context hashes hold at the landing: it keeps its resolution (positive)'",
+   "raw-evidence-missing: no evidence for case 'countercase (does not hold): the same TABLE construction for a site whose meaning_context is false: R6.CTX.6 gives REVIEW_REQUIRED context-structure-changed, unresolved at the landing'",
+   "raw-evidence-missing: no evidence for case \"countercase (cannot be established): a hit resolved at X by a context adjudication, where M adds a second copy of the site's line so that the site's position at the landing is not unique (R6.CTX.3, R6.ANCH.12, R6.ANCH.17) and its context cannot be computed: it fails closed\"",
+   "raw-evidence-missing: no evidence for case 'a hit held at X by a tracked site (not an HP site) that M moves with its region lines byte-identical, its whole-line occurrence count, context and structure unchanged: it keeps its hold (positive)'",
+   "raw-evidence-missing: no evidence for case 'countercase: a hit held at X by a tracked site whose region M edits outside every splice window: the region is located but its bytes differ, so the hold does not hold'",
+   "raw-evidence-missing: no evidence for case 'a hit resolved at X by a hit classification on a line of a path whose blob at the landing equals its blob at X: it keeps its resolution (positive)'",
+   "raw-evidence-missing: no evidence for case \"countercase (cannot be established): a hit held at X by a tracked site whose bytes M copies elsewhere in the file: the site's whole-line occurrence count at the landing differs from its count at X (R6.ANCH.17), so its position is not established and the hold is not kept\"",
+   "raw-evidence-missing: no evidence for case 'countercase (cannot be established): a hit resolved at X by a hit classification whose byte-identical line is not located at the landing (M edits, on another line, part of a sentence that overlaps the line, so that its window changes; the path is changed, and RC14 does not keep the line), so that its segment condition is not established'",
+   "raw-evidence-missing: no evidence for case 'countercase (does not hold): a site resolved at X by an HP adjudication whose line RC14 keeps intact and whose bound context M changes: a context hash computed at the landing differs'",
+   "raw-evidence-missing: no evidence for case \"a hit in an HP region resolved at X by an entry of the HP adjudication's hit_classifications, its line unique in the landing tree and in a path whose blob at the landing equals its blob at X: it keeps its resolution (positive)\"",
+   "raw-evidence-missing: no evidence for case \"countercase (does not hold): a hit in an HP region resolved at X by an entry of the HP adjudication's hit_classifications whose line M duplicates: the line is not unique at the landing\"",
+   "raw-evidence-missing: no evidence for case 'a pin postcondition that holds at X and at the landing, M leaving the pinned literal in its target: no item (positive)'",
+   "raw-evidence-missing: no evidence for case 'countercase: M adds a second copy of a sentence resolved at X by an allow rule: the fingerprint serves one sentence only, so the second instance is not resolved at the landing'",
+   "raw-evidence-missing: no evidence for case 'countercase (does not hold): an unadjudicated meaning_context site whose neighbouring line M changes while its own line is untouched: R6.CTX.6 decides the changed context at the landing'",
+   "raw-evidence-missing: no evidence for case 'a hit held at X by a tracked site in a drifted path, the site unmoved, its context, structure and whole-line occurrence count unchanged at the landing: it keeps its hold (positive)'",
+   "raw-evidence-missing: no evidence for case \"countercase (cannot be established): a hit in an HP region resolved at X by an entry of the HP adjudication's hit_classifications whose byte-identical line is not located at the landing (M edits, on another line, part of a sentence that overlaps the line, so that its window changes; the path is changed, and RC14 does not keep the line), so that the entry's segment condition is not established\"",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "REPRO-DOUBLE",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: double-run record: case record-1",
+   "raw-evidence-missing: double-run coverage: case coverage-1",
+   "raw-evidence-missing: double-run terms: case terms-1",
+   "raw-evidence-missing: double-run execution: case execution-1",
+   "raw-evidence-missing: double-run synthetic: case synthetic-1",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "REPRO-PYVER",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "RESOLUTION-SCHEMA",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "REVIEW-SCHEMA",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "RT-I7A",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "declarative-mismatch",
+   "status-actual-inconsistent"
+  ],
+  "details": [
+   "declarative-mismatch: case 'at X_rep (R6.EVID.8)' does not bind the fixed RT-I7A operands: the item7 candidate scan does not retain the complete H-ledger read scope",
+   "declarative-mismatch: case 'at X_rep (R6.EVID.8)': invariant representative_candidate does not hold (None)",
+   "declarative-mismatch: case 'at X_rep (R6.EVID.8)': invariant scanned_paths_within does not hold (None)",
+   "declarative-mismatch: case 'restored' does not bind the fixed RT-I7A operands: the item7 candidate scan does not retain the complete H-ledger read scope",
+   "declarative-mismatch: case 'restored' differs from the actual fixed clean scan",
+   "status-actual-inconsistent: runner PASS, the gate does not hold"
+  ]
+ },
+ {
+  "id": "RT-M",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "RT-SHIFT",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "RTL2-BIND",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: no evidence for case 'countercase: the same reconciled drift with a planted non-delegated REVIEW item that touches no reconciliation: a hit on a line unchanged across H, M and X, surfaced by a review profile present only in the countercase configuration, so that no path changes and no side change is added, and unclassified: the drift stays reconciled and the positive predicate (REVIEW_REQUIRED only from delegated classes) fails'",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "S11-7",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case 'item7-literal profile': classes_exact items = ['item7-literal-match', 'record-invalid'], expected ['item7-literal-match']",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "S1r",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case '': outcome 'FAIL', expected 'REVIEW_REQUIRED'",
+   "declarative-mismatch: case '': exit 20, expected 10",
+   "declarative-mismatch: case '': classes_exact items = ['record-invalid', 'rule-fingerprint-mismatch', 'rule-stale', 'unclassified'], expected ['rule-fingerprint-mismatch']",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "SUPERSEDES-RESOLVE",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "SW1",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "SW2",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "TT14",
+  "fixture_records": null,
+  "findings": [
+   "raw-evidence-missing",
+   "status-actual-inconsistent"
+  ],
+  "details": [
+   "raw-evidence-missing: case '': invariant evaluated_in not attested",
+   "status-actual-inconsistent: runner PASS, the gate does not hold"
+  ]
+ },
+ {
+  "id": "V3-countercontrol",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "declarative-mismatch",
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case '': outcome 'ERROR', expected 'FAIL'",
+   "declarative-mismatch: case '': exit 65, expected 20",
+   "raw-evidence-missing: case '': invariant {\"each_listed_line\": \"the 95 retired lines of sec. 0.3\", \"has\": {\"class\": \"unclassified\"}} not attested",
+   "raw-evidence-missing: case '': invariant retired_lines_count not attested",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "VD2-HP-SEARCH",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "VD3-CONTEXT",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ },
+ {
+  "id": "VD3-COUNT",
+  "fixture_records": null,
+  "findings": [
+   "missing-id"
+  ],
+  "details": [
+   "missing-id: no record"
+  ]
+ }
+]

@@ -1,0 +1,988 @@
+[
+ {
+  "id": "A10r",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A11r",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A1r",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A2r",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A3r",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A4r",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A5r",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A6r",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A7r",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A8r",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A9r",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "CHAIN-REFUSAL",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "G1",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "G2",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "G3",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "K1-GRAPH",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "L1",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "L2",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "L3",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "L4",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "M7",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "M8",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "M9",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N-W",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N10",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N11",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N12",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N13",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N14",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N15",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N16",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N16-file",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N17",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N18",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N18-record",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N3",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N3-config-route",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N4",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N5",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N6",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N7",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N8",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N9",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "R18",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "R19",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "REP-BUILD",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": [
+   "not-run: live REP-BUILD is due at the candidate F (Amendment 11); the three tool-acceptance fixture cases passed"
+  ]
+ },
+ {
+  "id": "RT-A",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-C",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-D",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-D-gr58",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-DR",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-DR3W",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-E",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-H0",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-I7",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-L",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-L2",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": [
+   "not-run: real drift and reconciliation are due at the retirement landing"
+  ]
+ },
+ {
+  "id": "RT-O9",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-O9-L2",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": [
+   "not-run: real drift and reconciliation are due at the retirement landing"
+  ]
+ },
+ {
+  "id": "RT-T",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-T0",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-X",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-1",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-10",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-11",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-12",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-13",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-14",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-2",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-2a",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-2b",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-2c",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-3",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-4",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-5",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-56",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-57a",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-57b",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-57c",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-57d",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58a-f",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58g",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58h",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58i",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58j",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58k",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-6",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-8",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-9",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S2r",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V1",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V10",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V11",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V12",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V13",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V14",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V15",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V16",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V17",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V18",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V19",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V2",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V20",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V21",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V22",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V23",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V24",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V25",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V26",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V27",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V27-glossary",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V3",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V4",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V5",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V6",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V7a",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V7b",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V7c",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V9",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB1",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB10",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB11",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB12",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB13",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB14",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB15",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB2",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB3",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB4",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB5",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB6",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB7",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB8",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB9",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "X1",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "Y8",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "Z9-STAGED",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "Z9g",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "Z9h",
+  "without_fixture": "FAIL",
+  "with_fixture": "PASS",
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "item11-T1p",
+  "without_fixture": "FAIL",
+  "with_fixture": "NOT RUN",
+  "findings": [],
+  "details": []
+ }
+]

@@ -1,0 +1,1673 @@
+{
+ "cases": [
+  {
+   "actual": "item2-coverage) exec python3 -I -S -B tools/ledger_coverage.py coverage \"$@\" --commit \"$X\" --check item2 --segment \"$E..$H\" --segment \"$H..$X=$F:$D/ledger.json\" --hp \"$F:$D/hp.json\" --classify \"$F:$A/records/gr58-hit-classification-v3.json\" --classify \"$F:$D/context-adjudications.json\" --classify \"$F:$D/hit-classifications.json\" ;;",
+   "attested": null,
+   "expected": "the retained workflow arm equals the adopted command with --check item2 after --commit",
+   "id": "ITEM2-CHECK/9",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "--check moved to the end": true,
+    "a --classify operand changed": true,
+    "a --classify operand dropped": true,
+    "an expansion unquoted": true,
+    "another check": true,
+    "no --check": true,
+    "two --classify operands reordered": true
+   },
+   "attested": null,
+   "expected": "each altered arm differs from the adopted command (I2-1 rejects it)",
+   "id": "ITEM2-CHECK/10",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "ok",
+    {
+     "blob_sha256": "f48b7953cf706368da0c817726637fc241872ff00de8f93d1710ef743a8ac06c",
+     "path": "syn/cls/a1-staging-class-v1.json"
+    }
+   ],
+   "attested": null,
+   "expected": "R6.EVID.8 snapshot S on the verified path B..S; the class tip resolved at S equals the landed class tip in M (path and digest): the role binding holds",
+   "id": "STAGING-ROLE-CHAIN/28",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "refused",
+    "the class tip resolved at S (syn/cls/a1-staging-class-v1.json) is not the landed class tip in M (syn/cls/a1-staging-class-v2.json)"
+   ],
+   "attested": null,
+   "expected": "M's landed class tip is newer than the tip at S: refused (the affected controls stay open)",
+   "id": "STAGING-ROLE-CHAIN/29",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "refused",
+    "the base B 21aa7b9f68db is not on the first-parent chain of 248600df9582"
+   ],
+   "attested": null,
+   "expected": "B is not on M's first-parent chain: the role binding cannot be verified (refused)",
+   "id": "STAGING-ROLE-CHAIN/30",
+   "status": "PASS"
+  },
+  {
+   "actual": "class: syn/cls/a1-staging-class-x.json added at 96af8614da44 is a second root (supersedes null)",
+   "attested": null,
+   "expected": "the snapshot S holds a second root in the class namespace: the bounded namespace check refuses it",
+   "id": "STAGING-ROLE-CHAIN/31",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    0,
+    null,
+    "PASS"
+   ],
+   "attested": null,
+   "expected": "the explicit known check on a valid configuration runs (no stop)",
+   "id": "ITEM2-CHECK/1",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    64,
+    null,
+    null
+   ],
+   "attested": null,
+   "expected": "no --check on a valid configuration: USAGE (exit 64)",
+   "id": "ITEM2-CHECK/2",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    64,
+    null,
+    null
+   ],
+   "attested": null,
+   "expected": "an unknown --check on a valid configuration: USAGE (exit 64)",
+   "id": "ITEM2-CHECK/3",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    64,
+    null,
+    null
+   ],
+   "attested": null,
+   "expected": "a repeated --check on a valid configuration: USAGE (exit 64)",
+   "id": "ITEM2-CHECK/4",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_INVALID",
+    "ERROR"
+   ],
+   "attested": null,
+   "expected": "a check carrying default_for: ERROR CONFIG_INVALID even with --check naming it",
+   "id": "ITEM2-CHECK/5",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_INVALID",
+    "ERROR"
+   ],
+   "attested": null,
+   "expected": "a check carrying default_for and no --check: ERROR CONFIG_INVALID (the default is not used)",
+   "id": "ITEM2-CHECK/6",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_INVALID",
+    "ERROR"
+   ],
+   "attested": null,
+   "expected": "a check without final_profiles: ERROR CONFIG_INVALID",
+   "id": "ITEM2-CHECK/7",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_INCONSISTENT",
+    "ERROR"
+   ],
+   "attested": null,
+   "expected": "two checks with one id: ERROR CONFIG_INCONSISTENT",
+   "id": "ITEM2-CHECK/8",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_HOLDS",
+    {
+     "S11-2a": []
+    }
+   ],
+   "attested": null,
+   "expected": "S11-2a evidence with --check item2 in both runs, the approved pins, the review set at E and review plus deny at the child, the planted mutation: the gate holds",
+   "id": "ITEM2-CHECK/11",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "the same substituted valid check (item7) in both invocations: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/12",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "a different reviewed configuration pin in the child run: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/13",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "a profile pattern pin differing from the approved pin: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/14",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "a review profile added to the evaluated set: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/15",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "a review profile omitted from the evaluated set at E: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/16",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "the deny scan missing at the child: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/17",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "a deny profile evaluated at exact E (no exemption): the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/18",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "the unmutated run substituted by a run on a commit other than E: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/19",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "the mutation recorded on another path than the planted one: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/20",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "the child changing a second path: the gate refuses S11-2a (raw-evidence-missing, no countable baseline)",
+   "id": "ITEM2-CHECK/21",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "no deny profile reported in either result, the child evaluated with the review set alone: refused (a missing deny scan is not a clean one)",
+   "id": "ITEM2-CHECK/24",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_HOLDS",
+    {
+     "S11-2a": []
+    }
+   ],
+   "attested": null,
+   "expected": "both runs name --config <stand-in>:P and carry P and S; F is --freeze and the commit under check; F's pin table lists P with S: GATE_HOLDS",
+   "id": "S11-2a-BIND-POS",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "other digest": [
+     "GATE_FAIL",
+     {
+      "S11-2a": [
+       "raw-evidence-missing",
+       "status-actual-inconsistent"
+      ]
+     }
+    ],
+    "other path": [
+     "GATE_FAIL",
+     {
+      "S11-2a": [
+       "raw-evidence-missing",
+       "status-actual-inconsistent"
+      ]
+     }
+    ]
+   },
+   "attested": null,
+   "expected": "both runs, argv and results alike, name another configuration (another path, or the same path with another digest): refused, raw-evidence-missing",
+   "id": "S11-2a-BOTH-ARMS-SUBST",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "a second configuration in another directory, listed beside it, used by the gate's --config and both runs: refused (outside the admitted record directory)",
+   "id": "S11-2a-DECOY-CONFIG",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "only the mutated run names another configuration: refused",
+   "id": "S11-2a-ONE-ARM-SUBST",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "the pin table lists P with another SHA-256: refused",
+   "id": "S11-2a-PIN-MISMATCH",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "P listed only in an earlier Record pins subsection: refused",
+   "id": "S11-2a-PIN-EARLIER-SUBSECTION",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "the last Record pins subsection lists P in two rows (both with S): refused",
+   "id": "S11-2a-PIN-TWO-ROWS",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "a later heading that is not Record pins carries a table listing P with S, while the last Record pins subsection does not list P: refused",
+   "id": "S11-2a-PIN-LATER-HEADING",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "both runs name a literal --config F':P and the gate's --freeze is F', a commit whose pin table lists P with S and which holds P, other than the commit under check: refused",
+   "id": "S11-2a-LITERAL-OTHER-FREEZE",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "no config": [
+     "GATE_FAIL",
+     {
+      "S11-2a": [
+       "raw-evidence-missing",
+       "status-actual-inconsistent"
+      ]
+     }
+    ],
+    "no freeze": [
+     "GATE_FAIL",
+     {
+      "S11-2a": [
+       "raw-evidence-missing",
+       "status-actual-inconsistent"
+      ]
+     }
+    ]
+   },
+   "attested": null,
+   "expected": "the gate run without --freeze, or without --config: refused",
+   "id": "S11-2a-NO-FREEZE",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "--freeze names a commit other than the commit under check whose pin table lists the configuration: refused",
+   "id": "S11-2a-WRONG-FREEZE",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "both runs name a stand-in whose parent is not the commit under check: refused",
+   "id": "S11-2a-STAND-IN-PARENT",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "both runs name a stand-in id derived from another blob: refused",
+   "id": "S11-2a-FORGED-STAND-IN",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2a": [
+      "raw-evidence-missing",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "the pin table lists P with S but F's tree does not hold P: refused",
+   "id": "S11-2a-P-ABSENT-AT-F",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "gate": "2820de2f52d4126b8b940f340fcc63f18b4f7c37",
+    "tool": "2820de2f52d4126b8b940f340fcc63f18b4f7c37"
+   },
+   "attested": null,
+   "expected": "the gate's standin(F, P, b) equals the id of the runner's in-memory stand-in for the same F, P and bytes",
+   "id": "S11-2a-STANDIN-MATCHES-TOOL",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "earlier only": {
+     "evaluate_release": false,
+     "s11_binding": false,
+     "tr5_release": false
+    },
+    "later non-pins table": {
+     "evaluate_release": false,
+     "s11_binding": false,
+     "tr5_release": false
+    },
+    "numbered": {
+     "evaluate_release": true,
+     "s11_binding": true,
+     "tr5_release": true
+    },
+    "unnumbered ##": {
+     "evaluate_release": false,
+     "s11_binding": false,
+     "tr5_release": false
+    },
+    "unnumbered ###": {
+     "evaluate_release": false,
+     "s11_binding": false,
+     "tr5_release": false
+    }
+   },
+   "attested": null,
+   "expected": "the TR5 release check holds at F whose last `### N.N Record pins` subsection lists the configuration, and agrees with the S11-2a binding; an unnumbered Record pins heading, a listing only in an earlier pins subsection, or one only in a later table that is not Record pins does not count",
+   "id": "TR5-RELEASE-PIN-HEADING",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "findings": [],
+    "release": true,
+    "verdict": "GATE_HOLDS"
+   },
+   "attested": null,
+   "expected": "at F listing the configuration in its last `### N.N Record pins` subsection, the release check holds and TR5 run with its evidence passes the gate",
+   "id": "TR5-REL-POS-RUN",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "findings": [
+     "status-not-allowed"
+    ],
+    "release": true,
+    "verdict": "GATE_FAIL"
+   },
+   "attested": null,
+   "expected": "the same F with TR5 recorded NOT RUN: the gate fails (status-not-allowed)",
+   "id": "TR5-REL-NOT-RUN",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "findings": [
+     "raw-evidence-missing",
+     "status-actual-inconsistent"
+    ],
+    "release": true,
+    "verdict": "GATE_FAIL"
+   },
+   "attested": null,
+   "expected": "the same F with TR5 recorded PASS and its evidence absent: the gate fails (raw-evidence-missing)",
+   "id": "TR5-REL-EVIDENCE-MISSING",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "config-absent-at-f": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "earlier-subsection-only": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "freeze-abbreviated": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "freeze-another-f": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "later-numbered-non-pins": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "no-freeze-or-config": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "numbered-h4": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "unnumbered-h2": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "unnumbered-h3": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "wrong-config-path": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    }
+   },
+   "attested": null,
+   "expected": "no --freeze/--config; --config naming another path; the configuration absent at F; listed only in an earlier pins subsection, under an unnumbered or #### heading, or in a later numbered heading that is not Record pins; --freeze abbreviated or naming another F' that does not list it: the release check does not hold and TR5 stays deferred",
+   "id": "TR5-REL-WRONG-BINDING",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "findings": [
+     "status-not-allowed"
+    ],
+    "release": true,
+    "s11_binding": false,
+    "verdict": "GATE_FAIL"
+   },
+   "attested": null,
+   "expected": "F lists the configuration with another SHA-256: RC_TR5 (a listing test) holds, so TR5 NOT RUN still fails the gate; the S11-2a binding refuses the same F",
+   "id": "TR5-REL-DIGEST-MISMATCH",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "findings": [],
+    "release": true,
+    "verdict": "GATE_HOLDS"
+   },
+   "attested": null,
+   "expected": "the configuration at the commit under check references a sec. 8.2 record with its SHA-256 and a review accepting exactly that blob: the release check holds and RT-T run with its evidence passes the gate",
+   "id": "RT-T-REL-POS-RUN",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "findings": [
+     "status-not-allowed"
+    ],
+    "release": true,
+    "verdict": "GATE_FAIL"
+   },
+   "attested": null,
+   "expected": "the same with RT-T recorded NOT RUN: the gate fails (status-not-allowed)",
+   "id": "RT-T-REL-NOT-RUN",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "findings": [
+     "raw-evidence-missing",
+     "status-actual-inconsistent"
+    ],
+    "release": true,
+    "verdict": "GATE_FAIL"
+   },
+   "attested": null,
+   "expected": "the same with RT-T recorded PASS and its evidence absent: the gate fails (raw-evidence-missing)",
+   "id": "RT-T-REL-EVIDENCE-MISSING",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "config-only-at-f": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "no-config-argument": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "not-a-sec82-kind": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "record-bytes-differ-from-listing-and-review": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "record-digest-mismatch": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "review-no-verdicts": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "review-not-listed": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "review-of-another-blob": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "review-rejects": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "review-wrong-schema": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    },
+    "wrong-config-path": {
+     "findings": [],
+     "release": false,
+     "verdict": "GATE_HOLDS"
+    }
+   },
+   "attested": null,
+   "expected": "no --config or another path; the record's SHA-256 differs from its listing (also where the listing and the review agree with each other); a kind outside sec. 8.2; a review of another blob, rejecting, without verdicts, of another schema, or not listed; the reviewed record referenced only at F and not at the commit under check: the release check does not hold and RT-T stays deferred",
+   "id": "RT-T-REL-INADMISSIBLE",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_HOLDS",
+    {
+     "S11-2b": []
+    }
+   ],
+   "attested": null,
+   "expected": "S11-2b run under --check item2: the gate holds",
+   "id": "ITEM2-CHECK/22",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "GATE_FAIL",
+    {
+     "S11-2b": [
+      "declarative-mismatch",
+      "status-actual-inconsistent"
+     ]
+    }
+   ],
+   "attested": null,
+   "expected": "S11-2b run under another check: the gate refuses it",
+   "id": "ITEM2-CHECK/23",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    0,
+    null,
+    "",
+    {
+     "base": "21aa7b9f68dbfe5d83373e2757e885ea623348d4",
+     "descriptor": {
+      "blob_sha256": "c6c5b0a0ef5e70ab90e5d51b6c551032cc9f9da96372d7e5b8ba41926a1c2c89",
+      "path": "syn/cfg/a1-staging-transition.json"
+     },
+     "prior": {
+      "freeze": null
+     },
+     "tips": {
+      "allow": {
+       "blob_sha256": "98b308d57070b6f72a574e7ac7fb8b00cfa4bb6eac77d67d5cb63a603d01c7b7",
+       "path": "syn/cfg/a1-staging-allow-root.json"
+      },
+      "class": {
+       "blob_sha256": "bb05182d92980842d22822920fcae75579d718b2844060520dc536a665b8b86c",
+       "path": "syn/cls/a1-staging-class-v2.json"
+      }
+     }
+    }
+   ],
+   "attested": null,
+   "expected": "B holds exactly the two roots; two appended successors; the configuration pins the exact class tip: admitted, the tip reported",
+   "id": "STAGING-ROLE-CHAIN/1",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    0,
+    null,
+    "",
+    {
+     "base": "21aa7b9f68dbfe5d83373e2757e885ea623348d4",
+     "descriptor": {
+      "blob_sha256": "c6c5b0a0ef5e70ab90e5d51b6c551032cc9f9da96372d7e5b8ba41926a1c2c89",
+      "path": "syn/cfg/a1-staging-transition.json"
+     },
+     "prior": {
+      "freeze": null
+     },
+     "tips": {
+      "allow": {
+       "blob_sha256": "98b308d57070b6f72a574e7ac7fb8b00cfa4bb6eac77d67d5cb63a603d01c7b7",
+       "path": "syn/cfg/a1-staging-allow-root.json"
+      },
+      "class": {
+       "blob_sha256": "bb05182d92980842d22822920fcae75579d718b2844060520dc536a665b8b86c",
+       "path": "syn/cls/a1-staging-class-v2.json"
+      }
+     }
+    }
+   ],
+   "attested": null,
+   "expected": "two successors appended in one commit, ordered by their exact references: admitted",
+   "id": "STAGING-ROLE-CHAIN/2",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the configuration pins syn/cls/a1-staging-class-v1.json, not the current class tip syn/cls/a1-staging-class-v2.json"
+   ],
+   "attested": null,
+   "expected": "the configuration pins the stale tip (the first successor): admission refused (ERROR CONFIG_UNREVIEWED, transition: not the current class tip)",
+   "id": "STAGING-ROLE-CHAIN/3",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the configuration pins syn/cls/a1-staging-class-root.json, not the current class tip syn/cls/a1-staging-class-v2.json"
+   ],
+   "attested": null,
+   "expected": "the configuration pins the root while successors exist: admission refused (ERROR CONFIG_UNREVIEWED, transition: not the current class tip)",
+   "id": "STAGING-ROLE-CHAIN/4",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class root: B holds ['syn/cls/a1-staging-class-other.json', 'syn/cls/a1-staging-class-root.json'] in the namespace, not exactly the root"
+   ],
+   "attested": null,
+   "expected": "B holds a second member in the class namespace: admission refused (ERROR CONFIG_UNREVIEWED, transition: not exactly the root)",
+   "id": "STAGING-ROLE-CHAIN/5",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class: syn/cls/a1-staging-class-x.json added at b6f07ef49824 is a second root (supersedes null)"
+   ],
+   "attested": null,
+   "expected": "a second root (supersedes null) appended after B: admission refused (ERROR CONFIG_UNREVIEWED, transition: second root)",
+   "id": "STAGING-ROLE-CHAIN/6",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class: syn/cls/a1-staging-class-fork.json added at 50cf57d9f36f does not extend the current tip syn/cls/a1-staging-class-v1.json by its exact path and blob"
+   ],
+   "attested": null,
+   "expected": "a fork: two successors of the root: admission refused (ERROR CONFIG_UNREVIEWED, transition: does not extend the current tip)",
+   "id": "STAGING-ROLE-CHAIN/7",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class: syn/cls/a1-staging-class-v4.json added at 3c3d5e5f5192 does not extend the current tip syn/cls/a1-staging-class-root.json by its exact path and blob"
+   ],
+   "attested": null,
+   "expected": "a successor naming the root's bytes at another path (reference path substitution): admission refused (ERROR CONFIG_UNREVIEWED, transition: does not extend the current tip)",
+   "id": "STAGING-ROLE-CHAIN/8",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class: syn/cls/a1-staging-class-root.json is deleted, renamed, rewritten or changed in mode at 9098540f82d3"
+   ],
+   "attested": null,
+   "expected": "the root deleted after B: admission refused (ERROR CONFIG_UNREVIEWED, transition: is deleted, renamed, rewritten)",
+   "id": "STAGING-ROLE-CHAIN/9",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class: syn/cls/a1-staging-class-v1.json is deleted, renamed, rewritten or changed in mode at 575d5bae10c2"
+   ],
+   "attested": null,
+   "expected": "a committed successor rewritten in place: admission refused (ERROR CONFIG_UNREVIEWED, transition: is deleted, renamed, rewritten)",
+   "id": "STAGING-ROLE-CHAIN/10",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class: syn/cls/a1-staging-class-v1.json is deleted, renamed, rewritten or changed in mode at 78f427ce3cac"
+   ],
+   "attested": null,
+   "expected": "a committed successor renamed (same bytes at a different path): admission refused (ERROR CONFIG_UNREVIEWED, transition: is deleted, renamed, rewritten)",
+   "id": "STAGING-ROLE-CHAIN/11",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class: syn/cls/a1-staging-class-link.json is not a regular file (mode 120000)"
+   ],
+   "attested": null,
+   "expected": "a non-regular namespace member: admission refused (ERROR CONFIG_UNREVIEWED, transition: is not a regular file)",
+   "id": "STAGING-ROLE-CHAIN/12",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class member syn/cls/a1-staging-class-bad.json is not json"
+   ],
+   "attested": null,
+   "expected": "a malformed namespace member: admission refused (ERROR CONFIG_UNREVIEWED, transition: is not json)",
+   "id": "STAGING-ROLE-CHAIN/13",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class: syn/cls/a1-staging-class-v5.json is not a oi-side-change-classes/1 record with record_id a1-staging-tool-landing"
+   ],
+   "attested": null,
+   "expected": "a successor reusing another (legacy) record id: admission refused (ERROR CONFIG_UNREVIEWED, transition: with record_id)",
+   "id": "STAGING-ROLE-CHAIN/14",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: class root: the root at B does not hash to the descriptor's pin"
+   ],
+   "attested": null,
+   "expected": "the descriptor names a root digest other than the root at B: admission refused (ERROR CONFIG_UNREVIEWED, transition: does not hash to the descriptor)",
+   "id": "STAGING-ROLE-CHAIN/15",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the base B 45038d03dba0 is not on the first-parent chain of 076caae729b5"
+   ],
+   "attested": null,
+   "expected": "the descriptor's base is not on F's first-parent chain (incomplete path): admission refused (ERROR CONFIG_UNREVIEWED, transition: not on the first-parent chain)",
+   "id": "STAGING-ROLE-CHAIN/16",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the custody archive is not at B with its pinned digest"
+   ],
+   "attested": null,
+   "expected": "the custody archive differs from its descriptor pin: admission refused (ERROR CONFIG_UNREVIEWED, transition: custody archive)",
+   "id": "STAGING-ROLE-CHAIN/17",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the transition descriptor does not have exactly the keys schema, base, custody, class_root, allow_root"
+   ],
+   "attested": null,
+   "expected": "a descriptor with an extra key: admission refused (ERROR CONFIG_UNREVIEWED, transition: exactly the keys)",
+   "id": "STAGING-ROLE-CHAIN/18",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the pin table does not bind both a1-staging-transition.json and a1-staging-prior.json"
+   ],
+   "attested": null,
+   "expected": "a namespace member pinned while the pin table omits the descriptor: refused",
+   "id": "STAGING-ROLE-CHAIN/19",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the pin table does not bind both a1-staging-transition.json and a1-staging-prior.json"
+   ],
+   "attested": null,
+   "expected": "the pin table omits the prior-freeze declaration: refused",
+   "id": "STAGING-ROLE-CHAIN/20",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    0,
+    null,
+    "",
+    {
+     "base": "21aa7b9f68dbfe5d83373e2757e885ea623348d4",
+     "descriptor": {
+      "blob_sha256": "c6c5b0a0ef5e70ab90e5d51b6c551032cc9f9da96372d7e5b8ba41926a1c2c89",
+      "path": "syn/cfg/a1-staging-transition.json"
+     },
+     "prior": {
+      "configuration_name": "config.json",
+      "configuration_sha256": "d6fa9b5668748e6e722cb09ef424b005b78275f7c0d8bed80aa79f6381d0bdb1",
+      "freeze": "294e74b7a29b5cf690e86290730a57cccd49dc17"
+     },
+     "tips": {
+      "allow": {
+       "blob_sha256": "98b308d57070b6f72a574e7ac7fb8b00cfa4bb6eac77d67d5cb63a603d01c7b7",
+       "path": "syn/cfg/a1-staging-allow-root.json"
+      },
+      "class": {
+       "blob_sha256": "bb05182d92980842d22822920fcae75579d718b2844060520dc536a665b8b86c",
+       "path": "syn/cls/a1-staging-class-v2.json"
+      }
+     }
+    }
+   ],
+   "attested": null,
+   "expected": "a later F extends the declared prior freeze on the first-parent path, the same descriptor bound there, the configuration unchanged: admitted",
+   "id": "STAGING-ROLE-CHAIN/21",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "run": [
+     65,
+     "CONFIG_UNREVIEWED",
+     "transition: the declared prior freeze e6c9c14b3cba is not a strict ancestor of F on the first-parent path from B"
+    ],
+    "sibling_admitted": [
+     0,
+     null,
+     ""
+    ]
+   },
+   "attested": null,
+   "expected": "the declared prior freeze is a sibling freeze descending from B with the same descriptor and configuration, not on F's first-parent path: refused as not a strict ancestor",
+   "id": "STAGING-ROLE-CHAIN/22",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    0,
+    null,
+    ""
+   ],
+   "attested": null,
+   "expected": "a null prior declaration after an earlier designation: admitted by the tool (the return to null is refused procedurally, by the owner decision and review)",
+   "id": "STAGING-ROLE-CHAIN/23",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "differs": [
+     65,
+     "CONFIG_UNREVIEWED",
+     "transition: the prior freeze does not bind the same transition descriptor"
+    ],
+    "same": [
+     0,
+     null,
+     ""
+    ]
+   },
+   "attested": null,
+   "expected": "the prior freeze binds a descriptor whose bytes differ from F's: refused",
+   "id": "STAGING-ROLE-CHAIN/24",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the configuration changed since the prior freeze but does not supersede the exact configuration it binds"
+   ],
+   "attested": null,
+   "expected": "the configuration changed since the prior freeze without superseding it: refused",
+   "id": "STAGING-ROLE-CHAIN/25",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "transition: the tool-landing class pin syn/other-classes/classes.json is not the current class tip syn/cls/a1-staging-class-v1.json"
+   ],
+   "attested": null,
+   "expected": "while the transition is in play, a tool-landing class record outside the namespace pinned by the configuration: refused (the role pin is the class tip)",
+   "id": "STAGING-ROLE-CHAIN/27",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "verification/audits/foundations/ledger-coverage-tool-20261123/records/a1-staging-class-root.json",
+    "verification/audits/foundations/a1exit-deletion-20261121/a1-staging-allow-root.json"
+   ],
+   "attested": null,
+   "expected": "the tool's own selectors name fixed namespaces, root paths and record ids, and no configuration field or option chooses them",
+   "id": "STAGING-ROLE-CHAIN/26",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    0,
+    null,
+    ""
+   ],
+   "attested": null,
+   "expected": "the pin table binds the configuration, its one ordinary review and the transition metadata: admitted",
+   "id": "STAGING-CONFIG-REVIEWS/1",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "2 ordinary reviews of the configuration in the pin table, not one"
+   ],
+   "attested": null,
+   "expected": "a duplicate ordinary review of the configuration in the pin table: refused",
+   "id": "STAGING-CONFIG-REVIEWS/2",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "no review record of the configuration is listed in the pin table of syn/cfg/PREREG.md"
+   ],
+   "attested": null,
+   "expected": "the configuration's review present beside it but omitted from the pin table: refused (no file is discovered outside the table)",
+   "id": "STAGING-CONFIG-REVIEWS/3",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_INVALID",
+    "the configuration's records reference a review of the configuration itself: syn/cfg/self.review.json"
+   ],
+   "attested": null,
+   "expected": "the configuration's records reference a widening review of the configuration itself: ERROR CONFIG_INVALID",
+   "id": "STAGING-CONFIG-REVIEWS/4",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_INVALID",
+    "the configuration's records reference a review of the configuration itself: syn/elsewhere/self.review.json"
+   ],
+   "attested": null,
+   "expected": "the configuration's records reference a review of the configuration lying outside the pin table: ERROR CONFIG_INVALID",
+   "id": "STAGING-CONFIG-REVIEWS/11",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_INVALID",
+    "record syn/cfg/a1-staging-transition.json has a kind this design does not define: 'oi-a1-staging-transition/1'"
+   ],
+   "attested": null,
+   "expected": "the frozen transition descriptor used as a record of the configuration: ERROR CONFIG_INVALID (control metadata admits no record or review)",
+   "id": "STAGING-CONFIG-REVIEWS/5",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    0,
+    null,
+    ""
+   ],
+   "attested": null,
+   "expected": "a widening configuration with one widening review in the pin table naming the exact new and old configurations: admitted",
+   "id": "STAGING-CONFIG-REVIEWS/7",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "widening without a widening review: changed corpus"
+   ],
+   "attested": null,
+   "expected": "the widening configuration without a widening review: refused",
+   "id": "STAGING-CONFIG-REVIEWS/8",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "more than one widening review of the configuration in the pin table"
+   ],
+   "attested": null,
+   "expected": "two widening reviews of the configuration in the pin table: refused",
+   "id": "STAGING-CONFIG-REVIEWS/9",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    65,
+    "CONFIG_UNREVIEWED",
+    "widening without a widening review: changed corpus"
+   ],
+   "attested": null,
+   "expected": "the widening review names the old configuration's bytes at another path: refused",
+   "id": "STAGING-CONFIG-REVIEWS/10",
+   "status": "PASS"
+  },
+  {
+   "actual": [],
+   "attested": null,
+   "expected": "the designated root, a distinct widening reviewer, replaces explicitly null, an accept verdict for every initial allow rule: no problem",
+   "id": "STAGING-FIRST-ALLOW/1",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the designated root's widening review does not carry replaces: null"
+   ],
+   "attested": null,
+   "expected": "replaces omitted on the designated root: refused",
+   "id": "STAGING-FIRST-ALLOW/2",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the designated root's widening review does not carry replaces: null"
+   ],
+   "attested": null,
+   "expected": "replaces non-null on the designated root (an invented predecessor): refused",
+   "id": "STAGING-FIRST-ALLOW/3",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: replaces is null outside the designated root"
+   ],
+   "attested": null,
+   "expected": "replaces null on a record that is not the designated root: refused",
+   "id": "STAGING-FIRST-ALLOW/4",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: replaces is null outside the designated root"
+   ],
+   "attested": null,
+   "expected": "replaces null on an ordinary widening successor: refused",
+   "id": "STAGING-FIRST-ALLOW/5",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the reviewer is the same identity as a party it must be independent of"
+   ],
+   "attested": null,
+   "expected": "the widening reviewer is the ordinary reviewer: refused",
+   "id": "STAGING-FIRST-ALLOW/6",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the reviewer is the same identity as a party it must be independent of"
+   ],
+   "attested": null,
+   "expected": "the widening reviewer is the writer: refused",
+   "id": "STAGING-FIRST-ALLOW/7",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: names the reviewed blob at another path; revision does not hold the reviewed bytes"
+   ],
+   "attested": null,
+   "expected": "the reviewed reference names the root's bytes at another path: refused",
+   "id": "STAGING-FIRST-ALLOW/8",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "no widening review names the superseding blob"
+   ],
+   "attested": null,
+   "expected": "the reviewed digest differs: refused",
+   "id": "STAGING-FIRST-ALLOW/9",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: verdicts do not accept every changed item (W1-b:new allow rule without supersedes)"
+   ],
+   "attested": null,
+   "expected": "one initial allow rule has no verdict: refused",
+   "id": "STAGING-FIRST-ALLOW/10",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: verdicts do not accept every changed item (W1-b:new allow rule without supersedes)"
+   ],
+   "attested": null,
+   "expected": "one verdict is not accept: refused",
+   "id": "STAGING-FIRST-ALLOW/11",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "no widening review names the superseding blob"
+   ],
+   "attested": null,
+   "expected": "no widening review: refused",
+   "id": "STAGING-FIRST-ALLOW/12",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: does not name the record it replaces by path and blob"
+   ],
+   "attested": null,
+   "expected": "a successor whose widening review names the predecessor's bytes at a wrong path: refused",
+   "id": "STAGING-FIRST-ALLOW/13",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the reviewer is the same identity as a party it must be independent of"
+   ],
+   "attested": null,
+   "expected": "the widening reviewer is the writer respelled: refused",
+   "id": "S2-ROOT-ROLES/widening-respells-writer",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the reviewer is the same identity as a party it must be independent of"
+   ],
+   "attested": null,
+   "expected": "the widening reviewer is the ordinary reviewer respelled: refused",
+   "id": "S2-ROOT-ROLES/widening-respells-ordinary",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: an ordinary reviewer declares a dependency on the widening reviewer"
+   ],
+   "attested": null,
+   "expected": "the ordinary reviewer declares a dependency on the widening reviewer: refused",
+   "id": "S2-ROOT-ROLES/ordinary-on-widening",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the independence declaration names a party the reviewer must be independent of"
+   ],
+   "attested": null,
+   "expected": "the widening reviewer declares a dependency on the writer: refused",
+   "id": "S2-ROOT-ROLES/widening-on-writer",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the independence declaration names a party the reviewer must be independent of"
+   ],
+   "attested": null,
+   "expected": "the widening reviewer declares a dependency on the ordinary reviewer: refused",
+   "id": "S2-ROOT-ROLES/widening-on-ordinary",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: the independence declaration is missing or malformed"
+   ],
+   "attested": null,
+   "expected": "the widening review carries no independence declaration: refused",
+   "id": "S2-ROOT-ROLES/widening-undeclared",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "distinct widening reviewer": [],
+    "the second ordinary reviewer respelled": [
+     "widening review syn/cfg/w.json: the reviewer is the same identity as a party it must be independent of"
+    ]
+   },
+   "attested": null,
+   "expected": "two ordinary reviews; the widening reviewer the second ordinary reviewer respelled: refused; a widening reviewer distinct from both: no problem",
+   "id": "S2-ROOT-ROLES/widening-respells-second-ordinary",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "widening review syn/cfg/w.json: a widening review of a record without a predecessor outside the designated root"
+   ],
+   "attested": null,
+   "expected": "a root that is not the designated root, its widening review omitting replaces: refused (R6.RECON.31; no predecessor can be named)",
+   "id": "STAGING-FIRST-ALLOW/15",
+   "status": "PASS"
+  },
+  {
+   "actual": [],
+   "attested": null,
+   "expected": "an ordinary successor's widening review naming the exact predecessor: no problem",
+   "id": "STAGING-FIRST-ALLOW/14",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "dup": [
+     [
+      20,
+      null,
+      ""
+     ],
+     [
+      "widening without a valid widening review (syn-allow-1:new allow rule without supersedes): widening review syn/cfg/allow-root.widening.json: an item has more than one verdict"
+     ]
+    ],
+    "ok": [
+     [
+      0,
+      null,
+      ""
+     ],
+     [],
+     {
+      "blob_sha256": "82cc9f397b9536f304187ad4fad351fd25d94c1252bf42b9faea609fb6a6787a",
+      "path": "syn/cfg/a1-staging-allow-root.json"
+     }
+    ]
+   },
+   "attested": null,
+   "expected": "on the ordinary admission path, the designated allow root pinned as a rule file with its ordinary review and a widening review (replaces: null) covering each initial allow rule once: admitted, the root not record-invalid; the same widening review listing an item twice: the root is record-invalid (more than one verdict)",
+   "id": "STAGING-FIRST-ALLOW/16",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    null,
+    [
+     "plan/config.json",
+     "plan/config.widen.json",
+     "plan/config.json"
+    ],
+    [
+     "rec/cls-root.json",
+     "plan/transition.json",
+     "rec/cls-root.json"
+    ],
+    [
+     "rec/cls-root.json",
+     "rec/cls-root.review.json",
+     "rec/cls-root.json"
+    ],
+    [
+     "plan/config.json",
+     "rec/cls-root.json",
+     "plan/config.json"
+    ]
+   ],
+   "attested": null,
+   "expected": "the dependency-ordered layout (custody and tool, then class and allow roots, their reviews and the descriptor, the configuration, its own reviews, the external pin table) has no cycle; the configuration naming its own widening review, and a class pin of the descriptor, its review or the configuration, each give a cycle (K1-GRAPH)",
+   "id": "STAGING-CONFIG-REVIEWS/6",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "admitted": true,
+    "exit": 0,
+    "record_invalid": false
+   },
+   "attested": null,
+   "expected": "revision is REV's base M, which admits the reviewed bytes in REV",
+   "id": "A10-REV-BASE",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "admitted": false,
+    "exit": 20,
+    "record_invalid": true
+   },
+   "attested": null,
+   "expected": "an earlier ancestor of M does not qualify",
+   "id": "A10-REV-ANCESTOR",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "abbreviated base": {
+     "admitted": false,
+     "exit": 20,
+     "record_invalid": true
+    },
+    "no revision": {
+     "admitted": false,
+     "exit": 20,
+     "record_invalid": true
+    },
+    "sibling with reviewed bytes": {
+     "admitted": false,
+     "exit": 20,
+     "record_invalid": true
+    }
+   },
+   "attested": null,
+   "expected": "a sibling, missing revision and abbreviated base do not qualify",
+   "id": "A10-REV-OTHER",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "M0": {
+     "admitted": true,
+     "exit": 10,
+     "record_invalid": false
+    },
+    "predicted M": {
+     "admitted": false,
+     "exit": 20,
+     "record_invalid": true
+    }
+   },
+   "attested": null,
+   "expected": "M0 qualifies and predicted M does not",
+   "id": "A10-REV-PREDICTED",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "admitted": false,
+    "exit": 20,
+    "record_invalid": true
+   },
+   "attested": null,
+   "expected": "the record at REV must match the reviewed digest",
+   "id": "A10-REV-BYTES",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "mutant": {
+     "admitted": true,
+     "exit": 0,
+     "record_invalid": false
+    },
+    "rule": {
+     "admitted": false,
+     "exit": 20,
+     "record_invalid": true
+    }
+   },
+   "attested": null,
+   "expected": "accepting any reachable revision makes the ancestor control fail",
+   "id": "A10-REV-MUTANT",
+   "status": "PASS"
+  }
+ ],
+ "schema": "oi-local-controls/1",
+ "suite": "staging"
+}

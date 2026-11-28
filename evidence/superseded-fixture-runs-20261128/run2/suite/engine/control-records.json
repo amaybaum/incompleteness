@@ -1,0 +1,1022 @@
+{
+ "job": "engine-self-test",
+ "records": [
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/ANCH-OVERRIDE",
+   "id": "ANCH-OVERRIDE",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/CLASS-PIN-TARGET",
+   "id": "CLASS-PIN-TARGET",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/CLASS-PROV-AMBIGUOUS",
+   "id": "CLASS-PROV-AMBIGUOUS",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/CLASS-RECORD-CHECKS",
+   "id": "CLASS-RECORD-CHECKS",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/CLASS-RETAINED",
+   "id": "CLASS-RETAINED",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/CLASS-SCHEMA",
+   "id": "CLASS-SCHEMA",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/CLASS-UNLEDGERED",
+   "id": "CLASS-UNLEDGERED",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/LC-1",
+   "id": "LC-1",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/LC-2",
+   "id": "LC-2",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/LC-3",
+   "id": "LC-3",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/LC-4",
+   "id": "LC-4",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/LC-5",
+   "id": "LC-5",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/LC-6",
+   "id": "LC-6",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/OUT-FROZEN",
+   "id": "OUT-FROZEN",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": {
+     "items": [
+      [
+       "missing",
+       "4a1096da..f74a4379"
+      ]
+     ],
+     "state": "unresolved"
+    },
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/PIPE-UNRESOLVED",
+   "id": "PIPE-UNRESOLVED",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": {
+     "context_and_hit_orphan": true,
+     "duplicate": true,
+     "hp_orphan": true,
+     "operation_d_hit_orphan": true,
+     "out_of_scope": true,
+     "positive": true
+    },
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/RECLINT-ORPHAN",
+   "id": "RECLINT-ORPHAN",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/RECON-CATEGORY",
+   "id": "RECON-CATEGORY",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": {
+     "failed": {
+      "M adds a second copy of a splice's context window elsewhere in the file": [
+       "RC1",
+       "RC14",
+       "RC2",
+       "RC4",
+       "RC6",
+       "RC7",
+       "RC9"
+      ],
+      "M changes a byte of a sentence (splitter version 2) that overlaps a splice's span, on another line": [
+       "RC14"
+      ],
+      "M changes a byte of the line holding a splice, outside the splice's span": [
+       "RC14"
+      ],
+      "M changes the bytes of a splice's span and the old bytes occur once elsewhere at M": [
+       "RC14"
+      ],
+      "M changes the line of a retained site of the path": [
+       "RC14"
+      ]
+     }
+    },
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/RECON-CONFLICT",
+   "id": "RECON-CONFLICT",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": [
+     [],
+     [
+      "RC7",
+      "RC9"
+     ],
+     [
+      "RC8"
+     ],
+     [
+      "RC13"
+     ],
+     []
+    ],
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/RECON-CORPUS",
+   "id": "RECON-CORPUS",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": {
+     "dispositions": [
+      [
+       "notes/a.md",
+       "base-drift",
+       false,
+       null
+      ],
+      [
+       "notes/b.md",
+       "base-drift",
+       false,
+       null
+      ],
+      [
+       "notes/c.md",
+       "base-drift",
+       false,
+       "no admitted record covers the path"
+      ]
+     ],
+     "extra": [
+      "disposition for an unchanged path"
+     ],
+     "missing": [
+      "missing disposition"
+     ]
+    },
+    "value": false
+   },
+   "evidence": "evidence/engine-self-test/RECON-ENUM",
+   "id": "RECON-ENUM",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "FAIL"
+  },
+  {
+   "actual": {
+    "detail": [
+     [],
+     [],
+     [
+      "base-drift"
+     ],
+     [
+      "base-drift"
+     ],
+     [
+      "base-drift",
+      "side-change-unclassified"
+     ]
+    ],
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/RECON-MULTI",
+   "id": "RECON-MULTI",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": false
+   },
+   "evidence": "evidence/engine-self-test/RECON-OVERLAP",
+   "id": "RECON-OVERLAP",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "FAIL"
+  },
+  {
+   "actual": {
+    "detail": [
+     [
+      "RC14"
+     ],
+     [
+      "RC14"
+     ],
+     [
+      "RC14"
+     ],
+     [],
+     []
+    ],
+    "value": true
+   },
+   "evidence": "evidence/engine-self-test/RECON-RETAINED",
+   "id": "RECON-RETAINED",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "detail": null,
+    "value": false
+   },
+   "evidence": "evidence/engine-self-test/RECON-TRIAL",
+   "id": "RECON-TRIAL",
+   "predicate": "the boolean computed for this id in adapters/engine_controls.py",
+   "status": "FAIL"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U1",
+   "id": "U1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U10",
+   "id": "U10",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U11",
+   "id": "U11",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U12",
+   "id": "U12",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U14",
+   "id": "U14",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U2",
+   "id": "U2",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U3",
+   "id": "U3",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U4",
+   "id": "U4",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U5",
+   "id": "U5",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U6",
+   "id": "U6",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U7",
+   "id": "U7",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U8",
+   "id": "U8",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/U9",
+   "id": "U9",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/M1",
+   "id": "M1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/M11",
+   "id": "M11",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/M2",
+   "id": "M2",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/M3",
+   "id": "M3",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/M4",
+   "id": "M4",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/M5",
+   "id": "M5",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/M6",
+   "id": "M6",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K1",
+   "id": "K1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K10",
+   "id": "K10",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K2",
+   "id": "K2",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K3",
+   "id": "K3",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K4",
+   "id": "K4",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K5",
+   "id": "K5",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K6",
+   "id": "K6",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K7",
+   "id": "K7",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K8",
+   "id": "K8",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/K9",
+   "id": "K9",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/B1",
+   "id": "B1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/B2",
+   "id": "B2",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/B3",
+   "id": "B3",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/B4",
+   "id": "B4",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/B5",
+   "id": "B5",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/B6",
+   "id": "B6",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/H1",
+   "id": "H1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/H2",
+   "id": "H2",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/H3",
+   "id": "H3",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/H4",
+   "id": "H4",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/H5",
+   "id": "H5",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/H6",
+   "id": "H6",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/H7",
+   "id": "H7",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/O1",
+   "id": "O1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/O2",
+   "id": "O2",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/O3",
+   "id": "O3",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/O5",
+   "id": "O5",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/O6",
+   "id": "O6",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/O7",
+   "id": "O7",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/O8",
+   "id": "O8",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/O9",
+   "id": "O9",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/N1",
+   "id": "N1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/N2",
+   "id": "N2",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/R15",
+   "id": "R15",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/R18-engine",
+   "id": "R18-engine",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/R19-engine",
+   "id": "R19-engine",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/R8-S6",
+   "id": "R8-S6",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RL",
+   "id": "RL",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT1",
+   "id": "TT1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT10",
+   "id": "TT10",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT11",
+   "id": "TT11",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT12",
+   "id": "TT12",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT13",
+   "id": "TT13",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT14",
+   "id": "TT14",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT2",
+   "id": "TT2",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT3",
+   "id": "TT3",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT4",
+   "id": "TT4",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT5",
+   "id": "TT5",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT6",
+   "id": "TT6",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT7",
+   "id": "TT7",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT8",
+   "id": "TT8",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/TT9",
+   "id": "TT9",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/A5r-generic",
+   "id": "A5r-generic",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-A1r",
+   "id": "E-A1r",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-A2r",
+   "id": "E-A2r",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-A3r",
+   "id": "E-A3r",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-A6r",
+   "id": "E-A6r",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-A8r",
+   "id": "E-A8r",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-L1",
+   "id": "E-L1",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-L3",
+   "id": "E-L3",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-S1r",
+   "id": "E-S1r",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/E-S2r",
+   "id": "E-S2r",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/lint-ok",
+   "id": "lint-ok",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/rule-negative",
+   "id": "rule-negative",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C10",
+   "id": "RB-C10",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C11",
+   "id": "RB-C11",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C4",
+   "id": "RB-C4",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C4b",
+   "id": "RB-C4b",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C4c",
+   "id": "RB-C4c",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C4d",
+   "id": "RB-C4d",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C4e",
+   "id": "RB-C4e",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C5",
+   "id": "RB-C5",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C5b",
+   "id": "RB-C5b",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C7",
+   "id": "RB-C7",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C7b",
+   "id": "RB-C7b",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/engine-self-test/RB-C8",
+   "id": "RB-C8",
+   "predicate": "the boolean computed for this id in engine/controls_engine.py",
+   "status": "PASS"
+  }
+ ],
+ "schema": "oi-control-records/1"
+}

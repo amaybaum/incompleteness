@@ -1,0 +1,43 @@
+	Command being timed: "env F=c6759f069f9923d7f44e76b8b38394e1e14cb100 CFG=verification/audits/foundations/a1exit-deletion-20261121/retirement-config.json OUTCFG=<records>/v1-fixture/run1/suite/../staged-config.json python3 -I -S -B -c 
+import sys, os, stat, json, hashlib, subprocess, re
+F, C = os.environ["F"], os.environ["CFG"]
+if not re.fullmatch("[0-9a-f]{40}", F) or not C: sys.exit("SUITE GUARD FAIL F/CFG")
+r = subprocess.run(["git", "--no-replace-objects", "cat-file", "blob", F + ":" + C], capture_output=True)
+if r.returncode: sys.exit("SUITE GUARD FAIL the configuration is not readable at F")
+pins = dict((e["path"], e["blob_sha256"]) for e in json.loads(r.stdout)["tool"]["files"])
+seen = {}
+def walk(p):
+    st = os.lstat(p)
+    if stat.S_ISDIR(st.st_mode):
+        for n in sorted(os.listdir(p)): walk(p + "/" + n)
+    elif stat.S_ISREG(st.st_mode):
+        seen[p] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    else: sys.exit("SUITE GUARD FAIL non-regular " + p)
+walk("tools/ledger_coverage.py"); walk("tools/ledger_coverage")
+if not pins or set(seen) != set(pins): sys.exit("SUITE GUARD FAIL path set differs %r" % sorted(set(seen) ^ set(pins)))
+bad = [p for p in pins if seen[p] != pins[p]]
+if bad: sys.exit("SUITE GUARD FAIL sha256 differs %r" % bad)
+open(os.environ["OUTCFG"], "wb").write(r.stdout)
+print("SUITE GUARD OK %d files" % len(seen))"
+	User time (seconds): 0.02
+	System time (seconds): 0.01
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 14784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2060
+	Voluntary context switches: 5
+	Involuntary context switches: 8
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

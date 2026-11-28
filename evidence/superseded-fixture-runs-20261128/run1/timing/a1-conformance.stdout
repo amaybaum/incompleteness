@@ -1,0 +1,9 @@
+{"FAIL": 8, "PASS": 39}
+FAIL N3-config-route {"exit": 65, "items": [], "stop": "ledger path differs from the configuration", "compositions": null}
+FAIL S11-56 {"tool": null, "P": {"register": 0, "register-caps": 0, "infinity": 0}, "row5": [64, null], "row6": [64, null]}
+FAIL WB1 {"ch19": ["REVIEW_REQUIRED"], "full": ["REVIEW_REQUIRED"], "items": ["unclassified", "unclassified"]}
+FAIL WB13 {"items": ["unclassified"], "hit": ["REVIEW_REQUIRED"], "stale": []}
+FAIL WB14 [{"fingerprinted": ["unclassified"], "later": ["rule-negative-match"]}, {"fingerprinted": ["unclassified"], "later": ["rule-negative-match"]}]
+FAIL WB3 {"copy": ["rule-negative-match"], "original": ["unclassified"]}
+FAIL WB8 {"items": ["unclassified"], "hit": ["REVIEW_REQUIRED"]}
+FAIL WB9 {"later": ["rule-negative-match"], "fingerprinted": ["unclassified"]}

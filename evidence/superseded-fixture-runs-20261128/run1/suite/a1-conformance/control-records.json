@@ -1,0 +1,752 @@
+{
+ "job": "a1-conformance",
+ "records": [
+  {
+   "actual": {
+    "X_rep": "2cc9395edb598849e2ca551401ff07e761add884",
+    "classes": [
+     "base-drift",
+     "landing-conflict-unresolved",
+     "record-invalid"
+    ],
+    "composed": "86d79863821f3f8cdad86771008b2df89fd1961a",
+    "l_blob": "9f4fc3e830707c90ffc105842d26d5b51f01760b",
+    "m_blob": "6b1280fa92fa30e36555e9afd30cc0d6e992f5bb",
+    "scope": {
+     "outside_scope": [],
+     "paths": [
+      "AGENTS.md"
+     ],
+     "read_at_X_rep": 1
+    },
+    "x_blob": "9f4fc3e830707c90ffc105842d26d5b51f01760b"
+   },
+   "evidence": "evidence/a1-conformance/N10",
+   "id": "N10",
+   "predicate": "the composed blob is 86d79863, the landing blob is 9f4fc3e8 and both failures name AGENTS.md",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "X_rep": "2cc9395edb598849e2ca551401ff07e761add884",
+    "classes": [],
+    "composed": "86d79863821f3f8cdad86771008b2df89fd1961a",
+    "items": [],
+    "l_blob": "86d79863821f3f8cdad86771008b2df89fd1961a",
+    "m_blob": "6b1280fa92fa30e36555e9afd30cc0d6e992f5bb",
+    "scope": {
+     "outside_scope": [],
+     "paths": [
+      "AGENTS.md"
+     ],
+     "read_at_X_rep": 1
+    },
+    "x_blob": "9f4fc3e830707c90ffc105842d26d5b51f01760b"
+   },
+   "evidence": "evidence/a1-conformance/N11",
+   "id": "N11",
+   "predicate": "the landing blob is 86d79863 and no item names AGENTS.md",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "evaluated": [
+     "RC13",
+     "RC1",
+     "RC3"
+    ],
+    "failed": [
+     "RC13",
+     "RC1",
+     "RC3"
+    ],
+    "stop": null
+   },
+   "evidence": "evidence/a1-conformance/N12",
+   "id": "N12",
+   "predicate": "the execution's failed conditions include RC3, with base-drift for the path; the direct evaluation agrees",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC1",
+     "RC2",
+     "RC4",
+     "RC5",
+     "RC7",
+     "RC9"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N13",
+   "id": "N13",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC5",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC6"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N14",
+   "id": "N14",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC6",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC8"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N15",
+   "id": "N15",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC8",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC10",
+     "RC11"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N16",
+   "id": "N16",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC10",
+   "status": "PASS"
+  },
+  {
+   "actual": "papers/Complexity.md",
+   "evidence": "evidence/a1-conformance/N16-file",
+   "id": "N16-file",
+   "predicate": "base-drift for that file",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC11"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N17",
+   "id": "N17",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC11",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC12"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N18",
+   "id": "N18",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC12",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "base-drift",
+    "record-invalid"
+   ],
+   "evidence": "evidence/a1-conformance/N18-record",
+   "id": "N18-record",
+   "predicate": "a record-invalid item",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "failed": [],
+    "items": [],
+    "record_invalid": [],
+    "x_identity": {
+     "identical": true,
+     "with": 27,
+     "without": 27
+    }
+   },
+   "evidence": "evidence/a1-conformance/N3",
+   "id": "N3",
+   "predicate": "no item for AGENTS.md at M (RC1-RC13 hold), no record-invalid, and the with/without items on X are identical",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "compositions": null,
+    "exit": 65,
+    "items": [],
+    "stop": "ledger path differs from the configuration"
+   },
+   "evidence": "evidence/a1-conformance/N3-config-route",
+   "id": "N3-config-route",
+   "predicate": "op C (harness) gives no item naming AGENTS.md and records the composition 86d79863...",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC13"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N4",
+   "id": "N4",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC13",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC1",
+     "RC2",
+     "RC7"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N5",
+   "id": "N5",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC1",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC9"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N6",
+   "id": "N6",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC9",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC2"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N7",
+   "id": "N7",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC2",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC1",
+     "RC2",
+     "RC4",
+     "RC6",
+     "RC7",
+     "RC9",
+     "RC14"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N8",
+   "id": "N8",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC4",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "base_drift": true,
+    "failed": [
+     "RC7"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/N9",
+   "id": "N9",
+   "predicate": "the record does not apply: base-drift for AGENTS.md, and the failed conditions include RC7",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "drift_fail": true,
+    "workflow": ".github/workflows/a1exit-trial-verify.yml",
+    "workflow_review": true
+   },
+   "evidence": "evidence/a1-conformance/R18",
+   "id": "R18",
+   "predicate": "REVIEW_REQUIRED side-change-unclassified at the workflow and FAIL base-drift",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "differing_blob": [
+     "tools/ledger_coverage/listed.py"
+    ],
+    "restored": [],
+    "unlisted": [
+     "tools/ledger_coverage/extra.py"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/R19",
+   "id": "R19",
+   "predicate": "side-change-unclassified for the unlisted path, and separately for the listed path; none when the listed path matches its pin",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "P": {
+     "infinity": 0,
+     "register": 0,
+     "register-caps": 0
+    },
+    "row5": [
+     64,
+     null
+    ],
+    "row6": [
+     64,
+     null
+    ],
+    "tool": null
+   },
+   "evidence": "evidence/a1-conformance/S11-56",
+   "id": "S11-56",
+   "predicate": "the tool's per-edit counts equal P's (all 0) and both mutants exit 20 with deny-match",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "P": {
+     "infinity": 0,
+     "register": 1,
+     "register-caps": 0
+    },
+    "per_splice": {
+     "infinity": 0,
+     "register": 0,
+     "register-caps": 0
+    },
+    "refused": false,
+    "selected_equal": true,
+    "tool": {
+     "infinity": 0,
+     "register": 1,
+     "register-caps": 0
+    }
+   },
+   "evidence": "evidence/a1-conformance/S11-57a",
+   "id": "S11-57a",
+   "predicate": "tool register == P register == 1 and the per-splice unit gives 0",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "b": {
+     "P": {
+      "infinity": 0,
+      "register": 1,
+      "register-caps": 0
+     },
+     "per_splice": {
+      "infinity": 0,
+      "register": 0,
+      "register-caps": 0
+     },
+     "refused": false,
+     "selected_equal": true,
+     "tool": {
+      "infinity": 0,
+      "register": 1,
+      "register-caps": 0
+     }
+    },
+    "b-H-holds-step2": {
+     "P": {
+      "infinity": 0,
+      "register": 1,
+      "register-caps": 0
+     },
+     "per_splice": {
+      "infinity": 0,
+      "register": 1,
+      "register-caps": 0
+     },
+     "refused": false,
+     "selected_equal": true,
+     "tool": {
+      "infinity": 0,
+      "register": 1,
+      "register-caps": 0
+     }
+    }
+   },
+   "evidence": "evidence/a1-conformance/S11-57b",
+   "id": "S11-57b",
+   "predicate": "tool equals P with register 1 at both, with P's selection",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "P": {
+     "infinity": 0,
+     "register": 1,
+     "register-caps": 0
+    },
+    "refusal": [
+     "E1: splice differs from the plan checker's application (splice f.md 3-27, application 3-16)",
+     "E2: edit without a splice"
+    ],
+    "tool": {
+     "infinity": 0,
+     "register": 1,
+     "register-caps": 0
+    }
+   },
+   "evidence": "evidence/a1-conformance/S11-57c",
+   "id": "S11-57c",
+   "predicate": "the correspondence refuses and the per-edit register count equals P's (1)",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "P": {
+     "infinity": 1,
+     "register": 0,
+     "register-caps": 0
+    },
+    "split": [
+     "The bound holds;",
+     "the lattice is infinite."
+    ],
+    "tool": {
+     "infinity": 1,
+     "register": 0,
+     "register-caps": 0
+    }
+   },
+   "evidence": "evidence/a1-conformance/S11-57d",
+   "id": "S11-57d",
+   "predicate": "P's splitter gives two sentences and the tool's infinity count equals P's",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": {
+     "P_selected": "alpha one.",
+     "items_equal": true,
+     "refused": false,
+     "tool_selected": "alpha one."
+    },
+    "b": {
+     "P_selected": "beta two.",
+     "items_equal": true,
+     "refused": false,
+     "tool_selected": "beta two."
+    },
+    "c": {
+     "P_selected": null,
+     "items_equal": true,
+     "refused": true,
+     "tool_selected": null
+    },
+    "d": {
+     "P_selected": "alpha one.",
+     "items_equal": true,
+     "refused": false,
+     "tool_selected": "alpha one."
+    },
+    "e": {
+     "P_selected": "beta two.",
+     "items_equal": true,
+     "refused": false,
+     "tool_selected": "beta two."
+    },
+    "f": {
+     "P_selected": null,
+     "items_equal": true,
+     "refused": true,
+     "tool_selected": null
+    }
+   },
+   "evidence": "evidence/a1-conformance/S11-58a-f",
+   "id": "S11-58a-f",
+   "predicate": "the tool's selection equals P's and the expected one in each case; refusal exactly in c and f; items equal",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "E1: splice differs from the plan checker's application (splice f.md 2-12, application 24-33)"
+   ],
+   "evidence": "evidence/a1-conformance/S11-58g",
+   "id": "S11-58g",
+   "predicate": "the correspondence refuses",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "E2: the edit is lost (no pair occurs exactly once after the edits before it)"
+   ],
+   "evidence": "evidence/a1-conformance/S11-58h",
+   "id": "S11-58h",
+   "predicate": "the correspondence refuses naming E2 as lost",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "P": "old",
+    "refusal": [],
+    "start": 1
+   },
+   "evidence": "evidence/a1-conformance/S11-58i",
+   "id": "S11-58i",
+   "predicate": "selected, splice at offset 1, no refusal",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "P": {
+     "infinity": 0,
+     "register": 0,
+     "register-caps": 0
+    },
+    "refusal": [
+     "E2: chained edit (its occurrence lies in or across an earlier edit's image)"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/S11-58j",
+   "id": "S11-58j",
+   "predicate": "a refusal naming E2 as chained",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "P_result": "xQ",
+    "refusal": [
+     "E2: chained edit (its occurrence lies in or across an earlier edit's image)"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/S11-58k",
+   "id": "S11-58k",
+   "predicate": "a refusal naming E2 as chained, and P's application gives 'xQ'",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "ch19": [
+     "REVIEW_REQUIRED"
+    ],
+    "full": [
+     "REVIEW_REQUIRED"
+    ],
+    "items": [
+     "unclassified",
+     "unclassified"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/WB1",
+   "id": "WB1",
+   "predicate": "both hits PASS and no item on either line",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "axiom": [
+     20,
+     [
+      "record-invalid"
+     ]
+    ],
+    "two": [
+     20,
+     [
+      "record-invalid"
+     ]
+    ],
+    "zero": [
+     20,
+     [
+      "record-invalid"
+     ]
+    ]
+   },
+   "evidence": "evidence/a1-conformance/WB10",
+   "id": "WB10",
+   "predicate": "each mutant gives exit 20 with record-invalid for the rule file",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": [
+    20,
+    [
+     "record-invalid"
+    ]
+   ],
+   "evidence": "evidence/a1-conformance/WB11",
+   "id": "WB11",
+   "predicate": "exit 20 with record-invalid for the rule file",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "exit": 20,
+    "items": [
+     [
+      "rule-negative-match",
+      "W1-c"
+     ]
+    ]
+   },
+   "evidence": "evidence/a1-conformance/WB12",
+   "id": "WB12",
+   "predicate": "profile set = item7 less DR-3 (p0-core,p0-para,ledger-ext,ptr,count-grep,resid,DR-1,DR-4,DR-5); exit 20; the line has rule-negative-match of W1-c and no deny-match",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "hit": [
+     "REVIEW_REQUIRED"
+    ],
+    "items": [
+     "unclassified"
+    ],
+    "stale": []
+   },
+   "evidence": "evidence/a1-conformance/WB13",
+   "id": "WB13",
+   "predicate": "the moved line has no item and its hit PASS; no W1-c rule-stale",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": [
+    {
+     "fingerprinted": [
+      "unclassified"
+     ],
+     "later": [
+      "rule-negative-match"
+     ]
+    },
+    {
+     "fingerprinted": [
+      "unclassified"
+     ],
+     "later": [
+      "rule-negative-match"
+     ]
+    }
+   ],
+   "evidence": "evidence/a1-conformance/WB14",
+   "id": "WB14",
+   "predicate": "in two runs: fingerprinted line no item, later copy rule-negative-match, identical",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": [
+    "rule-negative-match"
+   ],
+   "evidence": "evidence/a1-conformance/WB15",
+   "id": "WB15",
+   "predicate": "the line has rule-negative-match",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": [
+    "rule-negative-match"
+   ],
+   "evidence": "evidence/a1-conformance/WB2",
+   "id": "WB2",
+   "predicate": "the line has rule-negative-match",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "copy": [
+     "rule-negative-match"
+    ],
+    "original": [
+     "unclassified"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/WB3",
+   "id": "WB3",
+   "predicate": "copy line rule-negative-match; original line no item",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "file": "book/ch00-introduction.md",
+    "items": [
+     "unclassified"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/WB4",
+   "id": "WB4",
+   "predicate": "the copy's line has unclassified and no FAIL class",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "new": [
+     "rule-negative-match"
+    ],
+    "stale": 1
+   },
+   "evidence": "evidence/a1-conformance/WB5",
+   "id": "WB5",
+   "predicate": "new line rule-negative-match and a W1-c rule-stale item",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": [
+    "rule-negative-match"
+   ],
+   "evidence": "evidence/a1-conformance/WB6",
+   "id": "WB6",
+   "predicate": "the line has rule-negative-match",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": [
+    "rule-fingerprint-mismatch"
+   ],
+   "evidence": "evidence/a1-conformance/WB7",
+   "id": "WB7",
+   "predicate": "the line has rule-fingerprint-mismatch and no FAIL class",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "hit": [
+     "REVIEW_REQUIRED"
+    ],
+    "items": [
+     "unclassified"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/WB8",
+   "id": "WB8",
+   "predicate": "no item on the shifted line and its hit PASS",
+   "status": "NOT RUN"
+  },
+  {
+   "actual": {
+    "fingerprinted": [
+     "unclassified"
+    ],
+    "later": [
+     "rule-negative-match"
+    ]
+   },
+   "evidence": "evidence/a1-conformance/WB9",
+   "id": "WB9",
+   "predicate": "the later copy has rule-negative-match; the fingerprinted line has none",
+   "status": "NOT RUN"
+  }
+ ],
+ "schema": "oi-control-records/1"
+}

@@ -1,0 +1,17 @@
+{
+ "job": "purity",
+ "records": [
+  {
+   "actual": {
+    "exit": 0,
+    "findings": [],
+    "outcome": "PASS"
+   },
+   "evidence": "evidence/purity/Z9-STAGED",
+   "id": "Z9-STAGED",
+   "predicate": "the staged configuration's value set and its review and deny patterns appear in no engine source",
+   "status": "PASS"
+  }
+ ],
+ "schema": "oi-control-records/1"
+}

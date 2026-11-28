@@ -1,0 +1,15 @@
+{
+ "config": {
+  "blob_sha256": "762a1291d2600a0729db98a5507df917469ac275722af5aa4858763eeb7db2c7",
+  "path": "verification/audits/foundations/a1exit-deletion-20261121/retirement-config.json",
+  "stand_in_for_F": "021a9541f8dfe1fca16bcf491bf5cc094db7bff4"
+ },
+ "exit_status": 0,
+ "findings": [],
+ "items": [],
+ "operation": "purity-lint",
+ "outcome": "PASS",
+ "preflight": [],
+ "record_checks": null,
+ "schema": "oi-ledger-coverage/5"
+}

@@ -1,0 +1,279 @@
+{
+ "job": "synthetic",
+ "records": [
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/HP-MERGE-PR",
+   "id": "HP-MERGE-PR",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/M10",
+   "id": "M10",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": false,
+   "evidence": "evidence/synthetic/OUT-CONFINED",
+   "id": "OUT-CONFINED",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "FAIL"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/OUT-NOTRUNC",
+   "id": "OUT-NOTRUNC",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/S7-schema-and-checker",
+   "id": "S7-schema-and-checker",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X10",
+   "id": "X10",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X2",
+   "id": "X2",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X3",
+   "id": "X3",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X4",
+   "id": "X4",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X5",
+   "id": "X5",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X6",
+   "id": "X6",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X7",
+   "id": "X7",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X8",
+   "id": "X8",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/X9",
+   "id": "X9",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y1",
+   "id": "Y1",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y10",
+   "id": "Y10",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y2",
+   "id": "Y2",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y3",
+   "id": "Y3",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y4",
+   "id": "Y4",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y5",
+   "id": "Y5",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y6",
+   "id": "Y6",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y7",
+   "id": "Y7",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Y9",
+   "id": "Y9",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z1",
+   "id": "Z1",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z10",
+   "id": "Z10",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z2",
+   "id": "Z2",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z3",
+   "id": "Z3",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z4",
+   "id": "Z4",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z5",
+   "id": "Z5",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z6",
+   "id": "Z6",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z6b",
+   "id": "Z6b",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z7",
+   "id": "Z7",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z8",
+   "id": "Z8",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z9a",
+   "id": "Z9a",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z9b",
+   "id": "Z9b",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z9c",
+   "id": "Z9c",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z9d",
+   "id": "Z9d",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z9e",
+   "id": "Z9e",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "evidence": "evidence/synthetic/Z9f",
+   "id": "Z9f",
+   "predicate": "the boolean computed for this id in synthetic_fixture.py",
+   "status": "PASS"
+  }
+ ],
+ "schema": "oi-control-records/1"
+}

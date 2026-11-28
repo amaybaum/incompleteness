@@ -1,0 +1,23 @@
+	Command being timed: "python3 -I -B tools/ledger_coverage/adapters/staged_purity_lint.py --repo . --config c6759f069f9923d7f44e76b8b38394e1e14cb100:verification/audits/foundations/a1exit-deletion-20261121/retirement-config.json --staged-config <records>/v1-fixture/run1/suite/../staged-config.json --out <records>/v1-fixture/run1/suite/purity"
+	User time (seconds): 1.63
+	System time (seconds): 0.05
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.77
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 80944
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 21836
+	Voluntary context switches: 1124
+	Involuntary context switches: 181
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 944
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

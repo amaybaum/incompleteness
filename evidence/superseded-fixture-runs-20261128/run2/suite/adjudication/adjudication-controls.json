@@ -1,0 +1,750 @@
+{
+ "cases": [
+  {
+   "actual": [],
+   "attested": null,
+   "expected": "the base adjudication J and its technical review T meet R6.ADJ.2 to R6.ADJ.7 (no failure)",
+   "id": "PRED:ADJ-BASE",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-AUTH-FORM"
+    ],
+    "b": [
+     "ADJ-AUTH-FORM"
+    ]
+   },
+   "attested": null,
+   "expected": "J without an authorization key (variant b: authorization claimed only in method and reasoning): ADJ-AUTH-FORM",
+   "id": "PRED:ADJ-N-UNAUTHORIZED",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-AUTH-OWNER"
+    ]
+   },
+   "attested": null,
+   "expected": "authorization.author outside OWNER_IDENTITIES: ADJ-AUTH-OWNER",
+   "id": "PRED:ADJ-N-AUTH-NOT-OWNER",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-AUTH-SCOPE"
+    ],
+    "b": [
+     "ADJ-AUTH-SCOPE"
+    ],
+    "c": [
+     "ADJ-AUTH-SCOPE"
+    ],
+    "d": [
+     "ADJ-AUTH-SCOPE"
+    ]
+   },
+   "attested": null,
+   "expected": "authorized adjudicator, finding item, witness sources or replacement differ from the record's: ADJ-AUTH-SCOPE",
+   "id": "PRED:ADJ-N-AUTH-SCOPE",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-AUTH-TIME"
+    ]
+   },
+   "attested": null,
+   "expected": "authorization.time later than the committer time of L(J): ADJ-AUTH-TIME",
+   "id": "PRED:ADJ-N-AUTH-TIME",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-FORM"
+    ],
+    "b": [
+     "ADJ-FORM"
+    ],
+    "c": [
+     "ADJ-FORM"
+    ]
+   },
+   "attested": null,
+   "expected": "disposition withdrawn, or supersedes non-null: ADJ-FORM",
+   "id": "PRED:ADJ-N-ERASE-BY-DISPOSITION",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "form": [
+     "ADJ-FORM"
+    ],
+    "shape": [
+     "$.grounds[0].nested.reviewed: a key the category-3 scan reads",
+     "$.grounds[0].nested.verdicts: a key the category-3 scan reads"
+    ]
+   },
+   "attested": null,
+   "expected": "a nested object with keys reviewed and verdicts: R6.ADJ.14 reports the shape (and the closed table fails the extra key)",
+   "id": "PRED:ADJ-B-DETECTION-SHAPE",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-INDEP"
+    ],
+    "b": [
+     "ADJ-INDEP"
+    ],
+    "c": [
+     "ADJ-INDEP"
+    ],
+    "d": [
+     "ADJ-INDEP"
+    ],
+    "e": [
+     "ADJ-INDEP"
+    ],
+    "f": [
+     "ADJ-INDEP"
+    ],
+    "g": [
+     "ADJ-INDEP"
+    ]
+   },
+   "attested": null,
+   "expected": "the adjudicator is the author of R, of A or of K', a reviewer of Q or R, the reviewer of the record carrying the finding, or the owner: ADJ-INDEP",
+   "id": "PRED:ADJ-N-CONFLICTED",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-INDEP"
+    ],
+    "b": [
+     "ADJ-INDEP"
+    ]
+   },
+   "attested": null,
+   "expected": "the adjudicator is the author of Q or the adverse reviewer v: ADJ-INDEP",
+   "id": "PRED:ADJ-N-DISPUTED-AUTHOR",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-INDEP"
+    ],
+    "b": [
+     "ADJ-INDEP"
+    ],
+    "c": [
+     "ADJ-INDEP"
+    ],
+    "d": [
+     "ADJ-INDEP",
+     "ADJ-REVIEW"
+    ]
+   },
+   "attested": null,
+   "expected": "the technical reviewer is the author of R, the adjudicator, v or a CI run URL: ADJ-INDEP",
+   "id": "PRED:ADJ-N-REVIEWER-CONFLICTED",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-INDEP"
+    ],
+    "b": [
+     "ADJ-INDEP"
+    ],
+    "c": [
+     "ADJ-INDEP",
+     "ADJ-REVIEW"
+    ]
+   },
+   "attested": null,
+   "expected": "identity strings compare under R6.RECON.29 (case and surrounding space ignored): the adjudicator RA (R's author ra), the adjudicator AMAYBAUM (the owner), the technical reviewer ' V' (v): ADJ-INDEP",
+   "id": "PRED:ADJ-N-CONFLICTED-CASE",
+   "status": "PASS"
+  },
+  {
+   "actual": [],
+   "attested": null,
+   "expected": "the owner check and the adjudicator equality compare under R6.RECON.29: a case variant of the owner's login, and J for j, pass",
+   "id": "PRED:ADJ-AUTH-CASE",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "b": [
+     "ADJ-INDEP"
+    ],
+    "c": [
+     "ADJ-INDEP"
+    ],
+    "d": [
+     "ADJ-INDEP"
+    ]
+   },
+   "attested": null,
+   "expected": "the technical review declares a dependency on the adjudicator, on v or on the owner respelled (staging S-2 S2.4): ADJ-INDEP",
+   "id": "PRED:S2-ADJ-TECH-DECLARATION",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    [
+     "ADJ-REVIEW",
+     "$.independence: missing"
+    ]
+   ],
+   "attested": null,
+   "expected": "the technical review carries no independence declaration: it fails the review.record row once (ADJ-REVIEW), with no second report",
+   "id": "PRED:S2-ADJ-TECH-UNDECLARED",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "adjudicator": [
+     "ADJ-INDEP"
+    ],
+    "technical reviewer": [
+     "ADJ-INDEP"
+    ]
+   },
+   "attested": null,
+   "expected": "the adjudicator, or the technical reviewer, AMaybaum: ADJ-INDEP",
+   "id": "PRED:S2-OWNER-ROLES",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "Amaybaum": [],
+    "another-person": [
+     "approval.author does not name an owner identity"
+    ]
+   },
+   "attested": null,
+   "expected": "a respelled owner identity passes attribution and another person fails it",
+   "id": "PRED:S2-OWNER-ROLES/migration",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-INDEP"
+    ]
+   },
+   "attested": null,
+   "expected": "the owner as technical reviewer (OD-4): ADJ-INDEP",
+   "id": "PRED:ADJ-N-OWNER-TECH-REVIEWER",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "b": [
+     "ADJ-SUBST"
+    ],
+    "c": [
+     "ADJ-SUBST"
+    ],
+    "d": [
+     "ADJ-SUBST"
+    ],
+    "e": [
+     "ADJ-SUBST"
+    ],
+    "f": [
+     "ADJ-REVIEW",
+     "ADJ-SUBST"
+    ]
+   },
+   "attested": null,
+   "expected": "no ground for an adverse item, empty reasoning, evidence or method lacking a required git blob id, an extra ground: ADJ-SUBST (empty grounds: ADJ-FORM)",
+   "id": "PRED:ADJ-N-NO-SUBSTANCE",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "ADJ-FORM"
+   ],
+   "attested": null,
+   "expected": "grounds empty: ADJ-FORM",
+   "id": "PRED:ADJ-N-NO-SUBSTANCE-A",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a": [
+     "ADJ-BIND"
+    ],
+    "b": [
+     "ADJ-BIND"
+    ],
+    "c": [
+     "ADJ-BIND"
+    ],
+    "d": [
+     "ADJ-BIND"
+    ],
+    "e": [
+     "ADJ-BIND",
+     "ADJ-SUBST"
+    ],
+    "f": [
+     "ADJ-BIND"
+    ],
+    "g": [
+     "ADJ-BIND"
+    ],
+    "h": [
+     "ADJ-BIND"
+    ]
+   },
+   "attested": null,
+   "expected": "finding item, replacement or reassessment differ from A's; the witness does not reproduce (sources, adverse, disputed, original configuration); a reference does not resolve: ADJ-BIND",
+   "id": "PRED:ADJ-N-MISBIND",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "S-P": [
+     "ADJ-BIND"
+    ],
+    "U-P": []
+   },
+   "attested": null,
+   "expected": "a lineage witness reproduces with the operative edge U -> P (#1605 sec. 6 rows adopted with the U -> P edge); the edge {S, P} does not (ADJ-BIND)",
+   "id": "PRED:ADJ-P-LINEAGE",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "adjudicated": false,
+    "contra": [
+     "ADJ-CONTRA"
+    ]
+   },
+   "attested": null,
+   "expected": "a matching upheld adjudication valid: ADJ-CONTRA, Adjudicated false",
+   "id": "PRED:ADJ-N-CONTRADICTED",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "adjudicated": false,
+    "contra": [
+     "ADJ-CONTRA"
+    ]
+   },
+   "attested": null,
+   "expected": "a matching upheld adjudication unknown: ADJ-CONTRA, Adjudicated false",
+   "id": "PRED:ADJ-N-CONTRADICTION-UNRESOLVABLE",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "adjudicated": true,
+    "contra": []
+   },
+   "attested": null,
+   "expected": "a matching upheld adjudication invalid: no contradiction, Adjudicated true",
+   "id": "PRED:ADJ-N-CONTRADICTION-INVALID-IGNORED",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "attested": null,
+   "expected": "a byte-identical replacement at another path matches the upheld adjudication (matching is by blob)",
+   "id": "PRED:ADJ-N-RENAMED-REPLACEMENT",
+   "status": "PASS"
+  },
+  {
+   "actual": false,
+   "attested": null,
+   "expected": "a replacement with another blob does not match the upheld adjudication",
+   "id": "PRED:ADJ-P-REVERSAL-NEW-REPLACEMENT",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "contra": [],
+    "match": false
+   },
+   "attested": null,
+   "expected": "the same finding, replacement and disputed record with witness sources sharing no blob: no match, so no contradiction",
+   "id": "PRED:ADJ-N-MATCH-DISJOINT-SOURCES",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "duplicate": [
+     "ADJ-FORM"
+    ],
+    "unique": []
+   },
+   "attested": null,
+   "expected": "record_id unique among the adjudications in R*: another adjudication with the same record_id fails (ADJ-FORM)",
+   "id": "PRED:ADJ-N-RECORD-ID",
+   "status": "PASS"
+  },
+  {
+   "actual": true,
+   "attested": null,
+   "expected": "a valid upheld adjudication makes NR-5 false for the replacement and witness it matches (OD-6)",
+   "id": "PRED:ADJ-N-UPHELD-THEN-NR5",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "admitted": [
+     {
+      "blob_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "path": "verification/audits/rr/j.json"
+     }
+    ],
+    "blocking": [],
+    "disregarded": [
+     {
+      "first_index": 3,
+      "item": "doc/s.md:scientific_effect",
+      "review": {
+       "blob_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "path": "verification/audits/rr/dv.review.json"
+      },
+      "reviewer": "v"
+     },
+     {
+      "first_index": 7,
+      "item": "doc/s.md:scientific_effect",
+      "review": {
+       "blob_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+       "path": "x/dv2.json"
+      },
+      "reviewer": "v"
+     }
+    ],
+    "exempt_reviews": {
+     "{\"blob_sha256\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"path\": \"verification/audits/rr/j.json\"}": [
+      {
+       "blob_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "path": "x/v.json"
+      },
+      {
+       "blob_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+       "path": "x/dv2.json"
+      }
+     ]
+    }
+   },
+   "attested": null,
+   "expected": "v (answered) repeats the dissent on R and rejects ground:g1 after L(J): the review of J is exempt, J admitted, both dissent items disregarded",
+   "id": "PRED:ADJ-P-ADDRESSED-REDISSENT",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "admitted": [
+     {
+      "blob_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "path": "verification/audits/rr/j.json"
+     }
+    ],
+    "blocking": [
+     {
+      "first_index": 7,
+      "item": "doc/s.md:scientific_effect",
+      "review": {
+       "blob_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+       "path": "x/dv2.json"
+      },
+      "reviewer": "x"
+     }
+    ],
+    "disregarded": [
+     {
+      "first_index": 3,
+      "item": "doc/s.md:scientific_effect",
+      "review": {
+       "blob_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "path": "verification/audits/rr/dv.review.json"
+      },
+      "reviewer": "v"
+     }
+    ],
+    "exempt_reviews": {
+     "{\"blob_sha256\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"path\": \"verification/audits/rr/j.json\"}": []
+    }
+   },
+   "attested": null,
+   "expected": "x (not answered) dissents on R after L(J): the dissent item blocks (ADJ-DISSENT)",
+   "id": "PRED:ADJ-N-NEW-DISSENTER",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "admitted": [],
+    "blocking": [
+     {
+      "first_index": 3,
+      "item": "doc/s.md:scientific_effect",
+      "review": {
+       "blob_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "path": "verification/audits/rr/dv.review.json"
+      },
+      "reviewer": "v"
+     }
+    ],
+    "disregarded": [],
+    "exempt_reviews": {
+     "{\"blob_sha256\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"path\": \"verification/audits/rr/j.json\"}": []
+    }
+   },
+   "attested": null,
+   "expected": "x (not answered) rejects ground:g1 of J after L(J): J is not admitted",
+   "id": "PRED:ADJ-N-DISSENT-ON-J",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "authorization": {
+     "admitted": [],
+     "blocking": [
+      {
+       "first_index": 3,
+       "item": "doc/s.md:scientific_effect",
+       "review": {
+        "blob_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "verification/audits/rr/dv.review.json"
+       },
+       "reviewer": "v"
+      }
+     ],
+     "disregarded": [],
+     "exempt_reviews": {
+      "{\"blob_sha256\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"path\": \"verification/audits/rr/j.json\"}": []
+     }
+    },
+    "binding": {
+     "admitted": [],
+     "blocking": [
+      {
+       "first_index": 3,
+       "item": "doc/s.md:scientific_effect",
+       "review": {
+        "blob_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "verification/audits/rr/dv.review.json"
+       },
+       "reviewer": "v"
+      }
+     ],
+     "disregarded": [],
+     "exempt_reviews": {
+      "{\"blob_sha256\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"path\": \"verification/audits/rr/j.json\"}": []
+     }
+    },
+    "conflicts": {
+     "admitted": [],
+     "blocking": [
+      {
+       "first_index": 3,
+       "item": "doc/s.md:scientific_effect",
+       "review": {
+        "blob_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "verification/audits/rr/dv.review.json"
+       },
+       "reviewer": "v"
+      }
+     ],
+     "disregarded": [],
+     "exempt_reviews": {
+      "{\"blob_sha256\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"path\": \"verification/audits/rr/j.json\"}": []
+     }
+    }
+   },
+   "attested": null,
+   "expected": "v (answered, later than L(J)) rejects the item authorization, binding or conflicts: never exempt, J not admitted",
+   "id": "PRED:ADJ-N-ANSWERED-AUTH-VETO",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "admitted": [],
+    "blocking": [
+     {
+      "first_index": 3,
+      "item": "doc/s.md:scientific_effect",
+      "review": {
+       "blob_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "path": "verification/audits/rr/dv.review.json"
+      },
+      "reviewer": "v"
+     }
+    ],
+    "disregarded": [],
+    "exempt_reviews": {
+     "{\"blob_sha256\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"path\": \"verification/audits/rr/j.json\"}": []
+    }
+   },
+   "attested": null,
+   "expected": "v (answered) rejects ground:g1 in a review that is not later than L(J): not exempt, J not admitted",
+   "id": "PRED:ADJ-N-EXEMPT-NOT-LATER",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "admitted": [
+     {
+      "blob_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "path": "verification/audits/rr/j.json"
+     }
+    ],
+    "blocking": [
+     {
+      "first_index": 4,
+      "item": "doc/s.md",
+      "review": {
+       "blob_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+       "path": "x/dv0.json"
+      },
+      "reviewer": "v"
+     }
+    ],
+    "disregarded": [
+     {
+      "first_index": 3,
+      "item": "doc/s.md:scientific_effect",
+      "review": {
+       "blob_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "path": "verification/audits/rr/dv.review.json"
+      },
+      "reviewer": "v"
+     }
+    ],
+    "exempt_reviews": {
+     "{\"blob_sha256\": \"7777777777777777777777777777777777777777777777777777777777777777\", \"path\": \"verification/audits/rr/j.json\"}": []
+    }
+   },
+   "attested": null,
+   "expected": "a dissent item on R by v (answered) that is not later than L(J) and not addressed: not exempt, it blocks",
+   "id": "PRED:ADJ-N-DISSENT-NOT-LATER",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "bad": [
+     [
+      "ADJ-FORM",
+      "dissents_addressed names item 'doc/s.md', which is not adverse in that review"
+     ],
+     [
+      "ADJ-FORM",
+      "dissents_addressed names {'path': 'x/none.json', 'blob_sha256': 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'}, which is not a review of R in R*(L(J))"
+     ]
+    ],
+    "ok": []
+   },
+   "attested": null,
+   "expected": "dissents_addressed names a review of R in R*(L(J)) and an item adverse in it; an accepted item, or a review not of R in R*(L(J)), fails (ADJ-FORM)",
+   "id": "PRED:ADJ-N-DISSENTS-ADDRESSED",
+   "status": "PASS"
+  },
+  {
+   "actual": [],
+   "attested": null,
+   "expected": "J cited with kind adjudication and exactly one qualifying review, both in R's reconciliation directory",
+   "id": "PRED:ADJ-ADMIT-OK",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    [
+     "ADJ-ADMIT",
+     "2 qualifying reviews of J are cited, not one"
+    ]
+   ],
+   "attested": null,
+   "expected": "two qualifying reviews of J cited: ADJ-ADMIT",
+   "id": "PRED:ADJ-N-TWO-REVIEWS-CITED",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    [
+     "ADJ-ADMIT",
+     "the configuration does not reference J with kind adjudication"
+    ]
+   ],
+   "attested": null,
+   "expected": "J not referenced with kind adjudication: ADJ-ADMIT",
+   "id": "PRED:ADJ-N-NOT-CITED",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    [
+     "ADJ-ADMIT",
+     "verification/audits/plan/j.json is not in the reconciliation directory of the replacement"
+    ]
+   ],
+   "attested": null,
+   "expected": "J outside R's reconciliation directory: ADJ-ADMIT",
+   "id": "PRED:ADJ-N-WRONG-LOCATION",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "L": "b4c337976f96af0d253007cc9e9d673dea7c46c3",
+    "none": null,
+    "want": "b4c337976f96af0d253007cc9e9d673dea7c46c3"
+   },
+   "attested": null,
+   "expected": "L(J) is the earliest commit on M's first-parent chain holding J and a qualifying review; none without a qualifying review",
+   "id": "PRED:ADJ-LANDING",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "bad": [
+     [
+      "ADJ-DEDICATED",
+      "the commit that introduces J changes more than adding J and its review"
+     ]
+    ],
+    "ok": []
+   },
+   "attested": null,
+   "expected": "the commit introducing J also changes another file: ADJ-DEDICATED (a commit adding only J and its review passes)",
+   "id": "PRED:ADJ-N-NOT-DEDICATED-LANDING",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "dedicated": [],
+    "layout": [],
+    "unreachable": [
+     [
+      "ADJ-REVIEW",
+      "revision is not reachable from the root the review is read from"
+     ]
+    ]
+   },
+   "attested": null,
+   "expected": "a dedicated merge adds only J and its review to the first parent and reaches the reviewed J through the second parent; an unreachable revision fails ADJ-REVIEW",
+   "id": "S2-ADJ-REVISION",
+   "status": "PASS"
+  }
+ ],
+ "schema": "oi-local-controls/1",
+ "suite": "adjudication"
+}

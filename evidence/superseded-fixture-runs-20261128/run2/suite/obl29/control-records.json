@@ -1,0 +1,837 @@
+{
+ "job": "obl29",
+ "records": [
+  {
+   "actual": {
+    "exit": 10,
+    "nonreg": [
+     "notes/link",
+     "notes/sub"
+    ],
+    "reads": [],
+    "stop": null
+   },
+   "evidence": "evidence/obl29/SIDE-NONREG",
+   "id": "SIDE-NONREG",
+   "predicate": "a symbolic-link and a submodule side change outside the plan record directory: each REVIEW_REQUIRED side-change-unclassified with the reason \"not a regular file\", no ERROR",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "a file beginning with { that holds one invalid UTF-8 byte, whose lossy text contains oi-review-record/1 and invalidates: selected by its leading bytes, a malformed finding, run level": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/invalid-byte.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "ad1532b2aae0309cd401429ce1448421bb87760672777eb502c2c85fbf74cc37",
+        "path": "verification/audits/syn-recon/invalid-byte.json"
+       },
+       "witness": "c34dc641e98743edc0f297de9970e6c45a09165c"
+      }
+     ],
+     "blocked": [
+      "verification/audits/syn-recon/invalid-byte.json"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "record-invalid",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "ad1532b2aae0309cd401429ce1448421bb87760672777eb502c2c85fbf74cc37",
+        "path": "verification/audits/syn-recon/invalid-byte.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "c34dc641e98743edc0f297de9970e6c45a09165c"
+      }
+     ],
+     "holds": true,
+     "invalid": [
+      "a form failure of a category-3 finding: a malformed record of class (b)",
+      "a form failure of a category-3 finding: the finding has no readable entry with side_change_commits; it blocks at run level"
+     ],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [
+      "verification/audits/syn-recon/invalid-byte.json"
+     ],
+     "stop": null
+    },
+    "a file that fails strict parsing and contains oi-reconciliation/2 but neither invalidates nor invalidated: a malformed record, not a finding": {
+     "all": [],
+     "blocked": [],
+     "classes": [
+      "delegated-evidence-missing",
+      "record-invalid",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [],
+     "holds": true,
+     "invalid": [
+      "a malformed record of the scan, class (b) or (c), at M"
+     ],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [],
+     "stop": null
+    },
+    "a file that parses and whose schema is a near miss (\"oi-review-record/1 \", \"Oi-review-record/1\" or \"oi-review-record/2\") with a verdict invalidates: a malformed finding, run level": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/schema-case.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "4c2833a37445f65d9c29a6ca040307d86ee7276e215a179c3bee17f6771532c5",
+        "path": "verification/audits/syn-recon/schema-case.json"
+       },
+       "witness": "c0e26d4b5f8f57dc5f8cd440b0b5ac47b89eacc3"
+      },
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/schema-trailing-space.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "9a0c6ea4b3f243d8ede654b82b76b302e03f0d443697d8d32c1a746eae6b390a",
+        "path": "verification/audits/syn-recon/schema-trailing-space.json"
+       },
+       "witness": "c0e26d4b5f8f57dc5f8cd440b0b5ac47b89eacc3"
+      },
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/schema-version.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "e513ebb64c673f1e44b6d5c6c725be9de73f67be2ef76df56b3a7b1246e92233",
+        "path": "verification/audits/syn-recon/schema-version.json"
+       },
+       "witness": "c0e26d4b5f8f57dc5f8cd440b0b5ac47b89eacc3"
+      }
+     ],
+     "blocked": [
+      "verification/audits/syn-recon/schema-case.json",
+      "verification/audits/syn-recon/schema-trailing-space.json",
+      "verification/audits/syn-recon/schema-version.json"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "record-invalid",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "4c2833a37445f65d9c29a6ca040307d86ee7276e215a179c3bee17f6771532c5",
+        "path": "verification/audits/syn-recon/schema-case.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "c0e26d4b5f8f57dc5f8cd440b0b5ac47b89eacc3"
+      },
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "9a0c6ea4b3f243d8ede654b82b76b302e03f0d443697d8d32c1a746eae6b390a",
+        "path": "verification/audits/syn-recon/schema-trailing-space.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "c0e26d4b5f8f57dc5f8cd440b0b5ac47b89eacc3"
+      },
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "e513ebb64c673f1e44b6d5c6c725be9de73f67be2ef76df56b3a7b1246e92233",
+        "path": "verification/audits/syn-recon/schema-version.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "c0e26d4b5f8f57dc5f8cd440b0b5ac47b89eacc3"
+      }
+     ],
+     "holds": true,
+     "invalid": [
+      "a form failure of a category-3 finding: a malformed record of class (b)",
+      "a form failure of a category-3 finding: the finding has no readable entry with side_change_commits; it blocks at run level",
+      "a form failure of a category-3 finding: a malformed record of class (b)"
+     ],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [
+      "verification/audits/syn-recon/schema-case.json",
+      "verification/audits/syn-recon/schema-trailing-space.json",
+      "verification/audits/syn-recon/schema-version.json"
+     ],
+     "stop": null
+    },
+    "a file under verification/audits/ that begins with { and fails strict parsing (a duplicate key, NaN), whose text contains oi-review-record/1 and invalidates: a malformed finding, run level": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/duplicate-key.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "aa39fc8426e3f021844c3d557241c7777c4cdee8d36fd039b2a4343436e23870",
+        "path": "verification/audits/syn-recon/duplicate-key.json"
+       },
+       "witness": "383a9f9b324ed9ec6a7f7a0080e5e1f2d75460b5"
+      },
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/nan.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "cfbbb885ea2aa7280b69e2c0fb2b25f8bb2979e51874f924da1c2cee41d17b54",
+        "path": "verification/audits/syn-recon/nan.json"
+       },
+       "witness": "383a9f9b324ed9ec6a7f7a0080e5e1f2d75460b5"
+      }
+     ],
+     "blocked": [
+      "verification/audits/syn-recon/duplicate-key.json",
+      "verification/audits/syn-recon/nan.json"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "record-invalid",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "aa39fc8426e3f021844c3d557241c7777c4cdee8d36fd039b2a4343436e23870",
+        "path": "verification/audits/syn-recon/duplicate-key.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "383a9f9b324ed9ec6a7f7a0080e5e1f2d75460b5"
+      },
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "cfbbb885ea2aa7280b69e2c0fb2b25f8bb2979e51874f924da1c2cee41d17b54",
+        "path": "verification/audits/syn-recon/nan.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "383a9f9b324ed9ec6a7f7a0080e5e1f2d75460b5"
+      }
+     ],
+     "holds": true,
+     "invalid": [
+      "a form failure of a category-3 finding: a malformed record of class (b)",
+      "a form failure of a category-3 finding: the finding has no readable entry with side_change_commits; it blocks at run level",
+      "a form failure of a category-3 finding: a malformed record of class (b)"
+     ],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [
+      "verification/audits/syn-recon/duplicate-key.json",
+      "verification/audits/syn-recon/nan.json"
+     ],
+     "stop": null
+    },
+    "a malformed file encoded in UTF-16 with a byte-order mark, or writing the schema id with \\u escapes, whose text contains oi-review-record/1 and invalidates": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": "c",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/escaped-schema.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "d2930ba4848cb145729e86f3a1d176afbdb7fd88ab81f2303a0b496d97722de9",
+        "path": "verification/audits/syn-recon/escaped-schema.json"
+       },
+       "witness": "72ae899ffd34df391cd93a21280703a8f632c792"
+      },
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/utf16.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "312460e7d339fa12852c1e7795456a318d467ed061dc9fcc98be436e65a1e77c",
+        "path": "verification/audits/syn-recon/utf16.json"
+       },
+       "witness": "72ae899ffd34df391cd93a21280703a8f632c792"
+      }
+     ],
+     "blocked": [
+      "verification/audits/syn-recon/escaped-schema.json",
+      "verification/audits/syn-recon/utf16.json"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "record-invalid",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [
+      {
+       "class": "c",
+       "finding": {
+        "blob_sha256": "d2930ba4848cb145729e86f3a1d176afbdb7fd88ab81f2303a0b496d97722de9",
+        "path": "verification/audits/syn-recon/escaped-schema.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "72ae899ffd34df391cd93a21280703a8f632c792"
+      },
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "312460e7d339fa12852c1e7795456a318d467ed061dc9fcc98be436e65a1e77c",
+        "path": "verification/audits/syn-recon/utf16.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "72ae899ffd34df391cd93a21280703a8f632c792"
+      }
+     ],
+     "holds": true,
+     "invalid": [
+      "a form failure of a category-3 finding: a malformed record of class (c)",
+      "a form failure of a category-3 finding: the finding has no readable entry with side_change_commits; it blocks at run level",
+      "a form failure of a category-3 finding: a malformed record of class (b)"
+     ],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [
+      "verification/audits/syn-recon/escaped-schema.json",
+      "verification/audits/syn-recon/utf16.json"
+     ],
+     "stop": null
+    },
+    "a parsed object with no schema key but a review's shape (a reviewed key and a verdicts entry carrying invalidates)": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/review-shape.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "f8511dd0b60b659c473eb090edac7b40bd6fe730ab9dc97f1348650a2891c1df",
+        "path": "verification/audits/syn-recon/review-shape.json"
+       },
+       "witness": "294e077803ef3fb3b34f2e8d12c2691e7385026d"
+      }
+     ],
+     "blocked": [
+      "verification/audits/syn-recon/review-shape.json"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "record-invalid",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "f8511dd0b60b659c473eb090edac7b40bd6fe730ab9dc97f1348650a2891c1df",
+        "path": "verification/audits/syn-recon/review-shape.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "294e077803ef3fb3b34f2e8d12c2691e7385026d"
+      }
+     ],
+     "holds": true,
+     "invalid": [
+      "a form failure of a category-3 finding: a malformed record of class (b)",
+      "a form failure of a category-3 finding: the finding has no readable entry with side_change_commits; it blocks at run level"
+     ],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [
+      "verification/audits/syn-recon/review-shape.json"
+     ],
+     "stop": null
+    },
+    "a review carrying a finding stored as a JSON array holding the review object": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": "b",
+       "item": null,
+       "kind": "malformed",
+       "path": "verification/audits/syn-recon/review-array.json",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "e176a026d25fba6b057f2fe434c63837a7167e8b4c701145ce412d1b135f8f9a",
+        "path": "verification/audits/syn-recon/review-array.json"
+       },
+       "witness": "c5fd33bce26d11c9616833689bd3d16b4a9cce1d"
+      }
+     ],
+     "blocked": [
+      "verification/audits/syn-recon/review-array.json"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "record-invalid",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [
+      {
+       "class": "b",
+       "finding": {
+        "blob_sha256": "e176a026d25fba6b057f2fe434c63837a7167e8b4c701145ce412d1b135f8f9a",
+        "path": "verification/audits/syn-recon/review-array.json"
+       },
+       "item": null,
+       "kind": "malformed",
+       "source": "c5fd33bce26d11c9616833689bd3d16b4a9cce1d"
+      }
+     ],
+     "holds": true,
+     "invalid": [
+      "a form failure of a category-3 finding: a malformed record of class (b)",
+      "a form failure of a category-3 finding: the finding has no readable entry with side_change_commits; it blocks at run level"
+     ],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [
+      "verification/audits/syn-recon/review-array.json"
+     ],
+     "stop": null
+    },
+    "a review carrying a finding that lies in a reconciliation directory other than its record's": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": null,
+       "item": "doc/s.md:scientific_effect",
+       "kind": 2,
+       "path": "doc/s.md",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "410ccde286a2dff4be59eee2c0d0627981f6a2d97e00dddc7f7940335a1b9831",
+        "path": "verification/audits/syn-recon-b/scanned-adverse.review.json"
+       },
+       "witness": "6018a539eff9c239edbc4fb6b371d57105e59d68"
+      }
+     ],
+     "blocked": [
+      "verification/audits/syn-recon-b/scanned-adverse.review.json"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "record-invalid",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [
+      {
+       "class": null,
+       "finding": {
+        "blob_sha256": "410ccde286a2dff4be59eee2c0d0627981f6a2d97e00dddc7f7940335a1b9831",
+        "path": "verification/audits/syn-recon-b/scanned-adverse.review.json"
+       },
+       "item": "doc/s.md:scientific_effect",
+       "kind": 2,
+       "source": "6018a539eff9c239edbc4fb6b371d57105e59d68"
+      }
+     ],
+     "holds": true,
+     "invalid": [
+      "a form failure of a category-3 finding: the review is outside its reconciliation record's directory"
+     ],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [],
+     "stop": null
+    },
+    "a review carrying a well-formed finding that lies in the plan's record directory": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": null,
+       "item": "doc/s.md:scientific_effect",
+       "kind": 2,
+       "path": "doc/s.md",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "163755df789fa5b40b7d0ca21d13d9d7a727e554f27eee0e9ee79801a1d9b84c",
+        "path": "verification/audits/foundations/a1exit-deletion-20261121/scanned-adverse.review.json"
+       },
+       "witness": "a1bfdffe650f7483a7c7440a45a23b9b3bc2baee"
+      }
+     ],
+     "blocked": [
+      "verification/audits/foundations/a1exit-deletion-20261121/scanned-adverse.review.json"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [],
+     "holds": true,
+     "invalid": [],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [],
+     "stop": null
+    },
+    "a review record carrying a finding, stored without a .json suffix in a reconciliation directory": {
+     "all": [
+      {
+       "adjudications": [],
+       "class": null,
+       "item": "doc/s.md:scientific_effect",
+       "kind": 2,
+       "path": "doc/s.md",
+       "present_at_M": true,
+       "record": {
+        "blob_sha256": "410ccde286a2dff4be59eee2c0d0627981f6a2d97e00dddc7f7940335a1b9831",
+        "path": "verification/audits/syn-recon/scanned-adverse-review"
+       },
+       "witness": "d2c8d133d3e5ca12ec01409da9b87022526eb657"
+      }
+     ],
+     "blocked": [
+      "verification/audits/syn-recon/scanned-adverse-review"
+     ],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "retirement-blocked",
+      "side-change-unclassified"
+     ],
+     "exit": 20,
+     "finding": [],
+     "form_items": [],
+     "holds": true,
+     "invalid": [],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [],
+     "stop": null
+    },
+    "countercase: a JSON file under verification/audits/ that parses, whose objects carry no schema beginning oi-review-record/ or oi-reconciliation/, and whose text contains invalidates (positive)": {
+     "all": [],
+     "blocked": [],
+     "classes": [
+      "delegated-evidence-missing",
+      "side-change-unclassified"
+     ],
+     "exit": 10,
+     "finding": [],
+     "form_items": [],
+     "holds": true,
+     "invalid": [],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [],
+     "stop": null
+    },
+    "countercase: a Markdown document under verification/audits/ that quotes oi-review-record/1 and invalidates (it does not begin a JSON value, so it is not a record) (positive)": {
+     "all": [],
+     "blocked": [],
+     "classes": [
+      "delegated-evidence-missing",
+      "side-change-unclassified"
+     ],
+     "exit": 10,
+     "finding": [],
+     "form_items": [],
+     "holds": true,
+     "invalid": [],
+     "reassess_why": [],
+     "reassessments": [],
+     "runlevel": [],
+     "stop": null
+    },
+    "two byte-identical reconciliation records at different paths covering one path: two records": {
+     "admitted": [],
+     "classes": [
+      "base-drift",
+      "delegated-evidence-missing",
+      "record-invalid"
+     ],
+     "conflicts": [
+      {
+       "class": "record-invalid",
+       "decision": "FAIL",
+       "detail": "two or more reconciliation records cover one path; none applies",
+       "fingerprint": "fb48ee71046d1629c6d61cd99e23be73537bf6f7d176aeb86bae7a607c3c9908",
+       "obligation": "RECORD",
+       "segment": null,
+       "subject": "verification/audits/syn-recon-b/scanned.json"
+      },
+      {
+       "class": "record-invalid",
+       "decision": "FAIL",
+       "detail": "two or more reconciliation records cover one path; none applies",
+       "fingerprint": "c9d3503b5ca6d3c8ba18c268a77ea2605aeb3193c6f5492444aed4d930498784",
+       "obligation": "RECORD",
+       "segment": null,
+       "subject": "verification/audits/syn-recon/scanned.json"
+      }
+     ],
+     "dispositions": [
+      {
+       "category": 1,
+       "conflicts": [],
+       "disposition": "base-drift",
+       "failed": [],
+       "path": "doc/s.md",
+       "record": null,
+       "why": "no admitted record covers the path"
+      }
+     ],
+     "exit": 20,
+     "holds": true
+    }
+   },
+   "evidence": "evidence/obl29/SCAN-PARSE",
+   "id": "SCAN-PARSE",
+   "predicate": "selection, strict parsing, detection scope, record identity and review placement",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "cases": [
+     {
+      "case": "amendment 7, sec. 2, case 1: a first-kind finding with a well-formed invalidated element and a resolvable configuration of the run's lineage, whose entry has side_change_commits: []",
+      "local": "A7-I-1",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 2: the same, the record deleted by a later commit on M (historical only)",
+      "local": "A7-I-2",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 3: the same, the list holding one well-formed commit id that the object store does not hold",
+      "local": "A7-I-3",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 4: the same, the list holding one commit the store holds that does not change the entry's path",
+      "local": "A7-I-4",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 5: the same, the list holding one commit that changes the path but is not in the run's M, plus one element \"junk\"",
+      "local": "A7-I-5",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 6: a second-kind finding (independent reviewer, invalidates on <path>:scientific_effect) on an entry whose side_change_commits is []",
+      "local": "A7-I-6",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 7: a class (b) malformed file with an invalidation signal (for example the BOM-prefixed copy of a finding) (run-level retirement-blocked; no ERROR)",
+      "local": "N-PREPEND",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 8: the list holding, as its only element, a held commit on an unmerged branch that changes the entry's path, not an ancestor of any witness of the record (an abandoned branch)",
+      "local": "A7-I-8",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 9: the list holding, as its only element, a merge commit whose tree entry for the path equals its first parent's (the path differs only from the second parent)",
+      "local": "A7-I-9",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 10: provisional, with r9 Amendment 1: a second-kind finding by a reviewer distinct from every author in R*, whose reviewed names no record in R* (run-level retirement-blocked; no ERROR)",
+      "local": "SECOND-KIND-REVIEWED-MISSING",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case C2: countercase: a no-effect entry, not a finding, with side_change_commits: [] on a mode-only change (RECON-FIELDS countercase 2, unchanged)",
+      "local": "A7-I-C2",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case 8b: case 8's list, the record squash-landed on M (its witness in M's ancestry does not descend from the listed commit), and F on the abandoned branch, so that a witness reached through F descends from the listed commit",
+      "local": "A7-ROW-FORM-8B",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case C1: countercase: a well-formed finding whose record has no witness in the run's M ancestry and is found through REV, whose side_change_commits lists only commits that change the path, are ancestors of that witness, and are not contained in the run's M (the run's M predates the change) (positive)",
+      "local": "A7-ROW-FORM-C1",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 2, case C3: countercase: C1 (the record found through REV only) with its only element a merge commit that brings the change in (its tree entry for the path differs from its first parent's), an ancestor of the witness, not in the run's M (positive)",
+      "local": "A7-ROW-FORM-C3",
+      "local_status": "PASS"
+     }
+    ],
+    "problems": []
+   },
+   "evidence": "evidence/obl29/FINDING-FORM",
+   "id": "FINDING-FORM",
+   "predicate": "the amendment-7 cases of FINDING-FORM, each from the engine run of its local case; the row's other cases have no runner in this suite",
+   "status": "FAIL"
+  },
+  {
+   "actual": {
+    "cases": [
+     {
+      "case": "amendment 7, sec. 3, case 1: an element {id: \"NO-SUCH-EDIT\", sha256, target}, its target's path and old_sha256 held by no ledger, under a configuration that resolves to the run's configuration (run-level retirement-blocked naming the finding)",
+      "local": "A7-II-1",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case 2: the same, the record deleted by a later commit on M (run-level retirement-blocked)",
+      "local": "A7-II-2",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case 3: the same, the run under a later version, on the named configuration's supersedes chain, that carries no edit of that id (run-level retirement-blocked)",
+      "local": "A7-II-3",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case 4: a valid element naming edit E1 and a second element with an unknown id (category3.blocked holds an entry for E1 and a run-level entry with edit null for the finding)",
+      "local": "A7-II-4",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case 5: a valid element and a second element that is an object without id, or whose id is a number (run-level retirement-blocked)",
+      "local": "A7-II-5",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case 6: an element with an unknown id whose target matches an edit of the run's ledger by path and old_sha256 (run-level retirement-blocked; the target match does not keep it below run level)",
+      "local": "A7-II-6",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case C1: countercase: case 1's finding, the run under a configuration of another retirement outside the named configuration's lineage that carries neither the id nor the target (positive)",
+      "local": "A7-II-C1",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case C2: countercase: case 1's finding, the configuration frozen anew citing an applying reassessment that names the finding with edit null (positive)",
+      "local": "A7-ROW-KEYS-C2",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case 5: a valid element and a second element that is an object without id, or whose id is a number (run-level retirement-blocked) [the variant whose id is a number]",
+      "local": "A7-II-5",
+      "local_status": "PASS"
+     }
+    ],
+    "problems": []
+   },
+   "evidence": "evidence/obl29/FINDING-KEYS",
+   "id": "FINDING-KEYS",
+   "predicate": "the amendment-7 cases of FINDING-KEYS, each from the engine run of its local case; the row's other cases have no runner in this suite",
+   "status": "FAIL"
+  },
+  {
+   "actual": {
+    "cases": [
+     {
+      "case": "amendment 7, sec. 3, case 7: an unknown-id element under a configuration that cannot be resolved, the run under a configuration of another retirement that carries neither the id nor the target (run-level retirement-blocked)",
+      "local": "A7-II-7",
+      "local_status": "PASS"
+     }
+    ],
+    "problems": []
+   },
+   "evidence": "evidence/obl29/FINDING-LINEAGE",
+   "id": "FINDING-LINEAGE",
+   "predicate": "the amendment-7 cases of FINDING-LINEAGE, each from the engine run of its local case; the row's other cases have no runner in this suite",
+   "status": "FAIL"
+  },
+  {
+   "actual": {
+    "cases": [
+     {
+      "case": "amendment 7, sec. 3, case 8: case 4, then a new freeze that rewords E1 (the same id and target) and cites an applying reassessment naming the finding with edit null (retirement-blocked on E1)",
+      "local": "A7-ROW-REASSESS-8",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case C3: countercase: case 1's finding and an applying reassessment naming it with a non-null edit (run-level retirement-blocked; an edit reassessment does not lift the run-level binding)",
+      "local": "A7-ROW-REASSESS-C3",
+      "local_status": "PASS"
+     },
+     {
+      "case": "amendment 7, sec. 3, case C4: countercase: case 8's freeze also citing an applying reassessment naming the finding and E1 as now worded (positive)",
+      "local": "A7-ROW-REASSESS-C4",
+      "local_status": "PASS"
+     }
+    ],
+    "problems": []
+   },
+   "evidence": "evidence/obl29/REASSESS-KEYS",
+   "id": "REASSESS-KEYS",
+   "predicate": "the amendment-7 cases of REASSESS-KEYS, each from the engine run of its local case; the row's other cases have no runner in this suite",
+   "status": "FAIL"
+  }
+ ],
+ "schema": "oi-control-records/1"
+}

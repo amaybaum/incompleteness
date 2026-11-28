@@ -1,0 +1,41 @@
+{
+ "passed": 74,
+ "failed": [
+  "A4r",
+  "N-W",
+  "REPRO-DOUBLE",
+  "RT-A",
+  "RT-C",
+  "RT-D",
+  "RT-DR",
+  "RT-E",
+  "RT-H0",
+  "RT-L",
+  "RT-L2",
+  "RT-O9",
+  "RT-O9-L2",
+  "RT-T",
+  "RT-T0",
+  "RT-X",
+  "S11-14",
+  "S11-7",
+  "S1r",
+  "V3-countercontrol",
+  "terms-group-error"
+ ],
+ "timing": {
+  "chain": 0.0,
+  "record": 113.1,
+  "coverage": 55.3,
+  "terms": 117.6,
+  "v": 577.5,
+  "rules": 173.4,
+  "exec": 282.3,
+  "trees": 33.2,
+  "k1": 0.8,
+  "z9g": 5.7,
+  "rep": 0.7,
+  "y8": 13.6,
+  "repro": 4.9
+ }
+}

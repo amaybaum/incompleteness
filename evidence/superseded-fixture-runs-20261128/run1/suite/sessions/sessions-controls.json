@@ -1,0 +1,211 @@
+{
+ "cases": [
+  {
+   "actual": [
+    [],
+    []
+   ],
+   "attested": null,
+   "expected": "writer w1, ordinary reviewer r1, widening reviewer x1, pairwise different identities, each review with a valid revision and a declaration naming none of the other roles: the review counts and the widening review is independent of w1 and r1",
+   "id": "PRED:S1-POS",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    "the reviewer is the same identity as a party it must be independent of"
+   ],
+   "attested": null,
+   "expected": "author and reviewer both the shared GitHub login: the same identity, so the review counts as no review",
+   "id": "PRED:S1-LOGIN",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "missing": [
+     "revision is missing or not a commit id"
+    ],
+    "not held": [
+     "revision is not reachable from the root the review is read from"
+    ],
+    "other bytes": [
+     "revision does not hold the reviewed bytes"
+    ],
+    "unreachable from the root": [
+     "revision is not reachable from the root the review is read from"
+    ]
+   },
+   "attested": null,
+   "expected": "revision holding other bytes, unreachable from the root, missing or not held: the review counts as no review",
+   "id": "PRED:S1-REVISION-MISMATCH",
+   "status": "PASS"
+  },
+  {
+   "actual": "indexed review subject unreadable",
+   "attested": null,
+   "expected": "an unreadable object at a verified revision propagates to the caller",
+   "id": "S2-REVISION-UNREADABLE",
+   "status": "PASS"
+  },
+  {
+   "actual": [
+    [],
+    [
+     "genuine",
+     []
+    ]
+   ],
+   "attested": null,
+   "expected": "a custody review and a post-F finding review, revision a commit after F reachable from effective M: both bind",
+   "id": "PRED:S1-REVISION-POST-F",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "same id, absent from R*": [
+     "provisional",
+     []
+    ],
+    "same id, in R*": [
+     "disqualified",
+     []
+    ]
+   },
+   "attested": null,
+   "expected": "an invalidating review whose reviewer is byte-equal to the record's author, record in R*: disqualified; absent from R*: provisional (r9 Amendment 1)",
+   "id": "PRED:S1-INVALIDATING-SAME-ID",
+   "status": "PASS"
+  },
+  {
+   "actual": [],
+   "attested": null,
+   "expected": "a review by another identity carrying a well-formed declaration: the record passes lint",
+   "id": "PRED:S2-POS",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "absent": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration is missing or malformed"
+    ],
+    "an extra key": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration is missing or malformed"
+    ],
+    "depends_on holding a malformed string": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration is missing or malformed"
+    ],
+    "depends_on not an array": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration is missing or malformed"
+    ],
+    "not_author \"true\"": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration is missing or malformed"
+    ],
+    "not_author false": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration is missing or malformed"
+    ],
+    "two same-identity elements": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration is missing or malformed"
+    ]
+   },
+   "attested": null,
+   "expected": "the declaration absent or malformed: the review counts as no review",
+   "id": "PRED:S2-DECL-MISSING",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "names it respelled": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration names a party the reviewer must be independent of"
+    ],
+    "names the author": [
+     "record plan/r.json: review plan/r.review.json: the independence declaration names a party the reviewer must be independent of"
+    ]
+   },
+   "attested": null,
+   "expected": "depends_on names the author, plainly or respelled: the review counts as no review",
+   "id": "PRED:S2-DECL-AUTHOR",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "SESSIONFIXTUREWRITER": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is the same identity as a party it must be independent of"
+    ],
+    "Session_Fixture-Writer": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is the same identity as a party it must be independent of"
+    ],
+    "shared login": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is the same identity as a party it must be independent of"
+    ]
+   },
+   "attested": null,
+   "expected": "the writer reviewing its own record under a respelling, or author and reviewer one shared login: the same identity by key, so the review counts as no review",
+   "id": "PRED:S2-RESPELL",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "' session.r'": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is not an identity string"
+    ],
+    "''": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is not an identity string"
+    ],
+    "'1234'": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is not an identity string"
+    ],
+    "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is not an identity string"
+    ],
+    "'https://example.invalid/runs/1'": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is not an identity string"
+    ],
+    "'session r'": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is not an identity string"
+    ],
+    "'session.\u0433'": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is not an identity string"
+    ],
+    "author ' session.r'": [
+     "record plan/r.json: author missing or not a person"
+    ],
+    "author ''": [
+     "record plan/r.json: author missing or not a person"
+    ],
+    "author '1234'": [
+     "record plan/r.json: author missing or not a person"
+    ],
+    "author 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'": [
+     "record plan/r.json: author missing or not a person"
+    ],
+    "author 'https://example.invalid/runs/1'": [
+     "record plan/r.json: author missing or not a person"
+    ],
+    "author 'session r'": [
+     "record plan/r.json: author missing or not a person"
+    ],
+    "author 'session.\u0433'": [
+     "record plan/r.json: author missing or not a person"
+    ]
+   },
+   "attested": null,
+   "expected": "a reviewer or author that is not an identity string: the record fails lint",
+   "id": "PRED:S2-MALFORMED",
+   "status": "PASS"
+  },
+  {
+   "actual": {
+    "identity options": [],
+    "lint": [
+     "record plan/r.json: review plan/r.review.json: the reviewer is the same identity as a party it must be independent of"
+    ],
+    "offered by argument refused": true
+   },
+   "attested": null,
+   "expected": "no command-line option takes an identity and one offered is refused; a registry beside the record naming the author and the respelled reviewer as different parties is ignored: the record-field outcome (the same identity, no review) stands. The commit-author variant is covered structurally: the lint reads a Store of record bytes and no commit object, so no commit author can reach it",
+   "id": "PRED:S2-FIELD-ONLY",
+   "status": "PASS"
+  }
+ ],
+ "schema": "oi-local-controls/1",
+ "suite": "sessions"
+}
