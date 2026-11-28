@@ -1,0 +1,48 @@
+#### 5.4.3 (c) Knowledge exceeding direct observational access under the same operational limits
+
+1. **Indirect distinguishability (inference from records over time).**
+   - Identification by inference (Proposition 24.5(i)): with a known `P`, `r`, `μ` and a retained passive word, a hidden quantity is identified exactly when it is constant on the compatible fibre. In the swap model `φ(v,h) = (h,v)` with readout `v`, two readings determine `h_0` (Substratum.md:60), and under the uniform law `I(X_0; X_2 | X_1) = 1` while `H(H_1 | X_0, X_1) = 0` (Substratum.md:359). Who holds the retained word matters. Three cases are distinct:
+     - (i) **An external analyst holding the history.** The identification is the analyst's, not V's. This is the case Proposition 24.5 states ("Suppose the observer may retain the exact passive readings"); it "supplies no physical record-storage or intervention mechanism" (Substratum.md:361).
+     - (ii) **An embedded observer retaining the history in its own configuration.** In the swap model V's configuration is the one readout bit, so V cannot hold `X_0` and `X_1` together. In any model where V does hold its full history, the history is a function of `X_t`, and `M_t = 0` relative to V's complete configuration (item 5).
+     - (iii) **A restricted readout of an observer holding additional records.** If `X_t = r(V_t)` is a readout and V's configuration also carries a register of past readouts, V could identify `h` while the readout process keeps positive conditional memory. The corpus exhibits no such model; it is consistent with item 5 but not shown.
+   - So the swap example shows indirect state identification by a holder of the history. It does not show a physically implemented observer that holds complete knowledge of the hidden state while keeping positive C4 memory relative to its complete configuration. By item 5 such an observer of type (ii) is impossible; type (iii) is not exhibited. Within these limits the readings are passive and no further interaction is used.
+   - Under the same prior this knowledge gives no prediction of the next visible outcome beyond the visible law. The next-step law after history `p` is the pushforward of the hidden posterior `μ_p` (`pushforward_identity`, Main.md:97), so what can be inferred about `H_t` is already priced into the conditional law.
+   - Limits: Proposition 24.5 "assumes the dynamics, preparation support and retained records are available. It supplies no physical record-storage or intervention mechanism", and a record with `R` values cannot separate more than `R` initial states (pigeonhole, Substratum.md:361).
+2. **Known invariants.**
+   - Knowing a conserved quantity restricts the hidden state to a level set, which acts as a constraint on the prior. On a conserved energy shell, the shell conditional `μ_H(h | i) ∝ 1[E_H(h) = E − e_i]` depends on `i`. Substituting it for OI's fixed prior "would replace a product preparation by a correlated ensemble and a different projection theorem" (GR.md:86).
+   - Generally, the reduced law depends on the prior (Main.md:84–90).
+   - The corpus records the linear rule's conserved quadratic invariant (Main.md:736, item (v)), but has no theorem on how an observer uses a known invariant.
+3. **Prior information.**
+   - The same bijection and partition under different priors give different visible laws: "the two-state swap under uniform versus point-mass hidden priors" (Main.md:58).
+   - Consequence (elementary): under a point-mass hidden prior with known `φ`, the visible trajectory is deterministic, every conditional memory `M_t` is zero, and the (C4) sector is absent.
+   - So OI's memory-bearing sector, the sector that makes the quantum representation nontrivial (Main.md:14, 80), requires the prior to leave the hidden state uncertain. Whether that prior is a physical preparation or the observer's knowledge is not fixed by the corpus:
+     - Main.md:58 treats `μ_H` as part of the realization datum (the preparation).
+     - Main.md:60 selects "the maximal-entropy [measure] compatible with the observer's records", and Main.md:736 item (iv) calls this "a standard but substantive epistemic postulate".
+     - Main.md:702 attributes the reduced descriptions to "this epistemic limitation".
+   - Four objects must be kept apart:
+     - `μ_prep`: the physical preparation law of the hidden state, part of the realization datum (Main.md:58);
+     - `μ_prep(· | R)`: that law conditioned on the observer's records `R`; the visible law's next-step conditionals are its pushforwards (`pushforward_identity`, Main.md:97);
+     - `μ_prep(· | R, K)`: conditioned on records and further knowledge `K` (a known invariant, other prior information); it changes conditional predictions while the dynamics and the available operations stay unchanged (the point-mass case above is the extreme);
+     - the measure-selection principle, posit (iv) (Main.md:60, 736), which selects the counting measure as the maximal-entropy invariant measure compatible with the observer's records. This report does not reinterpret or modify it.
+   - Reading `μ_H` as a physical preparation does not remove epistemic conditioning: conditioning on more knowledge still changes predictions. The representation theorems (`S ⇔ D ⇔ Q_fb`) hold for every finite law, so they survive whichever of these laws is used. Whether the physical motivation for the selected measure survives a physical reading is a separate question, not assessed here.
+   - For the owner's hypothesis (an observational limit, not an epistemic one), this is the load-bearing point, and it is open.
+4. **Physically implemented inference.**
+   - OI's constructions realize record-dependent policies as part of one reversible map: in the adaptive Corollary the policy `π(x_vis)` selects the instrument from the retained record (Main.md:590). The program table costs up to `Θ(|O_max|^K log₂|F|)` bits, "paid for as an initial condition".
+   - In that construction quantum mechanics enters as the instrument data, so it is not a native OI inference mechanism.
+   - The corpus has no theorem bounding what an observer's own dynamics can come to know.
+   - Under the added assumption **K-phys** (an observer's knowledge at t is the correlation between its configuration `x_t` and the target quantity), two bounds follow from Lemma 1 plus the data-processing inequality [background]:
+     - knowledge held by V is at most `log₂|C_V|` bits;
+     - no physically implemented inference creates information about H beyond prior correlation and what coupling has carried into V.
+   - K-phys also implies that a full description of a generic `φ` on `|S| ≫ |C_V|` states cannot be stored in V, so knowledge of the laws would have to be embodied in V's dynamics rather than its state. OI has no notion of dispositional knowledge.
+5. **Self-retention and memory (new).**
+   - With `X_t` the full visible configuration (as in Main.md:97), suppose V retains its complete visible history in its configuration, so that `X_{<t}` is a function of `X_t`. Then `M_t = I(X_{<t}; X_{t+1} | X_t) = 0` exactly, by an elementary identity.
+   - Hence (C4)'s positive memory at the level of V's full configuration is always memory of a past that V does not hold at t. Verifying it needs history records held elsewhere: V at another time, a larger observer, or an external analyst.
+   - Not found stated in the corpus (searched Main, Substratum, Methodology).
+   - It does not apply to a restricted readout `r` of V (case (iii) of item 1), where V may retain more than `r` shows: `M_t` relative to the readout can be positive while V's complete configuration holds the history. It does not constrain an external analyst (case (i)) either.
+6. **Knowledge versus control.** Identifying a hidden state exactly confers no ability to manipulate it. Proposition 24.5 supplies no intervention mechanism, and full reversible control is not supplied by the stated substratum (`substratumGen_not_control`).
+
+**Answer to (c).** Within stated interfaces and resources, knowledge can exceed direct observational access in three ways: by inference from retained records with known laws and prior, by known invariants, or by prior information.
+- For inference, the retained records must be held somewhere: by an external analyst (case (i)); in V's own configuration (case (ii), where `M_t = 0` relative to V's complete configuration); or in a register beside a restricted readout (case (iii), not exhibited in the corpus).
+- Under the same prior, inference gives no gain in next-step prediction (pushforward identity) and no gain in control (O5, O6).
+- With known invariants or further prior information, conditional predictions change while the dynamics and the available operations are unchanged (item 3).
+- Which of these conditioned laws OI's selected measure describes is open.
