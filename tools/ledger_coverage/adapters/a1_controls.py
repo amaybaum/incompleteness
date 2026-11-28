@@ -399,9 +399,12 @@ def s11_2c(a):
 
 
 def rt_coverage(a):
+    from ledger_coverage.adapters import r6_row_controls as r6rows  # RT-SHIFT and RT-M
     code, res, t = a.run(['coverage', '--commit', E, '--check', 'item2'])
     a.record('RT-E', code == 0 and res.get('site_counts') == {'unchanged': 697}, 'PASS; 697 unchanged',
              {'exit': code, 'site_counts': res.get('site_counts'), 'hit_counts': res.get('hit_counts'), 'seconds': t})
+    # RT-SHIFT (R6.CTRL.11): RT-E's run on E with one blank line prepended to papers/Main.md and the FULL book file
+    r6rows.rt_shift(a, E)
     code, res, t = a.run(['coverage', '--commit', H, '--check', 'item2'])
     fc = res.get('finding_counts', {})
     nonhp = [i for i in res.get('items', []) if i['decision'] == 'FAIL' and i['obligation'] != 'HP']
@@ -429,8 +432,9 @@ def rt_coverage(a):
     argv = ['coverage', '--commit', x, '--check', 'item2'] + seg
     scope = 'ledgered and corpus paths of X_rep, and the segments E..H and H..X'
     code, res, t, scan = rep_run(a, argv, scope, retain_reads=True)
+    t0_run = a.rec.pending[-1]
     restored_code, restored, _, restored_scan = rep_run(a, argv, scope, case='restored',
-                                                        baseline=a.rec.pending[-1], retain_reads=True)
+                                                        baseline=t0_run, retain_reads=True)
     fc = res.get('finding_counts', {})
     sites = res.get('sites', [])
     segment = '%s..%s' % (H[:8], x[:8])
@@ -472,6 +476,8 @@ def rt_coverage(a):
                        '383 unchanged including 168 moved; 22 shared sites in 9 groups; 31 region splices; '
                        '18 line-attributed overlaps; D029 at Substratum.md:266 and :268 alone among merged sites; '
                        '215 region lines; confined run and restored result')
+    # RT-M (R6.CTRL.11): RT-T0's run with v1's mutation M1 in papers/Main.md, against RT-T0's unmutated run
+    r6rows.rt_m(a, H, x, argv, t0_run, res)
     a = phase
     if a.freeze is None:
         a.results['RT-T'] = {'id': 'RT-T', 'passed': False, 'status': 'NOT RUN', 'predicate': None,

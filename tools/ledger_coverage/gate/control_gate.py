@@ -952,6 +952,9 @@ def extract_count(key, result, bindings, attested):
 # equality; any other `have` field is prose and stays attested
 LITERAL_FIELDS = frozenset(['obligation', 'class', 'decision', 'state', 'profiles', 'rule_id', 'segment'])
 SELECTABLE = frozenset(['items', 'hits', 'sites'])
+# RT-SHIFT's site subject: every site of papers/Main.md and the FULL book file (R6.CTRL.11)
+RT_SHIFT_SUBJECT = 'every site in papers/Main.md and the FULL book file'
+RT_SHIFT_FILES = ('papers/Main.md', 'book/The-Incompleteness-of-Observation-FULL.md')
 
 
 def _select(spec, result, bindings):
@@ -4314,6 +4317,15 @@ def eval_case(exp, case_name, ev, row, record, findings_out, ctx=None, phase=Non
                 if got is not True:
                     findings_out.append(('raw-evidence-missing' if got is None else 'declarative-mismatch',
                                          'case %r: site condition %s not attested' % (case_name, s)))
+                continue
+            if rid == 'RT-SHIFT' and subj == RT_SHIFT_SUBJECT:
+                # a file-set subject (R6.CTRL.11): every result site of the two files, at least one, has each field
+                sel = [x for x in (result or {}).get('sites') or [] if x.get('file') in RT_SHIFT_FILES]
+                bad = [x.get('site_id') for x in sel
+                       if not all(_site_matches(x, k, v, result or {}, bindings) for k, v in fields.items())]
+                if not sel or bad:
+                    findings_out.append(('declarative-mismatch', 'case %r: site condition %s fails for %s'
+                                         % (case_name, s, bad[:5] or 'no site of the files')))
                 continue
             subjects = ((result or {}).get('sites') or []) + ((result or {}).get('hits') or [])
             sites = [x for x in subjects if _names(x, subj)]

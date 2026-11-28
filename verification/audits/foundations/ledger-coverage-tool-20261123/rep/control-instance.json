@@ -648,7 +648,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/a1_controls.py",
-    "blob_sha256": "bab740932a52197775839bf038f6d85a185e5f1f96e4d924c967364adf25d196"
+    "blob_sha256": "847ec495878a6ce18476e158a166d2b0452361a1fa51e88ff4e1c8dffd7ebb20"
    },
    {
     "path": "tools/ledger_coverage/adapters/a1exit_exact_edit.py",
@@ -900,7 +900,7 @@
    },
    {
     "path": "tools/ledger_coverage/gate/control_gate.py",
-    "blob_sha256": "2d713e870de1059bbd6ca86c739dde2d01ecca1ce8d3a867b87a91a775d585f8"
+    "blob_sha256": "93de7722f09c7614ca86e1891156106f07d44568a01bd4c6f25f1e70085719b4"
    },
    {
     "path": "tools/ledger_coverage/gate/gate_selftest.py",
