@@ -71,16 +71,25 @@ class World:
         self.ctx.sitemap['sites'].append({'site_id': site, 'file': A, 'pin_line': line})
         self.led['retained'] = [{'id': 'retained-fixture', 'site_ref': site, 'file': A, 'text': text, 'identity': True}]
 
-    def stage(self, M, records, cap, label):
+    def stage(self, M, records, cap, label, hit_records=(), ctx=None, pin_rules=None):
         refs = []
         for i, r in enumerate(records):
             r = dict(r, _ref={'path': 'records/r%d.json' % i, 'blob_sha256': util.sha256(util.canonical(r))})
             refs.append(r)
-        e = exmod.Execution(self.ctx, self.H, self.X, self.led, None, M, None, None, [], refs)
+        ctx = ctx or self.ctx
+        e = exmod.Execution(ctx, self.H, self.X, self.led, None, M, None, None, [], refs)
         e.candidate()
-        e.main_role(set(self.led['files']) | set(self.ctx.corpus(M)))
-        doc = control_records.stage_doc(e.items, operation='execution', side_changes=e.side_changes,
-                                        dispositions=e.dispositions)
+        if pin_rules is not None:
+            e.pins(pin_rules)
+        e.main_role(set(self.led['files']) | set(ctx.corpus(M)))
+        # R6.RECON.23: the reconciled-state trial over the in-memory landing, with the neutral tree profiles
+        trial = exmod.trial(e, [p for p in ctx.profiles.values() if p.kind == 'review' and p.applies_to == 'tree'],
+                            [p for p in ctx.profiles.values() if p.kind == 'deny' and p.applies_to == 'tree'],
+                            hit_records, pin_rules)
+        have = {i['fingerprint'] for i in e.items}
+        items = list(e.items) + [i for i in e.trial_items if i.get('tree') == 'landing' or i['fingerprint'] not in have]
+        doc = control_records.stage_doc(items, operation='execution', side_changes=e.side_changes,
+                                        dispositions=e.dispositions, reconciled_state_trial=trial)
         cap.rec.capture_doc('op C main role (recon_controls.py): %s' % label, doc)
         return doc
 

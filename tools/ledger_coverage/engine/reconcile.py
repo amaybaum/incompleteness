@@ -6,6 +6,8 @@ composed blob and the candidate blob (RC6-RC8), the protected bytes (RC9), the o
 classified side changes (RC11) and an empty `changes_decisions_on_X` (RC12). The composition itself is computed
 independently of any record (S6).
 """
+import re
+
 from . import outcome as oc
 from . import segments as sg
 from . import util
@@ -390,7 +392,7 @@ confirms_fields = ('start_M', 'end_M', 'sha256', 'resolved_sha256')
 
 
 def _hex64(v):
-    return isinstance(v, str) and len(v) == 64 and all(c in '0123456789abcdef' for c in v)
+    return isinstance(v, str) and re.fullmatch(r'[0-9a-f]{64}', v) is not None
 
 
 def _b64(v):

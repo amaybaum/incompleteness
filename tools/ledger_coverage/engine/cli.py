@@ -1673,6 +1673,7 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
     # R6.RECON.2; a review record is never a primary record; in the control harness every other record kind is
     # linted at its record commit (OBL-28 C-29)
     route_cands = []
+    trial_hits = []
     for r in a.classify:
         rev_text, rpath = split_ref(r)
         if not re.fullmatch(r'[0-9a-f]{40}', rev_text):
@@ -1713,6 +1714,9 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
                 records.items.append(oc.make_item('RECORD', 'record-invalid', rpath, None,
                                                   {'sha': d['_ref']['blob_sha256'], 'why': probs[0]}, detail=probs))
                 continue
+        if d.get('schema') == 'oi-hit-classification/1':
+            # hit classifications resolve review hits in the reconciled-state trial (R6.RECON.23), at X and at L
+            trial_hits += [dict(x, _ref=d['_ref']) for x in d.get('classifications', [d])]
         if d.get('schema') == 'oi-side-change-classes/1':
             missing = rec.item_list_problems(d) or ['%s entry %d lacks its id field' % m
                                                     for m in rec.entries_without_id(d)]
@@ -1800,6 +1804,14 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
         ex.main_role(set(led['files']) | corp, rp.get('record_tree'), rdir)
         # the main role's own items: MAIN, and RECORD for a record entry's form or RC12 (amendment 3)
         items += [i for i in ex.items if i['obligation'] in ('MAIN', 'RECORD') and i not in items]
+        # R6.RECON.23: the reconciled-state trial, with the deny profiles and the tree review profiles
+        trial = exmod.trial(ex, [p for p in ctx.profiles.values() if p.kind == 'review' and p.applies_to == 'tree'],
+                             [p for p in ctx.profiles.values() if p.kind == 'deny' and p.applies_to == 'tree'],
+                             trial_hits, pin_rules)
+        if trial is not None:
+            result['reconciled_state_trial'] = trial
+            have = {i['fingerprint'] for i in items}
+            items += [i for i in ex.trial_items if i.get('tree') == 'landing' or i['fingerprint'] not in have]
         items += category3(a, repo, cfg, loaded, H, M, led, recon, route_cands, ex, result, records)
         result['side_changes'] = ex.side_changes
         result['dispositions'] = getattr(ex, 'dispositions', [])
