@@ -894,6 +894,62 @@ def recon_schema(r, check, rec):
                                   else got[RS_CASES[9]]['disposition']}})
 
 
+# ---- RT-SHIFT and RT-M (R6.CTRL.11): helpers for a1_controls.py, which holds the A1 world at F ------------------
+
+RT_FILES = ('papers/Main.md', 'book/The-Incompleteness-of-Observation-FULL.md')
+
+
+def rt_shift(a, E):
+    """RT-SHIFT: RT-E's coverage run on E with one blank line prepended in memory to papers/Main.md and the FULL book
+    file, over the segment E..E'. `a` is a1_controls' A1 context (its repo overlay, `run` and `record`)."""
+    shifted = a.repo.derive(E, {f: b'\n' + a.repo.read(E, f) for f in RT_FILES}, parents=[E],
+                            subject='RT-SHIFT: one blank line prepended')
+    code, res, t = a.run(['coverage', '--commit', shifted, '--check', 'item2', '--segment', '%s..%s' % (E, shifted)],
+                         case='')
+    sites = [s for s in res.get('sites', []) if s.get('file') in RT_FILES]
+    bad = [s['site_id'] for s in sites if s.get('state') != 'moved' or s.get('line_delta') != 1]
+    a.record('RT-SHIFT', code == 0 and bool(sites) and not bad, 'PASS; every site in papers/Main.md and the FULL book '
+             'file moved by 1', {'exit': code, 'sites': len(sites), 'not_moved_by_1': bad[:10],
+                                 'site_counts': res.get('site_counts'), 'seconds': t})
+
+
+def _m1(repo, H, x, path, sites):
+    """v1's mutation M1 on X's file: one word changed inside the ledgered file outside every splice and not on a site.
+    The line chosen is the first line of X that no site's current lines cover, that occurs exactly once at H and once
+    at X (so no splice image holds it) and that carries a word of at least five letters; the word is reversed."""
+    import re
+    held = {n for s in sites if (s.get('current') or {}).get('file') == path
+            for n in range(s['current']['lines'][0], s['current']['lines'][1] + 1)}
+    hl = repo.read(H, path).decode('utf-8').split('\n')
+    xl = repo.read(x, path).decode('utf-8').split('\n')
+    for n, line in enumerate(xl, 1):
+        m = re.search(r'\b[A-Za-z]{5,}\b', line)
+        if n in held or not m or xl.count(line) != 1 or hl.count(line) != 1:
+            continue
+        xl[n - 1] = line[:m.start()] + m.group(0)[::-1] + line[m.end():]
+        return n, '\n'.join(xl).encode('utf-8')
+    return None, None
+
+
+def rt_m(a, H, x, argv, baseline_run, baseline):
+    """RT-M: RT-T0's run (argv, at X = x) with M1 applied in memory to papers/Main.md, against the retained unmutated
+    run `baseline_run` (its result `baseline`): FAIL with exactly one added unauthorized-edit."""
+    n, mutated = _m1(a.repo, H, x, RT_FILES[0], baseline.get('sites', []))
+    if n is None:
+        a.record('RT-M', False, 'FAIL with exactly one added unauthorized-edit', {'why': 'no line for M1'})
+        return
+    xm = a.repo.derive(x, {RT_FILES[0]: mutated}, parents=a.repo.parents(x), subject='RT-M: mutation M1')
+    code, res, t = a.run([xm if v == x else v.replace(x, xm) for v in argv], case='', baseline=baseline_run,
+                         mutation=[{'path': RT_FILES[0], 'line': n, 'mutation': 'M1'}])
+
+    def count(doc):
+        return sum(1 for i in doc.get('items', []) if i.get('class') == 'unauthorized-edit')
+    added = count(res) - count(baseline)
+    a.rec.pending[-1]['attested'] = {'added_relative_to_unmutated': {'items[class=unauthorized-edit]': added}}
+    a.record('RT-M', code == 20 and added == 1, 'FAIL with exactly one added unauthorized-edit',
+             {'exit': code, 'line': n, 'added_unauthorized_edit': added, 'seconds': t})
+
+
 GROUPS = [('CTX-INDICATOR', ctx_indicator), ('HP-SEMCLASS', hp_semclass), ('HP-RECORDS', hp_records),
           ('OUT-EXPLAIN', out_explain), ('REPRO-PYVER', repro_pyver),
           ('CONFIG-REFS', config_refs), ('LC-7', lc7), ('DELEG-RECDIR', deleg_recdir),
