@@ -2984,9 +2984,6 @@ A7_RUNS = {'A7-II-5': 2}
 # local cases whose control fails until the engine changes that the report of this suite names; their rows stay FAIL
 # and the cases keep their FAIL status, but the suite's exit status is that of the other controls
 ENGINE_HOOKS = {
-    'A6-FORM-2': 'category3 checks the revision of a review read from the record commit REV that adds its reviewed '
-                 'record against the roots, not as the post-freeze route binds it (the record base, r6 Amendment 10): '
-                 'the record\'s one review is a form failure',
     'A6-LIN-8': 'the Form (iii) fallback follows the run configuration\'s edit-id migrations outside the plan '
                 'lineage, which R6.RECON.26 (v) scopes the migration match to',
 }

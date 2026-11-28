@@ -41,24 +41,29 @@ def read_invalidated(x):
 
 
 def _reviewed(store, ref, sha, disregarded=()):
-    # Problems of the record's review: exactly one review record in its directory naming its exact reference (path
-    # and blob; a review naming the same bytes at another path is not its review, which narrows the current-review
-    # check of R6.OBL29.4 in the fail-closed direction), and the chain lint with that review admitted.
+    # Problems of the record's review: a review record in its directory naming its exact reference (path and blob; a
+    # review naming the same bytes at another path is not its review, which narrows the current-review check of
+    # R6.OBL29.4 in the fail-closed direction), and the chain lint with those reviews admitted. Every review of its
+    # directory naming the reference is a review of it and is checked (R6.REC.6): its form, its dissent, and, in the
+    # chain lint, its verdicts, each of which must accept. A review in another directory does not qualify for this
+    # check (OBL-29 remedy, direct review checks); it can still carry a category-3 finding.
     d = posixpath.dirname(ref['path'])
-    reviews = [s for s, (p, rv) in store.by_sha.items()
-               if isinstance(rv, dict) and rv.get('schema') == rec.review_schema and posixpath.dirname(p) == d
-               and isinstance(rv.get('reviewed'), dict) and rv['reviewed'].get('blob_sha256') == sha
-               and rv['reviewed'].get('path') == ref['path'] and (p, s) not in disregarded]
-    if len(reviews) != 1:
-        return ['%d review records in the record directory name its blob, not one' % len(reviews)]
-    review = store.by_sha[reviews[0]][1]
-    problems = fd.review_schema_problems(review)
-    if problems:
-        return problems
-    dissent = review.get('dissent')
-    if isinstance(dissent, str) and dissent.strip():
-        return ['the current repair review carries dissent']
-    return rec.lint_chain(ref, store, {sha, reviews[0]})
+    reviews = sorted(s for s, (p, rv) in store.by_sha.items()
+                     if isinstance(rv, dict) and rv.get('schema') == rec.review_schema and posixpath.dirname(p) == d
+                     and rv.get('kind', 'review') == 'review'
+                     and isinstance(rv.get('reviewed'), dict) and rv['reviewed'].get('blob_sha256') == sha
+                     and rv['reviewed'].get('path') == ref['path'] and (p, s) not in disregarded)
+    if not reviews:
+        return ['no review record in the record directory names its blob']
+    for s in reviews:
+        review = store.by_sha[s][1]
+        problems = fd.review_schema_problems(review)
+        if problems:
+            return problems
+        dissent = review.get('dissent')
+        if isinstance(dissent, str) and dissent.strip():
+            return ['the current repair review carries dissent']
+    return rec.lint_chain(ref, store, {sha} | set(reviews))
 
 
 def second_kind_findings(doc, ref, record_at, revision=None):
@@ -559,9 +564,37 @@ class Cumulative:
                                 'configuration': se.get('configuration'), 'invalidated': se.get('invalidated'),
                                 'verdict_item': None, 'form': list(form), 'entry_record': ref})
                 continue
+            rev = self.route_commit(p, o, doc)
             out += second_kind_findings(doc, ref, self.resolve_reviewed,
-                                        lambda d: rec.revision_problems(self.repo, self.roots, d))
+                                        lambda d, rev=rev: rec.revision_problems(self.repo, self.roots, d, rev))
         return unique(out)
+
+    # {(path, blob sha256): REV} of the reconciliation records the run reads by the post-freeze route (R6.RECON.2)
+    route_records = {}
+
+    def route_commit(self, path, oid, doc):
+        # r6 Amendment 10: the one review R6.RECON.2 (d) admits with a record read by the post-freeze route binds
+        # its revision to the record base, REV's single parent, with the reviewed bytes read from REV's tree. That
+        # review is the only review record in the record's directory of REV's tree naming the record's exact
+        # reference; for every other review the roots' acceptance stands (None).
+        reviewed = doc.get('reviewed') if isinstance(doc, dict) else None
+        if not isinstance(reviewed, dict):
+            return None
+        rev = self.route_records.get((reviewed.get('path'), reviewed.get('blob_sha256')))
+        if rev is None or not isinstance(reviewed.get('path'), str) or \
+                posixpath.dirname(path) != posixpath.dirname(reviewed['path']):
+            return None
+        _key, ents = self.repo.prefix_entries(rev, self.prefix, self.keep)
+        named = [(p, o) for p, _m, o in ents if self.info[o][0] == fd.tag_strict and
+                 posixpath.dirname(p) == posixpath.dirname(reviewed['path']) and
+                 self._names(o, reviewed)]
+        return rev if named == [(path, oid)] else None
+
+    def _names(self, oid, reviewed):
+        d = fd.strict_parse(self.repo.read_blob_uncached(oid))
+        return isinstance(d, dict) and d.get('schema') == rec.review_schema and \
+            isinstance(d.get('reviewed'), dict) and d['reviewed'].get('path') == reviewed.get('path') and \
+            d['reviewed'].get('blob_sha256') == reviewed.get('blob_sha256')
 
     def git_id(self, ref):
         """The git blob id of the R* entry at exactly {path, blob_sha256}, or None."""

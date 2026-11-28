@@ -264,7 +264,11 @@ def lint_problems(repo, rev, path, data, doc, scope, scan, config_refs):
     if len(reviews) != 1:
         return ['%d review records in the record directory name its blob, not one' % len(reviews)], None
     review = reviews[0]
-    out = rec.lint_chain(ref, st, {sha, review[0]})
+    # R6.REC.6: every other review record of the scanned set naming the record's reference, in any directory, is a
+    # review of it as well and is checked by the chain lint
+    others = {s for _p, s, rv in keyed if isinstance(rv, dict) and rv.get('schema') == review_schema
+              and reference_key(rv.get('reviewed')) == (path, sha)}
+    out = rec.lint_chain(ref, st, {sha, review[0]} | others)
     heads = sorted(p for p, s, x in keyed if (p, s) != (path, sha) and isinstance(x, dict)
                    and reference_key(x.get('supersedes')) == (path, sha))
     if heads:

@@ -305,6 +305,8 @@ def category3(a, repo, cfg, loaded, H, M, led, recon, route_cands, ex, result, r
         # defensive: in a control-harness run there is no F root, so a record the configuration cites is outside R*
         # (control A1-INDEPENDENT-RECORD-VIA-EXPLICIT-ONLY fails without it)
         cum.explicit_record_at = explicit_at
+        # r6 Amendment 10: the records the run reads by the post-freeze route, by reference, with their REV
+        cum.route_records = {(c[2], util.sha256(c[3])): c[1] for c in route_cands}
         # an explicitly read review's revision is checked against the roots of R* and the commit it is read from
         found = c3.unique(cum.findings() + c3.findings_of_records(
             recon + explicit_reviews, schemas, lambda ref: cum.record_at(ref) or explicit_at(ref),
