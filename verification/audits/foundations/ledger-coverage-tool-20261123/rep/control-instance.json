@@ -11,6 +11,12 @@
      "commit": null,
      "path": "verification/audits/foundations/ledger-coverage-tool-20261123/rep/edits.json",
      "role": "edits"
+    },
+    {
+     "blob_sha256": "2856e58c65817865a57fc34851ab3319d1cdda86f72f76a77fc6c063b2f1d98c",
+     "commit": "3e73633308bdef99f65f6117733aaf86097c7b22",
+     "path": "verification/audits/foundations/a1exit-design-r6-20261125/inputs/edits_check.py",
+     "role": "checker"
     }
    ],
    "module": {
@@ -463,7 +469,7 @@
    }
   },
   {
-   "applies_to": "tree",
+   "applies_to": "added-text",
    "kind": "review",
    "name": "resid",
    "pattern_sha256": "39a91e1a3d6a628adc889f83a034aa6399942d984c8dc8b3e963fdb0ff9a18d4",
