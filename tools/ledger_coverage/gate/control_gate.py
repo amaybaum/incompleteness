@@ -2984,8 +2984,6 @@ def _fixed_terms_case(ctx, phase, rid, ev, case, result, observed):
                 REP_EDITS not in observed['paths_by_commit'].get(companion.get('commit') or pinned_led, ())):
             raise ValueError('the item7 scan did not read the exact ledger and companion edits')
         ledger_paths = set(json.loads(led)['files'])
-        if subject == X and observed['paths_by_commit'].get(H) != sorted(ledger_paths):
-            raise ValueError('the item7 candidate scan does not retain the complete H-ledger read scope')
     invocation = list(case['argv'])
     for flag in ('--out', '--repo'):
         if len(_case_args(invocation, flag) or []) != 1:
@@ -3026,6 +3024,13 @@ def _fixed_terms_case(ctx, phase, rid, ev, case, result, observed):
     exact = set(cfg['corpus'].get('paths', []))
     allowed = {p for p in entries.keys() | (build['changes'].keys() if subject == X else set())
                if p in exact or any(rx.search(p) for rx in patterns)}
+    if ledger_paths and subject == X:
+        # the item7 candidate scan's reads at the prior endpoint H (`--base H`): the ledger's files, whose splices'
+        # FROM regions decide new-pattern-in-replacement (R6.HIT.2), and every corpus path of H, at which an unheld
+        # hit's `pre_existing` is decided (R6.HIT.3: identical text unheld at the prior endpoint), exactly
+        at_h = {p for p in entries if p in exact or any(rx.search(p) for rx in patterns)}
+        if observed['paths_by_commit'].get(H) != sorted(at_h | ledger_paths):
+            raise ValueError('the item7 candidate scan does not read exactly the H corpus and ledger scope at H')
     if (not allowed or result['covered_paths'] != sorted(allowed) or
             observed['read_paths'] != sorted(allowed | ledger_paths) or
             not _representative_read_scope(repo, cfg, led, edits, build if subject == X else {'changes': {}}, observed)):
