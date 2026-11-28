@@ -864,7 +864,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/purity.py",
-    "blob_sha256": "8989c010e479bfc2f40a20303cb42cd9ee2f1eaddcdb4a80bb6b42a617da964a"
+    "blob_sha256": "ad146b7ae6b90133206401b5e7615b399fc63d5afcf870ad4123b869d50fc920"
    },
    {
     "path": "tools/ledger_coverage/engine/recon_route.py",

@@ -84,6 +84,9 @@ enumerations = frozenset([
 # The design's fixed name of the plan's file of record pins (sec. 6.3, configuration admission point 2): a fourth
 # category, linted to be one file name of the plan's record directory. It names no retirement.
 interface_names = frozenset(['PREREG.md'])
+# R6.CORE.5 (amendment 13): the five suffixes of the executed-path floor that R6.CFG.4 fixes; a suffix a configuration
+# adds to executed_suffixes is not on the allowlist
+executed_floor_suffixes = frozenset(['.py', '.lean', '.yml', '.yaml', '.sh'])
 # Public result and runtime literals, limited to their existing engine routines.
 protocol_literals = {
     'engine/adjudication.py': {
@@ -124,6 +127,9 @@ def lint_allowlist():
     bad += ['schema id %r' % x for x in schema_ids if not _schema_rx.match(x)]
     bad += ['enumeration %r' % x for x in enumerations if not _enum_rx.match(x)]
     bad += ['interface name %r' % x for x in interface_names if not re.match(r'^[A-Za-z][A-Za-z0-9_-]*\.md$', x)]
+    from . import findings as fd
+    if executed_floor_suffixes != frozenset(fd.executed_floor) or len(executed_floor_suffixes) != 5:
+        bad.append('the executed-path floor suffixes are not the five the design fixes')
     bad += ['scoped protocol literal %r' % x for scopes in protocol_literals.values()
             for literals in scopes.values() for x, limit in literals.items()
             if not _enum_rx.fullmatch(x) or type(limit) is not int or limit < 1]
@@ -131,7 +137,8 @@ def lint_allowlist():
 
 
 def allowed(s):
-    return s in field_names or s in schema_ids or s in enumerations or s in interface_names
+    return s in field_names or s in schema_ids or s in enumerations or s in interface_names or \
+        s in executed_floor_suffixes
 
 
 def engine_sources(root=None):
