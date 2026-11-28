@@ -6187,9 +6187,11 @@
    },
    "procedure": {
     "name": "smudge-filter",
-    "lib": "oracle",
+    "lib": "prerun",
     "evidence": [
-     "marker listing per case"
+     "step exit file per case",
+     "marker listing per case, taken after the step",
+     "the clone's checked-out commit and tree ids per case"
     ]
    },
    "source": "none (runner-only: none)"
@@ -21898,7 +21900,8 @@
     "name": "pyver",
     "lib": "hash",
     "evidence": [
-     "result.json of each run under each of the two CPython minor versions"
+     "result.json of each run under each of the two CPython minor versions",
+     "per run, an interpreter-identity file (sys.implementation.name and sys.version_info) written in the same job by the executable that the run's retained argv names"
     ],
     "note": "the library entry hash names engine.blob_sha256; this row compares record_checks.anchors_sha256"
    },
@@ -24121,7 +24124,7 @@
    "expect": {
     "cases": [
      {
-      "case": "three ledgered paths changed on M, two covered by applying records and one by none",
+      "case": "three ledgered paths changed on M, two covered by locally valid entries and one by none",
       "outcome": "FAIL",
       "classes_include": [
        "base-drift"
@@ -24136,7 +24139,7 @@
         ]
        },
        {
-        "equals": "the result lists exactly one disposition for each path that differs between H and M and is ledgered or corpus: two reconciled, each naming its record, and one base-drift naming that no admitted record covers it; no other path has one"
+        "equals": "the result lists exactly one disposition for each path that differs between H and M and is ledgered or corpus: three base-drift; for each of the two covered paths, `record` null and `failed` holding one element naming its covering record whose conditions include RC10; for the uncovered path, `failed` [{record: null, conditions: [\"no-record\"]}]; no other path has one"
        }
       ]
      },
@@ -26272,7 +26275,7 @@
       ]
      },
      {
-      "case": "countercase: a review with a well-formed invalidates verdict whose reviewer equals the reviewed record's author after trimming and case-folding (an independence failure: not a finding; the record fails lint)",
+      "case": "countercase: a review with a well-formed invalidates verdict whose reviewer is byte-equal to the reviewed record's author (an independence failure: not a finding; the record fails lint)",
       "outcome": "FAIL",
       "classes_include": [
        "record-invalid"
@@ -27971,6 +27974,60 @@
    "source": "r6 amendment 6 (owner directions of 2026-11-26, #1169 comments 7187418279, item 4, 7188752730, item 2, and 7189470338, items 1, 3 and 4; reviews on PR #1593: 7189446310, 7189621405, 7190234470 and 7190255132)",
    "flags": [
     "added by amendment 6 (a proposal); no runner records it before the tool revision implements it"
+   ]
+  },
+  {
+   "id": "RECON-OPB",
+   "requirements": [
+    "R6.RECON.23"
+   ],
+   "runner": null,
+   "operations": [
+    "execution",
+    "coverage"
+   ],
+   "direction": "both",
+   "predicate_kind": "procedural",
+   "expect": {
+    "cases": [
+     {
+      "case": "the reconciled-state trial with op C's in-process op B run at X on exactly R6.PLAN.4's inputs: its site verdicts equal those of a standalone coverage run on the same inputs (positive)",
+      "outcome": "ANY",
+      "invariants": [
+       {
+        "not_class": [
+         "context-meaning-unverified"
+        ]
+       },
+       {
+        "equals": "op C's in-process op B site verdicts at X equal the site verdicts of the standalone coverage run, and op C's result records the in-process op B's inputs and a digest of its site states"
+       }
+      ]
+     },
+     {
+      "case": "countercase: an input of op C's in-process op B differs from R6.PLAN.4's inputs: every hold or resolution that depends on an op B site verdict is not established; and a copy of op C's result whose recorded op B inputs or site-state digest are inconsistent with its op B site verdicts or with the standalone coverage run is rejected",
+      "outcome": "FAIL",
+      "classes_include": [
+       "context-meaning-unverified"
+      ],
+      "invariants": [
+       {
+        "items_include": [
+         {
+          "resolution_validity": "not-established"
+         }
+        ]
+       },
+       {
+        "equals": "the inconsistent result is rejected and no hold or resolution is kept on it"
+       }
+      ]
+     }
+    ]
+   },
+   "source": "r6 amendment 12 (owner decisions of 2026-11-28, #1577 comments 7240128780 and 7240799485)",
+   "flags": [
+    "added by amendment 12; no runner records it before the tool revision implements it"
    ]
   }
  ],
