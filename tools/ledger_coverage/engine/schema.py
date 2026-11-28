@@ -85,10 +85,11 @@ def validate(doc, sch=None, path='$'):
     return errs
 
 
+# Amendment 12 D3, the equality control RECON-OPB; the segments are those of R6.PLAN.4.
 def op_b_problems(op_c, coverage, segments):
-    """Amendment 12 D3 (RECON-OPB): the op B record of an op C result's reconciled-state trial checked against its own
-    site states, R6.PLAN.4's segments ([[from, to, ledger ref or None]]) and a standalone coverage run on the same
-    inputs. Returns the reasons the result is rejected ([] when it is consistent)."""
+    """The op B record of an op C result's reconciled-state trial checked against its own site states, the planned
+    segments ([[from, to, ledger ref or None]]) and a standalone coverage run on the same inputs. Returns the reasons
+    the result is rejected ([] when it is consistent)."""
     from . import util
     t = (op_c or {}).get('reconciled_state_trial') if isinstance(op_c, dict) else None
     b = (t or {}).get('op_b') if isinstance(t, dict) else None
@@ -101,7 +102,7 @@ def op_b_problems(op_c, coverage, segments):
     if not isinstance(sites, list) or not isinstance(digest, str) or util.fingerprint(sites) != digest:
         out.append('the recorded site-state digest is not that of the recorded site states')
     if b.get('segments') != segments:
-        out.append('the recorded op B inputs are not R6.PLAN.4\'s segments')
+        out.append('the recorded op B inputs are not the planned segments')
     if not isinstance(coverage, dict) or coverage.get('site_states_sha256') != digest:
         out.append('the site states differ from the standalone coverage run')
     return out

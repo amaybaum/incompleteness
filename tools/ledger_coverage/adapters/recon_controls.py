@@ -9,6 +9,7 @@ retained as the case's result. Cases the tool revision cannot evaluate yet are n
 their rows record FAIL.
 """
 import base64
+import json
 import copy
 from types import SimpleNamespace
 
@@ -244,7 +245,8 @@ def recon_controls(cap):
     w3 = World(three=True)
     M3 = w3.main({A: ('epsilon closing line.', 'epsilon edited.'), B: ('final row three.', 'final edited.'),
                   C_PATH: ('# heading three', '# heading three, edited')})
-    e1 = w3.stage(M3, [w3.record(M3, A), w3.record(M3, B)], cap, 'three drifted paths, two covered')
+    r3a, r3b = w3.record(M3, A), w3.record(M3, B)
+    e1 = w3.stage(M3, [r3a, r3b], cap, 'three drifted paths, two covered')
     name_last(cap, ENUM[0], uncovered_path=C_PATH)
     paths = sorted(d['path'] for d in e1['dispositions'])
     missing = dict(e1, dispositions=[d for d in e1['dispositions'] if d['path'] != C_PATH])
@@ -261,10 +263,24 @@ def recon_controls(cap):
         cap.rec.capture_doc('schema check of a mutated result (recon_controls.py)',
                             {'operation': 'schema check', 'schema_errors': probs, 'exit_status': None},
                             case=case, attested={'outcome': 'PREDICATE', 'schema_errors': probs})
-    kinds = sorted((d['path'], d['disposition'], bool(d.get('record')), d.get('why')) for d in e1['dispositions'])
-    listed_ok = kinds == [(A, 'reconciled', True, None), (B, 'reconciled', True, None),
-                          (C_PATH, 'base-drift', False, 'no admitted record covers the path')]
-    ok = listed_ok and 'missing disposition' in p1 and 'disposition for an unchanged path' in p2 and \
+    # amendment 12 E2: the two locally valid entries fail RC10 (their records' runs differ from this run), so all three
+    # paths are base-drift; each covered path's `failed` names its covering record, the uncovered path's no record
+    kinds = sorted((d['path'], d['disposition'], d.get('record'), json.dumps(d.get('failed'), sort_keys=True))
+                   for d in e1['dispositions'])
+    ref = {A: {'path': 'records/r0.json', 'blob_sha256': util.sha256(util.canonical(r3a))},
+           B: {'path': 'records/r1.json', 'blob_sha256': util.sha256(util.canonical(r3b))}}
+
+    def covered(d):
+        f = d.get('failed')
+        return d.get('record') is None and isinstance(f, list) and len(f) == 1 and isinstance(f[0], dict) and \
+            f[0].get('record') == ref[d['path']] and 'RC10' in (f[0].get('conditions') or [])
+
+    by_path = {d.get('path'): d for d in e1['dispositions']}
+    listed_ok = len(e1['dispositions']) == 3 and sorted(by_path) == sorted([A, B, C_PATH]) and \
+        all(d.get('disposition') == 'base-drift' for d in e1['dispositions']) and \
+        covered(by_path[A]) and covered(by_path[B]) and by_path[C_PATH].get('record') is None and \
+        by_path[C_PATH].get('failed') == [{'record': None, 'conditions': ['no-record']}]
+    ok = not ENUM_NOT_BUILT and listed_ok and 'missing disposition' in p1 and 'disposition for an unchanged path' in p2 and \
         all(x == ['dispositions entry not of the R6.RECON.36 form'] for x in p5_each) and \
         not schema.recon36_problems(e1)
     cap.attest(ENUM[0], {'equals': ENUM_EQUALS} if listed_ok else {})
@@ -803,7 +819,7 @@ MULTI = ['two ledgered paths in two files changed on M, each covered by its own 
          'countercase: the same run with the second record removed',
          "countercase: the second record failing RC2 (its m differs from the path's blob at M)",
          'countercase: an unledgered non-corpus path changed on M left unclassified']
-ENUM = ['three ledgered paths changed on M, two covered by applying records and one by none',
+ENUM = ['three ledgered paths changed on M, two covered by locally valid entries and one by none',
         'countercase: the same result with one disposition removed',
         'countercase: the same result with a disposition for a path that does not differ between H and M',
         'the same result: each dispositions entry carries path, disposition, category, record, failed (one element per '
@@ -814,8 +830,9 @@ ENUM = ['three ledgered paths changed on M, two covered by applying records and 
 # cases 4, 6, 7 and 8 need a full op C result (category3, inputs) and the trial's site carry-over: not built here
 ENUM_NOT_BUILT = (4, 6, 7, 8)
 ENUM_EQUALS = ('the result lists exactly one disposition for each path that differs between H and M and is ledgered '
-               'or corpus: two reconciled, each naming its record, and one base-drift naming that no admitted record '
-               'covers it; no other path has one')
+               'or corpus: three base-drift; for each of the two covered paths, `record` null and `failed` holding one '
+               'element naming its covering record whose conditions include RC10; for the uncovered path, `failed` '
+               '[{record: null, conditions: ["no-record"]}]; no other path has one')
 CORPUS = ["a corpus path the ledger does not list, changed on M, covered by a reviewed record entry with no splices, l "
           "equal to m, x equal to the path's blob at H, and null ledger_binding values (positive)",
           'countercase: the same entry with l differing from m',

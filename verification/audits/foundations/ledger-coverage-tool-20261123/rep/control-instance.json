@@ -756,7 +756,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/recon_controls.py",
-    "blob_sha256": "127a70df00a645c7d528ad478f4cfbba1e6222eea01ec448cd1b1f1eb061d660"
+    "blob_sha256": "bf5e43d0a50214d9a0bb976efa8dbdd1e2a835cac92b2936d612e59e68e39818"
    },
    {
     "path": "tools/ledger_coverage/adapters/record_directory_controls.py",
@@ -888,7 +888,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/schema.py",
-    "blob_sha256": "fbb72c4112740d4bd487164bd7d62b09dfc3f049268e5e475db8395003d82962"
+    "blob_sha256": "c5ac91fb6133d1b8e37647eba78c5289ca58e7718377ee4c75d4b4be6207a1b8"
    },
    {
     "path": "tools/ledger_coverage/engine/schemas/oi-ledger-coverage-5.schema.json",
