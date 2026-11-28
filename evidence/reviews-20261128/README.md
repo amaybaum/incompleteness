@@ -19,3 +19,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | amendment12-final-66cbd43c.md | `e137ba2a4e54f994fdfac8a4a1ce7c9ca4efe36cfa4308d73f9ddaf9dcf2c8d6` | `e137ba2a4e54f994fdfac8a4a1ce7c9ca4efe36cfa4308d73f9ddaf9dcf2c8d6` |
 | route-assessment.md | `6d7ae71a4ff17f9e4d414bd739bc3ccff65db6a01d10551bb0b6131be704c3c8` | `6d7ae71a4ff17f9e4d414bd739bc3ccff65db6a01d10551bb0b6131be704c3c8` |
 | h-check-feca0cd4.md | `9389e32d0c069303182fe51da1d9109dc53e83e423c8f4b63c35b16b2c2e9ee5` | `64318a4c8244110d17b56ec2cf0b7b4a25e01c870f0f84f6044e04147f247651` |
+| g1-amendment-review.md | `20ca8f266486197f37c27ae1a37bbec7f60b022a06723bb49c8aa539d09aa45a` | `20ca8f266486197f37c27ae1a37bbec7f60b022a06723bb49c8aa539d09aa45a` |
