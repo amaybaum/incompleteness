@@ -226,17 +226,27 @@ def recon_controls(cap):
     missing = dict(e1, dispositions=[d for d in e1['dispositions'] if d['path'] != C_PATH])
     extra = dict(e1, dispositions=e1['dispositions'] + [{'path': 'notes/unchanged.md', 'disposition': 'reconciled'}])
     p1, p2 = schema.disposition_problems(missing), schema.disposition_problems(extra)
-    for case, probs in ((ENUM[1], p1), (ENUM[2], p2)):
+    # case 5: an entry whose failed is a flat list of condition names, and one whose record is missing (R6.RECON.36)
+    flat = copy.deepcopy(e1)
+    flat['dispositions'][0]['failed'] = ['RC10']
+    no_record = copy.deepcopy(e1)
+    no_record['dispositions'][0].pop('record')
+    p5 = sorted(set(schema.recon36_problems(flat)) | set(schema.recon36_problems(no_record)))
+    p5_each = [schema.recon36_problems(flat), schema.recon36_problems(no_record)]
+    for case, probs in ((ENUM[1], p1), (ENUM[2], p2), (ENUM[4], p5)):
         cap.rec.capture_doc('schema check of a mutated result (recon_controls.py)',
                             {'operation': 'schema check', 'schema_errors': probs, 'exit_status': None},
                             case=case, attested={'outcome': 'PREDICATE', 'schema_errors': probs})
     kinds = sorted((d['path'], d['disposition'], bool(d.get('record')), d.get('why')) for d in e1['dispositions'])
     listed_ok = kinds == [(A, 'reconciled', True, None), (B, 'reconciled', True, None),
                           (C_PATH, 'base-drift', False, 'no admitted record covers the path')]
-    ok = listed_ok and 'missing disposition' in p1 and 'disposition for an unchanged path' in p2
+    ok = listed_ok and 'missing disposition' in p1 and 'disposition for an unchanged path' in p2 and \
+        all(x == ['dispositions entry not of the R6.RECON.36 form'] for x in p5_each) and \
+        not schema.recon36_problems(e1)
     cap.attest(ENUM[0], {'equals': ENUM_EQUALS} if listed_ok else {})
     out['RECON-ENUM'] = ok
-    out['_RECON-ENUM'] = {'dispositions': kinds, 'missing': p1, 'extra': p2}
+    out['_RECON-ENUM'] = {'dispositions': kinds, 'missing': p1, 'extra': p2, 'flat_or_no_record': p5_each,
+                          'not_built': [ENUM_NOT_BUILT]}
 
     # RECON-CORPUS
     w4 = World()
@@ -646,7 +656,14 @@ MULTI = ['two ledgered paths in two files changed on M, each covered by its own 
          'countercase: an unledgered non-corpus path changed on M left unclassified']
 ENUM = ['three ledgered paths changed on M, two covered by applying records and one by none',
         'countercase: the same result with one disposition removed',
-        'countercase: the same result with a disposition for a path that does not differ between H and M']
+        'countercase: the same result with a disposition for a path that does not differ between H and M',
+        'the same result: each dispositions entry carries path, disposition, category, record, failed (one element per '
+        'covering record, or no-record), conflicts and why; category3 carries findings, blocked and reassessments; '
+        'inputs.classify_records entries carry the review, and inputs.record_base is present (R6.RECON.36) (positive)',
+        'countercase: the same result with a dispositions entry whose failed is a flat list of condition names, or whose '
+        'record is missing']
+# cases 4, 6, 7 and 8 need a full op C result (category3, inputs) and the trial's site carry-over: not built here
+ENUM_NOT_BUILT = (4, 6, 7, 8)
 ENUM_EQUALS = ('the result lists exactly one disposition for each path that differs between H and M and is ledgered '
                'or corpus: two reconciled, each naming its record, and one base-drift naming that no admitted record '
                'covers it; no other path has one')

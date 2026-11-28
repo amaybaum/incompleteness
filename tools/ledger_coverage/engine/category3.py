@@ -195,7 +195,7 @@ def blocked_items(repo, H, M, blocked, dispositions):
         differs = repo.blob_id(H, path) != repo.blob_id(M, path)
         fp = {'record': f['record'], 'path': path, 'edit': eid}
         if eid is not None and differs and path in by_path:
-            by_path[path].update(disposition=blocked_class, finding=f['record'], edit=eid)
+            by_path[path].update(disposition=blocked_class, category=3, finding=f['record'], edit=eid)
             items.append(oc.make_item('RET', blocked_class, path, None, fp, file=path,
                                       detail='a finding invalidates edit %s' % eid))
         else:

@@ -359,11 +359,17 @@ class Execution:
                 conflict = rc.path_conflicts(self.repo, self.ctx, self.H, M, path, self.ledger, retained.get(path, ())) \
                     if path in (self.ledger.get('files') or {}) or path in retained else []
                 # R6.RECON.22, R6.RECON.24: an applying entry of a category-2 path applies through its resolutions
+                # R6.RECON.36: `category` null where R6.RECON.22 assigns none; `failed` one {record, conditions} per
+                # covering record, or the single no-record element; `conflicts` the splice and site ids; `why` a
+                # diagnostic
                 disp = {'path': path, 'disposition': ('reconciled-resolved' if conflict else 'reconciled') if rec
                         else 'base-drift',
-                        'category': 2 if conflict else 1,
-                        'record': (rec or {}).get('_ref'), 'failed': [e['failed'] for e in ev],
-                        'conflicts': conflict}
+                        'category': 2 if conflict else (1 if rec else None),
+                        'record': (rec or {}).get('_ref'),
+                        'failed': [{'record': e.get('record'), 'conditions': list(e['failed'])} for e in ev] or
+                        [{'record': None, 'conditions': ['no-record']}],
+                        'conflicts': sorted({c.split(': ', 1)[0] for c in conflict if ': ' in c}),
+                        'why': '; '.join(conflict) if conflict else None}
                 if not rec and not ev:
                     disp['why'] = 'no admitted record covers the path'
                 self.dispositions.append(disp)
@@ -732,7 +738,7 @@ def _trial_block(ex, drifted, paths, why):
         if d['path'] not in paths:
             continue
         was = d['disposition']
-        d['failed'] = [list(f) + [TRIAL_CONDITION] for f in d['failed']] or [[TRIAL_CONDITION]]
+        d['failed'] = [dict(f, conditions=list(f['conditions']) + [TRIAL_CONDITION]) for f in d['failed']]
         if was in ('reconciled', 'reconciled-resolved'):
             d['disposition'] = 'base-drift'
             d['record'] = None
