@@ -1967,6 +1967,32 @@ def z9g(a):
     return values
 
 
+SWEEP_FIELDS = ('obligation', 'class', 'segment', 'fingerprint', 'decision', 'subject')
+
+
+def sweep_doc(cv, site=None):
+    """A coverage run's retained sweep result: its segments and, as (obligation, class, segment, fingerprint,
+    decision, subject), every item of the unmutated run, or of a mutant every FAIL item and every item naming
+    `site` (the items the sweep predicates read)."""
+    items = [{k: i.get(k) for k in SWEEP_FIELDS} for i in cv.items
+             if site is None or i['decision'] == 'FAIL' or i['subject'] == site]
+    return control_records.stage_doc(items, operation='coverage', segments=[g['name'] for g in cv.segments])
+
+
+def sweep_evidence(a, name, base, rerun, sites):
+    """The evidence of the sweep procedure (R6.GATE.8): the unmutated run as case '' and its rerun as the restored
+    case, and the base and per-site mutant results (`sites`: [(site_id, doc)]) as the procedure's inputs."""
+    first = a.rec.capture_doc('coverage at the unmutated tree (a1_controls.py %s)' % name, base, case='')
+    a.rec.capture_doc('coverage at the unmutated tree, run again (a1_controls.py %s)' % name, rerun,
+                      case='restored', baseline=first)
+    files = {'base.json': base}
+    procedure = {'name': 'sweep', 'lib': 'sweep', 'base': 'base.json', 'sites': []}
+    for n, (sid, doc) in enumerate(sites, 1):
+        files['site-%04d.json' % n] = doc
+        procedure['sites'].append({'site': sid, 'result': 'site-%04d.json' % n})
+    a.files_of[name], a.procedures[name] = files, procedure
+
+
 def sweeps(a):
     """SW1 (697 sites at E) and SW2 (584 sites at H): one token deleted, exactly one FAIL naming that site."""
     from ledger_coverage.engine import context as ctxmod
@@ -1992,9 +2018,15 @@ def sweeps(a):
             baseline.setdefault(i['subject'], set()).add(i['class'])
         base_tuples.setdefault(i['subject'], set()).add((i['obligation'], i['class'], i['segment'], i['fingerprint']))
     res = {}
+
+    def unmutated(base_commit):
+        if base_commit == E:
+            return pl.Coverage(ctx, E, [{'from': E, 'to': E, 'kind': 'unledgered'}], None, {}, []).run()
+        return pl.Coverage(ctx, H, [dict(hp_seg)], None, {}, []).run()
     for name, base_commit, todo in (('SW1', E, sites), ('SW2', H, [s for s in sites if s['site_id'] not in hp_sites])):
         bad = []
         bad_delta = []
+        retained = []
         t0 = time.time()
         for s in todo:
             f = s['file']
@@ -2011,6 +2043,7 @@ def sweeps(a):
             segs = [{'from': E, 'to': x, 'kind': 'unledgered'}] if base_commit == E else \
                 [dict(hp_seg), {'from': H, 'to': x, 'kind': 'unledgered'}]
             cv = pl.Coverage(ctx, x, segs, None, {}, []).run()
+            retained.append((s['site_id'], sweep_doc(cv, s['site_id'])))
             mine = [i for i in cv.items if i['subject'] == s['site_id'] and i['decision'] == 'FAIL']
             if base_commit == H:
                 # D2: items compared by (obligation, class, segment, fingerprint); exactly one new FAIL, RET
@@ -2031,9 +2064,11 @@ def sweeps(a):
             if len(new) != 1:
                 bad_delta.append((s['site_id'], [i['class'] for i in new]))
             ctx._ft = {k_: v for k_, v in ctx._ft.items() if k_[0] in (E, H) or k_[0] in par}
-        res[name] = {'sites': len(todo), 'not_exactly_one_fail': bad,
+        holding = len({s['site_id'] for s in todo} - {b[0] for b in bad + bad_delta})
+        res[name] = {'sites_swept': len(todo), 'sites_holding': holding, 'not_exactly_one_fail': bad,
                      'not_exactly_one_new_fail_against_the_unmutated_tree': bad_delta,
                      'seconds': round(time.time() - t0, 1)}
+        sweep_evidence(a, name, sweep_doc(unmutated(base_commit)), sweep_doc(unmutated(base_commit)), retained)
         a.record(name, not bad and len(todo) == (697 if name == 'SW1' else 584),
                  'exactly one FAIL naming each site (697 at E)' if name == 'SW1' else
                  'for each of the 584 sites at H, exactly one new FAIL naming it (RET, unauthorized-change, segment '

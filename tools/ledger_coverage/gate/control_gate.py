@@ -4263,6 +4263,11 @@ def eval_case(exp, case_name, ev, row, record, findings_out, ctx=None, phase=Non
                   (rid == 'RT-D' and phase == 'candidate-F' and key.startswith('lines['))):
                 got = terminology_counts.get(key)
                 src = 'result' if got is not None else None
+            elif (row.get('procedure') or {}).get('lib') == 'sweep' and key in ('sites_swept', 'sites_holding'):
+                swept = _sweep_sites(ev)
+                got = None if swept is None else len(swept) if key == 'sites_swept' else \
+                    sum(1 for site in swept if _sweep_holds(row, site))
+                src = 'sweep evidence' if swept is not None else None
             else:
                 got, src = extract_count(key, result or {}, bindings, attested)
             actual.setdefault('counts', {})[key] = got
@@ -4376,6 +4381,15 @@ def eval_case(exp, case_name, ev, row, record, findings_out, ctx=None, phase=Non
                 holds, got, src = fixed_bound, v if fixed_bound else None, 'verified fixed inputs and reads'
             elif rid == 'RT-I7A' and phase in ('tool-acceptance', 'candidate-F') and 'each_listed_line' in inv:
                 holds, got, src = retired_hold, retired_hold, 'result'
+            elif (row.get('procedure') or {}).get('lib') == 'sweep' and k in ('per_site', 'compare_by'):
+                swept = _sweep_sites(ev)
+                if k == 'compare_by':
+                    holds, got = v == ['obligation', 'class', 'segment', 'fingerprint'], v
+                else:
+                    bad = [s[0]['site'] for s in swept or [] if not SWEEP_PER_SITE.get(v, lambda *x: False)(*s)]
+                    holds = bool(swept) and v in SWEEP_PER_SITE and not bad
+                    got = v if holds else bad[:5]
+                src = 'sweep evidence' if swept else 'unattested'
             elif rid == 'TT14' and k == 'evaluated_in':
                 landing = getattr(ctx, 'landing_check', None) if phase == 'tool-acceptance' else None
                 holds = bool(landing) and landing['landing'] is None and landing['with_edit_path'] == 'base-drift'
@@ -4427,6 +4441,44 @@ def _tuples(result, decision=None):
     return sorted(set((i.get('obligation'), i.get('class'), i.get('segment'), i.get('fingerprint'))
                       for i in (result or {}).get('items') or []
                       if decision is None or i.get('decision') == decision))
+
+
+SWEEP_PER_SITE = {
+    'exactly one FAIL item names the site': lambda site, base, mine, new: sum(
+        1 for i in mine if i.get('decision') == 'FAIL') == 1,
+    'exactly one new FAIL against the unmutated tree': lambda site, base, mine, new: len(new) == 1,
+    'exactly one new FAIL naming it: obligation RET, class unauthorized-change, segment H..X':
+        lambda site, base, mine, new: [t[:3] for t in new] == [('RET', 'unauthorized-change', site['last'])] and
+        set(_tuples({'items': mine}, 'FAIL')) - base == set(new),
+    'items naming it at the unmutated H unchanged': lambda site, base, mine, new: set(_tuples(
+        {'items': site['base_mine']})) <= set(_tuples({'items': mine})),
+}
+
+
+def _sweep_sites(ev):
+    """Per swept site of a sweep procedure (R6.GATE.8): the site, the unmutated FAIL tuples, the mutant's items
+    naming the site, and the mutant's new FAIL tuples; None when the evidence is not retained."""
+    proc = (ev.man or {}).get('procedure') or {}
+    base = ev.json(proc.get('base')) if isinstance(proc.get('base'), str) else None
+    if not isinstance(base, dict) or not isinstance(proc.get('sites'), list) or not proc['sites']:
+        return None
+    base_fail = set(_tuples(base, 'FAIL'))
+    out = []
+    for entry in proc['sites']:
+        doc = ev.json(entry.get('result')) if isinstance(entry, dict) else None
+        if not isinstance(doc, dict):
+            return None
+        sid = entry['site']
+        mine = [i for i in doc.get('items') or [] if i.get('subject') == sid]
+        site = {'site': sid, 'last': (doc.get('segments') or [None])[-1],
+                'base_mine': [i for i in base.get('items') or [] if i.get('subject') == sid]}
+        out.append((site, base_fail, mine, sorted(set(_tuples(doc, 'FAIL')) - base_fail)))
+    return out
+
+
+def _sweep_holds(row, site):
+    return all(SWEEP_PER_SITE.get(inv['per_site'], lambda *x: False)(*site)
+               for inv in row['expect'].get('invariants') or [] if 'per_site' in inv)
 
 
 def eval_line_patch_oracle(row, ev, findings):
