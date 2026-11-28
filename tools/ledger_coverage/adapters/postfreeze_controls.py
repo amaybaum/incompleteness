@@ -48,7 +48,10 @@ class World:
         pd = sf.patch_doc(syn.H, edits, first_id)
         base = {'patch_sha': sha(pd), 'files': {'syn/patch.json': pd}}
         h_doc = repo.read(syn.H, sf.DOC)
-        changed = {sf.DOC: h_doc.replace(b'Closing words of the file.', b'Closing words, changed on main.')}
+        # M adds a line after the closing line; it edits no tracked site's line or context (the list site's trailing
+        # line stays), so that op B's site verdicts at X carry over to the landing (R6.RECON.23)
+        changed = {sf.DOC: h_doc.replace(b'Closing words of the file.',
+                                         b'Closing words of the file.\n\nClosing words, changed on main.')}
         if side:
             changed['notes/side.txt'] = b'a side change on main\n'
         x_doc = sf.apply_text(h_doc.decode(), edits).encode()
@@ -127,6 +130,22 @@ class World:
         argv[argv.index(None)] = '%s:syn/delegation.json' % F
         full = ['execution', '--config', '%s:%s' % (F, self.p), '--out', self.r.out()] + w.args(F) + argv
         return cli.run(full, repo=self.repo, stderr=stderr or io.StringIO(), control=w.control(w.checkout()), environ={})
+
+
+def op_b_equality(w, res):
+    """Amendment 12 D3's control: the site-state digest op C's internal op B records for the reconciled-state trial
+    equals that of a standalone `coverage` run at X on R6.PLAN.4's inputs (the pin..H segment when the pin is not H,
+    then H..X ledgered by the same ledger; the same harness records, here none)."""
+    cfg = json.loads(w.repo.read(w.c, w.p))
+    pin, H = cfg['roles']['pin'], w.syn.H
+    op_b = ((res or {}).get('reconciled_state_trial') or {}).get('op_b') or {}
+    segs = (['--segment', '%s..%s' % (pin, H)] if pin != H else []) + \
+        ['--segment', '%s..%s=%s:syn/patch.json' % (H, w.X, w.c)]
+    code, cov = w.r.cli(w.repo, ['coverage', '--commit', w.X] + segs + ['--check', cfg['checks'][0]['id']],
+                        w.c, w.p, None, harness=True)
+    got = (cov or {}).get('site_states_sha256')
+    return {'op_c_digest': op_b.get('site_states_sha256'), 'coverage_digest': got, 'coverage_exit': code,
+            'op_c_segments': op_b.get('segments'), 'equal': bool(got) and got == op_b.get('site_states_sha256')}
 
 
 def classes(res):
@@ -546,12 +565,14 @@ def postf_controls(r, check):
     wb = World(r)
 
     proc_in = {}
+    opb_equal = {}
 
     def bind_case(name, doc=None, reviewer=sf.REVIEWER, parent=None):
         rv, pth, data = wb.standard(doc, reviewer=reviewer, parent=parent)
         code, res = wb.run(['%s:%s' % (rv, pth)], harness=True)
         if name == BIND[0]:
             proc_in.update(rtl2_inputs(res, wb, pth, json.loads(data)))
+            opb_equal.update(op_b_equality(wb, res))
         sc = [x for x in (res or {}).get('side_changes') or [] if x.get('path') == sf.DOC]
         state = 'reconciled' if sc and sc[0].get('reconciled') else ('none' if not sc else 'unresolved')
         resb[name] = {'exit': code, 'classes': classes(res), 'drift_state': state, 'invalid': invalid(res, pth),
@@ -560,6 +581,8 @@ def postf_controls(r, check):
                       'review_classes': sorted({i['class'] for i in (res or {}).get('items', [])
                                                 if i['decision'] == 'REVIEW_REQUIRED'})}
         namesb.append((name, {'record': pth}))
+        if name == BIND[0]:
+            namesb.append(None)  # the standalone coverage run of the D3 equality control, captured after the case
     bind_case(BIND[0])
     bind_case(BIND[1], wb.record(M=wb.syn.H))
     bind_case(BIND[2], wb.record(X=wb.syn.H))
@@ -596,13 +619,14 @@ def postf_controls(r, check):
         all(resb[k]['invalid'] for k in BIND[4:]) and diag_ok
     # amendment 5's planted case: a review profile present only in this configuration hits a line unchanged across
     # H, M and X; the reconciled-state trial's evaluation at X reports it unclassified (R6.RECON.23 (a)), and the drift
-    # stays reconciled (the line is matched at the landing, so it is no new finding)
+    # stays reconciled (the line is matched at the landing, so it is no new finding); the line is no tracked site's
+    # line, so no site holds the hit (R6.HIT.1) in op B's state at X that the trial reads (amendment 12 D3)
     base_profiles = json.loads(wb.repo.read(wb.c, wb.p))['profiles']
-    planted_line = 'Remark two notes a side fact.'
+    planted_line = 'Intro to the list:'
     planted = {'name': 'planted-review', 'kind': 'review', 'applies_to': 'tree', 'scope': 'corpus',
                'source': {'path': 'syn/rules-pat.json', 'blob_sha256': base_profiles[0]['source']['blob_sha256'],
-                          'extractor': {'kind': 'literal-list', 'selector': ['Remark two notes']}},
-               'pattern_sha256': sha(util.canonical(['Remark two notes'])), 'combine': 'any', 'levels': ['line']}
+                          'extractor': {'kind': 'literal-list', 'selector': ['Intro to the list']}},
+               'pattern_sha256': sha(util.canonical(['Intro to the list'])), 'combine': 'any', 'levels': ['line']}
     wp = World(r, variant=lambda w_: {'extra': {'profiles': base_profiles + [planted]}})
     rv, pth, data = wp.standard()
     code, res = wp.run(['%s:%s' % (rv, pth)], harness=True)
@@ -614,7 +638,9 @@ def postf_controls(r, check):
                           'planted': [i for i in (res or {}).get('items', []) if i.get('subject') == subject]}
     namesb.append((BIND_PLANTED, {'record': pth, 'planted': subject}))
     p_ = resb[BIND_PLANTED]
-    okb = okb and p_['drift_state'] == 'reconciled' and p_['outcome'] == 'REVIEW_REQUIRED' and \
+    # amendment 12 D3's control, recorded with the positive case whose op C run it compares
+    resb[BIND[0]]['op_b_equality'] = opb_equal
+    okb = okb and opb_equal.get('equal') is True and p_['drift_state'] == 'reconciled' and p_['outcome'] == 'REVIEW_REQUIRED' and \
         any(i['decision'] == 'REVIEW_REQUIRED' and i['class'] == 'unclassified' for i in p_['planted'])
     check('RTL2-BIND', "the binding of R6.RECON.21 in the control harness: only a reviewed record naming the run's M "
           "and X, passing record lint and read from a REV tied to the run, reconciles", 'positive reconciled and PASS; '

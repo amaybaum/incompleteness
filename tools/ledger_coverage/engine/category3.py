@@ -1074,6 +1074,16 @@ def _bind(f, b):
                                 % x['id'])
                     global_scope = True
     bound = []
+    # Amendment 12 D4: under the fallback of (iii) the migration match follows only the migrations of the finding's
+    # own plan lineage when its configuration resolves; the run's migrations are followed when the finding lies in the
+    # run's lineage, and globally when its configuration is absent or does not resolve. A resolved configuration of
+    # another lineage that cites a migration record or has a predecessor (whose migrations this view does not read)
+    # keeps the global migration match (fail-closed).
+    if lineage or unresolved:
+        migrations = b.migrations
+    else:
+        own = any(isinstance(r, dict) and r.get('kind') == rec.migration_kind for r in fdoc.get('records') or [])
+        migrations = b.migrations if own or fdoc.get('supersedes') is not None else {}
 
     def carried_ids(eid, path):
         if not isinstance(eid, str):
@@ -1081,10 +1091,12 @@ def _bind(f, b):
         if not (lineage or global_scope):
             return [eid] if eid in run_edits and path is not None and run_edits[eid].get('file') == path else []
         hits = []
-        while eid is not None:
+        seen = set()
+        while eid is not None and eid not in seen:
+            seen.add(eid)
             if eid in run_edits:
                 hits.append(eid)
-            eid = b.migrations.get(eid)
+            eid = migrations.get(eid)
         return hits
 
     if usable:

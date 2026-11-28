@@ -515,6 +515,16 @@ def site_fields(so, status, det, splices=()):
         so['whitespace_only'] = det['whitespace_only']
 
 
+def site_states_digest(cv):
+    # the digest of op B's site states at its commit (amendment 12 D3): per site, its id, whether it is resolved,
+    # and its current file, lines and bytes; equal for equal inputs in op B and in op C's internal op B
+    return util.fingerprint(sorted(
+        ({'site_id': st.site['site_id'], 'resolved': bool(st.resolved and st.block), 'file': st.file,
+          'lines': [st.start + 1, st.start + len(st.block)] if st.resolved and st.block else None,
+          'sha256': sg.block_sha(st.block) if st.resolved and st.block else None} for st in cv.states),
+        key=lambda x: x['site_id']))
+
+
 def check_hp_record(rec, site, steps):
     """Sec. 3.3: compare an HP adjudication with the recomputed walk."""
     carried = rec.get('carried', {})

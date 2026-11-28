@@ -295,8 +295,11 @@ def topology_controls(r):
     mainline = step(w, {'notes/m.txt': b'main\n'}, 'main moves')
     w.M = w.repo.derive(mainline, {'notes/m.txt': b'main\n'}, parents=[mainline, side], subject='merge dropping f')
     o = outcome(w)
+    # the side branch's commits holding f: the review binding can add a parent with the same finding bytes, and the
+    # witness among commits off the first-parent chain is the smallest full id (R6.OBL29.8), as in N-BRANCH-DRAFT
+    side_w = min(c for c in (w.repo.parents(side)[0], side) if w.repo.read(c, FP) == pfc.jb(doc))
     case('N-MERGE-RESOLUTION', 'a two-parent merge whose resolution drops f: still blocked; witness the side commit',
-         o, blocked(o, False, side))
+         o, blocked(o, False, side_w))
     # add and remove on a branch merged later
     w = pfc.World(r)
     base = w.M
@@ -316,9 +319,10 @@ def topology_controls(r):
     other = w.repo.derive(pfc.World(r).M, {'notes/o.txt': b'o\n'}, parents=[pfc.World(r).M], subject='other line')
     w.M = w.repo.derive(other, {FP: None, rv: None}, parents=[other, c1], subject='foxtrot merge')
     o = outcome(w)
+    c1_w = min(c for c in (w.repo.parents(c1)[0], c1) if w.repo.read(c, FP) == fb)
     case('P-FOXTROT', 'the finding\'s commit reachable only through a second parent after a foxtrot merge: still '
                       'found and blocking (all-parent walk; side-change applicability by any-parent ancestry)', o,
-         blocked(o, False, c1))
+         blocked(o, False, c1_w))
     # a parentless commit carrying the record, merged in and removed in its child
     w = pfc.World(r)
     doc = pfc.invalidating(w, sf.DOC)
@@ -2983,10 +2987,7 @@ A7_RUNS = {'A7-II-5': 2}
 
 # local cases whose control fails until the engine changes that the report of this suite names; their rows stay FAIL
 # and the cases keep their FAIL status, but the suite's exit status is that of the other controls
-ENGINE_HOOKS = {
-    'A6-LIN-8': 'the Form (iii) fallback follows the run configuration\'s edit-id migrations outside the plan '
-                'lineage, which R6.RECON.26 (v) scopes the migration match to',
-}
+ENGINE_HOOKS = {}
 
 
 def expectation_cases(row, repo_root=None):

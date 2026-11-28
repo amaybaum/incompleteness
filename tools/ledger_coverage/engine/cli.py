@@ -1354,6 +1354,7 @@ def op_coverage(a, repo, ctx, loaded, records, result, commit, segment_refs):
     result['file_conformance'] = getattr(cv, 'file_conformance', [])
     result['segments'] = [{'name': s['name'], 'from': s['from'], 'to': s['to'], 'kind': s['kind']} for s in segs]
     result['site_counts'] = site_counts(cv)
+    result['site_states_sha256'] = pl.site_states_digest(cv)
     result['hit_counts'] = hit_counts(tm.hits)
     result['merger_groups'] = [list(x) for x in getattr(cv, 'merger_groups', [])]
     if led_segs:
@@ -1614,6 +1615,60 @@ def native_env(a, repo, F, control):
     return delmod.Native(repo, repo_path, os.path.realpath(a.out), F, enabled, host, repo_id, why)
 
 
+trial_op_b_schemas = ('oi-hp-adjudication/1', 'oi-context-adjudication/1', 'oi-hit-classification/1')
+
+
+def trial_op_b(a, repo, ctx, loaded, records, H, X, harness_docs):
+    # Amendment 12 D3: op B's pipeline run in-process at X with exactly R6.PLAN.4's inputs, for the reconciled-state
+    # trial. Segments: E..H (an HP segment when the configuration's HP obligation names it, R6.PIPE.6), then H..X
+    # ledgered by op C's --ledger; HP, context and hit-classification records: in chain mode the configuration's
+    # `records`, in harness mode the admitted --classify set. Its items are not op C items. Returns (coverage run or
+    # None, report): the report states the inputs, the site-state digest and, when op B cannot run on those inputs
+    # or one of its records is not usable, `not_established` (fail-closed, R6.RECON.23).
+    cfg = loaded.config
+    pin = cfg['roles']['pin']
+    refs = ([{'from': pin, 'to': H, 'ledger_ref': ''}] if pin != H else []) + \
+        [{'from': H, 'to': X, 'ledger_ref': a.ledger}]
+    report = {'commit': X, 'segments': [[r['from'], r['to'], r['ledger_ref'] or None] for r in refs],
+              'mode': 'harness' if records.harness else 'chain', 'records': []}
+    docs, bad = [], []
+    if records.harness:
+        docs = list(harness_docs)
+    else:
+        for r in cfg['records']:
+            d = loaded.store.get(r)
+            if not isinstance(d, dict) or d.get('schema') not in trial_op_b_schemas:
+                continue
+            probs = rec.lint_chain(r, loaded.store, loaded.admitted)
+            if probs:
+                bad.append('%s: %s' % (r['path'], probs[0]))
+                continue
+            docs.append(dict(d, _ref={'path': r['path'], 'blob_sha256': r['blob_sha256']}))
+    hp_recs, ctx_recs, hit_recs = [], [], []
+    for d in docs:
+        report['records'].append(d['_ref'])
+        if d['schema'] == 'oi-hp-adjudication/1':
+            hp_recs += [dict(x, _ref=d['_ref']) for x in d.get('sites', [])]
+        elif d['schema'] == 'oi-context-adjudication/1':
+            ctx_recs += [dict(x, _ref=d['_ref']) for x in d.get('entries', [d])]
+        else:
+            hit_recs += [dict(x, _ref=d['_ref']) for x in d.get('classifications', [d])]
+    if bad:
+        report['not_established'] = 'a record of op B is not usable: %s' % bad[0]
+        return None, report
+    try:
+        ctx.sitemap = load_adapter_input(repo, loaded, 'sitemap')
+        segs = parse_segments(repo, loaded, refs)
+        pl.check_segment_chain(pin, X, segs)
+        cv = pl.Coverage(ctx, X, segs, None, {'hp': hp_recs, 'context': ctx_recs}, hit_recs).run()
+    except oc.Stop as exc:
+        report['not_established'] = 'op B does not run on these inputs: %s' % (exc,)
+        return None, report
+    report['site_states_sha256'] = pl.site_states_digest(cv)
+    report['unresolved_sites'] = sorted(st.site['site_id'] for st in cv.states if not st.resolved)
+    return cv, report
+
+
 def op_execution(a, repo, ctx, loaded, records, result, control=None):
     control = control or {}
     cfg = loaded.config
@@ -1676,6 +1731,7 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
     # linted at its record commit (OBL-28 C-29)
     route_cands = []
     trial_hits = []
+    opb_docs = []
     for r in a.classify:
         rev_text, rpath = split_ref(r)
         if not re.fullmatch(r'[0-9a-f]{40}', rev_text):
@@ -1719,6 +1775,9 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
         if d.get('schema') == 'oi-hit-classification/1':
             # hit classifications resolve review hits in the reconciled-state trial (R6.RECON.23), at X and at L
             trial_hits += [dict(x, _ref=d['_ref']) for x in d.get('classifications', [d])]
+        if records.harness and d.get('schema') in trial_op_b_schemas:
+            # amendment 12 D3: in harness mode the internal op B's records are the admitted --classify set
+            opb_docs.append(d)
         if d.get('schema') == 'oi-side-change-classes/1':
             missing = rec.item_list_problems(d) or ['%s entry %d lacks its id field' % m
                                                     for m in rec.entries_without_id(d)]
@@ -1806,10 +1865,15 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
         ex.main_role(set(led['files']) | corp, rp.get('record_tree'), rdir)
         # the main role's own items: MAIN, and RECORD for a record entry's form or RC12 (amendment 3)
         items += [i for i in ex.items if i['obligation'] in ('MAIN', 'RECORD') and i not in items]
-        # R6.RECON.23: the reconciled-state trial, with the deny profiles and the tree review profiles
+        # R6.RECON.23: the reconciled-state trial, with the deny profiles and the tree review profiles, and op B's
+        # site verdicts at X from op B run in-process with R6.PLAN.4's inputs (amendment 12 D3)
+        cv, opb = (trial_op_b(a, repo, ctx, loaded, records, H, X, opb_docs) if getattr(ex, 'dispositions', None)
+                   else (None, None))
         trial = exmod.trial(ex, [p for p in ctx.profiles.values() if p.kind == 'review' and p.applies_to == 'tree'],
                              [p for p in ctx.profiles.values() if p.kind == 'deny' and p.applies_to == 'tree'],
-                             trial_hits, pin_rules)
+                             trial_hits, pin_rules, cv, op_b_missing=(opb or {}).get('not_established'))
+        if trial is not None:
+            trial['op_b'] = opb
         if trial is not None:
             result['reconciled_state_trial'] = trial
             have = {i['fingerprint'] for i in items}

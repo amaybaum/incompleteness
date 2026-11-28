@@ -909,7 +909,7 @@ def trial_postconditions(ex, L):
     return out
 
 
-def trial(ex, review, deny, hit_records=(), pin_rules=None, coverage=None):
+def trial(ex, review, deny, hit_records=(), pin_rules=None, coverage=None, op_b_missing=None):
     # The trial of one op C run with M, after its main role. Adds its items to ex.trial_items and the condition
     # `reconciled-state` to every drifted path's disposition while a new finding stands; returns the trial report.
     # `coverage`: op B's coverage run at the evaluated tree, whose site verdicts, holds and context adjudications
@@ -923,6 +923,20 @@ def trial(ex, review, deny, hit_records=(), pin_rules=None, coverage=None):
     if L is None:
         report['not_established'] = 'no landing can be composed: %s' % why
         _trial_block(ex, drifted, drifted, report['not_established'])
+        return report
+    if op_b_missing:
+        # amendment 12 D3's condition: without op B's verdicts at X on R6.PLAN.4's inputs, no hold or resolution that
+        # depends on them can be established; which ones depend is itself unknown, so every drifted path fails
+        report['not_established'] = op_b_missing
+        item = oc.make_item('TERMS', 'context-meaning-unverified', 'op B at X', None, {'tree': 'landing'},
+                            why=op_b_missing)
+        item['tree'] = 'landing'
+        item['resolution_validity'] = 'not-established'
+        ex.trial_items.append(item)
+        ex.trial_items.append(oc.make_item('MAIN', 'base-drift', trial_condition, None, {'paths': sorted(drifted)},
+                                           why=op_b_missing, paths=sorted(drifted), drifted=sorted(drifted),
+                                           failed_conditions=[[trial_condition]]))
+        _trial_block(ex, drifted, drifted, op_b_missing)
         return report
     x_items, new = trial_evaluate(ex, ex.C, L, review, deny, hit_records, coverage)
     ex.trial_items += [dict(i) for i in x_items]
