@@ -4448,7 +4448,7 @@ row with a recorded restored case. Kind: `decl` declarative, `proc` procedural.
 | SUPERSEDES-RESOLVE | R6.RECON.33, R6.REC.7, R6.REC.17 | to be implemented (tool revision) | decl | both | the resolution of a reference in each admission mode, the whole-chain walk, the lineage direction (amendment 6) |
 | CLASS-SCHEMA | R6.RECON.34, R6.TREE.5 | to be implemented (tool revision) | decl | both | side-change class record keys and widening (amendment 6) |
 | SCAN-PARSE | R6.RECON.35, R6.RECON.2 | to be implemented (tool revision) | decl | both | detection over every JSON-shaped file, D_rec included; near-miss schemas; strict parsing; record identity (amendment 6) |
-| RECON-OPB | R6.RECON.23 | to be implemented (tool revision) | decl | both | op C's in-process op B in the reconciled-state trial: on R6.PLAN.4's inputs its site verdicts at X equal a standalone op B run; a differing input leaves the dependent holds not established, and an inconsistent result is rejected (amendment 12) |
+| RECON-OPB | R6.RECON.23 | to be implemented (tool revision) | proc | both | op C's in-process op B in the reconciled-state trial: on R6.PLAN.4's inputs its site verdicts at X equal a standalone op B run; a differing input leaves the dependent holds not established, and an inconsistent result is rejected (amendment 12) |
 
 **Table 17.2. Record-directory mutants** (set `o9`; each row names the change and the controls
 that distinguish it; the results on the correct implementation and on the mutant are in the

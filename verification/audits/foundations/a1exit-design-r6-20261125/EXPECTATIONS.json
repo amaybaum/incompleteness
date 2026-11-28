@@ -27983,9 +27983,11 @@
    ],
    "runner": null,
    "operations": [
-    "execution"
+    "execution",
+    "coverage"
    ],
    "direction": "both",
+   "predicate_kind": "procedural",
    "expect": {
     "cases": [
      {

@@ -1,4 +1,4 @@
-# r6 amendment 12: clarifications D1 to D4 and expectation corrections D5, E1, E2, E3 (draft r1)
+# r6 amendment 12: clarifications D1 to D4, expectation corrections D5, E1, E2, E3, and the control RECON-OPB
 
 **Owner decision.** amaybaum, in the coordinating session, 2026-11-28, recorded at #1577 comment 7240128780
 (2026-11-28T13:42:36Z). The owner's answer, verbatim:
@@ -24,14 +24,35 @@ row corrections.
 >
 > No other design or expectation changes are authorized. All existing verification requirements and reserved owner gates remain unchanged.
 
-**Status.** Draft r1, recording the approved items for the independent review against the owner record that the
-decision requires. It changes nothing else in r6, its amendments 1 to 11, or the staging supplements S-1 and S-2.
+**Owner clarifications, RECON-OPB.** amaybaum, in the coordinating session, 2026-11-28, recorded at #1577 comment
+7240876143 (2026-11-28T14:42:54Z). The owner's answer, verbatim:
+
+> The V7 changes are consistent with my previous approval.
+>
+> Approved clarifications:
+>
+> * Runner field: `null` is acceptable during design preparation. V6 must implement and register the runner before verification acceptance.
+>
+> * Requirement citation: R6.RECON.23 is appropriate.
+>
+> * Requirement control lists: Adding RECON-OPB to `REQUIREMENTS.json` and the corresponding design text is authorized. This is necessary traceability, not an additional substantive requirement.
+>
+> * Catalogue kind: Prefer `proc`, because the control compares separate executions, input identities and recorded digests. Confirm this classification against the existing catalogue convention.
+>
+> The 620-row inventory is correct. Preserve all previous 619 row identifiers.
+>
+> Complete independent verification, integrate V7 and V6, and run the full measurement.
+>
+> No further design expansion is authorized. DP-2 remains gated.
+
+**Status.** Independently verified against the owner records above, for integration with the tool revision. It
+changes nothing else in r6, its amendments 1 to 11, or the staging supplements S-1 and S-2.
 Adoption authorizes no merge, dispatch, freeze, trial or reserved gate, DP-2 included.
 
 **Goal link (AGENTS.md sec. A.47).** A1 retirement (#1477, #1577). It decides what the reconciled-state trial
 compares for a mirror pair, the keys of an HP adjudication's `context`, the source of op B's verdicts in op C, and
 the scope of the migration match under the fallback of R6.RECON.26 (iii), and it corrects four expectation rows so
-that they state what their governing requirements ask.
+that they state what their governing requirements ask, and it adds the D3 equality control RECON-OPB.
 
 ## 1. Clarifications
 
@@ -120,14 +141,15 @@ change; the rows keep every other key, case, outcome and invariant.
   comment 7240799485. The D3 equality control, appended to EXPECTATIONS.json with two cases: equal inputs give op
   C's in-process op B site verdicts equal to a standalone op B run (positive); a differing input leaves the
   dependent holds not established, FAIL `context-meaning-unverified` with `resolution_validity: not-established`,
-  and an inconsistent result is rejected (adverse). Its `runner` is null until the tool revision implements it, as
-  for the other rows of Table 17.1 that no runner implements yet (R6.CTRL.1); the runner to be implemented is
-  `opb_equality_controls` in `tools/ledger_coverage/adapters/recon_controls.py`. R6.RECON.23's control list, in
-  DESIGN-r6.md and REQUIREMENTS.json, reads RECON-TRIAL, RECON-OPB.
+  and an inconsistent result is rejected (adverse). Its operations are `execution` and `coverage`, and its kind
+  is `proc`, `predicate_kind: "procedural"` (procedural: it compares separate executions, R6.GATE.8; #1577 comment
+  7240876143). Its `runner` is null until the tool revision implements and registers it before verification
+  acceptance, as for the other rows of Table 17.1 that no runner implements yet (R6.CTRL.1). R6.RECON.23's control
+  list, in DESIGN-r6.md and REQUIREMENTS.json, reads RECON-TRIAL, RECON-OPB.
 
 DESIGN-r6.md, control catalogue: the O3-FILTER entry's kind reads `proc`, and Table 17.1 gains the entry:
 
-> | RECON-OPB | R6.RECON.23 | to be implemented (tool revision) | decl | both | op C's in-process op B in the reconciled-state trial: on R6.PLAN.4's inputs its site verdicts at X equal a standalone op B run; a differing input leaves the dependent holds not established, and an inconsistent result is rejected (amendment 12) |
+> | RECON-OPB | R6.RECON.23 | to be implemented (tool revision) | proc | both | op C's in-process op B in the reconciled-state trial: on R6.PLAN.4's inputs its site verdicts at X equal a standalone op B run; a differing input leaves the dependent holds not established, and an inconsistent result is rejected (amendment 12) |
 
  The R6.GATE.12 correspondence does not
 compare kinds and is unaffected.
@@ -140,7 +162,7 @@ Row digests (SHA-256 of each row's canonical JSON: sorted keys, no whitespace, U
 | O3-FILTER | `95bb1567ee711052971c1c5e395126a0a06e3863c54a22d4b43f4bbe2bc48503` | `9455011a9c3aff12be221a01e0d2852d47b15fb80707aa28f6b59ca2206aead1` |
 | RECON-ENUM | `77bd4b389ed7d1e5d605ec65e2e2ef5556fc6d4c356f55a2fea178a5c86c4f2e` | `96edbfe2772fd77e2475a71016e41813e9b76fc27121942624f03808dd19689e` |
 | FINDING-FORM | `f807349e70869af487b3bf9e140d60977d3fc10554a9caaa05112b0d1661d294` | `094e181d29e8cb60f8b04c969e4ccea6950c27a5e39b97282520c8ea810ba871` |
-| RECON-OPB | none (new row) | `fa42afeb75868fcedbfba540c274353993a656d2133fc7ae478dbf45bc5e1222` |
+| RECON-OPB | none (new row) | `97d9341cea4e4b93ad9c1658834f73ef0e6e424a757a3950af086fb8fe5c11ca` |
 
 ## 3. Preservation
 
@@ -155,6 +177,7 @@ existing text and are not part of this amendment. DP-2 and every other reserved 
 |---|---|---|
 | #1577 comment 7240128780 | the owner decision, quoted with author and time | support: the owner's answer, quoted verbatim above with author and time (sec. A.42 item 7); the comment is provenance for the quotation |
 | #1577 comment 7240799485 | the owner decision on Q1 and Q2, quoted with author and time | support: the owner's answer, quoted verbatim above with author and time (sec. A.42 item 7); the comment is provenance for the quotation |
+| #1577 comment 7240876143 | the owner clarifications on RECON-OPB (runner, requirement, control lists, kind), quoted with author and time | support: the owner's answer, quoted verbatim above with author and time (sec. A.42 item 7); the comment is provenance for the quotation |
 | the independent confirmation review (SHA-256 above), on branch `tools/a1-evidence-reviews-20261128` | the proposed text of each approved item | support off main until it lands: it fixes the scope of the owner's "as drafted" (the options and row texts approved). Each approved rule and row change is stated in full here. The review file lands on main no later than this amendment |
-| commit `67a38b20c8078fefb5a5d3e2dc90a6683f131171` | the design text and rows the review read, and the base of this amendment | support on main once this amendment lands (its parent): the "Before" row digests and the reviewed text |
+| commit `67a38b20c8078fefb5a5d3e2dc90a6683f131171` | the design text and rows the review read, and the base of this amendment | support on main once this amendment lands (the parent of its first commit): the "Before" row digests and the reviewed text |
 | staging S-2 `AMENDMENT-S-2.md` (S2.5, sec. 5), on the #1577 tool branch | the governing text of E3 | support off `main` until it lands with the tool (Amendment 8, M8-11) |
