@@ -1,15 +1,15 @@
-"""Controls of design r6 rows that had no runner (amendments 1 and 6 and the named obligations of R6.ANCH.10,
-R6.ANCH.12, R6.CTRL.11, R6.DELEG.3, R6.DELEG.14, R6.HIT.2, R6.PROF.10, R6.PROF.11, R6.REPRO.3 and R6.TREE.12).
+"""Runners of design r6 rows that had no runner (amendments 1 and 6 and the named obligations of R6.ANCH.10,
+R6.ANCH.12, R6.CTRL.11, R6.HIT.2, R6.REPRO.3, R6.DELEG.14 and R6.TREE.12).
 
 Each control runs the tool on the synthetic configuration (synthetic_fixture.Syn) through the whole of sec. 6.3 on
-the in-memory host (synthetic_fixture.Runner.cli), or, where the row names an in-process stage, the engine's own stage
-on an in-memory tree. Every run is captured by conformance_controls' recorder and named as the expectation case it
-is the evidence of; the gate decides each row from that evidence alone. A control whose subject needs an input this
-tree does not hold (the fixed T1' tree, the tool-acceptance fixture, a second CPython minor version) records NOT RUN
-with the missing input named. Called by conformance_controls.py with its `check` and `not_run`.
+the in-memory host (synthetic_fixture.Runner.cli), on the post-freeze world (postfreeze_controls.World), or, where
+the row names an in-process stage, the engine's own stage on an in-memory tree. Every run is captured by the
+calling runner's recorder and named as the expectation case it is the evidence of; the gate decides each row from
+that evidence alone. A case whose fixture is not built here has no evidence and its control records FAIL, naming the
+case. GROUPS are run by conformance_controls.py with its `check` and recorder; anchor_controls and out_adapters by
+engine_controls.py; rt_shift and rt_m are helpers for a1_controls.py, which holds the A1 world at F.
 """
 import copy
-import io
 import json
 
 from ledger_coverage.engine import segments as sgm, util
