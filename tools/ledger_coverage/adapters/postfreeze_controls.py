@@ -958,6 +958,8 @@ def record_revision_controls(r, case):
         data = jb(w.record())
         review = json.loads(w.review(path, data))
         review['revision'] = revision
+        # R6.RECON.31: the method names the full object id the review read (its revision, when it is one)
+        review = idf.with_method_id(review, revision)
         if digest is not None:
             review['reviewed']['blob_sha256'] = digest
         rev = w.rev({path: data, RD + 'revision.review.json': jb(review)}, parent=base)

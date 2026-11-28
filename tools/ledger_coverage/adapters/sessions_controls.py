@@ -140,6 +140,7 @@ def suite_s2_lint():
         ov = gitobj.Overlay()
         root = ov.add_commit({ref['path']: rb}, [], 'record')
         rv['revision'] = root
+        rv['method'] = 'read at %s' % root  # R6.RECON.31: the method names the full object id read
         rv.update(kw)
         if review is not None:
             review(rv)

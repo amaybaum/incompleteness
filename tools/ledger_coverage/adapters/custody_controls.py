@@ -40,6 +40,13 @@ CDIR = PATH.rsplit('/', 1)[0] + '/'
 WRITER_C, REVIEWER_C = 'session.fixture-writer-c', 'session.fixture-reviewer-c'
 
 
+
+def class_record(classes):
+    """A context's side-change class record (oi-side-change-classes/1, R6.RECON.34) with the given classes (no pins):
+    the record roles.side_change_classes names and records lists with kind side-change-classes (R6.RECON.33)."""
+    return {'schema': 'oi-side-change-classes/1', 'record_id': 'syn-context-classes', 'author': sf.WRITER,
+            'supersedes': None, 'classes': [dict(c, pins=[]) for c in classes]}
+
 def case(cid, expected, actual, holds, attested=None):
     RESULTS.append({'id': cid, 'expected': expected, 'actual': actual, 'status': 'PASS' if holds else 'FAIL',
                     'attested': attested})
@@ -595,6 +602,9 @@ def freeze_controls(r):
             d = json.loads(kb)
             d['roles'] = dict(d['roles'], side_change_classes={'path': KD + 'classes.json',
                                                                'blob_sha256': pin or sf.sha(cb)})
+            # R6.RECON.33: the role's reference is also listed in records with kind side-change-classes
+            d['records'] = list(d['records']) + [{'kind': 'side-change-classes', 'path': KD + 'classes.json',
+                                                  'blob_sha256': pin or sf.sha(cb)}]
             kb = pfc.jb(d)
             cls_files = {KD + 'classes.json': cb} if present else {}
         files = {KD + 'PREREG.md': ('### 1.1 Record pins\n\n| file | sha256 |\n|---|---|\n| `config.json` | `%s` |\n'
@@ -768,8 +778,8 @@ def freeze_controls(r):
             'no-record': 'adds no oi-reconciliation/2 record', 'two-parents': 'exactly the one parent',
             'other-parent': 'exactly the one parent'}
     # the class record of the context: a tool-landing class whose prefix holds the REV's file, and another class
-    tl_classes = pfc.jb({'classes': [{'id': 'tool-landing', 'prefixes': ['verification/audits/syn-tool/']},
-                                     {'id': 'other-class', 'prefixes': ['verification/audits/syn-recon-r/']}]})
+    tl_classes = pfc.jb(class_record([{'id': 'tool-landing', 'prefixes': ['verification/audits/syn-tool/']},
+                                       {'id': 'other-class', 'prefixes': ['verification/audits/syn-recon-r/']}]))
     want.update({'tool-landing': 'under a prefix of the tool-landing class',
                  'ledgered-dir': 'its directory holds a ledgered or corpus path',
                  'outside-audits': 'not under verification/audits/',
@@ -1508,7 +1518,7 @@ def replay_controls(r, freeze_world, result):
          lw[0]['edge'] == [wb2.p_ref['blob_sha256'], wb2.p2_ref['blob_sha256']] and not o['reassessments'] and
          'retirement-blocked' in o['classes'])
     # CU-N16-SELECTOR: as CU-N16 with S's path under a prefix of F1's tool-landing class: not selected, no witness
-    tl_sib = pfc.jb({'classes': [{'id': 'tool-landing', 'prefixes': ['verification/audits/syn-sib/']}]})
+    tl_sib = pfc.jb(class_record([{'id': 'tool-landing', 'prefixes': ['verification/audits/syn-sib/']}]))
     c, m = two_pass(world=CW.lineage, cfg_records=pin_q, main_files=sib, pre=drop_sib, classes=(tl_sib, None))
     o = c.run()
     case('CU-N16-SELECTOR', 'as CU-N16 with S under a prefix of F1\'s tool-landing class: F1\'s selector excludes S, no '

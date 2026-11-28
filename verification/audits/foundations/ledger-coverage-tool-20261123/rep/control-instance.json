@@ -688,7 +688,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/custody_controls.py",
-    "blob_sha256": "39e1e5d28170767b77999cf72eb57b242eea20198c58e69f75075c8aab316c52"
+    "blob_sha256": "6baa90e8c4b5c42f2de8202427980566d42c143ad025df67dd4d9eef9c49612b"
    },
    {
     "path": "tools/ledger_coverage/adapters/declared_sitemap.py",
@@ -728,7 +728,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/identity_fixture.py",
-    "blob_sha256": "7a62f7a142eb23b074d30cfe6a61b02f2449e91947c3be6eba7248a0e53075a8"
+    "blob_sha256": "e5428f85fe99b71240422ec5d053c07d0518e4c596ea11b8740e85eec16ae80c"
    },
    {
     "path": "tools/ledger_coverage/adapters/line_patch.py",
@@ -736,11 +736,11 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/obl29_controls.py",
-    "blob_sha256": "2bf04938cc188972fd0819f55b32da4256e9bbd6486c0295a068199458bbb236"
+    "blob_sha256": "773ffcb0142f4b28d2341aceef4407ba4cdfa68b85176ed81eb267aacf08f968"
    },
    {
     "path": "tools/ledger_coverage/adapters/postfreeze_controls.py",
-    "blob_sha256": "86f14b7fbe2c35ef0568c5c3903433f6d4253172c834af43b949fdf9b207c228"
+    "blob_sha256": "f1597aee7c0773286a37f64a8beeeadd30145b97c6a24d7ba1513cdde99dfcb2"
    },
    {
     "path": "tools/ledger_coverage/adapters/python_frozen_replay.py",
@@ -772,7 +772,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/sessions_controls.py",
-    "blob_sha256": "e4973cce364031762fb471df23c0643fd1582a20a4280d5b88e6c056c5b2f46e"
+    "blob_sha256": "6decc1f7490329caefd7129e2ca5b0194516a1e16905f6f9238f4078cb196553"
    },
    {
     "path": "tools/ledger_coverage/adapters/staged_purity_lint.py",

@@ -28,6 +28,8 @@ def review_record(fields):
     if isinstance(out.get('verdicts'), list):
         out['verdicts'] = [dict(v, reason=FIXTURE_REASON) if isinstance(v, dict) and 'reason' not in v else v
                            for v in out['verdicts']]
+    if isinstance(out.get('revision'), str):
+        out = with_method_id(out, out['revision'])
     return out
 
 

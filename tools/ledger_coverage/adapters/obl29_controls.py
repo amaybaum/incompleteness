@@ -402,7 +402,10 @@ def reassessment_controls(r):
 
     def adverse(ref_doc, ref_path, reviewer='session.fixture-reviewer-z', verdict='reject', drop_item=False, dissent=None):
         ids = rec.item_ids(ref_doc)
-        v = [{'item': i, 'verdict': verdict if k == 0 else 'accept', 'reason': ''} for k, i in enumerate(ids)]
+        # R6.RECON.31: a verdict other than accept carries a non-empty reason
+        v = [{'item': i, 'verdict': verdict if k == 0 else 'accept',
+              'reason': 'the repair does not restore the basis' if k == 0 and verdict != 'accept' else ''}
+             for k, i in enumerate(ids)]
         if drop_item:
             v = v[1:]
         d = review_record({'schema': rec.review_schema, 'reviewer': reviewer,
