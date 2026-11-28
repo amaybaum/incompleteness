@@ -36,7 +36,7 @@ def stop_class(res):
 
 # ---- CTX-INDICATOR (R6.CTX.8) ---------------------------------------------------------------------------------
 
-def ctx_indicator(r, check):
+def ctx_indicator(r, check, rec):
     """A configuration that supersedes v1 and changes one meaning-context indicator definition, with no widening
     review: ERROR CONFIG_UNREVIEWED. Restored: the same superseding configuration with the preregistered indicator
     definitions (a non-widening supersession), run twice."""
@@ -117,7 +117,7 @@ def site_classes(res, site):
     return sorted({i['class'] for i in (res or {}).get('items', []) if i.get('subject') == site})
 
 
-def hp_semclass(r, check):
+def hp_semclass(r, check, rec):
     w = HpWorld()
     code, res = w.coverage(r, w.build(w.record(semantic_classification=None)))
     cb, rb = w.coverage(r, w.build(w.record()))
@@ -137,7 +137,7 @@ HPR_FP = ('an HP record whose fingerprint for the site differs (its semantic_cla
 HPR_CLS = 'a record supplied with --classify that the configuration does not reference'
 
 
-def hp_records(r, check):
+def hp_records(r, check, rec):
     w = HpWorld()
     out = {}
     # (1) the record without its required supersedes field, referenced and reviewed as it stands
@@ -170,6 +170,63 @@ def hp_records(r, check):
           'three FAIL cases; restored equal to its baseline', out, holds,
           cases=[(HPR_SCHEMA, {}), (HPR_FP, {'site': w.site}), (HPR_CLS, {}), ('baseline', {}), ('restored', {})],
           baseline_of={'restored': 'baseline'})
+
+
+# ---- OUT-ADAPTERS (R6.OUT.25), run by engine_controls' op-A record fixture --------------------------------------
+
+OUTAD_POS = 'a run whose adapters read the Phase-0 and Phase-2 record directories (positive)'
+OUTAD_NEG = 'the same run with one adapter input blob changed (countercase)'
+OUTAD_ALL = json.dumps({'all': 'adapter inputs read', 'have': {'blob_hash_listed_in': 'adapters'}}, sort_keys=True)
+OUTAD_EQ = "adapters differs from the first run only in the changed input's blob hash"
+
+
+def _adapter_inputs(repo, argv):
+    """{path: sha256} of the inputs the run's configuration pins for its adapters to read (each adapter's main input
+    and its companions), read from the configuration the run names."""
+    rev, path = argv[argv.index('--config') + 1].split(':', 1)
+    cfg = json.loads(repo.read(rev, path))
+    out = {}
+    for spec in (cfg.get('adapters') or {}).values():
+        if isinstance(spec, dict) and isinstance(spec.get('path'), str):
+            out[spec['path']] = spec['blob_sha256']
+            for c in spec.get('companion') or []:
+                out[c['path']] = c['blob_sha256']
+    return out
+
+
+def _strings(v):
+    if isinstance(v, str):
+        return {v}
+    if isinstance(v, dict):
+        return set().union(*[_strings(x) for x in v.values()]) if v else set()
+    if isinstance(v, list):
+        return set().union(*[_strings(x) for x in v]) if v else set()
+    return set()
+
+
+def out_adapters(cap, repo, runs):
+    """`runs`: [(case, result, argv)] of the positive run and the countercase. States, per case, what the two
+    invariants of the row observe: every pinned adapter input's sha256 occurs in the result's `adapters` list; and the
+    two `adapters` lists differ only by the changed input's hash."""
+    detail = {}
+    listed = {}
+    for case, res, argv in runs:
+        inputs = _adapter_inputs(repo, argv)
+        got = _strings(res.get('adapters'))
+        missing = sorted(p for p, h in inputs.items() if h not in got)
+        listed[case] = (inputs, res.get('adapters'))
+        detail[case] = {'inputs': inputs, 'not_listed': missing}
+        cap.attest(case, {OUTAD_ALL: bool(inputs) and not missing})
+    (i1, a1), (i2, a2) = listed[OUTAD_POS], listed[OUTAD_NEG]
+    changed = [(i1[p], i2[p]) for p in i1 if p in i2 and i1[p] != i2[p]]
+    only = len(changed) == 1 and a1 != a2 and \
+        json.dumps(a1, sort_keys=True).replace(changed[0][0], changed[0][1]) == json.dumps(a2, sort_keys=True)
+    cap.attest(OUTAD_NEG, {'equals': OUTAD_EQ if only else
+                           ('the adapters lists are equal' if a1 == a2 else 'the adapters lists differ otherwise')})
+    detail['changed_inputs'] = changed
+    detail['only_the_changed_hash_differs'] = only
+    return all(not d['not_listed'] for d in detail.values() if isinstance(d, dict) and 'not_listed' in d) and only, \
+        detail
 
 
 # ---- VD3-COUNT, VD3-CONTEXT, VD2-HP-SEARCH (R6.ANCH.10, R6.ANCH.12, R6.CTRL.13) on the engine's neutral world -----
@@ -263,6 +320,150 @@ def anchor_controls(cap):
     return out
 
 
-GROUPS = [('CTX-INDICATOR', ctx_indicator), ('HP-SEMCLASS', hp_semclass), ('HP-RECORDS', hp_records)]
+# ---- OUT-EXPLAIN (R6.OUT.22) ------------------------------------------------------------------------------------
+
+EXPLAIN_FIELDS = ['subject id and kind', 'anchor and its hashes', 'provenance chain',
+                  'rule id and rule blob hash, or null', "each matcher's result", 'resulting state']
+EXPLAIN_POS = 'a run with a site, a hit, a file, a pin and an item, one item REVIEW_REQUIRED'
+EXPLAIN_NEG = "the same result with one subject's explanation removed (countercase)"
+EXPLAIN_ALL = json.dumps({'all': 'subjects', 'have': {'explanation': EXPLAIN_FIELDS}}, sort_keys=True)
+EXPLAIN_RES = json.dumps({'all': 'items[decision=REVIEW_REQUIRED]',
+                          'have': {'resolution_needed': 'record kind and fields'}}, sort_keys=True)
+EXPLAIN_RULE = "each explanation's rule blob hash equals the sha256 of the rule file's blob"
+# one explanation key per field of R6.OUT.22
+EXPLAIN_KEYS = ('subject', 'anchor', 'provenance', 'rule', 'matchers', 'state')
+
+
+def _subjects(res):
+    """(kind, entry) of every subject the result reports: sites, hits, files (file_conformance), pins and items."""
+    out = []
+    for kind, key in (('site', 'sites'), ('hit', 'hits'), ('file', 'file_conformance'), ('pin', 'pins'),
+                      ('item', 'items')):
+        for x in (res or {}).get(key) or []:
+            if isinstance(x, dict):
+                out.append((kind, x))
+    return out
+
+
+def _rule_blob(repo, commit, rule):
+    data = repo.read(commit, rule.get('path')) if isinstance(rule, dict) and rule.get('path') else None
+    return sha(data) if data is not None else None
+
+
+def out_explain(r, check, rec):
+    """A coverage run of the synthetic configuration over pin..H and the ledgered H..X, X adding a line that carries
+    a review-profile hit (a REVIEW_REQUIRED item); then the same result with one subject's explanation removed,
+    validated against the tool's JSON Schema (engine/schema.py)."""
+    from ledger_coverage.engine import schema as schemamod
+    syn = sf.Syn()
+    edits = [('Closing words of the file.', ['Closing words of the file.', '', 'A beta word on an added line.'])]
+    X, c, p, h = sf.y_world(syn, edits)
+    code, res = r.cli(syn.repo, ['coverage', '--commit', X, '--check', 'zc', '--segment', '%s..%s' % (syn.pin, syn.H),
+                                 '--segment', '%s..%s=%s:syn/patch.json' % (syn.H, X, c)], c, p, h)
+    subj = _subjects(res)
+    kinds = sorted({k for k, _ in subj})
+    lacking = [(k, x.get('site_id') or x.get('subject') or x.get('file')) for k, x in subj
+               if not (isinstance(x.get('explanation'), dict) and all(f in x['explanation'] for f in EXPLAIN_KEYS))]
+    review = [i for i in (res or {}).get('items') or [] if i.get('decision') == 'REVIEW_REQUIRED']
+    res_ok = bool(review) and all(isinstance(i.get('resolution_needed'), dict) and i['resolution_needed'].get('record')
+                                  and i['resolution_needed'].get('fields') for i in review)
+    rule_ok = bool(subj) and not lacking and all(
+        x['explanation']['rule'] is None or (isinstance(x['explanation']['rule'], dict) and
+                                             x['explanation']['rule'].get('blob_sha256') ==
+                                             _rule_blob(syn.repo, c, x['explanation']['rule']))
+        for _, x in subj)
+    att = {EXPLAIN_ALL: bool(subj) and not lacking, EXPLAIN_RES: res_ok,
+           'equal_field': EXPLAIN_RULE if rule_ok else 'not every subject carries an explanation with its rule'}
+    # the countercase: one subject's explanation removed from the same result, which is then validated
+    mutated = json.loads(json.dumps(res))
+    removed = None
+    for k, x in _subjects(mutated):
+        if 'explanation' in x:
+            del x['explanation']
+            removed = (k, x.get('site_id') or x.get('subject'))
+            break
+    errors = schemamod.validate(mutated)
+    named = [e for e in errors if 'explanation' in e]
+    rec.capture_doc('schema validation of the mutated result (engine/schema.py)',
+                    {'operation': 'schema-validation', 'removed': removed, 'errors': errors, 'result': mutated},
+                    attested={'outcome': 'PREDICATE' if named else 'NO_SCHEMA_ERROR',
+                              'schema_errors': ['missing explanation'] if named else errors})
+    check('OUT-EXPLAIN', 'every subject carries an explanation (R6.OUT.22); its removal is a schema error',
+          'all subjects explained, REVIEW items name resolution_needed, rule blob hashes equal; the mutated result '
+          'fails the schema with a missing explanation',
+          {'exit': code, 'subject_kinds': kinds, 'subjects': len(subj), 'lacking_explanation': lacking[:10],
+           'review_items': len(review), 'resolution_needed': res_ok, 'removed': removed, 'schema_errors': errors[:5]},
+          bool(subj) and not lacking and res_ok and rule_ok and bool(named),
+          cases=[(EXPLAIN_POS, {}), (EXPLAIN_NEG, {})], attested={EXPLAIN_POS: att})
+
+
+# ---- REPRO-PYVER (R6.CTRL.12, R6.REPRO.3) ---------------------------------------------------------------------
+
+PYVER_ANCHORS = 'record_checks.anchors_sha256'
+PYVER_ACROSS = 'two runs and two distinct CPython minor versions'
+
+
+def _other_cpython():
+    """An installed CPython 3 interpreter of another minor version than this one, or None."""
+    import glob
+    import subprocess
+    import sys
+    mine = '%d.%d' % sys.version_info[:2]
+    for path in sorted(set(glob.glob('/usr/bin/python3.[0-9]*') + glob.glob('/usr/local/bin/python3.[0-9]*'))):
+        if path.endswith('-config'):
+            continue
+        try:
+            got = subprocess.run([path, '-I', '-S', '-c', 'import sys,platform;print("%d.%d" % sys.version_info[:2],'
+                                  ' platform.python_implementation())'], capture_output=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        ver, _, impl = got.stdout.decode().strip().partition(' ')
+        if got.returncode == 0 and impl == 'CPython' and ver != mine and ver >= '3.11':
+            return path, ver
+    return None, None
+
+
+def repro_pyver(r, check, rec):
+    """Op A on the synthetic record fixture in an on-disk clone, run from the clone's entry point once under this
+    interpreter and once under another CPython minor version; the anchors' hash and the engine hash compared."""
+    import os
+    import subprocess
+    import sys
+    import tempfile
+    other, other_ver = _other_cpython()
+    if other is None:
+        check('REPRO-PYVER', 'anchors equal under two CPython minor versions', 'HASH_EQUAL', 'no second CPython '
+              'minor version is installed', False)
+        return
+    root = os.path.realpath(tempfile.mkdtemp(prefix='pyver-', dir=r.out_root))
+    env = sf._fixture_env(tempfile.mkdtemp(prefix='pyver-scratch-', dir=root))
+    repo, args = sf._small_git_world(tempfile.mkdtemp(prefix='pyver-world-', dir=root), env, record=True)
+    entry = os.path.join(repo, 'tools', 'ledger_coverage.py')
+    runs = []
+    for exe, ver in ((sys.executable, '%d.%d' % sys.version_info[:2]), (other, other_ver)):
+        output = tempfile.mkdtemp(prefix='pyver-out-', dir=root)
+        argv = [exe] + sf._harness_command(entry, repo, output, args)[1:]
+        proc = subprocess.run(argv, cwd=repo, env=env, capture_output=True)
+        run = rec.capture(argv, proc.returncode, output)
+        doc = json.loads(run['result'][1]) if run.get('result') else {}
+        runs.append({'python': ver, 'exit': proc.returncode, 'stderr': proc.stderr.decode('utf-8', 'replace')[-400:],
+                     'anchors_sha256': (doc.get('record_checks') or {}).get('anchors_sha256'),
+                     'anchors': (doc.get('record_checks') or {}).get('anchors'),
+                     'pin_findings': (doc.get('record_checks') or {}).get('pin_findings'),
+                     'engine': (doc.get('engine') or {}).get('blob_sha256')})
+    a, b = runs
+    equal = a['anchors_sha256'] is not None and a['anchors_sha256'] == b['anchors_sha256'] and \
+        a['python'] != b['python'] and a['engine'] is not None and a['engine'] == b['engine']
+    att = {'outcome': 'HASH_EQUAL' if equal else 'HASH_DIFFERS', 'equal_field': PYVER_ANCHORS if equal else None,
+           'equal_across': PYVER_ACROSS if equal else None}
+    check('REPRO-PYVER', 'op A builds the same anchors under two CPython minor versions', 'record_checks.'
+          'anchors_sha256 and engine.blob_sha256 equal across the two runs; no pin finding', runs,
+          equal and a['pin_findings'] == [] == b['pin_findings'] and a['exit'] == b['exit'] == 0,
+          cases=[('', {}), ('run2', {})], attested={'': att},
+          procedure={'name': 'pyver', 'lib': 'hash', 'run_cases': ['', 'run2']})
+
+
+GROUPS = [('CTX-INDICATOR', ctx_indicator), ('HP-SEMCLASS', hp_semclass), ('HP-RECORDS', hp_records),
+          ('OUT-EXPLAIN', out_explain), ('REPRO-PYVER', repro_pyver)]
 IDS = [g[0] for g in GROUPS]
 

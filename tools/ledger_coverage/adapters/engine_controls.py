@@ -370,8 +370,9 @@ def class_entrypoint_controls(cap):
         inserted_line = 'An inserted line in the record tree.'
 
         def record_checks(case, mutant=False, baseline=None, override=None, shifted=False, frozen_failure=False,
-                          retain=None):
+                          retain=None, rows_extra=None):
             rows = {'site_map': smap, 'digest': wanted, 'summary': summary}
+            rows.update(rows_extra or {})
             if mutant:
                 override = 'fixture anchor absent from the pinned line'
             if override is not None:
@@ -445,6 +446,15 @@ def class_entrypoint_controls(cap):
                              and failure.get('detail', {}).get('calls') ==
                              ['load_sitemap', 'load_rows', 'manuscript_digest']
                              and clean_code == restored_code == 0 and clean == restored)
+
+        # OUT-ADAPTERS (R6.OUT.25): the blob hash of every input the record adapters read is listed in `adapters`
+        from ledger_coverage.adapters import r6_row_controls
+        runs = []
+        for case, extra in ((r6_row_controls.OUTAD_POS, None), (r6_row_controls.OUTAD_NEG, {'note': 'changed input'})):
+            code, res = record_checks(case, rows_extra=extra)
+            argv = cap.rec.pending[-1]['argv']
+            runs.append((case, res, argv))
+        out['OUT-ADAPTERS'], out['_OUT-ADAPTERS'] = r6_row_controls.out_adapters(cap, syn.repo, runs)
     finally:
         unwrap()
     return out

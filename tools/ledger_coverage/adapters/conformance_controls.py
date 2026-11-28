@@ -3654,7 +3654,7 @@ def main(out_root, native_tr5=False):
               # design amendment 3: the scientific effect, through the post-freeze route
               ('RECON-SCI', lambda: pfc.sci_controls(r, check))]
     # the r6 rows that had no runner (amendments 1 and 6 and named obligations)
-    groups += [(n, (lambda f=f: f(r, check))) for n, f in r6rc.GROUPS]
+    groups += [(n, (lambda f=f: f(r, check, REC))) for n, f in r6rc.GROUPS]
     for name, fn in groups:
         try:
             got = fn()
