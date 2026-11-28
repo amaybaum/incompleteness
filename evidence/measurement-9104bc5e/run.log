@@ -1,0 +1,16 @@
+suite-guard	exit=0	wall=0.0s	peakRSS_kB=14880
+self-test	exit=0	wall=0.3s	peakRSS_kB=29168
+engine	exit=0	wall=1.6s	peakRSS_kB=32440
+purity	exit=20	wall=2.1s	peakRSS_kB=81940
+synthetic	exit=0	wall=17.0s	peakRSS_kB=58268
+conformance	exit=0	wall=30.8s	peakRSS_kB=74536
+obl29	exit=0	wall=7.9s	peakRSS_kB=45768
+custody	exit=0	wall=16.3s	peakRSS_kB=56596
+adjudication	exit=0	wall=0.4s	peakRSS_kB=30492
+staging	exit=0	wall=3.4s	peakRSS_kB=56876
+sessions	exit=0	wall=0.2s	peakRSS_kB=33228
+a1-conformance	exit=0	wall=280.7s	peakRSS_kB=264880
+a1-controls	exit=1	wall=1450.5s	peakRSS_kB=561728
+TOOL_BASE=feca0cd4368d8845ea9570f77844df19098b81d8 TREE=0b3174d610269e58a0387c5cf9343da81739becb PREVIEW=8216dd8f1d7b5ec4460ee10bf25d7cf0b6c1dc28
+gate	exit=20	wall=10.7s	peakRSS_kB=94148
+ce0a56803c809de6b3aa87c7d8bf98ab3095df78f9746ee8a15c5d7cd14e5a5e  evidence-digest.txt

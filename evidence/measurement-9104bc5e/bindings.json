@@ -1,0 +1,117 @@
+{
+ "commits": {
+  "B": {
+   "id": "39d296a3e591978be6e78605efeb6fa5efa8d412",
+   "parents": [
+    "8216dd8f1d7b5ec4460ee10bf25d7cf0b6c1dc28"
+   ],
+   "tree": "f915906857475a865f3ef64948a556c8b7ecaa05"
+  },
+  "M_rep": {
+   "id": "b678e67488332052b7da8211b793d6ebaf4c82b3",
+   "parents": [
+    "39d296a3e591978be6e78605efeb6fa5efa8d412"
+   ],
+   "tree": "f915906857475a865f3ef64948a556c8b7ecaa05"
+  },
+  "S": {
+   "id": "7f5aaace86af7dbee5fd370b997a5d534f1a2b35",
+   "parents": [
+    "39d296a3e591978be6e78605efeb6fa5efa8d412"
+   ],
+   "tree": "669da4378f9c33b86a7a4a4a1898f72c944a0f5b"
+  },
+  "T_fix": {
+   "id": "8216dd8f1d7b5ec4460ee10bf25d7cf0b6c1dc28",
+   "parents": [
+    "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "9104bc5e910a0a5b98154f4e1b5cc3abe4d17b6c"
+   ],
+   "tree": "0b3174d610269e58a0387c5cf9343da81739becb"
+  }
+ },
+ "files": {
+  "verification/audits/foundations/a1exit-deletion-20261121/a1-staging-allow-root.json": {
+   "blob_sha256": "4ecf30d545036b23c4627310af09a15d15b3483d101334de6fcc8ec1d85257e1",
+   "git_blob": "65c6932ed9741be8fda5a498a7f995513cc474e1"
+  },
+  "verification/audits/foundations/a1exit-deletion-20261121/a1-staging-transition.json": {
+   "blob_sha256": "e22277762bfbe7d9105ece62591ba4819ef5cf8f73850054d1e38355386cad57",
+   "git_blob": "480c282acdd3a7a82ce1a30c87757d6b556741d5"
+  },
+  "verification/audits/foundations/a1exit-deletion-20261121/execution-control-config.json": {
+   "blob_sha256": "166bea46419fb01ad01fd1c955489d5d3e49a368fafcc09de0edceb6b6275b91",
+   "git_blob": "7dd0bf78a1941832a8a343a47b002bbaa6b8829d"
+  },
+  "verification/audits/foundations/a1exit-deletion-20261121/retirement-config.json": {
+   "blob_sha256": "988d8385b3568fd7244dcd91d40c15c59e6349f278d4d45d707c4446155b8e85",
+   "git_blob": "ca0c62dd8a9a1d497a036c4f78571a7fb4a23e7b"
+  },
+  "verification/audits/foundations/a1exit-deletion-20261121/reviews/a1-staging-allow-root.review.json": {
+   "blob_sha256": "5cac280701b41e391349a4813eb3be8863a39c0c7c328c7677477467eefa8ff0",
+   "git_blob": "91b1f77c5e35d382ba0979903ad4ee91499b53ef"
+  },
+  "verification/audits/foundations/a1exit-deletion-20261121/reviews/a1-staging-allow-root.widening.json": {
+   "blob_sha256": "bf2727e3adc3126e67ff8fb94ad7d2b79b2e61994d12be1d16d26988fc9a7ffe",
+   "git_blob": "03d0b673ae8955996c964015a2461710587ba0ba"
+  },
+  "verification/audits/foundations/a1exit-deletion-20261121/reviews/a1-staging-class-root.review.json": {
+   "blob_sha256": "7f6e6d3dd2845d95d76c41084f4d82da8c568b9b8931da25c8b632c982d48637",
+   "git_blob": "cd91301ad57d10ff331be4d41dd82d05aebab094"
+  },
+  "verification/audits/foundations/ledger-coverage-tool-20261123/records/a1-staging-class-root.json": {
+   "blob_sha256": "e51c3beb21fca0903cfba1c5d188a63c79036b21b6f3771ea8f779a09382c3a8",
+   "git_blob": "2a407813ebce27acb5f1286dc95f98117c5e2f4f"
+  }
+ },
+ "inputs": {
+  "allow_source": {
+   "commit": "9104bc5e910a0a5b98154f4e1b5cc3abe4d17b6c",
+   "path": "verification/audits/foundations/ledger-coverage-tool-20261123/rules/w1-w2-allow-v3.json"
+  },
+  "custody": {
+   "blob_sha256": "5ab330c7bc09afcd0af5d15aabb6405908bcbaca86933839c4001bb8b32b070d",
+   "commit": "39d296a3e591978be6e78605efeb6fa5efa8d412",
+   "path": "verification/audits/foundations/a1exit-staging-amendment-20261126/CUSTODY.json"
+  },
+  "main": "feca0cd4368d8845ea9570f77844df19098b81d8",
+  "template": {
+   "blob_sha256": "9b211f054db16928cfacbef8dad561a2f8ccb614feaf3c0fa8dd33576d461bba",
+   "commit": "9104bc5e910a0a5b98154f4e1b5cc3abe4d17b6c",
+   "path": "verification/audits/foundations/ledger-coverage-tool-20261123/rep/control-instance.json"
+  },
+  "tool_candidate": "9104bc5e910a0a5b98154f4e1b5cc3abe4d17b6c"
+ },
+ "note": "RECONSTRUCTED synthetic tool-acceptance fixture (PR #1577 task V1); not recovered original evidence.",
+ "reconstructed": true,
+ "roles": {
+  "B": "39d296a3e591978be6e78605efeb6fa5efa8d412",
+  "CFG": "verification/audits/foundations/a1exit-deletion-20261121/retirement-config.json",
+  "F": "7f5aaace86af7dbee5fd370b997a5d534f1a2b35",
+  "M_rep": "b678e67488332052b7da8211b793d6ebaf4c82b3",
+  "S": "7f5aaace86af7dbee5fd370b997a5d534f1a2b35",
+  "T_fix": "8216dd8f1d7b5ec4460ee10bf25d7cf0b6c1dc28",
+  "allow_root": {
+   "blob_sha256": "4ecf30d545036b23c4627310af09a15d15b3483d101334de6fcc8ec1d85257e1",
+   "path": "verification/audits/foundations/a1exit-deletion-20261121/a1-staging-allow-root.json"
+  },
+  "class_prefixes": [
+   "tools",
+   "verification/audits/foundations/ledger-coverage-tool-20261123",
+   "verification/audits/foundations/a1exit-design-r6-20261125",
+   "verification/audits/foundations/a1exit-staging-amendment-20261126",
+   "verification/audits/foundations/a1exit-adjudication-design-20261126"
+  ],
+  "class_root": {
+   "blob_sha256": "e51c3beb21fca0903cfba1c5d188a63c79036b21b6f3771ea8f779a09382c3a8",
+   "path": "verification/audits/foundations/ledger-coverage-tool-20261123/records/a1-staging-class-root.json"
+  },
+  "descriptor": {
+   "blob_sha256": "e22277762bfbe7d9105ece62591ba4819ef5cf8f73850054d1e38355386cad57",
+   "path": "verification/audits/foundations/a1exit-deletion-20261121/a1-staging-transition.json"
+  },
+  "descriptor_sha256": "e22277762bfbe7d9105ece62591ba4819ef5cf8f73850054d1e38355386cad57",
+  "landing_delta_paths": 106,
+  "template_sha256": "9b211f054db16928cfacbef8dad561a2f8ccb614feaf3c0fa8dd33576d461bba"
+ }
+}
