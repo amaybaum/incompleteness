@@ -674,7 +674,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/conformance_controls.py",
-    "blob_sha256": "eb228319481d72d3b2ec2ce90fb29b0fb2f5ce375e20dc2a833a0f00826a7535"
+    "blob_sha256": "60fd5a36ab6fda73719b5d46f683506bfb41871819be69a3800f3b1b9e26cfe8"
    },
    {
     "path": "tools/ledger_coverage/adapters/control_records.py",
@@ -742,7 +742,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/r6_row_controls.py",
-    "blob_sha256": "a38c562468beee3050fea277ce37cc09f8d3ee6720fa3f7440c49de09adcb5fa"
+    "blob_sha256": "b26ccde8a744c2ec51bd88cab5d5907088cb3a1d9d2434b5ddbb63df7e0a564b"
    },
    {
     "path": "tools/ledger_coverage/adapters/read_domain.py",
@@ -910,7 +910,7 @@
    },
    {
     "path": "tools/ledger_coverage/gate/control_gate.py",
-    "blob_sha256": "93de7722f09c7614ca86e1891156106f07d44568a01bd4c6f25f1e70085719b4"
+    "blob_sha256": "86bf4704a0b4d85d07d181a56158dfa737e297ba1f7159b9943d8e5f01c69409"
    },
    {
     "path": "tools/ledger_coverage/gate/gate_selftest.py",

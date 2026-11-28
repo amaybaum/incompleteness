@@ -957,9 +957,16 @@ def o3_controls(r):
                 os.remove(marker)
             return got
         try:
-            cl = delmod.Native(gitobj.GitRepo(src), src, os.path.join(d, 'out'), c, True).clone(c)
+            try:
+                cl = delmod.Native(gitobj.GitRepo(src), src, os.path.join(d, 'out'), c, True).clone(c)
+                step_exit = 0
+            except RuntimeError:
+                cl, step_exit = None, 1
             native = {'clone': bool(cl), 'file_checked_out': bool(cl) and os.path.exists(os.path.join(cl, 'a.txt')),
-                      'marker': os.path.exists(marker)}
+                      'marker': os.path.exists(marker), 'step_exit': step_exit,
+                      # the clone's checked-out commit and tree ids (amendment 12 E1)
+                      'clone_commit': gitb(cl, 'rev-parse', 'HEAD', check_=False) if cl else None,
+                      'clone_tree': gitb(cl, 'rev-parse', 'HEAD^{tree}', check_=False) if cl else None}
             native_markers = take_marker()
             cc = os.path.join(d, 'counter')
             subprocess.run(['git', 'clone', '-q', '--no-local', '--no-checkout', src, cc], capture_output=True)
@@ -1021,14 +1028,18 @@ def o3_controls(r):
                         attested={'outcome': 'COUNTERCONTROL' if un['marker'] else None,
                                   'marker_written': un['marker']})
     unstripped_all = all(out[sc]['unstripped']['marker'] for sc in ('environment', 'template'))
-    # The expectation names lib `oracle`, which DESIGN-r6 sec. 16.4 defines as the tool result against P's retained
-    # output; the frozen plan P has no output for a smudge filter, so no oracle output exists. A plain clone run with
-    # the clone recipe Native.clone itself uses (delegation.py) would not be independent of the thing under test and
-    # is not presented as one. The oracle input is therefore left absent and the row fails on it; the point is for
-    # the owner. The native and countercontrol marker measurements above are retained as measured.
-    o3_files = {'tool-marker-listing.json': {scope: o['native_markers'] for scope, o in out.items()}}
-    # the runner does not record PASS while the input its expectation's library needs is absent
-    oracle_output = None
+    # amendment 12 E1: lib prerun, with per case the step's exit file, the marker listing taken after the step, and
+    # the clone's checked-out commit and tree ids (R6.GATE.7, R6.GATE.8)
+    src_tree = gitb(src, 'rev-parse', c + '^{tree}')
+    o3_files, proc = {}, {'name': 'smudge-filter', 'lib': 'prerun', 'step_exit': [], 'marker_listing': [],
+                          'clone_ids': [], 'sentinel': [], 'import_trace': []}
+    for scope, o in sorted(out.items()):
+        for key, name, data in (('step_exit', 'o3-%s.exit' % scope, ('%d\n' % o['native']['step_exit']).encode()),
+                                ('marker_listing', 'o3-%s.markers.json' % scope, o['native_markers']),
+                                ('clone_ids', 'o3-%s.clone-ids.json' % scope,
+                                 {'commit': o['native']['clone_commit'], 'tree': o['native']['clone_tree']})):
+            o3_files[name] = data
+            proc[key].append(name)
     check('O3-FILTER', 'review impl-v6.0e D-11 (O-3): a git configuration defining a required smudge filter and a '
           'commit whose .gitattributes names it, each case separately: the filter in a global configuration file, '
           'in a system configuration file, injected through the caller\'s environment, and in a template directory\'s '
@@ -1036,15 +1047,15 @@ def o3_controls(r):
           'without running the filter (implementation control)',
           "in each case Native.clone checks the commit out and the filter's marker is not written; a plain clone and "
           "checkout of the same commit with that configuration in force writes it (the countercontrol); with the "
-          "environment and template cases, Native.clone with its stripping disabled writes it too; the oracle "
-          "output the expectation's library names exists (it does not: no output of P for a smudge filter)",
+          "environment and template cases, Native.clone with its stripping disabled writes it too; per case the step's "
+          "exit file, the marker listing after the step and the clone's commit and tree ids are retained",
           out,
           all(o['native']['clone'] and o['native']['file_checked_out'] and not o['native']['marker'] and
               o['countercontrol']['checkout_exit'] == 0 and o['countercontrol']['marker'] and
-              o['native_markers'] == []
-              for o in out.values()) and unstripped_all and oracle_output is not None,
-          files=o3_files, procedure={'name': 'smudge-filter', 'lib': 'oracle',
-                                     'tool_output': 'tool-marker-listing.json'})
+              o['native_markers'] == [] and o['native']['step_exit'] == 0 and
+              (o['native']['clone_commit'], o['native']['clone_tree']) == (c, src_tree)
+              for o in out.values()) and unstripped_all,
+          files=o3_files, procedure=proc)
 
 
 # ---- the verified reader on small on-disk repositories (GV1-GV6) -------------------------------------------------

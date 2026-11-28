@@ -4904,6 +4904,29 @@ def eval_procedure(row, ev, findings_out, repo=None, ctx=None):
                 actual['anchors_sha256'] = an
                 if None in an or len(set(an)) != 1:
                     fail('record_checks.anchors_sha256 differs or is absent')
+                # amendment 12 D5 (R6.GATE.8, R6.REPRO.3): two distinct CPython minor versions, derived from the
+                # per-run interpreter-identity files written by the executable each run's retained argv names
+                idents = proc.get('identities')
+                vers = []
+                if not (isinstance(idents, list) and len(idents) == len(runs)):
+                    findings_out.append(('raw-evidence-missing', 'pyver: no interpreter-identity file per run'))
+                else:
+                    argv0 = {c.get('result_file'): (c.get('argv') or [None])[0] for c in ev.man.get('cases', [])
+                             if isinstance(c, dict)}
+                    for r_, f_ in zip(runs, idents):
+                        d_ = ev.json(f_)
+                        if not isinstance(d_, dict):
+                            findings_out.append(('raw-evidence-missing', 'pyver: interpreter identity %s absent' % f_))
+                            continue
+                        vi = d_.get('version_info')
+                        if d_.get('implementation') != 'cpython' or d_.get('executable') != argv0.get(r_) or \
+                                not (isinstance(vi, list) and len(vi) >= 2):
+                            fail('the interpreter identity %s is not CPython from the run\'s argv[0]' % f_)
+                            continue
+                        vers.append(tuple(vi[:2]))
+                    actual['python_versions'] = ['%s.%s' % v for v in vers]
+                    if len(vers) != len(runs) or len(set(vers)) != len(runs):
+                        fail('the runs are not under distinct CPython minor versions')
     elif lib == 'sweep':
         base = set(_tuples(ev.json(proc['base']), 'FAIL'))
         want = proc.get('new_fail_per_site', 1)

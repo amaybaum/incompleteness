@@ -440,11 +440,22 @@ def repro_pyver(r, check, rec):
     repo, args = sf._small_git_world(tempfile.mkdtemp(prefix='pyver-world-', dir=root), env, record=True)
     entry = os.path.join(repo, 'tools', 'ledger_coverage.py')
     runs = []
-    for exe, ver in ((sys.executable, '%d.%d' % sys.version_info[:2]), (other, other_ver)):
+    identities = {}
+    # amendment 12 D5: per run, an interpreter-identity file written in this job by the executable the run's
+    # retained argv names (argv[0])
+    ident_code = ('import json, sys; open(sys.argv[1], "w").write(json.dumps({"implementation": '
+                  'sys.implementation.name, "version_info": list(sys.version_info[:3]), "executable": sys.executable}, '
+                  'sort_keys=True) + "\\n")')
+    for n, (exe, ver) in enumerate(((sys.executable, '%d.%d' % sys.version_info[:2]), (other, other_ver)), 1):
         output = tempfile.mkdtemp(prefix='pyver-out-', dir=root)
         argv = [exe] + sf._harness_command(entry, repo, output, args)[1:]
         proc = subprocess.run(argv, cwd=repo, env=env, capture_output=True)
         run = rec.capture(argv, proc.returncode, output)
+        ident = os.path.join(root, 'interpreter-%d.json' % n)
+        subprocess.run([exe, '-I', '-S', '-c', ident_code, ident], cwd=repo, env=env, capture_output=True)
+        if os.path.isfile(ident):
+            with open(ident, 'rb') as f:
+                identities['interpreter-%d.json' % n] = f.read()
         doc = json.loads(run['result'][1]) if run.get('result') else {}
         runs.append({'python': ver, 'exit': proc.returncode, 'stderr': proc.stderr.decode('utf-8', 'replace')[-400:],
                      'anchors_sha256': (doc.get('record_checks') or {}).get('anchors_sha256'),
@@ -459,8 +470,9 @@ def repro_pyver(r, check, rec):
     check('REPRO-PYVER', 'op A builds the same anchors under two CPython minor versions', 'record_checks.'
           'anchors_sha256 and engine.blob_sha256 equal across the two runs; no pin finding', runs,
           equal and a['pin_findings'] == [] == b['pin_findings'] and a['exit'] == b['exit'] == 0,
-          cases=[('', {}), ('run2', {})], attested={'': att},
-          procedure={'name': 'pyver', 'lib': 'hash', 'run_cases': ['', 'run2']})
+          cases=[('', {}), ('run2', {})], attested={'': att}, files=identities,
+          procedure={'name': 'pyver', 'lib': 'hash', 'run_cases': ['', 'run2'],
+                     'identities': ['interpreter-1.json', 'interpreter-2.json']})
 
 
 # ---- CONFIG-REFS (R6.RECON.33, R6.CFG.4) -----------------------------------------------------------------------
