@@ -711,7 +711,8 @@ def trial(ex, review, deny, hit_records=(), pin_rules=None):
                 i = dict(i, tree='landing')
                 ex.trial_items.append(i)
                 out_new.append({'subject': i['subject'], 'class': i['class'], 'resolution_validity': None})
-                path = i.get('target') or i.get('file') or i['subject']
+                # a pin item lies in its check file: a change to its target makes it run-level (R6.RECON.23)
+                path = i.get('file') or i['subject']
                 (hit_paths.add(path) if path in drifted else run_level.append(path))
     report['new'] = out_new
     if run_level:

@@ -13,6 +13,7 @@ import copy
 from types import SimpleNamespace
 
 from ledger_coverage.engine import controls_engine as ce, execution as exmod, reconcile as rcmod, schema, util
+from ledger_coverage.engine import rules as rulemod
 from ledger_coverage.engine.gitobj import Overlay
 from ledger_coverage.adapters import control_records
 
@@ -26,9 +27,9 @@ C_TEXT = '# heading three\n\nplain corpus text.\n'
 
 
 class World:
-    def __init__(self, a_text=ce.base_text, b_text=B_TEXT, two=True, three=False, earlier=None):
+    def __init__(self, a_text=ce.base_text, b_text=B_TEXT, two=True, three=False, earlier=None, extra=None):
         self.w = ce.World(earlier if earlier is not None else a_text,
-                          extra={B: b_text.encode(), C_PATH: C_TEXT.encode()})
+                          extra=dict({B: b_text.encode(), C_PATH: C_TEXT.encode()}, **(extra or {})))
         self.repo = self.w.repo
         self.H = self.w.pin if earlier is None else self.w.child(self.w.pin, a_text, subject='scientific base')
         self.a_text, self.b_text = a_text, b_text
@@ -329,7 +330,7 @@ def recon_controls(cap):
 
     # RECON-BLOCK runs as op C runs in postfreeze_controls.py.
     overlap_controls(cap, out)
-    out['RECON-TRIAL'] = False
+    trial_controls(cap, out)
     return out
 
 
@@ -441,6 +442,198 @@ def overlap_controls(cap, out):
     out['_RECON-OVERLAP'] = {n: {'classes': classes(d), 'failed': failed(d, A), 'disposition': disp(d, A)}
                              for n, d in docs.items()}
 
+
+
+# RECON-TRIAL (R6.RECON.23, R6.RECON.21): the reconciled-state trial over the in-memory landing. The routes the
+# engine's trial evaluates (deny matches, review hits, hit classifications, allow rules, pin postconditions) are
+# built; the cases of site holds, op B verdicts, HP adjudications, context adjudications and mirror identity are not
+# (the trial does not evaluate those routes), so the row records FAIL with them named.
+TRIAL_NOT_BUILT = (4, 9, 10, 11, 14, 17, 18, 19, 20, 21, 23, 25, 26, 27, 30, 31, 32)
+ZETA = 'zeta is named here.'
+PIN_PY = 'tools/check.py'
+PIN_RULES = {'min_len': 20, 'skip_prefixes': [], 'ok': []}
+
+
+def _with(text, old, new):
+    assert text.count(old) == 1, old
+    return text.replace(old, new)
+
+
+def trial_controls(cap, out):
+    docs = {}
+
+    def run(n, w, M, paths=(A,), ctx=None, hit_records=(), pin_rules=None, **bindings):
+        recs = [w.record(M, p) for p in paths]
+        assert all(recs), n
+        docs[n] = w.stage(M, recs, cap, TRIAL[n - 1], hit_records=hit_records, ctx=ctx, pin_rules=pin_rules)
+        name_last(cap, TRIAL[n - 1], **bindings)
+        return docs[n]
+
+    eps = ('epsilon closing line.', 'epsilon closing line, edited on main.')
+    # 1: two drifted ledgered paths, M's changes match no profile (positive)
+    w = World()
+    run(1, w, w.main({A: eps, B: ('final row three.', 'final row three, edited on main.')}), paths=(A, B))
+    # 2, 7: a deny match outside every context window; 3: an unclassified review hit
+    w = World(two=False)
+    M2 = w.main({A: ('epsilon closing line.', 'epsilon closing line. Then zeta holds here.')})
+    run(2, w, M2)
+    run(3, w, w.main({A: ('epsilon closing line.', 'epsilon closing line, with zeta.')}))
+    # 5: a second occurrence of a deny match that X already has once
+    w5 = World(a_text=_with(ce.base_text, 'epsilon closing line.\n', 'epsilon closing line.\n\nzeta holds here.\n'),
+               two=False)
+    run(5, w5, w5.main({A: ('delta line four stands here.', 'delta line four stands here.\n\nzeta holds here.')}))
+    # 6 and 28: a pin of the configuration whose literal lies near the splice in the ledgered target
+    wp = World(two=False, extra={PIN_PY: b'PIN = "gamma line three stands here"\n'})
+    run(6, wp, wp.main({A: ('gamma line three stands here.\n\n', '')}), pin_rules=PIN_RULES)
+    run(28, wp, wp.main({A: eps}), pin_rules=PIN_RULES)
+    # 7: RT-L2's drift state with every drifted path covered by an applying record and the trial failing
+    run(7, w, M2)
+    # 8: an unresolved finding at X on a line that M moves
+    w8 = World(a_text=_with(ce.base_text, 'epsilon closing line.', 'epsilon closing line, with zeta.'), two=False)
+    run(8, w8, w8.main({A: ('delta line four stands here.', 'inserted line.\n\ndelta line four stands here.')}))
+    # 12, 15, 29: a hit resolved at X by an allow rule
+    za = _with(ce.base_text, 'gamma line three stands here.\n', 'gamma line three stands here.\n\n' + ZETA + '\n')
+    wa = World(a_text=za, two=False)
+    sents = wa.ctx.sentences(wa.X, A)
+    k = [i for i, x in enumerate(sents) if x[0] == ZETA][0]
+    allow = {'id': 'np-allow', 'kind': 'allow', 'profiles': ['np-review'], 'scope': {'files': [A]},
+             'matcher': {'literal': 'zeta is named', 'context': ['gamma line'], 'negative': []},
+             'context_required': False, 'max_instances': 1,
+             'fingerprints': [{'file': A, 'sentence_sha256': util.sha256(ZETA.encode()),
+                               'context_sha256': rulemod.sentence_context_sha(sents, k)}]}
+    actx = wa.w.ctx(allow=[allow])
+    moved = _with(_with(za, '\n\n' + ZETA + '\n', '\n'), 'epsilon closing line.\n',
+                  'epsilon closing line.\n\n' + ZETA + '\n')
+    run(12, wa, wa.repo.derive(wa.H, {A: moved.encode()}, parents=[wa.H], subject='main'), ctx=actx)
+    run(15, wa, wa.main({A: eps}), ctx=actx)
+    run(29, wa, wa.main({A: ('gamma line three stands here.', ZETA + '\n\ngamma line three stands here.')}), ctx=actx)
+    # 13, 16, 22, 24: a hit resolved at X by a hit classification
+    zh = _with(ce.base_text, 'epsilon closing line.\n', 'epsilon closing line.\n\n' + ZETA + '\n')
+    wh = World(a_text=zh, two=False)
+    hit = [{'file': A, 'line_sha256': util.sha256(ZETA.encode()), 'profiles': ['np-review'],
+            '_ref': {'path': 'records/hits.json', 'blob_sha256': '0' * 64}}]
+    M13 = wh.main({A: (ZETA, ZETA + '\n\nclosing copy:\n\n' + ZETA)})
+    original = '%s:%d' % (A, wh.repo.read(M13, A).decode().split('\n').index(ZETA) + 1)
+    run(13, wh, M13, hit_records=hit, original_line=original)
+    run(16, wh, wh.main({A: ('delta line four stands here.', 'inserted line.\n\ndelta line four stands here.')}),
+        hit_records=hit)
+    wb = World(two=False, b_text=B_TEXT + '\n' + ZETA + '\n')
+    hit_b = [dict(hit[0], file=B)]
+    run(22, wb, wb.main({A: eps}), hit_records=hit_b)
+    z2 = _with(ce.base_text, 'epsilon closing line.\n', 'epsilon closing line.\n\n' + ZETA[:-1] + ',\nand it '
+               'continues on a second line.\n')
+    w24 = World(a_text=z2, two=False)
+    hit24 = [dict(hit[0], line_sha256=util.sha256((ZETA[:-1] + ',').encode()))]
+    run(24, w24, w24.main({A: ('and it continues on a second line.', 'and it goes on, edited, on a second line.')}),
+        hit_records=hit24)
+
+    def failed_any(d):
+        return sorted({c for sc in d.get('side_changes') or [] for ev in sc.get('record_conditions') or []
+                       for c in ev.get('failed') or []})
+
+    def validity(d, v, cls=None, subject=None):
+        return any(i.get('resolution_validity') == v and (cls is None or i['class'] == cls) and
+                   (subject is None or i.get('subject') == subject) for i in d.get('items') or [])
+
+    def clean(d):
+        return not {'base-drift', 'record-invalid', 'context-meaning-unverified'} & set(classes(d))
+    state = {n: ('reconciled' if all(sc.get('reconciled') for sc in d.get('side_changes') or []
+                                     if sc.get('class') == 'base-drift') else 'unresolved') for n, d in docs.items()}
+    cap.attest(TRIAL[6], {'drift_state_in': [state[7]]})
+    held = {
+        1: clean(docs[1]), 8: clean(docs[8]), 15: clean(docs[15]), 16: clean(docs[16]), 22: clean(docs[22]),
+        28: clean(docs[28]),
+        7: state[7] == 'unresolved',
+        12: 'reconciled-state' in failed_any(docs[12]) and validity(docs[12], 'does-not-hold'),
+        13: 'reconciled-state' in failed_any(docs[13]) and validity(docs[13], 'does-not-hold', 'unclassified', original),
+        24: 'context-meaning-unverified' in classes(docs[24]) and validity(docs[24], 'not-established'),
+    }
+    for n in (2, 3, 5, 6, 29):
+        held[n] = 'reconciled-state' in failed_any(docs[n]) and 'base-drift' in classes(docs[n])
+    out['RECON-TRIAL'] = False  # the cases of TRIAL_NOT_BUILT are not built
+    out['_RECON-TRIAL'] = {'built_cases_hold': all(held.values()), 'held': held, 'not_built': list(TRIAL_NOT_BUILT),
+                           'failed': {n: failed_any(d) for n, d in docs.items()},
+                           'classes': {n: classes(d) for n, d in docs.items()}}
+
+
+TRIAL = [
+    "two drifted ledgered corpus paths with applying records; M's changes add text no profile matches "
+    '(positive)',
+    "countercase: M's change adds, outside every context window, a sentence a deny profile matches",
+    "countercase: M's change adds an unclassified hit of a review profile with applies_to tree",
+    'countercase: M changes one file of a mirror pair and not the other (a run-level item naming the '
+    'drifted file)',
+    'countercase: M adds a second occurrence of a deny match that X already has once (multiplicity)',
+    'countercase: M removes a literal that a pin of the configuration requires at X',
+    'countercase: RT-L2 with every drifted path covered by an applying record and the reconciled-state '
+    'trial failing',
+    "a finding at X on a line that M's changes move (lines inserted above it): matched at the landing by "
+    'its key, the line number excluded; no new finding (positive)',
+    "a finding resolved at X by a context adjudication, on a line that M's changes move with its relevant"
+    " context unchanged: matched by its key, and the adjudication's condition holds on the landing "
+    'content, so it keeps its resolution (positive)',
+    'countercase: a hit resolved at X by a context adjudication, whose line M moves and whose context M '
+    "changes while the matched sentence stays the same: the adjudication's condition fails on the landing"
+    ' content and the resolution is not preserved',
+    'countercase (does not hold): a hit on a TABLE site whose meaning_context is true, resolved at X by a'
+    ' context adjudication, where M turns the neighbouring table rows into plain paragraphs and leaves '
+    "the site's own line byte-identical: the structure and context hashes are computed at the landing and"
+    ' differ, so the adjudication does not hold, and R6.CTX.6 gives FAIL context-meaning-unverified',
+    "countercase: a hit resolved at X by an allow rule, moved unchanged into a context where the rule's "
+    'context matcher fails: the resolution is not kept',
+    "countercase: a hit resolved at X by a hit classification whose line M duplicates: the record's "
+    "uniqueness condition fails at the landing, so the original's resolution is not kept",
+    'countercase: a site resolved at X by an HP adjudication whose byte-identical line is not located at '
+    'the landing (M edits, on another line, part of a sentence that overlaps the line, so that its window'
+    ' changes; the path is changed, and RC14 does not keep the line), so that its segment condition is '
+    'not established',
+    "a hit resolved at X by an allow rule, unchanged at the landing: its sentence and context, the rule's"
+    ' scope, literal, context matcher and deny precedence all hold there and the fingerprint is used '
+    'once, so it keeps its resolution (positive)',
+    'a hit resolved at X by a hit classification whose line M moves with its window byte-identical, the '
+    'window occurring exactly once at X and at the landing, the line unique in the landing tree and hit '
+    'by the same profiles: it keeps its resolution (positive)',
+    'a site resolved at X by an HP adjudication whose line RC14 keeps intact and whose bound context '
+    'hashes hold at the landing: it keeps its resolution (positive)',
+    'countercase (does not hold): the same TABLE construction for a site whose meaning_context is false: '
+    'R6.CTX.6 gives REVIEW_REQUIRED context-structure-changed, unresolved at the landing',
+    'countercase (cannot be established): a hit resolved at X by a context adjudication, where M adds a '
+    "second copy of the site's line so that the site's position at the landing is not unique (R6.CTX.3, "
+    'R6.ANCH.12, R6.ANCH.17) and its context cannot be computed: it fails closed',
+    'a hit held at X by a tracked site (not an HP site) that M moves with its region lines byte-'
+    'identical, its whole-line occurrence count, context and structure unchanged: it keeps its hold '
+    '(positive)',
+    'countercase: a hit held at X by a tracked site whose region M edits outside every splice window: the'
+    ' region is located but its bytes differ, so the hold does not hold',
+    'a hit resolved at X by a hit classification on a line of a path whose blob at the landing equals its'
+    ' blob at X: it keeps its resolution (positive)',
+    'countercase (cannot be established): a hit held at X by a tracked site whose bytes M copies '
+    "elsewhere in the file: the site's whole-line occurrence count at the landing differs from its count "
+    'at X (R6.ANCH.17), so its position is not established and the hold is not kept',
+    'countercase (cannot be established): a hit resolved at X by a hit classification whose byte-'
+    'identical line is not located at the landing (M edits, on another line, part of a sentence that '
+    'overlaps the line, so that its window changes; the path is changed, and RC14 does not keep the '
+    'line), so that its segment condition is not established',
+    'countercase (does not hold): a site resolved at X by an HP adjudication whose line RC14 keeps intact'
+    ' and whose bound context M changes: a context hash computed at the landing differs',
+    "a hit in an HP region resolved at X by an entry of the HP adjudication's hit_classifications, its "
+    'line unique in the landing tree and in a path whose blob at the landing equals its blob at X: it '
+    'keeps its resolution (positive)',
+    'countercase (does not hold): a hit in an HP region resolved at X by an entry of the HP '
+    "adjudication's hit_classifications whose line M duplicates: the line is not unique at the landing",
+    'a pin postcondition that holds at X and at the landing, M leaving the pinned literal in its target: '
+    'no item (positive)',
+    'countercase: M adds a second copy of a sentence resolved at X by an allow rule: the fingerprint '
+    'serves one sentence only, so the second instance is not resolved at the landing',
+    'countercase (does not hold): an unadjudicated meaning_context site whose neighbouring line M changes'
+    ' while its own line is untouched: R6.CTX.6 decides the changed context at the landing',
+    'a hit held at X by a tracked site in a drifted path, the site unmoved, its context, structure and '
+    'whole-line occurrence count unchanged at the landing: it keeps its hold (positive)',
+    'countercase (cannot be established): a hit in an HP region resolved at X by an entry of the HP '
+    "adjudication's hit_classifications whose byte-identical line is not located at the landing (M edits,"
+    ' on another line, part of a sentence that overlaps the line, so that its window changes; the path is'
+    " changed, and RC14 does not keep the line), so that the entry's segment condition is not established",
+]
 
 SENT_TEXT = ('# heading one\n\nalpha line one stands here.\n\nbeta line two stands\nhere, continued.\n\n'
              'gamma line three stands here.\n')
