@@ -828,7 +828,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/execution.py",
-    "blob_sha256": "55a14b8a633e0988ceb605944e7d00de380f38db68b8d62f4bd54079c9aa337d"
+    "blob_sha256": "17d2456011e78824273935ea7e15b13bf8adbb0dd0ac96391cd24463d54584e9"
    },
    {
     "path": "tools/ledger_coverage/engine/findings.py",

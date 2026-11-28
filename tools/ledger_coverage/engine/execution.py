@@ -710,7 +710,8 @@ def _trial_hp_site(ctx, cv, st, X, L):
     # An HP site its adjudication resolves at X (R6.HP.4, R6.HP.6), carried to the landing (R6.RECON.23, the HP
     # adjudication route): the segment and step conditions read at X carry over only when the site's region lines are
     # located at the landing (trial_located) and byte-identical there, its region occurring exactly once at X and at
-    # L; a context the record binds gives no evaluation on the landing here, so it cannot be established.
+    # L; a context the record binds (amendment 12 D2) holds at the landing when the site's context and structure at
+    # its located position equal those at X or a context adjudication matches the change, and otherwise does not.
     rec = {'file': st.file, 'x_line': st.start + 1, 'l_line': None, 'cls': None, 'held': False, 'adjudicated': True,
            'hp': True}
     if ctx.repo.blob_id(X, st.file) == ctx.repo.blob_id(L, st.file):
@@ -861,7 +862,8 @@ def _landing_images(ex, L, path, splices):
 def trial_postconditions(ex, L):
     # [(item, paths)] of R6.TREE.9's postconditions other than the pins, evaluated on the landing for the ledgered
     # paths (R6.RECON.23 (b)): each splice's image at its M-translated offset, the retained edits, the Lean code
-    # against M's (the composition adds no code), and mirror identity in the relational form of the trial
+    # against H's (R6.CLASS.8: a Lean file of the evaluated tree that differs from H outside comments, so a code change
+    # M makes in a ledgered Lean file fails), and mirror identity in the relational form of the trial
     led = ex.ledger
     repo = ex.repo
     by_file = {}
@@ -891,11 +893,11 @@ def trial_postconditions(ex, L):
         out.append((i, [i.get('file') or i['subject']]))
     for path in led['files']:
         if path.endswith('.lean'):
-            m = (repo.read(ex.M, path) or b'').decode('utf-8', 'replace')
+            h = (repo.read(ex.H, path) or b'').decode('utf-8', 'replace')
             lt = (repo.read(L, path) or b'').decode('utf-8', 'replace')
-            if comment_strip(m) != comment_strip(lt):
+            if comment_strip(h) != comment_strip(lt):
                 out.append((oc.make_item('RET', 'lean-code-change', path, None,
-                                         {'m': util.sha256(m), 'l': util.sha256(lt), 'tree': 'landing'}, file=path),
+                                         {'h': util.sha256(h), 'l': util.sha256(lt), 'tree': 'landing'}, file=path),
                             [path]))
     files = {s['id']: s['file'] for s in led['splices']}
     for mi in led['mirrors']:
