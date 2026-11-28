@@ -1,7 +1,8 @@
 """Stale-edit inventory: for each edit whose old text is absent at MAIN, find the first-parent commit that removed it,
 the paragraph at MAIN replacing the old site, and compare with the edit's new text. Read-only git access."""
 import json, subprocess, sys, difflib, hashlib
-REPO = '/home/user/incompleteness'
+import os
+REPO = os.environ.get('OI_REPO', '.')  # a clone of this repository
 H = '53c6601a10419b6b333cc992474272501ab542af'
 MAIN = '9be526b6458c53bb7801d094227ec27503121269'
 SP = sys.argv[1]

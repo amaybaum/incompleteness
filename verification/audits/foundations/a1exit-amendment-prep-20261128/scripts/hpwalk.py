@@ -2,7 +2,8 @@
 first-parent chain E..END, for every site of the frozen site map. Read-only. Output JSON.
 Control: on E..53c6601a every step must be at one of the six merges of R6.A1CFG.4."""
 import json, subprocess, sys, hashlib
-REPO = '/home/user/incompleteness'
+import os
+REPO = os.environ.get('OI_REPO', '.')  # a clone of this repository
 E = 'e837e3dbaa605efc867a213f3345cee14c36d8f5'
 OLDH = '53c6601a10419b6b333cc992474272501ab542af'
 END = sys.argv[1]
