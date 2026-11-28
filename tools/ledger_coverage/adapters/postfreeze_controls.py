@@ -35,11 +35,13 @@ def sha(b):
 
 class World:
     """One synthetic post-freeze world. pre_change: the ledgered file's change on M is made before F (F descends from
-    it), so no commit on M after F changes it (POSTF-2)."""
+    it), so no commit on M after F changes it (POSTF-2). syn: the synthetic world to build on (a fresh one by
+    default), so that a configuration can be frozen on a later scientific base of another world's history."""
 
-    def __init__(self, r, pre_change=False, side=False, config_records=None, variant=None, edits=None, first_id=1):
+    def __init__(self, r, pre_change=False, side=False, config_records=None, variant=None, edits=None, first_id=1,
+                 syn=None):
         self.r = r
-        syn = self.syn = sf.Syn()
+        syn = self.syn = syn or sf.Syn()
         repo = self.repo = syn.repo
         edits = edits or EDITS
         self.edits = edits
@@ -592,13 +594,32 @@ def postf_controls(r, check):
         not resb[BIND[0]].get('fail_items') and all(c == 'delegated-evidence-missing' for c in pos_items) and \
         all(resb[k]['drift_state'] == 'unresolved' and resb[k]['exit'] == 20 for k in BIND[1:]) and \
         all(resb[k]['invalid'] for k in BIND[4:]) and diag_ok
-    resb['not_built'] = [BIND_PLANTED]
-    resb['built_cases_hold'] = okb
-    okb = False  # the planted case is not built
+    # amendment 5's planted case: a review profile present only in this configuration hits a line unchanged across
+    # H, M and X; the reconciled-state trial's evaluation at X reports it unclassified (R6.RECON.23 (a)), and the drift
+    # stays reconciled (the line is matched at the landing, so it is no new finding)
+    base_profiles = json.loads(wb.repo.read(wb.c, wb.p))['profiles']
+    planted_line = 'Remark two notes a side fact.'
+    planted = {'name': 'planted-review', 'kind': 'review', 'applies_to': 'tree', 'scope': 'corpus',
+               'source': {'path': 'syn/rules-pat.json', 'blob_sha256': base_profiles[0]['source']['blob_sha256'],
+                          'extractor': {'kind': 'literal-list', 'selector': ['Remark two notes']}},
+               'pattern_sha256': sha(util.canonical(['Remark two notes'])), 'combine': 'any', 'levels': ['line']}
+    wp = World(r, variant=lambda w_: {'extra': {'profiles': base_profiles + [planted]}})
+    rv, pth, data = wp.standard()
+    code, res = wp.run(['%s:%s' % (rv, pth)], harness=True)
+    x_lines = wp.repo.read(wp.X, sf.DOC).decode().split('\n')
+    subject = '%s:%d' % (sf.DOC, x_lines.index(planted_line) + 1)
+    sc = [x for x in (res or {}).get('side_changes') or [] if x.get('path') == sf.DOC]
+    resb[BIND_PLANTED] = {'exit': code, 'outcome': (res or {}).get('outcome'), 'classes': classes(res),
+                          'drift_state': 'reconciled' if sc and sc[0].get('reconciled') else 'unresolved',
+                          'planted': [i for i in (res or {}).get('items', []) if i.get('subject') == subject]}
+    namesb.append((BIND_PLANTED, {'record': pth, 'planted': subject}))
+    p_ = resb[BIND_PLANTED]
+    okb = okb and p_['drift_state'] == 'reconciled' and p_['outcome'] == 'REVIEW_REQUIRED' and \
+        any(i['decision'] == 'REVIEW_REQUIRED' and i['class'] == 'unclassified' for i in p_['planted'])
     check('RTL2-BIND', "the binding of R6.RECON.21 in the control harness: only a reviewed record naming the run's M "
           "and X, passing record lint and read from a REV tied to the run, reconciles", 'positive reconciled and PASS; '
           'every countercase unresolved', resb, okb, cases=namesb,
-          attested={n: {'drift_state_in': [v['drift_state']]} for n, v in resb.items() if n in BIND},
+          attested={n: {'drift_state_in': [v['drift_state']]} for n, v in resb.items() if n in BIND + [BIND_PLANTED]},
           files={'rtl2-drift.json': proc_in['drift'], 'rtl2-records.json': proc_in['records'],
                  'rtl2-roles.json': proc_in['roles']},
           procedure={'name': 'rtl2-binding', 'lib': 'rtl2', 'drift': 'rtl2-drift.json',
@@ -653,9 +674,13 @@ BIND = [
     "countercase: the same record, in harness mode, with a review record whose reviewer equals the record's author (record lint fails)",
     "countercase: the same record read from a REV whose single parent is neither M0 nor the run's M",
 ]
-# amendment 5's planted non-delegated REVIEW case: not built (op C runs no review profile; the planted unclassified
-# hit arises only from the reconciled-state trial, R6.RECON.23, which this tool revision does not implement)
-BIND_PLANTED = 'countercase: the same reconciled drift with a planted non-delegated REVIEW item that touches no reconciliation (an unclassified review hit on an unledgered line): the drift stays reconciled and the positive predicate (REVIEW_REQUIRED only from delegated classes) fails'
+# amendment 5's planted non-delegated REVIEW case (its unclassified hit is reported by the reconciled-state trial's
+# evaluation at X, R6.RECON.23 (a))
+BIND_PLANTED = ('countercase: the same reconciled drift with a planted non-delegated REVIEW item that touches no '
+                'reconciliation: a hit on a line unchanged across H, M and X, surfaced by a review profile present only '
+                'in the countercase configuration, so that no path changes and no side change is added, and '
+                'unclassified: the drift stays reconciled and the positive predicate (REVIEW_REQUIRED only from '
+                'delegated classes) fails')
 
 
 # RECORD-BASE (design r6 as amended by amendment 4: R6.RECON.2 (c), R6.RECON.21, R6.GATE.16)
@@ -1218,6 +1243,41 @@ def with_custody(w):
     return w
 
 
+def migration_record(w, index, pairs, owner='AMaybaum'):
+    """An edit-id migration record (R6.RECON.28) beside w's configuration, with its review."""
+    path = w.p.rsplit('/', 1)[0] + '/migration-%s.json' % index
+    doc = {'schema': rec.migration_schema, 'record_id': 'migration-%s' % index,
+           'author': sf.WRITER, 'supersedes': None, 'migrations': pairs,
+           'approval': {'quote': 'Synthetic migration approval for control inputs.',
+                        'author': owner, 'time': '2026-01-01T00:00Z'}}
+    raw = jb(doc)
+    return path, raw, w.review(path, raw)
+
+
+def configure_migrations(w, rules, parent=None, older=None, edits=None, first_id=2):
+    """w's configuration rebuilt referencing the migration records `rules` ((index, pairs, options) each)."""
+    spec = copy.deepcopy(w.build_spec)
+    if edits is not None:
+        patch = sf.patch_doc(w.syn.H, edits, first_id)
+        path = 'syn/patch-previous.json'
+        spec['files'][path] = patch
+        adapters = copy.deepcopy(w.ctx.config['adapters'])
+        adapters['ledger'].update(path=path, blob_sha256=sha(patch))
+        spec.setdefault('extra', {})['adapters'] = adapters
+    if older:
+        spec['supersedes'] = {'path': w.p, 'blob_sha256': sha(w.repo.read(older, w.p))}
+        spec['version'] = 2
+    for i, pairs, kwargs in rules:
+        path, raw, review = migration_record(w, i, pairs, **kwargs)
+        review_path = path[:-5] + '.review.json'
+        spec['files'].update({path: raw, review_path: review})
+        spec.setdefault('add_records', []).extend(
+            [{'kind': rec.migration_kind, 'path': path, 'blob_sha256': sha(raw)},
+             {'kind': 'review', 'path': review_path, 'blob_sha256': sha(review)}])
+    c, _, _, _ = w.syn.build(spec, at=parent or w.c)
+    return c
+
+
 def migration_controls(r, check):
     """R6.RECON.28 through op C, with the original finding held at M throughout."""
     names = [
@@ -1238,37 +1298,6 @@ def migration_controls(r, check):
     ]
     out = {}
 
-    def record(w, index, pairs, owner='AMaybaum'):
-        path = w.p.rsplit('/', 1)[0] + '/migration-%s.json' % index
-        doc = {'schema': rec.migration_schema, 'record_id': 'migration-%s' % index,
-               'author': sf.WRITER, 'supersedes': None, 'migrations': pairs,
-               'approval': {'quote': 'Synthetic migration approval for control inputs.',
-                            'author': owner, 'time': '2026-01-01T00:00Z'}}
-        raw = jb(doc)
-        return path, raw, w.review(path, raw)
-
-    def configure(w, rules, parent=None, older=None, edits=None, first_id=2):
-        spec = copy.deepcopy(w.build_spec)
-        if edits is not None:
-            patch = sf.patch_doc(w.syn.H, edits, first_id)
-            path = 'syn/patch-previous.json'
-            spec['files'][path] = patch
-            adapters = copy.deepcopy(w.ctx.config['adapters'])
-            adapters['ledger'].update(path=path, blob_sha256=sha(patch))
-            spec.setdefault('extra', {})['adapters'] = adapters
-        if older:
-            spec['supersedes'] = {'path': w.p, 'blob_sha256': sha(w.repo.read(older, w.p))}
-            spec['version'] = 2
-        for i, pairs, kwargs in rules:
-            path, raw, review = record(w, i, pairs, **kwargs)
-            review_path = path[:-5] + '.review.json'
-            spec['files'].update({path: raw, review_path: review})
-            spec.setdefault('add_records', []).extend(
-                [{'kind': rec.migration_kind, 'path': path, 'blob_sha256': sha(raw)},
-                 {'kind': 'review', 'path': review_path, 'blob_sha256': sha(review)}])
-        c, _, _, _ = w.syn.build(spec, at=parent or w.c)
-        return c
-
     def run(index, w):
         code, result = w.run(harness=True)
         if code not in (0, 10, 20):
@@ -1279,24 +1308,24 @@ def migration_controls(r, check):
 
     direct = [(1, [{'old': 'E1', 'new': 'E2'}], {})]
     w = finding_world(r, edits=EDITS_OTHER, first_id=2)
-    w.c = configure(w, direct)
+    w.c = configure_migrations(w, direct)
     run(0, w)
     w = finding_world(r, edits=EDITS_OTHER, first_id=2)
-    previous = configure(w, direct)
-    w.c = configure(w, [], parent=previous, older=previous)
+    previous = configure_migrations(w, direct)
+    w.c = configure_migrations(w, [], parent=previous, older=previous)
     run(1, w)
     w = finding_world(r, edits=EDITS_OTHER, first_id=3)
-    w.c = configure(w, direct + [(2, [{'old': 'E2', 'new': 'E3'}], {})])
+    w.c = configure_migrations(w, direct + [(2, [{'old': 'E2', 'new': 'E3'}], {})])
     run(2, w)
     w = finding_world(r, first_id=2)
-    w.c = configure(w, [(1, [{'old': 'E1', 'new': 'E2'}], {'owner': sf.WRITER})])
+    w.c = configure_migrations(w, [(1, [{'old': 'E1', 'new': 'E2'}], {'owner': sf.WRITER})])
     run(3, w)
     w = finding_world(r, first_id=2)
-    previous = configure(w, [], edits=EDITS + EDITS_OTHER, first_id=1)
-    w.c = configure(w, direct, parent=previous, older=previous)
+    previous = configure_migrations(w, [], edits=EDITS + EDITS_OTHER, first_id=1)
+    w.c = configure_migrations(w, direct, parent=previous, older=previous)
     run(4, w)
     w = finding_world(r, edits=EDITS_OTHER, first_id=3)
-    w.c = configure(w, direct)
+    w.c = configure_migrations(w, direct)
     run(5, w)
     w = finding_world(r, edits=EDITS_OTHER, first_id=2)
     original = w.repo.read(w.syn.H, sf.WITNESS).rstrip(b'\n')
@@ -1311,7 +1340,7 @@ def migration_controls(r, check):
     w.X = w.repo.derive(w.syn.H, {sf.WITNESS: replacement + b'\n',
                                  'out/digest.txt': (sha(w.repo.read(w.syn.H, sf.DOC)) + '\n').encode()},
                         parents=[w.syn.H], subject='an edit on another path')
-    path, raw, review = record(w, 1, direct[0][1])
+    path, raw, review = migration_record(w, 1, direct[0][1])
     w.M = w.repo.derive(w.M, {path: raw}, parents=[w.M], subject='unreferenced migration bytes at M')
     review = jb(idf.bind(json.loads(review), w.M))
     w.M = w.repo.derive(w.M, {path[:-5] + '.review.json': review}, parents=[w.M],
@@ -1354,27 +1383,36 @@ def bk_controls(r, check):
         return with_custody(finding_world(r, variant=cite(mk(w1), reviewer, review), edits=edits, two=two))
 
     run(res, names, BK[0], finding_world(r, edits=EDITS_REWORDED))
+    renamed = finding_world(r, first_id=2)
+    renamed.c = configure_migrations(renamed, [(1, [{'old': 'E1', 'new': 'E2'}], {})])
+    run(res, names, BK[1], renamed)
+    run(res, names, BK[2], finding_world(r, first_id=2))
     run(res, names, BK[3], finding_world(r))
     run(res, names, BK[4], finding_world(r))  # the original configuration cites nothing
     run(res, names, BK[5], revised(lambda w1: reassessment(w1, edit_sha='0' * 64)))
     run(res, names, BK[6], finding_world(r, variant=lambda w_: {'extra': {'config_id': 'synthetic-other-lineage'}}))
+    # a new scientific base on main after the finding landed, the edit's text moved down by a preamble and its old
+    # bytes unchanged; the configuration frozen on it renames E1 to E2 and records no migration
+    landed_on = finding_world(r)
+    later = sf.Syn()
+    later.repo = landed_on.repo
+    later.H = later.repo.derive(landed_on.M, {sf.DOC: b'Preamble at the new base.\n\n' +
+                                              later.repo.read(landed_on.M, sf.DOC)},
+                                parents=[landed_on.M], subject='a new scientific base')
+    run(res, names, BK[7], World(r, first_id=2, syn=later))
     run(res, names, BK[8], finding_world(r, variant=lambda w_: {'extra': {'retirement': {'name': 'renamed',
                                                                                          'issue': 'other'}}}))
     run(res, names, BK[9], revised(lambda w1: reassessment(w1), two=True))
     run(res, names, BK[10], revised(lambda w1: reassessment(w1)))
     run(res, names, BK[11], finding_world(r, edits=EDITS_OTHER, first_id=2))
-    not_built = [BK[1], BK[2], BK[7]]
-    blocked = [BK[k] for k in (0, 3, 4, 5, 6, 8, 9)]
+    blocked = [BK[k] for k in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)]
     built_ok = all(res[k]['exit'] == 20 and 'retirement-blocked' in res[k]['classes'] for k in blocked) and \
         'retirement-blocked' not in res[BK[10]]['classes'] and not res[BK[10]]['reassessment_invalid'] and \
         res[BK[10]]['reassessments'] and 'retirement-blocked' not in res[BK[11]]['classes'] and \
         res[BK[5]]['reassessment_invalid'] and not res[BK[9]]['reassessment_invalid']
-    res['built_cases_hold'] = built_ok
-    res['not_built'] = not_built
     check('BLOCK-KEY', 'the block is keyed by the edit id; wording changes and repairs do not lift it; a revised plan '
           'proceeds by removing the edit or citing an applying reassessment', 'each blocking case FAIL '
-          'retirement-blocked; the two countercases not blocked; the migration and target cases not built (a design '
-          'decision is pending)', res, built_ok and not not_built, cases=names)
+          'retirement-blocked; the two countercases not blocked', res, built_ok, cases=names)
 
     # REASSESS-FORM: a revised configuration citing a reassessment that fails one condition keeps the block
     def bad(case, mk, reviewer=sf.REVIEWER, review=True):

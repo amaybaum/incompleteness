@@ -114,6 +114,12 @@
        "object",
        "null"
       ]
+     },
+     "resolution_validity": {
+      "enum": [
+       "does-not-hold",
+       "not-established"
+      ]
      }
     }
    }
@@ -241,6 +247,85 @@
       "witnesses": {
        "type": "array"
       }
+     }
+    }
+   }
+  },
+  "dispositions": {
+   "type": "array",
+   "description": "R6.RECON.22, R6.RECON.36: one entry per drifted ledgered or corpus path",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "disposition",
+     "category",
+     "record",
+     "failed",
+     "conflicts",
+     "why"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "disposition": {
+      "enum": [
+       "reconciled",
+       "reconciled-resolved",
+       "base-drift",
+       "retirement-blocked"
+      ]
+     },
+     "category": {
+      "enum": [
+       1,
+       2,
+       3,
+       null
+      ]
+     },
+     "record": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "failed": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "record",
+        "conditions"
+       ],
+       "properties": {
+        "record": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "conditions": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "conflicts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "why": {
+      "type": [
+       "string",
+       "null"
+      ]
      }
     }
    }

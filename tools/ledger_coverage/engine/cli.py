@@ -299,7 +299,7 @@ def category3(a, repo, cfg, loaded, H, M, led, recon, route_cands, ex, result, r
         def explicit_at(ref):
             for r_ in recon:
                 if r_.get('_ref') == {'path': (ref or {}).get('path'), 'blob_sha256': (ref or {}).get('blob_sha256')}:
-                    return {k: v for k, v in r_.items() if k not in ('_ref', '_source')}
+                    return {k: v for k, v in r_.items() if k not in ('_ref', '_source', '_review')}
             return None
         # a record the run reads explicitly resolves a review naming it (r9 Amendment 1 A1.4, A1.5). Needed, not
         # defensive: in a control-harness run there is no F root, so a record the configuration cites is outside R*
@@ -1663,12 +1663,17 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
             side += d.get('classes', [])
             record_refs[r['path']] = r['blob_sha256']
         else:
+            # the review the chain lint accepted travels with the record (R6.RECON.24's resolution confirmation)
+            revs = [rv for _sha, (_p, rv) in sorted(loaded.store.by_sha.items()) if isinstance(rv, dict)
+                    and rv.get('schema') == rec.review_schema and rv.get('kind', 'review') == 'review'
+                    and rv.get('reviewed') == {'path': r['path'], 'blob_sha256': r['blob_sha256']}]
             recon.append(dict(d, _ref={'path': r['path'], 'blob_sha256': r['blob_sha256']},
-                              _source=loaded.ref['commit']))
+                              _source=loaded.ref['commit'], _review=revs[0] if len(revs) == 1 else None))
     # the --classify records (sec. 22): a reconciliation record reaches the run only by the post-freeze route of
     # R6.RECON.2; a review record is never a primary record; in the control harness every other record kind is
     # linted at its record commit (OBL-28 C-29)
     route_cands = []
+    trial_hits = []
     for r in a.classify:
         rev_text, rpath = split_ref(r)
         if not re.fullmatch(r'[0-9a-f]{40}', rev_text):
@@ -1709,6 +1714,9 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
                 records.items.append(oc.make_item('RECORD', 'record-invalid', rpath, None,
                                                   {'sha': d['_ref']['blob_sha256'], 'why': probs[0]}, detail=probs))
                 continue
+        if d.get('schema') == 'oi-hit-classification/1':
+            # hit classifications resolve review hits in the reconciled-state trial (R6.RECON.23), at X and at L
+            trial_hits += [dict(x, _ref=d['_ref']) for x in d.get('classifications', [d])]
         if d.get('schema') == 'oi-side-change-classes/1':
             missing = rec.item_list_problems(d) or ['%s entry %d lacks its id field' % m
                                                     for m in rec.entries_without_id(d)]
@@ -1796,6 +1804,14 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
         ex.main_role(set(led['files']) | corp, rp.get('record_tree'), rdir)
         # the main role's own items: MAIN, and RECORD for a record entry's form or RC12 (amendment 3)
         items += [i for i in ex.items if i['obligation'] in ('MAIN', 'RECORD') and i not in items]
+        # R6.RECON.23: the reconciled-state trial, with the deny profiles and the tree review profiles
+        trial = exmod.trial(ex, [p for p in ctx.profiles.values() if p.kind == 'review' and p.applies_to == 'tree'],
+                             [p for p in ctx.profiles.values() if p.kind == 'deny' and p.applies_to == 'tree'],
+                             trial_hits, pin_rules)
+        if trial is not None:
+            result['reconciled_state_trial'] = trial
+            have = {i['fingerprint'] for i in items}
+            items += [i for i in ex.trial_items if i.get('tree') == 'landing' or i['fingerprint'] not in have]
         items += category3(a, repo, cfg, loaded, H, M, led, recon, route_cands, ex, result, records)
         result['side_changes'] = ex.side_changes
         result['dispositions'] = getattr(ex, 'dispositions', [])

@@ -8,10 +8,12 @@ objects (oi-reconciliation/2) with the writer's scientific effect. The stage's i
 retained as the case's result. Cases the tool revision cannot evaluate yet are not built and are named in the record;
 their rows record FAIL.
 """
+import base64
 import copy
 from types import SimpleNamespace
 
 from ledger_coverage.engine import controls_engine as ce, execution as exmod, reconcile as rcmod, schema, util
+from ledger_coverage.engine import rules as rulemod
 from ledger_coverage.engine.gitobj import Overlay
 from ledger_coverage.adapters import control_records
 
@@ -25,9 +27,9 @@ C_TEXT = '# heading three\n\nplain corpus text.\n'
 
 
 class World:
-    def __init__(self, a_text=ce.base_text, b_text=B_TEXT, two=True, three=False, earlier=None):
+    def __init__(self, a_text=ce.base_text, b_text=B_TEXT, two=True, three=False, earlier=None, extra=None):
         self.w = ce.World(earlier if earlier is not None else a_text,
-                          extra={B: b_text.encode(), C_PATH: C_TEXT.encode()})
+                          extra=dict({B: b_text.encode(), C_PATH: C_TEXT.encode()}, **(extra or {})))
         self.repo = self.w.repo
         self.H = self.w.pin if earlier is None else self.w.child(self.w.pin, a_text, subject='scientific base')
         self.a_text, self.b_text = a_text, b_text
@@ -61,21 +63,34 @@ class World:
         return rcmod.draft(self.repo, self.ctx, self.H, M, self.X, self.led, path,
                            scientific_effect=copy.deepcopy(effect or EFFECT))
 
+    def record_resolved(self, M, path, resolutions, effect):
+        return rcmod.draft(self.repo, self.ctx, self.H, M, self.X, self.led, path,
+                           scientific_effect=copy.deepcopy(effect), resolutions=resolutions)
+
     def retain(self, text, line):
         site = '%s:%d@%s' % (A, line, self.w.pin[:8])
         self.ctx.sitemap['sites'].append({'site_id': site, 'file': A, 'pin_line': line})
         self.led['retained'] = [{'id': 'retained-fixture', 'site_ref': site, 'file': A, 'text': text, 'identity': True}]
 
-    def stage(self, M, records, cap, label):
+    def stage(self, M, records, cap, label, hit_records=(), ctx=None, pin_rules=None):
         refs = []
         for i, r in enumerate(records):
             r = dict(r, _ref={'path': 'records/r%d.json' % i, 'blob_sha256': util.sha256(util.canonical(r))})
             refs.append(r)
-        e = exmod.Execution(self.ctx, self.H, self.X, self.led, None, M, None, None, [], refs)
+        ctx = ctx or self.ctx
+        e = exmod.Execution(ctx, self.H, self.X, self.led, None, M, None, None, [], refs)
         e.candidate()
-        e.main_role(set(self.led['files']) | set(self.ctx.corpus(M)))
-        doc = control_records.stage_doc(e.items, operation='execution', side_changes=e.side_changes,
-                                        dispositions=e.dispositions)
+        if pin_rules is not None:
+            e.pins(pin_rules)
+        e.main_role(set(self.led['files']) | set(ctx.corpus(M)))
+        # R6.RECON.23: the reconciled-state trial over the in-memory landing, with the neutral tree profiles
+        trial = exmod.trial(e, [p for p in ctx.profiles.values() if p.kind == 'review' and p.applies_to == 'tree'],
+                            [p for p in ctx.profiles.values() if p.kind == 'deny' and p.applies_to == 'tree'],
+                            hit_records, pin_rules)
+        have = {i['fingerprint'] for i in e.items}
+        items = list(e.items) + [i for i in e.trial_items if i.get('tree') == 'landing' or i['fingerprint'] not in have]
+        doc = control_records.stage_doc(items, operation='execution', side_changes=e.side_changes,
+                                        dispositions=e.dispositions, reconciled_state_trial=trial)
         cap.rec.capture_doc('op C main role (recon_controls.py): %s' % label, doc)
         return doc
 
@@ -211,17 +226,27 @@ def recon_controls(cap):
     missing = dict(e1, dispositions=[d for d in e1['dispositions'] if d['path'] != C_PATH])
     extra = dict(e1, dispositions=e1['dispositions'] + [{'path': 'notes/unchanged.md', 'disposition': 'reconciled'}])
     p1, p2 = schema.disposition_problems(missing), schema.disposition_problems(extra)
-    for case, probs in ((ENUM[1], p1), (ENUM[2], p2)):
+    # case 5: an entry whose failed is a flat list of condition names, and one whose record is missing (R6.RECON.36)
+    flat = copy.deepcopy(e1)
+    flat['dispositions'][0]['failed'] = ['RC10']
+    no_record = copy.deepcopy(e1)
+    no_record['dispositions'][0].pop('record')
+    p5 = sorted(set(schema.recon36_problems(flat)) | set(schema.recon36_problems(no_record)))
+    p5_each = [schema.recon36_problems(flat), schema.recon36_problems(no_record)]
+    for case, probs in ((ENUM[1], p1), (ENUM[2], p2), (ENUM[4], p5)):
         cap.rec.capture_doc('schema check of a mutated result (recon_controls.py)',
                             {'operation': 'schema check', 'schema_errors': probs, 'exit_status': None},
                             case=case, attested={'outcome': 'PREDICATE', 'schema_errors': probs})
     kinds = sorted((d['path'], d['disposition'], bool(d.get('record')), d.get('why')) for d in e1['dispositions'])
     listed_ok = kinds == [(A, 'reconciled', True, None), (B, 'reconciled', True, None),
                           (C_PATH, 'base-drift', False, 'no admitted record covers the path')]
-    ok = listed_ok and 'missing disposition' in p1 and 'disposition for an unchanged path' in p2
+    ok = listed_ok and 'missing disposition' in p1 and 'disposition for an unchanged path' in p2 and \
+        all(x == ['dispositions entry not of the R6.RECON.36 form'] for x in p5_each) and \
+        not schema.recon36_problems(e1)
     cap.attest(ENUM[0], {'equals': ENUM_EQUALS} if listed_ok else {})
     out['RECON-ENUM'] = ok
-    out['_RECON-ENUM'] = {'dispositions': kinds, 'missing': p1, 'extra': p2}
+    out['_RECON-ENUM'] = {'dispositions': kinds, 'missing': p1, 'extra': p2, 'flat_or_no_record': p5_each,
+                          'not_built': [ENUM_NOT_BUILT]}
 
     # RECON-CORPUS
     w4 = World()
@@ -313,12 +338,312 @@ def recon_controls(cap):
 
     # RECON-SCI runs as op C runs through the post-freeze route in postfreeze_controls.py
 
-    # RECON-TRIAL and RECON-OVERLAP need the reconciled-state trial and resolutions, which this tool revision does
-    # not implement yet: recorded FAIL with no evidence. RECON-BLOCK runs as op C runs in postfreeze_controls.py.
-    out['RECON-TRIAL'] = False
-    out['RECON-OVERLAP'] = False
+    # RECON-BLOCK runs as op C runs in postfreeze_controls.py.
+    overlap_controls(cap, out)
+    trial_controls(cap, out)
     return out
 
+
+# RECON-OVERLAP (R6.RECON.24, R6.TREE.12): the category-2 resolution route, with the resolution schema of amendment 6
+OVERLAP_SPLICE_LINE = 'beta line two stands here.\n'
+OVERLAP_RESOLVED = b'beta line second stands here.\n'
+
+
+def review_of(record, confirm=True, cover=True):
+    """The review document a run reads with `record`: every item accepted, each resolution item with `confirms` equal
+    to the resolution's window and resolved_sha256 (unless `confirm` is false), or absent (unless `cover`)."""
+    from ledger_coverage.engine import records as rec_
+    res = {'%s:resolution:%s' % (e['path'], x['splice']): x for e in record['paths'] for x in e.get('resolutions') or []}
+    verdicts = []
+    for i in rec_.item_ids(record):
+        if i in res and not cover:
+            continue
+        v = {'item': i, 'verdict': 'accept', 'reason': 'control fixture'}
+        if i in res and confirm:
+            v['confirms'] = {k: res[i][k] for k in rcmod.confirms_fields}
+        verdicts.append(v)
+    return {'schema': rec_.review_schema, 'reviewer': 'control.reviewer', 'method': 'control: window and bytes read',
+            'verdicts': verdicts}
+
+
+def overlap_controls(cap, out):
+    sid = 'S1'
+    effect = dict(EFFECT, conclusions=[sid], assessment='control fixture: the resolution keeps the planned edit')
+
+    def resolution_record(w, M, a, e, raw, eff=effect):
+        return w.record_resolved(M, A, [(sid, a, e, raw)], eff)
+
+    def run(w, M, r, case, review=True, **kw):
+        r = copy.deepcopy(r)
+        r['_review'] = review_of(r, **kw) if review else None
+        d = w.stage(M, [r], cap, case)
+        name_last(cap, case)
+        return d
+
+    docs = {}
+    w = World(two=False)
+    # case 1: M adds the splice's old bytes elsewhere; H's context window still occurs once at M
+    M1 = w.main({A: ('epsilon closing line.', 'epsilon closing line, after beta line two.')})
+    m1 = w.repo.read(M1, A)
+    a1 = m1.index(OVERLAP_SPLICE_LINE.encode())
+    r1 = resolution_record(w, M1, a1, a1 + len(OVERLAP_SPLICE_LINE), OVERLAP_RESOLVED)
+    docs[1] = run(w, M1, r1, OVERLAP[0])
+    no_res = copy.deepcopy(r1)
+    no_res['paths'][0].pop('resolutions')
+    docs[2] = run(w, M1, no_res, OVERLAP[1])
+    docs[3] = run(w, M1, resolution_record(w, M1, a1, a1 + len(OVERLAP_SPLICE_LINE), b'beta line twa stands here.\n'),
+                  OVERLAP[2])
+    bad_l = copy.deepcopy(r1)
+    composed = m1[:a1] + OVERLAP_RESOLVED + m1[a1 + len(OVERLAP_SPLICE_LINE):]
+    other = composed.replace(b'epsilon closing', b'epsilon closinG')
+    bad_l['paths'][0].update(l=rcmod.blob_id_of(other), l_sha256=util.sha256(other))
+    docs[4] = run(w, M1, bad_l, OVERLAP[3])
+    docs[5] = run(w, M1, resolution_record(w, M1, a1 - 1, a1 + len(OVERLAP_SPLICE_LINE), b'\n' + OVERLAP_RESOLVED),
+                  OVERLAP[4])
+    # case 6: M rewrites the splice's span; the writer's window is M's line
+    M6 = w.main({A: ('beta line two stands here.', 'beta LINE two stands here.')})
+    m6 = w.repo.read(M6, A)
+    a6 = m6.index(b'beta LINE two stands here.\n')
+    r6 = resolution_record(w, M6, a6, a6 + len(OVERLAP_SPLICE_LINE), OVERLAP_RESOLVED)
+    docs[6] = run(w, M6, r6, OVERLAP[5])
+    M7 = w.main({A: ('epsilon closing line.', 'epsilon closing line.\n\nbeta LINE two stands here.')})
+    M7 = w.repo.derive(M7, {A: w.repo.read(M7, A).replace(b'beta line two stands', b'beta LINE two stands')},
+                       parents=[M7], subject='main')
+    m7 = w.repo.read(M7, A)
+    a7 = m7.index(b'beta LINE two stands here.\n')
+    docs[7] = run(w, M7, resolution_record(w, M7, a7, a7 + len(OVERLAP_SPLICE_LINE), OVERLAP_RESOLVED), OVERLAP[6])
+    # case 8: H's context window occurs twice at M; a two-line window that occurs once
+    M8 = w.main({A: ('epsilon closing line.', 'beta line two stands here.\n\nepsilon closing line.')})
+    m8 = w.repo.read(M8, A)
+    win8 = b'alpha line one stands here.\n\n' + OVERLAP_SPLICE_LINE.encode()
+    a8 = m8.index(win8)
+    docs[8] = run(w, M8, resolution_record(w, M8, a8, a8 + len(win8),
+                                           b'alpha line one stands here.\n\n' + OVERLAP_RESOLVED), OVERLAP[7])
+    docs[9] = run(w, M6, r6, OVERLAP[8], confirm=False)
+    # case 10: a conflict on a retained site's line, with a resolution offered for it
+    wr = World(two=False)
+    wr.retain('alpha line one', 3)
+    M10 = wr.main({A: ('alpha line one stands here.', 'alpha line one stands there.')})
+    r10 = wr.record(M10, A, effect)
+    m10 = wr.repo.read(M10, A)
+    a10 = m10.index(b'alpha line one stands there.\n')
+    raw10 = b'alpha line one stands here.\n'
+    r10['paths'][0]['resolutions'] = [{'splice': 'retained-fixture', 'start_M': a10, 'end_M': a10 + len(raw10) + 1,
+                                       'sha256': util.sha256(m10[a10:a10 + len(raw10) + 1]),
+                                       'resolved': base64.b64encode(raw10).decode('ascii'),
+                                       'resolved_sha256': util.sha256(raw10)}]
+    docs[10] = run(wr, M10, r10, OVERLAP[9])
+    docs[11] = run(w, M1, resolution_record(w, M1, a1, a1 + len(OVERLAP_SPLICE_LINE), OVERLAP_RESOLVED, EFFECT),
+                   OVERLAP[10])
+    docs[12] = run(w, M1, r1, OVERLAP[11], cover=False)
+
+    def resolved(d):
+        x = disp(d, A) or {}
+        return x.get('disposition') == 'reconciled-resolved' and x.get('category') == 2 and \
+            not {'base-drift', 'record-invalid'} & set(classes(d))
+    for n in (1, 6, 8):
+        if resolved(docs[n]):
+            cap.attest(OVERLAP[n - 1], {'equals': "the path's disposition is reconciled-resolved, category 2"})
+    want = {2: 'RC14', 3: 'RC14', 4: 'RC7', 5: 'RC14', 7: 'RC14', 10: 'RC14'}
+    ok = all(resolved(docs[n]) for n in (1, 6, 8)) and \
+        all(want[n] in failed(docs[n], A) and 'base-drift' in classes(docs[n]) for n in want) and \
+        all('record-invalid' in classes(docs[n]) and 'base-drift' in classes(docs[n]) for n in (9, 10, 11, 12))
+    out['RECON-OVERLAP'] = ok
+    out['_RECON-OVERLAP'] = {n: {'classes': classes(d), 'failed': failed(d, A), 'disposition': disp(d, A)}
+                             for n, d in docs.items()}
+
+
+
+# RECON-TRIAL (R6.RECON.23, R6.RECON.21): the reconciled-state trial over the in-memory landing. The routes the
+# engine's trial evaluates (deny matches, review hits, hit classifications, allow rules, pin postconditions) are
+# built; the cases of site holds, op B verdicts, HP adjudications, context adjudications and mirror identity are not
+# (the trial does not evaluate those routes), so the row records FAIL with them named.
+TRIAL_NOT_BUILT = (4, 9, 10, 11, 14, 17, 18, 19, 20, 21, 23, 25, 26, 27, 30, 31, 32)
+ZETA = 'zeta is named here.'
+PIN_PY = 'tools/check.py'
+PIN_RULES = {'min_len': 20, 'skip_prefixes': [], 'ok': []}
+
+
+def _with(text, old, new):
+    assert text.count(old) == 1, old
+    return text.replace(old, new)
+
+
+def trial_controls(cap, out):
+    docs = {}
+
+    def run(n, w, M, paths=(A,), ctx=None, hit_records=(), pin_rules=None, **bindings):
+        recs = [w.record(M, p) for p in paths]
+        assert all(recs), n
+        docs[n] = w.stage(M, recs, cap, TRIAL[n - 1], hit_records=hit_records, ctx=ctx, pin_rules=pin_rules)
+        name_last(cap, TRIAL[n - 1], **bindings)
+        return docs[n]
+
+    eps = ('epsilon closing line.', 'epsilon closing line, edited on main.')
+    # 1: two drifted ledgered paths, M's changes match no profile (positive)
+    w = World()
+    run(1, w, w.main({A: eps, B: ('final row three.', 'final row three, edited on main.')}), paths=(A, B))
+    # 2, 7: a deny match outside every context window; 3: an unclassified review hit
+    w = World(two=False)
+    M2 = w.main({A: ('epsilon closing line.', 'epsilon closing line. Then zeta holds here.')})
+    run(2, w, M2)
+    run(3, w, w.main({A: ('epsilon closing line.', 'epsilon closing line, with zeta.')}))
+    # 5: a second occurrence of a deny match that X already has once
+    w5 = World(a_text=_with(ce.base_text, 'epsilon closing line.\n', 'epsilon closing line.\n\nzeta holds here.\n'),
+               two=False)
+    run(5, w5, w5.main({A: ('delta line four stands here.', 'delta line four stands here.\n\nzeta holds here.')}))
+    # 6 and 28: a pin of the configuration whose literal lies near the splice in the ledgered target
+    wp = World(two=False, extra={PIN_PY: b'PIN = "gamma line three stands here"\n'})
+    run(6, wp, wp.main({A: ('gamma line three stands here.\n\n', '')}), pin_rules=PIN_RULES)
+    run(28, wp, wp.main({A: eps}), pin_rules=PIN_RULES)
+    # 7: RT-L2's drift state with every drifted path covered by an applying record and the trial failing
+    run(7, w, M2)
+    # 8: an unresolved finding at X on a line that M moves
+    w8 = World(a_text=_with(ce.base_text, 'epsilon closing line.', 'epsilon closing line, with zeta.'), two=False)
+    run(8, w8, w8.main({A: ('delta line four stands here.', 'inserted line.\n\ndelta line four stands here.')}))
+    # 12, 15, 29: a hit resolved at X by an allow rule
+    za = _with(ce.base_text, 'gamma line three stands here.\n', 'gamma line three stands here.\n\n' + ZETA + '\n')
+    wa = World(a_text=za, two=False)
+    sents = wa.ctx.sentences(wa.X, A)
+    k = [i for i, x in enumerate(sents) if x[0] == ZETA][0]
+    allow = {'id': 'np-allow', 'kind': 'allow', 'profiles': ['np-review'], 'scope': {'files': [A]},
+             'matcher': {'literal': 'zeta is named', 'context': ['gamma line'], 'negative': []},
+             'context_required': False, 'max_instances': 1,
+             'fingerprints': [{'file': A, 'sentence_sha256': util.sha256(ZETA.encode()),
+                               'context_sha256': rulemod.sentence_context_sha(sents, k)}]}
+    actx = wa.w.ctx(allow=[allow])
+    moved = _with(_with(za, '\n\n' + ZETA + '\n', '\n'), 'epsilon closing line.\n',
+                  'epsilon closing line.\n\n' + ZETA + '\n')
+    run(12, wa, wa.repo.derive(wa.H, {A: moved.encode()}, parents=[wa.H], subject='main'), ctx=actx)
+    run(15, wa, wa.main({A: eps}), ctx=actx)
+    run(29, wa, wa.main({A: ('gamma line three stands here.', ZETA + '\n\ngamma line three stands here.')}), ctx=actx)
+    # 13, 16, 22, 24: a hit resolved at X by a hit classification
+    zh = _with(ce.base_text, 'epsilon closing line.\n', 'epsilon closing line.\n\n' + ZETA + '\n')
+    wh = World(a_text=zh, two=False)
+    hit = [{'file': A, 'line_sha256': util.sha256(ZETA.encode()), 'profiles': ['np-review'],
+            '_ref': {'path': 'records/hits.json', 'blob_sha256': '0' * 64}}]
+    M13 = wh.main({A: (ZETA, ZETA + '\n\nclosing copy:\n\n' + ZETA)})
+    original = '%s:%d' % (A, wh.repo.read(M13, A).decode().split('\n').index(ZETA) + 1)
+    run(13, wh, M13, hit_records=hit, original_line=original)
+    run(16, wh, wh.main({A: ('delta line four stands here.', 'inserted line.\n\ndelta line four stands here.')}),
+        hit_records=hit)
+    wb = World(two=False, b_text=B_TEXT + '\n' + ZETA + '\n')
+    hit_b = [dict(hit[0], file=B)]
+    run(22, wb, wb.main({A: eps}), hit_records=hit_b)
+    z2 = _with(ce.base_text, 'epsilon closing line.\n', 'epsilon closing line.\n\n' + ZETA[:-1] + ',\nand it '
+               'continues on a second line.\n')
+    w24 = World(a_text=z2, two=False)
+    hit24 = [dict(hit[0], line_sha256=util.sha256((ZETA[:-1] + ',').encode()))]
+    run(24, w24, w24.main({A: ('and it continues on a second line.', 'and it goes on, edited, on a second line.')}),
+        hit_records=hit24)
+
+    def failed_any(d):
+        return sorted({c for sc in d.get('side_changes') or [] for ev in sc.get('record_conditions') or []
+                       for c in ev.get('failed') or []})
+
+    def validity(d, v, cls=None, subject=None):
+        return any(i.get('resolution_validity') == v and (cls is None or i['class'] == cls) and
+                   (subject is None or i.get('subject') == subject) for i in d.get('items') or [])
+
+    def clean(d):
+        return not {'base-drift', 'record-invalid', 'context-meaning-unverified'} & set(classes(d))
+    state = {n: ('reconciled' if all(sc.get('reconciled') for sc in d.get('side_changes') or []
+                                     if sc.get('class') == 'base-drift') else 'unresolved') for n, d in docs.items()}
+    cap.attest(TRIAL[6], {'drift_state_in': [state[7]]})
+    held = {
+        1: clean(docs[1]), 8: clean(docs[8]), 15: clean(docs[15]), 16: clean(docs[16]), 22: clean(docs[22]),
+        28: clean(docs[28]),
+        7: state[7] == 'unresolved',
+        12: 'reconciled-state' in failed_any(docs[12]) and validity(docs[12], 'does-not-hold'),
+        13: 'reconciled-state' in failed_any(docs[13]) and validity(docs[13], 'does-not-hold', 'unclassified', original),
+        24: 'context-meaning-unverified' in classes(docs[24]) and validity(docs[24], 'not-established'),
+    }
+    for n in (2, 3, 5, 6, 29):
+        held[n] = 'reconciled-state' in failed_any(docs[n]) and 'base-drift' in classes(docs[n])
+    out['RECON-TRIAL'] = False  # the cases of TRIAL_NOT_BUILT are not built
+    out['_RECON-TRIAL'] = {'built_cases_hold': all(held.values()), 'held': held, 'not_built': list(TRIAL_NOT_BUILT),
+                           'failed': {n: failed_any(d) for n, d in docs.items()},
+                           'classes': {n: classes(d) for n, d in docs.items()}}
+
+
+TRIAL = [
+    "two drifted ledgered corpus paths with applying records; M's changes add text no profile matches "
+    '(positive)',
+    "countercase: M's change adds, outside every context window, a sentence a deny profile matches",
+    "countercase: M's change adds an unclassified hit of a review profile with applies_to tree",
+    'countercase: M changes one file of a mirror pair and not the other (a run-level item naming the '
+    'drifted file)',
+    'countercase: M adds a second occurrence of a deny match that X already has once (multiplicity)',
+    'countercase: M removes a literal that a pin of the configuration requires at X',
+    'countercase: RT-L2 with every drifted path covered by an applying record and the reconciled-state '
+    'trial failing',
+    "a finding at X on a line that M's changes move (lines inserted above it): matched at the landing by "
+    'its key, the line number excluded; no new finding (positive)',
+    "a finding resolved at X by a context adjudication, on a line that M's changes move with its relevant"
+    " context unchanged: matched by its key, and the adjudication's condition holds on the landing "
+    'content, so it keeps its resolution (positive)',
+    'countercase: a hit resolved at X by a context adjudication, whose line M moves and whose context M '
+    "changes while the matched sentence stays the same: the adjudication's condition fails on the landing"
+    ' content and the resolution is not preserved',
+    'countercase (does not hold): a hit on a TABLE site whose meaning_context is true, resolved at X by a'
+    ' context adjudication, where M turns the neighbouring table rows into plain paragraphs and leaves '
+    "the site's own line byte-identical: the structure and context hashes are computed at the landing and"
+    ' differ, so the adjudication does not hold, and R6.CTX.6 gives FAIL context-meaning-unverified',
+    "countercase: a hit resolved at X by an allow rule, moved unchanged into a context where the rule's "
+    'context matcher fails: the resolution is not kept',
+    "countercase: a hit resolved at X by a hit classification whose line M duplicates: the record's "
+    "uniqueness condition fails at the landing, so the original's resolution is not kept",
+    'countercase: a site resolved at X by an HP adjudication whose byte-identical line is not located at '
+    'the landing (M edits, on another line, part of a sentence that overlaps the line, so that its window'
+    ' changes; the path is changed, and RC14 does not keep the line), so that its segment condition is '
+    'not established',
+    "a hit resolved at X by an allow rule, unchanged at the landing: its sentence and context, the rule's"
+    ' scope, literal, context matcher and deny precedence all hold there and the fingerprint is used '
+    'once, so it keeps its resolution (positive)',
+    'a hit resolved at X by a hit classification whose line M moves with its window byte-identical, the '
+    'window occurring exactly once at X and at the landing, the line unique in the landing tree and hit '
+    'by the same profiles: it keeps its resolution (positive)',
+    'a site resolved at X by an HP adjudication whose line RC14 keeps intact and whose bound context '
+    'hashes hold at the landing: it keeps its resolution (positive)',
+    'countercase (does not hold): the same TABLE construction for a site whose meaning_context is false: '
+    'R6.CTX.6 gives REVIEW_REQUIRED context-structure-changed, unresolved at the landing',
+    'countercase (cannot be established): a hit resolved at X by a context adjudication, where M adds a '
+    "second copy of the site's line so that the site's position at the landing is not unique (R6.CTX.3, "
+    'R6.ANCH.12, R6.ANCH.17) and its context cannot be computed: it fails closed',
+    'a hit held at X by a tracked site (not an HP site) that M moves with its region lines byte-'
+    'identical, its whole-line occurrence count, context and structure unchanged: it keeps its hold '
+    '(positive)',
+    'countercase: a hit held at X by a tracked site whose region M edits outside every splice window: the'
+    ' region is located but its bytes differ, so the hold does not hold',
+    'a hit resolved at X by a hit classification on a line of a path whose blob at the landing equals its'
+    ' blob at X: it keeps its resolution (positive)',
+    'countercase (cannot be established): a hit held at X by a tracked site whose bytes M copies '
+    "elsewhere in the file: the site's whole-line occurrence count at the landing differs from its count "
+    'at X (R6.ANCH.17), so its position is not established and the hold is not kept',
+    'countercase (cannot be established): a hit resolved at X by a hit classification whose byte-'
+    'identical line is not located at the landing (M edits, on another line, part of a sentence that '
+    'overlaps the line, so that its window changes; the path is changed, and RC14 does not keep the '
+    'line), so that its segment condition is not established',
+    'countercase (does not hold): a site resolved at X by an HP adjudication whose line RC14 keeps intact'
+    ' and whose bound context M changes: a context hash computed at the landing differs',
+    "a hit in an HP region resolved at X by an entry of the HP adjudication's hit_classifications, its "
+    'line unique in the landing tree and in a path whose blob at the landing equals its blob at X: it '
+    'keeps its resolution (positive)',
+    'countercase (does not hold): a hit in an HP region resolved at X by an entry of the HP '
+    "adjudication's hit_classifications whose line M duplicates: the line is not unique at the landing",
+    'a pin postcondition that holds at X and at the landing, M leaving the pinned literal in its target: '
+    'no item (positive)',
+    'countercase: M adds a second copy of a sentence resolved at X by an allow rule: the fingerprint '
+    'serves one sentence only, so the second instance is not resolved at the landing',
+    'countercase (does not hold): an unadjudicated meaning_context site whose neighbouring line M changes'
+    ' while its own line is untouched: R6.CTX.6 decides the changed context at the landing',
+    'a hit held at X by a tracked site in a drifted path, the site unmoved, its context, structure and '
+    'whole-line occurrence count unchanged at the landing: it keeps its hold (positive)',
+    'countercase (cannot be established): a hit in an HP region resolved at X by an entry of the HP '
+    "adjudication's hit_classifications whose byte-identical line is not located at the landing (M edits,"
+    ' on another line, part of a sentence that overlaps the line, so that its window changes; the path is'
+    " changed, and RC14 does not keep the line), so that the entry's segment condition is not established",
+]
 
 SENT_TEXT = ('# heading one\n\nalpha line one stands here.\n\nbeta line two stands\nhere, continued.\n\n'
              'gamma line three stands here.\n')
@@ -331,7 +656,14 @@ MULTI = ['two ledgered paths in two files changed on M, each covered by its own 
          'countercase: an unledgered non-corpus path changed on M left unclassified']
 ENUM = ['three ledgered paths changed on M, two covered by applying records and one by none',
         'countercase: the same result with one disposition removed',
-        'countercase: the same result with a disposition for a path that does not differ between H and M']
+        'countercase: the same result with a disposition for a path that does not differ between H and M',
+        'the same result: each dispositions entry carries path, disposition, category, record, failed (one element per '
+        'covering record, or no-record), conflicts and why; category3 carries findings, blocked and reassessments; '
+        'inputs.classify_records entries carry the review, and inputs.record_base is present (R6.RECON.36) (positive)',
+        'countercase: the same result with a dispositions entry whose failed is a flat list of condition names, or whose '
+        'record is missing']
+# cases 4, 6, 7 and 8 need a full op C result (category3, inputs) and the trial's site carry-over: not built here
+ENUM_NOT_BUILT = (4, 6, 7, 8)
 ENUM_EQUALS = ('the result lists exactly one disposition for each path that differs between H and M and is ledgered '
                'or corpus: two reconciled, each naming its record, and one base-drift naming that no admitted record '
                'covers it; no other path has one')
@@ -358,6 +690,26 @@ CATEGORY = ['a drifted ledgered path whose changes on M lie outside every contex
             "2, unresolved)",
             "countercase: the same path with a change on M to a splice's span, so that its old bytes do not occur at M "
             "(category 2, unresolved)"]
+OVERLAP = [
+    "a category-2 path whose entry carries a resolution for the conflicting splice: its window is the conflicting "
+    "context window at M, its resolved bytes contain the splice's approved new bytes exactly once, l equals the "
+    "composition outside the window, scientific_effect names the splice with verdict no-effect, and the review accepts "
+    "the resolution and the scientific_effect (positive)",
+    'countercase: the same entry without the resolution',
+    "countercase: resolved bytes that do not contain the splice's new bytes",
+    'countercase: l differing from the composition outside the resolution window',
+    'countercase: a resolution window other than the conflicting context window',
+    "a category-2 path whose change on M rewrote a splice's span (its old bytes no longer occur at M), resolved by a "
+    "reviewed resolution whose window occurs once at M and whose resolved bytes carry the new bytes once; RC4 to RC6 "
+    "read on the window and RC9 outside it (positive)",
+    'countercase: a resolution window that occurs twice at M',
+    "a splice whose H context window occurs twice at M (identical table rows), resolved through a writer-chosen window "
+    "that occurs exactly once at M, confirmed by the review item (positive)",
+    "countercase: a changed-span resolution whose writer-chosen window the review does not confirm (no review item that "
+    "the window covers every changed byte and keeps or justifies each)",
+    "countercase: a conflict on a retained site's line with a resolution offered for it (no resolution route)",
+    'countercase: scientific_effect that does not name the overlapped splice',
+    'countercase: a review whose verdicts do not cover the resolution']
 SCI = ['a path entry without scientific_effect',
        'a scientific_effect whose conclusions name an id that is no edit id of the ledger',
        'a scientific_effect with an empty assessment or method',

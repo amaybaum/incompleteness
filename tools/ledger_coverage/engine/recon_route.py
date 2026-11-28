@@ -271,7 +271,8 @@ def lint_problems(repo, rev, path, data, doc, scope, scan, config_refs):
         out.append('%s in the scanned set supersedes it' % heads[0])
     if reference_key(doc.get('supersedes')) in config_refs:
         out.append('it supersedes a record the configuration references')
-    return out, {'path': review[1], 'sha256': review[0]}
+    # the review document travels with the admitted record: R6.RECON.24's confirmation of a resolution reads it
+    return out, {'path': review[1], 'sha256': review[0], '_doc': review[2]}
 
 
 def admit(repo, cands, scope, items):
@@ -304,7 +305,8 @@ def admit(repo, cands, scope, items):
             items.append(oc.make_item('RECORD', 'record-invalid', path, None, {'sha': sha, 'why': probs[0]},
                                       detail=probs))
             continue
-        admitted.append(dict(doc, _ref={'path': path, 'blob_sha256': sha}, _source=rev))
+        review = dict(review)
+        admitted.append(dict(doc, _ref={'path': path, 'blob_sha256': sha}, _source=rev, _review=review.pop('_doc')))
         listing.append({'rev': rev, 'path': path, 'sha256': sha, 'review': review})
     # (e) one record per path, over the records the run reads and the unsuperseded records of the scanned sets
     # that name the run's M
