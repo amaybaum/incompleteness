@@ -29,9 +29,9 @@ continue to identify the same checks.
 
 - At `X`, mirror identity is the check R6.TREE.9, R6.CLASS.7 and R6.PLAN.9 state, on the edit pair (`mirror_of`).
   No verdict at `X` changes.
-- In the reconciled-state trial only, a mirror pair has a line extent at a tree: the whole lines that hold the
-  source splice's image and the whole lines that hold the mirror splice's image, located at `X` by the splices'
-  positions and at the landing by their translated offsets (R6.TREE.13).
+- In the reconciled-state trial only, each splice of a mirror pair has a line extent at a tree: the whole lines
+  that hold its image (for an empty image, the line holding its offset, R6.ANCH.14), located at `X` by the
+  splice's position and at the landing by its translated offset (R6.TREE.13).
 - A mirror pair whose two line extents are byte-identical at `X` and differ at the landing is a new run-level
   finding at the landing: an item without a line (R6.RECON.23), naming the drifted paths whose changes produced it.
 - A mirror pair whose line extents differ at `X` gives no item.
@@ -39,8 +39,9 @@ continue to identify the same checks.
 ### 1.2 D2: the keys of an HP adjudication's `context` (R6.HP.4)
 
 - `context` is an object with exactly the keys `from_context_sha256` (the site's context hash at the pin),
-  `to_context_sha256` (its context hash at `H`) and `statement` (the semantic statement), following R6.CTX.7. It
-  is strictly parsed: a missing or extra key is FAIL `record-invalid`.
+  `to_context_sha256` (its context hash at `H`) and `statement` (the semantic statement), following R6.CTX.7; the
+  two hashes are `sha256` values and `statement` a non-empty string, in R6.RECON.29's encodings. It is strictly
+  parsed: a missing or extra key is FAIL `record-invalid`.
 - At `X`, both hashes equal the walk's pin and `H` context hashes exactly (R6.HP.13, R6.HP.14).
 - At the landing, the record's hashes are checked as at `X`, and the site's context and, for a LIST or TABLE site,
   its structure at its located position equal those at `X` or are matched by a context adjudication that applies
@@ -61,7 +62,8 @@ continue to identify the same checks.
   unchanged.
 - Condition. Missing, invalid or unresolved op B evidence stays fail-closed: where the internal op B cannot run on
   those inputs, an input differs from them, or a site's verdict is not resolved, a hold or resolution that depends
-  on that verdict is not established (R6.RECON.23).
+  on that verdict is not established (R6.RECON.23): FAIL `context-meaning-unverified`,
+  `resolution_validity: not-established`.
 
 ### 1.4 D4: the migration match under the fallback of R6.RECON.26 (iii) (R6.RECON.26 (iii), (v); FINDING-LINEAGE case 8)
 
@@ -120,7 +122,7 @@ existing text and are not part of this amendment. DP-2 and every other reserved 
 
 | Reference | Used for | Classification |
 |---|---|---|
-| #1577 comment 7240128780 | the owner decision, quoted with author and time | owner record, quoted here |
-| the independent confirmation review (SHA-256 above), on branch `tools/a1-evidence-reviews-20261128` | the proposed text of each approved item | provenance. Each approved rule and row change is stated in full here, and the amendment rests on that statement, not on the review file |
-| commit `67a38b20c8078fefb5a5d3e2dc90a6683f131171` | the design text and rows the review read, and the base of this amendment | the subject of the review |
+| #1577 comment 7240128780 | the owner decision, quoted with author and time | support: the owner's answer, quoted verbatim above with author and time (sec. A.42 item 7); the comment is provenance for the quotation |
+| the independent confirmation review (SHA-256 above), on branch `tools/a1-evidence-reviews-20261128` | the proposed text of each approved item | support off main until it lands: it fixes the scope of the owner's "as drafted" (the options and row texts approved). Each approved rule and row change is stated in full here. The review file lands on main no later than this amendment |
+| commit `67a38b20c8078fefb5a5d3e2dc90a6683f131171` | the design text and rows the review read, and the base of this amendment | support on main once this amendment lands (its parent): the "Before" row digests and the reviewed text |
 | staging S-2 `AMENDMENT-S-2.md` (S2.5, sec. 5), on the #1577 tool branch | the governing text of E3 | support off `main` until it lands with the tool (Amendment 8, M8-11) |
