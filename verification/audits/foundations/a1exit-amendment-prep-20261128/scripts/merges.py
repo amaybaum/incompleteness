@@ -1,7 +1,8 @@
 """Classify the corpus-changing first-parent merges on OLDH..END. Read-only."""
 import json, subprocess, sys, re
 import os
-REPO = os.environ.get('OI_REPO', '.')  # a clone of this repository; OLDH = '53c6601a10419b6b333cc992474272501ab542af'
+REPO = os.environ.get('OI_REPO', '.')  # a clone of this repository
+OLDH = '53c6601a10419b6b333cc992474272501ab542af'
 END, SP, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 def git(*a): return subprocess.run(['git', '-C', REPO] + list(a), capture_output=True, check=True).stdout.decode()
 def show(rev, p):
