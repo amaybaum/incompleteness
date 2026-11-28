@@ -3,6 +3,7 @@ import ast
 import re
 import warnings
 
+from . import context as ctxmod
 from . import outcome as oc
 from . import reconcile as rc
 from . import segments as sg
@@ -563,18 +564,20 @@ def compose_landing(repo, H, M, C, ledger, overlay, composition=None):
 # 
 # Routes evaluated here: deny matches (never resolved), review hits resolved by hit classifications (file, line_sha256,
 # uniqueness in the tree, profiles, and the line located at the landing) and by allow rules (steps 1 to 4 of R6.RULE.4,
-# each fingerprint used once), and the pin postconditions (anew). Records of any other kind keep no resolution at the
-# landing (R6.RECON.23: "A record of any other kind keeps no resolution at the landing").
+# each fingerprint used once), the pin postconditions (anew), and, when op B's state at X is given, op B's site
+# verdicts, site holds and context adjudications under the carry-over condition (trial_sites). Records of any other
+# kind keep no resolution at the landing (R6.RECON.23: "A record of any other kind keeps no resolution at the
+# landing").
 
 trial_condition = 'reconciled-state'
 
 
-def _trial_findings(ctx, tree, review, deny, hit_records):
-    # [finding] of op D's evaluation at one tree: every review hit (resolved or not) and every deny match.
-    # A finding: {key, file, line, resolved, route, item}.
+def _trial_findings(ctx, tree, review, deny, hit_records, held=None):
+    # [finding] of op D's evaluation at one tree: every review hit (resolved or not) and every deny match; `held` the
+    # lines op B's sites hold on that tree (R6.HIT.1). A finding: {key, file, line, resolved, route, item}.
     tm = pl.Terms(ctx, tree, review, deny, hit_records=hit_records, chain_segments=None)
     tm.deny()
-    tm.review()
+    tm.review(held=held)
     by_subject = {}
     for i in tm.items:
         by_subject.setdefault((i.get('subject'), i.get('class')), i)
@@ -583,13 +586,14 @@ def _trial_findings(ctx, tree, review, deny, hit_records):
         line = ctx.ft(tree, h['file']).lines[h['line'] - 1]
         route = None
         if h.get('state') == 'PASS':
-            route = 'classified' if h.get('classified_by') is not None else 'allow'
+            route = 'held' if h.get('held_by') is not None else \
+                'classified' if h.get('classified_by') is not None else 'allow'
         item = None
         if h.get('state') == 'REVIEW_REQUIRED' or (h.get('state') == 'FAIL' and h.get('cls') != 'deny-match'):
             item = by_subject.get(('%s:%d' % (h['file'], h['line']), h.get('cls')))
         out.append({'key': ('review-hit', h['file'], tuple(h['profiles']), util.sha256(line)), 'file': h['file'],
                     'line': h['line'], 'resolved': h.get('state') == 'PASS', 'route': route, 'item': item,
-                    'deny_line': h.get('cls') == 'deny-match'})
+                    'deny_line': h.get('cls') == 'deny-match', 'held_by': h.get('held_by')})
     for i in tm.items:
         if i.get('class') != 'deny-match' or i.get('level') not in ('line', 'sentence'):
             continue
@@ -633,12 +637,91 @@ def trial_located(ctx, X, L, path, x_line, l_line):
     return lb.count(b'\n', 0, occ[0] + (a - ws)) + 1 == l_line
 
 
-def trial_evaluate(ex, X, L, review, deny, hit_records):
-    """Matches the findings at L with those at X. Returns (x_items, new) where x_items are the unresolved items of
-    the evaluation at X and new is [(finding at L, resolution_validity or None)] of the findings that count as new."""
+def _site_items(cv, sid):
+    return [i for i in cv.items if i.get('subject') == sid]
+
+
+def trial_sites(ctx, cv, X, L):
+    # Op B's site state at X carried to the landing (R6.RECON.23, its Validity and carry-over paragraphs). `cv` is
+    # op B's coverage run at X. For each tracked site op B resolves at X without an item, not an HP site: the site is
+    # located at L as op B locates it (R6.ANCH.17's exact search from X to L, the whole-line occurrence count at L
+    # equal to that at X, R6.ANCH.12's duplicate rule), its region bytes (its lines with their terminating LF,
+    # R6.ANCH.14) are byte-identical there, and its context and structure hashes equal those at X or the changed
+    # context is decided by R6.CTX.6 with the run's context adjudications. Returns {site_id: {outcome, file, x_line,
+    # l_line, cls, adjudicated, held}}, the outcome kept, does-not-hold or not-established.
+    out = {}
+    if cv is None:
+        return out
+    seg = cv.segments[-1] if cv.segments else None
+    held_sites = set(pl.held_lines(cv.states).values())
+    repo = ctx.repo
+    for st in cv.states:
+        s = st.site
+        sid = s['site_id']
+        if not st.resolved or not st.block or st.hp or _site_items(cv, sid):
+            continue
+        n = len(st.block)
+        # adjudicated: a context adjudication of the run names the site and op B's last segment (R6.CTX.7)
+        rec = {'file': st.file, 'x_line': st.start + 1, 'l_line': None, 'cls': None, 'held': sid in held_sites,
+               'adjudicated': any(a.get('site_id') == sid and a.get('segment') == (seg or {}).get('name')
+                                  for a in cv.context_adj)}
+        out[sid] = rec
+        if repo.blob_id(X, st.file) == repo.blob_id(L, st.file):
+            rec.update(outcome='kept', l_line=st.start + 1)
+            continue
+        fx, fl = ctx.ft(X, st.file), ctx.ft(L, st.file)
+        cx = util.context_hash_block(fx.lines, st.start, st.start + n)
+        probe = sg.SiteState(s, st.file, st.start, st.block, len(fx.occurrences(st.block)))
+        status, _cls, _det = sg.search_relocate(probe, fx, fl, cx)
+        if status == 'unresolved':
+            # the count differs, or no single occurrence keeps the context and the ordinal: the site's position at L
+            # is not established (R6.ANCH.17, R6.ANCH.12)
+            rec.update(outcome='not-established')
+            continue
+        p = probe.start
+        rec['l_line'] = p + 1
+        span_x = fx.data[fx.spans[st.start][0]:fx.spans[st.start + n - 1][1]]
+        span_l = fl.data[fl.spans[p][0]:fl.spans[p + n - 1][1]]
+        if span_x != span_l:
+            rec.update(outcome='does-not-hold')
+            continue
+        cl = util.context_hash_block(fl.lines, p, p + n)
+        eff = set(s['effects'])
+        sx = ctx.indicators.structure(eff, fx.lines, st.start)
+        sl = ctx.indicators.structure(eff, fl.lines, p)
+        if cl == cx and sl == sx:
+            rec.update(outcome='kept')
+            continue
+        # a changed context is decided at the landing by R6.CTX.6, from the context at the start of op B's last
+        # segment, with the run's context adjudications
+        frm = (seg or {}).get('ctx_from', {}).get(sid)
+        from_ctx, from_struct = frm if frm is not None else (cx, sx)
+        if from_struct is None:
+            from_struct = sx
+        cls, _d = ctxmod.decide(s, from_ctx, cl, from_struct, sl, cv.context_adj, (seg or {}).get('name'))
+        rec.update(outcome='does-not-hold' if cls else 'kept', cls=cls)
+    return out
+
+
+def trial_evaluate(ex, X, L, review, deny, hit_records, cv=None):
+    # Matches the findings at L with those at X. Returns (x_items, new) where x_items are the unresolved items of
+    # the evaluation at X and new is [(finding at L, resolution_validity or None)] of the findings that count as new.
+    # With op B's state at X (`cv`), the hits op B's sites hold at X are resolved there, and at L only those of sites
+    # whose carry-over holds (trial_sites); the sites' own outcomes are kept in ex.trial_site_state.
     ctx = ex.ctx
-    fx, _ = _trial_findings(ctx, X, review, deny, hit_records)
-    fl, _ = _trial_findings(ctx, L, review, deny, hit_records)
+    sites = trial_sites(ctx, cv, X, L)
+    ex.trial_site_state = sites
+    held_x = pl.held_lines(cv.states) if cv is not None else None
+    held_l = None
+    if cv is not None:
+        held_l = {}
+        for st in cv.states:
+            r = sites.get(st.site['site_id'])
+            if r is not None and r['held'] and r['outcome'] == 'kept':
+                for k in range(len(st.block)):
+                    held_l[(st.file, r['l_line'] + k)] = st.site['site_id']
+    fx, _ = _trial_findings(ctx, X, review, deny, hit_records, held_x)
+    fl, _ = _trial_findings(ctx, L, review, deny, hit_records, held_l)
     x_items = [f['item'] for f in fx if f['item'] is not None and f['key'][0] == 'review-hit']
     group = {}
     for f in fx:
@@ -654,7 +737,12 @@ def trial_evaluate(ex, X, L, review, deny, hit_records):
             if not xf['resolved']:
                 continue
             if not lf['resolved']:
-                new.append((lf, 'does-not-hold'))
+                v = 'does-not-hold'
+                if xf['route'] == 'held':
+                    # a hold carries over only with its site (R6.HIT.1, R6.RECON.23)
+                    v = (sites.get(xf['held_by']) or {}).get('outcome', 'not-established')
+                    v = 'does-not-hold' if v == 'kept' else v
+                new.append((lf, v))
             elif xf['route'] == 'classified' and \
                     not trial_located(ctx, X, L, lf['file'], xf['line'], lf['line']):
                 new.append((lf, 'not-established'))
@@ -676,9 +764,11 @@ def trial_landing(ex):
         return None, str(exc)
 
 
-def trial(ex, review, deny, hit_records=(), pin_rules=None):
+def trial(ex, review, deny, hit_records=(), pin_rules=None, coverage=None):
     # The trial of one op C run with M, after its main role. Adds its items to ex.trial_items and the condition
     # `reconciled-state` to every drifted path's disposition while a new finding stands; returns the trial report.
+    # `coverage`: op B's coverage run at the evaluated tree, whose site verdicts, holds and context adjudications
+    # carry over only under R6.RECON.23's condition (trial_sites).
     ex.trial_items = []
     drifted = [d['path'] for d in getattr(ex, 'dispositions', [])]
     if not drifted:
@@ -689,10 +779,31 @@ def trial(ex, review, deny, hit_records=(), pin_rules=None):
         report['not_established'] = 'no landing can be composed: %s' % why
         _trial_block(ex, drifted, drifted, report['not_established'])
         return report
-    x_items, new = trial_evaluate(ex, ex.C, L, review, deny, hit_records)
+    x_items, new = trial_evaluate(ex, ex.C, L, review, deny, hit_records, coverage)
     ex.trial_items += [dict(i) for i in x_items]
     hit_paths, run_level = set(), []
     out_new = []
+    # op B's site verdicts at X that do not carry over: a changed context that R6.CTX.6 decides against the site at
+    # the landing (does not hold), and a context adjudication's resolution whose site is not located, or whose region
+    # differs, at the landing
+    for sid, r in sorted((getattr(ex, 'trial_site_state', None) or {}).items()):
+        if r['outcome'] == 'kept':
+            continue
+        cls = r['cls']
+        if cls is None and r['adjudicated']:
+            meaning = coverage.site_out[sid]['meaning_context']
+            cls = 'context-meaning-unverified' if meaning or r['outcome'] == 'not-established' \
+                else 'context-structure-changed'
+        if cls is None:
+            continue
+        item = oc.make_item('TERMS', cls, sid, None, {'site': sid, 'tree': 'landing'}, file=r['file'],
+                            line=r['l_line'] or r['x_line'],
+                            why='the site verdict of op B at X does not carry over to the landing')
+        item['tree'] = 'landing'
+        item['resolution_validity'] = r['outcome']
+        ex.trial_items.append(item)
+        out_new.append({'site_id': sid, 'file': r['file'], 'class': cls, 'resolution_validity': r['outcome']})
+        (hit_paths.add(r['file']) if r['file'] in drifted else run_level.append(r['file']))
     for f, validity in new:
         item = dict(f['item']) if f['item'] is not None else None
         if validity == 'not-established':

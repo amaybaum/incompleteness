@@ -14,6 +14,7 @@ from types import SimpleNamespace
 
 from ledger_coverage.engine import controls_engine as ce, execution as exmod, reconcile as rcmod, schema, util
 from ledger_coverage.engine import rules as rulemod
+from ledger_coverage.engine import pipeline as pl
 from ledger_coverage.engine.gitobj import Overlay
 from ledger_coverage.adapters import control_records
 
@@ -27,14 +28,15 @@ C_TEXT = '# heading three\n\nplain corpus text.\n'
 
 
 class World:
-    def __init__(self, a_text=ce.base_text, b_text=B_TEXT, two=True, three=False, earlier=None, extra=None):
-        self.w = ce.World(earlier if earlier is not None else a_text,
+    def __init__(self, a_text=ce.base_text, b_text=B_TEXT, two=True, three=False, earlier=None, extra=None,
+                 sites=None, splice=('beta line two', 'beta line second')):
+        self.w = ce.World(earlier if earlier is not None else a_text, sites=sites,
                           extra=dict({B: b_text.encode(), C_PATH: C_TEXT.encode()}, **(extra or {})))
         self.repo = self.w.repo
         self.H = self.w.pin if earlier is None else self.w.child(self.w.pin, a_text, subject='scientific base')
         self.a_text, self.b_text = a_text, b_text
-        sa = a_text.index('beta line two')
-        sps = [(A, sa, sa + len('beta line two'), 'beta line second')]
+        sa = a_text.index(splice[0])
+        sps = [(A, sa, sa + len(splice[0]), splice[1])]
         if two:
             sb = b_text.index('omega row two')
             sps.append((B, sb, sb + len('omega row two'), 'omega row second'))
@@ -72,7 +74,17 @@ class World:
         self.ctx.sitemap['sites'].append({'site_id': site, 'file': A, 'pin_line': line})
         self.led['retained'] = [{'id': 'retained-fixture', 'site_ref': site, 'file': A, 'text': text, 'identity': True}]
 
-    def stage(self, M, records, cap, label, hit_records=(), ctx=None, pin_rules=None):
+    def coverage(self, ctx=None, context_adj=()):
+        """Op B's coverage run at X over the ledgered segment from the pin H to X (sec. 4), with context
+        adjudications given as entries."""
+        ctx = ctx or self.ctx
+        segs = [ce.seg(self.H, self.X, 'ledgered', ledger=self.led)]
+        return pl.Coverage(ctx, self.X, segs, None, {'context': list(context_adj)}, []).run()
+
+    def seg_name(self):
+        return '%s..%s' % (self.H[:8], self.X[:8])
+
+    def stage(self, M, records, cap, label, hit_records=(), ctx=None, pin_rules=None, coverage=None):
         refs = []
         for i, r in enumerate(records):
             r = dict(r, _ref={'path': 'records/r%d.json' % i, 'blob_sha256': util.sha256(util.canonical(r))})
@@ -86,8 +98,10 @@ class World:
         # R6.RECON.23: the reconciled-state trial over the in-memory landing, with the neutral tree profiles
         trial = exmod.trial(e, [p for p in ctx.profiles.values() if p.kind == 'review' and p.applies_to == 'tree'],
                             [p for p in ctx.profiles.values() if p.kind == 'deny' and p.applies_to == 'tree'],
-                            hit_records, pin_rules)
+                            hit_records, pin_rules, coverage)
         have = {i['fingerprint'] for i in e.items}
+        if coverage is not None:
+            have |= {i['fingerprint'] for i in coverage.items}
         items = list(e.items) + [i for i in e.trial_items if i.get('tree') == 'landing' or i['fingerprint'] not in have]
         doc = control_records.stage_doc(items, operation='execution', side_changes=e.side_changes,
                                         dispositions=e.dispositions, reconciled_state_trial=trial)
@@ -458,7 +472,7 @@ def overlap_controls(cap, out):
 # engine's trial evaluates (deny matches, review hits, hit classifications, allow rules, pin postconditions) are
 # built; the cases of site holds, op B verdicts, HP adjudications, context adjudications and mirror identity are not
 # (the trial does not evaluate those routes), so the row records FAIL with them named.
-TRIAL_NOT_BUILT = (4, 9, 10, 11, 14, 17, 18, 19, 20, 21, 23, 25, 26, 27, 30, 31, 32)
+TRIAL_NOT_BUILT = (4, 14, 17, 25, 26, 27, 32)
 ZETA = 'zeta is named here.'
 PIN_PY = 'tools/check.py'
 PIN_RULES = {'min_len': 20, 'skip_prefixes': [], 'ok': []}
@@ -472,10 +486,13 @@ def _with(text, old, new):
 def trial_controls(cap, out):
     docs = {}
 
-    def run(n, w, M, paths=(A,), ctx=None, hit_records=(), pin_rules=None, **bindings):
+    def run(n, w, M, paths=(A,), ctx=None, hit_records=(), pin_rules=None, context_adj=(), **bindings):
         recs = [w.record(M, p) for p in paths]
         assert all(recs), n
-        docs[n] = w.stage(M, recs, cap, TRIAL[n - 1], hit_records=hit_records, ctx=ctx, pin_rules=pin_rules)
+        # op B's state at X (its coverage over the ledgered segment H..X), which the trial carries over
+        cv = w.coverage(ctx, context_adj)
+        docs[n] = w.stage(M, recs, cap, TRIAL[n - 1], hit_records=hit_records, ctx=ctx, pin_rules=pin_rules,
+                          coverage=cv)
         name_last(cap, TRIAL[n - 1], **bindings)
         return docs[n]
 
@@ -537,6 +554,61 @@ def trial_controls(cap, out):
     run(24, w24, w24.main({A: ('and it continues on a second line.', 'and it goes on, edited, on a second line.')}),
         hit_records=hit24)
 
+    # 20, 21, 23, 31: a review hit on a tracked site's line, held at X by the site (R6.HIT.1)
+    held = _with(ce.base_text, 'epsilon closing line.\n', 'epsilon closing line.\n\nzeta line stands here.\n\n'
+                 'omega plain text.\n')
+    ws = World(a_text=held, two=False)
+    top = ('alpha line one stands here.', 'inserted plain row.\n\nalpha line one stands here.')
+    run(20, ws, ws.main({A: top}))
+    run(31, ws, ws.main({A: ('omega plain text.', 'omega plain text, edited.')}))
+    run(23, ws, ws.main({A: ('omega plain text.', 'omega plain text.\n\nzeta line stands here.')}))
+    # 21: the held line is the last line of the path; M removes its terminating LF, which is part of the site's
+    # span (R6.ANCH.14): the site is located with its count unchanged, and its region bytes differ
+    wl = World(a_text=_with(ce.base_text, 'epsilon closing line.\n', 'epsilon closing line.\n\nzeta line stands '
+                                                                       'here.\n'), two=False)
+    run(21, wl, wl.repo.derive(wl.H, {A: wl.repo.read(wl.H, A)[:-1]}, parents=[wl.H], subject='main'))
+    # 9, 10, 19: a meaning-context site (gamma, line 7) whose context the splice on line 5 changes from H to X,
+    # resolved by a context adjudication of op B's segment H..X; 30: an unadjudicated meaning-context site (epsilon)
+    lines = ce.base_text.split('\n')
+    sites = [(i + 1, 'sd' if l.startswith(('gamma', 'epsilon')) else 'sr') for i, l in enumerate(lines) if 'line' in l]
+    wc = World(two=False, sites=sites)
+
+    def adjudication(w, sid_line):
+        cv0 = w.coverage()
+        so = next(v for v in cv0.site_out.values() if v['site_id'].startswith('%s:%d@' % (A, sid_line)))
+        lh = w.ctx.ft(w.H, A).lines
+        lx = w.ctx.ft(w.X, A).lines
+        st = next(x for x in cv0.states if x.site['site_id'] == so['site_id'])
+        eff = set(st.site['effects'])
+        e = {'id': 'adj-1', 'site_id': so['site_id'], 'segment': w.seg_name(),
+             'from_context_sha256': util.context_hash_block(lh, sid_line - 1, sid_line),
+             'to_context_sha256': util.context_hash_block(lx, st.start, st.start + 1), 'semantic_statement': 'kept',
+             'author': 'control', '_ref': {'path': 'records/context.json', 'blob_sha256': '0' * 64}}
+        sh = w.ctx.indicators.structure(eff, lh, sid_line - 1)
+        if sh is not None:
+            e.update(from_structure_sha256=sh, to_structure_sha256=w.ctx.indicators.structure(eff, lx, st.start))
+        return e
+    adj = adjudication(wc, 7)
+    run(9, wc, wc.main({A: top}), context_adj=[adj])
+    run(10, wc, wc.main({A: ('delta line four stands here.', 'delta line four, edited, stands here.\n\n'
+                             'inserted plain row.')}), context_adj=[adj])
+    run(19, wc, wc.main({A: ('epsilon closing line.', 'epsilon closing line.\n\ngamma line three stands here.')}),
+        context_adj=[adj])
+    run(30, wc, wc.main({A: ('delta line four stands here.', 'delta line four, edited, stands here.')}),
+        context_adj=[adj])
+    # 11, 18: a TABLE site (a table row, structure-table) whose structure context the splice changes from H to X
+    # (the paragraph above the table), resolved by a context adjudication; M turns the neighbouring rows into plain
+    # paragraphs and leaves the site's line byte-identical
+    table = _with(ce.base_text, 'gamma line three stands here.\n', '| col a | col b |\n| row line x | v |\n'
+                  '| row two | w |\n')
+    tl = table.split('\n')
+    for n, value in ((11, 'sd'), (18, 'sr')):
+        wt = World(a_text=table, two=False,
+                   sites=[(i + 1, value if l.startswith('| row line') else 'sr') for i, l in enumerate(tl) if 'line' in l])
+        tadj = adjudication(wt, tl.index('| row line x | v |') + 1)
+        run(n, wt, wt.main({A: ('| col a | col b |\n| row line x | v |\n| row two | w |',
+                                'col a and col b.\n\n| row line x | v |\n\nrow two and w.')}), context_adj=[tadj])
+
     def failed_any(d):
         return sorted({c for sc in d.get('side_changes') or [] for ev in sc.get('record_conditions') or []
                        for c in ev.get('failed') or []})
@@ -560,6 +632,17 @@ def trial_controls(cap, out):
     }
     for n in (2, 3, 5, 6, 29):
         held[n] = 'reconciled-state' in failed_any(docs[n]) and 'base-drift' in classes(docs[n])
+    for n in (9, 20, 31):
+        held[n] = clean(docs[n])
+    for n in (10, 21):
+        held[n] = 'reconciled-state' in failed_any(docs[n]) and 'base-drift' in classes(docs[n]) and \
+            validity(docs[n], 'does-not-hold')
+    held[11] = 'context-meaning-unverified' in classes(docs[11]) and validity(docs[11], 'does-not-hold')
+    held[30] = 'context-meaning-unverified' in classes(docs[30]) and validity(docs[30], 'does-not-hold')
+    held[18] = {'context-structure-changed', 'base-drift'} <= set(classes(docs[18])) and \
+        validity(docs[18], 'does-not-hold')
+    for n in (19, 23):
+        held[n] = 'context-meaning-unverified' in classes(docs[n]) and validity(docs[n], 'not-established')
     out['RECON-TRIAL'] = False  # the cases of TRIAL_NOT_BUILT are not built
     out['_RECON-TRIAL'] = {'built_cases_hold': all(held.values()), 'held': held, 'not_built': list(TRIAL_NOT_BUILT),
                            'failed': {n: failed_any(d) for n, d in docs.items()},
