@@ -141,7 +141,7 @@ Selection over laws on a carrier of unspecified cardinality has no stated form (
 
 The H-drift mitigation (owner, #1169 c.7214186738) suspends merges to `papers/`, `book/` and ledgered paths until retirement lands. At the final H:
 1. `git diff --stat d7794dc9e43a0c66328747354787a707ed2dae88 <H> -- 'papers/*.md' 'book/*.md'`. If it is empty, this report's `main` results are the final-H results for every unchanged edit. Otherwise, read the number tokens of the changed lines (`delta.py` reports them per file only for edited files; a changed file with no edit is read directly).
-2. `delta.py --rev <H> --plan-dir <plan dir at the final plan head> --prev-edits <edits.json at 4c79be64>`. Its change key is `(file, old, new, old_step2, new_step2)`, the fields `edits_check.variant` reads at `4c79be64`; if the final plan's `variant` reads any further field (for example, a re-cut field for the ten edits), the key must be extended to cover it before this step is relied on.
+2. `delta.py --rev <H> --plan-dir <plan dir at the final plan head> --prev-edits <edits.json at 4c79be64>`. Its change key compares every field of an edit record except `reason`, so a re-cut carried in any field that the final plan's `variant` reads is listed as changed; an edit whose `reason` alone changed is listed separately.
    - **Edit list.** Only the edits it lists as added or changed are read, together with the not-applicable list, which must be empty at the final H.
    - **Tokens.** The token loss must still be exactly the three tokens of §2, unless an added or changed edit explains a difference.
    - **Tables.** "edits touching a prediction or status table row" must be 0, or each listed row is classified by §3's rule.

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Drift probe (task R): drift.py AUDIT_DIR FROM TO [OUT_JSON].: per-file number tokens and table rows touched between two revs on papers/*.md, book/*.md.
+"""Drift probe (REPORT §8 step 1): per-file number tokens and table rows touched between two revs on
+papers/*.md, book/*.md.
+  drift.py AUDIT_DIR FROM TO [OUT_JSON]
 Reuses baseline.py (parse_numbers, number_key, tables_index, table_class) and delta.py's corpus(). Read only."""
 import sys, os, difflib, collections
 AUD = sys.argv[1]  # .../a1exit-regression-20261127
@@ -34,5 +36,7 @@ for f in sorted(set(ca) | set(cb)):
     print('%s: lost %s gained %s; table lines changed %s' % (f, dict(sorted(lost.items())), dict(sorted(gained.items())), hits))
 print('files changed: %d; tokens lost in total: %d; changed table lines by class: %s' % (nfiles, tl, dict(trows)))
 if OUT:
-    json.dump({'schema': 'a1exit-regression-drift/1', 'from': A, 'to': B, 'files': files, 'tokens_lost_total': tl,
-               'table_lines': sum(trows.values())}, open(OUT, 'w', encoding='utf-8'), indent=1, sort_keys=True)
+    with open(OUT, 'w', encoding='utf-8') as fh:
+        json.dump({'schema': 'a1exit-regression-drift/1', 'from': A, 'to': B, 'files': files,
+                   'tokens_lost_total': tl, 'table_lines': sum(trows.values())}, fh, indent=1, sort_keys=True)
+        fh.write('\n')

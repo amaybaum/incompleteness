@@ -9,11 +9,12 @@ unless --tree-out is given.
 --prev-edits  an earlier edits.json: lists the edits added, removed or changed since it, so that only those
               need reading
 --tree-out    also write the edited papers/ and book/ there, for baseline.py --compare-tree
---json        also write the result there (schema a1exit-regression-delta/1: schema, rev, edits_sha256,
+--json        also write the result there (schema a1exit-regression-delta/2: schema, rev, edits_sha256,
               edits_check_sha256, prev_edits_sha256, manuscript_edits, applied, not_applicable[],
               tokens{file:{lost,gained}}, tokens_lost_total, edits[id,file,line,row,table,old,new],
-              prediction_or_status_rows, added[], removed[], changed{id:[fields]}, reason_only[]); null where not
-              computed
+              prediction_or_status_rows, added[], removed[], changed{id:[fields]}, reason_only[],
+              listed_rows{id:[row]}); null where not computed. listed_rows gives, for each added, removed or
+              changed edit, the distinct ledger rows its record names in either list
 
 Edits are applied by the plan's own rule (edits_check.variant). Numbers and table classes are those of the
 accepted baseline extractor (../a1exit-regression-20261121/baseline.py). Prints: edits that do not apply;
@@ -94,13 +95,15 @@ def main():
         print('edit %s %s:%d row %s table %s numbers %s -> %s' % r)
     print('edits touching a prediction or status table row: %d' %
           sum(1 for r in rows if r[4] in ('prediction', 'status')))
-    added = removed = changed = reason_only = None
+    added = removed = changed = reason_only = listed_rows = None
     if a.prev_edits:
         prev = {e['id']: e for e in json.load(open(a.prev_edits, encoding='utf-8'))['edits']}
         cur = {e['id']: e for e in edits}
         # every field except the free-text reason: a re-cut carried in a field that edits_check.variant reads
         # at the final plan head is seen whatever that field is called
-        diff = lambda p, c: sorted(k for k in set(p) | set(c) if k != 'reason' and p.get(k) != c.get(k))
+        # (a field absent from one record differs from the same field set to null in the other)
+        diff = lambda p, c: sorted(k for k in set(p) | set(c) if k != 'reason'
+                                   and ((k in p) != (k in c) or p.get(k) != c.get(k)))
         added, removed = sorted(set(cur) - set(prev)), sorted(set(prev) - set(cur))
         changed = {i: diff(prev[i], cur[i]) for i in sorted(set(cur) & set(prev)) if diff(prev[i], cur[i])}
         print('edits added: %s' % ' '.join(added))
@@ -112,9 +115,11 @@ def main():
                              and prev[i].get('reason') != cur[i].get('reason'))
         if reason_only:  # the justification a report row cites changed; the edit itself did not
             print('edits whose reason alone changed: %s' % ' '.join(reason_only))
+        listed_rows = {i: sorted({str(r[i]['row']) for r in (prev, cur) if i in r and r[i].get('row') is not None})
+                       for i in sorted(set(added) | set(removed) | set(changed))}
     if a.json:
         sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
-        res = {'schema': 'a1exit-regression-delta/1', 'rev': a.rev,
+        res = {'schema': 'a1exit-regression-delta/2', 'rev': a.rev,
                'edits_sha256': sha(os.path.join(a.plan_dir, 'edits.json')),
                'edits_check_sha256': sha(os.path.join(a.plan_dir, 'edits_check.py')),
                'prev_edits_sha256': sha(a.prev_edits) if a.prev_edits else None,
@@ -123,7 +128,7 @@ def main():
                'edits': [dict(zip(('id', 'file', 'line', 'row', 'table', 'old', 'new'), r)) for r in rows],
                'prediction_or_status_rows': sum(1 for r in rows if r[4] in ('prediction', 'status')),
                'added': added, 'removed': removed, 'changed': changed,
-               'reason_only': reason_only if a.prev_edits else None}
+               'reason_only': reason_only if a.prev_edits else None, 'listed_rows': listed_rows}
         with open(a.json, 'w', encoding='utf-8') as fh:
             json.dump(res, fh, indent=1, sort_keys=True)
             fh.write('\n')
