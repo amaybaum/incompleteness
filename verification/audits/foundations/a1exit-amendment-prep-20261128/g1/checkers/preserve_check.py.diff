@@ -1,0 +1,38 @@
+--- a/verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py
++++ b/verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py
+@@ -1090,7 +1090,11 @@
+     # the two #1494 statements hold at the base; one absent form (D276's earlier replacement, "`A1` on a finite torus
+     # and") is plan text, never at the base
+     # likewise D319's earlier lower-case replacement ("**the finiteness predicate `A1` is")
+-    expect(n_base == want_base == len(SCOPE_PRESENT) - 2 + len(SCOPE_ABSENT) - 2,
++    # Q1 (#1477 c.7243855204): at the base H, #1607 has already removed these two SCOPE_ABSENT forms, which stay listed,
++    # so a reintroduction is still found; the count then fails if either is present at H or is dropped from the list
++    gone1607 = [(f, 'uniform hidden-coordinate relabelling and independently prepared finite') for f in (_CH2, _FULL)]
++    drop = len(gone1607) if led['base'] == 'feca0cd4368d8845ea9570f77844df19098b81d8' else 0
++    expect(n_base == want_base == len(SCOPE_PRESENT) - 2 + len(SCOPE_ABSENT) - 2 - drop,
+            'scope assertions: the unedited base fails every one the plan adds (%d findings)' % n_base)
+     c = dict(good); c['papers/SM.md'] = c['papers/SM.md'].replace('the counting measure on a finite $\\mathcal{C}_H$'.encode(), b'the counting measure', 1)
+     expect(any('lacks' in x for x in scope_check(c)), 'scope assertions: a candidate without D391 fails')
+@@ -1242,8 +1246,9 @@
+     # controls from existing commits only (nothing is written to the object store): 556cfb08, #1543's commit, is a
+     # single-parent child of the ledger base; 98e55009 (#1494's head) has another single parent; W is a merge
+     child, other = '556cfb081ce698763578682e73731d80dd7aa616', '98e55009428fb32c87a1f2f8ea6fcaf2427a7ae2'
+-    if all(_git_ok('cat-file', '-e', x + '^{commit}') for x in (WORKFLOW_BASE, child, other)) and led['base'].startswith('53c6601a'):
+-        lb = led['base']
++    # Q1 (#1477 c.7243855204): the controls run on their own fixture base 53c6601a, whatever ledger is under test
++    lb = '53c6601a10419b6b333cc992474272501ab542af'
++    if all(_git_ok('cat-file', '-e', x + '^{commit}') for x in (WORKFLOW_BASE, child, other, lb)):
+         # N8: a plan commit of this record directory and an earlier one with the same ledger base H
+         PL, PL_OTHER = 'fef0f1589d66ae6e120b14e73b0ebb70b316e4c7', '9ba8ef10e54d3618685e27d29d31291588ff9a6f'
+         ok_run = {'workflow_sha': WORKFLOW_BASE, 'ref_sha': WORKFLOW_BASE, 'trial_sha': child, 'run_id': '1', 'plan_sha': PL}
+@@ -1293,6 +1298,10 @@
+                 m.pop(mch['_drop'], None)
+             expect(any(want in x for x in verify_run(dict(ok_run, **ch), m, lb, WORKFLOW_BASE, WORKFLOW_BASE, PL)),
+                    'verify-run void: %s ("%s")' % (name, want))
++        # Q1: the binding to the amended base H, from existing objects only: a child of 53c6601a is not a trial at H
++        expect(any('not exactly the ledger base' in x for x in
++                   verify_run(ok_run, ok_meta, 'feca0cd4368d8845ea9570f77844df19098b81d8', WORKFLOW_BASE, WORKFLOW_BASE, PL)),
++               'verify-run void: Q1: ledger base H and the fixture child %s ("not exactly the ledger base")' % child[:8])
+         expect(any('not a JSON object' in x for x in verify_run([], ok_meta, lb, WORKFLOW_BASE, WORKFLOW_BASE, PL)),
+                'verify-run void: result.json not an object ("not a JSON object")')
+         for name, pl in (('--plan missing', None), ('--plan malformed', 'fef0f158')):

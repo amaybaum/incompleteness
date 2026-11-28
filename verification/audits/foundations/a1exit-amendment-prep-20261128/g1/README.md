@@ -75,3 +75,36 @@ The draft at `c20f1fb412815d587663f3990874422beb7692ca` was reviewed independent
 `20ca8f266486197f37c27ae1a37bbec7f60b022a06723bb49c8aa539d09aa45a`. Its corrections C1–C6 are applied in
 `S32-PROPOSED.md` and `PREREG-s32.diff`. It rules points 2 and 6–10 fine as drafted, and points 1 and 3–5 a
 verification gap needing an owner decision: P's frozen checkers cannot return PASS at H without a scoped correction.
+
+## The Q1 checker correction
+
+Owner decision Q1 (`amaybaum`, #1477 comment 7243855204, 2026-11-28T18:31:29Z) authorizes a scoped correction of the
+plan's two frozen checkers. `checkers/` holds the corrected copies and their diffs against `4c79be64`:
+
+- `preserve_check.py` (`preserve_check.py.diff`): the trial-verdict controls run on their fixture base `53c6601a`
+  whatever the ledger under test; one control that a child of `53c6601a` is rejected against the ledger base H; the
+  base-count control subtracts, at H, exactly the two absent forms #1607 removed, which stay listed.
+- `edits_check.py` (`edits_check.py.diff`): data only (no line removed): 36 `EXPLAINED` entries, each the exact path
+  and its whole line at H as the substring (each occurs once in its file at H), each with its own reason; one `PIN_OK`
+  entry for the literal at `tools/ledger_coverage/adapters/a1_controls.py:504`, which yields both unresolved pins.
+- `runs-at-h.json`: the checks of §32.6 run at H in a disposable clone with a stand-in for F's record directory (P's
+  record directory, the corrected checkers, `edits.json` re-cut per `stale-edit-records.json`, the ledger built at H,
+  and PREREG.md with this §32 appended and its two PENDING pins filled with the probe's digests). Exit statuses decide.
+- `negative-controls.json`: the controls that the corrections let no retirement violation pass, with each outcome.
+
+Open point: the `--simulate` residual `AGENTS.md:1665` cannot be qualified by a `RESIDUAL_ALLOW` entry. That allowance
+holds only if no pointer pattern remains after removing "(A1)" and "For a finite total system", and "the A1 retirement
+plan" keeps one; this needs a logic change, which Q1 does not authorize. `--commit H --simulate` therefore still fails
+at H on that line alone.
+
+Further results at H, outside Q1 (`checkers/runs-at-h.json`, `checkers/negative-controls.json`):
+
+- `guards_check.py --mutants` fails 3 of 36 records: the guard A1-string inventory (74 findings, keyed to line numbers
+  of `verification/lean/edge_rigidity_probe.py`, which changed after `53c6601a`) and pin mutants P25 and P26 against
+  `verification/ROADMAP.md`. `guards_check.py` is not covered by Q1.
+- `edits_check.py --static` against the site map rebuilt at H (§32.3 (i)) reports 51 findings, identically with P's
+  unmodified checker; against the frozen map it reports the 2 of open point 6.
+- `preserve_check.py --reconcile` reports 180 drift entries (exit 1), to be read entry by entry under §32.2.
+- Negative control 5: a second copy of an explained line in the same file passes `--repo-scan`, since an `EXPLAINED`
+  entry matches by path and substring only. On an execution tree `preserve_check.py` rejects it, but only because the
+  file is outside the ledger. All other negative controls are rejected for their intended reason.

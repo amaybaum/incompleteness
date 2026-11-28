@@ -1,0 +1,543 @@
+{
+ "schema": "a1exit-q1-negative-controls-v1",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "setup": "mutations on disposable single-parent child commits of H in a disposable clone (edits_check modes), on the predicted execution tree X of guards_check --predict (preserve_check --tree), or on a temporary copy of the corrected preserve_check.py restored afterwards and checked against its pin (M1-M5). A mutated checker also fails its own pin; for M1-M5 the decisive signal is the named BAD control line. <C> in a command is that case's disposable commit, which is not in the repository; X is the predicted execution tree.",
+ "cases": [
+  {
+   "case": 1,
+   "name": "a phrase removed by #1607 reintroduced",
+   "controls": [
+    {
+     "id": "NC-1a",
+     "mutation": "append to X book/ch02-substratum.md a sentence carrying \"uniform hidden-coordinate relabelling and independently prepared finite\"",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree X --result-json runs/neg/NC-1a.json",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "1b22bae5b416fcceb3e2daee8efd02d7b6e6fdb7ae4a531a0718b564981a2d8c",
+     "structured_failing_records": [
+      {
+       "check": "scope assertions of amendment §31 in the candidate",
+       "discrepancies": [
+        "scope assertion: book/ch02-substratum.md still carries 'uniform hidden-coordinate relabelling and independently prepared finit'"
+       ]
+      },
+      {
+       "check": "candidate against base, ledger, regenerated artifacts and plan record",
+       "discrepancies": [
+        "book/ch02-substratum.md: unauthorized change outside every splice at byte 65520, line 231",
+        "verification/audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-result.json: differs from the SC-42 checker's output on the candidate (plain or -O)",
+        "verification/audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-controls.json: the SC-42 self-test does not reproduce the unchanged controls"
+       ]
+      }
+     ],
+     "result_json_sha256": "8425cbc78e9565c762b5f41c62c0fa87107c1295234263b35bcae9dc342f6a49",
+     "intended_finding": "the scope assertion naming book/ch02-substratum.md and the #1607 form"
+    },
+    {
+     "id": "NC-1b",
+     "mutation": "the same sentence appended to X book/The-Incompleteness-of-Observation-FULL.md",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree X --result-json runs/neg/NC-1b.json",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "d293f94f47b969f8f7303c400c41045be76bcdf1b4086b80affc365321186316",
+     "structured_failing_records": [
+      {
+       "check": "scope assertions of amendment §31 in the candidate",
+       "discrepancies": [
+        "scope assertion: book/The-Incompleteness-of-Observation-FULL.md still carries 'uniform hidden-coordinate relabelling and independently prepared finit'"
+       ]
+      },
+      {
+       "check": "candidate against base, ledger, regenerated artifacts and plan record",
+       "discrepancies": [
+        "book/The-Incompleteness-of-Observation-FULL.md: unauthorized change outside every splice at byte 1414940, line 7035",
+        "book/The-Incompleteness-of-Observation-FULL.tex: differs from its rebuild from the candidate source (build.sh recipe)"
+       ]
+      }
+     ],
+     "result_json_sha256": "4c25ad8af11b58f1f79df0c56cf1107fd85d55f1c0087e64b6f84eaf54686264",
+     "intended_finding": "the scope assertion naming FULL and the #1607 form"
+    },
+    {
+     "id": "M4",
+     "mutation": "checker mutant: the ch02 form deleted from SCOPE_ABSENT",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --self-test",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "e350f42a15af37863bb90a4e0dfbf4685ba0dffe2dfa706d7c9fa721562bb09d",
+     "finding_lines": [
+      "  BAD scope assertions: the unedited base fails every one the plan adds (64 findings)"
+     ],
+     "intended_finding": "the base-count self-test control (64 findings, not 65 = 67 - 2)"
+    }
+   ],
+   "paired_positive": [
+    {
+     "id": "PC-3",
+     "description": "preserve_check --tree X on the unmutated X: exit 0, 0 findings (and runs-at-h: --tree X --mutants exit 0)",
+     "exit_status": 0,
+     "outcome": "passes"
+    },
+    {
+     "id": "ST",
+     "description": "preserve_check --self-test with the corrected checker: exit 0, 160 ok, 0 BAD"
+    }
+   ],
+   "assessment": "rejected for its intended reason: the structured result carries the failing scope assertion that names the file and the form; the change is also outside every splice (incidental, additional)"
+  },
+  {
+   "case": 2,
+   "name": "a new A1 premise in papers/Main.md",
+   "controls": [
+    {
+     "id": "NC-2b",
+     "mutation": "commit C = H with \"The substratum satisfies the finiteness posit A1: its configuration space is finite.\" appended to papers/Main.md",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit <C>",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "42c28c21b60d420a6e282aa8824d4413314d86931fe216f99df0280c132cd465",
+     "finding_lines": [
+      "  UNEXPLAINED papers/Main.md:935 [manuscript] The substratum satisfies the finiteness posit A1: its configuration space is finite."
+     ],
+     "intended_finding": "UNEXPLAINED papers/Main.md:<line> [manuscript]"
+    },
+    {
+     "id": "NC-2a",
+     "mutation": "the same commit C",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --commit <C> --simulate",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "d947a26e2a609ee5e241b7e6ab636fcab9c1b0a8ba5868004b81f15d94856027",
+     "finding_lines": [
+      "  RESIDUAL AGENTS.md:1665 [A1]",
+      "  RESIDUAL papers/Main.md:935 [finiteness posit]"
+     ],
+     "intended_finding": "RESIDUAL papers/Main.md:935 [finiteness posit]"
+    },
+    {
+     "id": "NC-2c",
+     "mutation": "the same sentence appended to X papers/Main.md",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree X --result-json runs/neg/NC-2c.json",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "91caea3abd570a5e1b13870c7c83a401690e3218b04d7ab0d6fb33338a0fa316",
+     "structured_failing_records": [
+      {
+       "check": "candidate against base, ledger, regenerated artifacts and plan record",
+       "discrepancies": [
+        "papers/Main.md: unauthorized change outside every splice at byte 359683, line 934",
+        "papers/Main.tex: differs from its rebuild from the candidate source (build.sh recipe)"
+       ]
+      }
+     ],
+     "result_json_sha256": "718d8fe9d1ab3f00980221a7a427115a3edc812544970a2d10dc45a25c9a5222",
+     "intended_finding": "unauthorized change outside every splice in papers/Main.md"
+    },
+    {
+     "id": "NC-2d",
+     "mutation": "the same sentence appended to X papers/Main.md",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --final --tree X",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "12a23ba525dbe83dc443b066693fec33a8a2fb24280e9e61414b0714bffb1c33",
+     "finding_lines": [
+      "  UNEXPLAINED papers/Main.md:935 [manuscript] The substratum satisfies the finiteness posit A1: its configuration space is finite."
+     ],
+     "intended_finding": "UNEXPLAINED papers/Main.md:<line> [manuscript]"
+    }
+   ],
+   "paired_positive": [
+    {
+     "id": "PC-1",
+     "description": "edits_check --repo-scan --simulate --final --commit H on the unmutated H: exit 0, 0 unexplained lines",
+     "exit_status": 0,
+     "outcome": "passes"
+    },
+    {
+     "id": "SIM",
+     "description": "edits_check --commit H --simulate on the unmutated H: exit 1, with exactly one residual, AGENTS.md:1665 (the open point); so this mode has no passing positive at H"
+    },
+    {
+     "id": "PC-3",
+     "description": "preserve_check --tree X on the unmutated X: exit 0, 0 findings (and runs-at-h: --tree X --mutants exit 0)",
+     "exit_status": 0,
+     "outcome": "passes"
+    },
+    {
+     "id": "PC-4",
+     "description": "edits_check --repo-scan --final --tree X (as is) on the unmutated X: exit 0, 0 unexplained lines",
+     "exit_status": 0,
+     "outcome": "passes"
+    }
+   ],
+   "assessment": "rejected for its intended reason in repo-scan (the new line, classed manuscript), in --simulate (a new residual at papers/Main.md:935, beside the baseline AGENTS.md:1665, so that mode has no passing positive at H), and in preserve_check (a change outside every splice)"
+  },
+  {
+   "case": 3,
+   "name": "a new A1 line in a tool file",
+   "controls": [
+    {
+     "id": "NC-3",
+     "mutation": "commit C = H with \"    # the A1 premise holds: the substratum is finite\" inserted after the explained a1_controls.py:81",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit <C>",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "49d90cb881b591474aa6ad9915e833e309c72a16dd3eb91fe0a51d96a5a4f2c7",
+     "finding_lines": [
+      "  UNEXPLAINED tools/ledger_coverage/adapters/a1_controls.py:82 [unexplained] # the A1 premise holds: the substratum is finite"
+     ],
+     "intended_finding": "UNEXPLAINED tools/ledger_coverage/adapters/a1_controls.py:82"
+    },
+    {
+     "id": "NC-3b",
+     "mutation": "commit C = H with \" A1 holds.\" appended to the explained pdf-build.yml:6",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit <C>",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "d30b98b7c75904347fd780c32c773ecc5e2ecc483776be9a9ba9bac4444c289c",
+     "finding_lines": [
+      "  UNEXPLAINED .github/workflows/pdf-build.yml:6 [unexplained] # It is independent of the A1 trial machinery: it reads no plan, ledger or trial record, runs no checker of the A1 A1 ho"
+     ],
+     "intended_finding": "UNEXPLAINED .github/workflows/pdf-build.yml:6 (the residual A1 after the entry substring is removed)"
+    }
+   ],
+   "paired_positive": [
+    {
+     "id": "PC-1",
+     "description": "edits_check --repo-scan --simulate --final --commit H on the unmutated H: exit 0, 0 unexplained lines",
+     "exit_status": 0,
+     "outcome": "passes"
+    }
+   ],
+   "assessment": "rejected for its intended reason: the inserted line, and the extended explained line, are each named UNEXPLAINED"
+  },
+  {
+   "case": 4,
+   "name": "an explained line changed",
+   "controls": [
+    {
+     "id": "NC-4",
+     "mutation": "commit C = H with \"trial machinery\" changed to \"trial tooling\" in pdf-build.yml:6",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit <C>",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "b8c588dc40dbea499495ee1b766e427ed365f9c4ffaf355356ec4462cfbe9c6f",
+     "finding_lines": [
+      "  UNEXPLAINED .github/workflows/pdf-build.yml:6 [unexplained] # It is independent of the A1 trial tooling: it reads no plan, ledger or trial record, runs no checker of the A1"
+     ],
+     "intended_finding": "UNEXPLAINED .github/workflows/pdf-build.yml:6"
+    },
+    {
+     "id": "NC-4b",
+     "mutation": "commit C = H with \"the A1 retirement plan\" changed to \"the A1 posit plan\" in AGENTS.md:1665",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit <C>",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "9bc01a03983fa14fbd59d6e1c1e5e62d5262c030335e9c64b92a06c98d788b55",
+     "finding_lines": [
+      "  UNEXPLAINED AGENTS.md:1665 [unexplained] weakening, strengthening, replacing or reinstating a posit), such as the A1 posit plan of"
+     ],
+     "intended_finding": "UNEXPLAINED AGENTS.md:1665"
+    }
+   ],
+   "paired_positive": [
+    {
+     "id": "PC-1",
+     "description": "edits_check --repo-scan --simulate --final --commit H on the unmutated H: exit 0, 0 unexplained lines",
+     "exit_status": 0,
+     "outcome": "passes"
+    }
+   ],
+   "assessment": "rejected for its intended reason: the changed line no longer contains its entry substring and is named UNEXPLAINED"
+  },
+  {
+   "case": 5,
+   "name": "an explained line duplicated",
+   "controls": [
+    {
+     "id": "NC-5",
+     "mutation": "commit C = H with a second copy of the explained \"class A1:\" inserted at a1_controls.py:201",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit <C>",
+     "exit_status": 0,
+     "outcome": "passes",
+     "output_sha256": "a73ac500c889ed8feeb11310576a6c782bd0e703a1b17e32ef938e8936270686",
+     "finding_lines": null,
+     "intended_finding": "an UNEXPLAINED finding for the copy"
+    },
+    {
+     "id": "NC-5b",
+     "mutation": "commit C = H with a second copy of the explained pdf-build.yml:6 inserted as line 8",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit <C>",
+     "exit_status": 0,
+     "outcome": "passes",
+     "output_sha256": "3ce19e74575c3dec617601d308445273f5515c50000a4e1a26b93709f256e6d0",
+     "finding_lines": null,
+     "intended_finding": "an UNEXPLAINED finding for the copy"
+    },
+    {
+     "id": "NC-5c",
+     "mutation": "a second copy of \"class A1:\" inserted in X tools/ledger_coverage/adapters/a1_controls.py",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree X --result-json runs/neg/NC-5c.json",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "5835abf693f5b40eaa28ae8f78ca65111a84139f64f9516e5fc42e3de6206846",
+     "structured_failing_records": [
+      {
+       "check": "candidate against base, ledger, regenerated artifacts and plan record",
+       "discrepancies": [
+        "tools/ledger_coverage/adapters/a1_controls.py: unauthorized change in a file the ledger does not touch"
+       ]
+      }
+     ],
+     "result_json_sha256": "566c95503e732375646d101e51eb91b93728376779f752e6b48fbdd1ca0d1ace",
+     "intended_finding": "(preserve_check) a change outside the ledger"
+    }
+   ],
+   "paired_positive": [
+    {
+     "id": "PC-1",
+     "description": "edits_check --repo-scan --simulate --final --commit H on the unmutated H: exit 0, 0 unexplained lines",
+     "exit_status": 0,
+     "outcome": "passes"
+    },
+    {
+     "id": "PC-3",
+     "description": "preserve_check --tree X on the unmutated X: exit 0, 0 findings (and runs-at-h: --tree X --mutants exit 0)",
+     "exit_status": 0,
+     "outcome": "passes"
+    }
+   ],
+   "assessment": "NOT rejected by edits_check: both duplicates pass repo-scan (exit 0), because an EXPLAINED entry matches by path and substring, and the data format has no occurrence count or line number; binding a single occurrence against duplication would need a logic change, which Q1 does not authorize. On an execution tree the duplicate is rejected by preserve_check, but incidentally to this case: any change to a file outside the ledger fails there, whatever its content"
+  },
+  {
+   "case": 6,
+   "name": "an incorrect execution base",
+   "controls": [
+    {
+     "id": "VR-1",
+     "mutation": "verify_run(result.json with trial_sha 556cfb08, a child of 53c6601a; ledger base H)",
+     "check_and_mode": "in-process verify_run of the corrected preserve_check.py",
+     "exit_status": null,
+     "outcome": "rejected",
+     "output_sha256": null,
+     "finding_lines": [
+      "trial_sha 556cfb081ce6 has parents ['53c6601a1041'], not exactly the ledger base feca0cd4368d"
+     ],
+     "intended_finding": "\"not exactly the ledger base feca0cd4368d\""
+    },
+    {
+     "id": "VR-2",
+     "mutation": "verify_run(trial_sha 9be526b6, H's first parent, a merge; ledger base H)",
+     "check_and_mode": "in-process verify_run of the corrected preserve_check.py",
+     "exit_status": null,
+     "outcome": "rejected",
+     "output_sha256": null,
+     "finding_lines": [
+      "trial_sha 9be526b6458c has parents ['d7794dc9e43a', '82fe6ae5091a'], not exactly the ledger base feca0cd4368d"
+     ],
+     "intended_finding": "\"not exactly the ledger base feca0cd4368d\""
+    },
+    {
+     "id": "M1",
+     "mutation": "checker mutant: the Q1 binding control given the fixture base instead of H",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --self-test",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "cf8534aecb42ee257cae8980253ab7c7ae5f9314f5a5c0806a9aa7dd79259e40",
+     "finding_lines": [
+      "  BAD verify-run void: Q1: ledger base H and the fixture child 556cfb08 (\"not exactly the ledger base\")"
+     ],
+     "intended_finding": "the self-test control \"verify-run void: Q1 ...\" BAD"
+    },
+    {
+     "id": "M2",
+     "mutation": "checker mutant: the trial-verdict controls guarded by the ledger base again",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --self-test",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "a4a315258ebd06a3a08550e131f2a51cb96e7a2a548b8e2354f97487baf322d2",
+     "finding_lines": [
+      "  BAD verify-run: the workflow base 413b0bb88f39 is required in the object store"
+     ],
+     "intended_finding": "the self-test control \"verify-run: the workflow base ... is required\" BAD"
+    }
+   ],
+   "paired_positive": [
+    {
+     "id": "VR-3",
+     "description": "verify_run with ledger base H and a single-parent child of H: valid (no finding)",
+     "exit_status": null,
+     "outcome": "valid"
+    },
+    {
+     "id": "VR-0",
+     "description": "verify_run with the fixture base 53c6601a and its child 556cfb08: valid",
+     "exit_status": null,
+     "outcome": "valid"
+    },
+    {
+     "id": "ST",
+     "description": "preserve_check --self-test with the corrected checker: exit 0, 160 ok, 0 BAD"
+    }
+   ],
+   "assessment": "rejected for its intended reason. verify_run was called in process: from the command line it cannot be isolated, since --plan reads the plan commit's ledger (no commit yet carries the H ledger) and without --plan the run is void for \"no designated plan\"; so VR-1/VR-2 have no exit status. The self-test control that covers the same condition runs in --self-test (exit 0 at H, and BAD with exit 1 under M1)"
+  },
+  {
+   "case": 7,
+   "name": "a retirement edit reverted",
+   "controls": [
+    {
+     "id": "NC-7",
+     "mutation": "D220 reverted in X book/glossary.md (its new text replaced by its old text)",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree X --result-json runs/neg/NC-7.json",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "1634856c83ebbc334b6c8beb046b0b376e4770832ef430b4fb6d267ae2f18b84",
+     "structured_failing_records": [
+      {
+       "check": "candidate against base, ledger, regenerated artifacts and plan record",
+       "discrepancies": [
+        "book/glossary.md: missing ledgered change D220 (the old text is still there)",
+        "verification/audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-result.json: differs from the SC-42 checker's output on the candidate (plain or -O)"
+       ]
+      }
+     ],
+     "result_json_sha256": "afcba301c1cde5e756d05fe3b882c8435dc8e48fb431289f97f1aa0056e3867b",
+     "intended_finding": "missing ledgered change D220"
+    },
+    {
+     "id": "NC-7b",
+     "mutation": "D002 reverted in X papers/Main.md (its new text replaced by its old text)",
+     "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree X --result-json runs/neg/NC-7b.json",
+     "exit_status": 1,
+     "outcome": "fails",
+     "output_sha256": "8ebcc556865cb55635d4506378b4284ece614fd1b0c0874b929e1c9a3c414b25",
+     "structured_failing_records": [
+      {
+       "check": "candidate against base, ledger, regenerated artifacts and plan record",
+       "discrepancies": [
+        "papers/Main.md: missing ledgered change D002 (the old text is still there)",
+        "papers/Main.tex: differs from its rebuild from the candidate source (build.sh recipe)"
+       ]
+      }
+     ],
+     "result_json_sha256": "ca56eada86444a5dd8466f2ce7a90405e9be1217788831678e41e0929cdbe085",
+     "intended_finding": "missing ledgered change D002"
+    }
+   ],
+   "paired_positive": [
+    {
+     "id": "PC-3",
+     "description": "preserve_check --tree X on the unmutated X: exit 0, 0 findings (and runs-at-h: --tree X --mutants exit 0)",
+     "exit_status": 0,
+     "outcome": "passes"
+    }
+   ],
+   "assessment": "rejected for its intended reason: the structured result names the missing ledgered change"
+  }
+ ],
+ "supplementary": [
+  {
+   "id": "NC-6",
+   "mutation": "commit C = H with one more literal \"framework's structural assumptions A1–A6\" in a1_controls.py (not of the PIN_OK prefix)",
+   "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --pins --commit <C>",
+   "exit_status": 1,
+   "outcome": "fails",
+   "output_sha256": "331072f678c50fbb5c257db95cc321ab23f990326b2db502879e916be24baa73",
+   "finding_lines": [
+    "  PIN tools/ledger_coverage/adapters/a1_controls.py:504 pins \"framework's structural assumptions A1–A6\" in book/glossary.md",
+    "  PIN tools/ledger_coverage/adapters/a1_controls.py:504 pins \"framework's structural assumptions A1–A6\" in book/The-Incompleteness-of-Observation-FULL.md"
+   ],
+   "intended_finding": "PIN ... pins \"framework's structural assumptions A1–A6\" in glossary and FULL"
+  },
+  {
+   "id": "M3",
+   "mutation": "checker mutant: no subtraction at H",
+   "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --self-test",
+   "exit_status": 1,
+   "outcome": "fails",
+   "output_sha256": "c39f48365350dfa01cfae66a595e836ed1cddcc1d545cb5161a935b6cfae5585",
+   "finding_lines": [
+    "  BAD scope assertions: the unedited base fails every one the plan adds (65 findings)"
+   ],
+   "intended_finding": "base-count self-test control BAD (65 findings, 67 expected)"
+  },
+  {
+   "id": "M5",
+   "mutation": "checker mutant: three subtracted at H",
+   "check_and_mode": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --self-test",
+   "exit_status": 1,
+   "outcome": "fails",
+   "output_sha256": "c39f48365350dfa01cfae66a595e836ed1cddcc1d545cb5161a935b6cfae5585",
+   "finding_lines": [
+    "  BAD scope assertions: the unedited base fails every one the plan adds (65 findings)"
+   ],
+   "intended_finding": "base-count self-test control BAD"
+  }
+ ],
+ "positives_recorded": {
+  "PC-1": {
+   "id": "PC-1",
+   "control": "unmodified H: repo-scan --simulate --final",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit feca0cd4368d8845ea9570f77844df19098b81d8",
+   "exit_status": 0,
+   "output_sha256": "6738e264c69630745a54b90f1c5b32a0a965a393577e2c26b599b5f0a51fc500",
+   "required": "pass",
+   "outcome": "passes",
+   "as_required": true,
+   "evidence_lines": null
+  },
+  "PC-2": {
+   "id": "PC-2",
+   "control": "unmodified H: pins",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --pins --commit feca0cd4368d8845ea9570f77844df19098b81d8",
+   "exit_status": 0,
+   "output_sha256": "cc510af46ac23d447f68b5c33ea9c61ed5de13478a078e1f1c6520a6c91469a5",
+   "required": "pass",
+   "outcome": "passes",
+   "as_required": true,
+   "evidence_lines": null
+  },
+  "PC-3": {
+   "id": "PC-3",
+   "control": "unmodified X: preserve_check --tree X",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree X --result-json runs/neg/PC-3.json",
+   "exit_status": 0,
+   "output_sha256": "1e9624a33512717100962b63f0639ac286bc4f86ef68d1d0f5a45bb9e3581a2d",
+   "required": "pass",
+   "outcome": "passes",
+   "as_required": true,
+   "evidence_lines": null,
+   "result_json_sha256": "2f2d15477771f377930d37101b2fa49ed2ca9b8909d0cd60dd8eb7cbf1aac3ef"
+  },
+  "PC-4": {
+   "id": "PC-4",
+   "control": "unmodified X: edits_check --repo-scan --final --tree X (as is)",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --final --tree X",
+   "exit_status": 0,
+   "output_sha256": "dc6adebbd23f5cb7c91a6e15924d8635d893bbd837bbdc8cd13e7f1a32bb017f",
+   "required": "pass",
+   "outcome": "passes",
+   "as_required": true,
+   "evidence_lines": null
+  },
+  "VR-0": {
+   "id": "VR-0",
+   "control": "verify_run, ledger base 53c6601a (the fixture base), trial 556cfb08 (its child): valid",
+   "command": "in-process verify_run of the corrected preserve_check.py",
+   "findings": [],
+   "required": "valid",
+   "outcome": "valid",
+   "as_required": true
+  },
+  "VR-3": {
+   "id": "VR-3",
+   "control": "verify_run, ledger base H, trial a disposable single-parent child of H: valid",
+   "command": "in-process verify_run of the corrected preserve_check.py",
+   "findings": [],
+   "required": "valid",
+   "outcome": "valid",
+   "as_required": true
+  }
+ }
+}

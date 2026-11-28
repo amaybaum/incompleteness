@@ -1,6 +1,6 @@
 --- a/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
 +++ b/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
-@@ -7569,3 +7569,301 @@
+@@ -7569,3 +7569,335 @@
  
  The no-regress rule of §31.12.17 holds for items 6–10. Their results, the provisional T1′'s ids and the diagnostic
  run's ids are recorded outside the plan's record directory, and are never committed into the plan.
@@ -259,6 +259,40 @@
 +  entry by entry as §32.2 states;
 +- `guards_check.py`: `--mutants`, then `--predict` and `--tree --mutants`.
 +
++**Checker correction (Q1).** Owner `amaybaum`, recorded at
++[#1477 comment 7243855204](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7243855204)
++(2026-11-28T18:31:29Z), "Owner decision Q1: scoped correction of the plan's two frozen checkers at H", quoted in part:
++
++> Q1 approved, subject to the following conditions:
++>
++> - **`preserve_check.py`:** Approve both proposed corrections. Preserve the historical trial-verdict controls, verify rejection of a base other than H, and retain detection of the two phrases removed by #1607.
++> - **`edits_check.py`:** Approve only the enumerated data corrections. Each explained entry must be bound to its specific occurrence and justified individually. No broader exemptions, pattern changes or logic changes are authorized.
++> - Independently review the corrected checkers and the final amended plan together, including their exact pins and negative controls. Confirm that no genuine retirement violation can pass because of these corrections.
++> - H remains `feca0cd4`. No changes to the retirement edit set or scientific scope are authorized.
++
++At H, P's checkers fail on controls whose expectations are stale at H and on lines of files landed after `53c6601a`
++that are not manuscript sites and state no premise, not on the edits; without a correction no check of this subsection
++can pass. The corrected checkers are pinned in §32.10, and they differ from `4c79be64`'s only as follows:
++
++- `preserve_check.py`: the trial-verdict controls of `--self-test` run on their own fixture base `53c6601a`, whatever
++  the ledger under test, conditioned only on their fixture objects existing; one control is added, that a trial commit
++  whose single parent is not H (the fixture child `556cfb08`) is rejected against the ledger base H as "not exactly
++  the ledger base". The base-count control subtracts, at the base H, exactly the two absent forms that #1607 removed
++  ("uniform hidden-coordinate relabelling and independently prepared finite", in ch02 and FULL); both stay in the list
++  of forms that must be absent, so a reintroduction fails the scope check.
++- `edits_check.py`, data only: 36 explained entries, each its exact file path and, as the substring, its whole line at
++  H, which occurs exactly once in that file there, each with its own reason, for the lines of the files landed by
++  #1557 and #1576 and of `AGENTS.md` §A.50 item 2 that name the retirement, its records or a tool's own test data; and
++  one pin reason for the literal of a control landed by #1557 that quotes the glossary line D220 and D221 change. No
++  pattern or logic changes.
++
++[DRAFT, open point: the residual line `AGENTS.md:1665` of `--commit H --simulate` cannot be qualified by a data entry.
++The residual allowance applies only when no pointer pattern remains in the line after two fixed strings are removed,
++and "the A1 retirement plan" keeps one; qualifying it needs a logic change, which Q1 does not authorize. That check
++therefore fails at H on this one line. At H, `guards_check.py --mutants`, which Q1 does not cover, also fails: its
++inventory of the guard's A1 strings is keyed to line numbers of `verification/lean/edge_rigidity_probe.py`, which
++changed after `53c6601a`, and two pin mutants against `verification/ROADMAP.md` are not detected.]
++
 +### 32.7 Landing
 +
 +§25.2 "Landing" holds with the following, at G3:
@@ -276,7 +310,7 @@
 +
 +| Reference | Claim it is attached to | Classification |
 +|---|---|---|
-+| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
++| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
 +| Route assessment, #1477 comment 7243245360 | The route and the list of changes | provenance: G1 adopts the list; nothing here is established from the assessment |
 +| O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |
 +| #1574, #1571 | The two deferred defects named in §32.2 | provenance |
@@ -298,7 +332,7 @@
 +|---|---|
 +| `edits.json` | `PENDING` |
 +| `ledger.json` | `PENDING` |
-+| `edits_check.py` | `2856e58c65817865a57fc34851ab3319d1cdda86f72f76a77fc6c063b2f1d98c` |
++| `edits_check.py` | `14016ba3e92acd220af32d576ebcaa8d7c2d87f6ffc6b36f2ca1312d7622cf7a` |
 +| `guards_check.py` | `ef89e1c79a0cc3c34af1ebb981e1674edd33a534d6f98612ee06ce57005b5cee` |
-+| `preserve_check.py` | `101ecdf46bfc6ecf337db6600c22c5ac01ccb1fad89b8d19a5a79b012d369d32` |
++| `preserve_check.py` | `0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe` |
 +| `t0_jobs_44939798305.json` | `8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce` |
