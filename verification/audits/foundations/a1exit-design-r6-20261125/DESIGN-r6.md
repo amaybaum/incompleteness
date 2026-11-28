@@ -3323,7 +3323,7 @@ It imports nothing from `tools/ledger_coverage/`.
   - `site-equal`: for RECON-OPB (R6.RECON.23), the site states that op C's result records for its in-process op B
     equal, site by site, the site states that the standalone `coverage` run records; the recorded site-state digest
     equals the canonical sha256 (R6.RECON.29) of the recorded site states; and op C's recorded op B inputs equal the
-    standalone run's inputs. A retained copy of op C's result that fails any of these is rejected (amendment 13).
+    standalone run's inputs. The gate rejects a retained copy of op C's result that fails any of these (amendment 13).
 - **Procedural, attested with checked evidence.** Where re-execution is impractical, the gate verifies
   the retained evidence named by the library:
   - `prerun`: step exit file, marker listing, sentinel, import trace;
@@ -5714,7 +5714,7 @@ normative. Each definition below is stated once and cited elsewhere.
 | offset | a JSON number written as an integer, with no fraction or exponent (not `5.0`, a boolean or a string), at least 0, counting bytes from 0; a span `[start, end)` excludes `end`, as the ledger's byte spans do (R6.ADAPT.2) |
 | path | a JSON string giving the exact git tree path: relative to the repository root, `/`-separated, with no leading or trailing `/` and no empty, `.` or `..` component; compared byte for byte, without case folding or Unicode normalization |
 | reference | `{path, blob_sha256}`: a path and the sha256 of the blob's raw bytes. A record's identity is its reference in every rule: two byte-identical copies at two paths are two records |
-| identity string | `author` and `reviewer`: a GitHub login or a stable agent-session identifier, not a run, check, Issue or URL (R6.REC.6); a stable agent-session identifier is the session or subagent identifier the agent's platform assigns, recorded as one string with no whitespace, `/` or `#` and not made only of digits, so that it is never a URL, a run or check id, or an Issue reference (amendment 13). Two identity strings are equal when they are equal after removing leading and trailing whitespace and Unicode case folding |
+| identity string | `author` and `reviewer`: a GitHub login or a stable agent-session identifier, an identity string as S-2 S2.1 defines it; not a run, check, Issue or URL (R6.REC.6) (amendment 13). Two identity strings are the same identity when their keys are equal (S-2 S2.2) |
 | time | `YYYY-MM-DDTHH:MMZ` or `YYYY-MM-DDTHH:MM:SSZ`, in UTC |
 | canonical base64 | RFC 4648 sec. 4, standard alphabet, `=` padding, no other character, and equal to the re-encoding of its decoded bytes |
 | canonical JSON | the bytes that Python's `json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False)` produces, encoded as UTF-8: keys sorted by code point, no whitespace, non-ASCII characters written as themselves; a hashed value holds no number other than an integer. The canonical sha256 of a value is the sha256 of these bytes (R6.RECON.5, R6.RECON.25, R6.RECON.26, R6.RECON.27) |

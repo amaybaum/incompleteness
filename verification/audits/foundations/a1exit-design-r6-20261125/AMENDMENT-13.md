@@ -65,17 +65,15 @@ The `rtl2` item of R6.GATE.8's gate-evaluated procedures ends with ";" instead o
 > - `site-equal`: for RECON-OPB (R6.RECON.23), the site states that op C's result records for its in-process op B
 >   equal, site by site, the site states that the standalone `coverage` run records; the recorded site-state digest
 >   equals the canonical sha256 (R6.RECON.29) of the recorded site states; and op C's recorded op B inputs equal the
->   standalone run's inputs. A retained copy of op C's result that fails any of these is rejected (amendment 13).
+>   standalone run's inputs. The gate rejects a retained copy of op C's result that fails any of these (amendment 13).
 
 ### 1.4 Identity strings (R6.RECON.29 table, R6.REC.6)
 
 The identity-string row of R6.RECON.29's encodings table reads:
 
-> `author` and `reviewer`: a GitHub login or a stable agent-session identifier, not a run, check, Issue or URL
-> (R6.REC.6); a stable agent-session identifier is the session or subagent identifier the agent's platform assigns,
-> recorded as one string with no whitespace, `/` or `#` and not made only of digits, so that it is never a URL, a run
-> or check id, or an Issue reference (amendment 13). Two identity strings are equal when they are equal after
-> removing leading and trailing whitespace and Unicode case folding
+> | identity string | `author` and `reviewer`: a GitHub login or a stable agent-session identifier, an identity string as S-2 S2.1 defines it; not a run, check, Issue or URL (R6.REC.6) (amendment 13). Two identity strings are the same identity when their keys are equal (S-2 S2.2) |
+
+The grammar and the comparison are S-2 S2.1 and S2.2 (adopted at `0425f908`, sec. 5); this amendment adds no definition.
 
 In R6.REC.6, "(a URL or run id rather than a person)" reads "(a URL or run id rather than a person or an agent
 session)".
@@ -107,3 +105,4 @@ this amendment. SW1, SW2, DP-2 and every other reserved gate remain as they stan
 |---|---|---|
 | #1577 comment 7242918357 | the owner decision, quoted with author and time | support: the owner's answer, quoted verbatim above with author and time (sec. A.42 item 7); the comment is provenance for the quotation |
 | commit `9104bc5e910a0a5b98154f4e1b5cc3abe4d17b6c` | the design text and rows this amendment changes | support on main once this amendment lands (the parent of its first commit): the "Before" row digests and the replaced text |
+| staging S-2 `AMENDMENT-S-2.md` (S2.1, S2.2, sec. 5), on the #1577 tool branch | the identity-string grammar and comparison the identity row cites | support off `main` until it lands with the tool (Amendment 8, M8-11) |
