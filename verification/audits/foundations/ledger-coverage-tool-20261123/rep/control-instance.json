@@ -840,7 +840,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/pipeline.py",
-    "blob_sha256": "ac27181c83ebecc4b6209edbc6efa87119729a0824e84be50cbe088d3c169865"
+    "blob_sha256": "1bde76b4bcea476e5f4ca89cfbad7a932d9c4a160b7e05fa86b7172ab36e1433"
    },
    {
     "path": "tools/ledger_coverage/engine/profiles.py",
@@ -880,7 +880,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/segments.py",
-    "blob_sha256": "a1c77d53753ae829d7a4155bcaaef008840e2c4e15e4b2df1374437827bad7db"
+    "blob_sha256": "e62f9fd109a957b71b0b23e9e816f8c36b8a5c3e6e7be750cdc60f8a079fe737"
    },
    {
     "path": "tools/ledger_coverage/engine/selftest.py",

@@ -409,8 +409,9 @@ class Coverage:
                     self.item('RET', 'unauthorized-edit', path, name,
                               {'expected_sha256': util.sha256(expected), 'actual_sha256': util.sha256(ft.data)},
                               file=path, detail={'ranges': sg.diff_ranges(expected, ft.data)})
+                    # R6.ANCH.10: an adjudicated HP site is searched like any other site
                     for st in sts:
-                        if st.resolved and not st.hp:
+                        if st.resolved and (not st.hp or getattr(st, 'adjudicated', False)):
                             self._search(st, ff, ft, seg)
                     self._hp_overlap(sts, ff, by_file.get(path, []), seg)
                     continue
@@ -444,7 +445,7 @@ class Coverage:
                 self.item('RET', 'unledgered-file-change', path, name,
                           {'from_sha256': util.sha256(ff.data), 'to_sha256': util.sha256(ft.data)}, file=path)
                 for st in sts:
-                    if st.resolved and not st.hp:
+                    if st.resolved and (not st.hp or getattr(st, 'adjudicated', False)):
                         self._search(st, ff, ft, seg)
                 continue
             for st in sts:
