@@ -1,6 +1,6 @@
-# A1 retirement: what the amendment of P must contain (preparation package, paper only)
+# DRAFT — A1 retirement: what the amendment of P must contain (preparation package, paper only)
 
-Task P, retirement preparation (#1477). Local only: no push, PR, comment, CI or dispatch. Prepared 2026-11-28 under
+Task P, retirement preparation (#1477). Paper only: no CI run, dispatch, freeze or adoption. The package is published on its preparation branch and reported on #1477 by the coordinating writer. Prepared 2026-11-28 under
 the owner's authorization "Authorize bounded preparation and audit work, without executing retirement or any
 reserved procedure" (amaybaum, #1577 comment 7238783221, recorded on #1477 at comment 7238789381). This package
 amends nothing. Amending the frozen plan, designating `F`, trials and execution each still need the owner's approval
@@ -33,7 +33,7 @@ Each step names its owner gate. "Gate" means an act that needs the owner's expli
 | 1 | Tool readiness: Amendment 11 implementation, gate on the M8-3 rows, S11-2c CK5 evidence, five conformance-FAIL dispositions, fixture REP-BUILD cases, focused delta review | none (authorized, #1577 c.7233646703, c.7238589944) | exact-head review; mutation-sweep dispatch has its own gate (c.7238783221) | A8 §3; A11 §2.1 |
 | 2 | **DP-2**: the tool's exact validation launch and conditional merge of #1577 (designs land with it, M8-11) | **DP-2** (§A.50 item 1) | green validation run on the exact candidate, accepted delta review, landing check of R6.PLACE.8 incl. disjointness from the plan's authorized edit-path set (A11 §2.1) | A8 §5; A11 §2.1 |
 | 3 | Post-merge verification of `T_land` | none | `T_land` preserves the reviewed tool, workflow, template and control-input bytes | A11 §2.1 |
-| 4 | **Choose final H** on `main`'s first-parent chain at or after `T_land` | owner choice (DP-1: "Choose H only after the tool lands"); S-3: H is selected and pinned together with the plan amendment | merge freeze on papers/, book/ and ledgered paths held from H to L (DP-1) | #1169 c.7214186738; c.7208869709 (S-3); A8 §4 |
+| 4 | **Choose final H** on `main`'s first-parent chain at or after `T_land` | owner choice (DP-1: "Choose H only after the tool lands"); S-3: H is selected and pinned together with the plan amendment | merge freeze on papers/, book/ and ledgered paths, corpus or not (F-7), held from H to L (DP-1) | #1169 c.7214186738; c.7208869709 (S-3); A8 §4 |
 | 5 | **Authorize amending the frozen plan** (writing the candidate commits that carry the amendment) | **§A.50 items 2 and 5** (not named in DP-2 or DP-3/4; see O-1) | H chosen | owner restriction quoted on #1477 c.7238789381 |
 | 6 | Re-base and records at H: §9 reconciliation (ledger and edits re-derived at H), HP, context and hit records, rule records (OBL-3), allow root, class root, repo scope, delegation contract, OBL-1 parity script, configuration and reviews | none for drafting; non-author reviews required | H; `T_land` bytes for `tool` pins | §2 below |
 | 7 | **Place `B` on `main`**: a merge carrying the class root (`ledger-coverage-tool-20261123/records/a1-staging-class-root.json`), the allow root (in `D_rec`), their reviews, and (recommended) the OBL-1 script | **merge, §A.50 item 1** (not named in DP-2 or DP-3/4; see O-2) | reviewed roots; B after H on first parent; T_land a strict predecessor of B | staging r2 §2; A11 §2.2 |
@@ -87,13 +87,13 @@ only before the first freeze of a discharge-bearing configuration. The A1 config
 
 | # | File | Content | Governing requirement |
 |---|---|---|---|
-| R-1 | `ledger.json`, `edits.json` | re-derived at H by §9 (redraft each failing `old`, re-pin, explain every changed splice) | PREREG §9; R6.TREE.2; owner safeguard #1169 c.7074829849 ("Every changed splice gets an explicit explanation") |
+| R-1 | `ledger.json`, `edits.json` | re-derived at H by §9 (redraft each failing `old`, re-pin, explain every changed splice, list every ledgered path, corpus or not, that changed on E..H: F-7) | PREREG §9; R6.TREE.2; owner safeguard #1169 c.7074829849 ("Every changed splice gets an explicit explanation") |
 | R-2 | `edits_check.py`, `guards_check.py`, `preserve_check.py` | preserve_check closes OBL-8 gaps 1, 2, 5, 7; records the gap-6 decision; corrects the gap-8 docstring; self-test fixtures and `STALE` re-checked at H | OBL-8; R6.PLAN.17 |
 | R-3 | `hp.json` | one `oi-hp-adjudication/1` record, `sites` for every E..H site change (steps, row/code/owner, own_lines, semantic_classification, splice_attribution, hit_classifications, context) | R6.HP.4–6, R6.HP.14; R6.PLACE.6; OBL-15; r5 obligation "Supply and independently review `hp.json`" |
 | R-4 | `context-adjudications.json` | `oi-context-adjudication/1`, `entries` (meaning-context and indicator adjudications); may be empty with `record_id` and a review stating why | R6.ITEM2.3, R6.ITEM2.4, R6.REC.9 |
 | R-5 | `hit-classifications.json` | `oi-hit-classification/1`, `classifications` for replacement-region and unheld hit lines; may be empty likewise | R6.ITEM2.3, R6.ITEM2.4; OBL-15 |
 | R-6 | `a1-staging-allow-root.json` + ordinary review + widening review (`replaces: null`) by distinct reviewers | five allowances re-derived from bytes at H; `record_id` `a1-staging-w1-w2`; `supersedes` null | staging r2 §2 ("Allow-rule record", "Initial widening review"); S-2 (declared non-authorship) |
-| R-7 | rule records DR-1 (a, b, c), DR-3, DR-4, DR-5, resid (a, b, c), converted EXPLAINED, each reviewed | frozen at F | OBL-3; A9 §1 release check |
+| R-7 | rule records DR-1 (a, b, c), DR-3, DR-4, DR-5, resid (a, b, c), converted EXPLAINED, each reviewed | frozen at F; DR-3's control-only witness `AGENTS.md` is taken at the final H, whose bytes differ from `53c6601a`'s (F-7) | OBL-3; A9 §1 release check |
 | R-8 | `a1-staging-transition.json` | closed keys `schema` (`oi-a1-staging-transition/1`), `base` (B), `custody` (`{path, blob_sha256}` of CUSTODY.json), `class_root`, `allow_root` | staging r2 §2; M8-10; `record_authority.py` |
 | R-9 | `a1-staging-prior.json` | `{"schema": "oi-a1-staging-prior/1", "freeze": null}` (initial designation) | staging r2 §2 "Prior-freeze continuity" |
 | R-10 | configuration ordinary review (and a widening review only if R6.CFG.7 requires one; none for version 1 with `supersedes` null) | names the exact config path and digest; declared non-authorship | staging r2 §3; S-2 |
@@ -158,10 +158,13 @@ delegation contract's `checker_sha256` is P's `preserve_check.py` (`101ecdf4…`
 (l.85–86, l.134) refuses any other checker; OBL-8 requires that checker to change, and its self-test and `STALE`
 list depend on the ledger base (`preserve_check.py` l.78, l.1245). The contract therefore depends on final H, which is
 chosen after the tool lands. As written, items 3, 4 and 8–14 cannot pass at the final H. Two routes, both
-requiring no new mechanism: (a) before DP-2, change the arms to read `$F:$D/delegation.json` (and, for symmetry,
-`$F:$D/` copies of the scope and gr58 records), matching R6.PLACE.6 and R6.PLAN.12's `F:repo-scope.json`; or (b) a
-reviewed tool revision after landing. (a) is the shorter path and is an implementation correction against the
-adopted placement rule, not a design change. For the coordinating writer before DP-2.
+requiring no new mechanism: (a) before DP-2, correct the arms as `DRAFT-F1-RECORD-PATHS.md` §4 states, which is the
+one route this package proposes (decision O-8 of `DECISIONS-DRAFT.md`): the delegation arms read
+`$F:$D/delegation.json`; `item1-terms` and `item7-amended` read `$F:$D/hit-classifications.json`, which carries the
+GR-58 entry; `item2-coverage` is unchanged and keeps the v3 record referenced and reviewed; `item11` is unchanged
+unless the scope re-derived at H differs; or (b) a reviewed tool revision after landing. (a) is the shorter path and
+is an implementation correction against the adopted placement rule, not a design change. For the coordinating writer
+before DP-2.
 
 **F-2. Part of the edit list no longer applies at `main`.** Drafting measurement at `9be526b6`: of 401 P edits, 10
 have their `old` absent (D184, D185, D255, D256, D366, D369, D375, D376, D385, D386); of the 11 O-13 edits, 7 (D402,
@@ -169,7 +172,13 @@ D404–D409) have their `old` absent, their sites rewritten on `main` by #1589 a
 corrections). The O-13 adoption binds each edit by its old and new sha256 at `53c6601a` and states "Any change to the
 old or new bytes of D402–D412, and any further edit, needs a new owner decision", and its file digests change with
 any re-base. Seven corpus-changing first-parent merges lie on `53c6601a..main` (#1560, #1580, #1582, #1589, #1591,
-#1606, #1607).
+#1606, #1607). The owner decision of #1169 c.7093128173 states "No change to the ledger base H `53c6601a…`, the 399
+ledgered splices or any scientific conclusion is authorized"; O-13 (c.7132479512) restates that "The ledger base H and
+the 399 ledgered splices remain unchanged and protected" and supersedes only "or any scientific conclusion", for
+D402–D412 only. DP-1's choice of H after the tool lands bears on the H clause; no record found supersedes the
+399-splice clause. Withdrawing or re-cutting any of the 399 splices, and re-pinning them at a new H, therefore needs
+the owner to supersede that clause for exactly those edits. PREREG §9 step 3 provides for redrafting, not for
+withdrawal. Ledgered paths outside the corpus also changed on `53c6601a..main` (see F-7).
 
 **F-3. The design's HP table ends at the old H.** R6.A1CFG.4 lists six merges ending at `53c6601a (= H)`. At a later
 H every corpus change on E..H at a merge not pinned is FAIL `provenance-foreign` (R6.HP.2), and R6.CFG.6 requires the
@@ -185,11 +194,22 @@ name it.
 (R6.TREE.5–6). The DP-1 freeze covers papers/, book/ and ledgered paths only. Holding every merge to `main` between H
 and L except B and the plan PR removes the need for any further class record; otherwise each unrelated merge needs a
 reviewed class entry (O-4). If no ledgered path changes on H..M, no reconciliation record is needed (R6.TREE.7; M8-2).
+Ledgered paths include non-corpus files such as `AGENTS.md` (F-7); a change to one on H..M is `base-drift` like a
+corpus change.
 
 **F-6. Item 7 may pass as frozen at the final X.** Item-7 count literals in the corpus fell from 14 lines at
 `53c6601a` to 5 at `main` (the remaining 5 are sites of the 399 splices). R6.PLAN.8's "does not pass" was measured at
 T1′ and `X_rep`. The amendment should preregister the rule of P-5 rather than adopt the OBL-5 restatement in advance,
 which also keeps O-13's "Item 7, exactly as frozen" where the measurement allows.
+
+**F-7. Ledgered paths outside the corpus changed on `53c6601a..main`.** `AGENTS.md`, a ledgered file (edit D296;
+R6.A1CFG.5) whose bytes at H are DR-3's control-only witness, changed in nine first-parent merges: #1552, #1553,
+#1554, #1566, #1599, #1600, #1610, #1615 and #1633. #1633 (`9be526b6`) was merged at 2026-11-27T14:22:00Z. DP-1's
+suspension of merges affecting ledgered paths was recorded at 2026-11-27T09:01:16Z (#1169 c.7214186738). AGENTS.md
+§A.49 records "rule 3 amended 2026-11-27 by owner decision (`amaybaum`, #1633 comment 7220499370)". Whether that
+decision included an exception to DP-1's suspension is an owner question (O-14). `verification/lean/edge_rigidity_probe.py`,
+also ledgered, changed in #1578 (`b6c6b80b`). Every affected `old` string still occurs once at `9be526b6`, so no edit
+becomes stale. The §9 re-pin record (R-1) lists these drifts, and DR-3's witness (R-7) is re-taken at the final H.
 
 ***
 
@@ -250,11 +270,11 @@ rule-record rows and live REP-BUILD gate the candidate F (A9, A11).
 
 ## 7. Local branch and files
 
-- Branch `research/a1exit-amendment-prep-20261128` (local), from `4c79be64`; `research/a1exit-deletion-20261121` not
+- Branch `research/a1exit-amendment-prep-20261128`, published, from `4c79be64`; `research/a1exit-deletion-20261121` not
   moved. The draft is outside `D_rec`, in `verification/audits/foundations/a1exit-amendment-prep-20261128/`, so the
   plan's directory is untouched.
 - `DRAFT-PREREG-s32.md`: the now-draftable §32 text, marked DRAFT, with `PENDING-…` markers for every value that waits
   on H, `T_land`, B, S or M_rep.
 - `DRAFT-CONFIG-SKELETON.json`: the configuration's field skeleton.
 
-Hashes are in the task report and in `SHA256SUMS` beside this file.
+Hashes are in the coordinating writer's checkpoints on #1477. Later companion files are listed in `DECISIONS-DRAFT.md`.

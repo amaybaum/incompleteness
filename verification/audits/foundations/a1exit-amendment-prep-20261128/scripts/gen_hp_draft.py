@@ -32,6 +32,6 @@ doc = {'_PROVISIONAL': 'Draft site entries for hp.json (R6.HP.4), for the sites 
        'after 53c6601a, computed at main 9be526b6 by an independent restatement of the R6.HP.2 walk. Not a record: no author, '
        'no review, not admitted. Steps on E..53c6601a are included for each site because R6.HP.6 compares the whole walk. '
        'Every PENDING value waits on the final H, the re-based ledger or the reviewer.',
-       'schema': 'oi-hp-adjudication/1', 'sites': sites}
+       'schema': 'oi-hp-adjudication/1-draft', 'sites': sites}
 json.dump(doc, open(sys.argv[4], 'w'), indent=1, ensure_ascii=False)
 print(len(sites), 'sites; shared:', [(x['file'], x['region_shared_with']) for x in sites if x['region_shared_with']])

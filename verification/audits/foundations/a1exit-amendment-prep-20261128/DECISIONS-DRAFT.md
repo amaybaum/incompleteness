@@ -15,7 +15,7 @@ the owner gives two approvals: G-A (with H) and the consolidated DP-3/4.
 |---|---|---|---|---|
 | G-0 | Tool workflow corrections of F-1 (O-8), inside the #1577 implementation | none (implementation correction under #1577 c.7233646703) | – | before DP-2 |
 | **DP-2** | Tool validation launch and conditional merge of #1577 | item 1 | G-0, gate on the M8-3 rows, delta review | DP-2 |
-| G-A | Choose H, and authorize amending the frozen plan (O-1, O-9) | items 2, 5 | `T_land` on `main` | **one approval, given with H** |
+| G-A | Choose H, authorize amending the frozen plan, and supersede the 399-splice protection for the named edits and the re-pin (O-1, O-6 (vi), O-9) | items 2, 5 | `T_land` on `main` | **one approval, given with H** |
 | G-B | Merge placing B on `main`: class root, allow root and their reviews, OBL-1 script (O-2) | item 1 | G-A; reviewed roots | DP-3/4 (conditional on its listed reviews) |
 | G-C | Pre-freeze dispatches at the candidate F: §A.39 check-run, TR5 chain-admitted run, control-suite run, optional `verify.yml` diagnostic | items 2, 5 | G-B; candidate F; delta review | DP-3/4 |
 | G-D | Designation of F, quoting the transition descriptor (M8-10) | items 2, 5 | G-C green | DP-3/4 |
@@ -108,10 +108,28 @@ Details are in `DRAFT-STALE-EDITS.md`.
   - (iv) D402: (a) re-cut with the adopted `new` bytes unchanged, or (b) withdraw in favour of #1589's wording.
   - (v) Confirm that O-13 carries over to D403 and D410–D412 when their per-edit hashes are unchanged at H, although
     the `edits.json` and `ledger.json` digests change.
+  - (vi) Supersede, for exactly the P edits named in (i)–(iii) and for the re-pinning of the 399 splices at the new H,
+    the clause of #1169 comment 7093128173 that O-13 restates: "No change to the ledger base H `53c6601a…`, the 399
+    ledgered splices … is authorized", and "The ledger base H and the 399 ledgered splices remain unchanged and
+    protected". (i)–(iii) touch that protection, and no record found supersedes it. DP-1's choice of H after the tool
+    lands bears on the H clause only. PREREG §9 step 3 covers redrafting, not withdrawal.
 - **Options.** As listed. For D402, (a) keeps the O-13-adopted statement of the open finiteness question, and (b) keeps
   the later, shorter wording.
 - **Recommendation.** (i), (ii), (iii) and (v) as proposed. D402 (a), since it changes no adopted text.
 - **When.** Now, provisionally. Confirmed at H by the §9 reconciliation.
+
+### O-14. #1633 and DP-1's suspension (facts for the owner)
+
+- **Facts.**
+  - DP-1 suspended "unrelated merges affecting the paper, book or ledgered paths" (#1169 comment 7214186738,
+    2026-11-27T09:01:16Z).
+  - #1633 (`9be526b6`) changed `AGENTS.md`, a ledgered path (edit D296), and was merged at 2026-11-27T14:22:00Z.
+  - AGENTS.md §A.49 records "rule 3 amended 2026-11-27 by owner decision (`amaybaum`, #1633 comment 7220499370)".
+  - Eight earlier merges on `53c6601a..9be526b6` also changed `AGENTS.md`, and #1578 changed
+    `verification/lean/edge_rigidity_probe.py`, all before DP-1.
+- **Question.** Did the decision at #1633 comment 7220499370 include an exception to DP-1's suspension? The answer is
+  recorded with the §9 re-pin. Either way `AGENTS.md` is re-pinned at H, and DR-3's witness is taken there.
+- **When.** Now.
 
 ### O-7. `retirement.issue`
 
@@ -129,6 +147,12 @@ Details are in `DRAFT-F1-RECORD-PATHS.md`.
   - `item1-terms` and `item7-amended` read `$F:$D/hit-classifications.json`, which holds a GR-58 entry with null
     `tree` and `segment`.
   - `item11` is unchanged unless the scope re-derived at H differs.
+  - `item2-coverage` is unchanged and still passes the v3 gr58 record. v3 must stay in the configuration's `records`
+    with its supersession chain (v3 supersedes v2) and a non-author review; otherwise `RecordSet.admit` reports RECORD
+    `record-invalid` before scoping (`cli.py` l.179–213).
+  - The workflow pin in `rep/control-instance.json` (blob sha256 `e562baeb…`) and any expectation row that pins the
+    workflow bytes are updated with the arm edits.
+  - This is the one route the package proposes. PREP F-1 route (a) is aligned to it.
 - **Options.** (a) Before DP-2, inside #1577 (G-0). (b) A tool revision after landing. (c) For GR-58 only, a reviewed
   v4 in the tool directory.
 - **Consequences.** (a) costs one workflow edit and its expectation updates. (b) costs a second tool landing, merge and
@@ -172,9 +196,9 @@ Details are in `DRAFT-F1-RECORD-PATHS.md`.
 - **Recommendation.** Pin it.
 - **When.** H.
 
-### O-13. Whose records for the 113 old-segment HP sites
+### O-13. Whose records for the old-segment HP sites
 
-- **Decision.** OBL-15 needs HP adjudications for the 113 E..`53c6601a` sites as well as the 15 new ones.
+- **Decision.** OBL-15 needs HP adjudications for every site the walk changes on E..H: at `9be526b6`, 126 distinct sites, namely 113 on E..`53c6601a` and 13 newly changed after it. 15 site entries are drafted here; two of them (130, 338) are among the 113.
 - **Options.** (a) Reuse the representative records, if any exist on the tool branch for RT-T0, after a check against
   the walk. (b) Draft them anew in the plan directory.
 - **Recommendation.** (a) where they exist and verify. Otherwise (b), with non-author review.
@@ -190,3 +214,4 @@ Details are in `DRAFT-F1-RECORD-PATHS.md`.
 | O-5, O-6, O-12, O-13 | the §9 reconciliation and `hp.json` |
 | O-7, O-10, O-11 | the §32 text |
 | O-4 | the length of the H..L window |
+| O-14 | the §9 re-pin record's account of the `AGENTS.md` drift |

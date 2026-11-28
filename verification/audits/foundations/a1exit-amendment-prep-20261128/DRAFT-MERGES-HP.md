@@ -47,6 +47,12 @@ Notes.
 - #1560, #1580, #1582 and #1591 change `sc42-integration-result.json`. The figures in §11 item 13 (1,961 to 1,971 checks;
   26 added, 16 removed) were measured at `97070c98` and are re-measured at H.
 - #1591 regenerates `FULL.pdf`. §31.8's requirement that T1″'s `FULL.pdf` be verified still stands.
+- Ledgered paths outside the corpus also changed on `53c6601a..9be526b6`, outside the HP walk, which covers corpus
+  sites only. `AGENTS.md` changed in #1552, #1553, #1554, #1566, #1599, #1600, #1610, #1615 and #1633; #1633
+  (`9be526b6`) was merged at 2026-11-27T14:22:00Z, after DP-1's suspension of merges affecting ledgered paths
+  (2026-11-27T09:01:16Z, #1169 c.7214186738). `verification/lean/edge_rigidity_probe.py` changed in #1578 (`b6c6b80b`).
+  Every affected `old` still occurs once. The §9 re-pin record lists them (PREP F-7), and DR-3's witness `AGENTS.md`
+  is taken at the final H.
 - All 62 first-parent commits on E..`9be526b6` were walked. Every step on the new segment lies on one of the seven
   merges above.
 
@@ -60,11 +66,11 @@ Notes.
 | 1580 | `38f018c0c240df8a8bfa21d8a276dc6b65d98b6a` | `02b8e20839d4700de721f8427b3fe9f3c746b71f` | 0 (2 further steps) |
 | 1582 | `eb3a69f402e9dcbe50f47e916b45c2b72772553b` | `b6c6b80bbd4a878452e54759cc85f16c9ffb72da` | 0 (2 further steps) |
 | 1589 | `c31d739c02911faaa9612824c48977b39717de05` | `83e08bd9a1b3bd343e805316668cdb2b7e3cb0c0` | 0; no step. Pinning it is not needed by R6.HP.2; it is listed for the owner/reviewer to keep or omit |
-| 1591 | `9af64292b7895b6e2d3b416cd7e61f358d0e92ea` | `13f5c66aa3a9f995676d99ede847490c829e14f2` | 8 |
+| 1591 | `9af64292b7895b6e2d3b416cd7e61f358d0e92ea` | `13f5c66aa3a9f995676d99ede847490c829e14f2` | 6 (2 further steps, at sites 130 and 338, first changed by #1470) |
 | 1606 | `5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad` | `a8d4ab969e274dc6ba25cbc6021da909d5aec814` | 3 |
 | 1607 | `ebf190ae1b11d9939501dffda2bba6a254b16cd8` | `5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad` | 2 |
 
-The new segment adds 15 sites and 19 steps. No two of these sites share a post-region at a step (R6.HP.3: none). Any
+The new segment steps 15 sites in 19 steps. 13 of the sites are newly changed; sites 130 (FULL:5268) and 338 (ch19:198) were first changed by #1470 on the old segment. The walk therefore changes 113 + 13 = 126 distinct sites on E..`9be526b6`. No two of these sites share a post-region at a step (R6.HP.3: none). Any
 corpus-changing merge between `9be526b6` and H adds its own entry (DP-1's freeze should leave none).
 
 ## 5. The PROVISIONAL site entries
@@ -82,7 +88,7 @@ corpus-changing merge between `9be526b6` and H adds its own entry (DP-1's freeze
 
 `site_id` is PENDING. It is the site map's identifier, as the tool's sitemap adapter reports it.
 
-The 113 old-segment sites need their own entries (OBL-15). They are not drafted here.
+The 111 sites changed only on the old segment need their own entries (OBL-15). They are not drafted here. Sites 130 and 338 are drafted here with their whole walk, including the #1470 step. The draft file carries the schema id `oi-hp-adjudication/1-draft`, so that no copy of it can be read as an admissible record. The record that lands uses `oi-hp-adjudication/1`.
 
 ## 6. Recipe
 

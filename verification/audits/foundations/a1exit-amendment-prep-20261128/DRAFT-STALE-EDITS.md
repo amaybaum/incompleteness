@@ -6,7 +6,7 @@ H is not chosen, and every classification is re-checked at H by the §9 reconcil
 **PROVISIONAL**. None is adopted or applied. O-13 binds D402–D412 by their old and new sha256 at `53c6601a` ("Any
 change to the old or new bytes of D402–D412, and any further edit, needs a new owner decision", #1169 comment
 7132479512). A redraft of a P edit "may not change a replacement's claim, scope or class without a new review"
-(PREREG §9 step 3).
+(PREREG §9 step 3). The ten P edits are among the 399 ledgered splices that the owner protects: #1169 comment 7093128173 states "No change to the ledger base H `53c6601a…`, the 399 ledgered splices or any scientific conclusion is authorized", and the O-13 adoption restates that the ledger base H and the 399 ledgered splices "remain unchanged and protected", superseding only "or any scientific conclusion", for D402–D412 only. No record found supersedes the 399-splice clause. Withdrawing or re-cutting D184, D185, D255, D256, D366, D369, D375, D376, D385 or D386, and re-pinning the splices at a new H, therefore needs the owner to supersede that clause for exactly those edits. §9 step 3 provides for redrafting, not for withdrawal.
 
 **Recipe.** `python3 -I scripts/stale.py <dir> <ids> out.json` from this directory's `scripts/`, with `<dir>` holding the
 plan worktree as `wt/` and the r5 copy of `new-edit-records-D402-D412.json` as `r5/`. It finds, for each edit, the
@@ -57,7 +57,8 @@ Classes:
 
 - Withdrawals (D184, D185, D255, D256, D404–D409) remove edits and splices only. They change no `new` text that
   remains. For D404–D409 the O-13 adoption no longer applies to those edits once their site is gone. Recording the
-  withdrawal needs the owner's O-13 decision (O-6).
+  withdrawal needs the owner's O-13 decision (O-6). For D184, D185, D255 and D256, and for every P re-cut, it also
+  needs the owner to supersede the 399-splice protection for exactly those edits (O-6 (vi)).
 - Re-cuts that keep `new` byte-identical (D366, D369, D402 under (a)) change only `old` and its splice. The adopted or
   reviewed replacement text is unchanged.
 - Re-cuts that change `new` (D375, D376, D385, D386) drop one word, "finite", to keep #1607's correction. They need a

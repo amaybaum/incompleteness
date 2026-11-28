@@ -28,14 +28,16 @@ fixes no expected number.
 > **Item 7 at the base H.** Item 7 keeps its frozen statement. Its scope is `papers/*.md` and `book/*.md`. Active files
 > outside that scope that use "the sixth structural assumption" for A6 are outside item 7 (OBL-4).
 >
-> Before the candidate F is requested, the `item7` arm is run on the X predicted from the candidate, through the
-> pinned workflow or through the tool with the same arguments on a local checkout of `T_land`. Its decision is read from
-> the structured result.
+> Before the candidate F is requested, the `item7` arm is run on the X predicted from the candidate, by the tool with
+> the same arguments on a local checkout of `T_land`. Its decision is read from the structured result. A dispatch of
+> the pinned workflow for this run is a launch under the plan's trial and pre-freeze gates (AGENTS.md §A.50 item 2;
+> G-C, DP-3) and is made only under that approval. The local run needs none.
 >
 > 1. **PASS.** Item 7 is checked as frozen. The `item7` arm is the plan's mandatory check for item 7. `item7-amended`
 >    is not adopted and no trial claims it.
-> 2. **Not PASS, with every finding a line whose count or pointer the ledger lists as a false positive, or a W1 line
->    recorded at T1′.** Item 7 as frozen cannot pass as written. The restatement `item7-amended` (`terms --commit X
+> 2. **Not PASS, with every finding a line whose count or pointer the ledger lists as a false positive, or a line
+>    that a W1 rule re-derived at H (the allow root, R-6) accepts as a legitimate count of the bijection's
+>    properties.** Item 7 as frozen cannot pass as written. The restatement `item7-amended` (`terms --commit X
 >    --base H --ledger F:ledger.json --check item7 --final`, `checks.item7` as in R6.PLAN.18) is put to the owner with
 >    its own preregistered text and the independent review OBL-5 requires. Until the owner adopts it, no trial claims
 >    item 7, and F is not requested.

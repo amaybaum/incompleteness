@@ -1,6 +1,6 @@
 {
  "_PROVISIONAL": "Draft site entries for hp.json (R6.HP.4), for the sites whose region changes on a first-parent merge after 53c6601a, computed at main 9be526b6 by an independent restatement of the R6.HP.2 walk. Not a record: no author, no review, not admitted. Steps on E..53c6601a are included for each site because R6.HP.6 compares the whole walk. Every PENDING value waits on the final H, the re-based ledger or the reviewer.",
- "schema": "oi-hp-adjudication/1",
+ "schema": "oi-hp-adjudication/1-draft",
  "sites": [
   {
    "site_id": "PENDING-site-id (site-map index 87: book/The-Incompleteness-of-Observation-FULL.md line 2451 at E)",

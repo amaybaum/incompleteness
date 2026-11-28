@@ -52,12 +52,21 @@ The procedure of §9 is run at H. Its record lists, for each edit:
 - edits whose `old` occurs exactly once at H and whose bytes are unchanged: carried, with their splice re-pinned;
 - edits whose `old` no longer occurs at H: redrafted from H by the rule of §9 step 3, or withdrawn where the site
   already carries the corrected statement, each with its reason and the commit on `main` that changed the site;
-- every changed splice, with an explicit explanation (owner, #1169 comment 7074829849).
+- every changed splice, with an explicit explanation (owner, #1169 comment 7074829849);
+- every ledgered path, corpus or not, that changed on E..H, with the merge that changed it.
+
+The owner's decision of #1169 comment 7093128173 states "No change to the ledger base H `53c6601a…`, the 399 ledgered
+splices or any scientific conclusion is authorized"; the O-13 adoption (#1169 comment 7132479512) restates that the
+ledger base H and the 399 ledgered splices "remain unchanged and protected". Re-pinning the 399 splices at the new H,
+and withdrawing or re-cutting any of them, applies only after an owner decision that supersedes that clause for
+exactly those edits. §9 step 3 provides for redrafting, not for withdrawal. [NOTE: PENDING-O-6.]
 
 Drafting measurement at `main` `9be526b6` (provisional; H is later): `old` absent for D184, D185, D255, D256, D366,
 D369, D375, D376, D385 and D386, and for D402 and D404–D409; corpus-changing first-parent merges since `53c6601a`:
-#1560, #1580, #1582, #1589, #1591, #1606, #1607. [NOTE: D402 and D404–D409 are sites rewritten by #1589 and #1591;
-PENDING-O-6.]
+#1560, #1580, #1582, #1589, #1591, #1606, #1607. Ledgered paths outside the corpus changed on the same range:
+`AGENTS.md` in #1552, #1553, #1554, #1566, #1599, #1600, #1610, #1615 and #1633, and
+`verification/lean/edge_rigidity_probe.py` in #1578; every affected `old` still occurs once. DR-3's control-only witness
+`AGENTS.md` is taken at H. [NOTE: D402 and D404–D409 are sites rewritten by #1589 and #1591; PENDING-O-6, O-14.]
 
 ### 32.3 The configuration
 
