@@ -1,0 +1,1500 @@
+[
+ {
+  "id": "A10r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A11r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A1r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A2r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A3r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A4r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A5r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A6r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A7r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A8r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "A9r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "CHAIN-REFUSAL",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "G1",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "G2",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "G3",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "K1-GRAPH",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "L1",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "L2",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "L3",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "L4",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "M7",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "M8",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "M9",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N-W",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N10",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N11",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N12",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N13",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N14",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N15",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N16",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N16-file",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N17",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N18",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N18-record",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N3",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N3-config-route",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N4",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N5",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N6",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N7",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N8",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "N9",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "R18",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "R19",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "REP-BUILD",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": [
+   "not-run: live REP-BUILD is due at the candidate F (Amendment 11); the three tool-acceptance fixture cases passed"
+  ]
+ },
+ {
+  "id": "REPRO-DOUBLE",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "FAIL",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "raw-evidence-missing: double-run record: case record-1",
+   "raw-evidence-missing: double-run coverage: case coverage-1",
+   "raw-evidence-missing: double-run terms: case terms-1",
+   "raw-evidence-missing: double-run execution: case execution-1",
+   "raw-evidence-missing: double-run synthetic: case synthetic-1",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "RT-A",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-C",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-D",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-D-gr58",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-DR",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-DR3W",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-E",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-H0",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-I7",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-I7A",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "FAIL",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "declarative-mismatch",
+   "status-actual-inconsistent"
+  ],
+  "details": [
+   "declarative-mismatch: case 'at X_rep (R6.EVID.8)' does not bind the fixed RT-I7A operands: the item7 candidate scan does not retain the complete H-ledger read scope",
+   "declarative-mismatch: case 'at X_rep (R6.EVID.8)': invariant representative_candidate does not hold (None)",
+   "declarative-mismatch: case 'at X_rep (R6.EVID.8)': invariant scanned_paths_within does not hold (None)",
+   "declarative-mismatch: case 'restored' does not bind the fixed RT-I7A operands: the item7 candidate scan does not retain the complete H-ledger read scope",
+   "declarative-mismatch: case 'restored' differs from the actual fixed clean scan",
+   "status-actual-inconsistent: runner PASS, the gate does not hold"
+  ]
+ },
+ {
+  "id": "RT-L",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-L2",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": [
+   "not-run: real drift and reconciliation are due at the retirement landing"
+  ]
+ },
+ {
+  "id": "RT-O9",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-O9-L2",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": [
+   "not-run: real drift and reconciliation are due at the retirement landing"
+  ]
+ },
+ {
+  "id": "RT-T",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-T0",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "RT-X",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-1",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-10",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-11",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-12",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-13",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-14",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-2",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": null,
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-2a",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-2b",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-2c",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-3",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-4",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-5",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-56",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-57a",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-57b",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-57c",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-57d",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58a-f",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58g",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58h",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58i",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58j",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-58k",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-6",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-7",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "FAIL",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case 'item7-literal profile': classes_exact items = ['item7-literal-match', 'record-invalid'], expected ['item7-literal-match']",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "S11-8",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S11-9",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "S1r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "FAIL",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "declarative-mismatch",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case '': outcome 'FAIL', expected 'REVIEW_REQUIRED'",
+   "declarative-mismatch: case '': exit 20, expected 10",
+   "declarative-mismatch: case '': classes_exact items = ['record-invalid', 'rule-fingerprint-mismatch', 'rule-stale', 'unclassified'], expected ['rule-fingerprint-mismatch']",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "S2r",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V1",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V10",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V11",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V12",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V13",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V14",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V15",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V16",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V17",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V18",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V19",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V2",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V20",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V21",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V22",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V23",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V24",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V25",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V26",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V27",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V27-glossary",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V3",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V3-countercontrol",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "FAIL",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [
+   "declarative-mismatch",
+   "raw-evidence-missing",
+   "status-not-allowed"
+  ],
+  "details": [
+   "declarative-mismatch: case '': outcome 'ERROR', expected 'FAIL'",
+   "declarative-mismatch: case '': exit 65, expected 20",
+   "raw-evidence-missing: case '': invariant {\"each_listed_line\": \"the 95 retired lines of sec. 0.3\", \"has\": {\"class\": \"unclassified\"}} not attested",
+   "raw-evidence-missing: case '': invariant retired_lines_count not attested",
+   "status-not-allowed: FAIL not allowed"
+  ]
+ },
+ {
+  "id": "V4",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V5",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V6",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V7a",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V7b",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V7c",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "V9",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB1",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB10",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB11",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB12",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB13",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB14",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB15",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB2",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB3",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB4",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB5",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB6",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB7",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB8",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "WB9",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-conformance"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "X1",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "Y8",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "Z9-STAGED",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "purity"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "Z9g",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "Z9h",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "PASS",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ },
+ {
+  "id": "item11-T1p",
+  "status_without_fixture": "FAIL",
+  "status_with_fixture": "NOT RUN",
+  "fixture_records": [
+   "a1-controls"
+  ],
+  "findings": [],
+  "details": []
+ }
+]
