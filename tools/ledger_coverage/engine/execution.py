@@ -726,7 +726,26 @@ def _trial_hp_site(ctx, cv, st, X, L):
         rec.update(outcome='not-established')
         return rec
     bound = (cv.hp_records.get(st.site['site_id']) or {}).get('context')
-    rec.update(outcome='not-established' if bound else 'kept')
+    if not bound:
+        rec.update(outcome='kept')
+        return rec
+    # a bound context (R6.HP.4 `context`, amendment 12 D2): its hashes were checked against the walk at X (they are
+    # E..H facts M cannot change); the site's context and, for a LIST or TABLE site, its structure at its located
+    # position equal those at X, or a context adjudication of op B's last segment matches the change; otherwise the
+    # HP adjudication does not hold
+    n, p = len(st.block), ol[0]
+    s = st.site
+    eff = set(s['effects'])
+    cx, cl = util.context_hash_block(fx.lines, st.start, st.start + n), util.context_hash_block(fl.lines, p, p + n)
+    sx, sl = ctx.indicators.structure(eff, fx.lines, st.start), ctx.indicators.structure(eff, fl.lines, p)
+    if cx == cl and sx == sl:
+        rec.update(outcome='kept')
+        return rec
+    seg = (cv.segments[-1] if cv.segments else {}).get('name')
+    adj = [a for a in cv.context_adj if a.get('site_id') == s['site_id'] and a.get('segment') == seg
+           and a.get('from_context_sha256') == cx and a.get('to_context_sha256') == cl
+           and (sx is None or (a.get('from_structure_sha256') == sx and a.get('to_structure_sha256') == sl))]
+    rec.update(outcome='kept' if adj else 'does-not-hold')
     return rec
 
 
@@ -809,6 +828,87 @@ def trial_landing(ex):
         return None, str(exc)
 
 
+def _image_lines(data, off, n):
+    # the full lines of `data` that hold the n bytes at `off` (the line holding `off` for an empty image), without
+    # the last line's terminating LF
+    a = data.rfind(b'\n', 0, off) + 1
+    e = data.find(b'\n', off + max(n - 1, 0))
+    return data[a:len(data) if e < 0 else e]
+
+
+def _landing_images(ex, L, path, splices):
+    # {splice id: (offset at the landing, image bytes)} of a ledgered path's splices at their M-translated offsets
+    # (R6.TREE.12, R6.TREE.13), or None when no composition exists for the path
+    repo = ex.repo
+    h, m, c = (repo.blob_id(t, path) for t in (ex.H, ex.M, ex.C))
+    if not (c != h and m != h and c != m):
+        # no conflict at the path: the landing takes C's blob, and the images sit at their translated offsets at C
+        x = repo.read(ex.C, path) or b''
+        ss = sorted(splices, key=lambda s: (s['start'], s['end']))
+        return {sp['id']: (sg.translate(sp['start'], [o for o in ss if o is not sp]), sp['new_bytes']) for sp in ss}
+    comp, placed = ex.composition(path, splices)
+    if comp is None:
+        return None
+    out, shift = {}, 0
+    for pc in sorted(placed, key=lambda q: q[1]):
+        sp, a, e = pc[0], pc[1], pc[2]
+        new = pc[3] if len(pc) > 3 else sp['new_bytes']
+        out[sp['id']] = (a + shift, new)
+        shift += len(new) - (e - a)
+    return out
+
+
+def trial_postconditions(ex, L):
+    # [(item, paths)] of R6.TREE.9's postconditions other than the pins, evaluated on the landing for the ledgered
+    # paths (R6.RECON.23 (b)): each splice's image at its M-translated offset, the retained edits, the Lean code
+    # against M's (the composition adds no code), and mirror identity in the relational form of the trial
+    led = ex.ledger
+    repo = ex.repo
+    by_file = {}
+    for sp in led['splices']:
+        by_file.setdefault(sp['file'], []).append(sp)
+    out = []
+    at_x, at_l = {}, {}
+    for path, sps in sorted(by_file.items()):
+        x = repo.read(ex.C, path) or b''
+        lb = repo.read(L, path) or b''
+        ss = sorted(sps, key=lambda s: (s['start'], s['end']))
+        imgs = _landing_images(ex, L, path, sps)
+        for sp in ss:
+            t = sg.translate(sp['start'], [o for o in ss if o is not sp])
+            at_x[sp['id']] = _image_lines(x, t, len(sp['new_bytes']))
+            if imgs is None or sp['id'] not in imgs:
+                at_l[sp['id']] = None
+                continue
+            off, new = imgs[sp['id']]
+            at_l[sp['id']] = _image_lines(lb, off, len(new))
+            if lb[off:off + len(new)] != new:
+                out.append((oc.make_item('RET', 'unauthorized-edit', '%s@%s' % (sp['id'], path), None,
+                                         {'splice': sp['id']}, file=path, splice=sp['id']), [path]))
+    rl = Execution(ex.ctx, ex.H, L, led)
+    rl.retained(L)
+    for i in rl.items:
+        out.append((i, [i.get('file') or i['subject']]))
+    for path in led['files']:
+        if path.endswith('.lean'):
+            m = (repo.read(ex.M, path) or b'').decode('utf-8', 'replace')
+            lt = (repo.read(L, path) or b'').decode('utf-8', 'replace')
+            if comment_strip(m) != comment_strip(lt):
+                out.append((oc.make_item('RET', 'lean-code-change', path, None,
+                                         {'m': util.sha256(m), 'l': util.sha256(lt), 'tree': 'landing'}, file=path),
+                            [path]))
+    files = {s['id']: s['file'] for s in led['splices']}
+    for mi in led['mirrors']:
+        a, b = mi['id'], mi['mirror_of']
+        if a not in at_x or b not in at_x or at_x[a] != at_x[b]:
+            continue  # a pair already different at X gives no item here (op C reports it at X)
+        if at_l.get(a) is None or at_l.get(b) is None or at_l[a] != at_l[b]:
+            out.append((oc.make_item('RET', 'mirror-mismatch', a, None, {'mirror_of': b, 'tree': 'landing'},
+                                     why='the mirror pair\'s image lines are identical at X and differ at the landing',
+                                     files=sorted({files[a], files[b]})), sorted({files[a], files[b]})))
+    return out
+
+
 def trial(ex, review, deny, hit_records=(), pin_rules=None, coverage=None):
     # The trial of one op C run with M, after its main role. Adds its items to ex.trial_items and the condition
     # `reconciled-state` to every drifted path's disposition while a new finding stands; returns the trial report.
@@ -841,8 +941,11 @@ def trial(ex, review, deny, hit_records=(), pin_rules=None, coverage=None):
             meaning = coverage.site_out[sid]['meaning_context']
             cls = 'context-meaning-unverified' if meaning or r['outcome'] == 'not-established' \
                 else 'context-structure-changed'
-        if cls is None:
-            continue
+        elif cls is None:
+            # the route table's row "op B site verdict at X" for every tracked site, whatever depends on it: a
+            # position not established is FAIL context-meaning-unverified; a located site whose region bytes differ
+            # is resolved anew, and op B's search gives a changed site line the class unauthorized-change
+            cls = 'context-meaning-unverified' if r['outcome'] == 'not-established' else 'unauthorized-change'
         item = oc.make_item('TERMS', cls, sid, None, {'site': sid, 'tree': 'landing'}, file=r['file'],
                             line=r['l_line'] or r['x_line'],
                             why='the site verdict of op B at X does not carry over to the landing')
@@ -882,6 +985,19 @@ def trial(ex, review, deny, hit_records=(), pin_rules=None, coverage=None):
                 # a pin item lies in its check file: a change to its target makes it run-level (R6.RECON.23)
                 path = i.get('file') or i['subject']
                 (hit_paths.add(path) if path in drifted else run_level.append(path))
+    # the other postconditions op C evaluates at X (R6.TREE.9), anew at the landing for the ledgered paths: each
+    # splice's image at its M-translated offset, the retained edits, the Lean code, and mirror identity (the
+    # relational form: a pair whose image lines are identical at X and differ at the landing); an item at the
+    # landing that X does not have is new
+    have = {(i['class'], i['subject'], i['fingerprint']) for i in ex.items}
+    for i, paths in trial_postconditions(ex, L):
+        if (i['class'], i['subject'], i['fingerprint']) in have:
+            continue
+        i = dict(i, tree='landing')
+        ex.trial_items.append(i)
+        out_new.append({'subject': i['subject'], 'class': i['class'], 'resolution_validity': None})
+        for path in paths:
+            (hit_paths.add(path) if path in drifted and i['class'] != 'mirror-mismatch' else run_level.append(path))
     report['new'] = out_new
     if run_level:
         ex.trial_items.append(oc.make_item('MAIN', 'base-drift', trial_condition, None, {'paths': sorted(drifted)},

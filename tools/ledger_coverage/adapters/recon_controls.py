@@ -29,7 +29,7 @@ C_TEXT = '# heading three\n\nplain corpus text.\n'
 
 class World:
     def __init__(self, a_text=ce.base_text, b_text=B_TEXT, two=True, three=False, earlier=None, extra=None,
-                 sites=None, splice=('beta line two', 'beta line second')):
+                 sites=None, splice=('beta line two', 'beta line second'), mirror=False):
         self.w = ce.World(earlier if earlier is not None else a_text, sites=sites,
                           extra=dict({B: b_text.encode(), C_PATH: C_TEXT.encode()}, **(extra or {})))
         self.repo = self.w.repo
@@ -40,10 +40,16 @@ class World:
         if two:
             sb = b_text.index('omega row two')
             sps.append((B, sb, sb + len('omega row two'), 'omega row second'))
+        if mirror:
+            # B mirrors A's splice: the same old and new bytes in B's copy of the line (R6.PIPE.12, `mirror_of`)
+            sb = b_text.index(splice[0])
+            sps.append((B, sb, sb + len(splice[0]), splice[1]))
         if three:
             sc = C_TEXT.index('plain corpus')
             sps.append((C_PATH, sc, sc + len('plain corpus'), 'plain ledgered'))
         self.led = ce.ledger(self.H, sps, self.repo)
+        if mirror:
+            self.led['mirrors'] = [{'id': 'S2', 'mirror_of': 'S1'}]
         # the ledger's edit list: one entry per splice, so a scientific effect can name an edit id
         self.led['raw']['edits'] = [{'id': s['id'], 'file': s['file'], 'new': s['new']} for s in self.led['splices']]
         ch = {}
@@ -472,11 +478,10 @@ def overlap_controls(cap, out):
 
 
 
-# RECON-TRIAL (R6.RECON.23, R6.RECON.21): the reconciled-state trial over the in-memory landing. The routes the
-# engine's trial evaluates (deny matches, review hits, hit classifications, allow rules, pin postconditions) are
-# built; the cases of site holds, op B verdicts, HP adjudications, context adjudications and mirror identity are not
-# (the trial does not evaluate those routes), so the row records FAIL with them named.
-TRIAL_NOT_BUILT = (4, 25)
+# RECON-TRIAL (R6.RECON.23, R6.RECON.21): the reconciled-state trial over the in-memory landing, every route of
+# R6.RECON.23's table (amendment 12 D1 and D2 for cases 4 and 25). A case not built is named here and the row
+# records FAIL.
+TRIAL_NOT_BUILT = ()
 ZETA = 'zeta is named here.'
 PIN_PY = 'tools/check.py'
 PIN_RULES = {'min_len': 20, 'skip_prefixes': [], 'ok': []}
@@ -500,7 +505,9 @@ def trial_controls(cap, out):
         name_last(cap, TRIAL[n - 1], **bindings)
         return docs[n]
 
-    eps = ('epsilon closing line.', 'epsilon closing line, edited on main.')
+    # M's change in the positive cases adds a paragraph after the last line and edits no tracked site's line (a
+    # site line M edits is a site whose op B verdict does not carry over, R6.RECON.23's route table)
+    eps = ('epsilon closing line.', 'epsilon closing line.\n\nan added plain row on main.')
     # 1: two drifted ledgered paths, M's changes match no profile (positive)
     w = World()
     run(1, w, w.main({A: eps, B: ('final row three.', 'final row three, edited on main.')}), paths=(A, B))
@@ -519,6 +526,9 @@ def trial_controls(cap, out):
     run(28, wp, wp.main({A: eps}), pin_rules=PIN_RULES)
     # 7: RT-L2's drift state with every drifted path covered by an applying record and the trial failing
     run(7, w, M2)
+    # 4: a mirror pair (B's splice mirrors A's); M edits A's image line outside the splice and leaves B's
+    wm = World(two=False, b_text=ce.base_text, mirror=True)
+    run(4, wm, wm.main({A: ('beta line two stands here.', 'beta line two stands here, edited on main.')}))
     # 8: an unresolved finding at X on a line that M moves
     w8 = World(a_text=_with(ce.base_text, 'epsilon closing line.', 'epsilon closing line, with zeta.'), two=False)
     run(8, w8, w8.main({A: ('delta line four stands here.', 'inserted line.\n\ndelta line four stands here.')}))
@@ -620,7 +630,7 @@ def trial_controls(cap, out):
     hp_line = 'delta line four, with zeta, stands here.'
     hp_h = _with(hp_e, 'delta line four stands here.', hp_line)
 
-    def hp_world(two=False):
+    def hp_world(two=False, context=False):
         w = World(a_text=hp_h, earlier=hp_e, two=two)
         cv0 = w.coverage()
         st = next(x for x in cv0.states if x.hp)
@@ -630,13 +640,26 @@ def trial_controls(cap, out):
                'author': 'control', 'hit_classifications': [{'line_sha256': util.sha256(hp_line),
                                                               'profiles': ['np-review']}],
                '_ref': {'path': 'records/hp.json', 'blob_sha256': '0' * 64}}
+        if context:
+            # R6.HP.4 `context` (amendment 12, D2): the site's context hash at the pin and at H, with a statement
+            lh = w.ctx.ft(w.H, A).lines
+            i = w.ctx.ft(w.H, A).occurrences(st.block)[0]
+            rec['context'] = {'from_context_sha256': st.site['pin_context_sha256'],
+                              'to_context_sha256': util.context_hash_block(lh, i, i + len(st.block)),
+                              'statement': 'control: the qualification is still stated'}
         return w, [rec]
     wh1, hp1 = hp_world()
     sentence_edit = ('gamma line three stands here,', 'gamma line three, edited, stands here,')
     # 14 without hit_classifications, so that only the site's own route decides it
     run(14, wh1, wh1.main({A: sentence_edit}), hp=[dict(hp1[0], hit_classifications=[])])
     run(32, wh1, wh1.main({A: sentence_edit}), hp=hp1)
-    run(17, wh1, wh1.main({A: ('epsilon closing line.', 'epsilon closing line, edited on main.')}), hp=hp1)
+    # 17 and 25: the HP adjudication binds the site's context (its pin and H context hashes)
+    whc, hpc = hp_world(context=True)
+    run(17, whc, whc.main({A: eps}), hp=hpc)
+    # 25: M inserts a paragraph between the HP site's region and the line below it: the site's line is kept intact
+    # and located, and its context hash at the landing differs from that at X
+    run(25, whc, whc.main({A: ('epsilon closing line.', 'an inserted row on main.\n\nepsilon closing line.')}),
+        hp=hpc)
     run(27, wh1, wh1.main({A: ('epsilon closing line.', 'epsilon closing line.\n\n' + hp_line)}), hp=hp1)
     wh2, hp2 = hp_world(two=True)
     run(26, wh2, wh2.main({B: ('final row three.', 'final row three, edited on main.')}), paths=(B,), hp=hp2)
@@ -662,6 +685,10 @@ def trial_controls(cap, out):
         13: 'reconciled-state' in failed_any(docs[13]) and validity(docs[13], 'does-not-hold', 'unclassified', original),
         24: 'context-meaning-unverified' in classes(docs[24]) and validity(docs[24], 'not-established'),
     }
+    held[4] = 'reconciled-state' in failed_any(docs[4]) and 'base-drift' in classes(docs[4]) and \
+        'mirror-mismatch' in classes(docs[4]) and any(
+            i['class'] == 'base-drift' and i['subject'] == exmod.trial_condition and A in (i.get('paths') or [])
+            for i in docs[4].get('items') or [])
     for n in (2, 3, 5, 6, 29):
         held[n] = 'reconciled-state' in failed_any(docs[n]) and 'base-drift' in classes(docs[n])
     for n in (9, 20, 31):
@@ -675,11 +702,14 @@ def trial_controls(cap, out):
         validity(docs[18], 'does-not-hold')
     for n in (17, 26):
         held[n] = clean(docs[n])
+    held[25] = 'reconciled-state' in failed_any(docs[25]) and 'base-drift' in classes(docs[25]) and \
+        validity(docs[25], 'does-not-hold')
     held[27] = 'reconciled-state' in failed_any(docs[27]) and 'base-drift' in classes(docs[27]) and \
         validity(docs[27], 'does-not-hold')
     for n in (14, 19, 23, 32):
         held[n] = 'context-meaning-unverified' in classes(docs[n]) and validity(docs[n], 'not-established')
-    out['RECON-TRIAL'] = False  # the cases of TRIAL_NOT_BUILT are not built
+    out['RECON-TRIAL'] = not TRIAL_NOT_BUILT and sorted(held) == list(range(1, len(TRIAL) + 1)) and \
+        all(held.values())
     out['_RECON-TRIAL'] = {'built_cases_hold': all(held.values()), 'held': held, 'not_built': list(TRIAL_NOT_BUILT),
                            'failed': {n: failed_any(d) for n, d in docs.items()},
                            'classes': {n: classes(d) for n, d in docs.items()}}

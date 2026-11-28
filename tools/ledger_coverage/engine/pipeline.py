@@ -307,6 +307,14 @@ class Coverage:
                           file=st.file, line=s['pin_lineno'], steps=len(steps))
             else:
                 cls, why = check_hp_record(rec, s, steps)
+                if not cls and 'context' in rec:
+                    # R6.HP.4 `context` (amendment 12, D2): both hashes equal the walk's pin and H context hashes
+                    # exactly (R6.HP.13, R6.HP.14)
+                    lh = ctx.ft(seg['to'], st.file).lines
+                    h_ctx = util.context_hash_block(lh, st.start, st.start + len(region)) if region else None
+                    c = rec['context']
+                    if c['from_context_sha256'] != s['pin_context_sha256'] or c['to_context_sha256'] != h_ctx:
+                        cls, why = 'provenance-mismatch', 'context: a bound context hash differs from the walk'
                 if cls:
                     st.adjudicated = False
                     self.item('HP', cls, s['site_id'], name, {'why': why}, file=st.file, line=s['pin_lineno'],
@@ -521,7 +529,27 @@ def check_hp_record(rec, site, steps):
                 return 'provenance-mismatch', 'step %s: %s differs' % (b['position'], k)
     if not rec.get('semantic_classification') or not rec.get('author'):
         return 'record-invalid', 'semantic classification or author missing'
+    if 'context' in rec:
+        why = hp_context_problem(rec['context'])
+        if why:
+            return 'record-invalid', why
     return None, None
+
+
+hp_context_keys = ('from_context_sha256', 'to_context_sha256', 'statement')
+
+
+def hp_context_problem(c):
+    # R6.HP.4 `context`, strictly parsed (amendment 12, D2, following R6.CTX.7): exactly the three keys, each hash
+    # 64 lowercase hex, the statement a non-empty string; otherwise the record is record-invalid
+    if not isinstance(c, dict) or set(c) != set(hp_context_keys):
+        return 'context: the keys must be exactly %s' % ', '.join(hp_context_keys)
+    for k in hp_context_keys[:2]:
+        if not isinstance(c[k], str) or not re.fullmatch(r'[0-9a-f]{64}', c[k]):
+            return 'context: %s is not a sha256' % k
+    if not isinstance(c['statement'], str) or not c['statement'].strip():
+        return 'context: statement is not a non-empty string'
+    return None
 
 
 def check_hp_shared(rec, so, st, ft):
