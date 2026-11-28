@@ -299,7 +299,7 @@ def category3(a, repo, cfg, loaded, H, M, led, recon, route_cands, ex, result, r
         def explicit_at(ref):
             for r_ in recon:
                 if r_.get('_ref') == {'path': (ref or {}).get('path'), 'blob_sha256': (ref or {}).get('blob_sha256')}:
-                    return {k: v for k, v in r_.items() if k not in ('_ref', '_source')}
+                    return {k: v for k, v in r_.items() if k not in ('_ref', '_source', '_review')}
             return None
         # a record the run reads explicitly resolves a review naming it (r9 Amendment 1 A1.4, A1.5). Needed, not
         # defensive: in a control-harness run there is no F root, so a record the configuration cites is outside R*
@@ -1663,8 +1663,12 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
             side += d.get('classes', [])
             record_refs[r['path']] = r['blob_sha256']
         else:
+            # the review the chain lint accepted travels with the record (R6.RECON.24's resolution confirmation)
+            revs = [rv for _sha, (_p, rv) in sorted(loaded.store.by_sha.items()) if isinstance(rv, dict)
+                    and rv.get('schema') == rec.review_schema and rv.get('kind', 'review') == 'review'
+                    and rv.get('reviewed') == {'path': r['path'], 'blob_sha256': r['blob_sha256']}]
             recon.append(dict(d, _ref={'path': r['path'], 'blob_sha256': r['blob_sha256']},
-                              _source=loaded.ref['commit']))
+                              _source=loaded.ref['commit'], _review=revs[0] if len(revs) == 1 else None))
     # the --classify records (sec. 22): a reconciliation record reaches the run only by the post-freeze route of
     # R6.RECON.2; a review record is never a primary record; in the control harness every other record kind is
     # linted at its record commit (OBL-28 C-29)

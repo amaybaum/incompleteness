@@ -357,7 +357,9 @@ class Execution:
                                   detail='scientific_effect: %s' % '; '.join(form))
                 conflict = rc.path_conflicts(self.repo, self.ctx, self.H, M, path, self.ledger, retained.get(path, ())) \
                     if path in (self.ledger.get('files') or {}) or path in retained else []
-                disp = {'path': path, 'disposition': 'reconciled' if rec else 'base-drift',
+                # R6.RECON.22, R6.RECON.24: an applying entry of a category-2 path applies through its resolutions
+                disp = {'path': path, 'disposition': ('reconciled-resolved' if conflict else 'reconciled') if rec
+                        else 'base-drift',
                         'category': 2 if conflict else 1,
                         'record': (rec or {}).get('_ref'), 'failed': [e['failed'] for e in ev],
                         'conflicts': conflict}
@@ -436,6 +438,29 @@ class Execution:
                     return dict(e, _ref=r.get('_ref')), evs
         return None, evs
 
+    def resolved_splices(self, path):
+        """{splice id: (start_M, end_M, bytes)} of the applying entry's resolutions for a category-2 path
+        (R6.RECON.24), read from the main role's assessment; {} without one."""
+        a = (getattr(self, 'assessment', None) or {}).get(path) or {}
+        e = a.get('applies')
+        if not e or not e.get('resolutions'):
+            return {}
+        h, m = self.repo.read(self.H, path) or b'', self.repo.read(self.M, path) or b''
+        sps = [s for s in self.ledger['splices'] if s['file'] == path]
+        corpus = self.ctx is not None and getattr(self.ctx, 'in_corpus', None) is not None and self.ctx.in_corpus(path)
+        win = rc.context_windows(h, sps, corpus, rc.file_sentences(self.ctx, self.H, path) if corpus else None)
+        chk = rc.resolutions_check(h, m, sps, win, e['resolutions'])
+        return chk['resolved'] if not chk['form'] and not chk['rc14'] else {}
+
+    def composition(self, path, splices):
+        """The composition of R6.TREE.12 for a ledgered path: the resolved composition for a path with an applying
+        category-2 resolution, otherwise M's bytes with the splices at their M-translated offsets."""
+        resolved = self.resolved_splices(path)
+        if resolved:
+            comp, pieces = rc.resolved_compose(self.repo, self.H, self.M, path, splices, resolved)
+            return comp, pieces
+        return rc.compose(self.repo, self.H, self.M, path, splices)
+
     def landing(self, generated_rx=None):
         L, M, C = self.L, self.M, self.C
         ps = self.repo.parents(L)
@@ -471,7 +496,7 @@ class Execution:
                 if path in led['files']:
                     # S6: the composition is evaluated for every path, with or without a record; a record's l is
                     # only a prediction checked against it
-                    comp, _ = rc.compose(self.repo, self.H, M, path, by_file.get(path, []))
+                    comp, _ = self.composition(path, by_file.get(path, []))
                     comp_id = rc.blob_id_of(comp) if comp is not None else None
                     self.compositions.append({'path': path, 'composed_blob': comp_id, 'l': l})
                     recs = [(r, e) for r in self.reconciliations for e in r.get('paths', []) if e.get('path') == path]
@@ -492,8 +517,10 @@ class LandingCompositionError(ValueError):
     """The ledgered landing has no verified byte composition."""
 
 
-def compose_landing(repo, H, M, C, ledger, overlay):
-    """Build an in-memory landing, or refuse a ledgered conflict without a verified composition."""
+def compose_landing(repo, H, M, C, ledger, overlay, composition=None):
+    """Build an in-memory landing, or refuse a ledgered conflict without a verified composition. `composition`
+    (path, splices) -> (bytes or None, why) replaces the plain composition (the resolved composition of a path with an
+    applying category-2 resolution, Execution.composition)."""
     hp, mp, cp = repo.paths(H), repo.paths(M), repo.paths(C)
     changes = {}
     by_file = {}
@@ -505,7 +532,7 @@ def compose_landing(repo, H, M, C, ledger, overlay):
             changes[path] = repo.read(C, path)
         elif c != h and m != h and c != m:
             if path in ledger['files']:
-                want, why = rc.compose(repo, H, M, path, by_file.get(path, []))
+                want, why = (composition or (lambda p_, s_: rc.compose(repo, H, M, p_, s_)))(path, by_file.get(path, []))
                 if want is None:
                     raise LandingCompositionError('%s: %s' % (path, why))
                 changes[path] = want

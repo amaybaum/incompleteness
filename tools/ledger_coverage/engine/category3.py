@@ -104,7 +104,7 @@ def findings_of_records(records, schemas, record_at=lambda ref: None, revision=N
     # Cumulative.findings.
     out = []
     for r in records:
-        doc = {k: v for k, v in r.items() if k not in ('_ref', '_source')}
+        doc = {k: v for k, v in r.items() if k not in ('_ref', '_source', '_review')}
         if r.get('schema') == fd.review_schema:
             # an explicitly read review record carries second-kind findings like a scanned one
             out += second_kind_findings(doc, r.get('_ref') or {}, record_at,
@@ -1289,7 +1289,7 @@ def replay_rev_admission(repo, f, m, rev, X, cfg, loaded, cref, pinned_doc, ledg
         raise ReplayFailure('the run\'s REV %s does not replay under the post-freeze route: the replayed admitted records %s '
                             'differ from those its landed result records %s%s'
                             % (rev, sorted(got), sorted(landed_admitted), ('; ' + why[0]) if why else ''))
-    return {(r['_ref']['path'], r['_ref']['blob_sha256']): {k: v for k, v in r.items() if k not in ('_ref', '_source')}
+    return {(r['_ref']['path'], r['_ref']['blob_sha256']): {k: v for k, v in r.items() if k not in ('_ref', '_source', '_review')}
             for r in admitted}
 
 

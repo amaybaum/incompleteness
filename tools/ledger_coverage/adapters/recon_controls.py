@@ -8,6 +8,7 @@ objects (oi-reconciliation/2) with the writer's scientific effect. The stage's i
 retained as the case's result. Cases the tool revision cannot evaluate yet are not built and are named in the record;
 their rows record FAIL.
 """
+import base64
 import copy
 from types import SimpleNamespace
 
@@ -60,6 +61,10 @@ class World:
     def record(self, M, path, effect=None):
         return rcmod.draft(self.repo, self.ctx, self.H, M, self.X, self.led, path,
                            scientific_effect=copy.deepcopy(effect or EFFECT))
+
+    def record_resolved(self, M, path, resolutions, effect):
+        return rcmod.draft(self.repo, self.ctx, self.H, M, self.X, self.led, path,
+                           scientific_effect=copy.deepcopy(effect), resolutions=resolutions)
 
     def retain(self, text, line):
         site = '%s:%d@%s' % (A, line, self.w.pin[:8])
@@ -313,11 +318,119 @@ def recon_controls(cap):
 
     # RECON-SCI runs as op C runs through the post-freeze route in postfreeze_controls.py
 
-    # RECON-TRIAL and RECON-OVERLAP need the reconciled-state trial and resolutions, which this tool revision does
-    # not implement yet: recorded FAIL with no evidence. RECON-BLOCK runs as op C runs in postfreeze_controls.py.
+    # RECON-BLOCK runs as op C runs in postfreeze_controls.py.
+    overlap_controls(cap, out)
     out['RECON-TRIAL'] = False
-    out['RECON-OVERLAP'] = False
     return out
+
+
+# RECON-OVERLAP (R6.RECON.24, R6.TREE.12): the category-2 resolution route, with the resolution schema of amendment 6
+OVERLAP_SPLICE_LINE = 'beta line two stands here.\n'
+OVERLAP_RESOLVED = b'beta line second stands here.\n'
+
+
+def review_of(record, confirm=True, cover=True):
+    """The review document a run reads with `record`: every item accepted, each resolution item with `confirms` equal
+    to the resolution's window and resolved_sha256 (unless `confirm` is false), or absent (unless `cover`)."""
+    from ledger_coverage.engine import records as rec_
+    res = {'%s:resolution:%s' % (e['path'], x['splice']): x for e in record['paths'] for x in e.get('resolutions') or []}
+    verdicts = []
+    for i in rec_.item_ids(record):
+        if i in res and not cover:
+            continue
+        v = {'item': i, 'verdict': 'accept', 'reason': 'control fixture'}
+        if i in res and confirm:
+            v['confirms'] = {k: res[i][k] for k in rcmod.confirms_fields}
+        verdicts.append(v)
+    return {'schema': rec_.review_schema, 'reviewer': 'control.reviewer', 'method': 'control: window and bytes read',
+            'verdicts': verdicts}
+
+
+def overlap_controls(cap, out):
+    sid = 'S1'
+    effect = dict(EFFECT, conclusions=[sid], assessment='control fixture: the resolution keeps the planned edit')
+
+    def resolution_record(w, M, a, e, raw, eff=effect):
+        return w.record_resolved(M, A, [(sid, a, e, raw)], eff)
+
+    def run(w, M, r, case, review=True, **kw):
+        r = copy.deepcopy(r)
+        r['_review'] = review_of(r, **kw) if review else None
+        d = w.stage(M, [r], cap, case)
+        name_last(cap, case)
+        return d
+
+    docs = {}
+    w = World(two=False)
+    # case 1: M adds the splice's old bytes elsewhere; H's context window still occurs once at M
+    M1 = w.main({A: ('epsilon closing line.', 'epsilon closing line, after beta line two.')})
+    m1 = w.repo.read(M1, A)
+    a1 = m1.index(OVERLAP_SPLICE_LINE.encode())
+    r1 = resolution_record(w, M1, a1, a1 + len(OVERLAP_SPLICE_LINE), OVERLAP_RESOLVED)
+    docs[1] = run(w, M1, r1, OVERLAP[0])
+    no_res = copy.deepcopy(r1)
+    no_res['paths'][0].pop('resolutions')
+    docs[2] = run(w, M1, no_res, OVERLAP[1])
+    docs[3] = run(w, M1, resolution_record(w, M1, a1, a1 + len(OVERLAP_SPLICE_LINE), b'beta line twa stands here.\n'),
+                  OVERLAP[2])
+    bad_l = copy.deepcopy(r1)
+    composed = m1[:a1] + OVERLAP_RESOLVED + m1[a1 + len(OVERLAP_SPLICE_LINE):]
+    other = composed.replace(b'epsilon closing', b'epsilon closinG')
+    bad_l['paths'][0].update(l=rcmod.blob_id_of(other), l_sha256=util.sha256(other))
+    docs[4] = run(w, M1, bad_l, OVERLAP[3])
+    docs[5] = run(w, M1, resolution_record(w, M1, a1 - 1, a1 + len(OVERLAP_SPLICE_LINE), b'\n' + OVERLAP_RESOLVED),
+                  OVERLAP[4])
+    # case 6: M rewrites the splice's span; the writer's window is M's line
+    M6 = w.main({A: ('beta line two stands here.', 'beta LINE two stands here.')})
+    m6 = w.repo.read(M6, A)
+    a6 = m6.index(b'beta LINE two stands here.\n')
+    r6 = resolution_record(w, M6, a6, a6 + len(OVERLAP_SPLICE_LINE), OVERLAP_RESOLVED)
+    docs[6] = run(w, M6, r6, OVERLAP[5])
+    M7 = w.main({A: ('epsilon closing line.', 'epsilon closing line.\n\nbeta LINE two stands here.')})
+    M7 = w.repo.derive(M7, {A: w.repo.read(M7, A).replace(b'beta line two stands', b'beta LINE two stands')},
+                       parents=[M7], subject='main')
+    m7 = w.repo.read(M7, A)
+    a7 = m7.index(b'beta LINE two stands here.\n')
+    docs[7] = run(w, M7, resolution_record(w, M7, a7, a7 + len(OVERLAP_SPLICE_LINE), OVERLAP_RESOLVED), OVERLAP[6])
+    # case 8: H's context window occurs twice at M; a two-line window that occurs once
+    M8 = w.main({A: ('epsilon closing line.', 'beta line two stands here.\n\nepsilon closing line.')})
+    m8 = w.repo.read(M8, A)
+    win8 = b'alpha line one stands here.\n\n' + OVERLAP_SPLICE_LINE.encode()
+    a8 = m8.index(win8)
+    docs[8] = run(w, M8, resolution_record(w, M8, a8, a8 + len(win8),
+                                           b'alpha line one stands here.\n\n' + OVERLAP_RESOLVED), OVERLAP[7])
+    docs[9] = run(w, M6, r6, OVERLAP[8], confirm=False)
+    # case 10: a conflict on a retained site's line, with a resolution offered for it
+    wr = World(two=False)
+    wr.retain('alpha line one', 3)
+    M10 = wr.main({A: ('alpha line one stands here.', 'alpha line one stands there.')})
+    r10 = wr.record(M10, A, effect)
+    m10 = wr.repo.read(M10, A)
+    a10 = m10.index(b'alpha line one stands there.\n')
+    raw10 = b'alpha line one stands here.\n'
+    r10['paths'][0]['resolutions'] = [{'splice': 'retained-fixture', 'start_M': a10, 'end_M': a10 + len(raw10) + 1,
+                                       'sha256': util.sha256(m10[a10:a10 + len(raw10) + 1]),
+                                       'resolved': base64.b64encode(raw10).decode('ascii'),
+                                       'resolved_sha256': util.sha256(raw10)}]
+    docs[10] = run(wr, M10, r10, OVERLAP[9])
+    docs[11] = run(w, M1, resolution_record(w, M1, a1, a1 + len(OVERLAP_SPLICE_LINE), OVERLAP_RESOLVED, EFFECT),
+                   OVERLAP[10])
+    docs[12] = run(w, M1, r1, OVERLAP[11], cover=False)
+
+    def resolved(d):
+        x = disp(d, A) or {}
+        return x.get('disposition') == 'reconciled-resolved' and x.get('category') == 2 and \
+            not {'base-drift', 'record-invalid'} & set(classes(d))
+    for n in (1, 6, 8):
+        if resolved(docs[n]):
+            cap.attest(OVERLAP[n - 1], {'equals': "the path's disposition is reconciled-resolved, category 2"})
+    want = {2: 'RC14', 3: 'RC14', 4: 'RC7', 5: 'RC14', 7: 'RC14', 10: 'RC14'}
+    ok = all(resolved(docs[n]) for n in (1, 6, 8)) and \
+        all(want[n] in failed(docs[n], A) and 'base-drift' in classes(docs[n]) for n in want) and \
+        all('record-invalid' in classes(docs[n]) and 'base-drift' in classes(docs[n]) for n in (9, 10, 11, 12))
+    out['RECON-OVERLAP'] = ok
+    out['_RECON-OVERLAP'] = {n: {'classes': classes(d), 'failed': failed(d, A), 'disposition': disp(d, A)}
+                             for n, d in docs.items()}
 
 
 SENT_TEXT = ('# heading one\n\nalpha line one stands here.\n\nbeta line two stands\nhere, continued.\n\n'
@@ -358,6 +471,26 @@ CATEGORY = ['a drifted ledgered path whose changes on M lie outside every contex
             "2, unresolved)",
             "countercase: the same path with a change on M to a splice's span, so that its old bytes do not occur at M "
             "(category 2, unresolved)"]
+OVERLAP = [
+    "a category-2 path whose entry carries a resolution for the conflicting splice: its window is the conflicting "
+    "context window at M, its resolved bytes contain the splice's approved new bytes exactly once, l equals the "
+    "composition outside the window, scientific_effect names the splice with verdict no-effect, and the review accepts "
+    "the resolution and the scientific_effect (positive)",
+    'countercase: the same entry without the resolution',
+    "countercase: resolved bytes that do not contain the splice's new bytes",
+    'countercase: l differing from the composition outside the resolution window',
+    'countercase: a resolution window other than the conflicting context window',
+    "a category-2 path whose change on M rewrote a splice's span (its old bytes no longer occur at M), resolved by a "
+    "reviewed resolution whose window occurs once at M and whose resolved bytes carry the new bytes once; RC4 to RC6 "
+    "read on the window and RC9 outside it (positive)",
+    'countercase: a resolution window that occurs twice at M',
+    "a splice whose H context window occurs twice at M (identical table rows), resolved through a writer-chosen window "
+    "that occurs exactly once at M, confirmed by the review item (positive)",
+    "countercase: a changed-span resolution whose writer-chosen window the review does not confirm (no review item that "
+    "the window covers every changed byte and keeps or justifies each)",
+    "countercase: a conflict on a retained site's line with a resolution offered for it (no resolution route)",
+    'countercase: scientific_effect that does not name the overlapped splice',
+    'countercase: a review whose verdicts do not cover the resolution']
 SCI = ['a path entry without scientific_effect',
        'a scientific_effect whose conclusions name an id that is no edit id of the ledger',
        'a scientific_effect with an empty assessment or method',
