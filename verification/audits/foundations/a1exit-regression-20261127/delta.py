@@ -2,19 +2,24 @@
 """#1468 regression delta of the A1 retirement edit list at a commit. Standard library only; writes nothing
 unless --tree-out is given.
 
-  python3 -I -B delta.py --rev REV [--plan-dir DIR] [--prev-edits FILE] [--tree-out DIR]
+  python3 -I -B delta.py --rev REV [--plan-dir DIR] [--prev-edits FILE] [--tree-out DIR] [--json FILE]
 
 --rev         the commit whose papers/*.md and book/*.md the plan's manuscript edits are applied to
 --plan-dir    the plan's directory (edits.json, edits_check.py); default: the A1 deletion record on this tree
 --prev-edits  an earlier edits.json: lists the edits added, removed or changed since it, so that only those
               need reading
 --tree-out    also write the edited papers/ and book/ there, for baseline.py --compare-tree
+--json        also write the result there (schema a1exit-regression-delta/1: schema, rev, edits_sha256,
+              edits_check_sha256, prev_edits_sha256, manuscript_edits, applied, not_applicable[],
+              tokens{file:{lost,gained}}, tokens_lost_total, edits[id,file,line,row,table,old,new],
+              prediction_or_status_rows, added[], removed[], changed{id:[fields]}, reason_only[]); null where not
+              computed
 
 Edits are applied by the plan's own rule (edits_check.variant). Numbers and table classes are those of the
 accepted baseline extractor (../a1exit-regression-20261121/baseline.py). Prints: edits that do not apply;
 per-file number tokens lost and gained; each edit that changes a number token or touches a table row.
 """
-import argparse, collections, json, os, subprocess, sys
+import argparse, collections, hashlib, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
@@ -48,6 +53,7 @@ def main():
     ap.add_argument('--plan-dir', default=os.path.join(HERE, '..', 'a1exit-deletion-20261121'))
     ap.add_argument('--prev-edits')
     ap.add_argument('--tree-out')
+    ap.add_argument('--json')
     a = ap.parse_args()
     sys.path.insert(0, os.path.abspath(a.plan_dir))
     import edits_check as ec
@@ -75,25 +81,52 @@ def main():
         after[e['file']] = t.replace(o, n, 1)
     print('rev %s: %d manuscript edits, %d applied, %d not applicable%s' % (
         a.rev, len(man), len(man) - len(skipped), len(skipped), (': ' + ' '.join(skipped)) if skipped else ''))
-    lost_total = 0
+    lost_total, tokens = 0, {}
     for f in sorted(before):
         x, y = toks(before[f]), toks(after[f])
         if x != y:
             lost, gained = x - y, y - x
             lost_total += sum(lost.values())
+            tokens[f] = {'lost': dict(sorted(lost.items())), 'gained': dict(sorted(gained.items()))}
             print('tokens %s lost %s gained %s' % (f, dict(sorted(lost.items())), dict(sorted(gained.items()))))
     print('tokens lost in total: %d' % lost_total)
     for r in rows:
         print('edit %s %s:%d row %s table %s numbers %s -> %s' % r)
     print('edits touching a prediction or status table row: %d' %
           sum(1 for r in rows if r[4] in ('prediction', 'status')))
+    added = removed = changed = reason_only = None
     if a.prev_edits:
         prev = {e['id']: e for e in json.load(open(a.prev_edits, encoding='utf-8'))['edits']}
         cur = {e['id']: e for e in edits}
-        key = lambda e: (e['file'], e['old'], e['new'], e.get('old_step2'), e.get('new_step2'))
-        print('edits added: %s' % ' '.join(sorted(set(cur) - set(prev))))
-        print('edits removed: %s' % ' '.join(sorted(set(prev) - set(cur))))
-        print('edits changed: %s' % ' '.join(sorted(i for i in set(cur) & set(prev) if key(cur[i]) != key(prev[i]))))
+        # every field except the free-text reason: a re-cut carried in a field that edits_check.variant reads
+        # at the final plan head is seen whatever that field is called
+        diff = lambda p, c: sorted(k for k in set(p) | set(c) if k != 'reason' and p.get(k) != c.get(k))
+        added, removed = sorted(set(cur) - set(prev)), sorted(set(prev) - set(cur))
+        changed = {i: diff(prev[i], cur[i]) for i in sorted(set(cur) & set(prev)) if diff(prev[i], cur[i])}
+        print('edits added: %s' % ' '.join(added))
+        print('edits removed: %s' % ' '.join(removed))
+        print('edits changed: %s' % ' '.join(changed))
+        for i, fs in changed.items():
+            print('changed %s fields %s' % (i, ','.join(fs)))
+        reason_only = sorted(i for i in set(cur) & set(prev) if i not in changed
+                             and prev[i].get('reason') != cur[i].get('reason'))
+        if reason_only:  # the justification a report row cites changed; the edit itself did not
+            print('edits whose reason alone changed: %s' % ' '.join(reason_only))
+    if a.json:
+        sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+        res = {'schema': 'a1exit-regression-delta/1', 'rev': a.rev,
+               'edits_sha256': sha(os.path.join(a.plan_dir, 'edits.json')),
+               'edits_check_sha256': sha(os.path.join(a.plan_dir, 'edits_check.py')),
+               'prev_edits_sha256': sha(a.prev_edits) if a.prev_edits else None,
+               'manuscript_edits': len(man), 'applied': len(man) - len(skipped), 'not_applicable': skipped,
+               'tokens': tokens, 'tokens_lost_total': lost_total,
+               'edits': [dict(zip(('id', 'file', 'line', 'row', 'table', 'old', 'new'), r)) for r in rows],
+               'prediction_or_status_rows': sum(1 for r in rows if r[4] in ('prediction', 'status')),
+               'added': added, 'removed': removed, 'changed': changed,
+               'reason_only': reason_only if a.prev_edits else None}
+        with open(a.json, 'w', encoding='utf-8') as fh:
+            json.dump(res, fh, indent=1, sort_keys=True)
+            fh.write('\n')
     if a.tree_out:
         for f, t in after.items():
             p = os.path.join(a.tree_out, f)
