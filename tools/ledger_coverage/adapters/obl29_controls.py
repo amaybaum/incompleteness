@@ -1714,6 +1714,9 @@ def amendment_7_unit_controls(r):
 
         def in_lineage(self, fdoc, fref):
             return True
+
+        def lineage_migrations(self, fref, fdoc, lineage):
+            return [self.migrations]
     elem = {'id': 'R1', 'sha256': '0' * 64, 'target': {'path': 'doc.md', 'start_H': 0, 'old_sha256': '0' * 64}}
     f = {'kind': 2, 'form': [], 'configuration': {'path': 'x', 'blob_sha256': '0' * 64}, 'invalidated': [elem],
          'verdict_item': 'doc.md:scientific_effect', 'entry': {'path': 'doc.md'}}

@@ -382,15 +382,28 @@ def category3(a, repo, cfg, loaded, H, M, led, recon, route_cands, ex, result, r
             cum_m_holder.append(c3.Cumulative(repo, [M], schemas, recon_route.audits_root))
         return cum_m_holder[0]
     try:
-        migrations, migration_items, migration_refs = c3.migration_map(
-            repo, loaded, load_ancestor, ledger_of, lambda: [(M, p, b) for p, b in m_scan] + [
+        def review_inputs():
+            return [(M, p, b) for p, b in m_scan] + [
                 (at, p, b) for at in sorted(set(revs + ([F] if F else [])) - {M})
-                for p, b in recon_route.scanned(repo, at, scope)])
+                for p, b in recon_route.scanned(repo, at, scope)]
+        migrations, migration_items, migration_refs = c3.migration_map(repo, loaded, load_ancestor, ledger_of,
+                                                                       review_inputs)
         out.extend(migration_items)
         records.used.extend(migration_refs)
+        def migrations_of(ref, doc, commit):
+            # amendment 12 D4: the migrations a resolved configuration's own supersedes chain cites, read as the run's
+            # are (migration_map from that configuration); None when they cannot be read
+            try:
+                got, _items, _refs = c3.migration_map(
+                    repo, load_ancestor(ref, commit), load_ancestor, ledger_of, review_inputs)
+            except Unresolvable:
+                raise
+            except Exception:
+                return None
+            return got
         bview = c3.Binding(repo, M, cfg, {'path': loaded.ref['path'], 'blob_sha256': loaded.ref['blob_sha256']}, led,
                            resolve_cfg, ledger_of, record_at=lambda ref: cum.record_at(ref) or explicit_at(ref),
-                           cfg_commit=loaded.ref['commit'], migrations=migrations)
+                           cfg_commit=loaded.ref['commit'], migrations=migrations, migrations_of=migrations_of)
         for f in found:
             present, wit = cum.witness(f['record'] or {}, M, revs, F)
             entry = f.get('entry')

@@ -862,12 +862,32 @@ class Binding:
     # -> the configuration's ledger (raises RunLevelBlock when its readable inputs cannot be used).
 
     def __init__(self, repo, M, cfg, cfg_ref, led, resolve_cfg, ledger_of, record_at=None, cfg_commit=None,
-                 migrations=None):
+                 migrations=None, migrations_of=None):
         self.repo, self.M, self.cfg, self.cfg_ref, self.led = repo, M, cfg, cfg_ref, led
         self.resolve_cfg, self.ledger_of, self.record_at, self.cfg_commit = resolve_cfg, ledger_of, record_at, cfg_commit
         self._commit_of = {}
         self._ledgers = {}
         self.migrations = migrations or {}
+        # migrations_of(ref, doc, commit): the migrations cited by a resolved configuration's supersedes chain
+        # (migration_map from that configuration), or None when they cannot be read
+        self.migrations_of = migrations_of
+        self._migrations_of = {}
+
+    def lineage_migrations(self, fref, fdoc, lineage):
+        # Amendment 12 D4: the migrations recorded in the plan lineage of a finding's resolved configuration, as the
+        # run can read them: those its own supersedes chain cites and, when the run's configuration lies in that
+        # lineage, those the run's chain cites. None when the configuration's own migrations cannot be read.
+        if (fref.get('path'), fref.get('blob_sha256')) == (self.cfg_ref['path'], self.cfg_ref['blob_sha256']):
+            return [self.migrations]
+        key = (fref.get('path'), fref.get('blob_sha256'))
+        if key not in self._migrations_of:
+            commit = self._commit_of.get(id(fdoc))
+            self._migrations_of[key] = self.migrations_of(fref, fdoc, commit) \
+                if self.migrations_of is not None and commit else None
+        own = self._migrations_of[key]
+        if own is None:
+            return None
+        return [own] + ([self.migrations] if lineage else [])
 
     def finding_config(self, cref):
         """(doc, ledger, H) of the configuration a finding names, or None when it is absent or does not resolve."""
@@ -1074,16 +1094,19 @@ def _bind(f, b):
                                 % x['id'])
                     global_scope = True
     bound = []
-    # Amendment 12 D4: under the fallback of (iii) the migration match follows only the migrations of the finding's
-    # own plan lineage when its configuration resolves; the run's migrations are followed when the finding lies in the
-    # run's lineage, and globally when its configuration is absent or does not resolve. A resolved configuration of
-    # another lineage that cites a migration record or has a predecessor (whose migrations this view does not read)
-    # keeps the global migration match (fail-closed).
-    if lineage or unresolved:
-        migrations = b.migrations
+    # Amendment 12 D4: under the fallback of (iii) the migration match follows only the migrations recorded in the
+    # plan lineage of the finding's named configuration when that configuration resolves (lineage_migrations), and
+    # every configuration's chain, as the run reads it (the run's), when it is absent or cannot be resolved, or when
+    # the resolved configuration's own migrations cannot be read. The finding in the run's lineage outside the
+    # fallback follows the run's migrations. The byte-and-path, id-and-path and direct-id matches are unchanged.
+    if unresolved:
+        maps = [b.migrations]
+    elif global_scope:
+        maps = b.lineage_migrations(f['configuration'], fdoc, lineage)
+        if maps is None:
+            maps = [b.migrations]
     else:
-        own = any(isinstance(r, dict) and r.get('kind') == rec.migration_kind for r in fdoc.get('records') or [])
-        migrations = b.migrations if own or fdoc.get('supersedes') is not None else {}
+        maps = [b.migrations]
 
     def carried_ids(eid, path):
         if not isinstance(eid, str):
@@ -1091,12 +1114,13 @@ def _bind(f, b):
         if not (lineage or global_scope):
             return [eid] if eid in run_edits and path is not None and run_edits[eid].get('file') == path else []
         hits = []
-        seen = set()
-        while eid is not None and eid not in seen:
-            seen.add(eid)
-            if eid in run_edits:
-                hits.append(eid)
-            eid = migrations.get(eid)
+        for migrations in maps:
+            seen, cur = set(), eid
+            while cur is not None and cur not in seen:
+                seen.add(cur)
+                if cur in run_edits:
+                    hits.append(cur)
+                cur = migrations.get(cur)
         return hits
 
     if usable:

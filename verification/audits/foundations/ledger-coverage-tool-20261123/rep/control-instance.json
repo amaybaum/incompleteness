@@ -736,7 +736,7 @@
    },
    {
     "path": "tools/ledger_coverage/adapters/obl29_controls.py",
-    "blob_sha256": "0e315fa224662028c1384c8ac4dd7212e9238fa1a183e07742bd12bd800c2877"
+    "blob_sha256": "ddea00096d3b914330ff347152914c676116f36bc5e2fd78f3eedf086c636f1c"
    },
    {
     "path": "tools/ledger_coverage/adapters/postfreeze_controls.py",
@@ -796,7 +796,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/category3.py",
-    "blob_sha256": "ae1c346ee7149fe4b7685dd65941ddcfdd1020150a8694f587900515a197d2a2"
+    "blob_sha256": "ffb8c1b68369dfb98cac741a01223a8c28d4483e3fd3a31126e97282f1ffd52d"
    },
    {
     "path": "tools/ledger_coverage/engine/checker.py",
@@ -804,7 +804,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/cli.py",
-    "blob_sha256": "7c95587fac4801cc734ddf57bee5d724371aaa0ec6d07ab6c6e92ba9efeaeae3"
+    "blob_sha256": "6950d5e6393b3cc50bb23d5955d16fb183be7fb7084e70a581bfa29626eacac8"
    },
    {
     "path": "tools/ledger_coverage/engine/config.py",
