@@ -1,0 +1,288 @@
+--- a/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
++++ b/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
+@@ -7569,3 +7569,285 @@
+ 
+ The no-regress rule of §31.12.17 holds for items 6–10. Their results, the provisional T1′'s ids and the diagnostic
+ run's ids are recorded outside the plan's record directory, and are never committed into the plan.
++
++## 32. Amendment, preregistered: the direct retirement route at the base `feca0cd4`
++
++**Owner decisions.** Owner `amaybaum`, 2026-11-28T17:46:36Z,
++[#1477 comment 7243278198](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7243278198), "Owner
++decision G1: direct A1 retirement route, H, plan amendment and stale-edit dispositions", answer quoted: "Approve G1 as
++drafted". Its items 2–5, quoted:
++
++> 2. H = `feca0cd4368d8845ea9570f77844df19098b81d8`, subject to a check before the amendment that it includes all landed scientific corrections and that no unresolved invalidating finding stands against it.
++> 3. Amending the frozen plan P is authorized, with only the changes the assessment lists:
++>    - the new H and its reconciliation;
++>    - item 2 restated;
++>    - item 4 naming the seven STALE ids;
++>    - item 12's ledger base corrected;
++>    - item 7 as the preregistered decision rule;
++>    - the landing two-diff equality and findings check;
++>    - the checker operating rules;
++>    - record pins and status;
++>    - no tool references.
++> 4. Stale edits, superseding the 399-splice protection (#1169 comment 7093128173) for exactly these edits:
++>    - withdraw D184, D185, D255, D256 and D404–D409;
++>    - re-cut D366 and D369 with new text unchanged;
++>    - re-cut D375, D376, D385 and D386, dropping "finite" to keep #1607's correction;
++>    - re-cut D402 under option (a), keeping the O-13-adopted wording.
++>
++>    Each re-cut and withdrawal is independently reviewed for preserving the edit's scientific meaning at H, not its former wording.
++> 5. The identified scientific, completeness and preservation safeguards remain mandatory:
++>    - the scientific delta review;
++>    - the #1468 re-check at H;
++>    - item 2's rebuilt site map with a non-author classification;
++>    - the reviewed E..H provenance;
++>    - the findings and history audit at landing;
++>    - the checker operating rules and file-mode check;
++>    - Lean and CI.
++
++Item 1 makes the direct route of the route assessment (#1477 comment 7243245360, steps D0–D11) the retirement
++procedure; item 6 keeps the designation of F and the trials (G2), and the execution and landing (G3), under their own
++approvals. Also relied on:
++
++- owner `amaybaum`, 2026-11-24T13:11:35Z, #1169 comment 7132479512 (O-13): the adoption of D402–D412, bound to their
++  old and new sha256 at `53c6601a`, "Any change to the old or new bytes of D402–D412, and any further edit, needs a new
++  owner decision"; G1 item 4 is that decision for D402 and D404–D409;
++- owner `amaybaum`, 2026-11-28T12:40:21Z, #1477 comment 7239387841, "Approved as drafted, items 1–10; O-14: yes", of
++  which item 2 (O-4: "suspend all unrelated merges from designation of H until A1 retirement lands"), item 8 (O-10:
++  "adopt the proposed item-7 decision rule, retaining separate launch authorization") and item 9 (O-11: "use the
++  disposable-clone route") apply here;
++- owner `amaybaum`, 2026-11-28T12:42:34Z, #1477 comment 7239412802: #1633 "changed the ledgered path `AGENTS.md` after
++  DP-1 took effect, with no exception recorded beforehand. The owner resolved it on 2026-11-28 as an explicitly granted
++  exception."
++
++**Goal link (§A.47).** A1 retirement (#1169, #1477): this section decides whether the plan, moved to the base
++`feca0cd4`, applies exactly as reconciled there, and which checks, read how, decide its execution and landing without
++the ledger coverage tool. It decides no scientific question beyond the dispositions of G1 item 4.
++
++**Order.** As in §31: this section is committed first; the edit-list and ledger changes follow in later additive
++commits; the record pins are §32.10, the last `Record pins` subsection of this record. No earlier section is edited.
++Where an earlier base, count, command, check or pin table differs from this section, this section governs, and the
++earlier text stays as the record of `4c79be64`. Nothing in this section names, runs or reads the ledger coverage tool,
++its workflow, its configuration or its records.
++
++### 32.1 New base
++
++- **H** = `feca0cd4368d8845ea9570f77844df19098b81d8`, the merge of #1635 (parents
++  `9be526b6458c53bb7801d094227ec27503121269` and `f4294a15bac434742844d5677d267f4c4da1958c`), `main` at the amendment.
++  The ledger base of §31, `53c6601a10419b6b333cc992474272501ab542af`, is an ancestor of H on its first-parent chain.
++  The amended plan is bound to this exact H: any change to H before execution requires a renewed reconciliation (the
++  check of H, the stale-edit applicability check and the §9 re-pin) before execution proceeds.
++- **Merge freeze.** From H to the landing nothing is merged into `main` other than this retirement and the merges its
++  approvals name (O-4). A merge that changes a ledgered file makes `--base M` fail (§32.7), and the ledger is re-cut
++  under a new F.
++- **Unchanged baseline.** The frozen plan `4c79be64`, P\* `55544cc3`, their ledgers, the T0/T1 and T0′/T1′ evidence and
++  the §31 reconciliation record are kept as they stand. They do not apply at H.
++- **Trials.** T0″ and T1″ are §31.8 and §31.12.7 with H this base and `plan_sha` the designated F; the workflow base W
++  and its blob `bca44ac06691363d10c70e8db2a3d352830488f2` are unchanged (that blob is also H's).
++
++### 32.2 Reconciliation record (§9 at H)
++
++**Step 1.** H is recorded above. The first-parent commits on `53c6601a..H` number 49. Nineteen of them change
++`papers/`, `book/` or a ledgered path:
++
++| PR | Merge | Changes |
++|---|---|---|
++| #1552 | `4fb2c1eed350edf95da2b316abcca93717246589` | `AGENTS.md` |
++| #1553 | `8e9b83341cf5bc7fd9fb260892d0385fc9bfab4d` | `AGENTS.md` |
++| #1554 | `9deb69568d8231210c7f39cb65be943dea566371` | `AGENTS.md` |
++| #1560 | `4c3ad0796b578c6258d5aae58c9502d5155d74dc` | Main, SM, Substratum, ch01, ch07, ch09, ch18, appendix C, FULL (and TeX); the SC-42 result |
++| #1566 | `03fed3f5a0e9f8e87b9fca3723cdf5a9ecfe41c9` | `AGENTS.md` |
++| #1580 | `38f018c0c240df8a8bfa21d8a276dc6b65d98b6a` | reverts #1560 |
++| #1578 | `b6c6b80bbd4a878452e54759cc85f16c9ffb72da` | `verification/lean/edge_rigidity_probe.py` |
++| #1582 | `eb3a69f402e9dcbe50f47e916b45c2b72772553b` | reapplies #1560 |
++| #1589 | `c31d739c02911faaa9612824c48977b39717de05` | SM (and TeX, PDF): SM:1394 |
++| #1590 | `13f5c66aa3a9f995676d99ede847490c829e14f2` | PDFs only (Main, Substratum, FULL) |
++| #1591 | `9af64292b7895b6e2d3b416cd7e61f358d0e92ea` | ch09, ch19, FULL (and TeX, PDF); the SC-42 result |
++| #1599 | `0da68ecc4713c7b856c8314af090d50b6010b2b0` | `AGENTS.md` |
++| #1600 | `942bd5ea1fd09f4223012b0755bce2d6da07c44a` | `AGENTS.md` |
++| #1606 | `5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad` | Main, SM, Structure (and TeX) |
++| #1607 | `ebf190ae1b11d9939501dffda2bba6a254b16cd8` | Computation, Methodology, Structure, Substratum, ch02, ch04, FULL (and TeX); ch14, not ledgered |
++| #1613 | `84e927b9b7c2bcc8cb9624cb036167dae233e408` | PDFs only, rebuilt after #1606 and #1607 |
++| #1610 | `14e24f26f67707831d9a47b7c935b99287057373` | `AGENTS.md` |
++| #1615 | `7fe011f5af64023331f235691b5549528348f539` | `AGENTS.md` |
++| #1633 | `9be526b6458c53bb7801d094227ec27503121269` | `AGENTS.md` |
++
++#1635 (H) and every merge after #1633 change no file under `papers/` or `book/` and no ledgered file. #1633 changed
++the ledgered file `AGENTS.md` after DP-1's suspension of merges affecting ledgered paths (#1169 comment 7214186738,
++2026-11-27T09:01:16Z), with no exception recorded beforehand; the owner resolved it on 2026-11-28 as an explicitly
++granted exception (#1477 comment 7239412802). `AGENTS.md` is re-pinned at H.
++
++H also carries two defects outside A1 and outside the ledger, SM:264/268 (#1574) and ch05:13 = FULL:1328 (#1571),
++whose corrections the owner deferred until the retirement lands (#1169 comment 7182986451). No planned edit touches
++their sites, and the retirement neither discharges nor certifies them.
++
++**Step 2, uniqueness.** Of the 401 edit records of `4c79be64` and the eleven O-13 records D402–D412, the `old` text of
++exactly seventeen does not occur at H: D184, D185, D255, D256, D366, D369, D375, D376, D385, D386, D402 and D404–D409.
++Every other `old` occurs exactly once at H, and the O-13 records D403 and D410–D412 keep the old and new sha256 that
++O-13 adopted.
++
++**Step 3, the seventeen stale edits** (G1 item 4). Each is changed only as G1 item 4 directs, and each withdrawal and
++re-cut is independently reviewed for preserving the edit's scientific meaning at H.
++
++| Edit | File (line at H) | Changed by | Disposition | `old` at H, sha256 | `new`, sha256 |
++|---|---|---|---|---|---|
++| D184 | ch19 (:212) | #1591 | withdrawn: H reads as the edit's `new` | – | – |
++| D185 | FULL (:5284), mirror of D184 | #1591 | withdrawn with D184 | – | – |
++| D255 | ch09 (:104) | #1591 | withdrawn: H states finiteness as "a sufficient condition used only by the results that name it", with no count | – | – |
++| D256 | FULL (:2519), mirror of D255 | #1591 | withdrawn with D255 | – | – |
++| D404 | ch09 (Tier 2) | #1591 | withdrawn: the count is gone | – | – |
++| D405 | FULL, mirror of D404 | #1591 | withdrawn with D404 | – | – |
++| D406 | ch19 (:198) | #1591 | withdrawn: the parenthesis is replaced | – | – |
++| D407 | FULL, mirror of D406 | #1591 | withdrawn with D406 | – | – |
++| D408 | ch19 (:212) | #1591 | withdrawn: the count is gone | – | – |
++| D409 | FULL, mirror of D408 | #1591 | withdrawn with D408 | – | – |
++| D366 | Substratum (:201) | #1607 | re-cut, `new` unchanged | `ec1627a92851ca8b6a9db4b3f6be7d53830f43dabcaa1d4d4eba73b899ca6165` | `9193dca5a7dd2fce07803c3e06b61292be863dca5f6141c51ab5ac2e436afdc1` |
++| D369 | Structure (:154) | #1607 | re-cut, `new` unchanged | `3a8beb1e1119ab65ebdd83bd7498621fa5f64a64123830a2f2583276cdec6821` | `060d1aec8d540c56fe67122621a5baf17360ec8872f7d3dc8f7832581173cfc2` |
++| D375 | ch02 (:134) | #1607 | re-cut, "finite" before "decoupled enlargement" dropped from `new` | `4f5253dbbbd26f595071d44e71684e33103abb09a0792ec320b0cd92e957c799` | `92f2ae560c1c16eeb4095d71d4ade5de9626dd68f39786f6e71cc0731f9d8d49` |
++| D376 | FULL (:764), mirror of D375 | #1607 | as D375 | `4f5253dbbbd26f595071d44e71684e33103abb09a0792ec320b0cd92e957c799` | `92f2ae560c1c16eeb4095d71d4ade5de9626dd68f39786f6e71cc0731f9d8d49` |
++| D385 | ch04 (:172) | #1607 | re-cut, as D375 | `85395ff69b4593ab782b349e3b19cf44c8a367f5e1f91c29e7374fbb65fce019` | `70137bee130c9413a559c1d1798aae8be5d18266eace6b70f1e9708a2528b41d` |
++| D386 | FULL (:1276), mirror of D385 | #1607 | as D385 | `85395ff69b4593ab782b349e3b19cf44c8a367f5e1f91c29e7374fbb65fce019` | `70137bee130c9413a559c1d1798aae8be5d18266eace6b70f1e9708a2528b41d` |
++| D402 | SM (:1394) | #1589 | re-cut under option (a): only `old` changes; `new` is the O-13-adopted text | `8d53771eee1c55a3b43483e2ea251c222e3b30329e41c7e707231a10d624636a` | `ac5a1b8504586ec1432cba5ec278947a6ecc025f2df101e1d794bd7c78592c32` |
++
++[DRAFT: the exact bytes, the superseded `old`/`new` and their sha256 are in the companion record
++`stale-edit-records.json`; the plan commit carries them in `edits.json`.]
++
++**Step 4, the site map**, and **steps 5 and 6**, are §32.3 and §32.5 at H.
++
++**Re-pins and the changed splices.** `edits.json`'s `drafting_base` becomes H (`previous_base` `53c6601a`), the
++withdrawn records leave it, the re-cut records carry a `revised` field naming this section, and D402, D403 and
++D410–D412 enter it with their adopted bytes. `preserve_check.py --build-ledger` writes the spans and the base hashes at
++H. Every splice of the ledger of §31.21 is accounted for in one of these classes, each by its own explanation; the
++class of a splice is read from its old sha256, its new bytes and the byte position of its old text at the two bases:
++
++- **unchanged**: old and new bytes and span unchanged;
++- **moved**: old and new bytes unchanged; the span moves by exactly the net length of the base changes before it in
++  its file, none of which overlaps the splice;
++- **same bytes, line changed**: old and new bytes unchanged, and a merge of step 1 changed the line that carries the
++  splice outside its bytes. Each is reviewed under §9 step 3 for whether its `new` text still reads correctly in the
++  changed line; a change to its bytes is not authorized by G1 and needs a new owner decision;
++- **withdrawn** and **re-cut**: the G1 item 4 dispositions above;
++- **added**: D402, D403 and D410–D412.
++
++No splice is in any other class. `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` models one
++changed region per file and the §31 revisions, so at H it reports drift for splices of every class but the first.
++Its structured result is kept, and every drift entry it lists is matched to its class above; an entry that no class
++explains stops the amendment.
++
++[DRAFT, PENDING-D2: drafting measurement at H, from the plan's edits re-cut as above: 188 unchanged, 196 moved, 5 same
++bytes with a changed line (D056 by #1607; D170, D171, D172 and D173 by #1591), 4 withdrawn, 6 re-cut, 5 added; the
++ledger has 400 splices in 44 files and 402 edit records. The O-13 records D403 and D410–D412 also lie on SM:1394,
++which #1589 changed; they are reviewed with the same question. The plan commit lists each splice here, as §31.2 did.]
++
++### 32.3 §11 item 2, restated
++
++Item 2 reads:
++
++2. Coverage at H and X:
++   1. `ledger_check.py build` is run in a disposable clone at H, and `edits_check.py --static` is run in that clone
++      against the rebuilt site map: every ptr site of the rebuilt map has an edit, and every edit maps to a site of
++      that map or to §6.2–§6.6;
++   2. every extended criterion-5 hit at X that no edit covers is listed, and each is classified by a non-author
++      reviewer as finite-scoped, interrogative, open or scoped by reference, the method of #1169 comment 7092885251 (a);
++      among the reviewed cases are a new pointer site that no edit covers, a site of the frozen map whose edit is gone,
++      and a J row read as independent of finiteness;
++   3. `preserve_check.py --commit X --plan F` reports 0 findings, so every pattern-matching line not at H lies in a
++      splice.
++
++### 32.4 §11 items 4 and 12
++
++In item 4, "the edits make four entries of `verification/coverage/LEDGER.json` stale" reads: the edits make seven
++entries stale, `MAIN:L-3`, `STRUCTURE:P-9.5`, `SUBSTRATUM:C-effective-finiteness-gauge-class-transfer`,
++`SUBSTRATUM:T-23`, `SM:L-1c-canonical-projection-resummed-kernel`,
++`SM:P-4b-symmetric-point-custodial-scalarity-component` and `SM:T-19`, each re-affirmed in the execution commit. These
++are the seven of §31.6 and of `preserve_check.py`'s `STALE` list. Each occurs once as an entry id of
++`verification/coverage/LEDGER.json` at H.
++
++In item 12, "`edits_check.py --pins --commit <execution head's parent>`" reads "`edits_check.py --pins --commit H`",
++the ledger base H.
++
++### 32.5 §11 item 7: the decision rule
++
++Item 7 keeps its frozen statement. Its scope is `papers/*.md` and `book/*.md`. The rule below is fixed before any run
++at H; it fixes no expected count.
++
++Before F is requested, item 7's two greps run on the tree that `guards_check.py --predict` builds at the candidate
++plan head, as `git grep -n -P` over `papers/*.md` and `book/*.md` with the patterns `\bA1\b`, `total-finiteness`,
++`posit \(ii\)`, `item \(ii\)`, `finiteness posit`, and then `Fourteen`, `six structural`, `sixth of`. Each pattern is
++first run on one line it must match and one it must not, and the run counts only if all of them behave so. This local
++run needs no launch approval; a dispatch for it is a launch under the plan's trial and pre-freeze gates.
++
++1. **Pass.** Only the ledger's false positives remain and the count grep has no hit. Item 7 is checked as frozen.
++2. **No pass, and every hit is a ledger false positive or a line that a non-author reviewer classifies as a count of
++   the bijection's properties, not of posits.** Item 7 cannot pass as written. A restatement goes to the owner with its
++   own preregistered text and an independent review of its patterns and classifications. Until the owner adopts it, no
++   trial claims item 7 and F is not requested.
++3. **No pass, with any other hit.** The hit is a retirement defect. It is corrected in the edit list by §9 step 3 under
++   a new owner decision where it changes a protected splice, and the rule is applied again. A restatement of item 7 is
++   not a remedy for it.
++
++The negative controls NC1–NC5 of the O-13 preparation (the SM:1394 phrase, ch09:137's count, "Fourteen items, …", a
++bare "(finite under A1)" pointer, "sixth of") are re-cut at H where their source lines changed, and each must make the
++grep report a hit. The run, its inputs and its result are recorded outside this directory (§31.12.17, "The regress").
++
++### 32.6 Checker operating rules
++
++Every check of §9, §11, §25.2 and §31.12.17–§31.12.18 that runs outside the trial workflow runs under these rules:
++
++1. **Full ids.** Every commit argument is a full 40-hex commit id, and the id is recorded with the result.
++2. **The plan's bytes.** Each checker is the copy at F, extracted with `git show F:<this directory>/<checker>`, run from
++   outside the candidate, and its sha256 is recorded and equals its pin in §32.10.
++3. **Exit status.** A check's verdict is its exit status and its structured result file (§A.44). A missing result file,
++   a crash or a non-zero status is a failure; printed output is diagnostic.
++4. **Stale ids.** Before `preserve_check.py` runs in a candidate mode, each of the seven ids of §32.4 is shown to occur
++   exactly once as an entry id of `verification/coverage/LEDGER.json` at H and at the candidate; otherwise the run
++   stops.
++5. **Disposable clone.** `--commit` mode runs in a disposable clone, never in a shared checkout (O-11).
++6. **File modes.** `git diff --raw --no-abbrev H X`, and at the landing `git diff --raw --no-abbrev M L`, show only the
++   modes `100644` and `100755`, on both sides of every entry: no symbolic link, submodule or other entry type.
++7. **Record.** The command, its exit status and the sha256 of its output are recorded for each such check, outside
++   this directory.
++
++### 32.7 Landing
++
++§25.2 "Landing" holds with the following, at G3:
++
++1. M is re-resolved to `main`'s full id. `preserve_check.py --commit X --plan F --base M` passes; it fails closed if a
++   ledgered file differs between H and M, and then the ledger is re-cut under a new F.
++2. L has two parents, M and the certified head. `git diff --binary --full-index M L` and
++   `git diff --binary --full-index H X` are byte-identical, compared by sha256.
++3. **Findings check.** The landing reviewer lists every finding posted since F on #1477 and #1169, each with its
++   disposition, and runs `git log --diff-filter=DR --name-status F..M -- verification/ papers/ book/`. Nothing deleted
++   or renamed there carried a finding; any such path stops the landing.
++4. The plan's pull request is merged into `main` before L or with it, so that F is reachable from `main`.
++
++### 32.8 Off-`main` references (§A.42 item 8)
++
++| Reference | Claim it is attached to | Classification |
++|---|---|---|
++| #1477 comment 7243278198 (G1); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
++| Route assessment, #1477 comment 7243245360 | The route and the list of changes | provenance: G1 adopts the list; nothing here is established from the assessment |
++| O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |
++| #1574, #1571 | The two deferred defects named in §32.2 | provenance |
++
++### 32.9 Verification status (§A.46 item 4)
++
++- **Evidence level.** Exact string and byte checks of the edit list at H: uniqueness of every `old`, the class of every
++  splice, the absence of any overlap.
++- **Missing.** The checker runs of §9 at H; the independent review of the seventeen dispositions and of the splices with
++  a changed line; the restated item 2; the E..H provenance review; the #1468 re-check at H; the scientific delta review.
++- **Accountable Issue.** #1169.
++- **What resolves it.** Those reviews and checks recorded on the guiding PR, and G2 and G3.
++
++### 32.10 Record pins
++
++The digests below pin the record files from §32 on. `preserve_check.py` reads the last `Record pins` subsection, so
++§31.31 stays as the pins of `4c79be64`.
++
++| File | SHA-256 |
++|---|---|
++| `edits.json` | `PENDING` |
++| `ledger.json` | `PENDING` |
++| `edits_check.py` | `2856e58c65817865a57fc34851ab3319d1cdda86f72f76a77fc6c063b2f1d98c` |
++| `guards_check.py` | `ef89e1c79a0cc3c34af1ebb981e1674edd33a534d6f98612ee06ce57005b5cee` |
++| `preserve_check.py` | `101ecdf46bfc6ecf337db6600c22c5ac01ccb1fad89b8d19a5a79b012d369d32` |
++| `t0_jobs_44939798305.json` | `8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce` |

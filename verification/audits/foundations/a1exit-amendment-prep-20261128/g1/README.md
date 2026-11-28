@@ -1,0 +1,69 @@
+# DRAFT: the G1 amendment of the frozen A1 plan (not the plan commit; not adopted, not reviewed)
+
+This directory drafts the amendment that owner decision G1 authorizes (#1477 comment 7243278198, `amaybaum`,
+2026-11-28T17:46:36Z). It amends the frozen plan P = `4c79be642ca631573f06b444903be75ec4f5e2b6` at
+H = `feca0cd4368d8845ea9570f77844df19098b81d8`. The changes come from the route assessment's list ("what P's amendment
+must say", #1477 comment 7243245360). The files here are inputs to an independent review. The plan commit itself is
+written later, on the plan branch.
+
+- `S32-PROPOSED.md`: the full proposed text of the one changed section, §32, which is appended to PREREG.md. No earlier
+  section changes.
+- `PREREG-s32.diff`: the same text as a unified diff against `4c79be64:…/a1exit-deletion-20261121/PREREG.md`.
+- `stale-edit-records.json`: the 17 edit records of G1 item 4 at H.
+- `at-h-uniqueness.json`: the uniqueness of every other record at H.
+- `splice-classes-at-h.json`: the class of each of the 399 splices.
+- `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
+- `scripts/`: `recut.py`, `check_at_h.py` and `reconcile_sim.py`. They only read git objects. Set `OI_REPO` to a clone,
+  then run `python3 -I scripts/recut.py stale-edit-records.json`, `python3 -I scripts/check_at_h.py
+  at-h-uniqueness.json` and `python3 -I scripts/reconcile_sim.py splice-classes-at-h.json`.
+
+## Open points for the independent review
+
+Some of the frozen checkers were run at H as probes. Each probe ran P's checkers on P's record directory with
+`edits.json` replaced by the list re-cut as `stale-edit-records.json` states (402 records), on a scratch checkout. The
+outputs are not retained. The re-cut ledger was built by `preserve_check.py --build-ledger`: 400 splices in 44 files at
+H, 0 validation findings.
+
+1. **`preserve_check.py --self-test` fails at H on two controls.** The other 113 pass.
+   - "verify-run: the workflow base … is required in the object store". The verify-run controls run only when the
+     ledger base starts with `53c6601a` (l.1245), and otherwise fail.
+   - "the unedited base fails every one the plan adds". At H, #1607 has already removed two `SCOPE_ABSENT` forms in ch02
+     and FULL ("…independently prepared finite"), so the count control no longer holds.
+
+   The frozen self-test cannot pass at any new ledger base without a checker change. G1 item 3 lists no checker change,
+   and the assessment assumed the checkers stay frozen. This needs an owner decision, for example a scoped checker
+   correction with its own review, before §9 can pass at H.
+2. **`preserve_check.py --reconcile 4c79be64` reports 180 drift entries at H.** It models one changed region per file.
+   Every drift entry falls into a class of §32.2:
+   - 162 span moves, all with byte-identical old and new;
+   - 4 withdrawn;
+   - 5 with changed bytes (the P re-cuts other than D369);
+   - 4 §31 records whose span moved (D026, D363, D364, D369);
+   - 5 added.
+
+   §32.2 therefore reads its structured result per entry, not its pass verdict. The reviewer should confirm that this
+   is the "reconciliation" G1 authorizes.
+3. **`edits_check.py --commit H --simulate` fails on one residual line.** `AGENTS.md:1665` (§A.50 item 2, "the A1
+   retirement plan of #1169") names the retirement and states no premise.
+4. **`edits_check.py --pins --commit H` reports 2 unresolved pins.** They are in
+   `tools/ledger_coverage/adapters/a1_controls.py:504`, a tracked control of the tool. It pins "The sixth of the
+   framework's structural assumptions A1–A6" in `glossary.md` and FULL, which D220 and D221 change.
+5. **`edits_check.py --repo-scan --simulate --final --commit H` reports 36 unexplained lines.** 33 lie in
+   `tools/ledger_coverage/` (landed by #1557 after `53c6601a`), 2 in `.github/workflows/pdf-build.yml` and 1 in
+   `AGENTS.md`.
+
+   Points 3–5 come from files that landed after the old base. Under "no tool references" the amendment does not name
+   the tool. Whether these lines are classified, excluded by a checker change or handled by an edit to the tool's files
+   is an owner question. None of them is a manuscript site.
+6. **`edits_check.py --static` sitemap cross-check: 192 of 194.** Against the frozen map, ch19:212 and FULL:5282 have
+   no edit once D184 and D185 are withdrawn. The restated item 2 (i) checks against the map rebuilt at H, which needs
+   `ledger_check.py build` at H. That was not run here.
+7. **Context changed outside the splice.** D056 changed by #1607; D170–D173 by #1591; D403 and D410–D412 by #1589.
+   Their bytes still apply once, but §9 step 3 asks whether each `new` still reads correctly in its changed line. A
+   byte change is not authorized by G1.
+8. **The O-13 records enter `edits.json`.** D402 (re-cut), D403 and D410–D412 enter with their adopted bytes, which
+   are checked against O-13's sha256. G1 item 3 does not list them separately; the reviewer confirms that this falls
+   under "the new H and its reconciliation" and G1 item 4.
+9. **Gap 8, the docstring.** `preserve_check.py`'s docstring says "four coverage entries". Correcting it would change
+   the checker, so §32.4 governs instead and the docstring is left as it is. Point 1 may reopen this.
+10. **Pins.** The `edits.json` and `ledger.json` pins in §32.10 are PENDING until D2. The checker pins equal §31.31's.
