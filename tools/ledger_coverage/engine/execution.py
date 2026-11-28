@@ -658,6 +658,9 @@ def trial_sites(ctx, cv, X, L):
     for st in cv.states:
         s = st.site
         sid = s['site_id']
+        if st.hp and st.resolved and st.block and getattr(st, 'adjudicated', False) and not _site_items(cv, sid):
+            out[sid] = _trial_hp_site(ctx, cv, st, X, L)
+            continue
         if not st.resolved or not st.block or st.hp or _site_items(cv, sid):
             continue
         n = len(st.block)
@@ -703,6 +706,47 @@ def trial_sites(ctx, cv, X, L):
     return out
 
 
+def _trial_hp_site(ctx, cv, st, X, L):
+    # An HP site its adjudication resolves at X (R6.HP.4, R6.HP.6), carried to the landing (R6.RECON.23, the HP
+    # adjudication route): the segment and step conditions read at X carry over only when the site's region lines are
+    # located at the landing (trial_located) and byte-identical there, its region occurring exactly once at X and at
+    # L; a context the record binds gives no evaluation on the landing here, so it cannot be established.
+    rec = {'file': st.file, 'x_line': st.start + 1, 'l_line': None, 'cls': None, 'held': False, 'adjudicated': True,
+           'hp': True}
+    if ctx.repo.blob_id(X, st.file) == ctx.repo.blob_id(L, st.file):
+        rec.update(outcome='kept', l_line=st.start + 1)
+        return rec
+    fx, fl = ctx.ft(X, st.file), ctx.ft(L, st.file)
+    ox, ol = fx.occurrences(st.block), fl.occurrences(st.block)
+    if len(ox) != 1 or len(ol) != 1:
+        rec.update(outcome='not-established')
+        return rec
+    rec['l_line'] = ol[0] + 1
+    if not all(trial_located(ctx, X, L, st.file, st.start + 1 + k, ol[0] + 1 + k) for k in range(len(st.block))):
+        rec.update(outcome='not-established')
+        return rec
+    bound = (cv.hp_records.get(st.site['site_id']) or {}).get('context')
+    rec.update(outcome='not-established' if bound else 'kept')
+    return rec
+
+
+def trial_hp_entries(cv, X):
+    # The entries of the hit_classifications of the HP adjudications that resolve sites at X (R6.HP.4), each
+    # evaluated as a hit classification (R6.HIT.2, R6.RECON.23); an entry applies to the lines of its site's region.
+    out = []
+    if cv is None:
+        return out
+    for st in cv.states:
+        if not (st.hp and st.resolved and st.block and getattr(st, 'adjudicated', False)):
+            continue
+        r = cv.hp_records.get(st.site['site_id']) or {}
+        region = {util.sha256(x) for x in st.block}
+        for e in r.get('hit_classifications') or []:
+            if isinstance(e, dict) and e.get('line_sha256') in region:
+                out.append(dict(e, file=st.file, _ref=r.get('_ref')))
+    return out
+
+
 def trial_evaluate(ex, X, L, review, deny, hit_records, cv=None):
     # Matches the findings at L with those at X. Returns (x_items, new) where x_items are the unresolved items of
     # the evaluation at X and new is [(finding at L, resolution_validity or None)] of the findings that count as new.
@@ -720,6 +764,7 @@ def trial_evaluate(ex, X, L, review, deny, hit_records, cv=None):
             if r is not None and r['held'] and r['outcome'] == 'kept':
                 for k in range(len(st.block)):
                     held_l[(st.file, r['l_line'] + k)] = st.site['site_id']
+    hit_records = list(hit_records) + trial_hp_entries(cv, X)
     fx, _ = _trial_findings(ctx, X, review, deny, hit_records, held_x)
     fl, _ = _trial_findings(ctx, L, review, deny, hit_records, held_l)
     x_items = [f['item'] for f in fx if f['item'] is not None and f['key'][0] == 'review-hit']
@@ -790,7 +835,9 @@ def trial(ex, review, deny, hit_records=(), pin_rules=None, coverage=None):
         if r['outcome'] == 'kept':
             continue
         cls = r['cls']
-        if cls is None and r['adjudicated']:
+        if r.get('hp'):
+            cls = 'context-meaning-unverified'
+        elif cls is None and r['adjudicated']:
             meaning = coverage.site_out[sid]['meaning_context']
             cls = 'context-meaning-unverified' if meaning or r['outcome'] == 'not-established' \
                 else 'context-structure-changed'

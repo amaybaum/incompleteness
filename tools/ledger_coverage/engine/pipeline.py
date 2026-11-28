@@ -427,7 +427,9 @@ class Coverage:
                         st.resolved = False
                         self.item('RET', cls, st.site['site_id'], name, {'file': path}, file=path,
                                   line=st.start + 1, detail=det)
-                    elif status in ('unchanged', 'moved'):
+                    elif status in ('unchanged', 'moved') and not st.hp:
+                        # an HP site's context is decided in its HP segment (R6.HP.13), as in an unledgered segment;
+                        # its context at the segment's start is not captured
                         self._context_check(st, seg, frm, to, 'RET')
                     if status == 'authorized-removal':
                         so['removed_at'] = det.get('offset_line')

@@ -74,12 +74,16 @@ class World:
         self.ctx.sitemap['sites'].append({'site_id': site, 'file': A, 'pin_line': line})
         self.led['retained'] = [{'id': 'retained-fixture', 'site_ref': site, 'file': A, 'text': text, 'identity': True}]
 
-    def coverage(self, ctx=None, context_adj=()):
-        """Op B's coverage run at X over the ledgered segment from the pin H to X (sec. 4), with context
-        adjudications given as entries."""
+    def coverage(self, ctx=None, context_adj=(), hp=()):
+        """Op B's coverage run at X over the ledgered segment H..X (sec. 4), preceded, when the pin is earlier than
+        H, by the HP segment pin..H whose one commit H is its pinned merge; context and HP adjudications given as
+        entries."""
         ctx = ctx or self.ctx
         segs = [ce.seg(self.H, self.X, 'ledgered', ledger=self.led)]
-        return pl.Coverage(ctx, self.X, segs, None, {'context': list(context_adj)}, []).run()
+        if self.H != self.w.pin:
+            segs.insert(0, ce.seg(self.w.pin, self.H, 'hp', chain=[self.H], parent_of={self.H: self.w.pin},
+                                  merges={self.H}, obligation='HP'))
+        return pl.Coverage(ctx, self.X, segs, None, {'context': list(context_adj), 'hp': list(hp)}, []).run()
 
     def seg_name(self):
         return '%s..%s' % (self.H[:8], self.X[:8])
@@ -472,7 +476,7 @@ def overlap_controls(cap, out):
 # engine's trial evaluates (deny matches, review hits, hit classifications, allow rules, pin postconditions) are
 # built; the cases of site holds, op B verdicts, HP adjudications, context adjudications and mirror identity are not
 # (the trial does not evaluate those routes), so the row records FAIL with them named.
-TRIAL_NOT_BUILT = (4, 14, 17, 25, 26, 27, 32)
+TRIAL_NOT_BUILT = (4, 25)
 ZETA = 'zeta is named here.'
 PIN_PY = 'tools/check.py'
 PIN_RULES = {'min_len': 20, 'skip_prefixes': [], 'ok': []}
@@ -486,11 +490,11 @@ def _with(text, old, new):
 def trial_controls(cap, out):
     docs = {}
 
-    def run(n, w, M, paths=(A,), ctx=None, hit_records=(), pin_rules=None, context_adj=(), **bindings):
+    def run(n, w, M, paths=(A,), ctx=None, hit_records=(), pin_rules=None, context_adj=(), hp=(), **bindings):
         recs = [w.record(M, p) for p in paths]
         assert all(recs), n
         # op B's state at X (its coverage over the ledgered segment H..X), which the trial carries over
-        cv = w.coverage(ctx, context_adj)
+        cv = w.coverage(ctx, context_adj, hp)
         docs[n] = w.stage(M, recs, cap, TRIAL[n - 1], hit_records=hit_records, ctx=ctx, pin_rules=pin_rules,
                           coverage=cv)
         name_last(cap, TRIAL[n - 1], **bindings)
@@ -609,6 +613,34 @@ def trial_controls(cap, out):
         run(n, wt, wt.main({A: ('| col a | col b |\n| row line x | v |\n| row two | w |',
                                 'col a and col b.\n\n| row line x | v |\n\nrow two and w.')}), context_adj=[tadj])
 
+    # 14, 17, 26, 27, 32: an HP site (delta, changed at the pinned merge H) resolved at X by its HP adjudication,
+    # whose hit_classifications classify the review hit on its region line; the line ends a sentence that begins on
+    # the line above (gamma), outside the region
+    hp_e = _with(ce.base_text, 'gamma line three stands here.\n\n', 'gamma line three stands here,\n')
+    hp_line = 'delta line four, with zeta, stands here.'
+    hp_h = _with(hp_e, 'delta line four stands here.', hp_line)
+
+    def hp_world(two=False):
+        w = World(a_text=hp_h, earlier=hp_e, two=two)
+        cv0 = w.coverage()
+        st = next(x for x in cv0.states if x.hp)
+        so = cv0.site_out[st.site['site_id']]
+        rec = {'site_id': st.site['site_id'], 'carried': dict(st.site['carried']), 'steps': so['hp_steps'],
+               'own_lines': [util.sha256(x) for x in st.block], 'semantic_classification': 'control: neutral text',
+               'author': 'control', 'hit_classifications': [{'line_sha256': util.sha256(hp_line),
+                                                              'profiles': ['np-review']}],
+               '_ref': {'path': 'records/hp.json', 'blob_sha256': '0' * 64}}
+        return w, [rec]
+    wh1, hp1 = hp_world()
+    sentence_edit = ('gamma line three stands here,', 'gamma line three, edited, stands here,')
+    # 14 without hit_classifications, so that only the site's own route decides it
+    run(14, wh1, wh1.main({A: sentence_edit}), hp=[dict(hp1[0], hit_classifications=[])])
+    run(32, wh1, wh1.main({A: sentence_edit}), hp=hp1)
+    run(17, wh1, wh1.main({A: ('epsilon closing line.', 'epsilon closing line, edited on main.')}), hp=hp1)
+    run(27, wh1, wh1.main({A: ('epsilon closing line.', 'epsilon closing line.\n\n' + hp_line)}), hp=hp1)
+    wh2, hp2 = hp_world(two=True)
+    run(26, wh2, wh2.main({B: ('final row three.', 'final row three, edited on main.')}), paths=(B,), hp=hp2)
+
     def failed_any(d):
         return sorted({c for sc in d.get('side_changes') or [] for ev in sc.get('record_conditions') or []
                        for c in ev.get('failed') or []})
@@ -641,7 +673,11 @@ def trial_controls(cap, out):
     held[30] = 'context-meaning-unverified' in classes(docs[30]) and validity(docs[30], 'does-not-hold')
     held[18] = {'context-structure-changed', 'base-drift'} <= set(classes(docs[18])) and \
         validity(docs[18], 'does-not-hold')
-    for n in (19, 23):
+    for n in (17, 26):
+        held[n] = clean(docs[n])
+    held[27] = 'reconciled-state' in failed_any(docs[27]) and 'base-drift' in classes(docs[27]) and \
+        validity(docs[27], 'does-not-hold')
+    for n in (14, 19, 23, 32):
         held[n] = 'context-meaning-unverified' in classes(docs[n]) and validity(docs[n], 'not-established')
     out['RECON-TRIAL'] = False  # the cases of TRIAL_NOT_BUILT are not built
     out['_RECON-TRIAL'] = {'built_cases_hold': all(held.values()), 'held': held, 'not_built': list(TRIAL_NOT_BUILT),
