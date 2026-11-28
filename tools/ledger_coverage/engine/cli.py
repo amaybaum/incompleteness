@@ -703,7 +703,60 @@ def custody_gate(a, out, repo, repo_path, argv):
     return res['exit_status'], res
 
 
+# R6.OUT.22: every subject (site, hit, file, pin and item) carries an explanation: the subject id and kind; the
+# anchor and its hashes; the provenance chain; the rule id and rule blob hash, or null; each matcher's result; and the
+# resulting state. Each part is read from the subject's own fields.
+explanation_subjects = (('site', 'sites'), ('hit', 'hits'), ('file', 'file_conformance'), ('pin', 'pins'),
+                        ('item', 'items'))
+_anchor_keys = ('file', 'line', 'last_line', 'lines', 'pin_lineno', 'line_sha256', 'pin_context_sha256',
+                'structure_context_sha256', 'current_context_sha256', 'current', 'fingerprint', 'sha256', 'tree')
+_provenance_keys = ('segment', 'obligation', 'statuses', 'provenance', 'region_splices', 'line_splices', 'held_by',
+                    'classified_by', 'record', 'records', 'splice', 'steps')
+_matcher_keys = ('profiles', 'level', 'class', 'cls', 'matches', 'pin_count', 'ordinal', 'reason')
+
+
+def rule_sources(loaded):
+    # {rule id or profile name: {path, blob_sha256}} of the run's rule files and profile sources
+    out = {}
+    for ref, doc in getattr(loaded, 'rule_files', None) or []:
+        for r in (doc or {}).get('rules') or [] if isinstance(doc, dict) else []:
+            if isinstance(r, dict) and isinstance(r.get('id'), str):
+                out.setdefault(r['id'], {'path': ref['path'], 'blob_sha256': ref['blob_sha256']})
+    for p in (loaded.config.get('profiles') or []) if isinstance(getattr(loaded, 'config', None), dict) else []:
+        src = p.get('source') if isinstance(p, dict) else None
+        if isinstance(src, dict) and isinstance(p.get('name'), str):
+            out.setdefault(p['name'], {'path': src.get('path'), 'blob_sha256': src.get('blob_sha256')})
+    return out
+
+
+def explain(kind, x, sources):
+    sid = x.get('site_id') or x.get('subject') or \
+        ('%s:%s' % (x.get('file'), x.get('line')) if kind == 'hit' else x.get('file') or x.get('path') or x.get('id'))
+    rid = x.get('rule_id')
+    ids = rid if isinstance(rid, list) else ([rid] if isinstance(rid, str) else [])
+    rule = None
+    if ids:
+        src = (sources or {}).get(sorted(ids)[0]) or {}
+        # an id that names no rule file or profile source of the run keeps a null path and hash
+        rule = {'id': rid, 'path': src.get('path'), 'blob_sha256': src.get('blob_sha256')}
+    return {'subject': {'id': sid, 'kind': kind},
+            'anchor': {k: x[k] for k in _anchor_keys if k in x},
+            'provenance': {k: x[k] for k in _provenance_keys if k in x},
+            'rule': rule,
+            'matchers': {k: x[k] for k in _matcher_keys if k in x},
+            'state': x.get('state', x.get('decision', x.get('status')))}
+
+
+def annotate_explanations(result, sources=None):
+    # adds R6.OUT.22's explanation to every subject of the result that has none (in place)
+    for kind, key in explanation_subjects:
+        for x in result.get(key) or [] if isinstance(result.get(key), list) else []:
+            if isinstance(x, dict) and 'explanation' not in x:
+                x['explanation'] = explain(kind, x, sources)
+
+
 def write(out, result, harness=False):
+    annotate_explanations(result)
     os.makedirs(out, exist_ok=True)
     mode = ((result.get('config') or {}).get('admission') or {}).get('mode')
     name = 'control-result.json' if harness or result.get('harness') else \
@@ -980,6 +1033,7 @@ def stages(a, repo, harness, result, extra_records, preflight_fn, control, envir
     outc = oc.compute(result['preflight'], result['record_checks'], items)
     result['outcome'] = outc
     result['exit_status'] = oc.exit_codes[outc]
+    annotate_explanations(result, rule_sources(loaded))
     finish_snapshot(result)
     return result
 
@@ -1090,6 +1144,20 @@ def _canonical_ledger_value(value):
     return value is None or isinstance(value, (str, int))
 
 
+def note_adapter_input(loaded, iface, path, data):
+    # R6.OUT.25: the blob hash of every input an adapter reads is recorded in the result's `adapters` list, under the
+    # adapter's own entry (`inputs`: [{path, blob_sha256}], each input once, in path order)
+    if data is None:
+        return
+    for entry in getattr(loaded, 'adapter_records', None) or []:
+        if entry.get('interface') == iface:
+            got = entry.setdefault('inputs', [])
+            item = {'path': path, 'blob_sha256': util.sha256(data)}
+            if item not in got:
+                got.append(item)
+                got.sort(key=lambda x: (x['path'], x['blob_sha256']))
+
+
 def load_adapter_input(repo, loaded, iface, rev_path=None, correspondence_context=None):
     """Reads an adapter's main input and companions by their pins; returns the adapter's output."""
     ov = getattr(loaded, 'control_overrides', {}).get(iface)
@@ -1106,12 +1174,19 @@ def load_adapter_input(repo, loaded, iface, rev_path=None, correspondence_contex
     else:
         commit = spec.get('commit') or loaded.ref['commit']
     data = cfgmod.read_ref(repo, commit, {'path': spec['path'], 'blob_sha256': spec['blob_sha256']}, iface)
+    note_adapter_input(loaded, iface, spec['path'], data)
     comps = {}
     for c in spec.get('companion', []):
         ccommit = c.get('commit') or commit
         comps[c['role']] = cfgmod.read_ref(repo, ccommit, {'path': c['path'], 'blob_sha256': c['blob_sha256']},
                                            '%s companion %s' % (iface, c['role']))
-    out = loaded.modules[iface].load(data, comps, lambda c, p: repo.read(c, p))
+        note_adapter_input(loaded, iface, c['path'], comps[c['role']])
+
+    def read(c, p):
+        b = repo.read(c, p)
+        note_adapter_input(loaded, iface, p, b)
+        return b
+    out = loaded.modules[iface].load(data, comps, read)
     errs = out.get('errors', [])
     if errs:
         kind = errs[0][0]
@@ -1166,14 +1241,19 @@ def op_record(a, repo, ctx, loaded, result):
     os.makedirs(out_root, exist_ok=True)
 
     class Reader:
+        # the replay adapter's reads, each recorded as an input of the adapter (R6.OUT.25)
         def __call__(self, commit, path):
-            return repo.read(commit, path)
+            b = repo.read(commit, path)
+            note_adapter_input(loaded, 'replay', path, b)
+            return b
 
         def listing(self, commit, dirs):
             res = []
             for d in dirs:
                 files = [(p, repo.read_blob(b)) for p, b in sorted(repo.paths(commit).items())
                          if p.startswith(d + '/')]
+                for p, b in files:
+                    note_adapter_input(loaded, 'replay', p, b)
                 res.append((d, files))
             return res
 

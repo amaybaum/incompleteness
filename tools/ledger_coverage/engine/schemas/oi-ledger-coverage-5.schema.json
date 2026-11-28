@@ -74,7 +74,8 @@
      "decision",
      "subject",
      "segment",
-     "fingerprint"
+     "fingerprint",
+     "explanation"
     ],
     "properties": {
      "obligation": {
@@ -120,6 +121,41 @@
        "does-not-hold",
        "not-established"
       ]
+     },
+     "explanation": {
+      "type": "object",
+      "required": [
+       "subject",
+       "anchor",
+       "provenance",
+       "rule",
+       "matchers",
+       "state"
+      ],
+      "properties": {
+       "subject": {
+        "type": "object",
+        "required": [
+         "id",
+         "kind"
+        ]
+       },
+       "anchor": {
+        "type": "object"
+       },
+       "provenance": {
+        "type": "object"
+       },
+       "rule": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "matchers": {
+        "type": "object"
+       }
+      }
      }
     }
    }
@@ -163,8 +199,46 @@
      "region_shared_with",
      "hp_overlap",
      "region_splices",
-     "line_splices"
-    ]
+     "line_splices",
+     "explanation"
+    ],
+    "properties": {
+     "explanation": {
+      "type": "object",
+      "required": [
+       "subject",
+       "anchor",
+       "provenance",
+       "rule",
+       "matchers",
+       "state"
+      ],
+      "properties": {
+       "subject": {
+        "type": "object",
+        "required": [
+         "id",
+         "kind"
+        ]
+       },
+       "anchor": {
+        "type": "object"
+       },
+       "provenance": {
+        "type": "object"
+       },
+       "rule": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "matchers": {
+        "type": "object"
+       }
+      }
+     }
+    }
    }
   },
   "hits": {
@@ -177,8 +251,46 @@
      "line_sha256",
      "profiles",
      "tree",
-     "state"
-    ]
+     "state",
+     "explanation"
+    ],
+    "properties": {
+     "explanation": {
+      "type": "object",
+      "required": [
+       "subject",
+       "anchor",
+       "provenance",
+       "rule",
+       "matchers",
+       "state"
+      ],
+      "properties": {
+       "subject": {
+        "type": "object",
+        "required": [
+         "id",
+         "kind"
+        ]
+       },
+       "anchor": {
+        "type": "object"
+       },
+       "provenance": {
+        "type": "object"
+       },
+       "rule": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "matchers": {
+        "type": "object"
+       }
+      }
+     }
+    }
    }
   },
   "stop": {
@@ -327,6 +439,98 @@
        "string",
        "null"
       ]
+     }
+    }
+   }
+  },
+  "file_conformance": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "explanation"
+    ],
+    "properties": {
+     "explanation": {
+      "type": "object",
+      "required": [
+       "subject",
+       "anchor",
+       "provenance",
+       "rule",
+       "matchers",
+       "state"
+      ],
+      "properties": {
+       "subject": {
+        "type": "object",
+        "required": [
+         "id",
+         "kind"
+        ]
+       },
+       "anchor": {
+        "type": "object"
+       },
+       "provenance": {
+        "type": "object"
+       },
+       "rule": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "matchers": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "pins": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "explanation"
+    ],
+    "properties": {
+     "explanation": {
+      "type": "object",
+      "required": [
+       "subject",
+       "anchor",
+       "provenance",
+       "rule",
+       "matchers",
+       "state"
+      ],
+      "properties": {
+       "subject": {
+        "type": "object",
+        "required": [
+         "id",
+         "kind"
+        ]
+       },
+       "anchor": {
+        "type": "object"
+       },
+       "provenance": {
+        "type": "object"
+       },
+       "rule": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "matchers": {
+        "type": "object"
+       }
+      }
      }
     }
    }
