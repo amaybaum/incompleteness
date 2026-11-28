@@ -1448,26 +1448,31 @@ def op_coverage(a, repo, ctx, loaded, records, result, commit, segment_refs):
     return items
 
 
+def replacement_regions(ctx, commit, frm_commit, led, seg_name):
+    # {(path, line): region info} of the replacement images of a ledgered segment at the commit, each with the text
+    # of the FROM region its splices replace (R6.HIT.2's replaced-region test)
+    info = {}
+    imgs = pl.image_lines(ctx, commit, led, ctx.corpus(commit))
+    by_id = {sp['id']: sp for sp in led['splices']}
+    for path, lines in imgs.items():
+        frm = ctx.ft(frm_commit, path)
+        for ln, ids in lines.items():
+            parts = []
+            for i in ids:
+                sp = by_id[i]
+                a = util.line_of_offset(frm.data, sp['start']) - 1
+                b = util.line_of_offset(frm.data, max(sp['start'], sp['end'] - 1)) - 1
+                parts.extend(frm.lines[a:b + 1])
+            info[(path, ln)] = {'class': None, 'splices': sorted(ids), 'from_region': '\n'.join(parts),
+                                'segment': seg_name, 'obligation': 'TERMS'}
+    return info
+
+
 def hit_regions(ctx, cv, segs, commit):
     """Line attribution at the commit: replacement images (with the replaced-region test) and historical regions."""
-    info = {}
     led_segs = [s for s in segs if s['kind'] == 'ledgered']
-    if led_segs:
-        seg = led_segs[-1]
-        led = seg['ledger']
-        imgs = pl.image_lines(ctx, commit, led, ctx.corpus(commit))
-        by_id = {sp['id']: sp for sp in led['splices']}
-        for path, lines in imgs.items():
-            frm = ctx.ft(seg['from'], path)
-            for ln, ids in lines.items():
-                parts = []
-                for i in ids:
-                    sp = by_id[i]
-                    a = util.line_of_offset(frm.data, sp['start']) - 1
-                    b = util.line_of_offset(frm.data, max(sp['start'], sp['end'] - 1)) - 1
-                    parts.extend(frm.lines[a:b + 1])
-                info[(path, ln)] = {'class': None, 'splices': sorted(ids), 'from_region': '\n'.join(parts),
-                                    'segment': seg['name'], 'obligation': 'TERMS'}
+    info = replacement_regions(ctx, commit, led_segs[-1]['from'], led_segs[-1]['ledger'], led_segs[-1]['name']) \
+        if led_segs else {}
     for st in cv.states:
         if st.hp and getattr(st, 'region_found', False) and not getattr(st, 'adjudicated', False) and \
                 not cv.site_out[st.site['site_id']]['hp_overlap']:
@@ -1915,6 +1920,14 @@ def op_execution(a, repo, ctx, loaded, records, result, control=None):
     tm = pl.Terms(ctx, X, [], deny, added=added, splice_texts=pl.splice_texts(ctx, H, X, led))
     tm.deny()
     items = list(ex.items) + list(tm.items) + per_edit(ctx, led, result)
+    # R6.HIT.2: op C runs op D restricted to the text of every replacement region, with the tree review profiles and
+    # the run's hit classifications, so that each hit in a replacement image is decided by the replaced-region test
+    rr = replacement_regions(ctx, X, H, led, '%s..%s' % (H[:8], X[:8]))
+    review_t = [p for p in ctx.profiles.values() if p.kind == 'review' and p.applies_to == 'tree']
+    if rr and review_t:
+        rt = pl.Terms(ctx, X, review_t, [], hit_records=trial_hits, chain_segments=[])
+        rt.review(region_info=rr)
+        items += [i for i in rt.items if (i.get('file'), i.get('line')) in rr]
     if dele is not None:
         F = resolve(repo, a.freeze) if a.freeze else None
         roles = {'scientific_base': H, 'candidate': X, 'freeze': F, 'certified': C,

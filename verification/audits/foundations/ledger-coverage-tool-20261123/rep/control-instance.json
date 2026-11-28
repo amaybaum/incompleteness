@@ -804,7 +804,7 @@
    },
    {
     "path": "tools/ledger_coverage/engine/cli.py",
-    "blob_sha256": "cdfba7f348cac8b020f692c9bb3e9de9754bc6a1d8cd3e58efb1f3bad56abf23"
+    "blob_sha256": "df6bf3c092f5d6bf88bf9a68918f6d6ac7a2dbd22ce112d7757d37e7fa5437da"
    },
    {
     "path": "tools/ledger_coverage/engine/config.py",
