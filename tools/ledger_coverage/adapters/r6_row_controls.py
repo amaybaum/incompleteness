@@ -894,6 +894,56 @@ def recon_schema(r, check, rec):
                                   else got[RS_CASES[9]]['disposition']}})
 
 
+# ---- SUPERSEDES-RESOLVE (R6.RECON.33, R6.REC.7, R6.REC.17) --------------------------------------------------------
+
+SUP_POS = ("a configuration version 2 whose supersedes names version 1, which is no longer at its path at F: version 1 "
+           "resolves at the newest commit on F's first-parent chain whose tree holds that path with that blob (positive)")
+SUP_CFG = "countercase: a configuration supersedes blob that no commit on F's first-parent chain holds at that path"
+SUP_REC = "countercase: a record's supersedes naming a record blob that no commit on the chain holds at that path"
+SUP_NOT_BUILT = [
+    'a finding made under version 1 binds version 2, resolved in that way, which carries the edit',
+    "a harness run (RT-L2) whose record's scientific_effect.configuration names the control-supplied draft "
+    'configuration: it resolves to that configuration (positive)',
+    'countercase: a harness run whose record names a configuration that is neither the draft configuration nor held '
+    "on REV's first-parent chain"]
+
+
+def supersedes_resolve(r, check, rec):
+    """Coverage runs of the synthetic configuration: version 2 supersedes version 1, which the commit holding version
+    2 deletes (it is held on the first-parent chain below), or names a blob no commit holds; and a hit classification
+    record whose supersedes names a blob no commit holds. The finding and harness (RT-L2) cases are not built here: they
+    are not run, and the control fails until they are."""
+    syn = sf.Syn()
+    pd = sf.patch_doc(syn.H, [])
+    base = {'patch_sha': sha(pd), 'files': {'syn/patch.json': pd}}
+    c1, p1, h1, f1 = syn.build(base)
+    d1 = p1.rsplit('/', 1)[0] + '/'
+    got, cases = {}, []
+
+    def run(case, sup, files, records=None):
+        v = dict(base, version=2, supersedes=sup, config_path='syn/cfg2/config.json',
+                 files=dict(base['files'], **files), records_extra=records or {})
+        c, p, h, _ = syn.build(v, at=c1)
+        # a referenced record is read by the run when it is supplied with --classify
+        read = [x for p_ in sorted(records or {}) for x in ('--classify', '%s:%s' % (c, p_))]
+        code, res = r.cli(syn.repo, ['coverage', '--commit', syn.H, '--check', 'zc'] + read, c, p, h)
+        got[case] = {'exit': code, 'stop': stop_class(res), 'classes': classes(res),
+                     'message': ((res or {}).get('stop') or {}).get('message', '')[:160]}
+        cases.append((case, {}))
+    # version 1 deleted at its path in the commits that hold version 2 (it lies at c1, on their first-parent chain)
+    run(SUP_POS, {'path': p1, 'blob_sha256': h1}, {p1: None, d1 + 'review.json': None})
+    run(SUP_CFG, {'path': p1, 'blob_sha256': '0' * 64}, {})
+    hits = {'schema': 'oi-hit-classification/1', 'record_id': 'syn-hits', 'author': sf.WRITER,
+            'supersedes': {'path': 'syn/hits.json', 'blob_sha256': '1' * 64}, 'classifications': []}
+    run(SUP_REC, {'path': p1, 'blob_sha256': h1}, {}, records={'syn/hits.json': hits})
+    holds = (not got[SUP_POS]['stop'] and (got[SUP_CFG]['exit'], got[SUP_CFG]['stop']) == (65, 'CONFIG_INVALID') and
+             'record-invalid' in got[SUP_REC]['classes'])
+    got['not run (fixture not built)'] = SUP_NOT_BUILT
+    check('SUPERSEDES-RESOLVE', 'R6.REC.17: a reference resolves on the first-parent chain; an unheld blob is refused',
+          'the positive without a stop; ERROR CONFIG_INVALID; FAIL record-invalid; the finding and harness cases run',
+          got, False if SUP_NOT_BUILT else holds, cases=cases)
+
+
 # ---- RT-SHIFT and RT-M (R6.CTRL.11): helpers for a1_controls.py, which holds the A1 world at F ------------------
 
 RT_FILES = ('papers/Main.md', 'book/The-Incompleteness-of-Observation-FULL.md')
@@ -954,6 +1004,7 @@ GROUPS = [('CTX-INDICATOR', ctx_indicator), ('HP-SEMCLASS', hp_semclass), ('HP-R
           ('OUT-EXPLAIN', out_explain), ('REPRO-PYVER', repro_pyver),
           ('CONFIG-REFS', config_refs), ('LC-7', lc7), ('DELEG-RECDIR', deleg_recdir),
           ('HIT-REPLACEMENT', hit_replacement), ('RECON-FIELDS', recon_fields),
-          ('REVIEW-SCHEMA', review_schema), ('RECON-SCHEMA', recon_schema)]
+          ('REVIEW-SCHEMA', review_schema), ('RECON-SCHEMA', recon_schema),
+          ('SUPERSEDES-RESOLVE', supersedes_resolve)]
 IDS = [g[0] for g in GROUPS]
 
