@@ -83,3 +83,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | q13-review-cc56f363.md | `9b9a6b19a92a6b6ec719e847b72a25f5a51f07e8107c092205c133073ade0bf5` | `9b9a6b19a92a6b6ec719e847b72a25f5a51f07e8107c092205c133073ade0bf5` |
 | worktree-cleanup-20261129.json | `0afee1ed8ab312f602cafb3a79291c1fb3cb7f09ce47d6dd551a2fabec27aa7c` | `0afee1ed8ab312f602cafb3a79291c1fb3cb7f09ce47d6dd551a2fabec27aa7c` |
 | instruction-compliance-deviations.md | `699a20699d13d4fd38154c0c473473f27c4851902566fff6cffe5cbc5ba38913` | `699a20699d13d4fd38154c0c473473f27c4851902566fff6cffe5cbc5ba38913` |
+| regression-recheck-1468-final-d2c8d803.md | `f25771db4979b61190fc240edcacfa493b7188fe2bbfa8af839a2aefcb21f4cc` | `2fda2710e77556645ac2aba1e56c0b81ea81e34b0998699ddedd9c8fd7aac24d` |
