@@ -305,7 +305,11 @@ Item 2 reads:
    2. every extended criterion-5 hit at X that no edit covers is listed, and each is classified by a non-author
       reviewer as finite-scoped, interrogative, open or scoped by reference, the method of #1169 comment 7092885251 (a);
       among the reviewed cases are a new pointer site that no edit covers, a site of the frozen map whose edit is gone,
-      and a J row read as independent of finiteness;
+      and a J row read as independent of finiteness. The reviewer also lists and so classifies every line of `papers/`
+      and `book/` at X, outside every splice, on which a sentence states or uses finiteness of the substratum, the
+      universe, $S$ or the total configuration space, whatever its wording, and states the search used, so that the
+      list does not depend on a pattern family. Each such line that is not classified as one of these four kinds is a
+      retirement defect under §9 step 3 (owner decision Q5 item 2, #1477 comment 7252481714);
    3. `preserve_check.py --commit X --plan F` reports 0 findings, so every pattern-matching line not at H lies in a
       splice.
 
@@ -446,7 +450,7 @@ can pass. The corrected checkers are pinned in §32.10, and they differ from `4c
 
 | Reference | Claim it is attached to | Classification |
 |---|---|---|
-| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
+| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comment 7252481714 (Q5); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
 | Route assessment, #1477 comment 7243245360 | The route and the list of changes | provenance: G1 adopts the list; nothing here is established from the assessment |
 | O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |
 | Non-author H-slope classification, `tools/a1-evidence-reviews-20261128` at `d2134cd2269da0131058862cd7f8ac3fe782bf50`, `evidence/reviews-20261128/hslope-classification/` (`sites.tsv` sha256 `b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2`) | The site list of Q3 item 2 (D428–D437) | support off `main` for the site list: a gap until the classification lands on `main`, no later than the records (§A.42 item 2) |
