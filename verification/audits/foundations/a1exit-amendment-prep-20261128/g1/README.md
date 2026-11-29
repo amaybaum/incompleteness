@@ -147,8 +147,7 @@ The joint review of `a65793a0` (`evidence/reviews-20261128/joint-review-a65793a0
 `tools/a1-evidence-reviews-20261128`, at `c95a2807a7974b62876911d9bf7a029c5a548014`) lists findings P1–P8. P2 and
 P4–P8 are applied in `S32-PROPOSED.md` and `RECONCILIATION-H.md`: rule 6 of §32.6 as the review words it, §32.9
 restated, the Q3 and Q4 records in the class "added", 391 for 384, the consequences of #1554 and #1578 in §32.2
-step 1, and the safeguard reviews in §32.8. P1, the deciding rule of §32.3 (i), awaits the owner, and §32.3 and the
-`--static` criterion of §32.6 are unchanged.
+step 1, and the safeguard reviews in §32.8. P1, the deciding rule of §32.3 (i), is answered by owner decision Q6 (below).
 
 P3: `edits.json` and `ledger.json` are committed here and pinned in §32.10. `ledger.json` was written by
 `preserve_check.py --build-ledger` at its pin. In a disposable clone at H, with the record directory placed as a
@@ -156,3 +155,13 @@ stand-in for F (P's PREREG.md with this §32 appended, P's `t0_jobs_44939798305.
 pins), `preserve_check.py --verify-pins` and `--verify-ledger` both exit 0. The class counts of §32.2 are re-measured
 by the pinned `preserve_check.py --reconcile` there. The checkers are unchanged, and the runs of §32.6 on the final
 candidate are still owed.
+
+## Owner decision Q6 and the item 2 (i) evaluator
+
+Owner decision Q6 (`amaybaum`, #1477 comment 7252791074, 2026-11-29T07:57:06Z) adopts the N1 criterion,
+`revised-spec.md` at `d280fa4a` (sha256 `d7a636ab…`), for the final-candidate run, with R-A to R-E and without O-1.
+`S32-PROPOSED.md` carries its text in §32.3 item 2 (i), the `edits_check.py` entry of §32.6 and §32.10.
+`checkers/item2i_check.py` implements clauses (a)–(e) from that text alone, imports the pinned `edits_check.py`'s
+functions and changes no checker. It writes a structured result, one entry per site or finding with its clause,
+disposition and evidence, and lists the admitted dispositions and listed sites that clause (f) gives the reviewer; its
+exit status decides. Its pin in §32.10 counts once an independent review accepts these exact bytes.
