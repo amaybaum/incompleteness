@@ -116,6 +116,17 @@ the ledgered file `AGENTS.md` after DP-1's suspension of merges affecting ledger
 2026-11-27T09:01:16Z), with no exception recorded beforehand; the owner resolved it on 2026-11-28 as an explicitly
 granted exception (#1477 comment 7239412802). `AGENTS.md` is re-pinned at H.
 
+Two merges of the table also bear on the plan's checkers (E..H provenance review, findings F1 and F2):
+
+- #1554 adds `AGENTS.md:1665` (§A.50 item 2, "… such as the A1 retirement plan of"), which names the retirement,
+  states no premise and is held by no edit. Q1 clears it for `--repo-scan` by an explained entry, and Q1b item 1 for
+  `--simulate` by one exact-path, exact-line entry (§32.6).
+- #1578 adds 28 lines after line 2258 of `verification/lean/edge_rigidity_probe.py`, the R7 guard, and replaces its
+  line 2270 by four, so every line below moves by 31 and the line-keyed pins of `guards_check.py` no longer hold their
+  text at H. Q1b item 3 re-keys its 44 keyed lines by +31 (§32.6). #1578 also adds the release-gate steps
+  `claims-controls` and `claims-r4-report`, which P's trials did not exercise; they run at T1″ and X, and their outcome
+  is part of the trial evidence.
+
 H also carries two defects outside A1 and outside the ledger, SM:264/268 (#1574) and ch05:13 = FULL:1328 (#1571),
 whose corrections the owner deferred until the retirement lands (#1169 comment 7182986451). No planned edit touches
 their sites, and the retirement neither discharges nor certifies them.
