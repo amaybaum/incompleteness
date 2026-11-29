@@ -24,6 +24,8 @@ written later, on the plan branch.
   findings F1 and F2 of the independent review of the Q8 records.
 - `q11-edit-records.json` and `q11-trace.md`: the records of owner decision Q11 (D474–D478 and the re-cut of D457) and
   the trace of each to findings N1–N3 and the ch14:184 note of the completeness sweep.
+- `q12-edit-records.json` and `q12-trace.md`: the records of owner decision Q12 (D479–D481) and the trace of each to
+  finding R1 of the combined independent review of the Q10 and Q11 corrections.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `edits.json` and `ledger.json`: the final edit list (458 records) and its ledger at H (456 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
@@ -222,6 +224,16 @@ findings to the same correction unit (`evidence/reviews-20261128/structural-sile
 S1–S3 are deferred. `q11-edit-records.json` holds the records and the re-cut, and `q11-trace.md` traces them. §32.2
 states the additions: 468 records, 466 splices in 48 files. `edits.json`, `ledger.json` and the pins are not changed
 here.
+
+## The Q12 records
+
+Owner decision Q12 (`amaybaum`, #1477 comment 7256162275, 2026-11-29T12:55:36Z) authorizes three records for finding R1
+of the combined independent review of the Q10 and Q11 corrections
+(`evidence/reviews-20261128/q10-q11-combined-review-6a0e2015.md` on `tools/a1-evidence-reviews-20261128` at
+`08442347491034266694653917f3f3412976666f`), in the review's exact wording: Computation:218 (D479) and ch14:188 and its
+FULL mirror (D480, D481). Each scopes "because the latter cannot deliver it" to a finite substratum, as D476 does at
+Computation:204. `q12-edit-records.json` holds the records and `q12-trace.md` traces them. §32.2 states the additions:
+471 records, 469 splices in 48 files.
 
 ## The final pins (Q7, Q8)
 
