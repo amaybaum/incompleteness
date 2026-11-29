@@ -608,8 +608,8 @@
 +  (`joint-review-a65793a0.md`).
 +- **Missing.** On the final candidate: the checks of §32.6, each by its exit status, with the restated item 2; and the
 +  reviews the joint review lists as owed there, among them the site-map classification and a re-check of the joint
-+  review. Also missing are the independent review of `item2i_check.py`, which decides §32.3 (i) (Q6), and its pin in
-+  §32.10.
++  review. Also missing is the independent review of `item2i_check.py`, which decides §32.3 (i) (Q6), and of the bytes its
++  §32.10 pin names.
 +- **Accountable Issue.** #1169.
 +- **What resolves it.** Those reviews and checks recorded on the guiding PR, and G2 and G3.
 +
@@ -626,7 +626,7 @@
 +| `guards_check.py` | `19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478` |
 +| `preserve_check.py` | `0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe` |
 +| `t0_jobs_44939798305.json` | `8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce` |
-+| `item2i_check.py` | `77d61b16dd8e44d861fc5777f889acaa3042a9ab7de64a20fc52b0af136cfc34` |
++| `item2i_check.py` | `e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7` |
 +| `stale-edit-records.json` | `1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535` |
 +
 +**The FAIL stays.** The FAIL recorded at `a65793a063d33f2575870bdb3d341d1199a99475` under the earlier wording is a

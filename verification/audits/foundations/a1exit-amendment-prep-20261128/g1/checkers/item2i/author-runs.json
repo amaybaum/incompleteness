@@ -381,5 +381,181 @@
     }
    ]
   }
- ]
+ ],
+ "corrected_evaluator": {
+  "status": "author self-check on the evaluator corrected for review finding C-1; not the independent implementation review",
+  "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+  "setup": "as above, with this directory at the correcting commit; mutation inputs are recorded by sha256",
+  "runs": [
+   {
+    "run": "E432",
+    "mutation": "the unmodified candidate: 432 records of edits.json, stale-edit-records.json and M as rebuilt at H",
+    "mutated_input": null,
+    "mutated_input_sha256": null,
+    "plan_commit_F": "21309015ff99b0980ae535f6174b01f6241f43be",
+    "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 21309015ff99b0980ae535f6174b01f6241f43be --out RESULT.json",
+    "exit_status": 0,
+    "result_sha256": "381df94b1137aa7ca47b1a6c94bae2164ea4e5400ec8b3eeefa925c11e2b857f",
+    "M_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+    "entries_by_clause_and_disposition": {
+     "input pass": 5,
+     "a recorded": 1,
+     "b pass": 191,
+     "c3 admitted": 119,
+     "c1 listed": 5,
+     "c2 recorded": 20,
+     "c1 admitted": 22,
+     "c2 admitted": 7,
+     "d admitted": 2,
+     "e listed": 7
+    },
+    "deciding_entries": [
+     {
+      "clause": "input",
+      "subject": "M pin",
+      "disposition": "pass",
+      "evidence": {}
+     },
+     {
+      "clause": "input",
+      "subject": "M built at H",
+      "disposition": "pass",
+      "evidence": {}
+     },
+     {
+      "clause": "input",
+      "subject": "pin of edits_check.py",
+      "disposition": "pass",
+      "evidence": {}
+     },
+     {
+      "clause": "input",
+      "subject": "pin of item2i_check.py",
+      "disposition": "pass",
+      "evidence": {}
+     },
+     {
+      "clause": "input",
+      "subject": "pin of stale-edit-records.json",
+      "disposition": "pass",
+      "evidence": {}
+     },
+     {
+      "clause": "a",
+      "subject": "edits_check.py --static exit status",
+      "disposition": "recorded",
+      "evidence": {
+       "exit_status": 1
+      }
+     },
+     {
+      "clause": "d",
+      "subject": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+      "disposition": "admitted",
+      "evidence": {
+       "H_line": 5284,
+       "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+       "pin_line": 5282,
+       "record": "D185"
+      }
+     },
+     {
+      "clause": "d",
+      "subject": "ptr site book/ch19-open-problems.md:212 has no edit",
+      "disposition": "admitted",
+      "evidence": {
+       "H_line": 212,
+       "finding": "ptr site book/ch19-open-problems.md:212 has no edit",
+       "pin_line": 212,
+       "record": "D184"
+      }
+     }
+    ]
+   },
+   {
+    "run": "X-unmapped",
+    "mutation": "a ptr site (p0_id p2-census, so outside (c) step 3) added to M at papers/Main.md:337, an H line that L_f leaves unmapped, with no edit",
+    "mutated_input": "M",
+    "mutated_input_sha256": {
+     "xu2-M.json": "db8556c2d6b1b7b980971432abd5fd3f7a12fc1a7dc53f4cdaf721a9f72e1af1"
+    },
+    "plan_commit_F": "21309015ff99b0980ae535f6174b01f6241f43be",
+    "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 21309015ff99b0980ae535f6174b01f6241f43be --out RESULT.json",
+    "exit_status": 1,
+    "result_sha256": "0cd87a2c63e67ab28820f605a9f12bd577082dc8f67d68cca37008c5bb296265",
+    "M_sha256": "db8556c2d6b1b7b980971432abd5fd3f7a12fc1a7dc53f4cdaf721a9f72e1af1",
+    "entries_by_clause_and_disposition": {
+     "input pass": 5,
+     "a recorded": 1,
+     "b pass": 192,
+     "c3 admitted": 119,
+     "c1 listed": 5,
+     "c2 recorded": 20,
+     "c1 admitted": 22,
+     "c2 admitted": 7,
+     "d admitted": 2,
+     "d fail": 1,
+     "e listed": 7
+    },
+    "deciding_entries": [
+     {
+      "clause": "d",
+      "subject": "ptr site papers/Main.md:-1000000337 has no edit",
+      "disposition": "fail",
+      "evidence": {
+       "finding": "ptr site papers/Main.md:-1000000337 has no edit",
+       "key": [
+        "papers/Main.md",
+        "H",
+        337
+       ],
+       "reason": "an unmapped key is not a pin line"
+      }
+     }
+    ]
+   },
+   {
+    "run": "X-negkey",
+    "mutation": "X-unmapped plus a ptr edit DX01 (the old and new of D001), part 2, mirror_of null, whose declared site is papers/Main.md:-1000000337, the integer the evaluator passes to sitemap_check as the unmapped key",
+    "mutated_input": "M and edits.json",
+    "mutated_input_sha256": {
+     "xu2-M.json": "db8556c2d6b1b7b980971432abd5fd3f7a12fc1a7dc53f4cdaf721a9f72e1af1",
+     "xn-edits.json": "f8c589b3544cdfd31e690665fc0857169063fe5be0640a1e7ea86baa6af50321"
+    },
+    "plan_commit_F": "22e4d34bfbbca8cd2cb05dfdf2e1cb9abdd732d2",
+    "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 22e4d34bfbbca8cd2cb05dfdf2e1cb9abdd732d2 --out RESULT.json",
+    "exit_status": 1,
+    "result_sha256": "51b6d386b29326abd7f0473eb546c8bfe64a48b311ca60fd205505c6e3136203",
+    "M_sha256": "db8556c2d6b1b7b980971432abd5fd3f7a12fc1a7dc53f4cdaf721a9f72e1af1",
+    "entries_by_clause_and_disposition": {
+     "input pass": 5,
+     "a recorded": 1,
+     "b pass": 192,
+     "c3 admitted": 119,
+     "c1 listed": 5,
+     "c2 recorded": 20,
+     "c1 admitted": 22,
+     "c2 admitted": 7,
+     "d admitted": 2,
+     "d fail": 1,
+     "e listed": 7
+    },
+    "deciding_entries": [
+     {
+      "clause": "d",
+      "subject": "ptr site papers/Main.md:-1000000337 has no edit",
+      "disposition": "fail",
+      "evidence": {
+       "key": [
+        "papers/Main.md",
+        "H",
+        337
+       ],
+       "reason": "an unmapped key (f, H, h) is covered by no edit"
+      }
+     }
+    ]
+   }
+  ]
+ }
 }

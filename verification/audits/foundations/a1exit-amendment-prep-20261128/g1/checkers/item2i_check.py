@@ -453,6 +453,15 @@ class Evaluation:
                          reason='an unmapped key is not a pin line')
                 continue
             self.admit_d(x, f, p)
+        reported = set()
+        for x in bad:
+            m = NO_EDIT.match(x)
+            if m and int(m.group(2)) < 0:
+                reported.add((m.group(1), int(m.group(2))))
+        for (f, h), k in sorted(self.unmapped_keys.items()):
+            if (f, k) not in reported:
+                self.add('d', 'fail', 'ptr site %s:%d has no edit' % (f, k), key=[f, 'H', h],
+                         reason='an unmapped key (f, H, h) is covered by no edit')
 
     def admit_d(self, x, f, p):
         cps = self.counterparts(f, p)
