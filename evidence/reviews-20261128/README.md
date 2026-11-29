@@ -27,3 +27,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | hslope-classification/classification.json | `475590e8f7e906223e4646ad3c1cb6a5ac637031a85ed5e49b6b7f60a523f71f` | `475590e8f7e906223e4646ad3c1cb6a5ac637031a85ed5e49b6b7f60a523f71f` |
 | hslope-classification/review.md | `374c5bd272cbb86c8efc9bd636be03eee4817ee06d9227016376d09ae3e8c656` | `374c5bd272cbb86c8efc9bd636be03eee4817ee06d9227016376d09ae3e8c656` |
 | regression-recheck-1468-final-12ee265f.md | `fc35874b13c5eeaf2754abba5758165abfa9406f0c4afb4a403e9c4b44f6cbee` | `fc35874b13c5eeaf2754abba5758165abfa9406f0c4afb4a403e9c4b44f6cbee` |
+| scientific-delta-rereview-12ee265f.md | `ac164fe0406ac4cd7aa6f65a6e587b957c1f81130b8ddbc552d4552ec205f9d3` | `1959045756fc468661496c77cc3000065414e109fcef892bed1693da2c6a069f` |
