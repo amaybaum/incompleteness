@@ -33,3 +33,13 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | joint-review-a65793a0.md | `529b5b67d67e2643500ff22e2a9ad32204cbf1524e3a2b7a8d1c2aa7b00603f1` | `2c6569c0df230bc5de6ec17630aa88399c1439df2df58ac7851785bd903c10cf` |
 | n1-package-a65793a0.md | `93e43a00afc4d9d5d4f7a701bb56e64235922b6fda095e5f1fe64ed8a4ab8598` | `93e43a00afc4d9d5d4f7a701bb56e64235922b6fda095e5f1fe64ed8a4ab8598` |
 | committed-blob-verification-d861cef5.json | `e5b0619a12a57e1e61ff4bbe3d1ef8d2201597342632871f8327748105bae56e` | `b7c6671a3ae7deef28fbdbd5fad53bad2d2acb6af16fd10c4a5995ac731aed2d` |
+| n1-independent-review-d861cef5/review.md | `c5c127767358ca116f558824d695317ef720e76f56a0a669ecd5a95096ce227c` | `c5c127767358ca116f558824d695317ef720e76f56a0a669ecd5a95096ce227c` |
+| n1-independent-review-d861cef5/regression/R1-withdrawal-text-at-a-lost-edit.py | `fb16f35557dfcd19e9fb8aa503f8f16a193fd54eb1edaf230bac775e178c3ab7` | `9cc62afb356f2fa576d598db2f39312c76a1b9103f1ef9ef6f000b10fd233684` |
+| n1-independent-review-d861cef5/regression/R2-unvetted-withdrawal-record-at-real-H.py | `4ad23adec735a30fdc341634ee20480844330218371e446efa396d2e31e15095` | `8d7c158629f0538dec2b3305db58dc7737a0a067daa76dd56a5161652b3eb057` |
+| n1-independent-review-d861cef5/regression/R3-withdrawal-correspondence-is-unique.py | `b364485ac3d77cd7a040f4937a03bcfa47eff8574080845a5255636d057c3bb3` | `38acc348cf364a5550ada698158c291fd5c3be52b8915a030e07fbbefba26791` |
+| n1-independent-review-d861cef5/regression/R4-read-list-numbering.py | `db52cc6acd54f9391ab6ac3573ba552788e5467a08192f48b4496fd0c852f1bc` | `14b82bc5c5477d62888aa1e6cc9d71360a0c32fbb08e443eeba896f6435fc397` |
+| n1-independent-review-d861cef5/regression/R5-paraphrase-pointer-in-a-covered-line.py | `152606d0e884ccb8dc81ee1c4c03ce5f00b83ed13846ae26f9912b385e910aa0` | `44ccc3bb612ffec2847e90a9af92b5ed73c37994e5dda034478498095ff52753` |
+| n1-independent-review-d861cef5/regression/R6-paraphrase-pointer-in-an-edit-new.py | `b0e8dc6811e49819311cfc594465193413933ab3844223c7f6ecc64f82c903e1` | `12eca62b9daf650aa022c108a0e75174f2c9ffda804352011542d5fe3dba2b12` |
+| n1-independent-review-d861cef5/regression/R7-pointer-back-at-D185-site.py | `f2ea853fd62ff5182db1e15a751f57d56bf53de587f98ee2883ad1e02a9b217b` | `0e7663e317c530e377169f39a3a2e63f9323b4036028d3c3fd99b6aa8863927b` |
+| n1-independent-review-d861cef5/regression/R8-c1-anchor-on-two-lines.py | `f508419b3e4c34bdfb0430504df975021703dddb6619539bba73618239f8e5c5` | `7848c97d0dbcaf320d20c3d8099022b6333b463ff052aafc301fcb04c5dcb947` |
+| n1-independent-review-d861cef5/regression/_runner.txt | `36c2b6aa2b2260c5e6cf093c29c579c787aab34ab0bf771e07bd64ccceddce68` | `a88bc1130e091d8df4ac1f51d527ad1c1d149815f0217eb98530dcfce5240ecb` |
