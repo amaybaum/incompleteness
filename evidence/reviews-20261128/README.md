@@ -124,3 +124,13 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | prefreeze-f1d87823/pfg2/release-gate-T0dd-steps.json | `3c268d781d3a6e9b72fc09c729a2e69f4218bbd3b8f44c655f0b04aae38f1165` | `2fa52e739ec0c3c4751b0f01382f450170d0fcb653615bc9cca67d1e32c0b2a4` |
 | prefreeze-f1d87823/pfg2/a2-artifacts.json | `c79eae2ada495b4f4b93b6a2649d56fc3bbc2afde617f3a2bd88c951ff1259e1` | `c79eae2ada495b4f4b93b6a2649d56fc3bbc2afde617f3a2bd88c951ff1259e1` |
 | prefreeze-f1d87823/pfg2/juno/probe.out | `f3cca5e4328993cfa0b03c7052171a13c1fba5298678ee5c2a3c25b47521fe18` | `f3cca5e4328993cfa0b03c7052171a13c1fba5298678ee5c2a3c25b47521fe18` |
+| prefreeze-f1d87823/pfg1/pc-commit-T0dd.json | `db34a27b6f93c62524b7c6c1e78176687cc02797280ebd60519d4d57f3f12779` | `db34a27b6f93c62524b7c6c1e78176687cc02797280ebd60519d4d57f3f12779` |
+| prefreeze-f1d87823/pfg1/pc-reconcile-P.json | `4788ad1a7188fb2416d61b8c9deae26be29e7ee0b5cd6dd0cc844526df13164b` | `4788ad1a7188fb2416d61b8c9deae26be29e7ee0b5cd6dd0cc844526df13164b` |
+| prefreeze-f1d87823/pfg1/pc-reconcile-Pstar.json | `fa9c1b184858a4f1fe238339fc129de1e2c970ee92cd21451ff2f5f305068c23` | `fa9c1b184858a4f1fe238339fc129de1e2c970ee92cd21451ff2f5f305068c23` |
+| prefreeze-f1d87823/pfg1/pc-self-test.json | `4970cfbeb918effff10c96cba133fb6f6ec084e79afad1c68c9fd0d971cbce3d` | `4970cfbeb918effff10c96cba133fb6f6ec084e79afad1c68c9fd0d971cbce3d` |
+| prefreeze-f1d87823/pfg1/pc-tree-T0dd-mutants.json | `b8791e78d92de615360e23c284055ad1a063397e3c0ff50b7cc01ebc96ee6d17` | `67ea883206fba872611a404f3bf68b4d8c59def49fecd70e59fb4a37e5469250` |
+| prefreeze-f1d87823/pfg1/pc-verify-ledger.json | `2c04740b8c49ab8fb2802536dd30bed86541f68fea30e319bf191ed8b2fc9596` | `2c04740b8c49ab8fb2802536dd30bed86541f68fea30e319bf191ed8b2fc9596` |
+| prefreeze-f1d87823/pfg1/pc-verify-pins.json | `491e47415eeb36c631d0e3574627f7bfd79edb45125e99e02a4a5fed28930b15` | `491e47415eeb36c631d0e3574627f7bfd79edb45125e99e02a4a5fed28930b15` |
+| prefreeze-f1d87823/pfg1/SHA256SUMS | `83b9a019cc0f72cd35bb669d353c12ab8b9ff8d0768dfa434ac3a5887f2888d6` | `83b9a019cc0f72cd35bb669d353c12ab8b9ff8d0768dfa434ac3a5887f2888d6` |
+| prefreeze-f1d87823/pfg1/ids.txt | `d26b65007f471dd37d2e9b899fd9ab0018f84bbd41e8afdfa89485b88c6bd948` | `d26b65007f471dd37d2e9b899fd9ab0018f84bbd41e8afdfa89485b88c6bd948` |
+| prefreeze-f1d87823/pfg1/T0dd.txt | `e7dfb04df84f812d59439a637d1e9759b7373de0632d76699b43b2c426c0ef33` | `e37615cf61cc2b2a71ea512725b9c7266454c777a94a4929a5c344b18bd574ba` |

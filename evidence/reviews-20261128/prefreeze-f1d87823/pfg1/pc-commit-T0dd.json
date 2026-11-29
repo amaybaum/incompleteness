@@ -1,0 +1,33 @@
+{
+ "base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "candidate": "d3973e7d7f86d77d50e66c7b99ee338b65e2cc4c",
+ "checker": "preserve_check.py",
+ "checks": [
+  {
+   "discrepancies": [],
+   "name": "record pins (PREREG §26.4) and the plan's own checker",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "ledger spans and hashes at the base",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "scope assertions of amendment §31 in the candidate",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "candidate against base, ledger, regenerated artifacts and plan record",
+   "status": "pass"
+  }
+ ],
+ "ledger_base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "ledger_sha256": "d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0",
+ "mode": "commit",
+ "plan": "f1d878235c4d63e5f96eefbb1f40b473c7e100e6",
+ "schema": "a1exit-checker-result-v1",
+ "verdict": "pass"
+}

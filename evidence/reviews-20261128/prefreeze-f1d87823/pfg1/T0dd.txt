@@ -1,0 +1,12 @@
+T0'' (pre-freeze gate, workstream 1, item 1) from P_c f1d878235c4d63e5f96eefbb1f40b473c7e100e6
+commit d3973e7d7f86d77d50e66c7b99ee338b65e2cc4c
+tree   5a76a5a956fa6cddfc1e3a2b71d26ff2b1320413
+parent feca0cd4368d8845ea9570f77844df19098b81d8 (H, the only parent)
+builds: two, identical commit and tree ids (b1, b2), each in a new hand-built clone (git init, alternates to <repository clone>/.git/objects, copy of its shallow file) and a new work directory (work-b1, work-b2).
+how: build_t0dd.sh (sha256 in build-sha.txt) = the earlier T0' builder build_t0prime.sh with H = feca0cd4..., the default date changed to 2026-11-29T12:00:00+0000, the commit message naming T0'' and P_c, and its worktree-removal trap removed (nothing deleted). Steps: worktree of P_c, P_c's preserve_check --verify-pins --plan P_c, P_c's guards_check.py --predict <tree>, git add -A, write-tree, structural guards (record dir tree = P_c's a2ed3b1e, no PDF differs from H, 69 changed paths: 49 ledgered, 10 TeX, 2 other, 9 record), then
+  git commit-tree <tree> -p H -F message.txt --no-gpg-sign (commit.gpgSign=false), unsigned
+  author    Claude <<commit identity e-mail>> 2026-11-29T12:00:00+0000
+  committer Claude <<commit identity e-mail>> 2026-11-29T12:00:00+0000 (both GIT_*_DATE fixed; LC_ALL=C TZ=UTC)
+  message: work-b1/message.txt (byte-identical in work-b2)
+remote head check skipped (T0P_REMOTE_CHECK=0): P_c is not on origin; it is in the shared store as an object (no local ref cand-F-20261129 is visible in <repository clone>).
+The commit object exists only in the clones b1 and b2 (their own object stores); no ref names it; nothing pushed.

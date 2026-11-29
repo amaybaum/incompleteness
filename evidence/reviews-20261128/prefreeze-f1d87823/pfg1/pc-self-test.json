@@ -1,0 +1,823 @@
+{
+ "base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "candidate": null,
+ "checker": "preserve_check.py",
+ "checks": [
+  {
+   "discrepancies": [],
+   "name": "record pins (PREREG §26.4) and the plan's own checker",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "ledger spans and hashes at the base",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: base control: build.sh's recipe reproduces the base TeX of every ledgered source",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: positive control: base, ledger, rebuilt TeX, census fingerprints and the plan's record pass (475 splices)",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: scope assertions: the predicted candidate carries every corrected sentence",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: scope assertions: the unedited base fails every one the plan adds (65 findings)",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: scope assertions: a candidate without D391 fails",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: reconcile: a ledger against itself has every splice unchanged and no drift",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: reconcile: a changed replacement is drift",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: reconcile: splices after a base insertion, shifted by its length, are explained",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: reconcile: a span moved by anything else is drift",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: scope assertions: a superseded form in FULL fails",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-missing-D224 (one ledgered change not made): fails with \"missing ledgered change D224\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-missing-D121 (one ledgered change not made): fails with \"missing ledgered change D121\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-missing-D302 (one ledgered change not made): fails with \"missing ledgered change D302\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-missing-D262 (one ledgered change not made): fails with \"missing ledgered change D262\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-missing-D358 (one ledgered change not made): fails with \"missing ledgered change D358\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-altered-D229 (a replacement differs by one space): fails with \"ledgered change D229 altered\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-extra-in-ledgered-file (a word outside every splice of papers/Main.md): fails with \"unauthorized change outside every splice\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-extra-in-untouched-file (a comment added to tools/release_gate.py): fails with \"unauthorized change in a file the ledger does not touch\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-guard-code (an operator of the R7 guard): fails with \"structural change outside string constants or comments\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-guard-literal (a string constant of the R7 guard outside every splice): fails with \"unauthorized change outside every splice\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-lean-code (a Lean definition): fails with \"structural change outside string constants or comments\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-added-file: fails with \"file added outside the record directory\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-deleted-file: fails with \"file deleted\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-tex-hand-edit (papers/GR.tex with one word changed): fails with \"papers/GR.tex: differs from its rebuild\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-tex-untouched (papers/Juno.tex, whose source is not ledgered): fails with \"papers/Juno.tex\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-sc42-hand-edit (the SC-42 result edited): fails with \"differs from the SC-42 checker\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-sc42-not-regenerated (the candidate is not a git checkout): fails with \"not regenerated\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-coverage-unnamed-fingerprint (every fingerprint set to deadbeef): fails with \"verification/coverage/LEDGER.json\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-coverage-named-wrong (MAIN:L-3 with its base fingerprint): fails with \"verification/coverage/LEDGER.json\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-coverage-field (a field other than a fingerprint): fails with \"verification/coverage/LEDGER.json\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-ledger-replaced (the record's ledger.json replaced by {}): fails with \"ledger.json: record file differs from the plan\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-checker-replaced (the record's preserve_check.py replaced): fails with \"preserve_check.py: record file differs from the plan\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: MT-record-added (a new record file outside execution/): fails with \"record file not in the plan\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: a new execution record under execution/ passes",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: a rebuilt PDF of a ledgered source is left to the CI build",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare: rebuilt, recorded, build succeeded, equal in pages and text: passes",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-build-failed (build.rc 1): fails with \"the CI build did not succeed\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-build-rc-missing: fails with \"the CI build did not succeed\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-pages-missing (no pdf-pages.tsv): fails with \"no build record\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-not-built (Complexity absent from the build record): fails with \"papers/Complexity.pdf: not rebuilt by the CI build\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-pages-mismatch (record and built file disagree): fails with \"pdf-pages.tsv records\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-empty-set (no ledgered PDF): fails with \"no ledgered PDF to compare\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-malformed-row: fails with \"malformed build record row\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-duplicate-row: fails with \"duplicate build record row\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-stale (the built PDF is the committed copy): fails with \"papers/Complexity.pdf: stale\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-other-document (a committed PDF that is not the built one): fails with \"papers/GR.pdf: extracted text differs\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pdf compare MT-pdf-absent (a PDF the CI build did not make): fails with \"papers/GR.pdf: missing in the candidate or in the CI build\"",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: a ledger whose old-text hash does not match the base is rejected",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: a ledger with a moved or overlapping span is rejected",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pins: a replaced ledger.json fails its pinned digest",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pins: a modified checker refuses to run as the plan's",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: pins: an edits.json the ledger was not built from fails",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run: a host record of a dispatch at the workflow base, and a child of the ledger base: valid",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: the run metadata missing (\"run metadata missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: result.json workflow_sha differs from the run's head_sha (\"differs from the run's head_sha\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: result.json ref_sha differs from the run's head_sha (\"differs from the run's head_sha\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a run head_sha without the workflow base (\"does not contain the workflow base\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a run head_sha whose workflow blob is not the workflow base's (the ledger base's eight-PDF workflow) (\"differs from its blob at the workflow base\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a run head_sha off the first-parent history of main (\"not on the first-parent history of main\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a run of another event (\"not workflow_dispatch\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a run of another workflow (\"run workflow path\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a run record of another run (\"is not result.json run_id\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a re-run attempt (\"not 1\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a run from another branch (\"not main\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: trial_sha whose single parent is not the ledger base (\"not exactly the ledger base\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a merge trial_sha (\"not exactly the ledger base\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a trial_sha that is not a commit (\"not a known commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: R5: a run record without head_sha (\"head_sha None missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: R5: a run record with head_sha null (\"head_sha None missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: R5: no head_sha and result.json self-reporting the ledger base (\"self-reported, not the executed commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a head_sha that is not a hex id (\"head_sha 'W' missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: R5: an empty head_sha (\"head_sha '' missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: R5: an upper-case head_sha (\"missing or not a full commit id\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a run id missing on both sides (\"both must be present and equal\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: result.json missing workflow_sha (\"self-reported, not the executed commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: a trial_sha given as a ref name, not a full id (\"not a known commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8: plan_sha missing (\"plan_sha None missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8: plan_sha upper case (\"missing or not a full commit id\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8: plan_sha a short id (\"missing or not a full commit id\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8: plan_sha differing from the designated plan (\"is not the designated plan\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8: host inputs carrying another plan (\"do not carry the designated plan\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8: host inputs malformed (\"do not carry the designated plan\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N9: run_attempt True (\"not 1\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N9: run_attempt 1.0 (\"not 1\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N9: run_attempt \"1\" (\"not 1\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: Q1: ledger base H and the fixture child 556cfb08 (\"not exactly the ledger base\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: result.json not an object (\"not a JSON object\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8: --plan missing (\"no designated plan\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8: --plan malformed (\"no designated plan\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void: N8, the owner's test: a consistent run of plan 9ba8ef10 (same ledger base 53c6601a) against plan fef0f158",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: verify-run void, isolated: only the workflow blob differs (exactly one finding: run head_sha 413b0bb88f39: .github/workflows/a1exit-trial-ve)",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: redacted host record: the e-mail fields removed, every field verify_run reads kept, the same verdict (valid)",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: redacted host record void: a copy that drops head_sha (\"lacks head_sha\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: redacted host record void: a copy whose id is the string \"1\" (\"changes id\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: redacted host record void: a copy that keeps an e-mail field (\"still carries an email field\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: redacted host record void: R6 audit: a copy that is not an object (\"not a JSON object\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: redacted host record void: R6 audit: the copy given as the original (\"not the host's original record\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: redacted host record: verify_run alone accepts the string id, so the type check is needed",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial: T0's real host jobs record t0_jobs_44939798305.json is in the plan",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial: (a) T0's real evidence, its real host jobs record unchanged and its built PDFs, the matching run, with the Structure page-count finding and the setup-python post step skipped, is expected under the T0 rule (B1, R8)",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial: (a) T1's real evidence and built PDFs, the matching run, is expected under the T1 rule",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: B1: a fail-closed finding (stale) in the PDF comparison (\"not of an allowed kind\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: B1: a content finding for a PDF outside the ledgered set (\"not of an allowed kind\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: B1: a finding in another check of the tree report (\"report tree: check\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: B1: a failing --commit report (\"report commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: B1: the PDF comparison check missing (\"no PDF comparison check\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: B1: the PDF comparison passing at T0 (\"expected to fail with content findings\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: B1: T1 with a text finding in its PDF comparison (\"expected to pass\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: skips: build skipped (\"an unexpected skip\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: skips: guards failing instead of skipped (\"step guards: failure, expected skipped\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: skips: the upload step not succeeding (\"an unexpected skip\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R8: the setup-python post step succeeding at T0 (\"expected skipped\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R8: --expect-trial with the run check not run (\"the run record is not verified\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R8: --expect-trial with a void run check (\"verify-run: run head_sha\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R6: --expect-trial without --jobs (\"host jobs record not supplied\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R6: --expect-trial without --built (\"artifact not supplied\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R6: the trial jobs record without total_count (\"total_count None missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (b): --run-id another run (\"is not the designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (b): the jobs' run_id another run, same commit (\"is not the designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (c): the jobs' head_sha another commit (\"head_sha\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (c): --trial-sha another commit (\"is not the designated trial commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (d): no --run-id (\"no designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (d): no --trial-sha (\"no designated trial commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (d): an upper-case --trial-sha (\"no designated trial commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (d): a 12-character --trial-sha (\"no designated trial commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (d): a run id abc (\"no designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (d): a job without run_id (\"run_id None\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7 (d): result.json without workflow_sha (\"workflow_sha None missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R7: a job of another workflow (\"workflow_name\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: R6: an empty built PDF (\"empty or not a PDF\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: N11: a four-byte %PDF built file (\"pdfinfo cannot read it\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: N11: a real PDF with another page count (\"the uploaded PDF has\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-trial deviation: N12: pdfinfo absent (\"pdfinfo could not be run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify: (a) T1's real verify.yml record (41 jobs, the pinned names), the matching run and commit, the KTRANS-SEP-2 marker skipped, is expected",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: the marker step succeeding (\"expected skipped\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: another step skipped (\"an unexpected skip\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: a job skipped (\"expected success\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R6: the default page, 30 of 41 jobs (\"incomplete: 30 jobs for total_count 41\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R6: the record without total_count (\"total_count None missing\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R6: one job removed, total_count kept (\"incomplete: 40 jobs for total_count 41\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R6 audit: a job listed twice, total_count raised (\"not unique\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R6 audit: a job's steps removed (\"a job without steps\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (b): --run-id another run, same commit (\"is not the designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (b): every job's run_id rewritten to another run (\"is not the designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (b): one job's run_id changed (mixed runs) (\"is not the designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (c): every job's head_sha another commit (\"head_sha\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (c): --trial-sha another commit (\"head_sha\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (d): no --run-id (\"no designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (d): no --trial-sha (\"no designated trial commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (d): an upper-case --trial-sha (\"no designated trial commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (d): a 12-character --trial-sha (\"no designated trial commit\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (d): a run id abc (\"no designated run\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (d): a job without run_id (\"run_id None\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7 (d): a job without head_sha (\"head_sha None\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7: run_attempt 2 (\"run_attempt 2\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7: workflow_name another workflow's (\"workflow_name\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7: the first 30 jobs with total_count 30 (\"not the 41 pinned jobs\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R7: a job renamed (\"not the 41 pinned jobs\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: expect-verify deviation: R6: a bare list of jobs (\"not a JSON object with total_count\")",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "self-test: result file: it parses, and a failing check is recorded as fail with its discrepancy",
+   "status": "pass"
+  }
+ ],
+ "ledger_base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "ledger_sha256": "d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0",
+ "mode": "self-test",
+ "plan": "f1d878235c4d63e5f96eefbb1f40b473c7e100e6",
+ "schema": "a1exit-checker-result-v1",
+ "verdict": "pass"
+}
