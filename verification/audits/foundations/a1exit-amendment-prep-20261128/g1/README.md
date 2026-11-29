@@ -17,6 +17,8 @@ written later, on the plan branch.
 - `q4-edit-records.json` and `q4-trace.md`: the records of owner decision Q4 (D438–D442) and the trace of each to its
   finding and to the conditions of GR §8.5(b).
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
+- `edits.json` and `ledger.json`: the final edit list (432 records) and its ledger at H (430 splices in 48 files),
+  pinned in §32.10. The plan commit carries them in the plan's record directory.
 - `splice-classes-at-h.json`: the class of each of the 399 splices.
 - `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
 - `scripts/`: `recut.py`, `check_at_h.py` and `reconcile_sim.py`. They only read git objects. Set `OI_REPO` to a clone,
@@ -138,3 +140,19 @@ A–C of the scientific delta re-review of `12ee265f`: appendix-a:117 and its FU
 horizon calibration, the area-law coefficient or, for C, the entropy bound through the horizon calibration.
 `q4-edit-records.json` holds the records and `q4-trace.md` traces them. §32.2 states the additions: 432 records, 430
 splices in 48 files.
+
+## The joint review's corrections and the final pins
+
+The joint review of `a65793a0` (`evidence/reviews-20261128/joint-review-a65793a0.md` on
+`tools/a1-evidence-reviews-20261128`, at `c95a2807a7974b62876911d9bf7a029c5a548014`) lists findings P1–P8. P2 and
+P4–P8 are applied in `S32-PROPOSED.md` and `RECONCILIATION-H.md`: rule 6 of §32.6 as the review words it, §32.9
+restated, the Q3 and Q4 records in the class "added", 391 for 384, the consequences of #1554 and #1578 in §32.2
+step 1, and the safeguard reviews in §32.8. P1, the deciding rule of §32.3 (i), awaits the owner, and §32.3 and the
+`--static` criterion of §32.6 are unchanged.
+
+P3: `edits.json` and `ledger.json` are committed here and pinned in §32.10. `ledger.json` was written by
+`preserve_check.py --build-ledger` at its pin. In a disposable clone at H, with the record directory placed as a
+stand-in for F (P's PREREG.md with this §32 appended, P's `t0_jobs_44939798305.json` and the checkers at their
+pins), `preserve_check.py --verify-pins` and `--verify-ledger` both exit 0. The class counts of §32.2 are re-measured
+by the pinned `preserve_check.py --reconcile` there. The checkers are unchanged, and the runs of §32.6 on the final
+candidate are still owed.
