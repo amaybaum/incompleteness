@@ -20,6 +20,8 @@ written later, on the plan branch.
   D202, D203 and D243) and the trace of each to its site in the adjudication of `4620565c`.
 - `q8-edit-records.json` and `q8-trace.md`: the records of owner decision Q8 (D465–D468) and the trace of each to
   ruling (c) of the independent review of the Q7 correction unit.
+- `q10-edit-records.json` and `q10-trace.md`: the records of owner decision Q10 (D469–D473) and the trace of each to
+  findings F1 and F2 of the independent review of the Q8 records.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `edits.json` and `ledger.json`: the final edit list (458 records) and its ledger at H (456 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
@@ -192,6 +194,17 @@ on `tools/a1-evidence-reviews-20261128` at `99343edd04e2c2ad781555532caedc16741c
 and the abstract's "cannot principled-ly supply" go to separate Issues. `q8-edit-records.json` holds the records and
 `q8-trace.md` traces them. §32.2 states the additions: 458 records, 456 splices in 48 files. `edits.json`,
 `ledger.json` and the pins of §32.10 are not changed here.
+
+## The Q10 records
+
+Owner decision Q10 (`amaybaum`, #1477 comment 7254999375, 2026-11-29T11:16:30Z) authorizes five records for findings
+F1 and F2 of the independent review of the Q8 records (`evidence/reviews-20261128/q8-records-review-f68aac32.md` on
+`tools/a1-evidence-reviews-20261128` at `e9ec6f94499ac018de967fe4ca4b1b52e3204ad7`): ch14:206 and its FULL mirror
+(D469, D470), book/README.md:82 (D471) and ch14:184's sentence "They do not deliver content …" and its FULL mirror
+(D472, D473). Each scopes the structural silence to a finite substratum and leaves the general silence unconditioned.
+`q10-edit-records.json` holds the records and `q10-trace.md` traces them. §32.2 states the additions: 463 records, 461
+splices in 48 files. The 458-record candidate below stays as committed: `edits.json`, `ledger.json` and the pins of
+§32.10 are not changed here, and are rebuilt and re-pinned after the review.
 
 ## The final pins (Q7, Q8)
 
