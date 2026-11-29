@@ -7346,6 +7346,54 @@
    "old": "rather than derived from physics axioms because the latter cannot deliver it",
    "new": "rather than derived from physics axioms because, for a finite substratum, the latter cannot deliver it",
    "revised": "new at amendment §32 (Q12)"
+  },
+  {
+   "id": "D482",
+   "kind": "consistency",
+   "file": "papers/Substratum.md",
+   "site": "papers/Substratum.md:46",
+   "part": 1,
+   "mirror_of": null,
+   "row": "X-70",
+   "disposition": "-",
+   "cls": "needs scientific review",
+   "reason": "Substratum:46 at H (48 in X) states that the Bekenstein-Hawking entropy is the storage capacity of the partition boundary and that the action scale is the conversion factor between storage geometry and read-write statistics, without condition. Both are results of the horizon calibration, which GR §8.5(b) establishes under H-count for the hidden sector, H-slope, H-frame and the H-Hawking conditions at the horizon, local boost structure there and the symmetric detailed-balance rate ratio; the first sentence of the same line carries H-count and the coupling step (D463), and the book's parallel passage (ch02:24) conditions both statements. The record states the condition of the horizon calibration on both statements and joins them into one sentence, in the delta review's exact wording; nothing else changes.",
+   "step2_note": null,
+   "old": "The Bekenstein-Hawking entropy is the storage capacity of the partition boundary. The action scale ℏ is the conversion factor between storage geometry and read-write statistics.",
+   "new": "Under the conditions of the horizon calibration ([GR §8.5(b)]), the Bekenstein-Hawking entropy is the storage capacity of the partition boundary and the action scale ℏ is the conversion factor between storage geometry and read-write statistics.",
+   "revised": "new at amendment §32 (Q13)"
+  },
+  {
+   "id": "D483",
+   "kind": "consistency",
+   "file": "book/ch06-matter-content.md",
+   "site": "book/ch06-matter-content.md:62",
+   "part": 1,
+   "mirror_of": null,
+   "row": "-",
+   "disposition": "-",
+   "cls": "needs scientific review",
+   "reason": "The line states SM Theorem 19 (reciprocity and detailed balance of the visible transition counts) without its premise: it asserts that the hidden-state sets are finite and concludes for \"the substratum's bijection structure\", while the theorem (SM:641) takes the hidden prior to be the counting measure on a finite hidden configuration space, as ch06:10 states it (\"under the counting hidden prior of a finite model\"). The site is on the frozen map at row X-47 (finite-L numerics), whose reason does not cover the finiteness premise. The record states the premise at the opening of the derivation and on the conclusion, in the classification review's exact wording, as one splice spanning both phrases; the bytes between them, including the numerics clause, are unchanged.",
+   "step2_note": null,
+   "old": "The correspondence is a bijection between two finite sets of hidden states, so the transition counts agree: $T_{ij} = T_{\\theta j, \\theta i}$, where $\\theta$ is the action of time reversal on visible states — plain detailed balance, $T_{ij} = T_{ji}$, when the visible states carry no T-odd data. Since $\\varphi^n$ is a bijection with the same property, reciprocity holds at every time scale; numerically, the T-violation of the visible transition counts is exactly zero for ring sizes $L = 4, 6$, alphabet sizes $q = 2, 3, 5$, and all times $n = 1, \\ldots, 12$. Detailed balance is therefore not an emergent thermodynamic property requiring equilibration; it is a direct consequence of the substratum's bijection structure",
+   "new": "Under the counting hidden prior of a finite model, the correspondence is a bijection between two finite sets of hidden states, so the transition counts agree: $T_{ij} = T_{\\theta j, \\theta i}$, where $\\theta$ is the action of time reversal on visible states — plain detailed balance, $T_{ij} = T_{ji}$, when the visible states carry no T-odd data. Since $\\varphi^n$ is a bijection with the same property, reciprocity holds at every time scale; numerically, the T-violation of the visible transition counts is exactly zero for ring sizes $L = 4, 6$, alphabet sizes $q = 2, 3, 5$, and all times $n = 1, \\ldots, 12$. Detailed balance is therefore not an emergent thermodynamic property requiring equilibration; it is, under that prior, a direct consequence of the substratum's bijection structure",
+   "revised": "new at amendment §32 (Q13)"
+  },
+  {
+   "id": "D484",
+   "kind": "consistency",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "site": "book/ch06-matter-content.md:62",
+   "part": 1,
+   "mirror_of": "book/ch06-matter-content.md:62",
+   "row": "-",
+   "disposition": "-",
+   "cls": "needs scientific review",
+   "reason": "The line states SM Theorem 19 (reciprocity and detailed balance of the visible transition counts) without its premise: it asserts that the hidden-state sets are finite and concludes for \"the substratum's bijection structure\", while the theorem (SM:641) takes the hidden prior to be the counting measure on a finite hidden configuration space, as ch06:10 states it (\"under the counting hidden prior of a finite model\"). The site is on the frozen map at row X-47 (finite-L numerics), whose reason does not cover the finiteness premise. The record states the premise at the opening of the derivation and on the conclusion, in the classification review's exact wording, as one splice spanning both phrases; the bytes between them, including the numerics clause, are unchanged. FULL mirror of D483.",
+   "step2_note": null,
+   "old": "The correspondence is a bijection between two finite sets of hidden states, so the transition counts agree: $T_{ij} = T_{\\theta j, \\theta i}$, where $\\theta$ is the action of time reversal on visible states — plain detailed balance, $T_{ij} = T_{ji}$, when the visible states carry no T-odd data. Since $\\varphi^n$ is a bijection with the same property, reciprocity holds at every time scale; numerically, the T-violation of the visible transition counts is exactly zero for ring sizes $L = 4, 6$, alphabet sizes $q = 2, 3, 5$, and all times $n = 1, \\ldots, 12$. Detailed balance is therefore not an emergent thermodynamic property requiring equilibration; it is a direct consequence of the substratum's bijection structure",
+   "new": "Under the counting hidden prior of a finite model, the correspondence is a bijection between two finite sets of hidden states, so the transition counts agree: $T_{ij} = T_{\\theta j, \\theta i}$, where $\\theta$ is the action of time reversal on visible states — plain detailed balance, $T_{ij} = T_{ji}$, when the visible states carry no T-odd data. Since $\\varphi^n$ is a bijection with the same property, reciprocity holds at every time scale; numerically, the T-violation of the visible transition counts is exactly zero for ring sizes $L = 4, 6$, alphabet sizes $q = 2, 3, 5$, and all times $n = 1, \\ldots, 12$. Detailed balance is therefore not an emergent thermodynamic property requiring equilibration; it is, under that prior, a direct consequence of the substratum's bijection structure",
+   "revised": "new at amendment §32 (Q13)"
   }
  ]
 }
