@@ -134,3 +134,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | prefreeze-f1d87823/pfg1/SHA256SUMS | `83b9a019cc0f72cd35bb669d353c12ab8b9ff8d0768dfa434ac3a5887f2888d6` | `83b9a019cc0f72cd35bb669d353c12ab8b9ff8d0768dfa434ac3a5887f2888d6` |
 | prefreeze-f1d87823/pfg1/ids.txt | `d26b65007f471dd37d2e9b899fd9ab0018f84bbd41e8afdfa89485b88c6bd948` | `d26b65007f471dd37d2e9b899fd9ab0018f84bbd41e8afdfa89485b88c6bd948` |
 | prefreeze-f1d87823/pfg1/T0dd.txt | `e7dfb04df84f812d59439a637d1e9759b7373de0632d76699b43b2c426c0ef33` | `e37615cf61cc2b2a71ea512725b9c7266454c777a94a4929a5c344b18bd574ba` |
+| inspection-push-deviation-20261129.md | `de6a620359e536e1ca68f09fa51f7e43aa1092f5c44397eccc57baba9cbf9b8b` | `de6a620359e536e1ca68f09fa51f7e43aa1092f5c44397eccc57baba9cbf9b8b` |
