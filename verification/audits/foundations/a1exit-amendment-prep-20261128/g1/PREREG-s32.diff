@@ -1,6 +1,6 @@
 --- a/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
 +++ b/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
-@@ -7569,3 +7569,825 @@
+@@ -7569,3 +7569,833 @@
  
  The no-regress rule of §31.12.17 holds for items 6–10. Their results, the provisional T1′'s ids and the diagnostic
  run's ids are recorded outside the plan's record directory, and are never committed into the plan.
@@ -631,7 +631,15 @@
 +      and `book/` at X, outside every splice, on which a sentence states or uses finiteness of the substratum, the
 +      universe, $S$ or the total configuration space, whatever its wording, and states the search used, so that the
 +      list does not depend on a pattern family. Each such line that is not classified as one of these four kinds is a
-+      retirement defect under §9 step 3 (owner decision Q5 item 2, #1477 comment 7252481714);
++      retirement defect under §9 step 3 (owner decision Q5 item 2, #1477 comment 7252481714). Every extended
++      criterion-5 hit remains listed and independently classified. A hit that neither states nor uses finiteness of
++      the substratum, the universe, $S$ or the total configuration space may be classified as a lexical false
++      positive, with an individually justified reason. This category is not available for genuine
++      finiteness-dependent statements: the four classifications and the retirement-defect rule apply to those
++      statements without modification. No search pattern is weakened, and no hit is exempted as a class (owner
++      decision Q13, #1477 comment 7256896938). This clarification applies to the final-candidate run. The eleven
++      lexical false positives of the classification of `47ab8c0d` are recorded individually, each with its location
++      in X, its text, its matching pattern and its reason, in `item2ii-lexical-false-positives.json`;
 +   3. `preserve_check.py --commit X --plan F` reports 0 findings, so every pattern-matching line not at H lies in a
 +      splice.
 +
@@ -784,7 +792,7 @@
 +| Completeness sweep of the structural-silence claims, `tools/a1-evidence-reviews-20261128` at `136a1992b530b375e8aef23e828fbc7953922429`, `evidence/reviews-20261128/structural-silence-sweep-1ab6fa73/review.md` (sha256 `4b04a563ca2e5cfbd0422c458f0f082d946f0fb984a090919cf26c4489635b52`) | The site list of Q11 (D474–D478 and the re-cut of D457), findings N1–N3 and the note on ch14:184 | support off `main` for the site list: a gap until the sweep lands on `main`, no later than the records (§A.42 item 2) |
 +| Combined independent review of the Q10 and Q11 corrections, `tools/a1-evidence-reviews-20261128` at `08442347491034266694653917f3f3412976666f`, `evidence/reviews-20261128/q10-q11-combined-review-6a0e2015.md` (sha256 `4e910e486ef72160f025c6da58bd2ff9f051451440b0adb7a2b49bdc11e10189`) | The site list and wording of Q12 (D479–D481), finding R1 | support off `main` for the site list and wording: a gap until the review lands on `main`, no later than the records (§A.42 item 2) |
 +| Final scientific delta review of the candidate `47ab8c0d`, `tools/a1-evidence-reviews-20261128` at `7dcb315a29b9900c03b51020997438f3839ab49a`, `evidence/reviews-20261128/scientific-delta-final-47ab8c0d.md` (sha256 `5623f67ee684163cc7159d0ebd257745b4d96a29df2d1b9d8da240ee100db1c0`) | The site and wording of D482 (Q13), finding F1 | support off `main` for the site and wording: a gap until the review lands on `main`, no later than the records (§A.42 item 2) |
-+| Item 2 (ii) classification of the candidate `47ab8c0d`, `tools/a1-evidence-reviews-20261128` at `7dcb315a29b9900c03b51020997438f3839ab49a`, `evidence/reviews-20261128/item2ii-classification-47ab8c0d/` (`review.md` sha256 `c91387e4c36d0defbc39ede085917a51bcdac37b91443f23c6ce818c210e1929`; `classification.json` sha256 `7c289d69dac0cac5616f6ad7c7ed8a10105201367dff38cac9b9cf936984181f`) | The site and wording of D483 and D484 (Q13), finding D-1 | support off `main` for the site and wording: a gap until the classification lands on `main`, no later than the records (§A.42 item 2) |
++| Item 2 (ii) classification of the candidate `47ab8c0d`, `tools/a1-evidence-reviews-20261128` at `7dcb315a29b9900c03b51020997438f3839ab49a`, `evidence/reviews-20261128/item2ii-classification-47ab8c0d/` (`review.md` sha256 `c91387e4c36d0defbc39ede085917a51bcdac37b91443f23c6ce818c210e1929`; `classification.json` sha256 `7c289d69dac0cac5616f6ad7c7ed8a10105201367dff38cac9b9cf936984181f`) | The site and wording of D483 and D484 (Q13), finding D-1; the eleven lexical false positives of `item2ii-lexical-false-positives.json` and their reasons (§32.3 item 2 (ii)) | support off `main` for the site, the wording and the eleven cases: a gap until the classification lands on `main`, no later than the records (§A.42 item 2) |
 +| #1574, #1571 | The two deferred defects named in §32.2 | provenance |
 +| Safeguard reviews (G1 item 5) on `tools/a1-evidence-reviews-20261128`, under `evidence/reviews-20261128/`: `h-check-feca0cd4.md` (`edc4860ebe90af84a8973bf8247847f456b55583`); `scientific-delta-review.md` (`9faa65498dda6e4ff512012ce5fe93d72f234485`); `regression-recheck-1468-at-feca0cd4.md` and `eh-provenance-feca0cd4.md` (`1c6acc8c2bb045cbe25c68a6cc3344d244c61c8c`); `regression-recheck-1468-final-12ee265f.md` (`d58f978c90c1c8c6b891921cbf56498624237392`); `scientific-delta-rereview-12ee265f.md` (`1c33b4864eab5b8e96e55b4b9098ad8df33b3d9d`); `sitemap-classification-a65793a0/` (`97bd77ee55143136a826a57bd5e11beea0bd269c`); `joint-review-a65793a0.md` (`c95a2807a7974b62876911d9bf7a029c5a548014`) | That the safeguards of G1 item 5 were performed on the candidates each names, with the findings that Q1–Q4 and the corrections of this section answer (§32.9) | provenance, each: no claim of this section is established from its content. The check of H is the condition of G1 item 2, recorded by the owner (#1477 comment 7243440035). The delta review and its re-review, the two #1468 re-checks, the E..H review, the site-map classification and the joint review raised the findings that the owner decisions answer; the bytes and rules that follow are in this section and in `edits.json`, and the facts of §32.2 step 1 attributed to the E..H review are re-checked from H and its merges. Each bears only on the candidate it names; the safeguards owed on the final candidate are listed in §32.9 |
 +

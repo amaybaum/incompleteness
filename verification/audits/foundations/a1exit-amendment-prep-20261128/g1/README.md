@@ -28,6 +28,8 @@ written later, on the plan branch.
   finding R1 of the combined independent review of the Q10 and Q11 corrections.
 - `q13-edit-records.json` and `q13-trace.md`: the records of owner decision Q13 (D482–D484) and the trace of each to
   finding F1 of the final scientific delta review and defect D-1 of the item 2 (ii) classification of `47ab8c0d`.
+- `item2ii-lexical-false-positives.json`: the eleven lexical false positives of §32.3 item 2 (ii), as clarified by
+  owner decision Q13, each with its location in X, its text, its matching pattern and its reason.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `edits.json` and `ledger.json`: the final edit list (471 records) and its ledger at H (469 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
@@ -267,3 +269,11 @@ and D-1 of `evidence/reviews-20261128/item2ii-classification-47ab8c0d/review.md`
 D484), both on `tools/a1-evidence-reviews-20261128` at `7dcb315a29b9900c03b51020997438f3839ab49a`. `q13-edit-records.json`
 holds the records and `q13-trace.md` traces them. §32.2 states the additions: 474 records, 472 splices in 48 files.
 `edits.json`, `ledger.json`, the pins and the checkers are unchanged; re-pinning follows the independent review.
+
+## The item 2 (ii) clarification (Q13)
+
+Q13 also clarifies §32.3 item 2 (ii), for the final-candidate run: every extended criterion-5 hit remains listed and
+independently classified, and a hit that neither states nor uses finiteness of the substratum, the universe, $S$ or
+the total configuration space may be classified as a lexical false positive, with an individually justified reason.
+The category is not available for genuine finiteness-dependent statements, and no pattern is weakened.
+`item2ii-lexical-false-positives.json` records the eleven cases of the classification of `47ab8c0d` individually.

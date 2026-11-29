@@ -1,0 +1,239 @@
+{
+  "schema": "item2ii-lexical-false-positives/1",
+  "authority": "owner decision Q13, #1477 comment 7256896938",
+  "rule": "S32-PROPOSED.md §32.3 item 2 (ii), as clarified by Q13",
+  "source": {
+    "branch": "tools/a1-evidence-reviews-20261128",
+    "commit": "7dcb315a29b9900c03b51020997438f3839ab49a",
+    "classification": "evidence/reviews-20261128/item2ii-classification-47ab8c0d/classification.json",
+    "classification_sha256": "7c289d69dac0cac5616f6ad7c7ed8a10105201367dff38cac9b9cf936984181f",
+    "review": "evidence/reviews-20261128/item2ii-classification-47ab8c0d/review.md",
+    "review_sha256": "c91387e4c36d0defbc39ede085917a51bcdac37b91443f23c6ce818c210e1929",
+    "entries": "crit5_map entries whose kind begins \"lexical false positive\" (11 of 382); the review's list of the 11 false positives and notes N1 and N2"
+  },
+  "X": "H = feca0cd4368d8845ea9570f77844df19098b81d8 with the 471 records of edits.json at 47ab8c0d54b8b6cc23f74784da4ffade2d9b8b28 (sha256 6057bcd8bd4c4bdfc0933c793466d802899e33eb97563364be2df1a167ca4701) applied once, in order, as in the classification. No Q13 record adds or removes a line, so each line number and text is the same with the 474 records applied; each text is unchanged from H, at line_H.",
+  "patterns_source": "verification/audits/foundations/a1-scope-phase0-20261120/sites.json, core_patterns (core:) and paraphrase_patterns (para:), Python re applied per line; match is the first match on the line",
+  "count": 11,
+  "cases": [
+    {
+      "n": 1,
+      "loc_X": "book/appendix-b-derivations.md:235",
+      "line_H": 235,
+      "mirror_of": null,
+      "text": "(A1) $\\mathrm{SU}(3)^3$ anomaly: $\\sum_{\\text{triplets}} 1 - \\sum_{\\text{anti-triplets}} 1 = 0$",
+      "text_sha256": "5595eda09a32dce02a416bf7ed25fb30eb7b4dd454830ba74a4c372d29c09bc5",
+      "patterns": [
+        {
+          "id": "core:P1",
+          "regex": "\\bA1\\b",
+          "match": "A1"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: anomaly condition (A1), not the posit",
+        "classification_reason": "anomaly condition (A1), not the posit (ledger false positive)",
+        "review": "the anomaly condition \"(A1)\" at appendix-b:235 and :246 and their FULL twins"
+      }
+    },
+    {
+      "n": 2,
+      "loc_X": "book/appendix-b-derivations.md:246",
+      "line_H": 246,
+      "mirror_of": null,
+      "text": "(A1) is automatically satisfied: $\\mathrm{SU}(3)$ is vector-like with $Q$ (triplet) balanced by $u_R^c$ and $d_R^c$ (anti-triplets, with the same count).",
+      "text_sha256": "32ebfb906b7213f85fb4407f71977e8b2bcace175ae0fb926726cf42096f024a",
+      "patterns": [
+        {
+          "id": "core:P1",
+          "regex": "\\bA1\\b",
+          "match": "A1"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: anomaly condition (A1), not the posit",
+        "classification_reason": "anomaly condition (A1), not the posit (ledger false positive)",
+        "review": "the anomaly condition \"(A1)\" at appendix-b:235 and :246 and their FULL twins"
+      }
+    },
+    {
+      "n": 3,
+      "loc_X": "book/ch05-gauge-structure.md:73",
+      "line_H": 73,
+      "mirror_of": null,
+      "text": "**Corollary.** *Any bijection whose coupling graph is a $d$-dimensional periodic lattice with $d \\neq 3$ fails at least one of the filters E5–E7 in its emergent description. The coupling-graph dimension is not a free parameter or a property of a specific $\\varphi$; it is the unique value compatible with the filters.*",
+      "text_sha256": "2a423e6447ffadb4abd29b3628e5ccdda799b290151a94cd625beeee13ef1430",
+      "patterns": [
+        {
+          "id": "para:P1",
+          "regex": "(?<![A-Za-z])periodic lattice",
+          "match": "periodic lattice"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: periodic lattice Z^d (periodicity, not cardinality)",
+        "classification_reason": "periodic lattice in corollary",
+        "review": "the periodic lattice Z^d in the d ≠ 3 corollary and in the A4 class at ch05:73, ch05:77, SM:210 and FULL twins"
+      }
+    },
+    {
+      "n": 4,
+      "loc_X": "book/ch05-gauge-structure.md:77",
+      "line_H": 77,
+      "mirror_of": null,
+      "text": "Within the assumed A4 periodic-lattice class and the selected continuum description, the E5–E7 filters select $d = 3$. Integer rank is supplied by A4, while the value $3$ is selected using the physical filters. The continuum-curvature identification remains open, as stated in SM §3.1. This selection concerns that branch rather than every finite bijection or embedded-observer architecture.",
+      "text_sha256": "fbbe4d3803a9e011c9a579d186f72b66e357f71bd1a3746f83a983d160ec33f9",
+      "patterns": [
+        {
+          "id": "core:P8",
+          "regex": "(?<![A-Za-z])finite universe|universe (is|be) finite|(?<![A-Za-z])finite (substratum|bijection|reversible substratum|representative)",
+          "match": "finite bijection"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: periodic lattice Z^d (periodicity, not cardinality)",
+        "classification_reason": "periodic-lattice class; 'rather than every finite bijection'",
+        "review": "the periodic lattice Z^d in the d ≠ 3 corollary and in the A4 class at ch05:73, ch05:77, SM:210 and FULL twins"
+      }
+    },
+    {
+      "n": 5,
+      "loc_X": "papers/Methodology.md:106",
+      "line_H": 106,
+      "mirror_of": null,
+      "text": "6. **The rule is bijective.** $\\varphi$ is injective (no two states merge) and surjective (reversible).",
+      "text_sha256": "92c7d259e0f87cb65f8bd9bd9acdbb7c3b2c5a9c0c7672065566ad8324a11f0b",
+      "patterns": [
+        {
+          "id": "para:P2",
+          "regex": "eventual image|injectivity implies surjectivity|injective .{0,40}surjective",
+          "match": "injective (no two states merge) and surjective"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: definition of bijectivity (injective and surjective)",
+        "classification_reason": "bijective rule",
+        "review": "Methodology:106, the definition of bijectivity"
+      }
+    },
+    {
+      "n": 6,
+      "loc_X": "papers/SM.md:210",
+      "line_H": 210,
+      "mirror_of": null,
+      "text": "**Corollary** (conditional $d = 3$ selection under A4, E5–E7 and the continuum conditions). *Any bijection whose coupling graph is a $d$-dimensional periodic lattice with $d \\neq 3$ fails at least one of the filters E5–E7 in its emergent description. The coupling graph dimension is not a free parameter or a property of a specific $\\varphi$ — it is the unique value compatible with the filters.*",
+      "text_sha256": "4733c1484bbeed564b9bb8aecd950426051193b7ccd9ec88b5460234620ba562",
+      "patterns": [
+        {
+          "id": "para:P1",
+          "regex": "(?<![A-Za-z])periodic lattice",
+          "match": "periodic lattice"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: periodic lattice Z^d (periodicity, not cardinality)",
+        "classification_reason": "periodic lattice corollary",
+        "review": "the periodic lattice Z^d in the d ≠ 3 corollary and in the A4 class at ch05:73, ch05:77, SM:210 and FULL twins"
+      }
+    },
+    {
+      "n": 7,
+      "loc_X": "papers/Substratum.md:459",
+      "line_H": 459,
+      "mirror_of": null,
+      "text": "The triple (S, φ, V) generates every concept in fundamental physics, not as independent substances but as different aspects of the same structure. **Space** is the coupling structure of φ — the graph G_φ determined by which degrees of freedom affect which others ([SM, §2.4]). **Matter** is the state — localized patterns that propagate through the coupling graph. **Energy** is the rate of change under iteration. **Time** is the iteration itself. **Quantum mechanics** is the observer's compressed description of the visible sector. **General relativity** is the thermodynamic limit of the coupling structure. **Conservation laws** do not all follow from bijectivity. Bijectivity conserves information and the counting measure, but a single cycle through all of S is a bijection that conserves no nonconstant function, so energy conservation rests on additional dynamical assumptions. In the emergent quantum description a Hermitian H with $e^{-iH} = U_\\varphi$, the permutation unitary of φ, commutes with $U_\\varphi$, and it is conserved because the same φ is applied at every step: time-translation invariance, the symmetry Noether's theorem pairs with energy. Bijectivity only makes $U_\\varphi$ unitary, and H generates the total system's evolution, distinct from the visible-sector emergent Hamiltonian ([GR §2.3]). The conserved quadratic invariants of the exact linear rule rest on its symmetric translation-invariant couplings (§3.2), and exact energy conservation is not shown for the rounded rule ([SM §4.2]). None of these are independent entities; they are descriptions of (S, φ, V) at different scales.",
+      "text_sha256": "ce3d0007bdc422f689138b7037c6c8044842034494bad98d78461fa6228838ec",
+      "patterns": [
+        {
+          "id": "core:P6",
+          "regex": "counting measure|counting probability|uniform (hidden )?prior|uniform (probability|measure|distribution) (on|over) (the )?(\\$?S|configuration|\\\\mathcal\\{C\\})|maximal[- ]entropy invariant",
+          "match": "counting measure"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: counting measure preserved by any bijection; countable S admits an infinite cycle (note)",
+        "classification_reason": "'a single cycle through all of S' is an illustrative counterexample; for countable S an infinite cycle exists, and the conclusion (conservation laws do not all follow from bijectivity) does not depend on finiteness; 'counting measure' is preserved by any bijection (note)",
+        "review": "Substratum:459, \"a single cycle through all of S\", is an illustrative counterexample. For countable S an infinite cycle exists, and the conclusion (conservation laws do not all follow from bijectivity) does not depend on finiteness, so it is not a defect. A clearer wording would be \"a single orbit through all of S\"."
+      }
+    },
+    {
+      "n": 8,
+      "loc_X": "book/The-Incompleteness-of-Observation-FULL.md:1390",
+      "line_H": 1388,
+      "mirror_of": "book/ch05-gauge-structure.md:73",
+      "text": "**Corollary.** *Any bijection whose coupling graph is a $d$-dimensional periodic lattice with $d \\neq 3$ fails at least one of the filters E5–E7 in its emergent description. The coupling-graph dimension is not a free parameter or a property of a specific $\\varphi$; it is the unique value compatible with the filters.*",
+      "text_sha256": "2a423e6447ffadb4abd29b3628e5ccdda799b290151a94cd625beeee13ef1430",
+      "patterns": [
+        {
+          "id": "para:P1",
+          "regex": "(?<![A-Za-z])periodic lattice",
+          "match": "periodic lattice"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: periodic lattice Z^d (periodicity, not cardinality)",
+        "classification_reason": "periodic lattice in corollary",
+        "review": "the periodic lattice Z^d in the d ≠ 3 corollary and in the A4 class at ch05:73, ch05:77, SM:210 and FULL twins"
+      }
+    },
+    {
+      "n": 9,
+      "loc_X": "book/The-Incompleteness-of-Observation-FULL.md:1394",
+      "line_H": 1392,
+      "mirror_of": "book/ch05-gauge-structure.md:77",
+      "text": "Within the assumed A4 periodic-lattice class and the selected continuum description, the E5–E7 filters select $d = 3$. Integer rank is supplied by A4, while the value $3$ is selected using the physical filters. The continuum-curvature identification remains open, as stated in SM §3.1. This selection concerns that branch rather than every finite bijection or embedded-observer architecture.",
+      "text_sha256": "fbbe4d3803a9e011c9a579d186f72b66e357f71bd1a3746f83a983d160ec33f9",
+      "patterns": [
+        {
+          "id": "core:P8",
+          "regex": "(?<![A-Za-z])finite universe|universe (is|be) finite|(?<![A-Za-z])finite (substratum|bijection|reversible substratum|representative)",
+          "match": "finite bijection"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: periodic lattice Z^d (periodicity, not cardinality)",
+        "classification_reason": "periodic-lattice class; 'rather than every finite bijection'",
+        "review": "the periodic lattice Z^d in the d ≠ 3 corollary and in the A4 class at ch05:73, ch05:77, SM:210 and FULL twins"
+      }
+    },
+    {
+      "n": 10,
+      "loc_X": "book/The-Incompleteness-of-Observation-FULL.md:5916",
+      "line_H": 5914,
+      "mirror_of": "book/appendix-b-derivations.md:235",
+      "text": "(A1) $\\mathrm{SU}(3)^3$ anomaly: $\\sum_{\\text{triplets}} 1 - \\sum_{\\text{anti-triplets}} 1 = 0$",
+      "text_sha256": "5595eda09a32dce02a416bf7ed25fb30eb7b4dd454830ba74a4c372d29c09bc5",
+      "patterns": [
+        {
+          "id": "core:P1",
+          "regex": "\\bA1\\b",
+          "match": "A1"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: anomaly condition (A1), not the posit",
+        "classification_reason": "anomaly condition (A1), not the posit (ledger false positive)",
+        "review": "the anomaly condition \"(A1)\" at appendix-b:235 and :246 and their FULL twins"
+      }
+    },
+    {
+      "n": 11,
+      "loc_X": "book/The-Incompleteness-of-Observation-FULL.md:5927",
+      "line_H": 5925,
+      "mirror_of": "book/appendix-b-derivations.md:246",
+      "text": "(A1) is automatically satisfied: $\\mathrm{SU}(3)$ is vector-like with $Q$ (triplet) balanced by $u_R^c$ and $d_R^c$ (anti-triplets, with the same count).",
+      "text_sha256": "32ebfb906b7213f85fb4407f71977e8b2bcace175ae0fb926726cf42096f024a",
+      "patterns": [
+        {
+          "id": "core:P1",
+          "regex": "\\bA1\\b",
+          "match": "A1"
+        }
+      ],
+      "reason": {
+        "classification_kind": "lexical false positive: anomaly condition (A1), not the posit",
+        "classification_reason": "anomaly condition (A1), not the posit (ledger false positive)",
+        "review": "the anomaly condition \"(A1)\" at appendix-b:235 and :246 and their FULL twins"
+      }
+    }
+  ]
+}
