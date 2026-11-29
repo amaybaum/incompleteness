@@ -452,8 +452,8 @@ can pass. The corrected checkers are pinned in §32.10, and they differ from `4c
   (`joint-review-a65793a0.md`).
 - **Missing.** On the final candidate: the checks of §32.6, each by its exit status, with the restated item 2; and the
   reviews the joint review lists as owed there, among them the site-map classification and a re-check of the joint
-  review. The owner's decision on the deciding rule of §32.3 (i), which the joint review finds cannot pass by exit
-  status as preregistered (its finding P1).
+  review. Also missing is the owner's decision on the deciding rule of §32.3 (i), which the joint review finds cannot
+  pass by exit status as preregistered (its finding P1).
 - **Accountable Issue.** #1169.
 - **What resolves it.** Those reviews and checks recorded on the guiding PR, and G2 and G3.
 
