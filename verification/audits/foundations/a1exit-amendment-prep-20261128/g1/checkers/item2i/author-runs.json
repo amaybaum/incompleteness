@@ -1,0 +1,385 @@
+{
+ "schema": "a1exit item2i author runs v1",
+ "status": "author self-check; not the independent implementation review",
+ "evaluator_sha256": "77d61b16dd8e44d861fc5777f889acaa3042a9ab7de64a20fc52b0af136cfc34",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "setup": "A disposable clone (git init, alternates to the shared object store, its shallow file) checked out at a simulated F: a single-parent child of H that adds verification/audits/foundations/a1exit-deletion-20261121/ with P's PREREG.md followed by a blank line and S32-PROPOSED.md from line 9, P's t0_jobs_44939798305.json, and this directory's edits.json, ledger.json, stale-edit-records.json and the four checkers (author and committer dates 2026-11-29T00:00:00Z, so F is reproducible). In each run, ledger_check.py build writes M in the clone; an M mutation then replaces that file. Mutations of edits.json or stale-edit-records.json are carried by their own simulated F. Exit status decides; result files are not retained, and their sha256 is recorded.",
+ "runs": [
+  {
+   "run": "base",
+   "mutation": "the unmodified candidate: 432 records of edits.json, stale-edit-records.json and M as rebuilt at H",
+   "mutated_input": null,
+   "mutated_input_sha256": null,
+   "plan_commit_F": "0f77d8e89550af15e63d448ca348577ecbe130c1",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 0f77d8e89550af15e63d448ca348577ecbe130c1 --out RESULT.json",
+   "exit_status": 0,
+   "result_sha256": "6541408c79397def56b0428ad27b4b1353d3778121c1857b56f8f8441e078bd7",
+   "M_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "entries_by_clause_and_disposition": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "deciding_entries": [
+    {
+     "clause": "input",
+     "subject": "M pin",
+     "disposition": "pass",
+     "evidence": {}
+    },
+    {
+     "clause": "input",
+     "subject": "M built at H",
+     "disposition": "pass",
+     "evidence": {}
+    },
+    {
+     "clause": "input",
+     "subject": "pin of edits_check.py",
+     "disposition": "pass",
+     "evidence": {
+      "pinned": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+      "sha256": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f"
+     }
+    },
+    {
+     "clause": "input",
+     "subject": "pin of item2i_check.py",
+     "disposition": "pass",
+     "evidence": {
+      "pinned": "77d61b16dd8e44d861fc5777f889acaa3042a9ab7de64a20fc52b0af136cfc34",
+      "sha256": "77d61b16dd8e44d861fc5777f889acaa3042a9ab7de64a20fc52b0af136cfc34"
+     }
+    },
+    {
+     "clause": "input",
+     "subject": "pin of stale-edit-records.json",
+     "disposition": "pass",
+     "evidence": {
+      "pinned": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+      "sha256": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535"
+     }
+    },
+    {
+     "clause": "a",
+     "subject": "edits_check.py --static exit status",
+     "disposition": "recorded",
+     "evidence": {
+      "exit_status": 1
+     }
+    },
+    {
+     "clause": "d",
+     "subject": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+     "disposition": "admitted",
+     "evidence": {
+      "H_line": 5284,
+      "pin_line": 5282,
+      "record": "D185"
+     }
+    },
+    {
+     "clause": "d",
+     "subject": "ptr site book/ch19-open-problems.md:212 has no edit",
+     "disposition": "admitted",
+     "evidence": {
+      "H_line": 212,
+      "pin_line": 212,
+      "record": "D184"
+     }
+    }
+   ]
+  },
+  {
+   "run": "m1",
+   "mutation": "drafting_base set to 53c6601a10419b6b333cc992474272501ab542af",
+   "mutated_input": "edits.json",
+   "mutated_input_sha256": "153827e91c8c9930964cdbfd317edb1b5f54c50a3d15074767c1dc8e3a72e9e0",
+   "plan_commit_F": "d7cf88eb9517581945fe1bef2c246010bac0a401",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan d7cf88eb9517581945fe1bef2c246010bac0a401 --out RESULT.json",
+   "exit_status": 1,
+   "result_sha256": "b439a64a066fda5e7c9e3e0fc2a208dedeedb51a3fcca96409b4573c66c8fddb",
+   "M_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "entries_by_clause_and_disposition": {
+    "input pass": 5,
+    "a fail": 1,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "deciding_entries": [
+    {
+     "clause": "a",
+     "subject": "drafting_base",
+     "disposition": "fail",
+     "evidence": {
+      "found": "53c6601a10419b6b333cc992474272501ab542af",
+      "required": "feca0cd4368d8845ea9570f77844df19098b81d8"
+     }
+    }
+   ]
+  },
+  {
+   "run": "m2",
+   "mutation": "record D001 (ptr, papers/Main.md:36) removed",
+   "mutated_input": "edits.json",
+   "mutated_input_sha256": "b7a5493dbdbc106eb2247b270fcb72864d22407840a862f420fa4e913504eea1",
+   "plan_commit_F": "66e8a9d41691225b3864063c7b2dfea1fe071796",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 66e8a9d41691225b3864063c7b2dfea1fe071796 --out RESULT.json",
+   "exit_status": 1,
+   "result_sha256": "79eb611200947bbbae0cce337596c4f2f24f55d4074cf75c591dcf7267e874cc",
+   "M_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "entries_by_clause_and_disposition": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "deciding_entries": [
+    {
+     "clause": "d",
+     "subject": "ptr site papers/Main.md:36 has no edit",
+     "disposition": "fail",
+     "evidence": {
+      "finding": "ptr site papers/Main.md:36 has no edit",
+      "pin_line": 36,
+      "reason": "the admission conditions do not all hold",
+      "records_meeting": []
+     }
+    }
+   ]
+  },
+  {
+   "run": "m3",
+   "mutation": "the ptr site papers/Main.md:36 duplicated",
+   "mutated_input": "M",
+   "mutated_input_sha256": "80a97220ced6e6124e209908629b81644255d1cdd7203e699ec54ef8c8d21bca",
+   "plan_commit_F": "0f77d8e89550af15e63d448ca348577ecbe130c1",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 0f77d8e89550af15e63d448ca348577ecbe130c1 --out RESULT.json",
+   "exit_status": 1,
+   "result_sha256": "6131ccd29300cbb5196b2ed347989c72d9c4e21ed218f8ecc2575bb24c79e90a",
+   "M_sha256": "80a97220ced6e6124e209908629b81644255d1cdd7203e699ec54ef8c8d21bca",
+   "entries_by_clause_and_disposition": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 190,
+    "b fail": 2,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "deciding_entries": [
+    {
+     "clause": "b",
+     "subject": "papers/Main.md:36",
+     "disposition": "fail",
+     "evidence": {
+      "pin_line": 36,
+      "reason": "re-keys to a pin line another ptr site of M re-keys to"
+     }
+    },
+    {
+     "clause": "b",
+     "subject": "papers/Main.md:36",
+     "disposition": "fail",
+     "evidence": {
+      "pin_line": 36,
+      "reason": "re-keys to a pin line another ptr site of M re-keys to"
+     }
+    }
+   ]
+  },
+  {
+   "run": "m4",
+   "mutation": "a site added: p0_id new, book/appendix-b-derivations.md:235 (a line carrying \"(A1)\" outside every span), reason \"unclassified new site\"",
+   "mutated_input": "M",
+   "mutated_input_sha256": "8e09e5a37ce78f12946cf9595f27d04b67a3bc4b515c9c75619a1523717f969d",
+   "plan_commit_F": "0f77d8e89550af15e63d448ca348577ecbe130c1",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 0f77d8e89550af15e63d448ca348577ecbe130c1 --out RESULT.json",
+   "exit_status": 1,
+   "result_sha256": "2f6d4d9edf4ccb9b44e53cc2034c6630953c877450087dfac05e835053fe6b54",
+   "M_sha256": "8e09e5a37ce78f12946cf9595f27d04b67a3bc4b515c9c75619a1523717f969d",
+   "entries_by_clause_and_disposition": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7,
+    "e fail": 1
+   },
+   "deciding_entries": [
+    {
+     "clause": "e",
+     "subject": "book/appendix-b-derivations.md:235",
+     "disposition": "fail",
+     "evidence": {
+      "p0_id": "new",
+      "reason": "pointer pattern, and no edit span includes the line"
+     }
+    }
+   ]
+  },
+  {
+   "run": "m5",
+   "mutation": "the reason of the unclassified new site papers/Main.md:768 set to \"override anchor mismatch at papers/Main.md:99999 (expected \\\"x\\\")\"",
+   "mutated_input": "M",
+   "mutated_input_sha256": "647392291035f5950f30b3a4e0b6bf8f54e0d339492988116981aea492d0b32d",
+   "plan_commit_F": "0f77d8e89550af15e63d448ca348577ecbe130c1",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 0f77d8e89550af15e63d448ca348577ecbe130c1 --out RESULT.json",
+   "exit_status": 1,
+   "result_sha256": "2dcd7922bbbde650123686b8b974a765ee1eb3d97941259145d3e6f932db4b9e",
+   "M_sha256": "647392291035f5950f30b3a4e0b6bf8f54e0d339492988116981aea492d0b32d",
+   "entries_by_clause_and_disposition": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "c1 fail": 1,
+    "d admitted": 2,
+    "e listed": 6
+   },
+   "deciding_entries": [
+    {
+     "clause": "c1",
+     "subject": "papers/Main.md:768",
+     "disposition": "fail",
+     "evidence": {
+      "K": "papers/Main.md:99999",
+      "reason": "K is not a site_overrides key read as a pin line"
+     }
+    }
+   ]
+  },
+  {
+   "run": "m6",
+   "mutation": "action of D184 set to re-cut, and its §32.10 pin re-filled with the mutated digest",
+   "mutated_input": "stale-edit-records.json",
+   "mutated_input_sha256": "e424b3c86a24598bfe5c0172cb50b951221e164a0e189de3ddfcf8b23bdcb642",
+   "plan_commit_F": "cd21456dc900f9bfc9248abd59edad68d1eacd80",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan cd21456dc900f9bfc9248abd59edad68d1eacd80 --out RESULT.json",
+   "exit_status": 1,
+   "result_sha256": "1041ad4de49f1bac76954bc4b4a91357ac485758c62db93faa4677d6201136f3",
+   "M_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "entries_by_clause_and_disposition": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 1,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "deciding_entries": [
+    {
+     "clause": "d",
+     "subject": "ptr site book/ch19-open-problems.md:212 has no edit",
+     "disposition": "fail",
+     "evidence": {
+      "finding": "ptr site book/ch19-open-problems.md:212 has no edit",
+      "pin_line": 212,
+      "reason": "the admission conditions do not all hold",
+      "records_meeting": []
+     }
+    }
+   ]
+  },
+  {
+   "run": "m7",
+   "mutation": "as m6, with the §32.10 pin left at the committed digest",
+   "mutated_input": "stale-edit-records.json",
+   "mutated_input_sha256": "e424b3c86a24598bfe5c0172cb50b951221e164a0e189de3ddfcf8b23bdcb642",
+   "plan_commit_F": "2f915c2f19a2e7218e16578f8730116ba069168c",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 2f915c2f19a2e7218e16578f8730116ba069168c --out RESULT.json",
+   "exit_status": 1,
+   "result_sha256": "b12d59f65243d53e30e5858b5c7430117eb05a0c9fd4aa83b4832e19c00a685e",
+   "M_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "entries_by_clause_and_disposition": {
+    "input pass": 4,
+    "input fail": 1
+   },
+   "deciding_entries": [
+    {
+     "clause": "input",
+     "subject": "pin of stale-edit-records.json",
+     "disposition": "fail",
+     "evidence": {
+      "pinned": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+      "sha256": "e424b3c86a24598bfe5c0172cb50b951221e164a0e189de3ddfcf8b23bdcb642"
+     }
+    }
+   ]
+  },
+  {
+   "run": "m8",
+   "mutation": "p0_id of the anchor-mismatch site FULL:4919 (FULL:4916) set to FULL:99999",
+   "mutated_input": "M",
+   "mutated_input_sha256": "f4cf07fa9e74912c79fbf1343cee5917d8b085b332532a8b74ded216fb55c242",
+   "plan_commit_F": "0f77d8e89550af15e63d448ca348577ecbe130c1",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 0f77d8e89550af15e63d448ca348577ecbe130c1 --out RESULT.json",
+   "exit_status": 1,
+   "result_sha256": "07dccd6bee9880bfc5f48aca4fa562ad697da4f8fbac666e6a2951a6eca5c327",
+   "M_sha256": "f4cf07fa9e74912c79fbf1343cee5917d8b085b332532a8b74ded216fb55c242",
+   "entries_by_clause_and_disposition": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 fail": 1,
+    "c2 admitted": 6,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "deciding_entries": [
+    {
+     "clause": "c2",
+     "subject": "book/The-Incompleteness-of-Observation-FULL.md:4919",
+     "disposition": "fail",
+     "evidence": {
+      "p0_id": "FULL:99999",
+      "reason": "the frozen map has no site with that p0_id"
+     }
+    }
+   ]
+  }
+ ]
+}
