@@ -1,0 +1,137 @@
+--- a/verification/audits/foundations/a1exit-deletion-20261121/guards_check.py
++++ b/verification/audits/foundations/a1exit-deletion-20261121/guards_check.py
+@@ -56,69 +56,71 @@
+ MAA = 'verification/programmes/substratum/manuscript-axiom-audit.md'
+ SIA = 'verification/programmes/substratum/interface-audit.md'
+ CEN = 'verification/audits/manuscript/lean-manuscript-census.md'
++# Q1b (#1477 c.7244863409): the guard lines below are re-keyed to the simulated guard at the ledger base feca0cd4
++# (+31 from 53c6601a; the lines are unchanged).
+ PINS = [
+-    ('P01', 3346, 'A1–A6 are not `DerivedOI`', 'verification/programmes/substratum/route-b-audit.md', '+',
++    ('P01', 3377, 'A1–A6 are not `DerivedOI`', 'verification/programmes/substratum/route-b-audit.md', '+',
+      'R7-RB1: the Route B record keeps its outcome wording (frozen record)'),
+-    ('P02', 3410, '**(A1) Finiteness.** The configuration space $S$ is finite.', MAA, '+',
++    ('P02', 3441, '**(A1) Finiteness.** The configuration space $S$ is finite.', MAA, '+',
+      'R7-MAX: the audit record quotes the six axioms verbatim (frozen record)'),
+-    ('P03', 3414, '| A1 finiteness | **yes**', MAA, '+', 'R7-MAX: the per-axiom preregistered verdict row (frozen record)'),
+-    ('P04', 3419, 'Status: pass complete, with a scope repair recorded at review. No manuscript-level A1–A6 conjunct is '
++    ('P03', 3445, '| A1 finiteness | **yes**', MAA, '+', 'R7-MAX: the per-axiom preregistered verdict row (frozen record)'),
++    ('P04', 3450, 'Status: pass complete, with a scope repair recorded at review. No manuscript-level A1–A6 conjunct is '
+      'presently a faithful predicate of the bare theory', MAA, '+', 'R7-MAX: the record\'s status line (frozen record)'),
+-    ('P05', 3421, 'A1 and A2 are realized-core images, not faithful predicates of the manuscript substratum', MAA, '+',
++    ('P05', 3452, 'A1 and A2 are realized-core images, not faithful predicates of the manuscript substratum', MAA, '+',
+      'R7-MAX: the scope repair recorded at review (frozen record)'),
+-    ('P06', 3425, '| A1 finiteness | realized-core image holds for the witness, and for every theory; manuscript-level A1 '
++    ('P06', 3456, '| A1 finiteness | realized-core image holds for the witness, and for every theory; manuscript-level A1 '
+      'is a gap (no identification map) |', MAA, '+', 'R7-MAX: the outcome row (frozen record)'),
+-    ('P07', 3453, 'A1 and A2 hold for the witness', 'verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean', '-',
++    ('P07', 3484, 'A1 and A2 hold for the witness', 'verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean', '-',
+      'R7-MAX: a superseded reading is absent from the module'),
+-    ('P08', 3453, 'A1 AND A2 HOLD FOR THE WITNESS', 'verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean', '-',
++    ('P08', 3484, 'A1 AND A2 HOLD FOR THE WITNESS', 'verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean', '-',
+      'R7-MAX: the same superseded reading, capitalized, is absent from the module'),
+-    ('P09', 3456, 'A1–A6 hold for the witness', MAA, '-', 'R7-MAX: an overclaim is not asserted in the record'),
+-    ('P10', 3457, 'satisfies A1–A6', MAA, '-', 'R7-MAX: an overclaim is not asserted in the record'),
+-    ('P11', 3461, 'A1 and A2 hold for the witness', MAA, '-', 'R7-MAX: a superseded reading is not asserted in the record'),
+-    ('P12', 3468, 'manuscript axioms A1-A6', 'verification/lean-manuscript-census.json', '+',
++    ('P09', 3487, 'A1–A6 hold for the witness', MAA, '-', 'R7-MAX: an overclaim is not asserted in the record'),
++    ('P10', 3488, 'satisfies A1–A6', MAA, '-', 'R7-MAX: an overclaim is not asserted in the record'),
++    ('P11', 3492, 'A1 and A2 hold for the witness', MAA, '-', 'R7-MAX: a superseded reading is not asserted in the record'),
++    ('P12', 3499, 'manuscript axioms A1-A6', 'verification/lean-manuscript-census.json', '+',
+      'R7-MAX: the registry family name, kept by owner decision (#1169 c.7058783437)'),
+-    ('P13', 3475, '| manuscript axioms A1–A6 | 1 | kernel-only |', CEN, '+', 'R7-MAX: the rendered census row of that family'),
+-    ('P14', 3475, 'realized-core images of A1 and A2', CEN, '+', 'R7-MAX: the census record\'s wording (record)'),
+-    ('P15', 3641, 'def A1 : Prop := Finite 𝒮.Conf', 'verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean', '+',
++    ('P13', 3506, '| manuscript axioms A1–A6 | 1 | kernel-only |', CEN, '+', 'R7-MAX: the rendered census row of that family'),
++    ('P14', 3506, 'realized-core images of A1 and A2', CEN, '+', 'R7-MAX: the census record\'s wording (record)'),
++    ('P15', 3672, 'def A1 : Prop := Finite 𝒮.Conf', 'verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean', '+',
+      'R7-SUB: the kernel definition of the finiteness predicate, verbatim (renamed only by #1482)'),
+-    ('P16', 3703, 'Status: pass complete. Q1: A1, A2 and A5 are stated on the structure', SIA, '+',
++    ('P16', 3734, 'Status: pass complete. Q1: A1, A2 and A5 are stated on the structure', SIA, '+',
+      'R7-SUB: the interface-audit record\'s status line (frozen record)'),
+-    ('P17', 3711, 'satisfies A1–A6', SIA, '-', 'R7-SUB: an overclaim is not asserted in the record'),
+-    ('P18', 3711, "satisfies the manuscripts' A1–A6", SIA, '-', 'R7-SUB: an overclaim is not asserted in the record'),
+-    ('P19', 3736, 'A1–A6 as predicates of it', 'verification/README.md', '-',
++    ('P17', 3742, 'satisfies A1–A6', SIA, '-', 'R7-SUB: an overclaim is not asserted in the record'),
++    ('P18', 3742, "satisfies the manuscripts' A1–A6", SIA, '-', 'R7-SUB: an overclaim is not asserted in the record'),
++    ('P19', 3767, 'A1–A6 as predicates of it', 'verification/README.md', '-',
+      'R7-SUB: a superseded reading is absent from the README'),
+-    ('P20', 6267, 'A1', 'verification/lean-mathlib/OIBridge/FrozenSourcing.lean', '-',
++    ('P20', 6298, 'A1', 'verification/lean-mathlib/OIBridge/FrozenSourcing.lean', '-',
+      'R7-FSS: the module defines no predicate named A1 (the freeze)'),
+-    ('P21', 6432, 'A1', 'verification/lean-mathlib/OIBridge/StochasticInterface.lean', '-',
++    ('P21', 6463, 'A1', 'verification/lean-mathlib/OIBridge/StochasticInterface.lean', '-',
+      'R7-SOI: the module defines no predicate named A1 (the freeze)'),
+-    ('P22', 9523, '**a rigorous reversible fluid witness in the A1–A4, ¬A5 class**',
++    ('P22', 9554, '**a rigorous reversible fluid witness in the A1–A4, ¬A5 class**',
+      'verification/lean-mathlib/OIBridge/HexLatticeGas.lean', '+', 'R7-HYB Z17: the module docstring keeps the frozen H-B wording'),
+-    ('P23', 9536, 'H-B: one candidate executed in the A1–A4, ¬A5 class; OI-compatibility of the class open '
++    ('P23', 9567, 'H-B: one candidate executed in the A1–A4, ¬A5 class; OI-compatibility of the class open '
+      '(`round-h-b-reversible-fluid-substratum/result.md`).', 'verification/programmes/hydrodynamics/PROGRAMME.md', '+',
+      'R7-HYB Z18: section 8 carries exactly the frozen H-B sentence'),
+-    ('P24', 9590, 'H-B: one candidate executed in the A1–A4, ¬A5 class; OI-compatibility of the class open',
++    ('P24', 9621, 'H-B: one candidate executed in the A1–A4, ¬A5 class; OI-compatibility of the class open',
+      'verification/programmes/hydrodynamics/PROGRAMME.md', '+',
+      'R7-HYB mutation control m25: the strengthened one-line state is built from the frozen sentence'),
+-    ('P25', 9748, '*', 'verification/ROADMAP.md', '+',
++    ('P25', 9779, '*', 'verification/ROADMAP.md', '+',
+      'R7-A6P: the whole ROADMAP row P1 - A6 (`A1`-`A5`, `A1`, the A1-A6 package), byte-identical (frozen ROADMAP)'),
+-    ('P26', 10672, '*', 'verification/ROADMAP.md', '+', 'R7-A6D A18: the same ROADMAP row (frozen ROADMAP)'),
+-    ('P27', 10980, '¬ (linkSubstratum (Fin d → ZMod L) (Fin 6 → ℂ) (nbrs d L) M (fun _ _ h => mem_nbrs_symm d L h)).A1',
++    ('P26', 10703, '*', 'verification/ROADMAP.md', '+', 'R7-A6D A18: the same ROADMAP row (frozen ROADMAP)'),
++    ('P27', 11011, '¬ (linkSubstratum (Fin d → ZMod L) (Fin 6 → ℂ) (nbrs d L) M (fun _ _ h => mem_nbrs_symm d L h)).A1',
+      'verification/lean-mathlib/OIBridge/A6Instantiation.lean', '+',
+      'R7-A6I I17: the kernel statement of cx3b_complex_not_A1 (renamed only by #1482)'),
+-    ('P28', 11031, '`A1` is not weakened to make it fit', 'verification/ROADMAP.md', '+',
++    ('P28', 11062, '`A1` is not weakened to make it fit', 'verification/ROADMAP.md', '+',
+      'R7-A6I I22: the ROADMAP section of the instantiation round (frozen ROADMAP)'),
+-    ('P29', 11050, '`A1` is not weakened', 'verification/README.md', '+',
++    ('P29', 11081, '`A1` is not weakened', 'verification/README.md', '+',
+      'R7-A6I I23: the README paragraph of the instantiation round, which names the predicate'),
+-    ('P30', 11348, 'H-B: one candidate executed in the A1–A4, ¬A5 class; OI-compatibility of the class open '
++    ('P30', 11379, 'H-B: one candidate executed in the A1–A4, ¬A5 class; OI-compatibility of the class open '
+      '(`round-h-b-reversible-fluid-substratum/result.md`).', 'verification/programmes/hydrodynamics/PROGRAMME.md', '+',
+      'R7-HYE W21: section 8 keeps H-B\'s sentence byte-identical beside H-E\'s'),
+ ]
+ # Lean declaration names inside two check messages: machine-facing technical pins that #1482 must remove or update
+ # (owner ruling #1169 c.7059632884)
+ # (guard line, text, target declaring them, names). Their test: each name renamed in its target fails the guard.
+-DECL_NAMES = [(3485, 'A1Realized, A2Realized, A1A2Realized', 'verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean',
++DECL_NAMES = [(3516, 'A1Realized, A2Realized, A1A2Realized', 'verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean',
+                ['A1Realized', 'A1A2Realized']),
+-              (11265, 'cx3b_complex_not_A1', 'verification/lean-mathlib/OIBridge/A6Instantiation.lean', ['cx3b_complex_not_A1'])]
++              (11296, 'cx3b_complex_not_A1', 'verification/lean-mathlib/OIBridge/A6Instantiation.lean', ['cx3b_complex_not_A1'])]
+ 
+ 
+ A1PAT = re.compile(r'\bA1\b|[Tt]otal[- ]finiteness|[Ff]initeness posit|posit \(ii\)|\bA1\s*[–-]\s*A6\b')
+@@ -130,18 +132,18 @@
+ # #1482's renames must update. They are outside the owner's two-message ruling (#1169 c.7059632884) and are put to the
+ # owner as a question, not taken as an exception (PREREG §26). (guard line, name, target, polarity, literal tested)
+ KERNEL_IDS = [
+-    (3380, 'a1_every_theory', MA, '+', 'a1_every_theory'),
+-    (3380, 'substratumTheory_A1', MA, '+', 'substratumTheory_A1'),
+-    (3380, 'substratumTheory_A1A2', MA, '+', 'substratumTheory_A1A2'),
+-    (3389, 'A1Realized', MA, '+', 'A1Realized'),
+-    (3389, 'A1A2Realized', MA, '+', 'A1A2Realized'),
+-    (3392, 'A1Realized', MA, '+', 'def A1Realized'),
+-    (3467, 'A1Realized', 'papers/Main.md', '-', 'A1Realized'),
+-    (3476, 'A1Realized', 'verification/README.md', '+', 'A1Realized'),
+-    (3667, 'a1_of_finite', SIAL, '+', 'a1_of_finite'),
+-    (3667, 'waveSubstratum_A1', SIAL, '+', 'waveSubstratum_A1'),
+-    (10978, 'cx3b_complex_not_A1', A6I, '+', 'theorem cx3b_complex_not_A1 (d L : ℕ)'),
+-    (11216, 'cx3b_complex_not_A1', 'verification/programmes/substratum/a6-instantiation/result.md', '+',
++    (3411, 'a1_every_theory', MA, '+', 'a1_every_theory'),
++    (3411, 'substratumTheory_A1', MA, '+', 'substratumTheory_A1'),
++    (3411, 'substratumTheory_A1A2', MA, '+', 'substratumTheory_A1A2'),
++    (3420, 'A1Realized', MA, '+', 'A1Realized'),
++    (3420, 'A1A2Realized', MA, '+', 'A1A2Realized'),
++    (3423, 'A1Realized', MA, '+', 'def A1Realized'),
++    (3498, 'A1Realized', 'papers/Main.md', '-', 'A1Realized'),
++    (3507, 'A1Realized', 'verification/README.md', '+', 'A1Realized'),
++    (3698, 'a1_of_finite', SIAL, '+', 'a1_of_finite'),
++    (3698, 'waveSubstratum_A1', SIAL, '+', 'waveSubstratum_A1'),
++    (11009, 'cx3b_complex_not_A1', A6I, '+', 'theorem cx3b_complex_not_A1 (d L : ℕ)'),
++    (11247, 'cx3b_complex_not_A1', 'verification/programmes/substratum/a6-instantiation/result.md', '+',
+      '| `cx3b_complex_not_A1` | `[propext, Classical.choice, Quot.sound]` |'),
+ ]
+ 

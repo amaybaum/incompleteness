@@ -41,6 +41,13 @@ RESIDUAL_ALLOW = [
     (FULL, '(A1)', 'ledger FP: FULL mirror of the appB anomaly conditions'),
     ('papers/GR.md', 'For a finite total system, restrict it', 'finite-scope wording of ledger X-70 (P2 matches "finite total system")'),
 ]
+# Q1b (#1477 c.7244863409): residual lines allowed by exact path and full line text at feca0cd4. A line is allowed
+# only when it equals the recorded text exactly and is the only line of that text in its file.
+RESIDUAL_ALLOW_LINE = [
+    ('AGENTS.md', '   weakening, strengthening, replacing or reinstating a posit), such as the A1 retirement plan of',
+     'AGENTS.md §A.50 item 2 (line 1665 at feca0cd4) names "the A1 retirement plan of #1169" as an example of a plan '
+     'needing owner approval; names the retirement, states no premise'),
+]
 # Ledger criterion-5 patterns (ledger_check.EXTENDED_PATTERNS) and P0 finiteness paraphrases (P0 core P3, P4,
 # P8; paraphrase P6, P10), applied to lines the edit list changes.
 CRIT5 = re.compile(r'[Ff]initeness posit|posit A1|finite[- ]information|(?<![A-Za-z])finite (periodic )?lattice(?! spacing)'
@@ -262,6 +269,8 @@ def check(data, src, simulate, quiet=False):
             if m:
                 why = [w for f_, s_, w in RESIDUAL_ALLOW if f_ == path and s_ in line
                        and not PTR.search(line.replace('(A1)', '').replace('For a finite total system', ''))]
+                if not why:
+                    why = [w for f_, l_, w in RESIDUAL_ALLOW_LINE if f_ == path and line == l_ and t.split('\n').count(l_) == 1]
                 res.append((path, i, why[0] if why else None, m.group(0)))
     bad = [r for r in res if r[2] is None]
     say('simulation: residual pointer lines %d (%d allowed as listed, %d unqualified)' % (len(res), len(res) - len(bad), len(bad)))
@@ -795,7 +804,7 @@ HISTORICAL_FILE = ('verification/ROADMAP.md', 'verification/MIGRATION-MANIFEST.m
 # finiteness predicate (round 5: a bare `A1` in prose is pending unless named the finiteness predicate).
 IDENT = re.compile(r'[Ff]initeness predicate `[\w.]*A1`|`[^`\n]*[A-Za-z_.]A1[^`\n]*`|`A1[A-Za-z_][^`\n]*`|\b\w+_A1\w*\b'
                    r'|\bA1Realized\b|\bA1A2Realized\b|\ba1_\w+|\.A1\b|\bdef A1\b|\bA1-RIGID-1\b|\bFINITENESS PREDICATE `A1`')
-EXPLAINED = [  # (path or prefix ending in '/', substring or None, class, reason)
+EXPLAINED = [  # (path or prefix ending in '/', substring or None, class, reason[, expected occurrence count])
     ('.github/workflows/pe01-bounded-tests.yml', None, 'unrelated label', 'amendment A1 of the pe01 plan'),
     # on main from #1484 (df6da1c6), after the ledger base 97070c98 (PREREG §31.2): the programme name A1-EXIT and
     # "A1-retirement" name the retirement itself; neither states A1 as a premise
@@ -857,43 +866,44 @@ EXPLAINED = [  # (path or prefix ending in '/', substring or None, class, reason
     ('verification/lean-mathlib/OIBridge/HexLatticeGas.lean', '**`HB0-a` — A1**', 'pending R-1', 'docstring heading of hexSubstratum_A1'),
     # Q1 (#1477 c.7243855204): line-specific entries for the 36 lines of files landed after the ledger base 53c6601a
     # (#1557, #1576, AGENTS.md §A.50 item 2) that name the retirement, its tooling or the tool's own test data; each
-    # substring is its line at feca0cd4, which occurs exactly once in its file there
-    ('.github/workflows/pdf-build.yml', '# It is independent of the A1 trial machinery: it reads no plan, ledger or trial record, runs no checker of the A1', 'names the retirement', 'pdf-build.yml (#1576) comment stating that the build is independent of the A1 trial machinery and runs no checker of the A1 plan; names the retirement, states no premise'),  # line 6 at feca0cd4
-    ('.github/workflows/pdf-build.yml', '# plan, and neither it nor its dispatch is an A1 trial (§A.50 item 2); it only rebuilds manuscript PDFs.', 'names the retirement', 'pdf-build.yml (#1576) comment continuing line 6: its dispatch is not an A1 trial (AGENTS.md §A.50 item 2); names the retirement, states no premise'),  # line 7 at feca0cd4
-    ('AGENTS.md', 'weakening, strengthening, replacing or reinstating a posit), such as the A1 retirement plan of', 'names the retirement', 'AGENTS.md §A.50 item 2 names "the A1 retirement plan of #1169" as an example of a plan needing owner approval; a governance sentence naming the retirement, not a premise'),  # line 1665 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_conformance.py', '"""A1 controls of the design (v6.0e) on real objects: W1 option B (WB1-WB15), the per-edit unit and', 'tool docstring', 'module docstring of the coverage tool\'s conformance controls: "A1 controls" names the retirement\'s control set'),  # line 1 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_conformance.py', 'R19). Every run uses the control harness (the A1 records are unreviewed drafts); mutant trees, ledgers and', 'tool docstring', 'module docstring: "the A1 records are unreviewed drafts" names the retirement\'s records'),  # line 4 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_conformance.py', "s12 = s.replace('of the bijection)', 'of the bijection, one of which is total finiteness,)', 1)", 'tool test data', 'control WB12 builds an in-memory mutant sentence containing "total finiteness" to test that the tool rejects it; test data, never written to a manuscript'),  # line 178 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_conformance.py', 'check(\'WB12\', \'V7a on the W1-c sentence (", one of which is total finiteness,"): FAIL rule-negative-match\',', 'tool test data', 'message of control WB12, quoting the mutant phrase "total finiteness" that the control must reject'),  # line 184 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', '"""A1 control runner: the real-tree controls (sec. 10.3), the A1 adversarial controls (sec. 10.2), the sec. 11', 'tool docstring', 'module docstring of the coverage tool\'s control runner: "A1 control runner" and "the A1 adversarial controls" name the retirement\'s control set'),  # line 1 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', 'expectations of the A1 controls file.', 'tool docstring', 'module docstring: "the A1 controls file" names the retirement\'s preregistered control expectations'),  # line 3 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', 'The A1 configuration and its records are unreviewed drafts, so every run here uses the control harness: the', 'tool docstring', 'module docstring: "The A1 configuration and its records" names the retirement\'s tool configuration'),  # line 5 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', 'class A1:', 'tool identifier', 'the class name A1 of the control harness for the retirement configuration; a code identifier'),  # line 81 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "a.results.setdefault('RT-I7', {'passed': True, 'expected': 'FAIL at both; T1\\': 7 / 0 / 0, A1 4; H: 11 / 1 / 2, '", 'tool test data', 'expected value of control RT-I7: "A1 4" is a count of report lines of the A1 configuration at T1\''),  # line 324 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "'A1 179', 'actual': {}})", 'tool test data', 'expected value of control RT-I7 continued: "A1 179" is a count of report lines of the A1 configuration at H'),  # line 325 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "('V3', 'book/appendix-b-derivations.md', '(A1) the substratum is finite in total\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V3: a fixture string "(A1) the substratum is finite in total" added in memory to test that the tool rejects it'),  # line 452 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "('V5', 'book/appendix-b-derivations.md', '**(A1) Finiteness.** The configuration space is finite.\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V5: a fixture string "(A1) Finiteness." added in memory to test that the tool rejects it'),  # line 453 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "('V13', 'papers/GR.md', 'the structural assumptions A1 through A6\\n', 'DR-1', 'c'),", 'tool test data', 'deny control V13: a fixture string "the structural assumptions A1 through A6" added in memory to test that the tool rejects it'),  # line 458 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "('V16', 'papers/GR.md', 'posit A1 (finiteness) holds\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V16: a fixture string "posit A1 (finiteness) holds" added in memory to test that the tool rejects it'),  # line 459 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "('V17', 'papers/GR.md', 'A1 (Finiteness): the configuration space is finite\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V17: a fixture string "A1 (Finiteness)" added in memory to test that the tool rejects it'),  # line 460 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "('V18', 'papers/GR.md', '(A1) Finiteness. The configuration space S is finite.\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V18: a fixture string "(A1) Finiteness." added in memory to test that the tool rejects it'),  # line 461 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "for t_ in ('A1--A6\\n', 'A1—A6\\n', '(A1)–(A6)\\n', 'A1, ..., A6\\n'):", 'tool test data', 'deny control V14: four fixture spellings of "A1-A6" added in memory to test that the tool rejects each'),  # line 471 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', 'mut = gl.replace("The sixth of the framework\'s structural assumptions A1–A6",', 'tool test data', "control V27-glossary: an in-memory mutant of H's glossary line; the literal is the text the mutant replaces, never written (see PIN_OK)"),  # line 504 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', '"bijection, one of which is total finiteness, further "', 'tool test data', 'control V7b: a fixture sentence containing "total finiteness" added in memory to test that the tool flags it'),  # line 563 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', '"""A1r-A11r and A5r on the drafted A1 rule files, with a synthetic review chain in memory."""', 'tool docstring', 'docstring of rule_lint_controls: "the drafted A1 rule files" names the retirement\'s rule files'),  # line 684 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', 'v20 = "The framework\'s six structural properties of the bijection, one of which is total finiteness, further narrow it."', 'tool test data', 'control A5r: a fixture sentence containing "total finiteness" used in memory to test the rule lint'),  # line 732 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "x = a.repo.derive(T, {'tools/new_active_control.py': b'# the A1 premise holds here\\n'}, parents=[H])", 'tool test data', 'control S11 countercontrol: a derived in-memory commit adds the line "the A1 premise holds here" to test that the tool rejects it; never committed'),  # line 866 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "x = a.repo.derive(E, {f: ('\\n'.join(el) + '\\nA new line on total finiteness.\\n').encode()}, parents=[E])", 'tool test data', 'sec. 11 row 2 countercontrol: a derived in-memory commit appends "A new line on total finiteness." to test that the tool rejects it'),  # line 898 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "'identical engine hash recorded for the A1 and the synthetic configuration',", 'tool test data', 'message of control Y8: "the A1 and the synthetic configuration" names the retirement configuration'),  # line 1215 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', '\'RT-I7\': "terms --profile item7-literal: exit 20 at both; (items, A1 report lines) == (7, 4) at T1\' and (14, 179) "', 'tool test data', 'predicate text of control RT-I7: "A1 report lines" counts report lines of the A1 configuration'),  # line 1223 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', 'probe = A1(args.repo, cref, out_root, args.staged_config, main_c)', 'tool identifier', 'instantiation of the control-harness class A1; a code identifier'),  # line 1259 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1_controls.py', "a = A1(args.repo, '%s:%s' % (rev_parse(args.repo, rev), cpath), out_root, args.staged_config, main_c)", 'tool identifier', 'instantiation of the control-harness class A1 on the overlaid tool files; a code identifier'),  # line 1270 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1exit_exact_edit.py', '"""Ledger adapter for the A1-EXIT exact-edit ledger and its edit list.', 'tool docstring', 'module docstring: "the A1-EXIT exact-edit ledger" names the retirement plan\'s ledger'),  # line 1 at feca0cd4
-    ('tools/ledger_coverage/adapters/a1exit_sitemap.py', '"""Site-map adapter for the frozen A1-EXIT site map, its rows and the Phase-0 quotes."""', 'tool docstring', 'module docstring: "the frozen A1-EXIT site map" names the retirement\'s site map'),  # line 1 at feca0cd4
-    ('tools/ledger_coverage/adapters/conformance_controls.py', "not_run('G-A1', 'the A1 classes executed natively in disposable clones at X and C (tex, sc42, coverage-ledger) '", 'tool identifier', 'control G-A1, reported not run, and its description "the A1 classes" naming the retirement configuration\'s classes'),  # line 2433 at feca0cd4
-    ('tools/ledger_coverage/adapters/conformance_controls.py', "'S4a', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G-A1', 'R3-F2', 'R4-B3', 'R4-B3-DUP', 'R5-N6', 'R6-G6',", 'tool identifier', 'the control id G-A1 in the list of controls not run; a code identifier'),  # line 2556 at feca0cd4
-    ('tools/ledger_coverage/adapters/python_frozen_replay.py', '"""Replay adapter: calls the frozen A1-EXIT ledger tool\'s functions at its pin, in a materialization.', 'tool docstring', 'module docstring: "the frozen A1-EXIT ledger tool" names the retirement plan\'s checker'),  # line 1 at feca0cd4
-    ('tools/ledger_coverage/adapters/synthetic_fixture.py', 'It is structurally different from A1: a line-patch ledger, sites declared in the configuration, no replay, one', 'tool docstring', 'module docstring: "structurally different from A1" compares the synthetic fixture with the retirement configuration'),  # line 3 at feca0cd4
+    # substring is its line at feca0cd4, which occurs exactly once in its file there. Q1b (#1477 c.7244863409): the
+    # fifth field is the expected occurrence count of the substring in its file; --repo-scan fails on any other count
+    ('.github/workflows/pdf-build.yml', '# It is independent of the A1 trial machinery: it reads no plan, ledger or trial record, runs no checker of the A1', 'names the retirement', 'pdf-build.yml (#1576) comment stating that the build is independent of the A1 trial machinery and runs no checker of the A1 plan; names the retirement, states no premise', 1),  # line 6 at feca0cd4
+    ('.github/workflows/pdf-build.yml', '# plan, and neither it nor its dispatch is an A1 trial (§A.50 item 2); it only rebuilds manuscript PDFs.', 'names the retirement', 'pdf-build.yml (#1576) comment continuing line 6: its dispatch is not an A1 trial (AGENTS.md §A.50 item 2); names the retirement, states no premise', 1),  # line 7 at feca0cd4
+    ('AGENTS.md', 'weakening, strengthening, replacing or reinstating a posit), such as the A1 retirement plan of', 'names the retirement', 'AGENTS.md §A.50 item 2 names "the A1 retirement plan of #1169" as an example of a plan needing owner approval; a governance sentence naming the retirement, not a premise', 1),  # line 1665 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_conformance.py', '"""A1 controls of the design (v6.0e) on real objects: W1 option B (WB1-WB15), the per-edit unit and', 'tool docstring', 'module docstring of the coverage tool\'s conformance controls: "A1 controls" names the retirement\'s control set', 1),  # line 1 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_conformance.py', 'R19). Every run uses the control harness (the A1 records are unreviewed drafts); mutant trees, ledgers and', 'tool docstring', 'module docstring: "the A1 records are unreviewed drafts" names the retirement\'s records', 1),  # line 4 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_conformance.py', "s12 = s.replace('of the bijection)', 'of the bijection, one of which is total finiteness,)', 1)", 'tool test data', 'control WB12 builds an in-memory mutant sentence containing "total finiteness" to test that the tool rejects it; test data, never written to a manuscript', 1),  # line 178 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_conformance.py', 'check(\'WB12\', \'V7a on the W1-c sentence (", one of which is total finiteness,"): FAIL rule-negative-match\',', 'tool test data', 'message of control WB12, quoting the mutant phrase "total finiteness" that the control must reject', 1),  # line 184 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', '"""A1 control runner: the real-tree controls (sec. 10.3), the A1 adversarial controls (sec. 10.2), the sec. 11', 'tool docstring', 'module docstring of the coverage tool\'s control runner: "A1 control runner" and "the A1 adversarial controls" name the retirement\'s control set', 1),  # line 1 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', 'expectations of the A1 controls file.', 'tool docstring', 'module docstring: "the A1 controls file" names the retirement\'s preregistered control expectations', 1),  # line 3 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', 'The A1 configuration and its records are unreviewed drafts, so every run here uses the control harness: the', 'tool docstring', 'module docstring: "The A1 configuration and its records" names the retirement\'s tool configuration', 1),  # line 5 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', 'class A1:', 'tool identifier', 'the class name A1 of the control harness for the retirement configuration; a code identifier', 1),  # line 81 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "a.results.setdefault('RT-I7', {'passed': True, 'expected': 'FAIL at both; T1\\': 7 / 0 / 0, A1 4; H: 11 / 1 / 2, '", 'tool test data', 'expected value of control RT-I7: "A1 4" is a count of report lines of the A1 configuration at T1\'', 1),  # line 324 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "'A1 179', 'actual': {}})", 'tool test data', 'expected value of control RT-I7 continued: "A1 179" is a count of report lines of the A1 configuration at H', 1),  # line 325 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "('V3', 'book/appendix-b-derivations.md', '(A1) the substratum is finite in total\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V3: a fixture string "(A1) the substratum is finite in total" added in memory to test that the tool rejects it', 1),  # line 452 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "('V5', 'book/appendix-b-derivations.md', '**(A1) Finiteness.** The configuration space is finite.\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V5: a fixture string "(A1) Finiteness." added in memory to test that the tool rejects it', 1),  # line 453 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "('V13', 'papers/GR.md', 'the structural assumptions A1 through A6\\n', 'DR-1', 'c'),", 'tool test data', 'deny control V13: a fixture string "the structural assumptions A1 through A6" added in memory to test that the tool rejects it', 1),  # line 458 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "('V16', 'papers/GR.md', 'posit A1 (finiteness) holds\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V16: a fixture string "posit A1 (finiteness) holds" added in memory to test that the tool rejects it', 1),  # line 459 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "('V17', 'papers/GR.md', 'A1 (Finiteness): the configuration space is finite\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V17: a fixture string "A1 (Finiteness)" added in memory to test that the tool rejects it', 1),  # line 460 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "('V18', 'papers/GR.md', '(A1) Finiteness. The configuration space S is finite.\\n', 'DR-4', 'a'),", 'tool test data', 'deny control V18: a fixture string "(A1) Finiteness." added in memory to test that the tool rejects it', 1),  # line 461 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "for t_ in ('A1--A6\\n', 'A1—A6\\n', '(A1)–(A6)\\n', 'A1, ..., A6\\n'):", 'tool test data', 'deny control V14: four fixture spellings of "A1-A6" added in memory to test that the tool rejects each', 1),  # line 471 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', 'mut = gl.replace("The sixth of the framework\'s structural assumptions A1–A6",', 'tool test data', "control V27-glossary: an in-memory mutant of H's glossary line; the literal is the text the mutant replaces, never written (see PIN_OK)", 1),  # line 504 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', '"bijection, one of which is total finiteness, further "', 'tool test data', 'control V7b: a fixture sentence containing "total finiteness" added in memory to test that the tool flags it', 1),  # line 563 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', '"""A1r-A11r and A5r on the drafted A1 rule files, with a synthetic review chain in memory."""', 'tool docstring', 'docstring of rule_lint_controls: "the drafted A1 rule files" names the retirement\'s rule files', 1),  # line 684 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', 'v20 = "The framework\'s six structural properties of the bijection, one of which is total finiteness, further narrow it."', 'tool test data', 'control A5r: a fixture sentence containing "total finiteness" used in memory to test the rule lint', 1),  # line 732 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "x = a.repo.derive(T, {'tools/new_active_control.py': b'# the A1 premise holds here\\n'}, parents=[H])", 'tool test data', 'control S11 countercontrol: a derived in-memory commit adds the line "the A1 premise holds here" to test that the tool rejects it; never committed', 1),  # line 866 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "x = a.repo.derive(E, {f: ('\\n'.join(el) + '\\nA new line on total finiteness.\\n').encode()}, parents=[E])", 'tool test data', 'sec. 11 row 2 countercontrol: a derived in-memory commit appends "A new line on total finiteness." to test that the tool rejects it', 1),  # line 898 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "'identical engine hash recorded for the A1 and the synthetic configuration',", 'tool test data', 'message of control Y8: "the A1 and the synthetic configuration" names the retirement configuration', 1),  # line 1215 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', '\'RT-I7\': "terms --profile item7-literal: exit 20 at both; (items, A1 report lines) == (7, 4) at T1\' and (14, 179) "', 'tool test data', 'predicate text of control RT-I7: "A1 report lines" counts report lines of the A1 configuration', 1),  # line 1223 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', 'probe = A1(args.repo, cref, out_root, args.staged_config, main_c)', 'tool identifier', 'instantiation of the control-harness class A1; a code identifier', 1),  # line 1259 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1_controls.py', "a = A1(args.repo, '%s:%s' % (rev_parse(args.repo, rev), cpath), out_root, args.staged_config, main_c)", 'tool identifier', 'instantiation of the control-harness class A1 on the overlaid tool files; a code identifier', 1),  # line 1270 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1exit_exact_edit.py', '"""Ledger adapter for the A1-EXIT exact-edit ledger and its edit list.', 'tool docstring', 'module docstring: "the A1-EXIT exact-edit ledger" names the retirement plan\'s ledger', 1),  # line 1 at feca0cd4
+    ('tools/ledger_coverage/adapters/a1exit_sitemap.py', '"""Site-map adapter for the frozen A1-EXIT site map, its rows and the Phase-0 quotes."""', 'tool docstring', 'module docstring: "the frozen A1-EXIT site map" names the retirement\'s site map', 1),  # line 1 at feca0cd4
+    ('tools/ledger_coverage/adapters/conformance_controls.py', "not_run('G-A1', 'the A1 classes executed natively in disposable clones at X and C (tex, sc42, coverage-ledger) '", 'tool identifier', 'control G-A1, reported not run, and its description "the A1 classes" naming the retirement configuration\'s classes', 1),  # line 2433 at feca0cd4
+    ('tools/ledger_coverage/adapters/conformance_controls.py', "'S4a', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G-A1', 'R3-F2', 'R4-B3', 'R4-B3-DUP', 'R5-N6', 'R6-G6',", 'tool identifier', 'the control id G-A1 in the list of controls not run; a code identifier', 1),  # line 2556 at feca0cd4
+    ('tools/ledger_coverage/adapters/python_frozen_replay.py', '"""Replay adapter: calls the frozen A1-EXIT ledger tool\'s functions at its pin, in a materialization.', 'tool docstring', 'module docstring: "the frozen A1-EXIT ledger tool" names the retirement plan\'s checker', 1),  # line 1 at feca0cd4
+    ('tools/ledger_coverage/adapters/synthetic_fixture.py', 'It is structurally different from A1: a line-patch ledger, sites declared in the configuration, no replay, one', 'tool docstring', 'module docstring: "structurally different from A1" compares the synthetic fixture with the retirement configuration', 1),  # line 3 at feca0cd4
 ]
 
 
@@ -907,7 +917,7 @@ def classify(path, line):
         return 'generated artifact', 'regenerated by build.sh from the edited sources'
     rest = line
     found = None
-    for pth, sub, cls, why in EXPLAINED:
+    for pth, sub, cls, why, *_ in EXPLAINED:
         if path == pth or (pth.endswith('/') and path.startswith(pth)):
             if sub is None:
                 return cls, why
@@ -948,6 +958,28 @@ def repo_scan(data, src, simulate, quiet=False, final=False):
     for x in unexpl:
         say('  UNEXPLAINED ' + x)
     return not unexpl, tally
+
+
+def explained_counts(data, src, simulate, quiet=False):
+    """Q1b: every EXPLAINED entry with an expected occurrence count occurs exactly that many times in its file, read
+    as --repo-scan reads it (after the edits with --simulate); a missing file counts 0."""
+    say = (lambda *a: None) if quiet else print
+    edited = apply_edits(data, src.read) if simulate else {}
+    bad = []
+    for ent in EXPLAINED:
+        if len(ent) < 5:
+            continue
+        pth, sub, n = ent[0], ent[1], ent[4]
+        try:
+            t = edited[pth] if pth in edited else src.read(pth)
+        except (SystemExit, OSError, UnicodeDecodeError):
+            t = ''
+        if t.count(sub) != n:
+            bad.append('%s: %d occurrences, expected %d: %s' % (pth, t.count(sub), n, sub[:100]))
+    say('explained entries with a count: %d, %d with another count' % (sum(len(e) > 4 for e in EXPLAINED), len(bad)))
+    for x in bad:
+        say('  COUNT ' + x)
+    return not bad
 
 
 def self_test():
@@ -1151,6 +1183,7 @@ def main():
         src = Source(commit=a.commit or data['drafting_base'], tree=a.tree)
         src.fallback = data.get('drafting_base')
         ok = repo_scan(data, src, a.simulate, final=a.final)[0] and ok
+        ok = explained_counts(data, src, a.simulate) and ok
     elif a.commit or a.tree:
         src = Source(commit=a.commit, tree=a.tree)
         src.fallback = data.get('drafting_base')
