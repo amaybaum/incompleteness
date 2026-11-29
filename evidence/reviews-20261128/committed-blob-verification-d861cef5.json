@@ -1,0 +1,85 @@
+{
+ "label": "committed-blob verification of d861cef5, not final G2 verification",
+ "candidate": "d861cef54ea9f0e37e557c171d68f166076695cf",
+ "candidate_branch": "research/a1exit-amendment-prep-20261128",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "P": "4c79be642ca631573f06b444903be75ec4f5e2b6",
+ "setup": "fresh disposable clone at H built by hand in <workspace>/vf-d861/clone (git init, objects/info/alternates -> <repository clone>/.git/objects, copy of its shallow file); record directory verification/audits/foundations/a1exit-deletion-20261121/ placed at its relative path, every file taken only by git show of committed blobs",
+ "inputs": [
+  {
+   "file": "verification/audits/foundations/a1exit-deletion-20261121/edits.json",
+   "source": "git show d861cef5:verification/audits/foundations/a1exit-amendment-prep-20261128/g1/edits.json",
+   "sha256": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+   "pin_s32_10": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+   "equal": true
+  },
+  {
+   "file": "verification/audits/foundations/a1exit-deletion-20261121/ledger.json",
+   "source": "git show d861cef5:verification/audits/foundations/a1exit-amendment-prep-20261128/g1/ledger.json",
+   "sha256": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+   "pin_s32_10": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+   "equal": true
+  },
+  {
+   "file": "verification/audits/foundations/a1exit-deletion-20261121/edits_check.py",
+   "source": "git show d861cef5:verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/edits_check.py",
+   "sha256": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+   "pin_s32_10": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+   "equal": true
+  },
+  {
+   "file": "verification/audits/foundations/a1exit-deletion-20261121/guards_check.py",
+   "source": "git show d861cef5:verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/guards_check.py",
+   "sha256": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+   "pin_s32_10": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+   "equal": true
+  },
+  {
+   "file": "verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py",
+   "source": "git show d861cef5:verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/preserve_check.py",
+   "sha256": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+   "pin_s32_10": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+   "equal": true
+  },
+  {
+   "file": "verification/audits/foundations/a1exit-deletion-20261121/t0_jobs_44939798305.json",
+   "source": "git show 4c79be64:verification/audits/foundations/a1exit-deletion-20261121/t0_jobs_44939798305.json",
+   "sha256": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+   "pin_s32_10": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+   "equal": true
+  },
+  {
+   "file": "verification/audits/foundations/a1exit-deletion-20261121/PREREG.md",
+   "source": "git show 4c79be64:verification/audits/foundations/a1exit-deletion-20261121/PREREG.md, a blank line, git show d861cef5:verification/audits/foundations/a1exit-amendment-prep-20261128/g1/S32-PROPOSED.md from line 9 (tail -n +9)",
+   "sha256": "404c62861d5dfa68cd633572c94099156efc6f6287a14c548108ff2dfe73846f",
+   "pin_s32_10": null,
+   "equal": null,
+   "note": "not listed in §32.10; carries the pins"
+  }
+ ],
+ "all_pins_equal": true,
+ "runs": [
+  {
+   "check": "preserve_check --verify-pins",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --verify-pins --result-json <workspace>/vf-d861/out/pc-verify-pins.json",
+   "cwd": "<workspace>/vf-d861/clone",
+   "exit_status": 0,
+   "output_sha256": "a2208c2602d222f98fe064d428aa79526dce0a9631db256e1cf39710b96e6af1",
+   "output_note": "stdout+stderr combined",
+   "result_json_sha256": "051e83fa7d2794b11cba9b26eef2a21df3d7f82446da72047aceb4f3fe5d80b3",
+   "result_json_verdict": "pass",
+   "RESULT_line": "RESULT PASS"
+  },
+  {
+   "check": "preserve_check --verify-ledger",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --verify-ledger --result-json <workspace>/vf-d861/out/pc-verify-ledger.json",
+   "cwd": "<workspace>/vf-d861/clone",
+   "exit_status": 0,
+   "output_sha256": "e62536a23c894e374973e7844423d5ad47f1a597bf30160ee7556d36bb0827ea",
+   "output_note": "stdout+stderr combined",
+   "result_json_sha256": "bad56bf985ec2a48f5c8b5649ea8d1d1f31a45d305a17079ca456fa162beb26d",
+   "result_json_verdict": "pass",
+   "RESULT_line": "RESULT PASS"
+  }
+ ]
+}
