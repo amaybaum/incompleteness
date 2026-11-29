@@ -1,6 +1,6 @@
 --- a/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
 +++ b/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
-@@ -7569,3 +7569,480 @@
+@@ -7569,3 +7569,483 @@
  
  The no-regress rule of §31.12.17 holds for items 6–10. Their results, the provisional T1′'s ids and the diagnostic
  run's ids are recorded outside the plan's record directory, and are never committed into the plan.
@@ -255,9 +255,12 @@
 +
 +[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding and to the
 +conditions of GR §8.5(b), with the analysis of the entropy-bound claim of C, are in `q4-edit-records.json` and
-+`q4-trace.md`; the plan commit carries the records in `edits.json`. With the Q4 additions the drafting measurement
-+below reads 187 unchanged, 195 moved, 5 same bytes with a changed line, 4 withdrawn, 8 re-cut, 35 added; the ledger has
-+430 splices in 48 files and 432 edit records.]
++`q4-trace.md`; the plan commit carries the records in `edits.json`. With the Q4 additions, measured by
++`preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on the `edits.json` and
++`ledger.json` pinned there, and read entry by entry (211 drift entries, none unexplained): 187 unchanged (the checker's
++188 unchanged rows less D170, whose line #1591 changed), 195 moved (35 shifted rows, 157 moved entries and the 3 §31
++records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 8 re-cut, 35 added; the ledger has 430
++splices in 48 files and 432 edit records.]
 +
 +**Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 +Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
@@ -475,8 +478,8 @@
 +
 +| File | SHA-256 |
 +|---|---|
-+| `edits.json` | `PENDING` |
-+| `ledger.json` | `PENDING` |
++| `edits.json` | `84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6` |
++| `ledger.json` | `1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8` |
 +| `edits_check.py` | `1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f` |
 +| `guards_check.py` | `19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478` |
 +| `preserve_check.py` | `0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe` |
