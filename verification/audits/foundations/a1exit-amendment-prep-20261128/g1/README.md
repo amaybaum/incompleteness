@@ -32,6 +32,8 @@ written later, on the plan branch.
   part corrections of D472, D473, D477, D478, D480 and D481 (made in their record files), and the trace of each to its
   source: the mechanical verification of `47ab8c0d`, finding G1 of the final scientific delta review of `d2c8d803` and
   defect D-2 of the item 2 (ii) classification of `d2c8d803`.
+- `q15-trace.md`: the re-cut of D487 under owner decision Q15, made in place in `q14-edit-records.json`, and its trace
+  to finding F1 of the independent review of the Q14 corrections.
 - `item2ii-lexical-false-positives.json`: the eleven lexical false positives of §32.3 item 2 (ii), as clarified by
   owner decision Q13, each with its location in X, its text, its matching pattern and its reason.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
