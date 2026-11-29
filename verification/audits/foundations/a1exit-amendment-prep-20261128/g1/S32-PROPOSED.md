@@ -448,7 +448,9 @@ at `47ab8c0d54b8b6cc23f74784da4ffade2d9b8b28` stay as historical evidence.
 [DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding are in
 `q13-edit-records.json` and `q13-trace.md`; the plan commit carries the Q13 records in `edits.json`. With the Q13
 records, measured by `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on the
-`edits.json` and `ledger.json` pinned there, and read entry by entry (255 drift entries, none unexplained): 185
+474-record `edits.json` (sha256 `ebb56097da3f91263dd6ce6fc6f7a5b071846594f8b0d6549b50852630308daa`) and its
+`ledger.json` (sha256 `8d2ec3e31311fa54d427852a36699fdf0caa01df5cdbe54661ca1cccdfeaa8d1`), and read entry by entry (255
+drift entries, none unexplained): 185
 unchanged (the checker's 186 unchanged rows less D170, whose line #1591 changed), 193 moved (35 shifted rows, 155 moved
 entries and the 3 §31 records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 12 re-cut, 77 added;
 the ledger has 472 splices in 48 files and 474 edit records.]
@@ -484,8 +486,13 @@ and mechanical results for `d2c8d8037dffb6b779b5a25bedda59181fbe7571` stay as hi
 
 [DRAFT: the exact bytes, their sha256 and position at H, the part corrections and the trace of each record to its
 finding are in `q14-edit-records.json`, `q14-trace.md` and the `part` fields of `q10-edit-records.json`,
-`q11-edit-records.json` and `q12-edit-records.json`. The class counts with the Q14 records are measured at the
-re-pin.]
+`q11-edit-records.json` and `q12-edit-records.json`; the plan commit carries the Q14 records, the part corrections and
+the D443 re-cut in `edits.json`, with D443's `reason` and `revised` as `q14-trace.md` states them. With the Q14 records
+and the Q15 re-cut, measured by `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10
+pin, on the `edits.json` and `ledger.json` pinned there, and read entry by entry (258 drift entries, none unexplained):
+185 unchanged (the checker's 186 unchanged rows less D170, whose line #1591 changed), 193 moved (35 shifted rows, 155
+moved entries and the 3 §31 records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 12 re-cut, 80
+added; the ledger has 475 splices in 49 files and 477 edit records.]
 
 **The Q15 re-cut.** Owner `amaybaum`, recorded at
 [#1477 comment 7258995293](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7258995293)
@@ -505,8 +512,9 @@ D487, added at §32 (Q14), stays in the class **added** below with its re-cut `n
 neither D463 nor D482. The edit list stays at 477 records and the ledger at 475 splices in 49 files. The results of
 the 474-record candidate `d2c8d8037dffb6b779b5a25bedda59181fbe7571` stay as historical evidence.
 
-[DRAFT: the bytes and the trace are in `q14-edit-records.json` (D487, re-cut in place, as it is not yet pinned) and
-`q15-trace.md`.]
+[DRAFT: the bytes and the trace are in `q14-edit-records.json` (D487, re-cut in place, as it was not yet pinned) and
+`q15-trace.md`; the plan commit carries D487 with its re-cut `new` in `edits.json`, measured with the Q14 records
+above.]
 
 **Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
@@ -889,8 +897,8 @@ The digests below pin the record files from §32 on. `preserve_check.py` reads t
 
 | File | SHA-256 |
 |---|---|
-| `edits.json` | `ebb56097da3f91263dd6ce6fc6f7a5b071846594f8b0d6549b50852630308daa` |
-| `ledger.json` | `8d2ec3e31311fa54d427852a36699fdf0caa01df5cdbe54661ca1cccdfeaa8d1` |
+| `edits.json` | `fe3218f5f5493aa18bcfa1221b690947fb0f6a4587ca31544c22a65c5614eafc` |
+| `ledger.json` | `d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0` |
 | `edits_check.py` | `1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f` |
 | `guards_check.py` | `19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478` |
 | `preserve_check.py` | `0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe` |

@@ -37,7 +37,7 @@ written later, on the plan branch.
 - `item2ii-lexical-false-positives.json`: the eleven lexical false positives of §32.3 item 2 (ii), as clarified by
   owner decision Q13, each with its location in X, its text, its matching pattern and its reason.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
-- `edits.json` and `ledger.json`: the final edit list (474 records) and its ledger at H (472 splices in 48 files),
+- `edits.json` and `ledger.json`: the final edit list (477 records) and its ledger at H (475 splices in 49 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
 - `splice-classes-at-h.json`: the class of each of the 399 splices.
 - `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
@@ -311,3 +311,24 @@ checks of `47ab8c0d` and findings G1 and D-2 of the final reviews of `d2c8d803` 
 checks of items 1 and 2. §32.2 states the additions: 477 records, 475 splices in 49 files. `edits.json`, `ledger.json`,
 the pins and the checkers are not changed here; at the re-pin, after the independent review, the builder takes the six
 parts from their record files, re-cuts D443 in place and appends D485–D487.
+
+## The Q15 re-cut
+
+Owner decision Q15 (`amaybaum`, #1477 comment 7258995293, 2026-11-29T16:33:20Z) re-cuts D487's `new` to the owner's
+wording, for finding F1 of the independent review of the Q14 corrections (`evidence/reviews-20261128/q14-review-36902b97.md`
+on `tools/a1-evidence-reviews-20261128` at `d6788be20a114103e3d609580a0cd31b46bf64df`). D487 was not yet pinned, so the
+re-cut is made in place in `q14-edit-records.json`; `q15-trace.md` traces it. The confirmation review of the re-cut
+(`evidence/reviews-20261128/q15-confirmation-9a8267e5.md`, at `8db3fa7e14507f8b7f45a0b0924af710a9c25b85`) confirmed it
+with one nit, Q15-N1, corrected in D487's `reason`.
+
+## The final pins (Q14, Q15)
+
+Under G1 item 3, Q14 and Q15, `edits.json` holds the 477 records: the 474 pinned records, with the parts of D472/D473
+and D480/D481 (2) and D477/D478 (3) taken from their record files and D443 re-cut in place (only `new`; its `reason`
+keeps the Q7 ground beside the Q14 re-cut and `revised` records both, with the bytes `q14-trace.md` states, nit N3 of the
+Q14 review), then D485–D487 in P's schema and key order, D487 as re-cut by Q15. The same builder reproduces the
+474-record (`ebb56097…`) and 471-record (`6057bcd8…`) `edits.json` byte for byte from their inputs. `ledger.json` was
+written by the pinned `preserve_check.py --build-ledger` with the record directory in place: 475 splices in 49 files, 2
+retained-site records, 0 validation findings. The pinned `preserve_check.py --reconcile` reports 258 drift entries, each
+matched to its class; the class counts of the Q14 block of §32.2 are measured by it, and §32.10 pins both files. The
+checkers and `stale-edit-records.json` are unchanged.
