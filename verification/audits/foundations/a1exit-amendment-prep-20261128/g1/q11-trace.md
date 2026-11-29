@@ -44,8 +44,8 @@ The span starts at the same byte (54193) and now ends at 54307 instead of 54268.
 
 **Why the old is extended rather than only the new changed.** The unscoped sentence, "The bridge does not appear
 achievable from physical-substrate axioms alone.", lies outside D457's `old`, so changing D457's `new` alone cannot
-reach it. Q11 names the correction "a re-cut of D457", and a separate record for that sentence would begin at the byte
-where D457's splice ends. The re-cut therefore extends D457's `old` over the opening words of the next sentence. It is
+reach it. Q11 names the correction "a re-cut of D457", and a separate record for that sentence would start 2 characters
+after D457's splice ends. The re-cut therefore extends D457's `old` over the opening words of the next sentence. It is
 one splice, with no new id, and it changes no other text. The precedent for a re-cut that changes `old` is D402 in
 `stale-edit-records.json`.
 
@@ -78,14 +78,14 @@ at Computation:180, and the main clause is unchanged.
 keeps its strength (S2 is deferred). The noun phrase "the OI framework's structural silence on P vs NP" later in the
 sentence is unchanged: ruling (c) kept it as scoped by reference. The `old` begins at "from physical axioms," because
 "because the latter cannot deliver it" occurs twice in Computation.md at H. The second occurrence is Computation:218,
-an S2 site, and it is not changed.
+which D476 does not change; D479 (Q12) scopes it.
 
 **D477, D478 (ch14:184).** The sentence names the content type the axioms deliver, "they characterize the boundary
 structure between substrate and embedded observer". That they deliver this content needs no finiteness. What rests on
 the finite argument is the exclusive claim, that the content is "of one specific type", which D472's next sentence
 turns into the negative premise. The condition is therefore placed at the verb that carries "one specific type". The
 list inside the dashes already reads "finite structures for a finite substratum", so a sentence-initial prefix would
-state the condition twice in one sentence. D477 ends 133 bytes before D472 and does not overlap it, so no re-cut of
+state the condition twice in one sentence. D477 ends 134 bytes before D472 and does not overlap it, so no re-cut of
 D472 is needed.
 
 ## Not recorded
@@ -94,7 +94,7 @@ D472 is needed.
   the strength of "cannot deliver" and "negative result"; and "do not entail either".
 - Computation:218 ("cannot deliver it") and ch14:188 and its FULL mirror ("derived from physics axioms because the
   latter cannot deliver it"). The sweep lists them under S2, and Q11 names no correction there. At ch14:188 the
-  candidates paragraph carries D454's finite scope.
+  candidates paragraph carries D454's finite scope. Q12 records them (D479–D481).
 - The noun phrase "structural silence" at Computation:204, and the headings "The silence is structural, not
   stipulative" at Computation:174 and ch14:184: scoped by reference, as Q10 and ruling (c) leave them.
 
@@ -108,9 +108,9 @@ D472 is needed.
 - **Uniqueness.** Each new or re-cut `old` occurs exactly once in its file at H, on its declared line and at its
   declared byte span. The new text does not occur at H.
 - **Overlaps.** No two of the 468 records' spans at H overlap. The nearest gaps:
-  - in Computation, D476 lies 3,593 bytes after D466, D475 397 bytes after D476, and D474 2,197 bytes after D475;
-  - D457 lies 12,361 bytes after D474;
-  - D477 ends 133 bytes before D472 on ch14:184, and D478 133 bytes before D473 on FULL:3786.
+  - in Computation, D476 lies 3,613 bytes after D466, D475 397 bytes after D476, and D474 2,207 bytes after D475;
+  - D457 lies 12,421 bytes after D474;
+  - D477 ends 134 bytes before D472 on ch14:184, and D478 134 bytes before D473 on FULL:3786.
 - **Application.** All 468 records apply once each on H. Each Q11 `new`, and the re-cut `new`, occurs once in the
   result, and its `old` not at all.
 - **Mirrors (§A.14).** D478 carries the `old` and `new` bytes of D477. With all records applied, the ch14 line and the

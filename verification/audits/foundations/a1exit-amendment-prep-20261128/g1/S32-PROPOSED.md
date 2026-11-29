@@ -354,8 +354,9 @@ The sites are those of findings F1 and F2 of the independent review of the Q8 re
 D469–D473 are added under new ids and join the class **added** below. The edit list grows from 458 to 463 records, and
 the ledger from 456 to 461 splices in 48 files (no file added). Every new `old` occurs exactly once at H, on its
 declared line, and overlaps no other splice; D472 and D473 lie before D467 and D468 on the same lines. Each FULL record
-has the `old` and `new` of its chapter record. The headings "The silence is structural, not stipulative" and
-Computation:204 are scoped by reference and are not changed.
+has the `old` and `new` of its chapter record. The headings "The silence is structural, not stipulative" and the noun
+phrase "structural silence" at Computation:204 are scoped by reference and are not changed; D476 scopes the clause
+"because the latter cannot deliver it" in the same sentence.
 
 [DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding and to D465–D468
 are in `q10-edit-records.json` and `q10-trace.md`. Derived as for Q8, not re-measured: 185 unchanged, 193 moved, 5 same

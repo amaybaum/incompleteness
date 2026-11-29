@@ -62,9 +62,10 @@ structures for a finite substratum" at H and is unchanged.
 ## Not recorded
 
 - The paragraph lead "**The silence is structural, not stipulative.**" (ch14:184, FULL:3786), the heading of the same
-  text at Computation:174, and Computation:204 ("the OI framework's structural silence on P vs NP"). Q10 leaves them
-  scoped by reference to the finite-substratum argument that follows them, as ruling (c) of the Q7 correction review
-  left Computation:204.
+  text at Computation:174, and the noun phrase "structural silence" at Computation:204 ("the OI framework's structural
+  silence on P vs NP"). Q10 leaves them scoped by reference to the finite-substratum argument that follows them, as
+  ruling (c) of the Q7 correction review left that noun phrase. Only the noun phrase is unchanged: D476 (Q11) scopes
+  the clause "because the latter cannot deliver it" in the same sentence.
 - The bounded completeness sweep that Q10 requires before final pinning is a separate step and is not part of these
   records.
 
@@ -74,8 +75,8 @@ structures for a finite substratum" at H and is unchanged.
   `git grep` over every local and remote-tracking ref tip, anywhere (control: the same search finds D468).
 - **Uniqueness.** Each `old` occurs exactly once in its file at H, on its declared line and at its declared byte span.
 - **Overlaps.** No span of a new record overlaps any of the 458 records' spans at H or another new record. D472 ends
-  587 bytes before D467 on ch14:184, and D473 587 bytes before D468 on FULL:3786; D469 lies 3,987 bytes after D454
-  (ch14:188) and D470 3,987 bytes after D455 (FULL:3790); D471 lies 4,341 bytes before D099 (book/README.md:100). No
+  587 bytes before D467 on ch14:184, and D473 587 bytes before D468 on FULL:3786; D469 lies 4,003 bytes after D454
+  (ch14:188) and D470 4,003 bytes after D455 (FULL:3790); D471 lies 4,359 bytes before D099 (book/README.md:100). No
   site lies inside an existing splice, so no record is re-cut.
 - **Application.** All 463 records apply once each on H; each Q10 `new` occurs once in the result and its `old` not at
   all.
