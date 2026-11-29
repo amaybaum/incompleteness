@@ -10,6 +10,8 @@ written later, on the plan branch.
   section changes.
 - `PREREG-s32.diff`: the same text as a unified diff against `4c79be64:…/a1exit-deletion-20261121/PREREG.md`.
 - `stale-edit-records.json`: the 17 edit records of G1 item 4 at H.
+- `q2-edit-records.json` and `q2-trace.md`: the records of owner decision Q2 (D413–D426 and the D251/D252 re-cut)
+  and the trace of each to its finding of the scientific delta review.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `splice-classes-at-h.json`: the class of each of the 399 splices.
 - `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
@@ -104,3 +106,12 @@ With these, every check of §32.6 passes at H (`checkers/runs-at-h.json`) except
 site map rebuilt at H (51 findings, unchanged by the corrections; the §32.3 (i) reading is owed at D2) and
 `preserve_check.py --reconcile` (exit 1 by design, read entry by entry under §32.2). `checkers/negative-controls.json`
 records the seven required cases, the `AGENTS.md:1665` controls and the `guards_check.py` controls.
+
+## The Q2 records
+
+Owner decision Q2 (`amaybaum`, #1477 comment 7245310466, 2026-11-28T20:28:21Z) answers the three findings of the
+scientific delta review. It authorizes new records at the four "hold for every bijection" sites (D413–D419), the
+H-count condition through [GR §8.5(b)] at the seven sites of finding 2 (D420–D426), and a re-cut of D251/D252's `new`
+to a finite-substratum scoping. `q2-edit-records.json` holds them and `q2-trace.md` traces each record to its finding
+and its wording. §32.2 states the additions: 416 records, 414 splices in 45 files. Juno:244, ch06:14 (FULL:1525) and
+appendix-c:239 (FULL:6396), which `q2-trace.md` reports, are not covered and await a separate owner disposition.
