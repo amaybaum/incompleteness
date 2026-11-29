@@ -1,0 +1,29 @@
+{
+ "ledgered_pdf_paths": [
+  "book/The-Incompleteness-of-Observation-FULL.pdf",
+  "papers/Complexity.pdf",
+  "papers/Computation.pdf",
+  "papers/GR.pdf",
+  "papers/Juno.pdf",
+  "papers/Main.pdf",
+  "papers/Methodology.pdf",
+  "papers/SM.pdf",
+  "papers/Structure.pdf",
+  "papers/Substratum.pdf"
+ ],
+ "n": 10,
+ "findings": [
+  "book/The-Incompleteness-of-Observation-FULL.pdf: extracted text differs from the CI-built PDF",
+  "papers/Complexity.pdf: extracted text differs from the CI-built PDF",
+  "papers/Computation.pdf: extracted text differs from the CI-built PDF",
+  "papers/GR.pdf: extracted text differs from the CI-built PDF",
+  "papers/Juno.pdf: not rebuilt by the CI build (absent from pdf-pages.tsv)",
+  "papers/Juno.pdf: missing in the candidate or in the CI build",
+  "papers/Main.pdf: extracted text differs from the CI-built PDF",
+  "papers/Methodology.pdf: extracted text differs from the CI-built PDF",
+  "papers/SM.pdf: extracted text differs from the CI-built PDF",
+  "papers/Structure.pdf: 94 pages committed, 95 built",
+  "papers/Structure.pdf: extracted text differs from the CI-built PDF",
+  "papers/Substratum.pdf: extracted text differs from the CI-built PDF"
+ ]
+}
