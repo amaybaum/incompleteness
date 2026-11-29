@@ -76,6 +76,15 @@ The span is unchanged (bytes 87128–87188 of Main:224 at H). Every other field 
 cites "the body's own phrase, 'runs on finite configuration spaces'", which the new heading no longer uses; the re-cut's
 reason states this, and the re-pin records both as for D457.
 
+At the re-pin (nit N3 of the independent review of these corrections), D443's `reason` in `edits.json` is the Q7
+ground and the Q14 re-cut joined as for D457: "Owner decision Q7, #1477 comment 7254375471, ", its Q7 `finding`, ": ",
+its Q7 `reason`, " Owner decision Q14, #1477 comment 7258108657, ", its Q14 `finding`, ": " and its Q14 `reason`, from
+`q7-edit-records.json` and `q14-edit-records.json`. Its `revised` is the Q7 value and the Q14 value joined by "; ".
+The bytes:
+
+- `revised`: "new at amendment §32 (Q7); re-cut at amendment §32 (Q14)" (sha256 `d8eeb7fb7af9c104f025fb406bd20a15f465cd02a806bba05407d3242b1bd87c`);
+- `reason` (1426 bytes, sha256 `c333462f6039b7728f8b1c8bf524a1ce118179101cc471998d362c0c047d281b`): "Owner decision Q7, #1477 comment 7254375471, adjudication-4620565c/review.md site E (Main:226 in X; also adjudication-4620565c/review-s1-list.md entry 8): The heading names a finite-substratum commitment. Main:46 imposes no restriction on the cardinality of S and Main:62 leaves it open; D005 removed the total-finiteness posit the heading referred to. The new heading uses the body's own phrase, "runs on finite configuration spaces". Main.tex is regenerated at the execution's build step; this record does not regenerate it. Owner decision Q14, #1477 comment 7258108657, mechanical-verification-47ab8c0d runs.json, edits_check --commit H --simulate (UNSCOPED papers/Main.md:226 in X, 224 at H), Q14: re-cut, only new changes: under the checker's sentence split, the heading "Continuous spectra and finite configuration spaces." and the first sentence of its paragraph form one sentence that carries the phrase "finite configuration space" with no scope, and edits_check --commit H --simulate flags it (Main:226 in X). The heading becomes "Continuous spectra and finite substrata.", as Q14 words it. The ground of D443 (Main:46 imposes no restriction on the cardinality of S, Main:62 leaves it open, D005 removes the total-finiteness posit the old heading referred to) is unchanged; the new heading no longer uses the body's phrase "runs on finite configuration spaces". Its scientific accuracy is for the independent review."
+
 Mechanical check: `edits_check.py --commit H --simulate` (the pinned checker, in a disposable clone, with the 477-record
 list beside it) exits 0, "criterion-5/paraphrase hits on changed lines without a scope in their sentence: 0", "RESULT
 PASS". As a control, the same run with the pinned `edits.json` exits 1 with the one UNSCOPED line at Main:226, as

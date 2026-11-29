@@ -34,7 +34,10 @@ as D457's does.
 | `finding` | G1 | G1 and "q14-review-36902b97.md F1, Q15" |
 | `reason` | cites GR:470 as requiring H-count | the conditions of GR:470 in full, the heat input, the imported factor and the proposed status |
 
-The `new` is the owner's wording, byte for byte. Every other field is unchanged: `old` occurs once at H, bytes
+The `reason` cites ch02:22 (24 in X), the H line of the book's dark-sector sentence, which is byte-identical in X
+(nit Q15-N1 of the confirmation review,
+`evidence/reviews-20261128/q15-confirmation-9a8267e5.md` on `tools/a1-evidence-reviews-20261128` at
+`8db3fa7e14507f8b7f45a0b0924af710a9c25b85`). The `new` is the owner's wording, byte for byte. Every other field is unchanged: `old` occurs once at H, bytes
 18919–18989 of Substratum:46, and the new text occurs 0 times at H; D463 ends at 18918 and D482 starts at 18990, so
 D487 still overlaps neither and abuts neither.
 
