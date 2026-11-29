@@ -78,3 +78,5 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | instruction-compliance-deviations.md | `b534526a9fd62c0e025f662ea59c1f61f2744da412051071d765f3c978f0cb39` | `b534526a9fd62c0e025f662ea59c1f61f2744da412051071d765f3c978f0cb39` |
 | regression-recheck-1468-final-47ab8c0d.md | `374b02ae4bae4eef593da2056adfb2dd4908a16f1c22f5c837c20dc14d524fd9` | `cbd9c6228cbf89ad8a3f9ea509eb08d0586370377877ada7f1dcea36d52b4c40` |
 | scientific-delta-final-47ab8c0d.md | `be7f3692fc78b10958f0260795e6c1fda72de78512e819c925e002b1c887d337` | `5623f67ee684163cc7159d0ebd257745b4d96a29df2d1b9d8da240ee100db1c0` |
+| item2ii-classification-47ab8c0d/review.md | `edd2a0bd6002cb8dd2e67bcd7a33ebb70558c7d95035e6e1776aa57ea1ecbf4c` | `c91387e4c36d0defbc39ede085917a51bcdac37b91443f23c6ce818c210e1929` |
+| item2ii-classification-47ab8c0d/classification.json | `7c289d69dac0cac5616f6ad7c7ed8a10105201367dff38cac9b9cf936984181f` | `7c289d69dac0cac5616f6ad7c7ed8a10105201367dff38cac9b9cf936984181f` |
