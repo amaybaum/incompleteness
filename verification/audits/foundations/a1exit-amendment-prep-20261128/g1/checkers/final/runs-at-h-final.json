@@ -1,0 +1,293 @@
+{
+ "schema": "a1exit-g2-runs-at-h-final-v1",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "P": "4c79be642ca631573f06b444903be75ec4f5e2b6",
+ "edit_set": {
+  "records": 427,
+  "splices": 425,
+  "files": 46,
+  "retained_site_records": 2,
+  "drafting_base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+  "previous_base": "53c6601a10419b6b333cc992474272501ab542af",
+  "sources": [
+   "P 4c79be64 edits.json (401 records)",
+   "O-13 D402-D412, r5 bytes (27370bb3 copies/coord2-a1-amend/diffs-r5/new-edit-records-D402-D412.json), their new (and, D402 aside, old) sha256 equal to O-13's LEDGER-new-splices-D402-D412.json",
+   "G1 dispositions, stale-edit-records.json: 10 withdrawn, 7 re-cut (revised \"PREREG §32 (G1 item 4)\")",
+   "Q2, q2-edit-records.json: D413-D426 added, D251/D252 re-cut (revised \"PREREG §32 (Q2)\")",
+   "Q3, q3-edit-records.json: D427-D437 added"
+  ],
+  "new_record_fields": "the P record fields (id, kind, file, site, part, mirror_of, row, disposition, cls, reason, step2_note, old, new, revised)",
+  "construction_control": "the same builder without the Q2 and Q3 records reproduces the earlier 402-record probe edits.json byte-identically (sha256 b68ebe51fe0b795c692a32244d7def170578164355a46cfd325bd90dded2be13)",
+  "edits_json_sha256": "906a78a9bf7c3fddadc9f4ce3c891fb128bc543506faf047afcf4311212aaea5",
+  "ledger_json_sha256": "84cd46e62f1bcf546291a111b5ef06988896363a0246b01bba2465d361a92256",
+  "ledger_build": "preserve_check.py --build-ledger at H: 425 splices in 46 files, 2 retained-site records; --verify-ledger: identical, 0 validation findings"
+ },
+ "setup": "one fresh disposable clone at H, built by hand (git init, objects/info/alternates to the shared store, a copy of its shallow file), with the record directory verification/audits/foundations/a1exit-deletion-20261121/ placed at its relative path as a stand-in for F: P 4c79be64's PREREG.md with g1/S32-PROPOSED.md appended from line 9 and its two PENDING pins filled with this run's edits.json and ledger.json digests, P's t0_jobs_44939798305.json, the corrected checkers at their §32.10 pins, edits.json and ledger.json above. Runs in the order listed; the frozen-map --static precedes ledger_check build, which rewrites the site map in the clone. Verdicts are exit statuses (§A.44); output digests are of stdout+stderr; result_json_sha256 is the structured result where the checker writes one. No earlier output is reused.",
+ "probe_digests": {
+  "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+  "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+  "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+  "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+  "edits.json": "906a78a9bf7c3fddadc9f4ce3c891fb128bc543506faf047afcf4311212aaea5",
+  "ledger.json": "84cd46e62f1bcf546291a111b5ef06988896363a0246b01bba2465d361a92256",
+  "PREREG.md (stand-in)": "739743251ac2ea83c9a5d5191ea9f683ee4b2d84ec40eed25cc633401417d42c"
+ },
+ "probe_digests_note": "edits.json and ledger.json are probe values for this run, not the plan pins (PENDING in §32.10 until D2)",
+ "runs": [
+  {
+   "check": "edits_check --static (frozen map)",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --static",
+   "exit_status": 1,
+   "output_sha256": "5b318b61d69ee281f4949393046f6ce7f9cf43f2cd3006a5c9da06847c4a7827",
+   "result_json_sha256": null,
+   "verdict": "FAIL",
+   "required": "PASS (§32.6); fails as accounted: the D184/D185 withdrawal, §32.2 step 4",
+   "note": "with the frozen site map: 2 findings, book/ch19-open-problems.md:212 and FULL:5282, each caused by the withdrawal of D184/D185 (G1 item 4): P's only ptr record for each site, and restoring each clears its own finding (static-findings.json, frozen_map); output byte-identical with the 402-record run",
+   "earlier_402_record_run": {
+    "output_sha256": "5b318b61d69ee281f4949393046f6ce7f9cf43f2cd3006a5c9da06847c4a7827",
+    "identical_output": true
+   }
+  },
+  {
+   "check": "edits_check --self-test",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --self-test",
+   "exit_status": 0,
+   "output_sha256": "fad4c28dbcdee28a692b062bbbb310e1f2d1a5e98d5f2b4038fd2ef9cd950e99",
+   "result_json_sha256": null,
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": null,
+   "earlier_402_record_run": {
+    "output_sha256": "fad4c28dbcdee28a692b062bbbb310e1f2d1a5e98d5f2b4038fd2ef9cd950e99",
+    "identical_output": true
+   }
+  },
+  {
+   "check": "ledger_check build at H",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-ledger-20261120/ledger_check.py build",
+   "exit_status": 0,
+   "output_sha256": "6b0b5813b37d5d15a857743e37946209bcfcb9c4dabff38d5020d8d1a9b8fff1",
+   "result_json_sha256": null,
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "§32.3 (i) step: site map rebuilt in the clone at H; 15 unmapped extended criterion-5 lines listed in its output",
+   "earlier_402_record_run": {
+    "output_sha256": "6b0b5813b37d5d15a857743e37946209bcfcb9c4dabff38d5020d8d1a9b8fff1",
+    "identical_output": true
+   }
+  },
+  {
+   "check": "edits_check --static",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --static",
+   "exit_status": 1,
+   "output_sha256": "6e209a6db5e3e06f0e565ebaa8b37eeabe43b21fb13b67086ca505a2702e724a",
+   "result_json_sha256": null,
+   "verdict": "FAIL",
+   "required": "PASS (§32.6, site map of §32.3 (i))",
+   "note": "with the site map rebuilt at H by the preceding run (§32.3 (i)): 51 sitemap findings, 51 mechanically explained, 0 unexplained (static-findings.json, rebuilt_map); every other scan 0; output byte-identical with the 402-record run; the non-author site-map classification is owed",
+   "earlier_402_record_run": {
+    "output_sha256": "6e209a6db5e3e06f0e565ebaa8b37eeabe43b21fb13b67086ca505a2702e724a",
+    "identical_output": true
+   }
+  },
+  {
+   "check": "edits_check --commit H --simulate",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --commit feca0cd4368d8845ea9570f77844df19098b81d8 --simulate",
+   "exit_status": 0,
+   "output_sha256": "23774a6c71364a3d42eceef1aaf2839e9326f260d294015483894e72cb2793c2",
+   "result_json_sha256": null,
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "uniqueness 427 edits, 0 fail; 6 residual pointer lines, all allowed (AGENTS.md:1665 by its exact-line entry); 0 unqualified",
+   "earlier_402_record_run": {
+    "output_sha256": "324acb12bb92f1a2d14364548d222c2c9d9614b8f158d294d985b28fc5d8747d",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "edits_check --pins --commit H",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --pins --commit feca0cd4368d8845ea9570f77844df19098b81d8",
+   "exit_status": 0,
+   "output_sha256": "6711de8f7de86042a646b9684615e3fccaf12862cbd2def68a89d1757f7bc874",
+   "result_json_sha256": null,
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "0 unresolved pins; uniqueness 427 edits, 0 fail",
+   "earlier_402_record_run": {
+    "output_sha256": "cc510af46ac23d447f68b5c33ea9c61ed5de13478a078e1f1c6520a6c91469a5",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "edits_check --repo-scan --simulate --final --commit H",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit feca0cd4368d8845ea9570f77844df19098b81d8",
+   "exit_status": 0,
+   "output_sha256": "00946c954b41ca94032b7450b46572c7cf9fb7c48c6a8780275d103d9024f675",
+   "result_json_sha256": null,
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "0 unexplained lines; 36 counted entries, 0 with another count; output byte-identical with the 402-record run",
+   "earlier_402_record_run": {
+    "output_sha256": "00946c954b41ca94032b7450b46572c7cf9fb7c48c6a8780275d103d9024f675",
+    "identical_output": true
+   }
+  },
+  {
+   "check": "preserve_check --verify-ledger",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --verify-ledger --result-json pc-verify-ledger.json",
+   "exit_status": 0,
+   "output_sha256": "c6601e61c082aec7342c43da2233614dc75d300a9679299bad02bba19400cd85",
+   "result_json_sha256": "04c9e7091f155f4450ef7bc9f03d98ed4921fc3e41b635ccad423561ed9171a2",
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "ledger re-derived from edits.json: identical; 425 splices in 46 files, 0 validation findings",
+   "earlier_402_record_run": {
+    "output_sha256": "ee681e190c1ed319e7de597a03e1325141795ed5eda2237f62ba91da5ebe9912",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "preserve_check --verify-pins",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --verify-pins --result-json pc-verify-pins.json",
+   "exit_status": 0,
+   "output_sha256": "c52ebee542e94eb61210f011d0e981f627d6af4d3680a433cec62253f28461ec",
+   "result_json_sha256": "1587bf7de44b5c95605b6447b5e24986d5b3215937efc93075ad72ac4142d904",
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "pin findings 0 against the stand-in §32.10 table (edits.json and ledger.json pins filled with this run's digests)",
+   "earlier_402_record_run": {
+    "output_sha256": "6e9586ae69208164b13b76903f2f4537f0e3cdf6c16b3b12b6fcfe3058f9548a",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "preserve_check --self-test",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --self-test --result-json pc-self-test.json",
+   "exit_status": 0,
+   "output_sha256": "93205149efdd1b86104dd7bc79dbb70a9b8cd723604226e36d7b4f0de8ac2467",
+   "result_json_sha256": "d31a1cf8de7f650ab4bcdc55b7f964e488074d3e661e7ce6dc10a813c49d28f6",
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "160 controls ok, 0 BAD; base count 65 findings; positive control 425 splices",
+   "earlier_402_record_run": {
+    "output_sha256": "26a5804467f32765e06cdd6048a4b2a707f282429ab8625e21bfbf06a6523e72",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "preserve_check --reconcile P",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6 --result-json pc-reconcile.json",
+   "exit_status": 1,
+   "output_sha256": "51deb210a21866acf2f79636d115a8a0f35acc9df2373ef87b0de22346d22432",
+   "result_json_sha256": "e9307a93d373fb0c52853516e7549db3909b1254dae58df80ae6353e25f30b5e",
+   "verdict": "FAIL",
+   "required": "read entry by entry (§32.2)",
+   "note": "206 drift entries, each matched to a §32.2 class with mechanical evidence, 0 OPEN (reconcile-dispositions.json); exit status 1 by design of the mode",
+   "earlier_402_record_run": {
+    "output_sha256": "ebb9155324af130707f5be27f5d7a7bbb5d8264c8c026fad364cda9dee2da324",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "guards_check --mutants",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/guards_check.py --mutants --result-json gc-mutants.json",
+   "exit_status": 0,
+   "output_sha256": "c45e4365ceba54e8abb59139366feecf116d736d87e8e51599218743d400df93",
+   "result_json_sha256": "ee9df8d18ef7ff079a8ac91cebc316a15cdfc3d342d6ec0a8f9bd37b58e57356",
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "all records pass (64 of 64), guard A1-string inventory 0 findings; structured result byte-identical with the 402-record run, the output differing only in the edit count line (46 files, 427 edits) and one probe timing",
+   "earlier_402_record_run": {
+    "output_sha256": "cc34d2678d7866a19f191bc1724d77662fc416cd749975d4d1c5a87448032e27",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "guards_check --predict X",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/guards_check.py --predict <X> --result-json gc-predict.json",
+   "exit_status": 0,
+   "output_sha256": "377cd28a4310c81bfcfc8a637980ee2a5f3e4f61e1b655d101cc54398bb5deca",
+   "result_json_sha256": "3b83cb87ec8057bf8586a5ccc20bc7725e098ce849012d54a827ffa24211de7f",
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "predicted execution tree X: 46 files edited, 10 TeX rebuilt, 7 fingerprints re-affirmed; SC-42 comparisons pass. The output names the local path of X, so its digest is environment-specific",
+   "earlier_402_record_run": {
+    "output_sha256": "a9cdfa846795c2bcc71872df28aad42292a1d42525cd69be8333cea6fe16a902",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "preserve_check --tree X --mutants",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree <X> --mutants --result-json pc-tree-mutants.json",
+   "exit_status": 0,
+   "output_sha256": "dab645cf76550a69fbb241b7ce1b26bae62fea56edbad1f2a7164973bbaef124",
+   "result_json_sha256": "f7255bca74ee09e3a45626ad003d562f8b8ada61105a6b698ecdc24f1d828350",
+   "verdict": "PASS",
+   "required": "PASS",
+   "note": "0 findings; scope assertions 46 present, 25 absent, 0 findings; tree mutants fail as required",
+   "earlier_402_record_run": {
+    "output_sha256": "ce5afbed009c2c6b2112f8ca0886fcc98317073503c72cb8ef7349842cbbadc8",
+    "identical_output": false
+   }
+  },
+  {
+   "check": "§32.6 rule 4, stale ids at H and X",
+   "command": "count of each STALE id as an entry id of verification/coverage/LEDGER.json at H and at X",
+   "exit_status": 0,
+   "counts": {
+    "MAIN:L-3": {
+     "H": 1,
+     "X": 1
+    },
+    "STRUCTURE:P-9.5": {
+     "H": 1,
+     "X": 1
+    },
+    "SUBSTRATUM:C-effective-finiteness-gauge-class-transfer": {
+     "H": 1,
+     "X": 1
+    },
+    "SUBSTRATUM:T-23": {
+     "H": 1,
+     "X": 1
+    },
+    "SM:L-1c-canonical-projection-resummed-kernel": {
+     "H": 1,
+     "X": 1
+    },
+    "SM:P-4b-symmetric-point-custodial-scalarity-component": {
+     "H": 1,
+     "X": 1
+    },
+    "SM:T-19": {
+     "H": 1,
+     "X": 1
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "§32.6 rule 6, file modes H to X",
+   "command": "git diff --raw --no-abbrev H <tree of X>",
+   "X_tree": "b589303b6534c7bc72a0340e5116d63c26593d2a",
+   "entries": 64,
+   "modes_seen": [
+    "000000",
+    "100644"
+   ],
+   "raw_sha256": "0d15b7274830c0729c53bded5e9f91e388d3cfaf68eab5345d158306dc10d969",
+   "entries_with_an_absent_side": [
+    "verification/audits/foundations/a1exit-deletion-20261121/PREREG.md",
+    "verification/audits/foundations/a1exit-deletion-20261121/edits.json",
+    "verification/audits/foundations/a1exit-deletion-20261121/edits_check.py",
+    "verification/audits/foundations/a1exit-deletion-20261121/guards_check.py",
+    "verification/audits/foundations/a1exit-deletion-20261121/ledger.json",
+    "verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py",
+    "verification/audits/foundations/a1exit-deletion-20261121/t0_jobs_44939798305.json"
+   ],
+   "non_regular_entries": [],
+   "verdict": "no link or submodule; see entries_with_an_absent_side",
+   "note": "X is not a commit; its tree is written to the clone's own object store with a separate index for this comparison. Every entry is 100644 on its present side; the seven entries with an absent side (000000) are the stand-in record directory's files, which H lacks and the plan commit F will carry. Measured, not decided here: rule 6 is read on H and X once F exists"
+  }
+ ]
+}
