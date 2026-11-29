@@ -91,3 +91,5 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | mechanical-verification-47ab8c0d/reconcile-dispositions.json | `cf968cce646e9d14da89fb00b00f5e7077ccbf0199229fcd6ac969858202b502` | `cf968cce646e9d14da89fb00b00f5e7077ccbf0199229fcd6ac969858202b502` |
 | mechanical-verification-47ab8c0d/runs.json | `010e565a21fae3e2d6c058e8d3d8f96816d4e023896bef23d18673c53c3269c4` | `010e565a21fae3e2d6c058e8d3d8f96816d4e023896bef23d18673c53c3269c4` |
 | scientific-delta-final-d2c8d803.md | `bfa462ee97eaf253ff1d4f493c6adacf56604d2854a3e3a2cbfaf43084409772` | `bfa462ee97eaf253ff1d4f493c6adacf56604d2854a3e3a2cbfaf43084409772` |
+| item2ii-classification-d2c8d803/review.md | `1e0e7b7361fd66a61f2ea4bb30b00fe279b0f86994d417d993891bf92285ae58` | `44d9c5b7f36b83312caa1dd3cdda5a7b4c09e3ba14af2108861c43e368023af9` |
+| item2ii-classification-d2c8d803/classification.json | `e0e1b34144025eb7b055d221f33c613af26fcaa94e91f0b3b3d681a539a5ffdb` | `e0e1b34144025eb7b055d221f33c613af26fcaa94e91f0b3b3d681a539a5ffdb` |
