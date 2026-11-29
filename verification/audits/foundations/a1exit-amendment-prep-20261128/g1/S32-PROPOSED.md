@@ -331,7 +331,9 @@ abstract's "cannot principled-ly supply" is not changed.
 [DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to the ruling are in
 `q8-edit-records.json` and `q8-trace.md`; the plan commit carries the Q7 and Q8 records in `edits.json`. With the Q8
 records, measured by `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on
-the `edits.json` and `ledger.json` pinned there, and read entry by entry (239 drift entries, none unexplained): 185
+the 458-record `edits.json` (sha256 `75d22aef92cd7e220672ba601ff35f25b437da93963d47f461a0ab3dc731e7fe`) and its
+`ledger.json` (sha256 `31a63d9ccc2afb1dacaa4f7abf1311a4a397c0b14a337a65c9431d5c5f368c9a`), and read entry by entry (239
+drift entries, none unexplained): 185
 unchanged (the checker's 186 unchanged rows less D170, whose line #1591 changed), 193 moved (35 shifted rows, 155 moved
 entries and the 3 §31 records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 12 re-cut, 61 added;
 the ledger has 456 splices in 48 files and 458 edit records.]
@@ -359,10 +361,9 @@ phrase "structural silence" at Computation:204 are scoped by reference and are n
 "because the latter cannot deliver it" in the same sentence.
 
 [DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding and to D465–D468
-are in `q10-edit-records.json` and `q10-trace.md`. Derived as for Q8, not re-measured: 185 unchanged, 193 moved, 5 same
-bytes with a changed line, 4 withdrawn, 12 re-cut, 66 added; the ledger has 461 splices in 48 files and 463 edit
-records. `edits.json`, `ledger.json` and the pins of §32.10 are not changed here; they are rebuilt and re-pinned after
-the independent review, and the class counts are then measured by the pinned `preserve_check.py --reconcile`.]
+are in `q10-edit-records.json` and `q10-trace.md`. With the Q10 records, measured with the Q11 and Q12 records below
+and read entry by entry, less the eight Q11 and Q12 entries D474–D481: 185 unchanged, 193 moved, 5 same bytes with a
+changed line, 4 withdrawn, 12 re-cut, 66 added; the ledger has 461 splices in 48 files and 463 edit records.]
 
 **The Q11 additions.** Owner `amaybaum`, recorded at
 [#1477 comment 7255509511](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7255509511)
@@ -388,9 +389,9 @@ same lines. The FULL record has the `old` and `new` of its chapter record. S1–
 recorded.
 
 [DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record and of the re-cut to its finding
-are in `q11-edit-records.json` and `q11-trace.md`. Derived as for Q10, not re-measured: 185 unchanged, 193 moved, 5
-same bytes with a changed line, 4 withdrawn, 12 re-cut, 71 added; the ledger has 466 splices in 48 files and 468 edit
-records. `edits.json`, `ledger.json` and the pins of §32.10 are not changed here.]
+are in `q11-edit-records.json` and `q11-trace.md`. With the Q11 records, measured with the Q12 records below and read
+entry by entry, less the three Q12 entries D479–D481: 185 unchanged, 193 moved, 5 same bytes with a changed line, 4
+withdrawn, 12 re-cut, 71 added; the ledger has 466 splices in 48 files and 468 edit records.]
 
 **The Q12 additions.** Owner `amaybaum`, recorded at
 [#1477 comment 7256162275](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7256162275)
@@ -412,7 +413,12 @@ declared line, and overlaps no other splice; D480 and D481 lie after D454 and D4
 has the `old` and `new` of its chapter record. "Cannot deliver" keeps its strength (S2, deferred).
 
 [DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to R1 are in
-`q12-edit-records.json` and `q12-trace.md`. `edits.json`, `ledger.json` and the pins of §32.10 are not changed here.]
+`q12-edit-records.json` and `q12-trace.md`; the plan commit carries the Q10, Q11 and Q12 records in `edits.json`. With
+the Q12 records, measured by `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on
+the `edits.json` and `ledger.json` pinned there, and read entry by entry (252 drift entries, none unexplained): 185
+unchanged (the checker's 186 unchanged rows less D170, whose line #1591 changed), 193 moved (35 shifted rows, 155 moved
+entries and the 3 §31 records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 12 re-cut, 74 added;
+the ledger has 469 splices in 48 files and 471 edit records.]
 
 **Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
@@ -780,8 +786,8 @@ The digests below pin the record files from §32 on. `preserve_check.py` reads t
 
 | File | SHA-256 |
 |---|---|
-| `edits.json` | `75d22aef92cd7e220672ba601ff35f25b437da93963d47f461a0ab3dc731e7fe` |
-| `ledger.json` | `31a63d9ccc2afb1dacaa4f7abf1311a4a397c0b14a337a65c9431d5c5f368c9a` |
+| `edits.json` | `6057bcd8bd4c4bdfc0933c793466d802899e33eb97563364be2df1a167ca4701` |
+| `ledger.json` | `718105a66b950f2d6ab964f646dbd293b27692965b105c46a292480c40d6aea6` |
 | `edits_check.py` | `1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f` |
 | `guards_check.py` | `19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478` |
 | `preserve_check.py` | `0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe` |

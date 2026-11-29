@@ -27,7 +27,7 @@ written later, on the plan branch.
 - `q12-edit-records.json` and `q12-trace.md`: the records of owner decision Q12 (D479–D481) and the trace of each to
   finding R1 of the combined independent review of the Q10 and Q11 corrections.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
-- `edits.json` and `ledger.json`: the final edit list (458 records) and its ledger at H (456 splices in 48 files),
+- `edits.json` and `ledger.json`: the final edit list (471 records) and its ledger at H (469 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
 - `splice-classes-at-h.json`: the class of each of the 399 splices.
 - `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
@@ -245,3 +245,14 @@ records the same builder reproduces the 432-record `edits.json` byte for byte. `
 retained-site records, 0 validation findings. The class counts of the Q7 and Q8 blocks of §32.2 are measured by the
 pinned `preserve_check.py --reconcile` there, and §32.10 pins both files. The checkers and `stale-edit-records.json`
 are unchanged.
+
+## The final pins (Q10, Q11, Q12)
+
+Under G1 item 3 and Q12, `edits.json` holds the 471 records: the 458 pinned records, with D457 re-cut in place as Q11
+directs (`old` and `new` extended; its `reason` keeps the Q7 ground beside the Q11 re-cut and `revised` records both,
+nit N4 of the combined review), then D469–D481 in P's schema. Without the Q10, Q11 and Q12 additions the same builder
+reproduces the 458-record `edits.json` (`75d22aef…`) byte for byte. `ledger.json` was written by the pinned
+`preserve_check.py --build-ledger` at a simulated F carrying the record directory: 469 splices in 48 files, 2
+retained-site records, 0 validation findings. The pinned `preserve_check.py --reconcile` there reports 252 drift
+entries, each matched to its class; the class counts of the Q10, Q11 and Q12 blocks of §32.2 are measured by it, and
+§32.10 pins both files. The checkers and `stale-edit-records.json` are unchanged.
