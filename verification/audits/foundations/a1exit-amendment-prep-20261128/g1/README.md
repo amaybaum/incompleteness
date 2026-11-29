@@ -92,19 +92,15 @@ plan's two frozen checkers. `checkers/` holds the corrected copies and their dif
   and PREREG.md with this §32 appended and its two PENDING pins filled with the probe's digests). Exit statuses decide.
 - `negative-controls.json`: the controls that the corrections let no retirement violation pass, with each outcome.
 
-Open point: the `--simulate` residual `AGENTS.md:1665` cannot be qualified by a `RESIDUAL_ALLOW` entry. That allowance
-holds only if no pointer pattern remains after removing "(A1)" and "For a finite total system", and "the A1 retirement
-plan" keeps one; this needs a logic change, which Q1 does not authorize. `--commit H --simulate` therefore still fails
-at H on that line alone.
+Owner decision Q1b (`amaybaum`, #1477 comment 7244863409, 2026-11-28T19:52:06Z) authorizes three further corrections:
 
-Further results at H, outside Q1 (`checkers/runs-at-h.json`, `checkers/negative-controls.json`):
+- `edits_check.py`: each of the 36 `EXPLAINED` entries carries its expected occurrence count, 1, and `--repo-scan`
+  fails on any other count (a missing file counts 0); `--simulate` clears `AGENTS.md:1665` by one exact-path,
+  exact-line entry, only when the line equals its full text at H and is the only such line in the file.
+- `guards_check.py` (`guards_check.py.diff`): the 44 guard line numbers re-keyed +31 to the simulated R7 guard at H.
+  This also restores P25 and P26, whose `*` literal had resolved to the empty string at the old line. No logic change.
 
-- `guards_check.py --mutants` fails 3 of 36 records: the guard A1-string inventory (74 findings, keyed to line numbers
-  of `verification/lean/edge_rigidity_probe.py`, which changed after `53c6601a`) and pin mutants P25 and P26 against
-  `verification/ROADMAP.md`. `guards_check.py` is not covered by Q1.
-- `edits_check.py --static` against the site map rebuilt at H (§32.3 (i)) reports 51 findings, identically with P's
-  unmodified checker; against the frozen map it reports the 2 of open point 6.
-- `preserve_check.py --reconcile` reports 180 drift entries (exit 1), to be read entry by entry under §32.2.
-- Negative control 5: a second copy of an explained line in the same file passes `--repo-scan`, since an `EXPLAINED`
-  entry matches by path and substring only. On an execution tree `preserve_check.py` rejects it, but only because the
-  file is outside the ledger. All other negative controls are rejected for their intended reason.
+With these, every check of §32.6 passes at H (`checkers/runs-at-h.json`) except `edits_check.py --static` against the
+site map rebuilt at H (51 findings, unchanged by the corrections; the §32.3 (i) reading is owed at D2) and
+`preserve_check.py --reconcile` (exit 1 by design, read entry by entry under §32.2). `checkers/negative-controls.json`
+records the seven required cases, the `AGENTS.md:1665` controls and the `guards_check.py` controls.
