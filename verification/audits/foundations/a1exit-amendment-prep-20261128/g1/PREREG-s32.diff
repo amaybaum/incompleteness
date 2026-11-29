@@ -1,6 +1,6 @@
 --- a/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
 +++ b/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
-@@ -7569,3 +7569,457 @@
+@@ -7569,3 +7569,468 @@
  
  The no-regress rule of §31.12.17 holds for items 6–10. Their results, the provisional T1′'s ids and the diagnostic
  run's ids are recorded outside the plan's record directory, and are never committed into the plan.
@@ -441,7 +441,18 @@
 +
 +- **Evidence level.** Exact string and byte checks of the edit list at H: uniqueness of every `old`, the class of every
 +  splice, the absence of any overlap.
-+- **Missing.** The checker runs of §9 at H; the restated item 2; the E..H provenance review; the #1468 re-check at H; the scientific delta review.
++- **Reviews recorded.** On `tools/a1-evidence-reviews-20261128` at `c95a2807a7974b62876911d9bf7a029c5a548014`, under
++  `evidence/reviews-20261128/` (§32.8): the check of H (`h-check-feca0cd4.md`); the scientific delta review
++  (`scientific-delta-review.md`) and its re-review of `12ee265f` (`scientific-delta-rereview-12ee265f.md`); the #1468
++  re-check at H (`regression-recheck-1468-at-feca0cd4.md`) and of the 427-record edit set
++  (`regression-recheck-1468-final-12ee265f.md`); the E..H provenance review (`eh-provenance-feca0cd4.md`); the H-slope
++  classification (`hslope-classification/`); the site-map classification of `a65793a0`
++  (`sitemap-classification-a65793a0/`); and the joint review of the corrected checkers and this section at `a65793a0`
++  (`joint-review-a65793a0.md`).
++- **Missing.** On the final candidate: the checks of §32.6, each by its exit status, with the restated item 2; and the
++  reviews the joint review lists as owed there, among them the site-map classification and a re-check of the joint
++  review. The owner's decision on the deciding rule of §32.3 (i), which the joint review finds cannot pass by exit
++  status as preregistered (its finding P1).
 +- **Accountable Issue.** #1169.
 +- **What resolves it.** Those reviews and checks recorded on the guiding PR, and G2 and G3.
 +
