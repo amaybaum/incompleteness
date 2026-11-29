@@ -28,6 +28,10 @@ written later, on the plan branch.
   finding R1 of the combined independent review of the Q10 and Q11 corrections.
 - `q13-edit-records.json` and `q13-trace.md`: the records of owner decision Q13 (D482–D484) and the trace of each to
   finding F1 of the final scientific delta review and defect D-1 of the item 2 (ii) classification of `47ab8c0d`.
+- `q14-edit-records.json` and `q14-trace.md`: the records of owner decision Q14 (D485–D487 and the re-cut of D443), the
+  part corrections of D472, D473, D477, D478, D480 and D481 (made in their record files), and the trace of each to its
+  source: the mechanical verification of `47ab8c0d`, finding G1 of the final scientific delta review of `d2c8d803` and
+  defect D-2 of the item 2 (ii) classification of `d2c8d803`.
 - `item2ii-lexical-false-positives.json`: the eleven lexical false positives of §32.3 item 2 (ii), as clarified by
   owner decision Q13, each with its location in X, its text, its matching pattern and its reason.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
@@ -288,3 +292,20 @@ directory: 472 splices in 48 files, 2 retained-site records, 0 validation findin
 Q13 block of §32.2 are measured by it, and §32.10 pins both files. The three nits of the independent review of the Q13
 records are corrected in `q13-trace.md`, §32.3 item 2 (ii) and cases 4 and 9 of
 `item2ii-lexical-false-positives.json`. The checkers and `stale-edit-records.json` are unchanged.
+
+## The Q14 records
+
+Owner decision Q14 (`amaybaum`, #1477 comment 7258108657, 2026-11-29T15:27:51Z) answers the two failed mechanical
+checks of `47ab8c0d` and findings G1 and D-2 of the final reviews of `d2c8d803` (all on
+`tools/a1-evidence-reviews-20261128` at `55076e41f2a6d500565c070a22ca7b64ef84b062`):
+
+- the `part` of D472/D473 and D480/D481 becomes 2 and of D477/D478 becomes 3, in order of addition, in
+  `q10-edit-records.json`, `q11-edit-records.json` and `q12-edit-records.json`; no text changes;
+- D443 is re-cut, only `new` changing, to "**Continuous spectra and finite substrata.**";
+- D487 at Substratum:46 is a separate record, not a re-cut of D482: one byte separates it from each neighbour;
+- D485 and D486 at appendix-b:32 and its FULL mirror insert ", on a finite representative, Chapter 1 §1.2".
+
+`q14-edit-records.json` holds the records and the re-cut, and `q14-trace.md` traces them and records the mechanical
+checks of items 1 and 2. §32.2 states the additions: 477 records, 475 splices in 49 files. `edits.json`, `ledger.json`,
+the pins and the checkers are not changed here; at the re-pin, after the independent review, the builder takes the six
+parts from their record files, re-cuts D443 in place and appends D485–D487.
