@@ -23,3 +23,6 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | scientific-delta-review.md | `5889f92abcefa20b26c536f177dd55d83f9db5a642c554e7ea0e7042ea2ba808` | `5889f92abcefa20b26c536f177dd55d83f9db5a642c554e7ea0e7042ea2ba808` |
 | regression-recheck-1468-at-feca0cd4.md | `f9840de95f6ab3ef0ba8e1118e14f33909f49bab1b994a710e4d926cf17cf06f` | `ed75542dca1f2ee2db028eefe5e33ec4047cbf4f5aa1b5492534f3b5bb0fb27f` |
 | eh-provenance-feca0cd4.md | `ac2765aa20f7ea5e42e4f50a5cab8f502835e370ded8ab2240d828019b8d304a` | `36c67347132c79c8483521cefd768c235a730044443270a53f0a5fd516e1868d` |
+| hslope-classification/sites.tsv | `b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2` | `b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2` |
+| hslope-classification/classification.json | `475590e8f7e906223e4646ad3c1cb6a5ac637031a85ed5e49b6b7f60a523f71f` | `475590e8f7e906223e4646ad3c1cb6a5ac637031a85ed5e49b6b7f60a523f71f` |
+| hslope-classification/review.md | `374c5bd272cbb86c8efc9bd636be03eee4817ee06d9227016376d09ae3e8c656` | `374c5bd272cbb86c8efc9bd636be03eee4817ee06d9227016376d09ae3e8c656` |
