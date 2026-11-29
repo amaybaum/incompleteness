@@ -266,7 +266,7 @@ class of a splice is read from its old sha256, its new bytes and the byte positi
   splice outside its bytes. Each is reviewed under §9 step 3 for whether its `new` text still reads correctly in the
   changed line; a change to its bytes is not authorized by G1 and needs a new owner decision;
 - **withdrawn** and **re-cut**: the G1 item 4 dispositions above, and the Q2 re-cut of D251 and D252;
-- **added**: D402, D403 and D410–D412, and the Q2 records D413–D426.
+- **added**: D402, D403 and D410–D412, the Q2 records D413–D426, the Q3 records D427–D437 and the Q4 records D438–D442.
 
 No splice is in any other class. `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` models one
 changed region per file and the §31 revisions, so at H it reports drift for splices of every class but the first.
