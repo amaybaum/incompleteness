@@ -75,3 +75,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | structural-silence-sweep-1ab6fa73/review.md | `4b04a563ca2e5cfbd0422c458f0f082d946f0fb984a090919cf26c4489635b52` | `4b04a563ca2e5cfbd0422c458f0f082d946f0fb984a090919cf26c4489635b52` |
 | structural-silence-sweep-1ab6fa73/classification.json | `843c841df05cd9d6faa6674609f7ec35056da6101522d8ccda74e47b7ea9d39e` | `843c841df05cd9d6faa6674609f7ec35056da6101522d8ccda74e47b7ea9d39e` |
 | q10-q11-combined-review-6a0e2015.md | `4e910e486ef72160f025c6da58bd2ff9f051451440b0adb7a2b49bdc11e10189` | `4e910e486ef72160f025c6da58bd2ff9f051451440b0adb7a2b49bdc11e10189` |
+| instruction-compliance-deviations.md | `b534526a9fd62c0e025f662ea59c1f61f2744da412051071d765f3c978f0cb39` | `b534526a9fd62c0e025f662ea59c1f61f2744da412051071d765f3c978f0cb39` |
