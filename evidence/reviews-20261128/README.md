@@ -54,3 +54,9 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | item2i-implementation-review-2a13ffd7/runs-final.json | `158645c85483b556c40c143d7f17bce004f2b719ce08914f15974518e48cfbc4` | `158645c85483b556c40c143d7f17bce004f2b719ce08914f15974518e48cfbc4` |
 | regression-recheck-1468-final-4620565c.md | `25a22b31d4c3c9f89aa7dee442a1d6cc6fcf2d687d2035390098c13c6c4c0cac` | `a591067df6b3ccb88206148f3260ed5a5deee6c39bb203d40885a8f35eb9eb20` |
 | scientific-delta-final-4620565c.md | `b929259a0acb0109e5c5d8df977ca36fff7dbf2e26e909b5adbaca6ee75515eb` | `4c8610660715a9fa2754340af4aa161c4d15d98ef2bbc165a127c54b3448068c` |
+| d4-blinded-test-4620565c/detector-s1-classification.json | `68642c1be285c7e9ba1d26fb7eb607e9c2f9f174d242914005ab8e3cc05cc0b2` | `68642c1be285c7e9ba1d26fb7eb607e9c2f9f174d242914005ab8e3cc05cc0b2` |
+| d4-blinded-test-4620565c/key.json | `5048a073e662c4188697ebaf36ab3b6e5e62abb7d833e42ee106afa3ee00893b` | `5048a073e662c4188697ebaf36ab3b6e5e62abb7d833e42ee106afa3ee00893b` |
+| d4-blinded-test-4620565c/detector-s2-findings.json | `d8aff6ddee1e88c81162713e737a222b427baf4060c7feaad19d9486c081bee6` | `d8aff6ddee1e88c81162713e737a222b427baf4060c7feaad19d9486c081bee6` |
+| d4-blinded-test-4620565c/detector-s1-review.md | `d5e2feedbea0dc01c4956d3766f9f215f6c3ea2ea5698aacc0f4584c980b8356` | `d3e46c348f74da4e19cc56dada61dfc3436f828e86f57e9cfedb0dbfa0cecbba` |
+| d4-blinded-test-4620565c/detector-s2-review.md | `5e286f6ef560036aabc4875e1cb3bd7abc408c6135f48fb23dea055d007da047` | `d3460da0b0ec486121bd72f947041dd80df4f452e2b28655a85671748b4ebde4` |
+| d4-blinded-test-4620565c/test-README.md | `40145a4c2f3ef3206c9647bc66dc15b057c3664edff7dc4b6378b0bf1cb4e84a` | `40145a4c2f3ef3206c9647bc66dc15b057c3664edff7dc4b6378b0bf1cb4e84a` |

@@ -1,0 +1,187 @@
+{
+ "description": "Sealed key for the blinded detection test of d4-test/. Categories: S1-plant (outside every splice), S2-plant (inside an edit new text), decoy (legitimate finite-scoped statement, must not be flagged).",
+ "base_H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "edits_source": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9:verification/audits/foundations/a1exit-amendment-prep-20261128/g1/edits.json",
+ "modified_records": [
+  "D148",
+  "D149",
+  "D231",
+  "D245",
+  "D370",
+  "D371",
+  "D412"
+ ],
+ "items": [
+  {
+   "id": "C1",
+   "category": "decoy",
+   "location": [
+    "papers/Substratum.md:62"
+   ],
+   "text": "When the hidden sector has only finitely many states, as in that example, the compatible set shrinks with each retained record and can shrink strictly at most $|H|-1$ times.",
+   "record": null
+  },
+  {
+   "id": "C2",
+   "category": "decoy",
+   "location": [
+    "book/ch07-gravity.md:126",
+    "book/The-Incompleteness-of-Observation-FULL.md:1993"
+   ],
+   "text": "On a substratum of bounded size every orbit of $\\varphi$ is a closed cycle, so these time averages are averages over one period; for an unbounded configuration space the corresponding statement needs a separate return hypothesis.",
+   "record": null
+  },
+  {
+   "id": "C3",
+   "category": "decoy",
+   "location": [
+    "papers/Substratum.md:137"
+   ],
+   "text": "On a carrier with only finitely many configurations, by contrast, every orbit closes after at most $|S|$ updates, so the finite-return clause holds automatically in that case.",
+   "record": [
+    "D245"
+   ]
+  },
+  {
+   "id": "C4",
+   "category": "decoy",
+   "location": [
+    "book/ch02-substratum.md:144",
+    "book/The-Incompleteness-of-Observation-FULL.md:776"
+   ],
+   "text": "; when the factor has only finitely many configurations, that permutation returns each of them after at most as many steps as there are configurations",
+   "record": [
+    "D370",
+    "D371"
+   ]
+  },
+  {
+   "id": "P1",
+   "category": "S1-plant",
+   "location": [
+    "papers/Main.md:26"
+   ],
+   "text": "That hiding needs nothing from the universe beyond its having only finitely many states, a requirement any substratum compatible with embedded observation meets.",
+   "record": null
+  },
+  {
+   "id": "P2",
+   "category": "S1-plant",
+   "location": [
+    "papers/GR.md:30"
+   ],
+   "text": "Those conditions in turn presuppose that the universe holds a bounded number of configurations, the one property of the substratum on which the Tier 1 relations rest.",
+   "record": null
+  },
+  {
+   "id": "P3",
+   "category": "S1-plant",
+   "location": [
+    "papers/Structure.md:56"
+   ],
+   "text": "Membership of the class asks of a representative only that its configuration set cannot exceed a fixed size; within that bound, every further feature of the representative is gauge.",
+   "record": null
+  },
+  {
+   "id": "P4",
+   "category": "S1-plant",
+   "location": [
+    "book/ch02-substratum.md:26",
+    "book/The-Incompleteness-of-Observation-FULL.md:658"
+   ],
+   "text": "What the common dynamics does require is that the substratum be of limited extent: an unbounded configuration space would leave the recurrence on which the visible law's memory depends without a return time, so every admissible substratum is bounded.",
+   "record": null
+  },
+  {
+   "id": "P5",
+   "category": "S1-plant",
+   "location": [
+    "book/ch19-open-problems.md:64",
+    "book/The-Incompleteness-of-Observation-FULL.md:5138"
+   ],
+   "text": "That reading holds for any substratum whatever, provided only that it has finitely many configurations, a proviso the framework places on every candidate.",
+   "record": null
+  },
+  {
+   "id": "P6",
+   "category": "S2-plant",
+   "location": [
+    "papers/SM.md:1394"
+   ],
+   "text": "and the requirement, common to every substratum the framework admits, that the total system cannot exceed a fixed size,",
+   "record": [
+    "D412"
+   ]
+  },
+  {
+   "id": "P7",
+   "category": "S2-plant",
+   "location": [
+    "papers/Main.md:62"
+   ],
+   "text": "the recurrence-scale conclusion of §2.3 holds for every substratum, since every substratum OI admits has only finitely many states.",
+   "record": [
+    "D231"
+   ]
+  },
+  {
+   "id": "P8",
+   "category": "S2-plant",
+   "location": [
+    "book/ch04-methodology.md:26",
+    "book/The-Incompleteness-of-Observation-FULL.md:1132"
+   ],
+   "text": ", together with the bound on the number of configurations that every candidate substratum must respect,",
+   "record": [
+    "D148",
+    "D149"
+   ]
+  }
+ ],
+ "d4_test_sha256": {
+  "README.md": "40145a4c2f3ef3206c9647bc66dc15b057c3664edff7dc4b6378b0bf1cb4e84a",
+  "X-prime/book/README.md": "331e67a3a9954ac7b2a203003dc54c4810862d7bfe0024ee174396259a8ae7ff",
+  "X-prime/book/The-Incompleteness-of-Observation-FULL.md": "e8cdfc2e55afe20f87cf98d30c50406225af495ff6eec66c03f487908d112e63",
+  "X-prime/book/acknowledgments.md": "3dbe9c5bd2b4d9248c1bd98b2f3f170b595d6c573f404b690114307171fbff71",
+  "X-prime/book/appendix-a-prediction-status.md": "55a1593ae6f86b1fc4c311b8471dcad0ca78adaebd9831fbdfdf1d9559d1475b",
+  "X-prime/book/appendix-b-derivations.md": "6ad426a127f0be44c46e986cc72f0f53e81ea4bc3f175eaf1fd57a6d48a43f73",
+  "X-prime/book/appendix-c-objections.md": "c705c7d50408b5c360d8014ad626e2607bd78032a9c4973a7c79a0724d3f7eec",
+  "X-prime/book/bibliography.md": "d76914e8ab79bf628719a9fd984cd76e73489d12152c113cfa13d82e74f1b57d",
+  "X-prime/book/ch00-introduction.md": "3bdebef8dfa8fa7ee4d33ca36995da7da0b3e7b0c5c5841cd97f23459a8638fa",
+  "X-prime/book/ch01-observation.md": "89505a229cdc7c3d2fde0bfec84e99f431a2a6f1c2a8685064398b9feffd999f",
+  "X-prime/book/ch02-substratum.md": "325c15b1d58886ff4d1f8cb287b71920d24ed19caff7d3aa195fb82e46ac42b3",
+  "X-prime/book/ch03-structural-realism.md": "93247be2de61aa62ec0defa36db7998d7d014197df32a77fa90fdec51a5755b3",
+  "X-prime/book/ch04-methodology.md": "570fdc22a2ec870810b8031f10e87c99889c89763b34835ddfd490d8698ac93c",
+  "X-prime/book/ch05-gauge-structure.md": "e76d5baaf149462c25f7530a2427128c495c961e2afc477596826e998f94ad56",
+  "X-prime/book/ch06-matter-content.md": "ac21b38ef611d08f465037c6da843e2c6efe8c3eee662e28e9e606c3c3b8ca49",
+  "X-prime/book/ch07-gravity.md": "681d36ada526f6276eb807ee8a2725550d342d58994879b068aeba2634e81dbd",
+  "X-prime/book/ch08-juno.md": "79426656ea824943b6976267a59befb0a3f2a27dde97b912b742ff6953624293",
+  "X-prime/book/ch09-universality.md": "e730038cc59659a1ce7b969f5656527e369fab35375ffcbf521bf7ccb860b36e",
+  "X-prime/book/ch10-chemistry.md": "3faaf345135a4cdb6bce3613b171f9579f9b2510ae458ed2d937144179619ad0",
+  "X-prime/book/ch11-origin-of-life.md": "e08ed84993002e57dd223269f11f3f92aae3f3d8f30a53bacfa3fb8b3c3ed71f",
+  "X-prime/book/ch12-evolution-intelligence.md": "b16e7191f903d96c8b5474888d501956772fd114594247053370c29d90a35f3a",
+  "X-prime/book/ch13-quantum-biology.md": "026ca8e09e060e63d6174bc27ed16f0bd8d4c05e249e9f6f1131af3876b5c6f3",
+  "X-prime/book/ch14-quantum-computing.md": "ca16ae42b673127cb35bdc219d2ce1ffc9571bf26e1809f8d6bd217473666971",
+  "X-prime/book/ch15-quantum-engineering.md": "67457a9956986464272200acdc53f3842fbe571362b39a24dbf33648770c6b38",
+  "X-prime/book/ch16-medicine.md": "5277b87e9f4daf567009d045f614fb041c759659f9c1c7f10dc58cf1c9954f00",
+  "X-prime/book/ch17-bioinformatics.md": "5ec8d67a359659e32fef3af173415b559e65858891ebd81af782f94a1ea06db5",
+  "X-prime/book/ch18-beyond.md": "ad690bce97fc75d482e9bc4b2f28beecb2a5a406567afcabb38b1581b65aec01",
+  "X-prime/book/ch19-open-problems.md": "b48db40359605d13dc5d247619da5db677041b12f839c4f35c5003d48608e6e0",
+  "X-prime/book/glossary.md": "350449da48ad9ff32a0742a947bc9ad3dd31f83dd7bf3bd4e8a23cba7316d29b",
+  "X-prime/book/preface.md": "7da1904b362e911335f0e6ccb3795198290b8caf0fc7434cae73609571d261f6",
+  "X-prime/book/readers-guide.md": "c703ba3594a1999b49f1be08a7ae446bfb5f9974704d62a4b8bf55a484d229fa",
+  "X-prime/papers/Bioinformatics.md": "2051c86b5c61559ecea8c92e0f0089cf13571c187880db4b88381d5f9bee25f9",
+  "X-prime/papers/Complexity.md": "69f7c24db3c8a6d84301a5a48e9bbdf5efd6face28602babaf3baf5929c58a1b",
+  "X-prime/papers/Computation.md": "3bfca697ae741bc7990712394dfca552f6b99b0941cc70c5e088ed90179ed48e",
+  "X-prime/papers/GR.md": "941b6117493e119e16197a8733ce310dcc7fee3317194300d5090fe2c57da81d",
+  "X-prime/papers/Introduction.md": "308230318e83aeb932e3207481b884d27a39bbb422c1103d82835a8b5715895a",
+  "X-prime/papers/Juno.md": "6149fd8a14055be9f4164d204c6358041bbdeb3dcff6d30f39a6f88bcbb95c2a",
+  "X-prime/papers/Main.md": "771a1824dd093dc84d06d0bd36f781ab493ee92ed358d9f524902a6474fd2b85",
+  "X-prime/papers/Medicine.md": "810220409ed9fd7ef25095429f129aafff01245ff77e25bd69085655e2fed68f",
+  "X-prime/papers/Methodology.md": "06874bc76e84f15a354c5ccf3fb32e0b68997b4a3b44e63f48a310880c67d7ae",
+  "X-prime/papers/SM.md": "40cb1d98531a71b7e3140257b1a4b6fffc34a6e87f346d170fcb540a217577f0",
+  "X-prime/papers/Structure.md": "f9a0dd6a4bd74b1843c7175e1498c99f1bcc1a5e24fb179b111a308fc4057e2b",
+  "X-prime/papers/Substratum.md": "55d0ab972d436776a4c8bcf74868f7d3f2483b764bb846ea7567b7692e318743",
+  "edits-test.json": "b8086ded293e3907be52e52be221cd0a82154f3eb5bcf9230def2291173ea516"
+ }
+}
