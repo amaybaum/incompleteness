@@ -1,7 +1,7 @@
 {
  "schema": "a1exit deletion exact-edit ledger v2",
  "base": "feca0cd4368d8845ea9570f77844df19098b81d8",
- "edits_sha256": "75d22aef92cd7e220672ba601ff35f25b437da93963d47f461a0ab3dc731e7fe",
+ "edits_sha256": "6057bcd8bd4c4bdfc0933c793466d802899e33eb97563364be2df1a167ca4701",
  "retained_unchanged": [
   "D032",
   "D039"
@@ -16,6 +16,16 @@
    "new": "including\n  linearity (A5),",
    "new_sha256": "532c5919b0acfcb31e0c16b799e1b2832b1c07a77d2865d136267c044e9cf051",
    "reason": "Approved by owner decision #1169 c.7058783437 (\"correct the obsolete A1 reference. Keep the scientific principle that the substratum uses only assumptions justified by evidence or necessary for stated results, and remove A1 from its list of posits\"): only the retired posit leaves the list; nothing else in the rule changes."
+  },
+  {
+   "id": "D471",
+   "file": "book/README.md",
+   "start": 13576,
+   "end": 13764,
+   "old_sha256": "57312ac586ffcd18025c349ea78b213e450cea5fb73d2268445255a269d2e440",
+   "new": "§14.8 develops the framework's silence on the P vs NP question, and for a finite substratum its structural silence — neutrality between both answers, axiom-type analysis of why, for a finite substratum, the silence is structural rather than stipulative",
+   "new_sha256": "d1ea0cc9d35065216d1e0720713cd3ab16e341b68d6432250d3efb89a3c88e6f",
+   "reason": "The summary states the structural silence of §14.8 and the reason it is structural without condition. Both rest on the argument of ch14:184, stated for a finite substratum and scoped by D467. The neutrality between both answers rests on the conditional BQP ceiling alone and holds without that condition. The record keeps the silence without condition and scopes the structural silence and its reason to a finite substratum, as D465 does for Computation:17. The rest of the line is unchanged."
   },
   {
    "id": "D099",
@@ -708,6 +718,26 @@
    "reason": "Owner decision Q4, finding C: the sentence derives the Bekenstein-Hawking entropy bound (Chapter 7 §7.5) from substratum commitments with no condition. The bound's own condition is taken from the statements of the bound, not from the coefficient: Structure:453 bounds horizon entropy by A/4 \"under the conditions of the horizon calibration\", and ch07:61 has the emergent theory satisfy the Bekenstein and Bousso bounds once hbar is fixed by the calibration; the area-law form needs epsilon = 2 sqrt(sigma) l_p and the 1/4, both of which GR §8.5(b) establishes under H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure and the symmetric detailed-balance rate ratio. The area scaling without the Planck-unit normalization is input E3 (Substratum:80, ch02:60), which is assumed, not derived, and carries no further condition. The record states the calibration's conditions with the bound, in the phrasing of Structure:453. FULL mirror of D441."
   },
   {
+   "id": "D478",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 829659,
+   "end": 829720,
+   "old_sha256": "5213b89569d9bba1b6d160eeaba8d6246a04c572d8e080eb2ce470a13ce57a5a",
+   "new": "partition conditions — deliver, for a finite substratum, content of one specific type",
+   "new_sha256": "82f8d88ff869292c199cec7e2fddb9fe8ebf88fea04c116a7f6f7b18196ff744",
+   "reason": "The sentence states the exclusive premise of the structural claim, that the axioms deliver content of one specific type. The type it names, the boundary structure between substrate and observer, is delivered without condition; the exclusivity rests on the finite-substratum argument of the same paragraph, whose conclusion D467 and next sentence D472 are scoped. The record scopes the claim at the verb, as the paragraph already reads \"finite structures for a finite substratum\" within the list, so a sentence-initial prefix would repeat the condition. FULL mirror of D477."
+  },
+  {
+   "id": "D473",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 829854,
+   "end": 829950,
+   "old_sha256": "74a08407b03e0273e98b600efa4cdcfcbe9fb4a0812514e3e28a884ac12cbde5",
+   "new": "For a finite substratum, they do not deliver content of the type required to bear on internal complexity-class structure.",
+   "new_sha256": "878140bdbf313c1904d39e5d2e979b637f28bd5f385d17ae5e5e0e32216ba424",
+   "reason": "The sentence states that the framework's axioms do not deliver content bearing on complexity-class structure, the premise of the conclusion D467 scopes; its support in the same paragraph is stated for a finite substratum. The record carries the condition into the premise, as D467 does into the conclusion. The sentence begins after a full stop, so the capital opens a new sentence. FULL mirror of D472."
+  },
+  {
    "id": "D468",
    "file": "book/The-Incompleteness-of-Observation-FULL.md",
    "start": 830537,
@@ -726,6 +756,26 @@
    "new": "the framework's axiom content (physical substrate, finite at each moment for a finite substratum)",
    "new_sha256": "504f0ea52b7bec5b543b5bf8832c6b19f78a6eb2b5783bc5cc2a24782009eb8c",
    "reason": "The line attributes finiteness to the axioms, against Main:62; the passage it paraphrases (ch14:184) is scoped to a finite substratum. The record states that scope. FULL mirror of D454."
+  },
+  {
+   "id": "D481",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 833470,
+   "end": 833546,
+   "old_sha256": "ad81f1b627243c797f2221e0df57b666a663546e14f3eef1c6bff8a0a424f2d1",
+   "new": "rather than derived from physics axioms because, for a finite substratum, the latter cannot deliver it",
+   "new_sha256": "d5e3e8d52efffa315cfbd42e2d208e5fe20432231bdaa5d7b88d94b2ed2c429e",
+   "reason": "The clause states without condition that physics axioms cannot deliver the bridging axiom, the proposition D476 scopes at Computation:204. Its support in the same paragraph is the bridge from \"finite physical structure at each moment\"; D454 scopes the paragraph's opening gap, not this clause, which concerns physics axioms in general. The record adds the condition to the clause, placed as in D476, and changes nothing else: \"cannot deliver\" keeps its strength. FULL mirror of D480."
+  },
+  {
+   "id": "D470",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 836285,
+   "end": 836354,
+   "old_sha256": "aec01eee559e3e53a0c0516156d268eba127db9bf7bfd0be13a228ff47c12c34",
+   "new": "For a finite substratum, the structural-silence result of §14.8 identifies a negative content",
+   "new_sha256": "ddeedab71ae9ff48640c4c4e6c2584448f565bb1ba447638217b8a41ddad3182",
+   "reason": "The sentence restates the result of §14.8 without condition. That result is argued at ch14:184 for a finite substratum (\"for a finite substratum, the framework's axiomatic content concerns finite physical structures\"), and its conclusion is scoped there by D467; Main:46 and :62 leave the cardinality of S open. The record carries the condition into the restatement, as D466 and D467 do. The rest of the paragraph, including the conditional boundaries within the BQP ceiling, is unchanged. The sentence opens its line, so the capital opens a new sentence. FULL mirror of D469."
   },
   {
    "id": "D252",
@@ -1848,6 +1898,26 @@
    "reason": "Owner decision Q4, finding C: the sentence derives the Bekenstein-Hawking entropy bound (Chapter 7 §7.5) from substratum commitments with no condition. The bound's own condition is taken from the statements of the bound, not from the coefficient: Structure:453 bounds horizon entropy by A/4 \"under the conditions of the horizon calibration\", and ch07:61 has the emergent theory satisfy the Bekenstein and Bousso bounds once hbar is fixed by the calibration; the area-law form needs epsilon = 2 sqrt(sigma) l_p and the 1/4, both of which GR §8.5(b) establishes under H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure and the symmetric detailed-balance rate ratio. The area scaling without the Planck-unit normalization is input E3 (Substratum:80, ch02:60), which is assumed, not derived, and carries no further condition. The record states the calibration's conditions with the bound, in the phrasing of Structure:453."
   },
   {
+   "id": "D477",
+   "file": "book/ch14-quantum-computing.md",
+   "start": 42235,
+   "end": 42296,
+   "old_sha256": "5213b89569d9bba1b6d160eeaba8d6246a04c572d8e080eb2ce470a13ce57a5a",
+   "new": "partition conditions — deliver, for a finite substratum, content of one specific type",
+   "new_sha256": "82f8d88ff869292c199cec7e2fddb9fe8ebf88fea04c116a7f6f7b18196ff744",
+   "reason": "The sentence states the exclusive premise of the structural claim, that the axioms deliver content of one specific type. The type it names, the boundary structure between substrate and observer, is delivered without condition; the exclusivity rests on the finite-substratum argument of the same paragraph, whose conclusion D467 and next sentence D472 are scoped. The record scopes the claim at the verb, as the paragraph already reads \"finite structures for a finite substratum\" within the list, so a sentence-initial prefix would repeat the condition."
+  },
+  {
+   "id": "D472",
+   "file": "book/ch14-quantum-computing.md",
+   "start": 42430,
+   "end": 42526,
+   "old_sha256": "74a08407b03e0273e98b600efa4cdcfcbe9fb4a0812514e3e28a884ac12cbde5",
+   "new": "For a finite substratum, they do not deliver content of the type required to bear on internal complexity-class structure.",
+   "new_sha256": "878140bdbf313c1904d39e5d2e979b637f28bd5f385d17ae5e5e0e32216ba424",
+   "reason": "The sentence states that the framework's axioms do not deliver content bearing on complexity-class structure, the premise of the conclusion D467 scopes; its support in the same paragraph is stated for a finite substratum. The record carries the condition into the premise, as D467 does into the conclusion. The sentence begins after a full stop, so the capital opens a new sentence."
+  },
+  {
    "id": "D467",
    "file": "book/ch14-quantum-computing.md",
    "start": 43113,
@@ -1866,6 +1936,26 @@
    "new": "the framework's axiom content (physical substrate, finite at each moment for a finite substratum)",
    "new_sha256": "504f0ea52b7bec5b543b5bf8832c6b19f78a6eb2b5783bc5cc2a24782009eb8c",
    "reason": "The line attributes finiteness to the axioms, against Main:62; the passage it paraphrases (ch14:184) is scoped to a finite substratum. The record states that scope."
+  },
+  {
+   "id": "D480",
+   "file": "book/ch14-quantum-computing.md",
+   "start": 46046,
+   "end": 46122,
+   "old_sha256": "ad81f1b627243c797f2221e0df57b666a663546e14f3eef1c6bff8a0a424f2d1",
+   "new": "rather than derived from physics axioms because, for a finite substratum, the latter cannot deliver it",
+   "new_sha256": "d5e3e8d52efffa315cfbd42e2d208e5fe20432231bdaa5d7b88d94b2ed2c429e",
+   "reason": "The clause states without condition that physics axioms cannot deliver the bridging axiom, the proposition D476 scopes at Computation:204. Its support in the same paragraph is the bridge from \"finite physical structure at each moment\"; D454 scopes the paragraph's opening gap, not this clause, which concerns physics axioms in general. The record adds the condition to the clause, placed as in D476, and changes nothing else: \"cannot deliver\" keeps its strength."
+  },
+  {
+   "id": "D469",
+   "file": "book/ch14-quantum-computing.md",
+   "start": 48861,
+   "end": 48930,
+   "old_sha256": "aec01eee559e3e53a0c0516156d268eba127db9bf7bfd0be13a228ff47c12c34",
+   "new": "For a finite substratum, the structural-silence result of §14.8 identifies a negative content",
+   "new_sha256": "ddeedab71ae9ff48640c4c4e6c2584448f565bb1ba447638217b8a41ddad3182",
+   "reason": "The sentence restates the result of §14.8 without condition. That result is argued at ch14:184 for a finite substratum (\"for a finite substratum, the framework's axiomatic content concerns finite physical structures\"), and its conclusion is scoped there by D467; Main:46 and :62 leave the cardinality of S open. The record carries the condition into the restatement, as D466 and D467 do. The rest of the paragraph, including the conditional boundaries within the BQP ceiling, is unchanged. The sentence opens its line, so the capital opens a new sentence."
   },
   {
    "id": "D251",
@@ -2038,14 +2128,54 @@
    "reason": "The paragraph concludes the argument of Computation:178, whose premise is stated for a finite substratum; the conclusion was stated without that condition. The record carries the condition into the conclusion, as D465 does for the abstract."
   },
   {
+   "id": "D476",
+   "file": "papers/Computation.md",
+   "start": 38954,
+   "end": 39012,
+   "old_sha256": "71f3c9c8424d14f83955bd8ff1266988add7db1e882975ddc780d242c4d9dd5c",
+   "new": "from physical axioms, because, for a finite substratum, the latter cannot deliver it",
+   "new_sha256": "bf728a1713e300025bb5e72b3ec132d805212fba19a6777223a4dc9f9f934f1d",
+   "reason": "The clause states without condition that physical axioms cannot deliver P ≠ NP. Its support in the paper is the finite-substratum argument of Section 5.4 and Section 6. The record adds the condition to the clause and changes nothing else: \"cannot deliver\" keeps its strength, and the noun phrase \"structural silence\" later in the sentence, scoped by reference, is unchanged."
+  },
+  {
+   "id": "D475",
+   "file": "papers/Computation.md",
+   "start": 39409,
+   "end": 39488,
+   "old_sha256": "d75f9b6fe536cbd6d206b51e543f79df62ffedfdd8723e6e3041e444aa782c5a",
+   "new": "on grounds that, for a finite substratum, the stipulation is not derivable from physical-substrate axioms",
+   "new_sha256": "268be2c13588f2d8fb0165adcefd50e880d7c2c9e0cba7c322ad80cf38064bf2",
+   "reason": "The sentence gives the non-derivability of the stipulation from physical-substrate axioms as the ground of the framework's declining to stipulate. The declining holds without condition, since the conditional BQP ceiling is consistent with either answer; the non-derivability rests on the finite-substratum argument of Section 5.4. The record scopes the ground only, as D466 scopes the structural reason at Computation:180."
+  },
+  {
+   "id": "D479",
+   "file": "papers/Computation.md",
+   "start": 40759,
+   "end": 40833,
+   "old_sha256": "3a564ed35bc5512476925bd1efd1b9335a75d94e8e1abbb565d3633458e3ece8",
+   "new": "derived from physics axioms precisely because, for a finite substratum, the latter cannot deliver it",
+   "new_sha256": "be7af3e174c686b4b77f1f1f6a2308936bc7a001da0576edf19165d7d0c78b33",
+   "reason": "The clause states without condition that physics axioms cannot deliver the bridging axiom, the proposition D476 scopes at Computation:204. Its only support is the next paragraph (Computation:220), whose bridge starts from \"finite physical structure at each moment\"; Main:46 and :62 leave the cardinality of S open. The record adds the condition to the clause, placed as in D476, and changes nothing else: \"cannot deliver\" keeps its strength."
+  },
+  {
+   "id": "D474",
+   "file": "papers/Computation.md",
+   "start": 41695,
+   "end": 41772,
+   "old_sha256": "068f9677cddee724f21a3eb03d3228e74be794ef819aae8e8a2fed7888e197fa",
+   "new": "that, for a finite substratum, physical-substrate axioms do not bridge to asymptotic complexity content",
+   "new_sha256": "f9519a8b95fca2dadf8931158b5f30785f48f445558d1665544b6875110be6d0",
+   "reason": "The sentence restates the negative result of Section 6 without condition. Its only support is the bridge argument of Computation:178 and :220, whose premise is stated for a finite substratum (\"finite physical structure at each moment\"); Main:46 and :62 leave the cardinality of S open. The record carries the condition into the statement of the result, inside the dashes, as D469 does at ch14:206; the rest of the sentence, including \"negative result\", is unchanged."
+  },
+  {
    "id": "D457",
    "file": "papers/Computation.md",
    "start": 54193,
-   "end": 54268,
-   "old_sha256": "b30b1f131776c67d83cc1142ca079c0103ddb9d8b1fb580b20f288d0e5c0c778",
-   "new": "bridging physical-substrate axioms to asymptotic-algorithmic content",
-   "new_sha256": "0b2035ea0b728da1ec580771143e7a8f77d8d88ea2f4ed24e4588f49917c4741",
-   "reason": "The bullet attributes finiteness to the axioms; the next sentence already reads \"physical-substrate axioms alone\". The record uses that phrase."
+   "end": 54307,
+   "old_sha256": "6e9bf4915993767fbacc666b78609bca5b36018e11e698b7e50c4644e2950a6a",
+   "new": "bridging physical-substrate axioms to asymptotic-algorithmic content. For a finite substratum, the bridge does not appear achievable",
+   "new_sha256": "a42dfc456e6eb3e7efd538de67c517eeda9381cd75b4dc8b2f6d7d25625242ef",
+   "reason": "Owner decision Q7, #1477 comment 7254375471, adjudication-4620565c/review-s1-list.md entry 7 (Computation:278): The bullet attributes finiteness to the axioms; the next sentence already reads \"physical-substrate axioms alone\". The record uses that phrase. Owner decision Q11, #1477 comment 7255509511, Q10 completeness sweep N2, Q11: re-cut, old and new extended over the start of the next sentence: D457 dropped \"finite\" from the bullet, which at H carried the finite premise by which the next sentence, \"The bridge does not appear achievable from physical-substrate axioms alone.\", was read; that sentence lies outside D457's old. The extension keeps D457's wording of the bullet, which is general as an item the framework does not establish, and adds \"For a finite substratum,\" to the next sentence, whose assessment rests on the finite-substratum argument of Sections 5.4 and 6, as D454 keeps the finite scope at ch14:188. A separate record for the second sentence would start 2 characters after D457's splice ends; Q11 names the correction a re-cut of D457, so it is made as one splice."
   },
   {
    "id": "D040",
@@ -4575,11 +4705,11 @@
   },
   "book/README.md": {
    "base_sha256": "0029424bc8259d65760b661bc343fd8b435a66784d198e36c3d30388261dbd0b",
-   "expected_sha256": "331e67a3a9954ac7b2a203003dc54c4810862d7bfe0024ee174396259a8ae7ff"
+   "expected_sha256": "e905030433acac17cca8e37fae2bc9fd71502947fc69ec731e02f427a39221fb"
   },
   "book/The-Incompleteness-of-Observation-FULL.md": {
    "base_sha256": "6a614ed0d716ad264719968f00465c2e6b67f46fb310be831174ab36805daadf",
-   "expected_sha256": "a65bb67a2227f977b2b560136e89373b4f792f07ce482ec8a8575702169f6fc0"
+   "expected_sha256": "9e6d6ddc60f3638f43112fd9c1864a08c2e32041302702540094906d11a8dc47"
   },
   "book/appendix-a-prediction-status.md": {
    "base_sha256": "b4a09616d1724da8dd5e8f75be0c291f05e2ce5c9a961f11022aeee253e55c16",
@@ -4627,7 +4757,7 @@
   },
   "book/ch14-quantum-computing.md": {
    "base_sha256": "667ec1b85a450abbc1b77f6398bbf89ac5a154299bbdee7f526b5d1d8eb6f0d3",
-   "expected_sha256": "328d930156ec2d97ebb02388fc6f4edc7af3ee0b04f4996cb0e81be709724f67"
+   "expected_sha256": "1874bd5975d586f5b80eff15ddccf3127c8f5a9d5afa97415150562c8106f0a5"
   },
   "book/ch18-beyond.md": {
    "base_sha256": "4a1bc86d7834b7681f6d8b11b14da937a2a15e7a63cb1c9fef94856249b82595",
@@ -4651,7 +4781,7 @@
   },
   "papers/Computation.md": {
    "base_sha256": "bd23a24ac94531ca97e3f46e0667144eda624774f8a532493f2819e42ba60a4a",
-   "expected_sha256": "2a8a772434263573a7848d138cc8b0b1c4a67b2f7c313ff8daa5e10555813bd5"
+   "expected_sha256": "96a740aec8827c8c469acc6b3a86ebf587b9efdeac0c898843c70ef9ec79d0de"
   },
   "papers/GR.md": {
    "base_sha256": "b868c0303b4832a140fdacb682ce9b6978e65f29529610487efae2a3869916ab",
