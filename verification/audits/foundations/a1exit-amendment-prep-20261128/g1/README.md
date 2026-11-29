@@ -22,6 +22,8 @@ written later, on the plan branch.
   ruling (c) of the independent review of the Q7 correction unit.
 - `q10-edit-records.json` and `q10-trace.md`: the records of owner decision Q10 (D469–D473) and the trace of each to
   findings F1 and F2 of the independent review of the Q8 records.
+- `q11-edit-records.json` and `q11-trace.md`: the records of owner decision Q11 (D474–D478 and the re-cut of D457) and
+  the trace of each to findings N1–N3 and the ch14:184 note of the completeness sweep.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `edits.json` and `ledger.json`: the final edit list (458 records) and its ledger at H (456 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
@@ -205,6 +207,21 @@ F1 and F2 of the independent review of the Q8 records (`evidence/reviews-2026112
 `q10-edit-records.json` holds the records and `q10-trace.md` traces them. §32.2 states the additions: 463 records, 461
 splices in 48 files. The 458-record candidate below stays as committed: `edits.json`, `ledger.json` and the pins of
 §32.10 are not changed here, and are rebuilt and re-pinned after the review.
+
+## The Q11 records
+
+Owner decision Q11 (`amaybaum`, #1477 comment 7255509511, 2026-11-29T12:01:20Z) adds the completeness sweep's four new
+findings to the same correction unit (`evidence/reviews-20261128/structural-silence-sweep-1ab6fa73/review.md` on
+`tools/a1-evidence-reviews-20261128` at `136a1992b530b375e8aef23e828fbc7953922429`). The records are:
+
+- Computation:226 (D474);
+- a re-cut of D457 at Computation:278, whose `old` and `new` extend over the next sentence;
+- Computation:206 and :204 (D475, D476);
+- the sentence of ch14:184 before D472 and its FULL mirror (D477, D478).
+
+S1–S3 are deferred. `q11-edit-records.json` holds the records and the re-cut, and `q11-trace.md` traces them. §32.2
+states the additions: 468 records, 466 splices in 48 files. `edits.json`, `ledger.json` and the pins are not changed
+here.
 
 ## The final pins (Q7, Q8)
 

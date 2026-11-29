@@ -363,6 +363,34 @@ bytes with a changed line, 4 withdrawn, 12 re-cut, 66 added; the ledger has 461 
 records. `edits.json`, `ledger.json` and the pins of §32.10 are not changed here; they are rebuilt and re-pinned after
 the independent review, and the class counts are then measured by the pinned `preserve_check.py --reconcile`.]
 
+**The Q11 additions.** Owner `amaybaum`, recorded at
+[#1477 comment 7255509511](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7255509511)
+(2026-11-29T12:01:20Z), "Owner decision Q11: the completeness sweep's findings", decision quoted: "Approved: include
+the sweep's four new findings in the retirement correction unit; defer S1–S3 as tracked obligations." The corrections
+join the Q10 records in one correction unit.
+
+The sites are those of findings N1–N3 of the completeness sweep and its note on ch14:184 (§32.8):
+
+| Record | Site at H | Finding |
+|---|---|---|
+| D474 | Computation:226 | N1: the restated negative result of Section 6 scoped to a finite substratum |
+| D457 | Computation:278 | N2: re-cut, `old` and `new` extended over the start of the next sentence, which is scoped to a finite substratum; D457's wording of the bullet is kept |
+| D475 | Computation:206 | N3: the ground of the declining to stipulate scoped to a finite substratum |
+| D476 | Computation:204 | N3: the clause "because the latter cannot deliver it" scoped to a finite substratum; "structural silence" unchanged |
+| D477, D478 | ch14:184; FULL:3786, its mirror | the sweep's note: the premise "deliver content of one specific type" scoped to a finite substratum |
+
+D474–D478 are added under new ids and join the class **added** below; D457, itself added at §32 (Q7), stays in that
+class with its re-cut bytes, `old` sha256 `6e9bf4915993767fbacc666b78609bca5b36018e11e698b7e50c4644e2950a6a` and `new` sha256 `a42dfc456e6eb3e7efd538de67c517eeda9381cd75b4dc8b2f6d7d25625242ef`. The edit list grows from 463 to
+468 records, and the ledger from 461 to 466 splices in 48 files (no file added). Every new or re-cut `old` occurs
+exactly once at H, on its declared line, and overlaps no other splice; D477 and D478 lie before D472 and D473 on the
+same lines. The FULL record has the `old` and `new` of its chapter record. S1–S3 of the sweep are deferred and not
+recorded.
+
+[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record and of the re-cut to its finding
+are in `q11-edit-records.json` and `q11-trace.md`. Derived as for Q10, not re-measured: 185 unchanged, 193 moved, 5
+same bytes with a changed line, 4 withdrawn, 12 re-cut, 71 added; the ledger has 466 splices in 48 files and 468 edit
+records. `edits.json`, `ledger.json` and the pins of §32.10 are not changed here.]
+
 **Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
 rebuilt at H is what §32.3 (i) checks against.
@@ -382,7 +410,8 @@ class of a splice is read from its old sha256, its new bytes and the byte positi
 - **withdrawn** and **re-cut**: the G1 item 4 dispositions above, the Q2 re-cut of D251 and D252, and the Q7 re-cuts
   of D070, D202, D203 and D243;
 - **added**: D402, D403 and D410–D412, the Q2 records D413–D426, the Q3 records D427–D437, the Q4 records D438–D442,
-  the Q7 records D443–D464, the Q8 records D465–D468 and the Q10 records D469–D473.
+  the Q7 records D443–D464 (D457 as re-cut by Q11), the Q8 records D465–D468, the Q10 records D469–D473 and the Q11
+  records D474–D478.
 
 No splice is in any other class. `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` models one
 changed region per file and the §31 revisions, so at H it reports drift for splices of every class but the first.
@@ -689,7 +718,7 @@ can pass. The corrected checkers are pinned in §32.10, and they differ from `4c
 
 | Reference | Claim it is attached to | Classification |
 |---|---|---|
-| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comment 7252481714 (Q5); #1477 comment 7252791074 (Q6); #1477 comment 7254375471 (Q7); #1477 comment 7254756550 (Q8); #1477 comment 7254999375 (Q10); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
+| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comment 7252481714 (Q5); #1477 comment 7252791074 (Q6); #1477 comment 7254375471 (Q7); #1477 comment 7254756550 (Q8); #1477 comment 7254999375 (Q10); #1477 comment 7255509511 (Q11); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
 | N1 specification, `tools/a1-evidence-reviews-20261128` at `d280fa4a563e4eb8cec6441bc5a3a8bb6be61bb8`, `evidence/reviews-20261128/n1-targeted-review-4574b621/revised-spec.md` (sha256 `d7a636aba3b76a74aaa6977a9855df8d9ec4be4879e0994b0c93891a3d0b6a99`) | The wording of §32.3 (i), of the `edits_check.py` entry of §32.6 and of the §32.10 additions | provenance: Q6 adopts the file's text, which this section reproduces; nothing here is established from the file |
 | Route assessment, #1477 comment 7243245360 | The route and the list of changes | provenance: G1 adopts the list; nothing here is established from the assessment |
 | O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |
@@ -697,6 +726,7 @@ can pass. The corrected checkers are pinned in §32.10, and they differ from `4c
 | Adjudication of the candidate `4620565c`, `tools/a1-evidence-reviews-20261128` at `6db06c47ee7ffcb920ef358fab81a4a56b57d6ce`, `evidence/reviews-20261128/adjudication-4620565c/` (`review.md` sha256 `c6432c3e11701f2e1fc6aea654023a967a3fe8b44c8e71fcf1f2749edcc4a733`; `review-s1-list.md` sha256 `af234b553d747a5c5fc77c9d726714b156dfb3d9ce8b2933108c3435a3aeb073`) | The site list and wordings of Q7 (D443–D464 and the re-cuts of D070, D202, D203 and D243) | support off `main` for the site list: a gap until the adjudication lands on `main`, no later than the records (§A.42 item 2) |
 | Independent review of the Q7 correction unit, `tools/a1-evidence-reviews-20261128` at `4d12bd54fbb597894d71d540601930fb1decd8ad`, `evidence/reviews-20261128/q7-correction-review-486ce9eb.md` (sha256 `60a36491ccd9aec5c8724803aaf87aa7350c7d51b36ad6bd32abb2a651b878d8`) | The wording of Q8 (D465–D468) | support off `main` for the wording: a gap until the review lands on `main`, no later than the records (§A.42 item 8) |
 | Independent review of the Q8 records, `tools/a1-evidence-reviews-20261128` at `e9ec6f94499ac018de967fe4ca4b1b52e3204ad7`, `evidence/reviews-20261128/q8-records-review-f68aac32.md` (sha256 `5de7acb1d43e1a13f229d3f2bf1d0a955b57c533c23b7ba0d0dface9972458c9`) | The site list of Q10 (D469–D473), findings F1 and F2 | support off `main` for the site list: a gap until the review lands on `main`, no later than the records (§A.42 item 2) |
+| Completeness sweep of the structural-silence claims, `tools/a1-evidence-reviews-20261128` at `136a1992b530b375e8aef23e828fbc7953922429`, `evidence/reviews-20261128/structural-silence-sweep-1ab6fa73/review.md` (sha256 `4b04a563ca2e5cfbd0422c458f0f082d946f0fb984a090919cf26c4489635b52`) | The site list of Q11 (D474–D478 and the re-cut of D457), findings N1–N3 and the note on ch14:184 | support off `main` for the site list: a gap until the sweep lands on `main`, no later than the records (§A.42 item 2) |
 | #1574, #1571 | The two deferred defects named in §32.2 | provenance |
 | Safeguard reviews (G1 item 5) on `tools/a1-evidence-reviews-20261128`, under `evidence/reviews-20261128/`: `h-check-feca0cd4.md` (`edc4860ebe90af84a8973bf8247847f456b55583`); `scientific-delta-review.md` (`9faa65498dda6e4ff512012ce5fe93d72f234485`); `regression-recheck-1468-at-feca0cd4.md` and `eh-provenance-feca0cd4.md` (`1c6acc8c2bb045cbe25c68a6cc3344d244c61c8c`); `regression-recheck-1468-final-12ee265f.md` (`d58f978c90c1c8c6b891921cbf56498624237392`); `scientific-delta-rereview-12ee265f.md` (`1c33b4864eab5b8e96e55b4b9098ad8df33b3d9d`); `sitemap-classification-a65793a0/` (`97bd77ee55143136a826a57bd5e11beea0bd269c`); `joint-review-a65793a0.md` (`c95a2807a7974b62876911d9bf7a029c5a548014`) | That the safeguards of G1 item 5 were performed on the candidates each names, with the findings that Q1–Q4 and the corrections of this section answer (§32.9) | provenance, each: no claim of this section is established from its content. The check of H is the condition of G1 item 2, recorded by the owner (#1477 comment 7243440035). The delta review and its re-review, the two #1468 re-checks, the E..H review, the site-map classification and the joint review raised the findings that the owner decisions answer; the bytes and rules that follow are in this section and in `edits.json`, and the facts of §32.2 step 1 attributed to the E..H review are re-checked from H and its merges. Each bears only on the candidate it names; the safeguards owed on the final candidate are listed in §32.9 |
 
