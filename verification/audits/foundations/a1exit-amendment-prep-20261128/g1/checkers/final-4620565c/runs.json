@@ -111,7 +111,7 @@
    "output_sha256": "5b318b61d69ee281f4949393046f6ce7f9cf43f2cd3006a5c9da06847c4a7827",
    "result_json_sha256": null,
    "required": "recorded only (§32.3 (i) (a)); does not decide",
-   "verdict": "FAIL",
+   "verdict": "RECORDED (exit 1; decides nothing by itself)",
    "note": "diagnostic: the frozen map, as in the earlier runs"
   },
   {
@@ -141,7 +141,7 @@
    "output_sha256": "6e209a6db5e3e06f0e565ebaa8b37eeabe43b21fb13b67086ca505a2702e724a",
    "result_json_sha256": null,
    "required": "recorded only (§32.3 (i) (a)); item 2 (i) is decided by item2i_check",
-   "verdict": "FAIL",
+   "verdict": "RECORDED (exit 1; decides nothing by itself)",
    "note": "51 sitemap findings; every other scan 0; each finding cross-referenced in item2i-f-list.json"
   },
   {
@@ -187,7 +187,7 @@
    "output_sha256": "690268cc56d9aad06b62e501453b9ec395b76d138f88f8e7ecb80f4fa57bc072",
    "result_json_sha256": "b8a9add6526262dd2534b43780f94e1f172300cad775ae47c891653a6f2beba1",
    "required": "read entry by entry (§32.2); non-zero by design of the mode",
-   "verdict": "FAIL",
+   "verdict": "RECORDED (exit 1; decides nothing by itself)",
    "note": "dispositions in reconcile-dispositions.json"
   },
   {
@@ -219,5 +219,80 @@
    "verdict": "PASS",
    "note": "candidate 0 findings; scope assertions 46 present, 25 absent, 0 findings; every tree mutant fails as required"
   }
- ]
+ ],
+ "rule4": {
+  "check": "§32.6 rule 4, stale ids",
+  "command": "count of each STALE id as the id of an entry of verification/coverage/LEDGER.json \"entries\", at H, at the simulated F and at X",
+  "counts": {
+   "MAIN:L-3": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "STRUCTURE:P-9.5": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SUBSTRATUM:C-effective-finiteness-gauge-class-transfer": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SUBSTRATUM:T-23": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SM:L-1c-canonical-projection-resummed-kernel": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SM:P-4b-symmetric-point-custodial-scalarity-component": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SM:T-19": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   }
+  },
+  "verdict": "PASS",
+  "note": "measured before preserve_check ran in --tree mode; H and F before --reconcile"
+ },
+ "rule6": {
+  "check": "§32.6 rule 6, file modes H to X",
+  "command": "git diff --raw --no-abbrev H <tree of X>",
+  "X_tree": "057b6b5a755534aca7eb4afba0e6da4d34022111",
+  "entries": 68,
+  "modes_seen": [
+   "000000",
+   "100644"
+  ],
+  "raw_sha256": "23dbbe953f78b9ac7fab38f97c518a53f2577dc0e7ba7842efdfcd48e5f202fa",
+  "entries_with_an_absent_side": [
+   "verification/audits/foundations/a1exit-deletion-20261121/PREREG.md",
+   "verification/audits/foundations/a1exit-deletion-20261121/edits.json",
+   "verification/audits/foundations/a1exit-deletion-20261121/edits_check.py",
+   "verification/audits/foundations/a1exit-deletion-20261121/guards_check.py",
+   "verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py",
+   "verification/audits/foundations/a1exit-deletion-20261121/ledger.json",
+   "verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py",
+   "verification/audits/foundations/a1exit-deletion-20261121/stale-edit-records.json",
+   "verification/audits/foundations/a1exit-deletion-20261121/t0_jobs_44939798305.json"
+  ],
+  "all_absent_side_entries_added_regular_files_of_the_record_directory": true,
+  "non_regular_entries": [],
+  "verdict": "PASS",
+  "note": "X is not a commit; its tree is written to the clone's own object store with a separate index. Present sides are 100644 only; the nine absent-side entries are added regular files of the plan's record directory, as rule 6 now allows on H..X. The landing comparison M..L is for G3."
+ },
+ "notes": {
+  "item2i": "exit 0, clauses (a)-(e) hold; 150 entries admitted (c1 22, c2 7, c3 119, d 2) and 12 listed (c1 5, e 7) for clause (f), which is owed to a non-author reviewer (item2i-f-list.json). Item 2 (i) does not pass until (f) is done.",
+  "item2i_inputs": "item2i_check checks its own pin, the edits_check.py pin and the stale-edit-records.json pin against the simulated F's PREREG.md §32.10 (input entries, all pass)",
+  "outputs_identical_to_earlier_run": "edits_check --self-test, --static (both maps), --repo-scan and ledger_check build produce byte-identical output to the 427-record run of runs-at-h-final.json; M sha256 9eccbcf8... equals the author run's M",
+  "reconcile": "211 drift entries, 0 OPEN (reconcile-dispositions.json)"
+ }
 }
