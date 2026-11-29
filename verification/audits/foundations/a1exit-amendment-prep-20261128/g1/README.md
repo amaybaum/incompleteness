@@ -26,6 +26,8 @@ written later, on the plan branch.
   the trace of each to findings N1–N3 and the ch14:184 note of the completeness sweep.
 - `q12-edit-records.json` and `q12-trace.md`: the records of owner decision Q12 (D479–D481) and the trace of each to
   finding R1 of the combined independent review of the Q10 and Q11 corrections.
+- `q13-edit-records.json` and `q13-trace.md`: the records of owner decision Q13 (D482–D484) and the trace of each to
+  finding F1 of the final scientific delta review and defect D-1 of the item 2 (ii) classification of `47ab8c0d`.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `edits.json` and `ledger.json`: the final edit list (471 records) and its ledger at H (469 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
@@ -256,3 +258,12 @@ reproduces the 458-record `edits.json` (`75d22aef…`) byte for byte. `ledger.js
 retained-site records, 0 validation findings. The pinned `preserve_check.py --reconcile` there reports 252 drift
 entries, each matched to its class; the class counts of the Q10, Q11 and Q12 blocks of §32.2 are measured by it, and
 §32.10 pins both files. The checkers and `stale-edit-records.json` are unchanged.
+
+## The Q13 records
+
+Owner decision Q13 (`amaybaum`, #1477 comment 7256896938, 2026-11-29T13:54:50Z) authorizes three records, in the
+reviewers' exact wording: F1 of `evidence/reviews-20261128/scientific-delta-final-47ab8c0d.md` at Substratum:46 (D482),
+and D-1 of `evidence/reviews-20261128/item2ii-classification-47ab8c0d/review.md` at ch06:62 and its FULL mirror (D483,
+D484), both on `tools/a1-evidence-reviews-20261128` at `7dcb315a29b9900c03b51020997438f3839ab49a`. `q13-edit-records.json`
+holds the records and `q13-trace.md` traces them. §32.2 states the additions: 474 records, 472 splices in 48 files.
+`edits.json`, `ledger.json`, the pins and the checkers are unchanged; re-pinning follows the independent review.
