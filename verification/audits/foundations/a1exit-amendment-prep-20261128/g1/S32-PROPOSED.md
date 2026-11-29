@@ -263,6 +263,51 @@ conditions of GR §8.5(b), with the analysis of the entropy-bound claim of C, ar
 records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 8 re-cut, 35 added; the ledger has 430
 splices in 48 files and 432 edit records.]
 
+**The Q7 additions.** Owner `amaybaum`, recorded at
+[#1477 comment 7254375471](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7254375471)
+(2026-11-29T10:21:04Z), "Owner decision Q7: the adjudicated correction unit, Computation:17, and disk cleanup",
+disposition quoted: "20-site correction unit, including direct mirrors | Approved in full, strictly within the
+adjudicated scope". The scope, quoted there: "the sites B to F of `review.md`; the 14 upheld entries of
+`review-s1-list.md`; Structure:377; their direct FULL mirrors. That includes re-cuts of D243 and D202/D203."
+
+The findings and wordings are those of the adjudication of the candidate `4620565c` (§32.8):
+
+| Record | Site at H | Finding |
+|---|---|---|
+| D070 | Structure:331 | `review.md` B: re-cut, only `new` changes ("finiteness and" dropped) |
+| D243 | GR:673 | `review.md` C: re-cut, only `new` changes (the list attributed to the finite OI class) |
+| D202, D203 | appendix-c:106; FULL:6263, its mirror | `review.md` D: re-cut, only `new` changes ("defined for a finite system only") |
+| D443 | Main:224 | `review.md` E (list entry 8): the heading |
+| D444–D447 | ch02:216, ch02:200; FULL:846, FULL:830, their mirrors | `review.md` F: H-count stated |
+| D448, D449 | ch03:212; FULL:1073, its mirror | list entry 1 |
+| D450, D451 | ch03:88; FULL:949, its mirror | list entry 2 |
+| D452, D453 | ch09:300; FULL:2715, its mirror | list entry 3 |
+| D454, D455 | ch14:188; FULL:3790, its mirror | list entry 4 |
+| D456 | Complexity:314 | list entry 5 |
+| D457 | Computation:278 | list entry 7 |
+| D458 | Methodology:529 | list entry 9 |
+| D459 | SM:1550 | list entry 10 |
+| D460 | Structure:473 | list entry 11 |
+| D461 | Structure:742 | list entry 12 |
+| D462 | Substratum:28 | list entry 13 |
+| D463 | Substratum:46 | list entry 14 |
+| D464 | Structure:377 | the related line of `review.md` B and list entry 2 |
+
+D443–D464 are added under new ids and join the class **added** below; D070, D202, D203 and D243 join the re-cuts and
+keep their `old`. Their `new` becomes, by sha256: D070 `2d41e281e0096c6a2814506bc44f3f8364e36a878dfe925ec2238760d73efdb6`,
+D243 `2cc1d1c2a6fb9d0cf480c2421f9cadaf50bc8b332a8c7a338b405ca18a96575b`, D202 and D203
+`3113f51021819aebba5ac346e6420fb31ed1802db6dc01f3b337a11c1d1f2050`. The edit list grows from 432 to 454 records, and
+the ledger from 430 to 452 splices in 48 files (no file added). Every new `old` occurs exactly once at H, on its
+declared line, and overlaps no other splice. Each FULL record has the `old` and `new` of its chapter record.
+
+[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record and re-cut to its finding and
+wording are in `q7-edit-records.json` and `q7-trace.md`; the plan commit carries them in `edits.json`. List entry 6,
+Computation:17, has no record: its correction lies in the sentence that carries the P vs NP claim Q7 defers, and is
+held for an owner decision. With the Q7 records, derived from the classes of the final-candidate reconciliation of
+`4620565c` and not yet re-measured by the pinned `preserve_check.py --reconcile`: 185 unchanged, 193 moved, 5 same
+bytes with a changed line, 4 withdrawn, 12 re-cut, 57 added; the ledger has 452 splices in 48 files and 454 edit
+records.]
+
 **Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
 rebuilt at H is what §32.3 (i) checks against.
@@ -279,8 +324,10 @@ class of a splice is read from its old sha256, its new bytes and the byte positi
 - **same bytes, line changed**: old and new bytes unchanged, and a merge of step 1 changed the line that carries the
   splice outside its bytes. Each is reviewed under §9 step 3 for whether its `new` text still reads correctly in the
   changed line; a change to its bytes is not authorized by G1 and needs a new owner decision;
-- **withdrawn** and **re-cut**: the G1 item 4 dispositions above, and the Q2 re-cut of D251 and D252;
-- **added**: D402, D403 and D410–D412, the Q2 records D413–D426, the Q3 records D427–D437 and the Q4 records D438–D442.
+- **withdrawn** and **re-cut**: the G1 item 4 dispositions above, the Q2 re-cut of D251 and D252, and the Q7 re-cuts
+  of D070, D202, D203 and D243;
+- **added**: D402, D403 and D410–D412, the Q2 records D413–D426, the Q3 records D427–D437, the Q4 records D438–D442
+  and the Q7 records D443–D464.
 
 No splice is in any other class. `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` models one
 changed region per file and the §31 revisions, so at H it reports drift for splices of every class but the first.
@@ -587,11 +634,12 @@ can pass. The corrected checkers are pinned in §32.10, and they differ from `4c
 
 | Reference | Claim it is attached to | Classification |
 |---|---|---|
-| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comment 7252481714 (Q5); #1477 comment 7252791074 (Q6); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
+| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comment 7252481714 (Q5); #1477 comment 7252791074 (Q6); #1477 comment 7254375471 (Q7); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
 | N1 specification, `tools/a1-evidence-reviews-20261128` at `d280fa4a563e4eb8cec6441bc5a3a8bb6be61bb8`, `evidence/reviews-20261128/n1-targeted-review-4574b621/revised-spec.md` (sha256 `d7a636aba3b76a74aaa6977a9855df8d9ec4be4879e0994b0c93891a3d0b6a99`) | The wording of §32.3 (i), of the `edits_check.py` entry of §32.6 and of the §32.10 additions | provenance: Q6 adopts the file's text, which this section reproduces; nothing here is established from the file |
 | Route assessment, #1477 comment 7243245360 | The route and the list of changes | provenance: G1 adopts the list; nothing here is established from the assessment |
 | O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |
 | Non-author H-slope classification, `tools/a1-evidence-reviews-20261128` at `d2134cd2269da0131058862cd7f8ac3fe782bf50`, `evidence/reviews-20261128/hslope-classification/` (`sites.tsv` sha256 `b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2`) | The site list of Q3 item 2 (D428–D437) | support off `main` for the site list: a gap until the classification lands on `main`, no later than the records (§A.42 item 2) |
+| Adjudication of the candidate `4620565c`, `tools/a1-evidence-reviews-20261128` at `6db06c47ee7ffcb920ef358fab81a4a56b57d6ce`, `evidence/reviews-20261128/adjudication-4620565c/` (`review.md` sha256 `c6432c3e11701f2e1fc6aea654023a967a3fe8b44c8e71fcf1f2749edcc4a733`; `review-s1-list.md` sha256 `af234b553d747a5c5fc77c9d726714b156dfb3d9ce8b2933108c3435a3aeb073`) | The site list and wordings of Q7 (D443–D464 and the re-cuts of D070, D202, D203 and D243) | support off `main` for the site list: a gap until the adjudication lands on `main`, no later than the records (§A.42 item 2) |
 | #1574, #1571 | The two deferred defects named in §32.2 | provenance |
 | Safeguard reviews (G1 item 5) on `tools/a1-evidence-reviews-20261128`, under `evidence/reviews-20261128/`: `h-check-feca0cd4.md` (`edc4860ebe90af84a8973bf8247847f456b55583`); `scientific-delta-review.md` (`9faa65498dda6e4ff512012ce5fe93d72f234485`); `regression-recheck-1468-at-feca0cd4.md` and `eh-provenance-feca0cd4.md` (`1c6acc8c2bb045cbe25c68a6cc3344d244c61c8c`); `regression-recheck-1468-final-12ee265f.md` (`d58f978c90c1c8c6b891921cbf56498624237392`); `scientific-delta-rereview-12ee265f.md` (`1c33b4864eab5b8e96e55b4b9098ad8df33b3d9d`); `sitemap-classification-a65793a0/` (`97bd77ee55143136a826a57bd5e11beea0bd269c`); `joint-review-a65793a0.md` (`c95a2807a7974b62876911d9bf7a029c5a548014`) | That the safeguards of G1 item 5 were performed on the candidates each names, with the findings that Q1–Q4 and the corrections of this section answer (§32.9) | provenance, each: no claim of this section is established from its content. The check of H is the condition of G1 item 2, recorded by the owner (#1477 comment 7243440035). The delta review and its re-review, the two #1468 re-checks, the E..H review, the site-map classification and the joint review raised the findings that the owner decisions answer; the bytes and rules that follow are in this section and in `edits.json`, and the facts of §32.2 step 1 attributed to the E..H review are re-checked from H and its merges. Each bears only on the candidate it names; the safeguards owed on the final candidate are listed in §32.9 |
 

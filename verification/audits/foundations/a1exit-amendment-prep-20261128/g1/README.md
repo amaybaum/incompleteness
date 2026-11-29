@@ -16,6 +16,8 @@ written later, on the plan branch.
   finding and to the record it is worded as.
 - `q4-edit-records.json` and `q4-trace.md`: the records of owner decision Q4 (D438–D442) and the trace of each to its
   finding and to the conditions of GR §8.5(b).
+- `q7-edit-records.json` and `q7-trace.md`: the records of owner decision Q7 (D443–D464 and the re-cuts of D070,
+  D202, D203 and D243) and the trace of each to its site in the adjudication of `4620565c`.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `edits.json` and `ledger.json`: the final edit list (432 records) and its ledger at H (430 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
@@ -165,3 +167,14 @@ Owner decision Q6 (`amaybaum`, #1477 comment 7252791074, 2026-11-29T07:57:06Z) a
 functions and changes no checker. It writes a structured result, one entry per site or finding with its clause,
 disposition and evidence, and lists the admitted dispositions and listed sites that clause (f) gives the reviewer; its
 exit status decides. Its pin in §32.10 counts once an independent review accepts these exact bytes.
+
+## The Q7 records
+
+Owner decision Q7 (`amaybaum`, #1477 comment 7254375471, 2026-11-29T10:21:04Z) approves the correction unit of the
+adjudication of `4620565c` (`evidence/reviews-20261128/adjudication-4620565c/` on `tools/a1-evidence-reviews-20261128`
+at `6db06c47ee7ffcb920ef358fab81a4a56b57d6ce`). `q7-edit-records.json` holds 22 new records (D443–D464) and the
+re-cuts of D070 (site B), D243 (site C) and D202/D203 (site D), each changing only `new`; `q7-trace.md` traces them.
+List entry 6 (Computation:17) has no record and is held for an owner decision: its correction lies in the sentence
+that carries the P vs NP claim Q7 defers. §32.2 states the additions: 454 records, 452 splices in 48 files.
+`edits.json`, `ledger.json` and the pins of §32.10 are not changed here; they are rebuilt and pinned after the
+independent review. No `.tex` or PDF is regenerated.
