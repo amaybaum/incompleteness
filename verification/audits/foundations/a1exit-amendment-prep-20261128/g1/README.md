@@ -14,6 +14,8 @@ written later, on the plan branch.
   and the trace of each to its finding of the scientific delta review.
 - `q3-edit-records.json` and `q3-trace.md`: the records of owner decision Q3 (D427–D437) and the trace of each to its
   finding and to the record it is worded as.
+- `q4-edit-records.json` and `q4-trace.md`: the records of owner decision Q4 (D438–D442) and the trace of each to its
+  finding and to the conditions of GR §8.5(b).
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `splice-classes-at-h.json`: the class of each of the 399 splices.
 - `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
@@ -127,3 +129,12 @@ line at H finds to carry the same defect, each with its direct FULL mirror (D428
 (`evidence/reviews-20261128/hslope-classification/`, `sites.tsv` sha256 `b1b28d5b…`): ch04:28, ch04:142, ch06:14,
 ch07:90 and appendix-c:239. D251/D252 keep their committed wording. `q3-edit-records.json` holds the records and
 `q3-trace.md` traces them. §32.2 states the additions: 427 records, 425 splices in 46 files.
+
+## The Q4 records
+
+Owner decision Q4 (`amaybaum`, #1477 comment 7251598127, 2026-11-29T06:01:19Z) authorizes five records for findings
+A–C of the scientific delta re-review of `12ee265f`: appendix-a:117 and its FULL mirror (D438, D439), Structure:467
+(D440) and ch14:144 and its FULL mirror (D441, D442). Each states the conditions under which GR §8.5(b) establishes the
+horizon calibration, the area-law coefficient or, for C, the entropy bound through the horizon calibration.
+`q4-edit-records.json` holds the records and `q4-trace.md` traces them. §32.2 states the additions: 432 records, 430
+splices in 48 files.

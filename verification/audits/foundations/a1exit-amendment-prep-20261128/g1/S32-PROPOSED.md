@@ -218,6 +218,37 @@ in `q3-edit-records.json` and `q3-trace.md`; the plan commit carries the records
 additions the drafting measurement below reads 187 unchanged, 195 moved, 5 same bytes with a changed line, 4
 withdrawn, 8 re-cut, 30 added; the ledger has 425 splices in 46 files and 427 edit records.]
 
+**The Q4 additions.** Owner `amaybaum`, recorded at
+[#1477 comment 7251598127](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7251598127)
+(2026-11-29T06:01:19Z), "Owner decision Q4: the delta re-review's findings A–C, its notes, and final pinning",
+disposition quoted: "A–C | Five records authorized, under the constraints above". The constraints, quoted there:
+
+> - State the precise conditions established by GR §8.5(b).
+> - Preserve the distinction between horizon calibration, the area-law coefficient and the entropy bound.
+> - Introduce no stronger scientific claims or unrelated editorial changes.
+> - Keep all five records in a separate, independently reviewable commit.
+>
+> For C specifically, verify that the qualification applies to the precise entropy-bound claim being made, rather than mechanically importing the qualification of the area-law coefficient.
+
+The findings are those of the scientific delta re-review of `12ee265f`:
+
+| Record | Site at H | Finding |
+|---|---|---|
+| D438, D439 | appendix-a:117; FULL:5566, its mirror | A: the horizon calibration (ε and ħ) with no condition; the conditions of [GR §8.5(b)] stated |
+| D440 | Structure:467 | B: the horizon calibration and the area-law coefficient "fixed" with no condition; the conditions of [GR §8.5(b)] stated |
+| D441, D442 | ch14:144; FULL:3746, its mirror | C: the entropy bound "follows" with no condition; the conditions of the horizon calibration ([GR §8.5(b)]) stated |
+
+D438–D442 are added under new ids and join the class **added** below. The edit list grows from 427 to 432 records, and
+the ledger from 425 to 430 splices in 48 files (`book/appendix-a-prediction-status.md` and
+`book/ch14-quantum-computing.md` added). Every new `old` occurs exactly once at H, on its declared line, and overlaps no
+other splice. Each FULL record has the `old` and `new` of its chapter record.
+
+[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding and to the
+conditions of GR §8.5(b), with the analysis of the entropy-bound claim of C, are in `q4-edit-records.json` and
+`q4-trace.md`; the plan commit carries the records in `edits.json`. With the Q4 additions the drafting measurement
+below reads 187 unchanged, 195 moved, 5 same bytes with a changed line, 4 withdrawn, 8 re-cut, 35 added; the ledger has
+430 splices in 48 files and 432 edit records.]
+
 **Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
 rebuilt at H is what §32.3 (i) checks against.
@@ -399,7 +430,7 @@ can pass. The corrected checkers are pinned in §32.10, and they differ from `4c
 
 | Reference | Claim it is attached to | Classification |
 |---|---|---|
-| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
+| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
 | Route assessment, #1477 comment 7243245360 | The route and the list of changes | provenance: G1 adopts the list; nothing here is established from the assessment |
 | O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |
 | Non-author H-slope classification, `tools/a1-evidence-reviews-20261128` at `d2134cd2269da0131058862cd7f8ac3fe782bf50`, `evidence/reviews-20261128/hslope-classification/` (`sites.tsv` sha256 `b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2`) | The site list of Q3 item 2 (D428–D437) | support off `main` for the site list: a gap until the classification lands on `main`, no later than the records (§A.42 item 2) |
