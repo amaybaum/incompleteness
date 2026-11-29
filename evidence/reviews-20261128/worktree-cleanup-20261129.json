@@ -1,0 +1,532 @@
+{
+ "title": "Bounded worktree cleanup under owner approval (2026-11-29)",
+ "before_free_MB": 815,
+ "after_free_MB": 13867,
+ "conditions": [
+  "clean including untracked and ignored files (git status --porcelain --ignored empty)",
+  "HEAD reachable from a remote-tracking ref",
+  "not an active helper's worktree",
+  "removed with git worktree remove (no --force); refs compared before and after: unchanged"
+ ],
+ "removed": [
+  {
+   "worktree": "coord2-agents-final-wt",
+   "head": "35e7f71bff2b7ffe3b449f42bcd000afce8c849e"
+  },
+  {
+   "worktree": "coord2-agents2-wt",
+   "head": "a969af5843526d1db4a52bdab5456fbdf29e6de7"
+  },
+  {
+   "worktree": "coord2-exec-Hwt",
+   "head": "53c6601a10419b6b333cc992474272501ab542af"
+  },
+  {
+   "worktree": "coord2-exec-ledgerwt",
+   "head": "14ac71b4b0a0c0aa2d7068d6799a73f474097060"
+  },
+  {
+   "worktree": "coord2-exec-wt",
+   "head": "14ac71b4b0a0c0aa2d7068d6799a73f474097060"
+  },
+  {
+   "worktree": "coord2-gov",
+   "head": "ea8d55f5f22239b4f500996c1b0b9eec4d6fc2ab"
+  },
+  {
+   "worktree": "coord2-pc-4c79",
+   "head": "4c79be642ca631573f06b444903be75ec4f5e2b6"
+  },
+  {
+   "worktree": "coord2-wc1-check",
+   "head": "f62b7051c783483cb063f8704132d35255885b61"
+  },
+  {
+   "worktree": "g1-amend/wt",
+   "head": "c20f1fb412815d587663f3990874422beb7692ca"
+  },
+  {
+   "worktree": "i3-wt",
+   "head": "df520f3be9f9be69059086b63347c13f24e1fcd3"
+  },
+  {
+   "worktree": "int2-wt",
+   "head": "9104bc5e910a0a5b98154f4e1b5cc3abe4d17b6c"
+  },
+  {
+   "worktree": "nv-sm-wt",
+   "head": "4fc9f7f53945c6dbdfa6c755f5d91f0af4064e04"
+  },
+  {
+   "worktree": "nv-wt",
+   "head": "ce5fd79048e6b4da490650b0a25d7da582fa3a4f"
+  },
+  {
+   "worktree": "opres-wt",
+   "head": "24702c1dcaf8e53b41d2b283643ae427ca91ee23"
+  },
+  {
+   "worktree": "p-retire/wt",
+   "head": "f45a29c3b1419041272028741c498eacfc051bcd"
+  },
+  {
+   "worktree": "p1c-wt",
+   "head": "109b9590c72a0d5d00aaa1690298bf9b3580e3c5"
+  },
+  {
+   "worktree": "p1c-wt2",
+   "head": "c45b82cf105386b86e12322de6169abac5a9ff22"
+  },
+  {
+   "worktree": "p1c-wt3",
+   "head": "8ae508c2f4d8eb48382879fdddcbeaabb3b69bd5"
+  },
+  {
+   "worktree": "p1l-wt",
+   "head": "66d1b8e9782b1d98c610541853536d0cf543f66a"
+  },
+  {
+   "worktree": "p1l-wt2",
+   "head": "8188895525cc42f195ad5adad8fedde94b5e368a"
+  },
+  {
+   "worktree": "p1l-wt3",
+   "head": "fbda5b47179dbf82d97780ac8aa136b8eb6c95ff"
+  },
+  {
+   "worktree": "p1m-wt",
+   "head": "31594967624f54ca16d922debb266b04812f96a8"
+  },
+  {
+   "worktree": "p1m-wt2",
+   "head": "e1715cdd0df6064e97e3d64719f16de4fb76c67a"
+  },
+  {
+   "worktree": "p1m-wt3",
+   "head": "5eba180d87875ceb241a48757faebebea0bb348f"
+  },
+  {
+   "worktree": "pres-wt",
+   "head": "cab267d6cd964b5536bdd985d7805a4a3220acb8"
+  },
+  {
+   "worktree": "r1483b-wt",
+   "head": "c8ac893be3665edcf5f7e0f6f7639c76c0a399b1"
+  },
+  {
+   "worktree": "r1483b-wt2",
+   "head": "e850a3629b6bad8e9f556122f74feb57593f54e8"
+  },
+  {
+   "worktree": "r1483b-wt3",
+   "head": "08b9ef9428492512d6c395da88cdc5c9bd1e6233"
+  },
+  {
+   "worktree": "r1483b-wt4",
+   "head": "de06ed6b5fda412f91f38222b277237cbb355cc8"
+  },
+  {
+   "worktree": "r1483b-wt5",
+   "head": "82c8ab60f18b4e14d9e78e524008ae0d1e45dd1b"
+  },
+  {
+   "worktree": "r1483b-wt6",
+   "head": "ec89f846f5d075818e26c051d1f0fa813c70a334"
+  },
+  {
+   "worktree": "r1483b-wt7",
+   "head": "1287ea60b33c709db61b0631fae2da53d6a2b47e"
+  },
+  {
+   "worktree": "r1483b-wt8",
+   "head": "ee6af21b5812dc7f594b110fcd94b46acfceda11"
+  },
+  {
+   "worktree": "r1483b-wt9",
+   "head": "719cfa07cc72b24a4089a9004b9d8093695c5f7e"
+  },
+  {
+   "worktree": "r6-wt",
+   "head": "a1d5bbc0e2134b37340b5ebf7b4f3764b17749b6"
+  },
+  {
+   "worktree": "rbqp-wt",
+   "head": "c8d87ff4cd9a94561bd0566b6d2fecaa5646d04a"
+  },
+  {
+   "worktree": "rbqp-wt2",
+   "head": "ee5267a79276a466f4a644d373daa5a03e107d49"
+  },
+  {
+   "worktree": "rbqp-wt3",
+   "head": "f2d88a3eaa3b1acb319801163108a2fe94f5f03d"
+  },
+  {
+   "worktree": "rbqp-wt4",
+   "head": "6d7d2240820e28dc4d01c4cb926fcaf4cc868af5"
+  },
+  {
+   "worktree": "rdp-wt",
+   "head": "7669e511c4d5473f177444bc84de09081d375dc3"
+  },
+  {
+   "worktree": "rfs-c14",
+   "head": "5265e59d0ac1a6e7344c362f2a131159a8436fdb"
+  },
+  {
+   "worktree": "rfs-c14b",
+   "head": "4012f5f7713c07f96bab8ea79113090fc464a0a8"
+  },
+  {
+   "worktree": "rfs-c14c",
+   "head": "022d750e169a9d53a034051e433441ddafc17c84"
+  },
+  {
+   "worktree": "rfs-pkg",
+   "head": "701a0ac3a6dc75f558eb594075219b7e41d65ca3"
+  },
+  {
+   "worktree": "rfs-pkg2",
+   "head": "eda3e92587009c002f5554b0eea3f315ac9d3014"
+  },
+  {
+   "worktree": "rfs-wt",
+   "head": "6bd02632ae3da89b2bb202a53ad1f8b7a884d812"
+  },
+  {
+   "worktree": "rfs-wt2",
+   "head": "ea2ee7ec04b6a11a60199c8cd257886386127336"
+  },
+  {
+   "worktree": "rfs-wt3",
+   "head": "b93f23003706d759be1cd046cf7fe2028fdfab63"
+  },
+  {
+   "worktree": "rfs-wt4",
+   "head": "49500caf4421b1fb19e62a84183845c88be79812"
+  },
+  {
+   "worktree": "rfs-wt5",
+   "head": "d32a96b98a4cdba595fcbddc710a56c9826ec787"
+  },
+  {
+   "worktree": "rfs-wt6",
+   "head": "2feb09cc9fe2402fabb31da82a45f71d9ff3a300"
+  },
+  {
+   "worktree": "rfs-wt7",
+   "head": "e68d707150a99ce492a3c36a0a13ba9aa3893b1c"
+  },
+  {
+   "worktree": "rfs-wt8",
+   "head": "f1e6f8bba175ec7ba13ba4790b381e42e22ffba3"
+  },
+  {
+   "worktree": "rfs-wt9",
+   "head": "7b1f3147a79f30ac7f828ce4946967e9f831a1b4"
+  },
+  {
+   "worktree": "rg5-wt",
+   "head": "95073878370a247f189048b55ce733edc96a8a02"
+  },
+  {
+   "worktree": "rg5-wt2",
+   "head": "4649d04744ae85846eb505f6216c60466070b419"
+  },
+  {
+   "worktree": "rg5-wt3",
+   "head": "dada0c8c72acb5d479f06f44d60f2e8dcd992d47"
+  },
+  {
+   "worktree": "rg5-wt4",
+   "head": "36a8d343a3eb94188805139bac1fafb57244e7d3"
+  },
+  {
+   "worktree": "rg5-wt5",
+   "head": "85bc9c87195713c65ebb9832ab85a6ae4b1a267b"
+  },
+  {
+   "worktree": "rg5-wt6",
+   "head": "fd3cb064a2c03e93bfa12bcceb708c8c897a494c"
+  },
+  {
+   "worktree": "ri3-wt",
+   "head": "782093473803d6e41718e564abad87c05e4a6e1a"
+  },
+  {
+   "worktree": "ri3-wt2",
+   "head": "c255d514577c269defa06a987332b10121987e11"
+  },
+  {
+   "worktree": "rln-wt",
+   "head": "8c7616f8b265506a3093565357a632ae22067be7"
+  },
+  {
+   "worktree": "rln-wt2",
+   "head": "ce746d0a96ac4d0b663b9b5df45fba17f7c67bcc"
+  },
+  {
+   "worktree": "rln-wt3",
+   "head": "9ee753c266b224e757b12a37a0ed7460663f3f93"
+  },
+  {
+   "worktree": "rln-wt4",
+   "head": "afa072e3b324c8c6da7bb004e51ddb9e71290b0b"
+  },
+  {
+   "worktree": "rln-wt5",
+   "head": "b6101f2329efbfb6ba254ce16d6a87d603d125b9"
+  },
+  {
+   "worktree": "rnu-wt",
+   "head": "f87afd0464aa9133035c53c821728c5bdbb169e8"
+  },
+  {
+   "worktree": "rnu-wt2",
+   "head": "8746e3822512d06d03bf46a079207cab73269f64"
+  },
+  {
+   "worktree": "rnu-wt3",
+   "head": "53c25c0dbe37ec649a95400dd9958b0ee9b0771e"
+  },
+  {
+   "worktree": "rnu-wt4",
+   "head": "2572854bb06e243237644e79be7e8bc3f938c710"
+  },
+  {
+   "worktree": "rnu-wt5",
+   "head": "d2ddb3cb28bb7abd6bc099ded221bec5ca9af8e3"
+  },
+  {
+   "worktree": "rnu-wt6",
+   "head": "ef25e3bf22920b53519f7a12563d9d985865e5d6"
+  },
+  {
+   "worktree": "rnu-wt7",
+   "head": "51f37fddc40ad9cd8b13ca81fbd122baada1aa34"
+  },
+  {
+   "worktree": "rnu-wt8",
+   "head": "fa054c24ad5664ab8323e5a15f5e3614fec43f4a"
+  },
+  {
+   "worktree": "rnv-wt",
+   "head": "f54a0710cbfc4bdafa9e579c6e876432b27754bc"
+  },
+  {
+   "worktree": "ro2-wt",
+   "head": "602582e6a6ddd117416336e0f2950fa18d008138"
+  },
+  {
+   "worktree": "ro2-wt2",
+   "head": "89904ba440247395aa3ecb8413ed05a1b3c86523"
+  },
+  {
+   "worktree": "ro2-wt3",
+   "head": "b8e1e999bfb845630c5b88bdcf5c4e8ef0ca0981"
+  },
+  {
+   "worktree": "ro2-wt4",
+   "head": "93b41542d92e1ae7c74dd298acc67151493eec52"
+  },
+  {
+   "worktree": "rop-wt",
+   "head": "5a6b2a80b9e433186967d4889ac69b2d1924557c"
+  },
+  {
+   "worktree": "rop-wt2",
+   "head": "249826792fa60e2e9101f37dc8515e0663917ce2"
+  },
+  {
+   "worktree": "rt-wt",
+   "head": "63f0622414ec559ea91b10fe537a78c95f9bcd4e"
+  },
+  {
+   "worktree": "rt24-1495",
+   "head": "067d551db694fdf396711bf12e7540a0a7e04ba3"
+  },
+  {
+   "worktree": "rt24-7eb1ac59",
+   "head": "7eb1ac59363ae330aee14c95257bb927b54938c3"
+  },
+  {
+   "worktree": "rt24-9da64a36",
+   "head": "9da64a3697b47fbd17050a54250b7a8127103661"
+  },
+  {
+   "worktree": "rt24-d74627b77",
+   "head": "74627b77111b1c26242540bf05d5485e21312bb6"
+  },
+  {
+   "worktree": "rt24-d902c1c83",
+   "head": "902c1c83d4a17162a2c36976119db41b7febd9ec"
+  },
+  {
+   "worktree": "rt24-p2",
+   "head": "9da64a3697b47fbd17050a54250b7a8127103661"
+  },
+  {
+   "worktree": "rt24-p2b",
+   "head": "98e55009428fb32c87a1f2f8ea6fcaf2427a7ae2"
+  },
+  {
+   "worktree": "rt24-wt",
+   "head": "df6da1c6101e811acdc7952d5748aff57028e8ed"
+  },
+  {
+   "worktree": "s1-wt",
+   "head": "8b478284694a049a87b28d46e85ab823a9212df4"
+  },
+  {
+   "worktree": "s1-wt-def",
+   "head": "067d551db694fdf396711bf12e7540a0a7e04ba3"
+  },
+  {
+   "worktree": "s1-wt-iface",
+   "head": "902c1c83d4a17162a2c36976119db41b7febd9ec"
+  },
+  {
+   "worktree": "s1-wt-p2",
+   "head": "98e55009428fb32c87a1f2f8ea6fcaf2427a7ae2"
+  },
+  {
+   "worktree": "s1-wt-prior",
+   "head": "74627b77111b1c26242540bf05d5485e21312bb6"
+  },
+  {
+   "worktree": "s2p2-wt",
+   "head": "3269772a35df67967895aac6ec47209ff2113298"
+  },
+  {
+   "worktree": "s2p3-wt",
+   "head": "c7a16eb1195d0f5a8d417cc708dab50e83198965"
+  },
+  {
+   "worktree": "s2p4-wt",
+   "head": "d02be567be68a1d7ed92a36aad0ec393152b82a9"
+  },
+  {
+   "worktree": "s3-wt",
+   "head": "2572854bb06e243237644e79be7e8bc3f938c710"
+  },
+  {
+   "worktree": "s3-wt2",
+   "head": "36fef943769960d4194f5f100548e2f700efc472"
+  },
+  {
+   "worktree": "s3-wt3",
+   "head": "81bb20bc1dfe9b855db77899ed3c596a7708a297"
+  },
+  {
+   "worktree": "s3-wt4",
+   "head": "b9d8ce76123a92206c9df526dea0980d6ccad8ba"
+  },
+  {
+   "worktree": "s4p2-wt",
+   "head": "cd3672fa84debff38ad553d0545829aa5e6793e7"
+  },
+  {
+   "worktree": "s4p3-wt",
+   "head": "462400537bb27f0f3692745d407eee6fbff1f91f"
+  },
+  {
+   "worktree": "s4p4-wt",
+   "head": "f9e564ea6e7878ce8646f5d2c85fa73d45073f90"
+  },
+  {
+   "worktree": "v1-fixture/wt",
+   "head": "e9d75a323dee65ce62a67562be78f2cf6bc97f9a"
+  },
+  {
+   "worktree": "v1-fixture/wt-9f7a",
+   "head": "9f7a4ed90928349c21564a5c68b4451ad37166d6"
+  },
+  {
+   "worktree": "v5-engine/wt",
+   "head": "67a38b20c8078fefb5a5d3e2dc90a6683f131171"
+  },
+  {
+   "worktree": "w1477-ci",
+   "head": "dcbbe226e6275c29c48d5b87955c6cc42e288a18"
+  },
+  {
+   "worktree": "w1477-pstar",
+   "head": "55544cc36dee5b7dd5b9079c0f03be24b74c137f"
+  },
+  {
+   "worktree": "w1477-tree-base2",
+   "head": "97070c986c28f7ff8a443cbda5890c1694dd76dd"
+  }
+ ],
+ "skipped": [
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "coord2-agents-wt",
+   "head": "0dba9faf3b0d82e450f3457c7144d68d5f3d3e68"
+  },
+  {
+   "reason": "st=4 onremote=yes locked=no",
+   "worktree": "coord2-impl-wt",
+   "head": "4f4a9d58fd0bf41289a4904c9b39c00c711c9093"
+  },
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "r1483b-wt10",
+   "head": "fb524cacf56d41809405bbe1752617050e141b7b"
+  },
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "s2-wt",
+   "head": "c8d87ff4cd9a94561bd0566b6d2fecaa5646d04a"
+  },
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "s4-wt",
+   "head": "88b21a32715d70396b8b1f337a1ee63fd8f680ad"
+  },
+  {
+   "reason": "st=3 onremote=yes locked=no",
+   "worktree": "v6-engine/wt",
+   "head": "bbe708dd339233d0206040ef0c52ad7f864bef24"
+  },
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "v7-a13/wt",
+   "head": "9433c2d2ff317d808a2d63aaf8cba1308040e6a8"
+  },
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "v7-text/wt",
+   "head": "7715e9e2058d8418b0c8dc00d4c64182125a4535"
+  },
+  {
+   "reason": "st=2 onremote=yes locked=no",
+   "worktree": "v8-engine/wt",
+   "head": "84c80119759af995e80ccf6e37e814ef4b8771fc"
+  },
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "w1477-wt",
+   "head": "565965f18b94f6c0ad90af647de4696071bd4ead"
+  },
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "w1477-wt2",
+   "head": "55544cc36dee5b7dd5b9079c0f03be24b74c137f"
+  },
+  {
+   "reason": "st=1 onremote=yes locked=no",
+   "worktree": "w1483-wt",
+   "head": "fb524cacf56d41809405bbe1752617050e141b7b"
+  }
+ ],
+ "kept_not_candidates": [
+  "v6-engine/mwt (clean, HEAD d4d0390a only local)",
+  "a11-wt, r-audit/wt-test, rt24-simA, rt24-simB, w1477-t0 (uncommitted changes)",
+  "vf-471 clone and worktree (active verification)"
+ ],
+ "untouched_by_owner_decision": [
+  "26 reviewer rebuilt text trees (about 185 MB)",
+  "about 31 GB of suspended verification-tool artifacts, deferred to #1638"
+ ]
+}

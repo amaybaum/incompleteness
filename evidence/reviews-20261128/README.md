@@ -80,3 +80,6 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | scientific-delta-final-47ab8c0d.md | `be7f3692fc78b10958f0260795e6c1fda72de78512e819c925e002b1c887d337` | `5623f67ee684163cc7159d0ebd257745b4d96a29df2d1b9d8da240ee100db1c0` |
 | item2ii-classification-47ab8c0d/review.md | `edd2a0bd6002cb8dd2e67bcd7a33ebb70558c7d95035e6e1776aa57ea1ecbf4c` | `c91387e4c36d0defbc39ede085917a51bcdac37b91443f23c6ce818c210e1929` |
 | item2ii-classification-47ab8c0d/classification.json | `7c289d69dac0cac5616f6ad7c7ed8a10105201367dff38cac9b9cf936984181f` | `7c289d69dac0cac5616f6ad7c7ed8a10105201367dff38cac9b9cf936984181f` |
+| q13-review-cc56f363.md | `9b9a6b19a92a6b6ec719e847b72a25f5a51f07e8107c092205c133073ade0bf5` | `9b9a6b19a92a6b6ec719e847b72a25f5a51f07e8107c092205c133073ade0bf5` |
+| worktree-cleanup-20261129.json | `0afee1ed8ab312f602cafb3a79291c1fb3cb7f09ce47d6dd551a2fabec27aa7c` | `0afee1ed8ab312f602cafb3a79291c1fb3cb7f09ce47d6dd551a2fabec27aa7c` |
+| instruction-compliance-deviations.md | `699a20699d13d4fd38154c0c473473f27c4851902566fff6cffe5cbc5ba38913` | `699a20699d13d4fd38154c0c473473f27c4851902566fff6cffe5cbc5ba38913` |
