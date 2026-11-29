@@ -185,6 +185,39 @@ chapter record.
 [DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding and wording are
 in `q2-edit-records.json` and `q2-trace.md`; the plan commit carries the records in `edits.json`.]
 
+**The Q3 additions.** Owner `amaybaum`, recorded at
+[#1477 comment 7250499138](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7250499138)
+(2026-11-29T04:11:05Z), "Owner decision Q3: three items raised while drafting Q2", answers quoted:
+
+> 1. Juno:244: "Authorize". Option text: "One record worded as D418, traced to delta finding 1, in its own commit, covered by the delta re-review."
+>
+> 2. Further H-slope-only sites: "Bounded sweep". Option text: "A non-author classifies every H-slope line at H first; records worded as D420–D426 only where it finds the same defect, chapter plus direct FULL mirror."
+>
+> 3. The D251/D252 wording: "Keep committed". Option text: "No further change."
+
+The sites of item 2 are the ten lines of the non-author classification of every H-slope line at H
+(`d2134cd2269da0131058862cd7f8ac3fe782bf50`, `sites.tsv` sha256
+`b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2`; §32.8):
+
+| Record | Site at H | Finding |
+|---|---|---|
+| D427 | Juno:244 | delta finding 1, Q3 item 1: "hold for every bijection", worded as D418 |
+| D428, D429 | ch04:28; FULL:1132, its mirror | delta finding 2, Q3 item 2: H-count through [GR §8.5(b)], worded as D420–D426 |
+| D430, D431 | ch04:142; FULL:1246, its mirror | delta finding 2, Q3 item 2 |
+| D432, D433 | ch06:14; FULL:1525, its mirror | delta finding 2, Q3 item 2 |
+| D434, D435 | ch07:90; FULL:1955, its mirror | delta finding 2, Q3 item 2 |
+| D436, D437 | appendix-c:239; FULL:6396, its mirror | delta finding 2, Q3 item 2 |
+
+D427–D437 are added under new ids and join the class **added** below; D251 and D252 keep the `new` stated above. The
+edit list grows from 416 to 427 records, and the ledger from 414 to 425 splices in 46 files
+(`book/ch06-matter-content.md` added). Every new `old` occurs exactly once at H, on its declared line, and overlaps no
+other splice. Each FULL record has the `old` and `new` of its chapter record.
+
+[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding and wording are
+in `q3-edit-records.json` and `q3-trace.md`; the plan commit carries the records in `edits.json`. With the Q3
+additions the drafting measurement below reads 187 unchanged, 195 moved, 5 same bytes with a changed line, 4
+withdrawn, 8 re-cut, 30 added; the ledger has 425 splices in 46 files and 427 edit records.]
+
 **Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
 rebuilt at H is what §32.3 (i) checks against.
@@ -366,9 +399,10 @@ can pass. The corrected checkers are pinned in §32.10, and they differ from `4c
 
 | Reference | Claim it is attached to | Classification |
 |---|---|---|
-| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
+| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
 | Route assessment, #1477 comment 7243245360 | The route and the list of changes | provenance: G1 adopts the list; nothing here is established from the assessment |
 | O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |
+| Non-author H-slope classification, `tools/a1-evidence-reviews-20261128` at `d2134cd2269da0131058862cd7f8ac3fe782bf50`, `evidence/reviews-20261128/hslope-classification/` (`sites.tsv` sha256 `b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2`) | The site list of Q3 item 2 (D428–D437) | support off `main` for the site list: a gap until the classification lands on `main`, no later than the records (§A.42 item 2) |
 | #1574, #1571 | The two deferred defects named in §32.2 | provenance |
 
 ### 32.9 Verification status (§A.46 item 4)

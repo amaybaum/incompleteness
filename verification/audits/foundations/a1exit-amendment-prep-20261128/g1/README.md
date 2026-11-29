@@ -12,6 +12,8 @@ written later, on the plan branch.
 - `stale-edit-records.json`: the 17 edit records of G1 item 4 at H.
 - `q2-edit-records.json` and `q2-trace.md`: the records of owner decision Q2 (D413–D426 and the D251/D252 re-cut)
   and the trace of each to its finding of the scientific delta review.
+- `q3-edit-records.json` and `q3-trace.md`: the records of owner decision Q3 (D427–D437) and the trace of each to its
+  finding and to the record it is worded as.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `splice-classes-at-h.json`: the class of each of the 399 splices.
 - `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
@@ -114,4 +116,14 @@ scientific delta review. It authorizes new records at the four "hold for every b
 H-count condition through [GR §8.5(b)] at the seven sites of finding 2 (D420–D426), and a re-cut of D251/D252's `new`
 to a finite-substratum scoping. `q2-edit-records.json` holds them and `q2-trace.md` traces each record to its finding
 and its wording. §32.2 states the additions: 416 records, 414 splices in 45 files. Juno:244, ch06:14 (FULL:1525) and
-appendix-c:239 (FULL:6396), which `q2-trace.md` reports, are not covered and await a separate owner disposition.
+appendix-c:239 (FULL:6396), which `q2-trace.md` reports, are not covered by Q2; Q3 disposes of them.
+
+## The Q3 records
+
+Owner decision Q3 (`amaybaum`, #1477 comment 7250499138, 2026-11-29T04:11:05Z) authorizes one record at Juno:244,
+worded as D418 (D427), and records worded as D420–D426 at the sites that a non-author classification of every H-slope
+line at H finds to carry the same defect, each with its direct FULL mirror (D428–D437). The classification is on
+`tools/a1-evidence-reviews-20261128` at `d2134cd2269da0131058862cd7f8ac3fe782bf50`
+(`evidence/reviews-20261128/hslope-classification/`, `sites.tsv` sha256 `b1b28d5b…`): ch04:28, ch04:142, ch06:14,
+ch07:90 and appendix-c:239. D251/D252 keep their committed wording. `q3-edit-records.json` holds the records and
+`q3-trace.md` traces them. §32.2 states the additions: 427 records, 425 splices in 46 files.
