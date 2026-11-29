@@ -1,0 +1,478 @@
+{
+ "scope": "X = feca0cd4 + 458 records of edits.json @1ab6fa73 (sha256 75d22aef92cd7e220672ba601ff35f25b437da93963d47f461a0ab3dc731e7fe)",
+ "sites": [
+  {
+   "file": "papers/Computation.md",
+   "line_X": 17,
+   "line_H": 17,
+   "quote": "On the P vs NP question the framework is silent, and for a finite substratum *structurally silent*",
+   "quote_at_H": false,
+   "class": "SCOPED",
+   "note": "D465 (Q8). Structural claim and its reason both carry the finite scope; general silence kept unconditional."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 29,
+   "line_H": 29,
+   "quote": "On the internal structure — including the P vs NP question — the framework is silent in a precise sense developed here.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "'silent' only; the 'precise sense' points to §5, which in X is 'silent, and for a finite substratum structurally silent'. Q8 review concurs."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 31,
+   "line_H": 31,
+   "quote": "§6 examines why no obvious bridging axiom is available.",
+   "quote_at_H": true,
+   "class": "SCOPED-BY-REFERENCE",
+   "note": "Section map pointing to §6, whose governing sentence (:220) is finite-scoped and calls the existence of a principled bridge open. Hedged ('no obvious')."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 152,
+   "line_H": 152,
+   "quote": "It is silent on the internal structure of complexity classes inside that boundary.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "Subject is the BQP theorem; no axiom-type claim."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 160,
+   "line_H": 160,
+   "quote": "The framework's commitments do not entail either P = NP or P ≠ NP.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "Neutrality, supported by the two-case BQP-ceiling argument (§5.2), no finiteness premise. Ruling (c) treats §5.2-§5.3 as the general-silence support. Observation (A1-independent): 'do not entail' is literally stronger than the case analysis, which shows compatibility of the ceiling with either answer."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 166,
+   "line_H": 166,
+   "quote": "The conditional ceiling is compatible with either answer to P vs NP.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": ""
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 172,
+   "line_H": 172,
+   "quote": "The framework is uncommitted on P vs NP, and a mathematical proof of either answer would leave the framework's empirical predictions unchanged.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "physics-invariance relative to the BQP ceiling."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 174,
+   "line_H": 174,
+   "quote": "### 5.4 The silence is structural, not stipulative",
+   "quote_at_H": true,
+   "class": "SCOPED-BY-REFERENCE",
+   "note": "Heading; §5.4's argument (:178) and conclusion (:180) both open 'For a finite substratum'. Confirms Q10/ruling (c)."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 176,
+   "line_H": 176,
+   "quote": "The resulting bound leaves the relation of P and NP open.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": ""
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 178,
+   "line_H": 178,
+   "quote": "For a finite substratum, the framework's axiomatic content concerns finite physical structures",
+   "quote_at_H": true,
+   "class": "SCOPED",
+   "note": "At H already."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 180,
+   "line_H": 180,
+   "quote": "For a finite substratum, the framework's silence on P vs NP is therefore not a chosen agnosticism",
+   "quote_at_H": false,
+   "class": "SCOPED",
+   "note": "D466 (Q8)."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 182,
+   "line_H": 182,
+   "quote": "The framework is silent on asymptotic P vs NP because the question lives in the mathematical access mode (Methodology §17 in its sharpened form)",
+   "quote_at_H": true,
+   "class": "SCOPED-BY-REFERENCE",
+   "note": "Paragraph opens 'A finite substratum — one with finitely many tokens at any moment — sits naturally with resource-bounded complexity theory' and the preceding sentence reads 'in a finite substratum'; it is the 'positive complement' to the finite-scoped §5.4 silence. Borderline under item 4: it gives a structural cause for 'silent' without finite scope in its own sentence. Separate, A1-independent: Methodology §17 contains no 'access mode' content (no 'access mode' anywhere in Methodology at H or X)."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 196,
+   "line_H": 196,
+   "quote": "Its relation to the model's BQP boundary depends on complexity-class containments outside the theorem",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": ""
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 204,
+   "line_H": 204,
+   "quote": "the OI framework's structural silence on P vs NP is the principled version of this same observation",
+   "quote_at_H": true,
+   "class": "SCOPED-BY-REFERENCE (noun phrase) / DISPUTED (clause)",
+   "note": "The noun phrase names the §5.4 result, which is finite-scoped: confirmed as by-reference. But the same sentence asserts in its own voice 'Aaronson posits P ≠ NP as a physical principle rather than deriving it from physical axioms, because the latter cannot deliver it' -- an unscoped non-derivability claim about physical axioms, two subsections (§5.5 between) from §5.4, so not 'immediately adjacent'. Same family as Computation:17. Ruling (c) addressed only the noun phrase."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 206,
+   "line_H": 206,
+   "quote": "The framework declines to stipulate, on grounds that the stipulation is not derivable from physical-substrate axioms.",
+   "quote_at_H": true,
+   "class": "DEFECT",
+   "note": "NEW. Unscoped non-derivability claim about physical-substrate axioms; its only support is the finite-substratum argument of §5.4/§6; §5.5 intervenes; no ruling covers it."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 212,
+   "line_H": 212,
+   "quote": "It is natural to ask what additional axiom would close the gap between physical-substrate content and asymptotic complexity-class content.",
+   "quote_at_H": true,
+   "class": "SCOPED-BY-REFERENCE",
+   "note": "§6 opener; governed by :220's finite-scoped common-feature sentence in the same short section."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 218,
+   "line_H": 218,
+   "quote": "it is posited as a principle rather than derived from physics axioms precisely because the latter cannot deliver it.",
+   "quote_at_H": true,
+   "class": "SCOPED-BY-REFERENCE",
+   "note": "Immediately followed by :220 ('the bridge from \"finite physical structure at each moment\" ...'). Strength issue, A1-independent: 'cannot deliver' exceeds :220's 'is itself an open methodological question' -- the same separable point ruling (c) assigned to a separate Issue for the abstract."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 220,
+   "line_H": 220,
+   "quote": "the bridge from \"finite physical structure at each moment\" to \"asymptotic algorithmic complexity over all input sizes\" requires content that the standard repertoire of physical axioms does not contain",
+   "quote_at_H": true,
+   "class": "SCOPED",
+   "note": "Self-scoped (Q8 review concurs). Closing stance 'internal complexity-class structure (including P vs NP) is the domain of mathematical complexity theory rather than of physical foundations' is SCOPED-BY-REFERENCE to this sentence."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 226,
+   "line_H": 226,
+   "quote": "The previous section's negative result — that physical-substrate axioms do not bridge to asymptotic complexity content — should not be read as foreclosing all framework-relative complexity-theoretic content.",
+   "quote_at_H": true,
+   "class": "DEFECT",
+   "note": "NEW. Paper twin of KNOWN ch14:206: restates §6 as an unqualified 'negative result' that physical-substrate axioms do not bridge to asymptotic complexity content. Same adjacency as ch14:206 (first sentence of the next section). Also stronger than §6's own 'open methodological question' (A1-independent strength point)."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 258,
+   "line_H": 258,
+   "quote": "not by attempting to bridge to universal questions like P vs NP",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "Methodological choice, no non-entailment claim."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 277,
+   "line_H": 277,
+   "quote": "P vs NP and whether NP is contained in BQP remain open under the model.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": ""
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 278,
+   "line_H": 278,
+   "quote": "Universal complexity-theoretic claims that would require bridging physical-substrate axioms to asymptotic-algorithmic content. The bridge does not appear achievable from physical-substrate axioms alone.",
+   "quote_at_H": false,
+   "class": "DEFECT",
+   "note": "NEW, created by record D457 (Q7). At H the bullet read 'bridging finite-physical-structure axioms', which carried the finite premise; D457 replaced it by 'physical-substrate axioms', so in X both sentences state the non-bridging assessment for physical-substrate axioms without finite scope. The first sentence alone (a 'does not establish' item) is general; the second is the structural assessment. The Q7 review's ground for D457 ('No argument in those passages uses finiteness') conflicts with ruling (c): the bridge argument (§5.4, §6:220) is the finite one. Contrast D454 at ch14:188, which kept finiteness and scoped it."
+  },
+  {
+   "file": "papers/Computation.md",
+   "line_X": 286,
+   "line_H": 286,
+   "quote": "standard complexity theory's content is about the internal structure of classes inside that ceiling",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "Division of labour."
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 22,
+   "line_H": 22,
+   "quote": "Section 14.8 discusses the compatibility of the conditional BQP ceiling with either answer to P vs NP",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "",
+   "FULL_mirror_line_X": [
+    3626
+   ],
+   "FULL_mirror_line_H": [
+    3624
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 154,
+   "line_H": 154,
+   "quote": "The framework's content does not address whether the strict inclusion holds",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "BPP vs BQP; not structural.",
+   "FULL_mirror_line_X": [
+    3758
+   ],
+   "FULL_mirror_line_H": [
+    3756
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 170,
+   "line_H": 170,
+   "quote": "the framework's structural commitments are consistent with either answer to the P vs NP question",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "Neutrality.",
+   "FULL_mirror_line_X": [
+    3774
+   ],
+   "FULL_mirror_line_H": [
+    3772
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 174,
+   "line_H": 174,
+   "quote": "The framework's commitments do not entail either P = NP or P ≠ NP.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "As Computation:160.",
+   "FULL_mirror_line_X": [
+    3778
+   ],
+   "FULL_mirror_line_H": [
+    3776
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 180,
+   "line_H": 180,
+   "quote": "The conditional BQP ceiling is compatible with either answer to P vs NP.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "",
+   "FULL_mirror_line_X": [
+    3784
+   ],
+   "FULL_mirror_line_H": [
+    3782
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 182,
+   "line_H": 182,
+   "quote": "The framework is uncommitted on P vs NP",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "",
+   "FULL_mirror_line_X": [
+    3786
+   ],
+   "FULL_mirror_line_H": [
+    3784
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 184,
+   "line_H": 184,
+   "quote": "**The silence is structural, not stipulative.**",
+   "quote_at_H": true,
+   "class": "SCOPED-BY-REFERENCE",
+   "note": "Paragraph lead; argument and conclusion in the paragraph are finite-scoped. Confirms Q10.",
+   "FULL_mirror_line_X": [
+    3788
+   ],
+   "FULL_mirror_line_H": [
+    3786
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 184,
+   "line_H": 184,
+   "quote": "They do not deliver content of the type required to bear on internal complexity-class structure.",
+   "quote_at_H": true,
+   "class": "DEFECT (KNOWN)",
+   "note": "KNOWN-3 (Q10). Note for the writer's review: the preceding sentence '... deliver content of one specific type: they characterize the boundary structure between substrate and embedded observer' carries the exclusive axiom-type premise of the same claim; a correction should cover the pair.",
+   "FULL_mirror_line_X": [
+    3788
+   ],
+   "FULL_mirror_line_H": [
+    3786
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 184,
+   "line_H": 184,
+   "quote": "For a finite substratum, the framework's silence on P vs NP is therefore not a chosen agnosticism",
+   "quote_at_H": false,
+   "class": "SCOPED",
+   "note": "D467 (Q8); with 'for a finite substratum, the framework's axiomatic content concerns finite physical structures' (H).",
+   "FULL_mirror_line_X": [
+    3788
+   ],
+   "FULL_mirror_line_H": [
+    3786
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 186,
+   "line_H": 186,
+   "quote": "and is zero at the P vs NP boundary, where neither answer constitutes empirical evidence about the framework's commitments",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "No 'cannot deliver' clause here (unlike Computation:204).",
+   "FULL_mirror_line_X": [
+    3790
+   ],
+   "FULL_mirror_line_H": [
+    3788
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 188,
+   "line_H": 188,
+   "quote": "the framework's axiom content (physical substrate, finite at each moment for a finite substratum)",
+   "quote_at_H": false,
+   "class": "SCOPED",
+   "note": "D454 (Q7). 'posited as a principle rather than derived from physics axioms because the latter cannot deliver it' and the closing stance are SCOPED-BY-REFERENCE to the paragraph's 'bridge from \"finite physical structure at each moment\"' sentence; 'cannot deliver' carries the same A1-independent strength point as Computation:218.",
+   "FULL_mirror_line_X": [
+    3792
+   ],
+   "FULL_mirror_line_H": [
+    3790
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 190,
+   "line_H": 190,
+   "quote": "A proof strategy for P ≠ NP that runs through the BQP characterization theorem cannot work, because the framework's commitments are equally compatible with either answer.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "Rests on neutrality.",
+   "FULL_mirror_line_X": [
+    3794
+   ],
+   "FULL_mirror_line_H": [
+    3792
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 202,
+   "line_H": 202,
+   "quote": "The model's efficient computation bound is compatible with either answer to P vs NP.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "",
+   "FULL_mirror_line_X": [
+    3806
+   ],
+   "FULL_mirror_line_H": [
+    3804
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 206,
+   "line_H": 206,
+   "quote": "The structural-silence result of §14.8 identifies a negative content: physical-substrate axioms do not bridge to asymptotic complexity-class content.",
+   "quote_at_H": true,
+   "class": "DEFECT (KNOWN)",
+   "note": "KNOWN-1 (Q10).",
+   "FULL_mirror_line_X": [
+    3810
+   ],
+   "FULL_mirror_line_H": [
+    3808
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 238,
+   "line_H": 238,
+   "quote": "not by attempting to bridge to universal questions like P vs NP",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "",
+   "FULL_mirror_line_X": [
+    3842
+   ],
+   "FULL_mirror_line_H": [
+    3840
+   ]
+  },
+  {
+   "file": "book/ch14-quantum-computing.md",
+   "line_X": 254,
+   "line_H": 254,
+   "quote": "*Framework neutrality on P vs NP* (§14.8): the conditional ceiling is compatible with either answer.",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "",
+   "FULL_mirror_line_X": [
+    3858
+   ],
+   "FULL_mirror_line_H": [
+    3856
+   ]
+  },
+  {
+   "file": "book/README.md",
+   "line_X": 82,
+   "line_H": 82,
+   "quote": "§14.8 develops the framework's structural silence on the P vs NP question — neutrality between both answers, axiom-type analysis of why the silence is structural rather than stipulative",
+   "quote_at_H": true,
+   "class": "DEFECT (KNOWN)",
+   "note": "KNOWN-2 (Q10). Also the clearest item-4 conflation: 'structural silence' glossed as 'neutrality between both answers'."
+  },
+  {
+   "file": "papers/Complexity.md",
+   "line_X": 298,
+   "line_H": 298,
+   "quote": "and the framework's position on the P vs NP question",
+   "quote_at_H": true,
+   "class": "GENERAL-SILENCE",
+   "note": "Pointer only."
+  }
+ ],
+ "counts_chapter_and_paper_sites": {
+  "SCOPED": 6,
+  "GENERAL-SILENCE": 22,
+  "SCOPED-BY-REFERENCE": 7,
+  "DEFECT": 3,
+  "DEFECT (KNOWN)": 3
+ },
+ "FULL_mirrors": "every ch14 site has exactly one byte-identical FULL line (listed); FULL inherits the chapter classification"
+}

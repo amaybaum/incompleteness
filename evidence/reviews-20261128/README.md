@@ -72,3 +72,5 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | issue-create-1639-20261129/sent-title.txt | `fa3d2441f71eeb5b5e9fff526c1065af9a7b7f1ac15ebb92b0b61c94637c934a` | `fa3d2441f71eeb5b5e9fff526c1065af9a7b7f1ac15ebb92b0b61c94637c934a` |
 | issue-create-1639-20261129/stored-body.md | `ee6514266c9c67069edc63e12e99d76c7d43592df70027a9104f55341f116922` | `ee6514266c9c67069edc63e12e99d76c7d43592df70027a9104f55341f116922` |
 | q8-records-review-f68aac32.md | `5de7acb1d43e1a13f229d3f2bf1d0a955b57c533c23b7ba0d0dface9972458c9` | `5de7acb1d43e1a13f229d3f2bf1d0a955b57c533c23b7ba0d0dface9972458c9` |
+| structural-silence-sweep-1ab6fa73/review.md | `4b04a563ca2e5cfbd0422c458f0f082d946f0fb984a090919cf26c4489635b52` | `4b04a563ca2e5cfbd0422c458f0f082d946f0fb984a090919cf26c4489635b52` |
+| structural-silence-sweep-1ab6fa73/classification.json | `843c841df05cd9d6faa6674609f7ec35056da6101522d8ccda74e47b7ea9d39e` | `843c841df05cd9d6faa6674609f7ec35056da6101522d8ccda74e47b7ea9d39e` |
