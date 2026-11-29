@@ -198,6 +198,26 @@
    "result_json_sha256": "ee9df8d18ef7ff079a8ac91cebc316a15cdfc3d342d6ec0a8f9bd37b58e57356",
    "required": "PASS",
    "verdict": "PASS"
+  },
+  {
+   "check": "guards_check --predict X",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/guards_check.py --predict <X> --result-json gc-predict.json",
+   "exit_status": 0,
+   "output_sha256": "6090c7ba1cc79d0a32c46649b3904bd631c80854406fc7b94b7bc0e426ceffb1",
+   "result_json_sha256": "f570899fb0bc8cd765d293c74cb2f1fdeb1ba995ca2984ba6f9f547129a9bb8a",
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "48 files edited, 10 TeX rebuilt, 7 fingerprints re-affirmed, record directory copied, SC-42 comparisons PASS; the output and result name the local path of X, so their digests are environment-specific"
+  },
+  {
+   "check": "preserve_check --tree X --mutants",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree <X> --mutants --result-json pc-tree-mutants.json",
+   "exit_status": 0,
+   "output_sha256": "4f9aa7d1120b3b1e65ef87df8de7e0d8e666a6aba471e6c30fad72f11595536d",
+   "result_json_sha256": "a4503d07f811191f4738cd2907380c52992dfee216783926c1138354c45c779c",
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "candidate 0 findings; scope assertions 46 present, 25 absent, 0 findings; every tree mutant fails as required"
   }
  ]
 }
