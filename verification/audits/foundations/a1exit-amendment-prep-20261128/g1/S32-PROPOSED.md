@@ -308,6 +308,30 @@ held for an owner decision. With the Q7 records, derived from the classes of the
 bytes with a changed line, 4 withdrawn, 12 re-cut, 57 added; the ledger has 452 splices in 48 files and 454 edit
 records.]
 
+**The Q8 additions.** Owner `amaybaum`, recorded at
+[#1477 comment 7254756550](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7254756550)
+(2026-11-29T10:55:10Z), "Owner decision Q8: Computation:17, and the review's notes N1 and N2", decision quoted:
+"Approved: Computation:17 combined correction plus the three companion records; N1 leave as adjudicated; N2 defer to a
+separate Issue."
+
+The finding and wordings are those of ruling (c) of the independent review of the Q7 correction unit at `486ce9eb`:
+
+| Record | Site at H | Finding |
+|---|---|---|
+| D465 | Computation:17 | ruling (c): the combined correction (silence kept; the structural claim and its reason scoped to a finite substratum) |
+| D466 | Computation:180 | ruling (c): companion, the conclusion scoped to a finite substratum |
+| D467, D468 | ch14:184; FULL:3786, its mirror | ruling (c): companion, the same replacement |
+
+D465–D468 are added under new ids and join the class **added** below. The edit list grows from 454 to 458 records, and
+the ledger from 452 to 456 splices in 48 files (no file added). Every new `old` occurs exactly once at H, on its
+declared line, and overlaps no other splice. The FULL record has the `old` and `new` of its chapter record. The
+abstract's "cannot principled-ly supply" is not changed.
+
+[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to the ruling are in
+`q8-edit-records.json` and `q8-trace.md`. With the Q8 records, derived as for Q7 and not yet re-measured by the pinned
+`preserve_check.py --reconcile`: 185 unchanged, 193 moved, 5 same bytes with a changed line, 4 withdrawn, 12 re-cut,
+61 added; the ledger has 456 splices in 48 files and 458 edit records.]
+
 **Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
 rebuilt at H is what §32.3 (i) checks against.
@@ -326,8 +350,8 @@ class of a splice is read from its old sha256, its new bytes and the byte positi
   changed line; a change to its bytes is not authorized by G1 and needs a new owner decision;
 - **withdrawn** and **re-cut**: the G1 item 4 dispositions above, the Q2 re-cut of D251 and D252, and the Q7 re-cuts
   of D070, D202, D203 and D243;
-- **added**: D402, D403 and D410–D412, the Q2 records D413–D426, the Q3 records D427–D437, the Q4 records D438–D442
-  and the Q7 records D443–D464.
+- **added**: D402, D403 and D410–D412, the Q2 records D413–D426, the Q3 records D427–D437, the Q4 records D438–D442,
+  the Q7 records D443–D464 and the Q8 records D465–D468.
 
 No splice is in any other class. `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` models one
 changed region per file and the §31 revisions, so at H it reports drift for splices of every class but the first.
@@ -634,7 +658,7 @@ can pass. The corrected checkers are pinned in §32.10, and they differ from `4c
 
 | Reference | Claim it is attached to | Classification |
 |---|---|---|
-| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comment 7252481714 (Q5); #1477 comment 7252791074 (Q6); #1477 comment 7254375471 (Q7); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
+| #1477 comment 7243278198 (G1); #1477 comment 7243440035 (H check); #1477 comment 7243855204 (Q1); #1477 comment 7244863409 (Q1b); #1477 comment 7245310466 (Q2); #1477 comment 7250499138 (Q3); #1477 comment 7251598127 (Q4); #1477 comment 7252481714 (Q5); #1477 comment 7252791074 (Q6); #1477 comment 7254375471 (Q7); #1477 comment 7254756550 (Q8); #1477 comments 7239387841, 7239412802; #1169 comments 7132479512, 7093128173, 7182986451 | Authority for this amendment and its dispositions | provenance (owner records) |
 | N1 specification, `tools/a1-evidence-reviews-20261128` at `d280fa4a563e4eb8cec6441bc5a3a8bb6be61bb8`, `evidence/reviews-20261128/n1-targeted-review-4574b621/revised-spec.md` (sha256 `d7a636aba3b76a74aaa6977a9855df8d9ec4be4879e0994b0c93891a3d0b6a99`) | The wording of §32.3 (i), of the `edits_check.py` entry of §32.6 and of the §32.10 additions | provenance: Q6 adopts the file's text, which this section reproduces; nothing here is established from the file |
 | Route assessment, #1477 comment 7243245360 | The route and the list of changes | provenance: G1 adopts the list; nothing here is established from the assessment |
 | O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |

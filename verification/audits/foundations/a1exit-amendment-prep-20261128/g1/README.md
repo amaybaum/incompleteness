@@ -18,6 +18,8 @@ written later, on the plan branch.
   finding and to the conditions of GR §8.5(b).
 - `q7-edit-records.json` and `q7-trace.md`: the records of owner decision Q7 (D443–D464 and the re-cuts of D070,
   D202, D203 and D243) and the trace of each to its site in the adjudication of `4620565c`.
+- `q8-edit-records.json` and `q8-trace.md`: the records of owner decision Q8 (D465–D468) and the trace of each to
+  ruling (c) of the independent review of the Q7 correction unit.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
 - `edits.json` and `ledger.json`: the final edit list (432 records) and its ledger at H (430 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
@@ -178,3 +180,13 @@ List entry 6 (Computation:17) has no record and is held for an owner decision: i
 that carries the P vs NP claim Q7 defers. §32.2 states the additions: 454 records, 452 splices in 48 files.
 `edits.json`, `ledger.json` and the pins of §32.10 are not changed here; they are rebuilt and pinned after the
 independent review. No `.tex` or PDF is regenerated.
+
+## The Q8 records
+
+Owner decision Q8 (`amaybaum`, #1477 comment 7254756550, 2026-11-29T10:55:10Z) authorizes the combined correction at
+Computation:17 (D465) and its companions at Computation:180 (D466), ch14:184 and its FULL mirror (D467, D468), worded
+as ruling (c) of the independent review of the Q7 correction unit (`evidence/reviews-20261128/q7-correction-review-486ce9eb.md`
+on `tools/a1-evidence-reviews-20261128` at `99343edd04e2c2ad781555532caedc16741c310c`). N1 stays as adjudicated; N2
+and the abstract's "cannot principled-ly supply" go to separate Issues. `q8-edit-records.json` holds the records and
+`q8-trace.md` traces them. §32.2 states the additions: 458 records, 456 splices in 48 files. `edits.json`,
+`ledger.json` and the pins of §32.10 are not changed here.
