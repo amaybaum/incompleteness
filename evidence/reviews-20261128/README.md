@@ -152,3 +152,5 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | prefreeze-f0fc684e/review-pr1643-97fb5fd1.md | `d0f4de3d04a98be8379d34faded3079f2377a6f49fdb202714a0ca21bb7a67cb` | `d0f4de3d04a98be8379d34faded3079f2377a6f49fdb202714a0ca21bb7a67cb` |
 | prefreeze-f0fc684e/diagnostic-46304263332/run.json | `159a17682d257972b8c3fd1a526693bcd13b8ce69562974af76b8447ec45afdf` | `159a17682d257972b8c3fd1a526693bcd13b8ce69562974af76b8447ec45afdf` |
 | prefreeze-f0fc684e/diagnostic-46304263332/jobs.json | `6a6d6834544ad9059a6b1cfd833f53d0dfc1bd0c30578c59d216d80b2aa2b595` | `6a6d6834544ad9059a6b1cfd833f53d0dfc1bd0c30578c59d216d80b2aa2b595` |
+| freeze-push-deviation-20261129.md | `727109001e764cdfab53ae19bb3e3ef36aab8a0dbd07f07db8ea5475c41ba8db` | `727109001e764cdfab53ae19bb3e3ef36aab8a0dbd07f07db8ea5475c41ba8db` |
+| freeze-push-run-46308269046.json | `792354addec0e3987f86b267fcf2e48c1c96f569194a0d81c6d2ad73f4b3b262` | `792354addec0e3987f86b267fcf2e48c1c96f569194a0d81c6d2ad73f4b3b262` |
