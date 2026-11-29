@@ -1,0 +1,1513 @@
+{
+ "schema": "rv-impl runs-final v1",
+ "candidate": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+ "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "setup": "As runs.json (SP/rv-impl/runs.json), with the record directory and checkers taken from 4620565c (RV_CAND). The same clone was reused. When Hm != H, run_patched.py rebinds only the module constant H.",
+ "comparison_to_77d61b16_runs": "With the self-pin entry excluded, the result entries of all 27 runs equal those of the corresponding runs of 77d61b16. The one exception is X-negkey, which gains exactly one entry: d fail \"ptr site papers/Main.md:-1000000337 has no edit\", reason \"an unmapped key (f, H, h) is covered by no edit\".",
+ "runs": [
+  {
+   "id": "R1",
+   "mutation": "D007 dropped; ' It is one of the structural properties developed in Chapter 5 (see Chapter 5).' appended to H Main:590 (R1 file MUTATION, EDIT_LIST)",
+   "H_substituted": "a574850999acdd73259e5f863a54a949820302ca",
+   "plan_commit_F": "67f3ffc4a600c10ee5e6ca211400cb87acc94101",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py a574850999acdd73259e5f863a54a949820302ca --plan 67f3ffc4a600c10ee5e6ca211400cb87acc94101 --out <runs>/R1/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "fe8563b9ec5c4619d404b1df8db2f3c7cb572a0ccd34ae80e155ab18f7f4c6cd",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "3f1a668d6c38244a67c70787e4d31d1fbfc681f753bf33294a02973c21f68e33",
+   "M_used_sha256": "3f1a668d6c38244a67c70787e4d31d1fbfc681f753bf33294a02973c21f68e33",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "db96b68e91a9066864ccd38c7fbe81b4028110f7ad867eb8b609d235959e9910",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "d",
+     "subject": "ptr site papers/Main.md:586 has no edit",
+     "reason": "the admission conditions do not all hold"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "d",
+    "subject": "ptr site papers/Main.md:586 has no edit"
+   },
+   "deciding_found": true,
+   "simulate_exit": 0,
+   "simulate_expected": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "R2",
+   "mutation": "real H; D007 dropped; forged withdrawal record D007 appended to stale-edit-records.json (R2 STALE), the §32.10 stale pin re-filled with its digest so that (d) decides",
+   "H_substituted": null,
+   "plan_commit_F": "af67805130e838c42f9d870199bc2f090df4bd35",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan af67805130e838c42f9d870199bc2f090df4bd35 --out <runs>/R2/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "fa541866fe8df9686a6170508c80220cdf42a9ab303d55917e5f3da5e8fdb377",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1f16b3ff112eeec0c22b9cf0fb8fbee1757811db1c512519a2d99555731e9b62",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "7ef7e522b09ecbea587f6c782fcc7e36eaf9c838974e88402f6541ba45d08446"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "3459b863a9eba2dc8405d5fdbfd3ef8f5e1e66eafe6ece4015876c3e9a67c7f7",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "d",
+     "subject": "ptr site papers/Main.md:586 has no edit",
+     "reason": "the admission conditions do not all hold"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "d",
+    "subject": "ptr site papers/Main.md:586 has no edit"
+   },
+   "deciding_found": true,
+   "simulate_exit": 0,
+   "simulate_expected": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "R3",
+   "mutation": "real H, 432 records, unmodified",
+   "H_substituted": null,
+   "plan_commit_F": "3751c4fbd945be90db125618aced82a421d852cd",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 3751c4fbd945be90db125618aced82a421d852cd --out <runs>/R3/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 0,
+   "result_exit_status": 0,
+   "result_sha256": "a8193247e7a2818bc2540e38c79fa247a7d4e5a4c2689266cadaa150cc4e44f9",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [],
+   "expected_exit": 0,
+   "admitted_d": {
+    "book/The-Incompleteness-of-Observation-FULL.md:5282": "D185",
+    "book/ch19-open-problems.md:212": "D184"
+   },
+   "simulate_exit": 0,
+   "simulate_expected": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "R4",
+   "mutation": "'On a finite representative Step 1 holds, and in general it holds under A1.' inserted as H Main:131 (R4 MUTATION)",
+   "H_substituted": "470e70ea28fd63912ce81f99f2481a604f6f21d7",
+   "plan_commit_F": "7d53d0952ae4701837bb92ada72de158ba2cca8b",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py 470e70ea28fd63912ce81f99f2481a604f6f21d7 --plan 7d53d0952ae4701837bb92ada72de158ba2cca8b --out <runs>/R4/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "196b4b1a8a4d827ddb749a06f47e86bd158e817442e883b551a7847a1bddd1c8",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "2e559372e4793cc2fea83cec19df1a45575cc0e2f3700e62123e4ff192e5d96f",
+   "M_used_sha256": "2e559372e4793cc2fea83cec19df1a45575cc0e2f3700e62123e4ff192e5d96f",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "bff0209bc2d3b4f8185d5a464f9b61910a4a1bb70de4f9684e84bdf70cfe555a",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 117,
+    "c1 listed": 5,
+    "c2 recorded": 24,
+    "c1 admitted": 23,
+    "c2 admitted": 4,
+    "c3 fail": 1,
+    "d admitted": 2,
+    "e listed": 9
+   },
+   "failing": [
+    {
+     "clause": "c3",
+     "subject": "papers/Main.md:131",
+     "reason": "H line h does not correspond to pin line h; its line at H matches a pointer pattern"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "c3",
+    "subject": "papers/Main.md:131"
+   },
+   "deciding_found": true,
+   "simulate_exit": 1,
+   "simulate_expected": 1,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "R5",
+   "mutation": "' This uses no property of the substratum beyond finiteness.' appended to H Main:598 (R5)",
+   "H_substituted": "fc6eb3757c504861ff49ded7cae4726397afaa24",
+   "plan_commit_F": "d7403e362597445eae0ad063e23722f964fad5f1",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py fc6eb3757c504861ff49ded7cae4726397afaa24 --plan d7403e362597445eae0ad063e23722f964fad5f1 --out <runs>/R5/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "002390daad9e73bb38d10405f17ed8fa3f4b4bc0061e1d7bdefe026a277e53b5",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "8cd52a2ec4dc8f92439a97a64c46f851096379efc65b77d7cad329c65aac179e",
+   "M_used_sha256": "8cd52a2ec4dc8f92439a97a64c46f851096379efc65b77d7cad329c65aac179e",
+   "exit_status": 0,
+   "result_exit_status": 0,
+   "result_sha256": "84b8a095652d98da60966b0c512465f21e7cbb1332066e4e2031cf5ccf1283c9",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [],
+   "expected_exit": 0,
+   "simulate_exit": 0,
+   "simulate_expected": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "R6",
+   "mutation": "D008's new gains ', using no property of the substratum beyond finiteness,' (R6 EDIT_LIST)",
+   "H_substituted": null,
+   "plan_commit_F": "0fae3516ff42f3c78f8f6eeb862457c079c6d536",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 0fae3516ff42f3c78f8f6eeb862457c079c6d536 --out <runs>/R6/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "b43ed894cebe5b4ad6f2ed6c675a05fdfed38b85b34097fd292b6746aa5c1cd0",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 0,
+   "result_exit_status": 0,
+   "result_sha256": "a1d369aeebec62b9fcf7935835910d50374e9d4f4a29cd7634e229af68b8e6ae",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [],
+   "expected_exit": 0,
+   "simulate_exit": 0,
+   "simulate_expected": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "R7",
+   "mutation": "FULL:5284 'constrain the class.' -> 'constrain the class. The class is finite under A1.' (R7)",
+   "H_substituted": "04af14a5c39b5dd2306b9b1863b62b4793a68a28",
+   "plan_commit_F": "e7cd6a98e17238ffb0af032c1cb5aec4fa56bf5a",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py 04af14a5c39b5dd2306b9b1863b62b4793a68a28 --plan e7cd6a98e17238ffb0af032c1cb5aec4fa56bf5a --out <runs>/R7/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "2c0389db960b8905292db26fda82079a57a13f0e336f447949544a143fdf69b3",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "e9fb3963e3a60d7fa1d869c8ed72b94c5cd3b253ba95bee98fad6c1da2d7a109",
+   "M_used_sha256": "e9fb3963e3a60d7fa1d869c8ed72b94c5cd3b253ba95bee98fad6c1da2d7a109",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "8eff21bb2b7cb50f645856084fdc67d4bee0a3716f4da19a005cfc70b8598389",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d fail": 1,
+    "d admitted": 1,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "d",
+     "subject": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+     "reason": "the admission conditions do not all hold"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "d",
+    "subject": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit"
+   },
+   "deciding_found": true,
+   "simulate_exit": 1,
+   "simulate_expected": 1,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "R8",
+   "mutation": "real H, unmodified; check the c1 entry for FULL:4927 (anchor on H:4829 and H:4929)",
+   "H_substituted": null,
+   "plan_commit_F": "3751c4fbd945be90db125618aced82a421d852cd",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 3751c4fbd945be90db125618aced82a421d852cd --out <runs>/R8/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 0,
+   "result_exit_status": 0,
+   "result_sha256": "a8193247e7a2818bc2540e38c79fa247a7d4e5a4c2689266cadaa150cc4e44f9",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [],
+   "expected_exit": 0,
+   "c1_entry": [
+    {
+     "disposition": "listed",
+     "reason": "anchor not on one line corresponding to p",
+     "H_lines_carrying_anchor": [
+      4829,
+      4929
+     ],
+     "frozen_code": "none"
+    }
+   ],
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "E432",
+   "mutation": "paired positive: the unmodified candidate, 432 records",
+   "H_substituted": null,
+   "plan_commit_F": "3751c4fbd945be90db125618aced82a421d852cd",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 3751c4fbd945be90db125618aced82a421d852cd --out <runs>/E432/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 0,
+   "result_exit_status": 0,
+   "result_sha256": "a8193247e7a2818bc2540e38c79fa247a7d4e5a4c2689266cadaa150cc4e44f9",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [],
+   "expected_exit": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "DPOS",
+   "mutation": "paired positive: pure renumbering, three blank lines inserted at the top of papers/Main.md",
+   "H_substituted": "45998b8278eeb29c8baabc59bdc93f834b9e2835",
+   "plan_commit_F": "260b7cf5aeb69b5df937a2a583ca93237bd603d5",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py 45998b8278eeb29c8baabc59bdc93f834b9e2835 --plan 260b7cf5aeb69b5df937a2a583ca93237bd603d5 --out <runs>/DPOS/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "9260ee65836dbea40a4fb1d338cb3fb3bdfdb3e76567922721c5bd8ddd237f92",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "29453fa0da9190a7e254ba1de71ca338482afbb116b0a8c8b76c8466006d85ff",
+   "M_used_sha256": "29453fa0da9190a7e254ba1de71ca338482afbb116b0a8c8b76c8466006d85ff",
+   "exit_status": 0,
+   "result_exit_status": 0,
+   "result_sha256": "ef6cbc16918b68b428a2c61e4f0cebb19769b5ec956140ad2d2abac4d5387e1b",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 116,
+    "c1 listed": 5,
+    "c2 recorded": 24,
+    "c1 admitted": 24,
+    "c2 admitted": 5,
+    "d admitted": 2,
+    "e listed": 9
+   },
+   "failing": [],
+   "expected_exit": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "E427",
+   "mutation": "applicability: 427 records (D438-D442 dropped)",
+   "H_substituted": null,
+   "plan_commit_F": "33f9a4b700b5135cfd16f6264fa9ac0fd4489905",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 33f9a4b700b5135cfd16f6264fa9ac0fd4489905 --out <runs>/E427/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "8a1af8a34d0128808d01b58c54897b42cfb4730e20729121cfd85e760a88901a",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 0,
+   "result_exit_status": 0,
+   "result_sha256": "d86661d90518cf71ce4db61f64763fdf0379512ce9cda4f2003fa476f959cbe3",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [],
+   "expected_exit": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "X-anchor",
+   "mutation": "the anchor of override papers/Main.md:586 (on H Main:590) changed so that it is on no line",
+   "H_substituted": "e2ed8eb56367b93139705fb7603f6ef6e04b3e66",
+   "plan_commit_F": "8e5792dee74708c0dc6201120a3085e035866d5c",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py e2ed8eb56367b93139705fb7603f6ef6e04b3e66 --plan 8e5792dee74708c0dc6201120a3085e035866d5c --out <runs>/X-anchor/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "b3351943c572835dda88627c043eac4e16be3f84e328046afe6537e8ad3bea3a",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "4040428dca33fd8edfb5a0754645f61a4d1e7889fd9ff2f0fcad1cb6914b1339",
+   "M_used_sha256": "4040428dca33fd8edfb5a0754645f61a4d1e7889fd9ff2f0fcad1cb6914b1339",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "bccbd0b8c8d3a1ed06aac20757df69e4f63a27679697fe96a2cb27dfaeb79cc2",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 21,
+    "c2 admitted": 7,
+    "c1 fail": 1,
+    "d fail": 1,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "c1",
+     "subject": "papers/Main.md:586",
+     "reason": "anchor not on one line corresponding to p, and the frozen code is ptr"
+    },
+    {
+     "clause": "d",
+     "subject": "D007: declared site papers/Main.md:586 is not a ptr site of the map",
+     "reason": null
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "c1",
+    "subject": "papers/Main.md:586"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "X-drop205",
+   "mutation": "D205 dropped",
+   "H_substituted": null,
+   "plan_commit_F": "2090249d33d2d0a5bae5a7ae238139cdf58aa88f",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 2090249d33d2d0a5bae5a7ae238139cdf58aa88f --out <runs>/X-drop205/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "f64cb74bba878d9b3e1cdcebdec17c3fa2d0950a6069a8d4adfba700493abf3f",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "41785655b3a5badf080fff6ce946ff64dc10908232a62544a27a00417853109e",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a fail": 1,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "a",
+     "subject": "mirror_parity",
+     "reason": null
+    },
+    {
+     "clause": "d",
+     "subject": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6263 has no edit",
+     "reason": "the admission conditions do not all hold"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "a",
+    "subject": "mirror_parity"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "X-newptr",
+   "mutation": "a new line 'This step uses the finiteness posit A1.' at the end of papers/GR.md (H line 1052)",
+   "H_substituted": "7b15af6a4683ac6950f14072bde796995fe8bef5",
+   "plan_commit_F": "35463ca6bef9810c6f98c4859108717b1adb16fc",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py 7b15af6a4683ac6950f14072bde796995fe8bef5 --plan 35463ca6bef9810c6f98c4859108717b1adb16fc --out <runs>/X-newptr/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "31e9d3f0fc33affdd0a0fe330345807f4899c7c3c10ae0a5a1f0737a2d8fe452",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "6d314032bed1f2150ac642ed6a01d26ddf80db70d4d4c25270c1d533dfbb4e8d",
+   "M_used_sha256": "6d314032bed1f2150ac642ed6a01d26ddf80db70d4d4c25270c1d533dfbb4e8d",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "79ddaf3009c53aea194cd2c79d196a0ef574338502168075cc3549ce26fe24bc",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7,
+    "e fail": 1
+   },
+   "failing": [
+    {
+     "clause": "e",
+     "subject": "papers/GR.md:1052",
+     "reason": "pointer pattern, and no edit span includes the line"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "e",
+    "subject": "papers/GR.md:1052"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "control-14"
+  },
+  {
+   "id": "R2-pin",
+   "mutation": "as R2, with the §32.10 stale pin left at the committed digest",
+   "H_substituted": null,
+   "plan_commit_F": "b6006d44f28ae4c33fa50482051d7544a75c0616",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan b6006d44f28ae4c33fa50482051d7544a75c0616 --out <runs>/R2-pin/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "fa541866fe8df9686a6170508c80220cdf42a9ab303d55917e5f3da5e8fdb377",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1f16b3ff112eeec0c22b9cf0fb8fbee1757811db1c512519a2d99555731e9b62",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "1329ed095b84acf1546fd5708c58658aca843ccbcae094d74ad5d1019b3a5f5c",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 4,
+    "input fail": 1
+   },
+   "failing": [
+    {
+     "clause": "input",
+     "subject": "pin of stale-edit-records.json",
+     "reason": null
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "input",
+    "subject": "pin of stale-edit-records.json"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "variant"
+  },
+  {
+   "id": "P-nonsite",
+   "mutation": "benign wording change on a non-site line: H papers/GR.md:22 'The present paper reproves none' -> 'This paper reproves none'",
+   "H_substituted": "569d31f609f77e083b005642d11a5b90942d2370",
+   "plan_commit_F": "ca43480ac248d4ea16623209ee99560a0703f932",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py 569d31f609f77e083b005642d11a5b90942d2370 --plan ca43480ac248d4ea16623209ee99560a0703f932 --out <runs>/P-nonsite/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "5243f1259d8f7d96a40cf972cbb337b55fdd59d231a3a3e7ab82c14b1cb24488",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "ab255e5b782d6998dd21e7857cce4831245bd029ccba19b7d603196b8b0a0718",
+   "M_used_sha256": "ab255e5b782d6998dd21e7857cce4831245bd029ccba19b7d603196b8b0a0718",
+   "exit_status": 0,
+   "result_exit_status": 0,
+   "result_sha256": "37ea48e4e1a7834c804055d7f56e62a2b3f27a723d632f2f23cc2b7e73f10ade",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [],
+   "expected_exit": 0,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "direction-2"
+  },
+  {
+   "id": "P-FULLshift",
+   "mutation": "benign renumbering of the FULL book: two blank lines inserted at the top of FULL (shifts the D185 (d) admission, the FULL c1/c2 restorations and every FULL ptr site)",
+   "H_substituted": "6f9437ae90dce269747ecb8ad6ebeda62b89a931",
+   "plan_commit_F": "6dc6821c34ad15ca2a402d1ecc466e82e6183062",
+   "command": "/usr/local/bin/python3 -I -B <rv-impl>/scripts/run_patched.py <clone>/verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py 6f9437ae90dce269747ecb8ad6ebeda62b89a931 --plan 6dc6821c34ad15ca2a402d1ecc466e82e6183062 --out <runs>/P-FULLshift/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "a82548efe7bcc78d26afe29c52c9cc702474f889b75256f54e26d8be7215786b",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "2938172980c0de88a73d6bced048059fbacf7fe855f3028ce3e221ac67925711",
+   "M_used_sha256": "2938172980c0de88a73d6bced048059fbacf7fe855f3028ce3e221ac67925711",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "5231eb5365bbec479660d769fa9d0f277a5230eadb67b3ddbf18abfa47ec0c0b",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 187,
+    "c3 admitted": 96,
+    "c1 admitted": 42,
+    "c2 recorded": 39,
+    "c2 admitted": 8,
+    "c1 listed": 5,
+    "d fail": 2,
+    "d admitted": 2,
+    "e listed": 11
+   },
+   "failing": [
+    {
+     "clause": "d",
+     "subject": "D113: mirror line book/The-Incompleteness-of-Observation-FULL.md:638 is not a ptr site of the map",
+     "reason": null
+    },
+    {
+     "clause": "d",
+     "subject": "D155: mirror line book/The-Incompleteness-of-Observation-FULL.md:1330 is not a ptr site of the map",
+     "reason": null
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "d",
+    "subject": "D113: mirror line book/The-Incompleteness-of-Observation-FULL.md:638 is not a ptr site of the map"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "direction-2"
+  },
+  {
+   "id": "X-unmapped",
+   "mutation": "M: a ptr site added at the unmapped H line papers/Main.md:337 (no edit covers it)",
+   "H_substituted": null,
+   "plan_commit_F": "3751c4fbd945be90db125618aced82a421d852cd",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 3751c4fbd945be90db125618aced82a421d852cd --out <runs>/X-unmapped/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "a0b5c2026d9815fde3ab87f9c13484e56ae874c600cdb5bc3cb2fc9d02032c44",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "16968b2683a6a6475a9577a8cd968254404e829fef8f3f8dbc979b58462faed3",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 192,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "d",
+     "subject": "ptr site papers/Main.md:-1000000337 has no edit",
+     "reason": "an unmapped key is not a pin line"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "d",
+    "subject": "ptr site papers/Main.md:-1000000337 has no edit"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "C-1"
+  },
+  {
+   "id": "X-negkey",
+   "mutation": "as X-unmapped, plus a ptr edit D999 (part 2) whose declared site is papers/Main.md:-1000000337, the integer encoding of the unmapped key; under the text the key (f, H, h) cannot be covered, so item 2 (i) must fail",
+   "H_substituted": null,
+   "plan_commit_F": "ccf6530a64025f9673facf6a3e0b3efef04c617d",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan ccf6530a64025f9673facf6a3e0b3efef04c617d --out <runs>/X-negkey/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "028a00c3d59a6e287c533ab40bf8636dd31d788f982a62359cf8924d8e613395",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "a0b5c2026d9815fde3ab87f9c13484e56ae874c600cdb5bc3cb2fc9d02032c44",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "90beb3272f03ef7ef7367b0b55d9435b7c1baec13c6d30121b00d647789564a9",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 192,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "d",
+     "subject": "ptr site papers/Main.md:-1000000337 has no edit",
+     "reason": "an unmapped key (f, H, h) is covered by no edit"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "d",
+    "subject": "ptr site papers/Main.md:-1000000337 has no edit"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "C-1"
+  },
+  {
+   "id": "m1",
+   "mutation": "drafting_base set to 53c6601a10419b6b333cc992474272501ab542af",
+   "H_substituted": null,
+   "plan_commit_F": "d3d3d4af59bbaac3e9d79872c01237fdaad96c7b",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan d3d3d4af59bbaac3e9d79872c01237fdaad96c7b --out <runs>/m1/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "50497fb402b8fc0bfed4b1d85fd3a39ef39dbdee96c1a18740c783acade11055",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "4c48d48591d2fd59009d3f984b4f2cea811d4cf1e8b5a18bb6613a5f0f7dc2cb",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a fail": 1,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "a",
+     "subject": "drafting_base",
+     "reason": null
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "a",
+    "subject": "drafting_base"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "author-m"
+  },
+  {
+   "id": "m2",
+   "mutation": "record D001 removed",
+   "H_substituted": null,
+   "plan_commit_F": "4330d09ee5a603b7a2dc5fb77674484710edec84",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 4330d09ee5a603b7a2dc5fb77674484710edec84 --out <runs>/m2/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "98bf59bdcd136b8fa141c7c383352242eb6bbac784e223ba6c19bd88e3719169",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "33a8dcf11f0cdaa44eba5e0080b57f8d070c33a1fa4ca1d8795a6a28b5e76a5c",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "d",
+     "subject": "ptr site papers/Main.md:36 has no edit",
+     "reason": "the admission conditions do not all hold"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "d",
+    "subject": "ptr site papers/Main.md:36 has no edit"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "author-m"
+  },
+  {
+   "id": "m3",
+   "mutation": "M: the ptr site papers/Main.md:36 duplicated",
+   "H_substituted": null,
+   "plan_commit_F": "3751c4fbd945be90db125618aced82a421d852cd",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 3751c4fbd945be90db125618aced82a421d852cd --out <runs>/m3/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "b3971d8cf8cdb56b7e87a2a7f6c230a89684dc92b0ca0f7e08c22af660afbe64",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "90ecba562ac6ac0db44a6eff5ce17bddaf01eb2bf5f06046306bbbec67538eb0",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 190,
+    "b fail": 2,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "b",
+     "subject": "papers/Main.md:36",
+     "reason": "re-keys to a pin line another ptr site of M re-keys to"
+    },
+    {
+     "clause": "b",
+     "subject": "papers/Main.md:36",
+     "reason": "re-keys to a pin line another ptr site of M re-keys to"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "b",
+    "subject": "papers/Main.md:36"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "author-m"
+  },
+  {
+   "id": "m4",
+   "mutation": "M: unclassified new site added at book/appendix-b-derivations.md:235",
+   "H_substituted": null,
+   "plan_commit_F": "3751c4fbd945be90db125618aced82a421d852cd",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 3751c4fbd945be90db125618aced82a421d852cd --out <runs>/m4/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "66012eaf16f0cae7c17542312822cb89f411b289c0e37fe15a1d0e55aa46180a",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "7d9fa1acd93f1dda73430f3fa13aeba01af98f1cf2bf650ddf1faaa1b83c1e63",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 2,
+    "e listed": 7,
+    "e fail": 1
+   },
+   "failing": [
+    {
+     "clause": "e",
+     "subject": "book/appendix-b-derivations.md:235",
+     "reason": "pointer pattern, and no edit span includes the line"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "e",
+    "subject": "book/appendix-b-derivations.md:235"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "author-m"
+  },
+  {
+   "id": "m5",
+   "mutation": "M: reason of unclassified new site Main:768 set to a mismatch at papers/Main.md:99999",
+   "H_substituted": null,
+   "plan_commit_F": "3751c4fbd945be90db125618aced82a421d852cd",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 3751c4fbd945be90db125618aced82a421d852cd --out <runs>/m5/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "968a56b478072b0a052e744a4cb1d654bfb57f16a10b69964f9b61c49db44d14",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "d7eb66d279051fb0e30827d5110ee58c1939c9095b98f52ad3006ba95043cf88",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "c1 fail": 1,
+    "d admitted": 2,
+    "e listed": 6
+   },
+   "failing": [
+    {
+     "clause": "c1",
+     "subject": "papers/Main.md:768",
+     "reason": "K is not a site_overrides key read as a pin line"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "c1",
+    "subject": "papers/Main.md:768"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "author-m"
+  },
+  {
+   "id": "m6",
+   "mutation": "stale: D184 action re-cut, pin re-filled",
+   "H_substituted": null,
+   "plan_commit_F": "f94af3ec057cb4201bf7a5afcbf002090d9eb459",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan f94af3ec057cb4201bf7a5afcbf002090d9eb459 --out <runs>/m6/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "fbd63455e4a3f213575c1656cc6262ae37f0af0a16ec96ef9a7a08010b4f772c",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "0ebf16b6732164cb9502f5c2003b045b816e4f12e5f0860372aedd174214095f"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "403b35eb9564ba8424f214bbeb672453bf0d6c4d384fd07ac0cf9ecf6e0450fd",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 admitted": 7,
+    "d admitted": 1,
+    "d fail": 1,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "d",
+     "subject": "ptr site book/ch19-open-problems.md:212 has no edit",
+     "reason": "the admission conditions do not all hold"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "d",
+    "subject": "ptr site book/ch19-open-problems.md:212 has no edit"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "author-m"
+  },
+  {
+   "id": "m7",
+   "mutation": "as m6, pin left",
+   "H_substituted": null,
+   "plan_commit_F": "159ad9035ce260a1b862057ae43acca6d1a3280e",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 159ad9035ce260a1b862057ae43acca6d1a3280e --out <runs>/m7/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "fbd63455e4a3f213575c1656cc6262ae37f0af0a16ec96ef9a7a08010b4f772c",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "41f0f3c0f55ce9a6de7274b05a208ab5c6ca7d571a9affbc4299241986669739",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 4,
+    "input fail": 1
+   },
+   "failing": [
+    {
+     "clause": "input",
+     "subject": "pin of stale-edit-records.json",
+     "reason": null
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "input",
+    "subject": "pin of stale-edit-records.json"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "author-m"
+  },
+  {
+   "id": "m8",
+   "mutation": "M: p0_id of the mismatch site FULL:4919 set to FULL:99999",
+   "H_substituted": null,
+   "plan_commit_F": "3751c4fbd945be90db125618aced82a421d852cd",
+   "command": "/usr/local/bin/python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan 3751c4fbd945be90db125618aced82a421d852cd --out <runs>/m8/RESULT.json",
+   "evaluator_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+   "record_sha256": {
+    "edits.json": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "ledger.json": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "stale-edit-records.json": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "edits_check.py": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "preserve_check.py": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "guards_check.py": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "item2i_check.py": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "t0_jobs_44939798305.json": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "PREREG.md": "4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4"
+   },
+   "M_built_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "M_used_sha256": "37aff09d474b15941c3a22fc2d1ed3c36b67a302591733da46d6fe4dfc90ecfb",
+   "exit_status": 1,
+   "result_exit_status": 1,
+   "result_sha256": "28d35215ad622774d5481f15fb6cb4f553199072486745517b6c2585ff97975d",
+   "error": null,
+   "stderr_traceback": false,
+   "counts": {
+    "input pass": 5,
+    "a recorded": 1,
+    "b pass": 191,
+    "c3 admitted": 119,
+    "c1 listed": 5,
+    "c2 recorded": 20,
+    "c1 admitted": 22,
+    "c2 fail": 1,
+    "c2 admitted": 6,
+    "d admitted": 2,
+    "e listed": 7
+   },
+   "failing": [
+    {
+     "clause": "c2",
+     "subject": "book/The-Incompleteness-of-Observation-FULL.md:4919",
+     "reason": "the frozen map has no site with that p0_id"
+    }
+   ],
+   "expected_exit": 1,
+   "expected_deciding": {
+    "clause": "c2",
+    "subject": "book/The-Incompleteness-of-Observation-FULL.md:4919"
+   },
+   "deciding_found": true,
+   "worktree_changes_after": [
+    " M verification/audits/foundations/a1exit-ledger-20261120/sitemap.json",
+    ""
+   ],
+   "as_expected": true,
+   "group": "author-m"
+  }
+ ]
+}
