@@ -93,3 +93,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | scientific-delta-final-d2c8d803.md | `bfa462ee97eaf253ff1d4f493c6adacf56604d2854a3e3a2cbfaf43084409772` | `bfa462ee97eaf253ff1d4f493c6adacf56604d2854a3e3a2cbfaf43084409772` |
 | item2ii-classification-d2c8d803/review.md | `1e0e7b7361fd66a61f2ea4bb30b00fe279b0f86994d417d993891bf92285ae58` | `44d9c5b7f36b83312caa1dd3cdda5a7b4c09e3ba14af2108861c43e368023af9` |
 | item2ii-classification-d2c8d803/classification.json | `e0e1b34144025eb7b055d221f33c613af26fcaa94e91f0b3b3d681a539a5ffdb` | `e0e1b34144025eb7b055d221f33c613af26fcaa94e91f0b3b3d681a539a5ffdb` |
+| q14-review-36902b97.md | `c92b71c974a5ab86c738c8bcf37a3589343dec68787c236703afea736dab273d` | `af01e9ab5f1f18bcc9ebd72dc43e4d2f0404172f334f98dd8b3c0c15b07be0b8` |
