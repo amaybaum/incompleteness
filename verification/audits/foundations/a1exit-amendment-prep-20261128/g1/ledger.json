@@ -1,7 +1,7 @@
 {
  "schema": "a1exit deletion exact-edit ledger v2",
  "base": "feca0cd4368d8845ea9570f77844df19098b81d8",
- "edits_sha256": "ebb56097da3f91263dd6ce6fc6f7a5b071846594f8b0d6549b50852630308daa",
+ "edits_sha256": "fe3218f5f5493aa18bcfa1221b690947fb0f6a4587ca31544c22a65c5614eafc",
  "retained_unchanged": [
   "D032",
   "D039"
@@ -848,6 +848,16 @@
    "reason": "Owner decision Q4, finding A: the horizon-calibration clause (epsilon and hbar, one relation) states no condition, while the next sentence makes the 1/4 that the calibration matches conditional on H-slope and the further conditions of [GR §8.5(b)]. GR §8.5(b) establishes the action scale (C1') and the discreteness scale (C2') under H-count for the hidden sector, H-slope, H-frame and the H-Hawking conditions at the horizon, local boost structure there and the symmetric detailed-balance rate ratio; the record states those conditions on the calibration clause, in the list of ch07:260. The 1/4 sentence is not changed. FULL mirror of D438."
   },
   {
+   "id": "D486",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 1178774,
+   "end": 1178789,
+   "old_sha256": "26638cc7415e77293b704ab29944b7e50782dd2328eea0af251a00e00b6e4516",
+   "new": "(hidden sector, on a finite representative, Chapter 1 §1.2)",
+   "new_sha256": "72602853150b0a6daf1bcb0d5bb105bf45597ffd69b3780112053c137deeabc0",
+   "reason": "The Setup states the visible and hidden configuration spaces C_V and C_H as finite with no scope, and the lines around it attribute them to the substratum's bijection (appendix-b:30, :34) and use the maximally mixed hidden state I_m/m (:48) and the Born-form identity under it (:52, Theorem B.2.3), which need a finite C_H. The passage is the book twin of Main §3.2's Setup, which D006 scopes to C_H on a finite representative (§1.2); with A1 retired the book's finite C_H rests on no premise and stands against ch02:18. The record inserts the scope and its pointer after \"(hidden sector\", in the classification review's exact wording; nothing else changes."
+  },
+  {
    "id": "D193",
    "file": "book/The-Incompleteness-of-Observation-FULL.md",
    "start": 1271177,
@@ -1076,6 +1086,16 @@
    "new": "is a self-consistency condition, conditional on H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio ([GR §8.5(b)]), that fixes only",
    "new_sha256": "1647b1cd64f6189546d879a9c0f9d60c88c6e0ab7ff6677c6a1b5d6cdd496fb8",
    "reason": "Owner decision Q4, finding A: the horizon-calibration clause (epsilon and hbar, one relation) states no condition, while the next sentence makes the 1/4 that the calibration matches conditional on H-slope and the further conditions of [GR §8.5(b)]. GR §8.5(b) establishes the action scale (C1') and the discreteness scale (C2') under H-count for the hidden sector, H-slope, H-frame and the H-Hawking conditions at the horizon, local boost structure there and the symmetric detailed-balance rate ratio; the record states those conditions on the calibration clause, in the list of ch07:260. The 1/4 sentence is not changed."
+  },
+  {
+   "id": "D485",
+   "file": "book/appendix-b-derivations.md",
+   "start": 4889,
+   "end": 4904,
+   "old_sha256": "26638cc7415e77293b704ab29944b7e50782dd2328eea0af251a00e00b6e4516",
+   "new": "(hidden sector, on a finite representative, Chapter 1 §1.2)",
+   "new_sha256": "72602853150b0a6daf1bcb0d5bb105bf45597ffd69b3780112053c137deeabc0",
+   "reason": "The Setup states the visible and hidden configuration spaces C_V and C_H as finite with no scope, and the lines around it attribute them to the substratum's bijection (appendix-b:30, :34) and use the maximally mixed hidden state I_m/m (:48) and the Born-form identity under it (:52, Theorem B.2.3), which need a finite C_H. The passage is the book twin of Main §3.2's Setup, which D006 scopes to C_H on a finite representative (§1.2); with A1 retired the book's finite C_H rests on no premise and stands against ch02:18. The record inserts the scope and its pointer after \"(hidden sector\", in the classification review's exact wording; nothing else changes."
   },
   {
    "id": "D192",
@@ -2403,9 +2423,9 @@
    "start": 87128,
    "end": 87188,
    "old_sha256": "d3b6cc4dc8c47dd85d79fb124b91b626669fb6aca0256326991c7df98a9f86cc",
-   "new": "**Continuous spectra and finite configuration spaces.**",
-   "new_sha256": "f0be9ac41d6936389a9ec21a488e15d00c1f85ac28b692d5c589a63a7b9de116",
-   "reason": "The heading names a finite-substratum commitment. Main:46 imposes no restriction on the cardinality of S and Main:62 leaves it open; D005 removed the total-finiteness posit the heading referred to. The new heading uses the body's own phrase, \"runs on finite configuration spaces\". Main.tex is regenerated at the execution's build step; this record does not regenerate it."
+   "new": "**Continuous spectra and finite substrata.**",
+   "new_sha256": "ab224feb626c7974e421abaaaf61366499ea8e812848895b5b870222fa43b5bd",
+   "reason": "Owner decision Q7, #1477 comment 7254375471, adjudication-4620565c/review.md site E (Main:226 in X; also adjudication-4620565c/review-s1-list.md entry 8): The heading names a finite-substratum commitment. Main:46 imposes no restriction on the cardinality of S and Main:62 leaves it open; D005 removed the total-finiteness posit the heading referred to. The new heading uses the body's own phrase, \"runs on finite configuration spaces\". Main.tex is regenerated at the execution's build step; this record does not regenerate it. Owner decision Q14, #1477 comment 7258108657, mechanical-verification-47ab8c0d runs.json, edits_check --commit H --simulate (UNSCOPED papers/Main.md:226 in X, 224 at H), Q14: re-cut, only new changes: under the checker's sentence split, the heading \"Continuous spectra and finite configuration spaces.\" and the first sentence of its paragraph form one sentence that carries the phrase \"finite configuration space\" with no scope, and edits_check --commit H --simulate flags it (Main:226 in X). The heading becomes \"Continuous spectra and finite substrata.\", as Q14 words it. The ground of D443 (Main:46 imposes no restriction on the cardinality of S, Main:62 leaves it open, D005 removes the total-finiteness posit the old heading referred to) is unchanged; the new heading no longer uses the body's phrase \"runs on finite configuration spaces\". Its scientific accuracy is for the independent review."
   },
   {
    "id": "D005",
@@ -3446,6 +3466,16 @@
    "new": "Under H-count [GR §2] and conditional on the coupling step of [GR §6.2], the $10^{122}$ CC discrepancy is the compression ratio between total storage and readable storage.",
    "new_sha256": "b18647d928587b91c23fb7223670e725ba6c5da641c0f59d6420f16e1f55123e",
    "reason": "\"Total storage\" is unbounded unless S is finite (Substratum:46 in X), and GR reads the ratio under H-count and the coupling step. The record states both conditions."
+  },
+  {
+   "id": "D487",
+   "file": "papers/Substratum.md",
+   "start": 18919,
+   "end": 18989,
+   "old_sha256": "5d1f6085f01950a3482a9edf8b55be6a0306a19f01434d7c5588bf2e1a0e0450",
+   "new": "Under the same conditions, the dark-sector budget is proposed to be the gravitational effect of the unreadable storage; the proposed account of its structured component further requires the de Sitter temperature, heat input and imported factor of [GR §7.3].",
+   "new_sha256": "e5813872a2b0cfa7870d975749a82c7072575d3679c3ddbee7d91b747a15ca42",
+   "reason": "The sentence identifies the dark sector with the gravitational effect of the unreadable storage without condition. The unreadable storage is the difference between the total and the readable storage of the preceding sentence, which D463 conditions on H-count [GR §2] and the coupling step of [GR §6.2]; at the budget level the identification needs that coupling (GR:452), and GR states it as proposed (GR:454). Its structured component, the entropy-displacement chain of GR §7.3, rests on the de Sitter temperature, which requires H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio (GR:470); on the heat input Q = M_B c², which rests on the coupling map G3 names as open (GR:470); and on Verlinde's imported factor (GR:470, ch07:14). ch02:22 (24 in X) and ch07:14 condition the same identification. The record states the conditions of the preceding sentence on the budget-level identification, as proposed, and names the further inputs of the structured component, in the owner's exact wording (Q15); nothing else changes."
   },
   {
    "id": "D482",
@@ -4739,11 +4769,15 @@
   },
   "book/The-Incompleteness-of-Observation-FULL.md": {
    "base_sha256": "6a614ed0d716ad264719968f00465c2e6b67f46fb310be831174ab36805daadf",
-   "expected_sha256": "5689da447b4c1a441428625fee5121fa69b6fd2a7eaa573daf004cf71459c7d2"
+   "expected_sha256": "6a610772584258679620019c476aa8c6e59128ec6bb94d5ed75a4c03711d6869"
   },
   "book/appendix-a-prediction-status.md": {
    "base_sha256": "b4a09616d1724da8dd5e8f75be0c291f05e2ce5c9a961f11022aeee253e55c16",
    "expected_sha256": "55a1593ae6f86b1fc4c311b8471dcad0ca78adaebd9831fbdfdf1d9559d1475b"
+  },
+  "book/appendix-b-derivations.md": {
+   "base_sha256": "6ad426a127f0be44c46e986cc72f0f53e81ea4bc3f175eaf1fd57a6d48a43f73",
+   "expected_sha256": "2f37599eb2df0e32281d9d17ce02aec29a21963844988d3b1d8e11db0ef2e3af"
   },
   "book/appendix-c-objections.md": {
    "base_sha256": "5807de34f6ec4077bd51c5ec9f483960de4bc2f0f95011717ce0388bed06d165",
@@ -4823,7 +4857,7 @@
   },
   "papers/Main.md": {
    "base_sha256": "f8045502808baf952299de01a427d5378e780890a522d6642214ffce1dbc1ed0",
-   "expected_sha256": "792434730d6819f8d3e7b5695802eb56041e70032537d9f1cc773fd8f1625acf"
+   "expected_sha256": "4271f6424526f4ff56001449a0b84bd40ba801e3163a572589b25eafb195f526"
   },
   "papers/Methodology.md": {
    "base_sha256": "edb8dc2411da797254f29337851c7bdbaa5b29c0c0ac54c56738864cedc47578",
@@ -4839,7 +4873,7 @@
   },
   "papers/Substratum.md": {
    "base_sha256": "ee54fa9d87193c8f340b328d48aeb627a4f347012d3bdb437bbad3af5734d2c2",
-   "expected_sha256": "06242eedc31495f3aceac756b684ebbf9fdf555c50b69c67434f6254f17e718c"
+   "expected_sha256": "aee8025debf37efffd0474dae7cde1d5f3a4850d49b3718f5b1f07fd57418acb"
   },
   "verification/README.md": {
    "base_sha256": "d2d92060cb1a62b0d9eaa3fad834d6976c89e5e7b1c44f272f00b52cc11590fe",
