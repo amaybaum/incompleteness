@@ -46,7 +46,7 @@ gives the number of occurrences of `old` at H:
 
 - **Stale.** Exactly 17 records have no occurrence at H: D184, D185, D255, D256, D366, D369, D375, D376, D385 and
   D386 (P), and D402 and D404–D409 (O-13).
-- **Applicable.** All other 384 P records occur exactly once, including the retained D032 and D039. So do D403 and
+- **Applicable.** All other 391 P records occur exactly once, including the retained D032 and D039. So do D403 and
   D410–D412. Their old and new sha256 equal the values O-13 adopted.
 - **Not applying at H.** No edit other than the 17 fails to apply.
 
