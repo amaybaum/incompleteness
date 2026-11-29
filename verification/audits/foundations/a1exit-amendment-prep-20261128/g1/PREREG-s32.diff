@@ -1,6 +1,6 @@
 --- a/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
 +++ b/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
-@@ -7569,3 +7569,833 @@
+@@ -7569,3 +7569,839 @@
  
  The no-regress rule of §31.12.17 holds for items 6–10. Their results, the provisional T1′'s ids and the diagnostic
  run's ids are recorded outside the plan's record directory, and are never committed into the plan.
@@ -414,7 +414,9 @@
 +[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to R1 are in
 +`q12-edit-records.json` and `q12-trace.md`; the plan commit carries the Q10, Q11 and Q12 records in `edits.json`. With
 +the Q12 records, measured by `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on
-+the `edits.json` and `ledger.json` pinned there, and read entry by entry (252 drift entries, none unexplained): 185
++the 471-record `edits.json` (sha256 `6057bcd8bd4c4bdfc0933c793466d802899e33eb97563364be2df1a167ca4701`) and its
++`ledger.json` (sha256 `718105a66b950f2d6ab964f646dbd293b27692965b105c46a292480c40d6aea6`), and read entry by entry (252
++drift entries, none unexplained): 185
 +unchanged (the checker's 186 unchanged rows less D170, whose line #1591 changed), 193 moved (35 shifted rows, 155 moved
 +entries and the 3 §31 records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 12 re-cut, 74 added;
 +the ledger has 469 splices in 48 files and 471 edit records.]
@@ -443,8 +445,12 @@
 +at `47ab8c0d54b8b6cc23f74784da4ffade2d9b8b28` stay as historical evidence.
 +
 +[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding are in
-+`q13-edit-records.json` and `q13-trace.md`. `edits.json`, `ledger.json` and the pins of §32.10 are not changed here;
-+the records enter them at re-pinning, after the independent review Q13 requires, and the classes are measured then.]
++`q13-edit-records.json` and `q13-trace.md`; the plan commit carries the Q13 records in `edits.json`. With the Q13
++records, measured by `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on the
++`edits.json` and `ledger.json` pinned there, and read entry by entry (255 drift entries, none unexplained): 185
++unchanged (the checker's 186 unchanged rows less D170, whose line #1591 changed), 193 moved (35 shifted rows, 155 moved
++entries and the 3 §31 records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 12 re-cut, 77 added;
++the ledger has 472 splices in 48 files and 474 edit records.]
 +
 +**Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 +Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
@@ -637,7 +643,7 @@
 +      positive, with an individually justified reason. This category is not available for genuine
 +      finiteness-dependent statements: the four classifications and the retirement-defect rule apply to those
 +      statements without modification. No search pattern is weakened, and no hit is exempted as a class (owner
-+      decision Q13, #1477 comment 7256896938). This clarification applies to the final-candidate run. The eleven
++      decision Q13, #1477 comment 7256896938). This clarification applies only to the final-candidate run. The eleven
 +      lexical false positives of the classification of `47ab8c0d` are recorded individually, each with its location
 +      in X, its text, its matching pattern and its reason, in `item2ii-lexical-false-positives.json`;
 +   3. `preserve_check.py --commit X --plan F` reports 0 findings, so every pattern-matching line not at H lies in a
@@ -822,8 +828,8 @@
 +
 +| File | SHA-256 |
 +|---|---|
-+| `edits.json` | `6057bcd8bd4c4bdfc0933c793466d802899e33eb97563364be2df1a167ca4701` |
-+| `ledger.json` | `718105a66b950f2d6ab964f646dbd293b27692965b105c46a292480c40d6aea6` |
++| `edits.json` | `ebb56097da3f91263dd6ce6fc6f7a5b071846594f8b0d6549b50852630308daa` |
++| `ledger.json` | `8d2ec3e31311fa54d427852a36699fdf0caa01df5cdbe54661ca1cccdfeaa8d1` |
 +| `edits_check.py` | `1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f` |
 +| `guards_check.py` | `19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478` |
 +| `preserve_check.py` | `0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe` |

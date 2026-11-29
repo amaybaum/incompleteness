@@ -31,7 +31,7 @@ written later, on the plan branch.
 - `item2ii-lexical-false-positives.json`: the eleven lexical false positives of §32.3 item 2 (ii), as clarified by
   owner decision Q13, each with its location in X, its text, its matching pattern and its reason.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
-- `edits.json` and `ledger.json`: the final edit list (471 records) and its ledger at H (469 splices in 48 files),
+- `edits.json` and `ledger.json`: the final edit list (474 records) and its ledger at H (472 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
 - `splice-classes-at-h.json`: the class of each of the 399 splices.
 - `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
@@ -268,7 +268,7 @@ reviewers' exact wording: F1 of `evidence/reviews-20261128/scientific-delta-fina
 and D-1 of `evidence/reviews-20261128/item2ii-classification-47ab8c0d/review.md` at ch06:62 and its FULL mirror (D483,
 D484), both on `tools/a1-evidence-reviews-20261128` at `7dcb315a29b9900c03b51020997438f3839ab49a`. `q13-edit-records.json`
 holds the records and `q13-trace.md` traces them. §32.2 states the additions: 474 records, 472 splices in 48 files.
-`edits.json`, `ledger.json`, the pins and the checkers are unchanged; re-pinning follows the independent review.
+They enter `edits.json` and `ledger.json` at the final pins (Q13) below, after the independent review.
 
 ## The item 2 (ii) clarification (Q13)
 
@@ -277,3 +277,14 @@ independently classified, and a hit that neither states nor uses finiteness of t
 the total configuration space may be classified as a lexical false positive, with an individually justified reason.
 The category is not available for genuine finiteness-dependent statements, and no pattern is weakened.
 `item2ii-lexical-false-positives.json` records the eleven cases of the classification of `47ab8c0d` individually.
+
+## The final pins (Q13)
+
+Under G1 item 3 and Q13, `edits.json` holds the 474 records: the 471 pinned records, then D482–D484 in P's schema and
+key order. Without the Q13 records the same builder reproduces the 471-record `edits.json` (`6057bcd8…`) byte for
+byte. `ledger.json` was written by the pinned `preserve_check.py --build-ledger` at a simulated F carrying the record
+directory: 472 splices in 48 files, 2 retained-site records, 0 validation findings. The pinned
+`preserve_check.py --reconcile` there reports 255 drift entries, each matched to its class; the class counts of the
+Q13 block of §32.2 are measured by it, and §32.10 pins both files. The three nits of the independent review of the Q13
+records are corrected in `q13-trace.md`, §32.3 item 2 (ii) and cases 4 and 9 of
+`item2ii-lexical-false-positives.json`. The checkers and `stale-edit-records.json` are unchanged.
