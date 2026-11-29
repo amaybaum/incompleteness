@@ -1,0 +1,1719 @@
+{
+ "schema": "a1exit-g2-static-findings-v1",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "edits_json_sha256": "906a78a9bf7c3fddadc9f4ce3c891fb128bc543506faf047afcf4311212aaea5",
+ "setup": "edits_check --static in the disposable clone at H with the stand-in record directory (runs-at-h-final.json), first against the frozen site map at H (verification/audits/foundations/a1exit-ledger-20261120/sitemap.json as committed), then against the map that ledger_check build writes at H. The analysis loads edits_check.py from the record directory and calls its own sitemap_check and line_map on copies of the two maps; it changes no checker, record or map in the clone. Every cause below is a computed fact, recorded with the values that establish it.",
+ "site_maps": {
+  "frozen": {
+   "sha256": "586c526b52e2c6afc124a1a56fe5888abd2a89a4368af174aa303ceb390a2cb9",
+   "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+   "manuscript_digest": "eee967f97df9c39d406ad7a36b44204d3dd8953d7eeb4054e0496ca96c7d1949"
+  },
+  "rebuilt_at_H": {
+   "sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+   "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+   "manuscript_digest": "60550f4f1d61af08a7c2676fe8a64fa2a0b0dad128666c74fe5d80adcea8f20d"
+  }
+ },
+ "runs": [
+  {
+   "map": "frozen",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --static",
+   "exit_status": 1,
+   "output_sha256": "5b318b61d69ee281f4949393046f6ce7f9cf43f2cd3006a5c9da06847c4a7827"
+  },
+  {
+   "map": "rebuilt at H",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --static",
+   "exit_status": 1,
+   "output_sha256": "6e209a6db5e3e06f0e565ebaa8b37eeabe43b21fb13b67086ca505a2702e724a"
+  }
+ ],
+ "frozen_map": {
+  "findings": [
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:5282",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+    "cause": "withdrawal of D185 (G1 item 4)",
+    "mechanical_check": {
+     "P_ptr_records_covering_the_site_at_53c6601a_with_the_frozen_map": [
+      "D185"
+     ],
+     "P_records_at_H": [
+      {
+       "id": "D185",
+       "P_old_count_at_H": 0,
+       "P_new_count_at_H": 1,
+       "P_new_line_at_H": 5284
+      }
+     ]
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch19-open-problems.md:212",
+    "text": "ptr site book/ch19-open-problems.md:212 has no edit",
+    "cause": "withdrawal of D184 (G1 item 4)",
+    "mechanical_check": {
+     "P_ptr_records_covering_the_site_at_53c6601a_with_the_frozen_map": [
+      "D184"
+     ],
+     "P_records_at_H": [
+      {
+       "id": "D184",
+       "P_old_count_at_H": 0,
+       "P_new_count_at_H": 1,
+       "P_new_line_at_H": 212
+      }
+     ]
+    },
+    "explained": true
+   }
+  ],
+  "P_at_its_own_base_with_the_frozen_map": {
+   "ptr_sites": 194,
+   "with_edit": 194,
+   "findings": []
+  },
+  "add_back": {
+   "records": [
+    "D184",
+    "D185"
+   ],
+   "how": "each withdrawn record restored with its P fields and old = its P new text, which occurs exactly once at H (H reads as the edit's new); kind ptr, so the cross-check counts it",
+   "ptr_sites": 194,
+   "with_edit": 194,
+   "findings": []
+  },
+  "add_back_each": [
+   {
+    "restored": "D184",
+    "findings": [
+     "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit"
+    ]
+   },
+   {
+    "restored": "D185",
+    "findings": [
+     "ptr site book/ch19-open-problems.md:212 has no edit"
+    ]
+   }
+  ],
+  "summary": {
+   "findings": 2,
+   "explained": 2,
+   "unexplained": []
+  }
+ },
+ "rebuilt_map": {
+  "map_fact": {
+   "pin_field": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+   "frozen_manuscript_digest": "eee967f97df9c39d406ad7a36b44204d3dd8953d7eeb4054e0496ca96c7d1949",
+   "rebuilt_manuscript_digest": "60550f4f1d61af08a7c2676fe8a64fa2a0b0dad128666c74fe5d80adcea8f20d",
+   "reading": "ledger_check build at H writes line numbers of the H tree but keeps pin e837e3db; sitemap_check maps each edit line at the drafting base H back to the pin e837e3db (line_map) and compares the declared site, also e837e3db-numbered, with map lines that are H-numbered"
+  },
+  "findings": [
+   {
+    "file_line": "papers/Main.md:586",
+    "text": "D007: declared site papers/Main.md:586 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D007",
+    "old_line_at_H": 590,
+    "pin_line_by_checker_line_map": 586,
+    "rebuilt_map_has_ptr_site_at_H_line": false,
+    "text_at_H": "*Corollary (single controlled dynamics).* *The per-instrument family assembles into one map: on the enlarged hidden sector carrying a read-only program register",
+    "pin_line_carried_to_H": 590,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "cause": "override anchor mismatch: the frozen map has a ptr site at pin line 586 (extra); in the rebuilt map ledger_check applied the override keyed papers/Main.md:586 to H line 586, its anchor is on H line 590, so the entry was given code None (\"override anchor mismatch\") and the rebuilt map has no ptr site at H line 590, where the record's old lies",
+    "mechanical_check": {
+     "frozen_ptr_at_pin_line": true,
+     "rebuilt_entry_at_same_number": {
+      "code": null,
+      "reason": "override anchor mismatch at papers/Main.md:586 (expected \"*Corollary (single controlled dynamics).* *The per-instrumen\")"
+     },
+     "anchor_found_at_H_lines": [
+      590
+     ],
+     "rebuilt_ptr_at_H_line": false,
+     "H_line": 590,
+     "carried_pin_line_equals_H_line": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:594",
+    "text": "D008: declared site papers/Main.md:594 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D008",
+    "old_line_at_H": 598,
+    "pin_line_by_checker_line_map": 594,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "Each added principle is independently necessary, on the qubit, relative to the OI core, well-formedness, and the other two (kernel: `oiPlus_independence` in `OI",
+    "pin_line_carried_to_H": 598,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:598 has no edit",
+    "cause": "numbering: the record's old is on H line 598, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 594 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 594,
+     "H_line": 598,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:646",
+    "text": "D009: declared site papers/Main.md:646 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D009",
+    "old_line_at_H": 650,
+    "pin_line_by_checker_line_map": 646,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "*Remark (consolidation).* The equivalence is per-horizon, and the universal all-time form is settled *negative*: a bijection on a finite set has finite order $L",
+    "pin_line_carried_to_H": 650,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:650 has no edit",
+    "cause": "numbering: the record's old is on H line 650, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 646 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 646,
+     "H_line": 650,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:708",
+    "text": "D010: declared site papers/Main.md:708 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D010",
+    "old_line_at_H": 712,
+    "pin_line_by_checker_line_map": 708,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "$\\epsilon$ does not smuggle in a quantum assumption, but the reason is foundational rather than field-theoretic. Finiteness of the *visible* configuration space",
+    "pin_line_carried_to_H": 712,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:712 has no edit",
+    "cause": "numbering: the record's old is on H line 712, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 708 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 708,
+     "H_line": 712,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:708",
+    "text": "D011: declared site papers/Main.md:708 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D011",
+    "old_line_at_H": 712,
+    "pin_line_by_checker_line_map": 708,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "$\\epsilon$ does not smuggle in a quantum assumption, but the reason is foundational rather than field-theoretic. Finiteness of the *visible* configuration space",
+    "pin_line_carried_to_H": 712,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:712 has no edit",
+    "cause": "numbering: the record's old is on H line 712, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 708 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 708,
+     "H_line": 712,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:726",
+    "text": "D012: declared site papers/Main.md:726 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D012",
+    "old_line_at_H": 730,
+    "pin_line_by_checker_line_map": 726,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**Falsifiability.** The framework's structural claim is that *the hidden sector is a classical substratum* — a deterministic bijection on a set, finite under th",
+    "pin_line_carried_to_H": 730,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:730 has no edit",
+    "cause": "numbering: the record's old is on H line 730, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 726 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 726,
+     "H_line": 730,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch09-universality.md:182",
+    "text": "D174: declared site book/ch09-universality.md:182 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D174",
+    "old_line_at_H": 184,
+    "pin_line_by_checker_line_map": 182,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The two programs at different levels.** String theory is a continuum quantum-gravity program: it postulates a Lorentzian ten- or eleven-dimensional spacetime ",
+    "pin_line_carried_to_H": 184,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/ch09-universality.md:184 has no edit",
+    "cause": "numbering: the record's old is on H line 184, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 182 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 182,
+     "H_line": 184,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:2597",
+    "text": "D175: mirror line book/The-Incompleteness-of-Observation-FULL.md:2597 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D175",
+    "old_line_at_H": 2599,
+    "pin_line_by_checker_line_map": 2597,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The two programs at different levels.** String theory is a continuum quantum-gravity program: it postulates a Lorentzian ten- or eleven-dimensional spacetime ",
+    "pin_line_carried_to_H": 2599,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2599 has no edit",
+    "cause": "numbering: the record's old is on H line 2599, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 2597 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 2597,
+     "H_line": 2599,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch09-universality.md:188",
+    "text": "D176: declared site book/ch09-universality.md:188 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D176",
+    "old_line_at_H": 190,
+    "pin_line_by_checker_line_map": 188,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The matrix-model bridge.** A potential bridge between the two programs runs through matrix models. The framework's bijection $\\varphi$ acts on a configuration",
+    "pin_line_carried_to_H": 190,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/ch09-universality.md:190 has no edit",
+    "cause": "numbering: the record's old is on H line 190, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 188 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 188,
+     "H_line": 190,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:2603",
+    "text": "D177: mirror line book/The-Incompleteness-of-Observation-FULL.md:2603 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D177",
+    "old_line_at_H": 2605,
+    "pin_line_by_checker_line_map": 2603,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The matrix-model bridge.** A potential bridge between the two programs runs through matrix models. The framework's bijection $\\varphi$ acts on a configuration",
+    "pin_line_carried_to_H": 2605,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2605 has no edit",
+    "cause": "numbering: the record's old is on H line 2605, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 2603 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 2603,
+     "H_line": 2605,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch09-universality.md:192",
+    "text": "D178: declared site book/ch09-universality.md:192 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D178",
+    "old_line_at_H": 194,
+    "pin_line_by_checker_line_map": 192,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "*A1 (finiteness).* The framework's representative has finite $|S|$. Matrix models with $N \\to \\infty$ limits violate this strictly; at finite $N$ the matrix ent",
+    "pin_line_carried_to_H": 194,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/ch09-universality.md:194 has no edit",
+    "cause": "numbering: the record's old is on H line 194, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 192 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 192,
+     "H_line": 194,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:2607",
+    "text": "D179: mirror line book/The-Incompleteness-of-Observation-FULL.md:2607 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D179",
+    "old_line_at_H": 2609,
+    "pin_line_by_checker_line_map": 2607,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "*A1 (finiteness).* The framework's representative has finite $|S|$. Matrix models with $N \\to \\infty$ limits violate this strictly; at finite $N$ the matrix ent",
+    "pin_line_carried_to_H": 2609,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2609 has no edit",
+    "cause": "numbering: the record's old is on H line 2609, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 2607 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 2607,
+     "H_line": 2609,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch09-universality.md:192",
+    "text": "D180: declared site book/ch09-universality.md:192 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D180",
+    "old_line_at_H": 194,
+    "pin_line_by_checker_line_map": 192,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "*A1 (finiteness).* The framework's representative has finite $|S|$. Matrix models with $N \\to \\infty$ limits violate this strictly; at finite $N$ the matrix ent",
+    "pin_line_carried_to_H": 194,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/ch09-universality.md:194 has no edit",
+    "cause": "numbering: the record's old is on H line 194, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 192 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 192,
+     "H_line": 194,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:5196",
+    "text": "D183: mirror line book/The-Incompleteness-of-Observation-FULL.md:5196 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D183",
+    "old_line_at_H": 5198,
+    "pin_line_by_checker_line_map": 5196,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**Framework status.** Split — fixed-basis representation settled exactly; coherent operational extension characterized by five conditions. Every finite-horizon ",
+    "pin_line_carried_to_H": 5198,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5198 has no edit",
+    "cause": "numbering: the record's old is on H line 5198, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 5196 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 5196,
+     "H_line": 5198,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:5430",
+    "text": "D191: mirror line book/The-Incompleteness-of-Observation-FULL.md:5430 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D191",
+    "old_line_at_H": 5432,
+    "pin_line_by_checker_line_map": 5430,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "*Mathematics and logical foundations.* The framework presupposes standard mathematics (ZFC set theory, the integers, finite combinatorics) without addressing th",
+    "pin_line_carried_to_H": 5432,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5432 has no edit",
+    "cause": "numbering: the record's old is on H line 5432, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 5430 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 5430,
+     "H_line": 5432,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6171",
+    "text": "D193: mirror line book/The-Incompleteness-of-Observation-FULL.md:6171 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D193",
+    "old_line_at_H": 6173,
+    "pin_line_by_checker_line_map": 6171,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "Sections C.4-C.6 engage the foundational concerns: the role of the stochastic-quantum bridge (Barandes route), the necessity direction of the characterization t",
+    "pin_line_carried_to_H": 6173,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6173 has no edit",
+    "cause": "numbering: the record's old is on H line 6173, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 6171 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 6171,
+     "H_line": 6173,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6251",
+    "text": "D195: mirror line book/The-Incompleteness-of-Observation-FULL.md:6251 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D195",
+    "old_line_at_H": 6253,
+    "pin_line_by_checker_line_map": 6251,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "## C.6 Finiteness: is posit A1 too strong?",
+    "pin_line_carried_to_H": 6253,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": null,
+    "cause": "numbering: the record's old is on H line 6253, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 6251 and compares that with the H-numbered map. The line moved +2 from the pin to H; its H site book/The-Incompleteness-of-Observation-FULL.md:6253 gives no \"has no edit\" finding because the pin-numbered key of D197 equals it",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 6251,
+     "H_line": 6253,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": false
+    },
+    "explained": true,
+    "masked_partner": {
+     "H_site": "book/The-Incompleteness-of-Observation-FULL.md:6253",
+     "reached_by_pin_numbered_key_of": [
+      "D197"
+     ]
+    }
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6257",
+    "text": "D199: mirror line book/The-Incompleteness-of-Observation-FULL.md:6257 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D199",
+    "old_line_at_H": 6259,
+    "pin_line_by_checker_line_map": 6257,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The framework's response.** Posit A1 plays different roles in different parts of the framework's content, with different evidential supports for each role.",
+    "pin_line_carried_to_H": 6259,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": null,
+    "cause": "numbering: the record's old is on H line 6259, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 6257 and compares that with the H-numbered map. The line moved +2 from the pin to H; its H site book/The-Incompleteness-of-Observation-FULL.md:6259 gives no \"has no edit\" finding because the pin-numbered key of D201 equals it",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 6257,
+     "H_line": 6259,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": false
+    },
+    "explained": true,
+    "masked_partner": {
+     "H_site": "book/The-Incompleteness-of-Observation-FULL.md:6259",
+     "reached_by_pin_numbered_key_of": [
+      "D201"
+     ]
+    }
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6265",
+    "text": "D209: mirror line book/The-Incompleteness-of-Observation-FULL.md:6265 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D209",
+    "old_line_at_H": 6267,
+    "pin_line_by_checker_line_map": 6265,
+    "rebuilt_map_has_ptr_site_at_H_line": false,
+    "text_at_H": "**The \"finite degrees of freedom\" framing.** The standard intuition that \"the universe has infinitely many degrees of freedom\" comes from quantum field theory t",
+    "pin_line_carried_to_H": 6267,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "cause": "override anchor mismatch: the frozen map has a ptr site at pin line 6265 (extra); in the rebuilt map ledger_check applied the override keyed book/The-Incompleteness-of-Observation-FULL.md:6265 to H line 6265, its anchor is on H line 6267, so the entry was given code None (\"override anchor mismatch\") and the rebuilt map has no ptr site at H line 6267, where the record's old lies",
+    "mechanical_check": {
+     "frozen_ptr_at_pin_line": true,
+     "rebuilt_entry_at_same_number": {
+      "code": null,
+      "reason": "override anchor mismatch at book/The-Incompleteness-of-Observation-FULL.md:6265 (expected \"**The \"finite degrees of freedom\" framing.** The standard in\")"
+     },
+     "anchor_found_at_H_lines": [
+      6267
+     ],
+     "rebuilt_ptr_at_H_line": false,
+     "H_line": 6267,
+     "carried_pin_line_equals_H_line": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6267",
+    "text": "D211: mirror line book/The-Incompleteness-of-Observation-FULL.md:6267 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D211",
+    "old_line_at_H": 6269,
+    "pin_line_by_checker_line_map": 6267,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "The framework's content is therefore that the continuum QFT description is the *emergent* description — finite at the substratum level under A1 but *appearing* ",
+    "pin_line_carried_to_H": 6269,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": null,
+    "cause": "numbering: the record's old is on H line 6269, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 6267 and compares that with the H-numbered map. The line moved +2 from the pin to H; its H site book/The-Incompleteness-of-Observation-FULL.md:6269 gives no \"has no edit\" finding because the pin-numbered key of D215 equals it",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 6267,
+     "H_line": 6269,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": false
+    },
+    "explained": true,
+    "masked_partner": {
+     "H_site": "book/The-Incompleteness-of-Observation-FULL.md:6269",
+     "reached_by_pin_numbered_key_of": [
+      "D215"
+     ]
+    }
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6291",
+    "text": "D219: mirror line book/The-Incompleteness-of-Observation-FULL.md:6291 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D219",
+    "old_line_at_H": 6293,
+    "pin_line_by_checker_line_map": 6291,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The computability of the substratum-level dynamics.** A related concern is whether the framework's substratum-level dynamics is *computable in principle* — wh",
+    "pin_line_carried_to_H": 6293,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6293 has no edit",
+    "cause": "numbering: the record's old is on H line 6293, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 6291 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 6291,
+     "H_line": 6293,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6628",
+    "text": "D223: mirror line book/The-Incompleteness-of-Observation-FULL.md:6628 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D223",
+    "old_line_at_H": 6630,
+    "pin_line_by_checker_line_map": 6628,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**Substratum.** The underlying deterministic system $(S, \\varphi)$, modelled by a bijection on total configurations. Its total configuration space is finite in ",
+    "pin_line_carried_to_H": 6630,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6630 has no edit",
+    "cause": "numbering: the record's old is on H line 6630, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 6628 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 6628,
+     "H_line": 6630,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:732",
+    "text": "D224: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D224",
+    "old_line_at_H": 736,
+    "pin_line_by_checker_line_map": 732,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The posit ledger.** The two-axiom presentation of §1.2 names the foundation's primitives; the full argument consumes more inputs than two, and they are collec",
+    "pin_line_carried_to_H": 732,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": "line changed"
+     },
+     {
+      "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+      "subject": "Merge pull request #1606: settled wording for the n^3 bound import (#924)",
+      "delta": "line changed"
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:736 has no edit",
+    "cause": "numbering: the record's old is on H line 736, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 732 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 732,
+     "H_line": 736,
+     "carried_pin_line_equals_H_line": false,
+     "line_changed_by": [
+      "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad"
+     ],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:732",
+    "text": "D225: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D225",
+    "old_line_at_H": 736,
+    "pin_line_by_checker_line_map": 732,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The posit ledger.** The two-axiom presentation of §1.2 names the foundation's primitives; the full argument consumes more inputs than two, and they are collec",
+    "pin_line_carried_to_H": 732,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": "line changed"
+     },
+     {
+      "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+      "subject": "Merge pull request #1606: settled wording for the n^3 bound import (#924)",
+      "delta": "line changed"
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:736 has no edit",
+    "cause": "numbering: the record's old is on H line 736, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 732 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 732,
+     "H_line": 736,
+     "carried_pin_line_equals_H_line": false,
+     "line_changed_by": [
+      "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad"
+     ],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:732",
+    "text": "D226: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D226",
+    "old_line_at_H": 736,
+    "pin_line_by_checker_line_map": 732,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The posit ledger.** The two-axiom presentation of §1.2 names the foundation's primitives; the full argument consumes more inputs than two, and they are collec",
+    "pin_line_carried_to_H": 732,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": "line changed"
+     },
+     {
+      "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+      "subject": "Merge pull request #1606: settled wording for the n^3 bound import (#924)",
+      "delta": "line changed"
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:736 has no edit",
+    "cause": "numbering: the record's old is on H line 736, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 732 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 732,
+     "H_line": 736,
+     "carried_pin_line_equals_H_line": false,
+     "line_changed_by": [
+      "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad"
+     ],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:732",
+    "text": "D227: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D227",
+    "old_line_at_H": 736,
+    "pin_line_by_checker_line_map": 732,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The posit ledger.** The two-axiom presentation of §1.2 names the foundation's primitives; the full argument consumes more inputs than two, and they are collec",
+    "pin_line_carried_to_H": 732,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": "line changed"
+     },
+     {
+      "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+      "subject": "Merge pull request #1606: settled wording for the n^3 bound import (#924)",
+      "delta": "line changed"
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:736 has no edit",
+    "cause": "numbering: the record's old is on H line 736, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 732 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 732,
+     "H_line": 736,
+     "carried_pin_line_equals_H_line": false,
+     "line_changed_by": [
+      "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad"
+     ],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:732",
+    "text": "D228: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D228",
+    "old_line_at_H": 736,
+    "pin_line_by_checker_line_map": 732,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The posit ledger.** The two-axiom presentation of §1.2 names the foundation's primitives; the full argument consumes more inputs than two, and they are collec",
+    "pin_line_carried_to_H": 732,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": "line changed"
+     },
+     {
+      "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+      "subject": "Merge pull request #1606: settled wording for the n^3 bound import (#924)",
+      "delta": "line changed"
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:736 has no edit",
+    "cause": "numbering: the record's old is on H line 736, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 732 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 732,
+     "H_line": 736,
+     "carried_pin_line_equals_H_line": false,
+     "line_changed_by": [
+      "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad"
+     ],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:732",
+    "text": "D253: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D253",
+    "old_line_at_H": 736,
+    "pin_line_by_checker_line_map": 732,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**The posit ledger.** The two-axiom presentation of §1.2 names the foundation's primitives; the full argument consumes more inputs than two, and they are collec",
+    "pin_line_carried_to_H": 732,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": "line changed"
+     },
+     {
+      "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+      "subject": "Merge pull request #1606: settled wording for the n^3 bound import (#924)",
+      "delta": "line changed"
+     }
+    ],
+    "paired_finding": "ptr site papers/Main.md:736 has no edit",
+    "cause": "numbering: the record's old is on H line 736, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 732 and compares that with the H-numbered map. The line moved +4 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 732,
+     "H_line": 736,
+     "carried_pin_line_equals_H_line": false,
+     "line_changed_by": [
+      "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad"
+     ],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6502",
+    "text": "D236: mirror line book/The-Incompleteness-of-Observation-FULL.md:6502 is not a ptr site of the map",
+    "kind": "mirror line",
+    "record": "D236",
+    "old_line_at_H": 6504,
+    "pin_line_by_checker_line_map": 6502,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "**A1 (Finiteness).** The open hypothesis, not adopted, that the substratum has a finite total configuration space (Chapter 2 §2.4), as assumed in the minimal fi",
+    "pin_line_carried_to_H": 6504,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": null,
+    "cause": "numbering: the record's old is on H line 6504, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 6502 and compares that with the H-numbered map. The line moved +2 from the pin to H; its H site book/The-Incompleteness-of-Observation-FULL.md:6504 gives no \"has no edit\" finding because the pin-numbered key of D221 equals it",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 6502,
+     "H_line": 6504,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": false
+    },
+    "explained": true,
+    "masked_partner": {
+     "H_site": "book/The-Incompleteness-of-Observation-FULL.md:6504",
+     "reached_by_pin_numbered_key_of": [
+      "D221"
+     ]
+    }
+   },
+   {
+    "file_line": "book/ch09-universality.md:192",
+    "text": "D359: declared site book/ch09-universality.md:192 is not a ptr site of the map",
+    "kind": "declared site",
+    "record": "D359",
+    "old_line_at_H": 194,
+    "pin_line_by_checker_line_map": 192,
+    "rebuilt_map_has_ptr_site_at_H_line": true,
+    "text_at_H": "*A1 (finiteness).* The framework's representative has finite $|S|$. Matrix models with $N \\to \\infty$ limits violate this strictly; at finite $N$ the matrix ent",
+    "pin_line_carried_to_H": 194,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_finding": "ptr site book/ch09-universality.md:194 has no edit",
+    "cause": "numbering: the record's old is on H line 194, a ptr site of the rebuilt (H-numbered) map; the checker maps it to pin line 192 and compares that with the H-numbered map. The line moved +2 from the pin to H",
+    "mechanical_check": {
+     "rebuilt_ptr_at_H_line": true,
+     "checker_pin_line": 192,
+     "H_line": 194,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": [],
+     "paired_finding_present": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:2599",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2599 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D175"
+    ],
+    "pin_line_of_this_H_line": 2597,
+    "text_at_H": "**The two programs at different levels.** String theory is a continuum quantum-gravity program: it postulates a Lorentzian ten- or eleven-dimensional spacetime ",
+    "pin_line_carried_to_H": 2599,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D175: mirror line book/The-Incompleteness-of-Observation-FULL.md:2597 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D175 have their old on this H line; the checker counts them at pin line 2597, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 2597,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:2605",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2605 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D177"
+    ],
+    "pin_line_of_this_H_line": 2603,
+    "text_at_H": "**The matrix-model bridge.** A potential bridge between the two programs runs through matrix models. The framework's bijection $\\varphi$ acts on a configuration",
+    "pin_line_carried_to_H": 2605,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D177: mirror line book/The-Incompleteness-of-Observation-FULL.md:2603 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D177 have their old on this H line; the checker counts them at pin line 2603, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 2603,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:2609",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2609 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D179",
+     "D181",
+     "D360"
+    ],
+    "pin_line_of_this_H_line": 2607,
+    "text_at_H": "*A1 (finiteness).* The framework's representative has finite $|S|$. Matrix models with $N \\to \\infty$ limits violate this strictly; at finite $N$ the matrix ent",
+    "pin_line_carried_to_H": 2609,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D179: mirror line book/The-Incompleteness-of-Observation-FULL.md:2607 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D179, D181, D360 have their old on this H line; the checker counts them at pin line 2607, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 2607,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:5198",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5198 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D183"
+    ],
+    "pin_line_of_this_H_line": 5196,
+    "text_at_H": "**Framework status.** Split — fixed-basis representation settled exactly; coherent operational extension characterized by five conditions. Every finite-horizon ",
+    "pin_line_carried_to_H": 5198,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D183: mirror line book/The-Incompleteness-of-Observation-FULL.md:5196 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D183 have their old on this H line; the checker counts them at pin line 5196, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 5196,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:5288",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5288 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D189"
+    ],
+    "pin_line_of_this_H_line": 5286,
+    "text_at_H": "**Assessment.** The framework identifies this question as the only genuinely irreducible mystery — not a gap in the framework's reach but the boundary of all po",
+    "pin_line_carried_to_H": 5288,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [],
+    "cause": "numbering: the ptr records D189 have their old on this H line; the checker counts them at pin line 5286, so this H-numbered site is not reached; none of D189 is itself a finding because each pin-numbered key is another H-numbered ptr site",
+    "mechanical_check": {
+     "checker_pin_line": 5286,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true,
+    "records_pin_numbered_keys": {
+     "D189": "book/The-Incompleteness-of-Observation-FULL.md:5286"
+    },
+    "records_keys_are_rebuilt_ptr_sites": {
+     "D189": true
+    }
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:5432",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5432 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D191"
+    ],
+    "pin_line_of_this_H_line": 5430,
+    "text_at_H": "*Mathematics and logical foundations.* The framework presupposes standard mathematics (ZFC set theory, the integers, finite combinatorics) without addressing th",
+    "pin_line_carried_to_H": 5432,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D191: mirror line book/The-Incompleteness-of-Observation-FULL.md:5430 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D191 have their old on this H line; the checker counts them at pin line 5430, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 5430,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6173",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6173 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D193"
+    ],
+    "pin_line_of_this_H_line": 6171,
+    "text_at_H": "Sections C.4-C.6 engage the foundational concerns: the role of the stochastic-quantum bridge (Barandes route), the necessity direction of the characterization t",
+    "pin_line_carried_to_H": 6173,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D193: mirror line book/The-Incompleteness-of-Observation-FULL.md:6171 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D193 have their old on this H line; the checker counts them at pin line 6171, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 6171,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6255",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6255 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D197"
+    ],
+    "pin_line_of_this_H_line": 6253,
+    "text_at_H": "A third foundational objection concerns the framework's finiteness hypothesis — posit A1 (Chapter 2 §2.4), an open hypothesis, not adopted, takes the substratum",
+    "pin_line_carried_to_H": 6255,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [],
+    "cause": "numbering: the ptr records D197 have their old on this H line; the checker counts them at pin line 6253, so this H-numbered site is not reached; none of D197 is itself a finding because each pin-numbered key is another H-numbered ptr site",
+    "mechanical_check": {
+     "checker_pin_line": 6253,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true,
+    "records_pin_numbered_keys": {
+     "D197": "book/The-Incompleteness-of-Observation-FULL.md:6253"
+    },
+    "records_keys_are_rebuilt_ptr_sites": {
+     "D197": true
+    }
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6273",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6273 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D217"
+    ],
+    "pin_line_of_this_H_line": 6271,
+    "text_at_H": "A1 is therefore not just a mathematical convenience but a structurally consequential hypothesis, motivated by the Bekenstein bound and compatible with continuum",
+    "pin_line_carried_to_H": 6273,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [],
+    "cause": "numbering: the ptr records D217 have their old on this H line; the checker counts them at pin line 6271, so this H-numbered site is not reached; none of D217 is itself a finding because each pin-numbered key is another H-numbered ptr site",
+    "mechanical_check": {
+     "checker_pin_line": 6271,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true,
+    "records_pin_numbered_keys": {
+     "D217": "book/The-Incompleteness-of-Observation-FULL.md:6271"
+    },
+    "records_keys_are_rebuilt_ptr_sites": {
+     "D217": true
+    }
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6293",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6293 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D219"
+    ],
+    "pin_line_of_this_H_line": 6291,
+    "text_at_H": "**The computability of the substratum-level dynamics.** A related concern is whether the framework's substratum-level dynamics is *computable in principle* — wh",
+    "pin_line_carried_to_H": 6293,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D219: mirror line book/The-Incompleteness-of-Observation-FULL.md:6291 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D219 have their old on this H line; the checker counts them at pin line 6291, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 6291,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6506",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6506 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D221"
+    ],
+    "pin_line_of_this_H_line": 6504,
+    "text_at_H": "**Background independence (A6).** The sixth of the framework's structural assumptions A1–A6: the substratum dynamics is covariant under spatially varying intern",
+    "pin_line_carried_to_H": 6506,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [],
+    "cause": "numbering: the ptr records D221 have their old on this H line; the checker counts them at pin line 6504, so this H-numbered site is not reached; none of D221 is itself a finding because each pin-numbered key is another H-numbered ptr site",
+    "mechanical_check": {
+     "checker_pin_line": 6504,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true,
+    "records_pin_numbered_keys": {
+     "D221": "book/The-Incompleteness-of-Observation-FULL.md:6504"
+    },
+    "records_keys_are_rebuilt_ptr_sites": {
+     "D221": true
+    }
+   },
+   {
+    "file_line": "book/The-Incompleteness-of-Observation-FULL.md:6630",
+    "text": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6630 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D223"
+    ],
+    "pin_line_of_this_H_line": 6628,
+    "text_at_H": "**Substratum.** The underlying deterministic system $(S, \\varphi)$, modelled by a bijection on total configurations. Its total configuration space is finite in ",
+    "pin_line_carried_to_H": 6630,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D223: mirror line book/The-Incompleteness-of-Observation-FULL.md:6628 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D223 have their old on this H line; the checker counts them at pin line 6628, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 6628,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch09-universality.md:184",
+    "text": "ptr site book/ch09-universality.md:184 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D174"
+    ],
+    "pin_line_of_this_H_line": 182,
+    "text_at_H": "**The two programs at different levels.** String theory is a continuum quantum-gravity program: it postulates a Lorentzian ten- or eleven-dimensional spacetime ",
+    "pin_line_carried_to_H": 184,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D174: declared site book/ch09-universality.md:182 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D174 have their old on this H line; the checker counts them at pin line 182, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 182,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch09-universality.md:190",
+    "text": "ptr site book/ch09-universality.md:190 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D176"
+    ],
+    "pin_line_of_this_H_line": 188,
+    "text_at_H": "**The matrix-model bridge.** A potential bridge between the two programs runs through matrix models. The framework's bijection $\\varphi$ acts on a configuration",
+    "pin_line_carried_to_H": 190,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D176: declared site book/ch09-universality.md:188 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D176 have their old on this H line; the checker counts them at pin line 188, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 188,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch09-universality.md:194",
+    "text": "ptr site book/ch09-universality.md:194 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D178",
+     "D180",
+     "D359"
+    ],
+    "pin_line_of_this_H_line": 192,
+    "text_at_H": "*A1 (finiteness).* The framework's representative has finite $|S|$. Matrix models with $N \\to \\infty$ limits violate this strictly; at finite $N$ the matrix ent",
+    "pin_line_carried_to_H": 194,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": 2
+     }
+    ],
+    "paired_findings": [
+     "D178: declared site book/ch09-universality.md:192 is not a ptr site of the map",
+     "D180: declared site book/ch09-universality.md:192 is not a ptr site of the map",
+     "D359: declared site book/ch09-universality.md:192 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D178, D180, D359 have their old on this H line; the checker counts them at pin line 192, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 192,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "book/ch19-open-problems.md:212",
+    "text": "ptr site book/ch19-open-problems.md:212 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [],
+    "pin_line_of_this_H_line": 212,
+    "text_at_H": "*Why this equivalence class rather than another.* The framework's axioms — deterministic bijectivity, causal partition, classical probability — constrain the cl",
+    "pin_line_carried_to_H": 212,
+    "moves_pin_to_H": [
+     {
+      "commit": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+      "subject": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+      "delta": "line changed"
+     }
+    ],
+    "cause": "withdrawal of D184 (G1 item 4): no ptr record has its old on ch19:212 at H. P's only ptr record for the site was D184 (frozen-map analysis below), and H carries D184's new text on line 212: #1591 (9af64292) rewrote the line, whose number is 212 at the pin and at H",
+    "mechanical_check": {
+     "frozen_map_finding_same_site": true,
+     "add_back_D184_clears_frozen_finding": true
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:598",
+    "text": "ptr site papers/Main.md:598 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D008"
+    ],
+    "pin_line_of_this_H_line": 594,
+    "text_at_H": "Each added principle is independently necessary, on the qubit, relative to the OI core, well-formedness, and the other two (kernel: `oiPlus_independence` in `OI",
+    "pin_line_carried_to_H": 598,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_findings": [
+     "D008: declared site papers/Main.md:594 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D008 have their old on this H line; the checker counts them at pin line 594, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 594,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:650",
+    "text": "ptr site papers/Main.md:650 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D009"
+    ],
+    "pin_line_of_this_H_line": 646,
+    "text_at_H": "*Remark (consolidation).* The equivalence is per-horizon, and the universal all-time form is settled *negative*: a bijection on a finite set has finite order $L",
+    "pin_line_carried_to_H": 650,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_findings": [
+     "D009: declared site papers/Main.md:646 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D009 have their old on this H line; the checker counts them at pin line 646, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 646,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:712",
+    "text": "ptr site papers/Main.md:712 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D010",
+     "D011"
+    ],
+    "pin_line_of_this_H_line": 708,
+    "text_at_H": "$\\epsilon$ does not smuggle in a quantum assumption, but the reason is foundational rather than field-theoretic. Finiteness of the *visible* configuration space",
+    "pin_line_carried_to_H": 712,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_findings": [
+     "D010: declared site papers/Main.md:708 is not a ptr site of the map",
+     "D011: declared site papers/Main.md:708 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D010, D011 have their old on this H line; the checker counts them at pin line 708, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 708,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:730",
+    "text": "ptr site papers/Main.md:730 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D012"
+    ],
+    "pin_line_of_this_H_line": 726,
+    "text_at_H": "**Falsifiability.** The framework's structural claim is that *the hidden sector is a classical substratum* — a deterministic bijection on a set, finite under th",
+    "pin_line_carried_to_H": 730,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": 4
+     }
+    ],
+    "paired_findings": [
+     "D012: declared site papers/Main.md:726 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D012 have their old on this H line; the checker counts them at pin line 726, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 726,
+     "carried_pin_line_equals_H_line": true,
+     "line_changed_by": []
+    },
+    "explained": true
+   },
+   {
+    "file_line": "papers/Main.md:736",
+    "text": "ptr site papers/Main.md:736 has no edit",
+    "kind": "ptr site has no edit",
+    "ptr_records_whose_old_is_on_this_H_line": [
+     "D224",
+     "D225",
+     "D226",
+     "D227",
+     "D228",
+     "D253"
+    ],
+    "pin_line_of_this_H_line": 732,
+    "text_at_H": "**The posit ledger.** The two-axiom presentation of §1.2 names the foundation's primitives; the full argument consumes more inputs than two, and they are collec",
+    "pin_line_carried_to_H": 732,
+    "moves_pin_to_H": [
+     {
+      "commit": "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "subject": "Merge #1473: A1-EXIT S2-B R6 corrections",
+      "delta": "line changed"
+     },
+     {
+      "commit": "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad",
+      "subject": "Merge pull request #1606: settled wording for the n^3 bound import (#924)",
+      "delta": "line changed"
+     }
+    ],
+    "paired_findings": [
+     "D224: declared site papers/Main.md:732 is not a ptr site of the map",
+     "D225: declared site papers/Main.md:732 is not a ptr site of the map",
+     "D226: declared site papers/Main.md:732 is not a ptr site of the map",
+     "D227: declared site papers/Main.md:732 is not a ptr site of the map",
+     "D228: declared site papers/Main.md:732 is not a ptr site of the map",
+     "D253: declared site papers/Main.md:732 is not a ptr site of the map"
+    ],
+    "cause": "numbering: the ptr records D224, D225, D226, D227, D228, D253 have their old on this H line; the checker counts them at pin line 732, so this H-numbered site is not reached",
+    "mechanical_check": {
+     "checker_pin_line": 732,
+     "carried_pin_line_equals_H_line": false,
+     "line_changed_by": [
+      "a1f38284d21338b66119c870a551a670c73e3fa7",
+      "5f92e88ff6f7bdad39c9edf7ee2a0e90c0b991ad"
+     ]
+    },
+    "explained": true
+   }
+  ],
+  "rekeyed_to_pin_numbering": {
+   "ptr_sites": 191,
+   "with_edit": 189,
+   "findings": [
+    "D007: declared site papers/Main.md:586 is not a ptr site of the map",
+    "D205: mirror line book/The-Incompleteness-of-Observation-FULL.md:6263 is not a ptr site of the map",
+    "D209: mirror line book/The-Incompleteness-of-Observation-FULL.md:6265 is not a ptr site of the map",
+    "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+    "ptr site book/ch19-open-problems.md:212 has no edit"
+   ],
+   "how": "every site of the rebuilt map re-keyed from H numbering to pin numbering with edits_check's own line_map, then sitemap_check run again",
+   "ptr_sites_vs_frozen": {
+    "only_in_frozen": [
+     "book/The-Incompleteness-of-Observation-FULL.md:6263",
+     "book/The-Incompleteness-of-Observation-FULL.md:6265",
+     "papers/Main.md:586"
+    ],
+    "only_in_rekeyed_rebuilt": []
+   }
+  },
+  "masked_by_numbering_note": "re-keyed to pin numbering the rebuilt map yields exactly 5 findings: the D184/D185 sites and the 3 override-mismatch drops (D007, D205, D209). FULL:5282 (D185) and D205 do not appear among the 51 because a pin-numbered line of another record coincides with an H-numbered ptr site",
+  "summary": {
+   "findings": 51,
+   "explained": 51,
+   "unexplained": []
+  }
+ },
+ "classification_owed": "a non-author site-map classifier classifies these findings; this file states only computed causes"
+}
