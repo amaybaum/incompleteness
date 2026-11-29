@@ -1,0 +1,26 @@
+{
+ "event": "section A.49 rule 3 stop",
+ "when_utc": "2026-11-29T10:57:14Z",
+ "operation": {
+  "tool": "GitHub MCP connector",
+  "method": "issue_write create",
+  "path": "create issue in amaybaum/incompleteness",
+  "kind": "issue create (title and body)"
+ },
+ "object": "issue #1639 (id 6677871493)",
+ "owner_grant": "owner decision Q8: 'Open the separate Issue for the abstract's methodological overclaim'",
+ "title_exact": true,
+ "sent_body_sha256": "a367d713491222657c0a55fb9b8f1d2b1512516ed8cdcc4d2e98433053065075",
+ "stored_body_sha256": "ee6514266c9c67069edc63e12e99d76c7d43592df70027a9104f55341f116922",
+ "difference": "attribution footer removed from the stored body; content otherwise identical",
+ "allowlist_footer-attribution-1_applies": false,
+ "rule3_classification": "stored with unintended modification: a stop, never a retry",
+ "tail_shape_conditions": {
+  "one_object_no_labels_no_state_change": true,
+  "sent_content_stored_unchanged_as_prefix": true,
+  "remainder_only_newlines_or_one_footer": true,
+  "no_other_outstanding_stop": true
+ },
+ "scope": "only the failed operation (connector issue create) is suspended; it resumes only by a recorded owner decision after correction and validation",
+ "sequence": "ended at this write; no further GitHub write or push in this sequence"
+}
