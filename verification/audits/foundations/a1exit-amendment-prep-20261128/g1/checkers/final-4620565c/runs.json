@@ -94,6 +94,110 @@
    "result_json_sha256": "bad56bf985ec2a48f5c8b5649ea8d1d1f31a45d305a17079ca456fa162beb26d",
    "required": "PASS, identical",
    "verdict": "PASS"
+  },
+  {
+   "check": "edits_check --self-test",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --self-test",
+   "exit_status": 0,
+   "output_sha256": "fad4c28dbcdee28a692b062bbbb310e1f2d1a5e98d5f2b4038fd2ef9cd950e99",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "edits_check --static (frozen site map, before ledger_check build)",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --static",
+   "exit_status": 1,
+   "output_sha256": "5b318b61d69ee281f4949393046f6ce7f9cf43f2cd3006a5c9da06847c4a7827",
+   "result_json_sha256": null,
+   "required": "recorded only (§32.3 (i) (a)); does not decide",
+   "verdict": "FAIL",
+   "note": "diagnostic: the frozen map, as in the earlier runs"
+  },
+  {
+   "check": "ledger_check build at H (writes M)",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-ledger-20261120/ledger_check.py build",
+   "exit_status": 0,
+   "output_sha256": "6b0b5813b37d5d15a857743e37946209bcfcb9c4dabff38d5020d8d1a9b8fff1",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "M sha256 9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf"
+  },
+  {
+   "check": "item2i_check (§32.3 (i) clauses (a)-(e))",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan <F> --out item2i.json",
+   "exit_status": 0,
+   "output_sha256": "fa7f287a1dbc9dbf78a7a2426f9fc91f1d083c6f235fc670ecd0c8d42e7a2a22",
+   "result_json_sha256": "a205df564bd8df997fe0c36f1213c329d7cf33d426108c2513078b2bb9dc1798",
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "result committed as item2i-result.json; its (d) map as item2i-d-map.json"
+  },
+  {
+   "check": "edits_check --static (rebuilt map M)",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --static",
+   "exit_status": 1,
+   "output_sha256": "6e209a6db5e3e06f0e565ebaa8b37eeabe43b21fb13b67086ca505a2702e724a",
+   "result_json_sha256": null,
+   "required": "recorded only (§32.3 (i) (a)); item 2 (i) is decided by item2i_check",
+   "verdict": "FAIL",
+   "note": "51 sitemap findings; every other scan 0; each finding cross-referenced in item2i-f-list.json"
+  },
+  {
+   "check": "edits_check --commit H --simulate",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --commit feca0cd4368d8845ea9570f77844df19098b81d8 --simulate",
+   "exit_status": 0,
+   "output_sha256": "45df3a6774ff609d7ced395a5071418f3b316e24d6365bd278b16a9343f5c223",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "edits_check --pins --commit H",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --pins --commit feca0cd4368d8845ea9570f77844df19098b81d8",
+   "exit_status": 0,
+   "output_sha256": "cb3745cd3c33430601766b9509667e9459ae9bc5b085a5d95c908df2d54a2c57",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "edits_check --repo-scan --simulate --final --commit H",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit feca0cd4368d8845ea9570f77844df19098b81d8",
+   "exit_status": 0,
+   "output_sha256": "00946c954b41ca94032b7450b46572c7cf9fb7c48c6a8780275d103d9024f675",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "preserve_check --self-test",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --self-test --result-json pc-self-test.json",
+   "exit_status": 0,
+   "output_sha256": "874789a2062b7d443e196f2e6ca39036b8ea3020aea973418451e3119386acf0",
+   "result_json_sha256": "f7b2be01f0a5345a983715f1f2b93c4c581c1b7a4e1c45e1faf62f87cb20e871",
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "preserve_check --reconcile P",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6 --result-json pc-reconcile.json",
+   "exit_status": 1,
+   "output_sha256": "690268cc56d9aad06b62e501453b9ec395b76d138f88f8e7ecb80f4fa57bc072",
+   "result_json_sha256": "b8a9add6526262dd2534b43780f94e1f172300cad775ae47c891653a6f2beba1",
+   "required": "read entry by entry (§32.2); non-zero by design of the mode",
+   "verdict": "FAIL",
+   "note": "dispositions in reconcile-dispositions.json"
+  },
+  {
+   "check": "guards_check --mutants",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/guards_check.py --mutants --result-json gc-mutants.json",
+   "exit_status": 0,
+   "output_sha256": "676fb880478dbeebc9f99ee5d9ef063b6da4ac9291da97f56af2e749b9b658cc",
+   "result_json_sha256": "ee9df8d18ef7ff079a8ac91cebc316a15cdfc3d342d6ec0a8f9bd37b58e57356",
+   "required": "PASS",
+   "verdict": "PASS"
   }
  ]
 }
