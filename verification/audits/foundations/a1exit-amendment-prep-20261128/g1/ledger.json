@@ -1,7 +1,7 @@
 {
  "schema": "a1exit deletion exact-edit ledger v2",
  "base": "feca0cd4368d8845ea9570f77844df19098b81d8",
- "edits_sha256": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+ "edits_sha256": "75d22aef92cd7e220672ba601ff35f25b437da93963d47f461a0ab3dc731e7fe",
  "retained_unchanged": [
   "D032",
   "D039"
@@ -298,6 +298,16 @@
    "reason": "Owner decision Q2, finding 2: the calibration is conditional on H-count (finiteness of the total system and the conserved energy shell) as well as H-slope (GR:58, GR:88, GR:627 §8.5(b)); the condition is added as at the resolved sites SM:166, appB:169, Sub:375, Sub:529, Structure:184, ch09:88, ch09:92 (\"conditional on H-slope and the further conditions of [GR §8.5(b)]\"), propagating D403. FULL mirror of D421."
   },
   {
+   "id": "D447",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 198882,
+   "end": 198976,
+   "old_sha256": "ea4c4401ee4204f7ec4ad6dce73ba35e7d7fd3b94d15d55752ec6e12943bb90a",
+   "new": "equivariant condensate gives, under H-count, the Bekenstein-Hawking entropy as the boundary mode count. H-Bell",
+   "new_sha256": "9e3c6d10df6ed7730a40070fdd7949f4c9fd472865e3b81e19e3b32a1dc3d946",
+   "reason": "The same unconditioned Bekenstein-Hawking clause as ch02:216; the record adds the H-count condition. FULL mirror of D446."
+  },
+  {
    "id": "D133",
    "file": "book/The-Incompleteness-of-Observation-FULL.md",
    "start": 203719,
@@ -306,6 +316,16 @@
    "new": "a set with a deterministic bijection on it",
    "new_sha256": "39f1bde928320be8c7b987dfb579ffa575a75bea353dd28d2f78e558950ea09b",
    "reason": "X-02 rule."
+  },
+  {
+   "id": "D445",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 206044,
+   "end": 206159,
+   "old_sha256": "37c2809f866d6a0c456bb4d373d15b38b0b7c8bb2c0486ca88fc4e7bbb918111",
+   "new": "equivariant condensate gives, under H-count, the Bekenstein-Hawking entropy as the boundary mode count. The framework's derivations",
+   "new_sha256": "2ab32a1ca4a282b6a01b83611f0f178f917e6d8a4198516acb44ee2704dbd6a1",
+   "reason": "The Bekenstein-Hawking entropy as the boundary mode count is conditional on H-count (ch02:190; GR:58 defines H-count as including that the total system is finite). The sentence stated it without that condition; the record adds it. FULL mirror of D444."
   },
   {
    "id": "D135",
@@ -368,6 +388,16 @@
    "reason": "X-02 rule."
   },
   {
+   "id": "D451",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 235421,
+   "end": 235474,
+   "old_sha256": "76194d27bf06d94384d2280fdf2c28ce3e80bdbce09058d40dd5f3d03e3d5616",
+   "new": "OI's bounded-coupling, deterministic structure",
+   "new_sha256": "54f3e3625fff2b906a144ea5b1f47e1824afd8bd85d9f8fd52173140d5a06739",
+   "reason": "The line gives loss of finiteness as a reason two substrata are not related by G_sub; Theorem 24(iii), as revised by D363, puts enlargements by a factor of any cardinality inside G_sub. The record drops \"finite-\". FULL mirror of D450."
+  },
+  {
    "id": "D382",
    "file": "book/The-Incompleteness-of-Observation-FULL.md",
    "start": 245961,
@@ -386,6 +416,16 @@
    "new": "A uniform hidden-coordinate relabelling of a finite $\\mathcal{C}_H$, or an independently prepared, normalized, exactly decoupled finite ancillary factor, can leave a fixed observed channel unchanged.",
    "new_sha256": "55378203a35efb6bd24665f49d5fb0a319e62d5688b28d1a1824ac6f533a321b",
    "reason": "Final scientific review F4 (#1477 c.7074137435) and #1494 exact-head review N3 (#1494 c.7074737862); owner #1169 c.7074687817: with A1 retired, the coherent form of Theorem 24(i) uses the uniform hidden prior, which exists only for a finite hidden set, so the summary states that scope. FULL mirror of D383, at FULL:1003."
+  },
+  {
+   "id": "D449",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 276684,
+   "end": 276801,
+   "old_sha256": "709a131f4a0321520d3a476069cd3e1e9e733abb25f2cd4e275cc246ebf352bc",
+   "new": "The $10^{122}$ ratio between substratum capacity and visible-sector capacity is, under H-count and conditional on the coupling step of Chapter 7, the cosmological constant discrepancy",
+   "new_sha256": "cbfa0084c02bb0dd052e91852d9e8619ffe62a95722615a4ec43bf1f4c29bbd6",
+   "reason": "The ratio uses a total substratum capacity, which is infinite if S is. GR §6.3 reads it as the Bekenstein-Hawking count, conditional on the coupling step (GR §6.2), and that count rests on H-count. The record states both conditions. FULL mirror of D448."
   },
   {
    "id": "D145",
@@ -648,6 +688,16 @@
    "reason": "F row; the paraphrase of the posit is replaced by the cardinality-neutral statement."
   },
   {
+   "id": "D453",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 658607,
+   "end": 658668,
+   "old_sha256": "5a4fdd69ad8455308ca15307beae80b27cf44689216b98c86a0b954270bf18f3",
+   "new": "The framework operates with a deterministic substratum",
+   "new_sha256": "f4c2c8138a6ab86b533621bdb7f18c7a831509a3d6228b878f7e366875cc63b4",
+   "reason": "The line states finiteness as a substratum commitment of the framework, against Main:46 and Main:62. The record drops \"finite\". FULL mirror of D452."
+  },
+  {
    "id": "D442",
    "file": "book/The-Incompleteness-of-Observation-FULL.md",
    "start": 820800,
@@ -656,6 +706,26 @@
    "new": "the entropy bound follows from the framework's commitments at the substratum level, under the conditions of the horizon calibration (H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio; [GR §8.5(b)]),",
    "new_sha256": "d361933b3964249e2df960910ae055301f02e9681ffef55db7f91f67914c432b",
    "reason": "Owner decision Q4, finding C: the sentence derives the Bekenstein-Hawking entropy bound (Chapter 7 §7.5) from substratum commitments with no condition. The bound's own condition is taken from the statements of the bound, not from the coefficient: Structure:453 bounds horizon entropy by A/4 \"under the conditions of the horizon calibration\", and ch07:61 has the emergent theory satisfy the Bekenstein and Bousso bounds once hbar is fixed by the calibration; the area-law form needs epsilon = 2 sqrt(sigma) l_p and the 1/4, both of which GR §8.5(b) establishes under H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure and the symmetric detailed-balance rate ratio. The area scaling without the Planck-unit normalization is input E3 (Substratum:80, ch02:60), which is assumed, not derived, and carries no further condition. The record states the calibration's conditions with the bound, in the phrasing of Structure:453. FULL mirror of D441."
+  },
+  {
+   "id": "D468",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 830537,
+   "end": 830609,
+   "old_sha256": "62e2b3df346d6e0daa473905f361885559c3df01a1788dd64da0d788860ba850",
+   "new": "For a finite substratum, the framework's silence on P vs NP is therefore not a chosen agnosticism",
+   "new_sha256": "7b59e63e41bd3b2966c11bf1acbe1d795aec041cdc4ff417eac58bfe9696db22",
+   "reason": "The sentence concludes the argument earlier in the same paragraph, whose premise is stated for a finite substratum; the conclusion was stated without that condition. The record carries the condition into the conclusion, as D466 does at Computation:180. The sentence begins after a full stop, so the capital opens a new sentence. FULL mirror of D467."
+  },
+  {
+   "id": "D455",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "start": 832209,
+   "end": 832282,
+   "old_sha256": "da00d8acf60ec8256c9090718c4513bd7ddd68f5b034d5949f78faccf9d363ef",
+   "new": "the framework's axiom content (physical substrate, finite at each moment for a finite substratum)",
+   "new_sha256": "504f0ea52b7bec5b543b5bf8832c6b19f78a6eb2b5783bc5cc2a24782009eb8c",
+   "reason": "The line attributes finiteness to the axioms, against Main:62; the passage it paraphrases (ch14:184) is scoped to a finite substratum. The record states that scope. FULL mirror of D454."
   },
   {
    "id": "D252",
@@ -773,8 +843,8 @@
    "start": 1290402,
    "end": 1290609,
    "old_sha256": "8543111c3e347fd298dd52fac01daef59f7cb8983839ccb53e4baf3e92b984d5",
-   "new": "It does not establish finiteness of the total configuration space $S$, and the framework does not assume it: the minimal finite representative is a choice of representative, and",
-   "new_sha256": "c2ca5087bfd0f43f06f6efc4474e0b92cd4037e192ce8c7894a07f10622f8091",
+   "new": "It does not establish finiteness of the total configuration space $S$, and the framework does not assume it: the minimal finite representative is a choice of representative, defined for a finite system only, and",
+   "new_sha256": "3113f51021819aebba5ac346e6420fb31ed1802db6dc01f3b337a11c1d1f2050",
    "reason": "Ledger X-02; the deep-sector clause that follows is kept."
   },
   {
@@ -1003,8 +1073,8 @@
    "start": 21556,
    "end": 21763,
    "old_sha256": "8543111c3e347fd298dd52fac01daef59f7cb8983839ccb53e4baf3e92b984d5",
-   "new": "It does not establish finiteness of the total configuration space $S$, and the framework does not assume it: the minimal finite representative is a choice of representative, and",
-   "new_sha256": "c2ca5087bfd0f43f06f6efc4474e0b92cd4037e192ce8c7894a07f10622f8091",
+   "new": "It does not establish finiteness of the total configuration space $S$, and the framework does not assume it: the minimal finite representative is a choice of representative, defined for a finite system only, and",
+   "new_sha256": "3113f51021819aebba5ac346e6420fb31ed1802db6dc01f3b337a11c1d1f2050",
    "reason": "Ledger X-02; the deep-sector clause that follows is kept."
   },
   {
@@ -1368,6 +1438,16 @@
    "reason": "Owner decision Q2, finding 2: the calibration is conditional on H-count (finiteness of the total system and the conserved energy shell) as well as H-slope (GR:58, GR:88, GR:627 §8.5(b)); the condition is added as at the resolved sites SM:166, appB:169, Sub:375, Sub:529, Structure:184, ch09:88, ch09:92 (\"conditional on H-slope and the further conditions of [GR §8.5(b)]\"), propagating D403."
   },
   {
+   "id": "D446",
+   "file": "book/ch02-substratum.md",
+   "start": 53588,
+   "end": 53682,
+   "old_sha256": "ea4c4401ee4204f7ec4ad6dce73ba35e7d7fd3b94d15d55752ec6e12943bb90a",
+   "new": "equivariant condensate gives, under H-count, the Bekenstein-Hawking entropy as the boundary mode count. H-Bell",
+   "new_sha256": "9e3c6d10df6ed7730a40070fdd7949f4c9fd472865e3b81e19e3b32a1dc3d946",
+   "reason": "The same unconditioned Bekenstein-Hawking clause as ch02:216; the record adds the H-count condition."
+  },
+  {
    "id": "D132",
    "file": "book/ch02-substratum.md",
    "start": 58425,
@@ -1376,6 +1456,16 @@
    "new": "a set with a deterministic bijection on it",
    "new_sha256": "39f1bde928320be8c7b987dfb579ffa575a75bea353dd28d2f78e558950ea09b",
    "reason": "X-02 rule."
+  },
+  {
+   "id": "D444",
+   "file": "book/ch02-substratum.md",
+   "start": 60750,
+   "end": 60865,
+   "old_sha256": "37c2809f866d6a0c456bb4d373d15b38b0b7c8bb2c0486ca88fc4e7bbb918111",
+   "new": "equivariant condensate gives, under H-count, the Bekenstein-Hawking entropy as the boundary mode count. The framework's derivations",
+   "new_sha256": "2ab32a1ca4a282b6a01b83611f0f178f917e6d8a4198516acb44ee2704dbd6a1",
+   "reason": "The Bekenstein-Hawking entropy as the boundary mode count is conditional on H-count (ch02:190; GR:58 defines H-count as including that the total system is finite). The sentence stated it without that condition; the record adds it."
   },
   {
    "id": "D134",
@@ -1438,6 +1528,16 @@
    "reason": "X-02 rule."
   },
   {
+   "id": "D450",
+   "file": "book/ch03-structural-realism.md",
+   "start": 24739,
+   "end": 24792,
+   "old_sha256": "76194d27bf06d94384d2280fdf2c28ce3e80bdbce09058d40dd5f3d03e3d5616",
+   "new": "OI's bounded-coupling, deterministic structure",
+   "new_sha256": "54f3e3625fff2b906a144ea5b1f47e1824afd8bd85d9f8fd52173140d5a06739",
+   "reason": "The line gives loss of finiteness as a reason two substrata are not related by G_sub; Theorem 24(iii), as revised by D363, puts enlargements by a factor of any cardinality inside G_sub. The record drops \"finite-\"."
+  },
+  {
    "id": "D381",
    "file": "book/ch03-structural-realism.md",
    "start": 35279,
@@ -1456,6 +1556,16 @@
    "new": "A uniform hidden-coordinate relabelling of a finite $\\mathcal{C}_H$, or an independently prepared, normalized, exactly decoupled finite ancillary factor, can leave a fixed observed channel unchanged.",
    "new_sha256": "55378203a35efb6bd24665f49d5fb0a319e62d5688b28d1a1824ac6f533a321b",
    "reason": "Final scientific review F4 (#1477 c.7074137435) and #1494 exact-head review N3 (#1494 c.7074737862); owner #1169 c.7074687817: with A1 retired, the coherent form of Theorem 24(i) uses the uniform hidden prior, which exists only for a finite hidden set, so the summary states that scope."
+  },
+  {
+   "id": "D448",
+   "file": "book/ch03-structural-realism.md",
+   "start": 66002,
+   "end": 66119,
+   "old_sha256": "709a131f4a0321520d3a476069cd3e1e9e733abb25f2cd4e275cc246ebf352bc",
+   "new": "The $10^{122}$ ratio between substratum capacity and visible-sector capacity is, under H-count and conditional on the coupling step of Chapter 7, the cosmological constant discrepancy",
+   "new_sha256": "cbfa0084c02bb0dd052e91852d9e8619ffe62a95722615a4ec43bf1f4c29bbd6",
+   "reason": "The ratio uses a total substratum capacity, which is infinite if S is. GR §6.3 reads it as the Bekenstein-Hawking count, conditional on the coupling step (GR §6.2), and that count rests on H-count. The record states both conditions."
   },
   {
    "id": "D144",
@@ -1718,6 +1828,16 @@
    "reason": "F row; the paraphrase of the posit is replaced by the cardinality-neutral statement."
   },
   {
+   "id": "D452",
+   "file": "book/ch09-universality.md",
+   "start": 63605,
+   "end": 63666,
+   "old_sha256": "5a4fdd69ad8455308ca15307beae80b27cf44689216b98c86a0b954270bf18f3",
+   "new": "The framework operates with a deterministic substratum",
+   "new_sha256": "f4c2c8138a6ab86b533621bdb7f18c7a831509a3d6228b878f7e366875cc63b4",
+   "reason": "The line states finiteness as a substratum commitment of the framework, against Main:46 and Main:62. The record drops \"finite\"."
+  },
+  {
    "id": "D441",
    "file": "book/ch14-quantum-computing.md",
    "start": 33376,
@@ -1726,6 +1846,26 @@
    "new": "the entropy bound follows from the framework's commitments at the substratum level, under the conditions of the horizon calibration (H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio; [GR §8.5(b)]),",
    "new_sha256": "d361933b3964249e2df960910ae055301f02e9681ffef55db7f91f67914c432b",
    "reason": "Owner decision Q4, finding C: the sentence derives the Bekenstein-Hawking entropy bound (Chapter 7 §7.5) from substratum commitments with no condition. The bound's own condition is taken from the statements of the bound, not from the coefficient: Structure:453 bounds horizon entropy by A/4 \"under the conditions of the horizon calibration\", and ch07:61 has the emergent theory satisfy the Bekenstein and Bousso bounds once hbar is fixed by the calibration; the area-law form needs epsilon = 2 sqrt(sigma) l_p and the 1/4, both of which GR §8.5(b) establishes under H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure and the symmetric detailed-balance rate ratio. The area scaling without the Planck-unit normalization is input E3 (Substratum:80, ch02:60), which is assumed, not derived, and carries no further condition. The record states the calibration's conditions with the bound, in the phrasing of Structure:453."
+  },
+  {
+   "id": "D467",
+   "file": "book/ch14-quantum-computing.md",
+   "start": 43113,
+   "end": 43185,
+   "old_sha256": "62e2b3df346d6e0daa473905f361885559c3df01a1788dd64da0d788860ba850",
+   "new": "For a finite substratum, the framework's silence on P vs NP is therefore not a chosen agnosticism",
+   "new_sha256": "7b59e63e41bd3b2966c11bf1acbe1d795aec041cdc4ff417eac58bfe9696db22",
+   "reason": "The sentence concludes the argument earlier in the same paragraph, whose premise is stated for a finite substratum; the conclusion was stated without that condition. The record carries the condition into the conclusion, as D466 does at Computation:180. The sentence begins after a full stop, so the capital opens a new sentence."
+  },
+  {
+   "id": "D454",
+   "file": "book/ch14-quantum-computing.md",
+   "start": 44785,
+   "end": 44858,
+   "old_sha256": "da00d8acf60ec8256c9090718c4513bd7ddd68f5b034d5949f78faccf9d363ef",
+   "new": "the framework's axiom content (physical substrate, finite at each moment for a finite substratum)",
+   "new_sha256": "504f0ea52b7bec5b543b5bf8832c6b19f78a6eb2b5783bc5cc2a24782009eb8c",
+   "reason": "The line attributes finiteness to the axioms, against Main:62; the passage it paraphrases (ch14:184) is scoped to a finite substratum. The record states that scope."
   },
   {
    "id": "D251",
@@ -1858,6 +1998,26 @@
    "reason": "Final scientific review F4 (#1477 c.7074137435) and #1494 exact-head review N3 (#1494 c.7074737862); owner #1169 c.7074687817: with A1 retired, the coherent form of Theorem 24(i) uses the uniform hidden prior, which exists only for a finite hidden set, so the summary states that scope."
   },
   {
+   "id": "D456",
+   "file": "papers/Complexity.md",
+   "start": 38490,
+   "end": 38530,
+   "old_sha256": "92140b2df364313d47d8457d8fda106724ad6c1e002cc7a8c33e9b1a80908951",
+   "new": "(S, φ) is a set and a bijection.",
+   "new_sha256": "fb10c6c85cd68850ba7e44cd7371a0960f59e4760f1440357128916ac8222e8b",
+   "reason": "A definitional statement that S is finite, against Main:46; the §6.2 argument needs only a well-defined set. The record drops \"finite\"."
+  },
+  {
+   "id": "D465",
+   "file": "papers/Computation.md",
+   "start": 3245,
+   "end": 3574,
+   "old_sha256": "a0ee79482b6ef35e53341d024d7ac473eb2b38eb52250c135ccb08e4bfb9a15d",
+   "new": "On the P vs NP question the framework is silent, and for a finite substratum *structurally silent*. We develop this position in detail: the model's conditional BQP ceiling is consistent with either answer; for a finite substratum, the silence is not a chosen agnosticism but a structural feature of the framework's axiom type; physical-substrate axioms about finite structures do not entail",
+   "new_sha256": "942bbe2e30d91cf413c52f8b51c5ce535939e47bb9d6c242edd8281ac1a65b9b",
+   "reason": "The abstract states the structural silence on P vs NP without condition. Its only supporting argument, Computation:178-180, ch14:184 and Section 6, is stated for a finite substratum (Computation:178, \"For a finite substratum, the framework's axiomatic content concerns finite physical structures\"), and Main:46 and :62 leave the cardinality of S open. The record keeps the silence, supported in Sections 5.2-5.3 by the conditional BQP model, without condition, and scopes the structural claim and its reason to a finite substratum, as Computation:178 does. The rest of the sentence, including \"cannot principled-ly supply\", is unchanged."
+  },
+  {
    "id": "D248",
    "file": "papers/Computation.md",
    "start": 22045,
@@ -1866,6 +2026,26 @@
    "new": "For a fixed physical realization, finiteness of the total configuration space is not assumed ([Main] §1.2).",
    "new_sha256": "f846f7aa65ab57180b84e3a2612f34006aa906ecebafea7eae684571dc63125f",
    "reason": "X-01 site deferred to the deletion edit by S2-E (its PREREG §3)."
+  },
+  {
+   "id": "D466",
+   "file": "papers/Computation.md",
+   "start": 35269,
+   "end": 35341,
+   "old_sha256": "62e2b3df346d6e0daa473905f361885559c3df01a1788dd64da0d788860ba850",
+   "new": "For a finite substratum, the framework's silence on P vs NP is therefore not a chosen agnosticism",
+   "new_sha256": "7b59e63e41bd3b2966c11bf1acbe1d795aec041cdc4ff417eac58bfe9696db22",
+   "reason": "The paragraph concludes the argument of Computation:178, whose premise is stated for a finite substratum; the conclusion was stated without that condition. The record carries the condition into the conclusion, as D465 does for the abstract."
+  },
+  {
+   "id": "D457",
+   "file": "papers/Computation.md",
+   "start": 54193,
+   "end": 54268,
+   "old_sha256": "b30b1f131776c67d83cc1142ca079c0103ddb9d8b1fb580b20f288d0e5c0c778",
+   "new": "bridging physical-substrate axioms to asymptotic-algorithmic content",
+   "new_sha256": "0b2035ea0b728da1ec580771143e7a8f77d8d88ea2f4ed24e4588f49917c4741",
+   "reason": "The bullet attributes finiteness to the axioms; the next sentence already reads \"physical-substrate axioms alone\". The record uses that phrase."
   },
   {
    "id": "D040",
@@ -1933,9 +2113,9 @@
    "start": 197995,
    "end": 198119,
    "old_sha256": "a9381dd5795fa136a9792fc149ca0086c7468405587b9b73e92191a9d46af579",
-   "new": "OI's full structural conditions (finiteness and A2–A6) except at S3: finiteness makes the number of configurations finite but supplies",
-   "new_sha256": "2967d284588cf45e645eb2c23419bb998690a04663cf6bd524730b6ea5ea9191",
-   "reason": "Hidden dependency H-1: the line names A1 but the ledger classifies it FREE (P0 class), so it is not among the 194 ptr sites. Range and label rewrite; no claim changes."
+   "new": "the conditions of the finite OI class (finiteness and A2–A6) except at S3: finiteness makes the number of configurations finite but supplies",
+   "new_sha256": "2cc1d1c2a6fb9d0cf480c2421f9cadaf50bc8b332a8c7a338b405ca18a96575b",
+   "reason": "Owner decision Q7, #1477 comment 7254375471, adjudication-4620565c/review.md site C (GR:673): re-cut, only new changes: \"OI's full structural conditions (finiteness and A2–A6)\" counted finiteness among OI's structural conditions, which are A2–A6 (Substratum §3); new attributes the list to the finite OI class, as Structure:351 and :359 do."
   },
   {
    "id": "D419",
@@ -2066,6 +2246,16 @@
    "new": "the theorem takes the hidden space finite, as on a finite representative (§1.2 Remark), and the corollary below takes the near-return condition (NR) in its place.",
    "new_sha256": "80088feef5ba358262b13993ab65e6497f031d3bba30c219771adc935999a8d6",
    "reason": "J row: the pointer becomes the weaker condition (NR), which the corollary at M:131 introduces with its S2-C qualification."
+  },
+  {
+   "id": "D443",
+   "file": "papers/Main.md",
+   "start": 87128,
+   "end": 87188,
+   "old_sha256": "d3b6cc4dc8c47dd85d79fb124b91b626669fb6aca0256326991c7df98a9f86cc",
+   "new": "**Continuous spectra and finite configuration spaces.**",
+   "new_sha256": "f0be9ac41d6936389a9ec21a488e15d00c1f85ac28b692d5c589a63a7b9de116",
+   "reason": "The heading names a finite-substratum commitment. Main:46 imposes no restriction on the cardinality of S and Main:62 leaves it open; D005 removed the total-finiteness posit the heading referred to. The new heading uses the body's own phrase, \"runs on finite configuration spaces\". Main.tex is regenerated at the execution's build step; this record does not regenerate it."
   },
   {
    "id": "D005",
@@ -2236,6 +2426,16 @@
    "new": "conjugating the bijection by a permutation of a finite set of hidden states applied uniformly in every visible fibre",
    "new_sha256": "8854d2047bc564fad6f2395058b9432cdaf721f9bc531e1b23e086a47c582310",
    "reason": "Final scientific review F4 (#1477 c.7074137435) and #1494 exact-head review N3 (#1494 c.7074737862); owner #1169 c.7074687817: with A1 retired, the coherent form of Theorem 24(i) uses the uniform hidden prior, which exists only for a finite hidden set, so the summary states that scope."
+  },
+  {
+   "id": "D458",
+   "file": "papers/Methodology.md",
+   "start": 139242,
+   "end": 139287,
+   "old_sha256": "fbb897b92c1a3101b31efc9ce8408c12caa4b77c4a7da580c33b3aed547063a3",
+   "new": "the bijection alone does not supply it",
+   "new_sha256": "625890a32eaaf613929710dab54eb51fa2962293ddfdf575556c494775853ed0",
+   "reason": "The summarized passage (Methodology:515) speaks of the deterministic linear bijection with no finite scope, and the argument does not use finiteness. The record drops \"finite\"."
   },
   {
    "id": "D033",
@@ -2436,6 +2636,16 @@
    "new": "produces coefficient relations that do not depend on which specific $\\varphi$ describes our universe; it is not established whether they require finiteness of the substratum.",
    "new_sha256": "78fa89860ac6caf32911e3c905c13a8d4abad31044ef512f42ba70a382083c72",
    "reason": "Owner decision Q2, finding 1: the sentence states the entries without finiteness-independence, worded from D402 (\"each entry under the further conditions of the theorems cited for it; it is not established whether the entries require finiteness of the substratum\") and SM:1394 (\"They do not depend on which specific φ describes our universe\"). No entry is added or removed."
+  },
+  {
+   "id": "D459",
+   "file": "papers/SM.md",
+   "start": 451306,
+   "end": 451398,
+   "old_sha256": "afa6b96ed21d9f5ec9461c281e788acc405cc026698b949203fa668b2265268e",
+   "new": "is, under H-count [GR §2] and conditional on the coupling step that [GR §6.2] leaves open, dissolved as the trace-out",
+   "new_sha256": "824aed7b464281c1ff5ce33dc851e836a3b8dc4aad1c57cf7fb3bebf615a3e21",
+   "reason": "The line is conditioned on the coupling step, but the substratum's full information content needs H-count's total finiteness. The record adds H-count [GR §2]."
   },
   {
    "id": "D368",
@@ -2703,9 +2913,9 @@
    "start": 54702,
    "end": 54770,
    "old_sha256": "376bc581cca900be17a487a73973c093dcd90e5a14d2775729a1650d51cc8be8",
-   "new": "they must satisfy the same finiteness and A2–A6 that OI's reconstruction requires",
-   "new_sha256": "277340098cd5ecb50371016d29b4c235ca4384b876e4ef6e26051be80919e8b9",
-   "reason": "F row X-46: the class stays the finite OI class, a finite subclass (owner ruling #1169 c.7057674976; the cardinality-neutral class is Issue #1478); \"A1\" is replaced by \"finiteness\" as the class scope, A2–A6 keep their identifiers."
+   "new": "they must satisfy the same A2–A6 that OI's reconstruction requires",
+   "new_sha256": "2d41e281e0096c6a2814506bc44f3f8364e36a878dfe925ec2238760d73efdb6",
+   "reason": "Owner decision Q7, #1477 comment 7254375471, adjudication-4620565c/review.md site B (Structure:331): re-cut, only new changes: the sentence is a membership condition for the class modulo G_sub, which by Theorem 24(iii) as revised by D363 contains enlargements by a factor of any cardinality, so finiteness is not a condition of membership. new drops \"finiteness and\", as the adjudication words it. The adjudication assigns site B no re-cut and gives its old text inside D070's splice, so the correction is made as a re-cut of D070."
   },
   {
    "id": "D071",
@@ -2748,6 +2958,16 @@
    "reason": "F row X-46: the class stays the finite OI class, a finite subclass (owner ruling #1169 c.7057674976; the cardinality-neutral class is Issue #1478); \"A1\" is replaced by \"finiteness\" as the class scope, A2–A6 keep their identifiers."
   },
   {
+   "id": "D464",
+   "file": "papers/Structure.md",
+   "start": 67524,
+   "end": 67597,
+   "old_sha256": "e1eda912649c4e20fd12966cf87ed54f80ee26ec17d792a9ac2c5db9331919a2",
+   "new": "the class of deterministic bijection systems with bounded coupling",
+   "new_sha256": "e9af6f05926dbc9558e7028e4a8be6afe6d31aed77e392663d1aa22c67146781",
+   "reason": "The line confines G_sub to the class of finite deterministic bijection systems, against Theorem 24(iii) as revised by D363 (enlargement by a factor of any cardinality). The adjudication gives no wording; the record drops \"finite\", as entry 2 and site B do for the same defect."
+  },
+  {
    "id": "D440",
    "file": "papers/Structure.md",
    "start": 86893,
@@ -2756,6 +2976,16 @@
    "new": "and the area-law coefficient, conditional on H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio ([GR §8.5(b)]);",
    "new_sha256": "8d287710feae772e6d89b20e5a4aa873b5edc4f1aeceb6c7607ab4e27b144abb",
    "reason": "Owner decision Q4, finding B: the sentence states the horizon calibration and the area-law coefficient as fixed with no condition. GR §8.5(b) establishes both, (C1') and (C3'), under the same conditions: H-count for the hidden sector, H-slope, H-frame and the H-Hawking conditions at the horizon, local boost structure there and the symmetric detailed-balance rate ratio; the record states them once after the two results, which keep their separate names. Structure:451-504 state the same condition as \"H-slope and the further conditions of [GR §8.5(b)]\"."
+  },
+  {
+   "id": "D460",
+   "file": "papers/Structure.md",
+   "start": 88648,
+   "end": 88689,
+   "old_sha256": "09c0ae7b910be60ba23ffdbd6de82133da97d8dbd9e6831be1cb8b829886c002",
+   "new": "vs OI's finite-but-large set of substratum modes on a finite substratum",
+   "new_sha256": "a51349c65a8df8d6c732de77961284c1ed04789ab7310e8328e27f0cf6f2a166",
+   "reason": "\"Finite-but-large substratum modes\" asserts a finite total mode count for OI's substratum. The record scopes it to a finite substratum."
   },
   {
    "id": "D075",
@@ -2806,6 +3036,16 @@
    "new": "in a finite representative they have all the formal features of permutations on finite sets",
    "new_sha256": "4978b60515f911ab3c3ea54a2a116af219b824a157c27aa49047f813ea1c0868",
    "reason": "X-02 rule."
+  },
+  {
+   "id": "D461",
+   "file": "papers/Structure.md",
+   "start": 131136,
+   "end": 131214,
+   "old_sha256": "95cf6a8d06356afb8ccdd4239ce9c050937404a8ffde5418602b13e496a3370d",
+   "new": "**Example 1: OI's class.** In the finite OI class, OI's substratum is a finite deterministic bijection",
+   "new_sha256": "acc33e35029b6f8c512a6238ebe9e16e7ffc85f406ad56fbdae431a82f4c8f7e",
+   "reason": "X-46 keeps the class finite as the class's scope; the line asserted that OI's substratum is finite. The record scopes the sentence to the finite OI class."
   },
   {
    "id": "D080",
@@ -3008,6 +3248,16 @@
    "reason": "Owner decision Q2, finding 2: the calibration is conditional on H-count (finiteness of the total system and the conserved energy shell) as well as H-slope (GR:58, GR:88, GR:627 §8.5(b)); the condition is added as at the resolved sites SM:166, appB:169, Sub:375, Sub:529, Structure:184, ch09:88, ch09:92 (\"conditional on H-slope and the further conditions of [GR §8.5(b)]\"), propagating D403."
   },
   {
+   "id": "D462",
+   "file": "papers/Substratum.md",
+   "start": 12305,
+   "end": 12363,
+   "old_sha256": "2e3bf53bc88b5376ff85e522d82db18eadbb3be00a2c4ae78b01ac1c6eeb6fd5",
+   "new": "as a lossless memory, of finite capacity when $S$ is finite, with partial read-write access",
+   "new_sha256": "5e5e794a04c617716409d6953e52f171b51e837c1d619c3326208458d85b0980",
+   "reason": "§2 (Substratum:46 in X) reads \"a lossless memory, of finite capacity when $S$ is finite\"; the summary is aligned with it."
+  },
+  {
    "id": "D261",
    "file": "papers/Substratum.md",
    "start": 17557,
@@ -3036,6 +3286,16 @@
    "new": "a lossless memory, of finite capacity when $S$ is finite.",
    "new_sha256": "7d436b583b43e959c42d48fcb9e006a81b5f95007a61ebcc9862717e31dc2c81",
    "reason": "F row X-54: finite-only scope stated as a condition on $S$ (review round 1, F6: the ledger wording \"in a finite representative\" restated its own label)."
+  },
+  {
+   "id": "D463",
+   "file": "papers/Substratum.md",
+   "start": 18820,
+   "end": 18918,
+   "old_sha256": "5ebdd6c1748a2ce52683ab7f05bd6b64ec33892b94aa8c08deadb33b089830e8",
+   "new": "Under H-count [GR §2] and conditional on the coupling step of [GR §6.2], the $10^{122}$ CC discrepancy is the compression ratio between total storage and readable storage.",
+   "new_sha256": "b18647d928587b91c23fb7223670e725ba6c5da641c0f59d6420f16e1f55123e",
+   "reason": "\"Total storage\" is unbounded unless S is finite (Substratum:46 in X), and GR reads the ratio under H-count and the coupling step. The record states both conditions."
   },
   {
    "id": "D015",
@@ -4319,7 +4579,7 @@
   },
   "book/The-Incompleteness-of-Observation-FULL.md": {
    "base_sha256": "6a614ed0d716ad264719968f00465c2e6b67f46fb310be831174ab36805daadf",
-   "expected_sha256": "0b574f9514510fb81d8088c337041f598f57b621cf57679e2ae8fc9afdd8f9ea"
+   "expected_sha256": "a65bb67a2227f977b2b560136e89373b4f792f07ce482ec8a8575702169f6fc0"
   },
   "book/appendix-a-prediction-status.md": {
    "base_sha256": "b4a09616d1724da8dd5e8f75be0c291f05e2ce5c9a961f11022aeee253e55c16",
@@ -4327,7 +4587,7 @@
   },
   "book/appendix-c-objections.md": {
    "base_sha256": "5807de34f6ec4077bd51c5ec9f483960de4bc2f0f95011717ce0388bed06d165",
-   "expected_sha256": "c705c7d50408b5c360d8014ad626e2607bd78032a9c4973a7c79a0724d3f7eec"
+   "expected_sha256": "a048358813c13d1dacd8dd23b05013b09f4e2e0dc682b0360c7b9b882bbd0fd9"
   },
   "book/ch00-introduction.md": {
    "base_sha256": "3e8944f79c55d80271e3de39ade605e8f337e54e25aabb5e33f41bdc345d0491",
@@ -4339,11 +4599,11 @@
   },
   "book/ch02-substratum.md": {
    "base_sha256": "b417a83ed837bbc0ee3af1b31eed0d3e629a222c5dd611d665e7f53b06440186",
-   "expected_sha256": "d96c8ecb3feb38ed3fcb42cb37a5ef3c4e4617d98b5f24c1559c567b166be0f2"
+   "expected_sha256": "521ba926a6c58c665f353d2040623a1cdbb5f290d5d41442844a4395fa6b0f1d"
   },
   "book/ch03-structural-realism.md": {
    "base_sha256": "01c88ef9c048196e2aed89d880192e1a804303b80b9ed75f6fb2bcb13a84b75f",
-   "expected_sha256": "93247be2de61aa62ec0defa36db7998d7d014197df32a77fa90fdec51a5755b3"
+   "expected_sha256": "8355a02ed95ec7fc2f8d685fa6a3cf8c9b285971dadcb526762d24ac8ae2dc12"
   },
   "book/ch04-methodology.md": {
    "base_sha256": "baa1bf4ac9691c08c75865dd76297c339c720ba454dad05977ca52fff33d090d",
@@ -4363,11 +4623,11 @@
   },
   "book/ch09-universality.md": {
    "base_sha256": "ca6f39152f3c0d9f161c5200131fbe588248cfa67f66bc4f3d624647db556bc6",
-   "expected_sha256": "e730038cc59659a1ce7b969f5656527e369fab35375ffcbf521bf7ccb860b36e"
+   "expected_sha256": "6707000a56deb680a6bf7a01a2de2ae7a37b9dbb57b90173a7dcb7774e8ba4ba"
   },
   "book/ch14-quantum-computing.md": {
    "base_sha256": "667ec1b85a450abbc1b77f6398bbf89ac5a154299bbdee7f526b5d1d8eb6f0d3",
-   "expected_sha256": "ca16ae42b673127cb35bdc219d2ce1ffc9571bf26e1809f8d6bd217473666971"
+   "expected_sha256": "328d930156ec2d97ebb02388fc6f4edc7af3ee0b04f4996cb0e81be709724f67"
   },
   "book/ch18-beyond.md": {
    "base_sha256": "4a1bc86d7834b7681f6d8b11b14da937a2a15e7a63cb1c9fef94856249b82595",
@@ -4387,15 +4647,15 @@
   },
   "papers/Complexity.md": {
    "base_sha256": "63b490641a152760de8ab6e0936b9e863f7a3225ca4d3bfe0034bb2b28ddf5b2",
-   "expected_sha256": "69f7c24db3c8a6d84301a5a48e9bbdf5efd6face28602babaf3baf5929c58a1b"
+   "expected_sha256": "5caafe2be6799e3cc8005ae24efd7aee9e44579cbbc51c42d89eb8ef1da03916"
   },
   "papers/Computation.md": {
    "base_sha256": "bd23a24ac94531ca97e3f46e0667144eda624774f8a532493f2819e42ba60a4a",
-   "expected_sha256": "3bfca697ae741bc7990712394dfca552f6b99b0941cc70c5e088ed90179ed48e"
+   "expected_sha256": "2a8a772434263573a7848d138cc8b0b1c4a67b2f7c313ff8daa5e10555813bd5"
   },
   "papers/GR.md": {
    "base_sha256": "b868c0303b4832a140fdacb682ce9b6978e65f29529610487efae2a3869916ab",
-   "expected_sha256": "73c0a0cabeb378bd8e769c49fd1b2a4b53b9c3b4b6243cab9380962612839ed4"
+   "expected_sha256": "dd2c905af94b967f22b59c2e00be966a4d66a9cc9c9c922181b8cdb502610f71"
   },
   "papers/Juno.md": {
    "base_sha256": "a589243f04856fed9db9bd5199be4f3c50e68b49383475596576e238c68fc974",
@@ -4403,23 +4663,23 @@
   },
   "papers/Main.md": {
    "base_sha256": "f8045502808baf952299de01a427d5378e780890a522d6642214ffce1dbc1ed0",
-   "expected_sha256": "af54326e64aba798aafa0a2a9d9f4a10cb32ac4699d2b901bbfc1a4b38851c73"
+   "expected_sha256": "792434730d6819f8d3e7b5695802eb56041e70032537d9f1cc773fd8f1625acf"
   },
   "papers/Methodology.md": {
    "base_sha256": "edb8dc2411da797254f29337851c7bdbaa5b29c0c0ac54c56738864cedc47578",
-   "expected_sha256": "06874bc76e84f15a354c5ccf3fb32e0b68997b4a3b44e63f48a310880c67d7ae"
+   "expected_sha256": "1ba16b51969a4726f13969c4aa1d7db6208137783cc1c777d52f26a4c2be4d77"
   },
   "papers/SM.md": {
    "base_sha256": "2e34a6040d01019a8aa8f9eefacb04ea571e965ff7aeef1f44a078191daf333a",
-   "expected_sha256": "2a7ac81b46d2517e7940c0135b3a3a58a7412345f23ef83a8d71dbae32f2d714"
+   "expected_sha256": "425f68a8cb08759967bad4a010f647229e6bf1be56a0d687132e7f91a8bfea8c"
   },
   "papers/Structure.md": {
    "base_sha256": "99dfc0d0e37264f0cea7667af5693ba2f56420f236fae3a328b9d7c2b0d780e6",
-   "expected_sha256": "caab9affffc998de1d511c32e85bc90d1209b1b615d134ccc855f119ebc8122e"
+   "expected_sha256": "a464be120f3cfeda4712a5b3f1145d9c62925789441f6a09cfe3b7c66756fd76"
   },
   "papers/Substratum.md": {
    "base_sha256": "ee54fa9d87193c8f340b328d48aeb627a4f347012d3bdb437bbad3af5734d2c2",
-   "expected_sha256": "127d1414bf19ac0a38116c608c69bc3deda93224187c84680dfc7cff3807654b"
+   "expected_sha256": "46d7000eaacf609c379d54a54e80b95f732cbfbbfd528e1ec18327246eeb62ed"
   },
   "verification/README.md": {
    "base_sha256": "d2d92060cb1a62b0d9eaa3fad834d6976c89e5e7b1c44f272f00b52cc11590fe",
