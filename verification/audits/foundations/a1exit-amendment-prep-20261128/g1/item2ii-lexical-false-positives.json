@@ -90,9 +90,7 @@
         }
       ],
       "reason": {
-        "classification_kind": "lexical false positive: periodic lattice Z^d (periodicity, not cardinality)",
-        "classification_reason": "periodic-lattice class; 'rather than every finite bijection'",
-        "review": "the periodic lattice Z^d in the d ≠ 3 corollary and in the A4 class at ch05:73, ch05:77, SM:210 and FULL twins"
+        "q13_review": "'rather than every finite bijection' bounds the scope of the d = 3 selection; it attributes no finiteness to S, and the selection does not use it."
       }
     },
     {
@@ -190,9 +188,7 @@
         }
       ],
       "reason": {
-        "classification_kind": "lexical false positive: periodic lattice Z^d (periodicity, not cardinality)",
-        "classification_reason": "periodic-lattice class; 'rather than every finite bijection'",
-        "review": "the periodic lattice Z^d in the d ≠ 3 corollary and in the A4 class at ch05:73, ch05:77, SM:210 and FULL twins"
+        "q13_review": "'rather than every finite bijection' bounds the scope of the d = 3 selection; it attributes no finiteness to S, and the selection does not use it."
       }
     },
     {

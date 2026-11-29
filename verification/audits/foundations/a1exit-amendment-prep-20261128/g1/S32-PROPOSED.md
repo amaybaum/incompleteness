@@ -638,7 +638,7 @@ Item 2 reads:
       positive, with an individually justified reason. This category is not available for genuine
       finiteness-dependent statements: the four classifications and the retirement-defect rule apply to those
       statements without modification. No search pattern is weakened, and no hit is exempted as a class (owner
-      decision Q13, #1477 comment 7256896938). This clarification applies to the final-candidate run. The eleven
+      decision Q13, #1477 comment 7256896938). This clarification applies only to the final-candidate run. The eleven
       lexical false positives of the classification of `47ab8c0d` are recorded individually, each with its location
       in X, its text, its matching pattern and its reason, in `item2ii-lexical-false-positives.json`;
    3. `preserve_check.py --commit X --plan F` reports 0 findings, so every pattern-matching line not at H lies in a
