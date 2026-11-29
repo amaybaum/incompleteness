@@ -1,0 +1,1008 @@
+{
+ "schema": "a1exit-g2-runs-final-candidate-v1",
+ "candidate": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "P": "4c79be642ca631573f06b444903be75ec4f5e2b6",
+ "simulated_F": "8135d386b8083f529feab960cc0aa3e9fed573e6",
+ "setup": "One fresh disposable clone built by hand (git init, objects/info/alternates to the shared object store, a copy of its shallow file), checked out at a simulated F: a single-parent child of H (author and committer Claude, dates 2026-11-29T00:00:00Z) that adds verification/audits/foundations/a1exit-deletion-20261121/ with P's PREREG.md followed by a blank line and g1/S32-PROPOSED.md from line 9 (byte-identical to P's PREREG.md with g1/PREREG-s32.diff applied, sha256 2ec24474779699da7a7c22d5129c85075a5456c10b0d65c08bfd7f55ebf95325), P's t0_jobs_44939798305.json, and the candidate's edits.json, ledger.json, stale-edit-records.json and four checkers, each extracted with git show e5fa0b46:<path> and equal to its §32.10 pin. Every check runs in that clone with the checker at its relative path. ledger_check.py build at H rewrites the site map in the working tree (M). The predicted execution tree X is a git worktree of the clone written by guards_check --predict on a RAM-backed filesystem. Verdicts are exit statuses (§A.44); output digests are of stdout+stderr; result_json_sha256 is the structured result where the checker writes one. The set-up and methods are those of final-4620565c/runs.json.",
+ "pins": {
+  "pins_table_rows": 8,
+  "rows": [
+   {
+    "file": "edits.json",
+    "committed_at": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/edits.json",
+    "pin": "fe3218f5f5493aa18bcfa1221b690947fb0f6a4587ca31544c22a65c5614eafc",
+    "sha256": "fe3218f5f5493aa18bcfa1221b690947fb0f6a4587ca31544c22a65c5614eafc",
+    "equal": true
+   },
+   {
+    "file": "ledger.json",
+    "committed_at": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/ledger.json",
+    "pin": "d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0",
+    "sha256": "d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0",
+    "equal": true
+   },
+   {
+    "file": "edits_check.py",
+    "committed_at": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/edits_check.py",
+    "pin": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "sha256": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "equal": true
+   },
+   {
+    "file": "guards_check.py",
+    "committed_at": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/guards_check.py",
+    "pin": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "sha256": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "equal": true
+   },
+   {
+    "file": "preserve_check.py",
+    "committed_at": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/preserve_check.py",
+    "pin": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "sha256": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "equal": true
+   },
+   {
+    "file": "t0_jobs_44939798305.json",
+    "committed_at": "4c79be642ca631573f06b444903be75ec4f5e2b6",
+    "path": "verification/audits/foundations/a1exit-deletion-20261121/t0_jobs_44939798305.json",
+    "pin": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "sha256": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "equal": true
+   },
+   {
+    "file": "item2i_check.py",
+    "committed_at": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/item2i_check.py",
+    "pin": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "equal": true
+   },
+   {
+    "file": "stale-edit-records.json",
+    "committed_at": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/stale-edit-records.json",
+    "pin": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "sha256": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "equal": true
+   }
+  ],
+  "all_equal": true
+ },
+ "runs": [
+  {
+   "check": "preserve_check --verify-pins",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --verify-pins --result-json pc-verify-pins.json",
+   "exit_status": 0,
+   "output_sha256": "0dc682038131f5f57e132e00203e3eb1d42e8b8d4882783f34717050b3065581",
+   "result_json_sha256": "edb1fa8a6b5432bce953f09872e79881be7be4fa6e433f4788cd75e66b9ea3c9",
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "checks the six files of preserve_check PINNED (edits.json, ledger.json, three checkers, t0_jobs); the item2i_check.py and stale-edit-records.json pins are checked by direct sha256 (pins) and by item2i_check input entries"
+  },
+  {
+   "check": "preserve_check --verify-ledger",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --verify-ledger --result-json pc-verify-ledger.json",
+   "exit_status": 0,
+   "output_sha256": "920ba97f2608b6be7d1a89eb0ad76768973fe23c101a2a16dd5c04a5414fa338",
+   "result_json_sha256": "665061b0a3a6da982cd1bf60032a01ae556a2091395c99732983d795ab8b0b6b",
+   "required": "PASS, identical",
+   "verdict": "PASS",
+   "note": "475 splices in 49 files; ledger re-derived from edits.json: identical"
+  },
+  {
+   "check": "edits_check --self-test",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --self-test",
+   "exit_status": 0,
+   "output_sha256": "fad4c28dbcdee28a692b062bbbb310e1f2d1a5e98d5f2b4038fd2ef9cd950e99",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "edits_check --static (frozen site map, before ledger_check build)",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --static",
+   "exit_status": 1,
+   "output_sha256": "5b318b61d69ee281f4949393046f6ce7f9cf43f2cd3006a5c9da06847c4a7827",
+   "result_json_sha256": null,
+   "required": "recorded only (§32.3 (i) (a)); does not decide",
+   "verdict": "RECORDED (exit 1; decides nothing by itself)",
+   "note": "diagnostic: the frozen map; 2 sitemap findings, 0 mirror-parity findings; output byte-identical to the 4620565c run"
+  },
+  {
+   "check": "ledger_check build at H (writes M)",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-ledger-20261120/ledger_check.py build",
+   "exit_status": 0,
+   "output_sha256": "6b0b5813b37d5d15a857743e37946209bcfcb9c4dabff38d5020d8d1a9b8fff1",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "M sha256 9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf, equal to the M of the 4620565c run; output byte-identical to it"
+  },
+  {
+   "check": "item2i_check (§32.3 (i) clauses (a)-(e))",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py --plan <F> --out item2i.json",
+   "exit_status": 0,
+   "output_sha256": "6c6340ea500067b61177670d2e09911aef63c28d0bde27f453ab42033725392d",
+   "result_json_sha256": "d9cb2e2b1fbc3e68f33b82f0b32776c2318f9d50b585fe1de1843c3c5b0386ec",
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "clauses (a)-(e) hold (exit 0, no failing entry); 379 entries; result committed as item2i-result.json; its (d) map as item2i-d-map.json"
+  },
+  {
+   "check": "edits_check --static (rebuilt map M)",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --static",
+   "exit_status": 1,
+   "output_sha256": "6e209a6db5e3e06f0e565ebaa8b37eeabe43b21fb13b67086ca505a2702e724a",
+   "result_json_sha256": null,
+   "required": "recorded only (§32.3 (i) (a)); item 2 (i) is decided by item2i_check",
+   "verdict": "RECORDED (exit 1; decides nothing by itself)",
+   "note": "51 findings: 51 sitemap and 0 mirror parity (output byte-identical to the 4620565c run); every other scan 0; each finding cross-referenced to item2i_check's disposition in static_rebuilt_map"
+  },
+  {
+   "check": "edits_check --commit H --simulate",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --commit feca0cd4368d8845ea9570f77844df19098b81d8 --simulate",
+   "exit_status": 0,
+   "output_sha256": "bb26ee66cdf39fd63504360f48bca15cea579b87e3416671def5ae8f56b99f29",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "uniqueness 477/0 fail; residual pointer lines 6, all allowed (AGENTS.md:1665 by its exact-line entry); 0 unscoped criterion-5 hits; other findings 0"
+  },
+  {
+   "check": "edits_check --pins --commit H",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --pins --commit feca0cd4368d8845ea9570f77844df19098b81d8",
+   "exit_status": 0,
+   "output_sha256": "249d4362057460648af3d76d6ab6516d127dbc2509f359c1c88d3c06fd0e14dc",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "edits_check --repo-scan --simulate --final --commit H",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/edits_check.py --repo-scan --simulate --final --commit feca0cd4368d8845ea9570f77844df19098b81d8",
+   "exit_status": 0,
+   "output_sha256": "00946c954b41ca94032b7450b46572c7cf9fb7c48c6a8780275d103d9024f675",
+   "result_json_sha256": null,
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "output byte-identical to the 4620565c run"
+  },
+  {
+   "check": "preserve_check --self-test",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --self-test --result-json pc-self-test.json",
+   "exit_status": 0,
+   "output_sha256": "67587e63db9b15b2ec3fc7655e5b57fafd8bd57a8ad21539cfac5515311c303a",
+   "result_json_sha256": "071ccd8bcbed0356c9af0f5e18dde5e0c082c4330cd5927c9461b9020aa5f687",
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "preserve_check --reconcile P",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6 --result-json pc-reconcile.json",
+   "exit_status": 1,
+   "output_sha256": "3e9f7b8470b8227417f3357676150ed2c5fc8fc88b6f70e2e572ba9ef44a7ae8",
+   "result_json_sha256": "46af2a01ddf0b6af1bf0b5c633820578403343508fea255624ab42193123b2a8",
+   "required": "read entry by entry (§32.2); non-zero by design of the mode",
+   "verdict": "RECORDED (exit 1; decides nothing by itself)",
+   "note": "258 drift entries; dispositions in reconcile-dispositions.json"
+  },
+  {
+   "check": "guards_check --mutants",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/guards_check.py --mutants --result-json gc-mutants.json",
+   "exit_status": 0,
+   "output_sha256": "d277305dab9d6b8eb38aaf3cc514cc164298a1b8ac2a247b59fd744f749a2b97",
+   "result_json_sha256": "ee9df8d18ef7ff079a8ac91cebc316a15cdfc3d342d6ec0a8f9bd37b58e57356",
+   "required": "PASS",
+   "verdict": "PASS"
+  },
+  {
+   "check": "guards_check --predict X",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/guards_check.py --predict <X> --result-json gc-predict.json",
+   "exit_status": 0,
+   "output_sha256": "8b8ac9b233c96cdc711e033ebbc36b79d6b3e31b404d90b28ec8c922cc2fb19a",
+   "result_json_sha256": "9feae5986ae7ef9e2778bfd1c3b32e9956ad8ab87e30147df1a3515bbc78da85",
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "49 files edited, 10 TeX rebuilt, 7 fingerprints re-affirmed, record directory copied, SC-42 comparisons PASS; the output and result name the local path of X, so their digests are environment-specific"
+  },
+  {
+   "check": "preserve_check --tree X --mutants",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --tree <X> --mutants --result-json pc-tree-mutants.json",
+   "exit_status": 0,
+   "output_sha256": "0083d054b1ad3b733a04cf0b33e5410200406d07ce3cef9677d1c0388405a51e",
+   "result_json_sha256": "ea0db9db699d021bdc0cbc6b46e3738f4b1b24d9d4881d56a553417615443410",
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "candidate 0 findings; scope assertions 46 present, 25 absent, 0 findings; every tree mutant fails as required; the tree of X is the same before and after"
+  }
+ ],
+ "rule4": {
+  "check": "§32.6 rule 4, stale ids",
+  "command": "count of each STALE id as the id of an entry of verification/coverage/LEDGER.json \"entries\", at H, at the simulated F and at X",
+  "counts": {
+   "MAIN:L-3": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "STRUCTURE:P-9.5": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SUBSTRATUM:C-effective-finiteness-gauge-class-transfer": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SUBSTRATUM:T-23": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SM:L-1c-canonical-projection-resummed-kernel": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SM:P-4b-symmetric-point-custodial-scalarity-component": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   },
+   "SM:T-19": {
+    "H": 1,
+    "F": 1,
+    "X": 1
+   }
+  },
+  "verdict": "PASS",
+  "note": "measured before preserve_check ran in --tree mode; H and F before --reconcile"
+ },
+ "rule6": {
+  "check": "§32.6 rule 6, file modes H to X",
+  "command": "git diff --raw --no-abbrev H <tree of X>",
+  "X_tree": "5a76a5a956fa6cddfc1e3a2b71d26ff2b1320413",
+  "entries": 69,
+  "modes_seen": [
+   "000000",
+   "100644"
+  ],
+  "raw_sha256": "debf01b2d89bd549c8ef7ea98a2320233a003269803833d7045e8cf6e6349942",
+  "entries_with_an_absent_side": [
+   "verification/audits/foundations/a1exit-deletion-20261121/PREREG.md",
+   "verification/audits/foundations/a1exit-deletion-20261121/edits.json",
+   "verification/audits/foundations/a1exit-deletion-20261121/edits_check.py",
+   "verification/audits/foundations/a1exit-deletion-20261121/guards_check.py",
+   "verification/audits/foundations/a1exit-deletion-20261121/item2i_check.py",
+   "verification/audits/foundations/a1exit-deletion-20261121/ledger.json",
+   "verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py",
+   "verification/audits/foundations/a1exit-deletion-20261121/stale-edit-records.json",
+   "verification/audits/foundations/a1exit-deletion-20261121/t0_jobs_44939798305.json"
+  ],
+  "all_absent_side_entries_added_regular_files_of_the_record_directory": true,
+  "non_regular_entries": [],
+  "verdict": "PASS",
+  "note": "X is not a commit; its tree is written to the clone's own object store with a separate index. Present sides are 100644 only; the absent-side entries are added regular files of the plan's record directory, as rule 6 allows on H..X."
+ },
+ "static_rebuilt_map": {
+  "check": "edits_check --static against the rebuilt map M (step 5)",
+  "exit_status": 1,
+  "decides": false,
+  "note": "exit status recorded only (§32.3 (i) (a)). Each finding is cross-referenced to item2i_check's disposition of it (indices into item2i-result.json \"entries\"): sitemap findings to clauses (b)-(d); mirror-parity findings to the clause (a) entries that fail",
+  "findings": 51,
+  "unmatched": [],
+  "item2i_d_entries": [
+   "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+   "ptr site book/ch19-open-problems.md:212 has no edit"
+  ],
+  "rows": [
+   {
+    "finding": "D007: declared site papers/Main.md:586 is not a ptr site of the map",
+    "kind": "record D007: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [],
+    "item2i_c1_entries": [
+     304
+    ],
+    "M_sites_rekeyed_to_it": [],
+    "item2i_disposition": "the re-keyed map has a ptr site at papers/Main.md:586 by clause (c) step 1 (override key papers/Main.md:586, entry 304: admitted, frozen code kept); the (d) cross-check reports no finding for D007, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D008: declared site papers/Main.md:594 is not a ptr site of the map",
+    "kind": "record D008: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     126
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:598"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:594 (M site papers/Main.md:598); the (d) cross-check reports no finding for D008, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D009: declared site papers/Main.md:646 is not a ptr site of the map",
+    "kind": "record D009: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     127
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:650"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:646 (M site papers/Main.md:650); the (d) cross-check reports no finding for D009, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D010: declared site papers/Main.md:708 is not a ptr site of the map",
+    "kind": "record D010: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     128
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:712"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:708 (M site papers/Main.md:712); the (d) cross-check reports no finding for D010, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D011: declared site papers/Main.md:708 is not a ptr site of the map",
+    "kind": "record D011: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     128
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:712"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:708 (M site papers/Main.md:712); the (d) cross-check reports no finding for D011, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D012: declared site papers/Main.md:726 is not a ptr site of the map",
+    "kind": "record D012: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     129
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:730"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:726 (M site papers/Main.md:730); the (d) cross-check reports no finding for D012, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D174: declared site book/ch09-universality.md:182 is not a ptr site of the map",
+    "kind": "record D174: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     101
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/ch09-universality.md:184"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/ch09-universality.md:182 (M site book/ch09-universality.md:184); the (d) cross-check reports no finding for D174, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D175: mirror line book/The-Incompleteness-of-Observation-FULL.md:2597 is not a ptr site of the map",
+    "kind": "record D175: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     38
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:2599"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:2597 (M site book/The-Incompleteness-of-Observation-FULL.md:2599); the (d) cross-check reports no finding for D175, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D176: declared site book/ch09-universality.md:188 is not a ptr site of the map",
+    "kind": "record D176: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     102
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/ch09-universality.md:190"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/ch09-universality.md:188 (M site book/ch09-universality.md:190); the (d) cross-check reports no finding for D176, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D177: mirror line book/The-Incompleteness-of-Observation-FULL.md:2603 is not a ptr site of the map",
+    "kind": "record D177: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     39
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:2605"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:2603 (M site book/The-Incompleteness-of-Observation-FULL.md:2605); the (d) cross-check reports no finding for D177, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D178: declared site book/ch09-universality.md:192 is not a ptr site of the map",
+    "kind": "record D178: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     103
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/ch09-universality.md:194"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/ch09-universality.md:192 (M site book/ch09-universality.md:194); the (d) cross-check reports no finding for D178, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D179: mirror line book/The-Incompleteness-of-Observation-FULL.md:2607 is not a ptr site of the map",
+    "kind": "record D179: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     40
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:2609"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:2607 (M site book/The-Incompleteness-of-Observation-FULL.md:2609); the (d) cross-check reports no finding for D179, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D180: declared site book/ch09-universality.md:192 is not a ptr site of the map",
+    "kind": "record D180: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     103
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/ch09-universality.md:194"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/ch09-universality.md:192 (M site book/ch09-universality.md:194); the (d) cross-check reports no finding for D180, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D183: mirror line book/The-Incompleteness-of-Observation-FULL.md:5196 is not a ptr site of the map",
+    "kind": "record D183: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     41
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:5198"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:5196 (M site book/The-Incompleteness-of-Observation-FULL.md:5198); the (d) cross-check reports no finding for D183, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D191: mirror line book/The-Incompleteness-of-Observation-FULL.md:5430 is not a ptr site of the map",
+    "kind": "record D191: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     45
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:5432"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:5430 (M site book/The-Incompleteness-of-Observation-FULL.md:5432); the (d) cross-check reports no finding for D191, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D193: mirror line book/The-Incompleteness-of-Observation-FULL.md:6171 is not a ptr site of the map",
+    "kind": "record D193: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     46
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:6173"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:6171 (M site book/The-Incompleteness-of-Observation-FULL.md:6173); the (d) cross-check reports no finding for D193, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D195: mirror line book/The-Incompleteness-of-Observation-FULL.md:6251 is not a ptr site of the map",
+    "kind": "record D195: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     47
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:6253"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:6251 (M site book/The-Incompleteness-of-Observation-FULL.md:6253); the (d) cross-check reports no finding for D195, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D199: mirror line book/The-Incompleteness-of-Observation-FULL.md:6257 is not a ptr site of the map",
+    "kind": "record D199: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     49
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:6259"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:6257 (M site book/The-Incompleteness-of-Observation-FULL.md:6259); the (d) cross-check reports no finding for D199, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D209: mirror line book/The-Incompleteness-of-Observation-FULL.md:6265 is not a ptr site of the map",
+    "kind": "record D209: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [],
+    "item2i_c1_entries": [
+     245
+    ],
+    "M_sites_rekeyed_to_it": [],
+    "item2i_disposition": "the re-keyed map has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:6265 by clause (c) step 1 (override key book/The-Incompleteness-of-Observation-FULL.md:6265, entry 245: admitted, frozen code kept); the (d) cross-check reports no finding for D209, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D211: mirror line book/The-Incompleteness-of-Observation-FULL.md:6267 is not a ptr site of the map",
+    "kind": "record D211: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     52
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:6269"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:6267 (M site book/The-Incompleteness-of-Observation-FULL.md:6269); the (d) cross-check reports no finding for D211, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D219: mirror line book/The-Incompleteness-of-Observation-FULL.md:6291 is not a ptr site of the map",
+    "kind": "record D219: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     55
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:6293"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:6291 (M site book/The-Incompleteness-of-Observation-FULL.md:6293); the (d) cross-check reports no finding for D219, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D223: mirror line book/The-Incompleteness-of-Observation-FULL.md:6628 is not a ptr site of the map",
+    "kind": "record D223: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     58
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:6630"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:6628 (M site book/The-Incompleteness-of-Observation-FULL.md:6630); the (d) cross-check reports no finding for D223, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D224: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "record D224: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     130
+    ],
+    "item2i_c1_entries": [
+     312
+    ],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:736"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:732 (M site papers/Main.md:736); the (d) cross-check reports no finding for D224, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D225: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "record D225: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     130
+    ],
+    "item2i_c1_entries": [
+     312
+    ],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:736"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:732 (M site papers/Main.md:736); the (d) cross-check reports no finding for D225, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D226: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "record D226: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     130
+    ],
+    "item2i_c1_entries": [
+     312
+    ],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:736"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:732 (M site papers/Main.md:736); the (d) cross-check reports no finding for D226, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D227: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "record D227: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     130
+    ],
+    "item2i_c1_entries": [
+     312
+    ],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:736"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:732 (M site papers/Main.md:736); the (d) cross-check reports no finding for D227, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D228: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "record D228: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     130
+    ],
+    "item2i_c1_entries": [
+     312
+    ],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:736"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:732 (M site papers/Main.md:736); the (d) cross-check reports no finding for D228, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D253: declared site papers/Main.md:732 is not a ptr site of the map",
+    "kind": "record D253: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     130
+    ],
+    "item2i_c1_entries": [
+     312
+    ],
+    "M_sites_rekeyed_to_it": [
+     "papers/Main.md:736"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at papers/Main.md:732 (M site papers/Main.md:736); the (d) cross-check reports no finding for D253, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D236: mirror line book/The-Incompleteness-of-Observation-FULL.md:6502 is not a ptr site of the map",
+    "kind": "record D236: mirror line given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     56
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/The-Incompleteness-of-Observation-FULL.md:6504"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/The-Incompleteness-of-Observation-FULL.md:6502 (M site book/The-Incompleteness-of-Observation-FULL.md:6504); the (d) cross-check reports no finding for D236, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "D359: declared site book/ch09-universality.md:192 is not a ptr site of the map",
+    "kind": "record D359: declared site given as a pin line",
+    "pin_line_ptr_in_rekeyed_map": true,
+    "item2i_b_entries": [
+     103
+    ],
+    "item2i_c1_entries": [],
+    "M_sites_rekeyed_to_it": [
+     "book/ch09-universality.md:194"
+    ],
+    "item2i_disposition": "the re-keyed map of (b) has a ptr site at book/ch09-universality.md:192 (M site book/ch09-universality.md:194); the (d) cross-check reports no finding for D359, so the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2599 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     38
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     2597
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 2597; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:2597, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2605 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     39
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     2603
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 2603; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:2603, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:2609 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     40
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     2607
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 2607; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:2607, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5198 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     41
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     5196
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 5196; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:5196, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5288 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     44
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     5286
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 5286; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:5286, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5432 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     45
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     5430
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 5430; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:5430, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6173 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     46
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     6171
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 6171; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:6171, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6255 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     48
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     6253
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 6253; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:6253, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6273 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     54
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     6271
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 6271; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:6271, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6293 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     55
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     6291
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 6291; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:6291, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6506 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     57
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     6504
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 6504; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:6504, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:6630 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     58
+    ],
+    "rekeyed_to": [
+     "book/The-Incompleteness-of-Observation-FULL.md",
+     6628
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 6628; the (d) cross-check on the re-keyed map reports no finding for book/The-Incompleteness-of-Observation-FULL.md:6628, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/ch09-universality.md:184 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     101
+    ],
+    "rekeyed_to": [
+     "book/ch09-universality.md",
+     182
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 182; the (d) cross-check on the re-keyed map reports no finding for book/ch09-universality.md:182, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/ch09-universality.md:190 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     102
+    ],
+    "rekeyed_to": [
+     "book/ch09-universality.md",
+     188
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 188; the (d) cross-check on the re-keyed map reports no finding for book/ch09-universality.md:188, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/ch09-universality.md:194 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     103
+    ],
+    "rekeyed_to": [
+     "book/ch09-universality.md",
+     192
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 192; the (d) cross-check on the re-keyed map reports no finding for book/ch09-universality.md:192, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site book/ch19-open-problems.md:212 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     105
+    ],
+    "rekeyed_to": [
+     "book/ch19-open-problems.md",
+     212
+    ],
+    "item2i_d_entry": 371,
+    "item2i_disposition": "re-keyed by (b) to pin line 212; (d) reports \"ptr site book/ch19-open-problems.md:212 has no edit\", disposition admitted (record D184)"
+   },
+   {
+    "finding": "ptr site papers/Main.md:598 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     126
+    ],
+    "rekeyed_to": [
+     "papers/Main.md",
+     594
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 594; the (d) cross-check on the re-keyed map reports no finding for papers/Main.md:594, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site papers/Main.md:650 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     127
+    ],
+    "rekeyed_to": [
+     "papers/Main.md",
+     646
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 646; the (d) cross-check on the re-keyed map reports no finding for papers/Main.md:646, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site papers/Main.md:712 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     128
+    ],
+    "rekeyed_to": [
+     "papers/Main.md",
+     708
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 708; the (d) cross-check on the re-keyed map reports no finding for papers/Main.md:708, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site papers/Main.md:730 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     129
+    ],
+    "rekeyed_to": [
+     "papers/Main.md",
+     726
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 726; the (d) cross-check on the re-keyed map reports no finding for papers/Main.md:726, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   },
+   {
+    "finding": "ptr site papers/Main.md:736 has no edit",
+    "kind": "M ptr site (H line) with no edit located at that line of the pin text",
+    "M_ptr_site_at_H_line": true,
+    "item2i_b_entries": [
+     130
+    ],
+    "rekeyed_to": [
+     "papers/Main.md",
+     732
+    ],
+    "item2i_d_entry": null,
+    "item2i_disposition": "re-keyed by (b) to pin line 732; the (d) cross-check on the re-keyed map reports no finding for papers/Main.md:732, so a ptr edit sits there; the static finding is the H/pin numbering difference"
+   }
+  ]
+ },
+ "notes": {
+  "failures": [],
+  "changes_from_the_d2c8d803_run": "item2i_check and edits_check --commit H --simulate, which exited 1 on d2c8d803, exit 0 here. The six clause (a) mirror_parity findings are gone: the chapter records at ch14:184 and ch14:188 carry distinct parts (D467 part 1, D472 part 2, D477 part 3 at ch14:184; D454 part 1, D480 part 2 at ch14:188), so each mirror is compared with its own chapter record. The UNSCOPED hit at papers/Main.md:226 is gone with the Q14 re-cut of D443. The ledger has 475 splices in 49 files: D485 and D486 add book/appendix-b-derivations.md and its FULL mirror, and D487, re-cut under Q15, is in papers/Substratum.md",
+  "item2i_f": "for_clause_f: 150 admitted (c1 22, c2 7, c3 119, d 2) and 12 listed (c1 5, e 7), identical in clause, subject, disposition and evidence to the d2c8d803 and 4620565c runs; indices shift by -6 against d2c8d803 (its six clause (a) entries are gone); (f) is owed to a non-author reviewer (item2i-f-list.json)",
+  "item2i_inputs": "item2i_check checks its own pin, the edits_check.py pin and the stale-edit-records.json pin against the simulated F's PREREG.md §32.10 (input entries, all pass); item2i_check.py is byte-identical to the accepted e5f99ef6...",
+  "reconcile": "258 drift entries, 0 OPEN (reconcile-dispositions.json)"
+ }
+}
