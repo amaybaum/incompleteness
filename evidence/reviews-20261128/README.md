@@ -90,3 +90,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | mechanical-verification-47ab8c0d/negative-controls.json | `b61b65611132e8ea365631e1d5cf22af2e7340bb7abc386ee26a93f020193a36` | `b61b65611132e8ea365631e1d5cf22af2e7340bb7abc386ee26a93f020193a36` |
 | mechanical-verification-47ab8c0d/reconcile-dispositions.json | `cf968cce646e9d14da89fb00b00f5e7077ccbf0199229fcd6ac969858202b502` | `cf968cce646e9d14da89fb00b00f5e7077ccbf0199229fcd6ac969858202b502` |
 | mechanical-verification-47ab8c0d/runs.json | `010e565a21fae3e2d6c058e8d3d8f96816d4e023896bef23d18673c53c3269c4` | `010e565a21fae3e2d6c058e8d3d8f96816d4e023896bef23d18673c53c3269c4` |
+| scientific-delta-final-d2c8d803.md | `bfa462ee97eaf253ff1d4f493c6adacf56604d2854a3e3a2cbfaf43084409772` | `bfa462ee97eaf253ff1d4f493c6adacf56604d2854a3e3a2cbfaf43084409772` |
