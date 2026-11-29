@@ -60,3 +60,5 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | d4-blinded-test-4620565c/detector-s1-review.md | `d5e2feedbea0dc01c4956d3766f9f215f6c3ea2ea5698aacc0f4584c980b8356` | `d3e46c348f74da4e19cc56dada61dfc3436f828e86f57e9cfedb0dbfa0cecbba` |
 | d4-blinded-test-4620565c/detector-s2-review.md | `5e286f6ef560036aabc4875e1cb3bd7abc408c6135f48fb23dea055d007da047` | `d3460da0b0ec486121bd72f947041dd80df4f452e2b28655a85671748b4ebde4` |
 | d4-blinded-test-4620565c/test-README.md | `40145a4c2f3ef3206c9647bc66dc15b057c3664edff7dc4b6378b0bf1cb4e84a` | `40145a4c2f3ef3206c9647bc66dc15b057c3664edff7dc4b6378b0bf1cb4e84a` |
+| adjudication-4620565c/review.md | `c6432c3e11701f2e1fc6aea654023a967a3fe8b44c8e71fcf1f2749edcc4a733` | `c6432c3e11701f2e1fc6aea654023a967a3fe8b44c8e71fcf1f2749edcc4a733` |
+| adjudication-4620565c/review-s1-list.md | `af234b553d747a5c5fc77c9d726714b156dfb3d9ce8b2933108c3435a3aeb073` | `af234b553d747a5c5fc77c9d726714b156dfb3d9ce8b2933108c3435a3aeb073` |
