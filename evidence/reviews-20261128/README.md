@@ -43,3 +43,8 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | n1-independent-review-d861cef5/regression/R7-pointer-back-at-D185-site.py | `f2ea853fd62ff5182db1e15a751f57d56bf53de587f98ee2883ad1e02a9b217b` | `0e7663e317c530e377169f39a3a2e63f9323b4036028d3c3fd99b6aa8863927b` |
 | n1-independent-review-d861cef5/regression/R8-c1-anchor-on-two-lines.py | `f508419b3e4c34bdfb0430504df975021703dddb6619539bba73618239f8e5c5` | `7848c97d0dbcaf320d20c3d8099022b6333b463ff052aafc301fcb04c5dcb947` |
 | n1-independent-review-d861cef5/regression/_runner.txt | `36c2b6aa2b2260c5e6cf093c29c579c787aab34ab0bf771e07bd64ccceddce68` | `a88bc1130e091d8df4ac1f51d527ad1c1d149815f0217eb98530dcfce5240ecb` |
+| n1-targeted-review-4574b621/revised-spec.md | `d7a636aba3b76a74aaa6977a9855df8d9ec4be4879e0994b0c93891a3d0b6a99` | `d7a636aba3b76a74aaa6977a9855df8d9ec4be4879e0994b0c93891a3d0b6a99` |
+| n1-targeted-review-4574b621/review.md | `e4e0a89ad8eaa3a57c47c8e82bd2f5801c50aec0b10e4984ebda5f884ed5d556` | `c661574988b7ee5afe419e6d03a21c98b0a0e8c9dc845a35841ff6cf0a1ca096` |
+| n1-targeted-review-4574b621/scripts/n1c_eval.py | `9d08da7eac72061cc1b57acc77a6bde7fc393499971e55bec2053451b648ed46` | `9d08da7eac72061cc1b57acc77a6bde7fc393499971e55bec2053451b648ed46` |
+| n1-targeted-review-4574b621/scripts/n1c_eval.v1.py | `227a2868909afeb390caafa93526382039e7b23d79cf9c05805b3f24bd6c21d9` | `227a2868909afeb390caafa93526382039e7b23d79cf9c05805b3f24bd6c21d9` |
+| n1-targeted-review-4574b621/scripts/run.py | `02a71545d24e8309732efb1b17ba29b879410fb3d7ccfd72987c51f7acb1527d` | `fe7dfbd74024f350f71e061be78d21ff181139bf510452bdf675bfb58fd43e39` |
