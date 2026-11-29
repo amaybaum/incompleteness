@@ -100,3 +100,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | mechanical-verification-d2c8d803/negative-controls.json | `ef539816dfde1216cf1fa5263b65499d50c16d499324303b86f94144dfea95c8` | `ef539816dfde1216cf1fa5263b65499d50c16d499324303b86f94144dfea95c8` |
 | mechanical-verification-d2c8d803/reconcile-dispositions.json | `a29adc4b614e3849b6141ab89ba55e622b170f75a5db6d8427cb837fa50b6826` | `a29adc4b614e3849b6141ab89ba55e622b170f75a5db6d8427cb837fa50b6826` |
 | mechanical-verification-d2c8d803/runs.json | `2751be53864a10e704c087d9bf0eaa17ca5a334199819531d4ab2e992d338ad9` | `2751be53864a10e704c087d9bf0eaa17ca5a334199819531d4ab2e992d338ad9` |
+| q15-confirmation-9a8267e5.md | `73170356ce737b76d027f7b1109b7872fccca89ca07f457a1824e05cab6cd739` | `73170356ce737b76d027f7b1109b7872fccca89ca07f457a1824e05cab6cd739` |
