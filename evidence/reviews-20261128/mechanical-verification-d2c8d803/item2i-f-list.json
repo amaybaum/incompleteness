@@ -1,0 +1,3533 @@
+{
+ "schema": "a1exit-g2-item2i-f-list-v1",
+ "candidate": "d2c8d8037dffb6b779b5a25bedda59181fbe7571",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "simulated_F": "d25c7d31c36197ac4868b20c0ed6499eb77870ad",
+ "result_sha256": "f8c5fe621cdca4d42ce707ae2b7054d3dbc103a27d8aa3389a203556d37a4fa6",
+ "status": "the entries item2i_check.py marks for clause (f); the clause (f) verification itself is owed to a non-author reviewer and is not performed here. In this run item2i_check.py exits 1: clauses (a)-(e) do not hold (failing entries [5, 6, 7, 8, 9, 10], clause (a) mirror_parity), so item 2 (i) fails regardless of (f)",
+ "item2i_exit_status": 1,
+ "clauses_a_to_e_hold": false,
+ "what_the_reviewer_does": {
+  "admitted": "for each admitted disposition (clauses c1, c2, c3 and d), re-derive each condition of the clause that admitted it from the git objects and record the object ids and lines used; for (d), also confirm that the reason recorded for the named record's withdrawal under G1 item 4 holds at the H line",
+  "listed": "classify each listed site (clauses c1 and e) by the method of #1169 comment 7092885251 (a) as finite-scoped, interrogative, open, scoped by reference, or carrying no finiteness statement"
+ },
+ "counts": {
+  "admitted": {
+   "c3": 119,
+   "c1": 22,
+   "c2": 7,
+   "d": 2
+  },
+  "listed": {
+   "c1": 5,
+   "e": 7
+  }
+ },
+ "admitted": [
+  {
+   "index": 203,
+   "clause": "c3",
+   "subject": "book/README.md:100",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "754c823bb06d79816f78165a051e4f25561c056d",
+    "H_counterparts_of_pin_line": [
+     100
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 100,
+    "p0_id": "extra",
+    "pin_blob": "754c823bb06d79816f78165a051e4f25561c056d",
+    "received_code": "ptr",
+    "received_row": "X-01",
+    "site_reason": "B1: \"finiteness posit\" pointer, outside the P0 pattern set"
+   }
+  },
+  {
+   "index": 204,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:167",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     167
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 167,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "ptr",
+    "received_row": "X-01",
+    "site_reason": "B1: FULL readers-guide \"finiteness posit\" pointer"
+   }
+  },
+  {
+   "index": 205,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:436",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     436
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 436,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "X-24",
+    "site_reason": "extended scan (read by hand): finite-return criterion within the recurrence cycle (finite stated)"
+   }
+  },
+  {
+   "index": 206,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:454",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     454
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 454,
+    "p0_id": "new",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "none: the (NR) corollary inserted by Phase 1 (E5/B-units); states the weaker condition"
+   }
+  },
+  {
+   "index": 207,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:464",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     464
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 464,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space"
+   }
+  },
+  {
+   "index": 208,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:494",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     494
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 494,
+    "p0_id": "new",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-20",
+    "site_reason": "FULL mirror of book/ch01-observation.md:161: B1: \"indivisibility across the recurrence cycle ... present wherever a rooted visible map is not a permutation\", unqualified"
+   }
+  },
+  {
+   "index": 209,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:617",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     617
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 617,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "-",
+    "site_reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated"
+   }
+  },
+  {
+   "index": 210,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:638",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     638
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 638,
+    "p0_id": "new",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "ptr",
+    "received_row": "X-02",
+    "site_reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer"
+   }
+  },
+  {
+   "index": 211,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:672",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     672
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 672,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "-",
+    "site_reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated"
+   }
+  },
+  {
+   "index": 212,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:712",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     712
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 712,
+    "p0_id": "FULL:710",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-40",
+    "site_reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)"
+   }
+  },
+  {
+   "index": 213,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:822",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     822
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 822,
+    "p0_id": "FULL:820",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-63",
+    "site_reason": "STAGE1ii NOT FOLLOWING global-phase site"
+   }
+  },
+  {
+   "index": 214,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:999",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     999
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 999,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "-",
+    "site_reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated"
+   }
+  },
+  {
+   "index": 215,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1087",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1087
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 1087,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "ptr",
+    "received_row": "X-01",
+    "site_reason": "FULL mirror of book/ch03-structural-realism.md:226: B1: \"finiteness posit\" pointer, outside the P0 pattern set"
+   }
+  },
+  {
+   "index": 216,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1152",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1152
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1152,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "FULL mirror of book/ch04-methodology.md:48: B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 217,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1220",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1220
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1220,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 218,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1250",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1250
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1250,
+    "p0_id": "FULL:1248",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-48",
+    "site_reason": "FULL mirror of book/ch04-methodology.md:146: B1: classical-dimension obstruction family"
+   }
+  },
+  {
+   "index": 219,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1270",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1270
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1270,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 222,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1330",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1330
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 1330,
+    "p0_id": "new",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "ptr",
+    "received_row": "X-02",
+    "site_reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer"
+   }
+  },
+  {
+   "index": 223,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1380",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1380
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1380,
+    "p0_id": "FULL:1378",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-40",
+    "site_reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)"
+   }
+  },
+  {
+   "index": 224,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1510",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1510
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1510,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 225,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1521",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1521
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1521,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 226,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1573",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1573
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1573,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "FULL mirror of book/ch06-matter-content.md:62: B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 227,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1605",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1605
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1605,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "FULL mirror of book/ch06-matter-content.md:94: B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 228,
+   "clause": "c3",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1719",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_pin_line": [
+     1719
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1719,
+    "p0_id": "extra",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "FULL mirror of book/ch06-matter-content.md:208: B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 229,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:3990",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     3992
+    ],
+    "H_line": 3992,
+    "H_line_text": "Whether a record survives to readback depends on the chain's conditional mixing, not on a threshold in $\\tau_B/\\tau_S$; where a record survives and the chain reads it back (C4), the visible law carries accessible finite-horizon memory. On a fixed finite reversible representative, where recurrence returns the visible map to the identity and a readback gap forces a non-permutation rooted map, that memory also shows up as stochastic indivisibility of the visible population law across the recurrence cycle. Neither statement is a claim about generic open-system non-Markovianity of a quantum channel, which is a different notion and does not follow from either.",
+    "H_lines_carrying_anchor": [
+     3992
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:3990",
+    "anchor": "Whether a record survives to readback depends on the chain's",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 231,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:4919",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     4921
+    ],
+    "H_line": 4921,
+    "H_line_text": "A finite model is periodic with period $N$, the least common multiple of the bijection's cycle lengths. For a rule fixing the zero configuration on a nontrivial state space, no single cycle passes through every configuration. The exact linear rule of [SM §4.2] has this property and therefore at least two cycles. The cycle-ergodicity question that [SM §4.2] treats concerns sampling within an energy shell. Within a single cycle no state function increases throughout; a direction of the observer's experience is fixed by boundary conditions on a stretch of the cycle (the arrow of time discussed in the next section), and at the substratum level the dynamics has no preferred direction.",
+    "H_lines_carrying_anchor": [
+     4921
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:4919",
+    "anchor": "A finite model is periodic with period $N$, the least common",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 232,
+   "clause": "c2",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:4919",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_s0_line": [
+     4919
+    ],
+    "disposition_text": "s0 keeps its frozen code at its line",
+    "p0_id": "FULL:4916",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "s0_code": "unit",
+    "s0_file": "book/The-Incompleteness-of-Observation-FULL.md",
+    "s0_line": 4917
+   }
+  },
+  {
+   "index": 235,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5150",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     5152
+    ],
+    "H_line": 5152,
+    "H_line_text": "**Framework status.** Not resolved. T-invariance of the substratum gives $\\theta\\in\\{0,\\pi\\}$, not $\\theta=0$: $\\theta$ is periodic and $T$ sends $\\theta\\to-\\theta$, so both are T-invariant points, and selecting the $\\theta=0$ branch is a separate condition (**H-top**). Under the counting hidden prior of a finite model, reciprocity of the visible transition counts, $T_{ij}=T_{\\theta j,\\theta i}$, holds exactly at every time scale, but it does not give a T-invariant emergent Hamiltonian: a bipartite $C_4$ ring with complex hopping $z$ has $|U_{ij}(t)|^2=|U_{ji}(t)|^2$ at every $t$ while its loop product $z^4$ carries a phase no diagonal rephasing can remove [SM, Prop. 20]. The Yukawa determinant phase, and with it $\\bar\\theta=\\theta+\\arg\\det(Y_uY_d)$, is therefore not fixed by the construction [SM, Theorem 21]. The remaining target is narrower than full reality: **H-det**, $\\arg\\det(Y_uY_d)=0$ with the flavor quartets left free — a mechanism making $Y_u,Y_d$ simultaneously real would also force $J_{\\rm CKM}=0$, which is the falsification control on any proposal. Reciprocal probabilities can hide genuine loop phases, so detailed balance at the substratum does not kill weak CP violation, and the observed CKM phase is compatible with the construction as solution-level data. What the construction establishes is what time-reversal symmetry does and does not fix; what it does not have is a mechanism for H-top or H-det. A reported computation on the staggered reconstruction, not available for verification, found that an octahedral-equivariant emergent operator gives $J=0$ and that restoring the observed $J$ would require octahedral breaking far above the rotational bounds; it is recorded as an unverified tension for the flavor sector [SM §5.5].",
+    "H_lines_carrying_anchor": [
+     5152
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5150",
+    "anchor": "**Framework status.** Not resolved. T-invariance of the subs",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "none",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 237,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5222",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     5224
+    ],
+    "H_line": 5224,
+    "H_line_text": "*The bottom-to-tau mass ratio.* The framework predicts $y_b = y_\\tau$ at tree level — the staggered taste-breaking is diagonal in the gauge index. Full Standard Model RGE running (verified against Luo and Xiao 2003) gives $m_b/m_\\tau|_{\\text{tree}} = 4.276$ from a common $M_{\\text{Pl}}$ boundary condition, indicating a substantial non-perturbative correction. The full prediction including the scalar-density renormalization $Z_S$ from non-perturbative dynamics at the matching scale is developed in Chapter 6 §6.6 (and SM §7.5): with matching scale $m_{\\text{match}} = \\lambda g_0^2 = 0.1217$ derived structurally from the taste-decomposed Coleman-Weinberg potential, and $Z_S(m_{\\text{match}}) = 1.813$ measured from Monte Carlo at $\\beta = 11.1$ on $L = 32$, the prediction is $m_b/m_\\tau = 4.28/Z_S(m_{\\text{match}}) = 2.361$ against the observed $2.352 \\pm 0.017$ — a $0.4\\%$ ($0.5\\sigma$) match at $L = 32$, with $L \\to \\infty$ extrapolation giving $\\sim 0.7\\sigma$. The $L = 16$ Monte Carlo using only the $\\mathrm{SU}(3)$ mass renormalization $Z_m \\approx 0.835$ at fixed bare mass — the calculation described in earlier versions of this section as giving $\\sim 3.4$ ($45\\%$ off) — corresponds to using the wrong matching prescription rather than the wrong physics. With the correct matching scale (a structural feature of the taste-decomposed CW potential rather than a tunable parameter), the prediction matches observation at the same level as the framework's other Layer 1 closures (Cabibbo, Koide, $\\sin^2\\theta_{13}$). The kinematic prefactor $K = 1/(n_{\\text{gen}} - 1) = 1/2$ is a Layer-1 structural identity given the matching condition ($c_{bb} = (n_{\\text{gen}}-1)\\lambda$); its support is the Monte Carlo verification at $1.4\\%$ ($K_{\\text{MC}} = 0.507$). The explicit one-loop evaluation has been carried out and cannot close the gap: in the condensate-ratio construction the one-loop coefficient is $0.446$ (tadpole-normalization bracket $0.393$–$0.446$), $11$–$21\\%$ below $1/2$ at a coupling where $Z_S - 1 = 0.81$ — a truncation error an order of magnitude larger than the MC precision, indicting the truncation rather than the identity. Analytical closure requires the resummed staggered-χPT chain or a non-perturbative identity, or alternatively sub-percent MC; the task is Layer 2(a) in scope but not one-loop in method (SM §7.5).",
+    "H_lines_carrying_anchor": [
+     5224
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5222",
+    "anchor": "*The bottom-to-tau mass ratio.* The framework predicts $y_b ",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 239,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5268",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     5270
+    ],
+    "H_line": 5270,
+    "H_line_text": "*No inflation needed.* The framework's lattice structure may resolve the horizon and flatness problems differently. On a finite periodic quotient of $\\mathbb{Z}^3$, a qualified case of A4 (Chapter 2), the notion of \"causally disconnected regions\" is modified — the lattice's coupling graph determines causal structure, and if the initial state of $\\varphi$ is statistically isotropic (an assumption about the initial state, beyond the empirical isotropy input E4, which concerns the dynamics), isotropy is built in rather than requiring inflation to produce it. This is speculative and would require a detailed analysis of the lattice's causal structure at early times.",
+    "H_lines_carrying_anchor": [
+     5270
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5268",
+    "anchor": "*No inflation needed.* The framework's lattice structure may",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 241,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5477",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     5479
+    ],
+    "H_line": 5479,
+    "H_line_text": "**C — Conditional prediction.** The result follows given an additional unverified relation. Examples include the $A\\cdot B$ extrapolation conditional on its finite-size leading power, the Cabibbo angle $\\lambda = 1/(\\pi\\sqrt{2})$ conditional on the emergent dressing of its identification, and Koide $Q = 2/3$ conditional on the dynamical closure of its amplitude. Verification of the relation can establish the corresponding unconditional result; observational agreement alone does not verify that relation.",
+    "H_lines_carrying_anchor": [
+     5479
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5477",
+    "anchor": "**C — Conditional prediction.** The result follows given an ",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 243,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5532",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     5534
+    ],
+    "H_line": 5534,
+    "H_line_text": "| 16 | $m_b/m_\\tau$ | $4.28/Z_S(\\lambda g_0^2) = 2.361$ | L | 2(a) | 0.4% (0.5$\\sigma$ at L=32) | Ch 6 §6.6 |",
+    "H_lines_carrying_anchor": [
+     5534
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5532",
+    "anchor": "| 16 | $m_b/m_\\tau$ | $4.28/Z_S(\\lambda g_0^2) = 2.361$ | L ",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 245,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5664",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     5666
+    ],
+    "H_line": 5666,
+    "H_line_text": "**Precision and empirical standing.** The comparisons have different evidential roles: Koide and Cabibbo supply numerical retrodictions, the fitted coupling entries are retrodictions by construction, $A\\cdot B$ is an inconclusive finite-size extrapolation, and the neutrino mass sum is constrained by upper bounds. The quoted precision belongs to each comparison separately.",
+    "H_lines_carrying_anchor": [
+     5666
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5664",
+    "anchor": "**Precision and empirical standing.** The comparisons have d",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 247,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5769",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     5771
+    ],
+    "H_line": 5771,
+    "H_line_text": "**Theorem B.2.5 (CP-indivisibility).** *The P-indivisibility of the substratum dynamics (across its recurrence cycle, from a non-permutation rooted map and finiteness; or, on a measurable hidden carrier, from a non-permutation rooted map and the near-return condition (NR) [Main §2.3], assumed as a hypothesis and not adopted; (NR) concerns a time that need not be accessible and then has no finite-window test; for the selected update of Main §3.2 on $\\mathbb{Z}^d$ no law that is not supported on periodic configurations is known to satisfy it) implies CP-indivisibility of $\\{\\Phi_t\\}$: there exist $t_2 > t_1 > 0$ with no CPTP map $\\Lambda$ satisfying $\\Phi_{t_2} = \\Lambda \\circ \\Phi_{t_1}$.*",
+    "H_lines_carrying_anchor": [
+     5771
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5769",
+    "anchor": "**Theorem B.2.5 (CP-indivisibility).** *The P-indivisibility",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 248,
+   "clause": "c2",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5769",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_s0_line": [
+     5769
+    ],
+    "disposition_text": "s0 keeps its frozen code at its line",
+    "p0_id": "FULL:5766",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "s0_code": "none",
+    "s0_file": "book/The-Incompleteness-of-Observation-FULL.md",
+    "s0_line": 5767
+   }
+  },
+  {
+   "index": 249,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:6092",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     6094
+    ],
+    "H_line": 6094,
+    "H_line_text": "**Lemma B.7.3 (P-indivisibility from a non-permutation one-step matrix).** *If the visible one-step matrix $T = \\Gamma(1)$ is not a permutation and the configuration space is finite, the emergent stochastic dynamics on the visible sector is P-indivisible at the recurrence scale.*",
+    "H_lines_carrying_anchor": [
+     6094
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:6092",
+    "anchor": "**Lemma B.7.3 (P-indivisibility from a non-permutation one-s",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "none",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 251,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:6265",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     6267
+    ],
+    "H_line": 6267,
+    "H_line_text": "**The \"finite degrees of freedom\" framing.** The standard intuition that \"the universe has infinitely many degrees of freedom\" comes from quantum field theory treated as a continuum theory — a continuum spacetime with field values at every point producing an infinite-dimensional Hilbert space. But this is the *emergent* description in the framework. At the substratum level, the framework posits a discrete lattice, with the horizon calibration and its separate boundary count giving $N = S_{\\text{dS}}/\\sigma$ modes at the cosmological horizon, $\\sim 10^{122}$ at $\\sigma = 1$.",
+    "H_lines_carrying_anchor": [
+     6267
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:6265",
+    "anchor": "**The \"finite degrees of freedom\" framing.** The standard in",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "ptr",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 252,
+   "clause": "c2",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:6265",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_s0_line": [
+     6265
+    ],
+    "disposition_text": "s0 keeps its frozen code at its line",
+    "p0_id": "FULL:6262",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "s0_code": "ptr",
+    "s0_file": "book/The-Incompleteness-of-Observation-FULL.md",
+    "s0_line": 6263
+   }
+  },
+  {
+   "index": 253,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:6428",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     6430
+    ],
+    "H_line": 6430,
+    "H_line_text": "In the quantitative tier the dependence on fitted quantities is larger. There, $1/\\alpha_0$ is derived, while the leading threshold coefficient $A\\cdot B$ is a finite-lattice numerical cross-check with extrapolated values $\\approx 48$–$62$ across leading-power models; the comparison with the fitted product remains inconclusive. The universal threshold $\\delta_0$ is an empirical input. Comparisons with candidate threshold identifications, including a group-specific hypercharge-trace interpretation, must retain the leading-power dependence of the $A\\cdot B$ calculation; universality of $\\delta_0$ is a separate structural constraint. The resulting characterization is a derived structural residue and a coupling-sector retrodiction with a small number of fits.",
+    "H_lines_carrying_anchor": [
+     6430
+    ],
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:6428",
+    "anchor": "In the quantitative tier the dependence on fitted quantities",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b"
+   }
+  },
+  {
+   "index": 255,
+   "clause": "c3",
+   "subject": "book/appendix-a-prediction-status.md:30",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "H_counterparts_of_pin_line": [
+     30
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 30,
+    "p0_id": "extra",
+    "pin_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 256,
+   "clause": "c3",
+   "subject": "book/appendix-a-prediction-status.md:85",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "H_counterparts_of_pin_line": [
+     85
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 85,
+    "p0_id": "extra",
+    "pin_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 257,
+   "clause": "c3",
+   "subject": "book/appendix-a-prediction-status.md:217",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "H_counterparts_of_pin_line": [
+     217
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 217,
+    "p0_id": "extra",
+    "pin_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 258,
+   "clause": "c3",
+   "subject": "book/appendix-b-derivations.md:92",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "f91b596df8f463425076a307566e9f2a44bbe2b8",
+    "H_counterparts_of_pin_line": [
+     92
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 92,
+    "p0_id": "extra",
+    "pin_blob": "0fa1d61bb4e74880c9e2b5c04715b1449646e387",
+    "received_code": "unit",
+    "received_row": "X-50",
+    "site_reason": "extended scan (read by hand): CP-indivisibility from \"a non-permutation rooted map and finiteness\" (finite stated)"
+   }
+  },
+  {
+   "index": 259,
+   "clause": "c3",
+   "subject": "book/appendix-b-derivations.md:415",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "f91b596df8f463425076a307566e9f2a44bbe2b8",
+    "H_counterparts_of_pin_line": [
+     415
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 415,
+    "p0_id": "extra",
+    "pin_blob": "0fa1d61bb4e74880c9e2b5c04715b1449646e387",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space"
+   }
+  },
+  {
+   "index": 260,
+   "clause": "c3",
+   "subject": "book/appendix-c-objections.md:110",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "1b2bb7cdf2cbe970b42e229ba981bcf9cec3343a",
+    "H_counterparts_of_pin_line": [
+     110
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 110,
+    "p0_id": "extra",
+    "pin_blob": "9942283746c5619f3334a6f631b0f1a82b889401",
+    "received_code": "ptr",
+    "received_row": "X-01",
+    "site_reason": "B1: \"finiteness posit\" pointer, outside the P0 pattern set"
+   }
+  },
+  {
+   "index": 261,
+   "clause": "c3",
+   "subject": "book/appendix-c-objections.md:273",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "1b2bb7cdf2cbe970b42e229ba981bcf9cec3343a",
+    "H_counterparts_of_pin_line": [
+     273
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 273,
+    "p0_id": "extra",
+    "pin_blob": "9942283746c5619f3334a6f631b0f1a82b889401",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 262,
+   "clause": "c3",
+   "subject": "book/ch01-observation.md:103",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "H_counterparts_of_pin_line": [
+     103
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 103,
+    "p0_id": "extra",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "received_code": "none",
+    "received_row": "X-24",
+    "site_reason": "extended scan (read by hand): finite-return criterion within the recurrence cycle (finite stated)"
+   }
+  },
+  {
+   "index": 263,
+   "clause": "c3",
+   "subject": "book/ch01-observation.md:121",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "H_counterparts_of_pin_line": [
+     121
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 121,
+    "p0_id": "new",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "none: the (NR) corollary inserted by Phase 1 (E5/B-units); states the weaker condition"
+   }
+  },
+  {
+   "index": 264,
+   "clause": "c3",
+   "subject": "book/ch01-observation.md:131",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "H_counterparts_of_pin_line": [
+     131
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 131,
+    "p0_id": "extra",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space"
+   }
+  },
+  {
+   "index": 265,
+   "clause": "c3",
+   "subject": "book/ch01-observation.md:161",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "H_counterparts_of_pin_line": [
+     161
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 161,
+    "p0_id": "new",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "received_code": "unit",
+    "received_row": "X-20",
+    "site_reason": "B1: \"indivisibility across the recurrence cycle ... present wherever a rooted visible map is not a permutation\", unqualified"
+   }
+  },
+  {
+   "index": 266,
+   "clause": "c3",
+   "subject": "book/ch01-observation.md:284",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "H_counterparts_of_pin_line": [
+     284
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 284,
+    "p0_id": "extra",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "received_code": "none",
+    "received_row": "-",
+    "site_reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated"
+   }
+  },
+  {
+   "index": 267,
+   "clause": "c3",
+   "subject": "book/ch02-substratum.md:8",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "H_counterparts_of_pin_line": [
+     8
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 8,
+    "p0_id": "new",
+    "pin_blob": "d604f3892db9c6f404736ca7aea69e1e47c06d8b",
+    "received_code": "ptr",
+    "received_row": "X-02",
+    "site_reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer"
+   }
+  },
+  {
+   "index": 268,
+   "clause": "c3",
+   "subject": "book/ch02-substratum.md:42",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "H_counterparts_of_pin_line": [
+     42
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 42,
+    "p0_id": "extra",
+    "pin_blob": "d604f3892db9c6f404736ca7aea69e1e47c06d8b",
+    "received_code": "none",
+    "received_row": "-",
+    "site_reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated"
+   }
+  },
+  {
+   "index": 269,
+   "clause": "c3",
+   "subject": "book/ch02-substratum.md:82",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "H_counterparts_of_pin_line": [
+     82
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 82,
+    "p0_id": "ch02-substratum:82",
+    "pin_blob": "d604f3892db9c6f404736ca7aea69e1e47c06d8b",
+    "received_code": "unit",
+    "received_row": "X-40",
+    "site_reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)"
+   }
+  },
+  {
+   "index": 270,
+   "clause": "c3",
+   "subject": "book/ch02-substratum.md:192",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "H_counterparts_of_pin_line": [
+     192
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 192,
+    "p0_id": "ch02-substratum:192",
+    "pin_blob": "d604f3892db9c6f404736ca7aea69e1e47c06d8b",
+    "received_code": "unit",
+    "received_row": "X-63",
+    "site_reason": "STAGE1ii NOT FOLLOWING global-phase site"
+   }
+  },
+  {
+   "index": 271,
+   "clause": "c3",
+   "subject": "book/ch03-structural-realism.md:138",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "8ca1c6cf3c046e5ec9da144507674752b38fdb35",
+    "H_counterparts_of_pin_line": [
+     138
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 138,
+    "p0_id": "extra",
+    "pin_blob": "8ca1c6cf3c046e5ec9da144507674752b38fdb35",
+    "received_code": "none",
+    "received_row": "-",
+    "site_reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated"
+   }
+  },
+  {
+   "index": 272,
+   "clause": "c3",
+   "subject": "book/ch03-structural-realism.md:226",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "8ca1c6cf3c046e5ec9da144507674752b38fdb35",
+    "H_counterparts_of_pin_line": [
+     226
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 226,
+    "p0_id": "extra",
+    "pin_blob": "8ca1c6cf3c046e5ec9da144507674752b38fdb35",
+    "received_code": "ptr",
+    "received_row": "X-01",
+    "site_reason": "B1: \"finiteness posit\" pointer, outside the P0 pattern set"
+   }
+  },
+  {
+   "index": 273,
+   "clause": "c3",
+   "subject": "book/ch04-methodology.md:48",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "H_counterparts_of_pin_line": [
+     48
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 48,
+    "p0_id": "extra",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 274,
+   "clause": "c3",
+   "subject": "book/ch04-methodology.md:116",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "H_counterparts_of_pin_line": [
+     116
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 116,
+    "p0_id": "extra",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 275,
+   "clause": "c3",
+   "subject": "book/ch04-methodology.md:146",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "H_counterparts_of_pin_line": [
+     146
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 146,
+    "p0_id": "ch04-methodology:146",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "received_code": "unit",
+    "received_row": "X-48",
+    "site_reason": "B1: classical-dimension obstruction family"
+   }
+  },
+  {
+   "index": 276,
+   "clause": "c3",
+   "subject": "book/ch04-methodology.md:166",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "H_counterparts_of_pin_line": [
+     166
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 166,
+    "p0_id": "extra",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 279,
+   "clause": "c3",
+   "subject": "book/ch05-gauge-structure.md:15",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "936206438372466391d8f913ef2ab702368e83e3",
+    "H_counterparts_of_pin_line": [
+     15
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 15,
+    "p0_id": "new",
+    "pin_blob": "47d803c76c5b56e280ec77cea5e77ea652396883",
+    "received_code": "ptr",
+    "received_row": "X-02",
+    "site_reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer"
+   }
+  },
+  {
+   "index": 280,
+   "clause": "c3",
+   "subject": "book/ch05-gauge-structure.md:65",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "936206438372466391d8f913ef2ab702368e83e3",
+    "H_counterparts_of_pin_line": [
+     65
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 65,
+    "p0_id": "ch05-gauge-structure:65",
+    "pin_blob": "47d803c76c5b56e280ec77cea5e77ea652396883",
+    "received_code": "unit",
+    "received_row": "X-40",
+    "site_reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)"
+   }
+  },
+  {
+   "index": 281,
+   "clause": "c3",
+   "subject": "book/ch05-gauge-structure.md:195",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "936206438372466391d8f913ef2ab702368e83e3",
+    "H_counterparts_of_pin_line": [
+     195
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 195,
+    "p0_id": "extra",
+    "pin_blob": "47d803c76c5b56e280ec77cea5e77ea652396883",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 282,
+   "clause": "c3",
+   "subject": "book/ch06-matter-content.md:10",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b0802add354084f179d7bfb31029b8d2632331c4",
+    "H_counterparts_of_pin_line": [
+     10
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 10,
+    "p0_id": "extra",
+    "pin_blob": "3c2b949ea7ee755065598e37a66032872346278b",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 283,
+   "clause": "c3",
+   "subject": "book/ch06-matter-content.md:62",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b0802add354084f179d7bfb31029b8d2632331c4",
+    "H_counterparts_of_pin_line": [
+     62
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 62,
+    "p0_id": "extra",
+    "pin_blob": "3c2b949ea7ee755065598e37a66032872346278b",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 284,
+   "clause": "c3",
+   "subject": "book/ch06-matter-content.md:94",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b0802add354084f179d7bfb31029b8d2632331c4",
+    "H_counterparts_of_pin_line": [
+     94
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 94,
+    "p0_id": "extra",
+    "pin_blob": "3c2b949ea7ee755065598e37a66032872346278b",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 285,
+   "clause": "c3",
+   "subject": "book/ch06-matter-content.md:208",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b0802add354084f179d7bfb31029b8d2632331c4",
+    "H_counterparts_of_pin_line": [
+     208
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 208,
+    "p0_id": "extra",
+    "pin_blob": "3c2b949ea7ee755065598e37a66032872346278b",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 286,
+   "clause": "c3",
+   "subject": "book/ch15-quantum-engineering.md:113",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "5c393a672c28abda76f5ca82dfdcf269f9603ec6",
+    "H_counterparts_of_pin_line": [
+     113
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 113,
+    "p0_id": "extra",
+    "pin_blob": "5c393a672c28abda76f5ca82dfdcf269f9603ec6",
+    "received_code": "unit",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): indivisibility \"across the recurrence cycle\" or \"at the recurrence scale\" without a finite-representative or (NR) qualifier in the sentence"
+   }
+  },
+  {
+   "index": 287,
+   "clause": "c3",
+   "subject": "book/ch18-beyond.md:188",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d44c29fc48a7b4042c6f3a5f947eade6f028d00c",
+    "H_counterparts_of_pin_line": [
+     188
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 188,
+    "p0_id": "extra",
+    "pin_blob": "2c657dc7b2b02c962251bafe0f6abc0f3d8fc416",
+    "received_code": "unit",
+    "received_row": "X-26",
+    "site_reason": "N13: \"A finite model is periodic with period N\" (ch18 §18.7)"
+   }
+  },
+  {
+   "index": 288,
+   "clause": "c3",
+   "subject": "book/ch18-beyond.md:196",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d44c29fc48a7b4042c6f3a5f947eade6f028d00c",
+    "H_counterparts_of_pin_line": [
+     196
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 196,
+    "p0_id": "extra",
+    "pin_blob": "2c657dc7b2b02c962251bafe0f6abc0f3d8fc416",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 289,
+   "clause": "c3",
+   "subject": "book/ch19-open-problems.md:80",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "e1d19321bb1c28739eb674ab0fb2b45dc6a83cd2",
+    "H_counterparts_of_pin_line": [
+     80
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 80,
+    "p0_id": "extra",
+    "pin_blob": "0831b17683fb8e47e5a16abc296165c264475c7f",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 290,
+   "clause": "c3",
+   "subject": "book/ch19-open-problems.md:152",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "e1d19321bb1c28739eb674ab0fb2b45dc6a83cd2",
+    "H_counterparts_of_pin_line": [
+     152
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 152,
+    "p0_id": "extra",
+    "pin_blob": "0831b17683fb8e47e5a16abc296165c264475c7f",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 291,
+   "clause": "c3",
+   "subject": "book/ch19-open-problems.md:198",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "e1d19321bb1c28739eb674ab0fb2b45dc6a83cd2",
+    "H_counterparts_of_pin_line": [
+     198
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 198,
+    "p0_id": "extra",
+    "pin_blob": "0831b17683fb8e47e5a16abc296165c264475c7f",
+    "received_code": "unit",
+    "received_row": "X-40",
+    "site_reason": "B1: \"On a finite lattice\" (speculative horizon/flatness remark); owner A4 formulation"
+   }
+  },
+  {
+   "index": 292,
+   "clause": "c3",
+   "subject": "book/glossary.md:105",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "c756371cf1a49944ebf08c297f5819b6b884b57a",
+    "H_counterparts_of_pin_line": [
+     105
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 105,
+    "p0_id": "glossary:105",
+    "pin_blob": "23c6664d25234f71ee1c0493acdac1ad164decc2",
+    "received_code": "unit",
+    "received_row": "X-20",
+    "site_reason": "owner Q3 (#1169 c.7035888700; P2 §13 nit 4): glossary:105 lags M:131 \"or (NR)\"; Phase 3"
+   }
+  },
+  {
+   "index": 293,
+   "clause": "c3",
+   "subject": "book/readers-guide.md:79",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "5878f7704b208f14f03ce870d3f0f85b8e5c24fd",
+    "H_counterparts_of_pin_line": [
+     79
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 79,
+    "p0_id": "extra",
+    "pin_blob": "5878f7704b208f14f03ce870d3f0f85b8e5c24fd",
+    "received_code": "ptr",
+    "received_row": "X-01",
+    "site_reason": "B1: \"finiteness posit\" pointer, outside the P0 pattern set"
+   }
+  },
+  {
+   "index": 294,
+   "clause": "c3",
+   "subject": "papers/Complexity.md:374",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "2988ac423c0672d852cae4abc5b8672e48369299",
+    "H_counterparts_of_pin_line": [
+     374
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 374,
+    "p0_id": "extra",
+    "pin_blob": "f7e170931965766c0804a344275ee52ddef9ccba",
+    "received_code": "none",
+    "received_row": "X-26",
+    "site_reason": "extended scan (read by hand): recurrence of a closed or fixed finite model, stated as finite"
+   }
+  },
+  {
+   "index": 295,
+   "clause": "c3",
+   "subject": "papers/Complexity.md:474",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "2988ac423c0672d852cae4abc5b8672e48369299",
+    "H_counterparts_of_pin_line": [
+     474
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 474,
+    "p0_id": "extra",
+    "pin_blob": "f7e170931965766c0804a344275ee52ddef9ccba",
+    "received_code": "unit",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): indivisibility \"across the recurrence cycle\" or \"at the recurrence scale\" without a finite-representative or (NR) qualifier in the sentence"
+   }
+  },
+  {
+   "index": 296,
+   "clause": "c3",
+   "subject": "papers/GR.md:90",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "e0b3b70fae82741d5af563f4811bf958962d89c6",
+    "H_counterparts_of_pin_line": [
+     90
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 90,
+    "p0_id": "extra",
+    "pin_blob": "a82b97c0ee564fa3e62b21869852fe6db57e8cd5",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space"
+   }
+  },
+  {
+   "index": 297,
+   "clause": "c3",
+   "subject": "papers/Introduction.md:67",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "91ee2ba36e26607a708de8fef42805b05bce5812",
+    "H_counterparts_of_pin_line": [
+     67
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 67,
+    "p0_id": "extra",
+    "pin_blob": "91ee2ba36e26607a708de8fef42805b05bce5812",
+    "received_code": "none",
+    "received_row": "X-26",
+    "site_reason": "extended scan (read by hand): recurrence of a closed or fixed finite model, stated as finite"
+   }
+  },
+  {
+   "index": 298,
+   "clause": "c3",
+   "subject": "papers/Introduction.md:135",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "91ee2ba36e26607a708de8fef42805b05bce5812",
+    "H_counterparts_of_pin_line": [
+     135
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 135,
+    "p0_id": "extra",
+    "pin_blob": "91ee2ba36e26607a708de8fef42805b05bce5812",
+    "received_code": "unit",
+    "received_row": "X-48",
+    "site_reason": "B1: classical-dimension obstruction family"
+   }
+  },
+  {
+   "index": 299,
+   "clause": "c3",
+   "subject": "papers/Main.md:60",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_pin_line": [
+     60
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 60,
+    "p0_id": "Main:60",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "received_code": "ptr",
+    "received_row": "X-00",
+    "site_reason": "item (ii) and the status Remark sentence carrying it"
+   }
+  },
+  {
+   "index": 300,
+   "clause": "c3",
+   "subject": "papers/Main.md:131",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_pin_line": [
+     131
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 131,
+    "p0_id": "new",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "none: the (NR) corollary inserted by Phase 1 (E5/B-units); states the weaker condition"
+   }
+  },
+  {
+   "index": 301,
+   "clause": "c3",
+   "subject": "papers/Main.md:159",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_pin_line": [
+     159
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 159,
+    "p0_id": "new",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "received_code": "unit",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): indivisibility \"across the recurrence cycle\" or \"at the recurrence scale\" without a finite-representative or (NR) qualifier in the sentence"
+   }
+  },
+  {
+   "index": 302,
+   "clause": "c1",
+   "subject": "papers/Main.md:356",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     360
+    ],
+    "H_line": 360,
+    "H_line_text": "**Dependency scope of the correspondence.** The equivalence theorem of §3.4 fixes the framework's exposure to the correspondence precisely. *In-house:* the finite-horizon equivalence $S \\iff D \\iff Q_{\\mathrm{fb}}$ — existence of a fixed-basis unitary Born representation for every finite-horizon law, the framework's own processes included, by the permutation unitary of any realization — together with the fixed-$\\hat{H}$ lemma, the phase-locking gauge, and the universal hidden-memory theorem. *Imported, under (T):* the source's $\\leq n^3$ dilation bound for its finite-configuration class, which the per-time form on dimension $n^2$ (§3.1) does not need, and the interpretive apparatus that travels with it (basis independence, the general-observable reading). *Additional, with neither route supplying it:* the operational instrument algebra and coherent preparation — supplied exactly by the five operational completion conditions of the characterization of §3.4, none of which bare finite OI provides — and representation consistency across growing horizons (the obstruction theorem of §3.4). A failure of the correspondence would therefore cost the framework the interpretive apparatus, and nothing else: existence of the representation, its per-time form on dimension $n^2$ (§3.1), the equivalence, and the necessity results are internal. P-indivisibility appears nowhere in this division of labor — it gates neither membership in the source's class nor the representation's existence (§3.4, Remark) — and its role is confined to nontriviality at the recurrence scale and to the Bell-class constructions of §3.3.",
+    "H_lines_carrying_anchor": [
+     360
+    ],
+    "K": "papers/Main.md:356",
+    "anchor": "**Dependency scope of the correspondence.** The equivalence ",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 304,
+   "clause": "c1",
+   "subject": "papers/Main.md:358",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     362
+    ],
+    "H_line": 362,
+    "H_line_text": "**Operational-reconstruction route: target conditions and the outstanding bridge.** Both routes above are constructive: they exhibit quantum mechanics as a description of the marginalized process. The reconstruction theorems [Hardy, arXiv:quant-ph/0101012 (2001); Masanes and Müller, New J. Phys. **13**, 063001 (2011); Chiribella, D'Ariano and Perinotti, Phys. Rev. A **84**, 012311 (2011)] derive quantum theory from operational axiom sets. The physical layer supplies two useful ingredients: every fixed finite representative has finite predictive dimension, and the substratum dynamics admits reversible dilations. Neither statement by itself discharges the corresponding hypothesis for an **exact operational completion**. The classical-dimension obstruction below forces any literal continuum-QM endpoint beyond one fixed finite carrier into a compatible closure/limit, and stagewise finiteness does not prove that this completion retains finite predictive rank. The purification, continuous-transitivity, and tomographic-locality axioms of the cited reconstructions are hypotheses of their continuum endpoint, which the classical-dimension obstruction places beyond any fixed finite carrier; they are not what the finite characterization uses. On a fixed finite carrier and its composites the intervention side is settled as a characterization rather than a derivation (§3.4; kernel: `exactAll_iff_physical_general`, with necessity `physical_of_exactAll` and sufficiency `exactAll_of_physical_general`; `main_result`; no premise beyond its stated setting): for every nonempty finite visible system, with complex matrix kinematics taken as given — operations act on the complex matrices indexed by the system's configurations and, at each ancilla level, by configuration–ancilla pairs, and a derivation of that kinematics from operational premises is open — an operational theory's available outcome families on the system and on every positive ancilla level are exactly the normalized finite Kraus instruments — the full instrument algebra, complete positivity of every branch, noncommuting composition, and consistency across composites — if and only if five conditions hold: valid probabilities, trivial-ancilla consistency, inert spectators, full reversible control, and iterated composition. Each condition is independent of the other four and of the observation process: for each there is a qubit theory realizing the same finite C1–C4 process with its visible readout that satisfies the other four and fails it. Bare finite OI therefore does not select quantum mechanics; the route classifies the OI-compatible completions by those conditions. The intervention dilation's classical rung — permutation instruments reproducing the comb statistics $P(X_{k+1} \\mid X_{\\leq k}, A_{\\leq k})$ — is constructed (Theorem, §3.4) and reaches the intervention statistics of any finite instrument set (Leggett-Garg violations included, §3.4); the general form of (T) is instantiation-checked for representative finite processes, not established for the framework's realizations at arbitrary horizon. (T) alone licenses the imported stochastic–quantum representation [11, 12] — P-indivisibility gates neither membership nor representation (§3.4, Remark) — and P-indivisibility does not select the nonclassical branch of these reconstructions either: a classical stochastic system can be P-indivisible. The route is therefore a classification conditional on the five completion conditions, not an independent derivation.",
+    "H_lines_carrying_anchor": [
+     362
+    ],
+    "K": "papers/Main.md:358",
+    "anchor": "**Operational-reconstruction route: target conditions and th",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 305,
+   "clause": "c2",
+   "subject": "papers/Main.md:358",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_s0_line": [
+     358
+    ],
+    "disposition_text": "s0 keeps its frozen code at its line",
+    "p0_id": "Main:352",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "s0_code": "none",
+    "s0_file": "papers/Main.md",
+    "s0_line": 354
+   }
+  },
+  {
+   "index": 306,
+   "clause": "c1",
+   "subject": "papers/Main.md:564",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     568
+    ],
+    "H_line": 568,
+    "H_line_text": "*Proposition (finite-substratum operational obstruction — classical-dimension form).* Fix one realization: a substratum of $N < \\infty$ ontic configurations with its observation map. Its full prepare-and-measure behavior factors as $B = \\Xi M$ — preparations as columns of a column-stochastic $M$ (distributions over the $N$ ontic states), effects as rows of $\\Xi \\in [0,1]^{\\,\\cdot \\times N}$ — so every behavior matrix the realization generates has nonnegative factorization through $N$ states. For the qubit this is impossible uniformly: qubit prepare-measure behaviors have PSD rank $2$ but nonnegative rank growing without bound over finite prepare–measure sets, so for every $N$ there is a finite qubit experiment no $N$-state model reproduces exactly (Heinosaari–Kerppo–Leppäjärvi–Plávala [55]; an alternative route under procedural-independence assumptions: Garner–Müller [56]). The factorization interface assumed is the ordinary preparation $\\to$ finite ontic system $\\to$ measurement one; the same work's coordinated version extends the obstruction against finite shared coordination between the sides [55]. Hence no fixed finite realization is exactly operationally equivalent to even a single qubit's full theory — the elementary factorization half proved here, the unboundedness imported. The obstruction is independent of C1–C4 and of horizon growth. It does not touch the equivalence theorem — there the realization is chosen per finite-horizon law, and a fixed finite table of statistics always has one — and it is precisely why the equivalence carries its subscript. $\\square$",
+    "H_lines_carrying_anchor": [
+     568
+    ],
+    "K": "papers/Main.md:564",
+    "anchor": "*Proposition (finite-substratum operational obstruction — cl",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 307,
+   "clause": "c2",
+   "subject": "papers/Main.md:564",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_s0_line": [
+     564
+    ],
+    "disposition_text": "s0 keeps its frozen code at its line",
+    "p0_id": "Main:558",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "s0_code": "none",
+    "s0_file": "papers/Main.md",
+    "s0_line": 560
+   }
+  },
+  {
+   "index": 308,
+   "clause": "c1",
+   "subject": "papers/Main.md:568",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     572
+    ],
+    "H_line": 572,
+    "H_line_text": "*Remark (the operational-extension boundary).* The exact finite representation theorem and the finite-substratum obstruction answer different questions. At fixed observable horizon, $S\\iff D\\iff Q_{\\mathrm{fb}}$ is exact. For a bounded family of interventions, the gluing theorem below gives one reversible realization for the entire classical action-labelled experiment; the uniform-continuum theorem then covers bounded quantum instrument envelopes to arbitrary requested finite accuracy for a fixed initial state with supplied data for the finite net. What no fixed finite carrier can do is reproduce the entire exact continuum operational theory of even a qubit at all preparations/effects and all precisions, by the classical-dimension obstruction above. The compositional target is a characterization (kernel: `exactAll_iff_physical_general` in `OIBridge/GeneralCarrier.lean`, with necessity `physical_of_exactAll` in `OIBridge/PhysicalCharacterization.lean` and sufficiency `exactAll_of_physical_general` in `OIBridge/GeneralCarrier.lean`; `main_result` in `OIBridge/GeneralCarrier.lean`). An operational theory on a finite carrier, with the complex matrix kinematics the characterization takes as given — operations on the complex matrices indexed by the carrier and, at each ancilla level, by carrier–ancilla pairs, a kinematics whose derivation from operational premises is open — specifies the finite outcome families available on the system and at every finite ancilla level, and the available preparations from the system into each level, subject to six rules (kernel: `FiniteOperationalTheory` in `OIBridge/OperationalAssembly.lean`): (a) the identity is available on the system; (b) coarse-graining the outcome labels of an available family gives an available family, on the system and at every ancilla level; (c) at every ancilla level, an available family followed by available families chosen by its outcome is available, with the pair of outcomes as the joint outcome; (d) attaching a uniformly mixed ancilla of any positive size is an available preparation, as is an available preparation followed by an available single-outcome operation at its level; (e) at every level $n$ some available $n$-outcome family reads the ancilla, its $k$-th branch sending every product $X \\otimes Y$ to $X \\otimes P_k Y P_k$, with $P_k$ the projector on the $k$-th ancilla state, a spectator-independence requirement that fixes the branch on every matrix (kernel: `readout_is_localLuders`); (f) an available preparation, followed by an available family at its level and by discarding the ancilla through the partial trace, induces an available family on the system. No rule imposes positivity or trace preservation or extends a system operation to a composite. The five conditions are: (i) valid probabilities (`CompositeOperationalValidity`): at every ancilla level each branch of an available family maps positive semidefinite matrices to positive semidefinite matrices, and the branches' traces sum to the input trace; (ii) trivial-ancilla consistency (`SystemToLevelOne`): every family available on the system is available at ancilla level one, with the one-state ancilla adjoined; (iii) inert spectators (`InertSpectatorCompositionality`): for every family available at an ancilla level, every finite spectator system and every relabelling of the spectator paired with that level's carrier as the carrier of another level, some family available at that other level acts on every product of a spectator matrix and a carrier matrix as the identity on the spectator factor and as the original branch on the other; (iv) full reversible control (`HasCompositeUnitaryControl`): conjugation by every unitary on the carrier of every ancilla level is available as a single-outcome operation; (v) iterated composition (`IteratedAncillaClosure`): attaching a fresh uniformly mixed ancilla of any positive size to the carrier of an ancilla level, applying a family available on the enlarged carrier relabelled as a higher level, and discarding the fresh ancilla gives a family available at the original level. On any nonempty finite carrier, the operational theories whose available families on the system and on every positive ancilla level are exactly the normalized finite Kraus instruments are precisely those satisfying (i)–(v), each independent of the others and of the C1–C4 process, witnessed on the qubit by theories realizing one fixed finite C1–C4 process (kernel: `five_way_minimality` in `OIBridge/RankGapTheory.lean`, `oi_alone_not_qm` in `OIBridge/GeneralCarrier.lean`), so that what the OI architecture must supply is named condition by condition rather than as one lifting hypothesis. Any exact-completion reconstruction beyond a fixed finite carrier must additionally show that its chosen completion retains finite predictive dimension; local tomography/composite completeness and all-level operational purification are sufficient reconstruction routes only after their hypotheses are actually established for that completion. The Bell side is a separate question rather than an analogous one: the graph supplies a causal cone for finite-range substrata, but a measurement-independent deterministic completion with one-step own-wing setting interventions, readouts outside the other wing's cone and a $\\pm1$ outcome in every run is Bell-local. The framework's adopted Bell branch therefore requires ontic parameter dependence, with operational no-signaling required (§3.3).",
+    "H_lines_carrying_anchor": [
+     572
+    ],
+    "K": "papers/Main.md:568",
+    "anchor": "*Remark (the operational-extension boundary).* The exact fin",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 310,
+   "clause": "c1",
+   "subject": "papers/Main.md:586",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     590
+    ],
+    "H_line": 590,
+    "H_line_text": "*Corollary (single controlled dynamics).* *The per-instrument family assembles into one map: on the enlarged hidden sector carrying a read-only program register — the protocol table — alongside the visible record, the seeds, and the branch register, the policy-controlled step $\\Phi(x) = \\varphi_{\\pi(x_{\\mathrm{vis}})}(x)$, the instrument selected by the protocol from the retained record, is a single reversible deterministic map realizing the entire adaptive experiment; and one $\\Phi_{\\mathcal{F},K}$ serves every protocol over $\\mathcal{F}$ at once, the protocol entering as the preparation of the program register rather than as a change of dynamics. Invertibility: strip the appended outcome from the record, recompute the control from the restored record, undo the controlled step. For the same initial state and instrument data as in the gluing theorem, one reversible dynamics realizes the experiment at the accuracy of clause (1) as the program preparation varies (check 13, `opglue_probes.py`: one map, two protocols including an adaptive one, all steps injective, laws exact). Quantum mechanics enters as the instrument data and as the state held in the hidden register, so this shows that finite-accuracy quantum statistics are compatible with one fixed reversible law; the construction uses no property of the substratum beyond finiteness and reversibility.* *Resource accounting: the capacity clause counts branch register, stack, and seeds — the controlled model, intervention labels arriving as visible inputs. Here the read-only program register is additional state: an arbitrary adaptive policy over $\\mathcal{F}$ through $K$ costs up to $\\Theta(|\\mathcal{O}_{\\max}|^{K} \\log_2|\\mathcal{F}|)$ bits of table — exponential in $K$, charged separately and deliberately outside the linear-in-$K$ estimate. One dynamics; the program is paid for as an initial condition, not obtained free.* $\\square$",
+    "H_lines_carrying_anchor": [
+     590
+    ],
+    "K": "papers/Main.md:586",
+    "anchor": "*Corollary (single controlled dynamics).* *The per-instrumen",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "ptr",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 312,
+   "clause": "c1",
+   "subject": "papers/Main.md:588",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     592
+    ],
+    "H_line": 592,
+    "H_line_text": "*Remark (what the gluing theorem does and does not deliver).* For the supplied initial and instrument data, the construction represents incompatible measurements, adaptive interventions and preparation statistics with fixed maps and gluing by restriction. It is an **operational realization theorem**, not a uniqueness theorem: the same reversible machinery can realize non-quantum finite instrument families, so the theorem by itself does not identify the standard local quantum instrument category as the only coherent completion. The exact-continuum boundary is separately sharp: no fixed finite realization can reproduce the full prepare-and-measure theory of even one qubit exactly, while the constructed quantum-shadow family is dense on every finite test. Thus the finite realization direction is closed at the stated accuracy. The uniqueness side of the coherent/composite lift is settled by the coherent-completion classification (kernel: `sameData_unitary_or_transpose` in `OIBridge/JordanClassification.lean`; for Hermitian accessible menus spanning the full matrix algebra and containing the unit at a common index, and separating positive-semidefinite state families generating the positive cone): completions carrying the same complete operational data are equivalent up to unitary gauge and one global antiunitary orientation reversal. Its existence side is settled by the operational-completion characterization (Remark, the operational-extension boundary, above): within the complex matrix kinematics it takes as given, exact finite operational quantum mechanics on a carrier and its composites is equivalent to five named conditions, none supplied by bare finite OI, so what remains is orientation, the physical questions of whether an extended OI mechanism supplies full reversible control, which the substratum's stated interventions do not supply (kernel: `substratumGen_not_control` in `OIBridge/StructuralClosure.lean`, on the two-state carrier), and of which of the other conditions the substratum supplies, and a derivation of that kinematics, not the size of the family and not a lifting theorem. Bell is not an extra rung of that lift: §3.3 separately fixes the deterministic Bell branch as measurement-independent but ontically parameter-dependent, with operational no-signaling. The Kochen–Specker inheritance (§3.2) remains conditional exactly at that operational-algebra layer.*",
+    "H_lines_carrying_anchor": [
+     592
+    ],
+    "K": "papers/Main.md:588",
+    "anchor": "*Remark (what the gluing theorem does and does not deliver).",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 314,
+   "clause": "c1",
+   "subject": "papers/Main.md:606",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     610
+    ],
+    "H_line": 610,
+    "H_line_text": "*Corollary (finite-test density of deterministic realizations in operational quantum theory).* *At fixed initial state, along any $K_n \\to \\infty$, $\\varepsilon_n \\to 0$, the quantum-shadow realizations $R^Q_n$ of the theorem satisfy: every finite-horizon adaptive quantum protocol's law is the limit of its net-shadows' realized laws, and every $R^Q_n$-law is within $\\varepsilon_n/2$ of a quantum law — so, in the finite-test (Hausdorff-on-behavior-sets) topology, $Q^{(d,m)}_{\\mathrm{operational}} \\subseteq \\overline{D^{(d,m)}_{\\mathrm{finite}}}$ at each fixed system dimension $d$, outcome bound $m$ and initial state $\\rho_0$ — the scope the theorem fixes; the union over $(d, m)$ is a further limit, not taken here — with two-sided ε-density holding for the constructed subclass $\\{R^Q_n\\}$. As classes this is density, not identity: $D_{\\mathrm{finite}}$ is strictly larger — the response-table construction realizes arbitrary finite stochastic behavior, quantum or not — so its closure contains non-quantum operational theories too; the additional structure that makes one controlled family of preparations, coherent instruments, and composites a single quantum operational theory on a fixed finite carrier is characterized, within complex matrix kinematics taken as given, by the five completion conditions of §3.4. The exact continuum theory stays unreachable at any fixed stage (the classical-dimension Proposition).* $\\square$",
+    "H_lines_carrying_anchor": [
+     610
+    ],
+    "K": "papers/Main.md:606",
+    "anchor": "*Corollary (finite-test density of deterministic realization",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 316,
+   "clause": "c1",
+   "subject": "papers/Main.md:664",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     668
+    ],
+    "H_line": 668,
+    "H_line_text": "*(v) The external dependencies, scoped.* The quantum-representation layer imports one external result: the Barandes stochastic-quantum correspondence [11, 12], which establishes that every finite-configuration process in its class — a broad class in which Markov chains are special cases — can be regarded as a subsystem of a composite unistochastic process on dimension $\\leq n^3$, so that the stochastic and unitary descriptions are inter-translatable in compressed form. The import is load-bearing only where the internal results stop: existence of a fixed-basis unitary Born representation is internal (the equivalence theorem — the permutation unitary of any realization), as are the dilation construction, the per-time ancilla-marginal form on dimension $n^2$ (§3.1), the C1/C3/C4 necessity theorems, and the C2 physical-memory bound (persistence form without a mixing hypothesis; slow-bath form conditional on the mixing hypothesis, which ETH motivates); the import retains the interpretive apparatus that travels with it, under (T), the $\\leq n^3$ bound standing as the source's own result. This gives the dependency a clean falsification profile: if the correspondence were shown to be incomplete or to require additional hypotheses, the framework would lose the interpretive apparatus — and nothing else, since existence, the per-time form on dimension $n^2$, equivalence, and necessity are internal. Skepticism about the import therefore bears on the interpretation claims only; the framework's own results do not route through it. Beyond the textbook results [15, 16], two further external results are imported where they are used: the result of [55] that for every $N$ some finite qubit prepare-and-measure experiment has no $N$-state model reproducing it exactly, which supplies the unbounded-dimension half of the finite-substratum operational obstruction (§3.4), and canonical typicality [31], which the structural observer-selection theorem of §4.6 uses. The premises collected in the posit ledger (§4.5) are declared inputs, not imports.",
+    "H_lines_carrying_anchor": [
+     668
+    ],
+    "K": "papers/Main.md:664",
+    "anchor": "*(v) The external dependencies, scoped.* The quantum-represe",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "none",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 317,
+   "clause": "c2",
+   "subject": "papers/Main.md:664",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_s0_line": [
+     664
+    ],
+    "disposition_text": "s0 keeps its frozen code at its line",
+    "p0_id": "Main:658",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "s0_code": "none",
+    "s0_file": "papers/Main.md",
+    "s0_line": 660
+   }
+  },
+  {
+   "index": 318,
+   "clause": "c1",
+   "subject": "papers/Main.md:732",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     736
+    ],
+    "H_line": 736,
+    "H_line_text": "**The posit ledger.** The two-axiom presentation of §1.2 names the foundation's primitives; the full argument consumes more inputs than two, and they are collected here so they are countable in one place. The list is complete in one specified sense: it is the audited inventory of the explicit premises that the derivations of this paper consume, including those it takes from the companion substratum construction, as these texts stand in the same revision of the repository. It does not enumerate every physical assumption one might make; the named hypotheses of the matter, gauge and gravity sectors are carried where they enter; and the empirical motivation recorded for an item does not make that item logically necessary. The framework's substantive posits, beyond Axiom 1 (tokened differentiation, indubitable), are: (i) Axiom 2 — recurrence — owned as a posit with a non-derivability countermodel; (ii) total finiteness of the bijective representative of the status Remark of §1.2 (an open hypothesis, not adopted), carried as one sufficient condition and not as a premise of the framework: each result that uses it names the hypotheses it consumes, and a weaker sufficient condition, where its sufficiency is proved, is stated with the result — the near-return condition (NR) for the P-indivisibility conclusion of §2.3 and for the P-indivisibility input of the CP-indivisibility theorem of §3.2 on a measurable hidden carrier, the invariant-product condition (IP) for the doubly stochastic marginal of §3.2 and the invariant-law condition (IL) for the decay estimate of §4.6, each assumed as a hypothesis of that result and not adopted, and reversibility (REV), item (iii), an alternative sufficient condition for bijectivity — while the counting-measure selection of Lemma 3, the exact return and its index $L$, the orbit capacity and the canonical-typicality step of §4.6 are statements about finite representatives — Lemma 1 delivers finiteness of the observer's distinguishable states from the finite-capacity clause of the Definition, and the extension to the whole representative is A1 of the companion substratum construction — there scoped as the gauge choice of the minimal finite representative, the cardinality of a deep sector being unobservable at the fixed visible/hidden interface when that sector is a factor of any cardinality prepared independently in a normalized state or law and evolved by its own dynamics (a unitary or isometry, or a measurable map), with product dynamics, which leaves every reduced visible channel, and hence every transition probability, unchanged (deep-sector enlargement, developed there) — consumed here by the recurrence step of §2.3 and by §4.6, whose conclusions hold on the finite representative; their transfer, where expressible through the transition probabilities, to every representative reached from it by relabelling the hidden states, by such a decoupled enlargement or, under the alphabet-size hypothesis that systems with the same coupling structure and dynamics class differing only in alphabet size have the same emergent transition probabilities, by a change of alphabet that keeps the coupling structure and dynamics class is stated and proved in the companion substratum construction, while the recurrence-scale conclusion of §2.3 is a statement about finite representatives, the remaining uses of the posit being listed in the status Remark of §1.2; (iii) the record-preservation and eventual-image arguments that ground injectivity (Lemma 3) close the hidden-sector margin on a finite representative (item (ii)) using one *empirical* input — the observed statistics, in the uniform-prior doubly stochastic scope — and one structural principle, the restriction of a finite map to its eventual image, which covers registered histories whose states lie in that image, so bijectivity is part-empirical rather than a pure lemma (a reader who declines the recovery may instead adopt reversibility (REV), $\\varphi$ a bimeasurable bijection of a measurable carrier, as the standard information-conservation postulate of unitary quantum mechanics and classical Hamiltonian flow [42, 43], at no cost to the downstream results — see the remark following Lemma 3); (iv) the measure selection for constructed realizations (§1.2 Remark) is a maximal-entropy principle (\"the maximal-entropy invariant measure compatible with the observer's records\") on a finite representative — a standard but substantive epistemic postulate, not derived; (v) the hidden-sector mixing hypothesis (ETH-motivated) conditioning the slow-bath form of the C2-necessity direction, for a system class (emergent descriptions of linear-mod-$q$ automata) on which the standard ETH evidence base is silent, and whose exact linear rule conserves a quadratic invariant for every symmetric translation-invariant coupling and, at prime $q$ not dividing the lattice size, for $d\\ge2$ splits its largest energy shell into exponentially many cycles [SM §4.2], so that numerical motivation comes from the rounded candidate of [SM §4.2], which behaves chaotically at the sizes measured, while whether the realized hidden sector satisfies the mixing hypothesis remains open — this is the same open dynamical question as the typicality selection in (iv), one conditional wearing two hats; (vi) spatial isotropy, entering as empirical input E4 of the reconstruction; (vii) linearity of the substratum update (A5), a further restriction beyond the affine condition. The affine step uses base-point-independent first differences, which telescope to a constant plus an additive map; and, for the spatial results — the causal cone and Bell ceiling of §3.3, the observer selection of §4.6 and the companion reconstruction — the spatial constitution, which the characterization theorem of §3.4 does not use: (viii) site factorization — the configuration space is identified with a product of local configuration spaces over a set of sites; given that identification the dynamics determines its coupling graph, the dynamics alone has not been shown to select the identification, and the coupling graph, its causal cone and the regions of §3.3 and §4.6 are read relative to it; (ix) bounded coupling degree (A3), as one degree bound across the family of finite representatives — at a single finite lattice the bound holds automatically, so the item has content only in family form, where it gives the cone of §3.3 bounded growth and is used by §4.6; (x) the nearest-neighbour range — on the reference vacuum/uniform state class the coupling graph $G_\\varphi^{\\rm ref}$ of §3.3 is the simple-cubic graph — on which the form of the wave rule, its dispersion and the six-link carrier of the companion construction rest, and which the cone of §3.3 does not require; (xi) center independence (A4), in two clauses: the update commutes with lattice translations up to gauge, and the update at a site contains no explicit copy of that site's present value; (xii) background independence (A6), covariance of the dynamics under site-dependent internal-index transformations with the link coupling transformed alongside, which in the form formalized imposes no restriction on the rule and fixes the interface through which the gauge symmetry is read locally; and, for the continuous path of $*$-automorphisms from the identity to the update in §3.2 and §3.4, (xiii) the second-order form of the update, a posit of the selected lattice model, not derived and not an axiom of OI: each site of (viii) carries a previous and a current value in a finite abelian group, and one step is $x(t+1) = F(x(t)) - x(t-1)$, in phase-space form $(x(t-1), x(t)) \\mapsto (x(t), F(x(t)) - x(t-1))$, with each $F_i$ reading the current values at finitely many sites and each site read by finitely many $F_i$ (kernel: `ruleDynamics` in `OIBridge/SecondOrderDrive.lean`), the update displayed in §3.2 being its instance with $q = 2$ and $F$ the nearest-neighbour sum; and, for the Bell analysis of §3.3, (xiv) measurement independence, $p(\\Omega\\mid a,b)=p(\\Omega)$ — the response-relevant pre-setting variable $\\Omega$ is uncorrelated with the setting generators' outputs — a posit about the initial condition, not derived. Fourteen items, of unequal weight, and not fourteen independent physical assumptions: (viii) is foundational and (ix)–(xi) and (xiii) are stated relative to it; (x) implies the bound of (ix) for $G_\\varphi^{\\rm ref}$, and with (vii) for $G_\\varphi$; the second clause of (xi) depends on the identification of (viii) as well as on the rule; (xii) restricts no rule; and (xiv) enters only the Bell analysis of §3.3. Part I of the companion methodology paper gives the complementary view: an eight-rung analysis of observational structure. The perspectival reading gives the proper-part locus. A successor map uses successive moments and a persisting locus, and preservation of registered distinctions implies injectivity on states with different registered content. The analysis takes per-moment finiteness of the visible configuration space from the finite-capacity clause of the Definition, and isolates recurrence (Axiom 2) as the one rung requiring a further axiom; the total finiteness of item (ii) and items (iv)–(xiv) lie outside the layer it treats. The two accounts describe one structure — the rung analysis counts what is *recovered*, this ledger counts what is *assumed* — and agree on the substance, including that the injectivity recovery closes its hidden-sector margin on a finite representative with an empirical input and that visible finiteness is stipulated per moment rather than derived. The two-axiom statement remains correct about what is *primitive*; this ledger states what is *assumed* or, for item (ii), hypothesized, and the framework's claims are conditional on the full list, item (ii) entering only as one of the sufficient conditions named at each use.",
+    "H_lines_carrying_anchor": [
+     736
+    ],
+    "K": "papers/Main.md:732",
+    "anchor": "**The posit ledger.** The two-axiom presentation of §1.2 nam",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "ptr",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 322,
+   "clause": "c1",
+   "subject": "papers/Main.md:780",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     784
+    ],
+    "H_line": 784,
+    "H_line_text": "The reverse direction is equally concrete. Every finite stochastic law has a finite reversible process dilation. For a fixed initial state, finite instrument menu and finite horizon, one finite reversible response table realizes the whole corresponding envelope when its quantum conditionals are supplied as real probabilities. The gluing theorem supplies a grid realization to accuracy $\\varepsilon>0$ under its exact initial-state and instrument arithmetic and comparison hypotheses. A single fixed finite carrier cannot equal the full continuum operational theory at all precisions, but the framework does not require an ontically infinite carrier; the continuum is the mathematical idealization of its finite-resolution physical description.",
+    "H_lines_carrying_anchor": [
+     784
+    ],
+    "K": "papers/Main.md:780",
+    "anchor": "The reverse direction is equally concrete. Every finite stoc",
+    "disposition_text": "the frozen site keeps its frozen code",
+    "frozen_code": "unit",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a"
+   }
+  },
+  {
+   "index": 324,
+   "clause": "c3",
+   "subject": "papers/Medicine.md:35",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "ac05cbc6f549a42b45bf39e281786753fbd61080",
+    "H_counterparts_of_pin_line": [
+     35
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 35,
+    "p0_id": "new",
+    "pin_blob": "02737d919bb99c66b676c1859c4bfc25439b040b",
+    "received_code": "unit",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): Medicine (Phase-3 file): \"at the recurrence scale from a non-permutation rooted map and finiteness\""
+   }
+  },
+  {
+   "index": 325,
+   "clause": "c3",
+   "subject": "papers/SM.md:14",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     14
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 14,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 326,
+   "clause": "c3",
+   "subject": "papers/SM.md:30",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     30
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 30,
+    "p0_id": "new",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "ptr",
+    "received_row": "X-02",
+    "site_reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer"
+   }
+  },
+  {
+   "index": 327,
+   "clause": "c3",
+   "subject": "papers/SM.md:36",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     36
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 36,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 328,
+   "clause": "c3",
+   "subject": "papers/SM.md:60",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     60
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 60,
+    "p0_id": "new",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "ptr",
+    "received_row": "X-02",
+    "site_reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer"
+   }
+  },
+  {
+   "index": 329,
+   "clause": "c3",
+   "subject": "papers/SM.md:202",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     202
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 202,
+    "p0_id": "SM:202",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-40",
+    "site_reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)"
+   }
+  },
+  {
+   "index": 330,
+   "clause": "c3",
+   "subject": "papers/SM.md:242",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     242
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 242,
+    "p0_id": "SM:242",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "none",
+    "received_row": "X-44",
+    "site_reason": "Q2 resolved on main at fbca1df9 (Theorem 1a for any set S)"
+   }
+  },
+  {
+   "index": 331,
+   "clause": "c3",
+   "subject": "papers/SM.md:286",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     286
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 286,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-43",
+    "site_reason": "fermion theorem statements (O-A4 row 18; owner Q1)"
+   }
+  },
+  {
+   "index": 332,
+   "clause": "c3",
+   "subject": "papers/SM.md:302",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     302
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 302,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-43",
+    "site_reason": "fermion theorem statements (O-A4 row 18; owner Q1)"
+   }
+  },
+  {
+   "index": 333,
+   "clause": "c3",
+   "subject": "papers/SM.md:434",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     434
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 434,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-43",
+    "site_reason": "fermion theorem statements (O-A4 row 18; owner Q1)"
+   }
+  },
+  {
+   "index": 334,
+   "clause": "c3",
+   "subject": "papers/SM.md:440",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     440
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 440,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-43",
+    "site_reason": "fermion theorem statements (O-A4 row 18; owner Q1)"
+   }
+  },
+  {
+   "index": 335,
+   "clause": "c3",
+   "subject": "papers/SM.md:456",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     456
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 456,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-43",
+    "site_reason": "fermion theorem statements (O-A4 row 18; owner Q1)"
+   }
+  },
+  {
+   "index": 336,
+   "clause": "c3",
+   "subject": "papers/SM.md:535",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     535
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 535,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-43",
+    "site_reason": "fermion theorem statements (O-A4 row 18; owner Q1)"
+   }
+  },
+  {
+   "index": 337,
+   "clause": "c3",
+   "subject": "papers/SM.md:539",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     539
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 539,
+    "p0_id": "SM:539",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-42",
+    "site_reason": "period-lattice condition sites named by the A1-PHASE2 review (owner Q1)"
+   }
+  },
+  {
+   "index": 338,
+   "clause": "c3",
+   "subject": "papers/SM.md:543",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     543
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 543,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-43",
+    "site_reason": "fermion theorem statements (O-A4 row 18; owner Q1)"
+   }
+  },
+  {
+   "index": 339,
+   "clause": "c3",
+   "subject": "papers/SM.md:645",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     645
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 645,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 340,
+   "clause": "c3",
+   "subject": "papers/SM.md:711",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     711
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 711,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 341,
+   "clause": "c3",
+   "subject": "papers/SM.md:713",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     713
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 713,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 342,
+   "clause": "c3",
+   "subject": "papers/SM.md:751",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     751
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 751,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 343,
+   "clause": "c3",
+   "subject": "papers/SM.md:783",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     783
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 783,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 344,
+   "clause": "c3",
+   "subject": "papers/SM.md:801",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     801
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 801,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 345,
+   "clause": "c3",
+   "subject": "papers/SM.md:803",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     803
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 803,
+    "p0_id": "SM:803",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "none",
+    "received_row": "X-11",
+    "site_reason": "N12: SM:803 states the pushforward of the uniform measure without qualification; its status (\"a load-bearing commitment\") is stated two paragraphs later at SM:809; review decides whether the paragraph-level qualification suffices"
+   }
+  },
+  {
+   "index": 346,
+   "clause": "c3",
+   "subject": "papers/SM.md:813",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     813
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 813,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 347,
+   "clause": "c3",
+   "subject": "papers/SM.md:817",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     817
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 817,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 348,
+   "clause": "c3",
+   "subject": "papers/SM.md:1138",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1138
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1138,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 349,
+   "clause": "c3",
+   "subject": "papers/SM.md:1140",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1140
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1140,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 350,
+   "clause": "c3",
+   "subject": "papers/SM.md:1144",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1144
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1144,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 351,
+   "clause": "c3",
+   "subject": "papers/SM.md:1261",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1261
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1261,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 352,
+   "clause": "c3",
+   "subject": "papers/SM.md:1267",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1267
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1267,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 353,
+   "clause": "c3",
+   "subject": "papers/SM.md:1300",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1300
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1300,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 354,
+   "clause": "c3",
+   "subject": "papers/SM.md:1302",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1302
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1302,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 355,
+   "clause": "c3",
+   "subject": "papers/SM.md:1520",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1520
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1520,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 356,
+   "clause": "c3",
+   "subject": "papers/SM.md:1536",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1536
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1536,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-42",
+    "site_reason": "period-lattice condition sites named by the A1-PHASE2 review (owner Q1)"
+   }
+  },
+  {
+   "index": 357,
+   "clause": "c3",
+   "subject": "papers/SM.md:1546",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1546
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1546,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 358,
+   "clause": "c3",
+   "subject": "papers/SM.md:1582",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1582
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1582,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 359,
+   "clause": "c3",
+   "subject": "papers/SM.md:1656",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_counterparts_of_pin_line": [
+     1656
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1656,
+    "p0_id": "extra",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "received_code": "unit",
+    "received_row": "X-47",
+    "site_reason": "B2: finite-L lattice numerics or the A·B extrapolation family"
+   }
+  },
+  {
+   "index": 361,
+   "clause": "c2",
+   "subject": "papers/Structure.md:718",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_s0_line": [
+     718
+    ],
+    "disposition_text": "s0 keeps its frozen code at its line",
+    "p0_id": "Structure:718",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "s0_code": "unit",
+    "s0_file": "papers/Structure.md",
+    "s0_line": 718
+   }
+  },
+  {
+   "index": 362,
+   "clause": "c3",
+   "subject": "papers/Structure.md:730",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_pin_line": [
+     730
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 730,
+    "p0_id": "new",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "received_code": "ptr",
+    "received_row": "X-02",
+    "site_reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer"
+   }
+  },
+  {
+   "index": 363,
+   "clause": "c3",
+   "subject": "papers/Structure.md:732",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_pin_line": [
+     732
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "ptr",
+    "maps_back_to": 732,
+    "p0_id": "new",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "received_code": "ptr",
+    "received_row": "X-02",
+    "site_reason": "Phase 2 amendment splice A-C4: pointer"
+   }
+  },
+  {
+   "index": 364,
+   "clause": "c3",
+   "subject": "papers/Structure.md:734",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_pin_line": [
+     734
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 734,
+    "p0_id": "p2-census",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "received_code": "unit",
+    "received_row": "X-63",
+    "site_reason": "STAGE1ii NOT FOLLOWING global-phase site"
+   }
+  },
+  {
+   "index": 365,
+   "clause": "c3",
+   "subject": "papers/Structure.md:1000",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_pin_line": [
+     1000
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1000,
+    "p0_id": "extra",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space"
+   }
+  },
+  {
+   "index": 366,
+   "clause": "c3",
+   "subject": "papers/Structure.md:1110",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_pin_line": [
+     1110
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1110,
+    "p0_id": "extra",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "received_code": "none",
+    "received_row": "-",
+    "site_reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated"
+   }
+  },
+  {
+   "index": 367,
+   "clause": "c3",
+   "subject": "papers/Structure.md:1165",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_pin_line": [
+     1165
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 1165,
+    "p0_id": "extra",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "received_code": "none",
+    "received_row": "X-20",
+    "site_reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space"
+   }
+  },
+  {
+   "index": 368,
+   "clause": "c3",
+   "subject": "papers/Structure.md:1224",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_pin_line": [
+     1224
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 1224,
+    "p0_id": "new",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "received_code": "unit",
+    "received_row": "X-20",
+    "site_reason": "B1: \"indivisible at recurrence scale\" in a comparison table, no finite-representative or (NR) qualification"
+   }
+  },
+  {
+   "index": 369,
+   "clause": "c3",
+   "subject": "papers/Substratum.md:56",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "H_counterparts_of_pin_line": [
+     56
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 56,
+    "p0_id": "Substratum:56",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "received_code": "unit",
+    "received_row": "X-63",
+    "site_reason": "STAGE1ii T11b, T11c; also INFLOW (X-82)"
+   }
+  },
+  {
+   "index": 370,
+   "clause": "c3",
+   "subject": "papers/Substratum.md:60",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "H_counterparts_of_pin_line": [
+     60
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 60,
+    "p0_id": "extra",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "received_code": "none",
+    "received_row": "-",
+    "site_reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated"
+   }
+  },
+  {
+   "index": 371,
+   "clause": "c3",
+   "subject": "papers/Substratum.md:98",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "H_counterparts_of_pin_line": [
+     98
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 98,
+    "p0_id": "Substratum:98",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "received_code": "unit",
+    "received_row": "X-40",
+    "site_reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)"
+   }
+  },
+  {
+   "index": 372,
+   "clause": "c3",
+   "subject": "papers/Substratum.md:401",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "H_counterparts_of_pin_line": [
+     401
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 401,
+    "p0_id": "Substratum:401",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "received_code": "unit",
+    "received_row": "X-63",
+    "site_reason": "STAGE1ii NOT FOLLOWING global-phase site"
+   }
+  },
+  {
+   "index": 373,
+   "clause": "c3",
+   "subject": "papers/Substratum.md:415",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "H_counterparts_of_pin_line": [
+     415
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "none",
+    "maps_back_to": 415,
+    "p0_id": "extra",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "received_code": "none",
+    "received_row": "X-16",
+    "site_reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)"
+   }
+  },
+  {
+   "index": 374,
+   "clause": "c3",
+   "subject": "papers/Substratum.md:533",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "H_counterparts_of_pin_line": [
+     533
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 533,
+    "p0_id": "Substratum:533",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "received_code": "unit",
+    "received_row": "X-48",
+    "site_reason": "B1: classical-dimension obstruction family"
+   }
+  },
+  {
+   "index": 375,
+   "clause": "c3",
+   "subject": "papers/Substratum.md:542",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "H_counterparts_of_pin_line": [
+     542
+    ],
+    "disposition_text": "H line h corresponds to pin line h",
+    "frozen_code": "unit",
+    "maps_back_to": 542,
+    "p0_id": "extra",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "received_code": "unit",
+    "received_row": "X-63",
+    "site_reason": "STAGE1ii NOT FOLLOWING global-phase site"
+   }
+  },
+  {
+   "index": 376,
+   "clause": "d",
+   "subject": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts": [
+     5284
+    ],
+    "H_line": 5284,
+    "H_line_text": "*Why this equivalence class rather than another.* The framework's axioms — deterministic bijectivity, causal partition, classical probability — constrain the class. The reconstruction's model-class assumptions (bounded coupling, center independence, linearity and background independence, with the nearest-neighbor restriction and the cubic lattice; Chapter 2) and the construction inputs of Chapters 5–7 narrow it further, and the structural content derived under them is what the empirical record tests. But the axioms themselves are not derived from anything deeper.",
+    "P_edits_blob": "ec384fdfbc12937b860e2f226355e8c5d94820a5",
+    "conditions": [
+     {
+      "P_kind_ptr": true,
+      "file": false,
+      "h_carries_new_P": true,
+      "h_lacks_old_P": true,
+      "id": "D184",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": true,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": true,
+      "file": true,
+      "h_carries_new_P": true,
+      "h_lacks_old_P": true,
+      "id": "D185",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": true,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D255",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": true,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D256",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D404",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": true,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D405",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D406",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": true,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D407",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D408",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": true,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": true,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D409",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": true,
+      "withdraw": true
+     }
+    ],
+    "finding": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+    "h_matches_PTR": false,
+    "h_matches_REPO_PAT": false,
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "pin_line": 5282,
+    "record": "D185",
+    "records_meeting": [
+     "D185"
+    ]
+   },
+   "named_record_G1_item_4": {
+    "id": "D185",
+    "action": "withdraw",
+    "file": "book/The-Incompleteness-of-Observation-FULL.md",
+    "site_P": "book/ch19-open-problems.md:212",
+    "old_P": "classical probability — together with the open hypothesis A1 of finiteness constrain the class.",
+    "new_P": "classical probability — constrain the class.",
+    "removed_at": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+    "removed_by": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+    "authority": "owner decision G1 item 4, #1477 comment 7243278198 (amaybaum, 2026-11-28T17:46:36Z)",
+    "reason": "met: #1591 rewrote ch19:212; the clause at H reads exactly as D184's new text (\"classical probability — constrain the class.\"), so the A1 pointer the edit removes is gone. FULL mirror of D184."
+   }
+  },
+  {
+   "index": 377,
+   "clause": "d",
+   "subject": "ptr site book/ch19-open-problems.md:212 has no edit",
+   "disposition": "admitted",
+   "evidence": {
+    "H_blob": "e1d19321bb1c28739eb674ab0fb2b45dc6a83cd2",
+    "H_counterparts": [
+     212
+    ],
+    "H_line": 212,
+    "H_line_text": "*Why this equivalence class rather than another.* The framework's axioms — deterministic bijectivity, causal partition, classical probability — constrain the class. The reconstruction's model-class assumptions (bounded coupling, center independence, linearity and background independence, with the nearest-neighbor restriction and the cubic lattice; Chapter 2) and the construction inputs of Chapters 5–7 narrow it further, and the structural content derived under them is what the empirical record tests. But the axioms themselves are not derived from anything deeper.",
+    "P_edits_blob": "ec384fdfbc12937b860e2f226355e8c5d94820a5",
+    "conditions": [
+     {
+      "P_kind_ptr": true,
+      "file": true,
+      "h_carries_new_P": true,
+      "h_lacks_old_P": true,
+      "id": "D184",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": true,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": true,
+      "file": false,
+      "h_carries_new_P": true,
+      "h_lacks_old_P": true,
+      "id": "D185",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": true,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D255",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D256",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D404",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D405",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": true,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D406",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D407",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": false,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": true,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D408",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": true,
+      "withdraw": true
+     },
+     {
+      "P_kind_ptr": false,
+      "file": false,
+      "h_carries_new_P": false,
+      "h_lacks_old_P": true,
+      "id": "D409",
+      "id_listed": true,
+      "old_P_once_at_pin_on_p": true,
+      "withdraw": true
+     }
+    ],
+    "finding": "ptr site book/ch19-open-problems.md:212 has no edit",
+    "h_matches_PTR": false,
+    "h_matches_REPO_PAT": false,
+    "pin_blob": "0831b17683fb8e47e5a16abc296165c264475c7f",
+    "pin_line": 212,
+    "record": "D184",
+    "records_meeting": [
+     "D184"
+    ]
+   },
+   "named_record_G1_item_4": {
+    "id": "D184",
+    "action": "withdraw",
+    "file": "book/ch19-open-problems.md",
+    "site_P": "book/ch19-open-problems.md:212",
+    "old_P": "classical probability — together with the open hypothesis A1 of finiteness constrain the class.",
+    "new_P": "classical probability — constrain the class.",
+    "removed_at": "9af64292b7895b6e2d3b416cd7e61f358d0e92ea",
+    "removed_by": "Merge pull request #1591 from amaybaum/fix/book-six-properties-20261126",
+    "authority": "owner decision G1 item 4, #1477 comment 7243278198 (amaybaum, 2026-11-28T17:46:36Z)",
+    "reason": "met: #1591 rewrote ch19:212; the clause at H reads exactly as D184's new text (\"classical probability — constrain the class.\"), so the A1 pointer the edit removes is gone."
+   }
+  }
+ ],
+ "listed": [
+  {
+   "index": 220,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1282",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     1282
+    ],
+    "H_lines_carrying_anchor": [],
+    "H_lines_text": {
+     "1282": "*Fast-mixing regions of $(S, \\varphi)$.* Under effective mixing and $\\tau_{\\rm mix}\\ll\\tau_S$, bounded-diameter partitions fail C2-slow in the coarse-grained description generated by iterating the one-step channel. Under uniform erosion the same model gives exponential suppression of the readback gap ([Main §§2.3, 4.6]). An exact finite permutation has recurrent compressions, so the scope of the exclusion is the iterated coarse description."
+    },
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:1282",
+    "anchor": "*The equilibrium phase of $(S, \\varphi)$.* Under effective m",
+    "frozen_code": "unit",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "pin_line_text": "*The equilibrium phase of $(S, \\varphi)$.* Under effective mixing and $\\tau_{\\rm mix}\\ll\\tau_S$, bounded-diameter partitions fail C2-slow in the coarse-grained description generated by iterating the one-step channel. Under uniform erosion the same model gives exponential suppression of the readback gap ([Main §§2.3, 4.6]). An exact finite permutation has recurrent compressions, so the scope of the exclusion is the iterated coarse description.",
+    "reason": "anchor not on one line corresponding to p"
+   }
+  },
+  {
+   "index": 233,
+   "clause": "c1",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:4927",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_counterparts_of_p": [
+     4929
+    ],
+    "H_lines_carrying_anchor": [
+     4829,
+     4929
+    ],
+    "H_lines_text": {
+     "4829": "**Deterministic but inaccessible.** The framework's substratum dynamics is given by the bijection $\\varphi$ acting on the configuration space $S$. Each state $(x, h)$ — visible coordinates $x$ paired with hidden coordinates $h$ — maps to a unique successor $\\varphi(x, h) = (x', h')$. There is no randomness in the dynamics; the substratum is strictly deterministic.",
+     "4929": "The framework's substratum dynamics is given by the bijection $\\varphi: S \\to S$. The bijection has *no arrow of time*. Both $\\varphi$ and its inverse $\\varphi^{-1}$ are equally valid maps on the configuration space, and the substratum dynamics is unchanged under the exchange $\\varphi \\leftrightarrow \\varphi^{-1}$. The framework's commitment to T-symmetric substratum dynamics is the same commitment that gives reciprocal transition counts under the counting hidden prior of a finite model in Chapter 6 §6.3 (and narrows $\\theta$ to $\\{0,\\pi\\}$ without fixing $\\bar\\theta$) — T-invariance at the substratum level is a structural feature that propagates through the framework's emergent descriptions."
+    },
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:4927",
+    "anchor": "The framework's substratum dynamics is given by the bijectio",
+    "frozen_code": "none",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "pin_line_text": "The framework's substratum dynamics is given by the bijection $\\varphi: S \\to S$. The bijection has *no arrow of time*. Both $\\varphi$ and its inverse $\\varphi^{-1}$ are equally valid maps on the configuration space, and the substratum dynamics is unchanged under the exchange $\\varphi \\leftrightarrow \\varphi^{-1}$. The framework's commitment to T-symmetric substratum dynamics is the same commitment that gives reciprocal transition counts under the counting hidden prior of a finite model in Chapter 6 §6.3 (and narrows $\\theta$ to $\\{0,\\pi\\}$ without fixing $\\bar\\theta$) — T-invariance at the substratum level is a structural feature that propagates through the framework's emergent descriptions.",
+    "reason": "anchor not on one line corresponding to p"
+   }
+  },
+  {
+   "index": 277,
+   "clause": "c1",
+   "subject": "book/ch04-methodology.md:178",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "H_counterparts_of_p": [
+     178
+    ],
+    "H_lines_carrying_anchor": [],
+    "H_lines_text": {
+     "178": "*Fast-mixing regions of $(S, \\varphi)$.* Under effective mixing and $\\tau_{\\rm mix}\\ll\\tau_S$, bounded-diameter partitions fail C2-slow in the coarse-grained description generated by iterating the one-step channel. Under uniform erosion the same model gives exponential suppression of the readback gap ([Main §§2.3, 4.6]). An exact finite permutation has recurrent compressions, so the scope of the exclusion is the iterated coarse description."
+    },
+    "K": "book/ch04-methodology.md:178",
+    "anchor": "*The equilibrium phase of $(S, \\varphi)$.* Under effective m",
+    "frozen_code": "unit",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "pin_line_text": "*The equilibrium phase of $(S, \\varphi)$.* Under effective mixing and $\\tau_{\\rm mix}\\ll\\tau_S$, bounded-diameter partitions fail C2-slow in the coarse-grained description generated by iterating the one-step channel. Under uniform erosion the same model gives exponential suppression of the readback gap ([Main §§2.3, 4.6]). An exact finite permutation has recurrent compressions, so the scope of the exclusion is the iterated coarse description.",
+    "reason": "anchor not on one line corresponding to p"
+   }
+  },
+  {
+   "index": 320,
+   "clause": "c1",
+   "subject": "papers/Main.md:748",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_counterparts_of_p": [
+     752
+    ],
+    "H_lines_carrying_anchor": [],
+    "H_lines_text": {
+     "752": "### 4.6 Structural Exclusion of Observers from Fast-Mixing Regions"
+    },
+    "K": "papers/Main.md:748",
+    "anchor": "### 4.6 Structural Exclusion of Equilibrium-Phase Observers",
+    "frozen_code": "unit",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "pin_line_text": "### 4.6 Structural Exclusion of Equilibrium-Phase Observers",
+    "reason": "anchor not on one line corresponding to p"
+   }
+  },
+  {
+   "index": 360,
+   "clause": "c1",
+   "subject": "papers/Structure.md:718",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "H_counterparts_of_p": [
+     718
+    ],
+    "H_lines_carrying_anchor": [],
+    "H_lines_text": {
+     "718": "- *Slow local mixing:* $\\varphi$ admits phases where local mixing time is much shorter than the overall recurrence time of a finite representative. Under the effective-mixing hypothesis, substrata whose observer-relevant regions all have effective channels mixing with $\\tau_{\\rm mix} \\ll \\tau_S$ at every time cannot satisfy C2's slow-bath route, $\\tau_S \\ll \\tau_B$, in the coarse-grained description generated by iterating the one-step effective channel [Main §4.6]. That is a timescale incompatibility: it does not establish that no record persists or that readback vanishes, and it excludes observers only with C2 read in that timescale form."
+    },
+    "K": "papers/Structure.md:718",
+    "anchor": "- *Non-equilibrium phase:* $\\varphi$ admits phases where loc",
+    "frozen_code": "unit",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "pin_line_text": "- *Non-equilibrium phase:* $\\varphi$ admits phases where local mixing time is much shorter than the overall recurrence time of a finite representative. Under the effective-mixing hypothesis and for sufficiently fast-mixing equilibria ($\\tau_{\\rm mix} \\ll \\tau_S$), substrata in perpetual equilibrium cannot satisfy C2's slow-bath route, $\\tau_S \\ll \\tau_B$, in the coarse-grained description generated by iterating the one-step effective channel [Main §4.6]. That is a timescale incompatibility: it does not establish that no record persists or that readback vanishes, and it excludes observers only with C2 read in that timescale form.",
+    "reason": "anchor not on one line corresponding to p"
+   }
+  },
+  {
+   "index": 378,
+   "clause": "e",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:770",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_line_text": "*(i) Hidden-state relabeling.* For a finite set of hidden configurations $\\mathcal{C}_H$ with the uniform hidden prior and any bijection $\\sigma$ of $\\mathcal{C}_H$, applied in every visible fibre as $\\pi(v,h) = (v, \\sigma(h))$, the substratum $(S, \\pi \\circ \\varphi \\circ \\pi^{-1})$ has the same coherent visible channels as $(S, \\varphi)$ at the fixed visible/hidden interface. Under that prior the transition probabilities depend on the coupling structure of $\\varphi$ — which states are sent to which — but not on which labels are attached to which hidden states; a relabeling $(v,h) \\mapsto (v, \\sigma_v(h))$ that differs between visible fibres preserves the transition probabilities $T_{ij}(t)$ but not, in general, the coherent channels. This is an $|\\mathcal{C}_H|!$-element subgroup, vastly larger than any gauge group appearing in the Standard Model.",
+    "covering_spans": [],
+    "p0_id": "new"
+   }
+  },
+  {
+   "index": 379,
+   "clause": "e",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:774",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "H_line_text": "*(iii) Decoupled ancillary enlargement.* Adjoin a factor of any dimension to the deep hidden sector, prepare it independently in a normalized density matrix, and keep its dynamics exactly decoupled from the original system, as any unitary or isometry of the factor. At the fixed visible/hidden interface, tracing out the factor preserves the full original coherent-channel family and therefore every rooted population law [Substratum Theorem 24(iii)]. This is stronger than a population-only assertion. A classical factor with a probability law and any measurable dynamics likewise preserves the channel family, read as the mixture over hidden points of [Main §3.2], and every rooted population law. The identity uses the factor's normalization: an infinite factor under uniform counting has none and is not covered. Enlargements coupled under the influence bound H-BD instead change the law by the correction stated in Chapter 7 and preserve only its leading-order accessible-time description.",
+    "covering_spans": [
+     [
+      "D371",
+      "old",
+      774,
+      774
+     ],
+     [
+      "D373",
+      "old",
+      774,
+      774
+     ]
+    ],
+    "p0_id": "new"
+   }
+  },
+  {
+   "index": 380,
+   "clause": "e",
+   "subject": "book/ch02-substratum.md:140",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "H_line_text": "*(i) Hidden-state relabeling.* For a finite set of hidden configurations $\\mathcal{C}_H$ with the uniform hidden prior and any bijection $\\sigma$ of $\\mathcal{C}_H$, applied in every visible fibre as $\\pi(v,h) = (v, \\sigma(h))$, the substratum $(S, \\pi \\circ \\varphi \\circ \\pi^{-1})$ has the same coherent visible channels as $(S, \\varphi)$ at the fixed visible/hidden interface. Under that prior the transition probabilities depend on the coupling structure of $\\varphi$ — which states are sent to which — but not on which labels are attached to which hidden states; a relabeling $(v,h) \\mapsto (v, \\sigma_v(h))$ that differs between visible fibres preserves the transition probabilities $T_{ij}(t)$ but not, in general, the coherent channels. This is an $|\\mathcal{C}_H|!$-element subgroup, vastly larger than any gauge group appearing in the Standard Model.",
+    "covering_spans": [],
+    "p0_id": "new"
+   }
+  },
+  {
+   "index": 381,
+   "clause": "e",
+   "subject": "book/ch02-substratum.md:144",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "H_line_text": "*(iii) Decoupled ancillary enlargement.* Adjoin a factor of any dimension to the deep hidden sector, prepare it independently in a normalized density matrix, and keep its dynamics exactly decoupled from the original system, as any unitary or isometry of the factor. At the fixed visible/hidden interface, tracing out the factor preserves the full original coherent-channel family and therefore every rooted population law [Substratum Theorem 24(iii)]. This is stronger than a population-only assertion. A classical factor with a probability law and any measurable dynamics likewise preserves the channel family, read as the mixture over hidden points of [Main §3.2], and every rooted population law. The identity uses the factor's normalization: an infinite factor under uniform counting has none and is not covered. Enlargements coupled under the influence bound H-BD instead change the law by the correction stated in Chapter 7 and preserve only its leading-order accessible-time description.",
+    "covering_spans": [
+     [
+      "D370",
+      "old",
+      144,
+      144
+     ],
+     [
+      "D372",
+      "old",
+      144,
+      144
+     ]
+    ],
+    "p0_id": "new"
+   }
+  },
+  {
+   "index": 382,
+   "clause": "e",
+   "subject": "papers/Main.md:768",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "H_line_text": "**Corollary (observer-selection rule, with its rate condition).** The theorem above bounds $\\tau_B(V)\\le\\tau_{\\rm mix}(\\Sigma_{\\rm loc}(V))+O(\\varepsilon)$, while (C2)-slow requires $\\tau_S\\ll\\tau_B$; those do not compose. Contradicting (C2-slow) additionally requires $\\tau_{\\rm mix}\\ll\\tau_S$ — the condition the Boltzmann-brain corollary states explicitly. A slowly mixing equilibrium with $\\tau_S\\ll\\tau_{\\rm mix}$ is entirely compatible with $\\tau_S\\ll\\tau_B\\le\\tau_{\\rm mix}$, so the valid form is that a sufficiently fast-mixing equilibrium supports no observer satisfying (C2) in its timescale form (C2-slow); for (C2-structural) and (C4) it gives suppression, not exclusion (§2.3). The de Sitter thermal scale $\\tau_{\\rm thermal}\\sim\\hbar/(k_BT_{\\rm GH})=2\\pi/H$ motivates a Hubble-order estimate. Its relation to a laboratory partition's effective mixing time and readback remains open. For an equilibrium macrostate of a finite representative of $(S, \\varphi)$, canonical typicality [31] implies that, for a fixed local subsystem and a shell of dimension large compared with the subsystem's, the reduced state of a typical pure state of the equilibrium shell (typical for the unitarily invariant measure on it) is close to the shell's marginal on the subsystem, its local equilibrium. A configuration microstate $|s\\rangle$ of $(S,\\varphi)$ has on a subsystem $\\Sigma$ the pure reduced state $|s_\\Sigma\\rangle\\langle s_\\Sigma|$, at trace distance at least $1-\\lambda_{\\max}$ from that marginal, $\\lambda_{\\max}$ its largest eigenvalue, so configuration microstates lie outside that typical set whenever $\\lambda_{\\max}$ is small. For the uniform law on the shell the conclusion holds exactly and needs no typicality: the shell's marginal is that law's marginal. By the theorem — under (EM) for each region's effective channel, in the coarse-grained description it generates — $\\tau_B(V)$ is bounded by the local $\\tau_{\\text{mix}}$ for every bounded-diameter partition $V$. Under $\\tau_{\\rm mix}\\ll\\tau_S$, no bounded-diameter partition supports (C2-slow) in that description. That every relevant equilibrium region satisfies (EM) at the required rate is itself a physical hypothesis, to be established model by model; the theorem converts it into the selection rule and does not supply it. In that description, with (C2) read in its timescale form, the framework's observers therefore occur only outside regions whose effective channel satisfies (EM) at $\\tau_{\\rm mix}\\ll\\tau_S$. Within that description, observers exist where (C1)–(C4), with (C2) read as (C2-slow), are satisfiable, and (C1)–(C4), so read, are not satisfiable in the coarse-grained description of such a region.",
+    "covering_spans": [],
+    "p0_id": "new"
+   }
+  },
+  {
+   "index": 383,
+   "clause": "e",
+   "subject": "papers/SM.md:122",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "H_line_text": "**Lemma** (Area law). *For the linear wave equation over $\\mathbb{R}$, the entanglement entropy of a spatial region V scales as $S(V) = \\eta\\,|\\partial V|$ [3]. For the mod-q wave equation over $\\mathbb{Z}/q\\mathbb{Z}$, in the uniform state class, for a law invariant under the update and the reversal (H-$\\mu(\\varphi,\\Theta)$), assumed as a hypothesis and not adopted (a condition on a law on the whole carrier; finite-window data can test some of its consequences but cannot establish it, and do not distinguish it from a finite carrier's counting law), the mutual information between V and its complement is bounded by the boundary: $I(V;\\,V^c) \\le |\\partial V| \\log_2 q$.*",
+    "covering_spans": [],
+    "p0_id": "new"
+   }
+  },
+  {
+   "index": 384,
+   "clause": "e",
+   "subject": "papers/Substratum.md:262",
+   "disposition": "listed",
+   "evidence": {
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "H_line_text": "Consequently every rooted population law $T_{ij}(t)$ is unchanged. The rooted population laws, and the hidden-prior channel family of [Main §3.2] (Corollary, measurable hidden carrier), are likewise unchanged for a classical factor: a measurable space $A$ with a probability $\\alpha$, prepared independently and evolved by any measurable map $w$, with product dynamics $\\varphi\\times w$ and the uniform hidden prior times $\\alpha$; on the original carrier that family is the coherent family $\\Phi_t$. Removing the independently prepared decoupled factor reverses this comparison. This is a fixed-interface result for a factor of any cardinality; it uses the normalization $\\operatorname{Tr}\\sigma_A=1$ (respectively $\\alpha(A)=1$), and an unnormalizable factor, such as the identity on an infinite-dimensional $\\mathcal K_A$ or counting measure on an infinite $A$, is not covered. An enlargement coupled to the boundary layer, even slowly, falls outside this identity: [GR §3.2] supplies only $T_{ij}(t)=T_{ij}^{(B)}(t)+\\mathcal O(t/\\tau_{BD})$ under its deep-sector influence bound H-BD.",
+    "covering_spans": [
+     [
+      "D362",
+      "old",
+      262,
+      262
+     ],
+     [
+      "D364",
+      "old",
+      262,
+      262
+     ]
+    ],
+    "p0_id": "new"
+   }
+  }
+ ]
+}
