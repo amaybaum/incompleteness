@@ -1,0 +1,99 @@
+{
+ "schema": "a1exit-g2-runs-final-candidate-v1",
+ "candidate": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "P": "4c79be642ca631573f06b444903be75ec4f5e2b6",
+ "simulated_F": "29c1bcdb0999814ccd7479036edc948ff16c2e88",
+ "setup": "One fresh disposable clone built by hand (git init, objects/info/alternates to the shared object store, a copy of its shallow file), checked out at a simulated F: a single-parent child of H (author and committer Claude, dates 2026-11-29T00:00:00Z) that adds verification/audits/foundations/a1exit-deletion-20261121/ with P's PREREG.md followed by a blank line and g1/S32-PROPOSED.md from line 9 (byte-identical to P's PREREG.md with g1/PREREG-s32.diff applied, sha256 4ed51d80f46948f1bb192446d08fa32a8cc355f36d4e39848ae02b00569717e4), P's t0_jobs_44939798305.json, and the candidate's edits.json, ledger.json, stale-edit-records.json and four checkers, each extracted with git show 4620565c:<path> and equal to its §32.10 pin. Every check runs in that clone with the checker at its relative path. ledger_check.py build at H rewrites the site map in the working tree (M). The predicted execution tree X is a git worktree of the clone written by guards_check --predict on a RAM-backed filesystem. Verdicts are exit statuses (§A.44); output digests are of stdout+stderr; result_json_sha256 is the structured result where the checker writes one.",
+ "pins": {
+  "pins_table_rows": 8,
+  "rows": [
+   {
+    "file": "edits.json",
+    "committed_at": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/edits.json",
+    "pin": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "sha256": "84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6",
+    "equal": true
+   },
+   {
+    "file": "ledger.json",
+    "committed_at": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/ledger.json",
+    "pin": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "sha256": "1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8",
+    "equal": true
+   },
+   {
+    "file": "edits_check.py",
+    "committed_at": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/edits_check.py",
+    "pin": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "sha256": "1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f",
+    "equal": true
+   },
+   {
+    "file": "guards_check.py",
+    "committed_at": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/guards_check.py",
+    "pin": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "sha256": "19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478",
+    "equal": true
+   },
+   {
+    "file": "preserve_check.py",
+    "committed_at": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/preserve_check.py",
+    "pin": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "sha256": "0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe",
+    "equal": true
+   },
+   {
+    "file": "t0_jobs_44939798305.json",
+    "committed_at": "4c79be642ca631573f06b444903be75ec4f5e2b6",
+    "path": "verification/audits/foundations/a1exit-deletion-20261121/t0_jobs_44939798305.json",
+    "pin": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "sha256": "8c5edab3c18cf9de86c33e406a30fe1a6957e8cc881e26d2bae9f7e2a7fe5bce",
+    "equal": true
+   },
+   {
+    "file": "item2i_check.py",
+    "committed_at": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/checkers/item2i_check.py",
+    "pin": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+    "equal": true
+   },
+   {
+    "file": "stale-edit-records.json",
+    "committed_at": "4620565c9e7a95c1ac9d89bb1e4702ada1ad12b9",
+    "path": "verification/audits/foundations/a1exit-amendment-prep-20261128/g1/stale-edit-records.json",
+    "pin": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "sha256": "1afb334a9f516081caefdc9658ca7d70d32cb87b60746d96cfac28bfcc69f535",
+    "equal": true
+   }
+  ],
+  "all_equal": true
+ },
+ "runs": [
+  {
+   "check": "preserve_check --verify-pins",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --verify-pins --result-json pc-verify-pins.json",
+   "exit_status": 0,
+   "output_sha256": "64bd5b2936d1466f500c40884cde05fe1191835e32360e78b25b1dba01760164",
+   "result_json_sha256": "051e83fa7d2794b11cba9b26eef2a21df3d7f82446da72047aceb4f3fe5d80b3",
+   "required": "PASS",
+   "verdict": "PASS",
+   "note": "checks the six files of preserve_check PINNED (edits.json, ledger.json, three checkers, t0_jobs); the item2i_check.py and stale-edit-records.json pins are checked by direct sha256 (pins) and by item2i_check input entries"
+  },
+  {
+   "check": "preserve_check --verify-ledger",
+   "command": "python3 -I -B verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py --verify-ledger --result-json pc-verify-ledger.json",
+   "exit_status": 0,
+   "output_sha256": "31c3a1c07e12c7d60f27cc88e4c7741c8931afd1c574965b897524d5f0134f7c",
+   "result_json_sha256": "bad56bf985ec2a48f5c8b5649ea8d1d1f31a45d305a17079ca456fa162beb26d",
+   "required": "PASS, identical",
+   "verdict": "PASS"
+  }
+ ]
+}
