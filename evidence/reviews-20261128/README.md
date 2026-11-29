@@ -84,3 +84,9 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | worktree-cleanup-20261129.json | `0afee1ed8ab312f602cafb3a79291c1fb3cb7f09ce47d6dd551a2fabec27aa7c` | `0afee1ed8ab312f602cafb3a79291c1fb3cb7f09ce47d6dd551a2fabec27aa7c` |
 | instruction-compliance-deviations.md | `699a20699d13d4fd38154c0c473473f27c4851902566fff6cffe5cbc5ba38913` | `699a20699d13d4fd38154c0c473473f27c4851902566fff6cffe5cbc5ba38913` |
 | regression-recheck-1468-final-d2c8d803.md | `f25771db4979b61190fc240edcacfa493b7188fe2bbfa8af839a2aefcb21f4cc` | `2fda2710e77556645ac2aba1e56c0b81ea81e34b0998699ddedd9c8fd7aac24d` |
+| mechanical-verification-47ab8c0d/item2i-d-map.json | `3e5ee276c23b4dce54ecd07a8c98a0300917decaa8d65d9a6e469b563f70a293` | `3e5ee276c23b4dce54ecd07a8c98a0300917decaa8d65d9a6e469b563f70a293` |
+| mechanical-verification-47ab8c0d/item2i-f-list.json | `8b653071dc4a4131b9022d60f36986c97a0e1bb732c892c1afd95568f8a09ca6` | `8b653071dc4a4131b9022d60f36986c97a0e1bb732c892c1afd95568f8a09ca6` |
+| mechanical-verification-47ab8c0d/item2i-result.json | `bd951be4bbc5908378871c0969e2e5fc5270443879bf137b224af06fe12dc467` | `bd951be4bbc5908378871c0969e2e5fc5270443879bf137b224af06fe12dc467` |
+| mechanical-verification-47ab8c0d/negative-controls.json | `b61b65611132e8ea365631e1d5cf22af2e7340bb7abc386ee26a93f020193a36` | `b61b65611132e8ea365631e1d5cf22af2e7340bb7abc386ee26a93f020193a36` |
+| mechanical-verification-47ab8c0d/reconcile-dispositions.json | `cf968cce646e9d14da89fb00b00f5e7077ccbf0199229fcd6ac969858202b502` | `cf968cce646e9d14da89fb00b00f5e7077ccbf0199229fcd6ac969858202b502` |
+| mechanical-verification-47ab8c0d/runs.json | `010e565a21fae3e2d6c058e8d3d8f96816d4e023896bef23d18673c53c3269c4` | `010e565a21fae3e2d6c058e8d3d8f96816d4e023896bef23d18673c53c3269c4` |
