@@ -21,7 +21,7 @@ written later, on the plan branch.
 - `q8-edit-records.json` and `q8-trace.md`: the records of owner decision Q8 (D465–D468) and the trace of each to
   ruling (c) of the independent review of the Q7 correction unit.
 - `at-h-uniqueness.json`: the uniqueness of every other record at H.
-- `edits.json` and `ledger.json`: the final edit list (432 records) and its ledger at H (430 splices in 48 files),
+- `edits.json` and `ledger.json`: the final edit list (458 records) and its ledger at H (456 splices in 48 files),
   pinned in §32.10. The plan commit carries them in the plan's record directory.
 - `splice-classes-at-h.json`: the class of each of the 399 splices.
 - `RECONCILIATION-H.md`: the merges since `53c6601a`, O-14, and a summary of the three files above.
@@ -78,7 +78,9 @@ H, 0 validation findings.
    under "the new H and its reconciliation" and G1 item 4.
 9. **Gap 8, the docstring.** `preserve_check.py`'s docstring says "four coverage entries". Correcting it would change
    the checker, so §32.4 governs instead and the docstring is left as it is. Point 1 may reopen this.
-10. **Pins.** The `edits.json` and `ledger.json` pins in §32.10 are PENDING until D2. The checker pins equal §31.31's.
+10. **Pins.** The `edits.json` and `ledger.json` pins in §32.10 are filled with the digests of the final files here.
+   The checker pins are those of the corrected checkers (Q1, Q1b) and of `item2i_check.py` (Q6);
+   `t0_jobs_44939798305.json` keeps its §31.31 pin.
 
 ## Independent review
 
@@ -190,3 +192,14 @@ on `tools/a1-evidence-reviews-20261128` at `99343edd04e2c2ad781555532caedc16741c
 and the abstract's "cannot principled-ly supply" go to separate Issues. `q8-edit-records.json` holds the records and
 `q8-trace.md` traces them. §32.2 states the additions: 458 records, 456 splices in 48 files. `edits.json`,
 `ledger.json` and the pins of §32.10 are not changed here.
+
+## The final pins (Q7, Q8)
+
+Under G1 item 3, Q4 and Q7 ("Pin the corrected candidate"), `edits.json` holds the 458 records: the 432 records above,
+the Q7 re-cuts of D070, D202, D203 and D243 (only `new` changes, and `revised` names §32 (Q7); D070 and D243 carry the
+Q7 reasons and authority, nit N3 of the Q7 correction review), and D443–D468 in P's schema. Without the Q7 and Q8
+records the same builder reproduces the 432-record `edits.json` byte for byte. `ledger.json` was written by the pinned
+`preserve_check.py --build-ledger` at a simulated F carrying the record directory: 456 splices in 48 files, 2
+retained-site records, 0 validation findings. The class counts of the Q7 and Q8 blocks of §32.2 are measured by the
+pinned `preserve_check.py --reconcile` there, and §32.10 pins both files. The checkers and `stale-edit-records.json`
+are unchanged.

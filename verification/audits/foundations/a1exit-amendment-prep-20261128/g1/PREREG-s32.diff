@@ -1,6 +1,6 @@
 --- a/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
 +++ b/verification/audits/foundations/a1exit-deletion-20261121/PREREG.md
-@@ -7569,3 +7569,703 @@
+@@ -7569,3 +7569,708 @@
  
  The no-regress rule of §31.12.17 holds for items 6–10. Their results, the provisional T1′'s ids and the diagnostic
  run's ids are recorded outside the plan's record directory, and are never committed into the plan.
@@ -256,8 +256,10 @@
 +[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to its finding and to the
 +conditions of GR §8.5(b), with the analysis of the entropy-bound claim of C, are in `q4-edit-records.json` and
 +`q4-trace.md`; the plan commit carries the records in `edits.json`. With the Q4 additions, measured by
-+`preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on the `edits.json` and
-+`ledger.json` pinned there, and read entry by entry (211 drift entries, none unexplained): 187 unchanged (the checker's
++`preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on the 432-record
++`edits.json` (sha256 `84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6`) and its `ledger.json` (sha256
++`1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8`), and read entry by entry (211 drift entries, none
++unexplained): 187 unchanged (the checker's
 +188 unchanged rows less D170, whose line #1591 changed), 195 moved (35 shifted rows, 157 moved entries and the 3 §31
 +records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 8 re-cut, 35 added; the ledger has 430
 +splices in 48 files and 432 edit records.]
@@ -302,10 +304,9 @@
 +[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record and re-cut to its finding and
 +wording are in `q7-edit-records.json` and `q7-trace.md`; the plan commit carries them in `edits.json`. List entry 6,
 +Computation:17, has no record: its correction lies in the sentence that carries the P vs NP claim Q7 defers, and is
-+held for an owner decision. With the Q7 records, derived from the classes of the final-candidate reconciliation of
-+`4620565c` and not yet re-measured by the pinned `preserve_check.py --reconcile`: 185 unchanged, 193 moved, 5 same
-+bytes with a changed line, 4 withdrawn, 12 re-cut, 57 added; the ledger has 452 splices in 48 files and 454 edit
-+records.]
++held for an owner decision. With the Q7 records, measured with the Q8 records below and read entry by entry, less
++the four Q8 entries D465–D468: 185 unchanged, 193 moved, 5 same bytes with a changed line, 4 withdrawn, 12 re-cut, 57
++added; the ledger has 452 splices in 48 files and 454 edit records.]
 +
 +**The Q8 additions.** Owner `amaybaum`, recorded at
 +[#1477 comment 7254756550](https://github.com/amaybaum/incompleteness/pull/1477#issuecomment-7254756550)
@@ -327,9 +328,12 @@
 +abstract's "cannot principled-ly supply" is not changed.
 +
 +[DRAFT: the exact bytes, their sha256 and position at H, and the trace of each record to the ruling are in
-+`q8-edit-records.json` and `q8-trace.md`. With the Q8 records, derived as for Q7 and not yet re-measured by the pinned
-+`preserve_check.py --reconcile`: 185 unchanged, 193 moved, 5 same bytes with a changed line, 4 withdrawn, 12 re-cut,
-+61 added; the ledger has 456 splices in 48 files and 458 edit records.]
++`q8-edit-records.json` and `q8-trace.md`; the plan commit carries the Q7 and Q8 records in `edits.json`. With the Q8
++records, measured by `preserve_check.py --reconcile 4c79be642ca631573f06b444903be75ec4f5e2b6` at its §32.10 pin, on
++the `edits.json` and `ledger.json` pinned there, and read entry by entry (239 drift entries, none unexplained): 185
++unchanged (the checker's 186 unchanged rows less D170, whose line #1591 changed), 193 moved (35 shifted rows, 155 moved
++entries and the 3 §31 records whose span moved), 5 same bytes with a changed line, 4 withdrawn, 12 re-cut, 61 added;
++the ledger has 456 splices in 48 files and 458 edit records.]
 +
 +**Step 4** is §32.3 (i); **steps 5 and 6** run as listed in §32.6, "Checks that must pass at H", under its rules.
 +Against the frozen site map, ch19:212 and FULL:5282 carry no edit once D184 and D185 are withdrawn; the site map
@@ -357,7 +361,7 @@
 +Its structured result is kept, and every drift entry it lists is matched to its class above; an entry that no class
 +explains stops the amendment.
 +
-+[DRAFT, PENDING-D2: drafting measurement at H, from the plan's edits re-cut as above: 188 unchanged, 196 moved, 5 same
++[DRAFT: drafting measurement at H, from the plan's edits re-cut as above: 188 unchanged, 196 moved, 5 same
 +bytes with a changed line (D056 by #1607; D170, D171, D172 and D173 by #1591), 4 withdrawn, 6 re-cut, 5 added; the
 +ledger has 400 splices in 44 files and 402 edit records. With the Q2 additions: 187 unchanged, 195 moved (D251 and
 +D252 leave those classes), 5 same bytes with a changed line, 4 withdrawn, 8 re-cut, 19 added; the ledger has 414
@@ -663,6 +667,7 @@
 +| O-13 records on `records/a1-retirement-preservation-20261124` | The bytes of D402, D403 and D410–D412 | support off `main` until F: their bytes land in `edits.json` with this amendment, checked against O-13's sha256 |
 +| Non-author H-slope classification, `tools/a1-evidence-reviews-20261128` at `d2134cd2269da0131058862cd7f8ac3fe782bf50`, `evidence/reviews-20261128/hslope-classification/` (`sites.tsv` sha256 `b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2`) | The site list of Q3 item 2 (D428–D437) | support off `main` for the site list: a gap until the classification lands on `main`, no later than the records (§A.42 item 2) |
 +| Adjudication of the candidate `4620565c`, `tools/a1-evidence-reviews-20261128` at `6db06c47ee7ffcb920ef358fab81a4a56b57d6ce`, `evidence/reviews-20261128/adjudication-4620565c/` (`review.md` sha256 `c6432c3e11701f2e1fc6aea654023a967a3fe8b44c8e71fcf1f2749edcc4a733`; `review-s1-list.md` sha256 `af234b553d747a5c5fc77c9d726714b156dfb3d9ce8b2933108c3435a3aeb073`) | The site list and wordings of Q7 (D443–D464 and the re-cuts of D070, D202, D203 and D243) | support off `main` for the site list: a gap until the adjudication lands on `main`, no later than the records (§A.42 item 2) |
++| Independent review of the Q7 correction unit, `tools/a1-evidence-reviews-20261128` at `4d12bd54fbb597894d71d540601930fb1decd8ad`, `evidence/reviews-20261128/q7-correction-review-486ce9eb.md` (sha256 `60a36491ccd9aec5c8724803aaf87aa7350c7d51b36ad6bd32abb2a651b878d8`) | The wording of Q8 (D465–D468) | support off `main` for the wording: a gap until the review lands on `main`, no later than the records (§A.42 item 8) |
 +| #1574, #1571 | The two deferred defects named in §32.2 | provenance |
 +| Safeguard reviews (G1 item 5) on `tools/a1-evidence-reviews-20261128`, under `evidence/reviews-20261128/`: `h-check-feca0cd4.md` (`edc4860ebe90af84a8973bf8247847f456b55583`); `scientific-delta-review.md` (`9faa65498dda6e4ff512012ce5fe93d72f234485`); `regression-recheck-1468-at-feca0cd4.md` and `eh-provenance-feca0cd4.md` (`1c6acc8c2bb045cbe25c68a6cc3344d244c61c8c`); `regression-recheck-1468-final-12ee265f.md` (`d58f978c90c1c8c6b891921cbf56498624237392`); `scientific-delta-rereview-12ee265f.md` (`1c33b4864eab5b8e96e55b4b9098ad8df33b3d9d`); `sitemap-classification-a65793a0/` (`97bd77ee55143136a826a57bd5e11beea0bd269c`); `joint-review-a65793a0.md` (`c95a2807a7974b62876911d9bf7a029c5a548014`) | That the safeguards of G1 item 5 were performed on the candidates each names, with the findings that Q1–Q4 and the corrections of this section answer (§32.9) | provenance, each: no claim of this section is established from its content. The check of H is the condition of G1 item 2, recorded by the owner (#1477 comment 7243440035). The delta review and its re-review, the two #1468 re-checks, the E..H review, the site-map classification and the joint review raised the findings that the owner decisions answer; the bytes and rules that follow are in this section and in `edits.json`, and the facts of §32.2 step 1 attributed to the E..H review are re-checked from H and its merges. Each bears only on the candidate it names; the safeguards owed on the final candidate are listed in §32.9 |
 +
@@ -692,8 +697,8 @@
 +
 +| File | SHA-256 |
 +|---|---|
-+| `edits.json` | `84195977f6341d3d6e2d9ce0cebae08292728a097701f3785598a9eca5869fb6` |
-+| `ledger.json` | `1a8ed926f01f7855cc04836d5fd243c43a1038da4887e39a7f8207768e4557b8` |
++| `edits.json` | `75d22aef92cd7e220672ba601ff35f25b437da93963d47f461a0ab3dc731e7fe` |
++| `ledger.json` | `31a63d9ccc2afb1dacaa4f7abf1311a4a397c0b14a337a65c9431d5c5f368c9a` |
 +| `edits_check.py` | `1a8cd8753c0b70abfea014d749528fbf6a97b3178918a1430c4e9d3d0afbce3f` |
 +| `guards_check.py` | `19385cf7f03871e62f36800a734b2316ffe9a75b557259f201a4607accd7f478` |
 +| `preserve_check.py` | `0764a0bcaa51bf9499eab235b951495afd8a3f4183d65ad8de117b5ac919f5fe` |
