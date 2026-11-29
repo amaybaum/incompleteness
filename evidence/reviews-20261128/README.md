@@ -77,3 +77,4 @@ differs from its original where noted; the hashes quoted in the PR records refer
 | q10-q11-combined-review-6a0e2015.md | `4e910e486ef72160f025c6da58bd2ff9f051451440b0adb7a2b49bdc11e10189` | `4e910e486ef72160f025c6da58bd2ff9f051451440b0adb7a2b49bdc11e10189` |
 | instruction-compliance-deviations.md | `b534526a9fd62c0e025f662ea59c1f61f2744da412051071d765f3c978f0cb39` | `b534526a9fd62c0e025f662ea59c1f61f2744da412051071d765f3c978f0cb39` |
 | regression-recheck-1468-final-47ab8c0d.md | `374b02ae4bae4eef593da2056adfb2dd4908a16f1c22f5c837c20dc14d524fd9` | `cbd9c6228cbf89ad8a3f9ea509eb08d0586370377877ada7f1dcea36d52b4c40` |
+| scientific-delta-final-47ab8c0d.md | `be7f3692fc78b10958f0260795e6c1fda72de78512e819c925e002b1c887d337` | `5623f67ee684163cc7159d0ebd257745b4d96a29df2d1b9d8da240ee100db1c0` |
