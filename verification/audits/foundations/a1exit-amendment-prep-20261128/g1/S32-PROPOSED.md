@@ -346,8 +346,10 @@ Every check of §9, §11, §25.2 and §31.12.17–§31.12.18 that runs outside t
    exactly once as an entry id of `verification/coverage/LEDGER.json` at H and at the candidate; otherwise the run
    stops.
 5. **Disposable clone.** `--commit` mode runs in a disposable clone, never in a shared checkout (O-11).
-6. **File modes.** `git diff --raw --no-abbrev H X`, and at the landing `git diff --raw --no-abbrev M L`, show only the
-   modes `100644` and `100755`, on both sides of every entry: no symbolic link, submodule or other entry type.
+6. **File modes.** `git diff --raw --no-abbrev H X`, and at the landing `git diff --raw --no-abbrev M L`, show on every
+   present side only the modes `100644` and `100755`. An absent side (`000000`) occurs only for an added or deleted
+   regular file; on H..X, only for the files of the plan's record directory. No symbolic link, submodule or other entry
+   type.
 7. **Record.** The command, its exit status and the sha256 of its output are recorded for each such check, outside
    this directory.
 
