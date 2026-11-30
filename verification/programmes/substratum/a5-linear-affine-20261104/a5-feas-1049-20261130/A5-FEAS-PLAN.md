@@ -1,6 +1,6 @@
 # A5 feasibility plan (#1049): decision summary and bounded plan
 
-**Standing: draft plan, revision 2. Model-written; not frozen; nothing authorized by it.** Revision 1 (branch head `b080f932`) passed its plan review and re-check. Revision 2 writes in the owner's rulings on it and proposes the test member X-NL (§4b); the owner directed that the candidate and this revision be reviewed together (§12). Final freeze and execution approval follow that review. Because its outcomes bear on the posit ledger, freezing, amending or executing it needs the owner's approval each time (§A.50 items 2, 5 and 6). It adopts no premise, authorizes no retirement or replacement, and changes no manuscript or ledger.
+**Standing: draft plan, revision 3. Model-written; not frozen; nothing authorized by it.** Revision 1 (branch head `b080f932`) passed its plan review and re-check. Revision 2 wrote in the owner's rulings and proposed the test member X-NL (§4b). The joint review of revision 2 (sha256 `9427ee006445779e19029d633a248f68623954fcb2c60bbf10e7255f4a1e217f`) returned REVISE; revision 3 applies its corrections (§13). A diff check, and the owner's decision on §8 question 1, precede freeze and execution approval. Because its outcomes bear on the posit ledger, freezing, amending or executing it needs the owner's approval each time (§A.50 items 2, 5 and 6). It adopts no premise, authorizes no retirement or replacement, and changes no manuscript or ledger.
 
 - **Authority for drafting.** Owner `amaybaum`, #1049 comment 7289574909 (2026-11-30T19:33:03Z), quoted: "A5 retirement is now a prioritized research objective, not a predetermined conclusion." #1049 comment 7289631044 (2026-11-30T19:35:11Z), quoted: "Preserve established physical results, not necessarily the mathematical machinery originally used to derive them." and "Keep the feasibility plan concise and avoid unnecessary verification infrastructure."
 - **Owner rulings on revision 1** (`amaybaum`, 2026-11-30, recorded at #1049 comment 7290295264), quoted: "Approve the plan's direction. Incorporate the rulings below before final freeze and execution approval." The rulings on owner questions 1 to 6 are quoted where they apply (§2, §4, §4a, §4b, §7, §10) and listed in §8.
@@ -106,6 +106,7 @@ Each question has its own verdict, generated from what its stages record. No exp
   - NEEDS-NL5-ONLY: proof from observer-level hypotheses with no substratum class restriction.
   - NONE: proof for all reversible rules.
   - UNDETERMINED: otherwise.
+- *Relabelling invariance.* Each NEC label is also stated relative to `LIN_*` and `AFF_*` (some site-wise relabelling onto an abelian group). A NEC-NL1 or NEC-NL2 item that does not survive as NEC relative to `LIN_*` or `AFF_*` is reported as dependent on the declared group structure of the alphabet, which no posit justifies, and does not count toward O1.
 - *Verdict.* The lists of NEC-NL1 and NEC-NL2 items, each per bridge reading, and the SUFF class of every item. Q-A is DECIDED when no item is UNDETERMINED, and PARTIAL otherwise.
 
 **Q-B. Can reversible nonlinear dynamics recover NL5?**
@@ -113,7 +114,7 @@ Each question has its own verdict, generated from what its stages record. No exp
 - *Target.* At a stated background, the rule's trace-out satisfies Corollary 1b's observer-level hypotheses and Lemma 1c (iii)'s closure:
   - at leading order (NL5-LO), under each bridge reading of §4a, reported in separate columns;
   - or exactly (NL5-EXACT).
-- *Method.* Paper derivation of the leading-order kernel, and small exact computations of the projected kernel K_m for R_q at small q and L (§7). Exact computations at small q and L support only the instances computed; a RECOVERED-LO label requires a paper derivation of the leading-order kernel, and computations serve as checks of it.
+- *Method.* Paper derivation of the leading-order kernel, and small exact computations of the projected kernel K_m for each member at small q and L (§7). Exact computations at small q and L support only the instances computed; a RECOVERED-LO label requires a paper derivation of the leading-order kernel, and computations serve as checks of it.
 - *Labels per member.*
   - RECOVERED-EXACT or RECOVERED-LO: the target holds and the derivation uses no property inherited from the linear formula.
   - RECOVERED-LO-FLAGGED: it holds, but only through that provenance (flag MS3).
@@ -142,7 +143,7 @@ Owner, quoted: "Permit both the existing bridge rule and one weaker, explicitly 
 
 - **B-H.** A5-PHYS's H-bridge with (L0) to (L3) and (T), exactly as in A5-PHYS REPORT §5.1.
 - **B-LW (long-wavelength reading).** The same admissible extension (integer-valued on the declared representatives and ≡ F mod q there), with (L0), (L2), (L3) and (T) unchanged and (L1) replaced by:
-  - (L1-LW) for every deviation y with y_k the nearest integer to A·g(k/ℓ), where g ∈ C²(ℝ^d), ‖g‖∞ ≤ 1, every first and second partial derivative of g is bounded by 1 in absolute value, and ℓ ≥ 8, |F̃_i(c + y) − F̃_i(c) − (L y)_i| ≤ εA at every site i.
+  - (L1-LW) for every deviation y with y_k the nearest integer to A·g(k/ℓ) (ties to the even integer), where g ∈ C²(ℝ^d), ‖g‖∞ ≤ 1, every first and second partial derivative of g is bounded by 1 in absolute value, and ℓ ≥ 8, |F̃_i(c + y) − F̃_i(c) − (L y)_i| ≤ εA at every site i.
 - **Motivation of B-LW.** K5's observed content concerns long-wavelength, small-gradient fields only. B-H requires a linear description for every integer deviation in the box, including single-site and staggered deviations that no observation constrains. B-LW requires it exactly on the class the observation addresses. ℓ ≥ 8 is the smallest wavelength at which the second-order remainder ℓ⁻² of g on the nearest-neighbour stencil is at most 1/64; it is fixed now and not revised.
 - **Neutrality.** B-LW was written from that motivation, before any computation on any member under it. It does not favour A5 or an alternative by construction: A5-PHYS §7 already records that the maintained α ≡ 3⁻¹ member fails under a smooth weakening of (L1). Results under B-H and B-LW are reported in separate columns, and neither overrides the other.
 
@@ -164,32 +165,32 @@ Owner, quoted: "Include one fixed non-affine rule not constructed from the linea
 - not constructed from the linear formula or by rounding: it uses neither the neighbour sum over ℤ/q nor a division.
 
 **Status recorded, not assumed.**
-- Membership of `AFF_*` under site-wise relabellings (A5-PHYS K6) is undetermined. The fixed-point count is not decisive: on small rings it is a power of 2.
+- X-NL is not in `AFF_*`, nor in its site-dependent version, for any abelian group and any n ≥ 2 [EA]: as a function of u_i and two neighbour values it is not separable, by the witness f(0,0,0) = f(1,2,0) = 0 while f(0,0,2) = 1 ≠ −1 = f(1,2,2) (independent review). Its spatial part is 𝔽₂ⁿ-linear and its temporal part ℤ/2ⁿ-linear; the nonlinearity is the incompatibility of the two.
 - If the (xiii) group were 𝔽₂ⁿ instead of ℤ/2ⁿ, the same formula would be 𝔽₂-linear. X-NL's non-affinity is relative to the ledger's declared group ℤ/q, as A5 itself is.
 
 **Physical motivation.** These properties were fixed before any result, and none refers to wave propagation.
 - (m1) Locality, cubic symmetry, centre-freeness and the (xiii) form, kept from the ledger, so that the corpus routes of K1 to K4 apply unchanged.
-- (m2) Full registration at each level: every output digit level changes whenever any one neighbour's digit at the corresponding level changes. Among symmetric Boolean functions of the six neighbour digits, only parity and its complement have this property [EA, standard]. Parity is taken, and the complement is a sibling instance.
-- (m3) No privileged level: F commutes with the cyclic relabelling of digit levels.
+- (m2) Full registration at each level: every output digit level changes whenever any one neighbour's digit at the corresponding level changes. Among symmetric Boolean functions of the six neighbour digits, only parity and its complement have this property [EA, standard]. Parity is taken, and the complement is a sibling instance. (m2) assumes that each output digit depends on the neighbours' digits at one level only (digit-wise independence, the 𝔽₂ⁿ product structure); this assumption is what makes F 𝔽₂-linear.
+- (m3) No privileged level in F: F commutes with the cyclic relabelling of digit levels. The complete step does not, because the (xiii) subtraction mod 2ⁿ carries from lower to higher levels.
 - (m4) No dynamically closed hidden level: every digit level reaches the readout (lowest) level within n steps. The rotation moves content one level per step from deeper towards coarser levels.
 
-(m4) is the cross-level property the owner's preference names. (m2) to (m4) fix F up to the direction and step of the rotation: the direction is fixed by (m4), and the step is 1, the smallest. Whether X-NL has an NL5 leading-order description is the open question Q-B tests; its small-amplitude behaviour has been neither derived nor computed.
+(m4) is the cross-level property the owner's preference names. (m2) to (m4) fix F up to the direction and step of the rotation: the direction is fixed by (m4), and the step is 1, the smallest. X-NL has no NL5 leading-order description at its declared background under either bridge reading: a unit deviation, or a smooth B-LW deviation with odd neighbour parity, changes F by q/2, whereas (L1) and (L3) bound the change by q/4 [EA, independent review]. Q-B records this at S3 as NOT-RECOVERED for X-NL; by the owner's ruling it rejects this member only.
 
 **Parameters.** n = 16 (SM's q = 2^16), d = 3, six nearest neighbours, a rotation of one digit per step towards the lowest digit, parity. There is no tunable parameter. The exact-check instances (n ∈ {2, 3, 4}, tori within §7's bounds) support only themselves. The complement-of-parity sibling is reported alongside.
 
 **Observer interface.**
 - *Q-C.* The readout is the lowest digit (m = 1) of the current slice at the sites of a cube R of side 3, at integer ticks. All higher digits, everything outside R and the previous slice are hidden. The hidden prior is uniform and independent given the prepared low-level content.
-- *Q-B.* The observer field is the centred representative of x_i in [−2^{n−1}, 2^{n−1}). The declared extension is A5-PHYS §4's state lift. The background is c = 0, the rule's fixed point, and no other background is tested. Both bridge readings of §4a are used.
+- *Q-B.* The observer field is the centred representative of x_i in [−2^{n−1}, 2^{n−1}). The declared extension is A5-PHYS §4's state lift with representatives [−2^{n−1}, 2^{n−1}) in place of {0, …, q − 1}; (L0) is read for those representatives. The background is c = 0, the rule's fixed point, and no other background is tested. Both bridge readings of §4a are used.
 
 **Controls it must preserve.** K1 to K4 hold through (m1) and are recorded at S1. K5 is tested in Q-B under B-H and B-LW, with the outcome open. K6 is recorded. K7 is reported only (OQ-1).
 
-**Prediction P-X (postdiction: accessible randomness).**
+**Prediction P-X (postdiction: accessible randomness; not credited toward O3).**
 - *Preparation family, fixed now.* The lowest digit of both slices on R is set to the all-zero pattern or to the checkerboard pattern. Every other digit, and every site outside R, is uniform and independent.
 - *Statement.* For every tick 1 ≤ t ≤ 16, the readout digit at R's centre has |P(1) − 1/2| ≤ 0.05, and the joint law of R's 27 readout digits is within total variation 0.05 of uniform.
 - *Observation it postdicts.* Outcomes of identically prepared finite records are not determined by the prepared record (raw/direct outcome frequencies, §A.24).
-- *Countercontrol.* The exact linear rule with α = 3⁻¹ mod 2ⁿ. By level preservation (NATIVE-PADIC-1; audit §4.2), its lowest-digit readout is a deterministic function of the prepared low-level content, so its readout law is a point mass at every tick.
+- *Countercontrol.* The exact linear rule with α = 3⁻¹ mod 2ⁿ. By level preservation, its lowest-digit readout is a function of the initial lowest digits; under the stated preparation it is deterministic at the centre at t = 1 only, and exactly uniform from t = 2 (independent review, exact computation).
 - *Reject test.* The admissible range is: the n = 16 member, the instances n ∈ {2, 3, 4}, the complement sibling and both preparation patterns. X-NL is rejected if P-X holds on part of this range and its negation on another part. P-X is computed exactly where state counts allow, and otherwise derived on paper.
-- *Independence caveat, for the joint review.* P-X is expected to be low-risk: it follows closely from (m4), the property X-NL was selected for, and is risky only in its tolerance and its uniformity over the range. If the joint review judges that P-X does not count as independent under §6, O3 is unreachable through X-NL (§5).
+- *Independence.* The joint review judged that P-X is not independent under §6: it follows from (m4) and the hidden prior, it separates X-NL from the linear rule only at t = 1, and it is not expected to separate X-NL from other mixing rules such as R_q. It is not credited toward O3.
 
 **Alternatives considered.**
 - R_q: built by rounding the linear formula (MS3).
@@ -199,20 +200,20 @@ Owner, quoted: "Include one fixed non-affine rule not constructed from the linea
 - B2 and FIXED-SCALE-1: single-cell models with no spatial lattice.
 - Threshold or extremum rules: these need an order on ℤ/q, which A5-PHYS PM6(6b) records as a declared choice.
 
-X-NL was chosen as the minimal rule in the ledger's lattice and (xiii) form whose defining properties are stated independently of the wave equation and which tests cross-level transfer natively.
+X-NL was chosen as the minimal rule in the ledger's lattice and (xiii) form whose defining properties are stated independently of the wave equation and which tests cross-level transfer natively. The selection weighed Q-C's question above Q-B's: integer-polynomial rules were set aside for Q-C reasons only, threshold rules for needing an order that X-NL's Q-B interface also uses, and the opposite rotation direction was not examined. Any member with a RECOVERED-LO label has a linear leading-order part by definition; 'not constructed from the linear formula' refers to the provenance of the definition (MS3), not to that leading order.
 
 ### 5. Outcomes and the evidence that would establish each
 
 | Outcome | Established when | Consequence (owner, c.7289631044) |
 |-|-|-|
-| O1: NL1 or NL2 physically necessary | Q-A labels at least one of K1 to K6 NEC-NL1 or NEC-NL2 (reported separately) | retain A5 (its affine form if only NEC-NL2 items occur), with the necessity proof as the stronger justification; whether a physical motivation beyond the proof exists is reported (A5-PHYS found none) |
+| O1: NL1 or NL2 physically necessary | Q-A labels at least one of K1 to K6 NEC-NL1 or NEC-NL2 (reported separately), counting only labels that survive relative to `LIN_*` or `AFF_*` (§4 Q-A) | retain A5 (its affine form if only NEC-NL2 items occur), with the necessity proof as the stronger justification; whether a physical motivation beyond the proof exists is reported (A5-PHYS found none) |
 | O2: only NL5 necessary | Q-A labels every one of K1 to K6 NONE or NEEDS-NL5-ONLY, with none UNDETERMINED, and the O3 row's conditions are not all met | weaken A5 to a named observer-level condition (the NL5 closure), stated with its scope |
 | O3: nonlinear dynamics preserves the results and explains more | Q-A as for O2; Q-B gives RECOVERED-LO or RECOVERED-EXACT, unflagged, for a member that also passes K1 to K6; and at least one independent prediction or postdiction (§6) | a scientific basis for retiring A5, for the owner to decide; it is not an authorization to retire, and K7 remains an obligation before any actual retirement |
 | Inconclusive | none of the above | report the open nodes; a permitted verdict |
 
 The first matching row, read top to bottom, is the verdict. No row is preferred.
 
-Reachability at freeze. On the record at D, O1 needs a class-wide necessity proof under a stated bridge reading. R_q carries MS3, so O3 is reachable only through X-NL, which the owner admitted (OQ-6) and which is not built from the linear formula. The verdict space is {O1, O2, O3, inconclusive}. O3 through X-NL also needs its prediction P-X (§4b) to count as independent; if the joint review judges that it does not, the verdict space is stated at freeze as {O1, O2, inconclusive}.
+Reachability at freeze. On the record at D, O1 needs a class-wide necessity proof under a stated bridge reading. R_q carries MS3, so O3 could be reached only through X-NL, which the owner admitted (OQ-6) and which is not built from the linear formula. X-NL fails Q-B at its declared background under both bridge readings (§4b), and its prediction P-X is not independent (joint review). O3 is therefore unreachable through X-NL, and, R_q carrying MS3, unreachable within this plan. The verdict space at freeze is {O1, O2, inconclusive}, unless the owner directs otherwise before freeze (§8, question 1): under option (a) it is {O1, O2, inconclusive}; under option (b) it is restated once the re-selected candidate and its criteria have been reviewed.
 
 ### 6. Independent prediction (§A.29) required for O3
 
@@ -266,8 +267,11 @@ The owner's rulings on revision 1's questions (`amaybaum`, 2026-11-30), as appli
 | OQ-6 (test member) | "Approved. Include one fixed non-affine rule not constructed from the linear formula. Treat it solely as a test object." | §4b; Q-B, Q-C; §5 reachability |
 
 Open questions for the owner:
-1. If the joint review judges that P-X is not independent, should X-NL stay as a Q-B and Q-C test member, informing O2 versus the inconclusive outcome, or be withdrawn from the plan?
+1. X-NL fails Q-B by its definition and P-X is not independent, so O3 is unreachable within this plan. Which of two options should the plan follow?
+   - (a) Freeze with the verdict space {O1, O2, inconclusive}, keeping X-NL as a Q-C test member only.
+   - (b) Re-select a candidate first, with its selection criteria fixed and reviewed before any property bearing on Q-B or on a prediction is computed.
 2. Is B-LW's fixed scale ℓ ≥ 8 and its C² bound acceptable as stated, or should the review fix another value before freeze?
+3. Should A5, if retained, be stated relative to a declared group structure on the alphabet, or as the relabelling-invariant property `LIN_*` or `AFF_*`?
 
 ### 9. Not authorized by this plan
 
@@ -302,3 +306,24 @@ Applied as the plan review states them (old → new): Q-A's labels replaced by S
 - The owner's four safeguards are added to the header. The "No outcome" row is renamed "Inconclusive" and stated as a permitted verdict. O3's consequence states that it is not an authorization to retire.
 - **Disclosure.** Before writing §4b, the writer ran one small definitional check on X-NL in its own scratch space, outside any record: F(0) = 0; the additivity defect; one-step downward transfer at every level for n ∈ {2, 3, 4, 16}; fixed-point counts on rings of 3 to 5 sites at n = 2, 3. No control, no K5 quantity and no P-X quantity was computed. The check is reported so that the joint review can weigh it, and it is repeated at S1 under the frozen plan.
 - Joint review: the owner directed that X-NL and this revision be reviewed together, in one cycle.
+
+### 13. Corrections in revision 3
+
+- **Joint review corrections, applied as worded (old → new):**
+  - Q-B's Method covers each member;
+  - B-LW rounding ties go to the even integer;
+  - (m2)'s digit-wise assumption is stated, and (m3) is restricted to F;
+  - the Q-B interface uses centred representatives, with (L0) read for them;
+  - "`AFF_*` membership undetermined" is replaced by the separability result;
+  - the small-amplitude sentence is replaced by the NOT-RECOVERED finding;
+  - P-X's countercontrol is corrected, and P-X is marked as not credited toward O3;
+  - the alternatives paragraph records that the selection weighed Q-C above Q-B;
+  - NEC labels are also stated relative to `LIN_*` and `AFF_*`, and only those that survive count toward O1 (§4, and the O1 row of §5);
+  - owner question 3 is added.
+- **Reachability and owner question 1.** The reachability paragraph states that O3 is unreachable within this plan; its earlier sentence now reads "could be reached only through X-NL" (author). §8 question 1 puts the two options to the owner without choosing between them.
+- **X-NL is unchanged.** Its definition, parameters and P-X are as frozen in revision 2's §4b, and no change was made to alter any finding.
+- **Disclosure: computations made before freeze.** Besides the writer's definitional check (§12), the joint reviewer computed Q-B and P-X quantities for X-NL before freeze:
+  - `x1_separability.py` (sha256 `f62211b7868ec80e120868ecf4788dfed45741a6206fd5b5f0b1d81910b081bf`, output sha256 `0733da8726e43af0855cde046f1de1a70664b240449fe5c2332eee93cbcfb432`): non-separability for n = 2 to 5, with three separable controls;
+  - `x2_qb_and_px.py` (sha256 `2a08bcbcc263357ccb09a0e71792fe4b686574995ff3099e6da3cb130d99f27d`, output sha256 `e312ba6bb72295514aaa1a206804b22f43f3397840d84c95272d9d2b2f5b9a4e`): the B-H and B-LW differences at n = 16, the linear-rule readout ranks on an 11³ torus, and X-NL's rank at t = 1.
+
+  These are review findings, not execution results. Their effect is that the X-NL route to O3 is decided before execution: Q-B for X-NL is NOT-RECOVERED, and P-X is not credited. S3 records them, repeating each computation under the frozen plan.
