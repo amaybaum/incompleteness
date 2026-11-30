@@ -1,8 +1,9 @@
-# ENERGY-INV evidence review (rev0)
+# ENERGY-INV evidence review (rev1)
 
 ## 0. Pin and method
 
 - **Pin.** D = `main` at `c862eb5ab9eee181c66e95562766f3c452482cfd`, read from the repository API on 2026-11-30.
+- **Revision.** rev1 accompanies PLAN rev1, after the independent plan review of rev0 at `24f48bee44dc58d95a67523b45ff7ed9e8d89172` (draft PR #1688; verdict REVISE). It changes S2, S5 and S9, and §6 N4 and N5.
 - **Method.**
   - Read-only `git show` at D, at `17cef481` (GRAV-PHYS) and at `074cb7db` (SUBSTATE-1).
   - `gh api` GET on #873 c.7287260174, #873 c.7123396974, #1169 c.7044998279 and #1245 c.7276768866.
@@ -23,15 +24,15 @@
 | # | Item | Source at D | Layer | Use |
 |---|---|---|---|---|
 | S1 | The exact rule F(u, v) = (v, Av − u); E, Q_B and P_C conserved over ℤ/qℤ for symmetric translation-invariant A; the order bound and the shell splitting at prime q, p ∤ L | SM:296 | [P-main] | §2.1; T1; C-MOD |
-| S2 | "conserves E below only modulo q"; the rounded rule has no nonconstant polynomial invariant of degree ≤ 2 in the computed instances | SM:292, SM:294 | [P-main] | T1; OQ-7 |
+| S2 | "conserves E below only modulo q"; the rounded rule has no nonconstant polynomial invariant of degree ≤ 2 in the computed instances | SM:292 (the instances are detailed at SM:294) | [P-main] | T1; OQ-7 |
 | S3 | The exact update is modular-linear; the floor of the rounded rule is a different operation | SM:298 | [P-main] | The boundary with Q-P3 |
 | S4 | Ledger items (vii) linearity, (x) nearest-neighbour range, (xiii) second-order form | Main:738 | [stmt] | §2.1 |
-| S5 | The q = 2 update u′ = Σ u_z + v, v′ = u | Main:298 | [stmt] | Class P at q = 2 |
-| S6 | For a linear update, the dependence graph is the same on every state class | Main:370 | [P-main] | Context for the uniform-L condition |
+| S5 | The q = 2 update u′ = Σ u_z + v, v′ = u. Here (u, v) = (x(t), x(t−1)), the reverse of SM:296's ordering; the rule is the same mod 2 | Main:298 | [stmt] | Class P at q = 2 |
+| S6 | For a linear update, the dependence graph is the same on every state class | Main:370 | [P-main] | Context for §2.2 (tori and Lemma P) |
 | S7 | The counting step with shell energy E and β = s_H′(E) | GR:58 | [P-main], under H-count | Goal link; T4b |
 | S8 | Commuting quadratic invariants of the exact rule; mixing open | Sub:135 | [P-main] | T1 context |
-| S9 | d = 1, α² ≡ 1: the movers are transported rigidly; their densities are additive real conserved quantities of range 2; the d ≥ 2 analogue "not determined"; Kari–Taati 2015 Theorems 41–42 as read by that record | `verification/audits/foundations/r1-inf-20261119/RESULT.md`, Prop. 6 (:212–:245) | [P-rec], writer's record; delta review required per its status line | C-POS-1; T4b context |
-| S10 | d = 1, α = 1: the d'Alembert movers; N_L and N_R; the integer identity 2E = N_L + N_R at q = 2; E as an integer not conserved at d = 1, q = 3 and at d = 2, 3, q = 2; counts by window; "Whether that class has any real additive conserved quantity was not probed" for d = 3 | `verification/programmes/gravity/drafts/g3-hom-20261119/RESULT.md` §1.2 (:80–:150) and `checks/local_conservation_probe.py` | [P-rec], WIP, reviewed ACCEPT WITH NITS; [EC] | C-POS-1, C-NEG-1, C-LIFT, C-T4; OQ-7 |
+| S9 | d = 1, α² ≡ 1: the movers are transported rigidly. The record's convention is F(u, v) = (αSu − v, u) (:66), the reverse of SM:296's, so its directions a′_z = αa_{z−1}, b′_z = αb_{z+1} become a′_z = αa_{z+1}, b′_z = αb_{z−1} in SM's convention (PLAN C-POS-1); their densities are additive real conserved quantities of range 2; the d ≥ 2 analogue "not determined"; Kari–Taati 2015 Theorems 41–42 as read by that record | `verification/audits/foundations/r1-inf-20261119/RESULT.md`, Prop. 6 (:212–:245) | [P-rec], writer's record; delta review required per its status line | C-POS-1; T4b context |
+| S10 | d = 1, α = 1: the d'Alembert movers; N_L and N_R; the integer identity 2E = N_L + N_R at q = 2; E as an integer not conserved at d = 1, q = 3 and at d = 2, 3, q = 2; counts by window; "Whether that class has any real additive conserved quantity was not probed" for d = 3 | `verification/programmes/gravity/drafts/g3-hom-20261119/RESULT.md` §1.2 (:80–:150) and `checks/local_conservation_probe.py` | [P-rec], WIP, reviewed ACCEPT WITH NITS; [EC] | C-POS-1, C-NEG-1, C-LIFT, C-T4-1, C-T4-2; OQ-7 |
 | S11 | The q = 2 d'Alembert converse (Lemma 1) | `verification/audits/physical-realization/ct3-r2b-q2-period-and-cycles.md` (:32) | [P-rec] | C-POS-1 background |
 | S12 | Monomial-count step: no F̂^k-invariant rank-one submodule for prime q, α a unit and d ≥ 2 (Proposition 4.1, Corollary 1.2) | `verification/programmes/oi-qm/reconstruction/cenv-screen-20261127/REPORT.md` Node 4; status in `PRESERVATION.md` §3 | [P-rec], preserved; partially verified, model-reviewed only | D2, re-derived independently (§A.46 item 7); C-D2 |
 | S13 | Only λN among the 47 rounded classes | `verification/programmes/gravity/drafts/g3-w1-20261120/RESULT.md` | [EC] over green controls; [P-rec], WIP | Not redone (Q-P3 boundary); its d = 3 trivial-space amendment informs D1 |
@@ -77,11 +78,11 @@ Bibliographic details are to be confirmed at CK-C. A source that cannot be read 
 
 ## 6. Implications for the plan (inputs, not conclusions)
 
-- **N1.** d = 1 with α² ≡ 1 is a known positive within the rule family (S9, S10). It calibrates both the method (C-POS-1, C-D2) and T4 (C-T4).
+- **N1.** d = 1 with α² ≡ 1 is a known positive within the rule family (S9, S10). It calibrates both the method (C-POS-1, C-D2) and T4 (C-T4-1, C-T4-2).
 - **N2.** The algebraic step that D2 needs exists on `main` (S12), but it is model-reviewed only. ENERGY-INV must re-derive it and may not cite it as established.
 - **N3.** The trivial space in d ≥ 2 needed an amendment in G3-W1 (S13). D1 and E1 construct it explicitly.
-- **N4.** Small L gives wrap-around artefacts (S10 reports an L-dependent count at w = 4). Hence the uniform condition L ≥ L₀(r).
-- **N5.** OQ-7: S10 records an exception to S2's "only modulo q" at d = 1, q = 2, α = 1.
+- **N4.** Small L gives wrap-around artefacts (S10 reports an L-dependent count at w = 4). PLAN therefore defines conservation on every torus (Lemma P), so wrap-around can only add spurious E1 solutions, which go to CANDIDATE.
+- **N5.** OQ-7: S10 records an exception to S2's "only modulo q" at d = 1, q = 2, α = 1. It is real but narrow, and SM's conclusion that no real positive-definite energy is supplied is unaffected.
 
 ## 7. Not determined
 
