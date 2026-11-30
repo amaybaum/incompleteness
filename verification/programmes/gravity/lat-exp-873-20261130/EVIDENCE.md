@@ -1,4 +1,4 @@
-# LAT-EXP evidence review (rev1)
+# LAT-EXP evidence review (rev1.1)
 
 ## 0. Pin and method
 
@@ -9,6 +9,7 @@
   - It removes the free-fall and PPN-only uses from §5, which are SCOPE-BLOCKED under PLAN §8.
   - It adds the rev0 commit to §4.
   - It updates §6 N2–N4.
+- **Revision.** rev1.1 accompanies PLAN rev1.1 (delta-review nits N1–N3); no evidence item changes.
 - **Line stability.** Between GRAV-PHYS's base `dac20314b45e5470e736f2ffa21fc9207cc31bb3` and D, `papers/Main.md`, `papers/GR.md` and `papers/SM.md` are unchanged. `papers/Substratum.md` changed four lines in place (the C2-mixing wording), and no line cited here is among them.
 - **Method.**
   - Read-only `git show` at D, at `17cef481` (GRAV-PHYS PLAN, CHECKPOINT-S4, VERDICT-S5 and EVIDENCE) and at `5cbe2118`.

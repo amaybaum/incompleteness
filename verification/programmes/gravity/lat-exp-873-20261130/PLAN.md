@@ -1,4 +1,4 @@
-# LAT-EXP (#873, #1245): physical selection of the lattice–expansion relation (plan, rev1)
+# LAT-EXP (#873, #1245): physical selection of the lattice–expansion relation (plan, rev1.1)
 
 ## 0. Standing
 
@@ -11,6 +11,7 @@
   - R5 goes to §4 (P-PF and the equivalence-principle paragraph), §8 and §12 OQ-1.
   - R6 goes to §5 C-LOC.
   - Nits 1–10 are applied in place.
+- **Revision.** rev1.1 applies delta-review nits N1–N3 (§7 aggregation and headlines; §2 lattice-internal a(t)).
 - **Authority.** Owner `amaybaum`, recorded at #873 c.7287260174 (2026-11-30T18:03:09Z), quoted:
   - "Authorize lightweight planning for ENERGY-INV and LAT-EXP, with independent plan review and separate execution approval."
   - "E3 remains closed under decision N. H-GROW remains excluded, and the general #1169 restriction remains in force."
@@ -66,6 +67,8 @@
 For matter at rest in the lattice frame, both are fixed in lattice units by the fixed rule, at a fixed state class (C-LOC). The following are defined against them:
 - **the LE-C spacing law:** ε_lat/ℓ_b ∝ a, equivalently the number of sites between comoving objects is constant while ℓ_b counts sites;
 - **the exponent k:** the energy per site, measured in units of E_b, scales as a^(−k).
+
+The scale factor is itself lattice-internal. Wherever a is used, K-W included, a(t)/a(t₀) is the ratio of (comoving separation)/ℓ_b at t to its value at t₀.
 
 A statement such as "ε_lat ∝ a" or "E_lat ∝ a^(−k)" against an unnamed physical standard is an epoch-dependent common rescaling (C-UNIT-T) and carries no content.
 
@@ -207,7 +210,8 @@ Each is listed with whether it holds under LE-C once Q-L6 is decided. A mismatch
 
 **Aggregation per alternative.**
 - An alternative survives if and only if it is SURVIVES under every applied criterion. P-OPS is a filter and P-PB a ranking; neither is applied here.
-- Otherwise its overall label is the first of its per-criterion labels in the order 1, 2, 3, 4, 5, 6, 8.
+- A SCOPE-BLOCKED leg or criterion is reported but not applied. It neither prevents survival nor displaces a label 3, 4 or 5.
+- Otherwise its overall label is the first of its per-criterion labels in the order 1, 3, 4, 5, 6, 2, 8.
 
 **Headline for Q-L1** (first match):
 - (i) **VOID**: any control or D-IMP countercontrol failed.
@@ -223,6 +227,8 @@ Each is listed with whether it holds under LE-C once Q-L6 is decided. A mismatch
 - (vi) **POSIT-TENSION{items} (scoped)**: no alternative survives, every overall label is 3, 4 or 5, and at least one is 5. It is a finding for the owner.
 - (vii) **NO-SELECTION (scoped)**: at least two alternatives survive and P-PB leaves a tie. **INDISTINGUISHABLE{scope}** is appended where they are shown to agree on every observable in scope (P-OPS, C-UNIT, C-UNIT-T).
 - (viii) Fall-through: **UNDECIDED**, with the unmatched condition named.
+
+For headlines (v) and (vi), a label 4 whose braces name only ledger items or named conditions counts as 5.
 
 **Per prediction (Q-L2):** DISTINCT-RAW, DISTINCT-INFERRED, NOT-DISTINCT, or NOT-DETERMINED{step}.
 
