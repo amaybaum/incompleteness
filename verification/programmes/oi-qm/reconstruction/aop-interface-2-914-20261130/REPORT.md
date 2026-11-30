@@ -2,7 +2,7 @@
 
 ## Status
 
-- **Stage.** S4: the PLAN §6 labels computed from the K3 table, the PLAN §7 tests, the PLAN §10 trace, and this report. It stops before the targeted confirmation of this revision.
+- **Stage.** S4: the PLAN §6 labels computed from the K3 table, the PLAN §7 tests, the PLAN §10 trace, and this report. Revision r1 received targeted confirmation (CONFIRMED-WITH-NITS); its two wording nits are applied.
 - **Revision.** r1 revises the report at `e89f55c8`, in answer to the independent result review (REVISE: R-1, R-2 and nits N1–N5). Corrections are made in this report only, as disclosed deviations DV-14 and DV-15, following the DV-13 precedent; S1, S2 and S3 stay exactly as committed. No label changes.
 - **Owner decision on the corrections.** [#914 c.7287408800](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7287408800), posted 2026-11-30T18:08:31Z, quotes the owner (`amaybaum`, coordinating session, 2026-11-30): "Agreed. Both corrections are scientifically justified. Proceed with the targeted revision and independent re-review." and "FP-4 can be removed as an explicit premise in the examined reconstruction because it follows from Requirement 5′ together with measurement mixing. However, this does not eliminate its logical content. The next physical question is whether perfect distinguishability and measurement mixing have stronger independent physical justification than FP-4 itself." The decision also records "Accept the downgrade of the novelty and productivity classifications."
 - **Plan executed.**
@@ -59,7 +59,7 @@ As frozen. For each mechanism, the unit decides the operation sets it induces, t
   - **(α)** Particular measurements are available under the stated access, in both kernel models: classical cell readouts.
   - **(β)** A sufficiently rich class exists there only trivially: FP-4 on simplices, with IM-ORB(a), IM-RAND and a full-configuration readout in $R_{\rm nat}$ (N2).
   - **(γ)** No stated-access cell reaches the reconstruction, because every one fails the triviality guard.
-  - On a ball supplied as an extension input, IM-ORB yields the cone DIM-1 needs (W-CONE) only through an added control premise (K∞-Trans or a dense boundary orbit, Q3 ABSENT-AT-BOUND, not supplied by either model), and only with a seed that is certain-zero on some boundary state, or approaches one in the limit (DV-14). So DIM-1 can reach FP-4-REDUCED-TO-PREMISE (control) at best, decided by C-a(cone).
+  - On a ball supplied as an extension input, IM-ORB yields the cone DIM-1 needs (W-CONE) only through an added control premise (K∞-Trans or a dense boundary orbit, Q3 ABSENT-AT-BOUND, not supplied by either model), and only with a seed (or, with IM-RAND, its complement) that is certain-zero on some boundary state, or approaches one in the limit (DV-14). So DIM-1 can reach FP-4-REDUCED-TO-PREMISE (control) at best, decided by C-a(cone).
   - Σ_MM's one route to FP-4-REPLACEABLE (cell I-9: the MM-4 group as IM-ORB's group) is open at Q-RED R-2 and R-3 and at its import check.
   - Σ_CDP does not assume FP-4.
 - **Flagged cells.** I-8: IMPORT, because (iv) is stated in complex matrix kinematics.
@@ -93,7 +93,7 @@ As frozen. For each mechanism, the unit decides the operation sets it induces, t
 **Verdict: not a gem; overall BORDERLINE** (DV-15; downgrade accepted by the owner, c.7287408800).
 - **F-2 is BORDERLINE.** The step is real, and unstated at its point of use, but MM's framework names "mixture" among its primary notions without restricting it to states. Marker AW-AIF2-1 is kept.
 - **F-1 is MM's own published Lemma 9.** It carries no gem by itself. Its bearing on #914 row 21 (F2's extension clause) is stated exactly: **FP-4 is not a necessary explicit premise of Σ_MM (ELIM); it is derived (DERIV) from Requirement 5′ with measurement mixing, by MM's published Lemma 9. This does not eliminate FP-4's logical content, which is carried by Requirement 5′ with measurement mixing (owner, c.7287408800).**
-  - This is a relocation of FP-4's content, not a weakening.
+  - This is a relocation of FP-4's content given MM-1 to MM-4; it is not shown to be a weakening.
   - Whether it is explanatory progress depends on whether Requirement 5′ and measurement mixing have stronger independent physical justification than FP-4: lead L-5.
 - **ELABORATING constraints retained:**
   - Q-CTRL-1: even with phases available, M-sub supplies no dense boundary orbit on the Bloch ball, which bears on A1's open finding;
