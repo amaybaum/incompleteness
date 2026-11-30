@@ -1,10 +1,10 @@
-# #1245 H-BD derive-or-eliminate unit: plan (rev1)
+# #1245 H-BD derive-or-eliminate unit: plan (rev2)
 
 ## Status
 
-- **Stage.** Plan for independent acceptance. The independent plan review of rev0 (at `d9fa32b6`) returned REVISE; rev1 applies it, and RESPONSE.md maps each item to its change. No argument has been made yet.
+- **Stage.** Plan for independent acceptance. The independent plan review of rev0 (at `d9fa32b6`) returned REVISE, and rev1 applies it. The review of rev1 (at `96d9e747`) returned ACCEPT-WITH-NITS, and rev2 applies its four nits and changes nothing else. RESPONSE.md maps each item to its change. No argument has been made yet.
 - **Authorization.** Paper-only (owner amaybaum, #1245 comment 7272956920, 2026-11-30T08:28:44Z): "investigate whether H-BD can be derived or eliminated. Keep E3-VOL deferred."
-- **Pin and home.** The pin is `main` at `bfb66ac3`. The evidence is in EVIDENCE.md (rev1), and its labels are used below. The branch is `research/hbd-derive-1245-20261130`.
+- **Pin and home.** The pin is `main` at `bfb66ac3`. The evidence is in EVIDENCE.md (rev2), and its labels are used below. The branch is `research/hbd-derive-1245-20261130`.
 - **Exclusions.** No computation, no new physical postulate, no manuscript, Lean or premise change, and no E3-VOL content.
 
 ## Goal link (§A.47)
@@ -84,12 +84,12 @@ Labels:
 - The search pattern set P includes the paraphrases `boundary-only`, `one-layer`, `boundary layer`, `leading order`, `structural, not volumetric`, `T^{(B)}`, `τ_BD`, `deep sector` and `deep hidden sector`.
 - It is reconciled with r5's Q4 site list and with #1244 item 3's list.
 
-For each U_k, c_k is the content that the site, or any derivation in the corpus that cites it, uses from it. Each U_k receives exactly one label:
+For each U_k, c_k is the content that the site, or any derivation in the corpus that cites it, uses from it. Each U_k receives exactly one label. A site whose clauses need different things is split into clauses, each with its own label, as is done for GR:589 (the H-BD clause is U5; the holographic clause is X-E3) and Sub:268 ((ii) is U10; (i) is X-E3). If a single clause, after splitting, is both NEEDS-N3 and EXCLUDED, it is labelled NEEDS-N3, and the EXCLUDED need is recorded beside it. The labels are:
 
 - **(a) UNCONSUMED.** No derivation uses c_k.
 - **(b) CONE-CARRIED.** There is a written statement c_k′ [new; P-here] with (S-A ∧ S-A′) ⇒ c_k′ under the site's hypotheses, and every citing derivation, and the site's own conclusion, goes through with c_k′ in place of c_k. Each c_k′ states:
   - the collar's thickness, as N = t/Δt layers and as tH relative to R_H (about 2e-33 at t_acc);
-  - its configuration count, 2^{2|B_N|} with |B_N| ≈ N·|B_1| for N ≪ R;
+  - its configuration count, 2^{2|B_N|}. The relation |B_N| ≈ N·|B_1| for N ≪ R is a planning estimate, which the REPORT replaces with explicit bounds;
   - exact equality in place of O(t/τ_BD).
 - **(c) NEEDS-N3.** The site's conclusion, or that of a citing derivation, depends on a relevant sector whose state count scales with the one-layer (area) count, or on a B fixed independently of t.
 
@@ -151,7 +151,7 @@ Each control is reproduced by hand before any verdict.
 | **K8.** R-tri countercontrol | Same update; V = {0, 1}, m = 2, e = +1 | P_2 = A² + I. The block (rows u_0, u_1 at t = 2; columns u_2, u_3) is the identity, so R-tri gives \|im M_2\| ≥ 4. The full hidden parts are u_{−2}+u_2+v_{−1}, u_{−1}, u_{−1}+u_3+v_2 and u_2, so rank 4 and \|im M_2\| = 16 < 2\|C_{B_1}\| = 32. L-obs does not fire; the count gives no verdict |
 
 - A failure of K1, K2 or K3 makes the main verdict VOID.
-- A failure of K4–K8 makes the Part 2 sub-verdict VOID.
+- A failure of K4–K8 makes the Part 2 sub-verdict VOID. A void Part 2 supplies no W-FAILS, so REFUTED(ii) cannot be reached while Part 2 is void.
 
 ## Decision rule (first match; not relaxed after results)
 

@@ -1,4 +1,4 @@
-# #1245 H-BD derive-or-eliminate unit: evidence review (rev1)
+# #1245 H-BD derive-or-eliminate unit: evidence review (rev2)
 
 ## 0. Status, pin, scope
 
@@ -7,7 +7,7 @@
 - **Branch and home.** `research/hbd-derive-1245-20261130`; `verification/programmes/gravity/h-bd-derive-1245-20261130/`.
 - **Pin.** `main` at `bfb66ac35435cb89bcb898167a103d3132d641a9` (2026-11-30). Every repository line number below is at this pin. `papers/GR.md` at the pin has SHA-256 `dd2c905af94b967f22b59c2e00be966a4d66a9cc9c9c922181b8cdb502610f71`. The landed round's `REPORT-r5.md` has SHA-256 `beea71c12d5ba5d755139a67a67b9b869e7a1dd12a4368a13137b57adbd3b4bf` and was last written by `588caa7f`.
 - **Method.** Read-only `git show`, `git grep`, `git ls-tree` and `git log` on the pin, and read-only `gh api` GETs. No computation of any kind was run.
-- **Revision.** rev1 applies the independent plan review of rev0 (verdict REVISE; rev0 at `d9fa32b6`). RESPONSE.md maps each item to its change.
+- **Revision.** rev1 applies the independent plan review of rev0 (verdict REVISE; rev0 at `d9fa32b6`). rev2 applies the four non-blocking nits of the review of rev1 (verdict ACCEPT-WITH-NITS; rev1 at `96d9e747`) and changes nothing else. RESPONSE.md maps each item to its change.
 - **Out of scope.** E3-VOL, which asks whether the volume bound concerns the number of states or their entropy. The owner deferred it (c.7166798992; c.7272956920).
 
 ## 1. Sources read
@@ -164,6 +164,7 @@ H-BD adds N3: a fixed (t-independent) one-layer B with T = T^{(B)} + O(t/τ_BD) 
 | papers/Main.md | 714 | X-E3: a boundary-entropy bound on C_B rests on holographic input |
 | papers/SM.md | 130, 140, 160, 761, 795, 813, 881, 954, 967, 1034, 1076, 1261, 1267, 1396 | X-U: leading order in dispersion, thermality and flavour contexts |
 | papers/Juno.md | 113, 220, 329 | X-U |
+| papers/oi_lattice_code/gauge/AB_derivation/README.md | 42, 52 | X-U: "leading order" in a perturbative expansion in C_2·g_0². The pathspec `papers/*.md` matches files below `papers/` at any depth. |
 | papers/Structure.md | 64, 206, 304, 306, 646, 679, 742, 972, 984 | X-U: the enlargement generator; leading-order SM |
 | book/appendix-a-prediction-status.md | 81, 127, 129 | X-U |
 | book/appendix-b-derivations.md | 16 | **U** (U12): the summary "spatial locality and boundary dependence, deep-sector gauge equivalence" |
