@@ -11,7 +11,7 @@
 - Deviations from the plan are listed in §10.
 - Revision r1 answers the independent result review of r0 at `047b5bb8` (REVISE: RC-A to RC-D, N-1, N-2) as a minimal change:
   - E6's R1 FAILS at the consumer's own `q`, so scope E is MODIFICATION-NEEDED (RC-A);
-  - E5 is placed at H1 and F1 is rewritten, since Theorem 23's proof invokes the C2-mixing condition (RC-B);
+  - E5 stays NONE, now with the trace of Theorem 23 that a separate independent read-only check confirmed. F1 names the proof's clause (`Sub:195`) and `Sub:129`'s last sentence among the over-conditioned sites (RC-B);
   - P4b is UNPLACED under S-6, so scope P is INCONCLUSIVE (RC-C);
   - AW-1 is confirmed by independent review for every `p ≠ 1/2`, and P3 is placed at an unlisted property (RC-D).
   The rows, controls and Stage 3 mapping are otherwise unchanged.
@@ -23,7 +23,7 @@
 - The alternatives are the corpus's own: the rounded bijection (way out (i), `SM:294`), whose §A.29 entry has no independent prediction (§5); and narrowing the consumer to the sampled sub-torus (way out (ii), `SM:294`). No modification is proposed for adoption.
 - E6 is an open obligation that SM already records (`SM:290`, `SM:1225`), so this is CONFIRMING. It concerns a finite-shell property of the exact rule and is unrelated to Haar convergence.
 - No row of scope E is NEEDS-H or USES-H. No scope-E result consumes a property of the native rule acting on laws (axis T). Every mixing property these results use is on axis H (posit (v), the conditional-mixing hypothesis, (EM), uniform erosion), on axis R (single-cycle ergodicity, H-scramble), or is a posited state class (axis Q).
-- Open or posited properties of the other rows, named: H1 (E2, E5, E7); the uniform-erosion hypothesis of the fast-bath lemma (E3); H2 at rate (EM), with (IL) on an infinite carrier (E4, E12); SP2 (E6); R2, H-scramble (E7); the state classes H-µ(φ,Θ), the uniform and reference hidden priors, the local equilibrium macrostate and (IP) (E8 to E11).
+- Open or posited properties of the other rows, named: H1 (E2, E7); the uniform-erosion hypothesis of the fast-bath lemma (E3); H2 at rate (EM), with (IL) on an infinite carrier (E4, E12); SP2 (E6); R2, H-scramble (E7); the state classes H-µ(φ,Θ), the uniform and reference hidden priors, the local equilibrium macrostate and (IP) (E8 to E11).
 - Step 5 for the Q rows: E8 "another route cited"; E9 "another route cited"; E10 "another route cited"; E11 "another route cited". In each case the preparation is posited to lie in the class, or the class is reached through axis H, and no axis-T route is consumed.
 
 **Scope P (programme records under #914 and #1059): INCONCLUSIVE, mechanical under §10, provisional** (§8 rule 6). The first unplaced row is P4b (SF-3): its reading is put to the owner under S-6. The label is provisional because row P4 and control K-B rest on RECFORM-2 (#1673), and row P5 and the Stage 3 costs rest on the BSM-2 plan (#1677), both off `main`. **AW-1 is confirmed by independent review: P4a and P4b need diffusivity of `F` at T for every H-PH(2) start, so in substance the label is NEEDS-HAAR** (§7).
@@ -107,11 +107,15 @@ Each row gives, in this order: the physical role; the exact use; the placement; 
 
 **E5. Reconstruction theorem of the substratum paper.**
 - *Role.* Observed physics fixes the local lattice/gauge residue.
-- *Use.* Theorem 23's statement (`Sub:193`) mentions the mixing hypothesis only for the slow-bath form of C2. Its proof's Stage 1 supplies the temporal conditions "subject to its explicit operational-lift hypotheses and the C2-mixing condition" (`Sub:195`), which is the quantitative mixing hypothesis of `Sub:129`, that is, H1. `Sub:129` derives C1 and C4 from M1-T "without further hypothesis"; whether Stage 1 uses the condition beyond the slow-bath form is not stated [R].
-- *Placement.* PLACED(H1), as invoked by the proof. Necessity OPEN.
-- *Status.* POSITED, as in E2.
-- *Relation to T3.* Not determined.
-- *Propagation flag F1 (§9).*
+- *Use.* Theorem 23's statement (`Sub:193`) attaches the mixing hypothesis to the slow-bath form of C2 only: "The slow-bath form of C2 additionally uses the stated mixing hypothesis". The trace of the residue conclusion [R]:
+  - Stage 1 (`Sub:121` to `:141`) delivers C1 and C4 from M1-T "without further hypothesis", C3 by the capacity bound, and C2 in its structural and persistence forms without mixing (`Sub:129`, `:135`, `:137`).
+  - No step of Stage 2 (`Sub:145` to `:173`), Lemma 23.0 (`Sub:191`) or Stage 3 (`Sub:175` to `:185`) consumes slow-bath C2 or a mixing hypothesis.
+  - "C2-mixing" is defined nowhere in the corpus; its only referent is the slow-bath hypothesis of Main §3.4 (E2).
+  - The proof's clause "and the C2-mixing condition" (`Sub:195`) and `Sub:129`'s last sentence ("The framework's gauge-group derivation through Stage 2 inherits this conditional") attach the condition without a step that uses it.
+- *Placement.* NONE for the residue conclusion. The slow-bath clause of the statement is E2's H1.
+- *Status.* Not applicable for the residue; the slow-bath clause is POSITED, as in E2.
+- *Relation to T3.* None.
+- *Propagation flag F1 (§9).* This trace was confirmed by a separate independent read-only check of Theorem 23 at the base.
 
 **E6. Full-shell sampling for the scalar sector, and SM Theorem 5's clustering.**
 - *Role.* The observer-level scalar field has the Gaussian statistics the Standard Model sector needs.
@@ -227,7 +231,7 @@ Each row gives, in this order: the physical role; the exact use; the placement; 
 Stage 2 runs for the placed properties that are not Haar-level and are OPEN. Two routes ran, which is within the budget of three.
 
 - **R-CITE, axis T (T2′ for P3 and P4b; T2 for P4a).** No record on `main` decides T2′ or T2 at T: C-ENV D1 R3 (`:247`, OPEN), LAW-LIFT Q3 (`:214`, INCONCLUSIVE), O-ACC2 T3 (`:111`, "Not decided"). Result: OPEN. No property was established at T or at G (hence K-G NOT-TRIGGERED, §1).
-- **R-H (H1 for E2, E5 and E7; uniform erosion for E3; H2r for E4 and E12).** "The mixing hypothesis for the realized hidden sector remains open"; "Neither statistical isotropy nor bounded coupling degree supplies the missing conditional-distribution mixing bound" (`Sub:135`); "whether it or the rounded bijection satisfies (EM) is open" (`Main:772`). Result: OPEN or POSITED as recorded. No new derivation of (EM) or H1 was attempted (PLAN §4).
+- **R-H (H1 for E2 and E7; uniform erosion for E3; H2r for E4 and E12).** "The mixing hypothesis for the realized hidden sector remains open"; "Neither statistical isotropy nor bounded coupling degree supplies the missing conditional-distribution mixing bound" (`Sub:135`); "whether it or the rounded bijection satisfies (EM) is open" (`Main:772`). Result: OPEN or POSITED as recorded. No new derivation of (EM) or H1 was attempted (PLAN §4).
 - **R-S and R-T1** did not run: no row is placed at an OPEN axis-S level or at T1.
 - **R1 and SP2 (E6), R2 (E7) and the Q classes** have no allowed Stage 2 route. They go to Stage 3.
 
@@ -252,7 +256,7 @@ Candidates are the BSM-2 noise classes, the A5-PHYS rule classes and the rounded
 | same | NC-B-mix, NC-C-mix, NC-D1, NC-D2 | NOT-ESTABLISHED on `main` | BSM-2 report off `main`: PENDING |
 | same | periphery | rejected for these rows by the fixed criterion (periphery only). For NC-Z, `δ_0` is stationary ([K] `phi_fixes_zero`, with a kernel fixing 0), so N1 fails | [K] |
 | same | W1f, W1, W3, W4, X1, RB | NOT-ESTABLISHED (no on-`main` result on Cesàro limits for these rules) | none |
-| E2, E3, E4, E5, E7 (H1), E12 (axis H) | NC-A, NC-A′ | supplies N1 for the whole carrier; whether it supplies H1, uniform erosion or H2 for a partition's hidden conditionals is NOT-ESTABLISHED. BSM-2 PLAN §2.2 records that fresh hidden influence is in tension with (C2) and the readback lemma | BSM-2 PLAN at `0680073b` (provenance) |
+| E2, E3, E4, E7 (H1), E12 (axis H) | NC-A, NC-A′ | supplies N1 for the whole carrier; whether it supplies H1, uniform erosion or H2 for a partition's hidden conditionals is NOT-ESTABLISHED. BSM-2 PLAN §2.2 records that fresh hidden influence is in tension with (C2) and the readback lemma | BSM-2 PLAN at `0680073b` (provenance) |
 | same | RB | NOT-ESTABLISHED: "these diagnostics concern that candidate map and do not establish mixing" (`Sub:135`) | [R] |
 | same | other NC classes; W classes | NOT-ESTABLISHED / PENDING | none |
 | E6 (R1, SP2) | RB | R1 NOT-ESTABLISHED: "The rounded rule's numerical chaos establishes neither ... nor full-shell sampling" (`SM:1225`) | [R] |
@@ -300,6 +304,7 @@ Rules 3 to 5 are not reached. For the record: no scope-E row is NEEDS-H or USES-
 ## 7. Skepticism pass (PLAN §10) and assumption-watch markers
 
 **Favourable placements.**
+- *E5 NONE.* The placement rests on the trace in §3, step by step through Stages 1 to 3 and Lemma 23.0. The proof's clause at `Sub:195` names the condition but no step consumes it. The residue conclusion, as `Sub:24` states it, is reached without "C2-mixing": no narrowing.
 - *E4 placed at H2r, not H1.* Placing it at H1 would have made the exclusion definitional, which counts as silent narrowing of the theorem's conclusion. Kept at H2r.
 - *E3 at uniform erosion.* The lemma's display is its hypothesis iterated. No listed level gives it exactly (D1).
 - *Object and measure.* Checked for every row:
@@ -337,18 +342,24 @@ Rules 3 to 5 are not reached. For the record: no scope-E row is NEEDS-H or USES-
 
 ## 8. Productivity test (PLAN §11)
 
-The unit is a gem by the fixed test, through two items:
+The unit is a gem by the fixed test, through three items:
 - AW-1 (reviewed) exposes an equivalence no record on `main` names: the Cesàro-type properties that A3's limit identity, B-strong and SF-3 consume are diffusivity itself for the product starts used. This closes the "weaker property" route for those rows.
 - The traced finding that scope E consumes no axis-T property.
+- E5 is placed NONE where `Sub:24`, the proof at `Sub:195` and `Sub:129` attach "C2-mixing". This rests only on the trace of §3.
 
 Classification:
-- **NEW:** scope E consumes no axis-T property, with every row traced (E1 to E12); AW-1.
+- **NEW:** scope E consumes no axis-T property, with every row traced (E1 to E12); AW-1; E5's residue does not consume the mixing hypothesis (as far as the trace of §3 reaches).
 - **ELABORATING:** E2 and E4 (where the mixing hypothesis enters, and what (EM) adds); P3's placement at independent slices; F1; AW-3 and AW-4.
 - **CONFIRMING:** E6, where SM itself records the failure of single-orbit sampling for the exact rule; the witness at `q = 2^{16}` uses SM's own conserved family.
 
 ## 9. Propagation flags (for owner decision; no text is changed)
 
-- **F1.** Theorem 23's statement (`Sub:193`) omits the C2-mixing condition that its proof's Stage 1 invokes (`Sub:195`). `Sub:24`, `Sub:367` and `Str:138` list it among the conditions, as the proof uses it. For owner decision under §A.25, together with E5's reading question (whether Stage 1 uses the condition beyond the slow-bath form of C2).
+- **F1.** The reconstruction's residue conclusion is stated as conditional on "C2-mixing" at sites where no step of its proof uses the condition (E5). This is an over-conditioning, not an overclaim. Theorem 23's statement (`Sub:193`) attaches the mixing hypothesis to the slow-bath form of C2 only. The over-conditioned sites are:
+  - the proof's clause "and the C2-mixing condition" (`Sub:195`);
+  - `Sub:129`'s last sentence;
+  - `Sub:24`, `Sub:367`, `Str:138` and `Methodology:339`;
+  - the book mirrors `ch02-substratum.md:88` / FULL `:720` and `ch00-introduction.md:95` / FULL `:320`.
+  A separate correction of exactly this defect is already authorized by owner decision, defect F6 ("F6, C2-mixing and Sub:129/135 | AUTHORIZE separate correction preparation and review; no merge yet", quoted at `verification/audits/foundations/a1exit-deletion-20261121/PREREG.md:5643`). F1 is evidence for that correction and adds no new authorization.
 - **F2.** `SM:1225` gives as its reason that "The exact modular-linear rule has shells larger than its order". The proof at `SM:296` establishes that reason for prime `q`, `p ∤ L`, only. The conclusion, that single-orbit full-shell sampling fails, holds at the scalar sector's `q = 2^{16}` by the conserved `Q_B` that `SM:296` also records (E6). Only the stated reason is narrower than written.
 - **F3.** #914's restatement of RECFORM-2's Q-B and SF-3 and of A3's route to row C as "conditional on diffusivity" (c.7280723092) is correct as a sufficient condition. The properties consumed are T2 and T2′, which are equivalent to diffusivity for the start class used (AW-1, reviewed), so the restatement needs no change for Q-B and SF-3. A3's routing needs only independent slices in the limit points (P3).
 - **F4.** BSM-2's label CONDITIONAL-ON-DIFFUSIVITY for product starts (P5) fits only the first-passage reading of its age question.
@@ -395,6 +406,7 @@ Classification:
 |---|---|---|
 | RECFORM-2 PLAN and REPORT at `6796a9c3` (PR #1673) | K-B; rows P4a, P4b | Support off `main`; a gap until #1673 lands. Scope P's label is provisional on it |
 | Independent result review of r0 at `047b5bb8` | E6's FAILS witness (checked there); AW-1's confirmation | Provenance: E6's witness is exact algebra written out here from `SM:296` on `main`, and AW-1 is not used by the verdict |
+| Separate independent read-only check of Theorem 23 at the base | E5's trace; F1's site list | Provenance: the trace cites `Sub` lines on `main`, and the site list cites lines on `main` |
 | A3-READ at `9ee5726e` (PR #1662) | AW-1's single-site values (S2); K-G (S3) | Provenance. AW-1's single-site values are re-derivable from PY I Proposition 5, and AW-1 is not used by the verdict; K-G's known answer is derived above from O-ACC2 on `main` |
 | BSM-2 PLAN at `0680073b` (PR #1677) | Row P5; Stage 3 class list, costs and tension | P5's placement reads the plan's own label: support off `main`, a gap until #1677 lands. Stage 3: definitions restated here (provenance); costs quoted as BSM-2 names them (support off `main` for the cost list, a gap until #1677 lands). Scope P's label is provisional on it. The BSM-2 report at `c670a0f7` was not used |
 | A5-PHYS PLAN at `952d5ef1` | Stage 3 class list | Definitions restated here: provenance. The report at `c36d498a` was not used |
