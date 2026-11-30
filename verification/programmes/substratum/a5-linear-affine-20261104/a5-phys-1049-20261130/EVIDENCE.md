@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): evidence review, revision r3
+# A5-PHYS (#1049): evidence review, revision r3.1
 
 **Standing: WIP / UNVERIFIED. Planning record.** Source reading by read-only `git` at the base. No
 computation, Lean, manuscript edit, premise change or GitHub write. States no new result.
@@ -11,6 +11,9 @@ computation, Lean, manuscript edit, premise change or GitHub write. States no ne
   column), §4 (F3, F4), §7 item 1, §8 (r1 row), §9 (Q-O9; Q-O3 updated).
 - **Revision r2.1.** Applies the acceptance nit of r2 at `e630b736` to Q-O9 (§9).
 - **Revision r3.** Records the owner's Q-O9 ruling (§9) and its trace (§8).
+- **Revision r3.1.** Answers the review of r3 at `4ba16c8c` and records the owner's rulings at #1049
+  comment 7282352470 (`amaybaum`, 2026-11-30T15:02:41Z): §4 (measured couplings MC; kinds of
+  linearity), §8 (trace row), §9 (rulings; Q-O3 updated).
 
 ## 0. Authorization (§A.42 item 7)
 
@@ -109,6 +112,12 @@ description, read at O-lift; no bridge to O-rule is stated (SM:232). §A.24 clas
 | F3 | non-abelian gauge self-interaction (LEP four-jet angular correlations measuring the colour factor C_A; running of α_s) | against | O-lift | none stated | angular distributions raw; C_A and α_s inferred through QCD fits |
 | F4 | gravitational nonlinearity (binary-black-hole merger waveforms; post-Newtonian periastron terms in binary-pulsar timing) | against | O-lift | none stated | timing and strain raw/direct; waveform and post-Newtonian parameters inferred |
 | QNL | bounds on nonlinear quantum state evolution | for state-level linearity | O-law | linear for every bijection (Main:272) | raw/direct bounds |
+| MC | measured gauge couplings at M_Z, MS-bar scheme: α_s(M_Z) ≈ 0.118, 1/α_em(M_Z) ≈ 127.95, sin²θ_W(M_Z) ≈ 0.2312, hence 1/α_3 ≈ 8.47, 1/α_2 ≈ 29.6, 1/α_Y ≈ 98.4 (1/α_1 ≈ 59.0 with the u(1) normalization factor 5/3); the normalization SM §6.3 uses is checked against these before use | empirical targets for M-11 (PLAN §4) | observer level | none stated | inferred through the electroweak and QCD fits of the standard pipeline |
+
+Kinds of linearity (PLAN §1): F1 bears on approximate linearity at O-lift; F2–F4 contradict exact
+effective linearity of the observed fields and are compatible with approximate linearity; QNL bears
+on effective linearity at O-law; T1, T4, T5 bear on fundamental linearity. MC values above are from
+memory.
 
 PM6(6a) is an alternative explanation of F1 (linear propagation at small amplitude from a nonlinear
 or unrestricted rule), bearing on W3 and W4 (PLAN §3.3).
@@ -159,7 +168,8 @@ Rerun with "quasigroup", "medial" and "Toyoda" before any novelty claim.
 | #914 comment 7278145390 (row T7) | §7 item 1, PLAN §9 (H-NR) | provenance: the origin of the term and an expected finding; W1f's definition rests on A5-LA B0.2 and LINAFF S0 on `main` |
 | #914 comments 7280802292, 7280723092; #1049 comment 7280804235 | §0 | provenance: authorization and owner direction, quoted with author and time |
 | #1049 comment 7282173659 | §9 Q-O9, PLAN §4 | provenance: owner ruling on M, quoted with author and time |
-| r0 at `fe6008b2`, r1 at `5c1bca4f` and their reviews | revision notes | provenance only |
+| #1049 comment 7282352470 (`amaybaum`, rulings of 2026-11-30T15:02:41Z) | §9, PLAN §1, §4, §5, §9 | provenance: owner rulings, quoted with author and time |
+| r0 at `fe6008b2`, r1 at `5c1bca4f`, r3 at `4ba16c8c` and their reviews | revision notes | provenance only |
 | Issues #1049, #1169, #914, #1059 | accountable Issue, overlap | provenance |
 | §4 field anchors, §5 literature | PM readings, anchors | external [O] |
 
@@ -168,8 +178,8 @@ No planned verdict rests on support off `main` once rows I-21 to I-23 are treate
 ## 9. Open questions
 
 - **Q-O2.** Is base-point independence (Q-α) in scope beyond PM1(1a)'s known reading?
-- **Q-O3.** W3 is tested here under PLAN §5(b); should its I-10 check be left to the POSIT-MIN D1
-  trace instead? (I-9 decides W3's expected status either way, PLAN §9.)
+- **Q-O3.** W3 is tested here under PLAN §5(b); for M it reduces to W4 (PLAN §9). Should its M-10
+  node be left to the POSIT-MIN D1 trace instead?
 - **Q-O4.** Is full-text reading of §5 authorized? Without it PM1(1b-ii), PM4(4a) and PM5(5b) may
   stop `UNDETERMINED`.
 - **Q-O5.** Are exact finite checks authorized (K6 instances beyond hand size)? The plan assumes not.
@@ -185,3 +195,20 @@ No planned verdict rests on support off `main` once rows I-21 to I-23 are treate
   alternatives to satisfy those hypotheses. The investigation must remain open to replacing A5 if a
   physically better justified alternative emerges." Implemented in PLAN §4 (M and checks (h1)–(h3)),
   §5 and §9.
+- **Owner rulings of r3.1 (resolved).** Owner `amaybaum`, 2026-11-30T15:02:41Z, recorded at #1049
+  comment 7282352470, verbatim:
+  - Gauge couplings: "Distinguish experimentally measured couplings from OI's candidate derivation
+    of them. The former are empirical targets; the latter is not an established result that
+    alternatives must preserve. Specify the relevant energy scale and normalization." Applied in
+    PLAN §4 (M-11) and §4 MC above.
+  - No-import guard: "Apply it symmetrically to A5 and every alternative. A5 must not receive
+    preferential treatment." Applied in PLAN §4 ((h1)–(h3), bridge rule) and §5 (W0's test).
+  - Refuting one member: "Reject only that member unless the obstruction is proved to apply to the
+    entire class." Applied in PLAN §4 (h2) and §5.
+  - "Observed low-amplitude superposition does not necessarily imply fundamentally linear dynamics.
+    Nonlinear systems can exhibit approximately linear behaviour in suitable regimes. A5-PHYS must
+    therefore distinguish: Fundamental linearity. Effective linearity. Approximate linearity within
+    an observational regime. This distinction could enable a physically better justified nonlinear
+    theory to preserve the successful observational content of OI." Applied in PLAN §1, §4 (M-8)
+    and §6.
+  - "The objective is to identify the physically justified dynamics, not to defend A5."
