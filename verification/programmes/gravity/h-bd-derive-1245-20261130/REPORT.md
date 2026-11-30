@@ -1,8 +1,9 @@
-# #1245 H-BD derive-or-eliminate unit: report
+# #1245 H-BD derive-or-eliminate unit: report (rev1)
 
 ## Status
 
 - **Stage.** This is the argument against the accepted plan rev2, committed at `5602c0431c7c90997d72dff67859401c84ad5268` on `research/hbd-derive-1245-20261130`. PLAN.md has SHA-256 `46219caa…d936` and EVIDENCE.md has SHA-256 `549dc9d8…6b15`; both match the committed blobs. Independent result review comes next.
+- **Revision.** rev1 answers the independent result review of the report at `7671685` (verdict REVISE; the review's hand check confirmed K1–K8, W0, L-lin, L-obs, R-tri, R-low, B-up, the firing arithmetic and the numerical values). It applies two text findings: B1, the sufficiency of the missing statement, and B2, the scope of the verification-record search. It also applies five nits. No verdict label, control or derivation is changed.
 - **Authorization.** Paper-only (owner amaybaum, #1245 comment 7272956920, 2026-11-30T08:28:44Z): "investigate whether H-BD can be derived or eliminated. Keep E3-VOL deferred."
 - **Pin.** `main` at `bfb66ac3`. All line numbers are at the pin.
 - **Method.** Hand-checkable algebra and read-only source reading only. No computation, no Lean, no manuscript edit and no premise change.
@@ -25,6 +26,8 @@
     - book ch18:178.
   - U* is {U1, U3a, U5a, U10a, U12g} (table below).
   - **Missing statement.** For the visible law on accessible windows, a relevant sector of thickness fixed independently of t. This is "N3" content.
+  - **N3 is necessary but not sufficient for the U* consumers.** The landed record REPORT-r5 (§3, E3-VOL, on `main` at `6c970356`) states that under ledger (viii) the E3 cardinality reading is "contradicted by the model's own visible configuration space, independently of B's thickness": log|C_V| ≈ 1e183 against A/4 ≈ 2e122. A t-independent layer B would therefore not make |C_V × C_B| ≤ e^{S∂} hold. The gap is conditional on the E3 cardinality reading, and N3 alone cannot close it. This unit does not resolve E3-VOL, which stays deferred.
+  - **Every non-E3 consumer meets the ELIMINATED condition.** Every clause outside U* is UNCONSUMED, CONE-CARRIED or EXCLUDED, with each EXCLUDED need named. The GAP arises only because the preregistered precedence (NEEDS-N3 over EXCLUDED) places the E3-coupled clauses in U*.
   - Rule 2 (REFUTED) does not fire, because every U* clause states its one-layer content under the H-BD condition. Rule 3 (ELIMINATED) does not fire, because U* is nonempty. Rule 4 (WEAKER-SUFFICES) does not fire, because no W-HOLDS was proved for any model class, and in φ_sel W fails.
 - **Part 2 sub-verdict for φ_sel at the GR cut: W-FAILS(k′) for every fixed k′ with 8k′ + 14 ≤ N_acc.** That is, k′ ≲ 9.5e26 at ε_lat = √6 l_p, or k′ ≲ 2.3e27 at ε = l_p.
   - The smallest m proved is m_{k′} = 8k′ + 14. For k′ = 1 this is m = 22.
@@ -33,8 +36,8 @@
 - **Productivity test (§A.31).** Part 2 gives an obstruction for every ψ, at the level of the transition law. This is strictly stronger than "H-BD fails for φ_sel" (GR:128), which is pointwise. Output class: NEW (see Novelty record).
 - **Reading.**
   - Every use of H-BD outside the E3-coupled clauses is eliminated by the cone/collar form with stated scope.
-  - The residual dependence lies entirely in uses that feed the E3 cardinality reading. E3-VOL, the question whether that bound counts states or measures entropy, is deferred by the owner.
-  - In φ_sel, no weakening of the W type can supply the residual: the law is not carried by any fixed-thickness layer.
+  - The residual dependence lies entirely in uses that feed the E3 cardinality reading. Supplying N3 would not close it, because the E3 cardinality reading is already contradicted by |C_V| alone under ledger (viii) (REPORT-r5 §3, E3-VOL). E3-VOL, the question whether that bound counts states or measures entropy, is deferred by the owner.
+  - Proved in φ_sel at the GR cut: for each fixed k′ with 8k′ + 14 ≤ N_acc, no map of C_V × C_{B_{k′}} reproduces the visible law at any m ≥ 8k′ + 14; the ℓ1 distance is at least 1 for every row.
 
 ## Controls (run first; all pass)
 
@@ -67,11 +70,11 @@ K1–K3 pass, so the main verdict is not void. K4–K8 pass, so Part 2 is not vo
 - t_acc = τ_S ~ 1e-15 s (GR:48).
 - Δt = ε_lat/c. At σ = 1, ε_lat = √6 l_p ≈ 3.96e-35 m (GR:104), so Δt ≈ 1.32e-43 s and N_acc ≈ 7.6e27. At ε = l_p, N_acc ≈ 1.9e28.
 - The horizon radius in lattice units is R = R_H/ε_lat ≈ 3.5e60 (8.5e60 at l_p), with R_H ≈ 1.37e26 m.
-- tH at t_acc is about 2.3e-33, with H0 ≈ 2.27e-18 s⁻¹.
+- tH at t_acc is about 2.2e-33, with H0 = 67.4 km/s/Mpc ≈ 2.18e-18 s⁻¹ (GR:480), which also gives R_H = c/H0 ≈ 1.37e26 m.
 
 **Collar statement used by every CONE-CARRIED clause (c′).**
 - For a window of N steps, the visible transition data on [0, NΔt] depend only on the update on V ∪ B_{N−1} and on the uniform prior on C_{B_N}. They do not depend on the configuration, cardinality or law of the deep sector beyond B_N, and they are equal for every system with the same update on V ∪ B_{N−1}. This is S-A and S-A′.
-- **Thickness.** N layers, which is tH relative to R_H (≈ 2.3e-33 at t_acc).
+- **Thickness.** N layers, which is tH relative to R_H (≈ 2.2e-33 at t_acc).
 - **Count.** 2^{2|B_N|}, with |B_N| ≤ 4π(N + √3)(R + N + 1)². This is proved in Part 2 (bound B-up) and replaces the planning estimate.
 - **Precision.** Exact, in place of O(t/τ_BD).
 - **Sensitivity at t = 1/H.** N ≈ R, so the collar has horizon size (tH = 1) and is not thin; the B-up bound still holds, but it no longer describes a thin shell. No CONE-CARRIED clause below has a conclusion that needs windows of order 1/H.
@@ -123,7 +126,18 @@ K1–K3 pass, so the main verdict is not void. K4–K8 pass, so Part 2 is not vo
 **§A.31 pressure test on the favourable labels.** The favourable outcome for the framework was ELIMINATED. Each CONE-CARRIED label was checked for a hidden consumer that reads "boundary layer" as a count.
 - That check found U10a, consumed by Sub:268(i), and U12g, consumed by ch18:178. Both were moved to NEEDS-N3.
 - U5a was likewise moved to NEEDS-N3. GR:589 offers the cone clause as sufficient for its theorem, but U5a's own sentence continues into the holographic clause.
-- The verification records that cite H-BD were read for consumption: CENSUS:90, :487, :545, :570 and :935; r1-l8-stage0 AUDIT:127–128 and :196–200; and P7-BOUNDARY-COUNT:189 and :201. None uses H-BD as the premise of an established claim. This agrees with the r1-l8 trace (WIP and unverified, cited as provenance only): "every one concerns the invisibility of the deep sector's cardinality".
+- **Verification records (full list, rev1).** `git grep -l H-BD -- verification` at `bfb66ac3` returns 63 files. Each was read at its H-BD lines for consumption. None uses H-BD as the premise of an established claim. The table below gives the dispositions. This agrees with the r1-l8 trace, which is WIP and unverified and cited as provenance only: "every one concerns the invisibility of the deep sector's cardinality".
+
+| Group | Files (under `verification/`) | Disposition |
+|---|---|---|
+| The landed H-BD round | `programmes/gravity/h-bd-1245-20261125/` REPORT.md, REPORT-r2..r5.md, CHANGES-r2..r5.md, P3-EVIDENCE.md (10 files) | Analysis of H-BD itself (non-derivability, R1, R2, cone sufficiency). It consumes no H-BD clause as a premise. Route choice only (§ Inputs) |
+| H-BD stated as insufficient, bounded-error or not available for the record's purpose | `audits/foundations/` a1-05-p8-observer-selection/SOURCE-MATRIX.md (:32, :36); a1-09-dependency-census/CENSUS.md (:90, :487, :545, :570, :935); a1-finiteness-classes-20261117/CLASSIFICATION.md (:24); a1-free-p12b-observer/TRACE.md (:26); a1-free-p7-coupled/DECISION.md (:16); a1-main-roots-20261118/AUDIT.md (:113–114); a1-recovery-matrix-20261116/RECOVERY-MATRIX.md (:66); a1-remainder-20261119/REMAINDER.md (C3, C4, L10); p7-boundary-count-20261116/P7-BOUNDARY-COUNT.md (:189, :201); p7-shell-calibration-20261116/P7-SHELL-CALIBRATION.md (:84); r1-inf-20261119/RESULT.md (:37, :387); r1-l8-stage0-20261120/AUDIT.md and PREREG.md (12 records, 13 files) | Each record states H-BD's scope (finite, uniform fibres, counting) or its insufficiency for a different need: log-ratio error, a shell law, observer identification, or an equilibrium shell. No derivation in them rests on H-BD |
+| Status ledgers and coverage records | `audits/foundations/a1exit-ledger-20261120/` LEDGER.md (X-73) and rows.json; `programmes/oi-qm/reconstruction/drafts/unified-ledger-20261114/` LEDGER-r1..r9.md, COVERAGE-AUDIT-r1..r4.md (15 files) | Status rows: X-73 "printed with its counting condition", L10 open; "CD[H-BD] for GR part (b)". The ledger row "E3 bounds only C_V × C_B under H-BD" records the same E3-coupled use as U10a. No new consumer |
+| Quotation, snapshot and mechanical records | `audits/foundations/` a1-scope-phase0-20261120/PREREG.md and sites.json; a1-scope-phase2-20261120/PREREG.md and phase2_controls.py; a1exit-deletion-20261121/PREREG.md, edits.json, ledger.json and execution/item2i-result.json; a1exit-evidence-20261130/ hslope-classification, item2ii-classification-47ab8c0d, item2ii-classification-d2c8d803, mechanical-verification-47ab8c0d (two files) and scientific-final-e5fa0b46 (two files); a1exit-regression-20261121/snapshot.json; a1exit-design-r6-20261125/generator-round4/records-1169.json; `audits/infrastructure/claims-check-redesign-20261125/` DESIGN-r4.md and results-r4/treeM-hypothesis-token.txt; `audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-result.json` (20 files) | They quote or classify manuscript sentences, count hypothesis tokens, or quote owner decisions. They make no derivation. The deletion records keep "the E3 bound under H-BD" unchanged, which is the same E3-coupled use as U10a |
+| Result notes with scope statements | `audits/foundations/a1exit-r6-20261120/RESULT.md` (:58, :393: "H-BD at leading order" is "not claimed"); `audits/manuscript/a1exit-s2c-20261121/RESULT.md` (:308, candidate text for Sub, with the E3 bound under H-BD: the same E3-coupled use as U10a) (2 files) | Not consumers beyond U10a |
+| Planning and source lists | `programmes/oi-qm/reconstruction/drafts/unified-ledger-20261114/` QUEUE-PROPOSAL-r3.md and r4.md; `programmes/physical-realization/w1-1-20261112/W1-1-REPORT.md` (:213–214, sources read) (3 files) | No derivation |
+
+The UNCONSUMED labels in the Part 1 table are therefore stated over `papers/`, `book/` and all 63 verification files that cite H-BD at the pin. Records that cite only a paraphrase, without the token `H-BD`, were traced through the papers/ and book/ pattern set P of EVIDENCE §4, not through verification/.
 
 ## Part 2: the law-level weakening in φ_sel at the GR cut
 
@@ -138,6 +152,7 @@ K1–K3 pass, so the main verdict is not void. K4–K8 pass, so Part 2 is not vo
 - Compare the ψ-trajectory, with its deep part reset to d* at every step, against the φ-trajectory from (v, b, d*).
 - At t = 1 they can differ only on D_k, which lies at distance ≥ k + 1. Each later step moves a difference at most one graph edge, and new differences arise only on D_k. So at time t ≥ 1 the differences lie at distance ≥ k + 2 − t.
 - For m ≤ k, the V components therefore agree, so T^ψ_i·(mΔt) = T^{(B_k)}_i·(mΔt; d*). By S-A with n = k, this equals T_i·(mΔt).
+- The difference bound gives agreement of the V components for m ≤ k + 1. The statement uses m ≤ k, which is conservative.
 
 W thus has content beyond the cone only for N > k.
 
@@ -152,7 +167,7 @@ W thus has content beyond the cone only for N > k.
 
 **Lemma L-obs** [new; P-here]. T^ψ_i·(mΔt) is the pushforward of the uniform law on C_{B_k}, so it has at most |C_{B_k}| support points. Hence |im M_m| ≥ 2|C_{B_k}| gives ℓ1 ≥ 1 for every ψ. More precisely, ℓ1 ≥ 2(1 − |C_{B_k}|/|im M_m|).
 
-**Lemma R-tri** [new: a multi-step rank lower bound. Main Lemma 1 gives only the one-step upper bound, and Main:326 leaves many steps open].
+**Lemma R-tri** [new: a multi-step rank lower bound. Main Lemma 1 gives only the one-step rank upper bound. Main:326 leaves open the many-step entanglement-breaking question, which is a question about the channel, not about rank].
 - **Setting.** Take e = e_3 and R := R_m(e_3) = {i ∈ V : i + m e_3 ∉ V}. Use rows u_i(m) for i ∈ R and columns u_{i+me_3}(0). The column sites lie outside V and within distance m of V, so they lie in B_m.
 - **The polynomial.** u(m) = P_m(A)u(0) + Q_m(A)v(0), with P_0 = I, P_1 = A and P_{t+1} = AP_t + P_{t−1} over F_2. P_m has leading term A^m with coefficient 1, and its other terms have degree ≤ m − 2.
 - **Diagonal entries are 1.** Only A^m reaches distance m. The number of walks of length m from i + me_3 to i is 1, since every step must be −e_3.
@@ -167,6 +182,8 @@ W thus has content beyond the cone only for N > k.
 - Using √(R² − a) ≥ R − a/R for a ≤ R², with a/R = m²/(4R) ≤ 0.025:
 
   |R_m(e_3)| ≥ mπ(√(R² − m²/4) − 1)² ≥ mπ(R − 2)².
+
+  Here −1 replaces −√2/2. This gives a weaker bound, which is still valid.
 
 **Bound B-up.**
 - If y ∈ B_k, there is x with |x| ≤ R and |y − x|_2 ≤ |y − x|_1 ≤ k, so R < |y| ≤ R + k.
@@ -204,17 +221,18 @@ No result here is kernel-checked beyond the cited RegionTower step. The new resu
 
 - **The law-level obstruction for every ψ (L-obs with R-tri, R-low and B-up): NEW.**
   - Prior obstructions in the corpus are pointwise: GR:128, P3(b), and r5's R1/R2.
-  - The only T-level item in the corpus is the single C0 clamp example. No multi-step rank lower bound was found; Main:326 states the many-step case is not settled.
+  - The only T-level item in the corpus is the single C0 clamp example. No multi-step rank lower bound was found. Main:326 leaves the many-step entanglement-breaking question open; that is not a rank question.
 - **Cone ⇒ W(k, k, 0) and R-b: NEW as stated.** They are elementary.
 - **Part 1: ELABORATING.**
   - r5 Q4 traced cone sufficiency at site level and placed the E3 row outside its claim.
   - The r1-l8 AUDIT (WIP) traced the consumers to deep-cardinality invisibility.
   - This unit writes c′ for each clause and finds that the residual H-BD content (U* = {U1, U3a, U5a, U10a, U12g}) is consumed only by E3-cardinality uses (GR:589's holographic clause, Sub:268(i), ch18:178).
+  - For those uses N3 is necessary but not sufficient. REPORT-r5's E3-VOL record already shows the E3 cardinality reading contradicted by |C_V| alone under ledger (viii). The finding is ELABORATING on that record, not a resolution of it.
 
 ## Findings for a separate owner decision (not edited; §A.25, §A.27)
 
-1. The H-BD clauses at GR:130, :132–138, :144, :679, Sub:54–62, :262, :268(ii)–transfer, Meth:353 and the book mirrors can be stated in the exact collar form c′ with no loss to any identified consumer, except the three E3-coupled uses.
-2. GR:589 (U5a), Sub:268(ii) (U10a) and ch18:170 (U12g) carry H-BD only for the E3 cardinality reading. The resolution belongs with E3-VOL, which is deferred.
+1. The H-BD clauses at GR:130, :132–138, :144, :679, Sub:54–62, :262, :268(ii)–transfer, Meth:353 and the book mirrors can be stated in the exact collar form c′ with no loss to any identified consumer, except the three E3-coupled uses. Every non-E3 consumer meets the ELIMINATED condition.
+2. GR:589 (U5a), Sub:268(ii) (U10a) and ch18:170 (U12g), with U1 and U3a by inheritance, carry H-BD only for the E3 cardinality reading. For those uses N3 is necessary but not sufficient: by REPORT-r5's E3-VOL record, that reading is contradicted by |C_V| alone under ledger (viii), independently of B's thickness. The gap is conditional on that reading, and its resolution belongs with E3-VOL, which is deferred.
 3. ch07:46 and GR:144 describe the transition data as fixed "at leading order" by "the boundary modes — the degrees of freedom at the horizon itself", under H-BD. In φ_sel, H-BD fails (GR:128), and Part 2 shows that no fixed-thickness layer carries the law, even at law level, from m = 22 for one layer.
 4. GR:116's "within the interaction range of H_int" is carried forward from r5 §8 item 5.
 
