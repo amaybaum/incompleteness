@@ -1,8 +1,8 @@
-# #1556 STRING-2: execution report
+# #1556 STRING-2: execution report (r1)
 
 ## 0. Status, authorization, pins
 
-- **Stage.** Execution report for independent non-author result review, then the owner.
+- **Stage.** Execution report, revision r1. It applies the three nits of the independent result review of r0 at `7fc8d71d` (ACCEPT-WITH-NITS): the classification of the breather lines (§3.1, §3.2, §9, §10), the scope of the C2-Q verdict (§5), and the standing of Theorem M under branch B3 (§4, §11). It then goes to the owner.
   - Paper-only: source reading, hand evaluation and hand proof. No computation was run.
   - No Lean, manuscript, ledger, registry or premise change is made. Nothing is adopted.
 - **Plan.** PLAN.md and EVIDENCE.md rev2.1 at `28ddb10e`.
@@ -71,7 +71,7 @@
 | C3-Q-W2s, no signal | All time: every line sum 0, so u_{τ+2} = −u_τ | Holds (gaps 2 ≤ 3, unbounded) | **FRAGILE**: the one-unit line change +1 → 0 leaves a permanent hole and a gap of 4 > 3. Off-line neighbour and distant site: pass. Two-unit diagnostic (distant site, value 2): spreads at t = 1 | **No** (frozen) | RIGID | CONFINED-NOT-STRING (NO-DY1, FRAGILE, RIGID) |
 | C3-Q-W2s with UNIV-1's signal | All time: by hand (u_3, u_4) = −shift_{−1}(u_0, u_1), all values ternary; G is odd and the rule translation-invariant | **Fails**: at τ = 2 the active sublattice has zeros at 1 and 3, giving a gap of 6 > 3 | Not evaluated beyond the W2 base case | Yes: speed 1/3 | RIGID | CONFINED-NOT-STRING (NOT-SL, RIGID) |
 | C3-Q-W2f (finite W2 segment) | All time: frozen, period 4 (CP-1 KS5(c)) | Holds for segments of length ≥ 24 | Not evaluated | **No** | RIGID | CONFINED-NOT-STRING (NO-DY1, RIGID) |
-| C3-Q-P breather lines (new family, §3.2) | All time (periodic orbit plus the plane-sector lemma) | Holds (nonzero at every step, width ≤ 3, uniform along the line) | Not evaluated | **No** (uniform along the line, stationary) | RIGID (support in fixed columns of width ≤ 3) | CONFINED-NOT-STRING (NO-DY1, RIGID; ST2 not derived) |
+| C3-Q-P breather lines (§3.2) | All time (periodic orbit plus the plane-sector lemma) | Holds for members that are nonzero at every step and of width ≤ 3, for example (δ_0 − δ_1, δ_1 − δ_2). Fails for the (0, P) members, which pass through zero slices as W1's background does. (δ_0 + δ_1 + δ_2, shifted) spans four columns | Not evaluated | **No** (uniform along the line, stationary) | RIGID (support in fixed columns) | CONFINED-NOT-STRING (NO-DY1, RIGID; NOT-SL for the (0, P) members; ST2 not derived) |
 
 **DY2 for Q (R3-Q-DY2).**
 - No transversally transporting datum was found among the 15 listed data of CP-2 §3.
@@ -86,8 +86,13 @@
   - The lemma applies while values stay ternary.
 - **Reduction, hand proof.** For data on Π uniform along an in-plane axis e_2, the rule is y_{t+1}(k) = G(y_t(k−1) + y_t(k+1) + 2y_t(k)) − y_{t−1}(k), with k the coordinate along e_1.
 - **Breathers, hand evaluation (CP-2 §3).** Twelve of the 15 listed data are stationary periodic orbits of the reduced rule (period 4 or 6) and stay ternary. Example: (δ_0 − δ_1, δ_1 − δ_2), with orbit {0:1, 1:−1}, {1:1, 2:−1}, {0:−1, 1:1}, {1:−1, 2:1}, period 4.
-- **In Q these are infinite axis lines or two-line ribbons in a plane, confined for all time.** They extend the corpus's line-confined objects (UNIV-1 Lemma 2.2: single lines) to plane-sector ribbons. They are stationary across the line and carry no content along it.
-- **Class.** ELABORATING on UNIV-1 Lemma 2.2 at the level of confinement. It is a new family of native confined lines in Q, new to the corpus; no literature check was made.
+- **In Q these are infinite axis lines or ribbons in a plane, confined for all time.** They are stationary across the line and carry no content along it.
+- **Relation to known objects.**
+  - Lemma P is the proof of UNIV-1 Lemma 2.2 with "plane" in place of "line".
+  - The period-4 members are the G ≡ 0 regime, where y(t + 1) = −y(t − 1). They are the decoupled inertness of KS3 and UNIV-1's period-4 memory block and frozen line, and SK2 applies to them.
+  - The width-1 period-6 member (0, δ_0) is UNIV-1's W1 line background.
+  - Only the width-2 and width-3 ribbons oscillating as one block, (0, δ_0 + δ_1) and (0, δ_0 + δ_1 + δ_2), are new to the corpus. Like W1's background, they pass through zero slices, so they fail SL at r = 1 (§3.1).
+- **Class.** ELABORATING on UNIV-1 Lemma 2.2. No literature check was made.
 
 ### 3.3 U₂ (R3-U₂-DY2), on its parity-uniform backgrounds
 
@@ -126,7 +131,7 @@
 - **H-BG.** Every Q result holds at c = 2^15. At c = 0 confinement fails (KS5(d)).
 - **Mechanism label: CONFINED-NOT-STRING** (L0; rules Q at c = 2^15 and U₂; hypotheses H-R, H-BG; guard: outside linearity).
 - **Support levels.**
-  - Mathematical: consistent and productive for confinement, with new confined families.
+  - Mathematical: consistent and productive for confinement. The only family new to the corpus is the block-oscillating ribbons (§3.2).
   - Physical: plausible mechanism, not independently motivated.
   - Empirical: P4 and M-8-regime costs; no distinctive consequence observed.
 
@@ -134,14 +139,14 @@
 
 **Theorem M (hand proof).** Let E1 have d ≥ 2 and α a unit, with nonzero finitely supported data (class (F)). For every tube family of PLAN D4 there is a finite t with supp x(t) ⊄ N_r(γ_t). The family may be a graph over a fixed axis with |f_t(s+1) − f_t(s)|_∞ ≤ 1 and arbitrary time dependence, or translates of a closed rectangle.
 
-*Proof.* We use the landed Proposition (a) (light cone) and (b) (eventual growth). OI-STRING confirms both (A-a, A-b CONFIRMED), with c(u) = max_j |u_j|. Take γ_t a graph over the a_d-axis, transverse coordinate a_1.
+*Proof.* We use the landed Proposition (a) (light cone) and (b) (eventual growth), with c(u) = max_j |u_j|. OI-STRING also confirms both (A-a, A-b CONFIRMED), but the proof does not need that confirmation. Take γ_t a graph over the a_d-axis, transverse coordinate a_1.
 1. By (b) with u = ±e_1, there are a constant C and, for t > T* (the larger transient), points p, q ∈ supp x(t) with p_1 ≥ t − C and q_1 ≤ −(t − C).
 2. By (a) with u = e_1 ± e_d, p_1 ± p_d ≤ h_D(e_1 ± e_d) + t, so |p_d| ≤ K for a constant K. Likewise |q_d| ≤ K, using u = −e_1 ± e_d.
 3. A point a ∈ N_r(γ_t) lies within ℓ∞-distance r of a curve point (f_t(s′), s′) with |s′ − a_d| ≤ r. By the slope bound, |a_⊥ − f_t(a_d)|_∞ ≤ 2r.
 4. Hence p_1 − q_1 ≤ 4r + |f_t(p_d) − f_t(q_d)| ≤ 4r + 2K. This contradicts p_1 − q_1 ≥ 2t − 2C once t > max(T*, C + 2r + K).
 5. Graphs over another axis use a transverse direction in place of e_1. For translates of a rectangle, N_r(γ_0 + v) has bounded diameter while p_1 − q_1 grows without bound. ∎
 
-- **Layer.** Hand proof, from corpus inputs (landed record §5.2 (a), (b): paper proof, one review, preserved; OI-STRING's re-derivation, accepted, off `main`). Fixed tubes are the case γ_t = γ_0, consistent with P1.
+- **Layer.** Hand proof, from corpus inputs on `main` only: landed record §5.2 (a) and (b) (paper proof, one review, preserved). It therefore survives the B3 fallback. OI-STRING's re-derivation (accepted, off `main`) corroborates its inputs and is not a premise. Fixed tubes are the case γ_t = γ_0, consistent with P1.
 - **Classes (X) and (P_{L_z}): UNDETERMINED.**
   - Theorem M's step 1 needs (b), which the landed record states for class (F).
   - OI-STRING's Theorem 1 gives one advancing front for class (X), which a family moving at speed 1 can follow.
@@ -168,7 +173,7 @@
   - On the ray θ = π, c + v crosses q, so the representatives jump.
   - Site i = (−7, 0) has x = 0. Its neighbours are 0, 0 (along a_1), 64056 (at (−7,1)), 1480 (at (−7,−1)) and 0, 0 (along a_3). The sum is q.
   - So x(2)(i) = ⌊(q + 1)/3⌋ − 0 = 21845. The per-tick change is 21845 > q/8 = 8192, while every link difference of V there is ≤ 1480.
-  - **C2-Q is REJECTED**: Q acts on representatives, not on phases, so a vortex's unavoidable representative jump breaks A.
+  - **C2-Q is REJECTED for datum V.** Q acts on representatives, not on phases, and every configuration with nonzero winding has a representative jump on each encircling loop. That such a jump breaks A is shown here only for datum V.
 - **REPRESENTATIONAL.** KS10 shows the winding changes under k ↦ uk. H-PH fixes the identification by a readout choice (SM:811), not by a physical premise, so the flag applies to every C2 verdict.
 - **Label.** At L2, conditional on H-PH: REJECTED for C2-Q and for C2-E1 members (64, 1) and (64, 43); UNDETERMINED for the other C2-E1 members. Flag REPRESENTATIONAL. No EFFECTIVE-STRING. P6 is not reached, since no tension or density is derived.
 
@@ -220,7 +225,7 @@ No label is a statement about S1′ beyond these mechanisms, members and levels.
 | Flag | Finding |
 |---|---|
 | SK1 horizon | Every ST1 above is an all-time proof. W1's ST2 is UNDETERMINED |
-| SK2 inertness | W2, W2f, the breather lines and U₂'s bounded data are stationary or frozen (NO-DY1). DY2 by alternation in U₂ and Q is flagged and not credited |
+| SK2 inertness | W2, W2f, the breather lines and U₂'s bounded data are stationary or frozen (NO-DY1). The period-4 breather members are the decoupled G ≡ 0 regime (as KS3). DY2 by alternation in U₂ and Q is flagged and not credited |
 | SK3 tuning | Backgrounds, radii, data and routes were fixed in PLAN, CP-1 and CP-2. γ_0 is the curve carrying the stated data (R-γ0); no edge placement was used. Two choices were made at execution time and are disclosed: the step-3 list (DV-5) and the Π-C alignment (DV-7). W2 with signal fails SL at the committed r = 1 and would pass at r = 3; this is not used |
 | SK4 target-citing | C3's motivation does not imply confinement by itself. It depends on the linear finer response (MS3) |
 | SK5 representation | Confinement statements are invariant under site-uniform relabelling (Δ is preserved). C2 carries REPRESENTATIONAL |
@@ -232,11 +237,11 @@ No label is a statement about S1′ beyond these mechanisms, members and levels.
 
 - **Gem.** Several facts here are strictly stronger than those known before the argument, and they constrain S1′ for the named mechanisms:
   - Theorem M;
-  - Lemma P and the breather lines;
   - Lemma W, with the witnesses that the α = 1 and α = 3^{-1} members and Q leave admissibility at t = 2;
   - C4's spreading;
   - the inapplicability of the continuum citation to the lattice lift;
   - the two gaps in DY2 (§1).
+- **ELABORATING, not among the facts above.** Lemma P and the breather lines (§3.2), of which only the block-oscillating width-2 and width-3 ribbons are new to the corpus.
 - **§A.31 class.** NEW, reported to the owner. Novelty is "new to the corpus" only, since no literature check was made.
 - **Assumption-watch.**
   - (i) D4 places no time-continuity bound on tube families.
@@ -272,7 +277,7 @@ No label is a statement about S1′ beyond these mechanisms, members and levels.
 
 | Reference | Claim | Classification |
 |---|---|---|
-| OI-STRING report `c21bc3c3` (accepted, #1556 comment 7283687754) | B1, T_up = 2r + 2, Theorem 1, A-a/A-b confirmations used in §4 and §6 | Support off `main`, a gap. Closed by landing OI-STRING's report before this one; otherwise the affected verdicts narrow to branch B3 (landed record only) |
+| OI-STRING report `c21bc3c3` (accepted, #1556 comment 7283687754) | B1, T_up = 2r + 2, Theorem 1 (D10's bound in §1 and §7; C1's fixed-tube rejection in §6). Theorem M (§4) does not use it: it rests on the landed (a) and (b), on `main`, and survives the B3 fallback | Support off `main`, a gap. Closed by landing OI-STRING's report before this one; otherwise the affected verdicts narrow to branch B3 (landed record only) |
 | A5-PHYS report `5990f8fa` (under review) | P3 costs in §3.4 and §6 | Support off `main`, a gap. Otherwise these costs read "not assessed" |
 | CP-1 `4d9c0a0d`, CP-2 `10a29790` | Controls, commitments, list, reading | On this unit's branch; land with this report |
 | #1556 comments 7284223479 and 7284699050 | Authorization; reading | Owner decisions, quoted in §0 with their records (#1556 comments 7284223479 and 7284699050) |
