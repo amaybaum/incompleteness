@@ -1,4 +1,4 @@
-# COMP-2 under OI-COMP-1 (#1220): computational consequences of the A5-PHYS candidate dynamics, plan (rev 1)
+# COMP-2 under OI-COMP-1 (#1220): computational consequences of the A5-PHYS candidate dynamics, plan (rev 1.1)
 
 **Standing: WIP / UNVERIFIED. Planning record only; no argument has been run and no computation
 has been made.** An independent non-author review must accept this exact plan before any argument.
@@ -6,6 +6,8 @@ Execution, and any premise adoption, need separate owner approval (§A.50 items 
 here adopts, withdraws, weakens or strengthens a premise, or is proposed for the manuscripts.
 
 - **Revision.** Rev 1 answers the review of rev 0 at `7449e69e` (REVISE, items 1–6, nits, cuts).
+  Rev 1.1 applies the nits of the delta check of rev 1 at `91e143b1` and re-pins the A5-PHYS report
+  to revision 1.1 at `5990f8fa` (same first match).
 - **Authorization.** Owner `amaybaum`, 2026-11-30T15:08:10Z, recorded at #1220 comment 7282548981
   and #914 comment 7282543616, quoted in EVIDENCE.md E1: "COMP-2: Use candidate dynamics from
   A5-PHYS rather than independently introducing competing premises. Investigate their
@@ -89,7 +91,7 @@ G-LAB is a flag decided on outputs.
 | G-ENC | Any encoding outside ENC2 | IMP-ENC |
 | G-FF | Processing between reads beyond FF | IMP-FF |
 | G-SEL | A member, background or program family chosen because it computes the target, or constructed during COMP-2 | IMP-SEL |
-| G-LAB (flag, on outputs) | A verdict that changes between labellings in CK9's range with ENC2, BG2 and π transported | REPRESENTATIONAL |
+| G-LAB (flag, on outputs) | A verdict that changes between labellings in CK9's range with ENC2, BG2 and π transported. Every labelling in that range is a translation by some t, so π ∘ τ⁻¹ = π + (t mod 2), a fixed complement inside RD2, and G-LAB cannot fire | REPRESENTATIONAL |
 
 **Soundness (known answer, CK1).** With ENC2 and RD2 and any rule in `AFF_V`, the configuration at
 tick `t` is `Σ x_i m_i + c` over V, so every read bit is affine over GF(2) in `x` or constant,
@@ -113,8 +115,8 @@ operational realization.
 
 ## 4. Dependency on A5-PHYS (one-way)
 
-- **Pinned.** A5-PHYS plan r3.3 at `45cea5c4` and its execution report at `c36d498a` (under
-  independent review; off `main`). The report's outcome is support off `main` (§12): until it is
+- **Pinned.** A5-PHYS plan r3.3 at `45cea5c4` and its execution report, revision 1.1, at `5990f8fa`
+  (under independent review; off `main`). The report's outcome is support off `main` (§12): until it is
   accepted and on `main`, the headline is H-PENDING-A5 (§7.2) and every row is conditional.
 - **Direction.** No COMP-2 output is an input to A5-PHYS; computational capability is not a
   selection criterion for dynamics (§1).
@@ -130,10 +132,10 @@ Ladder (A5-PHYS §2): φ_F(u, v) = (v, F(v) − u) over the site group V of Main
 `LIN_V`: F additive (A5). `AFF_V`: F = A + b. `AFF_V^fix`: `AFF_V` with a fixed point of φ. `AFF_*`:
 affine after one site-uniform relabelling. `G`: any local F.
 
-| Id | Class | Status in the report (r0) | COMP-2 row |
+| Id | Class | Status in the report (revision 1.1) | COMP-2 row |
 |---|---|---|---|
-| W0 | `LIN_V` | scalar members rejected at M-8 (§5.1); multi-component members open (N-a) | class-wide (MS-a), expected CLOSED by CK1; M-lin and Main's A5 model appear only as diagnostic rows |
-| W1f, W1 | `AFF_V^fix`, `AFF_V` | as W0; ADMISSIBLE-WITH-COSTS pending N-a, N-c | class-wide, expected CLOSED by CK1 |
+| W0 | `LIN_V` | scalar-coupled members, affine offsets included, rejected at M-8 under H-bridge, (L0)–(L3) and (T) (§5.1); multi-component members open (N-a) | class-wide (MS-a) within §2.1's alphabets, expected CLOSED by CK1; M-lin and Main's A5 model appear only as diagnostic rows |
+| W1f, W1 | `AFF_V^fix`, `AFF_V` | as W0; ADMISSIBLE-WITH-COSTS pending N-a, N-c | class-wide within §2.1's alphabets, expected CLOSED by CK1 |
 | W4 (W3 merged) | `G`; W3 adds a lift posit not credited (h3), so its content at the rule level is W4's | R_q reproduces M-8 under H-R with flag MS3, "does not count for D3"; class open (N-b, N-c; N-d for W3) | per member; contains W0, so no class-wide statement |
 | X1 | `G` \ `AFF_*` | as W4, plus N-d | per member |
 
@@ -156,7 +158,7 @@ Failure of a decision control voids every verdict (P0).
 
 | Id | Kind | Object | Known answer |
 |---|---|---|---|
-| CK1 | decision; W0 reproduces O1 | M-lin (q = 2, d = 3); Main's A5 model (q = 2^16, α ≡ 3⁻¹); any rule in `AFF_V` with K ≥ 1; ENC2 any pair, RD2, any PROG2 program, any background | Every read bit affine in `x` or constant (§2.4). CLOSED. Agrees with Theorem L [W], not used |
+| CK1 | decision; W0 reproduces O1 | M-lin (q = 2, d = 3); Main's A5 model (q = 2^16, α ≡ 3⁻¹); any rule in `AFF_V` with K ≥ 1; ENC2 any pair, RD2, any PROG2 program, any background | Every read bit affine in `x` or constant (§2.4). CLOSED within §2.1's alphabets; an N-a resolution at odd q or on another site group is not covered. Agrees with Theorem L [W], not used |
 | CK2 | decision; affine | S1 (SM:240; affine, no fixed point) | Same substitution with a constant term. CLOSED |
 | CK3 | decision; positive control | Margolus billiard-ball CA, relative to its own postulates; ENC2 = particle presence, RD2 = occupancy, constants under PROG2. UNIV-1 [R-main] (`univ-1-20261119/checks/univ_checks.py`) verifies the interaction gate (A∧B at an output cell) and fan-out as presence of (A, A, ¬A) at output cells with constant B = 1; it does not verify consumption of the copies by further gates | Gate [R-main]. FO2 and CMP2 are known from conservative logic (Fredkin–Toffoli 1982; Margolus 1984) [L] and are constructed exactly at Stage 2. Expected NATIVE-AND relative to the model. Gate failure: VOID. If FO2 or CMP2 is not constructed within §9's bound, P2 is not printed for any member and nothing else is voided |
 | CK4 | decision; readout relocation | `L_{q,1}` at q = 4 and q = 2^16, inputs at two neighbours of a cell `k`, `s0 = 0`, `s1 = 1`, background 0, tick 1 | Cell `k` holds `x1 + x2`. Mod 2 gives XOR (affine); the second bit gives AND. CLOSED under RD2; IMP-RD for the second bit |
@@ -198,10 +200,10 @@ printed as unresolved, with no impossibility stated.
 | A5-PHYS outcome | COMP-2 headline |
 |---|---|
 | not yet accepted, or D0 | H-PENDING-A5: the per-row table, each row conditional on its candidate surviving A5-PHYS |
-| D1 (the report's first match, nodes N-a to N-d) | H-SPLIT, listing for each reachable resolution: (i) N-a and N-c positive, N-b negative: D3 through W1f or W1 → H-CLOSED; (ii) N-b and N-c positive (with N-d for X1, W3): D3 through W4 or X1 → the rows of the MS-c member that resolves N-b if it counts, otherwise H-OPEN-NONAFFINE; (iii) N-a and N-b both positive: D3 with W4 as most basic qualifying weakening → as (ii), W1 rows beneath; (iv) N-c negative, or N-a and N-b negative: D4 → H-CONDITIONAL. D2 is unreachable (report §6) |
+| D1 (the report's first match, nodes N-a to N-d) | H-SPLIT, listing for each reachable resolution: each keyed to the class of the member that carries M, not to the class D3 names (under A5-PHYS's most-basic rule a positive N-a member also makes W4 qualify): (i) N-a and N-c positive, N-b negative: the carrier is linear → H-CLOSED (CK1, within §2.1's alphabets); (ii) N-b and N-c positive (with N-d for X1, W3): the carrier is non-affine → the rows of the MS-c member that resolves N-b if it counts, otherwise H-OPEN-NONAFFINE; (iii) N-a and N-b both positive: one headline per carrier, as (i) and (ii); (iv) N-c negative, or N-a and N-b negative: D4 → H-CONDITIONAL. D2 is unreachable (report §6) |
 | D2 | H-CLOSED (with scope `LIN_*`, H-CLOSED if the labels lie in CK9's range, otherwise H-SPLIT) |
-| D3 through W1f or W1 | H-CLOSED: O1 stands under the justified dynamics; a protocol reaching TGT-AND on it is an interface import or rests on a Layer-0 revision (§A.29) |
-| D3 through W4, W3 or X1 | the MS-c rows if any; otherwise H-OPEN-NONAFFINE: "the justified class admits non-affine members; native computation at physical selection needs a member selection A5-PHYS does not make", with MS-b and IMP-SEL rows beneath |
+| D3 with a linear or affine carrier of M | H-CLOSED: O1 stands under the justified dynamics; a protocol reaching TGT-AND on it is an interface import or rests on a Layer-0 revision (§A.29) |
+| D3 with a non-affine carrier of M | the MS-c rows if any; otherwise H-OPEN-NONAFFINE: "the justified class admits non-affine members; native computation at physical selection needs a member selection A5-PHYS does not make", with MS-b and IMP-SEL rows beneath |
 | D4 | H-CONDITIONAL: the per-row table, ADMISSIBLE-WITH-COSTS candidates with costs, EXCLUDED as diagnostics |
 
 Every headline carries "instance supplied externally (IS-1)", the C1b and C4 statuses, and the
@@ -233,9 +235,10 @@ AND lacks independent physical motivation.
   CMP2 constructed exactly) and CK8 first. Then for Q and any MS-c member: TGT-0 over input pairs
   at separation at most 4, ticks at most 8, ENC2 pairs from {c, c ± 1, c ± 2}, empty program; FO2
   and CMP2 over the empty program, single-cell constants, and the gadget families declared in
-  UNIV-1 and UNIV-2 [R-main], with no new family; horizon at most 16. Exact integer arithmetic on
+  UNIV-1 and UNIV-2 [R-main], with no new family; horizon T at most 16. Exact integer arithmetic on
   ℤ³ via a periodic box of side L ≥ 2(T + r) + 1, with r the radius of the initial support about
-  its centre, so no light cone wraps (L ≥ 21 at T = 8, r = 2); each run repeated and
+  its centre (for FO2 and CMP2, the gadget's radius), so no light cone wraps: L ≥ 21 for TGT-0
+  (T = 8, r = 2), and L ≥ 2(16 + r) + 1 for the FO2 and CMP2 searches to horizon 16; each run repeated and
   replay-matched elementwise (§A.26 item 3), and once at L + 2 to check the no-wrap claim. Budget:
   one CI job of at most 30 minutes or a local run of at most 10 minutes (§A.40). Results land with
   a recipe (§A.42 item 1).
@@ -264,8 +267,10 @@ non-affinity (REG). Otherwise record-only.
 
 ## 11. Disclosure: known and expected outcomes
 
-- **W0, W1f, W1:** P1 CLOSED by CK1, class-wide, whatever N-a's resolution. Known answers; not
-  findings. M-lin and Main's A5 model are rejected at M-8 (report §5.1) and appear only as
+- **W0, W1f, W1:** P1 CLOSED by CK1, class-wide within §2.1's alphabets, whatever N-a's resolution
+  there. Known answers; not
+  findings. M-lin and Main's A5 model are rejected at M-8 under H-bridge, (L0)–(L3) and (T)
+  (report §5.1) and appear only as
   diagnostic rows.
 - **Q, one step (known answer by substitution in UNIV-1 Lemma 2.1 [W, EC D1], about c = 2^15,
   |y| < 2^15).** With `s0 = c`, `s1 = c + 1` and inputs at `e1` and `e2`, each common neighbour
@@ -286,7 +291,7 @@ non-affinity (REG). Otherwise record-only.
 ## 12. Off-`main` trace (§A.42 item 8)
 
 EVIDENCE E5. COMP-IFACE-1 (`475225c8`) and A5-PHYS r3.3 (`45cea5c4`) are provenance. The A5-PHYS
-report (`c36d498a`, under review) is support off `main` for BG2, REG, rejections, MS3 and D1: a gap,
+report (revision 1.1, `5990f8fa`, under review) is support off `main` for BG2, REG, rejections, MS3 and D1: a gap,
 closed by the accepted report landing on `main` no later than COMP-2's result, or COMP-2 lands with
 H-PENDING-A5 and no claim resting on it. RECFORM is provenance.
 

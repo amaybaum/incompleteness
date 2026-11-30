@@ -1,4 +1,4 @@
-# COMP-2 under OI-COMP-1 (#1220): evidence review for the plan (rev 1)
+# COMP-2 under OI-COMP-1 (#1220): evidence review for the plan (rev 1.1)
 
 **Standing.** The evidence review beside `PLAN.md`. Paper-only: it makes no argument and runs no
 computation. It records what the plan may cite, where each source is and how strongly it supports
@@ -7,7 +7,8 @@ what the plan uses it for. A drafting-agent record; nothing in it is established
 
 **Revision.** Rev 1 answers the review of rev 0 at `7449e69e`: E3 is re-pinned to A5-PHYS plan
 r3.3 and its report; E2 is shortened; E4 adds UNIV-1 Lemma 2.1's use in PLAN §11; E5's rows follow
-the re-pin; F5 is updated; F7 is new.
+the re-pin; F5 is updated; F7 is new. Rev 1.1 re-pins the A5-PHYS report to revision 1.1 at
+`5990f8fa` (E3, E5) and records its scope for the §5.1 rejection.
 
 - **Pin.** `main` = `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Every `file:line` is read at the pin.
   The lines of `papers/SM.md` cited here (240, 294, 298) are unchanged from A5-PHYS's base
@@ -74,9 +75,10 @@ the re-pin; F5 is updated; F7 is new.
     r3.3 adds the definition of an admissible extension (one stated formula per class, reducing to
     the rule mod q on the declared representatives, (h3) applying; the declared extension,
     background and small parameter are not (a3)/(b3) variants) and the M-11 uncertainty rule.
-  - Execution report r0 at `c36d498a1e87c2ff747feb2395679dee40816976` (parent `45cea5c4`):
-    "Awaiting independent review" (commit message); its standing line reads "Model-written paper
-    derivation awaiting independent non-author result review".
+  - Execution report, revision 1.1, at `5990f8fa` (parent `3185d86b`, revision 1, which answers
+    the independent result review of r0 at `c36d498a`; revision 1.1 applies the delta-check nits).
+    The first match is unchanged from r0. Its standing line reads "Model-written paper derivation
+    awaiting independent non-author result review".
 - **Standing.** #1049 comment 7282173659 (owner, 2026-11-30T14:55:26Z) approves execution under
   the accepted plan `245bdbdf` after a targeted amendment and re-review; #1049 comment 7282352470
   records the rulings r3.1 implements. r3.3's revision line cites "the acceptance of r3.2 at
@@ -90,8 +92,11 @@ the re-pin; F5 is updated; F7 is new.
     background, and inverse wavelength"; for W0, W1f, W1 the integer lift, background "any".
   - §4 disclosure: "The mid-alphabet background was chosen knowing UNIV-1's marker AW-UNIV-1: Q's
     vacuum at 0 is explosive, and its mid-alphabet background is exactly RZ." (PLAN SK2.)
-  - §5.1: every scalar-coupled linear member (coupling α·I) has an exponentially unstable real lift
-    at d ≥ 2 and is rejected at M-8; this covers M-lin and Main's A5 model. Multi-component members
+  - §5.1: under H-bridge, the formalization (L0)–(L3) of a leading-order description and
+    translation invariance (T), every scalar-coupled member (coupling α·I), affine offsets
+    included, has at d ≥ 2 a leading-order lift that is unstable at long wavelength or not
+    massless, or none at all (α ≡ 3⁻¹ mod 2^16; α ≡ q/2), and is rejected at M-8 under those
+    conditions; this covers M-lin and Main's A5 model. Multi-component members
     with integer matrix couplings are open (N-a); W0, W1f, W1 are not EXCLUDED.
   - §5.4 and §7: R_q about c reproduces M-8 at leading order (wave equation, speed 1/√3) under H-R,
     in the regime where the rounding is a bounded perturbation; MS3 flag raised (provenance as a
@@ -122,7 +127,7 @@ the re-pin; F5 is updated; F7 is new.
 |---|---|---|
 | COMP-IFACE-1 rev 3, `475225c8`, PR #1668 | Definitions of PLAN §1–§3 | Provenance: restated in full; no conclusion used as a premise |
 | A5-PHYS plan and evidence r3.3, `45cea5c4` | Ladder, candidates, H-bridge and admissible extension (PLAN §5) | Provenance: restated |
-| A5-PHYS report r0, `c36d498a` (under review) | BG2, REG's ε, rejected members, MS3, D1 and N-a to N-d, support levels (PLAN §4, §5, §7.2, §11) | Support off `main`: a gap. Closed by the accepted report landing on `main` no later than COMP-2's result; otherwise COMP-2 lands with H-PENDING-A5 and no claim resting on the report |
+| A5-PHYS report revision 1.1, `5990f8fa` (under review; r0 `c36d498a` and revision 1 `3185d86b` provenance) | BG2, REG's ε, rejected members, MS3, D1 and N-a to N-d, support levels (PLAN §4, §5, §7.2, §11) | Support off `main`: a gap. Closed by the accepted report landing on `main` no later than COMP-2's result; otherwise COMP-2 lands with H-PENDING-A5 and no claim resting on the report |
 | RECFORM (#914; PR #1662), RECFORM-2 (PR #1673) | C1b, C4 statuses | Provenance |
 | UNIV-1, UNIV-2 review comments (PR #1432, #1444) | Review standing in E4 | Provenance; records on `main` |
 | Owner decisions on #1220, #914, #1049 | Authorization; A5-PHYS standing | [Iss], quoted with author and time (§A.42 item 7) |
