@@ -1,10 +1,12 @@
-# AOP-INTERFACE-2 under #914: evidence for the plan (rev1)
+# AOP-INTERFACE-2 under #914: evidence for the plan (rev2)
 
-`D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Kernel identifiers were confirmed present by name under `verification/lean-mathlib/OIBridge/` at `D`; no Lean build was run. Nothing here is a result. rev1 revises rev0 at `0e2cdf38` (PR #1682).
+`D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Kernel identifiers were confirmed present by name under `verification/lean-mathlib/OIBridge/` at `D`; no Lean build was run. Nothing here is a result. rev2 revises rev1 at `e48deb16` (PR #1682), which revised rev0 at `0e2cdf38`.
 
 ## 1. Inputs off `main` (provenance only; no definition or verdict rests on them)
 
-**AOP-KIN r1** (#914). Report at `442fca84dbba22b142744d4e9301a6b4c3053b93` on `research/aop-kin-914-20261130`, guiding draft PR #1678. Self-described as "awaiting independent non-author review". It motivates this unit through four findings:
+**AOP-KIN r1** (#914). Report at `442fca84dbba22b142744d4e9301a6b4c3053b93` on `research/aop-kin-914-20261130`, guiding draft PR #1678. The owner accepted it: [#914 c.7284442008](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7284442008), posted 2026-11-30T16:18:04Z, quotes the owner (`amaybaum`, coordinating session): "AOP-KIN: Accept the result at `442fca84` with the QM-SELECTED-MODULO verdict and all documented qualifications. Do not adopt FP-4." FP-4 is not adopted. The report is off `main`, so here it is provenance only.
+
+It motivates this unit through four findings:
 - FP-4 scored NOT-INDEPENDENT and ABSENT-AT-BOUND;
 - the Masanes–Müller set selects only modulo FP-4;
 - DIM-1 uses FP-4 through `maxCone`;
@@ -23,7 +25,7 @@ If either report lands on `main`, its row in PLAN §10 is reclassified, and any 
 | B-DIM | `three_of_nativeGate` (CompositeDimension.lean:2748) consumes `NativeGate` (line 218), whose `posFwd`/`posInv` and `Entangling` use `maxCone` (line 186), the cone nonnegative on products of all affine effects of the body | round-dim-1 result | kernel, conditional |
 | B-EFF | `maxConeOf_sharpFamily` (EffectSpace.lean:549) needs only `0 < d`. OG-1's four hypotheses make the sharp family available (`sharpFamily_subset_avail`, :374; `cone_of_orbit`, :560). With `EffectsOn`, the available family's cone equals `maxCone` (`maxConeOf_avail_eq`, :572). Full effects also need the unit and `MixingClosed` (`fullEffects_subset_avail`, :718). The sharp family with the unit satisfies the four, is not mixing-closed and is not full (`not_fullEffects_of_orbit`, :762) | round-eff-1-effect-space/result.md | kernel, conditional |
 | B-BRIDGE | `nativeGate_of_cone_eq` and `entangling_of_cone_eq` (K1Bridge §B) need only the cone equality. `three_of_nativeGateOf` (K1Bridge.lean:138) replaces full effect availability with `EffectsOn` and OG-1's four. Control: the one-axis family fails (`cone_eq_fails_axis`, :157) | round-k1-bridge-1-effect-availability/result.md | kernel, conditional |
-| B-DENSE | Under a dense boundary orbit, the available family determines `maxCone` (`maxConeOf_avail_eq_of_dense`, DenseOrbit.lean:243), and the selectors follow (`three_of_nativeGateOf_dense`, :307). A countable family suffices at $d=3$ (`countable_seedOrbit_cone`). Specific effects still need exact transitivity | round-ktrans-dense-1/result.md | kernel, conditional |
+| B-DENSE | Under a dense boundary orbit, the available family determines `maxCone` (`maxConeOf_avail_eq_of_dense`, DenseOrbit.lean:243), and the selectors follow (`three_of_nativeGateOf_dense`, :307). A countable family suffices at $d=3$ (`countable_seedOrbit_cone`). These are in orbit form; specific effects still need exact transitivity | round-ktrans-dense-1/result.md | kernel, conditional |
 | B-OG | `SeedOrbitAvailable` (OrbitGeneration.lean:74). Drive ⇏ Trans (`not_boundaryTransitive_flow`, :620). Finite orbits admit no drive (`isEmpty_drivability_of_finite_orbits`, OrbitNormalization.lean:124) | round-og-1-orbit-generation/result.md | kernel, conditional |
 | B-CEIL | The stated access generates `permTheory`: no quarter phase (`permTheory_phase_ceiling`, FrozenSourcing.lean:106), no dense control (:187); `frozen_sourcing_verdict` (:318). The monomial class cannot supply `rot` (`substratumGen_not_control`, StructuralClosure.lean:330). A rule change alone cannot (`obsTheory_rule_independent`, SubstratumInterfaceAudit.lean:780). #914 rows 8, 9: status I | kernel; #914 matrix | kernel |
 | B-MAIN | Within complex kinematics taken as given: available families are exactly the Kraus instruments iff (i)–(v) hold, with readout rule (e) (`readout_is_localLuders`, OperationalAssembly.lean:658); sufficiency is `exactAll_of_physical_general` (GeneralCarrier.lean:93); (iv) is full unitary control; "No rule imposes positivity or trace preservation" (Main:574) | Main:574; `five_way_minimality` | kernel, conditional on kinematics |
@@ -49,8 +51,8 @@ If either report lands on `main`, its row in PLAN §10 is reclassified, and any 
 
 ## 4. Readings used by the plan (inputs, not results)
 
-- **FP-4 is a relation between preparations and effects.** On a simplex or a polytope it can hold with a trivial reversible group (C-BIT, C-GBIT, C-CLASS). This is why label 2 carries a triviality guard, and why Q-RED asks about Σ_MM, whose member MM-4 supplies a group.
-- **The decomposition (PLAN §2).** For convex $E_M$, FP-4 is equivalent to exact coverage of the extreme effects, and FP-4-cl to coverage in the closure. On the ball, the conic form is W-CONE. All three are textbook facts, checked in S1.
+- **FP-4 is a relation between preparations and effects.** On a simplex or a polytope it can hold with a trivial reversible group (C-BIT, C-GBIT, C-CLASS). This is why applicability requires the triviality guard and the selection's other members on the mapped state space, and why Q-RED asks about Σ_MM, whose member MM-4 supplies a group.
+- **The decomposition (PLAN §2).** For convex $E_M$, FP-4 is equivalent to exact coverage of the extreme effects, and FP-4-cl to coverage in the closure. On the ball, the conic form is W-CONE, and dense sharp coverage suffices for it. All four are textbook or elementary facts, checked in S1.
 - **IM-ORB and OG-1.** IM-ORB's form supplies `SeedOrbitAvailable`. Under the stated access, `G_avail` is capped by B-CEIL.
 - **Read resolution.** An effect whose outcome needs read resolution finer than the stated readout carries that resolution as a named assumption.
 
@@ -59,18 +61,18 @@ If either report lands on `main`, its row in PLAN §10 is reclassified, and any 
 | Source | Use |
 |---|---|
 | Masanes, Müller, arXiv:1004.1483, NJP 13, 063001 (2011) [R] | Requirements 1–5 (MM-1 to MM-5); §II framework and no-signalling; uses of Requirement 5 (Q-SURV, Q-RED) |
-| Hardy, quant-ph/0101012 [R] | FP-1 (Axiom 1); whether all effects are assumed |
-| Barrett, quant-ph/0508211 [R] | FP-1, FP-3 framework; gbit (C-GBIT) |
+| Barrett, quant-ph/0508211 [R] | FP-1 (§II), FP-3 framework; gbit (C-GBIT) |
+| Hardy, quant-ph/0101012 [R] | whether all effects are assumed |
 | Chiribella, D'Ariano, Perinotti, arXiv:1011.6451 [R] and PRA 81, 062348 (2010) [M] | FP-5 (Axiom 1); Σ_CDP members; whether no-restriction is assumed |
 | Janotta, Hinrichsen, arXiv:1402.6562 [R]; Plávala, arXiv:2103.07469 [R] | FP-4 statement; its status |
 | Janotta, Lal, PRA 87, 052131 (2013) [M] | GPTs without no-restriction; restricted effect sets |
 | Müller, Ududec, arXiv:1110.3516 [R] | effects defined as the whole dual cone (an FP-4 use) |
 | Ozawa, J. Math. Phys. 25, 79 (1984) [M]; von Neumann measurement model [M] | [CMP] every instrument has a measurement model (C-QM) |
 | Landauer (1961); Bennett, physics/0210005 [R] | records and irreversibility (IM-REC motivation) |
-| Minkowski / Krein–Milman in finite dimension; cone duality [O] | PLAN §2 items (a)–(c) |
+| Minkowski / Krein–Milman in finite dimension; cone duality [O] | PLAN §2 items (a)–(d) |
 
 ***
 
 ## 6. §A.42 item 8 trace of the plan's references
 
-As in PLAN §10. The plan makes no claim. Off-`main` items (rev0 at `0e2cdf38`, AOP-KIN r1, COMP-2 r1, PRs #1678 and #1682) are provenance only. Every definition, baseline, control and preserved result the plan uses is on `main` at `D`, or is external literature to be confirmed as marked.
+As in PLAN §10. The plan makes no claim. Off-`main` items (rev0 at `0e2cdf38`, rev1 at `e48deb16`, AOP-KIN r1, COMP-2 r1, PRs #1678 and #1682) are provenance only. Every definition, baseline, control and preserved result the plan uses is on `main` at `D`, or is external literature to be confirmed as marked.
