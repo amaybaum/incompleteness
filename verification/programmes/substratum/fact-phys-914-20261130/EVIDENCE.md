@@ -1,8 +1,8 @@
-# FACT-PHYS under #914: evidence review for the plan (rev 1.1)
+# FACT-PHYS under #914: evidence review for the plan (rev 1.2)
 
 ## Status
 
-- **What this is.** The source reading behind PLAN.md (rev 1.1). rev 1.1 changes only the literature table's reference to the dropped bounded-range equivalence. rev 1 adds the consumers and kernel modules named by the independent review of rev 0 (commit `ace95e66`) and corrects the classification of two references in §6. Model-written, paper-only. It classifies nothing and contains no argument or result; where it lists components or consumers, that is a starting reading for Stage 1, not a classification.
+- **What this is.** The source reading behind PLAN.md (rev 1.2). rev 1.1 changed only the literature table's reference to the dropped bounded-range equivalence; rev 1.2 changes only this status line. rev 1 adds the consumers and kernel modules named by the independent review of rev 0 (commit `ace95e66`) and corrects the classification of two references in §6. Model-written, paper-only. It classifies nothing and contains no argument or result; where it lists components or consumers, that is a starting reading for Stage 1, not a classification.
 - **Pin.** `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Line numbers are at this commit.
 - **Method.** Corpus search of `papers/`, `book/`, `verification/` (including `lean-mathlib`) and `tools/` for "site factori", "(viii)", "product of local", "site set", "tensor product structure", "factorization", "identification", and for the external names of §5; reading of the hits listed below; reading of #914 comments 7279708462 and 7282543616, #903, and the description of the merged #851. No computation, build, edit or write.
 
