@@ -1,6 +1,12 @@
-# COMP-2 under OI-COMP-1 (#1220): computational consequences of the A5-PHYS candidate dynamics, report r0
+# COMP-2 under OI-COMP-1 (#1220): computational consequences of the A5-PHYS candidate dynamics, report r1
 
 **Standing: WIP / UNVERIFIED. Model-written paper execution of Stage 1, awaiting independent non-author result review (plan §9 Stage 4).** Source reading and hand algebra only. Stage 2 was not run (§7, deviation D1). No Lean build, no manuscript, premise or registry change. Nothing is adopted; no candidate is treated as physically established.
+
+**Revision r1.** Answers the result review of r0 at `4f58d463` (REVISE, one point, and nits): REG's
+scope is stated as amplitude in range, wavelength outside it (§0, §3, §4, §6); the
+second-difference identity is recorded as the proof that the rounding term sets the bit (§3);
+AW-COMP2-1 is scoped to R_q with its two assumptions (§3); §0's status line, §2's subtracted term,
+the FO2 wording and CK2′'s worked step are corrected (nits). Nothing else changes.
 
 - **Plan.** PLAN.md and EVIDENCE.md rev 1.1 at `18ef7dc8` on `research/comp2-1220-20261130` (PLAN sha256 `e3f7b78b9739fb523d89bd701eb91d5688f4d92f5d6c2a4d3856b3e6b5697593`, EVIDENCE sha256 `8dab7aab7717614b74d62a219df20a637a58523c71c95e4ea91074c1383e0909`). Base `main` = `dac20314b45e5470e736f2ffa21fc9207cc31bb3`.
 - **Authorization.** #1220 comment 7283688456 (2026-11-30T15:50:42Z) records the owner's decision (`amaybaum`, coordinating session, 2026-11-30), quoted: "Confirmed. Increase the execution cap from five to eight lanes and authorize all five new investigations, with the STRING-2 qualification below." and "All previously stated scientific qualifications and procedural deviations remain recorded. No physical premise is adopted through these acceptances." The record states: "Execution approved under plan rev1.1 at `18ef7dc8` (research/comp2-1220-20261130), lane 5."
@@ -17,20 +23,21 @@ No expected outcome is part of the link.
 
 ## 0. Outcome
 
-- **Status under the plan's rule: VOID pending one owner decision (CK2).**
+- **Status under the plan's rule: blocked / conditional pending the owner's decision on CK2′ (§A.41).**
   - CK2's object, S1 (SM:240), is defined over ℤ/5. Plan §2.1 puts odd q out of scope because RD2 has no instance there, so CK2 cannot be applied.
   - It did not fail. Under §A.41, however, a check that cannot apply blocks until the owner approves a replacement that establishes the same requirement directly.
   - A replacement is proposed (§1, CK2′). Every row below is printed **conditional on that approval**, not as a verdict.
 - **Stage 2 not run.** The approval does not name Stage 2, which plan §9 and §14 require for any computation (deviation D1). CK3's FO2 and CMP2 constructions and all searches on Q are therefore not made. P2 is not printed for any member, as CK3's own provision requires.
 - **Rows (conditional).**
   - W0, W1f, W1: CLOSED within §2.1's alphabets (CK1).
-  - Q (W4, X1; MS-b; MS3 flag): GATE-ONLY, at the level of mathematical possibility on a record-named member. The first missing requirement is FO2, not established because Stage 2 was not run.
+  - Q (W4, X1; MS-b; MS3 flag): GATE-ONLY, at the level of mathematical possibility on a record-named member. FO2 not established (Stage 2 not run).
   - MS-c: empty.
 - **Headline: H-PENDING-A5.** The A5-PHYS report is accepted but not on `main` (plan §4). Once it is on `main`, its D1 gives H-SPLIT (§5).
 - **Finding (REG, §3) [P-here].** Take Q about c = 2^15, with two inputs encoded as (c, c + A), 1 ≤ A < 2^14, and the one-step RD2 read at a common neighbour of the two inputs.
   - The read is non-affine iff 3 ∤ A.
-  - The non-affine bit is set wholly by the rounding term that the leading-order (M-8) description drops.
-  - So gate-level non-affinity coexists with A5-PHYS's M-8 regime at every such amplitude, but only at a read resolution finer than that regime's description. This is recorded as marker AW-COMP2-1.
+  - The non-affine bit is set wholly by the rounding term: in the second difference f(1,1) − 2f(1,0) = r(2A) − 2r(A) the linear parts cancel.
+  - Scope: amplitude in range, wavelength outside it. The amplitude A can lie in M-8's amplitude range (ε = 1/A small), but the inputs are single-site and the read is after one tick, the shortest wavelength there is, so M-8's long-wavelength condition is not met. The result does not place non-affinity inside the M-8 regime.
+  - Recorded as marker AW-COMP2-1, scoped to R_q and resting on unit read resolution and single-site encoding.
 - **Productivity:** gem by G3, thin (§6). Correctness bands unchanged (§A.23).
 
 ## 1. Controls (Stage 1; paper)
@@ -39,7 +46,7 @@ No expected outcome is part of the link.
 |---|---|---|---|
 | CK1 | Every RD2 read under any rule in `AFF_V`, V = (ℤ/2^k)^K, is affine in `x` or constant | By substitution. ENC2 gives z₀ = z_b + Σ_i x_i (s1 − s0) e_i, with z_b independent of `x` (background, `s0` placements, any PROG2 program). For φ(z) = Mz + β, φ^t(z₀) = M^t z_b + β_t + Σ_i x_i M^t (s1 − s0) e_i. Each component is Σ_i x_i m_i + const in ℤ/2^k. Reduction mod 2 is a ring homomorphism, so the read bit is Σ_i x_i (m_i mod 2) + const over GF(2). A majority over repetitions with an `x`-independent random background returns an affine function or a constant. Green, within §2.1's alphabets | [P-here] by definition; agrees with UNIV-1 Theorem L [W], which is not used |
 | CK2 | S1 (SM:240) CLOSED | **Not applicable.** S1 is the ring rule x_i(t+1) = x_{i−1} + x_{i+1} + 1 − x_i(t−1) over ℤ/5. ℤ/5 has no homomorphism onto ℤ/2, so RD2 has no instance and the known answer cannot be evaluated. Not passed, not failed | SM:240 |
-| CK2′ (proposed, not run) | The same formula on a ring of N sites over ℤ/2, N odd | A fixed state needs 2x_i − x_{i−1} − x_{i+1} = 1 at every site; summing gives 0 ≡ N (mod 2), which is false. So the rule is affine with no fixed point, in `AFF_V` \ `LIN_*^site` by SM:240's own argument. Expected CLOSED by CK1's substitution. Awaits owner approval under §A.41 (Q2) | — |
+| CK2′ (proposed, not run) | The same formula on a ring of N sites over ℤ/2, N odd | One step at N = 3 (sites 1, 2, 3; over ℤ/2, −x = x): x_1(t+1) = x_3(t) + x_2(t) + 1 + x_1(t−1), x_2(t+1) = x_1(t) + x_3(t) + 1 + x_2(t−1), x_3(t+1) = x_2(t) + x_1(t) + 1 + x_3(t−1); in phase-space form φ(u, v) = (v, Av + u + 𝟙) with A the ring adjacency and constant term 𝟙 = (1, 1, 1). From (u, v) = (0, 0) one step gives (0, 𝟙), so the zero state is not fixed. A fixed state needs 2x_i − x_{i−1} − x_{i+1} = 1 at every site; summing gives 0 ≡ N (mod 2), which is false. So the rule is affine with no fixed point, in `AFF_V` \ `LIN_*^site` by SM:240's own argument. Expected CLOSED by CK1's substitution. Awaits owner approval under §A.41 (Q2) | — |
 | CK3 | Billiard-ball CA: gate, FO2 and CMP2 | Gate (A∧B at an output cell) and fan-out as presence of (A, A, ¬A) at output cells with constant B = 1: green, as verified in UNIV-1 [R-main] (`checks_F`, review ACCEPT WITH NITS). FO2 and CMP2 not constructed (Stage 2 not run). By CK3's provision, P2 is not printed for any member and nothing else is voided | [R-main]; [L] |
 | CK4 | `L_{q,1}`, inputs at two neighbours of `k`, tick 1 | x_k(1) = x1 + x2 − x_k(−1) = x1 + x2 ∈ {0, 1, 2}, since the other neighbours and the previous slice are 0. Mod 2 gives x1 ⊕ x2, affine: CLOSED under RD2. The second bit is 1 iff the sum is 2, i.e. AND: IMP-RD by G-RD. Green at q = 4 and q = 2^16 | [P-here] |
 | CK5 | Ancilla preset to x1 ∧ x2 | G-PREP classifies it IMP-PREP: green | definition |
@@ -57,13 +64,13 @@ No expected outcome is part of the link.
 | W0 (`LIN_V`), class-wide within §2.1 | MS-a | P1 CLOSED (CK1), whatever N-a's resolution in §2.1's alphabets. An N-a resolution at odd q or on another site group is not covered | — |
 | W1f (`AFF_V^fix`), W1 (`AFF_V`), class-wide within §2.1 | MS-a | P1 CLOSED (CK1) | — |
 | M-lin; Main's A5 model (q = 2^16, α ≡ 3⁻¹) | Diagnostic: rejected at M-8 under H-bridge, (L0)–(L3) and (T) (A5-PHYS report §5.1) | P1 CLOSED (CK1) | diagnostic only |
-| W4, X1 (W3 merged): Q = R_{2^16} on ℤ³ | MS-b (SM:294; Main:738 (v)) | P3 GATE-ONLY; first missing requirement FO2, not established (Stage 2 not run) | Mathematical possibility on a record-named member; flag MS3 (A5-PHYS: "does not count for D3"); SK3: not a finding |
+| W4, X1 (W3 merged): Q = R_{2^16} on ℤ³ | MS-b (SM:294; Main:738 (v)) | P3 GATE-ONLY; FO2 not established (Stage 2 not run) | Mathematical possibility on a record-named member; flag MS3 (A5-PHYS: "does not count for D3"); SK3: not a finding |
 | W4, X1: MS-c | None. No member counts toward A5-PHYS's first match (R_q carries MS3) | — | — |
 
 **Q, TGT-0 (the known answer of plan §11, checked).**
 - **Reduction.** Q about c = 2^15 is exactly RZ for |y| < 2^15 (UNIV-1 Lemma 2.1 [W, EC D1], one direction). With x = c + y, Σ_nn x = 3q + Σ_nn y, and −c ≡ c (mod q).
 - **Set-up.** ENC2 pair (c, c + 1), inputs at e1 and e2, empty program, background c.
-- **Result.** Each common neighbour k ∈ {0, e1 + e2} holds y_k(1) = ⌊(x1 + x2 + 1)/3⌋ − y_k(0) = x1 ∧ x2. Since y_k(0) = 0, the output is in ENC2 form at tick 1, and RD2 reads x1 ∧ x2 because c is even.
+- **Result.** Each common neighbour k ∈ {0, e1 + e2} holds y_k(1) = ⌊(x1 + x2 + 1)/3⌋ − y_k(−1) = x1 ∧ x2, the previous slice y_k(−1) being 0. Since also y_k(0) = 0, the output is in ENC2 form at tick 1, and RD2 reads x1 ∧ x2 because c is even.
 - **Not fan-out.** The two copies, at 0 and at e1 + e2, are presence of the bit at two cells, not FO2 (plan §2.2).
 
 **Robustness for Q.** The open requirements are FO2 and CMP2. P2 cannot be printed while CK3's FO2 and CMP2 constructions are missing, so P3 is both the strongest and the weakest admissible verdict. No INCONCLUSIVE.
@@ -95,21 +102,27 @@ The weakest component is C4 (ABSENT). Operational realization is not reached.
 - A = 3m + 1 gives 2m + 1: non-affine (AND for m even, OR for m odd).
 - A = 3m + 2 gives 2m + 1: non-affine (OR for m even, AND for m odd).
 
-So the one-step read is non-affine iff 3 ∤ A, throughout 1 ≤ A < 2^14. That range includes A5-PHYS's regime 1 ≪ A ≪ q as well as small A.
+So the one-step read is non-affine iff 3 ∤ A, throughout 1 ≤ A < 2^14. That range includes amplitudes in A5-PHYS's range 1 ≪ A ≪ q as well as small A.
 
-**Relation to M-8.**
-- A5-PHYS's leading-order description (report §5.4) is y = Aη with η(1) = (x1 + x2)/3 + O(1/A). It is affine in `x` and fixes y only to within O(1).
-- The RD2 bit is the parity of the integer y. It is set by the rounding term r(s) ∈ {0, ±1/3}, which that description drops, not by the leading-order term.
+**Second-difference identity (the proof that the rounding term sets the bit).** Write ⌊(s + 1)/3⌋ = s/3 + r(s), with r(s) = 0, −1/3, +1/3 for s ≡ 0, 1, 2 (mod 3) (A5-PHYS report §5.4). Then f(1,0) = A/3 + r(A) and f(1,1) = 2A/3 + r(2A), so
+
+f(1,1) − 2f(1,0) = r(2A) − 2r(A).
+
+The linear parts, which are the part the leading-order rule keeps, cancel exactly. Since f(0,0) = 0, the parity f(0,0) ⊕ f(1,0) ⊕ f(0,1) ⊕ f(1,1) equals (f(1,1) − 2f(1,0)) mod 2 = (r(2A) − 2r(A)) mod 2. That is 0 for A ≡ 0, 1/3 + 2/3 = 1 for A ≡ 1, and −1/3 − 2/3 = −1 for A ≡ 2 (mod 3), which reproduces the claim from the rounding term alone.
+
+**Relation to M-8: amplitude in range, wavelength outside it.**
+- A5-PHYS's leading-order description (report §5.4) is y = Aη with η(t+1) = (1/3) Σ_nn η(t) − η(t−1) + O(1/A), stated at leading order in the amplitude and at long wavelength. Its linear part, applied here, gives y = A(x1 + x2)/3, affine in `x`, and fixes y only to within O(1).
+- The RD2 bit is the parity of the integer y. By the second-difference identity it is set by the rounding term r, which that description drops, not by the linear part.
+- The inputs are single-site and the read is after one tick: the shortest wavelength there is. The configuration meets M-8's amplitude condition (ε = 1/A small for large A) and not its long-wavelength condition.
 - Hence:
-  - (i) gate-level non-affinity of R_q does not fade as the amplitude grows into the M-8 regime;
-  - (ii) it lies entirely below the resolution of the H-bridge description;
-  - (iii) an observer whose reads resolve y only to leading-order accuracy sees an affine response.
+  - (i) at the shortest wavelength, gate-level non-affinity of R_q does not fade as the amplitude grows into M-8's amplitude range; it is not shown inside the M-8 regime, whose long-wavelength condition this configuration does not meet;
+  - (ii) it lies entirely in the term the H-bridge description drops;
+  - (iii) an observer whose reads resolve y only to the accuracy of the linear part sees an affine response.
 
-**Assumption-watch marker AW-COMP2-1.**
-- RD2 reads the cell value at unit resolution.
-- For a nonlinear member that meets M-8 through H-bridge, native non-affinity found with RD2 rests on single-quantum read resolution, which the observer-level (leading-order) description does not supply.
-- Any later claim that such a member computes natively must state the read resolution it assumes.
-- This is a named reading assumption, not a posit, and it is not proposed for adoption.
+**Assumption-watch marker AW-COMP2-1 (scoped to R_q).**
+- The non-affine RD2 bit of R_q found here rests on two assumptions: (a) unit read resolution, the parity of the integer cell value, which the leading-order description does not supply; and (b) single-site encoding of each input, which places the configuration at the shortest wavelength, outside M-8's long-wavelength condition.
+- Any later claim that R_q computes natively must state both.
+- These are named reading and encoding assumptions, not posits, and they are not proposed for adoption.
 
 **Scope.**
 - Gate level only (TGT-0): one step, one cell. No statement about FO2, CMP2 or routing.
@@ -125,9 +138,9 @@ So the one-step read is non-affine iff 3 ∤ A, throughout 1 ≤ A < 2^14. That 
   - The choice was made for M-8 and vacuum behaviour, not for computation, so G-SEL does not trigger. Its dependence on a prior computational record is noted.
 - **SK3 (triviality).** TGT-0 for Q follows from one floor step (§2). It is definitional, so it is not a finding, and the row is P3 at most.
 - **SK4 (regime).** See §3. Maximum skepticism on the favourable reading:
-  - Point (i) is expected, since the leading-order description is affine by construction.
-  - What is not automatic is that the read stays non-affine at every A with 3 ∤ A instead of fading. A parity read is insensitive to the 1/A suppression of the relative correction.
-  - Points (ii) and (iii) are kept as a statement about resolution. No claim is made that an observer can or cannot make unit-resolution reads.
+  - Amplitude in range, wavelength outside it: the configuration is single-site and one tick, so the result says nothing about non-affinity inside the M-8 regime, which also needs long wavelength.
+  - That the linear part gives an affine response is expected by construction. What is not automatic is that, at the shortest wavelength, the read stays non-affine at every A with 3 ∤ A instead of fading; the second-difference identity shows why: a parity read is insensitive to the 1/A suppression of the relative correction.
+  - Points (ii) and (iii) are kept as a statement about resolution. No claim is made that an observer can or cannot make unit-resolution reads, or that native computation in R_q survives long-wavelength encoding.
 - **SK5 (labels).** CK9 applies; c and every translation in range are even. No flag.
 - **SK6 (size).** No finite box was used: the argument is on ℤ³, with support of radius 1 at tick 1. Not applicable.
 
@@ -154,8 +167,8 @@ Every case carries:
 - **Excluded first:** the known answers of plan §6 and §11 (rows W0, W1f, W1; Q's TGT-0 at A = 1).
 - **G1** (an MS-b or MS-c member reaching FO2 or CMP2, or a proof that it cannot): not met; Stage 2 not run.
 - **G3** (a stated relation between a member's M-8 regime and native non-affinity): met, thinly.
-  - The relation is §3's: non-affine iff 3 ∤ A across the regime, set by the dropped rounding term.
-  - It comes with the marker AW-COMP2-1.
+  - The relation is §3's: non-affine iff 3 ∤ A, set by the dropped rounding term (second-difference identity), with amplitude in range and wavelength outside it. It does not place non-affinity inside the M-8 regime.
+  - It comes with the marker AW-COMP2-1, scoped to R_q (unit read resolution; single-site encoding).
   - Classification: ELABORATING, plus one assumption-watch marker. **Gem by G3, thin.**
 - **Passes:**
 
@@ -192,7 +205,7 @@ Every case carries:
 - Universality, scalable routing or simulation cost (#1461).
 - Record formation or operational read.
 - Anything at odd q.
-- That an observer can or cannot make unit-resolution reads. AW-COMP2-1 names that assumption only.
+- That an observer can or cannot make unit-resolution reads, or that R_q's non-affinity survives long-wavelength encoding. AW-COMP2-1 names those assumptions only.
 
 ## 9. Verification status and remediation (§A.46 item 4)
 
