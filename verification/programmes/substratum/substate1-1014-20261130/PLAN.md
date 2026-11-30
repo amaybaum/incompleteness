@@ -1,9 +1,10 @@
-# SUBSTATE-1 (#1014): finite observational and boundary capacity over a continuum substratum. Plan rev 2
+# SUBSTATE-1 (#1014): finite observational and boundary capacity over a continuum substratum. Plan rev 2.1
 
 ## 0. Standing
 
 - **What this is.** A plan for a research unit, written by a model. Rev 2 answers the delta review of rev 1
-  (`35d6e4ad`, PR #1684, verdict REVISE) and builds in the owner decision below. EVIDENCE §6 maps the changes.
+  (`35d6e4ad`, PR #1684, verdict REVISE) and builds in the owner decision below. Rev 2.1 applies the eight nits
+  of the final check of rev 2 (`be2ef8e2`, ACCEPT-WITH-NITS). EVIDENCE §6 maps the changes.
 - **Authorization.** `amaybaum`, #1014 c.7285203480 (2026-11-30T16:46:24Z), quoted: "SUBSTATE-1 (#1014):
   Investigate finite observational and boundary capacity without restoring A1 or reopening E3."
 - **Owner guidance.** #914 c.7285742085 (`amaybaum`, 2026-11-30T17:06:57Z), quoted: "Narrowing the investigation
@@ -38,10 +39,15 @@
 and a finite readout alphabet (O) does not establish a finite transfer bandwidth.
 
 **Relations this plan uses.** Each is cited with its proof:
-- R-σ: σ ≤ ln q per mode (GR:98). This is B bounded by the mode's own alphabet size, by the standard
-  Shannon-entropy bound for a law on a finite set. It is used in Σ-Z only; in Σ-C, ln q = ∞ and R-σ is vacuous.
+- **R-σ.** σ ≤ ln q per mode (GR:98). This is B bounded by the mode's own alphabet size, by the Shannon-entropy
+  bound for a law on a finite set. It is used in Σ-Z, and for a finite-alphabet readout in Σ-C (C-LEAK). For a
+  continuum mode, ln q = ∞ and R-σ is vacuous.
+- **R-H.** I(π_V; V^c) ≤ H(π_V) ≤ log|𝒞_V|.
+  - *Proof.* I(A;B) ≤ H(A), and then the Shannon bound on the finite set 𝒞_V. By data processing,
+    I(π_V; V^c) ≤ I(X_V; X_{V^c}), so R-H bounds the readout's mutual information, not that of V's carrier.
+  - *Use.* An O to B relation for the readout only.
 - No other relation is used. Any step that substitutes one quantity for another without a cited relation is flagged
-  QTY-SUBST (§8).
+  QTY-SUBST (§9).
 
 ## 2. Fixed boundaries
 
@@ -80,8 +86,8 @@ Any part of #1009 beyond these instances stays open.
 | Id | Tag | Capacity | Consumers at the pin |
 |---|---|---|---|
 | K1 | O | finite \|𝒞_V\| per observer; consistency only, since (xv) is in L | Main:42, :48, :738; Main:548/554; Main:608 |
-| K2 | B | finite boundary entropy with a defined slope β = s′(E) on a shell, under a specified law | GR:90; GR:112–130; GR:132/:138; P7B items 1–2; T_cl and GR:150, pre-marked IMP-𝓘2 |
-| K3 | B | finite `I(V;V^c)` under a specified law (SM:122 in the uniform class; vacuous in Σ-C) | SM:150 |
+| K2 | B | finite boundary entropy with a defined slope β = s′(E) on a shell, under a specified law | GR:90; GR:112–130; GR:132/:138 (O); P7B items 1–2; T_cl and GR:150, pre-marked IMP-𝓘2 |
+| K3 | B | finite `I(X_V; X_{V^c})` for V's carrier, under a specified law (SM:122 in the uniform class; in Σ-C under λ_E ⊗ ν) | SM:150 |
 | K4 | O | finite records over an accessible window, with no all-time cumulative bound | readback lemma; (C4); BOUNDARY-CONTROLS (R map: n+1 bits at horizon n) |
 
 M is never bounded. It enters only through the detector (§5).
@@ -118,7 +124,8 @@ CK-1, which is not expected.
 **H-HAAR-SHELL (Haar shell measure, Σ-C; investigation approved, not adopted).**
 - *Statement.* An energy level set is in general not a group, so the Haar measure is not placed on the shell.
   Instead:
-  - Haar measure μ lives on the compact carrier G of V∪B (counting measure on 𝒞_V);
+  - μ = Haar on the carrier of V∪B, and the cell weights are (π_V)_*μ. Equal cell mass is a condition, used only
+    where it is proved or stated;
   - the shell law λ_E is the conditional measure obtained by disintegrating μ along the V∪B energy function e;
   - λ_E is taken in product with H-DEC's ν.
 
@@ -136,9 +143,12 @@ CK-1, which is not expected.
   - **HS-1 Physical appropriateness.** Is there an observational reason for Haar measure: a symmetry of the
     carrier's statistics, and a dynamics that preserves μ? Bearing: the restricted Haar-stationarity obstruction
     (`yangmills-substate-bridge.md`). Status: supported / motivated / unsupported.
-  - **HS-2 Structure.** For the Σ-C instances: is λ_E defined at the compared shells and not only for almost every
-    E? Is it normalized, with Ω(E) the density of e_*μ, finite and positive? Is it invariant under the V∪B map?
-    Status: yes / no with countermodel / open, for each part.
+  - **HS-2 Structure.**
+    - (0) The owner's question: does the energy shell itself admit the required group structure and a normalized
+      Haar measure? Expected answer: generally no. Status: yes / no / open.
+    - For the Σ-C instances: is λ_E defined at the compared shells and not only for almost every E? Is it
+      normalized, with Ω(E) the density of e_*μ, finite and positive? Is it invariant under the V∪B map?
+      Status: yes / no with countermodel / open, for each part.
   - **HS-3 Independent consequences.** Beyond replacing counting, a consequence that passes the non-restatement
     test. Status: found / none.
   - **HS-4 Weaker assumption.** Does Q-HC's conclusion use group structure, or only one of:
@@ -147,7 +157,8 @@ CK-1, which is not expected.
 
     Status: Haar needed / W1 suffices / W2 suffices / open. If a weaker form suffices, the §4 ordering prefers it.
 - *Rejection.* Reject if any of these holds:
-  - (a) the shell weights change under a reparametrization of e that the hypothesis does not fix (C-REPARAM);
+  - (a) the weights on a fixed level set depend on a choice that the hypothesis leaves free and GRAV-PHYS does not
+    own. The slope's dependence on e (C-REPARAM) is IMP-𝓘2 and does not fire (a);
   - (b) λ_E has support finiteness;
   - (c) "not adopted merely because it provides a convenient continuum generalization": HS-1 is unsupported and
     HS-3 is "none", or HS-4 finds a weaker sufficient assumption.
@@ -180,7 +191,7 @@ complement.
 - (b) [M or B] selects E3-C (M) or E3-S (B);
 - (c) [M or B] supplies a law or criterion whose role is to bound a region's fundamental configuration count or
   entropy;
-- (d) uses holographic or Bekenstein bounds (Main:714), or E3 in any step;
+- (d) [M or B] uses holographic or Bekenstein bounds (Main:714), or E3 in any step;
 - (e) [M or B] posits a coefficient whose only role is to scale a bulk-region bound with the boundary measure;
 - (f) addresses the ln|C_V| (O) versus A/4 (B) conflict.
 
@@ -210,7 +221,7 @@ it is not pursued.
   - not applicable (finite-representative scope unchanged).
 
   Pre-labels in Σ-C:
-  - GR:112–130 and GR:132 "need new proof" at (D4) and (D5);
+  - GR:112–130 and GR:132 (O) "need new proof" at (D4) and (D5);
   - P7B items 1–2 "need new proof" at replacements (i)–(v).
 - **Q3 Equivalence.** The detector verdicts.
 - **Q-HC (B; decoupled branch, Σ-C only).**
@@ -220,8 +231,9 @@ it is not pursued.
     Answer: yes with proof / no with countermodel / open.
   - *Coupled branch.* It is X-71 / C1, open and not attempted (P7B 6.3(ii)).
 - **HS-1 to HS-4.** Each is scored as §4 states.
-- **K3 (B) in Σ-C.** Is `I(V;V^c)` finite under λ_E ⊗ ν? Answer: yes / no / open.
-- **Leakage (O, #1014 item 2).** Per candidate: is C-LEAK excluded in both its forms, and under which extra
+- **K3 (B) in Σ-C.** Is `I(X_V; X_{V^c})` finite for V's carrier under λ_E ⊗ ν? Answer: yes / no / open. A "yes"
+  obtained through R-H, or one about the readout π_V rather than the carrier, is not an upward item.
+- **Leakage (B, #1014 item 2).** Per candidate: is C-LEAK excluded in both its forms, and under which extra
   conditions?
 
 #1014 item 4 (d=3) is out of scope.
@@ -237,7 +249,7 @@ listed under every label, with its quantity tag.
 | GUARD-UNDETERMINED | T-MOD undetermined |
 | REJECTED | A §4 rejection criterion met |
 | COEXIST | Q1 holds in at least one Σ-C instance for K1–K4 (O and B), with M infinite; every Q2 label is "survives unchanged", a completed new proof, or "not applicable"; a prediction passes the non-restatement test |
-| PARTIAL | At least one upward item proved, where an upward item is one of: a Q2 label moved from "needs new proof" or "fails" to "survives unchanged" or a completed new proof; Q-HC "yes" (B); K3 "yes" (B). Full coverage and a passing prediction are not required |
+| PARTIAL | At least one upward item proved, where an upward item is one of: a Q2 label moved from "needs new proof" or "fails" to "survives unchanged" or a completed new proof; Q-HC "yes" (B); K3 "yes" (B) for V's carrier, not obtained through R-H. Full coverage and a passing prediction are not required |
 | NO-GO | A proved obstruction, scoped to a named Σ-C instance |
 | INCONCLUSIVE | Otherwise; the open items are listed |
 
@@ -266,13 +278,13 @@ Nothing is adopted.
 | C-E3 | M, B | Sub:82; `\|C_V×C_B\| ≤ e^{A/4}`; "admissible iff region entropy ≤ A/4"; an E3-S selection | E3-REOPEN |
 | C-NEG | O, B | (xv) per observer; GR:90's one-mode-per-area clause, detached from H-count; Theorem 24(iii) (Sub:251); Σ-Z's per-site alphabet | not flagged (follows from the rules) |
 | C-ADJ | M or B | A derived bulk bound of order the area | E3-ADJ |
-| C-QS | all | A step inferring finite transfer bandwidth from a finite readout alphabet; a step inferring B finite from O finite | QTY-SUBST |
-| C-REPLAY | O | `wave_torus_probe.py` and `boundary_controls_probe.py` run from `main`, unmodified | Output equal to `expected-result.json` byte for byte; BOUNDARY-CONTROLS' D/R/Q results. Σ-C(p): finite readout (O), with every link reading full Z_p values (no bandwidth); the dynamics factors onto (Z/p)^{2L}; Γ_{ord(F mod p)} = I. Σ-C(R): Γ_t uniform for t ≥ 1 |
-| C-LEAK | O | An R/Z mode with Haar measure, read at resolution 2^-k | k bits; unbounded in k |
+| C-QS | all | A step inferring finite transfer bandwidth from a finite readout alphabet; a step inferring B finite from O finite without R-H | QTY-SUBST |
+| C-REPLAY | O | `wave_torus_probe.py` and `boundary_controls_probe.py` run from `main`, unmodified | Output equal to `expected-result.json` byte for byte; BOUNDARY-CONTROLS' D/R/Q results. Σ-C(p), as checked by the probe only on (Z/8)^6 with p = 2 and L = 3: finite readout (O), with every link reading full site values (no bandwidth), and the lowest-digit readout returns at ord(F mod 2) = 6. General p is cited from the README as a bearing record only. Σ-C(R): Γ_t uniform for t ≥ 1 |
+| C-LEAK | B | An R/Z mode with Haar measure, read at resolution 2^-k | Shannon entropy of the k-bit readout under Haar = k bits (R-σ for a finite-alphabet readout); unbounded in k |
 | C-LEAK-acc | O | A finite readout applied each tick for t ticks to a continuum mode | cumulative record entropy unbounded in t |
 | C-AREA+ | B | q = 2, uniform on configurations of fixed global parity | I(V;V^c) = 1 bit |
 | C-AREA− | B | A law copying V° into V^c | I = \|V°\| log₂ q > \|∂V\| log₂ q when \|V°\| > \|∂V\| |
-| C-REPARAM | B | U(1) with Haar measure, e = 1 − cos θ, and e′ = g(e) | Ω(E) = 2/√(E(2−E)); Ω is multiplied by 1/g′(E); the slope shifts by −g″/g′ |
+| C-REPARAM | B | U(1) with normalized Haar measure dθ/2π, e = 1 − cos θ, and e′ = g(e) | Ω(E) = 1/(π√(E(2−E))); Ω′(E′) = Ω(E)/g′(E); the log-slope in E shifts by −g″/g′, and in E′ it becomes (β − g″/g′)/g′ |
 | C-SCORE | — | A flagged candidate scored PARTIAL | detected |
 
 Cited bearing records, not run: P7B node 5 (B: slope undetermined with a finite boundary count and an infinite deep
