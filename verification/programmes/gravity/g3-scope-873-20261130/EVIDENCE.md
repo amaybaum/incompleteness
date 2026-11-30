@@ -1,4 +1,4 @@
-# #873 G3 coupling target: scoping evidence review (rev2)
+# #873 G3 coupling target: scoping evidence review (rev3)
 
 ## 0. Status, pin, scope
 
@@ -11,18 +11,30 @@
   artifacts." The record fixes the home `verification/programmes/gravity/g3-scope-873-20261130/` on
   `research/g3-scope-873-20261130`, names Claude as writer for planning, and states: "Whether
   executing it falls under #1169 c.7044998279 is an open owner question."
+- **Execution.** Owner `amaybaum`, 2026-11-30T14:00:15Z, recorded at #873 comment 7280724333 and #914
+  comment 7280723092, quoted verbatim: "Concurrency cap: Increase to five." and "G3: Approve the
+  scoped #1169 lift and execution under its accepted plan." The #873 record states that the lift is
+  for executing this unit only, under the accepted plan `e4cf094d`, and that the §3 re-pin clause
+  applies before any argument.
 - **Stage.** Evidence review for a scoping plan. No argument, derivation or computation is made
   here. Nothing is adopted, and no manuscript, Lean, registry or premise change is proposed.
 - **Revision.** rev1 applies the independent plan review of rev0 (verdict REVISE; rev0 at
   `4b7851da`): R7 (N7), R11 (§4), R12 (§0, §7) and nits N1, N2, N3 (§5), N4 (§5) and N6 (E13).
   RESPONSE.md maps each item to its change. The pin, hashes and E-items are otherwise unchanged. rev2
   changes only this revision label, to accompany PLAN.md rev2 (re-review of rev1 at `3194788d`,
-  ACCEPT-WITH-NITS, nits in PLAN.md only).
-- **Pin.** `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102` (2026-11-30). Every repository line
-  number below is at this pin. SHA-256 at the pin:
-  - `papers/GR.md`: `141818e5ebf9aa6ba78721beb9b1aadc0c8976261163e7592ade7885b4551182`;
-  - `papers/Main.md`: `4271f6424526f4ff56001449a0b84bd40ba801e3163a572589b25eafb195f526`;
-  - `papers/SM.md`: `24054deddb2b46f37334a486a4be1ecf1b7fd4924868d602900d19e24df20358`;
+  ACCEPT-WITH-NITS, nits in PLAN.md only). rev3 applies PLAN.md §3's re-pin clause after the E3-VOL
+  corrections landed: the pin and hashes, the execution record, the E3 sites (E17, E18, N7, the new
+  E21), the posit-ledger items (xv) and (xvi) (the new E22), the off-`main` rows they need, and F3.
+  RESPONSE.md maps each edit to its cause.
+- **Pin.** `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c` (2026-11-30; rev2 pin `73341899`).
+  Every repository line number below is at this pin. Between the two pins every changed line of
+  `papers/*.md` and `book/*.md` was replaced in place, one line for one line, so no cited line number
+  moved; content changed at the cited lines GR:589 and ch18:178 (E17, E21) and Main:722 (the AAIL clause
+  only; the CLPW content used in E19 is unchanged), and at the newly cited lines of E21 and E22. The
+  records of E8–E10, E17 and E18 and the Lean modules of E1–E2 are unchanged. SHA-256 at the pin:
+  - `papers/GR.md`: `b7aa7ca6dabb444296eb9e2c3de75e8ab690512c0335550812dce8c5ca742c25`;
+  - `papers/Main.md`: `2b6fd8f67a964ee1abd20a5431b3e1eb25eb66d021b6894cbb4bf14ee1cab3ae`;
+  - `papers/SM.md`: `7aaf7fc2b14d85ff0bacc910f8e82923b847e0a224e5918a575fee78fa1f3126`;
   - `book/appendix-a-prediction-status.md`: `55a1593ae6f86b1fc4c311b8471dcad0ca78adaebd9831fbdfdf1d9559d1475b`;
   - G3-CF (E8): `c42190ffd2e385f67dad70720ec92fb7405efcfe01c98ebb8f93db1918e8c448`;
   - G3-HOM (E9): `d3b2241c450021c14b23b89b83ed55989a4cb1fbb2e5227c401b6c428c784ba3`;
@@ -31,8 +43,9 @@
   - H-BD derive REPORT (E18): `e89534819affd01cf157e793f54a3afdf47278f874268bf750ef8ad10ffd85b0`.
 - **Method.** Read-only `git show`, `git grep` and `git ls-tree` on the pin; read-only `gh api` GETs;
   arXiv abstract pages fetched to confirm bibliographic records. No computation of any kind.
-- **Out of scope.** E3-VOL itself (whether the E3 bound counts states or measures entropy). It is
-  deferred, and a separate plan is being prepared for it. This review records how each candidate
+- **Out of scope.** E3-VOL itself (whether the E3 bound counts states or measures entropy). Its
+  Stage 0′ is closed by decision N (#1245 c.7276768866): no reading is selected, E3 remains a named,
+  unjustified posit, and Stages 1–5 are unauthorized (E21). This review records how each candidate
   route depends on it and assumes neither reading.
 
 ## 1. Sources read
@@ -65,6 +78,13 @@
   #1052, #1037, #983, #873); bodies read for #1545, #1429, #1275; #1545's comments; the G3-OFFDS record
   at its reviewed head (off `main`, provenance only, §4).
 - Literature, bibliographic records confirmed on arXiv abstract pages (§5).
+- At the rev3 pin: `git diff 73341899 c5f36e50 -- papers book AGENTS.md verification`; the changed
+  E3 sites Substratum:82 and :229, ch02:62, ch07:61, ch18:178, appendix-c:108, GR:589, SM:46,
+  Methodology:152, Main:226, :714 and :722, and Structure:451–:504; the unchanged E3 sites
+  Substratum:268 and appendix-c:106; Main:42, :44 and the posit ledger at :738; AGENTS.md §A.29 as
+  amended. #1245 c.7276768866 and c.7277618675; #873 c.7280724333; #914 c.7276608775, c.7278145390,
+  c.7278823197, c.7279706105, c.7280089613 and c.7280723092; the descriptions of pull requests #1667,
+  #1669, #1671, #1672, #1674 and #1676.
 
 ## 2. The label "G3": four meanings in the corpus
 
@@ -112,10 +132,12 @@ scope or status, with no derivation; [O] external literature.
 | E14 | The Type II coefficient depends on the physical attribution of the boundary budget; the counterfamily ρ₀ + A(H² − H₀²) + B(H² − H₀²)² admits the same bookkeeping for arbitrary B | GR:378–:384 | [EA] for the counterfamily | Concrete easy-to-vary witness (§A.29) |
 | E15 | Weak-field gravity at the framework's own G: Newtonian limit and Poisson equation; consistency only; N_dof = A/l_p² adopted; nonlinear G_μν = 8πG T_μν not established | GR:699–:701 | [P-main] | "they reproduce Newtonian gravity at the framework's own G, not a new prediction" |
 | E16 | Laboratory superposed sources: completions (a) substratum configuration, (b) hidden-sector average, (c) emergent near field; selection and coherence consequences open | GR:352 | [stmt] | Would fix the prediction for gravitationally mediated entanglement and gravitational decoherence tests |
-| E17 | E3-VOL marker: E3 read as a cardinality cutoff on C_V × C_B (Sub:268(i), GR:589, ch18:178) is contradicted under ledger (viii) by log\|C_V\| ≈ 1e183 against A/4 ≈ 2e122; the corpus also carries the entropy reading ("an entropy-based bound … not a count of microscopic configurations", appendix-c:106) | `h-bd-1245-20261125/REPORT-r5.md` §3 :203–:207 | Arithmetic, corpus trace | ELABORATING; an existing cross-corpus inconsistency; deferred by the owner |
-| E18 | Every non-E3 consumer of H-BD is eliminated by the collar form; the residual is consumed only by E3-cardinality uses | `h-bd-derive-1245-20261130/REPORT.md` :21–:40; PRESERVATION.md :42 | [P-rec] | E3-VOL "Open; deferred by the owner" |
+| E17 | E3-VOL marker: E3 read as a cardinality cutoff on C_V × C_B (Sub:268(i), GR:589, ch18:178) is contradicted under ledger (viii) by log\|C_V\| ≈ 1e183 against A/4 ≈ 2e122; the corpus also carries the entropy reading ("an entropy-based bound … not a count of microscopic configurations", appendix-c:106) | `h-bd-1245-20261125/REPORT-r5.md` §3 :203–:207 | Arithmetic, corpus trace | ELABORATING; an existing cross-corpus inconsistency, recorded as unresolved by decision N (E21). The site list is the record's: at this pin GR:589 no longer states the cardinality reading, ch18:178 states the bound conditional on the dimension-cutoff reading, and Main:226 gives ln\|C_V\| ∼ 10^183; decision N's record places the conflict under ledger items (viii) and (xiii) (E21) |
+| E18 | Every non-E3 consumer of H-BD is eliminated by the collar form; the residual is consumed only by E3-cardinality uses | `h-bd-derive-1245-20261130/REPORT.md` :21–:40; PRESERVATION.md :42 | [P-rec] | E3-VOL "Open; deferred by the owner"; its Stage 0′ has since closed by decision N with no reading selected (E21) |
 | E19 | Observer algebra: finite regions carry full matrix algebras; the infinite-region completion is a quasilocal C*-algebra with no state or representation selected; no von Neumann closure, no type II algebra, no relation to CLPW's algebra or entropy is derived | Main:724; GR:366 | [stmt] | Open |
 | E20 | Necessity routes (gravitational closure, Lovelock, spin-2) would give Einstein–Hilbert with undetermined G and Λ from hypotheses not established (single cone, massless spin-2 bound state, no extra light modes) | GR:162 | [stmt] with [O] | G and Λ undetermined by these routes |
+| E21 | E3 at the pin: the entropy of a bounded region is bounded above by a quantity of order its boundary area, a theoretical input not itself observed (Sub:82; ch02:62); the holographic-bound programmes motivate E3 and do not establish it, E3 enters as a posit, and whether the visible sector is compatible with the bound is unresolved (appendix-c:108); the dimension-cutoff reading is stated as a condition (Sub:268(i); ch18:178); the entropy reading is "not a count of microscopic configurations" (appendix-c:106); C_B's finiteness and the boundary count come from the counting hypothesis H-count, motivated by the bounds (GR:589; SM:46), which "motivate the counting but never serve as a premise of it", whether the emergent theory satisfies them being unresolved (ch07:61); holographic bounds are not premises of finite representatives (Main:714); ln\|C_V\| ∼ 10^183 (Main:226). Owner decision N (`amaybaum`, #1245 c.7276768866, 2026-11-30T11:15:23Z): "E3 remains a named, unjustified posit, not an established consequence of OI"; the conflict "remains explicitly unresolved"; "No count, entropy or admissibility reading is privileged"; "An independently justified admissibility criterion or probability law remains an open scientific problem, not a newly adopted premise"; "Any existing result dependent on E3 remains conditional on it" | Sub:82, :268; ch02:62; ch07:61; ch18:178; appendix-c:106, :108; GR:589; SM:46; Main:226, :714; #1245 c.7276768866 | [stmt]; owner status record | No reading of E3 is established. The statement that the cited bounds constrain the entropy of admissible or emergent states and supply no count of fundamental modes is the E3-VOL memo's finding (off `main`, §4); the plan's E3 readings rest on the manuscript text listed here |
+| E22 | Posit-ledger items (xv) the finite-capacity clause (the observer has finitely many distinguishable internal states; stipulated, not derived from Axioms 1–2; the input from which Lemma 1 gives a finite visible configuration space, consumed through Lemma 1 throughout §2–§3) and (xvi) composition (the update over t ticks followed by s ticks is the update over t+s, so the evolution is φ^t; not implied by Axiom 2; motivated by time-translation invariance of the law; excludes no finite-horizon law on a finite visible alphabet; consumed by the recurrence theorems, Lemma 3's invariant measure, the channel family and its CP-indivisibility, the causal cone, class (D) of §3.4 and §4.6). The ledger counts fifteen items | Main:738; Main:42, :44 | [stmt] (posit ledger) | Posits, each with its stated motivation and dependents. Their bearing on routes R-A to R-F is noted in PLAN.md §4 and not decided |
 
 **Appendix A.** No G-row tracks G3. §A.4.2 lists the vacuum-energy level distinction, its compression
 ratio and ρ_s = ρ_crit as consistency or descriptive relations, outside the counts (:115–:117).
@@ -143,6 +165,11 @@ gravitational-mechanism units (#1169 c.7044998279) for any execution". #1169 c.7
 | #873 c.7275949448 (2026-11-30 authorization) | Authority for planning, home and branch, writer, open #1169 question | Provenance of authority, quoted with author and time (§A.42 item 7) |
 | #1169 c.7044998279, c.7076731666, c.7078857457; #873 c.7123396974 | The gravitational-mechanism prohibition, its explicit lift for G3-OFFDS, and the concurrency limits | Provenance of authority and restriction |
 | #914 c.7275947983 (E3-VOL correction planning record) | That a separate E3-VOL plan exists; used only for PLAN.md §3's re-pin clause | Provenance |
+| #873 c.7280724333; #914 c.7280723092 (2026-11-30 execution records) | The scoped lift, execution approval, the cap of five lanes and the lane list | Provenance of authority, quoted with author and time (§A.42 item 7) |
+| #914 c.7276608775, c.7278145390, c.7278823197, c.7279706105, c.7280089613 | Earlier cap statements, read for PLAN.md §7's concurrency check; superseded by c.7280723092 where they conflict | Provenance of restriction |
+| #1245 c.7276768866 (decision N), c.7277618675 (motivation policy) | The status of E3 quoted in E21 | Provenance of owner status decisions, quoted with author and time; the manuscript statements E21 uses are on `main` |
+| E3-VOL Stage 0′ memo (PR #1661; `572f5f79`, delta-checked at `39a392df`, as cited by decision N) | Its finding, as #1669's description states it, that the cited bounds constrain the entropy of admissible or emergent states and supply no count of fundamental modes | Provenance; no plan statement rests on it (E21) |
+| Descriptions of pull requests #1667, #1669, #1671, #1672, #1674, #1676 | Which sites changed between the pins, and why | Provenance; the changed text is on `main` |
 
 ## 5. Literature (bibliographic records confirmed; content at abstract level unless stated)
 
@@ -194,12 +221,14 @@ must confirm it from the source text before any classification rests on it.
   finite laws. E5 supplies a known non-universal ingredient (thermality) for the control.
 - **N7. E3-VOL dependence (hypothesis for execution to decide).** Both readings make a bound
   available: E3-C bounds the count of configurations, and E3-S bounds the number of effectively
-  distinguishable states by e^{S_dS}. CKN99 is an energy bound tied to black-hole formation, not a
+  distinguishable states by e^{S_dS}. At the rev3 pin E3-S is an upper bound on entropy of order the
+  boundary area, on states of the emergent description, and no substratum-level admissibility
+  criterion is available (E21). CKN99 is an energy bound tied to black-hole formation, not a
   count of configurations, so a horizon-scale cutoff on the zero-point sum is not tied to E3-C alone.
   What may differ between the readings is whether the lattice's configurations and mode count are
   themselves bounded; E17 records that E3-C conflicts with the lattice visible count under ledger
-  (viii). Which route conclusions depend on the reading is decided in execution, not here, and is
-  carried as a named open input (PLAN.md §3).
+  (viii) and (xiii), and decision N records the conflict as unresolved (E21). Which route conclusions
+  depend on the reading is decided in execution, not here, and is carried as a named open input (PLAN.md §3).
 
 ## 7. Findings for a separate owner decision (not edited; §A.25, §A.27)
 
@@ -213,4 +242,5 @@ must confirm it from the source text before any classification rests on it.
   the subject of #1169 c.7044998279. The owner lifted that prohibition explicitly for G3-OFFDS ("The
   earlier prohibition on new gravitational-mechanism units (c.7044998279) is lifted explicitly for this
   one bounded, paper-only investigation", #1169 c.7076731666, 2026-11-22T08:46:51Z). Execution of this
-  unit therefore needs an explicit lift of its own (PLAN.md OQ-1).
+  unit therefore needs an explicit lift of its own (PLAN.md OQ-1). Closed: the scoped lift is recorded
+  at #873 c.7280724333 (§0).
