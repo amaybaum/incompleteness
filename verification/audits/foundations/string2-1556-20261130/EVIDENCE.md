@@ -1,8 +1,8 @@
-# #1556 STRING-2: evidence review (rev0)
+# #1556 STRING-2: evidence review (rev1)
 
 ## 0. Status, authorization, pin
 
-- **Stage.** Evidence review for PLAN.md. No argument and no computation has been made. Both files go to independent non-author plan review.
+- **Stage.** Evidence review for PLAN.md, revised (rev1) after the independent review of rev0 at `9867c03e` (verdict REVISE). No argument and no computation has been made. Both files go to independent non-author plan review.
 - **Authorization.** Owner `amaybaum`, decision of 2026-11-30T15:08:10Z in the coordinating session, recorded at #914 comment 7282543616 (posted 2026-11-30T15:10:01Z) and #1556 comment 7282546438 (posted 2026-11-30T15:10:07Z). The parts this unit relies on, verbatim:
 
   > Confirmed. Approve lightweight planning for COMP-2, STRING-2, FACT-PHYS, AOP-KIN and MIX-PHYS, with the following scope restrictions.
@@ -20,21 +20,21 @@
   > Planning is explicitly authorized for all five new investigations. Execution and premise adoption require separate approval.
 
   The #914 comment records "Accountable Issues for the new planning units: … STRING-2, #1556" and "Writer for all: Claude". Quoting the decision here, with author and time, is what §A.42 item 7 requires.
-- **Background (not an owner record; an earlier assessment text pasted into the coordinating session, which the owner did not confirm; it shapes no rule).** The first milestone is a physically meaningful string-like excitation with independently derived stability and dynamics; correspondence with string theory comes afterwards; the confinement obstruction stays valid within its original scope, and a new mechanism may circumvent its hypotheses but not contradict its mathematics. PLAN §1 (D7), §2 (guard G) and §10 implement these; no verdict depends on the relayed wording.
+- **Background (not an owner record; an earlier assessment text pasted into the coordinating session, which the owner did not confirm; it shapes no rule).** The first milestone is a physically meaningful string-like excitation with independently derived stability and dynamics; correspondence with string theory comes afterwards; the confinement obstruction stays valid within its original scope, and a new mechanism may circumvent its hypotheses but not contradict its mathematics. PLAN §1 (D8), §2 (guard G) and §10 implement these; no verdict depends on the relayed wording.
 - **Pin.** `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. The line citations used here were read at the pin. Between OI-STRING's pin `73341899` (an ancestor) and this pin, `papers/Main.md`, `papers/SM.md` and `papers/GR.md` change only by one-line replacements at lines that this unit does not cite, so OI-STRING's line citations carry over.
 - **Governing rules.** AGENTS.md at the pin, including the amended §A.29 ("A physical assumption begins from the physical property it describes, stated before its mathematical representation, and carries a stated level of support at each of three levels: mathematical …, physical … and empirical …"), §A.31, §A.41, §A.42 item 8, §A.46 and §A.47.
 
 ## 1. Sources read
 
 - AGENTS.md at the pin.
-- OI-STRING unit, branch `research/oi-string-tmax-1556-20261130` at `e29c73a6c36edd946d39981bc3383d3e30a33187` (draft PR #1666): PLAN.md (rev2), EVIDENCE.md (rev2), RESPONSE.md.
+- OI-STRING unit, branch `research/oi-string-tmax-1556-20261130` (draft PR #1666): PLAN.md and EVIDENCE.md rev2 at `e29c73a6c36edd946d39981bc3383d3e30a33187`; REPORT.md at `c21bc3c3` (§0, §2.2 Theorem 1, §2.5, §3, §4, §5, §8), executing PLAN rev2.1 (blob `6595434e`, on the branch at `f0947fb3`).
 - The landed record `verification/audits/foundations/oi-string-bridge-1556-20261125/`, REPORT-r3.md §2 (bridge rows S1, S1′, S2–S4, H1–H6) and §5.
-- A5-PHYS, branch `research/a5-phys-1049-20261130` at `952d5ef1` (plan r3.2): PLAN.md §1–§5, §7; EVIDENCE.md §0–§2.
+- A5-PHYS, branch `research/a5-phys-1049-20261130`: PLAN.md r3.3 at `45cea5c4` (§1–§5, §7; r3.3 differs from r3.2 at `952d5ef1` only by two bridge-rule clarifications); EVIDENCE.md §0–§2; REPORT.md at `c36d498a` (§0, §5.1, §5.4, §5.5).
 - `papers/Main.md`: lines 272, 298, 370, 738 (ledger (vi), (vii), (xiii), (xv)).
 - `papers/SM.md`: lines 224, 232, 240, 294, 298, 799–815 (§6.5), 835, 1416.
 - `papers/GR.md`: lines 112–118 (§3.2 lemma (a)).
 - `verification/programmes/oi-qm/reconstruction/deliver-1-20261119/RESULT.md` (DELIVER-1): lines 120–122, 180–216.
-- `verification/programmes/oi-qm/reconstruction/univ-1-20261119/RESULT.md` (UNIV-1): lines 60–75, 225–240, 270–310, 425–435.
+- `verification/programmes/oi-qm/reconstruction/univ-1-20261119/RESULT.md` (UNIV-1): lines 60–75, 225–240, 270–310, 385, 425–435; `checks/univ_checks.py` lines 505–600 (`bbm_step` and countercontrol F1).
 - `verification/programmes/oi-qm/reconstruction/meas-q-20261120/RESULT.md` (MEAS-Q): lines 1–30, 200–262.
 - `verification/programmes/substratum/a5-linear-affine-20261104/A5-LINEAR-AFFINE.md` (A5-LA): row D2.
 - Issue #1556 (body and comments) and its planning-status block.
@@ -45,17 +45,17 @@
 | # | Item | Source | Status |
 |---|---|---|---|
 | E1 | The rule x(t+1) = alpha · Σ_j (x(t)_{·+e_j} + x(t)_{·−e_j}) − x(t−1) mod q on Z^d, the class 𝓛 for d ≥ 2 and alpha a unit modulo every prime factor of q | REPORT-r3 §5.1 | Paper |
-| E2 | Corollaries 1–3: no bounded-for-all-time finitely supported solution; tube exit for every t ≥ 4r + 4; z-periodic data with gcd(L_z, q) = 1 | REPORT-r3 §5.2 | Paper proof, one independent review, preserved under §A.46 item 8, not kernel-verified |
+| E2 | Corollaries 1–3: no bounded-for-all-time finitely supported solution; tube exit for every t ≥ 4r + 4; z-periodic data with gcd(L_z, q) = 1 | REPORT-r3 §5.2 | Paper proof, one independent review, preserved under §A.46 item 8, not kernel-verified. Re-derived and sharpened by OI-STRING (E8) |
 | E3 | Scope sentence: "The result excludes confined excitations only for this microscopic linear rule. It does not establish the absence of emergent string-like excitations at the observer level" | REPORT-r3 §5.6 | As E2 |
 | E4 | Bridge rows: S1 "Excluded for one rule"; S1′ "Unsupported; the earliest unsupported OI -> strings step", with routes (a) confining flux tubes of the induced SU(3) and (b) vortex lines of the lifted compact phase | REPORT-r3 §2 | As E2 |
 | E5 | OI-STRING definitions used or adapted in PLAN: data classes (F), (P_{L_z}), (X); Tube_r, Cyl_r; stay time; N-diff, E-diff, E-def; admitted descriptions Π-V, Π-L, Π-M; level labels | OI-STRING PLAN D1–D11 at `e29c73a6` | Restated in PLAN §1 where used, so that PLAN stands alone |
 | E6 | OI-STRING controls K1, K2, K3 and their known answers (reused as KS1–KS3, KS11) | OI-STRING PLAN, Controls | Hand-computable; reproduced in the report |
 | E7 | OI-STRING decision labels: Part A (CONFIRMED … VOID), Part B (T-EXACT, T-BRACKET, T-KNOWN, T-NARROWER, T-OPEN, REFUTES-RECORD), QB5–QB8 (EXTENDS, NOT-EXTENDED, NOT-REACHED), Part C cells | OI-STRING PLAN, Decision rules | Consumed by PLAN §4 |
-| E8 | OI-STRING is executing under its plan at `e29c73a6`, approved by the owner decision quoted in §0 | §0 | No verdict exists at the pin |
+| E8 | OI-STRING verdicts: core of Part A CONFIRMED (A-C2 by Theorem 1, route D). Theorem 1: for E1, every d ≥ 1, α a unit and data of class (X) in Tube_r, supp x(t) ⊄ Tube_r for every t ≥ 2r + 3; in its proof, e_t ≥ t − r − 2 for t ≥ m with m ≤ r + 2 (step (4)). Part B T-EXACT(2r + 2) for E1, d ≥ 2, class (F), Tube_r, Z^d; QB5 EXTENDS(2r + 2, 2r + 2) for every (P_{L_z}) (d ≥ 2) and for (X) (d ≥ 1); QB6 EXTENDS for Cyl_r; QB7 EXTENDS on tori with L_T ≥ 6r + 7; QB8 EXTENDS for d = 1. Part C: N1–N3 × Π-V TRANSFERS, N2 × Π-V for class (F) data and V ⊇ D + (2r + 3)·oct; Π-M UNDETERMINED; Π-L UNDETERMINED (fixed); E-def NOT-COVERED (fixed) | OI-STRING REPORT at `c21bc3c3`, §2.2, §2.5, §3.1, §3.2, §4, §5 | Hand proof, not yet independently reviewed (the report's own statement of its layer); under independent result review |
 
-## 3. Native confinement already in the corpus (rules outside 𝓛)
+## 3. Native confinement already in the corpus (rules outside 𝓛), and related systems
 
-These statements concern nonlinear members of the A5-PHYS classes. They lie outside E1's class and do not bear on E2.
+E9–E15 concern nonlinear members of the A5-PHYS classes; E16 is a block rule outside those classes, used only as a positive control (KS12); E17 is A5-PHYS's report on R_q. All lie outside E1's class and do not bear on E2.
 
 | # | Statement | Source | Layer and standing |
 |---|---|---|---|
@@ -66,10 +66,12 @@ These statements concern nonlinear members of the A5-PHYS classes. They lie outs
 | E13 | W1 signal on Ze_1, background c = 2^15: shifts by +2 every 6 ticks, off-line sites stay at c; W2: speed 1/3; finite W1 segments leave the line sector; finite W2 segments frozen; no off-line transfer found ("Absence is not shown") | UNIV-1:292–310 | [EC E1, E2, E6a, E6]; bounded searches S1–S4 |
 | E14 | Vacuum c = 0 explosive: seeds grow at the light-cone speed; "A statement about 'the q = 2^16 rule' is a statement about a stated background" (AW-UNIV-1) | UNIV-1:68–70, 432–435 | [EC C1, C2] |
 | E15 | Lemma MQ1: for D closed and the background c outside D, x_{t+1} = c off D if the inner boundary layer of D lies in [c−1, c+1]; conversely a background site with one non-background neighbour of representative r stays at c iff r ∈ [c−1, c+1]. Theorem MQ2: confinement over any window in which that boundary condition holds | MEAS-Q:213–262 | [W, EC K1, K2, K2b]; independent review found MQ1–MQ2 correct; delta re-review ACCEPT-WITH-NITS |
+| E16 | Margolus billiard-ball block rule (`bbm_step`): "one particle moves to the opposite corner, a diagonal pair rotates, every other block is unchanged"; a single particle is a diagonal glider, (4 + t, 4 + t) for t = 0, …, 7 | UNIV-1:385; `checks/univ_checks.py`:505–530 | [EC F1]; countercontrol of UNIV-1, outside the A5-PHYS classes |
+| E17 | R_q about the mid-alphabet background: for deviations y = Aη small against q, the leading-order rule is η(t+1) = (1/3) Σ_nn η(t) − η(t−1) + O(1/A), isotropic at speed 1/√3; R_q at q = 2^16 is in X1 and W4. Scalar members of the linear form have an unstable integer lift at d ≥ 2 | A5-PHYS REPORT §5.4, §5.1 at `c36d498a` | [P-here] in that report, under review (X4a) |
 
 ## 4. A5-PHYS candidate classes and must-preserve set (as used)
 
-From A5-PHYS plan r3.2 §2 and §4 at `952d5ef1`, restated so that PLAN stands alone; A5-PHYS's verdicts are not used.
+From A5-PHYS plan r3.3 §2 and §4 at `45cea5c4` (the class definitions are unchanged from r3.2), restated so that PLAN stands alone. A5-PHYS's report at `c36d498a` is used only for per-member M-8 status, as P3 costs (X4).
 
 | Class | Definition (A5-PHYS §2) | Corpus member used in PLAN |
 |---|---|---|
@@ -98,7 +100,7 @@ A5-LA D2 (on `main`): for an affine rule "The linear part is unchanged. The offs
 
 ## 6. Observations (to be checked by the unit; none is a finding yet)
 
-- **O1.** Native confinement for all time is already proved in the corpus for a nonlinear member (E10), and windowed or sector confinement for Q (E12, E15). OI-STRING's corpus search (its EVIDENCE §1) did not list them; they lie outside 𝓛, so this does not affect OI-STRING or the S1 row ("Excluded for one rule"). It moves the open question from "is there native confinement" to "is any native confinement string-like, stable and dynamic" (PLAN D7).
+- **O1.** Native confinement for all time is already proved in the corpus for a nonlinear member (E10), and windowed or sector confinement for Q (E12, E15). OI-STRING's corpus search (its EVIDENCE §1) did not list them; they lie outside 𝓛, so this does not affect OI-STRING or the S1 row ("Excluded for one rule"). It moves the open question from "is there native confinement" to "is any native confinement string-like, stable and dynamic" (PLAN D8).
 - **O2.** Every confinement mechanism on record is a threshold: the rounded update ignores neighbour sums of modulus at most 1 (E12, E15) or outside {2, 3, 4} (E9). C3 states this physically first.
 - **O3.** No confined excitation on record moves transversally: U₂'s support never leaves the closure of its initial support (E10), and Q's signals stay on pre-laid axis lines with no off-line transfer found (E13). DY2 is therefore the decisive open requirement, and axis pinning bears on isotropy (P4).
 - **O4.** Q's confinement depends on the background (E14): the vacuum c = 0 is explosive, a mid-alphabet background confines. Which background is physical is H-BG, an open selection question.
@@ -108,9 +110,9 @@ A5-LA D2 (on `main`): for an affine rule "The linear part is unchanged. The offs
 
 | Candidate | Mathematical | Physical | Empirical |
 |---|---|---|---|
-| C1 | Consistent at L2 (linear lift); at L0 excluded within P1's scope | Plausible mechanism stated; independent motivation not assessed | Not assessed |
-| C2 | Consistent as a readout; productivity open (ST1) | Independent motivation open (H-PH is a candidate readout) | Compatibility with P6 and [background] bounds open |
-| C3 | Consistent; productive for confinement (E10, E12, E15) | Independent motivation open; to be tested against target-citing | Tension with P4 and M-8 open |
+| C1 | Consistent at L2 (linear lift); at L0 REJECTED(P1) under B1, subject to the OI-STRING report's acceptance | Plausible mechanism stated; independent motivation not assessed | Not assessed |
+| C2 | Consistent as a readout (L2 by construction); productivity open (ST1) | Independent motivation open (H-PH is a candidate readout) | Compatibility with P6 and [background] bounds open |
+| C3 | Consistent; productive for confinement (E10, E12, E15) | Independent motivation open; to be tested against target-citing | Tension with P4 open; M-8 regime disjoint from the confining sector (E17) |
 | C4 | Consistent; productivity open | H-CG motivated by ledger (xv); independence to be tested | Not assessed |
 
 - **O8. Literature, [background], verified before use.** Local energy decay and dispersion for the homogeneous linear wave equation (C1); non-diffracting (Bessel) beams carry infinite transverse energy (C1); Lüscher's admissibility condition for lattice topological charge (1982) as the pattern for A (C2); cosmic-string tension bounds from the CMB and pulsar timing (C2). None is cited as support until checked.
@@ -120,13 +122,15 @@ A5-LA D2 (on `main`): for an affine rule "The linear part is unchanged. The offs
 | # | Reference | Claim it is attached to | Classification |
 |---|---|---|---|
 | X1 | #914 comment 7282543616; #1556 comment 7282546438 (`amaybaum`, decision 2026-11-30T15:08:10Z) | Authorization, writer, accountable Issue (§0) | Owner decision relied on; quoted with author and time in §0 (§A.42 item 7) |
-| X2 | OI-STRING at `e29c73a6`, branch `research/oi-string-tmax-1556-20261130`, PR #1666 | Definitions and controls (E5–E7) | Provenance for wording; the content used is restated in PLAN §1 and §5 |
-| X3 | OI-STRING's future report and verdicts | Every STRING-2 verdict that uses P1 beyond the landed record (PLAN §4, branches B1, B2) | **Support off `main`, a gap at landing time.** Closed before STRING-2's record lands by landing OI-STRING's report first, or by narrowing those verdicts to branch B3, which uses only the landed record |
-| X4 | A5-PHYS at `952d5ef1`, branch `research/a5-phys-1049-20261130` | Candidate classes, must-preserve set, K6, K7, H-bridge (§4) | Provenance for the selection; the definitions are restated in §4, and their corpus anchors (Main:738, SM:224, SM:232, SM:240, UNIV-1, A5-LA) are on `main`. If A5-PHYS revises its list, STRING-2 uses the list as restated here and records the difference |
+| X2 | OI-STRING plan at `e29c73a6` (rev2) and `f0947fb3` (rev2.1), branch `research/oi-string-tmax-1556-20261130`, PR #1666 | Definitions and controls (E5–E7) | Provenance for wording; the content used is restated in PLAN §1 and §5 |
+| X3 | OI-STRING REPORT at `c21bc3c3` (under review), with its Theorem 1 and verdicts (E8) | P1's sharpening, branch B1, D10's bound t ≤ 2r + 4 and L1 consequence, C1's REJECTED(P1) at L0, KS11's exit time (PLAN §1, §2, §3, §4) | **Support off `main`, a gap at landing time.** Closed before STRING-2's record lands by landing OI-STRING's reviewed report first, or by narrowing those verdicts to branch B3, which uses only the landed record |
+| X4 | A5-PHYS plan r3.3 at `45cea5c4`, branch `research/a5-phys-1049-20261130` | Candidate classes, must-preserve set, K6, K7, H-bridge (§4) | Provenance for the selection; the definitions are restated in §4, and their corpus anchors (Main:738, SM:224, SM:232, SM:240, UNIV-1, A5-LA) are on `main`. If A5-PHYS revises its list, STRING-2 uses the list as restated here and records the difference |
+| X4a | A5-PHYS REPORT at `c36d498a` (under review): §5.1 (scalar W0 members' integer lift unstable at d ≥ 2), §5.4 (R_q's M-8 content in the regime 1 ≪ A ≪ q; Q in X1 and W4), §5.5 | P3 costs of C1 and C3, C3's regime cost, U₂/Q class membership statements (PLAN §2, §3) | **Support off `main`, a gap until A5-PHYS's report lands.** Closed by landing it before STRING-2's record lands; otherwise PLAN reports P3 costs as "not assessed" and drops the regime cost |
 | X5 | PR #1563 comments (reviews and landing of the record) | Standing of E2 | Provenance; REPORT-r3 §0 on `main` states the review standing |
 | X6 | Review comments on PRs #1425, #1432, #1455 | Standing of E10–E15 | Provenance; each RESULT.md on `main` states its standing |
 | X7 | #1556 comment 7163940263 | Tier and the owner's reason (Goal link) | Provenance; planning data (§A.45 rule 1) |
 | X8 | #1556 comment 7188019554 | Holography direction, deferred (PLAN §10) | Provenance; not used |
 | X9 | PR #1549 (a localized oscillating pattern in Q, off `main`) | None | Provenance; not used |
-| X10 | Background text pasted into the coordinating session, not an owner record (§0) | Framing of D7, G, §10 | Provenance; no verdict depends on it |
+| X10 | Background text pasted into the coordinating session, not an owner record (§0) | Framing of D8, G, §10 | Provenance; no verdict depends on it |
+| X12 | `bbm_step` in UNIV-1's checks and its [EC F1] glider | Control KS12 | Support on `main` (at the pin); KS12's answer is also hand-checkable from the block rule |
 | X11 | Commits `83e08bd9`, `73341899` | Landing of the record; OI-STRING's pin | Support on `main`: both are ancestors of the pin |
