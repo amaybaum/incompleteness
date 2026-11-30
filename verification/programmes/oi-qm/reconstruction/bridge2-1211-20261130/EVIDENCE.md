@@ -1,4 +1,4 @@
-# OI-QM-BRIDGE-2: evidence for the plan (rev 1)
+# OI-QM-BRIDGE-2: evidence for the plan (rev 2)
 
 Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `Main:n` is a line of `papers/Main.md` at `D`. Every off-`main` input was read with `git show` at the commit named, on the branch named.
 
@@ -14,6 +14,7 @@ Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `Main:n` is a l
 - Sibling plans:
   - AOP-INTERFACE-2: draft PR #1682, branch `research/aop-interface-2-914-20261130`, head `0e2cdf38` when read.
   - COMPLEX-PHYS: draft PR #1683, branch `research/complex-phys-1217-20261130`, head `58543b59` when read.
+  - APPROX-2: #1216, draft PR #1686, branch `research/approx2-1216-20261130`. Its plan at `c6549ce7` (`verification/programmes/oi-qm/approximation/approx2-robustness-1216-20261130/PLAN.md`) was read at §1 (data, metric, directions (A) and (B), I-2 equivalence) and §6 (outcome labels).
 
 ## 2. Inputs on `main`
 
@@ -24,7 +25,7 @@ Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `Main:n` is a l
 | Main §3.4; status ledger after Main:738 | C1–C4 necessity and the readback lemma; `c4r_implies_pIndivisible` | proved / kernel; E (§4 step 4 consequence) |
 | Main:360, :364, :574; `exactAll_iff_physical_general`, `physical_of_exactAll`, `exactAll_of_physical_general`, `main_result` | Exact finite Kraus instruments ⇔ the five conditions, with complex matrix kinematics taken as given; (iv) full reversible control not supplied by the stated interventions | kernel; E given IQ |
 | Main:570 | The classical-dimension obstruction: no fixed finite carrier is exactly equivalent to a qubit | factorization half: paper on `main` (E); unboundedness: imported from [55] (E-PUB once confirmed first-hand) |
-| Main:576, :594 | ε-gluing: an operational realization theorem, not a uniqueness theorem; "the same reversible machinery can realize non-quantum finite instrument families" | paper on `main`; REPRESENTED-ONLY for T-* (C-4) |
+| Main:576, :594 | ε-gluing: an operational realization theorem, not a uniqueness theorem; "the same reversible machinery can realize non-quantum finite instrument families" | paper on `main`; coverage only, REPRESENTED-ONLY for T-* (C-4) |
 | Main:420 | Operational no-signalling "is an additional requirement on the averaged outcomes" | paper on `main` |
 | Main:738 | Posit ledger (i)–(xvi); (vii) A5; (viii) site factorization "the dynamics alone has not been shown to select the identification"; (xiv) measurement independence; (xv) finite capacity | paper on `main` |
 | `permTheory_phase_ceiling` (every nonempty carrier); `permTheory_dense_ceiling`, `frozen_sourcing_verdict` (`Fin 2` only) (FrozenSourcing); `derivedOI_qm_iff_phaseFree` (RouteB) | The stated access sources no quarter phase, and on `Fin 2` no dense control. Under `DerivedOI`, QM ⇔ phase-free richness. | kernel (negative); carrier scopes per #914 §1 |
@@ -54,6 +55,7 @@ All kernel identifiers above were located in `verification/lean-mathlib/OIBridge
 | CAP-PHYS rev 2.1 | `21d74d62`, `research/cap-phys-914-20261130` | L4 INCONCLUSIVE. No route justifies K-IND(0). CK-2 was not run (disclosed). | model-written; reviews of rev 1 and rev 2 recorded |
 | #1211 unit 1 (BRIDGE-UNIT1 r5) | `820519cf` (handoff snapshot, not on `main`) | Findings FI-1, F4 and the phase-into-mixing folding | model-reviewed, ACCEPT WITH NITS (c.6742071797) |
 | #1380, #1392 | draft PRs, heads `6575b15b` and `adb6c831` | Balanced-mixer source assessment and mixer-readout continuation under #1211. Physical sourcing UNSOURCED / NOT PASSED (#1211 planning block). | accepted assessments, not on `main` |
+| APPROX-2 plan | `c6549ce7`, `research/approx2-1216-20261130`, draft PR #1686 | The definition of I-2 as (A) and (B), and its outcome labels, used for PLAN §1's I-2 and §3's I-APPROX mapping | plan only; no result |
 | #914 dependency matrix | Issue body, read 2026-11-30 | Row statuses 1–21, endpoints F1 and F2, §4's extension requirements | planning record; scientific status per its sources (§A.45 rule 1) |
 
 ## 4. §A.42 item 8 trace (every off-`main` reference, classified by the claim it serves)
@@ -68,8 +70,10 @@ All kernel identifiers above were located in `verification/lean-mathlib/OIBridge
 | CAP-PHYS `21d74d62` | L2, L8 | Support off `main`, used at U* |
 | BRIDGE-UNIT1 `820519cf` | L5 (FI-1), PT-2 | Provenance. L5's deciding support is the kernel negatives on `main` (§2). |
 | #1380, #1392 | L5, T-O | Provenance. No plan-time label rests on them. |
+| APPROX-2 plan `c6549ce7`, PR #1686 | PLAN §1's I-2 definition; §3's I-APPROX mapping | Provenance for the definition, which PLAN states in full. |
 | I-FP4: AOP-INTERFACE-2, PR #1682, `research/aop-interface-2-914-20261130` | L5, L6, L10, the OG-1 / W-CONE trade | Future support off `main`. It enters at the standing its record reaches at Stage 2, at U* unless on `main`. |
 | I-CX: COMPLEX-PHYS, PR #1683, `research/complex-phys-1217-20261130` | L13, H-PF | Future support off `main`, as for I-FP4 |
+| I-APPROX: APPROX-2, #1216, PR #1686, `research/approx2-1216-20261130` | L20 at I-2: soundness (B) and robustness of coverage (A) | Future support off `main`, as for I-FP4, mapped by PLAN §3 |
 | #914 c.7284869131 and c.7285179493; #1211 body and comments | Authorization; scope; accountable Issue; Q-O1 | Provenance (planning records; §A.45 rule 1) |
 | #914 body | Row statuses quoted at L5 and L14–L20 | Provenance. Each row's status is read from the kernel or the record it cites on `main` (§2). |
 
@@ -97,7 +101,7 @@ Main's references [55] and [56] support the classical-dimension obstruction. Eac
 
 - Whether the result reviews of AOP-KIN r1, MIX-PHYS r1.2, A5-PHYS rev 1.1, BSM-2 rev 2 and CAP-PHYS rev 2.1 are final.
 - The guiding PRs of FACT-PHYS, MIX-PHYS, A5-PHYS and CAP-PHYS (none located by head branch).
-- The standing that I-FP4 and I-CX will have when Stage 2 starts.
+- The standing that I-FP4, I-CX and I-APPROX will have when Stage 2 starts.
 - Whether hH2 (exact CNOT invariance) passes the vocabulary guard. This is decided at CK-2b(i).
 - A confirmed source for the quaternionic C-3 cell.
 - The exact hypotheses of `qm_of_oiPlusMin` and `genTheory_qm_of_quantumArchitecture` beyond #914's status keys. They are read at execution as part of C-1.
