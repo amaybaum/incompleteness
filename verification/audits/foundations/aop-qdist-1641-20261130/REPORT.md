@@ -284,7 +284,7 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
   - Q1 = YES [D; exact algebra, AoP Eq. 2 (comparator)]: singleton count 1, orthogonal sets additive, the $\{z^+,x^+\}$ count $\approx1.517<2$, and the pair-to-triple decrease $2\to3/2^{2/3}$.
   - Q2 = NO [D]: K1 satisfies all four properties (§2).
   - Q3 = UNDETERMINED: J1 and J3 hold; no route.
-  - **Q4 = OPEN** [MR] at "native preparation of the stipulated inputs not sourced". The passive interface supplies the needed prior only if the preparation family "is actually accessible with the same dynamics and hidden prior" (Substratum:344).
+  - **Q4 = OPEN** [MR] at "native preparation of the stipulated inputs not sourced". The passive interface supplies the needed prior only if the preparation family "is actually accessible with the same dynamics and hidden prior" (Substratum:344, by the same accessibility condition).
   - **Class: DOES-NOT-DISTINGUISH.** P-COUNT is not used.
 - **C-J (F; both branches).**
   - Q1 = YES [D]: $z$ readout on $\{z^+,x^+\}$, $N_R=e^{h(1/4)}\approx1.755>N_I\approx1.241$ (comparator).
@@ -309,7 +309,7 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 | M-FIN | ML | YES | YES / YES | UNDET. | OPEN | OPEN | OPEN |
 | M-PI | ML | YES | NO / — | — | OPEN | DOES-NOT-DISTINGUISH (existential clause, L4) | not applicable |
 | C-D1 | ML | YES ($d\ge3$) | YES / YES | UNDET. | OPEN | OPEN | OPEN |
-| M-KS | ML | YES ($d\ge3$) | YES / YES | UNDET. | FAILS (exact scope) | OPEN | OPEN |
+| M-KS | ML | YES ($d\ge3$) | YES / YES | UNDET. | FAILS under exact reproduction; within stated accuracy, permitted but not forced | OPEN | OPEN |
 | M-LG | ML | YES | YES / YES | UNDET. | FAILS | OPEN | OPEN |
 | C-C | O | YES | NO / NO | — | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
 | C-D2 | O | YES | NO / NO | — | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
@@ -355,7 +355,7 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 - The separating conditions are all model-level: M-GNC, M-FIN, C-D1 ($d\ge3$), M-KS ($d\ge3$) and M-LG. Each separates at [D], with Q1 and Q2 YES, and none has a justification route. Each is OPEN at Q3.
 - The one composition-level separator under R-PROD, the five completion conditions jointly, holds only under R-LOC and is a relocation: it is stated in complex matrix kinematics, and its separation rests on Bell's theorem.
 - The open step that would change the outcome first is a published derivation of generalized noncontextuality from a principle with independent support.
-- OI's stated realizations reproduce quantum-side violations of M-KS (exact scope) and M-LG through contextual or invasive classical mechanisms [MR]. Reproduction of that kind does not explain why those mechanisms give exactly quantum statistics. On this list the explanatory question is narrowed, not resolved.
+- OI's stated realization permits contextual value assignment (Main:582), with contextuality forced only under exact reproduction of the M-KS statistics, and reproduces the M-LG violation through invasive instruments (Main:496) [MR]. Reproduction of that kind does not explain why those mechanisms give exactly quantum statistics.
 
 ## 6. Dependence on the composition rule, and the owner's composition objective
 
@@ -453,7 +453,7 @@ M-PI's DOES-NOT-DISTINGUISH comes from its existential clause (L4). It is not ev
 
 ## 12. What this report does not establish
 
-- That OI physically explains any violation of a classical condition. Q4 FAILS for M-KS (exact scope) and M-LG are [MR] reproductions by contextual or invasive classical mechanisms. They do not explain why those mechanisms produce exactly quantum statistics.
+- That OI physically explains any violation of a classical condition. Q4 FAILS for M-KS (under exact reproduction) and M-LG are [MR] reproductions by contextual or invasive classical mechanisms. They do not explain why those mechanisms produce exactly quantum statistics.
 - That any listed condition is false or true in nature, except as observations are cited.
 - That Leibniz's principle, a finite carrier, R-PROD, R-LOC or any route (c) principle is adopted.
 - The placement of the SM/GR representative under R-PROD (H-Bell open).
