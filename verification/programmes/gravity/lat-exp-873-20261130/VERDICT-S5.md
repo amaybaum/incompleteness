@@ -147,7 +147,7 @@ The owner's record allows these to be "considered separately afterward".
 | # | Finding | §A.31 class | Meets the frozen productivity test? |
 |---|---|---|---|
 | 1 | L6-a: with spatially homogeneous, translation-invariant effective propagation, redshift between lattice-frame observers requires a change in a lattice-internal length ratio. LE-C and LE-F are therefore physically distinct, and LE-C needs C-DRIFT | NEW | Yes: a demonstrated distinction, beyond restatement |
-| 2 | Under LE-C, k = 1 + s, fixed by C-DRIFT's split between lengths and times, where c in sites per update ∝ a^s. k = 1 (w = 1/3) given C-DRIFT with fixed c | ELABORATING (conditional on C-DRIFT) | No: k is tied to the open split s; k = 1 holds only at s = 0 |
+| 2 | Under LE-C, k = 1 + s, tied to C-DRIFT's open split between lengths and times, where c in sites per update ∝ a^s. k = 1 (w = 1/3) given C-DRIFT with fixed c | ELABORATING (conditional on C-DRIFT) | No: k is tied to the open split s; k = 1 holds only at s = 0 |
 | 3 | U = SL + (xi) + (vi); SL is not supplied by any posit | NEW (exposes a hidden assumption in GRAV-PHYS's condition U) | Yes: U is not supplied by any posit |
 | 4 | Regularity does not select λ′g within LE-F's domain | CONFIRMING (§A.31 downgrade) | No: a negative on a candidate |
 | 5 | LE-F conflicts with H-frame and H-Hawking (i), within its own domain at O(r/R). On a fixed site set, with a direct identification, the calibration's conditions presuppose C-DRIFT. This converts the tension recorded at A1-DS:124 into a lattice-internal requirement | ELABORATING | No (it elaborates a statement already on `main`) |
