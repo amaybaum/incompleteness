@@ -5,6 +5,7 @@
 - Plan: `verification/programmes/oi-qm/reconstruction/recform-914-20261130/PLAN.md` and `EVIDENCE.md` at `679c20a1`, branch `research/recform-914-20261130`. Repository sources are cited at `main` `73341899`.
 - Authorization: owner `amaybaum`, 2026-11-30, #914 comment 7276608775: "Approved: execute #1662 at `4b400a70` with the three non-blocking wording fixes. Maintain the execution cap of three and keep G3 queued."
 - Rev 1 answers the independent review of rev 0 at `24dbc8ea` (REVISE: four required changes and nits). The verdict is unchanged.
+- Required change 4 follows owner guidance (`amaybaum`, 2026-11-30, relayed by the coordinating session; a GitHub record is to be cited at landing): W3 is kept as preregistered, the star write is scored under it, its weakness is recorded only as an assumption-watch marker, and no replacement criterion is proposed.
 - Status: a model-written paper derivation awaiting independent non-author review.
   - No computation, enumeration, simulation or Lean was used; all arithmetic is by hand.
   - No premise is adopted, and no manuscript is changed.
@@ -171,7 +172,7 @@ So W is **ACHIEVED at the robust grade**, with an operative `Rdy`, for `|ε| ≥
 - **Correlation exclusion is only partial.** The positive meets the plan's criteria as preregistered, and its W1 and two-sided new-slice copy are the parts of the criteria that exclude C3's correlation. Its excess and consumption carry no content beyond the start and the marker, so the criteria do not distinguish it from a write into a prepared register.
 - **Scope.** It shows mathematical possibility only.
 
-**Assumption-watch marker on the plan's W3 (NEW, for the owner).** As preregistered, W3 compares the same `Rdy` one tick later. It does not require the consumed part of `Rdy` to be the part the copy uses. A self-excluding marker bit therefore meets it with no thermodynamic or informational content. The criteria and this verdict are applied unchanged. Whether W3 should require consumption of the readiness that the copy uses is an owner question.
+**Assumption-watch marker on the plan's W3 (NEW, record only).** As preregistered, W3 compares the same `Rdy` one tick later. It does not require that the consumed part of `Rdy` be the part the copy uses. A self-excluding marker bit, which takes no part in the copy, therefore meets it, and the consumption it certifies has no informational content. This is a recorded weakness of the criterion. W3 is applied here exactly as preregistered, and the star write is scored under it as it stands. This report proposes no replacement criterion. Owner guidance (`amaybaum`, 2026-11-30, relayed by the coordinating session): "Do not retrospectively strengthen W3 to exclude the favourable example. Preserve the original criterion and document its weakness. Any improved criterion should be justified independently before a subsequent investigation."
 
 **Middle range (OPEN; the named step).**
 - For `0 < |ε| < y*`, the star family fails (above).
@@ -350,6 +351,7 @@ This report does not establish any of the following:
 | Owner safeguard and R1 guard (relayed) | Four-component scoring; relocation labels | Provenance; GitHub records to be cited at landing |
 | Rev 0 plan-review construction | C3 | Provenance; re-derived here |
 | arXiv full texts | C4a; A3 | External literature, confirmed online |
+| Owner guidance on W3 (`amaybaum`, 2026-11-30, relayed) | §4 W3 marker; Standing | Provenance of authority; GitHub record to be cited at landing |
 
 Records on `main` used as support, each re-derived where a verdict uses it:
 - O-ACC2 G0, T2 and T4, and its C8 row;
