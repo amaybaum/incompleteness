@@ -1,4 +1,4 @@
-# MIX-PHYS under #914: which mixing properties OI actually requires (report)
+# MIX-PHYS under #914: which mixing properties OI actually requires (report, r1)
 
 **Standing.**
 - Execution of the plan `PLAN.md` rev 1.1 at `07d8bac5` in this directory (sha256 `242e16eb610f2b647d3057d45968cb89d0f41b1bb95f60fd06628e249f1c9519`), with `EVIDENCE.md` rev 1 (sha256 `254d2ca9138e5d7fbba019439a8e84697d4face3d6d7c84f2a64bead755072ae`). The plan was accepted with nits at rev 1 (`5ad0e9db`), and rev 1.1 applies them.
@@ -9,24 +9,35 @@
 - Evidence labels: [K] kernel theorem on `main`; [P-main] paper proof on `main`; [EA] exact algebra; [PD] paper derivation here; [O] standard external result; [C] conjecture; [R] reading of a source's own statement.
 - Notation as in PLAN §1: axes T, S, R, H, N, Q; Haar-level means T3, T4 or T5. `Main:n`, `SM:n`, `GR:n`, `Sub:n`, `Str:n` are lines at the base.
 - Deviations from the plan are listed in §10.
+- Revision r1 answers the independent result review of r0 at `047b5bb8` (REVISE: RC-A to RC-D, N-1, N-2) as a minimal change:
+  - E6's R1 FAILS at the consumer's own `q`, so scope E is MODIFICATION-NEEDED (RC-A);
+  - E5 is placed at H1 and F1 is rewritten, since Theorem 23's proof invokes the C2-mixing condition (RC-B);
+  - P4b is UNPLACED under S-6, so scope P is INCONCLUSIVE (RC-C);
+  - AW-1 is confirmed by independent review for every `p ≠ 1/2`, and P3 is placed at an unlisted property (RC-D).
+  The rows, controls and Stage 3 mapping are otherwise unchanged.
 
 ## 0. Verdict
 
-**Scope E (results stated in `papers/`): HAAR-FREE-OPEN** (§8 rule 5).
+**Scope E (results stated in `papers/`): MODIFICATION-NEEDED** (§8 rule 2), on row E6.
+- E6 is the identification of one occupied orbit's empirical law with the full-shell law, for SM's scalar Gaussianization. Its required property, single-cycle ergodicity on the energy shell (R1), FAILS for the exact linear rule at the consumer's own `q = 2^{16}`, by a witness from the conserved family `Q_B` that SM records (§3, E6). Necessity is WITNESSED.
+- The alternatives are the corpus's own: the rounded bijection (way out (i), `SM:294`), whose §A.29 entry has no independent prediction (§5); and narrowing the consumer to the sampled sub-torus (way out (ii), `SM:294`). No modification is proposed for adoption.
+- E6 is an open obligation that SM already records (`SM:290`, `SM:1225`), so this is CONFIRMING. It concerns a finite-shell property of the exact rule and is unrelated to Haar convergence.
 - No row of scope E is NEEDS-H or USES-H. No scope-E result consumes a property of the native rule acting on laws (axis T). Every mixing property these results use is on axis H (posit (v), the conditional-mixing hypothesis, (EM), uniform erosion), on axis R (single-cycle ergodicity, H-scramble), or is a posited state class (axis Q).
-- Open or posited properties, named: H1 (E2, E5's slow-bath clause, E7); the uniform-erosion hypothesis of the fast-bath lemma (E3); H2 at rate (EM), with (IL) on an infinite carrier (E4, E12); R1 at the scalar sector's composite `q`, and SP2 (E6); R2, H-scramble (E7); the state classes H-µ(φ,Θ), the uniform and reference hidden priors, the local equilibrium macrostate and (IP) (E8 to E11).
+- Open or posited properties of the other rows, named: H1 (E2, E5, E7); the uniform-erosion hypothesis of the fast-bath lemma (E3); H2 at rate (EM), with (IL) on an infinite carrier (E4, E12); SP2 (E6); R2, H-scramble (E7); the state classes H-µ(φ,Θ), the uniform and reference hidden priors, the local equilibrium macrostate and (IP) (E8 to E11).
 - Step 5 for the Q rows: E8 "another route cited"; E9 "another route cited"; E10 "another route cited"; E11 "another route cited". In each case the preparation is posited to lie in the class, or the class is reached through axis H, and no axis-T route is consumed.
 
-**Scope P (programme records under #914 and #1059): HAAR-FREE-OPEN, provisional** (§8 rule 5). It is provisional because row P4 and control K-B rest on RECFORM-2, which is off `main` (#1673).
+**Scope P (programme records under #914 and #1059): INCONCLUSIVE, mechanical under §10, provisional** (§8 rule 6). The first unplaced row is P4b (SF-3): its reading is put to the owner under S-6. The label is provisional because row P4 and control K-B rest on RECFORM-2 (#1673), and row P5 and the Stage 3 costs rest on the BSM-2 plan (#1677), both off `main`. **AW-1 is confirmed by independent review: P4a and P4b need diffusivity of `F` at T for every H-PH(2) start, so in substance the label is NEEDS-HAAR** (§7).
 - Open properties, named:
-  - T2′ (Cesàro convergence to Haar on all cylinders) from Bernoulli starts at T, for A3 (P3) and SF-3 (P4b);
-  - T2 (Cesàro convergence along every progression) from H-PH(2) at T, for B-strong (P4a).
+  - independence of the two slices in every Cesàro limit point from Bernoulli starts at T, for A3 (P3), an unlisted property that is not Haar-level;
+  - T2 (Cesàro convergence along every progression) from H-PH(2) at T, for B-strong (P4a), equivalent to diffusivity for that start class by AW-1;
+  - SF-3 (P4b), UNPLACED: on the Cesàro reading T2′, again equivalent to diffusivity by AW-1; on a density reading T3.
 - Posit, named: the external-noise hypothesis H-P4 behind BSM-1's selector P4 (P2).
-- **The label carries one assumption-watch marker that could reverse it (AW-1, §7).** For Bernoulli starts with `p ∈ (0, 1/2)`, T2′ on all cylinders appears to be equivalent to diffusivity (T4), through two standard facts. If AW-1 is confirmed, P3 and P4 need diffusivity itself, and the scope P label becomes NEEDS-HAAR. Under §10 of the plan this question may be answered only by citation; it is not decided here.
+- **AW-1 (§7), reviewed [PD]:** at `q = 2`, for every Bernoulli start with `p ≠ 1/2` on both slices, T2′ on all cylinders ⇔ T3 ⇔ T4. Under §10 of the plan the axis-T reintroduction question may be answered only by citation, so AW-1 is not used by the verdict.
+- **Owner question:** may the reviewed composition count as §10's citation? If it may, P4a is NEEDS-H and scope P is NEEDS-HAAR by rule 3. The label is not changed here without that decision.
 
 **Answer to the owner's question, as far as this unit reaches.**
 - OI's explanatory results, as the papers state them, do not use Haar convergence of the native rule in any form. What they use is mixing of coarse-grained hidden sectors relative to an observer, plus posited equilibrium or invariant state classes. These are open or posited, and none is supplied by a cited property of `F`.
-- Haar convergence enters only through programme records: A3, RECFORM-2's B and SF-3. There the property consumed is of Cesàro type, nominally weaker than the diffusivity P8 and P8⁺ targeted, but possibly equivalent to it for the start class used (AW-1).
+- Haar convergence enters only through programme records: A3, RECFORM-2's B and SF-3. There the property consumed is of Cesàro type: nominally weaker than the diffusivity P8 and P8⁺ targeted, but equivalent to it for the start class used (AW-1, reviewed). The exception is A3's routing, which needs only independent slices in the limit points (P3).
 - The physically operational version of these programme properties, a finite-window, finite-horizon approach (T1), is consumed by no record (§7).
 
 ## 1. Controls (evaluated first)
@@ -96,18 +107,22 @@ Each row gives, in this order: the physical role; the exact use; the placement; 
 
 **E5. Reconstruction theorem of the substratum paper.**
 - *Role.* Observed physics fixes the local lattice/gauge residue.
-- *Use.* Theorem 23's statement attaches the mixing hypothesis to the slow-bath clause only: "The slow-bath form of C2 additionally uses the stated mixing hypothesis" (`Sub:194`). For C1, C4 "conditional on M1-T, they hold without further hypothesis"; C3 by the capacity bound; (C2-structural) by reversibility (`Sub:129`, `:137`) [R].
-- *Placement.* NONE for the residue conclusion. The slow-bath clause is E2's H1.
-- *Status.* Not applicable for the residue; the slow-bath clause is POSITED, as in E2.
-- *Relation to T3.* None.
-- *Propagation flag F1 (§9):* `Sub:24`, `Sub:367` and `Str:138` list "C2-mixing" among the conditions of the residue conclusion, while the theorem's own statement does not use it there.
+- *Use.* Theorem 23's statement (`Sub:193`) mentions the mixing hypothesis only for the slow-bath form of C2. Its proof's Stage 1 supplies the temporal conditions "subject to its explicit operational-lift hypotheses and the C2-mixing condition" (`Sub:195`), which is the quantitative mixing hypothesis of `Sub:129`, that is, H1. `Sub:129` derives C1 and C4 from M1-T "without further hypothesis"; whether Stage 1 uses the condition beyond the slow-bath form is not stated [R].
+- *Placement.* PLACED(H1), as invoked by the proof. Necessity OPEN.
+- *Status.* POSITED, as in E2.
+- *Relation to T3.* Not determined.
+- *Propagation flag F1 (§9).*
 
 **E6. Full-shell sampling for the scalar sector, and SM Theorem 5's clustering.**
 - *Role.* The observer-level scalar field has the Gaussian statistics the Standard Model sector needs.
 - *Use.* "Single-cycle ergodicity is needed to identify the empirical law of one occupied orbit with the uniform law on the whole shell" (`SM:292`); "identifying one occupied orbit's empirical law with that full-shell law requires the orbit to fill the shell" (`SM:1225`). For Theorem 5's sourcing, spatial clustering of the selected law is used (SP2; SMD-SRC-1, SMD-CL-1).
 - *Placement.* PLACED(R1) for the identification. Necessity WITNESSED [EA]: an orbit's empirical law over its period is uniform on the orbit, and that equals the uniform law on the shell only if the orbit is the shell. PLACED(SP2) for Theorem 5's sourcing, with necessity OPEN.
-- *Status.* R1 FAILS for the exact linear rule at prime `q = p`, `p ∤ L`, `d ≥ 2`, which includes T on odd `L`: "no energy shell with more than `p(p^{2m}−1)` states is a single cycle" (`SM:296`, proved there).
-  - In the row's own setting, the scalar sector at `q = 2^{16}` (`SM:294`), R1 is OPEN. The proof at `SM:296` covers prime `q`. `SM:1225` states the fragmentation for "the exact modular-linear rule" without that restriction, which is beyond its cited proof (flag F2).
+- *Status.* R1 FAILS for the exact linear rule, in the row's own setting and at T.
+  - At prime `q = p`, `p ∤ L`, `d ≥ 2` (including T on odd `L`): "no energy shell with more than `p(p^{2m}−1)` states is a single cycle" (`SM:296`, proved there).
+  - At the scalar sector's `q = 2^{16}` (`SM:294`), with `L ≥ 3` [EA, checked by independent review]. `SM:296` records that `F` conserves `Q_B(u,v) = u·Bu + v·Bv − u·BAv` for every symmetric translation-invariant `B`, at every `q`. Take `B = T_1 + T_1^{−1}` and `u = 0`:
+    - `v = e_0` has `E = 1` and `Q_B = 0`;
+    - `v = e_0 + 256 e_1` has `E = 1 + 65536 ≡ 1` and `Q_B = 2·256 = 512`.
+    The two states lie on one energy shell with different values of a conserved quantity, so that shell is not a single cycle.
   - SP2 is OPEN: SMD-CL-1 records Q1 for the selected counting measure as NOT SOURCED, "the missing property is distinct block values, not clustering".
 - *Relation to T3.* None: R1 is a finite-shell property.
 - The consumer is an open obligation of SM's measure reduction ("Both are open", `SM:290`), not an established result.
@@ -179,26 +194,28 @@ Each row gives, in this order: the physical role; the exact use; the placement; 
   - C-ENV D1 R3 and LAW-LIFT Q3 ask for "the existence and identity of the Cesàro limits from Bernoulli product laws" (LAW-LIFT `:214`).
   - The route to row C (A3 null) uses O-ACC2 S1⇐: every A3 limit law with independent slices is null (`o-acc2-914-20261130/REPORT.md:111`).
   - The consumed conclusion is "every Cesàro limit point has independent slices".
-- *Placement.* PLACED(T2′(all)) [PD]. If the Cesàro averages converge to Haar, the limit is product Haar, which has independent slices, and S1⇐ applies. Cesàro limit points are invariant under `F` and translations [O, Krylov–Bogolyubov], so they lie in `Inv`.
-  - Necessity OPEN. A weaker, unlisted property suffices: independence of the two slices in every limit point.
-  - By the dichotomy at `:111`, a limit point with dependent slices is VR-stat, not null, so the routing needs the slices' independence and nothing about Haar beyond it.
+- *Placement.* PLACED(independent slices in every Cesàro limit point), an unlisted property that is not Haar-level (deviation D9, as D1 for E3) [PD]. Cesàro limit points are invariant under `F` and translations [O, Krylov–Bogolyubov], so they lie in `Inv`, and S1⇐ applies to each.
+  - Necessity WITNESSED by the dichotomy at `:111`: a limit point with dependent slices is VR-stat, not null.
+  - T2′(all) is sufficient (the limit would be product Haar), but it is not necessary.
 - *Status.* OPEN at T: "asymptotic randomization is OPEN" (C-ENV `:247`); "A3: INCONCLUSIVE" (LAW-LIFT `:214`).
-- *Relation to T3.* T3 ⇒ T2′ (PLAN §1). The converse is not determined under §10; see AW-1.
+- *Relation to T3.* T3 ⇒ T2′ ⇒ the placed property. Whether the placed property implies T3 is not determined.
 
 **P4a. RECFORM-2 Q-B (B-strong).**
 - *Role.* The record budget: transient excesses of every cylinder average out, so records are finite in number.
 - *Use.* B-strong is T2(all) from H-PH(2) at T (K-B).
 - *Placement.* PLACED(T2(all)). Necessity WITNESSED: the conclusion is T2(all) by its definition.
 - *Status.* OPEN; RECFORM-2's route through T3 rests on undecided diffusivity (#914 c.7280723092).
-- *Relation to T3.* T3 ⇒ T2. The converse is not determined; see AW-1.
+- *Relation to T3.* T3 ⇒ T2 ⇒ T2′. By AW-1 (reviewed [PD], not used by the verdict under §10), T2′ ⇔ T3 ⇔ T4 for every H-PH(2) start, so B-strong needs diffusivity in substance.
 - *Further observation.* The separation of B from H-A3 ("H-A3 laws fail B by stationarity") holds for every stationary non-Haar law, with no mixing used [R].
 
 **P4b. RECFORM-2 SF-3.**
 - *Role.* One probabilistic framework whose late-time sector gives Haar typicality.
-- *Use.* "SF-3: H-PH's own late-time sector ... At G the answer is NO (A3-READ S3)". RECFORM-2 PLAN §5 scores G's NO from the Cesàro limit points at G being non-Haar, which fixes the reading: "late-time sector" means the Cesàro limit points (deviation D4).
-- *Placement.* PLACED(T2′(all)). Necessity WITNESSED [PD]: SF-3 YES on this reading says that every Cesàro limit point is Haar. On a compact space that is the Cesàro convergence of the averages to Haar, which is T2′(all).
-- *Status.* OPEN.
-- *Relation to T3.* As P3.
+- *Use.* "SF-3: H-PH's own late-time sector. Scored at T only as CONDITIONAL-ON-P8 or OPEN ... At G the answer is NO (A3-READ S3)". At G every reading of "late-time sector" gives NO, so G's score does not fix the reading. RECFORM-2 states none.
+- *Placement.* UNPLACED (S-6): two readings, with different placements. The reading is put to the owner.
+  - **Cesàro reading** (the late-time sector is the set of Cesàro limit points): PLACED(T2′(all)), necessity WITNESSED [PD]. Every Cesàro limit point is Haar exactly when the averages converge to Haar on a compact space.
+  - **Density reading** (the late-time laws are Haar along a density-one set of ticks): T3, so NEEDS-H.
+  - By AW-1 (reviewed) the two readings coincide in substance for H-PH(2) starts.
+- *Status.* OPEN on both readings.
 
 **P5. BSM-2's age question for product starts.**
 - *Use.* Product starts are "labelled CONDITIONAL-ON-DIFFUSIVITY and not argued" (BSM-2 PLAN §4.4 at `0680073b`). No stated conclusion consumes a property.
@@ -268,22 +285,21 @@ Candidates are the BSM-2 noise classes, the A5-PHYS rule classes and the rounded
 
 **Scope E.**
 1. VOID: no. Every scope-E control is green or NOT-TRIGGERED, and G-P8 held.
-2. MODIFICATION-NEEDED: no. The only FAILS is R1 for E6 at prime `q` (including T). In the row's own setting (`q = 2^{16}`) R1 is OPEN, so no placed property FAILS in its row's setting (D2).
-3. NEEDS-HAAR: no row is NEEDS-H.
-4. HAAR-FREE-HOLDS: no. E2, E3, E4, E6 to E12 are POSITED or OPEN.
-5. **HAAR-FREE-OPEN: yes.** Every row is NONE or PLACED with a property that is not Haar-level, and every placed property is OPEN or POSITED, named in §0.
+2. **MODIFICATION-NEEDED: yes.** E6's placed property R1 FAILS for the native rule in the row's own setting (`q = 2^{16}`; also at T), with necessity WITNESSED. The candidates and the narrowing are named in §0 and §5.
+
+Rules 3 to 5 are not reached. For the record: no scope-E row is NEEDS-H or USES-H; the other rows are PLACED at properties that are not Haar-level and are POSITED or OPEN.
 
 **Scope P.**
 1. VOID: no.
 2. MODIFICATION-NEEDED: no FAILS.
-3. NEEDS-HAAR: no row is NEEDS-H. The implication from T2′ or T2 to T3 for these starts is not established by citation (AW-1).
+3. NEEDS-HAAR: no row is NEEDS-H under §10. P4a's implication T2 ⇒ T3 rests on AW-1, which is reviewed but is not a citation; the owner question is in §0.
 4. HAAR-FREE-HOLDS: no.
-5. **HAAR-FREE-OPEN: yes, provisional** on #1673. The open properties are T2′ and T2 at T, and the posit is H-P4. There are no Q rows in this scope.
+5. HAAR-FREE-OPEN: no, since P4b is UNPLACED.
+6. **INCONCLUSIVE: yes**, provisional on #1673 and #1677. The first such row in table order is P4b, and its open step is the owner's choice of reading. There are no Q rows in this scope.
 
 ## 7. Skepticism pass (PLAN §10) and assumption-watch markers
 
 **Favourable placements.**
-- *E5 NONE.* Theorem 23's statement (`Sub:194`) attaches the mixing hypothesis to the slow-bath clause only, and `Sub:129` derives C1, C3, C4 and (C2-structural) without it. The residue conclusion, as stated at `Sub:24`, is reached without "C2-mixing": no narrowing.
 - *E4 placed at H2r, not H1.* Placing it at H1 would have made the exclusion definitional, which counts as silent narrowing of the theorem's conclusion. Kept at H2r.
 - *E3 at uniform erosion.* The lemma's display is its hypothesis iterated. No listed level gives it exactly (D1).
 - *Object and measure.* Checked for every row:
@@ -291,61 +307,63 @@ Candidates are the BSM-2 noise classes, the A5-PHYS rule classes and the rounded
   - E8 and E11's state classes are product Haar or counting laws.
   - E2 and E4 concern coarse-grained hidden sectors, not `F`.
 - *Parameters.* Every accuracy and horizon was read from its source before placement: `ε_min(M_k, n_V)` and the inter-coupling time (E2); `τ_S` (E4); the progressions and cylinders of B-strong (P4a).
-- *The competitor.* B's failure for H-A3 laws holds for every stationary non-Haar law and uses no mixing. SF-3's NO at G is the competitor case.
-- *Countercontrol.* No placement of an axis-T property was obtained by an argument that would apply at G. P3, P4a and P4b are OPEN, and the derivations used ([PD] in P3 and P4b) are sufficiency traces from T2′, which fails at G by K-G's known answer. That is consistent.
+- *The competitor.* B's failure for H-A3 laws holds for every stationary non-Haar law and uses no mixing.
+- *Countercontrol.* No placement of an axis-T property was obtained by an argument that would apply at G. P3, P4a and P4b are OPEN, and the [PD] traces are sufficiency traces from T2′, which fails at G by K-G's known answer. That is consistent.
 
-**Unfavourable placements.** E6's necessity witness is checked in one direction: an equal empirical law forces orbit equals shell. The converse is not used.
+**Unfavourable placements.**
+- E6's necessity witness is checked in one direction: an equal empirical law forces orbit equals shell. The converse is not used.
+- E6's FAILS witness uses only `SM:296`'s conserved `Q_B` and `E`, evaluated on two explicit states.
 
 **Assumption-watch markers.**
-- **AW-1 (scope P; decisive for its label) [C].** Take Bernoulli starts with `p ∈ (0, 1/2)` on both slices.
-  - For a product start, `µ̂_t(χ) = µ̂_0(χ ∘ F^t)` is `(1 − 2p)^{n_t}` with `rank[χ ∘ F^t] ≤ n_t ≤ 2 rank[χ ∘ F^t]`, a nonnegative quantity (the single-site values are A3-READ S2's).
-  - T2′ on all cylinders is equivalent to Cesàro convergence to 0 of each such coefficient.
-  - The Koopman–von Neumann lemma [O] makes that equivalent to convergence to 0 along a density-one set, that is, `rank → ∞` along a density-one set for every nontrivial `χ`: diffusivity as Pivato–Yassawi II define it.
-  - If this composition holds, then T2′ ⇔ T3 ⇔ T4 for these starts. P3 and P4b would need diffusivity, and P4a (T2 ⇒ T2′) would be NEEDS-H. Scope P's label would be NEEDS-HAAR.
-  - §10 of the plan allows the axis-T reintroduction question to be answered only by citation. The composition is not a single citation, so it is recorded here as a conjecture and is not used by the verdict. For `p ∈ (1/2, 1)` the coefficients alternate in sign and the composition does not apply as stated.
-  - Deciding AW-1 is the first step any successor on scope P should take. It is short and needs no route of the forms G-P8 excludes.
+- **AW-1 (scope P) [PD, confirmed by independent review; not used by the verdict].** Take `q = 2` and a Bernoulli(`p`) start on both slices, `p ≠ 1/2`.
+  - *Case `p < 1/2`.* For a product start, `µ̂_t(χ) = µ̂_0(χ ∘ F^t) = (1 − 2p)^{n_t}`, with `rank[χ ∘ F^t] ≤ n_t ≤ 2 rank[χ ∘ F^t]`; this is nonnegative (single-site values as in A3-READ S2, re-derivable from PY I Proposition 5).
+    - T2′ on all cylinders ⇔ Cesàro convergence to 0 of each such coefficient.
+    - By the Koopman–von Neumann lemma [O], that holds ⇔ convergence to 0 along a density-one set ⇔ `rank → ∞` along a density-one set for every nontrivial `χ`. That is diffusivity, T4, as Pivato–Yassawi II define it.
+    - With PY II Theorem 3: T2′ ⇔ T3 ⇔ T4.
+  - *Case `p > 1/2`.* `F` fixes the all-ones state `(𝟙, 𝟙)`, since `A𝟙 = 2d·𝟙 = 0` at `q = 2`. A Bernoulli(`p`) configuration is `(𝟙, 𝟙)` plus a Bernoulli(`1 − p`) configuration, and `F` is linear. So `µ̂_t^{(p)}(χ) = χ(𝟙, 𝟙) µ̂_t^{(1−p)}(χ)`, with a sign independent of `t`, and the case reduces to `1 − p < 1/2`.
+  - *Consequence.* For every H-PH(2) start, P4a (T2 ⇒ T2′) and P4b (either reading) need diffusivity of `F` at T, so in substance scope P is NEEDS-HAAR. P3 is the exception: its placed property, independent slices in the limit points, is not shown to be equivalent to T2′.
+  - Under §10, the axis-T reintroduction question is answered only by citation. Whether the reviewed composition may count as that citation is put to the owner (§0); no label is changed here.
 - **AW-2 (scope E).** Whether H1, uniform erosion or H2 for a partition of the native rule is implied by, or implies, any axis-T or axis-S property of `F`: not determined. `Main:772` (ii) bears on it: the gap belongs to the compression, and the cycle structure of φ does not settle it.
 - **AW-3 (scope E; the gravity sector).**
   - E8's entropy input to the Jacobson chain is stated for a posited uniform or invariant state class, prepared as such.
   - The corpus also posits a low-entropy initial condition (RECFORM-2's H-PH; `Sub:407`; book §18.8), which is not in that class.
   - Applying E8 to such a history needs a route from the preparation to the class on the windows concerned. On record there are two:
-    - axis T: T2′ or a finite-window form, open at T and possibly equivalent to diffusivity (AW-1);
+    - axis T: T2′, open at T and, for product starts, equivalent to diffusivity (AW-1, confirmed by review); or a finite-window form;
     - NC-A noise (§5), at the costs listed there.
   - Which route the gravity sector needs is not determined. This is the one place found where an axis-T property could enter the explanation of how vacuum energy gravitates.
 - **AW-4 (scope E).** Ledger (v)'s identification of (v) with a dynamical question in (iv) (`Main:738`) is not consumed by `Main:62`'s statement of (iv) (E1).
 
-**Operational relevance.** The axis-T properties consumed in scope P (T2, T2′) are asymptotic. The property a finite observer can test, approach on stated windows within stated accuracy over a stated duration (T1), is consumed by no row in either scope. The consumers state no T1 parameters, so this report does not substitute one.
+**Operational relevance.** The axis-T properties consumed in scope P (T2, T2′) are asymptotic, and for product starts they are diffusivity in substance (AW-1). The property a finite observer can test, approach on stated windows within stated accuracy over a stated duration (T1), is consumed by no row in either scope. The consumers state no T1 parameters, so this report does not substitute one.
 
 ## 8. Productivity test (PLAN §11)
 
-The unit is a gem by the fixed test: it places consumers strictly below the property their sources state.
-- E5: NONE, where `Sub:24` lists "C2-mixing".
-- P3, P4a, P4b: Cesàro-type properties, where the sources and #914 state them conditional on diffusivity.
-- E4: the selection rule's content beyond definition is the link to a gap-defined `τ_mix`.
+The unit is a gem by the fixed test, through two items:
+- AW-1 (reviewed) exposes an equivalence no record on `main` names: the Cesàro-type properties that A3's limit identity, B-strong and SF-3 consume are diffusivity itself for the product starts used. This closes the "weaker property" route for those rows.
+- The traced finding that scope E consumes no axis-T property.
 
 Classification:
-- **NEW:** scope E consumes no axis-T property, with every row traced (E1 to E12); E5's residue does not consume the mixing hypothesis.
-- **BORDERLINE:** the scope P placements, pending AW-1, which may show them equivalent to diffusivity for `p < 1/2`.
-- **ELABORATING:** E2 and E4 (where the mixing hypothesis enters, and what (EM) adds); AW-3 and AW-4.
-- **CONFIRMING:** E6, where SM itself records the failure of single-orbit sampling for the exact rule.
+- **NEW:** scope E consumes no axis-T property, with every row traced (E1 to E12); AW-1.
+- **ELABORATING:** E2 and E4 (where the mixing hypothesis enters, and what (EM) adds); P3's placement at independent slices; F1; AW-3 and AW-4.
+- **CONFIRMING:** E6, where SM itself records the failure of single-orbit sampling for the exact rule; the witness at `q = 2^{16}` uses SM's own conserved family.
 
 ## 9. Propagation flags (for owner decision; no text is changed)
 
-- **F1.** `Sub:24`, `Sub:367` and `Str:138` list "C2-mixing" among the conditions under which the reconstruction fixes the local residue. Theorem 23 (`Sub:194`) uses the mixing hypothesis only for the slow-bath form of C2. The listing makes the residue claim look more conditional than its proof is. This is an over-conditioning, not an overclaim.
-- **F2.** `SM:1225` states that "The exact modular-linear rule has shells larger than its order", without the restriction to prime `q`, `p ∤ L`, that the proof at `SM:296` carries. At the composite `q` of the scalar sector the statement is not covered by its cited proof.
-- **F3.** #914's restatement of RECFORM-2's Q-B and SF-3 and of A3's route to row C as "conditional on diffusivity" (c.7280723092) is correct as a sufficient condition. The properties consumed are T2 and T2′. If AW-1 holds, these coincide with diffusivity for `p < 1/2`, and the restatement needs no change for those starts.
+- **F1.** Theorem 23's statement (`Sub:193`) omits the C2-mixing condition that its proof's Stage 1 invokes (`Sub:195`). `Sub:24`, `Sub:367` and `Str:138` list it among the conditions, as the proof uses it. For owner decision under §A.25, together with E5's reading question (whether Stage 1 uses the condition beyond the slow-bath form of C2).
+- **F2.** `SM:1225` gives as its reason that "The exact modular-linear rule has shells larger than its order". The proof at `SM:296` establishes that reason for prime `q`, `p ∤ L`, only. The conclusion, that single-orbit full-shell sampling fails, holds at the scalar sector's `q = 2^{16}` by the conserved `Q_B` that `SM:296` also records (E6). Only the stated reason is narrower than written.
+- **F3.** #914's restatement of RECFORM-2's Q-B and SF-3 and of A3's route to row C as "conditional on diffusivity" (c.7280723092) is correct as a sufficient condition. The properties consumed are T2 and T2′, which are equivalent to diffusivity for the start class used (AW-1, reviewed), so the restatement needs no change for Q-B and SF-3. A3's routing needs only independent slices in the limit points (P3).
 - **F4.** BSM-2's label CONDITIONAL-ON-DIFFUSIVITY for product starts (P5) fits only the first-passage reading of its age question.
 
 ## 10. Deviations from the plan
 
 - **D1.** E3 is placed at the fast-bath lemma's own uniform-erosion hypothesis, an H-axis property not among the listed levels; no listed level reproduces the lemma's display exactly. The verdict is unaffected (the property is not Haar-level, and its status is POSITED).
-- **D2.** E6's status is judged in the consumer's setting (`q = 2^{16}`), where R1 is OPEN, rather than at T, where it FAILS. This decides rule 2 against rule 5 for scope E. Had the headline tuple T been used, rule 2 would have fired on an open obligation of SM, with the corpus's own way out (i) (RB) and way out (ii) (narrowing to the sampled sub-torus, `SM:294`) as the candidate and the narrowing.
+- **D2.** Withdrawn in r1: R1 FAILS in E6's own setting (§3), so no setting judgment is needed.
 - **D3.** The execution-start search added E11 and E12 and did not add (NR), for the reason stated in §2.
-- **D4.** SF-3's reading was fixed from RECFORM-2's own scoring at G instead of being put to the owner under S-6. P4 is reported as sub-rows P4a and P4b; no identifier is renumbered or reused.
-- **D5.** AW-1 is recorded as a conjecture with its two ingredients. It is not derived, under §10. It bears directly on scope P's label.
+- **D4.** P4 is reported as sub-rows P4a and P4b; no identifier is renumbered or reused. In r1, SF-3's reading goes to the owner under S-6, as the plan provides.
+- **D5.** AW-1 is reported as a reviewed paper derivation, outside §10's citation-only rule, and is not used by the verdict. Whether it may count as §10's citation is put to the owner.
 - **D6.** K-G is reported NOT-TRIGGERED in both scopes, although R-CITE ran on axis T, because that route established no property to test.
 - **D7.** Stage 3's Cesàro statement for NC-A composes O-ACC2 T4 with a standard fact [O]. Along progressions it is not established.
-- **D8.** Short sufficiency traces marked [PD] were used in Stage 1 (P3, P4b, E3, E4) as §3 step 3 provides. None concerns T3, T4 or T5.
+- **D8.** Short sufficiency traces marked [PD] were used in Stage 1 (P3, P4b, E3, E4) as §3 step 3 provides. None proves or refutes T3, T4 or T5.
+- **D9.** P3 is placed at an unlisted property, independent slices in every Cesàro limit point, as D1 does for E3. It is not Haar-level.
 
 ## 11. What this report does not establish
 
@@ -359,7 +377,7 @@ Classification:
 
 | Invariant | Result |
 |---|---|
-| Hierarchy, rows, parameters, outcomes and rule fixed before argument | Held. Rows E11, E12 added by the search; P4 split into sub-rows (D3, D4) |
+| Hierarchy, rows, parameters, outcomes and rule fixed before argument | Held. Rows E11, E12 added by the search; P4 split into sub-rows (D3, D4); unlisted placements disclosed (D1, D9) |
 | P8 and P8⁺ not repeated | Held (G-P8; §4) |
 | Use, sufficiency and necessity kept apart | Held. Necessity recorded per row; K-DIR green |
 | Objects and measures not conflated | Held (§7) |
@@ -376,8 +394,9 @@ Classification:
 | Reference | Attached to | Classification |
 |---|---|---|
 | RECFORM-2 PLAN and REPORT at `6796a9c3` (PR #1673) | K-B; rows P4a, P4b | Support off `main`; a gap until #1673 lands. Scope P's label is provisional on it |
-| A3-READ at `9ee5726e` (PR #1662) | AW-1's single-site values (S2); K-G (S3) | Provenance. AW-1 is a conjecture, not used by the verdict; K-G's known answer is derived above from O-ACC2 on `main` |
-| BSM-2 PLAN at `0680073b` (PR #1677) | Row P5; Stage 3 class list, costs and tension | P5's placement reads the plan's own label: support off `main`, a gap until #1677 lands. Stage 3: definitions restated here (provenance); costs quoted as BSM-2 names them (support off `main` for the cost list, a gap until #1677 lands). The BSM-2 report at `c670a0f7` was not used |
+| Independent result review of r0 at `047b5bb8` | E6's FAILS witness (checked there); AW-1's confirmation | Provenance: E6's witness is exact algebra written out here from `SM:296` on `main`, and AW-1 is not used by the verdict |
+| A3-READ at `9ee5726e` (PR #1662) | AW-1's single-site values (S2); K-G (S3) | Provenance. AW-1's single-site values are re-derivable from PY I Proposition 5, and AW-1 is not used by the verdict; K-G's known answer is derived above from O-ACC2 on `main` |
+| BSM-2 PLAN at `0680073b` (PR #1677) | Row P5; Stage 3 class list, costs and tension | P5's placement reads the plan's own label: support off `main`, a gap until #1677 lands. Stage 3: definitions restated here (provenance); costs quoted as BSM-2 names them (support off `main` for the cost list, a gap until #1677 lands). Scope P's label is provisional on it. The BSM-2 report at `c670a0f7` was not used |
 | A5-PHYS PLAN at `952d5ef1` | Stage 3 class list | Definitions restated here: provenance. The report at `c36d498a` was not used |
 | P8 at `91165c7b` (PR #1675); P8⁺ at `493bb7f1` | G-P8 | Provenance |
 | MIX-PHYS PLAN and EVIDENCE at `07d8bac5`; reviews of `13dcf14d` and `5ad0e9db` | Preregistration; provenance of the revisions | Land with this report |
