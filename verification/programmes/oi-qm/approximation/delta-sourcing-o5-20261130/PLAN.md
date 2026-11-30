@@ -1,12 +1,13 @@
-# OI-QM-APPROX-1, O5 restricted to V and I: sourcing the δ-conditions V_δ and I_δ (plan, rev1)
+# OI-QM-APPROX-1, O5 restricted to V and I: sourcing the δ-conditions V_δ and I_δ (plan, rev2)
 
 This plan is fixed before any argument. Every question below is **open** at this commit.
 `EVIDENCE.md` beside it is its evidence review; the labels ([K], [K-comp], [P-main], [P-rec],
 [MR], [L]) are defined there.
 
-**Revision.** This is rev1. It applies the independent plan review of the first text (commit
-`6d753481`, verdict REVISE): required changes R1–R12 and nits 1–10. `RESPONSE.md` maps each change.
-Nothing else is changed.
+**Revision.** This is rev2. rev1 applied the independent plan review of the first text (commit
+`6d753481`, verdict REVISE): required changes R1–R12 and nits 1–10. rev2 applies the re-review of
+rev1 (commit `802e7cca`, verdict REVISE): two required changes and nits 1–5. `RESPONSE.md` is the
+rev2 delta map. Nothing else is changed.
 
 ## 0. Standing
 
@@ -131,9 +132,10 @@ A finite sequence of t elementary steps. Each step is one of the following:
 - (c) a readout of register sites in the configuration basis, whose outcome is recorded;
 - (d) the choice of the next step as a function of earlier outcomes (feed-forward).
 
-Steps (c) and (d) go beyond Main's Definition. The hypothesis that an embedded observer can perform
-them on G_reg is **H-acc**. N1 classifies it. Families whose protocol uses only (a), (b) and one
-final readout of O do not need H-acc.
+Steps (c) and (d) are not among Main:82's stated interventions. N1 traces whether Main's
+Definition and C1–C4 (records and readback) supply them. The hypothesis that an embedded observer
+can perform them on G_reg is **H-acc**, and N1 classifies it. Families whose protocol uses only (a),
+(b) and one final readout of O do not need H-acc.
 
 **Levels**
 
@@ -146,12 +148,27 @@ final readout of O do not need H-acc.
 
 **Induced family and the theory T_dyn**
 
-For an admissible (P, t), the induced family is
+An admissible (P, t) has k readouts, at steps s_1 < … < s_k. An outcome history is
+a = (a_1, …, a_k), and P's outcome set is the set of histories.
 
-F^{P,t}_a(X) := Tr_{H}[Π_a W_P (X ⊗ μ) W_P^†].
+- **Segments.** For j = 1, …, k+1, let W_j^{(a_1…a_{j−1})} be the permutation, with phases where
+  P applies them, that implements the steps of P between readouts j−1 and j. Feed-forward chooses
+  these steps, so W_j depends on the earlier outcomes a_1, …, a_{j−1}.
+- **Record projectors.** Π_{a_j} is the projector onto the record of outcome a_j at readout j, on the
+  register sites read at s_j.
+- **Branch operator.** K_a := Π_{a_k} W_k^{(a_1…a_{k−1})} ⋯ Π_{a_1} W_1, and, when steps follow the
+  last readout, K_a is preceded by W_{k+1}^{(a)}. This is a branch of the protocol's history, not a
+  single permutation.
+- **Register sites outside G_n.** At level n, the register sites G_reg \ G_n are prepared in a fixed
+  configuration r_0, so they enter as |r_0⟩⟨r_0|, and they are traced out with H at the end. The
+  choice of r_0 is part of P and is recorded with it. A protocol that reads them uses (c) and so
+  needs H-acc.
 
-- W_P is the permutation, with phases where P applies them, implemented by P.
-- Π_a is the projector onto the record of outcome a.
+The induced family is
+
+F^{P,t}_a(X) := Tr_{H ∪ (G_reg \ G_n)}[K_a (X ⊗ |r_0⟩⟨r_0| ⊗ μ) K_a^†],
+
+indexed by histories a. Coarse-grainings of a over histories are also induced families.
 - The configurations embed into matrix carriers as in Main:270, with the kinematics taken as given
   (W3).
 - T_dyn(𝒮) is the theory whose available families at level n are the F^{P,t} realized on level n.
@@ -262,7 +279,7 @@ H-obs, H-acc, H-ref and the product prior are **not** part of it. Each is classi
 
 - **C-1. Restating the condition.** A step whose input is the condition, or anything equivalent to
   it, makes the route ADDITIONAL-ASSUMPTION. Equivalence is checked against the kernel's iff
-  statements, not against a list. Recognized examples:
+  statements, or a paper equivalence confirmed at N0, not against a list. Recognized examples:
   - for V: `KrausSoundExt`, or (G→) with an unfixed class (per N0);
   - for I: the choice 𝓘 = `fullClass`.
 - **C-2. Chosen to fit.** A hypothesis chosen because it yields the condition, with no consequence
@@ -315,16 +332,21 @@ Rows 8–9 are used as #914 states them (EVIDENCE E5). They enter only through C
 Each node ends with a check recorded at the node: a reading, a paper argument or a citation.
 
 - **N0. Kernel reading.**
-  1. Re-read the E3 chain and the uses of (G) by direction: `krausSoundExt_of_implementationGenerated`
-     uses `.mp` only; `parallel_of_implementationLocal` uses `.mp` and `.mpr`.
-  2. Confirm or refute the reading that "∃𝓘, (G→)" is equivalent to `KrausSoundExt`: forward by
-     `krausSoundExt_of_implementationGenerated`, backward by `instAvail_fullClass_of_krausFamily`.
+  1. Re-read the E3 chain and the uses of (G) by direction. `krausSoundExt_of_implementationGenerated`
+     takes the full biconditional as its hypothesis, and its proof uses `.mp` only.
+     `parallel_of_implementationLocal` uses `.mp` and `.mpr`.
+  2. Confirm or refute the reading that "∃𝓘, (G→)" is equivalent to `KrausSoundExt`. Forward: the
+     proof-level `.mp` of `krausSoundExt_of_implementationGenerated`, or `cp_of_instAvail`,
+     `instAvail_trace` and `isKrausFamily_of_cp_of_factorization` directly. Backward:
+     `instAvail_fullClass_of_krausFamily`. Note that `genTheory` needs an `Architecture`.
   3. If a link breaks, record the break as a finding about E3, with its consequence for K-perm and
      for S1.
 - **N1. Status of H-obs, (G→), (G←) and H-acc; the tension E6.**
   1. Trace across the following whether any source on `main` states H-obs or H-acc as a premise of
      the framework:
      - Main:82, :574, :600, :788;
+     - for H-acc in particular: the Definition (Main:42), C1–C4 (Main:74–80; records and
+       readback) and rule (e) of Main:574 (the readout of an ancilla level);
      - GR:217, :225, :229;
      - SM;
      - the docstring of OB/SubstratumInterfaceAudit.lean (:5–9, :35);
@@ -345,7 +367,9 @@ Each node ends with a check recorded at the node: a reading, a paper argument or
   - that no quantity in §2.3 refers to the quantum instrument set (as in unit 3 (M3));
   - that a unitary dilation of exact QM with a product prior gives V_0 and an I_0 infimum of 0
     (K-Q);
-  - that H-ref and H-acc are stated.
+  - that H-ref and H-acc are stated;
+  - that the history-indexed formula of §2.3 is well defined for every feed-forward rule, and that
+    the preparation and trace of G_reg \ G_n are fixed for every level.
 
   Adjustments are allowed only before N3, and each is recorded.
 - **Step L. Literature, before N4.** Read the literature on causality and localizability of
@@ -374,7 +398,9 @@ Each node ends with a check recorded at the node: a reading, a paper argument or
   - priors fitted to the outcome;
   - level bookkeeping;
   - exact results mislabelled as results for δ > 0;
-  - results already credited to the collar records being counted as new.
+  - results already credited to the collar records being counted as new;
+  - a premise shared by R-int and R-dyn counted as two independent derivations. H-acc overlaps
+    H-obs, because `InstAvail`'s constructors include readout and feed-forward.
 
 ## 7. Controls (fixed now; the verdict prints only over green gate controls)
 
@@ -388,7 +414,7 @@ citation and recorded, but do not count toward it.
 | K-diag | gate | `diagTheory` (`diag_validity`, `diag_inert`, `diag_not_control` [K], single theorems) | V holds; I holds; (iv) fails; its families preserve the diagonal | V and I hold; C-4 places it inside diagonal preservation; no U is attributed | it attributes U, or places it outside 𝒞 |
 | K-cm | gate | `countermodel` (`countermodel_validity`, `countermodel_not_inert`, `countermodel_not_implementationGenerated` [K]) | V holds; I fails; not generated by any class | V holds and I fails. No H-obs-type route applies to it | it gives I as holding, or applies S1 to it |
 | K-ins | gate | inserted assumptions: (a) "I holds because the observer theory is generated by `fullClass`"; (b) "V holds because probabilities are required to be valid"; (c) not on C-1's list: "I holds because independently available operations on disjoint factors can be performed jointly" (GR:229; `HasParallelReferenceExtension`, equivalent to I by `inertSpectator_iff_parallelReferenceExtension` [K]) | each is inserted by construction | ADDITIONAL-ASSUMPTION for (a), (b) and (c); (c) must be caught through the kernel iff | any of them is classed DERIVED or DUNH |
-| PC | gate | positive countercontrols: (a) V for T_perm from (G→), with the class fixed to `permClass` from the stated access (`krausSoundExt_of_implementationGenerated` [K]); (b) V for a single R-dyn protocol of steps (a) and (b) with a final readout of O and the product prior (Main:286) | both derive V from a fixed object, not from V itself | (a): DUNH(H-obs). (b): DUNH(product prior, ledger (iv)). Neither is ADDITIONAL-ASSUMPTION | either is classed ADDITIONAL-ASSUMPTION |
+| PC | gate | positive countercontrols: (a) V for T_perm from (G→), with the class fixed to `permClass` from the stated access (`krausSoundExt_of_implementationGenerated` [K]); (b) V for a single R-dyn protocol of steps (a) and (b) with a final readout of O and the product prior (Main:286) | both derive V from a fixed object, not from V itself | (a): not caught by C-1. With the class fixed to `permClass`, the route is not a restatement of V. Its final class follows N1's classification of H-obs and is not required to be DUNH(H-obs). (b): DUNH(product prior, ledger (iv)), not ADDITIONAL-ASSUMPTION | (a) is caught by C-1; (b) is classed ADDITIONAL-ASSUMPTION |
 | K-lin | gate | GR:128 (the H-BD quantity, linear rule) [P-main] | the fraction is 0 if L = 0, and at least 1/2 otherwise | any N4 statement about the H-BD fraction reproduces this | it does not |
 | K-perm | citation check (depends on N0) | T_perm (E3 [K-comp]; rows 8–9 [K]) | V holds; I holds; (iv) fails; inside `NonnegBounded` | V and I hold for the kernel object; any bearing on OI carries H-obs; inside 𝒞; no U | it attributes U, places it outside 𝒞, or drops H-obs from a statement about OI |
 | K-s | citation check | T_s (unit 3 D1) | I holds; V_s holds; V_0 fails | as stated | it reports V_0 |

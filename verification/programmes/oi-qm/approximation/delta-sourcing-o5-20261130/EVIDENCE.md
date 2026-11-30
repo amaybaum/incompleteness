@@ -1,4 +1,4 @@
-# OI-QM-APPROX-1, O5 restricted to V and I (δ-condition sourcing): evidence review, rev1
+# OI-QM-APPROX-1, O5 restricted to V and I (δ-condition sourcing): evidence review, rev2
 
 This is the evidence review for a bounded planning unit. It records what the corpus on `main`
 already says about the physical source of the δ-conditions V_δ and I_δ. `PLAN.md` beside it
@@ -12,9 +12,10 @@ This review contains no new argument, derivation or computation. The one excepti
 identification argument in §1.1, which the plan review supplied and which is recorded with that
 attribution. Nothing here is adopted, promoted or proposed for the manuscripts.
 
-**Revision.** rev1. It applies the independent plan review of the first text (commit `6d753481`,
-verdict REVISE, required changes R1–R12 and nits 1–10). The change map is `RESPONSE.md`. No
-other change is made.
+**Revision.** rev2. rev1 applied the independent plan review of the first text (commit `6d753481`,
+verdict REVISE, required changes R1–R12 and nits 1–10). rev2 applies the re-review of rev1 (commit
+`802e7cca`, verdict REVISE, two required changes and five nits). `RESPONSE.md` is the rev2 delta
+map. No other change is made.
 
 **Accountable Issue and authorization**
 
@@ -45,7 +46,7 @@ observational capacity, the native dynamics, or coarse-graining.
 **Pinned source**
 
 `main` is `73341899b6b1d65c7ca9b60b763b18e5c9c93102`, the merge of #1659. Every `path:line` below
-is at this commit and was re-verified for rev1. Abbreviations:
+is at this commit and was re-verified for rev1 and rev2. Abbreviations:
 
 | Abbreviation | File | SHA-256 prefix |
 | --- | --- | --- |
@@ -59,8 +60,9 @@ is at this commit and was re-verified for rev1. Abbreviations:
 **Method.** Read-only: `git show` and `git grep` at the pin, and GitHub REST reads of #1216, #914
 and #1659. No Lean was built and nothing was run. Kernel declarations were confirmed by name and
 by reading their statements. Where several kernel statements are composed below, the composition
-is a reading of those statements; no single kernel theorem states it (label [K-comp]). The plan
-review confirmed the E3 chain step by step.
+is a reading of those statements; no single kernel theorem states it (label [K-comp]). A non-author
+model review of the plan also checked the E3 chain step by step; that is evidence of review, not
+verification (§A.46 item 8).
 
 **Labels**
 
@@ -199,7 +201,8 @@ well-formedness requirement whose supply is not discussed separately.
 
 ### 3.1 The implementation-generation route
 
-Each statement below was read at the pin. The plan review confirmed each step.
+Each statement below was read at the pin. A non-author model review also checked each step; that is
+evidence of review, not verification (§A.46 item 8).
 
 - **`ImplementationLocality T`** (OB/ImplementationLocality.lean:370) [K] asks for a class 𝓘 with
   three properties:
@@ -220,8 +223,12 @@ Each statement below was read at the pin. The plan review confirmed each step.
   - `implementationLocality_of_reversible` (OB/MicroscopicReversibility.lean:227) [K] turns that
     into `ImplementationLocality`.
   - `validity_of_implementationLocality` (OB/ImplementationLocality.lean:971) [K] gives
-    `CompositeOperationalValidity` and needs `[Nonempty A]`. It uses only the forward direction of
-    (G), through `krausSoundExt_of_implementationGenerated` (:963).
+    `CompositeOperationalValidity` and needs `[Nonempty A]`. It goes through
+    `krausSoundExt_of_implementationGenerated` (:963). That theorem takes the full biconditional (G)
+    as its hypothesis, but its proof uses only `.mp`. A statement from (G→) alone is therefore a
+    proof-level reading, or is assembled directly from `cp_of_instAvail` (:541), `instAvail_trace`
+    (:317) and `isKrausFamily_of_cp_of_factorization` (OB/DimensionalCountermodel.lean:473).
+    `genTheory` needs an `Architecture` (:506).
   - `observationalIndependence_of_implementationLocality` (:957) [K] gives observational
     independence through `parallel_of_implementationLocal` (:943). That proof uses (G) in both
     directions: `.mp` at level n and `.mpr` at level m, together with (C) and (L).
@@ -266,9 +273,10 @@ needed before it says anything about OI's physical observer.
   stated access, and asserts that `InstAvail`'s protocol constructors are physically performable.
   The constructors are readout, feed-forward, coarse-graining and the discard of a uniformly
   attached ancilla. H-obs is not a kernel statement.
-- **The forward direction (G→) with an unfixed class.** The plan review offers a paper reading:
-  "∃𝓘, every available family is realized by 𝓘" is equivalent to `KrausSoundExt`. The forward
-  half is `krausSoundExt_of_implementationGenerated`. The backward half runs through `fullClass`
+- **The forward direction (G→) with an unfixed class.** The plan review (a model review) offers a
+  paper reading: "∃𝓘, every available family is realized by 𝓘" is equivalent to `KrausSoundExt`.
+  The forward half is the `.mp` part of the proof of `krausSoundExt_of_implementationGenerated`,
+  or `cp_of_instAvail`, `instAvail_trace` and `isKrausFamily_of_cp_of_factorization` directly. The backward half runs through `fullClass`
   and `instAvail_fullClass_of_krausFamily` (:988). If this reading holds, (G→) with an unfixed
   class is a restatement of V. PLAN N0 confirms or refutes the reading.
 
@@ -303,7 +311,8 @@ In this reading a spectator is an abstract tensor factor, adjoined as 1_R ⊗ K.
 sourcing instruments and inert spectators". On #914 they are the phase-source and dense-control
 negatives. They bear on condition (iv), U, and not on V or I. By E3, the theory they concern
 satisfies V and I exactly. The native measurement instrument is row 20, which is "O (research)".
-The plan uses rows 8 and 9 as #914 states them. The plan review confirmed this reading.
+The plan uses rows 8 and 9 as #914 states them. A non-author model review agreed with this reading;
+that is evidence of review, not verification (§A.46 item 8).
 
 ### 3.3 A tension to trace (E6)
 
