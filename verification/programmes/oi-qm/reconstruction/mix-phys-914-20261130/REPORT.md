@@ -1,4 +1,4 @@
-# MIX-PHYS under #914: which mixing properties OI actually requires (report, r1)
+# MIX-PHYS under #914: which mixing properties OI actually requires (report, r1.2)
 
 **Standing.**
 - Execution of the plan `PLAN.md` rev 1.1 at `07d8bac5` in this directory (sha256 `242e16eb610f2b647d3057d45968cb89d0f41b1bb95f60fd06628e249f1c9519`), with `EVIDENCE.md` rev 1 (sha256 `254d2ca9138e5d7fbba019439a8e84697d4face3d6d7c84f2a64bead755072ae`). The plan was accepted with nits at rev 1 (`5ad0e9db`), and rev 1.1 applies them.
@@ -15,6 +15,10 @@
   - P4b is UNPLACED under S-6, so scope P is INCONCLUSIVE (RC-C);
   - AW-1 is confirmed by independent review for every `p ≠ 1/2`, and P3 is placed at an unlisted property (RC-D).
   The rows, controls and Stage 3 mapping are otherwise unchanged.
+- Revision r1.2 applies the three nits of the re-review of r1.1 at `0ed80103` (ACCEPT-WITH-NITS):
+  - E5's trace quotes `Sub:127`;
+  - E5 and F1 move from the gem and NEW claims to CONFIRMING, as support for the authorized F6 correction;
+  - F1's site list gains `architecture_check.py:1086`.
 
 ## 0. Verdict
 
@@ -109,6 +113,7 @@ Each row gives, in this order: the physical role; the exact use; the placement; 
 - *Role.* Observed physics fixes the local lattice/gauge residue.
 - *Use.* Theorem 23's statement (`Sub:193`) attaches the mixing hypothesis to the slow-bath form of C2 only: "The slow-bath form of C2 additionally uses the stated mixing hypothesis". The trace of the residue conclusion [R]:
   - Stage 1 (`Sub:121` to `:141`) delivers C1 and C4 from M1-T "without further hypothesis", C3 by the capacity bound, and C2 in its structural and persistence forms without mixing (`Sub:129`, `:135`, `:137`).
+  - Stage 1's list states C2 as "record persistence — the slow bath one realization" (`Sub:127`). This is an existence claim: some realization has a slow bath. It needs no mixing hypothesis, because `Sub:129` attaches the hypothesis only to the inference from observed memory to a slow bath (the slow-bath form of C2's necessity), not to the existence of a slow-bath realization.
   - No step of Stage 2 (`Sub:145` to `:173`), Lemma 23.0 (`Sub:191`) or Stage 3 (`Sub:175` to `:185`) consumes slow-bath C2 or a mixing hypothesis.
   - "C2-mixing" is defined nowhere in the corpus; its only referent is the slow-bath hypothesis of Main §3.4 (E2).
   - The proof's clause "and the C2-mixing condition" (`Sub:195`) and `Sub:129`'s last sentence ("The framework's gauge-group derivation through Stage 2 inherits this conditional") attach the condition without a step that uses it.
@@ -342,15 +347,16 @@ Rules 3 to 5 are not reached. For the record: no scope-E row is NEEDS-H or USES-
 
 ## 8. Productivity test (PLAN §11)
 
-The unit is a gem by the fixed test, through three items:
+The unit is a gem by the fixed test, through two items:
 - AW-1 (reviewed) exposes an equivalence no record on `main` names: the Cesàro-type properties that A3's limit identity, B-strong and SF-3 consume are diffusivity itself for the product starts used. This closes the "weaker property" route for those rows.
 - The traced finding that scope E consumes no axis-T property.
-- E5 is placed NONE where `Sub:24`, the proof at `Sub:195` and `Sub:129` attach "C2-mixing". This rests only on the trace of §3.
 
 Classification:
-- **NEW:** scope E consumes no axis-T property, with every row traced (E1 to E12); AW-1; E5's residue does not consume the mixing hypothesis (as far as the trace of §3 reaches).
-- **ELABORATING:** E2 and E4 (where the mixing hypothesis enters, and what (EM) adds); P3's placement at independent slices; F1; AW-3 and AW-4.
-- **CONFIRMING:** E6, where SM itself records the failure of single-orbit sampling for the exact rule; the witness at `q = 2^{16}` uses SM's own conserved family.
+- **NEW:** scope E consumes no axis-T property, with every row traced (E1 to E12); AW-1.
+- **ELABORATING:** E2 and E4 (where the mixing hypothesis enters, and what (EM) adds); P3's placement at independent slices; AW-3 and AW-4.
+- **CONFIRMING:**
+  - E6, where SM itself records the failure of single-orbit sampling for the exact rule; the witness at `q = 2^{16}` uses SM's own conserved family.
+  - E5 and F1, as support for the already authorized F6 correction, which names "C2-mixing" as a defect.
 
 ## 9. Propagation flags (for owner decision; no text is changed)
 
@@ -358,7 +364,8 @@ Classification:
   - the proof's clause "and the C2-mixing condition" (`Sub:195`);
   - `Sub:129`'s last sentence;
   - `Sub:24`, `Sub:367`, `Str:138` and `Methodology:339`;
-  - the book mirrors `ch02-substratum.md:88` / FULL `:720` and `ch00-introduction.md:95` / FULL `:320`.
+  - the book mirrors `ch02-substratum.md:88` / FULL `:720` and `ch00-introduction.md:95` / FULL `:320`;
+  - the string "reconstruction uniqueness is conditional: C2-mixing, M1, ..." in `papers/oi_lattice_code/architecture_check.py:1086` (flagged only, not edited).
   A separate correction of exactly this defect is already authorized by owner decision, defect F6 ("F6, C2-mixing and Sub:129/135 | AUTHORIZE separate correction preparation and review; no merge yet", quoted at `verification/audits/foundations/a1exit-deletion-20261121/PREREG.md:5643`). F1 is evidence for that correction and adds no new authorization.
 - **F2.** `SM:1225` gives as its reason that "The exact modular-linear rule has shells larger than its order". The proof at `SM:296` establishes that reason for prime `q`, `p ∤ L`, only. The conclusion, that single-orbit full-shell sampling fails, holds at the scalar sector's `q = 2^{16}` by the conserved `Q_B` that `SM:296` also records (E6). Only the stated reason is narrower than written.
 - **F3.** #914's restatement of RECFORM-2's Q-B and SF-3 and of A3's route to row C as "conditional on diffusivity" (c.7280723092) is correct as a sufficient condition. The properties consumed are T2 and T2′, which are equivalent to diffusivity for the start class used (AW-1, reviewed), so the restatement needs no change for Q-B and SF-3. A3's routing needs only independent slices in the limit points (P3).
