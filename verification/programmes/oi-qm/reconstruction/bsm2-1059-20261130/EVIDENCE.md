@@ -1,6 +1,6 @@
 # BSM-2 under #1059: evidence review for the plan
 
-**Standing.** Revision 1 (answers the independent plan review of `9e26b9e6`, REVISE, items 1–11 and nits). Evidence review for a bounded paper-only planning unit under #1059, part (b).
+**Standing.** Revision 2 (answers the delta check of revision 1 at `cd3c74ab`, REVISE, A1, A2, B and nits a–d; revision 1 answered the plan review of `9e26b9e6`). Evidence review for a bounded paper-only planning unit under #1059, part (b).
 Planning authorized by the owner at #1059 comment 7280044403 (`amaybaum`, 2026-11-30T13:34:38Z);
 execution is not authorized and needs a separate owner approval. Writer: Claude. Branch
 `research/bsm2-1059-20261130`; directory `verification/programmes/oi-qm/reconstruction/bsm2-1059-20261130/`.
@@ -50,7 +50,7 @@ Haar.
 
 | # | Statement | Layer | Where | Standing |
 |---|---|---|---|---|
-| F1 | RECFORM-2 SF-1: H-PH(2, `p`) is the local limit, on fixed windows, of product Haar conditioned on a one-site frequency macrostate at one tick; "a reformulation of H-PH, not an elimination: the posit relocates to the macrostate condition". SF-2: the same with a selected location. SF-3 at T: CONDITIONAL-ON-P8 | [P-off] | branch `research/recform2-914-20261130` at `6796a9c360996a577eae4396797f90a84dc192f2`, `REPORT.md` §5 (PR #1673, open, not merged) | Owner accepted the reviewed result, #914 c.7279706105 (2026-11-30T13:20:36Z); model-written and model-reviewed |
+| F1 | RECFORM-2 SF-1: H-PH(2, `p`) is the local limit, on fixed windows, of product Haar conditioned on a one-site frequency macrostate at one tick; "a reformulation of H-PH, not an elimination: the posit relocates to the macrostate condition". SF-2: the same with a selected location. SF-3 at T: CONDITIONAL-ON-P8, which #914 c.7280723092 restates as conditional on diffusivity of `F` at T (undecided) | [P-off] | branch `research/recform2-914-20261130` at `6796a9c360996a577eae4396797f90a84dc192f2`, `REPORT.md` §5 (PR #1673, open, not merged) | Owner accepted the reviewed result, #914 c.7279706105 (2026-11-30T13:20:36Z); model-written and model-reviewed |
 | F2 | RECFORM-2 entropy-density finding (R4): by cenv-screen D1 R3 the native rule conserves the entropy density of translation-invariant laws, so H-PH(2)'s per-site deficit `2(1 − h(p))` holds at every tick; the epoch-specific content of "low-entropy initial condition" is the one-tick product form. Assumption-watch: the phrase conflates a conserved density deficit with an epoch-specific absence of correlations | [P-off] | as F1, `REPORT.md` §2 | as F1 |
 | F3 | RECFORM-2 physical-motivation scheme: independence tests I-1 to I-4; score order NOT-INDEPENDENT, NOT-SELECTING, INDEPENDENT-UNLINKED, LINKED; per-feature physical levels; verdict INCONCLUSIVE (line 7); support "mathematical CONSISTENT-ONLY; physical F-1 PROVISIONAL, F-2 ABSENT, F-3 PROVISIONAL (formal reading), F-4 ABSENT, F-5 ABSENT; empirical OPEN" | [P-off] | as F1, `REPORT.md` §0, §2 | as F1 |
 | F4 | RECFORM-1: E1 (no exact two-sided write for any law with full-support window marginals, including Haar and the N-law), P1 (record budget along IL-2), C4b (`ν = 1/2` kills writes), C5 (R-mirror), Prop. W2 (a robust write at `|1 − 2p| ≥ y*`) | [P-off] | rev 1 at `9ee5726e` | Owner accepted results, #914 c.7277927374 |
@@ -60,7 +60,7 @@ Haar.
 
 | # | Content used | Source |
 |---|---|---|
-| G1 | Authorization (verbatim, five items, "Apply the amended §A.29 physical-first methodology", "BSM-2 execution requires separate approval", three-lane cap) | #1059 c.7280044403 (`amaybaum`, 2026-11-30T13:34:38Z) |
+| G1 | Authorization (verbatim, five items, "Apply the amended §A.29 physical-first methodology", "BSM-2 execution requires separate approval"; the execution cap, three lanes there, is five lanes from #914 c.7280723092) | #1059 c.7280044403 (`amaybaum`, 2026-11-30T13:34:38Z) |
 | G2 | Ranking: BSM-2 third; U3 scope ("H-P4 is introduced as a named hypothesis ... decide whether the zero-noise limit exists and equals product Haar on S-inf (d = 3, and d = 1 as contrast), and settle test T"; "Rejection. Dependence on ν"; "Pairing it with AW-PASS-1 must be explicit"); row T3 of the per-thread table; AW-PASS-1 ("A Born-measure route through Haar and a record route therefore need different laws ... Neither selection may silently assume the other") | #914 c.7278145390 (owner decision record, 2026-11-30T12:14:04Z) |
 | G3 | Physical-first methodology ("Physical meaning → Physical motivation → Mathematical formulation → Derivation → Independent testing → Assumption reduction"; "An independent prediction is not itself empirical confirmation. Likewise, mathematical consistency is not itself physical justification") | #914 c.7278823197 (2026-11-30T12:42:58Z); AGENTS.md §A.29 "Introduce, then challenge" at `D` |
 | G4 | Posit review: (iv) ranks first for weakest physical justification relative to load; scored S / Pa (weak) / A | #914 c.7279708462 (2026-11-30T13:20:42Z) |

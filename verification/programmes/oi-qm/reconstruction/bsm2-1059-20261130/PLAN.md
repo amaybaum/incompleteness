@@ -1,8 +1,8 @@
 # BSM-2 under #1059: physical meaning, universality and target independence of the zero-noise selector P4 (plan)
 
-**Standing.** Revision 1: answers the independent plan review of `9e26b9e6` (REVISE, items 1–11 and nits) as a minimal change. Paper-only planning unit under #1059, part (b). Planning authorized by the
+**Standing.** Revision 2: answers the delta check of revision 1 at `cd3c74ab` (REVISE: A1, A2, B and nits a–d) as a minimal change; revision 1 answered the plan review of `9e26b9e6`. Paper-only planning unit under #1059, part (b). Planning authorized by the
 owner at #1059 comment 7280044403 (`amaybaum`, 2026-11-30T13:34:38Z); **execution is not authorized** and
-needs a separate owner approval within the three-lane cap. Writer: Claude. Branch
+needs a separate owner approval within the five-lane cap (#914 c.7280723092). Writer: Claude. Branch
 `research/bsm2-1059-20261130`. Drafting snapshot `D`: `main` at `c5f36e50`, the parent of the plan's first commit. An independent non-author
 review accepts this exact plan before any argument; the report gets its own review; landing needs a
 separate owner decision. No computation and no enumeration (any enumeration needs its own authorization
@@ -83,9 +83,10 @@ under order O1.
 
 | ID | Motivation | Features it could select | Note fixed in advance |
 |---|---|---|---|
-| M1 | Stochastic stability: the statistics a deterministic system displays are those robust to arbitrarily small random perturbation, since no system is perfectly isolated (Kifer; Young [O], to be read) | G-1, G-6, G-7 | Its strict reading quantifies over **all** small perturbations: the value it selects for G-5 is the full class list, NC-Z included, a periphery value (§2.3, consequence rule) |
+| M1s | Stochastic stability, strict reading: the statistics a deterministic system displays are those robust to **all** arbitrarily small random perturbations, since no system is perfectly isolated (Kifer; Young [O], to be read) | G-1, G-5, G-6, G-7 | The value it selects for G-5 is the full class list, NC-Z included, a periphery value (§2.3, consequence rule) |
+| M1g | Stochastic stability, generic reading: robustness to small perturbations that move every state (non-degenerate at every state) | G-1, G-5, G-6, G-7 | Scored separately from M1s; it selects a core-only value for G-5 only if its restriction to perturbations that move every state is itself independently motivated (I-2, I-4) |
 | M2 | Residual coupling to an environment outside the substratum (reading E-ext) | G-1, G-3 | Adopting an outside source is a Layer-0 addition: the substratum becomes open, the evolution becomes a random composition rather than the iterate `φ^t` of one map, retracting ledger (xvi), and Main's deterministic-bijection results become at risk (§3, §7) |
-| M3 | Residual coupling to the substratum's own complement (reading E-int). The E-int environment is the set of substratum degrees of freedom outside the observed region `R` that the A5 rule couples to `R`, in two sub-readings. **E-int-S:** the sites outside `R`. Under nearest-neighbour A5 they couple to `R` only at its boundary, so the induced noise has `ζ̂(a) = 1` for every `a` supported in `R`'s interior, Q-N2's sufficient condition fails, and the value selected is boundary-localized correlated noise (an NC-B-gen value, periphery). **E-int-H:** a hidden degree of freedom at each site, coupled to it by the rule; bulk per-site noise needs these, and the selected two-slice rule has none, so adding them changes the site's configuration space and is judged by the Layer-0 test | G-1, G-4 (via Q-N2's linear coupling) | Freshness then fails exactly on finite carriers and needs an incoming supply on infinite ones (E3; `papers/Substratum.md:58`). G-3 tension: a hidden sector that supplies influence uncorrelated with the system's past holds no record of the visible past, against (C2) memory persistence, the readback lemma and the fast-bath erasure lemma (§3) |
+| M3 | Residual coupling to the substratum's own complement (reading E-int). The E-int environment is the set of substratum degrees of freedom outside the observed region `R` that the A5 rule couples to `R`, in two sub-readings. **E-int-S:** the sites outside `R`. Under nearest-neighbour A5 they couple to `R` only at its boundary, so the induced noise has `ζ̂(a) = 1` for every `a` supported in `R`'s interior, Q-N2's sufficient condition fails, and the value selected is boundary-localized correlated noise. It is not translation-invariant, so it lies outside all seven classes of §4.1; for the consequence rule it counts as a periphery value. **E-int-H:** a hidden degree of freedom at each site, coupled to it by the rule; bulk per-site noise needs these, and the selected two-slice rule has none, so adding them changes the site's configuration space and is judged by the Layer-0 test | G-1, G-4 (via Q-N2's linear coupling) | Freshness then fails exactly on finite carriers and needs an incoming supply on infinite ones (E3; `papers/Substratum.md:58`). G-3 tension: a hidden sector that supplies influence uncorrelated with the system's past holds no record of the visible past, against (C2) memory persistence, the readback lemma and the fast-bath erasure lemma (§3) |
 | M4 | Unresolved degrees of freedom: the hidden sector's influence on an observed region, at the observer's finite resolution, acts as effective noise | G-1, G-2, G-3 | Epistemic; relates to Main posit (v), "one conditional wearing two hats" with (iv) (E14). G-3 tension as for M3: fresh hidden influence conflicts with (C2) necessity and the readback lemma, which require hidden degrees of freedom to carry the visible past (§3) |
 | M5 | Entropy increase: noise is the mechanism by which entropy density rises to its maximum | G-5, G-6 | At risk of restating posit (iv) (P2); scored NOT-INDEPENDENT if its content is (iv) |
 | MT | Countercontrol: "the law under which quantum statistics, Born weights or quantum typicality are reproduced" | — | Must score NOT-INDEPENDENT (K-TGT) |
@@ -109,7 +110,9 @@ under order O1.
   selects a periphery value counts against the core restriction. The restriction's feature is then
   CONTESTED unless the best candidate selecting a core-only value has a strictly higher score than every
   candidate selecting a periphery value; a CONTESTED feature has physical level ABSENT for the core
-  restriction (RC-3, §9 line 3). Known cases: M1's strict reading (G-5) and E-int-S (G-2, G-3).
+  restriction (RC-3, §9 line 3). Known cases: M1s (G-5) and E-int-S (G-2, G-3). **Disclosed:** unless a
+  core-only candidate is LINKED, G-5 (through M1s) and G-2 and G-3 (through E-int-S) will be CONTESTED, so
+  §9 line 3 is the likely outcome if the core is universal.
 
 ### 2.4 Physical level per feature and for H-P4
 
@@ -153,7 +156,7 @@ All classes act on the current slice unless stated, are translation-invariant, a
 | NC-A′ | As NC-A on the previous slice or on both slices | as NC-A |
 | NC-B | Additive, i.i.d. over ticks, spatially dependent noise field of translation-invariant law `η_ε` with non-degenerate single-site marginal | NC-B-mix: `η_ε` mixing under translations. NC-B-gen: no mixing condition |
 | NC-C | Additive, independent over sites, temporally dependent: `ξ_{j,t} = g(h_{j,t})`, where for each site `(h_{j,t})_t` is a stationary Markov chain on a finite set `H` with transition matrix `P_ε`, `g : H → 𝔽_q`, and sparsity `Pr(ξ_{j,t} ≠ 0) → 0` as `ε → 0`; stationary laws are those of the joint Markov chain `(X, h)`, with `X`-marginals reported | NC-C-mix: each `P_ε` irreducible and aperiodic. NC-C-gen: no such condition (includes frozen noise, `P = I`, `ξ_t = ξ_0`) |
-| NC-D1 | Site kernels, independent over sites and ticks, **doubly stochastic** at each site and non-degenerate at every state. Non-convolution example (`q ≥ 3`): with probability `ε` apply a uniformly random element of the full symmetric group of `𝔽_q`. NC-D1 ∩ convolution kernels = NC-A (a convolution kernel is doubly stochastic, and non-degenerate at every state exactly when `ν` is not a point mass); at `q = 2` every permutation is a translation and the example lies in NC-A | every such family |
+| NC-D1 | Site kernels, independent over sites and ticks, **doubly stochastic** at each site and non-degenerate at every state. Non-convolution example (`q = 3`): with probability `ε/2` apply the transposition `(0 1)`, with probability `ε/2` apply `(1 2)`; it is doubly stochastic, moves every state with positive probability, and is not translation-invariant. NC-D1 ∩ convolution kernels = NC-A (a convolution kernel is doubly stochastic, and non-degenerate at every state exactly when `ν` is not a point mass). A uniformly random permutation, and any conjugation-invariant random permutation, is a convolution (NC-A). At `q = 2` every doubly stochastic site kernel is a convolution, so NC-D1 ∖ NC-A is empty and U-D1 is informative only at `q ≥ 3` | every such family |
 | NC-D2 | As NC-D1 but not doubly stochastic, non-degenerate at every state | every such family |
 | NC-Z | State-degenerate site kernels: some state is left unmoved with certainty (reset to 0 with probability `ε`; for `q ≥ 3`, multiplication by a random unit) | every such family |
 
@@ -176,7 +179,7 @@ core restriction is therefore itself scored as features G-2, G-3 and G-5 in §2,
   open.
 - **U-C (NC-C-mix).** Stationary laws of the joint chain (system and noise process) and their `X`-marginals:
   is `Z = {Haar}`? This relaxes H-IND (BSM-1) to temporal decorrelation.
-- **U-D1 (NC-D1).** Is `Stat(ε) = {Haar}` (Haar is stationary, §4.5), and is `Z = {Haar}`?
+- **U-D1 (NC-D1, `q ≥ 3`).** Is `Stat(ε) = {Haar}` (Haar is stationary, §4.5), and is `Z = {Haar}`?
 - **U-D2 (NC-D2).** `Haar ∉ Stat(ε)` in general. Is `Z = {Haar}` nonetheless?
 - **U-Z, U-B-gen, U-C-gen.** Reported as fixed in advance (§4.5); no further argument required.
 
@@ -207,7 +210,7 @@ class).
 ### 4.5 Disclosed in advance (elementary; written out and checked in the report)
 
 These fix parts of §4.3 and §6 before argument. The NC-Z, NC-B-gen, NC-C-gen and NC-D1 items are also the
-controls K-RST, K-MUL, K-SC, K-FRZ and K-PERM (§10): a failed write-out voids the run (§9 line 1) rather
+controls K-RST, K-MUL, K-SC and K-FRZ (§10): a failed write-out voids the run (§9 line 1) rather
 than changing a label.
 - NC-A, NC-A′: UNIVERSAL at `d = 3` and `d = 1` (E2; U-A is its control).
 - NC-Z: `δ₀ ∈ Stat(ε)` for every `ε`, since every A5 rule fixes 0 ([K] `phi_fixes_zero`) and the kernel
@@ -219,9 +222,11 @@ than changing a label.
   select: NO-LIMIT or NOT-UNIVERSAL (the report states which).
 - NC-D1: Haar is in `Stat(ε)` (doubly stochastic site kernels preserve the product uniform law). Uniqueness
   is open.
-- Monotone part of Q-ED: for every kernel that preserves Haar (NC-A, NC-A′, NC-D1), the relative entropy to
-  Haar on every window, and hence the entropy-density deficit, does not increase (data processing; the
-  H-theorem for Haar-preserving kernels). Only strictness and the lifetime are open.
+- Monotone part of Q-ED, for translation-invariant laws: `F` conserves the entropy-density deficit (E13), and
+  a Haar-preserving noise step (NC-A, NC-A′, NC-D1) does not increase it (data processing). So the deficit
+  does not increase under `K_ε ∘ F`. This holds for the density only: `F` maps a window to a larger one and
+  can raise windowed relative entropy (RECFORM-2's P1 is the same fact), so any windowed statement stays an
+  open question. Only strictness and the lifetime of the density deficit are open.
 - Q-T: no record on `main` at `D` fixes FC-4 or FC-5 (BSM-1 Q-T; E5), and FC-4 and FC-5 are load-bearing by
   the NC-B-gen and NC-C-gen items above. So Q-T is T-FAIL or T-INCONCLUSIVE under each reading (§5).
 - Q-REC-3 at tick 0: RECFORM-2 SF-1 (`ε = 0`, one tick) already gives the local law of the conditioned
@@ -266,10 +271,12 @@ suffices" is assumed.
 - **Q-REC-2 (transient regime).** Under `K_ε ∘ F` started from a non-stationary law (H-PH(2, `p`), RECFORM-2's
   start), do finite-horizon record properties that hold with strict inequalities at `ε = 0` persist for all
   sufficiently small `ε`, while the law tends to Haar as `t → ∞`? And can G-6 (`t ≫ 1/ε`) hold together with
-  the observed persistence of the low-entropy deficit that H-PH encodes? Labels (first match):
-  **CONFLICT** (G-6 cannot hold at an epoch at which the deficit persists, so H-P4's regime excludes the
+  the observed persistence of the low-entropy deficit that H-PH encodes? The labels are told apart by their
+  input: CONFLICT uses the observed epoch and its persistent deficit as data; DISJOINT-EPOCHS is a
+  model-level finding made without that input. Labels (first match):
+  **CONFLICT** (with the observed epoch as data: G-6 cannot hold at an epoch at which the deficit persists, so H-P4's regime excludes the
   observed epoch; or a component the record criteria require is destroyed at every `ε > 0`, as an exact
-  property would be); **DISJOINT-EPOCHS** (records only at `t ≪ 1/ε`, the H-P4 law only at `t ≫ 1/ε`, never
+  property would be); **DISJOINT-EPOCHS** (model level, without the observed epoch as data: records only at `t ≪ 1/ε`, the H-P4 law only at `t ≫ 1/ε`, never
   at one epoch: the record question reduces to RECFORM's `ε = 0` question, which stays OPEN, and H-P4 does
   not describe the record epoch); **COEXISTENCE** (record-bearing structure and G-6 hold at one epoch);
   **INCONCLUSIVE**. This asks
@@ -291,8 +298,8 @@ suffices" is assumed.
 - **Q-ED (entropy density under P4's noise).** The closed rule conserves entropy density (E13). Under NC-A at
   `ε > 0`, does the entropy density of every translation-invariant non-Haar law strictly increase in finite
   time, so that H-PH's density deficit (F2) has a finite lifetime? Labels: **DECAYS**, **CONSERVED-FOR-SOME**
-  (witness), **INCONCLUSIVE**. The monotone part is known (§4.5); the question is strictness and a lifetime
-  of order `1/ε`. The rule is time-symmetric (`RFR = F⁻¹`); any arrow comes from G-3 (H-IND (BSM-1)): the
+  (witness), **INCONCLUSIVE**. The monotone part of the density deficit is known (§4.5); the question is
+  strictness and a lifetime of order `1/ε`. Windowed relative entropy is not claimed monotone. The rule is time-symmetric (`RFR = F⁻¹`); any arrow comes from G-3 (H-IND (BSM-1)): the
   noise is independent of the past, not of the future. The report states this time orientation as an
   assumption, not a result, and links it to §12's cross-thread marker on posit (xiv).
 - Any step that needs the identity of A3's Cesàro limits from Bernoulli laws is labelled
@@ -308,7 +315,7 @@ suffices" is assumed.
 | IP-1 | Universality over the core `𝒦*` (UNIVERSAL on U-B, U-C, U-D1, U-D2): noise details do not matter. This is robustness of H-P4, not an independent prediction | P4 with the noise law or class as a fitted parameter; it is the hard-to-vary content |
 | IP-2 | At `d = 3`, H-P4 excludes the invariant non-Haar laws `m_H`, K-stag and `δ₀` that P2 over `Inv_⟨F⟩` admits or ties with (R1-INF Prop. 9 `*`; BSM-1); at `d = 1` the two agree (K-D1) | P2 over `Inv_⟨F⟩` (posit (iv) without (G3)) |
 | IP-3 | On S-tor, H-P4 gives counting, while P2∘P5 has at least `q` maximizers, none counting (BSM-1 Q-E (e1), deviation 2) | P2∘P5 (ergodic-first) and P3b (actual orbit) |
-| IP-4 | Q-ED = DECAYS, restricted to its open content: the decrease is strict, with lifetime of order `1/ε` (the monotone part is known, §4.5). Candidate empirical consequence: an arrow that persists over the cosmic age bounds `ε` per tick from above (`ε ≲` one over the age in ticks); the tick length is not fixed, so the empirical level is OPEN, not SUPPORTED | P0∧P2 and P3a, which are static and carry no time scale; the closed rule (O2) |
+| IP-4 | Q-ED = DECAYS, restricted to its open content: the entropy-density deficit decreases strictly, with lifetime of order `1/ε` (its non-increase is known, §4.5; no windowed claim). Candidate empirical consequence: an arrow that persists over the cosmic age bounds `ε` per tick from above (`ε ≲` one over the age in ticks); the tick length is not fixed, so the empirical level is OPEN, not SUPPORTED | P0∧P2 and P3a, which are static and carry no time scale; the closed rule (O2) |
 | IP-5 | Q-REC-2: stationary records are null and record-bearing structure is transient on a time scale set by `ε` (Q-AGE) | static selectors, which say nothing about retention |
 
 IP-2 and IP-3 are postdictions already on `main`; IP-4 and IP-5 are the open independent predictions and could
@@ -342,7 +349,7 @@ list as its preserved-results controls.
 ## 8. Support-level outcome labels (fixed now)
 
 - **Mathematical.** CONSISTENT-AND-PRODUCTIVE (no contradiction with §3, and at least one of IP-1, IP-4, IP-5
-  decided favourably at model level, IP-4 counting only for strictness and lifetime: its monotone part is
+  decided favourably at model level, IP-4 counting only for strictness and lifetime of the density deficit: its non-increase is
   known, and counting it would decide this label in advance); CONSISTENT-ONLY (no contradiction, none decided favourably);
   INCONSISTENT (a §3 result contradicted); INCONCLUSIVE.
 - **Physical.** Per motivation and per feature (§2.3, §2.4): SUPPORTED, PROVISIONAL or ABSENT; overall the
@@ -396,7 +403,7 @@ Q-ED, Q-AGE, the IP table and the three support levels are printed beside every 
 | K-MUL | `q ≥ 3`, multiplication by a random unit | `δ₀` and Haar both in `Stat(ε)`: NO-LIMIT | [K] `phi_fixes_zero`; NR-1 Lemma 2.1; elementary [P-here] |
 | K-SC | spatially constant field `ξ_j = ξ` | the uniform law on spatially constant configurations is stationary: NO-LIMIT | elementary [P-here] |
 | K-FRZ | frozen noise, `ξ_t = ξ_0` | invariance under a fixed affine bijection does not select: NO-LIMIT or NOT-UNIVERSAL | elementary [P-here] |
-| K-PERM | NC-D1 permutation example | positive control: at `q = 2` it lies in NC-A and gives `Stat(ε) = {Haar}`; at `q ≥ 3` Haar is in `Stat(ε)` (uniqueness is U-D1's question) | BSM-1 Q-N1; NR-1 Lemma 2.1; elementary [P-here] |
+| K-PERM | uniformly random permutation with probability `ε`, every `q` | positive control for the reduction to NC-A: the kernel is `(1−ε)δ_x + εU`, a convolution with `ν = (1−ε)δ₀ + εU`, so `Stat(ε) = {Haar}` | BSM-1 Q-N1; NR-1 Lemma 2.1; elementary [P-here] |
 | K-TOR | S-tor, NC-A | counting is the unique stationary law | BSM-1 deviation 2 |
 | K-S1 | product Haar | ¬VR-stat for every admissible readout | O-ACC2 S1⇐, T1 |
 | K-ED0 | closed rule | entropy density conserved | cenv-screen D1 R3 |
@@ -443,10 +450,10 @@ Busch-type noncontextuality that presupposes Hilbert space, envariance) is flagg
   - UNIVERSAL on a core class: the core was drawn knowing the periphery; and universality may again have one
     source, the carrier's group structure (BSM-1 §9). The report states whether each universal proof uses
     only additivity and Fourier damping.
-  - An INDEPENDENT score: M1's literature concerns smooth or hyperbolic systems; transfer to the substratum is
+  - An INDEPENDENT score: the literature behind M1s and M1g concerns smooth or hyperbolic systems; transfer to the substratum is
     unverified until argued. M2 is a Layer-0 addition. M3 fails freshness exactly on closed carriers.
   - ONE-LAW-PLUS-CONDITION: relocates the question to the conditioning event; it is not a derivation.
-  - DECAYS: the monotone part is known, and the arrow comes from G-3 (freshness with respect to the past), an
+  - DECAYS: the non-increase of the density deficit is known, and the arrow comes from G-3 (freshness with respect to the past), an
     imported time orientation, stated as such.
   - DISJOINT-EPOCHS or a favourable Q-REC-2 label: separation by time scales means H-P4 does not describe the
     observed epoch if records live there; compatibility by separation is not support for H-P4 at that epoch.
