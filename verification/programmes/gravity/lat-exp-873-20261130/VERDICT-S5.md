@@ -16,7 +16,7 @@
 - **Base.** D is `c862eb5ab9eee181c66e95562766f3c452482cfd`; line numbers are at D. The drift of `main` is treated under CK-F.
 - **Rule applied.** PLAN §7: the headline ladder for Q-L1 (first match), with the S4 overall labels as input. The ladder includes the rev1.1 rule that, for headlines (v) and (vi), a label 4 whose braces name only ledger items or named conditions counts as 5.
 - **Status.**
-  - Paper derivations [EA-here] have had independent result review (S6, with the corrections of §9) and await owner acceptance (S7).
+  - Paper derivations [EA-here] have had independent result review (S6 and its delta check, with the corrections of §9) and await owner acceptance (S7).
   - Nothing here is established on `main`.
   - No premise is adopted (§A.50 item 6).
 - **Named conditions on every verdict.**
@@ -99,7 +99,7 @@ Q-R2(a) asks for the covariant form of the site-count term λN, conditional on t
 **What this changes for GRAV-PHYS.**
 - GRAV-PHYS's open step LAT-EXP is **not closed**. The lattice–expansion relation remains undecided.
 - It is **sharpened** in three ways:
-  - k under (i) is no longer a free calibration exponent. It is fixed by C-DRIFT's split: k = 1 + s, and k = 1 with c fixed.
+  - k under (i) is tied to the open split of C-DRIFT between lengths and times: k = 1 + s, with k = 1 if c in sites per update is fixed.
   - U under (ii) reduces to SL.
   - With c fixed, the only branch that yields λ′g, LE-F, is the one in conflict with the named conditions of the existing ħ calibration. Under other splits of C-DRIFT, LE-C could also yield λ′g (s = −4).
 - The amplitude λ remains free by C-ZERO (GRAV-PHYS Q-R2(b)), and no form is compared with data.
@@ -147,14 +147,14 @@ The owner's record allows these to be "considered separately afterward".
 | # | Finding | §A.31 class | Meets the frozen productivity test? |
 |---|---|---|---|
 | 1 | L6-a: with spatially homogeneous, translation-invariant effective propagation, redshift between lattice-frame observers requires a change in a lattice-internal length ratio. LE-C and LE-F are therefore physically distinct, and LE-C needs C-DRIFT | NEW | Yes: a demonstrated distinction, beyond restatement |
-| 2 | Under LE-C, k = 1 + s, fixed by C-DRIFT's split between lengths and times, where c in sites per update ∝ a^s. k = 1 (w = 1/3) given C-DRIFT with fixed c | NEW (conditional on C-DRIFT and its split) | Yes: it replaces GRAV-PHYS's free calibration exponent with a lattice-internal one |
+| 2 | Under LE-C, k = 1 + s, fixed by C-DRIFT's split between lengths and times, where c in sites per update ∝ a^s. k = 1 (w = 1/3) given C-DRIFT with fixed c | ELABORATING (conditional on C-DRIFT) | No: k is tied to the open split s; k = 1 holds only at s = 0 |
 | 3 | U = SL + (xi) + (vi); SL is not supplied by any posit | NEW (exposes a hidden assumption in GRAV-PHYS's condition U) | Yes: U is not supplied by any posit |
 | 4 | Regularity does not select λ′g within LE-F's domain | CONFIRMING (§A.31 downgrade) | No: a negative on a candidate |
 | 5 | LE-F conflicts with H-frame and H-Hawking (i), within its own domain at O(r/R). On a fixed site set, with a direct identification, the calibration's conditions presuppose C-DRIFT. This converts the tension recorded at A1-DS:124 into a lattice-internal requirement | ELABORATING | No (it elaborates a statement already on `main`) |
 | 6 | Under LE-C, the present-epoch statements at SM:1560 (v/f), Sub:225, SM:1448 and Sub:482–:484 carry an unstated epoch dependence | ELABORATING | Yes, as an exposed assumption, conditional on LE-C |
 | 7 | L5-a, with N5: on any supplied history with Ḣ < 0 and a → 0 in the finite past, a turnaround exists, and past light-cone points before it lie outside any expansion-free patch | ELABORATING (a standard kinematic result applied to LE-F) | No |
 
-**Productivity test (§A.31): met, through findings 1–3.** None is a selection.
+**Productivity test (§A.31): met, through findings 1 and 3.** None is a selection.
 
 **Assumption-watch markers.**
 - **M1.** Any statement about an epoch dependence of ε or of the lattice energy unit has content only as a lattice-internal ratio (C-UNIT-T). For energies this includes the split of C-DRIFT between lengths and times.
@@ -204,7 +204,7 @@ The owner's record allows these to be "considered separately afterward".
 - **SM.** Every cited SM line is identical at the new head: 130, 134, 144, 222, 681, 693, 1128, 1448 and 1560.
 - **Main.**
   - Two lines are inserted at Main:372, so the cited Main lines shift by +2: Main:426, :542 and :682 become :428, :544 and :684, with identical text.
-  - The posit-ledger line Main:738 becomes Main:740. Its only change is in item (viii), which gains a scoped statement that invariant criteria do not single out the site identification.
+  - The posit-ledger line Main:738 becomes Main:740. Its only change is in item (viii), which is reworded to state that invariant criteria do not single out the site identification.
   - That change has no bearing on this unit (S4 part 2, §1).
 - **For landing.** A landing on the new head would cite the shifted Main line numbers.
 
@@ -261,7 +261,7 @@ The committed checkpoints are unchanged; each correction below supersedes the te
 - **Correction.**
   - A1-DS:124 is cited as the prior statement on `main`.
   - Finding 5 is ELABORATING: it converts A1-DS's tension into the lattice-internal requirement C-DRIFT.
-  - The productivity test is still met, through findings 1–3.
+  - The productivity test is still met, through findings 1 and 3.
   - M2 adds "on a fixed site set (no LE-G)".
 
 **C4. Detectability** (review item 4).
@@ -302,7 +302,7 @@ The committed checkpoints are unchanged; each correction below supersedes the te
   - CHECKPOINT-S4b.md §6, row D5's "Ground";
   - r0 §5, turnaround row.
 - **Correction** [EA-here].
-  - For any supplied history with Ḣ < 0 and a → 0 in the finite past, D(t) is unimodal: at a critical point HD = c, and d²D/dt² = ḢD + H(HD − c) = ḢD < 0. D vanishes at t₀ and as a → 0, so a turnaround exists.
+  - For any supplied history with Ḣ < 0 and a → 0 in the finite past, D(t) is unimodal: at a critical point HD = c, and d²D/dt² = ḢD + H(HD − c) = ḢD < 0. D vanishes at t₀ and as a → 0: a → 0 in the finite past makes ∫H dt diverge, so D cannot stay above any d > 0 there (otherwise D(t₁) ≥ d·ln(a(t₁)/a(t)) − c(t₁ − t) → ∞). So a turnaround exists. Existence needs only a → 0 in the finite past; Ḣ < 0 is needed only for unimodality.
   - The open, inferred step is only whether the observed sources were emitted before turnaround. LE-F's P-RED label reads UNDECIDED{turnaround: whether the observed sources were emitted before it}, still at most label 4 if decided.
 
 **N6.**
@@ -314,4 +314,6 @@ The committed checkpoints are unchanged; each correction below supersedes the te
 - The Q-L2 labels of D4 (non-gravitational leg) and D6 change as stated in N2 and C2.
 - D-IMP remains silent on every revised chain: the split s is a lattice-internal exponent, and no T or 𝓘 item enters.
 
-**Next stage.** A targeted delta check of r1 against the S6 review, then owner acceptance at S7.
+**Delta check of r1.** The delta check against the S6 review confirmed C1–C4 and N1–N6 and found one residue of C1: with the split s open, finding 2 ties k to s and decides no form. Finding 2 is therefore ELABORATING (conditional on C-DRIFT) and does not meet the productivity test, which is met through findings 1 and 3. This supersedes r1's §6 finding 2 class and productivity entry, and the corresponding sentence of §3. The N5 lemma gains the step showing D → 0 as a → 0.
+
+**Next stage.** Owner acceptance at S7.
