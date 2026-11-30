@@ -1,16 +1,12 @@
-# RECFORM-2 under #914: H-PH, a named candidate posit for persistent, physically accessible records, plan (rev 1)
+# RECFORM-2 under #914: H-PH, a named candidate posit for persistent, physically accessible records, plan (rev 1.1)
 
 **Standing.**
 - Bounded plan, paper-only. Model-written by the drafting agent. It authorizes, adopts and establishes nothing.
-- Rev 1 answers the independent review of rev 0 at `92e6afbd` (REVISE: RC-1 to RC-9, N1 to N10). The review confirmed:
-  - IC-B;
-  - the distinction between C5 and A2S;
-  - the progression step taken from `J`;
-  - the reachability of NO-RECORD;
-  - the §A.42 gap record.
+- Rev 1 answers the independent review of rev 0 at `92e6afbd` (REVISE: RC-1 to RC-9, N1 to N10).
+- Rev 1 at `6d451cae` was accepted with nits. Rev 1.1 applies those five text-only nits (N-A to N-E). Nothing else changes.
 - Authorization to plan: #914 c.7278145390. Binding requirements: #914 c.7278518855 (`amaybaum`, 2026-11-30T12:29:51Z). Both are quoted in EVIDENCE Standing. Adoption of H-PH and execution each need separate owner approval.
 - Prepared under AGENTS.md §A.29 as amended at `77ae508d`.
-- Base: `main` at `77ae508d`. Inputs: EVIDENCE.md and RECFORM-1 rev 1 at `9ee5726e` (off `main`).
+- Base: `main` at `77ae508d`. Inputs: EVIDENCE.md (rev 1) and RECFORM-1 rev 1 at `9ee5726e` (off `main`).
 - Proposed location: `verification/programmes/oi-qm/reconstruction/recform2-914-20261130/`, branch `research/recform2-914-20261130`.
 - Constraints:
   - no computation, enumeration, simulation or Lean;
@@ -23,7 +19,7 @@
 - The owner's ranking of 2026-11-30 (#914 c.7278145390) puts RECFORM-2 first, under #914 (Foundational).
 - The unit decides, for the closed list of laws H-PH admits and a parameter range fixed now:
   - whether a persistent, physically accessible record forms under the unchanged rule;
-  - which of H-PH's predictions separate it from which competitors, and how (derived, stipulated or absent);
+  - which of H-PH's predictions separate it from which competitors, and how (derived, conditional, stipulated or absent);
   - the status of the single-framework question.
 - It serves O-ACC H6, O-INS, #1363 and AW-PASS-1 (#1059).
 - The expected outcome is disclosed in §9 and is not part of the goal.
@@ -125,22 +121,22 @@ The robust grade is the target. The exact grade is excluded by E1.
 - *Route [plan derivation].* P8 with Pivato–Yassawi II Theorem 3 gives, for each `E`, a density-one set `J` with `µ_j(E) → Haar(E)` along `J`. The ticks `t_c ∉ J` have relative density 0 in the progression. Since `e_c` is bounded, B-strong follows. So **P8 ⇒ B-strong**.
 - *Scoring in this unit.* Only HOLDS-CONDITIONAL-ON-P8 or OPEN. Any decision of B at T by another route decides A3-identity territory that belongs to P8, so **B FAILS at T and unconditional HOLDS at T cannot be reached in this unit**.
 - *Separations* (see §3.3 for the classification):
-  - from H-SUP: definitional only;
-  - from H-A3: none (both always score B alike);
-  - from H-FLUC: none.
+  - from H-SUP: definitional only, so stipulated;
+  - from H-A3: **derived, conditional on P8 (H-A3 laws fail B by stationarity)**. A stationary law `µ ≠ Haar` in `Inv` has some cylinder `E` with `µ(E) ≠ Haar(E)`. Its excess is the same nonzero constant at every tick, so its Cesàro mean never tends to 0 and B fails. H-PH(2) satisfies B under P8. [plan derivation]
+  - from H-FLUC: none (Haar satisfies B trivially).
 
 **A2S, the two-sided arrow.**
-- *Statement.* `𝒞(t)` is the set of (class, value, component, grade) achieved by some forward protocol with write tick `t`. It is compared with `𝒞(−t)` for `t ∈ {1, 2, 3}` (fixed now). Outcomes:
+- *Statement.* `𝒞(t)` is the set of (class, value, component, grade) achieved by some forward protocol with write tick `t` whose write is qualifying, that is, not MARKER-ONLY when D-1 retains that label. AT-START does not arise at the ticks used. **𝒞 counts qualifying components only.** It is compared with `𝒞(−t)` for `t ∈ {1, 2, 3}` (fixed now). Outcomes:
   - AWAY: `𝒞(t) ⊇ 𝒞(−t)` for each `t`, strictly for some `t`;
   - SYMMETRIC: equality for each `t`;
   - TOWARD: the reverse inclusion, strictly for some `t`;
   - MIXED: none of these;
-  - OPEN: if `𝒞` is empty at all six ticks.
+  - OPEN: if any membership the comparison needs is undecided, or if `𝒞` is empty at all six ticks.
   
   Every outcome is decided only for this tick window.
 - *Why it is not C5 (stated argument, not a control).* C5 equates forward-at-`t` with backward-at-`−t`, because `µ_{−t} = R_*µ_t`. A2S compares forward-at-`t` with forward-at-`−t`, which by C5 is forward against backward under the same `µ_t`. C5 places no constraint on that comparison. No witness model is claimed.
 - *Separations:*
-  - from H-A3: **derived**. Under a stationary law `µ_t = µ` for all `t`, and the protocol class is invariant under time shifts, so `𝒞(t) = 𝒞(−t)`. H-A3 therefore predicts SYMMETRIC or OPEN, never AWAY. [plan derivation]
+  - from H-A3: **derived, unconditional**. Under a stationary law `µ_t = µ` for all `t`, and the protocol class is invariant under time shifts, so `𝒞(t) = 𝒞(−t)`. H-A3 therefore predicts SYMMETRIC or OPEN, never AWAY. [plan derivation]
   - from H-FLUC: **absent**. Haar gives no component (C1), so `𝒞` is empty.
   - from H-SUP and H-ARR: **stipulated**.
   - A2S cannot separate H-PH from a one-sided start at `t = 0`, which is the same law.
@@ -149,10 +145,10 @@ The robust grade is the target. The exact grade is excluded by E1.
 
 | Prediction | H-A3 | H-FLUC | H-SUP | H-ARR |
 |---|---|---|---|---|
-| B | absent | absent | stipulated | stipulated |
-| A2S | **derived** | absent | stipulated | stipulated |
+| B | derived, conditional on P8 (H-A3 laws fail B by stationarity) | absent | stipulated | stipulated |
+| A2S | **derived, unconditional** | absent | stipulated | stipulated |
 
-Only A2S against H-A3 is a derived separation. Whether H-PH's predictions distinguish it from its competitors, as the owner requires, is therefore an outcome of this unit, not a premise. It can come out negative.
+A2S against H-A3 is the only unconditional derived separation. Whether H-PH's predictions distinguish it from its competitors, as the owner requires, is therefore an outcome of this unit, not a premise. It can come out negative.
 
 ### 3.4 Rejection criteria (fixed now)
 
@@ -212,10 +208,17 @@ Otherwise it is record-only.
 **Candidates.**
 - **SF-1: one law plus one macrostate.** Haar at `t = 0`, conditioned on `E_n`. `E_n` is the event that the frequency of ones over both slices on `Λ_n = {−n, …, n}³` (centred at the origin, fixed now) lies within `δ_n = |Λ_n|^{−1/4}` of `p`. So `δ_n → 0` and `δ_n |Λ_n|^{1/2} → ∞`. Questions:
   - (a) Do the laws on fixed windows converge to H-PH(2, p) as `n → ∞` (equivalence of ensembles [O], to be confirmed)?
-  - (b) Does `E_n` pass TI-1 and TI-3?
+  - (b) Does the conditioning pass the target-independence tests? TI-1 is applied to the event `E_n`, which names no protocol window, function or tick. TI-3 is applied to the `n → ∞` local limit law, not to the finite-`n` laws. Haar conditioned on `E_n` is not translation-invariant at finite `n`, because the box is centred at the origin. This choice of TI-3 target is fixed now, before any result.
   - (c) A YES relocates the posit to the macrostate condition; it is a reformulation, not an elimination.
-  
-  Scored YES, NO, CONDITIONAL (on an unconfirmed external input) or OPEN.
+
+  **Scoring, fixed now:**
+
+  | Score | Condition |
+  |---|---|
+  | YES | (a) and (b) both hold |
+  | NO | (a) or (b) fails |
+  | CONDITIONAL | (b) holds and (a) rests on an unconfirmed external input |
+  | OPEN | otherwise |
 - **SF-2: a stationary history with a selected fluctuation location.** Haar on the trajectory. Under W0 it gives no write (C1), so it supplies records only through conditioning on a location. Question: does any such location selection pass TI-3 and reproduce H-PH locally? Scored YES, NO or OPEN.
 - **SF-3: H-PH's own late-time sector.** Scored at T only as CONDITIONAL-ON-P8 or OPEN. YES or NO at T cannot be reached in this unit. At G the answer is NO (A3-READ S3), a diagnostic.
 - **SF-4: observer-existence conditioning.** Not statable independently of its target. Reported separately; not scored.
@@ -256,7 +259,7 @@ A **positive** is a (class, value, protocol) with W, H and R ACHIEVED at the rob
 3. **NO-QUALIFYING-RECORD** if positives exist and none is qualifying. Text names the labels carried and the owner's D-1/D-2 choice (R-b). It cannot fire if both labels are struck.
 4. **PARAMETER-SPECIFIC-RECORD** if qualifying positives exist but no class has them at every value (R-c).
 5. **RECORD-UNDER-H-PH** if some class has qualifying positives at every value. Text: "under H-PH ([class]) a persistent, physically accessible record forms at the robust grade at every value; resource [P]; persistence [class]; renewal [status]; relocation class, not sourced, not empirically validated; adoption subject to owner decision". The Layer-0 leg is scored for the class that fired, using only predictions stated for that class (B is "not stated" for H-PH(3)):
-   - **5a LAYER-0-SUPPORTED (model-internal):** A2S is AWAY (the one derived separation, from H-A3), and no prediction is decided against H-PH. Text names H-A3 as the separated competitor and lists the absent and stipulated separations.
+   - **5a LAYER-0-SUPPORTED (model-internal):** A2S is AWAY (the one unconditional derived separation, from H-A3), and no prediction is decided against H-PH. Text names H-A3 as the separated competitor and lists the conditional, absent and stipulated separations.
    - **5b LAYER-0-FAILS:** A2S is decided against H-PH (SYMMETRIC, TOWARD or MIXED), and B is not HOLDS-CONDITIONAL-ON-P8 (for H-PH(2)) or is not stated (H-PH(3)).
    - **5c LAYER-0-SPLIT-CONDITIONAL:** A2S is decided against H-PH, and B is HOLDS-CONDITIONAL-ON-P8 (H-PH(2) only). It is never printed as supported.
    - **5d LAYER-0-CONDITIONAL:** A2S is OPEN, and B is HOLDS-CONDITIONAL-ON-P8. It is never printed as supported.
@@ -281,13 +284,17 @@ A **positive** is a (class, value, protocol) with W, H and R ACHIEVED at the rob
 | 5e | A2S OPEN; B OPEN or not stated |
 | 7 | A needed item exceeds §11's limit, or needs a premise outside §§1–2 |
 
+*Note.* For H-PH(2), B is expected to score HOLDS-CONDITIONAL-ON-P8 (§9). So 5b and 5e are effectively reachable only through H-PH(3), where B is not stated, unless review rejects the route P8 ⇒ B.
+
 ## 9. Disclosure of what is known in advance
 
 - **The star write does not qualify under either label** (C-STAR). With both labels retained, line 5 needs a write at `t_w ≥ 1` whose consumption the decoders read.
 - **AT-START's boundary was chosen with the star write known.** MARKER-ONLY is motivated by the same finding.
-- **B at T is known to come out HOLDS-CONDITIONAL-ON-P8** if P8 is ever proved; otherwise it stays OPEN. It can therefore reach at most 5c or 5d, never 5a.
+- **MARKER-ONLY's existential form biases outcomes toward NO-QUALIFYING-RECORD.** Any decoder pair that ignores weakly informative coordinates and still meets the grade can trigger the label. The owner sees this at D-1.
+- **B for H-PH(2).** The conditional P8 ⇒ B-strong is already in hand (§3.2). So B scores HOLDS-CONDITIONAL-ON-P8 unless review rejects that route, and OPEN only then. It can reach at most 5c or 5d, never 5a.
+- **B against H-A3** is a derived separation conditional on P8: H-A3 laws fail B by stationarity.
 - **SF-3 at T is CONDITIONAL-ON-P8 or OPEN.** At G it is NO; IC-B fails at G. Neither is a verdict at T.
-- **Only A2S against H-A3 is a derived separation.** The owner's requirement that the predictions distinguish H-PH may therefore come out negative.
+- **A2S against H-A3 is the only unconditional derived separation.** The owner's requirement that the predictions distinguish H-PH may therefore come out negative.
 - **No expectation is held** about H, R, A2S at T, SF-1 or SF-2.
 - These disclosures are not evidence (§A.22).
 
@@ -342,7 +349,7 @@ A **positive** is a (class, value, protocol) with W, H and R ACHIEVED at the rob
 | Separations classified | §3.3 table reproduced in the report |
 | P8 territory not entered | B and SF-3 at T reported only CONDITIONAL-ON-P8 or OPEN |
 | NO-RECORD reachable, not VOID | C-ROUTE |
-| Q-SF labels reachable | Labels over SF-1 and SF-2; SF-3 and SF-4 reported separately |
+| Q-SF labels reachable; SF-1 scoring and TI-3 target fixed | Labels over SF-1 and SF-2; SF-1 scoring table; SF-3 and SF-4 reported separately |
 | Skepticism on favourable branches | §4.1 pass recorded beside each |
 | Relocation never sourced | Line texts; origin labels |
 | No computation, Lean, P8 or BSM-2 | Branch diff: paper files only |
@@ -354,5 +361,5 @@ A **positive** is a (class, value, protocol) with W, H and R ACHIEVED at the rob
 |---|---|---|
 | RECFORM-1 rev 1 at `9ee5726e` | Criteria, preserved results, known answers | Support off `main`; a gap until it lands, with or before RECFORM-2 |
 | #914 c.7278145390, c.7277927374, c.7278518855; #1245 c.7276768866, c.7277618675 | Authority, requirements, Decision N, W3 guidance | Provenance of authority |
-| Review of rev 0 at `92e6afbd` | Rev 1 changes | Provenance |
+| Reviews of rev 0 at `92e6afbd` and of rev 1 at `6d451cae` | Rev 1 and rev 1.1 changes | Provenance |
 | Literature (EVIDENCE §4) | Context; SF-1 input | External; provenance until confirmed |
