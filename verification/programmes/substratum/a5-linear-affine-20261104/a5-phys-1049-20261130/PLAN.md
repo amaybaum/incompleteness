@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Plan, revision r3.1
+# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Plan, revision r3.2
 
 **Standing: WIP / UNVERIFIED. Planning record only; no argument has been run.** Execution requires
 an independent plan acceptance and a separate owner approval. Nothing here adopts, withdraws,
@@ -41,6 +41,12 @@ measured couplings, an empirical target, with SM §6 outside M; a refuting membe
 member (§4, §5); D3, D4 and §9 follow. Owner: "The objective is to identify the physically
 justified dynamics, not to defend A5."
 
+**Revision r3.2.** Answers the delta check of r3.1 at `7e1e2041` (B1 and nits 1–4, coordinator's
+choice on B1): the real-valued extension, background and small parameter are each candidate's
+declared free choices under H-bridge (§4, §9); the kinds-of-linearity map names the W1f and W1 cases
+(§1); rejected members reduce the class (§4 (h1)); M-11's credit, trivial pass and target precision
+are stated (§4); §9's reachability statement is narrowed.
+
 **Goal link (§A.47).** #1049 (tier Foundational), and through it the §A.29 minimality question for
 ledger item (vii) that POSIT-MIN D1 (#1169) leaves to the owner. The unit decides whether a physical
 premise, stated before its representation, forces linearity of the substratum update, forces only a
@@ -76,8 +82,10 @@ superposition does not necessarily imply fundamentally linear dynamics." Defined
 What bears on which kind: T1, T4, T5 and PM1, PM2, PM4, PM5(5b) bear on fundamental linearity
 (O-rule); M-1, QNL, PM3(3b), (3c) and PM8 on effective linearity at O-law; M-8, F1 and PM6 on
 approximate linearity at O-lift; F2–F4 contradict exact effective linearity of the observed fields
-and are compatible with approximate linearity; M-10 and M-11 bear on none directly. Every outcome
-reports which of the three kinds it supports.
+and are compatible with approximate linearity; M-10 and M-11 bear on none directly. A match through
+W1f is reported as fundamental linearity up to a site-wise translation; a match through W1 as
+*fundamentally affine* (O-rule in `AFF_V` \ `LIN_*^site` allowed). Every outcome reports which of
+these it supports.
 
 **Shared ingredient (xiii).** Main:738 (xiii): "each site of (viii) carries a previous and a current
 value in a finite abelian group, and one step is $x(t+1) = F(x(t)) - x(t-1)$". A5 is additivity of
@@ -208,7 +216,7 @@ not the row's linear-rule statement.
 | M-1 | I-1 to I-4 | finite-horizon statistics of observed systems and their quantum representation (O-law) | an exact fixed-basis unitary representation of the observed finite visible law from a reversible realization | Main §2.3, §3.4 (the representation and readback theorems) and the [K] identifiers of I-1, I-4, under their hypotheses (a bijection on a finite representative). Every candidate is in `G` and meets them, so M-1 holds for every candidate by citation. Accessible history memory (C4) is not in M-1; it stays an anchor for T5 under (a1), (b1) |
 | M-8 | I-8, I-9 | isotropic propagation of long-wavelength disturbances at one finite speed, with superposition at low amplitude (E4; EVIDENCE §4 F1) (O-lift) | an observer-level isotropic second-order wave equation with one coupling, as approximate linearity: at leading order in amplitude about a stated background and in wavelength, derived from the candidate's own rule | SM:224 Lemma and Sub:159 (SM §4.1 Theorem), under A4, E4, nearest-neighbour range and A5 |
 | M-10 | I-10 | the observed local gauge algebra su(3) ⊕ su(2) ⊕ u(1) of the Standard Model (O-lift) | that algebra, the u(1) factor included, obtained from the substratum's local structure by the candidate's own route | Sub:163 and SM Theorem 5, under single-copy H-link, H-cust, the specified charged action and A6 |
-| M-11 | I-11 | the measured gauge couplings, as empirical targets, at the reference scale M_Z in the MS-bar scheme, with the u(1) normalization stated (EVIDENCE §4 MC; values from memory, checked before use) (observer level) | none required: no candidate, A5 included, has an established derivation of them (owner `amaybaum`, #1049 comment 7282352470, rulings of 2026-11-30T15:02:41Z). The gate is that a candidate's account, if it gives one, is not contradicted by the targets at their stated precision; a derivation is reported as a credit (targets matched minus parameters fitted) | SM §6 is not in M. It stays a candidate statement: a retrodiction with three fitted parameters (δ₀, A, B) against three couplings, one computed ambient value 1/α₀ = 23.25 and two structural constraints (SM §6.3); its native u(1) reading carries H-observer-bundle and H-Y-vertex; its map is a candidate (SM:811) |
+| M-11 | I-11 | the measured gauge couplings, as empirical targets, at the reference scale M_Z in the MS-bar scheme, with the u(1) normalization stated (EVIDENCE §4 MC; values from memory, checked before use) (observer level) | none required: no candidate, A5 included, has an established derivation of them (owner `amaybaum`, #1049 comment 7282352470, rulings of 2026-11-30T15:02:41Z). The gate is that a candidate's account, if it gives one, is not contradicted by the targets at their stated precision (EVIDENCE §4 MC); a candidate giving no coupling account passes the gate trivially. A derivation is reported as a credit (targets matched minus parameters fitted); the credit does not enter D2–D4 and is reported beside the outcome | SM §6 is not in M. It stays a candidate statement: a retrodiction with three fitted parameters (δ₀, A, B) against three couplings, one computed ambient value 1/α₀ = 23.25 and two structural constraints (SM §6.3); its native u(1) reading carries H-observer-bundle and H-Y-vertex; its map is a candidate (SM:811) |
 
 "(O-lift)" and "(O-law)" name the level at which content is checked; the observations themselves are
 made at the observer level.
@@ -241,13 +249,24 @@ none, and carried into every conclusion that uses it. W0 has no other route to M
 read at the lift needs either H-bridge or linearity posited at the lift, and the second is barred by
 (h3). The plan states this as W0's position, not as a cost peculiar to A5.
 
+A ℤ/q rule has no intrinsic small amplitude (PM6(6b)), and its real-valued extensions are not
+unique. Under H-bridge each candidate, W0 included, therefore declares three free choices, fixed in
+advance of its test under (a3) or (b3) and counted among its free choices: the real-valued extension
+F̃ of its rule, with its representative convention; the background; and the small parameter. W0
+declares the integer lift of its linear map on a fixed representative convention and carries the
+representative dependence (LINAFF-SEL-1 Q-R(c)) into its result. A candidate with no admissible
+extension leaves its M-8 node `UNDETERMINED`. (h3) applies to the extension: F̃ may not be chosen
+as, or be equivalent to, the wave-form or a linear update at the lift.
+
 An entry of M "holds under W" when all three checks pass, each stated in advance and applied to W0
 exactly as to every other candidate (owner `amaybaum`, #1049 comment 7282352470, rulings of 2026-11-30T15:02:41Z: "Apply it symmetrically to A5 and every
 alternative. A5 must not receive preferential treatment."):
 - (h1) *Own derivation.* The observed content and explanatory consequence of the entry are derived,
   at the level stated in the table, from W's class together with the other ledger items, H-bridge
   where used, and named hypotheses, for every member of the class that satisfies them, except
-  members rejected under (h2), which are listed. Each named hypothesis the derivation adds is
+  members rejected under (h2), which are listed; the class claim then concerns W minus the listed
+  rejected members, and §5's "largest class" ordering applies to that reduced class. Each named
+  hypothesis the derivation adds is
   listed and carried into the conclusion. For W1f the change of labels its definition supplies
   (A5-LA B0.2) is admissible, and the match is scoped as in D3.
 - (h2) *Support level and refuting members.* The derivation is a paper derivation at [P-here] or
@@ -376,8 +395,13 @@ D3's scope sentence and is not by itself an MS1 or K6 flag in that pass.
   prediction test. Outcome 3 follows when D2 fails and neither branch fires. Every candidate, W0
   included, reaches M-8 at O-lift only through H-bridge, and M-8 asks for approximate linearity, so
   a nonlinear rule can meet it through the expansion step of (h3); M-1 holds for all by citation;
-  M-11 gates only against contradiction. Any candidate can therefore make D3 match if its
-  M-8 and M-10 derivations succeed. Expected status, from the record (not assumed):
+  M-11 gates only against contradiction. No candidate is therefore excluded from D3 by M as
+  defined: a weakening can make D3 match if its M-8 and M-10 derivations succeed, it meets (a1)
+  and the role-exchanged pass of §8 raises no flag; a content-adding candidate (W3, X1) needs in
+  addition (b2)'s prediction and (b4). Each candidate's M-8 derivation runs on its declared
+  extension, background and small parameter, fixed in advance (H-bridge, §4); W0's carries the
+  representative dependence of its integer lift, and a candidate with no admissible extension
+  stays `UNDETERMINED` at M-8. Expected status, from the record (not assumed):
   - W0 (`LIN_V`): M-8 under H-bridge through SM:224; M-10: whether any of H-link, H-cust, the
     charged action and A6 states or is equivalent to the observed algebra is to be checked under
     (h3): node `W0/M-10`.
