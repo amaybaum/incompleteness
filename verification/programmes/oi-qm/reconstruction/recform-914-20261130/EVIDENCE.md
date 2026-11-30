@@ -1,12 +1,13 @@
-# RECFORM under #914: nonequilibrium record formation, evidence review before the plan (rev 1)
+# RECFORM under #914: nonequilibrium record formation, evidence review before the plan (rev 2)
 
 **Standing.**
 - Read-only evidence review for a proposed bounded unit, RECFORM-1, and its coordinated A3-law reading unit, A3-READ. Writer: Claude, as drafting agent.
 - Rev 1 answers the independent plan review of rev 0 at `70dde941` (REVISE: RC-1 to RC-11, N1 to N9). The review confirmed this evidence and the five findings of §7. The evidence changes are the verbatim owner quotes below (N7), the prime-power remark in §7.2 and the resolution in §7.3 (RC-1); nothing else changes.
-- Authorization: owner `amaybaum`, 2026-11-30, as relayed in the planning brief and not recovered from a GitHub comment: "Prepare bounded plans for the E3-VOL correction, nonequilibrium record formation and targeted mathematical verification. Coordinate A3-law with record formation. This authorizes planning only, not scientific execution or manuscript changes."
+- Rev 2 answers the re-review of rev 1 at `1c1b3e4f`. The evidence changes are the verbatim guard quote and the GitHub record of the authorization, in Standing and §7.9; nothing else changes.
+- Authorization: owner `amaybaum`, 2026-11-30: "Prepare bounded plans for the E3-VOL correction, nonequilibrium record formation and targeted mathematical verification. Coordinate A3-law with record formation. This authorizes planning only, not scientific execution or manuscript changes." The GitHub record of this authorization is [#914 c.7275947983](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7275947983) (`amaybaum`, 2026-11-30T10:41:39Z).
 - Owner safeguard, owner `amaybaum`, 2026-11-30, coordinating conversation, verbatim: "Nonequilibrium record formation: Distinguish four separate achievements: producing a recording resource, writing information, retaining it reliably and reading it. Statistical correlations alone are insufficient. Resource renewal must also be addressed before claiming a reusable recording mechanism."
-- Guard of the accepted reassessment item R1, owner `amaybaum`, 2026-11-30, coordinating conversation, verbatim: "The unit must not replace the existing readiness assumptions with an unexplained nonequilibrium initial condition. A specially prepared recording state, or a stationary correlation, is not a success."
-- These three owner texts are relayed by the coordinating session. A GitHub record of each, with its author and time, will be cited when the plan lands (§A.42 item 7).
+- Guard, the R1 guard of the owner-accepted reassessment, owner `amaybaum`, 2026-11-30, coordinating conversation, verbatim: "The unit must not replace the existing readiness assumptions with an unexplained nonequilibrium initial condition. A specially prepared recording state, or a stationary correlation, is not a success. If records appear only under an initial condition the dynamics does not produce, the result is a relocation to initial conditions (a past-hypothesis analogue) and is recorded as such (Wolpert and Kipper 2024 locate the same difficulty)."
+- The safeguard and the guard are relayed by the coordinating session. A GitHub record of each, with its author and time, will be cited when the plan lands (§A.42 item 7).
 - Base: `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Every repository path and line below refers to that commit.
 - Method: reading only. No computation, enumeration, simulation, Lean or proof attempt. Issue text was read through the GitHub REST API on 2026-11-30. Bibliographic records were confirmed through the arXiv API, Crossref and DataCite on 2026-11-30; only titles, authors, venues and abstracts were read.
 - No manuscript, Lean, census, registry or Issue is changed, and no premise is adopted.
@@ -89,13 +90,13 @@ Each item restates a record; none is re-derived here.
 6. **Stationary versus transient.** O-ACC2 examined invariant laws only (§7 "No persistence. Only one tick is examined"). Record formation needs non-invariant law trajectories, or event-level structure within an invariant law. No record on `main` defines either for this rule.
 7. **R1-INF's header is stale** relative to its recorded reviews (BSM-1 EVIDENCE E8). Its Prop. 6 and its `d ≥ 2` open question are used as provenance only.
 8. **Relation to ARROW-1.** A relocation outcome would be the record-level counterpart of #1112's "inherited from initial conditions" reading. ARROW-1 has no assigned tier; RECFORM is not a goal link for it and changes no ARROW-1 status.
-9. **Owner instructions not on GitHub.** The authorization, the reassessment guidance and its guard, and the safeguard are relayed by the coordinating session and quoted in Standing. A GitHub record of each, with author and time, will be cited when the plan lands (§A.42 item 7).
+9. **Owner instructions and their GitHub records.** The authorization is recorded at #914 c.7275947983 (`amaybaum`, 2026-11-30T10:41:39Z). The reassessment guidance with its guard, and the safeguard, are relayed by the coordinating session and quoted in Standing; a GitHub record of each, with author and time, will be cited when the plan lands (§A.42 item 7).
 
 ## 8. Off-`main` references (§A.42 item 8)
 
 | Reference | Attached to | Classification |
 |---|---|---|
-| Owner authorization and safeguard, 2026-11-30, relayed | Authority and the four-component requirement | Provenance of authority; to be quoted with author and time in any landing record |
+| Owner authorization (#914 c.7275947983) and safeguard, 2026-11-30 | Authority and the four-component requirement | Provenance of authority; to be quoted with author and time in any landing record |
 | Owner-accepted reassessment guidance (R1, R3) | Question and route | Provenance; content restated in §1 |
 | #914, #1363, #1112, #1059 bodies and comments | Planning context | Provenance |
 | External literature, §5 | Statements named in the table | Provenance for attribution; nothing in the plan rests on them except the controls and reading tasks named |

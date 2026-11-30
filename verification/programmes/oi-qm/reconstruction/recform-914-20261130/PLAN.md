@@ -1,12 +1,13 @@
-# RECFORM under #914: nonequilibrium record formation, coordinated with A3-law, plan (rev 1)
+# RECFORM under #914: nonequilibrium record formation, coordinated with A3-law, plan (rev 2)
 
 **Standing.**
 - Bounded plan, paper-only. Writer: Claude, as drafting agent.
-- Rev 1 answers the independent plan review of rev 0 at `70dde941` (REVISE: RC-1 to RC-11, N1 to N9). `RESPONSE.md` maps each item to its change. An independent non-author review accepts this exact plan before any argument.
-- Authorization: owner `amaybaum`, 2026-11-30, relayed in the planning brief: "Prepare bounded plans for the E3-VOL correction, nonequilibrium record formation and targeted mathematical verification. Coordinate A3-law with record formation. This authorizes planning only, not scientific execution or manuscript changes." This plan authorizes nothing. Each stage of §9 needs its own recorded owner authorization and designated writer (§A.45 rule 3).
+- Rev 1 answers the independent plan review of rev 0 at `70dde941` (REVISE: RC-1 to RC-11, N1 to N9). `RESPONSE.md` of rev 1 maps each item to its change.
+- Rev 2 answers the re-review of rev 1 at `1c1b3e4f`, which accepted rev 1 except three items: the read component (§1, §2 R), the renewal conditioning (§2 N) and the verbatim guard quote (Standing); and four nits: the bias disclosure (§8), the `μ(¬Rdy) = 0` convention (§2 P), routing row B (§5) and a declared window for W3 (§1, §2 W3). Nothing else changes. An independent non-author review accepts this exact plan before any argument.
+- Authorization: owner `amaybaum`, 2026-11-30, relayed in the planning brief: "Prepare bounded plans for the E3-VOL correction, nonequilibrium record formation and targeted mathematical verification. Coordinate A3-law with record formation. This authorizes planning only, not scientific execution or manuscript changes." The GitHub record of this authorization is [#914 c.7275947983](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7275947983) (`amaybaum`, 2026-11-30T10:41:39Z). This plan authorizes nothing. Each stage of §9 needs its own recorded owner authorization and designated writer (§A.45 rule 3).
 - Owner safeguard, owner `amaybaum`, 2026-11-30, coordinating conversation, verbatim: "Nonequilibrium record formation: Distinguish four separate achievements: producing a recording resource, writing information, retaining it reliably and reading it. Statistical correlations alone are insufficient. Resource renewal must also be addressed before claiming a reusable recording mechanism." Built in at §2 and §7.
-- Guard of the accepted reassessment item R1, owner `amaybaum`, 2026-11-30, coordinating conversation, verbatim: "The unit must not replace the existing readiness assumptions with an unexplained nonequilibrium initial condition. A specially prepared recording state, or a stationary correlation, is not a success." Built in at §3 (origin labels), §6 (C2, C3) and §7.
-- The three owner texts above are relayed by the coordinating session; a GitHub record of each, with its author and time, will be cited when the plan lands (§A.42 item 7).
+- Guard, the R1 guard of the owner-accepted reassessment, owner `amaybaum`, 2026-11-30, coordinating conversation, verbatim: "The unit must not replace the existing readiness assumptions with an unexplained nonequilibrium initial condition. A specially prepared recording state, or a stationary correlation, is not a success. If records appear only under an initial condition the dynamics does not produce, the result is a relocation to initial conditions (a past-hypothesis analogue) and is recorded as such (Wolpert and Kipper 2024 locate the same difficulty)." Built in at §3 (origin labels), §6 (C2, C3) and §7.
+- The safeguard and the guard are relayed by the coordinating session; a GitHub record of each, with its author and time, will be cited when the plan lands (§A.42 item 7).
 - Base: `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Evidence: `EVIDENCE.md` beside this plan.
 - The argument and the reading unit each get their own review. Merging needs a separate owner decision.
 - No computation, enumeration, simulation or Lean is planned. No manuscript, census, registry or Issue edit. No premise is adopted.
@@ -32,9 +33,9 @@
 - **Tuples.** Primary **T** `= (q, α, d) = (2, 1, 3)`, LAW-LIFT's tuple. Secondary **G** `= (2, 1, 1)`, where the movers are transported rigidly (R1-INF Prop. 6; O-ACC2 G0). G is reported separately and gates nothing.
 - **Law trajectory.** For an initial law `μ₀` on states, `μ_t = φ^t_* μ₀` for every integer `t`. The law need not be invariant. `Haar` is product Haar on states.
 - **Excess and readiness.** For a cylinder event `E`, `exc_t(E) = μ_t(E) − Haar(E)`. For a finite window `W`, the **readiness** `D_t(W)` is the relative entropy of the law under `μ_t` of the two-slice state on `W` with respect to its law under Haar. `D_t(W)` is the whole-window quantity fixed now for P (§2).
-- **Protocol class 𝒫.** A protocol is a tuple `(R_S, R_M, R_E, R_O, s, rdy, m, o, t_w, τ, T_c)`:
-  - pairwise disjoint finite windows: source `R_S`, register `R_M`, exhaust `R_E` (where displaced register content may go), reader `R_O`; write `W = R_M ∪ R_E`;
-  - finite-valued functions: the source alternative `S = s(two-slice state on R_S at t_w)`; the ready flag `Rdy = rdy(two-slice state on W at t_w)`; the register value `M_t = m(two-slice state on R_M at t)`; the reader value `O_τ = o(two-slice state on R_O at t_w + τ)`;
+- **Protocol class 𝒫.** A protocol is a tuple `(R_S, R_M, R_E, R_X, R_O, s, rdy, m, o, t_w, τ, T_c)`:
+  - pairwise disjoint finite windows: source `R_S`, register `R_M`, exhaust `R_E` (where displaced register content may go), a declared outside window `R_X` for displaced content (possibly empty), reader `R_O`; write `W = R_M ∪ R_E`;
+  - finite-valued functions: the source alternative `S = s(two-slice state on R_S at t_w)`; the ready flag `Rdy = rdy(two-slice state on W at t_w)`; the register value `M_t = m(two-slice state on R_M at t)`; the reader value `O_τ = o(two-slice state on R_O at t_w + τ + 1)`;
   - a write tick `t_w`, a hold `τ ≥ 1`, and, for renewal, a cycle period `T_c ≥ τ + 1`.
 
   Every output a protocol uses, including `Rdy`, window labels and failure or empty outputs, counts as output (O-ACC H4, C7). 𝒫 is quantified existentially: a component is achieved if some protocol in 𝒫 achieves it. The protocol may be chosen for the target; the law may not (§3).
@@ -42,7 +43,7 @@
 - **Recovery and baselines, per component.** Exact: a decoder recovers `S` with probability 1 under the stated conditioning. Robust: success probability at least `max{3/4, p₀ + 1/4}`, where `p₀` is the component's baseline:
   - P and W: `p₀ = max_s Pr(S = s | Rdy)`, or `| ¬Rdy` for the ¬Rdy clause of P;
   - H: the same as W;
-  - R: the best success probability from `Rdy` and the reader's window `R_O` at `t_w + τ` with the register's coupling removed, that is, from `O_τ` computed with `R_M`'s state replaced by an independent copy of its marginal.
+  - R: `p₀ = max_s Pr(S = s | Rdy)`, the bar for both the reader's own window and the interventional test of §2 R.
 
   The margin follows LAW-LIFT's admissible-positive rule.
 
@@ -54,14 +55,14 @@ Each component has its own criterion and its own verdict, ACHIEVED, NOT-ACHIEVED
 - (W0) *readiness above equilibrium:* `exc_{t_w}(Rdy) ≥ Δ`, with `Δ` as in P below. A write conditioned on a ready event at Haar frequency is a fluctuation record (the analogue of Main §4.6's anti-Boltzmann-brain corollary) and is not scored.
 - (W1) *pre-write independence:* `S` is independent of the two-slice state on `W` at `t_w`. (It is then independent of it conditional on `Rdy` too, since `Rdy` is a function of that state.)
 - (W2) *copy on the new slice:* conditional on `Rdy`, `S` is recoverable at the stated grade from the new slice `x(t_w+1)` on `R_M`, **and** from the new slice `x(t_w+1)` on `R_S`. The old slice `x(t_w)`, which the state at `t_w+1` still contains, is not used for either half. A transfer that leaves the source's new slice without `S` is a move, not a write.
-- (W3) *consumption:* `μ(Rdy at t_w + 1 | Rdy at t_w) ≤ Haar(Rdy)`, the same event evaluated on the same windows one tick later, and the content displaced from `R_M` is located in `R_E` or named outside it (MR-1 Lemma R).
+- (W3) *consumption:* `μ(Rdy at t_w + 1 | Rdy at t_w) ≤ Haar(Rdy)`, the same event evaluated on the same windows one tick later, and the content displaced from `R_M` is located (MR-1 Lemma R) in the decidable form: conditional on `Rdy`, the two-slice state on `R_M` at `t_w` is almost surely a function of the two-slice state on `R_M ∪ R_E ∪ R_X` at `t_w + 1`, with `R_X` declared with the protocol.
 
 W is ACHIEVED if W0–W3 hold for some admissible protocol.
 
 **P. Resource production.** P is scored for the `Rdy` of a write attempt, never for a free-standing event. `Rdy` is **operative** for the protocol if:
 - `exc_{t_w}(Rdy) ≥ Δ`, with `Δ > 0` (pointwise: for each parameter value of a law class there is such a `Δ`, possibly depending on the value; no uniform bound is required; the value is reported);
 - the write that uses it meets W0–W3, so in particular, conditional on `Rdy`, `S` is recoverable at the stated grade from `x(t_w+1)` on `R_M` and on `R_S`;
-- conditional on `¬Rdy`, the best decoder of `S` from `x(t_w+1)` on `R_M` succeeds with probability at most `p₀(¬Rdy)`, the prior baseline. A ready event that does not change the register's recovery is not a resource.
+- conditional on `¬Rdy`, the best decoder of `S` from `x(t_w+1)` on `R_M` succeeds with probability at most `p₀(¬Rdy)`, the prior baseline. A ready event that does not change the register's recovery is not a resource. Convention: if `μ_{t_w}(¬Rdy) = 0`, this clause fails and `Rdy` is not operative, since a ready event that always occurs shows no contrast.
 
 P's origin labels are mutually exclusive and assigned in this order:
 1. **ABSENT** if no operative `Rdy` exists, or `D_{t_w}(W) = 0`;
@@ -73,11 +74,17 @@ P is ACHIEVED exactly for PRODUCED or MAINTAINED.
 
 **H. Reliable retention, with persistence time.** For grade `g` (exact or robust), the persistence time is `τ_g = max{τ ≥ 1 : conditional on Rdy, S is recoverable at grade g from M_{t_w+τ'} for every τ' in [1, τ]}`, and `τ_g = 0` if the set is empty. Revivals and periodic returns after a failed tick do not raise `τ_g`. H is ACHIEVED if W is ACHIEVED for the protocol, `τ_g ≥ 2`, and at some tick in `[2, τ_g]` the two-slice state on `R_S` no longer recovers `S` above its baseline (the record outlives its source). The report gives `τ_g` as a function of register size `n` where it can, in one of three persistence classes: unbounded, growing in `n`, bounded. "Reliable" is printed only together with R5's noise verdict (§4); otherwise the text says "retained in the noise-free rule".
 
-**R. Read.** For some `τ ≤ τ_g`, the reader value `O_τ` recovers `S` at the stated grade, conditional on `Rdy`, above R's baseline (the register's coupling removed), and `O_τ` is conditionally independent of `S` given `M_{t_w+τ}` and `Rdy`. R is decided at the level of mathematical possibility only (§0).
+**R. Read.** R is ACHIEVED at grade `g` if, for some `τ ≤ τ_g`, all of the following hold conditional on `Rdy`, and each holds at both grades (exact and robust) wherever a grade is claimed:
+- (Rd1) *reading:* `O_τ = o(two-slice state on R_O at t_w + τ + 1)` recovers `S` at grade `g`;
+- (Rd2) *not already in the reader:* the best decoder of `S` from the reader's own two-slice state on `R_O` at `t_w + τ` succeeds with probability at most `p₀`;
+- (Rd3) *through the register, at a fixed tick:* replace the two-slice state on `R_M` at `t_w + τ` by an independent copy of its marginal (conditional on `Rdy`), leave every other site unchanged, and apply one step `φ`; the best decoder of `S` from the resulting `O_τ` succeeds with probability at most `p₀`;
+- (Rd4) *Markov form:* `O_τ` is conditionally independent of `S` given `M_{t_w+τ}`, the reader's two-slice state on `R_O` at `t_w + τ`, and `Rdy`.
 
-**N. Renewal (a further claim, not a component).** Cycles `c = 1, 2, …` use the same windows, with write ticks `t_w^{(c)} = t_w + (c−1) T_c`. The completion of cycle `c` is the cylinder event `K_c = Rdy_c ∩ {δ_R(O^{(c)}) = S_c}`, where `δ_R` is the cycle's read decoder, fixed with the protocol, and every variable is the protocol's function of a finite window at a fixed tick.
-- **RENEW-2:** conditional on `K_1`, cycle 2 achieves P (operative `Rdy_2`), W, H and R; cycle 1's outcome `S_1` remains recoverable at its grade from a declared window at the end of cycle 2; and cycle 2's displaced content is located (W3).
-- **RENEW-∞:** there is `Δ* > 0` such that for every `c`, `μ(Rdy_c | K_1 ∩ … ∩ K_{c−1}) ≥ Haar(Rdy_c) + Δ*`; conditional on `K_1 ∩ … ∩ K_{c−1}`, cycle `c` achieves P, W, H and R; and each cycle's displaced content is located (W3; MR-1 Lemma R).
+R is decided at the level of mathematical possibility only (§0).
+
+**N. Renewal (a further claim, not a component).** Cycles `c = 1, 2, …` use the same windows, with write ticks `t_w^{(c)} = t_w + (c−1) T_c`. The attempt history before cycle `c` is the cylinder event `A_{c−1} = Rdy_1 ∩ … ∩ Rdy_{c−1}` (`A_0` the sure event), each `Rdy_i` the protocol's ready function at `t_w^{(i)}`. Renewal conditions on attempts only, never on success, so failed reads are not conditioned away. Within each cycle, its components are scored conditional on `A_{c−1}` with their success probabilities at the stated grade, and the cycle's read success probability `μ(δ_R(O^{(c)}) = S_c | A_{c−1} ∩ Rdy_c)` is reported, `δ_R` being the read decoder fixed with the protocol.
+- **RENEW-2:** conditional on `A_1`, cycle 2 achieves P (operative `Rdy_2`), W, H and R; cycle 1's outcome `S_1` remains recoverable at its grade from a declared window at the end of cycle 2; and cycle 2's displaced content is located (W3).
+- **RENEW-∞:** there is `Δ* > 0` such that for every `c`, `μ(Rdy_c | A_{c−1}) ≥ Haar(Rdy_c) + Δ*`; conditional on `A_{c−1}`, cycle `c` achieves P, W, H and R; and each cycle's displaced content is located (W3; MR-1 Lemma R).
 
 A renewal scored by resetting only the register, with nothing displaced, is invalid (control C7). The phrase **"reusable recording mechanism" is printed only if RENEW-∞ is ACHIEVED**, together with P, W, H and R. RENEW-2 alone is reported as "renewed once".
 
@@ -135,7 +142,7 @@ R1–R5 and RG do not depend on A3. Each statement's verdict: ACHIEVED or NOT-AC
 | Row | A3 outcome at T | Effect on 𝒬 and IL | Route for RECFORM |
 |---|---|---|---|
 | A | Non-existence of the limit decided at some `p` | IL-A3 is not admitted (the entry is defined by the limit) | R6 out of scope; headline carries "A3: limit does not exist at some parameter" |
-| B | Existence or identity undecided at some `p` (and row A not matched) | IL-A3 stays removed | R6 out of scope; headline carries "A3 undecided" |
+| B | Existence or identity undecided at some `p`, or the limit decided non-Haar with slice dependence undecided at some `p` (and row A not matched) | IL-A3 stays removed | R6 out of scope; headline carries "A3 undecided" |
 | C | Exists and is product Haar at every `p` | A3 null by O-ACC2 S1⇐; 𝒬's last entry closed | R6 out of scope: IL-A3 adds no non-Haar law |
 | D | Exists, non-Haar, dependent slices at every `p` | IL-A3 admitted with A3-LIMIT | R6 in scope. A one-tick value channel (O-ACC2 S1⇒) is a correlation and scores nothing; the components of §2 must be shown |
 | E | Exists, non-Haar, independent slices at every `p` | IL-A3 admitted with A3-LIMIT; one-tick channel closed (S1⇐) | R6 in scope, for multi-tick components |
@@ -207,6 +214,7 @@ Derivations marked [plan derivation] are short substitutions written here; the r
 - **Fixed by records on `main` or by substitution here.** C1, C3, C3′ and C4b.
 - **Expected by the writer, not argued.** No expectation is held about whether the linear reversible rule copies a source into a ready register under IL-2 or IL-3, about `τ_g` or its class, about PRODUCED against INHERITED, or about renewal. At G, the rigid mover transport (O-ACC2 G0) and the review's N9 lead the writer to expect a non-Haar A3 limit there, without argument; at T the writer has no expectation.
 - **Why the unit is still worth running.** Its informative outputs are decided at the level of mathematical possibility and none is fixed in advance: whether the unchanged rule can write, hold and read at all under a target-independent start; the persistence time and its class; whether the dynamics concentrates readiness (PRODUCED) or only spends what the start supplied (INHERITED); and whether renewal occurs. A NO-RECORD or PARAMETER-SPECIFIC-WRITE verdict would be a substantive negative for O-ACC's producer and for #1363's replenishment. A relocation verdict would locate the resource precisely in the initial law, as the guard requires.
+- **Bias toward NO-RECORD, disclosed.** Three choices together make W hard to meet and bias the plan toward NO-RECORD or PARAMETER-SPECIFIC-WRITE: the copy test is applied only to the new slice `x(t_w+1)`, on both the register and the source (W2); a ready event must leave the register's recovery at or below the prior baseline on `¬Rdy` (P's operativeness); and the ready event must exceed its Haar frequency (W0). Each was chosen to exclude a known false positive (C3, C1), not for its effect on the outcome. A NO-RECORD verdict is therefore read as a negative for these criteria, not for every definition of a record.
 - The disclosed expectation is not evidence (§A.22). A relocation verdict follows partly from the criterion chosen and does not show that no justified law supports a sourced record (§A.29).
 
 ## 9. Stages, sequencing and stop condition
