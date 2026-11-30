@@ -1,4 +1,7 @@
-# LINAFF-SEL-1 (#1049): evidence review, revision r1
+# LINAFF-SEL-1 (#1049): evidence review, revision r2
+
+**Revision r2.** Adds one hit to the §5 "neutrality" classification (re-review nit at `fa80f522`).
+Nothing else changes.
 
 **Revision r1.** Applies the independent plan review of the r0 files at `980b3f98` (verdict
 REVISE): §4 (item 7), §5 (item 10) and the §3 order-6 row. The changes are listed in RESPONSE.md.
@@ -173,7 +176,9 @@ says nothing about A5, the substratum rule or b = 0 on ℤ/q.
   and the a1exit sweep records quoting README:82); ν_L neutrality fixing hypercharge normalization
   (book ch05:187, appendix-b:277 and FULL mirrors; pr982 book report); cardinality neutrality
   (a1exit-deletion PREREG); ground-neutrality (Methodology:269); and target-, route- or downstream-
-  neutrality of definitions (OA-2, OA-3, kinf-2, opact-1, track-b act-03, law-lift PLAN). None maps
+  neutrality of definitions (OA-2, OA-3, kinf-2, opact-1, track-b act-03, law-lift PLAN); and
+  reviewer neutrality ("Neutrality", unified-ledger-20261114 REVIEW-r1:372; that directory's
+  LEDGER-r9:514 is P versus NP). None maps
   a scalar or uniform offset to a gauge-sector source. The non-.md hits were not read.
 - **Further patterns for E-4, counted but not yet classified.** "background charge" 0; "source
   term" 6+ files (including qbeta and O-ACC records); "constant source" 3; "uniform source" 4

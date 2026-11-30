@@ -1,4 +1,4 @@
-# LINAFF-SEL-1 (#1049): what does stationarity of the observer-level lift select, on which carrier, and is it more than a relocation? Plan, revision r1
+# LINAFF-SEL-1 (#1049): what does stationarity of the observer-level lift select, on which carrier, and is it more than a relocation? Plan, revision r2
 
 **Standing: WIP / UNVERIFIED. Paper-only plan; no argument has been run.** Independent plan
 acceptance is required before any argument. Authorization: #1049 comment 7272955482 (amaybaum,
@@ -8,9 +8,11 @@ change, no automatic merge. Branch `research/linaff-1049-20261130`; directory
 `bfb66ac35435cb89bcb898167a103d3132d641a9`. Sources and their layers: EVIDENCE.md (E1–E20, loci
 L-a to L-d).
 
-**Revision r1.** Applies review items 1–10 and the nits of the plan review of r0 at `980b3f98`, and
-the owner's direction relayed with it (accepting items 1–3; equivalence chain; carrier;
-focus). RESPONSE.md maps each item to its change.
+**Revision r2.** Applies R1–R3 and the nits of the re-review of rev1 at `fa80f522`: the criterion
+(d) ruling and D7's RC case (§4, §7), the run-all-then-classify order (§4, §8), the RC readout
+condition (§3), the S3b wording and the D3 wording. Nothing else changes. Revision r1 applied
+review items 1–10 and the nits of the plan review of r0 at `980b3f98`, and the owner's direction
+relayed with it. RESPONSE.md maps each item to its change.
 
 **Goal link (§A.47).** #1049 (tier Foundational). The unit decides three things:
 - which carrier the corpus physically warrants for an invariant-law requirement on the lift;
@@ -102,7 +104,8 @@ already forces (ii).
 **S3 (uniform and block-uniform offsets).** Let A commute with the translations of T, and let b be
 translation-invariant.
 - S3a: if no eigenvalue of Â(0) equals 2, then (ii) holds for every b.
-- S3b: in general, (ii) ⇔ b ⊥ Ker(Â(0) − 2I), the A₁-isotypic form. For K = 1 and row sum κ = 2:
+- S3b: in general, (ii) ⇔ b ⊥ Ker(Â(0) − 2I), which at M = μI₆ with cubic equivariance is the A₁
+  component. For K = 1 and row sum κ = 2:
   (ii) ⇒ b = 0, and b = 0 ⇒ (ii), each stated separately.
 - Provenance: lift analogue of A5-LA B0.3(c) (prior corpus).
 
@@ -150,6 +153,10 @@ of a justification for fixed-point existence. A5-LA recorded N6 as failing (b), 
 and N8 and N9/E1 as relocations.
 - RC passes only if a justification is found that refers to stationary statistics of the lift, not
   to a vacuum or fixed point, and that neither presupposes nor is equivalent by definition to N6.
+  In addition, the statistics it invokes must be of a readout that separates b from 0, which is the
+  absolute interface (E9; owner Q1 baseline).
+- A justification resting on relational readouts is recorded as not bearing on b, because those
+  laws are identical for affine and linear rules at every time (E8). RC does not pass on it.
 - RC fails if every justification found reduces to "a fixed point exists". The finding is then
   recorded as: "stationarity replaces linearity by fixed-point existence; not a deeper
   explanation".
@@ -173,7 +180,21 @@ law" (EVIDENCE §5) are classified. An E-i passes only if:
 
 ## 4. Decision rule (first match; not relaxable) and the owner's four outcomes
 
-Applied once, in order, after the controls of §6. No clause is reinterpreted after results. Any
+**Order of work.** The controls of §6, S0 and S3–S6, Q-R, Q-M, RC and Q-E are all run first,
+including the classification of the E-4 hits. Only then is the rule applied, once, in order. The
+first match selects the verdict; it does not end the work. The node-level stops of §8 still apply,
+node by node.
+
+**Criterion (d) for this candidate, fixed now.** A5-LA criterion (d), "P excludes S1", is assessed
+as written, against S1 on its stated carrier ℤ/5. P-STAT holds there (S1 above), so (d) fails, and
+outcome (b) cannot be reached for P-STAT. The reading "excludes S1's integer lift" is not adopted.
+Adopting it now, after it is known that the as-written clause fails, would relax a criterion in
+the candidate's favour, contrary to §A.29 ("never chosen once the outcome is known") and to
+#1049's requirement that the principle be tested "against S1's counterexample". Whether a
+lift-level principle may be tested against a lift of S1 is an owner question. The unit does not
+decide it, and an owner re-scoping before the argument would be recorded as an amendment.
+
+Applied once, in order, after the work above. No clause is reinterpreted after results. Any
 change needs a recorded owner decision before the argument resumes. Outcomes: **(a)** entailed by
 an existing premise; **(b)** independently justified but not entailed (candidate additional
 principle); **(c)** conditional mathematical result; **(d)** representation-dependent.
@@ -183,11 +204,11 @@ principle); **(c)** conditional mathematical result; **(d)** representation-depe
 | D0 | a control of §6 fails | VOID: no verdict printed |
 | D1 | a direction of S0 or S3–S6 fails by counterexample | REFUTED: recorded; stop |
 | D2 | Q-R(a)/(b) finds no carrier reading stated for the object | (d): no stated representation; P-STAT undetermined |
-| D3 | Q-R finds only Tq or fin readings stated for the object | (d): P-STAT is automatic there (S4); no selection on the warranted carrier |
+| D3 | Q-R finds only Tq or fin readings stated for the object | (d): no selection on the stated carrier; P-STAT is automatic there (S4) |
 | D4 | cov is stated, but Q-R(b) finds no premise making the real lift the physically required carrier, or Q-R(c) finds the ℤ/q-to-ℝ carrying map unfixed | (d): "representation-dependent / conditional on SM:232"; P-STAT is not reported as a physical selection |
 | D5 | Q-R(b) finds such a premise; some Mi = R on that carrier; RC passes | (a): potential derivation of P_0 b = 0 on the lift from Mi. This is not a derivation of A5 or of the original offset vanishing. S1 is not excluded on ℤ/5 (S1 above). #1049 criterion 1 is met only if some E-i also passes; otherwise "criterion 1 not met" |
 | D6 | some Mi = R only under a reading Q-R finds *not* stated for the object | (c): conditional on that reading |
-| D7 | otherwise: every Mi is RH, N or U, or RC fails. Assess P-STAT as a candidate against A5-LA (a)–(g), RC, and Q-E | (b) if all of (a)–(g) pass, RC passes and some E-i passes: "candidate additional principle; not adopted; adoption requires a separate owner decision under §A.29". (c) otherwise: "P_0 b = 0 ⇔ stationarity on the lift", with the RH conditions, the failing clauses and the RC finding |
+| D7 | otherwise: every Mi is RH, N or U; or some Mi = R but RC fails. Assess P-STAT as a candidate against A5-LA (a)–(g), with (d) as fixed above, RC, and Q-E | (b) if all of (a)–(g) pass, RC passes and some E-i passes: "candidate additional principle; not adopted; adoption requires a separate owner decision under §A.29". This branch is unreachable for P-STAT, because (d) fails as fixed above. (c) otherwise, including the case Mi = R with RC failing: "P_0 b = 0 ⇔ stationarity on the lift", with the RH conditions, the failing clauses and the RC finding |
 
 In every outcome the unit also reports Q-M, RC, the (b)/(e)/(g) clause results, E-4, and S1's
 status on ℤ/5.
@@ -238,6 +259,10 @@ A step that would contradict one of them stops at that node.
     it names a law.
   - M3: N or U. L-SDS is recorded as not stated (E16).
   - M4: N. REV holds for S1's integer lift (K3), which has no invariant law.
+- **Outcome (b) is unreachable.** A5-LA criterion (d), assessed as written, fails for P-STAT (S1
+  is not excluded on ℤ/5; §4). The other option, reading (d) against S1's integer lift, was not
+  taken, because choosing it after the as-written result is known would tilt the assessment toward
+  the candidate. The realistic verdicts are (d), or (c) if D4 does not fire.
 - **Expected first match.** D5 and D6 are effectively unreachable on present knowledge. Q-R(a) is
   expected to find Tq undefined at d ≥ 2 (entries 1/d) and fin defined only when d is invertible mod
   q. Q-R(c) is expected to find the carrying map unfixed, because SM:232 is unproved. D4 is
@@ -263,12 +288,13 @@ Otherwise the unit is a non-gem and record-only. Under the expected D4, the reac
 and (2). Branches favourable to the framework (D5; RC passing; E-4 passing) receive an explicit
 pressure test. The walk is depth-first.
 
-**Stop** in any of these cases:
-- at the first match of §4;
-- at a node that needs computation, a new premise or carrier assumption, a manuscript change, an
+**Stop.** The rule of §4 is applied once, after Q-R, Q-M, RC and Q-E (including the E-4 hit
+classification) have all run. Reaching a first match does not stop the work. A node stops in
+either of these cases:
+- it needs computation, a new premise or carrier assumption, a manuscript change, an
   owner reading (Q1, Q2, Q4b, Q4c, POSIT-MIN D2) or sources beyond EVIDENCE.md and those they cite
   directly (the node is recorded as stopped);
-- after three consecutive passes with no NEW finding.
+- the walk reaches three consecutive passes with no NEW finding, after the §4 items have run.
 
 ## 9. Does not establish
 
