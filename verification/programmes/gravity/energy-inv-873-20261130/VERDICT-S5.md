@@ -29,7 +29,7 @@
 **The re-pin in detail.**
 - SM:292–:298 and Main:298, :370 are unchanged.
 - The posit ledger moves from Main:738 to Main:740. Its items (vii), (x) and (xiii) are unchanged.
-- Item (viii) gains a statement that no invariant criterion selects the site identification. That bears on this verdict's scope (§6), not on any derivation.
+- Item (viii) gains a statement that no criterion depending only on the identification's shape, the coordinate form of the dynamics and the pushforward of a φ-invariant law singles out an identification in which the dynamics couples two sites; selection by other data is open. That bears on this verdict's scope (§6), not on any derivation.
 
 ## 2. Tier labels
 
@@ -43,7 +43,7 @@
 | T3 | VACUOUS | No nontrivial T2 density | — |
 | T4 | NOT-EVALUATED (T4a–T4e) | No T2 density to evaluate | — |
 
-- **T2's scope.** It covers real densities of every finite range on the full phase space (u, v), translation-invariant or periodic under any finite-index sublattice, with conservation on every torus (in fact on one torus with L ≥ 2r + 6; §5, item S2).
+- **T2's scope.** It covers real densities of every finite range on the full phase space (u, v), translation-invariant or periodic under any finite-index sublattice, with conservation on every torus (in fact on one torus with L ≥ 2r + 6, and, for a family periodic under a sublattice Γ′, L divisible by the period of Γ′; §5, item S2).
 - **Computational cross-check, not promoted.** E1 certifies NONE-AT-RANGE-r at windows 1×1×1 (q = 2, 3, 5, at every α tested), and at 2×1×1 and 2×2×1 (q = 2), on L = 5.
 - **Not decided.** Whether E, Q_B and P_C with the linear totals exhaust the degree-2 T1 invariants. T1's label needs only their presence.
 
@@ -62,7 +62,7 @@ E1 cross-check: NONE-AT-RANGE-r at 1×1, 2×1 and 2×2 (q = 2) and at 1×1 and 2
 
 | Tier | Label | Basis |
 |---|---|---|
-| T2 | EXISTS: the α-invariant functions of the a-mover alone or of the b-mover alone; dimension (q^{w−1} − q^{w−2})·2/ord(α) at w ≥ 2 sites (0 at w = 1) | D1 (part 1 §3); E1 certified counts at every window in the bounds |
+| T2 | EXISTS (prime q): the α-invariant functions of the a-mover alone or of the b-mover alone; dimension (q^{w−1} − q^{w−2})·2/ord(α) at w ≥ 2 sites (0 at w = 1) | D1 (part 1 §3); E1 certified counts at every window in the bounds |
 | T3 | CURRENT-CONSTRUCTED: J_z = −G(a_{z+1}, …) or G(b_z, …), range r + 1; unique up to divergence-free additions (an additive constant in the solved case) | E2 |
 | T4 | T4a and T4c MET (automatic); T4b NOT-MET by (ii), since independent T2 densities exist at every range; T4d MET at q = 5, 7 for ρ = ½(ℓ(a)² + ℓ(b)²), and NOT-EVALUATED at q = 2; T4e NOT-EVALUATED | C-T4-1, C-T4-2 |
 
@@ -117,7 +117,7 @@ E1 cross-check: NONE-AT-RANGE-r at 1×1, 2×1 and 2×2 (q = 2) and at 1×1 and 2
   - So such densities are inside the class tested. Holds.
 - **S5. Blocking.**
   - A density on blocks of sites is a finite-range density.
-  - A non-product re-identification of the state space is not covered (scope, §4). Main:740 item (viii) at the re-pinned `main` states that no invariant criterion selects the identification.
+  - A non-product re-identification of the state space is not covered (scope, §4). Main:740 item (viii) at the re-pinned `main` states that no criterion depending only on the identification's shape, the coordinate form and the pushforward of an invariant law selects it, and that selection by other data is open.
 - **S6. Dependence on nearest-neighbour symmetric A.**
   - D2 uses the corner monomials x_j^{±n} of A^n.
   - Other couplings are outside the class, and no claim is made for them.
@@ -128,8 +128,8 @@ E1 cross-check: NONE-AT-RANGE-r at 1×1, 2×1 and 2×2 (q = 2) and at 1×1 and 2
 
 | Finding | §A.31 class |
 |---|---|
-| T2 NONE-IN-CLASS for d ≥ 2 (every finite range; periodic families; composite q with α a unit) | NEW. R1-INF records d ≥ 2 as "not determined", and G3-HOM records d = 3 as "not probed" |
-| Proposition D1: real additive invariants of the exact linear rule ⇔ finite F̂-orbits of character classes | NEW (structural) |
+| T2 NONE-IN-CLASS for d ≥ 2 (every finite range; periodic families; composite q with α a unit) | NEW relative to the corpus: R1-INF records d ≥ 2 as "not determined", and G3-HOM records d = 3 as "not probed". Novelty relative to the literature is not assessed (HT91, FKT11 and T87 unread, CHECKPOINT-S2 §3.6) |
+| Proposition D1: real additive invariants of the exact linear rule ⇔ finite F̂-orbits of character classes | NEW relative to the corpus (structural); novelty relative to the literature on conservation laws of linear cellular automata is not assessed |
 | The single-torus strengthening (S2) | ELABORATING |
 | The degree-1 T1 inventory; the mod-q currents (D5) | ELABORATING |
 | The d = 1 classification (mover orbits; EXISTS-MATHEMATICAL-ONLY) | CONFIRMING (R1-INF Prop. 6, G3-HOM §1.2) |
@@ -184,3 +184,16 @@ These are inputs to GRAV-PHYS, not GRAV-PHYS labels. ENERGY-INV does not apply G
 
 - **Support on `main`.** SM:292–:298; Main:298, :370, :738 (:740 at the re-pinned `main`); GR:58; R1-INF Prop. 6; G3-HOM §1.2; C-ENV Node 4, as agreement only.
 - **Landing.** No label rests on content held only off `main`, apart from the unit's own records, which must land with it.
+
+## 10. S6 corrections
+
+The independent S6 result review of this verdict at `1e7d63f5` found the negative result's load-bearing steps sound: Lemmas A–C, Propositions D1 and D1′, D2, D4 and the single-torus strengthening. All three scripts reproduce their recorded output digests. The committed checkpoints are unchanged; the corrections below are made in this file.
+
+- **R1. Novelty scope.** The §5 findings for T2 NONE-IN-CLASS and Proposition D1 are NEW relative to the corpus. Their novelty relative to the literature on conservation laws of linear cellular automata is not assessed, since HT91, FKT11 and T87 were not read (CHECKPOINT-S2 §3.6).
+- **R2. d = 1 formula.** The dimension formula of the d = 1 control class is stated for prime q. Part 1 §3 derives it over the domain F_q[x^{±1}], and E1 tests prime q only; for composite q, α² ≡ 1 can have further roots and the ring is not a domain.
+- **R3. Item (viii).** The paraphrases in §1 and §5 S5 are replaced by the narrower statement of Main:740: no criterion depending only on the identification's shape, the coordinate form of the dynamics and the pushforward of a φ-invariant law singles out such an identification, and selection by other data is open.
+- **N1. E1 early stop.** S6 finds the E1 saturation stop outcome-invariant: K lies in the kernel of every equation, so saturation implies the solution space equals span K. It is recorded as a disclosed procedural deviation from PLAN §4.2's "exhaustive" wording; no rerun is required.
+- **N2. Single torus for periodic families.** For a Γ′-periodic family, the single torus must also have L divisible by the period of Γ′ (§4, T2's scope).
+- **N3. Time-periodic conservation.** D2 covers every n ≥ 1, so D3 also excludes densities conserved only under F^k for some k ≥ 1.
+
+No label, headline or GRAV-PHYS consequence changes.
