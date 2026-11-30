@@ -1,8 +1,8 @@
-# #1556 STRING-2: native confinement and emergent effective strings (plan, rev2)
+# #1556 STRING-2: native confinement and emergent effective strings (plan, rev2.1)
 
 ## Status
 
-- **Stage.** Plan for independent non-author plan review. Rev1 answers the review of rev0 at `9867c03e` (verdict REVISE); rev2 answers the delta check of rev1 at `ca137f10` (verdict REVISE). No argument has been made and no computation has been run. Execution and any premise adoption need separate owner approval.
+- **Stage.** Plan for independent non-author plan review. Rev1 answers the review of rev0 at `9867c03e` (verdict REVISE); rev2 answers the delta check of rev1 at `ca137f10` (verdict REVISE); rev2.1 applies the nits of the delta check of rev2 at `be44fbfb` (verdict ACCEPT-WITH-NITS). No argument has been made and no computation has been run. Execution and any premise adoption need separate owner approval.
 - **Authorization.** Planning only. Owner `amaybaum`, decision of 2026-11-30T15:08:10Z, recorded at #1556 comment 7282546438 and #914 comment 7282543616; quoted in EVIDENCE §0:
 
   > STRING-2: Build on OI-STRING and distinguish native confinement from emergent effective strings.
@@ -49,7 +49,7 @@
 **D6. Stability (ST).**
 - **ST1 (invariance).** The excitation is defined by a stated condition on (x(t−1), x(t)), proved to be preserved for every t ≥ 0. A finite-horizon observation does not meet ST1.
 - **P_min.** The minimal perturbation class, fixed now: changing one site of N_r(γ_0) by one representative unit, or one site at ℓ1-distance ≥ 3 from N_r(γ_0) by one unit, at t = 0. Disclosure: for Q, a one-unit change of a boundary-layer site already at c ± 1 reaches c ± 2, which is past MQ1's threshold (KS5(e)); P_min therefore probes the threshold itself.
-- **ST2 (robustness).** For every perturbation in P_min, with x′ the perturbed history and Δ′(t) its support measured from the background, one of the following holds for every t ≥ 0: x′ stays in the excitation's class; or Δ′(t) ⊆ N_r(γ′_t) ∪ B(t) for some tube family γ′_t and some set B(t) of ℓ∞-diameter at most 2r + 3 (the perturbation stays bounded beside the excitation). A perturbation for which neither holds is named, and the excitation is labelled FRAGILE.
+- **ST2 (robustness).** For every perturbation in P_min, with x′ the perturbed history and Δ′(t) its support measured from the background, one of the following holds: x′ stays in the excitation's class for every t ≥ 0; or there are a tube family γ′_t and sets B(t), each contained in the ℓ∞-ball of radius 2r + 3 about the perturbed site, such that for every t ≥ 0 (i) Δ′(t) ⊆ N_r(γ′_t) ∪ B(t), (ii) Δ′(t) \ B(t) satisfies SL with respect to γ′_t, and (iii) where the unperturbed datum meets DY1, Δ′(t) \ B(t) meets DY1 as well. All three are conditions, not diagnostics. A perturbation that annihilates or freezes the string, or leaves debris that escapes the ball, fails them. A perturbation for which neither alternative holds is named, and the excitation is labelled FRAGILE.
 - **Two-unit diagnostic (mandatory, reported, not part of ST2).** The same test with a change of two units. Its outcome is reported beside ST2 and does not change the label.
 
 **D7. Dynamics (DY).**
@@ -170,7 +170,7 @@ Plan-time levels are in EVIDENCE O7 and are re-assessed in the report. Producing
 - **Named hypotheses.** H-CG (Π-C as the observer's coarse description; owner question Q1); H-PH where Π-M or Π-C is used.
 - **Status.** H-CG is a description choice motivated by ledger (xv) (finite observer resolution). It is introduced, if the owner permits, as a named investigative hypothesis, not adopted.
 - **Stability and dynamics to derive.** D9's analogues of SL, ST and DY for Π's variables over a stated window W, and the ratio of W to the native exit time 2r + 3.
-- **Distinguishing consequence.** For a rule in 𝓛, an emergent string fails XT by t ≤ 2r + 4 (D10). For class (F) data it also leaks into δ_V outside Tube_r at t = 2r + 3. For class (X) the L1 leakage is UNDETERMINED.
+- **Distinguishing consequence.** For a rule in 𝓛, an emergent string fails XT, relative to the fixed tube, by t ≤ 2r + 4 (D10). For class (F) data it also leaks into δ_V outside Tube_r at t = 2r + 3. For class (X) the L1 leakage is UNDETERMINED.
 - **Rejection criterion.** Rejected if any of the following holds:
   - the feature does not persist beyond 4(2r + 3);
   - it persists only for a choice of b or of the readout made after results;
@@ -189,7 +189,7 @@ OI-STRING's report at `c21bc3c3` gives: A-C2 CONFIRMED; T-EXACT(2r + 2) for E1, 
 
 | OI-STRING outcome | Branch | Guard scope and effect |
 |---|---|---|
-| A-C2 CONFIRMED; T-EXACT, T-BRACKET or T-KNOWN | **B1** (current) | G covers E1 with α a unit and each class, tube and setting for which QB5–QB7 return EXTENDS; T_up(r) is the proved upper bound |
+| A-C2 CONFIRMED; T-EXACT, T-BRACKET or T-KNOWN | **B1** (current) | G covers E1 with α a unit and each class, fixed tube and setting for which QB5–QB7 return EXTENDS (relative to the fixed tube); T_up(r) is the proved upper bound |
 | A-C2 CONFIRMED-NARROWER; T-NARROWER | **B2** | G covers the narrowed scope only. Inside 𝓛 but outside that scope, native confinement stays open, belongs to OI-STRING's recovery and is not opened here |
 | A-C2 REFUTED; REFUTES-RECORD | **B4** | STRING-2 stops before any verdict that uses P1, and the owner decides whether to replan |
 | VOID | **B5** | STRING-2 waits for a valid OI-STRING outcome |

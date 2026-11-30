@@ -1,8 +1,8 @@
-# #1556 STRING-2: evidence review (rev2)
+# #1556 STRING-2: evidence review (rev2.1)
 
 ## 0. Status, authorization, pin
 
-- **Stage.** Evidence review for PLAN.md, revised (rev1) after the independent review of rev0 at `9867c03e` (verdict REVISE), and (rev2) after the delta check of rev1 at `ca137f10` (verdict REVISE). No argument and no computation has been made. Both files go to independent non-author plan review.
+- **Stage.** Evidence review for PLAN.md, revised (rev1) after the independent review of rev0 at `9867c03e` (verdict REVISE), and (rev2) after the delta check of rev1 at `ca137f10` (verdict REVISE); rev2.1 changes PLAN only, applying the nits of the delta check of rev2 at `be44fbfb` (verdict ACCEPT-WITH-NITS). No argument and no computation has been made. Both files go to independent non-author plan review.
 - **Authorization.** Owner `amaybaum`, decision of 2026-11-30T15:08:10Z in the coordinating session, recorded at #914 comment 7282543616 (posted 2026-11-30T15:10:01Z) and #1556 comment 7282546438 (posted 2026-11-30T15:10:07Z). The parts this unit relies on, verbatim:
 
   > Confirmed. Approve lightweight planning for COMP-2, STRING-2, FACT-PHYS, AOP-KIN and MIX-PHYS, with the following scope restrictions.
