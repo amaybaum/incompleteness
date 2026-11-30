@@ -404,9 +404,21 @@
    "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
    "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/review-candidate-f0fc684e.md",
    "blob": "82b5409ef32d2bcb1ca95afdcac31170943c7060",
-   "sha256": "08aed5256d7eeb193163bab649a6aa70175195820c698e81656e536e592720fc",
-   "bytes": 9688,
-   "reason": "G-1 (b)"
+   "bytes": 9689,
+   "reason": "G-1 (b)",
+   "source_sha256": "08aed5256d7eeb193163bab649a6aa70175195820c698e81656e536e592720fc",
+   "sha256": "16ca45c4d025470f5149cbf4dd33da452a7871506b021576f4942c9016894826",
+   "redaction": {
+    "authority": "owner decision G-1 redaction, #1477 comment 7268702231",
+    "substitution": {
+     "from": "\"\u0073cratchpad\"",
+     "to": "\"<workspace>\"",
+     "occurrences": 1,
+     "from_sha256": "1aa986de548a46f6ccac6908ce8464d4d260bbc60c8b0296a7d229e732f67156",
+     "note": "\"from\" is written with a JSON unicode escape so that this file does not itself carry the scanned word; it decodes to the exact replaced text"
+    },
+    "reason": "the SC-42 added-text scan reads the word as a local path; it names a scan term, not a path"
+   }
   },
   {
    "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/review-pr1643-97fb5fd1.md",

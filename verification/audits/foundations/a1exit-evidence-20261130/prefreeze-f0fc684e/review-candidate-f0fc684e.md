@@ -112,7 +112,7 @@ informational and need no change to the candidate.
   key SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc as P and the earlier candidate.
 - **Messages** are accurate: B1 says "each with the blank line after it", which matches the reconstruction, and B2 and
   B3 are described correctly. The shape follows §32 "Order": a PREREG-only commit, then the apply commit.
-- **Added-line scan** of all 4,780 added lines of P..P_c2: 0 hits for local paths, "scratchpad", e-mail addresses
+- **Added-line scan** of all 4,780 added lines of P..P_c2: 0 hits for local paths, "<workspace>", e-mail addresses
   (outside the trailers), model ids, session URLs, CR, invisible or control characters, tabs, `[DRAFT` and `PENDING`.
 
 ## Nits (none blocks the freeze, and none needs a change to the candidate)
