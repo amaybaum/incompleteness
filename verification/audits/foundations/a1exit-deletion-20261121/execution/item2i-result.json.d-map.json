@@ -1,0 +1,976 @@
+{
+ "schema": "item 2 (i) (d) map",
+ "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+ "sites": [
+  {
+   "file": "book/README.md",
+   "line": 100,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 167,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 320,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 361,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 496,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 512,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 638,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 646,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 706,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 718,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 720,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 748,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 752,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 766,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 788,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 842,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 895,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 905,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 945,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1087,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1114,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1130,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1330,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1334,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1338,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1398,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1404,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1907,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1983,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2433,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2451,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2521,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2597,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2603,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2607,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5196,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5282,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5284,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5286,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5430,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6171,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6251,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6253,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6257,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6259,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6261,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6263,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6265,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6267,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6269,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6271,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6291,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6502,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6504,
+   "code": "ptr"
+  },
+  {
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6628,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 16,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 96,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 98,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 102,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 104,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 106,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 108,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 110,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 112,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 114,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 116,
+   "code": "ptr"
+  },
+  {
+   "file": "book/appendix-c-objections.md",
+   "line": 136,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch00-introduction.md",
+   "line": 95,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch01-observation.md",
+   "line": 28,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch01-observation.md",
+   "line": 163,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch01-observation.md",
+   "line": 179,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 8,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 16,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 76,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 88,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 90,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 118,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 122,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 136,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 158,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch02-substratum.md",
+   "line": 212,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch03-structural-realism.md",
+   "line": 34,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch03-structural-realism.md",
+   "line": 44,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch03-structural-realism.md",
+   "line": 84,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch03-structural-realism.md",
+   "line": 226,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch04-methodology.md",
+   "line": 10,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch04-methodology.md",
+   "line": 26,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch05-gauge-structure.md",
+   "line": 15,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch05-gauge-structure.md",
+   "line": 19,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch05-gauge-structure.md",
+   "line": 23,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch05-gauge-structure.md",
+   "line": 83,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch05-gauge-structure.md",
+   "line": 89,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch07-gravity.md",
+   "line": 42,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch07-gravity.md",
+   "line": 118,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch09-universality.md",
+   "line": 18,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch09-universality.md",
+   "line": 36,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch09-universality.md",
+   "line": 106,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch09-universality.md",
+   "line": 182,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch09-universality.md",
+   "line": 188,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch09-universality.md",
+   "line": 192,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch19-open-problems.md",
+   "line": 126,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch19-open-problems.md",
+   "line": 212,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch19-open-problems.md",
+   "line": 214,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch19-open-problems.md",
+   "line": 216,
+   "code": "ptr"
+  },
+  {
+   "file": "book/ch19-open-problems.md",
+   "line": 360,
+   "code": "ptr"
+  },
+  {
+   "file": "book/glossary.md",
+   "line": 11,
+   "code": "ptr"
+  },
+  {
+   "file": "book/glossary.md",
+   "line": 13,
+   "code": "ptr"
+  },
+  {
+   "file": "book/glossary.md",
+   "line": 137,
+   "code": "ptr"
+  },
+  {
+   "file": "book/readers-guide.md",
+   "line": 79,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/GR.md",
+   "line": 20,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/GR.md",
+   "line": 58,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/GR.md",
+   "line": 88,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/GR.md",
+   "line": 257,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/GR.md",
+   "line": 261,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/GR.md",
+   "line": 589,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 36,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 44,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 60,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 111,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 129,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 224,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 268,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 586,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 594,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 646,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 708,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 726,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Main.md",
+   "line": 732,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/SM.md",
+   "line": 22,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/SM.md",
+   "line": 30,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/SM.md",
+   "line": 60,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/SM.md",
+   "line": 158,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/SM.md",
+   "line": 222,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/SM.md",
+   "line": 232,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/SM.md",
+   "line": 316,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 80,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 86,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 134,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 136,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 140,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 196,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 206,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 224,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 230,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 256,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 258,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 260,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 264,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 270,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 272,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 314,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 316,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 320,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 327,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 331,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 339,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 351,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 359,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 375,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 560,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 646,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 701,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 730,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 732,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 746,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 768,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 866,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1006,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1008,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1010,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1012,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1014,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1016,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1030,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1066,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1237,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Structure.md",
+   "line": 1303,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 44,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 52,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 92,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 104,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 123,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 129,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 133,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 193,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 205,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 207,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 212,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 216,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 223,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 233,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 268,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 288,
+   "code": "ptr"
+  },
+  {
+   "file": "papers/Substratum.md",
+   "line": 389,
+   "code": "ptr"
+  }
+ ]
+}
