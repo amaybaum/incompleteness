@@ -1,4 +1,4 @@
-# RECFORM-2 under #914: H-PH as a named candidate posit for record formation, evidence before the plan (rev 1.2)
+# RECFORM-2 under #914: H-PH as a named candidate posit for record formation, evidence before the plan (rev 1.2.1)
 
 **Standing.**
 - Read-only evidence review for a proposed bounded unit, RECFORM-2. Model-written planning document. Nothing here is computed, derived beyond what is quoted, adopted or established on `main`.
@@ -7,6 +7,7 @@
   - the IC-B note in §3 item 6, now worded as a fact about H-PH(2) at G (RC-1);
   - §3 item 7 (RC-4).
 - Rev 1.2 adds the owner record for plan rev 1.2 and D-1/D-2, and answers RC-B and N-3 of the review of the first rev 1.2 draft at `c00ec5bc`. It adds the rows for `papers/GR.md` Theorem A.6, `papers/Substratum.md` §5.4, `book/ch18-beyond.md` §18.8 and `papers/Complexity.tex:756-761` to §2, the Penrose row to §4, and the wider search to §5. Nothing else changes.
+- Rev 1.2.1 aligns §6's owner-records row with PLAN §14 (nit 5 of the acceptance of rev 1.2 at `45509b2a`). Nothing else changes.
 - Base: `main` at `77ae508d71853cc183830bfec8373ce1a632bcc8`. Repository paths and lines refer to that commit unless a different commit is named.
 - Authorization: owner `amaybaum`, 2026-11-30, #914 c.7278145390. Quoted verbatim from that record:
   - "Authorize preparation of the research plan under the amended §A.29, once #1670 lands."
@@ -85,6 +86,6 @@ None of these is used as support for a verdict.
 | Reference | Attached to | Classification |
 |---|---|---|
 | RECFORM-1 rev 1 at `9ee5726e` | Criteria, preserved results, known answers | Support off `main`; a gap until it lands, with or before RECFORM-2 |
-| #914 c.7278145390, c.7277927374, c.7278518855, c.7278823197; #1245 c.7276768866, c.7277618675 | Authority, requirements, ranking, Decision N, W3 guidance | Provenance of authority, quoted with author and date |
+| #914 c.7278145390, c.7277927374, c.7278518855, c.7278823197; #1245 c.7276768866, c.7277618675 | Authority, requirements, ranking, D-1/D-2, conditional execution approval, Decision N, W3 guidance | Provenance of authority, quoted with author and date |
 | Reviews of rev 0 at `92e6afbd` and of the first rev 1.2 draft at `c00ec5bc` | Rev 1 and rev 1.2 changes | Provenance |
 | Literature (§4) | Context; SF-1 and PM-1 inputs | External; provenance until confirmed |

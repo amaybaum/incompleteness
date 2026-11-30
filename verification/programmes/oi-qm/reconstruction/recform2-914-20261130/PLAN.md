@@ -1,4 +1,4 @@
-# RECFORM-2 under #914: H-PH, a named candidate posit for persistent, physically accessible records, plan (rev 1.2)
+# RECFORM-2 under #914: H-PH, a named candidate posit for persistent, physically accessible records, plan (rev 1.2.1)
 
 **Standing.**
 - Bounded plan, paper-only. Model-written by the drafting agent. It authorizes, adopts and establishes nothing.
@@ -8,9 +8,10 @@
   - "Add Q-PM and assess H-PH against the three support levels. In particular, investigate whether the low-entropy initial condition has physical motivation independent of the need to produce records."
   - "Keep both MARKER-ONLY and AT-START. Retain them as candidate improved criteria, with precise definitions. W3 remains unchanged, and previous results must not be retrospectively reclassified."
   - "An independent prediction is not itself empirical confirmation. Likewise, mathematical consistency is not itself physical justification."
+- Rev 1.2 (second draft) at `45509b2a` was accepted with nits. Rev 1.2.1 applies those five nits; nothing else changes.
 - Authorization to plan: #914 c.7278145390. Binding requirements: #914 c.7278518855 (`amaybaum`, 2026-11-30T12:29:51Z). Both are quoted in EVIDENCE Standing. Adoption of H-PH and execution each need separate owner approval.
 - Prepared under AGENTS.md §A.29 as amended at `77ae508d`.
-- Base: `main` at `77ae508d`. Inputs: EVIDENCE.md (rev 1.2) and RECFORM-1 rev 1 at `9ee5726e` (off `main`).
+- Base: `main` at `77ae508d`. Inputs: EVIDENCE.md (rev 1.2.1) and RECFORM-1 rev 1 at `9ee5726e` (off `main`).
 - Proposed location: `verification/programmes/oi-qm/reconstruction/recform2-914-20261130/`, branch `research/recform2-914-20261130`.
 - Constraints:
   - no computation, enumeration, simulation or Lean;
@@ -225,7 +226,7 @@ Otherwise it is record-only.
 - F-4: homogeneity (H-PH(2)), or the two-domain form (H-PH(3));
 - F-5: the value of `p`.
 
-E1 uses full support, P1 and Prop. W2 use F-2 and F-3, and the tuning test uses F-5.
+E1 uses full support, which follows from F-2 with `p ∈ (0,1)` and is not a separate feature; P1 and Prop. W2 use F-2 and F-3, and the tuning test uses F-5.
 
 **Physical-motivation candidates (a closed list, scored, not presumed):**
 
@@ -241,6 +242,8 @@ E1 uses full support, P1 and Prop. W2 use F-2 and F-3, and the tuning test uses 
 - **I-2.** Its premises are on `main` or in cited literature, with their status stated.
 - **I-3.** Replacing the record target by the empty target leaves unchanged the candidate's selection of the feature.
 - **I-4.** It selects the feature (for F-5, the value or range of `p`) without reference to the record target.
+
+I-3 and I-4 hold vacuously for a feature the candidate does not select. Scores are assigned in this order: NOT-INDEPENDENT, then NOT-SELECTING, then INDEPENDENT-AND-LINKED or INDEPENDENT-UNLINKED.
 
 **Scores (per candidate, per feature):**
 - **INDEPENDENT-AND-LINKED:** independent, and it selects the feature through a derivation in OI's own variables.
@@ -322,7 +325,7 @@ All four labels are reachable in this unit. A positive answer bears on AW-PASS-1
 | C-PM-REC | I-1 applied to "low entropy is needed so that records form" | NOT-INDEPENDENT (I-1) |
 | C-PM-OBS | I-1 applied to "low entropy is needed so that observers exist", and to a motivation argued from the reliability of records | NOT-INDEPENDENT (I-1) |
 | C-PM-P | I-4 applied to a `p` chosen so that a write exists, for example `|1−2p| ≥ y*` | Fails I-4 for F-5 |
-| C-PM-POS | I-1 to I-4 applied to the record-free statement "at one epoch the substratum's entropy per site is below its maximum" | Passes I-1 to I-4; selects F-1 only, NOT-SELECTING for F-2 to F-5 |
+| C-PM-POS | I-1 to I-4 applied to the record-free statement "at one epoch the substratum's entropy per site is below its maximum" | Passes I-1 to I-4; selects F-1 and F-3, NOT-SELECTING for F-2, F-4 and F-5 |
 
 ## 8. Decision rule (first match; every component's status always reported)
 
@@ -341,7 +344,7 @@ A **positive** is a (class, value, protocol) with W, H and R ACHIEVED at the rob
 6. (Reserved.)
 7. **INCONCLUSIVE**, naming the first OPEN item and its class, with every decided component listed.
 
-**Always reported:** Q-B and Q-A2S with the §3.3 classification; Q-SF; the A3 state (row B); the skepticism passes; the weakening pointers.
+**Always reported:** Q-PM per candidate and per feature; Q-B and Q-A2S with the §3.3 classification; Q-SF; the A3 state (row B); the skepticism passes; the weakening pointers.
 
 **Support levels.** Every line's text, RECORD-UNDER-H-PH included, ends with "support: mathematical [label]; physical [label per feature]; empirical [label]" from §4.2. The levels gate no line. None of 5a to 5e is empirical support.
 
