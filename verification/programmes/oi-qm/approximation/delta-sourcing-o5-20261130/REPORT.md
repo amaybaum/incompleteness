@@ -439,7 +439,7 @@ Construction and check:
 5. For a general e, conjugate by the permutation of the configurations of O ∪ G_n ∪ R that carries
    e_0 to e (H-perm below), at the start and at the end.
 
-What it consumes:
+What it consumes (besides ledger (iii), bijectivity, for the injectivity of g in N4.2, part-empirical; and (xvi), iteration of φ, not implied by Axiom 2):
 
 - **H-perm:** every permutation of the configurations of a set of accessible sites (O ∪ G_reg) is a
   stated intervention, possibly as a sequence of steps (b). Provenance: Main:82 ("finite bijective
@@ -645,7 +645,7 @@ N-ceil-dyn are decided.
   sector carries memory between concatenated protocols, and rule (d) is not established. Any use of
   T_dyn as a member of class(η) or as a `FiniteOperationalTheory` needs both. A conclusion passed
   through SD-1 is in addition conditional on Theorem S.
-- **F4 (clause (1) as stated).** It fails for a single non-local exchange step, t = 1 with no tick,
+- **F4 (clause (1) as stated).** It fails for a single non-local exchange step (admissible under the H-perm reading), t = 1 with no tick,
   dist(O ∪ G_n, R) > 2 and E_R^1 = id_R, with δ_I^{P} = 2 (N4.1). The form with S_P holds, with the
   cone radius counting ticks.
 - **F5 (C-1 wording).** `KrausSoundExt` is strictly stronger than V. It is caught by C-1 as the
@@ -689,7 +689,7 @@ The plan disclosed these expectations in advance (PLAN §8, §4).
 | #1216 comment 7275950959 (planning authorization) | header | provenance |
 | #1216 comment 7280725580 (execution approval) | header | provenance |
 | the delta review that accepted rev2 | header | provenance (evidence of review) |
-| plan commits `6d753481`, `802e7cca`, `d6425e4f`, and `0f5fe42d` that adds this record | the invariants "the plan is fixed and accepted before execution" and "rev2.1 differs from `d6425e4f` only by the two nits" | support whose order is used: these claims rest on the commits and their order, not only on the files. Landing condition: a merge commit that keeps the branch commits reachable from `main`, the repository's merge method for these units; a squash or rebase landing would leave the order unsupported on `main` |
+| plan commits `6d753481`, `802e7cca`, `d6425e4f`, and `0f5fe42d` that adds this record | the invariants "the plan is fixed and accepted before execution" and "rev2.1 differs from `d6425e4f` only by the two nits" | support whose order is used: these claims rest on the commits and their order, not only on the files. Landing condition: a merge commit that keeps the branch commits reachable from `main`; the repository also allows squash and rebase merges, so this is an obligation on the merger; a squash or rebase landing would leave the order unsupported on `main` |
 | #914 rows 8, 9 and 20 | C-4, D2, N5 | provenance: the ceilings used rest on the kernel on `main` (`NonnegBounded`, `permTheory_nonnegBounded`, `substratumGen_not_control`) |
 | the targeted-verification plan for SD-1 | the conditionality statements of N5, F3 and §10, which refer to the verification it plans | provenance; not used |
 | R1-INF, O-ACC2 | EVIDENCE only | provenance; not used |
