@@ -92,7 +92,7 @@ R-MM/v2:
 | T-O | U | U | U |
 | **Reached** | **6 of 8** | **4 of 8** | **2 of 8** |
 
-At I-2 and I-1, every structure is reached only by REPRESENTED-ONLY links: L3, L16 at I-1, and L20's (A).
+At I-2 and I-1, no structure is reached: the links serving them there are REPRESENTED-ONLY (L3, L16 at I-1, L20's (A)) or U.
 
 **Axis X, explanatory power.** Only structures reached through no IQ member that names them count, with the support of the members on which they rest.
 
@@ -104,7 +104,7 @@ At I-2 and I-1, every structure is reached only by REPRESENTED-ONLY links: L3, L
 
 **Reading the axes together.**
 - R-CH is the most complete mathematically and has zero explanatory power. It reproduces quantum structure because it supplies it.
-- R-MM reaches four structures without any import, by a published theorem. On Axis X this is the strongest result in the unit. But no member it rests on is supplied by OI at I-3, and none that selects quantum theory is better than PARTIAL. So these are partially supported premises, not physically established ones.
+- R-MM reaches four structures without any import, by a published theorem. On Axis X this is the strongest result in the unit. But no member it rests on is supplied by OI at I-3. Of the members that exclude non-quantum panel theories, PK-LOC is PARTIAL, and PK-CONT(a) is SUPPORTED only in its source's terms, a support that conflicts with OI's discrete update (AW-1). So these are partially supported premises, not physically established ones.
 
 **§A.31 pass on the favourable result "R-MM reaches four structures without import".**
 1. E-PUB hypotheses are matched member by member (CK-2b(ii) §3). Continuity is now NECESSARY-RELATIVE (CK-3-R1 §3).
@@ -130,7 +130,7 @@ Entered.
   - hadd and hsmul (R-K).
   - hH2, as consistency given GATE and ENT (R-K).
   - PK-CONT(a), in its source's terms only.
-- None of the SUPPORTED members selects quantum theory: the classical and boxworld theories satisfy them.
+- Of the SUPPORTED members, only PK-CONT(a) excludes any non-quantum panel theory: the classical bit and boxworld fail it (C-12). The others are satisfied by classical and boxworld theories.
 - PK-CONT(a)'s support (continuity of time evolution) conflicts with OI's discrete update (AW-1). Under the R-MM T_cond it is necessary (CK-3-R1).
 - **PARTIAL** (not physically justified; owner: "Partially supported premises must not be mistaken for fully physically justified ones"): FP-2, FP-3(a)(b), NS, PK-LOC, CP-SUBS, PK-CONT(b), R5′, MEAS-MIX, and R-K's KW, NOT, GATE(a)(b), ENT, hH1, hA.
 - **ABSENT-AT-BOUND:** FP-4, MAXC, BALL, KINF-T, and R-CH's C(ii).
@@ -165,21 +165,21 @@ None of these is in R-MM. In R-MM, the role imports play in R-CH falls on PARTIA
   - S ⇔ D ⇔ Q_fb at I-1 (Main:562) and the ε-gluing realization at I-2 (Main:576; APPROX-2's (A)) reproduce quantum statistics. Both are REPRESENTED-ONLY.
   - R-CH reproduces the operational theory by supplying its structures.
 - **Explaining.** No closure structure is explained by OI here.
-  - R-MM states what would have to be explained: operational separation (FP-3), causality (R-3-1), a non-classical bit, or equivalently continuity, local tomography, and the availability of measurements (FP-4, or R5′ with MEAS-MIX).
+  - R-MM states what would have to be explained (its T_cond, §3(1)), notably: operational separation (FP-3), causality (R-3-1), a non-classical bit, or equivalently continuity, local tomography, and the availability of measurements (FP-4, or R5′ with MEAS-MIX).
   - The owner's sharpened statement of the problem: "OI must explain operational separation, causality and continuous effective transformations, rather than merely supply mathematical representations of them."
 - **Microscopic versus effective continuity.** "OI need not have continuous fundamental updates, but it must explain how the required continuous operational structure arises" (owner). In R-MM, continuity is a consequence the completion must realize (L20, U), not a premise about the substratum.
 - **Observable versus representational differences.**
-  - Observable within the comparison class: real versus complex QT differ in network experiments (Renou et al.; Hardy–Wootters), which is what PK-LOC and T-F carry.
-  - Representational only: the choice of the complex-matrix setting (CMK), and the permutation unitary or density register of a realization (L3, L20's (A)).
+  - Observable within the comparison class: real and complex QT differ in network experiments under the standard tensor-product composition of independent sources (Renou et al.), which bears on T-F. The failure of local tomography in real QT (Hardy–Wootters) is a structural difference, carried by PK-LOC.
+  - Representational: the permutation unitary or density register of a realization (L3, L20's (A)). In R-CH the complex-matrix setting (CMK) is supplied, not derived, so its observable content (the field) is assumed there rather than tested.
   - Between R-MM and R-K, routes to the same structure differ representationally where both reach it.
 
 ## 6. The smallest physically defensible set found (owner's objective)
 
 The owner: "identify the smallest physically defensible set of assumptions sufficient to derive quantum mechanics, rather than the shortest mathematical route that reproduces it."
 
-Within this unit's bound, the smallest import-free set found is R-MM/v1 or v2 with NS removed (derivable). That is the twelve conjuncts listed in §3(1), with causality carried by reading R-3-1. Its physical standing:
+Within this unit's bound, the smallest import-free set found is R-MM/v1 or v2 with NS removed (derivable). That is the eleven conjuncts listed in §3(1) for v1, or twelve for v2 (FP-4 replaced by R5′ and MEAS-MIX), with causality carried by reading R-3-1. "Smallest" is relative to this unit's bound and to single-member reduction (CK-3 DV-2). Its physical standing:
 - **Not defensible as a whole on the present evidence:**
-  - Every member that excludes classical theory or boxworld is PARTIAL: PK-LOC, PK-CONT(b), CP-SUBS.
+  - The members that exclude the panel's non-quantum theories are PK-CONT(a) (the classical bit and boxworld) and PK-LOC (real and quaternionic QT, PARTIAL). D×D and the PR box are excluded only through the Masanes–Müller theorem as a whole.
   - PK-CONT(a) is SUPPORTED only in its source's terms. Its equivalent, NCB, is PARTIAL.
   - FP-4 is ABSENT-AT-BOUND (v1). In v2 it is replaced by two PARTIAL members, with logical content retained.
 - **Not sufficient for all eight structures.** It reaches four. T-F and T-C need L10's source in OI. T-M and T-O need L5 and L20.
@@ -196,23 +196,23 @@ So the result is a named, scored, partly reduced conditional set, together with 
 | F-1 (CK-2b(ii)) | R-K's frozen KINF members do not match the kernel; the ball enters R-K only as an assumption | NEW | CK-2b(ii) |
 | F-R1 | given R-MM, continuity is equivalent to a non-classical bit (Masanes–Müller) | CONFIRMING | CK-3-R1 |
 | F-R2 | NS is derivable; OI lacks sources for operational separation and causality | CONFIRMING | CK-3-R1 |
-| F-R3 | R-CH's import is its setting; in R-CH/c, OI's monomial class lacks only the elementary drives | NEW | CK-3 |
+| F-R3 | R-CH's import is its setting (CMK, taken as given at Main:574), so §6 cannot test it; in R-CH/c, OI's monomial class lacks only the elementary drives | CONFIRMING (kernel on `main`: `quantumArchitecture_iff_drives_of_closed`, `substratumClass_structurallyClosed`) | CK-3 |
 | F-R4 | phase-free richness as a weakening candidate for full control | ELABORATING | CK-3 |
 | F-R5 | the sharp-family ball satisfies R5′ and fails MEAS-MIX (bears on Q-RED R-3) | ELABORATING, owned | CK-3-R1 |
 | AW-1 | continuity premises versus the discrete update: in R-MM, moved from premise to consequence | marker | CK-2b(i), CK-3-R1 |
 | AW-APX2-2, AW-APX2-5 | instantaneous interventions; a prepared hidden prior in tension with posit (iv)'s wording | markers routed from APPROX-2 | CK-2c |
 
 **Productivity (PLAN; §A.31).**
-- Gem on F-B1, F-1 and F-R3, each stronger than a restatement and each exposing a hidden assumption: of the ranking, of the K chain's register, and of R-CH.
+- Gem on F-B1 and F-1, each stronger than a restatement and each exposing a hidden assumption: of the ranking and of the K chain's register. F-R3 confirms a kernel result already on `main`.
 - F-R1 is CONFIRMING (a literature result), not NEW.
 - Correctness bands are unchanged.
 
 ## 8. Propagation flags (for owner decision; no text changed)
 
 - **#914 row 4 and F2's extension clause.** The R-MM requirement list in §3(1), and its four U links, as a candidate statement of what an extension E must supply.
-- **Main §3.4, the operational-reconstruction paragraph (Main:364).**
+- **Main §3.2, the operational-reconstruction paragraph (Main:364).**
   - The sentence naming purification, continuous transitivity and tomographic locality as hypotheses of the cited reconstructions could add that, in the Masanes–Müller route, continuity is equivalent to a non-classical bit given the other requirements.
-  - Operational no-signalling (Main:420) follows from operational separation together with causality.
+  - In the GPT framework, operational no-signalling follows from operational separation (FP-3(a)) together with causality (Barrett, Corollary 1). For Main:420, the requirement would then relocate to FP-3(a), which OI does not supply.
   - Each would need its own scoped correction unit.
 - **#1211's planning block.** Record BRIDGE-2's result as a new unit. The unit-2 deferral is unchanged (Q-O1 default).
 
@@ -252,3 +252,18 @@ So the result is a named, scored, partly reduced conditional set, together with 
 | FACT-PHYS, AOP-KIN, A5-PHYS, BSM-2, CAP-PHYS | U* entries | support at U* only |
 | #914 c.7286622061, c.7288246026, c.7288634897, c.7289371615 | authorization, owner text | provenance (owner records) |
 | arXiv texts (CK-2a §2, CK-2b(i) §1) | E-PUB, controls, countermodels | external published support |
+
+## 12. Result-review corrections
+
+The independent result review of this checkpoint and CHECKPOINT-CK3-R1 at `2a86c79a` returned REVISE (text only). It confirmed the verdict, the axis counts, the R-MM/v2 labels, C-10′ and the owner quotes. The corrections below are made in place in this file:
+- **E1, E2 (§2, §3(2)).** PK-CONT(a) is the SUPPORTED member that excludes non-quantum panel theories (the classical bit and boxworld fail it, C-12). Its support is in its source's terms only and conflicts with AW-1.
+- **E3 (§6).** The excluders are PK-CONT(a) and PK-LOC. D×D and the PR box are excluded only through the Masanes–Müller theorem as a whole.
+- **E4 (§6).** Eleven conjuncts for v1, twelve for v2. "Smallest" is relative to the bound and to single-member reduction.
+- **E5 (§5).** The real-versus-complex difference is observable under the standard tensor-product composition of independent sources (Renou et al.). Hardy–Wootters is structural. In R-CH, CMK's observable content is assumed, not tested.
+- **E6 (§8).** The reference is Main §3.2. The no-signalling flag is scoped to the GPT framework; for Main:420 the requirement relocates to FP-3(a).
+- **E7 (§2).** At I-2 and I-1 no structure is reached.
+- **F-R3 (§7).** CONFIRMING, not NEW: its R-CH/c half is a kernel result on `main` (`quantumArchitecture_iff_drives_of_closed`, `substratumClass_structurallyClosed`). The productivity test is met through F-B1 and F-1.
+- **n3 (§5).** R-MM's list of what would have to be explained refers to its T_cond.
+
+CHECKPOINT-CK3-R1 takes nits n1 (the superseded clause quoted verbatim) and n2 (the support argument for R5′ in real QT). The verdict and every label are unchanged.
+

@@ -64,7 +64,7 @@
 | MEAS-MIX (against the rest of T_cond) | OPEN (owned); annotation UNIFICATION-CANDIDATE with FP-1 and GPT-AFF(a) | F-R5 and Q-RED R-3 are AOP-INTERFACE-2's. Frozen statements share the coin toss: MEAS-MIX (CK-2c §2), and FP-1 and GPT-AFF (CK-2b(i) §3.1). |
 | R5′ (against the rest of T_cond) | OPEN | no countermodel or derivation located outside the owned relation |
 | NS | DERIVABLE | C-9, with R-3-1 (causality) as in §2 |
-| PK-LOC | NECESSARY-RELATIVE | as v1: real QT restricted to SO(n) [P-here]. Real QT satisfies R5′ (perfect distinguishability holds for real density matrices, by the same kernel argument as in Chiribella et al.) and MEAS-MIX. |
+| PK-LOC | NECESSARY-RELATIVE | as v1: real QT restricted to SO(n) [P-here]. Real QT satisfies R5′ (perfect distinguishability holds for real density matrices, by the support argument: a rank-deficient state is perfectly distinguished from a state supported on its kernel) and MEAS-MIX. |
 | PK-CONT(a) | NECESSARY-RELATIVE | C-12 (§3) |
 | GPT-AFF(a) | OPEN; annotation UNIFICATION-CANDIDATE (with FP-1 and MEAS-MIX) | as v1 |
 | GPT-AFF(b), FP-1, FP-2, FP-3(a), FP-3(b), CP-SUBS, PK-CONT(b) | OPEN (FP-1 also annotated UNIFICATION-CANDIDATE) | as v1 |
@@ -86,7 +86,7 @@ All other v1 labels stand as entered in CK-3 §2.3.
 
 ## 7. Nits
 
-- **N1.** Supersedes CK-3 §2.2, QA.drives' basis, the clause "Since exact QM implies phase-free richness (`oiPlusMin_of_qm`), it is not QM". It now reads: "so it is not QM (`substratumGen_not_qm`, StructuralClosure), and it fails T-M".
+- **N1.** Supersedes CK-3 §2.2, QA.drives' basis, the clause "Exact QM implies phase-free richness (`oiPlusMin_of_qm`), so it is not QM, and it fails T-M and T-U." It now reads: "so it is not QM (`substratumGen_not_qm`, StructuralClosure), and it fails T-M".
 - **N2.** Supersedes CK-3 §2.1, CMK's basis, the clause "no model of T_cond \ {CMK} is definable". It now reads: "every model of T_cond \ {CMK} is a CMK model by typing, and rule 4 cannot be witnessed". The label stays OPEN, and CK-3 §2.2's CMK row follows.
 
 ## 8. Deviations
