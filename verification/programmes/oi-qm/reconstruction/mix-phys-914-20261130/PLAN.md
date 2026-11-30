@@ -1,4 +1,4 @@
-# MIX-PHYS under #914: which mixing properties OI actually requires (plan, rev 1)
+# MIX-PHYS under #914: which mixing properties OI actually requires (plan, rev 1.1)
 
 **Standing.**
 - Planning record only. No argument has been run, nothing here is computed, proved, adopted or established on `main`, and no premise is proposed for adoption. Execution needs an independent non-author acceptance of this exact plan and a separate owner approval; premise adoption, weakening or replacement needs its own owner decision (AGENTS.md §A.50 items 5 and 6).
@@ -6,6 +6,7 @@
 - Accountable Issue #914. Writer: Claude. Branch `research/mix-phys-914-20261130`. Directory `verification/programmes/oi-qm/reconstruction/mix-phys-914-20261130/`, beside the P8, P8⁺ and RECFORM units whose results it uses.
 - Drafting snapshot `D`: `main` = `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `Main:n`, `SM:n`, `GR:n`, `Sub:n` (`papers/Substratum.md`) and `Str:n` (`papers/Structure.md`) are lines at `D`.
 - Revision 1 answers the independent review of rev 0 at `13dcf14d` (REVISE: RC1 to RC5, nits N1 to N5) as a minimal change; the hierarchy's axis-T order, a state-class axis with its consumer rows, a POSITED status, the guard's reach over the skepticism pass and R-T1, Stage 3's support levels and the rounded rule, and control scopes are the changes. The change list is in the record of this revision.
+- Revision 1.1 applies the nits of the acceptance of rev 1 at `5ad0e9db` (ACCEPT-WITH-NITS): voiding per scope, with NOT-TRIGGERED controls; rule 5's text for Q rows; G-P8 named in §10; a one-line Stage 3 entry for a candidate off the row's axis.
 - Paper-only. No computation, enumeration, simulation or Lean; E-ENUM stays unauthorized. No manuscript, Issue, census or registry edit.
 - Evidence: `EVIDENCE.md` in this directory (inputs, literature, the §A.19 search, the off-`main` trace).
 - Proportionality (owner, #914 comment 7280723092: "Do not increase administrative or verification complexity merely because more investigations are running."). Every element below feeds the decision rule (§8) or a control (§7).
@@ -118,7 +119,7 @@ Stage 3 runs only for a row whose placed property is OPEN, POSITED or FAILS. It 
 - **The rule classes of A5-PHYS** (PLAN §2 and §4 at `952d5ef1`): W1f (`AFF_V^fix`), W1 (`AFF_V`), W3 (`LIFT`), W4 (`G`), X1 (`G ∖ AFF_*`). Definitions are restated in the report.
 - **The rounded bijection of SM §4.2** (`SM:294`): the corpus's own candidate for the H-axis question that `Sub:135` leaves open (ledger (v), `Main:738`, takes its numerical motivation from it). Its chaos diagnostics are numerical evidence about that map and certify no mixing property.
 
-For each candidate and each such row, the report states only:
+For each candidate and each such row, the report states only the items below; a candidate that does not act on the row's axis gets the single line "supplies nothing on this axis" instead, so that S-5's page limit holds:
 - **Physical property first**, quoted from the source plan's PM-0 or candidate statement (for the rounded bijection, from SM §4.2);
 - **the mixing property it supplies, and on which axis**, with the result that establishes it (for example N1 for NC-A by O-ACC2 T4), or NOT-ESTABLISHED;
 - **support at the three levels of §A.29**: mathematical (consistent, productive), physical (independently motivated, or a plausible mechanism) and empirical (observation, including observed distinctive predictions), each as the source unit records it once its report is on `main`, otherwise PENDING; for the rounded bijection, as SM §4.2 states it. MIX-PHYS does not re-score;
@@ -145,15 +146,15 @@ Controls (§7) → execution-start search → Stage 1 for every row, physical ro
 | K-NOISE | both | Stage 3 rows on NC-A (either scope) | N1 holds with the unique law product Haar | O-ACC2 T4; BSM-1 Q-N1 (both on `main`) |
 | K-DIR | both | two synthetic consumers | "conclusion = T3 itself" is placed NEEDS-H (trivial witness); "conclusion = T2′ on one fixed cylinder" is not placed Haar-level | definitional |
 
-A control that fails, or is vacuous, voids the run (§8 rule 1).
+A control that fails, or is vacuous, voids the scope or scopes in its Scope column (§8 rule 1, read per scope). A control with no application in a scope (for example K-NOISE when no Stage 3 row on NC-A arises there, or K-G when no Stage 2 route on axis T runs there) is recorded NOT-TRIGGERED in that scope; NOT-TRIGGERED is distinct from vacuous and voids nothing.
 
 ## 8. Decision rule (first match, applied to scope E and to scope P separately)
 
-1. **VOID**: a control failed or is vacuous; or the guard G-P8 was breached; or a stated-property quotation of §2 is found wrong and the placement used it.
+1. **VOID** (per scope): a control whose Scope column includes this scope failed or is vacuous in it; or the guard G-P8 was breached; or a stated-property quotation of §2 is found wrong and the placement used it.
 2. **MODIFICATION-NEEDED**: some row's placed property FAILS for the native rule in the row's setting, with necessity WITNESSED. The report names the row, the Stage 3 candidates that would supply the property with their §A.29 entries, and the alternative of narrowing the consumer. No modification is proposed for adoption.
 3. **NEEDS-HAAR**: some row is NEEDS-H. The label carries the status of the Haar-level property at T as recorded on `main` at the report's snapshot; this unit does not decide it.
 4. **HAAR-FREE-HOLDS**: every row is NONE or PLACED(P) with `P` not Haar-level, and every placed `P` HOLDS (backed as §3 step 4 requires; POSITED does not qualify). Printed as: "OI's [scope] results need only properties weaker than or other than Haar convergence of the native rule, and each holds in the setting used."
-5. **HAAR-FREE-OPEN**: every row is NONE or PLACED(P) with `P` not Haar-level, and some placed `P` is OPEN, POSITED or ROUTE-FAILS. Printed with each open property and each posit named.
+5. **HAAR-FREE-OPEN**: every row is NONE or PLACED(P) with `P` not Haar-level, and some placed `P` is OPEN, POSITED or ROUTE-FAILS. Printed with each open property and each posit named, and, for each Q row, the answer of §3 step 5: "only route is axis-T level X", "another route cited" or "not determined".
 6. **INCONCLUSIVE**: otherwise (some row USES-H, NARROWED or UNPLACED), naming the first such row in table order and its open step.
 
 The headline is the scope E label, with the scope P label beside it. The scope P label is provisional until #1673 lands, since K-B and row P4 rest on RECFORM-2 off `main`; rows are always reported individually. A NARROWED row also carries a propagation flag. A label of rule 4 or 5 on scope E is not evidence that T3 holds or fails, and it changes nothing in scope P.
@@ -172,7 +173,7 @@ The headline is the scope E label, with the scope P label beside it. The scope P
 ## 10. Skepticism pass (§A.31; required on every favourable placement)
 
 Favourable means NONE, or PLACED(P) with `P` not Haar-level, or HOLDS. For each:
-- **Hidden reintroduction.** Does `P`, for the native rule in the row's setting, imply T3? For an axis-T question this is answered only by citation, or recorded as "not determined" with an assumption-watch marker; a derivation that would establish or refute T3, T4 or T5 is outside the guard and triggers S-1. If an implication is shown by citation, the row counts as Haar-level for the verdict.
+- **Hidden reintroduction.** Does `P`, for the native rule in the row's setting, imply T3? For an axis-T question this is answered only by citation, or recorded as "not determined" with an assumption-watch marker; a derivation that would establish or refute T3, T4 or T5 is forbidden by G-P8 and triggers S-1. If an implication is shown by citation, the row counts as Haar-level for the verdict.
 - **Silent narrowing.** Does the traced derivation reach the conclusion exactly as the source states it, or a narrower one? A narrower one is NARROWED, never PLACED.
 - **Parameters after the fact.** Were `𝒪`, `W`, `η`, `τ` and the start class read from the consumer's text before placement (Stage 1 step 2)?
 - **The countercontrol.** Does the argument also apply at G, where K-G gives the known answer? An argument that does not fail at G is void for T.
