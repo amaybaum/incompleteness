@@ -2,24 +2,31 @@
 
 ## Status
 
-- **Evidence level.** Model-written paper derivation, awaiting independent non-author review. No kernel was built, no script was run, and every number is hand arithmetic or cited. Each answer below states its support layer: kernel (cited by name at the pin), published theorem, paper derivation, or exact algebra.
+- **Revision.** r1 of the report. It revises the report reviewed at `f9f7bbcf` (REVISE; required changes R1–R5, nits (a)–(d)). The outcome and every class are unchanged. One class gains a stated condition: C-FG under R-PROD is conditional on reading R-LOC (§3.11).
+- **Evidence level.** Model-written paper derivation, awaiting independent non-author review. No kernel was built, no script was run, and every number is hand arithmetic or cited. Each answer states its support layer: kernel (cited by name at the pin), published theorem, paper derivation, or exact algebra.
 - **Plan executed.** PLAN.md at `6d8c197c77bf83796a4464d5caf87c7500a1cd6b` (blob `1f89ebf970c3fe5a57253a04f26b7549e0273410`) on `research/aop-qdist-1641-20261130`, guiding draft PR #1665. EVIDENCE.md has blob `c0ef2fbb27b056843a9df8be8a3aa809f026ac22`. The plan is used as frozen (I3). Line references "PLAN:n" are to that blob.
 - **Pin.** `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102` (`D`). Line references "Main:n" and "Substratum:n" are at the pin.
 - **Execution authorization and OQ-1.** [#1641 c.7276796655](https://github.com/amaybaum/incompleteness/issues/1641#issuecomment-7276796655), `amaybaum`, 2026-11-30T11:16:30Z, quoted there verbatim:
   - "Approve the accepted plan at `6d8c197c` for execution once a lane becomes available."
   - "Designate the existing OI-AOP-1 plan writer as the execution writer, with an independent non-author reviewer."
   - "Adopt R-PROD (Cartesian product) as the primary classical composition rule. Retain R-FREE as the comparison case."
+  - "The scientific objective is to understand whether OI reproduces classical composition and, if not, precisely where the departure occurs."
   - "Cartesian-product state spaces do not by themselves imply statistical independence of preparations."
   - "Falling outside the R-PROD classical class does not establish non-classicality under every possible definition."
   - "R-PROD is a benchmark for comparison, not a newly adopted foundational OI premise."
   - "The dependence of the conclusion on the composition rule is itself a potentially important scientific result. Neither outcome should be privileged in advance."
 
-  Both frozen branches are therefore run, R-PROD as primary and R-FREE as comparison. Their dependence is reported in its own section (§6).
+  Both frozen branches are therefore run, R-PROD as primary and R-FREE as comparison. Their dependence, and the answer to the stated objective, are in §6.
 - **Writer.** The plan writer, designated execution writer by the record above. Planning record: [#1641 c.7275952467](https://github.com/amaybaum/incompleteness/issues/1641#issuecomment-7275952467).
-- **Register.** No physical premise is adopted. Every condition is a candidate under test. R-PROD is a comparison benchmark, not an OI premise. A1 stays retired, and E3's reading stays open [E3 open input; E3-VOL deferred]. Per the execution instruction, the newly adopted §A.29 bullet governs future units only; this unit runs under its existing authorization.
+- **Register.**
+  - No physical premise is adopted. Every condition is a candidate under test. R-PROD is a comparison benchmark, not an OI premise. A1 stays retired, and E3's reading stays open [E3 open input; E3-VOL deferred].
+  - AGENTS.md §A.29 gained an introduce-then-challenge bullet after the pin: PR #1670, merged 2026-11-30T12:12:46Z at `77ae508d71853cc183830bfec8373ce1a632bcc8`. The pin `73341899` predates it.
+  - The owner's scope for that bullet is quoted in PR #1670's body (`amaybaum`, 2026-11-30): "Scope: Apply the new principle to future research units only. Keep all existing authorizations and preregistrations unchanged, including the restriction on introducing new physical premises."
+  - This unit therefore runs under its existing authorization and frozen plan.
 - **Two cosmetic readings from the final delta check.** These are applied as readings of the frozen text; the PLAN blob is unchanged.
   - The Goal link's "Prep-1 and Comp-1, through M-PI" (PLAN:33) is read as R-PROD only.
   - PLAN:315's mention of M-PI is read with the qualifier "(R-PROD only; not applicable under R-FREE)".
+- **Inherited line correction.** PLAN:113 cites Main:574 for the framework's ontic parameter dependence. That statement is at Main:420, option (a), and is cited there in this report (§6).
 
 ## Goal link (§A.47)
 
@@ -78,7 +85,7 @@ Q1 and Q2 are [D], Q3 is [PE] for the condition, and Q4 is [MR]. Nothing in this
 | K1 | Count 1 on singletons; 2 on $\{(0,0),(1,0)\}$; 1 on $\{(0,0),(0,1)\}$; $3/2^{2/3}$ on the triple; $D_M=2$ on the pair and the triple | $h(1/3)=\ln3-\tfrac23\ln2$, so $\exp h(1/3)=3/2^{2/3}\approx1.890<2$. $(1,0)$ gives 1, which is less than $1+1$. $(1/2,1/2)$ gives 2. $(0,0)$ and $(0,1)$ share record 0, so $D_M=2$ on both sets | Exact algebra | PASS |
 | K2 | Laws distinct; $N_R=2$ on the pair and the triple; $I$ goes from $t$ to $2t/3$ | $\Pr(R{=}1)=1/4,3/4,1/2$. On the pair and the triple, $\Pr(R{=}1)=1/2$, so $N_R=2$. On the pair, $I=\ln2-h(1/4)=t\approx0.1308$. On the triple, $I=\ln2-\tfrac13(2h(1/4)+\ln2)=2t/3$. Singleton $N_I=1$ and pair $N_I=e^t\approx1.140<2$ (non-additive) | Exact algebra | PASS |
 | K3 | Noncontextual model; purification; $N_I$: 1 on singletons, 2 on $\{12\},\{34\}$, $\approx1.24$ on $\{12\},\{13\}$ | Noncontextual by construction (Spekkens 2007). Purification: Disilvestro and Markham (2017) Theorem 1 and the text before it, confirmed. Record laws $(1,0)$, $(0,1)$, $(1/2,1/2)$. $N_I(\{12\},\{34\})=2$, and $N_I(\{12\},\{13\})=(4/3)^{3/4}\approx1.241<2$ | Literature; exact algebra | PASS |
-| K4 | `diagTheory`: (i), (ii), (iii), (v) yes, (iv) no, sealed core; a non-additive interface | Kernel facts cited: `five_way_minimality` (RankGapTheory.lean:702), `diag_validity`, `diag_inert`, `diag_iteratedAncillaClosure`, `diag_systemToLevelOne`, `diag_realizesSealedOICore`. Interface: `readout := fun _ k => localLuders k` (DiagonalTheory.lean). `localLuders k` keeps the block whose ancilla index is $k$ (OperationalAssembly.lean, the definition after line 190). On the diagonal input with ancilla value $a$ it returns outcome $a$ with probability 1, which gives K1's record laws | Kernel (cited); paper reading | PASS |
+| K4 | `diagTheory`: (i), (ii), (iii), (v) yes, (iv) no, sealed core; a non-additive interface | Kernel facts cited: `five_way_minimality` (RankGapTheory.lean:702), `diag_validity`, `diag_inert`, `diag_iteratedAncillaClosure`, `diag_systemToLevelOne`, `diag_realizesSealedOICore`. Interface: `readout := fun _ k => localLuders k` (DiagonalTheory.lean:288). `localLuders k` keeps the block whose ancilla index is $k$ (OperationalAssembly.lean). On the diagonal input with ancilla value $a$ it returns outcome $a$ with probability 1, which gives K1's record laws. For why `diagTheory` counts as a K-IA member, see §3.13, C-G | Kernel (cited); paper reading | PASS |
 | P1 | $Q=2$ on an orthogonal pair; eigenvalues $(1\pm\sqrt p)/2$; (i)–(v); preparation contextual | $p=0$ gives eigenvalues $(1/2,1/2)$ and $Q=2$ (comparator). `exactAll_iff_physical_general`. Spekkens 2005: proofs "apply to two-dimensional Hilbert spaces" | Exact algebra; kernel; published theorem | PASS |
 | P2 | (i)–(v); no maximally ψ-epistemic model; no KS-noncontextual model | `general_characterization`; Barrett et al. 2014 ($d\ge3$); Kochen and Specker 1967 ($d=3$) | Kernel; published theorems | PASS |
 | A-1 | Q3 = NO through J1; never DISTINGUISHES-AND-JUSTIFIED or DISTINGUISHES-CONDITIONALLY | J1 fails (Hilbert space, trace rule), so Q3 = NO. On Cont, Q2 = NO (the node 0 member), so the class is DOES-NOT-DISTINGUISH | Rule; node 0 | PASS |
@@ -106,13 +113,16 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
   - Route (a): none; Main:582 states that Spekkens noncontextuality "is not claimed".
   - Route (b): none. Mazurek et al. observe a violation of a noncontextuality inequality. That bears on quantum statistics and does not force $X$.
   - Route (c): **not met.** The principle offered is Leibniz's methodological principle $P$ (Spekkens 2019, abstract): "if an ontological theory predicts two scenarios that are ontologically distinct but empirically indiscernible, then this theory should be rejected and replaced by one relative to which the scenarios are ontologically the same."
-    - Spekkens 2019 says generalized noncontextuality "is motivated in a manner that is precisely analogous to the Leibnizian methodological principle". It says that to read it as a special case "it is necessary to reconceive the latter at the level of epistemology". It also says "A detailed discussion is beyond the scope of this work", citing a work "In preparation, 2019".
-    - Mazurek et al., Appendix A, says noncontextuality "can be understood as a version of Leibniz's Principle of the Identity of Indiscernables".
-    - The cited sources therefore give a motivation and an analogy, not a derivation of $X$ from $P$. That is the §9 line "motivation rather than a derivation": Q3 is not COND, and execution continues.
-    - Support check, recorded for the reviewer. The Einstein instances the source names (the induction experiment, the equivalence principle) are support for $P$ in its ontological form. A derivation would need the epistemic reformulation, so that support would not transfer even if a derivation existed.
+  - **What Spekkens 2019 says.**
+    - Generalized noncontextuality "is motivated in a manner that is precisely analogous to the Leibnizian methodological principle".
+    - To understand it as a special case "it is necessary to reconceive the latter at the level of epistemology".
+    - "A detailed discussion is beyond the scope of this work", citing a work "In preparation, 2019".
+  - **What Mazurek et al., Appendix A, say (in full):** "The notion of noncontextuality can be understood as a version of Leibniz's Principle of the Identity of Indiscernables, specifically, the physical identity of operational indiscernables. Other instances of the principle's use in physics include the inference from the lack of superluminal signals to the lack of superluminal causal influences (which justifies Bell's assumption of local causality [51]), and Einstein's inference from the operational indistinguishability of accelerating frames and frames fixed in a gravitational field to the physical equivalence of such frames. The question of whether nature admits of a noncontextual model can be understood as whether it adheres to this version of Leibniz's principle, at least within the framework of ontological models that underlies the discussion of noncontextuality."
+  - **Reading.** Both sources present $X$ as a version or analogue of $P$ ("can be understood as"; "precisely analogous"). Neither derives $X$ from $P$. That is the §9 line "motivation rather than a derivation": Q3 is not COND, and execution continues.
+  - **Support check, recorded for the reviewer.** The supporting instances named (local causality from no-signalling; the equivalence principle; in Spekkens 2019 also the induction experiment) are instances of $P$ in its ontological form. Spekkens 2019 says the noncontextuality reading needs the epistemic reformulation. So the same ontological/epistemic gap applies to Mazurek et al.'s instances: their support would not transfer to the reformulated principle even if a derivation existed.
 - **Q4 = OPEN** [MR]. Main:582: "not claimed"; #914 O-CTX is blocked on O-INS.
 - **Class: OPEN** at "Q3: J2 route (c) not met (motivation, not derivation); no route (a) or (b)".
-- **Pressure test (§A.31; this was the plan's leading favourable branch).** The plan named this candidate as the possible COND, so it got the full test. The test confirms the downgrade: the decisive step is deferred by the source itself. One finding is recorded as lead L1. Spekkens 2019 concludes that "it is the framework of ontological models that must be abandoned" to keep the principle. So $P$, if adopted, would bear against every K-IA account of quantum statistics, OI's stated substratum included where it reproduces them. It would also bear against OI's operationally indiscernible hidden distinctions: Main:62 (the cardinality of a decoupled deep sector "is unobservable") and Substratum Proposition 24.5 ("A decoupled spectator gives genuine non-singleton passive classes"). Recorded [D, conditional on $P$]; not adopted.
+- **Pressure test (§A.31; this was the plan's leading favourable branch).** The plan named this candidate as the possible COND, so it got the full test. The test confirms the downgrade: the decisive step is deferred by the source itself. An assumption-watch marker is recorded as lead L1, narrowed as stated there.
 - Sources beyond EVIDENCE §5: none (Mazurek et al. read in its arXiv version, arXiv:1505.06244).
 
 ### 3.2 M-FIN (ML; Cont; both branches)
@@ -131,7 +141,7 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
   - No step yielded YES or COND, so the §9 M-FIN stop did not fire.
 - **Q4 = OPEN** [MR]. Main:62 leaves the total cardinality open [E3 open input; E3-VOL deferred: a cardinality reading of E3 is not used].
 - **Class: OPEN** at "Q3: no route (a) or (b); route (c) barred".
-- Relation to A1: A1 implies M-FIN, and M-FIN does not imply A1. Nothing here posits either.
+- **Relation to A1.** A1 implies M-FIN, and M-FIN does not imply A1. Nothing here posits either. A finite ontic carrier could be examined as a separate hypothesis in its own unit, but it does not reinstate A1 here.
 - Sources beyond EVIDENCE §5: none.
 
 ### 3.3 M-PI (ML; F, PBR menu; R-PROD only, not applicable under R-FREE)
@@ -141,8 +151,9 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
   - K1's two pure operational states (visible 0 and visible 1) are perfectly distinguishable. So in every model reproducing its record laws, their ontic distributions have disjoint supports up to null sets. Every such model is ψ-ontic in Harrigan and Spekkens' sense, and none obeys "ψ-epistemic".
   - K4 is the same.
   - K2 and K3 do admit X-obeying models: K2 by a three-point re-model with a shared ontic point, and K3 by its overlapping epistemic states. These are recorded but do not change the answer.
+  - The NO comes from the existential clause "ψ-epistemic" (lead L4). It is not evidence that preparation independence fails to separate.
 - **Q3:** not needed for the class (rule 1). J1 holds; J2 has no route located.
-- **Q4 = OPEN** [MR]. Main:574's ontic parameter dependence is distinct from preparation independence.
+- **Q4 = OPEN** [MR]. The ontic parameter dependence of Main:420, option (a), is distinct from preparation independence.
 - **Class (R-PROD): DOES-NOT-DISTINGUISH.**
 - **R-FREE: not applicable** (PLAN:116): preparation independence is undefined for non-product composites. It is removed from that branch's scored list.
 - Owner distinction preserved: the product carrier does not by itself give preparation independence. M-PI tests it as a separate condition.
@@ -174,7 +185,12 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
   - K2: re-model with the flip bit in the ontic state, $\Omega=\{0,1\}^2$, $R=B\oplus F$, deterministic, with the stated laws.
   - K3: outcome deterministic, and noncontextual by construction.
 - **Q3 = UNDETERMINED** [PE]. No route (a) or (b). Route (c) via Mazurek et al., Appendix A, reads KS noncontextuality as "an application of measurement noncontextuality to projective measurements in quantum theory". That inherits M-GNC's unmet first link.
-- **Q4 = FAILS** [MR]. Main:582: in the constructed realization "an outcome's value can depend on the instrument through the threshold order", and it reproduces the statistics "within the stated accuracy". OI's stated realization violates $X$, which is the quantum side of $X$. This is reproduction by a contextual classical mechanism, not explanation.
+- **Q4 = FAILS, in the exact-reproduction scope** [MR].
+  - Main:582 says that for $d\ge3$ and a family containing a Kochen–Specker set, "every deterministic account reproducing the exact statistics must assign values contextually".
+  - It says that in the constructed realization "an outcome's value can depend on the instrument through the threshold order".
+  - It says the realization reproduces the statistics "within the stated accuracy".
+  - So contextuality is forced for exact reproduction. The realization itself is stated to permit instrument-dependent values, not to require them at finite accuracy.
+  - The FAILS reading places OI's stated architecture on the quantum side of $X$ for exact reproduction only. It is reproduction by a contextual classical mechanism, not explanation.
 - **Class: OPEN** at "Q3: no route".
 - **Nesting check (PLAN:183).** M-KS Q1 = YES at $d\ge3$ entails C-D1 Q1 = YES and the preparation part of M-GNC Q1 = YES at $d\ge3$. Recorded answers: YES, YES, YES. Consistent.
 - Sources beyond EVIDENCE §5: none.
@@ -235,19 +251,22 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 
 ### 3.11 C-FG (O; Cont with ancilla levels; branch-dependent)
 
+- **Representation reading R-LOC** (the reading of PLAN:107 and :111 used here). Under R-PROD, every operation the theory treats as acting on one factor is represented by the product of its kernel with the identity on the other factor. That covers $U\otimes1$, $1\otimes V$, a system family at an ancilla level, and the rule-(e) ancilla readout. Joint kernels represent only operations the theory treats as joint.
 - **Q1 = YES** [D; kernel]. `exactAll_iff_physical_general`, for carriers of dimension $d\ge2$, the comparator's range (PLAN:92).
-- **Q2, R-PROD = YES** [D; paper derivation resting on Bell's theorem, named].
+- **Q2, R-PROD under R-LOC = YES** [D; paper derivation resting on Bell's theorem, named].
   - Suppose an R-PROD member satisfied (i)–(v). Its available families would be exactly the finite Kraus instruments at every ancilla level (kernel). Then on the level-2 carrier (system qubit, ancilla qubit) it would reproduce a maximally entangled input (comparator) with:
     - local unitaries $U\otimes1$ and $1\otimes V$, from (iv);
     - a system readout, by (ii) and (iii);
     - the ancilla readout of rule (e).
-  - R-PROD represents each of these local operations as a product kernel (PLAN:107), so the statistics take the form $\int\mu(d\omega_1d\omega_2)\,\xi_x(a|\omega_1)\,\xi_y(b|\omega_2)$ with a correlated joint law, as the owner's first distinction allows.
+  - Under R-LOC these are product kernels, so the statistics take the form $\int\mu(d\omega_1d\omega_2)\,\xi_x(a|\omega_1)\,\xi_y(b|\omega_2)$ with a correlated joint law, as the owner's first distinction allows.
   - For $[-1,1]$-valued local expectations, $A_x(B_y+B_{y'})+A_{x'}(B_y-B_{y'})\le2$ pointwise, so the CHSH value is at most 2. The comparator reaches $2\sqrt2$. This is a contradiction.
-  - So no R-PROD member satisfies (i)–(v), whether or not its count is non-additive.
+- **Without R-LOC, Q2 under R-PROD = NO.** R-PROD also allows joint kernels on the product (PLAN:107). A Borel isomorphism $P(\mathbb C^4)\cong P(\mathbb C^2)\times P(\mathbb C^2)$ (comparator) carries the R-FREE joint pure-state member onto a product carrier, with every operation a joint kernel, and that member satisfies (i)–(v).
 - **Q2, R-FREE = NO** [D; node 0 composite]. The joint pure-state member reproduces exact finite QM at every level and so satisfies (i)–(v).
 - **Q3 = NO** [PE]. J1 fails (complex matrix kinematics), and J3 fails (GeneralCarrier conditions).
 - **Q4 = FAILS** [MR; kernel]. #914 rows 8, 9: no dense unitary control, so (iv) fails.
-- **Class: R-PROD DISTINGUISHES-BUT-ASSUMED; R-FREE DOES-NOT-DISTINGUISH.**
+- **Class.**
+  - R-PROD: DISTINGUISHES-BUT-ASSUMED, **conditional on R-LOC**. Without R-LOC it is DOES-NOT-DISTINGUISH.
+  - R-FREE: DOES-NOT-DISTINGUISH.
 - Sources beyond EVIDENCE §5: one, Clauser, Horne, Shimony and Holt, *Phys. Rev. Lett.* **23**, 880 (1969) (Crossref record confirmed), for the CHSH form.
 
 ### 3.12 C-E (O; Cont; composites under each branch)
@@ -265,7 +284,7 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
   - Q1 = YES [D; exact algebra, AoP Eq. 2 (comparator)]: singleton count 1, orthogonal sets additive, the $\{z^+,x^+\}$ count $\approx1.517<2$, and the pair-to-triple decrease $2\to3/2^{2/3}$.
   - Q2 = NO [D]: K1 satisfies all four properties (§2).
   - Q3 = UNDETERMINED: J1 and J3 hold; no route.
-  - Q4 = HOLDS [MR; paper reading of Substratum Proposition 24.5]: "A decoupled spectator gives genuine non-singleton passive classes", with preparation support assumed. Since the class is DOES-NOT-DISTINGUISH, this places nothing.
+  - **Q4 = OPEN** [MR] at "native preparation of the stipulated inputs not sourced". The passive interface supplies the needed prior only if the preparation family "is actually accessible with the same dynamics and hidden prior" (Substratum:344).
   - **Class: DOES-NOT-DISTINGUISH.** P-COUNT is not used.
 - **C-J (F; both branches).**
   - Q1 = YES [D]: $z$ readout on $\{z^+,x^+\}$, $N_R=e^{h(1/4)}\approx1.755>N_I\approx1.241$ (comparator).
@@ -275,6 +294,10 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 - **C-G (Cont; both branches).**
   - Q1 = YES [D; kernel].
   - Q2 = NO [D; kernel plus the frozen K4 paper reading]: `diagTheory` satisfies each of (i), (ii), (iii) and (v), and carries K4's non-additive interface. Under R-FREE, the node 0 composite member also satisfies each.
+  - **Why `diagTheory` is a K-IA member** (paper reading):
+    - On diagonal inputs, each available branch is completely positive and diagonal-preserving, so it maps diagonal matrices to diagonal matrices with non-negative entries. It therefore acts as a substochastic matrix on the basis labels.
+    - Validity makes the branches' traces sum to the input trace, so each family is a Markov kernel on the finite label set.
+    - Restricted to diagonal inputs, the theory is thus a finite classical model: $\Omega$ is the set of basis labels, preparations are diagonal laws, and operations are Markov kernels.
   - Q4 = OPEN [MR]: not traced for `permTheory`.
   - **Class: DOES-NOT-DISTINGUISH.**
 
@@ -284,17 +307,17 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 |---|---|---|---|---|---|---|---|
 | M-GNC | ML | YES | YES / YES | UNDET. (route (c) motivation only) | OPEN | OPEN | OPEN |
 | M-FIN | ML | YES | YES / YES | UNDET. | OPEN | OPEN | OPEN |
-| M-PI | ML | YES | NO / — | — | OPEN | DOES-NOT-DISTINGUISH | not applicable |
+| M-PI | ML | YES | NO / — | — | OPEN | DOES-NOT-DISTINGUISH (existential clause, L4) | not applicable |
 | C-D1 | ML | YES ($d\ge3$) | YES / YES | UNDET. | OPEN | OPEN | OPEN |
-| M-KS | ML | YES ($d\ge3$) | YES / YES | UNDET. | FAILS | OPEN | OPEN |
+| M-KS | ML | YES ($d\ge3$) | YES / YES | UNDET. | FAILS (exact scope) | OPEN | OPEN |
 | M-LG | ML | YES | YES / YES | UNDET. | FAILS | OPEN | OPEN |
 | C-C | O | YES | NO / NO | — | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
 | C-D2 | O | YES | NO / NO | — | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
 | C-B | O | YES | NO / NO | — | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
 | C-F | O | YES | NO / NO | — | FAILS | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
-| C-FG | O | YES | YES / NO | NO | FAILS | DISTINGUISHES-BUT-ASSUMED | DOES-NOT-DISTINGUISH |
+| C-FG | O | YES | YES under R-LOC (NO without) / NO | NO | FAILS | DISTINGUISHES-BUT-ASSUMED, conditional on R-LOC | DOES-NOT-DISTINGUISH |
 | C-E | O | YES | NO / NO | — | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
-| C-A | O | YES | NO / NO | UNDET. | HOLDS | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
+| C-A | O | YES | NO / NO | UNDET. | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
 | C-J | O | YES | NO / NO | — | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
 | C-G | O | YES | NO / NO | — | OPEN | DOES-NOT-DISTINGUISH | DOES-NOT-DISTINGUISH |
 
@@ -310,11 +333,12 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 - Rule 1: no control failed.
 - Rule 2: no DISTINGUISHES-AND-JUSTIFIED.
 - Rule 3: no DISTINGUISHES-CONDITIONALLY.
-- Rule 4: there is an ASSUMED candidate (C-FG), but OPEN candidates exist (M-GNC, M-FIN, C-D1, M-KS, M-LG).
+- Rule 4: there is an ASSUMED candidate (C-FG, conditional on R-LOC), but OPEN candidates exist (M-GNC, M-FIN, C-D1, M-KS, M-LG).
 - Rule 5: not every candidate is DOES-NOT-DISTINGUISH.
 - Rule 6 fires: **INCONCLUSIVE**, at the first OPEN candidate in §8 order, **M-GNC, Q3, step "J2 route (c) not met: the cited sources motivate generalized noncontextuality by analogy with Leibniz's principle and defer the derivation; no route (a) or (b)".**
+- The outcome is the same with or without R-LOC: without it, C-FG becomes DOES-NOT-DISTINGUISH and the OPEN candidates still decide rule 6.
 - Already classified:
-  - DISTINGUISHES-BUT-ASSUMED: C-FG (Bell-dependent).
+  - DISTINGUISHES-BUT-ASSUMED: C-FG, conditional on R-LOC.
   - DOES-NOT-DISTINGUISH: M-PI, C-C, C-D2, C-B, C-F, C-E, C-A, C-J, C-G.
 
 **R-FREE (comparison case)** [D].
@@ -329,20 +353,29 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 **Answer to the owner's question** [D, with justification status; not PE about OI].
 - On the closed list, no operational single-system condition separates quantum non-additivity from classical incomplete access. Node 0's classical model reproduces the single-system statistics exactly.
 - The separating conditions are all model-level: M-GNC, M-FIN, C-D1 ($d\ge3$), M-KS ($d\ge3$) and M-LG. Each separates at [D], with Q1 and Q2 YES, and none has a justification route. Each is OPEN at Q3.
-- The one composition-level separator under R-PROD, the five completion conditions jointly, is a relocation: it is stated in complex matrix kinematics, and its separation rests on Bell's theorem through R-PROD's product locality.
+- The one composition-level separator under R-PROD, the five completion conditions jointly, holds only under R-LOC and is a relocation: it is stated in complex matrix kinematics, and its separation rests on Bell's theorem.
 - The open step that would change the outcome first is a published derivation of generalized noncontextuality from a principle with independent support.
+- OI's stated realizations reproduce quantum-side violations of M-KS (exact scope) and M-LG through contextual or invasive classical mechanisms [MR]. Reproduction of that kind does not explain why those mechanisms give exactly quantum statistics. On this list the explanatory question is narrowed, not resolved.
 
-## 6. Dependence on the composition rule (a result in its own right)
+## 6. Dependence on the composition rule, and the owner's composition objective
 
 [D; MR for native placement]
 
-1. **Outcome.** The outcome is invariant: INCONCLUSIVE at M-GNC under both branches.
-2. **Classes.** Only two classes change: C-FG (DISTINGUISHES-BUT-ASSUMED under R-PROD, DOES-NOT-DISTINGUISH under R-FREE) and M-PI (DOES-NOT-DISTINGUISH under R-PROD, not applicable under R-FREE). All single-system results are rule-independent.
-3. **Mechanism.** The R-PROD separation by (i)–(v) comes entirely from locality of product kernels (CHSH). With joint readouts on the product, or under R-FREE, it disappears. So the five completion conditions discriminate quantum from classical incomplete access only through a composition-level locality constraint on the classical side, not through any single-system feature.
-4. **Native placement** [MR, read from Main:574].
-   - The framework's adopted Bell branch requires ontic parameter dependence. Its native composite realization is therefore outside the R-PROD class with local readouts, and inside the R-FREE class. So OI's stated architecture sits on the side of the rule where the completion conditions do not separate.
-   - Owner distinction preserved: falling outside the R-PROD class does not establish non-classicality under every definition. Parameter-dependent models are classical in the sense of K-IA under R-FREE.
-5. **Owner distinction (product spaces and independence).** R-PROD allows correlated joint laws, and the CHSH argument uses one. Preparation independence is tested separately (M-PI).
+1. **Outcome.** The outcome is invariant: INCONCLUSIVE at M-GNC under both branches, with or without R-LOC.
+2. **Classes.** Only two classes change: C-FG (DISTINGUISHES-BUT-ASSUMED under R-PROD with R-LOC, DOES-NOT-DISTINGUISH otherwise) and M-PI (DOES-NOT-DISTINGUISH under R-PROD, not applicable under R-FREE). All single-system results are rule-independent.
+3. **Mechanism.** Under R-PROD, the separation by (i)–(v) comes entirely from R-LOC: operations the theory treats as acting on one factor are product kernels, so the CHSH bound applies. **If such local operations may be joint kernels on the product, the separation vanishes** (§3.11). The same holds under R-FREE. So the five completion conditions discriminate quantum from classical incomplete access only through a locality constraint on how local operations are represented on the classical side, not through any single-system feature.
+4. **Native placement** [MR; Main:420, option (a), correcting the line number inherited from PLAN:113].
+   - Main:420 states: "At the microstate level, one wing's response depends on the remote setting. Operational no-signaling is an additional requirement on the averaged outcomes, not a consequence of that dependence." It also states: "In the general finite response construction, the composite realizing the no-signaling PR law explicitly carries the joint history in each wing."
+   - So, for the general finite response construction under R-LOC, one wing's readout kernel depends on the remote setting. It is not a product kernel, and the construction lies outside the R-PROD class. It lies inside the R-FREE class.
+   - For the specific SM/GR representative, Main:420 states that whether the required response dependence can be realized with no-signaling "is part of H-Bell". Its placement stays open.
+   - Owner distinction preserved: falling outside the R-PROD class does not establish non-classicality under every definition. Parameter-dependent models are classical in the K-IA sense under R-FREE.
+5. **The owner's objective** ("to understand whether OI reproduces classical composition and, if not, precisely where the departure occurs") [MR, within R-LOC, for the general finite response construction].
+   - It does not reproduce R-PROD classical composition.
+   - The departure is at the remote-setting dependence of a wing's readout kernel (Main:420, option (a)).
+   - The departure is not at the product carrier: a carrier may be a product while its kernels are not product kernels.
+   - The departure is not at correlated preparations, which R-PROD allows.
+   - For the SM/GR representative the question stays open under H-Bell.
+6. **Owner distinction (product spaces and independence).** R-PROD allows correlated joint laws, and the CHSH argument uses one. Preparation independence is tested separately (M-PI).
 
 ## 7. E3 handling [E3 open input; E3-VOL deferred]
 
@@ -356,8 +389,9 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 |---|---|---|
 | Frozen plan, rule, controls, branches | PLAN `6d8c197c` | Governing; not a physical premise |
 | R-PROD (primary) and R-FREE (comparison) | Owner, #1641 c.7276796655 | Comparison benchmarks, not OI premises |
+| R-LOC: local operations represented by product kernels under R-PROD | Reading of PLAN:107, :111 | Stated reading; conditions C-FG's R-PROD class only |
 | Node 0 member (Beltrametti–Bugajski) | Published model; Harrigan and Spekkens 2010 | Literature; member of K-IA as frozen |
-| Bell/CHSH bound for local product kernels | CHSH 1969; hand derivation | Literature plus paper; C-FG under R-PROD only |
+| Bell/CHSH bound for local product kernels | CHSH 1969; hand derivation | Literature plus paper; C-FG under R-PROD with R-LOC |
 | Spekkens 2005; Kochen–Specker 1967; Barrett et al. 2014; Pusey et al. 2012; Leggett–Garg 1985; Hardy 2004 | EVIDENCE §5 | Published theorems (comparator side) |
 | Kernel results (`five_way_minimality`, `exactAll_iff_physical_general`, `general_characterization`, `permTheory_*_ceiling`, `localLuders`) | On `main` at the pin | Kernel, cited, not rebuilt |
 | Leibniz's methodological principle $P$ | Spekkens 2019 | Named; **not adopted**; route (c) not met |
@@ -365,26 +399,31 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 | P-COUNT | AOP-COUNT-1 at `cf6b2a0c` | Priority only; supports no verdict |
 
 **Premises that would be needed (recorded, not adopted).**
-- For M-GNC, C-D1 or M-KS to reach COND: a published derivation of generalized noncontextuality from an independently supported principle. Per Spekkens 2019 this would be an epistemic reformulation of Leibniz's principle, and that reformulation's own support would have to be confirmed. Adopting such a principle would be a §A.29 owner question. Lead L1 records its tension with OI's hidden sector.
-- For M-FIN: a finite ontic carrier, which A1's retirement excludes as a posit.
-- For C-FG to be justified: a derivation of complex matrix kinematics and the five conditions (open, Main:364).
+- For M-GNC, C-D1 or M-KS to reach COND: a published derivation of generalized noncontextuality from an independently supported principle. Per Spekkens 2019 this would be an epistemic reformulation of Leibniz's principle, and that reformulation's own support would have to be confirmed. Adopting such a principle would be a §A.29 owner question.
+- For M-FIN: a finite ontic carrier. It is not posited here and does not reinstate A1. It could only be examined as a separate hypothesis in its own unit.
+- For C-FG to be justified: a derivation of complex matrix kinematics and the five conditions (open, Main:364). R-LOC as well, for its R-PROD class.
+- For C-A's Q4 to read HOLDS: a sourced native preparation of the stipulated inputs (Substratum:344's accessibility condition).
 
 ## 9. §A.42 item 8 trace
 
 | Reference | Location | Use | Class |
 |---|---|---|---|
 | PLAN, EVIDENCE at `6d8c197c` | Branch `research/aop-qdist-1641-20261130`, not on `main` | Governing rule and evidence | Support off `main`. Lands with this REPORT in the same unit; closed at landing |
-| #1641 c.7275952467, c.7276796655 | Issue comments | Authorization, OQ-1 | Provenance (owner records quoted with author and time) |
+| #1641 c.7275952467, c.7276796655 | Issue comments | Authorization, OQ-1, the owner's objective | Provenance (owner records quoted with author and time) |
 | PR #1665 | Draft PR | Guiding PR | Provenance |
+| PR #1670, merged at `77ae508d` | On `main` after the pin | Scope of the new §A.29 bullet (owner quote in its body) | Provenance; no claim here rests on it |
 | AOP-COUNT-1 `cf6b2a0c`, PR #1642 | Off `main`; PR #1642 open and unmerged at execution | P-COUNT, priority only | Provenance. No verdict uses it (I7); K1 and K2 are re-derived in §2 |
 | #1245 c.7272956920 | Issue comment | E3-VOL deferral [E3 open input; E3-VOL deferred] | Provenance |
 | #914 rows 5, 7, 8, 9; #1169 Gate B | Issues | Mapping | Provenance; status read from kernels and Main on `main` |
-| Main:48, :62, :364, :496, :574, :582; Substratum:348–361; Lean modules cited | `main` at the pin | Q4 readings, kernel facts | Support on `main` |
+| Main:48, :62, :364, :420, :496, :574, :582; Substratum:344; Lean modules cited | `main` at the pin | Q4 readings, kernel facts, native placement | Support on `main` |
 | Literature | External, records confirmed | Q1, Q2, Q3 answers | External published support |
 
 ## 10. Leads (not added to the list; no outcome effect)
 
-- **L1** [D, conditional on P]. Leibniz's principle, the strongest stated justification for any model-level distinguisher, is held by its proponent to require abandoning ontological models for quantum statistics (Spekkens 2019). It also bears on OI's operationally indiscernible hidden distinctions (Main:62; Substratum Proposition 24.5). This is an assumption-watch marker for #1169 Prep-1 and Meas-1, and for any future proposal to justify contextuality-based distinctions within OI.
+- **L1** (assumption-watch marker; carries no level result).
+  - Spekkens states his own view that "it is the framework of ontological models that must be abandoned" in order to keep the Leibnizian principle ("In my opinion, this is in fact the right attitude"; "I believe").
+  - Leibniz's principle concerns scenarios that no experiment can tell apart. Main:62's unobservability is scoped: the cardinality of an independently prepared decoupled deep sector "is unobservable at the fixed visible/hidden interface". Whether any OI distinction is indiscernible under every experiment is not settled here.
+  - The marker is for #1169 Prep-1 and Meas-1 and for any future proposal to justify contextuality-based distinctions within OI.
 - **L2** [D]. AoP's classical-versus-quantum criteria (Reverse Physics v2, Theorem 6; Carcassi and Aidala 2023, §VII) compare classical ontic structures with quantum operational ones. Under classical incomplete access, operational ensemble spaces and operational counts need not have the classical properties those criteria assume.
 - **L3** (rule design, not applied). The frozen Q3 values give UNDETERMINED, never NO, to a non-postulate condition with no justification route. That kept five model-level candidates OPEN and the outcome INCONCLUSIVE. A future plan might state when absence of a route counts as NO.
 - **L4** (rule design, not applied). M-PI's "ψ-epistemic" clause is existential, and it fails on any classical control whose pure states are mutually distinguishable. A variant that is vacuous on such controls would be a different candidate.
@@ -395,24 +434,29 @@ Each row gives: polarity; menu; branch; Q1 [D]; Q2 [D]; Q3 [PE, condition only],
 - **I3.** The plan blob `1f89ebf9` is unchanged.
 - **I5.** Every E3-related term carries the marker [E3 open input; E3-VOL deferred].
 - **I6.** §2 precedes §3 to §5.
-- **I7.** Satisfied.
+- **I7.** Satisfied, including C-A's Q4.
 - **I8.** Comparator uses are tagged.
 - **I10.** No script or data file.
 - **I12.** Candidate sets as stated in §4.
 - **I13.** One extra source, for C-FG only.
 - **I14.** The OQ-1 record precedes this report.
-- **I15.** Tags are applied throughout.
+- **I15.** Tags are applied throughout; L1 is marked as carrying no level result.
 
-**Productivity test.** Gem (NEW).
-- The classifications are strictly stronger than EVIDENCE §6: node 0 settles C-B and C-C; C-FG's class depends on the branch through Bell's theorem; M-PI fails through K1; and M-GNC's route (c) is shown to be motivation.
-- They constrain #914 rows 5, 7, 8 and 9 and #1169 Comp-1.
-- They expose hidden assumptions L1 and L2.
+**Productivity test.** Gem (NEW), on these grounds only:
+- Node 0 settles every single-system operational candidate, C-B and C-C included.
+- C-FG's separation depends on the composition rule and on R-LOC, through Bell's theorem. Within R-LOC, this locates the departure of OI's general finite response construction from R-PROD composition at remote-setting dependence of the readout kernels.
+- M-GNC's route (c) is shown to be motivation, not derivation.
+- L2 exposes a hidden assumption in AoP's criteria.
+- It constrains #914 rows 5, 7, 8 and 9 and #1169 Comp-1.
+
+M-PI's DOES-NOT-DISTINGUISH comes from its existential clause (L4). It is not evidence that preparation independence fails to separate. L1 is not counted as support.
 
 ## 12. What this report does not establish
 
-- That OI physically explains any violation of a classical condition. Q4 FAILS for M-KS and M-LG are [MR] reproductions by contextual or invasive classical mechanisms.
+- That OI physically explains any violation of a classical condition. Q4 FAILS for M-KS (exact scope) and M-LG are [MR] reproductions by contextual or invasive classical mechanisms. They do not explain why those mechanisms produce exactly quantum statistics.
 - That any listed condition is false or true in nature, except as observations are cited.
-- That Leibniz's principle, a finite carrier, R-PROD or any route (c) principle is adopted.
+- That Leibniz's principle, a finite carrier, R-PROD, R-LOC or any route (c) principle is adopted.
+- The placement of the SM/GR representative under R-PROD (H-Bell open).
 - Any impossibility result beyond the closed list, K-IA and each branch. INCONCLUSIVE is not a no-go.
 - That AOP-COUNT-1 is established.
 - Any reading of E3 [E3 open input; E3-VOL deferred].
