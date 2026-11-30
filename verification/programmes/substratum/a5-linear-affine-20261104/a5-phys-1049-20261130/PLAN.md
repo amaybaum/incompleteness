@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Plan, revision r2
+# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Plan, revision r2.1
 
 **Standing: WIP / UNVERIFIED. Planning record only; no argument has been run.** Execution requires
 an independent plan acceptance and a separate owner approval. Nothing here adopts, withdraws,
@@ -24,6 +24,9 @@ a weakening that loses a result of M is reported as admissible with costs, not a
 §5(b) as content-adding, with M checked at the level of each statement (N1); a D3 match through W1f
 is scoped as A5 up to the choice of origin (N2); M's admission criterion and the reachability
 consequence are stated, with an owner question (N3); §3.1, §3.3 PM1 and K6 are corrected (nits).
+
+**Revision r2.1.** Applies the acceptance nits of r2 at `e630b736`: §9's reachability names W1f
+alone; §8 states how the W1f translation is reported; PM1(1b-ii) is scoped to odd order.
 
 **Goal link (§A.47).** #1049 (tier Foundational), and through it the §A.29 minimality question for
 ledger item (vii) that POSIT-MIN D1 (#1169) leaves to the owner. The unit decides whether a physical
@@ -135,8 +138,8 @@ separately evolved disturbances by a rule that depends neither on the background
   - (1b-ii): a medial quasigroup has the form x★y = α(x) + β(y) + c over an abelian group (its
     Toyoda group), and an endomorphism of it is affine over that group (Toyoda–Bruck, cited from
     memory and checked before use, EVIDENCE §5). For odd order, x★y = 2x − y is medial and every
-    affine map is an endomorphism of it. So (1b-ii) forces at most `AFF_*` and admits all of it at
-    that ★: it cannot reach D2.
+    affine map is an endomorphism of it. So (1b-ii) forces at most `AFF_*` and, for odd order, admits all
+    of it at that ★; for even pair-alphabet order (q = 2^k) this is open. It cannot reach D2.
   - (1b-iii): an associative quasigroup is a group, not necessarily abelian; the verdict may be
     `FORCES OTHER` (an endomorphism-up-to-translation of a possibly non-abelian group).
 - **(1c)** The same relative to one distinguished background (a vacuum). *Test:* K7 (a distinguished
@@ -289,7 +292,8 @@ For every branch that keeps A5 (a `FORCES LIN_V` or `FORCES LIN_*` verdict; D2; 
 (MS1) K6 on the specific reading; (MS2) K7(i) on it; (MS3) K7(ii); (MS4) does it also exclude an
 anchored behaviour (overshoot); (MS5) does a second admissible reading of the same statement give a
 weaker verdict (if so, the weaker is reported). A W or X matching D3 receives the same five
-questions with the roles exchanged.
+questions with the roles exchanged. The site-wise translation linking W1f to W0 is reported through
+D3's scope sentence and is not by itself an MS1 or K6 flag in that pass.
 
 ## 9. Disclosure: known and expected outcomes
 
@@ -298,9 +302,9 @@ questions with the roles exchanged.
 - **Reachability.** Outcome 2 via §5(a) needs a weakening under which every result of M holds; via
   §5(b), a content-adding alternative that preserves M and passes the prediction test. Outcome 3
   follows when D2 fails and neither branch fires. Because I-9 and I-10 are stated for linear rules,
-  (a2) and (b2) mean that outcome 2 can select only candidates that are A5 up to labels (W1f) or A5
-  moved to the lift (W3); no genuinely nonlinear class (W4, X1) can make D3 match under M as
-  fixed. Owner question Q-O9 (EVIDENCE §9) asks whether M should instead hold the observational
+  (a2) and (b2) mean that outcome 2 can select only W1f, which is A5 up to labels; W3 fails (b2)
+  by definition, since I-9 is checked at O-rule where W3 is `G`, and no genuinely nonlinear class
+  (W4, X1) can make D3 match under M as fixed. Owner question Q-O9 (EVIDENCE §9) asks whether M should instead hold the observational
   content of I-8 to I-11; that alternative is not adopted here. Expected status of each candidate
   against M, from the record (not assumed):
   - W1 (`AFF_V`): I-9 gives "form plus a constant" (A5-LA D1) and I-10 a candidate loss of the

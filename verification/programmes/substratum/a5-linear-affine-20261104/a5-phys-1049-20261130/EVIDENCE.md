@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): evidence review, revision r2
+# A5-PHYS (#1049): evidence review, revision r2.1
 
 **Standing: WIP / UNVERIFIED. Planning record.** Source reading by read-only `git` at the base. No
 computation, Lean, manuscript edit, premise change or GitHub write. States no new result.
@@ -9,6 +9,7 @@ computation, Lean, manuscript edit, premise change or GitHub write. States no ne
   not needed by PLAN §4 or §5 are omitted, not renumbered. Overlap boundaries are in PLAN §11.
 - **Revision r2.** Answers the delta re-review of r1 at `5c1bca4f`: §0 (posting time), §3 (use
   column), §4 (F3, F4), §7 item 1, §8 (r1 row), §9 (Q-O9; Q-O3 updated).
+- **Revision r2.1.** Applies the acceptance nit of r2 at `e630b736` to Q-O9 (§9).
 
 ## 0. Authorization (§A.42 item 7)
 
@@ -176,5 +177,7 @@ No planned verdict rests on support off `main` once rows I-21 to I-23 are treate
 - **Q-O9.** Should M hold the observational content of I-8 to I-11 (for example, an emergent wave
   equation and gauge output at the observer level, as observed) rather than their statements for
   linear rules? Consequence: a nonlinear rule (W4, X1) could then preserve M by deriving that
-  content at O-lift, so D3 would become reachable for genuinely nonlinear classes; under M as fixed
-  (PLAN §4) it is reachable only for W1f and W3. Not adopted; posed for the owner before execution.
+  content at O-lift, so D3 would become reachable for genuinely nonlinear classes. Under M as fixed
+  (PLAN §4), outcome 2 is reachable only through W1f and is then reported as "A5 up to the choice
+  of origin", so the owner's outcome 2 can never select a weaker class genuinely different from A5.
+  Not adopted; posed for the owner before execution.
