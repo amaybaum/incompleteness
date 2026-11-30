@@ -42,6 +42,15 @@ confers no protection, and "the framework needs this to be true" is never an arg
   basic" is fixed by a criterion stated in advance, never chosen once the outcome is known. A
   posit added because the framework needs it, rather than because observation requires it, is
   judged by the Layer-0 test above. (Adopted 2026-11-20 by owner decision, `amaybaum`.)
+- **Introduce, then challenge.** Do not prohibit the introduction of new scientific assumptions
+  merely because they lack an independent derivation. Introduce assumptions explicitly when they
+  enable meaningful theoretical progress, record which results depend on each, and subsequently
+  investigate their necessity, sufficiency, derivability and eliminability. Each introduced
+  assumption is a named hypothesis with a stated status, subject to the Layer-0 test above where it
+  alters the substratum. Never present an assumed result as an independently derived result. This
+  complements the rules above and replaces no other rule of this file; it governs research units
+  authorized after its adoption, and leaves existing authorizations and preregistrations unchanged.
+  (Adopted 2026-11-30 by owner decision, `amaybaum`.)
 
 **OI's research target (a hypothesis, not a premise or a result).** OI tests whether quantum
 mechanics is the effective description an embedded observer obtains through finite measurements
