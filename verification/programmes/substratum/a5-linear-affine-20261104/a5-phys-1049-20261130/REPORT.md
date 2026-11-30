@@ -1,28 +1,30 @@
-# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Report, r0
+# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Report, revision 1
 
-**Standing: WIP / UNVERIFIED. Model-written paper derivation awaiting independent non-author result review.** Source reading and hand algebra; one disclosed search computation (§2.3 and §14), whose only use is a table that can be checked by inspection. No Lean build; no manuscript, premise or registry change. Nothing is adopted. A5 remains a posit (Main:738 (vii)).
+**Standing: WIP / UNVERIFIED. Model-written paper derivation awaiting independent non-author result review.** Source reading and hand algebra. One search computation was run in deviation from PLAN §11 (§14); its output is kept only as a table verified by inspection (§2.3). No Lean build; no manuscript, premise or registry change. Nothing is adopted. A5 remains a posit (Main:738 (vii)).
 
 - **Plan.** PLAN.md and EVIDENCE.md revision r3.3 in this directory (PLAN sha256 `ccf2fb6840c4c056f0a4f27fffb0dba1d978d1fc9c2c8342da16ae176e4fc525`, EVIDENCE sha256 `b92497419f29578333c0bff1a63a77be9e2f584b4af909f81d43d3e392796c31`). r3.3 is a minimal diff on r3.2 at `952d5ef1`. Sources are cited at `main` `c5f36e50`; `Main:n`, `SM:n`, `Sub:n` are lines there.
 - **Authorization.** Owner `amaybaum`: execution approved under the plan after the amendment implementing the Q-O9 ruling (#1049 comment 7282173659) and the rulings of 2026-11-30T15:02:41Z (#1049 comment 7282352470), as relayed: "Proceed with the independent re-review and begin execution once accepted." Owner: "The objective is to identify the physically justified dynamics, not to defend A5."
 - **Labels.** [K] kernel on `main`; [P] manuscript at the base; [P-main] research record on `main` at its stated standing; [W, EC] as UNIV-1 labels its results; [P-here] argued here, unreviewed; [O] external, cited from memory and to be checked before use.
+
+**Revision 1.** Answers the independent result review of r0 at `c36d498a` (REVISE, E1–E6 and a nit): §5.1 gives the M-8 argument for every admissible extension under a stated formalization (E1); the even-q case of PM1(1b) is scoped and D2's failure for those readings is attributed to their physical level (E2); the search computation is recorded as a deviation (E3); the §2.3 witness is placed in `LIN_*^site` (E4); §5.4 states its background conditions and is reclassified (E5); PM6's empirical level is corrected (E6); §7's MS3 sentence on A5 is softened. The first match is unchanged.
 
 **Goal link (§A.47).** #1049 (Foundational), as in PLAN: whether a physical premise forces linearity of the substratum update, forces only a weaker property, or forces nothing; and whether a weaker or alternative assumption is preferable by PLAN §5.
 
 ## 0. Outcome
 
 - **First match: D1, INCONCLUSIVE** (PLAN §6), between outcome 2 (strongest resolution of the open nodes) and outcome 3 (weakest). D2 (outcome 1) fails under every resolution.
-- **No independent physical justification of fundamental linearity was identified.** Every reading that forces `LIN_*` does so only through a clause naming a group operation or a distinguished state, and is flagged `TARGET-CITING` (§2). The strongest unflagged forced property is `AFF_*` (PM1(1b-ii), PM5(5b)).
+- **No independent physical justification of fundamental linearity was identified.** Every reading shown to force `LIN_*` does so through a clause naming a group operation or a distinguished state, and is flagged `TARGET-CITING` (§2). On record, the strongest unflagged forced property is `AFF_*` (PM1(1b-ii) at odd q, PM5(5b)). At even q, including q = 2^16, (1b-i) and (1b-ii) may force up to `LIN_*` (node N-1b); D2 still fails for them, because their physical support level is none.
 - **A5's own route to M-8 fails under the preregistered bridge rule at d = 3.**
-  - Under W0's declared extension (the integer lift), every member of the corpus's form α Σ_{j∼i} x_j − x(t−1) (SM:224, Sub:159), the maintained branch included, has an exponentially unstable real lift at d ≥ 2.
-  - It therefore does not reproduce isotropic propagation (§5.1) [P-here]. These members are rejected.
+  - Under H-bridge, for every admissible extension whose leading-order description at the uniform background is translation-invariant (formalization (L), §5.1), every scalar-coupled member of the corpus's form α Σ_{j∼i} x_j − x(t−1) (SM:224, Sub:159), affine offsets and the maintained branch included, has a leading-order lift within ε < 1/2 of an integer-coefficient rule, or none at all (α ≡ 3⁻¹ mod 2^16). At d ≥ 2 that lift is either unstable at long wavelength or not massless, so it does not reproduce M-8 (§5.1) [P-here]. These members are rejected under those conditions.
   - The class is not EXCLUDED: multi-component members with integer matrix couplings are undecided (node N-a).
-- **The one rule on record that reproduces M-8 under the bridge rule is nonlinear.**
-  - The rounded rule R_q (SM:294), about the mid-alphabet background, has as its leading-order lift the d = 3 wave equation with α = 1/3 and speed 1/√3 (§5.4) [P-here].
-  - Its provenance as a rounding of the linear rule raises the mirror flag MS3 (§7), so it does not count for D3. The same provenance concern applies to A5 itself.
+- **About the mid-alphabet background, the rounded rule reproduces M-8 at leading order.**
+  - The rounded rule R_q (SM:294), about the background c = q/2, has as its leading-order lift the d = 3 wave equation with α = 1/3 and speed 1/√3 (§5.4) [P-here]. About the background 0 the same rule fails (explosive vacuum, UNIV-1).
+  - The background was chosen knowing that outcome (UNIV-1 Node 2), and the result elaborates SM:294 and UNIV-1 Node 2.
+  - Its provenance as a rounding of the linear rule raises the mirror flag MS3 (§7), so it does not count for D3. A related provenance question may apply to A5 itself.
 - **Kinds of linearity.**
   - Fundamental: not supported.
   - Effective (O-law): holds for every candidate (M-1).
-  - Approximate (O-lift): the kind the observations support (F1–F4), and the only kind any candidate on record delivers at d = 3 under the bridge rule (§9).
+  - Approximate (O-lift): the kind the observations support (F1–F4). On record, at d = 3 under the bridge rule, it is delivered only by R_q about the mid-alphabet background, under the MS3 flag (§9).
 - **Productivity:** gem (PLAN §10 route (1)). Correctness bands unchanged (§A.23).
 
 ## 1. Controls (run first; all green)
@@ -49,23 +51,23 @@ Second-order-class verdicts are conditional on (xiii). Support levels are mathem
 | Reading | Second-order class | First-order class | Flags | Support (math / phys / emp) |
 |---|---|---|---|---|
 | PM1(1a) base-point independence in V | `FORCES AFF_V` [P] | not defined without a group | `REPRESENTATIONAL` (K6: the verdict uses V's subtraction) | productive / none (warrant open, Sub:100) / compatible |
-| PM1(1b-i) site-wise quasigroup homomorphism | `UNDETERMINED` (N-1b): at most `G`; at least `LIN_*`, and all of `AFF_*` at odd pair order (§2.2) | `NOTHING` relative to `AFF_*`: witness §2.3 | none | consistent / none / compatible |
-| PM1(1b-ii) plus mediality | `FORCES AFF_*`; equal to `AFF_*` at odd pair order (§2.2) | `FORCES AFF_*` | none | consistent / none (no source states the interchange law independently of linearity) / compatible |
+| PM1(1b-i) site-wise quasigroup homomorphism | `UNDETERMINED` (N-1b): at most `G`; at least `LIN_*`, and all of `AFF_*` at odd q (§2.2) | does not force `AFF_*` (witness §2.3); `UNDETERMINED` relative to `LIN_*^site` | none | consistent / none / compatible |
+| PM1(1b-ii) plus mediality | at most `AFF_*`; equal to `AFF_*` at odd q (`FORCES AFF_*`); at even q between `LIN_*` and `AFF_*` (N-1b) (§2.2) | at most `AFF_*`; equal at odd alphabet order | none | consistent / none (no source states the interchange law independently of linearity) / compatible |
 | PM1(1b-iii) plus associativity | `FORCES OTHER(GRP_*)`: φ is an automorphism of G^Λ for a finite group G; `GRP_* ⊇ LIN_*`, equal when G is abelian | same | `TARGET-CITING` (K7(i): an associative quasigroup is a group operation on states; without it the verdict falls to (1b-i), which admits S1) | consistent / none / compatible |
-| PM1(1c-i) loop with vacuum | at most `G` (N-1c) | `NOTHING` relative to `AFF_*`: the §2.3 witness is a loop | `TARGET-CITING` (distinguished state) | consistent / none / compatible |
+| PM1(1c-i) loop with vacuum | at most `G` (N-1c) | does not force `AFF_*` (the §2.3 witness is a loop); `UNDETERMINED` relative to `LIN_*^site` | `TARGET-CITING` (distinguished state) | consistent / none / compatible |
 | PM1(1c-ii) medial loop | `FORCES LIN_*` (a medial loop is an abelian group) | `FORCES LIN_*` | `TARGET-CITING` (K7(i): without the vacuum the verdict is (1b-ii)'s `AFF_*`; the vacuum is a fixed point, A5-LA N6, LINAFF RC) | consistent / none / compatible |
 | PM1(1c-iii) loop, associative | `FORCES OTHER(GRP_*)` | same | `TARGET-CITING` | consistent / none / compatible |
 | PM2(2a) bijectivity, second-order form | `NOTHING` at q = 2^16 (K2) and at every odd q ≥ 3 (§2.5) [P-here]; even q ≠ 2^16 `UNDETERMINED` | — | none | productive / independently motivated (information conservation, Main:738 (iii)) / compatible |
 | PM2(2c) time reversal | `NOTHING` | — | none | productive / independently motivated / compatible |
 | PM3(3a) composition in time | `NOTHING` | `NOTHING` | none | productive / independently motivated (time-translation invariance) / compatible |
 | PM3(3b), (3c); PM8 | `STATE-ONLY` (effective linearity at O-law, automatic) | same | none | — / independently motivated [O] / QNL compatible |
-| PM4(4a) locality, homogeneity, invertibility | as PM2(2a) | `NOTHING` relative to `AFF_*`: witness §2.3 [P-here] | none | productive / independently motivated / compatible |
+| PM4(4a) locality, homogeneity, invertibility | as PM2(2a) | does not force `AFF_*` (witness §2.3) [P-here]; `UNDETERMINED` relative to `LIN_*^site` | none | productive / independently motivated / compatible |
 | PM5(5a) | `NOTHING` | `NOTHING` | none | — |
 | PM5(5b) Clifford quantization | `FORCES AFF_V` for the Weyl system over V; `AFF_*` over a relabelled Weyl system (§2.4) | `FORCES AFF_*` (Weyl system on the cell) | `REPRESENTATIONAL` for the V version; K7(ii): Clifford (Gaussian, free) dynamics is linearity restated | consistent / none / compatible at O-rule only because no bridge is stated; F2–F4 show interacting observed fields |
-| PM6(6a) leading-order linearization at the lift | `STATE-ONLY` (approximate linearity at O-lift) | same | none | consistent / plausible mechanism / distinctive consequence observed at O-lift: departures from linear response at high field strength or energy (F2, F4; from memory), which exact linearity at the lift would forbid |
+| PM6(6a) leading-order linearization at the lift | `STATE-ONLY` (approximate linearity at O-lift) | same | none | consistent / plausible mechanism / compatible: F2 arises through coupling to charged matter, which an exactly linear free-field lift with interactions also produces, so it does not discriminate; F4 is not argued here |
 | PM6(6b) small amplitude on ℤ/q | `NOTHING`. ℤ/q has no order compatible with addition [O], so any small parameter is a declared choice (H-bridge) | — | `REPRESENTATIONAL` | — |
 
-No reading reaches `FORCES LIN_V` or `FORCES LIN_*` without a flag. D2 fails.
+No reading is shown to force `LIN_V` or `LIN_*` without a flag. At even q, (1b-i) and (1b-ii) may force up to `LIN_*` without a flag (N-1b); they cannot meet D2, because their physical level is none (D2 requires "independently motivated"). D2 fails.
 
 ### 2.2 PM1(1b) on the second-order class [P-here]
 
@@ -73,17 +75,18 @@ No reading reaches `FORCES LIN_V` or `FORCES LIN_*` without a flag. D2 fails.
   - If φ ∈ `LIN_*` (witness τ, group H), ★ = + on H satisfies (★1)–(★4) and is medial and associative.
   - If φ ∈ `AFF_*` with \|H\| odd, x ★ y = 2x − y is a medial quasigroup (2 is invertible), and φ(2x − y) = 2φ(x) − φ(y) for φ = L + e.
   - So at odd pair-alphabet order (odd q) every `AFF_*` rule satisfies (1b-ii), S1 included (q = 5).
+  - At even q, including q = 2^16, 2 is not invertible and the lower bound shown is `LIN_*` only. Whether (1b-i) or (1b-ii) admits an affine rule with no fixed point there is open, and is part of N-1b.
 - **Upper bound for (1b-ii).**
   - By Toyoda's theorem [O], a medial quasigroup is x ★ y = αx + βy + c over an abelian group H.
   - With a ★ b = 0, x + y = (x/b) ★ (a\y), because (x/b) ★ (a\y) = x + y − (a ★ b).
   - A homomorphism φ therefore satisfies φ(x + y) = φ(x) + φ(y) − φ(0), so φ − φ(0) is additive.
   - The site-wise structure on (pair alphabet)^Λ is medial with Toyoda group H^Λ, with the same τ at every site. Hence (1b-ii) ⊆ `AFF_*`.
 - **(1b-iii).** A finite associative quasigroup is a group [O]. A bijective homomorphism of G^Λ fixes the identity and is a group automorphism. For abelian G this is `LIN_*`.
-- **(1b-i).** No upper bound below `G` was found on the second-order class (node N-1b). Every resolution of N-1b lies below `FORCES LIN_*`, so N-1b does not affect the first match.
+- **(1b-i).** No upper bound below `G` was found on the second-order class (node N-1b, which also holds the even-q question above). At odd q every resolution of N-1b lies below `FORCES LIN_*`. At even q a resolution could reach `FORCES LIN_*` for (1b-i) or (1b-ii); D2 would still fail, because their physical level is none. So N-1b does not affect the first match.
 
 ### 2.3 First-order witness for PM1(1b-i), (1c-i) and PM4(4a) [P-here]
 
-The table below is a loop of order 5 with identity 0. Its automorphism is α = (2 3 4), i.e. 0 ↦ 0, 1 ↦ 1, 2 ↦ 3, 3 ↦ 4, 4 ↦ 2. It was found by a search computation (§14, disclosed cross-check). The reader can check by inspection that rows and columns are permutations, and that α(x ★ y) = α(x) ★ α(y) for all 25 pairs.
+The table below is a loop of order 5 with identity 0. Its automorphism is α = (2 3 4), i.e. 0 ↦ 0, 1 ↦ 1, 2 ↦ 3, 3 ↦ 4, 4 ↦ 2. It was found by a search computation run in deviation from PLAN §11 (§14). It is kept only as a table verified by inspection: the independent review checked that it is a Latin square with identity 0, that α is an automorphism for all 25 pairs, and the non-`AFF_*` argument below.
 
 | ★ | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
@@ -100,7 +103,7 @@ It is not in `AFF_*`:
 - Changing one input site by δ then changes one output site by an amount independent of the other values. So β = τατ⁻¹ would satisfy "β(u + δ) − β(u) is independent of u", i.e. β ∈ AGL(1, 5).
 - Non-identity elements of AGL(1, 5) are 5-cycles or fix exactly one point, while β fixes two.
 
-The search found no quasigroup of order 5 with a transposition automorphism, which is why a 3-cycle is used. The witness is non-interacting (each output reads one input). It closes the "first-order `G` \ `AFF_*`" rung of PLAN §2 as a separation, not as a physical model.
+The witness is non-interacting (each output reads one input). It lies in `LIN_*^site`: with τ_i = α^i at site i and y_i = α^i(x_i), (τφτ⁻¹)(y)_i = α^i(α(x_{i+1})) = α^{i+1}(x_{i+1}) = y_{i+1}, the pure shift, on ℤ, and on a ring when 3 divides N. It therefore separates the first-order class from `AFF_*` (one τ for every site) only, and it is a first-order witness for the rung "in `LIN_*^site`, not in `LIN_*`". Relative to `LIN_*^site`, PM1(1b-i), PM1(1c-i) and PM4(4a) stay `UNDETERMINED` on the first-order class; D2 is unaffected. It is a separation, not a physical model.
 
 ### 2.4 PM5(5b) [P-here]
 
@@ -145,19 +148,27 @@ No anchor forces A5's content through a stated bridge, so §5(a1) holds for ever
 
 ### 5.1 M-8 for the linear part (W0, W1f, W1) [P-here]
 
-- **The instability.**
-  - The integer lift of x(t+1) = a Σ_{j∼i} x_j(t) − x(t−1) has Fourier modes with λ + λ⁻¹ = 2a Σ_{j=1}^{d} cos k_j.
-  - Real-lift stability for all k requires 2d\|a\| ≤ 2.
-  - For d = 3 and integer a ≠ 0, at k = 0 λ + λ⁻¹ = 6a, so \|λ\| ≥ 3 + 2√2 when \|a\| = 1: exponential growth at the longest wavelengths.
-  - a = 0 gives x(t+1) = −x(t−1), with no propagation.
-- **Why it applies to every scalar-coupled member.**
-  - Every α ∈ ℤ/q has an integer representative, nonzero when α ≠ 0 (α ≡ 3⁻¹ mod 2^16 is 43691).
-  - An offset b does not change the linear part.
-- **Verdict.** For every scalar-coupled member at d ≥ 2, the declared lift does not reproduce M-8. This covers coupling α·I on any carrier: the form of SM:224 and Sub:159, and the maintained branch M = μI₆. These members are rejected under (h2). The state-lift extension of §4 does not change this: at coefficient 43691 the deviation dynamics wraps mod q.
+**Formalization (L) of "leading-order description" used here** (PLAN §4 leaves it informal; this reading is stated so that it can be reviewed). Fix an admissible extension F̃: integer-valued on the declared representatives and ≡ F (mod q) there (PLAN §4). A real linear map L is a leading-order description of F̃ about the uniform background c at amplitude A (an integer ≥ 1) with relative error ε when:
+- (L1) for every integer deviation y with ‖y‖_∞ ≤ A, |F̃_i(c + y) − F̃_i(c) − (L y)_i| ≤ εA at every site i;
+- (L2) ε < 1/2;
+- (L3) |(L y)_i| + εA < q/4 on that box (amplitudes small against q);
+- (T) L is translation-invariant, as the rule and the uniform background are.
 
-The corpus places α = 1/d at the observer level and records the bridge as unproved (SM:232). This finding sharpens that record: under the preregistered bridge rule the linear substratum rule does not supply α = 1/d. Positing α = 1/d at the lift is an import barred by (h3).
+**Claim.** Let F_i(x) = α Σ_{j∼i} x_j + b (b = 0 for W0), d ≥ 2, and let a be the unique integer ≡ α (mod q) in (−q/2, q/2). Under (L1)–(L3) and (T), the row sums satisfy Σ_k |ℓ_{ik} − a·1[k ∼ i]| ≤ ε. Consequently either a ≠ 0 and the k = 0 symbol L̂(0) satisfies |L̂(0)| ≥ 2d|a| − ε > 2, so the leading-order rule x(t+1) = L x(t) − x(t−1) is exponentially unstable at long wavelength; or a = 0 (α ≡ 0) and |L̂(0)| ≤ ε < 2, so the k = 0 mode is not massless. In neither case does the lift reproduce M-8. If |a|·A ≥ q/4, as for α ≡ 3⁻¹ mod 2^16 (a = −21845), no L satisfies (L1)–(L3) at any A ≥ 1, and H-bridge supplies no leading-order lift at all.
 
-**Not decided (node N-a).** Whether a linear member with K > 1 components and integer matrix couplings has a stable isotropic massless mode at d = 3. Eigenvalues of integer matrices are algebraic integers, which rules out a scalar 1/3 but not effective isotropy from mixing. Hence W0, W1f and W1 are not EXCLUDED as classes.
+**Proof.**
+1. Put n(y) = F̃_i(c + y) − F̃_i(c), an integer. Since F is affine over ℤ/q, n(y + e_k) − n(y) ≡ α (mod q) when k ∼ i and ≡ 0 otherwise (center-free: k = i gives 0).
+2. By (L1) and (L3), |n(y)| < q/4 on the box, so |n(y + e_k) − n(y)| < q/2. The increment is therefore the unique integer in (−q/2, q/2) with that residue: a for neighbours, 0 otherwise.
+3. The box is connected by unit steps from 0, so n(y) = a Σ_{j∼i} y_j on it.
+4. Take y_k = A·sign(ℓ_{ik} − a·1[k ∼ i]) at every site k. Then (L1) gives A Σ_k |ℓ_{ik} − a·1[k ∼ i]| ≤ εA, which is the row-sum bound.
+5. By (T), L̂(0) = Σ_k ℓ_{ik}, so |L̂(0) − 2d·a| ≤ ε. If a ≠ 0, |L̂(0)| ≥ 2d − ε > 2 for d ≥ 2, and λ + λ⁻¹ = L̂(0) has a real root of modulus > 1. If a = 0, |L̂(0)| ≤ ε < 2.
+6. For y = A e_k, step 3 and the bound of step 2 give |a|A = |n(A e_k)| < q/4, which fails at every A ≥ 1 when |a| ≥ q/4.
+
+The argument uses neither the integer-lift formula nor the one-formula clause; an offset b cancels in step 1. It covers every scalar-coupled member: coupling α·I on any carrier, the form of SM:224 and Sub:159, and the maintained branch M = μI₆, per component. These members are rejected under (h2), with the conditions H-bridge, (L1)–(L3) and (T). W0's declared integer lift is exactly linear, with coefficient a′, the representative of α in {0, …, q − 1}. The direct computation of r0 applies to it: λ + λ⁻¹ = 2d·a′ at k = 0 with integer a′ ≠ 0, so |λ| > 1 (|λ| = 3 + 2√2 for a′ = 1, d = 3). When |a′| ≥ q/4, as for a′ = 43691, it also lies outside the window (L3).
+
+The corpus places α = 1/d at the observer level and records the bridge as unproved (SM:232). Under H-bridge with (L) and (T), no admissible extension of a scalar-coupled linear or affine ℤ/q rule supplies α = 1/d. Positing α = 1/d at the lift is an import barred by (h3).
+
+**Not decided (node N-a).** For a linear member with K > 1 components and matrix couplings, the same steps show that L lies within ε (row sums) of the integer matrix of coupling representatives. Whether such an integer-matrix symbol has a stable isotropic massless mode at d = 3 is not decided. Hence W0, W1f and W1 are not EXCLUDED as classes. Nor is a leading-order description that is not translation-invariant covered.
 
 ### 5.2 M-1, M-10, M-11 and W0's test
 
@@ -184,6 +195,8 @@ The corpus places α = 1/d at the observer level and records the bridge as unpro
 
 ### 5.4 W4, W3, X1: the rounded rule [P-here]
 
+**Background, stated with its provenance.** The declared background c = q/2 was chosen knowing the outcome: UNIV-1 Node 2 records that Q at c = 2^15 is exactly the integer rule RZ, and that about the background 0 the same rule fails (explosive vacuum, UNIV-1 [W, EC C1, C2]). The result below is therefore conditional on that background, and elaborates SM:294 (which builds R_q as a rounding of the 1/3 rule) and UNIV-1 Node 2.
+
 **Deviation dynamics.** Take R_q (SM:294): x(t+1) = ⌊(Σ_nn x(t) + 1)/3⌋ − x(t−1) mod q on representatives. Write x = c + y about c = q/2 (q even, as for Q).
 - For \|y\| small against q, the deviation obeys exactly y(t+1) = ⌊(Σ_nn y(t) + 1)/3⌋ − y(t−1). This is UNIV-1 Lemma 2.1 [W, EC D1], one direction; the floor shifts by the integer 2c.
 - Write ⌊(s + 1)/3⌋ = s/3 + r(s), with r ∈ {0, −1/3, +1/3} according to s mod 3, mean 0 over residues.
@@ -196,7 +209,7 @@ The corpus places α = 1/d at the observer level and records the bridge as unpro
 - Its dispersion is ω² = \|k\|²/3 + O(k⁴): isotropic propagation at speed 1/√3 at long wavelength, the speed Main:426 quotes for the isotropic lift.
 - Over times short against A, the rounding term is a bounded perturbation.
 
-**Status for M-8.** R_q reproduces M-8's observed content as approximate linearity. This holds under H-bridge, the declared extension and background, and the named hypothesis H-R ("the update is R_q"). H-R states neither the observed content nor "the linear members" (h3). R_q at q = 2^16 is not in `AFF_*` (UNIV-1 Prop. 1.4), so it is a member of both X1 and W4.
+**Status for M-8.** R_q reproduces M-8's observed content as approximate linearity. This holds under H-bridge, the declared extension, the background c = q/2 (not 0), and the named hypothesis H-R ("the update is R_q"). H-R states neither the observed content nor "the linear members" (h3). R_q at q = 2^16 is not in `AFF_*` (UNIV-1 Prop. 1.4), so it is a member of both X1 and W4.
 
 **Remaining nodes.**
 - N-b: for W4 and X1 as classes, M-8 is not derivable for every member, and no class-wide obstruction is shown. Other members stay open: a non-affine rule, not constructed from the linear formula, reproducing M-8.
@@ -224,7 +237,7 @@ The corpus places α = 1/d at the observer level and records the bridge as unpro
   - N-d: predictions for W3 and X1.
   - N-1b and N-1c (the PM1 upper bounds) do not affect the first match.
 - **Strongest resolution.** N-a or N-b positive, with N-c positive (and N-d for X1 or W3), gives a candidate meeting §5 whose mirror pass need not raise a flag: D3, outcome 2.
-- **Weakest resolution.** D2 fails (no unflagged `FORCES LIN_*`) and no candidate meets §5: D4, outcome 3.
+- **Weakest resolution.** D2 fails (no reading meets its conditions; the readings that may force `LIN_*` unflagged at even q have physical level none) and no candidate meets §5: D4, outcome 3.
 - **Applying the rule.** D0: no. D2 fails under every resolution. The resolutions give different first matches, so the first match is **D1, INCONCLUSIVE**, naming N-a, N-b, N-c and N-d.
 
 Reported in every outcome: PM verdicts and flags (§2.1); W0's test (§5.2); every candidate (§5.5); the kinds of linearity (§9); and that no independent physical justification of A5 was identified.
@@ -236,7 +249,7 @@ Reported in every outcome: PM verdicts and flags (§2.1); W0's test (§5.2); eve
 - MS2: both import a group operation or a distinguished state (K7(i)).
 - MS3: a superposition principle stated with an identity and associativity is linearity restated.
 - MS4: (1c-ii) excludes S1 only through S1's missing fixed point, the relocation LINAFF recorded.
-- MS5: the weaker readings (1b-i) and (1b-ii) give `AFF_*` or less, which is what is reported.
+- MS5: the weaker readings (1b-i) and (1b-ii) give `AFF_*` or less at odd q, which is what is reported; at even q see N-1b (§2.2), where D2 fails on the physical level.
 
 No branch survives to D2.
 
@@ -244,35 +257,35 @@ No branch survives to D2.
 - MS1: the success depends on the ordered representatives (the declared extension). W0's integer lift carries the same dependence, so this is recorded and is not a flag peculiar to R_q.
 - MS2: no group operation or zero is imported at the lift.
 - MS3: R_q was introduced as a rounding of the linear wave rule (SM:294, way out (i)), so its leading-order wave form is inherited from the linear formula by construction. **Flag raised**; under D3 that member does not count.
-  - The same provenance holds for A5: Sub:159 adopts A5 to select the wave equation. Had W0 reproduced M-8, MS3 would apply to it equally.
-  - On the record, M-8's explanatory consequence is obtained only from rules constructed around the wave form.
+  - A related question may apply to A5: Sub:159 adopts A5, and the wave form then follows by a uniqueness theorem, whereas R_q has the coefficient 1/3 built in. Had W0 reproduced M-8, MS3 might apply to it; the two provenances are not the same.
+  - On the record, M-8's explanatory consequence is obtained only from rules whose definition or adoption is tied to the wave form.
 - MS4, MS5: no further finding.
 
 **Pressure test of §5.1 (unfavourable to A5).**
-- The rejection uses only the declared integer lift, d = 3, and the integrality of representatives.
-- The alternative state-lift extension gives the same verdict, and amplitude and background do not enter a linear lift.
-- It does not cover multi-component integer couplings (N-a).
+- The rejection uses H-bridge, the formalization (L1)–(L3), translation invariance (T), d ≥ 2 and the integrality of F̃ on representatives; it does not depend on the extension's formula.
+- (L) is this report's reading of "leading-order description"; a reviewer may hold a weaker one (for instance error o(A) without the q/4 window, or a non-translation-invariant L), which §5.1 does not cover.
+- It does not cover multi-component matrix couplings (N-a).
 - It is a statement under the preregistered bridge rule, not about any bridge the corpus might later prove (SM:232).
 
 ## 8. Assumption-watch marker
 
-**AW-A5PHYS-1.** Any statement that the substratum's linear rule "gives" the wave equation with α = 1/d at d = 3 passes through an observer-level normalization. No admissible real extension of a scalar-coupled linear ℤ/q rule supplies that normalization (§5.1). Citations of SM:224 or Sub:159 for observed propagation therefore carry SM:232 as a condition.
+**AW-A5PHYS-1.** Any statement that the substratum's linear rule "gives" the wave equation with α = 1/d at d = 3 passes through an observer-level normalization. Under H-bridge, the formalization (L) and translation invariance (T), no admissible extension of a scalar-coupled linear or affine ℤ/q rule supplies that normalization (§5.1). Citations of SM:224 or Sub:159 for observed propagation therefore carry SM:232 as a condition.
 
 ## 9. Kinds of linearity
 
 - **Fundamental linearity:** not supported. No unflagged reading forces `LIN_*`, and the linear class's scalar members fail M-8 under the bridge rule at d = 3.
 - **Fundamentally affine (W1), or linear up to a site-wise translation (W1f):** not supported; same as W0.
 - **Effective linearity (O-law):** holds for every candidate (M-1; Main:272), and carries no information about O-rule.
-- **Approximate linearity (O-lift):** supported by F1 and compatible with F2–F4. On the record it is delivered at d = 3 only by the nonlinear rounded rule, whose provenance is flagged.
+- **Approximate linearity (O-lift):** supported by F1 and compatible with F2–F4. On the record it is delivered at d = 3 only by the nonlinear rounded rule about the mid-alphabet background (not about 0), whose provenance raises the MS3 flag.
 
 ## 10. Productivity and passes
 
 - **Gem by route (1):** readings of PLAN §3.3 received O-rule verdicts with K6 and K7 run (§2).
 - **NEW:**
-  - the M-8 failure of scalar-coupled linear members under the bridge rule at d = 3 (§5.1), and the marker AW-A5PHYS-1;
-  - the leading-order wave lift of R_q with speed 1/√3 (§5.4);
-  - the first-order and odd-q separations (§2.3, §2.5).
-- **ELABORATING:** (1b-ii) ⟺ `AFF_*` at odd order; (5b) ⟺ affine.
+  - the M-8 failure of scalar-coupled linear and affine members under H-bridge, (L) and (T) at d ≥ 2, for every admissible extension (§5.1), and the marker AW-A5PHYS-1;
+  - the odd-q separation on the second-order class (§2.5), which holds against site-dependent relabellings too;
+  - the first-order witness for "in `LIN_*^site`, not in `AFF_*`" (§2.3; found by a computation outside the plan, verified by inspection).
+- **ELABORATING:** the leading-order wave lift of R_q with speed 1/√3 about the mid-alphabet background (§5.4; SM:294, UNIV-1 Node 2); (1b-ii) ⟺ `AFF_*` at odd order; (5b) ⟺ affine.
 - **CONFIRMING:** §3.1's known verdicts.
 - **Passes:**
 
@@ -298,9 +311,10 @@ No branch survives to D2.
 
 | Claim class | Status | Missing | Accountable Issue | Resolves it |
 |---|---|---|---|---|
-| §2.2–§2.5, §5.1, §5.4 hand algebra | partially verified (author only) | independent result review; exact finite checks under separate authorization | #1049 | a recorded independent review |
+| §2.2–§2.5, §5.4 hand algebra | §2.3 table, §2.4, §2.5, K6 orders, the Toyoda step and r0's §5.1 algebra checked by the independent review of r0; the rest author only | independent result review of revision 1 | #1049 | a recorded independent review |
+| §5.1 general argument and formalization (L) | author only | review of the argument and of (L) as the reading of "leading-order description" | #1049 | a recorded review, or an owner reading of (L) |
 | Toyoda's theorem, finite associative quasigroups, order facts on ℤ/q | [O], from memory | check against a source | #1049 | citation check |
-| §2.3 table | checkable by inspection; found by computation | independent check | #1049 | review |
+| §2.3 table | verified by inspection in the independent review; found by a computation outside the plan's authority (§14) | none for the table | #1049 | — |
 | Field anchors F1–F4, MC | [O], from memory | source check | #1049 | citation check |
 | Decision D1 | follows by the fixed rule | as above | #1049 | as above |
 
@@ -308,6 +322,6 @@ No branch survives to D2.
 
 As EVIDENCE §8. This report adds no support off `main`: PLAN and EVIDENCE r3.3 land in this directory with it, and plan reviews and the relayed owner comments are provenance.
 
-## 14. Computation disclosure
+## 14. Deviation: computation outside the plan's authority
 
-One search was run as a cross-check to find the §2.3 witness: a backtracking search for Latin squares of orders 5–7 invariant under a given permutation. Its only use is the displayed table, which is verified by inspection. No other computation was run.
+PLAN §11 authorizes paper-only work, and PLAN §10 says that a node needing computation stops `UNDETERMINED`. One search computation was nevertheless run during execution: a backtracking search for Latin squares of orders 5–7 invariant under a given permutation. It found the §2.3 table. This is a deviation from the plan, not a permitted cross-check, and the owner is being told of it through the coordinating session. The table is kept only as an inspection-verified [P-here] statement, checked in the independent review of r0. Without it, PM1(1b-i), PM1(1c-i) and PM4(4a) on the first-order class would stand `UNDETERMINED` relative to `AFF_*`; no verdict of §6 depends on it. No other computation was run, and none was run for this revision.
