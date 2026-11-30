@@ -1,8 +1,8 @@
-# OI-QM-APPROX-2 under #1216: physically justified robustness of finite-precision quantum equivalence (plan, rev1)
+# OI-QM-APPROX-2 under #1216: physically justified robustness of finite-precision quantum equivalence (plan, rev1.1)
 
 This plan is fixed before any argument. Every question below is **open** at this commit; plan-time readings marked [EA] are re-derived at CK-2a. `EVIDENCE.md` beside it defines the labels [K], [P-main], [P-rec], [P-off], [O], [L], [EA] and [PD].
 
-**Revision.** rev1 applies the independent plan review of rev0 (`c6549ce7`, REVISE): R1–R11 and N1–N11. (B) is restated on a defined T_R without circularity; quantifiers, parameter classes and stability notions are fixed; settled cells are recorded as [EA]; HR-RES is dropped; the ladder adopts BRIDGE-2 rev2.1's categories.
+**Revision.** rev1 applies the independent plan review of rev0 (`c6549ce7`, REVISE): R1–R11 and N1–N11. (B) is restated on a defined T_R without circularity; quantifiers, parameter classes and stability notions are fixed; settled cells are recorded as [EA]; HR-RES is dropped; the ladder adopts BRIDGE-2 rev2.1's categories. rev1.1 applies the four nits of the targeted check of rev1 (`ec10f03b`, ACCEPT-WITH-NITS) and changes nothing else.
 
 ## 0. Standing
 
@@ -12,7 +12,7 @@ This plan is fixed before any argument. Every question below is **open** at this
 - **Base.** `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`; `Main:n` is a line of `papers/Main.md` at `D`.
 - **Location.** `verification/programmes/oi-qm/approximation/approx2-robustness-1216-20261130/`, branch `research/approx2-1216-20261130`, PR #1686.
 - **Rules.** AGENTS.md at `D`: §A.29 (physical-first clause, three support levels, Layer-0 test), §A.19, §A.22, §A.31, §A.34, §A.41, §A.42 item 8, §A.46, §A.47 and the Code Review Rules.
-- **Scoping (this plan's own; no owner record divides the work this way).** BRIDGE-2 (#1211, PR #1681, rev2.1 `65cda9e5`) integrates conditional results. AOP-INTERFACE-2 (#914, PR #1682, rev2 `6d733e56`) treats operations, effects, records, read resolution and FP-4. RECFORM-2 (`6796a9c3`) treats the low-entropy supply of records. #945 and #1307 treat the gluing simulator's register arithmetic. This unit asks only: given the operation set and access extension those units name, under which physical principles does finite-precision equivalence at I-2 hold, and is it stable?
+- **Scoping (this plan's own; no owner record divides the work this way).** BRIDGE-2 (#1211, PR #1681, rev2.1 `65cda9e5`) integrates conditional results. AOP-INTERFACE-2 (#914, PR #1682, rev2.1 `9ed62212`, accepted) treats operations, effects, records, read resolution and FP-4. RECFORM-2 (`6796a9c3`) treats the low-entropy supply of records. #945 and #1307 treat the gluing simulator's register arithmetic. This unit asks only: given the operation set and access extension those units name, under which physical principles does finite-precision equivalence at I-2 hold, and is it stable?
 
 ## Goal link (§A.47)
 
@@ -30,7 +30,7 @@ This plan is fixed before any argument. Every question below is **open** at this
 
 **Observer theory T_R.**
 - At each level n of a stated set Λ, its available families are those induced on C_V × Fin n by admissible protocols, as in the δ-record's R-dyn reading (its §2.3): ticks of φ, configuration readouts, feed-forward, the stated interventions, and the controls of one access extension G_avail.
-- G_avail is consumed from AOP-INTERFACE-2 rev2 IM-ORB: (a) the stated-access group; (b) one named control premise of #914 rows 6, 8 or 9 (K∞-Trans, `DenseBoundaryOrbit`, (iv) full reversible control); (c) the MM-4 group, for Σ_MM only.
+- G_avail is consumed from AOP-INTERFACE-2 rev2.1 IM-ORB: (a) the stated-access group; (b) one named control premise of #914 rows 6, 8 or 9 (K∞-Trans, `DenseBoundaryOrbit`, (iv) full reversible control); (c) the MM-4 group, for Σ_MM only.
 - No structure rule is assumed for T_R (the δ-record's F3: rules (c) and (d) are not established for it).
 
 **Metric.** Record laws are compared in total variation (TV) over every adaptive protocol π over 𝓕 through K. M_C at (d, m, K) and the δ-forms V_δ, I_δ, U_δ, C_δ and L_δ are as in unit 2 (`APX/unit2/PLAN.md` §2–§3), in the family induced trace norm. At fixed d and level that norm equals its value over a finite net of inputs up to 1 + O(δ) (unit 2 §1.1), so it is a finite-test quantity at fixed dimension.
@@ -40,7 +40,7 @@ This plan is fixed before any argument. Every question below is **open** at this
 - **(B) Soundness at ε.** (B1) H ⇒ the δ-forms for T_R on Λ with an explicit δ(η), where η are H's physical constants. (B2) M_C(T_R, Q) ≤ ε, by unit 2 Theorem 4 or unit 3 Theorem 4η, conditional on structure rules for T_R. Theorem S gives the soundness half from V_δ and I_δ alone, carrying C7.
 - **I-2 equivalence.** For every ε > 0 there is R_ε ∈ 𝒜(H) satisfying (A) and (B) at ε, one R_ε for both directions, with H's physical constants held fixed.
 
-**Plan-time negative under (a) [EA, from P-rec].** T_R lies in 𝒞_diag (δ-record N-ceil-dyn), so U_δ fails for δ < 1/2. Each family of T_R is an exact quantum instrument (Σ K†K = 1, then a partial trace; δ-record N3), so the soundness half holds with δ = 0. If T_R meets unit 2's structure rules, Theorem 8 (m, K ≥ 2, full level set) would give U_{184ε}, impossible for ε < 1/368. So (B) is non-trivial only under (b) or (c).
+**Plan-time negative under (a) [EA, from P-rec].** T_R lies in 𝒞_diag (δ-record N-ceil-dyn), so U_δ fails for δ < 1/2. Each family of T_R is an exact quantum instrument (Σ K†K = 1, then a partial trace; δ-record N3, [PD]/[P-rec], resting on P-prod from ledger (iv), on (iii) and on (xvi)), so each family's soundness term is 0; the history-level M_C needs rule (c). If T_R meets unit 2's structure rules, Theorem 8 (m, K ≥ 2, full level set, for M_C < ε ≤ 1/48) would give U_{184ε}, impossible for ε < 1/368. So (B) is non-trivial only under (b) or (c).
 
 **Parameter classes (fixed now).**
 - *Physical constants*, fixed across the ε-family: the noise law and rate η₀, the disturbance bound η_D, the record error rate η_R, and the hidden prior.
@@ -165,7 +165,7 @@ A failed answer is first checked against its source. A wrong expected value is a
 
 1. **VOID.** An outcome control fails or is vacuous; or CK-1 is not committed before Stage 1; or a dossier is scored after its node.
 2. **CIRCULAR.** A load-bearing premise fails the import test or a CIRC flag and is not labelled IQ; or a representation is used as a derivation.
-3. **ROBUST-SUPPORTED.** I-2 equivalence at H's fixed constants, with (A) and (B) stable; every load-bearing H SUPPORTED and passing Layer-0 with an independent prediction; no IQ, no U, no rate scaling.
+3. **ROBUST-SUPPORTED.** I-2 equivalence at H's fixed constants, with (A) and (B) stable; every load-bearing H SUPPORTED and passing Layer-0 with an independent prediction; no IQ, no U, no rate scaling; no extension (b) or (c) unless that extension is itself SUPPORTED.
 4. **ROBUST-PROVISIONAL.** As rule 3, except that a load-bearing premise is an H below SUPPORTED or a Layer-0 candidate without a prediction, a rate-scaling premise, H-obs or H-perm, or extension (b) or (c).
 5. **ROBUST-MODULO-IQ.** As rule 4, with at least one load-bearing IQ; print the IQ members.
 6. **ONE-DIRECTION.** Exactly one of (A) and (B) holds at I-2 and is stable. Print its qualifiers as in rules 3–5, and the other direction's first open step.
@@ -211,16 +211,17 @@ A missing CK-1 or CK-2a fires rule 1.
 - **Paper-only.** Reading, exact algebra and paper derivation; no computation, enumeration, Lean, manuscript, census, registry or Issue edit; no premise adopted.
 - **Literature.** At most three sources for Q-ENT and one per candidate, each confirmed first-hand; recalled items are [L] and support nothing.
 - **Writer, review and budget.** The writer is designated by the owner at execution approval. One independent non-author result review, with a delta check if needed. One pass and one revision; a node that needs computation stops OPEN and names it.
-- **Stop conditions.** A provenance anomaly (§A.26); a sibling result that reverses a deciding input; any use of a bound on the number or entropy of substratum configurations (E3 is closed under Decision N, #914 c.7278145390); any diffusivity, mixing or asymptotic question; any FP-4 or operation-availability question; the finite-b repair; selection of QM.
+- **Stop conditions.** A provenance anomaly (§A.26); a sibling result that reverses a deciding input; any use of a bound on the number or entropy of substratum configurations (E3 is closed under Decision N, #1245 c.7276768866, owner-quoted at #914 c.7279708462; restated at #914 c.7278145390); any diffusivity, mixing or asymptotic question; any FP-4 or operation-availability question; the finite-b repair; selection of QM.
 
 ## 10. §A.42 item 8 trace (plan time)
 
 | Reference | Used for | Class |
 |---|---|---|
 | #1216 c.7285202890 | authorization | provenance |
-| #914 c.7284538982; c.7280802292; c.7278145390 | no diffusivity; (xv) bounds the observer only; Decision N | provenance |
+| #914 c.7284538982; c.7280802292 | no diffusivity; (xv) bounds the observer only | provenance |
+| #1245 c.7276768866 (owner-quoted at #914 c.7279708462; restated at #914 c.7278145390) | Decision N on E3 | provenance |
 | BRIDGE-2 rev2.1 `65cda9e5` | categories, scale and import test, adopted by reference; I-2 re-pin | provenance; no support used |
-| AOP-INTERFACE-2 rev2 `6d733e56` | G_avail (IM-ORB); IM-FIN and IM-REC deduplication; 𝒯_K | support off `main` when consumed: U*, narrowed in the verdict |
+| AOP-INTERFACE-2 rev2.1 `9ed62212` (accepted) | G_avail (IM-ORB); IM-FIN and IM-REC deduplication; 𝒯_K | support off `main` when consumed: U*, narrowed in the verdict |
 | RECFORM-2 `6796a9c3` (accepted, #914 c.7279706105) | H-PH supply and P1 (HR-REC, Q-ENT) | support off `main` when consumed: U*, narrowed in the verdict |
 | BSM-2 rev2 `0ff05200` (accepted, #1059 c.7283687083) | NC-A and NC-A′ definitions; G-1 | provenance; definitions restated; Stat(ε) not consumed |
 | MIX-PHYS r1.2 `13929ede` | NC classes; external reading versus (xvi) | provenance; re-derived from Main:738 |

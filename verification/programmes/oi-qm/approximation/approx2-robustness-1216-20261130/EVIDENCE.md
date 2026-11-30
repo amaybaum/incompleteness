@@ -1,6 +1,6 @@
-# OI-QM-APPROX-2 under #1216: evidence review (rev1)
+# OI-QM-APPROX-2 under #1216: evidence review (rev1.1)
 
-Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Every file was read with `git show` at `D` unless an off-`main` commit is named. rev1 applies R4, R7, R8, R10 and N1, N2, N7, N9 of the plan review of rev0 (`c6549ce7`).
+Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Every file was read with `git show` at `D` unless an off-`main` commit is named. rev1 applies R4, R7, R8, R10 and N1, N2, N7, N9 of the plan review of rev0 (`c6549ce7`). rev1.1 re-pins AOP-INTERFACE-2 to rev2.1 and adds Decision N's primary record; nothing else changes.
 
 ## Labels
 
@@ -52,7 +52,7 @@ Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Every file was 
 ## 3. Sibling plans (off `main`)
 
 - **BRIDGE-2 rev2.1, `65cda9e5`** (`verification/programmes/oi-qm/reconstruction/bridge2-1211-20261130/PLAN.md`, §1–§2). Its I-2 cites this plan's §1 and re-pins after rev1. Its §2 categories (E, E-PUB, H, IQ, U, U*, REPRESENTED-ONLY, OPEN), its physical support scale (SUPPORTED, PARTIAL, ABSENT-AT-BOUND, UNDETERMINED) and its import test (vocabulary guard; I-1 to I-6) are adopted by reference. C-4: the gluing realization is REPRESENTED-ONLY for T-* links.
-- **AOP-INTERFACE-2 rev2, `6d733e56`** (`.../aop-interface-2-914-20261130/PLAN.md`).
+- **AOP-INTERFACE-2 rev2.1, `9ed62212`, accepted** (`.../aop-interface-2-914-20261130/PLAN.md`; IM-ORB unchanged from rev2 at `6d733e56`).
   - IM-ORB fixes the admissible G_avail: (a) the stated-access group; (b) the control premises of #914 rows 6, 8 and 9; (c) MM-4, for Σ_MM only.
   - Under stated access the ceilings place every operation in the monomial class.
   - IM-FIN takes finite capacity, finite reach and read resolution, with a rate prediction. IM-REC takes retention as an availability condition.
@@ -68,7 +68,7 @@ Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Every file was 
 | BSM-2 rev2 (#1059) | `0ff05200` | accepted at #1059 c.7283687083 (cited from the plan review; #1059 not read here) | NC-A: additive i.i.d. site noise on the current slice, single-site law not a point mass, tending to δ₀; NC-A′ the same on the previous slice or both. G-1 PROVISIONAL; physical ABSENT overall. Stat(ε) = {Haar} is stationary and asymptotic, and not consumed |
 | RECFORM-2 rev1 (#914) | `6796a9c3` | accepted INCONCLUSIVE, #914 c.7279706105 | H-PH as low-entropy start; record budget P1 (readiness at most D_0 = 2\|W\|(1 − h(p))); support mathematical CONSISTENT-ONLY, physical F-1 and F-3 PROVISIONAL, empirical OPEN; relocation class, nothing sourced |
 
-**Owner records used as provenance.** #914 c.7280802292, CAP-PHYS: "A finite observer capacity does not necessarily imply a finite underlying state space." #914 c.7278145390: Decision N on E3, "No count, entropy or admissibility reading is privileged." #945 (F945-R note r1) and #1307 are named in the plan review as the owners of the finite-register arithmetic; they were not read here.
+**Owner records used as provenance.** #914 c.7280802292, CAP-PHYS: "A finite observer capacity does not necessarily imply a finite underlying state space." Decision N on E3: primary record #1245 c.7276768866, owner-quoted at #914 c.7279708462 ("E3 remains a named, unjustified posit, not an established consequence of OI ... Any existing result dependent on E3 remains conditional on it."); restated at #914 c.7278145390 ("No count, entropy or admissibility reading is privileged."). #945 (F945-R note r1) and #1307 are named in the plan review as the owners of the finite-register arithmetic; they were not read here.
 
 ## 5. Plan-time readings, re-derived at CK-2a
 
