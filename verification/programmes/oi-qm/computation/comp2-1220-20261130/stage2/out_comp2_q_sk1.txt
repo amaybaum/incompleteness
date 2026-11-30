@@ -1,0 +1,6 @@
+SK1 pair=(c,c+1) FO2 FOUND after 3 tests: p1=(0, 0, 0) p2=(1, 1, 0) k=(0, 1, 0) t1=1 g1=(0, 0, 0, 1) x3=(-2, 0, 0) m_a=(-1, 1, 0) g2=(0, 0, 0, 1) x4=(0, -1, -1) m_b=(0, 1, -1) g3=(0, 0, 0, 1)
+  tables over (x1,x2,x3,x4) in product order:
+  k   at t1:   0000000000001111
+  m_a at t1+1: 0000000000000011
+  m_b at t1+1: 0000000000000101
+SK1 replay_nowrap=PASS

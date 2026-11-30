@@ -1,0 +1,6 @@
+GATE g1 instances (A,B only): 44; at tick 12: [((np.int64(21), np.int64(21)), (0, 1, 0, 0)), ((np.int64(21), np.int64(36)), (0, 0, 0, 1)), ((np.int64(36), np.int64(21)), (0, 0, 0, 1)), ((np.int64(36), np.int64(36)), (0, 0, 1, 0))]
+CMP2 consumers=528 g1_instances_with_consumers=44
+FO2 candidate_pairs=50328
+FO2 FOUND after 1 tests: g1=(0, 0, 0, 1); consumer a: k=(np.int64(28), np.int64(29)) tick 5, x3=(22, 24), m=(np.int64(27), np.int64(29)), g2=(np.int64(0), np.int64(0), np.int64(0), np.int64(1)); consumer b: k=(np.int64(29), np.int64(28)) tick 5, x4=(24, 22), m=(np.int64(29), np.int64(27)), g3=(np.int64(0), np.int64(0), np.int64(0), np.int64(1))
+FO2 replay=PASS nowrap(L+2)=PASS
+CK3 GREEN seconds=9.0
