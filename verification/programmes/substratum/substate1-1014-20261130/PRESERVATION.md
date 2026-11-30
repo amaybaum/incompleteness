@@ -48,7 +48,7 @@ The coordinator reproduced both outputs (CK-2 §2; CK-4 §0), and both were repr
 - The independent result review of `074cb7db` returned ACCEPT-WITH-NITS, with the mathematics checked by hand; nits N1–N8 are wording only and are applied at `e2fbc164`, which changes no label, score or verdict.
 - Digest discrepancy, documented and non-blocking (owner, #1014 c.7287618500): the writer reported a CK-4.md SHA-256 that differs from the committed file's. The committed CK-4.md is the text the writer returned, and N2, N4 and N5 were checked at their stated locations. The SHA-256 above is that of the committed file.
 
-The review verdicts are recorded in the unit's files (PLAN §0; CK-3, CK-4 and RESULT §0) and in the owner's acceptance. A normal merge commit makes every checkpoint and their order of commits reachable from `main`.
+The full review texts, from plan rev0 to the result review, are kept in [REVIEWS.md][reviews]. A normal merge commit makes every checkpoint and their order of commits reachable from `main`.
 
 ## Verification status and remediation
 
@@ -104,6 +104,7 @@ The merge decision is recorded on the guiding pull request when given (§A.46 it
 [issue]: https://github.com/amaybaum/incompleteness/issues/1014
 [i873]: https://github.com/amaybaum/incompleteness/issues/873
 [pr]: https://github.com/amaybaum/incompleteness/pull/1684
+[reviews]: REVIEWS.md
 [accept]: https://github.com/amaybaum/incompleteness/issues/1014#issuecomment-7287618500
 [prep]: https://github.com/amaybaum/incompleteness/pull/1684#issuecomment-7287941848
 [plan]: https://github.com/amaybaum/incompleteness/blob/3c1cc1befb1e8845b88e48a8a787251f646724c5/verification/programmes/substratum/substate1-1014-20261130/PLAN.md#L1
