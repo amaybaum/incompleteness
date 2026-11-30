@@ -1,8 +1,8 @@
-# OI-AOP-1 (#1641), unit AOP-QDIST-1: bounded plan (rev2)
+# OI-AOP-1 (#1641), unit AOP-QDIST-1: bounded plan (rev3)
 
 ## Status
 
-- **Revision.** rev2. It revises rev1, reviewed at `d883464cebb1cd1697df000f2d68ec73eefedbe4` (REVISE, required changes R1–R6 and nits (a)–(e)), which revised the plan reviewed at `b1910d5ad89b2d324479dc48ad61b88a7771f6cb`. RESPONSE.md (same directory) maps the rev2 changes.
+- **Revision.** rev3. It revises rev2, reviewed at `75a96996` (REVISE, required change Q-1 and nits (a)–(e)), which revised rev1 (`d883464cebb1cd1697df000f2d68ec73eefedbe4`) and the plan reviewed at `b1910d5ad89b2d324479dc48ad61b88a7771f6cb`. RESPONSE.md (same directory) maps the rev3 changes.
 - **Authorization of this plan.** Planning only. The record is [#1641 c.7275952467](https://github.com/amaybaum/incompleteness/issues/1641#issuecomment-7275952467) (`amaybaum`, 2026-11-30T10:41:51Z). The owner's words as quoted there, verbatim:
 
   > Approved: bounded planning for OI-AOP-1 (#1641) and OI-STRING (#1556). Execution requires separate approval.
@@ -113,11 +113,11 @@ No question of this plan is a [PE] finding that OI explains a quantum-side viola
     - The framework's adopted Bell branch requires ontic parameter dependence (Main:574). Its native composite realization is therefore not a member of K-IA with local readouts: at the composite level the native substratum lies outside the classical class. This is read from Main, not decided.
     - Composites carry a structural restriction (product carrier) that single systems do not, unlike K-IA's unrestricted-$\Omega$ stance for single systems.
   - **Consequences of R-FREE** (listed without recommendation):
-    - Preparation independence is undefined for non-product composites, so M-PI is OPEN at "composition rule".
+    - Preparation independence is undefined for non-product composites, so M-PI is **not applicable** under R-FREE. It is removed from that branch's scored list and takes no class. The §7 outcomes are then computed over the remaining candidates, so every outcome stays reachable. The REPORT states the removal.
     - The Beltrametti–Bugajski joint pure-state space and models with parameter dependence are members. Node 0 extends to composites with that member, and Q2 for C-E, C-D2 and C-FG has no Bell dependence.
     - The native substratum, with its ontic parameter dependence, lies inside the classical class at the composite level.
     - Composites are unrestricted, consistent with K-IA's unrestricted-$\Omega$ stance.
-  - **Candidates whose verdict the choice can decide:** C-E, C-D2, C-FG, M-PI and node 0's composite part. Every other candidate is evaluated identically under both branches. Bell locality as a candidate stays out of scope (#914 row 16).
+  - **Candidates whose verdict the choice can decide:** C-E, C-D2, C-FG, M-PI (scored under R-PROD, not applicable under R-FREE) and node 0's composite part. Every other candidate is evaluated identically under both branches. Bell locality as a candidate stays out of scope (#914 row 16).
   - **OQ-1 (owner question, before execution).** Which branch, R-PROD or R-FREE, is the composition rule of K-IA for this unit? Both branches are frozen here, so the answer selects one without amending the plan. Execution does not start without the answer (§9).
 - **Native substratum (N).** The architecture stated in Main at the pin: finite visible configuration space (Lemma 1), the stated access whose generated theory is `permTheory` (FrozenSourcing), the passive record-fibre interface (Substratum Proposition 24.5), and the classical intervention dilation (Main:364, :496). Native status is HOLDS, FAILS or OPEN, read from records on `main`.
 
@@ -169,7 +169,7 @@ Every candidate has a **polarity**:
 | M-FIN | ML | Bounded (finite) ontic carrier | Cont (every finite menu is reproducible with finite $\Omega$, EVIDENCE E-9) | Hardy 2004 (ontological excess baggage); Montina 2008; Main:574 classical-dimension obstruction | Ontic size |
 | M-GNC | ML | Generalized (Spekkens) noncontextuality for preparations and measurements, with the Leibniz justification stated by Spekkens | F (the finite preparation set of Spekkens 2005; the Mazurek et al. 2016 protocol) | Spekkens 2005; Spekkens 2019 (arXiv:1909.04628); Schmid et al. 2021 | Operational equivalence |
 | M-KS | ML | Kochen–Specker noncontextuality: outcome-deterministic and measurement-noncontextual for projective measurements, stated for $d\ge3$ | F (a finite Kochen–Specker set), $d\ge3$ | Kochen and Specker 1967 | Measurement |
-| M-PI | ML | ψ-epistemic with preparation independence on product preparations (ontic separability) | F (the PBR menu), composites under the OQ-1 branch | Pusey et al. 2012; Leifer 2014 | Preparation |
+| M-PI | ML | ψ-epistemic with preparation independence on product preparations (ontic separability) | F (the PBR menu), composites under R-PROD; not applicable under R-FREE (§1) | Pusey et al. 2012; Leifer 2014 | Preparation |
 | M-LG | ML | Leggett–Garg macrorealism with noninvasive measurability | F (a three-time protocol on a qubit) | Leggett–Garg; Main:496 | Sequential measurement |
 
 **Dimension restrictions.** C-D1 and M-KS are stated for $d\ge3$ from the start, and the qubit is a known exception recorded in EVIDENCE §6:
@@ -185,7 +185,7 @@ The Kochen–Specker qubit model covers projective measurements only, while the 
 **M-FIN and A1.**
 - M-FIN is per-system finiteness of the ontic carrier of a classical model. A1, total finiteness of the substratum, implies M-FIN for every subsystem, but M-FIN does not imply A1.
 - A1 is retired, so M-FIN's Q3 cannot reach YES, nor the conditional value of §4, by any route that amounts to positing a finite ontic carrier. That includes a finitism principle under route (c), a cardinality reading of E3, or a reading of Lemma 1 (visible finiteness) as total finiteness.
-- A result of that kind stops as a §A.29 / A1 question for the owner (§9). M-FIN's class is then at most DISTINGUISHES-BUT-ASSUMED, or OPEN at "owner".
+- A result of that kind fires the stop of §9. M-FIN is then OPEN at "owner", and the matter goes to the owner as a §A.29 / A1 question. If the stop does not fire, M-FIN is classified by §4, where its Q3 cannot be YES or COND through such a route, so its class is at most DISTINGUISHES-BUT-ASSUMED.
 
 **Status at the pin and provisional reading.** These are listed in EVIDENCE §6. They are not verdicts, and §4 re-decides each one.
 
@@ -208,7 +208,7 @@ For each candidate $X$, in the order of §8, the REPORT answers four questions o
   - **(b)** an observation forces $X$ independently of accepting the quantum formalism as a whole;
   - **(c)** a published argument **derives** $X$ from a named principle $P$, in the sense that $X$ follows from $P$ together with premises that are themselves stated. Three further conditions apply:
     - $P$ is stated without quantum vocabulary and is not $X$ or equivalent to it.
-    - $P$ has support beyond $X$, fixed in advance as follows: $P$ is a premise of at least one published derivation of a physical result that is not $X$, not a statement of the quantum formalism, and confirmed by observation. The REPORT names that result.
+    - $P$ has support beyond $X$, fixed in advance as follows: $P$ is a premise of at least one published derivation of a physical result that is not $X$, not a statement of the quantum formalism, and confirmed by observation. That result and its derivation from $P$ must be named in the cited source for $P$ (or a source it cites for the purpose), not found by the executor. The REPORT quotes the passage.
     - A stated motivation, an argument that $X$ is natural given $P$, or a description of $X$ as "reasonable" is not route (c).
 - **J3.** Within the comparison setting, $X$ is not equivalent to a postulate of Hardy 2001, Chiribella et al. 2011 or Masanes and Müller 2011, or to a GeneralCarrier condition together with its kinematics. The exception is that J2 route (a) or (b) reaches $X$ from premises outside that list. **A route (c) principle does not by itself meet this exception:** when $X$ is a listed postulate, route (c) alone leaves J3 failed.
 
@@ -225,7 +225,7 @@ For each candidate $X$, in the order of §8, the REPORT answers four questions o
   - FAILS: OI's stated model lies on the classical side of $X$.
   - OPEN: it is not yet placed.
 - **ML candidates.**
-  - HOLDS: OI's stated model obeys the classical restriction $X$, so on $X$'s menu it cannot reproduce the comparator, and it lies on the classical side.
+  - HOLDS: OI's stated model obeys the classical restriction $X$. Where Q1 = YES, it therefore cannot reproduce the comparator on $X$'s menu, and it lies on the classical side. Where Q1 is not YES, HOLDS places nothing.
   - FAILS: OI's stated model violates $X$, so it lies on the quantum side of $X$. For example, Main:582 gives Kochen–Specker contextuality of the constructed realization for $d\ge3$.
   - OPEN: it is not yet placed.
 
@@ -264,7 +264,7 @@ A verdict is void if any control fails or is vacuous (§A.29; code-review rules 
 | A-1 | J1 check (inserted quantum axiom) | Cont | "The accessible effects on a $d$-level carrier are all positive operators on $\mathbb C^d$, with probabilities ${\rm Tr}(\rho E)$." Q3 must be NO, through J1. On the Cont menu, finite classical carriers cannot reproduce it (classical-dimension obstruction). For any F menu they can (EVIDENCE E-9). The class is never DISTINGUISHES-AND-JUSTIFIED or DISTINGUISHES-CONDITIONALLY | Main:18; Main:574; #914 row 17b |
 | A-3 | J3 check (inserted axiom without quantum vocabulary) | Cont | Masanes–Müller "all measurements allowed": every mathematically well-defined measurement on the state space is physically allowed. J1 passes and J3 fails (it is a Masanes–Müller postulate). By §4 J3, route (c) cannot meet the exception, and no route (a) or (b) derivation of this postulate is among the sources of EVIDENCE §5. Q3 must be NO, reached through J3. If the REPORT finds a route (a) or (b) derivation, the control is reported as failed and the verdict is void | Masanes and Müller 2011; §4 J3 |
 | A-4 | J3 check (inserted axiom without quantum vocabulary) | Cont | Hardy's subspace axiom: a system whose state is constrained to an $M$-dimensional subspace behaves like a system of dimension $M$. J1 passes and J3 fails (Hardy axiom 3). Route (c) cannot meet the exception, and no route (a) or (b) derivation is among the sources of EVIDENCE §5. Q3 must be NO, reached through J3, with the same failure clause as A-3 | Hardy 2001; §4 J3 |
-| A-5 | Route (c) countercontrol | Cont, composites under the OQ-1 branch | Chiribella–D'Ariano–Perinotti purification together with the authors' own stated motivating principle (as stated in Chiribella et al. 2011; wording quoted in the REPORT). J1 passes and J3 fails (a CDP postulate). The motivating principle, offered as route (c), may at most supply COND-type support, and by §4 J3 it cannot meet the exception. Q3 must be NO, never YES or COND. If the rule yields YES or COND, route (c) is defective, the verdict is void, and the unit stops | Chiribella et al. 2011; §4 J2, J3 |
+| A-5 | Route (c) countercontrol | Cont, composites under the OQ-1 branch | Chiribella–D'Ariano–Perinotti purification (Postulate 1: every state has a purification, and for a fixed purifying system any two purifications of the same state are connected by a reversible transformation on the purifying system), together with the authors' own motivating principle, frozen verbatim from the Introduction of arXiv:1011.6451v3: "The purification principle expresses a law of conservation of information, stating that at least in principle, irreversibility can always be reduced to the lack of control over an environment." J1 passes and J3 fails (a CDP postulate). The motivating principle, offered as route (c), may at most supply COND-type support, and by §4 J3 it cannot meet the exception. Q3 must be NO, never YES or COND. If the rule yields YES or COND, route (c) is defective, the verdict is void, and the unit stops | Chiribella et al. 2011; §4 J2, J3 |
 | J-POS | Q3 positive calibration | F | "The record law of each accessible protocol is a normalized probability law on its record alphabet." J1 passes. J2 route (b) holds, since recorded relative frequencies are normalized whatever theory explains them. J3 holds through its exception: the condition is comparable to Hardy's axiom 1, but J2 route (b) reaches it from observation. Q3 must be YES. Both classical and quantum satisfy it, so its class is DOES-NOT-DISTINGUISH. It is a near-tautology and calibrates only that Q3 can be passed | Elementary; Hardy 2001 axiom 1 for comparison |
 
 **Control requirements.**
@@ -298,7 +298,7 @@ The interpretation of E3 stays open and owner-deferred (#1245 comment 7272956920
 
 **Native status, by polarity [MR].**
 - For an O candidate, FAILS or OPEN means OI as stated lies on the classical side of that condition, or is not yet placed.
-- For an ML candidate, HOLDS means OI's stated model obeys the classical restriction, which is the classical side. FAILS means it violates the restriction, which is the quantum side. OPEN means it is not yet placed.
+- For an ML candidate, HOLDS means OI's stated model obeys the classical restriction, which is the classical side where Q1 = YES and places nothing otherwise. FAILS means it violates the restriction, which is the quantum side. OPEN means it is not yet placed.
 - In neither case does a native status show that OI supplies, or physically explains, the condition or its violation.
 
 **The answer to the owner's question.** The owner asked "what physically justified condition distinguishes quantum non-additivity from classical incomplete access". The answer is the outcome of this rule over the whole closed list, operational and model-level together, under the composition branch OQ-1 selects. It is a [D] answer with a Q3 justification status, not a [PE] answer about OI.
@@ -308,7 +308,7 @@ The interpretation of E3 stays open and owner-deferred (#1245 comment 7272956920
 - Under NONE-DISTINGUISHES, the answer is that no condition on the list separates.
 - Under INCONCLUSIVE, the answer is the named open step.
 
-No report on a subclass of K-IA, and no unscored diagnostic, substitutes for this answer. Every outcome is relative to the closed list of §3, to the class K-IA of §1 and to the selected composition branch. NONE-DISTINGUISHES and ONLY-ASSUMED-DISTINGUISHERS are not impossibility results for conditions outside the list or for extended architectures.
+No report on a subclass of K-IA, and no unscored diagnostic, substitutes for this answer. Every outcome is relative to the closed list of §3 (less M-PI under R-FREE), to the class K-IA of §1 and to the selected composition branch. NONE-DISTINGUISHES and ONLY-ASSUMED-DISTINGUISHERS are not impossibility results for conditions outside the list or for extended architectures.
 
 **Expected outcome.** Not known.
 - **Operational candidates.** The records at the pin (EVIDENCE §6) give readings of DOES-NOT-DISTINGUISH for C-A, C-J, C-E and C-G. C-F and C-FG read as assumed if the classical carrier is finite (M-FIN's restriction), and as DOES-NOT-DISTINGUISH on K-IA if node 0 is YES. C-B, C-C and C-D2 read as open; C-D2 leans to DOES-NOT-DISTINGUISH through K3.
@@ -333,10 +333,10 @@ This statement is for transparency only and does not enter the rule.
    - **If NO or UNDETERMINED.** The candidates proceed in the order below with no inherited answer.
 
    This consequence is fixed here, before the node is evaluated.
-1. K1–K4, P1, P2, A-1, A-3, A-4 and J-POS (§5).
+1. K1–K4, P1, P2, A-1, A-3, A-4, A-5 and J-POS (§5).
 2. **M-GNC.** The Leibniz justification (Spekkens 2019) is assessed under J2 route (c) and J3. Q1 comes from Spekkens 2005. Q2 checks K1–K4 for noncontextual models, using Schmid et al. 2021 and Selby et al. 2023 for accessible fragments. Q4 is read from Main:582, which does not claim it.
 3. **M-FIN.** Q1 on the Cont menu comes from Hardy 2004, Montina 2008 and Main:574. Q2: K1–K4 are finite. Q3 reads J2 against Main:48 and :62, where total cardinality is open and A1 retired. E3 is handled under §6.
-4. **M-PI, then C-D1, then M-KS, then M-LG.**
+4. **M-PI (under R-PROD only), then C-D1, then M-KS, then M-LG.**
    - For C-D1 the translation from ontological models of full QM to a fixed accessible interface is stated first. If no translation preserves the theorem's hypotheses, the result is UNDETERMINED at the step "translation".
    - Q4 for M-KS is read from Main:582, and for M-LG from Main:496 and :364.
 5. **C-C (ensemble space).** It is AoP's own stated distinguisher. First read Reverse Physics v2: its definitions, which state whether the ensemble space is operational or ontic, and the hypotheses of its classical-versus-quantum theorem. Then K3, and Q2 over K-IA via Selby et al. 2023.
@@ -363,7 +363,7 @@ For each candidate, the steps are:
 - A verdict is found to rest on P-COUNT, or AOP-COUNT-1 is withdrawn with its result changed: stop and report (§2 rule 4).
 - Another writer is active on the unit's files, or a concurrency limit would be exceeded: stop.
 - A provenance anomaly is found: sweep, then halt (§A.26).
-- A step would yield YES or COND for M-FIN by a route that amounts to positing a finite ontic carrier (a finitism principle, a cardinality reading of E3, or Lemma 1 read as total finiteness): stop, record M-FIN as OPEN at "owner", and return it to the owner as a §A.29 / A1 question.
+- A step would yield YES or COND for M-FIN by a route that amounts to positing a finite ontic carrier (a finitism principle, a cardinality reading of E3, or Lemma 1 read as total finiteness): stop, record M-FIN as OPEN at "owner", and return it to the owner as a §A.29 / A1 question. The stop is scoped to M-FIN: the other candidates continue in the order of §8.
 - A route (c) argument turns out to be a motivation rather than a derivation: Q3 is not COND. Record the argument and continue under §4.
 - **Bound.** One REPORT. If every candidate is classified or stopped with a named step, the unit ends. A candidate whose literature check cannot be completed from the records of EVIDENCE §5 plus at most one further confirmed source per candidate is OPEN at "literature".
 
@@ -382,7 +382,7 @@ For each candidate, the steps are:
 | I9 | Off-`main` references traced | A §A.42 item 8 table covers every commit, branch, PR, Issue or comment cited in REPORT. The reviewer checks it against a grep for 40-hex ids, `#[0-9]+` and URLs |
 | I10 | No computation beyond hand arithmetic | The diff adds no script or data file. Every number in REPORT has a hand derivation or a cited source |
 | I11 | Classification generated from recorded answers | Each candidate row shows its polarity, menu, composition branch, Q1–Q4 with level tags and support layer, the J2 route (a, b or c) with the principle $P$ and its named support result where the route is (c), and the J3 exception status, before its class. The reviewer re-derives each class from §4 (including DISTINGUISHES-CONDITIONALLY from Q3 = COND) and the outcome from §7 (including CONDITIONAL-DISTINGUISHER-FOUND, whose line names each $P$ as not adopted) |
-| I12 | Closed candidate list | REPORT's candidate set equals §3's. Additions appear only under "leads" |
+| I12 | Closed candidate list | Under R-PROD, REPORT's candidate set equals §3's. Under R-FREE, it equals §3's less M-PI, which is listed as not applicable with the reason of §1. Additions appear only under "leads" |
 | I13 | Source bound per candidate | Each candidate row in REPORT lists the sources it consulted beyond EVIDENCE §5, at most one, with a confirmed bibliographic record. The reviewer checks the count |
 | I14 | OQ-1 answered before execution | REPORT quotes the owner's answer to OQ-1 with its author, time and link, and that record precedes the first REPORT commit |
 | I15 | Level tags kept apart | Every Q answer and outcome sentence in REPORT carries [MR], [PE] or [D]. The reviewer checks that no [MR] or [D] result is stated as [PE], and that no sentence states that OI physically explains a violation |
