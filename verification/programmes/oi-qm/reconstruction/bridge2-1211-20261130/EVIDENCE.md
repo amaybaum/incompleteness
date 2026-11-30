@@ -1,4 +1,4 @@
-# OI-QM-BRIDGE-2: evidence for the plan (rev 2.1)
+# OI-QM-BRIDGE-2: evidence for the plan (rev 2.2)
 
 Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `Main:n` is a line of `papers/Main.md` at `D`. Every off-`main` input was read with `git show` at the commit named, on the branch named.
 
@@ -14,7 +14,9 @@ Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `Main:n` is a l
 - **Sibling plans:**
   - AOP-INTERFACE-2: draft PR #1682, branch `research/aop-interface-2-914-20261130`, head `0e2cdf38` when read.
   - COMPLEX-PHYS: draft PR #1683, branch `research/complex-phys-1217-20261130`, head `58543b59` when read.
-  - APPROX-2: #1216, draft PR #1686, branch `research/approx2-1216-20261130`. Its plan at `c6549ce7` (`verification/programmes/oi-qm/approximation/approx2-robustness-1216-20261130/PLAN.md`) was read at §1 (data, metric, directions (A) and (B), I-2 equivalence) and §6 (outcome labels).
+  - APPROX-2: #1216, draft PR #1686, branch `research/approx2-1216-20261130`. Its accepted plan rev1.1 is at `c89853f3f5ab0b4c2f3b60a66afffe89998c9c9d` (`verification/programmes/oi-qm/approximation/approx2-robustness-1216-20261130/PLAN.md`). Two parts were read:
+    - §1: data, metric and δ-forms; (A) coverage; (B) soundness as (B1) and (B2); the I-2 equivalence with one R_ε and H's physical constants held fixed; the stability notions.
+    - §6: the outcome labels ROBUST-SUPPORTED, ROBUST-PROVISIONAL, ROBUST-MODULO-IQ, ONE-DIRECTION, FRAGILE, INTERFACE-DRIFT and PARTIAL / OPEN, and PROVISIONAL-ON-INPUTS.
 
 ## 2. Inputs on `main`
 
@@ -55,7 +57,7 @@ All kernel identifiers above were located in `verification/lean-mathlib/OIBridge
 | CAP-PHYS rev 2.1 | `21d74d62`, `research/cap-phys-914-20261130` | L4 INCONCLUSIVE. No route justifies K-IND(0). CK-2 was not run (disclosed). | model-written; reviews of rev 1 and rev 2 recorded |
 | #1211 unit 1 (BRIDGE-UNIT1 r5) | `820519cf` (handoff snapshot, not on `main`) | Findings FI-1, F4 and the phase-into-mixing folding | model-reviewed, ACCEPT WITH NITS (c.6742071797) |
 | #1380, #1392 | draft PRs, heads `6575b15b` and `adb6c831` | Balanced-mixer source assessment and mixer-readout continuation under #1211. Physical sourcing UNSOURCED / NOT PASSED (#1211 planning block). | accepted assessments, not on `main` |
-| APPROX-2 plan | `c6549ce7`, `research/approx2-1216-20261130`, draft PR #1686 | The definition of I-2 as (A) and (B), and its outcome labels, used for PLAN §1's I-2 and §3's I-APPROX mapping | plan only; no result |
+| APPROX-2 plan rev1.1 | `c89853f3f5ab0b4c2f3b60a66afffe89998c9c9d`, `research/approx2-1216-20261130`, draft PR #1686 | Used for PLAN §1's I-2 and §3's I-APPROX mapping. From §1: (A) coverage; (B) soundness as (B1) H ⇒ the δ-forms for T_R with an explicit δ(η), and (B2) M_C(T_R, Q) ≤ ε conditional on structure rules for T_R; the I-2 equivalence with one R_ε and H's physical constants held fixed; the stability notions. From §6: the outcome labels. | accepted plan; no result |
 | #914 dependency matrix | Issue body, read 2026-11-30 | Row statuses 1–21, endpoints F1 and F2, §4's extension requirements | planning record; scientific status per its sources (§A.45 rule 1) |
 
 ## 4. §A.42 item 8 trace (every off-`main` reference, classified by the claim it serves)
@@ -70,7 +72,7 @@ All kernel identifiers above were located in `verification/lean-mathlib/OIBridge
 | CAP-PHYS `21d74d62` | L2, L8 | Support off `main`, used at U* |
 | BRIDGE-UNIT1 `820519cf` | L5 (FI-1), PT-2 | Provenance. L5's deciding support is the kernel negatives on `main` (§2). |
 | #1380, #1392 | L5, T-O | Provenance. No plan-time label rests on them. |
-| APPROX-2 plan `c6549ce7`, PR #1686 | PLAN §1's I-2 definition; §3's I-APPROX mapping | Provenance for the definition, which PLAN states in full. |
+| APPROX-2 plan rev1.1 `c89853f3f5ab0b4c2f3b60a66afffe89998c9c9d`, PR #1686 | PLAN §1's I-2 definition ((A), (B1), (B2), the single-R_ε equivalence, stability); §3's I-APPROX mapping to the rev1.1 labels | Provenance for the definition and the label names, which PLAN states in full. |
 | I-FP4: AOP-INTERFACE-2, PR #1682, `research/aop-interface-2-914-20261130` | L5, L6, L10, the OG-1 / W-CONE trade | Future support off `main`. It enters at the standing its record reaches at Stage 2, at U* unless on `main`. |
 | I-CX: COMPLEX-PHYS, PR #1683, `research/complex-phys-1217-20261130` | L13, H-PF | Future support off `main`, as for I-FP4 |
 | I-APPROX: APPROX-2, #1216, PR #1686, `research/approx2-1216-20261130` | L20 at I-2: soundness (B) and robustness of coverage (A) | Future support off `main`, as for I-FP4, mapped by PLAN §3 |

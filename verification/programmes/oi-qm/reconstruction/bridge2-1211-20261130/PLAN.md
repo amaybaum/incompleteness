@@ -1,4 +1,4 @@
-# OI-QM-BRIDGE-2: a conditional reconstruction of quantum mechanics from the substratum. Plan (rev 2.1)
+# OI-QM-BRIDGE-2: a conditional reconstruction of quantum mechanics from the substratum. Plan (rev 2.2)
 
 ## Standing
 
@@ -7,6 +7,7 @@
   - rev 1 answers the independent review of rev 0 at `4146c6b6` (PR #1681; verdict REVISE): required changes R1–R9, the link fixes, the nits and the trims.
   - rev 2 answers the delta review of rev 1 at `e6c0f651` (minor REVISE): R-a, R-b and nits 1–3.
   - rev 2.1 applies nits N1–N4 of the delta review of rev 2 at `d16ade38` (ACCEPT-WITH-NITS).
+  - rev 2.2 re-pins the I-2 definition and the I-APPROX mapping to APPROX-2's accepted plan rev1.1 at `c89853f3f5ab0b4c2f3b60a66afffe89998c9c9d`.
   - Text outside those items is unchanged.
 - **Authorization to plan.** Owner `amaybaum`, recorded at #914 comment 7284869131 (2026-11-30T16:33:47Z), quoted: "Approve lightweight planning for all three units, with AOP-KIN-2 and OI-INTERFACE-2 combined into one investigation." and "Planning is authorized immediately. Execution and premise adoption require separate approval." The record names this unit's objective: "Establish the strongest possible conditional reconstruction of quantum mechanics from the substratum." Its accountable Issue is #1211.
 - **Owner's scope text for this unit**, recorded at #914 comment 7285179493 (`amaybaum`, 2026-11-30T16:45:27Z), quoted:
@@ -47,11 +48,13 @@
 
 **Interface levels.**
 - **I-1, finite-horizon observable law.** A fixed instrument menu, a finite horizon and a fixed basis. This is the level of `finite_horizon_equivalence` (Main:562–566).
-- **I-2, finite operational at accuracy ε.** The definition matches APPROX-2 §1 (plan at `c6549ce7`).
+- **I-2, finite operational at accuracy ε.** The definition matches APPROX-2 §1, in that unit's accepted plan rev1.1 at `c89853f3f5ab0b4c2f3b60a66afffe89998c9c9d`.
   - **Setting.** Bounded data (d, ρ₀, 𝓕, m, K), and an admissible class 𝒜(H) of finite reversible embedded realizations (Main:576, with the interface of Main:42).
-  - **(A) Coverage.** Some R ∈ 𝒜(H) is within ε in total variation of the quantum record law, for every adaptive protocol through K.
-  - **(B) Soundness.** Every R ∈ 𝒜(H) whose observer-accessible theory meets the conditions H is claimed to supply is within ε of quantum theory in APPROX-2's metric M_C, at (d, m, K).
-  - **When I-2 holds.** I-2 holds at ε when (A) and (B) both hold. "Arbitrary finite precision" means that for every ε > 0 the admissible parameters exist.
+  - **(A) Coverage.** The realization's record law is within ε in total variation of the quantum record law, for every adaptive protocol through K.
+  - **(B) Soundness.** Two parts:
+    - (B1) H implies the δ-forms for the realization's observer-accessible theory T_R on the level set used, with an explicit δ(η), where η are H's physical constants.
+    - (B2) M_C(T_R, Q) ≤ ε at (d, m, K), conditional on structure rules for T_R.
+  - **When I-2 holds.** For every ε > 0 there is one R_ε ∈ 𝒜(H) satisfying both (A) and (B) at ε, with H's physical constants held fixed. "Arbitrary finite precision" means exactly this.
   - **Stability.** BRIDGE-2 adopts APPROX-2's stability requirement: (A) and (B) must be stable at fixed (d, m, K), in APPROX-2 §1's sense.
   - **(A) alone.** (A) alone is the level of the ε-gluing theorem (Main:576–594), and is REPRESENTED-ONLY under C-4.
 - **I-3, exact operational theory of a completion.** The exact finite-dimensional theory, with every preparation, effect and composite. By the classical-dimension obstruction (Main:570), I-3 lies beyond any fixed finite carrier.
@@ -169,12 +172,17 @@ These labels are the plan-time reading. Execution re-derives each one (Stage 1) 
 **Named open inputs.**
 - **I-FP4** (AOP-INTERFACE-2), **I-CX** (COMPLEX-PHYS) and **I-APPROX** (APPROX-2) are consumed at the standing their records reach when Stage 2 starts. If they have reached none, their links take the plan-time category above.
 - **I-MIX** (MIX-PHYS, E6 MODIFICATION-NEEDED) and **I-A5** (A5-PHYS) bear on L1 only.
-- **I-APPROX mapping to I-2 link categories.** APPROX-2's first-match labels (its PLAN §6) map as follows:
-  - ROBUST-PHYSICAL or ROBUST-CONDITIONAL supply (A) and (B), with (A) counted only together with (B). Their premises are carried as members, each re-tested under this plan's §2 import test and support scale.
-  - A premise carried from APPROX-2 at U* stays U*, and so brings in PROVISIONAL-ON-INPUTS (§8).
-  - ROBUST-ONE-DIRECTION with only (A) is REPRESENTED-ONLY.
-  - ROBUST-ONE-DIRECTION with only (B) leaves the link U. Beside the label, the report prints a "(B)-only" result: the soundness statement, with its premises carried. It also states that whether any admissible realization meets the conditions is open. The "(B)-only" result does not enter §4 or §8.
-  - Every other label is U.
+- **I-APPROX mapping to I-2 link categories.** The mapping uses APPROX-2's first-match labels (its PLAN §6, rev1.1 at `c89853f3f5ab0b4c2f3b60a66afffe89998c9c9d`).
+  - **ROBUST-SUPPORTED, ROBUST-PROVISIONAL and ROBUST-MODULO-IQ** supply (A) and (B), with (A) counted only together with (B). Their premises are carried as members, each re-tested under this plan's §2 import test and support scale. IQ members are carried as IQ.
+  - **ONE-DIRECTION with only (B)** leaves the link U.
+    - Beside the label, the report prints a "(B)-only" result: the soundness statement, with its premises carried.
+    - It states that whether any admissible realization meets the conditions is open.
+    - The "(B)-only" result does not enter §4 or §8.
+  - **ONE-DIRECTION with only (A)** is REPRESENTED-ONLY.
+  - **Every other label** is U.
+  - **PROVISIONAL-ON-INPUTS carries over** (§8). It does so in two ways:
+    - a premise carried from APPROX-2 at U* stays U*, and so brings in PROVISIONAL-ON-INPUTS;
+    - APPROX-2's own PROVISIONAL-ON-INPUTS carries over to the link it supplies.
   - A link reaches I-2 only with both (A) and (B).
 
 ## 4. Candidate assemblies and T_cond (fixed now)
