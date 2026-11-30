@@ -3,7 +3,7 @@
 **Standing.**
 - Bounded plan, paper-only, model-written by the drafting agent. It authorizes, adopts and establishes nothing.
 - It succeeds unit P8 (#914, PR #1675), whose report at `91165c7b` the owner accepted (#914 c.7280723092). P8 refuted the literal hypothesis of Pivato–Yassawi II Proposition 8 at T and left undecided the route its plan permitted for PROVED: P8⁺, with PY's `u₀` step reproduced (P8 REPORT §7.3, §8). This unit decides that route.
-- Rev 1 answers the independent review of rev 0 at `6c8c2a28` (REVISE: required 1–3, three nits). It restates obstacles O1 and O2 from the case analysis (§3, §10), separates the consequence texts of rules 3(a) and 3(b) (§2, §6), scopes C-EX10⁺'s VOID criterion (§4), removes Lemma U from PROVED-P8⁺'s lemma condition, adds a VOID rule for inconsistent claims (§6), and cites link 2's H1 and H2 from P8 REPORT §1.6 (§2, §13). Nothing else changes.
+- Rev 1 answers the independent review of rev 0 at `6c8c2a28` (REVISE: required 1–3, three nits). It restates obstacles O1 and O2 from the case analysis (§3, §10), separates the consequence texts of rules 3(a) and 3(b) (§2, §6), scopes C-EX10⁺'s VOID criterion (§4), removes Lemma U from PROVED-P8⁺'s lemma condition, adds a VOID rule for inconsistent claims (§6), and cites link 2's H1 and H2 from P8 REPORT §1.6 (§2, §13). It also discloses the writer's planning-time hand checks at N = 3 and N = 4, unreviewed and to be re-checked in execution (§10). Rev 1.1 applies the two nits of the rev 1 acceptance (rule 1 wording; this summary). Nothing else changes.
 - Authority: owner `amaybaum`, #914 c.7280723092 (recorded 2026-11-30T14:01:42Z; the owner's message 2026-11-30T14:00:15Z), quoted in EVIDENCE Standing. The record lists lane 2 as "P8⁺ (planning, then execution after independent acceptance, as for P8)" and keeps "E-ENUM remains unauthorized". The owner's outcome definitions and lane objective, quoted in EVIDENCE Standing, are cited from their #914 record: #914 c.7280910024 (owner `amaybaum`, messages of 2026-11-30T13:57:22Z and 14:00:15Z). Writer: Claude (same record).
 - No new physical premise is introduced. P8⁺ is a statement in mathematics about the unchanged native rule, as P8 was (#914 c.7277927374). §A.29's support levels for physical assumptions therefore have no object here; the downstream physical readings (§2) keep the support levels their own records state.
 - No manuscript, census, registry or Issue edit. No computation, enumeration, simulation or Lean.
@@ -134,7 +134,7 @@ Before either verdict, the writer records:
 
 ## 6. Decision rule (first match)
 
-1. **VOID** if a control of §4 fails, or if both PROVED-P8⁺ and NON-DIFFUSIVE (§7) are claimed: by Lemma U they are inconsistent, and the unit stops.
+1. **VOID** if a control of §4 fails, or if both PROVED-P8⁺ and NON-DIFFUSIVE (§7) are claimed: with Lemma U they are inconsistent, and Lemma U is a reproduction of PY's proof; the unit stops.
 2. **PROVED-P8⁺** if §2's conditions hold and the §5 pass is recorded. The verdict text states the status of each link of §2.
 3. **REFUTED-P8⁺** if (a) an explicit failure for every `K ≥ 1` is shown as §2 requires, or (b) the separate slot establishes non-diffusivity of `F` at T and Lemma U is PROVED; in case (b) the verdict text names the slot result as its source.
 4. **INCONCLUSIVE** otherwise, naming the first open step, and listing any partial refutation (for some `K` only) as a lemma result.
