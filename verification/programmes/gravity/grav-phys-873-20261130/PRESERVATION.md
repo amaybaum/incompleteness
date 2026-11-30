@@ -35,7 +35,7 @@ Evidence layers: model-written; paper derivation and hand algebra [EA-here], eac
 - S6: the independent result review of `a7296bc9` returned ACCEPT-WITH-NITS. Nits N1–N5 are wording only and are applied at `17cef481`, which changes no label or headline. [Result review][resrev]
 - Owner acceptance at `17cef481`; then the addendum at `b35d62a9`.
 
-A normal merge commit makes the evidence review, the plan, the checkpoints, the verdict, the addendum and their order of commits reachable from `main`.
+The full review texts, from plan rev0 to S6, are kept in [REVIEWS.md][reviews]. A normal merge commit makes the evidence review, the plan, the checkpoints, the verdict, the addendum and their order of commits reachable from `main`.
 
 ## Verification status and remediation
 
@@ -94,6 +94,7 @@ The merge decision is recorded on the guiding pull request when given (§A.46 it
 [i1245]: https://github.com/amaybaum/incompleteness/issues/1245
 [i1014]: https://github.com/amaybaum/incompleteness/issues/1014
 [pr]: https://github.com/amaybaum/incompleteness/pull/1685
+[reviews]: REVIEWS.md
 [planrev]: https://github.com/amaybaum/incompleteness/pull/1685#issuecomment-7285906526
 [resrev]: https://github.com/amaybaum/incompleteness/pull/1685#issuecomment-7287123774
 [lift]: https://github.com/amaybaum/incompleteness/issues/873#issuecomment-7285834372
