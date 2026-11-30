@@ -1,16 +1,18 @@
-# #873 G3 coupling target: scoping plan (rev1)
+# #873 G3 coupling target: scoping plan (rev2)
 
 - **Stage.** Plan for independent acceptance. No argument, derivation or computation has been made.
   Execution requires separate owner approval after that acceptance.
 - **Revision.** rev1 applies the independent plan review of rev0 (verdict REVISE; rev0 at `4b7851da`),
-  its required changes R1–R13 and nits N1–N6. RESPONSE.md maps each item to its change. Nothing else
-  is changed.
+  its required changes R1–R13 and nits N1–N6. RESPONSE.md maps each item to its change. rev2 applies
+  the six non-blocking nits of the re-review of rev1 (verdict ACCEPT-WITH-NITS; rev1 at `3194788d`):
+  rule 3's class condition, the scope of REFORMULATION-ONLY, the steelman replacement, productivity
+  item (ii), the concurrency check and the τ_K row. Nothing else is changed.
 - **Authorization.** Bounded planning only. Owner `amaybaum`, #873 comment 7275949448
   (2026-11-30T10:41:43Z), quoted in EVIDENCE.md §0: "Approved: bounded planning for G3 (#873) …
   Execution requires separate approval." and "Both plans require independent acceptance before
   execution. Respect the applicable concurrency limits and maintain separate branches and artifacts."
 - **Pin.** `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Evidence labels E1–E20, N1–N7 and the
-  literature keys are those of EVIDENCE.md rev1.
+  literature keys are those of EVIDENCE.md rev2.
 - **Home and branch.** `verification/programmes/gravity/g3-scope-873-20261130/` on
   `research/g3-scope-873-20261130` (#873 c.7275949448; §A.36), with one guiding draft pull request
   linked to #873 (§A.43).
@@ -75,7 +77,7 @@ an item whose definition contains an 𝓘 item counts as that 𝓘 item.
 | The designated cosmological partition and trace-out | Uses "a supplied classical spacetime metric to define its causal partition" (GR:342, :346–:348) | The supplied metric is a kinematic input. It counts as 𝓘3 wherever T_r's output depends on that metric's dynamics, or on H as set by the Friedmann equation |
 | Visible law T, its fixed-basis representation (E4) | Main §3.4 | None. Universal (C-UNIV) |
 | Ω_eff modulo its offset (E1, E2) | Main §3.2; a frequency | None as a frequency. Its conversion to energy uses a_* = ħ: 𝓘2 if ħ is taken from the calibration, class E if ħ is taken as measured |
-| τ_K = 2πc/κ | GR:62–:66, :78; κ of the supplied horizon, under H-spectrum or H-slope | No first law. The supplied horizon geometry (row 2) |
+| τ_K = 2πc/κ | GR:62–:66, :78; κ of the supplied horizon, under H-spectrum or H-slope. κ is defined for a Killing horizon, here exact de Sitter (GR:56); off de Sitter its value is not fixed on `main` | No first law. The supplied horizon geometry (row 2) |
 | β_E = ∂s_H/∂E | GR:58, :78; uses dE = c²κ dA/(8πG) | 𝓘2 |
 | T_cl | GR:98–:100; uses the first law | 𝓘2 |
 | ε, l_p relation, the framework's own G (ε = 2√σ l_p) | GR:78–:90, :699 | 𝓘2, through the calibration ħ = τ_K/β_E |
@@ -315,11 +317,12 @@ IMPORT-DEPENDENT.
    rule, its Q_out, the §A.24 level of comparison, the P4 band and every named condition, E3-VOL
    included.
 3. **INCONCLUSIVE** if some route could still become NATIVE and PREDICTIVE: its strip flag is NATIVE or
-   UNDECIDED, no R criterion holds, and its class or its strip flag is UNDECIDED. The verdict names the
-   step.
+   UNDECIDED, its class is PREDICTIVE or UNDECIDED, and its class or its strip flag is UNDECIDED. The
+   verdict names the step.
 4. **REFORMULATION-ONLY** if some route has strip flag NATIVE or UNDECIDED and class REFORMULATION or
-   NON-PREDICTIVE. The verdict names, for each such route, which R criterion holds or which P item
-   fails.
+   NON-PREDICTIVE. The outcome covers both classes: its name is the owner's, and it is printed with the
+   class of each such route. The verdict names, for each such route, which R criterion holds or which P
+   item fails.
 5. **NOT-FORMULABLE-WITHOUT-IMPORT** otherwise: every route is IMPORT-DEPENDENT. The verdict names each
    route's earliest import and is stated for the T_r written for R-A to R-F at the pin.
 
@@ -338,10 +341,12 @@ TARGET-STATED outcome would be unexpected and gets the pressure test.
 
 **Before execution starts.**
 - The owner's explicit lift for execution (OQ-1) and execution approval are recorded.
-- **Concurrency check.** The writer reads the latest owner concurrency record (at the pin: "at most
-  three research lanes run at once, excluding A1", #873 c.7123396974; the cap of four scientific
-  successors at #1169 c.7078857457; and any later record), counts the active lanes, and starts only if
-  the limit allows. The count and the records read are stated in REPORT's header.
+- **Concurrency check.** The writer reads the owner concurrency records (at the pin: "at most three
+  research lanes run at once, excluding A1", #873 c.7123396974; the cap of four scientific successors
+  at #1169 c.7078857457; and any later record; the latest read for this plan is #914 c.7270338427,
+  2026-11-30T06:08:07Z, "Respect the existing concurrency limits"), counts the active lanes, and starts
+  only if both limits pass. Where records conflict, the latest governs. The count and the records read
+  are stated in REPORT's header.
 - The re-pin clause of §3 is checked.
 
 **Procedure.**
@@ -359,7 +364,7 @@ TARGET-STATED outcome would be unexpected and gets the pressure test.
 **Productivity test (§A.31, fixed now).** The unit is a gem iff it yields at least one of:
 - (i) TARGET-STATED;
 - (ii) an earliest-import map in which at least one route's earliest import, or a definition-level
-  import (§1 table), is not already stated in E8–E11 or N1–N4;
+  import, is not already stated in E8–E11, N1–N4 or the §1 vocabulary table of this plan;
 - (iii) a route classed differently from what N1–N4 imply, with the reason;
 - (iv) a hidden assumption exposed in an existing statement on `main`.
 
@@ -370,8 +375,9 @@ propagated. The preregistered classifier itself does not count as a gem.
 at least two alternative statements per route, with the reason T_r dominates them (fewer imports, a
 Q_out the alternatives lack), and applies the classifier to the alternatives as well. A negative route
 label (REFORMULATION, NON-PREDICTIVE, IMPORT-DEPENDENT) stands only if every recorded alternative is
-also negative. A positive label gets the pressure test: the writer searches T_r's premises and
-definitions for a hidden choice that moves Q_out.
+also negative. If an alternative is positive (NATIVE and PREDICTIVE), it replaces T_r as the route's
+statement and goes to the pressure test. A positive label gets the pressure test: the writer searches
+T_r's premises and definitions for a hidden choice that moves Q_out.
 
 **Bounded, paper-only scope.** One REPORT.md in the unit directory. Paper reading and hand-checkable
 algebra only: no computation, no script, no Lean, no manuscript, registry or Issue-block edit, no

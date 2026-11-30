@@ -1,4 +1,4 @@
-# #873 G3 coupling target: scoping evidence review (rev1)
+# #873 G3 coupling target: scoping evidence review (rev2)
 
 ## 0. Status, pin, scope
 
@@ -15,7 +15,9 @@
   here. Nothing is adopted, and no manuscript, Lean, registry or premise change is proposed.
 - **Revision.** rev1 applies the independent plan review of rev0 (verdict REVISE; rev0 at
   `4b7851da`): R7 (N7), R11 (§4), R12 (§0, §7) and nits N1, N2, N3 (§5), N4 (§5) and N6 (E13).
-  RESPONSE.md maps each item to its change. The pin, hashes and E-items are otherwise unchanged.
+  RESPONSE.md maps each item to its change. The pin, hashes and E-items are otherwise unchanged. rev2
+  changes only this revision label, to accompany PLAN.md rev2 (re-review of rev1 at `3194788d`,
+  ACCEPT-WITH-NITS, nits in PLAN.md only).
 - **Pin.** `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102` (2026-11-30). Every repository line
   number below is at this pin. SHA-256 at the pin:
   - `papers/GR.md`: `141818e5ebf9aa6ba78721beb9b1aadc0c8976261163e7592ade7885b4551182`;
