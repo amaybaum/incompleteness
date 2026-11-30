@@ -1,0 +1,14 @@
+PASS K-L(a) the 16 deterministic local tables have CHSH in {-2, 2}; max |CHSH| = 2 : values [Fraction(-2, 1), Fraction(2, 1)]
+PASS PR-DEF the PR box has uniform marginals for every (x,y) and CHSH = 4
+PASS K-PR with one PR box and one bit Bob reads either of Alice's two bits: I(a_0:beta|K=0) = I(a_1:beta|K=1) = 1, IC sum 2 > m = 1
+PASS K-PR-NTCC PR boxes compute the 3-bit inner product with one bit on all 64 inputs; no deterministic one-bit one-way protocol computes the 2-bit inner product
+PASS K-PR-NANLC classical deterministic optimum for nonlocal AND is 3/4; two PR boxes give success 1 : classical optimum 3/4
+PASS K-PR-ML the PR correlators give CHSH = 4 > 2 sqrt2 (16 > 8) and violate Masanes's inequality (asin sum 2 pi > pi)
+PASS K-TSI qubit correlators are (1,1,1,-1)/sqrt2 exactly; CHSH = 2 sqrt2; Masanes's inequality holds with equality : CHSH = 0+2*sqrt2
+PASS K-ISO E>1/sqrt2: an n with (2E^2)^n > 7/5 exists (ln2 < 7/10 certified), so IC is violated; E<=1/sqrt2: the box is a Tsirelson-white-noise mixture, hence quantum : E=3/4: n=3; E=4/5: n=2; E=1: n=1
+PASS K-TLM Masanes's arcsine inequality holds on all 16 local tables and on the Tsirelson correlators, fails on PR
+PASS K-OIPR phi and the four setting interventions are bijections of the 16 states; every (x,y) gives the PR box with uniform marginals; phi reads both setting registers
+PASS K-IMP D-IMP-B fires (a), (b), (c) on P-TUNE, P-LQM, P-LATE and stays silent on NS, LO and the K-TSI benchmark : P-TUNE:['a']; P-LQM:['b']; P-LATE:['c']; NS:[]; LO:[]; K-TSI-benchmark:[]
+PASS K-EMP S_P = 2 is REJECTED-EMPIRICAL on the decisive table; S_P = 2 sqrt2 is NOT-REJECTED (8 >= S_obs^2 for all) : cuts Storz et al. 2023: 10291/5000, Rosenfeld et al. 2017: 257/125, Hensen et al. 2015: 71/50
+PASS K-EMP-ALONE Hensen et al. alone would not discriminate S_P = 2 (cut 1.42 < 2)
+ck2_controls: ALL PASS
