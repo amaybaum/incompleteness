@@ -1,10 +1,10 @@
 # BSM-2 under #1059: evidence review for the plan
 
-**Standing.** Revision 0. Evidence review for a bounded paper-only planning unit under #1059, part (b).
+**Standing.** Revision 1 (answers the independent plan review of `9e26b9e6`, REVISE, items 1–11 and nits). Evidence review for a bounded paper-only planning unit under #1059, part (b).
 Planning authorized by the owner at #1059 comment 7280044403 (`amaybaum`, 2026-11-30T13:34:38Z);
 execution is not authorized and needs a separate owner approval. Writer: Claude. Branch
 `research/bsm2-1059-20261130`; directory `verification/programmes/oi-qm/reconstruction/bsm2-1059-20261130/`.
-Drafting snapshot `D`: `main` at `c0278589d29a0b6eede749cb48096f367d629add`. Every `file:line` below is at
+Drafting snapshot `D`: `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c`, the parent of the plan's first commit. Every `file:line` below is at
 `D` unless stated. Read-only: no computation, no enumeration, no Lean, no edit to any record, Issue or
 manuscript, and no premise adopted. P8 is not entered.
 
@@ -35,6 +35,8 @@ model review (#1431 c.7025386849, c.7025429258) and whose layer O-ACC2 and BSM-1
 | E13 | cenv-screen D1 R3: "entropy density is conserved by the native rule and is not lowered in weak limits" | [P-main] | `cenv-screen-20261127/PRESERVATION.md:75` |
 | E14 | Main's ledger: (iv) measure selection, "a standard but substantive epistemic postulate, not derived"; (v) hidden mixing, "the same open dynamical question as the typicality selection in (iv), one conditional wearing two hats"; (vii) A5; (xiv) measurement independence, "a posit about the initial condition, not derived". The measure as a realization datum | [Def] | `papers/Main.md:738`, `:60` |
 | E15 | Substratum: "whether such an incoming supply is excluded is not settled"; "the direction in which coarse-grained entropy increases rests on a low-entropy or product boundary condition, not on the rule" | [Def] / [P-main] | `papers/Substratum.md:58` |
+| E16 | Main's deterministic-bijection results and posits that a per-tick external noise would touch: ledger (xvi) composition, "the update over `t` ticks followed by `s` ticks being the update over `t+s`, so that the evolution is the iterate `φ^t` of one map"; the falsifiability statement, "the hidden sector is a classical substratum — a deterministic bijection"; Lemma (permutation unitarity); the readback lemma (accessible conditional memory from readback) and Lemma (fast bath erases readback); (C2) memory persistence and (C4) history readback, and the role of (C2)–(C4) | [Def] (xvi); [P-main] lemmas | `papers/Main.md:738` (xvi), `:732`, `:272`, `:175`, `:167`, `:76`, `:80`, `:182` |
+| E17 | NR-1 Lemma 2.1: under its hypotheses `F` is a bimeasurable bijection preserving Haar | [P-main] | `verification/audits/foundations/nr1-near-return-20261116/NR-1.md:148` |
 
 **Summary.** Within BSM-1's own noise class (additive, i.i.d. over sites and ticks, any non-degenerate
 `ν`, any slice), the universality question is already answered on `main` at the layer of E2: every
@@ -64,7 +66,9 @@ Haar.
 | G4 | Posit review: (iv) ranks first for weakest physical justification relative to load; scored S / Pa (weak) / A | #914 c.7279708462 (2026-11-30T13:20:42Z) |
 | G5 | Cross-thread opportunity, recorded and not started: H-PH, posit (iv) and posit (xiv) "might eventually be explained by a common physical principle. Sharing a classification does not establish that they share a physical origin" | #914 c.7279706105 (2026-11-30T13:20:36Z) |
 | G6 | P8 guidance: distinguish proving P8, refuting P8 and establishing convergence independently of P8; E-ENUM unauthorized; finite enumeration is not proof | #914 c.7280089613 (2026-11-30T13:36:30Z) |
-| G7 | Owner guidance on the Born rule, as quoted in the coordinating brief for this unit: "Justify why a particular probability law is physically selected, independently of its ability to reproduce quantum statistics." | No Issue record located at `D` (searched #1059 and every comment posted on 2026-11-30 under #914 and repository-wide). It must be recorded with author and time before any BSM-2 record lands (§A.42 item 7) |
+| G7 | Owner guidance on the Born rule: "Born-rule selection: Justify why a particular probability law is physically selected, independently of its ability to reproduce quantum statistics." The record states that it binds BSM-2 planning and authorizes no execution | #1059 c.7280438574 (`amaybaum`, 2026-11-30T13:50:18Z) |
+| G8 | Owner direction, as relayed by the coordinating session with the plan review: "Continue BSM-2 planning in parallel, emphasizing physical justification rather than mathematical selection alone." Execution remains unapproved | Owner `amaybaum`, 2026-11-30T13:57:22Z, recorded at #1059 c.7280840874 (§A.42 item 7) |
+| G9 | P8 execution status, as relayed by the coordinating session: literal P8 is refuted at `V = E` (Theorem R); the one-sided route P8⁺, which suffices for diffusivity of `F` at T, is undecided, and so is diffusivity | Owner acceptance of the P8 result recorded at #914 c.7280723092; report on draft PR #1675, off `main`; provenance only, not support |
 
 ## 4. Internal novelty search (§A.19)
 
@@ -92,9 +96,10 @@ cell of the plan. Entries marked "from memory" need their bibliographic record c
 | Source | Statement to be checked | Bears on |
 |---|---|---|
 | Y. Kifer, *Random Perturbations of Dynamical Systems*, Birkhäuser (1988) (as recorded in O-ACC2 `EVIDENCE.md:196`) | Zero-noise limits of stationary measures as a selection criterion; dependence or independence on the noise form | PM candidate M1; universality |
-| L.-S. Young, "What are SRB measures, and which dynamical systems have them?", J. Stat. Phys. 108 (2002) (from memory) | Stochastic stability as a physical-relevance criterion for invariant measures of deterministic systems | M1 |
+| L.-S. Young, "What are SRB measures, and which dynamical systems have them?", J. Stat. Phys. 108 (2002) 733–754, doi:10.1023/A:1019762724717 (bibliographic record confirmed through Crossref on 2026-11-30; content not read) | Stochastic stability as a physical-relevance criterion for invariant measures of deterministic systems | M1 |
 | S. Taati (2021); I. Marcovici, M. Sablik, S. Taati (2019) (as recorded in BSM-1 `EVIDENCE.md` §5) | Noisy reversible CA forget initial conditions; ergodicity of noisy CA by coupling, entropy and Fourier methods | NC-D1, NC-D2 |
 | A. Toom et al.; J. L. Lebowitz, C. Maes, E. R. Speer (pointers recorded in LAW-LIFT `REPORT.md:325-327`, not re-read) | Ergodicity of probabilistic cellular automata with independent site noise | NC-A to NC-C |
+| F. Ledrappier, "Un champ markovien peut être d'entropie nulle et mélangeant", C. R. Acad. Sci. Paris Sér. A 287 (1978) (from memory) | A mixing shift-invariant algebraic field on `𝔽₂^{ℤ²}` (Haar measure of a closed subgroup cut out by a local linear relation) | U-B candidate countercase |
 | S. Goldstein, J. L. Lebowitz, R. Tumulka, N. Zanghì, "Canonical typicality" (2006) (as recorded in BSM-1 `EVIDENCE.md` §5) | Quantum typicality statement | Countercontrol K-TGT only (a target, never support) |
 
 ## 6. Findings and conflicts with the record (no edit made)
@@ -110,13 +115,21 @@ cell of the plan. Entries marked "from memory" need their bibliographic record c
 3. **Name collision.** "H-IND" names BSM-1's freshness hypothesis (environment input independent of the
    past) and, separately, hypothesis H11 of the INTERVENE records (a procedure's kernel on degrees of
    freedom outside the carrier). BSM-2 writes "H-IND (BSM-1)" wherever ambiguity could arise.
-4. **Owner guidance G7 is unrecorded at `D`.** It binds this plan through the coordinating brief; a record
-   on an Issue, with author and time, is needed before landing.
+4. **Owner guidance G7 is recorded** at #1059 c.7280438574 (`amaybaum`, 2026-11-30T13:50:18Z) and binds
+   this plan. G8 is recorded at #1059 c.7280840874.
 5. **Off-`main` support.** F1 to F4 are on branches; RECFORM-2's PR #1673 is open. Any BSM-2 result that
    preserves or uses them cites support off `main` (§A.42 item 8); PLAN §15 states how the gap closes.
 6. **AW-PASS-1 versus SF-1.** AW-PASS-1 states that a Haar route and a record route "need different laws";
    F1 reformulates the record resource as Haar conditioned on a macrostate event. These are compatible
    readings (two laws, or one law and a conditioning event), and neither is established as the
    physically correct one. The plan poses the question (PLAN §6) and assumes neither.
-7. **R1-INF header.** Its status line still asks for a delta review (as BSM-1 `EVIDENCE.md` row E8 notes);
+7. **External noise retracts (xvi).** Per-tick noise from outside the substratum (reading E-ext) makes the
+   evolution a random composition rather than the iterate `φ^t` of one map, retracting ledger (xvi) and
+   putting at risk Main's deterministic-bijection results (E16). Under E-ext, H-P4 is a Layer-0 revision.
+8. **E-int needs per-site hidden degrees of freedom for bulk noise.** Under nearest-neighbour A5, a spatial
+   complement of a region couples to it only at its boundary, so the induced noise has `ζ̂(a) = 1` for every
+   `a` supported in the interior and Q-N2's sufficient condition fails. Bulk per-site noise needs a hidden
+   degree of freedom at each site; fresh noise from such a sector is in tension with (C2) memory persistence
+   and the readback lemma (E16).
+9. **R1-INF header.** Its status line still asks for a delta review (as BSM-1 `EVIDENCE.md` row E8 notes);
    unchanged here.
