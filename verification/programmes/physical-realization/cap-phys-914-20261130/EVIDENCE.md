@@ -1,8 +1,9 @@
-# CAP-PHYS under #914: evidence review for the plan (rev 0)
+# CAP-PHYS under #914: evidence review for the plan (rev 1)
 
 ## Status
 
-- **What this is.** The evidence behind PLAN.md (same directory, rev 0): the authorization, what Main states about observer capacity, the companion and kernel statements, the whole-corpus search (§A.19), the E3 boundary, the literature to be read, and the trace of off-`main` references (§A.42 item 8).
+- **Revision.** rev 1 answers the independent review of rev 0 (commit `348bb846`, verdict REVISE). It adds Main:226 and Main:770 to §2, the versus conflict to §3.3, and cites decision N's existing entry in §7; nothing else changes.
+- **What this is.** The evidence behind PLAN.md (same directory, rev 1): the authorization, what Main states about observer capacity, the companion and kernel statements, the whole-corpus search (§A.19), the E3 boundary, the literature to be read, and the trace of off-`main` references (§A.42 item 8).
 - **What it is not.** It contains no argument and no result. The readings in §2.2 are starting points for Stage 1 and are not classifications.
 - **Evidence level.** Model-written. Read-only reading of the repository at the pin and of GitHub records; no computation, Lean build or test was run. Literature in §5 is listed from memory and has not been read first-hand for this unit.
 - **Pin.** `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c`. Line numbers are at this commit.
@@ -38,20 +39,23 @@ The same record, item 4: "Maintain the five-lane execution cap. Planning remains
 - **Characterization theorem (Main:548).** "*Let $\mathcal{S}$ be a time-homogeneous stochastic process on a finite configuration space $\mathcal{C}_V$ with $|\mathcal{C}_V| \geq 2$.*" Its condition (iii) (Main:554): "For some accessible order $k$ and every finite accessible horizon $K \geq k+1$, $\mathcal{S}$ arises from marginalizing a deterministic bijection on $\mathcal{C}_V \times \mathcal{C}_H$ — the hidden space may grow with the horizon".
 - **Finite-horizon equivalence (Main:558).** "*Fix a finite visible alphabet and a finite accessible horizon $K$.*"
 - **Abstract (Main:20).** "for fixed finite dimension, instrument menu, horizon, and accuracy $\varepsilon$, one finite OI construction reproduces the whole corresponding quantum experimental envelope to that accuracy."
+- **Horizon-scale application (Main:226).** "for a visible sector bounded by the cosmological horizon, of radius $L_H$, and an assumed discreteness scale $\epsilon$ of the order of the Planck length $l_p$, the number of distinguishable positions is $(L_H/\epsilon)^3 \sim 10^{183}$, so that $\ln|\mathcal{C}_V| \sim 10^{183}$". The same paragraph: "Lemma 1 fixes the visible configuration space as finite, and the Barandes correspondence as applied here produces an emergent Hilbert space of finite dimension."
+- **Laboratory scale (Main:770).** "The de Sitter thermal scale ... motivates a Hubble-order estimate. Its relation to a laboratory partition's effective mixing time and readback remains open."
 - **Distinct quantities, out of scope.** (C3) and the per-process capacity bound concern $|\mathcal C_H|$ (Main:524–532). The classical-dimension obstruction concerns an ontic carrier of $N$ configurations (Main:570).
 
 ### 2.2 Starting reading for Stage 1 (not a classification)
 
-| Consumer | Location | Quantifier feature in the text | Form to be checked first |
-|---|---|---|---|
-| Definition, Lemma 1 | Main:42, :48 | One observer; "finitely many distinguishable internal states" | K-IND |
-| §4.3 "uniform capacity bound" | Main:714 | Contrasts each occurrence with the set of possible states at the locus | K-IND against K-OCC |
-| Stochastic-inverse lemma, readback lemma | Main:135, :175; Main:62 | Use only Lemma 1's finiteness | K-IND; Stage 1 checks quantifiers over time |
-| Finite-horizon equivalence | Main:558 | One alphabet for one finite horizon | K-IND for that horizon |
-| Characterization theorem | Main:548, :554 | One finite $\mathcal C_V$ for a process over all times, and every finite horizon $K \ge k+1$ | U-T |
-| Experimental envelope | Main:20 and its §3.4 source | Per fixed dimension, instrument menu, horizon and accuracy | K-IND per protocol; whether U-P is used |
-| Ledger consumer statement | Main:738 | "consumed throughout §2–§3" | Stage 1 enumerates |
-| Any statement quantifying over observers | none located in the reading for this plan | — | U-O: Stage 1 searches |
+| Consumer | Location | Quantifier feature in the text | Form to be checked first | Scale or class of $V$ in the text |
+|---|---|---|---|---|
+| Definition, Lemma 1 | Main:42, :48 | One observer; "finitely many distinguishable internal states" | K-IND | any observer |
+| §4.3 "uniform capacity bound" | Main:714 | Contrasts each occurrence with the set of possible states at the locus | K-IND against K-OCC | any locus |
+| Stochastic-inverse lemma, readback lemma | Main:135, :175; Main:62 | Use only Lemma 1's finiteness | K-IND; Stage 1 checks quantifiers over time | any |
+| Finite-horizon equivalence | Main:558 | One alphabet for one finite horizon | K-IND for that horizon | any |
+| Characterization theorem | Main:548, :554 | One finite $\mathcal C_V$ for a process over all times, and every finite horizon $K \ge k+1$ | U-T | any |
+| Experimental envelope | Main:20 and its §3.4 source | Per fixed dimension, instrument menu, horizon and accuracy | K-IND per protocol; whether U-P is used | quantum experiments of fixed dimension and instrument menu |
+| Horizon-scale count | Main:226 | Lemma 1 applied to a visible sector bounded by the cosmological horizon, with $\epsilon \sim l_p$; also the finite-dimensional emergent Hilbert space | K-IND at horizon scale; the criterion (distinguishable positions) | cosmological horizon; the range of $V$ in Main runs from laboratory partitions (Main:770) to this scale |
+| Ledger consumer statement | Main:738 | "consumed throughout §2–§3" | Stage 1 enumerates | — |
+| Any statement quantifying over observers | none located in the reading for this plan | — | U-O: Stage 1 searches | — |
 
 ## 3. Companion, book and kernel statements
 
@@ -72,11 +76,13 @@ The same record, item 4: "Maintain the five-lane execution cap. Planning remains
 - `book/appendix-c-objections.md:106`: the Bekenstein entropy bound, "read as a dimension cutoff (input E3 of Chapter 2 §2.4), limits the visible sector and the boundary layer at the cosmological horizon to at most $e^{S_{\text{dS}}}$ effectively distinguishable states"; :108 on what the bound constrains.
 - `book/ch14-quantum-computing.md:144`: the Bekenstein–Hawking bound "limits the information content of any region".
 
+- The versus conflict: decision N (#1245 comment 7276768866) records as unresolved "the conflict between the visible-configuration count, `ln|C_V| ~ 10^183` under Main ledger items (viii) and (xiii), and the E3 bound `A/4 ~ 10^122`". The visible side is Main:226 (§2.1); Computation:124 states the same order, "$\sim 2 \times 10^{183}$ at the absolute horizon scale", for its operation budget.
+
 These relate visible capacity to a horizon or area bound and so fall under PLAN §10.
 
 ### 3.4 Kernel (on `main`)
 
-`verification/lean-mathlib/OIBridge/Finiteness.lean`: `finite_of_boundary_modes` (:66), `card_le_prod_boundary` (:74), `card_le_pow` (:83), `modes_must_be_finite` (:104), `card_cells_le` (:121), `cells_need_positive_floor` (:134), `finiteness` (:153). They prove the implication from finitely many boundary modes, each with finitely many settings and an injective read, to a finite $\mathcal C_V$ with an explicit bound; and two countercontrols: finitely many settings per mode without finitely many modes, and a region without a positive cell floor, give no finite bound. They are PLAN controls C-5 and C-6. The census lists the module among supporting results of the Main §3.4 family (`verification/lean-manuscript-census.json:150`).
+`verification/lean-mathlib/OIBridge/Finiteness.lean`: `finite_of_boundary_modes` (:66), `card_le_prod_boundary` (:74), `card_le_pow` (:83), `modes_must_be_finite` (:104), `card_cells_le` (:121), `cells_need_positive_floor` (:134), `finiteness` (:153). They prove the implication from finitely many boundary modes, each with finitely many settings and an injective read, to a finite $\mathcal C_V$ with an explicit bound; and two countercontrols: finitely many settings per mode without finitely many modes, and a region without a positive cell floor, give no finite bound. Their statements, not the module's header comment, are used in PLAN controls C-5 and C-6. The census lists the module among supporting results of the Main §3.4 family (`verification/lean-manuscript-census.json:150`).
 
 ## 4. Prior record and novelty check (§A.19)
 
@@ -121,17 +127,18 @@ Each is recorded in the report with the level at which it was read (abstract, se
 | Reference | Kind | Claim it is attached to | Classification |
 |---|---|---|---|
 | #914 comment 7280802292 | Issue comment | The authorization (EVIDENCE §1) | Provenance; quoted with author and time (§A.42 item 7) |
-| #1245 comment 7276768866 | Issue comment | Decision N, which fixes the E3 boundary (PLAN §10) | Provenance; CAP-PHYS uses no content of the E3 records as support |
+| #1245 comment 7276768866 | Issue comment | Decision N and its definition of the versus conflict, which fix the E3 boundary (PLAN §10) | Provenance for scope: the plan quotes it to name what is excluded, and no CAP-PHYS claim rests on it; the visible side of the conflict is quoted from Main:226 on `main` |
 | E3-VOL plan and Stage 0′ memo, commit `572f5f79b9054d95bccd9b75c9eff9b0ef5fd2da` on `research/e3-vol-1245-20261130`, `verification/programmes/gravity/e3-vol-1245-20261130/` | Commit off `main` | Scoping of E3 away from CAP-PHYS | Provenance; no CAP-PHYS claim uses its content |
 | #914 comment 7279708462 (retrospective posit review) | Issue comment | Context for the load of (xv) | Provenance; the load is stated from Main:738 itself |
 | RECFORM-2 plan, commit `6796a9c360996a577eae4396797f90a84dc192f2` on `research/recform2-914-20261130` | Commit off `main` | The format of the support-level scoring | Provenance; the scales of PLAN §5 are stated in full in the plan |
+| Plan rev 0, commit `348bb84600974f58f594fa4f182c7b844892c19a` on `research/cap-phys-914-20261130` | Commit off `main` | The revision history of this plan | Provenance |
 | #1676 (merge `c5f36e50`), #1669 (merge `1e9d28dc`) | Merged pull requests | Ledger (xv) text; the E3-VOL closeout corrections | Support on `main` (the pin contains both) |
 
 No claim of the plan rests on content off `main`. The execution's report repeats this trace for its own references.
 
 ## 7. Observations recorded, not assessed
 
-These were met while reading. They are outside the plan's scope and are reported to the owner without assessment.
+These were met while reading. They are outside the plan's scope and are not assessed.
 
-- The header comment of `verification/lean-mathlib/OIBridge/Finiteness.lean` (lines 1–30) describes `[Finite Mode]` as "exactly where the finite-area boundary and the holographic entropy bound enter" and quotes a Lemma 1 text with "independent support comes from holographic entropy bounds". Main:48 calls holographic bounds a motivation for a separate hypothesis, and Main:714 states that they are not premises of finite representatives.
+- Already recorded by decision N (#1245 comment 7276768866: "Finiteness.lean docstring: recorded in the Stage 2 inventory; no modification authorized"): the header comment of `verification/lean-mathlib/OIBridge/Finiteness.lean` (lines 1–30) describes `[Finite Mode]` as "exactly where the finite-area boundary and the holographic entropy bound enter" and quotes a Lemma 1 text with "independent support comes from holographic entropy bounds". Main:48 calls holographic bounds a motivation for a separate hypothesis, and Main:714 states that they are not premises of finite representatives.
 - `book/ch18-beyond.md:168` states that the Bekenstein–Hawking entropy bounds "the capacity of the visible sector". Its relation to decision N and to Main:714 is not assessed here (PLAN §10).
