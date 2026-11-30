@@ -1,6 +1,8 @@
-# COMP-IFACE-1 under OI-COMP-1 (#1220): evidence review for the plan
+# COMP-IFACE-1 under OI-COMP-1 (#1220): evidence review for the plan (rev 1)
 
-**Standing.** This is the evidence review beside `PLAN.md`. It is paper-only, it makes no argument and it runs no computation. It records what the plan may cite, where each source is, and how strongly that source supports what it says. It is a drafting-agent record and has had no independent review. Nothing in it is established on `main` (§A.46 item 1).
+**Standing.** This is the evidence review beside `PLAN.md`. It is paper-only, it makes no argument and it runs no computation. It records what the plan may cite, where each source is, and how strongly that source supports what it says. It is a drafting-agent record. Nothing in it is established on `main` (§A.46 item 1).
+
+**Revision.** Rev 1 answers the independent plan review of rev 0 at `202617db`, which returned REVISE (R1–R9 and nits 1–7). `RESPONSE.md` maps each item to its change. The evidence changes are in E1, E3.1, E3.3, E3.4, E3.6, E5.2, E7 and E8, plus the new E3.8.
 
 - **Pin.** `main` = `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Every `file:line` below is read at this pin. The execution re-pins to its own drafting snapshot and records any difference in a cited passage.
 - **Read method.** Read-only. Repository content was read with `git show` and `git grep`, and GitHub content through the REST API, on 2026-11-30.
@@ -31,7 +33,7 @@
   - *Readiness:* "blocked: current A1 retirement research pause and owner decision to resume".
   - *Authorization:* "not authorized while the A1 retirement research pause applies".
   - *Writer:* "No designated writer since the ownership reset".
-- **This brief's authorization.** Owner `amaybaum`, 2026-11-30, quoted verbatim in the brief: "Approved: resume bounded planning for OI-COMP-1 (#1220). Execution requires separate approval. … No further research expansion is authorized for now." The brief relays it. No GitHub record with author and time was found in #1220 at the time of reading. See finding F2.
+- **This unit's authorization.** #1220 comment 7276162382 (owner `amaybaum`, 2026-11-30T10:50:52Z), "Planning authorization record (2026-11-30)". It quotes the owner's approval verbatim, beginning "Approved: resume bounded planning for OI-COMP-1 (#1220). Execution requires separate approval." and ending "No further research expansion is authorized for now." Its scope reads: "The COMP-IFACE-1 plan … Planning only: an evidence review and plan, its independent plan review and revisions. No argument, computation, manuscript change or premise adoption; execution needs a separate owner approval." The comment was posted before the rev 0 plan commit. See finding F2.
 
 ## E2. Locating the "existing accepted planning results"
 
@@ -52,10 +54,16 @@
 
 ### E3.1 Anchor objects
 
-- **Rule and carrier.** The second-order update `x(t+1) = F(x(t)) − x(t−1)` ([P-main] Main ledger item (xiii), Main:738). The linear form is at Main:298, `u'_x = Σ_{z∼x} u_z + v_x`, `v'_x = u_x`. The SM forms are at SM:296, :298, as RECFORM's plan cites them.
+- **Rule and carrier.** The second-order update `x(t+1) = F(x(t)) − x(t−1)` ([P-main] Main ledger item (xiii), Main:738). The linear form is at Main:298: `u'_x = Σ_{z∼x} u_z + v_x`, `v'_x = u_x`. RECFORM uses the SM form `φ(X, Y) = (Y, AY − X)` with `A = α Σ_j (T_j + T_j⁻¹)` (SM:296, :298). At `(q, α, d) = (2, 1, 3)` the two coincide: over ℤ/2, `−X = X`, so `AY − X = AY + X`, which is Main:298 with `u = Y` and `v = X`.
+- **Manuscript members of the family.** UNIV-1 §Node 1 (PR #1432 summary; `univ-1-20261119/RESULT.md`) lists three members:
+  - the Main §3.2 linear rule at `q = 2`;
+  - the SM §4.2 exact linear rule over ℤ/q;
+  - the SM §4.2 rounded rule `⌊(Σ_nn x + 1)/3⌋ − x(t−1) mod q`, measured at `q = 2^16` (UNIV-1's Q).
 - **Finite scope.** The bijective representative is defined for finite systems only (Main:62). Total finiteness is a posit (§A.29; Main ledger).
 - **Causal cone.** Main:370, the coupling-graph causal cone.
-- **Stated interventions.** These are "its finite bijective read-write dynamics and the phase intervention" (Main:82). [K] `bijectiveOperator_supplied`, `phaseOperator_supplied` and `readWriteOperator_supplied` (OIBridge/StructuralClosure.lean:312 ff.) place them in the monomial `substratumClass`. [K] `obs_dynamics_avail` (OIBridge/SubstratumInterfaceAudit.lean:790) and its inverse make φ and φ⁻¹ available in the observer theory. [K] `obsTheory_rule_independent` (:780) states that this observer theory does not depend on the rule.
+- **Stated interventions.** Main:82 states them as "its finite bijective read-write dynamics and the phase intervention". [K] `bijectiveOperator_supplied`, `phaseOperator_supplied` and `readWriteOperator_supplied` (OIBridge/StructuralClosure.lean:312, :315, :318) place them in the monomial `substratumClass` (`def substratumClass`, :162: `IsMonomial K`).
+- **φ and φ⁻¹.** These are not in Main:82's text. They are made available in the kernel's observer theory by [K] `obs_dynamics_avail` and `obs_dynamics_inv_avail` (OIBridge/SubstratumInterfaceAudit.lean:790, :795).
+- **The observer theory.** [K] `obsTheory_eq_permTheory` (:775) gives `obsTheory 𝒮 = permTheory 𝒮.Conf`. This is the sourced permutation theory on the configuration space, and it is a different theory from `genTheory substratumClass`. [K] `obsTheory_rule_independent` (:780) states that it does not depend on the rule. [K] `obsTheory_nonnegBounded` (OIBridge/FrozenSourcing.lean:84) shows it is nonnegativity-bounded for every finite substratum.
 
 ### E3.2 Input preparation
 
@@ -73,6 +81,7 @@
 | Source | Layer | What it supports |
 |---|---|---|
 | `substratumGen_not_control` (StructuralClosure.lean:330) | [K] | On `Fin 2`, the theory generated by `substratumClass` lacks `HasCompositeUnitaryControl`. The rotation `rot` is not available, because monomial realizations preserve the diagonal. Main:82 and :788 carry this result |
+| `preservesDiag_conj_of_monomial` (OIBridge/SubstratumInterface.lean:101); `preservesDiag_sum` (OIBridge/DiagonalTheory.lean:84); `rot_not_preservesDiag` (DiagonalTheory.lean:381) | [K] | The first two hold for every finite `S`: conjugation by a monomial matrix preserves the diagonal, and so does a sum of diagonal-preserving maps. The third holds on `Fin 2`. These are the ingredients of `substratumGen_not_control`'s proof (StructuralClosure.lean:338), and the ingredients of the transfer that PLAN K4a writes out |
 | `permTheory_phase_ceiling` (FrozenSourcing.lean:106); `permTheory_dense_ceiling` (:187) | [K] | #914 rows 8 and 9, status I: no phase source from the stated access, and no dense control |
 | `flow_endpoint_refuted` (FlowEndpoint.lean:149) | [K] | #914 row 11, status I |
 | `not_layerFlowExecutable_of_preservesDiag` (LiftSource) | [K] | #914 row 12, status "I (L3 open)" |
@@ -81,7 +90,7 @@
 | Operational-reconstruction route, Main:364 | [P-main] | "a classification conditional on the five completion conditions, not an independent derivation". The classical action-labelled comb (permutation instruments) is constructed |
 | `round-comp-1-composite-interface/result.md` | [R-main], V3 round | Composite laws L1–L11 over a pre-composite. Local tomography is its one premise field. This is an interface typing, not a sourced native composite operation |
 | `composition-access-20261024/REPORT.md` | [R-main] | "a conditional composition statement; it does not claim that the native lattice meets its hypotheses" |
-| `univ-1-20261119/RESULT.md`; `univ-2-20261120/RESULT.md`; `meas-q-20261120/RESULT.md` | [R-main], ACCEPT WITH NITS | The linear members are not universal (Theorem L). For the rounded q = 2¹⁶ rule, universality is undecided: no controlled turn was found within the bounds, and a conditional confinement theorem holds (MQ1–MQ3). Classical-computational universality of the native rule is therefore open (#1461) |
+| `univ-1-20261119/RESULT.md`; `univ-2-20261120/RESULT.md`; `meas-q-20261120/RESULT.md` | [R-main], ACCEPT WITH NITS | For the linear members with `q` a prime power, "Theorem L [W]" (UNIV-1:154, a written proof, reviewed but not kernel-checked) shows they are not universal in Definition U. For the rounded `q = 2^16` rule, universality is undecided: no controlled turn was found within the bounds, and a conditional confinement theorem holds (MQ1–MQ3). MEAS-Q reports formal delivery and preparation successes under supplied resources, distinguished from physical success. Classical-computational universality of the native rule is therefore open (#1461) |
 
 ### E3.4 Adaptivity
 
@@ -99,7 +108,8 @@
 
 ### E3.6 Error model
 
-- Main:578. With exact arithmetic the grid is the only error source, `K(|O_max|−1)/G` in total variation. At finite `b` bits, "the bound on the realized outcome law of the clipped and normalized simulator … remains open". This is #945's finding: the negativity-ledger step at Main:556 fails, with exact counterexamples recorded in #945.
+- Main:578. With exact arithmetic the grid is the only error source, `K(|O_max|−1)/G` in total variation. At finite `b` bits, "the bound on the realized outcome law of the clipped and normalized simulator … remains open". Main:588 states the instrument-level Rounding Lemma for the fixed-point dyadic model.
+- #945 attributes the open finite-`b` bound to a failed negativity-ledger step and gives exact counterexamples. #945 locates that step at "Main.md:556" in its own line numbering. At the pin, Main:556 is a transition sentence, so the step is cited here as #945's finding and located at the pin through Main:578 and :588.
 - #1216 (Foundational). The approximation unit 1 r4b and unit 2 r3 are on `main` (`verification/programmes/oi-qm/approximation/unit1/STATUS.md`, `unit2/REPORT-r3.md`). They supply the reviewed precision, error-accumulation and composition obligations that #1220 c.6748674546 asks the ledger to reuse.
 - No native noise model or fault-tolerance mechanism is sourced on `main`. RECFORM's `N_ε` is a test model in its plan ([OFF]).
 
@@ -108,6 +118,13 @@
 - `papers/Computation.md:106`, the conditional BQP model theorem. It **assumes** "a uniform efficient encoding …; efficient state preparation and control; a clock model; efficient measurement; explicit precision accounting; noise assumptions …; and operational closure", and states "CPTP representability of the visible dynamics implies none of the model hypotheses". The status line at :21 reads: "Whether OI dynamics supplies that model is open". So every component of that model is a model hypothesis. #1639 records that the abstract's P vs NP claim is stronger than the body. This unit does not touch that.
 - Main:576–578: the grid size `G ≥ 2K(|O_max|−1)/ε` and the hidden-capacity terms of the realization. These are costs of realizing **supplied** data.
 - NATPREP-1 node 4, UNIV-1 node 4 (light-cone base `16(|B_T|+|B_{T−1}|)` bits) and PREP-MIN (`prep-min-exact-t2-20261110`, `prep-min-robustness-1pct-20261110`; metric `D_2` in bits, #1169 c.6768774955) give preparation-cost figures for their own scoped classes.
+
+### E3.8 Where the problem instance enters, in existing records
+
+- **Main:576.** The experiment, including ρ₀ and the instruments, is supplied as data.
+- **NATIVE-APPARATUS-SRC-1.** For the SM ring, it names the missing ingredient as a producer of both a "ready input resource" and a "selectable request". It does not separate the two.
+- **RECFORM rev 2, §2 P.** It scores readiness above Haar for a write: excess, operativeness and origin label. That is the object the "ready input resource" denotes when the resource is used for writing.
+- **No record on `main` fixes an instance-input criterion common to every computational model.** PLAN §2.2 fixes one now (criterion IS).
 
 ## E4. #914 rows (body read 2026-11-30)
 
@@ -130,17 +147,35 @@
 - **Finding E6 (tension to trace).** Main does not state (G), or the identification of the physical observer theory with `obsTheory`, as a premise.
 - **Use here.** R-int bears on branch availability only. It supplies no executing controller. This unit cites it as provenance and does not use it as a source.
 
-### E5.2 RECFORM (#914), `70dde941`, revised at `1c1b3e4f` on `research/recform-914-20261130`
+### E5.2 RECFORM (#914), rev 2 at `4b400a70` on `research/recform-914-20261130` (rev 0 `70dde941`, rev 1 `1c1b3e4f`)
 
-- **Revision in progress.** Rev 1 answers a REVISE plan review and awaits plan acceptance.
-- **What it decides** (rev 1 §2). For a closed list of target-independent initial laws, the unchanged native rule is scored on:
+- **Standing.** Rev 2 answers a re-review that accepted rev 1 except for three items and four nits. It awaits plan acceptance, and its execution may start soon. Its authorization record is #914 c.7275947983. Its decision lines (§7) keep rev 1's numbering, 1–9.
+- **Rev 2 changes this plan relies on.**
+  - R is now Rd1–Rd4, with a fixed-tick interventional test through the register.
+  - N conditions on attempts `A_{c−1}`, never on success.
+  - W3 declares an outside window `R_X`.
+  - The `μ(¬Rdy) = 0` convention makes `Rdy` non-operative.
+  - Routing row B is widened.
+  - §8 discloses a bias toward NO-RECORD.
+- **What it decides** (rev 2 §2). For a closed list of target-independent initial laws, the unchanged native rule is scored on:
   - P, resource production, with origin labels ABSENT, MAINTAINED, PRODUCED or INHERITED;
   - W, write;
   - H, retention, with persistence time `τ_g` and its class;
   - R, read (mathematical possibility only);
   - N, renewal (RENEW-2 and RENEW-∞; "reusable recording mechanism" is printed only with RENEW-∞);
   - R5, noise.
-- **Decision rule** (§7). The outcomes run from VOID through SOURCED-RECORD (lines 2–3), the relocation class (lines 4–5), PARTIAL-RECORD, PARAMETER-SPECIFIC-WRITE and NO-RECORD to INCONCLUSIVE.
+- **Decision rule** (§7). The lines are:
+  1. VOID;
+  2. SOURCED-RECORD, REUSABLE;
+  3. SOURCED-RECORD, SINGLE-USE;
+  4. RECORD UNDER A3 LIMIT;
+  5. RELOCATION-TO-INITIAL-CONDITION;
+  6. PARTIAL-RECORD;
+  7. PARAMETER-SPECIFIC-WRITE;
+  8. NO-RECORD;
+  9. INCONCLUSIVE.
+
+  Laws outside its admitted list go to clause 0. Scope: tuples T = (2, 1, 3) and G = (2, 1, 1) of the linear rule only.
 - **Disclosed** (§8). "SOURCED is unreachable in this unit by construction". The best reachable outcome is relocation class.
 - **What it does not decide** (§0, §11). Operational realization, meaning an embedded observer executing write and read with a sourced setting.
 - **Use here.** That division is the basis of the coordination in PLAN §3.
@@ -162,23 +197,27 @@
 
 ## E7. Literature for the controls
 
-Entries marked ✓ were confirmed online on 2026-11-30 against bibliographic catalogues. The others are cited from memory and are re-checked at execution (PLAN §9).
+Entries marked ✓ were confirmed online on 2026-11-30 against bibliographic catalogues. Entries marked ✓(record) were confirmed bibliographically, but the content the plan uses was not confirmed. The others are cited from memory. Every entry is re-checked as a precondition of Stage 1 (PLAN §9).
 
-- ✓ T. Toffoli, "Computation and construction universality of reversible cellular automata", J. Comput. Syst. Sci. 15 (1977) 213–231. Every d-dimensional CA embeds in a reversible (d+1)-dimensional one, so computation-universal reversible CAs exist.
-- ✓ K.-J. Lange, P. McKenzie, A. Tapp, "Reversible space equals deterministic space", J. Comput. Syst. Sci. 60 (2000) 354–367. The simulation is reversible, uses no extra space, and may take exponential time.
-- K. Morita, M. Harao, "Computation universality of one-dimensional reversible (injective) cellular automata", Trans. IEICE E72 (1989) 758–762.
+- ✓ T. Toffoli, "Computation and construction universality of reversible cellular automata", J. Comput. Syst. Sci. 15 (1977) 213–231. Every d-dimensional CA embeds in a reversible (d+1)-dimensional one, so computation-universal reversible CAs exist. The extra dimension records history that grows with time, so this embedding does **not** preserve space over long runs and is not used in K3.
+- ✓ K.-J. Lange, P. McKenzie, A. Tapp, "Reversible space equals deterministic space", J. Comput. Syst. Sci. 60 (2000) 354–367 (CCC 1997). A deterministic machine is simulated reversibly in the same space, possibly in exponential time.
+- ✓(record) K. Morita, M. Harao, "Computation universality of one-dimensional reversible (injective) cellular automata", Trans. IEICE E72(6) (1989) 758–762.
+  - **Confirmed** from the repository record (Hiroshima University) and its abstract: through one-dimensional partitioned CAs (1-PCA), a reversible one-dimensional CA simulates any one-tape reversible Turing machine.
+  - **Not confirmed:** the space and time overhead of the simulation, that is, cells per tape square and CA steps per machine step, together with a quiescent background. The full text is a scanned image and was not machine-readable here.
+  - K3's linear-space requirement rests on that content. Confirming it, or substituting a confirmed linear-space RTM→RCA simulation, is a **precondition of Stage 1** (PLAN §5 K3).
 - C. H. Bennett, "Logical reversibility of computation", IBM J. Res. Dev. 17 (1973) 525–532. E. Fredkin, T. Toffoli, "Conservative logic", Int. J. Theor. Phys. 21 (1982) 219–253. Reversible gates (Toffoli, Fredkin) are universal for classical computation.
 - N. Margolus, "Physics-like models of computation", Physica D 10 (1984) 81–95. The billiard-ball block CA, which is UNIV-1's positive control.
 - E. Bernstein, U. Vazirani, "Quantum complexity theory", SIAM J. Comput. 26 (1997) 1411–1473. Defines BQP for uniform circuit families and gives BQP ⊆ PSPACE.
 - A. Barenco et al., "Elementary gates for quantum computation", Phys. Rev. A 52 (1995) 3457. C. M. Dawson, M. A. Nielsen, "The Solovay–Kitaev algorithm", Quantum Inf. Comput. 6 (2006) 81–95.
-- D. Gottesman, "The Heisenberg representation of quantum computers", arXiv:quant-ph/9807006 (1998). S. Aaronson, D. Gottesman, Phys. Rev. A 70 (2004) 052328. Stabilizer circuits are efficiently classically simulable.
+- D. Gottesman, "The Heisenberg representation of quantum computers", arXiv:quant-ph/9807006 (1998). S. Aaronson, D. Gottesman, "Improved simulation of stabilizer circuits", Phys. Rev. A 70 (2004) 052328. Stabilizer circuits are efficiently classically simulable, and simulating them is ⊕L-complete. Both facts are used in PLAN K5.
 - J. Hartmanis, R. E. Stearns, "On the computational complexity of algorithms", Trans. AMS 117 (1965) 285–306. Time hierarchy.
 
 ## E8. Findings
 
 - **F1. The accepted earlier assessment is not locatable.** The owner-reported ACCEPT of the initial OI-COMP-1 assessment has no pinned artifact on `main` or on any fetched branch. The plan treats its conclusion ("OPEN; determinism alone implies no complexity bound") as context, not as a premise (§A.46 item 7). The plan does not depend on it. The conclusion that determinism alone gives no bound is re-supported in the plan by cited literature (control K3).
-- **F2. The planning record lags the authorization.** The #1220 block reads "not authorized while the A1 retirement research pause applies". The owner's 2026-11-30 approval exists only as relayed text. A GitHub record of that approval, with its author and time, is needed before the plan lands (§A.42 item 7). Updating the block is the owner's or the coordinator's act (§A.45 rule 3, Maintenance), not this unit's.
+- **F2. Only the #1220 planning-status block is stale.** The authorization is on GitHub: #1220 c.7276162382 (`amaybaum`, 2026-11-30T10:50:52Z), quoted in E1. The planning-status block in the Issue body still reads "Authorization: not authorized while the A1 retirement research pause applies". Reconciling the block with c.7276162382 is maintenance for the owner or the coordinator (§A.45 rule 3, Maintenance), not this unit's.
 - **F3. Name collision.** The branches `claude/comp1-*` belong to COMP-1, the composite-interface V3 round, which landed on `main`. They are not OI-COMP-1 planning results. The landed COMP-1 interface is typed over an abstract carrier with local tomography as its premise field. It is a typing of composites, not a sourced native composite.
 - **F4. Every component of the only scalable computational model in the corpus is posited.** `papers/Computation.md` §4 assumes preparation, control, clock, measurement, precision, noise and closure. Its own status line states that whether OI supplies the model is open. For this unit, each of those components is classed as modelled.
-- **F5. The tiers are distinct, and the gap is at executability.** Operator admissibility (monomial `substratumClass` membership [K]) and branch availability (φ and φ⁻¹ available, `obs_dynamics_avail` [K]; the read-write families) are proved for the stated interface. Native executability fails at a missing producer of a ready resource and a selectable request (native-apparatus-source, reviewed ACCEPT), and at the setting writer (O-ACC). The unit's first missing assumption is therefore expected at preparation (PLAN §7, disclosure).
-- **F6. Coordination boundary.** RECFORM decides P, W, H, R and N at the level of mathematical possibility. It explicitly does not decide operational realization. COMP-IFACE needs records operationally. Even a RECFORM positive therefore leaves the operational record executability open. The plan routes that gap to O-ACC and O-INS and does not investigate it.
+- **F5. The tiers are distinct, and the recorded gap is at executability.** Operator admissibility (monomial `substratumClass` membership [K]) and branch availability are proved for the stated interface. Branch availability means φ and φ⁻¹ in `obsTheory` (`obs_dynamics_avail` [K]) and the read-write families. Availability itself rests on the reading (G), which Main does not state (DELTA-O5 finding E6, provenance). The reviewed native-apparatus assessment finds no executing producer of a "ready input resource and selectable request". That scope is the **unchanged binary SM ring and its declared two-site, two-slice observer**, not this plan's anchor. The O-ACC setting writer is unsourced. Neither record proves nonexistence. In this plan ABSENT is a statement about sources on `main`, never about nonexistence. Rev 1 splits the ready resource from the instance channel (PLAN §2.2) and routes the ready resource to RECFORM's P.
+- **F6. Coordination boundary.** RECFORM decides P, W, H, R and N at the level of mathematical possibility. It explicitly does not decide operational realization (rev 2 §0, §11). COMP-IFACE needs records operationally. Even a RECFORM positive therefore leaves the operational record executability open. The plan routes that gap to O-ACC and O-INS and does not investigate it. RECFORM covers only the linear rule at T and G. For the rounded member, the record components are classified from existing records on `main` (MEAS-Q, UNIV-2), and no new record-formation question is opened.
+- **F7. Directory.** `verification/programmes/oi-qm/interface/` exists at the pin and holds `obs-emerge-1062-20261125/` and `round-l3b-orthogonal-rule-controls/`. Those are observer-interface emergence and rule-control records. COMP-IFACE-1 is the first record of #1220's complexity-interface question, a different category, so PLAN uses a new `computation/` directory (§A.36).

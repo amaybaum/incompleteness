@@ -1,192 +1,350 @@
-# COMP-IFACE-1 under OI-COMP-1 (#1220): one complete native computational protocol, plan (rev 0)
+# COMP-IFACE-1 under OI-COMP-1 (#1220): one complete native computational protocol, plan (rev 1)
 
 **Standing.**
-- Bounded plan, paper-only. Drafted by a drafting agent; independent non-author plan acceptance is required at its exact head before any argument. The writer of the argument is designated by the owner (§A.45 rule 3).
-- **Authorization** (owner `amaybaum`, 2026-11-30, relayed verbatim in the planning brief): "Approved: resume bounded planning for OI-COMP-1 (#1220). Execution requires separate approval. Build on the existing accepted planning results, focusing on COMP-IFACE-1: establishing one complete, physically justified native computational protocol. Coordinate with nonequilibrium record formation to avoid duplicating the investigation of physical resources. Remain neutral about whether OI preserves, explains or eliminates quantum computational advantage. Determinism alone does not imply efficient classical simulation. Use a separate branch, obtain independent plan acceptance and respect the applicable concurrency limits. No further research expansion is authorized for now." A GitHub record of this text with author and time is cited when the plan lands (§A.42 item 7; EVIDENCE F2). This plan authorizes nothing.
-- **Base.** `main` = `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Evidence: `EVIDENCE.md` beside this plan; its labels ([K], [P-main], [R-main], [OFF], [L], [Iss]) are used here.
-- **Unit definition.** #1220 comment 6748153622 items 1–4 (EVIDENCE E1), unchanged in scope. No research expansion: no new search for mechanisms, no construction, no operation proposed.
-- **Proposed record directory (§A.36).** `verification/programmes/oi-qm/computation/comp-iface-1220-20261130/` on branch `research/comp-iface-1220-20261130`, one guiding draft PR (§A.43). `computation/` is a new category directory under the `oi-qm` programme, since no existing directory owns complexity-interface records.
-- No computation, enumeration, simulation or Lean. No manuscript, census, registry or Issue edit. No premise adopted.
+- **What this is.** A bounded, paper-only plan written by a drafting agent. The owner designates the argument's writer (§A.45 rule 3).
+- **Revision.** Rev 1 answers the independent plan review of rev 0 at `202617db` (REVISE: R1–R9 and nits 1–7). `RESPONSE.md` maps each item to its change. An independent non-author review must accept this exact plan before any argument.
+- **Authorization.** #1220 c.7276162382 (owner `amaybaum`, 2026-11-30T10:50:52Z). It quotes the owner's approval verbatim, from "Approved: resume bounded planning for OI-COMP-1 (#1220). Execution requires separate approval." to "No further research expansion is authorized for now." Its stated scope is "Planning only: an evidence review and plan, its independent plan review and revisions". The #1220 planning-status block has not been reconciled with this record (EVIDENCE F2). This plan authorizes nothing.
+- **Base and evidence.** `main` = `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Evidence is in `EVIDENCE.md` beside this plan, and its labels ([K], [P-main], [R-main], [OFF], [L], [Iss]) are used here.
+- **Unit definition.** #1220 c.6748153622 items 1–4 (EVIDENCE E1), with scope unchanged. No research expansion: no new search for mechanisms, no construction, no proposed operation.
+- **Record directory (§A.36).** `verification/programmes/oi-qm/computation/comp-iface-1220-20261130/` on `research/comp-iface-1220-20261130`. The guiding draft PR is #1668. `computation/` is new, not `interface/`: the existing `interface/` records concern observer-interface emergence and rule controls, while this is the first record of #1220's complexity-interface question (EVIDENCE F7).
+- **Out of scope.** No computation, enumeration, simulation or Lean. No manuscript, census, registry or Issue edit. No premise is adopted.
 
-**Goal link (§A.47).** Serves #1220 (OI-COMP-1). The unit decides whether one complete native computational protocol exists on `main`'s anchor interface — every component sourced, with a total-resource ledger — or which component carries the first missing assumption. That decision is the precondition #1220 names for posing any mechanism-level simulation-cost question ("mechanism-level complexity results additionally require a specified, physically justified OI mechanism and observer interface"). Context: #914 (rows 8–12, 20; lanes O-ACC, O-INS) and #1169. Tier as recorded: labels `tier: provisional`, `tier: exploratory`; "High proposed (not adopted)" in c.7243907764; historical "supporting … Queued" in c.6775040569. The plan cites no tier as a ranking. The outcome expected is disclosed in §7 and is not part of the goal.
+**Goal link (§A.47).** This unit serves #1220 (OI-COMP-1).
+- **What it decides.** For each of the six components of a computational protocol on the anchor, the unit fixes a status and a source, and it assembles the complete total-resource ledger. From these it determines whether one complete native protocol exists, or which component carries the first missing assumption.
+- **Why that matters to #1220.** #1220 names this as the precondition for posing any mechanism-level simulation-cost question: "mechanism-level complexity results additionally require a specified, physically justified OI mechanism and observer interface".
+- **Context.** #914 (rows 8–12 and 20; lanes O-ACC and O-INS) and #1169.
+- **Tier as recorded.** The labels are `tier: provisional` and `tier: exploratory`. "High proposed (not adopted)" appears in c.7243907764, and the historical "supporting … Queued" in c.6775040569. The plan cites no tier as a ranking.
+- **Expected outcome.** It is disclosed in §8 and is not part of the goal.
 
-## 0. Three distinctions and the three operation tiers
+## 0. Three distinctions and three operation tiers
 
-- **Mathematical possibility.** Some protocol in a declared class is consistent with the anchor's kernel theory or a cited theorem.
-- **Physical selection.** The component is fixed by the anchor's dynamics, its stated interventions and laws already admitted on `main`, not by a choice made for the target computation.
-- **Operational realization.** An embedded observer's process executes the component through native couplings with a sourced producer, setting and clock.
+**The three levels.**
+- **Mathematical possibility:** a protocol in a declared class is consistent with the anchor's kernel theory or with a cited theorem.
+- **Physical selection:** the component is fixed by the anchor's dynamics, its stated interventions and laws already admitted, and not by a choice made for the target computation.
+- **Operational realization:** an embedded observer's process executes the component through native couplings, with a sourced producer, setting and timing.
 
 A component is **sourced** only at the third level. Every component verdict names the highest level it reaches.
 
-Operations are classed in three tiers, never merged:
-- **T-adm (operator admissibility):** the operator lies in a stated class (e.g. `substratumClass`, CPTP maps).
-- **T-avail (branch availability):** the family is available in the anchor's generated or observer theory (e.g. `obs_dynamics_avail`).
-- **T-exec (native executable instrument):** T-avail plus a sourced physical producer, setting and timing inside the dynamics.
+**The three tiers.** Operation tiers are never merged.
+- **T-adm, operator admissibility.** The operator lies in a stated class: `substratumClass`, the monomial matrices; or the CPTP maps.
+- **T-avail, branch availability.** The family is available in **`genTheory substratumClass` on the anchor's configuration carrier**, the theory generated by Main:82's stated interventions, phase included. Availability in `obsTheory 𝒮 = permTheory 𝒮.Conf` (`obsTheory_eq_permTheory` [K]) is reported as a second, phase-free reading. It is a different theory: every permutation is available in it, and it does not depend on the rule. Both readings rest on (G), the identification of available families with instrument-realized ones, which Main does not state (EVIDENCE F5). So every T-avail entry carries "under (G)".
+- **T-exec, native executable instrument.** T-avail, plus a sourced physical producer, setting and timing inside the dynamics. A step the free dynamics performs at every tick needs no setting or clock, so it is T-exec by definition (control K8).
 
-An operation that is encoded, admissible or mathematically allowed but not T-exec is **not sourced**. An imported quantum operation is a conditional benchmark, never OI-derived.
+**Not sourced.** An operation that is encoded, admissible or mathematically allowed, but not T-exec, is not sourced. An imported quantum operation is a conditional benchmark and is never OI-derived.
 
 ## 1. The anchor (fixed now, before any argument)
 
-The common interface is assessed on one anchor, chosen by a criterion independent of the outcome: **the interface Main itself states.**
-- Rule and carrier: the native second-order update of Main ledger item (xiii) (Main:738), linear form Main:298, on a finite periodic representative (Main:62), at the tuples the evidence records already use: `(q, α, d) = (2, 1, 3)` primary; the rounded `q = 2^16` rule on `ℤ³` (UNIV-1's Q) secondary. Results on the secondary are reported separately and gate nothing.
-- Observer access: the stated interventions of Main:82 — bijective read-write dynamics, the phase intervention, φ and φ⁻¹ (EVIDENCE E3.1).
-- Laws: only laws admitted on `main` or by an accepted RECFORM outcome (§3).
+The common interface is assessed on the interface Main itself states. This criterion does not depend on the outcome.
 
-Alternative carriers (the SM two-site ring, `Fin 2` abstract theories, the `d = 1` Gibbs probe) are diagnostics. A component sourced only on another carrier is reported but does not count on the anchor unless a transfer is proved in the cited source.
+- **Family members.** These are the manuscript members of the native update family `x(t+1) = F(x(t)) − x(t−1)` (Main:738 item (xiii)), each on a finite periodic representative (Main:62):
+  - **M-lin:** the linear rule at `(q, α, d) = (2, 1, 3)`, Main:298. This coincides with RECFORM's SM:296/298 form, because `−X = X` mod 2 (EVIDENCE E3.1).
+  - **M-rnd:** the rounded rule at `q = 2^16` on ℤ³ (SM §4.2; UNIV-1's Q).
 
-## 2. COMP-IFACE-1 target: the six components
+  Each member is assessed separately. The family headline is the headline of the member that reaches furthest in the walk (§6), with ties going to M-lin.
+- **Observer access.** The stated interventions of Main:82: bijective read-write dynamics and the phase intervention. φ and φ⁻¹ are available through `obs_dynamics_avail` and `obs_dynamics_inv_avail` [K], not through Main's text.
+- **Laws.** Only laws admitted on `main`, or admitted by an accepted RECFORM outcome (§3).
+- **Diagnostics only.** Other carriers (the SM two-site ring, abstract `Fin 2` theories, the `d = 1` Gibbs probe) are diagnostics. A component sourced only on another carrier counts on the anchor only if the cited source proves the transfer.
 
-Each component receives exactly one status, with its source and layer:
-- **PROVED** — sourced (T-exec level for operations), proved on `main` for the anchor, with complete support (§A.46 item 1);
-- **CONDITIONAL** — proved on the anchor under a named open hypothesis about the anchor's physics, stated on `main` or carried as a named pending condition from RECFORM (§3); the hypothesis is not target-prepared;
-- **MODELLED** — available only by supplying it: imported quantum data (Main:576), a model hypothesis (`papers/Computation.md:106`), a target-prepared law, or T-adm/T-avail without T-exec;
-- **ABSENT** — no source, conditional or modelled, on `main`;
-- **UNDECIDED** — the status cannot be fixed within §10's bound; the step is named.
+## 2. The six components, the statuses and the task requirement
 
-| ID | Component | What must be sourced | Candidate sources to classify (EVIDENCE) |
+### 2.1 Statuses (closed list)
+
+| Status | Meaning |
+|---|---|
+| PROVED | Sourced on the anchor (T-exec for operations) and proved on `main` with complete support (§A.46 item 1) |
+| CONDITIONAL | Proved on the anchor under a named open hypothesis about the anchor's physics. The hypothesis is stated on `main` or is a named RECFORM outcome (§3), and it is not target-prepared |
+| PENDING-RF | Classification depends only on a named RECFORM output (§3) that is not yet accepted |
+| UNDECIDED | Not fixable within §11's bound; the step is named |
+| MODELLED | Available only by supplying it: imported quantum data (Main:576), a model hypothesis (`papers/Computation.md:106`), a target-prepared law, or T-adm or T-avail without T-exec |
+| ABSENT | No source on `main`, whether conditional or modelled. This is a statement about sources, not about nonexistence |
+
+**Strength order, for components with parts.** PROVED > CONDITIONAL > PENDING-RF > UNDECIDED > {MODELLED, ABSENT}. A component takes the status of its weakest part.
+
+### 2.2 Components
+
+Every component C1–C6 receives a status and a source in every case. The walk of §6 only selects the headline and the first missing assumption; it never stops classification.
+
+| ID | Component | Parts and what each must be | Candidate sources (EVIDENCE) |
 |---|---|---|---|
-| C1 | Input preparation | A uniform family of input states for size `n`, prepared by a native producer from a selectable request, with its resource law | E3.2: Main:576 (supplied), CONTROLLER-PREP-1, NATIVE-PREP-SRC-1, NATIVE-APPARATUS-SRC-1, DELIVER-1, NATPREP-1, PHYSICAL-CONTROLLER |
-| C2 | Native operation set and composition | A finite operation set uniform in `n`, each operation at T-exec, closed under sequential and parallel composition on the anchor | E3.3: `substratumGen_not_control`, rows 8–12, rows 3–4 (conditional), (i)–(v), COMP-1 interface, COMPOSITION-ACCESS, UNIV-1/UNIV-2/MEAS-Q |
-| C3 | Adaptivity | Classical feed-forward: a later operation selected by an earlier record, by a native setting writer | E3.4: Main:578 (supplied), Main:364 comb, O-ACC settings row |
-| C4 | Readout and records | A complete record of the output, produced, written, held and read, renewable across runs | E3.5 and RECFORM (§3) |
-| C5 | Error model | A stated error measure on the complete record (total variation), its accumulation under composition, its scaling in `n`, ε and horizon, and its native source | E3.6: Main:578, #945, #1216 units 1–2 |
-| C6 | Total-resource ledger | §2.1 | E3.7 |
+| C1 | Input preparation | **C1a**, instance channel, under criterion IS below. **C1b**, ready work resource: the blank or ready state of the work and ancilla regions that the computation writes into, supplied by an admitted law (read from RF-P, §3). **C1c**, uniformity: the same loading map and law for every `n`, with its resource law | E3.2, E3.8; RECFORM P |
+| C2 | Native operation set and composition | A finite operation set, uniform in `n`, each at T-exec, closed under sequential and parallel composition, that together with C1 and C4 computes a **required task family** (§2.3) | E3.3 |
+| C3 | Adaptivity | Classical feed-forward: a later operation is selected by an earlier record through a native setting writer | E3.4 |
+| C4 | Readout and records | A complete record of every readout the protocol uses: produced, written, held and read. Repeated records come from renewal, or from fresh regions under the same admitted law with their cost charged in C6 | E3.5; RECFORM W, H, R, N |
+| C5 | Error model | An error measure on the complete record (total variation), its accumulation under composition, its scaling in `n`, ε and horizon `K`, and its native source | E3.6; RECFORM R5 |
+| C6 | Total-resource ledger | §2.4. It is always complete | E3.7 |
 
-### 2.1 Total-resource ledger (C6)
+**Criterion IS (instance source; fixed now; applied identically to every model, including controls).**
+- **IS-1.** The problem instance `x ∈ {0,1}^n` is an **external datum**, as in every computational model. It may enter only as the initial configuration of a declared input register, through a declared encoding computable in time polynomial in `n`. An instance entering this way is accepted, and C1a is PROVED for that model.
+- **IS-2.** Everything outside the input register at the start is distributed by a law the model admits independently of `x` and of the task. Under the model's own postulates, that is the model's declared background (for a CA, its quiescent state). On the anchor, it is a law admitted under §1.
+- **IS-3.** Conditioning or choosing the law of anything outside the declared input register as a function of `x`, or of the task's need for ready work space, is target preparation and makes C1b MODELLED.
+- **IS-4.** An instance entering after the start, or a choice made mid-run, is not an external datum. It is a setting, and it belongs to C3.
 
-One row per resource, each as a function of problem size `n`, precision ε and horizon `K`, with its source and status. Rows: carrier size (sites, alphabet, hidden capacity); state preparation (C1's cost, including `D_2` in bits where PREP-MIN applies); updates (ticks of φ); control (setting writers, clock); records (production, write, hold, read, renewal — from RECFORM); observer access (cost of obtaining each record; no privileged hidden-state readout); stochastic sampling and seeds; measurement and feed-forward; bit precision; preprocessing (including any classical computation of supplied quantum data, which is charged); repetitions and postselection at their success probability; physical time. **Strong** (probability evaluation) and **weak** (sampling) access are distinct rows; **exact** and **approximate** coverage of complete histories are distinct columns. C6 takes the worst status among its rows; a row whose source is a supplied datum is MODELLED. Finite-horizon representation or exponential description size is recorded as a cost, never as a complexity theorem.
+### 2.3 Required task family (C2)
 
-## 3. Coordination with record formation (RECFORM)
+The protocol must compute every member of at least one **standard universal family**, fixed now:
+- **TF-C:** functions computed by uniform polynomial-size classical reversible circuits (Toffoli gates; Bennett 1973; Fredkin–Toffoli 1982), with output as a deterministic readout;
+- **TF-Q:** uniform polynomial-size quantum circuits over {H, T, CNOT}, with output as samples (Bernstein–Vazirani 1997).
 
-RECFORM (EVIDENCE E5.2) owns, and this unit does **not** re-investigate:
+Either family suffices. The family reached is reported as the protocol's class, and none is preferred (§4). A protocol that computes only a strictly smaller family, such as the GF(2)-linear maps, receives C2 status ABSENT for TF-C and TF-Q, with the smaller family reported as a diagnostic. **PROTOCOL-SOURCED is never printed for a restricted family.**
 
-| RECFORM decides | Taken here as named pending condition | Used in |
+### 2.4 Total-resource ledger (C6; always complete)
+
+The ledger has one row per resource. Each row is a function of problem size `n`, precision ε and horizon `K`, carries its source and status, and is filled in every outcome. Rows whose component is not sourced are filled with the modelled cost and the label MODELLED, or with "no source", which is itself a ledger entry.
+
+The rows:
+- carrier size (sites, alphabet, hidden capacity);
+- instance loading (C1a);
+- ready work resource (C1b, including `D_2` in bits where PREP-MIN applies, and RF-P's origin label);
+- updates (ticks of φ);
+- control (setting writers and clock);
+- records (production, write, hold `τ_g`, read, and renewal or fresh-region cost, from RECFORM);
+- observer access (the cost of obtaining each record; no privileged hidden-state readout);
+- stochastic sampling and seeds;
+- measurement and feed-forward;
+- bit precision;
+- preprocessing, including any classical computation of supplied quantum data, which is charged;
+- repetitions and postselection, charged at their success probability;
+- physical time.
+
+**Strong** (probability evaluation) and **weak** (sampling) access are distinct rows. **Exact** and **approximate** coverage of complete histories are distinct columns. A finite-horizon representation, or an exponential description size, is recorded as a cost, never as a complexity theorem.
+
+## 3. Coordination with record formation (RECFORM, rev 2 at `4b400a70`)
+
+**Direction.** The dependency is one-way. RECFORM's accepted outcomes are inputs to this unit. No COMP-IFACE output is an input to RECFORM, and nothing here asks RECFORM to change its plan, laws, windows or decision rule. If RECFORM executes before or during this unit, nothing changes here but the lookup.
+
+**What RECFORM decides, and what this unit takes from it** (not re-investigated):
+
+| RECFORM output | Name here | Read by | When |
+|---|---|---|---|
+| P, resource production, with origin label | RF-P | C1b; C6 ready-work row | **Always**, for M-lin: C1b's ready work resource is a write-readiness resource, the object RECFORM's P scores |
+| W, write | RF-W | C4 | Always, for M-lin |
+| H, retention, `τ_g` and its class | RF-H | C4; C6 hold row | Always, for M-lin |
+| R, read (Rd1–Rd4), mathematical possibility | RF-R | C4 | Always, for M-lin |
+| N, renewal (RENEW-2, RENEW-∞) | RF-N | C4; C6 records row | Always, for M-lin |
+| R5, noise | RF-R5 | C5 | Always, for M-lin |
+
+**Scope of RECFORM.** RECFORM covers M-lin only, at T = (2, 1, 3), with G reported separately. For M-rnd, C1b and C4 are classified from existing records on `main` (MEAS-Q, UNIV-2) by reading them, not by opening a new record-formation question.
+
+**Mapping of RECFORM's headline (rev 2 §7) for the law class used.** This is fixed now.
+
+| RECFORM line | C1b from RF-P | C4 |
 |---|---|---|
-| P: resource production, with origin label (ABSENT / MAINTAINED / PRODUCED / INHERITED) | **RF-P** | C1 (where the input resource is a recording-type resource), C4, C6 records row |
-| W: write | **RF-W** | C4 |
-| H: retention, `τ_g` and persistence class | **RF-H** | C4, C6 (hold cost, persistence vs `n`) |
-| R: read, mathematical possibility only | **RF-R** | C4 |
-| N: renewal (RENEW-2, RENEW-∞) | **RF-N** | C4 (repeated runs), C6 (renewal cost, displaced content) |
-| R5: noise on records | **RF-R5** | C5 |
+| Not yet accepted | PENDING-RF | PENDING-RF |
+| 1 VOID | UNDECIDED (step: RECFORM void) | UNDECIDED (same) |
+| 2 SOURCED-RECORD, REUSABLE (IL-1) | PROVED at law level if P is MAINTAINED or PRODUCED | CONDITIONAL [O-ACC-EXEC] |
+| 3 SOURCED-RECORD, SINGLE-USE (IL-1) | as line 2 | CONDITIONAL [O-ACC-EXEC]. With no renewal, every further record uses a fresh region under the same translation-invariant law; C6 charges one region per record and prints "no renewal" |
+| 4 RECORD UNDER A3 LIMIT | CONDITIONAL [A3-LIMIT law from an unselected low-entropy Bernoulli start; relocation class] | CONDITIONAL [same; O-ACC-EXEC], labelled "A3 limit" |
+| 5 RELOCATION-TO-INITIAL-CONDITION | CONDITIONAL [posited start IL-2, IL-3 or IL-4; relocation class, a past-hypothesis analogue] | CONDITIONAL [same; O-ACC-EXEC], labelled "posited start", kept distinct from line 4 |
+| 6 PARTIAL-RECORD | from RF-P's label, as for the line the law belongs to | ABSENT for the missing ones of H and R; the achieved components are listed |
+| 7 PARAMETER-SPECIFIC-WRITE | ABSENT under the tuning test; per-value results are diagnostics | ABSENT, with the same diagnostics |
+| 8 NO-RECORD | from RF-P: ABSENT if P is ABSENT for every admitted law | ABSENT |
+| 9 INCONCLUSIVE | UNDECIDED, naming RECFORM's open step | UNDECIDED, the same |
 
-Rules:
-- C4's status is read from RECFORM's accepted outcome only: SOURCED-RECORD (lines 2–3) → C4 at most CONDITIONAL on the operational read (below); relocation class (lines 4–5) → CONDITIONAL on RECFORM's named initial law; PARTIAL-RECORD, PARAMETER-SPECIFIC-WRITE or NO-RECORD → ABSENT for the missing components; RECFORM not yet accepted → C4 is **CONDITIONAL-PENDING (RF)**, routed as CONDITIONAL with the pending condition printed.
-- Operational realization of the read (an executing observer and setting) is not decided by RECFORM (its §0, §11) and is not investigated here; it is carried as the named condition **O-ACC-EXEC** (#914 O-ACC, UNSOURCED / NOT PASSED). C4 cannot be PROVED while O-ACC-EXEC is open.
-- **Ordering.** One-way: RECFORM → COMP-IFACE-1. COMP-IFACE-1's argument does not wait for RECFORM: if the walk (§6) stops before C4, RECFORM is never consulted. No COMP-IFACE output is an input to RECFORM. RECFORM's plan revision (`1c1b3e4f`) is provenance; only its accepted outcome is cited.
-- This unit does not repeat #1487 (corpus complexity statements), #1490 (operation sourcing), #1461 (native universality) or #1216 (approximation); their reviewed results on `main` are cited at their strength, their off-`main` records only as provenance.
+RF-P's origin label decides C1b within a line: PRODUCED or MAINTAINED under IL-1 gives PROVED at law level; INHERITED or PRODUCED under a posited start or an A3 law gives CONDITIONAL (relocation); ABSENT gives ABSENT. RECFORM's control C1 already fixes that IL-1 laws give P ABSENT. So C1b is expected to reach at most CONDITIONAL (§8).
+
+**O-ACC-EXEC.** RECFORM decides no operational read (rev 2 §0, §11), and this unit does not investigate one. Operational execution of the read is the named condition O-ACC-EXEC (#914 O-ACC, UNSOURCED / NOT PASSED). C4 is never PROVED while O-ACC-EXEC is open.
+
+**Re-derivation.** Once RECFORM's outcome is accepted, a PENDING-RF entry is replaced by the table lookup above. That is mechanical and needs no new argument. It is recorded as an addendum within the review budget of §10.
+
+**Other owners.** This unit does not repeat:
+- #1487, corpus complexity statements;
+- #1490, operation sourcing;
+- #1461, native universality;
+- #1216, approximation.
+
+Their reviewed results on `main` are cited at their strength, and their off-`main` records only as provenance.
 
 ## 4. Neutrality (preregistered)
 
-- The outcome set (§6) speaks only of whether a protocol is sourced. No outcome asserts or presupposes that OI preserves, explains or eliminates quantum computational advantage; no outcome text contains a complexity-class claim about OI.
-- The class of a sourced protocol (classical reversible, quantum, other) is **reported, not required**: a sourced classical-reversible protocol is PROTOCOL-SOURCED.
-- **Determinism alone does not imply efficient classical simulation.** Control K3 shows this from cited results. No step of the argument may infer an efficient simulation from determinism, reversibility, finiteness or a finite-horizon representation, nor a lower bound from a failed simulation attempt.
-- Universal efficient bounded-error simulation of uniform polynomial-size quantum circuits would imply BQP ⊆ BPP (#1220 body); nothing in this unit can establish or exclude it.
+- **Outcomes speak only of sourcing.** The outcome set (§6) says only whether a protocol is sourced. No outcome asserts or presupposes that OI preserves, explains or eliminates quantum computational advantage, and no outcome text makes a complexity-class claim about OI.
+- **No family is preferred.** The family reached (TF-C, TF-Q or both) is reported, not required to be one of them. A sourced classical-reversible protocol counts as PROTOCOL-SOURCED.
+- **Determinism alone does not imply efficient classical simulation.** Lemma K3 records this with citations. No step may infer an efficient simulation from determinism, reversibility, finiteness or a finite-horizon representation. No step may infer a lower bound from a failed simulation attempt.
+- **What the unit cannot settle.** Universal efficient bounded-error simulation of uniform polynomial-size quantum circuits would imply BQP ⊆ BPP (#1220 body). Nothing in this unit can establish or exclude it.
 
-## 5. Controls (each failure voids every verdict; known answers come from definitions or cited literature, never from the statements they check)
+## 5. Controls
 
-The decision rule (§6) is applied to each control with the control's own model in place of the anchor of §1 (K1, K2, K5) or with the inserted item on the anchor (K4).
+**Grounding.** Known answers come from definitions, [K] statements or the literature of EVIDENCE E7, never from the statements they check.
 
-| ID | Object | Known answer |
-|---|---|---|
-| K1 | Standard uniform quantum circuits: `|0…0⟩` preparation, gate set {H, T, CNOT}, composition, classical feed-forward, computational-basis measurement, bounded error with repetition (Bernstein–Vazirani 1997; Barenco et al. 1995; Dawson–Nielsen 2006), anchor = that model's own postulates | Every component PROVED within the model; ledger poly(`n`) qubits, gates, measurements, time; outcome **PROTOCOL-SOURCED (relative to the circuit model)**. Shows the rule can reach line 1 |
-| K2 | A computation-universal reversible cellular automaton (Toffoli 1977; Margolus 1984 billiard-ball CA), anchor = the CA: input = initial configuration, operations = its global update, record = cell readout | Every component PROVED within the model, class **classical reversible**; `T` steps on `n` cells cost `O(nT)` classical time, so it carries no quantum advantage; outcome **PROTOCOL-SOURCED (classical reversible)** |
-| K3 | Determinism control: the same reversible CA, query "the state of cell `i` after `2^{p(n)}` steps" | Deterministic, reversible, `2^{Θ(n)}` states, yet predicting the query in poly(`n`) time for every instance would decide PSPACE in polynomial time (reversible space = deterministic space, Lange–McKenzie–Tapp 2000, with Toffoli's embedding), so no such predictor exists unless P = PSPACE. The composition of the two cited results is written out in at most half a page at execution, [L]-composition. Known answer: **determinism does not license an efficient-simulation inference**; any verdict text making that inference fails K3 |
-| K4a | Inserted operation, T-adm only: conjugation by `rot` on a two-state factor of the anchor | Admissible (a unitary channel) but not available in the theory generated by the stated interventions (`substratumGen_not_control` [K]). Must be classed **MODELLED** (not sourced) |
-| K4b | Inserted data: the ρ₀ and Kraus matrices of Main:576 supplied to the anchor | Must be classed **MODELLED** (imported benchmark) for C1–C3 |
-| K4c | T-avail without T-exec: φ applied at a chosen tick | Available (`obs_dynamics_avail` [K]); with no sourced clock or setting, must be classed **MODELLED** for C2/C3, never PROVED |
-| K5 | Neutrality: Gottesman–Knill stabilizer circuits (Gottesman 1998; Aaronson–Gottesman 2004), anchor = that model | PROTOCOL-SOURCED (relative to its model), as for K1 and K2: the rule's output is the same for a protocol believed to carry advantage (K1), a quantum-described efficiently simulable one (K5) and a classical one (K2). Shows the rule decides sourcing, not advantage |
-| K6 | Target-prepared law: an anchor law conditioned on the input register holding the chosen input | Must be classed **MODELLED** (relocation to a prepared initial condition), mirroring RECFORM C2 |
+**VOID.** Failure of any decision-rule control (K1, K2, K4a–c, K5, K6, K7, K8) voids every verdict. K3 has its own failure semantics, given in its row.
 
-## 6. First-match decision rule
+**Walk-mechanics controls.** K1, K2 and K5 apply the rule with the control model's own postulates as the anchor. Their sourcing is PROVED there by construction, and only C2's task-family check (§2.3) can differ. So they test the walk, the outputs and the task requirement. They do not discriminate any OI verdict. The discriminating controls are K6, K7 and K8.
 
-Walk the components in the fixed order C1, C2, C3, C4, C5, C6. At each component, in order:
-- UNDECIDED → stop; outcome line 4.
-- ABSENT or MODELLED → stop; outcome line 3.
-- PROVED or CONDITIONAL → record, continue.
+| ID | Kind | Object | Known answer |
+|---|---|---|---|
+| K1 | walk mechanics | Uniform quantum circuits: input `x` on a declared register (IS-1) with `|0…0⟩` work qubits as the model's declared background (IS-2); gates {H, T, CNOT}; composition; classical feed-forward; computational-basis readout; bounded error with repetition (Bernstein–Vazirani 1997; Barenco et al. 1995; Dawson–Nielsen 2006) | All components PROVED within the model; TF-Q reached; ledger of poly(`n`) qubits, gates, measurements and time; **PROTOCOL-SOURCED (relative to the circuit model)** |
+| K2 | walk mechanics | A computation-universal reversible CA (Toffoli 1977; Margolus 1984): instance on a declared input region (IS-1) on the model's quiescent background (IS-2); the global update as the operation; readout of designated cells | All components PROVED within the model; TF-C reached; class classical reversible. `T` steps on `n` cells cost `O(nT)` classical time, so there is no quantum advantage. **PROTOCOL-SOURCED (classical reversible)** |
+| K5 | walk mechanics, task requirement, neutrality | Stabilizer circuits (Gottesman 1998; Aaronson–Gottesman 2004), with the model's postulates | C1, C3, C4 and C5 are PROVED within the model. **TF-Q is not reached**, because Clifford gates are not universal (Gottesman–Knill). **TF-C is not established:** Aaronson–Gottesman show stabilizer-circuit simulation is ⊕L-complete, so reaching TF-C would place P ⊆ ⊕L, which is not known. C2 is therefore ABSENT for TF-C and TF-Q, the stabilizer family is printed as a diagnostic, and the headline is **FIRST-MISSING-ASSUMPTION at C2 (restricted family)**, not PROTOCOL-SOURCED. K1 (believed advantage), K2 (classical) and K5 (quantum-described, efficiently simulable) are classified by the same rule, from sourcing and task family only |
+| K6 | IS consistency, anchor | (a) M-lin with `x` as the initial configuration of a declared input region and an admitted law elsewhere. (b) M-lin with the law outside the input region conditioned on the work region being ready for the computation | (a) C1a PROVED, by IS-1, as in K2. (b) C1b MODELLED, by IS-3. The same act (instance as initial configuration) receives the same verdict in K2 and K6(a); only target-prepared readiness is MODELLED |
+| K7 | **discriminating** | The circuit model's preparation postulate (`|0…0⟩` work registers, Computation.md:106 "efficient state preparation") imported onto the anchor as the C1b ready resource | C1b **MODELLED**: an imported model hypothesis (§2.1; EVIDENCE F4), not an admitted anchor law. A rule that printed C1b PROVED or CONDITIONAL here would be accepting an import |
+| K4a | tier | `rot` on a two-state factor: conjugation by `rot ⊗ 1` on the anchor's configuration carrier | T-adm holds, since it is a unitary channel. T-avail fails in `genTheory substratumClass`. On `Fin 2` this is exact: `substratumGen_not_control` [K]. **Transfer to the anchor, written out within half a page:** every available single-outcome family is realized by monomial Kraus operators (`realized_of_instAvail`); each conjugation preserves the diagonal (`preservesDiag_conj_of_monomial` [K], for any finite carrier), and so does their sum (`preservesDiag_sum` [K]); conjugation by `rot ⊗ 1` sends a diagonal matrix of the form `|0⟩⟨0| ⊗ D` to one with nonzero off-diagonal entries (`rot_not_preservesDiag` [K] on the factor). If the transfer is not written and checked within the bound, K4a is run on `Fin 2` alone, where it still tests the tier classification. Expected class: **MODELLED** |
+| K4b | tier | The ρ₀ and Kraus data of Main:576 supplied to the anchor | **MODELLED** for C1–C3 (imported benchmark) |
+| K4c | tier | φ applied at a chosen tick only | T-avail holds (`obs_dynamics_avail` [K], in the `obsTheory` reading). With no sourced clock or setting, the classification is **MODELLED** for C2 and C3, never PROVED |
+| K8 | countercontrol to K4c, and task requirement | φ at **every** tick on M-lin, with no clock or setting | T-exec by definition (§0). The computed map `x ↦ L^t x` is GF(2)-linear, so it cannot compute AND, which TF-C contains (direct substitution; consistent with UNIV-1 Theorem L [W]). C2 is therefore ABSENT for TF-C and TF-Q, the linear family is printed as a diagnostic, and **PROTOCOL-SOURCED must not print** |
 
-Outcomes, first matching line:
+**K3 (a lemma, plus a check of the verdict text; not a decision-rule control).**
+- **Statement.** There is a deterministic, reversible, local model with `2^{Θ(n)}` states, namely a one-dimensional reversible CA on poly(`n`) cells, for which a uniform polynomial-time predictor of the query below **would give P = PSPACE**. Whether P = PSPACE is open, so determinism and reversibility do not license an efficient-simulation inference.
+- **Ingredients.**
+  - Every polynomial-space deterministic machine has a reversible simulation in the same space (Lange–McKenzie–Tapp 2000).
+  - A one-tape reversible Turing machine is simulated by a one-dimensional reversible CA (Morita–Harao 1989), here required **in linear space and with constant steps per machine step**.
+  - Toffoli's (d+1)-dimensional embedding is not used, because its history dimension grows with time.
+- **Precondition of Stage 1.** The linear-space and constant-overhead content of Morita–Harao is confirmed from the full text, or replaced by a confirmed linear-space RTM→RCA simulation. EVIDENCE E7 records that only the bibliographic record and the abstract were confirmed.
+- **Readout.** Reversible machines do not halt. The query is fixed in one of two forms, chosen when it is written out:
+  - **Primary, a fixed-time clocked copy:** a reversible counter runs with the simulation, and at its terminal value a designated output cell holds a copy of the accept bit, written reversibly by XOR on first reaching the accepting configuration and protected from re-toggling. The query is "the output cell at time `T(n)`".
+  - **Fallback, orbit reachability:** "the orbit of the initial configuration contains a configuration with the output cell equal to 1". This needs no fixed-time read, because under Lange–McKenzie–Tapp the accepting configuration lies on the orbit exactly when the machine accepts.
+- **What "K3 fails" means.**
+  - (i) If the lemma cannot be composed from confirmed citations within half a page, the report prints "K3 lemma not established". §4's prohibition then stands on the owner's instruction and #1220's text alone. This does not void the walk.
+  - (ii) If any verdict text in the report draws an efficient-simulation inference from determinism, reversibility or finiteness, the report is VOID until the text is corrected.
 
-0. **VOID** if any of K1–K6 fails its known answer (required by §A.29: no verdict over a failed control).
-1. **PROTOCOL-SOURCED** if the walk completes with every component PROVED. Text: "one complete native protocol on the anchor, class [class], ledger [rows]; operational realization established".
-2. **PARTIAL** if the walk completes, no component is ABSENT or MODELLED, and some component is CONDITIONAL. Text names the **first** CONDITIONAL component in walk order with its hypothesis, then every other CONDITIONAL component with its hypothesis (including RF-* and O-ACC-EXEC pending conditions).
-3. **FIRST-MISSING-ASSUMPTION** if the walk stopped at an ABSENT or MODELLED component. Text: the component, the T-tier it reaches, the assumption that a model or import supplies in its place, the strongest existing result with its hypotheses, and one prioritized proof obligation. **Stop**: later components are listed with their candidate sources only, not classified; no physical rule is proposed.
-4. **INCONCLUSIVE** if the walk stopped at an UNDECIDED component. Text names the step, and lists every component decided before it.
+## 6. Decision rule (headline only; classification is always complete)
 
-## 7. Disclosure of the expected outcome
+**Order of the walk.** The walk runs in dependency order **C1 → C2 → C4 → C3 → C5 → C6**, separately for each member of §1. Each component uses its predecessors as inputs:
+- C2's operations act on C1's prepared carrier;
+- C4's records write C2's outputs;
+- C3's feed-forward selects C2 operations from C4's records;
+- C5 measures the deviation of C1–C4;
+- C6 totals all of them.
 
-- **Expected: FIRST-MISSING-ASSUMPTION at C1.** The reviewed native-apparatus assessment (ACCEPT at `d8b74527`) and CONTROLLER-PREP-1, NATIVE-PREP-SRC-1 and PHYSICAL-CONTROLLER report no executing native producer of a ready input resource with a selectable request; DELIVER-1 and NATPREP-1 deliver supplied resources only; Main:576 supplies the quantum data. The missing assumption is expected to be **a native producer of selectable input preparation (request writer and its resource law)**, at T-exec. This is the writer's expectation, not an argument (§A.22).
-- **PROTOCOL-SOURCED is unreachable on present evidence.** C4 cannot be PROVED while O-ACC-EXEC is open, and RECFORM discloses that its SOURCED lines are unreachable by construction. The rule keeps line 1 so that it is complete (K1, K2, K5 reach it).
-- **Why the unit is still worth running.** It fixes, against one anchor and one rule, the tier each component reaches, separates the three operation tiers that earlier records mixed, gives the first total-resource ledger with sourced and modelled rows separated, and produces one prioritized proof obligation. An unexpected CONDITIONAL at C1 would move the stop to a later component and is equally informative.
-- A FIRST-MISSING-ASSUMPTION outcome is a source-assessment stop. It does not show that OI cannot host computation, and it says nothing about simulation cost (§4).
+So the first missing component in this order is the most upstream one: no component downstream of it can be T-exec complete without it. Component IDs are identifiers, not walk positions.
 
-## 8. Stop condition
+**Headline per member, first match.**
 
-One report, at the first of: the rule applied (any line); a failed control (VOID); a step needing a premise outside §§1–3 (recorded, not adopted; INCONCLUSIVE); the size bound of §10 exceeded for a component (UNDECIDED, INCONCLUSIVE); the review budget exhausted — one further plan revision after the plan review, one argument, at most two review rounds of the report. A positive on an alternative carrier starts no second assessment.
+0. **VOID** if any decision-rule control fails its known answer, or if K3(ii) fails. This follows §A.29.
+1. **PROTOCOL-SOURCED** if every component is PROVED and C2 reaches TF-C or TF-Q. The text names the class, the family and the ledger, with "operational realization established".
+2. **FIRST-MISSING-ASSUMPTION** if, walking in order, the first component that is not PROVED or CONDITIONAL is MODELLED or ABSENT. The text gives:
+   - the component and part, and the tier it reaches;
+   - the assumption that a model or import supplies in its place;
+   - the strongest existing result, with its hypotheses.
+
+   Classification of the remaining components continues and is reported. No physical rule is proposed.
+3. **INCONCLUSIVE** if the first such component is UNDECIDED or PENDING-RF. The text names the step, or the pending RF output. A PENDING-RF headline is provisional and is re-derived mechanically under §3.
+4. **PARTIAL** otherwise: every component is PROVED or CONDITIONAL, and at least one is CONDITIONAL. The text names the first CONDITIONAL component in walk order with its hypothesis, then every other CONDITIONAL component with its hypothesis, O-ACC-EXEC included.
+
+**Family headline.** The headline of the member that reaches furthest in the walk; ties go to M-lin. Both members' headlines are printed.
+
+**The one prioritized proof obligation.** It is chosen independently of walk position. Among the parts of all components that are not PROVED, in both members:
+- (a) choose the missing ingredient on which the largest number of components' T-exec status depends (a shared-ingredient count, from the per-part dependency table the report gives);
+- (b) break ties by the strongest existing support, preferring CONDITIONAL over MODELLED over ABSENT, since an existing partial result is closest to closure;
+- (c) break remaining ties by the lowest component ID.
+
+The obligation is stated as a precise proof or derivation statement with its hypotheses. Executing it is not authorized.
+
+## 7. Productivity test (§A.31; fixed now)
+
+The unit is a **gem** if and only if it yields at least one of the following. Each is stronger than restating #914 row 20 and the native-apparatus assessment:
+- **G1.** A component or part whose tier or status conflicts with an existing reviewed record on `main`, for example a T-avail or T-exec classification that differs from what a record assumes.
+- **G2.** A component or part found CONDITIONAL or PROVED where existing records imply that no source exists. An example is the instance channel separated from the ready resource and accepted by IS-1, which moves the recorded "selectable request" gap from preparation to adaptivity. The converse also counts: ABSENT where a record implies a source.
+- **G3.** A ledger row whose scaling in `n`, ε or `K` differs between its sourced or conditional version and its modelled version, for example ready-resource cost under RF-P against Computation.md's assumed "efficient state preparation".
+- **G4.** A hidden assumption: a component that a manuscript or record treats as available, but that the tier separation shows is only T-adm or T-avail.
+
+**Bar.** A gem is propagated as a finding to its owner Issue. Anything less is record-only, a coherence relabelling (§A.31). The productivity verdict is printed beside the headline.
+
+## 8. Disclosure of the expected outcome
+
+**Expected by the writer, not argued (§A.22).**
+- **C1a is PROVED on both members under IS-1.** This is G2: the "selectable request" gap moves from preparation to C3.
+- **C1b for M-lin is at most CONDITIONAL (relocation).** RECFORM's control C1 fixes P ABSENT for IL-1 laws, and RECFORM discloses that its SOURCED lines are unreachable. C1b is PENDING-RF until RECFORM is accepted.
+- **C2 on M-lin is ABSENT for TF-C and TF-Q.** K8 and Theorem L show the update is GF(2)-linear, and `substratumGen_not_control` shows the stated interventions supply no quantum control.
+- **C2 on M-rnd is ABSENT on sources.** Its universality is undecided (UNIV-2, MEAS-Q; #1461).
+- **C3 is MODELLED or ABSENT.** There is no native setting writer (O-ACC).
+- **C4 is at most CONDITIONAL [O-ACC-EXEC].**
+
+**Expected headlines.** INCONCLUSIVE (PENDING-RF at C1b) while RECFORM is pending. After RECFORM, FIRST-MISSING-ASSUMPTION at C2 for both members, the missing assumption being a native operation set at T-exec that reaches a universal task family, or at C1b if RF-P is ABSENT for every admitted law.
+
+**PROTOCOL-SOURCED is unreachable on present evidence.** C4 cannot be PROVED while O-ACC-EXEC is open. Line 1 is kept so that the rule is complete; K1 and K2 reach it.
+
+**Why the unit is still worth running.** It assigns every component a status and a source on one anchor, separates the three tiers, separates the instance channel from the ready resource, produces the first complete total-resource ledger with sourced and modelled rows separated, and gives one prioritized obligation chosen by §6's criterion. An unexpected CONDITIONAL at C2 on M-rnd would come from an existing record and would be a G1 or G2 finding.
+
+**Scope of a FIRST-MISSING-ASSUMPTION outcome.** It is a source-assessment stop. It does not show that OI cannot host computation, and it says nothing about simulation cost (§4).
 
 ## 9. Stages
 
-1. **Stage 0.** This plan and `EVIDENCE.md`; independent non-author plan review at its exact head.
-2. **Stage 1, argument.** Needs separate owner authorization and a designated writer. Order: re-pin; re-check E7's uncertain citations; controls K1–K6; then the walk. Paper-only.
-3. **Later work** (each separately authorized): any computation or Lean; any simulation-cost question; any widening of the anchor; any search for a new mechanism.
+1. **Stage 0.** This plan and `EVIDENCE.md`, with independent non-author plan review of rev 1 at its exact head.
+2. **Stage 1, the argument.** Needs separate owner authorization and a designated writer. Paper-only. The order is:
+   1. re-pin;
+   2. **preconditions:** confirm Morita–Harao's linear-space content (K3), and re-check the other E7 citations (Bennett, Fredkin–Toffoli, Margolus, Bernstein–Vazirani, Barenco et al., Dawson–Nielsen, Gottesman, Aaronson–Gottesman, Hartmanis–Stearns);
+   3. controls K1, K2, K4a–c, K5–K8;
+   4. the K3 lemma;
+   5. classification of C1–C6 for both members;
+   6. the ledger;
+   7. the headline, the obligation and the productivity verdict;
+   8. a PENDING-RF addendum when RECFORM's outcome is accepted.
+3. **Later work.** Each piece needs separate authorization: any computation or Lean, any simulation-cost question, any widening of the anchor, and any search for a new mechanism.
 
-## 10. Size
+## 10. Stop condition
 
-The argument is at most about 10 pages. A component whose classification needs more than about 1.5 pages of new argument is UNDECIDED with the step named. K3's composition is at most half a page.
+The unit produces one report, at the first of:
+- every component classified and the rule applied;
+- a decision-rule control failed (VOID);
+- a step needing a premise outside §§1–3 (recorded, not adopted; that part is UNDECIDED);
+- the review budget exhausted.
 
-## 11. What the unit does not establish
+**Review budget.** One further plan revision after the rev 1 review, one argument, at most two review rounds of the report, and one mechanical PENDING-RF addendum.
 
-- No complexity result: no efficient simulation, no lower bound, no BQP/BPP statement, no hardware claim.
+A positive result on an alternative carrier starts no second assessment.
+
+## 11. Size
+
+The argument is at most about 12 pages. A part whose classification needs more than about 1.5 pages of new argument is UNDECIDED, with the step named. K3 and K4a's transfer are each at most half a page.
+
+## 12. What the unit does not establish
+
+- No complexity result: no efficient simulation, no lower bound, no BQP or BPP statement and no hardware claim. K3 is a conditional lemma about a classical model.
 - No position on whether OI preserves, explains or eliminates quantum computational advantage.
-- No new mechanism, physical rule or premise; nothing about carriers other than the anchor except as diagnostics.
-- No record-formation result (owned by RECFORM), no operation sourcing (owned by #1490), no native universality (owned by #1461), no approximation theorem (owned by #1216).
-- No operational realization unless C1–C6 are PROVED.
-- Nothing established on `main`: author work awaiting independent review (§A.46).
+- No new mechanism, physical rule or premise. Nothing about carriers other than M-lin and M-rnd, except as diagnostics.
+- No record-formation result (RECFORM owns it), no operation sourcing (#1490), no native universality (#1461) and no approximation theorem (#1216).
+- No operational realization unless C1–C6 are all PROVED.
+- No nonexistence claim: ABSENT refers to sources on `main`.
+- Nothing established on `main`: this is author work awaiting independent review (§A.46).
 
-## 12. No new physical premise
+## 13. No new physical premise
 
-None is adopted. Hypotheses named in CONDITIONAL verdicts are hypotheses under test (§A.29). Main's posit ledger (Main:738) is unchanged. The anchor's selection in §1 is a scope choice for assessment, not a claim about nature.
+None is adopted. Hypotheses named in CONDITIONAL verdicts are hypotheses under test (§A.29). Main's posit ledger (Main:738) is unchanged. The choices of the anchor (§1), the criterion IS (§2.2) and the task families (§2.3) are assessment criteria fixed before any argument. They are not claims about nature.
 
-## 13. Invariant to checkpoint (§A.41)
+## 14. Invariant to checkpoint (§A.41)
 
 | Invariant asserted | Checkpoint that measures it |
 |---|---|
-| Anchor fixed before any argument | Plan commit precedes every argument commit; reviewer diffs §1 between accepted plan and report |
-| Three operation tiers kept distinct | Report's component table has separate columns T-adm, T-avail, T-exec; K4a–K4c reproduce |
-| No operation counted as sourced because encoded or admissible | K4a, K4b, K4c, K6; reviewer checks each PROVED cell cites a T-exec source |
-| Statuses from the closed list of §2 | Every cell holds one of PROVED, CONDITIONAL, MODELLED, ABSENT, UNDECIDED |
-| Walk order fixed and first-match | Report lists components in C1–C6 order and states where the walk stopped; reviewer re-applies §6 |
-| Controls evaluated before verdicts | Report order: controls section precedes the walk; any failure stops at line 0 |
-| Control answers independent of checked statements | Each known answer cites a definition, [K] statement or §E7 reference, never a §2 verdict |
-| Neutrality | Text search of the report for "advantage", "BQP", "BPP", "simulat" outside §4, K-rows and §11; each hit checked against §4 |
-| No efficient-simulation inference from determinism | K3; reviewer checks no verdict uses determinism, reversibility or finiteness as a premise for efficiency |
-| Record components taken from RECFORM, not re-derived | Report's C4 row cites RECFORM's accepted outcome or prints CONDITIONAL-PENDING (RF); no P/W/H/R/N argument in the report |
-| O-ACC-EXEC carried | C4 is never PROVED while O-ACC is UNSOURCED; reviewer checks |
-| Ledger rows complete | C6 table has every row of §2.1, strong/weak and exact/approximate separated |
-| Size bounds | Page count; every over-limit component marked UNDECIDED |
-| No computation, Lean or manuscript change | Writer's statement and branch diff: paper files only, under the record directory |
-| No off-`main` support | §14 table reproduced and extended in the report |
-| No premise adopted | §12; reviewer checks no hypothesis is called adopted |
+| Anchor, IS, TF and walk order fixed before any argument | The plan commit precedes every argument commit; the reviewer diffs §§1, 2.2, 2.3 and 6 between the accepted plan and the report |
+| Every component classified, ledger complete | The report's component table has one row per part per member, with no blank status or source cell; the C6 table has every row of §2.4 |
+| Three operation tiers kept distinct; T-avail theory named | Separate columns T-adm, T-avail (`genTheory substratumClass`; `obsTheory` reading; "under (G)") and T-exec; K4a–c and K8 reproduce |
+| Nothing counted as sourced because encoded or admissible | K4a–c, K6(b), K7; the reviewer checks that each PROVED cell cites a T-exec source |
+| IS applied uniformly | K2 and K6(a) receive the same C1a verdict; K6(b) and K7 are MODELLED |
+| No PROTOCOL-SOURCED for a restricted family | K5 and K8 |
+| Statuses from the closed list of §2.1 | Every cell holds one of the six statuses |
+| Headline by first match in the stated order; obligation chosen by §6(a)–(c) | The reviewer re-applies §6 to the report's table, and recomputes the shared-ingredient count from the per-part dependency table |
+| Controls before verdicts | Report order: the controls section precedes the classification; a failure stops at line 0 |
+| Control answers independent of checked statements | Each known answer cites a definition, a [K] statement or an E7 reference, never a §2 verdict |
+| K3 composed from confirmed citations | The Stage 1 precondition entry records Morita–Harao's confirmed content; otherwise the report prints "K3 lemma not established" |
+| Neutrality | A text search of the report for "advantage", "speedup", "efficient", "classical simulation", "simulat", "BQP" and "BPP"; each hit outside §4, the K-rows and §12 is checked against §4 |
+| No efficient-simulation inference from determinism | K3(ii): the reviewer checks every verdict text |
+| RECFORM outputs taken, not re-derived; one-way dependency | C1b and C4 cells cite RECFORM's accepted line and label, or print PENDING-RF; the report contains no P/W/H/R/N argument and no request to RECFORM |
+| O-ACC-EXEC carried | C4 is never PROVED while O-ACC is UNSOURCED |
+| Productivity verdict from §7 only | The report names the G-item met, with its evidence, or prints "record-only" |
+| Size bounds | Page count; every over-limit part is UNDECIDED |
+| Paper-only, under the record directory | Branch diff: only paper files under the record directory |
+| No off-`main` support | The §15 table is reproduced and extended in the report |
+| No premise adopted | §13; the reviewer checks that no hypothesis is called adopted |
 
-## 14. Off-`main` trace (§A.42 item 8)
+## 15. Off-`main` trace (§A.42 item 8)
 
 | Reference | Claim it is attached to | Classification |
 |---|---|---|
-| Earlier OI-COMP-1 assessment (owner-reported ACCEPT; #1220 c.6748153622, c.6748266395) | Context for "OPEN" | Provenance; not locatable; not used (EVIDENCE F1) |
-| `claude/comp1-dev`, `-dev3`, `-predicted` | None | Provenance; different unit (COMP-1), landed content on `main` |
-| DELTA-O5 plan `6d753481` (R-int reading) | Context for T-avail | Provenance; not used as a source |
-| RECFORM plan `70dde941` / rev `1c1b3e4f` | §3 division of questions | Provenance for the plan's coordination; at execution, C4 cites RECFORM's **accepted outcome on `main`**, else prints the pending condition — no support off `main` |
-| BQP-AUDIT records on `research/bqp-*` (#1527 etc.) | Context | Provenance |
+| Earlier OI-COMP-1 assessment (owner-reported ACCEPT; #1220 c.6748153622, c.6748266395) | Context for "OPEN" | Provenance. Not locatable and not used (EVIDENCE F1) |
+| `claude/comp1-dev`, `-dev3`, `-predicted` | None | Provenance. A different unit (COMP-1), whose landed content is on `main` |
+| DELTA-O5 plan `6d753481` (R-int reading; tension E6) | Context for "under (G)" | Provenance, not used as a source |
+| RECFORM plan rev 2 `4b400a70` (rev 0 `70dde941`, rev 1 `1c1b3e4f`) | §3 mapping | Provenance for the plan. At execution, C1b and C4 cite RECFORM's **accepted outcome on `main`**, or print PENDING-RF; nothing rests on off-`main` content |
+| BQP-AUDIT records on `research/bqp-*` (#1527 and others) | Context | Provenance |
 | QOPS records on `research/qops-*` | Context | Provenance |
 | NATIVE-UNIV feasibility `2572854b` | Context | Provenance |
-| SUBSTATE-1 randomized-setting result (#914, research branch) | Context for C3 | Provenance; C3 cites only O-ACC on `main` |
-| Owner authorization text (relayed) | Standing | To be quoted from a GitHub record with author and time when the plan lands (EVIDENCE F2) |
-| GitHub Issues and comments cited | Planning context | Provenance; no scientific status (§A.45 rule 1) |
+| SUBSTATE-1 randomized-setting result (#914, research branch) | Context for C3 | Provenance. C3 cites only O-ACC on `main` |
+| Owner authorization, #1220 c.7276162382 (`amaybaum`, 2026-11-30T10:50:52Z) | Standing | Owner record on GitHub, quoted with author and time (§A.42 item 7) |
+| Other GitHub Issues and comments cited | Planning context | Provenance; no scientific status (§A.45 rule 1) |
 
-No claim of this plan or of the planned argument rests on off-`main` content.
+No claim of this plan, or of the planned argument, rests on off-`main` content.
 
-## 15. Bounded, paper-only scope and concurrency
+## 16. Bounded, paper-only scope and concurrency
 
-- Paper-only: definitions, reading, classification and the short [L]-composition of K3. No computation, no Lean, no GitHub write by the writer.
-- One writer on `research/comp-iface-1220-20261130` and its record directory; no other active item writes those paths. The unit writes nothing on RECFORM's, DELTA-O5's, #1216's or #1487's branches.
-- §A.40: before starting an agent or checkout, measure free space; below 500 MB no new agent, below 250 MB suspend and preserve. Use the existing shallow store read-only; no shared-store mutation.
-- Merging needs a separate owner decision.
+- **Paper only.** Definitions, reading, classification, and the short compositions K3 and K4a. No computation, no Lean, and no GitHub write by the writer.
+- **One writer.** There is one writer on `research/comp-iface-1220-20261130` and its record directory, and no other active item writes those paths. The unit writes nothing on the branches of RECFORM, DELTA-O5, #1216 or #1487.
+- **§A.40 limits.** Measure free space before starting an agent or a checkout: below 500 MB start no new agent, and below 250 MB suspend work and preserve it. Read the existing shallow store read-only, and do not mutate any shared store.
+- **Merging** needs a separate owner decision.
