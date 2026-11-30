@@ -541,17 +541,17 @@ idealized Turing tape is unbounded. Reversible Turing machines provide
 lossless-update examples, but this comparison does not identify a finite
 hidden-state inference problem with the halting problem. An infinite OI
 extension requires a separately specified normalized state or measure
-and well-defined dynamics. The boundary-only dependence approximation
-alone does not supply such an extension.
+and well-defined dynamics. The causal-cone dependence of the transition
+data ({[}GR §3.2{]}) alone does not supply such an extension.
 
 \textbf{Remark (effective finiteness and the computation comparison).}
-The finite visible sector and boundary layer can determine the
-leading-order accessible-time law under the deep-sector influence bound
-H-BD of {[}GR §3.2{]}. This is a comparison of observed laws, not a
-proof that total-carrier finiteness is physically unnecessary or that
-every infinite tape realizes the same law. The exact
-normalized-product-ancilla identity of Theorem 24(iii) concerns
-independently prepared, exactly decoupled added factors of any
+The finite visible sector and the finite set of hidden sites within
+\(n\) update steps of it determine the law over the first \(n\) update
+steps exactly, by the causal cone of {[}GR §3.2{]}. This is a comparison
+of observed laws, not a proof that total-carrier finiteness is
+physically unnecessary or that every infinite tape realizes the same
+law. The exact normalized-product-ancilla identity of Theorem 24(iii)
+concerns independently prepared, exactly decoupled added factors of any
 cardinality in a normalized state or law; an unnormalizable or coupled
 factor is outside it. The representation result of {[}Main §3.4{]}
 covers finite observable laws, while the history-readback sector retains
@@ -602,10 +602,13 @@ between descriptions relative to specified observations. Theorem
 ancillary cardinality while preserving the original coherent channel
 family. Alphabet change preserves observables only under the
 alphabet-size hypothesis of {[}SM §2.7{]}, which separates results
-proved for every \(q\ge2\) from those that carry \(q\). A deep sector
-coupled under the influence bound H-BD of {[}GR §3.2{]} instead
-preserves only the leading-order law in its stated regime. None of these
-comparisons makes every inaccessible quantity physically empty or
+proved for every \(q\ge2\) from those that carry \(q\). A finite deep
+sector, or one of any cardinality under hypotheses (D1)--(D5) of {[}GR
+Appendix B{]}, coupled only beyond the hidden sites within \(n-1\)
+update steps of the visible sector instead preserves the law over the
+first \(n\) update steps exactly, by the causal cone of {[}GR §3.2{]};
+this does not cover a deep sector coupled within those sites. None of
+these comparisons makes every inaccessible quantity physically empty or
 classifies all underlying implementations.
 
 \textbf{Mathematics and physics.} The evolution matrix of the ring wave
@@ -1648,9 +1651,11 @@ and, for a classical factor with \(\alpha(A)=1\), any measurable map
 \(w\); such enlargements are channel-preserving extensions, not members
 of \(\mathcal{G}_{\text{sub}}\), when their dynamics is not a bijection
 of configurations. An enlargement coupled to the boundary layer, even
-slowly, falls outside this identity: {[}GR §3.2{]} supplies only
-\(T_{ij}(t)=T_{ij}^{(B)}(t)+\mathcal O(t/\tau_{BD})\) under its
-deep-sector influence bound H-BD.
+slowly, falls outside this identity: {[}GR §3.2{]} supplies the law
+exactly over the first \(n\) update steps when the enlargement leaves
+the update on the visible sector and the hidden sites within \(n-1\)
+update steps of the visible sector unchanged, and does not cover longer
+windows.
 
 \emph{(iv) Graph isomorphism (up to statistical isotropy), with a
 qualification on the gauge sector.} Two coupling graphs \(G_\varphi\)
@@ -1735,12 +1740,14 @@ restriction, transfers exactly at every time. This includes a
 recurrence-scale property of the observed law when that property is
 established on a finite representative; it does not imply recurrence of
 every unobserved sector. An unnormalizable extension is outside Theorem
-24(iii) and this transfer. Across extensions coupled under H-BD, only
-statements insensitive to the \(\mathcal O(t/\tau_{BD})\) correction
-transfer. For example, \(T_{ij}=0\) does not transfer to
-\(T_{ij}=\varepsilon>0\) merely because
-\(\varepsilon=\mathcal O(t/\tau_{BD})\). Finite-carrier recurrence, and
-the accessible-window conditional-memory conclusion of {[}Main §2.3{]},
+24(iii) and this transfer. Across finite extensions, and extensions of
+any cardinality under hypotheses (D1)--(D5) of {[}GR Appendix B{]}, that
+leave the update on the visible sector and the hidden sites within
+\(n-1\) update steps of the visible sector unchanged, every statement
+expressible through \(T_{ij}(t)\) over the first \(n\) update steps
+transfers exactly ({[}GR §3.2{]}); this does not cover an extension
+coupled within those sites. Finite-carrier recurrence, and the
+accessible-window conditional-memory conclusion of {[}Main §2.3{]},
 remain distinct claims. \(\square\)
 
 \textbf{Remark (amplitude-scale gauge).} The proposed fixed-alphabet
@@ -3298,4 +3305,4 @@ Running-Vacuum Form of Dark Energy from the Cosmological Horizon,''
 Universality Classes of Embedded Observers,'' (2026).
 
 \end{document}
-% source-sha256: c7496557e908a10333f77c91efb9b18669ed1dbaba1050fca66faf7617a6dede
+% source-sha256: df6b87e6e384777e7f53a15ef7ad886a144f50d1ca2a3c8729eb60f6d920e649
