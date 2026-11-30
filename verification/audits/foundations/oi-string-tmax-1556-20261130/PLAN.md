@@ -1,8 +1,8 @@
-# #1556 OI-STRING T_max unit: plan (rev1)
+# #1556 OI-STRING T_max unit: plan (rev2)
 
 ## Status
 
-- **Stage.** Plan for independent non-author acceptance, revised (rev1) after the independent plan review of rev0 at `2e47c161` (verdict REVISE). RESPONSE.md maps each review item to its edit. No argument has been made and no computation has been run. The argument starts only after the plan is accepted and execution is separately approved by the owner.
+- **Stage.** Plan for independent non-author acceptance, revised (rev1) after the independent plan review of rev0 at `2e47c161` (verdict REVISE), and again (rev2) after the delta check of rev1 at `63008b6d` (verdict REVISE). The rev2 RESPONSE.md maps that check's items to their edits. No argument has been made and no computation has been run. The argument starts only after the plan is accepted and execution is separately approved by the owner.
 - **Authorization.** Planning only, under #1556 comment 7275954043 (`amaybaum`, 2026-11-30T10:41:55Z). The comment quotes the owner's decision of 2026-11-30; its OI-STRING part reads:
 
   > Approved: bounded planning for OI-AOP-1 (#1641) and OI-STRING (#1556). Execution requires separate approval. … For OI-STRING, independently assess the existing confinement obstruction and investigate its finite-time extension T_max(r,q). Distinguish native excitations from emergent effective strings. Use separate branches, obtain independent plan acceptance and respect the applicable concurrency limits. Do not introduce new physical premises or modify manuscripts.
@@ -80,8 +80,8 @@ The owner distinguishes mathematical possibility, physical selection and operati
 - **D8. Settings.**
   - **The infinite lattice Z^d.**
   - **The torus (Z/L_T)^d (finite representative, Main:62).** A torus stay time is defined only when the no-wrap window contains the exit time T_up(r) + 1 for the proved upper bound T_up.
-    - For class (F), the window is E15's: the extent of D plus 2t + 1 is at most L_T in each coordinate, for t = T_up(r) + 1.
-    - For class (X), the window is the a_1 condition (2r + 1) + 2t ≤ L_T at t = T_up(r) + 1. That is L_T ≥ 10r + 9 under the record's T_up = 4r + 3, and L_T ≥ 6r + 7 if T_up = 2r + 2 is proved.
+    - For tube statements, in every data class, the window is the a_1 condition (2r + 1) + 2t ≤ L_T at t = T_up(r) + 1. That is L_T ≥ 10r + 9 under the record's T_up = 4r + 3, and L_T ≥ 6r + 7 if T_up = 2r + 2 is proved. The a_1 condition suffices because route D1 treats the transverse coordinates as part of the coefficient ring, so it applies on the torus directly, with transversally periodic data of class (X), as long as the a_1 coordinate does not wrap. Transverse wrap-around needs no separate condition.
+    - E15's every-coordinate condition (the extent of D plus 2t + 1 at most L_T in each coordinate) is used only where an infinite-lattice statement is transferred to the torus by periodization: A-tor, and any statement proved only on Z^d.
     - Below the window no torus T_max is stated. "For all time" has no content on the torus, since every orbit is periodic.
 - **D9. Native excitation.** A solution, in the sense of D2, of a rule in 𝓛 on the substratum lattice itself. By linearity, the difference of two solutions of the same rule is again a solution (*N-diff*). A native statement about data in a tube is therefore a statement about tube-localized differences against any background solution.
 - **D10. Effective structure.** A feature of a description Π(history) for an admitted Π (D11), not of the native configuration. There are two kinds:
@@ -124,7 +124,7 @@ Every step carries an independence mark:
 |---|---|---|
 | A-a | **D.** The Main §3.3 coupling-graph cone (Main:370), in its clause for a site set of any cardinality with finite reading sets N_i (EVIDENCE §5), applied to the phase-space map (x(t−1), x(t)) ↦ (x(t), x(t+1)), whose coupling graph is the ℓ1 nearest-neighbour graph. The kernel covers the pointwise step (`iterate_dependsOnlyOn_ball`). The cone is a dependence statement; the step to a support bound is linearity, since the zero data give the zero solution | **H:** the record's induction h_{x(t)} ≤ max(h_{x(t−1)} + c, h_{x(t−2)}) |
 | A-C1, A-C2 | **D1, the front route.** A leading-slice recursion along ±e_1, written over Z/q directly. Its injectivity step is the only use of the unit hypothesis: multiplication by alpha is injective on Z/q and on configurations. It needs no CRT reduction, no field extension and no irreducibility. This is the R-tri kind of leading-term argument (EVIDENCE §5), used as a pattern only, not as a premise. Target statements, all unproved: **(L-F1)** with e_t := max{a_1 : a ∈ supp x(t)} (−∞ on a zero slice), e_{t−1} ≤ e_t implies e_{t+1} = e_t + 1, and symmetrically for the lower front; **(L-F2)** an exit bound for Tube_r derived from L-F1 and nonzeroness, together with **persistence**: once a front has passed ±r it advances at every later step, so the solution does not re-enter Tube_r. A-C2 is checked in its every-t form | **H:** the record's derivation of Corollary 2 from (b) (the arithmetic of E9, including its every-t clause) |
-| A-b | **D2.** The norm N(x(t), x(t+1)) = x(t)² − P x(t) x(t+1) + x(t+1)² is conserved in t. This is two lines of Laurent-ring algebra, written out in the report. The route combines it with front monotonicity in a general direction u, using initial forms in the domain F_p[x^±], and reduces composite q to prime q by Step 1 (H; its injectivity step is where the unit hypothesis enters). **Where d ≥ 2 must enter:** front monotonicity alone shows only that one of the ±u fronts eventually advances. K5 shows that in d = 1 the u-front can retreat forever while the −u front translates. D2 must exclude that through N: if h_{x(t)}(u) → −∞, the bound h_N(u) ≤ max(2h_t, c + h_t + h_{t+1}, 2h_{t+1}) (h_t := h_{x(t)}(u)) forces N = 0, so N ≠ 0 is the step at which d ≥ 2 is used (for d = 1 and alpha² ≡ 1 the glider has N = 0, E13). N ≠ 0 is attempted by a Newton-polytope argument; if that is not completed, Step 3 is re-derived by hand and marked **S** | **H** of Steps 4–6. This fallback is used if D2's transient constant is weaker than T*_u, so that (b) is checked as stated |
+| A-b | **D2.** The norm N(x(t), x(t+1)) = x(t)² − P x(t) x(t+1) + x(t+1)² is conserved in t. This is two lines of Laurent-ring algebra, written out in the report. The route combines it with front monotonicity in a general direction u, using initial forms in the domain F_p[x^±], and reduces composite q to prime q by Step 1 (H; its injectivity step is where the unit hypothesis enters). **Where d ≥ 2 must enter:** front monotonicity alone shows only that one of the ±u fronts eventually advances. K5 shows that in d = 1 the u-front can retreat forever while the −u front translates. D2 must exclude that through N: if h_{x(t)}(u) → −∞, the bound h_N(u) ≤ max(2h_t, c + h_t + h_{t+1}, 2h_{t+1}) (h_t := h_{x(t)}(u)) forces N = 0, so N ≠ 0 is the step at which d ≥ 2 is used (for d = 1 and alpha² ≡ 1 the glider has N = 0, E13). N ≠ 0 is attempted by a Newton-polytope argument; if that is not completed, Step 3 is re-derived by hand and marked **S**. The N ≠ 0 step gives eventual growth in every direction, but not the explicit transient T*_u | **H** of Steps 4–6. This is what checks (b)'s constant T*_u and its lower bound as stated, whatever D2 yields |
 | A-c | **H** of Step 5 | — |
 | A-C3 | **D1** for the tube-exit part: D1 is indifferent to the transverse coefficient ring, and so to gcd(L_z, q). **H** of Step 7 for (a) and (b) in transverse directions | — |
 | A-sc | Hand check of the reduction of Main:298 to E1 at (3, 2, 1). Check that SM:92, 106, 224, 232 and 240 say what EVIDENCE §4 quotes | — |
@@ -188,15 +188,15 @@ In every cell:
 - **Π-V.**
   - The E-diff is the visible difference δ_V(t) = (h + x_Δ)(t)|_V − h(t)|_V = x_Δ(t)|_V, for two histories that share their hidden initial configuration. Its support is supp δ_V(t) = supp x_Δ(t) ∩ V.
   - "δ_V exits Tube_r at t" means supp δ_V(t) ⊄ Tube_r.
-  - V is finite ((D1)), so the Π-V row is stated for class (F) data only.
+  - δ_V is defined for any data. The Π-V statements for N2 and N3 require V to contain the native solution's light cone up to the time assessed (D + t·oct). That containment needs D bounded, so those statements are made for class (F) data only.
   - A law-level object, the difference of visible transition laws, is not assessed beyond N1, where GR §3.2 lemma (a) already states it.
-- **Π-M.** The E-diff is the set of links at which M(h + x_Δ)(t) ≠ M(h)(t). "Exits Tube_r" means that this set contains a link with an endpoint outside Tube_r.
+- **Π-M.** The E-diff is the set of links at which M(h + x_Δ)(t) ≠ M(h)(t). "Exits Tube_r" means that this set contains a link with an endpoint outside Tube_r. The readout at time t reads native values at time t only, so the assessed time is fixed at t = T_up(r) + 1. The readout's reading radius affects only where the exit link may lie, not the time.
 - **Π-L.** The E-diff is defined as for Π-M, with L_obs in place of M. All three Π-L cells are fixed **UNDETERMINED in advance**, for the reason SM:232 gives: "the map φ→L_obs→Δ_g is not proved anywhere in this framework". No relation between native histories and Π-L histories is available to carry any statement across.
 
 | Native result (NATIVE) | Π-V: statement assessed | Π-L | Π-M: statement assessed |
 |---|---|---|---|
 | N1: light cone (A-a) | supp δ_V(t) ⊆ (supp Δ + t·oct) ∩ V for all t | UNDETERMINED (fixed) | The E-diff links lie within the readout's reading radius of supp x_Δ(t) ∪ supp x_Δ(t−1) |
-| N2: tube exit with persistence (A-C2, Part B) | For class (F) data Δ ⊆ Tube_r and V ⊇ (D + (T_up(r) + 1)·oct) ∩ Tube_{r+1}: δ_V exits Tube_r at t = T_up(r) + 1 | UNDETERMINED (fixed) | For Δ ⊆ Tube_r: the Π-M E-diff exits Tube_r by a stated time, for every background h |
+| N2: tube exit with persistence (A-C2, Part B) | For class (F) data Δ ⊆ Tube_r and V ⊇ D + (T_up(r) + 1)·oct: δ_V exits Tube_r at t = T_up(r) + 1 (by N1, δ_V(t) = x_Δ(t) at that time) | UNDETERMINED (fixed) | For Δ ⊆ Tube_r: for every background h, the Π-M E-diff exits Tube_r at t = T_up(r) + 1 |
 | N3: eventual growth in every direction (A-b) | The u-front of δ_V equals the native u-front of x_Δ while the latter lies in V | UNDETERMINED (fixed) | The Π-M E-diff grows in every direction u |
 | E-def objects (EFFECTIVE) | NOT-COVERED (fixed) | NOT-COVERED (fixed) | NOT-COVERED (fixed) |
 
@@ -211,7 +211,7 @@ Each cell not fixed above gets exactly one label, at the EFFECTIVE level:
 ### What Part C may state
 
 The only effective statements this unit makes are the cell labels, each with its written derivation or witness.
-- A TRANSFERS label on N2 × Π-V is a scoped statement about E-diff objects of Π-V for class (F) data, under the cell's condition on V.
+- A TRANSFERS label on N2 × Π-V is a scoped statement about E-diff objects of Π-V for class (F) data, under the cell's condition V ⊇ D + (T_up(r) + 1)·oct.
 - It is not, and is never restated as, a no-go for effective or observer-level strings, and not a statement about E-def objects.
 - S1′ (E20) stays "unsupported; the earliest unsupported OI → strings step" under every outcome.
 - No label is a statement about physical selection or operational realization.
@@ -276,12 +276,25 @@ Known before the argument: T_up(r) = 4r + 3 (the record, under re-derivation in 
 
 1. **VOID.** A Part B control fails, or Part A is VOID.
 2. **REFUTES-RECORD.** Part A is REFUTED at A-C2: a datum in the hypotheses has support inside Tube_r at some t ≥ 4r + 4. The datum is reported. QB1 is answered by it only if its τ is ∞, or if a new upper bound on T_max is proved in the same report; otherwise QB1 stays open.
-3. **T-EXACT(f).** T_up(r) = T_lo(r) = f(r; d, q, alpha) is proved for every r ≥ 0 and every member of 𝓛 with d ≥ 2. T_up is proved by an argument with persistence (L-F2), and T_lo by an explicit datum: each direction has its own witness (§A.34). QB4 reads "independent of q, alpha and d" only if f does not involve them, and only then is T_max^sup(r, q) = f(r) stated.
-4. **T-BRACKET(T_lo, T_up).** Both bounds are proved, T_lo < T_up for some r, and T_up(r) < 4r + 3 for some r. An improvement must go beyond what is known before the argument; T_lo = 2r + 2 from K2 does not count.
-5. **T-KNOWN.** Only the known bracket [2r + 2, 4r + 3] is re-derived, with A-C2 CONFIRMED.
-6. **T-OPEN.** The upper bound is not re-derived (A-C2 is INCONCLUSIVE). T_lo = 2r + 2 is still reported.
+3. **T-OPEN.** A-C2 is INCONCLUSIVE: the upper bound is not re-derived. T_lo = 2r + 2 is still reported.
+4. **T-NARROWER(scope).** A-C2 is CONFIRMED-NARROWER. The upper bound is re-derived only under narrower hypotheses or with a weaker constant than 4r + 3. The label states that narrowed scope (the members of 𝓛, data class and constant for which an upper bound is proved), reports that bound as T_up on that scope, and reports T_lo = 2r + 2.
+5. **T-EXACT(f).** A-C2 is CONFIRMED, and T_up(r) = T_lo(r) = f(r; d, q, alpha) is proved for every r ≥ 0 and every member of a named set 𝓜 ⊆ 𝓛 with d ≥ 2. T_up is proved by an argument with persistence (L-F2), and T_lo by an explicit datum: each direction has its own witness (§A.34). QB4 reads "independent of q, alpha and d" only if f does not involve them and 𝓜 is the whole of 𝓛 with d ≥ 2, and only then is T_max^sup(r, q) = f(r) stated.
+6. **T-BRACKET(T_lo, T_up).** A-C2 is CONFIRMED, both bounds are proved on a named set 𝓜, T_lo < T_up for some r, and T_up(r) < 4r + 3 for some r. An improvement must go beyond what is known before the argument; T_lo = 2r + 2 from K2 does not count.
+7. **T-KNOWN.** A-C2 is CONFIRMED, and only the known bracket [2r + 2, 4r + 3] is re-derived.
 
-While K2 passes there is no outcome with an unproved lower bound, so rev0's T-RECORD is removed.
+**Mapping from A-C2.** Each Part A outcome for A-C2 maps to exactly one group of Part B labels:
+
+| A-C2 | Part B label |
+|---|---|
+| VOID | VOID |
+| REFUTED | REFUTES-RECORD |
+| INCONCLUSIVE | T-OPEN |
+| CONFIRMED-NARROWER | T-NARROWER |
+| CONFIRMED | T-EXACT, T-BRACKET or T-KNOWN, by first match |
+
+**Partial coverage.** If T-EXACT, T-BRACKET or T-KNOWN holds only on a proper subset 𝓜 of 𝓛 (d ≥ 2), the label carries the scope fields of the scope rule (rule, d, q, alpha, data class, tube, setting). The members outside 𝓜 receive their own label, by applying the same list to them.
+
+While K2 passes, there is no outcome with an unproved lower bound.
 
 **QB5–QB8.** For each class, tube and setting, the sub-verdict is one of:
 - **EXTENDS(T_lo, T_up):** the bounds are proved for that case;
@@ -296,7 +309,7 @@ The labels are defined above. A cell not fixed in advance is TRANSFERS or DOES-N
 
 ### Scope of negative results (Code Review Rules, "Bridge and no-go scope")
 
-- Each REFUTED, T-EXACT, T-BRACKET or EXTENDS verdict names the class it covers: rule, d, q, alpha, data class, tube and setting.
+- Each REFUTED, T-NARROWER, T-EXACT, T-BRACKET, T-KNOWN or EXTENDS verdict names the class it covers: rule, d, q, alpha, data class, tube and setting.
 - No verdict is stated for a rule outside 𝓛 or for an effective description other than through a Part C cell.
 
 ## Productivity test (§A.31), fixed before the argument
@@ -309,7 +322,7 @@ The labels are defined above. A cell not fixed in advance is TRANSFERS or DOES-N
   - **(i)** the tube-exit statement is proved without the condition d ≥ 2, or without gcd(L_z, q) = 1. This exposes that the S1 row's stated conditions (E20, E10) are needed for the every-direction growth (A-b), not for tube exit.
   - **(ii)** the tube-exit statement is proved for class (X). The S1 row's exclusion then covers native excitations extended without bound along the tube, which is the string-like case, rather than only finitely supported or coprime-periodic ones.
 
-Otherwise Part B is ELABORATING, and an outcome of T-KNOWN or T-OPEN is record-only. Before any novelty claim, a bounded literature check is made on the polynomial treatment of additive cellular automata ([background], Martin-Odlyzko-Wolfram 1984). Every literature statement is marked verified or [background], as in the record. A novelty claim not checked against the literature is limited to "new to the corpus".
+Otherwise Part B is ELABORATING. An outcome of T-KNOWN or T-OPEN is record-only, and T-NARROWER takes the §A.31 class of A-C2's CONFIRMED-NARROWER label. Before any novelty claim, a bounded literature check is made on the polynomial treatment of additive cellular automata ([background], Martin-Odlyzko-Wolfram 1984). Every literature statement is marked verified or [background], as in the record. A novelty claim not checked against the literature is limited to "new to the corpus".
 
 ## Outcomes fixed in advance (disclosure)
 
@@ -320,7 +333,7 @@ Otherwise Part B is ELABORATING, and an outcome of T-KNOWN or T-OPEN is record-o
 **Expected (planning-time sketch, not evidence).**
 - **Part A:** CONFIRMED for the core.
 - **Part B:** the front route D1 suggests that T_up meets K2's value. The expected verdict is T-EXACT(2r + 2) for the primary quantity, with f independent of q, alpha and d. EXTENDS(2r + 2, 2r + 2) is expected for (P_{L_z}) with any L_z, for (X) and for Cyl_r. QB8 is expected to give the same value for d = 1, where the record makes no claim.
-- **Part C:** N1 × Π-V TRANSFERS. N2 × Π-V TRANSFERS under the cell's condition on V. The Π-M cells are UNDETERMINED. The Π-L cells are fixed UNDETERMINED, and the E-def row is fixed NOT-COVERED.
+- **Part C:** N1 × Π-V TRANSFERS. N2 × Π-V TRANSFERS under the cell's condition V ⊇ D + (T_up(r) + 1)·oct. The Π-M cells are UNDETERMINED. The Π-L cells are fixed UNDETERMINED, and the E-def row is fixed NOT-COVERED.
 
 **Favourable-branch scrutiny (§A.31).** The expected Part B outcome is stronger than the record in constant and in scope, and it comes from a simpler route. That route is therefore pressure-tested at each of these points, and each check is recorded in the report:
 - (i) zero slices (D3);
@@ -374,7 +387,7 @@ Otherwise Part B is ELABORATING, and an outcome of T-KNOWN or T-OPEN is record-o
 | REPORT-r3 §5.7 scratch scripts | Not used (Controls) | Provenance |
 | #1245 record (R-tri, B-up, K7) | Analogue for D1 and control K7 | Support on `main` (preserved record). Used as a pattern and a control, not as a premise (§A.46 item 7) |
 | #1558 findings | Operational-realization row | Context; the kernel identifiers are on `main` |
-| #1641 | Branch separation and concurrency | Provenance |
+| #1641 (OI-AOP-1) | Branch separation and concurrency (PLAN Status) | Provenance |
 
 ## Does not establish
 

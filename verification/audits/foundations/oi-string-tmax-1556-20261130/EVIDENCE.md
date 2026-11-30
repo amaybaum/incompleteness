@@ -1,8 +1,8 @@
-# #1556 OI-STRING T_max unit: evidence review (rev1)
+# #1556 OI-STRING T_max unit: evidence review (rev2)
 
 ## 0. Status, pin, scope
 
-- **Stage.** Evidence review for the plan in PLAN.md, revised (rev1) after the independent plan review of rev0 at `2e47c161` (verdict REVISE). RESPONSE.md maps each review item to its edit. No argument and no computation has been made. Both files go to independent non-author plan review before any argument.
+- **Stage.** Evidence review for the plan in PLAN.md, revised (rev1) after the independent plan review of rev0 at `2e47c161` (verdict REVISE), and again (rev2) after the delta check of rev1 at `63008b6d` (verdict REVISE). The rev2 RESPONSE.md maps that check's items to their edits; rev2 changes this file only in the X10 row. No argument and no computation has been made. Both files go to independent non-author plan review before any argument.
 - **Authorization.** Planning only. Recorded at #1556 comment 7275954043, posted by `amaybaum` at 2026-11-30T10:41:55Z, which quotes the owner's decision of 2026-11-30 verbatim:
 
   > Approved: bounded planning for OI-AOP-1 (#1641) and OI-STRING (#1556). Execution requires separate approval.
@@ -147,4 +147,4 @@ Native rules outside the record's class, which this unit does not open: F linear
 | X8 | #1558 findings (operationally classical interface) | The operational-realization distinction (PLAN) | Context only. The kernel identifiers `obsTheory_nonnegBounded` and `sourcing_rule_independent` are present on `main` |
 | X9 | #1556 comment 7275954043 (`amaybaum`, 2026-11-30T10:41:55Z) | This unit's authorization and writer (§0) | Owner decision relied on by this record; quoted in full in §0 with author and time (§A.42 item 7), so the record carries the content it uses |
 | X11 | PR #1666 | Guiding draft PR (§0) | Provenance |
-| X10 | #1641 (OI-AOP-1) | Branch separation only | Provenance |
+| X10 | #1641 (OI-AOP-1) | Branch separation and concurrency (PLAN Status) | Provenance |
