@@ -10,6 +10,7 @@
 - **Base.** D is `dac20314b45e5470e736f2ffa21fc9207cc31bb3`, and line numbers are at D.
 - **Rule applied.** PLAN §3, the headline per target (first match), with the S4 label table as input. The four coordinator rulings below are disclosed as readings for the S6 result reviewer.
 - **Status.** Paper derivations [EA-here] await independent result review (S6) and owner acceptance (S7). Nothing here is established on `main`, and no premise is adopted (§A.50 item 6).
+- **Revision.** The independent S6 result review of head `a7296bc9` returned ACCEPT-WITH-NITS. It hand-checked every [EA-here] derivation as correct, found that the labels follow the frozen ladder and the four readings are defensible, and confirmed the order of work, non-adoption and the non-use of E3. Its wording nits N1–N5 are applied in place here and in CHECKPOINT-S4.md. No label and no headline changed.
 - **Named conditions on every verdict.**
   - Decision N (#1245 c.7276768866); E3 is not used.
   - SUB-CAP (SUBSTATE-1's boundary-capacity result) is carried as an explicit conditional dependency (#914 c.7286622061).
@@ -51,7 +52,10 @@
 
 **Demonstrated within G-REF** (reported apart from the open steps, as the owner instructed):
 - **The value of λ: NO-SELECTION** for every value of LAT-EXP in (i)–(iii), by C-ZERO. No tested principle fixes the energy zero. (iv) is not tested.
-- **H-EQ: negative in every Q-P3 branch.** If no real E exists, λ = 0 and the residual vanishes identically, so the implied vacuum density is zero: REJECTED-EMPIRICAL. If E exists, the residual is a conserved preparation constant that can be adjusted (Rf4): REFORMULATION. In both branches, the prediction that relaxation fixes the sign of w + 1 is contradicted by conservation.
+- **H-EQ: negative in every Q-P3 branch.**
+  - **If no real E exists:** λ = 0 and the residual vanishes identically, so the implied vacuum density is zero: REJECTED-EMPIRICAL. This shows that the equilibrium principle leaves the observed Ω_Λ unexplained. It is not a claim that the framework predicts Λ = 0 overall. C-REL also fails in this branch, since the only source is the uniform λN term.
+  - **If E exists:** the mean residual is a conserved preparation constant that can be adjusted (Rf4): REFORMULATION.
+  - In both branches, the prediction that relaxation fixes the sign of w + 1 is contradicted by conservation of the mean.
 - **H-NULL, H-EP and H-BI: NO-SELECTION.**
 - **H-COV's source:** if Q-P3 finds no real E, H-COV's source is the uniform λN term alone, which C-REL rejects.
 
@@ -77,27 +81,29 @@ No route to an imported target value was used. D-IMP was silent on every chain, 
 | Deep-law selection: a physically stated deep-sector temperature, or a correlated non-invariant law | S4 B1.2 and B1.3 | Not on `main`. The hidden-sector temperature on `main` is T_cl under H-count, which is 𝓘2 |
 | SUB-CAP | The boundary count K in the product-law threshold | SUBSTATE-1 (#1014); conditional dependency |
 
-**NO-CONSUMER.** Outside the E3-coupled set U*, every use of H-BD is carried exactly by the collar form (H-BD derive record; a063286f), and no bound was obtained. No result on `main` consumes G-BD.
+**NO-CONSUMER.** Outside the E3-coupled set U*, every clause citing H-BD is UNCONSUMED, CONE-CARRIED or EXCLUDED (H-BD derive record, Part 1; collar restatement a063286f), and no bound was obtained. No result on `main` consumes G-BD.
 
 **Demonstrated within G-BD:**
 - **Uniform law:** REJECTED (C-LIN, fraction ≥ ½).
-- **Product laws:** the measure-form bound at step 0 requires p_min ≤ (31/K)·ln(1/(1−δ)), independent of H. For δ ≤ ½ this is p_min ≤ 21.5/K, about 1.4 × 10⁻¹²¹ at the GR cut (K ≈ 1.5 × 10¹²²). Laws above the threshold are REJECTED.
+- **Product laws:**
+  - The measure-form bound at step 0 requires p_min ≤ (31/K)·ln(1/(1−δ)), independent of H. For δ ≤ ½ this is p_min ≤ 21.5/K, about 1.4 × 10⁻¹²¹ at the GR cut (K ≈ 1.5 × 10¹²²). Laws above the threshold are REJECTED.
+  - The threshold assumes a common p across sites. With site-dependent p, it applies to the minimum of min(p_x, 1 − p_x) over the chosen K/31 sites.
 - **H-CONE-EM and H-BX:** REJECTED in exact and counting form (CHECKPOINT-S3 §2).
 
 ## 3. Findings (§A.31 output, carried from S4)
 
-| Finding | Class |
-|---|---|
-| The fork for the site-count term. Under (i), w = k/3, where k is the scaling exponent of the physical energy per site: dust only for k = 0, radiation-like for k = 1, and λ′g only for k = −3. Under (ii), condition U forces λ′g, realizable only within a horizon-scale patch | NEW (conditional) |
-| H-EQ: conservation fixes the equilibrium residual at preparation, so MIX-ROUTE drops out and the relaxation-signed prediction fails | NEW (exposes a hidden assumption) |
-| Product-law threshold for measure-form H-BD on the selected update | NEW (a necessary condition for L10) |
-| N carries no thermal information; the ℤ/qℤ invariants need a non-additive lift | ELABORATING |
-| The exact rule's mod-q invariants give no real local current | ELABORATING |
+| Finding | §A.31 class | Meets the frozen test? |
+|---|---|---|
+| The fork for the site-count term. Under (i), w = k/3, where k is the scaling exponent of the physical energy per site: dust only for k = 0, radiation-like for k = 1, and λ′g only for k = −3. Under (ii), condition U forces λ′g, realizable only within a horizon-scale patch. w = k/3 is the standard scaling algebra and λ′g under U is standard relativistic hydrostatics; their content here is the application to the site-count term and the dependence on the ε calibration | NEW (conditional) | Yes: decided branches of the fork |
+| H-EQ: on a fixed site set, conservation fixes the mean equilibrium residual at preparation, so MIX-ROUTE drops out of it and the relaxation-signed prediction fails | NEW (exposes a hidden assumption) | No: the assumption is in the plan's dossier, not on `main` |
+| Product-law threshold for measure-form H-BD on the selected update | NEW (a necessary condition for L10) | No: a necessary condition, not a bound with independently fixed thickness |
+| N carries no thermal information; the ℤ/qℤ invariants need a non-additive lift | ELABORATING | No |
+| The exact rule's mod-q invariants give no real local current | ELABORATING | No |
 
-**Productivity test (§A.31): met** by the three NEW findings. None is a selection: each is a conditional constraint or an exposed assumption.
+**Productivity test (§A.31): met, through the fork finding alone.** The other two NEW findings keep their §A.31 classes but do not meet the frozen test's wording. None is a selection: each is a conditional constraint or an exposed assumption.
 
 **Assumption-watch markers.**
-- A conserved substratum source cannot carry relaxation-driven time dependence.
+- On a fixed site set, the spatially averaged density of a conserved additive source is fixed by preparation; relaxation redistributes it but cannot change the mean. This does not cover local densities, sources exchanging with another component, or LAT-EXP (iv).
 - The physical form of any per-site lattice quantity under expansion depends on the time dependence of the ε calibration (w = k/3).
 
 **Departures from the plan's preregistered expectations** (reading 4; the plan is frozen at `7e581335`):
