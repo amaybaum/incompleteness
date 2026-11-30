@@ -47,10 +47,18 @@ confers no protection, and "the framework needs this to be true" is never an arg
   enable meaningful theoretical progress, record which results depend on each, and subsequently
   investigate their necessity, sufficiency, derivability and eliminability. Each introduced
   assumption is a named hypothesis with a stated status, subject to the Layer-0 test above where it
-  alters the substratum. Never present an assumed result as an independently derived result. This
+  alters the substratum. Never present an assumed result as an independently derived result.
+  A physical assumption begins from the physical property it describes, stated before its
+  mathematical representation, and carries a stated level of support at each of three levels:
+  mathematical (consistent and productive), physical (independently motivated, or with a
+  plausible mechanism) and empirical (supported by observation, including observed confirmation
+  of its distinctive predictions). Its ability to produce a desired result is not physical justification, an
+  independent prediction is not empirical confirmation, and mathematical consistency is not
+  physical justification. An assumption lacking physical justification may be investigated
+  provisionally, but is not presented as physically established. This
   complements the rules above and replaces no other rule of this file; it governs research units
   authorized after its adoption, and leaves existing authorizations and preregistrations unchanged.
-  (Adopted 2026-11-30 by owner decision, `amaybaum`.)
+  (Adopted 2026-11-30 by owner decisions, `amaybaum`.)
 
 **OI's research target (a hypothesis, not a premise or a result).** OI tests whether quantum
 mechanics is the effective description an embedded observer obtains through finite measurements
