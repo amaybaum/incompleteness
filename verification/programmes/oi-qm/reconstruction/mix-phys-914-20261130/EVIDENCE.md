@@ -1,9 +1,10 @@
-# MIX-PHYS under #914: evidence before the plan (rev 0)
+# MIX-PHYS under #914: evidence before the plan (rev 1)
 
 **Standing.**
 - Read-only evidence review for the planning unit MIX-PHYS. It is a model-written planning document. Nothing here is computed, proved, adopted or established on `main`.
 - Base: drafting snapshot `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`, with AGENTS.md §A.29 as amended on 2026-11-30 (physical assumptions stated physically first, with mathematical, physical and empirical support levels). Repository paths and line numbers refer to `D` unless another commit is named. Off-`main` records were read with `git show` at the commits named; #914 records with `gh api` GETs.
 - Writer: Claude. Accountable Issue #914.
+- Revision 1 accompanies PLAN rev 1, which answers the independent review of rev 0 at `13dcf14d`. Here it adds the state-class consumers (§2), the search terms for them (§3), and the off-`main` reports of BSM-2 and A5-PHYS (§1).
 
 ## 0. Authority and owner background (quoted verbatim)
 
@@ -23,7 +24,9 @@
 | A3-READ | `research/recform-914-20261130` at `9ee5726e` (PR #1662, off `main`) | Accepted (#914 c.7277927374) | H1, H2 MET-BY-CITATION (S1, S2: the harmonic-mixing bound); no cited sufficient condition for diffusivity is met (H3a to H3c); the mover at G (S3); routing row B, with row C reachable only through diffusivity |
 | RECFORM-2 REPORT | `research/recform2-914-20261130` at `6796a9c3` (PR #1673, off `main`) | Accepted (#914 c.7279706105); Q-B and SF-3 restated conditional on diffusivity | B-strong (Cesàro along every progression, on every cylinder); the route "density-one convergence ⇒ B-strong"; IC-B at G; SF-1 and SF-2 (no mixing used) |
 | BSM-2 PLAN rev 2 | `research/bsm2-1059-20261130` at `0680073b` (PR #1677, off `main`) | Accepted plan; execution in lane 3 | Noise classes NC-A to NC-Z, core and periphery (§4.1); the costs under E-ext and E-int (§2.2, §3); the age question, with product starts labelled CONDITIONAL-ON-DIFFUSIVITY (§4.4) |
+| BSM-2 REPORT | same branch at `c670a0f7` (off `main`) | Execution report, awaiting review and landing | Read only once on `main`; until then any support-level score from it is PENDING in Stage 3 |
 | A5-PHYS PLAN r3.2 | `research/a5-phys-1049-20261130` at `952d5ef1` (off `main`) | Plan; execution in lane 2 after its re-review | Rule classes W0, W1f, W1, W3, W4, X1 and their inclusions (§2, §4) |
+| A5-PHYS REPORT | same branch at `c36d498a` (off `main`) | Execution report, awaiting review and landing | As for BSM-2's report |
 | BSM-1 REPORT | `verification/programmes/oi-qm/reconstruction/born-sel-measure-1059-20261130/REPORT.md` (on `main`) | Model-reviewed record | Selectors and their Haar classes (`:98` to `:108`); Q-N1, Q-N2, H-IND (`:194` to `:225`) |
 | δ-conditions REPORT | `verification/programmes/oi-qm/approximation/delta-sourcing-o5-20261130/REPORT.md` (on `main`) | Accepted and landed (#1664) | V_0 in R-dyn uses only P-prod of the uniform product prior, "Uniformity is not used" (`:308`), finding F6 (`:347`, `:530`) |
 | O-ACC2 REPORT | `verification/programmes/oi-qm/reconstruction/o-acc2-914-20261130/REPORT.md` (on `main`) | Preserved record | T3 dichotomy (`:111`); T4, NC-A noise gives product Haar as the unique stationary law for every `d` (`:113`); G0 mover transport (`:133`) |
@@ -44,7 +47,9 @@
 | Substratum | `:24`, `:58`, `:129`, `:135`, `:137` | Reconstruction theorem under "C2-mixing"; the mixing hypothesis "remains open"; the (C3) bound "with no mixing hypothesis" |
 | Structure | `:138`, `:718` | Local residue "conditional on C2-mixing"; slow local mixing as an observer-admitting feature under (EM) |
 | SM | `:290` to `:298` | "Single-cycle ergodicity is needed to identify the empirical law of one occupied orbit with the uniform law on the whole shell, not for the existence of that invariant ensemble"; "Whether one realized map supports both the structural chain and the required stationary law remains open" |
-| GR | `:48`, `:565`, `:801` to `:833` | Hubble-time mixing scale as a physical input for (C2); Theorem A.8 conditional on H-scramble; the Haar measure on Hilbert space differs from counting on configurations (`:817`) |
+| GR | `:48`, `:460` to `:536`, `:565`, `:801` to `:833`, `:885` | Hubble-time mixing scale as a physical input for (C2); a relaxation time of order `H⁻¹` with an uncomputed relaxation kernel; (D5), the uniform hidden prior; Theorem A.8 conditional on H-scramble; the Haar measure on Hilbert space differs from counting on configurations (`:817`) |
+| SM, state-class results | `:48`, `:122`, `:150`, `:160`, `:252`, `:1225` | The area law "in the uniform state class, for a law invariant under the update and the reversal (H-µ(φ,Θ)), assumed as a hypothesis and not adopted", obtained from "uniform initial conditions" and feeding the Jacobson input; Lemma 1c under H-µ(φ,Θ); the open stationary-law obligations |
+| Main, priors and equilibrium state | `:449`, `:455` to `:475`, `:465`, `:764`, `:766` | The common uniform hidden prior; ETH dephasing and the quantitative mixing form with reference prior `π_H`; a local equilibrium macrostate in the sense of canonical typicality, which `:766` separates from the temporal mixing (EM) posits |
 
 Book mirrors (`book/*.md`, `book/The-Incompleteness-of-Observation-FULL.md`) carry these statements and are checked in execution only for consistency with the rows' sources.
 
@@ -63,11 +68,20 @@ Book mirrors (`book/*.md`, `book/The-Incompleteness-of-Observation-FULL.md`) car
 | `H-scramble` | 4 | 8 | 54 |
 | `C2-mixing` | 5 | 3 | 8 |
 | `conditional-mixing` | 2 | 4 | 5 |
+| `invariant (law\|measure)` | 5 | 3 | 147 |
+| `uniform state class` | 2 | 0 | 32 |
+| `uniform (hidden )?prior` | 5 | 7 | 135 |
+| `equilibrium` | 7 | 14 | 104 |
+| `typical` | 10 | 12 | 125 |
+| `relaxation` | 5 | 9 | 83 |
+| `stationary law` | 1 | 2 | 67 |
+| `H-µ` (in either spelling) | 1 | 0 | 9 |
 
-Paper counts include the generated `.tex` files. Findings of the search, as search results only:
+Paper counts for the first nine terms include the generated `.tex` files; for the last eight they count `papers/*.md` and `book/*.md` only. Findings of the search, as search results only:
 - In `papers/`, the only hits for `diffusiv` are `Structure.md:1277` and its `.tex`, an unrelated use ("subdiffusive vs diffusive transport"). No paper on `main` states or uses diffusivity of the native rule, asymptotic randomization, or convergence of `F^t_* µ_0` to Haar. Paraphrases ("Cesàro", "limit law", "randomization", "approach to Haar") are to be searched at the execution snapshot (PLAN §2) before this is relied on.
 - In `verification/`, `diffusiv` and `asymptotic randomi` occur in C-ENV, LAW-LIFT, O-ACC2, BSM-1's evidence and `phase1-post-a1-obstructions-20261127/REPORT-r3.md:216`; each cites Pivato–Yassawi and leaves the question open.
 - The mixing hypotheses the papers do state are on axes H and R of PLAN §1 (posit (v), (EM), the conditional-mixing hypothesis, single-cycle ergodicity, H-scramble), not axis T.
+- Several paper results are stated for a posited state class rather than for a dynamics (axis Q): the uniform state class and H-µ(φ,Θ) in SM, the uniform and reference hidden priors in Main and GR, and the local equilibrium macrostate in Main §4.6. Whether reaching such a class from a preparation needs an axis-T property is PLAN §3 step 5's question.
 - The axis-T consumers are programme records: A3 (C-ENV, LAW-LIFT, O-ACC2 T3), RECFORM-2's B and SF-3, BSM-2's age question.
 
 ## 4. Literature
