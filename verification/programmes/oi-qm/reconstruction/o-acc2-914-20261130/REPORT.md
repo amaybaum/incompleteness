@@ -5,12 +5,14 @@
 - Authorization: owner `amaybaum`, [#914 c.7272089508][auth] (2026-11-30T07:45:32Z). Writer: Claude. Base: `main` at `bfb66ac3`.
 - Method: hand-checkable algebra only. No computation of any kind was run, and no example was found by search. No Lean, manuscript, census or registry change is made, and no premise is adopted.
 - The plan's objects, criteria 𝒬 and N, the Gibbs probe, statements, controls and decision rule are used unchanged.
+- Revision r1: text-only revision after the independent result review of `719f60a6` (REJECT, text only: B1–B3, N1–N9). No proof, control or verdict changes. N10 is left as the review records it.
 - This is the author's argument. An independent result review is required before any use.
 
 **Support layers (as fixed by the plan).**
 - [K]: none.
 - [P-here]: argued in this report.
-- [P-main]: a paper record on `main` with model review. This covers O-ACC (`o-acc-native-record-20261117/O-ACC.md`), LAW-LIFT and O-P2G (both preserved under §A.46 item 8, with independent verification beyond model review outstanding), C-ENV, and R1-INF (a writer's record; not used as a premise). Every [P-main] step a verdict relies on is re-derived here.
+- [P-main]: a paper record on `main` with model review. This covers O-ACC (`o-acc-native-record-20261117/O-ACC.md`), LAW-LIFT and O-P2G (both preserved under §A.46 item 8, with independent verification beyond model review outstanding), and C-ENV. Every [P-main] step a verdict relies on is re-derived here.
+- R1-INF is not [P-main]: it is a writer's research record whose status line asks for a delta review (`r1-inf-20261119/RESULT.md:3-8`). It is cited as provenance, its Prop. 6 is re-derived here (G0), and it is not used as a premise.
 - [O]: a standard result, stated with its hypotheses where used.
 
 **Notation (plan §1).**
@@ -21,7 +23,7 @@
 
 ## 0. Outcome
 
-All controls C1–C8 reproduce their known answers (§5). The plan's rule (§6) gives **NO-SOURCED-RECORD**.
+All controls C1–C8 reproduce their known answers (§5). The plan's rule (§6) gives **NO-SOURCED-RECORD**, with A3 undecided (T3).
 
 | Component | Verdict | Layer | Fixed in advance? |
 |---|---|---|---|
@@ -68,7 +70,7 @@ For supported `(j, u)`, divide by `Pr(J = j, U = u) = Pr(J = j) Pr(Z_{V(j)} = u)
 - the audit's H-cur zero, `I(cur_t; cur_{t+1}) = 0` (c.6563978459 §3);
 - O-ACC Props. 1–3.
 
-The statement for every invariant law with independent slices is new to the corpus.
+The closest prior is O-P2G D5 (REPORT §6), whose A′ argument uses only independence of consecutive readouts. New to the corpus is the address/posterior form, eq. (2) for previous-slice-addressed readouts, for every invariant law with independent slices.
 
 **S1⇒ (∀ d, q, α, ∀ μ ∈ Inv: `X`, `Y` dependent ⇒ VR-stat(μ), with constant `J` and a two-valued cylinder `M`).** [P-here], [O]
 
@@ -80,9 +82,9 @@ So there are a cylinder `B` of `Y` and a cylinder `C = {Z_W ∈ c}` with `Pr(B �
 - `V` an ordering of `W`, with `k = |W|`;
 - `U = Z_W`.
 
-If `Pr(M = 1 | U = u) = Pr(M = 1)` held for every supported `u`, summing over `u ∈ c` would give `Pr(M = 1, U ∈ c) = Pr(M = 1) Pr(U ∈ c)`, a contradiction. So some supported `u` has a posterior different from `Pr(M | J) = Pr(M)`: VR-stat. ∎ New to the corpus, elementary.
+If `Pr(M = 1 | U = u) = Pr(M = 1)` held for every supported `u`, summing over `u ∈ c` would give `Pr(M = 1, U ∈ c) = Pr(M = 1) Pr(U ∈ c)`, a contradiction. So some supported `u` has a posterior different from `Pr(M | J) = Pr(M)`: VR-stat. ∎ New to the corpus, elementary. This is a stationary two-time correlation of the law, present at every tick. It is not a record written, held or read, and it establishes no measurement, memory or observation.
 
-**Consequence (S1⇐ with S1⇒).** For `μ ∈ Inv`, the O-ACC value channel is closed for every admissible readout if consecutive slices are independent, and open for some admissible readout otherwise. The two directions are proved separately above.
+**Consequence (S1⇐ with S1⇒).** For `μ ∈ Inv`, the O-ACC value channel is closed for every admissible readout if consecutive slices are independent, and open in the VR-stat sense (a stationary correlation) for some admissible readout otherwise. The two directions are proved separately above. This is a stationary two-time correlation of the law, present at every tick. It is not a record written, held or read, and it establishes no measurement, memory or observation.
 
 ## 2. The laws of 𝒬 and N
 
@@ -92,21 +94,21 @@ If `Pr(M = 1 | U = u) = Pr(M = 1)` held for every supported `u`, summing over `u
 
 The A2 law is the counting law on states of the torus `(ℤ/L)^d`, lifted to `L`-periodic configurations. Torus states are pairs of torus slices, so the counting law is uniform on `Per_L × Per_L`, where `Per_L` is the set of `L`-periodic configurations of `Q^{ℤ^d}`. This is a product law, so `X ⫫ Y`.
 
-It lies in `Inv`, re-derived from R1-INF Lemma 1(a) and NR-1 Lemma 2.1:
+It lies in `Inv`, re-derived from R1-INF Lemma 1(a) (NR-1 Prop. 4.3 gives its marginals and limit):
 - `φ` commutes with translations, so it maps `Per_L × Per_L` into itself.
 - `φ` is a bijection with inverse `(Y, Z) ↦ (AY − Z, Y)`, which also preserves periodicity. So `φ` permutes this finite set and preserves the counting law.
 - Translations permute `Per_L`.
 
 Then:
 - **¬VR-stat** by S1⇐. ∎
-- **(⇐) the factor `q^{−k}`.** By invariance `Z` has the law of `Y`, which is uniform on `Per_L`, and `Per_L ≅ Q^{(ℤ/L)^d}`. If the sites of `V(j)` are pairwise distinct mod `L`, then `Z_{V(j)}` is the restriction of a uniform torus configuration to `k` distinct torus sites. It is therefore uniform on `Q^k`, and (1′) gives O-ACC's eq. (1) with factor `q^{−k}`. ∎
+- **(⇐) the factor `q^{−k}`.** By invariance `Z` has the law of `Y`, which is uniform on `Per_L`, and `Per_L ≅ Q^{(ℤ/L)^d}`. If the sites of `V(j)` are pairwise distinct mod `L`, then `Z_{V(j)}` is the restriction of a uniform torus configuration to `k` distinct torus sites. It is therefore uniform on `Q^k`, and (1′) gives O-ACC's eq. (1) with factor `q^{−k}`. ∎ For sites inside a box smaller than `L` this uniform factor is prior corpus (R1-INF Lemma 1(b); NR-1 Prop. 4.3); only the extension to sites distinct mod `L` is new.
 - **(⇒) only at distinct residues.** If two sites `v ≠ v′` of `V(j)` are congruent mod `L`, then `Z_v = Z_{v′}` a.s. Every `u` with `u_v ≠ u_{v′}` has `Pr(Z_{V(j)} = u) = 0 ≠ q^{−k}`, since `q ≥ 2`. ∎
 
 So O-ACC's H2-F scope (distinct torus sites) is exactly the scope of its uniform factor under the lifted law. The independence conclusion holds without it.
 
-**Component remark.** At even `L` the A2 law has ergodic components with dependent slices. One example is K-stag (C6), which has VR-exact. The whole law is null because of the averaging. Under 𝒬's component rule, judging one component is a free choice, and the zero configuration is a degenerate component, so no component passes (LAW-LIFT Q0−3 [P-main]; re-derived: `δ_{(0,0)}` is `φ`- and translation-invariant, has constant `u₀`, and fails the tuning test over components).
+**Component remark.** At even `L` the A2 law has ergodic components with dependent slices. One example is K-stag (C6), which has VR-exact. The whole law is null because of the averaging. Under 𝒬's component rule, judging one component is a free choice, and the zero configuration is a degenerate component, so no component passes (LAW-LIFT Q0−3 [P-main]; re-derived: `δ_{(0,0)}` is an ergodic component, its slices are trivially independent, so ¬VR-stat (S1⇐), and the tuning test over components fails).
 
-**T3 (A3).** Not decided. Both possible outcomes are already determined by this report: if the A3 limits have independent slices they are null (S1⇐), and if not they open the channel (S1⇒). Which case holds needs the existence and identity of the Cesàro limits from Bernoulli product laws for the two-slice rule (C-ENV D1, open; the Pivato–Yassawi diffusivity hypothesis). The plan does not attempt this.
+**T3 (A3).** Not decided. Both possible outcomes are already determined by this report: if the A3 limits have independent slices they are null (S1⇐), and if not they open the channel in the VR-stat sense (S1⇒): a stationary two-time correlation of the law, present at every tick, not a record written, held or read, and establishing no measurement, memory or observation. Which case holds needs the existence and identity of the Cesàro limits from Bernoulli product laws for the two-slice rule (C-ENV D1, open; the Pivato–Yassawi diffusivity hypothesis). The plan does not attempt this.
 
 **T4 (∀ d ≥ 1, `q = 2`, `α = 1`, ∀ ε ∈ (0,1): product Haar is the unique stationary law of `N_ε ∘ φ`).** [P-here], re-deriving [P-main] LAW-LIFT §5 for general `d`.
 
@@ -159,6 +161,8 @@ Represent the state at `t + 1`, which has law `μ`, as `Θ(a′, b′, p_0, c_0)
   Take `M = Y_0`, `J` constant, `V = (1)` and `U = Z_1`. The posterior differs from the prior `1/2` whenever `p_b ≠ 1/2`: VR-stat. The mutual information is `1 − h₂(p_b)` bits.
 - **Case `p_a ≠ 1/2`.** `Z_0 = c_0` is uniform and independent of `a′`, and `Y_1 = p_1 = a′_0 + c_0`. So `M = Y_1` and `U = Z_0` give `Pr(M = u | U = u) = 1 − p_a`, with mutual information `1 − h₂(p_a)`. ∎
 
+This is a stationary two-time correlation of the law, present at every tick. It is not a record written, held or read, and it establishes no measurement, memory or observation.
+
 **G2 (∀ (p_a,p_b) ∈ (0,1)²: ¬VR-exact).** [P-here]
 
 Use the representation of G1⇒. Write `ω = (a′, b′, p_0, c_0)`. Its coordinates are independent; each `a′_z` and `b′_z` is a non-degenerate Bernoulli variable, and `p_0`, `c_0` are uniform. The proof has four steps.
@@ -179,7 +183,7 @@ G2 covers the plan's finite-cylinder readouts, including addresses selected from
 
 **G3 (∀ (p_a,p_b) ∈ (0,1)²: the completed common σ-algebra `(σ(Y) ∨ 𝒩) ∩ (σ(Z) ∨ 𝒩)` is trivial).** [P-here], [O]
 
-By O-P2G L2 [P-main] (both directions, re-stated with the completed σ-algebra), triviality is equivalent to the absence of nontrivial exact recovery from Borel current-slice readouts at `t` and `t + 1`. The proof has five steps.
+By O-P2G L2 [P-main] (both directions, re-stated with the completed σ-algebra), triviality is equivalent to the absence of nontrivial exact recovery from Borel current-slice readouts at `t` and `t + 1`. The direction the qualifier uses is re-derived here. If `f = c(ρ(Y)) = c′(ρ′(Z))` a.s. for Borel readouts `ρ`, `ρ′` and Borel `c`, `c′` into a standard Borel space, then for each Borel `W` the event `{f ∈ W}` agrees a.s. with a set in `σ(Y)` and with a set in `σ(Z)`, so it lies in the completed common σ-algebra. If that σ-algebra is trivial, each such event has probability 0 or 1, and taking `W` over a countable separating family makes `f` a.s. constant. Conversely, a member `A` with `0 < Pr(A) < 1` gives the nontrivial recovered `f = 1_A`. The proof of triviality has five steps.
 
 1. **`Z` is a function of `(c_0, c_1, e)`.** Here `c_1 = b′_0 + p_0` and `e_z = a′_z + b′_{z+1}`. This follows from `c_{z+2} = b′_{z+1} + p_{z+1} = c_z + e_z`.
 2. **Two families of single moves.** These are translations of the ingredient space `(a′, b′, p_0, c_0)` by finitely supported vectors.
@@ -189,8 +193,8 @@ By O-P2G L2 [P-main] (both directions, re-stated with the completed σ-algebra),
    Translation by a finitely supported vector is nonsingular for this product law, with a bounded Radon–Nikodym derivative, since every coordinate is non-degenerate.
 3. **Invariance.** Let `A` lie in the completed common σ-algebra, so `A ≈ {Y ∈ A₁} ≈ {Z ∈ B₁}`. Each `n_z` fixes `Y` pointwise and maps null sets to null sets, so `1_A ∘ n_z = 1_A` a.s. Likewise `1_A ∘ m_z = 1_A` a.s. Hence `1_A ∘ h = 1_A` a.s. for every `h` in the group `H` generated by the `n_z` and `m_z`.
 4. **Each single coordinate can be isolated, up to flips far away.**
-   - `n_z + m_z = e(b′_{z−1}) + e(b′_{z+1})` for `z ≠ 0, −1`. Chaining these, `e(b′_w) + e(b′_{w±2N}) ∈ H` along the appropriate parity chain, for every `w` and every large `N`.
-   - With `n_z`, this gives `e(a′_z) + e(b′_{z−1±2N}) ∈ H`.
+   - `n_z + m_z = e(b′_{z−1}) + e(b′_{z+1})` for `z ≠ 0, −1`. Chaining these, `e(b′_w) + e(b′_{w+2N}) ∈ H` for `w ≥ 0` (rightward) and `e(b′_w) + e(b′_{w−2N}) ∈ H` for `w ≤ −1` (leftward), for every large `N`; the pairs `(−1, 1)` and `(−2, 0)` are not available, which fixes the direction.
+   - With `n_z`, this gives `e(a′_z) + e(b′_{z−1±2N}) ∈ H`, with the direction set by the sign of `z − 1` as above.
    - `n_0 + m_0 = e(b′_{−1}) + e(b′_1) + e(c_0)`. Pushing `b′_1` to the right and `b′_{−1}` to the left gives `e(c_0) + e(b′_{1+2N}) + e(b′_{−1−2N}) ∈ H`.
    - Similarly `e(p_0) + e(b′_{2N}) + e(b′_{−2−2N}) ∈ H`.
 
@@ -202,7 +206,7 @@ By O-P2G L2 [P-main] (both directions, re-stated with the completed σ-algebra),
 
 *At `(1/2, 1/2)`.* The value is fixed by O-P2G D2 and D3 [P-main] (disclosed in the plan): D3's instance I1 with `d = 1`, `𝔄 = ℤ/2` and unit coefficients is exactly G, and the member is product Haar. The proof above covers this case too.
 
-**Relation to O-P2G.** For `(p_a,p_b) ≠ (1/2,1/2)` the members are non-atomic, have full support and are singular to Haar (G0.6). That is exactly the class O-P2G's PRESERVATION lists as open, and O-P2G D1 does not decide it, because H-ac is not established for these members. G3 decides it for this one family: a measure class singular to Haar does not by itself permit exact two-tick recovery. The atomic witness of O-P2G D4 has no non-atomic analogue here. G3 is new to the corpus and is scoped to G and this family.
+**Relation to O-P2G.** For `(p_a,p_b) ≠ (1/2,1/2)` the members are non-atomic, have full support and are singular to Haar (G0.6). That is exactly the class O-P2G's PRESERVATION lists as open, and O-P2G D1 does not decide it, because H-ac is not established for these members. G3 settles one subfamily of O-P2G's open class: within `𝒢`, non-atomicity, full support and singularity to Haar do not by themselves permit exact two-tick recovery, and the atomic witness of O-P2G D4 has no non-atomic analogue within `𝒢`. Whether any such prior permits recovery stays open. G3 is new to the corpus and is scoped to G and this family.
 
 **G4 (the probe against 𝒬): FAILS.** This was fixed in advance; the reasons are given in the plan.
 - It is not on 𝒬's closed list.
@@ -215,7 +219,7 @@ By O-P2G L2 [P-main] (both directions, re-stated with the completed σ-algebra),
 - U1 (translation and reflection invariance): holds iff `p_a = p_b`. Reflection `z ↦ −z` exchanges the `a` and `b` fields, up to reflection of the index.
 - U2 (site product): fails for every non-uniform member. Under a site-product law, `c_z` and `p_{z+1}` would be independent with `c_z` uniform, which forces `a_z` to be uniform.
 - U3: holds.
-- U4: holds for VR-stat, which is positive on the open set `(0,1)² ∖ {(1/2,1/2)}`.
+- U4: holds for VR-stat, which is positive on the open set `(0,1)² ∖ {(1/2,1/2)}`. This is a stationary two-time correlation of the law, present at every tick. It is not a record written, held or read, and it establishes no measurement, memory or observation.
 
 So natprep-1's own reading would classify the probe as special by U2.
 
@@ -230,11 +234,12 @@ So natprep-1's own reading would classify the probe as special by U2.
 2. **The law is not selected.**
    - Its constraint set is a free choice.
    - Its parameters are free, and the uniform point is null.
-   - It fails 𝒬, and it is FINE-TUNED under the weakest full-support noise, whose only stationary law is Haar.
-3. **The records are statistical only.**
+   - It fails 𝒬, and it is FINE-TUNED under the weakest full-support noise, whose only stationary law is Haar. This ground is not special to the probe: by T4 every non-Haar law in `Inv` is FINE-TUNED under N.
+3. **The correlations are statistical only.**
    - Every interior member forbids exact previous-slice-addressed records (G2) and exact two-tick Borel current-slice recovery (G3).
-   - Exact records appear only at the excluded endpoints (C4), and on target-selected laws (C3, C6).
+   - Among the laws examined here, VR-exact holds only at the excluded endpoint (C4) and on target-selected laws (C3, C6). VR-exact is law-level recoverability, not a physical record.
 4. **The scope is `d = 1`.** Whether the rule has nontrivial conserved additive densities for `d ≥ 2` is not determined (R1-INF, open).
+5. **A3 remains open.** If its Cesàro limits have dependent slices, they carry VR-stat (S1⇒) and could make line 3 fire, subject to 𝒬's tuning test. Nothing here bears on which case holds.
 
 **The structural reading is kept, with its grade.** S1 is elementary. Its content is that the O-ACC obstruction is a property of the independence of consecutive slices, not of uniformity. C5 shows a non-Haar law with independent slices that is null.
 
@@ -246,10 +251,10 @@ The NO-SOURCED-RECORD headline follows from the criteria chosen, as the plan dis
 |---|---|---|
 | C1 | O-ACC eq. (1)–(2) and Prop. 2 under product Haar | eq. (2) and ¬VR-stat follow from S1⇐. Prop. 2 forward is S0's argument applied with eq. (2); the reverse is trivial. For the factor `q^{−k}`: `X` is product-uniform and independent of `Y`, so given `Y = y`, `Z = Ay − X` is a translate of a reflected Haar variable and is product-uniform, giving `q^{−k}` on `k` distinct sites. **Green** |
 | C2 | O-ACC eq. (3), with `J = M ⊕ s` | Under Haar, eq. (2) gives `Pr(M \| J, U) = Pr(M \| J) = δ_{J⊕s}`, so recovery is through `J`. Also `Pr(J = j, U = u \| M = m) = 1/2·[j = m ⊕ s]`. ¬VR-stat. **Green** |
-| C3 | Rule-application check on `μ_{K_σ}` at T | `K_σ = {Y_j = g(j·σ), X_j = g(j·σ − 1)}` with `g` i.i.d. fair. `(AY)_j = 3[g(s+1) + g(s−1)] = g(s+1) + g(s−1)` mod 2, with `s = j·σ`. So `Z_j = g(s+1) = Y_{j+σ₁e₁}`, and the step acts as the shift `g ↦ g(· + 1)`. VR-exact holds with `M = Y_0`, constant `J`, `V = (−σ₁e₁)`. `μ_{K_σ}` fails 𝒬. It has zero entropy density, because a box of side `n` is fixed by `O(n)` values of `g`, so it is not A1, and not A3 (A3 limits have density at least `h(μ₀) > 0`, since `φ^{±1}` are sliding block codes and entropy density is affine and upper semicontinuous: C-ENV R3 [P-main], re-derived here). It gives probability 0 to every `Per_L`, because periodicity would force `g` to be periodic, so it is not A2. It does not meet N (T4). The rule does not count it. **Green** |
-| C4 | Rule-application check at `p_a = 0`, `p_b = 1/2` | `a′ ≡ 0` gives `Z_z = Y_{z+1} + a′_z = Y_{z+1}`. VR-exact holds with `M = Y_1` (uniform), constant `J` and `U = Z_0`. The law is excluded by the endpoint rule and meets no criterion. The rule does not count it. **Green** |
+| C3 | Rule-application check on `μ_{K_σ}` at T | `K_σ = {Y_j = g(j·σ), X_j = g(j·σ − 1)}` with `σ ∈ {±1}³` (LAW-LIFT REPORT:154) and `g` i.i.d. fair. `(AY)_j = 3[g(s+1) + g(s−1)] = g(s+1) + g(s−1)` mod 2, with `s = j·σ`. So `Z_j = g(s+1) = Y_{j+σ₁e₁}`, and the step acts as the shift `g ↦ g(· + 1)`. VR-exact holds with `M = Y_0`, constant `J`, `V = (−σ₁e₁)`. `μ_{K_σ}` fails 𝒬. It has zero entropy density, because a box of side `n` is fixed by `O(n)` values of `g`, so it is not A1, and not A3 (A3 limits have density at least `h(μ₀) > 0`, since `φ^{±1}` are sliding block codes and entropy density is affine and upper semicontinuous: C-ENV R3 [P-main], re-derived here). It gives probability 0 to every `Per_L`, because periodicity would force `g` to be periodic, so it is not A2. It does not meet N (T4). The rule does not count it. This is a stationary two-time correlation of the law, present at every tick. It is not a record written, held or read, and it establishes no measurement, memory or observation. **Green** |
+| C4 | Rule-application check at `p_a = 0`, `p_b = 1/2` | `a′ ≡ 0` gives `Z_z = Y_{z+1} + a′_z = Y_{z+1}`. VR-exact holds with `M = Y_1` (uniform), constant `J` and `U = Z_0`. The law is excluded by the endpoint rule and meets no criterion. The rule does not count it. This is a stationary two-time correlation of the law, present at every tick. It is not a record written, held or read, and it establishes no measurement, memory or observation. **Green** |
 | C5 | Uniform on `{c, c+1}²` at T | Each of the six neighbours of `j` has parity opposite to `c_j`, so `Ac = 6(1 + c) = 0` and `A(c+1) = 0` mod 2. Hence `Z = AY − X = X`, which is independent of `Y`: ¬VR-stat. The law is in `Inv`: `φ` acts as the swap `(X, Y) ↦ (Y, X)`, and unit translations map `c ↦ c + 1` in both coordinates. It fails 𝒬: it is the equal mixture of the A2 components `{(c,c), (c+1,c+1)}` (with `φ(c,c) = (c,c)`) and K-stag, with weights that no entry fixes, and it has zero entropy. **Green** |
-| C6 | K-stag at T: VR-exact | The support is `{(X, Y) = (c+1, c), (c, c+1)}`. `Z = AY − X = X = Y + 1`. `M = Y_0` is fair, and `U = Z_0 = Y_0 + 1` recovers it. A constant `J` does not. Since `X`, `Y` are dependent, this agrees with S1⇒ and with S0. **Green** |
+| C6 | K-stag at T: VR-exact | The support is `{(X, Y) = (c+1, c), (c, c+1)}`. `Z = AY − X = X = Y + 1`. `M = Y_0` is fair, and `U = Z_0 = Y_0 + 1` recovers it. A constant `J` does not. Since `X`, `Y` are dependent, this agrees with S1⇒ and with S0. This is a stationary two-time correlation of the law, present at every tick. It is not a record written, held or read, and it establishes no measurement, memory or observation. **Green** |
 | C7 | Lifted A2 at T, `V(j) = (0, Le₁)` | `Z` is `L`-periodic, so `U₁ = U₂` a.s.: `U` is not uniform. `Y ⫫ Z`, so `U` is independent of `(M, J)`. This agrees with T2 (⇒). **Green** |
 | C8 | `ε = 1/2`, every `d` | One step: `Y′ = AY + X + ξ` with `ξ` product Haar and independent, so `Y′` is product-uniform and independent of everything earlier. Two steps: `(X″, Y″) = (Y′, Y″)`, with `Y″` independent and uniform given the past, so the pair is product Haar from any initial law. So Haar is the unique stationary law, without the label recursion. T4 at `ε = 1/2` agrees. **Green** |
 
@@ -264,13 +269,13 @@ The NO-SOURCED-RECORD headline follows from the criteria chosen, as the plan dis
    - The probe fails 𝒬 (G4).
    - N selects only Haar (T4).
 
-   Not matched, as the plan disclosed.
+   Not established; A3 is open. No law passing 𝒬 or meeting N is exhibited with VR-stat, so the line does not fire, and the rule proceeds to line 4.
 4. **NO-SOURCED-RECORD**: S0, S1⇐, S1⇒, T2 and T4 are VERIFIED. Matched. The statement, as fixed by the plan:
 
    > "Every law selected by 𝒬, except A3, which is undecided, or by N has independent consecutive slices. For these laws no admissible previous-slice readout gains information from the next field beyond its address. The channel is open exactly for laws with dependent slices. This follows from the criteria chosen and is not evidence about whether a justified law with dependent slices exists."
 
    Qualifiers:
-   - **G1⇒ VERIFIED:** "the Gibbs probe opens the channel at every non-uniform parameter, and fails 𝒬 and N". The explicit channel is binary symmetric, with crossover `p_b` (`Y_0 → Z_1`) and `p_a` (`Y_1 → Z_0`).
+   - **G1⇒ VERIFIED:** "the Gibbs probe opens the channel at every non-uniform parameter, and fails 𝒬 and N". The explicit channel is binary symmetric, with crossover `p_b` (`Y_0 → Z_1`) and `p_a` (`Y_1 → Z_0`). This is a stationary two-time correlation of the law, present at every tick. It is not a record written, held or read, and it establishes no measurement, memory or observation.
    - **G2:** "exact previous-slice-addressed records are not available in the Gibbs probe".
    - **G3:** "the probe does not admit exact two-tick Borel current-slice recovery".
    - **U4 diagnostic:** positive on the open set. The probe also fails natprep-1 U2.
@@ -281,13 +286,14 @@ The NO-SOURCED-RECORD headline follows from the criteria chosen, as the plan dis
 - **No write.** Under an invariant law, information about the previous slice in the next field is a stationary two-time correlation present at every tick (§4.1).
 - **Nothing about other justified laws.** It is not shown that no independently justified law with dependent slices exists. NO-SOURCED-RECORD follows from 𝒬 and N.
 - **No law is adopted or selected.** The probe's constraint set and parameters remain free.
+- **No persistence.** Only one tick is examined. No write, hold, multi-tick retention or read is derived.
+- **A3 open (C-ENV D1).** A3 is a 𝒬 entry inside the unit's scope with an undecided verdict. If its limits have dependent slices, they carry VR-stat (T3, S1⇒).
 - **Out of scope, untouched:**
-  - A3;
   - conserved densities for `d ≥ 2`;
   - Gaussian laws on the real lift;
   - noise models other than N;
   - other probe constraint sets, such as range greater than 2 or non-product mover laws.
-- **G3 is narrow.** It decides O-P2G's open class only for this family at G. No claim is made for other non-atomic, full-support priors singular to Haar.
+- **G3 is narrow.** It settles one subfamily of O-P2G's open class (`𝒢` at G). Whether any non-atomic, full-support prior singular to Haar permits recovery stays open, and no claim is made for other such priors.
 - **Nothing programme-wide.** Nothing about F-B (AW-HAAR), other U-classes, histories, messages depending on `X`, or variable output size.
 - **Nothing quantum.** No noncommuting instrument, Born rule, interference or Bell coverage (O-ACC C9).
 - **Nothing established on `main`.** This is an author argument awaiting independent review (§A.46).
