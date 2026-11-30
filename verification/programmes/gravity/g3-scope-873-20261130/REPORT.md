@@ -186,7 +186,7 @@ the definitions]
   Introduction.md:161 names trace-free Einstein equations and vacuum-energy sequestering as "related
   approaches", not as constructions of the framework. Both alternatives are negative. T_A has fewer
   imports than A2′, and no form has a native Q_out.
-- *E3.* Insensitive under E3-C and E3-S: T_A uses the one-mode-per-area counting hypothesis, which
+- *E3.* Under E3-C, |C_B| ≤ e^{A/4} bounds N_modes·ln q, and so bears on σ and ε, not on the strip flag or class; the labels are unchanged. Under E3-S, insensitive. T_A uses the one-mode-per-area counting hypothesis, which
   `main` motivates by the bounds and does not take from E3 (GR:589; ch07:61 bars the bounds as a premise
   of the count). H-count's first-law clause is not used. The 10^122 reading of GR:364 is not used by
   T_A.
@@ -223,7 +223,7 @@ conjectured properties; it follows from the rule if E exists.
   existence of a native conserved E outside the tested classes. P1 for G3-b is not settled for the same
   reason. **UNDECIDED**; the step: whether a nontrivial conserved local real E exists for the published
   rule outside the tested classes (a computation) or through a rule change (a Layer-0 posit), and how
-  its λN freedom enters the covariant source. Both lie outside scope.
+  its λN freedom enters the covariant source. Both lie outside scope. The label rests on the plan's stop condition (an affected flag or class is UNDECIDED when its step lies outside scope), not on class 3, since no R criterion is settled.
 - *Steelman.* B1′ (E8): supplied tensors and a reference fixed by fiat meet the difference clause only
   (C-OFF): R1, IMPORT-DEPENDENT (𝓘1). B2′ (λN source): the only conserved additive quantity in the
   tested classes is common to every rule on the lattice, so R5 holds; as a uniform density it carries
@@ -332,7 +332,7 @@ rule:* as in §3.
 
 | Route | Strip flag | Earliest import | Class | Criterion | E3-C | E3-S |
 |---|---|---|---|---|---|---|
-| R-A | IMPORT-DEPENDENT | 𝓘1 (proportional entropy law over ℤ/qℤ; lattice Bisognano–Wichmann; H-Hawking) | REFORMULATION | R1 | Insensitive | Insensitive |
+| R-A | IMPORT-DEPENDENT | 𝓘1 (proportional entropy law over ℤ/qℤ; lattice Bisognano–Wichmann; H-Hawking) | REFORMULATION | R1 | Boundary count bounded; labels unchanged | Insensitive |
 | R-B | IMPORT-DEPENDENT | 𝓘1 (response G_μν) | UNDECIDED | Step named (§4 R-B) | Insensitive | Insensitive |
 | R-C | IMPORT-DEPENDENT | 𝓘3 (supplied de Sitter background) | NON-PREDICTIVE | P1 fails | Insensitive | Insensitive |
 | R-D | IMPORT-DEPENDENT | 𝓘2 (T_cl) | REFORMULATION | R3 | Insensitive | Insensitive |
