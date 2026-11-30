@@ -1,4 +1,4 @@
-# OI-QM-APPROX-1, O5 restricted to V and I: sourcing the δ-conditions V_δ and I_δ (plan, rev2)
+# OI-QM-APPROX-1, O5 restricted to V and I: sourcing the δ-conditions V_δ and I_δ (plan, rev2.1)
 
 This plan is fixed before any argument. Every question below is **open** at this commit.
 `EVIDENCE.md` beside it is its evidence review; the labels ([K], [K-comp], [P-main], [P-rec],
@@ -7,7 +7,9 @@ This plan is fixed before any argument. Every question below is **open** at this
 **Revision.** This is rev2. rev1 applied the independent plan review of the first text (commit
 `6d753481`, verdict REVISE): required changes R1–R12 and nits 1–10. rev2 applies the re-review of
 rev1 (commit `802e7cca`, verdict REVISE): two required changes and nits 1–5. `RESPONSE.md` is the
-rev2 delta map. Nothing else is changed.
+rev2 delta map. rev2.1 applies the two cosmetic nits of the delta review that accepted rev2: the
+composition order of K_a (§2.3) and the name `psdFactorization_discharged` (N0). Nothing else is
+changed.
 
 ## 0. Standing
 
@@ -156,9 +158,9 @@ a = (a_1, …, a_k), and P's outcome set is the set of histories.
   these steps, so W_j depends on the earlier outcomes a_1, …, a_{j−1}.
 - **Record projectors.** Π_{a_j} is the projector onto the record of outcome a_j at readout j, on the
   register sites read at s_j.
-- **Branch operator.** K_a := Π_{a_k} W_k^{(a_1…a_{k−1})} ⋯ Π_{a_1} W_1, and, when steps follow the
-  last readout, K_a is preceded by W_{k+1}^{(a)}. This is a branch of the protocol's history, not a
-  single permutation.
+- **Branch operator.** K_a := W_{k+1}^{(a)} Π_{a_k} W_k^{(a_1…a_{k−1})} ⋯ Π_{a_1} W_1, so the final
+  segment W_{k+1}^{(a)} acts last; it is the identity when no step follows the last readout. This is
+  a branch of the protocol's history, not a single permutation.
 - **Register sites outside G_n.** At level n, the register sites G_reg \ G_n are prepared in a fixed
   configuration r_0, so they enter as |r_0⟩⟨r_0|, and they are traced out with H at the end. The
   choice of r_0 is part of P and is recorded with it. A protocol that reads them uses (c) and so
@@ -337,7 +339,9 @@ Each node ends with a check recorded at the node: a reading, a paper argument or
      `parallel_of_implementationLocal` uses `.mp` and `.mpr`.
   2. Confirm or refute the reading that "∃𝓘, (G→)" is equivalent to `KrausSoundExt`. Forward: the
      proof-level `.mp` of `krausSoundExt_of_implementationGenerated`, or `cp_of_instAvail`,
-     `instAvail_trace` and `isKrausFamily_of_cp_of_factorization` directly. Backward:
+     `instAvail_trace` and `isKrausFamily_of_cp_of_factorization` directly, its `PSDFactorization`
+     hypothesis discharged by `psdFactorization_discharged` (OB/BoundaryAudit.lean:100) as in the
+     kernel proof. Backward:
      `instAvail_fullClass_of_krausFamily`. Note that `genTheory` needs an `Architecture`.
   3. If a link breaks, record the break as a finding about E3, with its consequence for K-perm and
      for S1.

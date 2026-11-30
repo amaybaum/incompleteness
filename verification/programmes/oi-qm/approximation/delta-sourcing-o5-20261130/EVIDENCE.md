@@ -1,4 +1,4 @@
-# OI-QM-APPROX-1, O5 restricted to V and I (δ-condition sourcing): evidence review, rev2
+# OI-QM-APPROX-1, O5 restricted to V and I (δ-condition sourcing): evidence review, rev2.1
 
 This is the evidence review for a bounded planning unit. It records what the corpus on `main`
 already says about the physical source of the δ-conditions V_δ and I_δ. `PLAN.md` beside it
@@ -15,7 +15,9 @@ attribution. Nothing here is adopted, promoted or proposed for the manuscripts.
 **Revision.** rev2. rev1 applied the independent plan review of the first text (commit `6d753481`,
 verdict REVISE, required changes R1–R12 and nits 1–10). rev2 applies the re-review of rev1 (commit
 `802e7cca`, verdict REVISE, two required changes and five nits). `RESPONSE.md` is the rev2 delta
-map. No other change is made.
+map. rev2.1 applies the cosmetic nit of the delta review that accepted rev2 which concerns this file:
+`psdFactorization_discharged` is named beside `isKrausFamily_of_cp_of_factorization` in §3.1. No
+other change is made.
 
 **Accountable Issue and authorization**
 
@@ -227,8 +229,9 @@ evidence of review, not verification (§A.46 item 8).
     `krausSoundExt_of_implementationGenerated` (:963). That theorem takes the full biconditional (G)
     as its hypothesis, but its proof uses only `.mp`. A statement from (G→) alone is therefore a
     proof-level reading, or is assembled directly from `cp_of_instAvail` (:541), `instAvail_trace`
-    (:317) and `isKrausFamily_of_cp_of_factorization` (OB/DimensionalCountermodel.lean:473).
-    `genTheory` needs an `Architecture` (:506).
+    (:317) and `isKrausFamily_of_cp_of_factorization` (OB/DimensionalCountermodel.lean:473), whose
+    `PSDFactorization` hypothesis `psdFactorization_discharged` (OB/BoundaryAudit.lean:100)
+    discharges, as the kernel proof does. `genTheory` needs an `Architecture` (:506).
   - `observationalIndependence_of_implementationLocality` (:957) [K] gives observational
     independence through `parallel_of_implementationLocal` (:943). That proof uses (G) in both
     directions: `.mp` at level n and `.mpr` at level m, together with (C) and (L).
@@ -276,7 +279,9 @@ needed before it says anything about OI's physical observer.
 - **The forward direction (G→) with an unfixed class.** The plan review (a model review) offers a
   paper reading: "∃𝓘, every available family is realized by 𝓘" is equivalent to `KrausSoundExt`.
   The forward half is the `.mp` part of the proof of `krausSoundExt_of_implementationGenerated`,
-  or `cp_of_instAvail`, `instAvail_trace` and `isKrausFamily_of_cp_of_factorization` directly. The backward half runs through `fullClass`
+  or `cp_of_instAvail`, `instAvail_trace` and `isKrausFamily_of_cp_of_factorization` directly, with
+  `psdFactorization_discharged` discharging its `PSDFactorization` hypothesis. The backward half
+  runs through `fullClass`
   and `instAvail_fullClass_of_krausFamily` (:988). If this reading holds, (G→) with an unfixed
   class is a restatement of V. PLAN N0 confirms or refutes the reading.
 
