@@ -1,0 +1,24 @@
+== C1 (i) level preservation of the site map, exhaustive over (Z/q)^6 ==
+q=4 linear alpha=3^-1=3 (matched control)  m=1 preserved=True
+q=4 linear alpha=1                         m=1 preserved=True
+q=4 affine alpha=1, b=1                    m=1 preserved=True
+q=4 polynomial e2 (preserving control)     m=1 preserved=True
+q=4 R_q                                    m=1 preserved=False
+q=4 X-NL                                   m=1 preserved=False
+q=4 S1                                     m=1 preserved=False
+q=8 linear alpha=3^-1=3 (matched control)  m=1 preserved=True; m=2 preserved=True
+q=8 linear alpha=1                         m=1 preserved=True; m=2 preserved=True
+q=8 affine alpha=1, b=1                    m=1 preserved=True; m=2 preserved=True
+q=8 polynomial e2 (preserving control)     m=1 preserved=True; m=2 preserved=True
+q=8 R_q                                    m=1 preserved=False; m=2 preserved=False
+q=8 X-NL                                   m=1 preserved=False; m=2 preserved=False
+q=8 S1                                     m=1 preserved=False; m=2 preserved=False
+states per run: 4^6 = 4096 and 8^6 = 262144
+== C1 (ii) multi-step downward dependence, q=4, d=3, ball family (16384 states), torus L=15, t<=6 ==
+linear alpha=3^-1=3 (matched control)  c=0  non-constant classes (of 128) at t=1..6: [0, 0, 0, 0, 0, 0]
+linear alpha=1                         c=0  non-constant classes (of 128) at t=1..6: [0, 0, 0, 0, 0, 0]
+affine alpha=1, b=1                    c=0  non-constant classes (of 128) at t=1..6: [0, 0, 0, 0, 0, 0]
+polynomial e2 (preserving control)     c=0  non-constant classes (of 128) at t=1..6: [0, 0, 0, 0, 0, 0]
+R_q                                    c=2  non-constant classes (of 128) at t=1..6: [128, 0, 126, 0, 128, 0]
+X-NL                                   c=0  non-constant classes (of 128) at t=1..6: [128, 0, 128, 0, 128, 0]
+S1                                     c=0  non-constant classes (of 128) at t=1..6: [124, 0, 124, 0, 0, 0]
