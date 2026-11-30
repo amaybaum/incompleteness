@@ -6,7 +6,7 @@ work, no computation and no manuscript change was made. Nothing here changes the
 claim.
 
 **Revision.** rev1. It answers the independent plan review of r0 at `92eebc6f` (verdict REVISE:
-R1–R10 and nits 1–8). The changes are mapped one line per item in RESPONSE.md. rev1 is unreviewed.
+R1–R10 and nits 1–8). The item map supplied to the reviewer is provenance held off the repository. rev2 applies the nits of the re-review of rev1 (ACCEPT-WITH-NITS).
 
 **Authorization.** Owner `amaybaum`, 2026-11-30, quoted verbatim: "Prepare bounded plans for the
 E3-VOL correction, nonequilibrium record formation and targeted mathematical verification.
@@ -220,7 +220,7 @@ accompanies.
 | Mathlib tag `v4.33.0`, commit `db584cd6d46c92f209a44c0f1c829460d327499d`, `Mathlib/Topology/Sion.lean` blob `c287bc2c4b8219238a2c95a247c92e2ba7750970` (external, public) | "Sion's theorem is in the pinned Mathlib", and the Lean cost estimate | External source. Fixed by `lakefile.toml` (`rev = "v4.33.0"`) on `main` and reproducible from the public tag. The plan review independently matched the blob id; the commit id was not independently checked |
 | Literature: Sion (1958); Vidal–Werner, Phys. Rev. A 65, 032314 (2002); Taati (2021); Marcovici–Sablik–Taati (2019); Watrous (2009); Regula–Takagi–Gu (2021) | Routes, and the known answers of the controls | External sources, for attribution. The control answers PLAN §5.1 uses are derived in the plan itself; the checker re-derives them |
 | Branch `research/targeted-verif-20261130`, and commit `92eebc6f` (r0) | Drafting history | Provenance |
-| The independent plan review of r0 | The rev1 changes | Provenance of review; mapped in RESPONSE.md |
+| The independent plan review of r0 | The rev1 changes | Provenance of review; the item map is held off the repository |
 
 Every repository commit this record cites as support (`bfb66ac3`, `e2e2a623`, `6bbdce88`,
 `d2fd361e`, `b1037933`, `92969d74`, `03eb0926`, `9a5b82ce`, `c9c7b080`) is reachable from `main` at

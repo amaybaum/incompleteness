@@ -7,7 +7,7 @@ designated writer or checker (§A.45 rule 3). Pinned source: `main` = `73341899`
 
 **Revision.** rev1 answers the independent plan review of r0 at `92eebc6f` (REVISE, R1–R10, nits
 1–8), and folds in the coordinator's guidance on the checker default, the evidence levels, the Lean
-time bounds and non-gating. The changes are mapped in RESPONSE.md. rev1 is unreviewed.
+time bounds and non-gating. The item map supplied to the reviewer is provenance held off the repository. rev2 applies the nits of the re-review of rev1 (ACCEPT-WITH-NITS).
 
 ## 0. Goal link (§A.47)
 
@@ -40,7 +40,7 @@ consuming result is not established (§A.46 item 7).
 | Independent model review | The argument has been critically examined | That it is correct (§A.46 item 8) |
 | Lean kernel verification | The formal statement follows from its formal hypotheses | That the formal statement is the intended claim |
 | Statement-faithfulness review | The formal statement captures the intended claim, direction by direction | That any proof of it exists |
-| Independent human verification | A qualified non-author has checked the result | A kernel guarantee |
+| Independent human verification | A qualified non-author, non-model checker has checked the result | A kernel guarantee |
 
 4. **Faithfulness before kernel credit.** A kernel proof is VERIFIED only if it also passes a
    separate statement-faithfulness review and has non-vacuity witnesses (§5.4). A successful build
@@ -193,7 +193,7 @@ The plan does not name a checker. The owner chooses one option:
   so pursuing the Lean option of §5.3 does not change this default for Theorem S. It could at most
   verify the Lemma C core it formalizes, subject to §5.4.
 
-**Stop rule.** If no checker is designated within 14 days of this plan's acceptance, V-SD1's outcome
+**Stop rule.** If no checker is designated within 14 days of the owner's acceptance of this plan, V-SD1's outcome
 is recorded as NOT STARTED, and default (c) applies.
 
 ## 5. Controls, and the Lean option
@@ -287,7 +287,7 @@ with the same default.
    different statement (then only that statement is VERIFIED); not faithful.
 2. **Non-vacuity witnesses, kernel-checked in the module.**
    - Satisfiable hypotheses: the transpose J = SWAP at N = 2.
-   - A non-trivial conclusion: there, both the cost and ν equal 1/2.
+   - A non-trivial conclusion: there, both the cost and ν equal 1/2. The upper bound ν ≤ 1/2 at N = 2 is proved in the kernel independently of the converse theorem, from the pure-state negativity bound of KA-1a (Σ_{i<j}√(p_i p_j) ≤ 1/2 with convexity for mixed inputs), so FV-L2's negation is a mutation check and not an instance of the theorem.
 3. **Kernel-proved negations of named false variants.** Each variant below is shown false by a
    kernel proof of its negation, so the theorem is not a tautology of the encoding. A variant that
    merely fails to compile is not evidence, and a variant that is true is not a mutation (the ε-free
