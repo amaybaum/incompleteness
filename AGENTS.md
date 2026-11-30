@@ -580,9 +580,9 @@ The `.tex` outputs are unaffected (pandoc emits them without invoking LaTeX).
 - **§A.18 Guard the recency ratchet.** The newest thread is always the one in working memory;
   rebuild the assessment of what matters from the whole record, not from the latest marker.
 - **§A.19 Read the whole framework first.** Answers are distributed across companion papers;
-  before any negative, gap, novelty or priority claim ("the framework is silent on / omits /
-  contradicts X"), in a research plan as well as at result review, search the full corpus — the
-  answer is often already there.
+  before any negative, gap or novelty claim ("the framework is silent on / omits / contradicts
+  X"), wherever it is made, a research plan included, search the full corpus — the answer is
+  often already there.
 - **§A.21 A probe's sign can be an artifact.** Before trusting the direction of a numerical
   result, run an exactness or symmetry control that checks the modeled operation preserves what it
   provably must.
