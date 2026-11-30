@@ -2,7 +2,7 @@
 
 ## Status
 
-- **Revision.** rev0, for independent non-author plan review.
+- **Revision.** rev1. It revises rev0 at `a2e386c4`, reviewed REVISE (B1–B9, trim, nits N1–N8). The change list is on the guiding draft PR.
 - **Authorization of this plan.** Planning only. Record: [#914 c.7282543616](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7282543616), posted 2026-11-30T15:10:01Z, quoting the owner (`amaybaum`, coordinating session, 2026-11-30T15:08:10Z) verbatim:
   - "AOP-KIN | Investigate physical principles selecting quantum kinematics without presupposing Hilbert space."
   - "Every proposed physical posit must satisfy the amended §A.29 requirements, including independent physical motivation, preservation of established results, independent predictions and rejection criteria."
@@ -10,269 +10,267 @@
 
   The record names the accountable Issue (#914) and the writer ("Writer for all: Claude").
 - **What executing it would need** (§A.45 rule 3): a separate recorded owner execution approval naming the execution writer and a free lane under the owner's execution cap; independent non-author acceptance of this exact committed plan; no conflicting writer on the unit's files. Until all hold, nothing in §§4–8 starts.
-- **Files and branch.** `verification/programmes/oi-qm/reconstruction/aop-kin-914-20261130/` (PLAN.md, EVIDENCE.md, later REPORT.md), on `research/aop-kin-914-20261130`, branched from the drafting snapshot `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`, with one guiding draft PR linked to #914 (§A.43). The directory is the programme directory of the OI ↔ QM reconstruction track, beside BSM-1, LAW-LIFT and the K-chain rounds (§A.36).
+- **Files and branch.** `verification/programmes/oi-qm/reconstruction/aop-kin-914-20261130/` (PLAN.md, EVIDENCE.md, later REPORT.md), on `research/aop-kin-914-20261130`, branched from the drafting snapshot `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. The guiding draft PR linked to #914 is opened by the coordinating session (§A.43). The directory is the OI ↔ QM reconstruction track's programme directory, beside BSM-1, LAW-LIFT and the K-chain rounds (§A.36).
 - **Evidence.** EVIDENCE.md (same directory). `Main:n` is a line of `papers/Main.md` at `D`; kernel identifiers are cited by name at `D` and not rebuilt.
-- **Register.** No physical premise is adopted, proposed for adoption or used as a premise of a result. Every principle below is a candidate under test (§A.29, "Introduce, then challenge"). A candidate that OI does not supply and that would have to be posited is returned to the owner as a §A.29 dossier (§7); the unit stops there for that candidate.
+- **Register.** No physical premise is adopted, proposed for adoption or used as a premise of a result. Every principle and co-premise below is under test (§A.29, "Introduce, then challenge"). A principle that OI does not supply is reported with a §A.29 dossier (§7); nothing is adopted.
 
 ## Goal link (§A.47)
 
-- **Item served.** #914 (Foundational), endpoint F2's extension clause ("a principle stated in OI's own terms that sources the nonclassical operations, valid measurements and compatible transformations"), and the open kinematics clause of Main's characterization (Main:364, :574: complex matrix kinematics "taken as given", "a derivation of that kinematics from operational premises is open"). Rows touched: 4–7 (the K chain's premises), 8–9 (dense control and phases from the stated access), 12 (the observer lift), 16 (composites) and 18 (completion). Through #1641 it serves the question OI-AOP-1 left: why incomplete observation should yield quantum structure rather than an arbitrary probabilistic theory.
-- **What the work would decide.** For each candidate on a closed list: its physical level, empirical level and independence from the target (§A.29); what kinematic class it selects, alone and with named co-premises, inside OI's setting; whether OI's interface supplies it, from records on `main`, or whether it would have to be posited; and the first-match outcome of §6. The link names no expected outcome and is not revised once results are in.
+- **Item served.** #914 (Foundational), endpoint F2's extension clause ("a principle stated in OI's own terms that sources the nonclassical operations, valid measurements and compatible transformations"), and the open kinematics clause of Main's characterization (Main:364, :574: complex matrix kinematics "taken as given", "a derivation of that kinematics from operational premises is open"). Rows touched: 4–7 (the K chain's premises), 8–9, 12, 16 and 18. Through #1641 it serves the question OI-AOP-1 left: why incomplete observation should yield quantum structure rather than an arbitrary probabilistic theory.
+- **What the work would decide.** For each principle and co-premise on a closed list: its independence from the target, its physical and empirical levels (§A.29), what kinematic class it selects alone and jointly inside OI's setting, at what mathematical level, and whether OI's interface supplies it from records on `main`; then the first-match outcome of §6. The link names no expected outcome and is not revised once results are in.
 
 ## Scope and boundaries
 
 - **Excluded actions.** No change to `papers/`, `book/`, Lean modules, the census registry, tools or workflows. No CI dispatch, merge, Issue creation or board mutation. No computation beyond hand-checkable algebra; no Lean build; no script.
-- **Not duplicated.** OI-AOP-1 (#1641, PR #1665) asked which condition separates quantum non-additivity from classical incomplete access. AOP-KIN asks a different question: which physically motivated principle selects quantum kinematics among probabilistic theories, and whether OI supplies it. It does not re-score OI-AOP-1's closed list. Its noncontextuality-family conditions (M-GNC, C-D1, M-KS, M-LG) are classicality criteria, not kinematic selectors, and stay out of this list. OI-AOP-1 scored C-E, C-F and C-D2 as DOES-NOT-DISTINGUISH without reaching their justification (its rule 1); AOP-KIN scores the physical justification of the corresponding principles, which OI-AOP-1 did not reach.
-- **Neighbouring units.** Site factorization (Main:738 item (viii)) is FACT-PHYS's question and is taken here at its stated status. Linearity A5 (item (vii)) is A5-PHYS's. The probability law (μ) and the Born exponent (#914 row 1e) are BSM-1/BSM-2's and are not addressed. Nothing is written to those units' branches or files.
+- **Not duplicated.** OI-AOP-1 (#1641, PR #1665) asked which condition separates quantum non-additivity from classical incomplete access. AOP-KIN asks which physically motivated principle selects quantum kinematics among probabilistic theories, and whether OI supplies it. Its noncontextuality-family conditions (M-GNC, C-D1, M-KS, M-LG) are classicality criteria, not kinematic selectors, and stay out. OI-AOP-1 classed C-E, C-F and C-D2 without reaching their justification; AOP-KIN scores the justification of the corresponding principles.
+- **Neighbouring units.**
+  - FACT-PHYS (site factorization, Main:738 item (viii)). FP-3 and PK-LOC read (viii) at its stated status. A FACT-PHYS result on `main` before the REPORT is read into their Q4 answers; otherwise each such Q4 answer carries "relative to (viii) at its stated status", and a later FACT-PHYS result is a reason to re-read them, not a change of this unit's outcome.
+  - A5-PHYS (linearity, item (vii)). FP-1 makes operational transformations affine on the state space; this is an operational consequence of mixing and is not substratum linearity A5. PK-SYM's mathematics uses A5 and carries it as a condition.
+  - BSM-1/BSM-2 (the probability law; the Born exponent, #914 row 1e): not addressed.
+  - Nothing is written to those units' branches or files.
 - **Native status** is read from records on `main` at `D`. No native construction is attempted.
 
 ## Distinctions kept throughout
 
-- **Three support levels (§A.29).** Mathematical (consistent and productive), physical (independently motivated, or a plausible mechanism) and empirical (observation, including observed confirmation of distinctive predictions). Producing quantum kinematics is not physical justification; an independent prediction is not empirical confirmation; mathematical consistency is not physical justification.
-- **Order of work (owner, #914 c.7278823197).** Physical meaning, then physical motivation, then mathematical formulation, then derivation, then independent testing, then assumption reduction. Each candidate is stated physically before its mathematical representation, and its motivation is scored before any selection argument is read.
-- **Selection is operational.** A principle selects the kinematics of the observer's operational theory. OI-AOP-1's node 0 (a Beltrametti–Bugajski classical model reproducing single-system quantum statistics exactly) shows that quantum operational kinematics is compatible with a classical ontic model. No finding here is a finding about ontology.
-- **Representation is not selection.** A structure present only in a representation the observer may construct above the induced law (Arc D's padding theorem, PROGRAMME §3.12) is REPRESENTED-ONLY, not selected (guard G-REP, §4).
+- **Three support levels (§A.29).** Mathematical (consistent and productive), physical (independently motivated, or a plausible mechanism) and empirical (observation, including observed confirmation of distinctive predictions). Producing quantum kinematics is not physical justification; an independent prediction is not empirical confirmation; mathematical consistency is not physical justification. Q2 carries the mathematical level, Q3 the physical, Q3e the empirical; none is inferred from another.
+- **Order of work (owner, #914 c.7278823197).** Physical meaning, physical motivation, mathematical formulation, derivation, independent testing, assumption reduction. Each principle's statement, motivation and source are frozen in §3 before any selection result is read.
+- **Selection is operational.** A principle selects the kinematics of the observer's operational theory. A classical ontic model can reproduce quantum operational statistics exactly (Beltrametti–Bugajski, read through Harrigan and Spekkens 2010). No finding here is a finding about ontology.
+- **Representation is not selection.** A structure present only in a representation above the induced law is REPRESENTED-ONLY (Q5).
 
 ***
 
 ## 1. The target (fixed)
 
-Quantum kinematics is split into four features. Each is stated in the vocabulary of generalized probabilistic theories (GPTs): normalized states in a finite-dimensional real vector space, effects as affine functionals, reversible transformations as affine automorphisms of the state space, and composites as systems of the same kind. $N$ is the maximal number of perfectly distinguishable states, $K$ the dimension of the unnormalized state space.
+Quantum kinematics is split into four features, stated in the vocabulary of generalized probabilistic theories (GPTs): normalized states in a finite-dimensional real vector space, effects as affine functionals, reversible transformations as affine automorphisms of the state space, composites as systems of the same kind. $N$ is the maximal number of perfectly distinguishable states, $K$ the dimension of the unnormalized state space.
 
 | ID | Feature | Quantum value | Countervalues used as controls |
 |---|---|---|---|
-| KF-C | Field: the elementary state space is the self-adjoint part of a matrix algebra over a field | complex: the qubit is the 3-ball | classical (segment), real (2-ball), quaternionic (5-ball), non-Jordan bodies (square) |
-| KF-T | Composition: composite dimension and local tomography | $K_{AB}=K_AK_B$, with the composite state space strictly between the minimal and maximal tensor products | real QM ($K_{AB}>K_AK_B$), boxworld (maximal tensor product), classical (minimal) |
+| KF-C | Field: the elementary state space is the state space of a matrix algebra over a field | complex: the qubit is the 3-ball | classical (segment); real (2-ball); quaternionic (5-ball); other $d$-balls (spin factors, e.g. $d=4$); polytopes (square) |
+| KF-T | Composition: composite dimension and local tomography | $K_{AB}=K_AK_B$, composite state space strictly between the minimal and maximal tensor products | real QM ($K_{AB}>K_AK_B$); boxworld (maximal); classical (minimal) |
 | KF-R | Continuous reversible transformations, transitive on pure states, for elementary systems and composites | holds | classical and boxworld fail |
-| KF-D | Dimension relations | $K=N^2$; Bloch-ball dimension 3 | $K=N$ (classical), $K=N(N+1)/2$ (real), $K=N(2N-1)$ (quaternionic) |
+| KF-D | Dimension relations, in two parts: (a) $K=N^2$; (b) Bloch-ball dimension 3 | both hold | $K=N$ (classical), $N(N+1)/2$ (real), $N(2N-1)$ (quaternionic); ball dimension $\ne3$ |
 
 The Born exponent, the measurement postulates and the probability law are not targets. Hilbert space, complex amplitudes and the trace rule occur only in the definitions of the control theories of §5 (tagged "comparator").
 
 ## 2. OI's setting and the levels at which a feature can be selected
 
-**Framework premises (FP).** The GPT framework carries premises of its own. Each is read for its OI status at execution and enters every selection as a named premise:
+**Levels (Λ).** Every selection claim names its level; a result at one level is not reported at another.
 
-- FP-1 convexity: mixing preparations by an independent random choice gives the convex combination of statistics;
-- FP-2 finite dimension of each system's state space;
-- FP-3 composition: two systems form a system of the same theory, with product preparations and product effects;
-- FP-4 no-restriction: every mathematically valid effect is physically available;
-- FP-5 causality: later choices do not affect earlier statistics.
+- **Λ-F, fixed finite interface.** The induced operational theory of a fixed accessible interface with a finite set of preparations. Under FP-1 its state space is the convex hull of finitely many points, a polytope, and the affine automorphisms of a polytope permute its vertices, so they form a finite group. Hence at Λ-F the elementary state space is not a ball of dimension $\ge2$ and no continuous transitive reversible group exists: KF-C, KF-R and KF-D(b) cannot hold. KF-T and KF-D(a) can hold at Λ-F, and a polytope theory can be nonclassical (the gbit square). This is distinct from Main:570, which is an ontic nonnegative-rank obstruction for a fixed finite carrier (O-3).
+- **Λ-C, completion.** The operational theory obtained as a closure or limit over finite stages (#914 row 18). The target level for all four features. Every Λ-C selection states the completion used and whether it retains finite dimension (FP-2).
+- **Λ-L, observer lift.** A representation the observer may construct above the induced law: $Q_{\rm fb}$, the wave-operator lift (row 12, L3), or a complex structure on a real lift (COMPLEX-CARRIER-1).
+- **Λ-S, substratum posit.** A Layer-0 addition.
 
-Two readings at `D` are recorded in EVIDENCE §3 and not decided here: FP-2 holds at every fixed finite interface (Lemma 1, Main:48), while whether a completion beyond a fixed carrier retains finite dimension is open (Main:364); FP-4 is not supplied (Main:574 imposes no such rule). FP-4 is a known mathematically convenient premise (Masanes–Müller's "all measurements allowed"; OI-AOP-1's control A-3).
+The native lattice symmetry is finite (the cubic group, values in $\mathbb Z/q$; Main:738 item (x)), so any principle needing a continuous group (PK-CONT, PK-SPACE) can act only at Λ-C or Λ-S.
 
-**Levels (Λ).** Every selection claim names its level. A result at one level is not reported at another.
+**OI facts entering every selection** (read at `D`; EVIDENCE §2): O-1 finite visible capacity per interface; O-2 the finite-horizon equivalence $S\iff D\iff Q_{\rm fb}$; O-3 the ontic classical-dimension obstruction; O-4 the `permTheory` ceilings (no quarter phase, no dense control) and `substratumGen_not_control`; O-5 the five-condition characterization within complex matrix kinematics taken as given, and the coherent-completion classification up to unitary gauge and one global transpose; O-6 kinematic locality without local tomography; O-7 the canonical predictive quotient as a substratum existence ingredient toward purification; O-8 the Bell branch with ontic parameter dependence; O-9 the K chain's conditional kernel results.
 
-- **Λ-F, fixed finite interface.** The induced operational theory of a fixed accessible interface with finite menus. Every finite table of statistics has a finite classical realization (Main:558 equivalence; Main:570 classical-dimension proposition and its remark), so at Λ-F no feature of the continuum quantum theory can be selected exactly. A selection claim for KF-C, KF-R or KF-D at Λ-F is a failed control (K-FIN, §5).
-- **Λ-C, completion.** The operational theory obtained as a closure or limit over finite stages (#914 row 18). This is the level at which KF-C, KF-R and KF-D can be selected. Every Λ-C selection states the completion it uses and whether that completion retains finite dimension.
-- **Λ-L, observer lift.** A representation the observer may construct above the induced law: the fixed-basis unitary representation $Q_{\rm fb}$, the wave-operator lift (row 12, L3), or a complex structure on a real lift (COMPLEX-CARRIER-1). A feature found only at Λ-L is REPRESENTED-ONLY.
-- **Λ-S, substratum posit.** A Layer-0 addition. A principle that can act only here is POSIT-NEEDED (§7).
+## 3. Principles (closed list) and the co-premise register
 
-Feature targets: KF-C, KF-R and KF-D at Λ-C; KF-T at Λ-C for composite interfaces of two disjoint visible regions (Main:664), with site factorization taken as given.
+**Candidates.** Each row freezes the physical statement, the motivation and its source, and the mathematical representation. I-3 (§4) is checked against the frozen motivation column; a REPORT motivation that differs from it fails I-3.
 
-**OI facts entering every selection** (read at `D`, each with its layer; EVIDENCE §2):
-- O-1: finite visible capacity per interface (Lemma 1, Main:48).
-- O-2: the finite-horizon equivalence $S\iff D\iff Q_{\rm fb}$ and universal classical realizability of finite tables (Main:558; kernel `finite_horizon_equivalence`).
-- O-3: the classical-dimension obstruction (Main:570).
-- O-4: the stated access generates `permTheory`, with no quarter phase and no dense control (`permTheory_phase_ceiling`, `permTheory_dense_ceiling`; #914 rows 8, 9); full reversible control is not supplied by the substratum's stated interventions (`substratumGen_not_control`).
-- O-5: the five-condition characterization within complex matrix kinematics taken as given (`exactAll_iff_physical_general`, `five_way_minimality`, `oi_alone_not_qm`), and the coherent-completion classification up to unitary gauge and one global transpose (`sameData_unitary_or_transpose`).
-- O-6: kinematic locality (graph causal cones), which does not by itself give local tomography (Main:220, :664).
-- O-7: reversible dilation of every finite law and the canonical predictive quotient, a substratum-level existence ingredient toward purification and not the operational axiom (Main:634–636).
-- O-8: the adopted Bell branch, ontic parameter dependence with operational no-signalling (Main:420, :574).
-- O-9: the K chain's conditional results: a boundary-transitive body is a ball (TRB-1); a composite interface with local tomography as its one premise field (COMP-1); a native gate on two identical balls gives $d\in\{1,3\}$, and $d=3$ when entangling (`dim_of_nativeGate`, `three_of_nativeGate`; relative form `three_of_nativeGateOf`), with every premise unsourced (#914 row 4, status C).
-
-## 3. Candidate principles (closed list; physical statement first)
-
-The list is fixed at plan acceptance. A further principle found during execution is recorded as a lead and does not change the outcome. For each candidate the table gives: the physical statement; its usual mathematical representation; the features it bears on; the OI reading to be checked (§4 Q4); and the source.
-
-| ID | Physical statement | Mathematical representation | Features | OI reading to check | Source |
+| ID | Physical statement | Frozen motivation and source | Mathematical representation | Features | OI reading to check |
 |---|---|---|---|---|---|
-| PK-LOC | The state of a composite is fixed by the joint statistics of experiments performed separately on its parts | local tomography, $K_{AB}=K_AK_B$ | KF-T, KF-C | O-6; #914 row 5 open; COMP-1 takes it as a premise | Hardy 2001; Barrett 2007; Masanes–Müller 2011 |
-| PK-CONT | Physical change is continuous and loses no information: any pure state can be turned into any other by a continuous path of reversible operations | continuous transitive reversible group on pure states | KF-R, KF-D | O-4; #914 rows 6, 8, 9; REV (Main:738 item (iii)) | Hardy 2001 (axiom 5); Masanes–Müller 2011 |
-| PK-PUR | Irreversibility is ignorance of an environment: every mixed state is the marginal of a pure state of a larger system, unique up to reversible operations on the environment | purification | KF-T, KF-R | O-7 (existence ingredient; uniqueness open) | Chiribella et al. 2011 |
-| PK-INFO | An elementary system carries bounded information: one binary alternative, with information about complementary alternatives not jointly maximal | information unit / one-bit elementary system | KF-D, KF-C | O-1; E3 not read (§9) | Brukner–Zeilinger; Dakić–Brukner 2009; Masanes et al. 2013; Höhn 2017 |
-| PK-SUBS | A system restricted to fewer distinguishable alternatives behaves as a system with that many alternatives | subspace axiom / equivalence of subspaces | KF-D | none located; read at execution | Hardy 2001 (axiom 3); Masanes–Müller 2011 |
-| PK-ENT | Systems interact reversibly, and interaction can produce correlations not reducible to ignorance about each part | existence of an entangling reversible gate | KF-C, KF-D | (C1) native (Main:74); O-9 premise `NativeGate` unsourced | Dakić–Brukner 2009; Masanes–Müller 2011; DIM-1 |
-| PK-BIT | Reversible computation is universal on bits: any pair of perfectly distinguishable pure states can be reversibly mapped to any other such pair | bit symmetry (implying self-duality under further conditions) | KF-C, KF-D | substratum is a reversible update; induced reversible group O-4 | Müller–Ududec 2012; Barnum–Wilce |
-| PK-SPACE | Directions in physical space can be encoded in an elementary system, and the rotations of space act on it reversibly | rotation group of space acting transitively on the elementary pure states | KF-D, KF-C | spatial isotropy E4 (Main:738 item (vi)); cubic lattice (item (x)) | Müller–Masanes 2013 |
-| PK-REL | Relativity of simultaneity holds for the arms of an interferometer | Lorentz action on the interferometric state space | KF-C, KF-D | OG-1 Lorentz test (`lorentz_of_available`) is a cone inequality and is not this principle; read at execution | Garner, Müller and Dahlsten 2017 |
-| PK-NET | Independently prepared, causally separated sources produce uncorrelated systems, described by the theory's product rule | source independence in networks | KF-C, KF-T | O-8; preparation independence (OI-AOP-1 M-PI, provenance) | Renou et al. 2021; Chen et al. 2022; Li et al. 2022 |
-| PK-SYM | A linear reversible dynamics that conserves a positive energy fixes a unique compatible notion of phase | unique complex structure commuting with the dynamics and tamed by the symplectic form | KF-C | COMPLEX-CARRIER-1 (on `main`, preserved, unverified; conditional on linearity, positivity, the bridge premise H-PF; owner: not to be promoted to an unconditional derivation) | COMPLEX-CARRIER-1 REPORT-r2; Stueckelberg 1960 |
+| PK-LOC | The state of a composite is fixed by the joint statistics of experiments performed separately on its parts | Experiments on separated parts with correlated records suffice to characterize the whole (Hardy 2001, axiom 4 and its discussion; Barrett 2007) | local tomography, $K_{AB}=K_AK_B$ | KF-T, KF-C | O-6; #914 row 5 open; COMP-1 takes it as a premise field |
+| PK-CONT | Physical change is continuous and loses no information: any pure state can be turned into any other by a continuous path of reversible operations | Continuity of physical evolution in time, and microscopic information conservation (Hardy 2001, axiom 5 and its discussion; Main:738 item (iii), REV) | continuous group of reversible transformations, transitive on pure states | KF-R, KF-C, KF-D | O-4; #914 rows 6, 8, 9; finite native symmetry |
+| PK-ENT | Systems interact reversibly, and interaction can produce correlations of a composite pure state that are not a product | Interaction is ubiquitous and microscopically reversible (Main:74, (C1); Main:738 item (iii)); the non-product clause from Dakić and Brukner 2009 | an entangling reversible gate (DIM-1's `Entangling`) | KF-D, KF-C | (C1) native; `NativeGate` unsourced (O-9) |
+| PK-SPACE | Directions in physical space can be encoded in an elementary system, and rotations of space act on its pure states reversibly and transitively | Covariance of direction encoding under spatial rotations (Müller and Masanes 2013); spatial isotropy as empirical input (Main:738 item (vi), E4) | a homomorphism from the rotation group of 3-space into the reversible group, transitive on pure states | KF-D(b), KF-C | E4; cubic native symmetry; Λ-C or Λ-S only |
+| PK-SYM | A linear reversible dynamics that conserves a positive energy fixes a unique compatible notion of phase | Energy positivity and a conserved symplectic structure of linear field dynamics (Stueckelberg 1960; COMPLEX-CARRIER-1 REPORT-r2) | unique complex structure commuting with the dynamics and tamed by the symplectic form | KF-C | COMPLEX-CARRIER-1: on `main`, preserved, unverified; conditional on A5, positivity and the bridge premise H-PF; owner: not to be promoted to an unconditional derivation |
+| PK-PUR | Every irreversible change of a system is accompanied by information passing into degrees of freedom outside it | Microscopic reversibility with coarse-graining: apparent irreversibility is information moved into unobserved degrees of freedom (Landauer 1961; Bennett 2003; Main:738 item (iii)). Distinct from CDP's sentence frozen as X-EQ | purification: every state is the marginal of a pure state of a larger system, unique up to reversible operations on the environment | KF-T, KF-R | O-7: existence ingredient only; uniqueness and purity open |
+| PK-REL | Relativity of simultaneity holds for the arms of an interferometer | Special relativity (Garner, Müller and Dahlsten 2017) | Lorentz action on the interferometric state space | KF-C, KF-D(b) | OG-1's `lorentz_of_available` is a cone inequality, not this principle; read at execution |
 
-**Vocabulary guard.** A candidate's physical statement uses no Hilbert space, complex amplitude, density operator, unitary, trace rule or tensor product of Hilbert spaces. Words with a GPT-generic meaning ("entangling", "pure", "reversible") are read in that meaning only. A candidate whose statement cannot be read without quantum vocabulary fails I-1 (§4).
+**Co-premise register.** A joint selection uses premises beyond the candidates. Each premise below that a set $\Sigma$ (§6) uses is scored Q1, Q3, Q3e and Q4 exactly like a candidate (it has no Q2 of its own). Its statement, motivation and source are frozen here.
 
-## 4. Per-candidate questions and scoring (fixed before any candidate is scored)
+| ID | Statement | Frozen motivation and source | Note |
+|---|---|---|---|
+| FP-1 | Mixing by an independent random choice of preparation gives the convex combination of statistics | Relative frequencies of randomized preparations (Hardy 2001, axiom 1) | makes transformations affine |
+| FP-2 | Each system's state space is finite-dimensional | Finite capacity of the observer (Main:48) | holds at Λ-F; open at Λ-C (Main:364) |
+| FP-3 | Two systems form a system of the same theory, with product preparations and product effects | Independent laboratories can be combined (Barrett 2007) | relative to (viii) |
+| FP-4 | Every mathematically valid effect is physically available (no-restriction) | Masanes and Müller 2011, "all measurements allowed"; no physical motivation is stated there beyond generality | mathematically convenient; OI-AOP-1's control A-3; not supplied (Main:574) |
+| FP-5 | Later choices do not affect earlier statistics | Causal order of records (Chiribella et al. 2011, causality axiom) | |
+| CP-SUBS | A system restricted to fewer distinguishable alternatives behaves as a system with that many | Hardy 2001, axiom 3; Masanes and Müller 2011 | folded from rev0's PK-SUBS |
+| CP-BIT | Any pair of perfectly distinguishable pure states can be reversibly mapped to any other such pair | Reversible computation on bits (Müller and Ududec 2012) | folded from rev0's PK-BIT; classical bits satisfy it |
+| CP-NOT | An elementary system has a reversible body-preserving involution exchanging two antipodal pure states | DIM-1's `IsNot` | kernel premise |
+| CP-FRAME | On the four product corner states the gate acts as the classical controlled-NOT | DIM-1's `NativeGate.frame` | kernel premise |
+| CP-RELC | The gate's control relation with the NOT (`relC`) | DIM-1's `NativeGate.relC`; RELC-SELECT-1 drops `relT` | kernel premise |
 
-For each candidate the REPORT answers Q0–Q5, in that order, each with its support layer (kernel at `D`; paper on `main` with its record's status; published theorem; paper derivation here; conjecture) and its Λ tag.
+**Vocabulary guard.** A statement or motivation uses no Hilbert space, complex amplitude, density operator, unitary, trace rule or tensor product of Hilbert spaces. "Entangling", "pure" and "reversible" are read in their GPT-generic meaning only. A statement that cannot be read without quantum vocabulary fails I-1.
 
-**Q0 Physical meaning.** The property of reality the candidate describes, stated without its mathematical representation, as in §3.
+## 4. Questions per premise (fixed before any premise is scored)
 
-**Q1 Independence (scored before Q2–Q4 are read).** Adapted from BSM-2's test (provenance):
-- I-1: the motivation names no target as a reason: complex numbers, tensor products, Hilbert space, unitarity, quantum statistics, interference, Born weights, or reproduction of quantum mechanics.
+For each candidate the REPORT answers Q0–Q5 in order; for each co-premise a set uses, Q0, Q1, Q3, Q3e and Q4. Each answer states its support layer (kernel at `D`; paper on `main` with its record's status; published theorem; derivation here; conjecture).
+
+**Q0 Physical meaning.** As frozen in §3.
+
+**Q1 Independence: INDEPENDENT or NOT-INDEPENDENT.** INDEPENDENT iff all of I-1 to I-6 hold; nothing else enters Q1.
+- I-1: the motivation names no target as a reason: complex numbers, tensor products, Hilbert space, unitarity, quantum statistics, interference, the Born rule or reproduction of quantum mechanics.
 - I-2: its content is stated in a source on `main`, or in literature whose claim is not about OI's targets, with a location; or it is a physical property statable without reference to the selection outcome.
-- I-3: its content is the one fixed in §3, before any selection result is read.
+- I-3: the motivation is the one frozen in §3.
 - I-4: it does not fix a feature's value by reference to which value yields quantum mechanics.
-- I-5: it does not rest on mathematical naturalness, simplicity or symmetry for their own sake. Simplicity axioms of the kind of Hardy's axiom 2 fail I-5.
-- I-6: it is not stated by its own source as equivalent to the postulate it motivates (inherited from OI-AOP-1 A-5; re-read from the source text).
+- I-5: it does not rest on mathematical naturalness, simplicity or symmetry for their own sake.
+- I-6: its source does not state it as equivalent to the postulate it motivates.
 
-Score, first that applies: **NOT-INDEPENDENT** (fails any of I-1 to I-6); **NOT-SELECTING** (Q2 is SEL-NONE on every feature); **INDEPENDENT-UNLINKED** (independent and selecting, with no derivation in OI variables); **LINKED** (independent and selecting, with a derivation in OI variables on `main`, or produced in this unit and reviewed).
+**Q2 Selection and mathematical level** (candidates, alone; sets, jointly in §6). Per feature at its target level:
+- **SEL-Q:** the quantum value and no countervalue of §1;
+- **SEL-W(X):** a named class X containing the quantum value and excluding at least one countervalue;
+- **SEL-NONE:** no countervalue excluded;
+- **SEL-NOTQ:** the quantum value excluded;
+- **UNDETERMINED:** a located argument not checked within the bound of §9.
 
-**Q2 Selection.** On each feature, at its target level, what class does the candidate select, alone and with co-premises?
-- **SEL-Q:** the feature takes its quantum value and no countervalue of §1.
-- **SEL-W(X):** a class X strictly containing the quantum value and excluding at least one countervalue; X is named.
-- **SEL-NONE:** no countervalue is excluded.
-- **SEL-NOTQ:** the quantum value is excluded.
-- **UNDETERMINED:** a located argument is not checked within the bound of §9.
+Any selection value may carry **"modulo M"**: M lists every premise of the theorem used that is not in the selecting set as scored, or that is outside §3. Co-premise accounting covers published and kernel theorems alike; for a kernel theorem every hypothesis and every field of every hypothesis structure is listed (EVIDENCE §2, O-9, for DIM-1). Mathematical level: **M-K** (kernel at `D`), **M-PUB** (published theorem, statement confirmed), **M-HERE** (hand derivation in the REPORT), **M-UND**. Summary per candidate: **SELECTING** if some feature is not SEL-NONE alone, else **NOT-SELECTING**.
 
-Co-premise accounting: a selection that uses a published theorem lists every premise of that theorem. Each premise is a candidate of §3, a framework premise FP-1 to FP-5, or an OI fact O-1 to O-9; anything else is a co-premise outside the list, named, and the selection is reported as "SEL-Q modulo X" and does not count as SEL-Q in §6. Mathematical naturalness is not a co-premise.
+**Q3 Physical level (§A.29),** judged from the frozen motivation and any stated mechanism only, without reference to Q2 or Q4:
+- **SUPPORTED:** the motivation names support beyond the target in its cited source (an observation, or a physical principle with a confirmed consequence other than the target), or the source states a plausible physical mechanism;
+- **PARTIAL:** a motivation is stated, but its source names no such support or mechanism;
+- **ABSENT-AT-BOUND:** no motivation or mechanism located within the bound of §9; a statement about the record searched, not about the principle;
+- **UNDETERMINED:** a motivation or mechanism located but not checked.
 
-**Q3 Physical level.** Per candidate: **SUPPORTED** iff Q1 is LINKED and states a mechanism; **PROVISIONAL** iff Q1 is INDEPENDENT-UNLINKED; **ABSENT** otherwise. The absence of a derivation after the bounded search of §9 is ABSENT, not UNDETERMINED (this answers OI-AOP-1's lead L3); UNDETERMINED is reserved for a located derivation not yet checked. A physical level is never raised by a mathematical result.
+A physical level is never raised by a mathematical result.
 
-**Q3e Empirical level.** **OBSERVED** iff an observation confirms a prediction of the candidate that distinguishes it from at least one countervalue theory, and the observation's analysis does not assume the quantum value of the feature in question; **CONSISTENT** iff observations agree with it and no distinctive confirmation is cited; **OPEN** otherwise. A confirmation whose analysis is stated within Hilbert-space quantum theory (for example real versus complex Hilbert-space QM) is OBSERVED only relative to that comparison, and the REPORT states the comparison class.
+**Q3e Empirical level.** **OBSERVED** iff an observation confirms a prediction of the premise that distinguishes it from at least one countervalue theory, and the analysis does not assume the quantum value of the feature in question; **CONSISTENT**; or **OPEN**. Evidence whose analysis is stated within a class of theories (E-NET: Hilbert-space QM) is OBSERVED only relative to that class, which is stated.
 
-**Q4 OI supply.** Read from records on `main`:
-- **NATIVE-K:** a kernel theorem at `D` gives the principle for OI's induced theory at its level.
-- **NATIVE-P:** a paper proof on `main`, with its review standing stated.
-- **NATIVE-COND:** as either, conditional on a named hypothesis, carried into the conclusion.
-- **REC-UNVERIFIED:** supported only by a record on `main` whose verification is incomplete (§A.46 item 4); not usable as an established premise (§A.46 item 7).
-- **NOT-SUPPLIED:** a record on `main` shows the present architecture fails it (for example O-4).
-- **OPEN:** not placed.
-- **POSIT-NEEDED:** it could hold only by a Layer-0 or interface addition (§7).
+**Q4 OI supply** (records on `main`): **NATIVE-K** (kernel theorem gives it for OI's induced theory at its level); **NATIVE-P** (paper proof on `main`, review standing stated); **NATIVE-COND** (either, conditional on a named hypothesis carried into the conclusion); **REC-UNVERIFIED** (only a record whose verification is incomplete, §A.46 items 4 and 7); **NOT-SUPPLIED** (a record shows the present architecture fails it, e.g. O-4); **OPEN**; **POSIT-NEEDED** (only a Layer-0 or interface addition could supply it).
 
-**Q5 Level check.** For any SEL-Q or SEL-W, the level at which the selection holds: Λ-C, or Λ-L only (then **G-REP**: the feature is REPRESENTED-ONLY for OI), or Λ-F (then K-FIN fails, §5).
+**Q5 Level check.** For every SEL-Q or SEL-W: the level at which it holds. A feature found only at Λ-L is **REPRESENTED-ONLY** and counts as SEL-NONE for OI. A claim of KF-C, KF-R or KF-D(b) at Λ-F fails control K-POLY.
 
-**Pressure test (§A.31).** Every favourable branch (Q1 INDEPENDENT, Q3 SUPPORTED, Q4 NATIVE-*, or Q2 SEL-Q) is pressure-tested before it is accepted:
-1. its motivation is re-read for an imported target or quantum vocabulary;
-2. the cited theorem is re-read for unlisted co-premises (FP-4 especially);
-3. the level is re-checked: finite stage versus completion (O-3), completion versus lift (G-REP);
-4. a native reading is checked against O-4: a principle that needs dense reversible control is NOT-SUPPLIED for the present access whatever the substratum's reversibility;
-5. a native reading resting on COMPLEX-CARRIER-1 or another unverified record is at most REC-UNVERIFIED, and is not promoted to an unconditional derivation from the substratum (owner, #1169 c.7187418279);
-6. for composite features, the result is checked for dependence on the composition rule (OI-AOP-1's R-PROD/R-FREE finding, provenance), and on O-8;
-7. a principle satisfied by node 0's classical member on the continuum menu is recorded as not bearing on the classical/quantum ontic question (Distinctions).
+**Pressure test (§A.31),** on every favourable answer (Q1 INDEPENDENT with Q3 SUPPORTED, Q4 NATIVE-*, or Q2 SEL-Q):
+1. re-read the motivation for an imported target, quantum vocabulary, or a reason chosen because it yields the target;
+2. re-read the theorem used for unlisted hypotheses (FP-4 especially);
+3. re-check the level (Λ-F polytope fact; Λ-L versus Λ-C);
+4. check a native reading against O-4 and the finite native symmetry, and against unverified records (at most REC-UNVERIFIED; COMPLEX-CARRIER-1 not promoted, #1169 c.7187418279);
+5. for composite features, check dependence on the composition rule and on O-8.
 
-## 5. Controls (answers known independently of this unit; evaluated and recorded before any candidate is scored)
+## 5. Controls (each with an executable known-answer procedure; all evaluated and recorded before any premise is scored)
 
-**Theory controls.** For each principle, the satisfaction cells marked here are fixed from the literature (EVIDENCE §5; each record to be confirmed at execution). Cells not marked are read at execution and are not controls. A marked cell that the confirmed source contradicts is a failed control: the verdict for every candidate using that cell is void, and rule 1 of §6 fires. A marked cell is never re-fitted.
+A control **voids** the verdicts it names when its obtained output differs from the expected output, or when the expected output can only be reproduced by restating it. A marked cell is never re-fitted. Sources marked [M] in EVIDENCE §5 are confirmed against the text first; a cell whose source cannot be confirmed is unmarked, not failed.
+
+**Theory cells.** Procedure: apply the mathematical representation in §3 to the named theory's state space, as the cited source treats it; expected SAT or FAIL. Unmarked cells ("—") are read at execution and are not controls. A failed cell voids every Q2 answer of that row.
 
 | Principle | Classical | Boxworld | Real QM | Complex QM | Quaternionic QM | Spekkens toy |
 |---|---|---|---|---|---|---|
-| PK-LOC | SAT | SAT | FAIL | SAT | FAIL | — |
+| PK-LOC | SAT | SAT | FAIL | SAT | — | — |
 | PK-CONT | FAIL | FAIL | SAT | SAT | SAT (single system) | FAIL |
-| PK-PUR | FAIL | FAIL | SAT | SAT | — | SAT |
 | PK-ENT | FAIL | FAIL | SAT | SAT | — | — |
-| PK-NET | — | — | FAIL | SAT | — | — |
+| PK-SPACE (exact algebra: transitive action of the rotation group on the pure states) | FAIL | — | FAIL | SAT | FAIL | FAIL |
+| PK-PUR | FAIL | FAIL | SAT | SAT | — | SAT |
 | PK-REL | — | — | FAIL | SAT | SAT | — |
+| CP-BIT | SAT | — | SAT | SAT | SAT | — |
 
-Known joint answers, also controls:
-- **K-MM.** Finiteness, PK-LOC, PK-SUBS, PK-CONT and FP-4 select finite-dimensional complex QM (Masanes–Müller 2011). Hardy 2001's five axioms select it with his simplicity axiom; without continuity, classical probability (Hardy, as recorded in OI-AOP-1 EVIDENCE §5).
-- **K-DIM (kernel).** On DIM-1's carrier, the $d=3$ gate satisfies every hypothesis, and the classical gate of two intervals satisfies every hypothesis except the entangling clause (`three_of_nativeGate`, `not_entangling_one`).
-- **K-BALL (kernel).** A compact convex body boundary-transitive under body-preserving affine automorphisms is an ellipsoid (TRB-1).
-- **K-FIN (Main:570).** No fixed finite carrier reproduces even a qubit's continuum theory exactly; any SEL-Q claimed at Λ-F fails this control.
-- **K-REP (padding theorem, PROGRAMME §3.12).** A structure exhibited by padding a representation is present in a representation of every representable family; any SEL-Q resting on Λ-L presence alone fails this control.
-- **K-SYM (on `main`, paper, unverified).** COMPLEX-CARRIER-1: on the torus, a complex structure commuting with the update and tamed by the symplectic form exists iff the energy is positive definite, and is then unique; at the null point $\alpha=1/d$ it fails. Used as a reading control for PK-SYM's mathematical cell only.
+The CP-BIT row records that classical bits are bit-symmetric, so CP-BIT selects nothing alone.
 
-**Independence controls.**
-- **X-TGT** "The kinematics is the one that reproduces the observed interference statistics": must score NOT-INDEPENDENT (I-1).
-- **X-HIL** "States are rays of a complex Hilbert space": must fail the vocabulary guard and score NOT-INDEPENDENT.
-- **X-EQ** CDP's motivating sentence for purification (frozen in OI-AOP-1's A-5 from arXiv:1011.6451v3): must score NOT-INDEPENDENT through I-6, matching OI-AOP-1's reading. A different reading is a failed control.
-- **X-SIMP** Hardy's simplicity axiom ("$K$ takes the minimum value consistent with the other axioms"): must score NOT-INDEPENDENT through I-5.
-- **J-MIX (positive calibration)** "A preparation chosen by an independent random device yields the corresponding mixture of statistics" (FP-1): must score Q1 INDEPENDENT-UNLINKED or better (observation of relative frequencies supports it whatever theory explains them) and Q2 SEL-NONE on every feature, so its Q1 score is NOT-SELECTING. It shows that the test can be passed and that passing is not credited as selection. If it cannot pass I-1 to I-6, the test is defective and the unit stops.
+**Procedure controls.**
 
-Each control's REPORT row carries the known answer, the obtained answer and PASS/FAIL. A control whose answer can only be reproduced by restating it is vacuous and recorded as failed.
+| ID | Input | Step applied | Expected output | Source of the answer | Voids |
+|---|---|---|---|---|---|
+| K-DIM | DIM-1's classical gate of two intervals (`cnot1Fun` on $W\,1$), with $\Sigma$ = {CP-NOT, CP-FRAME, CP-RELC, PK-LOC encoded as $W\,d$, FP-4 as the full effect set of `maxCone`} without the entangling clause | Q2 on KF-D(b), with co-premise accounting | SEL-W($d\in\{1,3\}$) at M-K; every hypothesis holds for the gate; adding PK-ENT's clause excludes it (`not_entangling_one`) | `dim_of_nativeGate`, `three_of_nativeGate`; `dim_of_ctrlGate`, `three_of_ctrlGate` | PK-ENT's Q2 |
+| K-BALL | PK-CONT's representation on a compact convex body with interior | Q2 on KF-C | SEL-W(ellipsoids of any dimension) at M-K: excludes polytopes, not the $d$-balls | TRB-1 | PK-CONT's Q2 |
+| K-POLY | The statement "the induced theory of an interface with preparations $p_1,\dots,p_k$ has a continuous transitive reversible group" | Q5 | fails: the state space is a polytope with a finite affine automorphism group | §2, elementary | every Λ-F claim on KF-C, KF-R, KF-D(b) |
+| K-REP | A padded $Q_{\rm fb}$ representation exhibiting non-monomiality and relative-phase content for a `permTheory` family | Q5 | REPRESENTED-ONLY. Scope: only those two operator properties (PROGRAMME:108, §3.12) | Arc D padding theorem | every Λ-L-only selection |
+| K-SYM | COMPLEX-CARRIER-1's torus statement | reading check of PK-SYM's mathematical cell | a complex structure commuting with the update and tamed by the symplectic form exists iff the energy is positive definite, and is then unique | REPORT-r2 (REC-UNVERIFIED) | nothing: a disagreement is recorded as a finding about that record |
+| X-TGT | "The kinematics is the one that reproduces the observed interference statistics" | Q1 | NOT-INDEPENDENT (I-1) | rule | the independence test |
+| X-HIL | "States are rays of a complex Hilbert space" | vocabulary guard, Q1 | NOT-INDEPENDENT (I-1) | rule | the independence test |
+| X-EQ | The sentence of arXiv:1011.6451v3, Introduction: "The purification principle expresses a law of conservation of information, stating that at least in principle, irreversibility can always be reduced to the lack of control over an environment." | Q1, offered as a motivation of purification | NOT-INDEPENDENT (I-6), from that source's own statement of equivalence | the source text alone | the independence test |
+| X-SIMP | Hardy's simplicity axiom ($K$ minimal given the others) | Q1 | NOT-INDEPENDENT (I-5) | rule | the independence test |
+| X-BZ | "The total information of a system is the sum of the information over a complete set of mutually complementary measurements", offered for KF-D | Q1 | NOT-INDEPENDENT (I-4): the number of complementary measurements in a complete set is the quantity that fixes $K=N^2$ | Brukner–Zeilinger; rule | the independence test |
+| X-HOI | "No higher-order interference", motivated by the quadratic form of the Born rule | Q1 | NOT-INDEPENDENT (I-1) | Sorkin 1994; Barnum, Müller and Ududec 2014; rule | the independence test |
+| J-MIX | FP-1 with its frozen motivation | Q1, Q2, Q3 | Q1 INDEPENDENT; Q2 SEL-NONE on every feature; summary NOT-SELECTING; Q3 SUPPORTED (relative frequencies are observed whatever theory explains them) | rule | if Q1 is NOT-INDEPENDENT the test is defective and the unit stops |
+
+The REPORT's control table gives, for each control, the input, the expected output, the obtained output and PASS/FAIL.
 
 ## 6. Outcomes (first match, fixed in advance)
 
-A **set** $\Sigma$ is a set of candidates. It *selects QM kinematics* iff, together with FP premises and OI facts O-1 to O-9 (each named with its status), it gives SEL-Q on all four features at Λ-C, with no co-premise outside the list.
+A **set** $\Sigma$ is a set of candidates and co-premises. Its joint selection is computed from theorems in EVIDENCE §5 or kernel theorems at `D`, with co-premise accounting; a set has at most six members. A member is **eligible at level L** iff Q1 is INDEPENDENT and Q3 is at least L (SUPPORTED > PARTIAL). $\Sigma$ **selects QM kinematics** iff its joint Q2 is SEL-Q on all four features at Λ-C, at mathematical level M-K, M-PUB or M-HERE, without "modulo".
 
-1. **INCONCLUSIVE at a control.** Any control of §5 fails or is vacuous. No candidate verdict is printed.
-2. **QM-SELECTED-JUSTIFIED.** Some $\Sigma$ selects QM kinematics and every member has Q1 LINKED or INDEPENDENT-UNLINKED with Q3 SUPPORTED. The outcome line states, for each member, its Q4 supply. Sub-labels: **NATIVE** if every member and every FP premise used is NATIVE-K, NATIVE-P or NATIVE-COND (conditions named); otherwise **POSIT-NEEDED**, with each such member returned to the owner as a §7 dossier and nothing adopted. Reading: "a physically justified principle set selects QM kinematics in OI" holds only under NATIVE.
-3. **QM-SELECTED-PROVISIONAL.** Rule 2 fails, and some $\Sigma$ selects QM kinematics with every member independent and at least PROVISIONAL. The members at PROVISIONAL are named; the outcome is a selection by provisionally motivated principles, not a justified selection.
-4. **WIDER-CLASS-ONLY.** No $\Sigma$ of independent candidates selects QM kinematics, and the joint selection of all independent candidates at PROVISIONAL or better is SEL-W on some feature. The REPORT names the class selected per feature and the countervalue theories it still contains.
-5. **NO-JUSTIFIED-PRINCIPLE.** Every candidate is NOT-INDEPENDENT, NOT-SELECTING or at physical level ABSENT.
-6. **INCONCLUSIVE.** Otherwise. The REPORT names the first candidate, in the order of §8, whose UNDETERMINED answer could move the outcome to an earlier rule, and the step at which it stopped.
+1. **INCONCLUSIVE-AT-CONTROL.** A control of §5 voids a verdict the outcome would use. The failed control is named; no candidate verdict is printed.
+2. **JUSTIFIED-PRINCIPLE-EXCLUDES-QM.** Some set of members eligible at PARTIAL has joint Q2 SEL-NOTQ on some feature, without "modulo". The members and the feature are named. Rules 3–7 are still evaluated and reported as informative outputs.
+3. **QM-SELECTED-JUSTIFIED-NATIVE.** Some $\Sigma$ selects QM kinematics, every member is eligible at SUPPORTED, and every member's Q4 is NATIVE-K, NATIVE-P or NATIVE-COND (conditions named).
+4. **QM-SELECTED-JUSTIFIED-NOT-NATIVE.** As rule 3, except that some member's Q4 is REC-UNVERIFIED, NOT-SUPPLIED, OPEN or POSIT-NEEDED. Each such member is listed with its Q4, and a §7 dossier is written for each POSIT-NEEDED or NOT-SUPPLIED member. Nothing is adopted.
+5. **QM-SELECTED-PROVISIONAL.** Some $\Sigma$ selects QM kinematics with every member eligible at PARTIAL, and rules 3–4 do not fire. The output lists every member, co-premises included, with its Q3 and Q4.
+6. **QM-SELECTED-MODULO.** Some $\Sigma$ of members eligible at PARTIAL is SEL-Q on all four features only modulo M, where M is a set of premises that are not eligible (NOT-INDEPENDENT, or Q3 ABSENT-AT-BOUND) or lie outside §3. M is named, with each premise's Q1, Q3 and Q4.
+7. **WIDER-CLASS-ONLY.** The joint selection of all members eligible at PARTIAL, without "modulo", is SEL-W on some feature. The output names the class per feature and the countervalue theories it still contains, and lists every candidate whose Q3 is ABSENT-AT-BOUND.
+8. **NO-JUSTIFIED-PRINCIPLE-LOCATED (bound: EVIDENCE §5 plus one confirmed source per premise).** No member is eligible at PARTIAL with summary SELECTING. The verdict line states the bound, lists every candidate at ABSENT-AT-BOUND, and states that this is not a no-go: it says nothing about principles outside the list, sources outside the bound or extended architectures.
+9. **INCONCLUSIVE.** Otherwise. The REPORT names the first premise, in the order of §8, whose UNDETERMINED answer could move the outcome to an earlier rule, and the step at which it stopped.
 
-**Undetermined answers.** Rules 4 and 5 fire only if no UNDETERMINED answer, resolved favourably, could yield an earlier rule. Otherwise rule 6 fires.
+**Undetermined answers.** Rules 6–8 fire only if no UNDETERMINED answer, resolved favourably, could yield an earlier rule; otherwise rule 9.
 
-**Informative outputs, always reported:**
-- the per-candidate table (Q0–Q5);
-- the justified closure: the class selected per feature by all candidates at SUPPORTED together, even when it is not QM;
-- the native closure: the same for candidates with Q4 NATIVE-*;
-- the gap list: for each feature, the weakest link between the justified closure and the quantum value.
+**Informative outputs, always reported:** the per-premise table (Q0–Q5); the justified closure (the joint selection of all members eligible at SUPPORTED, per feature); the native closure (the same for members with Q4 NATIVE-*); the gap list (for each feature, the weakest member between the justified closure and the quantum value); the E-NET comparison for KF-C within the Hilbert-space class.
 
-**Expected outcome.** Not known. Disclosed in advance: the literature already fixes many Q2 cells (K-MM, the table of §5), so the selection column carries little new content; the open parts are Q1, Q3 and Q4. O-4 makes NOT-SUPPLIED the likely Q4 for PK-CONT under the present access, and PK-SYM's supply is at most REC-UNVERIFIED and Λ-L unless the bridge premise H-PF is met. This statement does not enter the rule.
+**Disclosed in advance (does not enter the rule).**
+- The Masanes–Müller path {PK-LOC, CP-SUBS, PK-CONT, FP-2, FP-4} reaches SEL-Q at M-PUB. FP-4's frozen motivation names no support beyond generality, so it is likely to score PARTIAL or ABSENT-AT-BOUND. The path then yields rule 5 at best, or rule 6 modulo FP-4, a restatement of Masanes and Müller with each premise scored.
+- The DIM-1 path uses the full affine effect set of the ball in `maxCone` (FP-4) and local tomography encoded in the carrier $W\,d$ (PK-LOC), besides CP-NOT, CP-FRAME and CP-RELC. PK-ENT's KF-D(b) cell is therefore "modulo {CP-NOT, CP-FRAME, CP-RELC, FP-4}" unless those co-premises are scored eligible.
+- Given a ball (K-BALL), PK-SPACE's representation forces dimension 3 by elementary group theory (the rotation group of 3-space acts transitively on no sphere of dimension other than 2). Its Q2 cell on KF-D(b) is therefore predictable. Its Q1 (I-4 especially) and Q3 decide its standing.
+- O-4 and the finite native symmetry make NOT-SUPPLIED or POSIT-NEEDED the likely Q4 for PK-CONT and PK-SPACE. PK-SYM's Q4 is at most REC-UNVERIFIED, and its selection is at Λ-L unless H-PF is met.
 
-## 7. §A.29 dossier for any POSIT-NEEDED candidate (fixed now; adopts nothing)
+## 7. §A.29 dossier for a member that OI does not supply (fixed now; adopts nothing)
 
-The owner's record requires each proposed posit to carry independent physical motivation, preservation of established results, independent predictions and rejection criteria. For each candidate whose Q4 is POSIT-NEEDED and whose Q3 is PROVISIONAL or SUPPORTED, the REPORT writes one dossier:
+For each member of a set reported under rule 4, 5 or 6 whose Q4 is NOT-SUPPLIED or POSIT-NEEDED, the REPORT writes one dossier:
 
-1. **Physical property** (Q0) and the level Λ-S or interface at which it would enter.
+1. **Physical property** (Q0) and the level, Λ-S or interface, at which it would enter, naming the premise of the present architecture it changes.
 2. **Independent motivation** (Q1, Q3, Q3e as scored).
-3. **Results preserved, named in advance as controls.** No dossier statement may contradict: O-2 and O-3; the five-condition characterization and its independence (O-5); `permTheory_phase_ceiling`, `permTheory_dense_ceiling`, `frozen_sourcing_verdict` and Route B for the present access (a candidate posit must name the premise it changes); `c4r_implies_pIndivisible`; the K-chain kernel theorems as conditional results; the canonical predictive quotient (Main:634); BSM-1 label (ii) (not touched); OI-AOP-1's node 0 and classes (provenance, P-AOP1). A contradiction is a failed control for that dossier.
-4. **Independent prediction or postdiction** beyond the kinematics it was chosen to select, with what would count as its failure. A candidate whose only consequence is the target feature has none, and the dossier says so.
-5. **Rejection criteria.** The candidate is rejected if: it fails I-1 to I-6 on re-reading; it can be adjusted to fit any kinematics (a free parameter selecting the ball dimension, the field or the composite cone); it contradicts a preserved result; or its prediction fails.
+3. **Results preserved, named in advance as controls.** No dossier statement may contradict: O-2 and O-3; the five-condition characterization and its independence (O-5); `permTheory_phase_ceiling`, `permTheory_dense_ceiling`, `frozen_sourcing_verdict` and Route B for the present access; `c4r_implies_pIndivisible`; the K-chain kernel theorems as conditional results; the canonical predictive quotient (Main:634); BSM-1 label (ii). A contradiction is a failed control for that dossier.
+4. **Independent prediction or postdiction** beyond the kinematics it was chosen to select, with what would count as its failure. If its only consequence is the target feature, the dossier says so.
+5. **Rejection criteria.** Rejected if: it fails I-1 to I-6 on re-reading; it can be adjusted to fit any kinematics (a free parameter selecting the ball dimension, the field or the composite cone); it contradicts a preserved result; or its prediction fails.
 
-A dossier is a report to the owner. It is not a proposal for adoption and starts no work (§A.50 item 6).
+A dossier is a report to the owner, not a proposal for adoption, and starts no work (§A.50 item 6).
 
 ## 8. Method and order (depth-first, §A.12 and §A.31)
 
-**Productivity test (fixed).** The unit is a gem iff, for at least one candidate, it yields a Q1, Q3 or Q4 classification strictly stronger than the restatement in EVIDENCE §4, and that classification constrains a #914 row (4–9, 12, 16, 18) or exposes a hidden assumption. Otherwise it is coherence-only and propagates nothing.
+**Productivity test (fixed).** The unit is a gem iff, for at least one premise, it yields a Q1, Q3 or Q4 classification strictly stronger than the restatement in EVIDENCE §4, and that classification constrains a #914 row (4–9, 12, 16, 18) or exposes a hidden assumption. Otherwise it is coherence-only and propagates nothing.
 
 **Order.**
-0. Controls of §5, recorded before any candidate.
-1. **PK-CONT**, then **PK-LOC**: the two principles on which every reconstruction cited depends, and on which O-4 and O-6 bear directly.
-2. **PK-ENT** and **PK-SPACE**: the routes to the Bloch-ball dimension 3, with DIM-1 as the kernel anchor.
-3. **PK-SYM**, then **PK-NET**, then **PK-REL**: the routes to the complex field.
-4. **PK-PUR**, **PK-BIT**, **PK-INFO**, **PK-SUBS**.
-5. Sets: the smallest sets of independent candidates whose joint selection is SEL-Q on all four features, built only from cells recorded in steps 1–4.
+0. Controls of §5.
+1. Co-premises FP-1 to FP-5 (Q1, Q3, Q3e, Q4), since every set uses some of them.
+2. PK-CONT, then PK-LOC.
+3. PK-ENT with CP-NOT, CP-FRAME and CP-RELC; then PK-SPACE.
+4. PK-SYM, then PK-REL; E-NET read for Q3e.
+5. PK-PUR; CP-SUBS and CP-BIT where a set uses them.
+6. Sets: the smallest sets reaching SEL-Q on all four features, then the closures, from recorded cells only.
 
-For each candidate: the literature check against EVIDENCE §5, plus at most one further confirmed source; a trace of each OI-side reading to its record on `main` (§A.19), with layer and conditions; Q0–Q5; the pressure test where it applies; a §A.42 item 8 entry for every reference.
+For each premise: the literature check against EVIDENCE §5 plus at most one further confirmed source; a trace of each OI-side reading to its record on `main` (§A.19), with layer and conditions; the questions of §4; the pressure test where it applies; a §A.42 item 8 entry for every reference.
 
 ## 9. Stop conditions
 
 - No recorded owner execution approval with writer and lane, or no independent acceptance of this exact plan: nothing in §§4–8 starts.
-- A control fails or is vacuous: stop and report rule 1.
-- J-MIX cannot pass the independence test: stop; the test is defective.
-- A step would adopt a candidate, or need a new physical premise or a Layer-0 revision to continue: stop for that candidate, write its §7 dossier if Q3 permits, continue with the others.
-- A step would need a reading of E3 (for example, PK-INFO read as a count of a physical region): mark it "E3 open input; decision N", choose no reading, and record the answer as UNDETERMINED at "E3".
+- A control voids a verdict: report rule 1 for that verdict.
+- J-MIX fails Q1: stop; the test is defective.
+- A step would adopt a premise, or need a new physical premise or Layer-0 revision to continue: stop for that premise, write its §7 dossier where §7 applies, continue with the others.
+- A step would need a reading of E3: mark it "E3 open input; decision N", choose no reading, record UNDETERMINED at "E3".
 - A step would need computation beyond hand-checkable algebra, a Lean build or a new tool: stop, record it as needing separate authorization.
 - A verdict is found to rest on P-AOP1, or OI-AOP-1's result is withdrawn or changed: stop and report (EVIDENCE §1).
 - Another writer is active on the unit's files, or the owner's execution cap would be exceeded: stop.
 - A provenance anomaly: sweep, then halt (§A.26).
-- **Bound.** One REPORT. A candidate whose literature check cannot be completed from EVIDENCE §5 plus one further confirmed source is answered at "literature": ABSENT for Q3 if no derivation was located, UNDETERMINED for Q2 if a located argument was not checked.
+- **Bound.** One REPORT. Each premise's search is EVIDENCE §5 plus at most one further confirmed source. Q3 is ABSENT-AT-BOUND when no motivation or mechanism is located within the bound, whatever the premise's Q2; Q2 is UNDETERMINED when a located argument is not checked.
 
 ## 10. Invariant → checkpoint table (§A.41)
 
 | # | Invariant | Checkpoint |
 |---|---|---|
-| I1 | Only the unit's files change | `git diff --name-only $(git merge-base main HEAD) HEAD` lists only paths under the unit directory; the reviewer re-runs it at the exact head |
-| I2 | No manuscript, Lean, tool or workflow change | same diff |
-| I3 | Plan frozen before scoring | REPORT cites the accepted PLAN commit and blob; the blob is unchanged at the REPORT head, and the acceptance precedes the first REPORT commit |
-| I4 | No premise adopted | REPORT's premise ledger lists every premise with its source and status; no entry is marked adopted; every dossier says "not proposed for adoption" |
-| I5 | Controls before verdicts | the control table precedes every candidate row, with known answer, obtained answer and PASS/FAIL; on a FAIL no candidate verdict is printed |
-| I6 | Independence scored before selection | each candidate row shows Q1 before Q2–Q4 and cites §3's fixed statement; the reviewer checks that no Q1 reason cites a Q2 result |
-| I7 | Quantum vocabulary only in comparators | each use of Hilbert space, amplitudes, unitaries or the trace rule is tagged "comparator" or belongs to a control theory; none is a premise of a Q1, Q3 or Q4 answer |
-| I8 | Levels kept apart | every SEL-Q and SEL-W carries its Λ tag; the reviewer checks K-FIN and G-REP on each |
-| I9 | Co-premises listed | each selection lists the premises of the theorem it uses; any outside the list is named and the cell is "modulo" |
-| I10 | Off-`main` references traced | a §A.42 item 8 table covers every commit, branch, PR, Issue and comment cited; the reviewer checks it against a grep for 40-hex ids, `#[0-9]+` and URLs |
-| I11 | Closed list and source bound | the candidate set equals §3's; each row lists at most one source beyond EVIDENCE §5, with a confirmed record |
-| I12 | Outcome generated by rule | the reviewer re-derives each Q1 score, physical level and the outcome from §§4 and 6 |
-| I13 | P-AOP1 never support | every OI-AOP-1 reference is classed provenance or named-conditional in the trace table; no verdict cites it as support |
-| I14 | No computation | the diff adds no script or data file; every number has a hand derivation or a cited source |
+| I1 | Only the unit's files change; no manuscript, Lean, tool or workflow change | `git diff --name-only $(git merge-base main HEAD) HEAD` lists only paths under the unit directory; re-run by the reviewer at the exact head |
+| I2 | Plan frozen before scoring | REPORT cites the accepted PLAN commit and blob; the blob is unchanged at the REPORT head; the acceptance precedes the first REPORT commit |
+| I3 | No premise adopted | REPORT's premise ledger lists every premise with source and status; none is marked adopted; every dossier says "not proposed for adoption" |
+| I4 | Controls before verdicts | the control table, with input, expected and obtained output and PASS/FAIL, precedes every premise row |
+| I5 | Scores kept apart | each row shows Q1 from I-1 to I-6 only, Q2 with its mathematical level and any "modulo", Q3 citing only the frozen motivation and mechanism, and Q4 separately; the reviewer checks that no Q3 reason cites Q2 or Q4 |
+| I6 | Quantum vocabulary only in comparators | each use of Hilbert space, amplitudes, unitaries or the trace rule is tagged "comparator" or belongs to a control theory or E-NET |
+| I7 | Levels | every SEL-Q and SEL-W carries its Λ tag; the reviewer applies K-POLY and K-REP |
+| I8 | Off-`main` references traced; P-AOP1 never support | a §A.42 item 8 table covers every commit, branch, PR, Issue and comment cited, checked against a grep for 40-hex ids, `#[0-9]+` and URLs; no verdict cites P-AOP1 as support |
+| I9 | Closed list, source bound, outcome by rule | the premise set equals §3's; each row lists at most one source beyond EVIDENCE §5; the reviewer re-derives the outcome from §§4 and 6 |
+| I10 | No computation | the diff adds no script or data file; every number has a hand derivation or a cited source |
 
 ## 11. Deliverables and review sequence
 
-1. Independent non-author review of this PLAN and EVIDENCE at their exact commit on the guiding draft PR; revisions before acceptance; no change after acceptance.
+1. Independent non-author review of this PLAN and EVIDENCE at their exact commit on the guiding draft PR; no change after acceptance.
 2. A recorded owner execution approval naming the writer and lane.
-3. REPORT.md: the control table; one row per candidate (Q0–Q5, pressure test, Λ tags); the sets of step 5; the outcome under §6; the informative outputs; dossiers under §7 where they apply; a premise ledger; the §A.42 item 8 table; leads.
+3. REPORT.md: the control table; one row per premise; the sets; the outcome under §6 with its verdict line; the informative outputs; dossiers under §7; a premise ledger; the §A.42 item 8 table; leads.
 4. Independent non-author review of the REPORT at its exact commit.
 5. Any landing on `main` is a separate owner decision (§A.45 rule 7; §A.46 item 8).
 
 ## 12. What this plan and its execution do not establish
 
-- A derivation of complex matrix kinematics from OI, or that any candidate holds in nature except where an observation is cited.
-- The adoption, or a proposal for adoption, of any candidate; a §7 dossier is a report.
+- A derivation of complex matrix kinematics from OI, or that any premise holds in nature except where an observation is cited.
+- The adoption, or a proposal for adoption, of any premise; a dossier is a report.
 - That a selection at Λ-L is a selection by OI.
-- Any statement about ontology, including whether quantum kinematics needs a nonclassical ontic model.
-- An impossibility result beyond the closed list, the GPT framework premises as stated and OI's records at `D`. NO-JUSTIFIED-PRINCIPLE is not a no-go.
+- Any statement about ontology.
+- An impossibility result beyond the closed list, the bound, the co-premises as scored and OI's records at `D`. NO-JUSTIFIED-PRINCIPLE-LOCATED is not a no-go.
 - Anything about the Born exponent, the probability law, site factorization or linearity A5.
 - Any reading of E3.
 - Any change of correctness (§A.23), authorization, priority or manuscript.
