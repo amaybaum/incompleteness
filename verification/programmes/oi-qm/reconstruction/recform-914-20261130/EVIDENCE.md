@@ -1,9 +1,12 @@
-# RECFORM under #914: nonequilibrium record formation, evidence review before the plan
+# RECFORM under #914: nonequilibrium record formation, evidence review before the plan (rev 1)
 
 **Standing.**
-- Read-only evidence review for a proposed bounded unit, RECFORM-1, and its coordinated A3-law reading unit, A3-READ. Writer: Claude, as drafting agent. Unreviewed.
+- Read-only evidence review for a proposed bounded unit, RECFORM-1, and its coordinated A3-law reading unit, A3-READ. Writer: Claude, as drafting agent.
+- Rev 1 answers the independent plan review of rev 0 at `70dde941` (REVISE: RC-1 to RC-11, N1 to N9). The review confirmed this evidence and the five findings of §7. The evidence changes are the verbatim owner quotes below (N7), the prime-power remark in §7.2 and the resolution in §7.3 (RC-1); nothing else changes.
 - Authorization: owner `amaybaum`, 2026-11-30, as relayed in the planning brief and not recovered from a GitHub comment: "Prepare bounded plans for the E3-VOL correction, nonequilibrium record formation and targeted mathematical verification. Coordinate A3-law with record formation. This authorizes planning only, not scientific execution or manuscript changes."
-- Owner safeguard, 2026-11-30, as relayed by the coordinating session, in substance: "Distinguish four separate achievements: producing a recording resource, writing information, retaining it reliably and reading it. Statistical correlations alone are insufficient. Resource renewal must also be addressed before claiming a reusable recording mechanism."
+- Owner safeguard, owner `amaybaum`, 2026-11-30, coordinating conversation, verbatim: "Nonequilibrium record formation: Distinguish four separate achievements: producing a recording resource, writing information, retaining it reliably and reading it. Statistical correlations alone are insufficient. Resource renewal must also be addressed before claiming a reusable recording mechanism."
+- Guard of the accepted reassessment item R1, owner `amaybaum`, 2026-11-30, coordinating conversation, verbatim: "The unit must not replace the existing readiness assumptions with an unexplained nonequilibrium initial condition. A specially prepared recording state, or a stationary correlation, is not a success."
+- These three owner texts are relayed by the coordinating session. A GitHub record of each, with its author and time, will be cited when the plan lands (§A.42 item 7).
 - Base: `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Every repository path and line below refers to that commit.
 - Method: reading only. No computation, enumeration, simulation, Lean or proof attempt. Issue text was read through the GitHub REST API on 2026-11-30. Bibliographic records were confirmed through the arXiv API, Crossref and DataCite on 2026-11-30; only titles, authors, venues and abstracts were read.
 - No manuscript, Lean, census, registry or Issue is changed, and no premise is adopted.
@@ -15,7 +18,7 @@ The owner-accepted reassessment guidance (not on `main`; relayed in substance) r
 - **R1.** Starting from a law fixed by a criterion stated in advance and independent of the target, does the native rule produce a write–hold–read record meeting O-ACC's protocol, with a stated persistence time, and does the dynamics itself produce and renew the departure from equilibrium the record consumes? A specially prepared recording state, or a stationary correlation, is not a success. Records that appear only under an initial condition the dynamics does not produce are a relocation to initial conditions, a past-hypothesis analogue.
 - **R3.** Are the Cesàro limits of Bernoulli laws under the native two-slice rule product Haar? A non-Haar limit with dependent slices would be a candidate law for R1; a Haar limit closes the last undecided entry of the independence criterion 𝒬.
 
-The owner safeguard of §0 adds that resource production, write, reliable retention and read are four separately scored achievements, that statistical correlation meets none of them, and that a reusable mechanism further requires renewal.
+The owner safeguard quoted in Standing adds that resource production, write, reliable retention and read are four separately scored achievements, that statistical correlation meets none of them, and that a reusable mechanism further requires renewal.
 
 ## 2. Records on `main` read, and what each contributes
 
@@ -79,14 +82,14 @@ Each item restates a record; none is re-derived here.
 ## 7. Conflicts and findings
 
 1. **#914's O-ACC row is stale.** It reads "no successor authorized", while O-ACC2 was authorized at c.7272089508 and landed. This is a planning-record discrepancy, recorded here and not edited (§A.45 rule 3, maintenance needs a source-citing update by the planning owner).
-2. **Which Pivato–Yassawi theorem.** C-ENV §6 cites "Pivato–Yassawi (2002)" for D1. As a first-order LCA the native rule acts on the pair alphabet `(ℤ/q)²`. By the abstracts, paper I's application is for a prime cyclic alphabet, while paper II gives sufficient conditions for diffusion on `[ℤ/(p^r)]^J`, which includes `(ℤ/p)²`. The reading should start from paper II. This is a reading of abstracts, not a claim that either applies.
-3. **A3's inherited status against the guidance's wording.** The guidance calls a non-Haar A3 limit "a candidate initial law for R1". LAW-LIFT fixes that a pass through A3 carries PASSES-A3, an unselected initial condition. The plan keeps both: it admits A3 limits and carries the PASSES-A3 qualifier into any verdict that uses them.
+2. **Which Pivato–Yassawi theorem.** C-ENV §6 cites "Pivato–Yassawi (2002)" for D1. As a first-order LCA the native rule acts on the pair alphabet `(ℤ/q)²`. By the abstracts, paper I's application is for a prime cyclic alphabet, while paper II gives sufficient conditions for diffusion on `[ℤ/(p^r)]^J`, which includes `(ℤ/p)²`. The reading should start from paper II. At `q = 2` the pair alphabet is `[ℤ/2]²`; for general `q` it has paper II's form only when `q` is a prime power. This is a reading of abstracts, not a claim that either applies.
+3. **A3's inherited status against the guidance's wording.** The guidance calls a non-Haar A3 limit "a candidate initial law for R1". LAW-LIFT fixes that a pass through A3 carries PASSES-A3, an unselected initial condition. The plan admits A3 limits for testing but never prints a result routed through them as sourced: such a result gets its own relocation-class headline carrying PASSES-A3, since an A3 limit and an IL-2 start rest on the same unselected low-entropy Bernoulli start (PLAN §3, §7).
 4. **Taati's noise model.** Taati 2021 concerns positive additive noise on reversible surjective CA. Whether noise on the current slice only, the model of N and of BSM-1's slice-choice result, falls under its hypotheses is not established. The plan's gating noise control therefore uses the exact `ε = 1/2` case on `main`, and uses Taati's rate only once its hypotheses are checked.
 5. **"Temperature difference" has no native statement.** MR-1 §3.3, the detector-readiness assessment and PSH rows G01–G02. Any Rovelli-type criterion is declared as a proxy on the Bernoulli parameter of a product law, and its native meaning remains open.
 6. **Stationary versus transient.** O-ACC2 examined invariant laws only (§7 "No persistence. Only one tick is examined"). Record formation needs non-invariant law trajectories, or event-level structure within an invariant law. No record on `main` defines either for this rule.
 7. **R1-INF's header is stale** relative to its recorded reviews (BSM-1 EVIDENCE E8). Its Prop. 6 and its `d ≥ 2` open question are used as provenance only.
 8. **Relation to ARROW-1.** A relocation outcome would be the record-level counterpart of #1112's "inherited from initial conditions" reading. ARROW-1 has no assigned tier; RECFORM is not a goal link for it and changes no ARROW-1 status.
-9. **Owner instructions not on GitHub.** The authorization, the reassessment guidance and the safeguard of §0 are relayed by the coordinating session. Any record that lands must quote each with its author and time (§A.42 item 7).
+9. **Owner instructions not on GitHub.** The authorization, the reassessment guidance and its guard, and the safeguard are relayed by the coordinating session and quoted in Standing. A GitHub record of each, with author and time, will be cited when the plan lands (§A.42 item 7).
 
 ## 8. Off-`main` references (§A.42 item 8)
 
