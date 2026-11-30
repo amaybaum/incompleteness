@@ -32,19 +32,19 @@
 > **TB-SELECTED-CONDITIONAL{IC, IC-ENT, REP-ML; conditions: E-PUB layer for T1 and T2, no-signalling, each principle's resource model as fixed at CK-3}**, printed as a result about the principles, not about OI.
 >
 > **OI supply** (PLAN §4.4: a selecting headline about OI needs Q4 NATIVE-K, NATIVE-P or NATIVE-COND for a class in which the principle does the work; none exists):
-> - OI_screen: DERIVABLE, vacuously (the class is inside L);
+> - OI_screen: DERIVABLE, vacuously (the class is inside L) (M5 label; Q4 for OI_screen is not evaluated);
 > - OI_resp: NOT-SUPPLIED (exact);
 > - OI_C: OPEN, with H-K2, and with AW-BP-1 and ENT-0 for IC and IC-ENT.
 >
 > **Flag: literature-known.** All three Tsirelson selections are published results (Pawłowski et al. 2009; Navascués–Wunderlich 2010). The IC case of the PR exclusion is also on `main` in SEL-DISC-1.
 
-**Printed beside the headline: BRIDGE-2's L19.** At BRIDGE-2's checkpoint CK-4 (head `7a7cb3141a9b2d143cda7b73d12ba3eb37394f1a`, PR #1681, not on `main`), L19 "Composites, Bell, Tsirelson" stands at **U**: "U through FP-4 and L10 / U through hmax and Kₙ / IQ (CMK, C(iii))", "Natively U". BRIDGE-2's verdict is "GAP, PROVISIONAL-ON-INPUTS". Its R-MM/v1 route reaches T-SS, T-CD, T-U and T-B(op) only; composition (T-C), which includes the Bell structure, "wait[s] on L10". The theory-level route to the full quantum set is therefore also open.
+**Printed beside the headline: BRIDGE-2's L19.** In BRIDGE-2 as accepted at `2a50676d060208ee7cb90ab9744c3c41f604d297` (#914 c.7289698432; its CK-4.md; PR #1681, not on `main`; the later head `7a7cb314` adds only landing records), L19 "Composites, Bell, Tsirelson" stands at **U**: "U through FP-4 and L10 / U through hmax and Kₙ / IQ (CMK, C(iii))", "Natively U". BRIDGE-2's verdict is "GAP, PROVISIONAL-ON-INPUTS". Its R-MM/v1 route reaches T-SS, T-CD, T-U and T-B(op) only; composition (T-C), which includes the Bell structure, "wait[s] on L10". The theory-level route to the full quantum set is therefore also open.
 
 ## 2. The owner's main question
 
 **Can OI independently derive any of the three successful partial-selection principles (IC, IC-ENT, REP-ML)?**
 
-**No, not for any OI class in which correlations exceed the classical bound.**
+**Not for any OI class specified on `main`: OI_resp excludes all three exactly, and OI_screen supplies them only vacuously, since it realizes no CHSH value above 2. For an independently specified sector OI_C the question is OPEN.**
 
 - **OI_screen** (the screened local completions of Main:372). All three hold there, but only because OI_screen ⊆ L (Main:372, :422, conditional on posit (xiv)). The class realizes no CHSH value above 2. The derivation is vacuous: it explains nothing about why correlations exceed 2 or stop at 2√2 (CK-6).
 - **OI_resp** (the finite response-construction class of Main:492, which realizes the PR box exactly, CK-2 K-OIPR). All three principles fail there, exactly (CK-4, CK-6).
@@ -54,7 +54,7 @@
 - **OI_C** (a restricted sector specified independently of the correlations). OPEN. No such sector is specified on `main`.
   - A placement of IC or IC-ENT must state what counts as communication in the sector (AW-BP-1).
   - It must also state that the information-bearing party's processing is local (ENT-0, AW-BP-4).
-  - Main:420's adopted Bell branch, option (a), "one wing's response depends on the remote setting", gives that locality up by construction.
+  - Main:420's adopted Bell branch, option (a), "one wing's response depends on the remote setting", gives that locality up at the substratum level. Whether an OI_C satisfies IC, or IC-ENT with local processing, at the level of its accessible records is not decided here; ontic parameter dependence does not by itself exclude it (de Broglie–Bohm theory has ontic parameter dependence and quantum operational statistics).
   - Every OI_C placement carries H-K2 (the P side of O-K2, open).
 
 The Tsirelson selections in §1 are reproductions of known results about the principles. They serve as benchmarks for what a future OI derivation would have to deliver; they are not derivations from OI.
@@ -121,11 +121,7 @@ IC's exclusion in Γ2 is open exactly at the almost-quantum set. The source's nu
 ## 5. Productivity (PLAN §4.4, fixed test; §A.31 classes)
 
 - **Partial-selection results** (the three TB-SELECTS and the level 1 entries): **CONFIRMING.** They are already in EVIDENCE §4, and M5 adds no OI supply for them (PLAN §4.4: "CONFIRMING when the exclusion is already in EVIDENCE §4, unless the unit adds a Q4 or M5 fact or a new scenario").
-- **F-M5-1:** the fixed test is met by the letter. It is a fact not in the cited literature; it constrains OI (an M5 fact for OI_resp, exact); and it exposes a hidden premise of a published proof.
-
-  Under §A.31's output classes it is **ELABORATING**, not NEW. SEL-DISC-1 on `main` already records that the one-bit budget "does not bound ontic information transfer through the globally coupled PR update". F-M5-1 sharpens that caveat: it names the step of the source's proof that fails and shows that the information properties themselves hold.
-
-  **The result reviewer is asked to decide whether F-M5-1 is strictly stronger than SEL-DISC-1's caveat.** If it is not, the test is not met and the unit is CONFIRMING throughout.
+- **F-M5-1: CONFIRMING** (result review decision). It is not strictly stronger than what `main` records. The locality it names is explicit in the source: property (2), "Acting on one of the parts locally by any state transformation allowed in the theory", and the proof's "I(a : B) = 0 … (expressing the no-signaling condition)" with B Bob's system. Its failure in OI_resp is Main:420's option (a) ("the composite realizing the no-signaling PR law explicitly carries the joint history in each wing"), as SEL-DISC-1's caveat records. The fixed test is not met, and the unit is CONFIRMING throughout.
 - **F-M5-2:** CONFIRMING with a constraint.
 - **Fixed point.** This unit made one pass. The §A.31 fixed-point condition (three or four passes with no NEW finding) is not claimed.
 
@@ -137,12 +133,12 @@ IC's exclusion in Γ2 is open exactly at the almost-quantum set. The source's nu
   - but his outcome reads Alice's register, and his response-complete pair carries Alice's input exactly;
   - so the IC sum is 2.
 
-  The three information properties hold, and IC fails. The missing premise is ENT-0: locality of the information-bearing party's processing, which is ontic parameter independence. A mutation that makes the update local removes the violation. Scope: OI_resp, not every OI sector.
+  The three information properties hold, and IC fails. The premise that fails is the locality of the information-bearing party's processing, which the source states in its property (2) and its no-signalling step; read at the substratum level it is ontic parameter independence, named ENT-0 here. A mutation that makes the update local removes the violation. Scope: OI_resp at the substratum level; an OI_C in which IC or IC-ENT holds for accessible records is not excluded.
 - **F-M5-2 (ML hook, CK-6).** Classical visible records do not give macroscopic locality in OI_resp. Many copies keep classical records while PR ∉ Q^1. A route to ML needs locality of the dynamics that generate the coarse-grained intensities.
 - **AW-BP-1.** Protocol-level principles count only explicit communication. An OI placement must state what counts as communication in the sector (from SEL-DISC-1).
 - **AW-BP-2.** Positive semidefiniteness taken by definition (ACC-RI, flagged) is to be distinguished from Q^1 reached as a theorem (REP-ML, not flagged).
 - **AW-BP-3.** The plan's EVIDENCE trace missed five Bell records on `main`. Search by principle name, not only by bound name (CK-3 §1.1).
-- **AW-BP-4.** ENT-0 (F-M5-1) is a hidden premise of every information-theoretic route from OI to the Tsirelson bound under Main's option (a).
+- **AW-BP-4.** An information-theoretic route from OI to the Tsirelson bound must state at which level, substratum or accessible records, the parties' processing is local; at the substratum level Main's option (a) denies it (F-M5-1).
 - **Side finding, not repaired.** At `c862eb5a` the SC-39 card check's PIN predicate fails, while its stored output records PASS: the book text has moved since that audit (CK-2 DV-2).
 
 ## 7. Controls and deviations
@@ -175,7 +171,7 @@ Each reference to content not on `main` in CK-1 to CK-6 and this report is class
 | #914 c.6563412926, c.6742050590, c.7287619844, c.7287788745; #1169 c.7044998279; #1245 c.7276768866 | O-K2 dependency, sibling standings, exclusions | provenance |
 | COMPLEX-PHYS at `b5cd7e72` (accepted, not on `main`, checked at `main` `1430568f`) | COMP-LT's reused Q1/Q3 scores | support off `main`: a gap. COMP-LT's label NO-BOUND rests on Barrett's framework, not on the reused score, so no label depends on it; the score stays PROVISIONAL-ON-INPUTS |
 | AOP-INTERFACE-2 at `2b19aad1` (accepted, not on `main`) | marker AW-AIF2-1 adopted as this plan's rule | provenance |
-| BRIDGE-2 plan `84b763b9`; its CK-4 head `7a7cb314` (not on `main`) | restated rules; the L19 line printed beside the headline | provenance: printed, not a premise of any cell |
+| BRIDGE-2 plan `84b763b9`; its accepted result at `2a50676d` (#914 c.7289698432; not on `main`) | restated rules; the L19 line printed beside the headline | provenance: printed, not a premise of any cell |
 | SEL-DISC-1, BELL-LADDER-r3, BELL-SCOPE-UNIT1, NO-SIGNALLING.md, the Phase-1 report r3 | comparisons (CK-3 §1.1); AW-BP-1's quotation | on `main`; used as comparisons and quotation only, at their own stated standing (several are WIP/UNVERIFIED) |
 | The checkpoint scripts and outputs | every exact cell | they land with the record in the unit's directory; commands and expected outputs are stated (§A.42 item 1) |
 | Storz et al. (journal page), the arXiv sources | empirical table, E-PUB cells | external published sources, read first-hand at the level stated |
@@ -188,3 +184,17 @@ Each reference to content not on `main` in CK-1 to CK-6 and this report is class
 - BRIDGE-2 L10 and L19: F-M5-1 and AW-BP-4 bear on any H member proposed for them.
 - #868 and #1143: AW-BP-1 and AW-BP-4 bear on the native interface and the selection gap.
 - The SC-39 PIN side finding is for the owner.
+
+## 11. Result-review corrections
+
+The independent result review at `7dfad726` confirmed every control, label, re-run digest and the headline. It returned REVISE on wording and scope. Corrected in this file:
+- R1: the answer to the owner's question is scoped to the OI classes specified on `main`, with OI_C OPEN.
+- R2: F-M5-1 is CONFIRMING, because the locality it names is explicit in the source; the unit is CONFIRMING throughout.
+- R3: F-M5-1's scope and AW-BP-4 are stated by level.
+- R4: BRIDGE-2 is cited at its accepted commit.
+- N3: the OI_screen supply entry is marked as an M5 label.
+
+The committed checkpoints are unchanged, and this report governs where they differ:
+- N1: CK-2's control output has 14 lines, not 15.
+- N2: REP-ML's Q^c soundness cell in CK-5 rests on E-PUB at abstract level (NPA 2008: "an infinite hierarchy of conditions necessarily satisfied by any set of quantum correlations").
+- N4: CK-6's "leaves implicit" and "hidden premise" wording for F-M5-1 is superseded by §5 and §6 of this report.
