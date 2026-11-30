@@ -1,0 +1,15 @@
+{
+ "schema": "a1exit-execution-sc42-v1",
+ "tested_head": "8c7a5baf8e99126207f3a36c4ba5174dc3cbbcdf",
+ "checker": "verification/audits/manuscript/bell-operational-reconciliation-20261029/check_sc42_integration.py",
+ "runs": {
+  "--verbose": "669d44196540400c5ed91505e46d15b844e6c6aec15fbd628acaed9d1ecec9cc",
+  "-O": "669d44196540400c5ed91505e46d15b844e6c6aec15fbd628acaed9d1ecec9cc",
+  "-O --verbose": "669d44196540400c5ed91505e46d15b844e6c6aec15fbd628acaed9d1ecec9cc",
+  "--self-test": "c28bdd1d779af2ee80f9ac271482cd50fbc8689513d6b6100b64d423b08d350b",
+  "-O --self-test": "c28bdd1d779af2ee80f9ac271482cd50fbc8689513d6b6100b64d423b08d350b"
+ },
+ "run_log": "exit normal-verbose=0 optimized=0 optimized-verbose=0 controls=0 controls-optimized=0 cmp normal=optimized 0 normal=committed 0 optimized-verbose=committed 0 controls=controls-optimized 0 controls=committed 0",
+ "committed_result_sha256": "669d44196540400c5ed91505e46d15b844e6c6aec15fbd628acaed9d1ecec9cc",
+ "committed_controls_sha256": "c28bdd1d779af2ee80f9ac271482cd50fbc8689513d6b6100b64d423b08d350b"
+}

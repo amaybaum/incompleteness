@@ -203,7 +203,7 @@ Amplification is established in particular chemical systems. Its relation to the
 
 The selected branch fixes structural relations given its stated hypotheses. Section 3 illustrates parameter sensitivity with particular ranges and independent log-uniform weights. No ensemble measure or general viable fraction follows from the branch.
 
-The representative freedoms in [33, §4, Theorem 24] preserve specified data at a fixed visible/hidden interface, not every observable of every physical implementation: uniform hidden relabelling preserves the coherent channel under its stated preparation, while fibre-dependent relabelling preserves rooted populations but need not preserve coherences; an independently prepared, exactly decoupled finite ancilla also preserves that channel. These results do not show that every chemical consequence of §2 is invariant under every such transformation or that the full set of physically admissible substrata is classified. On the selected branch, the structural chain of §2 depends on A4, the continuum conditions and its stated matter, spin, statistics and atomic premises; §3's $\mathcal{O}(10\%)$ viable fraction depends on its parameter ranges and weighting.
+The representative freedoms in [33, §4, Theorem 24] preserve specified data at a fixed visible/hidden interface, not every observable of every physical implementation: uniform relabelling of a finite set of hidden configurations preserves the coherent channel under its stated preparation, while fibre-dependent relabelling preserves rooted populations but need not preserve coherences; an independently prepared, exactly decoupled finite ancilla also preserves that channel. These results do not show that every chemical consequence of §2 is invariant under every such transformation or that the full set of physically admissible substrata is classified. On the selected branch, the structural chain of §2 depends on A4, the continuum conditions and its stated matter, spin, statistics and atomic premises; §3's $\mathcal{O}(10\%)$ viable fraction depends on its parameter ranges and weighting.
 
 ### 5.2 The dissolution of the anthropic principle
 
@@ -311,7 +311,7 @@ This is conditional: *if* observation exists, *then* (S, φ) exists. The questio
 
 ### 6.2 Mathematical existence
 
-(S, φ) is a finite set and a bijection. This is a mathematical object — a structure in the space of logical possibilities. It requires no physical substrate, no creator, and no cause. It exists in the same sense that the integers exist or that the permutation group $S_n$ exists: as a logically consistent structure that cannot fail to be well-defined.
+(S, φ) is a set and a bijection. This is a mathematical object — a structure in the space of logical possibilities. It requires no physical substrate, no creator, and no cause. It exists in the same sense that the integers exist or that the permutation group $S_n$ exists: as a logically consistent structure that cannot fail to be well-defined.
 
 If mathematical structures are taken as necessarily existent — the Platonic position — then (S, φ) *necessarily* exists. Not "happens to exist" or "was created" but cannot fail to exist, because there is no logical contradiction in its definition. On this reading, "why is there something rather than nothing?" dissolves: the question assumes non-existence is the default and existence requires explanation. For mathematical structures, existence is the default. Non-existence would require a logical inconsistency, and (S, φ) has none.
 

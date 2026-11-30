@@ -1,0 +1,22 @@
+repository-wide scan (as is): lines by class and area
+  generated artifact   book           2
+  guard pins           verification   31
+  historical record    verification   6658
+  historical record label tools          1
+  kernel identifier    tools          1
+  kernel identifier    verification   35
+  names the retirement .github        2
+  names the retirement AGENTS.md      1
+  preserved historical evidence verification   3
+  registry identifier (kept) verification   1
+  tool docstring       tools          10
+  tool identifier      tools          5
+  tool test data       tools          18
+  unrelated label      .github        7
+  unrelated label      book           4
+  unrelated label      papers         14
+  unrelated label      tools          1
+  unrelated label      verification   79
+repository-wide scan: 0 unexplained lines
+explained entries with a count: 36, 0 with another count
+RESULT PASS
