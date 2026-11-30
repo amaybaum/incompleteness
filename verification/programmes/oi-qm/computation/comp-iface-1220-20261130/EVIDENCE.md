@@ -1,8 +1,8 @@
-# COMP-IFACE-1 under OI-COMP-1 (#1220): evidence review for the plan (rev 1)
+# COMP-IFACE-1 under OI-COMP-1 (#1220): evidence review for the plan (rev 2)
 
 **Standing.** This is the evidence review beside `PLAN.md`. It is paper-only, it makes no argument and it runs no computation. It records what the plan may cite, where each source is, and how strongly that source supports what it says. It is a drafting-agent record. Nothing in it is established on `main` (§A.46 item 1).
 
-**Revision.** Rev 1 answers the independent plan review of rev 0 at `202617db`, which returned REVISE (R1–R9 and nits 1–7). `RESPONSE.md` maps each item to its change. The evidence changes are in E1, E3.1, E3.3, E3.4, E3.6, E5.2, E7 and E8, plus the new E3.8.
+**Revision.** Rev 1 answered the plan review of rev 0 at `202617db` (R1–R9, nits 1–7), with changes in E1, E3.1, E3.3, E3.4, E3.6, E5.2, E7 and E8, plus the new E3.8. Rev 2 answers the delta check of rev 1 at `6e3ebd77`. Its evidence changes are E3.1 (the scope of the rounded rule) and the new finding F8. `RESPONSE.md` maps each item.
 
 - **Pin.** `main` = `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Every `file:line` below is read at this pin. The execution re-pins to its own drafting snapshot and records any difference in a cited passage.
 - **Read method.** Read-only. Repository content was read with `git show` and `git grep`, and GitHub content through the REST API, on 2026-11-30.
@@ -59,6 +59,14 @@
   - the Main §3.2 linear rule at `q = 2`;
   - the SM §4.2 exact linear rule over ℤ/q;
   - the SM §4.2 rounded rule `⌊(Σ_nn x + 1)/3⌋ − x(t−1) mod q`, measured at `q = 2^16` (UNIV-1's Q).
+
+  **The posits limit the anchor to the linear members.**
+  - Main:738 item (vii) posits "linearity of the substratum update (A5)".
+  - Item (v) refers to the linear-mod-`q` class and to numerical work on emergent descriptions.
+  - SM:294 uses the rounded bijection for numerical chaos diagnostics, and leaves open both which energy its orbits sample and the step that would raise the chaos result to Level 2(a).
+  - SM:298 states that the floor "is a different operation, evaluated on the chosen representatives", and that whether one realized map supports both roles of the dynamics is open.
+
+  The rounded rule is nonlinear, so it is a candidate outside posit A5, not a member of the posited model (finding F8).
 - **Finite scope.** The bijective representative is defined for finite systems only (Main:62). Total finiteness is a posit (§A.29; Main ledger).
 - **Causal cone.** Main:370, the coupling-graph causal cone.
 - **Stated interventions.** Main:82 states them as "its finite bijective read-write dynamics and the phase intervention". [K] `bijectiveOperator_supplied`, `phaseOperator_supplied` and `readWriteOperator_supplied` (OIBridge/StructuralClosure.lean:312, :315, :318) place them in the monomial `substratumClass` (`def substratumClass`, :162: `IsMonomial K`).
@@ -220,4 +228,5 @@ Entries marked ✓ were confirmed online on 2026-11-30 against bibliographic cat
 - **F4. Every component of the only scalable computational model in the corpus is posited.** `papers/Computation.md` §4 assumes preparation, control, clock, measurement, precision, noise and closure. Its own status line states that whether OI supplies the model is open. For this unit, each of those components is classed as modelled.
 - **F5. The tiers are distinct, and the recorded gap is at executability.** Operator admissibility (monomial `substratumClass` membership [K]) and branch availability are proved for the stated interface. Branch availability means φ and φ⁻¹ in `obsTheory` (`obs_dynamics_avail` [K]) and the read-write families. Availability itself rests on the reading (G), which Main does not state (DELTA-O5 finding E6, provenance). The reviewed native-apparatus assessment finds no executing producer of a "ready input resource and selectable request". That scope is the **unchanged binary SM ring and its declared two-site, two-slice observer**, not this plan's anchor. The O-ACC setting writer is unsourced. Neither record proves nonexistence. In this plan ABSENT is a statement about sources on `main`, never about nonexistence. Rev 1 splits the ready resource from the instance channel (PLAN §2.2) and routes the ready resource to RECFORM's P.
 - **F6. Coordination boundary.** RECFORM decides P, W, H, R and N at the level of mathematical possibility. It explicitly does not decide operational realization (rev 2 §0, §11). COMP-IFACE needs records operationally. Even a RECFORM positive therefore leaves the operational record executability open. The plan routes that gap to O-ACC and O-INS and does not investigate it. RECFORM covers only the linear rule at T and G. For the rounded member, the record components are classified from existing records on `main` (MEAS-Q, UNIV-2), and no new record-formation question is opened.
+- **F8. Anchor scope.** Rev 1 added the rounded rule as an anchor member after control K8 had fixed the linear member's C2 outcome. The rounded rule lies outside posit A5 (E3.1). Using it as an anchor would add a premise after the outcome was known, which §A.29's Layer-0 test and the owner's bar on new premises exclude. Rev 2 restores the linear rule as the only anchor and keeps the rounded rule as a labelled diagnostic that gates nothing.
 - **F7. Directory.** `verification/programmes/oi-qm/interface/` exists at the pin and holds `obs-emerge-1062-20261125/` and `round-l3b-orthogonal-rule-controls/`. Those are observer-interface emergence and rule-control records. COMP-IFACE-1 is the first record of #1220's complexity-interface question, a different category, so PLAN uses a new `computation/` directory (§A.36).
