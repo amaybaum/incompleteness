@@ -1,6 +1,8 @@
-# LINAFF-SEL-1 (#1049): stationarity of the observer-level lift. Report, r1
+# LINAFF-SEL-1 (#1049): stationarity of the observer-level lift. Report, r2
 
 **Standing: WIP / UNVERIFIED. Model-written paper-only research record; pending independent result review.** Source reading and hand algebra only. No computation, search for examples or Lean build was run; no manuscript, premise or carrier assumption was added or changed. Stationarity is not adopted. A5 remains a posit.
+
+**Revision r2.** Applies nits N1–N9 of the independent result review of REPORT.md at `72298a04` (ACCEPT-WITH-NITS, no blocking findings): wording, attribution, scope and classification only. No verdict, control or decision changes.
 
 - **Plan:** PLAN.md r3 at `adfb71c15df4834f4afc47f567003c2e6e35aa5c` (sha256 3da29ae8…6658) on `research/linaff-1049-20261130`; EVIDENCE.md unchanged (f018b81d…4bc9).
 - **Pin:** `main` = `bfb66ac35435cb89bcb898167a103d3132d641a9`. `Main:n`, `SM:n`, `Sub:n` are lines at the pin.
@@ -17,9 +19,9 @@
 - **Verdict: first match D4, outcome (d), "representation-dependent / conditional on SM:232".** The corpus states the real cover for the lift (SM:292, SM:312, SM:811), but no stated premise makes the real cover the carrier on which an invariant law is *physically* required (Q-R(b)), and no stated premise fixes how a ℤ/q offset is carried to a real one (Q-R(c)). P-STAT is not reported as a physical selection.
 - **Mathematical content on cov, preserved as a conditional result:** P-STAT(cov) ⟺ P_0 b = 0 ⟺ Fix(Φ) ≠ ∅ ⟺ Φ is conjugate to its linear part by a translation. This does not establish that the original affine offset vanishes.
 - **Relocation check (RC): fails.** None of M1–M4 justifies stationarity on the lift independently of fixed-point existence through a readout that separates b from 0. On the record searched, stationarity replaces linearity by fixed-point existence and is not a deeper explanation.
-- **Q-E: E-1 to E-4 fail.** E-4: the only map on `main` from scalar data to the gauge sector reads link differences; a uniform offset gives no source, and the net source of a non-uniform offset in the link-difference sector vanishes identically by telescoping, so P-STAT adds nothing there.
+- **Q-E: E-1 to E-4 fail.** E-4: the only map from scalar data to the gauge sector found on `main` under the recorded searches reads link differences; a uniform offset gives no source, and the net source of a non-uniform offset in the link-difference sector vanishes identically by telescoping, so P-STAT adds nothing there.
 - **S1:** P-STAT holds for S1 on its stated carrier ℤ/5 (four sites); S1 is not excluded. Only its integer lift is.
-- **Assumption-watch marker AW-LINAFF-1 (§10):** every "no stationary law at b ≠ 0" statement on `main` is a statement about the real cover; on Tq (where defined), on fin and on ℤ/q-valued infinite lattices an invariant law exists for every offset, and P-STAT(cov) is not a function of the ℤ/q offset class.
+- **Assumption-watch marker AW-LINAFF-1 (§10):** each "no stationary law at b ≠ 0" statement found on `main` under the recorded searches is a statement about the real cover; on Tq (where defined), on fin and on an infinite lattice read via φ's ℤ/q alphabet an invariant law exists for every offset, and P-STAT(cov) is not a function of the ℤ/q offset class.
 - **Productivity: gem** through PLAN §8 routes (1) and (2) (§10). Correctness bands unchanged (consistency-axis work, §A.23).
 
 ## 1. Order of work and deviations
@@ -67,32 +69,32 @@ D1 does not apply.
 The object: the observer-level uniform mode (L-a, single component) and A₁ mode (L-b, six-link at μ = 1).
 
 **Q-R(a), are Tq and fin defined for the object's A?**
-- At α = 1/d, A = (1/d) Σ_j (T_j + T_j⁻¹) ⊗ M has entries 1/d. The induced map on Tq exists iff A(qℤ^n) ⊆ qℤ^n, that is, iff the entries are integers: for d = 1 yes, for every d ≥ 2 (the physical d = 3 included) no [P-here].
+- At α = 1/d, A = (1/d) Σ_j (T_j + T_j⁻¹) ⊗ M has entries 1/d. The induced map on Tq exists iff A(qℤ^n) ⊆ qℤ^n, that is, iff the entries are integers: for d = 1 with M integer (μ = 1) yes, for every d ≥ 2 (the physical d = 3 included) no [P-here].
 - fin is defined iff d is invertible mod q (SM:232: "$1/3$ does not when $3\mid q$"). More decisively, the corpus does not state fin for this object. SM:232 places the normalization on "an OBSERVER-LEVEL operator $L_{\rm obs}$ obtained after the trace-out, not to the substratum update — which also removes an arithmetic obstruction, since $1/d$ need not exist in $\mathbb Z/q\mathbb Z$ ... if it never acts there"; Sub:169: "The microscopic coefficient $\alpha$ is undetermined at step (b). The normalized coefficient $1/d$ belongs to the conditional observer kernel."
 - The resonance κ = 2 that creates the content of b is a property of the α = 1/d normalization, which the corpus states only for the observer-level real object.
 
 **Readings stated for the object.** cov: SM:312 ("its components are observer-level field values, not the $\mathbb{Z}/q\mathbb{Z}$ alphabet of the substratum"), SM:292 ("a specified real positive-definite quadratic shell"), SM:811 ("a real-valued conserved energy"). Tq: stated nowhere. fin: stated for the substratum (SM:298; SM:811's ℤ/q matter data), another object. D2 and D3 therefore do not apply.
 
 **Q-R(b), does a stated premise make the real cover the physically required carrier for an invariant law?** None found. Each source read states it as a proposal, a candidate or an open hypothesis, or places it on a finite representative:
-- SM:292: "The proposed scalar Gaussian description uses a covariance proportional to $\Box_{\mathrm{lat}}^{-1}$ on a sector where the inverse exists", which "requires an energy, a limiting regime and treatment of zero modes".
+- SM:292: "The proposed scalar Gaussian description uses a covariance proportional to $\Box_{\mathrm{lat}}^{-1}$ on a sector where the inverse exists"; its sphere-Gaussian limit sentence adds that such a limit "requires an energy, a limiting regime and treatment of zero modes".
 - SM:298: "Whether one realized map supports both the structural chain and the required stationary law remains open."
 - SM:811: the shell measure is "set down here as a candidate"; "the stationary-law hypothesis of §4.2, which is open".
-- Main:738 (iv) and Main:60: the selected measure is on "a finite representative"; "the counting measure is the default, not a constraint on representations".
+- Main:738 (iv) and Main:60: the selected measure is on "a finite representative".
 - SM:252 (supplementary, deviation 1): H-μ(φ, Θ) on ℤ^d, "assumed as a hypothesis and not adopted".
 
 **Q-R(c), the carrying map from a ℤ/q offset to a real offset: unfixed.** SM:232: "the map $\varphi\to L_{\rm obs}\to\Delta_g$ is not proved anywhere in this framework". The only stated representative convention concerns the rounded rule's floor ("evaluated on the chosen representatives $0,\ldots,q-1$", SM:298), a different operation on a different object. P-STAT(cov) is not a function of the ℤ/q class [P-here]: at κ = 2, K = 1, the class b ≡ 0 has representatives 0 and q𝟙; P_0(0) = 0 while P_0(q𝟙) = q𝟙 ≠ 0, so P-STAT holds for one representative and fails for the other.
 
-**Property of the dynamics versus property of a representation.** On the stated substratum carrier, and on the infinite ℤ/q-valued lattice of SM:252, an invariant law exists for every offset: finite case S4 (SM:292); infinite case, the second-order map is a continuous automorphism of the compact group ((ℤ/q)^{ℤ^d})² composed with a translation, so Haar measure is invariant ([O]; [P-here]). The absence of an invariant law at b ≠ 0 is a property of the real cover only.
+**Property of the dynamics versus property of a representation.** On the stated substratum carrier, and on the infinite ℤ/q-valued lattice of SM:252 (read via φ's ℤ/q alphabet; SM:252 does not state the value set), an invariant law exists for every offset: finite case S4 (SM:292); infinite case, the second-order map is a continuous automorphism of the compact group ((ℤ/q)^{ℤ^d})² composed with a translation, so Haar measure is invariant ([O]; [P-here]). The absence of an invariant law at b ≠ 0 is a property of the real cover only.
 
 ## 5. Q-M, the motivation candidates
 
 | Mi | Source (quoted) | Verdict | Reason |
 |---|---|---|---|
-| M1 | Main:738 (iv): "the maximal-entropy invariant measure compatible with the observer's records ... on a finite representative"; Main:60 | **N** | stated scope is a finite representative, where P-STAT holds for every offset (S4); it names a law (#1059); Main:60 makes the measure a realization datum, "not a constraint on representations" |
-| M2 | SM:292, SM:811 (quoted in §4) | **U** between N and RH(H) | sector reading: SM:292's law is "on a sector where the inverse exists", excluding the null sector, which is V-zm-null, where P-STAT holds for every b (S6b): N. Full-space reading: the law forces P_0 b = 0 only if the zero-mode treatment keeps w (V-zm-L0, S6a), which SM leaves "to be specified" and unit C found unsourced (E14): RH with H = {open stationary-law hypothesis; zero-mode treatment retaining w; the named law, open under #1059}. In either case capped at RH, since SM:811 calls it "a candidate" on an "open" hypothesis |
-| M3 | SM:340–342 (Theorem 5's physical reading) via L-SDS (unit A) | **N** | SM:312 states the branch's update as "the general second-order linear update", with no constant term; L-SDS is stationarity "under the same custodially scalar linear map" (unit A), so it presupposes the offset-free update, which R excludes. Without that, it would be at most RH: L-SDS is "not stated" (E16). Theorem 5's layer-M statement uses no dynamics (unit A §0 item 1) |
+| M1 | Main:738 (iv): "the maximal-entropy invariant measure compatible with the observer's records ... on a finite representative"; Main:60 | **N** | stated scope is a finite representative, where P-STAT holds for every offset (S4); it names a law (#1059); Main:60 concerns the declared prior on a finite representative, not the choice of carrier |
+| M2 | SM:292, SM:811 (quoted in §4) | **U** between N and RH(H) | sector reading: SM:292's law is "on a sector where the inverse exists". Read as a marginal or quotient law on that sector, this is V-zm-null, where P-STAT holds for every b (S6b): N. Read as a support condition (a law on cov supported on Ker^⊥ × Ker^⊥), invariance requires that set to be preserved by Φ_b, hence P_0 b = 0, which is the RH branch below. Full-space reading: the law forces P_0 b = 0 only if the zero-mode treatment keeps w (V-zm-L0, S6a), which SM leaves "to be specified" and unit C found unsourced (E14): RH with H = {open stationary-law hypothesis; zero-mode treatment retaining w; the named law, open under #1059}. In either case capped at RH, since SM:811 calls it "a candidate" on an "open" hypothesis |
+| M3 | SM:340–342 (Theorem 5's physical reading) via L-SDS (unit A) | **N** | SM:312 states the branch's update as "the general second-order linear update", with no constant term; L-SDS is stationarity "under the same scalar linear map" (unit A REPORT-r3 §0, P2b; the custodial wording is complex-carrier's), so it presupposes the offset-free update, which R excludes. Without that, it would be at most RH: L-SDS is "not stated" (E16). Theorem 5's layer-M statement uses no dynamics (unit A §0 item 1) |
 | M4 | Main:738 (iii): "a reader who declines the recovery may instead adopt reversibility (REV), $\varphi$ a bimeasurable bijection of a measurable carrier"; Main:66 | **N** | REV holds for S1's integer lift, which has no invariant law (K3). Main:66's Liouville clause (volume conservation) holds for Φ on cov for every b (the linear part has determinant 1), so it constrains nothing |
-| M5 (supplementary) | SM:252, H-μ(φ, Θ) on ℤ^d, "not adopted" | at most RH; N on a ℤ/q-valued carrier | a hypothesis; on the ℤ/q-valued lattice an invariant law exists for every offset (§4) |
+| M5 (supplementary) | SM:252, H-μ(φ, Θ) on ℤ^d, "not adopted" | at most RH; N on a ℤ/q-valued carrier | a hypothesis; read via φ's ℤ/q alphabet (§4), an invariant law exists on that lattice for every offset; the verdict inherits that reading |
 
 No Mi is R; D5 and D6 do not apply.
 
@@ -101,7 +103,7 @@ No Mi is R; D5 and D6 do not apply.
 By S0, P-STAT(cov) has the same mathematical content as N6 restricted to cov. RC asks whether any justification of P-STAT on the lift is independent of fixed-point existence and rests on stationary statistics of a readout that separates b from 0, the absolute interface (E9; owner Q1).
 
 - **M1:** its statistics are absolute readouts on a finite representative, where an invariant law exists for every offset; no justification bearing on b.
-- **M2:** the statistics invoked are a covariance ∝ □_lat⁻¹ on the sector where the inverse exists. A covariance is a centred second moment and is invariant under translation of the state, so it does not separate a fixed point x*(b) from 0 [P-here]; and the resonant part P_0 b lies in the excluded null sector. The shell alternative requires "a real-valued conserved energy", which at resonance with b ≠ 0 no stated source specifies (unit C §7.3). Recorded as not bearing on b; RC does not pass on M2.
+- **M2:** the statistics invoked are a covariance ∝ □_lat⁻¹ on the sector where the inverse exists. A covariance is a centred second moment and is invariant under translation of the state, so it does not separate a fixed point x*(b) from 0 [P-here]; and the resonant part P_0 b lies in the excluded null sector. The shell alternative requires "a real-valued conserved energy", which at resonance with b ≠ 0 no stated source specifies (unit C §7.3). Recorded as not bearing on b; RC does not pass on M2. If SM:292's Gaussian is read as centred (mean 0), invariance under Φ_b forces β = 0 even off resonance, since the pushforward mean is β; that would be a stronger selector than P-STAT, but only by presupposing an origin, which R and RC exclude, and only by using law-specific content (#1059). The RC result is unchanged.
 - **M3:** the justification is stated for the offset-free linear map (§5); it presupposes the conclusion's setting and is not independent.
 - **M4:** no statistics are invoked.
 - **Relational readouts:** none of the sources grounds stationarity on relational statistics; such a justification would not bear on b in any case (E8).
@@ -126,7 +128,7 @@ By S0, P-STAT(cov) has the same mathematical content as N6 restricted to cov. RC
 | E-3 | per-block constraint on the six-link carrier | yes | comparison with Q4c reaches the owner-reading stop (node stopped) | S3 specialized | fail |
 | E-4 | does a scalar offset give a gauge-sector source, with a neutrality analogue? | no | — | — | fail |
 
-**E-4 derivation [P-here].** The only map on `main` from scalar data to the gauge sector is SM:811's exponential of link differences φ(n + ê_j) − φ(n). With A translation-commuting, y_j(n) = x(n + ê_j) − x(n) obeys y(t + 1) = A y(t) − y(t − 1) + ∇_j b, with ∇_j b(n) = b(n + ê_j) − b(n). A uniform offset gives ∇_j b = 0 (prior corpus: A5-LA D4; qbeta D4 class (a)). For a non-uniform offset on T, Σ_n ∇_j b(n) = 0 by telescoping; for A = (1/d) Σ (T_j + T_j⁻¹), Ker(A − 2I) on cov is the constants (the symbol equals 2 only at k = 0), so P_0 ∇_j b = 0 identically. The link sector therefore always has a fixed point: P-STAT imposes nothing in the gauge sector, and the "neutrality" there is a telescoping identity that holds whether or not P-STAT holds. E-4 yields no consequence of P-STAT; it fails (i).
+**E-4 derivation [P-here].** The only map from scalar data to the gauge sector found on `main` under the recorded searches is SM:811's exponential of link differences φ(n + ê_j) − φ(n). With A translation-commuting, y_j(n) = x(n + ê_j) − x(n) obeys y(t + 1) = A y(t) − y(t − 1) + ∇_j b, with ∇_j b(n) = b(n + ê_j) − b(n). A uniform offset gives ∇_j b = 0 (prior corpus: A5-LA D4; qbeta D4 class (a)). For a non-uniform offset on T, Σ_n ∇_j b(n) = 0 by telescoping; for A = (1/d) Σ (T_j + T_j⁻¹), Ker(A − 2I) on cov is the constants (the symbol equals 2 only at k = 0), so P_0 ∇_j b = 0 identically. The link sector therefore always has a fixed point: P-STAT imposes nothing in the gauge sector, and the "neutrality" there is a telescoping identity that holds whether or not P-STAT holds. E-4 yields no consequence of P-STAT; it fails (i).
 
 E-1 to E-3 failed as disclosed in PLAN §7; E-4 was open and fails.
 
@@ -154,9 +156,9 @@ Reported in every outcome (PLAN §4): Q-M: M1 N, M2 U (N or RH as in §5), M3 N,
 
 ## 10. Assumption-watch marker AW-LINAFF-1 and productivity
 
-**AW-LINAFF-1.** A statement that an offset excludes stationary or invariant laws is a statement about the noncompact real cover of the field values. It does not transfer to the substratum carrier (S4), to an infinite ℤ/q-valued lattice (§4), or to Tq where defined; and on cov it depends on the unfixed carrying map from ℤ/q offsets (§4 Q-R(c)). Statements carrying it: complex-carrier Proposition 4(b); F-SLICE-HZM control C−3; unit A §4.3 ("no stationary state exists on T"); unit C U2; qbeta §2.4; A5-LA Proposition 2.5's secular term. Each is correct as a statement about cov; each bears on the substratum only through SM:232 and a carrying map. When any of them is cited for a physical conclusion about b = 0, the citation carries both conditions.
+**AW-LINAFF-1.** Each statement found under the recorded searches that an offset excludes stationary or invariant laws is a statement about the noncompact real cover of the field values. It does not transfer to the substratum carrier (S4), to an infinite lattice read via φ's ℤ/q alphabet (§4), or to Tq where defined; and on cov it depends on the unfixed carrying map from ℤ/q offsets (§4 Q-R(c)). Statements carrying it: complex-carrier Proposition 4(b); F-SLICE-HZM control C−3; unit A §4.3 ("no stationary state exists on T"); unit C U2; qbeta §2.4; A5-LA Proposition 2.5's secular term. Each is correct as a statement about cov; each bears on the substratum only through SM:232 and a carrying map. When any of them is cited for a physical conclusion about b = 0, the citation carries both conditions.
 
-**Classification (§A.31).** NEW: AW-LINAFF-1, specifically the representative non-invariance of P-STAT(cov) and the existence of invariant laws for every offset on all ℤ/q-valued carriers, set against the stated real reading of the object; and RC's finding over M1–M5. ELABORATING: S0 in general form; S6a/S6b; the E-4 telescoping identity. CONFIRMING: A5-LA's "secular term with no ℤ/q analogue" (A5-LA §3.3). Correctness bands unchanged.
+**Classification (§A.31).** NEW: the representative non-invariance of P-STAT(cov), and the sourced list of statements carrying AW-LINAFF-1 with the two citation conditions; and RC's finding over M1–M5. ELABORATING: S0 in general form; S6a/S6b; the E-4 telescoping identity. CONFIRMING: the existence of invariant laws for every offset on ℤ/q-valued carriers (nearest prior: A5-LA Proposition 2.5 and its mod-q periodic uniform mode, A5-LA §3.3; qbeta §2.4), and A5-LA's "secular term with no ℤ/q analogue". Correctness bands unchanged.
 
 **Productivity test (PLAN §8).** Met through route (1) (the marker, with sources) and route (2) (RC over M1–M4); each is strictly stronger than restating E12 (the condition forces b_A1 = 0) and E16 (L-SDS unstated). Route (3) is not met. **Verdict: gem** (modest; hand algebra and reading). Pressure test of the favourable classification: the marker's mathematical parts (S4, the representative change, the Haar argument) are elementary; its novelty lies in setting them against the corpus's stated reading of the object. Reduced to the mathematics alone it would be ELABORATING.
 
@@ -166,7 +168,7 @@ Reported in every outcome (PLAN §4): Q-M: M1 N, M2 U (N or RH as in §5), M3 N,
 
 - **Scope:** `papers/*.md`, `book/*.md`, `verification/**/*.md` at the pin. EVIDENCE §5 search (2026-11-30T08:34Z), plus the E-4 patterns and "linearizable", "representative" and "Neutrality" (2026-11-30T08:59Z).
 - **"linearizable":** hits only in the reassess-1049 records (the A5-LA linearization usage). **"representative" in SM:** finite-representative usages and the rounded rule's representatives (SM:294, SM:298); no statement about carrying an offset.
-- **No record found** states the representative non-invariance of P-STAT(cov), P-STAT on Tq, fin or ℤ/q-valued lattices set against the stated real reading, a relocation check for stationarity, or the E-4 telescoping identity.
+- **No record found under the recorded searches** states the representative non-invariance of P-STAT(cov), a relocation check for stationarity, or the E-4 telescoping identity.
 - **Prior corpus used:** E12, complex-carrier §2.6 and Proposition 5, A5-LA B0.2, B0.3, D4, unit C U1–U3, qbeta D4.
 - **Limits:** a text search; absence under the patterns searched does not establish absence under other wording.
 
@@ -195,8 +197,8 @@ Reported in every outcome (PLAN §4): Q-M: M1 N, M2 U (N or RH as in §5), M3 N,
 
 | Reference | Classification |
 |---|---|
-| PLAN.md and EVIDENCE.md at `adfb71c1` on `research/linaff-1049-20261130` | support for the rule and controls; on the unit's branch, reachable from `main` only if the unit lands by a merge commit |
-| plan reviews at `980b3f98`, `fa80f522`, `e4f191f3` | provenance: evidence of review |
+| PLAN.md and EVIDENCE.md at `adfb71c1` on `research/linaff-1049-20261130` | support for the rule, the controls and S0/S3–S6, which rest on PLAN §3's text; both files land in the same directory with this report, and the commit order is reachable from `main` only if the unit lands by a merge commit |
+| plan reviews at `980b3f98`, `fa80f522`, `e4f191f3` | provenance only: evidence of review; not committed, and no statement rests on them |
 | #1049 comment 7272955482 | provenance: authorization, quoted with author and time |
 
 Support off `main` other than this unit's own plan: none.
