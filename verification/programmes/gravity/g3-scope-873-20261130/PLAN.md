@@ -1,6 +1,6 @@
-# #873 G3 coupling target: scoping plan (rev3)
+# #873 G3 coupling target: scoping plan (rev4)
 
-- **Stage.** rev3 is the §3 re-pin amendment of the accepted plan (rev2 at `e4cf094d`), for
+- **Stage.** rev3 and rev4 are the §3 re-pin amendment of the accepted plan (rev2 at `e4cf094d`), for
   independent review before any argument. No argument, derivation or computation has been made.
 - **Revision.** rev1 applies the independent plan review of rev0 (verdict REVISE; rev0 at `4b7851da`),
   its required changes R1–R13 and nits N1–N6. RESPONSE.md maps each item to its change. rev2 applies
@@ -10,16 +10,23 @@
   clause of §3: the E3-VOL corrections landed on `main` (#1669, merge `1e9d28dc`) before execution
   started. It changes the pin, the E3 readings and the §3 table, records OQ-1 as closed and the
   concurrency check, and notes the bearing of Main's ledger items (xv) and (xvi) and of the amended
-  §A.29 on the routes (§4) without deciding anything. RESPONSE.md maps each rev3 edit to its cause.
+  §A.29 on the routes (§4) without deciding anything. rev4 answers the re-pin review of rev3 (verdict
+  REVISE; rev3 at `d4b4403d`): E3-S is stated from `main` text and decision N only, the §3 table
+  cells are stated as hypotheses, the §4 note on (xv), (xvi) and §A.29 is reduced to what routes may
+  consume and the premise-status requirement, and the owner's conditions are quoted. RESPONSE.md maps
+  each rev3 and rev4 edit to its cause.
 - **Authorization.** Bounded planning only. Owner `amaybaum`, #873 comment 7275949448
   (2026-11-30T10:41:43Z), quoted in EVIDENCE.md §0: "Approved: bounded planning for G3 (#873) …
   Execution requires separate approval." and "Both plans require independent acceptance before
   execution. Respect the applicable concurrency limits and maintain separate branches and artifacts."
   Execution: owner `amaybaum`, 2026-11-30T14:00:15Z, recorded at #873 comment 7280724333 and #914
   comment 7280723092, quoted in EVIDENCE.md §0: "G3: Approve the scoped #1169 lift and execution under
-  its accepted plan."
+  its accepted plan." The same instruction states: "Maintain independent reviews, physical
+  justification requirements, preregistration integrity and separation between concurrent units.
+  Share established results across investigations rather than duplicate work." and "Do not increase
+  administrative or verification complexity merely because more investigations are running."
 - **Pin.** `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c` (rev2: `73341899`). Evidence labels
-  E1–E22, N1–N7 and the literature keys are those of EVIDENCE.md rev3. No line number cited in this plan
+  E1–E22, N1–N7 and the literature keys are those of EVIDENCE.md rev4. No line number cited in this plan
   or in EVIDENCE.md moved between the two pins (EVIDENCE §0).
 - **Home and branch.** `verification/programmes/gravity/g3-scope-873-20261130/` on
   `research/g3-scope-873-20261130` (#873 c.7275949448; §A.36), with one guiding draft pull request
@@ -196,11 +203,11 @@ Two readings are carried, and neither is adopted:
   records the conflict as unresolved (E21). Ledger (viii) and (xiii) are themselves posits (§A.29), so
   the unit records the conflict as a condition and does not use it to discard E3-C.
 - **E3-S (entropy):** E3 bounds the entropy of a bounded region above by a quantity of order its
-  boundary area (Sub:82), at most e^{S_dS} effectively distinguishable states: "an entropy-based bound
-  … not a count of microscopic configurations" (appendix-c:106). The bound constrains the entropy of
-  states of the emergent description. Decision N records an independently justified admissibility
-  criterion or probability law as an open problem (E21), so no substratum-level quantity bounded by
-  E3-S is available as a premise.
+  boundary area (Sub:82). appendix-c:106, which frames the bound "read as a dimension cutoff" on the
+  visible sector and the boundary layer, gives at most e^{S_dS} effectively distinguishable states and
+  states: "This is an entropy-based bound that holds under the physical assumptions of E3, not a count
+  of microscopic configurations." Whether E3-S restricts any configuration of (S, φ) needs an
+  admissibility criterion or probability law, which decision N records as open (E21).
 
 **Status of E3 at the pin (E21).** E3 is a posit: the holographic-bound programmes motivate it and do
 not establish it, and whether the visible sector is compatible with the bound is unresolved
@@ -219,12 +226,12 @@ replaces each cell by what the argument shows.
 
 | Route | Hypothesis to be examined |
 |---|---|
-| R-A horizon thermodynamics (and the CosMIn variant) | η = σ/ε² is an entropy density, so the Clausius step can be stated under either reading. Both readings supply a bound, on configurations (E3-C) or on the entropy of emergent states (E3-S, with no substratum-level quantity bounded), which may bear on the zero-point sum entering δQ and on whether the 10^122 reading of GR:364 is a count or an entropy |
-| R-B trace-out stress map | The source is built from configurations of φ; whether its zero-point sum is limited by a configuration count (E3-C, in unresolved conflict with ln\|C_V\| under (viii) and (xiii)) or by an entropy bound on emergent states (E3-S), which bounds no configuration of φ without an admissibility criterion |
+| R-A horizon thermodynamics (and the CosMIn variant) | η = σ/ε² is an entropy density, so the Clausius step can be stated under either reading. Both readings supply a bound, on configurations (E3-C) or on entropy (E3-S; whether it restricts any configuration of (S, φ) is open under decision N), which may bear on the zero-point sum entering δQ and on whether the 10^122 reading of GR:364 is a count or an entropy |
+| R-B trace-out stress map | The source is built from configurations of φ; whether its zero-point sum is limited by a configuration count (E3-C, in unresolved conflict with ln\|C_V\| under (viii) and (xiii)) or by the entropy bound (E3-S); whether E3-S restricts any configuration of φ needs an admissibility criterion or probability law, which decision N records as open |
 | R-C observer algebra | A finite maximal entropy of a type II₁-like algebra fits E3-S; E3-C would require a dimension cutoff on the region algebra, which Main:724 does not supply |
-| R-D horizon attribution and IR–UV cutoff | A horizon-scale cutoff on the zero-point sum is available under both readings: CKN99 is an energy bound, and E3-S bounds the entropy of emergent states. Whether the cutoff applies to lattice modes or to states of the emergent description may differ; under E3-S a cutoff on lattice modes needs an admissibility criterion that decision N records as open |
+| R-D horizon attribution and IR–UV cutoff | Whether a horizon-scale cutoff on the zero-point sum is available under each reading (CKN99 is an energy bound; E3-S is an entropy bound); whether the cutoff applies to lattice modes or to distinguishable states, which may differ between the readings; and whether E3-S restricts lattice modes, which needs an admissibility criterion or probability law that decision N records as open |
 | R-E global constraint (unimodular, sequestering) | The 4-volume functional is not a state count; dependence expected weak, to be checked |
-| R-F discreteness fluctuations | Λ ∼ N^{-1/2} counts spacetime elements, so the count entering N may differ between the readings, and from the boundary count; under E3-S no configuration count is bounded, so N is not supplied by E3 |
+| R-F discreteness fluctuations | Λ ∼ N^{-1/2} counts spacetime elements, so the count entering N may differ between the readings, and from the boundary count; whether E3-S supplies any count entering N is open under decision N |
 
 **Named open input E3-VOL** is attached to every verdict as a condition. **If the E3-VOL correction**
 planned under #914 c.7275947983 **lands on `main` before execution starts**, the unit re-pins to the
@@ -310,27 +317,16 @@ The route list is closed at R-A to R-F. A new route enters only by amendment bef
   that sets the magnitude has no stated native counterpart; the unimodular step is 𝓘1 unless native;
   the count N depends on E3-VOL (§3).
 
-**At the re-pin: ledger items (xv), (xvi) and the amended §A.29 (noted, not decided).**
-- *(xv) finite capacity* (E22): the input from which Lemma 1 gives a finite visible configuration
-  space. It may bear on R-B and R-F through the configuration and mode counts they use, on R-C through
-  the finite-region algebras of Main:724, and on E3-C, whose visible count rests on Lemma 1 with (viii)
-  and (xiii). It bounds per-moment visible distinctions; it does not by itself fix a spacetime 4-volume
-  (R-E) or a count of spacetime elements (R-F).
-- *(xvi) composition* (E22): the evolution is the iterate φ^t of one map, motivated by time-translation
-  invariance of the law. It may bear on R-A and R-B wherever a stationary state or a conserved energy is
-  sought from time-translation invariance (E9 and E10 concern the published rule), on R-E, where a Λ
-  set by global history would come from the state and not from a time-dependent law, and on R-F, where
-  a fluctuating Λ under the iterate of one deterministic map needs a source other than a time-varying
-  law.
-- Where a T_r consumes (xv) or (xvi), its premise ledger (§7 step 2) lists them as posits on `main`
-  with their status. Nothing here fixes a route's flag or class.
-- *Amended §A.29* (physical-first support levels, #1674): it governs units authorized after its
-  adoption and leaves existing preregistrations unchanged, so it is not applied to this plan, accepted
-  at `e4cf094d` before its adoption. Premises it would flag, recorded only: R-A's proportional entropy
-  law η = σ/ε² and H-count; the CosMIn postulate; R-D's attribution surface and choice of L; R-E's
-  global or 4-volume constraint, which names no physical property of (S, φ); R-F's Poisson
-  discreteness, which has no stated native counterpart; a reference sector fixed by fiat in R-B; and E3
-  itself (§3).
+**At the re-pin: ledger items (xv), (xvi) and the amended §A.29.**
+- *(xv) finite capacity* and *(xvi) composition* (E22) are posits on `main`. Routes that may consume
+  (xv), for execution to determine: R-B, R-C and R-F, and the E3-C conflict of §3. Routes that may
+  consume (xvi), for execution to determine: R-A, R-B, R-E and R-F. Where a T_r consumes either, its
+  premise ledger lists it with its status (§7 step 2; I6). Nothing here fixes a route's flag or class.
+- *Amended §A.29* (#1674): by its own scope clause it leaves existing preregistrations unchanged, and
+  execution is approved "under its accepted plan" with "preregistration integrity" maintained (#914
+  c.7280723092), so the preregistered test, rule, routes and 𝓘 are unchanged. REPORT presents no
+  assumed premise as derived or physically established, with no effect on any flag or class; its
+  premise ledger (§7 step 2) states each premise's status.
 
 ## 5. Controls (run first, on paper, each with a known answer)
 
@@ -396,7 +392,9 @@ TARGET-STATED outcome would be unexpected and gets the pressure test.
   #914 c.7270338427, c.7276608775, c.7278823197 and c.7279706105 (each a cap of three lanes or four
   successors), and #914 c.7280723092 (owner, 2026-11-30T14:00:15Z: "Concurrency cap: Increase to
   five"), the latest, which governs. It names five lanes: targeted verification, P8⁺, BSM-2, G3 (lane 4)
-  and δ-conditions. Count 5 against a cap of 5: the check passes. The writer repeats the check at the
+  and δ-conditions. OI-AOP-1 (#1641), whose result was accepted at #914 c.7278823197 item 6 (at
+  `354be70e`, provided independent review accepted that revision), is not in that list and holds no
+  lane. Count 5 against a cap of 5: the check passes. The writer repeats the check at the
   start of execution.
 - The re-pin clause of §3 is checked: applied in rev3.
 

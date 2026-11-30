@@ -1,9 +1,43 @@
-# #873 G3 scoping plan: responses to the plan reviews and the rev3 re-pin
+# #873 G3 scoping plan: responses to the plan reviews, the rev3 re-pin and its review
 
 This file maps each revision of PLAN.md and EVIDENCE.md to its cause: rev1 to the plan review of rev0,
-rev2 to the re-review of rev1, and rev3 to the re-pin clause of PLAN.md §3. rev1 and rev2 cite this
-file, which was not in the tree at `e4cf094d`; the rev1 and rev2 sections below are the mappings as
-written for those revisions.
+rev2 to the re-review of rev1, rev3 to the re-pin clause of PLAN.md §3, and rev4 to the re-pin review
+of rev3. The rev1 and rev2 sections were reconstructed at rev3 from the diffs `4b7851da..3194788d` and
+`3194788d..e4cf094d` and the writer's record of the reviews. The review texts and their verdicts are
+not in the repository or on PR #1663; they are held in the coordinating session's records
+(EVIDENCE.md §4).
+
+## rev4: the re-pin review of rev3
+
+**Cause.** The independent re-pin review of rev3 (at `d4b4403d`) returned REVISE, finding the re-pin
+mechanics and facts correct and the routes, rule, outcomes, controls and 𝓘 untouched, with required
+changes R1–R4 and two nits.
+
+| Item | Change in rev4 | Where |
+|---|---|---|
+| R1. E3-S narrowed by off-`main` content | Removed "constrains the entropy of states of the emergent description" and "entropy of emergent states", which no `main` text states. E3-S is stated from Sub:82's upper bound and appendix-c:106's quoted clause, with :106's framing "read as a dimension cutoff" on the visible sector and the boundary layer; decision N enters as a condition ("whether E3-S restricts any configuration of (S, φ) needs an admissibility criterion or probability law, which decision N records as open"). The R-A, R-B, R-D and R-F cells are stated as hypotheses. E21's scope and the memo's §4 row now say only that the memo is provenance, and both "no plan statement rests on it" claims hold | PLAN §3 (E3-S, table); EVIDENCE E21, N7, §4 |
+| R2. §4 note on (xv), (xvi) | Reduced to the routes that may consume each item, for execution to determine, and the premise-ledger requirement (§7 step 2; I6). The R-E and R-F sentences that conflicted with Main:738's clause on (xvi) are deleted | PLAN §4 (end) |
+| R3. §A.29 | The list of premises the amendment would flag is deleted. The owner's conditions of 2026-11-30T14:00:15Z are quoted in full. The note states that the amendment leaves the preregistered test, rule, routes and 𝓘 unchanged (its scope clause; "under its accepted plan"; "preregistration integrity"), and that REPORT presents no assumed premise as derived or physically established, with no effect on any flag or class | PLAN header, §4 (end); EVIDENCE §0 |
+| R4. Provenance of the rev1 and rev2 sections | Labelled as reconstructed at rev3; the review records are located, with an off-`main` row | This file; EVIDENCE §4 |
+| Nit: OI-AOP-1 | Its result was accepted at #914 c.7278823197 item 6 (at `354be70e`, provided independent review accepted that revision); it is not in the five-lane list and holds no lane | PLAN §7; EVIDENCE §4 |
+| Nit: CLPW use | The CLPW content at Main:722 is used in PLAN §4 R-C and EVIDENCE §5 (CLPW23), not in E19 | EVIDENCE §0 |
+
+Nothing else is changed. Labels: PLAN and EVIDENCE titles and revision lines read rev4.
+
+**Points for the reviewer (not edits; they replace those written at rev3).**
+- *Outcome.* The rule is unchanged. E3-C is stated on `main` only as a condition, in unresolved
+  conflict with ln\|C_V\| under (viii) and (xiii). Whether E3-S restricts any configuration of
+  (S, φ) needs an admissibility criterion or probability law, which decision N records as open. A
+  step that needs an E3 bound on a quantity of (S, φ) may therefore meet the stop condition (E3-VOL
+  content or a new posit) under either reading; execution decides each case.
+- *E3 and the import list.* §2's list 𝓘 does not classify E3. E3 is a posit motivated by bounds
+  "formulated with ħ already in hand" (ch07:61). Whether a T_r that uses E3 as a premise
+  imports gravitational content is not decided by the preregistered rule; rev4 leaves the rule as
+  accepted, and E3 enters a T_r only as a named condition.
+- *Readings carried.* Decision N privileges no count, entropy or admissibility reading. The plan
+  carries the two columns E3-C and E3-S and adds no reading (#1245 c.7277618675, item 3).
+- *§A.29.* Whether to apply the amendment to this unit is with the owner; a different decision would be
+  a separate amendment.
 
 ## rev3: the §3 re-pin
 
@@ -13,7 +47,8 @@ pin and EVIDENCE line references) before any argument, and the amendment goes to
 The corrections landed (#1669, merge `1e9d28dc`), with #1667, #1671 and #1672 on the same sites, before
 execution started. `main` is at `c5f36e50`, which also carries the AGENTS.md §A.29 amendments of
 pull requests #1670 and #1674 and Main's posit-ledger items (xv) and (xvi) of #1676. The owner
-approved execution and the scoped lift at 2026-11-30T14:00:15Z (#873 c.7280724333; #914 c.7280723092). No argument has been made.
+approved execution and the scoped lift at 2026-11-30T14:00:15Z (#873 c.7280724333; #914
+c.7280723092). No argument has been made.
 
 | # | Edit | Where | Cause |
 |---|---|---|---|
@@ -42,28 +77,7 @@ the disclosed expectation (§6), the procedure, productivity test, steelman, sco
 (§7, except the before-execution items), §8, every invariant but I9, and OQ-2 to OQ-5. EVIDENCE E1–E16,
 E19, E20, §2, §5, N1–N6, F1 and F2 are unchanged.
 
-**Points for the reviewer (not edits).**
-- *What the re-pin changes for the plan's outcome.* The rule is unchanged. At the new pin E3-S bounds
-  the entropy of emergent states and no substratum-level admissibility criterion is available, and E3-C
-  is stated only as a condition in unresolved conflict with ln\|C_V\|. A step that needs an E3 bound on a
-  substratum quantity (a lattice-mode cutoff of the zero-point sum, the count N of R-F, a configuration
-  count in R-B) therefore meets the stop condition (E3-VOL content or a new posit) and is UNDECIDED under
-  either reading, and the E3-C and E3-S columns are more likely to agree.
-- *E3 and the import list.* §2's list 𝓘 does not classify E3. E3 is a posit motivated by bounds that
-  are "formulated with ħ already in hand" (ch07:61). Whether a T_r that uses E3 as a premise imports
-  gravitational content is not decided by the preregistered rule; rev3 leaves the rule as accepted, and
-  E3 enters a T_r only as a named condition.
-- *Readings carried.* Decision N privileges no count, entropy or admissibility reading. The plan
-  carries two columns, E3-C and E3-S, and adds no admissibility reading (decision of #1245
-  c.7277618675, item 3: "Do not reopen E3-VOL or introduce another interpretation of E3").
-- *Concurrency.* The latest record names five lanes. OI-AOP-1 (#1641), recorded as executing at #914
-  c.7278145390, is not among them, and no record read states whether it still holds a lane. The writer
-  confirms the count at the start of execution.
-- *§A.29 amendment.* Adopted at 2026-11-30T13:20:05Z (#1674), after the plan's acceptance and before
-  the execution approval (14:00:15Z). rev3 treats the unit as an existing preregistration, which the
-  amendment leaves unchanged.
-
-## rev2: the re-review of rev1
+## rev2: the re-review of rev1 (reconstructed at rev3)
 
 The re-review of rev1 (at `3194788d`) returned ACCEPT-WITH-NITS with six non-blocking nits, all in
 PLAN.md. rev2 applies them and changes nothing else; EVIDENCE.md changes only its revision label.
@@ -77,7 +91,7 @@ PLAN.md. rev2 applies them and changes nothing else; EVIDENCE.md changes only it
 | Concurrency check | Both limits must pass; where records conflict, the latest governs; the latest record read (#914 c.7270338427) is cited | PLAN §7 |
 | τ_K row | κ is defined for a Killing horizon, exact de Sitter here; off de Sitter its value is not fixed on `main` | PLAN §1 table |
 
-## rev1: the plan review of rev0
+## rev1: the plan review of rev0 (reconstructed at rev3)
 
 The independent plan review of rev0 (at `4b7851da`) returned REVISE, with required changes R1–R13 and
 nits N1–N6. This file maps each item to its change in rev1. Nothing outside these items was changed;

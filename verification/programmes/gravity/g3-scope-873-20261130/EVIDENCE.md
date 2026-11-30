@@ -1,4 +1,4 @@
-# #873 G3 coupling target: scoping evidence review (rev3)
+# #873 G3 coupling target: scoping evidence review (rev4)
 
 ## 0. Status, pin, scope
 
@@ -13,7 +13,11 @@
   executing it falls under #1169 c.7044998279 is an open owner question."
 - **Execution.** Owner `amaybaum`, 2026-11-30T14:00:15Z, recorded at #873 comment 7280724333 and #914
   comment 7280723092, quoted verbatim: "Concurrency cap: Increase to five." and "G3: Approve the
-  scoped #1169 lift and execution under its accepted plan." The #873 record states that the lift is
+  scoped #1169 lift and execution under its accepted plan." The same instruction, quoted verbatim:
+  "Maintain independent reviews, physical justification requirements, preregistration integrity and
+  separation between concurrent units. Share established results across investigations rather than
+  duplicate work." and "Do not increase administrative or verification complexity merely because more
+  investigations are running." The #873 record states that the lift is
   for executing this unit only, under the accepted plan `e4cf094d`, and that the §3 re-pin clause
   applies before any argument.
 - **Stage.** Evidence review for a scoping plan. No argument, derivation or computation is made
@@ -25,12 +29,14 @@
   ACCEPT-WITH-NITS, nits in PLAN.md only). rev3 applies PLAN.md §3's re-pin clause after the E3-VOL
   corrections landed: the pin and hashes, the execution record, the E3 sites (E17, E18, N7, the new
   E21), the posit-ledger items (xv) and (xvi) (the new E22), the off-`main` rows they need, and F3.
-  RESPONSE.md maps each edit to its cause.
+  rev4 answers the re-pin review of rev3 (REVISE; rev3 at `d4b4403d`): E21 and N7 state E3-S from
+  `main` text and decision N only, §0 quotes the owner's conditions and corrects the CLPW use, and §4
+  adds the OI-AOP-1 acceptance and the review records. RESPONSE.md maps each edit to its cause.
 - **Pin.** `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c` (2026-11-30; rev2 pin `73341899`).
   Every repository line number below is at this pin. Between the two pins every changed line of
   `papers/*.md` and `book/*.md` was replaced in place, one line for one line, so no cited line number
   moved; content changed at the cited lines GR:589 and ch18:178 (E17, E21) and Main:722 (the AAIL clause
-  only; the CLPW content used in E19 is unchanged), and at the newly cited lines of E21 and E22. The
+  only; the CLPW content used in PLAN.md §4 R-C and §5 (CLPW23) is unchanged), and at the newly cited lines of E21 and E22. The
   records of E8–E10, E17 and E18 and the Lean modules of E1–E2 are unchanged. SHA-256 at the pin:
   - `papers/GR.md`: `b7aa7ca6dabb444296eb9e2c3de75e8ab690512c0335550812dce8c5ca742c25`;
   - `papers/Main.md`: `2b6fd8f67a964ee1abd20a5431b3e1eb25eb66d021b6894cbb4bf14ee1cab3ae`;
@@ -136,7 +142,7 @@ scope or status, with no derivation; [O] external literature.
 | E18 | Every non-E3 consumer of H-BD is eliminated by the collar form; the residual is consumed only by E3-cardinality uses | `h-bd-derive-1245-20261130/REPORT.md` :21–:40; PRESERVATION.md :42 | [P-rec] | E3-VOL "Open; deferred by the owner"; its Stage 0′ has since closed by decision N with no reading selected (E21) |
 | E19 | Observer algebra: finite regions carry full matrix algebras; the infinite-region completion is a quasilocal C*-algebra with no state or representation selected; no von Neumann closure, no type II algebra, no relation to CLPW's algebra or entropy is derived | Main:724; GR:366 | [stmt] | Open |
 | E20 | Necessity routes (gravitational closure, Lovelock, spin-2) would give Einstein–Hilbert with undetermined G and Λ from hypotheses not established (single cone, massless spin-2 bound state, no extra light modes) | GR:162 | [stmt] with [O] | G and Λ undetermined by these routes |
-| E21 | E3 at the pin: the entropy of a bounded region is bounded above by a quantity of order its boundary area, a theoretical input not itself observed (Sub:82; ch02:62); the holographic-bound programmes motivate E3 and do not establish it, E3 enters as a posit, and whether the visible sector is compatible with the bound is unresolved (appendix-c:108); the dimension-cutoff reading is stated as a condition (Sub:268(i); ch18:178); the entropy reading is "not a count of microscopic configurations" (appendix-c:106); C_B's finiteness and the boundary count come from the counting hypothesis H-count, motivated by the bounds (GR:589; SM:46), which "motivate the counting but never serve as a premise of it", whether the emergent theory satisfies them being unresolved (ch07:61); holographic bounds are not premises of finite representatives (Main:714); ln\|C_V\| ∼ 10^183 (Main:226). Owner decision N (`amaybaum`, #1245 c.7276768866, 2026-11-30T11:15:23Z): "E3 remains a named, unjustified posit, not an established consequence of OI"; the conflict "remains explicitly unresolved"; "No count, entropy or admissibility reading is privileged"; "An independently justified admissibility criterion or probability law remains an open scientific problem, not a newly adopted premise"; "Any existing result dependent on E3 remains conditional on it" | Sub:82, :268; ch02:62; ch07:61; ch18:178; appendix-c:106, :108; GR:589; SM:46; Main:226, :714; #1245 c.7276768866 | [stmt]; owner status record | No reading of E3 is established. The statement that the cited bounds constrain the entropy of admissible or emergent states and supply no count of fundamental modes is the E3-VOL memo's finding (off `main`, §4); the plan's E3 readings rest on the manuscript text listed here |
+| E21 | E3 at the pin: the entropy of a bounded region is bounded above by a quantity of order its boundary area, a theoretical input not itself observed (Sub:82; ch02:62); the holographic-bound programmes motivate E3 and do not establish it, E3 enters as a posit, and whether the visible sector is compatible with the bound is unresolved (appendix-c:108); the dimension-cutoff reading is stated as a condition (Sub:268(i); ch18:178); appendix-c:106, framing the bound "read as a dimension cutoff" on the visible sector and the boundary layer, states: "This is an entropy-based bound that holds under the physical assumptions of E3, not a count of microscopic configurations"; C_B's finiteness and the boundary count come from the counting hypothesis H-count, motivated by the bounds (GR:589; SM:46), which "motivate the counting but never serve as a premise of it", whether the emergent theory satisfies them being unresolved (ch07:61); holographic bounds are not premises of finite representatives (Main:714); ln\|C_V\| ∼ 10^183 (Main:226). Owner decision N (`amaybaum`, #1245 c.7276768866, 2026-11-30T11:15:23Z): "E3 remains a named, unjustified posit, not an established consequence of OI"; the conflict "remains explicitly unresolved"; "No count, entropy or admissibility reading is privileged"; "An independently justified admissibility criterion or probability law remains an open scientific problem, not a newly adopted premise"; "Any existing result dependent on E3 remains conditional on it" | Sub:82, :268; ch02:62; ch07:61; ch18:178; appendix-c:106, :108; GR:589; SM:46; Main:226, :714; #1245 c.7276768866 | [stmt]; owner status record | No reading of E3 is established. The plan's E3 readings rest on the manuscript text listed here and on decision N's quoted words; the E3-VOL memo (off `main`, §4) is provenance only |
 | E22 | Posit-ledger items (xv) the finite-capacity clause (the observer has finitely many distinguishable internal states; stipulated, not derived from Axioms 1–2; the input from which Lemma 1 gives a finite visible configuration space, consumed through Lemma 1 throughout §2–§3) and (xvi) composition (the update over t ticks followed by s ticks is the update over t+s, so the evolution is φ^t; not implied by Axiom 2; motivated by time-translation invariance of the law; excludes no finite-horizon law on a finite visible alphabet; consumed by the recurrence theorems, Lemma 3's invariant measure, the channel family and its CP-indivisibility, the causal cone, class (D) of §3.4 and §4.6). The ledger counts fifteen items | Main:738; Main:42, :44 | [stmt] (posit ledger) | Posits, each with its stated motivation and dependents. Their bearing on routes R-A to R-F is noted in PLAN.md §4 and not decided |
 
 **Appendix A.** No G-row tracks G3. §A.4.2 lists the vacuum-energy level distinction, its compression
@@ -166,9 +172,10 @@ gravitational-mechanism units (#1169 c.7044998279) for any execution". #1169 c.7
 | #1169 c.7044998279, c.7076731666, c.7078857457; #873 c.7123396974 | The gravitational-mechanism prohibition, its explicit lift for G3-OFFDS, and the concurrency limits | Provenance of authority and restriction |
 | #914 c.7275947983 (E3-VOL correction planning record) | That a separate E3-VOL plan exists; used only for PLAN.md §3's re-pin clause | Provenance |
 | #873 c.7280724333; #914 c.7280723092 (2026-11-30 execution records) | The scoped lift, execution approval, the cap of five lanes and the lane list | Provenance of authority, quoted with author and time (§A.42 item 7) |
-| #914 c.7276608775, c.7278145390, c.7278823197, c.7279706105, c.7280089613 | Earlier cap statements, read for PLAN.md §7's concurrency check; superseded by c.7280723092 where they conflict | Provenance of restriction |
+| #914 c.7276608775, c.7278145390, c.7278823197, c.7279706105, c.7280089613 | Earlier cap statements, read for PLAN.md §7's concurrency check, superseded by c.7280723092 where they conflict; c.7278823197 item 6, the acceptance of OI-AOP-1's result at `354be70e` | Provenance of restriction |
+| The plan review of rev0, the re-review of rev1 and the re-pin review of rev3, with their verdicts | The verdicts cited in PLAN.md's revision line and RESPONSE.md | Provenance; not in the repository or on PR #1663; held in the coordinating session's records |
 | #1245 c.7276768866 (decision N), c.7277618675 (motivation policy) | The status of E3 quoted in E21 | Provenance of owner status decisions, quoted with author and time; the manuscript statements E21 uses are on `main` |
-| E3-VOL Stage 0′ memo (PR #1661; `572f5f79`, delta-checked at `39a392df`, as cited by decision N) | Its finding, as #1669's description states it, that the cited bounds constrain the entropy of admissible or emergent states and supply no count of fundamental modes | Provenance; no plan statement rests on it (E21) |
+| E3-VOL Stage 0′ memo (PR #1661; `572f5f79`, delta-checked at `39a392df`, as cited by decision N) | None. Cited by decision N as the record of Stage 0′ | Provenance; no plan statement rests on it (E21) |
 | Descriptions of pull requests #1667, #1669, #1671, #1672, #1674, #1676 | Which sites changed between the pins, and why | Provenance; the changed text is on `main` |
 
 ## 5. Literature (bibliographic records confirmed; content at abstract level unless stated)
@@ -221,9 +228,9 @@ must confirm it from the source text before any classification rests on it.
   finite laws. E5 supplies a known non-universal ingredient (thermality) for the control.
 - **N7. E3-VOL dependence (hypothesis for execution to decide).** Both readings make a bound
   available: E3-C bounds the count of configurations, and E3-S bounds the number of effectively
-  distinguishable states by e^{S_dS}. At the rev3 pin E3-S is an upper bound on entropy of order the
-  boundary area, on states of the emergent description, and no substratum-level admissibility
-  criterion is available (E21). CKN99 is an energy bound tied to black-hole formation, not a
+  distinguishable states by e^{S_dS}. At the rev4 pin E3-S is an upper bound on entropy of order the
+  boundary area (Sub:82); whether it restricts any configuration of (S, φ) needs an admissibility
+  criterion or probability law, which decision N records as open (E21). CKN99 is an energy bound tied to black-hole formation, not a
   count of configurations, so a horizon-scale cutoff on the zero-point sum is not tied to E3-C alone.
   What may differ between the readings is whether the lattice's configurations and mode count are
   themselves bounded; E17 records that E3-C conflicts with the lattice visible count under ledger
