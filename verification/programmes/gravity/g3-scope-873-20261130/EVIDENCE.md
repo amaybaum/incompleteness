@@ -1,0 +1,186 @@
+# #873 G3 coupling target: scoping evidence review (rev0)
+
+## 0. Status, pin, scope
+
+- **Unit.** Bounded planning for G3 (#873), authorized by the owner on 2026-11-30 (`amaybaum`), quoted
+  as relayed by the coordinating session: "Approved: bounded planning for G3 (#873) and δ-condition
+  sourcing (#1216 O5). Execution requires separate approval. For G3, keep the E3-VOL interpretation
+  open and distinguish a genuinely predictive coupling mechanism from a reformulation of existing
+  gravitational assumptions. … Both plans require independent acceptance before execution." A
+  read-only search of the comments on #873, #1216, #1169 and #914 dated 2026-11-30 found no GitHub
+  record of this decision. Under §A.42 item 7 it must be recorded on #873, with author and time,
+  before this file or PLAN.md lands (owner question OQ-2 of PLAN.md).
+- **Stage.** Evidence review for a scoping plan. No argument, derivation or computation is made
+  here. Nothing is adopted, and no manuscript, Lean, registry or premise change is proposed.
+- **Pin.** `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102` (2026-11-30). Every repository line
+  number below is at this pin. SHA-256 at the pin:
+  - `papers/GR.md`: `141818e5ebf9aa6ba78721beb9b1aadc0c8976261163e7592ade7885b4551182`;
+  - `papers/Main.md`: `4271f6424526f4ff56001449a0b84bd40ba801e3163a572589b25eafb195f526`;
+  - `papers/SM.md`: `24054deddb2b46f37334a486a4be1ecf1b7fd4924868d602900d19e24df20358`;
+  - `book/appendix-a-prediction-status.md`: `55a1593ae6f86b1fc4c311b8471dcad0ca78adaebd9831fbdfdf1d9559d1475b`;
+  - G3-CF (E8): `c42190ffd2e385f67dad70720ec92fb7405efcfe01c98ebb8f93db1918e8c448`;
+  - G3-HOM (E9): `d3b2241c450021c14b23b89b83ed55989a4cb1fbb2e5227c401b6c428c784ba3`;
+  - G3-W1 (E10): `222bfcde20d16e0b427ec0bebce9c1d15aae6ba62f93d653447980d8903e2cfc`;
+  - H-BD REPORT-r5 (E17): `beea71c12d5ba5d755139a67a67b9b869e7a1dd12a4368a13137b57adbd3b4bf`;
+  - H-BD derive REPORT (E18): `e89534819affd01cf157e793f54a3afdf47278f874268bf750ef8ad10ffd85b0`.
+- **Method.** Read-only `git show`, `git grep` and `git ls-tree` on the pin; read-only `gh api` GETs;
+  arXiv abstract pages fetched to confirm bibliographic records. No computation of any kind.
+- **Out of scope.** E3-VOL itself (whether the E3 bound counts states or measures entropy). It is
+  deferred, and a separate plan is being prepared for it. This review records how each candidate
+  route depends on it and assumes neither reading.
+
+## 1. Sources read
+
+- AGENTS.md at the pin, including §A.19, §A.22, §A.23, §A.24, §A.29, §A.31, §A.34, §A.41,
+  §A.42, §A.45–§A.47 and the claim/evidence boundary.
+- `papers/GR.md`: abstract (:12) and introduction (:24, :28, :30); §2.3 (:56–:90), including H-count
+  (:58), H-balance (:62–:66), H-slope (:74), the nonthermal two-gap witness (:76) and the gap equation
+  (:78–:82); §3.1 (:98–:100); §3.2's necessity paragraph (:162); §6 in full (:324–:366); §7 opening
+  (:372); §7.1 (:376–:416, read at :378–:384, :404–:416); §7.2 (:418–:440); §7.3 inherited conditions
+  (:470); §7.4 (:538–:557); §8.3 (:571–:581); §8.5(c) (:637); §8.7 (:693–:701); §9 (:705–:709); every
+  line containing "G3".
+- `papers/Main.md`: :14–:18 (abstract, universality of the representation), :232 (phase-locking
+  condition (G3)), :562–:566 (equivalence theorem and its remark), :716–:726 (relation to prior work,
+  observer-algebra comparisons).
+- `papers/SM.md` :158–:162 (lattice corrections to Einstein's equations, conditional).
+- `papers/Structure.md` :154 (gauge-axis Level G3), :499 and :510 (G3 as the linearized-graviton
+  target).
+- `book/appendix-a-prediction-status.md` §A.4.2 (:100–:119); `book/ch07-gravity.md` :167;
+  `book/appendix-c-objections.md` :106.
+- `verification/programmes/gravity/`: `drafts/g3-coupling-feasibility-20261118/G3-COUPLING-FEASIBILITY.md`
+  in full; `drafts/g3-hom-20261119/RESULT.md` :1–:120; `drafts/g3-w1-20261120/RESULT.md` :1–:40;
+  `h-bd-1245-20261125/REPORT-r5.md` §3 E3-VOL marker (:194–:235) and §8; `h-bd-derive-1245-20261130/`
+  PLAN.md, REPORT.md and PRESERVATION.md at their E3 lines.
+- `verification/lean-mathlib/OIBridge/BohrFrequency.lean` :233–:240 (`shift_modsq`) and
+  `OIBridge/AntiunitaryInvariance.lean` :285 (`phase_families_shift'`).
+- Issue #873: body and all 27 comments. #1169 comment 7044998279. The list of open Issues and pull
+  requests whose title or body names G3 (#1545, #1429, #1423, #1385, #1309, #1305, #1275, #1255,
+  #1052, #1037, #983, #873); bodies read for #1545, #1429, #1275; #1545's comments; the G3-OFFDS record
+  at its reviewed head (off `main`, provenance only, §4).
+- Literature, bibliographic records confirmed on arXiv abstract pages (§5).
+
+## 2. The label "G3": four meanings in the corpus
+
+The token is overloaded. The plan uses it in one sense only.
+
+| Use | Where | Meaning |
+|---|---|---|
+| The coupling obligation | GR:12, :24, :28, :162, :342, :354, :372, :434, :438, :470, :581, :601, :615, :637, :659, :705, :709; ch07:167; SM:160; #873; frozen ROADMAP L75 ("Covariant matter→boundary coupling (the G3 map)") | Open: covariant field equations, sourcing, Bianchi structure and continuum limit (GR:12); the native stress or flux map (GR:342, :354); the matter-to-boundary coupling (GR:470) |
+| Linearized-graviton target | Structure:499, :510 ("the open Level-G3 target of [GR]") | An OI linearized-graviton sector |
+| Gauge-axis level | Structure:154, ch03:80 and their mirrors | Fixed-interface substratum representative freedoms |
+| Phase-locking condition | Main:232, :238, :242, :264 | V_ik ≠ 0 for all i, k |
+
+Two further uses are unrelated: owner decision "G3" of #1477 (A1 retirement;
+`verification/audits/foundations/a1exit-evidence-20261130/g3-assessment-f0fc684e.md`), and the book
+appendix A G-row identifiers, which contain no G3 row (G2, G5, G6, G8, G9, G11, G12, G13 at :106–:113).
+GR's "Level-G3" (GR:162, :372, :581) is not defined in GR, and GR:30 uses Structure's gauge-axis level
+names in the same paper. This is finding F1 (§7).
+
+**In the plan, "G3" means the #873 coupling obligation only**, split as in PLAN.md §1 into
+G3-a (dynamical offset decoupling) and G3-b (the value and response of the gravitating constant
+sector).
+
+## 3. What `main` establishes for G3
+
+Layers: [K] kernel-checked; [EA] exact algebra; [EC] exact or exhaustive computation; [P-main] paper
+derivation in a manuscript; [P-rec] paper derivation in a research record on `main` (model-reviewed
+at most, not independently verified mathematics, §A.46 item 8); [stmt] a manuscript statement of
+scope or status, with no derivation; [O] external literature.
+
+| # | Item | Source at pin | Layer | Scope and conditions |
+|---|---|---|---|---|
+| E1 | A common energy shift leaves every fixed-basis transition probability unchanged | `shift_modsq` (BohrFrequency.lean:235); GR:581 | [K] | Operational fact. Not a gravity-source theorem (GR:581; #873 c.6859060590) |
+| E2 | Matching spectral phase families up to common scalars differ by one additive energy origin | `phase_families_shift'` (AntiunitaryInvariance.lean:285) | [K] | Reconstruction fact; same limits as E1 |
+| E3 | Two gravitational completions, G = 8πG T^cl and G = 8πG(T^cl − ρ_C g), share substratum, partition, reduced transition law, fixed-basis representation and action-scale calibration, and differ in the offset ρ_C | GR:354 | [P-main] | "Invisibility to quantum mechanics is not decoupling from gravity; the latter is a coupling theorem and is what G3 names as open." Descriptive distinction established; dynamical decoupling conditional |
+| E4 | S ⇔ D ⇔ Q_fb on every finite horizon; the representation is universal ("representability alone does not distinguish the memory-bearing sector from an ordinary Markov process") | Main:16–:18, :562–:566 (kernel-cited at :564) | Main theorem | Every finite law has the representation, so representability features cannot select a coupling |
+| E5 | H-balance and H-slope are selection conditions, not representation theorems: an OI-realizable two-gap family with ω₂ = 2ω₁ and R(ω₁) = R(ω₂) = 1/2 is nonthermal for every inverse temperature | GR:76 | [P-main] | Gives a known non-universal ingredient: thermality is not implied by finite realizability |
+| E6 | The ħ calibration ħ = τ_K/β_E uses β_E = ∂s_H/∂E from H-count and the horizon first law dE = c²κ dA/(8πG) | GR:58, :78–:82, :98–:100 | [P-main] | The first law carries Einstein-dynamics content: "The present derivation uses the Einstein equations through Jacobson's relation (§3.1) and does not derive them" (GR:162); also GR:695 |
+| E7 | Conditional Jacobson route on the lattice: G_μν + Λg_μν = (8πG/c⁴)T_μν[1 + O(ε²κ²/c⁴)] | SM:160 | [P-main], conditional | Conditional on the geometric construction, the proportional entropy law η = σ/ε², the lattice Bisognano–Wichmann hypothesis, H-Hawking "and on the source coupling of [GR §6.2], open at G3"; input (iii), the energy flux ∫T_μν k^μ dΣ^ν, presupposes T_μν; Λ appears in the conclusion with no fixed value |
+| E8 | G3-CF: for complete, conserved T[g,X], T[g,X₀] on one test metric, a common constant density cancels pointwise in ΔT; the test-source weak-field response retains ΔE; first missing input is a native local stress or flux map for a complete pair of localized configurations; reference T^ref and Λ_* are inputs | `drafts/g3-coupling-feasibility-20261118/` | [P-rec] | Supplied covariant matter theory; fixed reference; its conditional field equation uses G_μν as input. Controls: binding, Casimir, common offset. "Passing the algebraic controls with supplied tensors does not identify those tensors with a source generated by the OI evolution" |
+| E9 | G3-HOM: on exact de Sitter every candidate attribution rule gives ρ = 3H²/(8πG), w = −1, coefficient 1; off de Sitter R1 (no dynamics), R2 (w = 0 tracker) and R3 (event horizon, w = −1/3 − (2/3)√Ω_de) differ; missing input is the off-de-Sitter horizon energy functional, its temperature and the exchange law; W1-0 narrowed, not closed | `drafts/g3-hom-20261119/RESULT.md` | [P-rec], with [EC] probes | Author record, WIP/UNVERIFIED in its header; model re-review ACCEPT WITH NITS (#1430) |
+| E10 | G3-W1: for the published rounded rule, every conserved additive quantity in 47 tested classes is trivial (λN); no rounded class uncertified | `drafts/g3-w1-20261120/RESULT.md` | [EC] over green controls, [P-rec] | Class-specific obstruction to a native local conserved energy; header says no independent review at the record's commit; #873 c.7036602074 reports a later independent reproduction on PR #1452 |
+| E11 | ρ_s = E_s/V_H = 3c²H²/(8πG) = ρ_crit; ε² and σ cancel; uses the first-law normalization and the supplied Friedmann scale | GR:422–:432 | [EA] | A normalization identity at every H; it fixes no w(z) (#873 c.7022640763 §3); its use as a source needs G3 (GR:434–:438) |
+| E12 | ρ_QFT/ρ_cl ∼ S_dS is a dimensional identity for any Planck-cutoff theory, up to a convention-dependent factor | GR:364 | [EA] | The reading "the entropy of the observer's blind spot — a category error" is conditional on the coupling step (§6.2) |
+| E13 | ρ_vac is supplied: ρ_vac = Ω_Λ ρ_crit; its value and dynamics are open | GR:336, :358, :364 | [stmt] | Class E for the magnitude |
+| E14 | The Type II coefficient depends on the physical attribution of the boundary budget; the counterfamily ρ₀ + A(H² − H₀²) + B(H² − H₀²)² admits the same bookkeeping for arbitrary B | GR:378–:384 | [EA] for the counterfamily | Concrete easy-to-vary witness (§A.29) |
+| E15 | Weak-field gravity at the framework's own G: Newtonian limit and Poisson equation; consistency only; N_dof = A/l_p² adopted; nonlinear G_μν = 8πG T_μν not established | GR:699–:701 | [P-main] | "they reproduce Newtonian gravity at the framework's own G, not a new prediction" |
+| E16 | Laboratory superposed sources: completions (a) substratum configuration, (b) hidden-sector average, (c) emergent near field; selection and coherence consequences open | GR:352 | [stmt] | Would fix the prediction for gravitationally mediated entanglement and gravitational decoherence tests |
+| E17 | E3-VOL marker: E3 read as a cardinality cutoff on C_V × C_B (Sub:268(i), GR:589, ch18:178) is contradicted under ledger (viii) by log\|C_V\| ≈ 1e183 against A/4 ≈ 2e122; the corpus also carries the entropy reading ("an entropy-based bound … not a count of microscopic configurations", appendix-c:106) | `h-bd-1245-20261125/REPORT-r5.md` §3 :203–:207 | Arithmetic, corpus trace | ELABORATING; an existing cross-corpus inconsistency; deferred by the owner |
+| E18 | Every non-E3 consumer of H-BD is eliminated by the collar form; the residual is consumed only by E3-cardinality uses | `h-bd-derive-1245-20261130/REPORT.md` :21–:40; PRESERVATION.md :42 | [P-rec] | E3-VOL "Open; deferred by the owner" |
+| E19 | Observer algebra: finite regions carry full matrix algebras; the infinite-region completion is a quasilocal C*-algebra with no state or representation selected; no von Neumann closure, no type II algebra, no relation to CLPW's algebra or entropy is derived | Main:724; GR:366 | [stmt] | Open |
+| E20 | Necessity routes (gravitational closure, Lovelock, spin-2) would give Einstein–Hilbert with undetermined G and Λ from hypotheses not established (single cone, massless spin-2 bound state, no extra light modes) | GR:162 | [stmt] with [O] | G and Λ undetermined by these routes |
+
+**Appendix A.** No G-row tracks G3. §A.4.2 lists the vacuum-energy level distinction, its compression
+ratio and ρ_s = ρ_crit as consistency or descriptive relations, outside the counts (:115–:117).
+
+**Planning record.** #873 body: Tier High (provisional), Readiness ready, Authorization not
+authorized. The G3-SCOPE proposal (#873 c.7022640763) maps current standing and names the
+homogeneous source as the bottleneck; its proposed block was a proposal. #873 c.7123396974
+(2026-11-24) records that planning authorization "does not lift the prohibition on new
+gravitational-mechanism units (#1169 c.7044998279) for any execution". #1169 c.7044998279
+(`amaybaum`, 2026-11-20T16:37:21Z): "No new gravitational-mechanism unit is authorized."
+
+## 4. Off-`main` content (provenance only)
+
+| Reference | Content used | Classification (§A.42 item 8) |
+|---|---|---|
+| G3 unit 1, unit 2(a), B_G records on PR #1275 (heads `e81e4fb2`, `1ad01923`, `8d661a64`) | None. G3 "remains (C)" is quoted from #873 comments as planning status | Provenance |
+| QB5(a) preregistration frozen at `8dd0de90` (#873 c.6872998421), execution not authorized | None. The plan must not classify its inventory rows (PLAN.md §8) | Provenance; overlap guard only |
+| G3-OFFDS (PR #1545, reviewed head `9b84dbe9`): under the Kodama–Hayward completion (imported, not adopted) R1 in its Misner–Sharp reading is selected and fixes no w(z) or Λ_eff; without it none is selected | Route choice only (route D obstacles) | Provenance; no plan statement rests on it |
+| G3-TEMP, G3-HCOUNT reviews on #873 | None | Provenance |
+| BTFR-z (PR #1429) | None; the a₀(z) test is a separate unit | Provenance |
+
+## 5. Literature (bibliographic records confirmed; content at abstract level unless stated)
+
+| Key | Record | Content used, and its level |
+|---|---|---|
+| J95 | T. Jacobson, "Thermodynamics of Spacetime: The Einstein Equation of State", Phys. Rev. Lett. 75, 1260 (1995), doi:10.1103/PhysRevLett.75.1260, arXiv:gr-qc/9504004 | Abstract: Einstein's equation from δQ = T dS on all local Rindler horizons, with δQ and T the energy flux and Unruh temperature. Background, not retrieved in full: δQ fixes only T_ab k^a k^b for null k, so the cosmological constant enters as an undetermined integration constant |
+| J16 | T. Jacobson, "Entanglement Equilibrium and the Einstein Equation", Phys. Rev. Lett. 116, 201101 (2016), doi:10.1103/PhysRevLett.116.201101, arXiv:1505.04753 | Abstract: for first-order variations of conformal fields, vacuum entanglement in small balls at fixed volume is stationary iff the Einstein equation holds; for nonconformal fields "modulo a conjecture about the variation of entanglement entropy" |
+| CGM16 | H. Casini, D. A. Galante, R. C. Myers, "Comments on Jacobson's 'Entanglement equilibrium and the Einstein equation'", JHEP 03 (2016) 194, doi:10.1007/JHEP03(2016)194, arXiv:1601.00528 | Abstract: holographic results for relevant operators with low conformal dimension "seem to conflict with Jacobson's assumption"; ways to circumvent are discussed |
+| CKN99 | A. G. Cohen, D. B. Kaplan, A. E. Nelson, "Effective Field Theory, Black Holes, and the Cosmological Constant", Phys. Rev. Lett. 82, 4971 (1999), doi:10.1103/PhysRevLett.82.4971, arXiv:hep-th/9803132 | Background: an infrared–ultraviolet bound on effective field theory that ties the zero-point cutoff to the horizon scale; cited in REPORT-r5 for E3-VOL |
+| Li04 | M. Li, "A Model of Holographic Dark Energy", Phys. Lett. B 603, 1 (2004), doi:10.1016/j.physletb.2004.10.014, arXiv:hep-th/0403127 | The c = 1 event-horizon form w = −1/3 − (2/3)√Ω_de as quoted in G3-HOM (E9). The general-c form is background and must be confirmed from the source text before use (PLAN.md C-PRED) |
+| CLPW23 | V. Chandrasekaran, R. Longo, G. Penington, E. Witten, "An Algebra of Observables for de Sitter Space", JHEP 02 (2023) 082, doi:10.1007/JHEP02(2023)082, arXiv:2206.10780 | As cited at Main:722: adding an observer to QFT in the static patch gives a type II₁ algebra with a renormalized entropy |
+| EvEMU11 | G. F. R. Ellis, H. van Elst, J. Murugan, J.-P. Uzan, "On the Trace-Free Einstein Equations as a Viable Alternative to General Relativity", Class. Quantum Grav. 28, 225007 (2011), doi:10.1088/0264-9381/28/22/225007, arXiv:1008.1196 | Background: in the trace-free equations vacuum energy does not source curvature and Λ reappears as an integration constant |
+
+## 6. What the evidence implies for scoping (inputs to PLAN.md, not conclusions)
+
+- **N1. Offset blindness has two sources on `main`.** E1–E3 show that transition data cannot see ρ_C.
+  In any Clausius-on-null-horizons route (E7, J95), a term ρ_C g_μν drops out of T_μν k^μ k^ν because
+  g_μν k^μ k^ν = 0 for null k [EA]. Such a route therefore gives G3-a at the cost of a free Λ: it
+  cannot deliver G3-b. The trace-free equations (EvEMU11) are the known continuum analogue.
+- **N2. Circularity risk for the horizon route.** E6 shows that OI's β_E, T_cl and ħ use the horizon
+  first law, which GR:98 and :162 attribute to Einstein dynamics through Jacobson's relation. A
+  Jacobson-type derivation of Einstein's equation from OI's η and T would then re-import its own
+  conclusion unless η and T are fixed without the first law. Whether they can be is a decidable
+  paper question for the scoping unit (PLAN.md R-A, node A1).
+- **N3. The native source is the shared bottleneck.** E7's input (iii) presupposes T_μν; E8 names the
+  native local stress or flux map as the first missing input; E9 and E10 narrow and obstruct the
+  native conserved energy (W1-0) for the published rule in the tested classes. Every route needs
+  the source in some form.
+- **N4. Normalization identities masquerade as predictions.** E11 (ρ_s = ρ_crit at every H) and E9
+  (coefficient 1 on exact de Sitter for every rule) reproduce inputs. E12's ratio is a dimensional
+  identity. E14 is adjustable. These are the plan's reformulation controls.
+- **N5. Decoupling alone is a retrodiction.** The smallness of the gravitating vacuum density relative
+  to M_Pl⁴ is the problem G3-a would fix. Under §A.29 the target needs at least one further output:
+  ρ_vac (or Ω_Λ at given H₀ at the measured level, §A.24), w(z), ν, the gravitational response to a
+  change of vacuum state (GR §8.3, Higgs-scale example at :575), relative-energy sourcing beyond the
+  GR test-source result (E8), or the laboratory completion (E16).
+- **N6. Universality.** E4 rules out mechanisms whose every load-bearing ingredient is common to all
+  finite laws. E5 supplies a known non-universal ingredient (thermality) for the control.
+- **N7. E3-VOL dependence.** The 10^122 reading of GR:364 counts boundary entropy, not configurations.
+  A holographic cutoff on the zero-point mode sum (CKN99, Li04) needs the cardinality or
+  distinguishable-state reading. CLPW-type entropy bounds match the entropy reading. E17 records that
+  the cardinality reading conflicts with the lattice visible count under ledger (viii). Each route's
+  dependence is therefore real and is carried as a named open input (PLAN.md §3).
+
+## 7. Findings for a separate owner decision (not edited; §A.25, §A.27)
+
+- **F1. The G3 label.** GR uses "G3" and "Level-G3" for at least three objects (field equations, the
+  native stress or flux map, the matter-to-boundary coupling) without a definition, Structure:499 and
+  :510 use it for a linearized-graviton sector, and Structure:154 and GR:30's level vocabulary use
+  "Level G3" for a gauge-axis level. A reader can conflate them. A definition or rename would be a
+  manuscript correction, or an identifier migration under §A.48 item 3.
+- **F2. Unrecorded authorization.** The 2026-11-30 planning authorization quoted in §0 was not found
+  on GitHub. It must be recorded on #873 before landing (§A.42 item 7).
+- **F3. Standing restriction.** Whether executing the scoping unit counts as a "gravitational-mechanism
+  unit" under #1169 c.7044998279 is not settled by the authorization; PLAN.md OQ-1 asks.
