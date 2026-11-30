@@ -1,9 +1,10 @@
-# GRAV-PHYS evidence review (rev1)
+# GRAV-PHYS evidence review (rev2)
 
 ## 0. Pin and method
 
 - **Pin.** D = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. No line of `papers/` or `book/` changed between `c5f36e50` and D.
 - **Revision.** rev1 accompanies PLAN rev1, after the review of rev0 at `930963d8acc5db251a1d51cb3b5e697492f55fa3`. It adds SUBSTATE-1, Q-P3, G3-HCOUNT and the #1169 records, corrects the citations under N2–N4 and N6, and reruns §4.
+- **Revision.** rev2 accompanies PLAN rev2, after the delta review of rev1 at `c5ed179a57111f16783c3a9dfefe220f7d26212e`. It changes the §1 #1169 records (N3), S14 (R2), the G3-HCOUNT row of §4 (N5) and §6 N2 (R1). It adds the owner decision #873 c.7285834372 to §1.
 - **Method.**
   - Read-only `git show` at D, 31c181ff, 13929ede, 778aff64 and 95a02691.
   - `gh api` GET on #873, #914 and #1245.
@@ -15,12 +16,18 @@
 | Record | Author, time | Use |
 |---|---|---|
 | #873 c.7285204073 | `amaybaum`, 2026-11-30T16:46:25Z | Planning authorization |
+| #873 c.7285834372 | `amaybaum`, 2026-11-30T17:10:25Z | Owner decision on the rev1 corrections: central objective; R1–R3 approved; scoped #1169 lift for GRAV-PHYS only, conditional on independent acceptance of rev2, authorizing no execution |
 | #914 c.7282543616 | `amaybaum`, 15:10:01Z (instruction 15:08:10Z) | GRAV-PHYS queued; E3-ADM closed |
 | #873 c.7282169876 | `amaybaum`, 14:56:23Z | G3 accepted at 31c181ff |
 | #1245 c.7276768866 | `amaybaum`, 11:15:23Z | Decision N |
 | #914 c.7284538982 | `amaybaum`, 16:21:38Z | MIX-PHYS accepted; "No further diffusivity investigation is authorized." |
 | #873 c.7123396974 | `amaybaum`, 2026-11-24T05:55:03Z | Q-P3/W1-0 planning-only; "does not lift the prohibition on new gravitational-mechanism units (#1169 c.7044998279) for any execution"; G3-HCOUNT final at `95a02691` |
-| #1169 c.7044998279, c.7076731666, c.7078857457, c.7079945577; #873 c.7280724333 | As reported by the independent plan review (#1169 is outside this writer's GET scope) | Ban; lifts for single units only. Ban stands for GRAV-PHYS execution (OQ-1) |
+| #1169 c.7044998279 | `amaybaum`, 2026-11-20T16:37:21Z | The ban |
+| #1169 c.7076731666 | `amaybaum`, 2026-11-22T08:46:51Z | Lift for G3-OFFDS only |
+| #1169 c.7078857457, c.7079945577 | `amaybaum`, 2026-11-22T12:04:30Z and 13:37:40Z | Named gravity units authorized, without a general lift |
+| #873 c.7280724333 | `amaybaum`, 2026-11-30T14:01:45Z | Lift for G3 only |
+
+The four #1169 records are as reported by the independent plan and delta reviews; #1169 is outside this writer's GET scope. For GRAV-PHYS the ban is lifted by #873 c.7285834372, for GRAV-PHYS only and conditional on independent acceptance of rev2. The general restriction stands.
 
 ## 2. Items on `main` (support)
 
@@ -39,7 +46,7 @@
 | S11 | Uniform class under H-µ(φ,Θ), assumed | SM:122, :124 | [P-main], conditional | H-EQ |
 | S12 | "low-entropy or product boundary condition" | Sub:407 | [stmt] | H-EQ |
 | S13 | Weak-field results are consistency-level | GR:699–:701 | [P-main] | Preserved |
-| S14 | Hidden mixing time of order the Hubble time (C2 example) | GR:48 | [stmt] | H-MEAS consequence |
+| S14 | Hidden mixing time of order the Hubble time (C2 example; a posited input) | GR:48 | [stmt] | H-MEAS consistency check (§A.23), not a falsifier |
 | S15 | Shell energy in H-count's counting derivative | GR:58 | [P-main], under H-count | Q-H |
 | S16 | E3 a theoretical input | Sub:82; decision N | [stmt]; owner record | G-E3 |
 | S17 | Representability universal | Main:16–:18, :562–:566 | Main theorem | C-UNIV, Rf5 |
@@ -63,7 +70,7 @@
 | PR #1663 c.7281182338 | G3 plan review status | Provenance |
 | MIX-PHYS at 13929ede | AW-3 framing | Provenance; the facts are S11 and S12; MIX-ROUTE is a named input only |
 | SUBSTATE-1 PLAN at 778aff64 | Ownership split (H-count energy clause, ε calibration) | Provenance of coordination; no claim rests on it |
-| G3-HCOUNT NOTE at 95a02691 | (a1) open | Provenance; used only to schedule no duplicate |
+| G3-HCOUNT NOTE at 95a02691 | (a1) open; (a2) refuted on a stated class (:37) | Provenance; used only to schedule no duplicate and to scope Q-H |
 | G3-OFFDS at 9b84dbe9 | Misner–Sharp fixes no w or Λ | Provenance; used only for the H-BI merge |
 | #1169 records (§1) | Ban and lifts | Provenance of restriction |
 | PR #1452 reproduction of E10 | Review status | Provenance |
@@ -84,7 +91,10 @@ No plan statement rests on content held only off `main`. To be rerun at CK-F.
 ## 6. Implications (inputs, not conclusions)
 
 - **N1. Beyond conservation and additivity.** The reference is a choice in the span {E, Q_B, P_C, N} and the scale μ (C-ZERO). Conservation and additivity cannot make it.
-- **N2. The fork.** Continuity ties the covariant form of λN to how the lattice relates to expansion (LAT-EXP). Constant density needs site creation; comoving sites give dust.
+- **N2. The fork.** Continuity ties the covariant form of λN to the lattice–expansion relation (LAT-EXP):
+  - a comoving lattice (i) gives dust;
+  - a fixed-ε lattice (ii) gives a non-comoving preferred-frame fluid;
+  - λ′g needs (iii), a site density not identified with a fluid stress, or (iv), site creation.
 - **N3. Equivalence principle.** Under λg shifts it fixes nothing (C-EP). Its content appears only in the dust branch, as ρ + p ≠ 0.
 - **N4. Measure-form H-BD.** It needs invariance, or a bound uniform over pushforwards. The invariant uniform law is already excluded by GR:128.
 - **N5. G-BD consumer.** Outside U*, no consumer exists (S8, S9).

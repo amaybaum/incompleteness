@@ -1,4 +1,4 @@
-# GRAV-PHYS (#873, #1245): physically justified gravitational coupling and energy-reference selection (plan, rev1)
+# GRAV-PHYS (#873, #1245): physically justified gravitational coupling and energy-reference selection (plan, rev2)
 
 ## 0. Standing
 
@@ -11,13 +11,26 @@
   - R7 goes to H-MEAS, and R8 to H-EQ.
   - R9 goes to §3 and EVIDENCE §4, and R10 to §1.
   - The nits are applied in place.
+- **Revision.** rev2 answers the delta review of rev1 at `c5ed179a57111f16783c3a9dfefe220f7d26212e` (verdict REVISE).
+  - R1 goes to §1 output (a) and §2.3.
+  - R2 goes to §2.6 and EVIDENCE S14.
+  - R3 goes to §3 and §6.
+  - Nits N1–N5 are applied in place.
 - **Authority.** Owner `amaybaum`, recorded at #873 c.7285204073 (2026-11-30T16:46:25Z), quoted:
   - "Confirmed. Authorize lightweight planning for OI-QM-APPROX-2, SUBSTATE-1 and GRAV-PHYS."
   - "GRAV-PHYS (#873 and #1245): Investigate physically justified gravitational coupling and energy-reference selection, building on G3 and H-BD."
   - "Apply the amended §A.29 physical-first methodology to all three. Independent plan acceptance and separate execution approval remain required."
+- **Owner decision on the rev1 corrections.** Owner `amaybaum`, recorded at #873 c.7285834372 (2026-11-30T17:10:25Z), quoted:
+  - "The central objective of GRAV-PHYS remains to explain why gravity couples to physical energy in the observed manner, rather than introduce assumptions that merely reproduce the desired gravitational equations."
+  - "Approve a scoped lift of the #1169 restriction for GRAV-PHYS only, conditional on independent acceptance of rev2. This lift does not authorize execution yet, reopen E3, adopt any physical premise or remove the general restriction on other gravitational-mechanism investigations."
+  - The three corrections, with where each is applied:
+    - R1, §2.3: "Treat each possible relation as a candidate, rather than assuming the one needed for gravitational reconstruction."
+    - R2, §2.6: "Derive an independently meaningful relation between the timescales without importing the Hubble scale."
+    - R3, §3: "Distinguish a demonstrated absence of selection from an unresolved question."
 - **Queued.** #914 c.7282543616 (15:08:10Z) queued GRAV-PHYS "starting from the unresolved energy-reference problem identified by G3". The same record keeps E3-ADM closed under decision N.
 - **What this plan does not do.**
-  - It authorizes no execution. Execution needs owner approval, a lane, and a scoped lift of the #1169 ban (OQ-1).
+  - It authorizes no execution. Execution needs owner approval and a lane.
+  - The scoped #1169 lift (#873 c.7285834372) takes effect only on independent acceptance of rev2, and does not authorize execution.
   - It adopts no premise (§A.50 item 6).
   - It makes no manuscript, Lean or registry change.
 - **Base.** D is `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`, and line numbers are at D.
@@ -30,7 +43,7 @@
 
 - **Question.** Does a stated physical principle fix the gravitating energy reference?
 - **Output.** It is defined on the source side, in lattice units:
-  - (a) the covariant form of the site-count term λN: λ′g, dust, or zero (Q-R2);
+  - (a) the covariant form of the site-count term λN: λ′g, comoving dust, a non-comoving preferred-frame fluid, or zero, conditional on LAT-EXP (Q-R2);
   - (b) the value of λ per site, in units of the lattice energy unit.
 - **Downstream conditions, not pursued.**
   - The response law G_μν (𝓘1).
@@ -98,8 +111,10 @@ Each dossier gives, in order: the physical property; its representation; indepen
 | H-CONE-EM (influence suppressed outside the emergent cone) | REJECTED, exact and counting form | R-tri: coefficient 1 at graph distance m along the axes, outside the emergent cone of speed 1/√3 (Main:426). GR:128: fraction ≥ ½ when L ≠ 0. A "coarse-grained real lift" is a surrogate, not the construction, and its measure form is H-MEAS |
 | H-BX (influence bounded by exchanged energy flux) | REJECTED (K1) | φ_0: a frozen d drives b while no energy leaves D. A static potential acts without doing work |
 | H-EP (equivalence-principle reference) | NO-SELECTION (C-EP) | T → T + λg leaves ρ + p unchanged, so the equivalence principle cannot fix λ. Its lattice-frame content goes to the dust branch of Q-R2 |
-| H-BI (boundary-exchange reference) | Merged into H-NULL | Exchange fixes only differences of E. No criterion fixing the zero is available (passivity also fixes differences only). Its quasilocal form overlaps G3-HOM and G3-OFFDS |
+| H-BI (boundary-exchange reference) | NO-SELECTION, through H-NULL (merged) | Exchange fixes only differences of E. No criterion fixing the zero is available (passivity also fixes differences only). Its quasilocal form overlaps G3-HOM and G3-OFFDS |
 | H-GROW (Λ set by site creation; L0) | Not tested | OQ-6 |
+
+These records are re-verified at S3 against K1, K7 and R-tri.
 
 ### 2.2 H-NULL: no selection (baseline)
 - **Property.** Gravity couples to energy differences, and nothing fixes the zero. This includes H-BI's exchange reading.
@@ -114,21 +129,28 @@ Each dossier gives, in order: the physical property; its representation; indepen
   - It is not a consequence of reversibility or locality: a bijective local rule need have no nontrivial additive invariant (E10 found only λN), so the existence of a real E is the open input Q-P3.
 - **M/P/E.** Open / motivated / not tested.
 - **Preserved.** S1, GR:354, passive-mass C-REL (§4), and GR:699–:701 (consistency-level).
-- **The fork (known-answer analysis; exact continuity algebra, ρ̇ = −3H(ρ+p)).**
-  - **λ′g branch.** Density constant, p = −ρ. This needs a site density per physical volume that is constant under expansion. With a fixed physical spacing, N grows, contradicting the fixed site set unless sites are created (H-GROW, L0).
-  - **Dust branch.** Sites comove and N is conserved. The density falls as a⁻³, w = 0, and ρ + p ≠ 0 in the lattice frame: a preferred-frame inertial density, which is where H-EP's content lives. The physical spacing grows as a, which conflicts with a fixed ε. The conflict is named, not resolved.
-  - **Zero branch.** λ′ = 0 by choice of zero. This is H-NULL's freedom, not a selection.
-  - **Expected.** The branch is fixed by the lattice–expansion relation LAT-EXP, which is not on `main`. In every branch, C-ZERO leaves the value free.
-- **Independent prediction.** None located for the λ′g branch, since every constant λ′g term has w = −1. For the dust branch: a preferred-frame vacuum inertial density, conditional on LAT-EXP.
+- **LAT-EXP values** (the lattice–expansion relation; not on `main`). Each value is a candidate, and none is assumed:
+  - (i) a comoving lattice: physical volume = site count × ε³, with ε growing as a;
+  - (ii) a fixed-ε lattice: sites drift relative to the cosmic frame;
+  - (iii) the site density is not identified with a fluid stress;
+  - (iv) site creation (H-GROW, L0).
+- **The fork (known answers, conditional on LAT-EXP; exact continuity algebra, ρ̇ = −3H(ρ+p)).**
+  - **Under (i): dust.** N is conserved per comoving volume, so the density falls as a⁻³ and w = 0. ρ + p ≠ 0 in the lattice frame: a preferred-frame inertial density, which is where H-EP's content lives. This conflicts with a fixed ε; the conflict is named, not resolved.
+  - **Under (ii): a non-comoving preferred-frame fluid.** It is neither λ′g nor comoving dust.
+  - **λ′g** (constant density, p = −ρ) needs (iii) or (iv). Under (iii) the site count does not fix the covariant form. Under (iv) the hypothesis is L0 (H-GROW, OQ-6).
+  - **Zero.** λ′ = 0 by choice of zero. This is H-NULL's freedom, not a selection.
+  - **Expected.** Output (a), the form, is fixed by LAT-EXP. Output (b), the value, is left free by C-ZERO in every branch and for every value of LAT-EXP.
+- **Independent prediction.** None located for the λ′g branch, since every constant λ′g term has w = −1. For branch (i): a preferred-frame vacuum inertial density, conditional on LAT-EXP.
 - **Rejection.**
   - It selects through additivity or conservation alone (C-ZERO).
   - Its source has no configuration dependence (C-REL).
-  - The dust branch misses empirically (§3, label 5) for every admissible λ.
+  - The dust branch (i) misses empirically (§3, label 5) for every admissible λ.
 - **Import risk.** 𝓘1 only, downstream.
 - **E3.** None.
 
 ### 2.4 Q-H: H-count's first-law energy clause (question, not hypothesis)
 - **Question.** Can the shell energy E of GR:58 be identified with an element of the Q-R2 span that is real-valued? If it can, the clause's energy is native up to C-ZERO's freedom. If it cannot, the clause stays 𝓘2.
+- **Scope.** G3-HCOUNT (provenance; NOTE at `95a02691`, :37) refutes component (a2) on a stated class. Q-H asks only (a1) and the identification.
 - **Expected.** UNDECIDED on Q-P3, since G3-HCOUNT (a1) is open.
 
 ### 2.5 H-EQ: equilibrium reference
@@ -157,12 +179,13 @@ Each dossier gives, in order: the physical property; its representation; indepen
 - **Decided branch.** The invariant uniform law, which is H-EQ's class, has fraction ≥ ½ under (vii) when L ≠ 0 (GR:128). So it is REJECTED, and only non-invariant history laws remain.
 - **Motivation.** Only the physics of the selected law, never τ_BD.
 - **Preserved.** K1–K8 and C-LIN.
-- **Independent consequence.** The same ν fixes the hidden-sector relaxation time τ_B on the window. The τ_BD it implies must be consistent with the (C2) input of a Hubble-order mixing time (GR:48).
+- **Independent consequence.** The selected ν fixes a relation between τ_BD and the hidden-sector relaxation time τ_B on the window: a ratio or an inequality, stated through ν's parameters and not involving H.
+- **Consistency check (§A.23), not a falsifier.** The comparison with the posited Hubble-order mixing time of GR:48.
 - **Rejection.**
   - ν is chosen for smallness, for example a Dirac law (fraction 0 trivially).
   - τ_BD is set to 1/H by choice (C-TUNE).
   - The pushforward condition fails.
-  - The consequence above contradicts GR:48.
+  - ν sets τ_B from H.
 - **E3.** ν is never used to bound |C_V × C_B|, which would be an E3-C reading.
 
 ### G-E3 guard
@@ -176,7 +199,7 @@ Each dossier gives, in order: the physical property; its representation; indepen
 
 **Questions.**
 - Q-R1: λ fixed?
-- Q-R2: which branch of the fork?
+- Q-R2: which branch of the fork (output (a)), and is the value (output (b)) fixed?
 - Q-R3: is the prediction delivered?
 - Q-H: as in §2.4.
 - Q-B1: is a bound, with independently fixed thickness and constant, obtained under H-MEAS?
@@ -189,14 +212,14 @@ Each dossier gives, in order: the physical property; its representation; indepen
 - **Rf4.** The hypothesis's admitted family leaves every finite band. That is, P3 fails, where P3 means the family is a single member, or stays within a band at the stated precision.
 - **Rf5.** Every load-bearing ingredient is common to all finite laws (Main:16–:18, :562–:566).
 
-**Labels per hypothesis** (first match):
+**Labels per hypothesis** (first match). For Q-R2 the ladder is applied separately to output (a), the form, and output (b), the value, and each output receives its own label.
 1. **VOID**: a control it relies on failed.
 2. **E3-BLOCKED**.
 3. **REJECTED**: a dossier criterion fired.
 4. **REFORMULATION**: D-IMP fires upstream, or Rf1–Rf5.
-5. **REJECTED-EMPIRICAL**: the implied present gravitating density misses the inferred Ω_Λρ_crit by more than a factor 10 in either direction, for every admissible value of its open inputs. The conversion goes downstream through 𝓘1 and the ε calibration, used only for this comparison. A finer comparison would go through the distance data (§A.24) and is not attempted.
-6. **UNDECIDED**: a named step outside scope (Q-P3, LAT-EXP, MIX-ROUTE, SUB-CAP, the pushforward condition).
-7. **NO-SELECTION**: shown to leave the target free in every branch.
+5. **REJECTED-EMPIRICAL**: the implied present gravitating density misses the inferred Ω_Λρ_crit by more than a factor 10 in either direction, or has the wrong sign, for every admissible value of its open inputs. The conversion goes downstream through 𝓘1 and the ε calibration, used only for this comparison. The comparison step lies outside D-IMP's premise ledger. A finer comparison would go through the distance data (§A.24) and is not attempted.
+6. **UNDECIDED**: the output depends on a named step outside scope (Q-P3, LAT-EXP, MIX-ROUTE, SUB-CAP, the pushforward condition), in the sense that some value of that input would fix it and another would not.
+7. **NO-SELECTION**: shown to leave the output free in every branch and for every value of the named inputs.
 8. **FIXED-UNPREDICTIVE**: fixes the target, with no independent prediction delivered. For an L0 hypothesis this fails the Layer-0 test.
 9. **SELECTED-CONDITIONAL{…}**: fixes the target and delivers its prediction, given named inputs. For G-REF the set always contains 𝓘1.
 10. **SELECTED**: G-BD only.
@@ -207,9 +230,9 @@ Each dossier gives, in order: the physical property; its representation; indepen
 **Headline per target** (first match):
 - (i) VOID.
 - (ii) Some SELECTED or SELECTED-CONDITIONAL: SELECTED-PROVISIONAL or CONDITIONAL. Not adopted; it goes to the owner under §A.50 item 6.
-- (iii) Some FIXED-UNPREDICTIVE.
+- (iii) Some FIXED-UNPREDICTIVE: FIXED-UNPREDICTIVE.
 - (iv) Some UNDECIDED: OPEN-STEP, with each step named.
-- (v) All remaining E3-BLOCKED.
+- (v) Every hypothesis not otherwise labelled is E3-BLOCKED: E3-BLOCKED.
 - (vi) NOT-SELECTED-BY-TESTED-PRINCIPLES, scoped to these hypotheses.
 - G-BD only: append NO-CONSUMER if Q-B2 is negative.
 
@@ -246,7 +269,7 @@ Each dossier gives, in order: the physical property; its representation; indepen
 
 | Invariant | Checkpoint |
 |---|---|
-| Authority: execution approval, a scoped lift of the #1169 ban, a lane | CK-A, S1: owner records quoted with author and time |
+| Authority: execution approval and a lane; the scoped #1169 lift (#873 c.7285834372) in effect through independent acceptance of rev2 | CK-A, S1: owner records quoted with author and time; the acceptance of rev2 recorded |
 | Plan frozen; re-pin | CK-B, S2: accepted commit and SHA-256 recorded. Cited lines compared with D; a changed line triggers amendment and re-review |
 | Sources before first use | CK-C, S2: confirmations committed strictly before the first commit that uses them (lesson of G3 I18) |
 | Controls and D-IMP green before labels | CK-D, S3: separate earlier commit, checked by ancestry (lesson of FACT-PHYS D-1) |
@@ -259,10 +282,11 @@ Stages: S0 acceptance; S1 approval; S2 re-pin and sources; S3 controls; S4 analy
 ## 6. Feasibility, trace, Goal link and owner questions
 
 **Feasibility, stated in advance.**
-- Q-R2 is expected to end UNDECIDED on LAT-EXP, with the value shown free.
+- Q-R2 output (a), the form, is expected to end UNDECIDED on LAT-EXP.
+- Q-R2 output (b), the value, is expected to end NO-SELECTION: shown free for every value of LAT-EXP, by C-ZERO.
 - Q-H is expected to end UNDECIDED on Q-P3.
 - H-EQ is expected to end UNDECIDED on MIX-ROUTE, with the 10⁻¹²² departure condition recorded.
-- H-MEAS is expected to end UNDECIDED on the pushforward condition and the selection of a non-invariant law, or REJECTED if the GR:48 consequence fails.
+- H-MEAS is expected to end UNDECIDED on the pushforward condition and the selection of a non-invariant law, or REJECTED if ν sets τ_B from H.
 - G-BD is expected to carry NO-CONSUMER.
 - The decisive paper content is the fork's known answers and H-MEAS's invariance analysis.
 
@@ -275,7 +299,9 @@ Stages: S0 acceptance; S1 approval; S2 re-pin and sources; S3 controls; S4 analy
 **Stop.** Every hypothesis is labelled, each target has a headline, and the productivity test has been applied.
 
 **Owner questions.**
-- **OQ-1.** The ban "No new gravitational-mechanism unit is authorized" (#1169 c.7044998279) has been lifted only unit by unit: G3-OFFDS (#1169 c.7076731666), the 11-22 successors (c.7078857457, c.7079945577) and G3 (#873 c.7280724333). Planning does not lift it (#873 c.7123396974). Is a scoped lift for GRAV-PHYS execution granted?
+- **OQ-1 (resolved).** The ban "No new gravitational-mechanism unit is authorized" (#1169 c.7044998279) had been lifted only unit by unit: G3-OFFDS (#1169 c.7076731666), named gravity units authorized on 11-22 (c.7078857457, c.7079945577) without a general lift, and G3 (#873 c.7280724333). For GRAV-PHYS, #873 c.7285834372 (`amaybaum`, 2026-11-30T17:10:25Z):
+  - "Approve a scoped lift of the #1169 restriction for GRAV-PHYS only, conditional on independent acceptance of rev2."
+  - "This lift does not authorize execution yet, reopen E3, adopt any physical premise or remove the general restriction on other gravitational-mechanism investigations."
 - **OQ-2.** Should G3's records land on `main`, or is the restatement sufficient?
 - **OQ-3.** Paper-only is confirmed. The existence of a native E stays with Q-P3.
 - **OQ-4.** May GRAV-PHYS proceed with SUB-CAP and LAT-EXP as named open inputs? Does SUBSTATE-1 or another unit own LAT-EXP?
