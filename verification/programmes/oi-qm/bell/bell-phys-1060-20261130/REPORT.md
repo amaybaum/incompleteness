@@ -34,7 +34,7 @@
 > **OI supply** (PLAN §4.4: a selecting headline about OI needs Q4 NATIVE-K, NATIVE-P or NATIVE-COND for a class in which the principle does the work; none exists):
 > - OI_screen: DERIVABLE, vacuously (the class is inside L) (M5 label; Q4 for OI_screen is not evaluated);
 > - OI_resp: NOT-SUPPLIED (exact);
-> - OI_C: OPEN, with H-K2, and with AW-BP-1 and ENT-0 for IC and IC-ENT.
+> - OI_C: OPEN, with H-K2, and with AW-BP-1 and AW-BP-4 for IC and IC-ENT.
 >
 > **Flag: literature-known.** All three Tsirelson selections are published results (Pawłowski et al. 2009; Navascués–Wunderlich 2010). The IC case of the PR exclusion is also on `main` in SEL-DISC-1.
 
@@ -53,7 +53,7 @@
   - Classical visible records do not give macroscopic locality either (F-M5-2).
 - **OI_C** (a restricted sector specified independently of the correlations). OPEN. No such sector is specified on `main`.
   - A placement of IC or IC-ENT must state what counts as communication in the sector (AW-BP-1).
-  - It must also state that the information-bearing party's processing is local (ENT-0, AW-BP-4).
+  - It must also state at which level, substratum or accessible records, the information-bearing party's processing is local (AW-BP-4).
   - Main:420's adopted Bell branch, option (a), "one wing's response depends on the remote setting", gives that locality up at the substratum level. Whether an OI_C satisfies IC, or IC-ENT with local processing, at the level of its accessible records is not decided here; ontic parameter dependence does not by itself exclude it (de Broglie–Bohm theory has ontic parameter dependence and quantum operational statistics).
   - Every OI_C placement carries H-K2 (the P side of O-K2, open).
 
@@ -180,7 +180,7 @@ Each reference to content not on `main` in CK-1 to CK-6 and this report is class
 ## 10. Propagation flags (no text changed here)
 
 - #1060: BELL-SEL sub-question 2's literature benchmarks are now located and scored for OI supply. Sub-question 3 has no full-set selection. The planning-status update is the owner's.
-- #914 row 16 and O-BELL stay "O" / "OP; PR also realized". F-M5-1 adds a named premise (ENT-0) to any future OI route.
+- #914 row 16 and O-BELL stay "O" / "OP; PR also realized". AW-BP-4 asks any future OI route to state at which level, substratum or accessible records, the parties' processing is local.
 - BRIDGE-2 L10 and L19: F-M5-1 and AW-BP-4 bear on any H member proposed for them.
 - #868 and #1143: AW-BP-1 and AW-BP-4 bear on the native interface and the selection gap.
 - The SC-39 PIN side finding is for the owner.
