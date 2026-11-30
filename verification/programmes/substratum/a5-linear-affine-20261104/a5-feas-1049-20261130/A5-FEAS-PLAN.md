@@ -1,9 +1,10 @@
 # A5 feasibility plan (#1049): decision summary and bounded plan
 
-**Standing: draft plan, revision 3. Model-written; not frozen; nothing authorized by it.** Revision 1 (branch head `b080f932`) passed its plan review and re-check. Revision 2 wrote in the owner's rulings and proposed the test member X-NL (§4b). The joint review of revision 2 (sha256 `9427ee006445779e19029d633a248f68623954fcb2c60bbf10e7255f4a1e217f`) returned REVISE; revision 3 applies its corrections (§13). A diff check, and the owner's decision on §8 question 1, precede freeze and execution approval. Because its outcomes bear on the posit ledger, freezing, amending or executing it needs the owner's approval each time (§A.50 items 2, 5 and 6). It adopts no premise, authorizes no retirement or replacement, and changes no manuscript or ledger.
+**Standing: draft plan, revision 4. Model-written; not frozen; nothing authorized by it.** Revision 3 (branch head `ddcf414d`) applied the joint review of X-NL. Following the owner's choice of option (b) (#1049 c.7290887284), revision 4 adds a motivation section (§0), the two readings of A5 (§1a) and the candidate-selection criteria (§4c); it selects and evaluates no candidate (§14). The steps that follow are: an independent review of the criteria; one bounded selection round; a joint check of plan and candidate; and presentation of both to the owner for freeze and execution approval. Because its outcomes bear on the posit ledger, freezing, amending or executing it needs the owner's approval each time (§A.50 items 2, 5 and 6). It adopts no premise, authorizes no retirement or replacement, and changes no manuscript or ledger.
 
 - **Authority for drafting.** Owner `amaybaum`, #1049 comment 7289574909 (2026-11-30T19:33:03Z), quoted: "A5 retirement is now a prioritized research objective, not a predetermined conclusion." #1049 comment 7289631044 (2026-11-30T19:35:11Z), quoted: "Preserve established physical results, not necessarily the mathematical machinery originally used to derive them." and "Keep the feasibility plan concise and avoid unnecessary verification infrastructure."
 - **Owner rulings on revision 1** (`amaybaum`, 2026-11-30, recorded at #1049 comment 7290295264), quoted: "Approve the plan's direction. Incorporate the rulings below before final freeze and execution approval." The rulings on owner questions 1 to 6 are quoted where they apply (§2, §4, §4a, §4b, §7, §10) and listed in §8.
+- **Owner decisions on revision 3** (`amaybaum`, #1049 comment 7290887284, 2026-11-30T20:25:15Z), quoted: "Confirmed in my own words: authorize the motivation section, option (b) with one bounded candidate-selection round, and reporting both modular and relabelling-invariant formulations of A5." and "Preserve X-NL and its negative findings unchanged. Fix and independently review the new selection criteria before evaluating the candidate." and "Freeze and execution approval remain deferred until the revised plan and candidate are presented together. No retirement or new physical premise is authorized."
 - **Inputs.** The A5 dependency audit, revision 1 (rows R1 to R32, findings F1 to F6), and its independent review (ACCEPT-WITH-CORRECTIONS). Base `main` `1430568f7b85d3fc5ffa0fb83502103bb9bc2e0d` (D); line citations are at D.
 - **Goal link (§A.47).** #1049 (highest foundational priority, owner c.7289574909). The plan decides which established physical results require fundamental update linearity; whether a reversible nonlinear rule recovers emergent physical linearity; and whether cross-level dynamics gives a common account of further phenomena. From these it decides which of the three outcomes the evidence supports, or that it supports none. No outcome is expected or preferred.
 - **Safeguards** (owner, quoted): "Koopman linearity is not emergent physical linearity. Mathematical necessity under a specified bridge is not unconditional physical necessity. Evidence supporting retirement is not authorization to retire A5. The study must also allow an inconclusive outcome." Every label and verdict of this plan is read under these four sentences: NL4 results are never reported as NL5; NEC labels are stated per bridge reading and are not claims of unconditional necessity; O3 is evidence for the owner, not an authorization; and the inconclusive row of §5 is a permitted verdict.
@@ -48,6 +49,29 @@
 
 ## Part II. The plan
 
+### 0. Motivation: the dual-emergence hypothesis
+
+Owner (#1049 c.7290887284), quoted: "The deeper hypothesis motivating this investigation is that quantum linearity and gravitational nonlinearity may emerge from a common underlying reality. Neither is assumed to be more fundamental in advance." Nothing in this section is a premise, a success criterion or evidence. It records why the questions of §4 are asked, and it constrains no label or verdict.
+
+**(i) External analogies [O].**
+- General relativity is nonlinear: the gravitational field acts as its own source.
+- M-theory's matrix formulations (BFSS) have nonlinear, quartic commutator interactions among their matrix degrees of freedom (Str:300), while their quantum state still evolves linearly.
+- Nonlinear effective laws can also emerge from linear microscopic dynamics, as in the Hartree and Gross–Pitaevskii mean-field limits of linear many-body quantum mechanics.
+
+These examples fix no direction of emergence.
+
+**(ii) OI's internal findings, with status.**
+
+| Finding | Status |
+|-|-|
+| ENERGY-INV: the exact linear rule has no finite-range real additive conserved density at d ≥ 2 | owner-accepted, model-reviewed, off `main` |
+| STRING-2: the linear rule confines no finitely supported excitation to moving tubes; R_q has confinement without strings | owner-accepted, model-reviewed, off `main` |
+| COMP-2: linear and affine rules are computationally closed under the stated read; R_q has a native AND | owner-accepted, model-reviewed, off `main` |
+| MIX-PHYS: the exact linear rule fails single-cycle shell ergodicity | owner-accepted, model-reviewed, off `main` |
+| Level preservation: additive and affine rules preserve digit levels; R_q transfers deeper digits to every lower level | [EA], [EC], independently reviewed; audit on the plan's branch, not on `main` |
+| X-NL: its cross-level transfer carries no usable information about single deep digits to the readout (exact at t = 1; sampled at n = 4, 9³ torus, t ≤ 6) | a reviewer's computation before freeze, not an execution result (§13) |
+| A5 is additivity over the declared group ℤ/q, which no posit derives; every reading found to force linearity names a group operation or a distinguished state | joint review §6; A5-PHYS (accepted, off `main`) |
+
 ### 1. Linearity notions (owner, Q3), used throughout and never interchanged
 
 | Label | Notion |
@@ -59,6 +83,17 @@
 | NL5 | emergent physical linearity: an observer-level linear evolution law on a physically identified field, exact or to leading order |
 
 Every verdict below names the notion it concerns. A result about NL4 is never reported as a result about NL5, nor NL5 as NL1.
+
+### 1a. The two readings of A5, both reported, neither adopted (owner, c.7290887284)
+
+| Reading | Content |
+|-|-|
+| R-MOD | NL1 and NL2 over the declared alphabet group ℤ/q (A5 as formalized) |
+| R-INV | `LIN_*` and `AFF_*`: linear or affine under some site-wise relabelling onto an abelian group |
+| R-INV-P (within R-INV) | linear or affine under a group structure that is independently physically justified, stated before the result |
+| R-INV-E (within R-INV) | the mere existence of some group structure under which the rule is linear or affine |
+
+Owner, quoted: "Prefer a relabelling-invariant formulation of A5 ... However, distinguish linearity under an independently justified physical group structure from the mere mathematical existence of some group structure under which the dynamics becomes linear. Report both the modular and relabelling-invariant readings. Do not adopt either as a replacement posit yet." Every Q-A label is reported under R-MOD and R-INV, and R-INV results state whether they hold under R-INV-P or only under R-INV-E. No reading is adopted as a posit by this plan.
 
 ### 2. Controls: established physical results to be preserved, fixed in advance
 
@@ -106,11 +141,12 @@ Each question has its own verdict, generated from what its stages record. No exp
   - NEEDS-NL5-ONLY: proof from observer-level hypotheses with no substratum class restriction.
   - NONE: proof for all reversible rules.
   - UNDETERMINED: otherwise.
+- *Readings.* Every label is reported under R-MOD and R-INV (§1a), and R-INV results state whether they hold under R-INV-P or only R-INV-E.
 - *Relabelling invariance.* Each NEC label is also stated relative to `LIN_*` and `AFF_*` (some site-wise relabelling onto an abelian group). A NEC-NL1 or NEC-NL2 item that does not survive as NEC relative to `LIN_*` or `AFF_*` is reported as dependent on the declared group structure of the alphabet, which no posit justifies, and does not count toward O1.
 - *Verdict.* The lists of NEC-NL1 and NEC-NL2 items, each per bridge reading, and the SUFF class of every item. Q-A is DECIDED when no item is UNDETERMINED, and PARTIAL otherwise.
 
 **Q-B. Can reversible nonlinear dynamics recover NL5?**
-- *Object.* Two members, fixed at freeze: R_q (on record; A5-PHYS classes W4, W3 and X1 all reduce to it) and the test member X-NL (§4b; owner OQ-6). The exact linear rule is the control. No other rule is introduced.
+- *Object.* Three members, fixed at freeze: R_q (on record; A5-PHYS classes W4, W3 and X1 all reduce to it); the test member X-NL (§4b; owner OQ-6), kept unchanged with its NOT-RECOVERED finding recorded and not credited toward O3; and the candidate selected under §4c, if any. The exact linear rule is the control. No other rule is introduced.
 - *Target.* At a stated background, the rule's trace-out satisfies Corollary 1b's observer-level hypotheses and Lemma 1c (iii)'s closure:
   - at leading order (NL5-LO), under each bridge reading of §4a, reported in separate columns;
   - or exactly (NL5-EXACT).
@@ -134,6 +170,8 @@ Each question has its own verdict, generated from what its stages record. No exp
   - COMMON-PROPERTY-SUPPORTED: one stated property (fixed at C1, before C2 runs) is shown, by proof or by exhaustive computation within bounds, to accompany at least two phenomena on the same rule, with each phenomenon absent on the matched control.
   - NOT-SUPPORTED: no two phenomena are linked.
   - UNDETERMINED: otherwise.
+
+  Transfer that only converts deeper information into scrambled randomness counts neither as record formation nor as observational access (§4c).
 
   BRIDGE-2's gaps (operational separation, causality, continuous effective transformations, accessible randomness, record formation; #914 c.7289698432) are reported where a phenomenon touches one. They are not success criteria, and Q-C does not test a quantum reconstruction.
 
@@ -202,24 +240,89 @@ Owner, quoted: "Include one fixed non-affine rule not constructed from the linea
 
 X-NL was chosen as the minimal rule in the ledger's lattice and (xiii) form whose defining properties are stated independently of the wave equation and which tests cross-level transfer natively. The selection weighed Q-C's question above Q-B's: integer-polynomial rules were set aside for Q-C reasons only, threshold rules for needing an order that X-NL's Q-B interface also uses, and the opposite rotation direction was not examined. Any member with a RECOVERED-LO label has a linear leading-order part by definition; 'not constructed from the linear formula' refers to the provenance of the definition (MS3), not to that leading order.
 
+### 4c. Candidate-selection criteria (owner, c.7290887284: option (b), one bounded round)
+
+These are selection criteria only. The scientific success criteria are Q-A, Q-B and Q-C (§4), §5 and §6. They are not changed by this section, and no selection criterion is a success criterion. Owner, quoted: "Keep the candidate-selection criteria separate from the subsequent scientific success criteria. If no candidate qualifies, accept that outcome without relaxing the requirements or initiating another search."
+
+**Definitional requirements (each checked from the definition alone).**
+- D1 *Reversible.* A bijection in the ledger's (xiii) form, x(t + 1) = F(x(t)) − x(t − 1) over ℤ/2^16, so that only A5 is varied and the corpus routes of K1 to K4 apply.
+- D2 *Local.* Each F_i reads the six nearest neighbours only. It is translation-invariant, cubic-symmetric and centre-free, keeping ledger items (x) and (xi).
+- D3 *Not affine under any relabelling.* Not in `AFF_*`, nor in its site-dependent version, for any abelian group: shown by a separability witness of the kind used for X-NL (joint review §3.2).
+- D4 *Not built from the linear formula.* No neighbour sum α Σ over ℤ/q enters the definition, whether composed, rounded or divided.
+- D5 *Couples levels.* With digit levels of ℤ/2^16, for every level 1 ≤ m < 16, some state pair agreeing mod 2^m has outputs differing mod 2^m after one step. This is property (i) below, coupling of levels; it is required for admission and nothing more.
+- D6 *No free parameter.* Every constant is fixed in the definition, in the candidate-list commit.
+- D7 *Interface admissibility.* On the centred representatives of §4b, with ⟨r⟩ the centred representative of a residue r, there is a constant K, fixed by the definition and the same for every q = 2ⁿ, such that |⟨F_i(c + y) − F_i(c)⟩| ≤ K·max|y| for every background c in the list commit and every deviation y with max|y| ≤ q/8.
+  - D7 is a boundedness property of the definition. It does not imply NL5 recovery: the exact linear rule with α = 1 satisfies it and fails K5 under B-H.
+  - It is required because, without it, Q-B can be decided by the definition, as it was for X-NL (joint review §3.6), which would make O3 unreachable by construction.
+
+**Physical motivation.** Each candidate on the list carries a motivation, stated in the list commit before any result: physical properties such as a conservation law, a symmetry, information preservation or a scale relation. No motivation may refer to waves, dispersion, the wave equation, K5, K7, or reproducing any equation.
+
+**Two properties kept apart** (owner, quoted: "Cross-level information transfer must not be confused with useful access to information. X-NL has already illustrated why this distinction matters. A candidate that merely converts deeper information into scrambled randomness does not establish record formation or meaningful observational access.").
+- (i) *Coupling of levels* (D5): a definitional requirement for admission.
+- (ii) *Usable or recordable transfer*: whether deeper content reaches the readout in a form that can be recorded or used. This is a scientific question tested after freeze (Q-C), not a selection criterion, and it is not assumed of any candidate.
+- In every verdict of this plan, transfer that only converts deeper information into scrambled randomness counts neither as record formation nor as observational access.
+
+**What may not be evaluated during selection:**
+- any Q-B quantity (a leading-order description, a projected kernel, (L1) or (L1-LW) residuals);
+- any K5 quantity (dispersion, propagation, stability, speed);
+- K6 and K7;
+- any P-type prediction or other candidate prediction;
+- any usable or recordable transfer in the sense of (ii).
+
+Only D1 to D7 are checked, from the definition, by paper argument or by a small exact check of the definition itself.
+
+**Fixed preference order among admissible candidates.**
+1. Fewest additional named hypotheses, counted as in §3.
+2. Then the shortest definition: the fewest primitive operations in F, counted from the definition as written.
+3. Then the motivation that rests on the most independently established physical principles, as listed in the list commit.
+4. Then the earlier position in the candidate list.
+
+The order uses no Q-B, K5, prediction or transfer-usability property. It does not weigh Q-C above Q-B: every admissible candidate couples levels by D5, and no further credit is given for it.
+
+**The single bounded round.**
+1. One commit fixes the candidate list: at most six candidates, each with definition, motivation and parameters. Sources are the corpus records and named classes of reversible nonlinear lattice dynamics [O]. R_q and X-NL are excluded as already in the plan.
+2. D1 to D7 are checked on each, and the exclusions are recorded with reasons.
+3. The order selects one candidate.
+4. The selection goes to the joint check (§7).
+
+No candidate is added after the list commit. If none is admissible, the result is "no candidate": O3 is then unreachable in this plan. That result is reported, not engineered around, and the requirements are not relaxed and no further search is started.
+
+**The selected candidate's prediction.** Before any S3 computation on the candidate, one commit fixes all of the following:
+- the prediction, its tolerance, the candidate's parameters and its observer interface (§6);
+- a distinguishing requirement: the commit states why the predicted quantity should differ, beyond the tolerance, between the candidate and both the exact linear rule (α = 3⁻¹ mod 2ⁿ) and at least one other mixing rule (R_q or X-NL);
+- the reject test (§6).
+
+The difference is verified at S3 with those comparison rules. If any comparison rule gives a value within tolerance, the prediction is not credited toward O3, as for P-X.
+
+**Why all three substantive outcomes stay reachable, without favouring any.**
+- O1 depends only on Q-A's necessity proofs, which selection does not touch. Neither a failed candidate nor an absent one produces O1 (owner: a failed candidate is not evidence against nonlinear dynamics).
+- O2 remains whenever Q-A gives NONE or NEEDS-NL5-ONLY throughout and the candidate is not unflagged RECOVERED with a credited prediction.
+- O3 is reachable but not assured:
+  - D4 avoids the MS3 flag;
+  - D7 removes the definitional Q-B failure seen in X-NL;
+  - the distinguishing requirement guards against a P-X-type non-independent prediction;
+  - whether the candidate recovers NL5 and whether its prediction holds are decided only at S3.
+- The inconclusive outcome remains.
+- Selection uses no property on which any of O1 to O3 is decided.
+
 ### 5. Outcomes and the evidence that would establish each
 
 | Outcome | Established when | Consequence (owner, c.7289631044) |
 |-|-|-|
-| O1: NL1 or NL2 physically necessary | Q-A labels at least one of K1 to K6 NEC-NL1 or NEC-NL2 (reported separately), counting only labels that survive relative to `LIN_*` or `AFF_*` (§4 Q-A) | retain A5 (its affine form if only NEC-NL2 items occur), with the necessity proof as the stronger justification; whether a physical motivation beyond the proof exists is reported (A5-PHYS found none) |
+| O1: NL1 or NL2 physically necessary | Q-A labels at least one of K1 to K6 NEC-NL1 or NEC-NL2 (reported separately), counting only labels that survive relative to `LIN_*` or `AFF_*` (§4 Q-A) | retain A5 (its affine form if only NEC-NL2 items occur), with the necessity proof as the stronger justification; whether a physical motivation beyond the proof exists is reported (A5-PHYS found none), and whether the necessity holds under R-INV-P or only R-INV-E (§1a); neither reading is adopted by the verdict |
 | O2: only NL5 necessary | Q-A labels every one of K1 to K6 NONE or NEEDS-NL5-ONLY, with none UNDETERMINED, and the O3 row's conditions are not all met | weaken A5 to a named observer-level condition (the NL5 closure), stated with its scope |
 | O3: nonlinear dynamics preserves the results and explains more | Q-A as for O2; Q-B gives RECOVERED-LO or RECOVERED-EXACT, unflagged, for a member that also passes K1 to K6; and at least one independent prediction or postdiction (§6) | a scientific basis for retiring A5, for the owner to decide; it is not an authorization to retire, and K7 remains an obligation before any actual retirement |
 | Inconclusive | none of the above | report the open nodes; a permitted verdict |
 
 The first matching row, read top to bottom, is the verdict. No row is preferred.
 
-Reachability at freeze. On the record at D, O1 needs a class-wide necessity proof under a stated bridge reading. R_q carries MS3, so O3 could be reached only through X-NL, which the owner admitted (OQ-6) and which is not built from the linear formula. X-NL fails Q-B at its declared background under both bridge readings (§4b), and its prediction P-X is not independent (joint review). O3 is therefore unreachable through X-NL, and, R_q carrying MS3, unreachable within this plan. The verdict space at freeze is {O1, O2, inconclusive}, unless the owner directs otherwise before freeze (§8, question 1): under option (a) it is {O1, O2, inconclusive}; under option (b) it is restated once the re-selected candidate and its criteria have been reviewed.
+Reachability at freeze. On the record at D, O1 needs a class-wide necessity proof under a stated bridge reading. R_q carries MS3. X-NL fails Q-B at its declared background under both bridge readings (§4b), and its prediction P-X is not independent (joint review), so O3 is unreachable through X-NL. The owner chose option (b) (c.7290887284). O3 is therefore reachable only through the candidate selected under §4c. If the selection round gives "no candidate", the verdict space at freeze is {O1, O2, inconclusive}; otherwise it is {O1, O2, O3, inconclusive}, stated at freeze.
 
 ### 6. Independent prediction (§A.29) required for O3
 
 An alternative supports O3 only if it delivers at least one prediction or postdiction beyond the problem it was chosen to fix. That excludes the controls and the M-8 target. The prediction must:
 - be stated, with its tolerance, in a commit that precedes any S3 computation on the member, which fixes the member's parameters (q, background, bridge reading) at the same commit;
-- concern a quantity that the exact linear rule gets wrong or leaves undetermined (X-NL's prediction is P-X, §4b);
+- concern a quantity that the exact linear rule gets wrong or leaves undetermined (X-NL's P-X is not credited, §4b; the §4c candidate's prediction is fixed as §4c states, with its distinguishing requirement);
 - be checkable against a raw or direct observation (§A.24), or against an established result the alternative was not built to reproduce;
 - have a countercontrol on the exact linear rule.
 
@@ -229,7 +332,9 @@ A candidate is rejected if, within its admissible parameter range, both the pred
 
 | Stage | Content | Checkpoint |
 |-|-|-|
-| S0 | One independent plan review; owner approval and freeze | review verdict; owner decision |
+| S0a | Independent review of the selection criteria (§4c), before any candidate is evaluated | review verdict |
+| S0b | One bounded selection round (§4c): list commit, D1 to D7, fixed order | list commit precedes any check; selection or "no candidate" recorded |
+| S0c | Joint check of plan and candidate; presentation to the owner; freeze | check verdict; owner decision |
 | S1 | Known-answer controls: level preservation for the linear, affine and polynomial controls; W1 for R_q; A5-PHYS §5.1 on one small instance; Koopman identity. X-NL's definitional checks (§4b): bijectivity, non-additivity over ℤ/2ⁿ, one-step downward transfer; its membership of `AFF_*` under relabellings is recorded as found, not assumed. Precondition for S2: A5-PHYS landed on `main` (owner OQ-4) | results committed before any S2 to S4 verdict; a failed control voids the dependent verdicts |
 | S2 | Q-A | per-item labels committed |
 | S3 | Q-B | per-member labels committed |
@@ -250,7 +355,8 @@ A candidate is rejected if, within its admissible parameter range, both the pred
 |-|-|
 | controls green before verdicts | S1 commit precedes S2 to S5 commits |
 | criterion of §3 and C1's property fixed before results | the freeze at S0; C1 commit precedes C2 |
-| no candidate rule beyond the two fixed members | S3 member list equals {R_q, X-NL}, with X-NL's definition, parameters, interface and P-X byte-identical to the frozen §4b |
+| no candidate rule beyond the fixed members | S3 member list equals {R_q, X-NL} plus the §4c candidate if any, with X-NL's §4b and the candidate's definition, parameters, interface and prediction byte-identical to their frozen commits |
+| no excluded quantity evaluated during selection | the S0b record lists only D1 to D7 checks |
 | resource bound | recorded state counts and horizons per script |
 
 ### 8. Owner rulings and open questions
@@ -266,12 +372,11 @@ The owner's rulings on revision 1's questions (`amaybaum`, 2026-11-30), as appli
 | OQ-5 (inverse limit) | "Include the bounded, paper-only C3 investigation under its existing conditions. Defer a broader SUBSTATE-NL investigation." | §4 Q-C C3 |
 | OQ-6 (test member) | "Approved. Include one fixed non-affine rule not constructed from the linear formula. Treat it solely as a test object." | §4b; Q-B, Q-C; §5 reachability |
 
+Decided since revision 3 (`amaybaum`, c.7290887284): question 1, option (b), one bounded selection round; question 3, both readings reported, the relabelling-invariant one preferred, neither adopted (§1a).
+
 Open questions for the owner:
-1. X-NL fails Q-B by its definition and P-X is not independent, so O3 is unreachable within this plan. Which of two options should the plan follow?
-   - (a) Freeze with the verdict space {O1, O2, inconclusive}, keeping X-NL as a Q-C test member only.
-   - (b) Re-select a candidate first, with its selection criteria fixed and reviewed before any property bearing on Q-B or on a prediction is computed.
 2. Is B-LW's fixed scale ℓ ≥ 8 and its C² bound acceptable as stated, or should the review fix another value before freeze?
-3. Should A5, if retained, be stated relative to a declared group structure on the alphabet, or as the relabelling-invariant property `LIN_*` or `AFF_*`?
+4. Is D7 (interface admissibility, §4c) acceptable as a definitional requirement? It excludes rules whose Q-B failure follows from the definition, as X-NL's did; it is a boundedness property and implies no recovery.
 
 ### 9. Not authorized by this plan
 
@@ -289,7 +394,7 @@ The plan does not authorize, propose or imply any of the following:
 | A5-PHYS report r1.1 `5990f8fa` (PR #1690): §5.1, §5.4, N-b, N-c, H-bridge, (h3), MS3 | K5's known answer; B-H; R_q's flag; §3's import guard | support off `main` (gap), closed before S2 by the landing the owner requires (OQ-4) |
 | COMP-2 `0cb7eab1`, STRING-2 `0f882924`, MIX-PHYS `13929ede`, ENERGY-INV `cc826415` | Part I A; candidate mechanisms M2 to M4 | support off `main` (gap) for Part I's statements, labelled provisional wherever used (owner OQ-4); no §4 or §5 rule consumes them |
 | The A5 dependency audit, revision 1, and its two reviews (branch of draft PR #1691) | Part I; Q-A's item list; Q-C's criterion | support off `main` (gap) |
-| Owner comments #1049 c.7289373663, c.7289574909, c.7289631044, c.7282173659, c.7282352470; #914 c.7289698432; #873 c.7289372272 | authority, rulings, scope | provenance of authority |
+| Owner comments #1049 c.7289373663, c.7289574909, c.7289631044, c.7282173659, c.7282352470, c.7290295264, c.7290887284; #914 c.7289698432; #873 c.7289372272 | authority, rulings, scope | provenance of authority |
 | `main` at D: Main, SM, Substratum, GR; the kernel; the recursive-substates and NATIVE-PADIC-1 records | controls and their corpus routes; C1's known answers | support on `main` |
 
 Remedy (owner OQ-4, quoted): "Prioritize their landing. Require A5-PHYS before S2. Do not block independent analysis merely because the other supporting records have not landed; retain their provisional status wherever used."
@@ -328,3 +433,19 @@ Applied as the plan review states them (old → new): Q-A's labels replaced by S
   - `x3_transfer.py` (sha256 `4b162f883a77de0fe8082f53d6890794a86bf59223772eea7bdb316f13808e59`, output sha256 `fec976518d604e4955bf70c14e3cfb7852783020d3e7ffca7fb2187505b8c535`): whether X-NL's cross-level transfer carries usable information about single deep variables to the readout (exact at t = 1; sampling at n = 4 on a 9³ torus for t ≤ 6).
 
   These are review findings, not execution results. Their effect is that the X-NL route to O3 is decided before execution: Q-B for X-NL is NOT-RECOVERED, and P-X is not credited. S3 records them, repeating each computation under the frozen plan.
+
+### 14. Changes in revision 4
+
+Base: revision 3 at branch head `ddcf414d`. The owner's decisions at c.7290887284 and the two safeguards relayed afterwards from the coordinating session are applied.
+- **§0, motivation.** The dual-emergence hypothesis, with external analogies kept separate from OI's internal findings, each with its status. It is stated to be neither a premise, a success criterion nor evidence.
+- **§1a, readings of A5.** R-MOD and R-INV are both reported, with R-INV-P and R-INV-E distinguished. Neither is adopted. Q-A reports every label under both readings, and O1's consequence states which reading the necessity holds under.
+- **X-NL** is unchanged (§4b). Its negative findings are kept and not credited toward O3. In Q-B it remains a recorded member, and in Q-C a test object.
+- **§4c, candidate-selection criteria.** Requirements D1 to D7; the motivation requirement; the separation of coupling of levels from usable or recordable transfer, with scrambling-only transfer counting neither as record formation nor as observational access in any verdict; the excluded evaluations; the fixed preference order; the single bounded round; how the prediction and its distinguishing requirement are fixed; and why O1 to O3 stay reachable.
+- **Selection kept apart from success.** The selection criteria sit in §4c and are kept separate from the success criteria, with the no-relaxation and no-second-search clause.
+- **Edits elsewhere.**
+  - One cross-reference sentence in Q-C applies the scrambling clause.
+  - Q-B's member list adds the §4c candidate.
+  - The reachability paragraph, §6's member note, and the §7 stages S0a to S0c and invariant rows are updated.
+  - In §8, questions 1 and 3 are marked decided, and question 4 (D7) is added.
+  - §10's provenance row is updated.
+- **No candidate is proposed or evaluated in this revision.** No computation was run for it.
