@@ -37,7 +37,7 @@
 - **Reading.**
   - Every use of H-BD outside the E3-coupled clauses is eliminated by the cone/collar form with stated scope.
   - The residual dependence lies entirely in uses that feed the E3 cardinality reading. Supplying N3 would not close it, because the E3 cardinality reading is already contradicted by |C_V| alone under ledger (viii) (REPORT-r5 §3, E3-VOL). E3-VOL, the question whether that bound counts states or measures entropy, is deferred by the owner.
-  - Proved in φ_sel at the GR cut: for each fixed k′ with 8k′ + 14 ≤ N_acc, no map of C_V × C_{B_{k′}} reproduces the visible law at any m ≥ 8k′ + 14; the ℓ1 distance is at least 1 for every row.
+  - Proved in φ_sel at the GR cut: for each fixed k′ with 8k′ + 14 ≤ N_acc, no map of C_V × C_{B_{k′}} reproduces the visible law at any m with 8k′ + 14 ≤ m ≤ N_acc; the ℓ1 distance is at least 1 for every row.
 
 ## Controls (run first; all pass)
 
