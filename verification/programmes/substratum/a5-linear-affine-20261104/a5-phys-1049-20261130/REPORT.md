@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Report, revision 1
+# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Report, revision 1.1
 
 **Standing: WIP / UNVERIFIED. Model-written paper derivation awaiting independent non-author result review.** Source reading and hand algebra. One search computation was run in deviation from PLAN §11 (§14); its output is kept only as a table verified by inspection (§2.3). No Lean build; no manuscript, premise or registry change. Nothing is adopted. A5 remains a posit (Main:738 (vii)).
 
@@ -7,6 +7,8 @@
 - **Labels.** [K] kernel on `main`; [P] manuscript at the base; [P-main] research record on `main` at its stated standing; [W, EC] as UNIV-1 labels its results; [P-here] argued here, unreviewed; [O] external, cited from memory and to be checked before use.
 
 **Revision 1.** Answers the independent result review of r0 at `c36d498a` (REVISE, E1–E6 and a nit): §5.1 gives the M-8 argument for every admissible extension under a stated formalization (E1); the even-q case of PM1(1b) is scoped and D2's failure for those readings is attributed to their physical level (E2); the search computation is recorded as a deviation (E3); the §2.3 witness is placed in `LIN_*^site` (E4); §5.4 states its background conditions and is reclassified (E5); PM6's empirical level is corrected (E6); §7's MS3 sentence on A5 is softened. The first match is unchanged.
+
+**Revision 1.1.** Applies the three nits of the delta check of revision 1 at `3185d86b`: the domain condition (L0) in §5.1, the case α ≡ q/2 in the "no L" clause, and a sentence in §7 on a smooth long-wavelength weakening of (L1) for the maintained α.
 
 **Goal link (§A.47).** #1049 (Foundational), as in PLAN: whether a physical premise forces linearity of the substratum update, forces only a weaker property, or forces nothing; and whether a weaker or alternative assumption is preferable by PLAN §5.
 
@@ -149,24 +151,25 @@ No anchor forces A5's content through a stated bridge, so §5(a1) holds for ever
 ### 5.1 M-8 for the linear part (W0, W1f, W1) [P-here]
 
 **Formalization (L) of "leading-order description" used here** (PLAN §4 leaves it informal; this reading is stated so that it can be reviewed). Fix an admissible extension F̃: integer-valued on the declared representatives and ≡ F (mod q) there (PLAN §4). A real linear map L is a leading-order description of F̃ about the uniform background c at amplitude A (an integer ≥ 1) with relative error ε when:
+- (L0) the box {c + y : ‖y‖_∞ ≤ A} lies inside the declared representatives, i.e. A ≤ c_i ≤ q − 1 − A at every site for representatives {0, …, q − 1};
 - (L1) for every integer deviation y with ‖y‖_∞ ≤ A, |F̃_i(c + y) − F̃_i(c) − (L y)_i| ≤ εA at every site i;
 - (L2) ε < 1/2;
 - (L3) |(L y)_i| + εA < q/4 on that box (amplitudes small against q);
 - (T) L is translation-invariant, as the rule and the uniform background are.
 
-**Claim.** Let F_i(x) = α Σ_{j∼i} x_j + b (b = 0 for W0), d ≥ 2, and let a be the unique integer ≡ α (mod q) in (−q/2, q/2). Under (L1)–(L3) and (T), the row sums satisfy Σ_k |ℓ_{ik} − a·1[k ∼ i]| ≤ ε. Consequently either a ≠ 0 and the k = 0 symbol L̂(0) satisfies |L̂(0)| ≥ 2d|a| − ε > 2, so the leading-order rule x(t+1) = L x(t) − x(t−1) is exponentially unstable at long wavelength; or a = 0 (α ≡ 0) and |L̂(0)| ≤ ε < 2, so the k = 0 mode is not massless. In neither case does the lift reproduce M-8. If |a|·A ≥ q/4, as for α ≡ 3⁻¹ mod 2^16 (a = −21845), no L satisfies (L1)–(L3) at any A ≥ 1, and H-bridge supplies no leading-order lift at all.
+**Claim.** Let F_i(x) = α Σ_{j∼i} x_j + b (b = 0 for W0), d ≥ 2, and let a be the unique integer ≡ α (mod q) in (−q/2, q/2) when one exists. Under (L0)–(L3) and (T), the row sums satisfy Σ_k |ℓ_{ik} − a·1[k ∼ i]| ≤ ε. Consequently either a ≠ 0 and the k = 0 symbol L̂(0) satisfies |L̂(0)| ≥ 2d|a| − ε > 2, so the leading-order rule x(t+1) = L x(t) − x(t−1) is exponentially unstable at long wavelength; or a = 0 (α ≡ 0) and |L̂(0)| ≤ ε < 2, so the k = 0 mode is not massless. In neither case does the lift reproduce M-8. No L satisfies (L0)–(L3) at any A ≥ 1, and H-bridge supplies no leading-order lift at all, in two cases: when |a|·A ≥ q/4, as for α ≡ 3⁻¹ mod 2^16 (a = −21845); and when q is even and α ≡ q/2, so that no integer ≡ α lies in (−q/2, q/2) and step 2 admits no increment.
 
 **Proof.**
 1. Put n(y) = F̃_i(c + y) − F̃_i(c), an integer. Since F is affine over ℤ/q, n(y + e_k) − n(y) ≡ α (mod q) when k ∼ i and ≡ 0 otherwise (center-free: k = i gives 0).
-2. By (L1) and (L3), |n(y)| < q/4 on the box, so |n(y + e_k) − n(y)| < q/2. The increment is therefore the unique integer in (−q/2, q/2) with that residue: a for neighbours, 0 otherwise.
+2. By (L1) and (L3), |n(y)| < q/4 on the box, so |n(y + e_k) − n(y)| < q/2. The increment is therefore the unique integer in (−q/2, q/2) with that residue: a for neighbours, 0 otherwise. If α ≡ q/2 (q even), no such integer exists, so no L meets the conditions. (L0) ensures that every state used in steps 1–4 is a declared representative, where F̃ is integer-valued and ≡ F (mod q).
 3. The box is connected by unit steps from 0, so n(y) = a Σ_{j∼i} y_j on it.
 4. Take y_k = A·sign(ℓ_{ik} − a·1[k ∼ i]) at every site k. Then (L1) gives A Σ_k |ℓ_{ik} − a·1[k ∼ i]| ≤ εA, which is the row-sum bound.
 5. By (T), L̂(0) = Σ_k ℓ_{ik}, so |L̂(0) − 2d·a| ≤ ε. If a ≠ 0, |L̂(0)| ≥ 2d − ε > 2 for d ≥ 2, and λ + λ⁻¹ = L̂(0) has a real root of modulus > 1. If a = 0, |L̂(0)| ≤ ε < 2.
 6. For y = A e_k, step 3 and the bound of step 2 give |a|A = |n(A e_k)| < q/4, which fails at every A ≥ 1 when |a| ≥ q/4.
 
-The argument uses neither the integer-lift formula nor the one-formula clause; an offset b cancels in step 1. It covers every scalar-coupled member: coupling α·I on any carrier, the form of SM:224 and Sub:159, and the maintained branch M = μI₆, per component. These members are rejected under (h2), with the conditions H-bridge, (L1)–(L3) and (T). W0's declared integer lift is exactly linear, with coefficient a′, the representative of α in {0, …, q − 1}. The direct computation of r0 applies to it: λ + λ⁻¹ = 2d·a′ at k = 0 with integer a′ ≠ 0, so |λ| > 1 (|λ| = 3 + 2√2 for a′ = 1, d = 3). When |a′| ≥ q/4, as for a′ = 43691, it also lies outside the window (L3).
+The argument uses neither the integer-lift formula nor the one-formula clause; an offset b cancels in step 1. It covers every scalar-coupled member: coupling α·I on any carrier, the form of SM:224 and Sub:159, and the maintained branch M = μI₆, per component. These members are rejected under (h2), with the conditions H-bridge, (L0)–(L3) and (T). W0's background reads "any" in §4 because its lift is linear: for the argument it is any uniform c meeting (L0) (for instance c = ⌊q/2⌋ with A < q/2), and the conclusion does not depend on which. W0's declared integer lift is exactly linear, with coefficient a′, the representative of α in {0, …, q − 1}. The direct computation of r0 applies to it: λ + λ⁻¹ = 2d·a′ at k = 0 with integer a′ ≠ 0, so |λ| > 1 (|λ| = 3 + 2√2 for a′ = 1, d = 3). When |a′| ≥ q/4, as for a′ = 43691, it also lies outside the window (L3).
 
-The corpus places α = 1/d at the observer level and records the bridge as unproved (SM:232). Under H-bridge with (L) and (T), no admissible extension of a scalar-coupled linear or affine ℤ/q rule supplies α = 1/d. Positing α = 1/d at the lift is an import barred by (h3).
+The corpus places α = 1/d at the observer level and records the bridge as unproved (SM:232). Under H-bridge with (L0)–(L3) and (T), no admissible extension of a scalar-coupled linear or affine ℤ/q rule supplies α = 1/d. Positing α = 1/d at the lift is an import barred by (h3).
 
 **Not decided (node N-a).** For a linear member with K > 1 components and matrix couplings, the same steps show that L lies within ε (row sums) of the integer matrix of coupling representatives. Whether such an integer-matrix symbol has a stable isotropic massless mode at d = 3 is not decided. Hence W0, W1f and W1 are not EXCLUDED as classes. Nor is a leading-order description that is not translation-invariant covered.
 
@@ -262,8 +265,8 @@ No branch survives to D2.
 - MS4, MS5: no further finding.
 
 **Pressure test of §5.1 (unfavourable to A5).**
-- The rejection uses H-bridge, the formalization (L1)–(L3), translation invariance (T), d ≥ 2 and the integrality of F̃ on representatives; it does not depend on the extension's formula.
-- (L) is this report's reading of "leading-order description"; a reviewer may hold a weaker one (for instance error o(A) without the q/4 window, or a non-translation-invariant L), which §5.1 does not cover.
+- The rejection uses H-bridge, the formalization (L0)–(L3), translation invariance (T), d ≥ 2 and the integrality of F̃ on representatives; it does not depend on the extension's formula.
+- (L) is this report's reading of "leading-order description"; a reviewer may hold a weaker one (for instance error o(A) without the q/4 window, or a non-translation-invariant L), which §5.1 does not cover in general. For the maintained α ≡ 3⁻¹ mod 2^16 the operative step is 6, not instability, and the conclusion also holds under a smooth long-wavelength weakening of (L1): uniform shifts behave (2dα ≡ 2 mod q), but n(y) ≡ 2y_i + α(Δy)_i, and for (Δy)_i = m with 3 ∤ m every integer ≡ αm (mod q) differs from m/3 by at least q/3, so at any site of a smooth profile where the lattice Laplacian is not divisible by 3 (for instance a quadratic profile with (Δy)_i = 1) the lift differs from the massless wave target 2y_i + (Δy)_i/3 by about q/3.
 - It does not cover multi-component matrix couplings (N-a).
 - It is a statement under the preregistered bridge rule, not about any bridge the corpus might later prove (SM:232).
 
