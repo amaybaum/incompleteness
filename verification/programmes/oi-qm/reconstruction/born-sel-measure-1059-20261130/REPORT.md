@@ -6,7 +6,8 @@
 sha256 `0ff47b05…72a5`, revision 2, accepted after the reviews of `363a2faf` and `f2723044`;
 `EVIDENCE.md` sha256 `b7c2ef14…f69a`). Base `main` `bfb66ac3`. No computation beyond hand-checkable
 algebra; no Lean; no manuscript, Issue or registry edit; no premise adopted. This is the author's
-argument; an independent result review is required before any use.
+argument; an independent result review is required before any use. Revision 1: answers the independent
+result review of `dc306a17` (REVISE, B1, B2, nits 1–7); no label, verdict or control changes.
 
 **Goal link (§A.47).** #1059 (Foundational), part (b), and through it O-OBSMU's μ leg. The unit decides,
 for the substratum rules on `main` and the plan's closed list of principles, whether the dynamics
@@ -139,11 +140,12 @@ refute it.
   - The plan's sub-question, whether some longest cycle is translation-invariant as a set, is not
     needed for this verdict and is **INCONCLUSIVE** (not argued).
 - **(e2) [`G`, S-tor]. INCONCLUSIVE.** `G` is finite on the torus. `Erg_G` consists of the uniform
-  laws on `G`-orbits, and P2∘P5 over `Erg_G` is unique iff one `G`-orbit has maximal size. Linear
-  bijections commuting with `G` permute `G`-orbits and preserve their sizes; these include the
-  scalars for `q > 2`, and translation by a `G`-fixed vector such as the all-ones `(𝟙, 𝟙)` at `q = 2`
-  (fixed because `6α ≡ 2`). Deciding uniqueness needs the `G`-orbit structure, which is not derived
-  here. *Open step:* whether some such bijection moves a largest `G`-orbit.
+  laws on `G`-orbits, and P2∘P5 over `Erg_G` is unique iff one `G`-orbit has maximal size. Bijections
+  commuting with `G` permute `G`-orbits and preserve their sizes. These include the scalars for
+  `q > 2`, which are linear, and the translation by a `G`-fixed vector, which is affine; an example is
+  the all-ones `(𝟙, 𝟙)` at `q = 2`, fixed because `6α ≡ 2 (mod q)`, which holds trivially at `q = 2`.
+  Deciding uniqueness needs the `G`-orbit structure, which is not derived here. *Open step:* whether
+  some such bijection moves a largest `G`-orbit.
 - **(f) [`⟨F⟩` and `G`, S-inf].**
   - Haar lies in `Erg_⟨F⟩` (R1-INF Lemma 4 *), hence in `Erg_G`, and is the unique maximizer of
     entropy density over `Inv_G`. So P0∧P2 and P0∧P2∘P5 agree: **VERIFIED** [P-here on P-main *].
@@ -171,7 +173,7 @@ with `Λ(e_c) ≠ 0`, where `e_c` is the configuration with value 1 at `c` and 0
   - All three laws lie in `Inv_G`. The argument holds on S-tor and S-inf for every `q`, `α`, `d`.
   - **Characterization:** over any family containing `{δ₀, Haar}`, or `{½Haar + ½δ₀, Haar}`,
     conditioning on window events removes the dependence on the law exactly for the observables
-    determined by the window record.
+    determined by the window event.
 - **(na) INCONCLUSIVE [P-here].**
   - The candidate witness `μ_{K_σ}` does not decide it. At (2,1,3) take `W′ = {0}`, `k = 1`, and
     `W = {(10,10,10)}`:
@@ -192,15 +194,18 @@ with `Λ(e_c) ≠ 0`, where `e_c` is the configuration with value 1 at `c` and 0
 ## 5. Q-N1, Q-N2 and H-IND
 
 - **Q-N1. VERIFIED [P-here]; new to the corpus for `q > 2`; substance [O]** (Taati 2021, reversible CA
-  with positive additive noise; Marcovici–Sablik–Taati 2019).
+  with positive additive noise; Marcovici–Sablik–Taati 2019). LAW-LIFT `REPORT.md:325-327` already
+  records that unique stationarity of additive CA under independent site noise is standard (Toom et
+  al.; Lebowitz–Maes–Speer), with its own step the current-slice extension at `q = 2`. Taati 2021 is
+  not cited in R1-INF; in the corpus it appears only in this unit's EVIDENCE §5.
   - *Existence.* `F` preserves Haar (NR-1 Lemma 2.1; R1-INF Lemma 1 *), and Haar convolved with any
     law of `(ξ, 0)` is Haar [O].
   - *Uniqueness.* Characters are indexed by finitely supported `w = (a, b)`, and
     `χ_w∘F = χ_{Mw}` with `M(a, b) = (αSa + b, −a)` (R1-INF Lemma 4's dual *). Stationarity gives
     `λ̂(w) = λ̂(Mw) Π_j ν̂(a_j)`. For prime `q` and `ν` not a point mass, `ρ = max_{c≠0} |ν̂(c)| < 1`,
     since `|E ζ^{cξ}| = 1` forces `cξ`, and hence `ξ`, to be a.s. constant. If the first component of
-    `M^s w` vanishes, `M^s w = (0, b′)` with `b′ ≠ 0` and `M(0, b′) = (b′, 0)`. So
-    `|λ̂(w)| ≤ ρ^{⌊S/2⌋} → 0` for every `w ≠ 0`, and `λ` is Haar.
+    `M^s w` vanishes, `M^s w = (0, b′)` with `b′ ≠ 0` and `M(0, b′) = (b′, 0)`. Iterating `n` times,
+    `|λ̂(w)| ≤ ρ^{⌊n/2⌋} → 0` as `n → ∞` for every `w ≠ 0`, and `λ` is Haar.
   - The same argument holds on S-tor (finite character group).
 - **Slice choice (a T2 item). VERIFIED [P-here].**
   - Noise on the previous slice gives the factor `Π ν̂(b_j)`. If `b = 0`, then `M(a, 0) = (αSa, −a)`
@@ -213,14 +218,15 @@ with `Λ(e_c) ≠ 0`, where `e_c` is the configuration with value 1 at `c` and 0
     convolution kernel.
   - If `sup_{a≠0} |ζ̂(a)| < 1`, Q-N1's argument gives Haar as the unique stationary law.
   - If `ζ = δ₀`, the kernel is `δ_{Fx}` and every law in `Inv_⟨F⟩` is stationary.
-  - P4's selection therefore holds exactly when the environment supplies a law that is
-    non-degenerate in this Fourier sense and fresh at every tick.
+  - P4's selection therefore holds if the environment supplies a law that is non-degenerate in this
+    Fourier sense and fresh at every tick. Separately, it fails for the degenerate environment
+    `ζ = δ₀`. The converse, that the Fourier bound or freshness is necessary, is not proved.
 - **H-IND (hypothesis under test). [P-here]**
   - *Finite carriers.* If the environment is part of a closed bijective state on a finite carrier,
     `(X_t, Y_t)` is periodic with some period `T`. Then `Y_T = Y₀`, which is independent of `Y₀` only
-    if `Y₀` is a.s. constant, so H-IND fails exactly at the recurrence time for every non-degenerate
-    `η`. It can hold only approximately, over times short against recurrence.
-  - *Infinite carriers.* Exact freshness needs an incoming independent supply. Substratum.md:56
+    if `Y₀` is a.s. constant, so H-IND fails no later than the recurrence time for every
+    non-degenerate `η`. It can hold only approximately, over times short against recurrence.
+  - *Infinite carriers.* Exact freshness needs an incoming independent supply. Substratum.md:58
     records "whether such an incoming supply is excluded is not settled", and the supply's law is
     itself a law-level input.
   - P4 therefore moves the measure question to the environment's law and to H-IND. It does not
@@ -234,7 +240,7 @@ T1 (no target used as the selection criterion) and T3 (readiness) pass for every
 |---|---|---|---|
 | P0 | group choice: (u) REFUTED for every group (`δ₀` and the uniform law are invariant under every translation and linear automorphism) | **passes** | — |
 | P2 (over `Inv_⟨F⟩`) | no free parameter; posit (iv) is the record | **passes** | (u) VERIFIED only in `d = 1` |
-| P0∧P2 | group fixed by P0's statement (the rule's symmetries). The verdict is the same for every group containing the translations, and differs for groups without them in `d ≥ 2`: `m_H` is invariant under `F`, the point group and `R`, since site 0 and `{x_t(0)}` are preserved | **passes**, with the selection resting on carrying the translations to the law (R1-INF: "relocates the uniform posit") | — |
+| P0∧P2 | the translations are fixed by a cited record on `main`, R1-INF (G3); the point group and `R` are the plan's extension of that record and do not change the verdict. The verdict is the same for every group containing the translations, and differs for groups without them in `d ≥ 2`: `m_H` is invariant under `F`, the point group and `R`, since site 0 and `{x_t(0)}` are preserved | **passes**, with the selection resting on carrying the translations to the law (R1-INF: "relocates the uniform posit") | — |
 | P2∘P5 | as P2 / P0∧P2 | **passes** | (u) REFUTED on S-tor under `⟨F⟩` |
 | P3a | torus family: every periodic family with diverging periods has uniform box marginals (a box embeds injectively), so the limit is Haar for every admissible family | **passes** | — |
 | P4 | `ν`: every non-degenerate `ν` gives Haar (passes); slice: every choice gives Haar (passes); noise class: fixed by A5 only under H-IND, and H-IND is fixed by no record on `main` (§5); the verdict for non-additive classes is undetermined (K-RS) | **INCONCLUSIVE**; *open step:* a record or argument fixing H-IND, or the verdict for non-additive classes | U4: open set of `ν` → passes for `ν` |
@@ -275,9 +281,11 @@ Physical status, as recorded and not upgraded:
 - **Every selector rests on a posit.** All the selectors that agree are posits or criteria: posit
   (iv), (G3), and external noise with H-IND. Their agreement is not an independent derivation.
 - **The agreement has one source.** P3a inherits P2; P0∧P2 and P3a both encode uniform counting of
-  configurations; P4 selects Haar for every additive noise because Haar is the unique law invariant
-  under such convolution. The agreement reflects the shared group structure of the carrier, not a
-  physical selection (owner direction: mathematical naturalness is not a criterion).
+  configurations. P4 selects Haar for every additive noise because the noise acts together with the
+  rule's slice-mixing, `M(0, b) = (b, 0)` (§5), which damps every nontrivial character; convolution on
+  the current slice alone leaves invariant every law whose dependence on the current slice is uniform.
+  The agreement reflects the shared group structure of the carrier, not a physical selection (owner
+  direction: mathematical naturalness is not a criterion).
 - **History-based principles disagree on finite representatives.** P5 and P3b select different laws
   from counting (§3 (d), (e1)), so the "single history" reading and the "maximal entropy" reading part
   on the carrier OI uses for its finite theorems.
@@ -295,7 +303,7 @@ polynomial`, `incoming (supply|stream)`, `environment law|law of the environment
 (noise|randomness)` and `longest cycle|largest orbit|maximal-size orbit`. What they found:
 - The centralizer hits are the continuous-time local-centralizer census (`verification/README.md:559-596`;
   `continuous-time-audit.md:285-326`), which is unrelated to cyclicity or orbit length.
-- "Incoming supply": Substratum.md:56 and the A1 audits, which are cited in §5.
+- "Incoming supply": Substratum.md:58 and the A1 audits, which are cited in §5.
 - "Environment law": natprep-1 Lemma N2.3 and MEAS-Q, which concern environment laws in delivery, not
   stationarity.
 - Longest cycle: only a C probe's print statement.
@@ -304,8 +312,8 @@ polynomial`, `incoming (supply|stream)`, `environment law|law of the environment
 - Q-E (b), (d), and (e1) (at least `q` longest cycles via the non-commutative centralizer);
 - Q-W∞ (⇐) and (⇒), and the far-window agreement in (na);
 - Q-N1 for `q > 2` and the slice-choice result (substance in Taati 2021 and Marcovici–Sablik–Taati
-  2019 [O]);
-- Q-N2, and the exact failure of H-IND at recurrence on finite carriers;
+  2019 [O]; the standard status is already noted at LAW-LIFT `REPORT.md:325-327`);
+- Q-N2, and the failure of H-IND no later than recurrence on finite carriers;
 - K-BER, K-ID, K-RS and K-AC.
 
 **Prior corpus, cited:** everything in §2.
@@ -317,9 +325,10 @@ polynomial`, `incoming (supply|stream)`, `environment law|law of the environment
    is reported INCONCLUSIVE and not argued, since the verdict does not depend on it.
 2. P4 and Q-N1 on S-tor: Q-N1 is stated for S-inf; its argument is applied to the torus for the
    S-tor row of Q-AG and C-P. This is labelled [P-here].
-3. T2 for P0∧P2: the group is read as fixed by P0's own statement (the rule's symmetries, translations
-   included), with the dependence on the translations stated. Reading the group as a free choice
-   would make T2 fail for P0∧P2 in `d ≥ 2`. C-P would still be SEL-T, through P3a.
+3. T2 for P0∧P2: the translation clause is taken as fixed by the cited record R1-INF (G3); the point
+   group and `R` are the plan's extension of that record and do not change the verdict. Reading the
+   translation clause as an unrecorded free choice would make T2 fail for P0∧P2 in `d ≥ 2`. C-P would
+   still be SEL-T, through P3a.
 4. A supplementary novelty search (§10) was added; the plan's searches are unchanged.
 
 ## 12. What this does not establish
