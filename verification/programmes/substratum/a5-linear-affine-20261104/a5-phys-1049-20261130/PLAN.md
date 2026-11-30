@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Plan, revision r3.2
+# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Plan, revision r3.3
 
 **Standing: WIP / UNVERIFIED. Planning record only; no argument has been run.** Execution requires
 an independent plan acceptance and a separate owner approval. Nothing here adopts, withdraws,
@@ -46,6 +46,11 @@ choice on B1): the real-valued extension, background and small parameter are eac
 declared free choices under H-bridge (§4, §9); the kinds-of-linearity map names the W1f and W1 cases
 (§1); rejected members reduce the class (§4 (h1)); M-11's credit, trivial pass and target precision
 are stated (§4); §9's reachability statement is narrowed.
+
+**Revision r3.3.** Applies C1, C2 and the optional items of the acceptance of r3.2 at `952d5ef1`:
+"admissible extension" is defined (§4); the declared extension, background and small parameter are
+not (b3) variants (§4, §5); M-11's gate combines the target and theoretical uncertainties, and the
+residual asymmetry is named (§4).
 
 **Goal link (§A.47).** #1049 (tier Foundational), and through it the §A.29 minimality question for
 ledger item (vii) that POSIT-MIN D1 (#1169) leaves to the owner. The unit decides whether a physical
@@ -216,7 +221,7 @@ not the row's linear-rule statement.
 | M-1 | I-1 to I-4 | finite-horizon statistics of observed systems and their quantum representation (O-law) | an exact fixed-basis unitary representation of the observed finite visible law from a reversible realization | Main §2.3, §3.4 (the representation and readback theorems) and the [K] identifiers of I-1, I-4, under their hypotheses (a bijection on a finite representative). Every candidate is in `G` and meets them, so M-1 holds for every candidate by citation. Accessible history memory (C4) is not in M-1; it stays an anchor for T5 under (a1), (b1) |
 | M-8 | I-8, I-9 | isotropic propagation of long-wavelength disturbances at one finite speed, with superposition at low amplitude (E4; EVIDENCE §4 F1) (O-lift) | an observer-level isotropic second-order wave equation with one coupling, as approximate linearity: at leading order in amplitude about a stated background and in wavelength, derived from the candidate's own rule | SM:224 Lemma and Sub:159 (SM §4.1 Theorem), under A4, E4, nearest-neighbour range and A5 |
 | M-10 | I-10 | the observed local gauge algebra su(3) ⊕ su(2) ⊕ u(1) of the Standard Model (O-lift) | that algebra, the u(1) factor included, obtained from the substratum's local structure by the candidate's own route | Sub:163 and SM Theorem 5, under single-copy H-link, H-cust, the specified charged action and A6 |
-| M-11 | I-11 | the measured gauge couplings, as empirical targets, at the reference scale M_Z in the MS-bar scheme, with the u(1) normalization stated (EVIDENCE §4 MC; values from memory, checked before use) (observer level) | none required: no candidate, A5 included, has an established derivation of them (owner `amaybaum`, #1049 comment 7282352470, rulings of 2026-11-30T15:02:41Z). The gate is that a candidate's account, if it gives one, is not contradicted by the targets at their stated precision (EVIDENCE §4 MC); a candidate giving no coupling account passes the gate trivially. A derivation is reported as a credit (targets matched minus parameters fitted); the credit does not enter D2–D4 and is reported beside the outcome | SM §6 is not in M. It stays a candidate statement: a retrodiction with three fitted parameters (δ₀, A, B) against three couplings, one computed ambient value 1/α₀ = 23.25 and two structural constraints (SM §6.3); its native u(1) reading carries H-observer-bundle and H-Y-vertex; its map is a candidate (SM:811) |
+| M-11 | I-11 | the measured gauge couplings, as empirical targets, at the reference scale M_Z in the MS-bar scheme, with the u(1) normalization stated (EVIDENCE §4 MC; values from memory, checked before use) (observer level) | none required: no candidate, A5 included, has an established derivation of them (owner `amaybaum`, #1049 comment 7282352470, rulings of 2026-11-30T15:02:41Z). The gate is that a candidate's account, if it gives one, is not contradicted by the targets within the target uncertainty combined with the account's own stated theoretical uncertainty (EVIDENCE §4 MC). A candidate giving no coupling account passes the gate trivially; this residual asymmetry is a consequence of the owner's ruling that no candidate is required to derive the couplings. A derivation is reported as a credit (targets matched minus parameters fitted); the credit does not enter D2–D4 and is reported beside the outcome | SM §6 is not in M. It stays a candidate statement: a retrodiction with three fitted parameters (δ₀, A, B) against three couplings, one computed ambient value 1/α₀ = 23.25 and two structural constraints (SM §6.3); its native u(1) reading carries H-observer-bundle and H-Y-vertex; its map is a candidate (SM:811) |
 
 "(O-lift)" and "(O-law)" name the level at which content is checked; the observations themselves are
 made at the observer level.
@@ -257,6 +262,12 @@ declares the integer lift of its linear map on a fixed representative convention
 representative dependence (LINAFF-SEL-1 Q-R(c)) into its result. A candidate with no admissible
 extension leaves its M-8 node `UNDETERMINED`. (h3) applies to the extension: F̃ may not be chosen
 as, or be equivalent to, the wave-form or a linear update at the lift.
+
+*Admissible extension (the same for every candidate).* F̃ is given by one stated formula applied to
+every member of the class (one map F ↦ F̃, not chosen per member); F̃ reduces to F mod q on the
+declared representatives (W0's integer lift meets this); and (h3) applies. Once fixed, the declared
+F̃, background and small parameter are not variants for (b3) or (a3); those checks range over the
+candidate's other free choices, as listed in the table below. The same applies to every candidate.
 
 An entry of M "holds under W" when all three checks pass, each stated in advance and applied to W0
 exactly as to every other candidate (owner `amaybaum`, #1049 comment 7282352470, rulings of 2026-11-30T15:02:41Z: "Apply it symmetrically to A5 and every
@@ -319,7 +330,8 @@ W's report. A W is reported as **EXCLUDED** by an entry only under (h2)'s whole-
 - (b2) every entry of M holds under X (checks (h1)–(h3), §4), and X yields an independent prediction or postdiction
   beyond the problem it was introduced to fix (T1, T4, T5 for W3; T4 for X1), derived at [P-here]
   or better;
-- (b3) X is hard to vary (no variant within its free choices fits either result);
+- (b3) X is hard to vary (no variant within its free choices, other than its declared extension,
+  background and small parameter, fits either result);
 - (b4) W0 fails (b1) or (b2) under the same test.
 
 An X that meets (b1), (b3) and the prediction clause of (b2) but does not reproduce every entry of

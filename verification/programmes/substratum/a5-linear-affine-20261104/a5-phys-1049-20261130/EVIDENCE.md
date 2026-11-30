@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): evidence review, revision r3.2
+# A5-PHYS (#1049): evidence review, revision r3.3
 
 **Standing: WIP / UNVERIFIED. Planning record.** Source reading by read-only `git` at the base. No
 computation, Lean, manuscript edit, premise change or GitHub write. States no new result.
@@ -16,6 +16,8 @@ computation, Lean, manuscript edit, premise change or GitHub write. States no ne
   linearity), §8 (trace row), §9 (rulings; Q-O3 updated).
 - **Revision r3.2.** Answers the delta check of r3.1 at `7e1e2041`: §4 MC states the targets'
   precision.
+- **Revision r3.3.** Corrects the uncertainty of 1/α_em(M_Z) in §4 MC (acceptance of r3.2 at
+  `952d5ef1`).
 
 ## 0. Authorization (§A.42 item 7)
 
@@ -114,7 +116,7 @@ description, read at O-lift; no bridge to O-rule is stated (SM:232). §A.24 clas
 | F3 | non-abelian gauge self-interaction (LEP four-jet angular correlations measuring the colour factor C_A; running of α_s) | against | O-lift | none stated | angular distributions raw; C_A and α_s inferred through QCD fits |
 | F4 | gravitational nonlinearity (binary-black-hole merger waveforms; post-Newtonian periastron terms in binary-pulsar timing) | against | O-lift | none stated | timing and strain raw/direct; waveform and post-Newtonian parameters inferred |
 | QNL | bounds on nonlinear quantum state evolution | for state-level linearity | O-law | linear for every bijection (Main:272) | raw/direct bounds |
-| MC | measured gauge couplings at M_Z, MS-bar scheme: α_s(M_Z) = 0.1180 ± 0.0009, 1/α_em(M_Z) = 127.95 ± 0.02, sin²θ_W(M_Z) = 0.23122 ± 0.00004 (values and uncertainties from memory), hence 1/α_3 ≈ 8.47, 1/α_2 ≈ 29.6, 1/α_Y ≈ 98.4 (1/α_1 ≈ 59.0 with the u(1) normalization factor 5/3); the normalization SM §6.3 uses is checked against these before use | empirical targets for M-11 (PLAN §4) | observer level | none stated | inferred through the electroweak and QCD fits of the standard pipeline |
+| MC | measured gauge couplings at M_Z, MS-bar scheme: α_s(M_Z) = 0.1180 ± 0.0009, 1/α_em(M_Z) = 127.951 ± 0.009, sin²θ_W(M_Z) = 0.23122 ± 0.00004 (values and uncertainties from memory), hence 1/α_3 ≈ 8.47, 1/α_2 ≈ 29.6, 1/α_Y ≈ 98.4 (1/α_1 ≈ 59.0 with the u(1) normalization factor 5/3); the normalization SM §6.3 uses is checked against these before use | empirical targets for M-11 (PLAN §4) | observer level | none stated | inferred through the electroweak and QCD fits of the standard pipeline |
 
 Kinds of linearity (PLAN §1): F1 bears on approximate linearity at O-lift; F2–F4 contradict exact
 effective linearity of the observed fields and are compatible with approximate linearity; QNL bears
