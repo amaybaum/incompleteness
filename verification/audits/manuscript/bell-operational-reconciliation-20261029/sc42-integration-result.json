@@ -3128,6 +3128,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Given a bijection $\\varphi$ and a product factorization, def..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The proposed amplitude-scale gauge uses affine relabellings ..."
     },
     {
@@ -7501,6 +7505,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *Initial conditions as gauge.* The deep hidden sector's card..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Framework status.** Partially addressed, partially outside..."
     },
     {
       "ok": true,
