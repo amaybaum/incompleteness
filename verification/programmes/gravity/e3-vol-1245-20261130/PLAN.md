@@ -1,8 +1,8 @@
-# #1245 E3-VOL correction: bounded plan (rev1)
+# #1245 E3-VOL correction: bounded plan (rev2)
 
 ## Status
 
-- **Revision.** rev1 answers the independent plan review of rev0 (commit `20857efd`, verdict REVISE: 13 required changes, 10 nits). RESPONSE.md maps each item to its change. Nothing else is changed.
+- **Revision.** rev2 answers the targeted re-review of rev1 (commit `f6f02018`: eleven of thirteen required changes and all ten nits met; two items and three nits open). rev1 answered the independent plan review of rev0 (commit `20857efd`, verdict REVISE: 13 required changes, 10 nits). The item-by-item maps supplied to the reviewers are provenance held off the repository. Nothing else is changed.
 - **Authorization of this plan.** Planning only. Owner `amaybaum`, 2026-11-30, in the coordinating conversation, verbatim: "Prepare bounded plans for the E3-VOL correction, nonequilibrium record formation and targeted mathematical verification. Coordinate A3-law with record formation. This authorizes planning only, not scientific execution or manuscript changes." No GitHub record of it exists yet; the GitHub record is cited with author and time when the plan lands (EVIDENCE §7).
 - **What executing it would need.** Each stage below needs its own recorded owner authorization (§A.45 rule 3), a designated writer and an independent non-author plan review before it starts. E3-VOL is owner-deferred (#1245 comment 7272956920, "Keep E3-VOL deferred"); this plan does not lift the deferral.
 - **Evidence.** EVIDENCE.md (same directory): the defect, the 428-hit consumer list with provisional codes, the deferred status, the reading choices and the prior record. Pin: `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102`.
@@ -60,9 +60,9 @@ The list is not exhaustive; "Other" keeps it open.
 
 | Outcome | Meaning | Route |
 |---|---|---|
-| O-J | A reading is chosen with status justified, and no conflict with the selected model is on record | Stages 1–5 |
+| O-J | A reading is chosen with status justified | Stages 1–5 |
 | O-P | A reading is chosen with status posited or open | Stages 1–5; every SURVIVES label carries R* as a named condition at its site |
-| O-JV | A reading is justified and the selected model violates it (for R-Cs, by REPORT-r5's arithmetic) | Stages 1–5 run; the conflict goes to the owner and to §A.29 posit review of (viii), (xiii) and a scale of order $l_p$, as hypotheses; Stage 2 does not decide which conjunct fails |
+| O-JV | A reading is chosen, whatever its status (recorded separately under O-J or O-P), and the selected model violates it (for R-Cs, by REPORT-r5's arithmetic) | Applies together with O-J or O-P. Stages 1–5 run; the conflict goes to the owner and to §A.29 posit review of (viii), (xiii) and a scale of order $l_p$, as hypotheses; Stage 2 does not decide which conjunct fails (Stage 1, step 7) |
 | O-C | A content change is chosen | Routed to the §A.29 Layer-0 test before Stage 1; Stages 1–5 wait for its outcome |
 | O-N | No option is currently sufficient | The answer names what is missing in each option: for R-Cs and R-Cd, a justification that the cited bounds concern that object (separately from the recorded conflict of R-Cs with the model, a consistency finding); for R-E, a law fixed independently and a justification that the bounds concern its entropy; for R-E′, an operational definition; for R-A, an admissibility criterion; for R-I, R-B and R-M, the Layer-0 justification a content change needs. Stages 1–5 run with "no reading of E3" in place of R* |
 
@@ -70,7 +70,7 @@ The list is not exhaustive; "Other" keeps it open.
 
 Stated after the question so that they do not stand beside the options; Stage 2 verifies them.
 
-- R-Cs: section 1 of EVIDENCE records that the selected model's count contradicts it at ledger (viii) and (xiii) and a scale of order $l_p$ (outcome O-JV if R-Cs is justified).
+- R-Cs: section 1 of EVIDENCE records that the selected model's count contradicts it at ledger (viii) and (xiii) and a scale of order $l_p$ (outcome O-JV, whatever R-Cs's status).
 - R-Cd: for the fixed-basis Hilbert space of Main:270, whose dimension is $\|\mathcal C_V\|$, it has R-Cs's figure; for a Hilbert space fixed otherwise the arithmetic says nothing.
 - R-E: under Lemma 3's canonical law on the product bijective carrier (Main:60), with (viii), the marginal on $\mathcal C_V\times\mathcal C_B$ is uniform and the entropy equals R-Cs's figure. A smaller figure needs a non-uniform law on $\mathcal C_V\times\mathcal C_B$ itself.
 - L10: it concerns the deep law (REMAINDER:89, :165) and does not lower $H(V,B)$, so it supplies no smaller R-E figure. The owner reassessment's phrase "under the entropy reading (measure-form H-BD, L10)" does not match L10's content; the owner is asked to restate which route that phrase intends.
@@ -85,8 +85,8 @@ The owner's 2026-11-25 questions (#1245 comment 7166798992) are answered within 
 
 The code-review rules require a refuted claim to be corrected "without delay", and §A.47 item 2 says ranking never delays such a correction; E3-VOL is owner-deferred. The plan does not lift the deferral; it puts the conflict to the owner. Two statements are refuted independently of any reading of E3:
 
-- `book/ch18-beyond.md:178` / FULL:4913: "$\|\mathcal{C}_V \times \mathcal{C}_B\| \le e^{10^{122}}$", stated as a bound on the selected model's sector with no reading qualifier. It is a cardinality statement, contradicted for the selected model at ledger (viii) and (xiii) and a scale of order $l_p$ by REPORT-r5's arithmetic.
-- `papers/Main.md:226`: "$\|\mathcal{C}_V\| \sim (L_H/\epsilon)^3 \sim 10^{183}$". The figure $(L_H/\epsilon)^3$ counts sites; the configuration count is $q$ raised to the number of site values (two per site under (xiii)), so the order-$10^{183}$ figure is that of $\ln\|\mathcal C_V\|$, not of $\|\mathcal C_V\|$. This is a mathematical error that does not involve E3. Main is upstream of every companion paper.
+- `book/ch18-beyond.md:178` / FULL:4913: "$\|\mathcal{C}_V \times \mathcal{C}_B\| \le e^{10^{122}}$", stated as the bound that [Substratum §4] places on the substratum's visible-plus-boundary sector in general, with no reading qualifier. It is a cardinality statement, contradicted for the selected model at ledger (viii) and (xiii) and a scale of order $l_p$ by REPORT-r5's arithmetic.
+- `papers/Main.md:226`: "$\|\mathcal{C}_V\| \sim (L_H/\epsilon)^3 \sim 10^{183}$". The figure $(L_H/\epsilon)^3$ counts sites; the configuration count is $q$ raised to the number of site values (two per site under (xiii)), so the order-$10^{183}$ figure is that of $\ln\|\mathcal C_V\|$, not of $\|\mathcal C_V\|$. If "positions" is meant as the single-particle position space, of about $10^{183}$ points, the defect is instead the equation of that space with $\|\mathcal C_V\|$; either way the statement is wrong as written. This is a mathematical error that does not involve E3. Main is upstream of every companion paper.
 
 Candidates checked and not listed: Sub:268(i) carries the qualifier "read as a Hilbert-space dimension cutoff", so its status depends on Q-E3; ch18:168 ("bounds the *accessible* information ... the capacity of the visible sector and the boundary layer") depends on what "accessible information" names; ch18:179 is explicitly conditional ("For illustration only, if ...").
 
@@ -115,7 +115,7 @@ For each consumer site (Stage 2 inventory):
    - refuted, and a strictly weaker statement is supported → **NARROWS**, with the weaker statement written out.
    - refuted, and no weaker statement with a role in the corpus is supported → **WITHDRAWN**.
 6. Under outcome O-N, R* is replaced in steps 2 to 5 by "no reading of E3": a claim is supported only if it holds without E3.
-7. Under outcome O-JV, the labels state the conflict between R* and the posits as a conjunction; they do not decide which conjunct fails.
+7. Under outcome O-JV, whatever R*'s status, the labels state the conflict between R* and the posits as a conjunction; they do not decide which conjunct fails.
 
 ### Controls (answers known independently of this unit)
 
@@ -179,6 +179,7 @@ For each displayed equation and named condition the trace records the set counte
 | K-FIN | Neither; some step uses finiteness of the total system (H-count's clause, GR:58, :88) without a bound | The relation keeps its stated finiteness condition; E3 does not establish finiteness of $S$ (Sub:216), so E3's reading does not bear on it. |
 | K-LOW | None of the above; some step uses a lower bound on capacity (C3) | An upper-bound reading of E3 does not bear on the relation. |
 | K-DER | None of the above; only $\partial_E\ln\Omega_H$ is consumed | The relation does not depend on E3's reading; its stated conditions are unchanged. |
+| K-OTHER | None of the above (no count consumed, or a count over another set, or any other use) | The use is recorded; stop and report to the owner before any label is assigned for that relation. |
 
 Independently of the outcome, the volume-versus-area question for H-count's energy-dependent multiplicity in the selected model (a hidden sector whose configuration count scales with volume) is recorded as an assumption-watch marker for #1245 and is not resolved by this plan. Sites that describe $S_{\rm dS}$ as an "information capacity" or "storage capacity" (S1 at GR:665; Sub:48) are classified in Stage 2.
 
