@@ -1,6 +1,6 @@
 # A5 feasibility (#1049): result of the bounded selection round
 
-**Standing: §4c steps 2 and 3, and the selected candidate's prediction commit, under plan revision 6 as frozen for selection. Model-written; not reviewed.** A joint independent check of the plan and this result follows (§7, S0c). Nothing is adopted; the selected rule is a test object, not a premise. Freeze, execution and retirement are not authorized.
+**Standing: §4c steps 2 and 3, and the selected candidate's prediction commit, under plan revision 6 as frozen for selection. Model-written. Joint check (sha256 `88233695abc4e2796e752f3446879071647f938c9f9ebdc6e708099460e77efd`): the list, every D1 to D7 result and the selection of S1 confirmed; P-S1 not credited (§4); revision 1 applies its text corrections.** A joint independent check of the plan and this result follows (§7, S0c). Nothing is adopted; the selected rule is a test object, not a premise. Freeze, execution and retirement are not authorized.
 
 - **Inputs.** The candidate list `A5-SELECTION-LIST.md` (sha256 `80fc62d0f8bb111368dc7abcff50a38d8930754a467cf61d5c7b5834c830e8a9`) and the plan, revision 6 (sha256 `fc8eb2752867ed2bc8037a798e4212f8db2241f9cf3ee6307f802c2bbbac81d9`), both at `8b9f93ab`.
 - **Method.** Every check is by paper argument from the definition. No computation of any kind was run: no script, no exact check, no Q-B, K5, K6, K7, prediction or Q-C quantity.
@@ -91,7 +91,7 @@
 
 ## 4. Prediction commit for S1, before any further computation
 
-**P-S1 (a real conserved local quantity).** For S1 at d = 3, there exists a non-constant real-valued density ρ on the window W of the two-slice state such that Σ_i ρ(x around i) is exactly conserved by one step on the torus.
+**P-S1 (a real conserved local quantity).** For S1 at d = 3, there exists a real-valued density ρ on the window W of the two-slice state such that Σ_i ρ(x around i) is exactly conserved by one step on the torus and is not constant on the torus's phase space (ρ is not a constant plus a telescoping difference).
 - **Parameters, fixed now.**
   - n ∈ {2, 3}: windows 1 × 1 × 1 and 2 × 1 × 1.
   - n = 4: window 1 × 1 × 1.
@@ -111,5 +111,11 @@
   - No reasoned expectation that P-S1 holds is available: it is a risky prediction, and its negation is equally possible.
   - The distinguishing requirement is argued only against the linear rule.
   - The joint check decides whether this satisfies §4c's "states why the predicted quantity should differ". If it does not, P-S1 is not credited, and O3 is unreachable through S1.
+
+**Correction before any computation (revision 1).** The joint check found the original statement ("a non-constant real-valued density ρ ... such that Σ_i ρ ... is exactly conserved") trivially true for every rule, through telescoping densities such as ρ = h(v_i) − h(v_{i+ê₁}). The statement above is corrected to require a sum that is not constant on phase space. No computation had been run, so this corrects the statement and does not adjust it after testing.
+
+**Joint check ruling.** P-S1 is not credited toward O3: the commit states no reason for a difference from R_q or X-NL (§4c), the reject test is not a working test for an existence claim over nested windows, and the GR:58 reading does not single out energy among conserved quantities. P-S1's content is tested in Q-C step C2 as a real conserved quantity, without credit.
+
+S1 relocates the representational dependence rather than removing it: A5 needs a declared group on the alphabet, while S1 keeps the declared group ℤ/q in the (xiii) subtraction and adds a declared order on the representatives (A5-PHYS PM6(6b)); its order covariance holds for F, not for the complete step (joint check §3). O3 is unreachable within the plan, and the verdict space at freeze is {O1, O2, inconclusive}. This result stands: no second search is started, and S1 is not changed (owner, c.7291778542).
 
 No computation of any kind has been run on S1, S2, S3, S4 or S5.

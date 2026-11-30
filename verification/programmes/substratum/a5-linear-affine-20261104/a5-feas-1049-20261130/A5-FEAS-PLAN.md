@@ -1,6 +1,6 @@
 # A5 feasibility plan (#1049): decision summary and bounded plan
 
-**Standing: draft plan, revision 6. Model-written; not frozen; nothing authorized by it.** Revision 6 records the owner's decisions at #1049 c.7291778542 (§16). Revision 5 applied the criteria review of revision 4 (sha256 `499384aa03529c2644fb7a85b0f318534790543c1be4630eea0f417ca20aae15`, REVISE, text only; §15), and its diff check returned ACCEPT. Revision 3 (branch head `ddcf414d`) applied the joint review of X-NL. Following the owner's choice of option (b) (#1049 c.7290887284), revision 4 adds a motivation section (§0), the two readings of A5 (§1a) and the candidate-selection criteria (§4c); it selects and evaluates no candidate (§14). The steps that follow are: one bounded selection round (the owner decided D7 at c.7291778542); a joint check of plan and candidate; and presentation of both to the owner for freeze and execution approval. Because its outcomes bear on the posit ledger, freezing, amending or executing it needs the owner's approval each time (§A.50 items 2, 5 and 6). It adopts no premise, authorizes no retirement or replacement, and changes no manuscript or ledger.
+**Standing: draft plan, revision 7. Model-written; not frozen; nothing authorized by it.** Revision 7 applies the joint check of revision 6 and the selection round (sha256 `88233695abc4e2796e752f3446879071647f938c9f9ebdc6e708099460e77efd`, REVISE, text only; §17): S1 was selected, P-S1 is not credited, and the verdict space at freeze is {O1, O2, inconclusive}. Revision 6 recorded the owner's decisions at #1049 c.7291778542 (§16). Revision 5 applied the criteria review of revision 4 (sha256 `499384aa03529c2644fb7a85b0f318534790543c1be4630eea0f417ca20aae15`, REVISE, text only; §15), and its diff check returned ACCEPT. Revision 3 (branch head `ddcf414d`) applied the joint review of X-NL. Following the owner's choice of option (b) (#1049 c.7290887284), revision 4 adds a motivation section (§0), the two readings of A5 (§1a) and the candidate-selection criteria (§4c); it selects and evaluates no candidate (§14). The steps that follow are: one bounded selection round (the owner decided D7 at c.7291778542); a joint check of plan and candidate; and presentation of both to the owner for freeze and execution approval. Because its outcomes bear on the posit ledger, freezing, amending or executing it needs the owner's approval each time (§A.50 items 2, 5 and 6). It adopts no premise, authorizes no retirement or replacement, and changes no manuscript or ledger.
 
 - **Authority for drafting.** Owner `amaybaum`, #1049 comment 7289574909 (2026-11-30T19:33:03Z), quoted: "A5 retirement is now a prioritized research objective, not a predetermined conclusion." #1049 comment 7289631044 (2026-11-30T19:35:11Z), quoted: "Preserve established physical results, not necessarily the mathematical machinery originally used to derive them." and "Keep the feasibility plan concise and avoid unnecessary verification infrastructure."
 - **Owner rulings on revision 1** (`amaybaum`, 2026-11-30, recorded at #1049 comment 7290295264), quoted: "Approve the plan's direction. Incorporate the rulings below before final freeze and execution approval." The rulings on owner questions 1 to 6 are quoted where they apply (§2, §4, §4a, §4b, §7, §10) and listed in §8.
@@ -146,7 +146,7 @@ Each question has its own verdict, generated from what its stages record. No exp
 - *Verdict.* The lists of NEC-NL1 and NEC-NL2 items, each per bridge reading, and the SUFF class of every item. Q-A is DECIDED when no item is UNDETERMINED, and PARTIAL otherwise.
 
 **Q-B. Can reversible nonlinear dynamics recover NL5?**
-- *Object.* Three members, fixed at freeze: R_q (on record; A5-PHYS classes W4, W3 and X1 all reduce to it); the test member X-NL (§4b; owner OQ-6), kept unchanged with its NOT-RECOVERED finding recorded and not credited toward O3; and the candidate selected under §4c, if any. The exact linear rule is the control. No other rule is introduced.
+- *Object.* Three members, fixed at freeze: R_q (on record; A5-PHYS classes W4, W3 and X1 all reduce to it); the test member X-NL (§4b; owner OQ-6), kept unchanged with its NOT-RECOVERED finding recorded and not credited toward O3; and S1, the neighbour maximum, selected under §4c (A5-SELECTION-RESULT.md; definition in A5-SELECTION-LIST.md). The exact linear rule is the control. No other rule is introduced.
 - *Target.* At a stated background, the rule's trace-out satisfies Corollary 1b's observer-level hypotheses and Lemma 1c (iii)'s closure:
   - at leading order (NL5-LO), under each bridge reading of §4a, reported in separate columns;
   - or exactly (NL5-EXACT).
@@ -164,7 +164,7 @@ Each question has its own verdict, generated from what its stages record. No exp
 - *Step C1 (first, finite).* Test the level-preservation criterion of the reviewed audit (§4.2) on the exact linear rule, one affine rule, one integer-coefficient polynomial rule (preserving control), R_q and X-NL, at q = 2ⁿ:
   - (i) does the rule preserve each level? (exact);
   - (ii) if not, over t steps on small lattices, does the readout mod 2^m depend on initial digits at or above m (exhaustive dependence test)?
-- *Step C2 (finite, only if C1 finds multi-step transfer for some member).* For each candidate phenomenon (emergent linearity, a real conserved quantity, record formation in the sense of C4, stable localized structures), determine on the same member whether the phenomenon is present, and whether it is present or absent on a level-preserving control with otherwise matched form. The matched control is fixed in the C1 commit. The default is the exact linear rule with α = 3⁻¹ mod 2ⁿ, the level-preserving rule closest in form to R_q (3 is a unit mod 2ⁿ).
+- *Step C2 (finite, only if C1 finds multi-step transfer for some member).* For each candidate phenomenon (emergent linearity, a real conserved quantity, record formation in the sense of C4, stable localized structures), determine on the same member whether the phenomenon is present, and whether it is present or absent on a level-preserving control with otherwise matched form. The matched control is fixed in the C1 commit. The default is the exact linear rule with α = 3⁻¹ mod 2ⁿ, the level-preserving rule closest in form to R_q (3 is a unit mod 2ⁿ). For S1, the question of P-S1 (A5-SELECTION-RESULT.md §4, corrected statement) is C2's real-conserved-quantity test, run under C2's existing gate and without credit toward O3.
 - *Step C3 (bounded, paper only, only if C2 supports a link; included by owner OQ-5, a broader SUBSTATE-NL investigation deferred).* Whether the finite statement extends to the inverse limit. Uncountability is treated as a separate ingredient, and this step decides nothing about C1 or C2.
 - *Labels.*
   - COMMON-PROPERTY-SUPPORTED: one stated property (fixed at C1, before C2 runs) is shown, by proof or by exhaustive computation within bounds, to accompany at least two phenomena on the same rule, with each phenomenon absent on the matched control.
@@ -317,7 +317,7 @@ The difference is verified at S3 with those comparison rules. If any comparison 
 
 The first matching row, read top to bottom, is the verdict. No row is preferred.
 
-Reachability at freeze. On the record at D, O1 needs a class-wide necessity proof under a stated bridge reading. R_q carries MS3. X-NL fails Q-B at its declared background under both bridge readings (§4b), and its prediction P-X is not independent (joint review), so O3 is unreachable through X-NL. The owner chose option (b) (c.7290887284). O3 is therefore reachable only through the candidate selected under §4c. If the selection round gives "no candidate", the verdict space at freeze is {O1, O2, inconclusive}; otherwise it is {O1, O2, O3, inconclusive}, stated at freeze.
+Reachability at freeze. On the record at D, O1 needs a class-wide necessity proof under a stated bridge reading. R_q carries MS3. X-NL fails Q-B at its declared background under both bridge readings (§4b), and its prediction P-X is not independent (joint review), so O3 is unreachable through X-NL. The owner chose option (b) (c.7290887284). O3 is therefore reachable only through the candidate selected under §4c. The round selected S1 (A5-SELECTION-RESULT.md). Its prediction P-S1 is not credited toward O3 (joint check): its commit states no reason for a difference from R_q or X-NL, as §4c requires. O3 is therefore unreachable within this plan, and the verdict space at freeze is {O1, O2, inconclusive}. S1 remains a Q-B member and a Q-C test object. Neither an uncredited nor a failed candidate is evidence against nonlinear dynamics in general, or for the necessity of A5. S1 relocates the representational dependence rather than removing it: A5 needs a declared group on the alphabet, while S1 keeps the declared group ℤ/q in the (xiii) subtraction and adds a declared order on the representatives (A5-PHYS PM6(6b)); its order covariance holds for F, not for the complete step (joint check §3).
 
 ### 6. Independent prediction (§A.29) required for O3
 
@@ -356,7 +356,7 @@ A candidate is rejected if, within its admissible parameter range, both the pred
 |-|-|
 | controls green before verdicts | S1 commit precedes S2 to S5 commits |
 | criterion of §3 and C1's property fixed before results | the freeze at S0; C1 commit precedes C2 |
-| no candidate rule beyond the fixed members | S3 member list equals {R_q, X-NL} plus the §4c candidate if any, with X-NL's §4b and the candidate's definition, parameters, interface and prediction byte-identical to their frozen commits |
+| no candidate rule beyond the fixed members | S3 member list equals {R_q, X-NL, S1}, with X-NL's §4b, S1's definition (A5-SELECTION-LIST.md) and S1's parameters, interface and P-S1 (A5-SELECTION-RESULT.md §4) byte-identical to their frozen commits |
 | no excluded quantity evaluated during selection | the S0b record lists only D1 to D7 checks |
 | resource bound | recorded state counts and horizons per script |
 
@@ -435,6 +435,7 @@ Applied as the plan review states them (old → new): Q-A's labels replaced by S
   - `x3_transfer.py` (sha256 `4b162f883a77de0fe8082f53d6890794a86bf59223772eea7bdb316f13808e59`, output sha256 `fec976518d604e4955bf70c14e3cfb7852783020d3e7ffca7fb2187505b8c535`): whether X-NL's cross-level transfer carries usable information about single deep variables to the readout (exact at t = 1; sampling at n = 4 on a 9³ torus for t ≤ 6).
 
   These are review findings, not execution results. Their effect is that the X-NL route to O3 is decided before execution: Q-B for X-NL is NOT-RECOVERED, and P-X is not credited. S3 records them, repeating each computation under the frozen plan.
+- **Disclosure, added in revision 7: the joint check's definitional check of the selection round.** `s1_defchecks.py` (sha256 `1ada6206bc6d033fe402ad7ac8bfff9dfb138f28171c163799955c20baeb2968`, output sha256 `0250453b165f4a91c4a71d297998aac2a248fe0ad1fadf4d875a4c0d20359075`), run on the definitions only: D3's witnesses for S1, S2 and S4; D5 for S1 at every level for n = 2, 3, 4 and 16; and D7 at c = 0 for S1, S2 and S3, exhaustively over neighbour deviations |y| ≤ q/8 at n = 4 and 5. Every check returned true. No Q-B, K5, prediction or Q-C quantity was computed.
 
 ### 14. Changes in revision 4
 
@@ -475,3 +476,18 @@ Base: revision 5 at branch head `83c7decd` (sha256 `e0709fc9…`), whose diff ch
 - **Q-C clause:** the owner's qualification is added. Passing is evidence of information accessibility, not necessarily of record formation. Persistent storage and reliable retrieval are required separately under C4. The threshold is a preregistered investigation criterion, not a universal physical boundary.
 
 No other text changes.
+
+### 17. Changes in revision 7
+
+Base: revision 6 at `8b9f93ab` (sha256 `fc8eb275…`). The joint check of revision 6 and the selection round confirmed the plan, the list, every D1 to D7 result and the selection of S1, and ruled P-S1 not credited. Its edits are applied as worded:
+- The reachability paragraph (§5) states that S1 was selected, that P-S1 is not credited, and that the verdict space at freeze is {O1, O2, inconclusive}. It adds the sentence that S1 relocates the representational dependence from a declared group to a declared order, keeps ℤ/q in the (xiii) subtraction, and has order covariance for F only.
+- Q-B's member list (§4) and §7's invariant row name S1.
+- §13's pre-freeze disclosure adds the joint check's definitional script `s1_defchecks.py` (sha256 `1ada6206…`, output `0250453b…`).
+- The standing line is updated.
+
+The companion file A5-SELECTION-RESULT.md, revision 1, applies:
+- the corrected P-S1 statement, which now requires a sum that is not constant on phase space;
+- the joint-check ruling;
+- the relocation sentence.
+
+P-S1's question is named in Q-C step C2 as that step's real-conserved-quantity test for S1, under C2's existing gate and without credit (author, carrying the joint check's "tested in Q-C step C2"). No second search is started, and S1 is unchanged.
