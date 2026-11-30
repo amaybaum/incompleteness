@@ -1,9 +1,9 @@
-# CAP-PHYS under #914: is the information capacity of a physical observer bounded? Plan (rev 1)
+# CAP-PHYS under #914: is the information capacity of a physical observer bounded? Plan (rev 1.1)
 
 ## Standing
 
 - **What this is.** A bounded, paper-only research plan. Model-written. It authorizes, adopts and establishes nothing, and it contains no argument and no result.
-- **Revision.** rev 1 answers the independent review of rev 0 (commit `348bb846`, verdict REVISE: R1 to R5, nits N1 to N6 and two proportionality items). It changes only what those items require.
+- **Revision.** rev 1.1 applies the four nits of the acceptance of rev 1 (commit `3afb80a2`, verdict ACCEPT-WITH-NITS). rev 1 answered the independent review of rev 0 (commit `348bb846`, verdict REVISE: R1 to R5, nits N1 to N6 and two proportionality items). Each revision changes only what its review items require.
 - **Authorization to plan.** Owner `amaybaum`, 2026-11-30T14:04:20Z, recorded at #914 comment 7280802292 (quoted verbatim in EVIDENCE §1). Planning only. Execution needs independent acceptance of this plan and a separate owner approval. Writer: Claude, as named in that record.
 - **Accountable Issue.** #914.
 - **Base.** `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c` (the merge of #1676, which added ledger items (xv) and (xvi) to Main). Every corpus line number below and in EVIDENCE.md is at this commit.
@@ -30,7 +30,7 @@
 
 **Question.** Does finite observational capacity follow from independently justified physical constraints, and in which of the forms below?
 
-**Distinguishability (fixed now).** A set of internal states of $V$ is *$\delta$-distinguishable at the locus* when a single-shot readout of the locus's state at one moment identifies each member with error probability at most $\delta$, $0 \le \delta < 1/2$. $\delta = 0$ is perfect distinguishability. Asymptotic distinguishability (many copies or repetitions) is not used by any form: it is not a property of one registration at one moment. The tolerance $\delta$ is a parameter of K-IND and of each U-form, written K-IND($\delta$). The precision of a protocol's instruments enters U-P; $\delta$ itself is held fixed within a form. Every score is reported at $\delta = 0$ and at a fixed $\delta > 0$.
+**Distinguishability (fixed now).** A set of internal states of $V$ is *$\delta$-distinguishable at the locus* when a single-shot readout of the locus's state at one moment identifies each member with error probability at most $\delta$, $0 \le \delta < 1/2$. $\delta = 0$ is perfect distinguishability. Asymptotic distinguishability (many copies or repetitions) is not used by any form: it is not a property of one registration at one moment. The tolerance $\delta$ is a parameter of K-IND and of each U-form, written K-IND($\delta$). The precision of a protocol's instruments enters U-P; $\delta$ itself is held fixed within a form. Every score is reported at $\delta = 0$ and at a fixed $\delta > 0$; the value of that $\delta$ is stated in the CK-1 commit, before any scoring.
 
 **Forms.** Each is a statement about an observer $V$ in Main's sense.
 
@@ -64,7 +64,7 @@ Each candidate is stated first as the physical property it describes, then by it
 
 | Id | Physical property | Usual representation (literature, EVIDENCE §5) | Extra premises to check for (a) K-IND | Further premises to check for (b), per U-form |
 |---|---|---|---|---|
-| CP-0 | In the selected lattice model, each site holds one of finitely many values. | Ledger (viii) and (xiii): each site carries a previous and a current value in a finite abelian group $G$, so an observer on $n$ sites has $|\mathcal C_V| \le |G|^{2n}$; Main:226 counts visible positions on a lattice of scale $\epsilon$ in the same way. | The observer occupies finitely many sites; the lattice posits are those of the selected model, not of OI in general, while Lemma 1 is general; (xiii) is consumed by Main for the continuous path of $*$-automorphisms (Main:738), and its use here is a further consumer; the finiteness of $G$ is itself a posit, so its motivation is checked for CIRC-T. | U-O: a bound on $n$ over the observer class. U-T: the observer's sites fixed over time. U-P: no protocol adds sites without bound. |
+| CP-0 | In the selected lattice model, each site holds one of finitely many values. | Ledger (viii) and (xiii): each site carries a previous and a current value in a finite abelian group $G$, so an observer on $n$ sites has $|\mathcal C_V| \le |G|^{2n}$; Main:226 states $\ln|\mathcal C_V| \sim 10^{183}$ from $(L_H/\epsilon)^3$ distinguishable positions; decision N attributes this count to items (viii) and (xiii). | The observer occupies finitely many sites; the lattice posits are those of the selected model, not of OI in general, while Lemma 1 is general; (xiii) is consumed by Main for the continuous path of $*$-automorphisms (Main:738), and its use here is a further consumer; the finiteness of $G$ is itself a posit, so its motivation is checked for CIRC-T. | U-O: a bound on $n$ over the observer class. U-T: the observer's sites fixed over time. U-P: no protocol adds sites without bound. |
 | CP-1 | An observer is a localized system of finite energy confined to a finite region. | Bekenstein's bound $S \le 2\pi E R/\hbar c$; its vacuum-subtracted field-theory form (Casini); finite counting of energy eigenstates of a confined system below a given energy. | The bound's hypotheses (complete system, weak gravity) hold for an observer that is a proper subsystem coupled to $H$; the bounded quantity (thermodynamic entropy, or a state count in an energy window) is $|\mathcal C_V|$. Applied at the observer's own scale, the route is not E3-ROUTE; any horizon-scale or area use is (§4). | U-O: energy and size bounds over the observer class. U-T: energy and size bounded over time. U-P: no protocol raises the observer's energy or size without bound. |
 | CP-2 | An observer's state changes at a rate limited by its energy, and a registration has finite duration. | Mandelstam–Tamm and Margolus–Levitin orthogonalization times; Bremermann's rate limit; Lloyd's operation counts. | The bounded quantity (orthogonal states traversed along one trajectory in time $T$) is the number of states distinguishable at the locus, not a count along one path; finite $T$; finite mean energy above the ground state. | U-T: a bound on $T$ (or on the rate times duration) over every horizon used. U-O, U-P: as CP-1. |
 | CP-3 | An observer interacts with its complement through couplings of finite bandwidth and power, against a noise floor. | Shannon–Hartley capacity; energy-constrained (lossy bosonic) channel capacity. | Finitely many coupling channels; nonzero noise; finite $T$; the map from information acquired through the coupling to $|\mathcal C_V|$. | U-T, U-P, U-O: bounds on channel count, bandwidth, power, noise and duration over the quantified set. |
@@ -89,7 +89,7 @@ AMB-C, AMB-Q and AMB-G are imported background. They are eligible for SUPPORTED-
 - **CIRC-Q.** The route uses a result that Main derives from (xv) or Lemma 1, or presupposes the target's finiteness: for example the finite dimension of the observer's emergent Hilbert space (Main:226, from Lemma 1 through the correspondence), or the Holevo bound in its register-dimension form ($\log d$ for a register of dimension $d$). Use of empirically established quantum theory as ambient background is not CIRC-Q.
 - **CIRC-D.** The route uses a result downstream of Main (for example the horizon calibration of $\hbar$, E3, a boundary-mode count). Main is upstream of every companion paper (Code Review Rules), so such a route cannot support Main's premise. $\hbar$ taken as an externally measured constant is EMP for the constant (Q-O2), not CIRC-D.
 - **CIRC-T.** A premise is motivated by the need for finiteness, by Lemma 1, or by the reconstruction.
-- **E3-ROUTE.** The route bounds a count of underlying configurations, uses a holographic or area bound, or uses a bound at horizon scale (§10). CP-1 at the observer's own scale is not E3-ROUTE.
+- **E3-ROUTE.** The route bounds a count of underlying configurations, uses a holographic or area bound, or uses a bound derived from horizon or area physics (§10). CP-1 at the observer's own scale is not E3-ROUTE.
 
 The architectural check that energy, size and geometry, emergent descriptions in OI, are linked to the observer through a stated interface map is SK-5 (§8).
 
@@ -115,7 +115,7 @@ For every route and every form in $F^*$ (and K-OCC, always), at $\delta = 0$ and
 - for a yes, the proof location; for a no, the countermodel or the missing premise;
 - for each U-form scored no, the weakest extra premise found that would give yes. Such a premise is named as a candidate hypothesis with a stated status (§A.29, introduce then challenge). It is not adopted, and naming it is not support for it.
 
-**Consistency check.** A route scored yes on a U-form but not on K-IND at the same $\delta$ is a scoring error; it is corrected before §7 is run, and if it cannot be corrected the result is L0.
+**Consistency check.** A route scored yes on a U-form but not on K-IND at the same $\delta$ is a scoring error; it is corrected before §7 is run, and if it cannot be corrected the result is L0. Every score correction is recorded in REPORT.md with the original and the corrected score, so that the verdict stays generated from the recorded scores.
 
 The owner's three outcomes per candidate are read from this table: (a) yields K-IND, (b) yields each consumed U-form (listed by form), (c) yields neither.
 
@@ -160,6 +160,8 @@ Applied to every favourable scoring: any yes for K-IND or a U-form at physical P
 - The §9 line computed from the same scores under both answers to Q-O1: imported AMB-Q background counted toward SUPPORTED-AMBIENT (the default), and not counted.
 - Whenever K-IND is in $F^*$: that Main's "uniform bound" (Main:714, :738) is K-IND.
 - The routes flagged CIRC-Q that yield a form, as consistency within the emergent description, not counted; the routes flagged CIRC-D or unlinked under SK-5; every E3 candidate direction (§10).
+
+**Fenced items.** A form or consumer in $F^*$ that only routes excluded by §10 (E3-ROUTE routes, the Planck-scale cell floor) would reach is printed separately, as fenced by §10. It is not counted as "no" against L1 or L2; the line text names it.
 
 Verdict text is generated from the recorded scores and is not edited afterwards.
 
@@ -220,6 +222,7 @@ Paper-only: reading of the corpus and the kernel statements, first-hand literatu
 | Property asserted of the execution | Checkpoint that measures it |
 |---|---|
 | $F^*$ is fixed before any scoring | CK-1 commit precedes every Stage 2 and Stage 3 commit on the branch |
+| The fixed $\delta > 0$ is chosen before any scoring | Its value is stated in the CK-1 commit |
 | Physical labels are fixed before yields | CK-2 commit precedes the route table |
 | The route table is complete | Every route the report discusses has a row in the route table |
 | Controls run through the same procedure | The control table records each control's scoring in the route-table format |
