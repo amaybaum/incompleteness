@@ -2,7 +2,7 @@
 
 **Accountable issue.** [#914, row 6][issue]. **Guiding pull request.** [#1647][pr].
 
-**Landing basis.** AGENTS.md §A.46 item 8. Preserve the scoped paper result with its plan and evidence history. The result shows that, on compact convex bodies with nonempty interior, the relation between K∞-Drive and K∞-Trans depends on the carrier dimension. The earlier records state that no theorem derives transitivity from `ElementaryDrivability` on a general body, and the kernel's drive-level separation is fixed at `d = 4`. This report settles the question on paper for every dimension. [ROADMAP K∞ entry][roadmap] · [K∞ seams audit][seams] · [Kernel separation at `d = 4`][transsep]
+**Landing basis.** AGENTS.md §A.46 item 8. Preserve the scoped paper result with its plan and evidence history. The result shows that, on compact convex bodies with nonempty interior, the relation between K∞-Drive and K∞-Trans depends on the carrier dimension. The earlier records state that no theorem derives transitivity from `ElementaryDrivability` on a general body, and the kernel's drive-level separation is fixed at `d = 4`. This report states the relation, at paper level, in every dimension. [ROADMAP K∞ entry][roadmap] · [K∞ seams audit][seams] · [Kernel separation at `d = 4`][transsep]
 
 **Goal link (§A.47).** F2(b) Sufficiency, through the K∞ seams (row 6): keep a reproducible statement of where K∞-Trans is redundant given K∞-Drive and where it is an independent premise, so later work on #914 does not treat Trans uniformly across `d`.
 
@@ -11,7 +11,7 @@
 | `d` | Result | Support |
 | --- | --- | --- |
 | `d ≤ 2` | No body has a drive (D1). | Paper proof from kernel inputs. |
-| `d = 3` | Every drive's words are boundary transitive, and the body is a ball (D2). | Paper proof from kernel inputs. |
+| `d = 3` | Every drive's words are boundary transitive, and the body is a `Q`-ball, an affine image of the Euclidean ball (D2). | Paper proof from kernel inputs. |
 | `d ≥ 4` | Some drivable body is not boundary transitive under its drive (D3), also with `RelStrictConvex` (D3′). | Kernel at `d = 4` (`TransSeparation`); paper for `d > 4`. |
 | `d ≥ 4` | Drive and Trans together do not fix `d = 3`: a drive on `eball 4` is boundary transitive (D6 refuted). | Paper proof. |
 
@@ -38,7 +38,7 @@ A normal merge commit makes the plan, the report and their order of commits reac
 
 | Claim or obligation | Current evidence | Accountable issue | Evidence that would close the gap |
 | --- | --- | --- | --- |
-| D1, D2, D4; D3 and D3′ for `d > 4`; D6 refuted; the `IsNot` supply and `DenseBoundaryOrbit` transport in D5 | Preserved paper proofs from cited kernel inputs, with independent model review. Independent mathematical verification beyond model review is outstanding for established-claim use. | [#914, row 6][issue] | A retained independent non-model proof check, or a reviewed kernel formalization of the exact statements. |
+| Every [P] item of the report's Contribution table and support layers: L0; D1, D2, D4; the report's own witnesses for D3 and D3′ in every `d ≥ 4`; D6 refuted; D5's ROUTE classification within its stated search scope, with the `IsNot` supply and `DenseBoundaryOrbit` transport; C3's `d = 1` transport, C4 and C5; the row-6 finding | Preserved paper proofs from cited kernel inputs, with independent model review. Independent mathematical verification beyond model review is outstanding for established-claim use. | [#914, row 6][issue] | A retained independent non-model proof check, or a reviewed kernel formalization of the exact statements. |
 | D3 and D3′ at `d = 4` | Kernel-checked (`TransSeparation`, KTRANS-SEP-1). | [#914, row 6][issue] | None for the statements as kernel-proved. |
 | Sourcing of K∞-Drive, K∞-Trans and `DenseBoundaryOrbit`; Kₙ; K2 | Open. | [#914, rows 5–7][issue] | A sourcing argument stated in OI's own terms (§A.29), or the subsystem principles rows 5 and 7 name. |
 
@@ -50,7 +50,7 @@ The base is `f076f4c2e5f72cf81657432ce1303daeadad98ba`. Every kernel name the re
 
 | Reference | Claim it accompanies | Landing classification |
 | --- | --- | --- |
-| Kernel declarations in `OIBridge/` (`InvariantInnerProduct`, `OrbitNormalization`, `OrbitGeneration`, `TransitiveBody`, `KInfFoundations`, `K1Bridge`, `K2Guard`, `CompositeDimension`, `RelcSelectBlock`, `RelcSelectC5`, `DenseOrbit`, `TransSeparation`) | Kernel inputs of L0 and D1–D6, the controls and the D5 routes | Support on `main`. |
+| Kernel declarations in `OIBridge/` (`InvariantInnerProduct`, `OrbitNormalization`, `OrbitGeneration`, `TransitiveBody`, `KInfFoundations`, `K1Bridge`, `K2Guard`, `CompositeDimension`, `RelcSelectBlock`, `RelcSelectC5`, `DenseOrbit`, `TransSeparation`, and the other modules named in the D5 search, including `NativeGateBall` and `GaugeDimension`) | Kernel inputs of L0 and D1–D6, the controls and the D5 routes | Support on `main`. |
 | [ROADMAP K∞ entry][roadmap] and [K∞ seams audit][seams] | The recorded absence of a general Drive ⇒ Trans theorem | Support on `main` for the comparison. |
 | `round-ktrans-sep-1-omega4/` and the other `verification/` and `verification/lean/` records named in the search | Scope of the novelty search | Support on `main` for the search record. |
 | `papers/` and `book/` | Scope of the novelty search; spatial `d = 3` derivations | Support on `main`. |
@@ -71,6 +71,11 @@ Owner `amaybaum`, in the Claude Code conversation on 2026-11-30, received by 07:
 > Approve merging #1647, subject to its existing mandatory checks and preservation requirements.
 >
 > 1. Merge O-KT PR #1647 at the accepted, nit-corrected result, subject to the existing mandatory checks. Preserve its scientific scope, novelty qualifications and evidence history.
+> 2. Use option (b) for row 6 of #914. Post an append-only correction containing the exact replacement row and a reference to the existing kernel witness. Leave the issue body unchanged.
+>
+> No additional O-KT mathematical verification or planning cycle is required.
+>
+> The O-KT merge recommendation is based on the reported independent acceptance and corrected novelty classification.
 
 [issue]: https://github.com/amaybaum/incompleteness/issues/914
 [pr]: https://github.com/amaybaum/incompleteness/pull/1647
@@ -84,5 +89,5 @@ Owner `amaybaum`, in the Claude Code conversation on 2026-11-30, received by 07:
 [recheck]: https://github.com/amaybaum/incompleteness/pull/1647#issuecomment-7271203206
 [landing-owner]: https://github.com/amaybaum/incompleteness/pull/1647#issuecomment-7271275182
 [roadmap]: https://github.com/amaybaum/incompleteness/blob/f076f4c2e5f72cf81657432ce1303daeadad98ba/verification/ROADMAP.md#L1042-L1046
-[seams]: https://github.com/amaybaum/incompleteness/blob/f076f4c2e5f72cf81657432ce1303daeadad98ba/verification/audits/foundations/kinf-seams-audit.md#L21-L23
+[seams]: https://github.com/amaybaum/incompleteness/blob/f076f4c2e5f72cf81657432ce1303daeadad98ba/verification/audits/foundations/kinf-seams-audit.md#L21-L29
 [transsep]: https://github.com/amaybaum/incompleteness/blob/f076f4c2e5f72cf81657432ce1303daeadad98ba/verification/lean-mathlib/OIBridge/TransSeparation.lean#L517
