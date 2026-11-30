@@ -95,7 +95,7 @@ The plan's overall structure is sound: four categories, U* never upgraded, contr
   - The known answers of C-3 and C-7 are re-derived from published sources or records on `main`; AOP-KIN becomes provenance only.
 - Accept when: the §7 "voids" column and EVIDENCE §4 are updated to match.
 
-#### Nits
+**Nits**
 
 - §10: "dossier written before the link is evaluated" has no checkpoint that measures it. Split CK-2b into dossiers plus IQ tests, then link evaluations.
 - Define "deciding link" for PROVISIONAL-ON-INPUTS.
@@ -206,7 +206,7 @@ R-b. **I-2 is not compatible with APPROX-2, and APPROX-2's outcome has no input 
 - **What remains:** rule 5 can fire at I-2 only once R-b holds, and only if every closure structure is reached at I-2.
 - **For APPROX-2's writer, not a BRIDGE-2 defect:** APPROX-2 pins its interface definitions to rev0 (`4146c6b6`). It should re-pin to BRIDGE-2's accepted text after R-b.
 
-#### Nits
+**Nits**
 
 1. **R-MM and no-signalling.** AOP-INTERFACE-2 rev1 reads Masanes–Müller's framework (MM-F) as including no-signalling as stated in MM §II. Under E-PUB matching, that hypothesis maps to L10, which is U. So L13's plan-time "E-PUB given every member of Σ_MM" holds only if no-signalling is added to R-MM as a named member. Otherwise, state that L13 stays U through L10.
 2. **Vocabulary guard and R-TRIV.** Add "quantum mechanics / quantum theory (as a named theory)" to the guard, so that R-TRIV's IQ status follows from the test instead of being stipulated in C-8.
@@ -249,7 +249,7 @@ rev2 resolves R-a, R-b and nits 1–3, and adds no new defect. I read the diff a
 
 The writer's mapping loses information, though, so I recommend nit N1 below.
 
-#### Nits
+**Nits**
 
 - **N1 ((B)-only reporting).** Keep the link at U. Beside the label, print a "(B)-only" result: the soundness statement with its premises carried. State that whether any admissible realization meets the conditions is open. It does not enter §4 or §8.
 - **N2 (what ROBUST-* supplies).** ROBUST-PHYSICAL and ROBUST-CONDITIONAL give both (A) and (B) under APPROX-2's rules 3–4. The mapping says only that they "supply (B)". Write "supply (A) and (B), with (A) counted only together with (B)", so that the closing sentence ("reaches I-2 only with both") is met explicitly.
@@ -350,7 +350,7 @@ I read A1, the plan frozen at `84b763b9`, CK-2b(i) and CK-2c at `ee98f21c`, AOP-
 
 7. **Hygiene.** No `---` lines and no local paths. All-caps tokens are only labels and identifiers. No history voice or reader-instruction phrases.
 
-#### Required edits (old → new)
+**Required edits (old → new)**
 
 **E1 (scope)**
 - Old: `It extends the reduction stage (PLAN §5 Stage 3, CK-3; PLAN §6) to the two Masanes–Müller variants, alongside R-CH. It changes nothing else.`
@@ -388,7 +388,7 @@ I read A1, the plan frozen at `84b763b9`, CK-2b(i) and CK-2c at `ee98f21c`, AOP-
 - Old: `That means every DERIVABLE, ELIMINABLE or WEAKENABLE label, and every UNIFICATION-CANDIDATE annotation.`
 - New: `That means every DERIVABLE, DERIVABLE-CANDIDATE, ELIMINABLE or WEAKENABLE label, every UNIFICATION-CANDIDATE annotation, and §5's improvement statement.`
 
-#### Nits (optional)
+**Nits (optional)**
 
 - **N1.** Old: `- the common property is stated in words already in those frozen dossiers;` New: `- the common property is stated in words already in those frozen dossiers, quoted from each;`
 - **N2.** Old: `The annotation never enters §4 or §8.` New: `The annotation never enters PLAN §4, PLAN §8 or Axis X.`
@@ -528,7 +528,7 @@ OPEN is correct under PLAN §6 first-match:
 
 The checkpoint is a single-file addition, and F-B1 is printed with R-CH's rank.
 
-#### Required edits (old → new)
+**Required edits (old → new)**
 
 **E-a (R-3-1 disclosure)**
 - In §1, C-9 note.
@@ -564,7 +564,7 @@ The checkpoint is a single-file addition, and F-B1 is printed with R-CH's rank.
 - In §6: delete the R-3-2 bullet, or mark it "rejected (owner, Q-B3-2)" once the owner rules.
 - In §7, Q-B3-2: the PK-CONT(a) entry is moot, because the label is NECESSARY-RELATIVE under either reading.
 
-#### Nits
+**Nits**
 
 - **N1 (§2.2).** Old: `so it is not QM, and it fails T-M and T-U.` New: ``so it is not QM (`substratumGen_not_qm`), and it fails T-M.``
 - **N2 (§2.1, CMK basis).** Old: `so no model of T_cond \ {CMK} is definable and rule 4 cannot be witnessed.` New: `so every model of T_cond \ {CMK} is a CMK model by typing, and rule 4 cannot be witnessed.`
@@ -696,7 +696,7 @@ Delivered to the coordinating session at 2026-11-30 19:33 UTC.
 - Old: `- Gem on F-B1, F-1 and F-R3, each stronger than a restatement and each exposing a hidden assumption: of the ranking, of the K chain's register, and of R-CH.`
 - New: `- Gem on F-B1 and F-1, each stronger than a restatement and each exposing a hidden assumption: of the ranking and of the K chain's register. F-R3 confirms a kernel result already on main.`
 
-#### Nits (optional)
+**Nits (optional)**
 
 - **n1 (CK3-R1 §7, N1).** The superseded clause is not quoted verbatim. CK-3 reads "Exact QM implies phase-free richness (`oiPlusMin_of_qm`), so it is not QM, and it fails T-M and T-U."
 - **n2 (CK3-R1 §5, PK-LOC).** Old: `by the same kernel argument as in Chiribella et al.` New: `by the support argument: a rank-deficient state is perfectly distinguished from a state supported on its kernel`. This avoids reading "kernel" as the Lean kernel.
