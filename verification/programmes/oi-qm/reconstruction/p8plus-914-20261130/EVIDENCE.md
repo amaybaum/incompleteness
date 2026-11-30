@@ -1,7 +1,8 @@
-# P8⁺ under #914: the one-sided separating condition for the native LCA at T, evidence before the plan (rev 0)
+# P8⁺ under #914: the one-sided separating condition for the native LCA at T, evidence before the plan (rev 1)
 
 **Standing.**
 - Read-only evidence review for the bounded unit P8⁺. It is a model-written planning document. Nothing here is computed, proved, adopted or established on `main`.
+- Rev 1 accompanies PLAN rev 1, which answers the independent review of rev 0 at `6c8c2a28`. Here it changes only the source of H1 and H2 (§2, §6). Nothing else changes.
 - Base: `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c`, AGENTS.md with §A.29 as amended at `6e52c68e`. Repository paths and lines refer to that commit unless another commit is named. The on-`main` records cited below are unchanged between P8's base `c0278589` and this base.
 - Authority: owner `amaybaum`, #914 c.7280723092 (recorded 2026-11-30T14:01:42Z), quoting the owner's message of 2026-11-30T14:00:15Z verbatim: "Yes. I recommend increasing the execution cap from three to five lanes." and "Do not increase administrative or verification complexity merely because more investigations are running." The record states that the "Yes" answers "acceptance of the result, and a separate unit for P8⁺", and lists lane 2 as "P8⁺ (planning, then execution after independent acceptance, as for P8)". It also records: "E-ENUM remains unauthorized."
 - Owner outcome definitions and lane objective, quoted verbatim: "PROVED — Establishes the sufficient condition for Haar convergence. REFUTED — Rejects P8 without necessarily rejecting Haar convergence. INCONCLUSIVE — Leaves the question unresolved. Any independently established convergence or non-convergence result should be reported separately." Lane 2 objective: "Resolve Haar convergence." Record: #914 c.7280910024, quoting owner `amaybaum`, 2026-11-30T13:57:22Z (outcome definitions) and 2026-11-30T14:00:15Z (lane objective).
@@ -23,8 +24,8 @@ At T `= (2, 1, 3)`, the native rule `φ(X, Y) = (Y, AY − X)` (`papers/SM.md:29
 |---|---|---|---|
 | P8 PLAN rev 1.1 | `research/p8-914-20261130` at `ab365e20` (off `main`; PR #1675) | Independently accepted plan | §1: objects, coefficient tests, PY definitions, reductions. §2: consequence chain; REFUTED-DIFFUSIVITY and NON-HAAR-LIMIT-POINTS forms. §4: controls. §9, §10 |
 | P8 EVIDENCE rev 1.1 | same, at `ab365e20` | Planning record | Literature and internal search, reused (§3, §4 below) |
-| P8 REPORT | same, at `91165c7b` | Independently reviewed; accepted by the owner (#914 c.7280723092) | §1: controls green. §2: L0–L3, L3′ proved. §3: Lemma N, Theorem R proved. §4: L5 proved. §7.2: Example 10 cross-check. §7.3: the `u₀` step. §8: P8⁺ statement, case (a) binds, the `N = 3` witness |
-| A3-READ | `research/recform-914-20261130` at `9ee5726e` (off `main`) | Accepted (#914 c.7277927374) | S1, S2: H1, H2 MET-BY-CITATION. S3: the mover at G |
+| P8 REPORT | same, at `91165c7b` | Independently reviewed; accepted by the owner (#914 c.7280723092) | §1: controls green; §1.6, H1 and H2 re-read. §2: L0–L3, L3′ proved. §3: Lemma N, Theorem R proved. §4: L5 proved. §7.2: Example 10 cross-check. §7.3: the `u₀` step. §8: P8⁺ statement, case (a) binds, the `N = 3` witness |
+| A3-READ | `research/recform-914-20261130` at `9ee5726e` (off `main`) | Accepted (#914 c.7277927374) | S1, S2: H1, H2 MET-BY-CITATION, as re-read in P8 REPORT §1.6. S3: the mover at G |
 | RECFORM-2 REPORT | `research/recform2-914-20261130` at `6796a9c3` (off `main`) | Accepted (#914 c.7279706105) | Q-B and SF-3, as restated conditional on diffusivity in P8 REPORT §0 |
 | O-ACC2 | `verification/programmes/oi-qm/reconstruction/o-acc2-914-20261130/REPORT.md` | On `main` | S1⇐ (`:60-87`), used in consequence link 3 |
 | LAW-LIFT | `verification/programmes/oi-qm/reconstruction/law-lift-914-20261130/REPORT.md` | On `main` | Q3 (`:214`): A3 INCONCLUSIVE |
@@ -66,7 +67,8 @@ The full trace is PLAN §13. In summary:
 |---|---|---|
 | P8 PLAN, EVIDENCE at `ab365e20`; P8 REPORT at `91165c7b` (PR #1675) | Objects, reused lemmas, controls, obstacles, consequence forms | Support off `main`: a gap until #1675 lands; this unit's records land no earlier |
 | P8 REPORT §7.3, §7.4 | Lemma U motivation; disclosure | Provenance |
-| A3-READ at `9ee5726e` | H1, H2 (consequence link 2) | Support off `main`: a gap until it lands |
+| P8 REPORT §1.6 at `91165c7b` | H1, H2 (consequence link 2) | Support off `main`: a gap until #1675 lands |
+| A3-READ at `9ee5726e` | Origin of H1, H2 | Provenance; link 2 rests on P8 REPORT §1.6 |
 | RECFORM-2 REPORT at `6796a9c3` | Consequence link 3 | Provenance for the consequence; a gap until it lands |
 | #914 c.7280723092, c.7280089613, c.7277927374, c.7280802292, and the record of the outcome definitions | Authority; outcome definitions; E-ENUM status; MIX-PHYS | Provenance of authority |
 | Pivato–Yassawi I, II | Definitions and theorems | External literature; support |

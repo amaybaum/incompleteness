@@ -1,8 +1,9 @@
-# P8⁺ under #914: the one-sided separating condition for the native LCA at T, plan (rev 0)
+# P8⁺ under #914: the one-sided separating condition for the native LCA at T, plan (rev 1)
 
 **Standing.**
 - Bounded plan, paper-only, model-written by the drafting agent. It authorizes, adopts and establishes nothing.
 - It succeeds unit P8 (#914, PR #1675), whose report at `91165c7b` the owner accepted (#914 c.7280723092). P8 refuted the literal hypothesis of Pivato–Yassawi II Proposition 8 at T and left undecided the route its plan permitted for PROVED: P8⁺, with PY's `u₀` step reproduced (P8 REPORT §7.3, §8). This unit decides that route.
+- Rev 1 answers the independent review of rev 0 at `6c8c2a28` (REVISE: required 1–3, three nits). It restates obstacles O1 and O2 from the case analysis (§3, §10), separates the consequence texts of rules 3(a) and 3(b) (§2, §6), scopes C-EX10⁺'s VOID criterion (§4), removes Lemma U from PROVED-P8⁺'s lemma condition, adds a VOID rule for inconsistent claims (§6), and cites link 2's H1 and H2 from P8 REPORT §1.6 (§2, §13). Nothing else changes.
 - Authority: owner `amaybaum`, #914 c.7280723092 (recorded 2026-11-30T14:01:42Z; the owner's message 2026-11-30T14:00:15Z), quoted in EVIDENCE Standing. The record lists lane 2 as "P8⁺ (planning, then execution after independent acceptance, as for P8)" and keeps "E-ENUM remains unauthorized". The owner's outcome definitions and lane objective, quoted in EVIDENCE Standing, are cited from their #914 record: #914 c.7280910024 (owner `amaybaum`, messages of 2026-11-30T13:57:22Z and 14:00:15Z). Writer: Claude (same record).
 - No new physical premise is introduced. P8⁺ is a statement in mathematics about the unchanged native rule, as P8 was (#914 c.7277927374). §A.29's support levels for physical assumptions therefore have no object here; the downstream physical readings (§2) keep the support levels their own records state.
 - No manuscript, census, registry or Issue edit. No computation, enumeration, simulation or Lean.
@@ -45,15 +46,17 @@ Any other reduction needs its own proof.
 
 The owner's definitions govern (quoted in EVIDENCE Standing): PROVED "Establishes the sufficient condition for Haar convergence"; REFUTED "Rejects P8 without necessarily rejecting Haar convergence"; INCONCLUSIVE "Leaves the question unresolved"; and "Any independently established convergence or non-convergence result should be reported separately." Three things are kept apart: proving P8⁺, refuting P8⁺, and establishing convergence or non-convergence independently of P8⁺ (the separate slot, §7).
 
-- **PROVED-P8⁺.** A complete paper proof of P8⁺(F^K) for a named `K ≥ 1`, with every lemma of the route (§3) at status PROVED and every control of §4 green.
+- **PROVED-P8⁺.** A complete paper proof of P8⁺(F^K) for a named `K ≥ 1`, with every lemma of the route (§3) other than Lemma U at status PROVED and every control of §4 green. Lemma U's status governs link 1 only.
 
   Consequences, as a chain whose links each carry their own status in the report:
   - *Link 1, P8⁺ ⇒ diffusivity of `F` at T:* Lemma U. Holds only if Lemma U is PROVED; otherwise the report states PROVED-P8⁺ with link 1 open, and no consequence below is stated.
-  - *Link 2, diffusivity ⇒ convergence to Haar:* PY II Theorem 3 [O] with H1 and H2 (A3-READ S1, S2, re-read in P8 REPORT §1.6). For every Bernoulli start with parameter in `(0,1)` on both slices, `F^j_* β` converges to product Haar along a density-one set, and in Cesàro mean (P8 PLAN §2). Link 2 is a citation; it is stated as established only once A3-READ is on `main` (§13).
+  - *Link 2, diffusivity ⇒ convergence to Haar:* PY II Theorem 3 [O] with H1 and H2 as re-read in P8 REPORT §1.6 (S1, exact algebra on the local map; S2, PY I Prop. 5 and 6 with the full-support marginal). For every Bernoulli start with parameter in `(0,1)` on both slices, `F^j_* β` converges to product Haar along a density-one set, and in Cesàro mean (P8 PLAN §2). Link 2 is a citation; it is stated as established only once #1675 is on `main` (§13).
   - *Link 3, downstream:* by citation of P8 PLAN §2 and P8 REPORT §0. A3 at T routes to row C; IL-A3 adds no non-Haar law; 𝒬's last entry closes (O-ACC2 S1⇐); RECFORM-2's Q-B and SF-3, restated conditional on diffusivity of `F` at T, become unconditional. Full-sequence convergence is not covered (P8 PLAN §9).
 - **REFUTED-P8⁺.** For every `K ≥ 1`, an explicit finite `V_K ⊂ H` and `R_K` such that `{j : F^{Kj}` has no `V_K`-separating set of size `> R_K}` has positive upper density, shown completely. Or, rule 3(b) of §6, a non-diffusivity result established in the separate slot together with Lemma U PROVED, by contraposition; the verdict text then names that result as its source.
 
-  Consequence: P8⁺ is rejected. Diffusivity of `F` at T and convergence to Haar are not rejected; failure of a sufficient condition is not non-convergence. A3 stays undecided (row B), and RECFORM-2's Q-B and SF-3 stay conditional on diffusivity, which stays undecided unless the separate slot decides it.
+  Consequence, by the form shown:
+  - *Rule 3(a):* P8⁺ is rejected. Diffusivity of `F` at T and convergence to Haar are not rejected; failure of a sufficient condition is not non-convergence. A3 stays undecided (row B), and RECFORM-2's Q-B and SF-3 stay conditional on diffusivity, which stays undecided unless the separate slot decides it.
+  - *Rule 3(b):* "P8⁺ rejected as a corollary of the separately reported NON-DIFFUSIVE result. Convergence in density to Haar fails for every Bernoulli p ≠ 1/2; the Cesàro limit is undecided; A3 stays row B." The NON-DIFFUSIVE result keeps its own section (§7).
 
   A refutation for some `K` only (for example `K = 1`) is a lemma result reported under INCONCLUSIVE, since P8⁺ is existential in `K`.
 - **INCONCLUSIVE.** Neither of the above. The report names the first open step. Consequence: nothing changes; A3 stays row B; the conditionals stay conditional. INCONCLUSIVE is never read as evidence against P8⁺, diffusivity or convergence to Haar.
@@ -82,11 +85,17 @@ The owner's definitions govern (quoted in EVIDENCE Standing): PROVED "Establishe
 
 Lemma U and Lemma S are written first, after the controls: if the sufficiency link fails, the verdict on P8⁺ does not bear on diffusivity, and the report says so before L4⁺ is attempted.
 
-**Known obstacles (from P8's accepted results; each binds L4⁺).**
-- *O1, case (a) of Theorem R.* For odd `N`, every antidiagonal automorphism site `w` has `g^{(N)}_{w−v} ≠ 0` for every single `v ∈ E` (P8 REPORT §8). Since every cofinal family in (a⁺) eventually contains `E⁺`, odd-`N` antidiagonal sites are unusable for P8⁺.
-- *O2, cases (b)–(d) are sign-dependent.* Each forces `v = e` or `v = −e′`, with the sign fixed by the decomposition of `w` (`w = e + 2m` or `w = 2z`, L3′; `e′` from Lemma N). A site survives a `V ⊃ E⁺` only if every forced vector lies outside `V`. The remaining room is: odd-`N` diagonal sites (case (b)), even-`N` antidiagonal sites (case (c)) and even-`N` diagonal sites (case (d)), each restricted by sign, and each still subject to every other `v ∈ V`.
-- *O3, what PY's example uses.* In Example 10, PY work with `F²` and diagonal sites at even exponents (case (d)), where the asymmetric `E = {1}` leaves room (P8 REPORT §7.2). At T, `E = −E` and Lemma N's `e′` can take either sign; whether case (d) leaves room for `V ⊃ E⁺` is not known.
-- *O4, the N = 3 witness.* At `N = 3` with `V = {e_1}`, `W = {±e_2, ±e_3}` is `V`-separating (P8 REPORT §8). These are odd-`N` diagonal sites (case (b)), and the forced vector for `w = e_2` is `e_2 ∈ E⁺`. The witness shows that room exists for some one-sided `V`; it does not show room for `V ⊃ E⁺`.
+**Known obstacles (each binds L4⁺).** O1 and O2 are plan derivations from L3, L3′ and Lemma N, raised in the review of rev 0; execution re-derives them before use, and they carry no weight until then. Every cofinal family in (a⁺) eventually contains `E⁺`, so what binds every `V ⊇ E⁺` binds P8⁺.
+- *O1, odd `N`: no site for `V ⊇ E⁺` [plan derivation].* Let `N = 2k + 1`.
+  - Antidiagonal sites, case (a) of Theorem R: every automorphism site has `g^{(N)}_{w−v} ≠ 0` for every single `v ∈ E` (P8 REPORT §8).
+  - Diagonal sites, case (b): an automorphism site has `w ∈ S_{2k} ∩ S_{2k+2}`, so `w = e + 2m` with `m ∈ S_k` and `w = e″ + 2m″` with `m″ ∈ S_{k+1}`. Parity forces `e″ = −e` and `m″ = m + e`. Then `w − e = 2m ∈ S_N` and `w + e = 2m″ ∈ S_N`, so the antidiagonal entry is nonzero at both `w − e` and `w + e`, and one of `±e` lies in `E⁺`.
+  - Hence for `V ⊇ E⁺` no odd `N` has a `V`-separating site, and P8⁺(F^K) fails for every odd `K`, with `V = E⁺`, `R = 0` and the odd `j` as the bad set. Any PROVED route needs even `K`.
+- *O2, even `N`: the remaining room for `V ⊇ E⁺` [plan derivation].* Let `N = 2k`.
+  - Diagonal sites, case (d), `w = 2z`: if `z ∈ S_k`, then `−e + 2z ∈ S_N` for every `e ∈ E`, so the site binds like case (a) and is unusable. The other automorphism sites have `z ∈ S_{k−1} ∩ S_{k+1}`, and `g^{(N)}_{w−e_j} = 0` requires `z − e_j ∉ S_k` for every `j`.
+  - Antidiagonal sites, case (c), `w = e + 2m` with `m ∈ S_k` (`e` unique, L3′): `w − e = 2m` has a nonzero diagonal entry, so `e ∈ −E⁺` is required; `w + e = 2(m + e)` has zero coefficient only if `m + e ∉ S_{k−1} ∪ S_{k+1}`.
+  - These are necessary conditions for `V = E⁺`. Every other `v ∈ V` remains to be checked.
+- *O3, what PY's example uses.* In Example 10, PY work with `F²` and diagonal sites at even exponents (case (d)), where the asymmetric `E = {1}` leaves room (P8 REPORT §7.2). At T, `E = −E` and Lemma N's `e′` can take either sign; whether the case (c) and case (d) room of O2 is nonempty for `V ⊇ E⁺` along a density-one set of even `N` is not known.
+- *O4, the N = 3 witness.* At `N = 3` with `V = {e_1}`, `W = {±e_2, ±e_3}` is `V`-separating (P8 REPORT §8). These are odd-`N` diagonal sites (case (b)), and the forced vector for `w = e_2` is `e_2 ∈ E⁺`. The witness shows that room exists for some one-sided `V`; by O1 there is none at odd `N` for `V ⊇ E⁺`.
 - *O5, G.* P8⁺ fails at G (C-G⁺). L4⁺ must therefore use `d ≥ 2` at a named step.
 - *O6, cofinality.* `V_k` must eventually contain any finite subset of `H`, including vectors with negative later coordinates (for example `e_1 − e_2`). The whole coefficient must vanish at every `w − v`.
 
@@ -104,7 +113,7 @@ Lemma U and Lemma S are written first, after the controls: if the sufficiency li
 
 | ID | Kind | Object | Known answer and source | VOID if |
 |---|---|---|---|---|
-| C-EX10⁺ | Positive control | PY II Example 10 at `p = 2`, `F²`, one-sided `V = (0 … 2V]` | P8⁺ holds there at even exponents: PY prove `F²` diffusive with diagonal sites satisfying "ϕ^{(2j)}_{2w} ≠ 0 ≠ ϕ^{(2j−2)}_{2w}" (PY II §4 [O], quoted in P8 REPORT §7.2) | The site test of §1 rejects PY's sites, or Lemma U applied to them does not give PY's conclusion. Whether L4⁺ specializes to Example 10 is reported, not voided; where it claims to, its sites must agree with PY's |
+| C-EX10⁺ | Positive control | PY II Example 10 at `p = 2`, `F²`, one-sided `V = (0 … 2V]` | P8⁺ holds there at even exponents: PY prove `F²` diffusive with diagonal sites satisfying "ϕ^{(2j)}_{2w} ≠ 0 ≠ ϕ^{(2j−2)}_{2w}" (PY II §4 [O], quoted in P8 REPORT §7.2) | A discrepancy traced to the unit's site test or to Lemma U. A discrepancy traced to PY's construction is a literature finding, reported, and the unit continues. Scope: the site test reproduces PY's equivalences (2) and (3) of Example 10, and one explicit instance (one `j`, a small one-sided `V`) is checked; Example 10 is not re-proved. Whether L4⁺ specializes to Example 10 is reported, not voided |
 | C-G⁺ | Countercontrol | The native rule at G (`d = 1`), `V = {1} ⊂ H` | P8⁺ fails at G: every automorphism site `w` has `g^{(N)}_{w−1} ≠ 0` for every `N ≥ 1`, because supports fill whole parity intervals (P8 REPORT §1.2, which shows both `w ± 1`). Consistent with G not being diffusive (mover, A3-READ S3) | An argument of the report would also prove P8⁺ at G. The report names the step of L4⁺ that fails at G |
 | C-R | Countercontrol | T with `V = E` | No `N ≥ 1` has a nonempty `E`-separating set (Theorem R) | A site construction of the report would also yield an `E`-separating site, that is, it does not use the one-sidedness of `V` |
 | C-A | Countercontrol | Odd-`N` antidiagonal sites at T, `V ∋ e` with `e ∈ E` | Never `V`-separating (Theorem R case (a); O1) | The report uses such a site |
@@ -125,12 +134,12 @@ Before either verdict, the writer records:
 
 ## 6. Decision rule (first match)
 
-1. **VOID** if a control of §4 fails.
+1. **VOID** if a control of §4 fails, or if both PROVED-P8⁺ and NON-DIFFUSIVE (§7) are claimed: by Lemma U they are inconsistent, and the unit stops.
 2. **PROVED-P8⁺** if §2's conditions hold and the §5 pass is recorded. The verdict text states the status of each link of §2.
 3. **REFUTED-P8⁺** if (a) an explicit failure for every `K ≥ 1` is shown as §2 requires, or (b) the separate slot establishes non-diffusivity of `F` at T and Lemma U is PROVED; in case (b) the verdict text names the slot result as its source.
 4. **INCONCLUSIVE** otherwise, naming the first open step, and listing any partial refutation (for some `K` only) as a lemma result.
 
-Each verdict text states its consequence from §2 verbatim. REFUTED-P8⁺ and INCONCLUSIVE state that diffusivity and convergence to Haar are not rejected and that A3 remains undecided (row B), unless the separate slot decides otherwise there.
+Each verdict text states its consequence from §2 verbatim, for REFUTED-P8⁺ the text of the rule that fired. Under rule 3(a) and INCONCLUSIVE it states that diffusivity and convergence to Haar are not rejected and that A3 remains undecided (row B). Under rule 3(b) it states the rule 3(b) text of §2.
 
 ## 7. Separate slot: convergence or non-convergence established independently of P8⁺
 
@@ -157,7 +166,8 @@ Following the owner's instruction, any such result is reported in its own sectio
 ## 10. Disclosure
 
 - No expectation is held on the outcome.
-- Known in advance, from P8's accepted results: O1 to O6. In particular, the literal P8 fails at T for a local reason (Theorem R), and the only one of its four cases that binds every one-sided family is case (a).
+- Known in advance: O1 to O6, with O1 and O2 as plan derivations to be re-derived. The literal P8 fails at T for a local reason (Theorem R). For `V ⊇ E⁺`, cases (a) and (b) exclude every odd `N`, so any PROVED route needs even `K`; no `K` is preselected.
+- Disclosed finite-range observations, not evidence (§A.22) and not enumeration under this unit: the reviewer of rev 0 reports that `E⁺`-separating sites at `d = 3` occur only at `N ≡ 0 (mod 4)` for `N ≤ 32`. Their absence at `N ≡ 2 (mod 4)` is an unproved finite-range observation. The drafting agent's unreviewed hand checks found no `E⁺`-separating site at `N = 3` (consistent with O1) and found `w = −e_1 + 2e_2` to be `E⁺`-separating at `N = 4`: a case (c) site with `e = −e_1 ∈ −E⁺`, `m = e_2 ∈ S_2` and `m + e = e_2 − e_1 ∉ S_1 ∪ S_3`, consistent with O2 and with the reviewer's observation. Execution re-checks them before any use.
 - The P8 report found the anticipated distinguishing property (sparsity, `6^k` against about `8^k`) irrelevant to the obstruction (P8 REPORT §7.4). Sparsity is not assumed to help here either (§A.22).
 - What P8⁺ leaves open even if PROVED: as P8 PLAN §9 records, it bears on PY's sufficient condition only, not on full-sequence convergence or on other rules.
 
@@ -194,9 +204,11 @@ P8's branch `research/p8-914-20261130` (PR #1675) is not on `main` at the base. 
 | P8 PLAN §2, §9, §10 at `ab365e20` | Consequence links 2 and 3; the slot's NON-DIFFUSIVE and NON-HAAR-LIMIT-POINTS forms; §11 | Support off `main` for the stated forms: a gap until #1675 lands |
 | P8 REPORT §2–§4 at `91165c7b` | L0–L3, L3′, Lemma N, Theorem R, L5, cited as proved | Support off `main`: a gap until #1675 lands |
 | P8 REPORT §1 at `91165c7b` | Reused green controls | Support off `main`: a gap until #1675 lands |
-| P8 REPORT §1.2, §7.2, §8 at `91165c7b` | Known answers of C-G⁺, C-EX10⁺, C-R, C-A, C-W3; obstacles O1–O4 | Support off `main`: a gap until #1675 lands |
+| P8 REPORT §1.2, §7.2, §8 at `91165c7b` | Known answers of C-G⁺, C-EX10⁺, C-R, C-A, C-W3; obstacles O1–O4 (O1 and O2 cite Theorem R's cases and L3′ as inputs) | Support off `main`: a gap until #1675 lands |
 | P8 REPORT §7.3, §7.4 at `91165c7b` | The motivation for Lemma U; disclosure | Provenance: Lemma U is reproduced in full from PY II, and the disclosure uses no content as support |
-| A3-READ at `9ee5726e` | H1, H2 in link 2; the mover at G in C-G⁺ | Support off `main` for link 2: a gap until it lands, and link 2 is not stated as established before then. Provenance for C-G⁺, whose known answer rests on P8 REPORT §1.2 |
+| P8 REPORT §1.6 at `91165c7b` | H1, H2 in link 2 | Support off `main`: a gap until #1675 lands, and link 2 is not stated as established before then |
+| A3-READ at `9ee5726e` | Origin of H1, H2 and of the mover at G in C-G⁺ | Provenance: link 2 rests on P8 REPORT §1.6's re-read, and C-G⁺'s known answer on P8 REPORT §1.2 |
 | RECFORM-2 REPORT at `6796a9c3` | Link 3 (Q-B, SF-3) | Provenance for the consequence; a gap until it lands |
 | #914 c.7280723092, c.7280089613, c.7277927374, c.7280802292, and the record of the owner's outcome definitions | Authority, outcome definitions, E-ENUM status, MIX-PHYS dependence | Provenance of authority |
+| Review of rev 0 at `6c8c2a28`, including the reviewer's derivations and finite-range observation | Rev 1 changes; O1, O2; §10 disclosure | Provenance: O1 and O2 are re-derived in execution, and the observation is disclosed, not used |
 | Pivato–Yassawi II, arXiv:math/0108083 | Definitions, Prop. 8 and its proof, Theorem 3, Example 10, reduction (b) | External; support |
