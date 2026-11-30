@@ -2,7 +2,7 @@
 
 **Accountable issues.** [#1211][i1211], and [#914][i914] through endpoint F2. **Guiding pull request.** [#1681][pr].
 
-**Landing basis.** AGENTS.md §A.46 item 8. Preserve the scoped paper result with its evidence review, plan, amendment, checkpoints and history. This unit decides three things: which assembly of named assumptions closes the chain from the substratum to each quantum structure, and at which interface; what category each assumption falls in; and what the reduction stage shows about each. The unit lands only after AOP-INTERFACE-2 (#1682), COMPLEX-PHYS (#1683) and APPROX-2 (#1686), on which its deciding links rest. [CK-4][ck4]
+**Landing basis.** AGENTS.md §A.46 item 8. Preserve the scoped paper result with its evidence review, plan, amendment, checkpoints and history. This unit decides three things: which assembly of named assumptions closes the chain from the substratum to each quantum structure, and at which interface; what category each assumption falls in; and what the reduction stage shows about each. Its deciding links rest on AOP-INTERFACE-2 (#1682), COMPLEX-PHYS (#1683) and APPROX-2 (#1686), all three on `main` before it lands. [CK-4][ck4]
 
 **Goal link (§A.47).** #1211 (Foundational), the forward bridge from the substratum to quantum mechanics, and through it #914 endpoint F2, as frozen in PLAN.
 
@@ -88,14 +88,14 @@ The open obligations keep their own gates. No successor investigation is authori
 
 ## Dependency trace (§A.42 item 8)
 
-The drafting snapshot is `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `main` at `1430568f7b85d3fc5ffa0fb83502103bb9bc2e0d` merges into the branch without conflict and adds only this directory.
+The drafting snapshot is `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `main` at `c0a90cc8ec8b53693e916fc2fad6a83e2c781560` merges into the branch without conflict and adds only this directory.
 
 | Reference | Claim it accompanies | Landing classification |
 | --- | --- | --- |
 | Kernel identifiers, Main lines and the records on `main` cited in EVIDENCE §2 | Controls, E links, countermodels, U entries | Support on `main`. BSM-1, LIFT, LAW-LIFT and COMPLEX-CARRIER-1 are used at U*, as their own standing requires. |
-| AOP-INTERFACE-2 `2b19aad19f3856c5d806ebcc952636399799a1eb` (PR #1682) | L5, L6, L10; FP-4's owned outcome; R5′, MEAS-MIX; Q-RED R-2, R-3 | Support off `main`: a gap for any established claim (CK-4 §11). Once #1682 lands, it is support on `main`. |
-| COMPLEX-PHYS `b5cd7e721ba0913ba165770b564e3ecd6688b3a8` (PR #1683) | L13, H-PF; Σ_EOBS | Support off `main`, as above. Once #1683 lands, it is support on `main`. |
-| APPROX-2 `4d8a7126b84d255b5b526bbaf2374f90f6190be0` (PR #1686) | L20 at I-2; IQ-KIN; AW-APX2-2, AW-APX2-5 | Support off `main`, as above. Once #1686 lands, it is support on `main`. |
+| AOP-INTERFACE-2 `2b19aad19f3856c5d806ebcc952636399799a1eb` (PR #1682) | L5, L6, L10; FP-4's owned outcome; R5′, MEAS-MIX; Q-RED R-2, R-3 | Support on `main`, landed by merge `cde70b0891714a030b7cef2cf91431ac7b6e9be8` (#1682). Its accepted files on `main` are identical to those at `2b19aad1`; the landing adds only PRESERVATION.md and REVIEWS.md. |
+| COMPLEX-PHYS `b5cd7e721ba0913ba165770b564e3ecd6688b3a8` (PR #1683) | L13, H-PF; Σ_EOBS | Support on `main`, landed by merge `7723a1f4103cc91f074f129cf2e2646c3891cb5c` (#1683; unit head `bad78196`). Its accepted files on `main` are identical to those at `b5cd7e72`; the landing adds only PRESERVATION.md and REVIEWS.md. |
+| APPROX-2 `4d8a7126b84d255b5b526bbaf2374f90f6190be0` (PR #1686) | L20 at I-2; IQ-KIN; AW-APX2-2, AW-APX2-5 | Support on `main`, landed by merge `c0a90cc8ec8b53693e916fc2fad6a83e2c781560` (#1686; unit head `6769d3e7`). Its accepted files on `main` are identical to those at `4d8a7126`; the landing adds only PRESERVATION.md and REVIEWS.md. |
 | APPROX-2 plan rev1.1 `c89853f3f5ab0b4c2f3b60a66afffe89998c9c9d` | PLAN §1's I-2 definition; the I-APPROX mapping | Provenance; PLAN states the definition in full. |
 | FACT-PHYS `a919890e` | L9's (viii) entry (Lemma A only); PT-8 | Support at U* only. |
 | AOP-KIN `442fca84` (PR #1678) | Plan-time categories of L9, L11 and L12 | Support at U* only. It stays at U* once it lands, since its own record states that verification is outstanding. |
@@ -109,7 +109,7 @@ The drafting snapshot is `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `main` at `
 | Owner records on #914 and #1211 | Authorization, rulings, acceptance | Provenance of authority. |
 | [Draft PR #1681][pr] | Review history | Provenance of model review; the texts are in REVIEWS.md. |
 
-The deciding links stay off `main` until the three siblings land, so this unit lands only after them. Their landing does not change the verdict, which stays "GAP, PROVISIONAL-ON-INPUTS" as recorded:
+The three siblings landed before this unit, so its deciding links are on `main`. Their landing does not change the verdict, which stays "GAP, PROVISIONAL-ON-INPUTS" as recorded:
 - each sibling's own record states that independent verification is outstanding, so under PLAN §2 its content supports only U*;
 - U* is never upgraded by citation.
 
