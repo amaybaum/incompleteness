@@ -2,7 +2,7 @@
 
 ## Standing
 
-- **What this is.** The execution report of the accepted plan rev 1.1 (`PLAN.md` and `EVIDENCE.md` at commit `b60cfea07e7a3137d8b2af8b6ef133aaedcb8eef`, branch `research/cap-phys-914-20261130`). Model-written. Revision 1 answers the independent result review of commit `e8c76343` (verdict REVISE: RV1 to RV4, nits N-a to N-d). Revision 2 answers the review of revision 1 at `7c3ce4b9` (verdict REVISE: D1, D2 and one nit). Every changed label, score and verdict line is recorded with its original value in B5. Paper-only: reading of Main and the kernel statements it cites, literature read at the levels stated in B2, and derivations on paper in B4. No computation, enumeration, simulation or Lean build was run. No manuscript, census, registry or Issue is changed, and no premise is adopted.
+- **What this is.** The execution report of the accepted plan rev 1.1 (`PLAN.md` and `EVIDENCE.md` at commit `b60cfea07e7a3137d8b2af8b6ef133aaedcb8eef`, branch `research/cap-phys-914-20261130`). Model-written. Revision 1 answers the independent result review of commit `e8c76343` (verdict REVISE: RV1 to RV4, nits N-a to N-d). Revision 2 answers the review of revision 1 at `7c3ce4b9` (verdict REVISE: D1, D2 and one nit). Revision 2.1 applies the three nits of the review of `f4854db4`. Every changed label, score and verdict line is recorded with its original value in B5. Paper-only: reading of Main and the kernel statements it cites, literature read at the levels stated in B2, and derivations on paper in B4. No computation, enumeration, simulation or Lean build was run. No manuscript, census, registry or Issue is changed, and no premise is adopted.
 - **Authorization to execute.** Owner `amaybaum`, 2026-11-30T14:55:26Z, recorded at #914 comment 7282165377 (item 5, quoting the decision text of 2026-11-30T14:48:35Z): "Approve execution under accepted plan `b60cfea0`." Lane 4 of five. Writer: Claude.
 - **Pin.** `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c`. Line numbers are at this commit.
 - **Structure.** Part A is checkpoint CK-1 (PLAN §2, §13): the answer to Q-O3, the fixed tolerance, the requirement map and $F^*$. Part B is Stages 2 to 4. Part A is committed before Part B.
@@ -214,7 +214,7 @@ which is finite by P1.3.
 | R5 K-IND at $\delta = 0$ | "yes, degenerate" | vacuous | $|\mathcal C_V(0)| = 1$ cannot serve $|\mathcal C_V| \ge 2$ (N-c) |
 | B7 SK-4 for R1 | "No supremum is used for K-IND" | P1.1 and P1.2 are suprema over $\mathcal R_T$ | RV1 |
 | Empirical column of B1 (rev 2 record) | not stated | assigned for every premise in revision 1 | PLAN §5 asks for three levels. The labels are new assignments, not corrections. P4.1 is newly empirical SUPPORTED; this affects no yield and no verdict |
-| Empirical column of B3 (rev 2) | not stated | assigned by the weakest-premise rule of B3 | PLAN §5 asks for three levels per route. R3, R6 and R6-S receive empirical OPEN, which is recorded among the OPEN items of B8 |
+| Empirical column of B3 (rev 2) | not stated | assigned by the weakest-premise rule of B3 | PLAN §5 asks for three levels per route. R3, R6 and R6-S receive empirical OPEN, printed beside the B8 lines (rev 2.1); route-level empirical labels do not feed the decision rule |
 | Default verdict line | L2 INDIVIDUAL-ONLY (original); L3 NOT-JUSTIFIED (rev 1) | L4 INCONCLUSIVE (rev 2) | Revision 1 replaced L2 because of the corrected labels of P1.1, P1.2 and P1.3a. Revision 2 replaced L3 because revision 1's L3 rested on a capping reading of "decided" that PLAN §9 does not contain and that was chosen after the scores (D1). Under the plan's text, OPEN entries remain, so L3 does not hold |
 | Alternative verdict line (Q-O1 not counting AMB-Q) | L3 NOT-JUSTIFIED (original and rev 1) | L4 INCONCLUSIVE (rev 2) | OPEN entries remain on counted routes (D1) |
 
@@ -259,9 +259,9 @@ A further check on R1 alone: OI proposes that quantum mechanics is the effective
 > - OPEN items that blocked L1 to L3:
 >   - R1-B: K-OCC, K-IND at $\delta = 0$ and $\delta^*$, U-T and U-P yields, and its mathematical label. Bekenstein's bound was not read first-hand, and the step from entropy to a count of distinguishable states is not derived.
 >   - The K-OCC entries of R3, R6 and R6-S.
->   - The empirical labels of R3, R6 and R6-S.
 
 Facts beside the line (not part of the rule):
+- The empirical labels of R3, R6 and R6-S are OPEN (B3). Route-level empirical labels do not feed the decision rule.
 - Every route that yields K-IND(0) mathematically has physical ABSENT (R0, R4-0, from P0.2) or PROVISIONAL (R1, R1-T, R4-1, from P1.1, P1.2 and P1.3a).
 - R1-B's physical PROVISIONAL comes from P1.1 and P1.2, not from the unread source.
 - R5 is vacuous at $\delta = 0$ and PROVISIONAL at $\delta^*$.
@@ -272,11 +272,16 @@ Facts beside the line (not part of the rule):
 
 **Under Q-O1's alternative answer (imported AMB-Q not counted):**
 
-> **L4 INCONCLUSIVE.** No route justifies K-IND(0), and OPEN items remain on counted routes, so L3 does not hold.
-> - Not counted (AMB-Q): R1, R1-T, R1-B, R2, R4-1. R1-B's OPEN entries therefore do not block here.
-> - OPEN items that blocked L1 to L3: the K-OCC entries and the empirical labels of R3, R6 and R6-S.
+> **L4 INCONCLUSIVE.** No route justifies K-IND(0), and OPEN items remain, so L3 does not hold.
+> - Not counted (AMB-Q): R1, R1-T, R1-B, R2, R4-1. "Not counted" governs only whether a route's support counts toward justification; R1-B is still a route, and its OPEN entries block here as under the default.
+> - OPEN items that blocked L1 to L3:
+>   - R1-B: K-OCC, K-IND at $\delta = 0$ and $\delta^*$, U-T and U-P yields, and its mathematical label.
+>   - The K-OCC entries of R3, R6 and R6-S.
+
+Apart from R1-B, this line's L4 rests on the K-OCC entries counting toward decidedness. The plan's text does not settle this; §6's "(and K-OCC, always)" supports the inclusive reading the report adopts, which gives the weaker verdict.
 
 Facts beside the line (not part of the rule):
+- The empirical labels of R3, R6 and R6-S are OPEN (B3). Route-level empirical labels do not feed the decision rule.
 - ABSENT: R0, R4-0.
 - PROVISIONAL: R5 (vacuous at $\delta = 0$).
 - No K-IND: R3, R4, R6, R6-S.
