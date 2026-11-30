@@ -2728,6 +2728,38 @@ there gives agreement of the \(k\)-step images on \(N^1(R)\), and the
 \(i\) in a graph \(\Gamma\), every site of \(N^k(R)\) lies within
 \(\Gamma\)-distance \(k\) of \(R\), by the same induction.
 
+\emph{Remark (selection of the identification).} The product form above
+is an identification: a bijection \(\beta: S\to\prod_{i\in V}S_i\) of a
+given shape (the family \((S_i)_{i\in V}\), \(|V|\ge2\)), in whose
+coordinates the dynamics is \(\beta\varphi\beta^{-1}\) and from which
+\(G_\varphi\) is read. Let \(G_{\rm rel}\) be the group of bijections of
+\(\prod_{i\in V}S_i\) that apply a bijection within each factor and
+permute factors of equal size, and call \(\beta\) and \(\gamma\)
+equivalent when \(\gamma=g\beta\) with \(g\in G_{\rm rel}\); every
+\(g\in G_{\rm rel}\) makes each output component a function of exactly
+one input component. Let \(\mu\) be a law on \(S\) with
+\(\varphi_*\mu=\mu\), and let \(K\) be a criterion on identifications
+whose value at \(\beta\) depends only on the shape, on
+\(\beta\varphi\beta^{-1}\) and on \(\beta_*\mu\). Then
+\(K(\beta\varphi)=K(\beta)\), since
+\((\beta\varphi)\varphi(\beta\varphi)^{-1}=\beta\varphi\beta^{-1}\) and
+\((\beta\varphi)_*\mu=\beta_*\varphi_*\mu=\beta_*\mu\). Since
+\(\beta\varphi=(\beta\varphi\beta^{-1})\beta\), \(\beta\varphi\) is
+equivalent to \(\beta\) exactly when
+\(\beta\varphi\beta^{-1}\in G_{\rm rel}\), which fails whenever
+\(\varphi\) couples two sites in \(\beta\), that is, whenever some
+component of \(\beta\varphi\beta^{-1}\) depends on two distinct
+components. Any selection made from the values of \(K\) (its minimizers,
+or the identifications meeting a threshold) therefore contains, with
+each identification in which \(\varphi\) couples two sites, an
+inequivalent one, and no such criterion singles out, up to this
+equivalence, an identification in which \(\varphi\) couples sites. The
+statement is confined to this class of criteria and this equivalence:
+equivalence up to \(G_{\rm rel}\) and powers of \(\varphi\), laws that
+\(\varphi\) does not leave invariant, a partition given by an observer,
+and other selection data lie outside it, and whether any of them selects
+the identification is open.
+
 The causal-cone statement is pointwise in the pre-setting microstate. It
 must be distinguished from \textbf{operational setting screening}. In a
 closed deterministic universe the setting generators may be
@@ -5607,30 +5639,34 @@ spatial constitution, which the characterization theorem of §3.4 does
 not use: (viii) site factorization --- the configuration space is
 identified with a product of local configuration spaces over a set of
 sites; given that identification the dynamics determines its coupling
-graph, the dynamics alone has not been shown to select the
-identification, and the coupling graph, its causal cone and the regions
-of §3.3 and §4.6 are read relative to it; (ix) bounded coupling degree
-(A3), as one degree bound across the family of finite representatives
---- at a single finite lattice the bound holds automatically, so the
-item has content only in family form, where it gives the cone of §3.3
-bounded growth and is used by §4.6; (x) the nearest-neighbour range ---
-on the reference vacuum/uniform state class the coupling graph
-\(G_\varphi^{\rm ref}\) of §3.3 is the simple-cubic graph --- on which
-the form of the wave rule, its dispersion and the six-link carrier of
-the companion construction rest, and which the cone of §3.3 does not
-require; (xi) center independence (A4), in two clauses: the update
-commutes with lattice translations up to gauge, and the update at a site
-contains no explicit copy of that site's present value; (xii) background
-independence (A6), covariance of the dynamics under site-dependent
-internal-index transformations with the link coupling transformed
-alongside, which in the form formalized imposes no restriction on the
-rule and fixes the interface through which the gauge symmetry is read
-locally; and, for the continuous path of \(*\)-automorphisms from the
-identity to the update in §3.2 and §3.4, (xiii) the second-order form of
-the update, a posit of the selected lattice model, not derived and not
-an axiom of OI: each site of (viii) carries a previous and a current
-value in a finite abelian group, and one step is
-\(x(t+1) = F(x(t)) - x(t-1)\), in phase-space form
+graph, and the coupling graph, its causal cone and the regions of §3.3
+and §4.6 are read relative to it, while no criterion depending only on
+the identification's shape, the coordinate form of the dynamics and the
+pushforward of a \(\varphi\)-invariant law singles out, up to
+relabelling within factors and permutation of factors, an identification
+in which the dynamics couples two sites (§3.3, Remark (selection of the
+identification)), and selection by other data is open; (ix) bounded
+coupling degree (A3), as one degree bound across the family of finite
+representatives --- at a single finite lattice the bound holds
+automatically, so the item has content only in family form, where it
+gives the cone of §3.3 bounded growth and is used by §4.6; (x) the
+nearest-neighbour range --- on the reference vacuum/uniform state class
+the coupling graph \(G_\varphi^{\rm ref}\) of §3.3 is the simple-cubic
+graph --- on which the form of the wave rule, its dispersion and the
+six-link carrier of the companion construction rest, and which the cone
+of §3.3 does not require; (xi) center independence (A4), in two clauses:
+the update commutes with lattice translations up to gauge, and the
+update at a site contains no explicit copy of that site's present value;
+(xii) background independence (A6), covariance of the dynamics under
+site-dependent internal-index transformations with the link coupling
+transformed alongside, which in the form formalized imposes no
+restriction on the rule and fixes the interface through which the gauge
+symmetry is read locally; and, for the continuous path of
+\(*\)-automorphisms from the identity to the update in §3.2 and §3.4,
+(xiii) the second-order form of the update, a posit of the selected
+lattice model, not derived and not an axiom of OI: each site of (viii)
+carries a previous and a current value in a finite abelian group, and
+one step is \(x(t+1) = F(x(t)) - x(t-1)\), in phase-space form
 \((x(t-1), x(t)) \mapsto (x(t), F(x(t)) - x(t-1))\), with each \(F_i\)
 reading the current values at finitely many sites and each site read by
 finitely many \(F_i\) (kernel: \texttt{ruleDynamics} in
@@ -6342,4 +6378,4 @@ of probabilities, probability on trajectories, and the
 stochastic-quantum correspondence,'' arXiv:2602.23491v1 (2026).
 
 \end{document}
-% source-sha256: 2b6fd8f67a964ee1abd20a5431b3e1eb25eb66d021b6894cbb4bf14ee1cab3ae
+% source-sha256: 3f7ddac63e787c13750f1c3bb43612f19aff99e74635da0552cf2cb509b0d0e2
