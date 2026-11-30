@@ -6,6 +6,8 @@
   `1548ba5aa1a884462815c5ce22971410a559f469721640ca3d394786adee230a`). Drafting snapshot `D`: `main` at `c5f36e50`.
 - Revision 1: answers the independent result review of `c670a0f7` (REVISE: R1–R3 and nits 1–7); the verdict
   line, the physical level, Q-T, Q-REC-2 and Proposition R are unchanged.
+- Revision 2: answers the delta check of `28757ff3` (R4): E-int-S's G-3 cell depends on the complement's law;
+  G-3 stays CONTESTED, and Q-T under E-int is stated for finite carriers and for S-inf.
 - Execution authorized by the owner's decision of 2026-11-30T14:48:35Z, confirmed at 14:55:26Z and recorded at
   #1059 c.7282171743 (`amaybaum`, 2026-11-30T14:56:28Z), quoted:
   "Approve execution under accepted plan 0680073b. The central objective remains identifying a physically
@@ -44,7 +46,8 @@ bound otherwise); U-C
 1); U-D2 (non-doubly-stochastic kernels). Decided subclasses are UNIVERSAL (§3).
 
 Printed beside the line (plan §9):
-- **Q-T: T-FAIL** under both readings (E-int: FC-1, FC-4; E-ext: FC-1, FC-4, FC-5), as disclosed in advance (§5).
+- **Q-T: T-FAIL** under both readings (E-int: FC-1, FC-4 on finite carriers, FC-1, FC-4, FC-5 on S-inf;
+  E-ext: FC-1, FC-4, FC-5), as disclosed in advance (§5).
 - **RC-3 fires**: G-2, G-3 and G-5 are CONTESTED (§1). Had every core class been UNIVERSAL, line 3 would apply.
 - **Q-REC-2: DISJOINT-EPOCHS**; **Q-REC-3: ONE-LAW-PLUS-CONDITION** under the two-sided reading, and under
   the forward-only reading only with the time-oriented boundary condition counted as an input (§6).
@@ -72,7 +75,7 @@ plan §2.3.
 | M1s strict stochastic stability | IND-UNLINKED: present | IND-UNLINKED: all (periphery) | IND-UNLINKED: all (periphery) | IND-UNLINKED: all (periphery) | IND-UNLINKED: full list incl. NC-Z (periphery) | IND-UNLINKED: O1 | IND-UNLINKED: weak |
 | M1g generic stochastic stability | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | **NOT-INDEPENDENT** (I-4) | IND-UNLINKED: O1 | IND-UNLINKED: weak |
 | M2 outside environment (E-ext) | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING |
-| M3 E-int-S (spatial complement) | LINKED only under H-cmp (circular): present at `∂R` | **LINKED**: boundary-localized (periphery) | **LINKED**: not fresh (periphery) | **LINKED**: additive | LINKED only under H-cmp (circular): state-independent displacement (core) | NOT-SELECTING | NOT-SELECTING |
+| M3 E-int-S (spatial complement) | LINKED only under H-cmp (circular): present at `∂R` | **LINKED**: boundary-localized (periphery) | law-dependent (not fresh on finite carriers; fresh under a Haar complement on S-inf): NOT-SELECTING | **LINKED**: additive | LINKED only under H-cmp (circular): state-independent displacement (core) | NOT-SELECTING | NOT-SELECTING |
 | M3 E-int-H (per-site hidden) | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | IND-UNLINKED: additive | IND-UNLINKED: state-independent (core) | NOT-SELECTING | NOT-SELECTING |
 | M4 unresolved degrees of freedom | IND-UNLINKED: present (description level) | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING |
 | M5 entropy increase | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT |
@@ -95,15 +98,22 @@ plan §2.3.
   `B y = αS_{R,R^c}u_{R^c}`, a linear map supported on the sites of `R` adjacent to `R^c` (nearest-neighbour
   coupling, ledger (x)). So: present (G-1, under H-cmp below); additive and state-independent (G-4; G-5 under
   H-cmp; from A5, ledger (vii)); zero on the interior of `R`, so `ζ̂(a) = 1` for every `a` supported in the
-  interior (G-2: boundary-localized, outside all seven classes, periphery); and not fresh, because `u_{R^c}` at
-  tick `t` depends on `u_R` at tick `t − 1` through the same rule (G-3: periphery). It fixes neither G-6 nor G-7.
+  interior (G-2: boundary-localized, outside all seven classes, periphery). Freshness (G-3) depends on the
+  complement's law (review R4): `u_{R^c}` at tick `t` is a function of `R`'s past, but G-3 concerns statistical
+  dependence. On a finite closed carrier freshness fails no later than recurrence (BSM-1, H-IND). On S-inf
+  under a Haar complement it can hold: for `d = 1`, `q = 2`, `α = 1`, `R = {i ≤ 0}`, the influence on site 0
+  at tick `t` is `u_1(t)`, which as a function of the tick-0 state contains `u_{1+t}(0)` with coefficient
+  `α^t = 1` (a unique extremal path), while `R`'s past and the earlier influences depend only on tick-0 sites
+  `≤ t`; so under Haar the influence sequence is i.i.d. uniform and independent of `R`'s past. The same
+  extremal-site argument applies to a half-space in any `d`. E-int-S therefore selects no G-3 value
+  independently of the law: NOT-SELECTING. It fixes neither G-6 nor G-7.
   **Condition H-cmp (review R3).** The complement exerts an influence (G-1) and moves every state of the
   boundary sites (G-5) only if the law of `u_{R^c}` near `∂R` is not a point mass. That law is the unselected
   substratum law, the circularity plan §12 names; under `δ₀` there is no influence. The G-1 and G-5 cells
   therefore hold only under H-cmp, and a derivation that needs the unselected law as a premise ranks as
-  INDEPENDENT-UNLINKED in the score order. The additive form (G-4), the boundary localization (G-2) and the
-  lack of freshness (G-3; under any law with an influence, `u_{R^c}` depends on the past of `R`) do not depend
-  on the complement's law.
+  INDEPENDENT-UNLINKED in the score order. The additive form (G-4) and the boundary localization (G-2, from
+  the structural support of `S_{R,R^c}`) do not depend on the complement's law; freshness (G-3) does, as
+  stated above.
 - **M3, E-int-H** [P-here]. Bulk per-site noise needs a hidden degree of freedom at each site, which the
   selected two-slice rule does not have; adding it is a Layer-0 change. A linear coupling would be additive
   (G-4, G-5) but no derivation exists on `main` (UNLINKED). Freshness is not selected: a per-site hidden sector
@@ -123,7 +133,7 @@ plan §2.3.
 |---|---|---|---|
 | G-1 | IND-UNLINKED (M1s, M1g, M2, M4; E-int-S under H-cmp) | — | PROVISIONAL |
 | G-2 | none | LINKED (E-int-S), IND-UNLINKED (M1s) | **CONTESTED: ABSENT** |
-| G-3 | none | LINKED (E-int-S), IND-UNLINKED (M1s) | **CONTESTED: ABSENT** |
+| G-3 | none (E-int-S is law-dependent: NOT-SELECTING) | IND-UNLINKED (M1s) | **CONTESTED: ABSENT** |
 | G-4 | LINKED (E-int-S) | IND-UNLINKED (M1s) | SUPPORTED, conditional on A5 |
 | G-5 | IND-UNLINKED (E-int-S under H-cmp; E-int-H) | IND-UNLINKED (M1s) | **CONTESTED: ABSENT** (no strictly higher core-only score) |
 | G-6 | IND-UNLINKED (M1s, M1g) | — | PROVISIONAL |
@@ -134,8 +144,9 @@ G-1 to G-6 are load-bearing (§3: K-ZERO, K-SC, K-FRZ, K-MUL and K-RST, O2). The
 inherits that condition.
 
 **The physical finding.** The one candidate that is linked to the substratum's own rule, its own complement,
-supplies exactly the periphery values for G-2 and G-3: boundary-localized noise with memory. The substratum
-does not supply H-P4's noise to its own bulk. The features that make H-P4 select (decorrelation in space and
+supplies boundary-localized noise (G-2, a periphery value); its freshness depends on the complement's law
+(fresh under a Haar complement on S-inf; not fresh on finite carriers, BSM-1). The substratum does not supply
+H-P4's noise to its own bulk. The features that make H-P4 select (decorrelation in space and
 time) have no independent physical motivation in the list.
 
 ## 2. Controls (all evaluated before any verdict)
@@ -328,16 +339,18 @@ with these bounds.** Product starts (H-PH) are CONDITIONAL-ON-DIFFUSIVITY and ar
     derivation (E-int-S) fixes boundary-localized noise, but it is a [P-here] derivation, not a record on
     `main`. **Fails** under both readings.
   - FC-5: the verdict differs between fresh and frozen noise (K-FRZ).
-    - Under E-int, the record (BSM-1's finite-carrier failure of H-IND; §1, E-int-S is LINKED to "not fresh")
-      fixes the value to non-fresh, where no selection is established.
+    - Under E-int on finite carriers, the record (BSM-1's finite-carrier failure of H-IND) fixes the value
+      to non-fresh, where no selection is established.
+    - Under E-int on S-inf, no record fixes it; freshness depends on the complement's law (§1). **Fails.**
     - Under E-ext, no record fixes it. **Fails.**
   - FC-1: the verdict differs between NC-A and NC-Z.
     - Under E-int, A5 (ledger (vii), on `main`) with the rule's coupling gives "additive", but that coupling
       form is the [P-here] derivation of §1, not a record on `main`; it is treated like FC-4.
     - Under E-ext, FC-1 is free. **Fails** under both readings.
 
-**Q-T = T-FAIL**: under E-int, T-FAIL(FC-1, FC-4), with FC-5 fixed by record to a non-selecting value; under
-E-ext, T-FAIL(FC-1, FC-4, FC-5). This matches §4.5's disclosure.
+**Q-T = T-FAIL**: under E-int on finite carriers, T-FAIL(FC-1, FC-4), with FC-5 fixed by record to a
+non-selecting value; under E-int on S-inf, T-FAIL(FC-1, FC-4, FC-5); under E-ext, T-FAIL(FC-1, FC-4, FC-5).
+This matches §4.5's disclosure.
 
 ## 6. Typicality and records (Q-REC), and Q-ED
 
@@ -448,8 +461,9 @@ E-ext, T-FAIL(FC-1, FC-4, FC-5). This matches §4.5's disclosure.
   Fourier damping along `M`-orbits: one source again, the carrier's group structure (BSM-1 §9). At `q = 3`
   universality rests on `S_3` being affine, a small-alphabet fact.
 - **SUPPORTED for G-4.** It comes only from E-int-S, which is conditional on A5 (no physical support) and is
-  the very candidate that makes G-2 and G-3 periphery. Its G-1 and G-5 cells additionally need H-cmp, a
-  non-degenerate complement law, which is the unselected law itself (§1). None of this supports H-P4's
+  the very candidate that makes G-2 periphery. Its G-1 and G-5 cells additionally need H-cmp, a
+  non-degenerate complement law, which is the unselected law itself, and its G-3 value depends on that law
+  (§1). None of this supports H-P4's
   selecting features.
 - **IP-5 favourable.** Its content is Corollary C applied to non-stationary starts plus O-ACC2 S1. It is close
   to a restatement of Q-N1 (ELABORATING), and it says records are transient, not that any form.
@@ -476,8 +490,9 @@ both constrains H-P4 (T-FAIL settled; decided subclasses; NO-LIMIT controls) and
   `H × H` stationary (B1). Mixing does not exclude this at `d ≥ 2` (B2, Ledrappier type), and it is impossible
   at `d = 1`. Universality of P4 therefore turns on the noise satisfying no linear constraint, a property no
   listed motivation supplies.
-- **ELABORATING.** The substratum's own complement supplies only boundary-localized, non-fresh, additive noise
-  (§1, M3), so it cannot supply H-P4's bulk noise.
+- **ELABORATING.** The substratum's own complement supplies only boundary-localized additive noise, whose
+  freshness depends on the complement's law (fresh under a Haar complement on S-inf; not fresh on finite
+  carriers, BSM-1) (§1, M3), so it cannot supply H-P4's bulk noise.
 - **POSITIVE.**
   - NC-D1 is UNIVERSAL at `q = 3`, and on `β < 1` at every `q` (Lemma D).
   - Fresh-value Markov noise is UNIVERSAL (C1).
