@@ -174,6 +174,7 @@ These labels are the plan-time reading. Execution re-derives each one (Stage 1) 
 - **I-MIX** (MIX-PHYS, E6 MODIFICATION-NEEDED) and **I-A5** (A5-PHYS) bear on L1 only.
 - **I-APPROX mapping to I-2 link categories.** The mapping uses APPROX-2's first-match labels (its PLAN §6, rev1.1 at `c89853f3f5ab0b4c2f3b60a66afffe89998c9c9d`).
   - **ROBUST-SUPPORTED, ROBUST-PROVISIONAL and ROBUST-MODULO-IQ** supply (A) and (B), with (A) counted only together with (B). Their premises are carried as members, each re-tested under this plan's §2 import test and support scale. IQ members are carried as IQ.
+  - **A rate-scaling premise** (a physical constant that must shrink with ε, η(ε) → 0), admitted by APPROX-2's ROBUST-PROVISIONAL, does not meet I-2 as §1 defines it, since H's physical constants are held fixed there. It is carried as a named member, and the link holds at I-2 only modulo that member, which the label prints.
   - **ONE-DIRECTION with only (B)** leaves the link U.
     - Beside the label, the report prints a "(B)-only" result: the soundness statement, with its premises carried.
     - It states that whether any admissible realization meets the conditions is open.
