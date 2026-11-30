@@ -6,7 +6,7 @@
 - An independent non-author review accepts this exact plan before any argument. The report gets its own review, and merging needs a separate decision.
 - The unit runs no computation and searches no configurations; only hand-checkable algebra is used. It changes no Lean, manuscript, census or registry, and adopts no premise.
 - Base: `main` at `bfb66ac3`. The delta from `ebf4dcc3` is listed in `EVIDENCE.md`, Standing; it changes nothing this plan cites.
-- Rev 1 answers the review of rev 0 at `9ef7ad57` (REVISE, R1–R7, N1–N8); see `RESPONSE.md`.
+- Rev 2 answers the review of rev 0 at `9ef7ad57` (REVISE, R1–R7, N1–N8) and the targeted re-review of rev 1 at `ed0a3a71` (ACCEPT-WITH-NITS, three nits).
 
 **Goal link (§A.47).** The unit serves the O-ACC row of #914 (High, provisional) as the owner-authorized non-product successor. It bears on the [C: prior] exit, which the audit at c.6563978459 §6 item 2 assigns to O-RET's first tick as "O-RDY's question". It serves the owner's probability-law sourcing direction. It decides two things:
 - whether any law selected by the independence criterion fixed below gives the O-ACC previous-slice readout information beyond its address that product Haar does not;
@@ -62,20 +62,20 @@ Quantifiers are explicit, and each equivalence is split into its two directions 
 
 | ID | Statement | Provenance | Layer |
 |---|---|---|---|
-| S0 | ∀ μ ∈ Inv: VR-exact(μ) ⇒ VR-stat(μ). One direction only | New, elementary; generalizes the forward direction of O-ACC Prop. 2 | [P] |
-| S1⇐ | ∀ d, q, α, ∀ μ ∈ Inv: if `X ⫫ Y` under μ, then ¬VR-stat(μ), and O-ACC eq. (2) holds for every admissible readout | Finite counting case prior corpus (P2-G A′; audit H-cur zero; O-ACC Props. 1–3); new in this generality | [P], [O] conditional laws |
-| S1⇒ | ∀ d, q, α, ∀ μ ∈ Inv: if `X`, `Y` are dependent under μ, then VR-stat(μ), witnessed by a constant `J` and a two-valued cylinder `M`. Invariance moves the dependence of `(X, Y)` to `(Y, Z)` | New, elementary | [P], [O] π-λ |
-| T1 | A1, every `d`: ¬VR-stat | Prior corpus (O-ACC Prop. 3) | [P] on `main` |
-| T2 | ∀ admitted `L`, the A2 law as a whole: ¬VR-stat (by S1⇐; its slices are independent). The factor `q^{−k}` of eq. (1) holds at a supported `j` (⇐) if the sites of `V(j)` are distinct mod `L`, and (⇒) only if they are | First part from S1⇐; mod-`L` scope new; invariance prior corpus (R1-INF Lemma 1; NR-1 Prop. 4.3) | [P] |
+| S0 | ∀ μ ∈ Inv: VR-exact(μ) ⇒ VR-stat(μ). One direction only | New, elementary; generalizes the forward direction of O-ACC Prop. 2 | [P-here] |
+| S1⇐ | ∀ d, q, α, ∀ μ ∈ Inv: if `X ⫫ Y` under μ, then ¬VR-stat(μ), and O-ACC eq. (2) holds for every admissible readout | Finite counting case prior corpus (P2-G A′; audit H-cur zero; O-ACC Props. 1–3); new in this generality | [P-here], [O] conditional laws |
+| S1⇒ | ∀ d, q, α, ∀ μ ∈ Inv: if `X`, `Y` are dependent under μ, then VR-stat(μ), witnessed by a constant `J` and a two-valued cylinder `M`. Invariance moves the dependence of `(X, Y)` to `(Y, Z)` | New, elementary | [P-here], [O] π-λ |
+| T1 | A1, every `d`: ¬VR-stat | Prior corpus (O-ACC Prop. 3) | [P-main] |
+| T2 | ∀ admitted `L`, the A2 law as a whole: ¬VR-stat (by S1⇐; its slices are independent). The factor `q^{−k}` of eq. (1) holds at a supported `j` (⇐) if the sites of `V(j)` are distinct mod `L`, and (⇒) only if they are | First part from S1⇐; mod-`L` scope new; invariance prior corpus (R1-INF Lemma 1; NR-1 Prop. 4.3) | [P-here] |
 | T3 | A3 | Not decided: its identity needs C-ENV D1 (open) | open |
-| T4 | ∀ d ≥ 1, `q = 2`, `α = 1`, ∀ ε ∈ (0,1): product Haar is the unique stationary law of `N_ε ∘ φ`. So N selects only Haar, and ¬VR-stat holds for it | Prior-corpus argument (LAW-LIFT §5), stated for general `d` and re-derived | [P] |
-| G0 | At G: `a′_z = a_{z−1}`, `b′_z = b_{z+1}`; every `μ_{p_a,p_b} ∈ Inv`; each single-site marginal of `Y` is uniform; `μ_{1/2,1/2}` is product Haar | Prior corpus (R1-INF Prop. 6, unverified for premise use), re-derived | [P] |
-| G1⇐ | `(p_a,p_b) = (1/2,1/2)` ⇒ ¬VR-stat | From G0 and T1 | [P] |
-| G1⇒ | ∀ `(p_a,p_b) ∈ (0,1)² ∖ {(1/2,1/2)}`: VR-stat(μ_{p_a,p_b}), with an explicit readout and its posterior as a function of `(p_a,p_b)` | New | [P] |
-| G2 | ∀ `(p_a,p_b) ∈ (0,1)²`: ¬VR-exact(μ_{p_a,p_b}). This covers the finite-cylinder, previous-slice-addressed readouts of §1 | New | [P] |
-| G3 | ∀ `(p_a,p_b) ∈ (0,1)²`: the completed common σ-algebra `(σ(Y) ∨ 𝒩) ∩ (σ(Z) ∨ 𝒩)` is trivial. Equivalently, by O-P2G L2, no nontrivial function is exactly recovered from Borel current-slice readouts at `t` and `t+1` | New: O-P2G's open class (non-atomic, full support, singular to Haar), on one family | [P] |
+| T4 | ∀ d ≥ 1, `q = 2`, `α = 1`, ∀ ε ∈ (0,1): product Haar is the unique stationary law of `N_ε ∘ φ`. So N selects only Haar, and ¬VR-stat holds for it | Prior-corpus argument (LAW-LIFT §5), stated for general `d` and re-derived | [P-here] |
+| G0 | At G: `a′_z = a_{z−1}`, `b′_z = b_{z+1}`; every `μ_{p_a,p_b} ∈ Inv`; each single-site marginal of `Y` is uniform; `μ_{1/2,1/2}` is product Haar | Prior corpus (R1-INF Prop. 6, unverified for premise use), re-derived | [P-here] |
+| G1⇐ | `(p_a,p_b) = (1/2,1/2)` ⇒ ¬VR-stat | From G0 and T1 | [P-here] |
+| G1⇒ | ∀ `(p_a,p_b) ∈ (0,1)² ∖ {(1/2,1/2)}`: VR-stat(μ_{p_a,p_b}), with an explicit readout and its posterior as a function of `(p_a,p_b)` | New | [P-here] |
+| G2 | ∀ `(p_a,p_b) ∈ (0,1)²`: ¬VR-exact(μ_{p_a,p_b}). This covers the finite-cylinder, previous-slice-addressed readouts of §1 | New | [P-here] |
+| G3 | ∀ `(p_a,p_b) ∈ (0,1)²`: the completed common σ-algebra `(σ(Y) ∨ 𝒩) ∩ (σ(Z) ∨ 𝒩)` is trivial. Equivalently, by O-P2G L2, no nontrivial function is exactly recovered from Borel current-slice readouts at `t` and `t+1` | New: O-P2G's open class (non-atomic, full support, singular to Haar), on one family. At `(1/2,1/2)` the value is fixed by O-P2G D2 and D3 [P-main] (disclosed below) | [P-here] |
 | G4 | The probe against 𝒬 | FAILS, fixed now (§2): it is not listed; the free constraint set fails (S); and the tuning test fails | rule |
-| G5 | Every member of `𝒢` other than `(1/2,1/2)` | FINE-TUNED under N, from T4 at `d = 1` | [P] |
+| G5 | Every member of `𝒢` other than `(1/2,1/2)` | FINE-TUNED under N, from T4 at `d = 1` | [P-here] |
 
 **Relation to O-P2G.** VR-exact with a constant `J` is O-P2G's two-tick recovery restricted to finite-cylinder readouts at `t+1`.
 - **G2** also allows previous-slice addresses, so `(J, U)` is then not a single-slice readout.
@@ -89,6 +89,8 @@ Statements G2 and G3 have separate verdicts.
 - T2's ¬VR-stat (by S1⇐);
 - T4 for every `d`: the step `A(0,b) = (b,0)` does not depend on `d`;
 - G1⇒ as an existence claim. From G0, `b′_0 = Z_1 − Y_0 ~ Bern(p_b)` and `Y_0` is uniform, so `Y_0` and `Z_1` are dependent when `p_b ≠ 1/2`. Then `M = Y_0`, `J` constant and `U = Z_1` gives VR-stat. Likewise, `a′_0 = Z_0 − Y_1` gives VR-stat when `p_a ≠ 1/2`;
+- G0, and G1⇐, which follows from G0 and T1;
+- G3 at `(1/2,1/2)`: by G0 this member is product Haar, and O-P2G D2 and D3 on `main` fix the value (trivial completed common σ-algebra), since D3's instance I1 with `d = 1`, `𝔄 = ℤ/2` and unit coefficients is exactly G;
 - G4 and G5;
 - T1.
 
@@ -96,7 +98,8 @@ Statements G2 and G3 have separate verdicts.
 - A1 and A2 are null;
 - A3 is undecided;
 - the components of A2 are blocked by the component rule;
-- the probe fails 𝒬.
+- the probe fails 𝒬;
+- N selects only Haar (T4), and Haar is null (T1).
 
 The headline is therefore NO-SOURCED-RECORD unless a proof or a control fails. That finding follows from the criteria chosen. It is not evidence about whether some independently justified law with dependent consecutive slices exists (§A.22, §A.29).
 
@@ -104,11 +107,12 @@ The headline is therefore NO-SOURCED-RECORD unless a proof or a control fails. T
 - G1⇒'s explicit posterior;
 - T2's (⇒) mod-`L` scope;
 - G2;
-- G3.
+- G3 for `(p_a,p_b) ≠ (1/2,1/2)`.
 
 **Support layers.**
 - [K]: a kernel theorem on `main`. None is expected.
-- [P]: a paper argument in this unit, or a record on `main` with model review. LAW-LIFT and O-P2G are preserved on `main` under §A.46 item 8, with independent verification beyond model review outstanding. Every step from them that a verdict relies on is re-derived here (§A.46 item 7).
+- [P-here]: a paper argument written in this unit.
+- [P-main]: a paper record on `main` with model review. LAW-LIFT and O-P2G are preserved on `main` under §A.46 item 8, with independent verification beyond model review outstanding. Every step from them that a verdict relies on is re-derived here (§A.46 item 7).
 - [O]: a cited standard result, stated with its hypotheses: regular conditional laws, the π-λ theorem, characters and Haar measure on compact abelian groups, and Jaynes, Kari–Taati and Kifer as named.
 
 ## 4. Controls (each failure is VOID)
@@ -139,7 +143,7 @@ Every known answer comes from direct substitution, or from a record on `main`, a
 5. **PARTIAL** otherwise, listing each component's status and named step.
 
 Each statement's own verdict:
-- VERIFIED: a complete [P] proof, with every [O] item stated with its hypotheses.
+- VERIFIED: a complete [P-here] proof, with every [O] item stated with its hypotheses.
 - REFUTED: one instance meeting every hypothesis.
 - GAP otherwise, with the step named.
 

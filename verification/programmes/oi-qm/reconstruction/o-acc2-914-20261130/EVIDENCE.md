@@ -80,7 +80,7 @@ The choice of constraint set is the same freedom on which P2-MIN's (S) ruling tu
 | Record | Plan acceptance | Result review | Verification gap |
 |---|---|---|---|
 | LAW-LIFT (PRESERVATION) | Plan accepted at `ef90421b` | REJECT at `1d592bff` (text), then a targeted re-check ACCEPT-WITH-NITS, with nits applied at `ce537ac7` | "Independent mathematical verification beyond model review is outstanding for established-claim use" |
-| O-P2G (PRESERVATION `fc831860`) | Plan accepted at `9b3e6f2c` | ACCEPT at `cebc8364` | Same wording as LAW-LIFT |
+| O-P2G (PRESERVATION `fc831860`) | ACCEPT-WITH-NITS at `fbb742d1`, nits applied at `9b3e6f2c` | ACCEPT at `cebc8364` | Same wording as LAW-LIFT |
 
 Both records are [P] on `main` with model review. Under §A.46 item 7, the successor re-derives every step its verdicts rely on.
 
