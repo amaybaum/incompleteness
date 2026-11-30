@@ -1,8 +1,8 @@
-# FACT-PHYS under #914: evidence review for the plan (rev 1)
+# FACT-PHYS under #914: evidence review for the plan (rev 1.1)
 
 ## Status
 
-- **What this is.** The source reading behind PLAN.md (rev 1). rev 1 adds the consumers and kernel modules named by the independent review of rev 0 (commit `ace95e66`) and corrects the classification of two references in §6. Model-written, paper-only. It classifies nothing and contains no argument or result; where it lists components or consumers, that is a starting reading for Stage 1, not a classification.
+- **What this is.** The source reading behind PLAN.md (rev 1.1). rev 1.1 changes only the literature table's reference to the dropped bounded-range equivalence. rev 1 adds the consumers and kernel modules named by the independent review of rev 0 (commit `ace95e66`) and corrects the classification of two references in §6. Model-written, paper-only. It classifies nothing and contains no argument or result; where it lists components or consumers, that is a starting reading for Stage 1, not a classification.
 - **Pin.** `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Line numbers are at this commit.
 - **Method.** Corpus search of `papers/`, `book/`, `verification/` (including `lean-mathlib`) and `tools/` for "site factori", "(viii)", "product of local", "site set", "tensor product structure", "factorization", "identification", and for the external names of §5; reading of the hits listed below; reading of #914 comments 7279708462 and 7282543616, #903, and the description of the merged #851. No computation, build, edit or write.
 
@@ -117,7 +117,7 @@ Bibliographic details are from memory and are checked in Stage 3. Every item is 
 | M. Tegmark, "Consciousness as a state of matter," Chaos Solitons Fractals 76, 238 (2015) | States the factorization problem for a Hamiltonian and a state | AMB-Q | context |
 | L. Hardy, "Quantum theory from five reasonable axioms," arXiv:quant-ph/0101012 (2001); H. Barnum, A. Wilce, operational composition and local tomography (2011) | Composition of systems as a product of state spaces | AMB-Q / AMB-C | context (composition; not a scored candidate) |
 | R. Haag, D. Kastler, nets of local algebras (1964) | Region-indexed algebras with isotony and locality | AMB-Q | A-2 |
-| B. Schumacher, R. F. Werner, reversible quantum cellular automata (2004); D. Gross, V. Nesme, H. Vogts, R. F. Werner, index of one-dimensional QCA (2012); G. A. Hedlund, cellular automata as shift-commuting continuous maps (1969) | Locality-preserving reversible maps, their structure and equivalence | AMB-Q; AMB-C (mathematics) | I-1, E1 |
+| B. Schumacher, R. F. Werner, reversible quantum cellular automata (2004); D. Gross, V. Nesme, H. Vogts, R. F. Werner, index of one-dimensional QCA (2012); G. A. Hedlund, cellular automata as shift-commuting continuous maps (1969) | Locality-preserving reversible maps, their structure and equivalence | AMB-Q; AMB-C (mathematics) | I-1 |
 | E. H. Lieb, D. W. Robinson, finite group velocity (1972) | Bounded propagation for local interactions | AMB-Q | I-1, R1 comparison |
 | T. Konopka, F. Markopoulou, S. Severini, "Quantum graphity" (2008) | Graph structure as a dynamical variable | AMB-Q | context for A-4 |
 

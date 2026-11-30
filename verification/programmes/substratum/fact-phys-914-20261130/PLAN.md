@@ -1,15 +1,15 @@
-# FACT-PHYS under #914: physical principles for spatial factorization. Plan (rev 1)
+# FACT-PHYS under #914: physical principles for spatial factorization. Plan (rev 1.1)
 
 ## Standing
 
 - **What this is.** A bounded, paper-only research plan. Model-written. It authorizes, adopts and establishes nothing, and it contains no argument and no result beyond the elementary control cases written out in §7.
-- **Revision.** rev 1 answers the independent review of rev 0 (commit `ace95e66`, verdict REVISE: items 1–9 and nits). Each change is limited to what a review item requires.
+- **Revision.** rev 1 answers the independent review of rev 0 (commit `ace95e66`, verdict REVISE: items 1–9 and nits). Each change is limited to what a review item requires. rev 1.1 answers the delta check of rev 1 (commit `d5ae86bc`, verdict REVISE on one point and three nits): the bounded-range fallback equivalence is dropped and every route is scored under E0 only (§6).
 - **Authorization to plan.** Owner `amaybaum`, 2026-11-30T15:08:10Z, recorded at #914 comment 7282543616 (quoted in EVIDENCE §1): "Confirmed. Approve lightweight planning for COMP-2, STRING-2, FACT-PHYS, AOP-KIN and MIX-PHYS"; "FACT-PHYS | Investigate physically justified principles underlying spatial factorization." Planning only; "Execution and premise adoption require separate approval." Writer: Claude, as named in that record.
 - **Accountable Issue.** #914.
 - **Base.** `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Every corpus line number below and in EVIDENCE.md is at this commit. `Main:n`, `SM:n`, `Sub:n`, `GR:n` are lines of `papers/Main.md`, `papers/SM.md`, `papers/Substratum.md`, `papers/GR.md`.
 - **Location.** `verification/programmes/substratum/fact-phys-914-20261130/`, branch `research/fact-phys-914-20261130`. `substratum` is the existing programme for the posits of the substratum model (its units include `a5-linear-affine-20261104`, `a6-background-independence` and `a6-instantiation`); (viii) is such a posit. No new programme directory is needed (§A.36).
 - **Governing rules.** AGENTS.md §A.29 (substratum rule; introduce, then challenge; physical-first support levels; Layer-0 test), §A.19, §A.31, §A.41, §A.42 item 8, §A.46, §A.47, and the Code Review Rules on claim/evidence boundaries, ambient calculations and the Main-upstream rule.
-- **Inputs.** EVIDENCE.md (same directory, rev 1).
+- **Inputs.** EVIDENCE.md (same directory, rev 1.1).
 
 ## Goal link (§A.47)
 
@@ -40,7 +40,7 @@ The plan reads the substantive content of (viii) from this text: an identificati
 |---|---|---|---|
 | V1 | Product structure | A bijection $\beta: S \to \prod_{i \in I} S_i$ with $|I| \ge 2$ and each $|S_i| \ge 2$ | Scored (Y-F1). The one-factor product is excluded: every set is a product with one factor. |
 | V2a | Spatial reading | Given $\beta$, regions are subsets of $I$, and "space" is read from $I$ with V3 (Sub:459) | Recorded. Available for every $\beta$ satisfying V1, so it selects nothing. |
-| V2b | Selection | Which $\beta$, up to E0 (or E1 as fallback, §6), is the one relative to which the spatial results are read | **The scored content** (Y-ID, Y-SP). |
+| V2b | Selection | Which $\beta$, up to E0 (§6), is the one relative to which the spatial results are read | **The scored content** (Y-ID, Y-SP). |
 | V3 | Neighbourhood structure | The coupling graph $G_\varphi$ in the coordinates of $\beta$, and its state-class form $G_\varphi^K$ (Main:370); determined by $\varphi$ given $\beta$ | Scored as Y-N where a route yields a graph other than the coupling graph of its $\beta$. |
 | V4 | Finite alphabet | Each $S_i$ finite | Not in the text of (viii) at Main:738; recorded per consumer in Stage 1. |
 | V5 | Uniform alphabet | All $S_i$ equal | As V4. |
@@ -48,7 +48,7 @@ The plan reads the substantive content of (viii) from this text: an identificati
 
 ## 2. Stage 1: Q-INV, what depends on which component
 
-For each consumer, the stage records: location; quotation; the components V1–V6 it uses; whether it needs one identification or only one up to E0 or E1; and whether it is a Main result, a companion result, a book mirror or a kernel statement.
+For each consumer, the stage records: location; quotation; the components V1–V6 it uses; whether it needs one identification or only one up to E0; and whether it is a Main result, a companion result, a book mirror or a kernel statement.
 
 - **Starting list.** EVIDENCE §2 (Main), §3 (companions, book, kernel) and §4 (prior records). Stage 1 may add consumers found by reading, and records each addition.
 - **Kernel statements.** Read for their type assumptions (site type, alphabet type, `Fintype` and `Infinite` instances). Reading only; no build.
@@ -64,7 +64,7 @@ Each is stated first as the physical property it describes, then by its usual re
 |---|---|---|---|---|---|---|
 | I-1 | **Interaction.** Each elementary interaction involves a bounded number of elementary degrees of freedom. | Identifications in which $\varphi$ has bounded reading sets, or is a finite-depth composition of bijections each acting on boundedly many factors (reversible circuit, cellular automaton; cf. `depth_two_circuit`, EVIDENCE §3.3). Ambient variant I-1Q: Cotler–Penington–Ranard, a generic spectrum admits at most one $k$-local tensor-product factorization up to equivalence. | V1, V2b, V3 | The class of identifications quantified over (their shape); a tie-breaking rule; for I-1Q, a generator for OI's dynamics (Main:276 exhibits none) and the genericity hypothesis for it. | A bijection with no identification of bounded range has no emergent space: the principle predicts which $\varphi$ admit none (for example, for a given $|S|$ and factor shape), a property of $\varphi$ alone. | The competing identification of the reference model falls in the class of C-1 or C-2, and no independently motivated premise removes it; for I-1Q, the object to which it is applied falls outside its hypotheses. |
 | I-2 | **Independence of operations.** Some operations can be performed independently of each other; the parts of a system are what independent operations act on. | A family of mutually commuting subalgebras, or classically of partitions of $S$ jointly separating points, induces a product structure (Zanardi; Zanardi–Lidar–Lloyd). | V1, V2b relative to the operations | The accessible operations, specified without location; how they are fixed for an embedded observer (Main §3.4 interventions). | The product structure is relative to the accessible operations: two operation families with the same $\varphi$ give different products, checkable on the operation families alone. | The family that yields the spatial identification of a reference model can be specified only through V2b (falls in CIRC-L or CIRC-O). |
-| I-3 | **Many observers.** Many embedded observers exist, each with its own records; the parts of the world are fixed by the cuts between each observer and the rest. | A family of visible/hidden product identifications $S \cong \mathcal C_{V_k} \times \mathcal C_{H_k}$ (Main:662), each meeting the record conditions (C1)–(C4), with a compatibility rule that yields a common refinement. | V1; V3 through the cones between loci | The family and its size; the compatibility rule; independence of the observers' records. | No product finer than the observers' cuts is yielded: the number of factors is bounded by the number of compatible observers, checkable from the family. | The selection depends only on visible laws over unrestricted identifications, with no non-circular restriction of the partition class (falls in the class of C-4). |
+| I-3 | **Many observers.** Many embedded observers exist, each with its own records; the parts of the world are fixed by the cuts between each observer and the rest. | A family of visible/hidden product identifications $S \cong \mathcal C_{V_k} \times \mathcal C_{H_k}$ (Main:662), each meeting the record conditions (C1)–(C4), with a compatibility rule that yields a common refinement. | V1; V3 through the cones between loci | The family and its size; the compatibility rule; independence of the observers' records. | No product finer than the observers' cuts is yielded: the number of factors is bounded by the number of compatible observers, checkable from the family. | The selection depends only on visible laws over unrestricted identifications, with no non-circular restriction of the partition class (falls in the class of C-4; this reading applies only where the record conditions are read as conditions on visible laws, and otherwise the criterion is scored directly). |
 | I-4 | **Robustness and independence.** The parts that persist as systems are those that exchange least information with the rest under the dynamics; at window zero, those that are uncorrelated in a reference state. | Identifications minimizing a stated measure of inter-factor information flow over a window, for a reference law (Carroll–Singh quantum mereology; Zurek's predictability sieve); at window zero, identifications in which the reference law is a product (cluster property). | V1, V2b, V3 | Reference law, flow measure and window, each fixed before scoring and motivated independently of the factorization; the law's relation to (iv) and to a records-conditioned or low-entropy law; a classical formulation on $(S,\varphi,\mu)$ for a NAT reading. | The selected product depends on the state class and the window: the principle predicts which preparations change the parts, checkable on laws alone. | The reference law used falls in the class of C-3 (selects nothing), or for a reference model the route yields an identification E0-inequivalent to the designated one (recorded as "selects a non-spatial factorization"), or its free choices can be tuned to select any identification (SK-4). |
 | I-5 | **Homogeneity.** The law is the same at every part: a symmetry group acts transitively on the parts. | A subgroup $\Gamma$ of the centralizer of $\varphi$ in $\mathrm{Sym}(S)$ permuting the factors freely and transitively; sites as $\Gamma$, neighbourhood as a Cayley graph. | V3 (and V1 if $\Gamma$ fixes it) | $\Gamma$ specified independently of space. | Space is a Cayley graph of a symmetry group of $\varphi$: the principle predicts which groups occur, a property of the centralizer alone. | $\Gamma$ can be specified only as "translations" (falls in CIRC-L), or the centralizer contains subgroups giving non-isomorphic graphs and no independent premise picks one. |
 
@@ -74,7 +74,7 @@ Each is stated first as the physical property it describes, then by its usual re
 
 **Held fixed.** Alternatives replace (viii) only; (ix)–(xiv) are held fixed wherever a preserved result needs them (R2 and R4 depend on (x) and (xiii)).
 
-**Preserved results, fixed in advance (§A.29 Layer-0 test).** These are the controls on any alternative, and on any route that yields (viii) only up to E1.
+**Preserved results, fixed in advance (§A.29 Layer-0 test).** These are the controls on any alternative.
 
 | Id | Result | Location |
 |---|---|---|
@@ -95,7 +95,7 @@ Companion consumers (SM §4.5–4.6, Sub Stage 2 at Sub:143–173, GR:112) are r
 | A-3 | The visible/hidden product (Main:662) with a factorization of the visible sector only; the hidden sector unfactorized | V1, V2b on $H$ |
 | A-4 | Identification fixed per state class or preparation (cf. $G_\varphi^K$, Main:370; the preparation-indexed graphs of H-Bell, Sub:133) | V2b as a global choice |
 
-Identification up to bounded-range relabelling is not a separate alternative: it is the E1 fallback of §6.
+Identification up to bounded-range relabelling is not scored (§6).
 
 **Recorded facts, not scored.** (a) Main:370 already states R1 on a site set of any cardinality with finite reading sets, a weakening of V6 only. (b) Without any factorization, R6 stands (subject to the Stage 1 check) and R1–R5 have no statement.
 
@@ -122,7 +122,7 @@ Identification up to bounded-range relabelling is not a separate alternative: it
 - **Mathematical.** VALID (the stated yield follows from the premises, with its proof located: a kernel theorem, a literature theorem read first-hand, or a derivation in the report); INVALID (a countermodel); OPEN.
 - **Empirical.** SUPPORTED (an observation bears on a premise or a distinguishing consequence as stated); ABSENT; OPEN. Fixed choice: observed emergent locality is reproduced by every candidate that yields R1, so it is not distinctive support for any one of them. An independent prediction is not empirical confirmation, and mathematical consistency is not physical justification.
 
-**Equivalences (fixed now).** E0: relabelling within each factor and permutation of the factors. E1: E0 together with bijections of bounded range (each new coordinate a function of boundedly many old ones, and conversely). Every route is scored under E0. A route that fails Y-ID or Y-SP under E0 is scored again under E1, and an E1 yield is checked against R1–R6.
+**Equivalence (fixed now).** E0: relabelling within each factor and permutation of the factors. Every route is scored under E0 only. A coarser equivalence by bijections of bounded range is not used: on a single finite model every bijection has range at most $|I|$, so such an equivalence identifies all identifications of a shape and would make Y-ID and Y-SP hold automatically; it has content only with a range bound fixed in advance and uniform over a size family of each model, a construction outside the lightweight scope authorized (EVIDENCE §1). A route that fails Y-ID or Y-SP under E0 is reported as failing, and a range-bounded equivalence on size families may be named as its candidate further premise (below), not scored (Q-O1).
 
 **Reference models and their designated spatial identifications (fixed now).**
 - **M-F2.** The §3.2 update of Main:296 on a finite lattice $\Lambda$, state $(u,v) \in \mathbb F_2^\Lambda \times \mathbb F_2^\Lambda$. Two shapes are named, and they are E0-inequivalent (different numbers of factors): $\beta_{\rm pair}$, one factor $\mathbb F_2 \times \mathbb F_2 \ni (u_x, v_x)$ per site $x \in \Lambda$, as in (xiii) ("each site of (viii) carries a previous and a current value"), designated; and $\beta_{\rm bit}$, one factor $\mathbb F_2$ per coordinate $u_x$ and per coordinate $v_x$.
@@ -142,7 +142,7 @@ For each no, the countermodel or the missing premise; for each Y-SP no with Y-ID
 
 ## 7. Controls and countercontrols (each failure gives VOID; run before any verdict)
 
-Each is run through the same scoring procedure as the routes. The answers are known independently of this unit; the elementary ones are written out here and re-derived in the report.
+Each is run through the same scoring procedure as the routes. The answers are known independently of this unit; the elementary ones are written out here and re-derived in the report. Throughout, the coupling graph has an edge only between distinct coordinates: a coordinate's dependence on itself is not an edge, and degree counts edges to other coordinates. The counts of C-1, C-5 and C-6 use this convention.
 
 **C-1 (M-W, minimal coupling degree).** Criterion: minimal maximum degree of the symmetrized coupling graph, over identifications of component shape. Over $\mathbb Z/3\mathbb Z$ the vectors $(1,1,1,1)$, $(1,2,1,2)$, $(1,0,2,0)$, $(0,1,0,2)$ are eigenvectors of $A$ with eigenvalues $2, 1, 0, 0$, and they form a basis (the matrix of their coordinates has determinant $1$ mod $3$). In the coordinates $c_k$ of this basis, applied to both $x(t-1)$ and $x(t)$, each mode evolves alone, $c_k(t+1) = \lambda_k c_k(t) - c_k(t-1)$, so each new coordinate depends only on the two coordinates of its own mode: maximum degree 1. In $\beta_{\rm bit}$, the new $x_i(t)$ depends on $x_{i-1}(t)$, $x_{i+1}(t)$ and $x_i(t-1)$: maximum degree 3. **Required:** Y-SP no (the designated $\beta_{\rm bit}$ is not a minimizer).
 
@@ -178,12 +178,12 @@ The order follows §A.29's substratum rule ("the most basic rules consistent wit
 
 - **L0 VOID.** A control of §7 failed, a scoring error of §6 stands, a flag of §5 was found unapplied to a counted route, or Stage 2 or 3 began before CK-1.
 - **L1 WEAKER-PREFERABLE** ("a weaker assumption is preferable"). Some alternative A-2 to A-4 is weaker than (viii) under the §4 criterion and carries each of R1–R6, each with its statement and proof location (mathematical VALID), with (ix)–(xiv) fixed; SK passed. Text: the alternative, the preserved results with locations, the companion consumers lost, its labels; and whether L2's conditions also hold, printed as a fact.
-- **L2 VIII-JUSTIFIED** ("(viii) receives independent physical justification"). Some route with no flag, physical SUPPORTED-LINKED or SUPPORTED-AMBIENT, and mathematical VALID yields Y-F1, Y-ID and Y-SP on both reference models under E0, or under E1 with R1–R6 checked under E1; its distinguishing consequence is stated and its rejection criterion is not met; SK passed. Text: the route, provenance class, physical label, equivalence, every extra premise with its labels, and the Stage 1 status of V4–V6. If an incomparable or equivalent alternative also carries R1–R6 with a physical label at least that of A-0, both conditions are printed together, for the owner.
-- **L3 ALTERNATIVE-PREFERABLE** ("an alternative assumption is preferable"). Neither L1 nor L2, and some alternative incomparable with (viii) carries each of R1–R6 (as in L1) with a physical label strictly higher than A-0's; SK passed. Text as L1.
+- **L2 VIII-JUSTIFIED** ("(viii) receives independent physical justification"). Some route with no flag, physical SUPPORTED-LINKED or SUPPORTED-AMBIENT, and mathematical VALID yields Y-F1, Y-ID and Y-SP on both reference models under E0; its distinguishing consequence is stated and its rejection criterion is not met; SK passed. Text: the route, provenance class, physical label, every extra premise with its labels, and the Stage 1 status of V4–V6. If an incomparable or equivalent alternative also carries R1–R6 with a physical label at least that of A-0, both conditions are printed together, for the owner.
+- **L3 ALTERNATIVE-PREFERABLE** ("an alternative assumption is preferable"). Neither L1 nor L2, and some alternative incomparable with or equivalent to (viii) carries each of R1–R6 (as in L1) with a physical label strictly higher than A-0's; SK passed. Text as L1.
 - **L4 NOT-JUSTIFIED** ("no sufficient justification identified"). None of L1–L3, and no OPEN cell remains whose resolution could produce L1, L2 or L3. Text: the routes scored PROVISIONAL; the routes that select a non-spatial factorization; the routes rejected by their criteria; the flagged routes.
 - **L5 INCONCLUSIVE.** Otherwise. Text: the OPEN cells that blocked L1 to L4.
 
-**Always printed with the line.** The line computed under both answers to Q-O2; for each route failing E0, its E1 scores; every route that selects a non-spatial factorization, as a finding for the owner; every flagged route; for each consumer of Stage 1, which component it uses and whether any route or alternative covers it. Verdict text is generated from the recorded scores and is not edited afterwards.
+**Always printed with the line.** The line computed under both answers to Q-O2; for each route failing E0, the candidate further premise named for it; every route that selects a non-spatial factorization, as a finding for the owner; every flagged route; for each consumer of Stage 1, which component it uses and whether any route or alternative covers it. Verdict text is generated from the recorded scores and is not edited afterwards.
 
 ## 10. Disclosure of what is known in advance (§A.31 productivity test)
 
@@ -195,7 +195,7 @@ The order follows §A.29's substratum rule ("the most basic rules consistent wit
 
 Q-O1 and Q-O2 are put before Stage 2; Q-O3 before Stage 3. A default stands unless the owner answers otherwise.
 
-- **Q-O1.** Is uniqueness up to E1 acceptable for L2 when a route fails E0? Default: yes, with R1–R6 checked under E1 and the equivalence stated in the line.
+- **Q-O1.** Should a route that fails E0 be followed up, as separate work, under a range-bounded equivalence fixed in advance and uniform over size families of the reference models? Default: no follow-up within this unit; the route's E0 failure is reported and the equivalence named as a candidate further premise.
 - **Q-O2.** Does imported quantum background (AMB-Q, unflagged) count toward SUPPORTED-AMBIENT? Default: yes, labelled non-native, as in CAP-PHYS. The line is printed under both answers.
 - **Q-O3.** Is the preserved set R1–R6 (Main only), or does it include the companion consumers? Default: Main only, by the Main-upstream rule; companion losses are printed.
 
