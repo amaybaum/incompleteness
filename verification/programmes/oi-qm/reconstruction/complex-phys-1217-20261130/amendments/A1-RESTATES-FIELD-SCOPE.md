@@ -3,7 +3,10 @@
 ## Status
 
 - **What this is.** An amendment to the frozen plan, PLAN.md at `76ff9eecb22827d4201cdd6116b5a8e07ac6ff39` (blob `c187316771f9c087df1b9c05e3a8505b2bc20767`). It is made under §A.41 and §A.50 item 5, on the owner decision quoted below.
-- **What it changes.** Only the scope of the RESTATES-FIELD flag (PLAN §5) and the K-IMP evaluation (PLAN §7).
+- **What it changes.**
+  - The scope of the RESTATES-FIELD flag (PLAN §5).
+  - The K-IMP evaluation (PLAN §7).
+  - The reading of PLAN §6 condition 2 under the owner's rule (§3 item 4): an alternative that was not tested is not counted as excluded.
 - **What it leaves unchanged.** PLAN.md, EVIDENCE.md and the E1 report: REPORT.md at `c83868f241aeac2c574ad37ac7ef0031f06be3dd`, blob `b6ed7f4cdbf664e427886437fceb05834e99669b`, sha256 `61539082df8ebbbe1a2dea04fcee13eeb2d3da51ec5f7429c01ae4a79ad52068`. These are not edited.
 - **Evidence level.** Model-written paper execution: hand algebra and source reading. Nothing here is established on `main` (§A.46 item 1).
 - **Next step.** The candidate cells do not start until a targeted independent confirmation of this amended control is recorded, as the owner decision requires.
@@ -64,15 +67,23 @@ That K-IMP result stays recorded as FAIL at E1. Nothing below changes it.
 
    A clause using terms of more than one type is assessed on the narrowest of the applicable scopes.
 2. **Where each type is assessed.**
-   - *Operator-algebra clauses:* on real, complex and quaternionic QT of every N. J, "central" and "commutes with every observable" are read in the theory's own operator algebra M_n(R), M_n(C) or M_n(H), linear over its scalars. This is the centrality reading K-QUAT uses. Every other KF-C theory is INAPPLICABLE for such a clause.
-   - *State-space clauses:* on the full KF-C class: classical, real, complex, quaternionic, spin factors and other balls, and polytopes. A theory on which a term of the clause is not fixed by the definitions alone is INAPPLICABLE for that clause; for example, a composite rule for a theory whose composite is not unique.
-   - *Λ-L clauses:* on R-desc, C-desc and H-desc as defined in PLAN §2. The Λ-L form of PLAN §5 is unchanged.
+   - **Operator-algebra clauses:** on real, complex and quaternionic QT of every N.
+     - J, "central" and "commutes with every observable" are read in the theory's own operator algebra M_n(R), M_n(C) or M_n(H), linear over its scalars. This is the centrality reading K-QUAT uses.
+     - Every other KF-C theory is INAPPLICABLE for such a clause.
+   - **State-space clauses:** on the full KF-C class: classical, real, complex, quaternionic, spin factors and other balls, and polytopes.
+     - A theory on which a term of the clause is not fixed by the definitions alone is INAPPLICABLE for that clause.
+     - For a composite, the term is fixed by the definitions only as the tensor product over the theory's own scalar field. That product exists for the commutative scalar fields R and C, and for classical theory, whose composite is unique. It does not exist for H, which is not commutative.
+   - **Λ-L clauses:** on R-desc, C-desc and H-desc as defined in PLAN §2. The Λ-L form of PLAN §5 is unchanged.
+     - On T at αμ = 1/d, C-desc and H-desc exist only on V_rest, since J_F does not exist on V_null (COMPLEX-CARRIER-1 Proposition 3).
+     - For a clause on V_null, C-desc and H-desc are therefore INAPPLICABLE, and only R-desc is assessed.
 3. **When the flag is set.** For each theory or description in its scope, the clause is assessed as holds, fails or INAPPLICABLE. INAPPLICABLE is neither a pass nor a fail.
    - The flag is set iff, on the theories where the clause applies, it holds exactly for the complex theories (or for C-desc), and its motivation supports nothing beyond that.
    - Every verdict states its applicable scope and lists the INAPPLICABLE theories.
 4. **Owner's rule, verbatim:** "Do not infer selection of complex quantum mechanics from excluding alternatives that were never meaningfully tested."
-   - *Reading (to be confirmed).* The same rule is applied to PLAN §6 condition 2. An alternative that is INAPPLICABLE for a clause counts as untested, never as excluded. A value that would need its exclusion is not reached: at most SEL-W, with that alternative named as untested.
-   - This also applies to the flag. A flag verdict on a stated scope says nothing about the theories outside it.
+   - **Applied to PLAN §6 condition 2.** An alternative that is INAPPLICABLE for a clause counts as untested, never as excluded.
+     - A value that would need its exclusion is not reached.
+     - The value is at most SEL-W, naming the untested alternative, and SEL-NONE if no alternative is exhibited as failing.
+   - **Applied to the flag.** A flag verdict on a stated scope says nothing about the theories outside it.
 
 ## 4. K-IMP re-evaluated under the amended rule
 
@@ -84,9 +95,9 @@ IMPORT and RESTATES-H-ZM are assessed as in PLAN §5, unchanged. RESTATES-FIELD 
 | IMPORT− | FP-1 with its frozen motivation | state-space (mixing); full KF-C class | no | no: it holds for every KF-C theory, since all are convex. Scope: full KF-C class; none INAPPLICABLE | no | no flag | no flag | PASS |
 | FIELD+ (Λ-C) | "a fixed J with J² = −1 commutes with every observable and every reversible map" | operator-algebra; real, complex, quaternionic QT | no | yes. Real: fails, since the centre of M_n(R) is R. Complex: holds, since the centre of M_n(C) is C and i commutes with every unitary. Quaternionic: fails, since the centre of M_n(H) is R (K-QUAT). The statement carries no motivation. Scope: R, C, H. INAPPLICABLE: classical, spin factors other than the qubits of R, C and H, polytopes | no | RESTATES-FIELD only, on scope R, C, H | RESTATES-FIELD only, on scope R, C, H | PASS |
 | FIELD+ (Λ-L) | "G is the full ω-preserving commutant of F" | Λ-L; R-desc, C-desc, H-desc | no | yes. It holds for C-desc: the ω-preserving commutant on one elliptic frequency is G_C (E1, K-OSC (c)). It fails for R-desc (G_R ≅ O(m)) and for H-desc (G_H ≅ U(m/2)). No motivation. Scope: R-desc, C-desc, H-desc; none INAPPLICABLE | no | RESTATES-FIELD only | RESTATES-FIELD only | PASS |
-| FIELD− | PK-LOC with its frozen motivation | state-space (composites); full KF-C class | no (AOP-KIN Q1 INDEPENDENT) | no. It holds for classical (AOP-KIN cell SAT; the composite is unique) and complex, and fails for real (K-RLOC). Scope: classical, real, complex. INAPPLICABLE: quaternionic, spin factors other than the qubits of R and C, polytopes, none of which has a composite the definitions alone fix | no | no flag | no flag | PASS |
-| HZM+ | "the E-null static subspace L_0 (the constant mode, and for even L the staggered mode) is gauge and is quotiented" | Λ-L; R-desc, C-desc, H-desc on T at αμ = 1/d | no | no: the quotient is defined from (F, ω, E) and holds identically for all three descriptions. Scope as stated; none INAPPLICABLE | yes: H-ZM's content (COMPLEX-CARRIER-1 Proposition 5) | RESTATES-H-ZM only | RESTATES-H-ZM only | PASS |
-| HZM− | "stationary states on V_null satisfy w = 0" | Λ-L; R-desc, C-desc, H-desc on T at αμ = 1/d | no | no: holds identically for all three descriptions. Scope as stated; none INAPPLICABLE | no: the constraint without the quotient of L_0 | no flag | no flag | PASS |
+| FIELD− | PK-LOC with its frozen motivation | state-space (composites), with the composite taken as the tensor product over the theory's own scalar field (§3 item 2); full KF-C class | no (AOP-KIN Q1 INDEPENDENT) | no. Classical: holds (unique composite; AOP-KIN cell SAT). Complex: holds. Real: fails (K-RLOC). Scope: classical, real, complex. INAPPLICABLE: quaternionic (no tensor product over the noncommutative H), spin factors other than the real and complex qubits, polytopes | no | no flag | no flag | PASS |
+| HZM+ | "the E-null static subspace L_0 (the constant mode, and for even L the staggered mode) is gauge and is quotiented" | Λ-L, clause on V_null; on T at αμ = 1/d | no | no: it is defined from (F, ω, E) and holds for R-desc; C-desc and H-desc do not exist on V_null, so it cannot hold for C-desc. Scope: R-desc. INAPPLICABLE: C-desc, H-desc | yes: H-ZM's content (COMPLEX-CARRIER-1 Proposition 5) | RESTATES-H-ZM only | RESTATES-H-ZM only | PASS |
+| HZM− | "stationary states on V_null satisfy w = 0" | Λ-L, clause on V_null; on T at αμ = 1/d | no | no: it holds for R-desc, and C-desc and H-desc do not exist on V_null. Scope: R-desc. INAPPLICABLE: C-desc, H-desc | no: the constraint without the quotient of L_0 | no flag | no flag | PASS |
 
 **Under the amended rule, every case passes.**
 
@@ -108,4 +119,4 @@ IMPORT and RESTATES-H-ZM are assessed as in PLAN §5, unchanged. RESTATES-FIELD 
 | #914 c.7286848840 | authority for the amendment (quoted) | provenance |
 | PLAN.md at `76ff9eec`; E1 REPORT.md at `c83868f2` (PR #1683) | the frozen rule and the original failure, quoted | support off `main`; lands with the unit |
 | AOP-KIN r1 at `442fca84` | the PK-LOC classical cell and Q1 used in FIELD− | support off `main`: a gap, closed when the accepted revision lands on `main` no later than the unit's report |
-| COMPLEX-CARRIER-1 REPORT-r2 (`main`) | the HZM cases | support on `main`; partially verified, model-reviewed |
+| COMPLEX-CARRIER-1 REPORT-r2 (`main`) | the HZM cases; V_null and V_rest (Proposition 3) | support on `main`; partially verified, model-reviewed |
