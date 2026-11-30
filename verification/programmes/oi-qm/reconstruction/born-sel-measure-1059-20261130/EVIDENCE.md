@@ -1,6 +1,6 @@
 # BORN-SEL measure selection (#1059): evidence review
 
-**Standing.** Evidence review for a bounded paper-only unit under #1059, authorized by the owner at
+**Standing.** Revision 1 (answers the plan review of `363a2faf`, REVISE, R1–R8 and nits). Evidence review for a bounded paper-only unit under #1059, authorized by the owner at
 #1059 comment 7272836483 (`amaybaum`, 2026-11-30T08:22:51Z). Writer: Claude. Branch
 `research/born-sel-measure-1059-20261130`; directory
 `verification/programmes/oi-qm/reconstruction/born-sel-measure-1059-20261130/`. Drafting snapshot `D`:
@@ -19,17 +19,17 @@ record read only, used only for the statement named. [Def] a definition or posit
 | # | Statement (scope) | Layer | Source, verbatim where quoted |
 |---|---|---|---|
 | E1 | On a finite reversible representative, each finite cycle carries a unique invariant law, the uniform one; the counting measure is selected among invariant laws by maximal entropy, "a selection principle, not uniqueness from invariance alone" | [P-main] Main; kernel for parts (E2) | `papers/Main.md:56` (Lemma 3) |
-| E2 | Invariant laws are constant on orbits; transitive φ fixes the law; two disjoint nonempty forward-invariant sets give two invariant laws; counting maximizes entropy (`≤` only); every A5 linear rule and the wave substratum are non-transitive | [K] | `CanonicalMeasure.lean:178` `orbit_invariant_unique`, `:227` `counting_maximal_entropy`, `:242` `invariance_does_not_select`; `StochasticInterface.lean:38` `ensembleDetermined_of_transitive`, `:118` `ensemble_underdetermined`, `:191` `waveSubstratum_stochastic_interface_gap` (all under `verification/lean-mathlib/OIBridge/`) |
+| E2 | Invariant laws are constant on orbits; transitive φ fixes the law; two disjoint nonempty forward-invariant sets give two invariant laws; counting maximizes entropy (`≤` only); every A5 linear rule and the wave substratum are non-transitive | [K] | `CanonicalMeasure.lean:178` `orbit_invariant_unique`, `:227` `counting_maximal_entropy`, `:242` `invariance_does_not_select`; `StochasticInterface.lean:38` `ensembleDetermined_of_transitive`, `:89` `phi_fixes_zero` (every A5 rule fixes 0), `:118` `ensemble_underdetermined`, `:191` `waveSubstratum_stochastic_interface_gap` (all under `verification/lean-mathlib/OIBridge/`) |
 | E3 | Posit (iv): "a maximal-entropy principle ('the maximal-entropy invariant measure compatible with the observer's records') on a finite representative — a standard but substantive epistemic postulate, not derived" | [Def] posit | `papers/Main.md:738` |
 | E4 | The measure is also a realization datum: "the emergent law is a function of (φ, partition, μ_H)"; "the counting measure is the default, not a constraint on representations" | [Def] | `papers/Main.md:60` |
 | E5 | "on the orbit of the actual microstate, the uniform measure is the unique φ-invariant measure; the selection among orbits is fixed by maximal entropy compatible with the observer's records" | [P-main] first clause; [Def] second | `papers/Main.md:62` |
-| E6 | μ-form / μ-number. For every law μ on finite `S`, the finite-horizon law lies in `Q_fb` through the same permutation unitary, whose entries are 0 or 1, "so the recovered table is the same for `|U|^p` at every `p > 0`". The numbers change with μ (two-state swap; CE-8). "No derivation of a selection is established, and the physical selection is open" | [K] + [P-main], independent ACCEPT | `born-sel-b-measure-20261104/QB3-EVIDENCE.md:47-63`; `QB3-EVIDENCE-REVIEW.md`; `papers/Main.md:566` |
+| E6 | μ-form / μ-number, clause by clause. (a) For every law μ on finite `S`, the finite-horizon law lies in `Q_fb`, and `S ⇔ D ⇔ Q_fb` holds for every finite-horizon law. (b) For every μ the construction uses the same permutation unitary, basis and readout, only the initial weights changing: "This is a reading of the proof, not a stated theorem". (c) The unitary's entries are 0 or 1, "so the recovered table is the same for `|U|^p` at every `p > 0`". (d) The numbers change with μ (two-state swap; CE-8); "No derivation of a selection is established, and the physical selection is open" | (a) [K] (`D_imp_Qfb`, `Equivalence.lean:294`; `finite_horizon_equivalence`, `:462`); (b) [P-main]; (c) [P-main] (Main:566, check 6); (d) [P-main]; independent ACCEPT of the landed text | `born-sel-b-measure-20261104/QB3-EVIDENCE.md:47-63`; `QB3-EVIDENCE-REVIEW.md`; `papers/Main.md:566` |
 | E7 | NR-1 (Haar): product Haar "posited for this check as the natural infinite-volume law"; Prop. 4.3: the cubic-torus counting laws converge to Haar on every cylinder | [Def] + [P-main] | `verification/audits/foundations/nr1-near-return-20261116/NR-1.md:103`, `:313` |
-| E8 | R1-INF. Lemma 2: among translation-invariant laws `h(μ) ≤ log|A|` with equality iff `μ = β_A`. Prop. 3 (P-ED): under (G3) translation and rule invariance and (G4) entropy density, exactly one law is selected, Haar, for every injective CA; "it relocates the uniform posit rather than deriving it". Lemma 4: for the selected update, q prime, α ≠ 0, Haar is ergodic and mixing. Prop. 5: maximal entropy of F as a ℤ-action selects Haar in d = 1 and fails in d ≥ 2 (infinite entropy). Prop. 6: Gibbs/DLR; in d = 1 a `2(q−1)`-parameter family of invariant laws at fixed conserved mover densities; Kari–Taati conservation criterion. Prop. 7: μ-O and μ-R collapse to μ-G under Haar; "maximal entropy compatible with the records" is ill-posed without a reference law and with one is the conditional law, "a preparation, not an invariant law". Prop. 9: without (G3), d = 1 selects Haar; d ≥ 2 has a second rule-invariant law `m_H` of full upper entropy density | [P-main]; header: "revised after the independent review ... A delta review of the revised head is required"; later commit applies re-review nits | `verification/audits/foundations/r1-inf-20261119/RESULT.md:101`, `:114`, `:137`, `:175`, `:212`, `:246`, `:280` |
+| E8 | R1-INF. Lemma 2: among translation-invariant laws `h(μ) ≤ log|A|` with equality iff `μ = β_A`. Prop. 3 (P-ED): under (G3) translation and rule invariance and (G4) entropy density, exactly one law is selected, Haar, for every injective CA; "it relocates the uniform posit rather than deriving it". Lemma 4: for the selected update, q prime, α ≠ 0, Haar is ergodic and mixing. Prop. 5: maximal entropy of F as a ℤ-action selects Haar in d = 1 and fails in d ≥ 2 (infinite entropy). Prop. 6: Gibbs/DLR; in d = 1 a `2(q−1)`-parameter family of invariant laws at fixed conserved mover densities; Kari–Taati conservation criterion. Prop. 7: μ-O and μ-R collapse to μ-G under Haar; "maximal entropy compatible with the records" is ill-posed without a reference law and with one is the conditional law, "a preparation, not an invariant law". Prop. 9: without (G3), d = 1 selects Haar; d ≥ 2 has a second rule-invariant law `m_H` of full upper entropy density | [P-main], model-reviewed: REVISE at `229112b8` (#1431 c.7025214238); re-review ACCEPT WITH NITS of the delta to `8d39e5e9` (#1431 c.7025386849); delta confirmation CONFIRMED at `ae72e9d4` (#1431 c.7025429258), which is the last commit to `RESULT.md` on `main`. The file's header still reads "A delta review of the revised head is required"; that line is stale relative to the cited reviews | `verification/audits/foundations/r1-inf-20261119/RESULT.md:101`, `:114`, `:137`, `:175`, `:212`, `:246`, `:280` |
 | E9 | C-ENV. Theorem 1(c): for d ≥ 2 every closed subgroup invariant under F and translations is the whole space or has Haar entropy density 0. R1/K2: item (iv) in A1-free form gives Haar. R3: F conserves entropy density; Cesàro limits from low-entropy product laws have density ≥ h(μ₀); asymptotic randomization for this rule is OPEN | [P-main], model-reviewed | `cenv-screen-20261127/REPORT.md:114`, `:172`, `:241-248` |
-| E10 | P2-MIN. Q0 = (G) generated from a qualifying law, or (S) "selected by a principle stated independently of the gaps, with its free choices fixed by something other than the gaps"; tuning test "failed if some admissible value of x's free parameter yields ¬g". Ruling on constrained maximal entropy: "Maximal entropy at a fixed mean of a conserved quadratic Q gives covariance ∝ Q⁻¹ ... Choosing g_J is the vacuum choice, which is target-motivated, and the scale c is free" (Q0 (S) fails). K4: product Haar passes Q0 by (S) through item (iv) in A1-free form. The low-entropy condition is "unselected" | [P-main], model-reviewed | `p2-min-20261127/PLAN.md:62-63`, `:75-76`; `REPORT-r2.md:89-93`, `:192-193`, `:314-315` |
+| E10 | P2-MIN. Q0 = (G) generated from a qualifying law, or (S) "selected by a principle stated independently of the gaps, with its free choices fixed by something other than the gaps"; tuning test "failed if some admissible value of x's free parameter yields ¬g". Ruling on constrained maximal entropy: "Maximal entropy at a fixed mean of a conserved quadratic Q gives covariance ∝ Q⁻¹ ... Choosing g_J is the vacuum choice, which is target-motivated, and the scale c is free" (Q0 (S) fails). K4: product Haar passes Q0 by (S) through item (iv) in A1-free form. The low-entropy condition is "unselected" | [P-main], model-reviewed | `p2-min-20261127/PLAN.md:62-63`, `:75-76`; `REPORT-r2.md:90-93`, `:192-193`, `:314-315` |
 | E11 | LAW-LIFT. Q0 closed list A1 (product Haar), A2 (cubic-torus counting laws, tuning over L), A3 (Cesàro limits from Bernoulli laws, "unselected initial condition"), with exclusions. Q4: under i.i.d. symmetric current-slice flips at (2,1,3), "product Haar is the unique stationary law, and the zero-noise limit is Haar"; bounded to that noise. Exhibits invariant ergodic non-Haar laws `μ_{K_σ}` and K-stag (uniform on `{(c,c+1),(c+1,c)}`, `c_j = j₁+j₂+j₃ mod 2`), both failing Q0 | [P-main], plan ACCEPT, report REJECT then ACCEPT-WITH-NITS on revision | `law-lift-914-20261130/PLAN.md` (Q0 section), `REPORT.md:81-103`, `:237-242`; `PRESERVATION.md` |
-| E12 | O-P2G. Claim E: full support excludes exact two-tick recovery; contrapositive "exact two-tick H-cur recovery ⇒ supp μ_t ≠ S (readiness)". Readiness priors (C5, C6) recover by construction; §A.31 test: a prior "chosen with knowledge of F and of the target" | [P-main], author report, review required | `o-p2g-914-20261130/EVIDENCE.md:11`; `PLAN.md:37-38`; `REPORT.md:83` |
+| E12 | O-P2G. Claim E is a **finite-carrier** claim (full support excludes exact two-tick recovery; contrapositive "exact two-tick H-cur recovery ⇒ supp μ_t ≠ S (readiness)"); its proof is held in Issue comments only (#914 c.6563955678, c.6563965955) and is reproduced on `main` at statement level as control C1. On `main`, the infinite-carrier form needs H-ac (D1) or H-eq (D2); D4 shows that topological full support does not suffice. Readiness priors (C5, C6) recover by construction; §A.31 test: a prior "chosen with knowledge of F and of the target" | D1–D5: [P-main], preserved with independent model review (plan ACCEPT-WITH-NITS at `fbb742d1`, report ACCEPT at `cebc8364`); Claim E: [P-off] (Issue comments, one model review) | `o-p2g-914-20261130/PRESERVATION.md` (result table; review history; status table); `EVIDENCE.md:11`; `PLAN.md:37-38`; `REPORT.md:83` |
 | E13 | natprep-1 U1–U4: untuned supply = translation and point-group invariant (U1), product (U2), unconditioned (U3), positive result on an open set of single-site laws (U4). "U2 counts every non-product stationary law as tuned" | [Def] criterion | `natprep-1-20261119/RESULT.md:51-56`, `:128-146` |
 | E14 | #1173 assessment: "invariance alone selects the global weights" is false in general; finite uniform resources with deterministic readout give rational weights only; no physical factory or preparation law is sourced | [P-main], independent ACCEPT | `oi-qm-ext-1/probability-source-assessment.md:113-141` |
 | E15 | OA-1 types μ-O (derived, unique invariant on the actual orbit), μ-G (posited), μ-R (posited, item (iv)) | [P-main] | `oa-1-20261112/OA-1-REPORT-r5.md:99-107` |
@@ -42,9 +42,9 @@ weights `∝ w_O |O∩A_r|/|O|`), Lemma U (every rational prior is conditioned c
 "No branch is physically selected by a current OI premise beyond the stipulation of posit (iv)"; the
 fork reduces to the reading of probability and the conditioning event. Independent ACCEPT at #1082
 c.6711668163 (model review). The OQ decision table r6 and C-1 draft r9 are not used. O-ACC successor
-plan at `e8e8cd45` (branch `research/o-acc2-914-20261130`) is read for its criteria only: 𝒬 =
-LAW-LIFT's Q0, and N = zero-noise stochastic stability (`PLAN.md:35-44`); its T4 states that N
-selects only Haar for q = 2, α = 1, every d.
+plan at `e8e8cd45` (branch `research/o-acc2-914-20261130`, PR #1653, open, head `9a5b82ce`) is read
+for its criteria only: 𝒬 = LAW-LIFT's Q0, and N = zero-noise stochastic stability (`PLAN.md:35-44`);
+its T4 states that N selects only Haar for q = 2, α = 1, every d. It is off `main` (provenance).
 
 **Summary of the established position.**
 - Invariance under the dynamics constrains (it excludes non-invariant laws) and does not select
@@ -55,8 +55,10 @@ selects only Haar for q = 2, α = 1, every d.
   inherits the finite counting selection), or zero-noise stability under one stated noise. All of
   these select Haar or counting. The records state that each is a posit or a criterion, not a
   derivation (E3, E7, E8 Prop. 3, E11).
-- On native data the Born form and its exponent-insensitivity hold for every law (E6), so on native
-  data no law choice bears on the exponent.
+- Within the `Q_fb` construction on finite carriers, the Born form holds for every law [K], and the
+  construction's unitary is the same 0/1 permutation for every law, so the recovered table is the same
+  for every exponent `p > 0` [P-main: a reading of the kernel proof, E6 (b)–(c)]. In that scope no law
+  choice bears on the exponent.
 
 ## 2. The four owner questions against BORN-SRC-1
 
@@ -67,7 +69,7 @@ BORN-SRC-1 (#914 c.6567852459, verbatim records c.6567870091 and c.6567879365; b
 | Q-A: does OI constrain the admissible laws? | (b) | α, β, γ, δ, ε | O3 (name β or formalize γ) | Nothing for a paper analysis; (b) is `ready`. O3 is not decided here; γ is read as BSB's readings, of which γ-c reduces to β-conditioning |
 | Q-B: does it uniquely select one? | (b), "Architecture ⇒ unique μ" | branch choice itself | O3 | As Q-A. Any manuscript statement about γ waits on O3 |
 | Q-C: does it select the exponent 2? | (a), and (d) as one route to it | none: by E6 the exponent is invisible under every branch | O1 (formal target for (d): (d′) modulus-only dense readout, or Gleason/Busch noncontextuality); O5 (BORN-1 as a cited scope remark) | (a) and (d) are `blocked: owner questions` (O1) in the #1059 planning block. A record about (a) needs O1 first (BORN-SRC-1 §6) |
-| Q-D: are law and exponent independent or connected? | (a) × (b), and (d2) "a probability assignment under (b)'s measure" | all | O1 | Direction "law ⇒ exponent" on native data is decided by E6 (no law bears on it). Direction "exponent or context-independence ⇒ law" needs (d1)–(d4), and (d1) is a case of (c), blocked on O-INS |
+| Q-D: are law and exponent independent or connected? | (a) × (b), and (d2) "a probability assignment under (b)'s measure" | all | O1 | Direction "law ⇒ exponent" within the `Q_fb` construction is recorded by E6 (b)–(c) [P-main]: no law bears on it there. Direction "exponent or context-independence ⇒ law" needs (d1)–(d4), and (d1) is a case of (c), blocked on O-INS |
 
 ## 3. Independence criteria on `main`, and where they disagree
 
@@ -121,7 +123,8 @@ at `e8e8cd45`. Run 2026-11-30 (UTC).
 **Not found in the searched record** ("new" only in that sense): maximal entropy among ergodic laws
 on a finite representative; the comparison of "ergodic first" with "maximal entropy first"; a
 characterization of prior washout under conditioning on one-time window events; Haar uniqueness under
-general additive noise for q prime, α ≠ 0 (only q = 2, α = 1 on `main`); the reduction of
+general additive noise for q prime, α ≠ 0 (only q = 2, α = 1 on `main`), which is new to the corpus
+only, the noisy reversible-CA literature of §5 covering it in substance; the reduction of
 stochastic stability under linearly induced noise to the environment's law.
 
 ## 5. External literature (bibliographic records only)
@@ -154,11 +157,14 @@ Each source is used only for the statement named. Full texts were not read in th
    exponent unit must check that record first.
 4. The block's status sources cite `Main.md:20` and `:288` at `4759d27b`; at `D` the same text is at
    `:18` and `:290`.
-5. R1-INF's header says a delta review is required; a later commit applies re-review nits. Its exact
-   review standing should be confirmed before any result of this unit relies on it as established.
+5. R1-INF's header says a delta review is required. The reviews on #1431 (c.7025386849, ACCEPT WITH
+   NITS; c.7025429258, CONFIRMED at `ae72e9d4`, the version on `main`) supply it; the header line is
+   stale. Its standing is model review, not independent mathematical verification.
 6. LAW-LIFT's F-B (AW-HAAR, #914 c.7270573248) is recorded as unverified; this unit does not test it.
-7. The coordinator's direction admits "observer formation or physical preparation selects the relevant
-   law", while the readiness countercontrol bars a law selected for the behaviour sought. The plan
-   resolves this by testing observer and preparation selection as conditioning of the dynamics-admitted
-   family (prior washout), and by counting any law chosen because observers or records form under it
-   as readiness. This reading should be confirmed by the plan reviewer or the owner.
+7. The owner's direction admits "observer formation or physical preparation selects the relevant
+   law". Three mechanisms are kept apart: (a) conditioning an existing law on an observer or
+   preparation event, the only one this unit tests; (b) physical selection of the law through observer
+   formation by an independently justified mechanism, legitimate, open and untested here; (c)
+   readiness, where a law is preferred because it produces the observers or records needed, which is
+   circular. Only (c) is excluded, and only by the readiness clause. Testing (a) does not exhaust
+   observer-related selection.
