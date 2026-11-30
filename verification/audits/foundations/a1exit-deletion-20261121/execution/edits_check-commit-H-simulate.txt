@@ -1,0 +1,12 @@
+uniqueness: 477 edits, 0 fail; variants used {'old': 477}
+simulation: residual pointer lines 6 (6 allowed as listed, 0 unqualified)
+  allow AGENTS.md:1665 [A1] AGENTS.md §A.50 item 2 (line 1665 at feca0cd4) names "the A1 retirement plan of #1169" as an example of a plan needing owner approval; names the retirement, states no premise
+  allow book/The-Incompleteness-of-Observation-FULL.md:5916 [A1] ledger FP: FULL mirror of the appB anomaly conditions
+  allow book/The-Incompleteness-of-Observation-FULL.md:5927 [A1] ledger FP: FULL mirror of the appB anomaly conditions
+  allow book/appendix-b-derivations.md:235 [A1] ledger FP: anomaly condition (A1), appB:235/246
+  allow book/appendix-b-derivations.md:246 [A1] ledger FP: anomaly condition (A1), appB:235/246
+  allow papers/GR.md:58 [finite total system] finite-scope wording of ledger X-70 (P2 matches "finite total system")
+simulation: criterion-5/paraphrase hits on changed lines without a scope in their sentence: 0
+simulation: finite-scope and configuration-space preservation findings: 0
+simulation: identifier and count findings: 0
+RESULT PASS
