@@ -5279,7 +5279,7 @@ The baryon asymmetry inherits this status. Sakharov's second condition is CP vio
 
 **Standard status.** Not applicable in the conventional sense — this is a framework-specific question. Why does the universe have the particular bijection $\varphi$ rather than some other? Why these particular initial conditions for the bijection's evolution?
 
-**Framework status.** Partially addressed, partially outside scope. The reconstruction theorem establishes — under its stated modeling, mixing and nearest-neighbor premises — uniqueness only of the **local propagating lattice/gauge residue**. The Bell-inclusive full substratum remains underdetermined: H-Bell conditions the existence of the adopted preparation-indexed Bell completion, and uniqueness of that Bell-composite rule remains open. The question "why this $\varphi$?" therefore has a gauge-local layer and an additional Bell-completion layer.
+**Framework status.** Partially addressed, partially outside scope. The reconstruction theorem establishes — under its stated modeling and nearest-neighbor premises — uniqueness only of the **local propagating lattice/gauge residue**. The Bell-inclusive full substratum remains underdetermined: H-Bell conditions the existence of the adopted preparation-indexed Bell completion, and uniqueness of that Bell-composite rule remains open. The question "why this $\varphi$?" therefore has a gauge-local layer and an additional Bell-completion layer.
 
 *Within the reconstructed local equivalence class.* Gauge — no answer is physically required for representative choices that Theorem 24 identifies as observably equivalent. This statement does not identify all Bell-inclusive completions with one another.
 
