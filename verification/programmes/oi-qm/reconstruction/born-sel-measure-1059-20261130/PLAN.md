@@ -2,8 +2,8 @@
 
 **Standing.** Paper-only bounded unit under #1059 (BORN-SEL), authorized at #1059 comment 7272836483
 (`amaybaum`, 2026-11-30T08:22:51Z). Writer: Claude. Branch `research/born-sel-measure-1059-20261130`.
-Drafting snapshot `D`: `main` at `bfb66ac3`. Revision 1, answering the independent plan review of
-`363a2faf` (REVISE, R1–R8, nits 1–8). An independent non-author review accepts this exact plan before
+Drafting snapshot `D`: `main` at `bfb66ac3`. Revision 2: revision 1 answered the independent plan review of
+`363a2faf` (REVISE, R1–R8, nits 1–8); revision 2 applies the five nits of its acceptance at `f2723044`. An independent non-author review accepts this exact plan before
 any argument; the report gets its own review; merging needs a separate owner decision. No computation
 (hand-checkable algebra only), no Lean, no manuscript, Issue or registry edit, and no premise adopted.
 Evidence: `EVIDENCE.md` in this directory (items E1–E15).
@@ -19,8 +19,9 @@ does not decide the exponent (owner question Q-C), which is the next unit and is
 
 - **Four possibilities (owner direction).** (i) the dynamics uniquely selects a law; (ii) the
   dynamics constrains a family without selecting; (iii) observer formation or preparation selects the
-  relevant law; (iv) an additional physical principle is necessary. The outputs in §6 can express each,
-  within the limits disclosed in §6 and §8.
+  relevant law; (iv) an additional physical principle is necessary. In §6, (i) and (ii)
+  are output labels; (iii) cannot be reached on these settings (§6, reachability); (iv) appears only as
+  the conditional sentence attached to (ii) and NO-CONSTRAINT.
 - **Three observer-related mechanisms, kept apart.** (a) Conditioning an admitted law on an observer or
   preparation event: legitimate, and the only mechanism tested here. (b) Physical selection of the law
   through observer formation by an independently justified mechanism: legitimate, open, and not tested
@@ -28,7 +29,9 @@ does not decide the exponent (owner question Q-C), which is the next unit and is
   circular, and excluded by T3 only. Testing (a) does not exhaust observer-related selection; the scope
   is not widened to (b).
 - **Three Haar classes, used in every principle cell.** H-C: Haar is compatible with OI (admitted).
-  H-P: Haar follows from OI plus a stated principle, named. H-N: Haar follows from OI necessarily. The
+  H-P: Haar follows from OI plus a stated principle, named. H-N: Haar follows from OI necessarily. H-N means "from the dynamics proper (the axioms, the A5 rule
+  and the carrier), with no measure posit"; Main's posit (iv), P0 and P4's noise count as named
+  additional principles under H-P, consistent with the ledger's "not derived". The
   same three classes are applied to any other selected law (for example counting or a longest-orbit
   law). H-N is refuted on `main` for the native rules in every dimension, since `δ₀` is invariant
   (`phi_fixes_zero` [K]), and on native `d ≥ 2` also by K-stag and R1-INF Prop. 9(b).
@@ -151,7 +154,7 @@ item 5). A report cell resting on R1-INF carries this mark.
 ## 6. Decision rule (first match per setting; exclusive and exhaustive; not relaxed after the argument)
 
 **C-D** (on `𝓕_D`; reported also on `Inv_G`): SELECTS iff `|Erg_⟨F⟩| = 1`; NO-CONSTRAINT iff `𝓕_D` is
-every law; CONSTRAINS iff `|Erg_⟨F⟩| ≥ 2` and `𝓕_D` is not every law; INCONCLUSIVE otherwise.
+every law, with `|S| ≥ 2`; CONSTRAINS iff `|Erg_⟨F⟩| ≥ 2` and `𝓕_D` is not every law; INCONCLUSIVE otherwise.
 **C-O** (mechanism (a)): SELECTS iff, for every event in the class (S-fin: every `E ⊆ S`; S-tor, S-inf:
 `𝓔_W` with the next-tick observable, every `W`), the conditional law agrees across `𝓕_D` and across
 `𝓕_D⁺`; FAILS on a witness; INCONCLUSIVE otherwise.
@@ -166,7 +169,9 @@ VERIFIED and passes T; NO-T-SELECTION iff each has (u) REFUTED or fails T; INCON
    the admitted law. If a unique law is required, it needs a principle beyond P1/P5 and conditioning
    (a); whether observer formation (b) supplies one is not tested."
 5. **NO-CONSTRAINT** if C-D = NO-CONSTRAINT and C-O = FAILS, with the same conditional sentence.
-6. **INCONCLUSIVE**, step named, otherwise.
+6. **(ii), C-O INCONCLUSIVE** if C-D = CONSTRAINS and C-O = INCONCLUSIVE, with the same conditional
+   sentence and the open step of C-O named.
+7. **INCONCLUSIVE**, step named, otherwise.
 
 C-P is reported beside every label. With SEL-T, the text names each selector, its recorded physical
 status and its Haar class, and Q-AG. A selector whose recorded status is a posit, criterion or named
@@ -212,8 +217,8 @@ label (i) fires and no selector's recorded status is a derived result.
 - Hence label (ii) on S-tor and S-inf, and the terminal statement "no independently justified unique
   selection within the list" wherever (i) does not fire.
 - The §4 cells. Q-N1's answer (Haar) and Q-W∞ (⇐).
-- **Informative outputs:** Q-E (b), (d), (e1), (e2), (f); Q-W∞ (⇒) and (na); Q-N1 for `q > 2`; Q-N2 and
-  H-IND; Q-T; Q-AG.
+- **Informative outputs:** Q-E (b), (d), (e1), (e2), (f); Q-W∞ (na), the informative part of Q-W∞, with
+  (⇒) an elementary generalization of the disclosed witness; Q-N1 for `q > 2`; Q-N2 and H-IND; Q-T; Q-AG.
 
 ## 9. Provenance and support
 
