@@ -1,4 +1,4 @@
-# VERIF-R2: targeted mathematical verification — evidence review (rev1)
+# VERIF-R2: targeted mathematical verification — evidence review (rev2)
 
 **Standing.** Planning record only. Writer: Claude. Pinned source: `main` =
 `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Read-only source reading; no proof check, no Lean

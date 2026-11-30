@@ -1,4 +1,4 @@
-# VERIF-R2: targeted, proportional mathematical verification — plan (rev1)
+# VERIF-R2: targeted, proportional mathematical verification — plan (rev2)
 
 **Standing.** Planning record only, under the owner's planning authorization of 2026-11-30 (quoted in
 EVIDENCE.md). It authorizes no proof check, no Lean work, no computation, and no change to a
