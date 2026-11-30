@@ -1,0 +1,4 @@
+PASS E1 embedding of a Gamma2 behaviour into Gamma3 (3 settings, 3 outcomes) and Gamma4 (third party, fixed outcome) is normalized, no-signalling, and restricts back exactly (shown on the PR box)
+PASS K-L(b) COMP-DYN holds in classical theory: CNOT is reversible and maps uniform x delta_0 to a correlated non-product state
+PASS K-L(b) REP-LO in Gamma2: every deterministic local table is no-signalling, hence satisfies bipartite LO
+ck3_checks: ALL PASS
