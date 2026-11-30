@@ -1,0 +1,1081 @@
+{
+ "schema": "a1exit-evidence-manifest-v1",
+ "source_branch": "tools/a1-evidence-reviews-20261128",
+ "authority": "owner decision G-1, #1477 comment 7268535727",
+ "files": [
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/hslope-classification/classification.json",
+   "source_commit": "d2134cd2269da0131058862cd7f8ac3fe782bf50",
+   "source_path": "evidence/reviews-20261128/hslope-classification/classification.json",
+   "blob": "99635b1632f7044f1ea548c3eaa44d702875b9a1",
+   "sha256": "475590e8f7e906223e4646ad3c1cb6a5ac637031a85ed5e49b6b7f60a523f71f",
+   "bytes": 97804,
+   "reason": "32.8 row 4"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/hslope-classification/review.md",
+   "source_commit": "d2134cd2269da0131058862cd7f8ac3fe782bf50",
+   "source_path": "evidence/reviews-20261128/hslope-classification/review.md",
+   "blob": "f7c5f1454446afdb72732f60103e0c2ca124df19",
+   "sha256": "374c5bd272cbb86c8efc9bd636be03eee4817ee06d9227016376d09ae3e8c656",
+   "bytes": 12575,
+   "reason": "32.8 row 4"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/hslope-classification/sites.tsv",
+   "source_commit": "d2134cd2269da0131058862cd7f8ac3fe782bf50",
+   "source_path": "evidence/reviews-20261128/hslope-classification/sites.tsv",
+   "blob": "8b03935b8453993d17962b40d5e61cc87aa378b9",
+   "sha256": "b1b28d5b9a3fa51f913c857b47872f55c920c8834585a4ccc4f3cd22cd3428f2",
+   "bytes": 1068,
+   "reason": "32.8 row 4"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/adjudication-4620565c/review-s1-list.md",
+   "source_commit": "6db06c47ee7ffcb920ef358fab81a4a56b57d6ce",
+   "source_path": "evidence/reviews-20261128/adjudication-4620565c/review-s1-list.md",
+   "blob": "a86ffe5ac9b8ce358d5f8e01bc3d573ca57fa3bf",
+   "sha256": "af234b553d747a5c5fc77c9d726714b156dfb3d9ce8b2933108c3435a3aeb073",
+   "bytes": 16949,
+   "reason": "32.8 row 5"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/adjudication-4620565c/review.md",
+   "source_commit": "6db06c47ee7ffcb920ef358fab81a4a56b57d6ce",
+   "source_path": "evidence/reviews-20261128/adjudication-4620565c/review.md",
+   "blob": "69afeb204d9d436972d75572b92d362c701aba77",
+   "sha256": "c6432c3e11701f2e1fc6aea654023a967a3fe8b44c8e71fcf1f2749edcc4a733",
+   "bytes": 16078,
+   "reason": "32.8 row 5"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/q7-correction-review-486ce9eb.md",
+   "source_commit": "4d12bd54fbb597894d71d540601930fb1decd8ad",
+   "source_path": "evidence/reviews-20261128/q7-correction-review-486ce9eb.md",
+   "blob": "35b576c58fd8dd2931445336ec4203e7ae04fd21",
+   "sha256": "60a36491ccd9aec5c8724803aaf87aa7350c7d51b36ad6bd32abb2a651b878d8",
+   "bytes": 20459,
+   "reason": "32.8 row 6"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/q8-records-review-f68aac32.md",
+   "source_commit": "e9ec6f94499ac018de967fe4ca4b1b52e3204ad7",
+   "source_path": "evidence/reviews-20261128/q8-records-review-f68aac32.md",
+   "blob": "3e71c089585f8a0bcd068deec2f46ce595fcd603",
+   "sha256": "5de7acb1d43e1a13f229d3f2bf1d0a955b57c533c23b7ba0d0dface9972458c9",
+   "bytes": 7058,
+   "reason": "32.8 row 7"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/structural-silence-sweep-1ab6fa73/review.md",
+   "source_commit": "136a1992b530b375e8aef23e828fbc7953922429",
+   "source_path": "evidence/reviews-20261128/structural-silence-sweep-1ab6fa73/review.md",
+   "blob": "8dcf51905066e74d480fd35d24f6ae192c9d5066",
+   "sha256": "4b04a563ca2e5cfbd0422c458f0f082d946f0fb984a090919cf26c4489635b52",
+   "bytes": 9925,
+   "reason": "32.8 row 8"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/q10-q11-combined-review-6a0e2015.md",
+   "source_commit": "08442347491034266694653917f3f3412976666f",
+   "source_path": "evidence/reviews-20261128/q10-q11-combined-review-6a0e2015.md",
+   "blob": "637eb64710d0829c765633f0466024699d405014",
+   "sha256": "4e910e486ef72160f025c6da58bd2ff9f051451440b0adb7a2b49bdc11e10189",
+   "bytes": 17854,
+   "reason": "32.8 row 9"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-delta-final-47ab8c0d.md",
+   "source_commit": "7dcb315a29b9900c03b51020997438f3839ab49a",
+   "source_path": "evidence/reviews-20261128/scientific-delta-final-47ab8c0d.md",
+   "blob": "635a6ef675402c4080cdb4f734c233ad7b61e379",
+   "sha256": "5623f67ee684163cc7159d0ebd257745b4d96a29df2d1b9d8da240ee100db1c0",
+   "bytes": 30903,
+   "reason": "32.8 row 10"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/item2ii-classification-47ab8c0d/classification.json",
+   "source_commit": "7dcb315a29b9900c03b51020997438f3839ab49a",
+   "source_path": "evidence/reviews-20261128/item2ii-classification-47ab8c0d/classification.json",
+   "blob": "8409ebc85898fce34aa7ba37a081ba279a4bd297",
+   "sha256": "7c289d69dac0cac5616f6ad7c7ed8a10105201367dff38cac9b9cf936984181f",
+   "bytes": 1023591,
+   "reason": "32.8 row 11"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/item2ii-classification-47ab8c0d/review.md",
+   "source_commit": "7dcb315a29b9900c03b51020997438f3839ab49a",
+   "source_path": "evidence/reviews-20261128/item2ii-classification-47ab8c0d/review.md",
+   "blob": "8a1215f6cc6d09edb4fba2267898c17057f53e74",
+   "sha256": "c91387e4c36d0defbc39ede085917a51bcdac37b91443f23c6ce818c210e1929",
+   "bytes": 18409,
+   "reason": "32.8 row 11"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/mechanical-verification-47ab8c0d/item2i-d-map.json",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/mechanical-verification-47ab8c0d/item2i-d-map.json",
+   "blob": "24688d036aa1ea28a3446125fa8c6bd7bc7a6a38",
+   "sha256": "3e5ee276c23b4dce54ecd07a8c98a0300917decaa8d65d9a6e469b563f70a293",
+   "bytes": 16516,
+   "reason": "32.8 row 12"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/mechanical-verification-47ab8c0d/item2i-f-list.json",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/mechanical-verification-47ab8c0d/item2i-f-list.json",
+   "blob": "ddb2ebee649f5b38e75d492a7c1d65f9f426d688",
+   "sha256": "8b653071dc4a4131b9022d60f36986c97a0e1bb732c892c1afd95568f8a09ca6",
+   "bytes": 159987,
+   "reason": "32.8 row 12"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/mechanical-verification-47ab8c0d/item2i-result.json",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/mechanical-verification-47ab8c0d/item2i-result.json",
+   "blob": "988636b0abe1c1cc5158263d91c678d6fe03e4f2",
+   "sha256": "bd951be4bbc5908378871c0969e2e5fc5270443879bf137b224af06fe12dc467",
+   "bytes": 207506,
+   "reason": "32.8 row 12"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/mechanical-verification-47ab8c0d/negative-controls.json",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/mechanical-verification-47ab8c0d/negative-controls.json",
+   "blob": "261feba83e326a6462e179ab1b04522088386acc",
+   "sha256": "b61b65611132e8ea365631e1d5cf22af2e7340bb7abc386ee26a93f020193a36",
+   "bytes": 65449,
+   "reason": "32.8 row 12"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/mechanical-verification-47ab8c0d/reconcile-dispositions.json",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/mechanical-verification-47ab8c0d/reconcile-dispositions.json",
+   "blob": "4e8f79e1ef51224b82a6efc3bc8522916c68aad0",
+   "sha256": "cf968cce646e9d14da89fb00b00f5e7077ccbf0199229fcd6ac969858202b502",
+   "bytes": 414227,
+   "reason": "32.8 row 12"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/mechanical-verification-47ab8c0d/runs.json",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/mechanical-verification-47ab8c0d/runs.json",
+   "blob": "c50dfa90735719731ee0f0819b4d56c09dbe5620",
+   "sha256": "010e565a21fae3e2d6c058e8d3d8f96816d4e023896bef23d18673c53c3269c4",
+   "bytes": 53126,
+   "reason": "32.8 row 12"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-delta-final-d2c8d803.md",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/scientific-delta-final-d2c8d803.md",
+   "blob": "cff69dcfe468046a239023c17f80611d05537abd",
+   "sha256": "bfa462ee97eaf253ff1d4f493c6adacf56604d2854a3e3a2cbfaf43084409772",
+   "bytes": 23049,
+   "reason": "32.8 row 13"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/item2ii-classification-d2c8d803/classification.json",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/item2ii-classification-d2c8d803/classification.json",
+   "blob": "defa6b220cc2ecc04d2c981f9845192b839ae9df",
+   "sha256": "e0e1b34144025eb7b055d221f33c613af26fcaa94e91f0b3b3d681a539a5ffdb",
+   "bytes": 557233,
+   "reason": "32.8 row 14"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/item2ii-classification-d2c8d803/review.md",
+   "source_commit": "55076e41f2a6d500565c070a22ca7b64ef84b062",
+   "source_path": "evidence/reviews-20261128/item2ii-classification-d2c8d803/review.md",
+   "blob": "92be7a447dc5220f0b700fede5e90a964f57b41c",
+   "sha256": "44d9c5b7f36b83312caa1dd3cdda5a7b4c09e3ba14af2108861c43e368023af9",
+   "bytes": 16023,
+   "reason": "32.8 row 14"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/q14-review-36902b97.md",
+   "source_commit": "d6788be20a114103e3d609580a0cd31b46bf64df",
+   "source_path": "evidence/reviews-20261128/q14-review-36902b97.md",
+   "blob": "acbfef7527941c15347281870a2143de50fc070d",
+   "sha256": "af01e9ab5f1f18bcc9ebd72dc43e4d2f0404172f334f98dd8b3c0c15b07be0b8",
+   "bytes": 18101,
+   "reason": "32.8 row 15"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-final-e5fa0b46/clause-f.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/scientific-final-e5fa0b46/clause-f.json",
+   "blob": "5967231f2dedaccd96f2c1fdc2f1074da15fcbea",
+   "sha256": "af2583b175811d34acf18601d5c61ec2c7e5852132749fe3caffe60311d40274",
+   "bytes": 143097,
+   "reason": "G-1 (a)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-final-e5fa0b46/item2i-result.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/scientific-final-e5fa0b46/item2i-result.json",
+   "blob": "bb9647cd5559359aba090fce19bbf25bfbc38f86",
+   "sha256": "ab404a5f62de639ba2c6e86b20db8559f31bc0905915e54527d7e830797e2916",
+   "bytes": 206496,
+   "reason": "G-1 (a)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-final-e5fa0b46/r1468/delta.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/scientific-final-e5fa0b46/r1468/delta.json",
+   "blob": "416791cdedac0c114b87d87b2d9fe5956ac449f4",
+   "sha256": "09bce805fc2202381adcd00f258dc909a5cd96b43c372bd8f6dd5160e1111cee",
+   "bytes": 7542,
+   "reason": "G-1 (a)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-final-e5fa0b46/r1468/drift.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/scientific-final-e5fa0b46/r1468/drift.json",
+   "blob": "e35c5662b12e6e8b91399518132ab3e93fa0a4bf",
+   "sha256": "7c8890df3c67e58789ea1da1862f60ac980c32375d710d773a0efcda60a28f0f",
+   "bytes": 205,
+   "reason": "G-1 (a)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-final-e5fa0b46/r1468/recheck.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/scientific-final-e5fa0b46/r1468/recheck.json",
+   "blob": "96666cdb6f7169bba18a8c8c719fe4b9281804d0",
+   "sha256": "8cba0698b53832eb9cd3ca849d745a64fa716f6d8f216c218789be627e0e0d8e",
+   "bytes": 2219,
+   "reason": "G-1 (a)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-final-e5fa0b46/rederive.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/scientific-final-e5fa0b46/rederive.json",
+   "blob": "b1ee743797f0bff902acee680e14dc8325229a08",
+   "sha256": "b113e8ca3a16d9d11025156e254f1ada07ddea9762887450bc36967e680c32b6",
+   "bytes": 445659,
+   "reason": "G-1 (a)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/scientific-final-e5fa0b46/review.md",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/scientific-final-e5fa0b46/review.md",
+   "blob": "29d1a1330365bf4a85b2295af3d0a8d3d09b8bfc",
+   "sha256": "8c869310235c898371d7b375a3f6678a31cd19ebdfabacd79f3c3aa3134701c6",
+   "bytes": 51048,
+   "reason": "G-1 (a)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/diagnostic-46304263332/jobs.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/diagnostic-46304263332/jobs.json",
+   "blob": "44bfe323352bbc2dd6c326dffab4e843bc6d8b19",
+   "sha256": "6a6d6834544ad9059a6b1cfd833f53d0dfc1bd0c30578c59d216d80b2aa2b595",
+   "bytes": 53739,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/diagnostic-46304263332/run.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/diagnostic-46304263332/run.json",
+   "blob": "c4f2266851ecdf5654141ec2c90d2d7c587f9162",
+   "sha256": "159a17682d257972b8c3fd1a526693bcd13b8ce69562974af76b8447ec45afdf",
+   "bytes": 379,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/SHA256SUMS",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/SHA256SUMS",
+   "blob": "a39a1d4b2bac07801d1026a9a93f0fa369f8f36d",
+   "sha256": "d49809a8a6274ea16ce76c7407666e84908eef3d65d18ae0e81cc52f926247ea",
+   "bytes": 2186,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/T0dd.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/T0dd.txt",
+   "blob": "bac84a6fc45f04b69dbf92ec0e4731598e70c113",
+   "sha256": "b9b93399aecfa55d14275c5c9d78df0903dd5a62e1b13a526607581eeefb6586",
+   "bytes": 1385,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/ids.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/ids.txt",
+   "blob": "8f6ee50809a1748c58221ab99f4f0ad89018534d",
+   "sha256": "f01e3b6f946f6c79491edee49d19df3072468a055c5fba9ac316f1088f715830",
+   "bytes": 383,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/pc-commit-T0dd.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/pc-commit-T0dd.json",
+   "blob": "ba5c665909eeb1436783f0c1a4f6e3fa51f0b070",
+   "sha256": "227db7da57e1fed8e9cc4384c195e47f59d6c8db1390b648525948712032d5b0",
+   "bytes": 921,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/pc-reconcile-P.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/pc-reconcile-P.json",
+   "blob": "db6d19d6f0b15dca8b3f741e2fae7271c09c6abb",
+   "sha256": "853543469f212f02918bedcbddc3e2ab70ef24a82d49e7cce05dff364e39dab5",
+   "bytes": 18477,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/pc-reconcile-Pstar.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/pc-reconcile-Pstar.json",
+   "blob": "6608cc4c25f6d4153623efdf147399ffed53024d",
+   "sha256": "ddc44002d6d2fd23ed9309e357e23934431b7272cf3ba1277ee81850e1ca8c2f",
+   "bytes": 17866,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/pc-self-test.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/pc-self-test.json",
+   "blob": "ea05ae1235380ccfd3ce774043fa5e5d2f0702a9",
+   "sha256": "9f67e69052703de4cb86edf36a297bbe24057418e1e5ce64e9f47ae061f9f7be",
+   "bytes": 27345,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/pc-tree-T0dd-mutants.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/pc-tree-T0dd-mutants.json",
+   "blob": "d0aec0dfd7284bdffa9fe5e3dd19b44626ae7eef",
+   "sha256": "edd2b95a9ae2cc86a228fb46f576eb8cbbc816a00c80fb8dbfb0a6d7d8430097",
+   "bytes": 1834,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/pc-verify-ledger.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/pc-verify-ledger.json",
+   "blob": "6e58160b83dc88b88e14dcc781801b99991e2ccb",
+   "sha256": "587d1301c041107e52205fd8d99a5a33357a0240c6a200731cc0f9c97e10763b",
+   "bytes": 735,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg1/pc-verify-pins.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg1/pc-verify-pins.json",
+   "blob": "d1478b3d5bf1f893e1f0660e49d16b246c03f199",
+   "sha256": "2a3a2058fc8016ff0bf8bfa4bd05061cccf5dda9774e22dbe9ea5fbf83a621a7",
+   "bytes": 632,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg2/release-gate-T0dd-steps.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg2/release-gate-T0dd-steps.json",
+   "blob": "76518bec73773fb37b1fae14a405dd4f2f98f9ac",
+   "sha256": "88b072609472901c8df41f9100f22940f3666a4642f141257654d0f396813efe",
+   "bytes": 7923,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg2/release-gate-provT1dd-steps.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg2/release-gate-provT1dd-steps.json",
+   "blob": "e2c78fa3d7df690ccd182e6b6191e58236236c69",
+   "sha256": "17a1601ad221c9176ba0e419db83960c7fe1cf1787f289b7d93fb8f64d091b16",
+   "bytes": 7923,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg2/result.md",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/pfg2/result.md",
+   "blob": "a00700bcb670565fd53ac11d3d58385d46b8438a",
+   "sha256": "710b923856add8c71937270d33c82db835705f173481b5d54a5d40e5d182dd79",
+   "bytes": 9081,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/review-candidate-f0fc684e.md",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/review-candidate-f0fc684e.md",
+   "blob": "82b5409ef32d2bcb1ca95afdcac31170943c7060",
+   "bytes": 9689,
+   "reason": "G-1 (b)",
+   "source_sha256": "08aed5256d7eeb193163bab649a6aa70175195820c698e81656e536e592720fc",
+   "sha256": "16ca45c4d025470f5149cbf4dd33da452a7871506b021576f4942c9016894826",
+   "redaction": {
+    "authority": "owner decision G-1 redaction, #1477 comment 7268702231",
+    "substitution": {
+     "from": "\"\u0073cratchpad\"",
+     "to": "\"<workspace>\"",
+     "occurrences": 1,
+     "from_sha256": "1aa986de548a46f6ccac6908ce8464d4d260bbc60c8b0296a7d229e732f67156",
+     "note": "\"from\" is written with a JSON unicode escape so that this file does not itself carry the scanned word; it decodes to the exact replaced text"
+    },
+    "reason": "the SC-42 added-text scan reads the word as a local path; it names a scan term, not a path"
+   }
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/review-pr1643-97fb5fd1.md",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/prefreeze-f0fc684e/review-pr1643-97fb5fd1.md",
+   "blob": "6ffda6bcdc897043638402de803061483bed7126",
+   "sha256": "d0f4de3d04a98be8379d34faded3079f2377a6f49fdb202714a0ca21bb7a67cb",
+   "bytes": 4217,
+   "reason": "G-1 (b)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/NOTE.md",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/NOTE.md",
+   "blob": "6f70a2c060950282b042af4485ebfc7879378745",
+   "sha256": "b059a28eebfd394fa0270f85e56bfbb325851afb48806150f65e6021bd9ba153",
+   "bytes": 723,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/SHA256SUMS.all",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/SHA256SUMS.all",
+   "blob": "858151c10dd39a964bc834366554ad56d72d1c4b",
+   "sha256": "81ff2fcf2e9354ac73a225c9034203797bff0584364caacde49d79cca44f6e98",
+   "bytes": 4801,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/T1dd.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/T1dd.txt",
+   "blob": "8072f78509a3403baa8434fd3281ddf92516016e",
+   "sha256": "dd65879de396e56cd280a39d54584a30093bb2c1a7db65c425ed6779741a1a2e",
+   "bytes": 1717,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/build.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/build.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/head.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/head.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/inputs.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/inputs.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/pdf-pages.tsv",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/pdf-pages.tsv",
+   "blob": "18f5c4b2c51a57de8a5c58d3a1a4f30aa4a72b27",
+   "sha256": "365a81f174e01b8f8d67c07dda43a625fdbbcbc4d93c5adb21d7d3a30d90da44",
+   "bytes": 252,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/plan.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/plan.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/preserve.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/preserve.rc",
+   "blob": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+   "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/preserve_check-commit.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/preserve_check-commit.json",
+   "blob": "ba5c665909eeb1436783f0c1a4f6e3fa51f0b070",
+   "sha256": "227db7da57e1fed8e9cc4384c195e47f59d6c8db1390b648525948712032d5b0",
+   "bytes": 921,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/preserve_check-tree.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/preserve_check-tree.json",
+   "blob": "33d3167d682cc5863428ce86a37c56cee455fa33",
+   "sha256": "427438f6c0086e40e0a71c14a38515efa1247ef1711e702e0aad6a81c650fc0e",
+   "bytes": 2866,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/preserve_check-verify-ledger.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/preserve_check-verify-ledger.json",
+   "blob": "6e58160b83dc88b88e14dcc781801b99991e2ccb",
+   "sha256": "587d1301c041107e52205fd8d99a5a33357a0240c6a200731cc0f9c97e10763b",
+   "bytes": 735,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/preserve_check-verify-pins.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/preserve_check-verify-pins.json",
+   "blob": "d1478b3d5bf1f893e1f0660e49d16b246c03f199",
+   "sha256": "2a3a2058fc8016ff0bf8bfa4bd05061cccf5dda9774e22dbe9ea5fbf83a621a7",
+   "bytes": 632,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/result.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/result.json",
+   "blob": "fae2f199c10bb7e04b0244a877b503c799cd64d9",
+   "sha256": "a4133dbdfb750761f91b4955528fb340068cdcaadc0e3828a0daf240205c8977",
+   "bytes": 3380,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/tex-diff.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/tex-diff.txt",
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/toolchain-versions.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/toolchain-versions.txt",
+   "blob": "72cfd90abd773ee0c26483cc61fefada1356d93e",
+   "sha256": "a97a4101490b3e4e14d5a75a1e2620566ba1d3a11d47bdd0863c9533a3a9c1c3",
+   "bytes": 494,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/art/out/toolchain.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/art/out/toolchain.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/build_t1dd.sh",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/build_t1dd.sh",
+   "blob": "ff9fd5be4a086c96904162f7eef26daa04e858f4",
+   "sha256": "7575980e29c7467615bf29bc400cae2f6485961c9f6f222c837bafd77644cc9a",
+   "bytes": 10771,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/expected-t0dd-for-build.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/expected-t0dd-for-build.json",
+   "blob": "60f8c496ea64d83b574af6fbc9977349695f2a75",
+   "sha256": "f0f512ae3a47c57f44b80541c5a6f1a9549dd8d93800005df7b9ad7367afad8d",
+   "bytes": 3358,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/host/artifact-15329481850.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/host/artifact-15329481850.json",
+   "blob": "ccda4ac29f3abec7b8555b55f6405a0f2348eb33",
+   "sha256": "c013ea0dd96e23499bcb83649c1e2a5acfba746acb47e028832f7b99ee9fe406",
+   "bytes": 735,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/host/jobs-46308464183.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/host/jobs-46308464183.json",
+   "blob": "1c55d90da90703d807c4cdb3fcfe757c0185306f",
+   "sha256": "33a90dc09e4da7bca072edfcf0c0f18f7b958af69197c1ba657a804ff675cf50",
+   "bytes": 4090,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/host/run-46308464183.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/host/run-46308464183.json",
+   "blob": "468e12e3da92c5d609ab8450a9e2bf689bb92a1c",
+   "sha256": "5d43c94e42e748ef43db0e5c8a8a4cfd27b173b3b619f8c3849bcbbe7fea6de8",
+   "bytes": 12447,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/diff-T0dd-T1dd.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/diff-T0dd-T1dd.txt",
+   "blob": "9686e0e1419fff83aa6b4ea7abdcfa80a9a72e4f",
+   "sha256": "56503ad28773e23cdbe6e2545d568eeda0985545af888c36457cdb02ad1075ac",
+   "bytes": 1209,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/expect-trial-T0.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/expect-trial-T0.json",
+   "blob": "1e7d2243861e7502936de43a2f3bd7784941ba70",
+   "sha256": "2786ee016e2bea7a23632833a297b8488098bbf7d1a1900e439f62e0d20657eb",
+   "bytes": 745,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/expect-trial-T0.out",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/expect-trial-T0.out",
+   "blob": "4b0ca08570ec6863e9d6ded0f76959079ead1cd2",
+   "sha256": "6e00dc2d91b513d2dc16df0e22329b85fb3e0a29bce12e1433ee8f5e025d4875",
+   "bytes": 251,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/pc-commit-T1dd.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/pc-commit-T1dd.json",
+   "blob": "4474c97d31906285bee1e31c9a1f1aafeecf2c00",
+   "sha256": "75361775e221ab361a72a3119d1d904c505fd8434901748c96e9ba512ab00acf",
+   "bytes": 921,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/pc-commit-T1dd.out",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/pc-commit-T1dd.out",
+   "blob": "7ebf5d067ab29fb6052aee07a8b088d927ba4610",
+   "sha256": "1eb331c90db6886293e47da939f228924b0b334c68f12d559617c09561de4557",
+   "bytes": 685,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/pc-tree-T1dd.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/pc-tree-T1dd.json",
+   "blob": "fd6b1725a8ad2bd3c55b353afa4994e439315bd6",
+   "sha256": "054913febdf4512ca8ce2d49847208188c2cd28f7979ddcde63133a272043dc8",
+   "bytes": 3094,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/pc-tree-T1dd.out",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/pc-tree-T1dd.out",
+   "blob": "9c7350474712b9b2203f042b39dedfc09427c071",
+   "sha256": "59f12fc189b82827bbfec50731d5748f1aa743fcfabbeed9435f468b6280a9e9",
+   "bytes": 2471,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/t1dd-wt-status-after.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/t1dd-wt-status-after.txt",
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/verify-run.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/verify-run.json",
+   "blob": "f6abfffff8d24a330e5279aa5d9fa06247381afd",
+   "sha256": "38b4527c341d21b6a8a3eab7e421cf2bd021ee83d67d6d1dae2c893cc56a1940",
+   "bytes": 786,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/out/verify-run.out",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/out/verify-run.out",
+   "blob": "0138753a21daed404439eaf0656b9eb8bb7eadcf",
+   "sha256": "7e58088acf719450f6cdd4b3b73d4e1ec2e7dda6153fc69057960c08d08f4024",
+   "bytes": 358,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/work-t1b1/diff.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/work-t1b1/diff.txt",
+   "blob": "36665c237e04d93066a2ec73097ec53681df64f5",
+   "sha256": "e2f7fcbeb6d2b81f8286bbef0ae7a3b994e6ac20ffac5b14eebfd386264d22c7",
+   "bytes": 219,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/work-t1b1/message.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/work-t1b1/message.txt",
+   "blob": "eaae69d99c6d19e6d0ee3a3ab8c34d2a3cf49d96",
+   "sha256": "d4861de399d24e4e32abfa9ada73fff174201d389d05432684f78fdfae20706c",
+   "bytes": 689,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/work-t1b1/verified.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/work-t1b1/verified.json",
+   "blob": "7b810ca74b501e0d0facea0f0f3da43b17189aab",
+   "sha256": "f7ac9f836a5d5e965bee98ec419614d232d1154863688bb341d3927e473e99ce",
+   "bytes": 1053,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/work-t1b2/message.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/work-t1b2/message.txt",
+   "blob": "eaae69d99c6d19e6d0ee3a3ab8c34d2a3cf49d96",
+   "sha256": "d4861de399d24e4e32abfa9ada73fff174201d389d05432684f78fdfae20706c",
+   "bytes": 689,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T0dd/work-t1b2/verified.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T0dd/work-t1b2/verified.json",
+   "blob": "7b810ca74b501e0d0facea0f0f3da43b17189aab",
+   "sha256": "f7ac9f836a5d5e965bee98ec419614d232d1154863688bb341d3927e473e99ce",
+   "bytes": 1053,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/SHA256SUMS.all",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/SHA256SUMS.all",
+   "blob": "3a4aa1477ded2fd914b4344fa9c2bc9c1d9d4659",
+   "sha256": "19c249b95eb8864088c13cdc31a8966767174317610f1c8ec0face9f269d86b5",
+   "bytes": 5881,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/build.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/build.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/guards.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/guards.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/guards_check-mutants.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/guards_check-mutants.json",
+   "blob": "9a6f4731a65384a298dc369cf595e63bc2354e43",
+   "sha256": "ee9df8d18ef7ff079a8ac91cebc316a15cdfc3d342d6ec0a8f9bd37b58e57356",
+   "bytes": 8909,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/head.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/head.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/inputs.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/inputs.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/pdf-pages.tsv",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/pdf-pages.tsv",
+   "blob": "18f5c4b2c51a57de8a5c58d3a1a4f30aa4a72b27",
+   "sha256": "365a81f174e01b8f8d67c07dda43a625fdbbcbc4d93c5adb21d7d3a30d90da44",
+   "bytes": 252,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/plan.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/plan.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/preserve.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/preserve.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/preserve_check-commit.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/preserve_check-commit.json",
+   "blob": "4474c97d31906285bee1e31c9a1f1aafeecf2c00",
+   "sha256": "75361775e221ab361a72a3119d1d904c505fd8434901748c96e9ba512ab00acf",
+   "bytes": 921,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/preserve_check-tree.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/preserve_check-tree.json",
+   "blob": "276e8f69f8e3723ccad94fdf678d9891642ab9b1",
+   "sha256": "b67140ab1cf59519ddabf1cfba9fd39ab7fbc8460ceafc32774d500cdc360562",
+   "bytes": 1969,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/preserve_check-verify-ledger.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/preserve_check-verify-ledger.json",
+   "blob": "6e58160b83dc88b88e14dcc781801b99991e2ccb",
+   "sha256": "587d1301c041107e52205fd8d99a5a33357a0240c6a200731cc0f9c97e10763b",
+   "bytes": 735,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/preserve_check-verify-pins.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/preserve_check-verify-pins.json",
+   "blob": "d1478b3d5bf1f893e1f0660e49d16b246c03f199",
+   "sha256": "2a3a2058fc8016ff0bf8bfa4bd05061cccf5dda9774e22dbe9ea5fbf83a621a7",
+   "bytes": 632,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/result.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/result.json",
+   "blob": "9458053c5b9a2b32bf7267d49298e11edca65fd0",
+   "sha256": "2b5a8ae42c7a0df50f83eca8937be8bc1ffcc6593185f605a8c217e466f94b27",
+   "bytes": 2420,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/tex-diff.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/tex-diff.txt",
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/toolchain-versions.txt",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/toolchain-versions.txt",
+   "blob": "72cfd90abd773ee0c26483cc61fefada1356d93e",
+   "sha256": "a97a4101490b3e4e14d5a75a1e2620566ba1d3a11d47bdd0863c9533a3a9c1c3",
+   "bytes": 494,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/art/out/toolchain.rc",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/art/out/toolchain.rc",
+   "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+   "bytes": 2,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/full/SHA256SUMS",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/full/SHA256SUMS",
+   "blob": "c6c213e528b545a7bd732bfdac811668f5fcfe45",
+   "sha256": "22dc7268773b5d119ba57c6e343c5e13c3a7da4e88d5c4999e490dae38535f66",
+   "bytes": 334,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/host/artifact-15330944197.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/host/artifact-15330944197.json",
+   "blob": "89ad1bb2b50326ca4d94b09e1f319d2d3fa65655",
+   "sha256": "ad81c8ba977cbd25ffefa5bc87e3e8711059fbe2b7828250413f67ae43c4c1c0",
+   "bytes": 735,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/host/artifacts-46312190640.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/host/artifacts-46312190640.json",
+   "blob": "16106b67c364586bbab289aa4041d32ea3ccdb7c",
+   "sha256": "23c551332fe847e65cf4c5e9741741ed8ecda2280a5c00dfb1ceb53c93f6db58",
+   "bytes": 767,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/host/jobs-46312190640.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/host/jobs-46312190640.json",
+   "blob": "6bf215239556a60563d315b494d1969283c3aa0f",
+   "sha256": "25fe7f1eec84a69f23c9196c961be97cd67c83435cf8416c1a8f98100abc07f8",
+   "bytes": 4090,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/host/jobs-46312192635.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/host/jobs-46312192635.json",
+   "blob": "a7b691d0893f6922c78d93b6353c8d8771567148",
+   "sha256": "c709fc98b2d6f8ee8c776e24c43b4be34d7be1fc3bffa142aa5cacdfc37396e4",
+   "bytes": 94196,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/host/run-46312190640.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/host/run-46312190640.json",
+   "blob": "9627054a604bbe5a02ef6442ef27aa0b673d2726",
+   "sha256": "1af08838eb7e7aac3f1303467cdb67a44062cfedb8437d923aaee768569bf0aa",
+   "bytes": 12447,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/host/run-46312192635.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/host/run-46312192635.json",
+   "blob": "7be99ee114bdad8f798349c9eee88f5deb70dc50",
+   "sha256": "289083be912f272fd82f40e3adb7fad946baeb8288fa3994b552f99f0188d6c2",
+   "bytes": 12985,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/out/expect-trial-T1.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/out/expect-trial-T1.json",
+   "blob": "cfc52ca49c5790c2ba4c99c8a10dbed64386f2e9",
+   "sha256": "3b1cccf4e9f926f8c8a4c6d9c6e1ad4d67f70372e907f9bdd4645394dfa01637",
+   "bytes": 745,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/out/expect-trial-T1.out",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/out/expect-trial-T1.out",
+   "blob": "4b0ca08570ec6863e9d6ded0f76959079ead1cd2",
+   "sha256": "6e00dc2d91b513d2dc16df0e22329b85fb3e0a29bce12e1433ee8f5e025d4875",
+   "bytes": 251,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/out/expect-verify.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/out/expect-verify.json",
+   "blob": "0235fa52dd838c1d086547a2fc44cdbba3f320fd",
+   "sha256": "5b41fbd1c55eacf3c8f67723e5cb290a9a9281d0bc2b129a84baa650141df304",
+   "bytes": 763,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/out/expect-verify.out",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/out/expect-verify.out",
+   "blob": "4b0ca08570ec6863e9d6ded0f76959079ead1cd2",
+   "sha256": "6e00dc2d91b513d2dc16df0e22329b85fb3e0a29bce12e1433ee8f5e025d4875",
+   "bytes": 251,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/out/pdf-identity.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/out/pdf-identity.json",
+   "blob": "27004da2ab50d8a0bd0e664f77064c2b15b9d2c0",
+   "sha256": "4cc4ea03a73d20cb97b3465f57cd4569b6bcc3d80521b672b7c48a5b6078e604",
+   "bytes": 7296,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/out/verify-run.json",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/out/verify-run.json",
+   "blob": "f6abfffff8d24a330e5279aa5d9fa06247381afd",
+   "sha256": "38b4527c341d21b6a8a3eab7e421cf2bd021ee83d67d6d1dae2c893cc56a1940",
+   "bytes": 786,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/T1dd/out/verify-run.out",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/T1dd/out/verify-run.out",
+   "blob": "0138753a21daed404439eaf0656b9eb8bb7eadcf",
+   "sha256": "7e58088acf719450f6cdd4b3b73d4e1ec2e7dda6153fc69057960c08d08f4024",
+   "bytes": 358,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/trials-f0fc684e/review-fullpdf-46312190640.md",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/trials-f0fc684e/review-fullpdf-46312190640.md",
+   "blob": "8293e985da717d5f92b8dd93dcc65a8f78ebad70",
+   "sha256": "e138bf75b9849fa8415e3f1f74db59314ab3864a1247bbc66e4efc6be94b4fed",
+   "bytes": 7235,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/g3-assessment-f0fc684e.md",
+   "source_commit": "252e28e4754e5977c1c06a0d1ccfa63e946eec46",
+   "source_path": "evidence/reviews-20261128/g3-assessment-f0fc684e.md",
+   "blob": "062c3d9aa5294fac14cb173dd883434d5d39e6e5",
+   "sha256": "d43d0155cfe195bee5698c00385fed0d141537b6a3002d3c0f81765a6e1020f8",
+   "bytes": 5768,
+   "reason": "G-1 (c)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/d11-review-8c7a5baf.md",
+   "source_commit": "52938705d17c8709b4141d0c2bc1a1b0111643aa",
+   "source_path": "evidence/reviews-20261128/d11-review-8c7a5baf.md",
+   "blob": "392186eca74e53d9bf7fdc2f54cc03589491d16a",
+   "sha256": "a33a8c59fb3cecfd4cd80261816d9aed51a08a3ea21e3dcec157785c0cfc54d5",
+   "bytes": 16999,
+   "reason": "landing condition (D11)"
+  },
+  {
+   "dest_path": "verification/audits/foundations/a1exit-evidence-20261130/landing-review-c8bcfec6.md",
+   "source_commit": "52938705d17c8709b4141d0c2bc1a1b0111643aa",
+   "source_path": "evidence/reviews-20261128/landing-review-c8bcfec6.md",
+   "blob": "cbc2e80c8a4e75b1887482bf1c68ed4072184515",
+   "sha256": "ba9fea6d9771ef5f34a1bcea69a9df39f834916e4f7d867b33a798d5f300c030",
+   "bytes": 16585,
+   "reason": "landing condition (§32.7 item 3, §25.2)"
+  }
+ ]
+}
