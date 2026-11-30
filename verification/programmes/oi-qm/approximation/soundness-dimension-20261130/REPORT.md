@@ -291,7 +291,7 @@ volume and pages were not verified here).**
 2. *Norm.* The cb norm (stabilized operator norm) for the maps and the operator norm for the
    Stinespring isometries: ‖T₁ − T₂‖_cb/(√‖T₁‖_cb + √‖T₂‖_cb) ≤ inf ‖V₁ − V₂‖ ≤ √‖T₁ − T₂‖_cb
    (their Eq. (3)), with no dimension constant. The authors state that Eq. (3) "will in general fail
-   to hold if the cb-norm is replaced by the standard operator norm".
+   to hold if the cb-norm ‖·‖_cb is replaced by the standard operator norm ‖·‖".
 3. *Transfer and bearing.* No transfer and no conflict. The theorem compares two maps that are
    both CP; Theorem S starts from a map that is not CP and constructs a CP one. After Theorem S,
    F^+ and F̃ are CP, but its bound on ‖F^+ − F̃‖ is in the unstabilized norm, so Eq. (3) cannot
