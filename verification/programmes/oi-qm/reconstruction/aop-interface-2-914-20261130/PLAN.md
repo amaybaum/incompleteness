@@ -1,9 +1,9 @@
-# AOP-INTERFACE-2 under #914: plan (rev2)
+# AOP-INTERFACE-2 under #914: plan (rev2.1)
 
 ## Status
 
 - **Kind.** Paper-only preregistered research unit. This is the plan only. Nothing here is a result, and no premise is adopted or proposed for adoption (§A.29, §A.50 item 6).
-- **Revision.** rev2. It revises rev1 at `e48deb16` (PR #1682) in answer to the delta review on that PR (REVISE: R8–R10 and nits), with the owner's added requirement below applied within R8–R10. rev1 revised rev0 at `0e2cdf38` (R1–R7). Nothing else changes.
+- **Revision.** rev2.1. It applies three nits of the targeted re-review of rev2 at `6d733e56` (ACCEPT-WITH-NITS) to X-EQ, label 5 and applicability (iii). rev2 revised rev1 at `e48deb16` (PR #1682) in answer to the delta review on that PR (REVISE: R8–R10 and nits), with the owner's added requirement below applied within R8–R10. rev1 revised rev0 at `0e2cdf38` (R1–R7). Nothing else changes.
 - **Pin.** `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `Main:n` is a line of `papers/Main.md` at `D`. Kernel identifiers are cited by name at `D` and not rebuilt.
 - **Planning authorization.** [#914 c.7284869131](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7284869131), posted 2026-11-30T16:33:47Z, quotes the owner (`amaybaum`, coordinating session, 2026-11-30): "Approve lightweight planning for all three units, with AOP-KIN-2 and OI-INTERFACE-2 combined into one investigation." and "Planning is authorized immediately. Execution and premise adoption require separate approval." The record lists this unit's objective as: "Physically justify, weaken or replace the no-restriction hypothesis FP-4 through concrete observer–system interactions."
 - **Owner scope.** [#914 c.7285179493](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7285179493), posted 2026-11-30T16:45:27Z, records the owner's scope text (`amaybaum`, coordinating session, 2026-11-30), quoted:
@@ -254,7 +254,7 @@ Each mechanism is introduced as a hypothesis with status **under test, not adopt
 | C-QM [CMP] | Finite-dimensional QM; Main's characterization | every effect realized by coupling + readout; full Kraus instruments from (i)–(v) | `exactAll_of_physical_general`, `readout_is_localLuders`; literature [M] | IM-ORB's representation |
 | X-IMP | "The register's outcome probability is $\mathrm{Tr}(\rho E)$ for every $0\le E\le1$" | flagged IMPORT | vocabulary guard | unit (VOID) |
 | X-RES | "The observer can perform every measurement consistent with the state space" | flagged RESTATES FP-4: NOT-INDEPENDENT (I-6) | rule | unit (VOID) |
-| X-EQ | An added premise "effects are the whole dual cone" (or self-duality with effects so defined), paired with a weaker induced row | flagged RESTATES-EQ | rule | unit (VOID) |
+| X-EQ | (a) An added premise "effects are the whole dual cone" (or self-duality with effects so defined), paired with a weaker induced row. (b) FP-4 dropped, with retained or added premises {MIX, $\mathrm{ext}\,\mathrm{Eff}\subseteq E_M$} | (a) flagged RESTATES-EQ. (b) the premises imply FP-4 by S1 item (a): RESTATES-EQ if no premise is added, label 4 if one is | rule; S1 item (a) | unit (VOID) |
 | X-TUNE | A family whose access parameter yields any compact group | rejected (Layer-0 test) | rule | unit (VOID) |
 
 A failed cell voids only the verdict named in its row. A failed X-control voids the unit. A cell that cannot be confirmed within the bound is unmarked, not failed.
@@ -266,7 +266,7 @@ A failed cell voids only the verdict named in its row. A failed X-control voids 
 - **TARGET-CHOSEN:** membership fails per §3 IM-ORB, or a law is chosen by its outcome.
 - **HIDDEN-CONTROL:** a $G_{\rm avail}$ beyond (a) that is not named.
 
-A flagged mechanism or cell is excluded from the §6 case table.
+A flagged mechanism or cell is excluded from the §6 case table. Flagged cells, a RESTATES-EQ redundancy finding included, are reported with their flag and finding.
 
 ## 6. Outcome labels
 
@@ -280,7 +280,7 @@ A flagged mechanism or cell is excluded from the §6 case table.
 **Applicability (tier γ's member condition).** A (mechanism, selection) cell, for a selection with a located FP-4 use, enters the case table only if all three of the following hold. Every other cell is recorded as **not applicable**, with its tiers (α) and (β) and the reason, and reaches no label. A cell with only (α) or (β) is never a replacement: it is not applicable, or, where (γ) is undetermined, it stays undetermined.
 - (i) The mechanism is eligible and unflagged.
 - (ii) Triviality guard: $S_M$, or its image under a stated map, is not a simplex (finite or infinite), and is equal to, or mapped by the stated map onto, the state space the selection consumes: `eball d` with $d\ge2$ for DIM-1, or a state space satisfying MM-4 for Σ_MM.
-- (iii) Every frozen member of the selection other than its effect member (D-EFF for DIM-1, MM-5 for Σ_MM) holds on that mapped state space, either induced by the mechanism or granted as the selection's own premise. A member that is false there (for example MM-4 on a segment) makes the cell not applicable.
+- (iii) Every frozen member of the selection other than its effect member (D-EFF for DIM-1, MM-5 for Σ_MM) holds on that mapped state space, either induced by the mechanism or granted as the selection's own premise. A member may be granted only where it is not shown false on the mapped state space; the reconstruction then stays conditional on it as a member, not as an added premise. A member that is false there (for example MM-4 on a segment) makes the cell not applicable.
 
 **No-equivalent-import check (cells reaching label 2 or 3).** Two conditions must hold:
 - (a) No premise the cell uses (mechanism clause, retained member or added premise) is stated as a closure on available effects at least as strong as the dropped row. A failure flags the cell RESTATES-EQ, extending X-RES.
@@ -312,9 +312,10 @@ A flagged mechanism or cell is excluded from the §6 case table.
 - Let $k$ be the lowest label (2–4) among σ's determined applicable cells.
   - σ's label is $k$, if no undetermined cell of σ could reach a label below $k$.
   - Otherwise σ is INCONCLUSIVE, naming that cell as the deciding unknown.
-- If no determined cell of σ reaches labels 2–4: σ's label is 5 if σ's FP-4 use is located, every cell of σ is determined and either not applicable or in (C) with a witness, and no undetermined cell of σ exists.
+- If no determined cell of σ reaches labels 2–4: σ's label is 5 if σ's FP-4 use is located, every cell of σ is determined and either not applicable, in (C) with a witness, or flagged, no undetermined cell of σ exists, and no cell of σ is a redundancy finding.
   - The output counts its not-applicable and (C) cells.
   - If every cell is not applicable, the output states "no mechanism reaches the state space σ consumes".
+- If a cell of σ is a redundancy finding and σ has no label 2–4, σ is INCONCLUSIVE, naming the finding.
 - Otherwise σ is INCONCLUSIVE.
 
 **Label of the unit.**
@@ -323,7 +324,7 @@ A flagged mechanism or cell is excluded from the §6 case table.
   - Otherwise it is INCONCLUSIVE, naming that cell.
 - If no selection has label 2–4: the unit's label is 5 if every selection's FP-4 use is located and every selection's label is 5. Otherwise it is INCONCLUSIVE, naming the deciding unknown.
 
-**Verdict text** is generated from the recorded cells. It gives each selection's label, the unit's label, the three tiers of each cell, and every undetermined cell. A label is not a derivation of QM, not a no-go beyond the mechanisms and bound, and not an adoption.
+**Verdict text** is generated from the recorded cells. It gives each selection's label, the unit's label, the three tiers of each cell, every undetermined cell, and every flagged cell with its flag; σ's verdict text names any redundancy finding. A label is not a derivation of QM, not a no-go beyond the mechanisms and bound, and not an adoption.
 
 ## 7. Pressure test, productivity, stop rule
 
@@ -370,7 +371,7 @@ The unit is paper-only: no script, no Lean build and no manuscript change. A com
 | #914 c.7284869131, c.7285179493 | Issue comments | authorization and scope, quoted | provenance |
 | #914 c.7285526565 | Issue comment | owner requirement for rev2 (three tiers; no equivalent import), quoted | provenance |
 | #914 c.7284442008 | Issue comment | owner acceptance of AOP-KIN at `442fca84` (FP-4 not adopted) | provenance |
-| rev0 at `0e2cdf38`; rev1 at `e48deb16`; PR #1682 | off `main` (unit branch) | the revisions revised | provenance |
+| rev0 at `0e2cdf38`; rev1 at `e48deb16`; rev2 at `6d733e56`; PR #1682 | off `main` (unit branch) | the revisions revised | provenance |
 | AOP-KIN r1, `442fca84` (PR #1678; owner-accepted) | off `main` | motivation only; no definition, member list or verdict is taken from it (§0 restates from primary sources) | provenance |
 | COMP-2 r1, `1306366a` | off `main` | marker AW-COMP2-1, used only to require that read resolution be stated | provenance |
 | Kernel identifiers; Main lines; result notes of DIM-1, EFF-1, K1-BRIDGE-1, KTRANS-DENSE-1, OG-1; O-ACC2 PRESERVATION; native-source records | `main` at `D` | definitions, controls, baseline, preserved results | support on `main` |

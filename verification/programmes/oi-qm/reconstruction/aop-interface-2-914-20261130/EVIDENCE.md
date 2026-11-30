@@ -1,6 +1,6 @@
-# AOP-INTERFACE-2 under #914: evidence for the plan (rev2)
+# AOP-INTERFACE-2 under #914: evidence for the plan (rev2.1)
 
-`D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Kernel identifiers were confirmed present by name under `verification/lean-mathlib/OIBridge/` at `D`; no Lean build was run. Nothing here is a result. rev2 revises rev1 at `e48deb16` (PR #1682), which revised rev0 at `0e2cdf38`.
+`D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Kernel identifiers were confirmed present by name under `verification/lean-mathlib/OIBridge/` at `D`; no Lean build was run. Nothing here is a result. rev2.1 changes only the plan (three re-review nits) and §6's list below; this file's content is otherwise as at rev2 (`6d733e56`). rev2 revises rev1 at `e48deb16` (PR #1682), which revised rev0 at `0e2cdf38`.
 
 ## 1. Inputs off `main` (provenance only; no definition or verdict rests on them)
 
@@ -75,4 +75,4 @@ If either report lands on `main`, its row in PLAN §10 is reclassified, and any 
 
 ## 6. §A.42 item 8 trace of the plan's references
 
-As in PLAN §10. The plan makes no claim. Off-`main` items (rev0 at `0e2cdf38`, rev1 at `e48deb16`, AOP-KIN r1, COMP-2 r1, PRs #1678 and #1682) are provenance only. Every definition, baseline, control and preserved result the plan uses is on `main` at `D`, or is external literature to be confirmed as marked.
+As in PLAN §10. The plan makes no claim. Off-`main` items (rev0 at `0e2cdf38`, rev1 at `e48deb16`, rev2 at `6d733e56`, AOP-KIN r1, COMP-2 r1, PRs #1678 and #1682) are provenance only. Every definition, baseline, control and preserved result the plan uses is on `main` at `D`, or is external literature to be confirmed as marked.
