@@ -124,9 +124,9 @@ The owner's three questions map onto the tests of §§1.3–1.4 as follows. Each
 
 | Outcome (owner) | Scientific interpretation (owner) | Plan conditions |
 |---|---|---|
-| Preserves the full quantum correlation set while excluding some superquantum correlations | Sound partial explanation | level 1: C-EXCL with C-PRES full form, (i) |
+| Preserves the full quantum correlation set while excluding some superquantum correlations | Sound partial explanation | level 1: C-EXCL with S_Γ holding in the same scenario (form (i) at rung III; at rung II, T2 together with S_Γ2). A rung II result with T2 but without S_Γ2, and EQ-CORR, are printed as rung II progress ("Tsirelson bound preserved" or "quantum correlators preserved"), not as level 1 |
 | Preserves all relevant observed correlations but excludes some theoretically allowed quantum correlations | Empirically compatible candidate, not quantum reconstruction | level 2: C-EXCL with C-PRES observed-only form, (ii) as narrowed above |
-| Selects exactly the full quantum correlation set | Complete selection at the correlation level | level 3: C-SEL |
+| Selects exactly the full quantum correlation set | Complete selection at the correlation level | level 3: C-SEL, printed with its scenario list (§1.4); the owner's wording "full quantum correlation set" without a scenario list only for EQ-Γ∞ |
 
 - The owner's text continues: "The second outcome must be reported separately and must account for experimental uncertainty using the predetermined empirical criteria. Compatibility with existing observations is not proof of physical correctness." Level 2 accounts for experimental uncertainty only through the criteria of §4.7, fixed before execution, and is never reported as a level 1 or level 3 result.
 - A qualifying exclusion by an eligible principle is a positive outcome. It is reported as progress at its rung, with its C-PRES form, never as a failure to select Q.
