@@ -1,0 +1,20 @@
+# #1245 E3-VOL Stage 0′ memo: response to the review of rev0
+
+Review of rev0 (commit `2b15152f`, `verification/programmes/gravity/e3-vol-1245-20261130/stage0/MEMO.md`): REVISE, three required changes and eight nits. rev1 changes only what these items require; everything else in rev0 is unchanged. rev1 selects and recommends no reading, and N stays open.
+
+| Item | Edit in rev1 |
+|---|---|
+| RC1 (R-Em marked justified; §3.8 steering) | §4 R-Em *Status* split: **justified** only as conditional statements, under Flanagan-Marolf-Wald's sufficient conditions or in Bousso-Casini-Fisher-Maldacena's regime (free fields, small backreaction, vacuum-subtracted entropy, $(A-A')/4$), with each hypothesis carried into the conclusion; **open**: the unconditional CEB, the dS+ observer bound, and their application to the observed cosmological horizon. The §5 table row and the R-Em entry under N now match this split. Status bullet adds: no option carries an unconditional status of justified. §3.8's closing sentence now says only that the bounded quantity is defined in the emergent semiclassical description, where the sources state their bounds; the "natural home" wording and the pointer to R-Em are removed. R-Em *What follows* scopes the two circularity statements (ch07:61 to the boundary count; Main:714 to the uniform capacity bound). |
+| RC2 (Finding 6 misstates Main) | §3.8 boundary-count bullet rewritten: SM:46, Main:48 ("motivate such hypotheses [2]") and GR:589 ("finite by holographic entropy bounds [26]") against ch07:61; Methodology:152 cited as stating both the motivation and its circularity; Main:714's circularity sentence scoped to the uniform capacity bound for the visible configuration space. The same in R-M *Sources* and §6 item 6. No site presents Main as wholly on ch07's side. |
+| RC3 (§A.19 record omits assertions) | New §3.8 bullet records ch07:61 ("satisfies both bounds") and Structure:451–:455 (horizon entropy bounded by $A/4$; "the holographic principle ... holds"); states that they assert satisfaction without defining the bounded quantity, so the "No" answers stand; not classified. Noted under R-Em, R-Cs and R-Cd (*Corpus assertions* bullets). |
+| Nit 1 (§9 "This memo") | Row now states that rev0 is committed on `research/e3-vol-1245-20261130` at `2b15152f`, not reachable from `main`, and that rev1 is not yet committed. A row for the review itself is added (provenance). |
+| Nit 2 (A1-DS quotation) | Quoted in full, ending "does not establish H5 or A1." |
+| Nit 3 (Akers et al.) | Finding 5 notes Akers, Bueller, DeWolfe, Higginbotham, Reinking, Rodriguez, arXiv:2503.09681, as a candidate for the plan's item, not read and not asserted to be the intended citation. |
+| Nit 4 (matched constants) | R-E *What follows* states once that the count/entropy relations hold with matched constants ($\ln|\mathcal C_V\times\mathcal C_B|\le A/4$ against $H\le A/4$), and only to order of magnitude where R-E is stated as $\lesssim A/4$. |
+| Nit 5 (L10 assumption) | L10 paragraph states the assumption: the deep law changes only the deep part of the joint law, holding the $(V,B)$ marginal fixed (for example a factorized joint law, or a change of the deep conditional given $(V,B)$). |
+| Nit 6 (R-ΔE) | States that the triviality is specific to a uniform reference law; a non-uniform reference is not trivially satisfied, and the corpus names none. |
+| Nit 7 (§7) | Names SM:48 ("admissible prepared state") as the nearest `admissib` hit and states that it gives no criterion. |
+| Nit 8 (§8) | The 't Hooft and Susskind rows state that the writer read them and that eq. (8) and the Susskind quotations were not independently checked in the rev0 review. |
+| Owner context (guidance) | One sentence in R-A *Status* restates the plan's existing rule: the criterion is fixed independently of whether the bound holds, and one adopted because it yields area scaling would relocate the assumption (§A.29). No reading is favoured. |
+
+Other changes: a revision bullet and an updated evidence level (rev0 reviewed, REVISE; rev1 unreviewed) in Status, and "(rev1)" in the title.
