@@ -1,8 +1,8 @@
-# #1556 OI-STRING T_max unit: evidence review (rev2)
+# #1556 OI-STRING T_max unit: evidence review (rev2.1)
 
 ## 0. Status, pin, scope
 
-- **Stage.** Evidence review for the plan in PLAN.md, revised (rev1) after the independent plan review of rev0 at `2e47c161` (verdict REVISE), and again (rev2) after the delta check of rev1 at `63008b6d` (verdict REVISE). The rev2 RESPONSE.md maps that check's items to their edits; rev2 changes this file only in the X10 row. No argument and no computation has been made. Both files go to independent non-author plan review before any argument.
+- **Stage.** Evidence review for the plan in PLAN.md, revised (rev1) after the independent plan review of rev0 at `2e47c161` (verdict REVISE), and again (rev2) after the delta check of rev1 at `63008b6d` (verdict REVISE). The rev2 RESPONSE.md maps that check's items to their edits; rev2 changes this file only in the X10 row. Rev2.1 applies the three non-blocking nits of the plan's acceptance, all in PLAN.md; this file changes only in its revision label and this line. No argument and no computation has been made. Both files go to independent non-author plan review before any argument.
 - **Authorization.** Planning only. Recorded at #1556 comment 7275954043, posted by `amaybaum` at 2026-11-30T10:41:55Z, which quotes the owner's decision of 2026-11-30 verbatim:
 
   > Approved: bounded planning for OI-AOP-1 (#1641) and OI-STRING (#1556). Execution requires separate approval.

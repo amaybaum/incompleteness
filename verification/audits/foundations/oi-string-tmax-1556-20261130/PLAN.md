@@ -1,8 +1,8 @@
-# #1556 OI-STRING T_max unit: plan (rev2)
+# #1556 OI-STRING T_max unit: plan (rev2.1)
 
 ## Status
 
-- **Stage.** Plan for independent non-author acceptance, revised (rev1) after the independent plan review of rev0 at `2e47c161` (verdict REVISE), and again (rev2) after the delta check of rev1 at `63008b6d` (verdict REVISE). The rev2 RESPONSE.md maps that check's items to their edits. No argument has been made and no computation has been run. The argument starts only after the plan is accepted and execution is separately approved by the owner.
+- **Stage.** Plan for independent non-author acceptance, revised (rev1) after the independent plan review of rev0 at `2e47c161` (verdict REVISE), and again (rev2) after the delta check of rev1 at `63008b6d` (verdict REVISE). The rev2 RESPONSE.md maps that check's items to their edits. Rev2.1 applies the three non-blocking nits of the plan's acceptance (the source of the sumset form in N1 and N2 × Π-V, the time reading of Π-M, and the scope of the Π-V containment condition) and changes nothing else. No argument has been made and no computation has been run. The argument starts only after the plan is accepted and execution is separately approved by the owner.
 - **Authorization.** Planning only, under #1556 comment 7275954043 (`amaybaum`, 2026-11-30T10:41:55Z). The comment quotes the owner's decision of 2026-11-30; its OI-STRING part reads:
 
   > Approved: bounded planning for OI-AOP-1 (#1641) and OI-STRING (#1556). Execution requires separate approval. … For OI-STRING, independently assess the existing confinement obstruction and investigate its finite-time extension T_max(r,q). Distinguish native excitations from emergent effective strings. Use separate branches, obtain independent plan acceptance and respect the applicable concurrency limits. Do not introduce new physical premises or modify manuscripts.
@@ -188,15 +188,15 @@ In every cell:
 - **Π-V.**
   - The E-diff is the visible difference δ_V(t) = (h + x_Δ)(t)|_V − h(t)|_V = x_Δ(t)|_V, for two histories that share their hidden initial configuration. Its support is supp δ_V(t) = supp x_Δ(t) ∩ V.
   - "δ_V exits Tube_r at t" means supp δ_V(t) ⊄ Tube_r.
-  - δ_V is defined for any data. The Π-V statements for N2 and N3 require V to contain the native solution's light cone up to the time assessed (D + t·oct). That containment needs D bounded, so those statements are made for class (F) data only.
+  - δ_V is defined for any data. The Π-V statement for N2 requires V to contain the native solution's light cone up to the time assessed (D + t·oct). That containment needs D bounded, so that statement is made for class (F) data only. The N3 cell is conditioned on the native u-front lying in V.
   - A law-level object, the difference of visible transition laws, is not assessed beyond N1, where GR §3.2 lemma (a) already states it.
-- **Π-M.** The E-diff is the set of links at which M(h + x_Δ)(t) ≠ M(h)(t). "Exits Tube_r" means that this set contains a link with an endpoint outside Tube_r. The readout at time t reads native values at time t only, so the assessed time is fixed at t = T_up(r) + 1. The readout's reading radius affects only where the exit link may lie, not the time.
+- **Π-M.** The E-diff is the set of links at which M(h + x_Δ)(t) ≠ M(h)(t). "Exits Tube_r" means that this set contains a link with an endpoint outside Tube_r. M is built from φ(n + e_j) − φ(n) at one configuration (SM:811), and the map from native data to φ is under-determined (SM:809). The cell therefore stipulates, as the object it assesses and not as a corpus statement (D11), that M at time t is read from the native phase-space state (x(t−1), x(t)) at time t. The assessed time is fixed at t = T_up(r) + 1. The readout's reading radius affects only where the exit link may lie, not the time.
 - **Π-L.** The E-diff is defined as for Π-M, with L_obs in place of M. All three Π-L cells are fixed **UNDETERMINED in advance**, for the reason SM:232 gives: "the map φ→L_obs→Δ_g is not proved anywhere in this framework". No relation between native histories and Π-L histories is available to carry any statement across.
 
 | Native result (NATIVE) | Π-V: statement assessed | Π-L | Π-M: statement assessed |
 |---|---|---|---|
-| N1: light cone (A-a) | supp δ_V(t) ⊆ (supp Δ + t·oct) ∩ V for all t | UNDETERMINED (fixed) | The E-diff links lie within the readout's reading radius of supp x_Δ(t) ∪ supp x_Δ(t−1) |
-| N2: tube exit with persistence (A-C2, Part B) | For class (F) data Δ ⊆ Tube_r and V ⊇ D + (T_up(r) + 1)·oct: δ_V exits Tube_r at t = T_up(r) + 1 (by N1, δ_V(t) = x_Δ(t) at that time) | UNDETERMINED (fixed) | For Δ ⊆ Tube_r: for every background h, the Π-M E-diff exits Tube_r at t = T_up(r) + 1 |
+| N1: light cone (A-a) | supp δ_V(t) ⊆ (supp Δ + t·oct) ∩ V for all t, with t·oct the lattice ℓ1 ball of radius t. The sumset form is that of route D of A-a (the Main:370 dependence cone); the hull form of E4 gives only conv(supp Δ) + t·oct | UNDETERMINED (fixed) | The E-diff links lie within the readout's reading radius of supp x_Δ(t) ∪ supp x_Δ(t−1) |
+| N2: tube exit with persistence (A-C2, Part B) | For class (F) data Δ ⊆ Tube_r and V ⊇ D + (T_up(r) + 1)·oct (lattice sumset, by route D of A-a): δ_V exits Tube_r at t = T_up(r) + 1 (by N1, δ_V(t) = x_Δ(t) at that time) | UNDETERMINED (fixed) | For Δ ⊆ Tube_r: for every background h, the Π-M E-diff exits Tube_r at t = T_up(r) + 1 |
 | N3: eventual growth in every direction (A-b) | The u-front of δ_V equals the native u-front of x_Δ while the latter lies in V | UNDETERMINED (fixed) | The Π-M E-diff grows in every direction u |
 | E-def objects (EFFECTIVE) | NOT-COVERED (fixed) | NOT-COVERED (fixed) | NOT-COVERED (fixed) |
 
