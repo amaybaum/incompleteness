@@ -1,8 +1,10 @@
-# COMP-2 under OI-COMP-1 (#1220): computational consequences of the A5-PHYS candidate dynamics, report r2
+# COMP-2 under OI-COMP-1 (#1220): computational consequences of the A5-PHYS candidate dynamics, report r2.1
 
 **Standing: WIP / UNVERIFIED. Model-written execution of Stages 1 and 2, awaiting independent non-author result review (plan §9 Stage 4).** Stage 1 is source reading and hand algebra (accepted at r1, `1306366a`). Stage 2 is bounded exact computation, run under the owner's authorization; its sources and outputs are committed beside this report (§7). No Lean build; no manuscript, premise or registry change. Nothing is adopted; no candidate is treated as physically established.
 
 **Revision r2.** Adds Stage 2: CK2′ and CK3 run; Q's TGT-0 search; Q's FO2 and CMP2 search to horizon 16. Rows are final under the plan's rules. Stage 1 text is kept except where Stage 2 changes it: §0, §1 (CK2′, CK3), §2, §4, §5, §6, §7, §8, §9.
+
+**Revision r2.1.** Applies the three nits of the result review of r2 at `99d81d1e`: the superseded CK3 implementations are recorded as not retained (§7, D6); the consumer structure is added to the qualifications on Q's verdict (§0); D5 states why CK3 uses the plan's wording. Nothing else changes.
 
 - **Plan.** PLAN.md and EVIDENCE.md rev 1.1 at `18ef7dc8` on `research/comp2-1220-20261130` (PLAN sha256 `e3f7b78b9739fb523d89bd701eb91d5688f4d92f5d6c2a4d3856b3e6b5697593`, EVIDENCE sha256 `8dab7aab7717614b74d62a219df20a637a58523c71c95e4ea91074c1383e0909`). Base `main` = `dac20314b45e5470e736f2ffa21fc9207cc31bb3`.
 - **Authorization.**
@@ -30,7 +32,8 @@ No expected outcome is part of the link.
       - it lies outside A5-PHYS's M-8 regime in both amplitude (A = 1) and wavelength (single-site inputs);
       - it is local, within radius 2 over two ticks, with no routing;
       - C4 is ABSENT, so operational realization is not reached;
-      - AW-COMP2-1 applies.
+      - AW-COMP2-1 applies;
+      - each consumer pairs g1 with a second one-step AND (x1 ∧ x3 or x1 ∧ x4); the read equals g2(g1, x3) with g2 = AND by absorption, because x1 is a factor of g1; g1 is not shown composed with an independent bare bit, nor with g2 = OR; and at amplitude 1 a lone unit is not transmitted (SK3).
   - MS-c: empty.
 - **Headline: H-PENDING-A5.** The A5-PHYS report is accepted but not on `main` (plan §4). Once it is on `main`, its D1 gives H-SPLIT (§5), and Q's row appears beneath H-OPEN-NONAFFINE in resolution (ii).
 - **Findings.**
@@ -216,7 +219,7 @@ Every case carries:
 - `comp2_q_tgt0.py`: Q's TGT-0 search, giving `out_comp2_q_tgt0.txt`.
 - `comp2_q_compose.py`: Q's FO2 and CMP2 search, giving `out_comp2_q_compose.txt`.
 - `comp2_q_sk1.py`: SK1, giving `out_comp2_q_sk1.txt`.
-- `comp2_ck3_bbm_v1.py` to `_v4.py`: superseded CK3 implementations, kept as run (D6).
+- `comp2_ck3_bbm_v1.py` to `_v4.py`: superseded CK3 implementations, not retained (D6). Their sha256 values are listed as provenance only: v1 `c652eecb71d4b35cce003a20acd4344f1c7e84f357f34a6f88951d0ea71e799d`, v2 `87517b0076817878dbed61f5530138c25a59f1ebfc2bcf7e8b6c0011c341a03f`, v3 `34b6a8cff67ff11fe31f8a7083638ba986da837bfe20490216fdeb43fcdc4627`, v4 `ade961e12bd40a558df3ef70e77ba6b1996101c4be824ed717c00aca77c4ba9e`.
 
 Run in this order, the final pipeline took 227 s on 4 cores.
 
@@ -231,6 +234,8 @@ Run in this order, the final pipeline took 227 s on 4 cores.
   - FO2 is two such consumers in one joint run, at distinct cells, with distinct extra inputs.
 
   For Q, FO2 additionally required both consumers to read the same cell k (stricter than the plan). For CK3 the plan's wording was used (k_a ≠ k_b allowed), since one particle can be consumed only once. Q's protocol meets both readings.
+
+  CK3's looser criterion is forced by particle conservation in the billiard-ball model, where a bit carried by one particle can enter only one collision. Q's protocol meets both the looser criterion and the stricter same-cell criterion.
 - **D6, CK3 revised four times after outcomes.**
   - v1: FO2 with k_a = k_b, no success in 2 000 tests.
   - v2: the plan's FO2, plain sorted order, no success in 2 000 tests.
@@ -238,7 +243,7 @@ Run in this order, the final pipeline took 227 s on 4 cores.
   - v4: unshifted check; failed because the 40-tick horizon let outgoing particles wrap the 64-torus.
   - Final: horizon 16, as for Q. Green.
 
-  The control's known answer comes from the literature. The revisions changed the search order, the horizon and the no-wrap check, not the criterion that decides consumption. The docstrings of v1–v3 describe the L + 2 check as a shift by (2, 2), while their code shifts by one cell. The outputs of v1–v4 were not retained as files; their stdout is reproduced in the change note.
+  The control's known answer comes from the literature. The revisions changed the search order, the horizon and the no-wrap check, not the criterion that decides consumption. The docstrings of v1–v3 describe the L + 2 check as a shift by (2, 2), while their code shifts by one cell. The sources and outputs of v1–v4 were not retained: their sha256 values (§7) are provenance only, and this history rests on the executor's account. No surviving claim needs them (§A.42 item 5): CK3's verdict rests on the final implementation and its output, which are retained.
 - **D7, search restrictions within the family.**
   - TGT-0 uses canonical displacements under the cubic point group; the rule is invariant under it.
   - For FO2 and CMP2, x3 and x4 range over the l∞ ball of radius 2 about the centre (r = 2, L = 37).
