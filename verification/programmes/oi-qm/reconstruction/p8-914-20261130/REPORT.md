@@ -13,7 +13,9 @@
 
 ## 0. Verdict
 
-**REFUTED-P8** (PLAN §6, rule 4).
+**REFUTED-P8** (PLAN §6, rule 4), for the literal statement fixed in PLAN §1 (all finite `V ⊂ ℤ³ ∖ {0}`), for `F` and for every power `F^K`. The route that PLAN §1(a) permits, P8⁺ with PY's `u₀` step reproduced (§7.3), is sufficient for diffusivity and is undecided, so on that route the investigation is inconclusive.
+
+The verdict keeps the owner's three-way distinction (#914 c.7280089613): it rejects literal P8 only, and it does not reject Haar convergence. "Refuting a sufficient condition does not refute the conclusion it would have established." No convergence or non-convergence result is established, and none is reported.
 
 Take `V = E := {±e_1, ±e_2, ±e_3}` and `R = 0`. For every `N ≥ 1`, `F^N` has no nonempty `E`-separating set (Theorem R, §3). So `J(E;0) ⊂ {0}`, and its complement has density 1. This is an explicit construction, as §2 of the plan requires.
 
@@ -22,7 +24,8 @@ The refutation is stronger than the plan's REFUTED-P8 form anticipated. Since `(
 Consequences, quoted from PLAN §2:
 - "Consequence for both forms: A3 at T **stays undecided (row B)**."
 - "Failure of a sufficient condition is not non-convergence."
-- RECFORM-2's Q-B and SF-3 named P8 as their condition. That condition is not met, for `F` or for any power. Nothing here refutes them. Their standing is for their own record to state, and earlier results are not reclassified here.
+- RECFORM-2's Q-B and SF-3, and A3-READ's route to row C, were stated conditional on P8. P8 is false as stated, so those conditionals, as worded, carry no support. Restated, Q-B, SF-3 and row C hold conditional on diffusivity of `F` at T (on this route, P8⁺ with PY's `u₀` step reproduced), which is the strongest valid conditional their routes support, and that condition is undecided.
+- A3-READ's named step "P8 at T" is superseded by that weaker target. Frozen records are not edited. The restatement is flagged for propagation on #914 (§A.25). Nothing here refutes Q-B, SF-3 or row C.
 
 **Diffusivity itself is not decided.** REFUTED-DIFFUSIVITY is not shown, so rule 3 does not fire, and no third-kind result arises.
 
@@ -171,7 +174,7 @@ In a commutative ring of characteristic 2, `(a + b)² = a² + b²` and `(T^m)² 
 
 ### Lemma N (neighbour filling). PROVED [EA + PD]
 
-For `d ≥ 1`, symmetric `Δ`, every `k ≥ 1` and every `z ∈ S_{k−1}`, some `e ∈ E` has `z + e ∈ S_k`.
+For `Δ = Σ_j (T_j + T_j^{−1})` with `d ≥ 1`, every `k ≥ 1` and every `z ∈ S_{k−1}`, some `e ∈ E` has `z + e ∈ S_k`.
 
 *Proof*, by strong induction on `k`.
 - **`k = 1`.** `S_0 = ∅`, so there is nothing to prove.
@@ -182,7 +185,7 @@ For `d ≥ 1`, symmetric `Δ`, every `k ≥ 1` and every `z ∈ S_{k−1}`, some
 
 ### Theorem R. PROVED [EA + PD]
 
-For `d ≥ 1`, symmetric `Δ` and every `N ≥ 1`: if `g^{(N)}_w ∈ Aut(𝒜)`, then some `v ∈ E` has `g^{(N)}_{w−v} ≠ 0`. Hence `F^N` has no nonempty `E`-separating set.
+For `Δ = Σ_j (T_j + T_j^{−1})` with `d ≥ 1`, and every `N ≥ 1`: if `g^{(N)}_w ∈ Aut(𝒜)`, then some `v ∈ E` has `g^{(N)}_{w−v} ≠ 0`. Hence `F^N` has no nonempty `E`-separating set.
 
 *Proof.* By L0, `|w − v|_1 ≢ |w|_1` for `v ∈ E`, so the coefficient form at `w − v` is the other one from the form at `w`. There are four cases. Each uses only L0, L3 and L3′ (and Lemma N in case (d)).
 
@@ -231,9 +234,9 @@ Its premise, L4, is false at `V = E`. PY II Proposition 8 cannot be applied with
 1. **VOID:** no; every control is green (§1).
 2. **PROVED:** no; P8 is false (Theorem R).
 3. **REFUTED-DIFFUSIVITY:** not shown. No character `χ` with `rank[χ ∘ F^N] ≤ R` on a set of positive upper density is exhibited. Theorem R concerns separating sets, not ranks.
-4. **REFUTED-P8:** yes. `V = E` and `R = 0` give the explicit density failure `J(E;0) ⊂ {0}`.
+4. **REFUTED-P8:** yes, for the literal statement of PLAN §1 (all finite `V`), for `F` and every power. `V = E` and `R = 0` give the explicit density failure `J(E;0) ⊂ {0}`.
 
-The verdict is REFUTED-P8. NON-HAAR-LIMIT-POINTS cannot be attached, since it is only available with REFUTED-DIFFUSIVITY.
+The verdict is REFUTED-P8 for the literal statement of PLAN §1, for `F` and every power. On the route PLAN §1(a) permits, P8⁺ with the `u₀` step reproduced, which suffices for diffusivity, the investigation is inconclusive, because P8⁺ is undecided. NON-HAAR-LIMIT-POINTS cannot be attached, since it is only available with REFUTED-DIFFUSIVITY. No convergence or non-convergence result is established.
 
 ## 7. Verification pass on the refutation (§A.31)
 
@@ -261,7 +264,9 @@ Example 10 has `E = {1}`, not symmetric. The mechanism specialized there with `V
 
 PY's proof of Proposition 8 [O], quoted: "Fix u0 ∈ U and let V = {u − u0 ; u ∈ U \ {u0}}". The point `u₀` ranges over the support `U` of the character and is free.
 
-Reproducing that step with `u₀ :=` the lexicographic minimum of `U` (PLAN §1(a) permits this, by reproduction only) shows that diffusivity follows from P8⁺ [PD, a reproduction of the quoted step; not a preregistered lemma]. P8⁺ is P8 with `V` restricted to finite sets in the lexicographically positive half-space.
+Reproducing that step with `u₀ :=` the lexicographic minimum of `U` (PLAN §1(a) permits this, by reproduction only) shows that diffusivity follows from P8⁺ [PD, a reproduction of the quoted step]. P8⁺ is P8 with `V` restricted to finite sets in the lexicographically positive half-space.
+
+PLAN §1(a) permitted this reproduction for PROVED: "the only valid use of a translate is the choice of `u₀` inside PY's proof of Prop. 8 (the lexicographic minimum of `U`), which a proof may invoke only by reproducing that step." The unit stopped at REFUTED under PLAN §8 before deciding P8⁺.
 
 `E` is not one-sided. The refuted P8 is therefore strictly stronger than what PY's argument consumes. This is the decisive caveat on the verdict.
 
@@ -271,24 +276,27 @@ The plan's disclosure (§9) named sparsity, `|S_{2^k}| = 6^k` against roughly `8
 
 ### 7.5 §A.31 classification
 
-**NEW.** The hidden assumption was that the literal hypothesis of Proposition 8 is the right target. It is stronger than PY's proof uses, and it fails for symmetric second-order rules at every `N`. Its odd-`N` part fails even for PY's own example.
+**NEW**, for one finding only: the literal hypothesis of Proposition 8 fails at `V = E` for every `N ≥ 1` for this rule, and for every odd `N` in PY's Example 10 at `p = 2` with `V = {±1}`.
+
+The gap between Proposition 8's stated hypothesis and what its proof consumes is not new. PLAN §1(a) anticipated it, by permitting the `u₀` step only by reproduction.
 
 Assumption-watch marker: a cited theorem's stated hypothesis may exceed what its proof consumes. Target the consumed condition, and state it with its reproduction.
 
-## 8. Outside the verdict: P8⁺ (not decided, not preregistered)
+## 8. P8⁺, the route PLAN §1(a) permits (not decided)
 
-This section is reported beside the verdict, not as part of it. It is not a P8 outcome.
+P8⁺ is the condition a proof could use under PLAN §1(a), by reproducing PY's `u₀` step (§7.3). The unit stopped at REFUTED under PLAN §8 before deciding it. On this route the investigation is inconclusive.
 
 **Statement.** P8⁺: for every finite `V` in the lexicographically positive half-space of `ℤ³` and every `R`, the set of `N` with a `V`-separating set for `F^N` of size `> R` has density 1. It may be combined with reduction (b).
 
 **What is known [EA]:**
-- Theorem R does not apply to P8⁺. Its cases (b), (c) and (d) need `v = e` or `v = −e′` for an `e` determined by `w`, which ranges over both signs.
+- Theorem R as a whole does not apply to P8⁺. Its cases (b), (c) and (d) need `v = e` or `v = −e′` for an `e` determined by `w`, which ranges over both signs.
+- Case (a) does bind P8⁺. For odd `N`, every antidiagonal automorphism site `w` has `g_{w−v} ≠ 0` for every single `v ∈ E`, so for any `V` that contains an element of `E`, no odd-`N` antidiagonal site is usable.
 - Example: at `N = 3`, `V = {e_1}`, the set `W = {±e_2, ±e_3}` is `V`-separating.
   - `g_{e_2} = diag(s_2(e_2), s_4(e_2)) = diag(1, 1)`.
   - `g_{e_2 − e_1} = antidiag(s_3(e_2 − e_1)) = 0`, since `S_3 = {0} ⊔ 2E`.
   - The other three sites follow by symmetry.
 
-**Status: open.** It needs its own preregistered unit:
+**Status: open.** Deciding it needs its own unit:
 - the sufficiency of P8⁺, written as a reproduction of PY's proof;
 - a Lucas-type construction for one-sided `V`, which is where L4's pattern route would now be aimed;
 - the G countercontrol, which still applies, since P8⁺ must also fail at G (G is not diffusive).
@@ -309,11 +317,11 @@ E-ENUM was not needed, because the work did not stall. It stays unauthorized.
 | Invariant | Checkpoint | Result |
 |---|---|---|
 | P8 and the coefficient conditions fixed before any argument | §1 reused unchanged; L0 re-derives the tests | Held |
-| Outcomes distinct; failure never read as a negative; P8 kept apart from convergence | §0, §6, §8, §9 | Held: REFUTED-P8 only; diffusivity and Haar convergence undecided |
+| Outcomes distinct; failure never read as a negative; P8 kept apart from convergence | §0, §6, §8, §9 | Held: REFUTED-P8 for the literal statement only; on the PLAN §1(a) route the investigation is inconclusive; diffusivity and Haar convergence undecided |
 | Whole-coefficient zero, not one entry | L0 tests; Theorem R uses one nonzero entry to show nonzero (correct direction); C-AUT | Held |
 | The proof fails at G | C-G | No proof of P8 exists; the separating-site step fails at both G and T (§1.2) |
 | Route reproduces Example 10 at `p = 2` (L0–L3) | C-EX10 | Held |
-| Reductions limited to (a) inclusion form and (b) | §0, §7.3 | (b) examined, cannot rescue P8; the `u₀` step is used only in §8, outside the verdict, by reproduction |
+| Reductions limited to (a) inclusion form and (b) | §0, §7.3 | (b) examined, cannot rescue P8; the `u₀` step is used only in §7.3 and §8, by reproduction as PLAN §1(a) permits; P8⁺ undecided |
 | No computation or Lean | This report | Held |
 | No new physical premise | §9 | Held |
 | Consequences by citation only | §0 quotes PLAN §2 | Held |
@@ -325,7 +333,7 @@ E-ENUM was not needed, because the work did not stall. It stays unauthorized.
 | Reference | Attached to | Classification |
 |---|---|---|
 | PLAN.md and EVIDENCE.md rev 1.1 (PR #1675; rev 1 at `9c9fa618`) | Preregistration | Lands with this report |
-| A3-READ at `9ee5726e` | C-H12 (S1, S2); C-G's mover (S3); C-SPLIT (S5) | Support off `main` for C-H12 and C-SPLIT's citation, a gap until it lands. Neither enters the verdict, and C-SPLIT and C-G are re-derived here. Provenance for the P8 statement, which is quoted here from PY directly |
-| RECFORM-2 REPORT at `6796a9c3` | §0 note on Q-B and SF-3 | Provenance; the note uses no content beyond the name of the condition |
+| A3-READ at `9ee5726e` | C-H12 (S1, S2); C-G's mover (S3); C-SPLIT (S5); §0 restatement of its named step | Support off `main` for C-H12 and C-SPLIT's citation, a gap until it lands. Neither enters the verdict, and C-SPLIT and C-G are re-derived here. Provenance for the P8 statement, which is quoted here from PY directly |
+| RECFORM-2 REPORT at `6796a9c3` | §0 restatement of Q-B and SF-3 | Provenance; the restatement uses only the name of their condition and their route (P8, then PY II Theorem 3), as EVIDENCE §2 records it |
 | #914 c.7280089613, c.7279706105, c.7277927374 | Authority; outcome distinctions | Provenance of authority |
 | Pivato–Yassawi II, arXiv:math/0108083 (§4: Prop. 8 and proof, Example 10) | C-EX10, §7.2, §7.3 | External, quoted from the arXiv full text; support |
