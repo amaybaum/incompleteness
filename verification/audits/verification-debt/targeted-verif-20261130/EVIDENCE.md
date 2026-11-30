@@ -1,19 +1,33 @@
-# VERIF-R2: targeted mathematical verification — evidence review
+# VERIF-R2: targeted mathematical verification — evidence review (rev1)
 
 **Standing.** Planning record only. Writer: Claude. Pinned source: `main` =
 `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Read-only source reading; no proof check, no Lean
 work, no computation and no manuscript change was made. Nothing here changes the status of any
-claim. Unreviewed.
+claim.
+
+**Revision.** rev1. It answers the independent plan review of r0 at `92eebc6f` (verdict REVISE:
+R1–R10 and nits 1–8). The changes are mapped one line per item in RESPONSE.md. rev1 is unreviewed.
 
 **Authorization.** Owner `amaybaum`, 2026-11-30, quoted verbatim: "Prepare bounded plans for the
 E3-VOL correction, nonequilibrium record formation and targeted mathematical verification.
 Coordinate A3-law with record formation. This authorizes planning only, not scientific execution or
-manuscript changes." Accepted reassessment guidance R2 (owner, 2026-11-30, not in the repository),
-in substance: targeted, proportional verification of only the statements the next approved units
-would rely on, starting with SD-1 Theorem S, with kernel work in CI and a KERNEL-VAC-1 meaning
-review beside any formalization. Owner safeguard (2026-11-30), in substance: verify only what
-materially improves scientific confidence or enables further research; a kernel proof counts only
-if its formal statement captures the intended claim.
+manuscript changes." **Owner direction R2.** Owner `amaybaum`, 2026-11-30, in the coordinating
+conversation, accepting reassessment revision 1. The text of R2 reached this writer through the
+coordinating session as a summary, not verbatim. It is quoted here as received, "in substance":
+
+> R2. Targeted, proportional verification. Not a general verification campaign: only the statements
+> the next approved units would rely on, in proportion to their importance and intended use. Leading
+> candidates: SD-1 Theorem S (short and finite-dimensional), O-ACC2 S1 if record formation proceeds,
+> BSM-1 Q-N1/Q-N2 if A3-law proceeds. Cheapest step: name the premises of the next approved unit;
+> obtain a non-model proof check of those, starting with SD-1 Theorem S. Kernel work runs in CI; a
+> meaning review (KERNEL-VAC-1) accompanies any formalization.
+
+The direction is not in the repository. A GitHub record of the owner's verbatim text will be cited
+when this record lands (§A.42 items 7 and 8; §8 below). **Owner safeguard.** Owner `amaybaum`, 2026-11-30, coordinating conversation,
+relayed in substance: "Verify only what materially improves scientific confidence or enables
+further research. Kernel verification must establish that the formal statement captures the
+intended mathematical claim, not merely that a formal proof succeeds." A GitHub record will be
+cited at landing.
 
 **Goal link (§A.47).** #1216 (Level B), #914 (record formation) and #1059 (A3-law coordination):
 this review decides which model-reviewed statements the next units could consume as premises, and
@@ -63,10 +77,20 @@ there. Theorem S uses it in steps 3 and 5. Lemma C uses it in step 2, for the up
 `oi-qm/approximation/unit2/PLAN.md` §3. The unit-2 records give their standing as partially
 verified: hand derivation, model-reviewed.
 
-**Premise of the E3-VOL correction from an earlier round.** The E3-VOL arithmetic is in
-`gravity/h-bd-1245-20261125/REPORT-r5.md` §3: log|C_V| is about 1e183, against
-A/4 ≈ 2.3e122, a ratio of about 1.6e61. Its support class is "Arithmetic; corpus trace". It is
-model-reviewed, and no exact check is retained on `main`.
+**Premise of the E3-VOL correction from an earlier round.** The E3-VOL marker is in
+`gravity/h-bd-1245-20261125/REPORT-r5.md` §3 (pin `e2e2a623`, reachable from `main`): log|C_V| is
+about 1e183, against A/4 ≈ 2.3e122, a ratio of about 1.6e61. Its support class is "Arithmetic;
+corpus trace". It is model-reviewed, and no check is retained on `main`. With a margin of about 61
+orders of magnitude, the arithmetic is not where the risk lies. The load-bearing inputs are
+modelling premises:
+- the site count (L_H/ε)³ ∼ 10^183, at Main:224 at r5's pin. It is Main:226 at `73341899`, which
+  writes "the number of distinguishable positions is |C_V| ∼ (L_H/ε)³ ∼ 10^183";
+- q ≥ 2 values per site variable, and two values per site (previous and current) under ledger
+  (xiii) (Main posit ledger, §4.5, from Main:738 at `73341899`);
+- C_V as a full product of local configuration spaces under ledger (viii) (same ledger).
+
+r5's own item 3 records that Main:226 conflates the number of positions with |C_V|. Whether C_V
+counts both values of (xiii) or the current value only is a question for the trace.
 
 ## 3. What the next units would plausibly consume
 
@@ -77,8 +101,12 @@ model-reviewed, and no exact check is retained on `main`.
   cardinality-reading sites. Part 2's R-tri, L-obs, R-low and B-up bear on finding 3
   (ch07:46 / GR:144, the leading-order boundary-mode description), not on E3-VOL.
 - **Nonequilibrium record formation (#914).** O-ACC2 S1 characterizes the value channel for
-  invariant (equilibrium) laws. A nonequilibrium unit starts outside `Inv`, so it would use S0,
-  which needs no invariance, as a premise. It would use S1 as its equilibrium baseline and control.
+  invariant (equilibrium) laws. A nonequilibrium unit starts outside `Inv`. As recorded, S0 also
+  carries the `Inv` quantifier ("∀ μ ∈ Inv: VR-exact(μ) ⇒ VR-stat(μ)", O-ACC2 REPORT:49, PLAN:65),
+  so neither S0 nor S1 as recorded can be used outside `Inv`. S0's proof appears not to use
+  invariance, and VR-exact and VR-stat are defined for any Borel law on pairs (O-ACC2 PLAN:24–25).
+  But "S0 for every law" is a statement no record states. The unit would use S1 as its
+  equilibrium baseline and control.
   It may also use O-P2G D1/D2 (no exact two-tick recovery under H-ac), and BSM-1 Q-N2/H-IND if it
   treats a fresh environment as the nonequilibrium driver. Q-W∞ is peripheral: it concerns
   conditioning on window events.
@@ -91,6 +119,12 @@ model-reviewed, and no exact check is retained on `main`.
   Gibbs probe, BSM-1 Q-E/Q-T/Q-AG, SD-1 K5 or the SD-1 Remark on Theorem 4. These statements
   cannot be consumed before their own issues resume.
 
+- **SD-1 Lemma C and Theorem S.** No planned unit (E3-VOL, record formation, A3-law) is recorded
+  as consuming them. A #914 use, if record formation were to state approximate record operations,
+  is speculative. #1216's next step, which would use the new constant, is not authorized. SD-1 is
+  in the plan as an owner-directed target (R2), for the confidence gain on the corpus's only
+  dimension-free soundness result.
+
 Whether a premise is actually consumed is fixed by the parallel plans, not by this review. The
 triage in PLAN.md marks every consumption as conditional on the consuming plan citing the
 statement as a premise rather than re-deriving it.
@@ -102,8 +136,10 @@ statement as a premise rather than re-deriving it.
    sites, and U* does not include it, since U* concerns H-BD-citing clauses. The E3-VOL unit's own
    §A.25 grep at current `main` should settle the site list. Line numbers in both records are pinned
    at `bfb66ac3`.
-2. O-ACC2 S1⇐ uses invariance to pass from `X ⫫ Y` to `Y ⫫ Z`. For a non-invariant law that step is
-   unavailable. S1 cannot be used outside `Inv` as stated, and S0 can.
+2. O-ACC2 S1⇐ uses invariance to pass from `X ⫫ Y` to `Y ⫫ Z`. For a non-invariant law that step
+   is unavailable. As recorded, S0 also carries the `Inv` quantifier (O-ACC2 REPORT:49), so neither
+   S0 nor S1 can be used outside `Inv`. S0 for every law would be a new statement to check. The A3
+   Cesàro limits are φ- and translation-invariant, so S1 and T3 do apply to them.
 3. SD-1's Lemma C, step 5, needs both minimax sets compact (𝒵_T and the densities). The Mathlib form
    of Sion's theorem (§5) also requires both compact. The hypotheses are compatible on their face;
    checking this is part of the verification, not a result here.
@@ -168,3 +204,24 @@ The owner's safeguard makes both an acceptance criterion.
 - It does not establish that a Mathlib trace norm is absent. It records only that none was located
   by the stated search.
 - It changes no status, no manuscript, no Lean module, no registry entry and no Issue.
+
+## 8. References to content not on `main` (§A.42 item 8)
+
+This trace covers both EVIDENCE.md and PLAN.md. Each reference is classified by the claim it
+accompanies.
+
+| Reference | Claim it accompanies | Classification |
+| --- | --- | --- |
+| Owner planning authorization (`amaybaum`, 2026-11-30, coordinating conversation) | Authority to plan | Provenance of authority. Quoted above. A GitHub record will be cited at landing |
+| Owner direction R2 (`amaybaum`, 2026-11-30, coordinating conversation, accepting reassessment revision 1) | The choice of V-SD1 as first target, and the proportionality rule | Support off `main`: a gap. Closed by quoting it with author and time (§A.42 item 7) and by citing a GitHub record of the verbatim text at landing. If no such record exists at landing, V-SD1's selection rests only on the confidence-gain rationale of PLAN §2 |
+| Owner safeguard (`amaybaum`, 2026-11-30, coordinating conversation) | The inclusion test and the Lean acceptance criterion | Provenance of authority; the criteria are stated in full in PLAN §1 and §5.4. A GitHub record will be cited at landing |
+| Issues #1216, #914, #1059, #1245 and the comments the preserved records cite | Goal link and planning context | Provenance. Scientific status is read from the records on `main` (§A.45 rule 1) |
+| The parallel E3-VOL and record-formation/A3-law plans (not on `main`) | Which premises the next units consume | Support off `main`: a gap, closed by narrowing. Every consumption in PLAN §2 is stated as conditional on the consuming plan citing the statement, and the triage is revised against those plans once they land |
+| Mathlib tag `v4.33.0`, commit `db584cd6d46c92f209a44c0f1c829460d327499d`, `Mathlib/Topology/Sion.lean` blob `c287bc2c4b8219238a2c95a247c92e2ba7750970` (external, public) | "Sion's theorem is in the pinned Mathlib", and the Lean cost estimate | External source. Fixed by `lakefile.toml` (`rev = "v4.33.0"`) on `main` and reproducible from the public tag. The plan review independently matched the blob id; the commit id was not independently checked |
+| Literature: Sion (1958); Vidal–Werner, Phys. Rev. A 65, 032314 (2002); Taati (2021); Marcovici–Sablik–Taati (2019); Watrous (2009); Regula–Takagi–Gu (2021) | Routes, and the known answers of the controls | External sources, for attribution. The control answers PLAN §5.1 uses are derived in the plan itself; the checker re-derives them |
+| Branch `research/targeted-verif-20261130`, and commit `92eebc6f` (r0) | Drafting history | Provenance |
+| The independent plan review of r0 | The rev1 changes | Provenance of review; mapped in RESPONSE.md |
+
+Every repository commit this record cites as support (`bfb66ac3`, `e2e2a623`, `6bbdce88`,
+`d2fd361e`, `b1037933`, `92969d74`, `03eb0926`, `9a5b82ce`, `c9c7b080`) is reachable from `main` at
+`73341899`.
