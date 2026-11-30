@@ -1,0 +1,42 @@
+== C-LP level preservation (exhaustive over (Z/q)^6, every level m < n) ==
+q=4 linear alpha=1                   preserves every level: True
+q=4 linear alpha=3^-1=3              preserves every level: True
+q=4 affine alpha=1,b=1               preserves every level: True
+q=4 polynomial e2 (S4 form)          preserves every level: True
+q=4 R_q (non-preserving control)     preserves every level: False (first failing m=1)
+q=8 linear alpha=1                   preserves every level: True
+q=8 linear alpha=3^-1=3              preserves every level: True
+q=8 affine alpha=1,b=1               preserves every level: True
+q=8 polynomial e2 (S4 form)          preserves every level: True
+q=8 R_q (non-preserving control)     preserves every level: False (first failing m=1)
+states per run: q=4 -> 4^6 = 4096; q=8 -> 8^6 = 262144 (each <= 2^24)
+== C-W1 R_q: neighbour 0 vs 2^m (others 0, previous 0); output differs mod 2^m? ==
+every n in 2..16, every m < n: differs = True
+q=4 census R_q                    mod-2 classes 128, with non-constant low output bit 128
+q=4 census linear alpha=1         mod-2 classes 128, with non-constant low output bit 0
+q=4 census linear alpha=3^-1=3    mod-2 classes 128, with non-constant low output bit 0
+census states: 4^7 = 16384
+== C-PHYS A5-PHYS 5.1, q=16, d=3, scalar linear members ==
+alpha=1: a=1; A>=1 with |a|A < q/4: [1, 2, 3]; A>=1 meeting (L3) on the box: none
+  paper branch: 2d*a = 6, s^2-4 = 32 > 0 -> a real root |lambda| > 1 if a lift existed: True
+alpha=11: a=-5; A>=1 with |a|A < q/4: none; A>=1 meeting (L3) on the box: none
+  paper branch: 2d*a = -30, s^2-4 = 896 > 0 -> a real root |lambda| > 1 if a lift existed: True
+known answer (A5-PHYS 5.1): no admissible leading-order lift for either member at q=16 (window branch);
+the instability branch needs q >= 32 for alpha=1 and is carried as paper (A5-PHYS 5.1, on main)
+== C-KOOP Koopman (d=1 reduction: ring L=2, q=4, 256 states) ==
+linear alpha=1             bijective True; U linear on test vectors True; Theorem 1a identity exact for t<=6: True
+R_q-type floor((s+1)/3)    bijective True; U linear on test vectors True; Theorem 1a identity exact for t<=6: True
+X-NL-type rho(xor)         bijective True; U linear on test vectors True; Theorem 1a identity exact for t<=6: True
+S1-type max                bijective True; U linear on test vectors True; Theorem 1a identity exact for t<=6: True
+countercontrol: first-order map (v -> F(v)) on S1-type max: bijective False
+countercontrol: Markov term alone reproduces p_2 for S1-type max: False
+== C-XNL definitional checks ==
+n= 2 F(0)=0 additivity defect F(1+1)-2F(1)=1 (nonzero: not additive) downward transfer every m<n: True
+n= 3 F(0)=0 additivity defect F(1+1)-2F(1)=1 (nonzero: not additive) downward transfer every m<n: True
+n= 4 F(0)=0 additivity defect F(1+1)-2F(1)=1 (nonzero: not additive) downward transfer every m<n: True
+n=16 F(0)=0 additivity defect F(1+1)-2F(1)=1 (nonzero: not additive) downward transfer every m<n: True
+n= 2 separability witness f(0,0,0)=f(1,2,0)=0, f(0,0,2)=1, f(1,2,2)=3 -> not in AFF_*: True
+n= 3 separability witness f(0,0,0)=f(1,2,0)=0, f(0,0,2)=1, f(1,2,2)=7 -> not in AFF_*: True
+n= 4 separability witness f(0,0,0)=f(1,2,0)=0, f(0,0,2)=1, f(1,2,2)=15 -> not in AFF_*: True
+n= 5 separability witness f(0,0,0)=f(1,2,0)=0, f(0,0,2)=1, f(1,2,2)=31 -> not in AFF_*: True
+n=16 separability witness f(0,0,0)=f(1,2,0)=0, f(0,0,2)=1, f(1,2,2)=65535 -> not in AFF_*: True
