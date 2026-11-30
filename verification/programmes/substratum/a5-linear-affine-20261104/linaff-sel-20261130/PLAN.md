@@ -1,4 +1,4 @@
-# LINAFF-SEL-1 (#1049): what does stationarity of the observer-level lift select, on which carrier, and is it more than a relocation? Plan, revision r2
+# LINAFF-SEL-1 (#1049): what does stationarity of the observer-level lift select, on which carrier, and is it more than a relocation? Plan, revision r3
 
 **Standing: WIP / UNVERIFIED. Paper-only plan; no argument has been run.** Independent plan
 acceptance is required before any argument. Authorization: #1049 comment 7272955482 (amaybaum,
@@ -7,6 +7,8 @@ change, no automatic merge. Branch `research/linaff-1049-20261130`; directory
 `verification/programmes/substratum/a5-linear-affine-20261104/linaff-sel-20261130/`. Pin `main` =
 `bfb66ac35435cb89bcb898167a103d3132d641a9`. Sources and their layers: EVIDENCE.md (E1–E20, loci
 L-a to L-d).
+
+**Revision r3.** Applies the three wording nits of the acceptance of r2 at `e4f191f3`; no statement, rule or control changes.
 
 **Revision r2.** Applies R1–R3 and the nits of the re-review of rev1 at `fa80f522`: the criterion
 (d) ruling and D7's RC case (§4, §7), the run-all-then-classify order (§4, §8), the RC readout
@@ -189,7 +191,7 @@ node by node.
 as written, against S1 on its stated carrier ℤ/5. P-STAT holds there (S1 above), so (d) fails, and
 outcome (b) cannot be reached for P-STAT. The reading "excludes S1's integer lift" is not adopted.
 Adopting it now, after it is known that the as-written clause fails, would relax a criterion in
-the candidate's favour, contrary to §A.29 ("never chosen once the outcome is known") and to
+the candidate's favour, contrary to the principle of §A.29 (cf. "never chosen once the outcome is known") and to
 #1049's requirement that the principle be tested "against S1's counterexample". Whether a
 lift-level principle may be tested against a lift of S1 is an owner question. The unit does not
 decide it, and an owner re-scoping before the argument would be recorded as an amendment.
@@ -208,7 +210,7 @@ principle); **(c)** conditional mathematical result; **(d)** representation-depe
 | D4 | cov is stated, but Q-R(b) finds no premise making the real lift the physically required carrier, or Q-R(c) finds the ℤ/q-to-ℝ carrying map unfixed | (d): "representation-dependent / conditional on SM:232"; P-STAT is not reported as a physical selection |
 | D5 | Q-R(b) finds such a premise; some Mi = R on that carrier; RC passes | (a): potential derivation of P_0 b = 0 on the lift from Mi. This is not a derivation of A5 or of the original offset vanishing. S1 is not excluded on ℤ/5 (S1 above). #1049 criterion 1 is met only if some E-i also passes; otherwise "criterion 1 not met" |
 | D6 | some Mi = R only under a reading Q-R finds *not* stated for the object | (c): conditional on that reading |
-| D7 | otherwise: every Mi is RH, N or U; or some Mi = R but RC fails. Assess P-STAT as a candidate against A5-LA (a)–(g), with (d) as fixed above, RC, and Q-E | (b) if all of (a)–(g) pass, RC passes and some E-i passes: "candidate additional principle; not adopted; adoption requires a separate owner decision under §A.29". This branch is unreachable for P-STAT, because (d) fails as fixed above. (c) otherwise, including the case Mi = R with RC failing: "P_0 b = 0 ⇔ stationarity on the lift", with the RH conditions, the failing clauses and the RC finding |
+| D7 | otherwise (that is, every Mi is RH, N or U, or some Mi = R but RC fails). Assess P-STAT as a candidate against A5-LA (a)–(g), with (d) as fixed above, RC, and Q-E | (b) if all of (a)–(g) pass, RC passes and some E-i passes: "candidate additional principle; not adopted; adoption requires a separate owner decision under §A.29". This branch is unreachable for P-STAT, because (d) fails as fixed above. (c) otherwise, including the case Mi = R with RC failing: "P_0 b = 0 ⇔ stationarity on the lift", with the RH conditions, the failing clauses and the RC finding |
 
 In every outcome the unit also reports Q-M, RC, the (b)/(e)/(g) clause results, E-4, and S1's
 status on ℤ/5.
@@ -262,7 +264,7 @@ A step that would contradict one of them stops at that node.
 - **Outcome (b) is unreachable.** A5-LA criterion (d), assessed as written, fails for P-STAT (S1
   is not excluded on ℤ/5; §4). The other option, reading (d) against S1's integer lift, was not
   taken, because choosing it after the as-written result is known would tilt the assessment toward
-  the candidate. The realistic verdicts are (d), or (c) if D4 does not fire.
+  the candidate. The realistic verdicts are (d), or (c) if D4 does not fire; (a) remains reachable under the rule but is not expected.
 - **Expected first match.** D5 and D6 are effectively unreachable on present knowledge. Q-R(a) is
   expected to find Tq undefined at d ≥ 2 (entries 1/d) and fin defined only when d is invertible mod
   q. Q-R(c) is expected to find the carrying map unfixed, because SM:232 is unproved. D4 is
