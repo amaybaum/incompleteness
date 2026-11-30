@@ -2,7 +2,7 @@
 
 ## Standing
 
-- **What this is.** The execution report of the accepted plan rev 1.1 (`PLAN.md` and `EVIDENCE.md` at commit `b60cfea07e7a3137d8b2af8b6ef133aaedcb8eef`, branch `research/cap-phys-914-20261130`). Model-written. Revision 1 answers the independent result review of commit `e8c76343` (verdict REVISE: RV1 to RV4, nits N-a to N-d); every changed label and score is recorded with its original value in B5. Paper-only: reading of Main and the kernel statements it cites, literature read at the levels stated in B2, and derivations on paper in B4. No computation, enumeration, simulation or Lean build was run. No manuscript, census, registry or Issue is changed, and no premise is adopted.
+- **What this is.** The execution report of the accepted plan rev 1.1 (`PLAN.md` and `EVIDENCE.md` at commit `b60cfea07e7a3137d8b2af8b6ef133aaedcb8eef`, branch `research/cap-phys-914-20261130`). Model-written. Revision 1 answers the independent result review of commit `e8c76343` (verdict REVISE: RV1 to RV4, nits N-a to N-d). Revision 2 answers the review of revision 1 at `7c3ce4b9` (verdict REVISE: D1, D2 and one nit). Every changed label, score and verdict line is recorded with its original value in B5. Paper-only: reading of Main and the kernel statements it cites, literature read at the levels stated in B2, and derivations on paper in B4. No computation, enumeration, simulation or Lean build was run. No manuscript, census, registry or Issue is changed, and no premise is adopted.
 - **Authorization to execute.** Owner `amaybaum`, 2026-11-30T14:55:26Z, recorded at #914 comment 7282165377 (item 5, quoting the decision text of 2026-11-30T14:48:35Z): "Approve execution under accepted plan `b60cfea0`." Lane 4 of five. Writer: Claude.
 - **Pin.** `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c`. Line numbers are at this commit.
 - **Structure.** Part A is checkpoint CK-1 (PLAN §2, §13): the answer to Q-O3, the fixed tolerance, the requirement map and $F^*$. Part B is Stages 2 to 4. Part A is committed before Part B.
@@ -92,6 +92,7 @@ Physical labels were assigned before any yield in B3, but without the CK-2 check
   - For finite $T$, the bound serves K-IND at one moment and U-T over a finite horizon (consumers 3 to 5, 9 and 10).
   - P1.T extends it to every $T$.
   - Under A3's fixed-subsystem reading, Main's one set $\mathcal C_V$ for all times needs the all-time form, so consumers 1, 2 and 6 to 8 need P1.T.
+  - (rev 2) Reconciliation with A3 and A4, which class consumers 1 and 2 as K-IND(0). For a fixed $V$, the Definition and Lemma 1 already carry the all-time set: the one finite $\mathcal C_V$ they state is the set for every time (A3, "Fixed subsystem"). Read for a fixed subsystem, K-IND(0) for consumers 1 and 2 is therefore the all-time form. Among the theorems, a bound over unboundedly many times is used by consumers 6 to 8 (A3). Part A is frozen and is not edited.
 - **Status.** P1.1, P1.2 and P1.T are all bounds of the kind Main:714 says finite resolution does not supply: a supremum over possible states. Under PLAN §5, observation of actual observers supports at most K-OCC, so none of the three is supported empirically.
 
 | Id | Premise (physical property, then representation) | Class | Physical label and reason | Empirical |
@@ -129,23 +130,23 @@ Physical labels were assigned before any yield in B3, but without the CK-2 check
 
 ### B3. Stage 3: routes and yields
 
-Entries are yes / no / OPEN, with a mathematical label and provenance. The two K-IND values are for $\delta = 0$ and $\delta^* = 0.01$. U-T is over all times; U-P is over a finite family. K-OCC is always scored. A route that yields no K-IND yields no U-form (consistency, PLAN §6).
+Entries are yes / no / OPEN, with mathematical, physical and empirical labels and provenance. (rev 2) A route's empirical label is that of its weakest premise in B1: ABSENT if any premise is ABSENT, otherwise OPEN if any premise is OPEN, otherwise SUPPORTED. The two K-IND values are for $\delta = 0$ and $\delta^* = 0.01$. U-T is over all times; U-P is over a finite family. K-OCC is always scored. A route that yields no K-IND yields no U-form (consistency, PLAN §6).
 
-| Route | Premises | K-OCC | K-IND (0 / δ*) | U-T | U-P | Math | Physical | Class, flags |
-|---|---|---|---|---|---|---|---|---|
-| R0 (CP-0) | P0.1, P0.2, P0.3 | yes | yes / yes | yes (sites fixed) | yes | VALID (B4.1) | ABSENT (P0.2) | NAT |
-| R1 (CP-1, confinement) | P1.1, P1.2, P1.3a, P1.3 | yes | yes / yes | no without P1.T | yes with P1.P | VALID (B4.2) | PROVISIONAL (rev 1; P1.1, P1.2, P1.3a) | AMB-Q, AMB-C; unlinked (SK-5) |
-| R1-T (R1 with H-CAP-T) | P1.1–P1.3, P1.3a, P1.T | yes | yes / yes | yes | yes | VALID (B4.2) | PROVISIONAL (P1.1, P1.2, P1.3a, P1.T) | AMB-Q, AMB-C; unlinked |
-| R1-B (CP-1, Bekenstein) | P1.1, P1.2, P1.4 | OPEN | OPEN / OPEN | OPEN | OPEN | OPEN (bound not read first-hand; the step from entropy to a count of distinguishable states not derived) | PROVISIONAL (P1.1, P1.2, P1.4); this caps the route whatever its mathematical label | AMB-Q, AMB-G |
-| R2 (CP-2 alone) | P1.1, P2.1 | yes for the states visited in time $T$ (abstract-level statement) | no / no | no | no | INVALID for K-IND (B4.3) | PROVISIONAL (rev 1; P1.1; P2.1 is SUPPORTED for isolated systems) | AMB-Q |
-| R3 (CP-3 alone) | P3.1 | OPEN | no / no | no | no | INVALID for K-IND (B4.4) | PROVISIONAL | AMB-C, AMB-Q |
-| R4 (CP-4 alone) | P4.1 | no | no / no | no | no | INVALID (B4.5) | SUPPORTED | AMB-C |
-| R4-0 (CP-4 with CP-0) | P4.1, P0.1–P0.3 | as R0 | as R0 | as R0 | as R0 | VALID | ABSENT | NAT, AMB-C |
-| R4-1 (CP-4 with CP-1) | P4.1, P1.1–P1.3, P1.3a | as R1 | as R1 | no: the cone grows with $t$ and bounds no inflow of energy over all times | as R1 | VALID for K-IND | PROVISIONAL (rev 1; as R1) | AMB-Q, AMB-C |
-| R4-P (CP-4 with a Planck cell floor) | P4.1, P4.2 | — | — | — | — | — | — | fenced (B8) |
-| R5 (CP-5, classical noise) | P5.1 | yes | vacuous (rev 1): under unbounded-support noise no two states are perfectly distinguishable, so $|\mathcal C_V(0)| = 1$, which cannot serve $|\mathcal C_V| \ge 2$ / yes | no without P1.T | yes | VALID (B4.6) | PROVISIONAL | AMB-C, EMP |
-| R6 (CP-6, erasure) | P6.1 | OPEN | no / no | no | no | INVALID for K-IND (B4.7) | SUPPORTED (P6.1) | AMB-C |
-| R6-S (CP-6, stability) | P6.2 | OPEN | no / no | no | no | INVALID for K-IND (B4.7) | PROVISIONAL | AMB-C |
+| Route | Premises | K-OCC | K-IND (0 / δ*) | U-T | U-P | Math | Physical | Empirical (rev 2) | Class, flags |
+|---|---|---|---|---|---|---|---|---|---|
+| R0 (CP-0) | P0.1, P0.2, P0.3 | yes | yes / yes | yes (sites fixed) | yes | VALID (B4.1) | ABSENT (P0.2) | ABSENT | NAT |
+| R1 (CP-1, confinement) | P1.1, P1.2, P1.3a, P1.3 | yes | yes / yes | no without P1.T | yes with P1.P | VALID (B4.2) | PROVISIONAL (rev 1; P1.1, P1.2, P1.3a) | ABSENT | AMB-Q, AMB-C; unlinked (SK-5) |
+| R1-T (R1 with H-CAP-T) | P1.1–P1.3, P1.3a, P1.T | yes | yes / yes | yes | yes | VALID (B4.2) | PROVISIONAL (P1.1, P1.2, P1.3a, P1.T) | ABSENT | AMB-Q, AMB-C; unlinked |
+| R1-B (CP-1, Bekenstein) | P1.1, P1.2, P1.4 | OPEN | OPEN / OPEN | OPEN | OPEN | OPEN (bound not read first-hand; the step from entropy to a count of distinguishable states not derived) | PROVISIONAL (P1.1, P1.2, P1.4) | ABSENT | AMB-Q, AMB-G |
+| R2 (CP-2 alone) | P1.1, P2.1 | yes for the states visited in time $T$ (abstract-level statement) | no / no | no | no | INVALID for K-IND (B4.3) | PROVISIONAL (rev 1; P1.1; P2.1 is SUPPORTED for isolated systems) | ABSENT | AMB-Q |
+| R3 (CP-3 alone) | P3.1 | OPEN | no / no | no | no | INVALID for K-IND (B4.4) | PROVISIONAL | OPEN | AMB-C, AMB-Q |
+| R4 (CP-4 alone) | P4.1 | no | no / no | no | no | INVALID (B4.5) | SUPPORTED | SUPPORTED | AMB-C |
+| R4-0 (CP-4 with CP-0) | P4.1, P0.1–P0.3 | as R0 | as R0 | as R0 | as R0 | VALID | ABSENT | ABSENT | NAT, AMB-C |
+| R4-1 (CP-4 with CP-1) | P4.1, P1.1–P1.3, P1.3a | as R1 | as R1 | no: the cone grows with $t$ and bounds no inflow of energy over all times | as R1 | VALID for K-IND | PROVISIONAL (rev 1; as R1) | ABSENT | AMB-Q, AMB-C |
+| R4-P (CP-4 with a Planck cell floor) | P4.1, P4.2 | — | — | — | — | — | — | — | fenced (B8) |
+| R5 (CP-5, classical noise) | P5.1 | yes | vacuous (rev 1): under unbounded-support noise no two states are perfectly distinguishable, so $|\mathcal C_V(0)| = 1$, which cannot serve $|\mathcal C_V| \ge 2$ / yes | no without P1.T | yes | VALID (B4.6) | PROVISIONAL | ABSENT | AMB-C, EMP |
+| R6 (CP-6, erasure) | P6.1 | OPEN | no / no | no | no | INVALID for K-IND (B4.7) | SUPPORTED (P6.1) | OPEN | AMB-C |
+| R6-S (CP-6, stability) | P6.2 | OPEN | no / no | no | no | INVALID for K-IND (B4.7) | PROVISIONAL | OPEN | AMB-C |
 
 **Owner's outcomes per candidate (PLAN §6).**
 - CP-0: (a), and (b) for U-T and U-P, mathematically, at physical ABSENT.
@@ -194,7 +195,7 @@ which is finite by P1.3.
 
 **Consistency check.** No route in B3 is scored yes on a U-form and not on K-IND at the same $\delta$.
 
-**Corrections (revision 1).** Each correction follows the independent result review of `e8c76343`. Every one lowers or narrows a label; none raises one.
+**Corrections (revisions 1 and 2).** Rows from revision 1 follow the independent result review of `e8c76343`; rows marked rev 2 follow the review of `7c3ce4b9`. Every correction lowers or narrows a label or a verdict line; none raises one. The empirical columns are new assignments, not corrections.
 
 | Item | Original | Corrected | Reason |
 |---|---|---|---|
@@ -212,7 +213,10 @@ which is finite by P1.3.
 | R2 physical | SUPPORTED | PROVISIONAL | its premise P1.1 is now PROVISIONAL; R2 yields no K-IND in either case |
 | R5 K-IND at $\delta = 0$ | "yes, degenerate" | vacuous | $|\mathcal C_V(0)| = 1$ cannot serve $|\mathcal C_V| \ge 2$ (N-c) |
 | B7 SK-4 for R1 | "No supremum is used for K-IND" | P1.1 and P1.2 are suprema over $\mathcal R_T$ | RV1 |
-| Default verdict line | L2 INDIVIDUAL-ONLY | L3 NOT-JUSTIFIED | regenerated from the corrected scores (B8) |
+| Empirical column of B1 (rev 2 record) | not stated | assigned for every premise in revision 1 | PLAN §5 asks for three levels. The labels are new assignments, not corrections. P4.1 is newly empirical SUPPORTED; this affects no yield and no verdict |
+| Empirical column of B3 (rev 2) | not stated | assigned by the weakest-premise rule of B3 | PLAN §5 asks for three levels per route. R3, R6 and R6-S receive empirical OPEN, which is recorded among the OPEN items of B8 |
+| Default verdict line | L2 INDIVIDUAL-ONLY (original); L3 NOT-JUSTIFIED (rev 1) | L4 INCONCLUSIVE (rev 2) | Revision 1 replaced L2 because of the corrected labels of P1.1, P1.2 and P1.3a. Revision 2 replaced L3 because revision 1's L3 rested on a capping reading of "decided" that PLAN §9 does not contain and that was chosen after the scores (D1). Under the plan's text, OPEN entries remain, so L3 does not hold |
+| Alternative verdict line (Q-O1 not counting AMB-Q) | L3 NOT-JUSTIFIED (original and rev 1) | L4 INCONCLUSIVE (rev 2) | OPEN entries remain on counted routes (D1) |
 
 ### B6. Controls (evaluated before the verdict)
 
@@ -247,33 +251,40 @@ A further check on R1 alone: OI proposes that quantum mechanics is the effective
 
 **Controls.** All pass (B6). No scoring error stands (B5). The commit order puts CK-1 first. CK-2 was not run (Standing).
 
-**Decidedness.** L3 requires every route to be decided. It is assessed over $F^*$; K-OCC is reported only. A route is counted as decided against a form when its yield is no, or when its physical label is decided below SUPPORTED (ABSENT or PROVISIONAL), since such a route cannot justify the form whatever its open mathematical entries. This is the reading applied. Under a literal reading in which any OPEN entry blocks L3, R1-B's mathematical OPEN would give L4 INCONCLUSIVE under both answers to Q-O1.
+**Decidedness (rev 2).** PLAN §9 at `b60cfea0`: L3 holds when "No route justifies K-IND, and every route is decided (no OPEN)"; L4 is "Otherwise. Text: the OPEN items that blocked L1 to L3." PLAN §6 scores every route on every form of $F^*$ "(and K-OCC, always)", so OPEN entries in the K-OCC column count. Revision 1 applied a capping reading, in which a route with physical label below SUPPORTED counts as decided whatever its OPEN entries. That reading was considered; it is not the plan's rule and was chosen after the scores, so it is not applied.
 
 **Under Q-O1 as answered by default (imported AMB-Q counted):**
 
-> **L3 NOT-JUSTIFIED.** No route justifies K-IND(0), so no route justifies U-T or U-P.
-> - The routes yielding K-IND(0) mathematically are capped by their physical labels:
->   - ABSENT: R0 and R4-0 (P0.2).
->   - PROVISIONAL: R1, R4-1 and R1-T (P1.1 and P1.2 are suprema over the reachable set; P1.3a).
-> - R1-B is OPEN mathematically and capped by its PROVISIONAL physical label.
-> - R5 is vacuous at $\delta = 0$ and PROVISIONAL at $\delta^*$.
-> - R2, R3, R4, R6 and R6-S yield no K-IND (B4.3 to B4.7).
-> - K-OCC, reported only: yes for R0, R1, R1-T, R4-0, R4-1 and R5 at their labels, and for R2 for the states visited in time $T$; OPEN for R1-B, R3, R6 and R6-S; no for R4.
-> - E3-ROUTE routes excluded: C-1(c)'s $A/4$ use, R4-P.
-> - Main's "uniform bound" (Main:714, :738) is K-IND.
+> **L4 INCONCLUSIVE.** No route justifies K-IND(0), and OPEN items remain, so L3 does not hold.
+> - OPEN items that blocked L1 to L3:
+>   - R1-B: K-OCC, K-IND at $\delta = 0$ and $\delta^*$, U-T and U-P yields, and its mathematical label. Bekenstein's bound was not read first-hand, and the step from entropy to a count of distinguishable states is not derived.
+>   - The K-OCC entries of R3, R6 and R6-S.
+>   - The empirical labels of R3, R6 and R6-S.
+
+Facts beside the line (not part of the rule):
+- Every route that yields K-IND(0) mathematically has physical ABSENT (R0, R4-0, from P0.2) or PROVISIONAL (R1, R1-T, R4-1, from P1.1, P1.2 and P1.3a).
+- R1-B's physical PROVISIONAL comes from P1.1 and P1.2, not from the unread source.
+- R5 is vacuous at $\delta = 0$ and PROVISIONAL at $\delta^*$.
+- R2, R3, R4, R6 and R6-S yield no K-IND (B4.3 to B4.7).
+- K-OCC: yes for R0, R1, R1-T, R4-0, R4-1 and R5 at their labels, and for R2 for the states visited in time $T$; OPEN for R1-B, R3, R6 and R6-S; no for R4.
+- E3-ROUTE routes excluded: C-1(c)'s $A/4$ use, R4-P.
+- Main's "uniform bound" (Main:714, :738) is K-IND.
 
 **Under Q-O1's alternative answer (imported AMB-Q not counted):**
 
-> **L3 NOT-JUSTIFIED.** No route justifies K-IND(0).
-> - Not counted (AMB-Q): R1, R1-T, R1-B, R2, R4-1.
-> - ABSENT: R0, R4-0.
-> - PROVISIONAL: R5 (vacuous at $\delta = 0$).
-> - No K-IND: R3, R4, R6, R6-S.
-> - K-OCC, reported only: yes for R0, R4-0 and R5 at their labels; OPEN for R3, R6 and R6-S; no for R4.
-> - E3-ROUTE routes excluded: C-1(c)'s $A/4$ use, R4-P.
-> - Main's "uniform bound" (Main:714, :738) is K-IND.
+> **L4 INCONCLUSIVE.** No route justifies K-IND(0), and OPEN items remain on counted routes, so L3 does not hold.
+> - Not counted (AMB-Q): R1, R1-T, R1-B, R2, R4-1. R1-B's OPEN entries therefore do not block here.
+> - OPEN items that blocked L1 to L3: the K-OCC entries and the empirical labels of R3, R6 and R6-S.
 
-The two lines agree. Under the default, the change from the original L2 comes from the corrected labels of P1.1, P1.2 and P1.3a (B5), not from a change of rule.
+Facts beside the line (not part of the rule):
+- ABSENT: R0, R4-0.
+- PROVISIONAL: R5 (vacuous at $\delta = 0$).
+- No K-IND: R3, R4, R6, R6-S.
+- K-OCC: yes for R0, R4-0 and R5 at their labels; OPEN for R3, R6 and R6-S; no for R4.
+- E3-ROUTE routes excluded: C-1(c)'s $A/4$ use, R4-P.
+- Main's "uniform bound" (Main:714, :738) is K-IND.
+
+The two lines agree. No Stage 3 work was done in revision 2; the OPEN items stand as scored.
 
 **Always printed.**
 - CIRC-Q routes that yield a form: none in the route table. The register-dimension Holevo form appears only as control C-1(b).
@@ -295,7 +306,7 @@ The two lines agree. Under the default, the change from the original L2 comes fr
   - A conditional route with an explicit bound (B4.2).
   - Countermodels showing that CP-2, CP-3, CP-4 and CP-6 alone give no individual capacity bound (B4.3 to B4.7).
 - **Classification (§A.31).**
-  - The requirement map: NEW. Its new content is per consumer: U-T is consumed only by consumers 6 to 8, U-P only over finite families, and U-O by none. Placing Main's "uniform" bound at the locus is not new; prior audits on `main` already do so (EVIDENCE §4).
+  - The requirement map: NEW. Its new content is per consumer. Among the theorems, a bound over unboundedly many times is used by consumers 6 to 8. The Definition itself, read for a fixed subsystem, states the all-time form. U-P is used only over finite families, and U-O by no consumer. Placing Main's "uniform" bound at the locus is not new; prior audits on `main` already do so (EVIDENCE §4).
   - The relocated supremum: ELABORATING Main:714.
   - Route R1: ELABORATING. It is a standard result of quantum statistics, adapted to single-shot identification and made conditional on set-level premises.
   - The countermodels: CONFIRMING.
@@ -303,7 +314,7 @@ The two lines agree. Under the default, the change from the original L2 comes fr
     - "Uniform" is used in Main (Main:714, :738) and in the owner's ruling for different properties.
     - A physical bound on capacity through energy and size is itself a bound over possible states.
 - **What this does not establish.**
-  - It finds no physical justification of (xv), native or imported, at SUPPORTED. The best routes are PROVISIONAL.
+  - It finds no physical justification of (xv), native or imported, at SUPPORTED. The best routes are PROVISIONAL. The verdict is INCONCLUSIVE because OPEN items remain (B8), not because a justification was found.
   - It does not establish that none exists.
   - It adopts, weakens or replaces no premise (including P1.1, P1.2, P1.3a and H-CAP-T), and changes no text of Main.
   - It says nothing about E3, the versus conflict or the hidden capacity of (C3).
@@ -313,7 +324,7 @@ The two lines agree. Under the default, the change from the original L2 comes fr
   - The word "uniform" at Main:714 and Main:738 may be read as a bound across observers.
 
   Neither change is proposed here.
-- **Evidence level.** Model-written; revision 1 answers one independent model review. Literature at abstract level or from memory (B2). The derivations of B4 are on paper and elementary; no kernel statement is added.
+- **Evidence level.** Model-written; revisions 1 and 2 answer two independent model reviews. Literature at abstract level or from memory (B2). The derivations of B4 are on paper and elementary; no kernel statement is added.
 
 ### B10. Off-`main` references (§A.42 item 8)
 
