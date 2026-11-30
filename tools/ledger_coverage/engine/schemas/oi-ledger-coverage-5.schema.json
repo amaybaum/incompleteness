@@ -114,6 +114,12 @@
        "object",
        "null"
       ]
+     },
+     "resolution_validity": {
+      "enum": [
+       "does-not-hold",
+       "not-established"
+      ]
      }
     }
    }
@@ -188,6 +194,141 @@
     "authorized-replacement": "a site replaced by a splice of the frozen ledger",
     "unauthorized-change": "a change that no splice of the frozen ledger and no declared class specifies",
     "unauthorized-edit": "a ledgered file whose bytes differ from H with the frozen ledger's splices applied"
+   }
+  },
+  "category3": {
+   "type": "object",
+   "description": "Category 3 (R6.RECON.36, R6.OBL29.8) and OBL-29 custody (OQ-12): custody is the R6.CUST.7 status at effective M with V_M's blob id, the chain, the discharge-bearing contexts, their runs, the custody failures and the witnesses custody adds",
+   "properties": {
+    "custody": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "established",
+        "unestablished",
+        "not-required"
+       ]
+      },
+      "path": {
+       "type": "string"
+      },
+      "version": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "chain": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "contexts": {
+       "type": "array"
+      },
+      "runs": {
+       "type": "object"
+      },
+      "problems": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "item",
+         "why"
+        ]
+       }
+      },
+      "witnesses": {
+       "type": "array"
+      }
+     }
+    }
+   }
+  },
+  "dispositions": {
+   "type": "array",
+   "description": "R6.RECON.22, R6.RECON.36: one entry per drifted ledgered or corpus path",
+   "items": {
+    "type": "object",
+    "rejection": "dispositions entry not of the R6.RECON.36 form",
+    "required": [
+     "path",
+     "disposition",
+     "category",
+     "record",
+     "failed",
+     "conflicts",
+     "why"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "disposition": {
+      "enum": [
+       "reconciled",
+       "reconciled-resolved",
+       "base-drift",
+       "retirement-blocked"
+      ]
+     },
+     "category": {
+      "enum": [
+       1,
+       2,
+       3,
+       null
+      ]
+     },
+     "record": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "failed": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "record",
+        "conditions"
+       ],
+       "properties": {
+        "record": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "conditions": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "conflicts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "why": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
    }
   }
  }

@@ -99,6 +99,7 @@ class SiteState:
         self.resolved = True
         self.status = 'unchanged'
         self.segment_status = {}
+        self.translation_check = None
         self.splice_ids = []
         self.image_lines = None     # [first, last] 1-based in the current tree after a replacement
         self.hp = False
@@ -154,11 +155,25 @@ def ledgered_file(states, ft_from, ft_to, splices, path):
             if ok_bytes and len(occ) == st.count == 1 and occ[0] == tl:
                 old = st.start
                 st.start = tl
+                st.translation_check = {'translated_line': tl + 1, 'searched_line': occ[0] + 1}
                 out.append((st, 'moved' if tl != old else 'unchanged', None, {'line_delta': tl - old}))
-            elif ok_bytes and st.count > 1 and tl in occ:
-                old = st.start
-                st.start = tl
-                out.append((st, 'moved' if tl != old else 'unchanged', None, {'line_delta': tl - old}))
+            elif ok_bytes and st.count > 1:
+                # R6.ANCH.12: a site pin-duplicated or not unique at FROM (its count) takes the duplicate rules of
+                # R6.ANCH.17 as well: a changed count is duplicated; with an equal count only the occurrences whose
+                # context hash matches the site's at FROM are kept, and the site is resolved only if exactly one
+                # remains, at the translated line, with the recorded ordinal; otherwise ambiguous
+                if len(occ) != st.count:
+                    out.append((st, 'unresolved', 'duplicated', {'count_from': st.count, 'count_to': len(occ)}))
+                    continue
+                ctx_from = util.context_hash_block(ft_from.lines, i0, i1)
+                keep = [i for i in occ if util.context_hash_block(ft_to.lines, i, i + len(st.block)) == ctx_from]
+                if len(keep) == 1 and keep[0] == tl and occ.index(tl) + 1 == st.site.get('ordinal', 1):
+                    old = st.start
+                    st.start = tl
+                    out.append((st, 'moved' if tl != old else 'unchanged', None, {'line_delta': tl - old}))
+                else:
+                    out.append((st, 'unresolved', 'ambiguous', {'translated_line': tl + 1, 'count': len(occ),
+                                                                'context_matches': len(keep)}))
             else:
                 out.append((st, 'unresolved', 'ambiguous', {'translated_line': tl + 1, 'search': [x + 1 for x in occ]}))
             continue
