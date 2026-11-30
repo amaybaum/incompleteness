@@ -1,9 +1,13 @@
-# OI-QM-BRIDGE-2: a conditional reconstruction of quantum mechanics from the substratum. Plan (rev 2)
+# OI-QM-BRIDGE-2: a conditional reconstruction of quantum mechanics from the substratum. Plan (rev 2.1)
 
 ## Standing
 
 - **What this is.** A bounded, paper-only research plan, model-written. It contains no argument and no result. It adopts, establishes and authorizes nothing.
-- **Revision.** rev 1 answers the independent review of rev 0 at `4146c6b6` (PR #1681; verdict REVISE): required changes R1–R9, the link fixes, the nits and the trims. rev 2 answers the delta review of rev 1 at `e6c0f651` (minor REVISE): R-a, R-b and nits 1–3. Text outside those items is unchanged.
+- **Revision.**
+  - rev 1 answers the independent review of rev 0 at `4146c6b6` (PR #1681; verdict REVISE): required changes R1–R9, the link fixes, the nits and the trims.
+  - rev 2 answers the delta review of rev 1 at `e6c0f651` (minor REVISE): R-a, R-b and nits 1–3.
+  - rev 2.1 applies nits N1–N4 of the delta review of rev 2 at `d16ade38` (ACCEPT-WITH-NITS).
+  - Text outside those items is unchanged.
 - **Authorization to plan.** Owner `amaybaum`, recorded at #914 comment 7284869131 (2026-11-30T16:33:47Z), quoted: "Approve lightweight planning for all three units, with AOP-KIN-2 and OI-INTERFACE-2 combined into one investigation." and "Planning is authorized immediately. Execution and premise adoption require separate approval." The record names this unit's objective: "Establish the strongest possible conditional reconstruction of quantum mechanics from the substratum." Its accountable Issue is #1211.
 - **Owner's scope text for this unit**, recorded at #914 comment 7285179493 (`amaybaum`, 2026-11-30T16:45:27Z), quoted:
   - "This should become the central reconstruction investigation, integrating results from the other research threads. Distinguish established derivations, provisional physical hypotheses, imported quantum assumptions and unresolved mathematical steps. Do not require every additional assumption to be eliminated before constructing a useful conditional theory. Establish explanatory power first, then investigate assumption reduction."
@@ -12,8 +16,9 @@
 - **Location.** `verification/programmes/oi-qm/reconstruction/bridge2-1211-20261130/`, on the branch `research/bridge2-1211-20261130`, with guiding draft PR #1681.
 - **Governing rules.** AGENTS.md §A.29 at `D`, including "introduce, then challenge" and the three support levels (mathematical, physical, empirical). Also §A.19, §A.22, §A.31, §A.34, §A.41, §A.42 item 8, §A.46, §A.47 and the Code Review Rules.
 - **Coordination.** Owner, #914 comment 7285179493: "BRIDGE-2 integrates conditional results. INTERFACE-2 investigates physical operations. COMPLEX-PHYS investigates the physical origin of complex structure."
-  - The following units own the members that §5 names: AOP-INTERFACE-2 (#914, PR #1682), COMPLEX-PHYS (#1217, PR #1683) and APPROX-2 (#1216, PR #1686).
-  - This unit consumes their outcomes as the named open inputs I-FP4, I-CX and I-APPROX (§3), and does no new work in their scopes.
+  - The members that §5 names are owned by AOP-INTERFACE-2 (#914, PR #1682), COMPLEX-PHYS (#1217, PR #1683) and APPROX-2 (#1216, PR #1686).
+  - This unit consumes their outcomes as the named open inputs I-FP4, I-CX and I-APPROX (§3).
+  - It does no new work in their scopes.
 
 ## Goal link (§A.47)
 
@@ -42,11 +47,13 @@
 
 **Interface levels.**
 - **I-1, finite-horizon observable law.** A fixed instrument menu, a finite horizon and a fixed basis. This is the level of `finite_horizon_equivalence` (Main:562–566).
-- **I-2, finite operational at accuracy ε.** The definition matches APPROX-2 §1 (plan at `c6549ce7`). For bounded data (d, ρ₀, 𝓕, m, K) and an admissible class 𝒜(H) of finite reversible embedded realizations (Main:576, with the interface of Main:42), I-2 holds at ε when both directions hold:
-  - **(A) coverage:** some R ∈ 𝒜(H) is within ε in total variation of the quantum record law, for every adaptive protocol through K;
-  - **(B) soundness:** every R ∈ 𝒜(H) whose observer-accessible theory meets the conditions H is claimed to supply is within ε of quantum theory in APPROX-2's metric M_C, at (d, m, K).
-
-  "Arbitrary finite precision" means that for every ε > 0 the admissible parameters exist. (A) alone is the level of the ε-gluing theorem (Main:576–594), and is REPRESENTED-ONLY under C-4.
+- **I-2, finite operational at accuracy ε.** The definition matches APPROX-2 §1 (plan at `c6549ce7`).
+  - **Setting.** Bounded data (d, ρ₀, 𝓕, m, K), and an admissible class 𝒜(H) of finite reversible embedded realizations (Main:576, with the interface of Main:42).
+  - **(A) Coverage.** Some R ∈ 𝒜(H) is within ε in total variation of the quantum record law, for every adaptive protocol through K.
+  - **(B) Soundness.** Every R ∈ 𝒜(H) whose observer-accessible theory meets the conditions H is claimed to supply is within ε of quantum theory in APPROX-2's metric M_C, at (d, m, K).
+  - **When I-2 holds.** I-2 holds at ε when (A) and (B) both hold. "Arbitrary finite precision" means that for every ε > 0 the admissible parameters exist.
+  - **Stability.** BRIDGE-2 adopts APPROX-2's stability requirement: (A) and (B) must be stable at fixed (d, m, K), in APPROX-2 §1's sense.
+  - **(A) alone.** (A) alone is the level of the ε-gluing theorem (Main:576–594), and is REPRESENTED-ONLY under C-4.
 - **I-3, exact operational theory of a completion.** The exact finite-dimensional theory, with every preparation, effect and composite. By the classical-dimension obstruction (Main:570), I-3 lies beyond any fixed finite carrier.
 
 **Claim level.** The reconstruction claims equivalence at **I-3**. Results reached only at I-2 or I-1 are reported with their level and never restated at I-3 (Main:570). The interface is the observer's operational record: preparations, interventions and readouts that an embedded observer performs on a visible sector (Main's Definition, Main:42).
@@ -77,10 +84,13 @@ Every link and every assumption receives exactly one category.
 - **U — unresolved step.** A needed implication with no proof on `main` and no E-PUB theorem.
   - **U*** marks a candidate proof off `main`, or one on `main` at the standing that the first bullet of E excludes. U* counts as U for every outcome rule. It is never upgraded by citation.
   - **REPRESENTED-ONLY** marks a link closed only by exhibiting a representation of quantum statistics, not a derivation (PT-2). It counts as U and is printed separately.
-  - **OPEN** marks a link or member whose question is open, including "OPEN (owned by <unit>)" for owned members (§5) and "OPEN (lead on <Issue>)". It counts as U in §4 and §8, and is printed with its owner or lead.
+  - **OPEN** marks a link or member whose question is open. This includes "OPEN (owned by <unit>)" for owned members (§5) and "OPEN (lead on <Issue>)". It counts as U in §4 and §8, and is printed with its owner or lead.
 
 **Import test (decidable).**
-- **Vocabulary guard (closed list).** Hilbert space, complex amplitude, density operator, unitary operator, the trace rule, Kraus operator or instrument, Born dictionary, the tensor product of Hilbert spaces, and quantum mechanics or quantum theory as a named theory. "Entangling", "pure" and "reversible" are read in their GPT-generic meaning only. The GPT tensor product (the locally tomographic composite of real state spaces) is not on the list. The Hilbert tensor product is.
+- **Vocabulary guard (closed list).**
+  - Hilbert space, complex amplitude, density operator, unitary operator, the trace rule, Kraus operator or instrument, Born dictionary, the tensor product of Hilbert spaces, and quantum mechanics or quantum theory as a named theory.
+  - "Entangling", "pure" and "reversible" are read in their GPT-generic meaning only.
+  - The GPT tensor product (the locally tomographic composite of real state spaces) is not on the list. The Hilbert tensor product is.
 - **Independence clauses** (restated from the AOP-KIN plan, as this plan's own rule):
   - I-1: the motivation names no target as a reason: complex numbers, tensor products of Hilbert spaces, Hilbert space, unitarity, quantum statistics, interference, the Born rule or reproduction of quantum mechanics.
   - I-2: its content is stated in a located source, or it is a physical property statable without reference to the selection outcome.
@@ -105,7 +115,10 @@ Every link and every assumption receives exactly one category.
 
 **Conjuncts.** At CK-2b(i), every member is written as a list of conjuncts: the top-level clauses of its frozen statement that can each be stated separately. Each conjunct is categorized and scored on its own. The list is not changed after CK-2b(i).
 
-**Weakest link.** A link takes the weakest category among the supports it uses, in the order E = E-PUB > H > IQ > U (U*, REPRESENTED-ONLY and OPEN included). A route takes its weakest link. Every H, IQ and E-PUB condition is carried into the conclusion (Code Review Rules, "Claim/evidence boundary").
+**Weakest link.**
+- A link takes the weakest category among the supports it uses, in the order E = E-PUB > H > IQ > U (U*, REPRESENTED-ONLY and OPEN included).
+- A route takes its weakest link.
+- Every H, IQ and E-PUB condition is carried into the conclusion (Code Review Rules, "Claim/evidence boundary").
 
 **Deciding link.** A deciding link is either:
 - a link of the strongest route that carries the route's weakest category, or
@@ -140,17 +153,29 @@ These labels are the plan-time reading. Execution re-derives each one (Stage 1) 
 | L20 | Completion beyond a fixed finite carrier (H-∞) and observer-level lift | U (#914 rows 12 and 18; the L3 lift is underdetermined). At I-2: (A) REPRESENTED-ONLY; (B) open input **I-APPROX** (owned: APPROX-2). | T-O, T-SS | Main:570: factorization half on `main`, unboundedness E-PUB [55]. LIFT (U*): exact-contract obstruction for full product Haar at (q,α,d)=(2,1,3) with raw readout u₀. LAW-LIFT (U*): the obstruction depends on the law; no alternative law is independently justified. |
 
 **Hypotheses of the cited kernel theorems.**
-- **L14, `three_of_nativeGate`.** `IsNot`: a unit z, a linear involution N preserving the ball, and N z = −z. `NativeGate`: the frame relation (classical action on the corners); posFwd and posInv (G and G⁻¹ carry product states into `maxCone`); relT and relC. `Entangling`. The state space `eball d`, so the ball shape of T-SS is assumed, not derived. The carrier `W d`, which encodes local tomography.
-- **L15, `pairCone_eq_Q3_of_drive_maxCone`.** hH1: products of ball states lie in K. hadd and hsmul: K is a cone. hmax: K ⊆ `maxCone`. hH2: exact CNOT invariance. hA: invariance under the rotation flow and the cyclic map.
+- **L14, `three_of_nativeGate`.**
+  - `IsNot`: a unit z, a linear involution N preserving the ball, and N z = −z.
+  - `NativeGate`: the frame relation (classical action on the corners); posFwd and posInv (G and G⁻¹ carry product states into `maxCone`); relT and relC.
+  - `Entangling`.
+  - The state space `eball d`, so the ball shape of T-SS is assumed, not derived.
+  - The carrier `W d`, which encodes local tomography.
+- **L15, `pairCone_eq_Q3_of_drive_maxCone`.**
+  - hH1: products of ball states lie in K.
+  - hadd and hsmul: K is a cone.
+  - hmax: K ⊆ `maxCone`.
+  - hH2: exact CNOT invariance.
+  - hA: invariance under the rotation flow and the cyclic map.
 
 **Named open inputs.**
 - **I-FP4** (AOP-INTERFACE-2), **I-CX** (COMPLEX-PHYS) and **I-APPROX** (APPROX-2) are consumed at the standing their records reach when Stage 2 starts. If they have reached none, their links take the plan-time category above.
 - **I-MIX** (MIX-PHYS, E6 MODIFICATION-NEEDED) and **I-A5** (A5-PHYS) bear on L1 only.
 - **I-APPROX mapping to I-2 link categories.** APPROX-2's first-match labels (its PLAN §6) map as follows:
-  - ROBUST-PHYSICAL or ROBUST-CONDITIONAL supplies (B). Its premises are carried as members, each re-tested under this plan's §2 import test and support scale.
+  - ROBUST-PHYSICAL or ROBUST-CONDITIONAL supply (A) and (B), with (A) counted only together with (B). Their premises are carried as members, each re-tested under this plan's §2 import test and support scale.
+  - A premise carried from APPROX-2 at U* stays U*, and so brings in PROVISIONAL-ON-INPUTS (§8).
   - ROBUST-ONE-DIRECTION with only (A) is REPRESENTED-ONLY.
-  - Every other label, including ROBUST-ONE-DIRECTION with only (B), is U.
-  - A link at I-2 reaches I-2 only with both (A) and (B).
+  - ROBUST-ONE-DIRECTION with only (B) leaves the link U. Beside the label, the report prints a "(B)-only" result: the soundness statement, with its premises carried. It also states that whether any admissible realization meets the conditions is open. The "(B)-only" result does not enter §4 or §8.
+  - Every other label is U.
+  - A link reaches I-2 only with both (A) and (B).
 
 ## 4. Candidate assemblies and T_cond (fixed now)
 
@@ -165,7 +190,8 @@ These labels are the plan-time reading. Execution re-derives each one (Stage 1) 
 
 - **GPT-AFF** is the member "outcome probabilities are affine in states, and effects are affine functionals". It is classified under §2 at CK-2b(i).
 - **NS** is the member "no-signalling between subsystems", which Masanes–Müller's framework includes (§II). It is classified at L10.
-- Every assembly shares L1–L3. Each must add an extension E at L5 (#914 F2) and a completion at L20. Those enter as H or U by §2's gap-filling rule, subject to §5's ownership rule.
+- Every assembly shares L1–L3.
+- Each assembly must add an extension E at L5 (#914 F2) and a completion at L20. Those enter as H or U by §2's gap-filling rule, subject to §5's ownership rule.
 
 **T_cond.**
 - For each assembly, T_cond(R) is a minimal set of named members under which every link of R closes at the highest interface R reaches.
@@ -181,7 +207,10 @@ These labels are the plan-time reading. Execution re-derives each one (Stage 1) 
    - **Strength first.** R1 is stronger than R2 at this step iff ∧U(R2) ⇒ ∧U(R1) is proved (E or E-PUB) over a named class, and a separating witness in that class satisfies ∧U(R1) and fails ∧U(R2).
    - **Count second.** If the implication is proved in both directions, fewer conjuncts is stronger.
    - **Otherwise tie.** In every other case, including incomparable or unproved comparisons, the two routes tie at this step.
-3. **Physical-first.** Among the H conjuncts not in U(R), fewer at PARTIAL is stronger. Ties are broken by more conjuncts whose dossier carries an independent prediction or postdiction. Ability to produce the target is not physical support (§A.29).
+3. **Physical-first.**
+   - Among the H conjuncts not in U(R), fewer at PARTIAL is stronger.
+   - Ties are broken by more conjuncts whose dossier carries an independent prediction or postdiction.
+   - Ability to produce the target is not physical support (§A.29).
 4. **Explanatory reach.**
    - More closure structures reached is stronger, not counting a structure reached only through an IQ member that names it.
    - Ties are broken by the count of consequences beyond the target, each with its location. Candidates: d=3 for the composite; derived no-signalling; a Tsirelson-type bound; the C4 hidden-memory sector (Main §3.4).
@@ -199,7 +228,7 @@ Remaining ties are reported jointly. The ordering is applied once, to the Stage 
 
   Spatial no-signalling (L10, member NS) is recorded as U, lead on #914.
 - **COMPLEX-PHYS** (PR #1683) owns the complex structure and H-PF (L13).
-- **APPROX-2** (#1216, PR #1686) owns I-2 soundness (B) and the robustness of I-2 coverage (A): I-APPROX, at L20's I-2 entry. Its outcome enters through the mapping of §3.
+- **APPROX-2** (#1216, PR #1686) owns I-APPROX, at L20's I-2 entry: I-2 soundness (B) and the robustness of I-2 coverage (A). Its outcome enters through the mapping of §3.
 
 **Stages.**
 - **Stage 0 (CK-1).** This plan's labels, categories, criterion, rules and control expectations are committed before any classification is revised.
@@ -218,7 +247,10 @@ Owned members (§5) are not reduced. Each takes its unit's outcome, or OPEN (own
 1. **DERIVABLE.** A proof (E, E-PUB, or U* with its layer stated) of a from T_cond \ {a} together with E links. If only U* exists, the label is DERIVABLE-CANDIDATE and counts as OPEN for the outcome.
 2. **ELIMINABLE.** The route closes at the same interface without a, by a proof that does not use a.
 3. **WEAKENABLE.** A named a′ is strictly weaker than a: a ⇒ a′ is proved, and a separating witness shows a′ ⇏ a. The route closes with a′ in place of a. a′ then passes §2's import test and receives its own dossier.
-4. **NECESSARY-RELATIVE.** A countermodel satisfies T_cond \ {a} and every E link it uses, and fails the target at a named closure structure. The countermodel comes from published sources, exact algebra or a kernel theorem. The label is relative to the stated class and is not impossibility (Code Review Rules, "Bridge and no-go scope").
+4. **NECESSARY-RELATIVE.**
+   - A countermodel satisfies T_cond \ {a} and every E link it uses, and fails the target at a named closure structure.
+   - The countermodel comes from published sources, exact algebra or a kernel theorem.
+   - The label is relative to the stated class and is not impossibility (Code Review Rules, "Bridge and no-go scope").
 5. **OPEN.** Otherwise, with the missing step named.
 
 Further rules:
@@ -255,7 +287,9 @@ R-TRIV is never eligible. Rules 3–5 apply §4's closure rule. OPEN counts as U
    - T_cond, with each H's three support levels;
    - the E-PUB conditions, separately.
 4. **CLOSES-MODULO-IMPORTED-QM.** The strongest route closes at I-3, every link is E, E-PUB, H or IQ, and at least one is IQ. The label prints the IQ members and their status as open inputs (I-FP4, I-CX) where these apply.
-5. **CLOSES-AT-LOWER-INTERFACE.** Rules 3–4 fail at I-3 but hold at I-2 or I-1. The label prints the level, and for each route the first U link or unreached closure structure at I-3. A claim at I-2 needs both (A) and (B) (§1).
+5. **CLOSES-AT-LOWER-INTERFACE.** Rules 3–4 fail at I-3 but hold at I-2 or I-1.
+   - The label prints the level, and for each route the first U link or unreached closure structure at I-3.
+   - A claim at I-2 needs both (A) and (B), stable as §1 requires.
 6. **GAP.** Otherwise. The label prints the U links and unreached closure structures for each route, in chain order. It separates physical gaps (fillable by a future H, owned links excepted) from mathematical gaps.
 
 Further rules:
@@ -263,15 +297,18 @@ Further rules:
 - Every label prints the following beside it:
   - the reached status of T-B(op) and of T-B(sub);
   - the REPRESENTED-ONLY links, the E-PUB theorems used, and the owned members with their status;
+  - the "(B)-only" result of §3, where APPROX-2 returns one;
   - the outcomes of the reduction stage.
-- **Reporting rule (§A.34).** Any equivalence the report displays names a kernel or published witness for each direction. Examples: `exactAll_iff_physical_general` (necessity `physical_of_exactAll`, sufficiency `exactAll_of_physical_general`); `finite_horizon_equivalence` (`S_imp_D`, `D_imp_Qfb`, `Qfb_imp_S`); `oiPlusMin_of_qm` / `qm_of_oiPlusMin`. Where only one direction is proved, the display states only that direction.
+- **Reporting rule (§A.34).** Any equivalence the report displays names a kernel or published witness for each direction.
+  - Examples: `exactAll_iff_physical_general` (necessity `physical_of_exactAll`, sufficiency `exactAll_of_physical_general`); `finite_horizon_equivalence` (`S_imp_D`, `D_imp_Qfb`, `Qfb_imp_S`); `oiPlusMin_of_qm` / `qm_of_oiPlusMin`.
+  - Where only one direction is proved, the display states only that direction.
 - The label is generated from the measurements; no expected outcome is stated here.
 
 ## 9. Pressure tests and circularity flags (§A.31)
 
 - **PT-1 Target quoting.** The import test is run on each member's statement *and* on its motivation (C-2).
 - **PT-2 Representing vs deriving.** "Representing quantum statistics is not deriving them" (AGENTS.md §A.29).
-  - The permutation unitary of L3, the Q_fb Born dictionary, the chosen interpolation of L16, the gluing density register, and I-2 coverage without soundness are representations.
+  - The following are representations: the permutation unitary of L3, the Q_fb Born dictionary, the chosen interpolation of L16, the gluing density register, and I-2 coverage without soundness.
   - A link closed only by exhibiting a representation is REPRESENTED-ONLY.
   - An operation that the corpus can represent is not thereby sourced (FI-1; `obsTheory_rule_independent`).
   - Quantum rules are not inserted to fill a failed derivation. Such a failure is a finding.

@@ -1,17 +1,17 @@
-# OI-QM-BRIDGE-2: evidence for the plan (rev 2)
+# OI-QM-BRIDGE-2: evidence for the plan (rev 2.1)
 
 Base `D` = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. `Main:n` is a line of `papers/Main.md` at `D`. Every off-`main` input was read with `git show` at the commit named, on the branch named.
 
 ## 1. Authorization and coordination
 
-- #914 comment 7284869131, `amaybaum`, 2026-11-30T16:33:47Z. Lightweight planning for three units. The comment assigns OI-QM-BRIDGE-2 priority 1, with #1211 as its accountable Issue. Quoted: "Planning is authorized immediately. Execution and premise adoption require separate approval." and "Scopes are separate: BRIDGE-2 integrates conditional results, INTERFACE-2 investigates physical operations, COMPLEX-PHYS investigates the physical origin of complex structure."
-- #914 comment 7285179493, `amaybaum`, 2026-11-30T16:45:27Z. The record of the owner's scope text for the three units, including the BRIDGE-2 text quoted in PLAN Standing and the coordination text "Keep planning lightweight, avoid duplicate investigations and retain the eight-lane execution cap."
-- #1211's body (read 2026-11-30) has three relevant entries:
+- **#914 comment 7284869131**, `amaybaum`, 2026-11-30T16:33:47Z. Lightweight planning for three units. The comment assigns OI-QM-BRIDGE-2 priority 1, with #1211 as its accountable Issue. Quoted: "Planning is authorized immediately. Execution and premise adoption require separate approval." and "Scopes are separate: BRIDGE-2 integrates conditional results, INTERFACE-2 investigates physical operations, COMPLEX-PHYS investigates the physical origin of complex structure."
+- **#914 comment 7285179493**, `amaybaum`, 2026-11-30T16:45:27Z. The record of the owner's scope text for the three units, including the BRIDGE-2 text quoted in PLAN Standing and the coordination text "Keep planning lightweight, avoid duplicate investigations and retain the eight-lane execution cap."
+- **#1211's body** (read 2026-11-30) has three relevant entries:
   - Tier Foundational.
   - Readiness "blocked", with unit 2 deferred (c.6740537555).
   - Unit 1 accepted at r5, "ACCEPT WITH NITS" (c.6742071797).
-- #1169 Purpose, item 4: "Retain a precise conditional theorem even if some conditions cannot be sourced; never relabel conditional equivalence as emergence from bare OI."
-- Sibling plans:
+- **#1169 Purpose, item 4:** "Retain a precise conditional theorem even if some conditions cannot be sourced; never relabel conditional equivalence as emergence from bare OI."
+- **Sibling plans:**
   - AOP-INTERFACE-2: draft PR #1682, branch `research/aop-interface-2-914-20261130`, head `0e2cdf38` when read.
   - COMPLEX-PHYS: draft PR #1683, branch `research/complex-phys-1217-20261130`, head `58543b59` when read.
   - APPROX-2: #1216, draft PR #1686, branch `research/approx2-1216-20261130`. Its plan at `c6549ce7` (`verification/programmes/oi-qm/approximation/approx2-robustness-1216-20261130/PLAN.md`) was read at §1 (data, metric, directions (A) and (B), I-2 equivalence) and §6 (outcome labels).
@@ -83,7 +83,7 @@ All kernel identifiers above were located in `verification/lean-mathlib/OIBridge
 
 ## 5. Sources within the literature bound
 
-These are the arXiv records that AOP-KIN §1 confirmed on 2026-11-30, re-confirmed first-hand at execution before use as E-PUB or as C-3 cells:
+These are the arXiv records that AOP-KIN §1 confirmed on 2026-11-30. Each is re-confirmed first-hand at execution before use as E-PUB or as a C-3 cell.
 - Hardy (quant-ph/0101012)
 - Chiribella, D'Ariano, Perinotti (arXiv:1011.6451)
 - Masanes, Müller (arXiv:1004.1483)
