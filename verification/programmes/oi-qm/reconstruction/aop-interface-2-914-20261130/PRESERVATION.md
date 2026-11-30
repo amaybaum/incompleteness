@@ -39,7 +39,7 @@ Evidence layers: model-written; paper derivation and hand algebra; published sou
 - The independent result review of `e89f55c8` returned REVISE: R-1 (the W-CONE criterion) and R-2 (F-2 overclaim), with nits N1–N5. The owner accepted the corrections; REPORT r1 at `1a20935a` records them as DV-14 and DV-15.
 - The targeted confirmation of r1 returned CONFIRMED-WITH-NITS; its two wording nits are applied at `2b19aad1`, a three-line diff.
 
-The review verdicts are recorded in REPORT's Status and in the owner's records. A normal merge commit makes the earlier report at `e89f55c8`, every stage and their order of commits reachable from `main`.
+The full review texts, from plan rev0 to the confirmation of r1, are kept in [REVIEWS.md][reviews]. A normal merge commit makes the earlier report at `e89f55c8`, every stage and their order of commits reachable from `main`.
 
 ## Verification status and remediation
 
@@ -94,6 +94,7 @@ The merge decision is recorded on the guiding pull request when given (§A.46 it
 
 [issue]: https://github.com/amaybaum/incompleteness/issues/914
 [pr]: https://github.com/amaybaum/incompleteness/pull/1682
+[reviews]: REVIEWS.md
 [a1conf]: https://github.com/amaybaum/incompleteness/pull/1682#issuecomment-7286931335
 [corr]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7287408800
 [accept]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7287619844
