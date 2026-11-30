@@ -32,7 +32,7 @@ Evidence layers: model-written; hand algebra (M-HERE); published theorems confir
 - REPORT E1 at `c83868f2`, where K-IMP FIELD+ (Λ-C) failed as frozen. [E1 record][e1] Amendment A1 at `962e5304`; targeted independent confirmation with nits; N1–N3 applied at `9485a486`.
 - E2 at `dde8b336`. The independent result review returned ACCEPT-WITH-NITS; nits 1–7 are applied at `b5cd7e72`, leaving §§1–4 and the first match unchanged.
 
-The review verdicts are recorded in REPORT's E2 status and in the owner's records. A normal merge commit makes the E1 report, every revision and their order of commits reachable from `main`.
+The full review texts, from plan rev0 to the result review, are kept in [REVIEWS.md][reviews]. A normal merge commit makes the E1 report, every revision and their order of commits reachable from `main`.
 
 ## Verification status and remediation
 
@@ -90,6 +90,7 @@ The merge decision is recorded on the guiding pull request when given (§A.46 it
 [i914]: https://github.com/amaybaum/incompleteness/issues/914
 [i1049]: https://github.com/amaybaum/incompleteness/issues/1049
 [pr]: https://github.com/amaybaum/incompleteness/pull/1683
+[reviews]: REVIEWS.md
 [e1]: https://github.com/amaybaum/incompleteness/pull/1683#issuecomment-7286781598
 [exec]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7286622061
 [accept]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7287788745
