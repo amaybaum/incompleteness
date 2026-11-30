@@ -4,14 +4,16 @@
 
 - **Stage.** Execution report of the accepted plan, for independent non-author result review and then the owner. Paper-only: hand derivation and source reading. No computation was run, and no Lean, manuscript, ledger or premise change is made.
 - **Execution authorization.** Owner decision recorded at #1556 comment 7282546438 and #914 comment 7282543616 (`amaybaum`, 2026-11-30T15:08:10Z): "Also approve OI-STRING execution under its existing accepted plan at e29c73a6, using lane 5. This can establish the mathematical baseline while STRING-2 is being planned." No new physical premise is introduced (§6).
-- **Plan.** The plan accepted at `e29c73a6c36edd946d39981bc3383d3e30a33187` (rev2), with the three non-blocking nits of its acceptance applied as rev2.1 and nothing else changed (PLAN Status). The decision rules, controls, routes and stop conditions are byte-identical between rev2 and rev2.1.
+- **Plan.** The owner's decision approves execution "under its existing accepted plan at e29c73a6" (rev2, `e29c73a6c36edd946d39981bc3383d3e30a33187`). The coordinating session relayed that the three non-blocking nits of the plan's acceptance be applied before the argument, as rev2.1. Rev2.1 differs from rev2 only by those three nits (the source of the sumset form in N1 and N2 × Π-V, the time reading of Π-M, and the scope of the Π-V containment condition) and its revision labels; the decision rules, controls, routes and stop conditions are byte-identical. Every verdict of this report is the same under rev2: the nits touch only Part C, where the Π-V derivations of §4 hold for the rev2 wording (Proposition A gives the sumset form either way), and the Π-M cells are UNDETERMINED under either time reading, since each needs the native-to-φ map.
+- **Plan files on the branch.** The rev2.1 files are on `research/oi-string-tmax-1556-20261130` at commit `f0947fb39b7a8957b2c2d721aeb8a6dfdc49b97f`, whose parent is the commit that first carried this report (`2fe3469a`); they reached the branch after the report commit. Rev2.1 was first committed as a sibling of `2fe3469a` (same parent `e29c73a6`, same commit timestamp) that was not pushed and is not in the repository. Commit history therefore does not show rev2.1 predating the argument.
 
-| File | rev2 blob at `e29c73a6` | SHA-256 rev2 | SHA-256 rev2.1 |
-|---|---|---|---|
-| PLAN.md | `f55ea479dd17e0d2fc2c18916794a8425898a4c3` | `ab5e1cba637379e52eb2f121ba62ed5546a74fdf3f4a46934d0562bd4e37e097` | `3c23c1fabc822432d78d5c45aa3876a4d94746fc71f178a672636b67d0456a18` |
-| EVIDENCE.md | `add9158a8dc97033e14fd86a55eac54a0abb149e` | `15cb26fa60ed6a57a72b4c75096f7a386f7ff59a2a1072226a47acceb86a323e` | `9f73d74898ebffcfea648a73ac79cc4f5b1c062037cc873ba21d8f4159e819e0` |
+| File | rev2 blob at `e29c73a6` | SHA-256 rev2 | rev2.1 blob at `f0947fb3` | SHA-256 rev2.1 |
+|---|---|---|---|---|
+| PLAN.md | `f55ea479dd17e0d2fc2c18916794a8425898a4c3` | `ab5e1cba637379e52eb2f121ba62ed5546a74fdf3f4a46934d0562bd4e37e097` | `6595434e1420418ac43839c46617df59a79796a9` | `3c23c1fabc822432d78d5c45aa3876a4d94746fc71f178a672636b67d0456a18` |
+| EVIDENCE.md | `add9158a8dc97033e14fd86a55eac54a0abb149e` | `15cb26fa60ed6a57a72b4c75096f7a386f7ff59a2a1072226a47acceb86a323e` | `8df32685332f44ad2193900ac86f327eeeac69e1` | `9f73d74898ebffcfea648a73ac79cc4f5b1c062037cc873ba21d8f4159e819e0` |
 
-  The rev2.1 PLAN.md is the version this report executes (I6).
+  The plan executed is PLAN.md rev2.1 as it stands at `f0947fb3` (I6).
+- **Deviation from the plan.** The bounded literature check that the plan requires before a novelty claim (PLAN, Productivity test) was not made. The novelty claim of §3.4 is accordingly limited to "new to the corpus", the limit the plan states for an unchecked claim.
 - **Pin.** `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102`, as the plan fixes it (I11); line citations resolve there. The plan states no re-pin rule, so the pin is kept. `main` has since moved to `dac20314`; between the two commits no cited line of `papers/Main.md`, `papers/SM.md` or `papers/GR.md` changes its number, and Main:738 gains ledger items (xv) and (xvi) while the quoted text of items (vii) and (xiii) is unchanged at `dac20314`.
 - **Notation.** As in PLAN (D1–D11) and EVIDENCE (E1–E20). For a configuration f, σ_k f is its slice at a_1 = k, a function Z^{d−1} → Z/q (or on (Z/L_T)^{d−1} on a torus). For a solution, e_t = max{a_1 : a ∈ supp x(t)} and f_t = min{a_1 : a ∈ supp x(t)}, with e_t = −∞ and f_t = +∞ on a zero slice. t·oct is the lattice ℓ1 ball {b ∈ Z^d : |b|_1 ≤ t}, and D + t·oct the lattice sumset. P' is the transverse neighbour sum Σ_{j≥2} (shift by +e_j and by −e_j).
 - **Support layers used.** *Hand proof* (paper derivation in this report, not kernel-checked, not yet independently reviewed); *exact hand evaluation* (a finite exact calculation done by hand); *corpus input* (with its own corpus status); *standard algebra*.
@@ -181,11 +183,11 @@ For d = 2 the class (P_{L_z}) has no nonzero data in Cyl_r (Cyl_r is bounded in 
 ### 3.4 Productivity test (§A.31)
 
 - **Strictly stronger than the known bracket [2r + 2, 4r + 3]:** yes. An exact value, 2r + 2, and proved bounds for (P_{L_z}) with p | L_z and for (X).
-- **Constrains the S1 row or exposes a hidden assumption:** yes, both preregistered criteria hold.
+- **Constrains the S1 row:** yes, both preregistered criteria hold.
   - (i) Tube exit is proved without d ≥ 2 and without gcd(L_z, q) = 1. Those conditions of the S1 row (E20, E10) are needed for every-direction growth (A-b; Lemma N uses d ≥ 2, Step 7 uses p ∤ L_z), not for tube exit.
-  - (ii) Tube exit is proved for class (X). The S1 row's exclusion covers native solutions of E1 that are extended without bound along the tube, the string-like case, and not only finitely supported or coprime-periodic ones. This also settles O1: the record's "z-invariant data that are not periodic" are covered by (X).
-- **Classification:** gem; §A.31 class NEW for Part B, as a statement new to the corpus. No literature check was made in this unit, so no novelty beyond the corpus is claimed. The leading-slice argument is elementary and of the kind standard for additive cellular automata ([background]: Martin-Odlyzko-Wolfram 1984).
-- **Assumption-watch marker.** A hypothesis needed for a strong lemma (every-direction growth) was carried into a corollary (tube exit) that does not need it. Corpus corollaries derived from stronger lemmas can carry the lemma's hypotheses into their stated scope in the same way.
+  - (ii) Tube exit is proved for class (X). The S1 row's exclusion covers native solutions of E1 that are extended without bound along the tube, the string-like case, and not only finitely supported or coprime-periodic ones. The record lists p | L_z and non-periodic extended data as not covered (E14, E18), so (ii) extends the stated scope; it does not expose an assumption the record left unstated. This also settles O1: the record's "z-invariant data that are not periodic" are covered by (X).
+- **Classification:** gem; §A.31 class NEW for Part B, as a statement new to the corpus. It rests on the extended scope (d = 1 in (i); class (X), including p | L_z, in (ii)) together with the exact value 2r + 2. The literature check the plan requires before a novelty claim was not made (§0, Deviation), so no novelty beyond the corpus is claimed. The leading-slice argument is elementary and of the kind standard for additive cellular automata ([background]: Martin-Odlyzko-Wolfram 1984).
+- **Assumption-watch marker (criterion (i) only).** A hypothesis needed for a strong lemma (every-direction growth, d ≥ 2) was carried into a corollary (tube exit, Corollary 2) that does not need it. Corpus corollaries derived from stronger lemmas can carry the lemma's hypotheses into their stated scope in the same way.
 
 ## 4. Part C: native excitations and effective strings
 
@@ -248,7 +250,7 @@ No input is a new physical premise, mechanism or selection principle.
 |---|---|---|
 | #1556 comment 7282546438 and #914 comment 7282543616 (`amaybaum`, 2026-11-30T15:08:10Z) | Execution authorization | Owner decision quoted in §0 with author and time (§A.42 item 7) |
 | #1556 comment 7275954043 | Planning authorization and writer | Quoted in PLAN and EVIDENCE §0 |
-| Commit `e29c73a6` (rev2) and the plan acceptance on PR #1666 | The decision rules executed | The rules applied here are in PLAN.md rev2.1, which lands with this report in the same directory; the acceptance is provenance. Support on `main` once landed with the report; a gap if the report lands without PLAN.md |
+| Commit `e29c73a6` (rev2) and the plan acceptance on PR #1666 | The decision rules executed | The rules applied here are in PLAN.md rev2.1 (blob `6595434e`), on the branch at `f0947fb3` in this report's directory; the acceptance is provenance. Support on `main` once landed with the report; a gap if the report lands without PLAN.md |
 | PR #1666 | Guiding draft PR | Provenance |
 | PR #1563 comments; #1169 comments 7184808247, 7185991140 | Review and acceptance standing of the record | Provenance; no verdict uses their mathematics |
 | REPORT-r3 §5.7 scratch scripts | Record's spot checks | Provenance; not used |
@@ -266,13 +268,13 @@ No row is "support off `main`" except the plan files, which close by landing wit
 | I3 | §6 |
 | I4 | §5: every row carries NATIVE or EFFECTIVE; EFFECTIVE rows name Π |
 | I5 | §1 precedes all verdicts |
-| I6 | §0: rev2 and rev2.1 hashes; rev2.1 is the executed plan |
+| I6 | §0: rev2 and rev2.1 git blob ids and SHA-256; the executed plan is PLAN.md rev2.1 at `f0947fb3` (blob `6595434e1420418ac43839c46617df59a79796a9`), which landed on the branch after the report commit |
 | I7 | §2.5, D/H/S column |
 | I8 | T-EXACT and every EXTENDS row name upper and lower witnesses separately (§3.1, §3.2) |
 | I9 | §5, scope column |
 | I10 | §8 |
 | I11 | §0: pin `73341899`; no re-pin |
-| I12 | No push, dispatch, freeze or merge by this execution |
+| I12 | No push beyond the branch, no launch. The report was pushed to `research/oi-string-tmax-1556-20261130` by the coordinating session; no `workflow_dispatch`, freeze or merge |
 | I13 | §10 |
 | I14 | §2.5, class column |
 
@@ -284,5 +286,5 @@ No row is "support off `main`" except the plan files, which close by landing wit
 | Step needing computation, a new premise, a rule outside 𝓛 or kernel work | No | — |
 | Step needing a fixed choice of Π-M or its measure | Yes, in each Π-M cell | UNDETERMINED (§4) |
 | Step needing a relation between φ and L_obs | Fixed in advance | Π-L cells UNDETERMINED |
-| Literature check before a novelty claim | Not made | Novelty limited to "new to the corpus" (§3.4) |
+| Literature check before a novelty claim | Not made (deviation from the plan, §0) | Novelty limited to "new to the corpus" (§3.4) |
 | Completion | Every Part A statement labelled and classed; QB1–QB4 verdict; QB5–QB8 sub-verdicts; every Part C cell labelled | Unit stops; nothing further opened |
