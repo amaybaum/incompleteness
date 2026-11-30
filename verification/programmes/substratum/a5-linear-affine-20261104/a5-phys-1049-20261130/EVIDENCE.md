@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): evidence review, revision r1
+# A5-PHYS (#1049): evidence review, revision r2
 
 **Standing: WIP / UNVERIFIED. Planning record.** Source reading by read-only `git` at the base. No
 computation, Lean, manuscript edit, premise change or GitHub write. States no new result.
@@ -7,6 +7,8 @@ computation, Lean, manuscript edit, premise change or GitHub write. States no ne
   `research/a5-phys-1049-20261130`. Labels as in PLAN.md.
 - **Revision r1.** Answers the review of r0 at `fe6008b2`. Row identifiers are kept from r0; rows
   not needed by PLAN §4 or §5 are omitted, not renumbered. Overlap boundaries are in PLAN §11.
+- **Revision r2.** Answers the delta re-review of r1 at `5c1bca4f`: §0 (posting time), §3 (use
+  column), §4 (F3, F4), §7 item 1, §8 (r1 row), §9 (Q-O9; Q-O3 updated).
 
 ## 0. Authorization (§A.42 item 7)
 
@@ -21,7 +23,7 @@ Owner `amaybaum`, decision of 2026-11-30T14:04:20Z, recorded at #914 comment 728
 > alternative assumption proves preferable. No sufficient physical justification is identified. Do
 > not privilege the preservation of A5 over scientific correctness."
 
-Owner `amaybaum`, #914 comment 7280723092: "Do not increase administrative or verification
+Owner `amaybaum`, #914 comment 7280723092 (2026-11-30T14:01:42Z): "Do not increase administrative or verification
 complexity merely because more investigations are running."
 
 ## 1. A5 and the shared ingredient
@@ -58,29 +60,32 @@ coordinatization of the cell alphabets in which settings, records and carriers a
 
 Codes: `LIN_V`, `AFF_V`, `LIFT`, `REV`, `NONE`, `CONS` (consequence of A5 or tension), `TBD`.
 
-| # | Consumer | Site | Property | Source |
-|---|---|---|---|---|
-| I-1 | characterization, finite-horizon representation | Main §3.4 | `NONE` | [K] `obsTheory_rule_independent`; A5-LA C4 |
-| I-2 | permutation unitarity | Main:272 | `REV` | [P] |
-| I-3 | readback and hidden-memory results | Main §2.3, §3.4 | `NONE` | [P] |
-| I-4 | continuous path | Main §3.2 | `NONE` | [K] `driveQ_isContinuousPath` |
-| I-5 | Lemma 2, separability threshold, Corollaries 1–2 | Main:294–326 | `LIN_V` of the displayed 𝔽₂ realization | [P]; POSIT-MIN (vii)(b) |
-| I-6 | state-independent coupling graph | Main:370 | `AFF_V` | POSIT-MIN (vii)(d)(1) |
-| I-7 | quadratic invariants, cycle splitting | Main:738 (v); SM:294 | `LIN_V`; affine analogue Q′ | A5-LA D5, D6 |
-| I-8 | wave-form Lemma | SM:224 | `LIN_V` or `LIFT` | [P] |
-| I-9 | Stage 2(b) wave equation | Sub:159 | `LIN_V`; affine gives form plus a constant | A5-LA D1 |
-| I-10 | Stage 2(d), Theorem 23 gauge output | Sub:163 | `LIN_V`; affine singlet U(1) open (Q4) | A5-LA D3, D16 |
-| I-11 | SM §6 link-difference map | SM:811 | `AFF_V` (uniform offsets) | A5-LA D4 |
-| I-12 | period qL | SM:92 | `TBD` (A5-LA D7: "not examined") | A5-LA D7 |
-| I-16 | `StochasticInterface` gap | kernel | `LIN_V`; extends to uniform affine | [K] `phi_fixes_zero`; A5-LA B3.1 |
-| I-17 | `HydroSourceAudit` gate | kernel | `LIN_V`; affine closure degree ≤ 1 | [K] `coarseCloses_nsmul`; A5-LA B3.4 |
-| I-18 | A6 interface | kernel | additivity in the link type `V →+ V` | A5-LA D14 |
-| I-19 | lift stationarity | LINAFF S0 | `AFF_V` object at O-lift | [P-main] |
-| I-20 | Haar uniqueness under additive noise | BSM-1 Q-N1 | `LIN_V` as argued; `AFF_V`: `TBD` | [P-main] |
-| I-21–23 | P8, RECFORM-1, RECFORM-2 | off `main` | `LIN_V`, `LIN_V`, `TBD` | [P-off]; §8 |
-| I-24 | non-universality | UNIV-1 Theorem L | `CONS` | §2 |
-| I-25 | P-divisibility under Haar | NR-1 Theorem 3.3 | `CONS` (T5) | §2 |
-| I-26 | no conditional dynamics or confined records | MR★, OA-1 D5 | `CONS` for `AFF_V` (T4) | POSIT-MIN |
+Use: `M` (in PLAN §4's must-preserve set), `W0` (W0's test, PLAN §5), or `excl.` (excluded from
+M, with the content reason given in PLAN §4).
+
+| # | Consumer | Site | Property | Source | Use |
+|---|---|---|---|---|---|
+| I-1 | characterization, finite-horizon representation | Main §3.4 | `NONE` | [K] `obsTheory_rule_independent`; A5-LA C4 | M |
+| I-2 | permutation unitarity | Main:272 | `REV` | [P] | M |
+| I-3 | readback and hidden-memory results | Main §2.3, §3.4 | `NONE` | [P] | M |
+| I-4 | continuous path | Main §3.2 | `NONE` | [K] `driveQ_isContinuousPath` | M |
+| I-5 | Lemma 2, separability threshold, Corollaries 1–2 | Main:294–326 | `LIN_V` of the displayed 𝔽₂ realization | [P]; POSIT-MIN (vii)(b) | excl. |
+| I-6 | state-independent coupling graph | Main:370 | `AFF_V` | POSIT-MIN (vii)(d)(1) | W0; excl. |
+| I-7 | quadratic invariants, cycle splitting | Main:738 (v); SM:294 | `LIN_V`; affine analogue Q′ | A5-LA D5, D6 | W0; excl. |
+| I-8 | wave-form Lemma | SM:224 | `LIN_V` or `LIFT` | [P] | M |
+| I-9 | Stage 2(b) wave equation | Sub:159 | `LIN_V`; affine gives form plus a constant | A5-LA D1 | M |
+| I-10 | Stage 2(d), Theorem 23 gauge output | Sub:163 | `LIN_V`; affine singlet U(1) open (Q4) | A5-LA D3, D16 | M |
+| I-11 | SM §6 link-difference map | SM:811 | `AFF_V` (uniform offsets) | A5-LA D4 | M |
+| I-12 | period qL | SM:92 | `TBD` (A5-LA D7: "not examined") | A5-LA D7 | excl. |
+| I-16 | `StochasticInterface` gap | kernel | `LIN_V`; extends to uniform affine | [K] `phi_fixes_zero`; A5-LA B3.1 | excl. |
+| I-17 | `HydroSourceAudit` gate | kernel | `LIN_V`; affine closure degree ≤ 1 | [K] `coarseCloses_nsmul`; A5-LA B3.4 | excl. |
+| I-18 | A6 interface | kernel | additivity in the link type `V →+ V` | A5-LA D14 | excl. |
+| I-19 | lift stationarity | LINAFF S0 | `AFF_V` object at O-lift | [P-main] | excl. |
+| I-20 | Haar uniqueness under additive noise | BSM-1 Q-N1 | `LIN_V` as argued; `AFF_V`: `TBD` | [P-main] | excl. |
+| I-21–23 | P8, RECFORM-1, RECFORM-2 | off `main` | `LIN_V`, `LIN_V`, `TBD` | [P-off]; §8 | excl. |
+| I-24 | non-universality | UNIV-1 Theorem L | `CONS` | §2 | W0; excl. |
+| I-25 | P-divisibility under Haar | NR-1 Theorem 3.3 | `CONS` (T5) | §2 | W0; excl. |
+| I-26 | no conditional dynamics or confined records | MR★, OA-1 D5 | `CONS` for `AFF_V` (T4) | POSIT-MIN | W0; excl. |
 
 ## 4. Observation anchors (PLAN §5 (a1), (b1); W0's test)
 
@@ -99,8 +104,8 @@ description, read at O-lift; no bridge to O-rule is stated (SM:232). §A.24 clas
 |---|---|---|---|---|---|
 | F1 | superposition of electromagnetic waves in vacuum (interference) | for linear propagation | O-lift | none stated | raw/direct |
 | F2 | light-by-light scattering (ATLAS, Pb–Pb ultraperipheral collisions) and Delbrück scattering | against exact linearity of the field | O-lift | none stated | raw counts; cross-section inferred through QED |
-| F3 | non-abelian gauge self-interaction (three-jet events; running of α_s) | against | O-lift | none stated | inferred through QCD fits |
-| F4 | gravitational nonlinearity (binary-pulsar timing; gravitational-wave signals) | against | O-lift | none stated | timing raw/direct; waveform parameters inferred |
+| F3 | non-abelian gauge self-interaction (LEP four-jet angular correlations measuring the colour factor C_A; running of α_s) | against | O-lift | none stated | angular distributions raw; C_A and α_s inferred through QCD fits |
+| F4 | gravitational nonlinearity (binary-black-hole merger waveforms; post-Newtonian periastron terms in binary-pulsar timing) | against | O-lift | none stated | timing and strain raw/direct; waveform and post-Newtonian parameters inferred |
 | QNL | bounds on nonlinear quantum state evolution | for state-level linearity | O-law | linear for every bijection (Main:272) | raw/direct bounds |
 
 PM6(6a) is an alternative explanation of F1 (linear propagation at small amplitude from a nonlinear
@@ -137,8 +142,8 @@ Rerun with "quasigroup", "medial" and "Toyoda" before any novelty claim.
    and `AFF_V` and carrier-dependent (AW-LINAFF-1). It is not W1 (S1 is in W1 and not in H-NR). The
    same row records "no independent prediction a native observable can read (E-4 telescoping)".
    PLAN §2 places its O-rule analogue as `AFF_V^fix` ⊂ `LIN_*^site` (A5-LA B0.2); the cov version
-   is LINAFF-SEL-1's and is not re-tested. The comment is quoted as relayed by the plan review and is
-   cited as provenance only (§8).
+   is LINAFF-SEL-1's and is not re-tested. The quotation was confirmed against the comment by the plan
+   reviewer; it is cited as provenance only (§8).
 2. **#1049 body framing** ("Amplitude-scale gauge invariance restricts OI's microscopic update to
    affine dynamics") differs from SM:96, Sub:272 and Main:738 (vii), as LINAFF EVIDENCE §7 recorded.
 3. **Ledger lines.** Earlier records cite the ledger as Main:726 or Main:732 and the coupling-graph
@@ -151,7 +156,7 @@ Rerun with "quasigroup", "medial" and "Toyoda" before any novelty claim.
 | `research/p8-914-20261130` at `91165c7bbc90c325ad84bda8b15dec668f5c9b05`; `research/recform-914-20261130` at `9ee5726e9b95e5ba29d104c961fdc88d27c4a7ba`; `research/recform2-914-20261130` at `6796a9c360996a577eae4396797f90a84dc192f2` | rows I-21 to I-23 | support off `main` for those rows only; they enter no verdict unless the records are on `main` before this unit's result lands, and are otherwise reported as provenance |
 | #914 comment 7278145390 (row T7) | §7 item 1, PLAN §9 (H-NR) | provenance: the origin of the term and an expected finding; W1f's definition rests on A5-LA B0.2 and LINAFF S0 on `main` |
 | #914 comments 7280802292, 7280723092; #1049 comment 7280804235 | §0 | provenance: authorization and owner direction, quoted with author and time |
-| r0 at `fe6008b2` and its review | revision notes | provenance only |
+| r0 at `fe6008b2`, r1 at `5c1bca4f` and their reviews | revision notes | provenance only |
 | Issues #1049, #1169, #914, #1059 | accountable Issue, overlap | provenance |
 | §4 field anchors, §5 literature | PM readings, anchors | external [O] |
 
@@ -160,10 +165,16 @@ No planned verdict rests on support off `main` once rows I-21 to I-23 are treate
 ## 9. Open questions
 
 - **Q-O2.** Is base-point independence (Q-α) in scope beyond PM1(1a)'s known reading?
-- **Q-O3.** Should W3 be tested here or left to the POSIT-MIN D1 trace?
+- **Q-O3.** W3 is tested here under PLAN §5(b); should its I-10 check be left to the POSIT-MIN D1
+  trace instead? (I-9 decides W3's expected status either way, PLAN §9.)
 - **Q-O4.** Is full-text reading of §5 authorized? Without it PM1(1b-ii), PM4(4a) and PM5(5b) may
   stop `UNDETERMINED`.
 - **Q-O5.** Are exact finite checks authorized (K6 instances beyond hand size)? The plan assumes not.
 - **Q-O7.** Owner rulings Q1, Q2 are assumed to apply; K6 uses non-affine pair-alphabet relabellings,
   which Q2 does not address.
 - **Q-O8.** Writer, reviewers, resource limits and covering work package for execution.
+- **Q-O9.** Should M hold the observational content of I-8 to I-11 (for example, an emergent wave
+  equation and gauge output at the observer level, as observed) rather than their statements for
+  linear rules? Consequence: a nonlinear rule (W4, X1) could then preserve M by deriving that
+  content at O-lift, so D3 would become reachable for genuinely nonlinear classes; under M as fixed
+  (PLAN §4) it is reachable only for W1f and W3. Not adopted; posed for the owner before execution.

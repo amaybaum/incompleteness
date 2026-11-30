@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Plan, revision r1
+# A5-PHYS (#1049): is there an independent physical reason for linearity of the substratum update? Plan, revision r2
 
 **Standing: WIP / UNVERIFIED. Planning record only; no argument has been run.** Execution requires
 an independent plan acceptance and a separate owner approval. Nothing here adopts, withdraws,
@@ -19,6 +19,11 @@ posit (Main:738 (vii)).
 **Revision r1.** Answers the independent review of r0 at `fe6008b2` (REVISE, R1–R8 and nits), with
 the coordinator's decision on R4 and its correction: the must-preserve set M is fixed in advance, and
 a weakening that loses a result of M is reported as admissible with costs, not as preferable (§4, §5).
+
+**Revision r2.** Answers the delta re-review of r1 at `5c1bca4f` (N1–N3 and nits): W3 is moved to
+§5(b) as content-adding, with M checked at the level of each statement (N1); a D3 match through W1f
+is scoped as A5 up to the choice of origin (N2); M's admission criterion and the reachability
+consequence are stated, with an owner question (N3); §3.1, §3.3 PM1 and K6 are corrected (nits).
 
 **Goal link (§A.47).** #1049 (tier Foundational), and through it the §A.29 minimality question for
 ledger item (vii) that POSIT-MIN D1 (#1169) leaves to the owner. The unit decides whether a physical
@@ -96,7 +101,7 @@ support levels of §3.2.
 
 | Reading | Expected verdict | Source |
 |---|---|---|
-| PM2(2a) reversibility as bijectivity of the second-order form | `NOTHING` (Q is reversible and not in `AFF_*`) | [K] `a2_every_substratum`; UNIV-1 Prop. 1.4 |
+| PM2(2a) reversibility as bijectivity of the second-order form | `NOTHING` at q = 2^16 (Q is reversible and not in `AFF_*`); at other q no witness on `main` (§2), so the verdict there is reported `UNDETERMINED` | [K] `a2_every_substratum`; UNIV-1 Prop. 1.4 |
 | PM2(2c) time-reversal symmetry | `NOTHING` | A5-LA N5 |
 | PM3(3a) composition in time, (xvi) | `NOTHING` | Main:738 (xvi): it "excludes no finite-horizon law" |
 | PM3(3b) composition of non-interacting parts; PM3(3c) mixtures with no-signalling | `STATE-ONLY` | O-law linear for every bijection (Main:272); A5-LA N3; EVIDENCE §5 |
@@ -125,10 +130,15 @@ separately evolved disturbances by a rule that depends neither on the background
   finite, a quasigroup); (★3) the same ★ at input and output and at every time; (★4) φ(x ★ y) =
   φ(x) ★ φ(y) for all configurations. No identity element, associativity or commutativity is
   postulated. Sub-readings, each fixed now: (1b-i) (★1)–(★4) only; (1b-ii) plus mediality,
-  (x★y)★(u★v) = (x★u)★(y★v); (1b-iii) plus associativity. *Test:* which rung each forces; the
-  literature relation between medial quasigroups and affine maps of abelian groups (Toyoda–Bruck,
-  EVIDENCE §5) is checked before use. Cancellation excludes the projection magma, under which (★4)
-  is vacuous.
+  (x★y)★(u★v) = (x★u)★(y★v); (1b-iii) plus associativity. *Test:* which rung each forces.
+  Cancellation excludes the projection magma, under which (★4) is vacuous.
+  - (1b-ii): a medial quasigroup has the form x★y = α(x) + β(y) + c over an abelian group (its
+    Toyoda group), and an endomorphism of it is affine over that group (Toyoda–Bruck, cited from
+    memory and checked before use, EVIDENCE §5). For odd order, x★y = 2x − y is medial and every
+    affine map is an endomorphism of it. So (1b-ii) forces at most `AFF_*` and admits all of it at
+    that ★: it cannot reach D2.
+  - (1b-iii): an associative quasigroup is a group, not necessarily abelian; the verdict may be
+    `FORCES OTHER` (an endomorphism-up-to-translation of a possibly non-abelian group).
 - **(1c)** The same relative to one distinguished background (a vacuum). *Test:* K7 (a distinguished
   background is a zero).
 
@@ -148,14 +158,16 @@ small against the scale at which response departs from linear. *Readings:* (6a) 
 O-lift; (6b) a stated notion of small amplitude on the cell alphabet (ℤ/q admits no total order
 compatible with addition [O]). *Test:* the object constrained; and whether (6a) gives an alternative
 explanation of the observed linear propagation of EVIDENCE §4 that a `G` or `LIFT` rule supports,
-which bears on W3 and W4 under §5.
+which bears on W3 and W4 under §5 and on owner question Q-O9 (EVIDENCE §9).
 
 *Deferred (R8):* PM4(4b), (4c) and PM7 (conserved additive quantities). Their r0 known answers
 (A5-LA N4; [K] `hexSum_mass_hexGas`) are recorded in EVIDENCE §2 and do not enter the rule.
 
 ## 4. Candidates tested
 
-**Must-preserve set M (fixed now, from EVIDENCE §3; the same for every candidate).**
+**Must-preserve set M (fixed now, from EVIDENCE §3; the same for every candidate).** Admission
+criterion: Main's rule-blind roots, and every result at [P] or better through which the corpus
+compares the substratum with an observation.
 - Rule-blind roots of Main: I-1 (characterization, finite-horizon representation), I-2 (permutation
   unitarity), I-3 (readback and hidden memory), I-4 (continuous path); LINAFF-SEL-1 S0 on its
   carrier.
@@ -163,25 +175,42 @@ which bears on W3 and W4 under §5.
   Lemma, at the level it is stated), I-9 (Stage 2(b) wave equation, as stated), I-10 (Stage 2(d) and
   Theorem 23 gauge output, as stated), I-11 (SM §6 link-difference map).
 
-Excluded, with the reason: I-5 (one displayed realization); I-6 and I-24–I-26 (consequences of A5
-or tensions with observation, not results to preserve); I-7 (class description); I-12, I-20 to
-I-23 (`TBD` or off `main`); I-16 to I-18 (kernel audit gates that take A5 as a hypothesis); I-19
-(lift-level, covered by S0). A result in M "holds under W" when it holds for every member of W's
-class as stated, or with a change of labels that W's definition supplies (for W1f, the translation
-of A5-LA B0.2); "form plus a constant" or "candidate loss" does not count as holding.
+Excluded, each for its content (EVIDENCE §3 states the use of every row):
+- I-5: a channel property of one displayed 𝔽₂ realization; no comparison of the substratum class
+  with an observation passes through it.
+- I-6: what A5 entails for the coupling graph, which T1 places in tension with observation;
+  preserving it would preserve the tension. It serves W0's test.
+- I-7: invariants and cycle structure of the exact linear rule; the corpus uses them to motivate a
+  nonlinear route (SM:294), not to compare with an observation. It serves W0's test.
+- I-12: a period theorem for the linear ring; no observation is compared through it.
+- I-16 to I-18: kernel audits that take A5 as a hypothesis to locate its uses; they compare nothing
+  with observation.
+- I-19: a stationarity condition on the lift, found representation-dependent (LINAFF-SEL-1 D4); no
+  observation is compared through it.
+- I-20 to I-23: law-selection, diffusivity and record-component results under open hypotheses of
+  #1059 and #914; no stated comparison with an observation passes through them.
+- I-24 to I-26: consequences of A5 that the record places in tension with observation (T4, T5) or
+  that bound computation (Theorem L). They serve W0's test.
+
+A result in M "holds under W" when it holds, as stated and at the level at which it is stated, for
+every member of W's class, or after a change of labels that W's definition supplies (for W1f, the
+translation of A5-LA B0.2); "form plus a constant" or "candidate loss" does not count as holding.
+For W3 the level is explicit: I-8 is stated at either level and is checked at O-lift; I-9 (Sub:159,
+"f = α(x₁+…+x_{2d}) mod q", a substratum statement) and I-11 are checked at O-rule, where W3 is
+`G`; I-10 is checked at the level Sub:163 and SM Theorem 5 state it.
 
 | Id | Class | Kind | Free choices fixed now |
 |---|---|---|---|
 | W0 | `LIN_V` (A5) | baseline; tested like the others | none |
 | W1f | `AFF_V^fix` (H-NR at O-rule) | weakening | fixed point of φ of any form (uniform or not); the lift version on cov is LINAFF-SEL-1's and is not re-tested |
 | W1 | `AFF_V` | weakening | none |
-| W3 | `LIFT`: `G` at O-rule, with SM:224 read at the lift | weakening | none at O-rule; the lift map φ → L_obs is not used (SM:232) |
+| W3 | `LIFT`: `G` at O-rule plus a linearity posit at O-lift (SM:224 form, α = 1/d at the lift) | content-adding (A5 does not imply lift-level linearity: no bridge, SM:232) | the lift-level posit as stated; the lift map φ → L_obs is not used |
 | W4 | `G` | weakening | none |
 | X1 | `G` \ `AFF_*`, relative to a site factorization (POSIT-MIN's non-affinity clause, inclusion reading) | content-adding | the site factorization and the inclusion reading, as POSIT-MIN states them |
 
 ## 5. "Preferable" (fixed before any argument; coordinator's decision on R4)
 
-**(a) Weakenings (W1f, W1, W3, W4).** Following §A.29 ("the most basic rules consistent with
+**(a) Weakenings (W1f, W1, W4).** Following §A.29 ("the most basic rules consistent with
 observation, and no more"), a weakening W is preferable to A5 iff
 - (a1) D2 does not match, and no anchor of EVIDENCE §4, under its stated hypotheses and through a
   stated bridge to O-rule, implies the content A5 adds to W;
@@ -194,10 +223,11 @@ qualifying W is the largest class in §2's order. A weakening that meets (a1) an
 is reported as **ADMISSIBLE-WITH-COSTS**: the results of M it loses are listed as staying
 conditional on A5 as a named hypothesis. That report does not by itself make D3 match.
 
-**(b) Content-adding alternatives (X1), and W0 tested the same way.** X is preferable to A5 iff
+**(b) Content-adding alternatives (W3, X1), and W0 tested the same way.** X is preferable to A5 iff
 - (b1) no anchor contradicts X under the anchor's hypotheses;
 - (b2) every result in M holds under X, and X yields an independent prediction or postdiction
-  beyond the problem it was introduced to fix (T4 for X1), derived at [P-here] or better;
+  beyond the problem it was introduced to fix (T1, T4, T5 for W3; T4 for X1), derived at [P-here]
+  or better;
 - (b3) X is hard to vary (no variant within its free choices fits either result);
 - (b4) W0 fails (b1) or (b2) under the same test.
 
@@ -219,7 +249,7 @@ named; differing first matches give D1.
 | D0 | a control of §7 fails or is vacuous | VOID |
 | D1 | robustness gives different first matches | **INCONCLUSIVE**, naming each node and the outcome it selects |
 | D2 | a PM reading is `FORCES LIN_V` or `FORCES LIN_*` on the second-order class, carries neither flag, is `independently motivated`, passes §8, and no anchor contradicts it under hypotheses it leaves in force | **Outcome 1, LINEARITY-JUSTIFIED** (physical level; empirical level reported separately). With scope `LIN_*`, A5 over ℤ/q is justified only up to a relabelling of the pair alphabet. Conditional on (xiii) |
-| D3 | some W meets §5(a), or some X meets §5(b) | **Outcome 2, WEAKER-OR-ALTERNATIVE-PREFERABLE**: the most basic qualifying W and every qualifying X; every ADMISSIBLE-WITH-COSTS candidate is listed beside them with its costs |
+| D3 | some W meets §5(a), or some X meets §5(b), and the role-exchanged pass of §8 raises no flag on it (a raised flag is reported, and that candidate does not count) | **Outcome 2, WEAKER-OR-ALTERNATIVE-PREFERABLE**: the most basic qualifying W and every qualifying X; every ADMISSIBLE-WITH-COSTS candidate is listed beside them with its costs. A match through W1f alone is reported as "A5 holds up to the choice of origin (a site-wise translation)", since `AFF_V^fix ⊂ LIN_*^site` (§2), and not as support for a nonlinear rule |
 | D4 | otherwise | **Outcome 3, NO-SUFFICIENT-JUSTIFICATION**, listing every ADMISSIBLE-WITH-COSTS candidate with its costs; if an anchor forces A5's content (§5(a1)), it is named |
 
 A reading that meets D2's forcing condition but is contradicted by an anchor is reported as
@@ -241,8 +271,8 @@ result; and whether any independent physical justification of A5 was identified.
   a reading that excludes it is either mis-formalized (stop) or bears against A5 (recorded).
 - **K6 (relabelling, on φ).** For φ in `LIN_V` and a non-affine bijection τ of the pair alphabet,
   the same at every site, φ′ = τ^Λ ∘ φ ∘ (τ^Λ)⁻¹ is the same dynamics in other labels. Known answer:
-  φ and φ′ are conjugate (same cycle type), φ′ ∈ `LIN_*` with witness τ, and φ′ is in general not of
-  second-order form over any group structure on `V`. Conjugating `F` alone is not a relabelling of
+  φ and φ′ are conjugate (same cycle type), and φ′ ∈ `LIN_*` with witness τ. Whether φ′ is of
+  second-order form over some group structure on `V` is not used. Conjugating `F` alone is not a relabelling of
   the dynamics (the step subtracts in `V`) and is not used. A reading stated in physical terms gives
   the same verdict for φ and φ′; otherwise it is flagged `REPRESENTATIONAL`, unless it states a
   physical premise fixing the group, which is then tested as a PM.
@@ -267,22 +297,27 @@ questions with the roles exchanged.
   bridge from O-rule to the field-level anchors is stated (SM:232).
 - **Reachability.** Outcome 2 via §5(a) needs a weakening under which every result of M holds; via
   §5(b), a content-adding alternative that preserves M and passes the prediction test. Outcome 3
-  follows when D2 fails and neither branch fires. Expected status of each candidate against M,
-  from the record (not assumed):
+  follows when D2 fails and neither branch fires. Because I-9 and I-10 are stated for linear rules,
+  (a2) and (b2) mean that outcome 2 can select only candidates that are A5 up to labels (W1f) or A5
+  moved to the lift (W3); no genuinely nonlinear class (W4, X1) can make D3 match under M as
+  fixed. Owner question Q-O9 (EVIDENCE §9) asks whether M should instead hold the observational
+  content of I-8 to I-11; that alternative is not adopted here. Expected status of each candidate
+  against M, from the record (not assumed):
   - W1 (`AFF_V`): I-9 gives "form plus a constant" (A5-LA D1) and I-10 a candidate loss of the
     singlet U(1) (A5-LA D3, open Q4): expected ADMISSIBLE-WITH-COSTS.
   - W1f (`AFF_V^fix`): whether I-9 and I-10 hold through the translation of A5-LA B0.2 is not
     recorded: `UNDETERMINED`.
-  - W3 (`LIFT`): I-8 holds at the lift (SM:224); whether I-9 and I-10 hold with lift-level
-    linearity is the untraced POSIT-MIN D1 question: `UNDETERMINED`.
+  - W3 (`LIFT`, §5(b)): I-8 holds at O-lift (SM:224); I-9 is a substratum statement about linear
+    rules and fails for W3's `G` members at O-rule: expected ADMISSIBLE-WITH-COSTS at best, whatever
+    I-10 and its prediction test give.
   - W4 (`G`): I-9 and I-10 are stated for linear rules: expected ADMISSIBLE-WITH-COSTS.
   - X1 (non-affine): excludes the rules I-9 and I-10 are stated for: expected ADMISSIBLE-WITH-COSTS
     at best, whatever its prediction test gives.
-- **Expected first match.** If D2 fails, as the known verdicts suggest, D3 depends on the W1f and W3
-  nodes. Unless paper reading closes them, the robustness clause resolves them both ways (D3 and
-  D4), and the expected first match is **D1, INCONCLUSIVE**, naming those two nodes; if they close
-  negatively, D4 (outcome 3); if either closes positively, D3 (outcome 2). In every outcome the
-  report states whether an independent physical justification of linearity was found.
+- **Expected first match.** If D2 fails, as the known verdicts suggest, D3 depends on the W1f node
+  alone. Unless paper reading closes it, the robustness clause resolves it both ways (D3 and D4),
+  and the expected first match is **D1, INCONCLUSIVE**, naming that node. If it closes negatively,
+  D4 (outcome 3); if positively, D3 (outcome 2), reported as A5 up to the choice of origin. In every
+  outcome the report states whether an independent physical justification of linearity was found.
 - **H-NR.** The coordinating audit that introduced the term (EVIDENCE §7, provenance only) records
   no independent prediction a native observable can read (E-4 telescoping). W1f supplies no
   prediction, which a pure weakening does not need (§5(a)); its status turns on M alone.
