@@ -1,6 +1,6 @@
 # A5 feasibility (#1049): result of the bounded selection round
 
-**Standing: §4c steps 2 and 3, and the selected candidate's prediction commit, under plan revision 6 as frozen for selection. Model-written. Joint check (sha256 `88233695abc4e2796e752f3446879071647f938c9f9ebdc6e708099460e77efd`): the list, every D1 to D7 result and the selection of S1 confirmed; P-S1 not credited (§4); revision 1 applies its text corrections.** A joint independent check of the plan and this result follows (§7, S0c). Nothing is adopted; the selected rule is a test object, not a premise. Freeze, execution and retirement are not authorized.
+**Standing: §4c steps 2 and 3, and the selected candidate's prediction commit, under plan revision 6 as frozen for selection. Model-written. Joint check (sha256 `88233695abc4e2796e752f3446879071647f938c9f9ebdc6e708099460e77efd`): the list, every D1 to D7 result and the selection of S1 confirmed; P-S1 not credited (§4); revision 1 applies its text corrections.** Nothing is adopted; the selected rule is a test object, not a premise. Freeze, execution and retirement are not authorized.
 
 - **Inputs.** The candidate list `A5-SELECTION-LIST.md` (sha256 `80fc62d0f8bb111368dc7abcff50a38d8930754a467cf61d5c7b5834c830e8a9`) and the plan, revision 6 (sha256 `fc8eb2752867ed2bc8037a798e4212f8db2241f9cf3ee6307f802c2bbbac81d9`), both at `8b9f93ab`.
 - **Method.** Every check is by paper argument from the definition. No computation of any kind was run: no script, no exact check, no Q-B, K5, K6, K7, prediction or Q-C quantity.
