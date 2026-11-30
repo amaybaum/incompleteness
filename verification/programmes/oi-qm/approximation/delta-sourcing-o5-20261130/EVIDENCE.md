@@ -12,7 +12,7 @@ This review contains no new argument, derivation or computation. The one excepti
 identification argument in §1.1, which the plan review supplied and which is recorded with that
 attribution. Nothing here is adopted, promoted or proposed for the manuscripts.
 
-**Revision.** rev2. rev1 applied the independent plan review of the first text (commit `6d753481`,
+**Revision.** rev2.1. rev1 applied the independent plan review of the first text (commit `6d753481`,
 verdict REVISE, required changes R1–R12 and nits 1–10). rev2 applies the re-review of rev1 (commit
 `802e7cca`, verdict REVISE, two required changes and five nits). `RESPONSE.md` is the rev2 delta
 map. rev2.1 applies the cosmetic nit of the delta review that accepted rev2 which concerns this file:

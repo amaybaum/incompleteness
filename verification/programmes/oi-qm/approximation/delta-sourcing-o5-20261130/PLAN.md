@@ -4,7 +4,7 @@ This plan is fixed before any argument. Every question below is **open** at this
 `EVIDENCE.md` beside it is its evidence review; the labels ([K], [K-comp], [P-main], [P-rec],
 [MR], [L]) are defined there.
 
-**Revision.** This is rev2. rev1 applied the independent plan review of the first text (commit
+**Revision.** This is rev2.1. rev1 applied the independent plan review of the first text (commit
 `6d753481`, verdict REVISE): required changes R1–R12 and nits 1–10. rev2 applies the re-review of
 rev1 (commit `802e7cca`, verdict REVISE): two required changes and nits 1–5. `RESPONSE.md` is the
 rev2 delta map. rev2.1 applies the two cosmetic nits of the delta review that accepted rev2: the

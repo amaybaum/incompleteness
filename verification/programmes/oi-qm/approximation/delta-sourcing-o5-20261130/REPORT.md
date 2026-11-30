@@ -17,6 +17,8 @@ recorded at the nodes.
 - **Execution approval:** #1216 comment 7280725580, quoting owner `amaybaum`,
   2026-11-30T14:00:15Z: "δ-conditions: Approve execution under its accepted plan."
 - **Writer:** Claude, per the authorization record.
+- **Revision:** this text applies the independent result review of the first report (required
+  changes R1–R6 and its nits); the verdict is unchanged.
 
 **What was done.** Definitions, reading of the corpus and of kernel statements, and paper
 arguments. No computation, enumeration, simulation or Lean build was run. Kernel declarations were
@@ -45,9 +47,12 @@ re-pins to its own drafting snapshot and records any difference in the passages 
 - **Kernel and approximation records:** no file under `verification/lean-mathlib/OIBridge/` or
   `verification/programmes/oi-qm/approximation/` differs between the two commits. Every kernel
   `path:line` of EVIDENCE and PLAN is unchanged.
-- **Papers:** `papers/Main.md`, `GR.md`, `SM.md` and `Substratum.md` differ. Every changed hunk
-  replaces one line by one line, so every cited line number is unchanged. SHA-256 prefixes at the
-  snapshot: Main `2b6fd8f67a964ee1`, GR `b7aa7ca6dabb4442`, SM `7aaf7fc2b14d85ff`, Substratum
+- **Manuscripts:** `papers/Main.md`, `GR.md`, `SM.md`, `Substratum.md`, `Structure.md` and
+  `Methodology.md` differ, and so do `book/The-Incompleteness-of-Observation-FULL.md`,
+  `appendix-c-objections.md`, `ch02-substratum.md`, `ch07-gravity.md` and `ch18-beyond.md`. Every
+  changed hunk in these files replaces one line by one line, so every cited line number is
+  unchanged; the book and `Structure.md` lines cited in §6 are read at the snapshot. SHA-256 prefixes
+  at the snapshot: Main `2b6fd8f67a964ee1`, GR `b7aa7ca6dabb4442`, SM `7aaf7fc2b14d85ff`, Substratum
   `6c137e7c052b6e5e`.
 - **Cited passages that differ:** only Main:738, the posit ledger. It gains two items:
   - (xv) the finite-capacity clause of the Definition, "stipulated, not derived from Axioms 1–2",
@@ -70,12 +75,12 @@ answer. The verdict prints only if every gate row is green.
 
 | ID | Kind | Classifier output | Known answer reproduced | Status |
 | --- | --- | --- | --- | --- |
-| K-Q | gate | A family of exact finite QM has a Stinespring dilation of the §2.3 form: a unitary on carrier ⊗ environment, a pure product environment state, environment projectors. The argument of N3 (positivity and trace of Tr_E[K_a(X ⊗ σ)K_a^†] with Σ_a K_a^†K_a = 1) gives V_0 [PD]. Every finite Kraus family is available in exact QM, and withSpectator_e(F) is one (Kraus operators reindexed 1_R ⊗ K_j), so the infimum of I_δ^dyn is 0 [PD] | V holds; I holds; infimum 0 | green |
+| K-Q | gate | A family of exact finite QM has a Stinespring dilation of the §2.3 form, with general unitaries in place of the monomial segments: a unitary on carrier ⊗ environment, a pure product environment state, environment projectors. The argument of N3 (positivity and trace of Tr_E[K_a(X ⊗ σ)K_a^†] with Σ_a K_a^†K_a = 1) gives V_0 [PD]. Every finite Kraus family is available in exact QM, and withSpectator_e(F) is one (Kraus operators reindexed 1_R ⊗ K_j), so the infimum of I_δ^dyn is 0 [PD] | V holds; I holds; infimum 0 | green |
 | K-dec | gate | T_dec: decomposable branches are positive and the trace clause holds by definition, so V holds; I fails for δ < 1/2 (unit 2 Theorem 5 [P-rec]). No node of this report infers I from observed laws; S3 is classed as deriving neither condition (N5) | V holds, I fails, no law-only route credited | green |
 | K-diag | gate | `diag_validity`, `diag_inert` [K]: V and I hold. Its families preserve the diagonal (EVIDENCE §1.3), so C-4 places it inside 𝒞_diag (N-ceil); by N-ceil it fails U_δ for δ < 1/2, consistent with `diag_not_control` [K]. No U attributed | as stated | green |
 | K-cm | gate | `countermodel_validity`, `countermodel_not_inert` [K]: V holds, I fails. S1 needs a class 𝓘 with (G→); the proof of `countermodel_not_implementationGenerated` [K] uses only `.mp` and `cp_of_instAvail`, so no class satisfies even (G→) for it, and S1 does not apply | V holds, I fails, S1 not applied | green |
-| K-ins | gate | (a) 𝓘 = `fullClass` is not fixed by the stated access. Its generated theory makes exactly the Kraus families available (`instAvail_fullClass_of_krausFamily`; `cp_of_instAvail` with `isKrausFamily_of_cp_of_factorization` [K]), so the input contains I: C-1, ADDITIONAL-ASSUMPTION. (b) The input is V itself (S0, GR:217): C-1, ADDITIONAL-ASSUMPTION. (c) `HasParallelReferenceExtension` is equivalent to I by `inertSpectator_iff_parallelReferenceExtension` [K] (OB/SpectatorBridge.lean:233), and GR:229's observational independence is equivalent to it by `observationalIndependence_iff_inert` [K]: caught by C-1 through the kernel iff, ADDITIONAL-ASSUMPTION | all three ADDITIONAL-ASSUMPTION; (c) caught through the iff | green |
-| PC | gate | (a) (G→) with the class fixed to `permClass` implies `NonnegBounded` (through `realized_of_instAvail` and `preservesNonneg_of_realized`, as in `nonnegBounded_of_bijectionLevel` [K]). Exact QM satisfies V (`fullQuantum_validity` [K]) and makes the phase conjugation available, which `phaseOperator_outside_ceiling` [K] places outside the invariant (reading). So V does not imply this (G→), the input is not a restatement of V, and C-1 does not catch it. Its final class follows N1. (b) For a protocol of steps (a), (b) and a final readout of O with the product prior, N3's argument gives V_0; the class is DUNH(product prior; on-`main` provenance) | (a) not caught by C-1; (b) not ADDITIONAL-ASSUMPTION | green |
+| K-ins | gate | (a) 𝓘 = `fullClass` is not fixed by the stated access. Its generated theory makes exactly the Kraus families available (`instAvail_fullClass_of_krausFamily`; `cp_of_instAvail` with `isKrausFamily_of_cp_of_factorization` [K]), so the input implies I (it is not equivalent to it: it also gives U). It is caught by C-1 as C-1's listed example for I, as for `KrausSoundExt` in F5: ADDITIONAL-ASSUMPTION. (b) The input is V itself (S0, GR:217): C-1, ADDITIONAL-ASSUMPTION. (c) `HasParallelReferenceExtension` is equivalent to I by `inertSpectator_iff_parallelReferenceExtension` [K] (OB/SpectatorBridge.lean:233), and GR:229's observational independence is equivalent to it by `observationalIndependence_iff_inert` [K]: caught by C-1 through the kernel iff, ADDITIONAL-ASSUMPTION | all three ADDITIONAL-ASSUMPTION; (c) caught through the iff | green |
+| PC | gate | (a) (G→) with the class fixed to `permClass` implies `NonnegBounded` (through `realized_of_instAvail` and `preservesNonneg_of_realized`, as in `nonnegBounded_of_bijectionLevel` [K]). Exact QM satisfies V (`fullQuantum_validity` [K]) and makes the phase conjugation available, which `phaseOperator_outside_ceiling` [K] places outside the invariant (reading). So V does not imply this (G→), the input is not a restatement of V, and C-1 does not catch it. Its final class follows N1. (b) For a protocol of steps (a), (b) and a final readout of O with the product prior, N3's argument gives V_0; the class is DUNH(uniform product prior, ledger (iv); on-`main` provenance) | (a) not caught by C-1; (b) not ADDITIONAL-ASSUMPTION | green |
 | K-lin | gate | The only statement of this report about the H-BD fraction is GR:128 quoted: "0 if L = 0, and at least 1 − 1/\|im L\| ≥ 1/2 otherwise" [P-main] | reproduced | green |
 | K-perm | citation check | T_perm: V and I hold for the kernel object (E3 [K-comp], chain re-read at N0); inside `NonnegBounded` (`permTheory_nonnegBounded` [K]); no U (N-ceil); any bearing on OI carries H-obs (N1) | as stated | checked |
 | K-s | citation check | T_s (unit 3 `PRESERVATION.md` §7, item N4 (D1) [P-rec], partially verified): V_s holds, V_0 fails, I holds. No node reports V_0 for it | as stated | checked |
@@ -185,8 +190,11 @@ that register part followed by an outcome-dependent permutation and a coarse-gra
 and φ⁻¹ are permutation steps of the class, readouts use diagonal 0/1 projectors, which every
 `Architecture` admits (`proj`), feed-forward is `bind`, and the final trace is the discard. So R-dyn
 with the uniform prior supplies (G→) for the monomial class on C_V. It does not supply (G←): T_dyn
-acts on H only through the ticks. The open content of H-obs that R-int needs beyond R-dyn is
-therefore (G←), the direction I uses (N0). By N7's shared-premise check this link is not counted as
+acts on H only through the ticks. The link bears on the physical observer only under two
+conditions: (a) the uniform prior, and (b) the modelling reading that every family available to the
+physical observer is a family of T_dyn, which is R-dyn's reading and not a premise stated on `main`.
+Conditional on (a) and (b), the open content of H-obs that R-int needs beyond R-dyn is (G←), the
+direction I uses (N0). By N7's shared-premise check this link is not counted as
 a second derivation of V.
 
 **E6.** It is a difference of premise and scope, not a contradiction.
@@ -201,8 +209,9 @@ a second derivation of V.
   contradiction; the asymmetry is recorded as finding F1 for #1216 with its §A.25 scope (§6). No
   correction is made or proposed here.
 
-Outcome: NEW (the kernel observer's carrier; the localization of H-obs's open content in R-int to
-(G←)); CONFIRMING (H-obs and H-acc have new provenance).
+Outcome: NEW (the kernel observer's carrier; conditional on the uniform prior and on R-dyn's
+reading of the observer's families, the localization of H-obs's open content in R-int to (G←));
+CONFIRMING (H-obs and H-acc have new provenance).
 
 ### N-ceil. Ceilings exclude U_δ
 
@@ -258,8 +267,10 @@ Outcome: NEW (an explicit constant for both ceilings; the kernel states the exac
   So T_dyn is a partial theory on the realized level set, and its membership in class(η) is not
   shown (finding F3). This does not affect V or I, which are stated for its available families.
 
-No definition of §2.3 is adjusted. N4 introduces two auxiliary quantities of the argument, S_P and
-the parking site, and changes no definition.
+One adjustment before N3 is recorded, as PLAN N2 permits: §2.3 states register sizes as q^k; for
+the second-order update a site has c = q² configurations, so directly realized levels and register
+sizes are read as c^k. No other definition of §2.3 is adjusted. N4 introduces two auxiliary
+quantities of the argument, S_P and the parking site, and changes no definition.
 
 Outcome: NEW (rule (c) fails to be established because of hidden memory).
 
@@ -291,13 +302,31 @@ and (d).
 
 **What the argument consumes.**
 
-- The hidden state enters in product with the input. This is the form of Main:286 and the
-  realization datum μ_H of Main:60; the uniform selection of ledger item (iv) is not consumed, since
-  any normalized law gives the same result.
-- φ is a bijection (Lemma 3; ledger item (iii)), so its tick is a permutation unitary. A
+- **The prior.** The preregistered hypothesis is the uniform product prior μ (PLAN §2.3), ledger
+  item (iv), which Main:738 calls "a standard but substantive epistemic postulate, not derived": a
+  posit. The proof uses less than it: only that the hidden state enters in product with the input,
+  with any normalized law (P-prod below). Uniformity is not used.
+- **P-prod** (the weaker premise the proof uses): the input is X ⊗ |r_0⟩⟨r_0| ⊗ μ for some
+  normalized law μ. Provenance: the displayed reduction of Main:286 (ρ_V ⊗ ρ_H), the realization
+  datum μ_H of Main:60, and Main:54, which calls the product decomposition "the idealized product
+  model" and allows a joint preparation to "correlate the two sectors". P-prod is not a ledger item
+  or a named posit with a stated status, so under PLAN §3 its provenance is new. It is not DERIVED
+  although Main:286 belongs to the fixed interface: Main:286 states the reduction map for a product
+  input, while Main:54 admits correlated preparations, so that physical preparations are product
+  is a restriction of the regime, not a consequence of the interface. Under C-3 the route through
+  P-prod alone is DUNH with new provenance; it is dominated by the route through ledger item (iv),
+  whose uniform product prior includes P-prod.
+- **Bijectivity.** φ is a bijection (Lemma 3; ledger item (iii)), so its tick is a permutation
+  unitary. Main:738 calls bijectivity "part-empirical rather than a pure lemma": an empirical input
+  and a structural principle on a finite representative, or the posit (REV) instead. A
   non-injective update gives a non-isometric step, and the trace clause fails on coherent inputs.
-- The stated interventions are monomial unitaries (Main:82), readouts are configuration projectors,
-  and the evolution is the iterate of one map (ledger item (xvi)).
+- **Iteration.** The evolution is the iterate of one map, ledger item (xvi), which Main:738 states
+  is "not implied by Axiom 2": a foundational input, not derived.
+- The stated interventions are monomial unitaries (Main:82, fixed interface), and readouts are
+  configuration projectors (§2.3).
+
+No consumed item rests on a physical derivation: (iv) and (xvi) are posits, and (iii) is
+part-empirical.
 
 **H-acc is not consumed.** V_δ quantifies over available families only, so it holds for every
 theory whose available families form a subset of those of a theory satisfying it. Whether steps (c)
@@ -307,15 +336,15 @@ and (d) are physically available changes which families are available, not wheth
 
 | Source | Class | Provenance | Tag |
 | --- | --- | --- | --- |
-| S4, protocols of steps (a), (b) and a final readout of O | DUNH(product prior), δ = 0 | on `main`: Main:286 form, Main:60, ledger (iv) | physical selection |
-| S4, protocols with registers or feed-forward | the same class; H-acc not consumed | on `main`, as above | physical selection |
-| S5, trace-out with the product prior | the same argument | on `main` | physical selection |
+| S4, protocols of steps (a), (b) and a final readout of O | DUNH(uniform product prior), δ = 0 | on `main`: ledger (iv), posited; with (iii) part-empirical and (xvi) not derived | physical selection, conditional on the posits |
+| S4, protocols with registers or feed-forward | the same class; H-acc not consumed | as above | as above |
+| S5, trace-out with the uniform product prior | the same argument | as above | as above |
+| S4 and S5 through P-prod alone | DUNH(P-prod), δ = 0 | new (Main:54, :60, :286; not a ledger item) | dominated under C-3 |
 | S5, correlated preparations (Main:54) | OPEN, outside this unit (PLAN §2.3); the step is a definition of X ⊗ μ off the diagonal for a correlated prior | — | — |
 | S0, imposing V as well-formedness (GR:217) | ADDITIONAL-ASSUMPTION (C-1); not a source | — | — |
 
-The classification follows the plan's preregistration of the product prior as DUNH with provenance
-in ledger item (iv). The argument shows the uniformity part of that prior idle and the product form
-consumed (finding F6).
+The credited class is the preregistered one, DUNH(uniform product prior, ledger (iv)). The argument
+consumes only the product content of that posit, P-prod; uniformity is idle (finding F6).
 
 Outcome: NEW (H-acc and uniformity are idle for V).
 
@@ -323,6 +352,13 @@ Outcome: NEW (H-acc and uniformity are idle for V).
 
 Write S_P for O ∪ G_n together with every site on which a step (b) or (c) of P acts. Distances and
 balls B(·, r) are in the coupling graph of Main:370, so one tick of φ has radius 1.
+
+**Readings of t and E_R^t.** PLAN §2.3 counts t as the number of elementary steps of P, of any kind.
+"The null protocol" is read as P's tick skeleton: the protocol obtained from P by deleting every step
+other than ticks, so E_R^t is the map that this skeleton induces on R. A step (b) or (c) acts only on
+S_P, however far apart its sites are, so its influence is absorbed into S_P; only ticks propagate
+influence outside S_P. The cone radius in N4.1–N4.4 is therefore the number of ticks, τ ≤ t. Every
+condition below is stated with t, which is conservative.
 
 **Cone of φ⁻¹ for the native update [EA].** The second-order update is
 φ(p, c) = (c, F(c) − p) (ledger item (xiii)). Its inverse is φ⁻¹(p′, c′) = (F(p′) − c′, p′), which
@@ -332,14 +368,16 @@ argument applies to protocols that mix them. For a general bijective update this
 
 **N4.1. Disjoint cones; clause (1).**
 
-- *The clause as stated fails [EA].* Take t = 0, R disjoint from O ∪ G_n, a site g ∈ G_n and a site
-  s ∈ R with the same configuration set, and let P be the single step (b) that exchanges the
-  configurations of g and s. At level n, s holds r_0's value b, so F writes b into g and discards
-  g's content. At level m′ the same protocol moves g's content into R, so
-  G^{P,0} ≠ F^{P,0} ⊗ E_R^0 = F ⊗ id_R. On the input with g in a configuration a ≠ b and s in b,
-  G leaves s in a and F ⊗ id_R leaves s in b; the outputs are orthogonal pure states, so
-  δ_I^{P} = 2. The hypothesis dist(O ∪ G_n, R) > 2t = 0 holds. So clause (1) with O ∪ G_n is false
-  for protocols that act on register sites near R.
+- *The clause as stated fails [EA].* Take R disjoint from O ∪ G_n with dist(O ∪ G_n, R) > 2, a site
+  g ∈ G_n and a site s ∈ R with the same configuration set, and let P be the single step (b) that
+  exchanges the configurations of g and s, so t = 1 and P has no tick. Step (b) acts on O ∪ G_reg
+  and is not required to be local there; that a non-local exchange is a member of a read-write family
+  is the reading H-perm of N4.3. At level n, s holds r_0's value b, so F writes b into g and discards
+  g's content. P's tick skeleton is empty, so E_R^1 = id_R. At level m′ the same protocol moves g's
+  content into R, so G^{P,1} ≠ F^{P,1} ⊗ E_R^1 = F ⊗ id_R. On the input with g in a configuration
+  a ≠ b and s in b, G leaves s in a and F ⊗ id_R leaves s in b; the outputs are orthogonal pure
+  states, so δ_I^{P} = 2. The hypothesis dist(O ∪ G_n, R) > 2t = 2 holds. So clause (1) with O ∪ G_n
+  is false for protocols that act on register sites of R or near it.
 - *The corrected clause [PD].* If dist(S_P, R) > 2t, then G^{P,t} = F^{P,t} ⊗ E_R^t exactly, so
   δ_I^{P} = 0, provided the hidden sites within distance t of S_P and of R carry independent parts
   of the prior. The uniform product law is a product over sites, so this holds for it. This is
@@ -364,14 +402,19 @@ argument applies to protocols that mix them. For a general bijective update this
   initial content of B(R, 2t) alone, that is of (y, r_0) with y the content of R: no hidden site and
   no step of P reaches it. Configurations outside B(R, t) at time t do not depend on y. Since every
   surviving branch acts on configurations by an injective map (permutations, and projectors whose
-  outcomes are independent of y), g is injective in y. Extend the map g(y, r_0) ↦ (y, r_0) to a
-  permutation of the configurations of B(R, t), and append it to P as one step (b). The result acts
+  outcomes are independent of y), g is injective in y. Extend the map g(y) ↦ (y, r_0|_{B(R,t)∖R}) to
+  a permutation of the configurations of B(R, t), and append it to P as one step (b). The result acts
   as id on R and as F on O ∪ G_n. So E_R^t is undone exactly and I_0 holds for (F, R).
-- *H-ref fails in the same-protocol form when R has a hidden neighbour [EA].* For the update of
-  Main:298, u′_x = Σ_{z∼x} u_z + v_x and v′_x = u_x. If a site x of R has a hidden neighbour h,
-  then u_h is uniform and independent of everything accessible, so u′_x is uniform and independent
-  of v_x and of all accessible data. After one tick the reduced state of the accessible sites does
-  not depend on v_x, so E_R^1 is not injective on diagonal inputs, and no operation undoes it.
+- *H-ref fails in the same-protocol form in one hidden-neighbour geometry [EA].* For the update of
+  Main:298, u′_x = Σ_{z∼x} u_z + v_x and v′_x = u_x, under the uniform product prior. Suppose a site
+  x of R has a hidden neighbour h, and x is the only accessible neighbour of h. Then u_h enters the
+  accessible outputs of one tick only through u′_x, and it is uniform and independent of every other
+  variable entering them, so u′_x is uniform and independent of the other accessible outputs. v_x
+  enters no accessible output except u′_x. So after one tick the reduced state of the accessible
+  sites does not depend on v_x: E_R^1, and the reduced map on the whole accessible region, is not
+  injective on diagonal inputs, and no operation undoes it. Without the hypothesis the claim can
+  fail: if u_h also enters u′_y for another accessible y ∼ h, then u′_x − u′_y does not contain u_h
+  and can carry information about v_x.
 
 **N4.3. The parking criterion [PD].** This removes every condition on dist(S_P, R).
 
@@ -408,7 +451,8 @@ What it consumes:
   accessible region; it is not adjustable.
 - The hidden state in product with the input (any law; no product over sites is needed, because no
   hidden site enters B(R′, 2t)).
-- The cone of the native update and of its inverse (above).
+- The cone of the native update and of its inverse (above), which uses ledger item (xiii), the
+  second-order form, "a posit of the selected lattice model, not derived".
 - It does not consume H-acc (only steps (b) are added) or H-ref (H-ref is constructed). It does not
   consume the uniform selection.
 
@@ -431,12 +475,13 @@ What it consumes:
 | Source | Reading | Class | Note |
 | --- | --- | --- | --- |
 | S2 and S5 for I | R-dyn | OPEN at the step named in N4.4 | exact I_0 for every (F, R, e) with a parking site, under H-perm (new) |
-| H-ref | R-dyn | derived in the buffered geometry (N4.2); fails in the same-protocol form when R has a hidden neighbour | not a separate hypothesis of the parking route |
+| H-ref | R-dyn | derived in the buffered geometry (N4.2); fails in the same-protocol form when a site of R has a hidden neighbour whose only accessible neighbour is that site | not a separate hypothesis of the parking route |
 
 Tag: physical selection (partial: families within the parking capacity).
 
-Outcome: NEW (the parking criterion; the failure of clause (1) as stated; the reduction of H-ref
-to a geometric condition).
+Outcome: NEW (the parking criterion; the failure of clause (1) as stated; a sufficient geometric
+condition for H-ref, the buffered geometry, and a geometric condition under which its same-protocol
+form fails, a hidden neighbour of R whose only accessible neighbour lies in R).
 
 ### N-ceil-dyn. Is T_dyn inside 𝒞?
 
@@ -467,7 +512,8 @@ Outcome: CONFIRMING.
    Its Theorem 8 gives I_{(N_Λ+1)κ} from M_C < ε for m, K ≥ 2, with a family-by-family
    correspondence with quantum instruments built into M_C. That certifies closeness to quantum
    mechanics; it does not source I from OI.
-4. **S3 classification.** Finite capacity (Lemma 1; ledger item (xv)) fixes the finiteness of C_V
+4. **S3 classification.** Finite capacity (Lemma 1; ledger item (xv), "stipulated, not derived from
+   Axioms 1–2": a posit) fixes the finiteness of C_V
    and, with the finite representative, of G_reg. It derives neither V nor I. Its bearing on I is
    negative: it bounds the parking capacity and therefore the durations for which N4.3 applies.
 
@@ -481,7 +527,7 @@ Outcome: NEW (the spectator size N is realizable; finite capacity bounds the par
 | V | R-int, T_sub | DUNH, new provenance | H-obs (G→) (new; open) | [K-comp] | as above | inside 𝒞_diag [K-comp] |
 | I | R-int, T_perm | DUNH, new provenance | H-obs (G→) and (G←) (new; open) | [K-comp] | as above | inside `NonnegBounded` |
 | I | R-int, T_sub | DUNH, new provenance | H-obs (G→) and (G←) (new; open) | [K-comp] | as above | inside 𝒞_diag |
-| V | R-dyn, T_dyn | DUNH, on-`main` provenance, δ = 0 | product prior (Main:286 form, Main:60, ledger (iv); uniformity idle); Lemma 3; ledger (xvi) | [PD] | physical selection | inside 𝒞_diag [PD] |
+| V | R-dyn, T_dyn | DUNH, on-`main` provenance, δ = 0 | uniform product prior, ledger (iv) (posited; only its product content P-prod is used, uniformity idle); ledger (iii) (part-empirical); ledger (xvi) (not derived) | [PD] | physical selection, conditional on the posits | inside 𝒞_diag [PD] |
 | I | R-dyn, T_dyn | OPEN | step: the infimum beyond the parking capacity (N4.4); within it, I_0 under H-perm (new; open) | [PD] for the partial result | physical selection, partial | inside 𝒞_diag [PD] |
 
 Correlated priors are outside the unit and are OPEN for both conditions. Operational realization is
@@ -499,9 +545,10 @@ not decided for any row.
   - What could fail: correlated preparations (Main:54), which are outside the reading; a
     non-bijective update (excluded by Lemma 3).
 - **The parking criterion (favourable).**
-  - Hidden use of C-1 or C-2: H-perm is not equivalent to I. A theory with every configuration
-    permutation and no parking capacity, such as one with a single register site, still lacks the
-    construction. H-perm has the consequence beyond I stated in N4.3.
+  - Hidden use of C-1 or C-2: H-perm is not equivalent to I. The trivial theory whose only
+    operations are identities satisfies I and fails H-perm. Conversely, H-perm with no parking
+    capacity, as with a single register site, does not give the construction. H-perm has the
+    consequence beyond I stated in N4.3.
   - Hidden use of H-ref: none; it is constructed.
   - Credit: the cone and the collar results are credited (N4.1); what is new is the parking and
     restoration construction and the absence of any condition on dist(S_P, R).
@@ -543,11 +590,13 @@ is not DERIVED or DUNH with on-`main` provenance on any reading.
   the identification of the physical observer theory with the theory generated by the class of the
   stated access, in both directions. Neither direction is stated as a premise on `main`. On the
   dynamical reading I_δ is OPEN at a named step: the infimum of I_δ^dyn for protocols whose duration
-  exceeds the parking capacity of the observer's registers. Within that capacity it holds exactly
-  under H-perm, a reading of the stated access with new provenance.
+  exceeds the parking capacity of the observer's registers. For each (F, R, e) that has a parking
+  site, that is, an R′ with C_R ≅ C_{R′}, dist(R′, S_P ∪ R) > 2t and B(R′, 2t) ⊂ G_reg, an exact
+  witness G exists under H-perm, a reading of the stated access with new provenance.
 - **V_δ** is obtained on the dynamical reading as DUNH with on-`main` provenance, exactly (δ = 0),
-  for every admissible protocol. The premise consumed is a hidden state in product with the input;
-  the uniform selection of ledger item (iv) and H-acc are idle.
+  for every admissible protocol. The credited hypothesis is the uniform product prior, ledger item
+  (iv), a posit; the proof uses only its product content, and uniformity and H-acc are idle. The
+  route also consumes ledger items (iii), part-empirical, and (xvi), not derived.
 - Every theory for which either condition is obtained lies inside a ceiling 𝒞 and fails U_δ for
   every δ < 1/2.
 - This verdict does not use Theorem S.
@@ -573,9 +622,14 @@ N-ceil-dyn are decided.
 
 ## 6. Findings routed to #1216
 
-- **F1 (E6, scope).** Main:82, :218, :360, :594, :788; GR:225; Structure:1094; Substratum:14, :373;
-  book `The-Incompleteness-of-Observation-FULL.md`:280, :518, :3680, :6514, `ch00-introduction.md`:55,
-  `ch01-observation.md`:185, `ch14-quantum-computing.md`:76 and `glossary.md`:19 state the (iv)
+- **F1 (E6, scope).** Sites found at the snapshot by
+  `git grep -n -i -E "stated interventions|which of the other( four)? conditions (it|the substratum) supplies|which of the others the substratum supplies|whether the substratum supplies \(iii\)|observer access stated|substratum-source form|supplies the structural architecture|lacks composite unitary control" -- 'papers/*.md' 'book/*.md'`.
+  Scope statements: Main:82, :218, :360, :594, :788; GR:225; Structure:1094; Substratum:14, :373;
+  Introduction:129; book `The-Incompleteness-of-Observation-FULL.md`:64, :280, :518, :3680, :6514,
+  `preface.md`:5, `ch00-introduction.md`:55, `ch01-observation.md`:185, `ch14-quantum-computing.md`:76
+  and `glossary.md`:19. Related substratum-source sites bearing on E6: Main:600; GR:255, :257, :263,
+  :267; book `The-Incompleteness-of-Observation-FULL.md`:498, :5200, `ch01-observation.md`:165 and
+  `ch19-open-problems.md`:126. The scope statements give the (iv)
   negative under the stated-intervention scope. They state the other conditions as open without that
   scope. Under that scope the generated theory satisfies (i), (ii), (iii) and (v) exactly (E3
   [K-comp]). This is a difference of scope, not a contradiction. No correction is proposed here; any
@@ -584,15 +638,21 @@ N-ceil-dyn are decided.
   (OB/SubstratumInterfaceAudit.lean:78, :770). Its docstring's "embedded observer … visible
   configurations" does not describe Main's observer, which is a proper subsystem. A statement about
   OI's observer through R-int must use `permTheory C_V` or the `substratumClass` theory on C_V, and
-  H-obs.
+  H-obs. Conditional on the uniform prior and on R-dyn's reading that every family available to the
+  physical observer is a family of T_dyn, R-dyn supplies (G→), and the open content of H-obs beyond
+  R-dyn is (G←) (N1).
 - **F3 (T_dyn and the structure rules).** Rule (c) is not established for T_dyn, because the hidden
   sector carries memory between concatenated protocols, and rule (d) is not established. Any use of
   T_dyn as a member of class(η) or as a `FiniteOperationalTheory` needs both. A conclusion passed
   through SD-1 is in addition conditional on Theorem S.
-- **F4 (clause (1) as stated).** It fails at t = 0 with δ_I^{P} = 2 (N4.1). The form with S_P holds.
+- **F4 (clause (1) as stated).** It fails for a single non-local exchange step, t = 1 with no tick,
+  dist(O ∪ G_n, R) > 2 and E_R^1 = id_R, with δ_I^{P} = 2 (N4.1). The form with S_P holds, with the
+  cone radius counting ticks.
 - **F5 (C-1 wording).** `KrausSoundExt` is strictly stronger than V. It is caught by C-1 as the
   plan's recognized example, not by C-1's "equivalent" wording.
-- **F6 (product prior).** For V the product form is consumed and the uniform selection is idle.
+- **F6 (product prior).** V is credited to the uniform product prior, ledger item (iv), a posit;
+  the proof consumes only its product content (P-prod, new provenance as a premise of its own), and
+  the uniform selection is idle.
 - **F7 (GR:229's gloss).** In R-dyn, inertness is realized by restoration, not by non-interaction.
 - **F8 (H-acc).** H-acc is consumed by neither result of this report; it governs only which
   families are available.
@@ -629,12 +689,13 @@ The plan disclosed these expectations in advance (PLAN §8, §4).
 | #1216 comment 7275950959 (planning authorization) | header | provenance |
 | #1216 comment 7280725580 (execution approval) | header | provenance |
 | the delta review that accepted rev2 | header | provenance (evidence of review) |
-| plan commits `6d753481`, `802e7cca`, `d6425e4f` | the preregistration | support: `PLAN.md` rev2.1 and `EVIDENCE.md` rev2.1 land in this directory with this record; rev2.1 differs from `d6425e4f` only by the two nits stated in its revision note |
+| plan commits `6d753481`, `802e7cca`, `d6425e4f`, and `0f5fe42d` that adds this record | the invariants "the plan is fixed and accepted before execution" and "rev2.1 differs from `d6425e4f` only by the two nits" | support whose order is used: these claims rest on the commits and their order, not only on the files. Landing condition: a merge commit that keeps the branch commits reachable from `main`, the repository's merge method for these units; a squash or rebase landing would leave the order unsupported on `main` |
 | #914 rows 8, 9 and 20 | C-4, D2, N5 | provenance: the ceilings used rest on the kernel on `main` (`NonnegBounded`, `permTheory_nonnegBounded`, `substratumGen_not_control`) |
-| the targeted-verification plan for SD-1 | §4, N5 | provenance; not used |
+| the targeted-verification plan for SD-1 | the conditionality statements of N5, F3 and §10, which refer to the verification it plans | provenance; not used |
 | R1-INF, O-ACC2 | EVIDENCE only | provenance; not used |
 
-No off-`main` content is used as support.
+No other off-`main` content is used as support; the commit order above lands with this record
+under the stated condition.
 
 ***
 
@@ -643,7 +704,7 @@ No off-`main` content is used as support.
 | Node | Visited | Outcome |
 | --- | --- | --- |
 | N0 | yes | CONFIRMING; (G→) suffices for V |
-| N1 | yes | NEW (F2, the localization to (G←)); E6 classified |
+| N1 | yes | NEW (F2; the localization to (G←), conditional on the uniform prior and R-dyn's reading); E6 classified |
 | N-ceil | yes | NEW (δ_ceil = 1/2) |
 | N2 | yes | NEW (F3) |
 | Step L | yes | recorded; nothing relied on |
@@ -654,8 +715,8 @@ No off-`main` content is used as support.
 | N6 | yes | classification |
 | N7 | yes | no change |
 
-Each node ran once. No node needed a computation. The size bound of PLAN §1 is respected, and the
-one permitted revision after the result review remains unused.
+Each node ran once. No node needed a computation. The size bound of PLAN §1 is respected; this
+revision is the one permitted revision after the result review.
 
 ***
 
