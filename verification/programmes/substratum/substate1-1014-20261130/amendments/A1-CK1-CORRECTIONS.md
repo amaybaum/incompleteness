@@ -44,7 +44,8 @@ measurable bijection of the deep sector".
 - Let ν be a probability on the deep sector, invariant under a bijection χ, with finite support.
 - For an atom x, invariance gives ν({χⁿx}) = ν({x}) > 0 for every n ∈ ℤ.
 - Only finitely many points have positive mass, so the orbit of x is finite.
-- Hence the support lies in a union of finite χ-invariant sets, which is A1-RESTORE (e).
+- Hence the support lies in a union of finite χ-invariant sets. Under H-DEC's product dynamics φ acts on the deep
+  sector as χ, so these are finite φ-invariant sets beyond V ∪ B, which is A1-RESTORE (e).
 
 **The other reading, kept on record (CK-2 §3).** If the law is not required to be invariant, its support can lie on
 infinite orbits, for example a point mass on a non-periodic sequence under the shift. Then (e) does not match, and no
@@ -57,6 +58,8 @@ other clause does. Under that reading the control fails and the unit is VOID und
   H-DEC's ν, which H-DEC's definition requires to be invariant.
 - A non-invariant law is therefore outside H-DEC as frozen. It cannot be selected in the deep-law role of any scored
   candidate, so its escaping (e) leaves no candidate unguarded.
+- Limit of the detector under this reading: it does not catch a non-invariant deep law with finite support. This is
+  harmless in this unit, since no candidate admits such a law; it matters only if the detector is reused elsewhere.
 
 ## 3. Correction 2: witness schemas W-R and W-p (CK-1 §3)
 
