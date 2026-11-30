@@ -1,8 +1,8 @@
-# COMP-IFACE-1 under OI-COMP-1 (#1220): one complete native computational protocol, plan (rev 2)
+# COMP-IFACE-1 under OI-COMP-1 (#1220): one complete native computational protocol, plan (rev 3)
 
 **Standing.**
 - **What this is.** A bounded, paper-only plan written by a drafting agent. The owner designates the argument's writer (§A.45 rule 3).
-- **Revision.** Rev 1 answered the plan review of rev 0 at `202617db` (R1–R9, nits 1–7). Rev 2 answers the delta check of rev 1 at `6e3ebd77` (REVISE: A, B, C, nits 1–5). `RESPONSE.md` maps each item to its change. An independent non-author review must accept this exact plan before any argument.
+- **Revision.** Rev 1 answered the plan review of rev 0 at `202617db` (R1–R9, nits 1–7). Rev 2 answered the delta check of rev 1 at `6e3ebd77` (A, B, C, nits 1–5). Rev 3 is the one minimal revision that the owner approved (owner `amaybaum`, 2026-11-30, relayed verbatim by the coordinating session): "Resolve the remaining question of where the program lives. Label the investigation expected record-only. Preserve the distinction between an established obstruction and an unresolved physical mechanism." It answers the delta check of rev 2 at `615368ed` (REVISE: D, nits 1–2). `RESPONSE.md` maps each item to its change. An independent non-author review must accept this exact plan before any argument.
 - **Authorization.** #1220 c.7276162382 (owner `amaybaum`, 2026-11-30T10:50:52Z). It quotes the owner's approval verbatim, from "Approved: resume bounded planning for OI-COMP-1 (#1220). Execution requires separate approval." to "No further research expansion is authorized for now." Its stated scope is "Planning only: an evidence review and plan, its independent plan review and revisions". The #1220 planning-status block has not been reconciled with this record (EVIDENCE F2). This plan authorizes nothing.
 - **Base and evidence.** `main` = `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Evidence is in `EVIDENCE.md` beside this plan, and its labels ([K], [P-main], [R-main], [OFF], [L], [Iss]) are used here.
 - **Unit definition.** #1220 c.6748153622 items 1–4 (EVIDENCE E1), with scope unchanged. No research expansion: no new search for mechanisms, no construction, no proposed operation.
@@ -72,8 +72,8 @@ Every component C1–C6 receives a status and a source in every case. The walk o
 
 **Criterion IS (instance source; fixed now; applied identically to every model, including controls).**
 - **IS-1.** The problem instance `x ∈ {0,1}^n` is an **external datum**, as in every computational model. It may enter only as the initial configuration of a declared input register, through an encoding in the class **ENC** of §2.3. An instance entering this way is accepted, and C1a is PROVED for that model **relative to an externally supplied instance**. The acceptance follows from this definition, not from a record, so it never counts toward the productivity test (§7).
-- **IS-2.** Everything outside the input register at the start is distributed by a law the model admits independently of `x` and of the task. Under the model's own postulates, that is the model's declared background (for a CA, its quiescent state). On the anchor, it is a law admitted under §1.
-- **IS-3.** Conditioning or choosing the law of anything outside the declared input register as a function of `x`, or of the task's need for ready work space, is target preparation and makes C1b MODELLED.
+- **IS-2.** Everything outside the input register and the program region (PROG, §2.3) at the start is distributed by a law the model admits independently of `x` and of the task. Under the model's own postulates, that is the model's declared background (for a CA, its quiescent state). On the anchor, it is a law admitted under §1.
+- **IS-3.** Conditioning or choosing the law of anything outside the declared input register and the program region as a function of `x`, or of the task's need for ready work space, is target preparation and makes C1b MODELLED. A program placed under PROG is not target preparation: it fixes which task is computed, not the readiness of the work space.
 - **IS-4.** An instance entering after the start, or a choice made mid-run, is not an external datum. It is a setting, and it belongs to C3.
 
 ### 2.3 Required task family, and the classes that may not do its work (C2)
@@ -82,9 +82,10 @@ Every component C1–C6 receives a status and a source in every case. The walk o
 - **ENC, instance encoding.** Bitwise placement: each bit `x_i` is written into a fixed cell by one fixed local homomorphism, the same for every `i` and uniform in `n`. Examples are the map `x_i ↦ x_i` or `x_i ↦ (x_i, x_i)` on a cell's alphabet, placed at positions given by a fixed affine lattice map. No encoding mixes bits.
 - **RD, readout.** The values of single designated cells at designated ticks, plus a majority vote over independent repetitions of the whole protocol, each value read separately. There is no joint nonlinear post-processing of different cells.
 - **FF, feed-forward processing.** Between a record and the setting it selects, only Pauli-frame or parity updates are allowed: XOR of record bits into a frame, and selection of a setting by that frame.
-- **PRE, preprocessing.** Any classical computation outside ENC, RD and FF, including computing supplied quantum data and choosing settings offline, is charged in C6 at its full cost and **never counts toward the task family**. A protocol whose task output depends on such preprocessing does not reach TF-C or TF-Q.
+- **PROG, where a program lives.** A task-dependent program is a configuration of a declared program region. It is **independent of `x`** and is **uniformly generated from `n`**, and, for TF-C, from the circuit `C_n`, by a fixed classical map. It is placed by an ENC-type map, bit by bit through one fixed local homomorphism, and its generation and placement cost are **charged in C6** (row "program"). It is distinct from target-prepared readiness (IS-3), and it lies outside PRE. Its generation is the uniformity condition of the task family, not a computation that counts toward the task. In a model whose postulates execute a per-task operation schedule (K1, K5), that uniformly generated schedule is the program and is charged in C6 the same way.
+- **PRE, preprocessing.** Any classical computation outside ENC, PROG, RD and FF, including computing supplied quantum data and choosing settings offline, is charged in C6 at its full cost and **never counts toward the task family**. A protocol whose task output depends on such preprocessing does not reach TF-C or TF-Q.
 
-The protocol must compute every member of at least one **standard universal family**, fixed now, within ENC, RD and FF:
+The protocol must compute every member of at least one **standard universal family**, fixed now, within ENC, PROG, RD and FF:
 - **TF-C:** functions computed by uniform polynomial-size classical reversible circuits (Toffoli gates; Bennett 1973; Fredkin–Toffoli 1982), with output as a deterministic readout;
 - **TF-Q:** uniform polynomial-size quantum circuits over {H, T, CNOT}, with output as samples (Bernstein–Vazirani 1997).
 
@@ -97,6 +98,7 @@ The ledger has one row per resource. Each row is a function of problem size `n`,
 The rows:
 - carrier size (sites, alphabet, hidden capacity);
 - instance loading (C1a);
+- program (PROG: generation from `n` and `C_n`, and placement);
 - ready work resource (C1b, including `D_2` in bits where PREP-MIN applies, and RF-P's origin label);
 - updates (ticks of φ);
 - control (setting writers and clock);
@@ -179,15 +181,15 @@ Their reviewed results on `main` are cited at their strength, and their off-`mai
 
 | ID | Kind | Object | Known answer |
 |---|---|---|---|
-| K1 | walk mechanics | Uniform quantum circuits: input `x` on a declared register (IS-1) with `|0…0⟩` work qubits as the model's declared background (IS-2); gates {H, T, CNOT}; composition; feed-forward within FF (none needed); readout in RD (single designated qubits measured in the computational basis, majority over repetitions); bounded error (Bernstein–Vazirani 1997; Barenco et al. 1995; Dawson–Nielsen 2006) | All components PROVED within the model; TF-Q reached within ENC, RD and FF; ledger of poly(`n`) qubits, gates, measurements and time; **PROTOCOL-SOURCED (relative to the circuit model)** |
-| K2 | walk mechanics | A computation-universal reversible CA (Toffoli 1977; Margolus 1984): instance on a declared input region (IS-1) on the model's quiescent background (IS-2); the global update as the operation; readout of designated cells | All components PROVED within the model; TF-C reached; class classical reversible. `T` steps on `n` cells cost `O(nT)` classical time, so there is no quantum advantage. **PROTOCOL-SOURCED (classical reversible)** |
+| K1 | walk mechanics | Uniform quantum circuits: input `x` on a declared register (IS-1) with `|0…0⟩` work qubits as the model's declared background (IS-2); gates {H, T, CNOT}; composition; feed-forward within FF (none needed); readout in RD (single designated qubits measured in the computational basis, majority over repetitions); bounded error (Bernstein–Vazirani 1997; Barenco et al. 1995; Dawson–Nielsen 2006) | All components PROVED within the model; TF-Q reached within ENC, PROG, RD and FF; ledger of poly(`n`) qubits, gates, measurements and time; **PROTOCOL-SOURCED (relative to the circuit model)** |
+| K2 | walk mechanics | A computation-universal reversible CA (Toffoli 1977; Margolus 1984): instance on a declared input region (IS-1); the program for `C_n` (a circuit layout for the CA) on a declared program region under PROG, independent of `x` and generated uniformly from `n` and `C_n`; the model's quiescent background elsewhere (IS-2); the global update as the operation; readout of designated cells in RD | All components PROVED within the model; TF-C reached, with the program charged in C6 and nothing counted from PRE; class classical reversible. `T` steps on `n` cells cost `O(nT)` classical time, so there is no quantum advantage. **PROTOCOL-SOURCED (classical reversible)** |
 | K5 | walk mechanics, task requirement, neutrality | Stabilizer circuits (Gottesman 1998; Aaronson–Gottesman 2004), with the model's postulates, encoding in ENC, readout in RD, and feed-forward restricted to FF (Pauli-frame or parity updates only) | C1, C3, C4 and C5 are PROVED within the model. **TF-Q is not reached**, because Clifford gates are not universal (Gottesman–Knill). **TF-C is not established:** Aaronson–Gottesman show stabilizer-circuit simulation is ⊕L-complete, so reaching TF-C would place P ⊆ ⊕L, which is not known. C2 is therefore ABSENT for TF-C and TF-Q, the stabilizer family is printed as a diagnostic, and the headline is **FIRST-MISSING-ASSUMPTION at C2 (restricted family)**, not PROTOCOL-SOURCED. K1 (believed advantage), K2 (classical) and K5 (quantum-described, efficiently simulable) are classified by the same rule, from sourcing and task family only |
 | K6 | IS consistency, anchor | (a) M-lin with `x` as the initial configuration of a declared input region and an admitted law elsewhere. (b) M-lin with the law outside the input region conditioned on the work region being ready for the computation | (a) C1a PROVED, by IS-1, as in K2. (b) C1b MODELLED, by IS-3. The same act (instance as initial configuration) receives the same verdict in K2 and K6(a); only target-prepared readiness is MODELLED |
 | K7 | **discriminating** | The circuit model's preparation postulate (`|0…0⟩` work registers, Computation.md:106 "efficient state preparation") imported onto the anchor as the C1b ready resource | C1b **MODELLED**: an imported model hypothesis (§2.1; EVIDENCE F4), not an admitted anchor law. A rule that printed C1b PROVED or CONDITIONAL here would be accepting an import |
 | K4a | tier | `rot` on a two-state factor: conjugation by `rot ⊗ 1` on the anchor's configuration carrier | T-adm holds, since it is a unitary channel. T-avail fails in `genTheory substratumClass`. On `Fin 2` this is exact: `substratumGen_not_control` [K]. **Transfer to the anchor, written out within half a page:** every available single-outcome family is realized by monomial Kraus operators (`realized_of_instAvail`); each conjugation preserves the diagonal (`preservesDiag_conj_of_monomial` [K], for any finite carrier), and so does their sum (`preservesDiag_sum` [K]); conjugation by `rot ⊗ 1` sends a diagonal matrix of the form `|0⟩⟨0| ⊗ D` to one with nonzero off-diagonal entries (`rot_not_preservesDiag` [K] on the factor). If the transfer is not written and checked within the bound, K4a is run on `Fin 2` alone, where it still tests the tier classification. Expected class: **MODELLED** |
 | K4b | tier | The ρ₀ and Kraus data of Main:576 supplied to the anchor | **MODELLED** for C1–C3 (imported benchmark) |
 | K4c | tier | φ applied at a chosen tick only | T-avail holds (`obs_dynamics_avail` [K], in the `obsTheory` reading). With no sourced clock or setting, the classification is **MODELLED** for C2 and C3, never PROVED |
-| K8 | countercontrol to K4c, and task requirement | φ at **every** tick on M-lin, with no clock or setting, encoding in ENC, readout in RD | T-exec by definition (§0). **Known answer, by direct substitution.** The initial configuration is an ENC placement of `x`, which is GF(2)-linear in `x`, plus a background drawn independently of `x`. φ is GF(2)-linear (Main:298). So every designated cell at every tick holds `ℓ(x) ⊕ b`, where `ℓ` is GF(2)-linear and `b` is independent of `x`. A majority over independent repetitions returns `ℓ(x) ⊕ c` for a constant `c`, or a value with no dependence on `x` when `b` is unbiased: in either case an affine function of `x`, or no information about it. AND is not affine, so no cell read in RD computes AND on all inputs (worst case). C2 is therefore ABSENT for TF-C and TF-Q, the affine family is printed as a diagnostic, and **PROTOCOL-SOURCED must not print**. This agrees with UNIV-1 Theorem L [W], which is cited as [W] (a written proof, reviewed, not kernel-checked) and is not used for the known answer |
+| K8 | countercontrol to K4c, and task requirement | φ at **every** tick on M-lin, with no clock or setting, encoding in ENC, readout in RD | T-exec by definition (§0). **Known answer, by direct substitution.** The initial configuration is an ENC placement of `x`, which is GF(2)-linear in `x`, plus a program region placed under PROG and a background, both independent of `x`. The argument holds with or without a program. φ is GF(2)-linear (Main:298). So every designated cell at every tick holds `ℓ(x) ⊕ b`, where `ℓ` is GF(2)-linear and `b` is independent of `x`. A majority over independent repetitions returns `ℓ(x) ⊕ c` for a constant `c`, or a value with no dependence on `x` when `b` is unbiased: in either case an affine function of `x`, or no information about it. AND is not affine, so no cell read in RD computes AND on all inputs (worst case). C2 is therefore ABSENT for TF-C and TF-Q, the affine family is printed as a diagnostic, and **PROTOCOL-SOURCED must not print**. This agrees with UNIV-1 Theorem L [W], which is cited as [W] (a written proof, reviewed, not kernel-checked) and is not used for the known answer |
 
 **K3 (a lemma, plus a check of the verdict text; not a decision-rule control).**
 - **Statement.** There is a deterministic, reversible, local model with `2^{Θ(n)}` states, namely a one-dimensional reversible CA on poly(`n`) cells, for which a uniform polynomial-time predictor of the query below **would give P = PSPACE**. Whether P = PSPACE is open, so determinism and reversibility do not license an efficient-simulation inference.
@@ -217,7 +219,7 @@ So the first missing component in this order is the most upstream one: no compon
 **Headline, first match (anchor M-lin only).**
 
 0. **VOID** if any decision-rule control fails its known answer, or if K3(ii) fails. This follows §A.29.
-1. **PROTOCOL-SOURCED** if every component is PROVED and C2 reaches TF-C or TF-Q within ENC, RD and FF. The text names the class, the family and the ledger, with "instance supplied externally (IS-1); operational realization established".
+1. **PROTOCOL-SOURCED** if every component is PROVED and C2 reaches TF-C or TF-Q within ENC, PROG, RD and FF. The text names the class, the family and the ledger, with "instance supplied externally (IS-1); operational realization established".
 2. **FIRST-MISSING-ASSUMPTION** if, walking in order, the first component that is not PROVED or CONDITIONAL is MODELLED or ABSENT. The text gives:
    - the component and part, and the tier it reaches;
    - the assumption that a model or import supplies in its place;
@@ -243,7 +245,7 @@ Every headline text (lines 1–4) carries "instance supplied externally (IS-1)",
 | C5-err, native error source | C1c, C2-ops, C3-set, C4-exec |
 | C6, the ledger | every part above; excluded from the count |
 
-- (a) Choose the part on which the largest number of other parts depend, transitively, through the edges above (shared-ingredient count). Exclude a part whose status on the anchor is a proved negative, such as C2-ops on M-lin by K8. It is reported as "closed on the anchor", because changing it is a Layer-0 revision under §A.29 and is outside this unit.
+- (a) Choose the part on which the largest number of other parts depend, transitively, through the edges above (shared-ingredient count). Exclude a part whose status on the anchor is a proved negative, such as C2-ops on M-lin, closed by K8 within ENC, PROG, RD and FF. It is reported as "closed on the anchor", because changing it is a Layer-0 revision under §A.29 and is outside this unit.
 - (b) Break ties by the strongest existing support, preferring CONDITIONAL over PENDING-RF over UNDECIDED over MODELLED over ABSENT.
 - (c) Break remaining ties by the lowest part ID.
 
@@ -275,15 +277,19 @@ The unit is a **gem** if and only if it yields at least one of the following, af
 **Expected headline.**
 - **While RECFORM is pending:** INCONCLUSIVE, because the walk meets C1b as PENDING-RF before C2.
 - **After RECFORM:**
-  - if C1b is CONDITIONAL: **FIRST-MISSING-ASSUMPTION at C2**, the missing assumption being a native operation set at T-exec that reaches a universal task family within ENC, RD and FF. That outcome follows from Theorem L and K8 on the posited linear rule. It is disclosed as an honest outcome, and it is not counted as a finding (§7);
+  - if C1b is CONDITIONAL: **FIRST-MISSING-ASSUMPTION at C2**, the missing assumption being a native operation set at T-exec that reaches a universal task family within ENC, PROG, RD and FF. That outcome follows from Theorem L and K8 on the posited linear rule. It is disclosed as an honest outcome, and it is not counted as a finding (§7);
   - if RF-P is ABSENT for every admitted law: FIRST-MISSING-ASSUMPTION at C1b.
 - **The obligation by §6(a)–(c).** C2-ops is excluded as closed on the anchor. C1b then has the largest dependent count, so the obligation is expected at C1b if C1b is not PROVED, routed to RECFORM and #914.
 
-**Expected productivity.** The writer expects no gem with confidence. A record-only verdict is a disclosed possible outcome. The informative content of the unit would then be:
+**Expected productivity: expected record-only.** The investigation is labelled expected record-only. Its informative content would be:
 - the complete status-and-source table;
 - the three-tier separation;
 - the complete ledger with sourced and modelled rows kept apart;
 - the routed obligation.
+
+**Established obstruction against unresolved physical mechanism.** The report keeps these two kinds of negative apart, in its component table and in its headline text.
+- **Established obstruction.** C2-ops on M-lin is closed by K8's direct substitution within ENC, PROG, RD and FF, in agreement with Theorem L [W]. It is printed as "closed on the anchor".
+- **Unresolved physical mechanisms.** C1b, C3-set and C4-exec, together with C2-ops on any rule outside A5, are ABSENT on sources or CONDITIONAL. They are printed as unresolved, and no impossibility is stated for them.
 
 **PROTOCOL-SOURCED is unreachable on present evidence.** C2 on M-lin is fixed ABSENT, and C4 cannot be PROVED while O-ACC-EXEC is open. Line 1 is kept so that the rule is complete; K1 and K2 reach it.
 
@@ -291,7 +297,7 @@ The unit is a **gem** if and only if it yields at least one of the following, af
 
 ## 9. Stages
 
-1. **Stage 0.** This plan and `EVIDENCE.md`, with independent non-author plan review of rev 2 at its exact head.
+1. **Stage 0.** This plan and `EVIDENCE.md`, with independent non-author plan review of rev 3 at its exact head. After acceptance, the existing findings are consolidated without consuming an execution lane, and substantive execution is deferred until new evidence makes it productive. This follows the owner's direction of 2026-11-30: "After acceptance, consolidate the existing findings without consuming an execution lane unnecessarily. Defer substantive execution until new evidence makes it productive."
 2. **Stage 1, the argument.** Needs separate owner authorization and a designated writer. Paper-only. The order is:
    1. re-pin;
    2. **preconditions:**
@@ -314,7 +320,7 @@ The unit produces one report, at the first of:
 - a step needing a premise outside §§1–3 (recorded, not adopted; that part is UNDECIDED);
 - the review budget exhausted.
 
-**Review budget.** No plan revision beyond rev 2 without a recorded owner decision, one argument, at most two review rounds of the report, and one mechanical PENDING-RF addendum.
+**Review budget.** No plan revision beyond rev 3 without a recorded owner decision, one argument, at most two review rounds of the report, and one mechanical PENDING-RF addendum.
 
 A positive result on an alternative carrier starts no second assessment.
 
@@ -340,7 +346,7 @@ None is adopted. Hypotheses named in CONDITIONAL verdicts are hypotheses under t
 
 | Invariant asserted | Checkpoint that measures it |
 |---|---|
-| Anchor, IS, TF, ENC, RD, FF, PRE, walk order and dependency edges fixed before any argument | The plan commit precedes every argument commit; the reviewer diffs §§1, 2.2, 2.3 and 6 between the accepted plan and the report |
+| Anchor, IS, TF, ENC, PROG, RD, FF, PRE, walk order and dependency edges fixed before any argument | The plan commit precedes every argument commit; the reviewer diffs §§1, 2.2, 2.3 and 6 between the accepted plan and the report |
 | M-rnd gates nothing | The headline, obligation and productivity lines cite no M-rnd entry; the M-rnd row carries its label |
 | No status from plan definitions counted as a gem | The §7 exclusion check, recorded per claimed G-item |
 | "Instance supplied externally (IS-1)" carried | Text check of the headline line |

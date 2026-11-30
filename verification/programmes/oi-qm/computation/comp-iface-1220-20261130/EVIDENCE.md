@@ -1,8 +1,8 @@
-# COMP-IFACE-1 under OI-COMP-1 (#1220): evidence review for the plan (rev 2)
+# COMP-IFACE-1 under OI-COMP-1 (#1220): evidence review for the plan (rev 3)
 
 **Standing.** This is the evidence review beside `PLAN.md`. It is paper-only, it makes no argument and it runs no computation. It records what the plan may cite, where each source is, and how strongly that source supports what it says. It is a drafting-agent record. Nothing in it is established on `main` (§A.46 item 1).
 
-**Revision.** Rev 1 answered the plan review of rev 0 at `202617db` (R1–R9, nits 1–7), with changes in E1, E3.1, E3.3, E3.4, E3.6, E5.2, E7 and E8, plus the new E3.8. Rev 2 answers the delta check of rev 1 at `6e3ebd77`. Its evidence changes are E3.1 (the scope of the rounded rule) and the new finding F8. `RESPONSE.md` maps each item.
+**Revision.** Rev 1 answered the plan review of rev 0 at `202617db` (R1–R9, nits 1–7), with changes in E1, E3.1, E3.3, E3.4, E3.6, E5.2, E7 and E8, plus the new E3.8. Rev 2 answers the delta check of rev 1 at `6e3ebd77`. Its evidence changes are E3.1 (the scope of the rounded rule) and the new finding F8. Rev 3, the owner-approved minimal revision answering the delta check of rev 2 at `615368ed`, changes no evidence. `RESPONSE.md` maps each item.
 
 - **Pin.** `main` = `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Every `file:line` below is read at this pin. The execution re-pins to its own drafting snapshot and records any difference in a cited passage.
 - **Read method.** Read-only. Repository content was read with `git show` and `git grep`, and GitHub content through the REST API, on 2026-11-30.

@@ -1,20 +1,22 @@
-# COMP-IFACE-1 rev 2: response to the delta check of rev 1 at `6e3ebd77`
+# COMP-IFACE-1 rev 3: response to the delta check of rev 2 at `615368ed`
 
-The delta check of rev 1 returned REVISE. R1, R2, R4 and R6–R9, all rev 0 nits and the K5 correction were resolved. This note maps the new items A–C and nits 1–5 to their edits. Section numbers refer to rev 2, and "EV" is `EVIDENCE.md`. Every other part of rev 1 is unchanged.
+Rev 3 is the one minimal revision the owner approved (owner `amaybaum`, 2026-11-30, relayed verbatim by the coordinating session):
 
-| Item | Edit in rev 2 |
+> "Resolve the remaining question of where the program lives. Label the investigation expected record-only. Preserve the distinction between an established obstruction and an unresolved physical mechanism."
+
+The table maps the delta check's item D, its nits 1–2 and the owner's three instructions to their edits. Section numbers refer to rev 3. Nothing else changes.
+
+| Item | Edit in rev 3 |
 |---|---|
-| A | **§1:** the anchor is M-lin only. M-rnd is a diagnostic labelled "a candidate outside posit A5 (Main:738 (vii))". It gates no headline, obligation or productivity verdict. The reasons are given in §1: it is nonlinear, Main:738 (v) uses it as numerical motivation, and SM:294 and :298 leave its relation to the structural chain open. The family-headline and tie-break rule is deleted from §6. **§8:** FIRST-MISSING-ASSUMPTION at C2 on M-lin is disclosed as following from Theorem L [W] and K8. **§12** and **§14:** scope narrowed, with an "M-rnd gates nothing" checkpoint. **EV E3.1** and **F8:** the posit scope, and the record of why the rev 1 addition was withdrawn |
-| B | **§2.3:** four classes fixed before any result. ENC: bitwise placement by one fixed local homomorphism, uniform in `n`, with no mixing of bits. RD: single designated cells, with majority over repetitions. FF: Pauli-frame or parity updates only. PRE: charged in C6 and never counted toward the task family. **§2.2:** IS-1, C2, C3 and C4 refer to these classes. **K8:** restated. An ENC placement plus `x`-independent background, evolved by linear φ and read in RD with majority vote, gives an affine function of `x` or no information about it, so AND is not computed in the worst case. **K5:** carries the FF restriction, and **K1** carries the RD and FF classes |
-| C | **§7:** an exclusion is applied first. No status that follows from IS, TF, ENC, RD, FF, PRE, the tier and status definitions, the §3 table or a control's known answer counts toward G1–G4, and the reviewer checks each claimed G-item. **§2.2 and IS-1:** C1a is labelled "accepted relative to an externally supplied instance (IS-1)". **§6:** headline texts carry "instance supplied externally (IS-1)". **§8:** C1a is removed from the expected gems, no gem is expected with confidence, and a record-only verdict is disclosed as possible |
-| Nit 1 | **§3 table:** lines 2–8 use the origin-label rule. Line 7 applies it to the law class, with per-value labels as diagnostics |
-| Nit 2 | **§3, origin-label rule:** "PROVED" for C1b is defined. It means a ready resource supplied by an IL-1 law selected on `main`, with P ACHIEVED in a RECFORM result that is accepted and on `main`. C1b is a law-level part, so it needs no executing producer. "PROVED at law level" is removed |
-| Nit 3 | **§6:** the per-part dependency edges are fixed now in a table. Rule (a) counts transitive dependents over that table, and excludes parts closed on the anchor by a proved negative, which are Layer-0 under §A.29. Rule (b)'s order now includes PENDING-RF and UNDECIDED. The obligation is routed to its owner Issue. **§8:** the expected obligation is disclosed |
-| Nit 4 | **§9, Stage 1, step 2:** a new precondition confirms K3's orbit-reachability fallback under Lange–McKenzie–Tapp |
-| Nit 5 | **K8:** Theorem L is cited as [W] (a written proof, reviewed, not kernel-checked) and is not used for the known answer |
+| D (where the program lives) | **§2.3, new class PROG.** A program is a configuration of a declared program region. It is independent of `x` and generated uniformly from `n` (and from `C_n` for TF-C) by a fixed classical map. It is placed by an ENC-type map, it is charged in C6 (new ledger row "program", §2.4), it is distinct from target-prepared readiness (IS-3), and it lies outside PRE. For a model whose postulates execute a per-task schedule (K1, K5), that schedule is the program. **§2.2:** IS-2 and IS-3 exclude the program region from the background and target-preparation clauses. **PRE** now refers to computation outside ENC, PROG, RD and FF, and the task-family clause (§2.3), headline line 1 (§6), K1 and §8 now read "within ENC, PROG, RD and FF" |
+| D (re-check K2) | **K2:** the CA program for `C_n` is placed under PROG, so TF-C is reached with the program charged in C6. The known answer is unchanged, and K2 is consistent with IS-2 |
+| D (re-check K8) | **K8:** the program region, like the background, is independent of `x`. Since φ is linear, it contributes only to the constant term, so the affine argument holds with or without a program. The known answer is unchanged |
+| Nit 1 | **§8:** "Expected productivity: expected record-only" replaces "no gem with confidence" |
+| Nit 2 | **§6 rule (a):** C2-ops on M-lin is "closed by K8 within ENC, PROG, RD and FF" |
+| Owner: expected record-only | **§8,** as nit 1 |
+| Owner: established obstruction against unresolved mechanism | **§8, new paragraph.** C2-ops on M-lin is the established obstruction (K8; Theorem L [W]), printed "closed on the anchor". C1b, C3-set, C4-exec, and C2-ops outside A5, are unresolved physical mechanisms, printed as unresolved, with no impossibility stated |
+| Owner: consolidation after acceptance | **§9 Stage 0:** after acceptance, findings are consolidated without consuming an execution lane, and substantive execution is deferred until new evidence makes it productive. The owner's text is quoted |
 
-**Other edits.**
-- **§9:** Stage 0 reviews rev 2.
-- **§10:** no plan revision beyond rev 2 without a recorded owner decision.
-- **§14:** checkpoints added for the fixed classes, the gem exclusion, the IS-1 phrase and the PRE charge.
-- **The RECFORM dependency stays one-way (§3).**
+**Bookkeeping.**
+- **Plan:** title and revision line updated; Stage 0 reviews rev 3; the review budget refers to rev 3; the §14 fixed-classes checkpoint includes PROG.
+- **EVIDENCE:** only the title and revision line change; there are no evidence changes.
