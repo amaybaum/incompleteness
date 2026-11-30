@@ -20,7 +20,7 @@ Consequence, PLAN §2, rule 3(a), verbatim: "P8⁺ is rejected. Diffusivity of `
 
 **Scope.**
 - The refuted statement is P8⁺ as fixed in PLAN §1, for `F` and every power. By Lemma S it covers every lexicographic order built from any order and any signs of the coordinates.
-- It does not cover a proof of diffusivity through Proposition 8's mechanism that chooses `u₀ ∈ U` by another rule (§6.4).
+- It does not cover a proof of diffusivity through Proposition 8's mechanism that chooses `u₀ ∈ U` by another rule (§6.4). Any corner or orthant rule inherits Lemma Dg and the mod 4 corollary, since `E⁺` lies in the closed positive orthant, so such a route needs `K ≡ 0 (mod 4)` [PD].
 
 ## 1. Controls (run first)
 
@@ -266,6 +266,7 @@ The verdict is REFUTED-P8⁺, with the rule 3(a) consequence quoted in §0.
 - A rule that picks `u₀` differently for each `U` (for example, an extreme point of `U` in a direction depending on `U`) gives a different sufficient condition. Theorem R⁺ does not decide it.
 - Theorem R⁺ and Theorem R exclude every `u₀` for which `U − u₀` contains `E`, or an image `γV_R` under a signed permutation. Such an image needs two-sided offsets `e_a ± e_b` along both axes other than a distinguished one.
 - For a corner point of a box `U` (the offsets lie in a closed orthant), `U − u₀` contains no such set. Whether a corner-type rule satisfies Proposition 8's mechanism is open [C: not examined]. It is recorded here as an open question, not as a claim.
+- Two facts bear on it. `E⁺` lies in the closed positive orthant, so any `V ⊇ E⁺` produced by a corner or orthant rule inherits Lemma Dg and the mod 4 corollary: such a route has no separating site at `N ≢ 0 (mod 4)` and needs `K ≡ 0 (mod 4)` [PD]. It is not established that every finite `U` has a `u₀` with `U − u₀` in a closed orthant; that is part of the open question [C]. Neither fact shows that the route works.
 
 ### 6.5 §A.31 classification
 
@@ -283,7 +284,7 @@ Empty. No DIFFUSIVE-DIRECT, NON-DIFFUSIVE, NON-HAAR-LIMIT-POINTS or OTHER result
 
 ## 8. Computation and E-ENUM
 
-None was run. E-ENUM was not needed: the work did not stall at a combinatorial obstacle, and the refutation is a paper derivation. E-ENUM stays unauthorized.
+None was run. One bounded enumeration was attempted as a disclosed cross-check; the permission system refused it, it did not run, and nothing here rests on it. E-ENUM was not needed: the work did not stall at a combinatorial obstacle, and the refutation is a paper derivation. E-ENUM stays unauthorized.
 
 ## 9. What this report does not establish
 
