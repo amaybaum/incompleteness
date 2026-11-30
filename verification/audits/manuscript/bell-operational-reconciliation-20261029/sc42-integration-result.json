@@ -7508,6 +7508,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Framework status.** Partially addressed, partially outside..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Why this equivalence class rather than another.* The framew..."
     },
     {
