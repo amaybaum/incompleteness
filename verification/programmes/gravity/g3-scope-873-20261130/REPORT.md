@@ -38,8 +38,15 @@
   QFT and GR content is labelled [O] or [stmt] and is never a native OI prediction. No computation was
   run.
 - **Staging (I16, I18).** The Header and sections 1–3 (source confirmations, controls, target
-  statements and their alternatives) contain no classification of any route and are committed before
-  sections 4–9.
+  statements and their alternatives) contain no classification of any route and were committed before
+  sections 4–9: stage 1 at `6b2cdf02` (2026-11-30T14:27:59Z), stage 2 at `12ed4652`
+  (2026-11-30T14:28:06Z). I16's frozen checkpoint, commit order, is met; the two commits are seconds
+  apart, so the checkpoint shows order only. I18 is not met in form: the Li04, F07 and PP14
+  confirmations of §1 and their first uses (§2 C-PRED and C-REL, §4 R-A) are in the same commit,
+  `6b2cdf02`. The requirement was established directly by the independent result review, which
+  confirmed Li04 eq. (28) and (29) and both F07 quotations from the source text. Replacing the failed
+  checkpoint by that direct check needs the owner's approval (AGENTS.md §A.41); the failed checkpoint
+  is kept as stated here.
 
 ## 1. Source-text confirmations (I18)
 
@@ -62,10 +69,10 @@ Each control is evaluated on the classifier of PLAN.md §2 as frozen.
 |---|---|---|---|
 | C-OFF | No criterion from the data the two completions of GR:354 share selects one; in a Clausius route ρ_C g_μν drops out of T_μν k^μ k^ν; E8's construction does not meet G3-a | The shared data (substratum, partition, reduced transition law, fixed-basis representation, calibration) enter no criterion of §2 that distinguishes the completions; E1 [K] makes every transition statistic C-blind. g_μν k^μ k^ν = 0 for null k [EA]. E8 holds T^ref and Λ_* as inputs (E8 [P-rec]), so it meets the difference clause only and fails G3-a by PLAN.md §1 | GREEN |
 | C-UNIV | Representability is universal; thermality is not | Q_fb representability holds for every finite law (E4, Main:16–:18, :562–:566); the classifier treats it as common to all finite laws (R5). The two-gap family of GR:76 is OI-realizable and nonthermal, so H-balance and H-slope are not common; the classifier treats them as non-universal | GREEN |
-| C-REF | (i) REFORMULATION (R1); (ii) REFORMULATION (R3); (iii) REFORMULATION (R4) | (i) SM:160 with η = σ/ε² and OI's T yields G_μν + Λg_μν = 8πG T_μν[1 + O(ε²κ²/c⁴)] with Λ undetermined and G fixed only through ε = 2√σ l_p, which uses the calibration: Einstein's equation with the same free constants, R1. (ii) ρ_s = ρ_crit at every H (E11) uses the Friedmann scale as input: R3. (iii) GR:380's counterfamily admits arbitrary B, so the variation family leaves any band: R4 | GREEN (none classed PREDICTIVE) |
+| C-REF | (i) REFORMULATION (R1); (ii) REFORMULATION (R3); (iii) REFORMULATION (R4) | (i) SM:160 with η = σ/ε² and OI's T yields, conditional on SM:160's hypotheses, G_μν + Λg_μν = 8πG T_μν[1 + O(ε²κ²/c⁴)] with Λ undetermined and G fixed only through ε = 2√σ l_p, which uses the calibration: Einstein's equation with the same free constants, R1. (ii) ρ_s = ρ_crit at every H (E11) uses the Friedmann scale as input: R3. (iii) GR:380's counterfamily admits arbitrary B, so the variation family leaves any band: R4 | GREEN (none classed PREDICTIVE) |
 | C-PRED | c = 1: passes the form criteria P1–P4 in its given family; c free: P3 fails | c = 1, event horizon, Ω⁰_Λ class E: Q_out = w(z) by eq. (28) (P1); w is not a premise and is not an identity at every H (P2); the given family is the single member c = 1 (P3 passes in form); a band at the precision Li04 states, "only the first two digits are effective" (P4). c free: w₀ = −1/3 − (2/(3c))√Ω⁰_Λ ranges over (−∞, −1/3) as c ranges over (0, ∞), so every finite band is left: P3 fails | GREEN. The general-c form is confirmed (§1); the fallback was not needed |
-| C-REL | Configuration-dependent interaction energy is not removed with a common offset and carries mass–energy | F07 (source text) and R05 (abstract) | GREEN: the per-route criterion of P5 flags any T_r that removes configuration-dependent zero-point differences |
-| C-NEWT | The Newtonian limit at OI's own G is consistency | GR:699–:701 ("not a new prediction") | GREEN: the Newtonian limit is not in 𝓠 and is not counted as a Q_out |
+| C-REL | Configuration-dependent interaction energy is not removed with a common offset and carries mass–energy | F07 (source text) and R05 (abstract). Probes, classified on paper: (a) a T_r whose source subtracts every zero-point contribution, the plate-separation-dependent E_c of F07 included: P5's C-REL criterion fails, so the classifier flags it; (b) a T_r whose source subtracts only the common term F07 omits and retains E_c = −π²ħc/(720a³) per unit area, with inertial and gravitational mass E_c/c²: the criterion holds and it is not flagged; (c) a T_r with a uniform source only, as B2′ (§4): flagged | GREEN: (a) flagged, (b) not flagged, (c) flagged, as the known answer requires |
+| C-NEWT | The Newtonian limit at OI's own G is consistency | GR:699–:701 ("not a new prediction"). Probe, classified on paper: a T_r whose only output is a = GM/r² and the Poisson equation at the framework's G (GR:699): the Newtonian limit is not a member of 𝓠 and its G is fixed through ε = 2√σ l_p (calibration), so P1 fails and the classifier counts no Q_out; the C-NEWT criterion of P5 fails for it | GREEN: the probe is not counted as a Q_out |
 
 No control failed or was vacuous. Rule 1 (VOID) does not fire.
 
@@ -126,21 +133,30 @@ the fluctuation amplitude set by the uncertainty of the 4-volume in the emergent
 For each route: premise and vocabulary ledger (I5, I6), conjectured properties kept apart from the
 construction rule (I19), strip flag, R1–R5, P1–P5, and the E3-C and E3-S columns.
 
+**Earliest import.** The earliest import is the first 𝓘 item met along the route's chain from native
+objects to the curvature response; an 𝓘 item that enters only after the response is stated, in
+converting its output to other units, is listed in the ledger and is not earliest. In R-E and R-F the
+𝓘2 of ε = 2√σ l_p enters only in converting the 4-volume or N to Planck units, after the unimodular
+step (𝓘1) has related Λ to the 4-volume; 𝓘1 is therefore earliest for both.
+
 ### R-A
 
 **Node A1 (decided on paper).** Can η and the Unruh temperature be fixed without 𝓘2? η = σ/ε² with
-ε² = A/N_modes (GR:98) is a count definition: it contains the boundary count (H-count, a hypothesis,
-GR:58) and the supplied area, and no first law; σ is not fixed by the count (GR:98). τ_K = 2πc/κ
-contains no first law. The first law enters only through β_E, T_cl and the calibration ħ = τ_K/β_E
-(GR:78), which T_A does not use when ħ is taken as measured (class E). Answer: yes, conditional on
-H-count, the lattice Bisognano–Wichmann hypothesis and H-Hawking. The 𝓘2 that PLAN.md's §1 table
+ε² = A/N_modes (GR:98) is a count definition: it contains the one-mode-per-area counting hypothesis at
+a positive counting scale (GR:90, :98, :589) and the supplied area, and no first law; σ is not fixed by
+the count (GR:98). T_A does not use H-count (GR:58), whose clause "the shell energy E being the energy
+of the horizon first law" makes it an 𝓘2 item: H-count fixes the energy dependence of the hidden-sector
+entropy, which T_A does not need, while η needs only the count per area. τ_K = 2πc/κ contains no first
+law. The first law enters only through β_E, T_cl and the calibration ħ = τ_K/β_E (GR:78), which T_A
+does not use when ħ is taken as measured (class E). Answer: yes, conditional on the counting
+hypothesis, the lattice Bisognano–Wichmann hypothesis and H-Hawking. The 𝓘2 that PLAN.md's §1 table
 attaches to ε belongs to ε's relation to l_p (ε = 2√σ l_p), not to its definition. [EA-here, by reading
 the definitions]
 
 | Premise or item | Source | Layer and status | 𝓘 inside |
 |---|---|---|---|
 | Proportional entropy law δS = η δA | SM:160 | Open over ℤ/qℤ: only I(V;V^c) ≤ \|∂V\| log₂ q is proved | Unestablished hypothesis of Jacobson's implication: 𝓘1 |
-| η = σ/ε², ε² = A/N_modes | GR:98; H-count GR:58 | [P-main], conditional on H-count, a hypothesis motivated by holographic bounds (SM:46, GR:589); σ free | None in the definition |
+| η = σ/ε², ε² = A/N_modes | GR:90, :98, :589 | [P-main], conditional on the one-mode-per-area counting hypothesis, motivated by holographic bounds (GR:589); σ free. H-count (GR:58) and its first-law energy clause are not used | None in the definition |
 | Unruh temperature from lattice Bisognano–Wichmann; H-Hawking | SM:160; GR §8.5 | Open hypotheses | Unestablished hypotheses of the implication: 𝓘1 |
 | ħ | Measurement | [E] | None |
 | δQ = ∫T_μν k^μ dΣ^ν | SM:160 input (iii) | A definition given T_μν; T_μν not native (R-B) | Source supplied |
@@ -156,9 +172,9 @@ the definitions]
 - *R/P.* R1 holds. The conclusion is Einstein's equation with Λ an undetermined integration constant:
   g_μν k^μ k^ν = 0 removes any term proportional to g_μν from the null Clausius relation, and with the
   Bianchi identity and ∇^μT_μν = 0 the remainder is a constant [EA-here]. G is fixed only through the
-  calibration relation. These are the free constants of J95. P1 fails (no Q_out ∈ 𝓠); G3-a holds at
-  the cost of a free Λ, and by P2's N5 clause decoupling alone is not a prediction (I11).
-  **REFORMULATION.**
+  calibration relation. These are the free constants of J95. P1 fails (no Q_out ∈ 𝓠); G3-a would hold,
+  conditional on T_A, at the cost of a free Λ, and by P2's N5 clause decoupling alone is not a
+  prediction (I11). **REFORMULATION.**
 - *Steelman.* A1′ (J16, abstract level): Einstein's equation with free Λ for conformal fields at first
   order, modulo a conjecture for nonconformal fields with which CGM16 report holographic results in
   conflict; the emergent sector contains massive fields; the vacuum state belongs to a supplied field
@@ -166,11 +182,14 @@ the definitions]
   hypothesis). A2′ (CosMIn, source text): the postulate CosMIn = 4π is an imported numerical factor
   (𝓘4, R2); the value of ρ_Λ also needs ρ_inf, which PP14 expect from high-energy models; the
   shift-invariant field equations are 𝓘1; strip IMPORT-DEPENDENT. No cosmic-information postulate,
-  unimodular or sequestering construction occurs in `papers/` or `book/` at the pin (corpus search).
-  Both alternatives are negative. T_A has fewer imports than A2′, and no form has a native Q_out.
-- *E3.* Insensitive under E3-C and E3-S: T_A uses the boundary count of H-count, which `main` takes
-  from the counting hypothesis, not from E3 (GR:589, SM:46; ch07:61 bars the bounds as a premise of the
-  count). The 10^122 reading of GR:364 is not used by T_A.
+  unimodular or sequestering construction occurs in `papers/` or `book/` at the pin (corpus search);
+  Introduction.md:161 names trace-free Einstein equations and vacuum-energy sequestering as "related
+  approaches", not as constructions of the framework. Both alternatives are negative. T_A has fewer
+  imports than A2′, and no form has a native Q_out.
+- *E3.* Insensitive under E3-C and E3-S: T_A uses the one-mode-per-area counting hypothesis, which
+  `main` motivates by the bounds and does not take from E3 (GR:589; ch07:61 bars the bounds as a premise
+  of the count). H-count's first-law clause is not used. The 10^122 reading of GR:364 is not used by
+  T_A.
 - *P5 criteria.* C-OFF: the full source is C-independent only because Λ is free; T_A names no native
   data beyond the shared data that fixes the reference. C-REL: configuration differences are kept in
   T_μν. C-NEWT: not counted.
@@ -199,10 +218,12 @@ conjectured properties; it follows from the rule if E exists.
   earliest import 𝓘1. The source step is also named: a native conserved local energy for the published
   rule outside the tested classes (a computation) or a rule change (a Layer-0 posit), both outside
   scope.
-- *R/P.* R1 holds: with the reference free modulo λ, the conclusion is Einstein's equation with Λ_* a
-  free constant, as in E8. R4 holds for Λ_* to the extent that the λN term enters the source
-  uniformly, which the premises allow. P1 for G3-b fails without a further selection of the zero.
-  **REFORMULATION.**
+- *R/P.* No R criterion is settled. R1 and R4 would hold if the λN term entered the covariant source
+  as a multiple of g_μν, leaving Λ_* free as in E8; that is not established, and neither is the
+  existence of a native conserved E outside the tested classes. P1 for G3-b is not settled for the same
+  reason. **UNDECIDED**; the step: whether a nontrivial conserved local real E exists for the published
+  rule outside the tested classes (a computation) or through a rule change (a Layer-0 posit), and how
+  its λN freedom enters the covariant source. Both lie outside scope.
 - *Steelman.* B1′ (E8): supplied tensors and a reference fixed by fiat meet the difference clause only
   (C-OFF): R1, IMPORT-DEPENDENT (𝓘1). B2′ (λN source): the only conserved additive quantity in the
   tested classes is common to every rule on the lattice, so R5 holds; as a uniform density it carries
@@ -274,7 +295,12 @@ rule:* as in §3.
   condition included, so the variation family leaves any band. **REFORMULATION.**
 - *Steelman.* E1′ (KP14): R4, IMPORT-DEPENDENT (𝓘1). E2′ (EvEMU11): R1, IMPORT-DEPENDENT (𝓘1). Both
   are negative.
-- *E3.* Insensitive: the 4-volume functional is not a state count.
+- *E3.* E3-S: insensitive; whether E3-S restricts any configuration needs an admissibility criterion
+  or probability law, which decision N records as open. E3-C: the quantity is affected. Under E3-C,
+  ln|C_V × C_B| = (sites)·ln q ≤ A/4 bounds the site count and the configuration count, and so the
+  recurrence period entering the 4-volume of T_E, in unresolved conflict with ln|C_V| ∼ 10^183 (E17,
+  decision N). The strip flag and class do not change: they rest on 𝓘1 and on R1 and R4, whatever the
+  count.
 
 ### R-F
 
@@ -296,19 +322,22 @@ rule:* as in §3.
   REFORMULATION, IMPORT-DEPENDENT. F2′: the uncertainty of the 4-volume in the emergent description is
   not defined on `main`; the step is outside scope: class UNDECIDED, strip IMPORT-DEPENDENT (𝓘1). No
   alternative is positive.
-- *E3.* Insensitive: N counts site updates in a cone, not configurations, under either reading; E3
-  supplies no count entering N in T_F, F1′ or F2′.
+- *E3.* E3-S: insensitive, as for R-E. E3-C: the quantity is affected. Under E3-C,
+  ln|C_V × C_B| = (sites)·ln q ≤ A/4 bounds the number of sites of the visible and boundary sectors,
+  and with it the site factor of N in T_F and N_modes in F1′, in unresolved conflict with
+  ln|C_V| ∼ 10^183 (E17, decision N). The strip flag and class do not change: they rest on 𝓘1 and on
+  R3 and R4 with a free coefficient, whatever the count.
 
 ## 5. Route table
 
 | Route | Strip flag | Earliest import | Class | Criterion | E3-C | E3-S |
 |---|---|---|---|---|---|---|
 | R-A | IMPORT-DEPENDENT | 𝓘1 (proportional entropy law over ℤ/qℤ; lattice Bisognano–Wichmann; H-Hawking) | REFORMULATION | R1 | Insensitive | Insensitive |
-| R-B | IMPORT-DEPENDENT | 𝓘1 (response G_μν) | REFORMULATION | R1, R4 | Insensitive | Insensitive |
+| R-B | IMPORT-DEPENDENT | 𝓘1 (response G_μν) | UNDECIDED | Step named (§4 R-B) | Insensitive | Insensitive |
 | R-C | IMPORT-DEPENDENT | 𝓘3 (supplied de Sitter background) | NON-PREDICTIVE | P1 fails | Insensitive | Insensitive |
 | R-D | IMPORT-DEPENDENT | 𝓘2 (T_cl) | REFORMULATION | R3 | Insensitive | Insensitive |
-| R-E | IMPORT-DEPENDENT | 𝓘1 (unimodular constraint) | REFORMULATION | R1, R4 | Insensitive | Insensitive |
-| R-F | IMPORT-DEPENDENT | 𝓘1 (unimodular conjugacy) | REFORMULATION | R3, R4 | Insensitive | Insensitive |
+| R-E | IMPORT-DEPENDENT | 𝓘1 (unimodular constraint) | REFORMULATION | R1, R4 | Recurrence period bounded; labels unchanged | Insensitive |
+| R-F | IMPORT-DEPENDENT | 𝓘1 (unimodular conjugacy) | REFORMULATION | R3, R4 | Site factor of N bounded; labels unchanged | Insensitive |
 
 Every recorded alternative is negative (§4). One alternative, F2′, has class UNDECIDED with strip flag
 IMPORT-DEPENDENT. The E3 columns above replace the hypothesis cells of PLAN.md §3 (I4).
@@ -335,8 +364,10 @@ No branch was favourable to the framework, so the TARGET-STATED pressure test di
 labels were checked for the opposite error, an import counted where a native object exists:
 - R-A: node A1 removes 𝓘2 from η and τ_K; the remaining imports are hypotheses that SM:160 itself
   lists as open, not definitions read uncharitably.
-- R-B: the strip flag rests on the response law, not on the missing source; with a native source the
-  flag would remain IMPORT-DEPENDENT unless the response law were native.
+- R-B: the strip flag rests on the response law, not on the missing source, and the class is left
+  UNDECIDED rather than REFORMULATION because R1 and R4 depend on the unsettled covariant form of the
+  λN term; with a native source the flag would remain IMPORT-DEPENDENT unless the response law were
+  native.
 - R-F: the magnitude argument uses dimensions only; the ADGS04 coefficient (background) is not used.
 
 ## 8. Productivity test (§A.31, applied verbatim, I22)
@@ -345,23 +376,27 @@ labels were checked for the opposite error, an import counted where a native obj
 - (ii) An earliest-import map in which at least one route's earliest import, or a definition-level
   import, is not already stated in E8–E11, N1–N4 or the §1 vocabulary table: **met.** R-A's earliest
   import is 𝓘1, through the unestablished hypotheses of the Jacobson step, and not 𝓘2 as N2
-  anticipated; ε's definition carries no 𝓘2 (node A1). R-E's and R-F's earliest import, 𝓘1 at the
-  unimodular step, is likewise outside those items. Limitation: SM:160 already lists R-A's conditions
-  on `main`, so the result is new relative to the listed plan items, not to the corpus.
+  anticipated: ε's definition (GR:98) and the counting hypothesis carry no 𝓘2, and T_A does not use
+  H-count's first-law clause (node A1). Limitation: SM:160 already lists R-A's conditions on `main`, and
+  GR:98 itself states that "σ enters only the relation between ε and l_p"; nothing new reaches the
+  corpus and nothing propagates. The gem is a correction of PLAN.md's own §1 row for ε only.
 - (iii) A route classed differently from what N1–N4 imply: no. The classes match the disclosed
-  expectation; R-A's import differs in kind, not its class.
+  expectation, which allowed UNDECIDED for R-B at the native stress map; R-A's import differs in kind,
+  not its class.
 - (iv) A hidden assumption exposed in an existing statement on `main`: no. No statement on `main`
   asserts that a native conserved source fixes the reference (GR:342 and :354 leave the reference
   open).
 
-**Gem**, by item (ii), narrow in the sense stated.
+**Gem**, by item (ii), limited to the correction of the plan's §1 row stated above.
 
 **§A.31 output classification.**
 - Node A1 (the circularity of R-A lies in the calibration, not in η or τ_K): ELABORATING.
 - The energy-zero freedom of native conserved quantities (λN): ELABORATING, with an assumption-watch
   marker. Any G3-b route that fixes the reference through a native conserved energy needs a selection
   of the zero beyond conservation and additivity, which would be a posit judged under §A.29.
-- No route's class depends on the E3 reading at the pin: CONFIRMING.
+- No route's strip flag or class depends on the E3 reading at the pin; under E3-C the site and
+  configuration counts entering R-E and R-F are bounded, in unresolved conflict with ln|C_V|, without
+  changing their labels: CONFIRMING.
 - F07 fixes its reference by assertion, so the C-REL benchmark tests the difference clause only:
   CONFIRMING.
 
@@ -373,13 +408,14 @@ No NEW finding.
 |---|---|---|
 | #873 c.7280724333; #914 c.7280723092, c.7280802292, c.7280910024; PR #1663 c.7281182338 | Authority, concurrency, acceptance | Provenance of authority, quoted with author and time |
 | #1245 c.7276768866 (decision N) | Named condition | Provenance of an owner status decision |
+| #1477 (A1 retirement) | R-E's ledger: A1 is retired and not reintroduced | Provenance; the retirement's deletion record is on `main` at `verification/audits/foundations/a1exit-deletion-20261121/` |
 | Li04, F07 and PP14 (source text), and the other literature of EVIDENCE.md §5 | Controls and steelman | [O], not adopted |
 
 Stop condition: every route has its two labels under both readings, the steelman is recorded, and §6
 and the productivity test are applied. No route was extended beyond its T_r and alternatives, and no
 T_r was proved. No step needed a new posit, a computation, E3-VOL content or a manuscript change to
-reach its label; the steps named as outside scope (R-B's native conserved energy, F2′) are recorded
-where they arise.
+reach its label; the steps named as outside scope (R-B's native conserved energy and the covariant form
+of its λN freedom, which leave R-B's class UNDECIDED; F2′) are recorded where they arise.
 
 **Findings for separate owner decisions (none edited).**
 - PLAN.md §1's row for ε attributes 𝓘2 to its definition; by GR:98 the 𝓘2 lies in ε = 2√σ l_p, not
