@@ -76,6 +76,6 @@ Claim A (prior-uniform approximate analogue under full support) is refuted for e
 | D2 | propagation of `λ⊗λ`-equivalence under nonsingular copy-form fibres: new to the corpus, elementary; its conclusion via the joint law is the standard fact [O] |
 | D3 | new to the corpus (instance verification on `ℤ^d`; R1-INF Lemma 1 is context) |
 | D4 | new to the corpus; not found externally as stated (elementary) |
-| D5 | standard external consequences of independence [O]; finite bounds prior corpus |
+| D5 | finite bounds and their proofs prior corpus (A′); extension to infinite carriers new to the corpus, elementary; only [O] citation: the chain rule for mutual information |
 
-**Not found in either search.** P2-G's exact claim for standard Borel or infinite-lattice copy-form carriers; the H-ac condition; the statement that topological full support does not suffice. "New" means only "not found in the searched record".
+**Not found in either search.** P2-G's exact claim for standard Borel or infinite-lattice copy-form carriers; the H-ac condition; the statement that topological full support does not suffice; A′ on infinite lattices. "New" means only "not found in the searched record".
