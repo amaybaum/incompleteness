@@ -48,9 +48,9 @@ confers no protection, and "the framework needs this to be true" is never an arg
   investigate their necessity, sufficiency, derivability and eliminability. Each introduced
   assumption is a named hypothesis with a stated status, subject to the Layer-0 test above where it
   alters the substratum. Never present an assumed result as an independently derived result. This
-  complements the rules above and replaces none of them; it governs research units authorized after
-  its adoption, and leaves existing authorizations and preregistrations unchanged. (Adopted
-  2026-11-30 by owner decision, `amaybaum`.)
+  complements the rules above and replaces no other rule of this file; it governs research units
+  authorized after its adoption, and leaves existing authorizations and preregistrations unchanged.
+  (Adopted 2026-11-30 by owner decision, `amaybaum`.)
 
 **OI's research target (a hypothesis, not a premise or a result).** OI tests whether quantum
 mechanics is the effective description an embedded observer obtains through finite measurements
