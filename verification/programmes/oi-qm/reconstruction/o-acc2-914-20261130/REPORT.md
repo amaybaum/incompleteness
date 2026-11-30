@@ -236,7 +236,7 @@ So natprep-1's own reading would classify the probe as special by U2.
    - Its parameters are free, and the uniform point is null.
    - It fails 𝒬, and it is FINE-TUNED under the weakest full-support noise, whose only stationary law is Haar. This ground is not special to the probe: by T4 every non-Haar law in `Inv` is FINE-TUNED under N.
 3. **The correlations are statistical only.**
-   - Every interior member forbids exact previous-slice-addressed records (G2) and exact two-tick Borel current-slice recovery (G3).
+   - Every interior member admits no exact previous-slice-addressed recovery (¬VR-exact, G2) and no exact two-tick Borel current-slice recovery (G3).
    - Among the laws examined here, VR-exact holds only at the excluded endpoint (C4) and on target-selected laws (C3, C6). VR-exact is law-level recoverability, not a physical record.
 4. **The scope is `d = 1`.** Whether the rule has nontrivial conserved additive densities for `d ≥ 2` is not determined (R1-INF, open).
 5. **A3 remains open.** If its Cesàro limits have dependent slices, they carry VR-stat (S1⇒) and could make line 3 fire, subject to 𝒬's tuning test. Nothing here bears on which case holds.
