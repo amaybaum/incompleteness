@@ -39,7 +39,7 @@ The full review texts, from plan rev0 to the result review, are kept in [REVIEWS
 | Claim or obligation | Current evidence | Accountable issue | Evidence that would close the gap |
 | --- | --- | --- | --- |
 | The controls, AV-H, AV-C, the Q-SEL cells, Q-NULL and the four NEW findings | Hand algebra and published theorems confirmed against text, with independent model review. Independent mathematical verification beyond model review is outstanding for established-claim use. | [#1217][issue] | A retained independent non-model proof check, or a reviewed kernel formalization of the exact statements. |
-| Cells reused from AOP-KIN; LIN and the §5.1 instability from A5-PHYS | Support off `main` (see the trace). | [#914][i914], [#1049][i1049] | Their accepted records on `main` no later than this record, with K-REUSE re-run if AOP-KIN lands with changes. |
+| Cells reused from AOP-KIN; LIN and the §5.1 instability from A5-PHYS | Support on `main` (see the trace), at the standing those records state: independent mathematical verification beyond model review is outstanding for established-claim use. | [#914][i914], [#1049][i1049] | As those records' remediation plans state. K-REUSE needs no re-run, since AOP-KIN landed unchanged. |
 | Physical availability in OI of CX-EOBS (Q4 NOT-SUPPLIED) and CX-COMP (Q4 OPEN) | Open at Λ-C. | [#1217][issue] | Separately authorized work; lead L-3 bears on it (#914 rows 6, 8, 9). |
 | CX-PHASE's Q1 reading; CX-COMP's full-class cells for spin factors and polytopes; general GPTs beyond BMU-1 to BMU-3 | Undetermined or untested; the first match is unchanged either way. | [#1217][issue] | Separately authorized work. |
 | The null-mode obstruction on OI's lift (COMPLEX-CARRIER-1 Proposition 3) | Stands; no candidate removes or handles it. | [#1217][issue] | Separately authorized work. |
@@ -48,19 +48,19 @@ The open obligations keep their own gates, and investigating them needs separate
 
 ## Dependency trace (§A.42 item 8)
 
-The drafting snapshot is `dac20314b45e5470e736f2ffa21fc9207cc31bb3`; the branch head merges `main` at `c862eb5ab9eee181c66e95562766f3c452482cfd`.
+The drafting snapshot is `dac20314b45e5470e736f2ffa21fc9207cc31bb3`; the branch head merges `main` at `76fe81dd60bdc7a6e7f8fb92a686c03b057d84fb`.
 
 | Reference | Claim it accompanies | Landing classification |
 | --- | --- | --- |
 | COMPLEX-CARRIER-1 REPORT-r2 | Q-AV inputs, Λ-L cells, Q-NULL, K-OSC and K-NULL | Support on `main`; partially verified, model-reviewed. |
-| AOP-KIN r1 at `442fca84dbba22b142744d4e9301a6b4c3053b93` (PR #1678, open) | Reused scheme and scores: PK-LOC, PK-CONT, PK-SYM, FP-1 to FP-5, CP-SUBS, the I-1 list, E-NET; K-IMP cases IMPORT+ and FIELD−; the eligibility of both selecting sets | **Support off `main`: a gap** (REPORT §14). |
-| A5-PHYS rev1.1 at `5990f8fa27616e2d2675bfdc1553d502354bcbe7` (no pull request) | LIN status on Λ-L cells; §5.1 instability (CX-OSC Q3) | **Support off `main`: a gap** (REPORT §14). |
+| AOP-KIN r1 at `442fca84dbba22b142744d4e9301a6b4c3053b93` (PR #1678) | Reused scheme and scores: PK-LOC, PK-CONT, PK-SYM, FP-1 to FP-5, CP-SUBS, the I-1 list, E-NET; K-IMP cases IMPORT+ and FIELD−; the eligibility of both selecting sets | Support on `main`, landed by merge `bd7345afef55ce1c358689b2eab59a8e8315c9b1` (#1678). Its EVIDENCE.md, PLAN.md and REPORT.md on `main` are identical to those at `442fca84`; the landing adds only PRESERVATION.md and REVIEWS.md. |
+| A5-PHYS rev1.1 at `5990f8fa27616e2d2675bfdc1553d502354bcbe7` (PR #1690) | LIN status on Λ-L cells; §5.1 instability (CX-OSC Q3) | Support on `main`, landed by merge `8d9499a2d54fdf01f966b7bc98b887e5404402bf` (#1690). Its EVIDENCE.md, PLAN.md and REPORT.md on `main` are identical to those at `5990f8fa`; the landing adds only PRESERVATION.md and REVIEWS.md. |
 | arXiv:1403.4147v4; arXiv:1005.4870; arXiv:1606.09331 | CX-EOBS, co-premise scores, K-RLOC, the CX-COMP pressure test | External published support, confirmed as REPORT §§4 and 14 state. |
 | Plan, amendment and report at their own commits | Controls, cells, verdict and scope | Support carried by this normal merge. |
 | [Issue #1217][issue]; owner records on #914 | Authorization, A1, acceptance | Provenance of authority. |
 | [Draft PR #1683][pr] and its comments | Review history | Provenance of model review. The files are retained in Git. |
 
-The record's own landing dependency (PLAN OQ-6; REPORT Status) is that this unit "does not land before AOP-KIN's and A5-PHYS's accepted records are on `main`". Neither is on `main` at `c862eb5a`. This pull request lands only after both have landed, or after the cells that use them are narrowed by a reviewed correction.
+The record's own landing dependency (PLAN OQ-6; REPORT Status) is that this unit "does not land before AOP-KIN's and A5-PHYS's accepted records are on `main`". Both are on `main` at `455796cd6495a6fe5b539d3acd51a4d436d32f20`, through merges `bd7345af` (#1678) and `8d9499a2` (#1690), with their accepted files unchanged, so this dependency is met.
 
 ## Owner decisions
 
