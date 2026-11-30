@@ -16,15 +16,19 @@
   - Exact computation with the standard library (`ck2_probe.py`, `ck3_probe.py`; the replays of the
     `continuous-substates/` probes on `main`), reproduced by the coordinator.
   - No Lean.
-  - The independent result review is pending. Nothing here is established on `main` in the sense of §A.46 item 1
-    until that review and a separate landing decision.
+  - Independent result review: ACCEPT-WITH-NITS at `074cb7db`. Nothing here is established on `main` in the sense
+    of §A.46 item 1 until a separate landing decision.
 - **Premises.** None adopted. A1 is not restored, and E3 and E3-ADM stay closed under decision N.
+- **Result review.** The independent result review of `074cb7db` returned ACCEPT-WITH-NITS. Only its wording
+  nits were applied here; no label, score or verdict changed.
 
 ## 1. Headline (labels from CK-4 §5)
 
-- H-DEC: PARTIAL, through a candidate-independent upward item.
+- H-DEC: PARTIAL, through an upward item whose proof uses only (D5)'s normalized product prior, neither H-DEC's
+  product dynamics nor invariance. No result of this unit needs H-DEC, and nothing is put forward for adoption
+  (§A.29).
 - H-HAAR-SHELL: REJECTED.
-- H-ACC: REJECTED.
+- H-ACC: REJECTED (criterion near-automatic for all-time consumers).
 - H-DEC + H-HAAR-SHELL: REJECTED.
 - COEXIST: unreachable within the bounded plan.
 
@@ -35,23 +39,23 @@
   - every F-invariant energy e = e_V∘π_V + E_B with E_B continuous on the B coordinates has constant e_V;
   - the only exception is when the visible cell evolves deterministically, with no hidden influence.
 
-  For the readouts computed it holds also for measurable E_B. The statement does not depend on the reference
-  measure.
+  For the readouts computed it holds also for square-integrable (or integrable) E_B; the L¹ case follows by
+  Riemann–Lebesgue. The statement does not depend on the reference measure.
 - **NG-p (exact computation with Lemma AV).** The same conclusion on Z_p, for p = 2, L = 3, 4, 5, and the listed
-  readouts and V/B splits, at every quotient depth.
+  readouts and V/B splits, at every quotient depth. The u0 + u0prev case is established with Θ-invariance required.
 - **Q-HC (decoupled branch, Σ-C): no with countermodel**, within 𝓔. The coupled branch (X-71 / C1) was not
   attempted.
 - **COR-132.** GR:132's statements that do not use H-BD hold for continuum per-site carriers, with:
   - a measurable finite readout of positive cell masses in place of (D4);
   - any fixed normalized product prior in place of (D5).
 
-  It does not need H-DEC.
+  Its proof uses only (D5)'s normalized product prior; it uses neither H-DEC's product dynamics nor invariance.
 - **HS-1 to HS-4.**
   - HS-1: motivated (Haar measure equals Liouville measure for the symplectic torus map).
   - HS-2 (0): no.
   - HS-2 (d): there is no member with a visible gap.
   - HS-3: none.
-  - HS-4: W1 suffices.
+  - HS-4: W1 with a product reference measure.
 - **K3.** I(X_V; X_{V^c}) = 0 for the members of 𝓔 that exist. This is trivial and is not an area law.
 - **Leakage.** Under Haar measure, the entropy of a k-bit readout of a continuum mode is k bits, unbounded in k. No
   candidate excludes this. H-ACC excludes cumulative leakage at each fixed horizon only.
@@ -68,11 +72,14 @@ The three quantities are kept distinct (#1014 c.7285847546):
     resolution: k bits at k-bit resolution, unbounded in k.
   - Finite boundary entropy therefore needs an extra condition: the accessible boundary degrees of freedom are read
     through finite partitions. No candidate supplies it.
-  - Relative to Haar measure the boundary entropy is finite, and only its energy slope would matter.
+  - As relative entropy of the shell law against Haar measure (B): on W-p, D(λ_E‖μ) = −ln μ(shell) is finite; on
+    W-R, level sets have Haar measure zero, so D(λ_E‖μ) = ∞.
 - **The slope route.** The decoupled boundary-count/shell-counting step behind GR:58's counting derivative (P7B
   items 1–2):
-  - cannot be transferred to continuum per-site wave carriers within 𝓔: NG-R for every L; NG-p in its scope. No
-    conserved additive energy with a visible gap coexists with hidden influence;
+  - cannot be transferred, in this scope: the free linear wave map; the class 𝓔 (e_V constant on cells, E_B
+    continuous or square-integrable and additive); two-cell readouts (NG-R covers any two-cell interval partition);
+    NG-p only within its listed scope. There, no conserved additive energy with a visible gap coexists with hidden
+    influence;
   - remains available only on finite alphabets, and there only conditionally on posited H2 and H4 (P7B, on
     `main`).
   - An energy class with sub-cell-resolved visible energy is untested (open).
@@ -108,5 +115,4 @@ The three quantities are kept distinct (#1014 c.7285847546):
 - **AW-E.** Whether the marker also holds for the exact mod-q rule bears on ENERGY-INV. It is recorded only.
 - **Owner question.** H-ACC's criterion was near-automatic. Should any future accessibility unit preregister a
   criterion that does not fire by construction on all-time consumers?
-- **Next step.** The independent result review, then the limited GRAV-PHYS addendum after acceptance (#873
-  c.7287260174).
+- **Next step.** The limited GRAV-PHYS addendum after acceptance (#873 c.7287260174).

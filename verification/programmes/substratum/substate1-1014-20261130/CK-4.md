@@ -15,6 +15,8 @@
   GRAV-PHYS through a limited addendum after SUBSTATE-1 is accepted." and "E3 remains closed under decision N." The
   addendum is not written here. RESULT.md §3 states the boundary-capacity result for it to consume.
 - **Writer.** Claude, as designated with the execution approval relayed by the coordinating session.
+- **Result review.** The independent result review of `074cb7db` returned ACCEPT-WITH-NITS. Only its wording
+  nits were applied here; no label, score or verdict changed.
 
 ## 1. Item 1: H-DEC's PARTIAL through row 26
 
@@ -33,8 +35,8 @@
   - H-DEC's frozen dossier (PLAN §4) lists exactly this consumer as its "Preserved results", so the upward move was
     preregistered for H-DEC, and the PARTIAL rule (PLAN §7) was applied as written. This is not a scoring error, and
     the label stands.
-  - The proof uses no clause of H-DEC: it holds for any fixed normalized product prior, coupled or not beyond the
-    cone. H-DEC is therefore not needed for row 26.
+  - The proof uses only (D5)'s normalized product prior; it uses neither H-DEC's product dynamics nor invariance.
+    It holds whether or not the dynamics couples beyond the cone. H-DEC is therefore not needed for row 26.
   - Under §A.29 this is an eliminability finding: the consumer survives in Σ-C without H-DEC. The PARTIAL label
     records that the item was proved in H-DEC's models. It does not record that H-DEC supplies the item.
 
@@ -98,9 +100,9 @@
   - The microcanonical identification is a symmetry argument with no observational source read first-hand. It stays
     "motivated", not "supported".
   - W-p has no Liouville analogue.
-- **HS-4 "W1 suffices".** The steps are re-run conditionally on an antecedent that fails in the instances tested.
-  The finding that the group operation is not used stands for the conditional steps. Verdict: holds, as an
-  assumption-reduction finding.
+- **HS-4 "W1 with a product reference measure".** The steps are re-run conditionally on an antecedent that fails
+  in the instances tested. The finding that the group operation is not used stands for the conditional steps.
+  Verdict: holds, as an assumption-reduction finding.
 
 ## 5. Final labels
 
@@ -108,8 +110,8 @@ No recorded scoring error was found. The CK-3 labels are final.
 
 | Candidate | Label | Qualification printed with it |
 |---|---|---|
-| H-DEC | PARTIAL | The upward item (row 26, COR-132) is proved in H-DEC's models but does not use H-DEC. H-DEC is not needed for it |
-| H-HAAR-SHELL | REJECTED (c), HS-4 = W1 | Q-HC: no with countermodel (NG-R; NG-p in scope); K3 = 0, trivial |
+| H-DEC | PARTIAL | The upward item (row 26, COR-132) is proved in H-DEC's models. Its proof uses only (D5)'s normalized product prior, neither H-DEC's product dynamics nor invariance. H-DEC is not needed for it |
+| H-HAAR-SHELL | REJECTED (c), HS-4 = W1 with a product reference measure | Q-HC: no with countermodel (NG-R; NG-p in scope); K3 = 0, trivial |
 | H-ACC | REJECTED | The criterion is near-automatic for all-time consumers |
 | H-DEC + H-HAAR-SHELL | REJECTED (member) | Q-HC: no with countermodel |
 
@@ -117,6 +119,7 @@ No recorded scoring error was found. The CK-3 labels are final.
 - Not VOID.
 - No E3-ADJ record. No GUARD-UNDETERMINED item.
 - Preferred survivor under the §4 ordering: H-DEC, the only candidate not rejected, with the qualification above.
+  No result of this unit needs H-DEC, and nothing is put forward for adoption (§A.29).
 - **#1009 residue (open):**
   - readouts and partitions beyond those tested;
   - interacting maps;
@@ -134,7 +137,7 @@ hidden assumption.
 | NG-R | NEW | It constrains the decoupled shell-counting route in continuum wave carriers, and exposes the hidden assumption AW-E below |
 | NG-p (in scope) | NEW | The same constraint for the p-adic carrier, p = 2, L = 3–5 |
 | COR-132 | POSITIVE / ELABORATING | (D4) and (D5) are eliminable for GR:132's statements that do not use H-BD |
-| HS-4 = W1 | POSITIVE | The group structure of Haar measure is not used by the conditional shell steps |
+| HS-4 = W1 with a product reference measure | POSITIVE | The group structure of Haar measure is not used by the conditional shell steps |
 | Leakage | CONFIRMING | No candidate bounds the readout resolution; finite boundary entropy needs a finite-partition condition (O-type) |
 | H-ACC rejection | BORDERLINE | The criterion is near-automatic |
 | K3 = 0 | CONFIRMING | Trivial |
@@ -142,9 +145,14 @@ hidden assumption.
 **Verdict: productive (a gem).**
 
 **Assumption-watch marker AW-E.** P7B's counting step presupposes a conserved, additive visible-plus-boundary energy
-with a nonconstant visible part that coexists with hidden influence on V. In the continuum linear wave carrier that
-energy does not exist (NG-R). Whether AW-E also bites for the exact mod-q rule is a cross-propagation question. It
-bears on ENERGY-INV (#873 c.7287260174 scope), is recorded only, and no work was started.
+with a nonconstant visible part that coexists with hidden influence on V. Such an energy does not exist in this scope:
+- the free linear wave map;
+- the class 𝓔, with e_V constant on cells and E_B continuous or square-integrable;
+- two-cell readouts (NG-R covers any two-cell interval partition);
+- NG-p only within its listed scope (p = 2; L = 3, 4, 5; the listed readouts and splits).
+
+Outside this scope it is not tested. Whether AW-E also bites for the exact mod-q rule is a cross-propagation
+question. It bears on ENERGY-INV (#873 c.7287260174 scope), is recorded only, and no work was started.
 
 **Fixed point.** Three passes (§1–§3; §4; a re-read of the detector and attribution) produced no further NEW
 finding.

@@ -13,6 +13,8 @@
   computations.
 - **Writer.** Claude, as designated with the execution approval relayed by the coordinating session.
 - **Pin.** `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`.
+- **Result review.** The independent result review of `074cb7db` returned ACCEPT-WITH-NITS. Only its wording
+  nits were applied here; no label, score or verdict changed.
 - **Computation.**
   - A fresh temporary directory, Python 3.13, standard library only, run with `-I`.
   - Command: `python3 -I ck3_probe.py > out.json`. Exit 0.
@@ -51,9 +53,12 @@ GUARD-UNDETERMINED.
 ## 3. Theorems obtained
 
 **Theorem NG-R (W-R, every L ≥ 3).** Let v be a nonzero integer readout, read through the two half-interval cells,
-and let the V coordinates contain supp(v). Then exactly one of the following holds:
+and let the V coordinates contain supp(v). If (i) fails, then (ii) holds:
 - (i) vF = ±v. The visible cell then evolves deterministically almost everywhere, so V has no hidden influence.
 - (ii) Every e ∈ 𝓔 has constant e_V.
+
+The two can hold together. For v = (u, u) with u alternating, vF = −v at even L; with B empty, invariance under the
+a.e. cell swap forces e_V(0) = e_V(1), so (ii) holds as well.
 
 *Proof.*
 - *The dichotomy.* F is block-diagonal over the ring's Fourier modes. Each block [[0, 1], [−1, 2cos(2πk/L)]] has
@@ -68,14 +73,15 @@ and let the V coordinates contain supp(v). Then exactly one of the following hol
   - P(h∘v) is constant: no jv ≠ 0 lies in ℤw₀, because w ∉ Qv.
   - P(E_B) is continuous, because averaging over cosets of a closed subgroup preserves uniform continuity.
   - Hence P(e) is continuous, and so is the average of its g translates by r/g. That average has Fourier series
-    Σ_j c_{jw} e^{2πijgτ} = Σ_j ĥ(j) e^{2πijgτ} = h(gτ) almost everywhere.
+    R(τ) = Σ_j c_{jw} e^{2πijgτ} = h(gτ) + const almost everywhere, since c_{jw} = ĥ(j) for j ≠ 0 and only the
+    j = 0 term can differ.
 - *Conclusion.* A two-valued step function equal almost everywhere to a continuous function is constant. So e_V is
   constant. ∎
 
 The statement concerns invariant functions only and holds whatever the reference measure. Haar measure enters the
 proof only as a tool for Fourier analysis.
 
-**Extension to measurable E_B, for the readouts computed (`orbit_supports`, `part_R`):**
+**Extension to square-integrable E_B, for the readouts computed (`orbit_supports`, `part_R`):**
 - For v ∉ Λ_fin = {m : mM = 0}, the orbit of v is infinite. Square-summability then forces c_{jv} = 0, so e_V is
   constant for every L² boundary energy. This is the case for u0 and u0 + u0prev at all L = 3…8, and for u0 − u1 at
   even L.
@@ -120,7 +126,7 @@ function of the transition data, is independent of the deep sector and its cardi
 | HS-2 (c) | yes (W-p); yes for almost every E (W-R) | μ is invariant and e is invariant, so the conditioned law, or the disintegration for almost every E, is invariant |
 | HS-2 (d) | nonconstant e_V: no (W-R by NG-R; W-p by NG-p, in its scope). Nonconstant e with e_V constant: yes on W-R for u0 | B-only F-invariant character lattice of dimension 2, 2, 4, 4, 6, 6 for L = 3…8 (`part_R`); e_V-constant members on W-p: not decided |
 | HS-3 | none | frozen at CK-1 §4 |
-| HS-4 | W1 suffices | P7B 6.1–6.3 re-run in Σ-C, given an e ∈ 𝓔 with nonconstant e_V: 6.1 uses an invariant law and Θ (H8) only; 6.2 uses a product reference measure across the V and B coordinates and conditioning; 6.3 uses invariance of μ and e. No step uses the group operation, and invariance is used, so W1 suffices, with the product form also used. The antecedent fails in the instances tested (NG-R, NG-p) |
+| HS-4 | W1 with a product reference measure | P7B 6.1–6.3 re-run in Σ-C, given an e ∈ 𝓔 with nonconstant e_V: 6.1 uses an invariant law and Θ (H8) only; 6.2 uses a product reference measure across the V and B coordinates and conditioning; 6.3 uses invariance of μ and e. No step uses the group operation, and invariance is used, so W1 suffices, with the product form also used. The antecedent fails in the instances tested (NG-R, NG-p) |
 
 ## 5. Q-HC (B; decoupled branch, Σ-C)
 
@@ -190,7 +196,7 @@ for H-HAAR-SHELL and the combination.
 | Candidate | Rejection | Computed label | Results listed under it |
 |---|---|---|---|
 | H-DEC | (a) no: ν is Haar measure, normalized, with no support finiteness. (b) no: no U* clause. (c) no: u0 has hidden influence in W-R and W-p | PARTIAL (row 26) | COR-132; NG-R and NG-p as facts about the instances |
-| H-HAAR-SHELL | (a) no: under a monotone reparametrization the level sets, and so the weights, are fixed. (b) no. (c) yes: HS-4 = W1 suffices | REJECTED | NG-R, NG-p, K3 = 0, HS statuses |
+| H-HAAR-SHELL | (a) no: under a monotone reparametrization the level sets, and so the weights, are fixed. (b) no. (c) yes: HS-4 = W1 with a product reference measure | REJECTED | NG-R, NG-p, K3 = 0, HS statuses |
 | H-ACC | yes: restricting Main:115, :139, :145 and :652 (rows 8, 11, 12, 18) to accessible horizons changes their displayed statements | REJECTED | C-LEAK-acc excluded at fixed K |
 | H-DEC + H-HAAR-SHELL | its member H-HAAR-SHELL is REJECTED | REJECTED | Q-HC: no with countermodel |
 
