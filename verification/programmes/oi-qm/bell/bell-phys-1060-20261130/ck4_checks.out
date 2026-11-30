@@ -1,0 +1,5 @@
+PASS T1-IC depolarization by shared randomness and local relabellings maps each of 64 sample NS boxes to the isotropic box with E = S/4 and the same S
+PASS T1-IC-SPAN the 16 deterministic tables have rank 9 and the PR box lies in their span, so the depolarization identity extends from the samples to every NS box in Gamma2 : rank 9, with PR 9
+PASS NTCC the Brassard et al. threshold lies strictly above the Tsirelson value (E^2 = 2/3 > 1/2), leaving the isotropic interval 1/sqrt2 < E <= sqrt6/3 undecided by that source
+PASS OBS-LOC P = L: max |S| over the 16 vertices is 2, so TL fails; the Tsirelson box (S^2 = 8 > 4) is outside L, so T2 fails
+ck4_checks: ALL PASS
