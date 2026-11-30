@@ -4,7 +4,10 @@
 - Executes the plan at `0680073bc963968ea0eb0c1dec80a2d17bc3c0e9` on `research/bsm2-1059-20261130` (`PLAN.md`
   sha256 `b80ffd4aad89ec69f6cdc3f7b0f879dc5ef34a31a73b945cc0f2ed11c360c6f3`, `EVIDENCE.md` sha256
   `1548ba5aa1a884462815c5ce22971410a559f469721640ca3d394786adee230a`). Drafting snapshot `D`: `main` at `c5f36e50`.
-- Execution authorized by the owner at #1059 c.7282171743 (`amaybaum`, 2026-11-30T14:56:28Z), quoted:
+- Revision 1: answers the independent result review of `c670a0f7` (REVISE: R1–R3 and nits 1–7); the verdict
+  line, the physical level, Q-T, Q-REC-2 and Proposition R are unchanged.
+- Execution authorized by the owner's decision of 2026-11-30T14:48:35Z, confirmed at 14:55:26Z and recorded at
+  #1059 c.7282171743 (`amaybaum`, 2026-11-30T14:56:28Z), quoted:
   "Approve execution under accepted plan 0680073b. The central objective remains identifying a physically
   justified probability-selection mechanism, not merely a mathematical procedure that produces Haar measure.
   Preserve the distinction between deriving the measure and deriving the Born exponent. Maintain the
@@ -34,24 +37,26 @@ For a law `μ`, `μ̂(w) = E_μ χ_w`. `Haar` is product Haar on `Ω`.
 ## 0. Outcome
 
 **Verdict (plan §9, first match): line 7, INCONCLUSIVE.** Every core class other than NC-A and NC-A′ is
-INCONCLUSIVE as a class, and none fires RC-2. Open steps: U-B (existence of sparse mixing noise laws supported
-on a proper closed translation-invariant subgroup, `d ≥ 2`, and a uniform Fourier bound otherwise); U-C
+INCONCLUSIVE as a class, and none fires RC-2. Open steps: U-B (existence, at `d ≥ 2`, of sparse mixing noise laws annihilated by a fixed
+nonzero ideal; families whose annihilators shrink, or with unimodular non-trivial phases; and a uniform Fourier
+bound otherwise); U-C
 (noise whose values are correlated in time); U-D1 at `q ≥ 5` (kernels whose Fourier ℓ¹ row sums are not below
 1); U-D2 (non-doubly-stochastic kernels). Decided subclasses are UNIVERSAL (§3).
 
 Printed beside the line (plan §9):
-- **Q-T: T-FAIL** under both readings (E-int: FC-4; E-ext: FC-1, FC-4, FC-5), as disclosed in advance (§5).
-- **RC-3 fires**: G-2 and G-3 are CONTESTED (§1). Had every core class been UNIVERSAL, line 3 would apply.
+- **Q-T: T-FAIL** under both readings (E-int: FC-1, FC-4; E-ext: FC-1, FC-4, FC-5), as disclosed in advance (§5).
+- **RC-3 fires**: G-2, G-3 and G-5 are CONTESTED (§1). Had every core class been UNIVERSAL, line 3 would apply.
 - **Q-REC-2: DISJOINT-EPOCHS**; **Q-REC-3: ONE-LAW-PLUS-CONDITION** under the two-sided reading, and under
   the forward-only reading only with the time-oriented boundary condition counted as an input (§6).
 - **Q-ED: INCONCLUSIVE**, DECAYS on a stated subclass; **Q-AGE: INCONCLUSIVE**, with two-sided bounds (§6, §4).
 
 **Support levels (plan §8).**
 - **Mathematical: CONSISTENT-AND-PRODUCTIVE.** No §3 result of the plan is contradicted; IP-5 is decided
-  favourably at model level for NC-A (§7). IP-1 is undecided; IP-4 is decided only on a subclass and is not
+  favourably at model level for NC-A (§7). The label rests on IP-5 alone, which the skepticism pass (§9) rates
+  a near-restatement of Q-N1 (ELABORATING). IP-1 is undecided; IP-4 is decided only on a subclass and is not
   counted.
-- **Physical: ABSENT** overall (minimum over load-bearing features; G-2 and G-3 CONTESTED). Per feature: G-1
-  SUPPORTED, G-4 and G-5 SUPPORTED conditional on A5, G-6 and G-7 PROVISIONAL, G-2 and G-3 ABSENT (§1).
+- **Physical: ABSENT** overall (minimum over load-bearing features; G-2, G-3 and G-5 CONTESTED). Per feature:
+  G-4 SUPPORTED conditional on A5; G-1, G-6 and G-7 PROVISIONAL; G-2, G-3 and G-5 ABSENT (§1).
 - **Empirical: OPEN.** IP-4's candidate consequence (an arrow persisting over the cosmic age bounds the noise
   per tick) is identified and not confronted; no data are used.
 
@@ -67,7 +72,7 @@ plan §2.3.
 | M1s strict stochastic stability | IND-UNLINKED: present | IND-UNLINKED: all (periphery) | IND-UNLINKED: all (periphery) | IND-UNLINKED: all (periphery) | IND-UNLINKED: full list incl. NC-Z (periphery) | IND-UNLINKED: O1 | IND-UNLINKED: weak |
 | M1g generic stochastic stability | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | **NOT-INDEPENDENT** (I-4) | IND-UNLINKED: O1 | IND-UNLINKED: weak |
 | M2 outside environment (E-ext) | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING |
-| M3 E-int-S (spatial complement) | **LINKED**: present at `∂R` | **LINKED**: boundary-localized (periphery) | **LINKED**: not fresh (periphery) | **LINKED**: additive | **LINKED**: state-independent displacement (core) | NOT-SELECTING | NOT-SELECTING |
+| M3 E-int-S (spatial complement) | LINKED only under H-cmp (circular): present at `∂R` | **LINKED**: boundary-localized (periphery) | **LINKED**: not fresh (periphery) | **LINKED**: additive | LINKED only under H-cmp (circular): state-independent displacement (core) | NOT-SELECTING | NOT-SELECTING |
 | M3 E-int-H (per-site hidden) | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | IND-UNLINKED: additive | IND-UNLINKED: state-independent (core) | NOT-SELECTING | NOT-SELECTING |
 | M4 unresolved degrees of freedom | IND-UNLINKED: present (description level) | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING |
 | M5 entropy increase | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT |
@@ -88,10 +93,17 @@ plan §2.3.
 - **M3, E-int-S** [P-here, LINKED by derivation in OI variables]. For a region `R`, the rule gives
   `u′_R = αS_{RR}u_R + αS_{R,R^c}u_{R^c} − v_R`. The complement's influence is the additive term
   `B y = αS_{R,R^c}u_{R^c}`, a linear map supported on the sites of `R` adjacent to `R^c` (nearest-neighbour
-  coupling, ledger (x)). So: present (G-1); additive and state-independent (G-4, G-5, from A5, ledger (vii));
-  zero on the interior of `R`, so `ζ̂(a) = 1` for every `a` supported in the interior (G-2: boundary-localized,
-  outside all seven classes, periphery); and not fresh, because `u_{R^c}` at tick `t` depends on `u_R` at tick
-  `t − 1` through the same rule (G-3: periphery). It fixes neither G-6 nor G-7.
+  coupling, ledger (x)). So: present (G-1, under H-cmp below); additive and state-independent (G-4; G-5 under
+  H-cmp; from A5, ledger (vii)); zero on the interior of `R`, so `ζ̂(a) = 1` for every `a` supported in the
+  interior (G-2: boundary-localized, outside all seven classes, periphery); and not fresh, because `u_{R^c}` at
+  tick `t` depends on `u_R` at tick `t − 1` through the same rule (G-3: periphery). It fixes neither G-6 nor G-7.
+  **Condition H-cmp (review R3).** The complement exerts an influence (G-1) and moves every state of the
+  boundary sites (G-5) only if the law of `u_{R^c}` near `∂R` is not a point mass. That law is the unselected
+  substratum law, the circularity plan §12 names; under `δ₀` there is no influence. The G-1 and G-5 cells
+  therefore hold only under H-cmp, and a derivation that needs the unselected law as a premise ranks as
+  INDEPENDENT-UNLINKED in the score order. The additive form (G-4), the boundary localization (G-2) and the
+  lack of freshness (G-3; under any law with an influence, `u_{R^c}` depends on the past of `R`) do not depend
+  on the complement's law.
 - **M3, E-int-H** [P-here]. Bulk per-site noise needs a hidden degree of freedom at each site, which the
   selected two-slice rule does not have; adding it is a Layer-0 change. A linear coupling would be additive
   (G-4, G-5) but no derivation exists on `main` (UNLINKED). Freshness is not selected: a per-site hidden sector
@@ -109,17 +121,17 @@ plan §2.3.
 
 | Feature | Best core-only score | Periphery-selecting score | Level |
 |---|---|---|---|
-| G-1 | LINKED (E-int-S) | — | SUPPORTED (an outside influence on any region exists) |
+| G-1 | IND-UNLINKED (M1s, M1g, M2, M4; E-int-S under H-cmp) | — | PROVISIONAL |
 | G-2 | none | LINKED (E-int-S), IND-UNLINKED (M1s) | **CONTESTED: ABSENT** |
 | G-3 | none | LINKED (E-int-S), IND-UNLINKED (M1s) | **CONTESTED: ABSENT** |
 | G-4 | LINKED (E-int-S) | IND-UNLINKED (M1s) | SUPPORTED, conditional on A5 |
-| G-5 | LINKED (E-int-S) | IND-UNLINKED (M1s) | SUPPORTED, conditional on A5 |
+| G-5 | IND-UNLINKED (E-int-S under H-cmp; E-int-H) | IND-UNLINKED (M1s) | **CONTESTED: ABSENT** (no strictly higher core-only score) |
 | G-6 | IND-UNLINKED (M1s, M1g) | — | PROVISIONAL |
 | G-7 | IND-UNLINKED (M1s, M1g) | — | PROVISIONAL (definitional) |
 
 G-1 to G-6 are load-bearing (§3: K-ZERO, K-SC, K-FRZ, K-MUL and K-RST, O2). The overall physical level is
-**ABSENT**. A5 itself has no stated physical support (posit review, #914 c.7279708462), so the G-4 and G-5
-levels inherit that condition.
+**ABSENT**. A5 itself has no stated physical support (posit review, #914 c.7279708462), so the G-4 level
+inherits that condition.
 
 **The physical finding.** The one candidate that is linked to the substratum's own rule, its own complement,
 supplies exactly the periphery values for G-2 and G-3: boundary-localized noise with memory. The substratum
@@ -131,22 +143,23 @@ time) have no independent physical motivation in the list.
 Two lemmas carry most controls.
 
 **Lemma F (Fourier recursion)** [P-here; Fourier uniqueness on compact abelian groups [O]]. Let `X′ = FX +
-(ξ, 0)` with `ξ` independent of `X` and of law `η`. Since `S` is symmetric, `a·(αSu − v) + b·u = (αSa + b)·u −
-a·v`, so `χ_w(X′) = χ_{Mw}(X) ω^{(Mw)_1·ξ}` and `(μK)^(w) = μ̂(Mw) η̂((Mw)_1)`. Iterating,
-`(μK^t)^(w) = μ̂(M^t w) Π_{k=1}^{t} η̂((M^k w)_1)`.
+(ξ, 0)` with `ξ` independent of `X` and of law `η`. Since `S` is symmetric, `a·(αSu − v + ξ) + b·u =
+(αSa + b)·u − a·v + a·ξ`, so `χ_w(X′) = χ_{Mw}(X) ω^{w_1·ξ}` and `(μK)^(w) = μ̂(Mw) η̂(w_1)`. Iterating,
+`(μK^t)^(w) = μ̂(M^t w) Π_{k=0}^{t−1} η̂((M^k w)_1)`.
 
 **Lemma A (alternation)** [P-here]. `M` is invertible on labels, `M^{−1}(c, e) = (−e, c + αSe)`. If `w ≠ 0`
 then `M^k w ≠ 0`, and of any two consecutive `(M^k w)_1`, `(M^{k+1} w)_1` at least one is nonzero: if
 `(M^k w)_1 = 0` then `M^k w = (0, e)` with `e ≠ 0` and `M(0, e) = (e, 0)`. Since `(M^k w)_2 = −(M^{k−1}w)_1`,
 the same alternation holds for second components.
 
-**Corollary C** [P-here]. If `ρ := sup_{c≠0} |η̂(c)| < 1`, then `|(μK^t)^(w)| ≤ ρ^{⌊t/2⌋}` for every `w ≠ 0` and
+**Corollary C** [P-here]. If `ρ := sup_{c≠0} |η̂(c)| < 1`, then, by Lemma A over `k = 0, …, t − 1`,
+`|(μK^t)^(w)| ≤ ρ^{⌊t/2⌋}` for every `w ≠ 0` and
 every initial law `μ`. So `μK^t → Haar` weakly, and Haar is the unique stationary law. For i.i.d. `ν`,
 `η̂(c) = Π_j ν̂(c_j)`, and `max_{c≠0}|ν̂(c)| < 1` exactly when `ν` is not a point mass (`q` prime).
 
 | ID | Required output | Result | Layer |
 |---|---|---|---|
-| K-QN1 | NC-A, NC-A′: `Stat(ε) = {Haar}`, `d ∈ {1, 3}` | **PASS.** Corollary C. Haar is stationary because `F` preserves Haar (NR-1 Lemma 2.1) and Haar convolved with any law is Haar. Previous-slice noise contributes `η̂((Mw)_2)`, and second components alternate by Lemma A; noise on both slices only adds factors of modulus at most 1. Independent of `d` | [P-here], re-deriving BSM-1 Q-N1 |
+| K-QN1 | NC-A, NC-A′: `Stat(ε) = {Haar}`, `d ∈ {1, 3}` | **PASS.** Corollary C. Haar is stationary because `F` preserves Haar (NR-1 Lemma 2.1) and Haar convolved with any law is Haar. Previous-slice noise contributes `η̂(w_2)` at each step, and second components alternate by Lemma A; noise on both slices only adds factors of modulus at most 1. Independent of `d` | [P-here], re-deriving BSM-1 Q-N1 |
 | K-T4 | `q = 2`, `α = 1`, flips: Haar unique | **PASS.** Instance of K-QN1 with `ρ = |1 − 2ε|` | [P-here]; O-ACC2 T4 |
 | K-½ | `q = 2`, `ε = 1/2`: two steps give Haar | **PASS.** `ρ = 0`, so `(μK²)^(w) = 0` for `w ≠ 0` | [P-here] |
 | K-DEG | `ν = δ₀`: no selection | **PASS.** The kernel is `F`; every law in `Inv_⟨F⟩` is stationary, including `δ₀` and Haar | [K] `invariance_does_not_select`, `phi_fixes_zero`; NR-1 Lemma 2.1 |
@@ -214,8 +227,10 @@ kernels with `β ≥ 1` at `q ≥ 5`.
 - **Proposition B1 (algebraic support gives a second stationary law)** [P-here; Pontryagin duality [O]].
   Suppose `η` is supported in a closed translation-invariant subgroup `H ≠ 𝔽_q^{ℤ^d}`, with annihilator ideal
   `I ≠ 0` in `R`. Let `m` be the Haar measure of `H × H`, so `m̂(w) = 1` iff `w ∈ I × I` and 0 otherwise. Since
-  `I` is an ideal and `S` is multiplication by `s`, `M(I × I) = I × I`, and `η̂((Mw)_1) = 1` for `w ∈ I × I`.
-  So `(mK)^ = m̂` by Lemma F: `m` is stationary and differs from Haar. Consistency: `m` has zero entropy
+  `I` is an ideal and `S` is multiplication by `s`, `M` maps `I × I` into itself, and so does
+  `M^{−1}(c, e) = (−e, c + αSe)`: `M` is a bijection of `I × I`. So for `w ∈ I × I`, `η̂(w_1) = 1` and
+  `m̂(Mw) = 1`; for `w ∉ I × I`, `Mw ∉ I × I` and both sides vanish. So `(mK)^ = m̂` by Lemma F: `m` is
+  stationary and differs from Haar. Consistency: `m` has zero entropy
   density, as cenv-screen's Theorem 1(c) requires for `d ≥ 2`.
 - **Proposition B2 (mixing does not imply Q-N2's condition at fixed noise)** [P-here]. Take `d ≥ 2`,
   `p = 1 + x_1 + x_2`, `I = (p)` and `H = I^⊥`, with `η` the Haar measure of `H` (a Ledrappier-type field).
@@ -226,20 +241,28 @@ kernels with `β ≥ 1` at `q ≥ 5`.
   - Its single-site marginal is uniform, since nonzero constants are not in `I`.
   - Yet `η̂(p) = 1`, and by B1, `Stat ⊇ {Haar, m_{H×H}}` for this noise law.
   - This is a fixed-noise statement. It is not an admissible family, because `η` is not sparse.
-- **Reduction for sparse families** [P-here]. If `P(ξ₀ ≠ 0) → 0` and `|η̂_ε(c)| = 1`, then `c·ξ` is a.s.
-  constant, and that constant is 0 because `ξ = 0` on `supp c` with positive probability. So
-  `I_ε := {c : η̂_ε(c) = 1}` is a translation-invariant subgroup (an ideal), and `η_ε` is supported on `I_ε^⊥`.
-  - If `I_ε ≠ 0` for small `ε`, B1 gives `Z ∋` limit points of `m_{H_ε × H_ε}`, together with Haar, so the
-    family is not UNIVERSAL.
-  - If `I_ε = 0`, every `|η̂_ε(c)| < 1`, but the supremum may be 1, and Corollary C does not apply.
-- **`d = 1` contrast** [P-here]. In `d = 1` every nonzero ideal has a finite annihilator; a mixing
-  translation-invariant law on a finite set is a point mass, and a point mass contradicts the non-degenerate
-  marginal. So no admissible `d = 1` family has algebraic support. Only the supremum case remains open.
+- **Structure of unimodular coefficients** [P-here]. Let `J_ε := {c : |η̂_ε(c)| = 1}`. For `c ∈ J_ε`, `c·ξ` is
+  a.s. a constant `κ_ε(c)`; `J_ε` is an ideal (closed under sums, and under translations because `η_ε` is
+  translation-invariant), `κ_ε` is a translation-invariant homomorphism on it, and its kernel
+  `I_ε := {c : c·ξ = 0 a.s.}` is an ideal with `η_ε` supported on `I_ε^⊥`. The constant is 0 whenever
+  `P(ξ = 0 on supp c) > 0`, which holds for small supports but can fail when `|supp c|` is of order
+  `1/P(ξ₀ ≠ 0)` or larger. So `J_ε ⊋ I_ε` (a non-trivial unimodular phase) is possible.
+  - **Fixed annihilator: NO-LIMIT.** If a fixed nonzero ideal `I ⊆ I_ε` for all small `ε`, B1 with the fixed
+    `H = I^⊥` gives `m_{H×H} ∈ Stat(ε)` for all small `ε`, so `Z ⊇ {Haar, m_{H×H}}`, not a singleton.
+  - **Shrinking annihilators.** If `I_ε ≠ 0` but no fixed nonzero ideal lies in all of them, the laws
+    `m_{H_ε × H_ε}` may converge to Haar; undecided.
+  - **Non-trivial phases** (`J_ε ⊋ I_ε`): Corollary C fails, and B1 does not apply; undecided.
+  - **`J_ε = 0`:** every `|η̂_ε(c)| < 1`, but the supremum may be 1, and Corollary C does not apply; undecided.
+- **`d = 1` contrast** [P-here]. In `d = 1` every nonzero ideal has a finite annihilator, so `c·ξ ≡ κ` a.s. for
+  some `c ≠ 0` would put `η_ε` on a coset of a finite subgroup. A mixing translation-invariant law on a finite
+  set is a point mass, which contradicts the non-degenerate marginal. So `J_ε = 0` for every admissible `d = 1`
+  family; only the supremum case remains open.
 - **Open steps:**
-  - existence, at `d ≥ 2`, of a sparse, mixing, translation-invariant law on a proper closed algebraic
-    subgroup. This appears related to measure rigidity for algebraic `ℤ^d`-actions [O, not read; not relied
+  - existence, at `d ≥ 2`, of a sparse, mixing, translation-invariant family annihilated by a fixed nonzero
+    ideal. This appears related to measure rigidity for algebraic `ℤ^d`-actions [O, not read; not relied
     on];
-  - for `I_ε = 0`, a uniform bound on `|η̂_ε((M^k w)_1)|` along `M`-orbits.
+  - the shrinking-annihilator and non-trivial-phase cases;
+  - for `J_ε = 0`, a uniform bound on `|η̂_ε((M^k w)_1)|` along `M`-orbits.
 
 ### 3.4 U-C (NC-C-mix): INCONCLUSIVE; UNIVERSAL on the fresh-value subclass
 
@@ -250,10 +273,11 @@ kernels with `β ≥ 1` at `q ≥ 5`.
 
 This is a member of NC-C-mix (`h = (σ, y)`, `g = 1[on]·y`). Under any stationary joint law, and for `t ≥ 1`,
 the values `y_τ` (`τ ≥ 0`) are independent of `(X_0, s)`, so
-`|λ̂(w)| = |E χ_w(X_t)| ≤ E Π_{k=1}^{t} Π_j |ν̂(c_{k,j})|^{s_{j,t−k}}`, with `c_k = (M^k w)_1`.
+`|λ̂(w)| = |E χ_w(X_t)| ≤ E Π_{k=0}^{t−1} Π_j |ν̂(c_{k,j})|^{s_{j,t−1−k}}`, with `c_k = (M^k w)_1`.
 
 For each `k` with `c_k ≠ 0`, pick one site `j_k` in `supp c_k` (Lemma A: at least `⌊t/2⌋` such `k`, all at
-distinct times). By the Markov property and independence over sites, each chosen `s_{j_k, t−k}` is on with
+distinct times, `k = 0, …, t − 1`). By the Markov property and independence over sites, each chosen
+`s_{j_k, t−1−k}` is on with
 conditional probability at least `θ_ε` given the earlier choices. So `|λ̂(w)| ≤ (1 − θ_ε(1 − ρ_ν))^{⌊t/2⌋} → 0`.
 Hence `X`-marginals are Haar, `Z = {Haar}`: **UNIVERSAL on this subclass**, every `d`.
 
@@ -273,7 +297,7 @@ the noise's source characters. This is finite when each orbit meets them finitel
 | Class | `d = 3` | `d = 1` |
 |---|---|---|
 | NC-A, NC-A′ | UNIVERSAL | UNIVERSAL |
-| NC-B-mix | INCONCLUSIVE (UNIVERSAL on `sup|η̂| < 1`; algebraic-support families would be NO-LIMIT; existence open) | INCONCLUSIVE (algebraic support impossible; supremum case open) |
+| NC-B-mix | INCONCLUSIVE (UNIVERSAL on `sup|η̂| < 1`; families annihilated by a fixed nonzero ideal would be NO-LIMIT, existence open; other cases open) | INCONCLUSIVE (`J_ε = 0`; supremum case open) |
 | NC-C-mix | INCONCLUSIVE (UNIVERSAL on fresh-value subclass) | same |
 | NC-D1 | INCONCLUSIVE (UNIVERSAL at `q = 3` and on `β < 1`) | same |
 | NC-D2 | INCONCLUSIVE | INCONCLUSIVE |
@@ -285,13 +309,13 @@ the noise's source characters. This is finite when each orbit meets them finitel
 O2 gives no selection (K-ZERO). **Q-AGE** for NC-A with `ν_ε = (1 − ε)δ₀ + εν̃`, started from the
 `F`-invariant laws `½Haar + ½δ₀` and K-stag at `(2, 1, 3)` [P-here]:
 - **Exact recursion.** For an `F`-invariant start `μ̂(Mw) = μ̂(w)`, so
-  `μ̂_t(w) = μ̂_0(w) Π_{k≤t} Π_j ν̂_ε(c_{k,j})`.
+  `μ̂_t(w) = μ̂_0(w) Π_{k=0}^{t−1} Π_j ν̂_ε(c_{k,j})`, with `c_k = (M^k w)_1`.
 - **Lower bound on the approach time.** Since `|ν̂_ε(c)| ≥ 1 − 2ε` and `n_k := |supp c_k|` grows at most like
   `C(k + r)^d` (light cone), the time to reach accuracy `δ` on `χ_w` (with `μ̂_0(w) ≠ 0`) is at least
   `c · (ε^{−1} log(1/δ))^{1/(d+1)}`.
 - **Upper bound.** Since `|ν̂_ε(c)| ≤ 1 − ε(1 − ρ_{ν̃})` for `c ≠ 0`, Lemma A gives at most `C log(1/δ)/ε`.
 
-Which bound is sharp depends on the growth of `Σ_{k≤t} n_k`, which is not decided. `M` has no periodic orbits
+Which bound is sharp depends on the growth of `Σ_{k<t} n_k`, which is not decided. `M` has no periodic orbits
 on nonzero labels, because `αs` is not constant, but that does not bound `n_k` from below. **Label: INCONCLUSIVE,
 with these bounds.** Product starts (H-PH) are CONDITIONAL-ON-DIFFUSIVITY and are not argued.
 
@@ -300,19 +324,20 @@ with these bounds.** Product starts (H-PH) are CONDITIONAL-ON-DIFFUSIVITY and ar
 - T1 and T3 pass for H-P4: no target is its criterion, and it is not "the law under which records occur".
 - T2, by free choice:
   - FC-2 (`ν`) and FC-3 (slice) pass (K-QN1).
-  - FC-4: the verdict differs between i.i.d. and general spatial dependence (K-SC), and no record fixes it.
-    **Fails.**
+  - FC-4: the verdict differs between i.i.d. and general spatial dependence (K-SC). Under E-int the §1
+    derivation (E-int-S) fixes boundary-localized noise, but it is a [P-here] derivation, not a record on
+    `main`. **Fails** under both readings.
   - FC-5: the verdict differs between fresh and frozen noise (K-FRZ).
     - Under E-int, the record (BSM-1's finite-carrier failure of H-IND; §1, E-int-S is LINKED to "not fresh")
       fixes the value to non-fresh, where no selection is established.
     - Under E-ext, no record fixes it. **Fails.**
   - FC-1: the verdict differs between NC-A and NC-Z.
-    - Under E-int, A5 with the rule's coupling (§1) fixes "additive" by record. The value it fixes is
-      boundary-localized noise, outside the class list.
-    - Under E-ext, FC-1 is free. **Fails.**
+    - Under E-int, A5 (ledger (vii), on `main`) with the rule's coupling gives "additive", but that coupling
+      form is the [P-here] derivation of §1, not a record on `main`; it is treated like FC-4.
+    - Under E-ext, FC-1 is free. **Fails** under both readings.
 
-**Q-T = T-FAIL**: under E-int, T-FAIL(FC-4), with FC-5 fixed by record to a non-selecting value; under E-ext,
-T-FAIL(FC-1, FC-4, FC-5). This matches §4.5's disclosure.
+**Q-T = T-FAIL**: under E-int, T-FAIL(FC-1, FC-4), with FC-5 fixed by record to a non-selecting value; under
+E-ext, T-FAIL(FC-1, FC-4, FC-5). This matches §4.5's disclosure.
 
 ## 6. Typicality and records (Q-REC), and Q-ED
 
@@ -325,6 +350,10 @@ T-FAIL(FC-1, FC-4, FC-5). This matches §4.5's disclosure.
     `q^{2|W|} ρ_ε^{⌊t/2⌋}`. So window mutual information, and with it any previous-slice record signal of
     fixed strength `γ` (VR-stat needs dependent slices, O-ACC2 S1⇐ and S1⇒), vanishes for
     `t ≳ C log(q^{2|W|}/γ)/(1 − ρ_ε)`, which is of order `log/ε`.
+  - (c) Lower bound. The window at tick `t` depends on at most `C(t + r)^{d+1}` noise variables (light cone),
+    so by (a) an `ε = 0` record property of strength `γ` that holds up to tick `t` survives at `ε > 0` while
+    `C(t + r)^{d+1} P(ξ₀ ≠ 0) ≲ γ`, that is, for `t ≲ c (γ/ε)^{1/(d+1)}`. The record time scale therefore lies
+    between order `ε^{−1/(d+1)}` (if the `ε = 0` record lasts that long) and order `log/ε`.
   - Record-bearing structure and the H-P4 law therefore never hold at one epoch.
   - CONFLICT was checked first and does not fire.
     - Its first clause needs the observed epoch's persistent arrow as data in OI variables. That needs an
@@ -383,21 +412,22 @@ T-FAIL(FC-1, FC-4, FC-5). This matches §4.5's disclosure.
 | IP-2 | Postdiction holds: at `d = 3`, NC-A excludes `δ₀` (K-D3) and every invariant non-Haar law (uniqueness); the comparison with P2 over `Inv_⟨F⟩` (`m_H`, R1-INF Prop. 9 `*`) is context |
 | IP-3 | Postdiction holds (K-TOR; BSM-1 Q-E (e1), cited) |
 | IP-4 | Strictness and lifetime of order `1/ε` up to logarithms, decided only on `δ < 1`; candidate empirical consequence identified (an arrow persisting over the cosmic age bounds `ε` per tick), not confronted. With Proposition R, the arrow is the boundary condition's, not the noise's |
-| IP-5 | **Decided favourably at model level for NC-A**: stationary records are null, and record-bearing structure lasts at most of order `log/ε` ticks (§6, Q-REC-2 (b)) |
+| IP-5 | **Decided favourably at model level for NC-A**: stationary records are null, and record-bearing structure lasts at most of order `log/ε` ticks, and at least of order `ε^{−1/(d+1)}` when the `ε = 0` record lasts that long (§6, Q-REC-2 (b), (c)) |
 
 **Rejection criteria.**
 - RC-1 does not fire (K-QN1 passes).
 - RC-2: no admissible core witness. B2 is a fixed-noise, non-sparse law.
-- RC-3: **fires** (G-2 and G-3 CONTESTED).
+- RC-3: **fires** (G-2, G-3 and G-5 CONTESTED).
 - RC-4: does not fire.
 - RC-5: nothing flagged.
 - No variant V-1 to V-7 was used.
 
 **Cost under E-ext** [P-here].
 - Per-tick external noise makes the evolution a random composition, so ledger (xvi) is retracted under E-ext.
-- For NC-A and NC-D1, each realization's step is a bijection: a translation after `F`, or a permutation after
-  `F`. Doubly stochastic kernels are exactly the mixtures of permutations [O: Birkhoff]. So per-tick
-  bijectivity and permutation unitarity survive per realization.
+- For NC-A and NC-D1, each step can be realized as a bijection: a translation after `F`, or a permutation
+  after `F`. Doubly stochastic kernels are exactly the mixtures of permutations [O: Birkhoff], though the
+  decomposition is not unique. So per-tick bijectivity and permutation unitarity survive for a choice of
+  realization.
 - For NC-D2 and NC-Z, no step need be a bijection, and both are lost.
 - The finite-carrier recurrence step, which iterates one map, does not survive the random composition, and the
   falsifiability statement's "deterministic bijection" does not hold for the substratum alone.
@@ -417,9 +447,10 @@ T-FAIL(FC-1, FC-4, FC-5). This matches §4.5's disclosure.
 - **UNIVERSAL subclasses.** Every proof here uses additivity or doubly stochastic structure together with
   Fourier damping along `M`-orbits: one source again, the carrier's group structure (BSM-1 §9). At `q = 3`
   universality rests on `S_3` being affine, a small-alphabet fact.
-- **SUPPORTED for G-1, G-4, G-5.** These come only from E-int-S, which is conditional on A5 (no physical
-  support) and is the very candidate that makes G-2 and G-3 periphery. They do not support H-P4's selecting
-  features.
+- **SUPPORTED for G-4.** It comes only from E-int-S, which is conditional on A5 (no physical support) and is
+  the very candidate that makes G-2 and G-3 periphery. Its G-1 and G-5 cells additionally need H-cmp, a
+  non-degenerate complement law, which is the unselected law itself (§1). None of this supports H-P4's
+  selecting features.
 - **IP-5 favourable.** Its content is Corollary C applied to non-stationary starts plus O-ACC2 S1. It is close
   to a restatement of Q-N1 (ELABORATING), and it says records are transient, not that any form.
 - **ONE-LAW-PLUS-CONDITION.** A relocation. The two-sided reading predicts a deficit rising toward the past
@@ -434,7 +465,9 @@ T-FAIL(FC-1, FC-4, FC-5). This matches §4.5's disclosure.
 
 The unit is a **gem**. It yields facts strictly stronger than BSM-1's Q-N1, Q-N2 and T-INCONCLUSIVE, and it
 both constrains H-P4 (T-FAIL settled; decided subclasses; NO-LIMIT controls) and exposes hidden assumptions.
-- **NEW-1 (assumption-watch).** The stationary P4 process is time-reversal invariant up to `R` (Proposition R).
+- **NEW-1 (assumption-watch; new to the corpus).** The stationary P4 process is time-reversal invariant up to
+  `R` (Proposition R). Reversibility up to an involution of a stationary chain whose rule has a time-reversal
+  symmetry is a standard fact; what is new for the corpus is its consequence here.
   Freshness holds toward the future as well as the past in stationarity, so the noise does not supply an arrow.
   Every arrow in the H-P4 picture comes from a non-stationary boundary condition, as for the closed rule
   (`papers/Substratum.md:58`). This corrects the plan's attribution of the arrow to G-3. It bears on H-PH, on
@@ -462,12 +495,12 @@ both constrains H-P4 (T-FAIL settled; decided subclasses; NO-LIMIT controls) and
 | Invariant | Status |
 |---|---|
 | Plan accepted before argument | Held: execution follows acceptance at `0680073b` and the authorization record |
-| PM scored before §4 arguments | **Deviation, disclosed.** §1 precedes the mathematics in this file, and no score was changed after a mathematical outcome. This report is a single uncommitted file, so commit order cannot evidence the ordering. If §1 is committed separately before the rest, the checkpoint is met; otherwise the deviation stands |
+| PM scored before §4 arguments | **Not met; the deviation stands.** The report was committed in one commit (`c670a0f7`), so commit order cannot evidence that §1 preceded the mathematics. §1 precedes it in the text, and no score was changed after a mathematical outcome. The revision of §1's G-1 and G-5 cells answers review R3 |
 | Controls before verdict; verdict from §9 | Held (§2, §8) |
 | No computation, enumeration, Lean; no out-of-directory change | Held |
 | No premise adopted; H-P4 provisional | Held |
 | Diffusivity not entered | Held; product starts CONDITIONAL-ON-DIFFUSIVITY |
-| No assumption added to recover or exclude Haar | Held. Premises used: the plan's objects; [O] statements listed in §12. Premises needed and not adopted: the identification of observed coarse-grained entropy with substratum entropy density (Q-REC-2); the time-oriented boundary condition (Q-REC-3, forward-only) |
+| No assumption added to recover or exclude Haar | Held. Premises used: the plan's objects; [O] statements listed in §12. Premises needed and not adopted: H-cmp (§1, a non-degenerate complement law); the identification of observed coarse-grained entropy with substratum entropy density (Q-REC-2); the time-oriented boundary condition (Q-REC-3, forward-only) |
 | Q-C not addressed | Held |
 | No target-citing motivation | Held (K-TGT, K-HCH, K-RDY2) |
 | Rule and classes not widened | Held. The reversibility motivation of §10 is recorded, not scored |
@@ -500,4 +533,4 @@ both constrains H-P4 (T-FAIL settled; decided subclasses; NO-LIMIT controls) and
 ## 14. Stop
 
 Every component is decided or INCONCLUSIVE with its step named. No step needed a new physical premise or a
-computation; two premises found needed are recorded, not adopted. The report is within the size limit.
+computation; three premises found needed are recorded, not adopted. The report is within the size limit.
