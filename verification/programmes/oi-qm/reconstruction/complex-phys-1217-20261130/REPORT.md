@@ -254,3 +254,345 @@ The other controls passed and stand as recorded. They are re-used unchanged if t
 | AOP-KIN r1 at `442fca84` (PR #1678) | reused cells of §2; K-IMP cases IMPORT+ and FIELD− | support off `main`: a gap, closed when the accepted revision lands on `main` no later than this report, or by narrowing the cells that use it |
 | COMPLEX-CARRIER-1 REPORT-r2 (`main`) | K-OSC, K-NULL, K-IMP HZM cases, reading check | support on `main`; partially verified, model-reviewed |
 | arXiv:1403.4147v4; arXiv:1005.4870 | co-premise statements; K-RLOC | external published support, confirmed against the text |
+
+***
+
+# E2: candidate work (PLAN §9 steps 2–6)
+
+## 5. E2 status
+
+- **Checkpoint.** E2 of the frozen plan (PLAN §12): Q-AV, Q-SEL in the frozen order, sets, Q-NULL, pressure tests, outcome and productivity test.
+  - §§1–4 above are the E1 record, unchanged.
+  - The stop recorded in §3 is resolved by amendment A1 below.
+- **Amendment applied.** `amendments/A1-RESTATES-FIELD-SCOPE.md` at `9485a4860bdd20803918108a5fd825219cd8d854` (blob `faaa9342ec371d2d71992b3ebd6a89133071b18c`).
+  - The owner approved it at #914 comment 7286848840.
+  - A targeted independent confirmation returned CONFIRMED-WITH-NITS, and the nits are applied, as relayed by the coordinating session.
+  - Under A1 all seven K-IMP cases pass; the E1 failure stays on record.
+  - A1 is applied throughout: every verdict states its scope and lists the INAPPLICABLE theories or descriptions, and an INAPPLICABLE alternative counts as untested, never as excluded (A1 §3 item 4).
+- **Evidence level.** Model-written paper execution: hand algebra (M-HERE) and published theorems confirmed against their text (M-PUB). No computation, script or Lean build. Nothing here is established on `main` (§A.46 item 1).
+- **Pins at E2.** `main` still at `D`; AOP-KIN still at `442fca84`; A5-PHYS still at `5990f8fa`.
+- **Owner guidance** (#914 comment 7286848840, quoted): "These findings demonstrate the importance of distinguishing mathematical representation, physical availability and physical justification. A mathematical structure may be available within a formal theory without explaining why nature realizes it." Every result below is labelled by which of the three it concerns.
+- **Sources used in E2 beyond E1.**
+  - Barnum, Müller, Ududec, arXiv:1403.4147v4: Definition 30, Postulate 4, Theorem 23, Theorem 31 and its proof, the statement of Theorem 39, and the §VI text; read in full text.
+  - Barnum, Graydon, Wilce, arXiv:1606.09331: abstract, confirmed (CX-COMP's one further source).
+  - Peres, Phys. Rev. Lett. 42, 683 (1979) and Kaiser, George, Werner, Phys. Rev. A 29, 2276 (1984): bibliographic records confirmed (Crossref). Their statements could not be read within the bound, so they are **not used**.
+  - Ashtekar–Magnon, Alfsen–Shultz, Stueckelberg and Adler: not confirmed; **not used**.
+
+## 6. Q-AV: mathematical availability
+
+### 6.1 Inputs at their status
+
+The inputs are from COMPLEX-CARRIER-1, as recorded in EVIDENCE §1: Theorem 1 on T, Theorem 1Z on Z, Proposition 2, and Propositions 3–6. That record is on `main`, partially verified and model-reviewed, and conditional on LIN and LIFT. K-OSC (a) re-derives uniqueness for m = 2 independently.
+
+Availability at Λ-L is therefore:
+- a tamed complex structure commuting with F exists iff E is positive definite, and it is then J_F;
+- on T at αμ = 1/d it fails on V_null;
+- on Z it exists, and is bounded on K (H-top).
+
+### 6.2 Node AV-H (right-H structures on the lift) [M-HERE]
+
+Setting: one elliptic frequency eigenspace W ⊗ R², with W the A-eigenspace of real dimension m. F's commutant there is M_m(C) = {X ⊗ 1 + Y ⊗ j}, and J_F = 1 ⊗ j is central (EVIDENCE §5).
+
+1. **Existence.**
+   - A right-H structure (I, J, K) commuting with F lies in M_m(C). So I, J, K and J_F generate a unital image of H ⊗_R C ≅ M_2(C) in M_m(C). C^m is then an M_2(C)-module, so m = 2n is even.
+   - Conversely, for m = 2n, M_m(C) ≅ M_2(C) ⊗ M_n(C) contains H ⊗ 1, via the quaternion units i σ_z, i σ_y, i σ_x with i = J_F.
+   - So **a right-H structure commuting with F exists on a frequency eigenspace iff its multiplicity is even.**
+2. **On the carrier.**
+   - Distinct eigenvalues a of A give distinct θ (a = 2 cos θ), so F's commutant on V_rest is the direct sum of the M_{m_a}(C).
+   - With M = I_6, m_a = 6 × (spatial multiplicity of a), which is even. So H-desc exists on V_rest on T.
+   - On Z the same holds fibrewise in the spectral representation; this is at derivation level and not written out in detail.
+3. **Symmetry group.** For an h-unitary choice of (I, J, K), G_H is the unitary part of the centralizer of M_2(C) in M_2(C) ⊗ M_n(C), that is of 1 ⊗ M_n(C). So **G_H ≅ U(n)**, as stated in PLAN §2.
+4. **No tamed member.** No right-H structure commuting with F has I tamed (EVIDENCE §5, one-line proof).
+5. **Dynamics inside G_H (used in §7).**
+   - On each elliptic frequency, F = cos θ + J_F sin θ, and the principal-branch generator is Θ = log F = θ(A) J_F.
+   - Both commute with I, J and K, since J_F is central in M_m(C) and θ(A) is scalar on the eigenspace. Both are h-unitary. So **F ∈ G_H and e^{tΘ} ∈ G_H for every t**.
+   - Neither lies in G_R when sin θ ≠ 0, since F = (cos θ) 1 ⊗ 1 + (sin θ) 1 ⊗ j is not of the form X ⊗ 1.
+
+### 6.3 Node AV-C (the Λ-C analogue) [M-HERE]
+
+Let e^{tA} be a continuous one-parameter group of reversible maps of R-, C- or H-QT, read on the theory's own vector space (O(N), U(N), Sp(N)), with A skew-adjoint.
+
+1. **Availability in all three theories.**
+   - On (ker A)^⊥, |A| = (−A²)^{1/2} is invertible and commutes with A.
+   - J_dyn = A |A|^{−1} satisfies J_dyn² = −1, commutes with A and with e^{tA}, and is linear over the theory's scalars.
+   - It is the unique such J with −J A positive definite on (ker A)^⊥, by the argument of K-OSC (a) with g replaced by |A|.
+   - **So every three-fold-way theory with a non-trivial continuous evolution carries a dynamics-defined complex structure off ker A.**
+   - In R- and H-QT it is not central (their centres are R; K-QUAT), so it does not make the theory complex.
+2. **The Λ-C null sector.** J_dyn is undefined on ker A. In real QT of odd N, every antisymmetric A is singular, so **ker A ≠ 0 for every continuous evolution**: the obstruction is unavoidable there.
+3. **Relation to the central structure in complex QT.**
+   - With e^{tA} = e^{−i(H − c)t}, A = −i(H − c) and J_dyn = −i sgn(H − c) on (ker(H − c))^⊥.
+   - It agrees (up to sign) with the central i exactly when H − c is semidefinite, that is, when the additive constant is chosen at an end of the spectrum.
+   - **The positive-frequency choice at Λ-C is the agreement of the dynamics-defined complex structure with the central one.** At Λ-L it is the taming orientation of Theorem 1.
+4. **Reading.**
+   - A dynamics-defined complex structure always has a null sector: ker A at Λ-C, V_null at Λ-L. A central complex structure has none.
+   - OI's lift supplies only the dynamics-defined kind (COMPLEX-CARRIER-1).
+   - This is recorded as assumption-watch marker **AW-CPHYS-1** (§12).
+
+## 7. Q-SEL (frozen order: CX-OSC, CX-COMP, CX-PHASE, CX-EOBS)
+
+**Notation.**
+- Three-way cells give, per alternative, holds / fails / INAPPLICABLE, then the PLAN §6 value.
+- Q1, Q3, Q3e, Q4 and Q5 use AOP-KIN's scheme (EVIDENCE §2).
+- Every Λ-L cell carries LIN (approximate), LIFT and H-bridge (PLAN §3) and is REPRESENTED-ONLY (Q5).
+
+### 7.1 CX-OSC (reversible oscillation)
+
+- **Applicability.**
+  - INAPPLICABLE(T, αμ = 1/d): E is only semidefinite and the drift mode grows (COMPLEX-CARRIER-1 Proposition 4).
+  - Applicable on T for abs(αμ) < 1/d, and on Z for abs(αμ) ≤ 1/d: E is positive definite on l², since ±2 are not eigenvalues of A there (Theorem 1Z).
+  - The observed massless point a(0) = 2 (PLAN §3) is therefore exactly where CX-OSC is INAPPLICABLE on every finite torus.
+- **Flags.**
+  - IMPORT: no. The property and formalization name none of the listed terms. Of the frozen motivation, the positive-frequency construction (Ashtekar–Magnon, [O]) was not confirmed and is not used.
+  - RESTATES-FIELD (Λ-L form): no; the clause holds for R-desc, C-desc and H-desc alike (K-OSC (c)).
+  - RESTATES-H-ZM: not applicable (no null handling).
+  - Scope: R-, C- and H-desc where applicable; INAPPLICABLE on T at αμ = 1/d.
+- **Q1.** INDEPENDENT: I-1 to I-6 hold for the motivation used. This agrees with AOP-KIN's PK-SYM Q1.
+- **Three-way cell (Λ-L).**
+  - Condition 1 holds for C-desc.
+  - By K-OSC (c) the clause, a property of (F, ω, E), holds for R-desc and H-desc as well, so no alternative fails.
+  - **Value: SEL-NONE**, scope T (abs(αμ) < 1/d) and Z (abs(αμ) ≤ 1/d), all three descriptions; INAPPLICABLE on T at αμ = 1/d. M-HERE.
+- **Verdict.** As disclosed in advance (PLAN §8): **CX-OSC is SEL-NONE by K-OSC (c) and rejected as a selector** (frozen rejection criterion). Reversible oscillation makes the complex structure J_F *available* (Theorem 1); it does not *select* it over a real or quaternionic description of the same dynamics.
+- **Q3 (reported).**
+  - Clause "no runaway" (E ≥ 0 away from the parabolic points): SUPPORTED by the observation of bounded long-wavelength propagation. A5-PHYS §5.1 ties instability to abs(αμ) > 1/d.
+  - Clause "positive definite" (no drift at k = 0): PARTIAL; no observation of the absence of uniform drift was located beyond H-ZM's gauge reading.
+  - Weakest clause: PARTIAL.
+- **Q3e.** CONSISTENT. **Q4.** REC-UNVERIFIED (as PK-SYM: conditional on A5, positivity and H-PF). **Q5.** Λ-L, REPRESENTED-ONLY.
+
+### 7.2 CX-COMP (local tomography and composition)
+
+- **Flags.**
+  - IMPORT: no. AOP-KIN scored Q1 INDEPENDENT for PK-LOC and FP-3, and no new source changes the motivation.
+  - RESTATES-FIELD (Λ-C, state-space clause): no; on the theories where it applies, classical theory and boxworld also satisfy local tomography (AOP-KIN cells).
+  - RESTATES-H-ZM: not applicable.
+- **Q1.** INDEPENDENT (reused: PK-LOC, FP-3).
+- **Reading of the clause.**
+  - PK-LOC fixes K_AB = K_A K_B, and FP-3's same-theory clause requires the composite to be a system of the same theory.
+  - The clause is existential over the theory's systems, whose dimensions K(N) are fixed by the definitions. So it is meaningfully tested on R and H without fixing a form of the composite.
+  - A1 §3 item 4 is respected: no alternative is excluded untested.
+- **Three-way cell (Λ-C, three-fold way, two-qubit composite) [M-HERE, exact].**
+  - Complex: K(N) = N²; K_A K_B = 4 · 4 = 16 = K(4). **Holds** (C^2 ⊗ C^2).
+  - Real: K(N) = N(N + 1)/2 ∈ {1, 3, 6, 10, 15, …}; K_A K_B = 3 · 3 = 9 is not of that form. **Fails**: no real system can be a locally tomographic composite of two rebits.
+  - Quaternionic: K(N) = N(2N − 1) ∈ {1, 6, 15, 28, 45, …}; K_A K_B = 6 · 6 = 36 is not of that form (2N² − N − 36 = 0 gives N = 4.5). **Fails**: no quaternionic system can be a locally tomographic composite of two quaternionic qubits.
+  - Uniqueness (condition 3): the surviving theory is complex QT, unique up to unitary gauge and one global transpose (O-5).
+  - **Value: SEL-C at Λ-C on the three-fold way**, scope R, C, H; none INAPPLICABLE.
+- **FP-3 lead (recorded as instructed).**
+  - Read FP-3 with N_AB = N_A N_B, the product of the parts' capacities. Then the quaternionic composite of two qubits has N_AB = 4 and K_AB = K(4) = 28 < 36 = K_A K_B, so product preparations alone cannot be accommodated.
+  - That reading adds a premise outside the freeze (N_AB = N_A N_B) and is not used. The cell above is decided without it, by PK-LOC with FP-3's same-theory clause.
+- **Where the H exclusion rests.**
+  - It rests on FP-3's same-theory clause, which AOP-KIN scored PARTIAL ("stated as part of the framework, with no support named").
+  - Barnum, Graydon and Wilce (arXiv:1606.09331, abstract, confirmed) construct composites unifying real, complex and quaternionic quantum theory. Those composites need neither tomographic locality nor purity preservation, and in them "the information capacity … of a composite is greater than the product of the capacities of its constituents".
+  - Dropping PK-LOC therefore admits composites of quaternionic systems. The H exclusion needs both PK-LOC and the same-theory clause.
+- **Full KF-C class (reported, not deciding; OQ-2).**
+  - It holds for classical theory and boxworld (AOP-KIN cells).
+  - For spin factors other than the real and complex qubits, and for other polytopes, it is not determined by the definitions (no composite is fixed).
+  - So on the full class the value is SEL-W(classical, complex, boxworld, …), with those theories untested.
+- **Co-premises used.** FP-1 (the state space is a vector space and K its dimension), FP-2 (finite K) and FP-3. Set Σ_COMP = {PK-LOC, FP-3, FP-1, FP-2}; M = ∅.
+- **Q3.** PK-LOC PARTIAL; FP-3 PARTIAL, including the load-bearing same-theory clause; FP-1 SUPPORTED; FP-2 PARTIAL (Λ-C use). The set is eligible at least PARTIAL, not SUPPORTED.
+- **Q3e.** PK-LOC: OBSERVED relative to Hilbert-space QM with the tensor-product rule for independent sources (E-NET; real versus complex only). For H: OPEN, with no confirmed observation within the bound.
+- **Q4.** OPEN relative to (viii) (PK-LOC, FP-3); FP-2 OPEN at Λ-C.
+- **Q5.** Λ-C. Not Λ-F: R-, C- and H-QT have continuous state spaces (K-POLY).
+
+### 7.3 CX-PHASE (phase relationships)
+
+- **Flags.**
+  - IMPORT (PLAN §5): no. P_b is defined operationally, as the reversible maps preserving outcome probabilities, and the motivation reads phase as shift versus delay, which PLAN §5 excludes from IMPORT.
+  - RESTATES-FIELD (Λ-C, state-space clause): no. On the full class (below) the clause has content, since deciding it takes a computation, not a definition, and the motivation is an observation.
+- **Q1: NOT-INDEPENDENT (I-1).**
+  - AOP-KIN's I-1, reused as written (EVIDENCE §2), bars a motivation that names, among others, "interference" as its reason.
+  - CX-PHASE's frozen motivation is interferometric fringe position versus delay. The PLAN §5 carve-out applies to the IMPORT flag only, not to Q1.
+  - This is the skeptical reading of a favourable branch (§A.31). The alternative reading, with I-1 satisfied because the fringes are classical-wave observations, is reported in §10 and does not change the outcome.
+- **Three-way cell (Λ-C, three-fold way, N ≥ 2) [M-HERE, exact].** Here b is a complete projective measurement in a basis (e_k).
+  - Complex, reversible maps ρ ↦ UρU*, U ∈ U(N): preserving every outcome probability forces U e_k = e^{iφ_k} e_k. So P_b ≅ U(1)^N / U(1) ≅ U(1)^{N−1}: connected, abelian, and non-trivial on non-extreme states. **Holds.**
+  - Real, O ∈ O(N): O = diag(±1), so P_b is finite and its identity component is trivial. **Fails** (not both connected and non-trivial).
+  - Quaternionic, U ∈ Sp(N): U = diag(q_k) with unit quaternions q_k, so P_b ≅ Sp(1)^N / {±1}: connected and non-trivial, but **not abelian**. **Fails.**
+  - **Hidden hypothesis RT.**
+    - The complex cell holds only if the reversible maps of complex QT are the unitary conjugations.
+    - The global transpose is an affine automorphism of the single-system state space, induced by complex conjugation in the basis of b. If it is admitted, it preserves every outcome probability of b, and P_b ≅ U(1)^{N−1} ⋊ Z_2 is neither connected nor abelian: the complex cell fails.
+    - RT states that the reversible maps of complex QT exclude the antiunitary ones. It could be justified by complete positivity on composites, or by reachability from the identity. It lies outside the freeze and enters M.
+  - **Value: SEL-C at Λ-C on the three-fold way, modulo M = {RT}**; scope R, C, H; none INAPPLICABLE.
+- **Full KF-C class (reported).**
+  - Balls of dimension d with reversible group SO(d): P_b ≅ SO(d − 1), which is connected, and abelian and non-trivial only at d = 3. With O(d), the same RT issue arises at d = 3.
+  - Classical theory: P_b is trivial, so it fails. Polytopes: finite groups, so they fail.
+  - So, modulo RT, the clause picks exactly the complex theories on the full class.
+- **Λ-L reading.** The frozen reading is "the flow e^{tJ} on the lift", read on §2's objects as "the phase flow e^{tJ_F} is an admitted symmetry".
+  - By §6.2 item 5, it fails for R-desc and holds for C-desc and H-desc.
+  - **Value: SEL-W(C, H)** on V_rest (T, abs(αμ) ≤ 1/d) and on Z (with H-top, for boundedness of the flow). On V_null, C-desc and H-desc are INAPPLICABLE. REPRESENTED-ONLY.
+- **Q3.** PARTIAL: a motivation is stated, but no source naming the observation was confirmed within the bound (the statements of Peres and of Kaiser et al. were not read).
+- **Q3e.** OPEN within the bound.
+- **Q4.** NOT-SUPPLIED for the present access, since there is no continuous phase group (K-POLY, O-4). The open finding of #914 c.7286848840 on `permTheory` versus `substratumClass` concerns a quarter phase, not a continuous group. OPEN at Λ-C.
+- **Q5.** Λ-C; the Λ-L reading is REPRESENTED-ONLY.
+- **Eligibility.** Not eligible (Q1). Its cells are reported and fire no rule.
+
+### 7.4 CX-EOBS (observability of energy)
+
+- **Formal content (BMU, confirmed).**
+  - Definition 30: "an energy observable assignment is an injective linear map φ : g_A → A* such that the observable φ(X) is conserved under the time evolution generated by X, but not under all time evolutions unless X = φ(X) = 0". Energy is observable if g_A ≠ {0} and such a φ exists.
+  - Postulate 4: "Energy is observable on every system."
+- **Flags.**
+  - IMPORT: no. Definition 30 names none of the listed terms, and the frozen motivation is Noether's theorem and Hamiltonian mechanics.
+  - RESTATES-FIELD (Λ-C, state-space clause; full KF-C class): **not flagged.**
+    - The clause picks exactly the complex theories on the full class (below).
+    - But its motivation supports more than that equivalence: the generator–observable correspondence of classical Hamiltonian mechanics and Noether's theorem, which BMU name.
+    - This verdict rests on the motivation clause of the flag (§10).
+- **Q1.** INDEPENDENT.
+  - I-1: the frozen motivation names no target. BMU's §VI begins from the quantum Hamiltonian as an example, but the motivation given for the postulate is Noether's theorem and classical mechanics, which is the frozen one.
+  - I-2: stated in BMU. I-3: as frozen.
+  - I-4, I-5, I-6 hold. BMU relate Definition 30 to Alfsen–Shultz's dynamical correspondence but state no equivalence with the motivating principle.
+- **Three-way cell (Λ-C, three-fold way) [M-PUB, BMU Theorem 31 proof and Theorem 39].**
+  - Complex: holds. Take X = −i[H, ·] with H traceless. Then φ(X) = tr(H ·) is linear and injective, conserved under X, not conserved under all evolutions unless H = 0, and not the normalization (exact; BMU Theorem 31).
+  - Real: fails.
+    - N = 2 (the 2-ball): g = so(2), and φ(X) ∘ X = 0 forces φ(X) to be a multiple of the normalization (BMU, main text).
+    - N ≥ 3: "Theorem 39. Energy is not observable on any N-level real quantum mechanics state space."
+  - Quaternionic: fails.
+    - N = 2 (the 5-ball, group ⊇ SO(5)): dim so(5) = 10 > 6 = dim A, so no injective linear φ exists.
+    - N ≥ 3: g ⊇ sp(N), and dim sp(N) = N(2N + 1) > N(2N − 1) = dim A.
+  - Uniqueness: complex QT (BMU Theorem 31: all SU(N) conjugations are reversible). The global transpose does not affect the cell, since Definition 30 depends only on the Lie algebra g_A.
+  - **Value: SEL-C at Λ-C on the three-fold way**; scope R, C, H; none INAPPLICABLE.
+- **Postulates 1–3.**
+  - They hold for R-, C- and H-QT (BMU Theorem 23, "if" direction), so they do no excluding work on the deciding class. They serve only to reduce a general GPT to the Jordan list, and are therefore not members of the deciding set.
+  - Their scores, against the freeze of E1 §2:
+    - BMU-1: Q1 NOT-INDEPENDENT (I-1: its motivation is that information theory and statistical mechanics "share desirable … properties with those supported by quantum theory"); Q3 PARTIAL.
+    - BMU-2: Q1 INDEPENDENT; Q3 PARTIAL.
+    - BMU-3: Q1 NOT-INDEPENDENT (I-1: "based on the notion of multi-slit interference"); Q3 PARTIAL.
+    - All three: Q3e CONSISTENT, Q4 OPEN.
+- **Full KF-C class (reported).**
+  - Classical theory fails only through "g_A ≠ {0}": in finite dimension classical reversible dynamics is a discrete group, which BMU call "an artifact of our finite-dimensional setting".
+  - Balls fail except d = 3. Polytopes fail (finite groups).
+  - The full-class reduction uses BMU-1 to BMU-3 (Theorem 23), so the full-class statement is modulo {BMU-1, BMU-3} (NOT-INDEPENDENT) and BMU-2.
+- **Load-bearing clauses (pressure, §10).**
+  - BMU's exclusions of R and H use the linearity of φ (dimension counting, and the real-case argument through linear combinations of generators) and finite dimension.
+  - Linearity is supported by the frozen motivation: in Hamiltonian mechanics the correspondence between generators and observables is linear ("larger values of E correspond to 'faster' time evolution", BMU §VI).
+- **Λ-L reading.** The frozen reading is H(x) = ½ω(Θx, x), with Θ = log F on the branch θ ∈ (0, π).
+  - H is defined from (F, ω) alone, so it holds identically for R-, C- and H-desc (K-OSC (c)): **SEL-NONE**.
+  - INAPPLICABLE(T, αμ = 1/d): the branch θ ∈ (0, π) excludes θ = 0 (V_0) and θ = π (V_π).
+  - **Node N-OE resolved.** With g(x, y) = ω(J_F x, y) = E(s(A)^{−1} x, y) (Theorem 1), H(x) = ½ g(θ(A) x, x) = ½ E(θ(A) s(A)^{−1} x, x), and θ/s > 0 on (0, π). So H is positive definite exactly when E is. **At Λ-L the energy-observability reading and CX-OSC have the same content**, and both are SEL-NONE.
+- **Co-premises used.** FP-1 (A, A* and the linear structure of Definition 30) and FP-2 (finite dimension, used by the dimension counts and by Theorem 39's setting). Set Σ_EOBS = {CX-EOBS, FP-1, FP-2}; M = ∅.
+- **Q3.**
+  - CX-EOBS: SUPPORTED.
+    - Clause "non-trivial continuous reversible time evolution": supported by the continuity of time evolution (cf. AOP-KIN, PK-CONT continuity clause SUPPORTED).
+    - Clause "generator ↔ conserved observable, linear": supported by Noether's theorem and Hamiltonian mechanics, named by BMU, a physical principle with confirmed consequences beyond the target.
+  - FP-1 SUPPORTED; FP-2 PARTIAL.
+  - **The set is eligible at least PARTIAL, not SUPPORTED**, because of FP-2 (§10 item 3).
+- **Q3e.** CONSISTENT. A candidate distinguishing test, the observed agreement of spectral line frequencies with independently measured energy differences, was not located in a confirmed source within the bound; it is recorded as a lead only (§12).
+- **Q4.** NOT-SUPPLIED for the present access: a non-trivial continuous reversible group is required, and the present access supplies none (K-POLY; O-4; on either kernel object named in the open finding of #914 c.7286848840). OPEN at Λ-C.
+- **Q5.** Λ-C; the Λ-L reading is REPRESENTED-ONLY.
+- **Independent prediction.** None located. "A measurable generator for every continuous symmetry" is the postulate itself, and its consequence for symmetries is shared by classical mechanics, which the frozen dossier excludes.
+
+## 8. Sets (PLAN §9 step 4)
+
+| Set | Level, scope | Value | M | Eligible at least | Decisive CX member |
+|---|---|---|---|---|---|
+| Σ_COMP = {PK-LOC, FP-3, FP-1, FP-2} | Λ-C; R, C, H | SEL-C | ∅ | PARTIAL (PK-LOC, FP-3, FP-2) | CX-COMP |
+| Σ_EOBS = {CX-EOBS, FP-1, FP-2} | Λ-C; R, C, H | SEL-C | ∅ | PARTIAL (FP-2) | CX-EOBS |
+| Σ_PHASE = {CX-PHASE, FP-1, FP-2} | Λ-C; R, C, H | SEL-C | {RT} | not eligible (Q1) | CX-PHASE |
+| {CX-OSC} | Λ-L | SEL-NONE | LIN, LIFT, H-bridge | PARTIAL | none |
+| {CX-PHASE (Λ-L), CX-EOBS (Λ-L), CX-OSC} | Λ-L | SEL-W(C, H) | LIN, LIFT, H-bridge | not eligible (CX-PHASE Q1) | CX-PHASE |
+
+- Unions of the Λ-C sets select nothing beyond their members.
+- No Λ-L set reaches SEL-C. By §6.2 item 5, none can through clauses on (F, ω, E) and the dynamics' own flow: such clauses exclude R-desc but never H-desc.
+- B0 (AOP-KIN's Σ_MM, SEL-Q on KF-C ⇒ SEL-C at Λ-C modulo {FP-4}) is reported only and fires no rule.
+
+## 9. Q-NULL (PLAN §9 step 5)
+
+| Cell | T at αμ = 1/d | T, abs(αμ) < 1/d | Z | Λ-C |
+|---|---|---|---|---|
+| CX-OSC (SEL-NONE; reported per A1) | INAPPLICABLE | ABSENT | ABSENT | — |
+| CX-COMP (SEL-C) | — | — | — | ABSENT: the clause involves no dynamics |
+| CX-PHASE (SEL-C modulo RT; not eligible) | Λ-L reading SEL-W(C, H): BLOCKED on V_null (J_F and its flow do not exist there; C-desc and H-desc INAPPLICABLE) | ABSENT | ABSENT, with H-top (the flow is bounded on K, not on l²) | ABSENT |
+| CX-EOBS (SEL-C) | Λ-L reading INAPPLICABLE | ABSENT (Λ-L reading SEL-NONE) | ABSENT (SEL-NONE) | HANDLED: the selected structure is the central i of complex QT, defined on ker A; the dynamics-defined J_dyn of §6.3 is not used |
+
+**Q-NULL result.**
+- The Λ-C selections avoid the null-mode obstruction because they select a central complex structure, not a dynamics-defined one (§6.3, AW-CPHYS-1).
+- They say nothing about OI's lift. On T at αμ = 1/d, the obstruction of COMPLEX-CARRIER-1 Proposition 3 stands, and no candidate removes or handles it.
+- No candidate uses or restates H-ZM.
+
+## 10. Pressure tests (PLAN §10), applied to every favourable answer
+
+| Favourable answer | 1 Import | 2 R/H countercheck | 3 Hidden hypotheses | 4 Linearity | 5 Null sector |
+|---|---|---|---|---|---|
+| CX-COMP SEL-C | none (AOP-KIN Q1) | weakening "local" to "bilocal" tomography admits real QT (Hardy–Wootters); the frozen motivation ("experiments on separated parts … suffice") fixes the local form, so the variant is less motivated, not equally motivated; dropping PK-LOC or the same-theory clause admits composites of quaternionic systems (BGW) | FP-1, FP-2, FP-3 both clauses; the comparison class (finite N, three-fold way) | none (FP-1 operational affinity; no A5) | ABSENT at Λ-C; says nothing about the lift |
+| CX-PHASE SEL-C (cell) | I-1 fails (above); alternative reading recorded | real QT has no continuous phase shifter at fixed path probabilities; quaternionic phase shifters do not commute | **RT** (excluding the global transpose) is load-bearing for the complex cell | none | ABSENT at Λ-C; BLOCKED for the Λ-L reading on V_null |
+| CX-EOBS SEL-C | none; BMU's prose starts from the quantum Hamiltonian, but the stated motivation is Noether and classical mechanics | dropping linearity of X ↦ φ(X): BMU's R and H exclusions use it, so a non-linear association is not excluded by them; linearity is supported by the same motivation (Hamiltonian mechanics), so the variant is less motivated | **FP-2** (finite dimension): BMU's setting; the classical exclusion is "an artifact" of it; the dimension counts need it | none | HANDLED at Λ-C (central i); nothing about the lift |
+| CX-EOBS Q3 SUPPORTED | as above | as above | the four BMU properties (injective, conserved, non-trivial, linear) are each named in BMU §VI with the Hamiltonian-mechanics motivation | none | — |
+| CX-EOBS not flagged RESTATES-FIELD | the clause picks exactly complex on the full class; only the motivation clause of the flag prevents the flag | — | — | — | — |
+
+**Alternative Q1 reading for CX-PHASE.** If I-1 is read as satisfied (classical-wave fringes), CX-PHASE becomes eligible at least PARTIAL (Q3 PARTIAL), with M = {RT}: rule 4 at best. The first match (§11) is unchanged.
+
+**Fixed point (§A.31).** Pass 1 produced the findings of §12. Passes 2–4 re-checked, respectively:
+- the hidden hypotheses of each favourable cell: CX-COMP and CX-EOBS do not depend on the transpose, since K values and Lie algebras are unaffected by it;
+- the level and linearity of every cell: no Λ-C cell uses A5 or the lift, and every Λ-L cell carries LIN, LIFT and H-bridge;
+- the BMU quaternionic qubit case: Sp(2)/{±1} ≅ SO(5), and dim 10 > 6.
+
+None produced a NEW finding, and the investigation stopped there.
+
+## 11. Outcome (PLAN §8, first match, under amendment A1)
+
+- **Rule 1.** Does not fire: the E1 controls pass, with K-IMP passing under A1.
+- **Rule 2.** Does not fire: no eligible set is SEL-NOTC.
+- **Rule 3.** Does not fire: every eligible Λ-C SEL-C set contains a PARTIAL member (FP-2 in both; PK-LOC and FP-3 in Σ_COMP).
+- **Rule 4 fires.**
+  - **SELECTED-MODULO(Σ_EOBS, Λ-C, three-fold way, M = ∅).**
+    - Observability of energy (BMU Definition 30) selects complex quantum theory over real and quaternionic quantum theory of every finite N, by a published theorem (M-PUB).
+    - The set is eligible at PARTIAL through FP-2 (finite dimension at Λ-C, PARTIAL); CX-EOBS itself is Q3 SUPPORTED.
+    - Q-NULL HANDLED. Q4 NOT-SUPPLIED for the present access, OPEN at Λ-C.
+  - **SELECTED-MODULO(Σ_COMP, Λ-C, three-fold way, M = ∅).**
+    - Local tomography with same-theory composition selects complex QT over real and quaternionic QT already at two qubits, by exact counting (M-HERE).
+    - The set is eligible at PARTIAL through PK-LOC, FP-3's same-theory clause and FP-2.
+    - Q-NULL ABSENT. Q4 OPEN.
+  - **On the full KF-C class:**
+    - Σ_EOBS excludes everything but complex QT; classical theory is excluded only through finite dimension, and the statement is modulo BMU-1 to BMU-3.
+    - Σ_COMP leaves classical theory and boxworld, and leaves other theories untested.
+- **Gating (rule 7).** The remaining undetermined items (CX-PHASE's Q1 reading; the full-class cells for spin factors and polytopes under CX-COMP) do not change the first match, resolved either way.
+- **Verdict line.** **SELECTED-MODULO** at Λ-C (two sets; three-fold way), under amendment A1.
+  - **Mathematical representation:** at Λ-L the complex structure J_F is available (Theorem 1), but no frozen candidate selects it. R-desc is excluded by any clause admitting the dynamics' own flow; H-desc by no clause built from the dynamics alone.
+  - **Physical justification:** the strongest is observability of energy (Q3 SUPPORTED). It rests on the linearity of the generator–observable correspondence and on finite dimension (PARTIAL). Local tomography and same-theory composition are PARTIAL.
+  - **Physical availability in OI:** neither selecting principle is supplied by the present access (CX-EOBS NOT-SUPPLIED; CX-COMP OPEN). Both are OPEN at Λ-C.
+  - **Not a derivation of complex quantum mechanics from OI, and not a no-go** for principles outside the list, sources outside the bound, or extended interfaces. The null-mode obstruction on OI's lift is untouched.
+
+## 12. Productivity test (PLAN §11) and findings
+
+**Gem**, on the grounds marked NEW; each is stronger than the baseline of EVIDENCE §3.
+
+- **NEW: Λ-L cannot separate C from H through the dynamics (§6.2 item 5).**
+  - F and its flow lie in G_H, so every clause built from (F, ω, E) and the dynamics' own flow holds for H-desc.
+  - Excluding H-desc at Λ-L needs admitted symmetries beyond the dynamics. In its full form ("G is the whole ω-preserving commutant") that is FIELD+ (Λ-L), which is RESTATES-FIELD; as a principle it is the symmetry-completeness hypothesis noted for AOP-INTERFACE-2 (PLAN Scope).
+  - Assumption-watch marker **AW-CPHYS-2**: a Λ-L selection of the complex over the quaternionic description is a no-restriction premise of FP-4 type.
+- **NEW: dynamics-defined versus central complex structure (§6.3).**
+  - Every R-, C- and H-QT with a non-trivial continuous evolution carries a dynamics-defined J off ker A.
+  - That J has a null sector, unavoidable in real QT of odd N. In complex QT it coincides with the central i exactly under the positive-energy choice.
+  - OI's lift supplies only the dynamics-defined kind, and the null-mode obstruction is a property of that kind. Marker **AW-CPHYS-1**.
+- **NEW: CX-COMP's quaternionic cell by exact counting (§7.2).**
+  - No quaternionic system has K = 36 and no real system has K = 9. So local tomography with same-theory composition excludes H and R at two qubits, without fixing the composite.
+  - The H exclusion rides on FP-3's same-theory clause (PARTIAL).
+  - The coordinator's FP-3 lead (K_AB = 28 < 36 under N_AB = N_A N_B) is recorded and not used.
+- **NEW: CX-PHASE depends on excluding the transpose (§7.3).** The phase-group principle selects C only modulo RT; with the global transpose admitted, complex QT fails it.
+- **ELABORATING: N-OE (§7.4).** The Λ-L energy reading equals ½E(θ(A)s(A)^{−1}·, ·): it has the same positivity content as CX-OSC and the same INAPPLICABLE point.
+- **ELABORATING: AV-H (§6.2).** Right-H structures exist iff the multiplicity is even, and G_H ≅ U(n).
+- **CONFIRMING: CX-EOBS (§7.4).** BMU's theorem was confirmed against the text and scored, and its load-bearing clauses (linearity, finite dimension) were located.
+- **CX-OSC.** SEL-NONE, as disclosed, and INAPPLICABLE exactly at the observed massless point on every finite torus (ELABORATING EVIDENCE §5).
+- **Leads (not scored).**
+  - L-1: the agreement of spectral line frequencies with independently measured energy differences, as a possible Q3e test of CX-EOBS.
+  - L-2: Peres's commuting-phase test and Kaiser et al.'s neutron-interferometric search, as Q3e for CX-PHASE's abelian clause, if their statements are confirmed.
+  - L-3: whether OI's induced theories at Λ-C admit a non-trivial continuous reversible group, which is CX-EOBS's precondition (#914 rows 6, 8, 9).
+- **Correctness and consistency (§A.23).** All results are on the consistency axis; correctness bands are unchanged.
+
+## 13. What this report does not establish
+
+- A derivation of complex quantum mechanics, or of a complex structure, from OI's substratum or interface; or that any candidate holds in nature.
+- The adoption of any candidate, co-premise, RT, H-top, H-PF or H-ZM (§A.50 item 6).
+- That a Λ-C selection is a selection for OI's lift, or anything about the null modes of that lift.
+- A no-go for principles outside the list, sources outside the bound, infinite-dimensional settings or extended interfaces. An unreachable favourable verdict within this bounded plan is not a physical impossibility (owner, #914 c.7286622061).
+- Any manuscript, posit, status or authorization change.
+
+## 14. §A.42 item 8 trace (E2)
+
+| Reference | Use | Class |
+|---|---|---|
+| #914 c.7286622061, c.7286848840 | authorization; amendment A1 and owner guidance (quoted) | provenance |
+| PLAN.md, EVIDENCE.md at `76ff9eec`; A1 at `9485a486` (PR #1683) | the plan and amendment executed | support off `main`; lands with this report in the same unit |
+| AOP-KIN r1 at `442fca84` | reused scheme and scores (PK-LOC, PK-CONT, PK-SYM, FP-1 to FP-5, CP-SUBS, I-1 list, E-NET) | support off `main`: a gap, closed when the accepted revision lands on `main` no later than this report, or by narrowing the cells that use it |
+| A5-PHYS rev1.1 at `5990f8fa` | LIN status carried on Λ-L cells; §5.1 instability (CX-OSC Q3) | support off `main`: the same treatment |
+| COMPLEX-CARRIER-1 REPORT-r2 (`main`) | Q-AV inputs; Λ-L cells; Q-NULL | support on `main`; partially verified, model-reviewed |
+| arXiv:1403.4147v4 | CX-EOBS cell, co-premise scores | external published support, confirmed against the full text |
+| arXiv:1606.09331 | CX-COMP pressure test | external published support, abstract confirmed |
+| Peres 1979; Kaiser, George, Werner 1984 | leads only | bibliographic records confirmed; statements not used |
