@@ -193,7 +193,7 @@ The independent S6 result review of this verdict at `1e7d63f5` found the negativ
 - **R2. d = 1 formula.** The dimension formula of the d = 1 control class is stated for prime q. Part 1 §3 derives it over the domain F_q[x^{±1}], and E1 tests prime q only; for composite q, α² ≡ 1 can have further roots and the ring is not a domain.
 - **R3. Item (viii).** The paraphrases in §1 and §5 S5 are replaced by the narrower statement of Main:740: no criterion depending only on the identification's shape, the coordinate form of the dynamics and the pushforward of a φ-invariant law singles out such an identification, and selection by other data is open.
 - **N1. E1 early stop.** S6 finds the E1 saturation stop outcome-invariant: K lies in the kernel of every equation, so saturation implies the solution space equals span K. It is recorded as a disclosed procedural deviation from PLAN §4.2's "exhaustive" wording; no rerun is required.
-- **N2. Single torus for periodic families.** For a Γ′-periodic family, the single torus must also have L divisible by the period of Γ′ (§4, T2's scope).
+- **N2. Single torus for periodic families.** For a Γ′-periodic family, the single torus must also have L divisible by the period of Γ′ (§2, T2's scope).
 - **N3. Time-periodic conservation.** D2 covers every n ≥ 1, so D3 also excludes densities conserved only under F^k for some k ≥ 1.
 
 No label, headline or GRAV-PHYS consequence changes.
