@@ -95,8 +95,8 @@ cell of the plan. Entries marked "from memory" need their bibliographic record c
 
 | Source | Statement to be checked | Bears on |
 |---|---|---|
-| Y. Kifer, *Random Perturbations of Dynamical Systems*, Birkhäuser (1988) (as recorded in O-ACC2 `EVIDENCE.md:196`) | Zero-noise limits of stationary measures as a selection criterion; dependence or independence on the noise form | PM candidate M1; universality |
-| L.-S. Young, "What are SRB measures, and which dynamical systems have them?", J. Stat. Phys. 108 (2002) 733–754, doi:10.1023/A:1019762724717 (bibliographic record confirmed through Crossref on 2026-11-30; content not read) | Stochastic stability as a physical-relevance criterion for invariant measures of deterministic systems | M1 |
+| Y. Kifer, *Random Perturbations of Dynamical Systems*, Birkhäuser (1988) (as recorded in O-ACC2 `EVIDENCE.md:196`) | Zero-noise limits of stationary measures as a selection criterion; dependence or independence on the noise form | PM candidates M1s and M1g; universality |
+| L.-S. Young, "What are SRB measures, and which dynamical systems have them?", J. Stat. Phys. 108 (2002) 733–754, doi:10.1023/A:1019762724717 (bibliographic record confirmed through Crossref on 2026-11-30; content not read) | Stochastic stability as a physical-relevance criterion for invariant measures of deterministic systems | M1s, M1g |
 | S. Taati (2021); I. Marcovici, M. Sablik, S. Taati (2019) (as recorded in BSM-1 `EVIDENCE.md` §5) | Noisy reversible CA forget initial conditions; ergodicity of noisy CA by coupling, entropy and Fourier methods | NC-D1, NC-D2 |
 | A. Toom et al.; J. L. Lebowitz, C. Maes, E. R. Speer (pointers recorded in LAW-LIFT `REPORT.md:325-327`, not re-read) | Ergodicity of probabilistic cellular automata with independent site noise | NC-A to NC-C |
 | F. Ledrappier, "Un champ markovien peut être d'entropie nulle et mélangeant", C. R. Acad. Sci. Paris Sér. A 287 (1978) (from memory) | A mixing shift-invariant algebraic field on `𝔽₂^{ℤ²}` (Haar measure of a closed subgroup cut out by a local linear relation) | U-B candidate countercase |

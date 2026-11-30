@@ -209,8 +209,8 @@ class).
 
 ### 4.5 Disclosed in advance (elementary; written out and checked in the report)
 
-These fix parts of §4.3 and §6 before argument. The NC-Z, NC-B-gen, NC-C-gen and NC-D1 items are also the
-controls K-RST, K-MUL, K-SC and K-FRZ (§10): a failed write-out voids the run (§9 line 1) rather
+These fix parts of §4.3 and §6 before argument. The NC-Z, NC-B-gen and NC-C-gen items are also the
+controls K-RST and K-MUL (NC-Z), K-SC (NC-B-gen) and K-FRZ (NC-C-gen) (§10): a failed write-out voids the run (§9 line 1) rather
 than changing a label.
 - NC-A, NC-A′: UNIVERSAL at `d = 3` and `d = 1` (E2; U-A is its control).
 - NC-Z: `δ₀ ∈ Stat(ε)` for every `ε`, since every A5 rule fixes 0 ([K] `phi_fixes_zero`) and the kernel
@@ -507,7 +507,7 @@ Busch-type noncontextuality that presupposes Hilbert space, envariance) is flagg
 | Owner direction relayed with the plan review (EVIDENCE G8) | Physical-first emphasis of this revision | Provenance of authority; recorded at #1059 c.7280840874 |
 | Plan review of `9e26b9e6` | Revision 1 | Provenance |
 | P8 execution report, draft PR #1675 (EVIDENCE G9) | Relabelling to CONDITIONAL-ON-DIFFUSIVITY | Provenance only; no BSM-2 result uses it |
-| External literature (EVIDENCE §5) | Motivation M1 and reading targets | Provenance; no cell rests on it until read and cited for a named statement |
+| External literature (EVIDENCE §5) | Motivations M1s and M1g and reading targets | Provenance; no cell rests on it until read and cited for a named statement |
 
 ## 16. What this plan and its outcomes do not establish
 
@@ -522,6 +522,6 @@ Busch-type noncontextuality that presupposes Hilbert space, envariance) is flagg
 - Nothing retracts ledger (xvi) or any Main result: the E-ext cost (§3, §7) is stated, not incurred.
 - A rejection on the core (§9 line 2) rejects H-P4 as a universal selector on that class only; it is not
   impossibility of every noise-based or observer-level selection.
-- Negative or INCONCLUSIVE results on M1 to M5 do not show that no physical motivation exists outside the
+- Negative or INCONCLUSIVE results on M1s, M1g and M2 to M5 do not show that no physical motivation exists outside the
   list.
 - Nothing here bears on F-B (AW-HAAR), on E3 (Decision N stands), or on any manuscript.
