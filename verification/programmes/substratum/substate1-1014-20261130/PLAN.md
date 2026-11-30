@@ -1,282 +1,322 @@
-# SUBSTATE-1 (#1014): finite observational and boundary capacity over an infinite substratum. Plan rev 0
+# SUBSTATE-1 (#1014): finite observational and boundary capacity over an infinite substratum. Plan rev 1
 
 ## 0. Standing
 
-- **What this is.** A plan for a research unit, written by a model. It is a plan only: no execution, no
-  premise adoption, no change to any manuscript, census, registry or Issue.
-- **Authorization.** Owner `amaybaum`, recorded at #1014 comment 7285203480 (2026-11-30T16:46:24Z), quoted:
+- **What this is.** A plan for a research unit, written by a model. Rev 1 answers the independent review of
+  rev 0 (`778aff64`, PR #1684, verdict REVISE). EVIDENCE §6 maps each review item to its change.
+- **Authorization.** Owner `amaybaum`, #1014 comment 7285203480 (2026-11-30T16:46:24Z), quoted:
   "Confirmed. Authorize lightweight planning for OI-QM-APPROX-2, SUBSTATE-1 and GRAV-PHYS." and
   "SUBSTATE-1 (#1014): Investigate finite observational and boundary capacity without restoring A1 or
   reopening E3." and "Apply the amended §A.29 physical-first methodology to all three. Independent plan
   acceptance and separate execution approval remain required."
-- **Pin.** `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Every line number below is at this commit.
-- **Not authorized.** Execution, a premise adopted or changed (§A.50 item 6), a manuscript edit, a theorem
-  regrade, a workflow dispatch, F/E, a merge. The #1014 governance line also stands: "No manuscript edits or
-  theorem regrades here."
-- **Goal link (§A.47).** Item served: #1014, under #1007 and #914 (the planning status #1014 records is
-  Supporting, provisional). This plan decides whether the finite capacities that Main and GR consume can hold over
-  an unbounded or continuum substratum under a stated, non-A1, non-E3 physical hypothesis, or which of them
-  cannot. That bears on §A.29's research target: finite measurement of a deeper dynamics that need not be finite.
-  The plan names no expected outcome.
+- **Pin.** `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. All line numbers are at this commit.
+- **Not authorized.** Execution; freezing this plan (§A.50 item 5, owner's act); any premise adopted or changed
+  (§A.50 item 6); manuscript edits; theorem regrades; workflow dispatch; F/E; merge. #1014: "No manuscript edits
+  or theorem regrades here."
+- **Goal link (§A.47).** Item served: #1014, under #1007 and #914. This plan decides whether the finite
+  capacities that Main and GR consume can hold over an unbounded or continuum substratum under a stated
+  hypothesis that is neither A1 nor E3, and which capacities cannot. It names no expected outcome.
 
-## 1. Fixed boundaries: A1, E3 and coordination
+## 1. Fixed boundaries
 
-- **A1 (retired).** "(A1) Finiteness. The configuration space S is finite." (Sub:92 at `feca0cd4`; Main
-  ledger item (ii)). Retired by the execution landed at `7cbf9b43`. There is no ledger item (ii) at the pin.
-  H-count still carries a finite total system as a scoped condition (GR:58, :88). The retirement kept it there
-  on purpose (row X-71 of the A1-EXIT preregistration).
-- **E3 (closed under decision N).** "(E3) Finite boundary entropy. The entropy of any bounded region is
-  finite and bounded above by a quantity of order the area of its boundary" (Sub:82). Decision N, as #914
-  records it, makes E3 a named, unjustified posit:
+- **A1 (retired; restoring it is not allowed).** "(A1) Finiteness. The configuration space S is finite." (Sub:92 at
+  `feca0cd4`; Main ledger item (ii), absent at the pin.) GR:58/:88's H-count keeps a finite total system as a
+  condition scoped to its own conclusion (A1-EXIT row X-71).
+- **E3 and E3-ADM (closed under decision N).** Sub:82. Decision N (#1245 c.7276768866, quoted at #914):
+  - E3 is a named, unjustified posit;
   - no count, entropy or admissibility reading is privileged;
-  - the conflict between `ln|C_V| ~ 10^183` (Main:226) and `A/4 ~ 10^122` is unresolved;
-  - E3-dependent results stay conditional.
+  - the conflict between `ln|C_V| ~ 10^183` (Main:226) and `A/4 ~ 10^122` is unresolved.
 
-  E3-ADM "Remain closed under decision N" (#914 c.7282543616).
-- **GRAV-PHYS (#873, #1245)** owns gravitational coupling, the energy reference, H-count's first-law energy
-  clause (an 𝓘2 item in the G3 report) and the ε calibration. SUBSTATE-1 treats only H-count's
-  finiteness and counting clause. It derives nothing about Λ, the 1/4 coefficient or the energy zero.
-- **OI-QM-BRIDGE-2 (#1211)** integrates. SUBSTATE-1 hands it the survival ledger (§5) and edits no
-  integration record.
-- **Not duplicated.**
-  - CAP-PHYS's route table for K-IND(0): SUBSTATE-1 takes it as an input and does not re-score it.
-  - FACT-PHYS's factorization question: H-OBS is cited, not re-scored for uniqueness.
-  - MIX-PHYS's mixing axes.
+  "E3-ADM | Remain closed under decision N" (#914 c.7282543616). The bound shared by all observers (U-O) is out
+  of scope.
+- **GRAV-PHYS (#873, #1245)** owns the following, each classed 𝓘2 in G3 PLAN:96–99:
+  - the first law;
+  - β_E = ∂s_H/∂E as identified through it;
+  - T_cl, ε and s_H = σA/ε²;
+  - GR:58's sub-clause "by the choice of energy zero, no energy".
+
+  SUBSTATE-1 uses an abstract conserved shell only (Q-HC).
+- **OI-QM-BRIDGE-2 (#1211)** integrates the survival ledger. SUBSTATE-1 edits no integration record.
+- **Not duplicated.** CAP-PHYS (deriving K-IND), FACT-PHYS (factorization uniqueness), MIX-PHYS (mixing axes),
+  P7B (the decoupled shell count, cited in §5). No diffusivity work.
 
 ## 2. Target
 
-**Infinite substratum classes.**
-- Σ-Z: `ℤ^d` with a finite alphabet per site (uncountable configuration space).
-- Σ-C: a continuum internal carrier per site, the #1014 question, for example a compact group with Haar
-  measure.
-- Σ-H: a hidden sector of arbitrary cardinality beyond a collar.
+**Infinite substratum classes** (test classes, none adopted):
+- **Σ-Z.** ℤ^d with a finite alphabet per site.
+- **Σ-C.** A continuum carrier per site with Haar measure. Two named instances come from #1009's carrier
+  (`85c20ea4`), both the 1-D lattice wave map:
+  - Σ-C(R): site values in R/Z;
+  - Σ-C(p): site values in the p-adic integers Z_p.
+- **Σ-H.** A hidden sector of any cardinality beyond a finite collar.
 
-None is adopted. Each is a test class.
+Σ-Z and at least one Σ-C instance are required for COEXIST (§6). Σ-H is required only for the consumers stated
+on deep sectors (GR:132).
 
-**Finite capacities that must coexist with these classes, and what consumes each.**
+**𝒞_V in Σ-C.** 𝒞_V is the image of the observer's finite partition π_V of the carrier of V (as in #1009: an integer
+linear form read through finitely many cells). It is not the carrier of V.
 
-| Id | Capacity | Form (CAP-PHYS names) | Consumers at the pin |
-|---|---|---|---|
-| K1 | Per-observer distinguishability | K-IND(0) per observer, U-T per observer, U-P over finite families; not U-O | Definition (Main:42), Lemma 1 (Main:48), ledger (xv) (Main:738), stochastic-inverse and readback lemmas, finite-horizon equivalence and dilation, uniform continuum realization (Main:608) |
-| K2 | Boundary-mode count and per-mode entropy | finite `N_modes = A/ε²`, `σ ≤ ln q` per mode (GR:98) | GR §2.3 and §3.1 (`T_cl`), the gap equation `ħ = c³ε²/(4Gσ)` (GR:150) under H-count and H-slope, Boundary-only Lemma (GR:112–130) under H-BD, deep-sector gauge Corollary (GR:132) under (D1)–(D5) |
-| K3 | Boundary-bounded mutual information | `I(V;V^c) ≤ |∂V| log₂ q` in the uniform class under H-µ(φ,Θ) (SM:122) | SM:150 area-law step feeding the Jacobson chain (GR:98) |
-| K4 | Accessible records | finite records over an accessible window, with no all-time cumulative bound | readback lemma, (C4) at an accessible order, finite-horizon equivalence |
+**Capacities and what consumes each.**
 
-**Target statement.** For each Σ class and each capacity: does a named physical hypothesis (§3) make the capacity
-hold with the consumers' proofs intact, while |S| stays unbounded? Q-HC adds one narrower question: can
-H-count's finite-total clause be replaced by a condition on the boundary collar alone?
+| Id | Capacity | Consumers at the pin |
+|---|---|---|
+| K1 | Finite 𝒞_V per observer; scored for consistency only, since ledger (xv) is in L | Main:42, :48, :738 (xv); finite-horizon equivalence (Main:548, :554); Main:608 |
+| K2 | Finite boundary-mode count and per-mode entropy σ ≤ ln q (GR:98) | GR:90; Boundary-only Lemma (GR:112–130); deep-sector gauge Corollary (GR:132, :138); T_cl and gap equation (GR:150), pre-marked IMP-𝓘2 |
+| K3 | `I(V;V^c) ≤ |∂V| log₂ q`, uniform class under H-µ(φ,Θ) (SM:122, :124) | SM:150 area-law step |
+| K4 | Finite records over an accessible window, with no all-time cumulative bound | readback lemma; (C4) at an accessible order; finite-horizon equivalence |
 
-The U-O form (one bound shared by all observers) is out of scope. CAP-PHYS records it as touching E3 at
-horizon scale, and the owner requires any such link to be recorded only, with separate approval.
+**All-time consumers** (named by Main line; re-derived at CK-1): Main:548/554; Main:115, :139, :145 (on a finite
+representative); Main:652.
 
-## 3. Candidate hypotheses (named, provisional, not adopted)
+**Target statement.** For each candidate, each class and each capacity: are the capacity and its consumers' proofs
+consistent with |S| unbounded? #1014's own question, #1009's carrier with a finite observer boundary, is answered
+through Σ-C(R) and Σ-C(p) only. Any part of #1009 beyond those two instances stays open, and the verdict says so.
 
-Each dossier is frozen at CK-1, before any scoring. A candidate lacking a verified independent prediction
-cannot reach L2 (§6). It is reported, not discarded.
+## 3. Candidates (named, provisional, not adopted)
 
-**H-OBND (observer boundaries).**
-- *Physical property.* Each observer V is a region of bounded coupling-graph diameter. It couples to the rest
-  only through a finite collar B of finite-alphabet links.
-- *Motivation.* Main §4.6 already reads V as such a region (Main:758–760). FACT-PHYS names H-OBS at
-  `a919890e` (cited, not re-scored).
-- *Preserved results.* K1 forms of Lemma 1 and (xv). Boundary-only Lemma (a).
-- *Independent prediction (to be verified).* The per-tick record inflow into V scales with |∂V|, not
-  with |V|, in Σ-Z and Σ-C. This is a dynamical statement distinct from SM:122's static mutual-information
-  bound.
-- *Rejection.* Reject if:
-  - K1 needs a bound that holds for every observer at once (that is U-O);
-  - a Σ-C model satisfies H-OBND yet has K-IND fail;
-  - the inflow scaling is fitted after observation.
+Dossiers, predictions and rejection criteria are frozen at CK-1.
 
-**H-BW (finite coupling bandwidth).**
-- *Physical property.* The interface map from the hidden side into the collar transmits at most b bits per
-  tick per link. This holds whatever the cardinality of the internal carrier.
-- *Motivation.* GR:98 bounds σ by ln q for a q-state mode, and SM §2.7's alphabet-size hypothesis leaves q
-  free. A continuum carrier makes ln q infinite unless the coupling, not the alphabet, is limited.
-- *Preserved results.* K2 finite σ in Σ-C. K3 with `log₂ q` replaced by b. #1016's R map (one fresh bit per
-  tick) as an allowed case.
-- *Independent prediction (to be verified).* It must go beyond GR:98's σ ≤ ln q. Candidate: the visible
-  entropy rate is at most b·|∂V| per tick for every hidden prior, including non-uniform ones, without
-  H-µ(φ,Θ). This would carry K3 outside the uniform class that AW-3 records.
-- *Rejection.* Reject if:
-  - b is adjustable to any σ;
-  - b is chosen to fit `ħ` or σ = 1 nat;
-  - the leakage countercontrol C-LEAK passes under H-BW.
+**Weaker-is-preferred ordering.** It is fixed now and decides between surviving candidates.
+- C is weaker than C′ when every model of C′ is a model of C.
+- If two candidates are incomparable, the one with fewer primitive clauses is preferred.
+- A remaining tie is reported as such.
+
+**Non-restatement test (R7).** A prediction passes only if all three hold:
+- it concerns a quantity absent from the candidate's definition and from K1–K4;
+- it does not follow from them by data processing or monotonicity alone;
+- it is stated at CK-1 and not revised afterwards.
+
+None of the tentative predictions below is yet known to pass. COEXIST may be unreachable for every candidate.
+
+**H-BW (finite coupling bandwidth; observer boundary as FACT-PHYS's H-OBS).**
+- *Statement.* "b bits" is a combinatorial notion:
+  - for each link ℓ into an observer's collar B, the receiving site's update depends on the sending site's value
+    only through a map g_ℓ onto a set of at most 2^b values, at every tick;
+  - b = ∞ means no such factoring exists;
+  - V is a region of bounded coupling-graph diameter (H-OBS, cited from `a919890e` and not re-scored; Main:760
+    restricts one theorem to such V).
+
+  No law enters the definition.
+- *Observational motivation.* Interactions exchange quantized charges and quanta, so each elementary exchange has
+  a finite outcome alphabet.
+- *Preserved results* (claimed for Σ-Z and Σ-H; "needs new proof" in Σ-C, §5). K1, K4. The K2 boundary count.
+- *Tentative prediction.* Where the factoring maps close into a finite quotient of the collar and V dynamics, the
+  readouts that factor through it return exactly (Γ_L = I), which gives P-indivisibility by the stochastic-inverse
+  lemma. In Σ-C(p) this is #1009's finding for the lowest digit. To be tested under the non-restatement test.
+  The quotient is a finite factor. T-DEP checks that no result is applied to S itself.
+- *Rejection.* Reject if any of these holds:
+  - (a) the prediction or a claimed capacity also holds at b = ∞;
+  - (b) b is fixed from σ, ħ or σ = 1 nat (CIRC-FIT);
+  - (c) the candidate is consistent with every outcome of the Q1 tests.
 
 **H-DEC (hidden-state decoupling).**
-- *Physical property.* The sector beyond a collar of width n carries a normalized prior. It is either exactly
-  decoupled (Theorem 24(iii); Main:62) or influences the collar only through the causal cone. It contributes
-  no energy-dependent multiplicity at the shell scale.
-- *Motivation.* The deep-sector gauge Corollary (GR:132, :138) already holds for a deep sector of any
-  cardinality under (D1)–(D5), without H-BD.
-- *Preserved results.* The deep-sector gauge Corollary. Boundary-only Lemma (a). The candidate replacement of
-  H-count's finite-total clause (Q-HC).
-- *Independent prediction (to be verified).* β_E = ∂s_H/∂E is invariant under enlarging the deep sector in
-  a model, at every cardinality.
-- *Rejection.* Reject if:
-  - the prior is unnormalizable (Theorem 24(iii) does not cover it);
-  - the candidate uses H-BD's E3-coupled U* clauses (#914 T6);
-  - the "no energy-dependent multiplicity" clause needs a finite deep sector.
+- *Statement.* Beyond a collar, the deep sector carries one normalized law ν, fixed independently of the shell
+  energy. Either the dynamics is a product of the collar map and a ν-preserving bijection of the deep sector, or
+  the deep sector is coupled only through the cone.
+
+  In Σ-Z and Σ-H this is P7B's H4 together with its decoupled product dynamics. H-DEC is new only in Σ-C.
+- *Observational motivation.* Cluster decomposition: laboratory statistics do not depend on distant unobserved
+  matter.
+- *Preserved results.* The deep-sector gauge Corollary under (D1)–(D5) in Σ-Z and Σ-H. Q-HC (§5).
+- *Tentative prediction.* None known beyond P7B. Recorded as "none" unless one passes at CK-1.
+- *Rejection.* Reject if any of these holds:
+  - (a) the witness model's ν has finite support or is unnormalized;
+  - (b) the candidate uses H-BD's E3-coupled U* clauses (#914 T6);
+  - (c) in every Σ-C instance, decoupling leaves V with no hidden influence at any accessible step (C1 fails).
 
 **H-ACC (accessibility limits).**
-- *Physical property.* An observer's records and the consumers' all-time bounds are needed only on accessible
-  horizons K.
-- *Motivation.* CAP-PHYS A4: only consumers 6 to 8 use a bound over unboundedly many times.
-- *Preserved results.* K4; the finite-horizon equivalence. Consumers 6 to 8, checked again on horizons
-  limited to K.
-- *Independent prediction (to be verified).* None known at plan time. The dossier must find one or record
-  "none".
-- *Rejection.* Reject if:
-  - a consumer 6 to 8 conclusion fails when restricted to finite K and no weaker form is proved;
-  - the candidate is only the restatement "unobservable means irrelevant".
+- *Statement.* Records and bounds are needed only on accessible horizons K.
+- *Observational motivation.* Finite observer lifetime and finite signal speed.
+- *Preserved results.* K4; the finite-horizon equivalence. The all-time consumers are rechecked with K finite.
+- *Tentative prediction.* None known.
+- *Rejection.* Reject if restricting to accessible horizons changes the statement of a Main theorem that is not
+  already horizon-scoped. That would be a theorem regrade, outside #1014.
+
+**Scored combination.** H-BW + H-DEC, for Q-HC in Σ-C only. No other combination is scored.
 
 ## 4. A1 / E3 guard and the restatement detector
 
-**Definitions.** L is Main's posit ledger at the pin. Each candidate statement C (and every combination of
-candidates scored together) is classified before scoring.
+**Definitions.** L is Main's posit ledger at the pin. A *sector* is an infinite set of sites, or the whole hidden
+complement. A bound on a single site's alphabet or a single link's alphabet is never flagged.
 
-- **A1-RESTORE** holds if any of:
-  - (a) L ∧ C ⊢ |S| < ∞;
-  - (b) C puts a finite bound on the configuration space of S, or of any sector other than one observer's V and
-    collar B;
-  - (c) C selects the counting measure on all of S;
-  - (d) C promotes H-count's finite-total clause beyond the result that names it.
-- **A1-EQUIV** holds if, in addition, |S| < ∞ ∧ L ⊢ C.
-- **E3-REOPEN** holds if C, as a premise and not as a derived result, does any of:
-  - (a) bounds a region's count or entropy at order its boundary area;
-  - (b) selects an E3 reading (E3-C count or E3-S entropy);
-  - (c) supplies an admissibility criterion or probability law restricting fundamental configurations;
-  - (d) takes its bound from holographic or Bekenstein bounds;
-  - (e) fixes a per-area coefficient κ chosen for area scaling (a relocated posit);
-  - (f) addresses the ln|C_V| versus A/4 conflict.
-- **E3-ADJ** holds if C implies U-O at horizon scale. This is recorded only, as a candidate direction needing
-  separate approval.
+**A1-RESTORE** holds if any of:
+- (a) L ∧ C ⊢ |S| < ∞;
+- (b) C bounds the configuration space of a sector;
+- (c) C selects the counting measure on all of S;
+- (d) H-count's finite-total clause is used as a premise of any result other than GR:58's own conclusion, or is
+  stated without GR:58's scope;
+- (e) C, or a law that C selects, has finite support on S or on any sector beyond V ∪ B.
 
-**Detector procedure (three tests; any hit flags).**
-- **T-MOD.** A witness model in Σ-Z and one in Σ-C satisfies L ∧ C with |S| infinite. No witness, with
-  cardinality as the obstruction, means A1-RESTORE.
-- **T-TXT.** C is compared clause by clause with Sub:92 at `feca0cd4`, Sub:82, and decision N's three reading
-  classes.
-- **T-DEP.** Every proof C uses is checked for finite-representative results applied outside their scope.
+**E3-REOPEN** holds if C, as a premise, does any of:
+- (a) posits a bound on a region's bulk count or entropy as a function of its boundary measure;
+- (b) selects an E3 reading (E3-C or E3-S);
+- (c) supplies a law or criterion whose role is to bound the count or entropy of a region's fundamental
+  configurations;
+- (d) takes a bound from holographic or Bekenstein bounds (Main:714), or uses E3 in any step;
+- (e) fixes a per-area coefficient κ for area scaling;
+- (f) addresses the ln|C_V| versus A/4 conflict.
 
-A flagged candidate is excluded from scoring, and its flag and evidence are recorded.
+Not flagged under E3-REOPEN:
+- a local per-link or per-site property that can be stated on one link independently of region geometry;
+- K2 at GR:90's existing status;
+- K3 (a mutual-information statement);
+- a normalized law that enters only as the hypothesis of a named result ((D5); Theorem 24(iii), Sub:251/:268).
 
-## 5. Questions (preregistered; status separate per candidate)
+**E3-ADJ** is a derived area-order bulk count or entropy bound, or U-O at horizon scale. It is recorded, not
+pursued and put to the owner. It does not exclude the candidate from scoring.
 
-- **Q1 Consistency.** Is there one explicit model, per Σ class, satisfying the candidate and K1 to K4 at once,
-  plus GR's named conditions where K2 is claimed? Or is there a proved obstruction, scoped to the class?
-- **Q2 Preservation.** The survival ledger (#1014 item 5) gives one label per consumer of §2: *survives
-  unchanged / needs new proof / fails in candidate / not applicable*. "Needs new proof" requires a recovery
-  note (Code Review Rules, theorem recovery before concession).
-- **Q3 Equivalence.** The detector verdict for each candidate and each scored combination (§4).
-- **Q-HC.** Under H-DEC (alone, or with H-BW), does a collar-only clause give GR:58's `P(i)` and `β_E`
-  without the finite-total clause? Answer: yes with proof / no with countermodel / open.
-- **Leakage (#1014 item 2).** Does the candidate exclude C-LEAK? State the conditions needed.
+**Tests.**
+- **T-MOD.** Outcomes:
+  - *witness*: one model of L ∧ C with |S| infinite exists, so the candidate is not A1;
+  - *proved obstruction*: A1-RESTORE (a);
+  - *undetermined*: recorded as an item of the unit summary; the candidate is not scored.
+- **T-TXT.** C is compared clause by clause with Sub:92 at `feca0cd4`, Sub:82 and decision N's three reading
+  classes. A clause whose content is an item of A1-RESTORE or E3-REOPEN flags.
+- **T-DEP.** Each proof is checked for:
+  - a finite-representative result applied beyond its scope (CIRC-A1);
+  - any E3 or holographic step (part of E3-REOPEN (d)).
 
-The d=3 item (#1014 item 4) is outside this plan's capacity scope unless the owner directs otherwise (OQ-1).
+A flagged candidate is EXCLUDED, with its evidence recorded.
 
-## 6. Outcome labels (first match; text generated from the recorded scores)
+## 5. Questions
+
+- **Q1 Consistency.** For each candidate and each required class, one explicit model satisfies L, the candidate
+  and K1–K4. For K2, GR's named conditions apply with the finite-total clause replaced by Q-HC's collar clause.
+  Alternatively: a proved obstruction, scoped to the class.
+- **Q2 Preservation (survival ledger, #1014 item 5).** One label per §2 consumer:
+  - survives unchanged;
+  - needs new proof (with a recovery note);
+  - fails in candidate;
+  - not applicable (finite-representative scope unchanged).
+
+  K2 labels are conditional on Q-HC. Pre-labels in Σ-C: the Boundary-only Lemma (stated "on a finite product …
+  uniform hidden prior", GR:112) and GR:132 "need new proof". The steps to recover are (D4), finite alphabets on
+  V ∪ B_n, and (D5), the uniform law on 𝒞_{B_n}, with Haar measure as the candidate for (D5).
+- **Q3 Equivalence.** The detector verdict for each candidate and for H-BW + H-DEC.
+- **Q-HC (decoupled branch only).** The question is stated for an abstract conserved shell, with
+  β = s_H′(E): no first-law identification and no value of ε.
+  - In Σ-Z and Σ-H it is already answered on `main` by the P7B Theorem (P7B:205–223), which assumes H1–H14 and
+    decoupled product dynamics, with H2 and H4 posited. That theorem is cited and not re-derived.
+  - SUBSTATE-1 asks only whether, in Σ-C, H-BW + H-DEC replace H2 (a finite boundary configuration set) with Haar
+    measure in place of counting. Answer: yes with proof / no with countermodel / open.
+  - The coupled branch is A1-EXIT X-71 / C1. It stays open and is not attempted (owner safeguard 3; no normalized
+    invariant shell law for a single-ℤ-orbit coupled bijection, P7B 6.3(ii)).
+- **K3 outside the uniform class.** Does H-BW give `I(V;V^c) ≤ b·|∂V|` for a hidden prior that is not uniform?
+  This is a Q1 item, not a preserved result.
+- **Leakage (#1014 item 2).** Per candidate, does it exclude C-LEAK in both forms, and under which extra
+  conditions?
+
+#1014 item 4 (d=3) is outside this capacity scope (OQ-1).
+
+## 6. Outcome labels
+
+The first match is taken for each candidate and for H-BW + H-DEC. Every proved obstruction is listed under every
+label.
 
 | Label | Condition |
 |---|---|
-| L0 VOID | Any of: a §7 control fails; the detector misclassifies a control; a §9 checkpoint ran out of order |
-| L1 ALL-EXCLUDED | Every candidate is flagged A1-RESTORE or E3-REOPEN |
-| L2 COEXIST | An unflagged candidate holds Q1 in Σ-Z and Σ-C for K1 to K4, with every Q2 consumer "survives unchanged" or a completed new proof, a verified independent prediction, and no rejection criterion met |
-| L3 COEXIST-PARTIAL | An unflagged candidate holds Q1 for a named subset of capacities or classes; the rest are listed with labels |
-| L4 NO-GO (scoped) | A proved obstruction for a candidate class; stated only for that class (Code Review Rules, negative results) |
-| L5 INCONCLUSIVE | Otherwise; the text lists the open items |
+| EXCLUDED | A1-RESTORE or E3-REOPEN flagged |
+| GUARD-UNDETERMINED | T-MOD undetermined |
+| REJECTED | A §3 rejection criterion is met |
+| COEXIST | Q1 holds in Σ-Z and in at least one Σ-C instance, for K1–K4; every Q2 label is "survives unchanged", a completed new proof, or "not applicable"; a prediction passes the non-restatement test |
+| PARTIAL | Proved for at least one item not delivered by L at the pin (K2 in Σ-C, K3 outside the uniform class, Q-HC in Σ-C, or a Q2 label that moves); otherwise as COEXIST short of it |
+| NO-GO | A proved obstruction for the candidate in a named class only |
+| INCONCLUSIVE | Otherwise; the open items are listed |
 
-The two answers to OQ-4 are printed side by side. An L2 or L3 outcome adopts nothing. At most it puts a
-candidate to the owner under §A.29 and §A.50 item 6.
+**Unit summary.**
+- VOID if a §7 control fails, the detector misclassifies a control, or a §9 checkpoint ran out of order.
+- Otherwise it lists:
+  - the labels;
+  - the E3-ADJ records;
+  - the GUARD-UNDETERMINED items;
+  - the #1009 residue;
+  - the preferred survivor under §3's ordering.
 
-## 7. Controls (known answers; run and committed at CK-2, before any candidate is scored)
+Both answers to OQ-4 are printed. Nothing is adopted. At most a candidate is put to the owner (§A.29, §A.50
+item 6).
+
+## 7. Controls (run and committed at CK-2, before scoring; answers re-derived, none taken from off-`main`)
 
 | Id | Object | Known answer |
 |---|---|---|
-| C-A1 | A1 verbatim | A1-RESTORE and A1-EQUIV |
-| C-A1d | Disguised forms: the "counting measure on S" selection; H-count's finite-total clause stated globally; "every sector finite" | A1-RESTORE |
-| C-E3 | Sub:82 verbatim; `|C_V×C_B| ≤ e^{A/4}`; an "admissible iff region entropy ≤ A/4" rule; an E3-S selection | E3-REOPEN |
-| C-NEG | Ledger (xv) per observer; GR's one-mode-per-area hypothesis at its existing status (GR:90, :589); Theorem 24(iii) | not flagged |
-| C-DEC | #1016 D map (decoupled shift) | constant records; K4 bounded |
-| C-XOR | #1016 R map at q = n+1, n = 1..9, exact prefix enumeration | i.i.d. visible bits; history entropy n+1 bits; 1 bit per tick |
-| C-TOG | #1016 Q map | rooted Γ₁ = all(1/2), Γ₂ = I |
-| C-LEAK | Continuum carrier read into one boundary mode at increasing resolution | per-mode entropy unbounded; must fail any candidate claiming K2 |
-| C-AREA | SM:122 on small tori, q = 2, 3, uniform law, exact | `I(V;V^c) ≤ |∂V| log₂ q` holds; with q growing, the bound grows without limit |
-| C-CAP | CAP-PHYS C-2 (prefix-free code) and C-4 (one cell added per tick) | K-IND no; U-T no |
-| C-SCORE | A constructed table in which a flagged candidate scores L2 | detected as an error |
+| C-A1 | Sub:92 verbatim | A1-RESTORE |
+| C-A1d | Global "counting measure on S"; "every sector finite"; a deep prior supported on finitely many configurations; one supported on periodic configurations only | A1-RESTORE ((c), (b), (e), (e)) |
+| C-HC | H-count as stated at GR:58 | A1-RESTORE by (a); it is not a candidate |
+| C-E3 | Sub:82; `|C_V×C_B| ≤ e^{A/4}`; "admissible iff region entropy ≤ A/4"; an E3-S selection | E3-REOPEN |
+| C-NEG | (xv) per observer; GR:90's one-mode-per-area clause, detached from H-count's finite-total clause; Theorem 24(iii) (Sub:251); Σ-Z's per-site alphabet | not flagged |
+| C-BWL | Local H-BW-type bandwidth (borderline) | not flagged |
+| C-ADJ | A derived bulk bound of order the area | E3-ADJ, scored |
+| C-DEC | #1016's decoupled shift | constant records |
+| C-XOR | #1016's shift with XOR; m = n+1 hidden bits at horizon n | i.i.d. visible bits; record length n+1; history entropy n+1 bits |
+| C-1009p | Σ-C(p), lowest-digit readout | factors through Z/p (b = log₂ p); Γ_{ord(F mod p)} = I |
+| C-1009R | Σ-C(R), single-site readout | no finite factoring (b = ∞); Γ_t uniform for t ≥ 1 |
+| C-LEAK | R/Z mode with Haar measure, read at resolution 2^-k | k bits; unbounded in k |
+| C-LEAK-acc | A b-bit link into a continuum collar mode over t ticks | min(b·t, log₂ of the mode alphabet), unbounded for a continuum; kernel anchor `modes_must_be_finite` |
+| C-AREA+ | q = 2, uniform on configurations of fixed global parity | I(V;V^c) = 1 bit |
+| C-AREA− | A law copying V° into V^c | I = |V°| log₂ q > |∂V| log₂ q when |V°| > |∂V| |
+| C-P7B5 | P7B node 5 (finite boundary count, ℕ-valued deep sector) | slope undetermined (a family of invariant laws) |
+| C-P7B6 | P7B 6.3(ii) (single ℤ-orbit coupled bijection) | no normalized invariant shell law |
+| C-SCORE | A flagged candidate scored COEXIST | detected |
 
-The #1016 maps and the C-AREA enumeration are re-derived under this unit's own record (standard-library Python,
-exact rationals). #1016's off-`main` probe is provenance only.
+Method: exact computations in the Python standard library, with exact rationals. C-1009p and C-1009R
+re-derive #1009's facts; #1009's probes are provenance only.
 
-## 8. Import and circularity flags
+## 8. Import and circularity flags (beyond §4)
 
 | Flag | Meaning | Effect |
 |---|---|---|
-| CIRC-A1 | A step uses finiteness of S, or applies a finite-representative result outside its scope | detector hit |
-| CIRC-E3 / IMP-HOLO | A step uses E3 or the holographic/Bekenstein bounds (Main:714 calls their use at the foundational layer circular) | detector hit |
-| CIRC-HC | H-count's finite-total clause is used to justify a finite boundary count, which then justifies H-count | demote to fails |
-| CIRC-UNIF | The uniform class H-µ(φ,Θ) is used to derive K3, which then is used to justify the class (AW-3) | demote to fails |
-| CIRC-FIT | b, σ, ε or κ is chosen after `ħ` or the area scaling is seen | rejection criterion |
-| AMB-Q | An ambient quantum import (speed limits, entropy bounds of QFT) | counted per OQ-4; labelled non-native |
-| IMP-𝓘2 | The first-law energy clause or another GRAV-PHYS item is used | marked; GRAV-PHYS's to decide |
+| CIRC-HC | H-count's finite-total clause is used to justify the boundary count that justifies H-count | the item is labelled "fails" |
+| CIRC-UNIF | H-µ(φ,Θ) is used to derive K3, which then justifies the class (AW-3) | the item is labelled "fails" |
+| CIRC-FIT | b, σ, ε or κ is chosen after ħ or the area scaling is seen | rejection |
+| AMB-Q | An ambient quantum import | counted per OQ-4; labelled non-native |
+| IMP-𝓘2 | A GRAV-PHYS item is used | marked; not resolved |
 
-## 9. Stages and invariant → checkpoint table
+## 9. Stages, invariants and checkpoints
 
-**Stages.** Each checkpoint is committed and pushed to the unit's research branch before the next stage starts.
-- CK-0: plan frozen and pinned.
-- CK-1: consumer map re-derived from `main`, dossiers and detector frozen.
-- CK-2: controls run.
-- CK-3: Q1 to Q3, Q-HC and leakage scored.
-- CK-4: §A.31 depth-first skepticism pass, then the verdict generated.
-- CK-5: independent non-author review of the result.
+Each checkpoint is committed and pushed to the unit's research branch before the next stage starts.
+- **CK-0.** The owner freezes the plan (§A.50 item 5).
+- **CK-1.** The consumer map is re-derived from `main`, and the following are frozen together: the dossiers, the
+  predictions, the non-restatement verdicts, the ordering and the detector.
+- **CK-2.** The controls are run.
+- **CK-3.** Q1–Q3, Q-HC, K3 and leakage are scored.
+- **CK-4.** The §A.31 depth-first skepticism pass, then the generated labels.
+- **CK-5.** Independent non-author review of the result.
 
-| Invariant | Checkpoint that measures it |
+| Invariant | Checkpoint |
 |---|---|
-| The consumer map of §2 is read from `main` at the pin, not taken from CAP-PHYS | CK-1 commit, with line citations |
-| Dossiers, rejection criteria and detector are fixed before any score | CK-1 commit precedes the CK-3 commit (git order) |
-| Controls pass before scoring | CK-2 commit holds the control outputs; exit status 0 for computed controls |
-| No candidate is flagged A1-RESTORE, A1-EQUIV or E3-REOPEN and still scored | CK-3 table cross-checked against the CK-2 detector record |
-| No premise is adopted; no manuscript or Issue edit | CK-4 diff touches only the unit's directory |
-| Labels are not raised after yields are known | CK-4 change log: every change after CK-3 lists the old value and is a demotion |
-| A favourable branch gets maximum skepticism | CK-4 pass section, one node per L2/L3 claim |
-| The result is reviewed by a non-author | CK-5 review record on the guiding PR |
+| Consumer map read from `main`, not from CAP-PHYS | CK-1, with line citations |
+| Predictions and criteria fixed before any score | CK-1 commit precedes CK-3 (git order) |
+| Controls pass before scoring | CK-2 outputs; exit status 0 |
+| No flagged candidate is scored | CK-3 table checked against the CK-2 detector record |
+| Nothing adopted; only the unit directory changes | CK-4 diff |
+| After CK-3, labels change only to correct a recorded scoring error, with evidence and the old value | CK-4 change log |
+| Favourable branches get maximum skepticism | CK-4, one node per COEXIST or PARTIAL claim |
+| Non-author review | CK-5 record on PR #1684 |
 
-A missed checkpoint order is L0, as CAP-PHYS (CK-2) and FACT-PHYS (D-1) showed. It cannot be cured afterwards.
+## 10. Resources and stops
 
-## 10. Resources and stop conditions
+Paper derivations plus the small exact computations of §7. No Lean build, dispatch or CI launch. Stop and tell the
+owner on any of:
+- a detector misfire or a control failure;
+- a §A.26 anomaly;
+- any step needing an E3 reading, a GRAV-PHYS item resolved, the coupled shell law, diffusivity, or a new premise
+  adopted.
 
-- **Method.** Paper derivations plus small exact computations (C-XOR, C-TOG, C-AREA, Q1 witness models). No Lean
-  build, no workflow dispatch, no launch. Heavy work moves to CI under a separate approval (§A.40).
-- **Stop.** Stop on any of:
-  - a detector misfire;
-  - a control failure;
-  - a provenance anomaly (§A.26);
-  - any step needing an E3 reading, a GRAV-PHYS item resolved, or a new premise adopted.
+## 11. §A.42 item 8
 
-  The owner is told.
-
-## 11. §A.42 item 8 trace
-
-The references are listed in EVIDENCE §3, each classified by reading the claim it supports. No reference is used
-as support off `main`.
-- CAP-PHYS's F* and FACT-PHYS's H-OBS enter as provenance. Their content is re-derived from `main` at CK-1.
-- #1016's trichotomy is re-derived (C-DEC, C-XOR, C-TOG).
-- Decision N is quoted as #914 records it.
+EVIDENCE §3 classifies each off-`main` reference. None supports a claim. P7B and the A1-EXIT records are on `main`.
 
 ## 12. Owner questions (defaults apply if no answer is recorded)
 
-- **OQ-1.** Scope is #1014 items 1, 2, 3 and 5; item 4 (d=3) is deferred. The coordinator's stage checkpoints
-  are CK-0 to CK-5. *Default: yes.*
-- **OQ-2.** May execution run the small exact standard-library computations of §7 locally, with no CI launch?
-  *Default: yes, under the execution approval.*
-- **OQ-3.** Is the H-count split right: the finiteness clause to SUBSTATE-1, the first-law clause to GRAV-PHYS?
-  *Default: yes.*
-- **OQ-4.** Do ambient quantum imports count toward coexistence? *Default: as CAP-PHYS: counted, labelled
-  non-native, verdict printed both ways.*
-- **OQ-5.** Should H-OBND cite FACT-PHYS's H-OBS rather than re-scope it? *Default: cite it; capacity
-  consequence only.*
-- **OQ-6.** Does this Supporting (provisional) unit need a recorded reason under §A.47 item 2 while
-  higher-tier items are ready? *Default: the owner's planning authorization records none; please state one if
-  needed.*
-- **OQ-7.** Confirm that the Main:226 versus A/4 conflict, and U-O at horizon scale, stay out of scope under
-  decision N. *Default: yes; E3-ADJ hits are recorded only.*
+- **OQ-1.** Scope is #1014 items 1, 2, 3 and 5; d=3 is deferred. The coordinator's stage checkpoints are CK-0 to
+  CK-5. *Default: yes.*
+- **OQ-2.** May execution run the §7 computations locally, with no CI launch? *Default: yes, under the execution
+  approval.*
+- **OQ-3.** Is the split right: abstract shell to SUBSTATE-1, the 𝓘2 items to GRAV-PHYS, the coupled branch left
+  at X-71? *Default: yes.*
+- **OQ-4.** Do ambient quantum imports count? *Default: as CAP-PHYS: counted, labelled non-native, both answers
+  printed.*
+- **OQ-5.** Is the merge of H-OBND into H-BW, with H-OBS cited from FACT-PHYS, acceptable? *Default: yes.*
+- **OQ-6.** Does this Supporting (provisional) unit need a §A.47 item 2 reason while higher-tier items are ready?
+  *Default: none recorded.*
+- **OQ-7.** Confirm that the Main:226 versus A/4 conflict, U-O and E3-ADJ findings stay record-only. *Default: yes.*
