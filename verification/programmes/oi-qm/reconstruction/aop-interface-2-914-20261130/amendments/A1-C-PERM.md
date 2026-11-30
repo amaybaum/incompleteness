@@ -50,7 +50,7 @@ These replace C-PERM in PLAN §5 from this amendment on. Each tests one kernel o
   - `genTheory_avail_conj` (SubstratumSource.lean:103) turns class membership plus the isometry identity into availability of the conjugation.
 
   So the quarter phase is available at every level. **Layer:** a composition of three named kernel statements, written here on paper. The kernel at `D` contains no single theorem stating `PhasesAvailable` for this theory, and none was built.
-- **No `rot`.** `substratumGen_not_control : ¬ HasCompositeUnitaryControl (genTheory substratumClass substratumClass_arch (Fin 2))` (StructuralClosure.lean:330). Its proof applies the control hypothesis to `rot` (DiagonalTheory.lean:368) at level 1, realizes that conjugation by monomial Kraus operators, and contradicts `rot_not_preservesDiag` (:381) through `preservesDiag_conj_of_monomial` (SubstratumInterface.lean:101). So conjugation by `rot` is not available at level 1. **Layer:** named kernel theorem. Its stated conclusion is the stronger ¬`HasCompositeUnitaryControl`; "no `rot`" is the step its proof uses.
+- **No `rot`.** `substratumGen_not_control : ¬ HasCompositeUnitaryControl (genTheory substratumClass substratumClass_arch (Fin 2))` (StructuralClosure.lean:330). Its proof applies the control hypothesis to `rot` (DiagonalTheory.lean:368) at level 1, realizes that conjugation by monomial Kraus operators, and contradicts `rot_not_preservesDiag` (:381) through `preservesDiag_conj_of_monomial` (SubstratumInterface.lean:101). So conjugation by `rot` is not available at level 1. **Layer:** a step of `substratumGen_not_control`'s proof, read on paper; no named theorem states it. That step implies the theorem's stated conclusion, ¬`HasCompositeUnitaryControl`, which is the weaker statement.
 
 **Consequence for S1.**
 - The void that S1.md DV-0 recorded for stated-access verdicts is lifted, subject to the targeted independent confirmation.
@@ -69,7 +69,7 @@ These replace C-PERM in PLAN §5 from this amendment on. Each tests one kernel o
 
 The owner decision says (quoted): "However, distinguish: Eliminating FP-4 as an explicitly stated assumption. Deriving FP-4 from another assumption. Replacing FP-4 with a genuinely weaker physical principle. Deriving FP-4 from perfect distinguishability could provide explanatory progress if perfect distinguishability has stronger independent physical justification, even if the logical requirement is not eliminated."
 
-In S3, every finding about FP-4, W-BIT or D-EFF records exactly one of these classes, beside its PLAN §6 cell:
+In S3, every finding about FP-4, W-BIT or D-EFF records one or more of these classes, or none, each with its test, beside its PLAN §6 cell:
 
 | Class | Meaning | Test recorded with the finding |
 |---|---|---|
