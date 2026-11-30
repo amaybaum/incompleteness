@@ -1,0 +1,319 @@
+# #1556 OI-STRING T_max unit: plan (rev0)
+
+## Status
+
+- **Stage.** Plan for independent non-author acceptance. No argument has been made and no computation has been run. The argument starts only after the plan is accepted and execution is separately approved by the owner.
+- **Authorization.** Bounded planning only (owner `amaybaum`, 2026-11-30), quoted as relayed: "Approved: bounded planning for OI-AOP-1 (#1641) and OI-STRING (#1556). Execution requires separate approval. … For OI-STRING, independently assess the existing confinement obstruction and investigate its finite-time extension T_max(r,q). Distinguish native excitations from emergent effective strings. Use separate branches, obtain independent plan acceptance … Do not introduce new physical premises or modify manuscripts." The GitHub record of this decision has not been located (EVIDENCE §8, X9). It must be quoted on `main` with author and time before landing.
+- **Pin and home.** `main` at `73341899b6b1d65c7ca9b60b763b18e5c9c93102`. Directory `verification/audits/foundations/oi-string-tmax-1556-20261130/`, branch `research/oi-string-tmax-1556-20261130`, separate from the OI-AOP-1 (#1641) branch. The evidence is in EVIDENCE.md (rev0), whose labels E1–E20, O1–O9 and X1–X10 are used below.
+- **Scope.** Bounded and paper-only: hand derivation and source reading. Excluded: computation, Lean, manuscript, ledger or premise changes, new physical premises, CI dispatch, freeze and merge.
+
+## Goal link (§A.47)
+
+- **Item served.** #1556, tier Exploratory (owner, 2026-11-25, #1556 comment 7163940263), whose stated reason is that the work "must not displace existing higher-tier active work".
+- **What this work decides for it.**
+  - (i) Whether the landed native confinement obstruction (REPORT-r3 §5) survives an independent re-derivation, and on what scope.
+  - (ii) The value and scaling of T_max(r,q) for the record's native rule class, and which data classes it covers.
+  - (iii) Which native statements bear on effective-level descriptions, so that the S1/S1′ boundary of the bridge map is stated precisely.
+- **What it cannot decide.** Whether observer-level or effective strings exist (S1′, E20). The link names no expected outcome; expectations are disclosed separately below.
+
+## Which requirement each verdict addresses
+
+The owner distinguishes mathematical possibility, physical selection and operational realization.
+
+- **Mathematical possibility within the stated rule class.** Every verdict of this unit is of this kind: a statement about solutions of E1 under stated hypotheses.
+- **Physical selection.** No verdict addresses it, that is, whether nature's update is E1, which alpha it carries, or at which level alpha = 1/d belongs. Linearity is "a further restriction imposed on the selected lattice model" (SM:240), and the level of alpha is undetermined (SM:232).
+- **Operational realization.** No verdict addresses it, that is, whether an embedded observer can prepare or register a native excitation. #1558 found the observer interface operationally classical (X8).
+
+## No new physical premise
+
+- The unit adopts no premise, mechanism or selection principle.
+- Its inputs are:
+  - the rule E1 with its hypotheses, as the record states them;
+  - the corpus results listed in EVIDENCE §4–§5, cited with their status;
+  - standard algebra over Z/q and Laurent rings.
+- An effective description enters only as an object the corpus already names (D11), at the status the corpus gives it. No coarse-graining is introduced.
+- A step that would need anything else stops the affected item (Stop condition).
+
+## Definitions, fixed in advance
+
+- **D1. Rule class 𝓛.** E1 on Z^d, with q ≥ 2 and alpha ∈ (Z/q)^×, that is, alpha a unit modulo every prime factor of q.
+  - The record's class is d ≥ 2.
+  - d = 1 is admitted only for the separate question QB8.
+  - The selected update of Main:298 is the member (d, q, alpha) = (3, 2, 1).
+- **D2. Data and solution.**
+  - Data are a pair (x(0), x(1)) of configurations Z^d → Z/q, not both zero.
+  - x(t) for t ≥ 2 is given by E1. E1 has range 1, so it is defined for data of any support.
+- **D3. Support.** supp f = {a : f(a) ≠ 0}. A zero slice has empty support and is contained in every set. Intermediate zero slices are allowed (E12 passes through one).
+- **D4. Tubes.** For an integer r ≥ 0:
+  - Tube_r = {a : |a_1| ≤ r}, the record's tube, a slab;
+  - Cyl_r = {a : |a_1| ≤ r, |a_2| ≤ r} for d ≥ 2, a tube around a line when d = 3 (O3).
+- **D5. Data classes.**
+  - (F) finitely supported: the record's class.
+  - (P_L) periodic in a_d with period L, and finitely supported in the other coordinates: Corollary 3's class, now with no condition on gcd(L, q).
+  - (X) any data supported in the tube, with no finiteness or periodicity in a_2, …, a_d.
+  - (F) and (P_L) are subclasses of (X). O1 is resolved by stating (X) explicitly.
+- **D6. Stay time.** For data with D ⊆ S:
+  - τ(x; S) = sup{t ≥ 0 : supp x(s) ⊆ S for every 0 ≤ s ≤ t};
+  - the value ∞ is allowed.
+- **D7. T_max.** T_max(r; d, q, alpha, class, S) is the supremum of τ over nonzero data of the class with D ⊆ S.
+  - The owner's T_max(r,q) is the record's (E17): class (F), S = Tube_r, and the supremum over alpha ∈ (Z/q)^× and d ≥ 2.
+  - Any dependence on d or alpha that is found is reported.
+  - The other classes and tubes are secondary quantities, reported separately.
+- **D8. Settings.**
+  - **The infinite lattice Z^d.**
+  - **The torus (Z/L)^d (finite representative, Main:62).** Here only times t within the no-wrap window are admitted. For class (F) the window is E15's: the extent of D plus 2t + 1 is at most L in each coordinate. For class (X) the window is the a_1 condition (2r + 1) + 2t ≤ L.
+  - "For all time" has no content on the torus: every orbit is periodic.
+- **D9. Native excitation.** A solution, in the sense of D2, of a rule in 𝓛 on the substratum lattice itself. By linearity, the difference of two solutions of the same rule is again a solution (*N-diff*). A native statement about data in a tube is therefore a statement about tube-localized differences against any background solution.
+- **D10. Effective structure.** A feature of a description Π(history) for an admitted Π (D11), not of the native configuration. There are two kinds:
+  - **E-diff:** a localized difference between Π of two histories;
+  - **E-def:** a localized feature of Π of a single history that need not come from a localized native difference, for example a defect of a nonlinear readout of an extended configuration.
+- **D11. Admitted coarse-grainings.** These are admitted for classification only. Nothing is assumed about them beyond what the corpus states.
+  - **Π-V:** restriction and marginalization to a visible region V under the hidden prior (Main §3.2; GR §3.2 lemma (a); App. B under (D1)–(D5)).
+  - **Π-L:** the observer-level linear operator L_obs (SM:232, "the map φ→L_obs→Δ_g is not proved").
+  - **Π-M:** the nonlinear readout M = exp(2πi Lie[dφ]/q) and its induced measure (SM §6.5; SM:809, "under-determined").
+
+  Block averaging, renormalization maps and other coarse-grainings are not admitted, since admitting them would introduce a new premise.
+- **Level labels.** Every verdict carries one level label: **NATIVE** (about D9 objects) or **EFFECTIVE** (about D10 objects). A NATIVE no-go is never restated as an EFFECTIVE no-go.
+
+## Part A: independent assessment of the landed obstruction
+
+### Statements under assessment (quoted in EVIDENCE §2)
+
+| Id | Statement | Hypotheses as landed | Core |
+|---|---|---|---|
+| A-a | Light cone (E4) | E7 | yes |
+| A-b | Eventual growth with transient T*_u (E5) | E7 | yes |
+| A-c | Exact increment for prime q (E6) | E7, q prime | no |
+| A-C1 | No bounded-for-all-time solution (E8) | E7, class (F) | yes |
+| A-C2 | Tube exit by 4r + 4; T_max ≤ 4r + 3 (E9, E18) | E7, class (F), Tube_r | yes |
+| A-C3 | Transverse (a), (b) and tube exit for z-periodic data (E10) | d ≥ 3, class (P_L), gcd(L, q) = 1 | no |
+| A-sc | Scope: E1's class, the SM citations, and Main:298 as a member (E2, EVIDENCE §4) | — | no |
+| A-tor | Torus agreement window (E15) | — | no |
+| A-d1 | d = 1 glider at alpha = 1 (E13) | d = 1 | no |
+
+**Support layer and standing (EVIDENCE §3).** The statements are a paper proof checked by hand by one independent non-author model review at r2. They are accepted and preserved under §A.46 item 8, and not kernel-verified.
+
+### Method for each statement
+
+Every step carries an independence mark:
+- **D:** a different route, sharing no step with §5.3;
+- **H:** a hand re-derivation of the record's own step, written out in full without copying the record's text;
+- **S:** a step shared with the record, re-derived by hand and marked as not independent in method.
+
+| Id | Primary route | Fallback |
+|---|---|---|
+| A-a | **D.** The Main §3.3 coupling-graph cone (Main:370; kernel `iterate_dependsOnlyOn_ball` for the pointwise step), applied to the phase-space map (x(t−1), x(t)) ↦ (x(t), x(t+1)), whose coupling graph is the ℓ1 nearest-neighbour graph | **H:** the record's induction h_{x(t)} ≤ max(h_{x(t−1)} + c, h_{x(t−2)}) |
+| A-C1, A-C2 | **D1, the front route.** A leading-slice recursion along ±e_1, written over Z/q directly. It uses only that multiplication by alpha is injective on Z/q and on configurations, and it needs no CRT reduction, no field extension and no irreducibility. This is the R-tri kind of leading-term argument (EVIDENCE §5), used as a pattern only, not as a premise. Target statements, all unproved: (L-F1) with e_t := max{a_1 : a ∈ supp x(t)} (−∞ on a zero slice), e_{t−1} ≤ e_t implies e_{t+1} = e_t + 1, and symmetrically for the lower front; (L-F2) an exit bound for Tube_r derived from L-F1 and nonzeroness. Corollary 2's value is then read off | **H:** the record's derivation of Corollary 2 from (b) (the arithmetic of E9) |
+| A-b | **D2.** The norm N(x(t), x(t+1)) = x(t)² − P x(t) x(t+1) + x(t+1)² is conserved in t (SM:294 states that quadratic invariants exist; conservation of N is to be shown). Combine it with front monotonicity in a general direction u, using initial forms in the domain F_p[x^±], and reduce composite q to prime q by Step 1 (H). N ≠ 0 is attempted by a Newton-polytope argument; if that is not completed, Step 3 is re-derived by hand and marked **S** | **H** of Steps 4–6. This fallback is used if D2's transient constant is weaker than T*_u, so that (b) is checked as stated |
+| A-c | **H** of Step 5 | — |
+| A-C3 | **D1** for the tube-exit part: D1 is indifferent to the transverse coefficient ring, and so to gcd(L, q). **H** of Step 7 for (a) and (b) in transverse directions | — |
+| A-sc | Hand check of the reduction of Main:298 to E1 at (3, 2, 1). Check that SM:92, 106, 224, 232 and 240 say what EVIDENCE §4 quotes | — |
+| A-tor | **D.** The periodization of the infinite-lattice solution, combined with A-a | **H** of E15 |
+| A-d1 | Hand evaluation (control K5) | — |
+
+**Theorem recovery before concession.** If a statement's re-derivation fails at a step, the report records four things before labelling it: the strongest result that is re-derived, its hypotheses, the attempted repair, and the precise remaining gap. A failed re-derivation is not a refutation (AGENTS, Code Review Rules).
+
+## Part B: the finite-time extension T_max(r,q)
+
+### Questions, each with its own verdict
+
+- **QB1.** Is T_max(r,q) finite for every r ≥ 0 and every admissible q?
+- **QB2.** What explicit upper bound U(r,q) and lower bound L(r,q) hold, each proved?
+- **QB3.** How does T_max scale in r, and is a bound sharp?
+- **QB4.** Does T_max depend on q, alpha or d within 𝓛?
+- **QB5.** Do the answers extend to classes (P_L) with p | L for some prime p | q, and to (X)?
+- **QB6.** What are the answers for Cyl_r (d ≥ 2; string-like for d = 3)?
+- **QB7.** On the torus, which statements hold within the no-wrap window (D8)?
+- **QB8.** For d = 1, outside the record's class: what is T_max? This is reported separately and has no bearing on QB1–QB4.
+
+### Routes, fixed in advance
+
+1. **B-R1 (upper bound).** The front route D1 of Part A, applied to Tube_r. Because it works over any coefficient ring on which multiplication by alpha is injective, it is applied unchanged to (P_L) for every L and to (X) (QB5). Cyl_r ⊆ Tube_r transfers the upper bound to QB6.
+2. **B-R2 (lower bound).** The explicit time-reversed point source of E12, with the F3 convention x(0) = 0, x(1) = δ_0. Time reversal is the involution T(a, b) = (b, a) of SM:1227. The datum is checked separately against Tube_r and against Cyl_r.
+3. **B-R3 (fallback for the upper bound only).** Used if B-R1 fails at a named step: the record's Step 6, applied jointly to u = e_1 and u = −e_1, to sharpen 4r + 3.
+
+**Not opened.**
+- Tubes about non-coordinate directions.
+- Rules outside 𝓛: a centre term, anisotropic or non-unit coefficients, non-cyclic finite abelian groups, affine, nonlinear, rounded or state-dependent F.
+- Any statement about Π-M beyond Part C.
+
+### What would need computation (each needs separate owner authorization; none is run here)
+
+- **C-1.** Exact stay-map computations for small r, q and d. For class (P_L) on transverse tori, T_max is the largest t for which the linear map from tube data to the out-of-tube parts of x(2), …, x(t) has a nonzero kernel. Composite q needs module (Howell or Smith form) computations.
+- **C-2.** An exhaustive search over small finitely supported data, as a countercontrol for any exact value claimed.
+- **C-3.** Kernel formalization of L-F1 and the exit bound. This needs a Lean authorization.
+- **C-4.** Anything about Π-M. This first needs the readout map and the induced measure fixed, which is an owner decision (SM:809).
+
+A computation authorized later carries its own preregistered decision rule. It does not change a verdict of this unit after the fact.
+
+## Part C: native excitations and emergent effective strings
+
+The unit fills one transfer table. Rows are native results; columns are admitted descriptions.
+
+| Native result (NATIVE) | Π-V | Π-L | Π-M |
+|---|---|---|---|
+| N1: light cone (A-a) | | | |
+| N2: tube exit and T_max for N-diff against any background (D9) | | | |
+| N3: eventual growth in every direction (A-b) | | | |
+| E-def objects (EFFECTIVE) | | | |
+
+**Cell labels** (each cell gets exactly one, at the EFFECTIVE level):
+- **TRANSFERS:** a written one-direction derivation from the native result and corpus statements about Π, with Π's corpus status carried into the conclusion;
+- **DOES-NOT-TRANSFER:** an explicit witness, meaning a Π, a native result instance and a history for which the effective analogue fails;
+- **UNDETERMINED:** neither of the above;
+- **NOT-COVERED:** the effective object is not a native excitation of any kind the native result treats. This is fixed in advance for the E-def row.
+
+**Fixed in advance.** No outcome of Part C is an existence or non-existence verdict for effective strings. S1′ (E20) stays "unsupported; the earliest unsupported OI → strings step" under every outcome of this unit. A cell's label is not a statement about physical selection or operational realization.
+
+## Controls with known answers (hand-computed; answers disclosed)
+
+Each control is reproduced by hand in the report before any verdict.
+
+| Control | System | Known answer | Role |
+|---|---|---|---|
+| **K0.** Zero configuration | Data (0, 0) | x(t) = 0 for all t, so τ = ∞ for every S. Excluded by "nonzero" (D2). Every route names the step where nonzeroness is used | Trivially confined; excluded |
+| **K1.** Point source (known spreading) | Any member of 𝓛, d ≥ 1; x(0) = 0, x(1) = δ_0 | The coefficient of x(t) at ±(t−1)e_j is alpha^{t−1} (one walk), a unit, so h_{x(t)}(e_1) = t − 1 for t ≥ 1. D = {0} ⊆ Tube_r. It stays through t = r + 1 and first exits at t = r + 2 | Positive control for spreading |
+| **K2.** Time-reversed point source (record §5.4; r3 F3 convention) | Any member of 𝓛, d ≥ 1; T0 ≥ 0; y(0) = x(T0+1), y(1) = x(T0) with x from K1 | width_{e_1}(D) = 2T0, so D ⊆ Tube_{T0}, and D ⊆ Cyl_{T0} for d ≥ 2. By time reversal, y(s) = x(T0+1−s) for 0 ≤ s ≤ T0+1, so y(T0+1) = 0. Then y(T0+1+k) = −x(k). It stays in Tube_{T0}, and in Cyl_{T0} for d ≥ 2, through s = 2T0 + 2 and first exits at s = 2T0 + 3. At d = 2, q = 3, alpha = 1 and T0 = 5, 8, 11 the widths are 10, 16 and 22, as the r3 delta review reports | Lower-bound witness; the record's own control |
+| **K3.** alpha ≡ 0 (record countercontrol) | d = 2, q = 7, alpha = 0 | x(t+1) = −x(t−1): period 4, τ = ∞ for every tube containing D. Every route must fail at its alpha-unit step | Countercontrol |
+| **K4.** Mixed components (record countercontrol) | d = 2, q = 10, alpha = 5 | Data valued in 2Z/10Z ≅ Z/5, where alpha ≡ 0: period 4, confined. Data valued in 5Z/10Z ≅ Z/2, where alpha ≡ 1: spreads as in K1 | Countercontrol; tests the composite-q handling |
+| **K5.** d = 1 glider (record countercontrol) | d = 1, alpha = 1, any q; x(0) = δ_0, x(1) = δ_1 | x(t) = δ_t. h(e_1) = t and h(−e_1) = −t, so (b) fails in direction −e_1. D ⊆ Tube_r for r ≥ 1; it stays through t = r and exits at t = r + 1 | Countercontrol for A-b; positive control for a front advancing in one direction |
+| **K6.** Selected update (Main:298) | d = 3, q = 2, alpha = 1; x(0) = 0, x(1) = δ_0 | x(2) = Σ_j (δ_{e_j} + δ_{−e_j}). x(3) = P²δ_0 − δ_0 = δ_0 + Σ_j (δ_{2e_j} + δ_{−2e_j}): the six mixed sites ±e_i ± e_j and the origin's P² coefficient 6 vanish mod 2. So \|supp x(3)\| = 7 and h_{x(3)}(e_1) = 2 | Native instance; the interior is thinned while the extreme points survive |
+| **K7.** Leading-term structure (#1245 K7) | d = 1, q = 2, alpha = 1; P_0 = I, P_1 = A, P_{t+1} = AP_t + P_{t−1} | P_5 = A⁵ + A (mod 2); entry (x, y) is 1 exactly when \|y − x\| ∈ {1, 3, 5}; the leading coefficient is 1 | Checks the leading-coefficient principle D1 uses |
+
+The record also used two kinds of control that are not reproducible by hand: random and sparse data, and the z-periodic runs (REPORT-r3 §5.7). They are listed as provenance (X6) and not used. Its d = 1, alpha = 2, q = 5 run was "reported only" by the record and is not a control here.
+
+**Effect of a failed control.**
+- A failure of K0, K1, K2, K3 or K5 makes Parts A and B VOID.
+- A failure of K4 voids every composite-q statement.
+- A failure of K6 voids A-sc.
+- A failure of K7 voids route D1, and the fallbacks are used.
+
+## Decision rules (first match; not relaxed after results)
+
+### Part A, for each statement
+
+1. **VOID.** A control governing the statement fails, or a corpus input is mis-cited.
+2. **REFUTED.** An explicit datum within the statement's hypotheses is shown by hand to violate its conclusion. A broken proof step alone does not reach this label.
+3. **CONFIRMED-NARROWER.** The conclusion is re-derived only under strictly narrower hypotheses or with a weaker constant, and no counterexample to the stated form is found. The narrowing and the recovery note are recorded.
+4. **INCONCLUSIVE.** The conclusion is neither re-derived nor refuted.
+5. **CONFIRMED.** The conclusion is re-derived as stated, with each step marked D, H or S.
+
+**Aggregate verdict (core: A-a, A-b, A-C1, A-C2).** The worst label among the core statements, in the order VOID > REFUTED > INCONCLUSIVE > CONFIRMED-NARROWER > CONFIRMED. The statements outside the core are reported with their own labels and do not enter the aggregate. Every Part A verdict carries the label NATIVE.
+
+### Part B, for (F) and Tube_r: QB1–QB4
+
+1. **VOID.** A Part B control fails, or Part A is VOID.
+2. **REFUTES-RECORD.** Part A is REFUTED at A-C2: a datum stays in Tube_r beyond 4r + 3. That datum's τ is reported, and QB1 is answered by it.
+3. **T-EXACT(f).** U(r) = L(r) = f(r) is proved for every r ≥ 0, uniformly over admissible q, over alpha and over d ≥ 2. The upper bound must be proved by an argument and the lower bound by an explicit datum: each direction has its own witness (§A.34). QB4 reads "independent of q, alpha and d" only if f does not involve them.
+4. **T-BRACKET(L, U).** Both bounds are proved, L < U for some r, and at least one bound improves on the record: either U(r) < 4r + 3 for some r, or L is explicit where the record has only "of order r".
+5. **T-RECORD.** Only the record's bounds are re-derived.
+6. **T-OPEN.** The upper bound is not re-derived (A-C2 is INCONCLUSIVE).
+
+**QB5–QB8.** For each class, tube and setting, the sub-verdict is one of:
+- **EXTENDS(bounds):** the bounds are proved for that case;
+- **NOT-EXTENDED(step):** the route fails at the named step;
+- **NOT-REACHED:** the stop condition applied.
+
+Every Part B verdict carries the label NATIVE.
+
+### Part C, for each cell
+
+The labels are defined above. A cell is TRANSFERS or DOES-NOT-TRANSFER only with its written derivation or witness; otherwise it is UNDETERMINED. Every Part C label carries the label EFFECTIVE.
+
+### Scope of negative results (Code Review Rules, "Bridge and no-go scope")
+
+- Each REFUTED, T-EXACT, T-BRACKET or EXTENDS verdict names the class it covers: rule, d, q, alpha, data class, tube and setting.
+- No verdict is stated for a rule outside 𝓛 or for an effective description.
+
+## Productivity test (§A.31), fixed before the argument
+
+**Part A.** The outcome is classified as follows:
+- **CONFIRMING** if CONFIRMED;
+- **ELABORATING** if CONFIRMED-NARROWER with a precise narrowing;
+- **NEW** if REFUTED.
+
+**Part B.** It is a gem only if both of the following hold:
+- it yields a fact strictly stronger than "T_max ≤ 4r + 3 and of order r" (an exact value, a proved explicit lower bound, an improved constant, or coverage of (P_L) with p | L or of (X));
+- that fact constrains the bridge map's S1 row, or exposes a hidden assumption.
+
+Otherwise it is ELABORATING. Before any novelty claim, a bounded literature check is made on the polynomial treatment of additive cellular automata ([background], Martin-Odlyzko-Wolfram 1984). Every literature statement is marked verified or [background], as in the record. A novelty claim not checked against the literature is limited to "new to the corpus".
+
+## Outcomes fixed in advance (disclosure)
+
+**Known before the argument.**
+- E1–E20, the two delta reviews, and the answers of K0–K7.
+- K2 implies T_max(r) ≥ 2r + 2 for Tube_r and Cyl_r, for every member of 𝓛 and every d ≥ 1, once its time-reversal step is written out. The record states only "of order r".
+
+**Expected (planning-time sketch, not evidence).**
+- **Part A:** CONFIRMED for the core.
+- **Part B:** the front route D1 suggests that the upper bound meets K2's value. The expected verdict is T-EXACT(2r + 2) for class (F) and Tube_r, uniformly in q, alpha and d ≥ 2, and EXTENDS(2r + 2) for (P_L) with any L, for (X) and for Cyl_r. QB8 is expected to give the same value for d = 1, where the record makes no claim.
+- **Part C:** N1 × Π-V TRANSFERS, through GR App. B. N2 × Π-V TRANSFERS only for the part of a native front that lies in V. Every Π-L and Π-M cell is UNDETERMINED, and the E-def row is NOT-COVERED.
+
+**Favourable-branch scrutiny (§A.31).** The expected Part B outcome is stronger than the record in constant and in scope, and it comes from a simpler route. That route is therefore pressure-tested at each of these points, and each check is recorded in the report:
+- (i) zero slices (D3);
+- (ii) composite q, where only injectivity of multiplication by alpha is available;
+- (iii) data with infinite transverse support (class (X));
+- (iv) the torus window (D8);
+- (v) the countercontrols K3, K4 and K5 must defeat the route at the step that uses the unit hypothesis or the direction;
+- (vi) the upper bound must be consistent with K2's exact stay time.
+
+**Reachable verdicts.** Every label in the decision rules is reachable. The rules do not depend on which value is found.
+
+## Three-way distinction
+
+| Requirement | Addressed here? | Why |
+|---|---|---|
+| Mathematical possibility | Yes, for 𝓛 only | All Part A and Part B verdicts, and the Part C cells as statements about named descriptions |
+| Physical selection | No | That nature's update lies in 𝓛 is the posit ledger's (vii) and (xiii) and SM:240. Nothing here supports or weakens it |
+| Operational realization | No | No preparation, registration or observer statistics are treated. #1558's classical interface stands (X8) |
+
+## Invariants and checkpoints (§A.41)
+
+| # | Invariant asserted | Checkpoint that measures it |
+|---|---|---|
+| I1 | No computation is run | The report lists no scripts, digests or outputs of its own. The branch diff (`git diff --stat` against the pin) contains only `.md` files in the unit directory |
+| I2 | No manuscript, ledger, Lean or premise change | The same diff touches no path outside `verification/audits/foundations/oi-string-tmax-1556-20261130/` |
+| I3 | No new physical premise | The report's premise table lists every input of every step, with its corpus anchor (EVIDENCE §4–§5) or "standard algebra". The reviewer checks each row |
+| I4 | Every verdict carries one level label | The verdict table has a non-empty NATIVE/EFFECTIVE column in every row, and no NATIVE no-go row is restated with an EFFECTIVE label |
+| I5 | Controls precede verdicts, with the disclosed answers | Report §1 reproduces K0–K7 with their values, and the reviewer compares them with this table |
+| I6 | The decision rules are not relaxed | The report records PLAN.md's SHA-256 at acceptance; the PLAN blob at the report commit has the same hash |
+| I7 | Each step's independence is marked | The Part A table has a D/H/S column for every step |
+| I8 | Equivalences have both directions | Every "exactly", "=" for T_max or "iff" in a verdict names its upper-bound witness and its lower-bound witness separately (§A.34) |
+| I9 | Negative results name their class | Each no-go row has the scope fields of the scope rule |
+| I10 | Off-`main` references are classified | The report carries a trace table in the form below, and no row is "support off `main`" unless closed |
+| I11 | The pin is fixed | The report states pin `73341899`, and its line citations resolve at it |
+| I12 | No push beyond the branch | The guiding PR is a draft. No `workflow_dispatch`, freeze or merge appears in its timeline |
+| I13 | The stop condition is honoured | The report's last section lists each stop trigger met and the label it caused |
+
+## Off-`main` reference trace (§A.42 item 8)
+
+| Reference | Claim in this plan | Classification |
+|---|---|---|
+| PR #1563 comments 7166923987, 7169921558, 7169922464 | Review standing of the record | Provenance. REPORT-r3 §0 on `main` states the standing. No verdict uses the reviews' mathematics or computations |
+| PR #1563 comment 7186144944; #1169 comments 7184808247 and 7185991140 | The record's acceptance and preservation | Provenance; no verdict depends on it |
+| #1556 comment 7163940263 | Tier and the owner's reason (Goal link) | Provenance. The tier is planning data (§A.45 rule 1) |
+| #1556 comments 7166997452 and 7188019554 | Scope history | Provenance |
+| REPORT-r3 §5.7 scratch scripts | Not used (Controls) | Provenance |
+| The owner authorization of 2026-11-30 | This unit's authorization | Support off `main`, not yet located. Closed before landing by quoting it on `main` with author and time |
+| #1245 record (R-tri, B-up, K7) | Analogue for D1 and control K7 | Support on `main` (preserved record). Used as a pattern and a control, not as a premise (§A.46 item 7) |
+| #1558 findings | Operational-realization row | Context; the kernel identifiers are on `main` |
+| #1641 | Branch separation | Provenance |
+
+## Does not establish
+
+- That nature's update is E1, or any physical-selection or operational claim. No correctness band moves.
+- Anything about rules outside 𝓛, including the general linear rules of ledger (xiii) with a centre term, anisotropy, non-unit coefficients or non-cyclic groups, and nonlinear, rounded or state-dependent rules.
+- The existence or absence of effective, observer-level or emergent strings (S1′), flux tubes, or gauge confinement in the SM §6.5 sense (O4).
+- Effective string dynamics, quantization, or anything in the holography ladder (H1–H6) or the reverse direction (R1–R4).
+- Kernel verification of the record's §5 or of this unit's results.
+- Any correction of the landed record. A REFUTED or CONFIRMED-NARROWER verdict is reported to the owner. A frozen or preserved record is corrected only as §A.42 item 6 and §A.46 provide.
+- Any manuscript change. Findings that bear on manuscripts are listed for a separate owner decision (§A.25, §A.27).
+
+## Stop condition
+
+The unit stops in any of these cases:
+- at the first failed control, with the VOID scope stated under "Effect of a failed control";
+- at any step that would need a computation, a new premise, a rule outside 𝓛, a fixed choice of Π-M or its measure, or kernel work. The step is recorded, and the affected item is labelled INCONCLUSIVE (Part A), T-OPEN or NOT-REACHED (Part B), or UNDETERMINED (Part C);
+- once every Part A statement has a label, Part B has a verdict for QB1–QB4 and a sub-verdict or NOT-REACHED for QB5–QB8, and every Part C cell has a label. Nothing beyond these is opened.
+
+**Output.** One REPORT.md in the unit directory, with the controls first, then Part A, Part B and Part C, the premise table, the trace table and the stop record. It goes to independent non-author result review, and then to the owner. Landing, if any, is a separate owner decision under §A.46 item 8.
