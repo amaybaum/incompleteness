@@ -1,6 +1,10 @@
-# OI-QM-APPROX-2 under #1216: physically justified robustness of finite-precision quantum equivalence (report, revision r1)
+# OI-QM-APPROX-2 under #1216: physically justified robustness of finite-precision quantum equivalence (report, revision r1.1)
 
-**Standing: WIP / UNVERIFIED.** This is a model-written paper execution report, revision r1. It answers the independent result review of `ebd341e9` (REVISE, narrow: R1–R4 and N1–N4) and the owner's directions at #914 c.7287788745 and c.7287869351. Nothing is adopted. No computation, enumeration or Lean was run. No manuscript, census or registry is changed.
+**Standing: WIP / UNVERIFIED.** This is a model-written paper execution report, revision r1. It answers the independent result review of `ebd341e9` (REVISE, narrow: R1–R4 and N1–N4) and the owner's directions at #914 c.7287788745 and c.7287869351.
+
+**r1.1.** Applies the optional nits of the delta check of r1 at `69bc6d60` (CONFIRMED-WITH-NITS); the CK-4 nits are in `CK-4-VERDICT.md`, and here only N-d (the CK-2c row). Nothing else changes.
+
+Nothing is adopted. No computation, enumeration or Lean was run. No manuscript, census or registry is changed.
 
 ## Records
 
@@ -57,7 +61,7 @@
 |---|---|---|
 | CK-2a | Eight controls green. The plan-time stability readings are re-derived: TV ≤ K·η for P-dyn and P-ins and ≤ η for P-prior, with C = 1. The P-noise union bound is K·s·η₁. The plan-time negative under (a) is reproduced (threshold 1/368, under the structure rules). | [EA], [P-rec] |
 | CK-2b | Q0 finds no physical derivation of any condition. New row C8: the δ-forms, T_R and M_C run on complex matrix kinematics taken as given (IQ-KIN). G5 is refined to robustness against effective noise. Every candidate scores physical ABSENT-AT-BOUND overall, is Layer-0, is capped at ROBUST-PROVISIONAL, and is not IQ. | readings of located sources |
-| CK-2c | Readings R-BOUND, R-TICK and R-FRESH. HR-DIST: only the η_c term matters (readouts are exact). HR-NOISE: V_0 is exact. Under (II), with the stated noise model, there is a floor, U_δ ≥ 2(1 − ν_max), and M_C ≥ (1 − ν_max)/92. Under (I) the result is trivial and not credited. Under (II′) it is OPEN. (A) is robust at η₀ given immune hidden storage. HR-ACCUM and HR-REC are eliminable for (A). Markers AW-APX2-1 to AW-APX2-5. | [EA], [PD], [P-rec] |
+| CK-2c | Readings R-BOUND, R-TICK and R-FRESH. HR-DIST: only the η_c term matters (readouts are exact). HR-NOISE: V_0 is exact. Under (II), with the stated noise model, U_δ fails for every δ < 2(1 − ν_max), and M_C ≥ (1 − ν_max)/92. Under (I) the result is trivial and not credited. Under (II′) it is OPEN. (A) is robust at η₀ given immune hidden storage. HR-ACCUM and HR-REC are eliminable for (A). Markers AW-APX2-1 to AW-APX2-5. | [EA], [PD], [P-rec] |
 | CK-3 | Q-CEIL: INTERFACE-DRIFT under (a). Law-level visibility of the ceiling needs memoryless composition, with witness (√2 − 1)/2. Q-ENT and Q-JOINT: as corrected in CK-4 r1. The irredundant supplying set is empty. | [EA]; [PD] |
 | CK-4 r1 | Extension (a) reconciled with no change. R-CK4-1: arbitrary-precision coverage on the effect side needs FP-4-cl (control premise and C-a(sharp)). R-CK4-2 to R-CK4-6: the case (i) bound is corrected and scoped. The capacity lower bound is linear in K′ [EA, χ² route]. NC-A reduces to two cases (case (iii) closed). Hypotheses (a) to (d). R-CK4-7 to R-CK4-9: noise model, reclassifications, credits. Verdict ONE-DIRECTION (A). | [EA], [PD] |
 

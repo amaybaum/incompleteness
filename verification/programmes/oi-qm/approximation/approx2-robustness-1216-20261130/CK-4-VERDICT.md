@@ -1,6 +1,10 @@
-# OI-QM-APPROX-2 under #1216: checkpoint CK-4, reconciliation and verdict (revision r1)
+# OI-QM-APPROX-2 under #1216: checkpoint CK-4, reconciliation and verdict (revision r1.1)
 
-**Standing: WIP / UNVERIFIED.** This is a model-written paper execution of stage CK-4, revision r1. It answers the independent result review of `ebd341e9` (REVISE, narrow: R1–R4 and N1–N4) and the owner's directions at #914 c.7287788745 and c.7287869351. Nothing is adopted. No computation, enumeration or Lean was run.
+**Standing: WIP / UNVERIFIED.** This is a model-written paper execution of stage CK-4, revision r1. It answers the independent result review of `ebd341e9` (REVISE, narrow: R1–R4 and N1–N4) and the owner's directions at #914 c.7287788745 and c.7287869351.
+
+**r1.1.** Applies the four optional nits of the delta check of r1 at `69bc6d60` (CONFIRMED-WITH-NITS): N-a, the native-update exponent in R-CK4-5 (a); N-b, the wording of the R-CK4-3 defect; N-c, read-only control registers in R-CK4-5 (d); N-d, REPORT only. Nothing else changes.
+
+Nothing is adopted. No computation, enumeration or Lean was run.
 
 - **Commits.** CK-1 `c89853f3`; CK-2a `d544b5cc`; CK-2b `90e5b50f`; CK-2c `5894f488`; CK-3 `f85312c3`; CK-4 r0 `ebd341e9`.
 - **Where corrections live.** CK-2a to CK-3 stay exactly as committed. Corrections to them are made only in §4 below, as disclosed corrections R-CK4-2 onward, each naming the line it supersedes, following the precedent of AOP-INTERFACE-2 DV-13 to DV-15.
@@ -130,7 +134,7 @@ Each correction names the committed line it supersedes. The superseded lines are
 **R-CK4-3 (review R1, part 2: the tensorization step is invalid as used; disagreement with the review recorded).**
 - *Supersedes* CK-3 §2.2, "Tensorization gives η_KL(N^{⊗W}) = η_KL(N)", the bound I(Z; W_K) ≤ η_KL(N)^{K−t₁}·I(Z; W_{t₁}), and "K* does not depend on capacity".
 - *Supersedes also* the review's proposed replacement K*(ε) = log(2·ln 2/(1 − 4ε)²)/log(1/η_KL(N)) and its statement that "the qualitative result (capacity-independent) stands".
-- *Defect.* Tensorization of the input-independent KL contraction coefficient holds for product input distributions. It fails for correlated inputs, which a realization's registers carry.
+- *Defect.* The input-dependent coefficient η_KL(P_X, K) tensorizes at product P_X; the input-independent η_KL(K^{⊗n}) can exceed η_KL(K). A realization's registers carry correlated inputs, so the step as used fails.
   - **Counterexample [EA].** Copy one fair bit X to n sites and pass each through BSC(δ). Then I(X; Y₁…Y_n) → 1 bit as n → ∞, whereas the inequality as used would bound it by (1 − 2δ)² < 1.
 - *Corrected bound [EA].* Run the argument in χ² divergence to the uniform law U on the n noised q-ary coordinates:
   - χ²(P‖U) = Σ_{k≠0} \|P̂(k)\|² (Parseval), and χ²(P‖U) ≤ qⁿ − 1.
@@ -155,10 +159,10 @@ Each correction names the committed line it supersedes. The superseded lines are
 **R-CK4-5 (review R2: scope of the bound; owner, c.7287788745).**
 - **What the bound covers.** Active correction by the realization's own bijections, including adaptive correction and the use of fresh uniform reservoir values (R-CK4-3). This is an application of known information-decay limits for noisy reversible circuits (Evans–Schulman type; ABIN-type for reversible circuits without fresh bits). Its novelty is relative to the corpus only.
 - **Every use states:**
-  - **(a)** Every information-carrying coordinate is noised every tick after B. Otherwise immune storage exists (case (ii)). NC-A noises the current slice only, so in the abstract realization class of Main:576, whose bijections may hold data in previous-slice coordinates, those coordinates are immune storage. The bound then needs NC-A′ (both slices), or a dynamics that sends every coordinate through a noised slice each tick (as the native second-order update does).
+  - **(a)** Every information-carrying coordinate is noised every tick after B. Otherwise immune storage exists (case (ii)). NC-A noises the current slice only, so in the abstract realization class of Main:576, whose bijections may hold data in previous-slice coordinates, those coordinates are immune storage. The bound then needs NC-A′ (both slices). Alternatively, under the native second-order update (p, c) ↦ (c, F(c) − p) with NC-A, a mode with zero current-slice component is not contracted on a given tick, but every mode is contracted on at least one of every two consecutive ticks. The factor is then ρ^{2⌊K′/2⌋}, so the threshold holds with ⌊K′/2⌋ in place of K′, and the linear-in-K′ form is kept.
   - **(b)** Noise is fresh and independent per site and tick, and ⟨supp ν⟩ = ℤ_q (R-CK4-4).
   - **(c)** K′ counts noised ticks between o₁ and o₂, not protocol steps. Under R-TICK (I), tick-free steps contribute nothing, and the bound gives nothing for them.
-  - **(d)** Classical NC-A noise in a closed realization, whose only fresh inputs are uniform. Correction that draws on an external, noiselessly prepared supply of fresh low-entropy ancillas, or on unused ν-distributed reservoir values (which are nearly-zero ancillas), is outside the hypotheses. Standard fault-tolerance models are of that kind.
+  - **(d)** Classical NC-A noise in a closed realization, whose only fresh inputs are uniform. Correction that draws on an external, noiselessly prepared supply of fresh low-entropy ancillas, or on unused ν-distributed reservoir values (which are nearly-zero ancillas), is outside the hypotheses. Standard fault-tolerance models are of that kind. Fixed control registers that do not depend on o₁ and are only read (the program register, the counter) are absorbed into a time-dependent bijection B_t. Any other unnoised coordinate that B reads is a fresh input under (d).
 - **Narrowings that supersede CK-3 lines.**
   - CK-3 §2.2, "for every realization, every capacity \|W\|, and every low-entropy supply placed in W", becomes: for every closed realization satisfying (a) to (d), whose initial state may hold any supply. The reachable horizon grows at most linearly with the number of noised coordinates.
   - CK-3 §2.2 and §2.5, "No low-entropy supply that sits in noised sites restores robustness" and "a supply held in noised sites does not rescue robustness", become: a supply held in noised coordinates under (a) to (d) extends the horizon at most linearly in its size; no fixed supply gives robustness for every K.
