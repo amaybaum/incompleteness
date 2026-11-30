@@ -1,319 +1,284 @@
-# GRAV-PHYS (#873, #1245): physically justified gravitational coupling and energy-reference selection (plan, rev0)
+# GRAV-PHYS (#873, #1245): physically justified gravitational coupling and energy-reference selection (plan, rev1)
 
 ## 0. Standing
 
 - **Unit.** GRAV-PHYS, lightweight planning. Accountable Issues #873 (G-REF) and #1245 (G-BD). Writer: Claude.
-- **Authority.** Owner `amaybaum`, recorded at #873 comment 7285204073 (2026-11-30T16:46:25Z), quoted:
+- **Revision.** rev1 answers the independent plan review of rev0 at `930963d8acc5db251a1d51cb3b5e697492f55fa3` (verdict REVISE).
+  - R1 and R3 go to §3 and §4.
+  - R2 goes to §3 and to H-EQ.
+  - R4 goes to §1 and H-COV.
+  - R5 and R6 go to §2.1.
+  - R7 goes to H-MEAS, and R8 to H-EQ.
+  - R9 goes to §3 and EVIDENCE §4, and R10 to §1.
+  - The nits are applied in place.
+- **Authority.** Owner `amaybaum`, recorded at #873 c.7285204073 (2026-11-30T16:46:25Z), quoted:
   - "Confirmed. Authorize lightweight planning for OI-QM-APPROX-2, SUBSTATE-1 and GRAV-PHYS."
   - "GRAV-PHYS (#873 and #1245): Investigate physically justified gravitational coupling and energy-reference selection, building on G3 and H-BD."
   - "Apply the amended §A.29 physical-first methodology to all three. Independent plan acceptance and separate execution approval remain required."
-- **Earlier queueing.** #914 c.7282543616 (owner, 2026-11-30T15:08:10Z): "GRAV-PHYS | Queue as a future candidate, starting from the unresolved energy-reference problem identified by G3." and "E3-ADM | Remain closed under decision N."
+- **Queued.** #914 c.7282543616 (15:08:10Z) queued GRAV-PHYS "starting from the unresolved energy-reference problem identified by G3". The same record keeps E3-ADM closed under decision N.
 - **What this plan does not do.**
-  - It authorizes no execution. Execution needs owner approval, a lane within the eight-lane cap, and the #1169 question (OQ-1).
-  - It adopts, weakens or proposes no premise (§A.50 item 6).
+  - It authorizes no execution. Execution needs owner approval, a lane, and a scoped lift of the #1169 ban (OQ-1).
+  - It adopts no premise (§A.50 item 6).
   - It makes no manuscript, Lean or registry change.
-- **Base.** `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3` is the drafting snapshot D. Line numbers are at D. EVIDENCE.md holds sources, layers and the off-`main` trace.
-- **Method at execution.** Paper derivation and hand-checkable exact algebra only. Any computation needs OQ-3.
-- **Named conditions on every verdict.**
-  - Decision N (#1245 c.7276768866): E3 remains a named, unjustified posit, and no count, entropy or admissibility reading is privileged.
-  - E3-VOL stays closed and is not reopened.
+- **Base.** D is `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`, and line numbers are at D.
+- **Method.** Paper derivation and hand-checkable exact algebra only. No computation is planned.
+- **Named conditions on every verdict.** Decision N (#1245 c.7276768866): "E3 remains a named, unjustified posit", and "No count, entropy or admissibility reading is privileged". E3-VOL is not reopened.
 
-## 1. Targets and what each consumes
+## 1. Targets, inputs and ownership
 
-### G-REF: what physically selects the energy reference (λ in λN)
+### G-REF
 
-**Statement.** For a native additive conserved quantity E of the substratum rule, E + λN is also additive and conserved for every λ, because the site count N is conserved (C-ZERO, §4). G-REF asks:
-
-> Does a stated physical principle, independent of the target values (§4, D-IMP), fix λ? Equivalently, does it fix the gravitating coefficient of the uniform site-count density λ/ε³, and so how the λN term enters a covariant source?
-
-**Consumes (not re-analysed).**
-- E1 and E2 [K]: a common shift is invisible to every transition probability.
-- GR:354: the two completions G = 8πG T^cl and G = 8πG(T^cl − ρ_C g) share all OI data.
-- GR:342, :358 and :581: the native stress map, the reference and the vacuum response are open.
-- G3-W1 (E10 on `main`): in 47 tested classes of the published rounded rule, every additive conserved quantity is trivial (λN).
-- SM:296: the exact linear rule conserves its quadratic energy E only over ℤ/qℤ.
-- SM:160: the conditional Jacobson implication, with Λ free.
-
-**What G3 left open** (provenance, accepted at #873 c.7282169876; restated here, not re-derived):
-- Route R-B is UNDECIDED. The open steps are two: whether a nontrivial conserved local real E exists for the published rule outside the tested classes, and how its λN freedom enters the covariant source.
-- Every other route is IMPORT-DEPENDENT. The owner noted that this "does not establish that an OI-native gravitational coupling is impossible".
-
-**Not repeated.**
-- G3's six-route classification R-A to R-F, and its strip and R/P criteria.
-- G3-HOM's attribution rules.
-- G3-CF's continuum algebra.
-
-### G-BD: the deep-to-boundary influence bound
-
-**Statement.**
-
-> Is there a physically justified bound on how much the deep sector D, beyond a boundary layer, influences the visible-plus-boundary statistics? It must be stated in a measure or coarse-grained form, since the counting form fails, with its thickness and constant fixed independently of the 10^-32 target (#1245 success criteria). And does any non-E3 result consume it?
+- **Question.** Does a stated physical principle fix the gravitating energy reference?
+- **Output.** It is defined on the source side, in lattice units:
+  - (a) the covariant form of the site-count term λN: λ′g, dust, or zero (Q-R2);
+  - (b) the value of λ per site, in units of the lattice energy unit.
+- **Downstream conditions, not pursued.**
+  - The response law G_μν (𝓘1).
+  - The calibration ε = 2√σ l_p, which turns lattice units into physical ones.
+  - Because of both, the top G-REF label is SELECTED-CONDITIONAL{𝓘1} (§3).
 
 **Consumes.**
-- GR:112–:132, which gives the cone, H-BD (:122) and the linear criterion (:128).
-- The H-BD derive record on `main` (`h-bd-derive-1245-20261130`):
-  - Part 1: every non-E3 consumer is carried exactly by the collar form, as landed in a063286f.
-  - Part 2: in φ_sel at the GR cut, W fails for every fixed k′ with 8k′+14 ≤ N_acc, through R-tri, R-low and B-up.
-  - K1–K8.
-- Main:426: the graph cone and the emergent wave speed 1/√3 differ off the body diagonals, and which of them is physical c is not derived.
+- S1 [K]: a common shift is invisible to every transition probability.
+- GR:342, :354, :358 and :581.
+- SM:160: Λ is free.
+- SM:294–:296: the exact rule conserves E, Q_B and P_C, with values in ℤ/qℤ.
+- E10 (G3-W1): only λN is found in 47 classes of the rounded rule.
 
-**What H-BD left open.**
-- L10, measure-form H-BD with a non-uniform normalized deep law.
-- The E3-coupled set U* = {U1, U3a, U5a, U10a, U12g}. Decision N blocks it, and it is not a target here.
-- Cuts other than the GR cut, and q > 2.
+**Left open by G3** (31c181ff, accepted at #873 c.7282169876; provenance, restated here):
+- R-B is UNDECIDED on two steps: whether a nontrivial conserved local real E exists for the published rule, and how the λN freedom enters the covariant source.
+- The owner's record adds that G3 "does not establish that an OI-native gravitational coupling is impossible".
 
-**Not repeated.** The consumer trace, the Part 2 proofs, and the r5 non-derivability analysis.
+**Ownership of H-count and ε.**
+- SUBSTATE-1 (PLAN at `778aff64`, provenance) assigns two items to GRAV-PHYS: "H-count's first-law energy clause … and the ε calibration". It keeps only H-count's finiteness and counting clause.
+- GRAV-PHYS takes the energy clause as question Q-H, tied to Q-R2.
+- GRAV-PHYS records the ε calibration as a downstream 𝓘 condition and does not pursue it.
 
-**Consumer statement, fixed in advance.** After the collar correction, G-BD has no consumer on `main` outside U*. G-BD is therefore pursued only:
-- (a) as #1245's physical question in its L10 form; and
-- (b) where a G-REF hypothesis needs a boundary-exchange bound (Q-X, §3).
+**Not duplicated.**
+- **Q-P3 / W1-0.** This is the existence of a real additive conserved energy for the selected d = 3 rule. Its status: paper-only planning authorized on 2026-11-24, execution not authorized (#873 c.7123396974). GRAV-PHYS uses its outcome as the named open input Q-P3.
+- **G3-HCOUNT.** Final at `95a02691`, off `main`: component (a1), the conserved real shell energy, is open.
+- **G3-HOM** (on `main`). The missing inputs are the off-de-Sitter energy functional, its temperature and the exchange law.
+- **G3-OFFDS** (`9b84dbe9`, provenance). Under the Kodama–Hayward completion, Misner–Sharp fixes no w or Λ.
+- **Not repeated.** G3's routes R-A to R-F and G3-CF.
 
-If neither yields a consumer, G-BD records NO-CONSUMER (§3). It does not manufacture one.
+**New here.**
+- The Q-R2 fork, with its known answers.
+- Q-H's tie to that fork.
+- H-EQ's empirical pre-check.
+- H-MEAS's invariance analysis.
+
+### G-BD
+
+- **Question.** Is there a physically justified bound, in measure or coarse-grained form, on the deep sector's influence on the visible and boundary statistics? Its thickness and constant must be fixed independently of the 10^-32 target. And does any non-E3 result consume it?
+- **Consumes.**
+  - GR:112–:132: the cone lemma, H-BD at :122, and the linear criterion at :128.
+  - The H-BD derive record on `main`, Part 1: every clause citing H-BD is UNCONSUMED, CONE-CARRIED or EXCLUDED, except U* = {U1, U3a, U5a, U10a, U12g}, whose need runs only through the E3 cardinality reading.
+  - The collar restatement a063286f.
+  - Part 2 of that record: W fails for every fixed k′ with 8k′+14 ≤ N_acc in φ_sel, through R-tri, R-low and B-up.
+  - K1–K8 of that record.
+  - Main:426.
+- **Left open.** L10, cuts other than the GR cut, and q > 2. U* is blocked by decision N and is not a target.
+- **Consumer statement, fixed in advance.** Outside U*, no result on `main` consumes G-BD. If no hypothesis produces a consumer, the headline gets NO-CONSUMER appended.
 
 ### Coordination
 
-- **SUBSTATE-1 (#1014)** owns finite boundary capacity with an infinite substratum. Its outcome enters this plan only as the named open input SUB-CAP. No capacity analysis is done here.
-- **MIX-PHYS AW-3** (provenance) is used as motivation for H-EQ. The facts it rests on are on `main`: SM:122 and SM:124 (the uniform state class) and Sub:407 (the low-entropy branch is an input).
-- **STRING-2 and OI-STRING** are not consumed.
+- **SUBSTATE-1 (#1014)** owns boundary capacity. Its outcome is the named input SUB-CAP.
+- **MIX-PHYS AW-3** (13929ede) is provenance only. The facts on `main` are:
+  - SM:122 and SM:124: the uniform class under H-µ(φ,Θ), assumed;
+  - Sub:407: the "low-entropy or product boundary condition".
+  The route from a low-entropy history to the uniform class is the named input MIX-ROUTE. Its axis-T branch is diffusivity, which is not authorized (#914 c.7284538982).
 
-## 2. Candidate principles (named provisional hypotheses; none adopted)
+## 2. Hypotheses (provisional; none adopted)
 
-Each dossier gives, in order: the physical property, stated before its representation; the representation; motivation independent of the target; support levels M/P/E (mathematical, physical, empirical) at planning; preserved results, which become controls; an independent prediction; rejection criteria; import risk; and E3 contact.
+Each dossier gives, in order: the physical property; its representation; independent motivation; support levels M/P/E (mathematical, physical, empirical); preserved results; the independent prediction; rejection criteria; import risk; and E3 contact. L0 marks a hypothesis that changes the substratum, which §A.29's Layer-0 test then governs.
 
-**Layer-0 flag.** A hypothesis that needs a change to the substratum rule (a new conserved real energy, site creation) is marked L0. If such a hypothesis is pursued, it is judged under the Layer-0 test of §A.29.
+### 2.1 Decided on `main`, recorded and not scheduled
 
-### H-NULL: no selection (baseline)
-- **Property.** Gravity couples to energy differences only, and nothing in the substratum fixes the zero.
+| Hypothesis | Label | Evidence on `main` |
+|---|---|---|
+| H-CONE-EM (influence suppressed outside the emergent cone) | REJECTED, exact and counting form | R-tri: coefficient 1 at graph distance m along the axes, outside the emergent cone of speed 1/√3 (Main:426). GR:128: fraction ≥ ½ when L ≠ 0. A "coarse-grained real lift" is a surrogate, not the construction, and its measure form is H-MEAS |
+| H-BX (influence bounded by exchanged energy flux) | REJECTED (K1) | φ_0: a frozen d drives b while no energy leaves D. A static potential acts without doing work |
+| H-EP (equivalence-principle reference) | NO-SELECTION (C-EP) | T → T + λg leaves ρ + p unchanged, so the equivalence principle cannot fix λ. Its lattice-frame content goes to the dust branch of Q-R2 |
+| H-BI (boundary-exchange reference) | Merged into H-NULL | Exchange fixes only differences of E. No criterion fixing the zero is available (passivity also fixes differences only). Its quasilocal form overlaps G3-HOM and G3-OFFDS |
+| H-GROW (Λ set by site creation; L0) | Not tested | OQ-6 |
+
+### 2.2 H-NULL: no selection (baseline)
+- **Property.** Gravity couples to energy differences, and nothing fixes the zero. This includes H-BI's exchange reading.
 - **Representation.** λ is a free integration constant, as in trace-free gravity (EvEMU11).
-- **M/P/E.** Consistent / standard (J95) / compatible with every Λ.
-- **Role.** Comparison only. Any hypothesis that does no better than H-NULL is labelled NO-SELECTION.
+- **Role.** The comparison for every other hypothesis.
 
-### H-COV: local conservation of the gravitating source (G-REF)
-- **Property.** Energy is conserved locally. What gravitates is a density whose change in a region equals the flux through its boundary.
-- **Representation.**
-  - S_μν is the coarse-grained density and current of a native additive conserved E, with ∇^μS_μν = 0.
-  - λN contributes the uniform density λ/ε³.
-  - The question is whether conservation forces that contribution into the form λ′g_μν and fixes λ′.
-- **Motivation.** Local conservation is a property of reversible local rules (bijective update, finite reading sets, Main:370). It is not taken from cosmology.
-- **M/P/E.** Open: existence of a nontrivial real E (G3 R-B) / motivated / not tested.
-- **Preserved.** E1, E2, GR:354, C-REL, and the Newtonian limit as consistency only (GR:699).
-- **Independent prediction (preregistered form).** If the reference term is fixed by conservation alone, it is constant in space and time, so w = −1 exactly with no running. The plan fixes the form, not the value.
-- **Rejection.**
-  - The principle selects λ only through additivity and conservation, which is contradicted by C-ZERO.
-  - The source has no configuration dependence for the published rule, so C-REL fails. This is G3's B2′ case restated as a test.
-  - A nontrivial E exists only through a rule change. Then L0 applies, and the hypothesis needs §A.50 item 6 before it is pursued further.
-- **Import risk.** 𝓘1, the response law G_μν. The response is supplied and labelled as such.
-- **E3.** None.
-
-### H-BI: boundary-interaction reference (G-REF)
-- **Property.** An observer can register energy only through exchange across its partition boundary. The gravitating energy of a region is what can be exchanged with its exterior. Energy that no process can transfer (the site count) has no exchange channel.
-- **Representation.**
-  - The source is the integrated boundary flux, in Gauss or quasilocal form.
-  - The reference is the state of zero net exchange.
-  - The test is whether λN, which carries no flux because N is conserved and uniform, gravitates.
-- **Motivation.** Operational: OI's observables are trace-out projections (§A.24). It is not taken from the cosmological-constant value.
-- **M/P/E.** To be stated at S2 / motivated / not tested.
-- **Preserved.** C-REL: the Casimir and binding energies are exchange-dependent and must gravitate. Also GR:352's open completions, which must stay open.
-- **Independent prediction.** A uniform, non-exchangeable density does not gravitate, while every exchange-dependent energy difference does. The plan then asks what the principle says about energy that is exchangeable but uniform, such as a change of vacuum phase (GR:575).
-- **Rejection.**
-  - The result reduces to the null-Clausius drop (C-NULL) and yields only "λ free", which is NO-SELECTION.
-  - It contradicts C-REL.
-  - It needs a supplied horizon energy functional (𝓘2 or 𝓘3).
-- **Import risk.** 𝓘2 and 𝓘3.
-- **E3.** None. The boundary capacity enters only through SUB-CAP.
-
-### H-EP: equivalence-principle reference (G-REF)
-- **Property.** Every form of energy has equal inertial and gravitational mass.
-- **Representation.**
-  - For a Lorentz-invariant vacuum, T^vac = −ρ g, so the inertial mass density is ρ + p = 0 (C-EP).
-  - The question is whether the equivalence principle, applied to OI's substratum, where the lattice frame is preferred and the emergent cone has speed 1/√3, fixes ρ or only ρ + p.
-- **Motivation.** Observation (Eötvös-class universality).
-- **M/P/E.** Consistent / independently motivated / supported for ordinary matter; untested for vacuum.
-- **Preserved.** C-REL, F07's E_c/c² for both masses, and C-EP.
-- **Independent prediction.** If the lattice frame gives the vacuum a nonzero ρ + p, the vacuum has a preferred-frame inertial density. The plan states its sign and form, not its value.
-- **Rejection.**
-  - It fixes only ρ + p, which is NO-SELECTION.
-  - A nonzero ρ + p conflicts with stated Lorentz-invariance results. The conflict is named.
-- **Import risk.** Low. Any use of 8πG as more than a label of the supplied response is 𝓘1.
-- **E3.** None.
-
-### H-EQ: equilibrium reference (G-REF; picks up AW-3)
-- **Property.** Energy at equilibrium cannot drive any process. What gravitates is energy relative to the hidden sector's equilibrium (invariant) state. The observed universe is a low-entropy history out of that state (Sub:407 branch input).
-- **Representation.**
-  - λ is fixed by requiring the invariant state class (SM:122, H-µ(φ,Θ)) to carry zero gravitating density.
-  - The residual density is a functional of the departure from that class.
-  - Whether the history reaches the class on the windows concerned needs a route: AW-3's axis-T route, or noise. This is named open input MIX-ROUTE, and no further diffusivity investigation is made (#914 c.7284538982).
-- **Motivation.** Thermodynamic. It is independent of ρ_crit.
-- **M/P/E.** To be stated / motivated / not tested.
-- **Preserved.** SM:122's area-law input, used only in its stated class; C-REL; the second-law cascade (Sub:407).
-- **Independent prediction.** The sign of the residual density and its time dependence follow the entropy deficit. Specifically, the plan asks whether w departs from −1 with a sign fixed by the relaxation direction.
-- **Rejection.**
-  - The magnitude scales only as H² by dimensions (G3 criterion R3 restated; C-FRW).
-  - The functional has a free coefficient (R4).
-  - It needs E3 to bound the deficit (G-E3).
-- **Import risk.** 𝓘3 (the supplied Friedmann scale) and 𝓘5 (a chosen scale).
-- **E3.** A deficit bounded by entropy is E3-BLOCKED.
-
-### H-CONE-EM: emergent-cone influence bound (G-BD)
-- **Property.** Signals propagate at a finite emergent speed. Deep influence outside the emergent cone is physically suppressed even where the graph cone reaches.
-- **Representation.**
-  - A measure-form bound on the V×B update's dependence on d beyond the emergent cone, with speed 1/√3 per update (Main:426).
-  - It is stated for the coarse-grained real lift, not the exact rule over ℤ/qℤ.
-- **Motivation.** The wave equation's characteristic speed (SM §4.1).
+### 2.3 H-COV: covariant conservation (the Q-R2 fork)
+- **Property.** The gravitating source is a locally conserved quantity of the substratum. Its change in a region equals the flux through the region's boundary.
+- **Representation.** The coarse-grained density and current of an element of the span {E, Q_B, P_C, N} (C-ZERO), with ∇^μS_μν = 0.
+- **Motivation.**
+  - Conservation is required of any covariant source.
+  - It is not a consequence of reversibility or locality: a bijective local rule need have no nontrivial additive invariant (E10 found only λN), so the existence of a real E is the open input Q-P3.
 - **M/P/E.** Open / motivated / not tested.
-- **Preserved.** The collar statement, which is exact; K1 and K7; Part 2.
-- **Independent prediction.** A thickness ratio 1/√3 relative to the graph cone along the axes, so the influence region is anisotropic.
+- **Preserved.** S1, GR:354, passive-mass C-REL (§4), and GR:699–:701 (consistency-level).
+- **The fork (known-answer analysis; exact continuity algebra, ρ̇ = −3H(ρ+p)).**
+  - **λ′g branch.** Density constant, p = −ρ. This needs a site density per physical volume that is constant under expansion. With a fixed physical spacing, N grows, contradicting the fixed site set unless sites are created (H-GROW, L0).
+  - **Dust branch.** Sites comove and N is conserved. The density falls as a⁻³, w = 0, and ρ + p ≠ 0 in the lattice frame: a preferred-frame inertial density, which is where H-EP's content lives. The physical spacing grows as a, which conflicts with a fixed ε. The conflict is named, not resolved.
+  - **Zero branch.** λ′ = 0 by choice of zero. This is H-NULL's freedom, not a selection.
+  - **Expected.** The branch is fixed by the lattice–expansion relation LAT-EXP, which is not on `main`. In every branch, C-ZERO leaves the value free.
+- **Independent prediction.** None located for the λ′g branch, since every constant λ′g term has w = −1. For the dust branch: a preferred-frame vacuum inertial density, conditional on LAT-EXP.
 - **Rejection.**
-  - The exact Green's function over ℤ/qℤ (K7: binomial mod q) has support outside the emergent cone whose fraction is bounded below, so the counting form fails. The coarse-grained form then needs a stated measure, which becomes H-MEAS.
+  - It selects through additivity or conservation alone (C-ZERO).
+  - Its source has no configuration dependence (C-REL).
+  - The dust branch misses empirically (§3, label 5) for every admissible λ.
+- **Import risk.** 𝓘1 only, downstream.
 - **E3.** None.
 
-### H-MEAS: physically selected deep law (G-BD; L10)
-- **Property.** The deep sector is not uniformly distributed. Its law is the physically realized one: invariant, equilibrium, or the low-entropy history.
-- **Representation.** Measure-form H-BD under a deep law ν selected by H-EQ's equilibrium class or by SUB-CAP.
-- **Motivation.** Only from the physics of the selected law, never from τ_BD.
-- **M/P/E.** Open / to be stated / not tested.
-- **Preserved.** K1 to K8, and GR:128's linear criterion, which holds for every measure with full support on a coset.
-- **Independent prediction.** τ_BD, expressed through the selected law's parameters.
+### 2.4 Q-H: H-count's first-law energy clause (question, not hypothesis)
+- **Question.** Can the shell energy E of GR:58 be identified with an element of the Q-R2 span that is real-valued? If it can, the clause's energy is native up to C-ZERO's freedom. If it cannot, the clause stays 𝓘2.
+- **Expected.** UNDECIDED on Q-P3, since G3-HCOUNT (a1) is open.
+
+### 2.5 H-EQ: equilibrium reference
+- **Property.** Energy at equilibrium can drive no process. What gravitates is energy relative to the hidden sector's invariant state. The universe is a history from a low-entropy or product boundary condition (Sub:407).
+- **Representation.**
+  - λ is fixed so that the invariant class (SM:122) carries zero gravitating density.
+  - The residual is a functional of the departure from that class, which needs MIX-ROUTE.
+- **Motivation.** Thermodynamic. It is not tied to ρ_crit.
+- **M/P/E.** To be stated / motivated / not tested.
+- **Preserved.** SM:122 in its stated class, C-REL, and Sub:407.
+- **Empirical pre-check (run first, §A.16).** A departure of O(1) per site gives a residual density of O(ε⁻⁴), so a match needs a departure per site of about 10⁻¹²² in lattice units. The pre-check records this condition. If the corpus fixes the departure at O(1) for every admissible history, the label is REJECTED-EMPIRICAL.
+- **Independent prediction.** A sign of w + 1 fixed by the direction of relaxation.
 - **Rejection.**
-  - ν is chosen to make the fraction small (C-DIRAC).
-  - τ_BD lands at 1/H only by choice (C-TUNE).
-- **E3.** None.
+  - The output equals an input up to a normalization identity (Rf3).
+  - It carries a free coefficient (Rf4).
+  - The deficit is bounded through E3 (G-E3).
+- **Best outcome, stated in advance.** UNDECIDED (MIX-ROUTE). The diffusivity bar stands, so the prediction cannot be delivered.
+- **E3.** A deficit bounded by entropy makes the step E3-BLOCKED.
 
-### H-BX: boundary-exchange bound (G-BD; shares H-BI's property)
-- **Property.** As in H-BI: the deep sector acts on the visible sector only through energy exchanged across B.
-- **Representation.** Influence is bounded by the exchangeable energy flux through B, given the boundary capacity.
-- **Motivation.** As H-BI.
-- **M/P/E.** Open; conditional on SUB-CAP.
-- **Preserved.** The collar statement and Part 2.
-- **Independent prediction.** The bound scales with the boundary's area, not with D's volume.
-- **Rejection.** A frozen deep configuration drives the boundary (K1) with zero energy flux. This is the known obstruction, and the dossier must state how H-BX meets it before analysis.
-- **E3.** SUB-CAP may touch E3. Any step that needs it is E3-BLOCKED.
-
-**Recorded and not tested.** H-GROW, in which Λ is set by site creation (L0 posit; ADGS04-type). It is outside lightweight scope (OQ-6).
+### 2.6 H-MEAS: physically selected deep law (L10)
+- **Property.** The deep sector follows its physically realized law, not the uniform one.
+- **Representation.**
+  - Measure-form H-BD under a deep law ν. Under a linear update (vii), for fixed (v, b), the fraction is 1 − max over d₀ of ν(d₀ + ker L).
+  - That fraction is at least 1 − 1/|im L| for the uniform (Haar) ν. It can be near 0 for a full-support ν concentrated near one coset.
+  - GR:126(b)'s proof is a count along the reference path, so the 2t/τ_BD bound follows only if the measure bound holds for the evolved conditional laws of the D components: ν invariant, or the bound uniform over pushforwards.
+- **Decided branch.** The invariant uniform law, which is H-EQ's class, has fraction ≥ ½ under (vii) when L ≠ 0 (GR:128). So it is REJECTED, and only non-invariant history laws remain.
+- **Motivation.** Only the physics of the selected law, never τ_BD.
+- **Preserved.** K1–K8 and C-LIN.
+- **Independent consequence.** The same ν fixes the hidden-sector relaxation time τ_B on the window. The τ_BD it implies must be consistent with the (C2) input of a Hubble-order mixing time (GR:48).
+- **Rejection.**
+  - ν is chosen for smallness, for example a Dirac law (fraction 0 trivially).
+  - τ_BD is set to 1/H by choice (C-TUNE).
+  - The pushforward condition fails.
+  - The consequence above contradicts GR:48.
+- **E3.** ν is never used to bound |C_V × C_B|, which would be an E3-C reading.
 
 ### G-E3 guard
 - No step uses E3 as a premise.
 - No step bounds a zero-point sum or a mode count by an E3 count or entropy.
-- No step selects, privileges or reopens an E3 reading.
-- A node that needs any of these stops and is labelled E3-BLOCKED with the step named.
-- Decision N's words are carried into every verdict.
+- No step bounds a configuration count by a deep law.
+- No step selects or reopens an E3 reading.
+- Such a node stops and is labelled E3-BLOCKED.
 
-## 3. Questions and first-match outcome labels
+## 3. Questions, criteria and labels
 
 **Questions.**
-- **Q-R1** (for each G-REF hypothesis): does it fix λ, or the coefficient λ′ of the reference term, with D-IMP silent?
-- **Q-R2:** does it put the λN term in the form λ′g_μν, and under which named condition? This is G3 R-B's open step, answered on paper. If it needs the computation of a native E, it is UNDECIDED.
-- **Q-R3:** does it deliver its preregistered independent prediction, as a form?
-- **Q-B1** (for each G-BD hypothesis): does it give a measure-form or coarse-grained bound with thickness and constant fixed independently of 1/H?
-- **Q-B2:** does any result on `main` outside U* consume it?
-- **Q-X:** does one boundary property (H-BI and H-BX) serve both targets? If yes, that counts as one independent prediction toward hard-to-vary status.
+- Q-R1: λ fixed?
+- Q-R2: which branch of the fork?
+- Q-R3: is the prediction delivered?
+- Q-H: as in §2.4.
+- Q-B1: is a bound, with independently fixed thickness and constant, obtained under H-MEAS?
+- Q-B2: does a non-E3 result consume it?
+
+**Criteria** (restated from G3; GRAV-PHYS's own definitions):
+- **Rf1.** The conclusion is the imported law with the same free constants.
+- **Rf2.** An imported numerical factor or chosen scale (𝓘4, 𝓘5).
+- **Rf3.** The output equals an input up to a normalization identity at every value of the input scale.
+- **Rf4.** The hypothesis's admitted family leaves every finite band. That is, P3 fails, where P3 means the family is a single member, or stays within a band at the stated precision.
+- **Rf5.** Every load-bearing ingredient is common to all finite laws (Main:16–:18, :562–:566).
 
 **Labels per hypothesis** (first match):
 1. **VOID**: a control it relies on failed.
-2. **E3-BLOCKED**: its decisive step needs an E3 reading.
-3. **REJECTED**: a preregistered rejection criterion fired.
-4. **REFORMULATION**: it reaches a value only through an import item (D-IMP fires) or G3's criteria R1–R4.
-5. **NO-SELECTION**: it is consistent but leaves λ, or the bound, free. This is H-NULL's outcome.
-6. **UNDECIDED**: a named step lies outside scope (a computation, an L0 posit, SUB-CAP, MIX-ROUTE).
-7. **SELECTED-CONDITIONAL**: it fixes the target given named open inputs, with D-IMP silent and its prediction delivered.
-8. **SELECTED**: it fixes the target with no open input, with D-IMP silent and its prediction delivered.
+2. **E3-BLOCKED**.
+3. **REJECTED**: a dossier criterion fired.
+4. **REFORMULATION**: D-IMP fires upstream, or Rf1–Rf5.
+5. **REJECTED-EMPIRICAL**: the implied present gravitating density misses the inferred Ω_Λρ_crit by more than a factor 10 in either direction, for every admissible value of its open inputs. The conversion goes downstream through 𝓘1 and the ε calibration, used only for this comparison. A finer comparison would go through the distance data (§A.24) and is not attempted.
+6. **UNDECIDED**: a named step outside scope (Q-P3, LAT-EXP, MIX-ROUTE, SUB-CAP, the pushforward condition).
+7. **NO-SELECTION**: shown to leave the target free in every branch.
+8. **FIXED-UNPREDICTIVE**: fixes the target, with no independent prediction delivered. For an L0 hypothesis this fails the Layer-0 test.
+9. **SELECTED-CONDITIONAL{…}**: fixes the target and delivers its prediction, given named inputs. For G-REF the set always contains 𝓘1.
+10. **SELECTED**: G-BD only.
+11. **Fall-through**: any outcome matching none of the above is UNDECIDED, with the unmatched condition named.
+
+**§A.31 pressure test.** Labels 8–10 receive the pressure test: the planted-import trace is rerun on the exact chain. On failure, the ladder is rerun with the finding included.
 
 **Headline per target** (first match):
-- **(i)** Any applicable control failed: VOID.
-- **(ii)** Some hypothesis is SELECTED, after the §A.31 pressure test: SELECTED-PROVISIONAL. Not adopted; it goes to the owner under §A.50 item 6.
-- **(iii)** Some hypothesis is SELECTED-CONDITIONAL: CONDITIONAL, with its inputs named.
-- **(iv)** Some hypothesis is UNDECIDED: OPEN-STEP, with each step named.
-- **(v)** Every non-negative path is E3-BLOCKED: E3-BLOCKED.
-- **(vi)** Otherwise: NOT-SELECTED-BY-TESTED-PRINCIPLES. This is scoped to these hypotheses and states no impossibility.
-- **G-BD only:** if Q-B2 is negative for every hypothesis, append NO-CONSUMER.
+- (i) VOID.
+- (ii) Some SELECTED or SELECTED-CONDITIONAL: SELECTED-PROVISIONAL or CONDITIONAL. Not adopted; it goes to the owner under §A.50 item 6.
+- (iii) Some FIXED-UNPREDICTIVE.
+- (iv) Some UNDECIDED: OPEN-STEP, with each step named.
+- (v) All remaining E3-BLOCKED.
+- (vi) NOT-SELECTED-BY-TESTED-PRINCIPLES, scoped to these hypotheses.
+- G-BD only: append NO-CONSUMER if Q-B2 is negative.
 
-**Productivity test (§A.31).** A gem is either a fixed λ or λ′ form, or a bound with an independently fixed thickness, or an exposed hidden assumption on `main`. Anything else is record-only. A branch favourable to the framework gets maximum skepticism: the planted-import countercontrol is rerun on its exact chain.
+**Productivity test (§A.31).** A gem is a decided branch of the fork, a native identification for Q-H, a bound with independently fixed thickness, or an exposed hidden assumption on `main`. Anything else is record-only.
 
-## 4. Controls (known answers; committed before any hypothesis is analysed)
+## 4. Controls (committed and green before any label)
 
 | Control | Known answer | Pass condition |
 |---|---|---|
-| C-ZERO | E + λN is additive and conserved for every λ (N conserved on a fixed site set) | Any "selection" via conservation and additivity alone is flagged |
-| C-NULL | g_μν k^μk^ν = 0 for null k, so ρg drops out of null-flux relations [EA] | A purely null-flux principle returns NO-SELECTION |
-| C-EP | T = −ρg gives ρ + p = 0 | The equivalence principle alone is shown not to fix ρ |
-| C-REL | F07 (source text): Casimir E_c has inertial and gravitational mass E_c/c² | Any principle that removes configuration-dependent energy is flagged |
-| C-UNIV | Representability is universal (Main:16–:18; E4) | A principle whose every ingredient is universal is flagged as non-selecting |
-| C-FRW | ρ_s = ρ_crit at every H (GR:422–:432) is an identity | Flagged as REFORMULATION (R3) |
-| K1, K7 | H-BD derive record: fraction ½ for φ_0; L-obs fires for Main:298 | Reproduced; any bound contradicting them is flagged |
-| C-LIN | GR:128: under (vii), H-BD fails iff L ≠ 0 | Any linear-rule bound contradicting it is flagged |
-| C-DIRAC | A deep law concentrated on one d gives fraction 0 trivially | H-MEAS flags a law chosen for smallness |
-| C-TUNE | τ_BD set to 1/H to get 10^-32 | Flagged as ad hoc (#1245) |
+| C-ZERO | E → μE + λN is additive and conserved for all μ ≠ 0 and λ. For the exact rule, the same holds for E + Σ b_B Q_B + Σ c_C P_C, with local B and C (SM:296). The reference is a choice in the span {E, Q_B, P_C, N} | Any selection through conservation and additivity alone is flagged |
+| C-NULL | g_μν k^μk^ν = 0 for null k | A null-flux principle returns NO-SELECTION |
+| C-EP | T = −ρg gives ρ + p = 0, and λg shifts preserve ρ + p | The equivalence principle alone fixes no λ |
+| C-REL (passive) | F07: Casimir E_c has passive mass E_c/c² | A principle that removes configuration-dependent energy is flagged. Active mass: Bartlett–van Buren 1986, background level, usable only once confirmed at CK-C |
+| C-UNIV | Representability is universal (Main:16–:18, :562–:566) | Rf5 is applied |
+| K1, K7 | φ_0 gives fraction ½; L-obs fires for Main:298 | Reproduced |
+| C-LIN | Under (vii) with the uniform law: fraction 0 if L = 0, ≥ 1 − 1/\|im L\| otherwise (GR:128) | Contradicting bounds are flagged |
+| C-TUNE | τ_BD set to 1/H | Flagged as ad hoc |
 
-**D-IMP, the import detector (run on every chain's premise ledger).**
-
-Target list T:
-- ρ_vac, Λ, Ω_Λ, H₀ and ρ_crit = 3H²/(8πG);
-- the ratio 10^122 and S_dS;
-- 8πG in the response, the coefficient ¼, and w = −1 as an input;
-- ε = 2√σ l_p.
-
-Import categories 𝓘 (restated):
-- 𝓘1: GR dynamics or the response law;
-- 𝓘2: the horizon first law or the action calibration;
-- 𝓘3: the dynamics of a supplied metric;
-- 𝓘4: an imported numerical factor;
-- 𝓘5: a chosen scale.
-
-The detector fires when:
-- a T item or 𝓘 item enters before the output;
-- or an output equals a T item up to an O(1) factor by dimensions alone, such as H²/G.
-
-Countercontrols:
-- **Planted.** A chain that inserts ρ_crit through the Friedmann equation, and one that inserts 8πG through dE = c²κdA/8πG. The detector must fire on both.
-- **Clean.** F07's difference chain. The detector must stay silent.
-
-If either countercontrol fails, every verdict is VOID.
+**D-IMP, the provenance test.**
+- **Target list T:** ρ_vac, Λ, Ω_Λ, H₀, ρ_crit, the ratio 10^122, S_dS, 8πG, the coefficient ¼, w = −1 as an input, and ε = 2√σ l_p.
+- **Import categories 𝓘:**
+  - 𝓘1: the response law;
+  - 𝓘2: the first law or the action calibration;
+  - 𝓘3: the dynamics of a supplied metric;
+  - 𝓘4: an imported numerical factor;
+  - 𝓘5: a chosen scale.
+- **When it fires.** When a T or 𝓘 item appears in the premise ledger upstream of the source-side output. Downstream 𝓘1 and the ε calibration are carried as conditions.
+- **Dimensional coincidence.** An output that matches a T item by dimensions only triggers a rerun of the trace. It assigns no label.
+- **Planted countercontrols (must fire).** A chain that inserts ρ_crit through the Friedmann equation (the GR:422–:432 identity), and one that inserts 8πG through the first law upstream.
+- **Clean countercontrol (must stay silent).** F07's chain: its output is the source-side energy difference E_c, and the weak-field response is downstream.
+- If any countercontrol fails, every verdict is VOID.
 
 ## 5. Invariant → checkpoint
 
-| Invariant | Checkpoint (who checks; when) |
+| Invariant | Checkpoint |
 |---|---|
-| I1 Authority: execution approved; #1169 resolved; lane assigned | CK-1, coordinator, before S2: owner records quoted with author and time |
-| I2 Plan frozen | CK-0: accepted plan's commit and SHA-256 recorded in the report header |
-| I3 Re-pin | CK-2, S2: `main` at execution compared with D; changed cited lines listed; any change to a cited line triggers amendment and re-review |
-| I4 Source confirmations before first use | CK-3, S2: literature and SUB-CAP status committed in a commit strictly earlier than the first commit that uses them (lesson of G3 I18) |
-| I5 Controls and D-IMP before analysis | CK-4, S3: controls and countercontrols committed, all green, before any hypothesis label commit (lesson of FACT-PHYS D-1); verified by ancestry |
-| I6 Dossiers unchanged | CK-5, S4: dossier text in the report diffs empty against the plan |
-| I7 E3 guard | CK-6, S4 and S6: every node with E3 contact carries an explicit E3-BLOCKED or "none" |
-| I8 No premise adopted | CK-7, S5: verdict text contains no adoption; any SELECTED label routed to the owner |
-| I9 Off-`main` trace | CK-8, S5 and before landing: §A.42 item 8 table re-run |
-| I10 Independent review | CK-9, S6: non-author review of the report; owner acceptance at S7 |
+| Authority: execution approval, a scoped lift of the #1169 ban, a lane | CK-A, S1: owner records quoted with author and time |
+| Plan frozen; re-pin | CK-B, S2: accepted commit and SHA-256 recorded. Cited lines compared with D; a changed line triggers amendment and re-review |
+| Sources before first use | CK-C, S2: confirmations committed strictly before the first commit that uses them (lesson of G3 I18) |
+| Controls and D-IMP green before labels | CK-D, S3: separate earlier commit, checked by ancestry (lesson of FACT-PHYS D-1) |
+| Dossiers unchanged; E3 guard; no adoption | CK-E, S5: dossier diff empty; every node with E3 contact labelled; no adoption text; labels 8–10 routed to the owner |
+| Off-`main` trace | CK-F, S5 and before landing: EVIDENCE §4 rerun |
+| Independent review | CK-G, S6: non-author review; owner acceptance at S7 |
 
-Coordinator stages:
-- S0: plan acceptance.
-- S1: execution approval (I1).
-- S2: re-pin and sources.
-- S3: controls.
-- S4: analysis by target, G-REF then G-BD.
-- S5: verdict.
-- S6: result review.
-- S7: owner acceptance.
+Stages: S0 acceptance; S1 approval; S2 re-pin and sources; S3 controls; S4 analysis (G-REF, then G-BD); S5 verdict; S6 review; S7 acceptance. A checkpoint not met in form is recorded as unmet. A substitute check needs owner approval (§A.41).
 
-A checkpoint not met in its form is recorded as unmet. A substitute check needs owner approval (§A.41).
+## 6. Feasibility, trace, Goal link and owner questions
 
-## 6. §A.42 item 8 trace, Goal link, stop conditions, owner questions
+**Feasibility, stated in advance.**
+- Q-R2 is expected to end UNDECIDED on LAT-EXP, with the value shown free.
+- Q-H is expected to end UNDECIDED on Q-P3.
+- H-EQ is expected to end UNDECIDED on MIX-ROUTE, with the 10⁻¹²² departure condition recorded.
+- H-MEAS is expected to end UNDECIDED on the pushforward condition and the selection of a non-invariant law, or REJECTED if the GR:48 consequence fails.
+- G-BD is expected to carry NO-CONSUMER.
+- The decisive paper content is the fork's known answers and H-MEAS's invariance analysis.
 
-**Trace** (detail in EVIDENCE §4).
-- G3 report (31c181ff) and MIX-PHYS (13929ede) are not on `main`. Every element the plan uses from them is restated self-contained: C-ZERO, the 𝓘 list, the R-B open step and the AW-3 facts with their sources on `main`. Both are therefore provenance.
-- The H-BD records, GR, SM, Main and Sub are support on `main`.
-- E10 is support on `main` at the [EC, P-rec] layer. It is used as a named input, not as a premise of an established claim (§A.46 item 7).
+**Trace.** See EVIDENCE §4. The G3 and MIX-PHYS elements used are restated here (Rf1–Rf5, P3, C-ZERO, the 𝓘 list, the R-B open step), or rest on `main`. Both records remain provenance.
 
 **Goal link (§A.47).**
 - **Items served.** #1245 (High, owner-ranked) and #873 (High, provisional).
-- **What the work decides.** Whether any of the seven preregistered physical principles fixes the gravitating energy reference or a deep-to-boundary bound without importing target values, and, if none does, which named input is missing. Whatever the result, it is not presented as an expected outcome.
+- **What the work decides.** Whether any of the four analysed principles fixes the source-side energy reference or a deep-to-boundary bound without upstream import. If none does, it names which inputs (LAT-EXP, Q-P3, MIX-ROUTE, SUB-CAP) would decide them.
 
-**Stop.** Every hypothesis has a label, each target has a headline, and the productivity test has been applied. Nothing is extended beyond its dossier.
+**Stop.** Every hypothesis is labelled, each target has a headline, and the productivity test has been applied.
 
 **Owner questions.**
-- **OQ-1.** Execution falls under the ban "No new gravitational-mechanism unit is authorized" (#1169 c.7044998279). G3's lift covered only G3. Is a scoped lift for GRAV-PHYS granted with execution approval?
-- **OQ-2.** Should G3's records land on `main` before GRAV-PHYS's report lands, or is the self-contained restatement sufficient?
-- **OQ-3.** Execution is paper-only by default. Is a bounded exact computation authorized? Candidates: the support fraction of the ℤ/qℤ Green's function outside the emergent cone (H-CONE-EM), or the existence of a nontrivial real E outside G3-W1's classes (Q-R2).
-- **OQ-4.** SUBSTATE-1: proceed with SUB-CAP as a named open input (default), or wait for its outcome?
-- **OQ-5.** Which rule governs Q-R2: the published rounded rule, the exact linear rule (SM:296), or both, labelled separately (default)?
-- **OQ-6.** Is H-GROW, an L0 posit, in scope?
-- **OQ-7.** Home: `verification/programmes/gravity/grav-phys-873-20261130/` on `research/grav-phys-873-20261130` (proposed).
+- **OQ-1.** The ban "No new gravitational-mechanism unit is authorized" (#1169 c.7044998279) has been lifted only unit by unit: G3-OFFDS (#1169 c.7076731666), the 11-22 successors (c.7078857457, c.7079945577) and G3 (#873 c.7280724333). Planning does not lift it (#873 c.7123396974). Is a scoped lift for GRAV-PHYS execution granted?
+- **OQ-2.** Should G3's records land on `main`, or is the restatement sufficient?
+- **OQ-3.** Paper-only is confirmed. The existence of a native E stays with Q-P3.
+- **OQ-4.** May GRAV-PHYS proceed with SUB-CAP and LAT-EXP as named open inputs? Does SUBSTATE-1 or another unit own LAT-EXP?
+- **OQ-5.** Q-R2 and Q-H are labelled separately for the rounded rule and the exact rule (default).
+- **OQ-6.** Is H-GROW (L0) in scope?
+- **OQ-7.** Home: `verification/programmes/gravity/grav-phys-873-20261130/` on `research/grav-phys-873-20261130`.

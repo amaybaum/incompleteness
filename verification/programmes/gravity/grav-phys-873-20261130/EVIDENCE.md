@@ -1,95 +1,98 @@
-# GRAV-PHYS evidence review (rev0)
+# GRAV-PHYS evidence review (rev1)
 
 ## 0. Pin and method
 
-- **Pin.** D = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Line numbers are at D.
-- **Changes since G3's pin.** No line of `papers/` or `book/` changed between G3's pin `c5f36e50` and D.
+- **Pin.** D = `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. No line of `papers/` or `book/` changed between `c5f36e50` and D.
+- **Revision.** rev1 accompanies PLAN rev1, after the review of rev0 at `930963d8acc5db251a1d51cb3b5e697492f55fa3`. It adds SUBSTATE-1, Q-P3, G3-HCOUNT and the #1169 records, corrects the citations under N2–N4 and N6, and reruns §4.
 - **Method.**
-  - Read-only `git show` and `git grep` at D, at 31c181ff (G3) and at 13929ede (MIX-PHYS).
-  - `gh api` GET on #873, #1245 and #914.
-  - One GET of PR #1663 comment 7281182338, the G3 plan review record. This is a scope deviation, disclosed here.
+  - Read-only `git show` at D, 31c181ff, 13929ede, 778aff64 and 95a02691.
+  - `gh api` GET on #873, #914 and #1245.
+  - In rev0, one GET of PR #1663 c.7281182338, disclosed.
   - No computation.
 
-## 1. Authority records
+## 1. Authority and restriction records
 
 | Record | Author, time | Use |
 |---|---|---|
-| #873 c.7285204073 | `amaybaum`, 2026-11-30T16:46:25Z | Planning authorization and scope (quoted in PLAN §0) |
-| #914 c.7282543616 | `amaybaum`, 2026-11-30T15:10:01Z (instruction 15:08:10Z) | GRAV-PHYS queued; E3-ADM closed under decision N |
-| #873 c.7282169876 | `amaybaum`, 2026-11-30T14:56:23Z | G3 accepted at 31c181ff; "does not establish that an OI-native gravitational coupling is impossible"; I18 deviation approved |
-| #1245 c.7276768866 | `amaybaum`, 2026-11-30T11:15:23Z | Decision N |
-| #914 c.7284538982 | `amaybaum`, 2026-11-30T16:21:38Z | MIX-PHYS accepted at 13929ede; "No further diffusivity investigation is authorized." |
-| #914 c.7283685716 | `amaybaum`, 2026-11-30T15:50:36Z | Eight-lane cap |
-| #1169 c.7044998279 | as quoted in G3 EVIDENCE §3 | "No new gravitational-mechanism unit is authorized." Not read directly; current standing undetermined (OQ-1) |
+| #873 c.7285204073 | `amaybaum`, 2026-11-30T16:46:25Z | Planning authorization |
+| #914 c.7282543616 | `amaybaum`, 15:10:01Z (instruction 15:08:10Z) | GRAV-PHYS queued; E3-ADM closed |
+| #873 c.7282169876 | `amaybaum`, 14:56:23Z | G3 accepted at 31c181ff |
+| #1245 c.7276768866 | `amaybaum`, 11:15:23Z | Decision N |
+| #914 c.7284538982 | `amaybaum`, 16:21:38Z | MIX-PHYS accepted; "No further diffusivity investigation is authorized." |
+| #873 c.7123396974 | `amaybaum`, 2026-11-24T05:55:03Z | Q-P3/W1-0 planning-only; "does not lift the prohibition on new gravitational-mechanism units (#1169 c.7044998279) for any execution"; G3-HCOUNT final at `95a02691` |
+| #1169 c.7044998279, c.7076731666, c.7078857457, c.7079945577; #873 c.7280724333 | As reported by the independent plan review (#1169 is outside this writer's GET scope) | Ban; lifts for single units only. Ban stands for GRAV-PHYS execution (OQ-1) |
 
 ## 2. Items on `main` (support)
 
 | # | Item | Source at D | Layer | Use |
 |---|---|---|---|---|
-| S1 | Common shift invisible to transition probabilities | `shift_modsq`, `phase_families_shift'` (OIBridge) | [K] | G-REF premise; not a gravity theorem (GR:581) |
-| S2 | Two completions differing by ρ_C g share all OI data; native map, reference and vacuum response open | GR:342, :354, :358, :581 | [P-main], [stmt] | Defines G-REF |
-| S3 | Jacobson implication conditional; Λ free | SM:160; GR:98, :162 | [P-main], conditional | C-NULL context |
-| S4 | Only trivial (λN) additive conserved quantities in 47 tested classes of the rounded rule | `drafts/g3-w1-20261120/RESULT.md` | [EC] over green controls; [P-rec]; no independent review at its commit | Named input to Q-R2; not a premise of an established claim |
-| S5 | Exact linear rule conserves E and Q_B over ℤ/qℤ; not shell-ergodic | SM:294–:296 | [P-main] | Q-R2: E is not real-valued |
-| S6 | ρ_s = ρ_crit at every H | GR:422–:432 | [EA] | C-FRW |
-| S7 | Cone lemma (a), H-BD posited (:122), linear criterion (:128), collar-form corollary | GR:112–:132 | [P-main]; cone step [K] | Defines G-BD; C-LIN |
-| S8 | H-BD derive: Part 1 (non-E3 consumers collar-carried; U* E3-coupled), Part 2 W-FAILS in φ_sel, W0, K1–K8; L10, other cuts, q > 2 open | `h-bd-derive-1245-20261130/` REPORT, PRESERVATION | [P-rec], preserved under §A.46 item 8, model-reviewed | G-BD open list; K1, K7 |
-| S9 | Collar restatement of the non-E3 clauses | a063286f, merged in 73341899 | Manuscript | Consumer statement |
-| S10 | Graph cone vs emergent wave speed 1/√3; which is physical c not derived | Main:426 | [P-main] | H-CONE-EM |
-| S11 | Area law in the uniform class under H-µ(φ,Θ), assumed not adopted | SM:122, :124 | [P-main], conditional | H-EQ (AW-3 facts) |
-| S12 | Low-entropy branch is an input; ρ_s = ρ_crit an identity | Sub:407 | [stmt] | H-EQ |
-| S13 | Newtonian limit at framework's G is consistency only | GR:699 | [P-main] | Preserved result |
-| S14 | Laboratory superposition completions (a)–(c) open | GR:352 | [stmt] | H-BI preserved |
-| S15 | Main update u′ = Σu_z + v, v′ = u | Main:298 | [stmt] | K7 |
-| S16 | E3 status: unjustified posit; no reading privileged | #1245 c.7276768866; Sub:82; Main:226, :714 | owner record, [stmt] | G-E3 |
+| S1 | Common shift invisible | `shift_modsq`, `phase_families_shift'` | [K] | G-REF |
+| S2 | Completions differing by ρ_C g; native map, reference and vacuum response open | GR:342, :354, :358, :581 | [P-main], [stmt] | G-REF |
+| S3 | Conditional Jacobson; Λ free | SM:160; GR:98, :162 | [P-main] | C-NULL |
+| S4 | Only λN in 47 classes of the rounded rule | `drafts/g3-w1-20261120/RESULT.md` | [EC] over green controls; [P-rec]; independent reproduction on PR #1452 (#873 c.7036602074) is provenance | Named input; not a premise of an established claim |
+| S5 | E, Q_B, P_C conserved over ℤ/qℤ; not shell-ergodic | SM:294–:296 | [P-main] | C-ZERO; Q-R2 |
+| S6 | ρ_s = ρ_crit at every H | GR:422–:432 | [EA] | Planted D-IMP chain |
+| S7 | Cone lemma; H-BD (:122); linear criterion (:128); collar corollary | GR:112–:132 | [P-main]; cone step [K] | G-BD; C-LIN; H-MEAS |
+| S8 | H-BD derive: Part 1 labels UNCONSUMED / CONE-CARRIED / EXCLUDED except U*; Part 2 W-FAILS; R-tri; K1–K8; L10, other cuts, q > 2 open | `h-bd-derive-1245-20261130/` | [P-rec], preserved (§A.46 item 8), model-reviewed | G-BD; §2.1 |
+| S9 | Collar restatement | a063286f (merge 73341899) | Manuscript | Consumer statement |
+| S10 | Graph cone vs wave speed 1/√3; c not derived | Main:426 | [P-main] | H-CONE-EM record |
+| S11 | Uniform class under H-µ(φ,Θ), assumed | SM:122, :124 | [P-main], conditional | H-EQ |
+| S12 | "low-entropy or product boundary condition" | Sub:407 | [stmt] | H-EQ |
+| S13 | Weak-field results are consistency-level | GR:699–:701 | [P-main] | Preserved |
+| S14 | Hidden mixing time of order the Hubble time (C2 example) | GR:48 | [stmt] | H-MEAS consequence |
+| S15 | Shell energy in H-count's counting derivative | GR:58 | [P-main], under H-count | Q-H |
+| S16 | E3 a theoretical input | Sub:82; decision N | [stmt]; owner record | G-E3 |
+| S17 | Representability universal | Main:16–:18, :562–:566 | Main theorem | C-UNIV, Rf5 |
+| S18 | Main update | Main:298 | [stmt] | K7 |
+| S19 | G3-HOM: missing off-de-Sitter functional, temperature, exchange law | `drafts/g3-hom-20261119/RESULT.md` | [P-rec], WIP | Not repeated |
 
-## 3. What G3 and H-BD left open (restated, not re-analysed)
+## 3. Open inputs named in the plan
 
-- **G3** (31c181ff, accepted).
-  - Headline: NOT-FORMULABLE-WITHOUT-IMPORT for R-A to R-F under both E3 readings.
-  - R-B is UNDECIDED. Its open steps are a nontrivial conserved local real E for the published rule outside the tested classes, and the covariant form of its λN freedom.
-  - The energy-zero assumption-watch marker: a reference through a native conserved energy needs a selection of the zero beyond conservation, which is a posit judged under §A.29.
-  - The I18 checkpoint was unmet in form, and the owner approved a substitute.
-- **H-BD.** See S8: GAP for counting-measure H-BD, conditional on the E3 cardinality reading. L10 is open.
-- **MIX-PHYS AW-3** (13929ede, accepted). E8's area-law input to the Jacobson chain is stated for a posited uniform class. Applying it to a low-entropy history needs a route, axis-T or noise. Which route gravity needs is not determined.
-
-## 4. Off-`main` references (§A.42 item 8)
-
-| Reference | Content the plan uses | Classification |
+| Input | Owner or status | Bearing |
 |---|---|---|
-| G3 REPORT and EVIDENCE at 31c181ff (research/g3-scope-873-20261130; not an ancestor of D) | R-B open step; λN energy-zero argument; 𝓘1–𝓘5 categories; route list (not re-analysed) | Provenance. Each used element is restated in PLAN with its own support: C-ZERO is a two-line identity in PLAN §4, the 𝓘 list is restated, and S4 and S5 are on `main`. OQ-2 asks whether to land G3 |
-| PR #1663 c.7281182338 | G3 plan review status | Provenance of model review |
-| MIX-PHYS REPORT at 13929ede (not on `main`) | AW-3 framing | Provenance; the facts used are S11 and S12 on `main` |
-| #873, #914, #1245 comments in §1 | Authority, restrictions, decision N | Provenance of authority, quoted with author and time |
-| #1169 c.7044998279 | Restriction | Provenance; standing undetermined (OQ-1) |
-| SUBSTATE-1 (#1014) | Its outcome, as the open input SUB-CAP | Not used as support; any verdict that depends on it is SELECTED-CONDITIONAL or UNDECIDED |
+| Q-P3 (native real additive E) | #873 c.7123396974: planning-only lane | Q-R2, Q-H |
+| LAT-EXP (lattice–expansion relation) | Not on `main`; ownership asked (OQ-4) | Q-R2 fork |
+| MIX-ROUTE (route to the uniform class) | Axis-T branch is diffusivity, not authorized | H-EQ |
+| SUB-CAP | SUBSTATE-1 (#1014) | H-MEAS where capacity enters |
 
-No claim in the plan rests on content held only off `main`. To be re-run at CK-8.
+## 4. Off-`main` references (§A.42 item 8), rerun
 
-## 5. Literature (used for controls and motivation; [O], not adopted)
-
-| Key | Record | Level |
+| Reference | Content used | Classification |
 |---|---|---|
-| J95 | Jacobson, PRL 75, 1260 (1995), gr-qc/9504004 | Abstract; null-flux drop is [EA] (C-NULL) |
-| F07 | Fulling et al., PRD 76, 025004 (2007), hep-th/0702091 | Source text, as confirmed in G3 §1 (provenance); to be reconfirmed at CK-3 |
-| EvEMU11 | Ellis, van Elst, Murugan, Uzan, CQG 28, 225007 (2011), arXiv:1008.1196 | Background; H-NULL comparison |
+| G3 REPORT and EVIDENCE at 31c181ff | R-B open step; energy-zero argument; criteria R1–R5 and P3; 𝓘1–𝓘5 | Provenance. Each is restated in PLAN (§1, Rf1–Rf5 and P3 in §3, C-ZERO and D-IMP in §4) with its own support or as a definition. No "E4" citation remains: C-UNIV cites S17 |
+| PR #1663 c.7281182338 | G3 plan review status | Provenance |
+| MIX-PHYS at 13929ede | AW-3 framing | Provenance; the facts are S11 and S12; MIX-ROUTE is a named input only |
+| SUBSTATE-1 PLAN at 778aff64 | Ownership split (H-count energy clause, ε calibration) | Provenance of coordination; no claim rests on it |
+| G3-HCOUNT NOTE at 95a02691 | (a1) open | Provenance; used only to schedule no duplicate |
+| G3-OFFDS at 9b84dbe9 | Misner–Sharp fixes no w or Λ | Provenance; used only for the H-BI merge |
+| #1169 records (§1) | Ban and lifts | Provenance of restriction |
+| PR #1452 reproduction of E10 | Review status | Provenance |
+| Owner comments in §1 | Authority, decisions | Provenance of authority, quoted with author and time |
+
+No plan statement rests on content held only off `main`. To be rerun at CK-F.
+
+## 5. Literature ([O], not adopted)
+
+| Key | Record | Level and use |
+|---|---|---|
+| J95 | Jacobson, PRL 75, 1260 (1995), gr-qc/9504004 | Abstract; C-NULL is exact algebra |
+| F07 | Fulling et al., PRD 76, 025004 (2007), hep-th/0702091 | Passive mass, source text per G3 §1 (provenance); reconfirm at CK-C |
+| BvB86 | D. F. Bartlett, D. van Buren, PRL 57, 21 (1986) | Background: active vs passive mass from lunar ranging; no classification rests on it until confirmed at CK-C |
+| EvEMU11 | Ellis, van Elst, Murugan, Uzan, CQG 28, 225007 (2011), arXiv:1008.1196 | Background; H-NULL |
 | ADGS04 | Ahmed, Dodelson, Greene, Sorkin, PRD 69, 103523 (2004) | Background; H-GROW, not tested |
-| W89 | Weinberg, RMP 61, 1 (1989) | Background; hypotheses to be confirmed from source before any use |
 
-Literature at background level supports no classification (rule carried from G3 I17).
+## 6. Implications (inputs, not conclusions)
 
-## 6. Implications for the plan (inputs, not conclusions)
-
-- **N1. Beyond conservation.** Conservation plus additivity cannot fix λ (C-ZERO), so every G-REF principle must add a non-conservation property. H-COV is kept as a test of whether covariance does that.
-- **N2. Null-flux principles.** A principle that acts only through null fluxes reproduces J95's free Λ (C-NULL). H-BI must state a non-null element, or it lands at NO-SELECTION.
-- **N3. The equivalence principle and the vacuum.** It fixes ρ + p, not ρ, for a Lorentz-invariant vacuum (C-EP). Its only possible content in OI is the lattice frame (S10).
-- **N4. Counting form.** A counting-measure thin layer fails in φ_sel (S8 Part 2). G-BD candidates must be in measure or coarse-grained form, and the measure must be physically selected, not chosen (C-DIRAC, C-TUNE).
-- **N5. The G-BD consumer.** Outside U*, no consumer of G-BD exists on `main` (S8, S9). This is the basis of NO-CONSUMER.
-- **N6. Exact linear rule.** Its conserved quadratic E takes values in ℤ/qℤ (S5). A real-valued E needs the rounded rule (S4: none found in the tested classes) or an L0 change.
+- **N1. Beyond conservation and additivity.** The reference is a choice in the span {E, Q_B, P_C, N} and the scale μ (C-ZERO). Conservation and additivity cannot make it.
+- **N2. The fork.** Continuity ties the covariant form of λN to how the lattice relates to expansion (LAT-EXP). Constant density needs site creation; comoving sites give dust.
+- **N3. Equivalence principle.** Under λg shifts it fixes nothing (C-EP). Its content appears only in the dust branch, as ρ + p ≠ 0.
+- **N4. Measure-form H-BD.** It needs invariance, or a bound uniform over pushforwards. The invariant uniform law is already excluded by GR:128.
+- **N5. G-BD consumer.** Outside U*, no consumer exists (S8, S9).
+- **N6. H-EQ.** It needs a departure per site of about 10⁻¹²², and its route is MIX-ROUTE.
 
 ## 7. Not determined
 
-- Whether #1169's ban still applies to new gravitational units.
-- SUBSTATE-1's status and outputs.
+- Who owns LAT-EXP.
+- The current outputs of SUBSTATE-1.
 - Whether PR #1663 will land.
-- Whether F07's source text has been re-read since G3.
+- Whether F07 and BvB86 have been read in source since G3.
