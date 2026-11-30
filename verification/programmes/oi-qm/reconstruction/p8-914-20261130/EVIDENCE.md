@@ -1,7 +1,8 @@
-# P8 under #914: diffusivity of the native LCA at T, evidence before the plan (rev 0)
+# P8 under #914: diffusivity of the native LCA at T, evidence before the plan (rev 1)
 
 **Standing.**
 - Read-only evidence review for a proposed bounded unit, P8. It is a model-written planning document. Nothing here is computed, proved, adopted or established on `main`.
+- Rev 1 answers nit 11 of the independent review of rev 0 at `bd61c5a2`: owner quotes are now direct, and the owner's further guidance is added. Nothing else changes.
 - Base: `main` at `c0278589d29a0b6eede749cb48096f367d629add`, AGENTS.md with §A.29 as amended. Repository paths and lines refer to that commit unless another commit is named.
 - Authorization: owner `amaybaum`, #914 c.7279706105 (2026-11-30T13:20:36Z). Quoted verbatim:
   - "Approve P8 planning as the next scientific investigation, followed by execution once its plan passes independent review."
@@ -9,7 +10,8 @@
   - "Maintain the three-lane cap. Targeted verification continues, P8 proceeds, and no other new execution is authorized."
   - The record names the writer: "P8 planning: Claude."
 - Earlier owner record: #914 c.7277927374 (2026-11-30T12:05:19Z), "P8: Queue as a bounded mathematical investigation … failure to prove P8 must not be interpreted as evidence that convergence to Haar fails. It would leave the question unresolved."
-- The coordinating session relays that P8 "introduces no new physical assumptions". The unit is mathematics about the unchanged native rule. It adds no physical premise, so §A.29's physical-assumption clause does not apply.
+- #914 c.7277927374, quoted verbatim: "P8 is worth investigating because it addresses a precise mathematical question and could close an outstanding part of #1059 without introducing any new physical assumptions." The unit is mathematics about the unchanged native rule. It adds no physical premise, so §A.29's physical-assumption clause does not apply.
+- Owner guidance (`amaybaum`, 2026-11-30, relayed by the coordinating session; a GitHub record is to be cited before execution), quoted: "Preserve the distinction between: Proving P8. Refuting P8. Establishing convergence or non-convergence independently of P8. Refuting a sufficient condition does not refute the conclusion it would have established." The same guidance keeps the bounded enumeration deferred: start paper-only, and consider enumeration only if the work stalls at a specific combinatorial obstacle.
 
 ## 1. The question
 
@@ -54,5 +56,5 @@ At T `= (q, α, d) = (2, 1, 3)`, write the native rule `φ(X, Y) = (Y, AY − X)
 |---|---|---|
 | A3-READ at `9ee5726e` | The P8 statement, the coefficient form, H1/H2 and S3 | Support off `main`; a gap until it lands with or before P8 |
 | RECFORM-2 REPORT at `6796a9c3` | The downstream consequences listed in PLAN §2 | Provenance for the consequences; a gap until it lands |
-| #914 c.7279706105, c.7277927374 | Authority | Provenance of authority |
+| #914 c.7279706105, c.7277927374; owner guidance relayed 2026-11-30 | Authority; outcome distinctions | Provenance of authority (the relayed guidance needs its GitHub record before execution) |
 | Pivato–Yassawi I, II; Kari–Taati | Definitions and theorems | External literature, confirmed online |
