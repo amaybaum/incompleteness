@@ -2,10 +2,12 @@
 
 ## Standing
 
-- **What this is.** The execution report of the accepted plan rev 1.1 (`PLAN.md` and `EVIDENCE.md` at commit `b60cfea07e7a3137d8b2af8b6ef133aaedcb8eef`, branch `research/cap-phys-914-20261130`). Model-written; not yet reviewed. Paper-only: reading of Main and the kernel statements it cites, literature read at the levels stated in B2, and derivations on paper in B4. No computation, enumeration, simulation or Lean build was run. No manuscript, census, registry or Issue is changed, and no premise is adopted.
+- **What this is.** The execution report of the accepted plan rev 1.1 (`PLAN.md` and `EVIDENCE.md` at commit `b60cfea07e7a3137d8b2af8b6ef133aaedcb8eef`, branch `research/cap-phys-914-20261130`). Model-written. Revision 1 answers the independent result review of commit `e8c76343` (verdict REVISE: RV1 to RV4, nits N-a to N-d); every changed label and score is recorded with its original value in B5. Paper-only: reading of Main and the kernel statements it cites, literature read at the levels stated in B2, and derivations on paper in B4. No computation, enumeration, simulation or Lean build was run. No manuscript, census, registry or Issue is changed, and no premise is adopted.
 - **Authorization to execute.** Owner `amaybaum`, 2026-11-30T14:55:26Z, recorded at #914 comment 7282165377 (item 5, quoting the decision text of 2026-11-30T14:48:35Z): "Approve execution under accepted plan `b60cfea0`." Lane 4 of five. Writer: Claude.
 - **Pin.** `main` at `c5f36e50aa1b70c0c7d558407e8154d5a496c03c`. Line numbers are at this commit.
 - **Structure.** Part A is checkpoint CK-1 (PLAN §2, §13): the answer to Q-O3, the fixed tolerance, the requirement map and $F^*$. Part B is Stages 2 to 4. Part A is committed before Part B.
+- **Part A after CK-1.** Part A is unchanged from the CK-1 commit `434fd789` except for nit N-d: the wording of consumer 13 and one sentence on Main:760 in A3. The CK-1 commit holds the original.
+- **Checkpoint CK-2 not run.** PLAN §13 item 3 and §16 require the CK-2 commit, carrying the B1 physical labels, to precede the route table. It was not run: B1 and B3 were first committed together, in `e8c76343`. The invariant "physical labels are fixed before yields" is therefore unmeasured. It cannot be cured after the fact. It is not an L0 condition under PLAN §9. The owner is being told. The label changes of revision 1 were made after the yields were known; all of them are demotions, recorded in B5.
 - **Disclosure on CK-1.** Part A and Part B were written by the same writer in one session. The commit order records CK-1 first, as PLAN §16 requires. It does not isolate the requirement map from the writer's knowledge of the candidates, which PLAN §3 lists in advance.
 
 ***
@@ -56,11 +58,11 @@ $\delta^* = 0.01$. Every score in Part B is reported at $\delta = 0$ and at $\de
 | 10 | Uniform continuum realization; the envelope of the abstract | Main:608, :20, :786 | "Fix $d$ ... an outcome bound $m$, a horizon $K$, and $\varepsilon$"; one realization for every protocol in the envelope, through a finite net | U-P over a finite family (the net) for each fixed $\varepsilon$; not over all precisions (Main:574) | laboratory experiments |
 | 11 | Horizon-scale count | Main:226 | Lemma 1 applied to "a visible sector bounded by the cosmological horizon", with $\epsilon \sim l_p$, giving $\ln|\mathcal C_V| \sim 10^{183}$ | K-IND($0$) for one horizon-scale $V$, with a Planck-scale cell floor | cosmological horizon |
 | 12 | Observer selection | Main:760 | "for any partition $V$ of bounded coupling-graph diameter" in a finite bijective $(S,\varphi)$ | No capacity bound across partitions: it uses the finite representative and a diameter bound, not a common bound on $|\mathcal C_V|$ | partitions of a finite representative |
-| 13 | Infinite-region completion | Main:600, :226 | Finite regions of the lattice, with region size and alphabet unbounded across the family, "assembled from finite-region stages" | K-IND for each region; no common bound across regions | lattice regions of every finite size |
+| 13 | Infinite-region completion | Main:600, :226 | Finite regions of the lattice, with region size and region configuration space unbounded across the family, "assembled from finite-region stages" | K-IND for each region; no common bound across regions | lattice regions of every finite size |
 
 Consumers 1 to 10 and 13 apply to $V$ of any scale; the text's applications range from laboratory partitions (Main:770; consumer 10) to the horizon scale (consumer 11).
 
-**No consumer uses U-O.** Every theorem read fixes one finite $\mathcal C_V$ and is stated for each finite alphabet separately. No theorem has a bound common to a class of observers as a hypothesis. The observer-selection theorem (12) ranges over partitions but takes no common capacity bound. The infinite-region completion (13) uses a family with no common bound. Search scope: the consumers above, the §1.2 Remark's list (Main:62), the ledger's consumer statement (Main:738), and every occurrence of $\mathcal C_V$ in Main.
+**No consumer uses U-O.** Every theorem read fixes one finite $\mathcal C_V$ and is stated for each finite alphabet separately. No theorem has a bound common to a class of observers as a hypothesis. The observer-selection theorem (12) ranges over partitions but takes no common capacity bound. The infinite-region completion (13) uses a family with no common bound. Main:760's "$\varepsilon$ absorbs typical-set and finite-size corrections" was not checked for a hidden dependence on $|\mathcal C_V|$. Search scope: the consumers above, the §1.2 Remark's list (Main:62), the ledger's consumer statement (Main:738), and every occurrence of $\mathcal C_V$ in Main.
 
 ### A4. $F^*$
 
@@ -79,28 +81,38 @@ U-O is not in $F^*$. In the owner's terms (A1), Main's derivations consume the I
 
 ## Part B. Stages 2 to 4
 
-### B1. Stage 2: premises and physical labels
+### B1. Stage 2: premises and labels
 
-Physical labels are assigned here, before any yield in B3. Provenance classes and flags are as in PLAN §4.
+Physical labels were assigned before any yield in B3, but without the CK-2 checkpoint (Standing). Provenance classes and flags are as in PLAN §4. Labels changed in revision 1 are marked "(rev 1)"; their original values are in B5.
 
-| Id | Premise (physical property, then representation) | Class | Physical label and reason |
-|---|---|---|---|
-| P0.1 | Site factorization: the configuration space is a product over sites (ledger (viii)). | NAT (posit) | PROVISIONAL: locality of physics motivates it; Main:738 states that "the dynamics alone has not been shown to select the identification". |
-| P0.2 | Each site holds a value in a finite group $G$ (ledger (xiii)). | NAT (posit) | ABSENT: Main:738 states (xiii) as "a posit of the selected lattice model, not derived and not an axiom of OI"; no independent motivation for the finiteness of $G$ is located in Main. The companion statement on alphabet size reads "Independent operational warrant remains open" (SM:96). It is cited as a record of the gap, not as support. |
-| P0.3 | The observer occupies a fixed, finite set of $n$ sites. | NAT | PROVISIONAL: observers are localized; the count of sites depends on a lattice scale that Main does not fix. |
-| P1.1 | The observer has finite mean energy above its ground state, $\langle H_V\rangle - E_0 \le E$, for a local Hamiltonian $H_V$ with interaction energy bounded. | AMB-Q, EMP | SUPPORTED: every observed observer is a bound system of finite energy. The split of the interaction energy is a convention; any choice with bounded interaction serves. |
-| P1.2 | The observer has finite mean-square size, $\langle \sum_i |x_i|^2\rangle \le R^2$ for its constituents (for fields, confinement to a cavity of size $R$). | AMB-Q, EMP | SUPPORTED: observers are localized. A mean-square bound, not strict support, is used. |
-| P1.3 | Discreteness: the operator $H' = (H_V - E_0)/E + \sum_i|x_i|^2/R^2$ has a finite counting function $N(\Lambda) = \operatorname{rank} 1_{[0,\Lambda]}(H') < \infty$ for every $\Lambda$. | AMB-Q, EMP | SUPPORTED: it holds for finitely many species of particles with stable interactions under confinement, and for free fields in a cavity. Finitely many light species is observed; species heavier than the energy budget cannot be excited. Weak gravity is assumed. |
-| P1.4 | Bekenstein's bound $S \le 2\pi E R/\hbar c$ applies to the observer. | AMB-Q, AMB-G | PROVISIONAL: its hypotheses (a complete system, weak gravity) are not verified first-hand for a proper subsystem coupled to $H$ (B2). |
-| P1.T | H-CAP-T: $E$ and $R$ in P1.1 and P1.2 are bounded over every time a result uses. | AMB-Q, EMP | PROVISIONAL: bounded persistent observers are plausible, but an open subsystem exchanges energy with $H$, and observation of finite durations does not bound a supremum over all times (PLAN §5). |
-| P1.P | $E$ and $R$ are bounded over the protocols of one finite family. | AMB-Q, EMP | SUPPORTED: a maximum over finitely many bounded runs. |
-| P2.1 | Orthogonalization time bound (Margolus–Levitin, Mandelstam–Tamm) for an isolated system with finite mean energy above ground; finite duration $T$. | AMB-Q | SUPPORTED as a statement about isolated systems (B2); its application to an open subsystem is not verified. |
-| P3.1 | Finitely many coupling channels of finite bandwidth and power, with nonzero noise; finite $T$. | AMB-C (classical), AMB-Q (quantum) | PROVISIONAL: plausible; no independent motivation for the finiteness of the channel count beyond P1.2. |
-| P4.1 | Influence propagates within a light cone or Lieb–Robinson cone. | AMB-C | SUPPORTED: observed finite signal speed. |
-| P4.2 | A positive cell floor at the Planck scale. | AMB-G | Fenced by PLAN §10 (E3-adjacent); not labelled. |
-| P5.1 | Finitely many degrees of freedom (atomism); bounded range of each (from finite energy and size); a classical thermal noise floor $\sigma > 0$ at temperature above zero. | AMB-C, EMP | PROVISIONAL: atomism and $T > 0$ are observed, but the classical noise model is applied in a regime (low temperature, atomic scale) where classical mechanics does not hold. |
-| P6.1 | Erasure costs at least $kT\ln 2$ per bit (Landauer); a finite free-energy budget. | AMB-C | SUPPORTED as a statement about erasure; read from memory (B2). |
-| P6.2 | A stable record held to error $\delta$ needs a barrier of order $kT\ln(1/\delta)$; a finite barrier budget. | AMB-C | PROVISIONAL: plausible; no first-hand source read. |
+**Quantifier of P1.1 and P1.2 (rev 1).**
+- **Why a quantifier is needed.** B4.2 needs the bound for every state in the candidate set. So P1.1 and P1.2 are bounds over a set of possible states of $V$, not over its actual state.
+- **The set.** It is fixed here as the *reachable set* $\mathcal R_T$: the states of $V$ attainable within the time window $[0,T]$ from the support of the initial ensemble under the dynamics.
+- **Which consumers each form serves.**
+  - For finite $T$, the bound serves K-IND at one moment and U-T over a finite horizon (consumers 3 to 5, 9 and 10).
+  - P1.T extends it to every $T$.
+  - Under A3's fixed-subsystem reading, Main's one set $\mathcal C_V$ for all times needs the all-time form, so consumers 1, 2 and 6 to 8 need P1.T.
+- **Status.** P1.1, P1.2 and P1.T are all bounds of the kind Main:714 says finite resolution does not supply: a supremum over possible states. Under PLAN §5, observation of actual observers supports at most K-OCC, so none of the three is supported empirically.
+
+| Id | Premise (physical property, then representation) | Class | Physical label and reason | Empirical |
+|---|---|---|---|---|
+| P0.1 | Site factorization: the configuration space is a product over sites (ledger (viii)). | NAT (posit) | PROVISIONAL: locality of physics motivates it; Main:738 states that "the dynamics alone has not been shown to select the identification". | ABSENT |
+| P0.2 | Each site holds a value in a finite group $G$ (ledger (xiii)). | NAT (posit) | ABSENT: Main:738 states (xiii) as "a posit of the selected lattice model, not derived and not an axiom of OI"; no independent motivation for the finiteness of $G$ is located in Main or its ledger. Companion papers are downstream of Main and cannot supply it. | ABSENT |
+| P0.3 | The observer occupies a fixed, finite set of $n$ sites. | NAT | PROVISIONAL: observers are localized; the count of sites depends on a lattice scale that Main does not fix. | ABSENT |
+| P1.1 | (rev 1) Every state in $\mathcal R_T$ has mean energy above the ground state at most $E$, $\operatorname{Tr}(\rho H_V) - E_0 \le E$, for a local Hamiltonian $H_V$ with bounded interaction energy. | AMB-Q, AMB-C | PROVISIONAL (rev 1). Motivation independent of observing observers: by energy conservation and finite propagation speed, the energy in $V$ at time $t \le T$ is at most the energy initially in its causal past region. A bound follows if every configuration in the ensemble's support has bounded energy in that region. That condition is itself a supremum over possible states (of the environment), motivated only as the standard bounded-energy (microcanonical) idealization: a plausible mechanism, not an independent justification. | ABSENT (rev 1): a set-level claim (PLAN §5) |
+| P1.2 | (rev 1) Every state in $\mathcal R_T$ has mean-square size at most $R^2$, $\operatorname{Tr}(\rho\sum_i|x_i|^2) \le R^2$, for a fixed set of constituents. | AMB-Q | PROVISIONAL (rev 1). Where $V$ is a region (as under ledger (viii)), confinement is the definition of $V$, but constituents then enter and leave and the particle number varies (P1.3a, SK-8). Where $V$ is a bound system with fixed constituents, a size bound over all its reachable states is plausible, not independently derived: highly excited bound states are unboundedly large (B4.3). | ABSENT (rev 1): a set-level claim |
+| P1.3a | (rev 1, new) The particle number in $V$ is fixed, or bounded by the energy budget with rest energy counted (massive constituents only, $N \le E_{\rm tot}/mc^2$). | AMB-Q | PROVISIONAL: it holds for a closed bound system of massive constituents; it fails for an open $V$ exchanging particles with $H$; it does not bound massless quanta. | OPEN |
+| P1.3 | (rev 1, scope narrowed) Discreteness: the operator $H' = (H_V - E_0)/E + \sum_i|x_i|^2/R^2$ has a finite counting function $N(\Lambda) = \operatorname{rank} 1_{[0,\Lambda]}(H') < \infty$ for every $\Lambda$. | AMB-Q, EMP | SUPPORTED within this scope only: a fixed (or P1.3a-bounded) number of massive non-relativistic particles with stable interactions (stability of matter, from memory) under the $H'$ confinement. The field form is a different premise: free fields in a strict cavity of size $R$ with boundary conditions, not $H'$'s size term. In a Fock description of an open $V$ exchanging particles with $H$, the counting function can be infinite. Finitely many species does not bound particle number. Weak gravity is assumed. | SUPPORTED within scope (observed discrete spectra of bound systems) |
+| P1.4 | Bekenstein's bound $S \le 2\pi E R/\hbar c$ applies to the observer. | AMB-Q, AMB-G | PROVISIONAL: its hypotheses (a complete system, weak gravity) are not verified first-hand for a proper subsystem coupled to $H$ (B2). | OPEN |
+| P1.T | H-CAP-T: P1.1 and P1.2 hold for every $T$, with one $E$ and one $R$. | AMB-Q, AMB-C | PROVISIONAL: as P1.1 and P1.2. In addition, an open subsystem keeps exchanging energy with $H$, and the causal past region grows with $T$. | ABSENT |
+| P1.P | (rev 1) P1.1 and P1.2 hold, with one $E$ and one $R$, over the protocols of one finite family. | AMB-Q, AMB-C | PROVISIONAL (rev 1): a maximum over finitely many set-level bounds, each PROVISIONAL. | ABSENT (rev 1) |
+| P2.1 | Orthogonalization time bound (Margolus–Levitin, Mandelstam–Tamm) for an isolated system with finite mean energy above ground; finite duration $T$. | AMB-Q | SUPPORTED as a statement about isolated systems (B2); its application to an open subsystem is not verified. | OPEN |
+| P3.1 | Finitely many coupling channels of finite bandwidth and power, with nonzero noise; finite $T$. | AMB-C (classical), AMB-Q (quantum) | PROVISIONAL: plausible; no independent motivation for the finiteness of the channel count beyond P1.2. | OPEN |
+| P4.1 | Influence propagates within a light cone or Lieb–Robinson cone. | AMB-C | SUPPORTED: observed finite signal speed. | SUPPORTED |
+| P4.2 | A positive cell floor at the Planck scale. | AMB-G | Fenced by PLAN §10 (E3-adjacent); not labelled. | — |
+| P5.1 | Finitely many degrees of freedom (atomism); bounded range of each (from finite energy and size); a classical thermal noise floor $\sigma > 0$ at temperature above zero. | AMB-C, EMP | PROVISIONAL: atomism and $T > 0$ are observed, but the classical noise model is applied in a regime (low temperature, atomic scale) where classical mechanics does not hold. The bounded range is a set-level bound of the P1.1 kind. | ABSENT for the range bound |
+| P6.1 | Erasure costs at least $kT\ln 2$ per bit (Landauer); a finite free-energy budget. | AMB-C | SUPPORTED as a statement about erasure; read from memory (B2). | OPEN |
+| P6.2 | A stable record held to error $\delta$ needs a barrier of order $kT\ln(1/\delta)$; a finite barrier budget. | AMB-C | PROVISIONAL: plausible; no first-hand source read. | OPEN |
 
 ### B2. Literature read, and at what level
 
@@ -122,34 +134,34 @@ Entries are yes / no / OPEN, with a mathematical label and provenance. The two K
 | Route | Premises | K-OCC | K-IND (0 / δ*) | U-T | U-P | Math | Physical | Class, flags |
 |---|---|---|---|---|---|---|---|---|
 | R0 (CP-0) | P0.1, P0.2, P0.3 | yes | yes / yes | yes (sites fixed) | yes | VALID (B4.1) | ABSENT (P0.2) | NAT |
-| R1 (CP-1, confinement) | P1.1, P1.2, P1.3 | yes | yes / yes | no without P1.T | yes with P1.P | VALID (B4.2) | SUPPORTED-AMBIENT after B7 | AMB-Q, EMP; unlinked (SK-5) |
-| R1-T (R1 with H-CAP-T) | P1.1–P1.3, P1.T | yes | yes / yes | yes | yes | VALID (B4.2) | PROVISIONAL (P1.T) | AMB-Q, EMP; unlinked |
-| R1-B (CP-1, Bekenstein) | P1.1, P1.2, P1.4 | OPEN | OPEN / OPEN | OPEN | OPEN | OPEN (bound not read first-hand; the step from entropy to a count of distinguishable states not derived) | PROVISIONAL | AMB-Q, AMB-G |
-| R2 (CP-2 alone) | P1.1, P2.1 | yes for the states visited in time $T$ (abstract-level statement) | no / no | no | no | INVALID for K-IND (B4.3) | SUPPORTED (P2.1 for isolated systems) | AMB-Q |
+| R1 (CP-1, confinement) | P1.1, P1.2, P1.3a, P1.3 | yes | yes / yes | no without P1.T | yes with P1.P | VALID (B4.2) | PROVISIONAL (rev 1; P1.1, P1.2, P1.3a) | AMB-Q, AMB-C; unlinked (SK-5) |
+| R1-T (R1 with H-CAP-T) | P1.1–P1.3, P1.3a, P1.T | yes | yes / yes | yes | yes | VALID (B4.2) | PROVISIONAL (P1.1, P1.2, P1.3a, P1.T) | AMB-Q, AMB-C; unlinked |
+| R1-B (CP-1, Bekenstein) | P1.1, P1.2, P1.4 | OPEN | OPEN / OPEN | OPEN | OPEN | OPEN (bound not read first-hand; the step from entropy to a count of distinguishable states not derived) | PROVISIONAL (P1.1, P1.2, P1.4); this caps the route whatever its mathematical label | AMB-Q, AMB-G |
+| R2 (CP-2 alone) | P1.1, P2.1 | yes for the states visited in time $T$ (abstract-level statement) | no / no | no | no | INVALID for K-IND (B4.3) | PROVISIONAL (rev 1; P1.1; P2.1 is SUPPORTED for isolated systems) | AMB-Q |
 | R3 (CP-3 alone) | P3.1 | OPEN | no / no | no | no | INVALID for K-IND (B4.4) | PROVISIONAL | AMB-C, AMB-Q |
 | R4 (CP-4 alone) | P4.1 | no | no / no | no | no | INVALID (B4.5) | SUPPORTED | AMB-C |
 | R4-0 (CP-4 with CP-0) | P4.1, P0.1–P0.3 | as R0 | as R0 | as R0 | as R0 | VALID | ABSENT | NAT, AMB-C |
-| R4-1 (CP-4 with CP-1) | P4.1, P1.1–P1.3 | as R1 | as R1 | no: the cone grows with $t$ and bounds no inflow of energy over all times | as R1 | VALID for K-IND | SUPPORTED-AMBIENT | AMB-Q, AMB-C |
+| R4-1 (CP-4 with CP-1) | P4.1, P1.1–P1.3, P1.3a | as R1 | as R1 | no: the cone grows with $t$ and bounds no inflow of energy over all times | as R1 | VALID for K-IND | PROVISIONAL (rev 1; as R1) | AMB-Q, AMB-C |
 | R4-P (CP-4 with a Planck cell floor) | P4.1, P4.2 | — | — | — | — | — | — | fenced (B8) |
-| R5 (CP-5, classical noise) | P5.1 | yes | yes, degenerate: under unbounded-support noise no two states are perfectly distinguishable, so $|\mathcal C_V(0)| = 1$ / yes | no without P1.T | yes | VALID (B4.6) | PROVISIONAL | AMB-C, EMP |
+| R5 (CP-5, classical noise) | P5.1 | yes | vacuous (rev 1): under unbounded-support noise no two states are perfectly distinguishable, so $|\mathcal C_V(0)| = 1$, which cannot serve $|\mathcal C_V| \ge 2$ / yes | no without P1.T | yes | VALID (B4.6) | PROVISIONAL | AMB-C, EMP |
 | R6 (CP-6, erasure) | P6.1 | OPEN | no / no | no | no | INVALID for K-IND (B4.7) | SUPPORTED (P6.1) | AMB-C |
 | R6-S (CP-6, stability) | P6.2 | OPEN | no / no | no | no | INVALID for K-IND (B4.7) | PROVISIONAL | AMB-C |
 
 **Owner's outcomes per candidate (PLAN §6).**
 - CP-0: (a), and (b) for U-T and U-P, mathematically, at physical ABSENT.
-- CP-1: (a); (b) for U-P; (b) for U-T only with H-CAP-T (PROVISIONAL).
+- CP-1: (a) and (b) for U-P, mathematically, at physical PROVISIONAL (rev 1); (b) for U-T only with H-CAP-T, PROVISIONAL.
 - CP-2, CP-3, CP-6: (c) for K-IND.
 - CP-4: (c) alone; it adds nothing to CP-0 or CP-1 for K-IND.
 - CP-5: (a) at $\delta^*$ only, PROVISIONAL.
 
-**Weakest extra premise for U-T (PLAN §6).** H-CAP-T (P1.T): an observer's mean energy above ground and its mean-square size are bounded over every time a result uses. Status: a candidate hypothesis, posited, physical PROVISIONAL. Not adopted; naming it is not support for it.
+**Weakest extra premise for U-T (PLAN §6).** H-CAP-T (P1.T): the bounds of P1.1 and P1.2 over the reachable set hold for every time window, with one $E$ and one $R$. Status: a candidate hypothesis, posited, physical PROVISIONAL. Not adopted; naming it is not support for it.
 
 ### B4. Derivations and countermodels
 
 **B4.1 (R0).** On $n$ sites with two slices each valued in $G$, the configurations number $|G|^{2n}$, so at most $|G|^{2n}$ states are distinct at either tolerance. With the site set fixed over time and protocols, the same bound holds for all of them.
 
 **B4.2 (R1).**
-- **Setup.** States of $V$ are density operators $\rho_k$, $k = 1, \ldots, M$, with $\operatorname{Tr}(\rho_k H') \le 2 =: E'$ by P1.1 and P1.2, and $H' \ge 0$. Suppose a measurement $\{E_k\}$, $\sum_k E_k \le I$, identifies each state with $\operatorname{Tr}(E_k\rho_k) \ge 1-\delta$.
+- **Setup.** States of $V$ in the candidate set (the reachable set $\mathcal R_T$, B1) are density operators $\rho_k$, $k = 1, \ldots, M$, with $\operatorname{Tr}(\rho_k H') \le 2 =: E'$ for every $k$ by P1.1 and P1.2, and $H' \ge 0$. The bound is used for every state in the set: it is a supremum over possible states. Suppose a measurement $\{E_k\}$, $\sum_k E_k \le I$, identifies each state with $\operatorname{Tr}(E_k\rho_k) \ge 1-\delta$.
 - **Tail bound.** Let $P = 1_{[0,\Lambda]}(H')$ and $Q = I - P$. Since $H' \ge \Lambda Q$, $\eta := \operatorname{Tr}(\rho_k Q) \le E'/\Lambda$.
 - **Splitting.** Expand $\operatorname{Tr}(\rho E) = \operatorname{Tr}(\rho PEP) + \operatorname{Tr}(\rho PEQ) + \operatorname{Tr}(\rho QEP) + \operatorname{Tr}(\rho QEQ)$.
   - By the Cauchy–Schwarz inequality for the form $(A,B) \mapsto \operatorname{Tr}(\rho A^\dagger B)$, $|\operatorname{Tr}(\rho PEQ)| \le \operatorname{Tr}(\rho PE^2P)^{1/2}\operatorname{Tr}(\rho Q)^{1/2} \le \sqrt\eta$, and likewise for the other cross term.
@@ -180,7 +192,27 @@ which is finite by P1.3.
 
 ### B5. Consistency check and corrections (PLAN §6)
 
-No route in B3 is scored yes on a U-form and not on K-IND at the same $\delta$. Corrections: none.
+**Consistency check.** No route in B3 is scored yes on a U-form and not on K-IND at the same $\delta$.
+
+**Corrections (revision 1).** Each correction follows the independent result review of `e8c76343`. Every one lowers or narrows a label; none raises one.
+
+| Item | Original | Corrected | Reason |
+|---|---|---|---|
+| P1.1 quantifier | the observer's mean energy, unquantified | over the reachable set $\mathcal R_T$ | B4.2 uses the bound for every state in the candidate set (RV1) |
+| P1.1 physical | SUPPORTED | PROVISIONAL | the support cited was observation of actual observers; a set-level bound is a supremum over possible states (RV1) |
+| P1.1 empirical | not stated (EMP class) | ABSENT | PLAN §5: observations of actual observers support at most K-OCC (RV1) |
+| P1.2 quantifier, physical, empirical | unquantified; SUPPORTED; not stated | over $\mathcal R_T$; PROVISIONAL; ABSENT | as P1.1 (RV1) |
+| P1.P physical, empirical | SUPPORTED; not stated | PROVISIONAL; ABSENT | a maximum of set-level bounds (RV1) |
+| P1.3 scope | finitely many species; fields in a cavity | fixed or energy-bounded number of massive particles with stable interactions under $H'$; fields only in a strict cavity, a separate premise | RV2 |
+| P1.3a | absent | added, PROVISIONAL | RV2 |
+| P1.T | "$E$ and $R$ bounded over every time" | P1.1 and P1.2 for every $T$; reconciled with A3's fixed-subsystem reading (B1) | RV1 |
+| P0.2 reason | cited SM:96 | citation removed | the passage concerns other premises, and SM is downstream of Main (N-a) |
+| R1 physical | SUPPORTED-AMBIENT | PROVISIONAL | follows from P1.1, P1.2, P1.3a |
+| R4-1 physical | SUPPORTED-AMBIENT | PROVISIONAL | as R1 |
+| R2 physical | SUPPORTED | PROVISIONAL | its premise P1.1 is now PROVISIONAL; R2 yields no K-IND in either case |
+| R5 K-IND at $\delta = 0$ | "yes, degenerate" | vacuous | $|\mathcal C_V(0)| = 1$ cannot serve $|\mathcal C_V| \ge 2$ (N-c) |
+| B7 SK-4 for R1 | "No supremum is used for K-IND" | P1.1 and P1.2 are suprema over $\mathcal R_T$ | RV1 |
+| Default verdict line | L2 INDIVIDUAL-ONLY | L3 NOT-JUSTIFIED | regenerated from the corrected scores (B8) |
 
 ### B6. Controls (evaluated before the verdict)
 
@@ -201,35 +233,56 @@ All controls pass. No control is vacuous: each case was scored with the B3 proce
 
 ### B7. Maximum-skepticism pass
 
-Applied to R1 (K-IND, U-P), R1-T, R5 and the line printed in B8. Checks can only demote.
+Applied to R1 (K-IND, U-P), R1-T, R5 and the lines printed in B8. Revision 1 reran SK-4 and SK-8 for R1 (RV1, RV2). Checks can only demote.
 
 | Route | SK-1 | SK-2 | SK-3 | SK-4 | SK-5 | SK-6 | SK-7 | SK-8 | Result |
 |---|---|---|---|---|---|---|---|---|---|
-| R1 | Premises name energy, size and spectra only | $V$ is open: $H_V$ is a local Hamiltonian with the interaction split by convention; the reduced state's mean energy is what P1.1 bounds; weak gravity assumed | δ-distinguishability (PLAN §1) is single-shot identification, which is what B4.2 bounds; a $\mathcal C_V$ of exact labels needs perfectly distinguishable states, the $\delta = 0$ case | No supremum is used for K-IND; P1.P is a maximum over a finite family | No interface map from OI's observer to $H_V$, $E$, $R$: unlinked; label capped at SUPPORTED-AMBIENT | No $\hbar$ value, no calibration, no boundary count enters; Q-O2 is not needed | No count of underlying configurations; at horizon scale the route is fenced (B8) | Offloading records: no effect on $\mathcal C_V$. A growing observer: breaks U-T only. Infinitely many light species: breaks P1.3; scope narrowed to finitely many. Strong gravity: scope narrowed to weak gravity | Kept: SUPPORTED-AMBIENT, scope narrowed to observers in weak gravity with finitely many light species |
+| R1 | Premises name energy, size, particle number and spectra only | $V$ is open: $H_V$ is a local Hamiltonian with the interaction split by convention; the reduced state's mean energy is what P1.1 bounds; weak gravity assumed | δ-distinguishability (PLAN §1) is single-shot identification, which is what B4.2 bounds; a $\mathcal C_V$ of exact labels needs perfectly distinguishable states, the $\delta = 0$ case | (rev 1) P1.1 and P1.2 are suprema over the reachable set $\mathcal R_T$, and P1.P is a maximum of such suprema. Their motivation (energy conservation and locality over a bounded-energy ensemble) moves the supremum to the environment's possible states and does not remove it. Demoted to PROVISIONAL | No interface map from OI's observer to $H_V$, $E$, $R$: unlinked; label capped at SUPPORTED-AMBIENT | No $\hbar$ value, no calibration, no boundary count enters; Q-O2 is not needed | No count of underlying configurations; at horizon scale the route is fenced (B8) | Offloading records: no effect on $\mathcal C_V$. A growing observer: breaks U-T only. Infinitely many light species: breaks P1.3. (rev 1) Particle exchange with $H$: in a Fock description the particle number in $V$ is unbounded unless P1.3a holds, and massless quanta are not bounded by it; the counting function can then be infinite. Strong gravity: outside scope | Demoted to PROVISIONAL (rev 1); scope narrowed to closed observers of massive constituents in weak gravity, or fields in a strict cavity |
 | R1-T | as R1 | Energy flows into an open $V$; the cone of CP-4 bounds no inflow over all times | as R1 | P1.T is a named premise | as R1 | as R1 | as R1 | A growing or heating observer defeats it | Kept at PROVISIONAL |
 | R5 | as R1 | The classical noise model is outside its domain at low temperature | At $\delta = 0$ the count is degenerate ($1$), so it cannot serve a $\mathcal C_V$ with $|\mathcal C_V| \ge 2$ | none | unlinked | none | none | A quantum register: the classical model fails | Kept at PROVISIONAL, $\delta^*$ only |
 
 A further check on R1 alone: OI proposes that quantum mechanics is the effective description an embedded observer obtains, and R1 uses a quantum description of the observer itself as ambient background. Under PLAN §4 this is not CIRC-Q, since no result Main derives from (xv) or Lemma 1 is used, and the Hilbert space of $V$ is not assumed finite-dimensional. It is imported and non-native, and Q-O1's alternative answer excludes it; both lines are printed in B8.
 
-### B8. Verdict (PLAN §9; generated from B3, B6 and B7)
+### B8. Verdict (PLAN §9; generated from the corrected scores of B3, B5, B6 and B7)
 
-**Controls.** All pass (B6). No scoring error stands (B5). The commit order puts CK-1 first (Standing).
+**Controls.** All pass (B6). No scoring error stands (B5). The commit order puts CK-1 first. CK-2 was not run (Standing).
+
+**Decidedness.** L3 requires every route to be decided. It is assessed over $F^*$; K-OCC is reported only. A route is counted as decided against a form when its yield is no, or when its physical label is decided below SUPPORTED (ABSENT or PROVISIONAL), since such a route cannot justify the form whatever its open mathematical entries. This is the reading applied. Under a literal reading in which any OPEN entry blocks L3, R1-B's mathematical OPEN would give L4 INCONCLUSIVE under both answers to Q-O1.
 
 **Under Q-O1 as answered by default (imported AMB-Q counted):**
 
-> **L2 INDIVIDUAL-ONLY.** K-IND(0) is justified by route R1: finite mean energy above ground, finite mean-square size, and a finite counting function of the confined Hamiltonian give $|\mathcal C_V| \le 2N(36E'/(1-\delta)^2)/(1-\delta)$ (B4.2). Mathematical VALID; physical SUPPORTED-AMBIENT; class AMB-Q with EMP. This is imported background, not a native OI derivation. U-P over finite families is justified by the same route with P1.P. U-T over all times is not justified: "no". Every route is decided against it: R1-T is PROVISIONAL, R0 is ABSENT, and R2 to R6 yield no K-IND. The weakest extra premise is H-CAP-T (B3), named as a candidate hypothesis with status posited and physical PROVISIONAL, not adopted. Main's "uniform bound" (Main:714, :738) is K-IND.
+> **L3 NOT-JUSTIFIED.** No route justifies K-IND(0), so no route justifies U-T or U-P.
+> - The routes yielding K-IND(0) mathematically are capped by their physical labels:
+>   - ABSENT: R0 and R4-0 (P0.2).
+>   - PROVISIONAL: R1, R4-1 and R1-T (P1.1 and P1.2 are suprema over the reachable set; P1.3a).
+> - R1-B is OPEN mathematically and capped by its PROVISIONAL physical label.
+> - R5 is vacuous at $\delta = 0$ and PROVISIONAL at $\delta^*$.
+> - R2, R3, R4, R6 and R6-S yield no K-IND (B4.3 to B4.7).
+> - K-OCC, reported only: yes for R0, R1, R1-T, R4-0, R4-1 and R5 at their labels, and for R2 for the states visited in time $T$; OPEN for R1-B, R3, R6 and R6-S; no for R4.
+> - E3-ROUTE routes excluded: C-1(c)'s $A/4$ use, R4-P.
+> - Main's "uniform bound" (Main:714, :738) is K-IND.
 
 **Under Q-O1's alternative answer (imported AMB-Q not counted):**
 
-> **L3 NOT-JUSTIFIED.** No route justifies K-IND, and every remaining route is decided. Not counted: R1, R1-T, R1-B (AMB-Q). PROVISIONAL: R5 (at $\delta^*$ only; degenerate at $\delta = 0$). ABSENT: R0, R4-0. No or INVALID for K-IND: R2 (AMB-Q, not counted in any case), R3, R4, R6, R6-S. K-OCC: yes only through R5, PROVISIONAL. E3-ROUTE routes excluded: C-1(c)'s $A/4$ use, R4-P. Main's "uniform bound" (Main:714, :738) is K-IND.
+> **L3 NOT-JUSTIFIED.** No route justifies K-IND(0).
+> - Not counted (AMB-Q): R1, R1-T, R1-B, R2, R4-1.
+> - ABSENT: R0, R4-0.
+> - PROVISIONAL: R5 (vacuous at $\delta = 0$).
+> - No K-IND: R3, R4, R6, R6-S.
+> - K-OCC, reported only: yes for R0, R4-0 and R5 at their labels; OPEN for R3, R6 and R6-S; no for R4.
+> - E3-ROUTE routes excluded: C-1(c)'s $A/4$ use, R4-P.
+> - Main's "uniform bound" (Main:714, :738) is K-IND.
+
+The two lines agree. Under the default, the change from the original L2 comes from the corrected labels of P1.1, P1.2 and P1.3a (B5), not from a change of rule.
 
 **Always printed.**
 - CIRC-Q routes that yield a form: none in the route table. The register-dimension Holevo form appears only as control C-1(b).
 - Routes unlinked under SK-5: R1, R1-T, R1-B, R4-1, R5. CIRC-D routes: none.
+- Checkpoint CK-2 was not run (Standing): the invariant "physical labels are fixed before yields" is unmeasured. This is not an L0 condition under PLAN §9, and the owner is being told.
 - **Fenced items (PLAN §9, §10).** Consumer 11 (Main:226), the horizon-scale count $\ln|\mathcal C_V| \sim 10^{183}$ with a Planck-scale cell floor, is reachable only by routes that §10 excludes: CP-1 at horizon scale, and R4-P. It is printed here as fenced by §10. It is not counted as "no" against L1 or L2, and no CAP-PHYS score bears on it.
 - **E3 candidate direction (record only; needs separate owner approval).** The class of observers Main admits includes the horizon-bounded visible sector of Main:226. A common bound across that class (the owner's Uniform property) would therefore have to hold at horizon scale, where every available route runs through horizon or area physics (E3-ROUTE) or a Planck-scale cell floor. Whether a common bound across observers is connected to the versus conflict that decision N leaves unresolved is a candidate research direction, not pursued here.
 
-**Supplementary (outside the decision rule, at the owner's request in Q-O3).** U-O is not in $F^*$ (A4); it is scored here for information only.
+**Supplementary (outside the decision rule, at the owner's request in Q-O3).** U-O is not in $F^*$ (A4); it is scored here for information only. Since no route justifies even K-IND (above), no route can justify U-O.
 - R1 gives U-O only with a premise bounding $E$, $R$ and the counting function over the whole class. No independent motivation for such a bound is located, and the class includes the horizon-scale $V$ of Main:226, which is fenced.
 - R0 gives U-O only with a bound on the number of sites over the class, which the infinite-region completion (consumer 13) does not have.
 - Result: no route supports U-O at PROVISIONAL or above outside the fence. In the owner's terms, Main's derivations do not consume the stronger property (A4), so the question of weakening it does not arise for Main.
@@ -237,26 +290,30 @@ A further check on R1 alone: OI proposes that quantum mechanics is the effective
 ### B9. Productivity, classification and scope (PLAN §11, §15; §A.31)
 
 - **Productivity test.** Passed. The result is strictly stronger than Main's own statement that (xv) is stipulated:
-  - The requirement map: no Main derivation consumes a bound common to a class of observers. Main's "uniform" bound is the individual property. The all-time per-observer bound is consumed by three consumers only (6 to 8).
-  - An explicit imported route to K-IND, with its premises and a stated bound (B4.2).
-  - Countermodels showing that CP-2, CP-3, CP-4 and CP-6 alone give no individual capacity bound, for stated reasons (B4.3 to B4.7).
+  - The per-consumer requirement map (A3).
+  - The finding that the energy-and-size route does not remove the supremum that Main:714 identifies; it moves it to energy and size over the observer's possible (reachable) states (B1, B7).
+  - A conditional route with an explicit bound (B4.2).
+  - Countermodels showing that CP-2, CP-3, CP-4 and CP-6 alone give no individual capacity bound (B4.3 to B4.7).
 - **Classification (§A.31).**
-  - The requirement map: NEW. It corrects the reading that Main requires a bound common to the observer class.
-  - Route R1: ELABORATING. It is a standard result of quantum statistics, adapted to single-shot identification.
+  - The requirement map: NEW. Its new content is per consumer: U-T is consumed only by consumers 6 to 8, U-P only over finite families, and U-O by none. Placing Main's "uniform" bound at the locus is not new; prior audits on `main` already do so (EVIDENCE §4).
+  - The relocated supremum: ELABORATING Main:714.
+  - Route R1: ELABORATING. It is a standard result of quantum statistics, adapted to single-shot identification and made conditional on set-level premises.
   - The countermodels: CONFIRMING.
-  - Assumption-watch marker: "uniform" is used in Main (Main:714, :738) and in the owner's ruling for different properties.
+  - Assumption-watch markers:
+    - "Uniform" is used in Main (Main:714, :738) and in the owner's ruling for different properties.
+    - A physical bound on capacity through energy and size is itself a bound over possible states.
 - **What this does not establish.**
-  - It does not justify (xv) natively; the only justification found is imported, and it is valid only under the default answer to Q-O1.
-  - It does not justify the all-time bound (U-T).
-  - It adopts, weakens or replaces no premise, including H-CAP-T, and changes no text of Main.
+  - It finds no physical justification of (xv), native or imported, at SUPPORTED. The best routes are PROVISIONAL.
+  - It does not establish that none exists.
+  - It adopts, weakens or replaces no premise (including P1.1, P1.2, P1.3a and H-CAP-T), and changes no text of Main.
   - It says nothing about E3, the versus conflict or the hidden capacity of (C3).
-  - A failure to find a route is not a proof that none exists. The candidates examined are those of PLAN §3.
+  - The candidates examined are those of PLAN §3.
 - **Candidate manuscript implications (for the owner; separate approval needed).**
-  - The physical-motivation clause of (xv) at Main:738 could state that finite energy and finite size give an individual bound in ambient quantum physics, and that the all-time bound is what remains stipulated.
+  - The physical-motivation clause of (xv) at Main:738 could note that the finite resolution of physical observers bounds each occurrence and that bounds through energy and size need the same kind of supremum over possible states.
   - The word "uniform" at Main:714 and Main:738 may be read as a bound across observers.
 
   Neither change is proposed here.
-- **Evidence level.** Model-written; not yet reviewed (PLAN §13, Stage 5). Literature at abstract level or from memory (B2). The derivations of B4 are on paper and elementary; no kernel statement is added.
+- **Evidence level.** Model-written; revision 1 answers one independent model review. Literature at abstract level or from memory (B2). The derivations of B4 are on paper and elementary; no kernel statement is added.
 
 ### B10. Off-`main` references (§A.42 item 8)
 
