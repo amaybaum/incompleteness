@@ -1,6 +1,6 @@
-# ROOTED-INF under #1007: evidence review (rev 1)
+# ROOTED-INF under #1007: evidence review (rev 2)
 
-**Standing.** Evidence review for the next bounded paper-only SUBSTATE-1 unit. Authorization: owner `amaybaum`, #1007 c.7273092244 (2026-11-30T08:35:19Z): "Once O-ACC receives independent acceptance, start #1007 without another approval cycle", with the conditions quoted there (bounded, paper-only, Claude as writer, reuse of existing evidence and a prior-results search, independent plan acceptance before the argument, independent result review; no computation, new physical postulate, manuscript change or automatic merge). Intended branch `research/substate1-1007-20261130`, directory `verification/programmes/substratum/continuous-substates/substate1-20261130/`. Base: `main` at `bfb66ac35435cb89bcb898167a103d3132d641a9` (2026-11-30, the O-P2G merge). This file contains no argument; the plan is `PLAN.md` beside it. Rev 1 answers the independent plan review of `b9bb9a7f` (REVISE); `RESPONSE.md` maps each item.
+**Standing.** Evidence review for the next bounded paper-only SUBSTATE-1 unit. Authorization: owner `amaybaum`, #1007 c.7273092244 (2026-11-30T08:35:19Z): "Once O-ACC receives independent acceptance, start #1007 without another approval cycle", with the conditions quoted there (bounded, paper-only, Claude as writer, reuse of existing evidence and a prior-results search, independent plan acceptance before the argument, independent result review; no computation, new physical postulate, manuscript change or automatic merge). Intended branch `research/substate1-1007-20261130`, directory `verification/programmes/substratum/continuous-substates/substate1-20261130/`. Base: `main` at `bfb66ac35435cb89bcb898167a103d3132d641a9` (2026-11-30, the O-P2G merge). This file contains no argument; the plan is `PLAN.md` beside it. Rev 1 answered the independent plan review of `b9bb9a7f` (REVISE); rev 2 applies the non-blocking nits of the re-review of `e2c01b02`. The item maps supplied to the reviewers are provenance and are not part of this record.
 
 **Method.** Read-only. `git show`, `git grep`, `git ls-tree`, `git log` on the pinned `main`, and on commit `9a5b82ce` (PR #1653 head) for the O-ACC successor; GitHub read through the REST API (issues #1007, #1055 and their comments; PRs #1361, #1653). No computation, no search for examples. External sources: bibliographic records and abstracts only.
 
@@ -88,7 +88,7 @@ Run 2026-11-30, 08:47–08:55 UTC, through a general web search. Each source is 
 | Natural extension | Rokhlin's natural extension (survey pointer, arXiv 1108.5721) | Context only; not used |
 | Randomization | O. Kallenberg, *Foundations of Modern Probability*, randomization lemma (Lemma 2.22 in the edition cited by arXiv 1810.01837) | A probability on a standard Borel space is the image of Lebesgue measure on [0,1] under a Borel map |
 
-No source found states the rooted-family classification of `PLAN.md` T2 or the class/law statements T3–T6. Absence in a short search is not evidence of novelty beyond the corpus; the external labels in `PLAN.md` are set accordingly.
+No source found states the rooted-family classification of `PLAN.md` T2 or the class/law statements T3–T6. Absence in a short search is not evidence of novelty beyond the corpus; the external labels in `PLAN.md` are set accordingly. T3b (added at rev 1) was not searched externally; its "new" label is relative to the corpus only.
 
 ## 7. Off-`main` references (§A.42 item 8)
 
