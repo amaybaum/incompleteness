@@ -1,13 +1,17 @@
-# COMP-2 under OI-COMP-1 (#1220): evidence review for the plan (rev 0)
+# COMP-2 under OI-COMP-1 (#1220): evidence review for the plan (rev 1)
 
 **Standing.** The evidence review beside `PLAN.md`. Paper-only: it makes no argument and runs no
 computation. It records what the plan may cite, where each source is and how strongly it supports
 what the plan uses it for. A drafting-agent record; nothing in it is established on `main`
 (§A.46 item 1).
 
+**Revision.** Rev 1 answers the review of rev 0 at `7449e69e`: E3 is re-pinned to A5-PHYS plan
+r3.3 and its report; E2 is shortened; E4 adds UNIV-1 Lemma 2.1's use in PLAN §11; E5's rows follow
+the re-pin; F5 is updated; F7 is new.
+
 - **Pin.** `main` = `dac20314b45e5470e736f2ffa21fc9207cc31bb3`. Every `file:line` is read at the pin.
   The lines of `papers/SM.md` cited here (240, 294, 298) are unchanged from A5-PHYS's base
-  `c5f36e50`.
+  `c5f36e50`, at which its plan and report cite sources.
 - **Read method.** Read-only: `git show`, `git grep`, and the GitHub REST API (GET), 2026-11-30.
 - **Labels.** [K] kernel theorem on `main` (statement read; proof kernel-checked); [P-main]
   manuscript on `main`; [R-main] research record on `main`, at the review standing it states;
@@ -46,111 +50,108 @@ what the plan uses it for. A drafting-agent record; nothing in it is established
   `tier: provisional`, `tier: exploratory`; planning ready; execution not authorized. No tier is
   cited as a ranking.
 
+
 ## E2. COMP-IFACE-1 (the interface COMP-2 matches or relaxes)
 
 - **Where.** Plan rev 3 at `475225c8f5bdc7e8b3bd0a0965a5e36b8383f88c` on
-  `research/comp-iface-1220-20261130`, guiding draft PR #1668 (open). [OFF]: not an ancestor of
-  the pin.
-- **Standing.** Reported accepted by the coordinating session. No acceptance comment or review was
-  found on PR #1668 at read time (finding F5). COMP-2 does not rely on its acceptance: every
-  definition it uses is restated in PLAN §1–§3.
-- **What COMP-2 restates from it.**
-  - The three levels (mathematical possibility, physical selection, operational realization) and
-    the tiers T-adm, T-avail, T-exec, with "the free dynamics at every tick is T-exec by
-    definition" (its §0, K8).
-  - Components C1–C6, the closed status list and the weakest-part rule (its §2.1, §2.2); the
-    ledger rows (its §2.4).
-  - IS-1 to IS-4; the classes ENC, PROG, RD, FF, PRE (its §2.3). Its FF is feed-forward
-    processing, not fan-out (finding F1).
-  - K8's substitution: on M-lin every read bit is `ℓ(x) ⊕ b`, affine in `x`, so AND is not read in
-    RD; cited there as agreeing with UNIV-1 Theorem L [W] (COMP-2's O1, CK1).
-  - K4a, K4c (COMP-2's O2 and G-OP); RECFORM's C1b and C4 mapping and O-ACC-EXEC (its §3).
-  - Its rev 3 distinction between an established obstruction ("closed on the anchor") and an
-    unresolved physical mechanism (COMP-2 PLAN §7.1).
-- **What COMP-2 changes, with the reason.**
-  - ENC → ENC2: at q = 2^k with k ≥ 2, the only homomorphism ℤ/2 → ℤ/q is `b ↦ b·q/2`, and a
-    linear map with coefficients in ℤ/q followed by reduction mod 2 sends `q/2` to 0 for q ≥ 4, so
-    the homomorphic encoding transmits nothing under RD2. Any fixed symbol pair is admitted
-    instead, and soundness is carried by RD2 (finding F2).
-  - RD → RD2: the per-cell bit is fixed as reduction mod 2. A free choice of a single-cell
-    predicate at q ≥ 4 computes AND from a linear sum (CK4; finding F2).
-  - TF-C, TF-Q → TGT-AND, with fan-out FO2 and composition CMP2 added (findings F1, F3).
+  `research/comp-iface-1220-20261130`, guiding draft PR #1668 (open). [OFF].
+- **Standing.** Reported accepted by the coordinating session; no acceptance comment or review was
+  found on PR #1668 at read time (F5). COMP-2 does not rely on the acceptance.
+- **Restated in PLAN §1–§3:** the three levels and tiers (its §0); components C1–C6, statuses and
+  ledger (its §2.1–§2.4); IS-1 to IS-4 and ENC, PROG, RD, FF (its §2.3), where FF is feed-forward,
+  not fan-out (F1); K8's substitution on M-lin (COMP-2's O1, CK1); K4c (G-OP); the RECFORM mapping
+  and O-ACC-EXEC (its §3); the distinction between an established obstruction and an unresolved
+  mechanism (its §8).
+- **Changed, with the reason:** ENC → ENC2 and RD → RD2 (F2); TF-C, TF-Q → TGT-AND with FO2 and
+  CMP2 (F1, F3, F7).
 
 ## E3. A5-PHYS (the source of the candidate dynamics)
 
-- **Where.** Plan r3.2 at `952d5ef1dc650680be90b8f54db57fe71e95f9c7` on
-  `research/a5-phys-1049-20261130`, directory
-  `verification/programmes/substratum/a5-linear-affine-20261104/a5-phys-1049-20261130/`, base
-  `c5f36e50`. [OFF]. No pull request with that head branch was found at read time.
-- **Standing.** #1049 comment 7282173659 records the owner's approval (2026-11-30T14:55:26Z) of
-  execution under the accepted plan `245bdbdf`, after a targeted amendment and independent
-  re-review. Revisions r3, r3.1 and r3.2 implement that amendment and the rulings of #1049
-  comment 7282352470 (2026-11-30T15:02:41Z). An acceptance record for r3.2 was not located
-  (finding F5). No A5-PHYS result exists at read time.
-- **What COMP-2 restates from it (PLAN §5).** The ladder `LIN_V ⊂ AFF_V^fix ⊂ AFF_V ⊂ AFF_* ⊂ G`
-  with `LIN_*`, `LIN_*^site`; the candidates W0, W1f, W1, W3, W4, X1 with their classes and kinds;
-  H-bridge, with each candidate's declared real-valued extension, background and small parameter;
-  the must-preserve set M (M-1, M-8, M-10, M-11) by name only; rejection of members under (h2) and
-  EXCLUDED under a whole-class proof; outcomes D0–D4 and the robustness clause; its K6
-  (relabelling) as the source of COMP-2's CK9; its §9 disclosure that D1 is the expected first
-  match and that Q's explosive vacuum is a member that may be rejected at M-8.
-- **What COMP-2 needs from A5-PHYS's execution (support; a gap until on `main`).** Its accepted
-  outcome and first match; its declared backgrounds and small parameters (BG2, REG); any member or
-  subclass its derivations of M are carried on (MS-c); its rejected members and EXCLUDED
-  candidates.
+- **Where.** `research/a5-phys-1049-20261130`, directory
+  `verification/programmes/substratum/a5-linear-affine-20261104/a5-phys-1049-20261130/`; sources
+  cited at `main` `c5f36e50`. [OFF]. No pull request with that head branch was found at read time.
+  - Plan and evidence r3.3 at `45cea5c481ac6f1bd020baa15b5c7970efa420db` (parent `952d5ef1`, r3.2).
+    r3.3 adds the definition of an admissible extension (one stated formula per class, reducing to
+    the rule mod q on the declared representatives, (h3) applying; the declared extension,
+    background and small parameter are not (a3)/(b3) variants) and the M-11 uncertainty rule.
+  - Execution report r0 at `c36d498a1e87c2ff747feb2395679dee40816976` (parent `45cea5c4`):
+    "Awaiting independent review" (commit message); its standing line reads "Model-written paper
+    derivation awaiting independent non-author result review".
+- **Standing.** #1049 comment 7282173659 (owner, 2026-11-30T14:55:26Z) approves execution under
+  the accepted plan `245bdbdf` after a targeted amendment and re-review; #1049 comment 7282352470
+  records the rulings r3.1 implements. r3.3's revision line cites "the acceptance of r3.2 at
+  `952d5ef1`" (F5).
+- **Restated in PLAN §5 from the plan:** the ladder `LIN_V ⊂ AFF_V^fix ⊂ AFF_V ⊂ AFF_* ⊂ G`;
+  candidates W0, W1f, W1, W3, W4, X1; H-bridge and the declared choices; M (M-1, M-8, M-10, M-11) by
+  name; rejection under (h2) and EXCLUDED under a whole-class proof; D0–D4 and robustness; its K6.
+- **Taken from the report (support off `main`; a gap until accepted and on `main`, E5):**
+  - §4 declared extensions: for W4, W3, X1 the state lift with background "uniform state
+    c = ⌊q/2⌋ in both slices" and small parameter "ε = 1/A for deviations of amplitude A about the
+    background, and inverse wavelength"; for W0, W1f, W1 the integer lift, background "any".
+  - §4 disclosure: "The mid-alphabet background was chosen knowing UNIV-1's marker AW-UNIV-1: Q's
+    vacuum at 0 is explosive, and its mid-alphabet background is exactly RZ." (PLAN SK2.)
+  - §5.1: every scalar-coupled linear member (coupling α·I) has an exponentially unstable real lift
+    at d ≥ 2 and is rejected at M-8; this covers M-lin and Main's A5 model. Multi-component members
+    with integer matrix couplings are open (N-a); W0, W1f, W1 are not EXCLUDED.
+  - §5.4 and §7: R_q about c reproduces M-8 at leading order (wave equation, speed 1/√3) under H-R,
+    in the regime where the rounding is a bounded perturbation; MS3 flag raised (provenance as a
+    rounding of the linear rule), so "under D3 that member does not count".
+  - §5.5, §6: W1f, W1, W4 ADMISSIBLE-WITH-COSTS pending nodes; first match D1, INCONCLUSIVE between
+    outcomes 2 and 3, naming N-a (multi-component linear members at M-8), N-b (non-affine rules not
+    built from the linear formula at M-8), N-c (M-10 for any surviving member), N-d (predictions
+    for W3, X1); D2 fails under every resolution.
+  - §2.1 support levels (mathematical / physical / empirical) per reading, printed in MS-c rows.
 
 ## E4. Sources on `main`
 
 | Source | Label | Used for |
 |---|---|---|
-| Main:738, posit ledger items (v) (rounded rule as numerical motivation), (vii) (A5), (xiii) (second-order form) | [P-main] | The candidates' common carrier; Q's standing (MS-b) |
-| Main:298, the q = 2 update `u'_x = Σ_{z∼x} u_z + v_x`, `v'_x = u_x` | [P-main] | M-lin in CK1 |
-| SM:240 (affine criterion; S1 as A5-PHYS reads it), SM:294 (invariants of the exact linear rule), SM:298 (modular-linear exact rule; the floor in the rounded rule is a different operation) | [P-main] | S1 in CK2; Q's standing |
-| `verification/programmes/oi-qm/reconstruction/univ-1-20261119/RESULT.md`: Definition U; Theorem L [W] (linear members, q a prime power, not Turing-universal); Proposition 1.4 [W, EC A4] (Q not affine under any relabelling); Lemma 2.1 (Q on background 2^15 equals the integer rule RZ); the missing block ("a mechanism that moves a line signal off its line"); the billiard-ball countercontrol (§7) | [R-main], ACCEPT WITH NITS at `74ab936a`, delta confirmed at `ec0101ee` | O1 agreement; Q ∈ `G` \ `AFF_*`; COMP-Q; CK3 |
-| `.../univ-1-20261119/checks/univ_checks.py` (blob `6ad7ea07`): `bbm_step`, `bbm_run`, `checks_F` (wire, collision turn, crossing, interaction gate, fan-out with B = 1, memory, all verified) | [R-main] | CK3 gate and fan-out; Stage 2 reuse |
-| `verification/programmes/oi-qm/reconstruction/univ-2-20261120/RESULT.md`: bounded negative for a controlled turn in Q over its preregistered gadget families; no obstruction proved | [R-main], ACCEPT-WITH-NITS at `8866cf4a` | COMP-Q; the gadget families Stage 2 may reuse |
-| `verification/lean-mathlib/OIBridge/StructuralClosure.lean`: `substratumGen_not_control` | [K] | O2, CK10 |
-| `verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean`: `a2_every_substratum`, `waveSubstratum_A5`, `obs_dynamics_avail` | [K] | Every second-order candidate is a bijection; W0's positive member (A5-PHYS K5); T-avail of φ |
-| `verification/programmes/substratum/a5-linear-affine-20261104/A5-LINEAR-AFFINE.md` (B0.2: an affine rule with a fixed point is translation-conjugate to its linear part) | [R-main], at its stated standing | W1f ⊂ `AFF_V` and its translation scope |
-| `verification/audits/foundations/posit-min-20261120/AUDIT.md` (non-affinity clause read by X1) | [R-main] | X1's definition |
+| Main:738, posit ledger items (v), (vii), (xiii) | [P-main] | Common carrier; Q's standing (MS-b); CK9's base labels |
+| Main:298, the q = 2 update | [P-main] | M-lin in CK1 |
+| SM:240 (affine criterion; S1), SM:294 (rounded rule R_q), SM:298 (modular-linear exact rule; floor on representatives) | [P-main] | CK2; Q |
+| `verification/programmes/oi-qm/reconstruction/univ-1-20261119/RESULT.md`: Theorem L [W]; Proposition 1.4 [W, EC A4]; Lemma 2.1 [W, EC D1] (Q about 2^15 equals RZ for \|y\| < 2^15; one direction); the missing block; the billiard-ball countercontrol | [R-main], ACCEPT WITH NITS at `74ab936a`, delta confirmed at `ec0101ee` | O1 agreement; Q ∈ `G` \ `AFF_*`; PLAN §11's one-step result; CK3; CK9's deviation labels |
+| `.../univ-1-20261119/checks/univ_checks.py` (blob `6ad7ea07`): `bbm_step`, `bbm_run`, `checks_F` (interaction gate; fan-out as presence of (A, A, ¬A) with B = 1; collision turn; crossing; memory) | [R-main] | CK3; Stage 2 reuse |
+| `verification/programmes/oi-qm/reconstruction/univ-2-20261120/RESULT.md` (bounded negative for a controlled turn in Q; gadget families) | [R-main], ACCEPT-WITH-NITS at `8866cf4a` | Stage 2 families |
+| `verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean`: `a2_every_substratum`, `waveSubstratum_A5` | [K] | Every second-order candidate is a bijection; W0 control member |
+| `verification/programmes/substratum/a5-linear-affine-20261104/A5-LINEAR-AFFINE.md` (Proposition B0.2) | [R-main] | W1f's translation; CK9's range |
+| `verification/audits/foundations/posit-min-20261120/AUDIT.md` (non-affinity clause) | [R-main] | X1 |
 
 ## E5. Off-`main` trace (§A.42 item 8)
 
 | Reference | Claim it is attached to | Classification |
 |---|---|---|
-| COMP-IFACE-1 rev 3, `475225c8`, PR #1668 | Definitions of PLAN §1–§3 | Provenance: the plan restates every definition it uses and its controls do not take COMP-IFACE-1's conclusions as premises |
-| A5-PHYS r3.2, `952d5ef1` | Candidate classes and ladder (PLAN §5) | Provenance: restated in full |
-| A5-PHYS accepted outcome, declared choices, rejected members, MS-c | Headline (PLAN §7.2), BG2, REG, MS-c | Support off `main`: a gap. Closed by A5-PHYS's accepted record landing on `main` no later than COMP-2's result; otherwise COMP-2 lands with H-PENDING-A5 and no claim resting on A5-PHYS (PLAN §12) |
-| RECFORM (#914; PR #1662) and RECFORM-2 (PR #1673) | C1b, C4 statuses | Provenance: carried as PENDING-RF or "no source"; no COMP-2 verdict uses their content |
-| UNIV-1 and UNIV-2 review comments on PR #1432 and #1444 | Review standing of E4 rows | Provenance; the records themselves are on `main` |
-| Owner decisions on #1220, #914, #1049 | Authorization and A5-PHYS standing | [Iss], quoted with author and time (§A.42 item 7) |
+| COMP-IFACE-1 rev 3, `475225c8`, PR #1668 | Definitions of PLAN §1–§3 | Provenance: restated in full; no conclusion used as a premise |
+| A5-PHYS plan and evidence r3.3, `45cea5c4` | Ladder, candidates, H-bridge and admissible extension (PLAN §5) | Provenance: restated |
+| A5-PHYS report r0, `c36d498a` (under review) | BG2, REG's ε, rejected members, MS3, D1 and N-a to N-d, support levels (PLAN §4, §5, §7.2, §11) | Support off `main`: a gap. Closed by the accepted report landing on `main` no later than COMP-2's result; otherwise COMP-2 lands with H-PENDING-A5 and no claim resting on the report |
+| RECFORM (#914; PR #1662), RECFORM-2 (PR #1673) | C1b, C4 statuses | Provenance |
+| UNIV-1, UNIV-2 review comments (PR #1432, #1444) | Review standing in E4 | Provenance; records on `main` |
+| Owner decisions on #1220, #914, #1049 | Authorization; A5-PHYS standing | [Iss], quoted with author and time (§A.42 item 7) |
 
 ## E6. Literature for the controls
 
-- N. Margolus, "Physics-like models of computation", Physica D 10 (1984) 81–95: the billiard-ball
-  block CA (CK3, CK8).
-- E. Fredkin and T. Toffoli, "Conservative logic", Int. J. Theor. Phys. 21 (1982) 219–253:
-  composition of interaction gates with fan-out and routing (CK3's CMP2).
-- Bibliographic records only, from memory; to be confirmed from the sources before Stage 2. If
-  CMP2 for CK3 cannot be constructed exactly within the bound, PLAN §6 states the consequence.
+- N. Margolus, "Physics-like models of computation", Physica D 10 (1984) 81–95 (CK3, CK8).
+- E. Fredkin and T. Toffoli, "Conservative logic", Int. J. Theor. Phys. 21 (1982) 219–253 (CK3's
+  FO2 and CMP2).
+- Bibliographic records from memory; confirmed from the sources before Stage 2.
 
 ## E7. Findings
 
-- **F1.** COMP-IFACE-1's FF is feed-forward processing (XOR into a frame). It contains no fan-out
-  condition; its universal task families imply fan-out and composition without stating them.
-  COMP-2 adds FO2 and CMP2 as explicit requirements.
-- **F2.** COMP-IFACE-1's ENC and RD are stated for the q = 2 anchor. At q = 2^k, k ≥ 2, the
-  homomorphic encoding is degenerate under a mod-2 read, and an unrestricted single-cell predicate
-  computes AND from a linear sum (`x1 + x2`, second bit; CK4). Soundness of the interface must
-  therefore be stated as a property of the read map, which ENC2 and RD2 do.
-- **F3.** For a rule outside `AFF_V` in the read labels, gate-level non-affinity (TGT-0) may follow
-  from one step of the rule; for Q the floor in the update acts as a threshold. This is unchecked
-  and disclosed as expected (PLAN §11). It is why TGT-0 is a diagnostic and TGT-AND requires FO2
-  and CMP2.
-- **F4.** W4 = `G` contains W0, so no class-wide statement about computation holds for W4 in either
-  direction; a W4 verdict is about members. Choosing the member is where a capability can be
-  imported (G-SEL), which is why member sources are fixed in advance (PLAN §5).
-- **F5.** No acceptance record was located for COMP-IFACE-1 rev 3 on PR #1668, or for A5-PHYS
-  r3.2. Both are reported accepted by the coordinating session. The plan uses neither's
-  conclusions as premises (E5).
-- **F6.** The staged-aim statement relayed for this plan has no located repository record (E1).
+- **F1.** COMP-IFACE-1's FF is feed-forward processing (XOR into a frame); it states no fan-out
+  condition. COMP-2 adds FO2 and CMP2.
+- **F2.** At q = 2^k, k ≥ 2, the only homomorphism ℤ/2 → ℤ/q is `b ↦ b·q/2`, and a linear map
+  followed by reduction mod 2 sends `q/2` to 0, so a homomorphic encoding transmits nothing under a
+  mod-2 read; an unrestricted single-cell predicate computes AND from a linear sum (CK4). Soundness
+  is therefore placed on the read map (RD2).
+- **F3.** With one ENC2 pair for every input, exchanging `s0` and `s1` and complementing the output
+  relate AND, NOR, NAND and OR only. TGT-0 and TGT-AND(a) accept every odd-weight function.
+- **F4.** W4 = `G` contains W0, so no class-wide statement about computation holds for W4; a W4
+  verdict is about members, and member choice is where capability can be imported (G-SEL).
+- **F5.** No acceptance record was located on GitHub for COMP-IFACE-1 rev 3 (PR #1668). For A5-PHYS
+  r3.2, r3.3's revision line cites "the acceptance of r3.2 at `952d5ef1`"; no GitHub record of that
+  acceptance was located, and A5-PHYS has no pull request. The A5-PHYS report is under review.
+  COMP-2 uses neither plan's conclusions as premises (E5).
+- **F6.** The staged-aim statement has no located repository record (E1).
+- **F7.** By UNIV-1 Lemma 2.1, Q about c = 2^15 with `s0 = c`, `s1 = c + 1` and inputs at `e1`, `e2`
+  holds `c + (x1 ∧ x2)` at both common neighbours at tick 1, in ENC2 form. Gate-level non-affinity
+  and two-cell presence are therefore geometric for Q; PLAN §2.2 requires consumption by two
+  downstream gates (FO2) and ENC2-form outputs (CMP2).
