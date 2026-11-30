@@ -1,9 +1,9 @@
-# BELL-PHYS under #1060: plan-time evidence (rev 1)
+# BELL-PHYS under #1060: plan-time evidence (rev 1.1)
 
 ## Standing
 
 - **What this is.** The plan-time reading behind PLAN.md: the corpus trace, the over-Tsirelson claim located, the planning records quoted, the literature read, the sibling interfaces and the §A.42 item 8 trace. It establishes nothing. Milestone 1 re-derives §§1–3 at execution.
-- **Revision.** rev 1 answers the independent plan review of rev 0 at `96d32947e61459edc7713bac53bcb7a96f210968` (draft PR #1689; REVISE): R1, R8, N12 and N15 here, with the PLAN changes and the owner's emphases relayed for rev 1 (PLAN §§1.7–1.8). The rung-ladder claim that Tsirelson does not give the full set rests on §4 (Navascués et al. 2015; Navascués–Wunderlich).
+- **Revision.** rev 1 answers the independent plan review of rev 0 at `96d32947e61459edc7713bac53bcb7a96f210968` (draft PR #1689; REVISE): R1, R8, N12 and N15 here, with the PLAN changes and the owner's emphases relayed for rev 1 (PLAN §§1.7–1.8). The rung-ladder claim that Tsirelson does not give the full set rests on §4 (Navascués et al. 2015; Navascués–Wunderlich). rev 1.1 adds the Bell-test records used by PLAN §4.7 and K-EMP (D2, E2), and the owner's decision at #914 c.7288634897 used in PLAN §1.8.
 - **Pins at `D`** = `main` at `c862eb5ab9eee181c66e95562766f3c452482cfd`:
   - `papers/Main.md`, blob `de0013f4391b9af4cf0288ae8acfee25c20a2fb2`;
   - `AGENTS.md`, blob `900af3c4f06ac06ff13167e08a1ed5ad40b08a7a` (§A.29 with "Introduce, then challenge");
@@ -65,6 +65,7 @@ The owner's scope says the OI construction "is reported to reproduce correlation
 - **#914 c.6742050590** (owner-approved planning entry, 2026-11-09): for O-K2(P), a "Sufficient route … This is mathematical sufficiency. It is not a physically realized OI mechanism"; "Not necessary"; "Neither validity nor closure establishes quantum compatibility."
 - **#914 c.7287619844** (owner, 2026-11-30T18:17:07Z): AOP-INTERFACE-2 "is accepted at `2b19aad19f3856c5d806ebcc952636399799a1eb`"; "Labels: unit INCONCLUSIVE"; "PR #1682 is not merged".
 - **#914 c.7287788745** (owner, 2026-11-30T18:23:50Z): "I explicitly confirm acceptance of COMPLEX-PHYS at `b5cd7e72`, with its SELECTED-MODULO verdict and all previously stated qualifications."
+- **#914 c.7288634897** (owner, 2026-11-30T18:57:55Z), BELL-PHYS item: "A candidate that excludes superquantum correlations by also excluding observed quantum correlations is not a successful explanation of quantum behaviour. A productive partial result must distinguish between: Preserving the relevant quantum correlations. Excluding at least some superquantum correlations. Selecting the full quantum correlation set. Complete revision 1.1 and its targeted review."
 - **#1291** (QSET-EXCL): closed 2026-11-14 as a duplicate; its exclusion requirement "is kept as history" (last comment, 2026-11-15).
 - **#1169 c.7044998279** (owner, 2026-11-20): "No new gravitational-mechanism unit is authorized." It does not bear on this unit.
 - **#1245 c.7276768866** (owner decision N, 2026-11-30): "E3 remains a named, unjustified posit, not an established consequence of OI", and "No count, entropy or admissibility reading is privileged."
@@ -101,10 +102,12 @@ The owner's scope says the OI construction "is reported to reproduce correlation
 | J. Allcock, N. Brunner, N. Linden, S. Popescu, P. Skrzypczyk, T. Vértesi, "Closed sets of non-local correlations", PRA 80, 062107 (2009), arXiv:0908.1496 | abstract | sets of correlations of consistent theories "must be closed under a natural set of operations" |
 | M. McKague, M. Mosca, N. Gisin, PRL 102, 020505 (2009), arXiv:0810.1923 | abstract | real-Hilbert-space simulation of multipartite quantum systems with local operations, with applications to Bell inequalities |
 | M.-O. Renou et al., "Quantum theory based on real numbers can be experimentally falsified", Nature 600, 625 (2021), arXiv:2101.10873 | abstract | real quantum theory reproduces standard multipartite experiments; a network scenario separates it |
-| B. Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949 | abstract | a loophole-free CHSH violation; the reported S_obs and σ are read in the text and recorded at CK-2 for PLAN §4.7 |
+| B. Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949 | abstract | a loophole-free CHSH violation; "S = 2.42 ± 0.20" (abstract); with this test alone the 5σ cut is 1.42, so it does not discriminate S_P = 2 |
+| W. Rosenfeld et al., "Event-ready Bell test using entangled atoms simultaneously closing detection and locality loopholes", PRL 119, 010402 (2017), arXiv:1611.04604 | abstract | "S = 2.221 ± 0.033", closing the detection and locality loopholes; the smallest σ among loophole-free CHSH tests confirmed first-hand at plan time; K-EMP's known answer |
+| H. S. Poh, S. K. Joshi, A. Ceré, A. Cabello, C. Kurtsiefer, "Approaching Tsirelson's bound in a photon pair experiment", PRL 115, 180408 (2015), arXiv:1506.01865 | abstract | a CHSH value "2.82759 ± 0.00051" on photon pairs, "0.00084 ± 0.00051" below the Tsirelson bound; supplementary under PLAN §4.7, its loophole status read in the text at CK-2 |
 | B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980) | cited through Pawłowski et al. [30] | the Tsirelson bound 2√2; not used as a premise |
 
-**Literature bound.** This table, plus at most one further source per candidate, each confirmed first-hand before use and recorded at CK-3 (OQ-5), and at most two further Bell-test records for PLAN §4.7, recorded at CK-2.
+**Literature bound.** This table, plus at most one further source per candidate, each confirmed first-hand before use and recorded at CK-3 (OQ-5), and the Bell-test records that PLAN §4.7's selection rule picks within the bound (up to three decisive, plus supplementary records), recorded at CK-2.
 
 ## 5. Sibling interfaces read
 
@@ -128,6 +131,7 @@ Every reference in PLAN.md and this file to content not on `main`, classified by
 | #1060 c.6818611319 | the (xiv) status statement | provenance; the statement used is on `main` at Main:738 |
 | #914 body row 16; c.6563412926; c.6742050590 | goal link; O-K2 dependency; circularity flags; D-IMP K list entry | provenance (planning records; scientific status rests on Main §3.3 and the cited records) |
 | #914 c.7287619844; c.7287788745 | sibling standings in PLAN §8 | provenance (owner records of acceptance) |
+| #914 c.7288634897 | PLAN §1.8 conditions C-PRES, C-EXCL, C-SEL | provenance (owner decision quoted; it fixes a reporting rule and is not a premise of any cell) |
 | #1169 c.7044998279; #1245 c.7276768866 | exclusions (gravitational-mechanism restriction, E3) | provenance (owner decisions that constrain scope; no claim uses their content) |
 | #1291 | interface table | provenance |
 | BRIDGE-2 PLAN at `84b763b9` | restated rules | provenance: the rules are restated in PLAN.md as this plan's own |

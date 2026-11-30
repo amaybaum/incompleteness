@@ -1,9 +1,9 @@
-# BELL-PHYS under #1060: physical principles for the Tsirelson bound and the quantum correlation set. Plan (rev 1)
+# BELL-PHYS under #1060: physical principles for the Tsirelson bound and the quantum correlation set. Plan (rev 1.1)
 
 ## Standing
 
 - **What this is.** A bounded, lightweight research plan, model-written. It contains no argument and no result. It adopts, establishes and authorizes nothing. Every candidate principle below is a named hypothesis under test, not a premise (AGENTS.md §A.29, "Introduce, then challenge"; §A.50 item 6).
-- **Revision.** rev 1 answers the independent plan review of rev 0 at `96d32947e61459edc7713bac53bcb7a96f210968` (draft PR #1689; verdict REVISE): required changes R1–R9 and nits N1–N15, and applies the owner's emphases relayed for rev 1 (the question ladder, §1.7; partial exclusion as progress, §1.8). Text outside those items is unchanged.
+- **Revision.** rev 1 answers the independent plan review of rev 0 at `96d32947e61459edc7713bac53bcb7a96f210968` (draft PR #1689; verdict REVISE): required changes R1–R9 and nits N1–N15, and applies the owner's emphases relayed for rev 1 (the question ladder, §1.7; partial exclusion as progress, §1.8). rev 1.1 answers the delta check of rev 1 at `7cf49f5a86cf96c7ce8233fa7f38aa02a3923516` (REVISE): D1 (§1.8, §§4.1–4.2, §4.4), D2 (§4.7, K-EMP), D3 (productivity test, §4.4) and nits E1 (§1.7), E2 (§4.7) and E3 (ACC-RI), and states the three conditions of the owner's decision at #914 c.7288634897 in §1.8. Text outside those items is unchanged.
 - **Authorization to plan.** Owner `amaybaum`, recorded at #1060 comment 7287465039 (2026-11-30T18:10:47Z), quoted:
   - "Confirmed: authorize BELL-PHYS planning under #1060, coordinated with #868 and BRIDGE-2."
   - "The investigation should seek independently physically justified principles that explain both the Tsirelson bound and the full quantum correlation set. Apply the amended §A.29 methodology, preserve the existing O-K2 dependency and keep the frozen H-Bell round untouched."
@@ -106,13 +106,22 @@ The owner's three questions map onto the tests of §§1.3–1.4 as follows. Each
 | II | Why do they obey the Tsirelson bound? | T0 (partial), T1 and T2 in Γ2 | Q4 of a principle that gives T1 and T2 | CHSH |
 | III | Why do they belong to the full quantum correlation set? | S_Γ and X_Γ in the full-probability scenarios Γ2–Γ4, and Γ∞ | Q4 of a principle that gives EQ-Γ | the full set, separate from CHSH |
 
-**Rung II does not answer rung III.** T1 and T2 together do not imply X_Γ in any full-probability scenario: Q̃ and the macroscopic-locality set Q^1 have quantum Γ1 correlators, so CHSH ≤ 2√2 on them, and both strictly contain Q in Γ2 (EVIDENCE §4). EQ-CORR in Γ1 is a rung II result, not rung III.
+**Rung II does not answer rung III.** T1 and T2 together do not imply X_Γ in any full-probability scenario: Q̃ and the macroscopic-locality set Q^1 have quantum Γ1 correlators, so CHSH ≤ 2√2 on them, and both strictly contain Q in Γ2 (EVIDENCE §4). The witness carries over to Γ3 and Γ4 by embedding the bipartite scenario (extra settings repeating an existing one, extra outcomes that never occur, and for Γ4 a third party with a fixed outcome); that the embedding preserves membership in Q, Q̃ and Q^1 is checked from the definitions at CK-3. EQ-CORR in Γ1 is a rung II result, not rung III.
 
 ### 1.8 Partial exclusion as progress (fixed now)
 
-- A **partial exclusion** by P in Γ is a witnessed non-empty set of behaviours in NS_Γ \ Q that P excludes. It is **sound** when S_Γ also holds, so that no quantum behaviour is excluded.
-- At rung II, T0 alone (PR-EXCLUDED-ONLY) is a partial exclusion. At rung III, SOUND-SURPLUS with a witnessed excluded region, and EXCL-ONLY (every superquantum behaviour in Γ excluded, together with some quantum ones), are exclusion results.
-- A sound partial exclusion by an eligible principle is a positive outcome. It is reported as progress at its rung, never as a failure to select Q. EXCL-ONLY is also a positive exclusion result; its excluded quantum behaviours are reported, and the empirical rule of §4.7 decides whether it survives.
+- A **partial exclusion** by P in Γ is a witnessed non-empty set of behaviours in NS_Γ \ Q that P excludes. The exclusion results are: at rung II, PR-EXCLUDED-ONLY and TB-TOO-STRONG (T1 implies T0); at rung III, SOUND-SURPLUS with a witnessed excluded region, EXCL-ONLY and INCOMPARABLE.
+- **Owner decision** (`amaybaum`, #914 c.7288634897, 2026-11-30T18:57:55Z), quoted: "A candidate that excludes superquantum correlations by also excluding observed quantum correlations is not a successful explanation of quantum behaviour. A productive partial result must distinguish between: Preserving the relevant quantum correlations. Excluding at least some superquantum correlations. Selecting the full quantum correlation set."
+- The three conditions are recorded separately for every exclusion result:
+  - **C-PRES (preserves the relevant quantum correlations).** Full form: T2 at rung II, S_Γ at rung III. Observed-only form: P excludes some quantum behaviours but no observed quantum correlation, that is, TL holds and §4.7 prints NOT-REJECTED.
+  - **C-EXCL (excludes at least some superquantum correlations).** A witnessed non-empty subset of NS_Γ \ Q lies outside P_Γ (T0 or a stronger exclusion at rung II; a witnessed excluded region at rung III).
+  - **C-SEL (selects the full quantum correlation set).** EQ-Γ in a full-probability scenario (rung III, §1.4). It is the separate objective of rung III and is not required for an exclusion to qualify.
+- An exclusion result **qualifies as progress** only if C-EXCL holds and C-PRES holds in one of these forms:
+  - (i) it is sound at its rung (C-PRES full form): T2 holds at rung II, S_Γ holds at rung III;
+  - (ii) it is unsound, P admits CHSH > 2 (TL holds), and §4.7 prints NOT-REJECTED for it (C-PRES observed-only form). Such a cell is printed with the flag "observed-only", since it excludes quantum behaviours not yet tested.
+- A candidate that excludes an observed quantum correlation (§4.7 REJECTED-EMPIRICAL) fails C-PRES and never qualifies, whatever it excludes.
+- A qualifying exclusion by an eligible principle is a positive outcome. It is reported as progress at its rung, with its C-PRES form, never as a failure to select Q.
+- Every other exclusion result (an unsound EXCL-ONLY, INCOMPARABLE or TB-TOO-STRONG cell failing (ii), or PR-EXCLUDED-ONLY with T2 failing and (ii) failing) is printed as an exclusion result with its §4.7 status, not as progress. For example, a principle with P_Γ = L has X_Γ (L ⊆ Q) and fails S_Γ and TL; it is a classical principle and does not qualify.
 
 ## 2. Milestone 1: what the corpus establishes, and the missing principles
 
@@ -181,7 +190,7 @@ Statements are fixed now. Formalizations and resource models (§1.6) are fixed a
 | OBS-LOC | observer–system interaction | each wing's setting and readout are physical interactions that read and write only that wing's region, on a setting-independent pre-setting ensemble (Main:372, (ii)–(iv)) | the exact causal cone of the dynamics (Main §3.3) | NATIVE-P{OI_screen; (xiv)} | gives L (Main:372, :422); used as control K-OBS, not as a selecting candidate |
 | OBS-BHK | observer–system interaction | causal locality of indivisible stochastic processes (Barandes–Hasan–Kagan, arXiv:2512.18105; PRA 114, 022208, 2026) | causal locality: a local operation on one subsystem does not change the marginal dynamics of a causally separated subsystem (the source's causal-independence condition, read at CK-3). The source's statement that its postulates allow violations "up to, but not beyond, the Tsirelson bound" is a consequence claim under I-6, tested as T1 and T2 | OPEN{OI_resp}; OPEN{OI_C}; Main:402–407 relates it to OI's deterministic completion | the source claims T1 and T2 in Γ2; D-IMP risk (b): an on-`main` author assessment reads its proof as using a common prepared vector and a tensor-factorized setting operation (EVIDENCE §4); decided at CK-3 from the source |
 | ACC-UNC | information transfer and accessibility | the strength of nonlocality is fixed by the fine-grained uncertainty relations of the local systems and by steering (Oppenheim–Wehner, Science 330, 1072, 2010) | joint inaccessibility of complementary records | OPEN{OI_resp}; OPEN{OI_C} | the source links the quantum bound to the quantum uncertainty relations; D-IMP risk (b) if the relation is the quantum one; whether a non-quantum statement gives T1 is read at CK-3 |
-| ACC-RI | information transfer and accessibility | relativistic independence: the generalized uncertainty relations of one party cannot be influenced by another party's choice of measuring instrument (Carmi–Cohen, Sci. Adv. 5, eaav8370, 2019) | locality of uncertainty relations | OPEN{OI_resp}; OPEN{OI_C} | the source states that theories with correlations stronger than quantum ones fail it; its relation to Q̃ and the scenarios it covers are read at CK-3; D-IMP risk (b) through the form of its uncertainty relations |
+| ACC-RI | information transfer and accessibility | relativistic independence: the generalized uncertainty relations of one party cannot be influenced by another party's choice of measuring instrument (Carmi–Cohen, Sci. Adv. 5, eaav8370, 2019) | locality of uncertainty relations | OPEN{OI_resp}; OPEN{OI_C} | the source states that theories with correlations stronger than quantum ones fail it; its relation to Q̃ and the scenarios it covers are read at CK-3; D-IMP risk (b) through the form of its uncertainty relations, checked at CK-3 against the K entry "a positive-semidefinite or maximal cone taken by definition", since the review reports moment-matrix positivity in the source (to be confirmed in the text) |
 | ACC-NANLC | information transfer and accessibility | no advantage for nonlocal computation (Linden–Popescu–Short–Winter, PRL 99, 180502, 2007) | separated parties learning nothing individually cannot compute a function better than classically | NOT-SUPPLIED{OI_resp} by K-OIPR; OPEN{OI_C} | quantum gives no advantage, the PR box gives a perfect one; Q̃ satisfies NANLC (Navascués et al. 2015) |
 | ACC-CAP | information transfer and accessibility | a system with N perfectly distinguishable states yields at most log N bits of accessible information, under any shared resource | finite capacity of an embedded observer (posit (xv)) | OPEN{OI_resp}; NATIVE-COND{OI_C; (xv), a map from records to systems}; never via E3 | source to be located at CK-3 within the bound; otherwise Q3 UNDETERMINED or ABSENT-AT-BOUND |
 
@@ -200,7 +209,7 @@ For each candidate P, answer T0, T1 and T2 (§1.3) in Γ2, each with its layer (
 1. **FLAGGED-IMPORT.** D-IMP fires. The T-cells are still printed, "modulo imported quantum structure".
 2. **TB-SELECTS.** T1 and T2 both hold at E or E-PUB.
 3. **TB-TOO-STRONG.** T1 holds and T2 fails by a witness. The empirical rule of §4.7 then applies and prints REJECTED-EMPIRICAL, NOT-REJECTED or EMPIRICAL-UNDECIDED beside the label.
-4. **PR-EXCLUDED-ONLY.** T0 holds, and a behaviour in P_Γ2 with CHSH > 2√2 is exhibited. This is a partial exclusion at rung II (§1.8), a positive outcome.
+4. **PR-EXCLUDED-ONLY.** T0 holds, and a behaviour in P_Γ2 with CHSH > 2√2 is exhibited. This is a partial exclusion at rung II; it qualifies as progress only under §1.8.
 5. **NO-BOUND.** The PR box satisfies P.
 6. **OPEN.** Otherwise, with the missing step named.
 
@@ -213,9 +222,9 @@ For each candidate with label 2, 3 or 4 at M3, and for COMP-DYN, ACC-RI and ACC-
 1. **FLAGGED-IMPORT.** As in §4.1.
 2. **EQ-Γ** (Γ a full-probability scenario or Γ∞). S_Γ and X_Γ both hold at E or E-PUB, each with its own witness, and K-AQ is passed in Γ.
 3. **EQ-CORR** (Γ1 only). S_Γ1 and X_Γ1 both hold at E or E-PUB, each with its own witness.
-4. **SOUND-SURPLUS.** S_Γ holds, and a behaviour in P_Γ outside Q is exhibited. The surplus P_Γ \ Q is characterized as far as the bound allows, and recorded as a candidate prediction of P for experiments not yet performed (BELL-QSET as restated, item 2), not as a defect. It is an OI prediction only where Q4 places P in a named OI_C. The witnessed region P excludes, if any, is a sound partial exclusion at rung III (§1.8), a positive outcome.
-5. **EXCL-ONLY.** X_Γ holds and S_Γ fails by a witness. Every superquantum behaviour in Γ is excluded; this is a positive exclusion result at rung III (§1.8). The quantum behaviours it excludes are listed, and the empirical rule of §4.7 applies.
-6. **INCOMPARABLE.** S_Γ fails by a witness and P_Γ ⊄ Q by a witness. The empirical rule of §4.7 applies to the quantum behaviours P excludes.
+4. **SOUND-SURPLUS.** S_Γ holds, and a behaviour in P_Γ outside Q is exhibited. The surplus P_Γ \ Q is characterized as far as the bound allows, and recorded as a candidate prediction of P for experiments not yet performed (BELL-QSET as restated, item 2), not as a defect. It is an OI prediction only where Q4 places P in a named OI_C. The witnessed region P excludes, if any, is a sound partial exclusion at rung III, which qualifies under §1.8 (i).
+5. **EXCL-ONLY.** X_Γ holds and S_Γ fails by a witness. Every superquantum behaviour in Γ is excluded, together with some quantum ones. The quantum behaviours it excludes are listed, and the empirical rule of §4.7 applies; the cell qualifies as progress only under §1.8 (ii).
+6. **INCOMPARABLE.** S_Γ fails by a witness and P_Γ ⊄ Q by a witness. The empirical rule of §4.7 applies to the quantum behaviours P excludes; the cell qualifies as progress only under §1.8 (ii).
 7. **SOUND-ONLY.** S_Γ holds and X_Γ is open.
 8. **OPEN.** Otherwise, with the missing step named.
 
@@ -246,13 +255,13 @@ Overall line, first match:
 2. **IMPORT-ONLY.** At least one candidate's cells meet the conditions of M3 rule 2 or of M4 rule 2 or 3, and every such candidate is FLAGGED-IMPORT.
 3. **Q-SELECTED-CONDITIONAL{P; Γ list; Q choice; conditions}.** Some eligible P has EQ-Γ in at least one full-probability scenario (Γ2, Γ3 or Γ4). Printed with Q4 and every named condition, H-K2 included where Q4 is not NATIVE-K or NATIVE-P.
 4. **TB-SELECTED-CONDITIONAL{P; conditions}.** Some eligible P has TB-SELECTS.
-5. **EXCLUSION-PROGRESS{P; rung; excluded set; conditions}.** Some eligible P has EQ-CORR, PR-EXCLUDED-ONLY, SOUND-SURPLUS with a witnessed excluded region, or EXCL-ONLY (§1.8). A positive outcome, printed with the rung it advances; it is not reported as a failure to select Q.
-6. **NO-SELECTION-IN-BOUND.** Every eligible candidate is NO-BOUND or TB-TOO-STRONG, and none gives a partial exclusion, as formalized and within the literature bound.
+5. **EXCLUSION-PROGRESS{P; rung; excluded set; C-PRES form; conditions; literature-known flag}.** Some eligible P has EQ-CORR or an exclusion result that qualifies under §1.8 (C-EXCL with C-PRES in form (i) or (ii)); C-SEL is reported separately on the rung III line. A positive outcome, printed with the rung it advances and with the flag "literature-known" where the exclusion is already in EVIDENCE §4 and the unit adds no Q4 or M5 fact and no new scenario for it; it is not reported as a failure to select Q.
+6. **NO-SELECTION-IN-BOUND.** Every eligible candidate is NO-BOUND or has only exclusion results that do not qualify under §1.8, as formalized and within the literature bound. Its non-qualifying exclusion results are printed with their §4.7 status.
 7. **OPEN-STEP.** Otherwise, each open step named.
 
 A selecting headline about OI requires Q4 NATIVE-K, NATIVE-P or NATIVE-COND for the same class; otherwise it is printed as a result about the principle, with "OI supply: <Q4>" beside it. Beside every headline the report prints BRIDGE-2's L19 standing as received through §8. No headline is adopted; any selecting headline goes to the owner under §A.50 item 6.
 
-**Productivity test (§A.31, fixed now).** The unit is a gem iff it yields a fact strictly stronger than a restatement of the cited literature and either constrains OI (a Q4 or M5 cell other than OPEN, with its proof) or exposes a hidden assumption. A sound partial exclusion or an EXCL-ONLY result by an eligible principle is classified at least POSITIVE, and NEW when it goes beyond EVIDENCE §4 (for example when Q4 places the principle in a named OI class); it is never scored as a failure to select Q. A unit whose findings only restate EVIDENCE §4 is CONFIRMING.
+**Productivity test (§A.31, fixed now).** The unit is a gem iff it yields a fact strictly stronger than a restatement of the cited literature and either constrains OI (a Q4 or M5 cell other than OPEN, with its proof) or exposes a hidden assumption. A qualifying exclusion (§1.8) by an eligible principle is never scored as a failure to select Q. It is CONFIRMING when the exclusion is already in EVIDENCE §4, unless the unit adds a Q4 or M5 fact or a new scenario for it; with such an addition it is at least POSITIVE, and NEW when it goes beyond EVIDENCE §4 (for example when Q4 places the principle in a named OI class). A non-qualifying exclusion is recorded at its own class and not as progress. A unit whose findings only restate EVIDENCE §4 is CONFIRMING.
 
 ### 4.5 Pressure tests (§A.31)
 
@@ -282,10 +291,12 @@ The open question that is new to this unit is therefore mainly at Q4 and M5: whe
 
 ### 4.7 Empirical rejection rule (fixed now; §A.24)
 
-- **Data.** At CK-2, before any P's maximum is computed, the execution records the published Bell tests it will use: the loophole-free CHSH tests located within the literature bound (Hensen et al., Nature 526, 682, 2015, and at most two others), each with its reported CHSH value S_obs and reported standard error σ, read from the text. A test that reports no CHSH value with a standard error is recorded with what it reports.
+- **Data (selection rule fixed now).** The decisive tests are the loophole-free CHSH tests that report a CHSH value S_obs with a standard error σ, within the literature bound, taken in order of smallest σ, up to three. At plan time the smallest confirmed first-hand is Rosenfeld et al., PRL 119, 010402 (2017), S_obs = 2.221 ± 0.033 (abstract); Hensen et al., Nature 526, 682 (2015), S_obs = 2.42 ± 0.20 (abstract), is also loophole-free; alone it would not discriminate (its 5σ cut is 1.42). At CK-2, before any S_P is computed, the execution re-reads these in the text, applies the rule to the bound, and commits the resulting table. A test that reports no CHSH value with a standard error is not a decisive test.
+- **Why loophole-free.** A raw-direct miss (§A.24) must be a miss of what the principle constrains. With the detection or locality loophole open, the reported statistics can be produced by behaviours outside the Bell scenario the principle is stated for (post-selected or signalling-permitting), so a value above S_P does not show that P's scenario was violated. A higher-precision test that is not loophole-free is recorded as supplementary, with its loophole status, and printed beside the label; it never decides a label. At plan time: Poh et al., PRL 115, 180408 (2015), S = 2.82759 ± 0.00051 on photon pairs (abstract; its loophole status is read in the text at CK-2).
 - **Statistic.** S_P = the maximum CHSH value of P_Γ2, or, for an EXCL-ONLY or INCOMPARABLE cell, the maximum CHSH value of the behaviours P admits in the setting configuration the test reports.
 - **Criterion.** REJECTED-EMPIRICAL iff, for some recorded test, S_P < S_obs − 5σ (k = 5). NOT-REJECTED iff S_P ≥ S_obs for every recorded test. EMPIRICAL-UNDECIDED otherwise, including every case where a test reports only a p-value against a bound other than S_P, or where the excluded quantum behaviours are not visible in the reported statistic.
 - **Effect.** EMPIRICAL-UNDECIDED never rejects a candidate; it is printed beside the label with the deciding test named. A miss under the criterion is a miss (§A.24) and is not narrowed by re-reading the data.
+- **Discrimination control.** K-EMP (§5) must pass on the CK-2 table. If it fails, the rule is non-discriminating on the recorded data: every TB-TOO-STRONG, EXCL-ONLY and INCOMPARABLE cell prints EMPIRICAL-UNDECIDED, and none qualifies as progress under §1.8 (ii).
 
 ## 5. Controls with known answers (run first, at CK-2)
 
@@ -306,6 +317,7 @@ Known answers come from published sources confirmed first-hand, exact algebra in
 | K-OBS | Screened local completions | OI_screen behaviours have CHSH ≤ 2 under (ii)–(iv); the bound is attained | Main:372, :422; check 11(a); SC-39 K2 | voids every OI cell |
 | K-OIPR | OI_resp contains the PR box (rung I for OI_resp) | an exact finite bijective instance (EVIDENCE §2): S = {c1} × {B's card} × {A's register} × {B's register}, each a bit; prior c1 uniform, B's card = c1, registers 0; setting interventions XOR-write x and y into the registers; φ flips B's card iff both registers are 1; outcomes q = c1, r = B's card. Checked exhaustively at CK-2: φ and every intervention are bijections of the 16 states; P(q, r ∣ x, y) is the PR box with uniform marginals for every (x, y). If any check fails, the realization gap is kept explicitly: OI_resp membership rests on Main:492 by instantiation at the paper layer, and every NOT-SUPPLIED{OI_resp} cell and the rung I line for OI_resp are printed at that layer | exact computation in the record; Main:492 | voids every Q4 cell |
 | K-IMP | D-IMP-B planted and clean controls | §3.2 | this plan | voids the outcome |
+| K-EMP | The empirical rule discriminates | on the CK-2 table, S_P = 2 (a local bound) is REJECTED-EMPIRICAL; at plan time Rosenfeld et al. gives 2.221 − 5 × 0.033 = 2.056 > 2 | §4.7; Rosenfeld et al. 2017 | §4.7 "Discrimination control": every empirical cell prints EMPIRICAL-UNDECIDED and none qualifies under §1.8 (ii) |
 
 K-OIPR concerns the finite response-construction class OI_resp. It is not a native experiment, and it says nothing about the SM/GR graphs (H-Bell).
 
@@ -364,7 +376,7 @@ Any label resting on a sibling result that is not on `main` is printed PROVISION
 | Invariant | Checkpoint that measures it |
 |---|---|
 | Definitions, scoring, D-IMP, labels, empirical rule and control expectations fixed before any evaluation | CK-1: the accepted plan's commit and SHA-256 recorded; execution starts from it |
-| Controls green, and empirical data recorded, before any candidate cell | CK-2: control table and the §4.7 data table committed, each control with its exact computation or quoted source, before CK-3 |
+| Controls green, and empirical data recorded, before any candidate cell | CK-2: control table (K-EMP included) and the §4.7 data table committed, each control with its exact computation or quoted source, before CK-3 |
 | Dossiers, formalizations and resource models fixed before evaluation | CK-3: M1 trace and gap table, the cl Q / Q^c check of §1.2, and every dossier, committed before CK-4; D-IMP process clause (c) checked by commit order |
 | T-cells from the frozen dossiers | CK-4: M3 table; a diff touching no CK-3 entry |
 | S/X cells from the frozen dossiers | CK-5: M4 table; a diff touching no CK-3 entry |
