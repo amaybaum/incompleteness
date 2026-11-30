@@ -1,11 +1,12 @@
-# P8 under #914: diffusivity of the native LCA at T, plan (rev 1)
+# P8 under #914: diffusivity of the native LCA at T, plan (rev 1.1)
 
 **Standing.**
 - Bounded plan, paper-only, model-written by the drafting agent. It authorizes, adopts and establishes nothing.
 - Rev 1 answers the independent review of rev 0 at `bd61c5a2` (PR #1675; REVISE: required 1–3, advised 4 and 6, nits 5 and 7–11) and adds the owner's further guidance (Standing).
+- Rev 1.1 applies the three nits of the acceptance of rev 1 at `9c9fa618`: the owner's guidance is cited from its GitHub record; the §2 preamble places the third-kind results; L3's collision wording is completed. Nothing else changes.
 - Authorization to plan: owner `amaybaum`, #914 c.7279706105 (2026-11-30T13:20:36Z), quoted in EVIDENCE Standing. Execution follows once this plan passes independent review, as that record states.
 - No new physical premise is introduced. P8 is a statement in mathematics about the unchanged native rule (owner, #914 c.7277927374: "without introducing any new physical assumptions").
-- Owner guidance (`amaybaum`, 2026-11-30, relayed by the coordinating session; a GitHub record is to be cited before execution): "Preserve the distinction between: Proving P8. Refuting P8. Establishing convergence or non-convergence independently of P8. Refuting a sufficient condition does not refute the conclusion it would have established." The same guidance keeps E-ENUM deferred: start paper-only, and consider enumeration only if the work stalls at a specific combinatorial obstacle.
+- Owner decision record: owner `amaybaum`, #914 c.7280089613 (2026-11-30T13:36:30Z), quoted verbatim: "P8 — Proceed following independent acceptance." "Preserve the distinction between: Proving P8. Refuting P8. Establishing convergence or non-convergence independently of P8. Refuting a sufficient condition does not refute the conclusion it would have established." In a later message of the same record: "Complete the three preregistration corrections and proceed with execution after independent acceptance." The same record keeps E-ENUM deferred: "Start with the paper-only mathematical approach. If it stalls at a specific combinatorial obstacle, consider bounded enumeration to help identify patterns or counterexamples." and "E-ENUM remains unauthorized."
 - No manuscript, census, registry or Issue edit. No computation, enumeration, simulation or Lean in this unit; a bounded enumeration is proposed separately (§7). R6 stays out of scope.
 - Base: `main` at `c0278589`. Inputs: EVIDENCE.md beside this plan; A3-READ and RECFORM-1 at `9ee5726e`; RECFORM-2 REPORT at `6796a9c3` (all off `main`).
 - Proposed location: `verification/programmes/oi-qm/reconstruction/p8-914-20261130/`, branch `research/p8-914-20261130`.
@@ -64,7 +65,7 @@ Following the owner's guidance, three things are kept apart:
 - refuting P8;
 - establishing convergence or non-convergence to Haar independently of P8.
 
-This unit decides only the first two. Refuting a sufficient condition does not refute the conclusion it would have established. A result of the third kind would come from a separate argument, and is reported, if it arises, as outside the P8 verdict.
+This unit decides only the first two. Refuting a sufficient condition does not refute the conclusion it would have established. A result of the third kind would come from a separate argument, and is reported, if it arises, as outside the P8 verdict. Two results of the third kind can arise inside this unit, both derived from a refutation: the failure of convergence in density to Haar that accompanies REFUTED-DIFFUSIVITY, and NON-HAAR-LIMIT-POINTS. Each is reported beside the P8 verdict, not as part of it.
 
 Notation: `ε = 1 − 2p` for a Bernoulli parameter `p ∈ (0,1) ∖ {1/2}`.
 
@@ -101,7 +102,7 @@ Notation: `ε = 1 − 2p` for a Bernoulli parameter `p ∈ (0,1) ∖ {1/2}`.
 | L0 | Cayley–Hamilton form `M^N = [[s_{N−1}, s_N], [s_N, s_{N+1}]]`; parity of degree; the automorphism and whole-zero tests of §1 | Known (A3-READ §1), to be re-derived | exact algebra |
 | L1 | Doubling identities over `𝔽₂`: `s_{2n} = Δ s_n²` and `s_{2n+1} = s_n² + s_{n+1}²`, from `M^{2n} = (M^n)²` and Cayley–Hamilton | Checked by hand for `n ≤ 3` at planning; general proof due | exact algebra |
 | L2 | Frobenius dilation: `f(T)² = f(T²)` for `f ∈ R`, so squaring maps support `S` to `2S` exactly | Standard | exact algebra |
-| L3 | Exact disjoint-union recursion for supports: `supp s_{2n} = supp Δ + 2·supp s_n` and `supp s_{2n+1} = 2·supp s_n ⊔ 2·supp s_{n+1}`, with no cancellation. In the first, a collision `e + 2m = e′ + 2m′` forces `e′ = −e` and `m′ = m + e`, of opposite parity, which is impossible since `supp s_n` has one parity. In the second, the two sets have opposite parities before doubling. Hence `|supp s_{2n}| = 2d·|supp s_n|`, `|supp s_{2n+1}| = |supp s_n| + |supp s_{n+1}|`, `s_{2^k} = Δ^{2^k − 1}` and `|supp s_{2^k}| = (2d)^k` | Sketched at planning [plan derivation]; to be written in full | exact algebra |
+| L3 | Exact disjoint-union recursion for supports: `supp s_{2n} = supp Δ + 2·supp s_n` and `supp s_{2n+1} = 2·supp s_n ⊔ 2·supp s_{n+1}`, with no cancellation. In the first, `e + 2m = e′ + 2m′` with `e, e′ ∈ supp Δ` and `m, m′ ∈ supp s_n` forces `e = e′` with `m = m′` (no collision) or `e′ = −e` and `m′ = m + e`, of opposite parity, which is impossible since `supp s_n` has one parity. In the second, the two sets have opposite parities before doubling. Hence `|supp s_{2n}| = 2d·|supp s_n|`, `|supp s_{2n+1}| = |supp s_n| + |supp s_{n+1}|`, `s_{2^k} = Δ^{2^k − 1}` and `|supp s_{2^k}| = (2d)^k` | Sketched at planning [plan derivation]; to be written in full | exact algebra |
 | L4 | Isolation lemma (the core). For each finite `V` and each `R` there is a finite family of binary words with order and position constraints, for example one marker word followed by `L_R` copies of a second word after position `L_V`, as in PY's "0q1" then copies of "10". Every `N` whose binary expansion contains such a constrained pattern has more than `R` sites `w` with `g^{(N)}_w` an automorphism and `g^{(N)}_{w−v} = 0` for all `v ∈ V`, the whole coefficient vanishing | OPEN; the heart of P8 | paper derivation |
 | L5 | Density: for each constrained pattern family of L4, the set of `N` whose binary expansion contains it (counting non-overlapping occurrences) has natural density 1, proved for every `X`, not only along `X = 2^K`. The digits of a uniform `N < 2^K` are i.i.d. fair bits. If the exceptional fraction below `2^K` is `η_K → 0`, the exceptional count below `X ∈ [2^K, 2^{K+1})` is at most `η_{K+1}·2^{K+1} ≤ 2η_{K+1}X` | Standard; to be written in full | paper derivation |
 | L6 | Assembly: L4 and L5 give P8; then PY II Prop. 8 and Theorem 3 with H1 and H2 | Citation | citation [O] + paper derivation |
@@ -211,7 +212,7 @@ The labels are exclusive by this first-match order. Each verdict text states its
 |---|---|---|
 | A3-READ at `9ee5726e` | P8's definition, L0, H1, H2, S3, S5 | Support off `main`; a gap until it lands with or before P8 |
 | RECFORM-1 at `9ee5726e`; RECFORM-2 REPORT at `6796a9c3` | Context, and the consequences in §2 | Provenance for consequences; a gap until they land |
-| #914 c.7279706105, c.7277927374; owner guidance relayed 2026-11-30 | Authority; outcome distinctions; E-ENUM deferral | Provenance of authority (the relayed guidance needs its GitHub record before execution) |
+| #914 c.7279706105, c.7277927374, c.7280089613 | Authority; outcome distinctions; E-ENUM deferral | Provenance of authority |
 | Glider-exclusion remark from RECFORM-1's drafting (not in its report) | Refutation-route hint (§3) | Provenance only; not used as support |
-| Review of rev 0 at `bd61c5a2` | Rev 1 changes | Provenance |
+| Review of rev 0 at `bd61c5a2`; acceptance of rev 1 at `9c9fa618` | Rev 1 and rev 1.1 changes | Provenance |
 | Pivato–Yassawi I, II; Kari–Taati | Definitions, Prop. 8, Theorem 3, Example 10 | External, confirmed online; support |
