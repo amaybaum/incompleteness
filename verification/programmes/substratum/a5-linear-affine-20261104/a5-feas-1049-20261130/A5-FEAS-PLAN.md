@@ -1,6 +1,6 @@
 # A5 feasibility plan (#1049): decision summary and bounded plan
 
-**Standing: draft plan, revision 4. Model-written; not frozen; nothing authorized by it.** Revision 3 (branch head `ddcf414d`) applied the joint review of X-NL. Following the owner's choice of option (b) (#1049 c.7290887284), revision 4 adds a motivation section (§0), the two readings of A5 (§1a) and the candidate-selection criteria (§4c); it selects and evaluates no candidate (§14). The steps that follow are: an independent review of the criteria; one bounded selection round; a joint check of plan and candidate; and presentation of both to the owner for freeze and execution approval. Because its outcomes bear on the posit ledger, freezing, amending or executing it needs the owner's approval each time (§A.50 items 2, 5 and 6). It adopts no premise, authorizes no retirement or replacement, and changes no manuscript or ledger.
+**Standing: draft plan, revision 5. Model-written; not frozen; nothing authorized by it.** Revision 5 applies the criteria review of revision 4 (sha256 `499384aa03529c2644fb7a85b0f318534790543c1be4630eea0f417ca20aae15`, REVISE, text only; §15); a diff check and the owner's decision on D7 precede the selection round. Revision 3 (branch head `ddcf414d`) applied the joint review of X-NL. Following the owner's choice of option (b) (#1049 c.7290887284), revision 4 adds a motivation section (§0), the two readings of A5 (§1a) and the candidate-selection criteria (§4c); it selects and evaluates no candidate (§14). The steps that follow are: an independent review of the criteria; one bounded selection round; a joint check of plan and candidate; and presentation of both to the owner for freeze and execution approval. Because its outcomes bear on the posit ledger, freezing, amending or executing it needs the owner's approval each time (§A.50 items 2, 5 and 6). It adopts no premise, authorizes no retirement or replacement, and changes no manuscript or ledger.
 
 - **Authority for drafting.** Owner `amaybaum`, #1049 comment 7289574909 (2026-11-30T19:33:03Z), quoted: "A5 retirement is now a prioritized research objective, not a predetermined conclusion." #1049 comment 7289631044 (2026-11-30T19:35:11Z), quoted: "Preserve established physical results, not necessarily the mathematical machinery originally used to derive them." and "Keep the feasibility plan concise and avoid unnecessary verification infrastructure."
 - **Owner rulings on revision 1** (`amaybaum`, 2026-11-30, recorded at #1049 comment 7290295264), quoted: "Approve the plan's direction. Incorporate the rulings below before final freeze and execution approval." The rulings on owner questions 1 to 6 are quoted where they apply (§2, §4, §4a, §4b, §7, §10) and listed in §8.
@@ -69,7 +69,7 @@ These examples fix no direction of emergence.
 | COMP-2: linear and affine rules are computationally closed under the stated read; R_q has a native AND | owner-accepted, model-reviewed, off `main` |
 | MIX-PHYS: the exact linear rule fails single-cycle shell ergodicity | owner-accepted, model-reviewed, off `main` |
 | Level preservation: additive and affine rules preserve digit levels; R_q transfers deeper digits to every lower level | [EA], [EC], independently reviewed; audit on the plan's branch, not on `main` |
-| X-NL: its cross-level transfer carries no usable information about single deep digits to the readout (exact at t = 1; sampled at n = 4, 9³ torus, t ≤ 6) | a reviewer's computation before freeze, not an execution result (§13) |
+| X-NL: under a uniform hidden prior, no single deep digit is recoverable from the 27 readouts at t = 1 (exact), and none is detectable in the centre's readout history for t ≤ 6 (sampled at n = 4 on a 9³ torus, at the noise floor) | a reviewer's computation before freeze, exact at t = 1 and numerical after; not an execution result (§13) |
 | A5 is additivity over the declared group ℤ/q, which no posit derives; every reading found to force linearity names a group operation or a distinguished state | joint review §6; A5-PHYS (accepted, off `main`) |
 
 ### 1. Linearity notions (owner, Q3), used throughout and never interchanged
@@ -171,7 +171,7 @@ Each question has its own verdict, generated from what its stages record. No exp
   - NOT-SUPPORTED: no two phenomena are linked.
   - UNDETERMINED: otherwise.
 
-  Transfer that only converts deeper information into scrambled randomness counts neither as record formation nor as observational access (§4c).
+  Transfer counts as record formation or observational access only if, for some deep variable fixed in the C1 commit, the total-variation distance between the laws of the readout history given its two values exceeds 0.1 at some horizon t ≤ 16, under the stated hidden prior, and exceeds the same statistic on the matched level-preserving control by more than its sampling or exact error. Transfer that does not meet this counts neither as record formation nor as observational access (§4c).
 
   BRIDGE-2's gaps (operational separation, causality, continuous effective transformations, accessible randomness, record formation; #914 c.7289698432) are reported where a phenomenon touches one. They are not success criteria, and Q-C does not test a quantum reconstruction.
 
@@ -247,15 +247,15 @@ These are selection criteria only. The scientific success criteria are Q-A, Q-B 
 **Definitional requirements (each checked from the definition alone).**
 - D1 *Reversible.* A bijection in the ledger's (xiii) form, x(t + 1) = F(x(t)) − x(t − 1) over ℤ/2^16, so that only A5 is varied and the corpus routes of K1 to K4 apply.
 - D2 *Local.* Each F_i reads the six nearest neighbours only. It is translation-invariant, cubic-symmetric and centre-free, keeping ledger items (x) and (xi).
-- D3 *Not affine under any relabelling.* Not in `AFF_*`, nor in its site-dependent version, for any abelian group: shown by a separability witness of the kind used for X-NL (joint review §3.2).
+- D3 *Not affine under any relabelling.* Not in `AFF_*`, nor in its site-dependent version, for any abelian group, shown by a proof from the definition. A separability witness suffices: input coordinates and values with f(x, b) = f(x′, b) but f(x, b′) ≠ f(x′, b′) for the local map restricted to those coordinates (joint review §3.2).
 - D4 *Not built from the linear formula.* No neighbour sum α Σ over ℤ/q enters the definition, whether composed, rounded or divided.
-- D5 *Couples levels.* With digit levels of ℤ/2^16, for every level 1 ≤ m < 16, some state pair agreeing mod 2^m has outputs differing mod 2^m after one step. This is property (i) below, coupling of levels; it is required for admission and nothing more.
+- D5 *Couples levels.* With digit levels of ℤ/2^16, for every level 1 ≤ m < 16, some state pair agreeing mod 2^m has outputs differing mod 2^m after one step. This is property (i) below, coupling of levels; it is required for admission and nothing more. D5 serves Q-C and is required by the owner's preference (c.7289631044); it is not a property on which any outcome is decided.
 - D6 *No free parameter.* Every constant is fixed in the definition, in the candidate-list commit.
-- D7 *Interface admissibility.* On the centred representatives of §4b, with ⟨r⟩ the centred representative of a residue r, there is a constant K, fixed by the definition and the same for every q = 2ⁿ, such that |⟨F_i(c + y) − F_i(c)⟩| ≤ K·max|y| for every background c in the list commit and every deviation y with max|y| ≤ q/8.
+- D7 *Interface admissibility.* The definition specifies the rule for every q = 2ⁿ, n ≥ 2. On the centred representatives of §4b, with ⟨r⟩ the centred representative of a residue r, there is a constant K, fixed by the definition and the same for every q = 2ⁿ, such that |⟨F_i(c + y) − F_i(c)⟩| ≤ K·max|y| for every background c in the list commit and every deviation y with max|y| ≤ q/8. D7 is derived from Q-B: (L1) and (L3) at a background imply a bound of this form there, so D7 excludes only candidates whose Q-B failure follows from the definition. It is the only selection condition derived from a success criterion, and it is checked by paper argument from the definition, never by computing a Q-B quantity.
   - D7 is a boundedness property of the definition. It does not imply NL5 recovery: the exact linear rule with α = 1 satisfies it and fails K5 under B-H.
   - It is required because, without it, Q-B can be decided by the definition, as it was for X-NL (joint review §3.6), which would make O3 unreachable by construction.
 
-**Physical motivation.** Each candidate on the list carries a motivation, stated in the list commit before any result: physical properties such as a conservation law, a symmetry, information preservation or a scale relation. No motivation may refer to waves, dispersion, the wave equation, K5, K7, or reproducing any equation.
+**Physical motivation.** Each candidate on the list carries a motivation, stated in the list commit before any result: physical properties such as a conservation law, a symmetry, information preservation or a scale relation. No motivation may refer to waves, dispersion, the wave equation, K5, K7, or reproducing any equation. A property named in a motivation is stated, not verified, during selection; it is checked after freeze, and a failure is reported.
 
 **Two properties kept apart** (owner, quoted: "Cross-level information transfer must not be confused with useful access to information. X-NL has already illustrated why this distinction matters. A candidate that merely converts deeper information into scrambled randomness does not establish record formation or meaningful observational access.").
 - (i) *Coupling of levels* (D5): a definitional requirement for admission.
@@ -267,29 +267,30 @@ These are selection criteria only. The scientific success criteria are Q-A, Q-B 
 - any K5 quantity (dispersion, propagation, stability, speed);
 - K6 and K7;
 - any P-type prediction or other candidate prediction;
+- any Q-C quantity beyond D5: multi-step transfer (C1 (ii)) and the C2 phenomena (a real conserved quantity, record formation, stable localized structures);
 - any usable or recordable transfer in the sense of (ii).
 
 Only D1 to D7 are checked, from the definition, by paper argument or by a small exact check of the definition itself.
 
 **Fixed preference order among admissible candidates.**
 1. Fewest additional named hypotheses, counted as in §3.
-2. Then the shortest definition: the fewest primitive operations in F, counted from the definition as written.
-3. Then the motivation that rests on the most independently established physical principles, as listed in the list commit.
+2. Then the shortest definition: the fewest occurrences in F of the primitives +, −, ×, ⊕, ∧, ∨, ¬, digit shift or rotation, comparison, min, max and floor division by a constant, each occurrence counting one, after the definition is written over these primitives only.
+3. Then the motivation that names the most entries of this fixed list, each entry stated as a property of the definition: an exact conservation law, an exact symmetry beyond (x) and (xi), information preservation beyond bijectivity, an exact scale relation.
 4. Then the earlier position in the candidate list.
 
 The order uses no Q-B, K5, prediction or transfer-usability property. It does not weigh Q-C above Q-B: every admissible candidate couples levels by D5, and no further credit is given for it.
 
 **The single bounded round.**
-1. One commit fixes the candidate list: at most six candidates, each with definition, motivation and parameters. Sources are the corpus records and named classes of reversible nonlinear lattice dynamics [O]. R_q and X-NL are excluded as already in the plan.
+1. One commit fixes the candidate list: at most six candidates, each with definition, motivation and parameters. Sources are the corpus records and named classes of reversible nonlinear lattice dynamics [O]. R_q and X-NL are excluded as already in the plan. The commit also names the classes and records the list was drawn from, and no candidate is listed for an anticipated Q-B, K5 or prediction property.
 2. D1 to D7 are checked on each, and the exclusions are recorded with reasons.
 3. The order selects one candidate.
 4. The selection goes to the joint check (§7).
 
 No candidate is added after the list commit. If none is admissible, the result is "no candidate": O3 is then unreachable in this plan. That result is reported, not engineered around, and the requirements are not relaxed and no further search is started.
 
-**The selected candidate's prediction.** Before any S3 computation on the candidate, one commit fixes all of the following:
+**The selected candidate's prediction.** Before any computation on the candidate other than the D1 to D7 checks, one commit fixes all of the following:
 - the prediction, its tolerance, the candidate's parameters and its observer interface (§6);
-- a distinguishing requirement: the commit states why the predicted quantity should differ, beyond the tolerance, between the candidate and both the exact linear rule (α = 3⁻¹ mod 2ⁿ) and at least one other mixing rule (R_q or X-NL);
+- a distinguishing requirement: the commit states why the predicted quantity should differ, beyond the tolerance, between the candidate and both the exact linear rule (α = 3⁻¹ mod 2ⁿ) and each of the other mixing rules in the plan, R_q and X-NL;
 - the reject test (§6).
 
 The difference is verified at S3 with those comparison rules. If any comparison rule gives a value within tolerance, the prediction is not credited toward O3, as for P-X.
@@ -376,7 +377,8 @@ Decided since revision 3 (`amaybaum`, c.7290887284): question 1, option (b), one
 
 Open questions for the owner:
 2. Is B-LW's fixed scale ℓ ≥ 8 and its C² bound acceptable as stated, or should the review fix another value before freeze?
-4. Is D7 (interface admissibility, §4c) acceptable as a definitional requirement? It excludes rules whose Q-B failure follows from the definition, as X-NL's did; it is a boundedness property and implies no recovery.
+4. Is D7 (interface admissibility, §4c) acceptable as a definitional requirement? It excludes rules whose Q-B failure follows from the definition, as X-NL's did; it is a boundedness property and implies no recovery. **Pending owner decision (keep reworded / drop)**, to be made before the selection round. The criteria review recommends keeping it, reworded as §4c now states it.
+5. **Owner-visible change to a success-criterion decision rule.** Q-C's scrambling clause now has a measurable criterion, fixed now: transfer counts as record formation or observational access only if the total-variation distance between the readout-history laws given the two values of a deep variable fixed in the C1 commit exceeds 0.1 at some t ≤ 16, and exceeds the matched level-preserving control's value by more than its error (§4 Q-C). This makes the owner's scrambling safeguard measurable. The threshold 0.1 and the horizon 16 are the criteria review's choices; the noise floor of the reviewer's `x3` statistic at N = 60 000 was 0.015.
 
 ### 9. Not authorized by this plan
 
@@ -449,3 +451,17 @@ Base: revision 3 at branch head `ddcf414d`. The owner's decisions at c.729088728
   - In §8, questions 1 and 3 are marked decided, and question 4 (D7) is added.
   - §10's provenance row is updated.
 - **No candidate is proposed or evaluated in this revision.** No computation was run for it.
+
+### 15. Changes in revision 5
+
+Base: revision 4 at branch head `4f37e90f` (sha256 `8bb500ce…`). The criteria review's corrections are applied as worded (old → new):
+- §0's X-NL row: the scope of the reviewer's computation is restated.
+- D3: a proof from the definition is required, and a separability witness is one sufficient route.
+- D5: a note added that it serves Q-C and decides no outcome.
+- D7: replaced by the review's reworded text. It now specifies the q = 2ⁿ family and states that it derives from Q-B. §8 question 4 marks it pending owner decision (keep reworded / drop).
+- Preference order: item 2 now counts a fixed primitive set, and item 3 a fixed list of property types.
+- Exclusion list: Q-C quantities beyond D5 are added; motivation properties are stated during selection, not verified; and the list commit names its sources and lists no candidate for an anticipated Q-B, K5 or prediction property.
+- Candidate prediction: committed before any computation other than D1 to D7, and required to differ from both R_q and X-NL as well as the linear rule.
+- Q-C scrambling clause: given the review's measurable total-variation criterion, fixed now. §8 item 5 marks this as an owner-visible change to a success-criterion decision rule.
+
+No candidate is named, and no computation was run.
