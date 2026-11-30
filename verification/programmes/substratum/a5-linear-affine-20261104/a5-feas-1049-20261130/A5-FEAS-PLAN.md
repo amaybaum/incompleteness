@@ -96,10 +96,10 @@ Each question has its own verdict, generated from what its stages record. No exp
 
 **Q-A. Which established physical results genuinely require NL1?**
 - *Object.* Each control K1 to K7, and each audit row with a positive use of A5 (R5, R7, R9, R11, R12, R17, R20, R23, R24, R25, R28).
-- *Method.* For each, find the largest class among NL1, NL2, level-preserving and all reversible rules in which a proof exists, and the smallest class in which a countermodel exists. Paper derivation, plus the small exact checks of §7.
+- *Method.* For each, find the largest class among NL1, NL2, rules preserving the digit levels of ℤ/p^k (as scoped in §3) and all reversible rules in which a proof exists, the smallest class in which a countermodel exists, and whether a necessity proof (NEC-NL1, NEC-NL2) exists. Paper derivation, plus the small exact checks of §7.
 - *First items.* Resolve dependencies B1 (whether Theorem 5's stabilizer needs a complex-linear substratum or only the NL5 update of SM:312), B2, B4 and B5.
 - *Labels per item.*
-  - SUFF-⟨class⟩: the largest of NL1, NL2, level-preserving and all reversible rules in the (xiii) form for which the item is proved for every member. This is a sufficiency boundary; it is reported and is not an input to §5.
+  - SUFF-⟨class⟩: the largest of NL1, NL2, rules preserving the digit levels of ℤ/p^k (as scoped in §3) and all reversible rules in the (xiii) form for which the item is proved for every member. This is a sufficiency boundary; it is reported and is not an input to §5.
   - NEC-NL1 (NEC-NL2): a proof that every reversible rule in the (xiii) form that satisfies the item, under the stated bridge rule and the item's other hypotheses, lies in NL1 (NL2). A countermodel outside a class shows only that the class does not guarantee the item; it is not a necessity proof.
   - NEEDS-NL5-ONLY: proof from observer-level hypotheses with no substratum class restriction.
   - NONE: proof for all reversible rules.
@@ -138,7 +138,7 @@ Each question has its own verdict, generated from what its stages record. No exp
 
 | Outcome | Established when | Consequence (owner, c.7289631044) |
 |-|-|-|
-| O1: NL1 physically necessary | Q-A labels at least one of K1 to K6 NEC-NL1 or NEC-NL2 (reported separately) | retain A5 (its affine form if only NEC-NL2 items occur), with the necessity proof as the stronger justification; whether a physical motivation beyond the proof exists is reported (A5-PHYS found none) |
+| O1: NL1 or NL2 physically necessary | Q-A labels at least one of K1 to K6 NEC-NL1 or NEC-NL2 (reported separately) | retain A5 (its affine form if only NEC-NL2 items occur), with the necessity proof as the stronger justification; whether a physical motivation beyond the proof exists is reported (A5-PHYS found none) |
 | O2: only NL5 necessary | Q-A labels every one of K1 to K6 NONE or NEEDS-NL5-ONLY, with none UNDETERMINED, and the O3 row's conditions are not all met | weaken A5 to a named observer-level condition (the NL5 closure), stated with its scope |
 | O3: nonlinear dynamics preserves the results and explains more | Q-A as for O2; Q-B gives RECOVERED-LO or RECOVERED-EXACT, unflagged, for a member that also passes K1 to K6; and at least one independent prediction or postdiction (§6) | a scientific basis for retiring A5, for the owner to decide |
 | No outcome | none of the above | report the open nodes |
