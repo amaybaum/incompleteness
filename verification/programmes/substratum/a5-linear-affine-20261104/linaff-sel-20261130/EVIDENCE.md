@@ -1,4 +1,7 @@
-# LINAFF-SEL-1 (#1049): evidence review
+# LINAFF-SEL-1 (#1049): evidence review, revision r1
+
+**Revision r1.** Applies the independent plan review of the r0 files at `980b3f98` (verdict
+REVISE): §4 (item 7), §5 (item 10) and the §3 order-6 row. The changes are listed in RESPONSE.md.
 
 **Standing: WIP / UNVERIFIED. Paper-only planning record.** Source reading only. No computation,
 search for examples, Lean build, manuscript edit, premise change or GitHub write was made. A5
@@ -63,7 +66,8 @@ derivation.
 tested E1–E3 (E10). The two candidates that select b = 0 relocate the assumption (N8 to a
 distinguished origin at odd q; N9/E1 to additive links). *Left open:* every tested candidate is
 formulated on the finite carrier or at the substratum's A6 interface. No candidate formulated on
-the observer-level real lift, where E11–E15 locate the content of b, has been tested as a selector.
+the observer-level real lift, where two of the residual loci of §4 lie (D5; E12/E15), has been
+tested as a selector.
 
 **Outcome 2, observable equivalence.** Advanced for a named interface. Relational readouts:
 identity of laws (E8), which the owner records as a conditional alternative (E20). Absolute
@@ -91,37 +95,54 @@ present authorization.
 | 3 | SM:232 bridge φ → L_obs (whether an offset reaches the lift) | E17; qbeta §7; unit A §7 | no: open manuscript obligation outside #1049; carried as a hypothesis |
 | 4 | Q4b (rule or coupling stabilizer; linear or affine elements) and Q4c (A₁ resonance on the maintained branch) | qbeta §7; REPORT-r5 V-3 | no: owner readings; Q4c also needs 3 |
 | 5 | Interface reading (Q1 baseline versus relational) and amplitude-gauge status (Q2) | E20 | no: owner decisions |
-| 6 | Q-γ on the observer-level lift: does stationarity of the lift, the one condition on `main` that forces b_A1 = 0 (E12), select b = 0 as an independently warranted, hard-to-vary principle? | E12, E13, E16; not posed as a selection question on `main` | yes: reading of stated premises plus hand algebra |
+| 6 | Q-γ on the observer-level lift: is stationarity of the lift, the one lift-level condition on `main` that forces b_A1 = 0 (E12), entailed by a stated premise or independently justified, what does it select (on the lift: P_0 b = 0, equivalently a fixed point exists), and does the answer depend on the carrier reading? | E12, E13, E16; not posed as a selection question on `main` | yes: reading of stated premises plus hand algebra |
 | 7 | H-ZM / zero-mode treatment and the SM:811 energy at b ≠ 0 | E13, E14 | partially; its source search was run by unit C and found none |
 | 8 | V-7: embedded-apparatus readouts relational (operational realization) | REPORT-r5 §2.2 | not here: operational realization, and adjacent to O-ACC (#1653) |
 | 9 | D7, D12/K3 (q = 2 edges); non-uniform offsets; composite q | qbeta §7 | finite-carrier items, not selection questions |
 
 ## 4. The earliest unresolved, scientifically meaningful physical-selection question
 
-**Question (order 6).** On the observer-level real lift, does the existence of an invariant
-probability law (stationarity) select b = 0 at the resonant locus, is that requirement supplied by
-a premise stated on `main` without presupposing b = 0, additivity or an origin, and is the
-resulting selection hard to vary?
+**Where b = 0 has non-coordinate content, listed separately.** The records do not place these on
+one carrier, and none of them is merged with another here.
+- **L-a, D5 (qbeta REPORT-r2 §3, §4).** The SM:811 energy-shell measure on the *single-component*
+  real lift at resonance. qbeta §4 states it is "the resonance of the single-component lift, not
+  Q4c's six-link A₁/H-b locus". Conditional on SM:232 (E17). Unit C (E14) shows that the
+  dependence is the availability of an invariant uniform-sector constraint.
+- **L-b, E12/E15.** The six-link carrier at μ = 1: no stationary law when b_A1 ≠ 0
+  (complex-carrier Proposition 4(b)), and the return of b-dependence in Theorem 5's step P2e when an
+  offset reaches the lift (unit A §7). Conditional on Q4c (A₁ resonant on the maintained branch) and
+  on SM:232.
+- **L-c, D3/D16 under R-dyn (qbeta §3).** On the *rule* carrier, not the lift. Q4b-dependent; the
+  node is stopped there pending an owner reading.
+- **L-d, D7 and D12/K3.** Finite-carrier edge cases at q = 2 (and N = 1 for D12/K3).
+
+**Question (order 6).** On the observer-level real lift, is stationarity (existence of an invariant
+probability law) entailed by a stated premise, or independently justified; what exactly does it
+select there; and is the answer independent of the carrier reading?
 
 **Why it is the earliest.**
 - Orders 1–5 are not physical-selection questions that this unit can decide: 1 is upstream and
-  routed elsewhere; 2 is computation; 3 is an unproved bridge outside #1049 that every lift-level
+  routed elsewhere; 2 is computation; 3 is an unproved bridge outside #1049, which every lift-level
   result carries as a hypothesis; 4 and 5 are owner readings.
-- The finite-carrier selection search is closed at its scope (E10). The trace (E11) and units A and
-  C (E14, E15) place every class-(c) use of b other than the q = 2 edges at the resonant uniform
-  sector of the real lift. A selection principle has content only where b has content, and no
-  principle stated at that level has been tested.
-- `main` contains exactly one condition at that level that forces b = 0: stationarity (E12). It is
+- The finite-carrier selection search is closed at its scope (E10). L-c waits on Q4b, an owner
+  reading. L-d are finite-carrier edge cases where an invariant law always exists, so no
+  stationarity-type principle can bear on them.
+- L-a and L-b are separate loci on separate lifts (single-component; six-link at μ = 1). They share
+  one feature: on each, the content of b is that the uniform (L-a) or A₁ (L-b) sector has no
+  invariant law when the offset is nonzero (E12, E14). The question whether an invariant law on the
+  lift is required, and on which carrier, therefore bears on each of them separately. L-b carries
+  Q4c in addition, and the unit reports the two separately.
+- `main` contains exactly one lift-level condition that forces b_A1 = 0: stationarity (E12). It is
   carried as a condition in unit A, F-SLICE-HZM (control C−3: "With b_A1 ≠ 0 at μ = 1 no stationary
-  law exists") and the F-slice sourcing record, and recorded as not stated (E16). Whether it is a
-  physical selection or a relocation has not been assessed.
-- Order 7 depends on it: if stationarity is warranted, the D5 placement follows from it; if not,
-  order 7 remains an interface choice.
-- Orders 8–9 are operational realization or finite-carrier items.
+  law exists") and the F-slice sourcing record, and is recorded as not stated (E16). Whether it is
+  entailed, independently justified, a relocation, or representation-dependent has not been
+  assessed.
+- Order 7 depends on it for L-a. Orders 8–9 are operational realization or finite-carrier items.
 
-**Position of the question on the owner's three axes.** It is a physical-selection question. Its
-mathematical-possibility part is already settled (S1 exists, E2) and its implication part is
-partly on `main` (E12). Operational realization (order 8) is not addressed.
+**Position on the owner's three axes.** This is a physical-selection question. The mathematical
+possibility is already settled (S1 exists, E2), and part of the implication is on `main` (E12).
+Operational realization (order 8) is not addressed. Even a full answer concerns the lift only: it
+says nothing about A5, the substratum rule or b = 0 on ℤ/q.
 
 ***
 
@@ -132,8 +153,8 @@ partly on `main` (E12). Operational realization (order 8) is not addressed.
 - **Patterns and file counts.** "tadpole" 9; "invariant probability" 36; "stationary probability"
   3; "no stationary" 17; "stationarity" 74; "secular" 9; "bounded orbit" 0; "P-STAT" or "STAT-SEL"
   0; "treatment of zero modes" or "zero-mode treatment" 5 (SM:292 and records quoting it);
-  "Fredholm" 0; "net charge" or "neutrality" 25
-  (not inspected individually); "compact zero mode", "circle-valued", "R/qZ" or "noncompact" 13;
+  "Fredholm" 0; "net charge" or "neutrality" 25 .md files (38 including other file types,
+  per the plan review); "compact zero mode", "circle-valued", "R/qZ" or "noncompact" 13;
   "b_A1" 18.
 - **Findings.**
   - The implication "stationary law on the lift at α = 1/d ⇒ b_A1 = 0" is on `main` (E12), for the
@@ -147,8 +168,20 @@ partly on `main` (E12). Operational realization (order 8) is not addressed.
   - No record found evaluates stationarity as a selection principle for b against criteria (a)–(g),
     states the general form "invariant probability law ⇔ offset orthogonal to Ker(A − 2I)" for
     non-uniform offsets, or tests the selection's dependence on the carrier reading.
-- **Limits.** A text search; hits were read only where listed. The 25 "neutrality" hits were not
-  read. Absence of a pattern does not establish absence of the idea under other wording.
+- **The "neutrality" / "net charge" hits, classified (r1; context lines read).** Every .md hit is
+  one of the following: P versus NP neutrality (book ch14 and FULL mirror, Computation §5.2, README,
+  and the a1exit sweep records quoting README:82); ν_L neutrality fixing hypercharge normalization
+  (book ch05:187, appendix-b:277 and FULL mirrors; pr982 book report); cardinality neutrality
+  (a1exit-deletion PREREG); ground-neutrality (Methodology:269); and target-, route- or downstream-
+  neutrality of definitions (OA-2, OA-3, kinf-2, opact-1, track-b act-03, law-lift PLAN). None maps
+  a scalar or uniform offset to a gauge-sector source. The non-.md hits were not read.
+- **Further patterns for E-4, counted but not yet classified.** "background charge" 0; "source
+  term" 6+ files (including qbeta and O-ACC records); "constant source" 3; "uniform source" 4
+  (including A5-LA); "Gauss law" 4 (GR, ch07, FULL, one audit PREREG). These are classified at the
+  start of Q-E (PLAN §3), before E-4 is assessed. Until then, E-4's novelty claim covers only the
+  patterns searched.
+- **Limits.** A text search; hits were read only where listed. Absence of a pattern does not
+  establish absence of the idea under other wording.
 
 ## 6. External literature (bibliographic records only)
 
