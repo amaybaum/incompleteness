@@ -79,7 +79,7 @@ The reconstruction takes two kinds of inputs: empirical observations and structu
 
 (E2) **Bell violations.** The observed correlations violate Bell inequalities, ruling out local hidden-variable theories with factorizable distributions.
 
-(E3) **Finite boundary entropy.** The entropy of any bounded region is finite and scales as the area of its boundary. This is a theoretical input — the holographic bounds [1, 2], which are not themselves observed — applied to the cosmological horizon, whose finite area makes the bound apply.
+(E3) **Finite boundary entropy.** The entropy of any bounded region is finite and bounded above by a quantity of order the area of its boundary. This is a theoretical input — the holographic bounds [1, 2], which are not themselves observed — applied to the cosmological horizon, whose finite area makes the bound apply.
 
 (E4) **Spatial isotropy.** Observed physics is rotationally invariant; no spatial direction is preferred.
 

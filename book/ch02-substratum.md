@@ -59,7 +59,7 @@ The theorem takes two kinds of input. The first is *empirical*: structural facts
 
 *(E2) Bell violations.* Observed correlations between spatially separated measurements violate Bell-type inequalities, ruling out local hidden-variable theories satisfying factorizability. Confirmed experimentally since Aspect's 1982 measurements and refined in loophole-free tests since 2015.
 
-*(E3) Finite boundary entropy.* The entropy of any bounded region of spacetime is finite and scales as the boundary area rather than the volume. This is the holographic bound — a theoretical bound rather than a direct observation — supported by black-hole thermodynamics and applied to the cosmological horizon.
+*(E3) Finite boundary entropy.* The entropy of any bounded region of spacetime is finite and bounded above by a quantity of order the boundary area rather than the volume. This is the holographic bound — a theoretical bound rather than a direct observation — supported by black-hole thermodynamics and applied to the cosmological horizon.
 
 *(E4) Spatial isotropy.* Observed physics is rotationally invariant; no spatial direction is preferred. Confirmed across observations from the CMB to laboratory tests of fundamental constants.
 
