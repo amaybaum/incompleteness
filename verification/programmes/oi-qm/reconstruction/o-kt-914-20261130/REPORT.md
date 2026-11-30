@@ -225,14 +225,14 @@ What I searched and what I found:
 - **`OIBridge/`.**
   - `ElementaryDrivability` occurs only in `KInfFoundations`, `OrbitGeneration`, `OrbitNormalization` and `TransSeparation`.
   - The only drives the kernel constructs are `ball3Drive` and `omega4Drive`. There is no drive in `d > 4`, and no drive-level boundary transitivity in any `d ≥ 4`. `boundaryTransitive_ball4` is stated for all of `isom4`.
-- **`verification/lean/`.** Only `ktrans_sep1_probe.py`, which concerns `omega4` alone and checks a drive on the 4-ball whose `J` fixes `e₄`.
-- **Other `verification/` records.** `audits/foundations/kinf-seams-audit.md` and the ROADMAP's K∞ entry state that no theorem derives transitivity from `ElementaryDrivability` on a general body. Neither discusses `d > 4`.
+- **`verification/lean/`.** `ktrans_sep1_probe.py`, which concerns `omega4` alone and checks a drive on the 4-ball whose `J` fixes `e₄`; also `kinf2_foundations_probe.py`, `edge_rigidity_probe.py` and `bohr_frequency_probe.py`, none of which constructs a drive in `d ≥ 4`.
+- **Other `verification/` records.** `audits/foundations/kinf-seams-audit.md` and the ROADMAP's K∞ entry state that no theorem derives transitivity from `ElementaryDrivability` on a general body. Neither discusses `d > 4`. The round records `round-ktrans-sep-1-omega4/` and `round-ktrans-sep-2-omega4/` and the kinf-1 and kinf-2 round records were also read. The KTRANS-SEP-1 preregistration records that the kernel has no `ElementaryDrivability (eball 4)` theorem, and its `eball 4` countercontrol CX1 is a finite exact check of drive fields, not a transitivity result. None covers `d > 4` or Drive ∧ Trans in `d ≥ 4`.
 - **`papers/` and `book/`.** No text on `ElementaryDrivability` or K∞-Drive.
 - **#914, body and all 110 comments.** Comment 6563412926 (2026-11-01) lists P-12, "Drive ⇏ Trans; Ω₄", at `TransSeparation:517`. It also lists O-KT, "K∞-Trans as a dimension seam (T-DRIVE3)", graded "CJ (sketch, re-checked on paper)". The sketch's text is not on GitHub or `main`. Nothing in #914 addresses `d > 4`, strictly convex bodies in `d > 4`, or Drive ∧ Trans in `d ≥ 4`.
 
-**Result.** Nothing was found for D3 at `d > 4`, D3′ at `d > 4` or D6. Within this scope they are new, at paper level.
+**Result.** Nothing was found for D3 at `d > 4`, D3′ at `d > 4` or D6. "New" below means only "not found in the searched record", at paper level.
 
-D1 and D2 are not called new. A T-DRIVE3 sketch at grade CJ is recorded in #914, and because its text is not on GitHub or `main`, any overlap with D1 and D2 cannot be judged.
+A T-DRIVE3 sketch at grade CJ is recorded in #914, and the plan's Step 0 places T-DRIVE3's statement in an off-repository planning record. Neither text is on GitHub or `main`, so both lie outside the searched record and may overlap with any result here, including D3 at `d > 4`, D3′ at `d > 4` and D6. D1 and D2 are not called new.
 
 **Contribution.**
 
