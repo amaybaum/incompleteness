@@ -1,4 +1,4 @@
-# A5-PHYS (#1049): evidence review, revision r2.1
+# A5-PHYS (#1049): evidence review, revision r3
 
 **Standing: WIP / UNVERIFIED. Planning record.** Source reading by read-only `git` at the base. No
 computation, Lean, manuscript edit, premise change or GitHub write. States no new result.
@@ -10,6 +10,7 @@ computation, Lean, manuscript edit, premise change or GitHub write. States no ne
 - **Revision r2.** Answers the delta re-review of r1 at `5c1bca4f`: §0 (posting time), §3 (use
   column), §4 (F3, F4), §7 item 1, §8 (r1 row), §9 (Q-O9; Q-O3 updated).
 - **Revision r2.1.** Applies the acceptance nit of r2 at `e630b736` to Q-O9 (§9).
+- **Revision r3.** Records the owner's Q-O9 ruling (§9) and its trace (§8).
 
 ## 0. Authorization (§A.42 item 7)
 
@@ -157,6 +158,7 @@ Rerun with "quasigroup", "medial" and "Toyoda" before any novelty claim.
 | `research/p8-914-20261130` at `91165c7bbc90c325ad84bda8b15dec668f5c9b05`; `research/recform-914-20261130` at `9ee5726e9b95e5ba29d104c961fdc88d27c4a7ba`; `research/recform2-914-20261130` at `6796a9c360996a577eae4396797f90a84dc192f2` | rows I-21 to I-23 | support off `main` for those rows only; they enter no verdict unless the records are on `main` before this unit's result lands, and are otherwise reported as provenance |
 | #914 comment 7278145390 (row T7) | §7 item 1, PLAN §9 (H-NR) | provenance: the origin of the term and an expected finding; W1f's definition rests on A5-LA B0.2 and LINAFF S0 on `main` |
 | #914 comments 7280802292, 7280723092; #1049 comment 7280804235 | §0 | provenance: authorization and owner direction, quoted with author and time |
+| #1049 comment 7282173659 | §9 Q-O9, PLAN §4 | provenance: owner ruling on M, quoted with author and time |
 | r0 at `fe6008b2`, r1 at `5c1bca4f` and their reviews | revision notes | provenance only |
 | Issues #1049, #1169, #914, #1059 | accountable Issue, overlap | provenance |
 | §4 field anchors, §5 literature | PM readings, anchors | external [O] |
@@ -174,10 +176,12 @@ No planned verdict rests on support off `main` once rows I-21 to I-23 are treate
 - **Q-O7.** Owner rulings Q1, Q2 are assumed to apply; K6 uses non-affine pair-alphabet relabellings,
   which Q2 does not address.
 - **Q-O8.** Writer, reviewers, resource limits and covering work package for execution.
-- **Q-O9.** Should M hold the observational content of I-8 to I-11 (for example, an emergent wave
-  equation and gauge output at the observer level, as observed) rather than their statements for
-  linear rules? Consequence: a nonlinear rule (W4, X1) could then preserve M by deriving that
-  content at O-lift, so D3 would become reachable for genuinely nonlinear classes. Under M as fixed
-  (PLAN §4), outcome 2 is reachable only through W1f and is then reported as "A5 up to the choice
-  of origin", so the owner's outcome 2 can never select a weaker class genuinely different from A5.
-  Not adopted; posed for the owner before execution.
+- **Q-O9 (resolved).** Owner `amaybaum`, ruling given 2026-11-30T14:48:35Z and confirmed 2026-11-30T14:55:26Z, recorded at #1049 comment 7282173659 (posted 2026-11-30T14:56:32Z), verbatim: "Q-O9 ruling: preserve
+  the observed content, not necessarily the linear-rule formulation. Requiring every alternative to
+  preserve results specifically as linear-rule statements would privilege A5 in advance. Instead:
+  Preserve independently established observational and empirical content. Require alternative
+  dynamics to reproduce the relevant explanatory consequences. Preserve existing mathematical
+  theorems as conditional statements under their original hypotheses, without requiring
+  alternatives to satisfy those hypotheses. The investigation must remain open to replacing A5 if a
+  physically better justified alternative emerges." Implemented in PLAN §4 (M and checks (h1)–(h3)),
+  §5 and §9.
