@@ -1,10 +1,11 @@
-# OI-QM-APPROX-1: evidence review for the next unit (2026-11-30), revision 1
+# OI-QM-APPROX-1: evidence review for the next unit (2026-11-30), revision 2
 
 Evidence review written before any argument of the next #1216 unit. It records what `main` holds
 toward Levels A and B, every open obligation recorded in the approximation records, their order by
 logical dependence, the obligation chosen, and the novelty and literature searches. It contains no
-derivation and no computation. Revision 1 applies the independent plan review of r0 (verdict
-REVISE, R1–R9 and nits 1–7); the item map is `RESPONSE.md`.
+derivation and no computation. Revision 2 applies the re-review of revision 1 (REVISE, minor);
+revision 1 applied the independent plan review of r0 (verdict REVISE, R1–R9 and nits 1–7). The
+item map is `RESPONSE.md`.
 
 - **Accountable Issue:** #1216 (OI-QM-APPROX-1), programme #1169.
 - **Authorization:** owner `amaybaum`, 2026-11-30, recorded at #1216 comment 7272838097 (posted
@@ -204,8 +205,9 @@ Reasons:
 - **Why not #945, O5, O6.** Owned elsewhere or outside the #1216 boundaries ("Do not duplicate
   #945's repair work"; O5/O6 are #1169/#1211).
 
-**Owner confirmation.** The owner (`amaybaum`, 2026-11-30, in the coordinating conversation)
-confirmed O1 for SD-1, "as already authorized". UN1-a stays open and deferred.
+**Owner confirmation.** The owner (`amaybaum`) confirmed O1 for SD-1, "as already authorized"
+(2026-11-30, coordinating conversation; a GitHub record is cited when the record lands). UN1-a
+stays open and deferred.
 
 ***
 
@@ -249,7 +251,7 @@ the statement named.
 | N. Johnston, D. W. Kribs, V. I. Paulsen, "Computing stabilized norms for quantum operations via the theory of completely bounded maps", QIC 9 (2009), arXiv:0711.3636 | Smith's stabilization: for φ: M_n → M_k, ‖φ‖_cb = ‖id_k ⊗ φ‖ |
 | V. I. Paulsen, *Completely Bounded Maps and Operator Algebras*, Cambridge Studies in Advanced Mathematics 78 (2002) | standard reference for completely bounded maps |
 | B. Regula, R. Takagi, M. Gu, "Operational applications of the diamond norm and related measures in quantifying the non-physicality of quantum maps", Quantum 5, 522 (2021), arXiv:2102.07773 | measures of the non-physicality of linear maps |
-| J. Jiang, K. Wang, X. Wang, "Physical implementability of linear maps and its application in error mitigation", Quantum (2021), arXiv:2012.10959 | the physical-implementability measure of a linear map |
+| J. Jiang, K. Wang, X. Wang, "Physical implementability of linear maps and its application in error mitigation", Quantum 5, 600 (2021), arXiv:2012.10959 (journal reference verified against the arXiv record) | the physical-implementability measure of a linear map |
 | G. Chiribella, G. M. D'Ariano, P. Perinotti, "Informational derivation of quantum theory", Phys. Rev. A 84, 012311 (2011), arXiv:1011.6451 | an exact axiomatic reconstruction; the search found no robustness or approximate-axiom result attached to it |
 
 Two records returned by the search (arXiv:2506.09631 and arXiv:2602.17748) could not be verified
@@ -279,6 +281,7 @@ and "stability of complete positivity" before any closure attempt.
    owner.
 4. The owner's direction reads UN-1 as part of the base from which to resume. O1 and UN1-a are both
    roots with dependents (§3.1); the choice between them rests partly on a physical-selection
-   judgement (§3.2). The owner confirmed O1 for SD-1 (`amaybaum`, 2026-11-30, in the coordinating
-   conversation, "as already authorized"); UN1-a stays open and deferred.
+   judgement (§3.2). The owner (`amaybaum`) confirmed O1 for SD-1, "as already authorized"
+   (2026-11-30, coordinating conversation; a GitHub record is cited when the record lands); UN1-a
+   stays open and deferred.
 5. Record files cite AGENTS.md §A.50–§A.52, which are on `main`; no conflict.

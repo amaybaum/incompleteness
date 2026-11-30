@@ -1,12 +1,13 @@
 # OI-QM-APPROX-1, SD-1: dimension dependence of soundness from V ∧ I
 
-Plan, revision 1, written before any argument of this unit. Status of every question here:
+Plan, revision 2, written before any argument of this unit. Status of every question here:
 **open**. The plan is recorded, not frozen (§A.50 item 5); it takes effect only after independent
-plan acceptance. Revision 1 applies the independent plan review of r0 (REVISE); the item map is
-`RESPONSE.md`.
+plan acceptance. Revision 2 applies the re-review of revision 1 (REVISE, minor); revision 1
+applied the independent plan review of r0 (REVISE). The item map is `RESPONSE.md`.
 
-- **Owner confirmation:** O1 for SD-1 confirmed by the owner (`amaybaum`, 2026-11-30, in the
-  coordinating conversation), "as already authorized". UN1-a stays open and deferred.
+- **Owner confirmation:** O1 for SD-1 confirmed by the owner (`amaybaum`), "as already
+  authorized" (2026-11-30, coordinating conversation; a GitHub record is cited when the record
+  lands). UN1-a stays open and deferred.
 - **Accountable home:** #1216 (OI-QM-APPROX-1), programme #1169. Open node O1 of unit 2
   (`../unit2/REPORT-r3.md` §8: "Optimal dimension dependence of the soundness constant (upper
   N(m+1)δ, lower of order δ)"). Record directory `soundness-dimension-20261130/`, branch
@@ -104,18 +105,22 @@ is generated from what is derived, only over green controls (§4), and names the
 | --- | --- | --- |
 | D1 | S⁺(m) proved | "In the family induced trace norm, soundness from V ∧ I is dimension-free at outcome bound m: dist_Q(F) ≤ c_m·δ for δ ≤ δ_m", with c_m, δ_m, the level set, the rules used and the theory class |
 | D2 | S⁻(m) by a construction meeting Q-S full | "In the family induced trace norm (hence also in the diamond norm), under the five δ-forms, soundness at outcome bound m is not uniform in the carrier dimension", with the growth rate in (d, n) obtained |
-| D3 | S⁺_full(m) proved, S⁺(m) not decided | "In the family induced trace norm, soundness is dimension-free at outcome bound m under the full conditions", with the same particulars as D1 |
+| D3 | S⁺_full(m) proved, S⁺(m) not proved | "In the family induced trace norm, soundness is dimension-free at outcome bound m under the full conditions; under V ∧ I alone it is [disproved, by a construction meeting V ∧ I only / open]", the bracket chosen by what is derived, with the same particulars as D1 |
 | DL | S⁺_L(m) proved (under V ∧ I or the full conditions, stated) | "In the family induced trace norm, soundness at outcome bound m is uniform in the level at each fixed d", with c(d, m), δ(d, m) and the hypothesis |
-| D4 | S⁻(m) by a construction meeting V ∧ I only | "In the family induced trace norm (hence also in the diamond norm), V and I alone do not give dimension-free soundness at outcome bound m; the full-condition question is open" |
-| D5 | a proved bound dist_Q(F) ≤ f(d, n, m)·δ for all δ ∈ (0, δ_*(d, n, m)], with f(d, n, m)/(d·n) → 0 as d·n → ∞ at fixed m, and f not shown bounded | "In the family induced trace norm, improved dimension dependence at outcome bound m; uniformity open", with f and δ_* |
+| D4 | S⁻(m) by a construction meeting V ∧ I only, and S⁺_full(m) not proved | "In the family induced trace norm (hence also in the diamond norm), V and I alone do not give dimension-free soundness at outcome bound m; the full-condition question is open" |
+| D5 | a proved bound dist_Q(F) ≤ f(d, n, m)·δ for all δ ∈ (0, δ_*(d, n, m)], with sup{f(d, n, m)/(d·n) : d·n ≥ M} → 0 as M → ∞ at fixed m (equivalently, f/(d·n) → 0 along every sequence of (d, n) with d·n → ∞), and f not shown bounded | "In the family induced trace norm, improved dimension dependence at outcome bound m; uniformity open", with f and δ_* |
 | D6 | none of the above | "Open at outcome bound m", with the gap stated as a named node |
 
 **Combining the per-m verdicts.** The work decides m = 1, then m = 2, then general m (§6). The
 record prints one verdict per decided m and, for each line, the set of m at which it holds. A line
 is stated "for every m ≥ 1" only when one proof or construction covers every m. No monotonicity
 in m is assumed. Every m not decided prints D6. Any proved result not selected by the first match
-at its m is recorded beside the verdict and does not change it. D1 and D2 cannot both hold at one
-m; if both appear to, the unit stops and reports the contradiction.
+at its m is recorded beside the verdict and does not change it. The following pairs cannot both
+hold at one m; if one appears to, the unit stops and reports the contradiction:
+- S⁺(m) proved and an S⁻(m) construction (D1 against D2 or D4);
+- S⁺_full(m) proved and a construction meeting Q-S full;
+- S⁺_L(m) proved under a hypothesis and a construction meeting that hypothesis whose distance
+  ratio grows in n at some fixed d.
 
 ## 4. Controls and sanity checks
 
@@ -125,7 +130,7 @@ m; if both appear to, the unit stops and reports the contradiction.
 | --- | --- | --- |
 | C0a | Theorem 2's chain as written in unit 2 (through N2) reproduces ε_s = δ(4N(m+1)+3) under δ(N(m+1)+1) < 1; at d = 2, m = 2 on the system, η = 7δ and ε_s^{sys} = 28δ (`../unit2/REPORT-r3.md` §3.4) | reproduced symbol by symbol |
 | C0b | Unit 3's statement that soundness is η-independent is unchanged; no hypothesis of Theorems 3η, 4η is altered | unchanged |
-| C0c | No hypothesis or constant of the converse results (unit 2 Lemma 7 and Theorem 8, unit 3 Corollary 7c, Lemma 7η and Theorem 8η, Theorems G and U, Theorem D) is used or changed | unchanged |
+| C0c | No hypothesis or constant of the converse results (unit 2 Lemma 7 and Theorem 8, unit 3 Corollary 7c, Lemma 7η and Theorem 8η, Theorems G and U, Theorem D) is used or changed; these results are ruled out as proof steps for S⁺, S⁺_full and S⁺_L, whose hypotheses do not include M_C | unchanged |
 | K2 | Rescaled QM T_s (unit 3 D1, partially verified): I holds exactly, V with δ = s, dist_Q = s; T_s lies in class(η) with η_r ≤ s(1+s), not in the `FiniteOperationalTheory` class of Q-S | ratio 1: a rule-free S⁺ constant is at least 1; T_s is not a witness for S⁻ |
 | K3 | Countercontrol for arguments that do not use I_δ: T_dec (unit 2 Theorem 5) satisfies V, U, C and L exactly, θ_n is available at level n, and θ_n has positive distance from the quantum instruments at level n (unit 2 §4.1), while I_δ fails for δ < 1/2 | an argument whose steps hold for T_dec would give dist_Q(θ_n) = 0 and is rejected; every S⁺ proof identifies its use of I_δ |
 | CC-T1 | Hypothesis loading: "every available family is within δ of a quantum instrument" gives S⁺ with c = 1 trivially; the (M3)/Q0 test (no reference to the quantum instrument set) is applied to every hypothesis an S⁺ proof uses | the loaded hypothesis is rejected; V_δ, I_δ, L_δ, U_δ, C_δ pass |
@@ -168,7 +173,8 @@ as conditional on it. This covers N1–N5, T_dec, T_s and Theorem 2's chain, inc
 2. Over class(η), V ∧ I alone admit no constant below 1 (K2); for the `FiniteOperationalTheory`
    class of Q-S no lower bound on c_m is fixed in advance.
 3. S⁺(m) implies S⁺_full(m) and S⁺_L(m); D1 excludes D2 at the same m.
-4. An S⁻ result in the induced norm transfers to the diamond norm; an S⁺ result does not (§1).
+4. An S⁻ result in the induced norm transfers to the diamond norm; an S⁺ result is not shown to
+   transfer (§1).
 5. Under the M_C hypothesis, map-level soundness is already dimension-free (Lemma 7); Q-S concerns
    V ∧ I only.
 6. The converse records are unchanged whatever the outcome (C0c).
