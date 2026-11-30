@@ -1,8 +1,8 @@
-# #1556 STRING-2: native confinement and emergent effective strings (plan, rev1)
+# #1556 STRING-2: native confinement and emergent effective strings (plan, rev2)
 
 ## Status
 
-- **Stage.** Plan for independent non-author plan review. Rev1 answers the review of rev0 at `9867c03e` (verdict REVISE). No argument has been made and no computation has been run. Execution and any premise adoption need separate owner approval.
+- **Stage.** Plan for independent non-author plan review. Rev1 answers the review of rev0 at `9867c03e` (verdict REVISE); rev2 answers the delta check of rev1 at `ca137f10` (verdict REVISE). No argument has been made and no computation has been run. Execution and any premise adoption need separate owner approval.
 - **Authorization.** Planning only. Owner `amaybaum`, decision of 2026-11-30T15:08:10Z, recorded at #1556 comment 7282546438 and #914 comment 7282543616; quoted in EVIDENCE §0:
 
   > STRING-2: Build on OI-STRING and distinguish native confinement from emergent effective strings.
@@ -15,7 +15,7 @@
 - **Pins.**
   - `main` at `dac20314b45e5470e736f2ffa21fc9207cc31bb3`; `Main:n`, `SM:n`, `GR:n` are lines there.
   - OI-STRING report at `c21bc3c3` on `research/oi-string-tmax-1556-20261130` (REPORT.md, under independent result review).
-  - A5-PHYS plan r3.3 at `45cea5c4` and its report at `c36d498a` on `research/a5-phys-1049-20261130` (report under independent result review).
+  - A5-PHYS plan r3.3 at `45cea5c4` and its report, revision 1.1, at `5990f8fa` on `research/a5-phys-1049-20261130` (report under independent result review).
 - **Home.** Directory `verification/audits/foundations/string2-1556-20261130/`, beside `oi-string-bridge-1556-20261125/` and `oi-string-tmax-1556-20261130/`. Branch `research/string2-1556-20261130`. Guiding draft PR: to be opened (§A.43). Labels E, O and X refer to EVIDENCE.md; KS labels are this plan's controls (§5).
 - **Scope.** Paper-only: source reading and hand derivation. Excluded: computation, Lean, manuscript, ledger or registry edits, adoption of any premise, CI dispatch, freeze and merge. Execution needs a lane under the owner's execution cap (EVIDENCE §0).
 - **Proportionality.** The unit reuses OI-STRING's definitions, controls and verdicts, and A5-PHYS's candidate classes and must-preserve set, rather than defining new ones.
@@ -49,24 +49,24 @@
 **D6. Stability (ST).**
 - **ST1 (invariance).** The excitation is defined by a stated condition on (x(t−1), x(t)), proved to be preserved for every t ≥ 0. A finite-horizon observation does not meet ST1.
 - **P_min.** The minimal perturbation class, fixed now: changing one site of N_r(γ_0) by one representative unit, or one site at ℓ1-distance ≥ 3 from N_r(γ_0) by one unit, at t = 0. Disclosure: for Q, a one-unit change of a boundary-layer site already at c ± 1 reaches c ± 2, which is past MQ1's threshold (KS5(e)); P_min therefore probes the threshold itself.
-- **ST2 (robustness).** For every perturbation in P_min, the perturbed configuration stays in the excitation's class, or its deviation stays confined to some tube family N_{r}(γ′_t) for all t ≥ 0. A perturbation for which neither holds is named, and the excitation is labelled FRAGILE.
+- **ST2 (robustness).** For every perturbation in P_min, with x′ the perturbed history and Δ′(t) its support measured from the background, one of the following holds for every t ≥ 0: x′ stays in the excitation's class; or Δ′(t) ⊆ N_r(γ′_t) ∪ B(t) for some tube family γ′_t and some set B(t) of ℓ∞-diameter at most 2r + 3 (the perturbation stays bounded beside the excitation). A perturbation for which neither holds is named, and the excitation is labelled FRAGILE.
 - **Two-unit diagnostic (mandatory, reported, not part of ST2).** The same test with a change of two units. Its outcome is reported beside ST2 and does not change the label.
 
 **D7. Dynamics (DY).**
 - **DY1 (longitudinal).** Some datum in the class has content that moves along γ_t with nonzero velocity, shown by an exact solution or a derived equation.
-- **DY2 (transverse).** Some datum in the class is confined to a tube family (D4) for which, at some t, γ_t is displaced from γ_0 by at least 2r + 1 at some point.
-- **RIGID.** The negation of DY2 at the stated r: no datum in the class has such a family.
+- **DY2 (transverse).** Some datum in the class is confined to a tube family (D4) for which, at some t and some position s along the axis whose transverse fibre meets Δ(t), |f_t(s) − f_0(s)| ≥ 2r + 1. A displacement only where Δ(t) is empty does not count.
+- **RIGID.** The negation of DY2 at the stated r: no datum in the class has such a family. For data confined to the fixed tube N_r(γ_0) this holds, since a fibre meeting Δ(t) meets both N_r(γ_0) and N_r(γ_t), so |f_t(s) − f_0(s)| ≤ 2r.
 - **DY3 (own equation).** An evolution law for the excitation's own degrees of freedom (its content along γ_t and, where DY2 holds, f_t) is derived from the rule, not posited.
 
 The physical reason for DY2 is fixed now: a string's degrees of freedom include its transverse displacement, so a line excitation pinned by its initial data is a wire, not a string.
 
-**D8. Physically meaningful string-like excitation.** SL, ST1, ST2 without FRAGILE, DY1, DY2 and DY3, all derived at paper level from the candidate's own rule, with the preserved results of §2 intact. At L0 this is a **native string**. Control KS12 shows that these requirements can be met by an exact system; its failure voids D8.
+**D8. Physically meaningful string-like excitation.** SL, ST1, ST2 without FRAGILE, DY1, DY2 and DY3, all derived at paper level from the candidate's own rule, with the preserved results of §2 intact. At L0 this is a **native string**. Control KS12 shows that SL, ST1, DY1, DY2 and DY3 can be met together by an exact system; it does not cover ST2. Its failure voids D8.
 
 **D9. Emergent effective string (L1 or L2).** For a named description Π: a feature of Π(history) that satisfies the analogues of SL, ST1, ST2 and DY1–DY3 for Π's own variables over a stated window, while the underlying L0 deviation is not natively confined. If the L0 deviation is also confined, the object is native and the L2 feature is its description. An object whose definition makes its L0 deviation non-local at t = 0 (C2) is L2 by construction.
 
 **D10. Separator (native versus emergent), fixed in advance.** Exterior independence XT: for a candidate confined to a tube family, and every finite region V at ℓ1-distance ≥ 2 from N_r(γ_t), the L0 content of V at time t equals the background's, for every t.
 - Native confinement implies XT.
-- For E1 with α a unit, d = 3, γ the a_3-axis and data of class (X) in Tube_r, XT fails at some t ≤ 2r + 4 (Theorem 1 holds for every d ≥ 1). This is read from OI-STRING Theorem 1, step (4): e_t ≥ t − r − 2 for t ≥ m, with m ≤ r + 2, so a site with |a_1| ≥ r + 2 carries the deviation by t = 2r + 4. It is subject to the report's acceptance (§4).
+- **Fixed tubes only.** For E1 with α a unit, d = 3, the fixed tube about γ_0 the a_3-axis (γ_t = γ_0) and data of class (X) in Tube_r, XT fails at some t ≤ 2r + 4 (Theorem 1 holds for every d ≥ 1). Theorem 1 concerns the fixed slab |a_1| ≤ r and does not decide confinement to a moving family (node N-MOVE, §2). This is read from OI-STRING Theorem 1, step (4): e_t ≥ t − r − 2 for t ≥ m, with m ≤ r + 2, so a site with |a_1| ≥ r + 2 carries the deviation by t = 2r + 4. It is subject to the report's acceptance (§4).
 - **L1 consequence.** For class (F) data only: OI-STRING's cell N2 × Π-V (TRANSFERS) gives supp δ_V(2r + 3) ⊄ Tube_r for V ⊇ D + (2r + 3)·oct. For class (X) the L1 consequence is UNDETERMINED.
 - Only the direction L0 ⇒ L1 is used; the converse is not assumed (§A.34).
 
@@ -76,18 +76,20 @@ The physical reason for DY2 is fixed now: a string's degrees of freedom include 
 
 | Id | Result | Support layer | Use |
 |---|---|---|---|
-| P1 | The confinement obstruction: REPORT-r3 §5.2 (EVIDENCE E2), with OI-STRING's sharpening (EVIDENCE E8): exit from Tube_r at every t ≥ 2r + 3 for E1, α a unit, every d ≥ 1, class (X) ⊇ (P_{L_z}) ⊇ (F), on Z^d; T_max = 2r + 2 | Landed record: paper proof, one review, preserved. Sharpening: hand proof in OI-STRING's report, under review | Guard G |
+| P1 | The confinement obstruction: REPORT-r3 §5.2 (EVIDENCE E2), with OI-STRING's sharpening (EVIDENCE E8): exit from the fixed slab Tube_r at every t ≥ 2r + 3 for E1, α a unit, every d ≥ 1, class (X) ⊇ (P_{L_z}) ⊇ (F), on Z^d; T_max = 2r + 2. It concerns fixed tubes only | Landed record: paper proof, one review, preserved. Sharpening: hand proof in OI-STRING's report, under review | Guard G |
 | P2 | Coupling-graph causal cone, Main:370 | Paper; kernel for the pointwise step | Any excitation moves at most one site per tick |
 | P3 | M-1, M-8, M-10, M-11 of A5-PHYS (EVIDENCE §4), as observed content at the observer level | As A5-PHYS states each | Costs. Per-member M-8 status is read from A5-PHYS's report, a gap until it lands (EVIDENCE X4); otherwise P3 costs are reported "not assessed" |
 | P4 | Ledger (vi), spatial isotropy (an empirical input of the reconstruction) | Empirical input | Bears on any mechanism whose excitations exist only along lattice axes |
 | P5 | DELIVER-1 Theorem 2.2; UNIV-1 Lemma 2.2, Proposition 1.4; MEAS-Q MQ1, MQ2 (EVIDENCE §3) | [W], [EC], as each record states | Known answers (controls); not re-argued |
 | P6 | SM:835, the stated absence of GUT-chain cosmic strings | Manuscript statement | Bears on C2 only |
 
-**Guard G (the obstruction is not contradicted).** For each candidate statement the report lists P1's hypotheses (rule E1, α a unit; data class; tube; setting) and names the hypothesis the statement lies outside of: linearity (rule outside 𝓛), level (an L1 or L2 object), or data class not covered.
+**Guard G (the obstruction is not contradicted).** For each candidate statement the report lists P1's hypotheses (rule E1, α a unit; data class; fixed tube, γ_t = γ_0; setting) and names the hypothesis the statement lies outside of: linearity (rule outside 𝓛), level (an L1 or L2 object), data class not covered, or a moving tube family.
 - A candidate whose L0 statement falls inside P1's scope is **REJECTED(P1)**.
 - **GUARD-CONFLICT** is reserved for a statement that asserts a contradiction of P1, with or without a datum. It goes to the owner, to be adjudicated under OI-STRING's rules and not here, and the candidate stops.
 
-**What the guard allows.** A mechanism may circumvent P1's hypotheses: a rule outside 𝓛, an L2 object, or a data class P1 does not cover. Circumventing a hypothesis is stated as that, not as a weakness of P1. P1 is never restated as a no-go beyond its scope (Code Review Rules, "Bridge and no-go scope").
+**Node N-MOVE.** Confinement of E1 data (α a unit, d ≥ 2) to a moving tube family (D4) is not decided by P1. OI-STRING's K5 (d = 1, x(t) = δ_t) is an E1 solution confined to a moving family. N-MOVE is UNDETERMINED unless proved separately in the report, with its own derivation and the guard line "moving tube family".
+
+**What the guard allows.** A mechanism may circumvent P1's hypotheses: a rule outside 𝓛, an L2 object, a data class P1 does not cover, or a moving tube family. Circumventing a hypothesis is stated as that, not as a weakness of P1. P1 is never restated as a no-go beyond its scope (Code Review Rules, "Bridge and no-go scope").
 
 ## 3. Candidate mechanisms
 
@@ -106,14 +108,14 @@ Plan-time levels are in EVIDENCE O7 and are re-assessed in the report. Producing
 ### C1. Stable collective excitations (linear and affine dynamics)
 
 - **Physical premise.** Many coupled disturbances can form a pattern whose parts sustain one another, so that the pattern keeps its shape as a unit while it propagates.
-- **L0, closed under B1.** For members in 𝓛, and for W1 members whose linear part is in 𝓛 (deviations obey the linear part, A5-LA D2, control KS4): REJECTED(P1), subject to the acceptance of OI-STRING's report.
+- **L0, fixed tubes closed under B1.** For members in 𝓛, and for W1 members whose linear part is in 𝓛 (deviations obey the linear part, A5-LA D2, control KS4), confinement to a fixed tube is REJECTED(P1), subject to the acceptance of OI-STRING's report. Confinement to a moving family is node N-MOVE (§2).
 - **Formal reading at L2.** Under W3 (a linear lift): a solution of the observer-level linear wave equation whose energy fraction in N_r(γ) stays at least one half for a time growing faster than K·r, with K = 4 fixed now.
 - **Named hypotheses.** H-bridge of A5-PHYS (the lift is the leading-order description; SM:232 states the map is not proved).
 - **Status.** No posit is added.
 - **Stability and dynamics to derive.** Transverse localization in the stated energy-fraction sense, with ST and DY.
 - **Distinguishing consequence.** Finite energy per unit length in a homogeneous linear medium.
 - **Rejection criterion.** Rejected if every transversely localized solution in the stated sense either has infinite energy per transverse slice or loses its energy fraction within a time ≤ K·r. This is decided by a cited [background] result on the homogeneous linear wave equation, checked before use.
-- **Cost.** The scalar members of W0 have an unstable integer lift at d ≥ 2 (A5-PHYS report §5.1); this is reported as a P3 cost under X4.
+- **Cost.** Under H-bridge with (L0)–(L3) and (T), every scalar-coupled linear or affine member, offsets included, has a leading-order lift that is unstable or not massless, or admits none at d ≥ 2 (A5-PHYS report §5.1); this is reported as a P3 cost under X4a.
 
 ### C2. Topological defects and conserved winding (L2 by construction)
 
@@ -201,10 +203,10 @@ OI-STRING's report at `c21bc3c3` gives: A-C2 CONFIRMED; T-EXACT(2r + 2) for E1, 
 | **KS2** | OI-STRING K2: time-reversed point source, T0 = r | Stays through t = 2r + 2, exits at 2r + 3: a long stay that is not confinement | D3 |
 | **KS3** | OI-STRING K3: d = 2, q = 7, α = 0 | Confined with period 4 in every tube containing D, outside 𝓛, decoupled: DY1 fails and M-8 fails; not a string | D7, D8 |
 | **KS4** | S1 of SM:240 (W1) | By hand on one pair of solutions: their difference solves the linear part x_i(t+1) = x_{i−1}(t) + x_{i+1}(t) − x_i(t−1) mod 5 | C1 (affine reduction) |
-| **KS5** | The rounded rules (P5) | (a) U₂, data whose cl₂(A_0) is a box tube N_r(γ) on a parity-uniform background: confined for all t ∈ Z (DELIVER-1 Theorem 2.2, Lemma 2.3(a)); RIGID, since any family displaced by 2r + 1 would leave the box. (b) Q, background c = 2^15, UNIV-1's W1 signal on Ze_1 over its line background (a period-6 oscillation on the line): measured from c, Δ(t) lies on the line; the signal moves along it by 2 sites per 6 ticks (DY1); no transverse motion exhibited [EC E1]. (c) Q, finite segments: a finite W1 segment leaves the line sector; a finite W2 segment is frozen (DY1 fails) [EC E6a, E6]. (d) Q, vacuum c = 0: a seed grows at the light-cone speed, not confined [EC C1, C2]. (e) MQ1 converse, by hand: a background site with x(t−1) = c and one neighbour at c + 2 has neighbour sum 6c + 2 and ⌊(6c + 3)/3⌋ − c = c + 1 ≠ c (perturbed); with the neighbour at c + 1, ⌊(6c + 2)/3⌋ − c = c (not perturbed) | C3; H-BG; P_min |
+| **KS5** | The rounded rules (P5) | (a) U₂, data whose cl₂(A_0) is a box tube N_r(γ_0) on a parity-uniform background: confined to N_r(γ_0) for all t ∈ Z (DELIVER-1 Theorem 2.2, Lemma 2.3(a)); RIGID, since at any s whose fibre meets Δ(t), |f_t(s) − f_0(s)| ≤ 2r (D7). (b) Q, background c = 2^15, UNIV-1's W1 signal on Ze_1 over its line background (a period-6 oscillation on the line): measured from c, Δ(t) lies on the line; the signal moves along it by 2 sites per 6 ticks (DY1); no transverse motion exhibited [EC E1]. (c) Q, finite segments: a finite W1 segment leaves the line sector; a finite W2 segment is frozen (DY1 fails) [EC E6a, E6]. (d) Q, vacuum c = 0: a seed grows at the light-cone speed, not confined [EC C1, C2]. (e) MQ1 converse, by hand: a background site with x(t−1) = c and one neighbour at c + 2 has neighbour sum 6c + 2 and ⌊(6c + 3)/3⌋ − c = c + 1 ≠ c (perturbed); with the neighbour at c + 1, ⌊(6c + 2)/3⌋ − c = c (not perturbed) | C3; H-BG; P_min |
 | **KS10** | H-PH winding, q = 8 | Plaquette values 0, 2, 4, 6 in order: differences 2, 2, 2, 2, winding +1. Under k ↦ 3k: values 0, 6, 4, 2, differences −2 each, winding −1. Values 0, 4, 0, 4: differences of exactly q/2, whose representative depends on the half-open convention; such links are excluded outside N_r(γ) by A | C2 |
 | **KS11** | OI-STRING K1 at d = 3, γ the a_3-axis, V = {(r + 2)e_1} (ℓ1-distance 2 from N_r(γ)) | The coefficient of x(r + 3) at (r + 2)e_1 is α^{r+2}, a unit: XT fails at t = r + 3 ≤ 2r + 4 | D10, C4 |
-| **KS12** (positive control for D8) | The Margolus billiard-ball block rule on Z², as implemented by `bbm_step` in UNIV-1's checks on `main`, judged relative to its own postulates (a partitioned block rule, not of the second-order form and not an A5-PHYS member); empty background; particles at (4, 4 + 4k) for every k ∈ Z at t = 0 | Each particle is alone in its block at every tick and moves by (+1, +1) per tick [EC F1, the single glider]. The configuration at t is the row {(4 + t, 4 + t + 4k)}. With γ_t the line a_1 = 4 + t and r = 2: SL at every t (gaps of 4 ≤ 5, unbounded); ST1 (the class "one particle per block, all in the same block position, spaced 4 along one row, empty elsewhere" is invariant, by the one-particle block move); DY1 (every particle moves along γ_t at speed 1); DY2 (γ_5 is displaced by 5 = 2r + 1); DY3 (x_k(t) = x_k(0) + t(1, 1)). ST2 is not part of the known answer and is reported as found | D8 |
+| **KS12** (positive control for D8) | The Margolus billiard-ball block rule on Z², as implemented by `bbm_step` in UNIV-1's checks on `main`, judged relative to its own postulates (a partitioned block rule, not of the second-order form and not an A5-PHYS member); empty background; particles at (4, 4 + 4k) for every k ∈ Z at t = 0 | Each particle is alone in its block at every tick and moves by (+1, +1) per tick [EC F1, the single glider]. The configuration at t is the row {(4 + t, 4 + t + 4k)}. With γ_t the line a_1 = 4 + t and r = 2: SL at every t (gaps of 4 ≤ 5, unbounded); ST1 (the class "one particle per block of the current partition, each at the corner of its block with both coordinates ≡ t mod 2, spaced 4 along one row, empty elsewhere" is invariant, by the one-particle block move; the partition alternates with the parity of t); DY1 (every particle moves along γ_t at speed 1); DY2 (γ_5 is displaced by 5 = 2r + 1 at every s, and Δ(5) meets the fibres at s = 9 + 4k); DY3 (x_k(t) = x_k(0) + t(1, 1)). ST2 is not part of the known answer and is reported as found | D8 |
 
 **Effect of a failed control.**
 - KS1, KS2 or KS11 voids the separator D10 and every native/emergent label (unit outcome VOID).
@@ -283,13 +285,13 @@ A raised flag downgrades the label to CONFINED-NOT-STRING, REJECTED or UNDETERMI
   - Q has confined line signals with a derived longitudinal rule (UNIV-1 Lemma 2.2 [W]) and no exhibited transverse motion (UNIV-1, missing off-line transfer).
   - R_q's M-8 regime is disjoint from its confining sector (A5-PHYS report §5.4, under review).
 - **Expected.**
-  - C1: REJECTED(P1) at L0 under B1; REJECTED or UNDETERMINED at L2.
+  - C1: REJECTED(P1) at L0 for fixed tubes under B1; UNDETERMINED(N-MOVE) for moving families unless N-MOVE is proved; REJECTED or UNDETERMINED at L2.
   - C2: UNDETERMINED at ST1 (invariance of A under E1 or Q is not on record) unless Q2 is answered; at most EFFECTIVE-STRING.
   - C3: CONFINED-NOT-STRING (RIGID) for U₂. CONFINED-NOT-STRING or UNDETERMINED for Q, with possible P4 and regime costs.
   - C4: UNDETERMINED unless Q1 permits Π-C.
   - Expected unit outcome: U4 or U6.
 - **Reachability.**
-  - U2 is reachable only through C3, by DY2 for a Q or U₂ datum outside KS5(a)'s box-tube class. C1 is closed at L0 and C2 is L2 by construction.
+  - U2 is reachable through C3, by DY2 for a Q or U₂ datum outside KS5(a)'s box-tube class, or through C1 if N-MOVE is resolved by a moving E1 excitation that meets D8. C1 is closed at L0 for fixed tubes only; C2 is L2 by construction.
   - U3 is reachable through C2 or C4 at L2, under Q1 and Q2.
   - U5 needs every listed member rejected.
   - U0, U1, U4 and U6 are reachable as stated.
@@ -322,7 +324,9 @@ Not opened:
 
 A later stage may open them only after a STRING verdict and a separate owner decision.
 
-## 11. Owner questions
+## 11. Owner questions (folded into the execution-approval request)
+
+Q1–Q3 are put to the owner inside the request for execution approval, not as a separate round.
 
 - **Q1.** May execution use H-CG (Π-C, §3 C4) as a named investigative hypothesis, or is C4 restricted to Π-V, Π-L and Π-M?
 - **Q2.** May execution use H-PH (the U(1) reading of SM:811) as a named investigative hypothesis for C2 and C4, given that SM:809 leaves the readout under-determined?
