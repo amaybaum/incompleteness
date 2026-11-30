@@ -1436,7 +1436,19 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Setup.** The finite configuration spaces $\\mathcal{C}_V = ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Remark.** Lemma B.2.2 is the bijection–doubly-stochastic-m..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Theorem B.2.5 (CP-indivisibility).** *The P-indivisibility..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Proof.* The framework's $\\Phi_t$ are permutation dilations ..."
     },
     {
       "ok": true,
@@ -1824,19 +1836,19 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: ## C.6 Finiteness: is posit A1 too strong?..."
+      "predicate": "chapter line mirrored in FULL: ## C.6 Finiteness: does the framework assume a finite univer..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: A third foundational objection concerns the framework's fini..."
+      "predicate": "chapter line mirrored in FULL: A third foundational objection concerns finiteness: several ..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **The framework's response.** Posit A1 plays different roles..."
+      "predicate": "chapter line mirrored in FULL: **The framework's response.** The framework assumes neither ..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *In Chapter 1's foundational content.* Posit A1 is a mathema..."
+      "predicate": "chapter line mirrored in FULL: *In Chapter 1's foundational content.* Finiteness of the rep..."
     },
     {
       "ok": true,
@@ -1844,7 +1856,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: A referee who rejects posit A1 for the universe as a whole d..."
+      "predicate": "chapter line mirrored in FULL: A referee who denies that the universe as a whole is finite ..."
     },
     {
       "ok": true,
@@ -1856,11 +1868,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: A1 is therefore *compatible with* the standard QFT descripti..."
+      "predicate": "chapter line mirrored in FULL: The discrete substratum is therefore *compatible with* the s..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: A1 is therefore not just a mathematical convenience but a st..."
+      "predicate": "chapter line mirrored in FULL: Finiteness is therefore the stated scope of specific results..."
     },
     {
       "ok": true,
@@ -1884,6 +1896,14 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's reading is therefore that Bohmian mechanics ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: QBism therefore lacks the framework's substratum-emergent op..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Candidate biological comparisons.* The proposed operator an..."
     },
     {
@@ -1897,6 +1917,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *Step 3.* Dimensional analysis on $c$, $G$ and $\\epsilon$ gi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: - Classical-temperature matching → $\\hbar$ fixed in terms of..."
     },
     {
       "ok": true,
@@ -2060,6 +2084,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Configuration space.** The substratum has a configuration ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Lemma 1 (Finiteness).** *The observer's finite capacity fo..."
     },
     {
@@ -2076,7 +2104,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **Lemma 3 (Determinism and selected measure).** *$\\varphi$ i..."
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Lemma 3 (Determinism and selected measure).** *On a finite..."
     },
     {
       "ok": true,
@@ -2168,6 +2200,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Corollary (near-return).* *Let $\\mathcal{C}_V$ be finite wi..."
     },
     {
@@ -2189,10 +2225,6 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The witnessed readback gap gives conditional memory inside i..."
-    },
-    {
-      "ok": true,
-      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,
@@ -2229,6 +2261,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The first is internal and elementary. A finite reversible re..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The second route is the stochastic–quantum correspondence of..."
     },
     {
       "ok": true,
@@ -2352,6 +2388,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: What remains is the pair of views. Turn the deck face up and..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Played on this table, the paradox takes four sentences. The ..."
     },
     {
@@ -2376,7 +2416,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The framework's central object is a triple. $S$ is the set o..."
+      "predicate": "chapter line mirrored in FULL: The framework's central object is a triple...."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Configuration space.** The substratum has a configuration ..."
     },
     {
       "ok": true,
@@ -2385,6 +2429,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: On a finite alphabet and horizon, a supplied observer-level ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,
@@ -2424,7 +2472,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *(A1) Finiteness.* The configuration space $S$ is finite. Le..."
+      "predicate": "chapter line mirrored in FULL: **Structural assumptions.** The reconstruction restricts att..."
     },
     {
       "ok": true,
@@ -2432,7 +2480,15 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *(A4) Center independence.* The dynamics does not depend on ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *(A5) Linearity.* The wave equation governing $\\varphi$ is l..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The reconstruction theorem's claim is that, for a finite sub..."
     },
     {
       "ok": true,
@@ -2472,11 +2528,15 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **Reconstruction Theorem.** *Let E1–E7, M1-T and M1-B, and A..."
+      "predicate": "chapter line mirrored in FULL: **Reconstruction Theorem.** *Let $(S,\\varphi)$ be a finite s..."
     },
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The theorem's content is striking. From the empirical inputs..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Two scope remarks.** First, uniqueness is within the class..."
     },
     {
       "ok": true,
@@ -2488,7 +2548,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *(iii) Finite decoupled ancillary enlargement.* Adjoin a fin..."
+      "predicate": "chapter line mirrored in FULL: *(i) Hidden-state relabeling.* For a finite set of hidden co..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *(iii) Decoupled ancillary enlargement.* Adjoin a classical ..."
     },
     {
       "ok": true,
@@ -2668,6 +2732,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Level G4 is broader than generators (i) and (iii) of $\\mathc..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Level G4 compares systems at a specified interface by their ..."
     },
     {
@@ -2793,6 +2861,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework's programme relative to Worrall is to specify ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework disagrees with Hofstadter on a specific point...."
     },
     {
       "ok": true,
@@ -2964,6 +3036,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The Class B split is, in honest summary: one prediction is s..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Finite classical realizability of quantum processes.* For a..."
     },
     {
@@ -3000,7 +3076,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *The equilibrium phase of $(S, \\varphi)$.* Under effective m..."
+      "predicate": "chapter line mirrored in FULL: *Fast-mixing regions of $(S, \\varphi)$.* Under effective mix..."
     },
     {
       "ok": true,
@@ -3040,6 +3116,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The chapter takes as input the framework's prior content. Th..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework's content rests on a minimal mathematical stru..."
     },
     {
@@ -3061,6 +3141,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: Within A4's assumed periodic-lattice class and the stated co..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Integer dimension.** The self-consistency argument assumes..."
     },
     {
       "ok": true,
@@ -3160,6 +3244,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: where $G_{oo}$ is the hidden-sector propagator: the pointwis..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: On the stated taste-blind color embedding, $\\mathrm{SU}(3)$ ..."
     },
     {
@@ -3232,6 +3320,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: One singlet taste; three triplet tastes related by cubic sym..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework's content on links is therefore that matter pr..."
     },
     {
@@ -3245,6 +3337,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The origin of $v\\ll f$ also remains open. The electroweak ve..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Detailed balance.** The second input is reciprocity of the..."
     },
     {
       "ok": true,
@@ -3508,7 +3604,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: Under H-count the total system is finite (A1), and the energ..."
+      "predicate": "chapter line mirrored in FULL: Under H-count the total system is finite, and the energy-dep..."
     },
     {
       "ok": true,
@@ -3553,6 +3649,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The result is, for a given $\\sigma$, the unique value of $\\e..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The Bekenstein-Hawking entropy $S = A / (4\\, l_p^2)$ assigns..."
     },
     {
       "ok": true,
@@ -3673,6 +3773,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The identification holds up to a convention-dependent numeri..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Convergence with the de Sitter observer literature.** The ..."
     },
     {
       "ok": true,
@@ -4204,7 +4308,15 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *Finiteness.* The substratum $S$ has finite cardinality — as..."
+      "predicate": "chapter line mirrored in FULL: **The commitments behind the universality-class results.**..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The universality-class results of this section rest on commi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Finiteness.* Finite cardinality of $S$ is used by the resul..."
     },
     {
       "ok": true,
@@ -4224,6 +4336,14 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *C4 (history readback).* The stored record is read back into..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: These conditions specify the observer-admission criterion on..."
     },
     {
@@ -4233,6 +4353,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The two Tier 1 entries compare with the area-law analysis an..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Tier 2: substratum-properties content.** Tier 2 results ar..."
     },
     {
       "ok": true,
@@ -4292,7 +4416,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *A1 (finiteness).* The framework's representative has finite..."
+      "predicate": "chapter line mirrored in FULL: The bridge would be: identify the framework's finite-bijecti..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Finiteness.* The framework's finite-only results use a repr..."
     },
     {
       "ok": true,
@@ -4361,6 +4489,18 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The finite-capacity model, the physical substratum and an ob..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The Chandrasekaran-Longo-Penington-Witten (CLPW) construct..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The CLPW construction converges with the framework's substra..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The frameworks differ in their substratum commitments. CLPW ..."
     },
     {
       "ok": true,
@@ -5588,6 +5728,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Connection to other foundational results.* The reframing co..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Connection to Deutsch's jump-to-universality concept.* The ..."
     },
     {
@@ -5628,6 +5772,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **What axioms would close the gap, and why none are obviousl..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Limits on proof, computation and observation.** The self-r..."
     },
     {
@@ -5649,6 +5797,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: P vs NP is a question about complexity within the computable..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: For a finite substratum, the structural-silence result of §1..."
     },
     {
       "ok": true,
@@ -6972,6 +7124,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: This has implications for what classes of physics-based acco..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework gives a geometry-first reading of three quantu..."
     },
     {
@@ -7036,7 +7192,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The hypothesis A1 of a finite substratum has structural cons..."
+      "predicate": "chapter line mirrored in FULL: A finite substratum has structural consequences that extend ..."
     },
     {
       "ok": true,
@@ -7048,7 +7204,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The hypothesis of finite information (A1) is therefore neith..."
+      "predicate": "chapter line mirrored in FULL: Finite information is therefore neither a quantitative claim..."
     },
     {
       "ok": true,
@@ -7096,7 +7252,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The hypothesis of finite information (A1) is therefore load-..."
+      "predicate": "chapter line mirrored in FULL: Finite information is therefore load-bearing for the exact-r..."
     },
     {
       "ok": true,
@@ -7128,6 +7284,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Janna Levin's compact-universe proposal.** Levin developed..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **The empirical program: matched-circle signatures.** A topo..."
     },
     {
@@ -7140,11 +7300,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: First, a compact identification can give a finite periodic l..."
+      "predicate": "chapter line mirrored in FULL: First, a compact identification by translations can give a f..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: Second, A1 can also hold on a finite lattice region with pre..."
+      "predicate": "chapter line mirrored in FULL: Second, a finite substratum can also be obtained on a finite..."
     },
     {
       "ok": true,
@@ -7172,7 +7332,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *The substratum is finite under A1.* Under A1 the framework'..."
+      "predicate": "chapter line mirrored in FULL: *A finite substratum bounds information content.* A finite s..."
     },
     {
       "ok": true,
@@ -7332,6 +7492,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *No inflation needed.* The framework's lattice structure may..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Initial conditions as gauge.* The deep hidden sector's card..."
     },
     {
@@ -7428,7 +7592,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **A1 (Finiteness).** The open hypothesis, not adopted, that ..."
+      "predicate": "chapter line mirrored in FULL: **Background independence (A6).** The structural assumption ..."
     },
     {
       "ok": true,
@@ -7500,7 +7664,19 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Finite representative.** The minimal finite bijective repr..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Frauchiger-Renner theorem.** A 2018 multi-agent no-go theo..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Gap equation (for $\\hbar$).** The thermal self-consistency..."
     },
     {
       "ok": true,

@@ -1,0 +1,12 @@
+T1'' (trial phase) from T0'' fdff4cdb55ca799c3f143a96ff6e587424d1843c and plan F f0fc684e19319f1ed8a725c84d2d7cc415f97fbd
+commit 8c7a5baf8e99126207f3a36c4ba5174dc3cbbcdf
+tree   88605218609f8e2850afa80c6fc5603d2994ac41
+parent feca0cd4368d8845ea9570f77844df19098b81d8 (H, the only parent)
+builds: two, identical commit and tree ids, each in a new hand-built clone (t1b1, t1b2: git init, alternates to the shared store, copy of its shallow file) and a new work directory (work-t1b1, work-t1b2).
+how: build_t1dd.sh (sha256 in build-t1dd-sha.txt) = the earlier T1' builder build_t1prime.sh with H feca0cd4, nine -> ten PDFs, default date 2026-11-29T13:00:00+0000 and a T1''/T0''/F message. It verifies first: artifact zip sha256 41755f90... = host digest and expected-t0dd-for-build.json (built from the host artifact record 15329481850 and the digest-checked zip), member digests, result.json trial/plan/run_attempt, build step success, empty tex diff, build.rc 0, pdf-pages.tsv = the ten ledgered PDFs and result.json pdf_pages, each built PDF not byte-identical to T0'''s and its pdfinfo pages equal to the build record. Then it writes the ten blobs into T0'''s tree and
+  git commit-tree <tree> -p H -F message.txt, unsigned (--no-gpg-sign, commit.gpgSign=false)
+  author    Claude <<commit identity e-mail>> 2026-11-29T13:00:00+0000
+  committer Claude <<commit identity e-mail>> 2026-11-29T13:00:00+0000 (LC_ALL=C TZ=UTC)
+  message.txt byte-identical in both builds.
+T1'' differs from T0'' in exactly the ten ledgered PDFs (out/diff-T0dd-T1dd.txt: 10 entries, all M 100644 -> 100644).
+Fetched into the shared store with git -C <repository clone> fetch <t1b1> <sha> (FETCH_HEAD only); no ref names it; nothing pushed.
