@@ -199,8 +199,6 @@ The bridge would be: identify the framework's finite-bijection structure with a 
 
 *A4 (center independence).* The update commutes with lattice translations up to gauge, and the update at a site contains no explicit copy of that site's present value. Matrix models have natural translation symmetries, which supply the first clause; the second is a further condition on the matrix-model update.
 
-*A5 (linearity).* The framework's emergent dynamics is linear at the visible-sector level. Matrix models with linear evolution on matrix degrees of freedom are consistent; non-linear matrix dynamics would not be.
-
 *A6 (background independence).* The framework's assumption is covariance under spatially varying internal-index transformations, with the link coupling transformed alongside; separately, the framework has no fixed spacetime background — the substratum is the background, with spacetime emergent — and that is a different sense of the same words. Matrix models with explicit background spacetime are not background-independent in the emergent-spacetime sense; the bridge would require the matrix model to be of background-independent form (BFSS in its M-theory interpretation, for instance, where spacetime emerges from the matrix dynamics), and whether its matrix-internal gauge covariance then plays the role the assumption requires depends on that matrix-spatial bridge.
 
 The summary is that *some* matrix models are bridge-compatible with the framework, but not all. The framework's structural axioms place real restrictions on which matrix models can serve as the bridge, and the standard interpretations of matrix models in string theory are not always consistent with the framework's commitments.

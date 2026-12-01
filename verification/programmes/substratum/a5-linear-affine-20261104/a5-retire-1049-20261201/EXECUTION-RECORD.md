@@ -1,0 +1,344 @@
+# A5 retirement: execution record
+
+## 0. Standing
+
+- **Plan executed:** `RETIREMENT-PLAN.md` in this directory, frozen at `046044cd` (sha256 `5e5afa75e17c0624bf3b663ab440373c7b686c058820644cff10737f6c978af2`).
+- **Authority:** owner decisions on the plan's owner questions at #1049 comment 7303624016 and the execution authorization at #1049 comment 7303660972 (`amaybaum`), as relayed by the coordinating session; the recommended answers the plan applies are the text executed.
+- **Base:** the execution tree is `046044cd` with only the changes listed below. Manuscripts, Lean modules, the census and `verification/README.md` at `046044cd` are byte-identical to D = `955ec9272da41aeaab27c4dafc3033148718fb6f` (empty `git diff` over those paths), so the plan's line numbers apply unchanged.
+- **Method:** every edit was applied by one script that addresses each fragment by its line number at D and requires an exact match exactly once in that line (or line block); range forms were applied after the row edits of the same line, to the remaining range occurrences in order, with their number required to equal the tabled list. The script stops without writing on any mismatch; the final run wrote all edits with no mismatch.
+- **Not done:** no proof, Lean statement, Lean identifier, frozen record, receipt, legacy or preserved record changed; no `lake build` (Lean files change only in comments and docstrings); no trial; no git or GitHub write.
+
+## 1. Row map
+
+Locations are file and line at D; a range `a-b` is a block of lines. All rows applied.
+
+| Plan row | Location at D | Result |
+|---|---|---|
+| L1 | `papers/Main.md:740` | applied |
+| L2 | `papers/Main.md:740` | applied |
+| L3 | `papers/Main.md:740` | applied |
+| L4 | `papers/Main.md:740` | applied |
+| L5 | `papers/Main.md:740` | applied |
+| Main:370a | `papers/Main.md:370` | applied |
+| Main:370b | `papers/Main.md:370` | applied |
+| Main:428 | `papers/Main.md:428` | applied |
+| SM:56 | `papers/SM.md:56` | applied |
+| SM:60a | `papers/SM.md:60` | applied |
+| SM:60b | `papers/SM.md:60` | applied |
+| SM:104 | `papers/SM.md:104` | applied |
+| SM:130 | `papers/SM.md:130` | applied |
+| SM:240 | `papers/SM.md:240` | applied |
+| SM:428a | `papers/SM.md:428` | applied |
+| SM:428b | `papers/SM.md:428` | applied |
+| SM:428c | `papers/SM.md:428` | applied |
+| SM:493 | `papers/SM.md:493` | applied |
+| SM:501 | `papers/SM.md:501` | applied |
+| SM:503a | `papers/SM.md:503` | applied |
+| SM:503b | `papers/SM.md:503` | applied |
+| SM:505 | `papers/SM.md:505` | applied |
+| SM:509 | `papers/SM.md:509` | applied |
+| SM:511a | `papers/SM.md:511` | applied |
+| SM:511b | `papers/SM.md:511` | applied |
+| SM:511c | `papers/SM.md:511` | applied |
+| SM:511d | `papers/SM.md:511` | applied |
+| SM:515a | `papers/SM.md:515` | applied |
+| SM:515b | `papers/SM.md:515` | applied |
+| SM:565 | `papers/SM.md:565` | applied |
+| SM:1416a | `papers/SM.md:1416` | applied |
+| SM:1416b | `papers/SM.md:1416` | applied |
+| SM:1432 | `papers/SM.md:1432` | applied |
+| Sub:50 | `papers/Substratum.md:50` | applied |
+| Sub:100 | `papers/Substratum.md:100` | deleted |
+| Sub:104 | `papers/Substratum.md:104` | applied |
+| Sub:104 F2-special | `papers/Substratum.md:104` | applied |
+| Sub:114 | `papers/Substratum.md:114` | applied |
+| Sub:145 | `papers/Substratum.md:145` | applied |
+| Sub:159a | `papers/Substratum.md:159` | applied |
+| Sub:159b | `papers/Substratum.md:159` | applied |
+| Sub:210 | `papers/Substratum.md:210` | applied |
+| Sub:220 | `papers/Substratum.md:220` | applied |
+| Sub:274 | `papers/Substratum.md:274` | applied |
+| GR:128a | `papers/GR.md:128` | applied |
+| GR:128b | `papers/GR.md:128` | applied |
+| GR:673 | `papers/GR.md:673` | applied |
+| GR:679 | `papers/GR.md:679` | applied |
+| Juno:372 | `papers/Juno.md:372` | applied |
+| Meth:515 | `papers/Methodology.md:515` | applied |
+| Str:13 | `papers/Structure.md:13` | applied |
+| Str:27 | `papers/Structure.md:27` | applied |
+| Str:33 A2andA5 | `papers/Structure.md:33` | applied |
+| Str:331 A2andA5 | `papers/Structure.md:331` | applied |
+| Str:333 A2andA5 | `papers/Structure.md:333` | applied |
+| Str:447 A2andA5 | `papers/Structure.md:447` | applied |
+| Str:514 A2andA5 | `papers/Structure.md:514` | applied |
+| Str:774 A2andA5 | `papers/Structure.md:774` | applied |
+| Str:80 | `papers/Structure.md:80` | applied |
+| Str:136 | `papers/Structure.md:136` | applied |
+| Str:218 | `papers/Structure.md:218` | applied |
+| Str:220 | `papers/Structure.md:220` | applied |
+| Str:230 | `papers/Structure.md:230` | applied |
+| Str:236 | `papers/Structure.md:236` | applied |
+| Str:260a | `papers/Structure.md:260` | applied |
+| Str:260b | `papers/Structure.md:260` | applied |
+| Str:296-308 | `papers/Structure.md:296-308` | deleted |
+| Str:324 | `papers/Structure.md:324` | deleted |
+| Str:327 | `papers/Structure.md:327` | applied |
+| Str:329 | `papers/Structure.md:329` | deleted |
+| Str:341a | `papers/Structure.md:341` | applied |
+| Str:341b | `papers/Structure.md:341` | applied |
+| Str:345a | `papers/Structure.md:345` | applied |
+| Str:345b | `papers/Structure.md:345` | applied |
+| Str:345c | `papers/Structure.md:345` | applied (deleted 244 chars) |
+| Str:345d | `papers/Structure.md:345` | applied |
+| Str:351 | `papers/Structure.md:351` | applied |
+| Str:359 | `papers/Structure.md:359` | applied |
+| Str:367a | `papers/Structure.md:367` | applied |
+| Str:367b | `papers/Structure.md:367` | applied |
+| Str:377 | `papers/Structure.md:377` | applied |
+| Str:381 | `papers/Structure.md:381` | applied |
+| Str:439a | `papers/Structure.md:439` | applied |
+| Str:439b | `papers/Structure.md:439` | applied |
+| Str:1008a | `papers/Structure.md:1008` | applied (deleted 290 chars) |
+| Str:1008b | `papers/Structure.md:1008` | applied |
+| Str:1010a | `papers/Structure.md:1010` | applied (deleted 183 chars) |
+| Str:1010b | `papers/Structure.md:1010` | applied |
+| Str:1012a | `papers/Structure.md:1012` | applied (deleted 177 chars) |
+| Str:1012b | `papers/Structure.md:1012` | applied |
+| Str:1014 | `papers/Structure.md:1014` | applied |
+| ch01:125 | `book/ch01-observation.md:125` | applied |
+| ch01:125 mirror | `book/The-Incompleteness-of-Observation-FULL.md:458` | applied |
+| ch02:84 | `book/ch02-substratum.md:84` | deleted |
+| ch02:84 mirror | `book/The-Incompleteness-of-Observation-FULL.md:716` | deleted |
+| ch02:98 | `book/ch02-substratum.md:98` | applied |
+| ch02:98 mirror | `book/The-Incompleteness-of-Observation-FULL.md:730` | applied |
+| ch02:122 | `book/ch02-substratum.md:122` | applied |
+| ch02:122 mirror | `book/The-Incompleteness-of-Observation-FULL.md:754` | applied |
+| ch03:44 | `book/ch03-structural-realism.md:44` | applied |
+| ch03:44 mirror | `book/The-Incompleteness-of-Observation-FULL.md:907` | applied |
+| ch03:88 | `book/ch03-structural-realism.md:88` | applied |
+| ch03:88 mirror | `book/The-Incompleteness-of-Observation-FULL.md:951` | applied |
+| ch03:238 | `book/ch03-structural-realism.md:238` | applied |
+| ch03:238 mirror | `book/The-Incompleteness-of-Observation-FULL.md:1101` | applied |
+| ch04:26 F2-special | `book/ch04-methodology.md:26` | applied |
+| ch04:26 F2-special mirror | `book/The-Incompleteness-of-Observation-FULL.md:1132` | applied |
+| ch04:28 | `book/ch04-methodology.md:28` | applied |
+| ch04:28 mirror | `book/The-Incompleteness-of-Observation-FULL.md:1134` | applied |
+| ch07:46 | `book/ch07-gravity.md:46` | applied |
+| ch07:46 mirror | `book/The-Incompleteness-of-Observation-FULL.md:1913` | applied |
+| ch09:202 | `book/ch09-universality.md:202` | deleted |
+| ch09:202 mirror | `book/The-Incompleteness-of-Observation-FULL.md:2619` | deleted |
+| ch18:170 | `book/ch18-beyond.md:170` | applied |
+| ch18:170 mirror | `book/The-Incompleteness-of-Observation-FULL.md:4905` | applied |
+| ch18:182 | `book/ch18-beyond.md:182` | applied |
+| ch18:182 mirror | `book/The-Incompleteness-of-Observation-FULL.md:4917` | applied |
+| ch19:182 | `book/ch19-open-problems.md:182` | applied |
+| ch19:182 mirror | `book/The-Incompleteness-of-Observation-FULL.md:5256` | applied |
+| ch19:212 | `book/ch19-open-problems.md:212` | applied |
+| ch19:212 mirror | `book/The-Incompleteness-of-Observation-FULL.md:5286` | applied |
+| README:1672-1673 | `verification/README.md:1672-1673` | applied |
+| README:1689 | `verification/README.md:1689` | applied |
+| README:2313 | `verification/README.md:2313` | applied |
+| README:923 | `verification/README.md:923` | applied |
+| Lean SIA:101 | `verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean:101` | applied |
+| Lean SI:87-88 | `verification/lean-mathlib/OIBridge/StochasticInterface.lean:87-88` | applied |
+| Lean SI:116-117 (at 115-116) | `verification/lean-mathlib/OIBridge/StochasticInterface.lean:115-116` | applied |
+| Lean HSA:89 | `verification/lean-mathlib/OIBridge/HydroSourceAudit.lean:89` | applied |
+| Lean HLG:94-96 | `verification/lean-mathlib/OIBridge/HexLatticeGas.lean:94-96` | applied |
+| Lean BI:50-51 | `verification/lean-mathlib/OIBridge/BackgroundIndependence.lean:50-51` | applied |
+| Lean A6I:320-321 | `verification/lean-mathlib/OIBridge/A6Instantiation.lean:320-321` | applied |
+| census:739 | `verification/lean-manuscript-census.json:739` | applied |
+| census:993 | `verification/lean-manuscript-census.json:993` | applied |
+| census:1041 | `verification/lean-manuscript-census.json:1041` | applied |
+
+## 2. Range-form map (Appendix A)
+
+Each line lists its remaining range occurrences, in order, with the form applied after the line's row edits. Occurrences consumed by a row (GR:673 "A2-A5" twice, GR:679, SM:60, Substratum:104 "removing any of A3–A6", Substratum:210, Structure "A2 and A5"/"A2/A5" lines, ch02:122 "A4–A6", ch03:44 "A3–A6", ch04:26 first "A2–A6", ch04:28) are in section 1.
+
+| Location at D | Forms applied |
+|---|---|
+| `papers/GR.md:261` | applied A2–A6->F1 |
+| `papers/GR.md:673` | applied A2–A6->F1 |
+| `papers/Methodology.md:339` | applied A2–A6->F2 |
+| `papers/Methodology.md:345` | applied A2–A6->F2,A2–A6->F2 |
+| `papers/Methodology.md:367` | applied A2–A6->F2,A2–A6->F2 |
+| `papers/Methodology.md:369` | applied A2–A6->F2 |
+| `papers/Substratum.md:104` | applied A2–A6->F2,A2–A6->F2,A2–A6->F2 |
+| `papers/Substratum.md:133` | applied A2–A6->F1 |
+| `papers/Substratum.md:191` | applied A3–A6->F2 |
+| `papers/Substratum.md:193` | applied A2–A6->F2 |
+| `papers/Substratum.md:205` | applied A2–A6->F1 |
+| `papers/Substratum.md:212` | applied A2–A6->F1 |
+| `papers/Substratum.md:223` | applied A2–A6->F2 |
+| `papers/Substratum.md:233` | applied A2–A6->F2 |
+| `papers/Structure.md:80` | applied A2-A6->F1,A2-A6->F1 |
+| `papers/Structure.md:86` | applied A2-A6->F2 |
+| `papers/Structure.md:134` | applied A2–A6->F2 |
+| `papers/Structure.md:140` | applied A2–A6->F1,A2–A6->F1,A3–A6->F1 |
+| `papers/Structure.md:196` | applied A2–A6->F2 |
+| `papers/Structure.md:206` | applied A2-A6->F1 |
+| `papers/Structure.md:256` | applied A2–A6->F1 |
+| `papers/Structure.md:258` | applied A2–A6->F1 |
+| `papers/Structure.md:314` | applied A2–A6->F1 |
+| `papers/Structure.md:316` | applied A2–A6->F1 |
+| `papers/Structure.md:331` | applied A2–A6->F1 |
+| `papers/Structure.md:339` | applied A2–A6->F1 |
+| `papers/Structure.md:351` | applied A2–A6->F1 |
+| `papers/Structure.md:359` | applied A2–A6->F1 |
+| `papers/Structure.md:375` | applied A2–A6->F1 |
+| `papers/Structure.md:560` | applied A2–A6->F2 |
+| `papers/Structure.md:646` | applied A2-A6->F1 |
+| `papers/Structure.md:701` | applied A2–A6->F1 |
+| `papers/Structure.md:746` | applied A2–A6->F1 |
+| `papers/Structure.md:768` | applied A2-A6->F2 |
+| `papers/Structure.md:866` | applied A2-A6->F2 |
+| `papers/Structure.md:1006` | applied A2–A6->F1 |
+| `papers/Structure.md:1014` | applied A2–A6->F1 |
+| `papers/Structure.md:1016` | applied A2–A6->F1 |
+| `papers/Structure.md:1030` | applied A2–A6->F1 |
+| `papers/Structure.md:1066` | applied A2–A6->F1 |
+| `papers/Structure.md:1237` | applied A2–A6->F1 |
+| `papers/Structure.md:1303` | applied A2–A6->F1 |
+| `book/ch02-substratum.md:88` | applied A2–A6->F2 |
+| `book/The-Incompleteness-of-Observation-FULL.md:720` | applied A2–A6->F2 |
+| `book/ch02-substratum.md:94` | applied A3–A6->F2 |
+| `book/The-Incompleteness-of-Observation-FULL.md:726` | applied A3–A6->F2 |
+| `book/ch02-substratum.md:118` | applied A2–A6->F2 |
+| `book/The-Incompleteness-of-Observation-FULL.md:750` | applied A2–A6->F2 |
+| `book/ch02-substratum.md:122` | applied A2–A6->F2,A2–A6->F1 |
+| `book/The-Incompleteness-of-Observation-FULL.md:754` | applied A2–A6->F2,A2–A6->F1 |
+| `book/ch03-structural-realism.md:34` | applied A2–A6->F2 |
+| `book/The-Incompleteness-of-Observation-FULL.md:897` | applied A2–A6->F2 |
+| `book/ch03-structural-realism.md:44` | applied A2–A6->F1,A2–A6->F1 |
+| `book/The-Incompleteness-of-Observation-FULL.md:907` | applied A2–A6->F1,A2–A6->F1 |
+| `book/ch04-methodology.md:10` | applied A2–A6->F2 |
+| `book/The-Incompleteness-of-Observation-FULL.md:1116` | applied A2–A6->F2 |
+| `book/ch04-methodology.md:26` | applied A2–A6->F2,A2–A6->F1,A3–A6->F1 |
+| `book/The-Incompleteness-of-Observation-FULL.md:1132` | applied A2–A6->F2,A2–A6->F1,A3–A6->F1 |
+| `book/ch05-gauge-structure.md:19` | applied A2–A6->F2 |
+| `book/The-Incompleteness-of-Observation-FULL.md:1336` | applied A2–A6->F2 |
+| `book/glossary.md:11` | applied A2–A6->F2 |
+| `book/The-Incompleteness-of-Observation-FULL.md:6506` | applied A2–A6->F2 |
+| `verification/README.md:924,934,1003,1007,1029` | unchanged (kernel predicates) |
+
+## 3. Build
+
+Run from the worktree root with the canonical toolchain (pandoc 3.1.3, xelatex); no package was
+missing and no shim was used.
+
+| Command | Result | Dropped glyphs |
+|---|---|---|
+| `sh ./build.sh Main SM Substratum GR Juno Structure Methodology` | build: OK | none |
+| `sh ./build.sh --book` | build: OK | none |
+
+| Artifact | Pages before (046044cd) | Pages after |
+|---|---|---|
+| `papers/Main.{tex,pdf}` | 110 | 110 |
+| `papers/SM.{tex,pdf}` | 149 | 149 |
+| `papers/Substratum.{tex,pdf}` | 55 | 55 |
+| `papers/GR.{tex,pdf}` | 84 | 84 |
+| `papers/Juno.{tex,pdf}` | 17 | 17 |
+| `papers/Structure.{tex,pdf}` | 95 | 93 |
+| `papers/Methodology.{tex,pdf}` | 53 | 53 |
+| `book/The-Incompleteness-of-Observation-FULL.{tex,pdf}` | 491 | 491 |
+
+The two-page drop in Structure follows from the deleted §6.5, table row and §6 paragraph. The
+`staleness` step passes (13 matched, 0 unstamped).
+
+## 4. Re-grep (§A.25 step 6)
+
+Case-insensitive counts over `papers/*.md`, `book/*.md`, `README.md` and `verification/README.md`,
+before (046044cd) and after:
+
+| Term | Before | After |
+|---|---|---|
+| `\bA5\b` | 85 | 12 |
+| `linearity` | 80 | 74 |
+| `\blinear\b` | 243 | 233 |
+| `additiv` | 55 | 57 |
+| `superposition` | 58 | 58 |
+| `amplitude-scale` | 25 | 25 |
+| `bijection-level` | 19 | 12 |
+| `(vii)` | 8 | 0 |
+| `ledger item (vii)` | 3 | 0 |
+| range regex of plan §3 | 113 | 5 |
+| A5 as a linearity label (`(A5) Linearity`, `A5 (linearity)`, `linearity (A5)`) | 29 | 0 |
+| `\bA5\b` in Lean sources | 46 | 41 |
+| `\bA5\b` in the census registry | 14 | 13 |
+
+Classification of the survivors (no stale survivor):
+
+- **`\bA5\b`, 12.** Six are the anomaly equation (A5) of `book/appendix-b` (239, 252, 264) and its
+  FULL mirror (5916, 5929, 5941), unrelated. Six are the kernel predicate in
+  `verification/README.md` (1003, 1007, 1673, 1689, 2290, 2465): identifiers.
+- **Range regex, 5.** `verification/README.md` 924, 934, 1003, 1007, 1029: kernel predicates
+  audited by records (form K).
+- **`linearity`, 74.** Explicit hypotheses introduced by this execution (form 2 ranges, Substratum
+  Stage 2(b) and its dependants, SM:56, 60, 240, GR:673, 679, ch02:98, ch04:26, ch19:212 and
+  mirrors); the conditional lemma at SM:228 and the heading at SM:240; statements about the
+  rounded realization or the finite-alphabet threshold (SM:130, 294, 298); "component-local
+  nonlinearity" of the substratum's rounded update (GR:653, SM:338, ch07:57), checked by the
+  plan review and left unchanged; unrelated uses (Main:502 multilinearity, SM:956,
+  Structure:1270 detector nonlinearity, `verification/README.md`:500); and README:934 (form K).
+- **`linear`, 233.** Linear algebra, observer-level linear maps, Brandner's linear evolution
+  equations, "for a linear update" conditionals, and sentences stated for the exact linear rule
+  of the selected model. No survivor describes the foundational bijection, the definition of a
+  substratum or an OI condition as linear.
+- **`additiv`, 57.** Entropy subadditivity, additive constants, additive dissipators, the affine
+  rule's additive part (SM:240), the ring without additive 2-torsion (SM:302, 304, ch05:95), the
+  amplitude-scale gauge (SM:811; OQ-C, a gauge, not a condition on the update), the A6 scope
+  clause (Main:740), and the kernel predicate (README:1673, 1689, 2313).
+- **`superposition`, `amplitude-scale`.** Unchanged in count; quantum states, observer-level
+  fields, and the amplitude-scale gauge of SM §2.7.
+- **`bijection-level`, 12.** SM:36, 511 (configurations), 517 (configurations), 847, 907 (three),
+  ch06:335 and its FULL mirror (1846), and `verification/README.md` 1016, 1266, 1358: the
+  structural-vs-bijection-level distinction and bijection configurations; none places the gauge
+  group or its stabilizer at the bijection level.
+- **Lean and census.** All survivors are the kernel predicate `A5`, its theorems
+  (`waveSubstratum_A5`, `hexSubstratum_not_A5`, `pk3e_A5`, ...), statements of which carrier
+  satisfies or fails it, record descriptions in the census, and the unrelated ROADMAP "§A5"
+  sections of `OIBridge.lean` and `Averaging.lean`.
+
+Mirror check: the sorted added and removed lines of `book/ch*.md` and `book/glossary.md` equal
+those of the FULL mirror (42 lines each side); the gate's `mirror` step passes.
+
+## 5. Checks
+
+`python3 tools/release_gate.py` from the worktree root (Lean toolchain absent; Mathlib not built):
+
+| Step | Result | Bearing on this diff |
+|---|---|---|
+| toolchain, staleness, baseline-label, voice, voice-scope, ci-gate-presence, artifact-placement, manifest-drift, claims, claims-controls, duplicate, mirror, citation, architecture, dependency-label, lean-manuscript, v3-self-test | PASS | |
+| claims-r4-report (report-only) | PASS; 231 active findings (230 at 046044cd) | the added finding is `papers/Main.md:740` W-OI-REQ code C on the edited ledger sentence; report-only |
+| coverage | FAIL | caused by this diff: deviation D5 |
+| lean-axioms | FAIL | no `lake` in this environment (`--require-lake`); runs in CI |
+| legacy-records, v3-receipts, citation-roles | FAIL, `undecidable:shallow-repository` | the worktree is a shallow clone; runs in CI |
+| v3-corpus | FAIL, "140 vector(s), NOT as expected", with every vector reported AS-EXPECTED | the diff touches no tool, receipt, seal or V3 file; to be read in CI |
+
+## 6. Deviations and points for the reviewer
+
+- **D1.** StochasticInterface.lean: the plan's row "116–117" matches its fragment at lines
+  115–116 at D ("The architecture" ends line 115). The fragment occurs exactly once in the file
+  and was replaced as written; only the address differs.
+- **D2.** BackgroundIndependence.lean:50 and A6Instantiation.lean:321: each fragment spans a line
+  break at D (50–51 and 320–321). Matched exactly once across the break and replaced with the
+  break kept.
+- **D3.** HexLatticeGas.lean:94–96: the plan elides with "...". The span replaced is
+  "**a rigorous reversible fluid witness in the A1–A4, ¬A5 class**." through "recorded as open.",
+  replaced by the plan's corrected text, which drops the bold and the word "rigorous".
+- **D4.** Literal application of the plan's text leaves wording the reviewer may want to see:
+  Structure:331 "at minimum A2 fail" and Structure:514 "§6 establishes A2 fail" (plan rule
+  "A2 and A5" → "A2"); form 1 gives "finiteness and A2–A4 and A6" (for example the §6.7 heading);
+  form 2 gives "E4–E7, A3, A4, A6 and linearity of the update and the nearest-neighbor premise"
+  (Substratum:191) and "E4–E7 and A3, A4, A6 and linearity of the update" (ch02:94 and mirror).
+  None was altered beyond the plan.
+- **D5. Coverage ledger (gate failure, not fixed).** `tools/coverage_check.py` reports two stale
+  fingerprints in `verification/coverage/LEDGER.json`, because the plan changes the statements
+  they fingerprint: `STRUCTURE:P-9.5` (Structure:646, form 1) and `SUBSTRATUM:T-23`
+  (Substratum:193, form 2; the statement now sits at 191). The plan does not list the ledger, so
+  it was not edited. Clearing the step needs the two entries re-read and their fingerprints (and
+  the T-23 line) updated, which is outside the frozen plan and needs a decision.
+- **D6.** `verification/lean/edge_rigidity_probe.py` pins the glossary's A6 entry, which now reads
+  "reconstruction theorem (A2–A4, A6 and linearity of the update)". As the plan records, no
+  workflow or gate runs the probe; it was not changed or run.
+- **Section numbering.** Structure §6.5 is deleted and §6.6–6.9 keep their numbers, as the plan
+  specifies.

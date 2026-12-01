@@ -47,8 +47,8 @@ finite alphabet there is no unitary group and none is introduced.
   **degenerate**: it fails at `d = 1`, `L = 3`, `q = 3`, `α = 1` on the frozen witness
   (`d2i_wave_witness`, `d2i_wave_not_a6inv`), and `A6-glob` holds for every `d L q α`
   (`d2ii_wave_a6glob`). **These are facts about the degenerate form and are labelled so**: the
-  degenerate statement is not the manuscripts' A6 (the singleton-`K` rescalings are the A5
-  amplitude-scale freedom), and the wave substratum's A6 status at manuscript level stays a gap.
+  degenerate statement is not the manuscripts' A6 (the singleton-`K` rescalings are the
+  amplitude-scale freedom of SM §2.7), and the wave substratum's A6 status at manuscript level stays a gap.
 * **`D3-a`** — `A6-cov` is an identity on link-coupled rules (`a6cov_all`): it restricts no
   link-coupled rule; its content is the interface, not a constraint. This is a statement about the
   frozen `A6Cov` over a finite alphabet, **not** "local gauge invariance is trivial" and not a
