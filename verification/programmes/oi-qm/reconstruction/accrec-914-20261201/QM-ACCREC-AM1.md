@@ -1,10 +1,17 @@
-# QM-ACCREC amendment AM1: Part B data (draft for targeted independent check)
+# QM-ACCREC amendment AM1: Part B data (draft, targeted independent check ACCEPT WITH NITS, nits applied)
 
-**Standing.** Draft amendment to the plan `QM-ACCREC-PLAN.md`, frozen at `6149ddd155260ecd5bd43c91a400319854969c14`. The amendment is authorized for drafting by the owner (#914 c.7309633700, as relayed to the writer; the landing record should quote it with its author and time, §A.42 item 7). The authorization:
-- limits the VOID to Part B, provided Part A is independent of the failed calibration;
-- preserves execution commit `37f20899c9c4b5fa9341e3032439c5dfd2cb07a7` and its outcome unchanged;
-- authorizes drafting a minimal amendment to the incompatible Part B data, preserving the question, the controls and the verdict criteria;
-- places a targeted independent check before any replay.
+**Standing.** Draft amendment to the plan `QM-ACCREC-PLAN.md`, frozen at `6149ddd155260ecd5bd43c91a400319854969c14`.
+
+**Authorization.** Owner `amaybaum`, [#914 c.7309633700](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7309633700), 2026-12-01T11:25:54Z (owner's confirmation given in the coordinating session, 2026-12-01). The comment records the owner's words "Confirmed, proceed as suggested." and the confirmed text for #914, quoted:
+
+> - Limit the VOID verdict to Part B, provided Part A is mathematically independent of the failed calibration.
+> - Preserve the original failed control and its documented outcome.
+> - Authorize drafting a minimal amendment to the incompatible frozen Part B data. Preserve the scientific question, controls and verdict criteria.
+> - Obtain targeted independent confirmation of the amendment before replaying Part B.
+>
+> Continue both investigations in parallel. Maintain minimum-sufficient verification and do not expand their scope.
+
+The comment also records: "the execution at `37f20899` (PR #1696) and its VOID verdict for Part B are kept unchanged". Execution commit: `37f20899c9c4b5fa9341e3032439c5dfd2cb07a7`.
 
 **Not done.** Nothing has been run on the amended data, K1 included. The amended script was verified by reading only. No commit, push or GitHub write was made. The record at `37f20899` (K1 FAIL, Part B VOID) stands as the execution of the plan as frozen. AM1 does not edit it.
 
@@ -41,11 +48,13 @@ Source: UNIV-2 on `main`, at the plan's base `29e3f44b1e624b66fa7e289b5e11afb80c
   - `        """Flip the background pair at x-positions xs on A (the W2 defect; K0 checks its motion)."""`
   - `            self.put(s, (x, 0, 0), -self.get(s, (x, 0, 0)))`
   - and from `RESULT.md` §1: "The input is the W2 defect: an adjacent `(+1,+1)` pair of A's background is flipped, 8 sites from the junction."
-- Explicitly, in the D-1 background: the previous-slice value +1 at x = −11 and the current-slice value +1 at x = −10 are negated. The window is [−15, −8], so its nearest site to the block is at e₁ = −8 at t₀. UNIV-2 K0 ([EC]) reports that it moves toward +e₁ at speed 1/3 and is a ≤ 3-site defect leaving the line in phase N(t). No mirror image is used.
+- Explicitly, in the D-1 background: the previous-slice value +1 at x = −11 and the current-slice value +1 at x = −10 are negated. The defect at t₀ is the flipped pair {−11, −10}; its nearest site to the block is at e₁ = −10. "Window [−15, −8], 8 sites from the junction" is UNIV-2's window convention, and the plan's "distance 8" (data table and RECORD text) is read in that convention: the window's nearest site is at e₁ = −8. UNIV-2 K0 ([EC]) reports that it moves toward +e₁ at speed 1/3 and is a ≤ 3-site defect leaving the line in phase N(t). No mirror image is used.
 
 **D-3. Disclosure update (plan §4 "Expected readiness (disclosed)").** This is a disclosure, not a datum. The frozen expectation was derived for UNIV-1's background and is replaced by §3 below.
 
 **D-4. "Copied verbatim" sentence (plan §4, Wire).** This becomes "Background and signal are those quoted in AM1 D-1 and D-2 from UNIV-2 at `29e3f44b`". It closes the defect noted in the result record (no copy in the frozen text).
+
+**D-5. Plan §8, invariant row "Data fixed as frozen".** Frozen text: "The wire is copied verbatim from UNIV-1 §3, and the block is defined explicitly in §4; the offset (8), phase convention, placements and cap are fixed; the reviewer checks them". AM1 text: "The wire background and signal are those quoted in AM1 D-1 and D-2 from UNIV-2; the block is defined explicitly in §4; the offset (8, in UNIV-2's window convention), phase convention (AM1 D-1), placements and cap are fixed; the reviewer checks them". With D-4 and D-5, no frozen sentence still asserts UNIV-1's wire.
 
 ### 2.2 What stays unchanged, and why
 
@@ -55,7 +64,7 @@ Source: UNIV-2 on `main`, at the plan's base `29e3f44b1e624b66fa7e289b5e11afb80c
   - H-RDY's statement ("a pre-laid W2 wire with the two-site block … a designed junction pattern") is unchanged. A W2 wire of UNIV-2's chirality is a W2 wire in UNIV-1's sense: UNIV-2's `P` is commented "(U1 E2)", and K0 is calibrated against U1 E2.
   - The pin cost per site-slice is unchanged.
 - **Placements.** The block is unchanged: its sites, state 0 and its orbit. So are δ ∈ {1, 2}, k ∈ {0, …, 3} and W.
-- **Offset, cap, horizon and window.** These are unchanged. The window [−15, −8] has the same extent as the frozen mirror window, so UNIV-2 K0's trailing-edge arithmetic behind the cap (t_c ≤ t₀ + 72; horizon t₀ + 97) is unchanged.
+- **Offset, cap, horizon and window.** These are unchanged, and the cap remains valid for this signal by the defect's position. UNIV-2 K0 ([EC], 60 ticks) gives the defect's minimum site at −11 + ⌊t/3⌋. A line site x is at distance < 3 from W iff x ≤ 3 for δ = 1 (nearest W sites (−1…2, 1, 0), distance |x − x′| + 1) or x ≤ 2 for δ = 2 (nearest W sites (0…1, 1, 0)). So contact (some site of D(t) at distance < 3 from W) ends once that minimum passes x = 2 for δ = 2, at t ≈ t₀ + 42, or x = 3 for δ = 1, at t ≈ t₀ + 45. Both lie inside t_c ≤ t₀ + 72, and the frozen "about 48 ticks" still bounds them; the horizon t₀ + 97 = cap + 1 + 24 is unchanged. These are expectations for an undisturbed defect; a delay caused by the block is what the cap's margin and CARRIER-RETAINED are for.
 - **Controls.**
   - K1's object and known answer are unchanged, and the known answer is UNIV-2 K0 itself: "a defect on ≤ 3 sites, moving 2 sites per 6 ticks, with ℓ in phase N(t) behind it". AM1 adopts exactly the configuration that K0 checked. It is not a new signal fitted to K1.
   - K2 does not involve the wire.
@@ -87,6 +96,8 @@ The placements stay fixed: δ ∈ {1, 2} × k ∈ {0, 1, 2, 3}, all reported, no
 
 **Disclosure.** This prediction was derived after the original readiness was known, and the placements are not changed in response to it. It is a hand derivation. It is not a computation on the amended data, and it must be checked independently. The readiness that counts is the replay's.
 
+**Why the choice of data is not driven by readiness.** The result record (§4) listed three repairs. Under (b), mirroring the geometry while keeping UNIV-1's background, readiness is exactly the original table (δ = 2, k ∈ {0, 1}), because readiness involves no signal. So (a), adopted here, and (b) give the same READY count at the same δ (two phases at δ = 2, ROBUST available and needing both); they differ only in which k carry the label. (a) was chosen because it is the only option whose K1 known answer is an exact check on `main` for exactly this configuration (UNIV-2 K0); (c) would need a search. The signal's position and phase are copied, not chosen.
+
 **What is not known.** Nothing is known about any write outcome, about K1's behaviour beyond UNIV-2's 60 ticks, or about DESTRUCTIVE flags or the ℓ residue. No b = 1 with-block run under AM1 has been made, and none will be before the check.
 
 ## 4. The script
@@ -116,3 +127,15 @@ Script SHA-256: `abf1b00035ffa7f6b68401d36d32ab4807b000c55802b4e1c516aaaead1609b
 3. Is the derivation readiness_N(δ, k) = readiness_O(δ, k − 1) correct, steps 1–4 of §3?
 4. Is §1's independence table correct?
 5. Is the script diff limited to the data, and is it correct by reading?
+
+## 6. Disposition of the targeted independent check (ACCEPT WITH NITS)
+
+| Finding | Change (text only) |
+| --- | --- |
+| AN1 choice not readiness-driven | §3 states that option (b) yields the original table, so (a) and (b) give the same READY count and δ; (a) chosen for K1's exact known answer (UNIV-2 K0) |
+| AN2 cap reasoning; "nearest site −8" | D-2 states the defect is {−11, −10} (nearest site −10) and that "distance 8" follows UNIV-2's window convention. §2.2 replaces "same extent" with the position argument −11 + ⌊t/3⌋: contact ends at about t₀ + 42 (δ = 2) or t₀ + 45 (δ = 1), inside t_c ≤ t₀ + 72 |
+| AN3 stale §8 invariant row | Added D-5, replacing the §8 row (frozen plan line 222) |
+| AN4 quote the authorization | Standing quotes #914 c.7309633700 (`amaybaum`, 2026-12-01T11:25:54Z) |
+| AN5 K1 beyond 60 ticks | Left as disclosed (§2.3, §4). K1's test to t₀ + 97 is stricter than K0's 60-tick check; a failure after t₀ + 60 would give VOID again by the frozen rule |
+
+The script `accrec_partb_am1.py` is unchanged (SHA-256 `abf1b00035ffa7f6b68401d36d32ab4807b000c55802b4e1c516aaaead1609bf`). Nothing was run.
