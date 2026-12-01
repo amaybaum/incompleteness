@@ -2,7 +2,9 @@
 
 ## 0. Standing
 
-- **Status.** WIP / UNVERIFIED. Paper-only, model-written. Result note of plan step S3
+- **Status.** WIP / UNVERIFIED. **Provisional: every conclusion of this note is provisional until
+  independently reviewed**, by owner decision: "Keep S3's conclusions provisional until independently
+  reviewed." (#1694 comment 7310007289, `amaybaum`, 2026-12-01T11:42:01Z). Paper-only, model-written. Result note of plan step S3
   (`GAUGE-PLAN.md`, revision 2, at `e708e850`, as amended by the owner's decision on principle `P`,
   #1694 comment 7309633108), executed on `GAUGE-S1.md` (reviewed; nits applied) and `GAUGE-S2.md`.
   Nothing here changes a manuscript statement or a status, adopts a premise, or is a premise of an
@@ -16,8 +18,13 @@
   local-gauge criterion and moves sites. It does not decide S4–S5.
 - **Boundaries.** #873: no field equations, source coupling, curvature step or Mannheim comparison.
   #1049: site- and time-dependent transformations are classified against S1's data only (R, Y, L, C);
-  their admissibility as OI gauge transformations stays with #1049 (§8). Posit (xvi) is not weakened
-  or reinterpreted here; the question it raises goes to the owner (§4).
+  their admissibility as OI gauge transformations stays with #1049 (§8). Posit (xvi) is unchanged:
+  "Keep posit (xvi) unchanged." (#1694 comment 7310007289, `amaybaum`, 2026-12-01T11:42:01Z).
+- **Owner decisions applied** (#1694 comment 7310007289, `amaybaum`, 2026-12-01T11:42:01Z): "Keep posit (xvi) unchanged."; "Retain the
+  time-indexed case as a conditional mathematical observation without established physical
+  consequences."; "Withdraw H-ATT and document why it does not provide an independent physical
+  explanation."; "Keep S3's conclusions provisional until independently reviewed."; "Preserve all
+  three overall outcome classes." 
 - **Pin and notation.** As in `GAUGE-S1.md` §0. S1's data, morphisms, Lemma 7.1 (naturality),
   Definition 7.2 (`D_I^rel`) and Examples E1–E7 are cited as "S1 §n". Results produced here are A or
   D. Every R verdict at `D_I^rel` carries its K8 record (§5).
@@ -27,8 +34,8 @@
 | Question | Outcome | Layer |
 | --- | --- | --- |
 | Q3a | Classification complete for both data (§3 table). At the coordinate datum the R classes are the hidden-supported relabellings (and, at `D^pop` per window, the GR injections); every relabelling that moves or relabels visible sites is L. At `D_I^rel` those L classes become R, each by construction, and K8 records them as the L-quotient (non-gem). Every R class on S1's realization class is time-independent, hence global R by §1.1. | A |
-| Q3b | On S1's realization class (one map, posit (xvi)): negative. No datum-preserving class meets the local-gauge criterion, because every morphism is time-independent; state dependence of the graph adds no new kind. On time-indexed descriptions: the hidden-supported time-dependent relabellings are R at `D^coh`, `D^pop`, `D^comb`, `D^pas`, meet the local-gauge criterion, and move hidden sites. Whether such descriptions are admissible under posit (xvi) is the precondition; the corpus does not settle it, and it is put to the owner. Q3b is therefore reported **inconclusive** for a local-gauge positive, with that blocking step. | A |
-| Q3c | H-ATT is named as the plan states it, carried into every use. Its failure condition, made well posed as S1 §12 requires, depends on a choice the plan did not fix: the record-structure datum `r`. For every admissible `r` the outcome is already fixed by S1's results: tautological (no content) or met (refuted). Fixing `r` now would select the verdict. **Obstruction reported; no Q3c verdict printed.** | A (structural lemmas only) |
+| Q3b | **Negative on S1's realization class** (one map; posit (xvi), unchanged): no datum-preserving class meets the local-gauge criterion, because every morphism is time-independent; state dependence of the graph adds no new kind. The time-indexed case (hidden-supported time-dependent relabellings: R at `D^coh`, `D^pop`, `D^comb`, `D^pas`, meeting the criterion, moving hidden sites) is retained as a conditional mathematical observation without established physical consequences. | A |
+| Q3c | **H-ATT withdrawn** by owner decision. Documented reason (§6): its consequence cannot be tested independently. For every record-structure datum it either holds by definition or fails on S1's own examples; and on the relational datum its R verdicts are K8 non-gems. Without H-ATT there is no route in this investigation to diffeomorphism-type redundancy on the observer's own region. | A |
 | Q3d | Conditions for a continuum statement listed; none is established; no continuum claim. | — |
 | Controls | K8 applied to every R verdict at `D_I^rel` (all non-gem); K1, K2, K6 consistent. | A |
 
@@ -121,26 +128,20 @@ sites are hidden.* A. K8: the coordinate kind is R (`I` fixed), so the verdict i
 Productivity (§A.31): the content is S1 Lemma 4.1 applied at each time (hidden labels are traced at
 every step); it constrains no dynamics and says nothing about visible sites.
 
-**Precondition and its status.** A local-gauge positive on this class needs time-indexed
-descriptions to be admissible descriptions of a realization. That is a precondition (Proposition 4.1:
-without time dependence the criterion fails). Whether it is met is not settled in the corpus:
-- posit (xvi) states that the evolution is the iterate `φ^t` of one map;
-- in the new coordinates the step maps `φ'_t` differ from step to step, so the described evolution is
-  not presented as an iterate of one map, although the history is the same up to relabelling;
-- whether (xvi) constrains the physical evolution only, or every admissible coordinate description,
-  is not stated in `Main:740` or elsewhere in the corpus (searched: `composition`, `iterate`,
-  `time-dependent` in `papers/Main.md` and `papers/Substratum.md`). The hits for `time-dependent`
-  (`Main:656`, `Main:660`) concern time-dependent visible kernels of one fixed bijection and the
-  time-dependent invisible deformations of coherent lifts (E2.7). Those are representation-level
-  (kind C) freedoms, S2's material, not substratum descriptions. `Main:660` records that their
-  nonuniqueness "is carried by time dependence specifically", the representation-side counterpart
-  of Proposition 4.3, which is reported to S5 and not used here.
+**Conditional observation (time-indexed case).** Lemma 4.2 and Proposition 4.3 are retained as a
+conditional mathematical observation without established physical consequences, by owner decision
+("Retain the time-indexed case as a conditional mathematical observation without established
+physical consequences." (#1694 comment 7310007289, `amaybaum`, 2026-12-01T11:42:01Z)). Their condition is that time-indexed descriptions be
+treated as descriptions of a realization; S1's realization class, fixed by posit (xvi) ("Keep posit
+(xvi) unchanged."), does not contain them, and none is admitted here. The corpus hits for
+`time-dependent` (`Main:656`, `Main:660`) concern representation-level freedoms: time-dependent
+visible kernels of one fixed bijection, and the time-dependent invisible deformations of coherent
+lifts (E2.7), whose nonuniqueness `Main:660` records as "carried by time dependence specifically".
+Those are reported to S5 as the representation-side counterpart of Proposition 4.3, not used here.
 
-S3 does not decide this. Admitting time-indexed descriptions as realizations would change S1's
-realization class and may weaken (xvi); per plan Q3b and §A.50 items 2 and 6, it is **put to the
-owner and not assumed**. **Q3b verdict: inconclusive** for a local-gauge positive, blocking step: the
-admissibility of time-indexed descriptions under posit (xvi). Even if admitted, the positive moves
-hidden sites only; the observer's region stays as in §3's plain reading.
+**Q3b verdict: negative on S1's realization class** (Proposition 4.1): no datum-preserving class on
+the state-dependent graph class meets the local-gauge criterion. The conditional observation above
+moves hidden sites only, and has no established physical consequence.
 
 ## 5. K8 record
 
@@ -152,61 +153,58 @@ Every R verdict at `D_I^rel` in §3 and §4:
 | `G_rel` (b), (c) | L | yes (S1 Lemma 7.1, Definition 7.2) | non-gem (coherence relabelling) |
 | translations, point-group elements | L (Y on states) | yes | non-gem |
 | (J) on hidden sites | R at `D^pop` per window | — | not an L-quotient verdict |
-| time-dependent hidden relabellings | R (descriptions; Lemma 4.2) | — | not an L-quotient verdict; blocked by §4 precondition |
+| time-dependent hidden relabellings | R (descriptions; Lemma 4.2) | — | not an L-quotient verdict; conditional observation only (§4) |
 
 No positive for diffeomorphism-type redundancy on the observer's region is obtained at `D_I^rel`.
 
-## 6. Q3c: H-ATT
+## 6. Q3c: H-ATT, withdrawn
 
-**Naming.** The plan's re-review accepted H-ATT's motivation and tests as plan text (`GAUGE-REVIEW.md`,
-B4 disposition), the condition the plan sets for naming it. It is named here exactly as plan S3
-states it: posited for this investigation, local, not a framework premise; carried into every
-conclusion that uses it. Plan §6 requires its statement and tests to be part of a reviewed S3 note
-before any verdict using it is printed; this note is unreviewed.
-
-**Two structural lemmas (H-ATT is not a premise of either).**
+**Decision.** "Withdraw H-ATT and document why it does not provide an independent physical
+explanation." (#1694 comment 7310007289, `amaybaum`, 2026-12-01T11:42:01Z). H-ATT is used in no verdict of this note. Q3c is not run. The
+documentation follows; it rests on two structural lemmas and S1's results, none of which uses H-ATT
+as a premise.
 
 **Lemma 6.1 (covariance gives the L-quotient).** *Let an interface rule `x ↦ I(x)` be covariant,
-`I(g·x) = g·I(x)` for every relabelling `g` (test (i)). Then `D_{I(g·x)}(g·x) = (g_V)_* D_{I(x)}(x)`, so
-every relabelling of a realization is R at the datum read through the rule modulo visible labels,
-and that datum restricted to the relabelling orbit of `x` is `D_I^rel`.* A (S1 Lemma 7.1). So for
-relabellings of one realization, H-ATT's R verdicts are the L-quotient, and K8 reports them as
-non-gem (test (iii)).
+`I(g·x) = g·I(x)` for every relabelling `g` (H-ATT's test (i)). Then
+`D_{I(g·x)}(g·x) = (g_V)_* D_{I(x)}(x)`, so every relabelling of a realization is R at the datum read
+through the rule modulo visible labels, and that datum restricted to the relabelling orbit of `x` is
+`D_I^rel`.* A (S1 Lemma 7.1).
 
 **Lemma 6.2 (marker).** *If the rule depends on the dynamics only and the automorphism group
 `{g : gφg^{-1} = φ}` acts transitively on sites (for example a translation-invariant rule on a
 periodic lattice), a covariant rule selects no proper nonempty region.* A: covariance gives
 `I(x) = g·I(x)` for each automorphism `g`, so the selected region is invariant under a transitive
-group. A proper region therefore needs a marker in the state, the situation plan test (ii) addresses;
-the R class is then at most the marker's stabilizer.
+group. A proper region needs a marker in the state, and the R class is then at most the marker's
+stabilizer (H-ATT's test (ii)).
 
-Neither lemma uses H-ATT as a premise. Lemma 6.1 already fixes test (iii)'s outcome for relabellings
-of one realization.
+**Why H-ATT gives no independent physical explanation.**
+1. *On the relational datum, its R verdicts are K8 non-gems.* By Lemma 6.1 any interface rule that
+   passes H-ATT's own covariance test turns every relabelling of a realization into R exactly as
+   `D_I^rel` does: the L-quotient. K8 reports such verdicts as coherence relabellings. H-ATT therefore
+   adds nothing to S1's hypothesis-free relational datum for transformations of one realization.
+2. *Its stated consequence cannot be tested independently.* The consequence (observers whose regions
+   carry isomorphic record structures have equal data whatever their site labels) becomes a checkable
+   statement only once a record-structure datum `r` and a label identification `β` are fixed (S1 §12).
+   Its condition reads `r_{I_1}(x_1) = β_* r_{I_2}(x_2)` and `D_{I_1}(x_1) = β_* D_{I_2}(x_2)`. For
+   every choice of `r` its truth is already settled by S1:
 
-**The failure condition, made well posed (S1 §12), and the obstruction.** The plan fixes that
-H-ATT's consequence ("observers whose regions carry isomorphic record structures have equal data
-whatever their site labels") fails if two observers have isomorphic record structures and unequal
-coordinate data. S1 §12 requires two choices before the check: a record-structure datum `r`, one of
-S1's data or a stated coarsening; and the identification of labels, taken as the bijection `β` of
-visible labels that carries one observer's `r` to the other's. With both fixed, the condition reads:
-`r_{I_1}(x_1) = β_* r_{I_2}(x_2)` and `D_{I_1}(x_1) ≠ β_* D_{I_2}(x_2)`. Its outcome is then fixed by
-S1 for every admissible `r`:
+   | Choice of `r` relative to `D` | Status of the consequence | Basis |
+   | --- | --- | --- |
+   | `r` determines `D` (`r = D`, or finer) | true by definition; no observation can contradict it | S1 §3 order |
+   | `r` strictly coarser than `D` (e.g. `r = D^pop` or `D^pas`, `D = D^coh`) | false: two observers with equal `r` under `β` and unequal `D` exist, in two systems (S1 E1) and in one system (Example S3-1) | S1 Prop. 3.2 (O1); Example S3-1 |
+   | `r` incomparable with `D` | no such datum is defined in S1 or the plan | — |
 
-| Choice of `r` relative to `D` | Outcome | Basis |
-| --- | --- | --- |
-| `r` determines `D` (`r = D`, or `r` finer) | the consequence holds by definition; the check cannot fail; no content (K8-type) | S1 §3 order |
-| `r` strictly coarser than `D` (e.g. `r = D^pop` or `D^pas`, `D = D^coh`) | the condition is met: two observers with equal `r` under `β` and unequal `D` exist, in two systems (S1 E1) and in one system (Example S3-1) | S1 Prop. 3.2 (O1), Example S3-1 |
-| `r` incomparable with `D` | no datum of this kind is defined in S1 or the plan | — |
+   So the consequence is either empty or contradicted by S1's own constructions. Choosing `r` would
+   select the outcome; neither choice is a prediction beyond the material H-ATT was formulated from.
+3. *Its motivation does not single out a region.* By Lemma 6.2 a rule that depends on the dynamics
+   alone cannot identify a proper region in a symmetric system; the identification needs a marker in
+   the state. The marker's stabilizer then bounds the R class.
 
-The plan as fixed names S1's Q1d as the place the condition is checked, and S1's Q1d exhibits no
-such pair (S1 §6). The pairs in the second row come from S1's Q1a examples and from this note. So
-the literal condition is not met. Each well-posed version is either empty or met, depending only on
-`r`. The plan does not fix `r`. Choosing it now, with the outcomes above known, would select H-ATT's
-verdict, which plan §3 and the instruction not to fit a hypothesis to outcomes exclude. **This is an
-obstruction in the plan. S3 stops at this point for Q3c.** H-ATT is not used in any verdict of this
-note. Tests (i) and (ii) are not run beyond Lemmas 6.1–6.2. Q3c is not answered. The decision
-needed: fix `r` and `β` for H-ATT's consequence, or withdraw H-ATT from this investigation. This
-belongs to the owner, or to the reviewer under the plan.
+**Consequence for objective 3.** Without H-ATT, and with no other relational-interface hypothesis
+constructed (as the plan states), there is no route in this investigation to diffeomorphism-type
+redundancy on the observer's own region. A transformation that moves the observer's sites is L at
+the coordinate datum, and its R verdict at `D_I^rel` is the L-quotient (§3, §5). This negative is
+scoped to the constructions tested; it is not a statement about every observer-level extension.
 
 **Example S3-1 (one system).** Bits at sites `a`, `b`, `y`; `φ(a, b, y) = (a, b, y ⊕ b)`; uniform prior.
 Observer 1 at `V = {a}`, observer 2 at `V = {b}`, `β : a ↦ b` on values. Passive records: both
@@ -219,10 +217,10 @@ on `a`, so `Φ_1 = id`; at `{b}` the hidden part `(a, y ⊕ b)` differs between 
 
 No continuum claim is made. A statement that a discrete local-gauge R class converges to
 diffeomorphism redundancy would need all of the following, none established:
-1. a discrete local-gauge R class that moves sites, admissible on the realization class: blocked at
-   §4 (posit (xvi) question), and hidden-site-only where it exists;
+1. a discrete local-gauge R class that moves sites on the realization class: none exists there
+   (Proposition 4.1); the time-indexed case is a conditional observation, moving hidden sites only;
 2. for the observer's own region, content beyond the L-quotient (§5), which needs a relational
-   interface hypothesis that survives K8; H-ATT is blocked at §6;
+   interface hypothesis that survives K8; H-ATT is withdrawn (§6) and none other is constructed;
 3. a smooth-manifold limit of the coupling graph with a metric: an input wherever used (E3.1,
    `GR:162`); the kinematic emergence results are consistency-level (E3.2, `GR:693–701`);
 4. the curvature step (iv) of the discrete Einstein equation, open (E3.4, `SM:144`), outside S3 by
@@ -250,32 +248,29 @@ diffeomorphism redundancy would need all of the following, none established:
 
 ## 9. To the owner, and what S4–S5 carry
 
-**To the owner:**
-1. **Posit (xvi).** Are time-indexed coordinate descriptions of one evolution admissible
-   realizations? This needs an owner decision because it may weaken (xvi) (§4). Q3b stays
-   inconclusive until then.
-2. **H-ATT.** The record-structure datum `r` (and the label identification `β`) of H-ATT's consequence
-   must be fixed, or H-ATT withdrawn, before Q3c can run (§6). Every admissible choice has a
-   predetermined outcome, recorded in §6 so that any choice reads off mechanically.
+**Owner decisions recorded** (#1694 comment 7310007289, `amaybaum`, 2026-12-01T11:42:01Z): posit (xvi) unchanged; the time-indexed case
+retained as a conditional mathematical observation without established physical consequences;
+H-ATT withdrawn, with the reason documented in §6; S3's conclusions provisional until independently
+reviewed; all three overall outcome classes preserved.
 
 **S4 carries:** §3's rows for site-dependent internal bijections; Lemma 2.1 (a configuration
 bijection's kind is decided by its visible action); the hidden-supported versus visible split.
 
 **S5 carries:**
 - no diffeomorphism-type positive on the observer's region;
-- the hidden-site local-gauge class is conditional on the posit (xvi) decision and has
-  hidden-label content only (Proposition 4.3, productivity note);
+- the hidden-site local-gauge class is a conditional mathematical observation without established
+  physical consequences, outside S1's realization class (posit (xvi) unchanged), with hidden-label
+  content only (Proposition 4.3, productivity note);
 - every `D_I^rel` R verdict for visible relabellings is non-gem under K8;
-- H-ATT is unused, with Q3c blocked;
+- H-ATT is withdrawn (§6); without it there is no route to diffeomorphism-type redundancy on the observer's own region;
 - the local-gauge criterion is not met on S1's realization class (Proposition 4.1), a negative
   scoped to that class;
 - Q3d's conditions are unmet.
 
 ## 10. Established and open
 
-**Established here (A or D, unreviewed):** Lemma 2.1, the §3 table, Propositions 4.1 and 4.3,
+**Established here (A or D; provisional until independently reviewed):** Lemma 2.1, the §3 table, Propositions 4.1 and 4.3,
 Lemma 4.2, Lemmas 6.1 and 6.2, Example S3-1, the §5 K8 record.
 
-**Open:** the posit (xvi) question (owner); Q3c (owner or reviewer: `r` and `β`, or withdrawal); the
-continuum conditions of §7; a relational-interface hypothesis other than H-ATT (none is constructed
+**Open:** the continuum conditions of §7; a relational-interface hypothesis other than H-ATT (none is constructed
 here, as the plan states).
