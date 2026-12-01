@@ -85,7 +85,7 @@ Every placement is decided within 4 ticks. The table equals AM1's disclosed pred
 | DS | held (automatic in Part B) | held |
 | R4 | 0 | 0 |
 | Label | **CARRIER-RETAINED**: D(t₀+72) is within distance < 3 of W, and Departure fails | **CARRIER-RETAINED** |
-| Flag | **DESTRUCTIVE**: in the b = 1 run the block leaves its period-4 orbit | **DESTRUCTIVE** |
+| Flag | **DESTRUCTIVE**: in the b = 1 run the block's current slice differs from its reference orbit at some tick. At a READY placement any block-site difference sets this flag, so it does not separate a destroyed block from a rewritten one | **DESTRUCTIVE** |
 | Wire residue after t_c | yes: the with-block b = 1 wire differs from the free b = 1 wire | yes |
 
 The six NOT-READY placements are not scored. ROBUST and FRAGILE do not apply.
@@ -95,7 +95,7 @@ The two scored placements have identical clause and contact records. This is an 
 ## 4. H-RDY (OQ-2)
 
 - **Satisfiability: confirmed.** Two of the eight listed placements meet the readiness precondition under AM1's background (δ = 2, k = 1 and 2). This matches the symmetry prediction. Every failure is an S-THR coincidence (a neighbour sum of ±2) within two ticks.
-- **The ready state does not survive the write.** At both READY placements the arriving carrier takes the block off its period-4 orbit (DESTRUCTIVE), and the junction stays disturbed through the cap. So at these data the pin H-RDY prepares a block that the signal disturbs but does not leave holding a clean difference.
+- **The write is not held.** At both READY placements the arriving carrier changes the block (DESTRUCTIVE: the block differs from its reference orbit at some tick), and the junction stays disturbed through the cap. Whether the block was destroyed or rewritten into another state is not recorded. So at these data the pin H-RDY prepares a block that the signal changes but that does not meet R2 in the window.
 - **Necessity, justification and elimination: still open.** This run does not test a write without the pin. It derives nothing about the pin's source (O-RDY, #866). The pin cost is unchanged: at least the block's 4 site-slices, 64 bits, plus H-BG and the wire.
 
 ## 5. §A.31 scrutiny: could the negative be an artifact of the frozen scoring?
@@ -115,7 +115,7 @@ These are findings only. Nothing is repaired, and the verdict stands as generate
 - **F3. R2's every-tick clause and the current-slice read.**
   - In any orbit state, the block's two sites have the current slice zero on alternate ticks together, because the two sites move in phase.
   - So two block states that differ by negation (k against k + 2) agree on the block's current slice every other tick. A held difference of that form fails R2's block-site clause by construction under D1 (current-slice reads only).
-  - Here the block is DESTRUCTIVE, so this is not the case observed. It is a structural feature of the frozen R2, read only through the current slice, and it bears on any future positive at this block. It is consistent with S-COPY's two-tick obstruction, which holds only under product-Haar priors and so does not apply here.
+  - The DESTRUCTIVE flag does not decide whether the block was rewritten to the negated state, so whether this case is the one observed is open; the approved diagnostic (D1/D2) addresses it. It is a structural feature of the frozen R2, read only through the current slice, and it bears on any future positive at this block. It is consistent with S-COPY's two-tick obstruction, which holds only under product-Haar priors and so does not apply here.
 - **F4. Procedural check P4 does not cover the two scored runs.**
   - The script computes P4 (Lemma 2.1's window) before the b = 1 with-block runs, and the output's `P4_lemma21_window_all_runs` covers the free runs, K2 and the readiness runs only.
   - Q is evaluated directly and exactly, so the labels do not depend on Lemma 2.1. Only the RZ reading of those two runs is unchecked, and the plan classes P4 as a procedural check that cannot fail scientifically.
@@ -127,7 +127,7 @@ These are findings only. Nothing is repaired, and the verdict stands as generate
     - the block's state after contact in the b = 1 run;
     - the residue's extent.
   - Deciding whether F1's conflation changes the reading would need these diagnostics, which means a new run. That needs an owner decision, and it may not change the frozen labels.
-- **Assessment.** The negative is not a computational artifact. The controls are green, replay matches byte for byte, and both READY placements are scored with every clause evaluated. It is a negative *for the frozen criteria*, and F1–F3 show that those criteria are strict in three specific ways: any difference near W counts as contact, the window is anchored to the cap, and R2 requires a difference at every tick in the current slice. The data do not show a held record in the block. DESTRUCTIVE and R2's failure, independently of F1, point the same way. The result is not an obstruction to writing under other criteria, data, readouts or rules.
+- **Assessment.** The negative is not a computational artifact. The controls are green, replay matches byte for byte, and both READY placements are scored with every clause evaluated. It is a negative *for the frozen criteria*, and F1–F3 show that those criteria are strict in three specific ways: any difference near W counts as contact, the window is anchored to the cap, and R2 requires a difference at every tick in the current slice. The data do not show a held record in the block: R2 fails, independently of F1. The result is not an obstruction to writing under other criteria, data, readouts or rules.
 
 ## 6. What is and is not established
 
