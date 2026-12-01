@@ -125,6 +125,10 @@ the identity on the stabilizer of `Σ` in `U(6)` and on any local version of it.
 preserve `D_I` (S1 Lemma 4.1), as in S2 Proposition 4.1. Through the canonical dilation (S2
 Proposition 4.2), S1 morphisms act on the hidden factor only; the observer-level carrier is
 visible-site data, so no element of their image acts on it.
+*Scope.* The proposition covers observer-level objects built from the data `D_I` and the canonical
+dilation. It does not cover objects built from the rule itself: hidden-supported transformations
+change the visible–hidden link data (`M_ij ↦ M_ij ∘ g_j^{-1}`, Proposition 3.2), so an observer-level
+object read off the rule rather than the data is outside its statement.
 
 **Proposition 5.2 (the inputs are observer-level).** Each input of Theorem 5 against the substratum:
 
@@ -148,7 +152,8 @@ or L (with transport), not R. Applied at hidden sites, it is R (Proposition 3.2)
 the observer-level carrier.
 
 **Q4c verdict.** Negative for a map from S1 morphisms to the stabilizer of Theorem 5 or its local
-version, on finite link-coupled realizations: every such map is trivial (Proposition 5.1). Input
+version, on finite link-coupled realizations, for observer-level objects built from `D_I` and through
+the canonical dilation: every such map is trivial (Proposition 5.1, with its scope). Input
 ledger: `U(6)`, the complex structure, H-link, H-cust, `Σ` and the charged action are observer-level
 inputs (Proposition 5.2). The local `U(6)` transformation law exists on the complex carrier as the
 `A6-cov` identity (K: `cx2_unitary_gaugeLink`), outside S1's finite realization class, and imposes no
