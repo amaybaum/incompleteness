@@ -133,7 +133,7 @@ Range lines follow Appendix A. "A2 and A5" and "A2/A5" become "A2" at 33, 331, 3
 | 230 | "The remaining structural conditions A2 (deterministic bijection) and A5 (linearity) still fail per §6's analysis — lattice Monte Carlo is stochastic, and the Yang-Mills commutator-squared interaction remains nonlinear at the lattice level." | "The remaining structural condition A2 (deterministic bijection) still fails per §6's analysis: lattice Monte Carlo is stochastic." | same | over |
 | 236 | "The challenge is that the alphabet-size hypothesis is posed for linear dynamics, which the continuum matrix-model violates. The bridge fails at A5." | "The challenge is that the alphabet-size hypothesis compares systems of one dynamics class at finite alphabet sizes, which the continuum matrix model is not." | SM:94 | over |
 | 260 | "A4 (center independence), A5 (linearity), A6 (background independence)"; "while A5 imposes linearity ([Main §4.5], item (vii))" | "A4 (center independence), A6 (background independence)"; "while the selected branch takes a linear update" | same | over |
-| 296–308 | subsection "### 6.5 A5 (linearity)" | deleted; 6.6–6.9 renumbered 6.5–6.8, and "§6.8" at 439 becomes "§6.7" (no other reference at D) | same | over |
+| 296–308 | subsection "### 6.5 A5 (linearity)" | deleted; §6.6–6.9 keep their numbers (Structure:439 and :514, verification/README:2335 and several records cite them) | same | over |
 | 324 | table row "\| A5 (linearity) \| Fails \| ... \|" | deleted | same | over |
 | 327 | "A2, A3 on the natural reading and A5 fail" | "A2 and A3 on the natural reading fail" | same | over |
 | 329 | the paragraph "**The key failure is A5 (linearity).** ... genuinely nonlinear." | deleted | same | over |
@@ -176,6 +176,7 @@ Range lines follow Appendix A. "A2 and A5" and "A2/A5" become "A2" at 33, 331, 3
 | 1672–1673 | "It is then closed by the" / "architecture's own axiom. A5, additivity, gives" | "It is then closed under additivity, the kernel predicate `A5`, which gives" | A5 is not an axiom | over |
 | 1689 | "conditional on A5" | "conditional on additivity (`A5`)" | hypothesis stated | cond |
 | 2313 | "satisfying A2–A4 and not A5, and whether that class is admissible as OI physics is recorded as open." | "satisfying A2–A4 with a non-additive rule; whether it meets the remaining conditions is open." | A5 withdrawn | over |
+| 923 | "the Substratum paper's conditions on a substratum" | "the conditions on a substratum that the Substratum paper stated at the audit's base" | A5 withdrawn; the list A2–A6 at 924 describes the audited record and stays | over |
 
 Lines 924, 934, 1003, 1007 and 1029 describe the kernel predicates audited by a record and are
 unchanged (Appendix A).
