@@ -23,8 +23,8 @@
 | Differing sites at t₀+97 | 3 560, spread over x ∈ [−13, 54] and up to 19 sites from the line | 2 913, spread over x ∈ [−11, 52] and up to 18 sites from the line |
 
 **Rewriting versus failed record formation (the owner's requirement).** At both READY placements the block was **destroyed, not rewritten into another quiescent state.**
-- Block sites keep firing in the b = 1 run throughout the window [t₀+73, t₀+97]: 18 firings at k = 1 and 20 at k = 2.
-- Block values leave {−1, 0, 1} at several ticks: t₀+55–58, 63–64 and 67–69 at k = 1; t₀+52–53, 71–72 and 74–75 at k = 2.
+- DISRUPTED rests on criterion (ii) of D2-e, firing inside the window. Block sites fire in the b = 1 run throughout the window [t₀+73, t₀+97]: 18 firings at k = 1 and 20 at k = 2; they never fire in the b = 0 run.
+- Block values also leave {−1, 0, 1}. At k = 1 this happens only before the window (t₀+55–58, 63–64 and 67–69), so it is not part of the k = 1 criterion. At k = 2 it happens before the window (t₀+52–53, 71–72) and inside it (t₀+74–75), so criterion (iii) also fails there.
 - No tick exists after which the block stops firing. The block sits inside a growing disturbance of the whole junction and bulk.
 - So at these two placements the DESTRUCTIVE flag happens to coincide with real disruption. By F6, though, the flag would have been set by a clean rewrite as well, so it is the D1 data, not the flag, that establish this.
 
@@ -118,7 +118,7 @@ The block sits inside this disturbance and keeps firing. No paper result here sa
 
 ## 5. D2-d: class statement (attempted; GAP)
 
-**Class, stated before the attempt.** Two-site registers at δ = 2 beside UNIV-2's W2 wire, with UNIV-2's signal, that meet the readiness precondition, and in which some junction site J sees its line neighbour and its register neighbour in antiphase on the probe's class. This class strictly contains the two observed placements.
+**Class, stated before the attempt** (the attempt, not the data: the class was stated after D1's data were seen, which the plan allows; this matters only if a later proof closes G1 and G2). Two-site registers at δ = 2 beside UNIV-2's W2 wire, with UNIV-2's signal, that meet the readiness precondition, and in which some junction site J sees its line neighbour and its register neighbour in antiphase on the probe's class. This class strictly contains the two observed placements.
 
 **What the paper argument gives for the class.**
 - Steps (a)–(c) need three things:
@@ -143,6 +143,14 @@ D3-AP at δ = 2, k = 0, against the frozen block:
 
 This informs the owner's D3 decision. It changes nothing in D3's design, controls or decision rule.
 
+**Recorded prediction for D3-AP: the reviewer's hand check, fixed before any D3 run.** This is from `QM-ACCREC-DIAG-RESULT-REVIEW.md` §5. It is a hand derivation only, not a control, and it does not enter D3's decision rule. It concerns δ = 2, k = 0, the only informative phase at δ = 2.
+- (0,1,0) fires at t₀+30 exactly as at the frozen k = 1 placement (s = −2), so y(0,1,0) = −1 at t₀+31.
+- (1,1,0) fires at t₀+31 (s = −2: line (1,0,0) = 0, register −1, y(0,1,0) = −1), so y(1,1,0) = −1 at t₀+32.
+- (0,1,0)'s second kick at t₀+32 is cancelled (s = +1, G = 0).
+- (1,1,0) fires again at t₀+33 (s = +2), reaching y = +2 at t₀+34. This is the resonance lemma at the second junction site.
+- (1,1,±1) spill at t₀+35.
+- Expected outcome: DISRUPTED / M-SPILL at δ = 2, k = 0, and so a NEGATIVE-SCOPED D3 headline unless some δ = 1 phase (k = 1 or 3; not predicted) holds.
+
 ## 7. What is and is not established
 
 **Established, for the two READY placements of the AM1 data (exact D1 data, all controls green):**
@@ -166,7 +174,7 @@ The scope of the NEGATIVE-SCOPED result is unchanged. D1 and D2 explain it at th
 ## 8. Reproduction (§A.42 item 1)
 
 - Script: `accrec_diag_d1.py`, SHA-256 `e067fac4a62ff530801c334bfc232b7e2cc9d88af0759f041e9a3f2d63153c1b`. Python 3 standard library only. It runs in about 6 seconds.
-- Command, run in the script's directory, with UNIT_DIR the unit directory that holds `accrec_partb.py` and `accrec_partb_am1.py` (at `cdc695d6`): `python3 -I accrec_diag_d1.py UNIT_DIR accrec_diag_d1_output.json`
+- Command, run in the script's directory, with UNIT_DIR holding `accrec_partb.py` and `accrec_partb_am1.py` from `verification/programmes/oi-qm/reconstruction/accrec-914-20261201/` on `main` at `2bfc5671` (landed by #1697; blob-identical to `cdc695d6`): `python3 -I accrec_diag_d1.py UNIT_DIR accrec_diag_d1_output.json`. Adding `-B` gives the same output hash (the independent replay used `-B`).
 - Expected output: `accrec_diag_d1_output.json`, schema `qm-accrec-diag-d1/1`, about 2.0 MB, SHA-256 `66331a32e522d57f5245ac34c4e502012d4508fb04658f99c994bdba39e9fde7`. Exit status 0. Run twice in separate directories; the outputs were byte-identical.
 - Because the output is deterministic and about 2 MB, landing the script with its expected hash may be preferred to landing the output (§A.28, §A.42 item 4). That is the owner's decision at landing.
 
@@ -187,6 +195,7 @@ The scope of the NEGATIVE-SCOPED result is unchanged. D1 and D2 explain it at th
 
 | Reference | Attached to | Classification |
 | --- | --- | --- |
-| Branch `research/accrec-914-20261201` at `cdc695d6` (both verdict scripts and the AM1 output) and `b55fe292` (plan rev 0) | Every D1 premise | **Support off `main`: a gap.** It must land no later than this record |
+| Both verdict scripts and the AM1 output (`cdc695d6` on the research branch) | Every D1 premise | **Support on `main`**: landed at `2bfc5671` (#1697), blob-identical to `cdc695d6` |
+| `b55fe292` (plan rev 0) on the research branch | Plan provenance | Provenance only |
 | #914 c.7310538625 (`amaybaum`, 2026-12-01T12:01:54Z), c.7310849591 (`amaybaum`, 2026-12-01) | Authorization; approval of D1–D2; the rewriting requirement | Provenance (owner records), quoted |
 | UNIV-2 §4 A1 and AW-UNIV-3; UNIV-1 Lemmas 2.1 and 2.2, S3 | S-PAR, D2-b, §4 and §5 context | Support on `main`. S-PAR and the lemmas of §4 are proved here |
