@@ -25,21 +25,25 @@
 | Target | N1 (L-dig) | N2 (d = 3, L-amp) | N3 (R_q) | Per target |
 |-|-|-|-|-|
 | EL (Q2a, attribution) | control | COEXISTS by the attribution rule if EMERGENT-LIN finds linearity; otherwise nothing to attribute | INCONCLUSIVE (EMERGENT-LIN records not yet available) | INCONCLUSIVE |
-| MEM (Q3) | ABSENT (M_k = 0, proved) | INCONCLUSIVE (NCR proved; M_k > 0 and TV access not shown on paper) | INCONCLUSIVE (Stage 2 deferred) | INCONCLUSIVE |
-| COH (Q4) | ABSENT | ABSENT | ABSENT | NEGATIVE-SCOPED, forced by the plan's readout (§5); see finding F-COH |
-| PROT (Q5) | control (τ = ∞) | Q5a ABSENT for m ≥ 6 (protection horizon only linear in the depth gap; for m ≤ 5 only its lower bound is proved); Q5b INCONCLUSIVE | INCONCLUSIVE (no limit dynamics; Q5b has no candidate form) | INCONCLUSIVE |
+| MEM (Q3) | ABSENT (M_k = 0, proved) | INCONCLUSIVE (α = 1, integer stencil; Haar. NCR proved; M_k > 0 and TV access not shown on paper) | INCONCLUSIVE (Stage 2 deferred) | INCONCLUSIVE |
+| COH (Q4) | ABSENT | ABSENT | ABSENT | NEGATIVE-SCOPED, forced by the plan's readout (§5); it neither supports nor counts against level interaction; see finding F-COH |
+| PROT (Q5) | control (τ = ∞) | (α = 1, integer stencil; Haar) Q5a ABSENT for m ≥ 6 (protection horizon only linear in the depth gap; for m ≤ 5 only its lower bound is proved); Q5b INCONCLUSIVE | INCONCLUSIVE (no limit dynamics; Q5b has no candidate form) | INCONCLUSIVE |
 
 The MODEL-ONLY members, Z0 and N2-1D, are reported in §3–§6. N2-1D has a protection horizon exponential in the depth
 gap, labelled COEXISTS (MODEL-ONLY). Its level-preserving control protects for all time.
 
 Unit verdict at the Stage 1 checkpoint is the four labels: EL INCONCLUSIVE, MEM INCONCLUSIVE, COH NEGATIVE-SCOPED (for the
-Q4 readout only), PROT INCONCLUSIVE. EXPLAINS was reached for no pair.
+Q4 readout only; forced by the (xiii) copy structure, so it neither supports nor counts against level interaction), PROT INCONCLUSIVE. EXPLAINS was reached for no pair.
 
 **Two findings for the owner.**
 - **F-COH (the plan's Q4 readout).** Q4 fixes a readout of one bit of the current slice. Under that readout every rule in
   the second-order (xiii) form gives an entanglement-breaking one-step channel, interacting or not (§5). The ABSENT labels
   therefore say nothing about level interaction. A readout that includes both slices of the visible site, as in Main
   Corollary 1, is the meaningful variant. Changing the readout is an amendment for the owner, and it is not made here.
+  A two-slice one-bit readout has a visible alphabet of 4, so its Choi state is 4 ⊗ 4. There the Peres–Horodecki
+  criterion decides only the non-EB direction (a negative partial transpose suffices), and an EB negative needs an
+  explicit measure-and-prepare decomposition. The amendment should state this, or name a two-valued function of both
+  slices for which the 2 ⊗ 2 criterion is exact.
 - **F-PROT (E2 for the protection horizon).** By the D-PROT identity, an interacting rule always protects less than its
   level-preserving control. So EXPLAINS is unreachable for Q5a by construction. Only COEXISTS or ABSENT can occur, and
   Q5b (selective protection) is the only route to EXPLAINS on this target. This is recorded, and it changes no label.
@@ -131,12 +135,12 @@ which is stated on ℝ/ℤ.
 |-|-|-|-|-|
 | N1 / L-dig | level-preserving, d = m | = m | on ℤ_2^Λ (NATIVE-PADIC-1) | [EA-main] |
 | P1 / L-dig | level-preserving | = m | on ℤ_2^Λ (integer polynomial, continuous) | [EA-main] |
-| N2 / L-amp (d = 3, α = 1) | saturates at t = 1 (K-SAT) | m + t·log₂(3 + 2√2) + O(log t): two-sided for m ≥ 4, upper bound for m ≤ 3 | automorphism of (ℝ/ℤ)^{2Λ} | positive entry [P-here] |
-| N2-1D / L-amp | saturates (K-SAT) | m + log₂ t + O(1) on ℤ, with explicit bounds m + ⌊½ log₂((2t + 1)/6)⌋ ≤ d^μ ≤ m + 5 + ⌈log₂(2t + 1)⌉ (lower bound for m ≥ 4); m + log₂ t + O(log L) on a ring | yes | positive entry [P-here], MODEL-ONLY |
+| N2 / L-amp (d = 3, α = 1, integer stencil; Haar prior) | saturates at t = 1 (K-SAT) | m + t·log₂(3 + 2√2) + O(log t): two-sided for m ≥ 4, upper bound for m ≤ 3 | automorphism of (ℝ/ℤ)^{2Λ} | positive entry [P-here] |
+| N2-1D / L-amp | saturates (K-SAT) | m + Θ(log₂ t) on ℤ: between ½ log₂ t − O(1) and log₂ t + O(1), with explicit bounds m + ⌊½ log₂((2t + 1)/6)⌋ ≤ d^μ ≤ m + 5 + ⌈log₂(2t + 1)⌉ (lower bound for m ≥ 4; the coefficient of log₂ t is proved only to lie in [½, 1]); m + log₂ t + O(log L) on a ring | yes | positive entry [P-here], MODEL-ONLY |
 | N2-1D / L-dig | level-preserving | = m | yes | [EA-main] (F1) |
-| N3 / L-dig | not level-preserving (W1) | no infinite-carrier value | none: not a projective system (C3) | negative entry; C3 [P-main], unreviewed |
-| N3 / L-amp | — | no infinite-carrier value: R_q has no ℝ/ℤ form, since α = 1/3 is not an endomorphism of ℝ/ℤ, and its archimedean limit RZ on ℤ is non-compact, with no reference prior | none on ℝ/ℤ | negative entry [P-here, from C3 Step 2] |
-| X-NL, S1 / L-dig | not level-preserving (C1, D5) | no infinite-carrier value | none (C3 Step 1 covers every member with Π) | [EC-main], C3 [P-main] |
+| N3 / L-dig | not level-preserving (W1) | no infinite-carrier value | none: not a projective system (C3 step 1) | negative entry; C3 step 1 [EA-main], independently reviewed (`A5-S6-REVIEW.md` item 4k, CONFIRM) |
+| N3 / L-amp | — | no infinite-carrier value: R_q has no ℝ/ℤ form, since α = 1/3 is not an endomorphism of ℝ/ℤ, and its archimedean limit RZ on ℤ is non-compact, with no reference prior | none on ℝ/ℤ | negative entry [P-here], from C3 step 2 [P-main], independently reviewed (`A5-S6-REVIEW.md` item 4k; its SL sentence corrected by CHECKPOINT-S6-CORRECTIONS C9, not used here) |
+| X-NL, S1 / L-dig | not level-preserving (C1, D5) | no infinite-carrier value | none (C3 step 1 covers every member with Π) | [EC-main]; C3 step 1 [EA-main], independently reviewed (item 4k) |
 | Z0 / L-dig | level-preserving | = m | yes | [EA-main] (F1) |
 | Z0 / L-amp | saturates for a ≠ 0. For a = 0, x(t) = ±(a copy), so the readout changes only on the boundary event, which has positive mass on a truncation; the worst case saturates there as well | a = 0: m; a = 1: bounded; a = 2: logarithmic; a = 3: linear at ≈ 1.388 bits per step | yes | [P-here] |
 
@@ -176,7 +180,9 @@ property of the normalized wave rule of SM §4.1. This is carried into every N2 
     the instance of Q0.2's coincidence condition, consistent with non-EB for w < κ. Both controls are green.
 
 **Labels.**
-- Every candidate and control is ABSENT on Q4's readouts: N1, N2 and N3, as well as P1, Z0 and N2-1D. COH is therefore
+- Every candidate and control is ABSENT on Q4's readouts: N1, N2 and N3, as well as P1, Z0 and N2-1D. The plan fixes Q4
+  readouts for Z0, N2-1D and N3 only; for N1 and N2 the N2-1D/N3 readout (one site's current-slice level-1 bit) is applied by
+  extension, which Proposition C covers because it holds for every current-slice readout. COH is therefore
   NEGATIVE-SCOPED. The scope is the Q4 readouts and Level-two coherence.
 - *§A.31.* The result is forced by the copy structure x_prev′ = x of (xiii), not by level interaction. So it neither
   supports nor counts against the hypothesis. It exposes that the Q4 readout has no passing instance (finding F-COH). The
@@ -214,7 +220,8 @@ level-m factor exists and the readout is all of it. So M_k = 0 for every k.
     [2^{2−2m}, (1 − 2^{−m})²/8). Such a t exists when, at the first t where ‖a^{(i)}(t)‖₂ ≥ θ = √6·2^{n−m+1}, the norm exceeds
     θ by a factor ρ whose square is at most the window ratio 2^{2m−5}(1 − 2^{−m})². The recursion gives
     ‖a(t+1)‖₂ ≤ (sum of stencil weights)·‖a(t)‖₂ + ‖a(t−1)‖₂, so ρ ≤ 7 for N2 (needs m ≥ 6) and ρ ≤ 4 for Z0 with a = 3
-    (needs m ≥ 5). For N2-1D on ℤ and Z0 with a = 2 the norms are exact and grow by a factor of at most √3 per step (m ≥ 4).
+    (needs m ≥ 5). For N2-1D on ℤ and Z0 with a = 2 the norms are exact and grow by a factor ρ with ρ² ≤ 5 per step (the largest at t = 0 → 1
+    for Z0 with a = 2, from 1 to √5; at most 3 for N2-1D), within the m = 4 window ratio of about 7.03 (m ≥ 4).
     The first crossing time is bounded through the lower row bounds of §3.2.
   - A union bound of Lemma U over t ≤ T bounds it from below: τ^μ ≥ max{T : Σ_{t≤T} Σ_{i∈R} 2^{m+1−n}‖a^{(i)}(t)‖₁ ≤ 1/16}.
 - *Results by rule.*
@@ -290,7 +297,7 @@ Paper work does not settle every entry, so plan §8 would allow a Stage 2 reques
 C-COH is superseded by Proposition C for the Q4 readouts. The owner has deferred Stage 2, and no request is made here.
 
 **For the owner.**
-- (1) F-COH: whether to amend Q4 to a two-slice readout.
+- (1) F-COH: whether to amend Q4 to a two-slice readout, with the 4 ⊗ 4 decision rule stated in §1.
 - (2) Whether Q5's E2 should be read as in F-PROT.
 
 Neither is acted on.
@@ -304,3 +311,15 @@ Neither is acted on.
 | PR #1698 (EMERGENT-LIN) | checked for the absence of results | provenance |
 
 No result here rests on content off `main` other than the plan it executes.
+
+## 10. Review disposition (independent review, ACCEPT WITH NITS)
+
+| Finding | Disposition | Where | Label change |
+|-|-|-|-|
+| 1 (required): N2-1D on ℤ overstated as m + log₂ t + O(1) | Restated as m + Θ(log₂ t), between ½ log₂ t − O(1) and log₂ t + O(1), coefficient proved only to lie in [½, 1]; the ring statement and the Q5a horizons are unchanged | §3.3 | none |
+| 2: Z0 with a = 2 growth factor | Corrected to ρ² ≤ 5 (t = 0 → 1); still within the m = 4 window, so "m ≥ 4" stands | §6 Q5a | none |
+| 3: Q4 readouts for N1 and N2 | Stated as an extension of the N2-1D/N3 readout, covered by Proposition C | §5 | none |
+| 4: α scope in the headline | "α = 1, integer stencil; Haar" added to the N2 headline cells and the N2 Q1 row | §1, §3.3 | none |
+| 5: C3 status | C3 step 1 [EA-main] and step 2 [P-main], independently reviewed (`A5-S6-REVIEW.md` item 4k), step 2's SL sentence corrected by C9 and not used | §3.3 | none |
+| 6: 4 ⊗ 4 Choi state for a two-slice readout | Added to the F-COH amendment proposal | §1, §8 | none |
+| 7: COH headline wording | "Neither supports nor counts against level interaction" placed beside the label wherever it is quoted | §1 | none |
