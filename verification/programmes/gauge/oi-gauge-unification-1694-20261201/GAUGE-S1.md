@@ -7,9 +7,10 @@
   note that the plan (§6) requires before S2–S4 rely on it. Nothing here changes a manuscript
   statement or a status, adopts a premise, or is a premise of an established claim (AGENTS.md §A.46
   item 7).
-- **Authorization.** Executed for the designated writer of #1694 under the owner's approval of the
-  plan for step S1, as relayed to this execution; the approval record is cited by the writer, not
-  restated here. Scope: S1 only. No computation, manuscript change, new framework premise, commit,
+- **Authorization.** Executed for the designated writer of #1694 under the owner's plan approval,
+  #1694 comment 7309074522 (`amaybaum`, 2026-12-01T11:02:06Z): "Approve the independently reviewed
+  and revised plan for execution. Preserve all three outcome classes …" and "Proceed with the
+  approved #1694 … plans". Scope: S1 only. No computation, manuscript change, new framework premise, commit,
   push or GitHub write.
 - **Goal link (§A.47).** Serves #1694 (objective 1). S1 decides which observational datum and which
   algebraic structure S2–S4 use, and whether a principle `P` is named for class (a). It does not
@@ -32,12 +33,12 @@
 
 | Question | Outcome | Layer |
 | --- | --- | --- |
-| Q1a | Positive. One interface-indexed datum `D_I` is defined with all listed data as special cases (E2.5 as the same table format evaluated on completions). `D_I`-equality is an equivalence relation. Seven implications among the data and four strictnesses are proved; three strictnesses are open. | A |
-| Q1b | Positive for type (γ) at the coherent datum and at the population datum per horizon; (α) and (β) refuted for the generated structure. (i) after (iii) is a datum-preserving morphism at a non-uniform enlarged prior exactly when the relabelling transports (or stabilizes) the prior; with the prior held fixed it fails (counterexample). The generated equivalence relation is contained in `D_I`-equality; at the coherent datum it is strictly smaller. | A, with K inputs |
+| Q1a | Positive. One interface-indexed datum `D_I` is defined with all listed data as special cases (E2.5 as the same table format evaluated on completions). `D_I`-equality is an equivalence relation. Eight implications among the data are proved; four strictnesses are proved (O1, O2, O6, O8), two are open (O3, O7) and two are not examined (O4, O5). | A |
+| Q1b | Positive for type (γ), in the plan's list sense (§4.3), at the coherent datum and at the population datum per horizon; (α) and (β) refuted for the generated structure. (i) after (iii) is a datum-preserving morphism at a non-uniform enlarged prior exactly when the relabelling transports (or stabilizes) the prior; with the prior held fixed it fails (counterexample). The generated equivalence relation is contained in `D_I`-equality (sound); at the coherent datum it does not exhaust `D_I`-equality (Proposition 4.4), so (γ) is not a completeness statement. | A, with K inputs |
 | Q1c | Negative on the class of interfaces whose readouts resolve the visible configuration: family (ii) is not a map of data. Inconclusive for coarser readouts; blocking step: the cross-alphabet correspondence `SM:94` does not construct. | A; O |
 | Q1d | Nested: positive in the direction `D_{I'}`-equivalence ⇒ `D_I`-equivalence; negative for the converse (counterexample). Non-nested: neither equivalence implies the other (counterexamples); they are related only through common nested coarsenings or refinements, when the compatibility conditions of Proposition 6.3 hold. H-OBS is not needed and is not named. | A |
 | Q1e | Positive. The relational datum `D_I^rel` is defined without hypothesis; a naturality lemma makes it the coordinate datum modulo transported visible labels. Each existing datum is placed as relational or label-dependent. | A |
-| S1 note | No principle `P` is named; class (a) cannot be reached in this investigation (plan §1.2(a)). | — |
+| S1 note | No principle `P` is named; under the plan's S1 rule class (a) cannot be reached in this investigation (plan §1.2(a)); owner decision pending before S5 (§11). | — |
 | Controls | K1, K2, K3, K6 behave as stated. | K, A |
 
 ## 2. Definitions
@@ -188,7 +189,7 @@ Defining properties, each proved (P) or refuted (R) separately:
 | --- | --- | --- | --- |
 | (α) group acting on one carrier | one carrier | R: (iii) changes `\|C_H\|` | R: (iii) changes the carrier; (J) changes the site set |
 | | closure, identity, inverses, associativity, well-definedness | P for (i) alone: `Sym(C_H)` acts on the bijections of `C_V × C_H` (A; datum K/A) | P for (i′) alone: `Sym(C_H)^{C_V}` (A) |
-| (β) groupoid, invertible morphisms between carriers | inverses | R: `p_A` with `\|A\| ≥ 2` is not injective, and no morphism `y → x ⊗ A` exists (a morphism never increases the carrier) | R: as for `D^coh`; a non-surjective (J) has no inverse injection (Example E1) |
+| (β) groupoid, invertible morphisms between carriers | inverses | R: `p_A` with `\|A\| ≥ 2` is not injective, and no morphism `y → x ⊗ A` exists (a morphism never increases the carrier) | R: as for `D^coh`; in addition, for `n ≥ 2` a non-surjective (J) has no inverse injection (Example E1; at `n = 1` that injection is invertible) |
 | (γ) category with non-invertible morphisms | closure | P (Lemma 4.2a) | P (Lemma 4.2b, c) |
 | | identity | P | P |
 | | associativity | P | P |
@@ -219,10 +220,13 @@ not among the defining properties the decision rule lists. It is reported here i
 is contained in `D_I`-equality, at each datum and horizon of Lemma 4.1.* Layer A (Lemma 4.1 and
 symmetry of equality).
 
-**Proposition 4.4 (strictness at the coherent datum).** *On finite bijective realizations with
-uniform hidden prior, the equivalence relation generated by hidden-unitary conjugation (which
-contains Theorem 24(i)), by Theorem 24(iii) with finite factors and unitary factor dynamics, by the
-inverses of both, and by visible relabellings, is strictly contained in `D^coh`-equality.* Witness:
+**Proposition 4.4 (non-exhaustion at the coherent datum).** *On finite bijective realizations with
+uniform hidden prior, `D^coh`-equality is not contained in the equivalence relation generated by
+hidden-unitary conjugation (which contains Theorem 24(i)), by Theorem 24(iii) with finite factors
+and unitary factor dynamics, by the inverses of both, and by visible relabellings: some pair is
+`D^coh`-equal and not so related.* Visible relabellings are L at a fixed interface (§8), so this
+generated relation is not itself contained in `D^coh`-equality; the statement is non-exhaustion
+only. Witness:
 Pair C (`|V| = 2`, `|H| = 3`). Layer: K inputs, A closure. Argument: let
 `τ_U(w) = Tr w(U)/|C_H|` on balanced words `w`. It is invariant under hidden-unitary conjugation
 (K: `trace_wordEval_hiddenConjugate`), under decoupled enlargement by a unitary `δ` (K:
@@ -232,10 +236,13 @@ the letters (K: `trace_wordEval_conj`). So the orbit of `τ_U` under visible rel
 constant along every zigzag of generators. For Pair C, `τ_U(w_0) = 1/3`, `τ_{U'}(w_0) = 0` and
 `τ_{U'}(w_1) = 0`, with `w_1` the visible relabelling of `w_0` (K: `pairC_wordTraces`), so `τ_{U'}`
 is not in that orbit of `τ_U`; and `familyAt U t = familyAt U' t` for every `t` (K: `ST3_pairC`).
-Direction: the containment `≃ ⊆ (D^coh-equality)` is Proposition 4.3; the reverse containment is
-refuted. Scope: family (ii) is not a map (§5) and the injections are not coherent morphisms (Lemma
-4.1), so neither enters. `ST4_pairC` (K) states the one-step form; the zigzag form is this note's
-A-level step.
+Direction: only the failure of `(D^coh-equality) ⊆ (generated relation)` is asserted. Scope:
+family (ii) is not a map (§5) and the injections are not coherent morphisms (Lemma 4.1), so neither
+enters. `ST4_pairC` (K) states the one-step form; the zigzag form is this note's A-level step.
+
+**Corollary 4.5.** *The relation `≃_I` of Proposition 4.3 at `D^coh`, on the same class, is strictly
+contained in `D^coh`-equality.* Layer A: containment is Proposition 4.3; on this class `≃_I` is a
+sub-relation of the relation of Proposition 4.4, so Pair C witnesses strictness.
 
 Substratum Proposition 24.2 (`Sub:280`, K) gives the contrasting case: at the block-word datum
 on a fixed carrier with spanning blocks, the classes are exactly the orbits of the hidden unitary
@@ -320,7 +327,8 @@ asserted.
 hypothesis is used.
 
 **Proposition 7.4 (translated observers).** *If `g ∈ Γ` is a lattice translation with
-`gφg^{-1} = φ` exactly, then `(x, I) ≈_rel (x, g·I)`.* Layer A. With A4's "up to gauge"
+`gφg^{-1} = φ` exactly and the hidden prior is translation-invariant (for example uniform), so
+that `g·x = x` at the transported interface, then `(x, I) ≈_rel (x, g·I)`.* Layer A. With A4's "up to gauge"
 (`Main:740`, item (xi)) the statement needs that gauge to preserve `D_I`; not examined here. This
 is the relabelling quotient, of the kind control K8 addresses: an R verdict for a transformation
 that is L at the coordinate datum is obtained here by construction.
@@ -347,7 +355,7 @@ Kinds as in plan §1.1, relative to the datum with `I` fixed: R (same datum, `I`
 datum only with `I` transported), out (not a map at fixed `I`, not datum-preserving in general, or
 leaves the class of realizations).
 
-| Family | `D^coh` | `D^pop` | `D^pas` | `D^comb` | `D^bw` (fixed carrier) | `D^rel` |
+| Family | `D^coh` | `D^pop` | `D^pas` | `D^comb` | `D^bw` (fixed carrier) | `D^rel` (over `D^pop` in the (i′) and (J) rows; over `D^coh` otherwise) |
 | --- | --- | --- | --- | --- | --- | --- |
 | (i), transported or stabilized prior | R, all `n` (K uniform; A general) | R | R (A) | R (A) | R (K, hidden unitaries) | R |
 | (i), fixed prior not stabilized | out (E3) | not examined | not examined | out (contains `D^coh`) | R (no prior) | out |
@@ -367,7 +375,7 @@ leaves the class of realizations).
 | K1 | Theorem 24(i) is R at the coherent datum | holds: Lemma 4.1 (K: `familyAt_hiddenConjugate`) |
 | K2 | `σ_v` is R at `T_ij(t)`, not R at the coherent datum; a relation treating the two alike fails | holds: Example E2 is an explicit instance (`(v⊕h, h)` is carried to the swap; equal `T_ij(t)` for all `t`, unequal `Φ_1`); S1 keeps separate morphism classes per datum |
 | K3 | no structure claims "equal channel family ⇒ conjugate" | holds: Proposition 4.4 uses `ST3_pairC` to show the opposite |
-| K6 | off-reference freedom stops being R when the hidden sector is preparable; the relation changes | holds, shown on family (i): with a hidden preparation `\|0⟩⟨0\|` in `𝔓`, a hidden flip changes the channel (Example E4), so (i) is L there and the morphism class shrinks to relabellings fixing each prepared hidden state |
+| K6 | off-reference freedom stops being R when the hidden sector is preparable; the relation changes | holds. Off-reference case: Corollary 9.8's scope paragraph (`Str:668`) states that the off-reference action "would become observable and would cease to be gauge" when the hidden sector is independently preparable, and S1's `D_I` changes with the preparation component `𝔓` in the same way. Analogue on family (i): with a hidden preparation `\|0⟩⟨0\|` in `𝔓`, a hidden flip changes the channel (Example E4), so (i) is L there and the morphism class shrinks to relabellings fixing each prepared hidden state |
 
 ## 10. Worked examples (finite, exact, checked by hand)
 
@@ -375,7 +383,8 @@ All are bits unless stated, with uniform hidden prior; the channel is read off t
 `Φ_t(|b⟩⟨c|) = Σ_h ω(h)·[K_t(b,h) = K_t(c,h)]·|A_t(b,h)⟩⟨A_t(c,h)|` (`Main:338`, part (a)), where
 `(A_t, K_t)` are the visible and hidden parts of `φ^t`.
 
-- **E1 (recorder).** `x`: `C_H = {y}`, `φ = id`. `x'`: `φ'(v, y) = (v, y ⊕ v)`. `T_ij(t) = δ_ij` for
+- **E1 (recorder).** `x`: a single hidden state, `φ = id`. `x'`: `C_H = {0, 1}` with hidden value
+  `y`, `φ'(v, y) = (v, y ⊕ v)`. `T_ij(t) = δ_ij` for
   both. `Φ_1 = id`; `Φ'_1` is complete Z-dephasing (hidden parts `y ⊕ b ≠ y ⊕ c`). The identity on
   `{v}` is an injection (J) at every horizon from the system with no hidden site to `x'`; the
   projection `x' → (no hidden site)` commutes with the visible projection and pushes the prior
@@ -413,8 +422,11 @@ All are bits unless stated, with uniform hidden prior; the channel is read off t
   refuted at `D^coh` on the class of Proposition 4.4 and proved for hidden unitaries at `D^bw` on a
   fixed spanning carrier (`Sub:280`); with the datum fixed at `D^coh`, it is refuted on that class.
   This is an eligibility finding for `P`, not S5's level-by-level test (Q5b), which stays with S5.
-  Consequence under plan §1.2(a): **class (a) cannot be reached in this investigation**; S5 assigns
-  (b) or (c).
+  Consequence under plan §1.2(a) and the S1 deliverable rule: class (a) cannot be reached in this
+  investigation, and S5 assigns (b) or (c). Whether a `P` stated after this note is admissible (the
+  re-review's alternative to the S1 rule, with its further consequence checked on material not used
+  to formulate it) is an owner decision pending before S5, given the instruction to preserve all
+  three outcome classes (#1694 comment 7309074522).
 - **H-OBS: not named** (§6).
 - **H-ATT** belongs to S3 and is neither named nor assessed here.
 - **No framework premise** is used beyond the cited theorems' hypotheses, and none is proposed.
@@ -422,8 +434,8 @@ All are bits unless stated, with uniform hidden prior; the channel is read off t
 ## 12. Established, open, and what S2–S4 carry
 
 **Established in this note (A or D, unreviewed; finite carriers; hypotheses as stated):**
-Propositions 3.1, 3.2 (O1, O2, O5, O6, O8 strict where marked), Lemmas 4.1–4.2, the Q1b decision
-(γ) at `D^coh` and at `D^pop` per horizon, Propositions 4.3–4.4, 5.1, 6.1–6.3, Lemma 7.1,
+Propositions 3.1, 3.2 (all eight implications; strictness for O1, O2, O6, O8), Lemmas 4.1–4.2, the Q1b decision
+(γ) at `D^coh` and at `D^pop` per horizon, Propositions 4.3–4.4, Corollary 4.5, 5.1, 6.1–6.3, Lemma 7.1,
 Propositions 7.3–7.4, the family table of §8, and the four control checks.
 
 **Open after S1:** strictness of O3 (`D^comb` over `D^coh`) and O7; O4, O5 strictness not examined;
@@ -436,7 +448,10 @@ cited sources; Proposition 7.4 under A4's "up to gauge".
 population datum, where (i′) is a morphism and the injections are morphisms per horizon; `F` must be
 a functor on the category of §4 (morphisms include non-invertible projections), not a group
 homomorphism; E2.5 is the completion-side evaluation of `D_I`, linked to realizations only through
-`Rep_I`; K4, K5 as the plan states.
+`Rep_I`; K4, K5 as the plan states. Also: K6/E4 (family (i) becomes L when the hidden sector is
+preparable), the input to Q2c; O3 open (`D^comb` versus `D^coh`), since Q2's operational datum lies
+above `D^coh`; Proposition 4.4 (equal `D^coh` without any exhibited relating transformation), for
+Q2b's question whether `F` is well defined on classes.
 
 **S3 carries:** `D_I^rel` (Definition 7.2) with Lemma 7.1; the family table of §8 (visible
 relabellings L at coordinate data, R at `D^rel` by construction, which is K8's case); hidden-supported
@@ -452,21 +467,43 @@ partitions are not comparable.
 **S4 carries:** the definition of (i) in §4.1 (any bijection of `C_H` applied uniformly in visible
 fibres, prior transported or stabilized); Q4a then asks whether a hidden-supported A6-cov
 transformation, with link data transported, is such a bijection and keeps the image in the class.
+Also §8's visible-relabelling row (L at every coordinate-labelled datum; R at `D^rel` by
+construction), Q4b's starting point.
 
-**S5 carries:** class (a) unreachable (§11); Proposition 4.4 and the datum-dependence of completeness
+**S5 carries:** class (a) unreachable under the plan's S1 rule; owner decision pending (§11); Q1b's outcome to be described as "(γ) in the plan's list sense; the generated relation is sound for `D_I` and, at `D^coh`, not exhaustive (Proposition 4.4)"; Proposition 4.4 and the datum-dependence of completeness
 bear on Q5b and on finding F6.
 
 **Reports for routing (no correction made):** to #914 row 19 ("Lemma 24.1: gauge exhaustiveness"),
-Proposition 4.4 and the contrast with `Sub:280`; to the owner with F5, the Q1b outcome ((i) alone is
+Proposition 4.4 and the contrast with `Sub:280`. Proposition 4.4 is unreviewed beyond the S1 review,
+at layer A over kernel inputs; its class excludes Theorem 24(iii)'s measurable and infinite factors
+(`Sub:257`) and family (ii); it is not used as a change of status, and any change to `Sub:276`'s
+"open" is for row 19's owner and the consolidated correction proposal; to the owner with F5, the Q1b outcome ((i) alone is
 a group action on one carrier; with (iii) the structure is a category of carrier maps) and with F6,
 §4.3; for F6's related sites, the Remark at `Sub:300` ("defined by the condition that all
 observables are preserved") reads the gauge group by the same completeness-as-definition reading as
 `ch19:234`.
 
-**Plan reading recorded for the S1 review.** Q1b's (γ) contains the clause "whose generated
-equivalence relation is `D_I`-equality on its image", which the decision rule's list of defining
-properties does not contain. This note applies the rule's list and reports the clause separately
-(§4.3: containment proved, equality refuted at `D^coh`). If the clause is read as a defining
-property in the equality sense, no type has all its properties proved at `D^coh`, and the plan
-names no outcome for that case; the S1 review is asked to confirm the reading before S2–S4 rely on
-the outcome.
+**Plan reading.** Q1b's (γ) contains the clause "whose generated equivalence relation is
+`D_I`-equality on its image", which the decision rule's list of defining properties does not
+contain. This note applies the rule's list and reports the clause separately (§4.3: containment
+proved; exhaustion refuted at `D^coh`). The S1 review confirmed the list reading (plan §1.3, §5
+non-goal on completeness); an equality reading would be a plan amendment, not a correction of S1.
+
+## 13. Review disposition
+
+Review `GAUGE-S1-REVIEW.md` (verdict ACCEPT WITH NITS) of the note at `84d9b05b`.
+
+| Finding | Change |
+| --- | --- |
+| 1 (required) | Proposition 4.4 restated as non-exhaustion; the containment, for the relation without visible relabellings, is Corollary 4.5 |
+| 2 (owner) | Not acted on in substance. §11 keeps "no `P` named" and adds that admissibility of a later-stated `P` is an owner decision pending before S5; §1 and §12 (S5 entry) read "under the plan's S1 rule; owner decision pending" |
+| 3 | §0 quotes #1694 comment 7309074522 (`amaybaum`, 2026-12-01T11:02:06Z) |
+| 4 | §12 routing to #914 row 19 states the review status, the class excluded and that no status changes |
+| 5 | §1 and §12 counts corrected (four strict, two open, two not examined) |
+| 6 | §4.2 (β) refutation at `D^pop` via E1 scoped to `n ≥ 2` |
+| 7 | Proposition 7.4 adds a translation-invariant hidden prior |
+| 8 | §8 names the base datum of the `D^rel` column |
+| 9 | §9 K6 cites `Str:668` for the off-reference case and labels the family-(i) check an analogue |
+| 10 | §12 S2 and S4 entries extended |
+| 11 | E1 notation corrected |
+| Check 3 recommendation | §12 S5 entry carries the recommended wording of the Q1b outcome |
