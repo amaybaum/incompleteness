@@ -1,0 +1,2078 @@
+{
+ "controls": {
+  "C-HASH": {
+   "pass": true,
+   "sha256": "abf1b00035ffa7f6b68401d36d32ab4807b000c55802b4e1c516aaaead1609bf"
+  },
+  "C-OVR": {
+   "pass": true,
+   "sha256": "2212c7d928123ab172499848c2209b7675ccc5b1031f136743938f44b90b5c39"
+  },
+  "D1_controls_on_D3": {
+   "pass": true
+  },
+  "frozen": {
+   "C-NULL": true,
+   "C-PASS": true,
+   "C-TRANS": true,
+   "K1": true,
+   "K2": true
+  },
+  "null_class": {
+   "pass": true,
+   "placements": {
+    "delta=1,k=0": {
+     "W_diff_ticks": [],
+     "label": "NO-WRITE",
+     "pass": true
+    },
+    "delta=1,k=2": {
+     "W_diff_ticks": [],
+     "label": "NO-WRITE",
+     "pass": true
+    },
+    "delta=2,k=1": {
+     "W_diff_ticks": [],
+     "label": "NO-WRITE",
+     "pass": true
+    },
+    "delta=2,k=3": {
+     "W_diff_ticks": [],
+     "label": "NO-WRITE",
+     "pass": true
+    }
+   }
+  }
+ },
+ "headline": "NEGATIVE-SCOPED",
+ "hypothesis": "H-RDY-AP: a designed anti-phase register (NSC-3/NSC-5 exception), posited, not adopted; provisional (owner, #914 c.7311649715); pin cost at least 64 bits; sourcing open (O-RDY, #866)",
+ "module_sha256": "abf1b00035ffa7f6b68401d36d32ab4807b000c55802b4e1c516aaaead1609bf",
+ "observations": {
+  "delta=1,k=0": {
+   "P4_window_with_block_b1": true,
+   "R2_block_clause_fails_at": [
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "W_diff_any_tick": [],
+   "block_differs_window_ticks": [],
+   "block_firing_window": {
+    "b0": [],
+    "b1": []
+   },
+   "block_nonternary_window": [],
+   "block_status_D2e": "UNWRITTEN",
+   "both_register_sites_differ_in_window": false,
+   "controls": {
+    "C-FIRE_with_block_b0": {
+     "firings": 0,
+     "pass": true
+    },
+    "C-ID": {
+     "mismatch": {},
+     "pass": true
+    },
+    "C-PAR": {
+     "pass": true,
+     "violations": []
+    }
+   },
+   "firing_in_W_or_block_window": {
+    "b0": [],
+    "b1": []
+   },
+   "first_junction_firing_wb1_vs_free_b1": null,
+   "junction_first_abs_y_ge_2": null,
+   "junction_sites": [
+    [
+     -1,
+     1,
+     0
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "junction_trace_t29_t36": [
+    {
+     "s_b1": {
+      "[-1, 1, 0]": -1,
+      "[2, 1, 0]": 1
+     },
+     "t": 29,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": -1,
+      "[2, 1, 0]": -1
+     },
+     "t": 30,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": -1
+     },
+     "t": 31,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": 1,
+      "[2, 1, 0]": 1
+     },
+     "t": 32,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": 1,
+      "[2, 1, 0]": 1
+     },
+     "t": 33,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": -1,
+      "[2, 1, 0]": 0
+     },
+     "t": 34,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": -1,
+      "[2, 1, 0]": -1
+     },
+     "t": 35,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": 1,
+      "[2, 1, 0]": -1
+     },
+     "t": 36,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    }
+   ],
+   "line_class": "L-PASS",
+   "line_residue_at_horizon_vs_free_b1_x": [],
+   "max_abs_y_with_block_b1": 1,
+   "spill_extent_ge2_first_tick": null,
+   "spill_first_tick": null,
+   "spill_max_dist_from_W": 0
+  },
+  "delta=1,k=2": {
+   "P4_window_with_block_b1": true,
+   "R2_block_clause_fails_at": [
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "W_diff_any_tick": [],
+   "block_differs_window_ticks": [],
+   "block_firing_window": {
+    "b0": [],
+    "b1": []
+   },
+   "block_nonternary_window": [],
+   "block_status_D2e": "UNWRITTEN",
+   "both_register_sites_differ_in_window": false,
+   "controls": {
+    "C-FIRE_with_block_b0": {
+     "firings": 0,
+     "pass": true
+    },
+    "C-ID": {
+     "mismatch": {},
+     "pass": true
+    },
+    "C-PAR": {
+     "pass": true,
+     "violations": []
+    }
+   },
+   "firing_in_W_or_block_window": {
+    "b0": [],
+    "b1": []
+   },
+   "first_junction_firing_wb1_vs_free_b1": null,
+   "junction_first_abs_y_ge_2": null,
+   "junction_sites": [
+    [
+     -1,
+     1,
+     0
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "junction_trace_t29_t36": [
+    {
+     "s_b1": {
+      "[-1, 1, 0]": -1,
+      "[2, 1, 0]": -1
+     },
+     "t": 29,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": 1,
+      "[2, 1, 0]": -1
+     },
+     "t": 30,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 1
+     },
+     "t": 31,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": -1,
+      "[2, 1, 0]": 1
+     },
+     "t": 32,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": 1,
+      "[2, 1, 0]": -1
+     },
+     "t": 33,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": 1,
+      "[2, 1, 0]": 0
+     },
+     "t": 34,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": -1,
+      "[2, 1, 0]": 1
+     },
+     "t": 35,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[-1, 1, 0]": -1,
+      "[2, 1, 0]": -1
+     },
+     "t": 36,
+     "y_b1": {
+      "[-1, 1, 0]": 0,
+      "[2, 1, 0]": 0
+     }
+    }
+   ],
+   "line_class": "L-PASS",
+   "line_residue_at_horizon_vs_free_b1_x": [],
+   "max_abs_y_with_block_b1": 1,
+   "spill_extent_ge2_first_tick": null,
+   "spill_first_tick": null,
+   "spill_max_dist_from_W": 0
+  },
+  "delta=2,k=0": {
+   "P4_window_with_block_b1": true,
+   "R2_block_clause_fails_at": [
+    73,
+    74,
+    77,
+    78,
+    83,
+    87,
+    90,
+    91,
+    92,
+    95
+   ],
+   "W_diff_any_tick": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    96,
+    97
+   ],
+   "block_differs_window_ticks": [
+    75,
+    76,
+    79,
+    80,
+    81,
+    82,
+    84,
+    85,
+    86,
+    88,
+    89,
+    93,
+    94,
+    96,
+    97
+   ],
+   "block_firing_window": {
+    "b0": [],
+    "b1": [
+     [
+      73,
+      0,
+      2,
+      0,
+      -4
+     ],
+     [
+      74,
+      1,
+      2,
+      0,
+      -4
+     ],
+     [
+      75,
+      0,
+      2,
+      0,
+      -4
+     ],
+     [
+      76,
+      1,
+      2,
+      0,
+      -3
+     ],
+     [
+      77,
+      0,
+      2,
+      0,
+      -3
+     ],
+     [
+      78,
+      1,
+      2,
+      0,
+      -2
+     ],
+     [
+      79,
+      0,
+      2,
+      0,
+      -3
+     ],
+     [
+      82,
+      1,
+      2,
+      0,
+      3
+     ],
+     [
+      83,
+      0,
+      2,
+      0,
+      5
+     ],
+     [
+      84,
+      1,
+      2,
+      0,
+      -5
+     ],
+     [
+      85,
+      0,
+      2,
+      0,
+      -5
+     ],
+     [
+      86,
+      1,
+      2,
+      0,
+      -5
+     ],
+     [
+      87,
+      0,
+      2,
+      0,
+      -5
+     ],
+     [
+      88,
+      1,
+      2,
+      0,
+      2
+     ],
+     [
+      89,
+      0,
+      2,
+      0,
+      3
+     ],
+     [
+      90,
+      1,
+      2,
+      0,
+      4
+     ],
+     [
+      92,
+      1,
+      2,
+      0,
+      3
+     ],
+     [
+      93,
+      0,
+      2,
+      0,
+      4
+     ],
+     [
+      94,
+      1,
+      2,
+      0,
+      2
+     ],
+     [
+      96,
+      1,
+      2,
+      0,
+      -2
+     ]
+    ]
+   },
+   "block_nonternary_window": [
+    [
+     75,
+     1,
+     2,
+     0
+    ],
+    [
+     76,
+     1,
+     2,
+     0
+    ],
+    [
+     79,
+     1,
+     2,
+     0
+    ],
+    [
+     80,
+     1,
+     2,
+     0
+    ],
+    [
+     81,
+     1,
+     2,
+     0
+    ],
+    [
+     82,
+     1,
+     2,
+     0
+    ],
+    [
+     84,
+     0,
+     2,
+     0
+    ],
+    [
+     85,
+     0,
+     2,
+     0
+    ],
+    [
+     86,
+     0,
+     2,
+     0
+    ],
+    [
+     87,
+     0,
+     2,
+     0
+    ],
+    [
+     88,
+     0,
+     2,
+     0
+    ],
+    [
+     89,
+     0,
+     2,
+     0
+    ],
+    [
+     89,
+     1,
+     2,
+     0
+    ],
+    [
+     90,
+     1,
+     2,
+     0
+    ],
+    [
+     93,
+     1,
+     2,
+     0
+    ],
+    [
+     94,
+     1,
+     2,
+     0
+    ]
+   ],
+   "block_status_D2e": "DISRUPTED",
+   "both_register_sites_differ_in_window": true,
+   "controls": {
+    "C-FIRE_with_block_b0": {
+     "firings": 0,
+     "pass": true
+    },
+    "C-ID": {
+     "mismatch": {},
+     "pass": true
+    },
+    "C-PAR": {
+     "pass": true,
+     "violations": []
+    }
+   },
+   "firing_in_W_or_block_window": {
+    "b0": [],
+    "b1": [
+     [
+      73,
+      0,
+      2,
+      0,
+      -4
+     ],
+     [
+      73,
+      1,
+      3,
+      0,
+      -3
+     ],
+     [
+      74,
+      -1,
+      2,
+      0,
+      -3
+     ],
+     [
+      74,
+      0,
+      1,
+      0,
+      -3
+     ],
+     [
+      74,
+      0,
+      2,
+      -1,
+      -5
+     ],
+     [
+      74,
+      0,
+      2,
+      1,
+      -5
+     ],
+     [
+      74,
+      0,
+      3,
+      0,
+      -2
+     ],
+     [
+      74,
+      1,
+      2,
+      0,
+      -4
+     ],
+     [
+      75,
+      0,
+      2,
+      0,
+      -4
+     ],
+     [
+      75,
+      1,
+      1,
+      0,
+      -5
+     ],
+     [
+      75,
+      1,
+      2,
+      -1,
+      -6
+     ],
+     [
+      75,
+      1,
+      2,
+      1,
+      -6
+     ],
+     [
+      76,
+      -1,
+      2,
+      0,
+      -6
+     ],
+     [
+      76,
+      0,
+      1,
+      0,
+      -4
+     ],
+     [
+      76,
+      0,
+      2,
+      -1,
+      -3
+     ],
+     [
+      76,
+      0,
+      2,
+      1,
+      -3
+     ],
+     [
+      76,
+      0,
+      3,
+      0,
+      -3
+     ],
+     [
+      76,
+      1,
+      2,
+      0,
+      -3
+     ],
+     [
+      77,
+      0,
+      2,
+      0,
+      -3
+     ],
+     [
+      77,
+      1,
+      3,
+      0,
+      -8
+     ],
+     [
+      77,
+      2,
+      2,
+      0,
+      -4
+     ],
+     [
+      78,
+      -1,
+      2,
+      0,
+      -4
+     ],
+     [
+      78,
+      0,
+      3,
+      0,
+      -11
+     ],
+     [
+      78,
+      1,
+      2,
+      0,
+      -2
+     ],
+     [
+      79,
+      0,
+      2,
+      0,
+      -3
+     ],
+     [
+      79,
+      1,
+      1,
+      0,
+      2
+     ],
+     [
+      79,
+      1,
+      3,
+      0,
+      -7
+     ],
+     [
+      80,
+      -1,
+      2,
+      0,
+      -2
+     ],
+     [
+      80,
+      0,
+      1,
+      0,
+      -2
+     ],
+     [
+      80,
+      0,
+      2,
+      -1,
+      -3
+     ],
+     [
+      80,
+      0,
+      2,
+      1,
+      -3
+     ],
+     [
+      81,
+      1,
+      1,
+      0,
+      2
+     ],
+     [
+      81,
+      1,
+      3,
+      0,
+      3
+     ],
+     [
+      81,
+      2,
+      2,
+      0,
+      2
+     ],
+     [
+      82,
+      -1,
+      2,
+      0,
+      2
+     ],
+     [
+      82,
+      0,
+      2,
+      -1,
+      2
+     ],
+     [
+      82,
+      0,
+      2,
+      1,
+      2
+     ],
+     [
+      82,
+      1,
+      2,
+      0,
+      3
+     ],
+     [
+      83,
+      0,
+      2,
+      0,
+      5
+     ],
+     [
+      83,
+      1,
+      1,
+      0,
+      -6
+     ],
+     [
+      83,
+      2,
+      2,
+      0,
+      -7
+     ],
+     [
+      84,
+      -1,
+      2,
+      0,
+      4
+     ],
+     [
+      84,
+      0,
+      3,
+      0,
+      2
+     ],
+     [
+      84,
+      1,
+      2,
+      0,
+      -5
+     ],
+     [
+      85,
+      0,
+      2,
+      0,
+      -5
+     ],
+     [
+      85,
+      1,
+      1,
+      0,
+      -7
+     ],
+     [
+      85,
+      1,
+      2,
+      -1,
+      -6
+     ],
+     [
+      85,
+      1,
+      2,
+      1,
+      -6
+     ],
+     [
+      85,
+      2,
+      2,
+      0,
+      -5
+     ],
+     [
+      86,
+      -1,
+      2,
+      0,
+      -4
+     ],
+     [
+      86,
+      0,
+      1,
+      0,
+      -6
+     ],
+     [
+      86,
+      0,
+      2,
+      -1,
+      -6
+     ],
+     [
+      86,
+      0,
+      2,
+      1,
+      -6
+     ],
+     [
+      86,
+      0,
+      3,
+      0,
+      -2
+     ],
+     [
+      86,
+      1,
+      2,
+      0,
+      -5
+     ],
+     [
+      87,
+      0,
+      2,
+      0,
+      -5
+     ],
+     [
+      87,
+      1,
+      1,
+      0,
+      5
+     ],
+     [
+      87,
+      1,
+      3,
+      0,
+      -9
+     ],
+     [
+      88,
+      -1,
+      2,
+      0,
+      -6
+     ],
+     [
+      88,
+      0,
+      1,
+      0,
+      6
+     ],
+     [
+      88,
+      0,
+      3,
+      0,
+      -8
+     ],
+     [
+      88,
+      1,
+      2,
+      0,
+      2
+     ],
+     [
+      89,
+      0,
+      2,
+      0,
+      3
+     ],
+     [
+      89,
+      1,
+      1,
+      0,
+      6
+     ],
+     [
+      89,
+      1,
+      2,
+      -1,
+      2
+     ],
+     [
+      89,
+      1,
+      2,
+      1,
+      2
+     ],
+     [
+      89,
+      2,
+      2,
+      0,
+      2
+     ],
+     [
+      90,
+      -1,
+      2,
+      0,
+      3
+     ],
+     [
+      90,
+      0,
+      1,
+      0,
+      3
+     ],
+     [
+      90,
+      0,
+      3,
+      0,
+      3
+     ],
+     [
+      90,
+      1,
+      2,
+      0,
+      4
+     ],
+     [
+      91,
+      1,
+      1,
+      0,
+      3
+     ],
+     [
+      91,
+      1,
+      2,
+      -1,
+      3
+     ],
+     [
+      91,
+      1,
+      2,
+      1,
+      3
+     ],
+     [
+      91,
+      1,
+      3,
+      0,
+      5
+     ],
+     [
+      91,
+      2,
+      2,
+      0,
+      6
+     ],
+     [
+      92,
+      -1,
+      2,
+      0,
+      2
+     ],
+     [
+      92,
+      0,
+      2,
+      -1,
+      2
+     ],
+     [
+      92,
+      0,
+      2,
+      1,
+      2
+     ],
+     [
+      92,
+      0,
+      3,
+      0,
+      3
+     ],
+     [
+      92,
+      1,
+      2,
+      0,
+      3
+     ],
+     [
+      93,
+      0,
+      2,
+      0,
+      4
+     ],
+     [
+      93,
+      1,
+      2,
+      -1,
+      4
+     ],
+     [
+      93,
+      1,
+      2,
+      1,
+      4
+     ],
+     [
+      93,
+      1,
+      3,
+      0,
+      3
+     ],
+     [
+      93,
+      2,
+      2,
+      0,
+      4
+     ],
+     [
+      94,
+      -1,
+      2,
+      0,
+      -2
+     ],
+     [
+      94,
+      0,
+      1,
+      0,
+      4
+     ],
+     [
+      94,
+      0,
+      2,
+      -1,
+      2
+     ],
+     [
+      94,
+      0,
+      2,
+      1,
+      2
+     ],
+     [
+      94,
+      1,
+      2,
+      0,
+      2
+     ],
+     [
+      95,
+      1,
+      1,
+      0,
+      3
+     ],
+     [
+      95,
+      2,
+      2,
+      0,
+      -4
+     ],
+     [
+      96,
+      0,
+      3,
+      0,
+      -3
+     ],
+     [
+      96,
+      1,
+      2,
+      0,
+      -2
+     ]
+    ]
+   },
+   "first_junction_firing_wb1_vs_free_b1": {
+    "events": [
+     {
+      "s_b0": 0,
+      "s_b1": -2,
+      "s_free_b1": -1,
+      "site": [
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "t": 30
+   },
+   "junction_first_abs_y_ge_2": {
+    "sites": [
+     [
+      [
+       1,
+       1,
+       0
+      ],
+      2
+     ]
+    ],
+    "t": 34
+   },
+   "junction_sites": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "junction_trace_t29_t36": [
+    {
+     "s_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     },
+     "t": 29,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -2,
+      "[1, 1, 0]": 0
+     },
+     "t": 30,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": -2
+     },
+     "t": 31,
+     "y_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     },
+     "t": 32,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": -1
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 2
+     },
+     "t": 33,
+     "y_b1": {
+      "[0, 1, 0]": 1,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 4,
+      "[1, 1, 0]": 0
+     },
+     "t": 34,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 2
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 2
+     },
+     "t": 35,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -3,
+      "[1, 1, 0]": 0
+     },
+     "t": 36,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": -1
+     }
+    }
+   ],
+   "line_class": "undetermined",
+   "line_residue_at_horizon_vs_free_b1_x": [
+    -11,
+    -9,
+    -7,
+    -5,
+    -3,
+    -1,
+    1,
+    3,
+    5,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    25,
+    29,
+    31,
+    33,
+    35,
+    39,
+    41,
+    43,
+    45,
+    47
+   ],
+   "max_abs_y_with_block_b1": 4,
+   "spill_extent_ge2_first_tick": 39,
+   "spill_first_tick": 34,
+   "spill_max_dist_from_W": 47
+  },
+  "delta=2,k=1": {
+   "P4_window_with_block_b1": true,
+   "R2_block_clause_fails_at": [
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "W_diff_any_tick": [],
+   "block_differs_window_ticks": [],
+   "block_firing_window": {
+    "b0": [],
+    "b1": []
+   },
+   "block_nonternary_window": [],
+   "block_status_D2e": "UNWRITTEN",
+   "both_register_sites_differ_in_window": false,
+   "controls": {
+    "C-FIRE_with_block_b0": {
+     "firings": 0,
+     "pass": true
+    },
+    "C-ID": {
+     "mismatch": {},
+     "pass": true
+    },
+    "C-PAR": {
+     "pass": true,
+     "violations": []
+    }
+   },
+   "firing_in_W_or_block_window": {
+    "b0": [],
+    "b1": []
+   },
+   "first_junction_firing_wb1_vs_free_b1": null,
+   "junction_first_abs_y_ge_2": null,
+   "junction_sites": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "junction_trace_t29_t36": [
+    {
+     "s_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": -1
+     },
+     "t": 29,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": -1
+     },
+     "t": 30,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 1,
+      "[1, 1, 0]": 0
+     },
+     "t": 31,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 1,
+      "[1, 1, 0]": 1
+     },
+     "t": 32,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": 1
+     },
+     "t": 33,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": -1
+     },
+     "t": 34,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 1,
+      "[1, 1, 0]": -1
+     },
+     "t": 35,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": 1
+     },
+     "t": 36,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    }
+   ],
+   "line_class": "L-PASS",
+   "line_residue_at_horizon_vs_free_b1_x": [],
+   "max_abs_y_with_block_b1": 1,
+   "spill_extent_ge2_first_tick": null,
+   "spill_first_tick": null,
+   "spill_max_dist_from_W": 0
+  },
+  "delta=2,k=3": {
+   "P4_window_with_block_b1": true,
+   "R2_block_clause_fails_at": [
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "W_diff_any_tick": [],
+   "block_differs_window_ticks": [],
+   "block_firing_window": {
+    "b0": [],
+    "b1": []
+   },
+   "block_nonternary_window": [],
+   "block_status_D2e": "UNWRITTEN",
+   "both_register_sites_differ_in_window": false,
+   "controls": {
+    "C-FIRE_with_block_b0": {
+     "firings": 0,
+     "pass": true
+    },
+    "C-ID": {
+     "mismatch": {},
+     "pass": true
+    },
+    "C-PAR": {
+     "pass": true,
+     "violations": []
+    }
+   },
+   "firing_in_W_or_block_window": {
+    "b0": [],
+    "b1": []
+   },
+   "first_junction_firing_wb1_vs_free_b1": null,
+   "junction_first_abs_y_ge_2": null,
+   "junction_sites": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "junction_trace_t29_t36": [
+    {
+     "s_b1": {
+      "[0, 1, 0]": 1,
+      "[1, 1, 0]": -1
+     },
+     "t": 29,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": 1
+     },
+     "t": 30,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": 0
+     },
+     "t": 31,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 1,
+      "[1, 1, 0]": -1
+     },
+     "t": 32,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 1,
+      "[1, 1, 0]": 1
+     },
+     "t": 33,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 1
+     },
+     "t": 34,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": -1
+     },
+     "t": 35,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    },
+    {
+     "s_b1": {
+      "[0, 1, 0]": -1,
+      "[1, 1, 0]": -1
+     },
+     "t": 36,
+     "y_b1": {
+      "[0, 1, 0]": 0,
+      "[1, 1, 0]": 0
+     }
+    }
+   ],
+   "line_class": "L-PASS",
+   "line_residue_at_horizon_vs_free_b1_x": [],
+   "max_abs_y_with_block_b1": 1,
+   "spill_extent_ge2_first_tick": null,
+   "spill_first_tick": null,
+   "spill_max_dist_from_W": 0
+  }
+ },
+ "override": {
+  "after": [
+   [
+    0,
+    1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "before": [
+   [
+    -1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "constant": "BLOCK0"
+ },
+ "placements_raw_labels": [
+  {
+   "DESTRUCTIVE": false,
+   "delta": 1,
+   "k": 0,
+   "label": "NO-WRITE"
+  },
+  {
+   "DESTRUCTIVE": null,
+   "delta": 1,
+   "k": 1,
+   "label": "NOT-READY"
+  },
+  {
+   "DESTRUCTIVE": false,
+   "delta": 1,
+   "k": 2,
+   "label": "NO-WRITE"
+  },
+  {
+   "DESTRUCTIVE": null,
+   "delta": 1,
+   "k": 3,
+   "label": "NOT-READY"
+  },
+  {
+   "DESTRUCTIVE": true,
+   "delta": 2,
+   "k": 0,
+   "label": "CARRIER-RETAINED"
+  },
+  {
+   "DESTRUCTIVE": false,
+   "delta": 2,
+   "k": 1,
+   "label": "NO-WRITE"
+  },
+  {
+   "DESTRUCTIVE": null,
+   "delta": 2,
+   "k": 2,
+   "label": "NOT-READY"
+  },
+  {
+   "DESTRUCTIVE": false,
+   "delta": 2,
+   "k": 3,
+   "label": "NO-WRITE"
+  }
+ ],
+ "plan": "QM-ACCREC-DIAG-PLAN.md rev 1, section 4",
+ "pressure_test": {},
+ "raw_output": {
+  "file": "accrec_diag_d3_raw.json",
+  "note": "the raw output's schema, 'amendment', 'plan', 'headline' and 'verdict_text' fields are those of the frozen script and are not D3's verdict; its DESTRUCTIVE tag is set by any block write (F6)",
+  "sha256": "fe23603c3bb43e9d631e0d5c1a25568612245066b7943c4dcfbe770c77bbfb2b"
+ },
+ "readiness": [
+  {
+   "delta": 1,
+   "first_deviation": null,
+   "k": 0,
+   "ready": true
+  },
+  {
+   "delta": 1,
+   "first_deviation": {
+    "clause": "other",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": 2,
+    "site": [
+     2,
+     1,
+     0
+    ],
+    "t": 1,
+    "y": 1
+   },
+   "k": 1,
+   "ready": false
+  },
+  {
+   "delta": 1,
+   "first_deviation": null,
+   "k": 2,
+   "ready": true
+  },
+  {
+   "delta": 1,
+   "first_deviation": {
+    "clause": "block",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": -2,
+    "site": [
+     0,
+     1,
+     0
+    ],
+    "t": 1,
+    "y": 0
+   },
+   "k": 3,
+   "ready": false
+  },
+  {
+   "delta": 2,
+   "first_deviation": null,
+   "k": 0,
+   "ready": true
+  },
+  {
+   "delta": 2,
+   "first_deviation": null,
+   "k": 1,
+   "ready": true
+  },
+  {
+   "delta": 2,
+   "first_deviation": {
+    "clause": "other",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": -2,
+    "site": [
+     0,
+     1,
+     0
+    ],
+    "t": 1,
+    "y": -1
+   },
+   "k": 2,
+   "ready": false
+  },
+  {
+   "delta": 2,
+   "first_deviation": null,
+   "k": 3,
+   "ready": true
+  }
+ ],
+ "schema": "qm-accrec-diag-d3/1",
+ "status": "evaluation completed",
+ "verdict_text": "No ready listed placement of the anti-phase register D3-AP (under H-RDY-AP, provisional) gives a persistent record in Q at c. This is a negative for the listed data only; it is not an obstruction for R_q or for nonlinear rules."
+}
