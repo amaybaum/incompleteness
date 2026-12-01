@@ -91,9 +91,8 @@ configurations, `(ρ·c) (ρ i) (k + 1) = c i k`.
 The candidate is finite, deterministic, reversible, translation-covariant and of bounded degree,
 inside the kernel's `Substratum` interface, with exact mass and momentum conservation on every
 configuration for every lattice size and fourth-order stencil isotropy, proved and not assumed:
-**a rigorous reversible fluid witness in the A1–A4, ¬A5 class**. It lies in the class obtained by
-dropping A5's amplitude-scale gauge principle; **whether that class is admissible as an OI
-substratum is an owner decision this round does not make**, and it is recorded as open. Round H-B
+a reversible fluid witness with a non-additive rule, satisfying A1–A4; whether it meets the
+remaining conditions is open. Round H-B
 is therefore **not** reported closed by this module, and no label here is a label "for OI": every
 HD, HC, HI or HO reading above is a reading for the candidate, in the class it lies in.
 

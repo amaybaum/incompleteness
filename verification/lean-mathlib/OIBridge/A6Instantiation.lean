@@ -318,7 +318,7 @@ the packaged carrier are strictly more than the alphabet-rescaling freedom of th
 case.
 
 **Bounded reading, frozen:** round 1's degeneracy verdict — the singleton-`K` rescalings are the
-amplitude-scale freedom the manuscripts assign to A5, not the internal-index freedom of the sixth
+amplitude-scale freedom of SM §2.7, not the internal-index freedom of the sixth
 assumption — **stands for `waveSubstratum`**, is not touched, and **does not apply to the packaged
 carrier**. That is what this says and all it says. It does **not** say that
 `AddAut (Fin 6 → ZMod q)` is the manuscripts' `G(n)`: over the finite alphabet there is no unitary

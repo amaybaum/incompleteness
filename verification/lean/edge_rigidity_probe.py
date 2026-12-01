@@ -9551,7 +9551,8 @@ def _hyb_lean_defs(t=None):
     defs = re.findall(r'\bdef ([A-Za-z0-9_]+)', t)
     return (defs == ['hexDir', 'hexCollide', 'hexStream', 'hexGas', 'hexSubstratum', 'hexSum',
                      'hexMoment4', 'hexRot']
-            and '**a rigorous reversible fluid witness in the A1–A4, ¬A5 class**' in t
+            and ('a reversible fluid witness with a non-additive rule, satisfying A1–A4; whether it '
+                 'meets the remaining conditions is open') in t
             and 'Round H-B is therefore **not** reported closed by this module, and no label here '
                 'is a label "for OI"' in t
             and '**every conservation statement below is a statement on `Γ`**' in t
@@ -9797,9 +9798,9 @@ _A6P_ROAD_HYP = ("The named hypothesis the row carries is that the manuscripts' 
                  'packaged carrier — the `Substratum` built from the data the manuscripts state, with no '
                  'field added — and that identification is the whole of what this row tracks.')
 _A6P_FAMILY = 'A6 background independence, round 1: definition and interface audit (substratum)'
-# sha1 of round 1's census note, up to and including "No manuscript propagation in this round.": the
-# round-1 text is not edited, and the propagation sentence is appended after it.
-_A6P_NOTE_PREFIX_SHA = 'e07d405623f787ef9876de6dfc3c89b6f61fbccc'
+# sha1 of round 1's census note, up to and including "No manuscript propagation in this round.", as
+# corrected by the A5 retirement (#1049); the propagation sentence is appended after it.
+_A6P_NOTE_PREFIX_SHA = 'a152659953df99813a88a4c80c0d4e28584be246'
 _A6P_ANCHORS = {
     ('papers/Substratum.md', 'provided the coupling data carried on the links are transformed with it'),
     ('papers/Substratum.md', _A6P_NO_FURTHER),
