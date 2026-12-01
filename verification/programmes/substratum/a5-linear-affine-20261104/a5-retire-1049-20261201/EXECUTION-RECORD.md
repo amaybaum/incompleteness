@@ -342,3 +342,59 @@ those of the FULL mirror (42 lines each side); the gate's `mirror` step passes.
   workflow or gate runs the probe; it was not changed or run.
 - **Section numbering.** Structure §6.5 is deleted and §6.6–6.9 keep their numbers, as the plan
   specifies.
+
+## 7. Amendment AM-1
+
+Approved by the owner at #1049 comment 7304168455 (`amaybaum`), as relayed by the coordinating session. It corrects the grammar defects the execution introduced (D4), without changing scientific meaning, and refreshes the two coverage-ledger entries whose statements the plan edited (D5). Line numbers below are at the execution commit `31d24c1d`.
+
+### 7.1 D4, grammar corrections
+
+Found by reading the added lines of `git diff 046044cd 31d24c1d`. Each fragment was required to occur the stated number of times; chapter and FULL edits are identical.
+
+| File | Lines | Old | New |
+|---|---|---|---|
+| `papers/GR.md` | 673 | "finiteness and A2–A4 and A6" | "finiteness, A2–A4 and A6" |
+| `papers/Structure.md` | 80,140,206,256,300,302,322,334,342,684,729,989,997,999,1049,1220,1286 | "finiteness and A2–A4 and A6" | "finiteness, A2–A4 and A6" |
+| `papers/Structure.md` | 140 | "Finiteness and A2–A4 and A6" | "Finiteness, A2–A4 and A6" |
+| `book/ch03-structural-realism.md` | 44 | "finiteness and A2–A4 and A6" | "finiteness, A2–A4 and A6" |
+| `book/The-Incompleteness-of-Observation-FULL.md` | 905 | "finiteness and A2–A4 and A6" | "finiteness, A2–A4 and A6" |
+| `papers/Structure.md` | 314 | "at minimum A2 fail in" | "at minimum A2 fails in" |
+| `papers/Structure.md` | 497 | "§6 establishes A2 fail in" | "§6 establishes A2 fails in" |
+| `papers/Structure.md` | 328 | "a reformulation that accommodate" | "a reformulation that accommodates" |
+| `papers/Structure.md` | 328 | "Both readings are speculative" | "This reading is speculative" |
+| `papers/Structure.md` | 334 | "is deep — they reflect" | "is deep — it reflects" |
+| `papers/Structure.md` | 751 | "plus finiteness, A2–A4, A6 and linearity of the update and the nearest-neighbour range" | "plus finiteness, A2–A4, A6, linearity of the update and the nearest-neighbour range" |
+| `papers/Structure.md` | 849 | "(finiteness and A2–A4, A6 and linearity of the update)" | "(finiteness, A2–A4, A6 and linearity of the update)" |
+| `papers/Substratum.md` | 189 | "E4–E7, A3, A4, A6 and linearity of the update and the nearest-neighbor premise" | "E4–E7, A3, A4, A6, linearity of the update and the nearest-neighbor premise" |
+| `papers/Substratum.md` | 102 | "sufficiency of A2–A4, A6 and linearity of the update and E1–E7" | "sufficiency of A2–A4, A6, linearity of the update and E1–E7" |
+| `papers/Methodology.md` | 345 | "The structural assumptions A2–A4, A6 and linearity of the update and the restriction to finite substrata are not claimed" | "The structural assumptions A2–A4, A6 and linearity of the update, and the restriction to finite substrata, are not claimed" |
+| `papers/Methodology.md` | 367 | "the structural assumptions A2–A4, A6 and linearity of the update and the nearest-neighbor premise, which" | "the structural assumptions A2–A4, A6, linearity of the update and the nearest-neighbor premise, which" |
+| `book/ch02-substratum.md` | 92 | "inputs E4–E7 and A3, A4, A6 and linearity of the update." | "inputs E4–E7, A3, A4, A6 and linearity of the update." |
+| `book/The-Incompleteness-of-Observation-FULL.md` | 724 | "inputs E4–E7 and A3, A4, A6 and linearity of the update." | "inputs E4–E7, A3, A4, A6 and linearity of the update." |
+| `book/ch02-substratum.md` | 86 | "under E1–E7 and A2–A4, A6 and linearity of the update with M1-T" | "under E1–E7, A2–A4, A6 and linearity of the update, with M1-T" |
+| `book/The-Incompleteness-of-Observation-FULL.md` | 718 | "under E1–E7 and A2–A4, A6 and linearity of the update with M1-T" | "under E1–E7, A2–A4, A6 and linearity of the update, with M1-T" |
+| `book/ch03-structural-realism.md` | 34 | "satisfying A2–A4, A6 and linearity of the update of the reconstruction theorem" | "satisfying the reconstruction theorem's A2–A4, A6 and linearity of the update" |
+| `book/The-Incompleteness-of-Observation-FULL.md` | 895 | "satisfying A2–A4, A6 and linearity of the update of the reconstruction theorem" | "satisfying the reconstruction theorem's A2–A4, A6 and linearity of the update" |
+| `book/ch04-methodology.md` | 26 | "defined by A2–A4, A6 and linearity of the update and the nearest-neighbor restriction" | "defined by A2–A4, A6, linearity of the update and the nearest-neighbor restriction" |
+| `book/The-Incompleteness-of-Observation-FULL.md` | 1130 | "defined by A2–A4, A6 and linearity of the update and the nearest-neighbor restriction" | "defined by A2–A4, A6, linearity of the update and the nearest-neighbor restriction" |
+| `book/ch04-methodology.md` | 10 | "A2–A4, A6 and linearity of the update with the finite-substratum scope" | "A2–A4, A6 and linearity of the update, with the finite-substratum scope" |
+| `book/The-Incompleteness-of-Observation-FULL.md` | 1114 | "A2–A4, A6 and linearity of the update with the finite-substratum scope" | "A2–A4, A6 and linearity of the update, with the finite-substratum scope" |
+| `book/ch05-gauge-structure.md` | 19 | "A2–A4, A6 and linearity of the update and the stated modeling" | "A2–A4, A6 and linearity of the update, and the stated modeling" |
+| `book/The-Incompleteness-of-Observation-FULL.md` | 1334 | "A2–A4, A6 and linearity of the update and the stated modeling" | "A2–A4, A6 and linearity of the update, and the stated modeling" |
+
+### 7.2 D5, coverage ledger
+
+`verification/coverage/LEDGER.json`, two entries only; fingerprints and lines as `tools/proof_census.py --json` computes them for `tools/coverage_check.py`. Levels, checks, kernel status, delta and notes are unchanged.
+
+| Entry | Fingerprint old → new | Line old → new |
+|---|---|---|
+| `STRUCTURE:P-9.5` | `a23907b7f57bbb9d` → `7cc55c295ea6bc33` | 645 → 629 |
+| `SUBSTRATUM:T-23` | `c3a5a1e36d33cb51` → `27d5beafd5155d57` | 193 → 191 |
+
+The changed statements: P-9.5 now reads "finite substrata satisfying A2–A4 and A6, with A4 in its finite periodic case" (form 1); T-23 now lists "A2–A4, A6 and linearity of the update" among its hypotheses (form 2). Whether either entry's level needs changing is left to the reviewer.
+
+### 7.3 Rebuild and checks
+
+- `sh ./build.sh GR Structure Substratum Methodology`: build OK, no dropped glyphs; 84, 93, 55, 53 pages. `sh ./build.sh --book`: build OK, no dropped glyphs; 491 pages. Main, SM and Juno are untouched by AM-1.
+- `coverage_check`: OK (132 canonical statements). `duplicate_check`, `claims_check`, `staleness_check` (13 matched, 0 unstamped), `voice_check` and `mirror_check` (0 chapter lines absent from FULL.md): OK. `claims_check_r4_test report`: 231 active findings, unchanged from the execution.
+- Hygiene: the sorted added and removed lines of the chapters and glossary equal those of FULL.md; no carriage return, invisible character or added `---` line in the changed files; zero residual "and A2–A4 and A6" or "A2 fail in".
