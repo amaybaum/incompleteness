@@ -83,7 +83,7 @@ This proposal has three substantive consequences if defensible:
 
 ### 1.5 Question 2: why universality classes are substantively new
 
-The negative answer to Question 1 (Part I) does not exhaust the structural relationship between OI and string theory. OI's $\mathcal{G}_{\rm sub}$ relates some observationally equivalent substrata *within OI's structural class* — finite substrata satisfying A2–A4, A6 and linearity of the update; exhaustive classification remains open. The reconstruction theorem establishes uniqueness of the local reconstructed residue within this class and the nearest-neighbour range, not uniqueness of the Bell-inclusive completion and not uniqueness across structural classes.
+The negative answer to Question 1 (Part I) does not exhaust the structural relationship between OI and string theory. OI's $\mathcal{G}_{\rm sub}$ relates some observationally equivalent substrata *within OI's structural class* — finite substrata satisfying the reconstruction theorem's A2–A6; exhaustive classification remains open. The reconstruction theorem establishes uniqueness of the local reconstructed residue within this class and the nearest-neighbour range, not uniqueness of the Bell-inclusive completion and not uniqueness across structural classes.
 
 Question 2 asks whether observational features alone — without committing to specific structural conditions — generate equivalence classes across all candidate substratum descriptions. If substantive *universality classes* exist, they would represent a stronger structural-realism claim than OI's $\mathcal{G}_{\rm sub}$: not just "substrata are gauge-equivalent within OI's class" but "embedded-observer systems are gauge-equivalent across structural classes."
 
@@ -131,7 +131,7 @@ Universality classes have internal sub-structure (§9.5). Three levels of refine
 
 Level C commits to: structural realism at this level is class-level (the universality class is real, specific representatives are gauge); the class is broader than OI's $\mathcal{G}_{\rm sub}$-equivalence (which operates within OI's specific structural class); multi-level structural realism is forced (different content at different sub-class refinements).
 
-**Level D — OI's specific representative.** OI's framework selects a specific universality class (and a specific substratum representative within that class) by restricting to finite substrata and adding structural conditions A2–A4, A6 and linearity of the update [Substratum §3]:
+**Level D — OI's specific representative.** OI's framework selects a specific universality class (and a specific substratum representative within that class) by restricting to finite substrata and adding structural conditions A2–A6 [Substratum §3]:
 
 Finiteness of $S$; (A2) Determinism (bijection); (A3) Bounded coupling degree; (A4) Center independence; (A6) Background independence.
 
@@ -193,7 +193,7 @@ The framework's papers carry content at different levels of the two-dimensional 
 - *[Substratum]:* Level D × Level G3 (reconstruction theorem; substratum gauge group $\mathcal{G}_{\rm sub}$)
 - *This paper:* Levels B and C × Level G4 (universality-class formalization, observer-admission distinction, OI-string relationship at universality-class level, landscape reframing)
 
-Different theorems and structural conditions do the load-bearing work at each level: Level A is not a theorem (structural fact); Level B is C1–C4 ([Main §3]) plus Definition 9.9 + Proposition 9.10 + Corollary 9.11 (§9.6); Level C is Definitions 9.1–9.4 + Propositions 9.5, 9.7a and 9.7b (§9) plus the four-feature audit (§14); Level D is Theorem 23 (reconstruction) and Theorem 24 (substratum gauge group) ([Substratum §§3-4]) plus finiteness, A2–A4, A6 and linearity of the update + E1–E7. On the gauge axis: G1 is the residual diagonal-unitary equivalence ([GR §3.3]); G2 is the cubic-group commutant theorem ([SM Theorem 7]) plus background independence; G3 is the three generator families of Theorem 24; G4 is Definition 9.4 plus the algebra-channel structure as the invariant.
+Different theorems and structural conditions do the load-bearing work at each level: Level A is not a theorem (structural fact); Level B is C1–C4 ([Main §3]) plus Definition 9.9 + Proposition 9.10 + Corollary 9.11 (§9.6); Level C is Definitions 9.1–9.4 + Propositions 9.5, 9.7a and 9.7b (§9) plus the four-feature audit (§14); Level D is Theorem 23 (reconstruction) and Theorem 24 (substratum gauge group) ([Substratum §§3-4]) plus finiteness, A2–A6 + E1–E7. On the gauge axis: G1 is the residual diagonal-unitary equivalence ([GR §3.3]); G2 is the cubic-group commutant theorem ([SM Theorem 7]) plus background independence; G3 is the three generator families of Theorem 24; G4 is Definition 9.4 plus the algebra-channel structure as the invariant.
 
 The framework's empirical content (twenty-two classified quantitative predictions — two parameter-free structural and five conditional structural, the remainder layered, chained, or fitted [SM §7.6] — the specific cubic-lattice substratum, and the specific gauge group derivation) is concentrated at Level D × Level G3. The broader levels are where the framework connects to other unification programs and where universality-class structural realism applies — the content of Parts I, II, and III of this paper.
 
@@ -540,7 +540,7 @@ The observer-admission proposal asks which compactifications realize the record 
 **Implications for the relationship.** The "two competing programs" framing of OI vs. string theory is not the right characterization under the observer-admission reading. The structurally accurate framing is:
 
 - *String theory* provides candidate compactifications for checking the observer-admission criterion.
-- *OI* supplies structural conditions A2–A4, A6 and linearity of the update, with a finite scope, for its local reconstruction and a finite algebra-channel model.
+- *OI* supplies structural conditions A2–A4 and A6, with A5 for the results that use it, with a finite scope, for its local reconstruction and a finite algebra-channel model.
 - *A shared universality class* would require an isomorphism intertwining the specified observable dynamics.
 - *Outside the intersection,* OI and string theory diverge on universality-class membership, with each framework potentially identifying its own universality class within the observer-admitting subset.
 
@@ -748,7 +748,7 @@ This section uses OI's framework to illustrate how universality classes interact
 
 ### 10.1 OI's reconstruction theorem in universality-class language
 
-OI's reconstruction theorem (Theorem 23 of [Substratum]) states that the empirical/structural inputs fix, under the theorem's stated conditions, the **local propagating lattice/gauge residue**. In universality-class language, this is a uniqueness result for the local OI residue characterized by the relevant partial-trace features plus finiteness, A2–A4, A6, linearity of the update and the nearest-neighbour range; it is not a theorem that one Bell-inclusive full substratum uniquely populates the class.
+OI's reconstruction theorem (Theorem 23 of [Substratum]) states that the empirical/structural inputs fix, under the theorem's stated conditions, the **local propagating lattice/gauge residue**. In universality-class language, this is a uniqueness result for the local OI residue characterized by the relevant partial-trace features plus finiteness, A2–A6 and the nearest-neighbour range; it is not a theorem that one Bell-inclusive full substratum uniquely populates the class.
 
 The reconstruction theorem's content is that the stated inputs select one **local lattice/gauge residue** within OI's structural class. H-Bell separately conditions whether a measurement-independent Bell-violating composite can inhabit the same ontology, and H-Bell does not make that Bell-composite structure unique.
 
@@ -846,7 +846,7 @@ The methodological move connects to operationalist and empiricist positions in f
 
 Main takes observation as a foundational fact. The comparison here distinguishes observer admission, shared features of reduced descriptions and equivalence of the observable pairs. Markov and memory-bearing reduced laws each admit the stated finite-law representation.
 
-This is consistent with OI's main paper's foundational stance but extends it. Where the main paper identifies accessible non-Markovian observation, which admits the quantum representation, with embedded observation — "observation occurs" plus structural conditions — the universality-class framework derives partial-trace observational features from "observation occurs" alone. The structural conditions (finiteness, A2–A4, A6 and linearity of the update) are then class-specific refinements that yield OI's specific predictions; without them, observation still produces the universal features, but specific predictions remain framework-dependent.
+This is consistent with OI's main paper's foundational stance but extends it. Where the main paper identifies accessible non-Markovian observation, which admits the quantum representation, with embedded observation — "observation occurs" plus structural conditions — the universality-class framework derives partial-trace observational features from "observation occurs" alone. The structural conditions (finiteness, A2–A4 and A6, with A5 for the results that use it) are then class-specific refinements that yield OI's specific predictions; without them, observation still produces the universal features, but specific predictions remain framework-dependent.
 
 This places OI's main paper in a broader context. The "observation occurs" axiom has implications beyond OI's framework — it implies the partial-trace observational features in any framework respecting the axiom. OI's specific predictions are features of OI's specific universality-class representative, with the universal features being shared with any other framework respecting the observation axiom.
 

@@ -537,11 +537,11 @@ premise of the general finite-law correspondence. A4 supplies an integer
 periodic-lattice rank \(d\) for the spatial construction; the filters
 E5--E7 select \(d = 3\) on its stated continuum branch (§3.2). The
 \emph{wave equation}. The general finite-law correspondence {[}Main
-§3.4{]} does not use it. Its form (§4.1) follows, for a linear update,
-from center independence (A4) and isotropy within the nearest-neighbour
-class; A4, linearity of the update and the nearest-neighbour range are
-the assumptions of this form ({[}Substratum §3.1{]}; §4.1, Remark
-(scope)), not consequences of the properties listed above.
+§3.4{]} does not use it. Its form (§4.1) follows from center
+independence (A4), isotropy and linearity of the update (A5) within the
+nearest-neighbour class; A4, A5 and the nearest-neighbour range are the
+assumptions of this form ({[}Substratum §3.1{]}; §4.1, Remark (scope)),
+not consequences of the properties listed above.
 
 \hypertarget{the-minimal-object}{%
 \subsubsection{2.3 The minimal object}\label{the-minimal-object}}
@@ -555,16 +555,16 @@ separate C2 persistence or mixing bounds carry the partition, history
 and dynamical hypotheses stated in {[}Main §1.3, §3.4{]}. The local
 spatial/gauge construction additionally assumes a product of local state
 spaces (site factorization, §2.4), the bounded-degree and
-periodic-lattice structure of A3--A4, linearity of the update and the
-covariance assumption A6, the nearest-neighbour restriction and the
+periodic-lattice structure of A3--A4, the linearity and covariance
+assumptions A5--A6, the nearest-neighbour restriction and the
 physical-carrier bridge H-link, with further hypotheses stated at each
 step. Its dimensional selection uses E5--E7 and the continuum conditions
-of §3.1--§3.2; its wave-equation form uses A4, linearity of the update
-and nearest-neighbour range (§4.1), and alphabet dependence is scoped in
-§2.7. For this construction the triple (S, φ, V) specifies a set S, a
-bijection φ: S → S and a visible/hidden partition, together with the
-stated local factorization and coupling data. The Bell-inclusive
-completion separately requires H-Bell {[}Substratum §3.3{]}.
+of §3.1--§3.2; its wave-equation form uses A4, A5 and nearest-neighbour
+range (§4.1), and alphabet dependence is scoped in §2.7. For this
+construction the triple (S, φ, V) specifies a set S, a bijection φ: S →
+S and a visible/hidden partition, together with the stated local
+factorization and coupling data. The Bell-inclusive completion
+separately requires H-Bell {[}Substratum §3.3{]}.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -741,19 +741,19 @@ independence}\label{background-independence}}
 The companion paper {[}Main{]} defines the coupling graph \(G_\varphi\)
 as one graph collecting the dependences at all states, and posits its
 nearest-neighbour form on the reference state class {[}Main §3.3,
-§4.5{]}; for a linear update the dependences are the same at every
-state, so a coupling graph that varies with the state requires a
-non-linear update. In general relativity, the spacetime geometry is
-dynamical. If space is the coupling graph, background independence in
-the geometric sense --- the state-dependent-geometry principle of this
-section --- requires the graph to evolve with the state: s(t+1) =
-φ\_\{s(t)\}(s(t)), where each φ\_s is a bijection but G\_\{φ\_s\} varies
-with s. This principle is not the structural assumption (A6) of
-{[}Substratum §3.1{]}, which is covariance of the dynamics under
-site-dependent internal-index transformations with the link coupling
-transformed alongside (below); the two share a name and are different
-requirements, a coupling that depends on the state and a coupling that
-transforms under a gauge group being different objects.
+§4.5{]}; under A5 the dependences are the same at every state, so a
+coupling graph that varies with the state requires a non-linear update.
+In general relativity, the spacetime geometry is dynamical. If space is
+the coupling graph, background independence in the geometric sense ---
+the state-dependent-geometry principle of this section --- requires the
+graph to evolve with the state: s(t+1) = φ\_\{s(t)\}(s(t)), where each
+φ\_s is a bijection but G\_\{φ\_s\} varies with s. This principle is not
+the structural assumption (A6) of {[}Substratum §3.1{]}, which is
+covariance of the dynamics under site-dependent internal-index
+transformations with the link coupling transformed alongside (below);
+the two share a name and are different requirements, a coupling that
+depends on the state and a coupling that transforms under a gauge group
+being different objects.
 
 \textbf{Bijectivity is automatic.} The wave equation is second-order:
 x\_i(t+1) = f(neighbors of i at time t) − x\_i(t−1) mod q. The
@@ -934,11 +934,11 @@ framework's substratum-to-observer coarse-graining map (§4.7.1.1)
 realizes a sufficient smearing of this type is now characterized, in the
 negative: the map's role in assigning gauge representations is fixed
 (§4.7.1.2), and an exact surface-Green's-function extraction of its
-boundary spectral measure for a linear update yields a power-suppressed
-local exponent (\(dN/d\omega \propto \omega^{4}\); the \(+1\)/\(+2\)
-estimator controls validated), invariant over thirty orders of magnitude
-in the slow-bath ratio and under generic quenched deformation --- the
-map is neither an ultraviolet filter nor an infrared amplifier, the
+boundary spectral measure under A5 yields a power-suppressed local
+exponent (\(dN/d\omega \propto \omega^{4}\); the \(+1\)/\(+2\) estimator
+controls validated), invariant over thirty orders of magnitude in the
+slow-bath ratio and under generic quenched deformation --- the map is
+neither an ultraviolet filter nor an infrared amplifier, the
 spectral-measure counterpart of the \(R \approx \epsilon_{\rm lat}\)
 kernel-width result of §3.1 (\emph{A present-day constraint, and the
 rotational sector's distinct status}). The emergent-Lorentz claim should
@@ -1803,8 +1803,8 @@ affine-rule criterion is base-point independence of all first
 differences of the update over \(\mathbb{Z}/q\mathbb{Z}\). This holds
 exactly for affine rules, an additive map plus a constant. Its use as an
 operational premise requires separate warrant (§2.7). Linearity of the
-update is a hypothesis of the selected lattice model, not a consequence
-of center independence: on a ring of four sites over
+update (A5) is a hypothesis of the selected lattice model, not a
+consequence of center independence: on a ring of four sites over
 \(\mathbb{Z}/5\mathbb{Z}\) the rule
 \(x_i(t+1)=x_{i-1}(t)+x_{i+1}(t)+1-x_i(t-1)\) is reversible, commutes
 with translations, and is center-free and affine; it has no fixed point,
@@ -9082,4 +9082,4 @@ Compact Family Cycle,'' arXiv:2605.10245 (2026).
 \textbf{07}, 104 (2017); arXiv:1705.01853.
 
 \end{document}
-% source-sha256: 063387de3d1c12b79114983ef1bc520c43f2f7cb96cd361d98c5712c355f724b
+% source-sha256: 9c213bf8d672ea19f19dc5f2bd89de00aff731a394aefa0018b2bf287de6df59

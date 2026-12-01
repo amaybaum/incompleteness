@@ -875,19 +875,19 @@ its effect on \(V\). For
 changes, yet every entry of \(T(2\Delta t)\) is \(\tfrac12\), while the
 \(V \times B\) update with \(d\) clamped at \(0\) or \(1\) gives the
 identity or the bit flip. S1--S4 and {[}Main{]} fix no value of
-\(\tau_{BD}\). For a linear update on a finite abelian group with
+\(\tau_{BD}\). For a linear update (A5) on a finite abelian group with
 \(\mathcal{C}_D\) a direct summand, the \(V \times B\) component at
 fixed \((v, b)\) is \(A(v, b) + Ld\) with
 \(L: \mathcal{C}_D \to \mathcal{C}_V \oplus \mathcal{C}_B\) a
 homomorphism, so the set of \(d\) on which it takes a given value is
 empty or a coset of \(\ker L\). The fraction in H-BD is then \(0\) if
 \(L = 0\), and at least \(1 - 1/|\operatorname{im} L| \geq 1/2\)
-otherwise. For a linear update, H-BD with \(\tau_{BD} > 2\Delta t\)
-therefore holds if \(L = 0\), that is, if the deep sector does not enter
-the \(V \times B\) update, and fails if \(L \neq 0\). The update
-displayed in {[}Main §3.2{]} has \(L \neq 0\) at every cut where a
-boundary site has a deep neighbour, since each such site reads that
-neighbour's \(u\) with coefficient \(1\).
+otherwise. Under A5, H-BD with \(\tau_{BD} > 2\Delta t\) therefore holds
+if \(L = 0\), that is, if the deep sector does not enter the
+\(V \times B\) update, and fails if \(L \neq 0\). The update displayed
+in {[}Main §3.2{]} has \(L \neq 0\) at every cut where a boundary site
+has a deep neighbour, since each such site reads that neighbour's \(u\)
+with coefficient \(1\).
 
 Under H-BD the correction is at most \(2t/\tau_{BD}\), which is of order
 \(10^{-32}\) for laboratory processes when \(\tau_{BD} \gtrsim 1/H\), a
@@ -5120,4 +5120,4 @@ entanglement,'' \emph{Commun. Math. Phys.} \textbf{265}, 95--117 (2006);
 arXiv:quant-ph/0407049.
 
 \end{document}
-% source-sha256: 1e7858738e5588a79eceeeec807b03cb625d3078f3616c35e3c2d1dd942744e1
+% source-sha256: 9c314e9b911d77d458fd0f3690bb24d89a55dea9aec3a4788bac7dadbb1f6e78

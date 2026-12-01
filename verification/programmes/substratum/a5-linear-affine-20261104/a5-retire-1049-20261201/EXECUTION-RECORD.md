@@ -398,3 +398,66 @@ The changed statements: P-9.5 now reads "finite substrata satisfying A2–A4 and
 - `sh ./build.sh GR Structure Substratum Methodology`: build OK, no dropped glyphs; 84, 93, 55, 53 pages. `sh ./build.sh --book`: build OK, no dropped glyphs; 491 pages. Main, SM and Juno are untouched by AM-1.
 - `coverage_check`: OK (132 canonical statements). `duplicate_check`, `claims_check`, `staleness_check` (13 matched, 0 unstamped), `voice_check` and `mirror_check` (0 chapter lines absent from FULL.md): OK. `claims_check_r4_test report`: 231 active findings, unchanged from the execution.
 - Hygiene: the sorted added and removed lines of the chapters and glossary equal those of FULL.md; no carriage return, invisible character or added `---` line in the changed files; zero residual "and A2–A4 and A6" or "A2 fail in".
+
+## 8. Amendment AM-3
+
+Owner-approved amendment, recorded at #1049 comment 7305525683 with the owner's words: A5 keeps
+its definition, linearity of the update map, as a named conditional assumption rather than a
+framework premise; OQ-D is superseded; the rest of the retirement stands. The frozen plan is not
+edited. AM-2's pins are folded into this amendment.
+
+### 8.1 Rules applied
+
+- **R1, definitions.** A5 is restored where the conditions are defined, between A4 and A6, in
+  Substratum §3 and in chapter 2 with its FULL mirror: "The update map is linear; for the
+  alphabet $\mathbb{Z}/q$ this is equivalent to additivity of the update. A5 is a named
+  conditional assumption, not a condition on the substratum ...". Main defines it at its first
+  use (§3.3): "Under A5, linearity of the update map (a named conditional assumption, not an item
+  of the ledger of §4.5), ...". Ledger item (vii) stays removed and the count stays fourteen.
+- **R2, results that use linearity of the model's whole update cite A5.** Main 370, 740 (L2);
+  GR 128 (two); SM 56 (two), 60 (two), 104, 130, 240; Substratum 50, 102 (four), 112, 143, 157
+  (two), 189, 191, 218, 221, 231, 272; Structure 86, 134, 196, 751; Methodology 339, 345 (two),
+  367 (two), 369; ch02 86, 92, 96, 116, 120; ch03 34; ch04 26 (two), 28; ch05 19; ch07 46; ch18
+  182; ch19 212; glossary 11; each book row mirrored in FULL. Line numbers are at `a8f464bf`.
+  A range including A5 (A2–A6, A3–A6, A5–A6) appears only where the sentence ties it to a
+  result that uses A5: the reconstruction theorem, its uniqueness, Stage 2(b) or the wave
+  equation.
+- **General statements of OI's assumptions** read "A2–A4 and A6, with A5 for the results that
+  use it": Structure 543 and 849, ch04 10 and its mirror.
+- **R3, unchanged.** Observer-level and sector-level statements (SM 428–515, 1432; Structure
+  377, 381) and descriptions of a particular model's rule (ch01 125, ch18 170, Main 428, SM 1416,
+  Juno 372, Structure 220, 260); class-condition lists (plan Appendix A form 1, Structure §6,
+  Structure 136); the Lean, census and `verification/README.md` rows.
+- **Safeguard.** Each R2 site was read: every one takes linearity of its model's whole update
+  (the update as a linear map of the configuration space, or Stage 2(b) of the reconstruction).
+  None needed only observer-level or sector linearity, so no site was reassigned to R3.
+- **Lean.** The predicate `A5` (`SubstratumInterfaceAudit.lean`, additivity of the rule) is
+  unchanged. For an update $x(t+1) = F(x(t)) - x(t-1)$ over the alphabet $\mathbb{Z}/q$ the
+  update is linear exactly when $F$ is additive, and an additive map of $\mathbb{Z}/q$-modules is
+  $\mathbb{Z}/q$-linear, so the manuscript definition and the kernel predicate agree in that
+  setting; the definition states the setting.
+
+### 8.2 Pins and coverage
+
+- `verification/lean/edge_rigidity_probe.py`: R7-HYB's pin on the HexLatticeGas docstring
+  follows the executed docstring, and `_A6P_NOTE_PREFIX_SHA` follows the census note changed by
+  the plan's section 5. The glossary returns to "(A2–A6)", the text R7-A6P already pins, so that
+  pin is unchanged. Each pin still matches the full sentence it guards.
+- `verification/coverage/LEDGER.json`: `SUBSTRATUM:T-23` returns to fingerprint
+  `c3a5a1e36d33cb51`, its value at the plan's base, at line 193; level, checks and notes
+  unchanged.
+
+### 8.3 Rebuild and checks
+
+- `sh ./build.sh Main SM Substratum GR Structure Methodology`: build OK, no dropped glyphs; 110,
+  149, 55, 84, 93, 53 pages. `sh ./build.sh --book`: build OK, no dropped glyphs; 491 pages.
+- `edge_rigidity_probe.py` in full: all checks pass, R7-HYB and R7-A6P included.
+- `python3 tools/release_gate.py`: every content step passes (coverage, claims, claims-controls,
+  duplicate, mirror, voice, staleness, citation, architecture, dependency-label,
+  lean-manuscript); claims-r4-report unchanged at 231 findings. lean-axioms, legacy-records,
+  v3-receipts, citation-roles and v3-corpus fail here for the environment reasons of section 5
+  and run in CI.
+- Re-grep: no range "A2–A4, A6 and linearity of the update" remains; the surviving "a linear
+  update" and "linearity of the update" occurrences are the R3 descriptions and the name list of
+  ch04 26. Chapter and FULL added and removed lines are equal; no carriage return, invisible
+  character or added `---` line.

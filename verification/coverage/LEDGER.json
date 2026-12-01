@@ -2559,10 +2559,10 @@
     {
       "id": "SUBSTRATUM:T-23",
       "paper": "papers/Substratum.md",
-      "line": 191,
+      "line": 193,
       "kind": "Theorem",
       "label": "23",
-      "fingerprint": "27d5beafd5155d57",
+      "fingerprint": "c3a5a1e36d33cb51",
       "area": "reconstruction",
       "assumptions": "see the statement; the nearest-neighbor premise of Stage 2(b); gauge relation between realizations not asserted (generator completeness open)",
       "checks": [],
