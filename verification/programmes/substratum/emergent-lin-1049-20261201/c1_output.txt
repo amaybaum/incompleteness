@@ -1,0 +1,530 @@
+C1 regime map; q=65536, torus 32^3, ells=(8, 16), amps=(1, 4, 16, 64, 256, 1024, 4096), T=ceil(2*ell*sqrt3)
+profiles: coefficient a=c0^-3, c0=2*pi*ell/32, lattice k=2*pi/32; P1 axis cos(k n1) at rest; P2 axis travelling (slice 1 phase -omega, cos omega=(2+cos k)/3); P3 cos(k(n1+n2+n3)) at rest; P4 0.5a cos(k n1)+0.0625a cos(2k n2) at rest
+backgrounds: REAL=0, LIN=0, S1=0, XNL=0, S4=0, RQ=32768, TOS1=32768, TOS2=32768, TOS3=32768
+CONTROLS AND INSTANCE CHECKS
+PASS: PC-1 REAL: delta=0 and tau=0 in every cell
+PASS: DUH Lemma 3: tau <= delta*T*(T-1)/(2A) in every cell
+PASS: KA-1 RQ: delta in {0,1/3} in every non-vacuous window cell
+FAIL: KA-1b RQ: delta = 1/3 in every non-vacuous window cell
+PASS: PC-3 LIN: no cell in regime
+PASS: NC-1 S1: eta > 1/10 in every non-vacuous cell
+PASS: NC-2 XNL: eta > 1/10 in every non-vacuous cell
+PASS: NC-3 S4: eta > 1/10 in every non-vacuous cell
+PASS: SC-1 TOS1 on axis waves: eta > 1/10 and not in regime
+PASS: TH9 instance: delta >= c_j*max|Delta_1 y(1)| on axis waves (window cells)
+PASS: LM4 instance: RQ pinned equal-slice data stay frozen (window cells)
+CELLS
+REAL  ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell= 8 P1 A=   4 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P1 A=  16 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P1 A=  64 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P1 A= 256 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P1 A=1024 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P1 A=4096 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell= 8 P2 A=   4 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P2 A=  16 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P2 A=  64 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P2 A= 256 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P2 A=1024 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P2 A=4096 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell= 8 P3 A=   4 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P3 A=  16 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P3 A=  64 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P3 A= 256 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P3 A=1024 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P3 A=4096 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell= 8 P4 A=   4 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P4 A=  16 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P4 A=  64 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P4 A= 256 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P4 A=1024 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell= 8 P4 A=4096 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P1 A=  16 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P1 A=  64 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P1 A= 256 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P1 A=1024 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P1 A=4096 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P2 A=  16 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P2 A=  64 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P2 A= 256 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P2 A=1024 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P2 A=4096 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P3 A=  16 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P3 A=  64 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P3 A= 256 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P3 A=1024 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P3 A=4096 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+REAL  ell=16 P4 A=  64 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P4 A= 256 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P4 A=1024 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+REAL  ell=16 P4 A=4096 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+LIN   ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell= 8 P1 A=   4 T=28 vac=0 wrap=6 delta=319946/3 eta=5119136/3 (1.7064e+06) tau=6.786566e+03 taubound=1.007830e+07 regime=0
+LIN   ell= 8 P1 A=  16 T=28 vac=0 wrap=6 delta=298976/3 eta=1195904/3 (3.9863e+05) tau=1.565275e+03 taubound=2.354436e+06 regime=0
+LIN   ell= 8 P1 A=  64 T=28 vac=0 wrap=5 delta=79396 eta=79396 (7.9396e+04) tau=3.429985e+02 taubound=4.689326e+05 regime=0
+LIN   ell= 8 P1 A= 256 T=28 vac=0 wrap=4 delta=106174 eta=53087/2 (2.6544e+04) tau=9.456255e+01 taubound=1.567725e+05 regime=0
+LIN   ell= 8 P1 A=1024 T=28 vac=0 wrap=3 delta=257516/3 eta=64379/12 (5.3649e+03) tau=2.226206e+01 taubound=3.168654e+04 regime=0
+LIN   ell= 8 P1 A=4096 T=28 vac=0 wrap=3 delta=105100 eta=26275/16 (1.6422e+03) tau=5.474831e+00 taubound=9.699170e+03 regime=0
+LIN   ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell= 8 P2 A=   4 T=28 vac=0 wrap=6 delta=306340/3 eta=4901440/3 (1.6338e+06) tau=6.309246e+03 taubound=9.649710e+06 regime=0
+LIN   ell= 8 P2 A=  16 T=28 vac=0 wrap=6 delta=319570/3 eta=1278280/3 (4.2609e+05) tau=1.368985e+03 taubound=2.516614e+06 regime=0
+LIN   ell= 8 P2 A=  64 T=28 vac=0 wrap=5 delta=304684/3 eta=304684/3 (1.0156e+05) tau=3.619383e+02 taubound=5.998466e+05 regime=0
+LIN   ell= 8 P2 A= 256 T=28 vac=0 wrap=4 delta=326506/3 eta=163253/6 (2.7209e+04) tau=8.377908e+01 taubound=1.607022e+05 regime=0
+LIN   ell= 8 P2 A=1024 T=28 vac=0 wrap=3 delta=106042 eta=53021/8 (6.6276e+03) tau=2.389979e+01 taubound=3.914441e+04 regime=0
+LIN   ell= 8 P2 A=4096 T=28 vac=0 wrap=3 delta=104778 eta=52389/32 (1.6372e+03) tau=5.359949e+00 taubound=9.669454e+03 regime=0
+LIN   ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell= 8 P3 A=   4 T=28 vac=0 wrap=6 delta=97052 eta=1552832 (1.5528e+06) tau=6.154188e+03 taubound=9.171414e+06 regime=0
+LIN   ell= 8 P3 A=  16 T=28 vac=0 wrap=6 delta=97264 eta=389056 (3.8906e+05) tau=1.430879e+03 taubound=2.297862e+06 regime=0
+LIN   ell= 8 P3 A=  64 T=28 vac=0 wrap=5 delta=98880 eta=98880 (9.8880e+04) tau=3.545241e+02 taubound=5.840100e+05 regime=0
+LIN   ell= 8 P3 A= 256 T=28 vac=0 wrap=4 delta=101200 eta=25300 (2.5300e+04) tau=8.671422e+01 taubound=1.494281e+05 regime=0
+LIN   ell= 8 P3 A=1024 T=28 vac=0 wrap=3 delta=104926 eta=52463/8 (6.5579e+03) tau=2.521340e+01 taubound=3.873245e+04 regime=0
+LIN   ell= 8 P3 A=4096 T=28 vac=0 wrap=3 delta=83818 eta=41909/32 (1.3097e+03) tau=6.011355e+00 taubound=7.735157e+03 regime=0
+LIN   ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell= 8 P4 A=   4 T=28 vac=0 wrap=7 delta=301424/3 eta=4822784/3 (1.6076e+06) tau=5.164230e+03 taubound=9.494856e+06 regime=0
+LIN   ell= 8 P4 A=  16 T=28 vac=0 wrap=6 delta=253112/3 eta=1012448/3 (3.3748e+05) tau=1.324435e+03 taubound=1.993257e+06 regime=0
+LIN   ell= 8 P4 A=  64 T=28 vac=0 wrap=5 delta=307892/3 eta=307892/3 (1.0263e+05) tau=3.462394e+02 taubound=6.061624e+05 regime=0
+LIN   ell= 8 P4 A= 256 T=28 vac=0 wrap=4 delta=106402 eta=53201/2 (2.6600e+04) tau=8.671557e+01 taubound=1.571092e+05 regime=0
+LIN   ell= 8 P4 A=1024 T=28 vac=0 wrap=4 delta=105418 eta=52709/8 (6.5886e+03) tau=2.068226e+01 taubound=3.891407e+04 regime=0
+LIN   ell= 8 P4 A=4096 T=28 vac=0 wrap=3 delta=103404 eta=25851/16 (1.6157e+03) tau=5.073658e+00 taubound=9.542654e+03 regime=0
+LIN   ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P1 A=  16 T=56 vac=0 wrap=7 delta=325216/3 eta=5203456/3 (1.7345e+06) tau=1.406292e+03 taubound=1.043401e+07 regime=0
+LIN   ell=16 P1 A=  64 T=56 vac=0 wrap=6 delta=325888/3 eta=1303552/3 (4.3452e+05) tau=4.169035e+02 taubound=2.613893e+06 regime=0
+LIN   ell=16 P1 A= 256 T=56 vac=0 wrap=5 delta=302950/3 eta=302950/3 (1.0098e+05) tau=9.475675e+01 taubound=6.074779e+05 regime=0
+LIN   ell=16 P1 A=1024 T=56 vac=0 wrap=5 delta=312770/3 eta=156385/6 (2.6064e+04) tau=2.331437e+01 taubound=1.567923e+05 regime=0
+LIN   ell=16 P1 A=4096 T=56 vac=0 wrap=4 delta=313876/3 eta=78469/12 (6.5391e+03) tau=6.047613e+00 taubound=3.933667e+04 regime=0
+LIN   ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P2 A=  16 T=56 vac=0 wrap=7 delta=322280/3 eta=5156480/3 (1.7188e+06) tau=1.503224e+03 taubound=1.033982e+07 regime=0
+LIN   ell=16 P2 A=  64 T=56 vac=0 wrap=6 delta=314348/3 eta=1257392/3 (4.1913e+05) tau=3.658124e+02 taubound=2.521333e+06 regime=0
+LIN   ell=16 P2 A= 256 T=56 vac=0 wrap=5 delta=104080 eta=104080 (1.0408e+05) tau=8.940239e+01 taubound=6.261062e+05 regime=0
+LIN   ell=16 P2 A=1024 T=56 vac=0 wrap=5 delta=313522/3 eta=156761/6 (2.6127e+04) tau=2.437119e+01 taubound=1.571692e+05 regime=0
+LIN   ell=16 P2 A=4096 T=56 vac=0 wrap=4 delta=105206 eta=52603/8 (6.5754e+03) tau=5.779262e+00 taubound=3.955499e+04 regime=0
+LIN   ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P3 A=  16 T=56 vac=0 wrap=7 delta=101888 eta=1630208 (1.6302e+06) tau=1.408999e+03 taubound=9.806720e+06 regime=0
+LIN   ell=16 P3 A=  64 T=56 vac=0 wrap=6 delta=100392 eta=401568 (4.0157e+05) tau=3.536687e+02 taubound=2.415682e+06 regime=0
+LIN   ell=16 P3 A= 256 T=56 vac=0 wrap=5 delta=106932 eta=106932 (1.0693e+05) tau=9.216401e+01 taubound=6.432628e+05 regime=0
+LIN   ell=16 P3 A=1024 T=56 vac=0 wrap=5 delta=101762 eta=50881/2 (2.5440e+04) tau=2.593352e+01 taubound=1.530405e+05 regime=0
+LIN   ell=16 P3 A=4096 T=56 vac=0 wrap=4 delta=86586 eta=43293/8 (5.4116e+03) tau=5.520083e+00 taubound=3.255431e+04 regime=0
+LIN   ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+LIN   ell=16 P4 A=  64 T=56 vac=0 wrap=6 delta=319390/3 eta=1277560/3 (4.2585e+05) tau=3.864099e+02 taubound=2.561774e+06 regime=0
+LIN   ell=16 P4 A= 256 T=56 vac=0 wrap=6 delta=320264/3 eta=320264/3 (1.0675e+05) tau=8.346238e+01 taubound=6.421960e+05 regime=0
+LIN   ell=16 P4 A=1024 T=56 vac=0 wrap=5 delta=319420/3 eta=79855/3 (2.6618e+04) tau=2.020638e+01 taubound=1.601259e+05 regime=0
+LIN   ell=16 P4 A=4096 T=56 vac=0 wrap=4 delta=317024/3 eta=19814/3 (6.6047e+03) tau=5.032063e+00 taubound=3.973120e+04 regime=0
+S1    ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell= 8 P1 A=   4 T=28 vac=0 wrap=1 delta=29 eta=464 (4.6400e+02) tau=2.118758e+00 taubound=2.740500e+03 regime=0
+S1    ell= 8 P1 A=  16 T=28 vac=0 wrap=1 delta=733/3 eta=2932/3 (9.7733e+02) tau=2.899042e+00 taubound=5.772375e+03 regime=0
+S1    ell= 8 P1 A=  64 T=28 vac=0 wrap=1 delta=1174/3 eta=1174/3 (3.9133e+02) tau=1.532692e+00 taubound=2.311312e+03 regime=0
+S1    ell= 8 P1 A= 256 T=28 vac=0 wrap=1 delta=2876 eta=719 (7.1900e+02) tau=2.109692e+00 taubound=4.246594e+03 regime=0
+S1    ell= 8 P1 A=1024 T=28 vac=0 wrap=1 delta=34433/3 eta=34433/48 (7.1735e+02) tau=2.146551e+00 taubound=4.236873e+03 regime=0
+S1    ell= 8 P1 A=4096 T=28 vac=0 wrap=1 delta=79703 eta=79703/64 (1.2454e+03) tau=2.045113e+00 taubound=7.355404e+03 regime=0
+S1    ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell= 8 P2 A=   4 T=28 vac=0 wrap=1 delta=1 eta=16 (1.6000e+01) tau=5.199713e-01 taubound=9.450000e+01 regime=0
+S1    ell= 8 P2 A=  16 T=28 vac=0 wrap=1 delta=360 eta=1440 (1.4400e+03) tau=4.181884e+00 taubound=8.505000e+03 regime=0
+S1    ell= 8 P2 A=  64 T=28 vac=0 wrap=1 delta=2119 eta=2119 (2.1190e+03) tau=6.080923e+00 taubound=1.251534e+04 regime=0
+S1    ell= 8 P2 A= 256 T=28 vac=0 wrap=1 delta=6643/3 eta=6643/12 (5.5358e+02) tau=1.592778e+00 taubound=3.269602e+03 regime=0
+S1    ell= 8 P2 A=1024 T=28 vac=0 wrap=1 delta=12931/3 eta=12931/48 (2.6940e+02) tau=1.011745e+00 taubound=1.591119e+03 regime=0
+S1    ell= 8 P2 A=4096 T=28 vac=0 wrap=1 delta=17148 eta=4287/16 (2.6794e+02) tau=1.008004e+00 taubound=1.582506e+03 regime=0
+S1    ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell= 8 P3 A=   4 T=28 vac=0 wrap=1 delta=4 eta=64 (6.4000e+01) tau=5.412659e-01 taubound=3.780000e+02 regime=0
+S1    ell= 8 P3 A=  16 T=28 vac=0 wrap=1 delta=10 eta=40 (4.0000e+01) tau=5.073917e-01 taubound=2.362500e+02 regime=0
+S1    ell= 8 P3 A=  64 T=28 vac=0 wrap=1 delta=61 eta=61 (6.1000e+01) tau=5.949695e-01 taubound=3.602812e+02 regime=0
+S1    ell= 8 P3 A= 256 T=28 vac=0 wrap=1 delta=317 eta=317/4 (7.9250e+01) tau=6.107596e-01 taubound=4.680703e+02 regime=0
+S1    ell= 8 P3 A=1024 T=28 vac=0 wrap=1 delta=1246 eta=623/8 (7.7875e+01) tau=6.041446e-01 taubound=4.599492e+02 regime=0
+S1    ell= 8 P3 A=4096 T=28 vac=0 wrap=1 delta=4983 eta=4983/64 (7.7859e+01) tau=6.046117e-01 taubound=4.598569e+02 regime=0
+S1    ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell= 8 P4 A=   4 T=28 vac=0 wrap=1 delta=113/3 eta=1808/3 (6.0267e+02) tau=1.978915e+00 taubound=3.559500e+03 regime=0
+S1    ell= 8 P4 A=  16 T=28 vac=0 wrap=1 delta=350/3 eta=1400/3 (4.6667e+02) tau=1.109030e+00 taubound=2.756250e+03 regime=0
+S1    ell= 8 P4 A=  64 T=28 vac=0 wrap=1 delta=731/3 eta=731/3 (2.4367e+02) tau=8.318357e-01 taubound=1.439156e+03 regime=0
+S1    ell= 8 P4 A= 256 T=28 vac=0 wrap=1 delta=1591 eta=1591/4 (3.9775e+02) tau=1.403300e+00 taubound=2.349211e+03 regime=0
+S1    ell= 8 P4 A=1024 T=28 vac=0 wrap=1 delta=19229/3 eta=19229/48 (4.0060e+02) tau=1.160958e+00 taubound=2.366068e+03 regime=0
+S1    ell= 8 P4 A=4096 T=28 vac=0 wrap=1 delta=63733/3 eta=63733/192 (3.3194e+02) tau=8.812924e-01 taubound=1.960537e+03 regime=0
+S1    ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P1 A=  16 T=56 vac=0 wrap=1 delta=5684/3 eta=90944/3 (3.0315e+04) tau=2.517741e+01 taubound=1.823617e+05 regime=0
+S1    ell=16 P1 A=  64 T=56 vac=0 wrap=1 delta=1567/3 eta=6268/3 (2.0893e+03) tau=2.477245e+00 taubound=1.256865e+04 regime=0
+S1    ell=16 P1 A= 256 T=56 vac=0 wrap=1 delta=6617/3 eta=6617/3 (2.2057e+03) tau=1.624444e+00 taubound=1.326846e+04 regime=0
+S1    ell=16 P1 A=1024 T=56 vac=0 wrap=1 delta=18920/3 eta=4730/3 (1.5767e+03) tau=1.404142e+00 taubound=9.484635e+03 regime=0
+S1    ell=16 P1 A=4096 T=56 vac=0 wrap=1 delta=22824 eta=2853/2 (1.4265e+03) tau=1.456913e+00 taubound=8.581289e+03 regime=0
+S1    ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P2 A=  16 T=56 vac=0 wrap=1 delta=1915/3 eta=30640/3 (1.0213e+04) tau=1.186929e+01 taubound=6.143958e+04 regime=0
+S1    ell=16 P2 A=  64 T=56 vac=0 wrap=1 delta=851 eta=3404 (3.4040e+03) tau=2.307354e+00 taubound=2.047719e+04 regime=0
+S1    ell=16 P2 A= 256 T=56 vac=0 wrap=1 delta=838 eta=838 (8.3800e+02) tau=6.557307e-01 taubound=5.041094e+03 regime=0
+S1    ell=16 P2 A=1024 T=56 vac=0 wrap=1 delta=2591 eta=2591/4 (6.4775e+02) tau=6.614463e-01 taubound=3.896621e+03 regime=0
+S1    ell=16 P2 A=4096 T=56 vac=0 wrap=1 delta=118408/3 eta=14801/6 (2.4668e+03) tau=1.373342e+00 taubound=1.483954e+04 regime=0
+S1    ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P3 A=  16 T=56 vac=0 wrap=1 delta=9 eta=144 (1.4400e+02) tau=2.400358e-01 taubound=8.662500e+02 regime=0
+S1    ell=16 P3 A=  64 T=56 vac=0 wrap=1 delta=140 eta=560 (5.6000e+02) tau=9.103909e-01 taubound=3.368750e+03 regime=0
+S1    ell=16 P3 A= 256 T=56 vac=0 wrap=1 delta=92 eta=92 (9.2000e+01) tau=1.582092e-01 taubound=5.534375e+02 regime=0
+S1    ell=16 P3 A=1024 T=56 vac=0 wrap=1 delta=413 eta=413/4 (1.0325e+02) tau=1.693462e-01 taubound=6.211133e+02 regime=0
+S1    ell=16 P3 A=4096 T=56 vac=0 wrap=1 delta=10476 eta=2619/4 (6.5475e+02) tau=8.375543e-01 taubound=3.938730e+03 regime=0
+S1    ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S1    ell=16 P4 A=  64 T=56 vac=0 wrap=1 delta=3023/3 eta=12092/3 (4.0307e+03) tau=1.799106e+00 taubound=2.424698e+04 regime=0
+S1    ell=16 P4 A= 256 T=56 vac=0 wrap=1 delta=1571/3 eta=1571/3 (5.2367e+02) tau=6.036025e-01 taubound=3.150182e+03 regime=0
+S1    ell=16 P4 A=1024 T=56 vac=0 wrap=1 delta=47341/3 eta=47341/12 (3.9451e+03) tau=3.163890e+00 taubound=2.373214e+04 regime=0
+S1    ell=16 P4 A=4096 T=56 vac=0 wrap=1 delta=54943/3 eta=54943/48 (1.1446e+03) tau=8.458974e-01 taubound=6.885760e+03 regime=0
+XNL   ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell= 8 P1 A=   4 T=28 vac=0 wrap=1 delta=290689/3 eta=4651024/3 (1.5503e+06) tau=5.474815e+03 taubound=9.156703e+06 regime=0
+XNL   ell= 8 P1 A=  16 T=28 vac=0 wrap=1 delta=297083/3 eta=1188332/3 (3.9611e+05) tau=1.773414e+03 taubound=2.339529e+06 regime=0
+XNL   ell= 8 P1 A=  64 T=28 vac=0 wrap=1 delta=300863/3 eta=300863/3 (1.0029e+05) tau=3.158111e+02 taubound=5.923240e+05 regime=0
+XNL   ell= 8 P1 A= 256 T=28 vac=0 wrap=1 delta=106918 eta=53459/2 (2.6730e+04) tau=8.078391e+01 taubound=1.578711e+05 regime=0
+XNL   ell= 8 P1 A=1024 T=28 vac=0 wrap=1 delta=95555 eta=95555/16 (5.9722e+03) tau=2.506579e+01 taubound=3.527323e+04 regime=0
+XNL   ell= 8 P1 A=4096 T=28 vac=0 wrap=1 delta=291818/3 eta=145909/96 (1.5199e+03) tau=6.105674e+00 taubound=8.976823e+03 regime=0
+XNL   ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell= 8 P2 A=   4 T=28 vac=0 wrap=1 delta=309178/3 eta=4946848/3 (1.6489e+06) tau=5.278282e+03 taubound=9.739107e+06 regime=0
+XNL   ell= 8 P2 A=  16 T=28 vac=0 wrap=1 delta=289213/3 eta=1156852/3 (3.8562e+05) tau=1.448022e+03 taubound=2.277552e+06 regime=0
+XNL   ell= 8 P2 A=  64 T=28 vac=0 wrap=1 delta=106495 eta=106495 (1.0650e+05) tau=3.624374e+02 taubound=6.289861e+05 regime=0
+XNL   ell= 8 P2 A= 256 T=28 vac=0 wrap=1 delta=101474 eta=50737/2 (2.5368e+04) tau=1.009275e+02 taubound=1.498327e+05 regime=0
+XNL   ell= 8 P2 A=1024 T=28 vac=0 wrap=1 delta=305726/3 eta=152863/24 (6.3693e+03) tau=2.241314e+01 taubound=3.761863e+04 regime=0
+XNL   ell= 8 P2 A=4096 T=28 vac=0 wrap=1 delta=106601 eta=106601/64 (1.6656e+03) tau=5.371899e+00 taubound=9.837690e+03 regime=0
+XNL   ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell= 8 P3 A=   4 T=28 vac=0 wrap=1 delta=95326 eta=1525216 (1.5252e+06) tau=5.474830e+03 taubound=9.008307e+06 regime=0
+XNL   ell= 8 P3 A=  16 T=28 vac=0 wrap=1 delta=113868 eta=455472 (4.5547e+05) tau=1.773426e+03 taubound=2.690132e+06 regime=0
+XNL   ell= 8 P3 A=  64 T=28 vac=0 wrap=1 delta=107984 eta=107984 (1.0798e+05) tau=3.157953e+02 taubound=6.377805e+05 regime=0
+XNL   ell= 8 P3 A= 256 T=28 vac=0 wrap=1 delta=94206 eta=47103/2 (2.3552e+04) tau=8.081049e+01 taubound=1.391010e+05 regime=0
+XNL   ell= 8 P3 A=1024 T=28 vac=0 wrap=1 delta=91957 eta=91957/16 (5.7473e+03) tau=2.506879e+01 taubound=3.394506e+04 regime=0
+XNL   ell= 8 P3 A=4096 T=28 vac=0 wrap=1 delta=106462 eta=53231/32 (1.6635e+03) tau=6.108544e+00 taubound=9.824862e+03 regime=0
+XNL   ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell= 8 P4 A=   4 T=28 vac=0 wrap=1 delta=282881/3 eta=4526096/3 (1.5087e+06) tau=5.135719e+03 taubound=8.910752e+06 regime=0
+XNL   ell= 8 P4 A=  16 T=28 vac=0 wrap=1 delta=307187/3 eta=1228748/3 (4.0958e+05) tau=1.221629e+03 taubound=2.419098e+06 regime=0
+XNL   ell= 8 P4 A=  64 T=28 vac=0 wrap=1 delta=312974/3 eta=312974/3 (1.0432e+05) tau=3.305789e+02 taubound=6.161676e+05 regime=0
+XNL   ell= 8 P4 A= 256 T=28 vac=0 wrap=1 delta=307094/3 eta=153547/6 (2.5591e+04) tau=8.968168e+01 taubound=1.511478e+05 regime=0
+XNL   ell= 8 P4 A=1024 T=28 vac=0 wrap=1 delta=307454/3 eta=153727/24 (6.4053e+03) tau=2.123779e+01 taubound=3.783125e+04 regime=0
+XNL   ell= 8 P4 A=4096 T=28 vac=0 wrap=1 delta=299998/3 eta=149999/96 (1.5625e+03) tau=5.366011e+00 taubound=9.228454e+03 regime=0
+XNL   ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P1 A=  16 T=56 vac=0 wrap=1 delta=123043 eta=1968688 (1.9687e+06) tau=1.465751e+03 taubound=1.184289e+07 regime=0
+XNL   ell=16 P1 A=  64 T=56 vac=0 wrap=1 delta=102295 eta=409180 (4.0918e+05) tau=3.746204e+02 taubound=2.461473e+06 regime=0
+XNL   ell=16 P1 A= 256 T=56 vac=0 wrap=1 delta=108043 eta=108043 (1.0804e+05) tau=9.053105e+01 taubound=6.499462e+05 regime=0
+XNL   ell=16 P1 A=1024 T=56 vac=0 wrap=1 delta=110856 eta=27714 (2.7714e+04) tau=2.214510e+01 taubound=1.667170e+05 regime=0
+XNL   ell=16 P1 A=4096 T=56 vac=0 wrap=1 delta=340199/3 eta=340199/48 (7.0875e+03) tau=5.759620e+00 taubound=4.263562e+04 regime=0
+XNL   ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P2 A=  16 T=56 vac=0 wrap=1 delta=343265/3 eta=5492240/3 (1.8307e+06) tau=1.392609e+03 taubound=1.101309e+07 regime=0
+XNL   ell=16 P2 A=  64 T=56 vac=0 wrap=1 delta=315434/3 eta=1261736/3 (4.2058e+05) tau=3.433007e+02 taubound=2.530044e+06 regime=0
+XNL   ell=16 P2 A= 256 T=56 vac=0 wrap=1 delta=319943/3 eta=319943/3 (1.0665e+05) tau=8.722270e+01 taubound=6.415524e+05 regime=0
+XNL   ell=16 P2 A=1024 T=56 vac=0 wrap=1 delta=326158/3 eta=163079/6 (2.7180e+04) tau=2.208444e+01 taubound=1.635037e+05 regime=0
+XNL   ell=16 P2 A=4096 T=56 vac=0 wrap=1 delta=364231/3 eta=364231/48 (7.5881e+03) tau=5.398038e+00 taubound=4.564744e+04 regime=0
+XNL   ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P3 A=  16 T=56 vac=0 wrap=1 delta=118943 eta=1903088 (1.9031e+06) tau=1.465752e+03 taubound=1.144826e+07 regime=0
+XNL   ell=16 P3 A=  64 T=56 vac=0 wrap=1 delta=96667 eta=386668 (3.8667e+05) tau=3.746239e+02 taubound=2.326050e+06 regime=0
+XNL   ell=16 P3 A= 256 T=56 vac=0 wrap=1 delta=95099 eta=95099 (9.5099e+04) tau=9.052714e+01 taubound=5.720799e+05 regime=0
+XNL   ell=16 P3 A=1024 T=56 vac=0 wrap=1 delta=103060 eta=25765 (2.5765e+04) tau=2.213398e+01 taubound=1.549926e+05 regime=0
+XNL   ell=16 P3 A=4096 T=56 vac=0 wrap=1 delta=102513 eta=102513/16 (6.4071e+03) tau=5.742668e+00 taubound=3.854249e+04 regime=0
+XNL   ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+XNL   ell=16 P4 A=  64 T=56 vac=0 wrap=1 delta=289978/3 eta=1159912/3 (3.8664e+05) tau=3.111675e+02 taubound=2.325865e+06 regime=0
+XNL   ell=16 P4 A= 256 T=56 vac=0 wrap=1 delta=355402/3 eta=355402/3 (1.1847e+05) tau=8.907225e+01 taubound=7.126551e+05 regime=0
+XNL   ell=16 P4 A=1024 T=56 vac=0 wrap=1 delta=108705 eta=108705/4 (2.7176e+04) tau=2.207614e+01 taubound=1.634821e+05 regime=0
+XNL   ell=16 P4 A=4096 T=56 vac=0 wrap=1 delta=312476/3 eta=78119/12 (6.5099e+03) tau=5.371133e+00 taubound=3.916122e+04 regime=0
+S4    ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell= 8 P1 A=   4 T=28 vac=0 wrap=3 delta=305543/3 eta=4888688/3 (1.6296e+06) tau=4.591656e+03 taubound=9.624605e+06 regime=0
+S4    ell= 8 P1 A=  16 T=28 vac=0 wrap=2 delta=290876/3 eta=1163504/3 (3.8783e+05) tau=1.366623e+03 taubound=2.290649e+06 regime=0
+S4    ell= 8 P1 A=  64 T=28 vac=0 wrap=2 delta=315139/3 eta=315139/3 (1.0505e+05) tau=3.511867e+02 taubound=6.204299e+05 regime=0
+S4    ell= 8 P1 A= 256 T=28 vac=0 wrap=1 delta=283505/3 eta=283505/12 (2.3625e+04) tau=9.361604e+01 taubound=1.395376e+05 regime=0
+S4    ell= 8 P1 A=1024 T=28 vac=0 wrap=1 delta=304766/3 eta=152383/24 (6.3493e+03) tau=2.161370e+01 taubound=3.750050e+04 regime=0
+S4    ell= 8 P1 A=4096 T=28 vac=0 wrap=1 delta=352045/3 eta=352045/192 (1.8336e+03) tau=5.567408e+00 taubound=1.082951e+04 regime=0
+S4    ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell= 8 P2 A=   4 T=28 vac=0 wrap=3 delta=320923/3 eta=5134768/3 (1.7116e+06) tau=4.711891e+03 taubound=1.010907e+07 regime=0
+S4    ell= 8 P2 A=  16 T=28 vac=0 wrap=2 delta=297319/3 eta=1189276/3 (3.9643e+05) tau=1.332734e+03 taubound=2.341387e+06 regime=0
+S4    ell= 8 P2 A=  64 T=28 vac=0 wrap=2 delta=312995/3 eta=312995/3 (1.0433e+05) tau=3.343157e+02 taubound=6.162089e+05 regime=0
+S4    ell= 8 P2 A= 256 T=28 vac=0 wrap=1 delta=314363/3 eta=314363/12 (2.6197e+04) tau=8.641577e+01 taubound=1.547255e+05 regime=0
+S4    ell= 8 P2 A=1024 T=28 vac=0 wrap=1 delta=317437/3 eta=317437/48 (6.6133e+03) tau=2.147915e+01 taubound=3.905963e+04 regime=0
+S4    ell= 8 P2 A=4096 T=28 vac=0 wrap=1 delta=315901/3 eta=315901/192 (1.6453e+03) tau=5.186113e+00 taubound=9.717658e+03 regime=0
+S4    ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell= 8 P3 A=   4 T=28 vac=0 wrap=3 delta=107720 eta=1723520 (1.7235e+06) tau=5.718834e+03 taubound=1.017954e+07 regime=0
+S4    ell= 8 P3 A=  16 T=28 vac=0 wrap=2 delta=120179 eta=480716 (4.8072e+05) tau=1.415211e+03 taubound=2.839229e+06 regime=0
+S4    ell= 8 P3 A=  64 T=28 vac=0 wrap=2 delta=92094 eta=92094 (9.2094e+04) tau=3.855231e+02 taubound=5.439302e+05 regime=0
+S4    ell= 8 P3 A= 256 T=28 vac=0 wrap=1 delta=113665 eta=113665/4 (2.8416e+04) tau=9.070012e+01 taubound=1.678335e+05 regime=0
+S4    ell= 8 P3 A=1024 T=28 vac=0 wrap=1 delta=116433 eta=116433/16 (7.2771e+03) tau=2.429682e+01 taubound=4.298015e+04 regime=0
+S4    ell= 8 P3 A=4096 T=28 vac=0 wrap=1 delta=99352 eta=12419/8 (1.5524e+03) tau=5.289101e+00 taubound=9.168715e+03 regime=0
+S4    ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell= 8 P4 A=   4 T=28 vac=0 wrap=3 delta=99770 eta=1596320 (1.5963e+06) tau=2.408969e+03 taubound=9.428265e+06 regime=0
+S4    ell= 8 P4 A=  16 T=28 vac=0 wrap=2 delta=305612/3 eta=1222448/3 (4.0748e+05) tau=1.253400e+03 taubound=2.406695e+06 regime=0
+S4    ell= 8 P4 A=  64 T=28 vac=0 wrap=2 delta=299093/3 eta=299093/3 (9.9698e+04) tau=3.093544e+02 taubound=5.888393e+05 regime=0
+S4    ell= 8 P4 A= 256 T=28 vac=0 wrap=2 delta=318548/3 eta=79637/3 (2.6546e+04) tau=7.881551e+01 taubound=1.567853e+05 regime=0
+S4    ell= 8 P4 A=1024 T=28 vac=0 wrap=1 delta=322780/3 eta=80695/12 (6.7246e+03) tau=1.990519e+01 taubound=3.971707e+04 regime=0
+S4    ell= 8 P4 A=4096 T=28 vac=0 wrap=1 delta=299678/3 eta=149839/96 (1.5608e+03) tau=5.005151e+00 taubound=9.218610e+03 regime=0
+S4    ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P1 A=  16 T=56 vac=0 wrap=3 delta=346001/3 eta=5536016/3 (1.8453e+06) tau=6.589733e+02 taubound=1.110087e+07 regime=0
+S4    ell=16 P1 A=  64 T=56 vac=0 wrap=2 delta=105947 eta=423788 (4.2379e+05) tau=3.188893e+02 taubound=2.549350e+06 regime=0
+S4    ell=16 P1 A= 256 T=56 vac=0 wrap=2 delta=333914/3 eta=333914/3 (1.1130e+05) tau=8.874959e+01 taubound=6.695671e+05 regime=0
+S4    ell=16 P1 A=1024 T=56 vac=0 wrap=2 delta=314854/3 eta=157427/6 (2.6238e+04) tau=2.209725e+01 taubound=1.578370e+05 regime=0
+S4    ell=16 P1 A=4096 T=56 vac=0 wrap=1 delta=330707/3 eta=330707/48 (6.8897e+03) tau=6.120361e+00 taubound=4.144603e+04 regime=0
+S4    ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P2 A=  16 T=56 vac=0 wrap=3 delta=294637/3 eta=4714192/3 (1.5714e+06) tau=7.634314e+02 taubound=9.452937e+06 regime=0
+S4    ell=16 P2 A=  64 T=56 vac=0 wrap=2 delta=112060 eta=448240 (4.4824e+05) tau=3.244366e+02 taubound=2.696444e+06 regime=0
+S4    ell=16 P2 A= 256 T=56 vac=0 wrap=2 delta=322649/3 eta=322649/3 (1.0755e+05) tau=8.891655e+01 taubound=6.469785e+05 regime=0
+S4    ell=16 P2 A=1024 T=56 vac=0 wrap=2 delta=335365/3 eta=335365/12 (2.7947e+04) tau=2.180877e+01 taubound=1.681192e+05 regime=0
+S4    ell=16 P2 A=4096 T=56 vac=0 wrap=1 delta=107499 eta=107499/16 (6.7187e+03) tau=5.410127e+00 taubound=4.041710e+04 regime=0
+S4    ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P3 A=  16 T=56 vac=0 wrap=3 delta=122480 eta=1959680 (1.9597e+06) tau=1.495977e+03 taubound=1.178870e+07 regime=0
+S4    ell=16 P3 A=  64 T=56 vac=0 wrap=2 delta=117288 eta=469152 (4.6915e+05) tau=3.685766e+02 taubound=2.822242e+06 regime=0
+S4    ell=16 P3 A= 256 T=56 vac=0 wrap=2 delta=120584 eta=120584 (1.2058e+05) tau=1.008434e+02 taubound=7.253881e+05 regime=0
+S4    ell=16 P3 A=1024 T=56 vac=0 wrap=2 delta=118469 eta=118469/4 (2.9617e+04) tau=2.281313e+01 taubound=1.781663e+05 regime=0
+S4    ell=16 P3 A=4096 T=56 vac=0 wrap=1 delta=116224 eta=7264 (7.2640e+03) tau=5.845609e+00 taubound=4.369750e+04 regime=0
+S4    ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+S4    ell=16 P4 A=  64 T=56 vac=0 wrap=3 delta=356396/3 eta=1425584/3 (4.7519e+05) tau=2.914860e+02 taubound=2.858593e+06 regime=0
+S4    ell=16 P4 A= 256 T=56 vac=0 wrap=2 delta=105275 eta=105275 (1.0528e+05) tau=8.130444e+01 taubound=6.332949e+05 regime=0
+S4    ell=16 P4 A=1024 T=56 vac=0 wrap=2 delta=362338/3 eta=181169/6 (3.0195e+04) tau=1.948242e+01 taubound=1.816408e+05 regime=0
+S4    ell=16 P4 A=4096 T=56 vac=0 wrap=1 delta=313489/3 eta=313489/48 (6.5310e+03) tau=4.970889e+00 taubound=3.928817e+04 regime=0
+RQ    ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell= 8 P1 A=   4 T=28 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=4.071813e-01 taubound=3.150000e+01 regime=0 pinned=1 frozen=1
+RQ    ell= 8 P1 A=  16 T=28 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=3.613608e-01 taubound=7.875000e+00 regime=0 pinned=1 frozen=1
+RQ    ell= 8 P1 A=  64 T=28 vac=0 wrap=- delta=1/3 eta=1/3 (3.3333e-01) tau=1.176261e-01 taubound=1.968750e+00 regime=0 pinned=0 frozen=0
+RQ    ell= 8 P1 A= 256 T=28 vac=0 wrap=- delta=1/3 eta=1/12 (8.3333e-02) tau=1.369460e-02 taubound=4.921875e-01 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P1 A=1024 T=28 vac=0 wrap=- delta=1/3 eta=1/48 (2.0833e-02) tau=5.645335e-03 taubound=1.230469e-01 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P1 A=4096 T=28 vac=0 wrap=- delta=1/3 eta=1/192 (5.2083e-03) tau=6.785159e-04 taubound=3.076172e-02 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+RQ    ell= 8 P2 A=   4 T=28 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=2.529266e-01 taubound=3.150000e+01 regime=0
+RQ    ell= 8 P2 A=  16 T=28 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=2.913553e-01 taubound=7.875000e+00 regime=0
+RQ    ell= 8 P2 A=  64 T=28 vac=0 wrap=- delta=1/3 eta=1/3 (3.3333e-01) tau=3.288561e-02 taubound=1.968750e+00 regime=0
+RQ    ell= 8 P2 A= 256 T=28 vac=0 wrap=- delta=1/3 eta=1/12 (8.3333e-02) tau=1.731015e-02 taubound=4.921875e-01 regime=1
+RQ    ell= 8 P2 A=1024 T=28 vac=0 wrap=- delta=1/3 eta=1/48 (2.0833e-02) tau=5.414255e-03 taubound=1.230469e-01 regime=1
+RQ    ell= 8 P2 A=4096 T=28 vac=0 wrap=- delta=1/3 eta=1/192 (5.2083e-03) tau=1.048700e-03 taubound=3.076172e-02 regime=1
+RQ    ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell= 8 P3 A=   4 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P3 A=  16 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P3 A=  64 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P3 A= 256 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P3 A=1024 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P3 A=4096 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell= 8 P4 A=   4 T=28 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=2.393631e-01 taubound=3.150000e+01 regime=0 pinned=0 frozen=0
+RQ    ell= 8 P4 A=  16 T=28 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=1.091434e-01 taubound=7.875000e+00 regime=0 pinned=0 frozen=0
+RQ    ell= 8 P4 A=  64 T=28 vac=0 wrap=- delta=1/3 eta=1/3 (3.3333e-01) tau=4.292239e-02 taubound=1.968750e+00 regime=0 pinned=0 frozen=0
+RQ    ell= 8 P4 A= 256 T=28 vac=0 wrap=- delta=1/3 eta=1/12 (8.3333e-02) tau=7.529153e-03 taubound=4.921875e-01 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P4 A=1024 T=28 vac=0 wrap=- delta=1/3 eta=1/48 (2.0833e-02) tau=2.674889e-03 taubound=1.230469e-01 regime=1 pinned=0 frozen=0
+RQ    ell= 8 P4 A=4096 T=28 vac=0 wrap=- delta=1/3 eta=1/192 (5.2083e-03) tau=3.866936e-04 taubound=3.076172e-02 regime=1 pinned=0 frozen=0
+RQ    ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P1 A=  16 T=56 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=5.357519e-02 taubound=3.208333e+01 regime=0 pinned=1 frozen=1
+RQ    ell=16 P1 A=  64 T=56 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=4.522198e-02 taubound=8.020833e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P1 A= 256 T=56 vac=0 wrap=- delta=1/3 eta=1/3 (3.3333e-01) tau=4.647445e-02 taubound=2.005208e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P1 A=1024 T=56 vac=0 wrap=- delta=1/3 eta=1/12 (8.3333e-02) tau=6.738825e-03 taubound=5.013021e-01 regime=1 pinned=0 frozen=0
+RQ    ell=16 P1 A=4096 T=56 vac=0 wrap=- delta=1/3 eta=1/48 (2.0833e-02) tau=2.626784e-03 taubound=1.253255e-01 regime=1 pinned=0 frozen=0
+RQ    ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+RQ    ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+RQ    ell=16 P2 A=  16 T=56 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=8.070686e-02 taubound=3.208333e+01 regime=0
+RQ    ell=16 P2 A=  64 T=56 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=4.494660e-02 taubound=8.020833e+00 regime=0
+RQ    ell=16 P2 A= 256 T=56 vac=0 wrap=- delta=1/3 eta=1/3 (3.3333e-01) tau=2.015417e-02 taubound=2.005208e+00 regime=0
+RQ    ell=16 P2 A=1024 T=56 vac=0 wrap=- delta=1/3 eta=1/12 (8.3333e-02) tau=6.375488e-03 taubound=5.013021e-01 regime=1
+RQ    ell=16 P2 A=4096 T=56 vac=0 wrap=- delta=1/3 eta=1/48 (2.0833e-02) tau=2.590858e-03 taubound=1.253255e-01 regime=1
+RQ    ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P3 A=  16 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell=16 P3 A=  64 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell=16 P3 A= 256 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell=16 P3 A=1024 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell=16 P3 A=4096 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1 pinned=0 frozen=0
+RQ    ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 pinned=1 frozen=1
+RQ    ell=16 P4 A=  64 T=56 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=3.787655e-02 taubound=8.020833e+00 regime=0 pinned=0 frozen=0
+RQ    ell=16 P4 A= 256 T=56 vac=0 wrap=- delta=1/3 eta=1/3 (3.3333e-01) tau=7.736811e-03 taubound=2.005208e+00 regime=0 pinned=0 frozen=0
+RQ    ell=16 P4 A=1024 T=56 vac=0 wrap=- delta=1/3 eta=1/12 (8.3333e-02) tau=3.068624e-03 taubound=5.013021e-01 regime=1 pinned=0 frozen=0
+RQ    ell=16 P4 A=4096 T=56 vac=0 wrap=- delta=1/3 eta=1/48 (2.0833e-02) tau=6.964944e-04 taubound=1.253255e-01 regime=1 pinned=0 frozen=0
+TOS1  ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS1  ell= 8 P1 A=   4 T=28 vac=0 wrap=- delta=4/3 eta=64/3 (2.1333e+01) tau=3.347905e-01 taubound=1.260000e+02 regime=0 lb=2/3
+TOS1  ell= 8 P1 A=  16 T=28 vac=0 wrap=- delta=4/3 eta=16/3 (5.3333e+00) tau=1.364112e-01 taubound=3.150000e+01 regime=0 lb=2/3
+TOS1  ell= 8 P1 A=  64 T=28 vac=0 wrap=- delta=2/3 eta=2/3 (6.6667e-01) tau=2.491750e-01 taubound=3.937500e+00 regime=0 lb=2/3
+TOS1  ell= 8 P1 A= 256 T=28 vac=0 wrap=- delta=8/3 eta=2/3 (6.6667e-01) tau=2.489577e-01 taubound=3.937500e+00 regime=0 lb=2
+TOS1  ell= 8 P1 A=1024 T=28 vac=0 wrap=- delta=20/3 eta=5/12 (4.1667e-01) tau=2.484237e-01 taubound=2.460938e+00 regime=0 lb=20/3
+TOS1  ell= 8 P1 A=4096 T=28 vac=0 wrap=- delta=82/3 eta=41/96 (4.2708e-01) tau=2.483762e-01 taubound=2.522461e+00 regime=0 lb=82/3
+TOS1  ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS1  ell= 8 P2 A=   4 T=28 vac=0 wrap=- delta=2/3 eta=32/3 (1.0667e+01) tau=4.219821e-01 taubound=6.300000e+01 regime=0 lb=2/3
+TOS1  ell= 8 P2 A=  16 T=28 vac=0 wrap=- delta=2 eta=8 (8.0000e+00) tau=2.090460e-01 taubound=4.725000e+01 regime=0 lb=2/3
+TOS1  ell= 8 P2 A=  64 T=28 vac=0 wrap=- delta=8/3 eta=8/3 (2.6667e+00) tau=2.739637e-01 taubound=1.575000e+01 regime=0 lb=4/3
+TOS1  ell= 8 P2 A= 256 T=28 vac=0 wrap=- delta=32/3 eta=8/3 (2.6667e+00) tau=3.038136e-01 taubound=1.575000e+01 regime=0 lb=2
+TOS1  ell= 8 P2 A=1024 T=28 vac=0 wrap=- delta=68/3 eta=17/12 (1.4167e+00) tau=2.802320e-01 taubound=8.367188e+00 regime=0 lb=22/3
+TOS1  ell= 8 P2 A=4096 T=28 vac=0 wrap=- delta=302/3 eta=151/96 (1.5729e+00) tau=2.826699e-01 taubound=9.290039e+00 regime=0 lb=80/3
+TOS1  ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS1  ell= 8 P3 A=   4 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell= 8 P3 A=  16 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell= 8 P3 A=  64 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell= 8 P3 A= 256 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell= 8 P3 A=1024 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell= 8 P3 A=4096 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS1  ell= 8 P4 A=   4 T=28 vac=0 wrap=- delta=4/3 eta=64/3 (2.1333e+01) tau=2.210467e-01 taubound=1.260000e+02 regime=0
+TOS1  ell= 8 P4 A=  16 T=28 vac=0 wrap=- delta=4/3 eta=16/3 (5.3333e+00) tau=7.805603e-02 taubound=3.150000e+01 regime=0
+TOS1  ell= 8 P4 A=  64 T=28 vac=0 wrap=- delta=8/3 eta=8/3 (2.6667e+00) tau=4.616468e-02 taubound=1.575000e+01 regime=0
+TOS1  ell= 8 P4 A= 256 T=28 vac=0 wrap=- delta=20/3 eta=5/3 (1.6667e+00) tau=6.465450e-02 taubound=9.843750e+00 regime=0
+TOS1  ell= 8 P4 A=1024 T=28 vac=0 wrap=- delta=16 eta=1 (1.0000e+00) tau=8.478437e-02 taubound=5.906250e+00 regime=0
+TOS1  ell= 8 P4 A=4096 T=28 vac=0 wrap=- delta=48 eta=3/4 (7.5000e-01) tau=8.609236e-02 taubound=4.429688e+00 regime=0
+TOS1  ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS1  ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS1  ell=16 P1 A=  16 T=56 vac=0 wrap=- delta=4/3 eta=64/3 (2.1333e+01) tau=9.343847e-02 taubound=1.283333e+02 regime=0 lb=2/3
+TOS1  ell=16 P1 A=  64 T=56 vac=0 wrap=- delta=4/3 eta=16/3 (5.3333e+00) tau=5.726894e-02 taubound=3.208333e+01 regime=0 lb=2/3
+TOS1  ell=16 P1 A= 256 T=56 vac=0 wrap=- delta=8/3 eta=8/3 (2.6667e+00) tau=4.289741e-02 taubound=1.604167e+01 regime=0 lb=2/3
+TOS1  ell=16 P1 A=1024 T=56 vac=0 wrap=- delta=14/3 eta=7/6 (1.1667e+00) tau=4.526632e-02 taubound=7.018229e+00 regime=0 lb=2
+TOS1  ell=16 P1 A=4096 T=56 vac=0 wrap=- delta=14/3 eta=7/24 (2.9167e-01) tau=4.353609e-02 taubound=1.754557e+00 regime=0 lb=4
+TOS1  ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS1  ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS1  ell=16 P2 A=  16 T=56 vac=0 wrap=- delta=4/3 eta=64/3 (2.1333e+01) tau=9.126002e-02 taubound=1.283333e+02 regime=0 lb=2/3
+TOS1  ell=16 P2 A=  64 T=56 vac=0 wrap=- delta=4/3 eta=16/3 (5.3333e+00) tau=4.221512e-02 taubound=3.208333e+01 regime=0 lb=2/3
+TOS1  ell=16 P2 A= 256 T=56 vac=0 wrap=- delta=10/3 eta=10/3 (3.3333e+00) tau=4.676371e-02 taubound=2.005208e+01 regime=0 lb=2/3
+TOS1  ell=16 P2 A=1024 T=56 vac=0 wrap=- delta=16/3 eta=4/3 (1.3333e+00) tau=4.275234e-02 taubound=8.020833e+00 regime=0 lb=4/3
+TOS1  ell=16 P2 A=4096 T=56 vac=0 wrap=- delta=24 eta=3/2 (1.5000e+00) tau=4.395419e-02 taubound=9.023438e+00 regime=0 lb=10/3
+TOS1  ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS1  ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS1  ell=16 P3 A=  16 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell=16 P3 A=  64 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell=16 P3 A= 256 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell=16 P3 A=1024 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell=16 P3 A=4096 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS1  ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS1  ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS1  ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS1  ell=16 P4 A=  64 T=56 vac=0 wrap=- delta=4/3 eta=16/3 (5.3333e+00) tau=1.760759e-02 taubound=3.208333e+01 regime=0
+TOS1  ell=16 P4 A= 256 T=56 vac=0 wrap=- delta=4/3 eta=4/3 (1.3333e+00) tau=1.508013e-02 taubound=8.020833e+00 regime=0
+TOS1  ell=16 P4 A=1024 T=56 vac=0 wrap=- delta=14/3 eta=7/6 (1.1667e+00) tau=1.193963e-02 taubound=7.018229e+00 regime=0
+TOS1  ell=16 P4 A=4096 T=56 vac=0 wrap=- delta=10 eta=5/8 (6.2500e-01) tau=1.879095e-02 taubound=3.759766e+00 regime=0
+TOS2  ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS2  ell= 8 P1 A=   4 T=28 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=4.071813e-01 taubound=3.150000e+01 regime=0 lb=1/3
+TOS2  ell= 8 P1 A=  16 T=28 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=3.613608e-01 taubound=7.875000e+00 regime=0 lb=1/3
+TOS2  ell= 8 P1 A=  64 T=28 vac=0 wrap=- delta=1 eta=1 (1.0000e+00) tau=1.801854e-01 taubound=5.906250e+00 regime=0 lb=1/3
+TOS2  ell= 8 P1 A= 256 T=28 vac=0 wrap=- delta=4 eta=1 (1.0000e+00) tau=2.875867e-01 taubound=5.906250e+00 regime=0 lb=1
+TOS2  ell= 8 P1 A=1024 T=28 vac=0 wrap=- delta=15 eta=15/16 (9.3750e-01) tau=2.761610e-01 taubound=5.537109e+00 regime=0 lb=10/3
+TOS2  ell= 8 P1 A=4096 T=28 vac=0 wrap=- delta=62 eta=31/32 (9.6875e-01) tau=2.770446e-01 taubound=5.721680e+00 regime=0 lb=41/3
+TOS2  ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS2  ell= 8 P2 A=   4 T=28 vac=0 wrap=- delta=2/3 eta=32/3 (1.0667e+01) tau=4.756111e-01 taubound=6.300000e+01 regime=0 lb=1/3
+TOS2  ell= 8 P2 A=  16 T=28 vac=0 wrap=- delta=4/3 eta=16/3 (5.3333e+00) tau=3.501358e-01 taubound=3.150000e+01 regime=0 lb=1/3
+TOS2  ell= 8 P2 A=  64 T=28 vac=0 wrap=- delta=23/3 eta=23/3 (7.6667e+00) tau=3.167758e-01 taubound=4.528125e+01 regime=0 lb=2/3
+TOS2  ell= 8 P2 A= 256 T=28 vac=0 wrap=- delta=18 eta=9/2 (4.5000e+00) tau=4.933847e-01 taubound=2.657812e+01 regime=0 lb=1
+TOS2  ell= 8 P2 A=1024 T=28 vac=0 wrap=- delta=47 eta=47/16 (2.9375e+00) tau=4.062260e-01 taubound=1.734961e+01 regime=0 lb=11/3
+TOS2  ell= 8 P2 A=4096 T=28 vac=0 wrap=- delta=451/3 eta=451/192 (2.3490e+00) tau=4.108116e-01 taubound=1.387354e+01 regime=0 lb=40/3
+TOS2  ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS2  ell= 8 P3 A=   4 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell= 8 P3 A=  16 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell= 8 P3 A=  64 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell= 8 P3 A= 256 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell= 8 P3 A=1024 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell= 8 P3 A=4096 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS2  ell= 8 P4 A=   4 T=28 vac=0 wrap=- delta=1 eta=16 (1.6000e+01) tau=2.336738e-01 taubound=9.450000e+01 regime=0
+TOS2  ell= 8 P4 A=  16 T=28 vac=0 wrap=- delta=2 eta=8 (8.0000e+00) tau=1.925611e-01 taubound=4.725000e+01 regime=0
+TOS2  ell= 8 P4 A=  64 T=28 vac=0 wrap=- delta=4 eta=4 (4.0000e+00) tau=4.892687e-02 taubound=2.362500e+01 regime=0
+TOS2  ell= 8 P4 A= 256 T=28 vac=0 wrap=- delta=14/3 eta=7/6 (1.1667e+00) tau=7.494725e-02 taubound=6.890625e+00 regime=0
+TOS2  ell= 8 P4 A=1024 T=28 vac=0 wrap=- delta=44/3 eta=11/12 (9.1667e-01) tau=7.208269e-02 taubound=5.414062e+00 regime=0
+TOS2  ell= 8 P4 A=4096 T=28 vac=0 wrap=- delta=170/3 eta=85/96 (8.8542e-01) tau=7.571920e-02 taubound=5.229492e+00 regime=0
+TOS2  ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS2  ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS2  ell=16 P1 A=  16 T=56 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=5.357519e-02 taubound=3.208333e+01 regime=0 lb=1/3
+TOS2  ell=16 P1 A=  64 T=56 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=4.522198e-02 taubound=8.020833e+00 regime=0 lb=1/3
+TOS2  ell=16 P1 A= 256 T=56 vac=0 wrap=- delta=1/3 eta=1/3 (3.3333e-01) tau=4.647445e-02 taubound=2.005208e+00 regime=0 lb=1/3
+TOS2  ell=16 P1 A=1024 T=56 vac=0 wrap=- delta=4 eta=1 (1.0000e+00) tau=4.314561e-02 taubound=6.015625e+00 regime=0 lb=1
+TOS2  ell=16 P1 A=4096 T=56 vac=0 wrap=- delta=13 eta=13/16 (8.1250e-01) tau=3.567581e-02 taubound=4.887695e+00 regime=0 lb=2
+TOS2  ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS2  ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS2  ell=16 P2 A=  16 T=56 vac=0 wrap=- delta=2/3 eta=32/3 (1.0667e+01) tau=7.776705e-02 taubound=6.416667e+01 regime=0 lb=1/3
+TOS2  ell=16 P2 A=  64 T=56 vac=0 wrap=- delta=2/3 eta=8/3 (2.6667e+00) tau=5.427176e-02 taubound=1.604167e+01 regime=0 lb=1/3
+TOS2  ell=16 P2 A= 256 T=56 vac=0 wrap=- delta=22/3 eta=22/3 (7.3333e+00) tau=6.574411e-02 taubound=4.411458e+01 regime=0 lb=1/3
+TOS2  ell=16 P2 A=1024 T=56 vac=0 wrap=- delta=14 eta=7/2 (3.5000e+00) tau=6.492276e-02 taubound=2.105469e+01 regime=0 lb=2/3
+TOS2  ell=16 P2 A=4096 T=56 vac=0 wrap=- delta=49 eta=49/16 (3.0625e+00) tau=5.734528e-02 taubound=1.842285e+01 regime=0 lb=5/3
+TOS2  ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS2  ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS2  ell=16 P3 A=  16 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell=16 P3 A=  64 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell=16 P3 A= 256 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell=16 P3 A=1024 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell=16 P3 A=4096 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS2  ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS2  ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS2  ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS2  ell=16 P4 A=  64 T=56 vac=0 wrap=- delta=3 eta=12 (1.2000e+01) tau=2.566231e-02 taubound=7.218750e+01 regime=0
+TOS2  ell=16 P4 A= 256 T=56 vac=0 wrap=- delta=8 eta=8 (8.0000e+00) tau=3.408736e-02 taubound=4.812500e+01 regime=0
+TOS2  ell=16 P4 A=1024 T=56 vac=0 wrap=- delta=25/3 eta=25/12 (2.0833e+00) tau=1.444833e-02 taubound=1.253255e+01 regime=0
+TOS2  ell=16 P4 A=4096 T=56 vac=0 wrap=- delta=43/3 eta=43/48 (8.9583e-01) tau=1.483599e-02 taubound=5.388997e+00 regime=0
+TOS3  ell= 8 P1 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS3  ell= 8 P1 A=   4 T=28 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=4.071813e-01 taubound=3.150000e+01 regime=0 lb=1/3
+TOS3  ell= 8 P1 A=  16 T=28 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=3.613608e-01 taubound=7.875000e+00 regime=0 lb=1/3
+TOS3  ell= 8 P1 A=  64 T=28 vac=0 wrap=- delta=2/3 eta=2/3 (6.6667e-01) tau=3.651863e-01 taubound=3.937500e+00 regime=0 lb=1/3
+TOS3  ell= 8 P1 A= 256 T=28 vac=0 wrap=- delta=1 eta=1/4 (2.5000e-01) tau=3.658386e-01 taubound=1.476562e+00 regime=0 lb=1
+TOS3  ell= 8 P1 A=1024 T=28 vac=0 wrap=- delta=10/3 eta=5/24 (2.0833e-01) tau=3.651944e-01 taubound=1.230469e+00 regime=0 lb=10/3
+TOS3  ell= 8 P1 A=4096 T=28 vac=0 wrap=- delta=41/3 eta=41/192 (2.1354e-01) tau=3.651076e-01 taubound=1.261230e+00 regime=0 lb=41/3
+TOS3  ell= 8 P2 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS3  ell= 8 P2 A=   4 T=28 vac=0 wrap=- delta=53/3 eta=848/3 (2.8267e+02) tau=2.411086e+00 taubound=1.669500e+03 regime=0 lb=1/3
+TOS3  ell= 8 P2 A=  16 T=28 vac=0 wrap=- delta=53/3 eta=212/3 (7.0667e+01) tau=9.721633e-01 taubound=4.173750e+02 regime=0 lb=1/3
+TOS3  ell= 8 P2 A=  64 T=28 vac=0 wrap=- delta=18 eta=18 (1.8000e+01) tau=7.059136e-01 taubound=1.063125e+02 regime=0 lb=2/3
+TOS3  ell= 8 P2 A= 256 T=28 vac=0 wrap=- delta=53/3 eta=53/12 (4.4167e+00) tau=6.767236e-01 taubound=2.608594e+01 regime=0 lb=1
+TOS3  ell= 8 P2 A=1024 T=28 vac=0 wrap=- delta=19 eta=19/16 (1.1875e+00) tau=6.706816e-01 taubound=7.013672e+00 regime=0 lb=11/3
+TOS3  ell= 8 P2 A=4096 T=28 vac=0 wrap=- delta=48 eta=3/4 (7.5000e-01) tau=6.700341e-01 taubound=4.429688e+00 regime=0 lb=40/3
+TOS3  ell= 8 P3 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS3  ell= 8 P3 A=   4 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell= 8 P3 A=  16 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell= 8 P3 A=  64 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell= 8 P3 A= 256 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell= 8 P3 A=1024 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell= 8 P3 A=4096 T=28 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell= 8 P4 A=   1 T=28 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS3  ell= 8 P4 A=   4 T=28 vac=0 wrap=- delta=2/3 eta=32/3 (1.0667e+01) tau=1.687135e-01 taubound=6.300000e+01 regime=0
+TOS3  ell= 8 P4 A=  16 T=28 vac=0 wrap=- delta=2/3 eta=8/3 (2.6667e+00) tau=1.856868e-01 taubound=1.575000e+01 regime=0
+TOS3  ell= 8 P4 A=  64 T=28 vac=0 wrap=- delta=2/3 eta=2/3 (6.6667e-01) tau=1.828281e-01 taubound=3.937500e+00 regime=0
+TOS3  ell= 8 P4 A= 256 T=28 vac=0 wrap=- delta=16/3 eta=4/3 (1.3333e+00) tau=1.381050e-01 taubound=7.875000e+00 regime=0
+TOS3  ell= 8 P4 A=1024 T=28 vac=0 wrap=- delta=61/3 eta=61/48 (1.2708e+00) tau=1.463258e-01 taubound=7.505859e+00 regime=0
+TOS3  ell= 8 P4 A=4096 T=28 vac=0 wrap=- delta=143/3 eta=143/192 (7.4479e-01) tau=1.443964e-01 taubound=4.398926e+00 regime=0
+TOS3  ell=16 P1 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS3  ell=16 P1 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS3  ell=16 P1 A=  16 T=56 vac=0 wrap=- delta=1/3 eta=16/3 (5.3333e+00) tau=5.357519e-02 taubound=3.208333e+01 regime=0 lb=1/3
+TOS3  ell=16 P1 A=  64 T=56 vac=0 wrap=- delta=1/3 eta=4/3 (1.3333e+00) tau=4.522198e-02 taubound=8.020833e+00 regime=0 lb=1/3
+TOS3  ell=16 P1 A= 256 T=56 vac=0 wrap=- delta=1/3 eta=1/3 (3.3333e-01) tau=4.647445e-02 taubound=2.005208e+00 regime=0 lb=1/3
+TOS3  ell=16 P1 A=1024 T=56 vac=0 wrap=- delta=1 eta=1/4 (2.5000e-01) tau=4.539309e-02 taubound=1.503906e+00 regime=0 lb=1
+TOS3  ell=16 P1 A=4096 T=56 vac=0 wrap=- delta=2 eta=1/8 (1.2500e-01) tau=4.565377e-02 taubound=7.519531e-01 regime=0 lb=2
+TOS3  ell=16 P2 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS3  ell=16 P2 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0 lb=0
+TOS3  ell=16 P2 A=  16 T=56 vac=0 wrap=- delta=109/3 eta=1744/3 (5.8133e+02) tau=8.723378e-01 taubound=3.497083e+03 regime=0 lb=1/3
+TOS3  ell=16 P2 A=  64 T=56 vac=0 wrap=- delta=109/3 eta=436/3 (1.4533e+02) tau=3.050858e-01 taubound=8.742708e+02 regime=0 lb=1/3
+TOS3  ell=16 P2 A= 256 T=56 vac=0 wrap=- delta=55/3 eta=55/3 (1.8333e+01) tau=1.627152e-01 taubound=1.102865e+02 regime=0 lb=1/3
+TOS3  ell=16 P2 A=1024 T=56 vac=0 wrap=- delta=109/3 eta=109/12 (9.0833e+00) tau=1.433303e-01 taubound=5.464193e+01 regime=0 lb=2/3
+TOS3  ell=16 P2 A=4096 T=56 vac=0 wrap=- delta=54 eta=27/8 (3.3750e+00) tau=1.421138e-01 taubound=2.030273e+01 regime=0 lb=5/3
+TOS3  ell=16 P3 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS3  ell=16 P3 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS3  ell=16 P3 A=  16 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell=16 P3 A=  64 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell=16 P3 A= 256 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell=16 P3 A=1024 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell=16 P3 A=4096 T=56 vac=0 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=1
+TOS3  ell=16 P4 A=   1 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS3  ell=16 P4 A=   4 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS3  ell=16 P4 A=  16 T=56 vac=1 wrap=- delta=0 eta=0 (0.0000e+00) tau=0.000000e+00 taubound=0.000000e+00 regime=0
+TOS3  ell=16 P4 A=  64 T=56 vac=0 wrap=- delta=2/3 eta=8/3 (2.6667e+00) tau=2.491344e-02 taubound=1.604167e+01 regime=0
+TOS3  ell=16 P4 A= 256 T=56 vac=0 wrap=- delta=2/3 eta=2/3 (6.6667e-01) tau=2.281461e-02 taubound=4.010417e+00 regime=0
+TOS3  ell=16 P4 A=1024 T=56 vac=0 wrap=- delta=10/3 eta=5/6 (8.3333e-01) tau=2.269195e-02 taubound=5.013021e+00 regime=0
+TOS3  ell=16 P4 A=4096 T=56 vac=0 wrap=- delta=61/3 eta=61/48 (1.2708e+00) tau=1.769747e-02 taubound=7.644857e+00 regime=0
+REGIME CELLS BY RULE
+REAL: 43 of 56
+LIN: 0 of 56
+S1: 0 of 56
+XNL: 0 of 56
+S4: 0 of 56
+RQ: 26 of 56
+TOS1: 11 of 56
+TOS2: 11 of 56
+TOS3: 11 of 56
