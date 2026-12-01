@@ -1955,33 +1955,46 @@ of \(\hat{H}_{\text{eff}}\), because the uniform-bath partial trace is
 invariant under any unitary on the hidden factor; such
 factorization-preserving symmetries are not lifted, and the
 visible-internal ones among them --- those acting entirely within the
-visible sector and commuting with the trace-out --- are precisely the
-gauge symmetries of the emergent description. Gauge degeneracies
-correspond to physically equivalent states and do not affect the
-phase-locking argument, which operates on gauge-inequivalent transition
-data.) Because the spatial symmetries of an observer-centered partition
-are factorization-breaking, \(\hat{H}_{\text{eff}}\) satisfies G1
-(non-degenerate spectrum) not by typicality in an abstract ensemble but
-because the partition acts as a symmetry-breaking mechanism. Condition
-G2 (non-degenerate energy gaps) is not symmetry-protected --- gap
-coincidences are a codimension-one condition rather than a
-group-theoretic one --- so it is not delivered by the partition
-mechanism and rests on genericity directly. G2 holds for generic
-\(\hat{H}_{\text{eff}}\); it can fail only on a measure-zero set, and we
-are not aware of a structural feature of the substratum that forces such
-failure systematically. (In particular, single-cycle hidden dynamics
-does not: although the unitary cycle operator has equally-spaced phases
-on the unit circle, the Hermitian effective generator
-\(\hat{H}_{\text{eff}}\) has real eigenvalues that are not equally
-spaced, and retains non-degenerate gaps after the trace-out.) Condition
-(G4) has the standing of G2. The triangle identities are the only
-relations \(\omega_1 + \omega_2 = \omega_3\) among frequencies of three
-different pairs of levels that hold for every spectrum, so (G4) excludes
-only relations that are not forced, each a non-trivial linear equation
-on the levels; relations with four or more terms, including forced ones
-such as \(\omega_{kl} + \omega_{mn} = \omega_{kn} - \omega_{lm}\), are
-not restricted. (G4) therefore fails only on finitely many hyperplanes
-of the spectrum, is not delivered by the partition mechanism, and is not
+visible sector and commuting with the trace-out --- act as symmetries of
+\(\hat H_{\text{eff}}\). The partition does not lift the degeneracies
+they protect, and for those degeneracies (G1) remains a hypothesis of
+the phase-locking lemma.) Because the spatial symmetries of an
+observer-centered partition are factorization-breaking,
+\(\hat{H}_{\text{eff}}\) satisfies G1 (non-degenerate spectrum) with
+respect to the degeneracies those symmetries would protect, not by
+typicality in an abstract ensemble but because the partition acts as a
+symmetry-breaking mechanism. Condition G2 (non-degenerate energy gaps)
+is not symmetry-protected --- gap coincidences are a codimension-one
+condition rather than a group-theoretic one --- so it is not delivered
+by the partition mechanism and rests on genericity directly. G2 holds
+for generic \(\hat{H}_{\text{eff}}\), but whether it holds for the
+generator of a given substratum depends on the branch chosen for the
+continuous interpolation of \(U_\varphi\), which is additional structure
+(§3.2). A generator from a real logarithm forces failure: \(U_\varphi\)
+is a real permutation matrix, and such a generator \(\hat{H} = iA\) with
+\(A\) real antisymmetric, which exists exactly when \(\varphi\) is an
+even permutation and is the principal branch when \(\varphi\) has no
+cycle of even length, has a spectrum symmetric about zero; the symmetry
+passes to the dilated generator and to \(\hat{H}_{\text{eff}}\) under
+any real hidden prior, so G2 fails whenever \(\hat{H}_{\text{eff}}\) has
+three or more levels. Single-cycle hidden dynamics gives an instance: a
+cycle of length 9, read as three visible and three hidden values with
+the uniform hidden prior and the principal (here real) branch, gives
+\(\hat{H}_{\text{eff}}\) the equally spaced spectrum
+\(\{-\lambda, 0, \lambda\}\) with \(\lambda > 0\). A non-real branch can
+avoid this symmetry; no branch is derived here, so the lemma is a
+conditional result, applying to a substratum under an interpolation for
+which its conditions hold. Condition (G4) has the standing of G2; a
+generator from a real logarithm violates it when
+\(\hat{H}_{\text{eff}}\) has four or more levels. The triangle
+identities are the only relations \(\omega_1 + \omega_2 = \omega_3\)
+among frequencies of three different pairs of levels that hold for every
+spectrum, so (G4) excludes only relations that are not forced, each a
+non-trivial linear equation on the levels; relations with four or more
+terms, including forced ones such as
+\(\omega_{kl} + \omega_{mn} = \omega_{kn} - \omega_{lm}\), are not
+restricted. (G4) therefore fails only on finitely many hyperplanes of
+the spectrum, is not delivered by the partition mechanism, and is not
 derived from the substratum: it is a posited genericity hypothesis, and
 the lemma is conditional on it. It enters only the identification of
 level pairs.
@@ -6376,4 +6389,4 @@ of probabilities, probability on trajectories, and the
 stochastic-quantum correspondence,'' arXiv:2602.23491v1 (2026).
 
 \end{document}
-% source-sha256: d7d20840d61dbb57ff0df180b1a93af17614723191560adadfab52460090e7be
+% source-sha256: 278074ebb4db3c6095b87a2ddaabb4b4bc785c904042cf3009b674fbe19e2307
