@@ -1,280 +1,268 @@
-# A5 retirement plan (draft)
+# A5 retirement plan (draft, revision 1)
 
 ## 0. Standing
 
-- **Status:** draft for owner review. Freezing it, amending it once frozen, executing it and
-  merging its execution each need the owner's separate approval (§A.50 items 1, 2 and 5). It
-  authorizes no work and changes no scientific status (§A.45 rules 1 and 3).
+- **Status:** draft. Freezing it, amending it once frozen, executing it and merging its
+  execution each need the owner's separate approval (§A.50 items 1, 2 and 5). It authorizes no
+  work and changes no scientific status (§A.45 rules 1 and 3).
 - **Authority:** owner decision withdrawing A5 under §A.50 item 6, with no replacement posit
   (#1049 comment 7302596688, `amaybaum`, 2026-12-01T06:11:46Z): "OI should impose neither
   linearity nor nonlinearity on substratum or observational dynamics by default. Linearity may
   still be introduced as an explicit local hypothesis wherever it enables scientific progress."
-  "The scientific verdict remains INCONCLUSIVE. Removing A5 is a framework decision, not a claim
-  that fundamental linearity is false."
-- **Evidence base:** the A5 dependency audit and the feasibility study accepted at
-  `f44fcc751e6cc798c065918d9dd18e5c2ca60229` (PR #1691, verdict INCONCLUSIVE), with the S6
-  corrections to the S2 labels.
-- **Drafting snapshot D:** `955ec9272da41aeaab27c4dafc3033148718fb6f` (`main`). Line numbers
-  below are at D.
-- **Goal link:** #1049. The work decides how the corpus states its premises once A5 is withdrawn:
-  which results become conditional on an explicit linearity hypothesis and which claims are
-  corrected. It is a framework-integrity correction, not a test of linearity.
-- **Scope:** `papers/`, `book/ch*.md`, `book/The-Incompleteness-of-Observation-FULL.md`,
-  `README.md`, `verification/README.md`, Lean docstrings and one census note, and the regenerated
-  `.tex`/`.pdf`. No proof, Lean statement, Lean identifier, frozen record, receipt, legacy record
-  or preserved research record is changed. No trial is run.
+- **Criteria (owner):** (1) A5 removed completely, without replacement; (2) neither linearity
+  nor nonlinearity imposed implicitly elsewhere; (3) existing results keep their necessary
+  hypotheses; (4) unrelated results and posits unchanged; (5) future research can proceed without
+  resolving the linearity question. Retirement does not investigate whether linearity is
+  necessary and rests on no feasibility-study label; the study at `f44fcc75` (PR #1691) is
+  provenance only.
+- **Drafting snapshot D:** `955ec9272da41aeaab27c4dafc3033148718fb6f` (`main`); line numbers are
+  at D.
+- **Goal link:** #1049. The work decides how the corpus states its premises once A5 is withdrawn.
+- **Scope:** `papers/`, `book/ch*.md`, `book/glossary.md`, the FULL mirror, `verification/README.md`,
+  Lean docstrings and census notes, and the regenerated `.tex`/`.pdf`. No proof, Lean statement,
+  Lean identifier, frozen record, receipt, legacy or preserved record is changed. No trial.
 
-## 1. Name of the local hypothesis
+## 1. Wording
 
-**H-LIN** (linearity of the update): the update $F$ is additive over the declared alphabet group,
-$F(x+y)=F(x)+F(y)$, the kernel predicate `A5` of `OIBridge/SubstratumInterfaceAudit.lean`. H-LIN
-is not a posit: it is a named hypothesis, stated locally by each result that uses it and carried
-into its conclusion (Introduce, then challenge; §A.29). The identifier H-LIN is unused at D. The
-label A5 is retired and not reused (§A.30); the Lean identifier `A5` is kept (section 5).
+No new label. A result that uses linearity states it in plain words: "for a linear update",
+"conditional on linearity of the update"; where the kernel is meant, the predicate is cited as
+`A5`. The manuscript label A5 for linearity is retired and not reused (§A.30). The Lean identifier
+`A5` keeps its meaning (additivity of the update) and is not a posit. Pre-existing unrelated uses
+of "A5" (the anomaly equation in `book/appendix-b` and FULL 5920, 5933, 5945; "§A5" in
+`OIBridge.lean`) are not touched.
 
 ## 2. Ledger change (`papers/Main.md:740`)
 
-Item IDs are identifiers: (vii) is removed, successors are not renumbered and the gap is not
-annotated (the ledger already omits (ii)).
+Item (vii) is removed; successors are not renumbered and the gap is not annotated.
 
-| # | Current text at D | Corrected text |
+| # | Current text | Corrected text |
 |---|---|---|
 | L1 | "...entering as empirical input E4 of the reconstruction; (vii) linearity of the substratum update (A5), a further restriction beyond the affine condition. The affine step uses base-point-independent first differences, which telescope to a constant plus an additive map; and, for the spatial results" | "...entering as empirical input E4 of the reconstruction; and, for the spatial results" |
-| L2 | "(x) implies the bound of (ix) for $G_\varphi^{\rm ref}$, and with (vii) for $G_\varphi$" | "(x) implies the bound of (ix) for $G_\varphi^{\rm ref}$, and, for a linear update (H-LIN), for $G_\varphi$" |
+| L2 | "(x) implies the bound of (ix) for $G_\varphi^{\rm ref}$, and with (vii) for $G_\varphi$" | "(x) implies the bound of (ix) for $G_\varphi^{\rm ref}$, and, for a linear update, for $G_\varphi$" |
 | L3 | "Fifteen items, of unequal weight, and not fifteen independent physical assumptions" | "Fourteen items, of unequal weight, and not fourteen independent physical assumptions" |
-| L4 | item (v): "(emergent descriptions of linear-mod-$q$ automata) ... and whose exact linear rule conserves a quadratic invariant" | unchanged in substance; the clause already names the exact linear model rule. Checked at execution against the item count only. |
+| L4 | item (v): "(emergent descriptions of linear-mod-$q$ automata)" | "(emergent descriptions of mod-$q$ automata)" |
+| L5 | item (xii): "which in the form formalized imposes no restriction on the rule" | "which, in the form formalized (additive link couplings), imposes no restriction on such a rule" (OQ-B) |
 
-The affine-telescoping sentence in L1 is not lost: it is stated at SM §4.1 (SM:96) and
-Substratum:100 (row S11 below). All other posits (i), (iii)–(vi), (viii)–(xv) are unchanged.
-The count "fifteen" occurs once in the corpus at D (Main:740) plus `Main.tex`; re-grep at
-execution confirms no other count.
+All other posits, (i), (iii)–(vi) and (viii)–(xvi), are unchanged in content. The affine
+telescoping survives at SM:96 and Substratum:104. "Fifteen" at Main:238, 258 and Methodology:543
+counts other things and is unchanged; "items (iv)–(xiv)" and "(ix)–(xi)" are identifier ranges.
 
 ## 3. Corpus grep (§A.25 step 1)
 
-Terms searched case-insensitively at D over `papers/*.md`, `book/*.md`, `README.md`,
-`verification/README.md`, with hit counts per file:
-
-- `\bA5\b`: GR 2, Juno 1, Main 1, SM 5, Structure 28, Substratum 6, FULL 11, ch01 1, ch02 2,
-  ch03 2, ch04 1, ch09 1, ch18 1, appendix-b 3 (an unrelated anomaly label; not touched),
-  verification/README 7.
-- `linearity`: GR 2, Main 2, SM 11, Structure 20, Substratum 9, FULL 10, ch02 3, ch03 2, ch04 1,
-  ch07 1, ch09 1, ch18 1, ch19 1, verification/README 2.
-- `(vii)`: GR 1, Main 3, Structure 1.
-- Ranges and lists spanning A5 (regex `A[1-4][-–]A[56]`, `A5[-–]A6`, `A[1-4] and A5`,
-  `A[1-4]/A5`, `A[1-4], A5`), 108 hits: Structure 44, FULL 19, Substratum 12, Methodology 6,
-  ch02 6, ch04 6, GR 5, ch03 5, verification/README 5, SM 3, ch05 1, glossary 1. Handled by the
-  range rule of section 4.
-- `additiv`, `\blinear\b`, `superposition`, `amplitude-scale`: inspected hit by hit. Hits on
-  linear algebra, observer-level linear maps, quantum superposition, linear response and the
-  explicitly model-specific "exact linear rule" are legitimate non-target uses (§A.25 step 4) and
-  are not changed, apart from the rows below.
-- Lean (`verification/lean-mathlib`, `verification/lean`): `A5` in docstrings of four modules;
-  census registry notes at lines 525, 534, 739, 835, 984, 993, 1041, 1050.
+Terms, case-insensitive, over `papers/*.md`, `book/*.md`, `README.md`, `verification/README.md`,
+the Lean trees and the census registry: `\bA5\b`, `linearity`, `\blinear\b`, `additiv`,
+`(vii)`, `bijection-level`, `superposition`, `amplitude-scale`, and the range regex
+`A[1-4][-–]A[56]|A5[-–]A6|A[1-4] and A5|A[1-4]/A5|A[1-4], A5`. Hits on linear algebra,
+observer-level linear maps, quantum superposition, Koopman or unitary language valid for every
+bijection, and sentences already stated for the exact linear model rule are legitimate non-target
+uses (§A.25 step 4). The range regex gives 73 lines at D (Structure 38, Substratum 9, Methodology
+4, ch02 4, GR 3, ch03 3, ch04 3, SM 2, ch05 1, glossary 1, verification/README 5), tabled in
+Appendix A.
 
 ## 4. Correction table
 
-Classes: **ledger**; **cond** (valid result kept, its linearity hypothesis made explicit as
-H-LIN, proof unchanged); **over** (overstated claim corrected); **relabel** (a result about the
-exact linear model rule stated as a result about that model). Audit labels: R-rows of the
-dependency audit; K/B labels as corrected at S6. Each FULL row mirrors the chapter row above it
-with identical new text (§A.14).
-
-**Range rule.** Each of the 108 range hits (section 3) takes one of two forms, decided by what
-the range names at that site:
-
-- *class conditions* (membership of the OI class, comparison with another programme, the tally
-  of §6 in Structure): "A2–A6" → "A2–A4 and A6", "A3–A6" → "A3, A4 and A6", "A4–A6" → "A4 and
-  A6", "A2–A5" → "A2–A4", and "linearity" is dropped from the accompanying list (class
-  **over**);
-- *hypotheses of a result that uses linearity* (the reconstruction chain through the
-  wave-equation step, Substratum:145, and every citation of "the reconstruction theorem
-  (A2–A6)", including glossary:11): "A2–A6" → "A2–A4 and A6, with H-LIN", and likewise for the
-  other ranges (class **cond**). Linearity is not dropped from a result's hypotheses.
-
-A hit whose role is not settled by reading its sentence takes the second form, which removes no
-hypothesis. The execution's review map records the form chosen for each hit. The rows below
-state the remaining non-range changes.
+Classes: **ledger**; **cond** (a result that uses linearity states it as a hypothesis; proof
+unchanged); **over** (a statement that imposes linearity or nonlinearity, or overstates its
+source, is corrected). FULL rows mirror their chapter rows with identical text (§A.14).
 
 ### papers/Main.md
 
-| Loc | Current fragment | Corrected text | Reason | Class |
+| Loc | Current | Corrected | Reason | Class |
 |---|---|---|---|---|
-| 740 | rows L1–L3 | section 2 | A5 withdrawn | ledger |
-| 370 | "For a linear update (ledger item (vii), §4.5) the difference ... a graph that differs between state classes requires an update outside (vii)." | "For a linear update (the local hypothesis H-LIN) the difference ... a graph that differs between state classes requires a non-linear update." | R9 (NEC-NL1, definitional) | cond |
+| 740 | rows L1–L5 | section 2 | A5 withdrawn; (v), (xii) carry linearity into surviving premises | ledger |
+| 370 | "For a linear update (ledger item (vii), §4.5) ... requires an update outside (vii)." | "For a linear update ... requires a non-linear update." | (vii) removed; the statement is about linear updates | cond |
 | 428 | "so the update of this branch lies outside ledger item (vii) (§4.5)" | "so the update of this branch is not linear" | (vii) removed | cond |
-
-Main:218, 298, 360 and 774 already state model-specific results; no change.
 
 ### papers/SM.md
 
-| Loc | Current fragment | Corrected text | Reason | Class |
+| Loc | Current | Corrected | Reason | Class |
 |---|---|---|---|---|
-| 56 | "follows from center independence (A4), isotropy and linearity (A5) within the nearest-neighbour class; A4, A5 and the nearest-neighbour range are structural assumptions" | "follows from center independence (A4), isotropy and the local hypothesis of linearity (H-LIN) within the nearest-neighbour class; A4 and the nearest-neighbour range are structural assumptions, and H-LIN is a hypothesis of this form" | R5/R20 (SUFF-NL2) | cond |
-| 60 | "linearity and covariance assumptions A5–A6"; "its wave-equation form uses A4, A5 and nearest-neighbour range" | "the linearity hypothesis H-LIN and the covariance assumption A6"; "its wave-equation form uses A4, H-LIN and nearest-neighbour range" | R5 | cond |
-| 104 | "under linearity (A5) the dependences are the same at every state, so a coupling graph that varies with the state requires an update outside A5" | "under linearity (H-LIN) the dependences are the same at every state, so a coupling graph that varies with the state requires a non-linear update" | R9 | cond |
-| 130 | "boundary spectral measure on the linear substratum" | "boundary spectral measure of the linear model (H-LIN)" | R24 | relabel |
-| 240 | "Linearity (A5) is a further restriction imposed on the selected lattice model, not a consequence of center independence" | "Linearity (H-LIN) is a local hypothesis of the selected lattice model, not a consequence of center independence" | A5 withdrawn | cond |
-| 428 | "The SM gauge group ... lives at the substratum: on the H-link + H-cust branch it descends from the commutant (stabilizer) ... of the $O$-equivariant condensate $\Sigma$ (Theorem 5; the coupling matrix $M$ itself is scalar, $M = \mu I$), a literal algebraic structure on the lattice, existing before any trace-out is performed." and "between gauge bosons (substratum objects) and fermions (observer-level objects)." | "On the H-link + H-cust branch the SM gauge group is the commutant (stabilizer) ... of the $O$-equivariant condensate $\Sigma$ (Theorem 5; the coupling matrix $M$ itself is scalar, $M = \mu I$). Theorem 5 is proved for the observer-level linear update of §4.4; it does not place the group at the substratum." and "between gauge bosons and fermions." | B1 RESOLVED-OBSERVER; K5 NEEDS-NL5-ONLY | over |
-| 509 | "The notion of \"a state in $V_K$ with definite gauge label\" is a structure that exists at the bijection level." | "The notion of \"a state in $V_K$ with definite gauge label\" is a structure of the observer-level linear description (§4.4)." | B1 | over |
-| 511 | "At the bijection level, $V_K = V_3 \oplus V_2 \oplus V_1$ is correct and the stabilizer ... acts block-diagonally on it." and "via the *induced* action of the bijection-level commutant." | "In the observer-level linear description, $V_K = V_3 \oplus V_2 \oplus V_1$ is correct and the stabilizer ... acts block-diagonally on it." and "via the *induced* action of the commutant." | B1 | over |
-| 515 | "Gauge bosons are properties of the coupling matrix $M$ itself — they live at the bijection level, where the direct-sum decomposition of $V_K$ is the literal structure and $\mathrm{End}(V_K)$ is the literal kernel produced by the Schur complement." | "Gauge bosons are properties of the coupling matrix $M$ in the observer-level linear description, where the direct-sum decomposition of $V_K$ is the structure and $\mathrm{End}(V_K)$ is the kernel produced by the Schur complement." The following sentence on fermions is unchanged. | B1 | over |
-| 1416 | "The candidate classes use linear dynamics (A5), or the separate rounded realization ... The rounded realization does not inherit A5 or exact amplitude-scale invariance." | "The candidate classes use linear dynamics (H-LIN), or the separate rounded realization ... The rounded realization does not satisfy H-LIN or exact amplitude-scale invariance." | K5 (R_q member) | cond |
-| 1432 | "the wave-equation dynamics with its nearest-neighbor and linearity stipulations" | "the wave-equation dynamics with its nearest-neighbor stipulation and the linearity hypothesis H-LIN where the substratum form is used, and the observer-level linear update of §4.4 on which Theorem 5 is proved" | B1; R5 | over |
-
-SM:224, 228 state their lemma conditionally already; SM:292–298, 811, 1225–1227 already name the
-exact linear rule; no change.
+| 56 | "follows from center independence (A4), isotropy and linearity (A5) within the nearest-neighbour class; A4, A5 and the nearest-neighbour range are structural assumptions" | "follows, for a linear update, from center independence (A4) and isotropy within the nearest-neighbour class; A4, linearity of the update and the nearest-neighbour range are the assumptions of this form" | §4.1 Theorem assumes linearity | cond |
+| 60 | "linearity and covariance assumptions A5–A6"; "its wave-equation form uses A4, A5 and nearest-neighbour range" | "linearity of the update and the covariance assumption A6"; "its wave-equation form uses A4, linearity of the update and nearest-neighbour range" | same | cond |
+| 104 | "under linearity (A5) the dependences are the same at every state, so a coupling graph that varies with the state requires an update outside A5" | "for a linear update the dependences are the same at every state, so a coupling graph that varies with the state requires a non-linear update" | same | cond |
+| 130 | "boundary spectral measure on the linear substratum" | "boundary spectral measure for a linear update" | the measure is computed for the linear rule | cond |
+| 240 | "Linearity (A5) is a further restriction imposed on the selected lattice model, not a consequence of center independence" | "Linearity of the update is a hypothesis of the selected lattice model, not a consequence of center independence" | A5 withdrawn | cond |
+| 428 | "lives at the substratum: on the H-link + H-cust branch it descends from"; ", a literal algebraic structure on the lattice, existing before any trace-out is performed."; "between gauge bosons (substratum objects) and fermions (observer-level objects)." | "on the H-link + H-cust branch descends from"; ", which Theorem 5 computes on the observer-level update of §4.4."; "between gauge bosons and fermions." | Theorem 5 is proved on observer-level objects (SM:340–342) | over |
+| 493 | "The substratum dynamics is locally $\mathrm{U}(6)$ invariant" | "The observer-level update (§4.4) is locally $\mathrm{U}(6)$ invariant" | same | over |
+| 501 | "As a statement about the bijection-level carrier $V_K$" | "As a statement about the carrier $V_K$" | same | over |
+| 503 | "**Diagnosis: a level confusion between bijection-level and observer-level structure.**"; "via the bijection-level decomposition" | "**Diagnosis: a confusion between the carrier and the observer-level single-fermion space.**"; "via the decomposition" | same | over |
+| 505 | "1. The bijection-level carrier at a site, which is the finite alphabet of values the lattice variable $\varphi$ can take, equipped after-the-fact with the complex inner-product structure $V_K = \mathbb{C}^6$ on which $M$ acts and Theorem 5 diagonalizes." | "1. The carrier at a site of the observer-level update (§4.4), $V_K = \mathbb{C}^6$, on which $M$ acts and Theorem 5 diagonalizes." | same | over |
+| 509 | "is a structure that exists at the bijection level." | "is a structure of the observer-level update (§4.4)." | same | over |
+| 511 | "At the bijection level, $V_K = V_3 \oplus V_2 \oplus V_1$ is correct"; "via the *induced* action of the bijection-level commutant."; "whose preimage in the bijection-level structure"; "both inherited from the bijection-level structure" | "For the observer-level update, $V_K = V_3 \oplus V_2 \oplus V_1$ is correct"; "via the *induced* action of the commutant."; "whose preimage in the carrier"; "both inherited from the carrier structure" | same | over |
+| 515 | "Gauge bosons are properties of the coupling matrix $M$ itself — they live at the bijection level, where the direct-sum decomposition of $V_K$ is the literal structure and $\mathrm{End}(V_K)$ is the literal kernel produced by the Schur complement."; "The two sectors live at two different layers of the framework, and the layer separation is exactly what \"QM is emergent\" means." | "Gauge bosons are properties of the coupling matrix $M$ of the observer-level update, where the direct-sum decomposition of $V_K$ is the structure and $\mathrm{End}(V_K)$ is the kernel produced by the Schur complement."; "The two sectors are described by different objects: the gauge sector by endomorphisms of the carrier, the matter sector by the coarse-grained single-fermion space." | same | over |
+| 565 | "a *real scalar bijection* $\varphi: S \to S$ governed by the lattice wave equation." | "a *real scalar bijection* $\varphi: S \to S$, in the selected model the lattice wave equation." | the definition does not fix the rule | over |
+| 1416 | "The candidate classes use linear dynamics (A5), or the separate rounded realization ... The rounded realization does not inherit A5 or exact amplitude-scale invariance." | "The candidate classes use a linear update, or the separate rounded realization ... The rounded realization is not linear and lacks exact amplitude-scale invariance." | A5 withdrawn | cond |
+| 1432 | "the wave-equation dynamics with its nearest-neighbor and linearity stipulations, and the alphabet — and the trace-out map $T$." | "the wave-equation dynamics with its nearest-neighbor stipulation, and the alphabet — the trace-out map $T$, and the observer-level update of §4.4 on which Theorem 5 is proved." | Theorem 5 is observer-level | over |
 
 ### papers/Substratum.md
 
-| Loc | Current fragment | Corrected text | Reason | Class |
+| Loc | Current | Corrected | Reason | Class |
 |---|---|---|---|---|
-| 50 | "compatible with center independence, isotropy, and linearity — governs the full **local lattice sector**" | "compatible with center independence, isotropy, and the linearity hypothesis H-LIN — governs the full **local lattice sector** of that linear model" | R5 | cond |
-| 100 | "(A5) **Linearity.** The selected wave-equation model assumes a linear update. First differences ... Linearity imposes the additional zero-constant condition. ..." | "**Linearity.** OI imposes no linearity condition on the update. The selected wave-equation model takes linearity as a local hypothesis (H-LIN). First differences independent of the base point give exactly the affine rules [SM §4.1]; H-LIN imposes the additional zero-constant condition. The operational warrant for base-point independence remains open (§4)." (S11) | A5 withdrawn | ledger |
-| 104 | "and A5 imposes linearity beyond the affine-rule criterion." | clause deleted | A5 withdrawn | ledger |
-| 114 | "Center independence + isotropy + linearity → wave equation" | "Center independence + isotropy + linearity (H-LIN) → wave equation" | R5 | cond |
-| 145 | "+ A4 (center independence) + A5 (linearity) + A6" | "+ A4 (center independence) + H-LIN (linearity, a local hypothesis of step (b)) + A6" | R5 | cond |
-| 159 | "isotropy (E4), and linearity (A5) uniquely select" | "isotropy (E4), and the local hypothesis H-LIN uniquely select" | R5 | cond |
-| 210 | "violating center independence, linearity, or background independence (violate A4–A6)" | "violating center independence or background independence (violate A4 or A6)" | A5 withdrawn | over |
-| 220 | "- A5 imposes linearity for the selected model." | "- H-LIN, a local hypothesis, imposes linearity for the selected model." | A5 withdrawn | cond |
-| 274 | "A5 remains a stipulation for the selected linear branch." | "Linearity is a local hypothesis (H-LIN) of the selected linear branch." | A5 withdrawn | cond |
+| 50 | "compatible with center independence, isotropy, and linearity — governs" | "compatible with center independence and isotropy, for a linear update — governs" | Stage 2(b) | cond |
+| 100 | the paragraph "(A5) **Linearity.** The selected wave-equation model assumes a linear update. ... remains open (§4)." | deleted | A5 withdrawn; content survives at SM:96 and line 104 | ledger |
+| 104 | "and A5 imposes linearity beyond the affine-rule criterion." | clause deleted (ranges: Appendix A) | same | ledger |
+| 114 | "Center independence + isotropy + linearity → wave equation" | "Center independence + isotropy, for a linear update → wave equation" | Stage 2(b) | cond |
+| 145 | "+ A4 (center independence) + A5 (linearity) + A6" | "+ A4 (center independence) + linearity of the update (Stage 2(b)) + A6" | same | cond |
+| 159 | "isotropy (E4), and linearity (A5) uniquely select" | "isotropy (E4), and linearity of the update uniquely select"; after the step's first sentence add: "Linearity is a hypothesis of this step, not a condition on the substratum." | owner decision; the one place linearity enters | cond |
+| 210 | "Theories violating center independence, linearity, or background independence (violate A4–A6)" | "Theories violating center independence or background independence (violate A4 or A6)" | A5 withdrawn | over |
+| 220 | "- A5 imposes linearity for the selected model." | "- Linearity of the update is a hypothesis of Stage 2(b) for the selected model." | same | cond |
+| 274 | "A5 remains a stipulation for the selected linear branch." | "Linearity is a hypothesis of the selected linear branch." | same | cond |
 
-### papers/GR.md, papers/Juno.md
+### papers/GR.md, papers/Juno.md, papers/Methodology.md
 
-| Loc | Current fragment | Corrected text | Reason | Class |
+| Loc | Current | Corrected | Reason | Class |
 |---|---|---|---|---|
-| GR:128 | "For a linear update ([Main §4.5], ledger item (vii))"; "Under (vii), H-BD" | "For a linear update (the local hypothesis H-LIN)"; "Under H-LIN, H-BD" | R9 | cond |
-| GR:673 | "A2-A5 (determinism, bounded coupling, center independence, linearity)"; "violating some of A2-A5 (e.g., a substratum with stochastic dynamics, or with nonlinear evolution)" | "A2–A4 (determinism, bounded coupling, center independence)"; "violating some of A2–A4 (e.g., a substratum with stochastic dynamics)" | A5 withdrawn | over |
-| GR:679 | "structural conditions A2–A5." | "structural conditions A2–A4." | same | over |
-| Juno:372 | "use linear dynamics (A5)" | "use linear dynamics (the local hypothesis H-LIN)" | K5 | cond |
+| GR:128 | "For a linear update ([Main §4.5], ledger item (vii))"; "Under (vii), H-BD" | "For a linear update"; "For a linear update, H-BD" | (vii) removed | cond |
+| GR:673 | "A2-A5 (determinism, bounded coupling, center independence, linearity) are required for OI's specific universality-class representative but not for the universality-class-level claims. A substratum satisfying S1-S4 but violating some of A2-A5 (e.g., a substratum with stochastic dynamics, or with nonlinear evolution)" | "A2–A4 (determinism, bounded coupling, center independence), and linearity where the representative takes it, are required for OI's specific universality-class representative but not for the universality-class-level claims. A substratum satisfying S1-S4 but violating some of A2–A4, or with nonlinear evolution (e.g., a substratum with stochastic dynamics)" | A5 withdrawn; nonlinear statement kept | over |
+| GR:679 | "not on OI's specific structural conditions A2–A5." | "not on OI's specific structural conditions A2–A4 or on linearity." | same | over |
+| Juno:372 | "use linear dynamics (A5)" | "use a linear update" | A5 withdrawn | cond |
+| Meth:515 | "The substrate is the deterministic linear bijection $\varphi: S \to S$ of the foundational definition" | "The substrate is the deterministic bijection $\varphi: S \to S$ of the foundational definition" | the definition is not linear | over |
 
 ### papers/Structure.md
 
-Its 44 range hits follow the range rule; almost all are class conditions. Every "A2 and A5" or
-"A2/A5" becomes "A2". Rows below give the remaining exact changes.
+Range lines follow Appendix A. "A2 and A5" and "A2/A5" become "A2" at 33, 331, 333, 447, 514,
+774. Other changes:
 
-| Loc | Current fragment | Corrected text | Reason | Class |
+| Loc | Current | Corrected | Reason | Class |
 |---|---|---|---|---|
 | 13, 27 | "OI's structural conditions A2 (determinism) and A5 (linearity) fail" | "OI's structural condition A2 (determinism) fails" | A5 withdrawn | over |
-| 80 | "A5 (linearity)" in the condition list | removed | same | over |
+| 80 | "A3 (bounded coupling), A5 (linearity) may be violated" | "A3 (bounded coupling) may be violated" | same | over |
 | 136 | "(A4) Center independence; (A5) Linearity; (A6) Background independence." | "(A4) Center independence; (A6) Background independence." | same | ledger |
-| 218, 236 | "the alphabet-size hypothesis of [SM §2.7], posed for linear dynamics"; "...which the continuum matrix-model violates. The bridge fails at A5." | "the alphabet-size hypothesis of [SM §2.7], which compares one dynamics class at finite $q$"; final sentence deleted | SM §2.7 is not restricted to linear dynamics | over |
-| 220, 260 | ", and A5 imposes linearity on the selected branch."; "while A5 imposes linearity ([Main §4.5], item (vii))" | ", and the selected branch takes linearity as a local hypothesis (H-LIN)."; "while the selected branch takes linearity as a local hypothesis (H-LIN)" | same | cond |
-| 230 | "The remaining structural conditions A2 (deterministic bijection) and A5 (linearity) still fail ... remains nonlinear at the lattice level." | "The remaining structural condition A2 (deterministic bijection) still fails per §6's analysis: lattice Monte Carlo is stochastic." | same | over |
-| 296–308 | heading "### 6.5 A5 (linearity)"; "**Condition.** The wave equation governing $\varphi$ is linear in the configuration variables."; "**Status.** A5 fails directly: ... in structural disagreement with OI's reconstruction." | "### 6.5 Linearity"; "**Condition.** OI imposes no linearity condition on the update; the selected wave-equation model takes linearity as a local hypothesis (H-LIN)."; "**Status.** No condition applies. BFSS has nonlinear matrix dynamics; this is not a mismatch with OI's premises, and it is outside the scope of results proved under H-LIN." Lines 300–306 unchanged. | same | over |
-| 324 | "\| A5 (linearity) \| Fails \| Commutator-squared interaction is nonlinear; structural mismatch \|" | "\| Linearity \| No condition \| Commutator-squared interaction is nonlinear; outside the scope of H-LIN results, not a mismatch \|" | same | over |
-| 327, 329 | "A2, A3 on the natural reading and A5 fail"; "**The key failure is A5 (linearity).** ... Wave-equation linearity plays an essential role: it is the linearity that the alphabet-size hypothesis [SM §2.7] presupposes, and it is the wave-equation structure that produces the cubic-lattice spectrum ... genuinely nonlinear." | "A2 and A3 on the natural reading fail"; "**The gauge routes differ.** The reconstruction uses cubic-group decomposition ... [SM §§4.5–4.9]; the gauge group is obtained from the observer-level linear update (Theorem 5, [SM §4.4]). Matrix models reach the gauge group through a different route — emergent gauge fields from open strings ending on D-branes, or matrix-internal $U(N)$ symmetries enhanced in specific limits." | B1, K5 | over |
-| 345 | "(iv) Reformulation of A2/A5" | "(iv) Reformulation of A2" | same | over |
-| 359, 367 | "failures at A2 ... and A5 (linearity)"; "deterministic-bijection / linear-wave-equation structure" | "failure at A2 ..."; "deterministic-bijection structure" | same | over |
-| 377, 381 | "class of deterministic bijection systems with bounded coupling and linear wave equations on graphs of statistical isotropy"; "which uses linearity of the wave equation" | "class of deterministic bijection systems with bounded coupling on graphs of statistical isotropy, with linear wave equations where H-LIN is taken"; "which uses the observer-level linear update [SM §4.4]" | B1 | over |
-| 439 | "underlying linear-deterministic dynamics"; "*A2/A5 reformulation*" | "underlying deterministic dynamics"; "*A2 reformulation*" | same | over |
-| 1008–1014 | sentences stating A5's status per programme; "A3 and A5 are reframing-dependent"; "A5 lacks a clean translation"; "A2, A5 and finiteness fail"; "A3 and A5 vary by program" | A5 sentences deleted; "A3 is reframing-dependent"; "A2 and finiteness fail"; "A3 varies by program" | same | over |
+| 218 | ", posed for linear dynamics" | deleted | SM:94 poses it for one dynamics class | over |
+| 220 | ", and A5 imposes linearity on the selected branch." | ", and the selected branch takes a linear update." | A5 withdrawn | cond |
+| 230 | "The remaining structural conditions A2 (deterministic bijection) and A5 (linearity) still fail per §6's analysis — lattice Monte Carlo is stochastic, and the Yang-Mills commutator-squared interaction remains nonlinear at the lattice level." | "The remaining structural condition A2 (deterministic bijection) still fails per §6's analysis: lattice Monte Carlo is stochastic." | same | over |
+| 236 | "The challenge is that the alphabet-size hypothesis is posed for linear dynamics, which the continuum matrix-model violates. The bridge fails at A5." | "The challenge is that the alphabet-size hypothesis compares systems of one dynamics class at finite alphabet sizes, which the continuum matrix model is not." | SM:94 | over |
+| 260 | "A4 (center independence), A5 (linearity), A6 (background independence)"; "while A5 imposes linearity ([Main §4.5], item (vii))" | "A4 (center independence), A6 (background independence)"; "while the selected branch takes a linear update" | same | over |
+| 296–308 | subsection "### 6.5 A5 (linearity)" | deleted; 6.6–6.9 renumbered 6.5–6.8, and "§6.8" at 439 becomes "§6.7" (no other reference at D) | same | over |
+| 324 | table row "\| A5 (linearity) \| Fails \| ... \|" | deleted | same | over |
+| 327 | "A2, A3 on the natural reading and A5 fail" | "A2 and A3 on the natural reading fail" | same | over |
+| 329 | the paragraph "**The key failure is A5 (linearity).** ... genuinely nonlinear." | deleted | same | over |
+| 341 | "(linearity and determinism at the substratum level vs.~Yang-Mills nonlinearity and path-integral structure)"; "underlying linear-deterministic dynamics" | "(determinism at the substratum level vs.~path-integral structure)"; "underlying deterministic dynamics" | same | over |
+| 345 | "(iv) Reformulation of A2/A5"; "OI's A2 (determinism) and A5 (linearity) might admit reformulations"; the sentence "For A5: ... A5 might hold."; "treats A2 and A5 in the standard sense (bijection at the configuration level; linear in single-variable expansion)" | "(iv) Reformulation of A2"; "OI's A2 (determinism) might admit a reformulation"; sentence deleted; "treats A2 in the standard sense (bijection at the configuration level)" | same | over |
+| 351, 359 | "The failures at A2 (determinism / bijection) and A5 (linearity) are deep"; "with the failures at A2 (determinism / bijection) and A5 (linearity) reflecting" | "The failure at A2 (determinism / bijection) is deep"; "with the failure at A2 (determinism / bijection) reflecting" | same | over |
+| 367 | "at A2 and A5"; "deterministic-bijection / linear-wave-equation structure" | "at A2"; "deterministic-bijection structure" | same | over |
+| 377, 381 | "with bounded coupling and linear wave equations on graphs of statistical isotropy"; "which uses linearity of the wave equation" | "with bounded coupling on graphs of statistical isotropy"; "which uses the observer-level update [SM §4.4]" | Theorem 5 is observer-level | over |
+| 439 | "*A2/A5 reformulation*"; "underlying linear-deterministic dynamics" | "*A2 reformulation*"; "underlying deterministic dynamics" | same | over |
+| 1008 | the sentence beginning "A5 (linearity) **holds** at the operator level"; "A3 and A5 are reframing-dependent" | sentence deleted; "A3 is reframing-dependent" | same | over |
+| 1010 | the sentence beginning "A5 (linearity) does not translate cleanly"; ", A5 lacks a clean translation" | sentence deleted; clause deleted | same | over |
+| 1012 | the sentence beginning "A5 (linearity) **fails**"; "A2, A5 and finiteness fail" | sentence deleted; "A2 and finiteness fail" | same | over |
+| 1014 | "A3 and A5 vary by program" | "A3 varies by program" | same | over |
 
-### Book chapters and FULL mirror
+### Book chapters, glossary and FULL mirror
 
-| Loc (chapter / FULL) | Current fragment | Corrected text | Reason | Class |
+| Loc (chapter / FULL) | Current | Corrected | Reason | Class |
 |---|---|---|---|---|
-| ch01:125 / 458 | "under the exactly linear update rule (A5)" | "under the exactly linear update rule of the selected model (the hypothesis H-LIN)" | ENERGY-INV is a result about that model | relabel |
-| ch02:84 / 716 | "*(A5) Linearity.* The wave equation governing $\varphi$ is linear. ... Linearity is a further restriction. ..." | "*Linearity.* OI imposes no linearity condition. The selected wave-equation model takes linearity as a local hypothesis (H-LIN). The affine characterization uses the stipulated base-point-independent first differences; H-LIN is a further restriction. Covariance under affine relabelling also permits nonlinear rules (SM §2.7)." | A5 withdrawn | ledger |
-| ch02:98 / 730 | "linearity (A5)" | "linearity (the hypothesis H-LIN)" | R5 | cond |
-| ch02:122 / 754 | "violating center independence, linearity, or background independence (violating A4–A6). The framework's defense of A2–A6" | "violating center independence or background independence (violating A4 or A6). The framework's defense of A2–A4 and A6" | same | over |
+| ch01:125 / 458 | "under the exactly linear update rule (A5)" | "under the exactly linear update rule of the selected model" | A5 withdrawn | cond |
+| ch02:84 / 716 | the paragraph "*(A5) Linearity.* ... (SM §2.7)." | deleted | same; content at SM:96 | ledger |
+| ch02:98 / 730 | "linearity (A5)" | "linearity of the update" | Stage 2(b) | cond |
+| ch02:122 / 754 | "violating center independence, linearity, or background independence (violating A4–A6)" | "violating center independence or background independence (violating A4 or A6)" | A5 withdrawn | over |
 | ch03:44 / 907 | "A3–A6 (bounded coupling, center independence, linearity, background independence)" | "A3, A4 and A6 (bounded coupling, center independence, background independence)" | same | over |
-| ch03:88 / 951; ch03:238 / 1101 | "violate A2 (determinism) and A5 (linearity) at the matrix-model bridge"; "fail OI's A2 and A5" | "violate A2 (determinism) at the matrix-model bridge"; "fail OI's A2" | Structure rows | over |
-| ch04:26 / 1132; ch04:28 / 1134 | "A2–A6 ... (determinism, bounded coupling, center independence, linearity, background independence)"; "given A4, A5, isotropy and the nearest-neighbour range" | "A2–A4 and A6 ... (determinism, bounded coupling, center independence, background independence)"; "given A4, the hypothesis H-LIN, isotropy and the nearest-neighbour range" | R5 | over / cond |
-| ch07:46 / 1913 | "for the framework's linear update the bound" | "for a linear update (H-LIN) the bound" | R9 | cond |
-| ch09:202 / 2619 | "*A5 (linearity).* The framework's emergent dynamics is linear at the visible-sector level. Matrix models with linear evolution on matrix degrees of freedom are consistent; non-linear matrix dynamics would not be." | "*Linearity.* OI imposes no linearity condition, and nonlinear matrix dynamics is not excluded by it." | Structure 6.5 | over |
-| ch18:170 / 4905; ch18:182 / 4917 | "For the selected linear update on the infinite lattice, with prime $q$"; "Under linearity (A5, Chapter 2 §2.4)" | "For the selected linear model (H-LIN) on the infinite lattice, with prime $q$"; "Under the hypothesis H-LIN (Chapter 2 §2.4)" | STRING-2/COMP-2 are results about that model | relabel |
-| ch19:212 / 5286 | "(bounded coupling, center independence, linearity and background independence, with ..." | "(bounded coupling, center independence and background independence, with linearity as the local hypothesis H-LIN of the wave-equation model, with ..." | same | cond |
+| ch03:88 / 951 | "violate A2 (determinism) and A5 (linearity) at the matrix-model bridge" | "violate A2 (determinism) at the matrix-model bridge" | Structure rows | over |
+| ch03:238 / 1101 | "fail OI's A2 and A5" | "fail OI's A2" | same | over |
+| ch04:28 / 1134 | "given A4, A5, isotropy and the nearest-neighbour range" | "given A4, isotropy, the nearest-neighbour range and a linear update" | Stage 2(b) | cond |
+| ch07:46 / 1913 | "for the framework's linear update the bound" | "for a linear update the bound" | A5 withdrawn | cond |
+| ch09:202 / 2619 | the paragraph "*A5 (linearity).* ... would not be." | deleted | same | over |
+| ch18:170 / 4905 | "For the selected linear update on the infinite lattice" | "For the exact linear rule of the selected model on the infinite lattice" | result about that model | cond |
+| ch18:182 / 4917 | "Under linearity (A5, Chapter 2 §2.4)" | "For a linear update (Chapter 2 §2.4)" | same | cond |
+| ch19:182 / 5256 | "it is the deterministic linear bijection of the wave-equation update rule (Chapter 2)" | "it is the deterministic bijection of the update rule (Chapter 2)" | the definition is not linear | over |
+| ch19:212 / 5286 | "(bounded coupling, center independence, linearity and background independence, with" | "(bounded coupling, center independence and background independence, with linearity of the update in the wave-equation model, with" | same | cond |
 
-`book/appendix-b` uses "(A5)" as an anomaly label unrelated to linearity; not touched.
+`book/glossary.md` and the ch02, ch03, ch04, ch05 range lines: Appendix A.
 
-### READMEs
+### verification/README.md
 
-| Loc | Current fragment | Corrected text | Reason | Class |
+| Loc | Current | Corrected | Reason | Class |
 |---|---|---|---|---|
-| verification/README:934 | "A3–A6, bounded coupling degree, center independence, linearity of the wave equation and background independence" | "A3, A4 and A6, bounded coupling degree, center independence and background independence, with linearity of the wave equation as the hypothesis H-LIN" | A5 withdrawn | over |
-| verification/README:1003, 1007 | the A5 predicate and its kernel use | "the additivity predicate `A5` (the hypothesis H-LIN)"; content unchanged | identifier kept | relabel |
-| verification/README:1673, 1689 | results conditional on A5 | "conditional on H-LIN (kernel predicate `A5`)" | R7/R25 | cond |
-| verification/README:2313 | "satisfying A2–A4 and not A5, and whether that class is admissible as OI physics is recorded as open." | "satisfying A2–A4 with a non-additive rule; additivity is not an OI condition, and whether the class meets the remaining conditions is open." | A5 withdrawn | over |
+| 1672–1673 | "It is then closed by the" / "architecture's own axiom. A5, additivity, gives" | "It is then closed under additivity, the kernel predicate `A5`, which gives" | A5 is not an axiom | over |
+| 1689 | "conditional on A5" | "conditional on additivity (`A5`)" | hypothesis stated | cond |
+| 2313 | "satisfying A2–A4 and not A5, and whether that class is admissible as OI physics is recorded as open." | "satisfying A2–A4 with a non-additive rule; whether it meets the remaining conditions is open." | A5 withdrawn | over |
 
-`README.md` has no hit at D beyond legitimate non-target uses.
-
-### Relabelled exact-linear-rule results (requirement 5)
-
-ENERGY-INV, STRING-2, COMP-2, MIX-PHYS and the A5-PHYS bridge results are stated in mutable text
-as results about the exact linear model rule (H-LIN), at every site found by the section 3 grep
-that states them without that qualifier (rows ch01:125, ch18:170/182, SM:130 and the Main (v)
-clause, which already qualifies). R17, R23 (definitional on linearity) and R24 (fixed-point rules)
-are relabelled likewise wherever they occur unqualified. Frozen records stating them, including
-the feasibility study's own records, are not edited.
+Lines 924, 934, 1003, 1007 and 1029 describe the kernel predicates audited by a record and are
+unchanged (Appendix A).
 
 ## 5. Lean and census
 
-No Lean statement, proof or identifier changes, so no §A.48 migration. Identifiers kept: `A5`,
-`waveSubstratum_A5`, `waveZ_A5`, `linkSubstratum_A5`, `pk3e_A5`, `hexSubstratum_A5_witness`,
-`hexSubstratum_not_A5`, `phi_fixes_zero`. Modules taking `A5` as a hypothesis remain valid
-conditional theorems. Docstring changes only:
+No Lean statement, proof or identifier changes: no §A.48 migration, no §A.35 supersession.
+Modules taking `A5` as a hypothesis remain valid conditional theorems. Docstrings and notes only:
 
-| Module:line | Current | Corrected |
+| Location | Current | Corrected |
 |---|---|---|
-| SubstratumInterfaceAudit.lean:101 | "**(A5) LINEARITY**: the rule is additive over the alphabet." | "**Additivity (H-LIN)**: the rule is additive over the alphabet. A hypothesis of the theorems that take it, not a posit of the framework." |
-| StochasticInterface.lean:87–88 | "A5 is one of the architecture's own stated axiom predicates, not an addition." | "`A5` (the hypothesis H-LIN) is a hypothesis of this theorem, not a posit of the framework." |
-| HydroSourceAudit.lean:89 | "A5 is consumed as proved." | "`A5` is proved for the wave substratum, a linear model (H-LIN), and consumed as proved." |
-| HexLatticeGas.lean:94–96 | "...in the A1–A4, ¬A5 class. It lies in the class obtained by dropping A5's amplitude-scale gauge principle; whether that class is admissible ... recorded as open." | "...a reversible fluid witness with a non-additive rule, satisfying A1–A4. Additivity is not an OI condition, and the amplitude-scale gauge is a separate matter (SM §2.7: affine relabelling admits nonlinear rules); whether the witness meets the remaining conditions is open." |
-| census JSON note at 1041 | "the amplitude-scale freedom the manuscripts assign to A5 (Substratum.md:100)" | "the additivity predicate `A5` (H-LIN; Substratum §2, Linearity)" |
+| SubstratumInterfaceAudit.lean:101 | "**(A5) LINEARITY**: the rule is additive over the alphabet." | "**Additivity**: the rule is additive over the alphabet; a hypothesis of the theorems that take it." |
+| StochasticInterface.lean:87–88 | "A5 is one of the architecture's own stated axiom predicates, not an addition." | "`A5` is a hypothesis of this theorem." |
+| StochasticInterface.lean:116–117 | "The architecture" / "states A5 and states no ensemble beyond invariance" | "The architecture states no ensemble beyond invariance; additivity (`A5`) is the theorem's hypothesis" |
+| HydroSourceAudit.lean:89 | "A5 is consumed as proved." | "`A5` is proved for the wave substratum, a linear update, and consumed as proved." |
+| HexLatticeGas.lean:94–96 | "...in the A1–A4, ¬A5 class. ... recorded as open." | "...a reversible fluid witness with a non-additive rule, satisfying A1–A4; whether it meets the remaining conditions is open." |
+| BackgroundIndependence.lean:50 | "the A5 amplitude-scale freedom" | "the amplitude-scale freedom of SM §2.7" |
+| A6Instantiation.lean:321 | "the amplitude-scale freedom the manuscripts assign to A5" | "the amplitude-scale freedom of SM §2.7" |
+| census note 739 | "The architecture's own axiom then closes it. A5, additivity, gives F 0 = 0" | "It is then closed under additivity, the kernel predicate `A5`, which gives F 0 = 0" |
+| census note 993 | "the owner decision on A5 open" | "the owner decision on A5 recorded at #1049 c.7302596688" |
+| census note 1041 | "the amplitude-scale freedom the manuscripts assign to A5 (Substratum.md:100)" | "the amplitude-scale freedom of SM §2.7" |
 
-Census notes 525, 534, 739, 835, 984, 993 and 1050 describe the kernel predicate accurately; no
-change. The docstring edits need a kernel rebuild in CI only to confirm nothing else changed.
+Census notes 525, 534, 835, 984 and 1050 describe the kernel predicate accurately and are
+unchanged; no census anchor is touched.
 
-## 6. Owner questions (requirement 6: does removing A5 reintroduce linearity?)
+## 6. Owner questions (all pending the owner's decision)
 
-Audit result: no definition reintroduces additivity of $F$ itself, but three premises carry
-group structure on the alphabet and one carries additive typing. None is resolved here.
+The plan's text applies the recommended answer to each.
 
-- **OQ-A (ledger (xiii), second-order form $x(t+1)=F(x(t))-x(t-1)$ over $\mathbb{Z}/q$).** The
-  form uses the declared group's subtraction, so the dependence on $x(t-1)$ is additive even when
-  $F$ is not. Options: (a) keep (xiii) as stated; this keeps Theorem 17 (time reversal, kernel),
-  the continuous path and `ruleDynamics` over `AddCommGroup`, and leaves an additive $x(t-1)$
-  dependence as a premise of the selected form; (b) generalize (xiii) to
-  $x(t+1)=G(x(t),x(t-1))$ bijective in its second argument; this changes the ledger item, Lean
-  definitions and Theorem 17's statement, is outside this plan and needs its own plan under
-  §A.50 item 6; (c) keep (xiii) and state that the group is declared coordinates (the R-INV
-  reading), which changes one sentence of (xiii) and no proof.
-- **OQ-B (A6, background independence, typed `V →+ V` in the kernel; audit B5, OPEN).** The
-  link coupling is additive by type. Options: (a) keep A6's formal content and state that its
-  formalization covers additive link couplings only (one scope sentence, no proof change);
-  (b) restate and reformalize A6 for general rules (new Lean work, separate plan); (c) leave it
-  unstated, which this plan does not recommend, since the kernel would then carry linearity the
-  ledger does not.
-- **OQ-C (amplitude-scale gauge, affine relabellings of $\mathbb{Z}/q$; SM:96, 344, 585, 811).**
-  It uses the group structure of the alphabet but imposes no condition on $F$; the plan records
-  it as not reintroducing linearity and asks the owner to confirm.
-- **OQ-D (name).** Confirm H-LIN as the hypothesis name, the identifier `A5` kept in Lean, and
-  "conditional on linearity (H-LIN)" as the manuscript wording.
+- **OQ-A, ledger (xiii), $x(t+1)=F(x(t))-x(t-1)$ over $\mathbb{Z}/q$.** Recommended: (a), no
+  change. (xiii) is a posit of the selected model, not an axiom of OI, and leaves $F$ free, so the
+  dynamics it admits are linear or nonlinear as $F$ is.
+- **OQ-B, A6 typed `V →+ V` in the kernel.** Recommended: (a), the one-clause scope correction
+  to Main (xii) (row L5).
+- **OQ-C, amplitude-scale gauge (affine relabellings of $\mathbb{Z}/q$).** Recommended: confirm
+  that it imposes no condition on $F$ (SM:96: it "allows nonlinear rules"); only its attribution
+  to A5 is corrected (section 5).
+- **OQ-D, wording.** Recommended: no new label; plain "for a linear update" wording, and the Lean
+  identifier `A5` kept.
 
-## 7. Most-basic justification (§A.29)
+**For the owner, outside this plan:** AGENTS.md §A.29 lists "linearity (A5)" among the posits of
+the ledger. Changing AGENTS.md needs the owner's own decision.
 
-The posit-retention criterion, fixed in advance by §A.29, keeps a posit only where observation
-forces it or a stated result needs it. The feasibility study found that no physical result of
-the audited set (K1–K6) requires fundamental linearity or the affine condition under either
-reading of A5: K1–K3 need neither, K5 needs only emergent linearity and its necessity is refuted
-by the rounded rule $R_q$, and K4, K6 and K7 are undetermined. The observer-level results (B1,
-B2) rest on the observer-level linear description, which is not A5. A5 was therefore needed only
-by results that can carry it as a hypothesis. A replacement posit of nonlinearity is forced by no
-observation and needed by no result either, so adding it would fail the same test. The minimal
-ledger consistent with observation and with the stated results imposes neither, and linearity
-remains available as the local hypothesis H-LIN wherever it enables a result. This is a decision
-about premises, not a finding that fundamental linearity is false; the study's verdict remains
-INCONCLUSIVE.
+## 7. Justification (§A.29), owner's text
+
+A5 is withdrawn because fundamental linearity is not established as a necessary foundational
+commitment. Results requiring linearity retain it as an explicit hypothesis. No replacement posit
+is needed because the remaining posits define the framework without specifying whether its
+dynamics are linear or nonlinear.
 
 ## 8. Artifacts and verification
 
-- **Rebuild:** `sh ./build.sh Main SM Substratum GR Juno Structure` and `sh ./build.sh --book`
-  (regenerates each `.tex`/`.pdf` and the FULL book). Check page counts and dropped glyphs.
-- **Before freeze:** one independent review of this plan.
-- **At execution:** the build above; re-grep of every section 3 term, recording surviving counts
-  and confirming each survivor is a legitimate use (§A.25 step 6), with zero hits for
-  `ledger item (vii)`, `(A5)` outside appendix-b, and A5-spanning ranges; `lake build` and the
-  existing release gate in CI on the execution head; one independent review of the executed
-  diff, mapping each changed passage to its row here. No new tool, check or trial.
-- **Not done:** no frozen record, receipt, legacy record or preserved research record is
-  edited; no proof is weakened; no premise other than A5 is changed.
+- **Rebuild:** `sh ./build.sh Main SM Substratum GR Juno Structure Methodology` and
+  `sh ./build.sh --book`; check page counts and dropped glyphs.
+- **Before freeze:** this plan's single independent review, with a diff check of this revision.
+- **At execution:** the build; re-grep of the section 3 terms with surviving counts, each survivor
+  a legitimate use (§A.25 step 6), and zero hits for "ledger item (vii)", "(A5)" as a linearity
+  label and A5-spanning manuscript ranges; `lake build` and the existing release gate in CI on the
+  execution head; one independent review of the executed diff against the rows here. No new tool,
+  check or trial. Note for the executor: `verification/lean/edge_rigidity_probe.py` pins the
+  glossary's A6 entry; no workflow or gate runs it at D, and it is not changed.
+
+## Appendix A. Range lines at D
+
+Form 1 (class conditions): "A2–A6" → "A2–A4 and A6"; "A3–A6" → "A3, A4 and A6"; "A4–A6" →
+"A4 and A6"; "A2–A5" → "A2–A4". Form 2 (hypotheses of the reconstruction theorem or of a result
+that consumes Stage 2(b)): "A2–A6" → "A2–A4, A6 and linearity of the update"; "A3–A6" → "A3, A4,
+A6 and linearity of the update". Form K: a kernel predicate range, unchanged. A line with several
+ranges lists them in order. "Row" means the line's change is given in section 4.
+
+| File | Lines, form |
+|---|---|
+| GR | 261 F1; 673 F1 then row (two "A2-A5"); 679 row |
+| Methodology | 339 F2; 345 F2, F2; 367 F2, F2; 369 F2 |
+| SM | 56 row; 60 row |
+| Substratum | 104 F2 ("under E1–E7 and A2–A6 jointly"), F2 ("removing any of A3–A6" → "removing any of A3, A4, A6 or linearity of the update"), F2, F2; 133 F1; 191 F2; 193 F2; 205 F1; 210 row; 212 F1; 223 F2; 233 F2 |
+| Structure | 13 row; 27 row; 33 "A2 and A5" → "A2"; 80 row, F1, F1; 86 F2; 134 F2; 140 F1, F1, F1 ("A3–A6"); 196 F2; 206 F1; 256 F1; 258 F1; 314 F1; 316 F1; 331 F1, "A2 and A5" → "A2"; 333 "A2 and A5" → "A2"; 339 F1; 345 row; 351 F1, row; 359 F1, row; 367 row; 375 F1; 439 row; 447 "A2 and A5" → "A2"; 514 "A2 and A5" → "A2"; 560 F2; 646 F1; 701 F1; 746 F1; 768 F2; 774 "A2 and A5" → "A2"; 866 F2; 1006 F1; 1014 row, F1; 1016 F1; 1030 F1; 1066 F1; 1237 F1; 1303 F1 |
+| ch02 / FULL | 88 / 720 F2; 94 / 726 F2; 118 / 750 F2; 122 / 754 F2 (uniqueness class), row, F1 ("defense of A2–A6") |
+| ch03 / FULL | 34 / 897 F2; 44 / 907 F1, F1, row; 238 / 1101 row |
+| ch04 / FULL | 10 / 1116 F2; 26 / 1132 F2 ("A2–A6 identified in Chapter 2's reconstruction theorem", its list ending "background independence, linearity of the update"), F2 ("the class of finite substrata defined by A2–A6"), F1 ("defense of A2–A6"), F1 ("A3–A6 by the empirical content"); 28 / 1134 row |
+| ch05 / FULL | 19 / 1336 F2 |
+| glossary / FULL | 11 / 6506 F2 |
+| verification/README | 924 K; 934 K; 1003 K; 1007 K; 1029 K |
+
+Departures from the review's candidate list for form 2, each confirmed by reading the line:
+added Substratum:223 and 233 (the reconstruction's input set and its displayed statement),
+Structure:134, 196, 560, 768, 866 (inputs of the reconstruction or of its uniqueness), ch03:34
+(mirror of Structure:86) and Methodology:339–369 (hypotheses of the constructive claim). Form 1
+at Substratum:133 (the sentence already names the nearest-neighbour wave equation) and
+Structure:258 (§6 assesses class conditions; its linearity subsection is deleted).
