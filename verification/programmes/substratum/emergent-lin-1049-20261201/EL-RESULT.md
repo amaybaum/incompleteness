@@ -1,6 +1,6 @@
 # EMERGENT-LIN (#1049): execution record
 
-**Standing.** Execution of the approved plan. Model-written by the designated writer. The coordinator has said no further review will follow; every derivation here is the writer's and is labelled [P-here] (paper derivation in this record, not independently reviewed) unless stated otherwise. Nothing is adopted. No manuscript, Lean, premise or registry change, and no commit or GitHub write.
+**Standing.** Execution of the approved plan. Model-written by the designated writer. Derivations are the writer's and are labelled [P-here] (paper derivation in this record). This record received the one independent result review that plan §13 requires before any landing request: ACCEPT WITH NITS, with the hand checks of every rendered verdict and a byte-identical replay of C1; §12 records the disposition of its findings. Nothing is adopted. No manuscript, Lean, premise or registry change, and no commit or GitHub write.
 
 - **Plan executed.** `EL-PLAN.md` draft 1.1 on PR #1698 at `f072db0fa0e55b0a464adca5bb22790b8451447b` (sha256 `fe52312134ff0ce56a9cc04930aec20206107961dc89fc018ce0c7b4604f250b`, byte-identical to the reviewed text). The audit is `EL-AUDIT.md` at the same commit (sha256 `1a332ef0…`). Line references are to `main` at `29e3f44b`.
 - **Authority.** Owner `amaybaum`, #1049 comment 7311650340 (2026-12-01), as relayed by the coordinator, quoted: "Execute EMERGENT-LIN at the reviewed plan, accepting the primary defect measure, provisional H-DITHER and H-ARCH, the NL-DEPTH boundary, Q5 and C1 after the paper derivations. Defer adding Q2R and XY-OR pending the NL-ENERGY review." Neither Q2R nor XY-OR is added.
@@ -11,7 +11,7 @@
 
 | Question | Verdict (plan's vocabulary) | Hypotheses carried |
 |-|-|-|
-| Q1 | **NEGATIVE-SCOPED**: no scalar, centre-free, O_h-symmetric, nearest-neighbour (xiii) rule, linear or not, has exact normalized NL5 under a site readout with values in a lattice hℤ at d ≥ 2; exact closure on a box forces the rule to be integer-affine there | H-READ (R-SITE) |
+| Q1 | **NEGATIVE-SCOPED**: no scalar, centre-free, O_h-symmetric, nearest-neighbour (xiii) rule, linear or not, has exact normalized NL5 under a site readout with values in a lattice hℤ at d ≥ 2; exact closure on a box forces the rule to be integer-affine there | H-WIN (box about a stationary background), H-READ (R-SITE) |
 | Q2-F | **NEGATIVE-FINITE-Q** (elaborating): for every rule, δ_abs ≥ 1/3 on 𝒫_smooth, so η ≥ ℓ²/(3A) ≥ 2ℓ²/(3q) inside the window; no rule has asymptotic AE under R-SITE at fixed q | H-WIN, H-READ |
 | Q2-R | **REGIME-PROVED** for R_q, with explicit bounds inside the window; the extent of the window clause over the whole preparation class at fixed q is a named gap (§4) | H-WIN, H-READ |
 | Q2-A | **POSITIVE-UNDER-H-ARCH**: RZ has AE(R-SITE) along any family with A/ℓ² → ∞ and T = ⌈ℓ√3⌉ | H-ARCH, H-WIN, H-READ; MS3 kept |
@@ -44,7 +44,7 @@
 
 - **d = 1 contrast.** a = 1 is an integer, and the exact linear rule x_{i−1} + x_{i+1} − x(t−1) is an exact massless wave on the window: control PC-2 holds.
 - **Edge cases.** A readout with coarser increments (single-site changes move φ by g·h, g ≥ 2) gives gh·ℓ_ik ∈ hℤ, so ℓ_ik ∈ (1/g)ℤ; then a = 1/d is admissible when g is a multiple of d. Such a readout skips values: it is a relabelling of a coarser alphabet, and N3 or the lattice hypothesis governs it; the theorem does not cover it. A non-uniform background changes nothing: the argument compares states differing at one site and uses only translation invariance of L.
-- **Verdict Q1: NEGATIVE-SCOPED** (class: scalar, centre-free, O_h-symmetric, nearest-neighbour (xiii) rules at d ≥ 2; readout R-SITE with the lattice hypothesis; nothing is said of other readouts). Hypotheses carried: H-READ. Controls: PC-1 (the real map, D ≡ 0 by definition), PC-2 (d = 1, above), PC-3 (α = 1 gives L̂(0) = 6; α ≡ 3⁻¹ mod 2^16 has |a| = 21845 ≥ q/4, no window: A5-PHYS §5.1), PC-4 (a site-wise relabelling breaks the lattice hypothesis; it is EE-RELABEL by N3), TC-1 and TC-2 (excluded by N2, N1) all give their known answers.
+- **Verdict Q1: NEGATIVE-SCOPED** (class: scalar, centre-free, O_h-symmetric, nearest-neighbour (xiii) rules at d ≥ 2; readout R-SITE with the lattice hypothesis; nothing is said of other readouts). Hypotheses carried: H-WIN (the box about a stationary uniform background is H-WIN's preparation), H-READ. Controls: PC-1 (the real map, D ≡ 0 by definition), PC-2 (d = 1, above), PC-3 (α = 1 gives L̂(0) = 6; α ≡ 3⁻¹ mod 2^16 has |a| = 21845 ≥ q/4, no window: A5-PHYS §5.1), PC-4 (a site-wise relabelling breaks the lattice hypothesis; it is EE-RELABEL by N3), TC-1 and TC-2 (excluded by N2, N1) all give their known answers.
 
 ## 4. Q2: approximate emergence under the site readout (P2-0, P3)
 
@@ -113,6 +113,13 @@ These cannot all hold. φ(t+1) is conditioned on the realized coarse value z(t+1
 
 Under the literal reading, the per-realization fluctuation of φ(t+1) does not shrink as ℓ grows, so Q4's decision rule would return ME-NEGATIVE-SCOPED for a definitional reason only. Under the conditional-expectation reading the rule is coherent. Choosing a reading changes the plan's decision rule after approval, so the Q4a and Q4b verdicts are not rendered, and P5b is not attempted. This goes to the owner.
 
+**Recommended reading (for the owner's decision).** Restoring only the outer conditional expectation, E[φ(t+1) ∣ z≤t] − Lφ(t) + φ(t−1), is sufficient at K = 1 but not for K ≥ 2.
+- At K = 1, H-DITHER makes ρ(t−1) independent of z(t) given z(t−1), so φ(t−1) agrees with E[X(t−1) ∣ z≤t]/m, and ε₁ = 0.
+- For K ≥ 2, φ(t−1) is conditioned on z≤t−1 only, while z(t) carries information about earlier residuals. The defect then contains a smoothing term, E[X(t−1) ∣ z≤t] − E[X(t−1) ∣ z≤t−1], which is not rounding error.
+- The recommended reading therefore conditions every term on the same coarse history: ME is measured as E[X(t+1) − L X(t) + X(t−1) ∣ z≤t]/m. For R_q this equals E[r(S(t)) ∣ z≤t]/m, which is exactly the residual-law question of Q4b.
+
+Q4 is not executed under any reading; it waits for the owner's decision.
+
 ### 8.2 Reading-independent results (stated, not verdicts)
 
 **Proposition 10 (one step, in expectation) [EA, standard; P-here for the bound].** Under H-DITHER(m, uniform) on both initial slices, E[X(t+1) ∣ z(t), z(t−1)] = (1/3)E[Σ_nn X(t) ∣ z] − E[X(t−1) ∣ z] + E[r(S)], where r(s) = G(s) − s/3 ∈ {0, −1/3, +1/3} for s ≡ 0, 1, 2 mod 3.
@@ -132,6 +139,7 @@ Under the literal reading, the per-realization fluctuation of φ(t+1) does not s
 **Lemma 11 [P-here].** On the six-link carrier, with O_h acting by permutation of the six directions ±e_j, let a K = 6 centre-free rule be integer-linear on a window, with O_h-equivariant couplings. Then L̂(0) = Σ_e M_e lies in the commutant of the permutation representation, spanned by I, the opposite-pairing Q and the octahedron adjacency Adj = J − I − Q: L̂(0) = αI + γQ + βAdj with integers α, β, γ. Its eigenvalues are α + γ + 4β on A1, α + γ − 2β on E and α − γ on T1. If the spectrum lies in [−2, 2] and the A1 eigenvalue is 2, then β = 0, so the E eigenvalue is also 2.
 
 *Proof.* The A1 condition gives α + γ = 2 − 4β, so the E eigenvalue is 2 − 6β, which lies in [−2, 2] only for β = 0. □
+- **Deviation (action used).** Plan §4 names "the signed-permutation representation of the six-link carrier". Lemma 11 uses the unsigned permutation action of O_h on the six directions ±e_j, which is the action giving the (3, 2, 1) decomposition (SM:56, SM:114). A signed action has a different commutant, so Lemma 11 is stated for the unsigned action only and says nothing about a signed one.
 - **Consequence.** A massless branch carried by A1 alone, the only one-dimensional irrep in the carrier (6 = A1 ⊕ E ⊕ T1), is impossible; masslessness on A1 brings E with it at k = 0. Whether the degenerate A1 ⊕ E branch, or a T1 branch (α − γ = 2), has a stable, quadratically isotropic massless mode for all k is not decided. K < 6 sub-carriers are not treated. The McKee–Smyth classification constrains L̂ at each k but was not needed for the lemma.
 - **Verdict Q5a: INCONCLUSIVE**, with Lemma 11 as a scoped obstruction and the named gap (degenerate A1 ⊕ E and T1 branches; K < 6). Carried: H-READ (R-MULTI).
 
@@ -163,6 +171,8 @@ Under the literal reading, the per-realization fluctuation of φ(t+1) does not s
   - P4: (a/2)·cos(k n₁) + (a/16)·cos(2k n₂), at rest.
 
   Rounding is to the nearest integer, ties to even.
+
+  **Consequence.** Both ℓ values run the same lattice waveform, of wavelength 32 (k = 2π/32), at amplitude factors (2/π)³ ≈ 0.26 (ℓ = 8) and π⁻³ ≈ 0.032 (ℓ = 16). On a torus of side 32 with ℓ ≥ 8, 𝒫_smooth's derivative bound admits no unit-amplitude wave. C1's ℓ-dependence (for R_q, η = ℓ²/(3A)) is therefore a normalization effect only, not a wavelength effect, and C1's cells give no instance support for wavelength scaling. This is a sizing inconsistency in the plan's C1, which neither plan review caught. It changes no verdict, because C1 is instance support only and the wavelength statements rest on the paper proofs (Lemma 2, Theorems 5, 6 and 9).
 - **Instantiation 2 (backgrounds).** R_q and the three T_os members run at c = q/2 with canonical representatives: that is R_q's recorded background, and the window that class T's condition (i) requires (the T_os members have no recorded background of their own). LIN, S1, X-NL and S4 run at their recorded background c = 0, with the centred readout.
 - **Defined before the run.**
   - Vacuous cell: both prepared slices identically zero. Such a cell is excluded from regime counts (N1).
@@ -198,11 +208,11 @@ Under the literal reading, the per-realization fluctuation of φ(t+1) does not s
   - No R_q cell wraps, so each of these cells is an exact witness that Q2-R's region is nonempty for those trajectories at q = 2^16. The class-level window gap of §4 is not closed by instances.
   - Below the regime, η = 4/3 to 16/3; the pinned cells are frozen.
 - **T_os (Q3 instance support).** On the axis waves no member enters the regime. The minimum η on P1 and P2 is 7/24 for x_(1) + x_(6), 1/3 for x_(2) + x_(5) and 1/8 for x_(3) + x_(4).
-- **The diagonal sector is exactly linear for every symmetric member (new, not a counterexample).** On P3, R_q and all three T_os members have δ = 0 and τ = 0 at every amplitude; all 11 non-vacuous P3 cells of each T_os member are "in regime". The reason is exact: on fields depending only on n₁ + n₂ + n₃, max + min, the other symmetric pairs and the rounded third all equal y₊ + y₋ = (1/3)Σ. The diagonal plane-wave sector is an invariant sector on which these nonlinear rules coincide with the target exactly.
+- **The diagonal sector is exactly linear for R_q and the T_os members (new, not a counterexample).** On P3, R_q and all three T_os members have δ = 0 and τ = 0 at every amplitude; all 11 non-vacuous P3 cells of each T_os member are "in regime". The reason is exact. On fields depending only on n₁ + n₂ + n₃, each site's neighbours take the value y₊ = y(s + 1) three times and y₋ = y(s − 1) three times. The sector is invariant under every translation-invariant rule. Exactness holds for every O_h-symmetric rule whose value on (y₊³, y₋³) is y₊ + y₋ = (1/3)Σ, which includes R_q's rounded third, max + min and the other symmetric pairs. It does not hold for every symmetric rule: S1, the maximum, gives max(y₊, y₋) and is not exact there.
   - This does not contradict Theorem 1: the sector fails N1, since its fields are not freely preparable.
   - It does not contradict Theorem 9: η is a supremum over 𝒫_smooth, which contains the axis waves.
   - It shows that per-profile measurements cannot discriminate these rules on that sector. It is an exact-emergence instance on a restricted, non-preparable sector, recorded as an observation and not as an EE verdict.
-- **Negative controls.** LIN, S1, X-NL and S4 wrap in all 43 non-vacuous cells and have η > 1/10 throughout.
+- **Negative controls.** LIN, S1, X-NL and S4 wrap in all 43 non-vacuous cells and have η > 1/10 throughout. Because every non-vacuous cell of these rules wraps at its recorded background c = 0, their η > 1/10 follows from the wrap, and PC-3 and NC-1 to NC-3 in C1 do not test η's power to discriminate. No verdict rests on them: their known answers are decided on paper (§7), and SC-1 is the discriminating control in C1.
 - **Decision (plan §8).** C1 gives instance support for P3 and P3b and refutes neither: no cell contradicts Theorem 5, Lemma 3, Lemma 4 or Theorem 9. No verdict of §1 changes.
 
 ## 11. Record
@@ -211,10 +221,25 @@ Under the literal reading, the per-realization fluctuation of φ(t+1) does not s
 - Not done:
   - Q4a and Q4b. They are stopped (§8.1). The coordinator will put the reading choice to the owner, with the writer's recommendation: ME on E[φ(t+1) ∣ history up to t], restoring the outer conditional expectation. The plan text is unchanged.
   - Q2R and XY-OR are not added (owner).
-- Independent review: none (coordinator). Every [P-here] item is unreviewed.
+- Independent review: the plan §13 result review, ACCEPT WITH NITS (§12). It hand-checked the rendered verdicts and replayed C1 byte for byte; the [P-here] label marks the writer's derivations.
 - Named gaps:
   - the class-level window clause of Q2-R at fixed q;
   - P7 under C³ data and in the sup norm;
   - Q5a's degenerate A1 ⊕ E and T1 branches, and K < 6;
   - Q5b for odd q.
 - Off-`main` references: PR #1698 at `f072db0f` (the plan, provenance of authority); PR #1636's report (read at P0; provenance only); #1049 comment 7311650340 (authority). No conclusion rests on off-`main` content.
+
+## 12. Result-review disposition
+
+| Finding | Disposition | Where |
+|-|-|-|
+| E1 (moderate): C1's two ℓ values run the same lattice wavelength at different amplitude factors | stated: C1's ℓ-dependence is normalization only and gives no instance support for wavelength scaling; recorded as a plan sizing inconsistency; no verdict changes | §10.1 |
+| E2 (moderate): the outer-expectation fix to Q4 is insufficient for K ≥ 2 | recommended reading recorded for the owner: every term conditioned on the same history, E[X(t+1) − L X(t) + X(t−1) ∣ z≤t]/m; Q4 not executed | §8.1 |
+| E3 (minor): the LIN and negative controls pass through the wrap | stated: they do not test η's discrimination; SC-1 is the discriminating control; no verdict rests on them | §10.3 |
+| E4 (minor): Lemma 11 uses the unsigned permutation action | recorded as a deviation from the plan's wording, with its scope; the Q5a verdict is unchanged | §9.1 |
+| E5 (nit): Q1 should carry H-WIN | added in §1 and §3 | §1, §3 |
+| E6 (nit): the standing line misstated the review position | corrected in the standing line and in §11 | header, §11 |
+| E7 (nit): the diagonal-sector wording was too broad | narrowed to O_h-symmetric rules whose value on (y₊³, y₋³) is y₊ + y₋; S1 noted as not exact there | §10.3 |
+
+No verdict changed. `c1_regime.py` and `c1_output.txt` are unchanged.
+
