@@ -4,8 +4,8 @@
 
 - **Status.** WIP / UNVERIFIED. Paper-only, model-written. Result note of plan step S4
   (`GAUGE-PLAN.md`, revision 2, at `e708e850`, as amended by #1694 comments 7309633108 and 7310007289),
-  executed on `GAUGE-S1.md` (reviewed), `GAUGE-S2.md` and `GAUGE-S3.md` (provisional, under
-  independent review). It does not rely on any S3 conclusion beyond S3 Lemma 2.1 and the §3
+  executed on `GAUGE-S1.md` (reviewed), `GAUGE-S2.md` and `GAUGE-S3.md` (independently reviewed,
+  corrections applied). It does not rely on any S3 conclusion beyond S3 Lemma 2.1 and the §3
   classification rows it restates from S1. Nothing here changes a manuscript statement or a status,
   adopts a premise, or is a premise of an established claim (AGENTS.md §A.46 item 7).
 - **Authorization.** #1694 comment 7310007289 (`amaybaum`, 2026-12-01T11:42:01Z): "Proceed with S4
@@ -102,7 +102,8 @@ hidden bijection. It confers no gauge-field content: the link variable is transp
 ## 4. Q4b: visible-supported transformations
 
 For `g` with `g_i ≠ id` at some `i ∈ V`, `siteAct g = σ_{g,V} × σ_{g,H}`, with `σ_{g,V} = ∏_{i ∈ V} g_i` a
-bijection of the visible configurations (S3 Lemma 2.1).
+bijection of the visible configurations (S3 Lemma 2.1: L in general, R in instances where the
+conjugate has the same datum, which depends on `φ`; S3 §3 row `G_rel` (b)).
 
 | Transformation | Coordinate `D_I` (`D^coh`, `D^pop`, `D^comb`, `D^pas`) | `D_I^rel` | K8 |
 | --- | --- | --- | --- |
@@ -164,7 +165,10 @@ none is a substratum-level gauge statement.
   is site-wise), so they are (i), not (i′); with hidden preparations admitted they shrink to the
   stabilizers of the prepared hidden states (S1 §9).
 - **K8:** applied to the `D_I^rel` row of §4 (non-gem).
-- **From S1–S3:** the datum is stated per conclusion; Lemma 2.1 of S3 decides kinds by visible action;
+- **From S1–S3:** the datum is stated per conclusion; S3 Lemma 2.1, with its qualification (L in
+  general off the hidden-supported forms, R in instances where the conjugate has the same datum);
+  S3 §3 rows `G_rel` (a) (hidden-supported, within-factor bijections included: R; Q4a) and
+  `G_rel` (b) (within `V`: L, R only in instances; Q4b);
   the visible-relabelling row (L) is Q4b's starting point; the S2 functor `F_dil` gives no action on
   visible-site data.
 
