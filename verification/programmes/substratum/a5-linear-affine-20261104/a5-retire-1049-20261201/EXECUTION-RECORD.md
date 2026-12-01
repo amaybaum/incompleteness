@@ -427,7 +427,7 @@ edited. AM-2's pins are folded into this amendment.
 - **R3, unchanged.** Observer-level and sector-level statements (SM 428–515, 1432; Structure
   377, 381) and descriptions of a particular model's rule (ch01 125, ch18 170, Main 428, SM 1416,
   Juno 372, Structure 220, 260); class-condition lists (plan Appendix A form 1, Structure §6,
-  Structure 136); the Lean, census and `verification/README.md` rows.
+  Structure 258); the Lean, census and `verification/README.md` rows.
 - **Safeguard.** Each R2 site was read: every one takes linearity of its model's whole update
   (the update as a linear map of the configuration space, or Stage 2(b) of the reconstruction).
   None needed only observer-level or sector linearity, so no site was reassigned to R3.
@@ -435,7 +435,7 @@ edited. AM-2's pins are folded into this amendment.
   unchanged. For an update $x(t+1) = F(x(t)) - x(t-1)$ over the alphabet $\mathbb{Z}/q$ the
   update is linear exactly when $F$ is additive, and an additive map of $\mathbb{Z}/q$-modules is
   $\mathbb{Z}/q$-linear, so the manuscript definition and the kernel predicate agree in that
-  setting; the definition states the setting.
+  setting; the definition names the alphabet $\mathbb{Z}/q$.
 
 ### 8.2 Pins and coverage
 
@@ -458,6 +458,50 @@ edited. AM-2's pins are folded into this amendment.
   v3-receipts, citation-roles and v3-corpus fail here for the environment reasons of section 5
   and run in CI.
 - Re-grep: no range "A2–A4, A6 and linearity of the update" remains; the surviving "a linear
-  update" and "linearity of the update" occurrences are the R3 descriptions and the name list of
-  ch04 26. Chapter and FULL added and removed lines are equal; no carriage return, invisible
+  update" and "linearity of the update" occurrences are the R3 descriptions, the name list of
+  ch04 26, and the sites of section 8.4. Chapter and FULL added and removed lines are equal; no carriage return, invisible
   character or added `---` line.
+
+### 8.4 Review corrections
+
+The targeted review of `36bd8890` rejected it on two points and listed nits. Corrected in the
+following commit, within AM-3's rules:
+
+- Structure 134–136: the list of conditions the Level D reconstruction adds now includes
+  "(A5) Linearity of the update", matching its range A2–A6.
+- Appendix B 185 and its FULL mirror, the book form of GR 128: "For a linear update (A5)".
+- Structure 260: the conditions of [Substratum §3.1] now include "A5 (linearity of the update)
+  for the results that use it"; Structure 314: matrix models "must satisfy the same A2–A6 that
+  OI's reconstruction requires".
+- ch09 192 and its FULL mirror: "five structural axioms" becomes "four", the count of the list
+  that follows (A2, A3, A4, A6), whose A5 item the plan deleted.
+- Substratum and ch02 definitions: "not a universal condition on the substratum"; Main 370: the
+  parenthetical reads "(a named conditional assumption, stated as a hypothesis by the results
+  that use it)".
+- Not changed: Structure 258, the §6 statement of OI's class conditions.
+- The comment beside `_A6P_NOTE_PREFIX_SHA` in `edge_rigidity_probe.py`, which said the round-1
+  census note is not edited, now records that the note was corrected by this retirement. The pin
+  itself is unchanged.
+
+Rebuilt Main, Substratum, Structure (110, 55, 93 pages) and the book (491 pages), no dropped
+glyphs; coverage, duplicate, claims, voice and mirror checks pass.
+
+### 8.5 SC-42 integration record
+
+CI on `36bd8890` failed in the job "Numerical probes / core B" at the step "SC-42 integration
+source scope and must-fail controls". The checker
+`verification/audits/manuscript/bell-operational-reconciliation-20261029/check_sc42_integration.py`
+lists, among its checks, every book-chapter line added since its fixed base and confirms that each
+is present in the FULL mirror; the workflow compares its output byte for byte with the committed
+`sc42-integration-result.json`. Every check passed (2001, none failed); the output differed only
+by the chapter lines this retirement adds. The same difference exists at `a8f464bf`, where the
+failing pins earlier in the job stopped it first, so the retirement's execution, not AM-3 alone,
+introduced it. The plan's verification (section 8) did not name this step.
+
+Owner decision (`amaybaum`, coordinating session, 2026-12-01), approving "Regeneration of
+`sc42-integration-result.json` directly from the existing checker's output, without modifying the
+checker, its controls or its acceptance criteria", together with the review findings within
+AM-3's scope and the pin comment. The result file is regenerated from the checker's `--verbose`
+output on the corrected tree; normal and optimized runs agree, the `--self-test` output still
+equals the committed `sc42-integration-controls.json`, and the checker and its controls are
+unchanged.

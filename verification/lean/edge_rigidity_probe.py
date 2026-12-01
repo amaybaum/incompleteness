@@ -9798,8 +9798,8 @@ _A6P_ROAD_HYP = ("The named hypothesis the row carries is that the manuscripts' 
                  'packaged carrier — the `Substratum` built from the data the manuscripts state, with no '
                  'field added — and that identification is the whole of what this row tracks.')
 _A6P_FAMILY = 'A6 background independence, round 1: definition and interface audit (substratum)'
-# sha1 of round 1's census note, up to and including "No manuscript propagation in this round.": the
-# round-1 text is not edited, and the propagation sentence is appended after it.
+# sha1 of round 1's census note, up to and including "No manuscript propagation in this round.", as
+# corrected by the A5 retirement (#1049); the propagation sentence is appended after it.
 _A6P_NOTE_PREFIX_SHA = 'a152659953df99813a88a4c80c0d4e28584be246'
 _A6P_ANCHORS = {
     ('papers/Substratum.md', 'provided the coupling data carried on the links are transformed with it'),

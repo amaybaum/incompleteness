@@ -2488,7 +2488,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *(A5) Linearity.* The wave equation governing $\\varphi$ is l..."
+      "predicate": "chapter line mirrored in FULL: *(A5) Linearity of the update.* The update map is linear; fo..."
     },
     {
       "ok": true,
@@ -2505,6 +2505,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The dimension argument follows the three-filter convergence ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The wave equation follows from center independence (A4), iso..."
     },
     {
       "ok": true,
@@ -7493,6 +7497,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **Leptogenesis through the Weinberg operator.** The comparis..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **A retracted mechanism.** An earlier treatment proposed clo..."
     },
     {
       "ok": true,
