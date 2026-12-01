@@ -60,13 +60,13 @@ The only override is `BLOCK0`, from ((−1, 0), (1, 0)) to ((0, 1), (−1, 0)). 
 - So the register is **destroyed, not rewritten into another quiescent state**.
 - Both register sites do differ in the window. Read through F6, the DESTRUCTIVE tag here corresponds to real disruption.
 - **Mechanism label (D2-c): M-SPILL.**
-  - Spill outside W ∪ block begins at t₀+34 and reaches distance 2 at t₀+39. The maximum extent over the horizon is 47.
+  - Spill outside W ∪ block begins at t₀+34 and reaches at least distance 2 at t₀+39. The maximum extent over the horizon is 47.
   - Max |y| = 4, and P4 holds.
   - The line residue is undetermined by the fixed classes: at the horizon it spreads over x ∈ [−11, 47].
 
 ## 4. Comparison with the recorded prediction
 
-The hand prediction in the retained D1/D2 report compared with the D3 trace (b = 1, register sites (0,1,0) and (1,1,0)). The publication sequence and timing evidence are stated above.
+The hand prediction in the retained D1/D2 report compared with the D3 trace (b = 1, junction sites (0,1,0) and (1,1,0)). The publication sequence and timing evidence are stated above.
 
 | Step | Predicted | Observed | Agreement |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ The hand prediction in the retained D1/D2 report compared with the D3 trace (b =
 | (1,1,0) fires; y at t₀+32 | t₀+31, s = −2; y = −1 | t₀+31, s = −2; y = −1 | yes |
 | (0,1,0)'s second kick at t₀+32 | cancelled (s = +1, G = 0); y = +1 at t₀+33 | cancelled (s = 0, G = 0); y = +1 at t₀+33 | cancellation agrees. The observed neighbor sum is 0 |
 | (1,1,0) second kick; \|y\| = 2 | t₀+33, s = +2; y = +2 at t₀+34 | t₀+33, s = +2; y = +2 at t₀+34 | yes |
-| Spill at (1,1,±1) | t₀+35 | t₀+35 | yes |
+| Spill at (1,1,±1) | t₀+35 | t₀+35 (author inspection) | reported agreement |
 | First spill outside W ∪ block | t₀+35 (implied) | **t₀+34**, at (−1,1,0) | no; see below |
 | Outcome | DISRUPTED / M-SPILL; NEGATIVE-SCOPED unless a δ = 1 phase holds | DISRUPTED / M-SPILL; NEGATIVE-SCOPED (no informative δ = 1 phase is READY) | yes |
 
