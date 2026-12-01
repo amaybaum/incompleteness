@@ -38,7 +38,7 @@
 | Q1c | Negative on the class of interfaces whose readouts resolve the visible configuration: family (ii) is not a map of data. Inconclusive for coarser readouts; blocking step: the cross-alphabet correspondence `SM:94` does not construct. | A; O |
 | Q1d | Nested: positive in the direction `D_{I'}`-equivalence ⇒ `D_I`-equivalence; negative for the converse (counterexample). Non-nested: neither equivalence implies the other (counterexamples); they are related only through common nested coarsenings or refinements, when the compatibility conditions of Proposition 6.3 hold. H-OBS is not needed and is not named. | A |
 | Q1e | Positive. The relational datum `D_I^rel` is defined without hypothesis; a naturality lemma makes it the coordinate datum modulo transported visible labels. Each existing datum is placed as relational or label-dependent. | A |
-| S1 note | No principle `P` is named; under the plan's S1 rule class (a) cannot be reached in this investigation (plan §1.2(a)); owner decision pending before S5 (§11). | — |
+| S1 note | No principle `P` is named in this note. By owner decision a `P` may be introduced after S1: "Allow principle P to be introduced after S1, provided its independent physical justification, extra consequence and evaluation criteria are fixed before testing against material not used to formulate it" (#1694 comment 7309633108, `amaybaum`, 2026-12-01T11:25:53Z); all three outcome classes stay reachable (§11). | — |
 | Controls | K1, K2, K3, K6 behave as stated. | K, A |
 
 ## 2. Definitions
@@ -422,11 +422,9 @@ All are bits unless stated, with uniform hidden prior; the channel is read off t
   refuted at `D^coh` on the class of Proposition 4.4 and proved for hidden unitaries at `D^bw` on a
   fixed spanning carrier (`Sub:280`); with the datum fixed at `D^coh`, it is refuted on that class.
   This is an eligibility finding for `P`, not S5's level-by-level test (Q5b), which stays with S5.
-  Consequence under plan §1.2(a) and the S1 deliverable rule: class (a) cannot be reached in this
-  investigation, and S5 assigns (b) or (c). Whether a `P` stated after this note is admissible (the
-  re-review's alternative to the S1 rule, with its further consequence checked on material not used
-  to formulate it) is an owner decision pending before S5, given the instruction to preserve all
-  three outcome classes (#1694 comment 7309074522).
+  Owner decision amending the plan's S1 rule: "Allow principle P to be introduced after S1, provided its independent physical justification, extra consequence and evaluation criteria are fixed before testing against material not used to formulate it" (#1694 comment 7309633108, `amaybaum`, 2026-12-01T11:25:53Z). Class (a) therefore stays reachable
+  through a `P` introduced after this note under those conditions; all three outcome classes stay
+  reachable.
 - **H-OBS: not named** (§6).
 - **H-ATT** belongs to S3 and is neither named nor assessed here.
 - **No framework premise** is used beyond the cited theorems' hypotheses, and none is proposed.
@@ -470,7 +468,7 @@ transformation, with link data transported, is such a bijection and keeps the im
 Also §8's visible-relabelling row (L at every coordinate-labelled datum; R at `D^rel` by
 construction), Q4b's starting point.
 
-**S5 carries:** class (a) unreachable under the plan's S1 rule; owner decision pending (§11); Q1b's outcome to be described as "(γ) in the plan's list sense; the generated relation is sound for `D_I` and, at `D^coh`, not exhaustive (Proposition 4.4)"; Proposition 4.4 and the datum-dependence of completeness
+**S5 carries:** no `P` named in S1; a `P` may be introduced after S1 under the owner decision "Allow principle P to be introduced after S1, provided its independent physical justification, extra consequence and evaluation criteria are fixed before testing against material not used to formulate it" (#1694 comment 7309633108, `amaybaum`, 2026-12-01T11:25:53Z), and all three outcome classes stay reachable (§11); Q1b's outcome to be described as "(γ) in the plan's list sense; the generated relation is sound for `D_I` and, at `D^coh`, not exhaustive (Proposition 4.4)"; Proposition 4.4 and the datum-dependence of completeness
 bear on Q5b and on finding F6.
 
 **Reports for routing (no correction made):** to #914 row 19 ("Lemma 24.1: gauge exhaustiveness"),
@@ -496,7 +494,7 @@ Review `GAUGE-S1-REVIEW.md` (verdict ACCEPT WITH NITS) of the note at `84d9b05b`
 | Finding | Change |
 | --- | --- |
 | 1 (required) | Proposition 4.4 restated as non-exhaustion; the containment, for the relation without visible relabellings, is Corollary 4.5 |
-| 2 (owner) | Not acted on in substance. §11 keeps "no `P` named" and adds that admissibility of a later-stated `P` is an owner decision pending before S5; §1 and §12 (S5 entry) read "under the plan's S1 rule; owner decision pending" |
+| 2 (owner) | Not acted on in substance. §11 keeps "no `P` named" and adds that admissibility of a later-stated `P` is an owner decision; decided at #1694 comment 7309633108 (a `P` may be introduced after S1 under fixed conditions), recorded in §1, §11 and §12 |
 | 3 | §0 quotes #1694 comment 7309074522 (`amaybaum`, 2026-12-01T11:02:06Z) |
 | 4 | §12 routing to #914 row 19 states the review status, the class excluded and that no status changes |
 | 5 | §1 and §12 counts corrected (four strict, two open, two not examined) |
