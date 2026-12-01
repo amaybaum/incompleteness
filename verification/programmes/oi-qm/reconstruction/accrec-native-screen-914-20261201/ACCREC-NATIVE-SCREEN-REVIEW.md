@@ -1,0 +1,11 @@
+# Independent review of the ACCREC native-source screen
+
+**Goal link (§A.47).** Locate the first unsourced step in the fixed W2 write, disengagement and later-read lead for #914. [Owner decision](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7315988827)
+
+**ACCEPT** for `ACCREC-NATIVE-SCREEN.md`, SHA-256 `65a9eef39d34d7c09d1e24d3dcfd145ed4649ab1cb4cdd50b4a779bb2248c5de`. The file matches the approved paper-only scope and the pinned `0503c587` and `6b2d7a5b` sources. The review checked existing evidence and the limit of the candidate without running another dynamics test.
+
+The prepared W2 transit and period-four holder motivate the lead. The first unsourced link is the native producer of the joint ready input, requests, and independently available carrier alternatives. Physical disengagement and a later executing read remain open. The D3 trace supports checking recurrence at every touched junction because the second kick moved to the other site. [Preparation scope](https://github.com/amaybaum/incompleteness/blob/0503c587dce4b9e305e706bc292184d929751ea6/verification/programmes/oi-qm/reconstruction/accrec-914-20261201/QM-ACCREC-PLAN.md#L72-L86) · [D3 trace](https://github.com/amaybaum/incompleteness/blob/6b2d7a5bd7fef088c12ce52df0b1d0d6fcbc0b0c/verification/programmes/oi-qm/reconstruction/accrec-914-20261201/QM-ACCREC-D3-RESULT.md#L67-L112)
+
+Theorem N covers its specified binary ring family. The prescribed pins lack PAD’s independent uniform register slice, and the W2 alternatives lack NP’s binary carrier preparation family. These applicability limits leave retention open. The existing **NEGATIVE-SCOPED** results and overall **INCONCLUSIVE** diagnostic retain their scope, including the author-attested chronology. [PAD and NP](https://github.com/amaybaum/incompleteness/blob/0503c587dce4b9e305e706bc292184d929751ea6/verification/programmes/oi-qm/reconstruction/o-ret-routes-20261103/phaseB-negative/THEOREM-N.md#L141-L168)
+
+The coordinating writer records the independent non-author review at the exact reviewed report bytes. D3 evidence used in the recurrence discussion is pinned to its prior exact draft. Preservation of that evidence under #1696 or equivalent qualifying retention is a separate dependency for any landing of this report.
