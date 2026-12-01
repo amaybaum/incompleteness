@@ -301,3 +301,106 @@ are the conditional mirrors. All three are regenerated.
   #1049's questions.
 - **No manuscript edits.** The proposal edits nothing and defers each item to the owner, as the
   instruction "No manuscript corrections are authorized yet" (7309074522) requires.
+
+***
+
+## Re-check: correction proposal revision 2 (`8737c8ff4fb4b98f85fd323c529565821e0c3fc8`)
+
+Same reviewer and limits as above. Only the proposal was re-checked, against `main` `29e3f44b`.
+
+### Verdict: ACCEPT WITH NITS
+
+All of findings 10–15 are resolved in substance. On F4, the writer's departure from my suggestion is
+correct, and my suggested sentence was wrong. The remaining points (R-1 to R-5) are wording and
+precision nits. None changes a proposed correction's direction, and none needs another review cycle.
+
+### (a) F4: the writer is right
+
+- **What the lemma assumes.** The phase-locking lemma assumes (G1), a non-degenerate spectrum, for
+  both Hamiltonians compared (`Main:232`).
+- **What `Main:264` already shows.** Its own argument is that factorization-preserving symmetries
+  descend to `Ĥ_eff` and are *not* lifted by the partition. So a degeneracy forced by such a symmetry
+  remains in `Ĥ_eff`. That happens when the symmetry is non-abelian and acts through an irreducible
+  representation of dimension at least 2.
+- **What follows.** Once the gauge identification is removed, those degeneracies are physical (kind
+  Y) and violate (G1). My suggested sentence ("the degeneracies they protect do not affect the
+  phase-locking argument") would have asserted something (G1) excludes. It is withdrawn.
+- **The writer's text.** "The partition does not lift the degeneracies they protect, and for those
+  degeneracies (G1) remains a hypothesis of the phase-locking lemma." This states exactly what the
+  descent argument supports. The second replacement scopes "`Ĥ_eff` satisfies G1 … not by
+  typicality" to the degeneracies of the broken spatial symmetries, which is the claim the partition
+  argument makes.
+- **Grep.** "gauge-inequivalent transition data", "gauge symmetries of the emergent" and
+  "symmetry-breaking mechanism" each occur only at `Main:264` in `papers/` and `book/`; the `.tex`
+  mirror is `Main.tex:1961`. Main stays self-contained (§A.25; Main-independence rule).
+
+### (b) F5: the group and orbit claim is correct; two precision nits
+
+- **The claim holds.** Fix the interface and take the set of representatives (finite carriers, up
+  to isomorphism). The permutations `Π` of that set with `D(Πx) = D(x)` for every `x` are closed
+  under composition and inverse, so they form a group. Every pair with equal data is exchanged by a
+  transposition in the group, and no element leaves a class. So the orbits are exactly the
+  `∼`-classes. The group is `∏_classes Sym(class)`, which makes the claim definitional; that is
+  acceptable for a definition.
+- **The quotient sites.** Each is correct as written under this definition:
+  - `Sub:36`, `SM:1372`, `SM:1394`, `SM:1400`, `Str:56`, `Str:167`;
+  - `ch02:126`, `ch02:132`;
+  - "partitions … into equivalence classes" (`Comp:254`, `ch14:234`).
+
+  No Layer-0 statement changes.
+- **R-1 (nit): "transformations" against "permutations".** The proposed sentence says "the
+  transformations of representatives … that preserve its data". Family (iii), as a map
+  `x ↦ x⊗A`, is injective but not surjective on the set of representatives. If "transformations"
+  admits such maps, the structure is a monoid, not a group, and the "group" sites fail. Write
+  "data-preserving permutations of the representatives". Add one clause saying that the families
+  are contained in `𝒢_sub` through the permutations their instances induce (for (iii), the
+  exchange of `x` and `x⊗A`). That makes `Sub:251`'s "contains the independent families" and
+  `Comp:254`'s "includes … decoupled ancillary enlargement" correct in a stated sense.
+- **R-2 (nit): "constructively exhibited gauge group".** Under F5 the group is defined, not
+  constructed; only its generators are exhibited. F6's proposed `Meth:489` (1) wording,
+  "a constructively exhibited gauge group", should read "constructively exhibited gauge
+  generators".
+
+### (c) F6: the reversal is correct, but conditional on F5; the site list is not quite complete
+
+- **The reversal is consistent with F5.** `Sub:300`, `ch02:136` (= `FULL:768`), `ch03:84`
+  (= `FULL:947`) and `ch19:234` (= `FULL:5306`) define the class, or `𝒢_sub`, by observational
+  equivalence. Under F5 that is the adopted reading, and none of them asserts that Theorem 24
+  exhausts the class.
+- **R-3 (nit): make the reversal conditional.** The proposal's own F5 owner question lists
+  `ch19:234` among the sites that need review if F5 is not accepted, while the F6 table marks it
+  "no change" without condition. Mark the four definitional sites as "no change, conditional on F5;
+  otherwise revision 1's wording".
+- **R-4 (nit): the "complete site list" misses three sites outside the stated phrase family.** All
+  three are correct under F5, but they should be listed with a disposition:
+  - `Str:330` ("OI's gauge group `𝒢_sub` classifies observationally-equivalent substrata within
+    OI's structural class");
+  - `Meth:435` ("up to a classified equivalence");
+  - `Meth:437` ("the gauge group classifying its representatives"; the same paragraph says
+    exhaustive classification is open).
+
+  `Meth:333` and `Meth:357` are qualified in place.
+- **R-5 (nit): the policy is applied unevenly to statements credited to the theorem.**
+  - The proposal changes `Meth:473` (2), where the theorem "classifies". It keeps `Meth:479` (1)
+    ("the gauge-classification theorem establishes that observation … cannot reach the substrate's
+    gauge equivalence class") and `Meth:427` ("the reconstruction and gauge-classification theorems
+    say … provably").
+  - Under F5 the facts these state are true *by definition of the class*. Theorem 24 itself
+    establishes them only for representatives related by its exhibited families. So the sentences
+    credit the theorem with what the definition supplies, which is a residue of the same
+    soundness → classification reading.
+  - Either narrow them minimally ("… cannot distinguish representatives in the class; Theorem 24
+    exhibits families relating some of them"), or state in the table why crediting the theorem is
+    acceptable. The owner should see this choice.
+
+### Findings 10–15 from the review above
+
+| Finding | Status |
+| --- | --- |
+| 10 (F6 grep) | Resolved in substance. Every site I listed is now given a disposition, and the name is kept consistently. The surviving counts are plausible: `git grep -c` finds 10 lines in `Methodology.md` with two lines holding two occurrences each, so 12 occurrences, plus 1 in `Complexity.md`. Remaining: R-3, R-4, R-5. |
+| 11 (F1/F2 premises; glossary) | Resolved. Anchored to `SM:344` (§4.4) and `SM:1394`/`SM:1400` (§8.3); I checked the section numbers at the pin. The full premise list is carried. `glossary.md:75` (= `FULL:6568`) is added. The book cross-reference "§2.5, Level 2" points correctly to `ch02:164`, which lies in §2.5. |
+| 12 (F3) | Resolved: the phrase is scoped, not deleted, and `[Structure] §9.3` is the correct section for `Str:662`. Nit: the parenthetical "their dilation-level counterparts are the hidden-sector unitary and non-minimal enlargement" is attached to lists that include alphabet change, which has no stated dilation counterpart; at `Sub:292`, hidden relabelling is not even in the list. Write "(for hidden relabelling and enlargement, the dilation-level counterparts are …)". |
+| 13 (F5) | Resolved: the quotient is defined by `∼`, and the alternative is put to the owner with its sites. See R-1 and R-2. |
+| 14 (F4) | Resolved, with a better sentence than I suggested; see (a). |
+| 15 (FULL.tex line) | Resolved: `FULL.tex:3552` is named as the defective line. |
+| F7 flag | Confirmed. The records on `main` quoting each scheme are now listed, and frozen records stay unchanged with a mutable successor index, as §A.48 item 3 requires. |

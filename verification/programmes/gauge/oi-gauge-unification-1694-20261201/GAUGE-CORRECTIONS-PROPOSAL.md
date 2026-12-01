@@ -96,9 +96,12 @@
   alphabet change …)"). `ch02:162` (= `FULL:794`) says "no analog at lower levels", already scoped to
   Levels 1–2, so no change.
 - **Proposed wording.** At `Sub:395` and `Sub:292`, replace "with no analog in the emergent
-  description" with "with no analog among the emergent visible-sector freedoms (their dilation-level
-  counterparts are the hidden-sector unitary and non-minimal enlargement, [Structure] §9.3)". The
-  lists of families are unchanged.
+  description" with "with no analog among the emergent visible-sector freedoms (for hidden-sector
+  relabelling and deep-sector enlargement, the dilation-level counterparts are the hidden-sector
+  unitary and non-minimal enlargement, [Structure] §9.3)". The lists of families are unchanged. At
+  `Sub:292`, whose list does not include hidden-sector relabelling, the parenthetical applies to
+  deep-sector enlargement; the same text is used at both sites for consistency, and alphabet change
+  is given no dilation-level counterpart.
 - **Reason.** Scoping keeps the true statement and removes the conflict with `Str:662`. The two sites
   use one phrase, and both take the same scope for consistency.
 
@@ -154,13 +157,19 @@
 - **Proposal: define the quotient by observational equivalence.** At the end of the first paragraph
   of Substratum §4 (`Sub:249`), add:
 
-  > "Here $\mathcal G_{\text{sub}}$ denotes the transformations of representatives at the specified
-  > interface that preserve its data, and $[(S,\varphi)]/\mathcal G_{\text{sub}}$ denotes the classes
-  > of $\sim$. The families of Theorem 24 are exhibited generators; as maps of configurations their
-  > composites compare different carriers (family (iii)) rather than act on one carrier, and whether
-  > they generate $\sim$ is open."
+  > "Here $\mathcal G_{\text{sub}}$ denotes the data-preserving permutations of the representatives
+  > at the specified interface, and $[(S,\varphi)]/\mathcal G_{\text{sub}}$ denotes the classes of
+  > $\sim$. The families of Theorem 24 are contained in $\mathcal G_{\text{sub}}$ through the
+  > permutations their instances induce (for family (iii), the exchange of a representative and its
+  > decoupled enlargement); as maps of configurations their composites compare different carriers
+  > (family (iii)) rather than act on one carrier, and whether they generate $\sim$ is open."
 
   Mirror it at the corresponding paragraph of `ch02` §2.5 (`ch02:132`) and in `FULL`.
+- **Why "permutations".** Family (iii), as a map `x ↦ x⊗A` on the set of representatives, is
+  injective but not surjective; admitting such maps as elements would make `𝒢_sub` a monoid, not a
+  group. The exchange of `x` and `x⊗A` is a data-preserving permutation, which makes `Sub:251`
+  ("contains the independent families") and `Comp:254` ("includes … decoupled ancillary
+  enlargement") correct in a stated sense.
 - **Why this reading.**
   - It keeps every existing use correct as written: "group" (the data-preserving permutations of the
     set of representatives form a group, whose orbits are exactly the `∼`-classes), "partitions …
@@ -200,26 +209,30 @@
   | `Meth:473` (1) | "the substratum gauge group, classified by the gauge-classification theorem," | change to "the substratum gauge group, whose generators the gauge-classification theorem exhibits," |
   | `Meth:473` (2) | "the theorem classifies transformations that preserve every observable" | change to "the transformations the theorem exhibits preserve every observable at the specified interface, and whether they exhaust such transformations is open" |
   | `Meth:485` | "given the substratum gauge group classified by Part II" | change to "given the substratum gauge group exhibited in Part II" |
-  | `Meth:489` (1) | "a constructively classified gauge group" | change to "a constructively exhibited gauge group" |
+  | `Meth:489` (1) | "a constructively classified gauge group" | change to "constructively exhibited gauge generators" (under F5 the group is defined, not constructed; its generators are exhibited) |
   | `Meth:489` (2) | "the gauge group classified by the gauge-classification theorem" | change to "the gauge group whose generators the gauge-classification theorem exhibits" |
   | `Meth:359` | "because the gauge group relates all representatives to identical observables" | change to "because representatives in the class have identical observables; the exhibited families relate some of them, and whether they relate all is open" |
   | `Meth:571` | "the equivalence class and the classified gauge freedom" | change to "the equivalence class and the exhibited gauge freedom" |
   | `Meth:43`, `:323`, `:349` | the name only | no change |
   | `Meth:357` | "The gauge-classification theorem concerns a finite substratum … posed as a finite classification, whose completeness is open" | no change: qualified in place |
-  | `Meth:427` | "The reconstruction and gauge-classification theorems say there is no such further fact: within the equivalence class the choice of representative is, provably, without empirical content" | no change: within a class of observational equivalence (F5) representatives have identical observables by definition, so the statement holds without completeness |
+  | `Meth:427` | "The reconstruction and gauge-classification theorems say there is no such further fact: within the equivalence class the choice of representative is, provably, without empirical content" | **owner option (R-5).** (A, recommended) narrow: "There is no such further fact: within the equivalence class the choice of representative is, by the definition of the class, without empirical content; the reconstruction theorem fixes the class, and the gauge-classification theorem exhibits families relating some of its representatives." (B) keep: under F5 the fact holds by definition of the class; the sentence credits the theorems with it, which is acceptable only as attribution of the class and its exhibited structure, not as a claim that Theorem 24 establishes it for all representatives |
   | `Meth:433`, `:453` | name, with "whose completeness is open" / "up to the open exhaustiveness" | no change: qualified in place |
   | `Meth:477` | "The structural form is the one the framework's gauge-classification theorem identifies" | no change: it names the kind of incompleteness the theorem exhibits; no exhaustiveness is asserted |
-  | `Meth:479` (1) | "the gauge-classification theorem establishes that observation, structurally, cannot reach the substrate's gauge equivalence class" | no change: true for the class of observational equivalence (F5) |
+  | `Meth:479` (1) | "the gauge-classification theorem establishes that observation, structurally, cannot reach the substrate's gauge equivalence class" | **owner option (R-5).** (A, recommended) narrow: "observation, structurally, cannot distinguish representatives within the substrate's gauge equivalence class, and the gauge-classification theorem exhibits families relating some of them". (B) keep: true for the class of observational equivalence (F5) by definition; Theorem 24 itself establishes it only for representatives related by its exhibited families |
   | `Meth:479` (2) | "in a way the gauge-classification theorem makes precise" | no change: no exhaustiveness asserted |
   | `papers/Complexity.md:214` | "not an all-observations gauge-classification theorem" | no change: already correct |
-  | `Sub:300`; `ch02:136` (= `FULL:768`); `ch03:84` (= `FULL:947`) | "defined by the condition that all observables are preserved" / "defined by the observability condition" | no change: these define the equivalence class by observational equivalence, the reading F5 adopts |
-  | `ch19:234` (= `FULL:5306`) | "the transformations preserving all observables of $(S,\varphi)$" | no change: the definition F5 adopts; it does not claim that Theorem 24 exhausts it |
+  | `Sub:300`; `ch02:136` (= `FULL:768`); `ch03:84` (= `FULL:947`) | "defined by the condition that all observables are preserved" / "defined by the observability condition" | no change, conditional on F5 (they define the equivalence class by observational equivalence, the reading F5 adopts); otherwise revision 1's wording: `Sub:300` "whose exhibited families preserve the specified data (completeness open, above)"; `ch02:136`, `ch03:84` "whose exhibited families preserve the specified data; completeness is open" |
+  | `ch19:234` (= `FULL:5306`) | "the transformations preserving all observables of $(S,\varphi)$" | no change, conditional on F5 (the definition F5 adopts; it does not claim that Theorem 24 exhausts it); otherwise revision 1's wording: "generated by the families of Substratum Theorem 24, which preserve the specified fixed-interface data; whether they exhaust the observable-preserving transformations is open" |
+  | `Str:330` | "OI's gauge group $\mathcal{G}_{\rm sub}$ classifies observationally-equivalent substrata within OI's structural class" | no change, conditional on F5 (the orbits of `𝒢_sub` are the `∼`-classes); otherwise "relates some observationally-equivalent substrata within OI's structural class" |
+  | `Meth:435` | "up to gauge — up to a classified equivalence —" | no change, conditional on F5 (the equivalence is `∼` at the specified interface); otherwise "up to a specified equivalence" |
+  | `Meth:437` | "the gauge group classifying its representatives" (the same paragraph states that exhaustive classification is open) | no change, conditional on F5 (the group's orbits are the classes); otherwise "the gauge group relating its representatives" |
 
 - **Surviving-use counts after the change.**
   - "gauge-classification": 12 in `papers/Methodology.md` and 1 in `papers/Complexity.md`, unchanged,
     since the name is kept.
   - "classified": 0 in `papers/Methodology.md` in the sense of Theorem 24 having classified the
-    transformations.
+    transformations. `Meth:435`'s "a classified equivalence" stays, conditional on F5, and refers to
+    the equivalence, not to the theorem.
   - "classifies transformations": 0.
   - `papers/Methodology.tex` is regenerated.
 - **Reason.** This is a soundness → classification overclaim, contradicted at one datum by S1
@@ -271,7 +284,7 @@
 | F3 | Substratum (2 sites) | scope one phrase; lists unchanged |
 | F4 | Main (1 passage, 2 sentences) | narrow to symmetry; restate (G1) as the hypothesis |
 | F5 | Substratum §4, ch02 §2.5, FULL | one definitional sentence (quotient by `∼`); owner question if not accepted |
-| F6 | Methodology (7 phrase changes) | remove completeness readings; name kept |
+| F6 | Methodology (7 phrase changes, plus 2 owner options) | remove completeness readings; name kept; seven sites no change, conditional on F5 |
 | F7 | ch09, FULL | identifier migration (§A.48 item 3), advance owner approval |
 
 Each adopted item is propagated corpus-wide, re-grepped for zero stale occurrences, and recorded
@@ -291,3 +304,14 @@ Review `GAUGE-S5-REVIEW.md`, Part 4 and findings 10–15 (proposal: REJECT), of 
 | 14 | F4: the following sentence included in the edit. The review's suggested sentence is not used, because it would assert what (G1) excludes; (G1) is stated as the hypothesis instead, and the next sentence is scoped; "gauge-inequivalent transition data" is grepped (no other site) |
 | 15 | F1: `FULL.tex:3552` named as the defective line; `:3572` and `:3885` as conditional mirrors |
 | F7 (Part 4) | kept as a §A.48 item 3 migration needing advance owner approval; the records on `main` quoting each scheme listed |
+
+**Re-check of revision 2** (`GAUGE-S5-REVIEW.md`, "Re-check", ACCEPT WITH NITS):
+
+| Nit | Change |
+| --- | --- |
+| R-1 | F5 sentence: "transformations" replaced by "data-preserving permutations"; a clause states how the families belong to `𝒢_sub` (the permutations their instances induce; for (iii), the exchange of `x` and `x⊗A`); a note explains why maps that are injective but not surjective are excluded |
+| R-2 | F6 `Meth:489` (1): "constructively exhibited gauge generators" |
+| R-3 | F6: `Sub:300`, `ch02:136`, `ch03:84` and `ch19:234` marked "no change, conditional on F5; otherwise revision 1's wording", with that wording given |
+| R-4 | F6: `Str:330`, `Meth:435` and `Meth:437` listed, each "no change, conditional on F5", with the wording otherwise |
+| R-5 | F6: `Meth:479` (1) and `Meth:427` each given as an explicit owner option: (A, recommended) a minimal narrowing, or (B) keeping it with the stated justification |
+| Finding-12 nit | F3: the dilation-level counterparts are named for hidden-sector relabelling and deep-sector enlargement only; alphabet change has none; the `Sub:292` application is stated |
