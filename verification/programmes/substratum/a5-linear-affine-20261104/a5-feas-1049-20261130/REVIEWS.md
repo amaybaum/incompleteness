@@ -2,7 +2,7 @@
 
 The full texts of the independent non-author model reviews of this unit, in the order delivered. For each review the message the reviewer returned to the coordinating session is given, followed, where the reviewer wrote a separate review file, by that file. A review is evidence of model review, not independent mathematical verification (§A.46 item 8).
 
-**Redactions (§A.42 item 4).** 7 local path references, each marked inline as "[local path redacted]".
+**Redactions (§A.42 item 4).** 7 local path references, each marked inline as "[local path redacted]", and 1 local git ref name, marked "[local ref name redacted]".
 
 **Normalizations.** 96 headings inside the reviews are rendered as bold labels. No other character of a delivered text is changed.
 
@@ -292,7 +292,7 @@ Delivered to the coordinating session at 2026-11-30 19:52 UTC.
 
 The review is in `[local path redacted]` (sha256 `674a6f775cd90cc43f58601f3cfe00e5d3c6f02e59be5009cbcb05e68e05aa29`). Every correction below is written there as exact old → new text. The file has no CR, no invisible characters, no local paths and no `---` rules.
 
-I read the branch only through `git fetch` and `git show FETCH_HEAD:<path>`. I created no refs and made no GitHub writes. The only non-standard refs in the checkout (`refs/tmp-ignore`, `refs/tmp/rel318-*`) predate this session.
+I read the branch only through `git fetch` and `git show FETCH_HEAD:<path>`. I created no refs and made no GitHub writes. The only non-standard refs in the checkout (`refs/tmp-ignore`, `[local ref name redacted]`) predate this session.
 
 Files reviewed:
 - `A5-DEPENDENCY-AUDIT.md`: blob `099d6fc2`, sha256 `95681aa7…`

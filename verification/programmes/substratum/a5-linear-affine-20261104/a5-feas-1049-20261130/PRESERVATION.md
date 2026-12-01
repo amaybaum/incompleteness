@@ -82,7 +82,7 @@ At `f44fcc751e6cc798c065918d9dd18e5c2ca60229`:
 
 | File | Accepted commit | SHA-256 |
 | --- | --- | --- |
-| A5-DEPENDENCY-AUDIT.md | `069ce5db0fd289c6397eccc6e28796731f8fe407` | `347c0725b2335c610ea07fcb85dad48f40d3d12a7189786ca361a0b933e16ee3` |
+| A5-DEPENDENCY-AUDIT.md | `069ce5db0fd289c6397eccc6e28796731f8fe407` | `347c0725b2335c610ea07fcb85dad48f40d3d12a7189786ca361a0b933e16ee3` at `f44fcc75`; `f2a37d03f245d448e035defc0f4287921aa5149c23acb3669e13e2be9a0da62f` as landed (see the note below the table) |
 | [A5-FEAS-PLAN.md][plan] | `47964c9d416f0c2e69fdc622dbd913fe4d121e43` | `7a25ee80fd35f1d604b0478fa212a9dfc9e58a4d478ee300b6fe819c5e30f998` |
 | A5-SELECTION-LIST.md | `8b9f93abc7d848b551ad1ec6f2ff1d16b88d65d6` | `80fc62d0f8bb111368dc7abcff50a38d8930754a467cf61d5c7b5834c830e8a9` |
 | A5-SELECTION-RESULT.md | `47964c9d416f0c2e69fdc622dbd913fe4d121e43` | `39d6c334d79146013a8d5069dc7c5bc33a24956ad18e54d670688528a693c8cf` |
@@ -116,6 +116,8 @@ At `f44fcc751e6cc798c065918d9dd18e5c2ca60229`:
 | x3.out | added in the landing commit (not present at `f44fcc75`) | `fec976518d604e4955bf70c14e3cfb7852783020d3e7ffca7fb2187505b8c535` |
 | s1_defchecks.py | added in the landing commit (not present at `f44fcc75`) | `1ada6206bc6d033fe402ad7ac8bfff9dfb138f28171c163799955c20baeb2968` |
 | s1_defchecks.out | added in the landing commit (not present at `f44fcc75`) | `0250453b165f4a91c4a71d297998aac2a248fe0ad1fadf4d875a4c0d20359075` |
+
+**Landing-commit wording change.** In A5-DEPENDENCY-AUDIT.md, two occurrences of "state-independent", describing the coupling graph in rows L4 and the finite-linear table, read "independent of the state" as landed. The release gate's withdrawn-claim check reserves "state-independent" for a withdrawn gravitational claim about T_Q, which the audit does not make. The meaning is unchanged. REVIEWS.md likewise redacts one local git ref name.
 
 **Review history** (verdicts as each reviewer wrote them):
 - **Dependency audit.** Review of the audit draft: "overall verdict ACCEPT-WITH-CORRECTIONS". Audit revision 1 at `fa42ac51` / `069ce5db`: "CONFIRM with two small record fixes".
