@@ -15,10 +15,14 @@ From the repository root:
 python3 verification/programmes/oi-qm/reconstruction/hbell-persistent-adjacency-914-20261202/hbell_pair_checks.py
 ```
 
-- The script runs in under two seconds and exits with status 0.
-- Its standard output is deterministic, with SHA-256 `e72f3010a14b150f19c9cc8d168c3416ef5abd65c559fc923702e6eb2347e2df`.
+- The script runs in about two seconds and exits with status 0.
+- Its standard output is deterministic, with SHA-256 `b8f61df27f70724c3a3603d3fdeb95828e5ac79a270f3982705ef8d8aa92ea30`.
 - Every `CHECK` line reads `PASS`, the line `CONTROLS K1-K5: all green` is printed, and the `VERDICT` lines are those quoted below.
-- Verdict lines are generated from the measured booleans. They are printed only when K1–K5 are green; otherwise the script prints `VERDICTS VOID`.
+- Verdict lines are generated from the measured booleans, and are printed only when all of the following hold:
+  - K1–K5 are green; otherwise the script prints `VERDICTS VOID (failed control)`.
+  - Every Q0 check (Q0a–Q0f) passes, and \(t_s\) exists; otherwise it prints `VERDICT unit INCONCLUSIVE at Q0`.
+  - Every checkpoint C1–C6, C10 and C11, and the two joint-record checks, pass; otherwise it prints `VERDICTS VOID (failed checkpoint: …)`.
+- The `VERDICT Q0` line is generated from the Q0a–Q0f results.
 
 ## Construction as executed
 
@@ -44,7 +48,7 @@ In outline, with exact values in the script output:
 
 **Faithfulness of the finite box [EC, C].**
 - The box is a finite site set (Main L370, the finite-\(V\) form).
-- Through \(t_s+k\), the windows' radius-\((t_s+k)\) graph balls lift injectively to \(\mathbb Z^3\): \(M=16>2(t_s+k)\), and the window offsets plus \(t_s+k\) stay below \(L_X/2-1\). They meet only initial data equal to the infinite designed line, which has no junction at the far side of the box.
+- Through \(t_s+k\), the windows' radius-\((t_s+k)\) graph balls lift injectively to \(\mathbb Z^3\): \(M=16>2(t_s+k)\), and the window offsets plus \(t_s+k\) stay below \(L_X/2-1\). They meet only initial data equal to the infinite designed line. The infinite line has no junction; the box's junction lies outside every window's cone.
 - By R1 the window records are therefore those of Q on \(\mathbb Z^3\).
 - A rerun on a \(160\times18\times18\) box gives byte-identical raw records (Q0f).
 
@@ -70,7 +74,7 @@ In outline, with exact values in the script output:
 
 | Control | Required result | Measured | Status |
 | --- | --- | --- | --- |
-| K1 screened CHSH control (R5 law through these records, scoring and functions) | \(S=2\), NS holds, D equality | \(S=2\); NS holds on both wings; no pointwise dependence; matched law | pass |
+| K1 screened CHSH control: R5's law run in Q. Wing B's setting operation is the identity for both \(y\); wing A's is the species exchange for \(x=1\). It uses the same windows, `score()` and analysis functions | \(S=2\), NS holds, D equality | \(S=2\) on scored Q records; NS holds on both wings; no pointwise dependence; matched law; every record valid; each post-setting state equals the designed state of the delivered species pair | pass |
 | K2 PR countercontrol | NS passes; step 5.4 EXCLUDED | NS holds; EXCLUDED by \(\lvert S\rvert=4>2\sqrt2\) | pass |
 | K3 lift countercontrol | Product lift accepted; a non-factorized lift alone decides nothing | Identity table with \(I\otimes I\): VERIFIED. With \(\mathrm{diag}(1,1,1,-1)\) alone (operator Schmidt rank 2): OPEN, not EXCLUDED | pass |
 | K4 pointwise-dependence countercontrol | Step 5.3 fails at each fixed \(h\); NS passes; D detects | 5.3 fails at \(h=0\) and \(h=1\); NS holds; D detects A on \(y\) | pass |
@@ -81,26 +85,25 @@ In outline, with exact values in the script output:
 
 | Checkpoint | Measured | Status |
 | --- | --- | --- |
-| C1 | (a) The R12 sources and `papers/Main.md` have identical blobs at the pin `0907679d` and at HEAD. (b) For every sum \(\Sigma\in[0,6(2^{16}-1)]\), changing one neighbour representative by \(\pm3\) changes \(\lfloor(\Sigma+1)/3\rfloor\) by 1 mod \(2^{16}\) (exhaustive), so every nearest-neighbour dependence occurs at every state and \(G_\varphi=G_\varphi^{\rm ref}\). (c) This Q agrees with UNIV-2's integer rule on the pair state for 12 ticks. (d) Every edge dependence is present on every state used | pass |
+| C1 | (a) The R12 sources and `papers/Main.md` have identical blobs at the pin `0907679d` and at HEAD. (b) For every sum \(\Sigma\in[0,6(2^{16}-1)]\), changing one neighbour representative by \(\pm3\) changes \(\lfloor(\Sigma+1)/3\rfloor\) by 1 mod \(2^{16}\) (exhaustive), so every nearest-neighbour dependence occurs at every state and \(G_\varphi=G_\varphi^{\rm ref}\). (c) This Q agrees with UNIV-2's integer rule on the pair state for 12 ticks. (d) Every edge dependence is present on every state used (computed). That the rule text reads no other site is by inspection of the formula | pass |
 | C2 | Law of the complete pre-setting state equal across the four setting pairs; K5 | pass |
 | C3 | Writes lie in the wing's own window on every pre-setting state; the read set is the window by construction; the windows are disjoint | pass |
 | C4 | \(d_{G_\varphi}(\text{setting A},R_B)=d_{G_\varphi}(\text{setting B},R_A)=10>6\) | pass |
-| C5 | Two eligible attempts per setting pair, every record kept with its raw fields; no invalid, missing-setting or lost record occurs | pass |
-| C6 | The eligibility function takes only the pre-\(t_s\) fields as its argument | pass |
-| C7 | Plan-level objects (\(U\), the form of \(P\), \(\mu\) as R5's fair bit, the observer cut, the candidate cuts) are fixed in `741597bf`, which precedes this execution. The implementation parameters (offset rule, species encoding, setting operations, \(k\), windows, box) are fixed in the script's parameter block, which no joint record reads. A separate commit preceding the joint-record computation was not made, because the execution instruction fixes a single commit | not met in its stated form |
-| C10 | D, step 5.3 and NS are separate functions and result fields; K4 | pass |
-| C11 | Integers mod \(2^{16}\), Fractions and \(\mathbb Q(\sqrt2)\) only; ranks by exact elimination | pass |
+| C5 | Two eligible attempts per setting pair, every record kept with its raw fields; no invalid, missing-setting or lost record occurs | pass, by construction (designed ideal cohort) |
+| C6 | The eligibility function takes only the pre-\(t_s\) fields as its argument | pass, by construction |
+| C7 | Plan-level objects (\(U\), the form of \(P\), \(\mu\) as R5's fair bit, the observer cut, the candidate cuts) are fixed in `741597bf`, which precedes this execution. The implementation parameters (offset rule, species encoding, setting operations, \(k\), windows, box) are fixed in the script's parameter block, which no joint record reads. No separate commit preceding the joint-record computation was made. The coordinating session's execution brief, which is not an owner decision, specified a single commit | not met in its stated form |
+| C10 | D, step 5.3 and NS are separate functions and result fields; measured by K4 (printed check) | pass |
+| C11 | Integers mod \(2^{16}\), Fractions and \(\mathbb Q(\sqrt2)\) only; ranks by exact elimination. The printed check covers integer state arrays and Fraction weights and laws | pass |
 
-C7 protects against a fitted table, gate, law or cut:
-- Comparison (2) depends only on \(U\), which the plan fixes.
-- Comparison (1)'s class follows from R2 and R3 for every choice that passes C2–C4.
-- The §5 verdicts concern the supplied law and are labelled conditional on it.
-
-The owner decides whether the missing preceding commit voids any of them.
+C7 protects against a fitted table, gate, law or cut. The independent result review judged C7 not met but harmless and not voiding: no verdict class depends on parameters chosen late.
+- Comparison (2) uses only \(U\).
+- SCREENED holds for any choice that passes C2–C4.
+- H1–H5 hold for any deterministic, screened, local supplied law.
+- Only the sign of \(S\) (\(-2\) against \(+2\)) depends on reading R-5.
 
 ## §4 questions, one line each
 
-- **Q0** — PASS [EC]. At \(o=5\) both species on both wings are defects of at most three sites on the line, with speed \(1/3\) and restored background through 30 ticks. The four species pairs superpose exactly (no interaction). \(t_s\) and \(k\) exist, and the settings satisfy R2 (ii). At \(o=1\) the \(\sigma=+1\) defect next to the reflection centre exceeds three sites at \(t=2\) and interacts with the central region.
+- **Q0** — PASS [EC]. At \(o=5\) both species on both wings are defects of at most three sites on the line, with speed \(1/3\) and restored background through 30 ticks. The four species pairs superpose exactly (no interaction). \(t_s\) and \(k\) exist, and the settings satisfy R2 (ii). At \(o=1\) the script prints: `wing A species +1 at t=2: defect support 4 sites (> 3); wing B species +1 at t=2: defect support 4 sites (> 3); species pair (+1,+1) not superposable at t=2`.
 - **E** — reported, not a gate:
   - (a) Graph distances 10 and 10. The wave-cone reach \(k/\sqrt3\) and the packet-cone reach \(k/3\) are both below 10, so the wings are screened in all three candidate metrics; the physical cone is not derived.
   - (b) \(G_\varphi^K=G_\varphi^{\rm ref}\), the nearest-neighbour graph, for \(K=\operatorname{supp}\mu\) [EC].
@@ -141,7 +144,7 @@ Response table [EC], with \(\Omega=(q_0,q_1,r_0,r_1)\) as a function of \(\lambd
 | H1 finite configuration sets, Cartesian composite | VERIFIED | \(\{\pm1\}\times\{\pm1\}\); the box is finite |
 | H2 conditioning time without outside correlations | VERIFIED conditional on \(c_1(\Psi)\); FAILED at the unconditioned \(t_s\) cut | Steps 2 and 5.2 output |
 | H3 causal independence (CHSH-round form) | VERIFIED | Step 3 |
-| H4 unistochastic evolution, one \(\mathcal C_\Psi\), configuration-basis readout | VERIFIED | W1, W2 (permutation unitaries) |
+| H4 unistochastic evolution, one \(\mathcal C_\Psi\), configuration-basis readout | VERIFIED | W2, the fixed-initial-configuration form (permutation unitaries); W1 is the rooted-family form |
 | H5 factorized setting operation | VERIFIED (exists with witness) | \(U_x\otimes V_y=X^x\otimes X^y\) |
 
    R8 and R11 are cited on these verified hypotheses. On W2, R11 gives \(\lvert S\rvert\le2\sqrt2\) for this representation, and the measured value is \(\lvert S\rvert=2\).
@@ -161,11 +164,11 @@ These outcomes are stated for Q, this pair, this schedule and this window. They 
 
 The plan text does not fix the items below; each records the reading taken.
 
-- **R-1 Launch offset.** The plan fixes "a common region of fixed width" without its value. The rule used is the first offset in \(\{1,5,9,13\}\) passing every Q0 clause, decided on reference orbits before any joint record. The most compact launch, \(o=1\), fails Q0.
+- **R-1 Launch offset.** The plan fixes "a common region of fixed width" without its value. The list \(\{1,5,9,13\}\) and the rule "first offset passing every Q0 clause" are the executor's. Q0 was decided on single-packet and unscored pair orbits, before any scored joint record. The most compact launch, \(o=1\), fails Q0.
 - **R-2 Mirror image.** Reflection about a parity-preserving centre \(c_X\equiv0\pmod4\). The reflected background is the left-moving W2 pattern, so one line carries both patterns, and the box has a converging junction at its far side, outside every window's cone (Q0c).
 - **R-3 Representative.** A finite periodic box, faithful for the windows by the cone condition and the rerun.
 - **R-4 Encoding of \(\sigma\).** The sign of the defect (two species).
-- **R-5 Settings.** Setting 1 exchanges species on each wing. R5's own control keeps wing B's outcome fixed. The executed law therefore has correlators \((1,-1,-1,1)\) and \(S=-2\), while K1 runs R5's law, \((1,1,-1,-1)\), \(S=2\).
+- **R-5 Settings.** Setting 1 exchanges species on each wing. R5's own control keeps wing B's outcome fixed. The executed law therefore has correlators \((1,-1,-1,1)\) and \(S=-2\). K1 runs R5's law in Q, with wing B's operation the identity for both settings: correlators \((1,1,-1,-1)\), \(S=2\).
 - **R-6 Window.** \(k=6\), one glider period.
 - **R-7 Setting tick.** The schedule is read as starting at \(t_p+1\), so that a cut strictly after preparation precedes the settings. Read from \(t_p\), the same rule gives \(t_s=0\), since the distances are already 10 at launch.
 - **R-8 D criterion.** D passes when either direction shows dependence; each direction is reported. K4 requires one-direction detection.
@@ -173,7 +176,7 @@ The plan text does not fix the items below; each records the reading taken.
 - **R-10 Configuration.** A wing configuration is its scored window; the setting is an index, not a configuration.
 - **R-11 Exclusion threshold.** EXCLUDED uses \(\lvert S\rvert>2\sqrt2\), independent of the sign convention.
 - **R-12 \(\sigma\) in \(\Psi\).** \(\sigma\) is taken as part of \(\Psi\) because the preparation records it, applying step 2's criterion for the background phase.
-- **R-13 C7.** The single-commit instruction leaves C7 not met in its stated form (above).
+- **R-13 C7.** C7 is not met in its stated form (above). The single commit followed the coordinating session's execution brief, not an owner decision.
 
 ## Scope
 

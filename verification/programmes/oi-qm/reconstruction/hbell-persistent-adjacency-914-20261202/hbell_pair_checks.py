@@ -12,7 +12,6 @@ Exit status 0 iff every control and checkpoint holds; verdict lines print only o
 """
 import hashlib
 import importlib.util
-import itertools
 import os
 import subprocess
 import sys
@@ -34,7 +33,7 @@ TP = 0                      # preparation cut t_p
 PAD = 1                     # wing windows: union of both species' defect supports, padded by PAD sites
 MU = {+1: Fr(1, 2), -1: Fr(1, 2)}            # preloaded bit sigma, fair (R5)
 PXY = {(x, y): Fr(1, 4) for x in (0, 1) for y in (0, 1)}   # settings supplied independently of sigma
-CUTS = ["t_p", "t_s"]       # candidate division cuts (plan §5 step 2)
+# candidate division cuts (plan §5 step 2): t_p and t_s
 # species: sigma = +1 flips the (+1,+1) pair at offsets (o, o+1) from CX; sigma = -1 flips the (-1,-1)
 # pair at (o+2, o+3). Wing A is the left (mirror) packet, wing B the right packet.
 # setting operation, both wings: setting 0 = identity; setting 1 = exchange of the two species'
@@ -414,7 +413,7 @@ def main():
 
     # ---------------- Q0: launch offset, localization, speed, non-interaction (reference orbits only)
     print("== Q0 well-posedness")
-    chosen, q0log = None, []
+    chosen = None
     for o in O_FAMILY:
         N = orbit(design(0, 0, o), TQ0)
         ok_o = True
@@ -425,18 +424,24 @@ def main():
                 x0 = None
                 for t in range(TQ0 + 1):
                     d = diffsites(st[t], N[t])
-                    good = 0 < len(d) <= 3 and all(r[1] == 0 and r[2] == 0 for r in d)
+                    why = []
+                    if not 0 < len(d) <= 3:
+                        why.append(f"defect support {len(d)} sites (> 3)")
+                    if not all(r[1] == 0 and r[2] == 0 for r in d):
+                        why.append("defect leaves the line")
                     near = [x for x in range(LX) if abs(offset(x, LX)) <= 32]
                     vals = np.concatenate([st[t][0][near, 0, 0], st[t][1][near, 0, 0]])
-                    good &= bool(np.all(((vals - c) % q <= 1) | ((vals - c) % q == q - 1)))
-                    if good and t % 3 == 0:
+                    if not bool(np.all(((vals - c) % q <= 1) | ((vals - c) % q == q - 1))):
+                        why.append("line value outside {-1,0,1}")
+                    if not why and t % 3 == 0:
                         xs = [offset(r[0], LX) for r in d]
                         trail = min(xs) if sgn > 0 else max(xs)
                         x0 = trail if t == 0 else x0
-                        good &= trail == x0 + sgn * (t // 3)
-                    if not good:
+                        if trail != x0 + sgn * (t // 3):
+                            why.append("speed differs from 1/3")
+                    if why:
                         ok_o = False
-                        info.append(f"wing {wing} species {sp:+d} fails at t={t}")
+                        info.append(f"wing {wing} species {sp:+d} at t={t}: {', '.join(why)}")
                         break
         for sl in (1, -1):
             for sr in (1, -1):
@@ -447,22 +452,23 @@ def main():
                     if not all(np.array_equal((J[t][i] - N[t][i]) % q,
                                               ((A[t][i] - N[t][i]) + (B[t][i] - N[t][i])) % q) for i in (0, 1)):
                         ok_o = False
-                        info.append(f"species ({sl:+d},{sr:+d}) interact at t={t}")
+                        info.append(f"species pair ({sl:+d},{sr:+d}) not superposable at t={t}")
                         break
-        q0log.append((o, ok_o, info[:3]))
-        print(f"  launch offset {o}: {'all Q0 clauses hold' if ok_o else 'fails: ' + '; '.join(info[:3])}")
+        print(f"  launch offset {o}: {'all Q0 clauses hold' if ok_o else 'fails: ' + '; '.join(info)}")
         if ok_o:
             chosen = o
             break
     check("Q0a a launch offset in the fixed family gives localized defects (<=3 sites, on the line, "
           "line values in {-1,0,1} within offset 32), speed 1/3, restored background, no interaction (all four species pairs)",
-          chosen is not None, f"offset {chosen}; launch region [CX-{chosen + 3}, CX+{chosen + 3}]")
+          chosen is not None,
+          f"offset {chosen}; launch region [CX-{chosen + 3}, CX+{chosen + 3}]" if chosen else "no offset passes")
     if chosen is None:
         return finish(None)
     o = chosen
 
     # ---------------- windows and t_s (reference single-wing orbits only)
-    T_ref = 40
+    TS_MAX = 20                 # t_s searched in [t_p + 1, TS_MAX)
+    T_ref = TS_MAX + K
     N = orbit(design(0, 0, o), T_ref)
     ref = {(w, sp): orbit(design(sp if w == "A" else 0, sp if w == "B" else 0, o), T_ref)
            for w in "AB" for sp in (1, -1)}
@@ -475,12 +481,14 @@ def main():
         return sorted((CX + u) % LX for u in range(lo, hi + 1))
 
     ts = None
-    for t in range(TP + 1, 20):
+    for t in range(TP + 1, TS_MAX):
         if setdist(window("A", t), window("B", t + K)) > K and setdist(window("B", t), window("A", t + K)) > K:
             ts = t
             break
     check("Q0b t_s exists under the plan §3 rule (first tick after t_p with both distances > k)",
           ts is not None, f"t_s = {ts}, k = {K}")
+    if ts is None:
+        return finish(None)
     TH = ts + K
     WS = {w: window(w, ts) for w in "AB"}
     WR = {w: window(w, TH) for w in "AB"}
@@ -547,39 +555,43 @@ def main():
           c4, f"{dAB} > {K}, {dBA} > {K}")
 
     # ---------------- joint records (first joint-record computation)
+    def joint(b_active):
+        """Joint records; b_active False gives wing B the identity for both settings (R5's law, K1)."""
+        ledger, post_ok, states_K, lam_hidden = [], True, [], {}
+        for sig in (1, -1):
+            orb = orbit(design(sig, sig, o), ts)
+            pre = orb[ts]
+            states_K += orb
+            lam = hashlib.sha256(pre[0].tobytes() + pre[1].tobytes()).hexdigest()[:16]
+            hidden = np.ones((LX, M, M), bool)
+            for x in WS["A"] + WS["B"]:
+                hidden[x, 0, 0] = False
+            lam_hidden[sig] = (pre[0][hidden].tobytes(), pre[1][hidden].tobytes())
+            a0, _ = score(PAT[("A", ts)], content(pre, WS["A"]))
+            b0, _ = score(PAT[("B", ts)], content(pre, WS["B"]))
+            a00, _ = score(PAT0["A"], content(orb[TP], window("A", TP)))
+            b00, _ = score(PAT0["B"], content(orb[TP], window("B", TP)))
+            for x, y in PXY:
+                pre_fields = {"prep_status": "prepared", "mismatch": False}
+                elig = eligibility(pre_fields)
+                s = apply(apply(pre, "A", x), "B", y if b_active else 0)
+                sa, sb = sig * (-1) ** x, sig * (-1) ** (y if b_active else 0)
+                refpost = orbit(design(sa, sb, o), ts)[ts]
+                post_ok &= all(np.array_equal(s[i], refpost[i]) for i in (0, 1))
+                for _ in range(K):
+                    s = step(s)
+                states_K.append(s)
+                rawA, rawB = content(s, WR["A"]), content(s, WR["B"])
+                a, va = score(PAT[("A", TH)], rawA)
+                b, vb = score(PAT[("B", TH)], rawB)
+                ledger.append(dict(id=f"s{sig:+d}x{x}y{y}", w=MU[sig] * PXY[(x, y)], eligible=elig, lam=lam,
+                                   sigma=sig, prep=sig, x=x, y=y, a0=(a0, b0), a00=(a00, b00),
+                                   recA=("A", x, ts, TH, rawA, va), recB=("B", y, ts, TH, rawB, vb),
+                                   a=a, b=b, valid=(va, vb), losses=0))
+        return ledger, post_ok, states_K, lam_hidden
+
     print("== joint records")
-    ledger, post_ok, states_K = [], True, []
-    lam_hidden = {}
-    for sig in (1, -1):
-        orb = orbit(design(sig, sig, o), ts)
-        pre = orb[ts]
-        states_K += orb
-        lam = hashlib.sha256(pre[0].tobytes() + pre[1].tobytes()).hexdigest()[:16]
-        hidden = np.ones((LX, M, M), bool)
-        for x in WS["A"] + WS["B"]:
-            hidden[x, 0, 0] = False
-        lam_hidden[sig] = (pre[0][hidden].tobytes(), pre[1][hidden].tobytes())
-        a0, _ = score(PAT[("A", ts)], content(pre, WS["A"]))
-        b0, _ = score(PAT[("B", ts)], content(pre, WS["B"]))
-        a00, _ = score(PAT0["A"], content(orb[TP], window("A", TP)))
-        b00, _ = score(PAT0["B"], content(orb[TP], window("B", TP)))
-        for x, y in PXY:
-            pre_fields = {"prep_status": "prepared", "mismatch": False}
-            elig = eligibility(pre_fields)
-            s = apply(apply(pre, "A", x), "B", y)
-            sa, sb = sig * (-1) ** x, sig * (-1) ** y
-            refpost = orbit(design(sa, sb, o), ts)[ts]
-            post_ok &= all(np.array_equal(s[i], refpost[i]) for i in (0, 1))
-            for _ in range(K):
-                s = step(s)
-            states_K.append(s)
-            rawA, rawB = content(s, WR["A"]), content(s, WR["B"])
-            a, va = score(PAT[("A", TH)], rawA)
-            b, vb = score(PAT[("B", TH)], rawB)
-            ledger.append(dict(id=f"s{sig:+d}x{x}y{y}", w=MU[sig] * PXY[(x, y)], eligible=elig, lam=lam,
-                               sigma=sig, prep=sig, x=x, y=y, a0=(a0, b0), a00=(a00, b00),
-                               recA=("A", x, ts, TH, rawA, va), recB=("B", y, ts, TH, rawB, vb),
-                               a=a, b=b, valid=(va, vb), losses=0))
+    ledger, post_ok, states_K, lam_hidden = joint(True)
     check("joint: each post-setting state equals the designed state of the delivered species pair at t_s",
           post_ok)
     check("joint: every scored record is valid (no invalid or multiple detection)",
@@ -596,7 +608,7 @@ def main():
     # E(b): G_phi^K on every state of the prepared class and along every orbit used
     eb = reading_set_on(states_K)
     check("E(b)/C1d G_phi^K equals the nearest-neighbour graph on every state used (both directions: "
-          "dependence present on each edge; rule text reads no other site)", eb)
+          "dependence present on each edge, computed; rule text reads no other site, by inspection)", eb)
 
     # robustness: a larger box gives the same raw records
     rob = robust(o, ts, WS, WR, ledger)
@@ -632,7 +644,13 @@ def main():
 
     # ---------------- controls K1-K5 (same functions)
     print("== controls")
-    ctl = controls()
+    L1, post1, _, _ = joint(False)
+    ctl = controls(L1, post1)
+    check("C10 D, step 5.3 and NS are separate functions and result fields (K4 measures it)", ctl["K4"])
+    check("C11 exact arithmetic: integer state arrays, Fraction weights and laws",
+          all(a.dtype == np.int64 for e in states_K for a in e)
+          and all(isinstance(e["w"], Fr) for e in ledger + L1)
+          and all(isinstance(p, Fr) for d in fam_s.values() for p in d.values()))
 
     measured = dict(o=o, ts=ts, TH=TH, dAB=dAB, dBA=dBA, dep=dep, ns=ns, fam_s=fam_s, cfg_s=cfg_s,
                     fam_p=fam_p, cfg_p=cfg_p, fam_psi=fam_psi, fam_avg=fam_avg, gen_ext=gen_ext,
@@ -682,21 +700,18 @@ def robust(o, ts, WS, WR, ledger):
     return ok
 
 
-def controls():
+def controls(L1, post1):
     res = {}
-    # K1: R5 preloaded-reference law (a = (-1)^x sigma, b = sigma) through these records and scoring
-    L1 = []
-    for sig in (1, -1):
-        for x, y in PXY:
-            a, b = (-1) ** x * sig, sig
-            L1.append(dict(w=MU[sig] * PXY[(x, y)], lam=sig, x=x, y=y, a=a, b=b, cfg=0,
-                           recA=("A", x, "port", IDX[a]), recB=("B", y, "port", IDX[b])))
-    f1 = family_from(L1, "cfg")
+    # K1: R5's preloaded-reference law run natively in Q (wing B's setting operation the identity for
+    # both settings), through the same windows, score() and analysis functions
+    f1 = family_from([dict(e, none=0) for e in L1], "none")
     S1, _ = chsh_of(f1, 0)
     d1, n1 = d_check(L1), ns_check(L1)
-    res["K1"] = check("K1 screened CHSH control: S = 2, NS holds, D equality, matched law",
-                      S1 == 2 and n1["A"] and n1["B"] and not any(d1.values()) and matched_law(L1),
-                      f"S = {S1}")
+    valid1 = all(e["valid"] == (True, True) for e in L1)
+    res["K1"] = check("K1 screened CHSH control (R5 law in Q, scored Q records): S = 2, NS holds, D equality, "
+                      "matched law, every record valid",
+                      S1 == 2 and n1["A"] and n1["B"] and not any(d1.values()) and matched_law(L1)
+                      and valid1 and post1, f"S = {S1}")
     # K2: PR law; NS passes; step 5.4 EXCLUDED
     L2 = []
     for x, y in PXY:
@@ -755,10 +770,19 @@ def finish(m):
     if not green:
         print("VERDICTS VOID (failed control)")
         return 1
+    q0 = [(n, ok) for n, ok in RESULTS if n.startswith("Q0")]
+    if not all(ok for _, ok in q0):
+        print("VERDICT unit INCONCLUSIVE at Q0 (" + ", ".join(n.split()[0] for n, ok in q0 if not ok) + ")")
+        return 1
+    cks = [(n, ok) for n, ok in RESULTS if n.startswith("C") or n.startswith("E(b)/C1d") or n.startswith("joint")]
+    if not all(ok for _, ok in cks):
+        print("VERDICTS VOID (failed checkpoint: " + ", ".join(n.split()[0] for n, ok in cks if not ok) + ")")
+        return 1
     led = m["ledger"]
     # ---- comparison (2): formation decided from the reading set (C1b, E(b))
     F = "FAIL" if (m["c1ok"] and m["eb"]) else "INCONCLUSIVE"
-    print(f"VERDICT Q0: PASS (offset {m['o']}, t_s = {m['ts']}, k = {K})")
+    print(f"VERDICT Q0: PASS ({', '.join(n.split()[0] for n, _ in q0)} all pass; offset {m['o']}, "
+          f"t_s = {m['ts']}, k = {K})")
     print(f"VERDICT F (comparison 2): {F} -- every G_phi^K of Q is the nearest-neighbour graph; "
           "no preparation-indexed edge exists")
     print("VERDICT comparison (2): " + ("REFUTED-AT-formation (no physical link reached); P, N, G, K6 NOT EVALUATED"
