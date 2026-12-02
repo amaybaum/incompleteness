@@ -14,9 +14,11 @@ Physical measurement sourcing is **NOT PASSED**.
 **Goal link (§A.47).** #1059 and the #914 lane named above. The unit decides one thing for one
 construction: when the existing exclusive one-token capture detector runs over repeated trials with its
 hidden dose stores carried over instead of freshly supplied, does the dynamics select an event law without a
-supplied hidden-state law? If it does, does that law depend on the preparation as the Born weights of the
-corresponding quantum preparation do? Does the same mechanism also give the complete successive record law
-over repeated and successive records? Stable frequencies alone do not answer these questions.
+supplied hidden-state law? If it does, is the event law dose-proportional with one setting-independent
+efficiency? On this family that is Born-matching, through the dose calibration H-DOSE and the fixture's
+energies, which supply the preparation dependence and the exponent. Does the same mechanism also give the
+successive record law to test depth 3? The unit tests dose-to-frequency transduction and selection. It
+does not test the origin of the Born weights, and stable frequencies alone do not answer its question.
 The unit also reports the first link of the chain that is unsupported. It names no expected outcome.
 
 [B]: https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94
@@ -56,9 +58,12 @@ The unit also reports the first link of the chain that is unsupported. It names 
 - **Asymptotic randomization of the linear rule.** Whether the native linear rule at T is diffusive, so
   that Cesàro limits from product laws are Haar, is planned in P8 (open PR #1675, not on `main`). This
   bears on (a) and (b) for the lattice. It has no preparation dependence, so it does not bear on (c).
-- **Noise selector.** The physical meaning of the P4 noise selector is BSM-2 (#1677, accepted INCONCLUSIVE
-  at `0ff052004e12f1bad4a488d3376da492124bf381`, off `main`, cited as provenance only). Its noise is a
-  supplied law.
+- **Noise selector.** That P4-type noise selects by a supplied law rests on BSM-1 K-LL, on `main`
+  ([REPORT l.30–95]([B]/verification/programmes/oi-qm/reconstruction/born-sel-measure-1059-20261130/REPORT.md#L30-L95)).
+  BSM-2 (#1677, accepted INCONCLUSIVE at `0ff052004e12f1bad4a488d3376da492124bf381`, off `main`) studied
+  its physical meaning and is cited as provenance only.
+- **Record formation.** RECFORM-1 (open PR #1662) was checked. It concerns nonequilibrium record formation
+  with the A3-READ unit, not a detector's event law over repeated trials, so it does not overlap.
 - **Detection–erasure unification** (#1733) and **H-Bell** (#1734) use supplied preparation laws and
   booked attempts. Neither carries hidden dose stores over repeated trials.
 - **Book §18.2.** It reads Born weights as the stationary statistics of a read-write cycle for an
@@ -84,31 +89,39 @@ order:
 
 | Candidate | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
-| Repeated capture with carried-over dose stores (chosen) | yes | yes (Arm A); one named hypothesis (Arm B) | yes | yes | yes |
+| Repeated capture with carried-over dose stores (chosen) | partly: the dose-to-frequency step and the record law; the preparation dependence itself is supplied by H-DOSE (§3.2) | yes (Arm A); one named hypothesis (Arm B) | yes | yes | yes |
 | Native preload for the \(R_{2^{16}}\) Q5 event | yes | yes | blocked at the source (#1711) | owned by the native preparation lane | already located |
 | Asymptotic randomization of the lattice rule (P8) | no | yes | open | duplicates #1675 | partly |
 | Noise selector P4 | no | supplied noise | done (BSM-2) | duplicates #1677 | yes |
 | Canonical law of a quadratic detector reservoir | yes | needs a new reservoir model | yes | yes | yes |
 
 The chosen candidate removes one supplied ingredient of #1732, the fresh counter stock for each slot. It
-then asks whether repetition alone fixes the event law. The quadratic-reservoir candidate is the natural
-successor if this unit ends NOT-SELECTED, and it is not planned here.
+then asks whether repetition alone fixes the event law. Through H-DOSE the preparation dependence and the
+exponent enter as inputs, so the unit tests the transduction of dose to event frequency, selection, and
+the successive record law. It does not test the origin of the Born weights. The quadratic-reservoir
+candidate addresses that origin more directly. It is the natural successor if this unit ends NOT-SELECTED,
+and it is not planned here.
 
 ## 3. Question and construction
 
 ### 3.1 Question
 
-At each setting \(s\) of a preregistered family, consider the existing two-port capture detector run over
-repeated slots under one reversible slot map, with no supplied law on its hidden fields:
+At each setting \(s\) of a preregistered family, the existing two-port capture detector runs over repeated
+slots under one reversible global map, with no supplied law on its hidden fields. The questions:
 
-- (a) does the dynamics select an event law?
-- (b) is that law independent of the initial hidden state, and so of every initial hidden law?
-- (c) does it equal the Born weights of the corresponding single-quantum preparation, with one
-  setting-independent efficiency?
-- (d) is it consistent with the observer's coarse-graining, including independence of the setting
-  history?
-- (e) does the same mechanism also give the complete successive record law: repeated reads and successive
-  trials, as joint and conditional laws?
+- (a) does every initial hidden state reach a limit cycle, without a law on the hidden state being
+  supplied?
+- (b) do all limit cycles reached give one outcome law, independent of the initial hidden state and so of
+  every initial hidden law?
+- (c) is the event law dose-proportional with one setting-independent efficiency? On this family that is
+  Born-matching through H-DOSE and the fixture's energies.
+- (d) is the event law independent of the setting history?
+- (e) to test depth 3, does the same mechanism give the successive record law, as joint and conditional
+  laws over successive slots?
+
+Preparation dependence and the exponent are supplied by H-DOSE and the fixture (§3.2, §3.3). The unit
+tests dose-to-frequency transduction by the exclusive capture, and selection. It does not test the origin
+of the Born weights.
 
 ### 3.2 Construction (fixed)
 
@@ -134,26 +147,37 @@ repeated slots under one reversible slot map, with no supplied law on its hidden
   token from the source into store \(i\) also subtracts the trigger dose 8 from \(x_i\). The reverse
   exchange adds 8. The motivation, stated before any result, is that the dose counter books absorbed energy
   and a capture consumes the trigger dose. This is the smallest finite instance of Book §18.2's write into
-  the hidden sector. H-BACK is not adopted. CK-1 checks that it preserves bijectivity and the slot-1
-  results.
-- **Renewal, named conditional hypothesis H-RENEW (both arms).** Each slot receives a fresh source token,
-  empty stores and funded latch and read pairs, by reversible exchange with a supplied stock. Earlier
-  records move to a retained archive. H-RENEW supplies resources, not a law on \(x_i\) or \(q\). It is the
-  renewal obligation that #1732 left open, and it is carried into every conclusion.
+  the hidden sector. H-BACK is not adopted.
+
+  Under H-BACK the next \(h\) depends on the capture, and H-RENEW moves the capture's record into the
+  archive. The induced map on \(h\) alone therefore need not be injective. The global map on \(h\), the
+  archive and the stock remains a bijection (C-PERM).
+- **Renewal, named conditional hypothesis H-RENEW (both arms).**
+  - Each slot exchanges the used token, stores, latch and read pairs reversibly for fresh ones from a
+    supplied stock in a known state. The used records move to a retained archive.
+  - The stock's fresh known state is a supplied low-entropy resource. It is the entropy sink that lets the
+    map on \(h\) contract while the global map stays reversible. It is carried as such in every conclusion.
+  - H-RENEW supplies no law on \(x_i\) or \(q\). It is the renewal obligation that #1732 left open.
 - **Dose calibration H-DOSE.** This is the #1732 calibration (counter dose proportional to port energy),
-  carried as a conditional input. Through it the quadratic exponent enters as the fixture's energy. This
-  unit does not derive the exponent. Control C-EXP checks that the comparison in (c) is sensitive to it.
-- **Sector.** Ready and delivered: \(u_i=1\), all read deliveries succeed. The \(\{0,1,\bot\}\) ledger of
-  #1732 is kept in the formulas. Departures from the sector are not scored.
-- **Observer interface.** As in #1732. The settings, slot identities and the \(W_i,R_i\) records are
-  accessible. The counters and \(q\) are hidden. Disclosing either changes the interface (#1732 plan l.23).
+  carried as a conditional input.
+  - Each counter advances \(4e_i\) per slot in \(\mathbb Z/32\), so its threshold crossings occur with
+    frequency \(e_i/8\) on every orbit.
+  - On this family \(e_i/8=P_i\) (§3.3), so H-DOSE together with the fixture's energies carries in both the
+    preparation dependence of the arming frequencies and the quadratic exponent.
+  - The unit derives neither. CK-1's C-EXP establishes this on each arm's own map.
+- **Sector.** Ready and delivered: \(u_i=1\), and all read deliveries succeed. The \(\{0,1,\bot\}\) ledger
+  of #1732 is kept in the formulas. Departures from the sector are not scored.
+- **Observer interface.** As in #1732. The settings, the slot identities, the \(W_i,R_i\) records and the
+  archived records of earlier slots are accessible. The counters and \(q\) are hidden. The archive carries
+  information about the initial \(h\), and the conditional laws in (d) and (e) are taken given it.
+  Disclosing a counter or \(q\) changes the interface (#1732 plan l.23).
 
 ### 3.3 Settings and Born targets, fixed now
 
 The targets come from the quantum description of a single quantum in the same balanced Mach–Zehnder
-arrangement, computed with that arrangement's linear amplitude map: \(P_0=|1+e^{-i\phi}|^2/4\), with the
-single-aperture case giving \(1/2\) amplitude-squared to the reject mode. No quantity of the mechanism
-enters them. The doses are \(e=8E/E_*\). They are integers on this family.
+arrangement, computed with that arrangement's linear amplitude map: \(P_0=|1+e^{-i\phi}|^2/4\). In the
+single-aperture case the reject mode receives \(1/2\) in amplitude squared. No quantity of the mechanism
+enters the targets. The doses are \(e=8E/E_*\). They are integers on this family.
 
 | Setting | \(\phi\) or aperture | Doses \((e_0,e_1)\) | Born target \((P_0,P_1,P_{\rm loss})\) | Role |
 | --- | --- | --- | --- | --- |
@@ -165,84 +189,132 @@ enters them. The doses are \(e=8E/E_*\). They are integers on this family.
 | S6 | \(0\) | (8,0) | (1, 0, 0) | deterministic control |
 | S7 | left aperture only | (2,2), reject 4 | (1/4, 1/4, 1/2) | loss hold-out |
 
-The equality of these targets with the fixture's energy fractions is the classical–quantum correspondence
-of linear wave optics. It is evidence of nothing here. The question is whether the event law follows the
-dose.
+These targets equal the fixture's energy fractions by the classical–quantum correspondence of linear wave
+optics, and through H-DOSE they equal the dose fractions \(e_i/8\). A match of the event law to them shows
+dose-to-frequency transduction. It does not show that Born weights arise.
 
-**Mixed schedules for (d2):** constant S1; constant S2; and S1, S2 alternating by slot.
+**Mixed schedules for (d2):** constant S1; constant S2; and S1, S2 alternating by slot. The alternating
+schedule is enumerated through its two-slot map, which makes eight maps per arm.
 
 **Continuum hold-out, used only in node N4:** \(\phi_H=1\) rad.
 
 ## 4. Criteria and decision rule (preregistered; no expected values)
 
-Let \(M_s\) be the slot map on the hidden state \(h=(x_0,x_1,q)\) at the slot boundary, under setting
-\(s\) and H-RENEW. Let \(o_j(h)\in\{0,1,\varnothing\}\) be the slot-\(j\) outcome (capture at port 0, at
-port 1, or none). \(M_s\) is a permutation of a finite set (C-PERM), so every orbit is periodic, and the
-slot frequency vector \(f_s(h)\) along the orbit of \(h\) exists.
+**Maps.**
 
-- **(a) Existence without supply.** For every \(h\), the Cesàro law of outcomes along its orbit exists.
-  This holds automatically on a finite carrier. What (a) adds is that no law on \(h\) is supplied: every
-  cell quantifies over all \(h\in\mathbb Z_{32}^2\times\mathbb Z_2\). A cell that uses a law on \(h\)
-  belongs to N5 and cannot count for (a).
-- **(b) Robustness.** \(f_s(h)\) is the same for every \(h\). Equivalently, every invariant law of
-  \(M_s\), and every initial law in the Cesàro sense, gives one outcome law (R1). (b) fails at \(s\) if two
-  orbits give different \(f_s\). Fine-grained convergence is never claimed (C-FINE).
-- **(c) Born preparation dependence.**
-  - (c1), frequency level: there is one \(\eta\in(0,1]\), the same for S1–S7 within the arm, such that the
-    per-incident outcome law at every setting equals \((\eta P_0,\eta P_1,1-\eta(P_0+P_1))\), exactly.
+- \(G_s\) is the global slot map on \((h,A,K)\) under setting \(s\): the hidden state
+  \(h=(x_0,x_1,q)\) at the slot boundary, the archive \(A\) and the renewal stock \(K\). It is a bijection
+  (C-PERM).
+- Because the stock enters in a known state, the next \(h\) is a function of \(h\) and \(s\) alone. Call
+  that function \(M_s\). It need not be injective.
+- Its eventual image \(\Omega_s=\bigcap_n M_s^n(H)\) is the set of states on limit cycles. \(M_s\) is a
+  bijection on \(\Omega_s\), the eventual-image structure of [Main l.62]([B]/papers/Main.md#L62).
+- Every \(h\) reaches a limit cycle after a finite transient.
+
+**Outcomes.** Let \(o_j(h)\in\{0,1,\varnothing\}\) be the outcome in slot \(j\): capture at port 0, at
+port 1, or none. Let \(f_s(h)\) be the outcome frequency vector on the limit cycle reached from \(h\).
+Transients are allowed and do not enter \(f_s\).
+
+**Two meanings of selection, fixed now.**
+
+- **Arm A.** If C-PERM finds \(M_s\) bijective, then \(\Omega_s=H\), and selection means the same
+  frequencies on every orbit.
+  - C-INV decides the invariants first. For S1–S6, \(e_0+e_1=8\), so each slot advances
+    \(x_0+x_1\) by \(32\equiv0\). The sum \(x_0+x_1 \bmod 32\) is therefore invariant, giving at least 32
+    invariant classes. S7's invariant is found the same way.
+  - Arm A therefore restates #1732's recurrence negative in the carried-over setting. It serves as a cheap
+    baseline.
+- **Arm B.** Selection means one limit-cycle law reached from every \(h\): every limit cycle in
+  \(\Omega_s\) gives the same \(f_s\).
+  - This is consistent with Main l.459. The global map \(G_s\) stays reversible, and the distance between
+    two initial ensembles is preserved on \((h,A,K)\). What contracts is the \(h\)-marginal, and the
+    distance moves into the archive.
+  - The supplied fresh stock of H-RENEW is the entropy sink that makes this possible. Any Arm B selection
+    is conditional on it.
+
+**Criteria.**
+
+- **(a) Existence without supply.** Every \(h\) reaches a limit cycle. This holds automatically on a
+  finite carrier. What (a) adds is that no law on \(h\) is supplied: every cell quantifies over all
+  \(h\in\mathbb Z_{32}^2\times\mathbb Z_2\). A cell that uses a law on \(h\) belongs to N5 and cannot
+  count for (a).
+- **(b) Robustness.** \(f_s(h)\) is the same for every \(h\). Then every invariant law of \(M_s\), all of
+  which are supported on \(\Omega_s\), gives one outcome law, as does every initial law in the Cesàro sense
+  (R1 on \(\Omega_s\)). (b) fails at \(s\) if two limit cycles reached give different \(f_s\).
+  Fine-grained convergence of laws on \((h,A,K)\) is never claimed (C-FINE).
+- **(c) Dose-proportional event law (Born-matching via H-DOSE and the fixture's energies).**
+  - (c1): there is one \(\eta\in(0,1]\), the same for S1–S7 within the arm, such that the per-incident
+    outcome law at every setting equals \((\eta P_0,\eta P_1,1-\eta(P_0+P_1))\) exactly, with
+    \(P_i=e_i/8\).
   - Efficiencies that differ by setting, and conditioning on capture, are reported but do not satisfy
     (c1).
 - **(d) Coarse-graining consistency.**
-  - (d1): the outcome law at each setting is a function of the accessible fields alone. At a matched
-    accessible record, report whether a hidden counter or priority value changes the next write (the
-    C1 test of #1732). A dependence on hidden fields is allowed only if it averages out under (b), and
-    the result says which.
-  - (d2): under the mixed schedule, the per-setting frequencies equal those at constant setting, so the
-    setting history leaves no trace in the event law.
-- **(e) Complete successive record law, decided separately from (c).** The same mechanism, with no added
-  ingredient, must also give the joint and conditional laws over sequences of records.
-  - (e1), repeated read: within a slot, the joint law of the two reads \((W_i,R_i)\) of the same latch
-    is the repeatable-measurement law. The second read equals the first on every captured slot.
-  - (e2), successive independent preparations: for every orbit, the orbit-stationary joint law of
-    \((o_{j+1},\dots,o_{j+n})\) at constant setting equals the \(n\)-fold product of the (c1) law, for
-    \(n\le3\) (fixed now as the declared observer record capacity). Equivalently, every conditional law
-    of \(o_{j+1}\) given the last one or two outcomes equals the (c1) law. The same holds per setting
-    along the mixed schedule, with the product taken over the scheduled settings.
-  - Reported, not scored: the smallest record depth \(J\), if any, at which \(o_{j+1}\) is a function of
-    the full record \(R_J\) for every \(h\) (record predictability).
+  - (d1), reported check, not discriminating: at a matched accessible record (archive included), state
+    whether a hidden counter or priority value changes the next write (#1732's C1 test). State whether the
+    archive identifies the initial \(h\), and from what depth.
+  - (d2), discriminating: under the mixed schedule, the per-setting frequencies on every limit cycle equal
+    those at constant setting.
+- **(e) Successive record law to test depth 3, decided separately from (c).** The same \(M_s\) with
+  nothing added.
+  - (e1), reported check reusing #1731/#1732's hold, not discriminating: within a slot the two reads
+    \((W_i,R_i)\) of one latch agree on every captured slot.
+  - (e2), discriminating, test depth \(n\le3\) (fixed now):
+    - On every limit cycle, the cycle-stationary joint law of \((o_{j+1},\dots,o_{j+n})\) at constant
+      setting equals the \(n\)-fold product of the (c1) law.
+    - Equivalently, every conditional law of \(o_{j+1}\) given the last one or two archived outcomes
+      equals the (c1) law.
+    - Along the mixed schedule the same holds per setting, with the product taken over the scheduled
+      settings.
+  - Beyond-window structure, reported: the smallest depth \(J\), if any, at which \(o_{j+1}\) is a function
+    of the archived record of the last \(J\) slots on every limit cycle.
+  - On a finite carrier every limit-cycle record sequence is periodic. Whenever both ports occur, the
+    complete successive record law therefore fails beyond some depth. (e2) decides only depth 3, and the
+    result states that the complete law fails beyond the reported depth.
 
-  Stable frequencies with the Born marginals satisfy (c1) and can still fail (e). Control C-SEQ checks
-  that (e) can fail independently of (c1).
+  Stable frequencies with the target marginals satisfy (c1) and can still fail (e2). C-SEQ checks that
+  (e2) can fail independently of (c1).
 
 **First-match label, per arm.** Arms are labelled separately and never combined.
 
 1. **VOID**: a control in §5 fails or is vacuous.
 2. **NOT-SELECTED**: (b) is decided false at some setting. N5 then runs and reports a separate
    supplied-law sublabel.
-3. **SELECTED-NON-BORN**: (b) is decided true at every setting, and (c1) is decided false.
-4. **BORN-FREQUENCY-ONLY**: (a), (b) and (c1) hold at every setting, and (d) or (e) is decided false.
-   The result states which sub-criterion fails: (d1), (d2), (e1) or (e2).
-5. **SELECTED-BORN (conditional)**: (a)–(e) all hold, and node N4 does not contradict it. This is at most
-   class C, conditional on H-RENEW, H-DOSE, the supplied fixture and, for Arm B, H-BACK.
+3. **SELECTED-NOT-PROPORTIONAL**: (b) is decided true at every setting, and (c1) is decided false.
+4. **DOSE-PROPORTIONAL FREQUENCY ONLY**: (a), (b) and (c1) hold at every setting, and (d2) or (e2) is
+   decided false. The result states which.
+5. **DOSE-PROPORTIONAL TO DEPTH 3 (conditional; Born-matching via H-DOSE and the fixture's energies)**:
+   (a), (b), (c1), (d2) and (e2) hold, and N4 under its rule does not replace the label. This is at most
+   class C, conditional on H-RENEW (including its supplied low-entropy stock), H-DOSE, the supplied
+   fixture and, for Arm B, H-BACK. The complete successive record law beyond depth 3 is not claimed.
 6. **INCONCLUSIVE**: otherwise.
 
-Decided cell-level negatives are reported under every label. The verdict text is generated from the cell
-table by this rule.
+Decided cell-level negatives, and the reported checks (d1), (e1) and \(J\), appear under every label. The
+verdict text is generated from the cell table by this rule.
+
+**Result header, fixed now.** "Preparation dependence and exponent supplied by H-DOSE and the fixture; the
+unit tests dose-to-frequency transduction and selection only. Physical measurement sourcing NOT PASSED."
 
 **N5 sublabels (supplied law, never selection).** Under H-MIX, each slot starts from a fresh draw of
-\(h\) from the counting law on \(\mathbb Z_{32}^2\times\mathbb Z_2\) (posit (iv) applied to the detector
-register; the refresh is supplied).
+\(h\) from the counting law on \(\mathbb Z_{32}^2\times\mathbb Z_2\). This is posit (iv) applied to the
+detector register, and the refresh is supplied.
 
-- SUPPLIED-BORN: (c1), (d) and (e) hold.
-- SUPPLIED-NON-BORN: otherwise.
+- SUPPLIED-PROPORTIONAL: (c1), (d2) and (e2) hold.
+- SUPPLIED-NOT-PROPORTIONAL: otherwise.
 
-These sublabels tell whether the maximal-entropy posit, applied to this detector, would supply Born
-weights. They do not bear on (a) or (b).
+These sublabels say whether the maximal-entropy posit, applied to this detector, would give a
+dose-proportional record law. They do not bear on (a) or (b).
 
-**Skepticism (§A.31).** Node N4 runs only after a favourable finite label, 4 or 5. Doses are real,
-\(x_i\in\mathbb R/32\mathbb Z\), and \(\phi_H\) is the hold-out. N4 uses unique ergodicity and
-rotation-coding results where their hypotheses hold (R5). A finite-model label that N4 contradicts is
-replaced by N4's label, and both are reported.
+**N4 rule (skepticism, §A.31).** N4 runs only after finite label 4 or 5.
+
+- The continuum model has real doses, \(x_i\in\mathbb R/32\mathbb Z\), and \(\phi_H\) as the hold-out.
+  N4 applies the same criteria and first-match rule to it, using R5 where its hypotheses hold.
+- **Tie-break.** The arm's reported label is the lower-numbered of the finite and N4 labels. If N4 returns
+  INCONCLUSIVE, the finite label stands, qualified "finite model only". Both labels are reported.
+- Where N4's outcome sequence is the coding of an irrational circle rotation by two intervals, the
+  Morse–Hedlund bound applies: at most \(n+1\) factors of length \(n\), against the \(2^n\) needed for an
+  independent two-symbol sequence with both symbols at positive frequency. In that case (e2) fails at
+  \(n=2\) whenever both ports occur. Where the coding is not of that form, the factor count is computed
+  directly.
 
 ## 5. Reused results and controls
 
@@ -250,28 +322,30 @@ replaced by N4's label, and both are reported.
 
 | ID | Result | Hypotheses and how they are met |
 | --- | --- | --- |
-| R1 | `invariance_does_not_select`, `orbit_invariant_unique`, `ensembleDetermined_of_transitive` [K] | A finite permutation: \(M_s\) under C-PERM. Invariant laws are mixtures of cycle-uniform laws. |
+| R1 | `invariance_does_not_select`, `orbit_invariant_unique`, `ensembleDetermined_of_transitive` [K] | A finite permutation: \(M_s\) restricted to \(\Omega_s\), where it is a bijection. Invariant laws are mixtures of the cycle-uniform laws on \(\Omega_s\). |
 | R2 | #1732 contact-order formula, slot-1 table, exclusivity and hold | One token and empty stores per slot (restored by H-RENEW). The no-wrap clause holds only in slot 1, so after slot 1 only the gate, exclusivity and permutation parts are reused, and the timing is re-derived. |
 | R3 | #1731 energy-blind projection | Arming by threshold alone. Used only as control C-REP. |
 | R4 | Fixture energies | Both apertures open and marker disengaged, or the single-aperture row. The delay is supplied. |
-| R5 | [O] Weyl equidistribution; Oxtoby's unique-ergodicity theorem; Kronecker's theorem on orbit closures of torus rotations; coding of a rotation by an interval (Sturmian words, Morse–Hedlund) | A continuous map on a compact metric space. Rotation vectors are checked for rational dependence. For indicator observables the boundary must be Haar-null. N4 only. Each statement is read at its source before use (Step 4). |
+| R5 | [O] Weyl equidistribution; Oxtoby's unique-ergodicity theorem; Kronecker's theorem on orbit closures of torus rotations; coding of a rotation by intervals (Sturmian words, Morse–Hedlund) | A continuous map on a compact metric space. Rotation vectors are checked for rational dependence. For indicator observables the boundary must be Haar-null. N4 only. Each statement is read at its source before use (Step 4). |
 | R6 | [O] Semiclassical photodetection (Lamb–Scully); single-photon anticorrelation (Grangier–Roger–Aspect); threshold-detection models of classical random fields (Khrennikov); the subquantum H-theorem (Valentini) | Comparison literature only, read before closure (Step 4). None is imported as a premise. Each mechanism's supplied ingredients are recorded against this construction's. |
-| R7 | BSM-1 K-LL | A template for CC-NOISE only. |
+| R7 | BSM-1 K-LL ([REPORT l.30–95]([B]/verification/programmes/oi-qm/reconstruction/born-sel-measure-1059-20261130/REPORT.md#L30-L95), on `main`) | Supports "P4-type noise selects by a supplied law". A template for CC-NOISE only. |
 
 ### 5.2 Controls, each able to fail
+
+All controls run at CK-1, on each arm's own maps, before any (b), (c1), (d2) or (e2) cell.
 
 | ID | Control | Fails if |
 | --- | --- | --- |
 | C-REP | Re-derive #1732's four-row slot-1 winner table and the tied-train alternation from the stated rule. Re-derive #1731's equal projection for energy-blind gates. | Any row or statement differs from the record. |
-| C-PERM | \(M_s\) is a bijection under H-RENEW for Arm A, and under H-RENEW and H-BACK for Arm B. Consumed renewal stock is booked. | It is not injective, or the stock is unbooked. |
-| C-PRES | Arm B leaves the slot-1 outcome of every \(h\) as in Arm A, since the back-action acts after capture. | Some slot-1 outcome changes. |
-| C-INV | Before any (b) cell, list the invariants of \(M_s\) found (for example, combinations of counters preserved by the slot increments). Each (b) cell states how it treats them. | A (b) cell ignores a listed invariant. |
-| C-FINE | Total-variation distance between two initial laws is preserved by \(M_s\). No cell claims fine-grained convergence. | A cell claims it. |
-| C-DET | S6 must give \(P_1=0\). Its efficiency enters the common \(\eta\). | A port-1 capture occurs at S6. |
-| CC-SUP | Countercontrol. Construct a supplied law on \(h\) that reproduces the S1–S7 targets: tailored per setting, and setting-independent if one exists. The rule must label it SUPPLIED-BORN in N5, never SELECTED-BORN. | The generator labels a supplied law as selected, or (a) cannot tell it from a selected one. |
+| C-PERM | \(G_s\) is a bijection on \((h,A,K)\), with archive and consumed stock booked, for Arm A, and for Arm B with H-BACK. Report whether \(M_s\) is injective and the size of \(\Omega_s\) at every map. | \(G_s\) is not injective, or the archive or the stock is unbooked. Non-injectivity of \(M_s\) is a reported fact, not a failure. |
+| C-PRES | Arm B gives every \(h\) the same slot-1 outcome as Arm A, since the back-action acts after capture. | Some slot-1 outcome changes. |
+| C-INV | List the invariants of \(M_s\) on \(\Omega_s\) found, starting with \(x_0+x_1 \bmod 32\) for Arm A at S1–S6. Each (b) cell states how it treats them. | A (b) cell ignores a listed invariant. |
+| C-FINE | The total-variation distance between two initial laws on \((h,A,K)\) is preserved by \(G_s\). No cell claims fine-grained convergence. A contraction of the \(h\)-marginal is reported together with the distance it moves into \(A\). | A cell claims fine-grained convergence, or reports a contraction of the \(h\)-marginal without the archive account. |
+| C-DET | S6 gives \(P_1=0\). Its efficiency enters the common \(\eta\). | A port-1 capture occurs at S6. |
+| C-EXP | On each arm's own \(M_s\), compute the event law at doses (6,2) and (7,1) once. Compare it with two target tables: energy-proportional doses, giving targets \((3/4,1/4)\) and \((7/8,1/8)\), and amplitude-proportional doses, giving targets \((9/10,1/10)\) and \((49/50,1/50)\). The result records that the arming frequencies are fixed by the doses on every orbit, so the preparation dependence and the exponent come from the dose map. | (c1) reports a match against both target tables, which would show that the comparison does not read the computed law. |
+| CC-SUP | Countercontrol on each arm's own maps. Construct a supplied law on \(h\) that reproduces the S1–S7 targets: tailored per setting, and setting-independent if one exists. The generator must label it SUPPLIED-PROPORTIONAL, never label 5. | The generator labels a supplied law as selected, or (a) cannot tell it from a selected one. |
 | CC-NOISE | Countercontrol. An i.i.d. refresh of \(q\) or \(x_i\) (K-LL template) is labelled supplied. | It counts toward (a). |
-| C-EXP | Under CC-SUP's setting-independent law if one exists, otherwise under N5's counting law, recompute S2 and S4 with amplitude-proportional doses in the N4 continuum form. The (c1) comparison must separate the two dose maps. | The comparison cannot separate them, so (c1) is vacuous. |
-| C-SEQ | Apply the (e2) comparison to two known sequences. First, #1732's tied-train alternating mixture, which has fair one-slot marginals at S1. Second, any orbit found with the (c1) marginals. The first must fail (e2), with the recorded distance \(1-2^{1-N}\) on its winner projection. Applied to the independent product law itself, (e2) must pass. | The alternating mixture passes (e2), or the product law fails it. In either case (e) does not separate the record law from the marginals and is vacuous. |
+| C-SEQ | Apply the (e2) comparison to two known record laws. (i) #1732's tied-train alternating mixture, which has fair one-slot marginals at S1: it must fail (e2), with the recorded distance \(1-2^{1-N}\) on its winner projection. (ii) The independent product of the S1 law: it must pass. | (i) passes (e2), or (ii) fails it. Either makes (e2) vacuous. |
 | C-TGT | The §3.3 target table is committed at CK-0 before any mechanism cell. | Any target is computed after, or from, a mechanism quantity. |
 
 ## 6. Procedure, checkpoints, outcome reporting and review
@@ -280,20 +354,23 @@ replaced by N4's label, and both are reported.
 
 - **N0 (CK-0).** Commit the §3.3 targets and settings unchanged, quote #1732's rule text, and audit its
   determinacy on wrapped values.
-- **N1 (CK-1).** Run the controls C-REP, C-PERM, C-PRES, C-INV, C-FINE, C-SEQ and C-TGT.
-- **N2 (CK-2).** Arm A cells (a)–(e) at S1–S7 and the mixed schedules.
-- **N3 (CK-3).** Arm B, the same cells.
-- **N4.** Skepticism node: continuum and \(\phi_H\). Only after label 4 or 5.
-- **N5 (CK-4).** Supplied-law branch with CC-SUP, CC-NOISE and C-EXP. Only after label 2 or 4.
-- **RESULT.** The verdict is generated by §4.
+- **N1 (CK-1).** All §5.2 controls on each arm's own maps: C-REP, C-PERM, C-PRES, C-INV, C-FINE, C-DET,
+  C-EXP, CC-SUP, CC-NOISE, C-SEQ and C-TGT.
+- **N2 (CK-2).** Arm A cells (a)–(e) at S1–S7 and the mixed schedules. Arm A is the cheap baseline.
+- **N3 (CK-3).** Arm B, the same cells, with \(\Omega_s\), the transients and the archive account.
+- **N4.** Continuum rule of §4. Only after finite label 4 or 5.
+- **N5 (CK-4).** Supplied-law branch with its sublabels. Only after label 2 or 4.
+- **RESULT.** The verdict is generated by §4, under the fixed header.
 
-Verification is hand-checkable modular arithmetic, with one optional deterministic integer enumeration at
-most \(2\times7\times2048\) states. If used, the enumeration is listed in the execution request for its own
-approval, run locally (§A.40), and committed with its command and expected output (§A.42 item 1).
+**Verification.** Exhaustive enumeration of every map is mandatory: at most \(2\times8\times2048\) states
+(two arms; seven settings and the two-slot alternating map), integer arithmetic, deterministic. Hand
+derivations accompany it where available. The enumeration is listed in the execution request for approval,
+run locally (§A.40), and committed with its command and expected output (§A.42 item 1).
 
-**Productivity test, fixed now (§A.31).** The unit is a gem if it yields a fact stronger than "the
-dynamics is a permutation": for example, an identified invariant that blocks selection, or an exact
-frequency or record-level law at the hold-outs. Otherwise it is recorded as coherence only.
+**Productivity test, fixed now (§A.31).** The unit is a gem if it yields a fact stronger than "the global
+dynamics is a permutation": for example, an identified invariant that blocks selection, an Arm B
+contraction to one limit-cycle law with its archive account, or an exact record law at the hold-outs.
+Otherwise it is recorded as coherence only.
 
 ### 6.2 Invariant → checkpoint (§A.41)
 
@@ -301,13 +378,15 @@ frequency or record-level law at the hold-outs. Otherwise it is recorded as cohe
 | --- | --- |
 | No law on \(h\) in N2–N4 cells | CK-2 and CK-3 audit: every cell quantifies over all \(h\). The reviewer checks this. |
 | Targets independent of the mechanism | C-TGT at CK-0 |
-| Settings, hold-outs, \(w\), \(\phi_H\) and arms fixed in advance | CK-0 diff against this plan |
-| Rule unchanged except carry-over, H-BACK and H-RENEW | CK-0 quotation of #1732 and C-PRES |
-| Controls before verdicts | CK-1 commit precedes CK-2 |
-| Supplied laws never counted as selection | CC-SUP and CC-NOISE at CK-4, and the generator check |
-| (e) decided separately from (c), on the same mechanism with nothing added | C-SEQ at CK-1. Every (e) cell at CK-2 and CK-3 uses the same \(M_s\) as its (c1) cell. |
+| Settings, hold-outs, test depth \(n\le3\), \(\phi_H\) and arms fixed in advance | CK-0 diff against this plan |
+| Rule unchanged except carry-over, H-BACK and H-RENEW | CK-0 quotation of #1732, and C-PRES |
+| Global reversibility kept; contraction only of the \(h\)-marginal, with the archive account | C-PERM and C-FINE at CK-1 |
+| Controls before verdicts | The CK-1 commit precedes CK-2 |
+| Dose-supplied preparation dependence identified before (c1) | C-EXP at CK-1, and the fixed result header |
+| Supplied laws never counted as selection | CC-SUP and CC-NOISE at CK-1, and the generator check at CK-4 |
+| (e2) decided separately from (c), on the same \(M_s\) with nothing added | C-SEQ at CK-1. Every (e2) cell uses the same \(M_s\) as its (c1) cell. |
 | Full per-incident accounting, with no capture as an outcome | Every cell table carries the \(\varnothing\)/loss column |
-| H-RENEW, H-DOSE, H-BACK and the fixture carried into conclusions | Result header checklist |
+| H-RENEW (low-entropy stock), H-DOSE, H-BACK and the fixture carried into conclusions | Result header checklist |
 
 ### 6.3 First unsupported link
 
@@ -318,8 +397,8 @@ The result reports the first unsupported link on two chains.
 | Link | Content | Status |
 | --- | --- | --- |
 | L0 | Native incident preparation and delivery | Unsupported (#1732 stop). This unit is conditional from here on. |
-| L1 | Energy-to-dose transducer (H-DOSE) | Conditional input |
-| L2 | Renewal path (H-RENEW) | Conditional input |
+| L1 | Energy-to-dose transducer (H-DOSE), carrying the preparation dependence and the exponent | Conditional input |
+| L2 | Renewal path with a supplied low-entropy stock (H-RENEW) | Conditional input |
 | L3 | (Arm B) back-action (H-BACK) | Named conditional hypothesis |
 
 **The tested chain**, within the conditional scope:
@@ -327,17 +406,18 @@ The result reports the first unsupported link on two chains.
 | Link | Content |
 | --- | --- |
 | L4 | (a)/(b) selection |
-| L5 | (c1) Born preparation dependence |
-| L6 | (d) coarse-graining consistency |
-| L7 | (e) complete successive record law |
+| L5 | (c1) dose-to-frequency transduction with a common efficiency |
+| L6 | (d2) setting-history independence |
+| L7 | (e2) successive record law to depth 3 |
 
 ### 6.4 Transfer to other lanes (record only; no scope added)
 
 The result records which of its statements meet the hypotheses of another lane, without testing them
 there.
 
-- **Native preparation and readiness.** C-INV's invariants and the carry-over return map bear on what a
-  renewal path must reset. A ready law that repetition does not select must be sourced.
+- **Native preparation and readiness.** The carry-over maps and C-INV's invariants bear on what a renewal
+  path must reset. If Arm B contracts, the archive and low-entropy stock account shows the resource a
+  native ready-state producer must supply.
 - **Detection–erasure (#1733).** (e1) and the C-SEQ comparison apply unchanged to its held latch and
   two-attempt record law.
 - **H-Bell (#1734).** Any setting-history dependence found in (d2) is a hidden memory of earlier settings,
@@ -350,7 +430,7 @@ there.
 ### 6.5 Review and approvals
 
 - One independent non-author review of this file at its exact SHA-256, recorded in `PLAN-REVIEWS.md`.
-- Separate owner approval to execute, listing any enumeration.
+- Separate owner approval to execute, listing the enumeration.
 - One independent result review.
 - Preservation or merge, each by its own owner decision.
 
