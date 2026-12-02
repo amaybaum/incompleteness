@@ -5,4 +5,5 @@ decision (#914 comment 7359862656, decision 5).
 
 | Plan | Exact SHA-256 | Independent reviewer | Verdict |
 | --- | --- | --- | --- |
-| [PLAN.md](PLAN.md) | pending | pending | pending |
+| PLAN.md revision 0 at `d83d4086` | `1c4044fef5e59d04f9be8436645e1ef8cc8191b8031dc1feb24d7b1bf356d94a` | independent non-author reviewer (draft PR #1737) | REVISE; dispositions in PLAN.md §14 |
+| [PLAN.md](PLAN.md) revision 1 | pending | pending | pending |
