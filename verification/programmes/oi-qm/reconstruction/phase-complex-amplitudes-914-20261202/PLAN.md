@@ -1,8 +1,8 @@
 # Phase and complex amplitudes: is the vacuum law natively selected? — plan
 
-**Standing.** Revision 2 of a paper-only research plan under #914 decision 5, lane "quantum phase
+**Standing.** Revision 3 of a paper-only research plan under #914 decision 5, lane "quantum phase
 and complex-amplitude sourcing" (stage 2; native preparation and probability selection keep the
-higher priority). Revisions 0 (`d83d4086`) and 1 (`0fe49f9e`) each received an independent REVISE;
+higher priority). Revisions 0 (`d83d4086`), 1 (`0fe49f9e`) and 2 (`a5ae9ba9`) each received an independent REVISE;
 §14 maps every finding to its disposition. The plan executes nothing, adopts no premise, changes no manuscript, Lean module or
 registry, and requests no merge. Execution needs one independent non-author acceptance of this
 exact file (recorded in [PLAN-REVIEWS.md](PLAN-REVIEWS.md)) and then a separate owner execution
@@ -20,15 +20,18 @@ mechanisms and transferable mathematical results." "No further scope expansion."
 
 **Goal link (§A.47).** OI–QM reconstruction (#914, highest priority), through #1217
 (Foundational). On the observer-level real lift, under translation invariance (TI), every
-stationary background law has a per-frequency covariance of the form λ(k)·g_J(k)⁻¹ (with
-J_F-Hermitian blocks on degenerate frequencies); without TI it is a positive J_F-complex-linear
+stationary background law has, off the null sector, a per-frequency covariance of the form
+λ(k)·g_J(k)⁻¹ (with J_F-Hermitian blocks on degenerate frequencies); without TI it is a positive J_F-complex-linear
 operator commuting with F. The vacuum member is c·g_J⁻¹ with c > 0. Gaussianity of the law is used
 only where SMD-sourcing Theorem P applies (Z^d, 0 < abs(μ) < 1, its full hypotheses TP); at
 αμ = 1/d and on finite tori the unit works with covariances only. The corpus has shown that the
 vacuum is not selected by maximal entropy, by relaxation from the corpus's initial laws or by
-symmetry, and that choosing it is target-motivated (P2-MIN). The unit decides, for a list of
-candidates fixed in §4, whether anything native to the substratum or to the observer forces the
-vacuum member with a scale that is not fitted — or whether none does. It does not decide
+symmetry, and that choosing it is target-motivated (P2-MIN). For the candidates fixed in §4, the
+unit decides whether a knowledge floor (H-FLOOR, or a weaker alternative) is sourced natively,
+conditionally or not at all, whether it is uniform across modes and what it reaches, and whether
+selection of the vacuum member then reduces exactly to the saturation premise H-SAT. Within the
+listed candidates the vacuum member cannot be shown natively selected, since none supplies
+saturation (§4, "Anticipated headlines"); this is stated in advance. It does not decide
 selection of complex over real or quaternionic descriptions (COMPLEX-PHYS), and it is not revised
 once results are in.
 
@@ -133,8 +136,8 @@ otherwise not used.
 state it. P3, E-iso and H-FLOOR's alternatives (i) and (ii) are posited access: they may enter a
 candidate only as named conditions, and a selector that depends on one is reported "NATIVE-SELECTOR
 conditional on ⟨condition⟩, not native access". H-SAT is subject to N1: a candidate whose N2 needs
-H-SAT fails N1 unless the unit states an independent physical mechanism for H-SAT that is not read
-from the quantum target; otherwise it is REPRESENTABLE-ONLY with "reduces to H-SAT" stated.
+H-SAT fails N1 and is REPRESENTABLE-ONLY, with "reduces to H-SAT" stated. No mechanism for H-SAT is
+introduced during execution (§A.29; the candidate list is closed).
 
 ***
 
@@ -159,6 +162,14 @@ the question concerns covariances only.
   consequence cannot reach NATIVE-SELECTOR;
 - (N5) its guarding controls (§7) are green.
 
+**Anticipated headlines, stated in advance.** NS-3(b), NS-4 and NS-5 are floors, whose N2 needs
+H-SAT (§3, H-SAT row); none of them supplies saturation, and the natural measure for NS-4 (Main
+Lemma 3's counting measure) is maximum-entropy, not saturating. Within the listed candidates the
+possible headlines are therefore VOID, OBSTRUCTED, REPRESENTABLE-ONLY and INCONCLUSIVE.
+NATIVE-SELECTOR and SCALE-FREE would need a mechanism for H-SAT outside this unit's scope; they are
+kept in §8 so the rule is complete, not because they are reachable here. The informative content
+of the unit is the floor sub-verdict of §8.
+
 **Candidates, fixed now; candidates outside this list are not examined.**
 
 | Id | Candidate | Status at `D` | Work in this unit | N4 consequence checked |
@@ -168,7 +179,7 @@ the question concerns covariances only.
 | NS-2 | Maximal entropy at a fixed conserved quadratic form | Decided negative in P2-MIN ((S) fails) | Cited, not re-derived. | none |
 | NS-3(a) | A floor stated only through symplectic invariants of the observer's operations | Not examined | Stated now: this is H-FLOOR in Robertson–Schrödinger form, uniform across modes; with H-SAT it gives constant λ by construction, without H-SAT only λ(k) ≥ κ/2. Its N2 verdict therefore reduces to H-SAT, and execution records it as such without further work. | none: cannot reach NATIVE-SELECTOR |
 | NS-3(b) | The group G generated by native couplings, without P3 (F^t only) and with P3: must a G-invariant floor be the same on every mode? | Not examined | Compute G's action on frequency modes and record cells, in each case. | Whether G-invariance forces the same floor on the observer's record cells and on every field mode G connects to them. |
-| NS-4 | Alphabet cell area: each site's conjugate pair has q² states, hence an area per state on the lift | Not examined | First step: does any F-stationary law saturate a site-local floor? A site-by-site saturated law is ultralocal, and no site-local tamed structure commutes with F (Proposition 2); OBSTRUCTED is a possible verdict here. Then: is the induced floor mode-independent; with the lift map fixed as the family ℓ_s (a Z_q symbol x ↦ s·x̃, x̃ the centred representative, product Haar lifted to the uniform law on the image, as in P2-MIN's white-noise reading), is c fixed as a ratio to the lifted product-Haar variance? | The on-site variance implied by the floor, as a function of q and a(k), compared with the lifted product-Haar variance under ℓ_s. |
+| NS-4 | Alphabet cell area: each site's conjugate pair has q² states, hence an area per state on the lift | Not examined | First step: does any F-stationary law saturate a site-local floor? A site-by-site saturated law is ultralocal, and no site-local tamed structure commutes with F (Proposition 2); OBSTRUCTED is a possible verdict here. Then: is the induced floor mode-independent; with the lift map fixed as the family ℓ_s (a Z_q symbol x ∈ {0, …, q − 1} ↦ s·(x − (q − 1)/2), which is centred for every q, half-integer for even q including q = 2; product Haar lifts to the discrete uniform law on the image, as in P2-MIN's reading of LIFT, with variance s²(q² − 1)/12), is the floor fixed as a ratio to that variance? The conversion from area per state to κ/2 (factor 1, 1/2, 1/2π or 1/4π) is not fixed by native data at `D` and is not chosen here; it is the h versus ħ/2 convention, target-read, so N3 is SCALE-FREE by rule and the ratio is reported up to that factor. | The on-site variance implied by the floor, as a function of q and a(k), compared with the lifted product-Haar variance under ℓ_s. |
 | NS-5 | Observer's own cells: a floor (alternative (i) or (ii)) only on the observer's record cells, coupled to the field by native symplectic steps | Not examined | Decide which modes the transferred constraint reaches, given J_F's non-locality (Proposition 2), on F6. | The set of modes the constraint reaches, and the absence of any constraint outside it. |
 
 **Consequences recorded before execution, as consistency corollaries.** If a candidate is a native
@@ -233,13 +244,22 @@ SCALE-FREE > NATIVE-SELECTOR (conditional) > INCONCLUSIVE:
 - **OBSTRUCTED (scoped):** proved that the candidate forces a specific non-vacuum member, or no
   stationary member, on the stated carrier and sector.
 - **REPRESENTABLE-ONLY:** fails (N1) (target reference), or leaves λ(·) or the degenerate blocks
-  free, or its N2 reduces to H-SAT without an independent mechanism (§3); the vacuum member remains
+  free, or its N2 reduces to H-SAT (§3); the vacuum member remains
   admissible and is not selected.
 - **SCALE-FREE:** (N1), (N2), (N4), (N5) hold and (N3) fails or is undecidable: the vacuum form is
   forced, its scale is not.
 - **NATIVE-SELECTOR (conditional):** (N1)–(N5) hold; where it depends on posited access it reads
   "conditional on ⟨P3, E-iso or H-FLOOR alternative⟩, not native access".
 - **INCONCLUSIVE:** a decisive step undecided; the step named.
+
+**Floor sub-verdict, per candidate, separate from N2.** For NS-3(b), NS-4 and NS-5 the result
+records: (f1) is the floor sourced natively, conditionally (the condition named: P3, E-iso, or
+H-FLOOR alternative (i) or (ii)) or not at all; (f2) is it uniform across modes; (f3) what it
+reaches. Specifically: NS-3(b), whether G-invariance forces a uniform floor, without P3 and with P3;
+NS-4, whether a site-local floor is compatible with stationarity (OBSTRUCTED possible) and whether
+it is mode-independent; NS-5, which modes it reaches. Each candidate's N4 consequence (§4) is
+attached to its sub-verdict. The unit's question then reads: is H-FLOOR, or a weaker alternative,
+natively sourced, and does vacuum selection then reduce exactly to H-SAT?
 
 **Overall.** VOID if any control guarding a reported verdict failed. Otherwise the per-candidate
 table is the result, with the headline: NATIVE-SELECTOR (conditional) if at least one candidate
@@ -248,7 +268,8 @@ candidate attains that; REPRESENTABLE-ONLY if every candidate is OBSTRUCTED or R
 otherwise INCONCLUSIVE, naming the undecided candidates. Every headline carries LIN and LIFT, and
 TI, TP, P3, E-iso and H-SAT wherever used; the clause of the Standing; and the sentence "uniqueness of J_F given these
 posits is not selection of complex over real or quaternionic descriptions (COMPLEX-PHYS SEL-NONE
-stands)". A negative is stated for the listed candidate, carrier and access only.
+stands)"; and the floor sub-verdicts (f1)–(f3) of each candidate. A negative is stated for the
+listed candidate, carrier and access only.
 
 **First unsupported link, per target.** Targets: (T1) complex structure, (T2) relative phase,
 (T3) noncommuting transformations. Links: L1 LIN; L2 LIFT; L3 P3 (where used); L4 E-iso (where
@@ -356,3 +377,12 @@ Revision 1 (`0fe49f9e`) review:
 | n1 | Theorem W summary gives odd prime q, R-W identification and quantum-state images of ancilla laws. |
 | n2 | P2-MIN conditions add full translation invariance and odd prime q for the finite-q NC companion. |
 | n3 | F2 degenerate case is A = aI. |
+
+Revision 2 (`a5ae9ba9`) review:
+
+| Finding | Disposition |
+| --- | --- |
+| R-a H-SAT mechanism clause | Option (ii): the clause admitting an H-SAT mechanism during execution is deleted; §4 "Anticipated headlines" and §8 state that within the listed candidates the possible headlines are VOID, OBSTRUCTED, REPRESENTABLE-ONLY and INCONCLUSIVE, and that NATIVE-SELECTOR and SCALE-FREE would need an H-SAT mechanism outside scope. |
+| R-b informative content | §8 floor sub-verdict (f1)–(f3) per candidate, separate from N2, with N4 consequences attached and carried into the headline; the Goal link's "decides" wording restated before any result. |
+| Nit ℓ_s | Centring convention x − (q − 1)/2 fixed for every q, q = 2 included; lifted law stated discrete with variance s²(q² − 1)/12; the area-to-κ/2 factor is stated as not fixed natively, so N3 is SCALE-FREE by rule and the ratio is reported up to that factor. |
+| Nit Goal link | "off the null sector" added. |
