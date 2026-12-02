@@ -2,7 +2,7 @@
 
 **Standing.** Paper-only research plan under #914 decision 5, lane "native physical preparation and readiness". It executes nothing, adopts no premise, changes no manuscript, Lean module or registry, and requests no merge. Execution needs one independent non-author acceptance of this exact file (recorded in [PLAN-REVIEWS.md](PLAN-REVIEWS.md)) and then a separate owner execution approval. Physical measurement sourcing is **NOT PASSED** and is not tested here. [Owner decision, #914 comment 7359862656](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7359862656) · [Writer designation, #914 comment 7359183884](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7359183884)
 
-**Goal link (§A.47).** OI–QM reconstruction (#914); native ready-state preparation (#1147, O-RDY); native preparation source (#866). Every native preparation assessment so far stops at the same first link: the matched joint precursor (input, ready line, reference, stock) is supplied separately for each attempt. The plan decides whether one prepared structure under an existing update form generates, synchronizes and replenishes matched ready inputs and records without a per-attempt supply, or whether that route is closed for the stated class. The plan names no expected outcome.
+**Goal link (§A.47).** OI–QM reconstruction (#914); native ready-state preparation (#1147, O-RDY); native preparation source (#866). Every native preparation assessment so far stops at the same first link: the matched joint precursor (input, ready line, reference, stock) is supplied separately for each attempt. The plan decides whether one prepared structure under an existing update form generates, synchronizes and replenishes matched ready inputs and records without a per-attempt supply, or whether that route is closed for the stated class. The plan names no expected outcome. Its best possible outcome is bounded in advance: a reduction of the per-attempt supply to one supplied seed and a supplied quiet region, classed *relocation* under #1147 Q8, in an update instance whose characteristic-2 mechanism has no independent physical motivation. Using a copy in a measurement interaction (a conditional write, read or setting) needs a hypothesis beyond linearity (OA-1).
 
 Drafting snapshot `D`: `main` at `0907679d79ab0dea95e8c17fb87e4632b206ce94`. All repository links below are pinned to `D`.
 
@@ -26,6 +26,7 @@ Read-only reconciliation of Issues #866, #1147 and #914 (comments through 2026-1
 | [OA-1](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/oa-1-20261112/STATUS.md#L48-L56) | Under one affine update acting on every cell a stored setting acts on a carrier only by translation; a preparation gap holds under the global counting measure. | Affine rule class; paper level. |
 | [#1147 Q8/Q9](https://github.com/amaybaum/incompleteness/issues/1147#issuecomment-6894144708) | A departure of a ready marginal moved into place by a producer without an executed herald is classed *relocation*, not native; a use read conditionally on a herald without gating by the update is *representable only*. | O-RDY classification (owner answers). |
 | [A5 withdrawal](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/substratum/a5-linear-affine-20261104/a5-retire-1049-20261201/RETIREMENT-PLAN.md#L8-L12) | OI imposes neither linearity nor nonlinearity by default; linearity may be introduced as an explicit local hypothesis wherever it enables progress. | Owner decision, #1049. |
+| [Complexity, replicators](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/papers/Complexity.md#L292) | The finite bijections that realize C1–C4 in Main §3.4 preserve the number of states and neither copy nor grow. | Finite bijections. A reversible update can produce copies only by consuming blank states; here the quiet vacuum supplies them, and §3.1 counts it as a resource. |
 
 Earlier source screens on #866 (`native-producer-2-20261117`, `native-preparation-source-1-20261110`, `native-interaction-source-2-20261110`, `controller-preparation-1-20261108`, `diffusion-readiness-20261118`) each stopped at an unsourced precursor or resource for their own update and input. None is reused as an obstruction to a different construction.
 
@@ -51,7 +52,7 @@ A corpus-wide search of `papers/`, `book/` and `verification/` for replication, 
 
 ## 2. Candidate selection
 
-**Criterion, fixed before choosing.** A candidate is admissible only if it (K1) uses an existing update form of the posit ledger, with any further restriction stated as an explicit local hypothesis; (K2) differs in mechanism from the W2 family, that is, it is not a supplied stock released into a supplied ready line; (K3) addresses generation, synchronization and replenishment through one mechanism; (K4) has a decisive test in exact arithmetic of bounded cost; (K5) is not owned by an open thread (§1.3). Among admissible candidates the one whose decisive test is cheapest is chosen.
+**Criterion, fixed before choosing.** A candidate is admissible only if it (K1) uses an existing update form of the posit ledger, with any further restriction stated as an explicit local hypothesis; (K2) differs in mechanism from the W2 family, that is, it is not a supplied stock released into a supplied ready line; (K3) addresses generation, synchronization and replenishment through one mechanism; (K4) has a decisive test in exact arithmetic of bounded cost, with every window and range preset (here \(k\le6\) and \(\tau_{\max}=2^k\)); (K5) is not owned by an open thread (§1.3). Among admissible candidates the one whose decisive test is cheapest is chosen.
 
 | Candidate | K1 | K2 | K3 | K4 | K5 | Disposition |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -73,7 +74,7 @@ A corpus-wide search of `papers/`, `book/` and `verification/` for replication, 
 | Replenishment | none; each attempt needs new stock | recurrence at later dyadic ticks without input |
 | Mechanism | local rounding transfer over two ticks | global algebraic identity (D1) for every state |
 
-The candidate does not vary the W2 stock, phase, geometry or cut, and no W2 result is used except as control C1.
+The candidate does not vary the W2 stock, phase, geometry or cut. The W2 results are cited for reconciliation only and are not recomputed, since they have no bearing on the \(q=2\) instance.
 
 ***
 
@@ -93,9 +94,11 @@ Hypotheses, each named with its status (§A.29, "Introduce, then challenge"):
 | --- | --- | --- | --- | --- | --- |
 | Linear update | Superposition: two disturbances propagate without affecting each other | consistent; Main's displayed instance | free linear wave propagation; the characteristic-2 arithmetic used below has no independent physical motivation | none for the characteristic-2 mechanism | explicit local hypothesis, stated in plain words in every conclusion |
 | Prepared seed | One localized complete state \(z=(u_0,v_0)\) in the box \(B=\{0,1\}^3\) at tick 0 | — | none | none | supplied input, UNSOURCED |
-| Quiet environment | The complete state outside \(B\) is zero at tick 0 | — | the reference vacuum class; atypical under the counting measure of Lemma 3 | none | supplied input, UNSOURCED |
+| Quiet environment | The complete state is zero on the quiet region \(Z_k\) below, outside \(B\), at tick 0 | — | the reference vacuum class; atypical under the counting measure of Lemma 3 | none | supplied input, UNSOURCED; counted per copy |
 
-The seed class is all \(2^{16}-1\) nonzero states supported on \(B\) (both slices). It is fixed before any output.
+The seed class is the 16-dimensional space of complete states supported on \(B\) (both slices). Every criterion below is a linear condition, so it is decided for all \(2^{16}-1\) nonzero seeds at once from the 16 basis responses and GF(2) ranks. The class is fixed before any output.
+
+**Quiet region as a per-copy resource.** By causality the content of \(C_j^{(r)}\) at tick \(n\) depends only on the initial state within graph distance \(n+r\) of \(C_j\) (notation of §4). Scoring copy \(j\) at level G-cone up to \(\tau\) therefore requires the initial state outside \(B\) to vanish on \(C_j^{(2^k+2\tau)}\), and at level G-full on \(C_j^{(2^k+1)}\). The quiet region \(Z_k\) is the union of these sets over the scored copies; it is contained in the ball of radius \(2^{k+1}+2\tau_{\max}+2\) about \(B\), with \(\tau_{\max}=2^k\) (§4). The resource ledger of the result states \(Z_k\) for each \(k\) and the number of blank sites it contains per copy produced. Its volume grows with \(k\) far faster than the seed; the copies are paid for by these blanks, consistent with the Complexity statement in §1.1.
 
 ### 3.2 Starting identity
 
@@ -103,11 +106,15 @@ Write \(T_j\) (\(j=1,\dots,6\)) for the unit translations, \(S=\sum_jT_j\) and \
 \[
 M^{2^k}z=\sum_{j=1}^{6}T_j^{2^k}z\;+\;M^{-2^k}z. \tag{D1}
 \]
-The forward state after \(2^k\) ticks is six translated copies of the complete present state, superposed with the backward orbit of the same state. Each backward step extends the support by at most one site, so \(M^{-2^k}z\) lies within graph distance \(2^k\) of \(B\). (D1) is a paper derivation [W] in this plan; control C2 checks it.
+The forward state after \(2^k\) ticks is six translated copies of the complete present state, superposed with the backward orbit of the same state. Each backward step extends the support by at most one site, so \(M^{-2^k}z\) lies within graph distance \(2^k\) of \(B\). (D1) is a paper derivation [W] in this plan; control C1 checks it.
+
+With \(P\) the slice exchange \((u,v)\mapsto(v,u)\), \(M^{-1}=PMP\), so the backward-orbit term is \(M^{-2^k}z=P\,M^{2^k}P\,z\) and is obtained by forward iteration of \(Pz\). For seeds with \(u_0=v_0\) (\(Pz=z\)), (D1) reads \((I+P)M^{2^k}z=\sum_jT_j^{2^k}z\): the slice sum \(u+v\) at tick \(2^k\) is exactly the sum of copies of \(u_0\).
 
 ### 3.3 The question
 
-For seeds in the class and \(k=1,\dots,6\) (and for all \(k\) where a proof is obtained), do the translated copies in (D1) form complete ready precursors that are generated, synchronized and replenished by the update alone, and do they carry the seed's record?
+For seeds in the class and \(k=1,\dots,6\) (and for all \(k\) where a proof is obtained), do the translated copies in (D1) form complete ready precursors that are generated, synchronized and replenished by the update alone, and do they persist while other copies and the backward-orbit term approach them? As stated in the Goal link, a positive answer is a relocation to one supplied seed and quiet region in this instance, and a copy's use in a measurement interaction is outside what linearity supplies.
+
+The range \(k\le6\) is fixed as follows: \(k=1\) is the first scale at which the copy boxes of \(B\) are disjoint; six scales give five successive pairs for criterion R and a pattern for step 5 of the procedure; at \(k=6\) the computation needs ticks up to \(2^{k}+\tau_{\max}=128\) on a box of side about \(2^{k+2}\), which is estimated at minutes locally. If \(k=6\) exceeds the ten-minute limit of §7 it is dropped and the drop is reported.
 
 ***
 
@@ -124,10 +131,12 @@ Each level is a linear condition on \(z\); its solution set is a subspace \(K_\e
 1. **Generation (G).** \(K_\ell(k)\ne\{0\}\) for at least one \(j\): some nonzero seed yields a copy at level \(\ell\) with no input after tick 0.
 2. **Synchronization (S).** At least two distinct copies \(j\ne j'\) meet level \(\ell\) at the same tick for the same seed, and their complete local states are translates of each other. The copy tick is fixed by the seed's tick alone.
 3. **Replenishment (R).** The same nonzero seed meets level \(\ell\) at two or more values of \(k\), with no input between them; or a copy region meets level \(\ell\) as a seed of its own at a later dyadic tick. Recurrence of the whole configuration on a finite torus does not count.
-4. **Record persistence (P).** Two distinct seeds \(z_0,z_1\in K_\ell(k)\) (one may be zero, the blank alternative) remain distinguishable from the content of one copy region at its copy tick, and at level G-cone for the full window \([0,\tau]\). Global retention by bijectivity is recorded separately and does not count.
-5. **Readiness without a supplied law (Rd).** (i) G and S hold at level G-cone or G-full; (ii) the resource ledger lists only the seed, the quiet environment on the declared region and the update; (iii) the joint content of two copy regions is a deterministic function of the seed, with no per-attempt preparation law, timing or stock. Readiness is reported relative to the admitted read menu: G-cone supports reads inside the copy's forward cone; G-full supports reads touching its collar at the copy tick, as Lane A's complete-record ready class requires for that menu.
+4. **Persistence (P).** The copy meets G-cone for the whole preset window, \(\tau=\tau_{\max}=2^k\), for the same nonzero seed and copy \(j\), so it stays indistinguishable from an isolated seed in its forward cone while the other copies and the backward-orbit term approach it.
+5. **Readiness without a supplied law (Rd).** (i) G and S hold at level G-cone or G-full; (ii) the resource ledger lists only the seed, the quiet region \(Z_k\) of §3.1 with its size, and the update. Readiness is reported relative to the admitted read menu: G-cone supports reads inside the copy's forward cone; G-full supports reads touching its collar at the copy tick, as Lane A's complete-record ready class requires for that menu.
 
-\(\tau\) is reported as the largest window for which G-cone holds, with its proof or exact check; no value is preset.
+Two properties follow from G and from determinism and are stated without being scored: a copy at level \(\ell\) carries the distinction between two seeds in \(K_\ell(k)\) (one of which may be zero), and the joint content of two copy regions is a deterministic function of the seed, with no per-attempt preparation law. Neither counts toward an outcome class.
+
+**Window.** \(\tau_{\max}=2^k\) is preset. For each copy, G-cone is evaluated for \(t=0,1,\dots\) and stops at the first failing \(t\) or at \(\tau_{\max}\); the largest passing window \(\tau\le\tau_{\max}\) is reported with its proof or exact check.
 
 ***
 
@@ -137,14 +146,17 @@ Each control has a known answer by construction and can fail. A red control void
 
 | Id | Control | Known answer and why | Fails if |
 | --- | --- | --- | --- |
-| C1 | W2-family stop in Q. Recompute the landed two-tick forward table for the six stock preparations in centered Q, reusing the UNIV-2 constructors. | From the landed record: \((3,1)\) is the unique both-flip preparation; it gives \(d_0(-12,0,0)=-1\); the parked control keeps the template. | any entry differs from the landed table |
-| C2 | (D1) checked two ways: for \(k=1,2,3\) and each of the 16 basis seeds, compute \(M^{2^k}z\) by direct forward iteration and by copies plus backward iteration. | (D1) is an identity. | any site differs |
-| C3 | Torus cancellation: on \((\mathbb Z/2^{k+1})^3\), \(T_j^{2^k}=T_{-j}^{2^k}\), so the six copies cancel in pairs. | No copy at level G-site for any seed. | a copy is reported |
-| C4 | Nonlinear countercontrol: Q at \(c=2^{15}\), single site amplitude 1 in the current slice, previous slice zero. | Every rounded neighbour sum lies in \(\{-1,0,1\}\), so the seed alternates sign with period 4 and no disturbance leaves its site; no copy at any distance. | a copy is reported |
-| C5 | Zero seed. | Excluded from every \(K_\ell(k)\); no criterion passes on it. | a criterion passes on \(z=0\) |
-| C6 | Reversibility: run backward from tick \(2^k+\tau\). | The seed is recovered exactly on the full region. | any site differs |
+| C1 | (D1) checked two ways: for \(k=1,2,3\) and each of the 16 basis seeds, compute \(M^{2^k}z\) by direct forward iteration and by copies plus the backward-orbit term \(PM^{2^k}Pz\). | (D1) and \(M^{-1}=PMP\) are identities. | any site differs |
+| C2 | Torus cancellation: on \((\mathbb Z/2^{k+1})^3\), \(T_j^{2^k}=T_{-j}^{2^k}\), so the six copies cancel in pairs, for \(k=1,2\). | The sum of copies vanishes, so \(M^{2^k}z=M^{-2^k}z\) elementwise on that torus, for every basis seed. | any site differs |
+| C3 | Nonlinear countercontrol: Q at \(c=2^{15}\), single site amplitude 1 in the current slice, previous slice zero. | Every rounded neighbour sum lies in \(\{-1,0,1\}\), so the seed alternates sign with period 4 and no disturbance leaves its site; no copy at any distance. | a copy is reported |
+| C4 | Zero seed. | Excluded from every \(K_\ell(k)\); no criterion passes on it. | a criterion passes on \(z=0\) |
+| C5 | Reversibility: run backward from tick \(2^k+\tau\). | The seed is recovered exactly on the full region. | any site differs |
+| C6 | Positive control for the scorer: the first-order parity rule \(u'_x=\sum_{z\sim x}u_z\) (one slice; complete state \(u\); 8-dimensional seed space on \(B\)) through the same scoring code, for \(k=1,\dots,6\). | Derived below: \(K_\ell(k)\) is the full 8-dimensional space at G-site and G-full for every \(j\), and G-cone holds for every seed through at least \(\tau=2^k-2\). | any reported dimension is below 8, or the reported \(\tau\) is below \(2^k-2\) |
+| C7 | Wrap detection on \(\mathbb Z^3\) computations: assert that the computed state vanishes on the two outermost layers of the box at every tick, and for \(k=1,2\) compare the scored subspaces on boxes of side \(L\) and \(L+2\). | No wrap occurs when the box contains the forward reach. | the margin is nonzero, or the two boxes disagree |
 
-C1 reproduces the known W2 stop and confirms rule fidelity of the reused Q constructors. C4 confirms that the criteria discriminate an update for which (D1) does not hold.
+C1 confirms the computed rule and identity; C2 confirms the torus arithmetic; C3 and C4 confirm that the scorer does not report copies where none exist; C6 confirms that it reports them where they do exist; C7 separates genuine copies from wrap artefacts.
+
+**C6 derivation.** For the first-order rule one step is multiplication by \(S\), so \(S^{2^k}=\sum_jT_j^{2^k}\) gives \(u_{2^k}=\sum_jT_j^{2^k}u_0\) exactly, with no backward-orbit term. For \(k\ge1\) the copy boxes \(C_j\) are pairwise at graph distance at least \(2^{k+1}-2\ge2\) (attained by perpendicular pairs, e.g. \(C_{+x}\) and \(C_{+y}\); opposite pairs are at \(2^{k+1}-1\)), and \(B\) is empty at tick \(2^k\). So the state on \(C_j^{(1)}\) is the translate of \(u_0\) with a zero collar: G-site and G-full hold for every seed and every \(j\). At tick \(2^k+t\) the state is \(\sum_iT_i^{2^k}S^tu_0\), and \(S^tu_0\) lies within distance \(t\) of \(B\); the contribution of copy \(i\ne j\) meets \(C_j^{(t)}\) only if \(2t\ge2^{k+1}-2\). G-cone therefore holds for every seed for all \(t\le2^k-2\).
 
 ***
 
@@ -154,23 +166,22 @@ C1 reproduces the known W2 stop and confirms rule fidelity of the reused Q const
 | --- | --- | --- |
 | Main §3.2 displayed update; ledger item (xiii) | the object | \(q=2\), nearest neighbour, second-order form |
 | Cayley–Hamilton for \(2\times2\) matrices; trace and Frobenius identities in characteristic 2 (textbook algebra) | (D1) | entries commute: translations commute on \(\Lambda\) |
-| Replication in first-order linear automata modulo a prime (Amoroso and Cooper, *J. Comput. System Sci.* 5 (1971); Martin, Odlyzko and Wolfram, *Commun. Math. Phys.* 93 (1984)) | literature comparison only | the second-order case is derived through (D1), not imported; the statements used are checked against the sources |
+| Replication in first-order linear automata modulo a prime (Amoroso and Cooper, *J. Comput. System Sci.* 5 (1971); Martin, Odlyzko and Wolfram, *Commun. Math. Phys.* 93 (1984)); second-order reversible rules (Toffoli and Margolus, *Cellular Automata Machines*, MIT Press, 1987) | literature comparison only, done before any closure attempt (step 1 of §7) | the second-order case is derived through (D1), not imported; the statements used are checked against the sources, including whether replication in second-order mod-2 rules is already known |
 | Lane A capacity theorem | resource ledger: the seed's distinctions must remain in the complete output (the backward-orbit term) | finite comparison block on the torus |
 | Lemma 3 counting measure | status of the quiet-environment input | finite representative |
 | OA-1 affine-control restriction | bounds downstream use: copies cannot be conditionally steered by stored settings under a linear update | affine class; not re-proved |
-| UNIV-2 constructors and K0 | C1 | unchanged at `D` |
-| W2 two-tick release result | C1 known answer | as landed |
+| UNIV-2 rule Q | C3 | centered arithmetic about \(c=2^{15}\) in range |
 
-[Lemma 3](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/papers/Main.md#L56-L60) · [UNIV-2 constructors](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/univ-2-20261120/checks/univ2_checks.py#L182-L213) · [W2 forward table](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/native-producer-capture-marker-914-20261202/1-NATIVE-PRODUCER-RESULT.md#L32-L39)
+[Lemma 3](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/papers/Main.md#L56-L60) · [Rule Q](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/univ-2-20261120/PREREG.md#L30-L48)
 
 ***
 
 ## 7. Procedure
 
-1. Write out (D1) and the support bound on paper.
-2. Run C1–C6 in exact integer and GF(2) arithmetic. Stop on any red control.
-3. For \(k=1,\dots,6\), compute the 16 basis responses on a box large enough to contain the cone \(B^{(2^k+\tau)}\) without wrap, and the subspaces \(K_\ell(k)\) for the three levels and each \(j\).
-4. Score G, S, R, P and Rd from those subspaces.
+1. Complete the literature comparison of §6, then write out (D1), \(M^{-1}=PMP\) and the support bound on paper.
+2. Run C1–C7 in exact integer and GF(2) arithmetic. Stop on any red control.
+3. For \(k=1,\dots,6\), compute the 16 basis responses forward from \(z\) and from \(Pz\) up to tick \(2^k+\tau_{\max}\) on a box that contains the forward reach with the C7 margin, and the subspaces \(K_\ell(k)\) for the three levels and each \(j\), stopping each G-cone evaluation at its first failing \(t\) or at \(\tau_{\max}\).
+4. Score G, S, R, P and Rd from those subspaces, and state \(Z_k\) in the resource ledger.
 5. Attempt a proof valid for all \(k\) of whichever pattern the bounded results show; without a proof the results are bounded exact checks for \(k\le6\).
 6. Write the result note with the verdict generated from the control table and the subspace data.
 
@@ -182,11 +193,14 @@ Checks live in a `checks/` subdirectory of this round. Expected local cost is mi
 
 | Invariant | Checkpoint |
 | --- | --- |
-| The computed rule is the displayed update | C2; direct iteration compared with (D1) |
-| Q is reproduced faithfully where reused | C1 |
-| The criteria discriminate | C4, C5 |
-| Wrap is detected on the torus | C3 |
-| No hidden erasure | C6; backward-orbit term listed in the resource ledger |
+| The computed rule is the displayed update | C1; direct iteration compared with (D1) |
+| Torus arithmetic is correct | C2 |
+| The scorer reports no copy where none exists | C3, C4 |
+| The scorer reports copies where they exist | C6 |
+| No wrap artefact on \(\mathbb Z^3\) computations | C7 |
+| The window is preset and bounded | \(\tau_{\max}=2^k\) fixed in §4; each evaluation stops at the first failure or at \(\tau_{\max}\), asserted in the checks |
+| The quiet region is counted | \(Z_k\) and its blank-site count per copy stated in the resource ledger for each \(k\) |
+| No hidden erasure | C5; backward-orbit term listed in the resource ledger |
 | Exact arithmetic only | the checks use integer or GF(2) types and assert this |
 | Decision rule fixed before outputs | this file's SHA-256 in PLAN-REVIEWS.md precedes the first check commit |
 | Seed and quiet environment remain supplied inputs | resource ledger table in the result; reviewer check |
@@ -196,26 +210,26 @@ Checks live in a `checks/` subdirectory of this round. Expected local cost is mi
 
 ## 9. Outcome classes and reporting
 
-- **POSITIVE, scoped.** For a linear update in the displayed instance, some nonzero seed in the class meets G, S, R, P and Rd at level G-cone or G-full for every tested \(k\) (or every \(k\), with proof). The statement names the level, \(\tau\), the seed subspace, and the supplied seed and quiet environment.
+- **POSITIVE, scoped.** For a linear update in the displayed instance, some nonzero seed in the class meets G, S, R, P and Rd (i)–(ii) at level G-cone or G-full for every tested \(k\) (or every \(k\), with proof). The unscored consequences of §4 add nothing to this class. The statement names the level, \(\tau\), the seed subspace, the supplied seed and the quiet region \(Z_k\) with its size.
 - **PARTIAL.** G holds at some level but a later criterion fails; the first failing criterion and level are reported.
 - **NEGATIVE, bounded.** Every \(K_\ell(k)\) at the reported level is trivial for \(k\le6\); a recorded negative for the class only.
 - **NEGATIVE, obstruction.** A proof that \(K_\ell(k)=\{0\}\) for all \(k\) at a stated level, for the class.
-- **INCONCLUSIVE.** The bounded results do not decide R or P and no proof is obtained, or the budget is exceeded.
+- **INCONCLUSIVE.** The bounded results do not decide R and no proof is obtained, or the budget is exceeded.
 - **VOID.** Any control is red.
 
 Negative results are stated only for the displayed update, the \(2\times2\times2\) seed class, the three levels and the tested \(k\).
 
-**First unsupported link.** The result reports the first link that fails or is unsupported in this chain: L0 identity (D1) → L1 generation at each level → L2 synchronization → L3 replenishment → L4 record persistence → L5 readiness ledger → L6 physical source of the seed and the quiet environment (UNSOURCED in every outcome) → L7 clock access to the copy tick and admitted local reads (not evaluated) → L8 setting control (bounded by OA-1 under a linear update). Under the #1147 Q8 classification a positive result is a reduction of the per-attempt supply to one supplied seed, classed *relocation*, and not a native source.
+**First unsupported link.** The result reports the first link that fails or is unsupported in this chain: L0 identity (D1) → L1 generation at each level → L2 synchronization → L3 replenishment → L4 persistence over the preset window → L5 readiness ledger → L6 physical source of the seed and the quiet environment (UNSOURCED in every outcome) → L7 clock access to the copy tick and admitted local reads (not evaluated) → L8 setting control (bounded by OA-1 under a linear update). Under the #1147 Q8 classification a positive result is a reduction of the per-attempt supply to one supplied seed, classed *relocation*, and not a native source.
 
 ***
 
 ## 10. Challenge of the favourable branch (§A.31)
 
-- The copies come from the Frobenius identity in characteristic 2. Self-imaging of continuous linear waves is a different mechanism and motivates nothing here. A positive result belongs to the displayed instance; other \(q\), the linear member at \(q=2^{16}\) and Q are out of scope, and C4 shows the dependence on linearity.
+- The copies come from the Frobenius identity in characteristic 2. Self-imaging of continuous linear waves is a different mechanism and motivates nothing here. A positive result belongs to the displayed instance; other \(q\), the linear member at \(q=2^{16}\) and Q are out of scope, and C3 shows the dependence on linearity.
 - Under a linear update a copy never interacts with its environment. It supplies matched inputs and no conditional write or control (OA-1).
 - The backward-orbit term in (D1) carries every distinction of the seed (Lane A). Whether it reaches a copy's collar is exactly the G-full test; a result at G-cone only leaves reads touching the collar able to separate copy from seed.
-- Copies of copies multiply the support. On a finite torus copies eventually overlap and cancel (C3), so replenishment is bounded by the system size.
-- The quiet environment is a low-entropy region and atypical under the counting measure; it is the same kind of supplied readiness as in earlier assessments and is listed as such.
+- Copies of copies multiply the support. On a finite torus copies eventually overlap and cancel (C2), so replenishment is bounded by the system size.
+- The quiet region is a low-entropy region, atypical under the counting measure, and its required size grows with \(k\) (§3.1). It is the same kind of supplied readiness as in earlier assessments and is counted per copy.
 
 ***
 
