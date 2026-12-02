@@ -151,7 +151,8 @@ of the Born weights.
 
   Under H-BACK the next \(h\) depends on the capture, and H-RENEW moves the capture's record into the
   archive. The induced map on \(h\) alone therefore need not be injective. The global map on \(h\), the
-  archive and the stock remains a bijection (C-PERM).
+  archive and the stock remains injective and reversible (C-PERM). Because the archive grows each slot,
+  it maps into a growing space and is not a permutation.
 - **Renewal, named conditional hypothesis H-RENEW (both arms).**
   - Each slot exchanges the used token, stores, latch and read pairs reversibly for fresh ones from a
     supplied stock in a known state. The used records move to a retained archive.
@@ -160,11 +161,16 @@ of the Born weights.
   - H-RENEW supplies no law on \(x_i\) or \(q\). It is the renewal obligation that #1732 left open.
 - **Dose calibration H-DOSE.** This is the #1732 calibration (counter dose proportional to port energy),
   carried as a conditional input.
-  - Each counter advances \(4e_i\) per slot in \(\mathbb Z/32\), so its threshold crossings occur with
-    frequency \(e_i/8\) on every orbit.
-  - On this family \(e_i/8=P_i\) (§3.3), so H-DOSE together with the fixture's energies carries in both the
-    preparation dependence of the arming frequencies and the quadratic exponent.
-  - The unit derives neither. CK-1's C-EXP establishes this on each arm's own map.
+  - **Arm A, the arming identity.** Each counter advances \(4e_i\) per slot in \(\mathbb Z/32\), so its
+    threshold crossings occur with frequency \(e_i/8\) on every orbit. On this family \(e_i/8=P_i\)
+    (§3.3), so H-DOSE together with the fixture's energies carries in both the preparation dependence of
+    the arming frequencies and the quadratic exponent. CK-1's C-ARM checks the identity exhaustively.
+  - **Arm B.** Under H-BACK the net advance of counter \(i\) in a slot is \(4e_i-8c_i\), where \(c_i\)
+    is that slot's capture. The arming identity therefore does not hold in Arm B, and C-ARM reports its
+    crossing frequencies instead. \(M_s\) still depends on the setting only through the doses \(e\), so
+    the preparation dependence and the exponent still enter through H-DOSE. A dose-proportional result in
+    Arm B would be a dynamical output of a dose-dependent map, not the arming identity.
+  - The unit derives neither the preparation dependence nor the exponent in either arm.
 - **Sector.** Ready and delivered: \(u_i=1\), and all read deliveries succeed. The \(\{0,1,\bot\}\) ledger
   of #1732 is kept in the formulas. Departures from the sector are not scored.
 - **Observer interface.** As in #1732. The settings, the slot identities, the \(W_i,R_i\) records and the
@@ -203,8 +209,8 @@ schedule is enumerated through its two-slot map, which makes eight maps per arm.
 **Maps.**
 
 - \(G_s\) is the global slot map on \((h,A,K)\) under setting \(s\): the hidden state
-  \(h=(x_0,x_1,q)\) at the slot boundary, the archive \(A\) and the renewal stock \(K\). It is a bijection
-  (C-PERM).
+  \(h=(x_0,x_1,q)\) at the slot boundary, the archive \(A\) and the renewal stock \(K\). It is injective
+  and reversible (C-PERM). It maps into a space that grows with the archive, so it is not a permutation.
 - Because the stock enters in a known state, the next \(h\) is a function of \(h\) and \(s\) alone. Call
   that function \(M_s\). It need not be injective.
 - Its eventual image \(\Omega_s=\bigcap_n M_s^n(H)\) is the set of states on limit cycles. \(M_s\) is a
@@ -310,11 +316,16 @@ dose-proportional record law. They do not bear on (a) or (b).
   N4 applies the same criteria and first-match rule to it, using R5 where its hypotheses hold.
 - **Tie-break.** The arm's reported label is the lower-numbered of the finite and N4 labels. If N4 returns
   INCONCLUSIVE, the finite label stands, qualified "finite model only". Both labels are reported.
-- Where N4's outcome sequence is the coding of an irrational circle rotation by two intervals, the
-  Morse–Hedlund bound applies: at most \(n+1\) factors of length \(n\), against the \(2^n\) needed for an
-  independent two-symbol sequence with both symbols at positive frequency. In that case (e2) fails at
-  \(n=2\) whenever both ports occur. Where the coding is not of that form, the factor count is computed
-  directly.
+- **Factor-count bounds.** An independent two-symbol sequence with both symbols at positive frequency
+  needs all \(2^n\) factors of length \(n\). Two cases of N4's outcome sequence are known:
+  - **Sturmian coding** (interval length equal to the rotation angle of an irrational circle rotation): by
+    Morse–Hedlund there are exactly \(n+1\) factors of length \(n\). Here (e2) fails at \(n=2\) whenever
+    both ports occur.
+  - **General two-interval coding of an irrational rotation:** complexity is at most \(2n\)
+    (Alessandri–Berthé). Here (e2) is guaranteed to fail by \(n=3\), since \(6<8\), whenever both ports
+    occur.
+
+  In every other case the factor counts are computed directly.
 
 ## 5. Reused results and controls
 
@@ -326,7 +337,7 @@ dose-proportional record law. They do not bear on (a) or (b).
 | R2 | #1732 contact-order formula, slot-1 table, exclusivity and hold | One token and empty stores per slot (restored by H-RENEW). The no-wrap clause holds only in slot 1, so after slot 1 only the gate, exclusivity and permutation parts are reused, and the timing is re-derived. |
 | R3 | #1731 energy-blind projection | Arming by threshold alone. Used only as control C-REP. |
 | R4 | Fixture energies | Both apertures open and marker disengaged, or the single-aperture row. The delay is supplied. |
-| R5 | [O] Weyl equidistribution; Oxtoby's unique-ergodicity theorem; Kronecker's theorem on orbit closures of torus rotations; coding of a rotation by intervals (Sturmian words, Morse–Hedlund) | A continuous map on a compact metric space. Rotation vectors are checked for rational dependence. For indicator observables the boundary must be Haar-null. N4 only. Each statement is read at its source before use (Step 4). |
+| R5 | [O] Weyl equidistribution; Oxtoby's unique-ergodicity theorem; Kronecker's theorem on orbit closures of torus rotations; coding of a rotation by intervals (Sturmian words, Morse–Hedlund; complexity of two-interval codings, Alessandri–Berthé) | A continuous map on a compact metric space. Rotation vectors are checked for rational dependence. For indicator observables the boundary must be Haar-null. N4 only. Each statement is read at its source before use (Step 4). |
 | R6 | [O] Semiclassical photodetection (Lamb–Scully); single-photon anticorrelation (Grangier–Roger–Aspect); threshold-detection models of classical random fields (Khrennikov); the subquantum H-theorem (Valentini) | Comparison literature only, read before closure (Step 4). None is imported as a premise. Each mechanism's supplied ingredients are recorded against this construction's. |
 | R7 | BSM-1 K-LL ([REPORT l.30–95]([B]/verification/programmes/oi-qm/reconstruction/born-sel-measure-1059-20261130/REPORT.md#L30-L95), on `main`) | Supports "P4-type noise selects by a supplied law". A template for CC-NOISE only. |
 
@@ -337,12 +348,12 @@ All controls run at CK-1, on each arm's own maps, before any (b), (c1), (d2) or 
 | ID | Control | Fails if |
 | --- | --- | --- |
 | C-REP | Re-derive #1732's four-row slot-1 winner table and the tied-train alternation from the stated rule. Re-derive #1731's equal projection for energy-blind gates. | Any row or statement differs from the record. |
-| C-PERM | \(G_s\) is a bijection on \((h,A,K)\), with archive and consumed stock booked, for Arm A, and for Arm B with H-BACK. Report whether \(M_s\) is injective and the size of \(\Omega_s\) at every map. | \(G_s\) is not injective, or the archive or the stock is unbooked. Non-injectivity of \(M_s\) is a reported fact, not a failure. |
+| C-PERM | \(G_s\) is injective and reversible on \((h,A,K)\), with archive and consumed stock booked, for Arm A, and for Arm B with H-BACK. Report whether \(M_s\) is injective and the size of \(\Omega_s\) at every map. | \(G_s\) is not injective, or the archive or the stock is unbooked. Non-injectivity of \(M_s\) is a reported fact, not a failure. |
 | C-PRES | Arm B gives every \(h\) the same slot-1 outcome as Arm A, since the back-action acts after capture. | Some slot-1 outcome changes. |
 | C-INV | List the invariants of \(M_s\) on \(\Omega_s\) found, starting with \(x_0+x_1 \bmod 32\) for Arm A at S1–S6. Each (b) cell states how it treats them. | A (b) cell ignores a listed invariant. |
 | C-FINE | The total-variation distance between two initial laws on \((h,A,K)\) is preserved by \(G_s\). No cell claims fine-grained convergence. A contraction of the \(h\)-marginal is reported together with the distance it moves into \(A\). | A cell claims fine-grained convergence, or reports a contraction of the \(h\)-marginal without the archive account. |
 | C-DET | S6 gives \(P_1=0\). Its efficiency enters the common \(\eta\). | A port-1 capture occurs at S6. |
-| C-EXP | On each arm's own \(M_s\), compute the event law at doses (6,2) and (7,1) once. Compare it with two target tables: energy-proportional doses, giving targets \((3/4,1/4)\) and \((7/8,1/8)\), and amplitude-proportional doses, giving targets \((9/10,1/10)\) and \((49/50,1/50)\). The result records that the arming frequencies are fixed by the doses on every orbit, so the preparation dependence and the exponent come from the dose map. | (c1) reports a match against both target tables, which would show that the comparison does not read the computed law. |
+| C-ARM | Exhaustive check of the dose-to-arming identity on each arm's own maps. Arm A: on every limit cycle at every setting, port \(i\)'s per-slot threshold-crossing frequency is \(e_i/8\). Arm B: report the crossing frequencies on every limit cycle; no identity is asserted (§3.2). Reported comparison only, not a criterion: the targets under an amplitude-proportional dose map, \(\sqrt{P_i}/(\sqrt{P_0}+\sqrt{P_1})\), for example \(\sqrt3/(\sqrt3+1)\) at S2 and \(\sqrt7/(\sqrt7+1)\) at S4. | Arm A: some limit cycle at some setting has a crossing frequency other than \(e_i/8\). Arm B: a crossing frequency is missing from the report. |
 | CC-SUP | Countercontrol on each arm's own maps. Construct a supplied law on \(h\) that reproduces the S1–S7 targets: tailored per setting, and setting-independent if one exists. The generator must label it SUPPLIED-PROPORTIONAL, never label 5. | The generator labels a supplied law as selected, or (a) cannot tell it from a selected one. |
 | CC-NOISE | Countercontrol. An i.i.d. refresh of \(q\) or \(x_i\) (K-LL template) is labelled supplied. | It counts toward (a). |
 | C-SEQ | Apply the (e2) comparison to two known record laws. (i) #1732's tied-train alternating mixture, which has fair one-slot marginals at S1: it must fail (e2), with the recorded distance \(1-2^{1-N}\) on its winner projection. (ii) The independent product of the S1 law: it must pass. | (i) passes (e2), or (ii) fails it. Either makes (e2) vacuous. |
@@ -355,7 +366,7 @@ All controls run at CK-1, on each arm's own maps, before any (b), (c1), (d2) or 
 - **N0 (CK-0).** Commit the §3.3 targets and settings unchanged, quote #1732's rule text, and audit its
   determinacy on wrapped values.
 - **N1 (CK-1).** All §5.2 controls on each arm's own maps: C-REP, C-PERM, C-PRES, C-INV, C-FINE, C-DET,
-  C-EXP, CC-SUP, CC-NOISE, C-SEQ and C-TGT.
+  C-ARM, CC-SUP, CC-NOISE, C-SEQ and C-TGT.
 - **N2 (CK-2).** Arm A cells (a)–(e) at S1–S7 and the mixed schedules. Arm A is the cheap baseline.
 - **N3 (CK-3).** Arm B, the same cells, with \(\Omega_s\), the transients and the archive account.
 - **N4.** Continuum rule of §4. Only after finite label 4 or 5.
@@ -368,7 +379,7 @@ derivations accompany it where available. The enumeration is listed in the execu
 run locally (§A.40), and committed with its command and expected output (§A.42 item 1).
 
 **Productivity test, fixed now (§A.31).** The unit is a gem if it yields a fact stronger than "the global
-dynamics is a permutation": for example, an identified invariant that blocks selection, an Arm B
+dynamics is injective and reversible": for example, an identified invariant that blocks selection, an Arm B
 contraction to one limit-cycle law with its archive account, or an exact record law at the hold-outs.
 Otherwise it is recorded as coherence only.
 
@@ -382,7 +393,7 @@ Otherwise it is recorded as coherence only.
 | Rule unchanged except carry-over, H-BACK and H-RENEW | CK-0 quotation of #1732, and C-PRES |
 | Global reversibility kept; contraction only of the \(h\)-marginal, with the archive account | C-PERM and C-FINE at CK-1 |
 | Controls before verdicts | The CK-1 commit precedes CK-2 |
-| Dose-supplied preparation dependence identified before (c1) | C-EXP at CK-1, and the fixed result header |
+| Dose-supplied preparation dependence identified before (c1) | C-ARM at CK-1, and the fixed result header |
 | Supplied laws never counted as selection | CC-SUP and CC-NOISE at CK-1, and the generator check at CK-4 |
 | (e2) decided separately from (c), on the same \(M_s\) with nothing added | C-SEQ at CK-1. Every (e2) cell uses the same \(M_s\) as its (c1) cell. |
 | Full per-incident accounting, with no capture as an outcome | Every cell table carries the \(\varnothing\)/loss column |
