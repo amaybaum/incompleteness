@@ -56,7 +56,7 @@ Not reassessed: Main §1.3's C1–C4 diagnostics ([Main L70–L80](../../../../.
 
 **Reference preparation \(\mu_0\)**, fixed here before execution: \(q_1\) uniform, the unique invariant law of the projected flip (R5). Full readiness, funding and delivery. Selector draws independent of everything else and of each other, with weight \(p\). A policy seed independent of everything else.
 
-**Choice policies.** (i) Fixed: \(d=\text{read}\) or \(d=\text{withhold}\) in both attempts. (ii) Record-dependent: \(d\) a stated function of the accessible \(t_w\) record and the seed.
+**Choice policies.** (i) \(d\) independent of \(Z\): fixed at \(d=\text{read}\) or \(d=\text{withhold}\) in both attempts, or set by the seed. (ii) Record-dependent: \(d\) a stated function of the accessible \(t_w\) record and the seed.
 
 **Complete record per attempt.** Preparation and selector records; eligibility; delivered settings and timing; counter inputs and final values; threshold pulses, contact times \(\tau_i\), refusals; token and charge transfers; \(W_i\), \(R_i\) with identities and \(\bot\); choice and seed; marker status; work ledger. Three access levels are declared for the audit in §4: (α) detector flags and identities only; (β) α plus contact times and counters; (γ) β plus the accessible preparation, drive and ledger records, excluding the selector register. The selector draw \(s\) is kept only in the full ledger.
 
@@ -110,7 +110,7 @@ Each can fail. A failed or vacuous control voids every verdict that depends on i
 | CC1 | Reader variant: swap \(L_i\) with an ancilla prepared blank at one tick-5 step, swap back at a later one, so that \(Z\) changes on admitted states with \(L_i=1\) | (E) holds and (P) is reported violated at the intermediate step | The stepwise check passes it, which makes the check vacuous |
 | CC2 | Reader variant: copy \(L_i\) into the reader register, later uncopy | (P) holds, (I) is reported violated, and the marker kernel's dependence on \(L_i\) is reported | (I) passes it, or the dependence goes unreported |
 | CC3 | Reader variant: flip \(L_i\) without restoring it | (E) and the identity-matched readback report invalid at \(t_r\) | The readback scores it as preserved |
-| CC4 | Preparation variant: selector trace in an accessible preparation record | The audit reports \(s\) determined by the \(t_w\) record at access level γ | The audit misses it |
+| CC4 | Preparation variant: selector trace in an accessible preparation record, with the drive and work fields of γ masked, run at \(\phi=\pi/2\) under \(\mu_0\), where α and β do not identify \(s\) (§4) | On the masked γ record, the audit reports \(s\) determined by the \(t_w\) record, and reports it undetermined by the masked γ record without the trace | The audit misses the trace, or reports \(s\) determined without it |
 | CC5 | Policy: \(d=\text{read}\) exactly when \(W_0=1\) | Route-conditional earlier law shows the selection imposed by construction. The policy-summed earlier marginal equals the fixed-route marginal | Either relation is violated (a bookkeeping error) |
 | CC6 | Full finite update with all added registers | Exhaustive check that it is a permutation and that each attempt's total mass is one; for the continuous registers \((X,P_X)\), on the admitted values \(X\in\{1,3/2\}\) or by inverting the flow of \(H_{\rm rd}\) | Non-injective step, or lost or double-counted mass |
 
@@ -133,7 +133,7 @@ Each can fail. A failed or vacuous control voids every verdict that depends on i
 
 These are stated before execution. The headline is generated from the per-quantity verdicts, and several classes may apply at once, per setting.
 
-- **Unified, scoped positive.** Assessed on the fixed policies (i) only; policy (ii) is reported as a selection effect (CC5, K9). (P) and (I) hold and the controls pass. On the read route the conditional detector laws at access level α differ across the marker branches, and \(s\) is not a function of the \(t_w\) record at access levels α and β. Q1 holds. Q3 and Q4 reach a reference match, with \(p=1/2\) as a selector input. Q2 and Q5 reach a reference match. By its conditions a positive result coexists with early marker information classed partial distinguishability, as in B, where the port outcome partially distinguishes the complementary marker branches.
+- **Unified, scoped positive.** Assessed on policy (i) only; policy (ii) is reported as a selection effect (CC5, K9). (P) and (I) hold and the controls pass. On the read route the conditional detector laws at access level α differ across the marker branches, and \(s\) is not a function of the \(t_w\) record at access levels α and β. Q1 holds. Q3 and Q4 reach a reference match, with \(p=1/2\) as a selector input. Q2 and Q5 reach a reference match. By its conditions a positive result coexists with early marker information classed partial distinguishability, as in B, where the port outcome partially distinguishes the complementary marker branches.
 - **Records preserved, law not matched (scoped negative).** (P) and Q1 hold, and at least one of Q2–Q5 is a mismatch or only a supplied-law match.
 - **Endpoint-only preservation (negative).** (E) holds and (P) fails for the declared reader.
 - **Record not preserved (negative).** (E) fails.
