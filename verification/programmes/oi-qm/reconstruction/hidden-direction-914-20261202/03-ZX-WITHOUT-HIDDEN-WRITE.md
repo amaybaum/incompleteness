@@ -1,0 +1,37 @@
+# Lane 3 — The two-slot Z/X fragment with an autonomous hidden mask
+
+**Goal link (§A.47).** Advance OI–QM reconstruction under #914 by testing whether one reversible classical interface can reproduce a fixed record law while the hidden update remains independent of observer actions. This is one paper plan for review and separate execution approval. [Main §1.3, C4][c4] · [Accepted #1721 fragment][zx]
+
+## Fixed benchmark and resources
+
+Retain the four labels \(a=(a_0,a_1)\), with independent prepared bits \(z,x\) correct to \(a_0,a_1\), respectively, with probability \(p=(1+1/\sqrt2)/2\). Match their specified qubit states \(\rho_a=[I+((-1)^{a_0}Z+(-1)^{a_1}X)/\sqrt2]/2\) and projective Pauli Lüders instruments. Put the original two-slot schedule on one common absolute clock. Allow either request at either slot, repeated and crossed reads, adaptive choice, and stopping. Every issued ideal read has zero failure or refusal mass. The physical record counts every intent, preparation, time, failure, refusal and available side or return field. The label indexes the preparation and its available copies enter the record. [Benchmark and original budget][zx]
+
+## Test one common map
+
+Include available apparatus resources, commands, retained records and outcome slots in \(v\), regardless of their microscopic read resolution. In the fixture, \(h\) holds four pre-existing bits and a common initial phase. The phase advances cyclically once per slot and selects a tap from those bits. For each issued read at slot \(j\), try a reversible copy into a supplied blank \(o_j\) and a mask on the unqueried coordinate. With chosen coordinate \(c\), other coordinate \(u\), and current stream bit \(m_j(h)\), test
+\[
+(c,u,o_j)\longmapsto(c,u\oplus m_j(h),o_j\oplus c).
+\]
+Hold the selected request fixed for each gate and retain its controller history. Use the same autonomous, reversible phase advance \(g\) under every allowed request, stop, idle and preparation setting. A stopped slot performs no read while time advances. Compare two allowed interventions at the same incoming \(h\) and clock to test the proposed absence of a write. Keep the mask's influence on the carrier explicit. Ledger every prepared blank, usable tap, old distinction and retained command. A causally inaccessible register supplies neither a tap nor storage.
+
+Test per-\(h\) reversibility, the first marginals, repetition and the crossed conditional. For each fixed preparation and first request, let \(P\) include the complete first outcome, existing records, timing, side fields and policy inputs. On a qualified crossed branch test whether the actual conditional law of the old \(u\) XOR the first mask is fair, with the chosen action and any control state accounted for. Compare supplied masks independent and fair conditional on \(u\) and that prefix with a correlated or retained mask control at matched pooled calibration. A changed posterior for \(h\) on observing \(P\) records information already present. Charge acceptance flags at the stage where they become available. Check equality of entire continuation kernels before carrying fixed-schedule results over to adaptive and stopped laws. [Conditional-control and prefix bounds][refresh] · [Failure-inclusive refresh control][conditional]
+
+Allow one reuse on the next two fixed slots. Carry the actual last state, controllers, records, spent slots and supply through failures and stops. Account separately for a new carrier preparation, blanks and the two later taps. Compare a continued stream with a matched retained-mask law and qualify the later conditional after the retained prefix. Freeze the admitted clock and observed fields before comparing. Use the supplied response-table representation as a control. Require one common map across all labels and policies and one fixed pre-action preparation law per label. Compare the one original extra schedule separately. The shear of the original \(z,x\) followed by \(Z\) is paired only with the specified quarter-\(X\) rotation followed by \(Z\). Any actual extra access changes the menu under test. [Assigned extra schedule][shear]
+
+## Physical and purification boundaries
+
+Physical sourcing starts at joint matched ready preparation of the biased carrier family, stream and phase under one independently supported law and clock. Then qualify the common reversible read, one-way coupling, probe control, resource renewal and available side contacts. Pooled fairness and a supplied table establish neither native preparation nor physical selection of the Born law. Stop the source assessment at the first unsupported link. [BORN-SEL preload result][born]
+
+Keep purification existence and essential uniqueness separate. On one qualified fixed partner, existence needs an admitted operationally pure joint extension with the designated local marginal. Check whether its preparation requires a write into \(h\) or can use a pre-existing joint preparation. Uniqueness tests the orbit of that fibre under admitted reversible partner-only controls at matched timing. A trivial admitted action can relate all purifications only if each nonempty fibre is a singleton on the operational quotient. Independently qualify any apparatus partner. Preserve the finite-polytope obstruction and the existing source and partner-control gates. [Geometry and marginal][geometry] · [Partner-control plan][partner]
+
+Deliver one report on exact, approximate or separating full records for the stated fragment, the one reuse and the assigned extra schedule, together with the physical source ledger. Stop there. Physical measurement sourcing remains **NOT PASSED** and QX-4a remains blocked. [Programme status][status]
+
+[c4]: https://github.com/amaybaum/incompleteness/blob/c79d18f647231bef2490c249f1ca0b2b1affe87c/papers/Main.md#L72-L80
+[zx]: https://github.com/amaybaum/incompleteness/blob/eb63c4323e4d4fe8260a156609ebf33f5958d60d/verification/programmes/oi-qm/reconstruction/hobs-quantum-structure-914-20261202/1-QUANTUM.md#L7-L33
+[shear]: https://github.com/amaybaum/incompleteness/blob/eb63c4323e4d4fe8260a156609ebf33f5958d60d/verification/programmes/oi-qm/reconstruction/hobs-quantum-structure-914-20261202/1-QUANTUM.md#L35-L51
+[refresh]: https://github.com/amaybaum/incompleteness/blob/5beb9ac22c2abf08d2e72263f138cb9941163eed/verification/programmes/oi-qm/reconstruction/hobs-operational-purification-914-20261202/4-REFRESH.md#L25-L47
+[conditional]: https://github.com/amaybaum/incompleteness/blob/5ae374b74b874f1a40a8eef067ad875c733a27f4/verification/programmes/oi-qm/reconstruction/organized-preparation-914-20261202/3-CONDITIONAL-REFRESH-RESULT.md#L9-L40
+[born]: https://github.com/amaybaum/incompleteness/blob/2626fc622aac7079ec09d0aa121968767dc81bb6/verification/programmes/oi-qm/born/physical-law-selection-1059-20261201/RESULT.md#L17-L34
+[geometry]: https://github.com/amaybaum/incompleteness/blob/5beb9ac22c2abf08d2e72263f138cb9941163eed/verification/programmes/oi-qm/reconstruction/hobs-operational-purification-914-20261202/1-GEOMETRY.md#L27-L39
+[partner]: https://github.com/amaybaum/incompleteness/blob/5beb9ac22c2abf08d2e72263f138cb9941163eed/verification/programmes/oi-qm/reconstruction/hobs-operational-purification-914-20261202/03-purification-uniqueness.md#L5-L15
+[status]: https://github.com/amaybaum/incompleteness/blob/5ae374b74b874f1a40a8eef067ad875c733a27f4/verification/programmes/oi-qm/reconstruction/organized-preparation-914-20261202/SYNTHESIS.md#L24-L28
