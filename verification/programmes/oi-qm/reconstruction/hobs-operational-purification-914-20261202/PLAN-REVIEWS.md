@@ -34,8 +34,8 @@ The initial review requested an explicit product-biased and mixture preparation 
 
 ## 6. Composition and reconstruction
 
-**ACCEPT** at SHA-256 `16e2f905daf4155fc27a12fd3859e0599e441e4045fbdd9b40fb9d6fe3bfdf53`. [Exact plan](06-composition-reconstruction.md)
+**ACCEPT** at SHA-256 `dce0e49cb7cf5d595b166be017acd2c0d80bad28d3435dd9c9474435a87787b3`. [Exact plan](06-composition-reconstruction.md)
 
-The reviewer accepted the six CDP premise checks, the common interface, the historical versus preserved AOP-KIN statuses, FP-4 and the comparison assumptions. A focused correction aligned the Hardy–Wootters and Renou article section locators with the verified passages. The reviewer confirmed the exact final digest.
+The reviewer accepted the six CDP premise checks, the common interface, the historical versus preserved AOP-KIN statuses, FP-4 and the comparison assumptions. A focused correction aligned the Hardy–Wootters and Renou article section locators with the verified passages. The reviewer confirmed the exact final digest. A citation-only correction replaces the truncated #1721 locator with the canonical head. The as-published plan remains in the ancestry at `e69346787628a8ec7eb7617c18fc261cbedd52a5`, SHA-256 `16e2f905daf4155fc27a12fd3859e0599e441e4045fbdd9b40fb9d6fe3bfdf53`.
 
 The consolidation and publication authority are recorded on #914. [Owner decision](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7343656598) · [Decision brief](DECISION.md)
