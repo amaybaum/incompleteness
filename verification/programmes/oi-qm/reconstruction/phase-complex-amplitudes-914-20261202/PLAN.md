@@ -1,9 +1,9 @@
 # Phase and complex amplitudes: is the vacuum law natively selected? — plan
 
-**Standing.** Revision 1 of a paper-only research plan under #914 decision 5, lane "quantum phase
+**Standing.** Revision 2 of a paper-only research plan under #914 decision 5, lane "quantum phase
 and complex-amplitude sourcing" (stage 2; native preparation and probability selection keep the
-higher priority). Revision 0 (`d83d4086`) received an independent REVISE; §14 maps each finding to
-its disposition. The plan executes nothing, adopts no premise, changes no manuscript, Lean module or
+higher priority). Revisions 0 (`d83d4086`) and 1 (`0fe49f9e`) each received an independent REVISE;
+§14 maps every finding to its disposition. The plan executes nothing, adopts no premise, changes no manuscript, Lean module or
 registry, and requests no merge. Execution needs one independent non-author acceptance of this
 exact file (recorded in [PLAN-REVIEWS.md](PLAN-REVIEWS.md)) and then a separate owner execution
 approval. Physical measurement sourcing is **NOT PASSED** and is not tested here. Every verdict of
@@ -19,9 +19,12 @@ existing proofs." "Check for completed or overlapping work before starting." "Lo
 mechanisms and transferable mathematical results." "No further scope expansion."
 
 **Goal link (§A.47).** OI–QM reconstruction (#914, highest priority), through #1217
-(Foundational). On the observer-level real lift, every stationary centred Gaussian law has a
-per-frequency covariance of the form λ(k)·g_J(k)⁻¹ (with J_F-Hermitian blocks on degenerate
-frequencies), and the quantum vacuum is the member with λ constant. The corpus has shown that the
+(Foundational). On the observer-level real lift, under translation invariance (TI), every
+stationary background law has a per-frequency covariance of the form λ(k)·g_J(k)⁻¹ (with
+J_F-Hermitian blocks on degenerate frequencies); without TI it is a positive J_F-complex-linear
+operator commuting with F. The vacuum member is c·g_J⁻¹ with c > 0. Gaussianity of the law is used
+only where SMD-sourcing Theorem P applies (Z^d, 0 < abs(μ) < 1, its full hypotheses TP); at
+αμ = 1/d and on finite tori the unit works with covariances only. The corpus has shown that the
 vacuum is not selected by maximal entropy, by relaxation from the corpus's initial laws or by
 symmetry, and that choosing it is target-motivated (P2-MIN). The unit decides, for a list of
 candidates fixed in §4, whether anything native to the substratum or to the observer forces the
@@ -47,9 +50,9 @@ Liouville.
 | Record | Scoped result | Layer |
 | --- | --- | --- |
 | COMPLEX-CARRIER-1 r2, [Theorem 1](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/complex-carrier-20261126/REPORT-r2.md#L80-L130), [preservation §2](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/complex-carrier-20261126/PRESERVATION.md#L36-L68) | A complex structure commuting with F and tamed by ω exists iff E is positive definite, and is then unique, J_F; g_J(x, y) = ω(J_F x, y) = E(s(A)⁻¹x, y), so per mode g_J = E/sin θ. Under an indefinite changed form ω_B on a degenerate eigenspace the tamed commuting structures form a family S_t. Proposition 2: J_F is not site-local. Proposition 3: J fails on the null sector at α = 1/d. Proposition 7: F-stationary second moments are J-Hermitian off the null sector. | Paper, conditional on LIN and LIFT; model-reviewed. |
-| P2-MIN, candidate x6 KVP ([amendment](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/p2-min-20261127/amendments/AMENDMENT-1.md#L37); [r1 §3.4](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/p2-min-20261127/REPORT.md#L150-L180); [r2/r3 §3.4](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/p2-min-20261127/REPORT-r2.md#L290-L325)) | KVP (the observer's maximal-knowledge background is the F-stationary Gaussian with covariance c·g_J⁻¹) fails Q0. (G): Cesàro limits have covariance λ(k)·g_J(k)⁻¹ with λ(k) = ½ tr(g_J(k)C₀(k)); KVP needs λ constant; white noise gives the thermal law E⁻¹, the thermal law is a fixed point, the vacuum gives 0. (S): maximal entropy at a fixed conserved quadratic form Q gives covariance ∝ Q⁻¹, and the conserved forms include E, g_J, Q_B, P_C and every ω_B; "choosing g_J is the vacuum choice, which is target-motivated, and the scale c is free". NC BLOCKED: the native process is a Wigner-nonnegative sampler with finite-resolution reads (Mari–Eisert, cited not re-read). CS ASSUMES. | Paper, model-reviewed; conditional on white noise as the lift of product Haar (a LIFT reading) and abs(αμ) < 1/d. |
-| SMD-sourcing, [Theorem P](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/smd-sourcing-20261126/REPORT.md#L111-L121) | On Z^d with 0 < abs(μ) < 1, a law that is F-stationary, has uniformly bounded moments of all orders and clustering cumulants (K2) is a centred Gaussian. No translation, cubic or J-invariance is used. | Paper. |
-| MECH-1, [§6.5](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/mechanism-1-20261107/DESIGN.md#L1070-L1075) and [Theorem W](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/mechanism-1-20261107/DESIGN.md#L465-L480) | At odd prime q, native processes act as stabilizer instruments (Theorem W, using Gross). The continuum counterpart is the Bartlett–Rudolph–Spekkens epistricted Liouville theory; a qubit rotation would still need non-Gaussian, Wigner-negative resources. | Paper. |
+| P2-MIN, candidate x6 KVP ([amendment](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/p2-min-20261127/amendments/AMENDMENT-1.md#L37); [r1 §3.4](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/p2-min-20261127/REPORT.md#L150-L180); [r2/r3 §3.4](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/p2-min-20261127/REPORT-r2.md#L290-L325)) | KVP (the observer's maximal-knowledge background is the F-stationary Gaussian with covariance c·g_J⁻¹) fails Q0. (G): Cesàro limits have covariance λ(k)·g_J(k)⁻¹ with λ(k) = ½ tr(g_J(k)C₀(k)); KVP needs λ constant; white noise gives the thermal law E⁻¹, the thermal law is a fixed point, the vacuum gives 0. (S): maximal entropy at a fixed conserved quadratic form Q gives covariance ∝ Q⁻¹, and the conserved forms include E, g_J, Q_B, P_C and every ω_B; "choosing g_J is the vacuum choice, which is target-motivated, and the scale c is free". NC BLOCKED: the native process is a Wigner-nonnegative sampler with finite-resolution reads (Mari–Eisert, cited not re-read). CS ASSUMES. | Paper, model-reviewed; conditional on white noise as the lift of product Haar (a LIFT reading), abs(αμ) < 1/d and full translation invariance of the laws; the NC cell's finite-q companion (Lemma P) is stated for odd prime q. |
+| SMD-sourcing, [Theorem P](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/smd-sourcing-20261126/REPORT.md#L111-L121) | On Z^d, for the nearest-neighbour offset-free update at M = μI_6 with 0 < abs(μ) < 1, a law on configuration space X that is F-stationary, has uniformly bounded moments of all orders and clustering cumulants (K2) is a centred Gaussian. No translation, cubic or J-invariance is used ([setting](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/smd-sourcing-20261126/REPORT.md#L56-L67); [premise audit](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/smd-sourcing-20261126/REPORT.md#L428-L437)). The massless point αμ = 1/d is outside its range. | Paper. |
+| MECH-1, [§6.5](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/mechanism-1-20261107/DESIGN.md#L1070-L1075) and [Theorem W](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/mechanism-1-20261107/DESIGN.md#L465-L480) | Theorem W, using Gross: for q an odd prime, under the R-W identification, and when every ancilla law has a quantum state as its R-W image, every finite native protocol acts as a quantum stabilizer instrument. The continuum counterpart is the Bartlett–Rudolph–Spekkens epistricted Liouville theory; a qubit rotation would still need non-Gaussian, Wigner-negative resources. | Paper. |
 | O-ACC2, [evidence row](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/o-acc2-914-20261130/EVIDENCE.md#L59) | Thermal and KVP laws: "(S) fails", the choice of form and scale free; real carrier. | Paper. |
 | MR★ S-L7, [MR-star.md](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/measurement-record-formation/amendments/MR-star.md#L603-L618); apparatus-1, [SA-1](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/apparatus-1-20261107/DESIGN.md#L277-L310) and [ladder](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/apparatus-1-20261107/DESIGN.md#L1025-L1068) | Single-time current-slice reads are isotropic; consecutive reads are conjugate (conditional on access). Under SA-1 (reciprocal native coupling; per-edge arming P3; terminal registration; half-known ready cells) and E-iso the restriction survives retention and gives the toy bit. Its continuum rung is MP-2, a classical-spin S² cell; open items include the odd-q case (since decided by MECH-1 Theorem W). "A bound read off from the quantum target is a reconstruction, not a source." | Paper. |
 | COMPLEX-PHYS, [CX-OSC and N-OE](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/complex-phys-1217-20261130/REPORT.md#L341-L357) with [L470–L478](https://github.com/amaybaum/incompleteness/blob/0907679d79ab0dea95e8c17fb87e4632b206ce94/verification/programmes/oi-qm/reconstruction/complex-phys-1217-20261130/REPORT.md#L470-L478) | Structures defined from (F, ω) alone hold for real, complex and quaternionic descriptions (SEL-NONE); the positive-branch generator H = ½E(θ s⁻¹x, x) is positive exactly when E is. | Paper, model-reviewed. |
@@ -72,12 +75,14 @@ Liouville.
 
 ### 1.3 What is open, and which part this unit takes
 
-Given LIN, LIFT and Theorem P's conditions, the background is a centred Gaussian whose covariance
-is fixed by λ(·) (and Hermitian blocks on degenerate frequencies). The consequences of the vacuum
-member are already recorded: J_F (COMPLEX-CARRIER), BRS-type complementarity at the Gaussian level
-(MECH-1 §6.5, apparatus-1, S-L7) and the Gaussian, simulable boundary (P2-MIN NC; MECH-1 §6.5). The
-one link no record supplies is a native reason for the vacuum member: KVP was examined only as a
-posit and found target-motivated. This unit takes that link and nothing else.
+J_F comes from (F, ω) alone (Theorem 1), and every F-stationary second moment, the thermal law
+E⁻¹ included, is J_F-Hermitian (Proposition 7). So the complex structure, and relative phase as a
+J_F rotation, do not depend on which stationary law is the background. What the vacuum member adds
+is the pure (Fock-type) background and its scale: the minimum-uncertainty Gaussian fragment in
+which the recorded BRS-type complementarity (MECH-1 §6.5, apparatus-1, S-L7) and the Gaussian,
+simulable boundary (P2-MIN NC; MECH-1 §6.5) are stated. The one link no record supplies is a native
+reason for that member: KVP was examined only as a posit and found target-motivated. This unit
+takes that link and nothing else.
 
 Overlapping open threads, not duplicated: approximate LIFT (#1636); AOP-QDIST-1 (#1665);
 finite-precision operational equivalence (#1738), which owns resolution limits as such; native
@@ -99,7 +104,7 @@ preparation (#1735); probability selection (#1736); NL-ENERGY (#1049).
 | Principle selecting complex over real or quaternionic QT | no: COMPLEX-PHYS | no | — | — | — | not chosen |
 | Weil polarization at q = 2; odd-q stabilizer rung | no: C5, polarization closure; MECH-1 Theorem W | — | — | — | — | not chosen |
 | G4 Q2(c) spectral sign | no: branch-dependent, principal branch indistinguishable at integer ticks (G4 tier 1 §2); positivity recorded in COMPLEX-PHYS N-OE | — | — | — | — | not chosen |
-| **Native selector of the vacuum member λ(k) = const, with non-fitted scale** | yes: KVP examined only as a posit | yes: every Gaussian-level consequence of §1.3 hangs on it | yes | yes (§10) | yes | **chosen** |
+| **Native selector of the vacuum member c·g_J⁻¹ (c > 0), with non-fitted scale** | yes: KVP examined only as a posit | partly: complex structure and relative phase do not depend on it (§1.3); the minimum-uncertainty fragment and its complementarity do | yes | yes (§10) | yes | **chosen** |
 
 ***
 
@@ -107,60 +112,73 @@ preparation (#1735); probability selection (#1736); NL-ENERGY (#1049).
 
 Each hypothesis is stated as a physical property, then its mathematical form, with its support now
 at the mathematical (M), physical (P) and empirical (E) levels, weaker alternatives sought, and the
-verdicts that depend on it. None is adopted. Every conclusion carries every hypothesis it uses; P3
-and the Theorem P conditions are carried into every conclusion that uses them.
+verdicts that depend on it. None is adopted. Every conclusion carries every hypothesis it uses; P3,
+TI, TP and H-SAT are carried into every headline that uses them.
 
 | Id | Physical property | Mathematical form | Support (M / P / E) | Weaker alternatives sought | Verdicts depending on it |
 | --- | --- | --- | --- | --- | --- |
 | LIN | Small disturbances of the observer-level field superpose. | F linear on the lift. | M: consistent, used throughout COMPLEX-CARRIER. P: explicit local hypothesis (A5 withdrawal). E: none specific. | Leading-order linearity (EMERGENT-LIN), not used here. | All. |
-| LIFT | The observer-level description of the substratum is a real field on Z^d or T. | Existence of the real lift; white noise as the lift of product Haar where P2-MIN uses it. | M: consistent. P: open (COMPLEX-CARRIER; #1636). E: none. | Approximate LIFT (#1636). | All. |
-| TP | The observer's background is time-stationary, has bounded moments and short-range correlations. | Theorem P's L-SDS, moments, K2. | M: Theorem P. P: stationarity is the background reading of SMD; clustering is unsourced. E: none specific. | Stationarity with second moments only (then Gaussianity is not concluded and §5 works with covariances only). | Gaussian form of the background; every verdict that uses Gaussianity. |
-| P3 | The observer can switch individual couplings on and off per tick. | Per-edge, per-tick arming of the update's coefficient (SA-1(a′)). | M: consistent. P: not native; owner Lane 1 instruction "do not import an external controller" applies. E: none. | The fixed native coupling only (generated group F^t). | Only NS-3(b), stated separately with and without P3. |
+| LIFT | The observer-level description of the substratum is a real field on Z^d or T. | Existence of the real lift; for NS-4 the lift map family ℓ_s of §4. | M: consistent. P: open (COMPLEX-CARRIER; #1636). E: none. | Approximate LIFT (#1636). | All. |
+| TI | The background looks the same at every site. | The law is invariant under lattice translations. | M: consistent; needed for the λ(k) parametrization. P: the corpus's measure selections (Main Lemma 3; P2-MIN's laws) are translation invariant. E: none specific. | No TI: the covariance is a positive J_F-complex-linear operator commuting with F, and the vacuum member is still c·g_J⁻¹; statements without TI are marked. | Every λ(k) statement. |
+| TP | The background is exactly stationary under the same dynamics, has bounded moments of all orders and short-range correlations. | Theorem P's full hypotheses: Z^d; F nearest-neighbour, offset-free (b = 0), M = μI_6, 0 < abs(μ) < 1; the law on configuration space X; L-SDS; moments of all orders; K2. | M: Theorem P. P: stationarity is the background reading of SMD; clustering is unsourced. E: none specific. | Stationarity with second moments only: Gaussianity is then not concluded. This is the case at αμ = 1/d, on finite tori and on fixtures F1–F6. | Gaussianity of the background and every Gaussian-dependent corollary. |
+| P3 | The observer can switch individual couplings on and off per tick. | Per-edge, per-tick arming of the update's coefficient (SA-1(a′)). | M: consistent. P: not native; the owner's Lane 1 instruction "do not import an external controller" applies. E: none. | The fixed native coupling only (generated group F^t). | NS-3(b) with P3 only. |
 | E-iso | Protocol cells interact only through the armed edges. | Neighbour contributions absent during a protocol. | M: consistent. P: idealization, not derived. E: none. | — | NS-3(b), NS-5. |
-| H-FLOOR | The observer cannot localize any conjugate pair of the field below a fixed phase-space area. | σ + (iκ/2)Ω ≥ 0 on second moments (no Gaussianity needed). | M: consistent (Robertson–Schrödinger form). P: target-read unless one of NS-3 to NS-5 sources it; it is not the continuum form of SA-1(c), which states one known functional per ready cell. E: the empirical uncertainty relations are those of the quantum target, so cited as target, not support. | (i) floor on the observer's own record cells only; (ii) the literal SA-1(c) analogue (one known functional per ready cell); (iii) a floor on symplectic eigenvalues only. | The questions of NS-3 to NS-5 are whether H-FLOOR or a weaker alternative is sourced; no verdict assumes it. |
+| H-FLOOR | The observer cannot localize any conjugate pair of the field below a fixed phase-space area. | σ + (iκ/2)Ω ≥ 0 on second moments, κ > 0 (no Gaussianity needed). | M: consistent (Robertson–Schrödinger form). P: target-read unless one of NS-3 to NS-5 sources it; it is not the continuum form of SA-1(c), which states one known functional per ready cell. E: the empirical uncertainty relations are those of the quantum target, so cited as target, not support. | (i) floor on the observer's own record cells only; (ii) the literal SA-1(c) analogue (one known functional per ready cell); (iii) a floor on symplectic eigenvalues only. | NS-3 to NS-5 ask whether H-FLOOR or a weaker alternative is sourced; no verdict assumes it. |
+| H-SAT | The background carries as much knowledge as the floor allows, in every mode: it is pure. | All symplectic eigenvalues of σ equal κ/2 (σ + (iκ/2)Ω ≥ 0 with maximal kernel). | M: consistent. P: target-read: it is KVP's "maximal-knowledge background", which P2-MIN found target-motivated; no independent mechanism is known at `D`. E: none; vacuum fluctuations are the quantum target. | (i) saturation only on a subset of modes; (ii) saturation within a fixed factor; (iii) saturation only on the observer's own cells. | The N2 verdict of NS-3, NS-4 and NS-5: a floor alone gives λ(k) ≥ κ/2, not constant λ. |
 
 Gaussianity is not a separate hypothesis: where used, it follows from TP by Theorem P, and is
 otherwise not used.
+
+**Posited access and N1, fixed now.** "Stated observer access" in N1 means access as Main and SM
+state it. P3, E-iso and H-FLOOR's alternatives (i) and (ii) are posited access: they may enter a
+candidate only as named conditions, and a selector that depends on one is reported "NATIVE-SELECTOR
+conditional on ⟨condition⟩, not native access". H-SAT is subject to N1: a candidate whose N2 needs
+H-SAT fails N1 unless the unit states an independent physical mechanism for H-SAT that is not read
+from the quantum target; otherwise it is REPRESENTABLE-ONLY with "reduces to H-SAT" stated.
 
 ***
 
 ## 4. The question, the native-selector criterion and the candidates
 
-**Question.** On the real lift, under LIN, LIFT and TP, does any candidate below force the
-stationary background to be the vacuum member — covariance c·g_J⁻¹, that is λ(k) constant and every
-degenerate-frequency Hermitian block equal to c times the identity — with c fixed by native data
-rather than fitted?
+**Question.** On the real lift, under LIN and LIFT, with TI and TP where stated, does any
+candidate below force the stationary background to be the vacuum member — covariance c·g_J⁻¹ with
+c > 0, that is λ(k) constant and positive and every degenerate-frequency Hermitian block equal to c
+times the identity — with c fixed by native data rather than fitted? At αμ = 1/d and on finite tori
+the question concerns covariances only.
 
 **What counts as a native selector, fixed now.** A candidate is a native selector iff:
 - (N1) it is stated from the substratum dynamics, the corpus's measure selection (Main Lemma 3) or
-  the stated observer access, without reference to g_J, J_F-vacuum, ħ, an uncertainty bound read
-  from quantum mechanics, or any quantum target;
-- (N2) it forces the vacuum member on the stated carrier and sector (constant λ and identity blocks),
-  not merely constant trace or a bound;
-- (N3) it fixes c from native data (a substratum quantity, not a LIFT normalization chosen to fit);
-- (N4) it has at least one consequence beyond (N2) stated before execution and checked (§A.29);
+  the stated observer access (§3, "Posited access and N1"), without reference to g_J, J_F-vacuum,
+  ħ, an uncertainty bound read from quantum mechanics, or any quantum target;
+- (N2) it forces the vacuum member on the stated carrier and sector (constant positive λ and
+  identity blocks), not merely constant trace or a bound;
+- (N3) it fixes c natively: as a dimensionless ratio to another quantity defined by the same lift
+  map (for example the variance of product Haar lifted by that map), never in absolute lift units;
+  without a fixed lift map N3 is undecidable and the candidate is SCALE-FREE by rule;
+- (N4) the consequence listed for it below, beyond N2, is checked; a candidate with no listed
+  consequence cannot reach NATIVE-SELECTOR;
 - (N5) its guarding controls (§7) are green.
-
-A candidate meeting (N1), (N2), (N4), (N5) but not (N3) is reported SCALE-FREE.
 
 **Candidates, fixed now; candidates outside this list are not examined.**
 
-| Id | Candidate | Status at `D` | Work in this unit |
-| --- | --- | --- | --- |
-| NS-0 | Symmetry: translation, cubic, time reversal, J_F-invariance | Implied free by P2-MIN | Hand check that each leaves λ(·) free; cited where P2-MIN already shows it. |
-| NS-1 | Main Lemma 3 maximal entropy through LIFT, and Cesàro relaxation from the corpus's initial laws | Decided negative in P2-MIN r2 (E⁻¹, fixed point, 0) | Cited, not re-derived. |
-| NS-2 | Maximal entropy at a fixed conserved quadratic form | Decided negative in P2-MIN ((S) fails) | Cited, not re-derived. |
-| NS-3 | Invariance of the observer's knowledge limit under the transformations available to it: (a) a floor stated only through symplectic invariants of the observer's operations; (b) the group generated by native couplings, without P3 (F^t only) and with P3 | Not examined | Decide whether a floor invariant under that group must be the same in every mode, so that maximal knowledge with stationarity gives the vacuum member; decide (N3). |
-| NS-4 | Alphabet cell area: the finite substratum alphabet gives each site's conjugate pair a fixed number of states, hence an area per state on the lift | Not examined | Decide whether the induced floor is mode-independent after the lift, whether a stationary law at that floor is the vacuum member, and whether c is fixed by q or only by the lift normalization. |
-| NS-5 | Observer's own cells: a floor (weaker alternative (i) or (ii)) only on the observer's record cells, coupled to the field by native symplectic steps | Not examined | Decide which modes the transferred constraint reaches, given J_F's non-locality (Proposition 2); whether it constrains λ(k) for all k or only for coupled modes. |
+| Id | Candidate | Status at `D` | Work in this unit | N4 consequence checked |
+| --- | --- | --- | --- | --- |
+| NS-0 | Symmetry: translation, cubic, time reversal, J_F-invariance | Implied free by P2-MIN | Hand check that each leaves λ(·) free. | none: cannot reach NATIVE-SELECTOR |
+| NS-1 | Main Lemma 3 maximal entropy through LIFT; Cesàro relaxation from the corpus's initial laws | Decided negative in P2-MIN r2 (E⁻¹, fixed point, 0) | Cited, not re-derived. | none |
+| NS-2 | Maximal entropy at a fixed conserved quadratic form | Decided negative in P2-MIN ((S) fails) | Cited, not re-derived. | none |
+| NS-3(a) | A floor stated only through symplectic invariants of the observer's operations | Not examined | Stated now: this is H-FLOOR in Robertson–Schrödinger form, uniform across modes; with H-SAT it gives constant λ by construction, without H-SAT only λ(k) ≥ κ/2. Its N2 verdict therefore reduces to H-SAT, and execution records it as such without further work. | none: cannot reach NATIVE-SELECTOR |
+| NS-3(b) | The group G generated by native couplings, without P3 (F^t only) and with P3: must a G-invariant floor be the same on every mode? | Not examined | Compute G's action on frequency modes and record cells, in each case. | Whether G-invariance forces the same floor on the observer's record cells and on every field mode G connects to them. |
+| NS-4 | Alphabet cell area: each site's conjugate pair has q² states, hence an area per state on the lift | Not examined | First step: does any F-stationary law saturate a site-local floor? A site-by-site saturated law is ultralocal, and no site-local tamed structure commutes with F (Proposition 2); OBSTRUCTED is a possible verdict here. Then: is the induced floor mode-independent; with the lift map fixed as the family ℓ_s (a Z_q symbol x ↦ s·x̃, x̃ the centred representative, product Haar lifted to the uniform law on the image, as in P2-MIN's white-noise reading), is c fixed as a ratio to the lifted product-Haar variance? | The on-site variance implied by the floor, as a function of q and a(k), compared with the lifted product-Haar variance under ℓ_s. |
+| NS-5 | Observer's own cells: a floor (alternative (i) or (ii)) only on the observer's record cells, coupled to the field by native symplectic steps | Not examined | Decide which modes the transferred constraint reaches, given J_F's non-locality (Proposition 2), on F6. | The set of modes the constraint reaches, and the absence of any constraint outside it. |
 
 **Consequences recorded before execution, as consistency corollaries.** If a candidate is a native
 selector, the following follow from cited results with no new work and are not presented as this
-unit's results: J_F is the unique compatible complex structure of the background (COMPLEX-CARRIER
-Theorem 1, Proposition 7); conjugate reads disturb one another at the Gaussian level (MECH-1 §6.5,
-apparatus-1, S-L7); the reachable fragment is Gaussian and Wigner-nonnegative, with no Bell violation
-and no qubit rotation without non-Gaussian resources (P2-MIN NC; MECH-1 §6.5). By the §A.31
-productivity test, these restatements are not gems.
+unit's results: the background is the minimum-uncertainty member whose covariance is J_F-Hermitian
+(Proposition 7 holds for every stationary law; J_F itself comes from (F, ω) alone, Theorem 1);
+conjugate reads disturb one another at the Gaussian level (MECH-1 §6.5, apparatus-1, S-L7); the
+reachable fragment is Gaussian and Wigner-nonnegative, with no Bell violation and no qubit rotation
+without non-Gaussian resources (P2-MIN NC; MECH-1 §6.5). By the §A.31 productivity test, these
+restatements are not gems.
 
 ***
 
@@ -170,7 +188,7 @@ productivity test, these restatements are not gems.
 | --- | --- | --- |
 | COMPLEX-CARRIER Theorem 1, Propositions 2, 3, 7; preservation §2 (S_t family) | LIN, LIFT, A symmetric; E > 0 for Theorem 1 | Carriers T (abs(αμ) < 1/d, or V_rest) and Z; null sector to CT-NULL. |
 | P2-MIN x6 (G), (S), NC | white noise as lift of product Haar; abs(αμ) < 1/d | Reused verbatim at r3; any mismatch is recorded, not repaired. |
-| SMD-sourcing Theorem P | Z^d, 0 < abs(μ) < 1, TP | Parameter range matched to the lift used; outside it, Gaussianity is not used. |
+| SMD-sourcing Theorem P | TP in full (§3) | Each hypothesis matched to the lift used; outside them (αμ = 1/d, finite tori, fixtures) Gaussianity is not used. |
 | Bartlett–Rudolph–Spekkens, arXiv:1111.5057 | ideal continuous quadrature reads | Cited only for the corollaries; the mismatch with OI's finite-resolution reads (the reason P2-MIN replaced Bartlett et al. by Mari–Eisert) is stated wherever cited. Confirmed against full text before use, or not used. |
 | Williamson normal form; Robertson–Schrödinger inequality (standard) | finite-dimensional symplectic space | Applied mode by mode on T; on Z on spectral subspaces as Theorem 1Z allows. |
 
@@ -179,12 +197,14 @@ productivity test, these restatements are not gems.
 ## 6. Fixtures
 
 - **F1.** One site, A = a ∈ (−2, 2): one mode; F = [[0, 1], [−1, a]] acting on (u, v).
-- **F2.** Two sites with distinct frequencies; and one doubly degenerate frequency, for CT-DEGEN.
+- **F2.** Two sites with distinct frequencies; and, for CT-DEGEN and CT-FAMILY, the degenerate case
+  A = aI: two identical uncoupled oscillators.
 - **F3.** T at α = 1/d (null sector). **F4.** A = a with abs(a) > 2 (hyperbolic).
 - **F5.** The q = 2 finite carrier of Main §3.2, for CT-FIN.
 - **F6.** A torus larger than the protocol region (L ≥ 5 in d = 1), for NS-5's locality check.
 
-All work is by hand on paper. No script is written or run under this plan.
+F1–F6 are finite, so Theorem P does not apply to them: they test covariance statements only. All
+work is by hand on paper. No script is written or run under this plan.
 
 ***
 
@@ -199,36 +219,40 @@ All work is by hand on paper. No script is written or run under this plan.
 | CT-NULL | all | F3 | a vacuum member or g_J is reported on the null sector |
 | CT-FAMILY | any candidate using a conserved form other than ω | F2 degenerate, indefinite ω_B | uniqueness is reported where the S_t family exists |
 | CT-DEGEN | (N2) | F2 degenerate | constant λ is accepted where a non-identity J_F-Hermitian block is also stationary and allowed by the candidate |
-| CT-κ0 | NS-3, NS-4, NS-5 | the floor taken to zero | the candidate still forces constant λ |
+| CT-κ0 | NS-3, NS-4, NS-5 | the floor taken to zero | the candidate still forces a member c·g_J⁻¹ with c > 0 (the zero covariance is not a vacuum member) |
 | CT-FIN | NS-4 | F5 | a finite-q vacuum or stationary Lagrangian background is claimed (contradicting C-ENV Theorem 1) |
-| CT-SCALE | (N3) for NS-4 only | rescaling the lift normalization | c is reported native although it moves with the normalization |
+| CT-SCALE | (N3) for NS-4 only | ℓ_s with s rescaled | c is reported native in absolute lift units, or its ratio to the lifted product-Haar variance moves with s |
 
 ***
 
 ## 8. Outcomes
 
 **Per candidate**, combining its criteria with precedence VOID > OBSTRUCTED > REPRESENTABLE-ONLY >
-NATIVE-SELECTOR (conditional) > INCONCLUSIVE:
+SCALE-FREE > NATIVE-SELECTOR (conditional) > INCONCLUSIVE:
 - **VOID:** a guarding control failed.
 - **OBSTRUCTED (scoped):** proved that the candidate forces a specific non-vacuum member, or no
   stationary member, on the stated carrier and sector.
 - **REPRESENTABLE-ONLY:** fails (N1) (target reference), or leaves λ(·) or the degenerate blocks
-  free; the vacuum member remains admissible and is not selected. SCALE-FREE is reported as this
-  class with the scale clause named.
-- **NATIVE-SELECTOR (conditional):** (N1)–(N5) hold.
+  free, or its N2 reduces to H-SAT without an independent mechanism (§3); the vacuum member remains
+  admissible and is not selected.
+- **SCALE-FREE:** (N1), (N2), (N4), (N5) hold and (N3) fails or is undecidable: the vacuum form is
+  forced, its scale is not.
+- **NATIVE-SELECTOR (conditional):** (N1)–(N5) hold; where it depends on posited access it reads
+  "conditional on ⟨P3, E-iso or H-FLOOR alternative⟩, not native access".
 - **INCONCLUSIVE:** a decisive step undecided; the step named.
 
 **Overall.** VOID if any control guarding a reported verdict failed. Otherwise the per-candidate
 table is the result, with the headline: NATIVE-SELECTOR (conditional) if at least one candidate
-attains it; REPRESENTABLE-ONLY if every candidate is OBSTRUCTED or REPRESENTABLE-ONLY; otherwise
-INCONCLUSIVE, naming the undecided candidates. Every headline carries LIN, LIFT, TP, and P3 and
-E-iso where used; the clause of the Standing; and the sentence "uniqueness of J_F given these
+attains it, with any posited-access condition in the headline; otherwise SCALE-FREE if at least one
+candidate attains that; REPRESENTABLE-ONLY if every candidate is OBSTRUCTED or REPRESENTABLE-ONLY;
+otherwise INCONCLUSIVE, naming the undecided candidates. Every headline carries LIN and LIFT, and
+TI, TP, P3, E-iso and H-SAT wherever used; the clause of the Standing; and the sentence "uniqueness of J_F given these
 posits is not selection of complex over real or quaternionic descriptions (COMPLEX-PHYS SEL-NONE
 stands)". A negative is stated for the listed candidate, carrier and access only.
 
 **First unsupported link, per target.** Targets: (T1) complex structure, (T2) relative phase,
 (T3) noncommuting transformations. Links: L1 LIN; L2 LIFT; L3 P3 (where used); L4 E-iso (where
-used); L5 TP; L6 the vacuum selector with native scale (this unit); L7 native preparation of the
+used); L5 TI and TP; L6 the vacuum selector with native scale (this unit); L7 native preparation of the
 background (#1735); L8 a non-Gaussian element; L9 the event law. The result lists the support status
 of every link separately (posited, open, explicit local hypothesis, derived), then, with L1–L5
 granted as posits, the first failing link for each target.
@@ -265,7 +289,7 @@ a verdict, or at a step needing an ingredient outside §3, named as the gap.
 
 | Invariant asserted | Checkpoint |
 | --- | --- |
-| No premise adopted; hypotheses carried | Result hypothesis table; reviewer checks each headline lists LIN, LIFT, TP, and P3/E-iso where used. |
+| No premise adopted; hypotheses carried | Result hypothesis table; reviewer checks each headline lists LIN, LIFT, and TI, TP, P3, E-iso, H-SAT where used. |
 | Reused results within their hypotheses; unconfirmed sources unused | P0 §5 table completed before P1; a source not confirmed is marked unused. |
 | Verdicts only over green controls | The per-candidate table cites the control record; VOID rule of §8. |
 | Depth-first order | Result records each candidate's verdict before the next candidate's section begins, in §9 order. |
@@ -293,7 +317,9 @@ computation, merge or premise adoption needs its own owner decision. Writer: the
 
 ***
 
-## 14. Disposition of the revision-0 review
+## 14. Disposition of the review findings
+
+Revision 0 (`d83d4086`) review:
 
 | Finding | Disposition |
 | --- | --- |
@@ -314,3 +340,19 @@ computation, merge or premise adoption needs its own owner decision. Writer: the
 | N5 | #1738, #1636, #1665 cross-referenced (§1.3). |
 | N6 | BRS ideal-quadrature mismatch stated (§5). |
 | OQ-1 | Kept open; clause carried in every verdict. |
+
+Revision 1 (`0fe49f9e`) review:
+
+| Finding | Disposition |
+| --- | --- |
+| A unnamed saturation premise | H-SAT named in §3 with property, form, three-level support (physical: target-read), weaker alternatives and dependents; N1 applied to it; NS-3(a) stated now as H-FLOOR restated, its N2 reducing to H-SAT; H-SAT carried in every headline using it. |
+| B Theorem P hypotheses | TI added; TP written in full (Z^d, nearest-neighbour, b = 0, M = μI_6, 0 < abs(μ) < 1, law on X, L-SDS, moments, K2); Goal link, §4 and §6 state covariances only at αμ = 1/d, on finite tori and on the fixtures. |
+| C N4 not fixed | A consequence is listed per candidate in §4; candidates without one cannot reach NATIVE-SELECTOR. |
+| D NS-4 scale and locality | Lift map fixed as the family ℓ_s; N3 defined as a ratio to the lifted product-Haar variance, SCALE-FREE by rule otherwise; site-local saturation added as NS-4's first step with OBSTRUCTED possible. |
+| E N1 and posited access | §3 "Posited access and N1": P3, E-iso and H-FLOOR (i), (ii) only as named conditions; headline wording fixed in §8. |
+| F SCALE-FREE | Own per-candidate class and headline in §8. |
+| G c > 0 | Vacuum member defined as c·g_J⁻¹ with c > 0; CT-κ0 reads accordingly. |
+| H vacuum dependence | §1.3, the S2 cell and the corollary paragraph restated: J_F and relative phase come from (F, ω) and Proposition 7 for every stationary law; the vacuum adds the pure member and its scale. |
+| n1 | Theorem W summary gives odd prime q, R-W identification and quantum-state images of ancilla laws. |
+| n2 | P2-MIN conditions add full translation invariance and odd prime q for the finite-q NC companion. |
+| n3 | F2 degenerate case is A = aI. |
