@@ -1,6 +1,6 @@
 # Detection–erasure unification — execution result
 
-**Conditional paper result.** In the declared combined model, the committed exclusive detector record is unchanged at every scheduled step from the tick-4 read to the tick-6 readback, at both settings, in both stock arms, on the read and withhold routes, for the declared isolated reader. Contact isolation holds under the record-independent choice policy and fails under the record-dependent one. Neither assigned setting returns the unified positive class. At \(\phi=\pi/2\) the conditional detector laws coincide across the marker branches. At \(\phi=\pi/3\) the earlier record identifies the marker reference completely at access level β, for every supplied law. The marker branch weights and the complete earlier port marginal reach the reference law with \(p=1/2\) as a selector input in the blank-stock arm. The conditional detector laws and the two-attempt law reach it there only through a supplied readiness law. In the precharged arm, no supplied law common to both settings matches the conditional laws. The outcome class is *records preserved, law not matched (scoped negative)* in both stock arms. Further classes apply: *no late-access content* at \(\pi/2\), and *early marker information* at both settings, including complete identification at γ through the drive switching-work record at \(\pi/2\). Every control passes. Physical measurement sourcing remains **NOT PASSED**.
+**Conditional paper result.** In the declared combined model, the committed exclusive detector record is unchanged at every scheduled step from the tick-4 read to the tick-6 readback, at both settings, in both stock arms, on the read and withhold routes, for the declared isolated reader. Contact isolation holds under the record-independent choice policy and fails under the record-dependent one. Neither assigned setting returns the unified positive class. At \(\phi=\pi/2\) the conditional detector laws coincide across the marker branches under the reference preparation, and under any supplied law whose fields are independent of the marker reference. At \(\phi=\pi/3\) the earlier record identifies the marker reference completely at access level β, for every supplied law. The marker branch weights and the complete earlier port marginal reach the reference law with \(p=1/2\) as a selector input in the blank-stock arm. The conditional detector laws and the two-attempt law reach it there only through a supplied readiness law. In the precharged arm, no supplied law common to both settings matches the conditional laws. The outcome class is *records preserved, law not matched (scoped negative)* in both stock arms. Further classes apply: *no late-access content* at \(\pi/2\), and *early marker information* at both settings, including complete identification at γ through the drive switching-work record at \(\pi/2\). Every control passes. Physical measurement sourcing remains **NOT PASSED**.
 
 Authority: owner decision 1 at [#914 comment 7359862656](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7359862656) (owner `amaybaum`): "The accepted plan in #1733 (file at f960032b) is executed, with both original settings kept as negative controls. Their already-derived outcomes are cited, not recomputed." The plan is [01-DETECTION-ERASURE-UNIFICATION.md](01-DETECTION-ERASURE-UNIFICATION.md), SHA-256 `51bccdada3c3a71d1b5bcdfd71922813b9df3fd7af771fa6fd10d59edbaca571`. It is the hash recorded as accepted in [PLAN-REVIEWS.md](PLAN-REVIEWS.md) (K0), and was checked before execution at `cd9af2a8`. The analytical consequences derived in plan §4 are cited from the plan. They are confirmed only where the plan's checkpoints K2 and K8 compute them. No setting beyond \(\pi/2,\pi/3\) is added.
 
@@ -20,9 +20,9 @@ The finite model is the plan's §3 construction. Every quantity is computed exac
 | ID | Hypothesis in the combined construction | Finding |
 | --- | --- | --- |
 | R1 | Integer increments, no wrap, one opportunity per edge | Holds (K2). Every increment is an integer. The largest count over \(k\le4\) is 28, at \(b\), \(\pi/3\), precharged. Every port crosses at most once in the full enumeration. |
-| R2 | Permutation with the added registers | Holds (K5/CC6). |
+| R2 | Permutation with the added registers | Holds on the admitted sector (K5/CC6). The update that the script runs is injective on the full state, with every retained control carried as a register. |
 | R3 | Fresh stores, one token, no reopened edge before \(t_r\) | Holds (K3). No step from \(t_w\) to \(t_r\) has support on the source, stores, funding, counters, contact log, identity, status or \(q\). Latches are acted on only as controls of the \(t_r\) swap. |
-| R4 | \(\mu\) covers every field read; all eligible attempts are counted | Holds. The schedule reads only \(s\), \(q_1\) and the supplied fields above. Each supplied-field value maps to exactly one complete record (65 536 enumerated), so the pushforward of any \(\mu\) has unit mass. The total mass under \(\mu_0\) is one (K6). |
+| R4 | \(\mu\) covers every field read; all eligible attempts are counted | Holds. The schedule reads only \(s\), \(q_1\) and the supplied fields above. There are 16 384 admitted states (2 settings × 2 stocks × 2 references × 2 priorities × \(2^{10}\) supplied-field values). The update is deterministic, so by construction each state maps to exactly one complete record, and the pushforward of any \(\mu\) has unit mass. The total mass under \(\mu_0\) is one (K6). |
 | R5 | \(q_2=1-q_1\) unchanged by the marker and reader; fresh resources | Holds. No reader or choice step touches \(q\) (K1-schedule). |
 | R6 | Port response unchanged by the detector; marker isolated through tick 5 | Holds as a stipulation of the model. The counters take the port energies as retained controls, as in CAP L7 and L69, so the detector exerts no back-action on \(U_i\). Between the end of the marker window and tick 5, no step acts on \(M\). The reader conserves \(I_M\) (C2). |
 | R7 | Fixed bins and statuses | Holds. The bins are those of ERA L11, and the statuses outside-range and fail are retained. |
@@ -30,13 +30,13 @@ The finite model is the plan's §3 construction. Every quantity is computed exac
 | R9 | Benchmark comparator | Used as defined. Reference \(a\) (\(\xi_a=0\)) is taken to correspond to B's marker outcome \(|0\rangle\), whose branch has relative phase 0 (§8, reading 3). |
 | R10 | \(t_S=t_o\) | See K1 below. |
 
-**K1, clock.** The erasure result commits the port record at \(t_S\) and cites the fixture's port cut ([ERA L11](../native-producer-capture-marker-914-20261202/3-ALTERNATIVE-ERASURE-RESULT.md#L11)). The capture result's \(t_o\) is the fixture's "equalized port cut" ([CAP plan L79](../native-producer-capture-marker-914-20261202/02-ENERGY-SENSITIVE-CAPTURE.md#L79)). The fixture defines one decoupled output cut, after the step-4 recombination, at which the ports are assigned. Its "equalized output cuts" convention is part of its stipulated calibrated transfer and timing ([FIX L9](../two-path-interference-914-20261202/SHARED-FIXTURE.md#L9), [L14](../two-path-interference-914-20261202/SHARED-FIXTURE.md#L14)). Both sources therefore name the same model instant, and K1 establishes \(t_S=t_o\) as an identification within the paper model. The physical timing of that cut remains among the plan's source obligations (§10). This is a reading (§8, reading 1).
+**K1, clock.** The erasure result commits the port record at \(t_S\) and cites the fixture's port cut ([ERA L11](../native-producer-capture-marker-914-20261202/3-ALTERNATIVE-ERASURE-RESULT.md#L11)). The capture result's \(t_o\) is the fixture's "equalized port cut" ([CAP plan L79](../native-producer-capture-marker-914-20261202/02-ENERGY-SENSITIVE-CAPTURE.md#L79)). The fixture defines one decoupled output cut, after the step-4 recombination, at which the ports are assigned. Its "equalized output cuts" convention is part of its stipulated calibrated transfer and timing ([FIX L9](../two-path-interference-914-20261202/SHARED-FIXTURE.md#L9), [L14](../two-path-interference-914-20261202/SHARED-FIXTURE.md#L14)). Both sources therefore name the same model instant, and K1 establishes \(t_S=t_o\) as an identification within the paper model (reading 1). The physical timing of that cut remains among the plan's source obligations (§10). This is a reading (§8, reading 1).
 
 The rest of K1 holds in the computed schedule. The marker window of length \(2T_c\) precedes \(t_o\). Every pulse tick lies in 1–4, so there is no detector contact in ticks 5–6. The choice gate is the first step after the \(t_w\) read and precedes the reader contact. \(q\) is untouched.
 
 ## 3. Record preservation (K4)
 
-The check is stepwise over every admitted state: 2 settings × 2 stocks × 2 references × 2 priorities × \(2^{10}\) supplied-field values. The \(Z\)-projection is compared with its \(t_w\) value after each scheduled step. These steps are the choice gate, five times of the tick-5 flow (\(t=0,1/8,1/4,3/8,1/2\) tick), the output gate, idle tick 6 and the \(t_r\) read. The generator of the flow has support \(\{d,I_M,X,P_X\}\) at every time, disjoint from \(Z\).
+The check is stepwise over every admitted state: 2 settings × 2 stocks × 2 references × 2 priorities × \(2^{10}\) supplied-field values. The \(Z\)-projection is compared with its \(t_w\) value after each scheduled step. These steps are the choice gate, five times of the tick-5 flow (\(t=0,1/8,1/4,3/8,1/2\) tick), the output gate, idle tick 6 and the \(t_r\) read. The generator of the flow has support \(\{d,I_M,X,P_X\}\) at every time, disjoint from \(Z\). (P) and (E) are computed from the register values the update produces. (I) and K3 are computed from the step-support labels the script declares for each step. Those labels were checked against the code by inspection, and behaviourally by Q3: under policy (i) the reader output is a function of \((s,F_M,d)\) alone, over every supplied-field value.
 
 | Reader / policy | (P) | (I) | (E) |
 | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ Under CC2 the reader output is blank when \(L_0=0\) and labelled when \(L_0=1\),
 
 The tiers follow plan §6 and are assigned per stock arm, jointly over the two settings. The values under \(\mu_0\) are exact.
 
-**Q1 Exclusive persistent events.** These hold on the admitted sector. The enumeration over all 65 536 records (four policies) finds no double write, no two ports with \((W_i,R_i)=(1,1)\), and \(R_i\ne W_i\) on no state with both reads delivered.
+**Q1 Exclusive persistent events.** These hold on the admitted sector. The enumeration over all 16 384 admitted states under each of the four policies (65 536 records) finds no double write, no two ports with \((W_i,R_i)=(1,1)\), and \(R_i\ne W_i\) on no state with both reads delivered.
 
 **Q2 Conditional detector-event probabilities** \(\Pr(\text{event at port }0,1\mid m,\ d=\text{read})\) under \(\mu_0\). The values are identical for attempts 1 and 2, and independent of \(p\) for \(p\in(0,1)\).
 
@@ -127,7 +127,7 @@ The complete record is dependent in every cell because the contact offsets in at
 
 ## 5. Marker-information audit (K8)
 
-The classes are those of plan §4, for \(p\in(0,1)\). "Every \(\mu\)" means the record sets for \(a\) and \(b\) are disjoint for all supplied-field values. "Depends on \(\mu\)" means the record is the same function of the supplied fields for both references, so the class is *none* whenever those fields are independent of \(s\).
+The classes are those of plan §4, for \(p\in(0,1)\). "Every \(\mu\)" means the record sets for \(a\) and \(b\) are disjoint for all supplied-field values. "Depends on \(\mu\)" means the record is the same function of the supplied fields for both references. The class is then *none* whenever those fields are independent of \(s\), and can be partial or complete only through a supplied law that correlates them with \(s\). "Depends on the supplied law" means the record is a different function of the supplied fields for the two references, and the record sets overlap. The class then varies with \(\mu\): under \(\mu_0\) it is complete at \(\pi/3\) blank and partial at \(\pi/3\) precharged.
 
 | \(\phi\) | Stock | α under \(\mu_0\) | β under \(\mu_0\) | γ under \(\mu_0\) | General \(\mu\) |
 | --- | --- | --- | --- | --- | --- |
@@ -150,7 +150,7 @@ These rows confirm the plan's derived classes at α and β. At \(\pi/3\), β is 
 | CC3 | (E) reports invalid at \(t_r\) | pass |
 | CC4 | Masked γ with the selector trace determines \(s\); masked γ without it does not | pass, at \(\pi/2\) under \(\mu_0\) in both arms |
 | CC5 | Route-conditional selection visible; policy-summed earlier marginal equals the fixed-route marginal | pass, on the complete \(t_w\) record in every cell |
-| CC6 | Permutation and unit mass | pass. Each gate is checked exhaustively on its support with its controls retained: counter addition for all 32 increments, the funded reciprocal gate (64 states), the latch-controlled swap (16), the cyclic output gate and choice gate. The flow of \(H_{\rm rd}\) is inverted exactly. The map \(I_M\mapsto X\) is injective on \(\{1,3/2\}\). |
+| CC6 | Permutation and unit mass | pass. The check covers the full-state update that `attempt()` runs, from \(t_o\) to the end of the \(t_r\) read. The final state carries every register the schedule writes (source, stores, \(F_i,L_i\), counters, contact log, both read pairs, \(d\), \(o\), \(X,P_X\), ancillae and the reader control) and every retained control (\(I_M\), hence \(s\); \(q\); \(u_i\); the delivery bits; \(F_M\); the seed). Funding \(F_i^{\rm in}\) is recoverable as \(F_i+L_i\). The update is injective over the admitted sector, extended to every initial value of \(d\) (blank, read, withhold) and \(o\) (five values): 245 760 states per policy, under each of the four policies. Two mutants make the check fail. Dropping the retained control \(d^r_0\) from the final state gives a collision, and so does an output gate that overwrites \(o\) instead of advancing it. On the admitted values the continuous registers give \(X\in\{1,3/2\}\), which are distinct. Each attempt has unit mass (K6). |
 
 First-run note: in the first run, CC2 failed because of an error in the script's harness, not in the model. The dependence test compared the reader's output with the label "unread", which the model assigns only on the withhold route. The inactive reader on the read route leaves the output blank. The test was corrected to read the reader output, and the rerun passes. The (P) and (I) evaluations for CC2 were identical in both runs.
 
@@ -159,7 +159,7 @@ First-run note: in the first run, CC2 failed because of an error in the script's
 | Checkpoint | Result |
 | --- | --- |
 | K0 | Plan hash equals the accepted hash |
-| K1 | Schedule holds; \(t_S=t_o\) established as an identification within the paper model (§2) |
+| K1 | Schedule holds; \(t_S=t_o\) established as an identification within the paper model (§2, reading 1) |
 | K2 | pass |
 | K3 | pass |
 | K4 | §3 |
@@ -173,13 +173,13 @@ Every control passes. The verdicts of §§3–5 are therefore printed.
 
 | Class | Applies |
 | --- | --- |
-| Unified, scoped positive | No, at either setting. At \(\pi/2\) the conditional detector laws at α coincide across the branches. At \(\pi/3\), \(s\) is a function of the β record for every \(\mu\). |
+| Unified, scoped positive | No, at either setting. At \(\pi/2\) the conditional detector laws at α coincide across the branches, under \(\mu_0\) and under any supplied law whose fields are independent of \(s\). At \(\pi/3\), \(s\) is a function of the β record for every \(\mu\). |
 | Records preserved, law not matched (scoped negative) | Yes, in both arms. Blank: Q2 and Q5 are supplied-law matches only. Precharged: Q2 and Q5 are mismatches, and Q4 is a supplied-law match. |
 | Endpoint-only preservation | No: (P) holds for the declared reader |
 | Record not preserved | No: (E) holds |
 | No late-access content | Yes, at \(\pi/2\), both arms. Agreement with B's conditionals there holds exactly in the blank arm under \(\mu_0\), and fails in the precharged arm (distance 1/2 per branch). |
 | Early marker information | \(\pi/3\) blank: complete at α, β, γ. \(\pi/3\) precharged: partial at α, complete at β and γ. \(\pi/2\), both arms: complete at γ only. Conditioning on the tick-5 read is conditioning on information already recorded at those access levels. |
-| First unsupported link: clock | No (K1) |
+| First unsupported link: clock | No (K1, reading 1) |
 | INCONCLUSIVE | No hypothesis fails and no quantity is undetermined. The minimum distance over \(\mu\) is bounded, not computed in closed form, for the precharged Q2 and Q5. The piecewise form of the \(\mu_0\) distance is not tabulated where its breakpoints are irrational. |
 | VOID | No |
 
@@ -187,9 +187,9 @@ Every control passes. The verdicts of §§3–5 are therefore printed.
 
 1. **K1.** \(t_S\) and \(t_o\) are both read as the fixture's single step-4 decoupled output cut, under its equalized-cut convention (§2). If the equalized-cut convention were read as arm-dependent read times, K1 would not establish one physical instant. The clock would then be the first unsupported link.
 2. **γ contents.** The plan's §3 schedule writes the selector, \(M\), the signal modes and the drive ledger before \(t_o\), and no separate copy of the reference. γ therefore carries the drive ledger with its switching work (FIX L14, ERA L9), and an incident preparation record common to both references. If the marker's prepared free energy were also an accessible preparation field, γ would remain complete, and the CC4 record without the trace would identify \(s\).
-3. **Label correspondence for B.** Reference \(a\) (\(\xi_a=0\)) corresponds to B's marker outcome \(|0\rangle\). Every mismatch verdict in §4 holds under either correspondence: the model's conditionals at \(\pi/3\) are 0, 1/2 or 1, while B's are 1/4 or 3/4.
+3. **Label correspondence for B.** Reference \(a\) (\(\xi_a=0\)) corresponds to B's marker outcome \(|0\rangle\). The correspondence is fixed by the contrast signs that C2 reproduces: branch \(a\) carries contrast \(+c\), as B's \(|0\rangle\) branch does, with port-0 probability \((1+c)/2\). The mismatch verdicts of §4 would also hold under the exchanged correspondence, because the model's conditionals at \(\pi/3\) are 0, 1/2 or 1 while B's are 1/4 or 3/4. The blank-arm Q2 supplied-law match is stated for the C2-fixed correspondence only.
 4. **Q5 space.** B is defined on events, marker outcomes and routes. The distance is computed on that projection of the model's complete law. Fields that B does not carry, such as contact times, counters and the ledger, are reported separately (attempt-2 dependence, §5).
-5. **Policy (ii) instance.** The plan states (ii) generically. It is evaluated on CC5's stated function. **Seed.** The seed is taken as independent per attempt.
+5. **Policy (ii) instance.** The plan states (ii) generically. It is evaluated on CC5's stated function. **Seed.** The seed is taken as independent per attempt. The \(\mu_0\) computations fix the seed at 1, so under \(\mu_0\) the seed policy coincides with fixed read. Its mixtures over read probability \(r\) enter only through the Q5 formula of §4.
 6. **Tier scope.** The tiers of §6 are assigned per stock arm with \(\mu\) common to both settings. The plan's §3 also makes \(\mu\) common to both stock arms. No single \(\mu\) serves both arms for Q2, because the precharged arm is a mismatch.
 7. **Deliverable name.** This note uses the name fixed in plan §11.
 
@@ -201,7 +201,7 @@ From the repository root:
 python3 verification/programmes/oi-qm/reconstruction/detection-erasure-unification-914-20261202/deu_check.py
 ```
 
-The command uses the standard library only and runs in about 15 s. It exits with status 0 and prints `== VERDICTS (all controls pass)` followed by the values of §§3–6. Its complete output has SHA-256 `beaf3d9645ee28834391ef639b9ef4ca7a4eb56b63a86f0f1a4301e63dc85d07`, and is identical under different `PYTHONHASHSEED` values. The script has SHA-256 `47dea40f3451056eb5e1fd44f15e5f2fef22573fa9fe8090283b0b2ac7f1b8de`. If any control fails, it prints `VOID` and exits with status 1, printing no verdict.
+The command uses the standard library only and runs in about 70 s. It exits with status 0 and prints `== VERDICTS (all controls pass)` followed by the values of §§3–6. Its complete output has SHA-256 `0c824f68ffcd8038cd67fb0d6562946e6073d53c365f8a18fb3fe934b565cadf`, and is identical under different `PYTHONHASHSEED` values. The script has SHA-256 `5643151357fdc3474e13dcf671080130a81f85648075d57b171c8a609ed74a93`. If any control fails, it prints `VOID` and exits with status 1, printing no verdict.
 
 ## 10. Source obligations and stop
 

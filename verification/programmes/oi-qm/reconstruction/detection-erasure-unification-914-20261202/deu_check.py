@@ -81,10 +81,16 @@ Z_KEYS = ("src", "st0", "st1", "F0", "L0", "F1", "L1", "wp0", "wp1", "ident", "s
           "clog", "x0", "x1", "q")
 
 # ---------------------------------------------------------------- one attempt
-def attempt(phi, stock, s, q, f, policy, variant="declared", j=1, trace=False):
+def attempt(phi, stock, s, q, f, policy, variant="declared", j=1, init=None, mutant=None):
     """f: dict of supplied fields u0,u1,F0,F1,dw0,dw1,dr0,dr1,FM,seed.
     policy: 'read' | 'withhold' | 'seed' | 'ii' (d=read iff W0=1, CC5 instance).
-    Returns dict with tw-record views, steps, m, readback."""
+    init: optional initial values of the added and read registers (d0, o0, wp, rp) for the
+    full-state injectivity check; the admitted preparation is d0=o0='blank', wp=rp=(0,0).
+    mutant: 'drop-dr0' (final state omits the retained control dr0) or 'overwrite-o'
+    (output gate overwrites o instead of advancing it) -- used only to show CC6 can fail.
+    Returns dict with tw-record views, steps, m, readback and the full final state."""
+    ini = {"d0": "blank", "o0": "blank", "wp": (0, 0), "rp": (0, 0)}
+    if init: ini.update(init)
     e = increments(phi, s)
     for v in e: assert v.denominator == 1
     e = tuple(int(v) for v in e)
@@ -112,17 +118,17 @@ def attempt(phi, stock, s, q, f, policy, variant="declared", j=1, trace=False):
             clog.append((i, tau, "refused"))
     c = (st["L0"], st["L1"])
     # t_w read: latch-controlled swap of read pair w (charge starts at position 0)
-    wp = [0, 0]
+    wp = list(ini["wp"])
     for i in (0, 1):
-        if f[f"dw{i}"] and st[f"L{i}"]: wp[i] = 1
+        if f[f"dw{i}"] and st[f"L{i}"]: wp[i] ^= 1
     W = tuple(wp[i] if f[f"dw{i}"] else None for i in (0, 1))
     status = "valid" if all(w is not None for w in W) else "partial"
     state = dict(st); state.update({"wp0": wp[0], "wp1": wp[1], "ident": (j,), "status": status,
                                     "clog": tuple(clog), "x0": x[0], "x1": x[1], "q": q})
     # added registers (tick-5 reader, choice, ancillae)
-    state.update({"seed": f["seed"], "d": "blank", "IM": IM[s], "X": Fr(0), "PX": Fr(0),
-                  "o": "blank", "FM": f["FM"], "anc0": 0, "anc1": 0, "rc": 0,
-                  "rp0": 0, "rp1": 0})
+    state.update({"seed": f["seed"], "d": ini["d0"], "IM": IM[s], "X": Fr(0), "PX": Fr(0),
+                  "o": ini["o0"], "FM": f["FM"], "anc0": 0, "anc1": 0, "rc": 0,
+                  "rp0": ini["rp"][0], "rp1": ini["rp"][1]})
     Z0 = tuple(state[k] for k in Z_KEYS)
     steps = []   # (name, support set, Z snapshot after)
     def snap(name, support):
@@ -132,7 +138,8 @@ def attempt(phi, stock, s, q, f, policy, variant="declared", j=1, trace=False):
     elif policy == "withhold": dval, sup = "withhold", {"seed", "d"}
     elif policy == "seed": dval, sup = ("read" if f["seed"] else "withhold"), {"seed", "d"}
     elif policy == "ii": dval, sup = ("read" if state["wp0"] == 1 and f["dw0"] else "withhold"), {"seed", "d", "wp0"}
-    state["d"] = dval; snap("choice", sup)
+    D3 = ("blank", "read", "withhold")     # choice gate: cyclic advance of d by the choice
+    state["d"] = D3[(D3.index(state["d"]) + D3.index(dval)) % 3]; snap("choice", sup)
     if variant == "CC2":
         state["rc"] ^= state["L0"]; snap("cc2-copy", {"L0", "rc"})
     if variant == "CC1":
@@ -153,7 +160,8 @@ def attempt(phi, stock, s, q, f, policy, variant="declared", j=1, trace=False):
         snap("cc1-swap-back", {"L0", "anc0", "L1", "anc1"})
     if active:
         lab = bin_label(state["X"]) if state["FM"] == 1 else "fail"
-        state["o"] = OLAB[(OLAB.index(state["o"]) + OLAB.index(lab)) % 5]
+        if mutant == "overwrite-o": state["o"] = lab
+        else: state["o"] = OLAB[(OLAB.index(state["o"]) + OLAB.index(lab)) % 5]
     snap("output-gate", ctl | {"X", "FM", "o"})
     if variant == "CC2":
         state["rc"] ^= state["L0"]; snap("cc2-uncopy", {"L0", "rc"})
@@ -178,7 +186,12 @@ def attempt(phi, stock, s, q, f, policy, variant="declared", j=1, trace=False):
     rec["gamma"] = rec["beta"] + (("incident", "common"), ("setting", phi), drive)
     rec["gamma_masked"] = rec["beta"] + (("incident", "common"), ("setting", phi))
     rec["gamma_masked_trace"] = rec["gamma_masked"] + (("trace", s),)
-    return {"O": O, "m": m, "d": state["d"], "W": W, "R": R, "c": c, "rec": rec, "Z0": Z0,
+    regs = ["IM", "q", "src", "st0", "st1", "F0", "L0", "F1", "L1", "x0", "x1", "clog", "wp0",
+            "wp1", "rp0", "rp1", "d", "o", "X", "PX", "FM", "seed", "anc0", "anc1", "rc", "ident"]
+    ctrls = {"u0": f["u0"], "u1": f["u1"], "dw0": f["dw0"], "dw1": f["dw1"], "dr0": f["dr0"], "dr1": f["dr1"]}
+    if mutant == "drop-dr0": del ctrls["dr0"]
+    full = tuple(state[k] for k in regs) + tuple(sorted(ctrls.items()))
+    return {"full": full, "O": O, "m": m, "d": state["d"], "W": W, "R": R, "c": c, "rec": rec, "Z0": Z0,
             "steps": steps, "pulses": pulses, "e": e, "x": tuple(x), "q": q,
             "U": energy_pair(phi, s), "kernel_o": state["o"]}
 
@@ -454,35 +467,31 @@ for phi, stock in product(PHIS, STK):
     cc5 &= all(r["W"][0] != 1 for w, r in pi_ if r["d"] == "withhold")
 ctrl("CC5", cc5)
 
-# CC6 / K5: gate-wise permutation checks and flow inversion
+# CC6 / K5: full-state injectivity of the update attempt() runs, t_o -> end of t_r read.
+# State: all registers written by the schedule plus every retained control (s via I_M, q, u_i,
+# F_i (recovered from F_i+L_i), delivery bits, F_M, seed, d including its blank value, o).
+# Exhaustive over the admitted sector, extended to every initial value of d (3) and o (5).
+def injective(policy, mutant=None, d0s=("blank", "read", "withhold"), o0s=tuple(OLAB), stop_early=False):
+    n = 0; ok = True
+    for phi, stock in product(PHIS, STK):
+        seen = set(); cnt = 0
+        for s_, q, bits, d0, o0 in product("ab", (0, 1), product((0, 1), repeat=len(FIELDS)), d0s, o0s):
+            f = dict(zip(FIELDS, bits))
+            seen.add(attempt(phi, stock, s_, q, f, policy, init={"d0": d0, "o0": o0}, mutant=mutant)["full"])
+            cnt += 1
+        n += cnt; ok &= len(seen) == cnt
+        if stop_early and not ok: break
+    return ok, n
+CC6N = {}
 cc6 = True
-for e in range(32):   # counter addition with retained control e
-    cc6 &= len({(x + e) % 32 for x in range(32)}) == 32
-img = set()
-for src, st, F, L, u, pul in product((0, 1), repeat=6):   # funded reciprocal gate
-    if pul and u and F + L == 1 and (src ^ st) == 1: src2, st2, F2, L2 = st, src, L, F
-    else: src2, st2, F2, L2 = src, st, F, L
-    img.add((src2, st2, F2, L2, u, pul))
-cc6 &= len(img) == 64
-img = set()
-for L, a, b, dl in product((0, 1), repeat=4):              # latch-controlled read swap
-    img.add((L, b, a, dl) if (L and dl) else (L, a, b, dl))
-cc6 &= len(img) == 16
-for dctl in ("read", "withhold"):                            # output gate: cyclic shift on o
-    for lab in ("a", "b", "out", "fail"):
-        sh = OLAB.index(lab) if dctl == "read" else 0
-        cc6 &= len({OLAB[(OLAB.index(o) + sh) % 5] for o in OLAB}) == 5
-for f_ in (0, 1):                                            # choice gate: cyclic advance on d
-    cc6 &= len({(dd + f_) % 2 for dd in (0, 1)}) == 2
-# flow of H_rd: X -> X + lam*I_M*t, theta_M -> theta_M + lam*P_X*t; inverse by t -> -t
-lam = Fr(2)
-for IMv in (Fr(1), Fr(3, 2), Fr(1, 3), Fr(2)):
-    for PX in (Fr(0), Fr(1, 5)):
-        for X0, th0 in ((Fr(0), Fr(0)), (Fr(1, 7), Fr(2, 3))):
-            for t in (Fr(1, 8), Fr(1, 2)):
-                X1, th1 = X0 + lam * IMv * t, th0 + lam * PX * t
-                cc6 &= (X1 - lam * IMv * t, th1 - lam * PX * t) == (X0, th0)
-cc6 &= len({lam * IM[s] * H for s in "ab"}) == 2 and {lam * IM[s] * H for s in "ab"} == {Fr(1), Fr(3, 2)}
+for pol in ("read", "withhold", "seed", "ii"):
+    CC6N[pol] = injective(pol); cc6 &= CC6N[pol][0]
+# mutants must fail (otherwise the check is vacuous)
+MUT = {"drop-dr0": injective("read", "drop-dr0", ("blank",), ("blank",), True)[0],
+       "overwrite-o": injective("read", "overwrite-o", ("blank",), tuple(OLAB), True)[0]}
+cc6 &= not any(MUT.values())
+lam = Fr(2)   # continuous registers: admitted values X in {1, 3/2} at mid-tick, distinct
+cc6 &= {lam * IM[s] * H for s in "ab"} == {Fr(1), Fr(3, 2)}
 cc6 &= mass_ok
 ctrl("CC6", cc6)
 
@@ -634,6 +643,8 @@ for k, v in PIE.items():
           "| I:", "holds" if v[1][0] else f"fails {v[1][1]}",
           "| E:", "holds" if v[2][0] else "fails (readback differs from t_w record)")
 print("   CC2 kernel: reader output blank when L0=0, labelled when L0=1:", cc2_dep_reported)
+print("== CC6 full-state injectivity (policy: injective, states):", CC6N)
+print("   CC6 mutants injective (must be False):", MUT)
 
 if not all(ok for ok, _ in CTRL.values()):
     print("VOID: a control failed; no verdict printed"); sys.exit(1)
@@ -649,7 +660,8 @@ for phi, stock in product(PHIS, STK):
     for pol in ("read", "ii"):
         t = q2_table(phi, stock, pol)
         for (j, m), law in sorted(t.items(), key=lambda kv: str(kv[0])):
-            print(f"   {phi} {stock} {pol} j={j} m={m}: model {fmt(law)}  B {fmt(B_cond(phi, m))}")
+            bl = "B" if pol == "read" else "B read-route conditional (unselected)"
+            print(f"   {phi} {stock} {pol} j={j} m={m}: model {fmt(law)}  {bl} {fmt(B_cond(phi, m))}")
 print("-- Q2 supplied readiness law (1,0):1/4,(0,1):1/4,(1,1):1/2, independent of s,q:",
       "blank exact" if check_q2_supplied("blank") else "blank not exact",
       "| precharge", "exact" if check_q2_supplied("precharge") else "not exact")
