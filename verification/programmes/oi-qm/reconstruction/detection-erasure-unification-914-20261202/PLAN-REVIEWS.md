@@ -34,3 +34,21 @@ The review found that the script implements the plan's construction and Benchmar
 - the admitted-state count, an output label, the μ0 seed, the label correspondence and the K8 legend are corrected.
 
 None of these changed a verdict, table value or outcome class. This review is evidence of review, not independent mathematical verification.
+
+## Independent review of the matched-setting amendment
+
+An independent non-author agent session, uninvolved in authoring, reviewed [02-MATCHED-SETTING-AMENDMENT.md](02-MATCHED-SETTING-AMENDMENT.md) at commit `adfd5d2ff82c8babddfe9c71d510597d82e419b2` (SHA-256 `245979045922cd8c411cd01796466f9f5be5842ac89a8dddb03aaec25b125d3e`) against owner decision 2 at #914 comment 7359862656, the accepted plan and result at `feb43f27`, and the cited CAP, ERA and FIX lines at `0907679d`. Verdict: accept.
+
+The reviewer verified:
+
+- the counter table and the eligible set cos φ ∈ {±1/4, ±1/2};
+- L-β: the final counters x_i^in + 32U_i do not depend on priority or the supplied fields, lie in β and Z under the accepted access levels, and identify s whenever c ≠ 0;
+- L-0: the energy pairs coincide at c = 0;
+- L-γ: the switch-on work ωI_M fixes the label at every φ;
+- that the negative controls are cited correctly from the accepted result.
+
+The obstruction is scoped to the class M1–M4, in which only φ varies within the accepted construction, as the plan's settings do. The reviewer also found that L-β and L-0 hold for any change of stock, dose or threshold without counter wrap, and that a wrap breaks the accepted construction's R1. H-EQW is posited for scoping only and rescues no setting. No added comparison runs.
+
+Nits not applied to the frozen text, recorded here: L-β and L-0 hold for any no-wrap stock, dose and threshold (N1); the blank arm alone also admits c = ±3/4, which L-β excludes (N2); the outcome is reported to the owner on #914, who decides whether to close decision 2 or authorize an out-of-class change (N3).
+
+This review is evidence of review, not independent mathematical verification.
