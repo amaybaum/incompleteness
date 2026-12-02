@@ -20,3 +20,14 @@ H5 is tested as an existence question over representations; the line background 
 Open owner question: whether to introduce a state-dependent long-range candidate update as a named hypothesis (§A.29, §A.50).
 
 Physical measurement sourcing is **NOT PASSED**.
+
+## Independent result review
+
+An agent session that authored neither the plan nor the execution reviewed the result at `fab339009d0473689175d1cbb60f66d6e464205d` (revise) and `e5704ccac83fbd98129e7a2c2cc71cb467060792` (accept), against the accepted `PLAN.md` (SHA-256 `413a7d46c75ec08ac74378e784717c7ecd8744a54c022d64fa8f1fb8b0b6557f`). Command: `python3 verification/programmes/oi-qm/reconstruction/hbell-persistent-adjacency-914-20261202/hbell_pair_checks.py`, which exits 0 with stdout SHA-256 `b8f61df27f70724c3a3603d3fdeb95828e5ac79a270f3982705ef8d8aa92ea30`, reproduced by the reviewer and the coordinator. Findings resolved:
+
+- verdict lines are gated on every Q0 check and checkpoint, with INCONCLUSIVE at Q0 on a failure or a missing \(t_s\); the reviewer exercised the forced-failure paths;
+- K1 runs R5's law in Q through the scoring map (\(S=2\));
+- C7 is not met in its stated form; the single-commit constraint came from the coordinating session's execution brief, not an owner decision; it is judged harmless and not voiding, since no verdict class depends on a late-chosen parameter;
+- the \(o=1\) Q0 failure is quoted from the output, and four wording nits are applied.
+
+Classes and numbers: comparison (2) REFUTED-AT-formation; comparison (1) SCREENED, conditional on the designed preparation, first unsupported link R13; H1, H3, H4 and H5 verified on the supplied law, H2 verified conditional on \(c_1(\Psi)\) and failed unconditioned; step 5.4 verified by explicit factorized witnesses (existence only, not derived from Q, not unique); a deterministic local table with \(S=-2\). Every number, verdict and class in `RESULT.md` matches the script output line by line, and no content from another writer was found. This review is evidence of review, not independent mathematical verification.
