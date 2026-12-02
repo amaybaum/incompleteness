@@ -53,7 +53,7 @@ The corpus was searched (§A.19) in `papers/`, `book/` and `verification/` for p
 
 ## 4. Separate questions, each with its own criterion
 
-**Comparison (2) under Q is settled at formation by citation.** Each \(F_i\) of Q reads the nearest neighbours at every state, so every \(G_\varphi^K\) lies in the nearest-neighbour graph and no preparation creates an edge outside \(G_\varphi^{\rm ref}\) (R1, R12; R3: the reference nearest-neighbour graph alone cannot supply option (a)). [INTERVENE-1 L462–L466][nr2] states a necessary condition, a non-additive update; Q is non-additive, so the decisive citation is the fixed reading set. The execution records the reading-set check on the rule text and reports comparison (2) as STOP-AT-formation: \(U\) supplies no preparation-indexed adjacency. This stands pending the owner's decision on Q-1. Persistence (P), native removal (N), geometry compatibility (G) and control K6 are NOT EVALUATED for that reason; their criteria below apply only to an update for which F passes.
+**Comparison (2) under Q is settled at formation by citation.** Each \(F_i\) of Q reads the nearest neighbours at every state, so every \(G_\varphi^K\) lies in the nearest-neighbour graph and no preparation creates an edge outside \(G_\varphi^{\rm ref}\) (R1, R12; R3: the reference nearest-neighbour graph alone cannot supply option (a)). [INTERVENE-1 L462–L466][nr2] states a necessary condition, a non-additive update; Q is non-additive, so the decisive citation is the fixed reading set. The execution records the reading-set check on the rule text and reports comparison (2) as REFUTED-AT-formation (F = FAIL; no physical link reached): \(U\) supplies no preparation-indexed adjacency. This stands pending the owner's decision on Q-1. Persistence (P), native removal (N), geometry compatibility (G) and control K6 are NOT EVALUATED for that reason; their criteria below apply only to an update for which F passes.
 
 Order of gates: Q0, then F, P, N, D, then NS, B, QB, G. E is reported in every case and is not a gate. Comparison (1) uses Q0, E, D, NS, B and QB.
 
@@ -68,7 +68,7 @@ Order of gates: Q0, then F, P, N, D, then NS, B, QB, G. E is reported in every c
 | NS. Operational no-signalling | The complete local record law of each wing, over the full eligible cohort and before any success selection, is the same for both remote settings, at the one cut \(t_s+k\). Recorded separately from D. | Exact on the supplied law |
 | B. Bell violation | \(S>2\) on the eligible cohort with failed deliveries scored by the fixed map and missing-setting records handled by R5's rule; otherwise no complete score. | Exact on the supplied law |
 | QB. Quantum correlation bound | \(\lvert S\rvert\le2\sqrt2\) is credited only through R11 on a representation verified in §5 (H4 and H5 both verified), or through an existing verified bridge. A CHSH value alone does not decide quantum-set membership; BELL-QSET stays open. | Conditional on §5 |
-| G. Geometry compatibility (not evaluated under Q) | For each formed edge: the count, the added degree, the sparse-edge contamination bound of [SM L152–L156][sm150] and any change to the packet's speed, shape or background phase relative to the K0 reference; endpoint curvature and the continuum step are reported as open. | Paper; exact for propagation |
+| G. Geometry compatibility (not evaluated under Q) | For each formed edge: the count, the added degree, the sparse-edge contamination bound of [SM L150–L156][sm150] and any change to the packet's speed, shape or background phase relative to the K0 reference; endpoint curvature and the continuum step are reported as open. | Paper; exact for propagation |
 
 Comparison (1)'s ceiling is R3 applied to Q, once its hypotheses are checked, and K1 measures it. The unit's substantive content is §5 on comparison (1)'s observer-level law.
 
@@ -98,7 +98,7 @@ Each control has a stated failure condition; a failure voids the verdicts it pro
 
 | Invariant asserted of the execution | Checkpoint that measures it |
 | --- | --- |
-| I1. One update for every arm, setting and control | C1: the rule text and inverse are those of R12 at the pinned blob in every computation, and its reading set is recorded as the nearest-neighbour set (the formation citation of §4); any other rule voids the run |
+| I1. One update for every arm, setting and control | C1: the rule text and inverse are those of R12 at the pinned blob in every computation, and its reading set is recorded as the nearest-neighbour set (the formation citation of §4). Each nearest-neighbour dependence occurs at every state, since changing one neighbour by 3 changes \(\lfloor(\Sigma+1)/3\rfloor\); hence \(G_\varphi=G_\varphi^{\rm ref}\), not only \(G_\varphi\subseteq G_\varphi^{\rm ref}\); any other rule voids the run |
 | I2. Matched pre-setting law across the four setting pairs at fixed eligibility | C2: the law of the response-complete \(\lambda\), including background phase, preparation records and loader state, is computed for each setting pair and compared exactly; K5 |
 | I3. Settings are local one-step interventions | C3: each setting operation's read and write sets lie in its wing region, checked on its definition |
 | I4. Screening of comparison (1) at the chosen \(t_s\) and \(k\) | C4: the distance condition of §3 is computed on \(G_\varphi\) over all states, for every region read or written in the window |
@@ -131,7 +131,7 @@ Stochastic comparison: BHK hypotheses H1–H5 each VERIFIED, FAILED or OPEN, wit
 
 **Open owner question.**
 
-- **Q-1.** Under Q, comparison (2) stops at formation (§4). A state-dependent long-range candidate update, introduced as a named hypothesis under §A.29 "Introduce, then challenge", would be a new update form under ledger item (xiii) and needs a separate owner decision under §A.50. Until that decision, this plan introduces no such update, and comparison (2) for such an update would be posed at the cut stated in §3.
+- **Q-1.** Under Q, comparison (2) is REFUTED-AT-formation (F = FAIL; no physical link reached; §4). A state-dependent long-range candidate update, introduced as a named hypothesis under §A.29 "Introduce, then challenge", would be a new update form under ledger item (xiii) and needs a separate owner decision under §A.50. Until that decision, this plan introduces no such update, and comparison (2) for such an update would be posed at the cut stated in §3.
 
 ## 10. Review and execution
 
