@@ -31,3 +31,17 @@ An agent session that authored neither the plan nor the execution reviewed the r
 - the \(o=1\) Q0 failure is quoted from the output, and four wording nits are applied.
 
 Classes and numbers: comparison (2) REFUTED-AT-formation; comparison (1) SCREENED, conditional on the designed preparation, first unsupported link R13; H1, H3, H4 and H5 verified on the supplied law, H2 verified conditional on \(c_1(\Psi)\) and failed unconditioned; step 5.4 verified by explicit factorized witnesses (existence only, not derived from Q, not unique); a deterministic local table with \(S=-2\). Every number, verdict and class in `RESULT.md` matches the script output line by line, and no content from another writer was found. This review is evidence of review, not independent mathematical verification.
+
+## Independent review of the state-dependent candidate plan
+
+An independent non-author agent session reviewed [02-STATE-DEPENDENT-CANDIDATE-PLAN.md](02-STATE-DEPENDENT-CANDIDATE-PLAN.md) at commit `5334b7ca5dfd20312746e859efeef6212d933247` (SHA-256 `4c7cc2d687bfeeab6714ad16484b3ddb3f1d02751e4844b5d49575b92ff7c9f1`). Verdict: accept. The review covered three rounds: the full plan at `6b72fa5a` (revise, R1–R11 and nits N1–N5), the changed parts at `f88b612d` (revise, RR1–RR4), and the delta at `5334b7ca` (accept). The reviewer checked:
+
+- every corpus citation against `main` at `0907679d`, and the decision text at #914 comment 7359862656;
+- O-rev, by reading and by an exact script outside the repository (5,600 random link-symmetric states and all 499 slot states of the 1³ box, no counterexample);
+- Lemma L-MON's proof;
+- the selection table against the criterion fixed before the choice;
+- that each control K1–K10 and K7b can fail, the invariant→checkpoint table I1–I14 and the single outcome-classification function;
+- the four postdictions and their citations (Silva et al. 2015; Pan et al. 1998; Hensen et al. 2015; Toner 2009);
+- the "Introduce, then challenge" statement in §0, and the O-K2 (#868) and QX-6 (#1210) statements.
+
+The acceptance is of a paper-only research plan for the named conditional hypothesis H-SDC, investigated provisionally and not adopted. It authorizes no execution, changes no posit and confers no scientific status. Execution needs separate owner approval of this file and of the route chosen under Q-3; Q-2 stays open, with the reviewer recommending that IP-3 stay a test recorded as DISAGREES. This review is evidence of review, not independent mathematical verification.
