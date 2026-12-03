@@ -103,7 +103,6 @@ here.
 | K-REM, continuum, r = 0, ε = 0 | F(c) = 1 at every finite c (Main:572, [55]); F^pp = F (r = 0); K_O = 1 finite | PERSISTS | the same | green |
 | K-REM, finite net | erratum E2 | TARGET-CLASSICALIZED (at fixed horizon) | exact N(r_S)-state model, which the plan's known answer records | green |
 | K-REM, continuum, r > 0, r_P + r_I < 1/2, ε < 1 | E_r contains a member that rounds the continuum onto a finite net (R§2.2, reading (A); R§2.3, D3). That member is a finite-net model, so E2's argument applies to it with its net size in place of N(r_S): 𝒰 = ∅ (every member of E_r keeps outcome probabilities in [1/2 − r_P − r_I, 1/2 + r_P + r_I], so D_K ≥ 1 − |C|·m^K with m < 1, and ε < 1), F̄ = ∞ (exact finite-horizon realization of the member, Main:494, Main:530), and every schedule reaches a c where CL(r; c) holds | TARGET-CLASSICALIZED (at fixed horizon) | not part of the plan's known answer, which is stated at r = 0 | — (no expectation) |
-
 | K-ENT | one fixed \|C\|, r_P + r_I < 1/2, ε ∈ [0, 1), passive W₂; F ≤ (log\|C\| + log(1/(1 − ε)))/log(1/m) + 1 < ∞ with m ≤ 1/2 + r_P + r_I < 1 (R§2.1); F^pp = F (RK-1.1(b)); OB-2 has no finite K_O | HIDDEN-BY-HORIZON, for every R including a deterministic first outcome (K_max = 0) | HIDDEN-BY-HORIZON under D | green |
 | K-PAR | one fixed \|C\|, w ≥ 2, ρ = 2(r_P + r_I) < 1, ε < (1 − ρ)/2; F(c) ≤ 2·3^{\|C\|/3} (R§2.1, R§4.2); F^pp = F (RK-1.1(b)); no finite K_O | not uniform; HIDDEN-BY-HORIZON | not uniform under D^w, w ≥ 2 | green |
 
