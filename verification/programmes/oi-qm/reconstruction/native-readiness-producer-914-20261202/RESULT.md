@@ -1,6 +1,6 @@
 # Native readiness by exact self-imaging in the linear update: result
 
-**Standing.** Execution of [PLAN.md](PLAN.md), accepted at `7110fc8d3ebd6bd66d5c7c7db59b82ccdf27af8f` (SHA-256 `b1623a65b50562e8c98bd80bbd859a092df52c7206468b75b78e92d3ba1491c6`, equal to the file at this round's head; acceptance in [PLAN-REVIEWS.md](PLAN-REVIEWS.md)). Execution authorization: owner `amaybaum`, 2026-12-03, #914 comment 7366688339: "Execute #1735, stopping at q = 2." and "Retain independent result reviews while minimizing verification and procedural complexity. No new premises, manuscript changes, scope expansions or merges are authorized." The result is paper-only: it adopts no premise and changes no manuscript, Lean module or registry. An independent non-author review of this result is outstanding. Physical measurement sourcing is **NOT PASSED** and is not tested here.
+**Standing.** Execution of [PLAN.md](PLAN.md), accepted at `7110fc8d3ebd6bd66d5c7c7db59b82ccdf27af8f` (SHA-256 `b1623a65b50562e8c98bd80bbd859a092df52c7206468b75b78e92d3ba1491c6`, equal to the file at this round's head; acceptance in [PLAN-REVIEWS.md](PLAN-REVIEWS.md)). Execution authorization: owner `amaybaum`, 2026-12-03 (received before 03:33 UTC), #914 comment 7366688339: "Execute #1735, stopping at q = 2." and "Retain independent result reviews while minimizing verification and procedural complexity. No new premises, manuscript changes, scope expansions or merges are authorized." The result is paper-only: it adopts no premise and changes no manuscript, Lean module or registry. Physical measurement sourcing is **NOT PASSED** and is not tested here.
 
 **Goal link (§A.47).** As in the plan: OI–QM reconstruction (#914); native ready-state preparation (#1147, O-RDY); native preparation source (#866). The round decides whether one prepared structure under an existing update form generates, synchronizes and replenishes matched ready inputs without a per-attempt supply, or whether that route is closed for the stated class.
 
@@ -10,7 +10,7 @@
 
 ## 1. Literature comparison (procedure step 1)
 
-Replication of every finite pattern under the first-order mod-2 neighbour-sum rule after \(2^k\) ticks, at displacement \(2^k\), is documented for first-order linear automata (Fredkin's construction; Amoroso and Cooper, 1971; Winograd's generalization to other neighbourhoods and dimensions; Martin, Odlyzko and Wolfram, 1984). Second-order (Fredkin) automata are reversible and two-state second-order rules are time-reversal symmetric (Toffoli and Margolus, *Physica D* 45 (1990), §5.4). A limited search (two web queries; secondary summaries; primary sources not read) found no statement of replication for the second-order mod-2 rule. Whether it is already known is unresolved. The second-order statement used here is derived through (D1), not imported.
+Replication of every finite pattern under the first-order mod-2 neighbour-sum rule after \(2^k\) ticks, at displacement \(2^k\), is documented for first-order linear automata (Fredkin's construction; Amoroso and Cooper, 1971; Winograd's generalization to other neighbourhoods and dimensions; Martin, Odlyzko and Wolfram, 1984). Second-order (Fredkin) automata are reversible and two-state second-order rules are time-reversal symmetric (attributed in secondary summaries to Toffoli and Margolus, *Physica D* 45 (1990)). A limited search (two web queries; secondary summaries; primary sources not read) found no statement of replication for the second-order mod-2 rule. Whether it is already known is unresolved. The second-order statement used here is derived through (D1), not imported.
 
 ## 2. Paper derivations
 
@@ -46,6 +46,8 @@ All arithmetic is GF(2) on bit-packed `uint16` words (bit \(i\) of a site word i
 
 A two-sided cross-check, outside the plan's control set, recomputes membership for seeds `0x116` (a member) and `0x1` (a non-member) by unpacked single-seed simulation for \(k=1,\dots,4\). It agrees with the bit-packed scorer.
 
+C4 holds by construction: the criteria are scored on nonzero seeds only, so the zero seed cannot pass. C3 uses its own copy detector, not the scorer. The scorer's negative side rests on the cross-check above (the non-member `0x1` is rejected by both the scorer and the unpacked simulation), on the rejection of half the seed space at G-site (dimension 8 of 16), and on \(K=\{0\}\) at \(t=2^k\).
+
 ## 4. Subspaces (linear second-order update; seed space of dimension 16)
 
 Identical for \(k=1,\dots,6\) and for each of the six copies:
@@ -59,7 +61,7 @@ Identical for \(k=1,\dots,6\) and for each of the six copies:
 | pair intersections, opposite copies | 0 at every level |
 | most copies meeting a level for one seed | 3, one per axis |
 
-Every seed in \(K_{\rm site}(j)\) has G-cone window at least \(\tau_P=2^k-2\); no nonzero seed reaches \(t=2^k\). Bit convention: bit \(i<8\) is \(u_0\) at site \(i\), bit \(8+i\) is \(v_0\) at site \(i\), site \(i=x+2y+4z\) in \(B\).
+Every seed in \(K_{\rm site}(j)\) has G-cone window at least \(\tau_P=2^k-2\); no nonzero seed reaches \(t=2^k\). The dimensions beyond \(\tau_P\) (4 at \(t=2^k-1\), 0 at \(t=2^k\)) were computed in an all-zero box larger than the ledger's \(Z_k\). Bit convention: bit \(i<8\) is \(u_0\) at site \(i\), bit \(8+i\) is \(v_0\) at site \(i\), site \(i=x+2y+4z\) in \(B\).
 
 ## 5. Criteria
 
@@ -99,7 +101,7 @@ The blank sites consumed per copy grow roughly as \(2^{3k}\), against a seed of 
 
 ## 7. Outcome and chain
 
-**POSITIVE, scoped.** Under a linear update in the displayed instance at \(q=2\), the nonzero seeds of a 4-dimensional subspace per copy direction (20 seeds with at least two copies at every \(k\)) meet G, S, R, P (\(\tau_P=2^k-2\)) and Rd at level G-full, and those of an 8-dimensional subspace per direction (132 seeds) at level G-cone(\(\tau_P\)), for \(k=1,\dots,6\) by exact computation over green controls, and for every \(k\ge1\) by the paper derivation of §2. The supplied inputs are the seed and the quiet region \(Z_k\), whose size is given in §6. Under #1147 Q8 the per-attempt supply is reduced to one supplied seed and a supplied quiet region: *relocation*, not a native source.
+**POSITIVE, scoped.** Under a linear update in the displayed instance at \(q=2\), the 20 (resp. 132) nonzero seeds lying in the G-full (resp. G-cone(\(\tau_P\))) subspaces of at least two copy directions meet G, S, R, P (\(\tau_P=2^k-2\)) and Rd at that level. This holds for \(k=1,\dots,6\) by exact computation over green controls. For every \(k\ge1\) it follows from the unreviewed paper derivation of §2 [W]. The supplied inputs are the seed and the quiet region \(Z_k\), whose size is given in §6. Under #1147 Q8 the per-attempt supply is reduced to one supplied seed and a supplied quiet region: *relocation*, not a native source.
 
 | Link | Status |
 | --- | --- |
