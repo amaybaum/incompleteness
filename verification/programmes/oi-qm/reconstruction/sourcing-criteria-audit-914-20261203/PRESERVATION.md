@@ -49,7 +49,6 @@ This plan authorizes no work (§A.46 item 4); each obligation remains open until
 | 22 reading-only verdicts (and the reading-only parts of SC-03, SC-08) | writer's reading of open targets | traced claims on `main` | #914 | for each type (4) proposal, the deciding traced claim of §II.5a |
 | Observer-record persistence (§I.6 item 2) | links 1-3 exact; composition narrow-sense | an executing read into a held record with stated delay and fidelity | #914 | an owner-authorized investigation |
 | Part III proposals (splits, four assessments, prerequisites) | proposals | owner decision | #914 | a recorded owner decision |
-| #1736 characterization (§4 below) | off `main`, not quoted | support on `main` | #914 | before merge: quote the lines used or narrow the claim |
 
 ## 4. Off-`main` reference trace (§A.42 item 8)
 
@@ -70,7 +69,7 @@ branch become reachable from `main` only if the pull request lands with its hist
 | `4cd01c5c`, `PLAN.md` §4, `02-NATIVE-SOURCING-PLAN.md` | inventory starting point | provenance; no further wording enters a verdict |
 | `0e86fe47` (#1741 R14, Part IV) | agreement with §I.3 item 3 | provenance; §I.3 item 3 rests on its own derivation. If #1743 lands with its history, `0e86fe47` is reachable from `main` and the R14 row and plan L126, L130 are identical at `21847739`, where #1741's result review is accepted; otherwise it stays off `main` |
 | `820519cf` (Q-C2-1/2 drafts) | named gap §II.8 item 5 | provenance; not read, no verdict |
-| `research/probability-selection-914-20261202` (#1736 plan) | §I.6 item 3, §II.7 item 1, §III.4 item 4: #1736's accepted plan tests single-carrier persistence and supplies neither an executing read into a held record nor an observer-record delay and fidelity | support off `main`: a gap |
+| `research/probability-selection-914-20261202` (#1736 plan, L27–29 at `e0d20408`, unchanged at `38b188ad`) | §I.6 item 3, §II.7 item 1, §III.4 item 4: the plan's question, quoted verbatim in §I.6 item 3; the record states that the held plan supplies no result and leaves undecided whether its execution would close the gap | support on `main` through the quotation |
 | #1735, #1736 holds; #914 comment 7370685285 (this file) | holds; authority for this note | provenance |
 
 Disclosure 5 content, `research/native-readiness-producer-914-20261202` at `4cd01c5c`,
@@ -88,12 +87,7 @@ L7 and L109-116, verbatim:
 > | L7 clock access to the copy tick, admitted local reads | not evaluated |
 > | L8 setting control | bounded by OA-1 under a linear update |
 
-Remaining gap. The #1736 characterization rests on the record-stability plan on that branch
-(`02-RECORD-STABILITY-PLAN.md`, accepted at `e0d20408`, recorded at `38b188ad`), which no file here
-quotes. Its goal link (L27-31 at `38b188ad`) concerns how long a copied record "stays readable by
-native bounded reads, under stated horizons, error rates and later operations"; whether that
-supports "supplies neither … an observer-record delay and fidelity" is for the writer to decide. The
-gap closes before merge by landing the lines the claim uses, or by narrowing the claim.
+No reference is support off `main`. The #1736 characterization was narrowed to the plan's own question, quoted verbatim in RESULT.md §I.6 item 3, with the classification of #1736 in §III.4 item 4 withdrawn to "not classified"; no verdict changed.
 
 ## 5. Rationale for preservation
 
@@ -110,6 +104,7 @@ item 1).
 
 ## 6. Provenance
 
-Accepted head `002887780b981f27665dd7a7324e18946c92d5d8`. RESULT.md SHA-256
-`e1906cbf7fdb8c30bb0e040603d00af6a7fa08b1245bc27ee6aecaff2f3c6167`; PLAN-REVIEW.md SHA-256
+Accepted head `002887780b981f27665dd7a7324e18946c92d5d8`, RESULT.md SHA-256
+`e1906cbf7fdb8c30bb0e040603d00af6a7fa08b1245bc27ee6aecaff2f3c6167`. The #1736 narrowing (§4) gives
+RESULT.md SHA-256 `f0ce67f96903a49d21ac2b314cbabf1ed5602950fdb8a9aff40a401212cae7a4`; PLAN-REVIEW.md SHA-256
 `e2ed04b81bb453b62e21808443136df729496eb75d4dbbac1593401af645433b`.

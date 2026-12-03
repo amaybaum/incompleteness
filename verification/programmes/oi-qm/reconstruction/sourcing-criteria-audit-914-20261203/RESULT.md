@@ -223,9 +223,10 @@ instance.
    under the §3.2 rule that writes the retrieved value into a held record. It must be tested
    against a stated observer-record delay and fidelity. This is the obligation that
    p8-p12 L255 and L166 and BN L46 state as open.
-3. **#1736.** Its accepted plan tests the persistence of a single carrier. That supplies neither an
-   executing read into a held record nor an observer-record delay and fidelity, so #1736 is not
-   the investigation that closes the gap. Its plan stays preserved and is not executed.
+3. **#1736.** #1736's accepted plan (`02-RECORD-STABILITY-PLAN.md` on `research/probability-selection-914-20261202`, accepted at `e0d20408`, L27–29) decides "how long a record written by an ordinary reversible copying interaction into a register separate from its source stays readable by native bounded reads, under stated horizons, error rates and later operations". The plan is held and not executed, so it supplies no result. Its question
+   overlaps the gap above (readability of a separate register under stated horizons and error
+   rates); whether its execution would establish an executing read into a held record against an
+   observer-record delay and fidelity is not decided here.
 4. Stage 2 follows (PLAN-REVIEW.md, condition 1).
 
 ***
@@ -604,8 +605,9 @@ The table is quoted from #914 comment 7368335270 (`amaybaum`, 2026-12-03T05:03:5
 1. **Q-A.** Q-A is not established for observer records. This comes from Part I.
    - The remaining gap is an executing read into a further held record, together with a stated
      observer-record delay and fidelity.
-   - #1736 tests the persistence of a single carrier, which supplies neither. It is not proposed
-     for execution.
+   - #1736's held plan asks how long a copy in a separate register stays readable by native
+     bounded reads under stated horizons and error rates (§I.6 item 3, quoted). Its question
+     overlaps this gap; it supplies no result, and whether to execute it is an owner decision.
    - This proposal rests on traced claims on `main` (Stage 1 evidence).
 2. **First §8 branch.** The branch that would move #1735 and #1736 off the critical path requires
    Q-A to be established, including observer-record adequacy. That is not met, so no such proposal
@@ -983,8 +985,8 @@ status. Every entry keeps its basis label (traced or reading-only).
 3. **Note: (C2-structural) is not a substitute for observer-record adequacy.** It holds by
    reversibility, but global recoverability neither suffices nor is needed for operational
    persistence (§I.3 item 3, the writer's derivation).
-4. **#1736, single-carrier persistence:** it supplies neither an executing read into a held record
-   nor an observer-record delay and fidelity, so it does not close prerequisite 4 (§I.6). Traced.
+4. **#1736:** not classified here. Its held plan's question overlaps prerequisite 4 (§I.6 item 3,
+   quoted); unexecuted, it supplies no result, and whether it is needed is an owner decision.
 5. **Formation (F row) and genericity (T row) of quantum behaviour, and its unavoidability (N
    row):** no traced claim about quantum behaviour uses them (§II.6). They are research objectives
    beyond the reconstruction. Reading-only.
