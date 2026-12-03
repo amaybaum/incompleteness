@@ -37,3 +37,23 @@ The executor's revision `403cb67a` and the authorization-time commit `a3494669` 
 Two trivial nits were not applied: the degenerate case α+β = 0, and the wrapping of one line.
 
 **Scope.** Every negative is scoped to deviations that neither drift nor depend on history. No premise is adopted and no resolution value is sourced. Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification.
+
+## Independent review of the repair plan
+
+An independent non-author agent session reviewed [02-REPAIR-PLAN.md](02-REPAIR-PLAN.md), the plan correcting defects D1–D3 of PLAN.md revision 3. Its first review, at `83a859d8`, was revise on four findings:
+
+- R1: keep rev3's finite-K_O restriction on PERSISTS;
+- R2: make the removal rows partition;
+- R3: state the carrier reading of 𝒦_1 for the 𝒜_G and 𝒜_a^free cells;
+- R4: define the label of the soundness cell C8.
+
+The delta check of `0b02eddb` (SHA-256 `f6b3acfd545d27a4940c5ac7608d98adb3cc4e0f7b2e21e0af8df7afdd3a7c97`) accepted it. The review included the owner-required checks of test sensitivity, discriminability, non-predetermination and satisfiability of validity conditions.
+
+**Scope is unchanged** from PLAN.md revision 3 (`370539dc…`). No question, class, witness family, envelope, hypothesis, control or known answer is added or altered. The owner's condition for execution without further approval (#914 comment 7367335921, `amaybaum`, 2026-12-03T04:09Z) is therefore met.
+
+Two self-check errata are to be recorded at RK-1. Neither changes any rule, rerun cell or control expectation:
+
+- E1: the K-ENT sensitivity flip holds at r_P ≥ 1/√2 with r_I = 0, not at r_P + r_I ≥ ½.
+- E2: K-REM on a finite net is TARGET-CLASSICALIZED at fixed horizon, not uniform. That row is therefore exercised.
+
+The acceptance authorizes no merge and adopts no premise. Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification.
