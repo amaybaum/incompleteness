@@ -16,9 +16,10 @@ Every verdict, restatement and mapping here is a proposal for the independent re
 criterion, premise or sourcing status changes. Physical measurement sourcing remains NOT PASSED.
 **No inventory-complete claim is made** (§II.8).
 
-**Owner decision closing the search.** #914 comment 7370262762 (`amaybaum`, given shortly before
-2026-12-03T06:48Z), as relayed verbatim by the designated writer; this audit had no web access and
-did not read the comment itself:
+**Owner decision closing the search.** Recorded at #914 comment 7370262762, posted from the
+`amaybaum` account at 2026-12-03T06:48:52Z; the owner gave the decision shortly before that time.
+The text is as supplied verbatim by the designated writer; this audit had no web access and did not
+read the record itself:
 
 > "Retain option B: finish with the established findings and explicitly identify the remaining
 > gaps. Do not expand the search simply to achieve exhaustive administrative completeness. Then use
@@ -838,20 +839,22 @@ R-o claim in D(c) for any criterion of type (4) would decide that proposal (§II
 
 ## Part III. Proposals for owner decision; nothing adopted
 
-This Part maps the criteria and findings of Parts I and II onto two splits that the owner put forward
-for consideration in #914 comment 7370262762. The splits are known to this audit only as relayed by
-the designated writer; where the owner's view is reported below it is the writer's summary, not a
-quotation. Nothing here adopts a split, changes a criterion or changes a status. Every entry keeps
-its basis label (traced or reading-only).
+This Part maps the criteria and findings of Parts I and II onto two splits recorded at #914
+comment 7370262762 (posted from the `amaybaum` account at 2026-12-03T06:48:52Z). The record presents
+both splits as put forward for consideration, not adopted. The owner phrases quoted below are those
+the record quotes, as supplied verbatim by the designated writer; everything else in this Part is
+the writer's own mapping or summary. Nothing here adopts a split, changes a criterion or changes a
+status. Every entry keeps its basis label (traced or reading-only).
 
 ### III.1 The two splits
 
-- **(A) Ordinary physical capabilities versus specifically quantum capabilities.** As relayed: for
-  ordinary capabilities functional realizability should generally suffice; for quantum capabilities
-  realizability alone is insufficient for the explanatory claim.
-- **(B) Four separate assessments:** (1) basic observer realizability; (2) operational sourcing:
-  prepare, manipulate, measure and record through native dynamics; (3) quantum representability;
-  (4) quantum selection.
+- **(A) Ordinary physical capabilities versus specifically quantum capabilities.** For ordinary
+  capabilities: "Functional realizability should generally suffice". For quantum capabilities:
+  "realizability alone is insufficient for the explanatory claim".
+- **(B)** "replacing the single binary assessment with several distinct scientific assessments". The
+  record names four: (1) basic observer realizability; (2) operational sourcing; (3) quantum
+  representability; (4) quantum selection. The gloss of (2) used here, preparing, manipulating,
+  measuring and recording through native dynamics, is the writer's summary.
 
 ### III.2 The four assessments
 
@@ -930,19 +933,20 @@ its basis label (traced or reading-only).
 ### III.3 Split (A) applied
 
 - **Ordinary capabilities:** acquisition, transfer, storage and retrieval of records; preparation
-  and readout as capabilities. Assessment (1) and the classical part of (2). Under the relayed view
-  functional realizability suffices. On the findings, the R-o components kept by the G-tests
+  and readout as capabilities. Assessment (1) and the classical part of (2). Under the quoted phrase,
+  "Functional realizability should generally suffice". On the findings, the R-o components kept by the G-tests
   (executed operation, window and fidelity, independence, resource accounting) are what these
   claims use, and the F and T components of SC-03, SC-04, SC-05, SC-06, SC-10, SC-13, SC-18, SC-19,
-  SC-20b and SC-24 are not used by any traced claim (§II.5a). This is consistent with the relayed
-  view; it rests on reading only for the positive claims.
+  SC-20b and SC-24 are not used by any traced claim (§II.5a). This is consistent with that phrase; it
+  rests on reading only for the positive claims.
 - **Quantum capabilities:** nonclassical operations beyond the present interface (i4 with O-PHASE),
   coherent phases available to the observer (i23), operational interference and entanglement (i2),
   and the selection of the quantum class (i6, i14). Assessments (3), (4) and the nonclassical part
   of (2). On the findings realizability is already established for the representation (assessment
   (3), traced), and the explanatory claim still needs the selection (assessment (4)) and a sourced
   nonclassical operation (i3 shows the present interface does not supply one; traced). This is
-  consistent with the relayed view that realizability alone is insufficient here.
+  consistent with the quoted phrase "realizability alone is insufficient for the explanatory
+  claim".
 
 ### III.4 Genuine prerequisites and desirable but nonessential objectives
 
@@ -1059,10 +1063,12 @@ depends on R14.
   its size, and the update". These lines are support off `main`, quoted here.
 
 **Added in the combined record.**
-- **#914 comment 7370262762** (`amaybaum`, given shortly before 2026-12-03T06:48Z): the option-B
-  decision, quoted in the Standing as relayed verbatim by the designated writer, and the two splits
-  of Part III, known only through the writer's summary. Provenance and authority for closing the
-  search; it supports no verdict.
+- **#914 comment 7370262762** (posted from the `amaybaum` account at 2026-12-03T06:48:52Z, recording
+  the owner's decision given shortly before that time): the option-B decision quoted in the Standing,
+  and the owner phrases for the two splits quoted in Part III, which the record presents as put
+  forward for consideration, not adopted. All quoted text is as supplied verbatim by the designated
+  writer; the record was not read directly. Provenance and authority for closing the search; it
+  supports no verdict.
 - **#914 comment 7368650338** (`amaybaum`, 2026-12-03T05:21:23Z): quoted as context in §I.3 item 3
   and Part III. Provenance; it supports no verdict.
 - **#1741 RESULT.md row R14 and PLAN.md L126, L130** at `0e86fe47` on
