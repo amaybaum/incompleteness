@@ -30,6 +30,39 @@ into existence is a separate physical-origin problem; OI should derive the capab
 observers, not necessarily their existence as a historical consequence of the dynamics. The audit
 treats this as the owner's stated view, to be tested claim by claim, not as a premise.
 
+**Accountable Issue and scope.** Owner decision (`amaybaum`, coordinating session, 2026-12-03, about 05:13Z), verbatim:
+
+> "Use #914 as the accountable Issue for the audit.
+> The audit concerns the foundations of OI–QM reconstruction as a whole, not merely ready-state
+> preparation. Assigning it to #1147 would unnecessarily narrow its conceptual scope.
+> * #914: owns the audit, its conclusions and any subsequent decisions concerning
+>   measurement-sourcing criteria.
+> * #1147: supplies preparation-specific evidence, definitions and dependencies.
+> * #1735 and #1736: remain dependent investigations, with execution held until the audit
+>   establishes their scientific necessity.
+> The proposed audit methodology is appropriate. I would add only three clarifications:
+> * Classify individual claims, not entire theorems or research directions. Different conclusions
+>   within the same theorem may require different levels of sourcing.
+> * Distinguish mathematical representability from physical derivation. Establishing that quantum
+>   statistics can be represented is not equivalent to establishing why embedded observers
+>   experience those statistics.
+> * Distinguish operational preparation from historical formation. An observer's ability to prepare
+>   an experimental state is not equivalent to the substratum spontaneously producing the observer
+>   or its apparatus.
+> The audit should not presume that realizability is always sufficient. Equally, it should not
+> retain stronger requirements merely because they were previously adopted.
+> The objective is to identify the minimum physically justified requirements for reconstructing
+> quantum mechanics, without sacrificing explanatory power.
+> I recommend proceeding with the revision, draft PR and independent plan review under #914. Keep
+> the audit paper-only unless a specific unresolved question genuinely requires computation.
+> No additional verification layers or governance complexity are needed. Physical measurement
+> sourcing remains NOT PASSED until the audit is completed and its conclusions are adopted."
+
+Accountable Issue: #914, which owns the audit, its conclusions and later decisions on
+measurement-sourcing criteria. #1147 supplies preparation-specific evidence, definitions and
+dependencies. PRs #1735 and #1736 are dependent investigations whose execution is held until the
+audit establishes their scientific necessity.
+
 **Writer and review.** The designated writer is the coordinating session, under #914 comment
 7367335921 (owner `amaybaum`, 2026-12-03T04:09Z); the audit execution is carried out under that
 writership. Plan acceptance and the result review are each by an independent non-author agent that
@@ -41,6 +74,9 @@ relative to the repository root at `D` unless a commit is named.
 ***
 
 ## 0. Goal link (§A.47)
+
+Objective (owner, above): identify the minimum physically justified requirements for reconstructing
+quantum mechanics, without sacrificing explanatory power.
 
 Item served: OI–QM reconstruction (#914); native ready-state preparation (#1147, O-RDY) and record
 stability, which the owner ranks highest (#914 comment 7367335921). For each existing
@@ -67,6 +103,16 @@ R-f and R-o are the two forms of realizability. Observers and apparatus are ordi
 configurations: any capability credited to them is a capability of a configuration under the same
 update, and reads, heralds and selections are native operations, never assumed.
 
+**Two distinctions, kept as separate axes of the claim map (§3).**
+- **Representability versus physical derivation.** A claim that quantum statistics *can be
+  represented* (a representation exists for a given law) is distinct from a claim that embedded
+  observers *obtain* those statistics through operations of the dynamics, and from an account of why
+  they do. Each is mapped on its own row; a result for one is not credited to the other.
+- **Operational preparation versus historical formation.** Preparing a state with an existing
+  apparatus, given that apparatus as an ordinary configuration, is operational (R-o). The substratum
+  producing the observer or the apparatus is formation (F), or typicality (T) when a probability is
+  attached. A requirement on the origin of an apparatus is not a requirement on its capabilities.
+
 **Robustness criterion (IR).** Attributed to the designated writer of the native-readiness round and
 recorded as that writer's addition, not the owner's, at #914 comment 7367614223; stated at
 `02-NATIVE-SOURCING-PLAN.md` §1.2 on branch `research/native-readiness-producer-914-20261202` at
@@ -82,7 +128,7 @@ and it is not a formation requirement.
 
 ### 2.1 Census
 
-At the execution head (and at `D`, reporting any difference), `git grep -n -i` over `papers/`,
+At the execution head, `git grep -n -i` over `papers/`,
 `book/`, `verification/` (excluding `*.json`, `*.py`, `*.txt` data and the `a1exit-*` deletion
 ledgers, whose hits are recorded by count only) for two independent term families:
 
@@ -186,7 +232,12 @@ from its home and quoted verbatim with author and time in the result.
 
 1. **Claims.** Enumerate the OI–QM reconstruction claims from Main's status ledger (line 742 ff.)
    and §§3.2–3.4, `verification/programmes/oi-qm/PROGRAMME.md`, the #914 L-edges, and every claim
-   that an inventoried criterion is cited as gating.
+   that an inventoried criterion is cited as gating. **The unit is the individual claim**, one
+   separate conclusion: a theorem with several conclusions gets one row per conclusion, and no
+   theorem or research direction is classified as a whole.
+   Each row records two axis values (§1): *representation* or *operational derivation* (what
+   embedded observers obtain through the dynamics); and, for preparation and apparatus content,
+   *operational preparation* or *historical formation*.
 2. **Trace.** For each claim, read its derivation (Main, companion paper, Lean module or record) and
    identify each step that uses a property of a preparation, control, readout, memory or apparatus.
    Record the lowest level of §1 that the step uses, with the line. A label ("sourced",
@@ -198,7 +249,7 @@ from its home and quoted verbatim with author and time in the result.
 | Embedded observers can exist | R-f |
 | Physical measurements are possible | R-f |
 | Preparation and readout operations are physically accessible | R-o |
-| Quantum statistics emerge | derivation of the operational probability law |
+| Quantum statistics emerge | derivation of the operational probability law (operational-derivation axis; a representation result is mapped separately) |
 | Experimental configurations form from specified precursors | F |
 | Quantum behaviour is generic | T under a justified law |
 | Quantum behaviour is unavoidable | N under stated conditions |
@@ -210,7 +261,12 @@ from its home and quoted verbatim with author and time in the result.
 
 ## 4. Decision rule (preregistered; fixed before the census starts)
 
-For each inventoried criterion \(c\), with \(D(c)\) the set of claims that cite or depend on it:
+For each inventoried criterion \(c\), with \(D(c)\) the set of claims that cite or depend on it.
+
+**Symmetric neutrality.** There is no presumption that realizability suffices, and no stronger
+requirement is retained merely because it was previously adopted. D4 detects the first error and D2
+with D3 the second. Adoption history (who adopted \(c\), when, or how often it was applied) is
+recorded in the inventory but is never itself a justification under D1.
 
 - **D1 Justified at level X** iff some claim in \(D(c)\) has a traced derivation step that uses
   level X.
@@ -224,6 +280,10 @@ For each inventoried criterion \(c\), with \(D(c)\) the set of claims that cite 
   - G3: without \(c\), a supplied configuration could encode the target (IR fails);
   - G4: without \(c\), a resource that a derivation consumes (blank states, stock, clock reference)
     would go unaccounted.
+
+  The G-tests concern the capabilities and resources an operation uses, given the apparatus as an
+  existing configuration. A requirement on how the observer or apparatus was formed fires a G-test
+  only if a claim's derivation step uses that formation (then D1 at F or T applies).
 
   A criterion that is stronger than needed but guards a requirement detected by G1–G4 yields a
   **restatement proposal**: the guarded requirement at the level used, the excess identified.
@@ -247,7 +307,7 @@ control voids every verdict of the audit.
 | Id | Criterion | Claim it is tested against | Required result | Fails if |
 | --- | --- | --- | --- | --- |
 | K+ | Record persistence: a record read at \(t_2\) equals the record written at \(t_1\), for the stated window. | Main's history-memory characterization (Main line 652, "preparation, memory and readout"), whose derivation reads multi-time records. | D1 at R-o; G2 fires; criterion kept. | D2 is reached, or G2 does not fire. |
-| K− | Synthetic: the apparatus must be produced with stated probability under the counting measure. | All claims of the §3 map. | D2: no claim uses the apparatus's origin probability; G1–G4 do not fire on the origin requirement. | D1 at T is reached for any claim, or a G-test fires on the origin requirement. |
+| K− | Synthetic: the apparatus must be produced with stated probability under the counting measure (a historical-formation requirement at T). | All claims of the §3 map on the operational-preparation axis. | D2: no such claim uses the apparatus's origin probability; G1–G4 do not fire on the origin requirement. | D1 at T is reached for any such claim, or a G-test fires on the origin requirement. |
 
 The two controls must receive different verdicts from the same rule (discriminability). K− is not
 an inventoried criterion and is never proposed for adoption. K+'s target claim and the derivation
@@ -273,7 +333,8 @@ claim with such a line is fixed then, and the substitution is reported.
   1. The native-sourcing plan reports that no claim it read requires N (§5.5 of
      `02-NATIVE-SOURCING-PLAN.md` at `4cd01c5c`); an N row with no corpus claim is likely.
   2. Main's equivalence is a representability theorem for a supplied law (Main line 660), and the
-     selection of the operational law is open; the "quantum statistics emerge" row will likely be
+     selection of the operational law is open. On the representation axis the corpus has proved
+     claims; on the operational-derivation axis the "quantum statistics emerge" row will likely be
      reported as a claim the corpus does not make at derivation level, or a requirement not met.
   3. O-RDY under the Q8/Q9 answers (§2.5) classes measure-carried readiness as relative to μ or
      relocation and an ungated conditional use as representable only; a native ready input needs
@@ -288,17 +349,16 @@ claim with such a line is fixed then, and the substitution is reported.
 
 ## 7. Scope, proportionality and stops
 
-- **Paper-only.** No computation. The census is a `git grep` at a fixed commit, its commands and
-  counts recorded. No criterion's status is known at drafting to hinge on a cheap check, so none is
-  named; adding one is a scope change.
+- **Paper-only.** No computation unless a specific unresolved question genuinely requires it. The
+  census is a `git grep` at a fixed commit, its commands and counts recorded. No such question is
+  known at drafting, so no check is named; adding one is a scope change.
 - No new premise, no manuscript or `AGENTS.md` change, no Lean or registry change, no merge.
   GitHub records are read read-only; owner decisions and gate definitions used are quoted verbatim
   with author and time (§2.4, §2.5; §A.42 items 7 and 8).
 - Established evidence is reused as it stands; no earlier verdict is recomputed.
 - **Stops:** a change to the decision rule or scope; a failed control (verdict void); a provenance
   anomaly (§A.26); a criterion whose classification would need a computation.
-- **Accountable Issue:** proposed #914 (Q6 is recorded there and the L-edges are its prerequisite
-  source); #1147 holds O-RDY. Owner question O1.
+- **Accountable Issue:** #914 (authority block).
 - **Deliverable:** `RESULT.md` in this directory: the inventory table (§2.4), the census counts and
   completeness-check outcome, the §3 map with the row-by-row comparison, the per-criterion verdict
   under D1–D7 with restatement proposals, the control outcomes, and §8's implications as proposals.
@@ -347,10 +407,4 @@ Stating these decides nothing.
 | Branch `research/native-readiness-producer-914-20261202` at `4cd01c5c` | G, S, R, P, Rd, IR, L6 wording | support off `main`; the result quotes the wording it classifies, or the branch lands first |
 | Branch `research/probability-selection-914-20261202` at `0a3cb835` | none | provenance; context only |
 | PRs #1735, #1736 | §8 | provenance |
-
-***
-
-## 10. Owner questions
-
-- **O1.** Accountable Issue: #914 is proposed, as the home of Q6 and of the OI–QM prerequisite
-  edges; #1147, the home of O-RDY, is the alternative.
+| Owner message (`amaybaum`, coordinating session, 2026-12-03, about 05:13Z) | accountable Issue; three clarifications; neutrality | quoted verbatim in the authority block: support on `main` when this plan lands; its #914 record, with the exact time, to be cited when posted |
