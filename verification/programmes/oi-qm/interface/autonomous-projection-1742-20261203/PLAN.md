@@ -168,7 +168,7 @@ A control is green when the execution re-derives its known answer from the objec
 | Controls green before verdicts | CK-1 records K1–K9 green before CK-2 opens; each verdict names the controls it depends on |
 | R-items not credited as findings | CK-4 result note lists every R-item with its re-derivation and marks none as new |
 | Horizon stated in every result | CK-2 to CK-4: every statement's label carries its horizon (finite `K_h` or all times); reviewer check at result review |
-| External citations unverified until checked | CK-4: each external citation carries `checked` (source and theorem number confirmed) or `unchecked`; an `unchecked` citation cannot support `cited`. With no web access, the Kemeny–Snell citations stay `unchecked`, so (b2) and (b3) are `proved` or `open` |
+| External citations unverified until checked | CK-4: each external citation carries `checked` (source and theorem number confirmed) or `unchecked`; an `unchecked` citation cannot support `cited`. With no web access, the Kemeny–Snell citations stay `unchecked`, so (b2)'s general-kernel part and (b3) are `proved` or `open`; (b2)'s deterministic part reduces to (b1) and stays `cited` from A1-DS |
 
 ## 6. Scope of conclusions
 
