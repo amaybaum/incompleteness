@@ -57,3 +57,28 @@ Two self-check errata are to be recorded at RK-1. Neither changes any rule, reru
 - E2: K-REM on a finite net is TARGET-CLASSICALIZED at fixed horizon, not uniform. That row is therefore exercised.
 
 The acceptance authorizes no merge and adopts no premise. Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification.
+
+## Independent result review of the repair execution
+
+An independent non-author agent session reviewed [03-REPAIR-RESULT.md](03-REPAIR-RESULT.md), the execution of the accepted repair plan [02-REPAIR-PLAN.md](02-REPAIR-PLAN.md) (`0b02eddb`, SHA-256 `f6b3acfd…`). The executor's commits are RK-1 `ca9bb952`, RK-2 `f53e5767` and the revision `0057c970`. The designated writer's corrections are `da9c5064` and `a6751217`.
+
+The review went through three rounds:
+
+- REVISE at `f53e5767`, on two findings:
+  - R1, C6 at ε = 0;
+  - R2, the r = 0 scope of the continuum K-REM labels.
+- REVISE at `0057c970`, on two findings:
+  - Q1, placement of a note inside the controls table;
+  - Q2, the range of the r > 0 label.
+- ACCEPT on the byte check of 03-REPAIR-RESULT.md at `a6751217` (SHA-256 `f3e819da605dd1e554d23b96c60c2296af330eb3a8a80f9e25ab8223bc2fe6e9`).
+
+What the review confirmed:
+
+- RK-1 was committed before any cell was relabelled.
+- Every control is green under the repaired rule, and every verdict prints over green controls.
+- Each cell label follows the accepted rule from carried results, reused unaltered. The extension of C1 is a reading of RESULT §3's stated scope.
+- The summary is INCONCLUSIVE, as stated in advance.
+- The verdict-level first unsupported link is the Q1-C r-form frontier off the preparation axis.
+- Scope is unchanged from PLAN.md revision 3.
+
+The acceptance authorizes no merge, adopts no premise and changes no manuscript. Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification.
