@@ -195,3 +195,139 @@ CR-RH and CR-UN label printed after this point carries "void (D1)". The expected
 
 **Disclosure on order.** While re-deriving K-R1 the exact K = 1 value of §3.1 was noticed before this
 section was committed. No control status above depends on it.
+
+***
+
+## 3. CK-2b: OB-1 (Q1-C, Q1-E2, Q1-ext)
+
+Notation. W₁'s preparations have Bloch vectors b ∈ {±z, ±x}. s is PLAN §3.2's per-probability tolerance.
+The **s-form threshold** s*(𝒦) is the infimum of s such that some W₁-law in 𝒦 has every event probability
+of every protocol with k instruments within r_P + k·r_I + ε of nominal, taken at s = r_P + r_I + ε. It
+yields a lower bound on g: if r_P + r_I + ε < s*, then g(r, 1) > ε for every realization class whose laws
+lie in 𝒦. The **r-form threshold** r*₁ is PLAN §5.2's: the infimum of r such that E_r(M) contains a theory
+whose W₁-laws lie in 𝒦_1 (ε = 0).
+
+### 3.1 Q1-C, 𝒦_1 under ι-DIM
+
+**(a) Exact single-shot threshold: s*_{K=1}(𝒦_1) = 1/4 [EA].** Lower bound: with a = q_{Z+} − q_{Z−} and
+b = q_{X+} − q_{X−}, the eight K = 1 constraints give aΔ_Z ≥ 1 − 2s, |bΔ_Z| ≤ 2s, bΔ_X ≥ 1 − 2s and
+|aΔ_X| ≤ 2s. Multiplying the first and third, and the second and fourth, gives
+(1 − 2s)² ≤ abΔ_ZΔ_X ≤ 4s², so s ≥ 1/4 (for s < 1/2). The argument uses only that each probability is
+affine in a one-parameter state; it needs neither q_i ∈ [0, 1] nor e_y ∈ [0, 1]. Attainment: q_{Z+} =
+q_{X+} = 1, q_{Z−} = q_{X−} = 0 and both reads with P(+ | q) = 1/4 + q/2 give every K = 1 probability in
+{1/4, 3/4} against targets in {0, 1/2, 1}, a deviation of exactly 1/4. The plan-time bound (3 − √5)/4 used
+five of the eight constraints; the fair X statistics on Z± raise it to 1/4.
+
+**(b) Complete experiments without composition: s*(𝒦_1) = 1/4 over the whole of W₁ [EA].** In the
+δ-record T_R is a partial theory: a sequence protocol has its own induced family, which is not shown to be
+the composite of the families of its steps (structure rule (c) is not established, finding F3). A 𝒞_diag
+theory on a two-dimensional carrier in which sequence families need not compose assigns to each protocol π
+an outcome law affine in the prepared state q. The lower bound 1/4 is (a). Upper bound: put Z+, X+ at
+q = 1 and Z−, X− at q = 0, and give each protocol π the measure-and-prepare family whose law at q = 1 is
+½(P_π(Z+) + P_π(X+)) and at q = 0 is ½(P_π(Z−) + P_π(X−)). It maps diagonal matrices to diagonal matrices.
+In W₁ every event probability has the form c_e + d_e·b with d_e along a single axis: the first read's axis,
+or, after Hadamards, the axis it maps to, since every post-read state is independent of b. Because
+c_e ± |d_e| ∈ [0, 1], |d_e| ≤ 1/2. The deviation at Z+ is ½|d_e·(x − z)| = ½|d_e| ≤ 1/4, and likewise at
+the other three preparations. So every protocol's total variation is at most 1/4 ≤ s. The Hadamard and the
+sequences of W₁ therefore do not raise the s-form threshold for a class whose sequence families need not
+compose.
+
+**(c) Complete experiments with composition [EA], conditional on structure rule (c).** If the theory's
+sequence families are composites of its step families, the state after a recorded prefix is again a
+normalized diagonal state on the same carrier, and later reads act on it by the fixed step families. Take
+the prefix "prepare ρ′ (any member preparation), read Z, read X" and condition on the first outcome o₁ that
+has probability at least 1/2 under exact instruments and on either outcome o₂. Under exact instruments the
+post-prefix state is exactly X_{o₂}, with prefix probability at least 1/4 whatever ρ′ is. For a realization
+within ε of a member with instrument radius r_I, each joint probability of the three-instrument protocol
+lies within 3r_I + ε of the exact-instrument value with the same ρ′, and each prefix probability within
+2r_I + ε. Each conditional probability of the third read therefore lies within
+(5r_I + 2ε)/(1/4 − 2r_I − ε) of its nominal value, with the same bound for the prefix "read X, read Z".
+These eight conditional probabilities are the K = 1 problem of (a) on four post-prefix states, so the
+deviation must be at least 1/4. Hence **g(r, 3) > ε whenever 22r_I + 9ε < 1/4, for every r_P**, and at
+ε = 0 no composing 𝒦_1 envelope member exists for r_I < 1/88, whatever the preparations. Under composition
+the preparation radius alone cannot classicalize W₁; the threshold is set by the instrument radius.
+
+**(d) r-form threshold r*₁ [EA, partial].**
+- Lower bound: r_P + r_I ≥ 1/4, from (a) (a member's K = 1 laws lie within r_P + r_I of nominal).
+- On the preparation axis (r_I = 0), without composition: r*₁ = √2/4 ≈ 0.354 exactly. With exact
+  reads the K = 1 laws are ((1 + b′_x)/2, (1 + b′_z)/2), and they are affine in one parameter only if the
+  four member Bloch vectors are collinear in the xz-plane. For a line with unit normal n and offset c,
+  max over ±z, ±x of |n·v − c| ≥ max(|n_z|, |n_x|) ≥ 1/√2, attained by the line through the origin at 45°;
+  trace distance is half the Bloch distance. Collinear preparations suffice for every protocol, since all
+  event probabilities are affine in b. With composition the preparation axis carries no member at all, by (c).
+- On the instrument axis (r_P = 0), without composition: every event's d_e must be parallel to one common
+  xz-direction, so the outcome effects of Z′ and X′ must both be moved onto one line, giving
+  r_I ≥ 2·(1/2)·sin 45° = 1/√2. Lüders reads along (x + z)/√2 with the exact Hadamard (which fixes that
+  axis) realize a member, so r*₁ on this axis lies between 1/√2 and the diamond distance between the Lüders
+  instruments along z and along (x + z)/√2 (at least 0.868, from the input |z+⟩). The exact value needs a
+  diamond-norm optimization, a computation PLAN §11 does not authorize.
+- The joint frontier in (r_P, r_I) is **OPEN**; first unsupported link: the instrument-axis optimization
+  (mathematical; computation named: a semidefinite diamond-norm optimization over instruments).
+
+**Answer to Q1-C's question.** In the s-form the threshold over complete experiments equals the exact
+single-shot threshold 1/4, which exceeds the plan-time bound (3 − √5)/4. Sequences and the Hadamard raise
+nothing unless the class composes; under composition they change which radius matters (r_I ≥ 1/88 needed,
+for every r_P). Unit 2's structure rules are not used. Consistent calibration (H-CAL) is not used in (a)–(c):
+each bound holds protocol by protocol, so it holds for the per-protocol envelope as well.
+
+**Assumption-watch AW-FP-1.** Sequence witnesses constrain a native class only through composition of its
+families (structure rule (c)), which is open for T_R (δ-record F3). Any obstruction argued from sequences
+against a partial theory carries this hypothesis.
+
+### 3.2 Q1-E2, 𝒦_1^E2
+
+**Single shot: s*_{K=1}(𝒦_1^E2) = (2 − √2)/4 ≈ 0.146 exactly [EA].** Under E2's hypotheses (one linear L on
+every density matrix, shared by all procedures and not chosen per context or per history; P-CONF∞; H4;
+H-IND on the encoded carrier; E1 for item 2), two native binary reads have jointly measurable effects
+F_Z = f₀ + f·σ and F_X = h₀ + h·σ, and the preparations may be any density matrices, the exact ones included.
+- Necessity of |f + h| + |f − h| ≤ 1 [EA]. With G = M₊₊ = g₀ + g·σ, the joint POVM has M₊₋ = F_Z − G,
+  M₋₊ = F_X − G and M₋₋ = 1 − F_Z − F_X + G, and a 2 × 2 Hermitian a₀ + a·σ is positive iff a₀ ≥ |a|. Adding
+  the conditions for M₊₊ and M₋₋ gives 1 − f₀ − h₀ + 2g₀ ≥ |f + h|; adding those for M₊₋ and M₋₊ gives
+  f₀ + h₀ − 2g₀ ≥ |f − h|; the sum is the claim.
+- Lower bound. The K = 1 constraints give f_z ≥ t and h_x ≥ t with t = (1 − 2s)/2. Projecting f + h on
+  (x + z)/√2 and f − h on (z − x)/√2, |f + h| + |f − h| ≥ √2(f_z + h_x) ≥ 2√2·t, so t ≤ 1/(2√2) and
+  s ≥ (2 − √2)/4.
+- Attainment. Exact preparations and the unsharp reads (1 ± σ_z/√2)/2, (1 ± σ_x/√2)/2, with joint POVM
+  M_ab = (1 + (aσ_z + bσ_x)/√2)/4 ≥ 0, give deviation (1 − 1/√2)/2 = (2 − √2)/4 on the sharp entries and 0 on
+  the fair ones. The joint POVM defines a linear L on every density matrix, so the example satisfies E2's
+  linear-encoding hypothesis.
+
+**Comparison.** s*_{K=1}(𝒦_1^E2) = (2 − √2)/4 < 1/4 = s*_{K=1}(𝒦_1). Every K = 1 law of 𝒦_1 is a law of
+commuting, hence jointly measurable, reads, so the order is as expected. **𝒦_1^E2 gives a different, lower
+threshold.**
+
+**Sequences: OPEN.** E2 constrains procedure statistics on input states; it states nothing about
+post-measurement states, so an E2 analogue of 3.1(c) needs a statement that post-read states are density
+matrices on which the same L acts. E2 does not supply it, and no premise is added. First unsupported link:
+that statement (mathematical scope of E2).
+
+### 3.3 Q1-ext, extensions (b) and (c) of AOP-INTERFACE-2 at their recorded standing
+
+At its recorded standing (REPORT §1; PRESERVATION): under the stated access every operation is monomial, so
+T_R stays in 𝒞_diag and in 𝒦_1 on W₁. Extension (b) is a named control premise (K∞-Trans,
+DenseBoundaryOrbit or full reversible control) acting on a ball-shaped state space supplied as an extension
+input; K∞-Trans is ABSENT-AT-BOUND and supplied by neither kernel model, and the ball is not adopted.
+Extension (c), the MM-4 group, is for Σ_MM only, and its cell I-9 is open at Q-RED R-2 and R-3 and its import
+check. AOP-INTERFACE-2 decided FP-4 relations, not W₁-laws. For T_R to leave 𝒦_1 on W₁ through (b), the
+available operations would have to include the Hadamard and sharp Z and X reads on the ball; sharp readout
+is AOP-INTERFACE-2's C-a(sharp), recorded as undetermined. A ball-shaped state space supplied as input is
+the qubit's state space, so a removal reached through it would meet summary rule 2 (quantum structure
+entering a hypothesis's statement).
+
+**Cell: OPEN (conditional).** No Q1-C cell changes at recorded standing. First unsupported links:
+C-a(sharp) (mathematical, undetermined in AOP-INTERFACE-2) and the extension input itself (physical: not
+supplied; IMPORT-flagged as quantum kinematics). REMOVES (summary rule 3) is not reached.
+
+### 3.4 OB-1 cells
+
+| Class, direction | Content | Label |
+|---|---|---|
+| 𝒜_G, (C) | exact removal at r = 0 by Main:494, :530, :610 from supplied data; r* = 0 attained (four-state diagonal carrier, K-TOY) | TARGET-CLASSICALIZED at r = 0, as a representation; void (D1) |
+| 𝒜_a^free, (C) | r*₁ = 0 (K-TOY); coverage not decided, not targeted | void (D1) |
+| 𝒜_a^DIM, (C) | g(r, 1) > ε whenever r_P + r_I + ε < 1/4 (exact s-form threshold, also over all of W₁ without composition); with composition also whenever 22r_I + 9ε < 1/4, any r_P; r*₁ ≥ 1/4 in r_P + r_I, = √2/4 on the preparation axis, in [1/√2, ‖L_z − L_{(x+z)/√2}‖_⋄] on the instrument axis; joint frontier OPEN | PERSISTS for s < 1/4; OPEN between the s-form bound and the r-form frontier; void (D1) |
+| 𝒜_a^E2 (𝒦_1^E2), (C) | g(r, 1) > ε whenever r_P + r_I + ε < (2 − √2)/4; sequences OPEN | PERSISTS for s < (2 − √2)/4; void (D1) |
+| 𝒜_a, extensions (b), (c), (C) | not decidable at recorded standing | OPEN (conditional) |
+| 𝒜_a, (S) | exact per family (δ-record N3); history level at its standing | not targeted |
+
+Inputs and standings: N-ceil and N-ceil-dyn [P-rec], conditional on H-obs for the physical observer; Lemma E2
+at its record's status; AOP-INTERFACE-2 at its preserved standing. No input is upgraded.
