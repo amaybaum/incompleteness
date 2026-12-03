@@ -226,13 +226,11 @@ the sourcing audit's use of R14 are reported to the owner and that audit's threa
 | Sourcing audit, Stage 1 (not located on `main` at D) | motivates the R14 check | provenance; the plan's R14 check rests on Main:18, :76, :82, :184 only |
 | Advisor first-pass table and sketched obstruction | source of H1–H13 and §6 | provenance; hypotheses, each re-derived |
 
-## 10. Questions for the owner
+## 10. Scope decisions by the designated writer
 
-1. Scope of the book: the census treats book chapters and FULL only as mirrors checked for
-   overstatement (§3 (iv)). Is a full book census wanted?
-2. Should H8 ("operational information persistence") be dropped if no corpus statement matches
-   after the §A.19 search, or kept as an advisor term to be defined?
-3. Where should a finding on R14 that bears on the sourcing audit be recorded: #1741, that audit's
-   Issue, or both?
-4. If the reading of H6 shows the bijection field unused, is a Lean generalization (a CI build) to
-   be proposed as a separate unit, or left as a recorded observation?
+These are settled within the authorized scope, so the owner is not asked about them.
+
+1. **Book.** Book chapters and FULL are checked only as mirrors, for overstatement (§3 (iv)). A full book census is outside the bounded scope.
+2. **H8.** "Operational information persistence" takes the owner's definition at #914 comment 7368655666 (`amaybaum`, 2026-12-03T05:21:41Z). Excerpt: "Information persistence is the physical realizability of acquiring, transferring, storing and subsequently retrieving information through ordinary substratum dynamics, with sufficient fidelity and duration for its intended operational use. The information need not remain encoded in the same physical configuration throughout the process." H8 is classified against that definition. The §A.19 search records whether any corpus statement matches it.
+3. **R14 findings.** A finding on R14 that bears on the sourcing audit is recorded in this result and cross-referenced on #914, the audit's accountable Issue.
+4. **H6.** If the reading of H6 shows the bijection field unused, this is recorded as an observation. Any Lean generalization would be a separate unit and needs its own owner authorization.
