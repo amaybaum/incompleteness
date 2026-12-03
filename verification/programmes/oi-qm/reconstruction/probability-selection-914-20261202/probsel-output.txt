@@ -1,0 +1,54 @@
+==============================================================================
+CK-0  targets, settings, rule quotation and determinacy audit
+==============================================================================
+PLAN.md SHA-256 35ff7688f95c5ff96e1e53c28b752e4a52f072406c09191f206e86597fe5cbe1
+accepted SHA-256 35ff7688f95c5ff96e1e53c28b752e4a52f072406c09191f206e86597fe5cbe1  match=True
+
+C-TGT  targets committed before any mechanism call: True
+setting  phi                  doses  reject  Born target (P0, P1, Ploss)   plan row match
+S1       pi/2                 (4, 4)      0  (1/2, 1/2, 0)                 True
+S2       pi/3                 (6, 2)      0  (3/4, 1/4, 0)                 True
+S3       arccos(1/4)          (5, 3)      0  (5/8, 3/8, 0)                 True
+S4       arccos(3/4)          (7, 1)      0  (7/8, 1/8, 0)                 True
+S5       2pi/3                (2, 6)      0  (1/4, 3/4, 0)                 True
+S6       0                    (8, 0)      0  (1, 0, 0)                     True
+S7       left aperture only   (2, 2)      4  (1/4, 1/4, 1/2)               True
+CK-0 diff of settings, doses and targets against PLAN.md section 3.3: none
+Dose fractions e_i/8 equal (P0, P1) at every setting (H-DOSE with the fixture energies).
+Test depth n <= 3; phi_H = 1 rad (N4 only); arms A and B; mixed schedules: S1, S2, S1/S2 alternating.
+
+Rule quotation, #1732 plan 02-ENERGY-SENSITIVE-CAPTURE.md (SHA-256 f992a08c52eb8f7bf8479cd43af3758d54fbeea5403475b2e2625a3170e26cc8):
+  > For tick \(k=1,2,3,4\), add \(e_i=E_i/E_{\rm gate}\) to \(x_i\) modulo 32 at offset \(T/2\) within the tick, once the exposure window ends.
+  > \operatorname{rep}_{32}(x_i-e_i)<8\leq\operatorname{rep}_{32}(x_i),
+  > In the admitted sector a crossing presents at most one contact per port. A refused crossing is recorded with its time and does not retry.
+  > At offset \(3T/4\) offer the contact to port \(q\) when its threshold pulses, and at \(7T/8\) do likewise for port \(1-q\).
+  > At an enabled port with contact-ready \(u_i=1\) and \(F_i+L_i=1\), exchange the source and that detector store's token occupations. Exchange its latch funding \(F_i\) and record \(L_i\) when the occupation XOR is one.
+  > At the admitted inputs, the first-crossing schedule offers no later transfer on an edge after that port's opportunity.
+
+Determinacy audit on canonical representatives:
+  predicate cases with x - e < 0 as integers (wrapped predecessor), e in 0..8: 36; predicate true on 0
+  The predicate is a total function of (rep(x), e): every wrapped case is determined (false).
+  The gate text determines the action at every contact: XOR 1 exchanges, XOR 0 leaves both
+  endpoints empty.  A second contact at the port holding the token (reopened edge) has
+  u_i = 1, F_i + L_i = 0 + 1 = 1 and occupation XOR 1, so the quoted gate text exchanges back;
+  under H-BACK 'the reverse exchange adds 8' (PLAN.md section 3.2).  #1732 states that its
+  admitted inputs offer no later transfer on an edge and that a repeated swap needs its own
+  hold proof; it does not leave the action undetermined.
+  Reopened-edge and multi-pulse counts over all h (one slot):
+  arm  setting  h with >1 pulse at one port   h with a reopened edge
+  A    S1                                  0                        0
+  A    S2                                  0                        0
+  A    S3                                  0                        0
+  A    S4                                  0                        0
+  A    S5                                  0                        0
+  A    S6                                  0                        0
+  A    S7                                  0                        0
+  B    S1                                896                      896
+  B    S2                                936                      936
+  B    S3                                904                      904
+  B    S4                               1222                     1222
+  B    S5                                936                      936
+  B    S6                               1536                     1536
+  B    S7                                  0                        0
+  No case is left undetermined; no cell stops INCONCLUSIVE at CK-0.
+
