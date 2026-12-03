@@ -1,6 +1,6 @@
-# AUTOPROJ-1 under #1742: autonomous projected dynamics (plan, rev2)
+# AUTOPROJ-1 under #1742: autonomous projected dynamics (plan, rev4)
 
-**Standing: draft plan, rev2. Model-written, paper-only, not accepted; nothing is established or authorized by it.** It fixes questions, definitions, controls and a decision rule before any argument. Execution follows independent non-author acceptance of this plan. rev2 applies the independent plan review of rev1 (`181150d3`, REVISE) on PR #1744, after checking each finding against the sources at `D`.
+**Standing: draft plan, rev4. Model-written, paper-only, not accepted; nothing is established or authorized by it.** It fixes questions, definitions, controls and a decision rule before any argument. Execution follows independent non-author acceptance of this plan. rev2 applies the independent plan review of rev1 (`181150d3`, REVISE) on PR #1744, after checking each finding against the sources at `D`; rev4 applies fixes A–C and the nits of the re-review of rev3 (`1e0f9b8b`, ACCEPT WITH NITS).
 
 ## 0. Standing
 
@@ -23,7 +23,7 @@
 
 **Classes quantified over.**
 - H1, first two sentences: finite `X`; `φ` a bijection; `P` surjective; deterministic `ψ` with `P∘φ = ψ∘P` on all of `X`.
-- H1, third sentence: informal ("apparent irreversibility"); tested through (a3) and (a4) as a list of escape routes.
+- H1, third sentence: informal ("apparent irreversibility"); it receives no hypothesis verdict; (a4) labels it per statement.
 - H2, deterministic: finite `X`, a map `φ` (bijective in the advisor's notation), autonomy (AD).
 - H2, stochastic: a Markov chain on finite `X` with a partition; "standard lumpability" read as strong lumpability (for every initial law), with weak lumpability (one initial law) settled separately in (b3).
 
@@ -74,7 +74,7 @@
 | S13 | `verification/programmes/oi-qm/approximation/` (incl. #1216 records) | Finite-precision equivalence; records marked WIP / unverified | context only; no premise taken (§A.46 item 7) | records |
 | S14 | `verification/audits/foundations/a1-ds-20261117/A1-DS.md:272` (§3.3; record status: independently reviewed and accepted, per its Status section) | For a bijection `F` of a carrier `X` and `π` onto a finite set: an autonomous factor requires `πx = πy ⇒ πFx = πFy` (necessity); if the implication holds for `F` and `F⁻¹`, the factor `f` is a bijection; conversely a bijective factor gives the `F⁻¹` compatibility. Each direction stated separately. `X` need not be finite | (b1) both directions; (a1) under two-sided compatibility | paper proof in an audit record |
 | S15 | `verification/audits/foundations/C1C4-MINIMALITY-AUDIT.md:40–47` (countermodel), `:49–52` (coin-and-die control); probe `verification/lean/partition_coupling_probe.py` | Product partition `ℤ/3 × ℤ/4`, `φ(v,h) = (v+1, h+1)`: visible matrix a permutation at every time, C1 fails, divisible. Coin-and-die `{0,1} × {1..6}`, `φ(v,h) = (v ⊕ [h ≤ 2], h)`, an involution with C1: one-step matrix `[[2/3,1/3],[1/3,2/3]]`, full return at `t = 2` | (d4) positive and negative instances | exact rational probe + audit |
-| S16 | `verification/programmes/substratum/continuous-substates/solenoid-countercontrol.md:45` (research-only paper proof with finite regression; not Lean) | A bijective solenoid automorphism with a many-to-one circle factor and an exactly Markov, P-divisible, non-permutation visible law on all times | witness that finiteness of `X` is load-bearing for (a1)/(a2) | paper proof in a research record |
+| S16 | `verification/programmes/substratum/continuous-substates/solenoid-countercontrol.md:45` (research-only paper proof with finite regression; not Lean) | A bijective solenoid automorphism with a many-to-one circle factor and an exactly Markov, P-divisible, non-permutation visible law on all times | witness that finiteness of `X` is load-bearing for (a1)/(a2); not independently verified, so re-proved at execution or the item is `open` | paper proof in a research record |
 | S17 | `OA-2-REPORT-r4.md:213–216`, `:221` (WIP / unverified) | Induced map on record classes is well defined under a fixed lift, or under strong lumpability | (b2) context only | record |
 | S18 | `RootedRecurrenceBridge.lean`: `rootedMap_eq_one_of_iterate_return`, `pIndivisible_of_iterate_return_of_overlap` (census family 117, kernel-only, no manuscript) | Exact microscopic return gives the rooted identity map for the actual common hidden prior, without uniform prior or full support; with an earlier overlap, P-indivisible on the return horizon | (a2′) | kernel-only |
 | S19 | `ObservableRigidity.lean` (census family 124, kernel-only; formalizes the conditional paper proof preserved by #1396) | Measured setting: probability-preserving bimeasurable bijection, finite readout, compact orbit closure ⇒ near-returns; overlap plus near-return ⇒ rooted P-indivisibility | (a2′) beyond finite `X`; not used for finite `X` | kernel-only, conditional |
@@ -87,10 +87,10 @@
 Each item receives a paper proof or a citation (S-row or external), one direction at a time (§A.34). **Effort allocation (writer decision).** The deterministic results (a1) and (b1) are cited from A1-DS §3.3 (S14) and the Lean quotient modules (S11) and are not re-derived. Execution effort goes to the stochastic items: autonomy despite ongoing hidden-state influence, and its persistence over arbitrarily long horizons ((a2), (a2′), (c), (d)). External standard results are cited by source and theorem number at execution; no web access was used in drafting, so those citations are unchecked here.
 
 **(a) H1.**
-- (a1) `φ` bijective on finite `X`, `P∘φ = ψ∘P` ⇒ `ψ` bijective on `Y`, and every `y` is `ψ`-periodic. Cited, not re-derived: S14 for bijectivity under two-sided compatibility; S11 for finite `X` (an invariant `ker P` equals `∼_∞` by `itiRelInf_greatest_congruence`, and `ψ` is then the descended permutation `quotPerm`). Converse question, recorded separately: does every bijection `ψ` of `Y` arise from some `(φ, P)`?
-- (a2) Stochastic analogue, invariant preparation: `φ` bijective, `μ` invariant, (AH-μ) on all times ⇒ `K` is a permutation and the partition restricted to `supp μ` is `φ`-invariant. Proof route: stationarity, Chapman–Kolmogorov, `Γ_N = I` at `φ^N = id`, S4, S20.
+- (a1) `φ` bijective on finite `X`, `P∘φ = ψ∘P` ⇒ `ψ` bijective on `Y`, and every `y` is `ψ`-periodic. Cited, not re-derived: S14 for bijectivity under two-sided compatibility; S11 for finite X: an invariant ker P equals ∼_∞ (`itiRelInf_greatest_congruence`; ∼_∞ ⊆ ker P at k = 0), φ⁻¹ respects it by `itiRelInf_symm_evolve` (PassiveQuotient.lean:118; finiteness enters here), and `quotPerm` is a permutation of X/∼_∞. Identifying Y ≅ X/∼_∞ via P, ψ with the transported `quotPerm`, and ψ-periodicity are paper steps (elementary: ψ∘P = P∘φ is surjective on finite Y). Converse question, recorded separately: does every bijection `ψ` of `Y` arise from some `(φ, P)`?
+- (a2) Stochastic analogue, invariant preparation: `φ` bijective, `μ` invariant, (AH-μ) on all times ⇒ `K` is a permutation on the blocks visited under `μ`, and the partition restricted to `supp μ` is `φ`-invariant. Proof route: stationarity, Chapman–Kolmogorov, `Γ_N = I` at `φ^N = id`, S4, S20.
 - (a2′) Can invariance be dropped from (a2)? Settle separately for product preparations (route: S5, S18) and for correlated preparations.
-- (a3) For each hypothesis of (a2) — bijectivity, finiteness, invariance or product form of `μ`, all-time horizon — give one witness in which (a2)'s conclusion fails without it, or a proof that none exists. Known candidate witnesses: K3 (bijectivity), S16 (finiteness), S8/K5 (all-time horizon).
+- (a3) For each hypothesis of (a2) — bijectivity, finiteness, invariance or product form of `μ`, all-time horizon — give one witness in which (a2)'s conclusion fails without it, or a proof that none exists. Known candidate witnesses: K3 (bijectivity), S16 (finiteness), S8/K5 (all-time horizon). S16 is not independently verified (§A.46 item 7); the finiteness witness is re-proved at execution (label `proved`), or that (a3) item is `open`. An elementary alternative: the two-sided shift on {0,1}^ℤ factoring onto the one-sided shift (deterministic, for (a1)); for (a2), reading coordinate 0 of the two-sided shift under the uniform Bernoulli measure gives an i.i.d. visible process on a finite `Y`.
 - (a4) H1's third sentence: restate as a list of disjoint sufficient escape routes, each with an example, and test whether the list is complete for finite bijective substrata.
 
 **(b) H2.**
@@ -126,15 +126,15 @@ Each item receives a paper proof or a citation (S-row or external), one directio
 | K2 | `X = Z₄`, `φ(x) = x+1`, blocks `{0,1}, {2,3}` | not invariant; under `μ_u`: `T = [[½,½],[½,½]]`, `ε₁ = η = ½`, `m = ½`, `Γ_4 = I ≠ T⁴ = T`, `r_4 = ½` | tests H2 (⇒); (c2) |
 | K3 | `X = {0,1,2}`, `f ≡ 0`, `P = id` | `ψ = f`, not injective | bijectivity is load-bearing (hypothesis witness, not an H1 counterexample); (a3) |
 | K4 | `X = {a,a′,b,b′}`, `φ = (a b)(a′ b′)`, blocks `{a}, {a′}, B = {b,b′}` | under `μ_u` the `B` row splits ½/½; `ε₁ = η = ¼`; `M₁ = ½` bit; visible process not Markov (`a,B,a,B,…`) | tests H2 (⇒); unequal blocks; (C4) gap |
-| K5 | S8 response-table realization of a two-state chain with an absorbing state, horizon `K_h` | irreversible homogeneous Markov visible law from a bijection with non-invariant preparation, finite horizon | tests H1 (stochastic, finite horizon); (a3) |
+| K5 | S8 response-table realization of a two-state chain with an absorbing state, horizon `K_h` | irreversible homogeneous Markov visible law from a bijection with non-invariant preparation, finite horizon | tests (a3) |
 | K6 | `X = Z₃`, `φ(x) = x+1`, blocks `{0,1}, {2}`, `μ = δ₀` | visible `A,A,B,A,A,B,…`: Markov, no (C4) gap, not homogeneous | (b4), (d3) |
 | K7 | `X = {0,1} × {0,1}`, `φ(v,h) = (v⊕1, h⊕v)`, `P = π_V` | bijection; visible value flips at every step whatever `h`; `T` the swap; (AH-μ_u) holds; (C1) fails at every step | (d4) positive |
 | K8 | Coin-and-die (S15): `{0,1} × {1..6}`, `φ(v,h) = (v ⊕ [h ≤ 2], h)` | involution; `T = [[2/3,1/3],[1/3,2/3]]`, `Γ_2 = I ≠ T²`; (C1) holds; ¬(AH-μ_u) | (d4) negative |
-| K9 | R5 chain: `X = {a, a′} ∪ B`, `|B| = M ≥ 4`, `φ` two cycles through `a` and `a′` covering `B`; blocks `{a}, {a′}, B` | under `μ_u`, `ε₁ = 2/(M+2)`; modal block map `a ↦ B`, `a′ ↦ B`, `B ↦ B`, not injective | tests H1 (approximate form); (c3) |
+| K9 | R5 chain: `X = {a, a′} ∪ B`, `B = {b₁,…,b_M}`, `M ≥ 4`, `φ = (a b₁…b_k)(a′ b_{k+1}…b_M)` with `k, M−k ≥ 1`; blocks `{a}, {a′}, B` | under `μ_u`, `ε₁ = 2/(M+2)`; modal block map `a ↦ B`, `a′ ↦ B`, `B ↦ B`, not injective | tests (c3) |
 
 A control is green when the execution re-derives its known answer from the object, independently of the statement it controls. Any red control voids every verdict that depends on it.
 
-**Computation.** None is planned. One optional exhaustive check E1 is named now: all bijections and all partitions of a set of size ≤ 5, exact rational arithmetic, testing (a2), (b3) and (d4) under `μ_u`, and (a2) also under non-uniform invariant `μ`. It is a finite control, not a proof of the universal statements. It runs only if the plan reviewer declares a dispute over a hand proof in a recorded finding; if run, its script, command and expected output land beside the result (§A.42 item 1).
+**Computation.** None is planned. One optional exhaustive check E1 is named now: all bijections and all partitions of a set of size ≤ 5, exact rational arithmetic, testing (a2), (b3) and (d4) under `μ_u`, and (a2) also under the cycle-uniform invariant measures and their mixtures with weights in {1/3, 1/2, 2/3}. It is a finite control, not a proof of the universal statements. It runs only if the plan reviewer declares a dispute over a hand proof in a recorded finding; if run, its script, command and expected output land beside the result (§A.42 item 1).
 
 ## 5. Decision rule (fixed now)
 
@@ -142,7 +142,7 @@ A control is green when the execution re-derives its known answer from the objec
 - **Per hypothesis.** H1 (recorded form, §0.1) and H2 (advisor wording) each receive: `holds as stated`, `holds narrowed`, or `fails` (counterexample within the stated class). A verdict prints only over green controls.
 - **Narrowing menu (fixed now).** The added hypotheses of `holds narrowed` come only from: `f` bijective; `μ` invariant; `μ` a product preparation; all-time horizon; equal blocks or product partition; `μ = μ_u`. Each added hypothesis is tied to a witness that fails without it. A narrowing outside this list yields `fails` for the stated form, and the narrowed statement is reported separately as a new statement.
 - **Plan-time readings, disclosed (non-predetermination).** The following can be read from the objects before execution and are recorded so they are not credited as findings:
-  - R1: (a1) and (b1) are elementary (surjectivity of `ψ` on finite `Y`; descent through `ker P`), and are already proved at A1-DS:272 (S14), (a1) there under two-sided compatibility.
+  - R1: (a1) and (b1) are elementary (surjectivity of `ψ` on finite `Y`; descent through `ker P`), and are already proved at A1-DS:272 (S14), (a1) there under two-sided compatibility; the H1 verdict on the recorded form is therefore expected `holds as stated`; disclosed, not a finding.
   - R2: (a2) appears to follow from S2/S4/S20 with stationarity.
   - R3: S8 refutes the stochastic conclusion on finite horizons. On all times, S5 suggests invariance is not needed for product preparations; whether invariance is needed for correlated preparations is execution content.
   - R4: (c2)'s bound `r_N ≥ m/2` appears to follow from S3's argument.
@@ -155,7 +155,7 @@ A control is green when the execution re-derives its known answer from the objec
 
 | Criterion | How it is met |
 |---|---|
-| Sensitivity | K1/K7 test H2 (⇐); K2/K4 test H2 (⇒); K3 shows bijectivity is load-bearing (hypothesis witness, not an H1 counterexample); K5 and the R5 chain (K9) test H1. Each verdict class can be returned. |
+| Sensitivity | K1/K7 test H2 (⇐); K2/K4 test H2 (⇒); K3 shows bijectivity is load-bearing (hypothesis witness, not an H1 counterexample); K5 tests (a3); the R5 chain (K9) tests (c3). Each verdict class can be returned. |
 | Discriminability | Verdicts are split by invariance of `ker P`, equal vs unequal blocks, invariant vs non-invariant and product vs correlated `μ`, finite vs all horizons; K1–K9 separate these cases. |
 | Non-predetermination | R1–R7 disclose every reading available at plan time; they are re-derived at execution and not reported as new. |
 | Satisfiability | Each autonomy notion is satisfied by some control (K1, K3, K6, K7) and violated by another (K2, K4, K8); every verdict value of §5 is reachable. |
@@ -168,7 +168,7 @@ A control is green when the execution re-derives its known answer from the objec
 | Controls green before verdicts | CK-1 records K1–K9 green before CK-2 opens; each verdict names the controls it depends on |
 | R-items not credited as findings | CK-4 result note lists every R-item with its re-derivation and marks none as new |
 | Horizon stated in every result | CK-2 to CK-4: every statement's label carries its horizon (finite `K_h` or all times); reviewer check at result review |
-| External citations unverified until checked | CK-4: each external citation carries `checked` (source and theorem number confirmed) or `unchecked`; an `unchecked` citation cannot support `cited` |
+| External citations unverified until checked | CK-4: each external citation carries `checked` (source and theorem number confirmed) or `unchecked`; an `unchecked` citation cannot support `cited`. With no web access, the Kemeny–Snell citations stay `unchecked`, so (b2) and (b3) are `proved` or `open` |
 
 ## 6. Scope of conclusions
 
@@ -192,7 +192,7 @@ A control is green when the execution re-derives its known answer from the objec
 |---|---|---|
 | #1742 | accountable Issue | provenance (planning) |
 | #914 comment 7369522074, owner approval | authority (§0) | provenance; owner text quoted here (§A.42 item 7) |
-| #914 comment 7369522074, writer's note | recorded form of H1 (§0.1), to which the H1 verdicts attach | support off `main`, quoted in §0.1 |
+| #914 comment 7369522074, writer's note | recorded form of H1 (§0.1), to which the H1 verdicts attach | support; the verbatim quote in §0.1 lands with this plan, so the content is on `main` at landing |
 | #1741 | priority note | provenance |
 | #1744 and its plan review | revision history (standing line) | provenance |
 | #1216 | S13 context | provenance; the records used are on `main` |
