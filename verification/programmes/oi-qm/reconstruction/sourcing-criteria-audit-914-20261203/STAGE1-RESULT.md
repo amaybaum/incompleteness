@@ -119,21 +119,19 @@ preparation condition shared with BT L13, and it is not the first gap for Q-A.
 2. **Observer-record adequacy: not shown.** No named use on `main` fixes an observer-record delay
    and fidelity for an experiment class. The composed sequence ends at narrow-sense retrieval, not
    at a held observer record.
-3. **(C2-structural) does not stand in for observer-record adequacy.** Owner's correction, as relayed
-   by the designated writer on 2026-12-03, citing #914 comment 7368650338 and the coordinating
-   session record: global recoverability under reversibility is neither necessary nor sufficient
-   for operational persistence, so (C2-structural) cannot stand in for observer-record adequacy.
-   - The text of #914 comment 7368650338 saved for this audit (`amaybaum`, 2026-12-03T05:21:23Z)
-     records the related guidance ("If these capabilities can be composed to support later
-     retrieval, the requirement is satisfied") but not this sentence. The sentence rests on the
-     session record as relayed, and is quoted from the relay until that record is quoted with its
-     author and time.
-   - Re-derived here. Not sufficient: in a bijective realization the past is a function of the
-     global state, but an observer reads a bounded region in a bounded window, and the link that
-     remains open in §2 is exactly an executing read of the retained value into a held record.
-     Not necessary: an operational record needs only the delay and fidelity of its named use, and a
+3. **(C2-structural) does not stand in for observer-record adequacy.** Global recoverability under
+   reversibility is neither necessary nor sufficient for operational persistence, so
+   (C2-structural) cannot stand in for observer-record adequacy. This is the audit writer's
+   statement, supported by the derivation of both directions below.
+   - Not sufficient: in a bijective realization the past is a function of the global state, but an
+     observer reads a bounded region in a bounded window, and the link that remains open in §2 is
+     exactly an executing read of the retained value into a held record.
+   - Not necessary: an operational record needs only the delay and fidelity of its named use, and a
      non-bijective (dissipative) dynamics can hold a bistable record for that window while erasing
      global history.
+   - Context only: the closest owner statement, #914 comment 7368650338 (`amaybaum`,
+     2026-12-03T05:21:23Z), reads "If these capabilities can be composed to support later
+     retrieval, the requirement is satisfied." It does not state the sentence above.
    - So item 1 stays true as stated, and carries no weight for item 2.
 
 ## 4. Other instances and classes (not counted)
