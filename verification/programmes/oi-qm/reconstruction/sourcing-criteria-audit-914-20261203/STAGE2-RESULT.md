@@ -451,8 +451,7 @@ broad stems has not been run.
    - The INT-AVAIL "recorded contract".
    - The #1064 native obligations.
    - The outcome labels of #1358 (NP-2 L125) and of the #914 c.6941836991 relay (accrec L28).
-4. **D-OB7's original text** (#866 c.6649267203) has not been read. It is used here only as quoted
-   in #1147 c.6894144708.
+4. D-OB7's original text has been read (§9, block 4 of the continuation).
 5. The D(c) sets may gain members when items 1–3 are completed. The verdicts in §5 are for the
    criteria and claims traced here.
 
@@ -479,6 +478,28 @@ broad stems has not been run.
     `μ`-datum, a measure choice or a derived measure, is **relative to `μ`** if used in place in
     `R`, and **relocation** if `φ` moves it into `R`, with or without a producer region."
   - The Q8 and Q9 answers are quoted in PLAN.md §3.
+- **#866 comment 6649267203** (account `amaybaum`, 2026-11-05T03:57:14Z), an administrative record
+  of the owner's decisions of 2026-11-05 given in a session chat, quoted there:
+  - "**D-OB7:** Accept the narrowed classification. Conditioning on the observer's present visible
+    value, and computing an in-realization history posterior given an initial law, are existing
+    construction steps in Main."
+  - "This does not establish a physical mechanism that selects the probability law or generates a
+    laboratory preparation."
+  - "**D-OB8:** Record H-PREP as an explicit open hypothesis: identifying a laboratory preparation
+    with conditioning on the observer's own records within an existing realization."
+  - "Retained records, reliability, readiness and selectable interactions remain independent
+    unresolved requirements. Do not treat the conditional reduction as a derivation or a proof of
+    minimality."
+
+  **Difference from the Q9 citation.** The Q9 answer (#1147 c.6894144708) gives D-OB7's subject as
+  "conditioning". The original's subject is two steps, conditioning on the present visible value
+  and computing an in-realization history posterior given an initial law, and it first classifies
+  both as existing construction steps in Main; "This" refers to both. The quoted predicate is
+  verbatim. The difference does not change SC-12: both steps are representation-axis constructions,
+  and the bar applies to both. D-OB8's last sentence, from the same record, lists retained records,
+  reliability, readiness and selectable interactions as requirements independent of H-PREP. These
+  are operations and their window (G1, G2), so they support SC-12's S = {R-f, R-o} and add no F or
+  T component.
 - **#914 Issue body** (as read 2026-12-03T05:03:53Z), row: "O-INS: Native preparation and
   measurement instrument | High | O-RDY, O-SET, O-REC, O-ACC | blocked: O-RDY, O-SET, O-REC, O-ACC".
 - **Branch `research/native-readiness-producer-914-20261202` at `4cd01c5c`**, `PLAN.md` L223:
