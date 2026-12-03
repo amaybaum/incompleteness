@@ -20,6 +20,10 @@ SC-20b and the SC-03 consolidation), three rounds of orphan search (§8b, SC-21 
 search for the orphans' defining sites (§8a), D-OB7's original text (§9), and the updated claim
 map, per-pair results, verdicts and their basis (§3 to §5a).
 
+The second continuation classified the rest of round 3, ran round 4, narrowed and read the broad
+stems under stated rules, and ran round 5 (§8b, SC-24 to SC-28). The search has not terminated,
+and §8 states why termination is not reachable within the plan's limits.
+
 The plan does not permit sampling, so the census is reported as incomplete rather than sampled.
 What remains is listed exactly in §8. The inventory-complete invariant (orphans zero) is therefore
 not yet met. The verdicts hold for the criteria and claims traced here. A criterion or a dependent
@@ -188,6 +192,9 @@ or formation (Form).
 | i21 | A shared, physically established native link/pointer interaction with a permitted public measurement interface | `verification/programmes/substratum/continuous-substates/native-link-sourcing-gate.md` L130–139 ("remains **BLOCKED**") | {R-f, R-o} | open target | Der, Op | 3 | yes |
 | i22 | Physical sourcing of the elementary drive in the control equivalence | GR L261, L271; `verification/audits/operational/sourcing-propagation-audit.md` L31, L189 | {R-f, R-o} | open target | Der, Op | 3 | yes |
 | i23 | Relative phases available to the observer, and derived (F2 endpoint) | `…/recursive-substates/f2-1-coherence-sourcing/preregistration.md` L36–48 | {R-f, R-o} | open target | Der, Op | 3 | yes |
+| i25 | A native actuator: an autonomous controller under the original preparation that sets and couples a public coordinate | `…/continuous-substates/native-later-operand-and-controller.md` L126–145 | {R-f, R-o} | open target | Der, Op | 3 | yes |
+| i27 | Indivisibility of the process induced by an observable and measure fixed from the stated structure (stochastic observer interface) | `verification/audits/operational/stochastic-observer-interface-audit.md` L100–112 | {R-f} | open target; the round's question is mathematical, on the induced process | Der, Op | 4 | yes |
+| i28 | A physical premise connecting an independently specified preparation cone to an independently specified operation inventory | `…/physical-state-operation-compatibility/criteria.md` L1–40 | {R-f} | open target; a bridge premise on the Rep/Der axis | Der, Op | 4 | yes |
 | i24 | Paired same-preparation selectable which-path and complementary interventions | `…/continuous-substates/README.md` L287–292; `observation-context-protocol.md` L60–68 | {R-f, R-o} | open target | Der, Op | 3 | yes |
 
 O-PHASE (#914 body, "Sourced operation outside both invariants") is the same target as i4 and is
@@ -225,6 +232,11 @@ reading.
 | SC-21 | i21 ∅/∅ W |
 | SC-22 | i23 ∅/∅ W |
 | SC-23 | i24 ∅/∅ W |
+| SC-24 | i25 {F}/∅ W |
+| SC-25 | i14 ∅/∅ W |
+| SC-26 | i6 ∅/∅ W |
+| SC-27 | i27 ∅/∅ W |
+| SC-28 | i28 ∅/∅ W |
 
 No pair is untraceable.
 
@@ -282,6 +294,10 @@ that fire on it. "W-only" means the verdict rests only on writer-reading pairs.
 - **SC-09: weaker than needed under the invariance branch, (5) with deficit {R-o}.** Under the
   selection branch it is (6), with excess {F, T} and deficit {R-o}. W-only. The criterion selects a
   law; it does not require the operations that realize that law to be executed.
+  The corpus states the missing component elsewhere: SC-25 (`…/bs-nl-1059-20261201/PRESERVATION.md`
+  L24) requires "an independently sourced preparation and readout" for a law-selection claim, and
+  the PC-1 preregistration itself requires an operation of the semantics for its dephasing control
+  (L343). Neither is attached to SC-09's selection fork at its defining site.
 - **SC-10: (4), excess {F}.** W-only. Components:
   - N-1 to N-5 and N-7: G1, kept;
   - N-6: G4, kept;
@@ -321,20 +337,30 @@ that fire on it. "W-only" means the verdict rests only on writer-reading pairs.
 - **SC-20b: (4), excess {F, T}.** W-only. The excess enters only through "the regress ended as
   PREP-REGRESS-1's NSC-2 requires", so it follows SC-03's component (e).
 - **SC-21, SC-22, SC-23: (3) justified.** W-only.
+- **SC-24: (4), excess {F}.** W-only. Components:
+  - physical setting register, causal computation by a deadline: G1, kept;
+  - retain old register information and all residuals: G2 and G4, kept;
+  - joint law of setting, outcome, raw prefixes, timing and failures: G4, kept;
+  - "admissible original-time source for that controller" beyond a target-independent preparation
+    class with booked resources: no test fires, dropped.
+- **SC-25: (3) justified.** W-only, on the reading that "independently sourced" means executed and
+  specified independently of the target (R-o with IR). Read instead as SC-03's source requirement,
+  it would carry excess {F}.
+- **SC-26, SC-27, SC-28: (3) justified.** W-only. Each is an independence or order guard (G3).
 
 **No criterion is justified only through the Q2 rows at F, T or N.** SC-08's T is justified through
 the traced claim i11.
 
 ### 5a. What the verdicts rest on
 
-Twenty criteria have dependent claims (SC-01 to SC-13, SC-18, SC-19, SC-20a, SC-20b, SC-21 to
-SC-23). Four (SC-14 to SC-17) have none; their verdict (1) rests on the recorded searches.
+Twenty-five criteria have dependent claims (SC-01 to SC-13, SC-18, SC-19, SC-20a, SC-20b, SC-21 to
+SC-28). Four (SC-14 to SC-17) have none; their verdict (1) rests on the recorded searches.
 
 | Basis | Count | Criteria |
 | --- | --- | --- |
 | A traced claim on `main` decides the verdict | 2 | SC-02 (i3), SC-08 (i11) |
 | One traced pair, with the decisive pairs resting on reading | 1 | SC-03 (i17, an exclusion result) |
-| Reading only (writer-fixed U on open targets) | 17 | SC-01, SC-04 to SC-07, SC-09 to SC-13, SC-18, SC-19, SC-20a, SC-20b, SC-21 to SC-23 |
+| Reading only (writer-fixed U on open targets) | 22 | SC-01, SC-04 to SC-07, SC-09 to SC-13, SC-18, SC-19, SC-20a, SC-20b, SC-21 to SC-28 |
 
 **The traced claim that would decide each "stronger than needed" proposal.** A proposal of type
 (4) is decided by a traced claim on `main`, in D(c), whose proof either uses the dropped F or T
@@ -352,6 +378,7 @@ positive result at R-o.
 | SC-13 | None on `main`; the same branch's own result would decide L6. | Reading-only; weak |
 | SC-18 | None. TUNE-1 stops at a missing ingredient. | Reading-only; weak |
 | SC-19 | None. | Reading-only; weak |
+| SC-24 | None. The later-operand record stops at the controller source. | Reading-only; weak |
 | SC-20b | None. The accrec unit's Part B is VOID and its diagnostic INCONCLUSIVE; its positives were capped at RR-AVAILABLE in advance. | Reading-only; weak |
 
 So every "stronger than needed" proposal is reading-only and therefore weak. The proposals state
@@ -394,7 +421,9 @@ The table is quoted from #914 comment 7368335270 (`amaybaum`, 2026-12-03T05:03:5
 4. **SC-08** is justified at T through the traced claim i11, so it is confirmed for that component.
    The status stays NOT PASSED. This rests on a traced claim on `main` (Main L762, L770).
 5. **SC-09** is weaker than needed. Proposal: pair the law-selection fork with an R-o requirement on
-   the operations that realize the selected law. This rests only on the writer reading.
+   the operations that realize the selected law. SC-25 already states that requirement for
+   law-selection claims (bs-nl PRESERVATION L24), so the proposal is to cite it at SC-09's
+   defining sites. This rests only on the writer reading.
 6. **SC-01, SC-07, SC-11 and SC-12** are confirmed as stated. This rests only on the writer reading.
    **SC-02** is confirmed and rests on the traced claim i3.
 7. **SC-14 to SC-17** are not entered as criteria unless a claim citing them is found. This rests
@@ -488,45 +517,131 @@ natively"). INT-AVAIL and BORN-SEL go to §8a.
 - Restating only (manuscript-edit records): `verification/audits/manuscript/` batch-a-integration
   README L74, L107; bell-operational-reconciliation; intro-corpus-audit SC17 and SC42 tracks;
   post982-minimum-diff; lean-manuscript-census.md L88.
-- Not yet classified: the remaining 16 files of round 3 in `verification/programmes/substratum`
-  (la-equal-gap, infinite-xor, later-operand, nonlinear-compensation, packet-stochastic-kernel,
-  shared-gauge-pointer, yangmills bridge, a5-feas, emergent-lin, nl-depth, recursive-substates
-  README, fixed-scale-skew, wave-sign), two probe scripts, the gauge PRESERVATION line, the
-  infrastructure retirement records, `verification/README.md` and the census JSON.
+- The remaining round-3 files, classified in the continuation:
+  - New defining site: `…/continuous-substates/native-later-operand-and-controller.md` L126–145,
+    entered as SC-24 (below).
+  - Co-defining site of SC-21: `…/continuous-substates/shared-gauge-pointer-candidate.md` L64–75
+    ("A native bridge must now give an actual map … a permitted setting/measurement apparatus (not
+    simply a decoded private cell), and a full record/carrier reuse law").
+  - Applying SC-21 or SC-24: yangmills-substate-bridge L93; recursive-substates
+    fixed-scale-skew REPORT L132–150 (with IR: "constrain the hidden prior without calibration to
+    the target"); native-packet-stochastic-kernel L86; native-interface-selector L120.
+  - Applying SC-22: recursive-substates README L43 ("the F2 sourcing gate").
+  - Applying SC-02 or SC-08: emergent-lin EL-AUDIT L243, EL-PLAN L63, L173, EL-Q4-RESULT L27,
+    L118, L126, EL-RESULT L8, EL-REVIEW L172 (all A1-08's SOURCE GAP); nl-depth ND-AUDIT L175,
+    ND-FCOH-PAPER-RESULT L11, L102.
+  - Restating only: la-equal-gap PROOF-ATTEMPT L561; the gauge PRESERVATION L24.
+  - Out of scope: infinite-xor L3 (a disclaimer); native-nonlinear-compensation L18 ("source
+    sites" are lattice cells); a5-feas A5-DEPENDENCY-AUDIT L150 and wave-sign DISPOSITION L104
+    (physical sourcing of substratum structure); the probe scripts, the infrastructure retirement
+    records, `verification/lean-manuscript-census.json`, `verification/README.md` L316, L1623 and
+    the two Lean probe scripts, which restate manuscript or kernel text or use "source contract" for
+    axiom reporting.
 
-**Termination.** Round 3 found new defining sites, so the stop condition of PLAN.md §3 ("each
-orphan triggers a locator search until none remains") is not met. A further round over the
-SC-21 to SC-23 vocabulary ("public apparatus", "post hoc decod", "selectable setting") and over the
-broad stems has not been run.
+**Round 4** (SC-21 to SC-24 vocabulary). Terms and files, at the census commit over `papers/`,
+`book/` and `verification/` without `*.json`, `*.py`, `*.txt`: "public apparatus" 1; "post hoc
+decod" 3; "selectable setting" 10; "autonomous controller" 3; "setting register" 10; "native
+actuator" 4; "permitted … apparatus/readout/measurement interface" 4; "native bridge" 7. Every hit
+was read. All are applying sites (SC-03, SC-21, SC-24) or out of scope (`papers/Structure.md` L322,
+L422: string-theory bridges). Round 4 found no new defining site.
+
+**Broad stems: narrowing rule and counts.** Scope: `papers/`, `book/`, `verification/`, without
+`*.json`, `*.py`, `*.txt`, `*.tex`, `verification/audits/foundations/a1exit-*` and this audit's
+directory.
+- Rule N1 (requirement vocabulary next to the stem): a line containing the stem within 60
+  characters, on either side, of "must | requires | required | insufficient | cannot qualify |
+  does not count | is not a source | not a native source | qualif", that also names an object of
+  PLAN.md §3's inclusion rule ("preparation | control | readout | memory | access | resource | law
+  | record | setting | apparatus | instrument | operation"), and that carries none of the
+  restating tokens "NOT PASSED", "remain(s) open", "UNSOURCED", "BLOCKED", "SOURCE GAP".
+- Rule N2 (rule-shaped): of the N1 lines, those matching "must (be) (physically) source / sourced
+  / native / derive / produce / supply / execut / identif / expose / name", "require(s) (a | an |
+  the) native / physical / sourced / independent / actual / executed / forward", "is/are not …
+  source/native/qualif", "cannot qualify", "does not count/qualify", "qualifies as/only" or "not a
+  (native/physical) source".
+
+| Stem | Lines | Files | After N1: lines | After N1: files |
+| --- | --- | --- | --- | --- |
+| `sourc` | 16,404 | 1,605 | 451 | 260 |
+| `native` | 7,689 | 1,267 | 156 | 127 |
+| `availab` | 4,757 | 892 | 91 | 72 |
+| `readiness` | 1,019 | 332 | 36 | 31 |
+| `retention` | 718 | 248 | 46 | 36 |
+| `herald` | 1,120 | 205 | 24 | 18 |
+| `gating` | 352 | 187 | 4 | 4 |
+| `executab` | 932 | 137 | 8 | 8 |
+| `drivab` | 267 | 46 | 0 | 0 |
+
+The union after N1 is 725 distinct lines in 365 files; after N2, 75 lines in 66 files. All 75 N2
+lines were read. (The file counts in §8 of the first sitting, such as 1,618 for `sourc`, were taken
+without the `*.tex` and audit-directory exclusions.)
+
+**Round 5** (the N2 lines, then the vocabulary of what they found). New defining sites:
+- SC-25: `verification/programmes/oi-qm/born/bs-nl-1059-20261201/PRESERVATION.md` L24.
+- SC-26: `…/selection-discriminator-20261113/support/sel-access/SELECTION-ACCESS-1.md` L108, with
+  `…/drafts/tune-1-20261111/TUNE-1-STEP1.md` L1094 and L1496 quoting the same rule.
+- SC-27: `verification/audits/operational/stochastic-observer-interface-audit.md` L105–107.
+- SC-28: `…/physical-state-operation-compatibility/criteria.md` L1–40, found by the round-5 search
+  for "independently sourced" (39 files, all read at the matching line).
+- Co-defining site of SC-03: `…/physical-controller-20261107/LEAD.md` L34–39 ("A passing lead must
+  identify a controller mechanism available under one fixed OI dynamics, with a physical
+  setting-loading process and one incoming carrier preparation common to both settings … A supplied
+  gate, coefficient schedule, program write, clock, read port or preparation is an explicit premise
+  until its physical source is shown").
+
+The other N2 lines apply SC-02, SC-03, SC-06, SC-21 or SC-24, or are out of scope: the gravitational
+and dark-sector sources (book FULL L1881, ch07 L14, GR L581, Substratum L70, SM L811), the
+microscopic-to-physical time map (PROGRAMME L185, L352, L415; track-i recurrence-scaling L27,
+L261), maintained-linearity (substratum A5), and the a1-11 gauge kernel row. The other round-5
+terms gave: "law-selection claim" 1 file; "must be sourced" 6; "not posited" 7 (none new beyond
+SC-26); "explicit premise until" 1.
+
+| Id | Defining site | Wording (excerpt) | Adopter, date | Protects against | S(c) |
+| --- | --- | --- | --- | --- | --- |
+| SC-24 | `verification/programmes/substratum/continuous-substates/native-later-operand-and-controller.md` L126–145 | "A next candidate must source an autonomous controller under the original preparation, with a physical setting register and a causal computation by its stated deadline … the hypothetical perturbation alone proves no admissible original-time source for that controller. It must retain old register information and all B/D residuals" | research note | a statistical label or assumed perturbation taken as an actuator (L130–133) | {R-f, R-o, F}. F: an "original-time source" for the controller. |
+| SC-25 | `verification/programmes/oi-qm/born/bs-nl-1059-20261201/PRESERVATION.md` L24 | "A law-selection claim requires an independently sourced preparation and readout, a predeclared admissible class and a fixed failure-inclusive comparison." | preservation record | law selection without executed preparation and readout | {R-f, R-o}, with IR and G4 |
+| SC-26 | `…/selection-discriminator-20261113/support/sel-access/SELECTION-ACCESS-1.md` L108; `…/drafts/tune-1-20261111/TUNE-1-STEP1.md` L1094, L1496 | "An observer access restriction must be sourced, not posited because it protects desired quantum outcomes." "Such a physical restriction must be sourced independently" | selection-access record; a quoted source at TUNE-1-STEP1 | an access restriction chosen for its outcome | {R-f, R-o}, with IR |
+| SC-27 | `verification/audits/operational/stochastic-observer-interface-audit.md` L105–107 | "Neither `Obs` nor `μ` may be selected because it yields indivisibility. Each must be sourced from already-stated observer access, read-write structure, or C1–C4, and frozen, **before** the induced process is defined" | audit preregistration | choosing the observable or measure for the result | {R-f} on the Der axis, with IR and an order guard |
+| SC-28 | `…/physical-state-operation-compatibility/criteria.md` L1–40 | "These data must be specified and sourced **before** choosing an available operation." "Do not define physical states as the orbit or reachable closure of basic preparations under the available operations." | research criteria (status line L3) | defining states from the operations whose compatibility is tested | {R-f} on the Der axis, with IR and an order guard |
+
+**Termination.** Not reached. Round 5 found new defining sites (SC-25 to SC-28). A round 6 over
+their vocabulary ("specified and sourced before", "may be selected because", "frozen before",
+"failure-inclusive", "admissible class") has not been run, and the narrowing leaves lines unread
+(§8).
 
 ## 8. What remains (the census is not yet complete)
 
-**Inventory-complete check (PLAN.md §5, "orphans zero"): not met.** Three reasons, each sufficient:
-1. Eight orphans have no defining site on `main` and one is defined only off `main` (§8a). They
-   cannot be closed by further reading of `main`; closing them needs the defining records to land
-   or the gates to be stated where they are applied.
-2. Orphan-search round 3 found three new defining sites (SC-21 to SC-23), so the search has not
-   reached a round with no new orphan (§8b).
-3. Parts of the census scope are not yet classified.
+**Inventory-complete check (PLAN.md §5, "orphans zero"): not met, and not reachable in this
+plan's limits.** Inventory-complete is not claimed. Reasons:
+1. Eight orphans have no defining site on `main` and one is defined only off `main` (§8a). Further
+   reading of `main` cannot close them; the defining records would have to land, or the gates be
+   stated where they are applied.
+2. The orphan search has not terminated. Every round so far has found new defining sites, except
+   round 4: round 3 (SC-21 to SC-24), round 5 (SC-25 to SC-28). Round 6 is the next step (§8b).
+3. Lines not read:
+   - 650 lines in 343 files pass rule N1 but not rule N2 (§8b). They contain requirement
+     vocabulary near a stem but are not rule-shaped; some may be defining sites stated in other
+     syntax. Reading them is about the size of the Family 1 census again.
+   - The stem lines outside N1: 30,075 lines match at least one stem, in 1,842 files; 29,350 of
+     them are outside N1. PLAN.md §3
+     makes the stems locators "classified per file or section". Hand classification at that scale
+     is infeasible under the plan's limits: reading and `git grep` only, no sampling (PLAN.md §5), and
+     no computation unless a specific unresolved question requires it (PLAN.md §7).
+   - The locators "admission" (186 files) and "measurement sourcing" (176 files) were used only
+     through the extractions of §8b.
+   - The 12-01 and 12-02 attempt plans, `…/selection-discriminator-20261113/` and the a1-06 and
+     a1-free-p12b audits were classified in aggregate (§2), not line by line.
 
-**Not yet classified.**
-- The 16 round-3 files in `verification/programmes/substratum` and the other round-3 files listed
-  in §8b.
-- A round-4 search over the SC-21 to SC-23 vocabulary ("public apparatus", "post hoc decod",
-  "selectable setting").
-- The broad stems of PLAN.md §3 (`sourc` 1,618 files, `native` 1,279, `availab` 905, `readiness`
-  332, `retention` 253, `herald` 205, `gating` 197, `executab` 141, `drivab` 49) and the locators
-  "admission" (186 files) and "measurement sourcing" (176 files). They were used only through the
-  narrower extractions of §8b; classifying them file by file is beyond one sitting.
-- The 12-01 and 12-02 attempt plans, `…/selection-discriminator-20261113/` and the a1-06 and
-  a1-free-p12b audits were classified in aggregate (§2) from their Family 1 lines and their named
-  gates, not line by line.
+**What would make termination feasible.** Either a narrower census definition (for example, the
+N1 or N2 rule adopted as the plan's locator classification, with per-file classification only of
+the files it selects), or an amendment permitting a mechanical first pass whose output is then
+read. Either is a change to the accepted plan and needs its own review.
 
-**Effect on the verdicts.** The verdicts of §5 hold for the 24 inventoried criteria (SC-01 to
-SC-23, with SC-20 split) and the 23 claims traced (i1 to i18, i20 to i24). A criterion or dependent
-claim found later gets its own row and can change the verdict of the criterion it joins. In
-particular a traced positive R-o claim in D(c) for any criterion of type (4) would decide that
-proposal (§5a).
+**Effect on the verdicts.** The verdicts of §5 hold for the 29 inventoried criteria (SC-01 to
+SC-28, with SC-20 split) and the 26 claims traced (i1 to i18, i20 to i25, i27, i28). A criterion or
+dependent claim found later gets its own row and can change the verdict of the criterion it joins.
+In particular a traced positive R-o claim in D(c) for any criterion of type (4) would decide that
+proposal (§5a). Every criterion found since the first sitting has a verdict on reading only.
 
 ## 9. Off-`main` items used (quoted, with author and time)
 
