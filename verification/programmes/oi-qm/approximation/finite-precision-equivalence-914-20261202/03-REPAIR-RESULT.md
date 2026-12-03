@@ -77,7 +77,9 @@ Neither erratum changes a rule of §1.1, a rerun cell or a control's expected an
 - **E2, K-REM on a finite net (02-REPAIR-PLAN §5.2 and §5.3).** The plan labels it TARGET-CLASSICALIZED
   (uniform). Re-derived [EA]:
   - The net contains X+ and the Z read, so for each fixed finite carrier K repeated rounds give
-    D_K ≥ 1 − |C|·2^{−K} (the K-ENT form at q = 1/2, r = 0). So F(c) < ∞ for every c, and 𝒰 = ∅.
+    D_K ≥ 1 − |C|·2^{−K} (the K-ENT form at q = 1/2, r = 0). So F(c) < ∞ for every c, and 𝒰 = ∅. The
+    argument needs only one preparation–effect pair whose outcome probability lies in (0, 1); with
+    probability q it gives D_K ≥ 1 − |C|·max(q, 1 − q)^K.
   - Main:494 and the response-table extension at Main:530 give an exact finite realization at each finite
     horizon, so F̄ = ∞.
   - F is nondecreasing in c and finite at each c. So a schedule with F(c(K)) > K has c(K) unbounded, and
@@ -97,9 +99,13 @@ here.
 | K-QM | 𝒦_O = ∅; D_∞ = 0 at its fixed capacity, so F = ∞ and 𝒰 = {c}; CL fails (𝒦_O empty) | REMOVED (uniform) | D_∞ = 0; not classicalized | green |
 | CC-COH | r = 0, so E_0 = E_0^pp = {exact rotation} and F^pp = F; one capacity; d(1) = 0 gives F ≥ 2; d(K₀) ≥ 1/2 > ε gives F ≤ K₀ (R§2.1), for every ε ∈ [0, 1/2) | HIDDEN-BY-HORIZON, K_max = F − 1 ∈ [1, K₀ − 1] | HIDDEN-BY-HORIZON, never uniformly ε-equivalent for ε < 1/2 | green on all of [0, 1/2) |
 | K-CAL | r_P = 0, r_I = 2 sin(π/48), ε ∈ [0, 0.0024); all protocols at K = 1, so F, F^pp ∈ {1, ∞}; g > 0.0193/8 > ε gives F = 1; g^pp = 0 gives F^pp = ∞ (R§2.1) | HIDDEN-BY-CALIBRATION | HIDDEN-BY-CALIBRATION at this r_I | green |
-| K-REM, continuum, ε > 0 | 𝒜_G, all finite c, K_O = 1; 𝒰 = ∅ (K-ENT form on W₃ repetitions, §1.3); F̄ = ∞ (Main:610); CL(0; c) fails at every finite c (Main:572, unboundedness imported [55]) | REMOVED-AT-FIXED-HORIZON | the same | green |
-| K-REM, continuum, ε = 0 | F(c) = 1 at every finite c (Main:572, [55]); F^pp = F (r = 0); K_O = 1 finite | PERSISTS | the same | green |
+| K-REM, continuum, r = 0, ε > 0 | 𝒜_G, all finite c, K_O = 1; 𝒰 = ∅ (K-ENT form on W₃ repetitions, §1.3); F̄ = ∞ (Main:610); CL(0; c) fails at every finite c (Main:572, unboundedness imported [55]) | REMOVED-AT-FIXED-HORIZON | the same | green |
+| K-REM, continuum, r = 0, ε = 0 | F(c) = 1 at every finite c (Main:572, [55]); F^pp = F (r = 0); K_O = 1 finite | PERSISTS | the same | green |
 | K-REM, finite net | erratum E2 | TARGET-CLASSICALIZED (at fixed horizon) | exact N(r_S)-state model, which the plan's known answer records | green |
+| K-REM, continuum, r > 0 | E_r contains a member that rounds the continuum onto a finite net (R§2.2, reading (A); R§2.3, D3). That member is a finite-net model, so E2's argument applies to it with its net size in place of N(r_S): 𝒰 = ∅ (one pair with outcome probability in (0, 1)), F̄ = ∞ (exact finite-horizon realization of the member, Main:494, Main:530), and every schedule reaches a c where CL(r; c) holds | TARGET-CLASSICALIZED (at fixed horizon) | not part of the plan's known answer, which is stated at r = 0 | — (no expectation) |
+
+*The r = 0 qualifier on the two continuum rows and the r > 0 row were added after the result review. The
+labels of the r = 0 rows and their status are unchanged.*
 | K-ENT | one fixed \|C\|, r_P + r_I < 1/2, ε ∈ [0, 1), passive W₂; F ≤ (log\|C\| + log(1/(1 − ε)))/log(1/m) + 1 < ∞ with m ≤ 1/2 + r_P + r_I < 1 (R§2.1); F^pp = F (RK-1.1(b)); OB-2 has no finite K_O | HIDDEN-BY-HORIZON, for every R including a deterministic first outcome (K_max = 0) | HIDDEN-BY-HORIZON under D | green |
 | K-PAR | one fixed \|C\|, w ≥ 2, ρ = 2(r_P + r_I) < 1, ε < (1 − ρ)/2; F(c) ≤ 2·3^{\|C\|/3} (R§2.1, R§4.2); F^pp = F (RK-1.1(b)); no finite K_O | not uniform; HIDDEN-BY-HORIZON | not uniform under D^w, w ≥ 2 | green |
 
@@ -130,12 +136,14 @@ counted as quantum operational equivalence. 𝒜_G results are representations f
 
 ### RK-2.1 OB-1 (K_O = 1)
 
-**C1, OB-1 / 𝒜_G / D / (C).** CL uses the carrier-free 𝒦_1 (§1.1).
+**C1, OB-1 / 𝒜_G / D / (C).** CL uses the carrier-free 𝒦_1 (§1.1). The cell assumes |C_V| ≥ 2.
 - 𝒰 is not empty for every r ≥ 0 and ε ≥ 0. W₁ is a finite action-labelled family of horizon at most 3,
   so Main:494 gives a finite realization reproducing the exact W₁-laws at some finite c₀ (R§3.4). That
   realization's g is 0 at every K, and so is g at every r, since M ∈ E_r(M).
 - CL holds wherever N(c) ≥ 4. M ∈ E_r(M), and M's W₁-laws are those of the four-state diagonal carrier
-  (K-TOY, R§2.1, R§3.4), which embeds in 𝒞_diag on any N ≥ 4 states.
+  (K-TOY, R§2.1, R§3.4), which embeds in 𝒞_diag on any N ≥ 4 states. K-TOY covers all of W₁, including
+  the Hadamard: the swap (z, x) ↦ (x, z) on the four ontic states maps Z± ↔ X±, as the Hadamard does, and
+  is a permutation of the carrier.
 - At ε = 0, F(c) = ∞ means exact reproduction by a finite classical carrier of at most N(c) states, so CL
   holds at every c ∈ 𝒰 (§1.1, ε = 0 paragraph).
 - At ε > 0, a capacity with N(c) < 4 can be admissible only when |C_V| ≤ 3.
@@ -186,22 +194,35 @@ links:
 
 **Label.**
 - **HIDDEN-BY-HORIZON** for r_P + r_I < 1/2, with K_max = F − 1 ≤ (log|C| + log(1/(1 − ε)))/log(1/m).
-- **TARGET-CLASSICALIZED (uniform)** at r_P ≥ 1/√2, r_I = 0.
+- **TARGET-CLASSICALIZED (uniform)** at r_P ≥ 1/√2, r_I = 0. This rests on erratum E1, re-derived at
+  RK-1.2.
 - OPEN for the rest of r_P + r_I ≥ 1/2. First unsupported link: the extreme Z-outcome probability over
   E_r there (mathematical, exact algebra).
 
-**C6, OB-2 / 𝒜_G / D / (C).** r_P + r_I < 1/2, ε > 0.
+**C6, OB-2 / 𝒜_G / D / (C).** r_P + r_I < 1/2, ε ≥ 0.
 - For each finite c, K-ENT gives F(c) < ∞, so 𝒰 = ∅.
-- Main:610 gives c(K, ε) with F(c(K, ε)) > K, so F̄ = ∞.
+- ε > 0: Main:610 gives c(K, ε) with F(c(K, ε)) > K, for adaptive protocols included, so F̄ = ∞.
+- ε = 0, passive W₂: R§4.2's lower-bound carrier gives F̄ = ∞ (carried in 02-REPAIR-PLAN §3 with Q2b).
+  - Its hidden sector holds s ∈ {0, 1}^K and a counter i ∈ ℤ_K, with φ(o, s, i) = (o ⊕ s_i, s, i + 1).
+    The capacity is c(K) = ln(K·2^K) = K ln 2 + ln K.
+  - Under the prior o = 0, s uniform, i = 0, the visible bits after steps 1, …, K are the prefix XORs of s.
+    These are independent and fair, so the record law at every horizon K′ ≤ K is the nominal i.i.d. law
+    with q = 1/2.
+  - The nominal theory M lies in every E_r, so g(r, K; c(K)) = 0 ≤ ε, and F(c(K)) > K.
 - CL fails at every c. Each member of E_r gives passive W₂ an i.i.d. record with outcome probability
   q ∈ [1/2 − r_P − r_I, 1/2 + r_P + r_I] ⊂ (0, 1), under one fixed M′ (H-CAL). Against it, every fixed
   finite carrier has D_K ≥ 1 − |C|m^K > 0 for large K (K-ENT), so no member's laws are those of one fixed
   finite carrier at every horizon.
 
-**Label.** **REMOVED-AT-FIXED-HORIZON**, with c(K) linear in K and growing in 1/ε (Main:610; exact-arithmetic
-hypotheses), as a representation. ε = 0 lies outside Main:610's hypothesis and outside the carried content,
-so it is OPEN. First unsupported link: an exact finite-horizon realization covering W₂'s adaptive variants
-(mathematical).
+The closure argument above does not use ε, so CL fails at ε = 0 as well.
+
+**Label.** **REMOVED-AT-FIXED-HORIZON**, as a representation:
+- at ε > 0 with c(K) linear in K and growing in 1/ε (Main:610; exact-arithmetic hypotheses);
+- at ε = 0 for passive W₂ with c(K) = K ln 2 + ln K.
+
+At ε = 0 W₂'s adaptive variants are not decided. First unsupported link: an exact finite-horizon realization
+covering W₂'s adaptive variants (mathematical). For r_P + r_I ≥ 1/2 the cell is OPEN, since the K-ENT bound
+behind 𝒰 = ∅ and the failure of CL is not carried there.
 
 **C7, OB-2 / fixed carrier / D^w, w ≥ 2 / (C).** Passive W₂; ρ = 2(r_P + r_I) < 1, ε < (1 − ρ)/2.
 - K-PAR gives F(c) ≤ 2·3^{|C_V|e^c/3} < ∞ (R§4.2).
@@ -224,8 +245,10 @@ adaptive variants) are outside this cell.
 ### RK-2.3 OB-3 (K_O = 1)
 
 **C9, OB-3 / 𝒜_G / D / (C), the K-REM cell, with 𝒦_3 at N(c) (§1.3).** The labels are those of RK-1.3:
-- continuum, ε > 0: **REMOVED-AT-FIXED-HORIZON**;
-- continuum, ε = 0: **PERSISTS**;
+- continuum, r = 0, ε > 0: **REMOVED-AT-FIXED-HORIZON**;
+- continuum, r = 0, ε = 0: **PERSISTS**;
+- continuum, r > 0: **TARGET-CLASSICALIZED (at fixed horizon)**, by E2's argument applied to the member
+  rounded onto a finite net (RK-1.3);
 - finite r_S-net: **TARGET-CLASSICALIZED (at fixed horizon)**, by erratum E2.
 
 These rest on Main:572's imported unboundedness [55] and on Main:610's exact-arithmetic hypotheses.
@@ -250,10 +273,10 @@ throughout: every deciding input is on `main`.
 | OB-1 / 𝒜_a + ext. (b), (c) / D | C | OPEN (conditional), carried | — | extension inputs not supplied; C-a(sharp) undetermined |
 | OB-1 / 𝒜_a / D | S | exact per family (N3); history level at its standing; not targeted, carried | — | product prior, ledger items as in N3 |
 | OB-2 / any fixed finite carrier / D | C | HIDDEN-BY-HORIZON for r_P + r_I < 1/2; TARGET-CLASSICALIZED (uniform) at r_P ≥ 1/√2, r_I = 0; OPEN otherwise | K_max ≤ (log\|C\| + log(1/(1 − ε)))/log(1/m) | H-RES-P, H-RES-I (as above) |
-| OB-2 / 𝒜_G / D | C | REMOVED-AT-FIXED-HORIZON (r_P + r_I < 1/2, ε > 0), as a representation; OPEN at ε = 0 | c(K) linear in K, growing in 1/ε (Main:610) | supplied data; H-CAL |
+| OB-2 / 𝒜_G / D | C | REMOVED-AT-FIXED-HORIZON (r_P + r_I < 1/2): ε > 0, and ε = 0 for passive W₂; as a representation. OPEN at ε = 0 for adaptive variants, and for r_P + r_I ≥ 1/2 | c(K) linear in K, growing in 1/ε (Main:610); c(K) = K ln 2 + ln K at ε = 0, passive (R§4.2) | supplied data; H-CAL |
 | OB-2 / fixed carrier / D^w, w ≥ 2 | C | HIDDEN-BY-HORIZON (passive W₂, ε < (1 − ρ)/2) | max{K : K ln 2 + ln K ≤ c} ≤ K_max < 2·3^{\|C_V\|e^c/3}; interior OPEN; adaptive variants not covered | H-RES-O: consistent / ABSENT (rests on (xv)) / OPEN; H-RES-S likewise |
 | OB-2 / fixed-basis passive records | S | TARGET-CLASSICALIZED (uniform) | d′ = \|C_V\|·\|C_H\|; [K] at each K, uniformity [PD] | none beyond the carrier |
-| OB-3 / 𝒜_G / D | C | REMOVED-AT-FIXED-HORIZON (continuum, ε > 0); PERSISTS (continuum, ε = 0); TARGET-CLASSICALIZED at fixed horizon (finite net) | N(c) = \|C_V\|·e^c (§1.3); N(r_S) finite at r_S > 0 | Main:572's imported unboundedness [55]; Main:610's hypotheses |
+| OB-3 / 𝒜_G / D | C | REMOVED-AT-FIXED-HORIZON (continuum, r = 0, ε > 0); PERSISTS (continuum, r = 0, ε = 0); TARGET-CLASSICALIZED at fixed horizon (finite net; continuum at r > 0) | N(c) = \|C_V\|·e^c (§1.3); N(r_S) finite at r_S > 0 | Main:572's imported unboundedness [55]; Main:610's hypotheses |
 
 Capacity scaling is carried from R§5 unchanged.
 
@@ -294,7 +317,7 @@ Capacity scaling is carried from R§5 unchanged.
 - **Non-deciding cells left OPEN in part.**
   - C1: N(c) < 4 carriers at ε > 0.
   - C5: r_P + r_I ≥ 1/2 off the E1 point.
-  - C6: ε = 0.
+  - C6: W₂'s adaptive variants at ε = 0, and r_P + r_I ≥ 1/2.
 
   Each is a mathematical link named in its cell.
 - **Physical (separate).**
