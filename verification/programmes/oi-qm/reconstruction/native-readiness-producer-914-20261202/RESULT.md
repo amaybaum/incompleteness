@@ -113,7 +113,7 @@ The blank sites consumed per copy grow roughly as \(2^{3k}\), against a seed of 
 | L7 clock access to the copy tick, admitted local reads | not evaluated |
 | L8 setting control | bounded by OA-1 under a linear update |
 
-Scope: the displayed update at \(q=2\), the \(2\times2\times2\) seed class, the three levels, and the tested windows. The characteristic-2 mechanism has no independent physical motivation, and C3 shows that the copies do not occur in Q. Under a linear update a copy does not interact with its environment, so its use in a conditional write, read or setting needs a hypothesis beyond linearity (OA-1). Each copy persists through \(t=2^k-2\) and is no longer intact at \(t=2^k\), when the next generation of copies forms. Other \(q\), Q and circulating structures (#1461) are outside this round.
+Scope: the displayed update at \(q=2\), the \(2\times2\times2\) seed class, the three levels, and the tested windows. The characteristic-2 mechanism has no independent physical motivation, and C3 shows that the copies do not occur in Q. Under a linear update a copy does not interact with its environment, so its use in a conditional write, read or setting needs a hypothesis beyond linearity (OA-1). Each copy persists through \(t=2^k-2\) and is not intact at \(t=2^k\), when the next generation of copies forms. Other \(q\), Q and circulating structures (#1461) are outside this round.
 
 ## 8. Regeneration (§A.42 item 1)
 
