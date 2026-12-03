@@ -1,0 +1,197 @@
+# Finite-precision operational equivalence: result (execution of PLAN rev3)
+
+**Records**
+
+- **Plan.** `PLAN.md` rev3, accepted at `f6ffd117a385818427485d72ba74c5ac2eef906d`, SHA-256
+  `370539dcf1b03f56bc3543af7671ab1ba10ccbd2e84f712ff822997c1b6602b3`, re-hashed at the execution base
+  `c9ff561d` and found identical. `PLAN-REVIEWS.md` records its independent acceptance. The plan is not
+  changed by this execution.
+- **Execution authorization.** Owner `amaybaum`, 2026-12-03, recorded at #914 comment 7366688339:
+  "Execute #1738, excluding time-drifting deviations." The same record: "Retain independent result
+  reviews while minimizing verification and procedural complexity. No new premises, manuscript changes,
+  scope expansions or merges are authorized." The comment's time of day is not restated here; the
+  comment is the record. OQ2 (PLAN §13) is thereby decided as its default: deviations that drift in time
+  or depend on history are excluded, and every negative below is scoped to non-drifting,
+  history-independent deviations.
+- **Base.** `D` = `0907679d79ab0dea95e8c17fb87e4632b206ce94`. `origin/main` equals `D` at execution.
+  `Main:n` is line n of `papers/Main.md` at `D`.
+- **What was done.** Reading of the corpus and of kernel statements at `D`, exact algebra and paper
+  derivation. No script, computation, enumeration, simulation or Lean build was run (PLAN §11). Decimal
+  values are displayed for reading only; every inequality used is certified by exact algebra or by
+  rational bounds stated beside it.
+- **Physical measurement sourcing remains NOT PASSED.** No resolution value is sourced or chosen.
+- **Classification line:** consistency; bands unchanged (§A.23).
+
+Labels are those of PLAN (header): [K], [P-main], [P-rec], [EA], [L], [O]; in addition [PD] marks a
+paper derivation written here and not independently verified.
+
+***
+
+## 1. Q0: reconciliation re-derived at `D`
+
+**§1 statements re-read at `D`.** Main:48, :139–:145, :494, :500, :530, :560–:568, :570, :572, :576,
+:578, :586, :594, :608, :610, :614 and the ledger item (xv) at Main:740 state what PLAN §1.2 attributes
+to them. The δ-record (`delta-sourcing-o5-20261130/REPORT.md`) states N-ceil at lines 216–239 with the
+Hadamard on span{b₀, b₁} as the 𝒞_diag witness, N3 at 290–300 and N-ceil-dyn at 486–496. Unit 2
+Theorem 8 is at `unit2/REPORT-r3.md:240`. Lemma E2 is at `intervene-substate-results-20261113/
+NEW-RESULTS.md:347–404` with the hypotheses PLAN §1.2 lists. APPROX-2's CK-4 verdict states
+ONE-DIRECTION (A), M_C ≥ 1/368 and F-NOISE-B as PLAN §1.1 records. AOP-INTERFACE-2's report and
+preservation record carry the standings consumed in §3.3 below. No difference was found in these.
+
+**Kernel statements read.** `finite_horizon_equivalence` and `D_imp_Qfb` (`OIBridge/Equivalence.lean`
+:462, :294), the structures `RevReal` and `QfbReal` (:157, :190), and `isDiag_Phi`
+(`OIBridge/EquivalenceChain.lean`:253).
+
+**§A.19 search repeated** over `papers/`, `book/` and `verification/` at `D` for the plan's terms and for
+"parity register", "Nisan", "pseudorandom", "entropy rate", "(3 − √5)" and "max(q, 1 − q)". Differences
+from PLAN §1.2, recorded:
+
+- **Entropy horizon bound: a prior statement exists.** `papers/Structure.md:1214` states that the visible
+  factor of a finite reversible substratum has zero entropy rate under every invariant prior, so the
+  randomness an embedded observer records "is bounded by log|𝒞_V × 𝒞_H| and is exhausted at recurrence
+  scale". The OI-PE-1 thread (`reconstruction/oi-pseudoentropy-20261025/README.md`) states the
+  unrestricted-distinguisher bound TV ≥ 1 − |supp μ|/|A|^n, which is K-ENT's form at q = 1/2, and the
+  Fine–Wilf periodicity of passive records at length 2L for observers that know φ and μ. K-ENT is
+  therefore a restatement in this plan's metric of an existing bound, not a new statement.
+- **Bounded observers on a fixed generator: prior work exists.** OI-PE-1's PE-01 report
+  (`pe01_bounded_tests_v1/REPORT.md`) exhibits an embedded observer with two memory bits that predicts one
+  fixed finite generator with positive advantage. It bears on D^w as an existence result for one generator
+  and observer class; it does not bracket K_max(ε, c, w).
+- **Recurrence parity test.** No prior statement of K-PAR's test was found.
+- **Obstruction margins under bounded resolution.** No record classifies an exact obstruction by removal
+  or deferral under bounded resolution, as PLAN §1.2 states.
+
+None of these differences reverses a deciding input; PLAN §1.2 omitted the first two.
+
+**ι-DIM against the δ-record's level convention.** In the δ-record a level n is realized on O ∪ G_n,
+its carrier is indexed by the configurations of O ∪ G_n, and N-ceil compares Φ with conj U on the carrier
+of one level. ι-DIM compares families on the carrier of one level of dimension d; the conventions agree,
+and N-ceil's witness is the Hadamard. **No mismatch: Q1-C proceeds.** A scope note follows from the level
+sizes: a level of carrier dimension 2 is realized directly only when |C_V|·n = 2, that is for the native
+update at q = 2 read first-order with one observer site and n = 1. For the selected second-order update a
+site has c = q² ≥ 4 configurations, so no realized level has dimension 2, and 𝒜_a^DIM at d = 2 is empty
+for that reading unless a restriction under H-acc is supplied. The OB-1 cells for 𝒜_a^DIM below are
+statements about every member of 𝒦_1; for the second-order reading they are vacuous rather than false.
+
+***
+
+## 2. CK-2a: controls and plan-time readings
+
+Conventions fixed for this section, from PLAN §3.2. The diamond distance of an instrument is that of
+the channel into the classical outcome register, so for a binary outcome-only read with effect difference
+ΔE₊ = −ΔE₋ it equals 2‖ΔE₊‖_op. In Main:608 the index a labels the adaptive branch, and the summand is
+the diamond distance of the whole instrument; read so, a swap moves the record law in total variation by
+at most half of it, and the bound Σ_t max_a ‖I_t^a − I′_t^a‖_⋄ holds with room. PLAN §3.2's per-probability
+tolerance s = r_P + r_I + ε, and its extension r_P + k·r_I + ε for a protocol with k instruments, are
+therefore valid and conservative.
+
+### 2.1 Plan-time [EA] readings
+
+**K-R1, r*₁ ≥ (3 − √5)/4 under ι-DIM. Re-derived: green.** A diagonal theory on a two-dimensional
+carrier assigns to each preparation i a state q_i ∈ [0, 1] and to each binary read y effect values
+e_y(0), e_y(1). Then P(+ | i, y) = e_y(1) + q_i·Δ_y with Δ_y = e_y(0) − e_y(1). With every K = 1
+probability within s of its target: (q_{Z+} − q_{Z−})Δ_Z ≥ 1 − 2s, so |Δ_Z| ≥ 1 − 2s; fair Z statistics on
+X± give |q_{X+} − q_{X−}|·|Δ_Z| ≤ 2s, so |q_{X+} − q_{X−}| ≤ 2s/(1 − 2s); the X read needs
+|q_{X+} − q_{X−}|·|Δ_X| ≥ 1 − 2s with |Δ_X| ≤ 1. Feasibility requires (1 − 2s)² ≤ 2s, that is
+4s² − 6s + 1 ≤ 0, so s ≥ (3 − √5)/4 ≈ 0.191. The reading holds. (It uses five of the eight K = 1
+constraints; §3.1 gives the exact K = 1 value.)
+
+**K-ENT. Re-derived: green.** A deterministic R with |C| states and a fixed prior, run on the
+non-adaptive W₂ protocol, has a record that is a function of the initial state, so its law has at most
+|C| support points. Under one envelope member the K outcomes are independent with probability q each, so
+every string has probability at most m^K, m = max(q, 1 − q). Hence D_K ≥ 1 − |C|·m^K. Within E_r,
+|q − 1/2| ≤ r_P + r_I, so m ≤ 1/2 + r_P + r_I < 1 when r_P + r_I < 1/2. D_K ≤ ε then needs
+K ≤ (log|C| + log(1/(1 − ε)))/log(1/m). The reading holds.
+
+**K-PAR at K = 2·ord(φ). Re-derived: green.** With ψ(x, b) = (φx, b ⊕ f(x)) and b₀ = 0,
+b_K = ⊕_{t<K} f(φ^t x₀). If x₀ lies on a cycle of length ℓ, then ℓ divides L = ord(φ), and K = 2L
+traverses the cycle 2L/ℓ times, an even number, so b_K = 0 for every x₀ and every prior. Under an
+envelope member with outcome probability q, the parity of K independent outcomes is even with probability
+(1 + (1 − 2q)^K)/2. Hence D_K^2 ≥ (1 − |1 − 2q|^K)/2, which is 1/2 at nominal q = 1/2 and at least
+(1 − ρ^K)/2 with ρ = 2(r_P + r_I) < 1 across the envelope. Any observer with w ≥ 2 states can run the
+parity test. At K = ord(φ) the parity is the orbit sum of f over L/ℓ traversals, which need not vanish.
+The reading holds.
+
+**CC-COH. Re-derived: green for its known values.** With R(θ) = exp(−iθσ_y), R(θ)|0⟩ = cos θ|0⟩ +
+sin θ|1⟩ and R(θ)|1⟩ = −sin θ|0⟩ + cos θ|1⟩, so with a read after every tick the quantum record is the
+Markov chain with flip probability sin²θ, equal to the classical chain at every K. With intermediate reads
+omitted the quantum probability of outcome 1 is sin²(Kθ), and the classical one is the probability of an
+odd number of flips, (1 − (1 − 2 sin²θ)^K)/2 = (1 − cos^K 2θ)/2. At K = 1 they agree. At Kθ = π/2 with
+K ≥ 2, cos(π/K) ≥ 0, so the classical value is at most 1/2 against the quantum value 1. For Kθ ≤ π/2 the
+difference d(K) satisfies (4/π²)K²θ² − Kθ² ≤ d(K) ≤ K²θ², using sin x ≥ 2x/π, sin x ≤ x and
+(1 − cos^K 2θ)/2 ≤ K sin²θ. So ε is met only for K of order √ε/θ.
+
+**K-COH. Re-derived: green.** ⟨0|R(−Kθ)R(K(θ + η))|0⟩ = ⟨0|R(Kη)|0⟩ = cos Kη, so the final pure states
+have trace distance |sin Kη|, and the optimal read gives D_K ≥ |sin Kη|. Each step's unitary-channel
+diamond distance is 2 sin η, so Main:608 gives D_K ≤ 2K sin η; the ratio is 2 + O(K²η²) at small Kη.
+
+**K-TOY. Re-derived: green.** Map Z± to the epistemic state {z = ±, x uniform} and X± to
+{x = ±, z uniform}. A Z read on {z = a, x uniform} returns a and leaves {z = a, x uniform}; on
+{x = b, z uniform} it returns a fair outcome a and leaves {z = a, x uniform}. The X read is symmetric. These
+are exactly the Lüders transition laws of Z and X between the four qubit eigenstates, and every reachable
+state is one of the four. So every Z/X sequence, of any length and with adaptive choices, has the qubit law.
+The carrier has four states and is diagonal; ι-DIM excludes it.
+
+**K-CAL certificate, CHSH ≥ 2√2 − 4√2·r_I − 4r_I² for outcome-only reads. Re-derived: green.** For a
+final outcome-only binary read, A′ = A + a with ‖a‖_op = ‖I′ − I‖_⋄ ≤ r_I (convention above). Expanding
+⟨A′_iB′_j⟩ = ⟨A_iB_j⟩ + ⟨a_iB_j⟩ + ⟨A_ib_j⟩ + ⟨a_ib_j⟩ in the CHSH combination, the terms linear in a_i
+group as ⟨a_i ⊗ (B₀ ± B₁)⟩ with ‖B₀ ± B₁‖_op = √2 (the CHSH B-settings are orthogonal on the Bloch sphere),
+and likewise for b_j: four linear terms, each at most √2·r_I. The four quadratic terms are each at most r_I².
+The state is the exact singlet (r_P = 0), so CHSH′ ≥ 2√2 − 4√2·r_I − 4r_I². At r_I = 2 sin(π/48):
+since sin x < x, r_I < π/24 < 0.13090, so 4√2·r_I + 4r_I² < 4(1.41422)(0.13090) + 4(0.13090)² < 0.7405 +
+0.0686 = 0.8091, while 2√2 − 2 > 0.8284. Hence CHSH′ > 2.019 over the whole consistent envelope (value
+≈ 2.020 at r_I = 0.1308). The shrink deviation A → (1 − r_I)A gives 2√2(1 − r_I)² ≈ 2.137, so the envelope
+minimum lies in [2.019, 2.137].
+
+**K-CAL per-protocol reading g^pp = 0. Re-derived: green.** The singlet has E(a, b) = −cos ∠(a, b) and
+uniform marginals. Rotating each side's read by 7.5° on the Bloch sphere away from its partner takes a 45°
+pair to 60° and a 135° pair to 120°, so |E| = 1/2 with the singlet's sign. The fixed local model (the equal
+mixture of the four deterministic strategies that each violate one CHSH term, with their global sign flips)
+has uniform marginals and each sign-adjusted correlator 1/2. A binary joint law with uniform marginals is
+fixed by E, so each protocol's law equals the model's, and g^pp = 0. Each such rotation has diamond distance
+2 sin 3.75° = r_I.
+
+**Consequence for g in K-CAL.** For each pair, |ΔE| ≤ 2·TV, so CHSH_Q − CHSH_R ≤ 8·max TV. With
+CHSH_R = 2 and CHSH_Q > 2.019 over the envelope, g > 0.0024 at this r_I.
+
+### 2.2 Controls under Q-DEF
+
+| Control | Substantive known answer | First-match label under §5.2 | Status |
+|---|---|---|---|
+| K-QM | D_∞ = 0 against its own envelope | 𝒦_O = ∅, r*_O = +∞. PERSISTS fails (g = 0); TARGET-CLASSICALIZED fails (removal holds at every finite r, not only at r ≥ +∞); REMOVED (uniform) holds. "Finite c" is read as a K-independent capacity, which a fixed d-dimensional quantum theory has | green |
+| K-COH | D_K ≥ \|sin Kη\|; Main:608 attained within factor 2 | — | green |
+| CC-COH | equal laws with every read; divergence ≥ 1/2 at Kθ = π/2; K_max of order √ε/θ | For ε ≥ d(2) = sin²(2θ)/2: PERSISTS fails, TARGET-CLASSICALIZED fails at r = 0 (the exact rotation's laws are not a two-state chain's: with every read the chain must flip with sin²θ, and then d(2) > 0), no removal holds for ε < 1/2, and HIDDEN-BY-HORIZON matches. **For ε < sin²(2θ)/2: PERSISTS matches first**, since g(0, K_O = 2) = sin²(2θ)/2 > ε | **fails as stated for ε < sin²(2θ)/2**; green above |
+| K-CAL | certificate > 2 obtained; g^pp = 0 ≤ ε < g for ε < 0.0024 | **PERSISTS matches first**: g(r, K_O = 1) > ε at the base horizon. HIDDEN-BY-CALIBRATION's condition holds but is listed after PERSISTS, and with K_O = 1 every protocol of the control has the base horizon, so it can never be the first match | **fails at Q-DEF**: the definitions do not give the known label |
+| K-TOY | exact on W₁'s Z/X part; four-state diagonal | — | green |
+| K-R1 | r*₁ ≥ (3 − √5)/4 in s | — | green |
+| K-REM | finite net: exact N(r_S)-state model; continuum at ε > 0: REMOVED-AT-FIXED-HORIZON (Main:610); continuum at ε = 0: PERSISTS (Main:572, [55] imported) | Depends on how 𝒦_3 ("N-state nonnegative factorizations") fixes N. (A) N unrestricted: every r > 0 envelope contains a member that rounds the continuum onto a finite net, so r*_3 = 0, REMOVED-AT-FIXED-HORIZON (which needs r < r*_3) is unreachable, and TARGET-CLASSICALIZED matches. (B) N tied to the realization's capacity c: r*_3(N) > 0 for each finite N, removal at r = 0 holds with c(K, ε) growing (Main:610), uniformity fails over horizon-K protocols (K-ENT form), and REMOVED-AT-FIXED-HORIZON matches; at ε = 0 PERSISTS matches | green under reading (B), which §5.1's free parameter N supports; fails under (A). Recorded, not resolved |
+| K-ENT | D_K ≥ 1 − \|C\|m^K; HIDDEN-BY-HORIZON under D | PERSISTS inapplicable (no finite K_O); HIDDEN-BY-HORIZON matches for r_P + r_I < 1/2 | green |
+| K-PAR | D^2 ≥ 1/2 at K = 2·ord(φ) | not uniform under D^w, w ≥ 2 | green |
+| K-DIAG | T_R ⊂ 𝒞_diag; U_δ fails for δ < 1/2 | citation: δ-record N-ceil-dyn (lines 486–496) and N-ceil | green |
+
+### 2.3 Findings on the definitions (disclosed plan defects)
+
+- **D1, precedence of PERSISTS over the HIDDEN-BY labels.** §5.2 assigns the first matching label, and
+  PERSISTS precedes HIDDEN-BY-HORIZON and HIDDEN-BY-CALIBRATION. Whenever the base-horizon gap exceeds ε,
+  PERSISTS pre-empts both. For K-CAL, whose every protocol has the base horizon K_O = 1,
+  HIDDEN-BY-CALIBRATION is unreachable as a first match, although its defining condition g^pp ≤ ε < g holds.
+  For CC-COH the same pre-emption occurs for ε < sin²(2θ)/2. Both controls name these labels as known
+  answers, so both fail at Q-DEF (K-CAL wholly; CC-COH in the stated range of ε). The substantive content
+  of both controls (the certificate, g^pp = 0, the divergence and its horizon scaling) is green; the
+  failure is in the label rule.
+- **D2, "no removal below r*_O" holds only at ε = 0.** §5.2 states: "For a realization class contained
+  in 𝒦_O, no removal occurs below r*_O." With ε > 0 a member of 𝒦_O can lie within ε of an envelope member
+  outside 𝒦_O. K-REM under reading (B) is an instance: 𝒜_G ⊂ 𝒦_3, and Main:610 gives removal at r = 0 <
+  r*_3(N). The sentence is used below only at ε = 0; for ε > 0 the cells use the s-form bounds of §3.
+- **D3, 𝒦_3's parameter N.** The plan does not fix whether N is free or tied to capacity; K-REM's known
+  answer holds only under the latter.
+
+**Consequence fixed now, before any Q1 cell is recorded.** By PLAN §6 ("A wrong expected answer is a
+disclosed plan defect and still voids what it names") the K-CAL failure voids **H-CAL and every CR-RH
+cell**, and the CC-COH failure voids **every CR-UN and CR-RH cell**. Summary rule 1 (VOID) therefore fires
+at CK-4, whatever the open cells give. The remaining questions are still executed, because their
+quantitative content (thresholds, brackets, kernel checks) is defined without the label rule; every
+CR-RH and CR-UN label printed after this point carries "void (D1)". The expected answers are not amended.
+
+**Disclosure on order.** While re-deriving K-R1 the exact K = 1 value of §3.1 was noticed before this
+section was committed. No control status above depends on it.
