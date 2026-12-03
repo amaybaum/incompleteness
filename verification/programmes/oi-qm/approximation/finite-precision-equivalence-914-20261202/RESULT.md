@@ -9,8 +9,9 @@
 - **Execution authorization.** Owner `amaybaum`, 2026-12-03, recorded at #914 comment 7366688339:
   "Execute #1738, excluding time-drifting deviations." The same record: "Retain independent result
   reviews while minimizing verification and procedural complexity. No new premises, manuscript changes,
-  scope expansions or merges are authorized." The comment's time of day is not restated here; the
-  comment is the record. OQ2 (PLAN §13) is thereby decided as its default: deviations that drift in time
+  scope expansions or merges are authorized." The comment's time of day was not available to this
+  execution, which had no access to GitHub; the comment is the record and its timestamp is to be quoted
+  from it. OQ2 (PLAN §13) is thereby decided as its default: deviations that drift in time
   or depend on history are excluded, and every negative below is scoped to non-drifting,
   history-independent deviations.
 - **Base.** `D` = `0907679d79ab0dea95e8c17fb87e4632b206ce94`. `origin/main` equals `D` at execution.
@@ -139,9 +140,9 @@ group as ⟨a_i ⊗ (B₀ ± B₁)⟩ with ‖B₀ ± B₁‖_op = √2 (the CHS
 and likewise for b_j: four linear terms, each at most √2·r_I. The four quadratic terms are each at most r_I².
 The state is the exact singlet (r_P = 0), so CHSH′ ≥ 2√2 − 4√2·r_I − 4r_I². At r_I = 2 sin(π/48):
 since sin x < x, r_I < π/24 < 0.13090, so 4√2·r_I + 4r_I² < 4(1.41422)(0.13090) + 4(0.13090)² < 0.7405 +
-0.0686 = 0.8091, while 2√2 − 2 > 0.8284. Hence CHSH′ > 2.019 over the whole consistent envelope (value
+0.0686 = 0.8091, while 2√2 − 2 > 0.8284. Hence CHSH′ > 2 + 0.0193 = 2.0193 over the whole consistent envelope (value
 ≈ 2.020 at r_I = 0.1308). The shrink deviation A → (1 − r_I)A gives 2√2(1 − r_I)² ≈ 2.137, so the envelope
-minimum lies in [2.019, 2.137].
+minimum lies in [2.0193, 2.137].
 
 **K-CAL per-protocol reading g^pp = 0. Re-derived: green.** The singlet has E(a, b) = −cos ∠(a, b) and
 uniform marginals. Rotating each side's read by 7.5° on the Bloch sphere away from its partner takes a 45°
@@ -152,7 +153,7 @@ fixed by E, so each protocol's law equals the model's, and g^pp = 0. Each such r
 2 sin 3.75° = r_I.
 
 **Consequence for g in K-CAL.** For each pair, |ΔE| ≤ 2·TV, so CHSH_Q − CHSH_R ≤ 8·max TV. With
-CHSH_R = 2 and CHSH_Q > 2.019 over the envelope, g > 0.0024 at this r_I.
+CHSH_R = 2 and CHSH_Q > 2.0193 over the envelope, g > 0.0193/8 > 0.0024 at this r_I.
 
 ### 2.2 Controls under Q-DEF
 
@@ -276,25 +277,42 @@ against a partial theory carries this hypothesis.
 
 ### 3.2 Q1-E2, 𝒦_1^E2
 
-**Single shot: s*_{K=1}(𝒦_1^E2) = (2 − √2)/4 ≈ 0.146 exactly [EA].** Under E2's hypotheses (one linear L on
-every density matrix, shared by all procedures and not chosen per context or per history; P-CONF∞; H4;
+**Single shot: (2 − √2)/8 ≤ s*_{K=1}(𝒦_1^E2) ≤ 0.1376 [EA]; exact value OPEN. With the preparations fixed
+at the target states, the value is (2 − √2)/4 ≈ 0.146 exactly [EA].** Under E2's hypotheses (one linear L
+on every density matrix, shared by all procedures and not chosen per context or per history; P-CONF∞; H4;
 H-IND on the encoded carrier; E1 for item 2), two native binary reads have jointly measurable effects
-F_Z = f₀ + f·σ and F_X = h₀ + h·σ, and the preparations may be any density matrices, the exact ones included.
+F_Z = f₀ + f·σ and F_X = h₀ + h·σ. PLAN §5.1 defines 𝒦_1^E2 by the reads alone, so the class's preparations
+are any density matrices; in Bloch coordinates write α = u₊ − u₋ and β = v₊ − v₋ for the differences of the
+Z± and X± preparation vectors, |α|, |β| ≤ 2.
 - Necessity of |f + h| + |f − h| ≤ 1 [EA]. With G = M₊₊ = g₀ + g·σ, the joint POVM has M₊₋ = F_Z − G,
   M₋₊ = F_X − G and M₋₋ = 1 − F_Z − F_X + G, and a 2 × 2 Hermitian a₀ + a·σ is positive iff a₀ ≥ |a|. Adding
   the conditions for M₊₊ and M₋₋ gives 1 − f₀ − h₀ + 2g₀ ≥ |f + h|; adding those for M₊₋ and M₋₊ gives
   f₀ + h₀ − 2g₀ ≥ |f − h|; the sum is the claim.
-- Lower bound. The K = 1 constraints give f_z ≥ t and h_x ≥ t with t = (1 − 2s)/2. Projecting f + h on
-  (x + z)/√2 and f − h on (z − x)/√2, |f + h| + |f − h| ≥ √2(f_z + h_x) ≥ 2√2·t, so t ≤ 1/(2√2) and
-  s ≥ (2 − √2)/4.
-- Attainment. Exact preparations and the unsharp reads (1 ± σ_z/√2)/2, (1 ± σ_x/√2)/2, with joint POVM
-  M_ab = (1 + (aσ_z + bσ_x)/√2)/4 ≥ 0, give deviation (1 − 1/√2)/2 = (2 − √2)/4 on the sharp entries and 0 on
-  the fair ones. The joint POVM defines a linear L on every density matrix, so the example satisfies E2's
-  linear-encoding hypothesis.
+- Sufficiency for unbiased reads (f₀ = h₀ = 1/2) [EA]. G = (|f + h| + (f + h)·σ)/2 gives M₊₊ and
+  M₋₋ = (|f + h| − (f + h)·σ)/2 positive, and M₊₋, M₋₊ = (1 − |f + h| ± (f − h)·σ)/2 positive exactly when
+  |f + h| + |f − h| ≤ 1.
+- General lower bound. The K = 1 constraints give f·α ≥ 1 − 2s, |f·β| ≤ 2s, h·β ≥ 1 − 2s and |h·α| ≤ 2s.
+  Hence (f + h)·(α + β) ≥ 2 − 8s and (f − h)·(α − β) ≥ 2 − 8s, so
+  |f + h| + |f − h| ≥ (2 − 8s)(1/|α + β| + 1/|α − β|). Since |α + β|² + |α − β|² = 2(|α|² + |β|²) ≤ 16,
+  1/a + 1/b ≥ 4/(a + b) ≥ 4/√(2(a² + b²)) ≥ 1/√2. With necessity, (2 − 8s)/√2 ≤ 1, so s ≥ (2 − √2)/8 ≈ 0.0732.
+- General upper bound (counterexample to the exact-preparation value, verified by hand arithmetic). In
+  coordinates (z, x), γ = −0.1334: Z± at ±(cos γ, sin γ) ≈ ±(0.991115, −0.133004), X± at ±(sin γ, cos γ), pure
+  states. Unbiased reads with f = (0.3535, −0.0912) and h = (−0.0912, 0.3535). Then
+  |f + h| + |f − h| = (0.2623 + 0.4447)√2 = 0.7070·√2 < 0.99986 ≤ 1, so the reads are jointly measurable
+  (sufficiency above). P(+ | Z+, Z) = 1/2 + 0.350359 + 0.012130 ≈ 0.86249 (deviation 0.13751) and
+  P(+ | X+, Z) = 1/2 − 0.047017 − 0.090390 ≈ 0.36259 (deviation 0.13741); the Z− and X− entries are their
+  mirror images, and the X read follows by the z ↔ x symmetry. The largest K = 1 deviation is ≈ 0.13751, so
+  s* ≤ 0.1376 < (2 − √2)/4.
+- Restricted class: native preparations equal to the target states under L (u = ±z, v = ±x). Then
+  f_z ≥ t and h_x ≥ t with t = (1 − 2s)/2. Projecting f + h on (x + z)/√2 and f − h on (z − x)/√2,
+  |f + h| + |f − h| ≥ √2(f_z + h_x) ≥ 2√2·t, so s ≥ (2 − √2)/4. Attainment: the unsharp reads
+  (1 ± σ_z/√2)/2, (1 ± σ_x/√2)/2, with joint POVM M_ab = (1 + (aσ_z + bσ_x)/√2)/4 ≥ 0, give deviation
+  (1 − 1/√2)/2 on the sharp entries and 0 on the fair ones; the joint POVM defines a linear L on every density
+  matrix. This restriction is not part of PLAN §5.1's definition and is reported beside the general cell.
 
-**Comparison.** s*_{K=1}(𝒦_1^E2) = (2 − √2)/4 < 1/4 = s*_{K=1}(𝒦_1). Every K = 1 law of 𝒦_1 is a law of
-commuting, hence jointly measurable, reads, so the order is as expected. **𝒦_1^E2 gives a different, lower
-threshold.**
+**Comparison.** s*_{K=1}(𝒦_1^E2) ≤ 0.1376 < 1/4 = s*_{K=1}(𝒦_1), and the restricted value (2 − √2)/4 is also
+below 1/4. Every K = 1 law of 𝒦_1 is a law of commuting, hence jointly measurable, reads, so the order is as
+expected. **𝒦_1^E2 gives a different, lower threshold; its exact general value is OPEN.**
 
 **Sequences: OPEN.** E2 constrains procedure statistics on input states; it states nothing about
 post-measurement states, so an E2 analogue of 3.1(c) needs a statement that post-read states are density
@@ -325,7 +343,7 @@ supplied; IMPORT-flagged as quantum kinematics). REMOVES (summary rule 3) is not
 | 𝒜_G, (C) | exact removal at r = 0 by Main:494, :530, :610 from supplied data; r* = 0 attained (four-state diagonal carrier, K-TOY) | TARGET-CLASSICALIZED at r = 0, as a representation; void (D1) |
 | 𝒜_a^free, (C) | r*₁ = 0 (K-TOY); coverage not decided, not targeted | void (D1) |
 | 𝒜_a^DIM, (C) | g(r, 1) > ε whenever r_P + r_I + ε < 1/4 (exact s-form threshold, also over all of W₁ without composition); with composition also whenever 22r_I + 9ε < 1/4, any r_P; r*₁ ≥ 1/4 in r_P + r_I, = √2/4 on the preparation axis, in [1/√2, ‖L_z − L_{(x+z)/√2}‖_⋄] on the instrument axis; joint frontier OPEN | PERSISTS for s < 1/4; OPEN between the s-form bound and the r-form frontier; void (D1) |
-| 𝒜_a^E2 (𝒦_1^E2), (C) | g(r, 1) > ε whenever r_P + r_I + ε < (2 − √2)/4; sequences OPEN | PERSISTS for s < (2 − √2)/4; void (D1) |
+| 𝒜_a^E2 (𝒦_1^E2), (C) | g(r, 1) > ε whenever r_P + r_I + ε < (2 − √2)/8; single-shot threshold in [(2 − √2)/8, 0.1376], exact value OPEN; (2 − √2)/4 exactly with preparations fixed at the target states; sequences OPEN | PERSISTS for s < (2 − √2)/8; OPEN above; void (D1) |
 | 𝒜_a, extensions (b), (c), (C) | not decidable at recorded standing | OPEN (conditional) |
 | 𝒜_a, (S) | exact per family (δ-record N3); history level at its standing | not targeted |
 
@@ -371,8 +389,8 @@ The seed length that such a generator needs is the content of Nisan (1992), whic
 was not accessible first-hand during execution (publisher access requires authentication), so it remains
 [L] and supports nothing; secondary descriptions were not used.
 
-**Cell.** Bracket: max{K : K ln 2 + ln K ≤ c} ≤ K_max(ε, c, w) < 2·3^{|C_V|e^c/3} (w ≥ 2,
-ε < (1 − ρ)/2). OPEN between the bounds. First unsupported link: a first-hand source, or a derivation here,
+**Cell.** Bracket, shown for the passive W₂ protocol (adaptive variants are not covered):
+max{K : K ln 2 + ln K ≤ c} ≤ K_max(ε, c, w) < 2·3^{|C_V|e^c/3} (w ≥ 2, ε < (1 − ρ)/2). OPEN between the bounds. First unsupported link: a first-hand source, or a derivation here,
 for a generator fooling width-w observers with seed length o(K) (mathematical).
 
 ### 4.3 Q2-S, OB-2 soundness for fixed-basis records
@@ -386,8 +404,9 @@ d′ = |C_V|·|C_H|, the permutation unitary U_φ with the carrier's initial law
 a projective configuration-basis read at every step, reproduces the passive record law exactly at every
 horizon.
 
-**Cell: (S) is uniform for passive fixed-basis records.** Support: [K] at each K, with the K-independence of
-the witness read from the proof term, not from a kernel statement quantified over K. The initial law may
+**Cell: (S) is uniform for passive fixed-basis records; as a uniformity-in-K (CR-UN) cell its label is
+void (D1), with this content kept.** Support: [K] at each K, with the K-independence of the witness read
+from the proof term [PD], not from a kernel statement quantified over K. The initial law may
 correlate the visible and hidden coordinates. Interventions (W₂'s adaptive variants) are outside this check.
 
 ### 4.4 Q-TRANS (§A.31)
@@ -396,8 +415,10 @@ correlate the visible and hidden coordinates. Interventions (W₂'s adaptive var
   OB-1?** The exact single-shot s-form value is 1/4. Complete experiments do not raise it for a class whose
   sequence families need not compose, which is T_R's recorded standing (§3.1(b)). Under composition they
   remove the preparation-only route (r_I ≥ 1/88 needed, any r_P; §3.1(c)). Consistent calibration changes
-  none of these bounds (each holds protocol by protocol). **NEW:** the hidden assumption that sequence
-  witnesses bind a native class is exposed as structure rule (c) (AW-FP-1). The favourable reading was
+  none of these bounds (each holds protocol by protocol). **ELABORATING:** sequence witnesses bind a native
+  class only through structure rule (c) (AW-FP-1). The corpus already records that history-level results
+  need rule (c) (δ-record F3; APPROX-2 PLAN lines 40 and 43); this result supplies the OB-1 instance and its
+  thresholds. The favourable reading was
   pressure-tested by constructing the non-composing two-state model that attains 1/4 on all of W₁.
 - **(ii) Do the D^w margins of bounded observers differ from the D margins for OB-2?** Under D, K_max is
   at most linear in c (Q2a). Under D^w the established bracket runs from linear to doubly exponential in c,
@@ -411,7 +432,7 @@ correlate the visible and hidden coordinates. Interventions (W₂'s adaptive var
 |---|---|---|
 | OB-2, D, (C) | K_max ≤ (log|C| + log(1/(1 − ε)))/log(1/m) for r_P + r_I < 1/2; for 𝒜_G removal at each fixed K with c(K) linear in K (Main:610) | HIDDEN-BY-HORIZON; 𝒜_G: REMOVED-AT-FIXED-HORIZON; both void (D1) |
 | OB-2, D^w, w ≥ 2, (C) | not uniform (K-PAR); bracket of §4.2 | HIDDEN-BY-HORIZON, void (D1); K_max bracket OPEN |
-| OB-2, (S), fixed-basis passive records | uniform, d′ = |C| | decided (§4.3) |
+| OB-2, (S), fixed-basis passive records | uniform, d′ = |C| (§4.3) | void (D1) |
 | OB-3, 𝒜_G, (C) | K-REM content | control; reading (B) of D3 |
 
 ***
@@ -430,13 +451,13 @@ voided by the K-CAL and CC-COH failures (§2.3); the quantitative content beside
 | OB-1 / 𝒜_G / D | C | TARGET-CLASSICALIZED at r = 0, representation from supplied data; void (D1) | r* = 0, attained | supplied quantum data (IMP-3) | no |
 | OB-1 / 𝒜_a^free / D | C | not decided, not targeted; void (D1) | r*₁ = 0 (K-TOY) | — | no |
 | OB-1 / 𝒜_a^DIM / D | C | PERSISTS for r_P + r_I + ε < 1/4; OPEN above; void (D1) | s-form threshold 1/4, exact (single shot and all of W₁ without composition); with rule (c): also 22r_I + 9ε < 1/4 suffices, any r_P; r*₁ ≥ 1/4 (r_P + r_I), √2/4 on the preparation axis, [1/√2, ‖L_z − L_m‖_⋄] on the instrument axis | H-RES-P, H-RES-I, H-RES-M: consistent / PARTIAL / OPEN; H-obs for the physical observer (open); ι-DIM (vacuous for the second-order update) | no (all inputs on `main`) |
-| OB-1 / 𝒦_1^E2 / D | C | PERSISTS for r_P + r_I + ε < (2 − √2)/4; sequences OPEN; void (D1) | single-shot threshold (2 − √2)/4, exact | E2's hypotheses (one linear L on every density matrix, not per context or history; P-CONF∞; H4; H-IND; E1) at E2's record status | no |
+| OB-1 / 𝒦_1^E2 / D | C | PERSISTS for r_P + r_I + ε < (2 − √2)/8; OPEN above; sequences OPEN; void (D1) | single-shot threshold in [(2 − √2)/8, 0.1376], exact value OPEN; (2 − √2)/4 exactly with preparations fixed at the target states | E2's hypotheses (one linear L on every density matrix, not per context or history; P-CONF∞; H4; H-IND; E1) at E2's record status | no |
 | OB-1 / 𝒜_a + ext. (b), (c) / D | C | OPEN (conditional) | — | extension inputs not supplied; C-a(sharp) undetermined | no |
 | OB-1 / 𝒜_a / D | S | exact per family (N3); history level at its standing | — | product prior, ledger items as in N3 | no |
 | OB-2 / any fixed finite carrier / D | C | HIDDEN-BY-HORIZON (r_P + r_I < 1/2); void (D1) | K_max ≤ (log|C| + log(1/(1−ε)))/log(1/m) | H-RES-P, H-RES-I (as above) | no |
 | OB-2 / 𝒜_G / D | C | REMOVED-AT-FIXED-HORIZON; void (D1) | c(K) linear in K, growing in 1/ε (Main:610; exact-arithmetic hypotheses) | supplied data | no |
-| OB-2 / fixed carrier / D^w, w ≥ 2 | C | HIDDEN-BY-HORIZON; void (D1) | max{K : K ln 2 + ln K ≤ c} ≤ K_max < 2·3^{|C_V|e^c/3} (ε < (1−ρ)/2); interior OPEN | H-RES-O: consistent / ABSENT (rests on (xv)) / OPEN; H-RES-S likewise | no |
-| OB-2 / fixed-basis passive records | S | uniform | d′ = |C_V||C_H| | none beyond the carrier | no |
+| OB-2 / fixed carrier / D^w, w ≥ 2 | C | HIDDEN-BY-HORIZON; void (D1) | passive W₂: max{K : K ln 2 + ln K ≤ c} ≤ K_max < 2·3^{|C_V|e^c/3} (ε < (1−ρ)/2); interior OPEN; adaptive variants not covered | H-RES-O: consistent / ABSENT (rests on (xv)) / OPEN; H-RES-S likewise | no |
+| OB-2 / fixed-basis passive records | S | uniform; void (D1) | d′ = |C_V||C_H|; K-independence of the kernel witness read from the proof term [PD] | none beyond the carrier | no |
 | OB-3 / 𝒜_G / D | C | control (K-REM) | N(r_S) finite at r_S > 0; continuum: REMOVED-AT-FIXED-HORIZON at ε > 0 under reading (B), PERSISTS at ε = 0 | Main:572's imported unboundedness [55]; Main:610's exact-arithmetic hypotheses | no |
 
 H-CAL: consistent / UNDETERMINED / OPEN; voided as a load-bearing hypothesis by the K-CAL failure (§2.3).
@@ -454,7 +475,7 @@ net size exp(O(m d⁴ log(2K/ε))) and seeds K log G, G = ⌈2K(m − 1)/ε⌉.
 For the record of the remaining conditions, not as a verdict: rule 2 (CIRCULAR) was checked and does not
 fire (no quantum structure enters a hypothesis of §4; no per-protocol calibration is presented as
 consistent; 𝒜_G results are printed as representations). Rule 3 is not reached (no Q1-ext cell is
-REMOVED). Rule 4's condition holds: the Q1-C frontier, the E2 sequence cell, Q1-ext and the Q2b interior are
+REMOVED). Rule 4's condition holds: the Q1-C frontier, the E2 single-shot value and sequence cell, Q1-ext and the Q2b interior are
 OPEN.
 
 **The table, not the summary line, is the verdict.**
@@ -468,7 +489,9 @@ OPEN.
 - **Q1-C (mathematical).** The r-form frontier off the preparation axis: a diamond-norm optimization over
   qubit instruments (a computation, not authorized).
 - **Q1-C under composition (mathematical, input).** Structure rule (c) for T_R (δ-record F3, open).
-- **Q1-E2 (mathematical).** A statement on post-measurement states under E2's encoding.
+- **Q1-E2 (mathematical).** The exact single-shot value over free preparations, between (2 − √2)/8 and
+  0.1376 (an optimization over preparations and jointly measurable reads); and a statement on
+  post-measurement states under E2's encoding, for sequences.
 - **Q1-ext (mathematical / physical).** C-a(sharp); the extension inputs are not supplied.
 - **Q2b (mathematical).** A generator fooling width-w observers with seed length o(K), from a first-hand
   source or derived here.
