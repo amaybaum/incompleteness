@@ -331,3 +331,85 @@ supplied; IMPORT-flagged as quantum kinematics). REMOVES (summary rule 3) is not
 
 Inputs and standings: N-ceil and N-ceil-dyn [P-rec], conditional on H-obs for the physical observer; Lemma E2
 at its record's status; AOP-INTERFACE-2 at its preserved standing. No input is upgraded.
+
+***
+
+## 4. CK-3: OB-2 (Q2b, Q2-S) and Q-TRANS
+
+### 4.1 Q2a re-stated (plan-time, re-derived in §2.1)
+
+Under D, for every fixed finite carrier with |C| = |C_V|·e^c states and r_P + r_I < 1/2:
+K_max ≤ (log|C| + log(1/(1 − ε)))/log(1/m), m ≤ 1/2 + r_P + r_I. This is linear in c and coincides with the
+existing bound of `papers/Structure.md:1214` (§1).
+
+### 4.2 Q2b, OB-2 under D^w (H-RES-O)
+
+**Upper bound [EA].** For a carrier with bijection φ, K-PAR fails it at K = 2·ord(φ) whenever
+ε < (1 − ρ^{2·ord(φ)})/2, ρ = 2(r_P + r_I) < 1, for every w ≥ 2. ord(φ) is the least common multiple of
+the cycle lengths, which is at most the largest product of positive integers summing to |C|, and that
+product is at most 3^{|C|/3}. Hence, for ε < (1 − ρ)/2,
+
+  K_max(ε, c, w) < 2·3^{|C_V|·e^c/3}  for every w ≥ 2.
+
+No sharper test was established within the budget.
+
+**Lower bound [EA].** Let the hidden sector hold a string s ∈ {0, 1}^K and a counter i ∈ ℤ_K, with
+|C_H| = K·2^K, and let the visible sector be one bit o. Put φ(o, s, i) = (o ⊕ s_i, s, i + 1). This is a
+bijection, since it XORs the visible bit with a function of the hidden state and permutes the counter. With
+the product prior o = 0, s uniform and i = 0, the visible bits after steps 1, …, K are the prefix XORs of s,
+which are independent and fair. So D_K = 0 against the nominal law (q = 1/2, which lies in every E_r), for
+every observer, every w and every ε ≥ 0. Hence
+
+  K_max(ε, c, w) ≥ max{K : K ln 2 + ln K ≤ c}  for every w,
+
+which is linear in c, the same order as the D bound.
+
+**Superlinear lower bound: OPEN.** A reversible carrier implementing a space-bounded pseudorandom generator
+would give K_max growing faster than linearly in c for fixed w and ε: a single bijection can XOR the visible
+bit with G(seed)_i ⊕ G(seed)_{i+1}, as in the construction above, at capacity c = seed length · ln 2 + ln K.
+The seed length that such a generator needs is the content of Nisan (1992), which the plan names. Its text
+was not accessible first-hand during execution (publisher access requires authentication), so it remains
+[L] and supports nothing; secondary descriptions were not used.
+
+**Cell.** Bracket: max{K : K ln 2 + ln K ≤ c} ≤ K_max(ε, c, w) < 2·3^{|C_V|e^c/3} (w ≥ 2,
+ε < (1 − ρ)/2). OPEN between the bounds. First unsupported link: a first-hand source, or a derivation here,
+for a generator fooling width-w observers with seed length o(K) (mathematical).
+
+### 4.3 Q2-S, OB-2 soundness for fixed-basis records
+
+`finite_horizon_equivalence` [K] is stated for each K. Its (D ⇒ Q_fb) witness, `D_imp_Qfb`
+(`OIBridge/Equivalence.lean`:294), builds Q with `Bas = V × R.Hid`, `U = permMatrix R.step.symm`,
+`init = R.init` and `read = Prod.fst`. The structures `RevReal V K` and `QfbReal V K` carry K only as an
+index: no field depends on it (:157, :190). A fixed carrier (Hid, step, init) is therefore a `RevReal V K`
+for every K, and the witness has the same data at every K. So one quantum system of fixed dimension
+d′ = |C_V|·|C_H|, the permutation unitary U_φ with the carrier's initial law in the configuration basis and
+a projective configuration-basis read at every step, reproduces the passive record law exactly at every
+horizon.
+
+**Cell: (S) is uniform for passive fixed-basis records.** Support: [K] at each K, with the K-independence of
+the witness read from the proof term, not from a kernel statement quantified over K. The initial law may
+correlate the visible and hidden coordinates. Interventions (W₂'s adaptive variants) are outside this check.
+
+### 4.4 Q-TRANS (§A.31)
+
+- **(i) Do consistent calibration and complete experiments raise r*_O above its single-shot value for
+  OB-1?** The exact single-shot s-form value is 1/4. Complete experiments do not raise it for a class whose
+  sequence families need not compose, which is T_R's recorded standing (§3.1(b)). Under composition they
+  remove the preparation-only route (r_I ≥ 1/88 needed, any r_P; §3.1(c)). Consistent calibration changes
+  none of these bounds (each holds protocol by protocol). **NEW:** the hidden assumption that sequence
+  witnesses bind a native class is exposed as structure rule (c) (AW-FP-1). The favourable reading was
+  pressure-tested by constructing the non-composing two-state model that attains 1/4 on all of W₁.
+- **(ii) Do the D^w margins of bounded observers differ from the D margins for OB-2?** Under D, K_max is
+  at most linear in c (Q2a). Under D^w the established bracket runs from linear to doubly exponential in c,
+  and whether K_max is superlinear for fixed w is open (§4.2). **BORDERLINE:** the upper bounds differ; the
+  lower bounds do not yet.
+- The Lipschitz statement is not counted.
+
+### 4.5 OB-2 and OB-3 cells
+
+| Obstruction, metric, direction | Content | Label |
+|---|---|---|
+| OB-2, D, (C) | K_max ≤ (log|C| + log(1/(1 − ε)))/log(1/m) for r_P + r_I < 1/2; for 𝒜_G removal at each fixed K with c(K) linear in K (Main:610) | HIDDEN-BY-HORIZON; 𝒜_G: REMOVED-AT-FIXED-HORIZON; both void (D1) |
+| OB-2, D^w, w ≥ 2, (C) | not uniform (K-PAR); bracket of §4.2 | HIDDEN-BY-HORIZON, void (D1); K_max bracket OPEN |
+| OB-2, (S), fixed-basis passive records | uniform, d′ = |C| | decided (§4.3) |
+| OB-3, 𝒜_G, (C) | K-REM content | control; reading (B) of D3 |
