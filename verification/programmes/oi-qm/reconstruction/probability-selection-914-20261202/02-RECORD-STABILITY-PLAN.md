@@ -12,8 +12,8 @@ subsystems; four claim strengths), recorded at #914 comment 7367614223. The robu
 in the same comment is the designated writer's addition, not the owner's. Guiding draft PR: #1736.
 Accountable Issue: #1059 through #1736 (see open question Q-1). Writer: the designated writer of branch
 `research/probability-selection-914-20261202`. Drafting snapshot `D`: `main` at
-`0907679d79ab0dea95e8c17fb87e4632b206ce94`; this branch at `78808c948e08a1f899a6657a4a76b1ba39a20f63`
-(revision r2, answering the independent review of r1 at that commit). Links marked [B] are pinned to `D`.
+`0907679d79ab0dea95e8c17fb87e4632b206ce94`; this branch at `0a3cb835fef297848bf9d7e497689fa9f8f49e0e`
+(revision r3, answering the independent delta review of r2 at that commit). Links marked [B] are pinned to `D`.
 The plan needs one independent non-author acceptance and then separate owner approval before execution.
 Physical measurement sourcing is **NOT PASSED**.
 
@@ -105,23 +105,29 @@ and #1736's C-PRES, a later step must not change an already committed outcome.
   An operation addressed to \(M_{\rm reg}\) with a source other than the dynamics can always overwrite
   it; stability is relative to \(\mathcal O\) (NG-2, §1.5).
 - **Reversal and loss, separated.** For an operation \(O\) at \(t'\), the reversal set is
-  \(\{t\in(t',t'+H]:\ p_t(O4)\ge1-\varepsilon\ \text{and}\ p_t(O)<1-\varepsilon\}\): read times at which the
-  unperturbed record is present and the perturbed one is not. Times at which the unperturbed record is
-  already lost count as loss, never as reversal.
+  \(\{t\in(t',\tau_g(O4)]:\ p_t(O)<1-\varepsilon\}\): read times within the unperturbed record's lifetime at
+  which the perturbed record is absent. Revivals after \(\tau_g(O4)\) are excluded, and so are times at which
+  the unperturbed record is already lost (loss, never reversal). The test is applied only to records with
+  \(\tau_g(O4)>t'+1\). On \(R_0(w_0)\), \(u_{x_s}(1)=0\), so O1 at \(t'=1\) is the identity.
 - **Preservation predicates**, restated on the carriers (DEU's (P), (I), (E) are provenance, §2.3).
   For a commit time \(t_c\) and read time \(t_r\): (P′) \(p_t\ge1-\varepsilon\) at every step
   \(t\in[t_c,t_r]\); (I′) every operation in \((t_c,t_r)\) other than the read has support disjoint from
   \(M_{\rm reg}\) and from the sites coupled to it in that interval; (E′) \(p_{t_r}\ge1-\varepsilon\).
-  Countercontrol CC1′: swap \(M_{\rm reg}\) with a ready ancilla outside the read class at \(t_c+1\) and
-  swap back at \(t_r-1\): (E′) can hold while (P′) fails. CC3′: swap \(M_{\rm reg}\) with a ready ancilla
-  and never swap back: (E′) fails.
+  The ancilla used by the countercontrols is a copy of \(M_{\rm reg}\) on added sites outside the read class
+  that no site reads and that read nothing (\(F=0\), so over \(\mathbb Z/2\) each holds its two-slice content
+  and exchanges the slices each tick); it starts at the ready value. CC1′: \(t_c=1\); swap \(M_{\rm reg}\)
+  with the ancilla after the step to \(t=2\), and swap back immediately before the read at \(t_r=4\).
+  Expected: (P′) fails at \(t=2,3\) (the register holds ready values in both branches, \(p=1/2\)), and (E′)
+  holds with \(p_4=p_2\) (the content is held for an even number of ticks, so the slice order is
+  restored). CC3′: the same swap at \(t=2\) and no swap back. Expected: (E′) fails at \(t_r=4\).
 - **C-PRES-G.** A single predicate: given a readout function \(\rho\) of the state, a commit time
   \(t_c\), a horizon \(H\) and an operation, it fails if, for any admitted initial state,
   \(\rho(\text{state}_t)\ne\rho(\text{state}_{t_c})\) for some \(t\in(t_c,t_c+H]\). On the lattice \(\rho\)
-  is the Bayes decision on \(M_{\rm reg}\) and failure is counted over the counting-law states with
-  tolerance \(\varepsilon\); on the Arm B construction \(\rho\) is deterministic and the tolerance is 0.
+  is the Bayes decision on \(M_{\rm reg}\) and the predicate fails when the fraction of admitted states
+  (both branches, each outside configuration weighted equally under the counting law) whose decision
+  changes exceeds \(\varepsilon\); on the Arm B construction \(\rho\) is deterministic and the tolerance is 0.
 - **Stable to horizon \(H\) at grade \(g\)**: \(\tau_g\ge H\), and C-PRES-G passes for O1 and O2 at every
-  \(t'\in[1,H]\).
+  \(t'\in[2,H]\).
 
 ### 1.4 Four claim strengths, robustness and functional sufficiency
 
@@ -262,15 +268,26 @@ static buffer of the same resource.
   difference at time \(t\) is \(c_t=\varphi^t(\Delta)\), independent of the background. With the outside
   under the counting law, the register marginals are cosets of one subspace \(V_t\) (the span of the free
   coordinates' images on \(M_{\rm reg}\)). Hence \(p_t\in\{1/2,1\}\), and \(p_t=1\) iff
-  \(c_t|_{M}\notin V_t\). Two consequences: (i) every supplied configuration on N-LIN acts only through
-  which coordinates are ready, so on N-LIN any protecting structure is a ready set; (ii) any operation
-  that adds a fixed pattern (independent of the state) leaves every \(p_t\) unchanged.
+  \(c_t|_{M}\notin V_t\). Two consequences, for the register read only: (i) a supplied initial law that
+  fixes some coordinates and leaves the rest under the counting law acts only through which coordinates
+  are fixed, so for the register read on N-LIN such a structure is equivalent to a ready set; (ii) an
+  operation that adds a fixed pattern (independent of the state) leaves every \(p_t\) unchanged. L-LIN
+  says nothing about a different read region, a supplied law that is not uniform on a coset, or a
+  state-dependent operation (O1, O2); those are computed.
 - **N-RND.** The rounded rule \(x(t+1)=\lfloor(\sum_{\rm nn}x(t)+1)/k\rfloor-x(t-1)\bmod q\) on the
   representatives \(0,\dots,q-1\) ([SM l.294]([B]/papers/SM.md#L294)), \(d=1\), \(k=2\), \(q=3\),
   \(L\in\{7,8,9,10\}\), exhaustive over the outside configurations.
-- **N-Q.** Rule Q (\(q=2^{16}\), \(d=3\), background \(c=2^{15}\)), on UNIV-2's W2 line carrier with the
-  additions of K3-b (a source site and the operations of \(\mathcal O\)); the carrier is reused, the
-  script is extended, not unchanged.
+- **N-Q.** Rule Q (\(q=2^{16}\), \(d=3\), background \(c=2^{15}\)) on the rectangular torus
+  \(160\times7\times7\), with UNIV-2's straight line along the first axis at transverse position
+  \((0,0)\) carrying the W2 background `ring_background(phi, off, L=160)` of
+  [`univ2_checks.py`]([B]/verification/programmes/oi-qm/reconstruction/univ-2-20261120/checks/univ2_checks.py)
+  (pattern \(P=(-1,-1,1,1)\) in UNIV-2's integer form, value \(c+y\) in Q) and every off-line site at \(c\).
+  The six neighbours' background parts sum to \(6c\equiv0\bmod3\), and an off-line site with one line
+  neighbour receives \(\lfloor(\pm1+1)/3\rfloor=0\), so the line evolves by UNIV-2's `ring_step`
+  while nothing else is disturbed. \(H_{\rm long}=4\cdot160=640\). A run is valid while every value
+  differing from \(c\) lies at transverse distance at most 2 from the line (the torus wraps at 3);
+  the first violation stops the cell L6 (UNIV-2's box-margin rule). The carrier and UNIV-2's functions
+  are reused; the source site and the operations of \(\mathcal O\) are additions.
 
 **P-ABS (absorption rule).** For N-RND and N-Q, the ready value \(r\) is the carrier's background (0 for
 N-RND, \(c=2^{15}\) for N-Q) and the copy amplitude \(a\) is the smallest value for which the copy
@@ -284,7 +301,9 @@ with background 0.
 The plan-time values below were computed with
 [`recstab_plantime.py`](recstab_plantime.py) (standard library, integers and `fractions.Fraction`), run
 from this directory as `python3 recstab_plantime.py`; stdout SHA-256
-`3fa8e0e9340f0f9965259bd55bed7d68f2c3eb426c5c06586724c8aa477995ea`, two runs byte-identical, about 10 s. They reproduce the independent reviewer's figures where the definitions coincide. They are
+`201e5715aae74dd6b6b77bc857ae9ae285b66b4c74d5a0a9db8c8be6fbe5d62c`, two runs byte-identical, about 30 s.
+The script's first block re-derives the reviewer's figures for the read region of revision r1 (which
+included the source); it is a cross-check only and enters no table. They reproduce the independent reviewer's figures where the definitions coincide. They are
 plan-time measurements that fix what remains open; they are not verdicts, which print only at execution
 over green controls.
 
@@ -293,21 +312,26 @@ over green controls.
 | Quantity | Value |
 | --- | --- |
 | \(T_{\rm rec}\), N-LIN | \(d=2\): 8, 2046, 24, 16 (\(L=8,11,12,16\)); \(d=3\): 4, 30, 12, 8 (\(L=4,5,6,8\)) |
-| r1 read region (source included), \(w=1\), \(\tau_0\) | N-LIN 2 on every carrier except \(d=3\), \(L=4\) (\(\ge4L\)); N-RND \(L=5,6,7\) at \(\varepsilon=0,1/16,1/8,1/4\): (2,4,4,20), (2,2,4,24), (2,2,4,4). This r1 definition did not separate record from source and is withdrawn. |
 | Register, all-ready carrier: first \(t\) with \(c_t|_M=0\) (\(t_0\)) | \(d=2\): 7, 21, 11, 15; \(d=3\): 3, 9, 5, 7 |
 | Register, N-LIN, \(\tau\) (exact = robust, L-LIN) at \(w=0,1\) | 0 on every carrier |
 | Register, N-LIN, \(\tau\) at \(w=2,3\) | 2 on every carrier |
 | Register, N-LIN, \(\tau\) at \(w=4\) | \(d=2\): 6, 4, 4, 4; \(d=3\): 2, 8, 4, 6 |
 | Register, N-LIN, first revival after loss, \(w=2\) | \(d=2\): 9, none \(\le44\), 25, 17; \(d=3\): 5, 16, 13, 9 |
 | Register, \(p_{T_{\rm rec}}\) at \(w=2\) | 1/2 on every carrier with \(T_{\rm rec}\le200\) |
-| Register, N-RND, \(\tau\) at \(\varepsilon=0,1/16,1/8,1/4\) | \(L=7\), \(w=1\): (0,0,0,4); \(w=2\): (2,4,4,4) at \(L=7,8,9\); \(w=3\): (2,2,2,2), (2,2,2,4), (2,4,4,4), (2,4,4,4) at \(L=7,8,9,10\) |
+| Radius-2 Bayes read (source excluded) vs register, N-LIN, \(w=2,3,4\) | equal \(\tau\) on every grid carrier; \(p_t\) differs only after loss (first differing ticks \(\ge6\)) |
+| O1 reversal sets, N-LIN, \(w=2\), \(t'=1..8\) (\(d=2\), \(L=8\); \(d=3\), \(L=5\)) | unrestricted: non-empty at \(t'=3\) (\(\{9,17,25\}\), \(d=2\)) and at \(t'=2,3,6,7,8\) (\(\{16\}\), \(d=3\)), all after loss; restricted to \(t\le\tau(O4)=2\): empty, and the test is not applicable (\(\tau(O4)\not>t'+1\) for \(t'\ge2\)) |
+| Directed-register mutant (\(F_{x_s}=0\), register reads only \(x_s\), source in both slices), \(d=2\) | \(t_0=4\) at \(L=8,11,12\); O1 restricted reversal set at \(L=8\): \(\{3\}\) at \(t'=2\) (\(\tau(O4)=3\)), empty at every other \(t'\le8\) |
+| C-DIST merging mutant (source's current slice set ready before the first step), \(d=2\), \(L=4,8\) | full-state difference on 0 sites (native: 1), distance 0 |
+| N-RND two-site mover (previous slice 1 at \(i\), current slice 1 at \(i+1\)), all-ready ring \(L=12\) | translates by \(+1\) per tick, support 1 in the current slice, \(t=1..6\); \(k\in\{1,2,3\}\) copies at spacing 3 translate intact for 8 ticks (spacing 2 does not) |
+| Register, N-RND, \(\tau\) at \(\varepsilon=0,1/16,1/8,1/4\) | \(L=7\), \(w=1\): (0,0,0,4); \(w=2\): (2,4,4,4) at \(L=7,8,9,10\); \(w=3\): (2,2,2,2), (2,2,2,4), (2,4,4,4), (2,4,4,4) at \(L=7,8,9,10\) |
 
 What these settle, for the native class (native update, R0 at \(w_0=2\), register read):
 
 - **No native cell reaches \(H_{\rm long}\).** For every \(w\), \(V_t\supseteq\{0\}\) gives \(\tau\le t_0-1\), and
   \(t_0-1<4L\) on every N-LIN carrier; the all-ready carrier attains \(t_0-1\). On N-RND, \(\tau\le4<4L\) at
-  \(w_0\). STABLE-NATIVE and, on N-LIN, STABLE-WITH-SUPPLIED-INPUT are excluded on the grid by these
-  exact values (L-LIN (i) makes every N-LIN supplied structure a ready set).
+  \(w_0\). STABLE-NATIVE is excluded on the grid by these exact values. On N-LIN, a supplied initial law of
+  the L-LIN (i) kind with the register read is excluded as well; other supplied structures on N-LIN are
+  not covered by L-LIN and are not in the closed candidate list.
 - **Every native cell at \(w_0\) meets \(H_{\rm read}\)**: \(\tau=2\) (N-LIN), \(\tau=2\) exact and \(4\) robust
   (N-RND). Copy and retention to a readback are realized (strength (1); (2) for the copy step given R0).
 - **Recurrence (K1) protects nothing on this grid.** \(T_{\rm rec}\le4L\) on six of eight N-LIN carriers,
@@ -318,10 +342,14 @@ What remains open, and what the execution still discriminates:
 
 - whether \(t_0(L,d)\) follows the closed form suggested by the eight values, \(t_0=L-1\) for even \(L\) and
   \(2L-1\) for odd \(L\) (K5), and whether a class-wide proof exists;
-- stability of the realized two-to-four-tick records against O1 and O2 (C-PRES-G, K4);
+- C-PRES-G for O1 and O2 on the realized records;
 - whether any nonlinear structure (N-RND flux, N-Q glider) gives a lifetime above the static buffer of
   the same resource (K3), which is the only route left to STABLE-WITH-SUPPLIED-INPUT;
-- K2's supplied majority-read ablation.
+- K2 on N-RND (on N-LIN the radius-2 Bayes read, which bounds any read of that region including the
+  majority read, gives the register's \(\tau\) on every grid carrier);
+- whether O1 and O2 reverse any record that outlives \(t'+1\): on N-LIN at \(w_0\) the test is not
+  applicable (\(\tau=2\)), so K4 runs on the records with longer lifetimes (N-LIN \(w=4\), N-RND robust
+  \(\tau=4\), and any K3 record).
 
 ### 3.4 Candidates (closed list)
 
@@ -338,9 +366,11 @@ beyond it is supplied and is matched by the static-buffer control SB (§5.1).
 - *Hypothesis H-K1, falsifiable.* On carriers with \(T_{\rm rec}>4L\), \(p_t=1/2\) for every
   \(t\in(\tau+1,4L]\).
 - *Plan-time status.* H-K1 is false at \(d=3\), \(L=5\) (revival at 16, \(w=2\); at 5, \(w=3\)) and holds at
-  \(d=2\), \(L=11\) for \(w\le4\). Its countercontrol is that refuting carrier. With the recurrence bound,
-  K1 is decided at plan time: not a protection mechanism on this class. Execution re-derives the two
-  carriers' series and adds nothing else.
+  \(d=2\), \(L=11\) for \(w\le4\). Its countercontrol is that refuting carrier. K1 protects nothing on
+  this class for a reason independent of revivals: the loss bound \(\tau\le t_0-1<4L\) (K5's proved part)
+  holds on every grid carrier, including \(d=2\), \(L=11\), where \(T_{\rm rec}=2046\); a long recurrence
+  time does not lengthen the record's lifetime. Execution re-derives the two carriers' series and adds
+  nothing else.
 - *Controls.* C-REV, C-DIST, C-ARROW, C-REC.
 - *Prediction beyond Arm B.* None remains after the plan-time refutation.
 
@@ -351,40 +381,48 @@ beyond it is supplied and is matched by the static-buffer control SB (§5.1).
   (plan-time \(\tau\) above). A majority read over fragments beyond radius 1 is supplied and runs only as an
   ablation, matched by SB.
 - *Controls.* C-REV, C-DIST, C-PRES-G (O1, O2), (P′)/(I′) for O3.
-- *Prediction beyond Arm B.* For the supplied radius-2 majority read, a gain over SB exists only if the
-  fragments' noise invasions are not simultaneous; on N-LIN, L-LIN implies the gain is zero (the
-  register's union decides), so a nonzero N-LIN gain would refute L-LIN's implementation.
+- *Plan-time value.* On N-LIN the radius-2 Bayes read (source excluded) has the register's \(\tau\) on every
+  grid carrier at \(w=2,3,4\) (§3.3). The Bayes value bounds every read of the same region, so the
+  majority read gains nothing in \(\tau\) on N-LIN. K2 executes on N-RND only.
+- *Prediction beyond Arm B.* On N-RND, a gain of the radius-2 read over the register exists only if the
+  fragments' noise invasions are not simultaneous. The measured gain in \(\tau\) at \(\varepsilon_r\) is
+  reported for the Bayes and the majority read, with SB beside it.
 - *Scope.* Strength (1).
 
-**K3. Dynamically maintained nonequilibrium structure.** Runs on the nonlinear carriers only: by L-LIN (i)
-a structure on N-LIN is a ready set, and its lifetime is bounded by the all-ready value \(t_0-1\).
+**K3. Dynamically maintained nonequilibrium structure.** Runs on the nonlinear carriers only. On N-LIN a
+supplied initial law of the L-LIN (i) kind is a ready set and its lifetime is bounded by the all-ready
+value \(t_0-1\); other supplied structures on N-LIN are outside this plan's list.
 - *K3-a, stock-fed region (N-RND).* Property: a ready stock adjacent to the register supplies quiet
   material carried toward the register by a moving pattern, so that the register stays quiet longer than
-  a static buffer of the same size. Geometry: ring \(L\in\{9,10\}\), \(R_0(w_0)\) around \(x_s\), a stock
-  segment of length \(W_s\in\{1,2,3\}\) immediately to the left of \(R_0\), the counting law elsewhere (the
-  sink is the counting-law segment to the right). The update is \(R\)-symmetric and has no preferred
-  direction, so the flux direction is fixed by the stock's initial two-slice data: the stock holds the
-  lexicographically smallest nonconstant two-slice pattern of period at most \(W_s\) that, on the
-  all-ready ring, translates toward \(x_s\) at a constant velocity. If no such pattern exists for a
-  \((L,W_s)\), that cell stops INCONCLUSIVE. Ablation: \(W_s=0\). SB control: a static ready ball with
-  the same number of ready site-slices. The linear stock-lifetime law needs at least the three lengths and
-  the ablation.
+  a static buffer of the same size. Geometry: ring of length \(L=9+W_s\), \(R_0(w_0)\) (five sites)
+  around \(x_s\), a stock segment of \(W_s=3k\) sites, \(k\in\{1,2,3\}\), immediately to the left of
+  \(R_0\), and four counting-law sites (both slices, \(3^8\) outside states per branch) closing the ring.
+  The update is \(R\)-symmetric and has no preferred direction, so the flux direction is fixed by the
+  stock's initial two-slice data: with the stock's sites numbered \(0,\dots,W_s-1\) from the left, the
+  stock holds \(k\) copies of the two-site mover, previous slice 1 at sites \(3m\) and current slice 1 at
+  sites \(3m+1\), \(m=0,\dots,k-1\), every other stock value at 0. On the all-ready ring this pattern
+  translates by \(+1\) per tick, toward \(x_s\), intact (§3.3); the pattern, and so the flux, grows with
+  \(W_s\). Ablation and SB coincide: the same \(L\) with every stock value at 0, a static ready segment on the
+  same sites holding at least as many ready site-slices as the stock. A further reference cell is \(W_s=0\) at \(L=9\).
+  *Hypothesis H-K3a.* \(\tau>\tau_{\rm SB}\) at every \(W_s\), and \(\tau\) strictly increasing in \(W_s\).
 - *K3-b, glider record (N-Q).* Property: a coherent moving structure carries the record through a quiet
   medium. The source site \(x_s\), holding \(c+2s\) (P-ABS), is placed adjacent to the W2 line so that the
   native update reads it into the glider as the glider passes; no value is set inside the glider. The
   record is the branch difference of the glider's support; the read region follows the glider at its
-  measured velocity (supplied path). Class (Q-3, the reviewer's recommendation adopted): all four time
-  phases of the W2 background and the glider launch offsets \(o\in\{1,5,9,13\}\) of the H-Bell record,
-  each with \(x_s\) at the first site the glider passes, enumerated. Ablation: no line (the countercontrol
-  of §5.2). SB control: a static ready ball of the same size as the line segment traversed.
+  measured velocity (supplied path). Class: \(x_s\) at line position 80, transverse position \((1,0)\);
+  every background phase \(\varphi\in\{0,1,2,3\}\) of `ring_background(phi, off, L=160)` with `off=0`,
+  and, for each phase, every line position \(k\in[60,79]\) whose pair \((k,k+1)\) holds \((+1,+1)\) and
+  whose flip to \((-1,-1)\) passes UNIV-2's `glider` test with direction \(+1\) and \((p,s)=(6,2)\). Each
+  member is enumerated; the members excluded by the glider test are counted and printed. Ablation: no
+  line (the countercontrol of §5.2). SB control: a static ready ball of the same size as the line segment
+  traversed.
 - *Native / supplied.* Supplied: the stock and its pattern (K3-a); the W2 background, the line and the read
   path (K3-b).
 - *New premise?* None. A sustained exchange with an external low-entropy stock would be a new hypothesis;
   it is listed as H-STOCK in §7 for the owner and is not part of this plan's execution.
 - *Controls.* C-REV and C-PERM on the global map, C-DIST, C-PRES-G, SB, and #1736's C-PRES framing.
-- *Prediction beyond Arm B.* K3-a: \(\tau\) grows linearly in \(W_s\) with slope 1 per stock site per
-  velocity unit, and exceeds SB. K3-b: \(\tau\) equals the glider's quiet path length on every member of the
-  class.
+- *Prediction beyond Arm B.* K3-a: H-K3a. K3-b: \(\tau\) equals the glider's quiet path length on every
+  member of the class.
 - *Scope.* At best STABLE-WITH-SUPPLIED-INPUT, strength (1).
 
 **K4. Dilution with native coarse-graining.**
@@ -392,17 +430,18 @@ a structure on N-LIN is a ready set, and its lifetime is bounded by the all-read
   from the register by that operation while the unperturbed record is present.
 - *Native.* Throughout; no premise added. By L-LIN (ii) only state-dependent operations can act, so O1 and
   O2 are the test operations.
-- *Hypothesis H-K4.* For O1 at every \(t'\ge2\) (when the record has left the register's copy step), the
-  reversal set (§1.3) is empty on every carrier.
+- *Hypothesis H-K4.* For O1 and O2 at every \(t'\ge2\), the restricted reversal set (§1.3) is empty on every
+  record with \(\tau_g(O4)>t'+1\). On N-LIN at \(w_0\) no record qualifies (\(\tau=2\), §3.3), so the native
+  values there are not evidence either way; K4 runs on N-LIN at \(w=4\) (\(\tau=4,6,8\) by carrier), on
+  N-RND at \(w_0\) at the robust grades (\(\tau=4\)), and on every K3 record.
 - *Countercontrol.* A directed-register mutant of posit (xiii)'s second-order form: the register sites read
-  only \(x_s\) (\(F_o=u_{x_s}\)), \(x_s\) reads nothing (\(F_{x_s}=0\)), and the bulk reads the register as in
-  N-LIN. The trace still spreads into the bulk, but the register record is a function of
-  \(\{x_s\}\cup M_{\rm reg}\), and O1 at a suitable parity removes it. CK-1 must find a non-empty reversal
+  only \(x_s\) (\(F_o=u_{x_s}\)), \(x_s\) reads nothing (\(F_{x_s}=0\)) and holds \(s\) in both slices, and the
+  bulk reads the register as in N-LIN. Plan time (§3.3, \(d=2\), \(L=8\), \(w_0\)): \(\tau(O4)=3\) and O1 at
+  \(t'=2\) gives the restricted reversal set \(\{3\}\). CK-1 must reproduce a non-empty restricted reversal
   set there; otherwise K4 is INCONCLUSIVE.
 - *Controls.* C-PRES-G (O1, O2), C-CONE, C-DIST.
-- *Prediction beyond Arm B.* The reversal set is empty for \(t'\ge2\) and non-empty only at \(t'=1\). This
-  states as a dynamical criterion what H-BACK violated: the Arm B reversal acted on an undiluted local
-  threshold.
+- *Prediction beyond Arm B.* H-K4 on the qualifying records. This states as a dynamical criterion what
+  H-BACK violated: the Arm B reversal acted on an undiluted local threshold.
 - *Scope.* Strength (1).
 
 **K5. Linear-rule obstruction.**
@@ -412,8 +451,11 @@ a structure on N-LIN is a ready set, and its lifetime is bounded by the all-read
 - *Proved part (plan time).* \(\tau\le t_0(L,d)-1\) for every \(w\) (from \(V_t\supseteq\{0\}\)); with the
   computed \(t_0\), BOUNDED on every grid carrier.
 - *Falsifiable part.* Conjecture C-K5: \(t_0=L-1\) for even \(L\) and \(t_0=2L-1\) for odd \(L\), at \(d=2,3\).
-  Hold-out carriers fixed now: \(d=2\), \(L\in\{9,10,13,14\}\); \(d=3\), \(L=7\). It fails if any hold-out value
-  differs. A paper proof is attempted only if all hold-outs agree.
+  Hold-out carriers fixed now: \(d=2\), \(L\in\{9,10,13,14\}\); \(d=3\), \(L=7\). Their values are not computed
+  before this plan is accepted. It fails if any hold-out value differs. A paper proof is attempted only if
+  all hold-outs agree.
+- *Countercontrol.* The directed-register mutant of K4: \(t_0=4\) at \(d=2\), \(L=8,11,12\) (§3.3), against the
+  closed-form values 7, 21, 11. The C-K5 comparison routine must report failure on it.
 - *Controls.* C-REV, C-DIST, C-CONE; L-LIN checked against exhaustive enumeration on \(d=2\), \(L=3\),
   \(w=1\) (\(2^8\) outside states per branch) and \(d=2\), \(L=4\), \(w=2\) (\(2^6\)).
 - *Prediction.* C-K5 itself, on the hold-outs.
@@ -440,16 +482,16 @@ Script `recstab.py` (standard library, integers and `fractions.Fraction`), writt
 imports `recstab_plantime.py`'s functions for the re-derived plan-time cells and `probsel.py` unmodified
 for the Arm B case. Each checkpoint commits its output before the next runs. Runtime cap per checkpoint:
 10 minutes locally; beyond that the unit stops and publishes a CI plan (§A.40). The largest exhaustive
-spaces are \(3^{10}\) outside states per branch (K3-a at \(L=10\), \(W_s=0\): five counting-law sites) and
-\(2^{8}\) for the L-LIN validation; the plan-time script, whose largest N-RND space is \(3^{8}\), ran in
-about 10 s.
+spaces are \(3^{10}\) outside states per branch (the N-RND register cells at \(L=10\), \(w=2\)), \(3^8\) for
+K3-a and \(2^{8}\) for the L-LIN validation; the plan-time script, whose largest N-RND space is \(3^{10}\),
+ran in about 30 s.
 
 ### 5.1 Controls (CK-1, before any candidate cell)
 
 | ID | Required behaviour | Mutant on which it must fail |
 | --- | --- | --- |
-| C-REV | Every step and every operation of \(\mathcal O\) bijective on the full two-slice state (with stock and sink in K3-a), exhaustive on the smallest carrier of each family | a reset mutant: one site set to the ready value each tick |
-| C-DIST | Full-state branch distance constant in \(t\) | the reset mutant with the reset site at graph distance 1 from \(x_s\), inside the difference's cone from \(t=1\) |
+| C-REV | Every step and every operation of \(\mathcal O\) bijective on the full two-slice state (with the stock in K3-a), exhaustive on the smallest carrier of each family | a reset mutant: one site set to the ready value each tick |
+| C-DIST | Full-state branch distance constant in \(t\) | the merging mutant: the source's current slice set to the ready value before the first step, so the branches coincide (plan time, \(d=2\), \(L=4,8\): distance 1 to 0) |
 | C-ARROW | \(R\varphi R=\varphi^{-1}\) on every state of the smallest carrier | \(x(t+1)=Ax(t)-Bx(t-1)\) with \(B=2I\) over \(\mathbb Z/3\), bijective with \(R\varphi R\ne\varphi^{-1}\) (§8: fails on 100 of 100 random states) |
 | C-REC | \(T_{\rm rec}\) by two methods (impulse return in both slices using translation invariance; return of every basis vector on the smallest carrier) agree | — (agreement is the control) |
 | C-CONE | No dependence beyond graph distance \(t\) after \(t\) steps | a mutant adding a next-nearest coupling |
@@ -461,7 +503,9 @@ about 10 s.
 | GC | Label generator calibration: one synthetic measurement tuple per label L1–L6, and one meeting none of L1–L5, each must output its label | any label not produced |
 
 **C-PRES-G on Arm B.** The construction is #1736 Arm B at setting S6, \(h=(0,0,0)\), run by `probsel.py`
-unmodified. The operation is O4: no operation is added; the reopened-edge firing belongs to H-BACK's own
+unmodified. Importing it commits its targets (`targets_committed` set at module level); `recstab.py`
+asserts that flag before the first call and calls only `slot`. The occupancy at each tick is rebuilt
+from the pulse log `slot` returns (capture moves the token into the port's store, reverse returns it). The operation is O4: no operation is added; the reopened-edge firing belongs to H-BACK's own
 dynamics within the slot. The readout \(\rho\) is the store occupancy (which port holds the token). The
 commit time is the tick at which the capture occurs (tick 1). The horizon is the rest of the slot (ticks
 2–4). The same predicate function evaluates this case and the lattice cells. Expected: failure, since the
@@ -475,11 +519,15 @@ A failed control voids every verdict of the cells it governs.
 | Order | Check | Failure condition | Label on failure | Countercontrol |
 | --- | --- | --- | --- | --- |
 | 1 | K1: re-derive \(d=2\), \(L=11\) and \(d=3\), \(L=5\) series | H-K1 violated on either | L5 (BOUNDED, recurrence bound and plan-time values) | \(d=3\), \(L=5\) (plan-time revival at 16) |
-| 2 | K5: C-K5 on the hold-outs | a hold-out \(t_0\) differs from the closed form | L5 on the grid; class-wide L6 | the decoupled-site mutant (a register site with zero coupling): \(t_0\) infinite, must break C-K5 |
-| 3 | K4: reversal sets for O1 and O2, \(t'\in[1,4L]\), on N-LIN and N-RND | a non-empty reversal set at some \(t'\ge2\) | the cell's lifetime label with C-PRES-G failed: L6 if \(\tau\ge H_{\rm read}\) is otherwise met, never L3/L4 | the directed-register mutant |
-| 4 | K2: supplied radius-2 majority read vs SB | gain over SB zero or negative | L5/L6 by the lifetime rule; the ablation shows the supplied read is not load-bearing | the bare register at \(w=1\) (\(\tau=0\)) |
-| 5 | K3-a on N-RND, \(W_s\in\{0,1,2,3\}\) | \(\tau\) not above SB, or not increasing in \(W_s\), or C-REV fails with stock and sink | L5 if a bound is proved, else L6 | \(W_s=0\) |
+| 2 | K5: C-K5 on the hold-outs | a hold-out \(t_0\) differs from the closed form | L5 on the grid; class-wide L6 | the directed-register mutant (\(t_0=4\)) |
+| 3 | K4: restricted reversal sets for O1 and O2, \(t'\in[2,4L]\), on the qualifying records (N-LIN \(w=4\), N-RND \(w_0\), K3) | a non-empty restricted reversal set | the cell's lifetime label with C-PRES-G failed: L6 if \(\tau\ge H_{\rm read}\) is otherwise met, never L3/L4 | the directed-register mutant (\(\{3\}\) at \(t'=2\)) |
+| 4 | K2 on N-RND: radius-2 Bayes and majority reads vs the register and SB | gain over SB zero or negative | L5/L6 by the lifetime rule; the ablation shows the supplied read is not load-bearing | the bare register at \(w=1\) (\(\tau=0\)) |
+| 5 | K3-a on N-RND, \(W_s\in\{3,6,9\}\), with SB and \(W_s=0\) | H-K3a fails, or C-REV fails with stock and sink | L5 if a bound is proved, else L6 | the SB cell (stock values at 0) |
 | 6 | K3-b on N-Q over the enumerated class | glider record lost or changed before \(H\) on some class member, or O2 at distance 3 changes it | L5/L6 by the lifetime rule | the W2 background with the line removed |
+
+**Execution list.** Only these run: CK-0; the controls of §5.1 at CK-1; the six checks above, with K1
+re-deriving two series and K2 restricted to N-RND. The other plan-time values of §3.3 are re-derived once
+at CK-0 through the stdout hash and are not recomputed per cell.
 
 Every favourable cell receives the §A.31 skeptical pass: it is re-derived by a second method (exhaustive
 enumeration on the smallest carrier, or a paper derivation) before its label prints.
@@ -499,6 +547,9 @@ enumeration on the smallest carrier, or a paper derivation) before its label pri
 | Absorption hazard checked | P-ABS at CK-1 |
 | Revivals excluded from \(\tau_g\) | CK-0 unit test on a synthetic \(p_t\) series with a revival |
 | Supplied resource matched | SB printed beside every supplied cell |
+| Reversal set restricted to \((t',\tau_g(O4)]\) and applied only when \(\tau_g(O4)>t'+1\) | CK-0 unit test on synthetic series (one qualifying, one not); the directed-register mutant at CK-1 |
+| `probsel.py` unmodified and its targets committed before the first call | CK-1: blob hash of `probsel.py` compared with this branch's; `targets_committed` asserted |
+| C-K5 hold-outs not computed before acceptance | CK-0 prints the hold-out list from this plan; no hold-out value appears in any earlier commit |
 
 ## 6. Outcome classification (preregistered rule)
 
@@ -520,6 +571,10 @@ grades; L6 holds exactly when none of L1–L5 does.
 
 Every label is printed with: the gain \(\tau-\tau_{\rm SB}\) for supplied cells; the C-PRES-G outcome; the
 functional-sufficiency booleans (§1.4); and the plan-time values it re-derives.
+
+**Reachability of L2.** Every native cell at \(w_0\) meets \(H_{\rm read}\) (§3.3). For K1, K2, K4 and K5 the class contains such a cell, so L2 cannot hold for them; for K3 it would need a
+class-wide proof, which this plan does not attempt. In this execution L2 is reached only by GC's
+synthetic tuple; it stays in the rule so that the rule is complete.
 
 **Expected readings from plan-time values, stated so that they cannot be mistaken for open results.** On
 N-LIN the native cells meet the L5 condition (bound \(t_0-1<4L\), proved per carrier). On N-RND the native
@@ -577,13 +632,18 @@ Cheap arithmetic, run with throwaway scripts unless marked as `recstab_plantime.
   absorbed, \(a=2\) admitted; \(d=1\), \(k=2\), \(q=3\), background 0: \(a=1\) admitted.
 - **Chiral write**, \(d=1\): previous slice \(\delta_i\), current \(\delta_{i+1}\) gives
   \(x(t+1)=\delta_i+\delta_{i+2}-\delta_i=\delta_{i+2}\), a mover of support 1.
-- **Plan-time table of §3.3** (`recstab_plantime.py`).
+- **Plan-time table of §3.3** (`recstab_plantime.py`), including the r3 rows: the radius-2 read, the O1
+  reversal sets restricted and unrestricted, the directed-register mutant (\(t_0=4\); \(\{3\}\) at \(t'=2\)),
+  the merging mutant (distance 0), and the N-RND mover. The stacked-mover check (spacing 3 intact,
+  spacing 2 not) was a throwaway script.
+- **N-Q carrier**: an off-line site with one line neighbour at \(c\pm1\) and five at \(c\) receives
+  \(\lfloor(6c\pm1+1)/3\rfloor-c=0\) relative to \(c\) (arithmetic above), so the line is closed.
 
 | Item | Check |
 | --- | --- |
-| 1. Test sensitivity | Each open check has a construction on which it fails, distinct from the grid: H-K1 fails on \(d=3\), \(L=5\) (already), C-K5 on the decoupled-site mutant, H-K4 on the directed-register mutant (CK-1 must confirm a non-empty reversal set, else K4 is L6), K2's gain on the bare \(w=1\) register, K3-a on \(W_s=0\), K3-b on the line-removed background. Controls: C-ARROW now uses \(B=2I\), which fails (§8); C-DIST's reset site lies inside the difference's cone; C-PRES-G fails on the Arm B witness with its operation, readout, commit time and horizon fixed (§5.1). |
-| 2. Discriminability | The labels separate no record (L2), a proved finite lifetime (L5), persistence from the dynamics alone (L3), persistence that needs a load-bearing ingredient and beats the same-resource static buffer (L4), and undecided (L6). SB separates a mechanism from a larger buffer. Each label states its claim strength. Plan-time values show that L3 is excluded on the grid and L4 is excluded on N-LIN; the open discrimination is between L4, L5 and L6 for the nonlinear candidates, and between pass and fail of C-PRES-G for the realized records. |
-| 3. Non-predetermination | Labels are numbered and are not first-match (#1738); GC checks reachability. Each condition is evaluated at one \(\varepsilon\), and disagreement across \(\varepsilon\) gives L6, never L1. The read is the Bayes value. The record register excludes the source, so the copying step no longer forces \(p_1=1\). \(R_0\) is fixed by the ready-condition criterion (\(w_0=2\)), not by outcome. The counting-law case is a computed cell (\(\tau=0\) at \(w=0,1\)), not a calibration forced by definition. \(H_{\rm long}\) does not depend on \(T_{\rm rec}\). K1's and K5's identity-type clauses are removed; their remaining content (H-K1, C-K5) can fail, and H-K1 has failed. Plan-time values that already decide cells are reported as such in §3.3 and §6, and the open cells are listed. The background value for N-Q is UNIV-2's and the class enumerates its phases and offsets; the amplitude follows P-ABS (#1734). |
-| 4. Satisfiability | The copy contact exists and its ready condition holds on \(R_0(w_0)\) (\(p_1=1\) on every carrier at \(w=2\)); P-ABS has an admitted amplitude on every family; every control's expected answer holds by the algebra of §8 (bijectivity, \(R\varphi R=\varphi^{-1}\), cone of radius \(t\)) or by an established witness (Arm B); every exhaustive space is at most \(3^{10}\) per branch and within the cap; K3-a's mover may not exist, in which case the cell stops L6 by rule. L3 is reachable in the rule (GC) and excluded on the grid by plan-time values; L4 is reachable only on the nonlinear carriers. |
+| 1. Test sensitivity | Each open check has a construction on which it fails, distinct from the grid, with the failure computed at plan time where it is cheap: H-K1 fails on \(d=3\), \(L=5\); C-K5 on the directed-register mutant (\(t_0=4\) against 7, 21, 11); H-K4 on the same mutant (restricted reversal set \(\{3\}\) at \(t'=2\), with \(\tau(O4)=3>t'+1\)); K2's gain on the bare \(w=1\) register; H-K3a on the SB cell; K3-b on the line-removed background. Controls: C-ARROW uses \(B=2I\) (fails on 100 of 100 states); C-DIST's merging mutant brings the distance from 1 to 0; C-PRES-G fails on the Arm B witness with its operation, readout (rebuilt from the pulse log), commit time and horizon fixed, and its lattice tolerance is a stated fraction of states; CC1′ and CC3′ are fixed constructions with stated expected failures. K4's native values at \(w_0\) are recognized as not applicable rather than counted as passes. |
+| 2. Discriminability | The labels separate no record (L2), a proved finite lifetime (L5), persistence from the dynamics alone (L3), persistence that needs a load-bearing ingredient and beats the same-resource static buffer (L4), and undecided (L6). SB separates a mechanism from a larger buffer. Each label states its claim strength. Plan-time values show that L3 is excluded on the grid, and that L4 is excluded on N-LIN for L-LIN (i) structures with the register read; L2 is reachable only synthetically (§6). The open discrimination is between L4, L5 and L6 for the nonlinear candidates, and between pass and fail of C-PRES-G and H-K4 on the qualifying records. K2 on N-LIN is settled at plan time (no gain) and is not re-executed. |
+| 3. Non-predetermination | Labels are numbered and are not first-match (#1738); GC checks reachability. Each condition is evaluated at one \(\varepsilon\), and disagreement across \(\varepsilon\) gives L6, never L1. The read is the Bayes value. The record register excludes the source, so the copying step does not force \(p_1=1\). \(R_0\) is fixed by the ready-condition criterion (\(w_0=2\)), not by outcome. The counting-law case is a computed cell (\(\tau=0\) at \(w=0,1\)), not a calibration forced by definition. \(H_{\rm long}\) does not depend on \(T_{\rm rec}\). K1's and K5's identity-type clauses are removed; their remaining content (H-K1, C-K5) can fail, and H-K1 has failed. Plan-time values that already decide cells are reported as such in §3.3 and §6, and the execution list (§5.2) names only the open checks. The C-K5 hold-out values are not computed before acceptance. K3-a's stock pattern is fixed by a stated rule that differs across \(W_s\), and K3-b's class is fixed operationally (phases, launch positions, UNIV-2's glider test) without reference to any other unit's offsets. The background value for N-Q is UNIV-2's; the amplitude follows P-ABS (#1734). |
+| 4. Satisfiability | The copy contact exists and its ready condition holds on \(R_0(w_0)\) (\(p_1=1\) on every carrier at \(w=2\)); P-ABS has an admitted amplitude on every family; every control's expected answer holds by the algebra of §8 (bijectivity, \(R\varphi R=\varphi^{-1}\), cone of radius \(t\)) or by an established witness (Arm B); every exhaustive space is at most \(3^{10}\) per branch and within the cap; K3-a's mover exists and translates intact on the all-ready ring (§3.3); N-Q's line is closed under rule Q, and a K3-b member whose disturbance reaches transverse distance 3 stops L6 by rule. L3 is reachable in the rule (GC) and excluded on the grid by plan-time values; L4 is reachable only on the nonlinear carriers. |
 
 Physical measurement sourcing remains **NOT PASSED**.

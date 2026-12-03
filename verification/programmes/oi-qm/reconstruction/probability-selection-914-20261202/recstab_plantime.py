@@ -108,6 +108,109 @@ def first_zero_noisefree(L, d, H, reg="sphere"):
     s = lin_series(L, d, 0, H, reg=reg, allready=True)
     return next((t for t in range(1, H + 1) if s[t] == Fr(1, 2)), None)
 
+# ---- r3 additions: bit-parallel GF(2) engine for mutants, O1 and read regions ----
+# Every site value is an int: bit 0 is the branch difference (s), bit j>=1 is free coordinate j.
+def lin_engine(L, d, w, H, reads, F=None, src_both=False, o1_at=None, reset_src=False):
+    """Return {name: [p_t for t=0..H]} for read regions `reads` (name -> list of site indices)."""
+    sites, idx, nb = torus(L, d); N = len(sites); o = sites[0]
+    Fn = F if F is not None else nb
+    ready = set(i for i, s in enumerate(sites) if dist(s, o, L) <= w)
+    P = [0]*N; C = [0]*N; j = 1
+    for i in range(N):
+        if i not in ready:
+            P[i] = 1 << j; C[i] = 1 << (j + 1); j += 2
+    nfree = j - 1
+    C[0] |= 1
+    if src_both: P[0] |= 1
+    if reset_src: C[0] &= ~1; P[0] &= ~1
+    reg = [i for i, s in enumerate(sites) if dist(s, o, L) == 1]
+    out = {k: [] for k in reads}
+    for t in range(H + 1):
+        if t > 0:
+            P, C = C, [P[i] ^ _xor(C, Fn[i]) for i in range(N)]
+            if o1_at == t:
+                C = C[:]
+                for r in reg: C[r] ^= C[0]
+        for k, M in reads.items():
+            coords = [P[m] for m in M] + [C[m] for m in M]
+            rows = []
+            for jj in range(1, nfree + 1):
+                v = 0
+                for kk, cv in enumerate(coords):
+                    v |= ((cv >> jj) & 1) << kk
+                rows.append(v)
+            dv = 0
+            for kk, cv in enumerate(coords):
+                dv |= (cv & 1) << kk
+            out[k].append(Fr(1, 2) if (dv == 0 or in_span(dv, rank_gf2(rows))) else Fr(1))
+    return out, sum(1 for i in range(N) if (P[i] | C[i]) & 1)
+
+def _xor(C, l):
+    v = 0
+    for k in l: v ^= C[k]
+    return v
+
+def regions(L, d):
+    sites, idx, nb = torus(L, d); o = sites[0]
+    reg = [i for i, s in enumerate(sites) if dist(s, o, L) == 1]
+    b2 = [i for i, s in enumerate(sites) if 1 <= dist(s, o, L) <= 2]
+    return sites, idx, nb, reg, b2
+
+def directed_F(L, d):
+    sites, idx, nb, reg, b2 = regions(L, d)
+    F = [l[:] for l in nb]
+    F[0] = []
+    for r in reg: F[r] = [0]
+    return F
+
+def rev_set(base, pert, tp, upto):
+    return [t for t in range(tp + 1, upto + 1) if base[t] == 1 and pert[t] < 1]
+
+def r3_checks():
+    print("-- r3: N-RND two-site mover (previous slice 1 at site 3, current slice 1 at site 4), all-ready ring L=12")
+    L = 12; sites, idx, nb = torus(L, 1); P = [0]*L; C = [0]*L; P[3] = 1; C[4] = 1; pos = []
+    for t in range(1, 7):
+        P, C = C, [((sum(C[j] for j in nb[i]) + 1)//2 - P[i]) % 3 for i in range(L)]
+        pos.append([i for i in range(L) if C[i]])
+    print("  current-slice support at t=1..6:", pos)
+    print("-- r3: C-DIST merging mutant (source reset before the first step), full-state difference support")
+    for d, L in ((2, 4), (2, 8)):
+        _, sup = lin_engine(L, d, 2, 0, {}, reset_src=True)
+        _, sup0 = lin_engine(L, d, 2, 0, {})
+        print("  d=%d L=%d: native %d site(s) carry the difference, mutant %d (full-state TV %s)" % (d, L, sup0, sup, "0" if sup == 0 else "1"))
+    print("-- r3: C-K5 countercontrol, directed register (source in both slices, F_xs = {}, register reads only x_s)")
+    for d, L in ((2, 8), (2, 11), (2, 12)):
+        sites, idx, nb, reg, b2 = regions(L, d)
+        s_, _ = lin_engine(L, d, L, 4*L, {"reg": reg}, F=directed_F(L, d), src_both=True)
+        t0 = next((t for t in range(1, 4*L + 1) if s_["reg"][t] < 1), None)
+        print("  d=%d L=%d: register t0 = %s (closed form %d)" % (d, L, t0, L - 1 if L % 2 == 0 else 2*L - 1))
+    print("-- r3: K4 on native N-LIN, O1 reversal sets, w=2 (unrestricted / restricted to t <= tau(O4))")
+    for d, L in ((2, 8), (3, 5)):
+        sites, idx, nb, reg, b2 = regions(L, d)
+        base = lin_engine(L, d, 2, 4*L, {"reg": reg})[0]["reg"]; tb = tau(base, 0)
+        row = []
+        for tp in range(1, 9):
+            pert = lin_engine(L, d, 2, 4*L, {"reg": reg}, o1_at=tp)[0]["reg"]
+            row.append((tp, rev_set(base, pert, tp, 4*L), rev_set(base, pert, tp, tb)))
+        print("  d=%d L=%d tau(O4)=%d:" % (d, L, tb), row)
+    print("-- r3: K4 countercontrol, directed register, O1 reversal sets restricted to t <= tau(O4)")
+    for d, L in ((2, 8),):
+        sites, idx, nb, reg, b2 = regions(L, d)
+        base = lin_engine(L, d, 2, 4*L, {"reg": reg}, F=directed_F(L, d), src_both=True)[0]["reg"]; tb = tau(base, 0)
+        row = []
+        for tp in range(1, 9):
+            pert = lin_engine(L, d, 2, 4*L, {"reg": reg}, F=directed_F(L, d), src_both=True, o1_at=tp)[0]["reg"]
+            row.append((tp, rev_set(base, pert, tp, tb)))
+        print("  d=%d L=%d tau(O4)=%d:" % (d, L, tb), row)
+    print("-- r3: K2 measured, register vs radius-2 read (source excluded): tau and ticks where p_t differs")
+    for w in (2, 3, 4):
+        row = []
+        for d, L in GRID:
+            sites, idx, nb, reg, b2 = regions(L, d)
+            r_ = lin_engine(L, d, w, 4*L, {"reg": reg, "b2": b2})[0]
+            row.append((d, L, tau(r_["reg"], 0), tau(r_["b2"], 0), [t for t in range(4*L + 1) if r_["reg"][t] != r_["b2"][t]][:4]))
+        print("  w=%d (d,L,tau_reg,tau_b2,first differing ticks):" % w, row)
+
 EPS = [Fr(0), Fr(1, 16), Fr(1, 8), Fr(1, 4)]
 GRID = [(2, 8), (2, 11), (2, 12), (2, 16), (3, 4), (3, 5), (3, 6), (3, 8)]
 if __name__ == "__main__":
@@ -130,7 +233,8 @@ if __name__ == "__main__":
         print("  N-LIN w=%d (d,L,tau,first revival):" % w, row)
     Trec = {(d, L): lin_order(L, d) for d, L in GRID}
     print("  p at t=T_rec on register (w=2):", [(d, L, lin_series(L, d, 2, Trec[(d, L)])[-1]) for d, L in GRID if Trec[(d, L)] <= 200])
-    for L, w in ((7, 1), (7, 2), (8, 2), (9, 2), (7, 3), (8, 3), (9, 3), (10, 3)):
+    for L, w in ((7, 1), (7, 2), (8, 2), (9, 2), (10, 2), (7, 3), (8, 3), (9, 3), (10, 3)):
         if True:
             s = rnd_series(L, w, 4*L)
             print("  N-RND L=%d w=%d tau(eps=0,1/16,1/8,1/4)=" % (L, w), [tau(s, e) for e in EPS])
+    r3_checks()
