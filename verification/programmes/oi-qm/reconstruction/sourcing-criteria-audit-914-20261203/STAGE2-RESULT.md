@@ -76,7 +76,7 @@ the stated level, read from the cited wording.
 | --- | --- | --- | --- | --- | --- |
 | SC-01 | `papers/Main.md` L652. Applied at L670 and L696. | "The physical sourcing of the corresponding preparation, memory and readout remains open." | Manuscript | not stated | not stated. Read as {R-f, R-o} from "physical sourcing" (writer reading). |
 | SC-02 | `verification/programmes/oi-qm/PROGRAMME.md` L82, L108, L216; `verification/audits/foundations/exec-source-audit.md` L12–30 ("The question"). Lift, phase and coherent-continuum audits grouped here. | "every operation the present interface sources preserves nonnegative entries" (L82); "\"represented\" is a disqualified ground for any sourcing claim, at any rank" (L216) | Programme record; audits owner-called | "Representational presence of such a property therefore cannot ground a sourcing claim" (L108) | {R-f, R-o}: available under the stated observer access |
-| SC-03 | `…/controller-preparation-1-20261108/SELECTION.md` L32–36 (#866 source gate); `…/native-producer-2-20261117/SOURCE-SCREEN.md` L26–34 (admission) | "The gate requires a source identifying an actual interaction under the selected, unchanged OI rule, together with its preparation resources, timing and setting source" (L32–33). NP-2: "The test must expose the producer's initial resource, not move the preparation obligation one step back" (L26–27); "an eligible initial/boundary-law or autonomous history source" (L31–32). | #866. CP-PREP-1 (2026-11-08) records the owner scope at #866 c.6718471099 as provenance, not quoted. NP-2 applies "the Issue's existing rule" (L37) under the owner's "Proceed as suggested" (2026-11-17, #866 c.6944522254, as quoted at L17–19). | "An abstract gate with the same logical function, or a specification of a desired initial state, is insufficient" (L35–36) | {R-f, R-o, F}. R-o: the interaction is executed. F: the source of the preparation is required, not only a preparation class (NP-2 L26–32). |
+| SC-03 | `…/controller-preparation-1-20261108/SELECTION.md` L32–36 (#866 source gate); `…/native-producer-2-20261117/SOURCE-SCREEN.md` L26–34 (admission) | "The gate requires a source identifying an actual interaction under the selected, unchanged OI rule, together with its preparation resources, timing and setting source" (L32–33). NP-2: "The test must expose the producer's initial resource, not move the preparation obligation one step back" (L26–27); "an eligible initial/boundary-law or autonomous history source" (L31–32). | #866. CP-PREP-1 (2026-11-08) records the owner scope at #866 c.6718471099 as provenance, not quoted. NP-2 applies "the Issue's existing rule" (L37) under the owner's "Proceed as suggested" (2026-11-17, #866 c.6944522254, as quoted at L17–19). | "An abstract gate with the same logical function, or a specification of a desired initial state, is insufficient" (L35–36) | {R-f, R-o, F, T}. R-o: the interaction is executed. F: the source of the preparation is required, not only a preparation class (NP-2 L26–32). T: the regress ends at an "independently justified" law, which requires "independent physical justification for this particular resource/preparation law" (PREP-REGRESS-1 NSC-2, NSC-5; see the SC-03 consolidation below). |
 | SC-04 | `…/repeatable-measurement-feasibility-20261118/PROTOCOL.md` L13, L16 | "Name a forward physical producer for the common incoming law and a native request interface. Include its initial or boundary supply" (L13); "A sourced pass requires ready, write, retain and read on the same evolution across two opportunities with physical timing and complete records" (L16) | #1377, owner paper-only approval (L3), 2026-11-18 | "A prescribed inverse image, a supplied ordered bank, and conditioning on the ready event are comparison cases" (L13) | {R-f, R-o, F} |
 | SC-05 | `…/diffusion-readiness-20261118/PROTOCOL.md` L63–64, L69–75 | "Equality must have a source in the same model" (L64); "The first missing physical link gives UNSOURCED at that checkpoint" (L69) | #1363 under #866 c.6968318250, 2026-11-18 | "A prepared layer, imported diffusion equation, externally stipulated heat bath or added controller cannot qualify it" (L70–71) | {R-f, R-o, F} |
 | SC-06 | `…/o-acc-native-record-20261117/O-ACC.md` L104–111, L121–124 | Preparation: "A native process prepares or heralds two distinguishable values of M with a common justified background". Settings: "a native writer and source law must be identified". Write, hold, read and repeat executed by phi. "UNSOURCED / NOT PASSED: the producer, retained cell or executing read is missing." | #914 O-ACC, under #914 c.6941836991. The accrec audit (`…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L28) records that comment as an assistant-written relay, "not an owner-voice GitHub comment". | "A law conditional on analyst labels is not a native experimental law" (L114) | {R-f, R-o, F, T}. T: "justified background" and "source law". |
@@ -91,6 +91,10 @@ the stated level, read from the cited wording.
 | SC-15 | Candidate: indefinite stability of individual records | — | — | — | {R-f, R-o}, with an unbounded window |
 | SC-16 | Candidate: nonlinear record protection | — | — | — | no level of its own (PLAN.md §3) |
 | SC-17 | Candidate: privileged capability of observers | — | — | — | not stated |
+| SC-18 | `…/native-apparatus-source-20261113/support/tune-confirmed/TUNE-1-SOURCING-r2.md` L27–35 (owner item, quoted there), parts (a)–(f) at L139–144, verdict L14 and L366 | Each of dynamics, preparation, control interface, readout, memory and resource scaling "marked either as following from OI's stated premises or as unsourced"; "Stop rule: if no complete candidate can be identified, it stops at the first precise missing physical ingredient." | `amaybaum`, #1169 c.6854241002, 2026-11-13T13:24:47Z, as quoted at L27–35 | not stated; REC-1 r7's separation "definable / reachable-under-fixed-dynamics / physically derived" is kept (L52–54) | {R-f, R-o, F}. R-o: an actual control interface and readout. F: "physically derived" preparation, beyond reachable under fixed dynamics. |
+| SC-19 | `…/physical-source-hypotheses-20261118/LEDGER.md` L191–201 (families PSH-STATE, PSH-NEQ, PSH-MIX, PSH-ACCESS, PSH-ENERGY), decision rules L213 | PSH-STATE: "a probability on specified physical variables … and its independently specified selection or preparation history"; PSH-ACCESS: "concrete degrees of freedom, couplings, clock, setting generator, register and subsequent read on the same cut", and "a decoder selected after observing the answer cannot qualify". | Ledger record, as stated at its head | circular inputs: a supplied probability or observable that encodes the target | {R-f, R-o, F, T}. R-o: PSH-ACCESS. F and T: PSH-STATE's independently specified history of a probability law. PSH-MIX is a guard on (EM), and PSH-ENERGY is out of scope. |
+| SC-20a | `…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L27 (owner disposition, quoted there) | D-07(a): "Native previous-slice access requires a *derived physical readout/retention mechanism*, not simply the appearance of the previous slice in the update rule." | `amaybaum`, #914 c.6566997020, 2026-11-02T01:36:29Z, as quoted at L27 | the previous slice's appearance in the rule taken as access | {R-f, R-o}: a retention and readout mechanism executed under φ |
+| SC-20b | `…/accrec-914-20261201/QM-ACCREC-PLAN.md` L39–46 (D2) | Native only if φ produces the access with no access choice beyond I6 and H-cur, no operation outside φ, no probability rule, and "every initial condition it uses is physically sourced, with the regress ended as PREP-REGRESS-1's NSC-2 requires"; ceiling K-16, quoted: "Sharp positives never exceed RR-AVAILABLE[H-sel] and cannot be promoted to SOURCED." | Unit plan, quoting the owner's D-07(a) and K-16 | as SC-20a, and an unsourced initial condition | {R-f, R-o, F, T}: inherits SC-03's regress endpoint through NSC-2 |
 
 **Starting sources read and classified as out of scope or applying** (no further defining site):
 - Main L76 and L99 are out of scope. They state conditions of the characterization that are met
@@ -107,6 +111,44 @@ the stated level, read from the cited wording.
 - `…/geiger-muller-recovery-20261119/DECISION.md` L30–35 applies SC-04.
 - A1-05 `SOURCE-MATRIX.md` L3, L22–26, L36–41; A1-06 L3; A1-08 L3; and EL-PLAN L63, L173 apply
   SC-08.
+
+**SC-03 consolidated with PREP-REGRESS-1.** `…/prep-regress-1-20261119/RESULT.md` §2 (L136–180)
+extracts the contract the screens applied as NSC-1 to NSC-7, each clause quoted or cited. It quotes
+#1358's "Regress boundary" rules 1 to 3 (Issue text, provenance) and gives their support on `main`
+in `…/native-producer-2-20261117/SOURCE-SCREEN.md` L29–34, L84–86 and L89–92, with the differences
+stated (L150–152). NSC-2 ends the regress at "an already declared and independently justified
+initial distribution or physical boundary rule or … native autonomous history", and permits a
+result "conditional on that posit". NSC-5 states that the missing qualification is "independent
+physical justification for this particular resource/preparation law" (SOURCE-SCREEN L89–92). This
+is SC-03's defining content in its most explicit form, so it is entered as part of SC-03, not as a
+new criterion; SC-03's S becomes {R-f, R-o, F, T}.
+
+**Starting sources read in this continuation, classified.**
+- `…/oi-qm-ext-1/prepared-pair-source.md` L9–20 (stopping contract) applies SC-03 to a Bell pair
+  (claim i18). `measurement-exchange.md` L118, L146 and `pair-operation-source.md` L144 apply SC-03
+  ("operation-source gate").
+- `…/observer-access-20261106/ASSESSMENT.md` L285–300 applies SC-03 (preparation, control and
+  access source gate).
+- `…/drafts/unified-ledger-20261114/`: no hit for any Family 1 or Family 2 locator.
+- `verification/programmes/oi-qm/born/physical-law-selection-1059-20261201/RESULT.md` L3 applies
+  SC-03 ("STOPPED at the native preload source"; no "independently justified identification").
+- `verification/audits/physical-realization/` (c4-causal-readback, concrete-cut, continuous-time)
+  is out of scope: realization of the substratum, not of a measurement interface.
+- The a1-06 and a1-free-p12b observer audits apply SC-08 beyond the lines already listed.
+- The lift, phase and coherent-continuum source audits, and the `OIBridge` modules ExecSource,
+  PhaseSource, LiftSource, CoherentContinuumSource, LieRankSource and SubstratumSource, apply SC-02.
+  The defining content is `InstAvail` (`verification/lean-mathlib/OIBridge/ImplementationLocality.lean`
+  L262–288: admissible isometric step, native Lüders readout, coarse-graining, binding, discard of a
+  uniform ancilla) and InstrumentAvailability.lean's "Existence is not availability". This is SC-02
+  at R-o in kernel form; no new criterion. HydroSourceAudit is out of scope.
+- The drivability rounds (`kinf-seams-audit.md`, `completion-assumption-audit.md`) apply SC-02.
+- O-PHASE (#914 body, row "Sourced operation outside both invariants", blocked: O-OBSMU) is an
+  open target in D(SC-02); it is the same target as i4 and is merged with it.
+- `…/native-interaction-source-2-20261110/SOURCE-SCREEN.md` L18 ("The positive test requires an
+  executing native process, a produced common incoming resource law and selectable …") applies
+  SC-03; its lines are in the Family 1 inventory as applying.
+- The 12-01 and 12-02 attempt plans apply SC-03, SC-06 or SC-10 and add no defining site. Their
+  named gates are recorded as orphans in §8a.
 
 ## 3. Claim map
 
