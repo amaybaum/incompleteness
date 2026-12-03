@@ -1,6 +1,6 @@
 # REV-DEP (#1741): plan for the reversibility dependency audit
 
-**Standing.** Writer's plan, revision 1 (independent review fixes 1–11 and nits applied to revision 0). Writer: the coordinating session. Planning only; it goes
+**Standing.** Writer's plan, revision 2 (independent review fixes applied in revision 1; re-review fixes 1–4 and nits A–C applied in revision 2). Writer: the coordinating session. Planning only; it goes
 to independent non-author review, and execution follows acceptance of the plan. Paper-only: no
 premise, manuscript, Lean module, identifier, registry or posit-ledger change, no merge and no
 GitHub write. One read-only computation is named (§7); no other is performed.
@@ -126,7 +126,7 @@ bijection on a measurable carrier): **implied** by it, **equivalent** to it on t
 | W1 | injectivity of `φ` on the states reached by positive-probability histories | implied | implied |
 | W2 | bijectivity on the eventual image `E`, with the initial support in `E` | implied (`E` is the whole carrier) | implied (`E` is the whole carrier) |
 | W3 | preservation of the hidden prior or of the joint measure (not assuming injectivity) | incomparable: a bijection preserves the counting measure but not an arbitrary prior, and a non-injective map can preserve a measure that gives zero mass to the merged-away state | incomparable, for the same reasons |
-| W4 | identity return or near-return (NR) of the rooted visible map family | implied (`φ^N = id`) | incomparable: the shift on `ℤ` is a bimeasurable bijection with no return |
+| W4 | identity return or near-return (NR) of the rooted visible map family | implied (`φ^N = id`) | incomparable: on `X = V × ℤ` with hidden prior `ρ = δ₀`, `φ(v, h) = (σ_h(v), h + 1)`, `σ_0` a transposition of `V` and `σ_h = id` for `h ≠ 0`, is a bimeasurable bijection whose rooted map `Γ_t` is that transposition for every `t ≥ 1`, so there is no identity return or near-return; conversely W4 does not imply injectivity, since the collapse `φ(v, h) = (v, h₀)` has `Γ_t = I` for every `t` |
 | W5 | retention of a specified record between its write and its readback (local preservation) | incomparable: global recoverability of the past is not local persistence of a record, since a bijection may move or re-encode it, and a non-injective map may keep it | incomparable, for the same reasons |
 | W6 | injectivity on states carrying distinct registered records (A2.2) | implied | implied |
 | W7 | surjectivity of `φ` | equivalent | implied |
@@ -152,21 +152,23 @@ object is recorded (§3).
 - **(b) requires bijectivity:** not (a), (c) or (c′), a proof exists from bijectivity, and either
   R with its remaining hypotheses implies bijectivity (on the relevant set), or an exhibited
   non-bijective model, in which R's remaining hypotheses hold and R fails, satisfies every Wi
-  implied by bijectivity.
+  implied by bijectivity and not equivalent to it on R's carrier.
 - **(e) requires a condition stronger than bijectivity (named):** not (a), (c), (c′) or (b), a
-  proof exists from a named condition C that implies bijectivity (for example time-reversal
-  symmetry `ΘφΘ = φ^{-1}`, R17), and an exhibited bijective model lacking C, in which R's
-  remaining hypotheses hold, has R fail.
-- **(d) some condition necessary; minimal condition open:** not (a)–(c′), (b) or (e), and a
+  proof exists from a named condition C that implies bijectivity and is not equivalent to it on
+  R's carrier (for example time-reversal symmetry with a coarse-compatible involution,
+  `ΘφΘ = φ^{-1}` and `Θ M_i = M_{θi}` (R17); the bare relation `ΘφΘ = φ^{-1}` holds for every
+  permutation of a finite set), and an exhibited bijective model lacking C, in which R's remaining
+  hypotheses hold, has R fail.
+- **(d1) some condition necessary; minimal condition open:** not (a)–(c′), (b) or (e), and a
   counterexample to dropping bijectivity outright is exhibited.
-- **(d) undetermined:** otherwise, including "bijectivity sufficient, no counterexample found".
+- **(d2) undetermined:** otherwise, including "bijectivity sufficient, no counterexample found".
 
-A sufficient condition found off the menu is recorded as a finding within (d), not used to
+A sufficient condition found off the menu is recorded as a finding within (d2), not used to
 reclassify.
 
 **Flag.** Alongside its class, a row is flagged **statement stronger than its proof** where a
 site states R more strongly than the proof it rests on supports. The flag is a finding for
-propagation, not class (d): the row is classified on what its proof establishes.
+propagation, not class (d2): the row is classified on what its proof establishes.
 
 For (c) and (c′), the record also states whether R fails without any Wi (a counterexample) or whether
 independence is open. A restriction of R to a smaller scope (for example to `E`) is recorded as a
@@ -200,12 +202,12 @@ Pre-identified checks the rule must resolve, without presuming the answer:
 - R14: what retention property bijectivity gives (joint recoverability of the past from
   `(X_t, H_t)`, or persistence of a hidden record to readback), and whether the uses at Main:18,
   :76, :82, :184 need more than that property.
-- R17: microreversibility is a time-reversal symmetry, stronger than bijectivity; classify its
-  dependence separately.
+- R17: microreversibility is a time-reversal symmetry, stronger than bijectivity only through the
+  coarse-compatibility of `Θ`; classify its dependence separately.
 
 ## 5. Recovery before necessity
 
-For each row provisionally in (b), (e) or (d): identify the minimal hypothesis the existing proof uses,
+For each row provisionally in (b), (e), (d1) or (d2): identify the minimal hypothesis the existing proof uses,
 attempt a derivation from each applicable Wi, and record the strongest existing result, its
 hypotheses, the attempted repair, the check performed and the remaining gap. Failure to weaken is
 not necessity: necessity requires the implication or counterexample of §4's rule (b) or (e). Counterexamples are stated
@@ -229,7 +231,7 @@ visible projection.
 
 So, for this target, the obstruction needs finiteness and bijectivity together (items 2 and 3).
 In general finiteness alone excludes the targets that are not eventually periodic, and
-bijectivity, or W2 with the initial support in `E`, tightens this to exact periodicity. The
+bijectivity, or W2, tightens this to exact periodicity. The
 execution checks (i) that Main:654, `rootedMap_periodic` and `pper_of_finiteRootedRealizable`
 state item 1 (cited, not re-proved), and compares items 1–2 with Main:654's PPer characterization
 (R15→, R15←) and with its eventually-periodic analogue for non-bijective finite maps; (ii) whether
@@ -252,20 +254,32 @@ bijectivity on a finite carrier. Its variant "every state of the initial support
 classify (c) under W2 (on a finite carrier `φ` is a bijection of `E` for every map, so the
 condition doing the work is the support in `E`; the variant "every state of `E` returns" holds for
 every finite map and would classify (a)). H2 (S ⇒ D, finite-horizon representability; object a
-constructed realization) must classify (a) with the tag representational sufficiency. If either
-control classifies otherwise, every verdict is void.
+constructed realization) must classify (a) with the tag representational sufficiency.
+
+Two synthetic controls, checkable by hand:
+
+- *(c′) control.* "If `φ` preserves the prior `μ` (W3), the visible law under `μ` is stationary"
+  must classify (c′). It is not (a), and no implied Wi gives it: the swap of `{0, 1}` with
+  visible identity and `μ = δ₀` is a bijection with a non-invariant prior and a non-stationary
+  law. It holds for the non-injective `φ(0) = 1, φ(1) = 1` with `μ = δ₁`.
+- *(e) control.* "With time-reversal-even cells (`Θ M_i = M_i`), `N_ij = N_ji`" must classify
+  (e), with C the coarse-compatible time-reversal symmetry of R17. Under C the map
+  `x ↦ Θφ(x)` is a bijection from `i → j` to `j → i` transitions. The bijective counterexample
+  is the 3-cycle `1 → 2 → 3 → 1` with singleton cells: `N_12 = 1`, `N_21 = 0`; the involutions
+  conjugating it to its inverse are transpositions such as `(2 3)`, none of which fixes the cells.
+
+If any of the four controls classifies otherwise, every verdict is void.
 
 **Plan-review checklist.**
-- *Sensitivity:* the rule distinguishes the two controls, and the variant row of H11 shows it
+- *Sensitivity:* the rule distinguishes the four controls, and the variant row of H11 shows it
   responds to scope; deleting bijectivity from H11's hypotheses moves it from proved to refuted.
-- *Discriminability:* (b) and (c) are reached by the H11 pair, (a) by H2, and (d) undetermined
-  by any row with a bijective proof and no counterexample. (c′), (e) and (d) "some condition
-  necessary" have no known-answer control; each is reachable by construction (a proof from W3 or
-  W5, from time-reversal symmetry with a bijective counterexample, or a counterexample to dropping
-  bijectivity whose model violates an implied Wi), and no class is preregistered for a non-control
-  row.
-- *Non-predetermination:* both controls' answers are readable in advance: H11's from Main:123,
-  H2's from Main:530, Main:560 and `S_imp_D`; they test the rule, not the corpus. The advisor's table, the §4 pre-identified checks
+- *Discriminability:* (b) and (c) are reached by the H11 pair, (a) by H2, (c′) and (e) by the
+  two synthetic controls, and (d2) by any row with a bijective proof and no counterexample. (d1)
+  has no known-answer control; it is reachable by construction (a counterexample to dropping
+  bijectivity whose model violates an implied Wi not equivalent to bijectivity), and no class is
+  preregistered for a non-control row.
+- *Non-predetermination:* the controls' answers are readable in advance: H11's from Main:123,
+  H2's from Main:530, Main:560 and `S_imp_D`, and the synthetic controls' from their stated maps; they test the rule, not the corpus. The advisor's table, the §4 pre-identified checks
   and §6's items are also known in advance and are disclosed as hypotheses. No class is
   preregistered for any non-control row.
 - *Satisfiability:* every validity condition is checkable from `main` at D by reading proofs and
@@ -276,8 +290,9 @@ per theorem, uses of `.symm`, `Equiv` lemmas (`Equiv.Perm` lemmas included, such
 `pow_card_eq_one`), `invFun`, `.bijective`, `.injective`, `.surjective`, `Function.Injective`,
 `Finset.sum` reindexing, `Fintype.sum_equiv` and `Finset.sum_bij`, and flagging every `simp` in a
 theorem whose context contains `≃`. Controls, run before the scan's output is used: a positive
-control, which must flag `rootedMap_periodic` and `D_imp_Qfb`; and a negative control, a theorem
-with no `≃` in scope, which must not be flagged. If either fails, the scan is void. It is triage
+control, which must flag `rootedMap_periodic` and `D_imp_Qfb`; and a negative control,
+`tv_eq_one_sub_sum_min` (`RecurrenceHorizon.lean:48`), a theorem about two real rows on a finite
+type with no `≃` in its statement, section variables or proof, which must not be flagged. If either fails, the scan is void. It is triage
 for §4's reading, never a classification by itself. No Lean build is performed; a
 generalization of a kernel structure from `≃` to a function, if the reading suggests one, is
 recorded as a proposal and put to the owner.
@@ -289,7 +304,7 @@ recorded as a proposal and put to the owner.
 | The census adds rows and never silently drops one | completeness check, §3 |
 | No Wi is added after results are known | diff of §4 against the accepted plan |
 | The plan, its Goal link included, is not revised once results are in | the same diff, over the whole plan |
-| Controls are green before any verdict | known-answer controls, §7 |
+| Controls are green before any verdict | the four controls, §7 |
 | C1's output is used only over green scan controls | C1 positive and negative controls, §7 |
 
 ## 8. Outputs and consequences
