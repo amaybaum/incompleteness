@@ -153,3 +153,116 @@ Throughout (c), for a block `A` with `μ(A) > 0`, `q_A(B) = μ(A ∩ f⁻¹B)/μ
 - `T` permutation ⇒ (AH-μ_u): `Y_{t+1} = σ(Y_t)` pathwise.
 - (AH-μ_u) ⇒ `T` permutation: (a2) with `μ_u`, `supp μ_u = X` and `K = T`.
 - Instances: K7 (all three hold), K8 (all three fail). R7 disclosed this item as elementary.
+
+***
+
+## 4. CK-4: operational coarse-graining (e) and the open question
+
+`∼_k` denotes agreement of `P∘φ^j` for `0 ≤ j ≤ k`; `∼_∞ = ∩_k ∼_k` (`itiRelInf`).
+
+**(e1)** — all times.
+- *Deterministic* — **cited** (kernel, S11). `∼_∞` is an equivalence (`itiSetoid`), is contained in `ker P` (`k = 0`; `quotVis`), is respected by `φ` (`itiRelInf_evolve`), and contains every relation that is contained in `ker P` and respected by `φ` (`itiRelInf_greatest_congruence`). So `X/∼_∞` is the coarsest `φ`-invariant refinement of `ker P`, `φ` descends to the permutation `quotPerm`, and by (b1) any observation map refining `P` that is autonomous in the sense (AD) has its kernel inside `∼_∞`.
+- *Stabilization* — **proved** (elementary). If `∼_k = ∼_{k+1}` then `∼_{k+1} = ∼_{k+2}`, since `s ∼_{j+1} t ⇔ Ps = Pt ∧ φs ∼_j φt`. The class count rises strictly until it stabilizes, from `|Y|` and at most `|X|`, so `∼_∞ = ∼_{K*}` with `K* ≤ |X| − |Y|`.
+- *Relation to `T(P)` (S10)* — **proved** (paper, from S10 and S11). Let `L` be the visible law of `(φ, P, μ)` on a horizon `K`, and `q_R` the canonical morphism of S10. At stage `t`, `q_R(x_t)` records the visible tail of `x_t`, which determines the `∼_{K−t}` class of `x_t` and is determined by it. For `K − t ≥ K* + 1`, therefore, `q_R` restricted to `φ^t(supp μ)` induces a bijection between the `∼_∞` classes meeting `φ^t(supp μ)` and the stage-`t` states of `T(P)`, and `q_R ∘ φ = σ ∘ q_R` matches `quotPerm` with the shift. At later stages `T(P)` is coarser (its tails are truncated by the horizon). The differences: `X/∼_∞` does not depend on `μ` or `K` and carries a permutation without a ledger; `T(P)` is supported on the reachable part, staged, bijective only with the ledger adjoined, and is defined for any finite-horizon law, with no substratum.
+
+**(e2)** — **proved**; all times. Let `n_y` be the number of `∼_∞` classes in block `y` (or, relative to `μ`, those meeting `φ^t(supp μ)`).
+- *Minimality.* Any (AD)-autonomous refinement of `P` has at least `n_y` classes in block `y` ((e1)), so `log₂ n_y` bits of hidden label per block are necessary and, by `X/∼_∞`, sufficient for exact deterministic autonomy.
+- *Memory bound.* In `X/∼_∞` the next visible value is a function of the present value and the class index `H_t` within the block, so `Y_{<t} → H_t → Y_{t+1}` given `Y_t` and `M_t ≤ I(Y_{<t}; H_t | Y_t) ≤ H(H_t | Y_t) ≤ Σ_y Pr(Y_t = y) log₂ n_y(t) ≤ log₂ max_y n_y`. This is S7 (c)'s data-processing step with the class count in place of `|C_H|`.
+- *The bound is one-directional and can be far from tight.* The rotation witness has `n_y = 2^{k−1}` (all itineraries differ), so exact autonomy costs `k − 1` bits per block, while `max_t M_t = 1` bit ((c4)). Under invariant `μ`, `max_t M_t = h₁ ≤ log₂ |Y|` whatever the hidden size.
+- *Comparison with S10's ledger.* For `K − t ≥ K* + 1` the stage-`t` states of `T(P)` with visible value `y` number `n_y(t)`; the ledger adjoined for bijectivity adds the emitted prefix. On all times with a finite bijection the ledger is unnecessary, because itineraries are periodic and `quotPerm` is already a permutation.
+
+**(e3)** — **proved**; coarsening the visible description by `Q : Y → Z`.
+- *(AD).* With `P∘f = ψ∘P` and `P` surjective, `Q∘P` is (AD) ⇔ `ker Q` is `ψ`-invariant. (⇐) `QPx = QPy` ⇒ `QψPx = QψPy` ⇒ `QPfx = QPfy`. (⇒) For `Qy = Qy′` pick `x, x′` with `Px = y`, `Px′ = y′`; invariance of `ker QP` gives `Qψy = QPfx = QPfx′ = Qψy′`. Non-descent witness: `X = Y = Z₄`, `P = id`, `ψ = φ = +1`, `Q` the blocks of K2.
+- *(AS).* If `P` satisfies (AS) with kernel `K` on `Y` (a general kernel on `X`, as in (b2)), then `Q∘P` satisfies (AS) ⇔ `K` is strongly lumpable for `Q`: every law on `Y` is the image of a law on `X` (`P` is surjective), and (b2) applied to the `K`-chain on `Y` gives both directions.
+- *(AH-μ) for one `μ`.* Not inherited: `P = id` on `Z₄` under `μ_u` is (AH-μ_u) with a permutation kernel, while `Q∘P` (the K2 blocks) has `M₁ = 1` bit. Under invariant `μ` on a finite bijection, if `P` is (AH-μ) with permutation `σ` on `V`, then `Q∘P` is (AH-μ) ⇔ `ker Q` restricted to `V` is `σ`-invariant ((a2) applied to `Q∘P`).
+- *Approximate measures.* `ε₁`, `η` and `M_t` are monotone in neither direction under coarsening. Increase: `Z₄`, `P = id` (`ε₁ = η = 0`, Markov) to the K2 blocks (`ε₁ = η = ½`, `M₁ = 1` bit). Decrease: K2 or K4 to a constant `Q` (all zero).
+- Conversely, autonomy of `Q∘P` does not give autonomy of `P` (K2 with `Q` constant).
+
+### Open question: precise form only
+
+- *Setting.* Finite `X`, bijection `φ`, preparation `μ`, readout `P`, and a finite menu of observer-accessible actions `acts : A → Perm X` with the passive step one letter (the setting of `ControlledQuotient.lean`); a menu of readouts is the special case in which the actions are trivial and the choice selects the readout. For each finite action word, or adaptive protocol, `w`, let `L_w` be the record law, and `L = (L_w)_w`.
+- *Well-posedness* — **proved** (elementary). The substratum `(X, μ, acts, P)` is itself a classical deterministic model reproducing every `L_w`, and its controlled quotient `X/∼_ctrl` (`ctrlRel_greatest_congruence`, kernel; the census records that this module underwrites no manuscript statement) is the coarsest quotient of `X` that carries every action and the readout. Existence of a single classical stochastic model of the joint record laws therefore never fails in this class, for one partition or for any menu. A selection criterion can only concern the resources or structure of the model, not its existence.
+- *Model classes and sizes.* `c_det(L)`: least state count of a finite deterministic model (set, initial law, action maps, readout); `c_cl(L)`: least state count of a finite classical stochastic model (stochastic action kernels and readout); `d_q(L)`: least Hilbert-space dimension of a quantum model (density operator, one channel per action, one instrument per readout). `d_q(L) ≤ c_cl(L) ≤ c_det(L) ≤` the number of `∼_ctrl` classes meeting the reachable set.
+- *The question.* For which `(φ, P, acts, μ)`, with each passive member of the menu exactly or approximately autonomous in a stated notion ((AD), (AH-μ) on a stated horizon, or `ε₁ ≤ ε`), is `d_q(L) < c_cl(L)`, or a stated separation in the scaling of `log d_q` against `log c_cl`; and is there an observer-level principle, stated in advance and not a choice of description, that selects the quantum model class whenever such a separation holds?
+- *Bearing of this unit's results (context, not progress on the question).* Exact all-time autonomy of a passive member makes its description a deterministic permutation ((a1), (a2′)); stochastic member descriptions arise only on finite horizons or approximately ((a3), (a4)). Main:18 and S8 make the fixed-basis unitary representation universal for a single finite law, so representability does not separate the classes. Autonomous stochastic dynamics found here is not by itself quantum structure; no link to quantum selection is claimed.
+
+***
+
+## 5. Labels
+
+Layers: *kernel* (Lean, as cited); *paper (Main)* or *paper (audit)* for cited paper proofs; *paper (here)* for proofs in this record, not yet independently reviewed; *elementary* marks a one- or two-line paper step.
+
+| Item | Label | Horizon | Evidence layer | Controls |
+|---|---|---|---|---|
+| (a1) | cited | all times | S14 paper (audit, reviewed) + S11 kernel + elementary steps | K1, K3 |
+| (a1) remark: finite `Y` suffices | proved | all times | paper (here), elementary | — |
+| (a1) converse | proved | all times | paper (here), elementary | — |
+| (a2) | proved | `{0,…,R_μ}`, hence all times; sharp | paper (here) + S4 kernel | K2, K8, rotation |
+| (a2′) invariance dropped (product and correlated) | proved | `{0,…,2R_μ−1}`, hence all times; sharp | paper (here) + S4 kernel | K6, K5 |
+| (a3) bijectivity | proved (none under invariant `μ`; K3 otherwise) | all times | paper (here) | K3 |
+| (a3) finiteness | proved (shift witness) | all times | paper (here) | — |
+| (a3) invariance / product form | proved (none exists) | all times | paper (here) | — |
+| (a3) all-time horizon | proved (rotation; K5) | finite | paper (here); K5 via Main:532 | K5 |
+| (a4) completeness | proved | window and all times | paper (here) | K4, K5, K8 |
+| (b1) | cited (bijective `φ`); proved (general `f`) | all times | S14 paper (audit); elementary | K1, K2, K3, K4, K7 |
+| (b1) relation to `∼_∞` | cited | all times | S11 kernel + elementary | K1, K2 |
+| (b2) deterministic `f` | cited | all times | reduces to (b1), S14 | K1, K2 |
+| (b2) general kernel | proved | all times | paper (here); Kemeny–Snell `unchecked`, unused | — |
+| (b3) | proved | all times; finite-horizon failure shown | paper (here) | rotation |
+| (b4) | proved | all times | paper (here) | K6 |
+| (c1) | proved | one step | paper (here) | K2, K4, K9 |
+| (c2) | cited (S2, S6); proved (`r_{R_μ} ≥ m/2`, overlap bound) | `R_μ` | S2, S6 paper (Main); paper (here) | K2 |
+| (c3) equal blocks | proved (`ε₁ ≤ ε_perm ≤ 2ε₁`) | one step | paper (here) | K2 |
+| (c3) unequal blocks | refuted (family `T_d`) | one step | paper (here) | K9 |
+| (c4) | proved (two-sided bounds; max at `R_μ − 1`); window converse refuted | all times | paper (here) | K2, K4, K8, rotation |
+| (d1) | proved; magnitude cited | any horizon containing `k+1` | elementary; S6 paper (Main) | K4, K8 |
+| (d2) | proved (gap); cited (posteriors) | step `t` | elementary; S7 kernel with its unformalized step + paper (Main) | K4 |
+| (d3) | proved | all times; window failure shown | paper (here) | K6, rotation |
+| (d4) | proved, each direction | all times | paper (here) | K7, K8 |
+| (e1) | cited (deterministic); proved (stabilization, relation to `T(P)`) | all times / horizon `K` | S11 kernel; S10 paper (Main); paper (here) | K1, K2 |
+| (e2) | proved | all times | paper (here); S7 (c) step | rotation, K6 |
+| (e3) | proved | all times | paper (here) | K2, K4 |
+| Open question | precise form; well-posedness proved | — | paper (here); `ControlledQuotient.lean` kernel | — |
+
+No statement is `open`. Every verdict depends only on green controls (CK-1).
+
+## 6. Plan-time readings R1–R7
+
+Each was re-derived; none is reported as a finding.
+
+| Reading | Re-derivation | New |
+|---|---|---|
+| R1 | (a1), (b1) cited from S14 and S11 with elementary steps; H1 verdict `holds as stated` as disclosed. The finiteness clause is sharpened (§7, D1) | no |
+| R2 | (a2) from stationarity, Chapman–Kolmogorov, Lemma A and S4 | no |
+| R3 | S8/K5 refute the stochastic conclusion on finite horizons; product case confirmed. The correlated and inhomogeneous cases ((a2′)) were listed as not readable in advance | no (for R3's content) |
+| R4 | (c2) `r_N ≥ m/2` by S3's contraction and the triangle inequality | no |
+| R5 | Equal blocks with all row maxima above `½`: modal map a permutation; K9: `ε₁ = 2/(M+2)`, modal map not injective. The inference "approximate H1 fails" is not established by K9 under `ε_perm` (§7, D2) | no |
+| R6 | (c1) `ε₁ ≤ η ≤ 2ε₁` | no |
+| R7 | (d4) elementary under `μ_u` | no |
+
+## 7. Discrepancies with the plan (recorded; the plan is not revised)
+
+- **D1 (R1, finiteness).** R1 says finite `X` makes forward compatibility sufficient. The argument uses only finite `Y` and surjective `φ` ((a1) remark). The H1 verdict is unaffected.
+- **D2 (R5, measure of approximate H1).** R5 reads failure of approximate H1 for unequal blocks from K9's non-injective modal map. Under the error of the best bijective rule, K9 gives `ε_perm = 2ε₁`, the same constant as for equal blocks. The failure for unequal blocks is established by the family `T_d` ((c3)), not by K9.
+- **D3 (proof route of (a2)).** The plan lists S20 among the routes; the proof uses S4 directly and does not need S20.
+
+## 8. Off-`main` references (§A.42 item 8)
+
+The references are those of plan §8, with the same classifications; this record adds none. Every source used as support (S2–S11, S14, `ControlledQuotient.lean`) is on `main` at `D`. S13, S16 and S17 are not used.
+
+## 9. Open items
+
+- Independent result review of this record (plan §7, CK-4).
+- The open question, in the precise form of §4; no work toward it was done.
+- Whether the constant 2 in `ε_perm ≤ 2ε₁` for equal blocks ((c3)) is sharp; K2 attains ratio 1.
+- External citations (Kemeny–Snell §6.3, §6.4; the textbook statement of Fano's inequality) remain `unchecked`; nothing rests on them.
+
+## 10. Checkpoints (§A.41)
+
+| Invariant | Check |
+|---|---|
+| No manuscript or posit-ledger edit | `git diff --name-only D..E` lists only `PLAN.md`, `PLAN-REVIEW.md` and `RESULT.md` in this unit's directory (checked at the final commit of this record) |
+| Controls green before verdicts | §1, committed before §2 |
+| R-items not credited | §6 |
+| Horizon stated | §5, column "Horizon" |
+| External citations | §0, §9: all `unchecked`; none supports a `cited` label |
