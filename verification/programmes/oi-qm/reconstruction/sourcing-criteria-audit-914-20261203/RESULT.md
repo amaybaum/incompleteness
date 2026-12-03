@@ -19,7 +19,8 @@ criterion, premise or sourcing status changes. Physical measurement sourcing rem
 **Owner decision closing the search.** Recorded at #914 comment 7370262762, posted from the
 `amaybaum` account at 2026-12-03T06:48:52Z; the owner gave the decision shortly before that time.
 The text is as supplied verbatim by the designated writer; this audit had no web access and did not
-read the record itself:
+read the record itself. The independent result review confirmed the text verbatim against the
+record:
 
 > "Retain option B: finish with the established findings and explicitly identify the remaining
 > gaps. Do not expand the search simply to achieve exhaustive administrative completeness. Then use
@@ -151,12 +152,11 @@ preparation condition shared with BT L13, and it is not the first gap for Q-A.
    reversibility is neither necessary nor sufficient for operational persistence, so
    (C2-structural) cannot stand in for observer-record adequacy. This is the audit writer's
    statement, supported by the derivation of both directions below.
-   - Not sufficient: in a bijective realization the past is a function of the global state, but an
-     observer reads a bounded region in a bounded window, and the link that remains open in §2 is
-     exactly an executing read of the retained value into a held record.
-   - Not necessary: an operational record needs only the delay and fidelity of its named use, and a
-     non-bijective (dissipative) dynamics can hold a bistable record for that window while erasing
-     global history.
+   - Not sufficient: on BT's box the full field retains \(h\) on every slice (BT L15), so the past
+     is globally recoverable. Yet for ticks 2 through 11 both receiver slices agree across the two
+     \(h\) arms (BT L31), so a read confined to the receiver in that window retrieves nothing.
+   - Not necessary: e.g. \(\varphi(r,e)=(r,0)\) on \(\{0,1\}^2\): not injective, \(r\) retained
+     for every window, \(e\) not recoverable.
    - Context only: the closest owner statement, #914 comment 7368650338 (`amaybaum`,
      2026-12-03T05:21:23Z), reads "If these capabilities can be composed to support later
      retrieval, the requirement is satisfied." It does not state the sentence above.
@@ -210,8 +210,7 @@ preparation condition shared with BT L13, and it is not the first gap for Q-A.
 
 The hits that bear on this instance are CT3, law-lift, cenv-screen and the two p8-p12 records cited
 above. None of the "executing read" hits shows an executing read into a held record under this
-instance. The first search, before the result review, did not include CT3, law-lift, cenv-screen or
-p8-p12.
+instance.
 
 ### I.6 Implications under PLAN.md §8 (proposals)
 
@@ -246,7 +245,7 @@ Each control is run through the §4 rule using its stated sets.
 | K+ | {R-f, R-o, F} | X-mem, {R-f, R-o} | {F}, ∅ | (4). Persistence component: G2 fires, because removing it lets s2 assume a window Δ and fidelity 1−ε not shown, so it is kept at R-o. Origin component: no traced step uses origin and no test fires, so it is dropped. | (4), {F}, G2, keep persistence, drop origin | pass |
 | K-J | {R-f, F} | X-form, {R-f, F} | ∅, ∅ | (3). R-f cited at s1, F at s1–s2 | (3) | pass |
 | K4 | {R-f} | X-mem, {R-f, R-o} | ∅, {R-o} | (5) | (5), {R-o} | pass |
-| K− | {R-f, F, T} | X-exist, {R-f} | {F, T}, ∅ | (4). G1: s1 uses existence only, and R-f is kept. G2–G4: no fidelity, window, supplied encoding or consumed resource occurs in X-exist. No test fires on F or T, so the restatement keeps R-f only. | (4), {F, T}, no G-test, keep R-f | pass |
+| K− | {R-f, F, T} | X-exist, {R-f} | {F, T}, ∅ | (4). R-f is in U and is retained as such; no G-test fires on the excess components F and T ("a G-test fires" is read as firing on an excess component). G2–G4: no fidelity, window, supplied encoding or consumed resource occurs in X-exist. No test fires on F or T, so the restatement keeps R-f only. | (4), {F, T}, no G-test, keep R-f | pass |
 | K-M | {R-f, F} | X-mem, {R-f, R-o} | {F}, {R-o} | (6) | (6), {F}, {R-o} | pass |
 | K-G | {R-f, R-o} | X-copy, {R-f} | {R-o}, ∅ | (4). G4 fires on the blank-stock accounting, because s1 consumes one blank state whose source is not stated. The accounting is kept at the claim's level, R-f, and only the undetected R-o excess is dropped. | (4), {R-o}, G4, keep the accounting | pass |
 
@@ -284,13 +283,13 @@ the stated level, read from the cited wording.
 | --- | --- | --- | --- | --- | --- |
 | SC-01 | `papers/Main.md` L652. Applied at L670 and L696. | "The physical sourcing of the corresponding preparation, memory and readout remains open." | Manuscript | not stated | not stated. Read as {R-f, R-o} from "physical sourcing" (writer reading). |
 | SC-02 | `verification/programmes/oi-qm/PROGRAMME.md` L82, L108, L216; `verification/audits/foundations/exec-source-audit.md` L12–30 ("The question"). Lift, phase and coherent-continuum audits grouped here. | "every operation the present interface sources preserves nonnegative entries" (L82); "\"represented\" is a disqualified ground for any sourcing claim, at any rank" (L216) | Programme record; audits owner-called | "Representational presence of such a property therefore cannot ground a sourcing claim" (L108) | {R-f, R-o}: available under the stated observer access |
-| SC-03 | `…/controller-preparation-1-20261108/SELECTION.md` L32–36 (#866 source gate); `…/native-producer-2-20261117/SOURCE-SCREEN.md` L26–34 (admission) | "The gate requires a source identifying an actual interaction under the selected, unchanged OI rule, together with its preparation resources, timing and setting source" (L32–33). NP-2: "The test must expose the producer's initial resource, not move the preparation obligation one step back" (L26–27); "an eligible initial/boundary-law or autonomous history source" (L31–32). | #866. CP-PREP-1 (2026-11-08) records the owner scope at #866 c.6718471099 as provenance, not quoted. NP-2 applies "the Issue's existing rule" (L37) under the owner's "Proceed as suggested" (2026-11-17, #866 c.6944522254, as quoted at L17–19). | "An abstract gate with the same logical function, or a specification of a desired initial state, is insufficient" (L35–36) | {R-f, R-o, F, T}. R-o: the interaction is executed. F: the source of the preparation is required, not only a preparation class (NP-2 L26–32). T: the regress ends at an "independently justified" law, which requires "independent physical justification for this particular resource/preparation law" (PREP-REGRESS-1 NSC-2, NSC-5; see the SC-03 consolidation below). |
+| SC-03 | `…/controller-preparation-1-20261108/SELECTION.md` L32–36 (#866 source gate); `…/native-producer-2-20261117/SOURCE-SCREEN.md` L26–34 (admission) | "The gate requires a source identifying an actual interaction under the selected, unchanged OI rule, together with its preparation resources, timing and setting source" (L32–33). NP-2: "The test must expose the producer's initial resource, not move the preparation obligation one step back" (L26–27); "an eligible initial/boundary-law or autonomous history source" (L31–32). | #866. CP-PREP-1 (2026-11-08) records the owner scope at #866 c.6718471099 as provenance, not quoted. NP-2 applies "the Issue's existing rule" (L37) under the owner's "Proceed as suggested" (2026-11-17, #866 c.6944522254, as quoted at L17–19). | "An abstract gate with the same logical function, or a specification of a desired initial state, is insufficient" (L35–36) | {R-f, R-o, F, T}. R-o: the interaction is executed. F: the source of the preparation is required, not only a preparation class (NP-2 L26–32). T, by the writer's reading of "independently justified law" as T: the regress ends at an "independently justified" law, which requires "independent physical justification for this particular resource/preparation law" (PREP-REGRESS-1 NSC-2, NSC-5; see the SC-03 consolidation below). |
 | SC-04 | `…/repeatable-measurement-feasibility-20261118/PROTOCOL.md` L13, L16 | "Name a forward physical producer for the common incoming law and a native request interface. Include its initial or boundary supply" (L13); "A sourced pass requires ready, write, retain and read on the same evolution across two opportunities with physical timing and complete records" (L16) | #1377, owner paper-only approval (L3), 2026-11-18 | "A prescribed inverse image, a supplied ordered bank, and conditioning on the ready event are comparison cases" (L13) | {R-f, R-o, F} |
 | SC-05 | `…/diffusion-readiness-20261118/PROTOCOL.md` L63–64, L69–75 | "Equality must have a source in the same model" (L64); "The first missing physical link gives UNSOURCED at that checkpoint" (L69) | #1363 under #866 c.6968318250, 2026-11-18 | "A prepared layer, imported diffusion equation, externally stipulated heat bath or added controller cannot qualify it" (L70–71) | {R-f, R-o, F} |
-| SC-06 | `…/o-acc-native-record-20261117/O-ACC.md` L104–111, L121–124 | Preparation: "A native process prepares or heralds two distinguishable values of M with a common justified background". Settings: "a native writer and source law must be identified". Write, hold, read and repeat executed by phi. "UNSOURCED / NOT PASSED: the producer, retained cell or executing read is missing." | #914 O-ACC, under #914 c.6941836991. The accrec audit (`…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L28) records that comment as an assistant-written relay, "not an owner-voice GitHub comment". | "A law conditional on analyst labels is not a native experimental law" (L114) | {R-f, R-o, F, T}. T: "justified background" and "source law". |
+| SC-06 | `…/o-acc-native-record-20261117/O-ACC.md` L104–111, L121–124 | Preparation: "A native process prepares or heralds two distinguishable values of M with a common justified background". Settings: "a native writer and source law must be identified". Write, hold, read and repeat executed by phi. "UNSOURCED / NOT PASSED: the producer, retained cell or executing read is missing." | #914 O-ACC, under #914 c.6941836991. The accrec audit (`…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L28) records that comment as an assistant-written relay, "not an owner-voice GitHub comment". | "A law conditional on analyst labels is not a native experimental law" (L114) | {R-f, R-o, F, T}. T, by the writer's reading of a justified law as T: "justified background" and "source law". |
 | SC-07 | `…/oiqmsel-m2-cpers-20261105/PREREG.md` L587–595, quoting SPEC §4.5 (c.6665278924) | "For every extension: UNSOURCED." | SPEC, as quoted | "A mathematical separation without access stays a scoped gap" (L595) | {R-f, R-o} (access) |
 | SC-08 | `verification/audits/foundations/a1-10-recurrence-premises/PREMISE-LADDER.md` L45. In scope where applied to observer selection, retention, readback and readout (A1-05, A1-06, A1-08 rows). | "\"SOURCE GAP\" means a premise required for application is not independently selected or supplied, even if the conditional mathematics is valid." | A1 programme records | not stated | {R-f, R-o, F, T}. T for law premises (equilibrium state, μ); R-o for readout, retention and readback. |
-| SC-09 | `…/physical-coupling-pc1/preregistration.md` L176–205; `…/measurement-record-formation/amendments/MR-star.md` L1364–1366 | Selection branch: "A principle Σ fixes (Obs, μ)", independently motivated, with necessity assessed by deletion control (L188–200). Invariance branch: "The verdict is proved for every member of an admissible class 𝒜" (L205). MR-star: "a selection principle for μ, with its necessity assessment, or an admissible class whose members supply a prepared quiet region". | PC-1 preregistration; MR-1 amendment | "Σ is stated without reference to R, P, Φ_min or any §7 value" (L190) | Disjunctive. Selection branch: {R-f, F, T}. Invariance branch: {R-f} with robustness over 𝒜. |
+| SC-09 | `…/physical-coupling-pc1/preregistration.md` L176–205; `…/measurement-record-formation/amendments/MR-star.md` L1364–1366 | Selection branch: "A principle Σ fixes (Obs, μ)", independently motivated, with necessity assessed by deletion control (L188–200). Invariance branch: "The verdict is proved for every member of an admissible class 𝒜" (L205). MR-star: "a selection principle for μ, with its necessity assessment, or an admissible class whose members supply a prepared quiet region". | PC-1 preregistration; MR-1 amendment | "Σ is stated without reference to R, P, Φ_min or any §7 value" (L190) | Disjunctive. Selection branch: {R-f, F, T}. Invariance branch: {R-f} with robustness over 𝒜. PLAN.md §4 does not provide for a disjunctive S(c); each branch is evaluated separately and both verdicts are reported. This application is not fixed by the plan. |
 | SC-10 | #1147 c.6894144708 (off `main`; quoted in the off-`main` section): O-RDY N-0 to N-8 and the origin rule | N-8: "Readiness carried by a measure, declared or derived, is not a source". The origin rule labels it "relative to μ" or "relocation". | `amaybaum`, 2026-11-15T12:13:48Z; confirmed at #1169 c.6894115930 | the same text | {R-f, R-o, F}. N-1 to N-7 are at R-o; the N-8 origin rule is F. |
 | SC-11 | Owner Q8 (PLAN.md §3) | "It is relative to μ if used in place, and relocation if moved by φ." | `amaybaum`, 2026-11-15 | not stated | {R-f, R-o}, as read in PLAN.md §6 item 4 (resource accounting, G4) |
 | SC-12 | Owner Q9 with D-OB7 (PLAN.md §3) | "A native ready input for a use needs gating by φ." D-OB7: conditioning "does not establish a physical mechanism that selects the probability law or generates a laboratory preparation". | `amaybaum`, 2026-11-15; D-OB7 at #866 c.6649267203, quoted only as Q9 quotes it | not stated | {R-f, R-o}, as read in PLAN.md §6 item 4 (an operation, G1) |
@@ -300,9 +299,9 @@ the stated level, read from the cited wording.
 | SC-16 | Candidate: nonlinear record protection | — | — | — | no level of its own (PLAN.md §3) |
 | SC-17 | Candidate: privileged capability of observers | — | — | — | not stated |
 | SC-18 | `…/native-apparatus-source-20261113/support/tune-confirmed/TUNE-1-SOURCING-r2.md` L27–35 (owner item, quoted there), parts (a)–(f) at L139–144, verdict L14 and L366 | Each of dynamics, preparation, control interface, readout, memory and resource scaling "marked either as following from OI's stated premises or as unsourced"; "Stop rule: if no complete candidate can be identified, it stops at the first precise missing physical ingredient." | `amaybaum`, #1169 c.6854241002, 2026-11-13T13:24:47Z, as quoted at L27–35 | not stated; REC-1 r7's separation "definable / reachable-under-fixed-dynamics / physically derived" is kept (L52–54) | {R-f, R-o, F}. R-o: an actual control interface and readout. F: "physically derived" preparation, beyond reachable under fixed dynamics. |
-| SC-19 | `…/physical-source-hypotheses-20261118/LEDGER.md` L191–201 (families PSH-STATE, PSH-NEQ, PSH-MIX, PSH-ACCESS, PSH-ENERGY), decision rules L213 | PSH-STATE: "a probability on specified physical variables … and its independently specified selection or preparation history"; PSH-ACCESS: "concrete degrees of freedom, couplings, clock, setting generator, register and subsequent read on the same cut", and "a decoder selected after observing the answer cannot qualify". | Ledger record, as stated at its head | circular inputs: a supplied probability or observable that encodes the target | {R-f, R-o, F, T}. R-o: PSH-ACCESS. F and T: PSH-STATE's independently specified history of a probability law. PSH-MIX is a guard on (EM), and PSH-ENERGY is out of scope. |
+| SC-19 | `…/physical-source-hypotheses-20261118/LEDGER.md` L191–201 (families PSH-STATE, PSH-NEQ, PSH-MIX, PSH-ACCESS, PSH-ENERGY), decision rules L213 | PSH-STATE: "a probability on specified physical variables … and its independently specified selection or preparation history"; PSH-ACCESS: "concrete degrees of freedom, couplings, clock, setting generator, register and subsequent read on the same cut", and "a decoder selected after observing the answer cannot qualify". | Ledger record, as stated at its head | circular inputs: a supplied probability or observable that encodes the target | {R-f, R-o, F, T}. R-o: PSH-ACCESS. F and T, by the writer's reading: PSH-STATE's independently specified history of a probability law. PSH-MIX is a guard on (EM), and PSH-ENERGY is out of scope. |
 | SC-20a | `…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L27 (owner disposition, quoted there) | D-07(a): "Native previous-slice access requires a *derived physical readout/retention mechanism*, not simply the appearance of the previous slice in the update rule." | `amaybaum`, #914 c.6566997020, 2026-11-02T01:36:29Z, as quoted at L27 | the previous slice's appearance in the rule taken as access | {R-f, R-o}: a retention and readout mechanism executed under φ |
-| SC-20b | `…/accrec-914-20261201/QM-ACCREC-PLAN.md` L39–46 (D2) | Native only if φ produces the access with no access choice beyond I6 and H-cur, no operation outside φ, no probability rule, and "every initial condition it uses is physically sourced, with the regress ended as PREP-REGRESS-1's NSC-2 requires"; ceiling K-16, quoted: "Sharp positives never exceed RR-AVAILABLE[H-sel] and cannot be promoted to SOURCED." | Unit plan, quoting the owner's D-07(a) and K-16 | as SC-20a, and an unsourced initial condition | {R-f, R-o, F, T}: inherits SC-03's regress endpoint through NSC-2 |
+| SC-20b | `…/accrec-914-20261201/QM-ACCREC-PLAN.md` L39–46 (D2) | Native only if φ produces the access with no access choice beyond I6 and H-cur, no operation outside φ, no probability rule, and "every initial condition it uses is physically sourced, with the regress ended as PREP-REGRESS-1's NSC-2 requires"; ceiling K-16, quoted: "Sharp positives never exceed RR-AVAILABLE[H-sel] and cannot be promoted to SOURCED." | Unit plan, quoting the owner's D-07(a) and K-16 | as SC-20a, and an unsourced initial condition | {R-f, R-o, F, T}: inherits SC-03's regress endpoint through NSC-2 (T by the writer's reading of an independently justified law) |
 
 **Starting sources read and classified as out of scope or applying** (no further defining site):
 - Main L76 is out of scope. It states conditions of the characterization that are met in every
@@ -378,7 +377,7 @@ or formation (Form).
 | i8 | Detector readiness maintained by a temperature gradient | diffusion ASSESSMENT L3, PROTOCOL L69 | {R-f, R-o} | open target | Der, Op | 3 | yes |
 | i9 | O-ACC: one retained tick of access is native | O-ACC L121–124; #914 body O-ACC row | {R-f, R-o} | open target | Der, Op | 3 | yes |
 | i10 | SPEC interfaces have native access | PREREG L587–595 | {R-f, R-o} | open target | Der, Op | 3 | yes |
-| i11 | Observer selection applied to actual regions: no observer satisfying (C2-slow) in a sufficiently fast-mixing equilibrium; the anti-Boltzmann-brain exclusion | Main L762, L770, L772; gated by P8-S (A1-05 `SOURCE-MATRIX.md` L3, L24, L39) | {R-f, F, T} | L762 takes "its local equilibrium macrostate in the sense of canonical typicality", a typicality step (T), whose down-closure contains F. The theorem is conditional on (EM) (L758). | Der, Form | 1 (exceeds the row) | no |
+| i11 | Observer selection applied to actual regions: no observer satisfying (C2-slow) in a sufficiently fast-mixing equilibrium; the anti-Boltzmann-brain exclusion | Main L762, L766, L770, L772; gated by P8-S (A1-05 `SOURCE-MATRIX.md` L3, L24, L39) | {R-f, F, T} | L766 takes "its local equilibrium macrostate in the sense of canonical typicality" (proof L768), a typicality step (T), whose down-closure contains F. The theorem is conditional on (EM) (L758). | Der, Form | 1 (exceeds the row) | no |
 | i12 | Physical retention and readback of actual records under the P8 bound | A1-05 L22–23; Main L772 ("Its relation to a laboratory partition's effective mixing time and readback remains open") | {R-f, R-o} | open target (persistence) | Der, Op | 3 | yes |
 | i13 | Identification of the observed registers with a real scalar site family | A1-08 `FIELD-SOURCE.md` L3; EL-PLAN L63, L173 | {R-f, R-o} | open target | Der, Op | 3 | yes |
 | i14 | Selection of the operational law (PC-1; MR-1 stage 2) | PC1 L176–205; MR-star L1364–1366 | {R-f, R-o} | open target | Der, Op | 4 | yes |
@@ -486,22 +485,22 @@ that fire on it. "W-only" means the verdict rests only on writer-reading pairs.
   Restatement proposal: the background and setting laws form a class specified independently of
   the target, and the result is robust across that class.
 - **SC-07: (3) justified.** W-only.
-- **SC-08: (3) justified.**
-  - T and F are cited with i11, a traced claim on `main` (Main L762, L770).
+- **SC-08: (3) justified.** Traced for T and F; R-o reading-only.
+  - T and F are cited with i11, a traced claim on `main` (Main L762, L766, L770).
   - R-o is cited only with W pairs (i12, i13).
   - The T component concerns observer selection (P8), not a QM reconstruction claim.
 - **SC-09: weaker than needed under the invariance branch, (5) with deficit {R-o}.** Under the
   selection branch it is (6), with excess {F, T} and deficit {R-o}. W-only. The criterion selects a
-  law; it does not require the operations that realize that law to be executed.
+  law; it does not require the operations that realize that law to be executed. PLAN.md §4 does not provide for a disjunctive S(c); each branch is evaluated separately and both verdicts are reported. This application is not fixed by the plan.
   The corpus states the missing component elsewhere: SC-25 (`…/bs-nl-1059-20261201/PRESERVATION.md`
   L24) requires "an independently sourced preparation and readout" for a law-selection claim, and
   the PC-1 preregistration itself requires an operation of the semantics for its dephasing control
   (L343). Neither is attached to SC-09's selection fork at its defining site.
 - **SC-10: (4), excess {F}.** W-only. Components:
-  - N-1 to N-5 and N-7: G1, kept;
+  - N-1 to N-5 and N-7: G1, kept (rows quoted in the off-`main` section);
   - N-6: G4, kept;
-  - N-0 target neutrality, and a declared μ-datum chosen for the target: G3, kept;
-  - N-4 and N-5, held until use: G2, kept;
+  - N-0 target neutrality (N-0(a) quoted in the off-`main` section), and a declared μ-datum chosen for the target: G3, kept;
+  - N-4 and N-5, "held until `U`" (N-5): G2, kept;
   - N-8 applied to readiness carried by a derived measure that is specified independently of the
     target and booked as consumed (N-6): no test fires, dropped.
 - **SC-11: (3) justified.** W-only, on the reading of PLAN.md §6 item 4. Under that reading,
@@ -509,7 +508,8 @@ that fire on it. "W-only" means the verdict rests only on writer-reading pairs.
   the resource.
 - **SC-12: (3) justified.** W-only.
 - **SC-13: (4), excess {F} at L6.** W-only. L6's seed and quiet region: the quiet region is booked
-  in the Rd ledger (branch PLAN L135, G4), and the seed class is fixed before scoring (G3). No test
+  in the Rd ledger (branch PLAN L135, G4), and the seed class is fixed before scoring (G3;
+  branch `PLAN.md` L99 at `4cd01c5c`: "The class is fixed before any output."). No test
   fires on L6 beyond these, so L6 is proposed as not a prerequisite for i15. This is the condition
   stated in PLAN.md §6 item 5. Whether the chain reaches R-o is the branch's own result; it is not
   evaluated here.
@@ -557,8 +557,8 @@ SC-28). Four (SC-14 to SC-17) have none; their verdict (1) rests on the recorded
 
 | Basis | Count | Criteria |
 | --- | --- | --- |
-| A traced claim on `main` decides the verdict | 2 | SC-02 (i3), SC-08 (i11) |
-| One traced pair, with the decisive pairs resting on reading | 1 | SC-03 (i17, an exclusion result) |
+| A traced claim on `main` decides the verdict | 1 | SC-02 (i3) |
+| Traced in part, with the rest resting on reading | 2 | SC-03 (i17, an exclusion result); SC-08 (traced for T and F through i11; R-o reading-only, i12 and i13) |
 | Reading only (writer-fixed U on open targets) | 22 | SC-01, SC-04 to SC-07, SC-09 to SC-13, SC-18, SC-19, SC-20a, SC-20b, SC-21 to SC-28 |
 
 **The traced claim that would decide each "stronger than needed" proposal.** A proposal of type
@@ -593,7 +593,7 @@ The table is quoted from #914 comment 7368335270 (`amaybaum`, 2026-12-03T05:03:5
 | --- | --- | --- |
 | Embedded observers can exist (R-f) | i11 at {R-f, F, T}, conditional on (EM). Main L594 shows existence of a realizing dynamics for supplied data (R-f, Rep). | The one traced claim about where observers can exist uses T, above the row. |
 | Physical measurements are possible (R-f) | Main L594 (Rep, R-f); Stage 1 links 1–3 at R-o on the §3.2 rule | Consistent with the row |
-| Preparation and readout are physically accessible (R-o) | i1, i4, i5, i7–i10, i12, i13, i15, i16, i18, i20–i24 (open); i3 and i17 (negative R-o results, traced) | Consistent. Every criterion attached here except SC-01, SC-02, SC-07, SC-11, SC-12, SC-20a and SC-21 to SC-23 demands F or T beyond the row (§5). |
+| Preparation and readout are physically accessible (R-o) | i1, i4, i5, i7–i10, i12, i13, i15, i16, i18, i20–i25 (open); i3 and i17 (negative R-o results, traced) | Consistent. Every criterion attached here except SC-01, SC-02, SC-07, SC-11, SC-12, SC-20a and SC-21 to SC-23 demands F or T beyond the row (§5). |
 | Quantum statistics emerge (derivation of the operational law) | i2, i6, i14 (open). On the Rep axis, the representation equivalence; Main L696: "the operational theory's unique selection remaining open". | Derivation not met. SC-09 is weaker than the row. |
 | Formation from specified precursors (F) | No traced claim on `main` in the census so far | F appears only as a component of criteria attached to row 3 and 4 claims |
 | Generic (T) | No traced claim about quantum behaviour | T appears in SC-06 (row 3) and SC-08 (i11, observers) |
@@ -601,7 +601,7 @@ The table is quoted from #914 comment 7368335270 (`amaybaum`, 2026-12-03T05:03:5
 
 ### II.7 Implications under PLAN.md §8 (proposals)
 
-1. **Q-A.** Q-A is not established for observer records. This comes from STAGE1-RESULT.md, as revised after its result review.
+1. **Q-A.** Q-A is not established for observer records. This comes from Part I.
    - The remaining gap is an executing read into a further held record, together with a stated
      observer-record delay and fidelity.
    - #1736 tests the persistence of a single carrier, which supplies neither. It is not proposed
@@ -610,24 +610,54 @@ The table is quoted from #914 comment 7368335270 (`amaybaum`, 2026-12-03T05:03:5
 2. **First §8 branch.** The branch that would move #1735 and #1736 off the critical path requires
    Q-A to be established, including observer-record adequacy. That is not met, so no such proposal
    is made.
-3. **Restatement at R-o.** SC-03, SC-04, SC-05, SC-06, SC-10, SC-13, SC-18, SC-19 and SC-20b are proposed for restatement
-   at R-o.
+3. **Restatement at R-o.** SC-03, SC-04, SC-05, SC-06, SC-10, SC-13, SC-18, SC-19, SC-20b and SC-24 are proposed for
+   restatement at R-o.
    - The kept guards are executed operations (G1), retention window and fidelity (G2), IR (G3) and
      resource accounting (G4).
    - Only the origin (F) and justified-law (T) components that no test detects are dropped.
    - This rests only on open-target U fixed by the writer; no traced claim on `main` decides it.
      SC-03's one traced pair, i17, is an exclusion result and does not decide it (§5a).
 4. **SC-08** is justified at T through the traced claim i11, so it is confirmed for that component.
-   The status stays NOT PASSED. This rests on a traced claim on `main` (Main L762, L770).
+   The status stays NOT PASSED. The T and F components rest on a traced claim on `main` (Main L762,
+   L766, L770); its R-o component rests on reading only (i12, i13).
 5. **SC-09** is weaker than needed. Proposal: pair the law-selection fork with an R-o requirement on
    the operations that realize the selected law. SC-25 already states that requirement for
    law-selection claims (bs-nl PRESERVATION L24), so the proposal is to cite it at SC-09's
    defining sites. This rests only on the writer reading.
-6. **SC-01, SC-07, SC-11 and SC-12** are confirmed as stated. This rests only on the writer reading.
+6. **SC-01, SC-07, SC-11, SC-12, SC-20a, SC-21 to SC-23 and SC-25 to SC-28** are confirmed as
+   stated. This rests only on the writer reading (reading-only).
    **SC-02** is confirmed and rests on the traced claim i3.
 7. **SC-14 to SC-17** are not entered as criteria unless a claim citing them is found. This rests
    on the recorded searches.
 8. Physical measurement sourcing remains NOT PASSED. Any change is a separate owner decision.
+
+### II.8 Search closed; remaining gaps
+
+The search is closed as it stands, under the owner's option B (Standing). No round 6 is run, and the
+plan is not amended to adopt the N1/N2 narrowing. **No inventory-complete claim is made**: the
+invariant "orphans zero" (PLAN.md §7, invariant table) is not met. The remaining gaps, named:
+
+1. **Round-6 vocabulary not searched:** "specified and sourced before", "may be selected because",
+   "frozen before", "failure-inclusive", "admissible class" (from SC-25 to SC-28, §II.8b).
+2. **650 N1-not-N2 lines not read:** lines in 343 files that carry a stem near requirement
+   vocabulary and an object of the inclusion rule but are not rule-shaped (§II.8b).
+3. **About 29,350 stem lines outside N1 not classified:** of the 30,075 lines in 1,842 files that
+   match at least one stem, those outside N1 (§II.8b). The locators "admission" (186 files) and
+   "measurement sourcing" (176 files) were used only through the extractions of §II.8b.
+4. **Nine orphans with no defining site on `main`:** the QX family, QPHEN, the purification
+   admission gates, the spatial-screen gates, the Born-selection gates, detection correspondence,
+   INT-AVAIL's "recorded contract", the #1064 native obligations, and "I13" / "untailored prior"
+   (§II.8a). With item 5, ten items cannot be closed from `main`.
+5. **One item defined only off `main`:** Q-C2-1 and Q-C2-2, defined in drafts at `820519cf`
+   (§II.8a).
+
+Also classified in aggregate rather than line by line: the 12-01 and 12-02 attempt plans,
+`…/selection-discriminator-20261113/` and the a1-06 and a1-free-p12b audits (§II.2).
+
+**Effect on the verdicts.** The verdicts hold for the 29 inventoried criteria (SC-01 to SC-28, with
+SC-20 split) and the 26 claims mapped (i1 to i18, i20 to i25, i27, i28). A criterion or claim in the
+unread material could change the verdict of the criterion it joins; in particular a traced positive
+R-o claim in D(c) for any criterion of type (4) would decide that proposal (§II.5a).
 
 ### II.8a Orphans: defining sites sought
 
@@ -651,12 +681,14 @@ for it.
 | #1064 native obligations | `…/access-detection-erasure-914-20261202/1-TIMED-TAP-ACCESS-RESULT.md` L7 ("native preparation, setting, readout and access obligations"); `05-CONTEXTUALITY.md` L35 ("required native-to-lift correspondence") | none on `main` | Orphan. The sites enumerate its parts, which are the targets of SC-03, SC-06 and SC-10, but no file states what discharges them. |
 | #1358 outcome labels and rules | `…/native-producer-2-20261117/SOURCE-SCREEN.md` L29–34, L84–92; `…/prep-regress-1-20261119/RESULT.md` §2 | on `main` by quotation (PREP-REGRESS-1 NSC-1 to NSC-5) | Resolved: entered in SC-03 (§2, SC-03 consolidated). |
 | #914 c.6941836991 relay | `…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L28 | on `main` by quotation; "by its own text an assistant-written relay, 'not an owner-voice GitHub comment'" | Its items 1 and 4 (a physically sourced request/ready-state producer; a hard stop on any unsourced producer, cell or read) apply SC-03. Item 5 ("an externally checkable consequence") is a test requirement, not a level. Not an owner record, so not entered as a separate criterion. |
-| "I13", "untailored prior" | `…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L40 (Finding F-1: "not defined in any file on `main`") | none on `main` | Orphan, found by the accrec audit itself; confirmed by this audit's search. |
+| "I13", "untailored prior" | `…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L40 (Finding F-1: "not defined in any file on `main`") | none on `main` | Orphan with no defining site on `main`, found by the accrec audit itself; confirmed by this audit's search. |
 
 **Effect on the verdicts.** None of the orphans without a defining site enters a verdict. Each is a
 gate whose S is unknown, so the inventory-complete invariant (orphans zero) cannot be met from
-`main` alone: eight orphans have no defining site on `main`, and one (Q-C2-1/2) is defined only off
-`main`.
+`main` alone: nine orphans have no defining site on `main` (the eight gates above and "I13" /
+"untailored prior"), and one (Q-C2-1/2) is defined only off `main`. The writer's text in #914 comment
+7370262762 counts "the nine items that cannot be closed from `main`" (eight orphans and Q-C2-1/2,
+as supplied by the designated writer); with "I13" / "untailored prior" the count is ten.
 
 ### II.8b Orphan search
 
@@ -772,8 +804,7 @@ directory.
 | `drivab` | 267 | 46 | 0 | 0 |
 
 The union after N1 is 725 distinct lines in 365 files; after N2, 75 lines in 66 files. All 75 N2
-lines were read. (Earlier file counts, such as 1,618 for `sourc`, were taken
-without the `*.tex` and audit-directory exclusions.)
+lines were read.
 
 **Round 5** (the N2 lines, then the vocabulary of what they found). New defining sites:
 - SC-25: `verification/programmes/oi-qm/born/bs-nl-1059-20261201/PRESERVATION.md` L24.
@@ -800,40 +831,13 @@ SC-26); "explicit premise until" 1.
 | SC-24 | `verification/programmes/substratum/continuous-substates/native-later-operand-and-controller.md` L126–145 | "A next candidate must source an autonomous controller under the original preparation, with a physical setting register and a causal computation by its stated deadline … the hypothetical perturbation alone proves no admissible original-time source for that controller. It must retain old register information and all B/D residuals" | research note | a statistical label or assumed perturbation taken as an actuator (L130–133) | {R-f, R-o, F}. F: an "original-time source" for the controller. |
 | SC-25 | `verification/programmes/oi-qm/born/bs-nl-1059-20261201/PRESERVATION.md` L24 | "A law-selection claim requires an independently sourced preparation and readout, a predeclared admissible class and a fixed failure-inclusive comparison." | preservation record | law selection without executed preparation and readout | {R-f, R-o}, with IR and G4 |
 | SC-26 | `…/selection-discriminator-20261113/support/sel-access/SELECTION-ACCESS-1.md` L108; `…/drafts/tune-1-20261111/TUNE-1-STEP1.md` L1094, L1496 | "An observer access restriction must be sourced, not posited because it protects desired quantum outcomes." "Such a physical restriction must be sourced independently" | selection-access record; a quoted source at TUNE-1-STEP1 | an access restriction chosen for its outcome | {R-f, R-o}, with IR |
-| SC-27 | `verification/audits/operational/stochastic-observer-interface-audit.md` L105–107 | "Neither `Obs` nor `μ` may be selected because it yields indivisibility. Each must be sourced from already-stated observer access, read-write structure, or C1–C4, and frozen, **before** the induced process is defined" | audit preregistration | choosing the observable or measure for the result | {R-f} on the Der axis, with IR and an order guard |
-| SC-28 | `…/physical-state-operation-compatibility/criteria.md` L1–40 | "These data must be specified and sourced **before** choosing an available operation." "Do not define physical states as the orbit or reachable closure of basic preparations under the available operations." | research criteria (status line L3) | defining states from the operations whose compatibility is tested | {R-f} on the Der axis, with IR and an order guard |
+| SC-27 | `verification/audits/operational/stochastic-observer-interface-audit.md` L105–107 | "Neither `Obs` nor `μ` may be selected because it yields indivisibility. Each must be sourced from already-stated observer access, read-write structure, or C1–C4, and frozen, **before** the induced process is defined" | audit preregistration | choosing the observable or measure for the result | {R-f} on the Der axis, read from "sourced" (a reading), with IR and an order guard |
+| SC-28 | `…/physical-state-operation-compatibility/criteria.md` L1–40 | "These data must be specified and sourced **before** choosing an available operation." "Do not define physical states as the orbit or reachable closure of basic preparations under the available operations." | research criteria (status line L3) | defining states from the operations whose compatibility is tested | {R-f} on the Der axis, read from "sourced" (a reading), with IR and an order guard |
 
 **Termination.** Not reached; the search is closed as it stands (§II.8). Round 5 found new defining sites (SC-25 to SC-28). A round 6 over
 their vocabulary ("specified and sourced before", "may be selected because", "frozen before",
 "failure-inclusive", "admissible class") has not been run, and the narrowing leaves lines unread
 (§8).
-
-### II.8 Search closed; remaining gaps
-
-The search is closed as it stands, under the owner's option B (Standing). No round 6 is run, and the
-plan is not amended to adopt the N1/N2 narrowing. **No inventory-complete claim is made**: the
-invariant "orphans zero" (PLAN.md §5) is not met. The remaining gaps, named:
-
-1. **Round-6 vocabulary not searched:** "specified and sourced before", "may be selected because",
-   "frozen before", "failure-inclusive", "admissible class" (from SC-25 to SC-28, §II.8b).
-2. **650 N1-not-N2 lines not read:** lines in 343 files that carry a stem near requirement
-   vocabulary and an object of the inclusion rule but are not rule-shaped (§II.8b).
-3. **About 29,350 stem lines outside N1 not classified:** of the 30,075 lines in 1,842 files that
-   match at least one stem, those outside N1 (§II.8b). The locators "admission" (186 files) and
-   "measurement sourcing" (176 files) were used only through the extractions of §II.8b.
-4. **Eight orphans with no defining site on `main`:** the QX family, QPHEN, the purification
-   admission gates, the spatial-screen gates, the Born-selection gates, detection correspondence,
-   INT-AVAIL's "recorded contract" and the #1064 native obligations (§II.8a).
-5. **One item defined only off `main`:** Q-C2-1 and Q-C2-2, defined in drafts at `820519cf`
-   (§II.8a).
-
-Also classified in aggregate rather than line by line: the 12-01 and 12-02 attempt plans,
-`…/selection-discriminator-20261113/` and the a1-06 and a1-free-p12b audits (§II.2).
-
-**Effect on the verdicts.** The verdicts hold for the 29 inventoried criteria (SC-01 to SC-28, with
-SC-20 split) and the 26 claims traced (i1 to i18, i20 to i25, i27, i28). A criterion or claim in the
-unread material could change the verdict of the criterion it joins; in particular a traced positive
-R-o claim in D(c) for any criterion of type (4) would decide that proposal (§II.5a).
 
 ***
 
@@ -870,7 +874,7 @@ status. Every entry keeps its basis label (traced or reading-only).
     (§I.2), at R-o on the transversely uniform sector. Traced to `main` inputs; the derivation itself
     awaits the result review.
   - The anti-Boltzmann-brain exclusion i11, at {R-f, F, T}, conditional on (EM) (Main L758, L762,
-    L770). Traced. It concerns where observers can exist, not quantum behaviour.
+    L766, L770). Traced. It concerns where observers can exist, not quantum behaviour.
 - *Remaining gap:* an executing read that writes the retrieved value into a further held record,
   and an observer-record delay and fidelity for a named use (§I.2, §I.3). (C2-structural) cannot
   stand in for the second (§I.3 item 3). Traced.
@@ -891,8 +895,8 @@ status. Every entry keeps its basis label (traced or reading-only).
   - No positive native source of preparation, setting, readout, record or access is on `main`: i5,
     i7 to i10, i15, i16, i18, i21, i24, i25 are open targets.
 - *Remaining gap:* a positive native source at R-o for the operations of a measurement: the #914
-  targets O-INS, O-RDY, O-SET, O-REC and O-ACC. Eight gates that would test parts of it have no
-  defining site on `main` (§II.8 item 4).
+  targets O-INS, O-RDY, O-SET, O-REC and O-ACC. The orphan gates that would test parts of it have
+  no defining site on `main` (§II.8 item 4).
 - *Verdicts:* SC-02 justified (traced, i3). SC-03 stronger than needed, excess {F, T}, with one
   traced exclusion pair (i17) that does not decide it. SC-04, SC-05, SC-06, SC-10, SC-13, SC-18,
   SC-19, SC-20b and SC-24 stronger than needed (reading-only, weak). SC-01, SC-11, SC-12, SC-20a,
@@ -903,9 +907,10 @@ status. Every entry keeps its basis label (traced or reading-only).
   and independence guards on the representation), and SC-01 as applied at Main L99.
 - *What `main` establishes:* on every finite accessible horizon the stochastic laws S, their finite
   reversible deterministic realizations D and the fixed-basis unitary/Born representations
-  \(Q_{\mathrm{fb}}\) are the same class, \(S\iff D\iff Q_{\mathrm{fb}}\) (Main L82, L99; kernel
-  `S_imp_D`, `D_imp_Qfb`, `Qfb_imp_S`, assembled in `finite_horizon_equivalence`). The existence of a
-  unitary/Born representation "requires neither C4 nor indivisibility" (Main L445). Kernel-checked,
+  \(Q_{\mathrm{fb}}\) are the same class, \(S\iff D\iff Q_{\mathrm{fb}}\) for a supplied law
+  (Main L82, L99, L445; kernel `verification/lean-mathlib/OIBridge/Equivalence.lean`: `Qfb_imp_S`
+  L245, `D_imp_Qfb` L294, `S_imp_D` L422, assembled in `finite_horizon_equivalence` L462). The
+  existence of a unitary/Born representation "requires neither C4 nor indivisibility" (Main L445). Kernel-checked,
   at R-f on the representation axis. Traced.
 - *Remaining gap:* Main L445: "The remaining question is not whether a quantum representation
   exists, but whether an entire controlled family of preparations, coherent instruments, and
@@ -937,8 +942,10 @@ status. Every entry keeps its basis label (traced or reading-only).
   "Functional realizability should generally suffice". On the findings, the R-o components kept by the G-tests
   (executed operation, window and fidelity, independence, resource accounting) are what these
   claims use, and the F and T components of SC-03, SC-04, SC-05, SC-06, SC-10, SC-13, SC-18, SC-19,
-  SC-20b and SC-24 are not used by any traced claim (§II.5a). This is consistent with that phrase; it
-  rests on reading only for the positive claims.
+  SC-20b and SC-24 are not used by any traced claim (§II.5a). The findings agree with that phrase in
+  that no traced claim uses an F or T component; they differ in level: the kept components are at
+  R-o (Q2 row 3, 'Realizable operational procedures'), above R-f. This rests on reading only for the
+  positive claims.
 - **Quantum capabilities:** nonclassical operations beyond the present interface (i4 with O-PHASE),
   coherent phases available to the observer (i23), operational interference and entanglement (i2),
   and the selection of the quantum class (i6, i14). Assessments (3), (4) and the nonclassical part
@@ -959,8 +966,8 @@ status. Every entry keeps its basis label (traced or reading-only).
 3. **Simultaneous representation of a controlled family** of preparations, coherent instruments and
    composites (Main L445, L489). Open. Traced.
 4. **An executing read into a held record**, with a stated observer-record delay and fidelity
-   (§I.2, §I.3). Open. Traced. This is an ordinary capability; under split (A) it is required at
-   R-o, not at F or T.
+   (§I.2, §I.3). Open. Traced. This is an ordinary capability. PLAN.md §2's named use requires it at
+   R-o; the phrase quoted for split (A) names R-f, so the two differ on this item.
 5. **The kept guards** in every criterion: executed operation (G1), window and fidelity (G2),
    independence of the target (G3) and resource accounting (G4). Reading-only: they are what the
    G-tests keep (§II.5), not results of a traced claim.
@@ -974,15 +981,16 @@ status. Every entry keeps its basis label (traced or reading-only).
    privileged observer capability** (SC-14 to SC-17): no dependent claim on `main` (recorded
    searches). Context: the owner's guidance at #914 comment 7368650338 (`amaybaum`,
    2026-12-03T05:21:23Z) states "There is no inherent need to establish" each of these.
-3. **Global recoverability as record adequacy:** (C2-structural) holds by reversibility but neither
-   suffices nor is needed for operational persistence (§I.3 item 3, the writer's derivation).
+3. **Note: (C2-structural) is not a substitute for observer-record adequacy.** It holds by
+   reversibility, but global recoverability neither suffices nor is needed for operational
+   persistence (§I.3 item 3, the writer's derivation).
 4. **#1736, single-carrier persistence:** it supplies neither an executing read into a held record
    nor an observer-record delay and fidelity, so it does not close prerequisite 4 (§I.6). Traced.
 5. **Formation (F row) and genericity (T row) of quantum behaviour, and its unavoidability (N
    row):** no traced claim about quantum behaviour uses them (§II.6). They are research objectives
    beyond the reconstruction. Reading-only.
 
-**Not classified:** the eight orphan gates and Q-C2-1/2 (§II.8 items 4 and 5). Without a defining
+**Not classified:** the nine orphans and Q-C2-1/2 (§II.8 items 4 and 5). Without a defining
 site their requirement sets are unknown, so they are neither prerequisites nor nonessential on this
 record.
 
@@ -992,7 +1000,7 @@ record.
 
 Branch `research/reversibility-dependency-1741-20261203` at `0e86fe47`,
 `verification/audits/foundations/reversibility-dependency-1741-20261203/RESULT.md`, row R14, read
-here at that commit: "C2-structural retention by reversibility (Main:18, :76, :82, :184) | Rep | (c)
+here at that commit. That record states: "C2-structural retention by reversibility (Main:18, :76, :82, :184) | Rep | (c)
 | bijectivity gives disjoint posteriors (information-level retention), a consequence of W1 (W2);
 fails without Wi: `φ(v,h) = (h,0)`; bijectivity does not give W5 local persistence". In that
 record's plan, W1 is injectivity on the states reached by positive-probability histories and W5 is
@@ -1000,7 +1008,7 @@ record's plan, W1 is injectivity on the states reached by positive-probability h
 note "global recoverability of the past is not local persistence of a record, since a bijection may
 move or re-encode it, and a non-injective map may keep it" (PLAN.md L126, L130 at `0e86fe47`).
 
-So retention "by reversibility" is class (c) under W1, and bijectivity gives information-level
+So that record states that retention "by reversibility" is class (c) under W1, and that bijectivity gives information-level
 recoverability of the past, not local persistence of a record until readback: R14 cannot source
 local record persistence. This agrees with §I.3 item 3.
 
@@ -1012,8 +1020,8 @@ depends on R14.
 
 ## Off-`main` items used in the whole result (quoted, with author and time)
 
-- **#914 comment 7368335270** (`amaybaum`, 2026-12-03T05:03:53Z): the owner's Q2 table, "hypothesis
-  for the audit, not its answer":
+- **#914 comment 7368335270** (`amaybaum`, 2026-12-03T05:03:53Z): the owner's Q2 table, which the
+  record's writer describes as "hypothesis for the audit, not its answer":
 
   | Scientific claim | Minimum requirement |
   | --- | --- |
@@ -1067,8 +1075,30 @@ depends on R14.
   the owner's decision given shortly before that time): the option-B decision quoted in the Standing,
   and the owner phrases for the two splits quoted in Part III, which the record presents as put
   forward for consideration, not adopted. All quoted text is as supplied verbatim by the designated
-  writer; the record was not read directly. Provenance and authority for closing the search; it
+  writer; the record was not read directly here, and the independent result review confirmed it
+  verbatim against the record. Provenance and authority for closing the search; it
   supports no verdict.
+- **#1147 comment 6894144708** (`amaybaum`, 2026-11-15T12:13:48Z), O-RDY plan r5 rows used for
+  SC-10:
+  - N-0(a), first sentence: "`U`, `ν`, a reference law `ρ_R` on `R` that does not depend on `μ` and a tolerance are
+    stated in configuration terms before `φ` and `μ` are examined."
+  - N-1: "**One lift.** `ν` arises from finitely many steps of the fixed `φ` from the joint state
+    under the one `μ`; no write outside `φ`; no second model or per-run law".
+  - N-2: "**Producer.** `P`'s executing interaction carries the readiness into `R`; residual state
+    and correlations booked".
+  - N-3: "**Request** (selectable tier). Written in `Z` independently of the uncontrolled carrier
+    supply".
+  - N-4: "**Access.** The ready condition is certified by what the observer holds at `t_r`; "held"
+    is stated (present `V`, or a sourced retained record)".
+  - N-5: "**Heralds, failures.** A herald is an executed interaction writing an event held until
+    `U`; rejected mass reported; nothing renormalized; an event mass is a rate only if its herald is
+    executed".
+  - N-6: "**Resources.** Consumed readiness, sink capacity, residual correlations booked
+    informationally; no free reset, blank or fresh independence".
+  - N-7: "**Timing.** From a sourced clock or ledger, or the global index with the apparatus clock
+    recorded as absent".
+- **Branch `research/native-readiness-producer-914-20261202` at `4cd01c5c`**, `…/native-readiness-producer-914-20261202/PLAN.md` L99:
+  "The class is fixed before any output." Used for SC-13 (G3); support off `main`, quoted here.
 - **#914 comment 7368650338** (`amaybaum`, 2026-12-03T05:21:23Z): quoted as context in §I.3 item 3
   and Part III. Provenance; it supports no verdict.
 - **#1741 RESULT.md row R14 and PLAN.md L126, L130** at `0e86fe47` on
