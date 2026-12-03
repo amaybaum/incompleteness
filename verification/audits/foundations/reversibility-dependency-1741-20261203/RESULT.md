@@ -495,7 +495,10 @@ offered as established (§A.46 item 1).
 
 ## 11. Open items
 
-- R28a: the minimal condition for the hidden-influence clause beyond double stochasticity.
+- R28a: whether a condition weaker than double stochasticity, such as W4 under the uniform prior,
+  suffices for the hidden-influence clause.
+- H12-6m: whether W4 via (NR) alone suffices without the fibrewise-injectivity hypothesis of
+  Main:338 (a measure-and-prepare family is a candidate; sketch, unreviewed).
 - R24-RIGID, R25, R26, R29: (d2), no counterexample attempted to completion within scope.
 - The eventually-periodic analogue (§5): paper sketch, unreviewed.
 - Every weakening in §2 classified (a), (c) or (c′) on reading is a paper derivation and needs

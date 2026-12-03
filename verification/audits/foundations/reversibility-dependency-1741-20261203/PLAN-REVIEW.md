@@ -32,3 +32,29 @@ Round 2 found:
 All were applied and confirmed. The remaining optional nit, naming the reindexing lemmas in C1's
 pattern list, is applied in the accepting commit. The accepted plan is PLAN.md with SHA-256
 `96f80a68e9a2d35bff4dc3620019d4b673704bfa0c44d4e6746f101d1e781d1f`; execution follows from it under the existing authorization.
+
+## Result review
+
+The independent non-author reviewer who reviewed the plan also reviewed the result against the
+accepted plan. The reviewer re-ran the embedded C1 scan read-only and matched its output digest.
+The reviewer also checked the controls, every (b), (e) and (d1) row, the physical-necessity tags,
+each "statement stronger than its proof" flag against its source at D, and the eventually-periodic
+sketch.
+
+| Round | Result commit | RESULT.md SHA-256 | Verdict |
+|---|---|---|---|
+| 1 | `0e86fe47` | `17b34cc7f1d9894f42b2f87aab6a791da89b26316ddb3bc7d0742daadf5fed1a` | revise (5 in-place fixes) |
+| 2 | `ba746da3` | `07a3d96dbbc4622054782ff321b03e20055be3dc4e23d05b420a064778f62fa6` | accept with nits |
+
+Round 1 required five fixes:
+- fibrewise injectivity is a stated hypothesis of Main:338, not an off-menu condition;
+- the physical-necessity tags of R20a and R20b were inconsistent;
+- two role-tag counts were wrong, and one table row did not render;
+- the H7 kernel attribution was wrong;
+- one construction was unsupported for stochastic targets and is replaced by citations.
+
+Round 2 added two optional nits on §11 open items. Both are applied in the accepting commit. The
+accepted result is RESULT.md with SHA-256 `d6e3ae72a5329489b7e578f2bdf24c3fc88e43961545d816ccf8fdb32591a622`.
+
+Every weakening classified on reading is a paper derivation. Kernel statements remain bijective.
+Each proposal that bears on the manuscripts (§4, §8) is for owner decision, and none is applied.
