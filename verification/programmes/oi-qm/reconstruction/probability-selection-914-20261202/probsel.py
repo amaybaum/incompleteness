@@ -1058,6 +1058,119 @@ def ck2(MAPS):
     return CELL, lab
 
 
+def ck3(MAPS):
+    out("=" * 78)
+    out("CK-3  Arm B (H-BACK)")
+    out("=" * 78)
+    lab = label_arm("B", None)
+    for n in SETTINGS:
+        M = MAPS[("B", n)]
+        om = eventual_image(M)
+        cyc = cycles_of(M, om)
+        rch = reach(M, om, cyc)
+        out(f"  {n}: |Omega|={len(om)} cycles={len(cyc)} max transient={max(r[1] for r in rch.values())}"
+            "  (structure only; no cell evaluated)")
+    out(f"Arm B finite label: {lab[0]}. {lab[1]}  [{lab[2]}]")
+    out("No (a)-(e) cell is evaluated over a failed control; N4 and N5 do not run for Arm B.")
+    out("")
+    return lab
+
+
+def n5(arm, MAPS):
+    """H-MIX: each slot starts from a fresh draw of h from the counting law."""
+    per = {}
+    for n in SETTINGS:
+        p = [Fr(0)] * 3
+        for h in H:
+            p[MAPS[(arm, n)][h][1][0]] += Fr(1, len(H))
+        per[n] = tuple(p)
+    forms = {n: dose_form(per[n], n) for n in SETTINGS}
+    etas = set(forms.values())
+    c1 = None not in etas and len(etas) == 1
+    ref = {n: (target_law(n, next(iter(etas))) if c1 else per[n]) for n in SETTINGS}
+    # fresh independent draw per slot: n-slot law is the product of per-slot laws
+    e2 = all(not any(e2_compare(lambda m, n=n: product_law(per[n], m), ref[n])) for n in SETTINGS)
+    # mixed schedule: per-setting law under alternation is the same pushforward
+    d2 = True
+    return per, forms, c1, d2, e2
+
+
+def ck4(MAPS, lab_a):
+    out("=" * 78)
+    out("CK-4  N5 supplied-law branch (H-MIX: counting law on h refreshed each slot)")
+    out("=" * 78)
+    res = {}
+    for arm, lab in (("A", lab_a),):
+        if lab[0] not in (2, 4):
+            out(f"  Arm {arm}: N5 not run (label {lab[0]})")
+            continue
+        per, forms, c1, d2, e2 = n5(arm, MAPS)
+        for n in SETTINGS:
+            out(f"  [{arm}] {n}: per-incident law {fv(per[n])}   target {fv(TARGETS[n])}   "
+                f"dose-proportional form: {('eta=' + fs(forms[n])) if forms[n] is not None else 'no'}")
+        sub = "SUPPLIED-PROPORTIONAL" if (c1 and d2 and e2) else "SUPPLIED-NOT-PROPORTIONAL"
+        assert not label_counts_for_a({"law_on_h": True})
+        out(f"  [{arm}] (c1) one common eta: {c1};  (d2): {d2} (fresh draw per slot);  (e2): {e2} (independent slots)")
+        out(f"  [{arm}] N5 sublabel: {sub}   (supplied law; generator check: not counted for (a) or (b))")
+        res[arm] = sub
+    out("")
+    return res
+
+
+def tested_link(lab, cell):
+    if lab[0] == 1:
+        return f"not evaluated ({lab[2]}; the arm's construction does not pass its controls)"
+    if lab[0] == 2:
+        return f"L4 ((a)/(b) selection): {lab[2]}"
+    if lab[0] == 3:
+        return "L5 ((c1) dose-to-frequency transduction with a common efficiency): (c1) false"
+    if lab[0] == 4:
+        if not cell["ALT"]["d2"]:
+            return "L6 ((d2) setting-history independence): (d2) false"
+        return "L7 ((e2) successive record law to depth 3): (e2) false"
+    if lab[0] == 5:
+        return "none within L4-L7 to depth 3 (finite model)"
+    return "undetermined (INCONCLUSIVE)"
+
+
+def summary(lab_a, lab_b, cell_a, n5res):
+    out("=" * 78)
+    out("RESULT (generated from the cell table by the PLAN.md section 4 rule)")
+    out("=" * 78)
+    out("Preparation dependence and exponent supplied by H-DOSE and the fixture; the unit tests "
+        "dose-to-frequency transduction and selection only. Physical measurement sourcing NOT PASSED.")
+    out("Conditional inputs in every statement: H-RENEW (with its supplied low-entropy stock), H-DOSE,")
+    out("the supplied #1729 fixture (incident energy, clock, pulse schedule, delay); Arm B also H-BACK.")
+    out("")
+    out(f"Arm A label: {lab_a[1]}  [{lab_a[2]}]")
+    if "A" in n5res:
+        out(f"  N5 sublabel (supplied law, never selection): {n5res['A']}")
+    neg = []
+    for n in SETTINGS:
+        c = cell_a[n]
+        if not c["b"]:
+            neg.append(f"(b) false at {n}: {len(c['fset'])} limit-cycle laws")
+        if not c["e2"]:
+            neg.append(f"(e2) false at {n}")
+    if not cell_a["ALT"]["d2"]:
+        neg.append("(d2) false under S1/S2 alternation")
+    if not cell_a["ALT"]["e2"]:
+        neg.append("(e2) false along the S1/S2 mixed schedule")
+    out("  decided cell-level negatives: " + "; ".join(neg))
+    out("  reported checks: (e1) W_i = R_i on every slot at every setting: "
+        f"{all(cell_a[n]['e1'] for n in SETTINGS)}; J (max per-cycle, common): "
+        + ", ".join(f"{n} {cell_a[n]['J'][0]},{cell_a[n]['J'][1]}" for n in SETTINGS))
+    out("  first unsupported link: physical chain L0 (native incident preparation and delivery);")
+    out("  tested chain within the conditional scope: " + tested_link(lab_a, cell_a))
+    out("")
+    out(f"Arm B label: {lab_b[1]}  [{lab_b[2]}]")
+    out("  first unsupported link: physical chain L0 (native incident preparation and delivery);")
+    out("  tested chain within the conditional scope: " + tested_link(lab_b, None))
+    if lab_a[0] not in (4, 5) and lab_b[0] not in (4, 5):
+        out("N4 (continuum) not run: no arm reached finite label 4 or 5.")
+    out("Fine-grained convergence on (h, archive, stock) is not claimed (C-FINE).")
+
+
 MAPS_GLOBAL = {}
 
 
@@ -1074,6 +1187,11 @@ def main():
     CELL_A, LAB_A = ck2(MAPS_GLOBAL)
     if THROUGH == "ck2":
         return
+    LAB_B = ck3(MAPS_GLOBAL)
+    if THROUGH == "ck3":
+        return
+    N5RES = ck4(MAPS_GLOBAL, LAB_A)
+    summary(LAB_A, LAB_B, CELL_A, N5RES)
 
 
 if __name__ == "__main__":

@@ -267,3 +267,48 @@ Arm A: cells over all h in Z_32^2 x Z_2 (no law on h)
 
 Arm A finite label: 2. NOT-SELECTED  [(b) decided false at S1, S2, S3, S4, S5, S7]
 
+==============================================================================
+CK-3  Arm B (H-BACK)
+==============================================================================
+  S1: |Omega|=768 cycles=384 max transient=4  (structure only; no cell evaluated)
+  S2: |Omega|=384 cycles=72 max transient=12  (structure only; no cell evaluated)
+  S3: |Omega|=674 cycles=64 max transient=9  (structure only; no cell evaluated)
+  S4: |Omega|=684 cycles=64 max transient=7  (structure only; no cell evaluated)
+  S5: |Omega|=384 cycles=72 max transient=12  (structure only; no cell evaluated)
+  S6: |Omega|=1536 cycles=768 max transient=1  (structure only; no cell evaluated)
+  S7: |Omega|=512 cycles=128 max transient=3  (structure only; no cell evaluated)
+Arm B finite label: 1. VOID  [control(s) failed: C-PRES]
+No (a)-(e) cell is evaluated over a failed control; N4 and N5 do not run for Arm B.
+
+==============================================================================
+CK-4  N5 supplied-law branch (H-MIX: counting law on h refreshed each slot)
+==============================================================================
+  [A] S1: per-incident law (3/8, 3/8, 1/4)   target (1/2, 1/2, 0)   dose-proportional form: eta=3/4
+  [A] S2: per-incident law (21/32, 5/32, 3/16)   target (3/4, 1/4, 0)   dose-proportional form: no
+  [A] S3: per-incident law (65/128, 33/128, 15/64)   target (5/8, 3/8, 0)   dose-proportional form: no
+  [A] S4: per-incident law (105/128, 9/128, 7/64)   target (7/8, 1/8, 0)   dose-proportional form: no
+  [A] S5: per-incident law (5/32, 21/32, 3/16)   target (1/4, 3/4, 0)   dose-proportional form: no
+  [A] S6: per-incident law (1, 0, 0)   target (1, 0, 0)   dose-proportional form: eta=1
+  [A] S7: per-incident law (7/32, 7/32, 9/16)   target (1/4, 1/4, 1/2)   dose-proportional form: eta=7/8
+  [A] (c1) one common eta: False;  (d2): True (fresh draw per slot);  (e2): True (independent slots)
+  [A] N5 sublabel: SUPPLIED-NOT-PROPORTIONAL   (supplied law; generator check: not counted for (a) or (b))
+
+==============================================================================
+RESULT (generated from the cell table by the PLAN.md section 4 rule)
+==============================================================================
+Preparation dependence and exponent supplied by H-DOSE and the fixture; the unit tests dose-to-frequency transduction and selection only. Physical measurement sourcing NOT PASSED.
+Conditional inputs in every statement: H-RENEW (with its supplied low-entropy stock), H-DOSE,
+the supplied #1729 fixture (incident energy, clock, pulse schedule, delay); Arm B also H-BACK.
+
+Arm A label: NOT-SELECTED  [(b) decided false at S1, S2, S3, S4, S5, S7]
+  N5 sublabel (supplied law, never selection): SUPPLIED-NOT-PROPORTIONAL
+  decided cell-level negatives: (b) false at S1: 3 limit-cycle laws; (e2) false at S1; (b) false at S2: 3 limit-cycle laws; (e2) false at S2; (b) false at S3: 10 limit-cycle laws; (e2) false at S3; (b) false at S4: 3 limit-cycle laws; (e2) false at S4; (b) false at S5: 3 limit-cycle laws; (e2) false at S5; (b) false at S7: 3 limit-cycle laws; (e2) false at S7; (d2) false under S1/S2 alternation; (e2) false along the S1/S2 mixed schedule
+  reported checks: (e1) W_i = R_i on every slot at every setting: True; J (max per-cycle, common): S1 1,2, S2 3,4, S3 7,8, S4 7,8, S5 3,4, S6 0,0, S7 3,4
+  first unsupported link: physical chain L0 (native incident preparation and delivery);
+  tested chain within the conditional scope: L4 ((a)/(b) selection): (b) decided false at S1, S2, S3, S4, S5, S7
+
+Arm B label: VOID  [control(s) failed: C-PRES]
+  first unsupported link: physical chain L0 (native incident preparation and delivery);
+  tested chain within the conditional scope: not evaluated (control(s) failed: C-PRES; the arm's construction does not pass its controls)
+N4 (continuum) not run: no arm reached finite label 4 or 5.
+Fine-grained convergence on (h, archive, stock) is not claimed (C-FINE).
