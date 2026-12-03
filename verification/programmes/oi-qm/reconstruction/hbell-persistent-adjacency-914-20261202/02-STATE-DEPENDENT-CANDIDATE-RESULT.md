@@ -14,7 +14,9 @@ The postdictions:
 - IP-1 is NOT EVALUATED, since its prerequisite D does not pass.
 - IP-2 DISAGREES.
 - IP-3 DISAGREES, as recorded at plan time.
-- IP-4 AGREES (\(S_{AB}=S_{AC}=2\)).
+- IP-4 AGREES (\(S_{AB}=S_{AC}=2\)). The agreement is vacuous: neither pair violates CHSH, so the monogamy trade-off is never exercised.
+
+The plan's score fixes \(\lvert S\rvert\le2\) for every pre-setting law at this window (§6). IP-2's DISAGREES, IP-4's AGREES and IP-1's measured \(S=2\) are therefore forced by that choice and carry no information about H-SDC. Gate B on the full route would have been refuted for the same reason.
 
 The first unsupported physical link is the production of free registers (L-prod); the input is designed. H-SDC is investigated provisionally and is not adopted. Physical measurement sourcing remains **NOT PASSED**.
 
@@ -159,13 +161,34 @@ Plan §5's parenthetical, that on the background \(2^{15}\) with small perturbat
 
 **D fails at this construction (proved).** Write \(\epsilon_j=\phi_j-2^{15}\). The claim is that through \(t_s+1\), on both slices, every site \(j\neq c_X\) has \(\epsilon_j=0\) and \(\epsilon_{c_X}\in\{-1,0,1\}\). The proof is by induction on \(t\).
 
-- A link exists only from \(t=2\). Its endpoints are at \(c_X\pm(t-1)\) and read each other, never \(c_X\). So each site reads \(c_X\) at most once.
+- A link exists only from \(t=2\). Its endpoints are at \(c_X\pm(t-1)\). Their link slots read each other, never \(c_X\). Their other slots read reference neighbours, including \(c_X\) at \(t=2\). So each site reads \(c_X\) at most once, which is the bound the induction needs.
 - Hence every \(j\neq c_X\) has \(\Sigma_j\in6\cdot2^{15}+\{-1,0,1\}\). Since \(6\cdot2^{15}\equiv0\pmod3\), \(\lfloor(\Sigma_j+1)/3\rfloor=2^{16}\), so \(\phi_j(t+1)=2^{15}\).
 - At \(c_X\), \(\Sigma=6\cdot2^{15}\), and \(\phi(t+1)=2^{16}-\phi(t-1)\) keeps \(\epsilon_{c_X}\in\{-1,0,1\}\).
 
 So at \(t_s\), \(\Sigma_a=\Sigma_b=6\cdot2^{15}\) at both \(\lambda\), and \(\delta=\lfloor(6\cdot2^{15}+2)/3\rfloor-\lfloor(6\cdot2^{15}+1)/3\rfloor=0\). By L-MON's own computation, which uses clauses (a) and (c) only, the only site of \(R_A\) that reads \(b\) is \(a\), and its value shifts by \(\delta=0\). Every other entry is equal under both remote settings. D therefore fails in both directions at every \(\lambda\), and the computation [EC] agrees.
 
 In the second rounds the first-round settings add further oscillations of amplitude 1. [EC] They leave \(\Sigma=3\cdot2^{16}\) and \(\delta=0\) at every \(\lambda'\) at the sham endpoints and on the IP-1 orbit.
+
+Absorption therefore leaves K10 with no dependence to detect. Its failure reflects the construction, not a defect in the check.
+
+### 6. The plan's score bounds CHSH at this window
+
+At \(k=1\), each wing's setting site and score site are the same: the endpoint site \(a\) at \(t_s\). The score is the parity of \(\phi_a(t_s+1)=\lfloor(\Sigma_a+1)/3\rfloor-\phi_a(t_s-1)\).
+
+- \(\Sigma_a\) contains no copy of \(\phi_a(t_s)\) (ledger item (xi), clause 2; O-cov, §2).
+- A's setting changes only \(\phi_a(t_s)\) (C3).
+
+So A's score is a function \(f_\lambda(y)\) of the pre-setting state and the remote setting alone, and B's score is \(g_\lambda(x)\). At each \(\lambda\),
+\[S(\lambda)=g_0(f_0+f_1)+g_1(f_0-f_1)\in\{-2,+2\}.\]
+The settings are independent of \(\lambda\) (C2), so \(\lvert S\rvert\le2\) for every pre-setting law. This holds whether or not the link transmits. Where the remote setting is absorbed, as here, \(f\) and \(g\) are constant in their arguments, and \(E_{xy}\) does not depend on the settings.
+
+The same argument covers the other CHSH values computed here:
+
+- IP-1's second round;
+- IP-2's outer endpoints within each middle-record class;
+- IP-4's \(S_{AB}\) at each value of C's setting, and \(S_{AC}\) at each value of B's setting.
+
+Each wing's own setting is applied at its score site, so the pointwise bound holds and survives averaging over the third party's independent setting. A CHSH value above 2 is therefore unreachable with the plan's score at \(k=1\), for any update of this form. Gate B on the full route would have been refuted by this bound.
 
 ## Controls (recorded before any verdict, C9)
 
@@ -244,10 +267,10 @@ K10 protects N only (plan §8). Under plan §10, a failed control makes the chai
 
 | Item | Verdict | Basis |
 | --- | --- | --- |
-| IP-1 disentanglement by measurement | NOT EVALUATED | The prerequisite D does not pass. Measured, not a verdict: the link survives the readout (link count 1, fixed by the rule text), and the second-round \(S=2\) |
-| IP-2 entanglement swapping | DISAGREES | At the meeting X acts as the identity, so no partner swap occurs. The middle record has one class, in which \(S_{a'b'}=2\), with each outer marginal independent of the other's setting |
+| IP-1 disentanglement by measurement | NOT EVALUATED | The prerequisite D does not pass. Measured, not a verdict: the link survives the readout (link count 1, fixed by the rule text), and the second-round \(S=2\) is forced by the score (§6) and carries no information about H-SDC |
+| IP-2 entanglement swapping | DISAGREES | At the meeting X acts as the identity, so no partner swap occurs. The middle record has one class, because absorption keeps both fair bits from ever reaching the meeting site (§5). In that class \(S_{a'b'}=2\), and each outer marginal is independent of the other's setting. The value \(S\le2\) is forced by the score (§6), so this DISAGREES carries no information about H-SDC |
 | IP-3 stationary endpoints | DISAGREES | Recorded at plan time from the rule text, as the owner kept it (Q-2) |
-| IP-4 monogamy | AGREES | \(S_{AB}=2\) and \(S_{AC}=2\), so they are not both above 2. Reported field: A's record shows D from B and from C. Each shows only when the other's setting is 1: the two unit settings together shift \(\Sigma_a\) by 2, which \(\lfloor\cdot/3\rfloor\) does not absorb |
+| IP-4 monogamy | AGREES (vacuous) | \(S_{AB}=2\) and \(S_{AC}=2\). Neither pair violates CHSH, so the monogamy trade-off is never exercised, and the values are forced by the score (§6). Reported field: A's record shows D from B and from C, but only when both remote settings are 1. The two unit settings together shift \(\Sigma_a\) by 2, which \(\lfloor\cdot/3\rfloor\) does not absorb. This is one joint effect, not two separate violations |
 
 A DISAGREES is a scoped negative for H-SDC as a physical hypothesis.
 
@@ -271,7 +294,7 @@ A DISAGREES is a scoped negative for H-SDC as a physical hypothesis.
 
 ## Scope
 
-The results are stated for H-SDC, P\*, this schedule, this window and the settings that add 1. They are not a no-go for state-dependent coupling in general, nor for an observer-level extension. H-SDC is not adopted, and no posit, manuscript, Lean module or registry changes. QX-6 (#1210) is not run, and O-K2 (#868) applies as stated in the plan. The source obligations of plan §11 remain:
+The results are stated for H-SDC, P\*, this schedule, this window, the settings that add 1, the plan's score and the uniform \(2^{15}\) background. They are not a no-go for state-dependent coupling in general, nor for an observer-level extension. H-SDC is not adopted, and no posit, manuscript, Lean module or registry changes. QX-6 (#1210) is not run, and O-K2 (#868) applies as stated in the plan. The source obligations of plan §11 remain:
 
 - L-prod;
 - a physical setting operation and its loader;
