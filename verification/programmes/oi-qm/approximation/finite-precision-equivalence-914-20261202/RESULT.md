@@ -413,3 +413,90 @@ correlate the visible and hidden coordinates. Interventions (W₂'s adaptive var
 | OB-2, D^w, w ≥ 2, (C) | not uniform (K-PAR); bracket of §4.2 | HIDDEN-BY-HORIZON, void (D1); K_max bracket OPEN |
 | OB-2, (S), fixed-basis passive records | uniform, d′ = |C| | decided (§4.3) |
 | OB-3, 𝒜_G, (C) | K-REM content | control; reading (B) of D3 |
+
+***
+
+## 5. CK-4: per-obstruction verdict table and summary
+
+Coverage (C) and soundness (S) are kept apart. TARGET-CLASSICALIZED is never counted as quantum operational
+equivalence. Every negative is scoped to: its realization class and carrier constraint; the stated access
+or extension; its witness family; its metric (D or D^w); the resolution model of §3 of the plan; and
+non-drifting, history-independent deviations. No negative extends to every observer-level extension or to
+protective or error-correcting mechanisms outside its hypotheses. "void (D1)" marks a CR-RH or CR-UN label
+voided by the K-CAL and CC-COH failures (§2.3); the quantitative content beside it does not use the label rule.
+
+| Obstruction / class / metric | Dir. | Label (§5.2) | r*_O, thresholds, K_max, c(K) | Load-bearing hypotheses (support: math / phys / emp) | Provisional on inputs |
+|---|---|---|---|---|---|
+| OB-1 / 𝒜_G / D | C | TARGET-CLASSICALIZED at r = 0, representation from supplied data; void (D1) | r* = 0, attained | supplied quantum data (IMP-3) | no |
+| OB-1 / 𝒜_a^free / D | C | not decided, not targeted; void (D1) | r*₁ = 0 (K-TOY) | — | no |
+| OB-1 / 𝒜_a^DIM / D | C | PERSISTS for r_P + r_I + ε < 1/4; OPEN above; void (D1) | s-form threshold 1/4, exact (single shot and all of W₁ without composition); with rule (c): also 22r_I + 9ε < 1/4 suffices, any r_P; r*₁ ≥ 1/4 (r_P + r_I), √2/4 on the preparation axis, [1/√2, ‖L_z − L_m‖_⋄] on the instrument axis | H-RES-P, H-RES-I, H-RES-M: consistent / PARTIAL / OPEN; H-obs for the physical observer (open); ι-DIM (vacuous for the second-order update) | no (all inputs on `main`) |
+| OB-1 / 𝒦_1^E2 / D | C | PERSISTS for r_P + r_I + ε < (2 − √2)/4; sequences OPEN; void (D1) | single-shot threshold (2 − √2)/4, exact | E2's hypotheses (one linear L on every density matrix, not per context or history; P-CONF∞; H4; H-IND; E1) at E2's record status | no |
+| OB-1 / 𝒜_a + ext. (b), (c) / D | C | OPEN (conditional) | — | extension inputs not supplied; C-a(sharp) undetermined | no |
+| OB-1 / 𝒜_a / D | S | exact per family (N3); history level at its standing | — | product prior, ledger items as in N3 | no |
+| OB-2 / any fixed finite carrier / D | C | HIDDEN-BY-HORIZON (r_P + r_I < 1/2); void (D1) | K_max ≤ (log|C| + log(1/(1−ε)))/log(1/m) | H-RES-P, H-RES-I (as above) | no |
+| OB-2 / 𝒜_G / D | C | REMOVED-AT-FIXED-HORIZON; void (D1) | c(K) linear in K, growing in 1/ε (Main:610; exact-arithmetic hypotheses) | supplied data | no |
+| OB-2 / fixed carrier / D^w, w ≥ 2 | C | HIDDEN-BY-HORIZON; void (D1) | max{K : K ln 2 + ln K ≤ c} ≤ K_max < 2·3^{|C_V|e^c/3} (ε < (1−ρ)/2); interior OPEN | H-RES-O: consistent / ABSENT (rests on (xv)) / OPEN; H-RES-S likewise | no |
+| OB-2 / fixed-basis passive records | S | uniform | d′ = |C_V||C_H| | none beyond the carrier | no |
+| OB-3 / 𝒜_G / D | C | control (K-REM) | N(r_S) finite at r_S > 0; continuum: REMOVED-AT-FIXED-HORIZON at ε > 0 under reading (B), PERSISTS at ε = 0 | Main:572's imported unboundedness [55]; Main:610's exact-arithmetic hypotheses | no |
+
+H-CAL: consistent / UNDETERMINED / OPEN; voided as a load-bearing hypothesis by the K-CAL failure (§2.3).
+None of the bounds in §3 uses it.
+
+**Capacity scaling.** OB-2 under D: log|C| ≳ K log(1/m) − log(1/(1−ε)) is necessary. OB-2 under D^w: the
+established sufficient capacity is K ln 2 + ln K; whether o(K) suffices for fixed w is open. 𝒜_G (Main:610):
+net size exp(O(m d⁴ log(2K/ε))) and seeds K log G, G = ⌈2K(m − 1)/ε⌉.
+
+**Summary line (first match of PLAN §7.2).**
+
+1. **VOID** — fires. Controls K-CAL (wholly) and CC-COH (for ε < sin²(2θ)/2) fail at Q-DEF through the
+   label rule's precedence (D1). A failed control voids what it names: H-CAL and every CR-RH and CR-UN cell.
+
+For the record of the remaining conditions, not as a verdict: rule 2 (CIRCULAR) was checked and does not
+fire (no quantum structure enters a hypothesis of §4; no per-protocol calibration is presented as
+consistent; 𝒜_G results are printed as representations). Rule 3 is not reached (no Q1-ext cell is
+REMOVED). Rule 4's condition holds: the Q1-C frontier, the E2 sequence cell, Q1-ext and the Q2b interior are
+OPEN.
+
+**The table, not the summary line, is the verdict.**
+
+## 6. First unsupported links
+
+- **Verdict level (mathematical, plan definition).** §5.2's first-match order places PERSISTS before
+  HIDDEN-BY-HORIZON and HIDDEN-BY-CALIBRATION, so the labels two controls require are unreachable (D1). The
+  related defects D2 ("no removal below r*_O" holds only at ε = 0) and D3 (𝒦_3's parameter N unfixed) bear on
+  the same section. Repair needs a new plan revision and acceptance; it is not made here.
+- **Q1-C (mathematical).** The r-form frontier off the preparation axis: a diamond-norm optimization over
+  qubit instruments (a computation, not authorized).
+- **Q1-C under composition (mathematical, input).** Structure rule (c) for T_R (δ-record F3, open).
+- **Q1-E2 (mathematical).** A statement on post-measurement states under E2's encoding.
+- **Q1-ext (mathematical / physical).** C-a(sharp); the extension inputs are not supplied.
+- **Q2b (mathematical).** A generator fooling width-w observers with seed length o(K), from a first-hand
+  source or derived here.
+- **Physical (separate from the above).** H-RES-P, H-RES-I, H-RES-M are PARTIAL physically; H-RES-S and
+  H-RES-O have no independent physical justification beyond the stipulated (xv); H-CAL is UNDETERMINED. No
+  resolution value is sourced; physical measurement sourcing remains NOT PASSED.
+
+## 7. Input trace (§A.42 item 8)
+
+| Reference | Used for | Class |
+|---|---|---|
+| #914 comment 7366688339 | execution authorization, OQ2 decision | provenance |
+| #914 c.7359862656, #1216 c.7285202890 and the other comments PLAN §12 lists | authority and scope | provenance |
+| `papers/Main.md` at `D` (lines in §1) | reused lemmas and obstructions | support on `main` |
+| `papers/Structure.md:1214` at `D` | prior entropy bound (Q0) | support on `main` |
+| `OIBridge/Equivalence.lean`, `OIBridge/EquivalenceChain.lean` at `D` | Q2-S | support on `main` [K] |
+| δ-record, unit 2, APPROX-2, Lemma E2, AOP-INTERFACE-2, OI-PE-1 records at `D` | inputs at their standing | support on `main` |
+| Nisan (1992) | named for Q2b; not read first-hand | supports nothing |
+| PR #1738 | landing route | provenance |
+
+No input is upgraded. No off-`main` content supports any statement here.
+
+## 8. What this result does not establish
+
+- It sources no physical resolution and does not decide on which side of any threshold physical apparatus
+  lies.
+- It derives no quantum structure; 𝒜_G results are representations from supplied data.
+- It adopts no hypothesis, posit or extension input, and changes no manuscript.
+- It does not amend the plan. The defects D1–D3 are disclosed for a future revision, which would need its own
+  acceptance and approval.
+- It is a model-written paper result pending the independent result review the plan requires.
