@@ -47,7 +47,7 @@ This plan authorizes no work (§A.46 item 4); each obligation remains open until
 | (d2) rows R24-RIGID, R25, R26, R29 | bijective proofs; no counterexample attempted to completion | a weakening proof or a counterexample to dropping bijectivity | #1741 | a reviewed proof or counterexample per row |
 | R28a, hidden-influence clause | paper derivation from double stochasticity; W4 without uniform prior refuted by hand | minimal sufficient condition | #1741 | a reviewed proof under a weaker condition, or a counterexample |
 | H12-6m without fibrewise injectivity | candidate sketch, unreviewed | proof or counterexample | #1741 | a reviewed derivation |
-| Eventually-periodic analogue (§5) | paper sketch; PLAN-REVIEW.md lists it among the items the result reviewer checked, while RESULT.md §5 and §11 label it unreviewed | a complete written proof of both directions with its own review | #1741 | a reviewed proof; until then, unreviewed sketch |
+| Eventually-periodic analogue (§5) | paper sketch, both directions checked and found correct in the independent result review (PLAN-REVIEW.md); RESULT.md §5 and §11 were written before that review and still call it unreviewed | a complete written proof; no kernel statement | #1741 | a written proof landed on `main`, or a kernel statement |
 | (a), (c), (c′) weakenings read on paper | paper derivation, reading-only | independent review; kernel statements are bijective only | #1741 | per-row review; a Lean generalization of `Realization` would be a separate owner-authorized unit |
 | Main:654 open questions (a), (b) | recorded, not classified | classification | #1741 | owner-scoped follow-up |
 | Manuscript proposals (RESULT.md §4, §8) | proposals | owner decision | #1741 | a recorded owner decision |
