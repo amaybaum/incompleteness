@@ -288,7 +288,8 @@ If any of the four controls classifies otherwise, every verdict is void.
 **Named computation (C1).** A read-only static scan over the kernel modules cited in §3 listing,
 per theorem, uses of `.symm`, `Equiv` lemmas (`Equiv.Perm` lemmas included, such as
 `pow_card_eq_one`), `invFun`, `.bijective`, `.injective`, `.surjective`, `Function.Injective`,
-`Finset.sum` reindexing, `Fintype.sum_equiv` and `Finset.sum_bij`, and flagging every `simp` in a
+the reindexing lemmas `Finset.sum_bij`, `Finset.sum_nbij`, `Fintype.sum_equiv`, `Equiv.sum_comp` and
+`Finset.sum_map` (a bare `Finset.sum` match is not a hit), and flagging every `simp` in a
 theorem whose context contains `≃`. Controls, run before the scan's output is used: a positive
 control, which must flag `rootedMap_periodic` and `D_imp_Qfb`; and a negative control,
 `tv_eq_one_sub_sum_min` (`RecurrenceHorizon.lean:48`), a theorem about two real rows on a finite
