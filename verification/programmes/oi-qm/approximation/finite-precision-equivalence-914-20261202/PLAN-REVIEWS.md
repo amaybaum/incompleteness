@@ -12,3 +12,28 @@ One independent non-author review of the exact plan file is required before exec
 ## Acceptance record
 
 PLAN.md rev3 (`f6ffd117a385818427485d72ba74c5ac2eef906d`, SHA-256 `370539dcf1b03f56bc3543af7671ab1ba10ccbd2e84f712ff822997c1b6602b3`) is accepted by an independent non-author agent session. The review covered rev0 `09be398f` (revise, R1–R10), rev1 `97f5d676` (revise, RR1–RR3), rev2 `95352f1f` (revise, RD1) and a byte check of the RD1 change at `f6ffd117`. The plan is paper-only. The reviewer re-checked the plan-time exact readings: r*₁ ≥ (3−√5)/4 under ι-DIM; K-ENT; K-PAR at K = 2·ord(φ); CC-COH; K-COH; K-TOY's exact reproduction of W₁'s Z/X part; and the K-CAL certificate CHSH ≥ 2√2 − 4√2·r_I − 4r_I² ≈ 2.020 for outcome-only reads; and verified the corpus citations at `0907679d`. Acceptance authorizes no execution, which needs separate owner approval. It adopts no premise or hypothesis, sources no resolution value, and leaves physical measurement sourcing NOT PASSED. It is evidence of review, not independent mathematical verification.
+
+## Independent result review
+
+An independent non-author agent session reviewed [RESULT.md](RESULT.md), which executes [PLAN.md](PLAN.md) revision 3 (SHA-256 `370539dc…`, unchanged). The first review, of the result at `68fd3445`, was revise on two findings:
+
+- F1: the exact Q1-E2 value assumed fixed preparations, which the plan's class definition leaves free.
+- F2: the Q2-S uniformity-in-K cell was not marked void.
+
+The executor's revision `403cb67a` and the authorization-time commit `a3494669` were then checked as a delta. The re-check covered RESULT.md at `a3494669` (SHA-256 `d60f978a8df3a19abdde78b494a7aafadeeebe3f800853a97ba5516342fe42bc`). Verdict: accept.
+
+**Summary label.** The summary label VOID under PLAN §7.2 rule 1 is confirmed. It comes from plan defect D1: under §5.2's first-match order, PERSISTS pre-empts the HIDDEN-BY labels that K-CAL and CC-COH require. D1 is disclosed and not repaired, and D2 and D3 are disclosed alongside it. The reviewer records that D1 and D2 were missed at plan review.
+
+**Results the reviewer checked.** These stand whatever the label rule:
+
+- the Q1-C threshold of 1/4, exact in both directions;
+- the composition bound 22r_I + 9ε < 1/4;
+- the preparation-axis threshold √2/4;
+- the Q1-E2 single-shot value in [(2−√2)/8, 0.1376], with (2−√2)/4 exactly for fixed preparations;
+- the K-CAL certificate CHSH > 2.0193;
+- the passive Q2b bracket max{K : K ln 2 + ln K ≤ c} ≤ K_max < 2·3^{|C_V|e^c/3};
+- Q2-S, uniform for passive fixed-basis records. It is labelled void (D1) and supported at [K] for each K, plus a [PD] reading of the proof term.
+
+Two trivial nits were not applied: the degenerate case α+β = 0, and the wrapping of one line.
+
+**Scope.** Every negative is scoped to deviations that neither drift nor depend on history. No premise is adopted and no resolution value is sourced. Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification.
