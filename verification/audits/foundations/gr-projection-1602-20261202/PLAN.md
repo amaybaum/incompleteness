@@ -4,7 +4,7 @@
 
 ## 1. Minkowski Cauchy-data benchmark
 
-Use the complete smooth vacuum data on R^3 with Euclidean spatial metric, zero extrinsic curvature and zero cosmological constant. Check the vacuum constraints and identify the associated maximal globally hyperbolic development in the category of time-oriented vacuum developments of the same embedded data. Use the Choquet-Bruhat and Geroch development theorem for uniqueness up to a data-preserving isometry. State separately what the theorem says about global hyperbolicity and the Cauchy domain, and what questions concern extensions in a different category. Minkowski is the benchmark for fixed complete data. [Choquet-Bruhat and Geroch 1969](https://doi.org/10.1007/BF01645389) · [Sbierski, Theorem 2.1](https://arxiv.org/abs/1309.7591)
+Use the complete smooth vacuum data on R^3 with Euclidean spatial metric, zero extrinsic curvature and zero cosmological constant. Check the vacuum constraints and identify the associated maximal globally hyperbolic development in the category of time-oriented vacuum developments of the same embedded data. Use the Choquet-Bruhat and Geroch development theorem for uniqueness up to a data-preserving isometry. State separately what the theorem says about global hyperbolicity and the Cauchy domain, and what questions concern extensions in a different category. Minkowski is the benchmark for fixed complete data. [Choquet-Bruhat and Geroch 1969](https://doi.org/10.1007/BF01645389) · [Sbierski, Definition 2.1 and Theorem 2.8](https://arxiv.org/pdf/1309.7591#page=12)
 
 ## 2. Manchak observational counterpart
 
