@@ -30,7 +30,7 @@ into existence is a separate physical-origin problem; OI should derive the capab
 observers, not necessarily their existence as a historical consequence of the dynamics. The audit
 treats this as the owner's stated view, to be tested claim by claim, not as a premise.
 
-**Accountable Issue and scope.** Owner decision (`amaybaum`, coordinating session, 2026-12-03, about 05:13Z), verbatim:
+**Accountable Issue and scope.** Owner decision (`amaybaum`, coordinating session, 2026-12-03, about 05:13Z), recorded verbatim at #914 comment 7368510135:
 
 > "Use #914 as the accountable Issue for the audit.
 > The audit concerns the foundations of OI–QM reconstruction as a whole, not merely ready-state
@@ -407,4 +407,4 @@ Stating these decides nothing.
 | Branch `research/native-readiness-producer-914-20261202` at `4cd01c5c` | G, S, R, P, Rd, IR, L6 wording | support off `main`; the result quotes the wording it classifies, or the branch lands first |
 | Branch `research/probability-selection-914-20261202` at `0a3cb835` | none | provenance; context only |
 | PRs #1735, #1736 | §8 | provenance |
-| Owner message (`amaybaum`, coordinating session, 2026-12-03, about 05:13Z) | accountable Issue; three clarifications; neutrality | quoted verbatim in the authority block: support on `main` when this plan lands; its #914 record, with the exact time, to be cited when posted |
+| Owner message (`amaybaum`, coordinating session, 2026-12-03, about 05:13Z) | accountable Issue; three clarifications; neutrality | quoted verbatim in the authority block: support on `main` when this plan lands; recorded at #914 comment 7368510135 |
