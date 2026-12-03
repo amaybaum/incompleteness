@@ -54,7 +54,7 @@ A supplied configuration can encode the answer. This is the same rule as "repres
 ### 1.3 Events, supply and gain (one definition each)
 
 - **Readiness event at scale \(k\).** \(E_k\) is the event that the seed on \(B\) at tick 0 is nonzero, and the complete state on \(\bigcup_jR_j(k)\) at tick \(n+\tau_P\) equals the translate of the isolated evolution, to tick \(\tau_P\), of that seed. The union is over the scored copies, two or three, stated with each result. The seed is otherwise unconstrained. The environment may compensate a seed outside \(K\), and \(E_k\) counts such histories, because they meet the accepted criteria as the round defines them. \(E_k^K\) adds the constraint that the seed lies in the accepted subspace \(K\); it is reported beside \(E_k\).
-- **Supply.** \(s(E)=-\log_2\nu(E)\) under the stated law \(\nu\). Under the counting measure, for a linear event, \(s\) is the GF(2) rank of the joint (seed, environment) constraint, less a seed-class correction for "nonzero" of \(-\log_2(1-2^{-16})\approx2\times10^{-5}\) bits.
+- **Supply.** \(s(E)=-\log_2\nu(E)\) under the stated law \(\nu\). Under the counting measure, for a linear event, \(s\) is the GF(2) rank of the joint (seed, environment) constraint, plus a seed-class correction for "nonzero" of \(-\log_2(1-2^{-16})\approx2\times10^{-5}\) bits.
 - **Gain.** For generations \(k-1\) and \(k\): \(g=s(E_{k-1})+s(E_k)-s(E_{k-1}\cap E_k)\). This is the single formula used for two generations; for one generation, \(g=s_{\rm dir}-s\), the direct per-region supply less the joint supply. Under the counting measure it is the number of bits by which one joint supply undercuts two separate per-generation supplies.
 - **Cross-time mutual information.** \(I_k=I(Y_{k-1};Y_k)\), where \(Y_k=(M^{n+\tau_P}x)|_{\cup R_j(k)}\) are complete-state readings and \(x\) is uniform. For linear readings, \(I_k=\operatorname{rank}Y_{k-1}+\operatorname{rank}Y_k-\operatorname{rank}(Y_{k-1},Y_k)\).
 - **Bound (from T2 applied to complete-state readings).** \(\operatorname{rank}Y_k=2\lvert\cup R_j(k)\rvert\). Modifying the 16 seed columns changes each rank by at most 16. Hence \(g\le I_k+16\), and \(g>16\) requires \(I_k>0\).
@@ -328,7 +328,7 @@ T2, Lemma N and Corollary A are theorems for every bijective update. Their check
 - D cannot be RELOCATED-FURTHER at the tested pairs: \(I_k=0\) gives \(g\le16\), and §3.3 shows \(g=0\). D's label is INCONCLUSIVE unless P-ALL succeeds, and then OBSTRUCTED. RELOCATED-FURTHER is reachable for D only at untested \(k\) where \(I_k>0\), which P-ALL would exclude.
 - C-1's OBSTRUCTED for its narrow class is forced by linearity: the coset statement holds identically. C-2's follows from a proof already written in §3.2, pending its review.
 - A's rank-128 prediction is already computed (128 of 128 at \(k=2,3\)).
-- The overall label is therefore OBSTRUCTED if P-ALL gives a reviewed proof and C-2's proof passes review (with K3 green), and INCONCLUSIVE otherwise.
+- The overall label is therefore OBSTRUCTED if P0 holds and P-ALL, C-1 and C-2 pass review (with K3 green); VOID if any control is red; INCONCLUSIVE otherwise.
 - The round's \(S_0\) is not used as a comparator, since \(Z_k\) is a causally sufficient region and any necessary condition is smaller by construction.
 - Changed levels carry no label.
 - C-4 carries no L6 label, so its result cannot force one.
