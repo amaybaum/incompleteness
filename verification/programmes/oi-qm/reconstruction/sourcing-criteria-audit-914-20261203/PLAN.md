@@ -387,6 +387,7 @@ not a control failure.
   6. Several Q-A starting records stop at source admission (`temporal-access-914-20261201`,
      `o-acc-native-record-20261117`) or are inconclusive (`hobs-late-read-914-20261201`); a link or
      composition gap is a possible outcome. The observer-record named-use finding (§2) is known now.
+  7. The open targets' \(U\) is fixed by the writer's reading of their statements (§3), with the #914 obligations at \{R-f, R-o\}. A criterion stated at F or above against those targets alone is therefore stronger than needed by construction, subject to G1–G4. The census reports any obligation whose statement or traced step uses a higher level, and that obligation's \(U\) is then corrected in the result with the line cited.
 
 ***
 
