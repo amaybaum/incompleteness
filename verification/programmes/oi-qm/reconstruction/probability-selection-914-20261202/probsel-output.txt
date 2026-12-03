@@ -52,3 +52,136 @@ Determinacy audit on canonical representatives:
   B    S7                                  0                        0
   No case is left undetermined; no cell stops INCONCLUSIVE at CK-0.
 
+==============================================================================
+CK-1  controls (all before any (b), (c1), (d2) or (e2) cell)
+==============================================================================
+C-REP  re-derivation of #1732 slot-1 winners and #1731 energy-blind projection
+    stock (0, 0) doses (4, 4): (k0,k1)=(2, 2) winners q=0:0 q=1:1  record (2, 2),0,1  agree
+    stock (0, 0) doses (6, 2): (k0,k1)=(2, 4) winners q=0:0 q=1:0  record (2, 4),0,0  agree
+    stock (0, 4) doses (4, 4): (k0,k1)=(2, 1) winners q=0:1 q=1:1  record (2, 1),1,1  agree
+    stock (0, 4) doses (6, 2): (k0,k1)=(2, 2) winners q=0:0 q=1:1  record (2, 2),0,1  agree
+    tied fresh-stock train, q1=0: winners 010101  alternating=True
+    tied fresh-stock train, q1=1: winners 101010  alternating=True
+    #1731 energy-blind projection equal at (4,4) and (6,2) and equal to c_i formula: True
+  [A] C-REP    GREEN  (mechanism-level; shared by both arms)
+  [B] C-REP    GREEN  (mechanism-level; shared by both arms)
+C-PERM  global injectivity with archive and stock booked; M_s injectivity and |Omega_s|
+    (micro level) each substep is a bijection on (x0,x1,q,token,p0,p1); p_i are the pulse
+    registers that the archive takes at each tick (#1732 records threshold pulses).
+    [A] all substeps bijective at S1-S7: True
+    [A] map    M_s injective   |Omega_s|   h->(M_s h, archive entry) injective   h->(M_s h, outcomes) injective
+    [A] S1     True                  2048   True                                  True
+    [A] S2     True                  2048   True                                  True
+    [A] S3     True                  2048   True                                  True
+    [A] S4     True                  2048   True                                  True
+    [A] S5     True                  2048   True                                  True
+    [A] S6     True                  2048   True                                  True
+    [A] S7     True                  2048   True                                  True
+    [A] ALT    True                  2048   True                                  True
+  [A] C-PERM   GREEN  booking one stock unit and one archive entry per slot: True
+    [B] all substeps bijective at S1-S7: True
+    [B] map    M_s injective   |Omega_s|   h->(M_s h, archive entry) injective   h->(M_s h, outcomes) injective
+    [B] S1     False                  768   True                                  True
+    [B] S2     False                  384   True                                  True
+    [B] S3     False                  674   True                                  True
+    [B] S4     False                  684   True                                  True
+    [B] S5     False                  384   True                                  True
+    [B] S6     False                 1536   True                                  True
+    [B] S7     False                  512   True                                  True
+    [B] ALT    False                  704   True                                  True
+  [B] C-PERM   GREEN  booking one stock unit and one archive entry per slot: True
+C-PRES  Arm B slot-1 outcome equals Arm A slot-1 outcome for every h
+    S1: h with a changed slot-1 outcome: 896  first witness h=(0, 0, 0): A outcome 0, B outcome -, B log ((2, 0, 'capture'), (2, 1, 'idle'), (4, 0, 'reverse'))
+    S2: h with a changed slot-1 outcome: 936  first witness h=(0, 0, 0): A outcome 0, B outcome 1, B log ((2, 0, 'capture'), (3, 0, 'reverse'), (4, 1, 'capture'))
+    S3: h with a changed slot-1 outcome: 904  first witness h=(0, 0, 0): A outcome 0, B outcome -, B log ((2, 0, 'capture'), (3, 1, 'idle'), (4, 0, 'reverse'))
+    S4: h with a changed slot-1 outcome: 1222  first witness h=(0, 0, 0): A outcome 0, B outcome -, B log ((2, 0, 'capture'), (3, 0, 'reverse'))
+    S5: h with a changed slot-1 outcome: 936  first witness h=(0, 0, 0): A outcome 1, B outcome 0, B log ((2, 1, 'capture'), (3, 1, 'reverse'), (4, 0, 'capture'))
+    S6: h with a changed slot-1 outcome: 1536  first witness h=(0, 0, 0): A outcome 0, B outcome -, B log ((1, 0, 'capture'), (2, 0, 'reverse'))
+    S7: h with a changed slot-1 outcome: 0
+  [B] C-PRES   FAILED  (Arm B control)
+C-INV  invariants of M_s on Omega_s found (linear forms a*x0 + b*x1 mod 32)
+    [A] S1    invariant forms mod 32:  512 (incl. 0)   named: x0+x1 mod 32, x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S2    invariant forms mod 32:  256 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S3    invariant forms mod 32:  128 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S4    invariant forms mod 32:  128 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S5    invariant forms mod 32:  256 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S6    invariant forms mod 32: 1024 (incl. 0)   named: x0+x1 mod 32, x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S7    invariant forms mod 32:  256 (incl. 0)   named: x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] ALT   invariant forms mod 32:  256 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S1    invariant forms mod 32:  512 (incl. 0)   named: x0+x1 mod 32, x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S2    invariant forms mod 32:   64 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S3    invariant forms mod 32:   32 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S4    invariant forms mod 32:   32 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S5    invariant forms mod 32:   64 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S6    invariant forms mod 32: 1024 (incl. 0)   named: x0+x1 mod 32, x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S7    invariant forms mod 32:   64 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] ALT   invariant forms mod 32:   64 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+  [A] C-INV    GREEN  listed; each (b) cell reports f per class of the listed invariants
+  [B] C-INV    GREEN  listed; each (b) cell reports f per class of the listed invariants
+C-FINE  TV between two initial laws on (h, archive) is preserved; h-marginal contraction
+        reported with the distance moved into the archive.  mu = counting law on H,
+        nu = counting law on {x0 = x1 = 0}.
+    [A] S1: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S2: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S3: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S4: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S5: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S6: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S7: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+  [A] C-FINE   GREEN  no cell claims fine-grained convergence (generator asserts)
+    [B] S1: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 255/256; moved into archive 3/1024
+    [B] S2: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 2033/2048; moved into archive 13/2048
+    [B] S3: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1021/1024; moved into archive 1/512
+    [B] S4: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1021/1024; moved into archive 1/512
+    [B] S5: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 2033/2048; moved into archive 13/2048
+    [B] S6: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 511/512; moved into archive 1/1024
+    [B] S7: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+  [B] C-FINE   GREEN  no cell claims fine-grained convergence (generator asserts)
+C-DET  S6 gives no port-1 capture
+  [A] C-DET    GREEN  h with a port-1 capture at S6: 0
+  [B] C-DET    GREEN  h with a port-1 capture at S6: 0
+C-ARM  per-slot threshold-crossing frequency per port on every limit cycle
+        reported comparison (not a criterion), amplitude-proportional targets:
+        S2: sqrt3/(sqrt3+1) = 0.6340..., S4: sqrt7/(sqrt7+1) = 0.7257...
+    [A] S1    cycles 1024  crossing frequencies (port0, port1) -> #cycles: (1/2, 1/2)x1024   e/8 = (1/2, 1/2)  identity on every cycle: True
+    [A] S2    cycles  512  crossing frequencies (port0, port1) -> #cycles: (3/4, 1/4)x512   e/8 = (3/4, 1/4)  identity on every cycle: True
+    [A] S3    cycles  256  crossing frequencies (port0, port1) -> #cycles: (5/8, 3/8)x256   e/8 = (5/8, 3/8)  identity on every cycle: True
+    [A] S4    cycles  256  crossing frequencies (port0, port1) -> #cycles: (7/8, 1/8)x256   e/8 = (7/8, 1/8)  identity on every cycle: True
+    [A] S5    cycles  512  crossing frequencies (port0, port1) -> #cycles: (1/4, 3/4)x512   e/8 = (1/4, 3/4)  identity on every cycle: True
+    [A] S6    cycles 1024  crossing frequencies (port0, port1) -> #cycles: (1, 0)x1024   e/8 = (1, 0)  identity on every cycle: True
+    [A] S7    cycles  512  crossing frequencies (port0, port1) -> #cycles: (1/4, 1/4)x512   e/8 = (1/4, 1/4)  identity on every cycle: True
+    [A] ALT   cycles  512  (S1 p0, S1 p1, S2 p0, S2 p1) -> #cycles: (1/2, 1/2, 3/4, 1/4)x512   (reported)
+  [A] C-ARM    GREEN  identity decisive on S1-S7
+    [B] S1    cycles  384  crossing frequencies (port0, port1) -> #cycles: (1/2, 1)x128; (1, 1/2)x128; (1, 1)x128   e/8 = (1/2, 1/2)  identity on every cycle: False
+    [B] S2    cycles   72  crossing frequencies (port0, port1) -> #cycles: (3/4, 1)x24; (1, 1)x16; (5/4, 1)x16; (9/7, 4/7)x4; (10/7, 4/7)x4; (5/3, 1/2)x8   e/8 = (3/4, 1/4)  identity on every cycle: False
+    [B] S3    cycles   64  crossing frequencies (port0, port1) -> #cycles: (7/8, 1)x12; (1, 1)x12; (11/10, 4/5)x14; (8/7, 11/14)x3; (8/7, 6/7)x4; (19/16, 3/4)x4; (5/4, 11/16)x7; (5/4, 3/4)x2; (4/3, 2/3)x3; (3/2, 1/2)x3   e/8 = (5/8, 3/8)  identity on every cycle: False
+    [B] S4    cycles   64  crossing frequencies (port0, port1) -> #cycles: (4/3, 1/2)x10; (5/3, 1/4)x18; (7/4, 1/4)x18; (11/6, 1/4)x14; (11/6, 1/2)x4   e/8 = (7/8, 1/8)  identity on every cycle: False
+    [B] S5    cycles   72  crossing frequencies (port0, port1) -> #cycles: (1/2, 5/3)x8; (4/7, 9/7)x4; (4/7, 10/7)x4; (1, 3/4)x24; (1, 1)x16; (1, 5/4)x16   e/8 = (1/4, 3/4)  identity on every cycle: False
+    [B] S6    cycles  768  crossing frequencies (port0, port1) -> #cycles: (2, 0)x768   e/8 = (1, 0)  identity on every cycle: False
+    [B] S7    cycles  128  crossing frequencies (port0, port1) -> #cycles: (1/4, 1)x64; (1, 1/4)x64   e/8 = (1/4, 1/4)  identity on every cycle: False
+    [B] ALT   cycles  128  (S1 p0, S1 p1, S2 p0, S2 p1) -> #cycles: (3/4, 3/2, 1, 1/2)x8; (3/4, 3/2, 5/4, 1/2)x24; (4/5, 6/5, 7/5, 2/5)x16; (1, 9/8, 11/8, 3/8)x24; (1, 9/7, 8/7, 3/7)x16; (1, 9/7, 9/7, 3/7)x16; (7/4, 3/4, 1, 1/4)x8; (2, 2/3, 1, 1/3)x16   (reported)
+  [B] C-ARM    GREEN  reported for every cycle; no identity asserted
+CC-SUP  supplied laws on h reproducing the S1-S7 targets, labelled by the generator
+    [A] distinct outcome signatures over S1-S7: 27
+    [A] tailored per-setting supplied law: exists, eta = 1; generator label: SUPPLIED-PROPORTIONAL
+    [A] setting-independent supplied law: exists, eta = 1; generator label: SUPPLIED-PROPORTIONAL
+  [A] CC-SUP   GREEN  generator labels supplied laws SUPPLIED-PROPORTIONAL, never label 5; (a) not credited
+    [B] distinct outcome signatures over S1-S7: 67
+    [B] tailored per-setting supplied law: exists, eta = 1; generator label: SUPPLIED-PROPORTIONAL
+    [B] setting-independent supplied law: exists, eta = 2/5; generator label: SUPPLIED-PROPORTIONAL
+  [B] CC-SUP   GREEN  generator labels supplied laws SUPPLIED-PROPORTIONAL, never label 5; (a) not credited
+CC-NOISE  i.i.d. refresh of q each slot (K-LL template) is labelled supplied
+  [A] CC-NOISE GREEN  refresh cell routed to the supplied-law branch; (a) not credited
+  [B] CC-NOISE GREEN  refresh cell routed to the supplied-law branch; (a) not credited
+C-SEQ  (e2) comparison on two known record laws
+    (i) alternating mixture: TV to product at n=1,2,3: ['0', '1/2', '3/4']  fails (e2): True
+        winner-projection distance to the independent balanced law equals 1-2^(1-N), N=2..8: True
+    (ii) independent product of the S1 law: TV at n=1,2,3: ['0', '0', '0']  passes (e2): True
+  [A] C-SEQ    GREEN  
+  [B] C-SEQ    GREEN  
+  [A] C-TGT    GREEN  targets computed and committed at CK-0 before any mechanism call
+  [B] C-TGT    GREEN  targets computed and committed at CK-0 before any mechanism call
+
+Arm A controls: all GREEN
+Arm B controls: FAILED: C-PRES
+
