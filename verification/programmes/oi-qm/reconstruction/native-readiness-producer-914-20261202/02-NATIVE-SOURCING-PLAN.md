@@ -6,8 +6,7 @@
 - Owner `amaybaum`, #914 comment 7367335921, 2026-12-03T04:09Z: "Prepare a bounded plan for native production of the seed and quiet region. Allow independently motivated alternative constructions. Execution of the new investigation requires independent plan acceptance and my separate approval." The same comment: "Nonequilibrium structures: Consider dynamically maintained nonequilibrium structures as candidate mechanisms for native preparation and record stability. Planning only; no hypothesis is adopted." and "Native preparation and record stability have the highest scientific priority."
 - Owner guidance (`amaybaum`, given in the coordinating session on 2026-12-03 before 04:24Z), recorded with verbatim excerpts at #914 comment 7367614223 (2026-12-03T04:24:48Z). The points used, paraphrased:
   - native sourcing should not automatically become a prerequisite for downstream work;
-  - the sourcing criteria may be unnecessarily strong;
-  - reversibility does not obstruct formation from specified precursors or under a nonstationary initial law.
+  - the sourcing criteria may be unnecessarily strong.
 
   The comment attributes the independence-and-robustness criterion (IR, §1.2) to the designated writer of this round, not to the owner.
 
@@ -42,7 +41,7 @@ It also asks which downstream claims need sourcing at all (§5.5, Q2). The Goal 
 
 In a finite bijective substratum every configuration is a permitted state, so realizability of a state alone carries almost no content. The content of #1735 is dynamical. From the supplied state (a seed with zero complete state on \(Z_k\)) the update performs the preparation, meeting G, S, R, P and Rd. That result is at level (i). L6 asks about levels (ii) or (iii), not about existence.
 
-Conditional formation (ii) and probability selection (iii) are kept separate throughout. Reversibility does not obstruct formation from specified precursors, or under a nonstationary initial law; #1735 is itself formation from a specified precursor. Lemma N (§3.1) bears only on (iii) under an invariant law.
+Conditional formation (ii) and probability selection (iii) are kept separate throughout. The writer notes that reversibility does not obstruct formation from specified precursors, or under a nonstationary initial law; #1735 is itself formation from a specified precursor. Lemma N (§3.1) bears only on (iii) under an invariant law.
 
 ### 1.2 The risk sourcing guards against: the independence-and-robustness criterion (IR)
 
@@ -55,8 +54,8 @@ A supplied configuration can encode the answer. This is the same rule as "repres
 ### 1.3 Events, supply and gain (one definition each)
 
 - **Readiness event at scale \(k\).** \(E_k\) is the event that the seed on \(B\) at tick 0 is nonzero, and the complete state on \(\bigcup_jR_j(k)\) at tick \(n+\tau_P\) equals the translate of the isolated evolution, to tick \(\tau_P\), of that seed. The union is over the scored copies, two or three, stated with each result. The seed is otherwise unconstrained. The environment may compensate a seed outside \(K\), and \(E_k\) counts such histories, because they meet the accepted criteria as the round defines them. \(E_k^K\) adds the constraint that the seed lies in the accepted subspace \(K\); it is reported beside \(E_k\).
-- **Supply.** \(s(E)=-\log_2\nu(E)\) under the stated law \(\nu\). Under the counting measure, for a linear event, \(s\) is the GF(2) rank of the joint (seed, environment) constraint, plus \(\log_2\) of the seed-class correction, about \(2^{-16}\) for "nonzero".
-- **Gain.** For generations \(k-1\) and \(k\): \(g=s(E_{k-1})+s(E_k)-s(E_{k-1}\cap E_k)\). This is the single formula used. Under the counting measure it is the number of bits by which one joint supply undercuts two separate per-generation supplies.
+- **Supply.** \(s(E)=-\log_2\nu(E)\) under the stated law \(\nu\). Under the counting measure, for a linear event, \(s\) is the GF(2) rank of the joint (seed, environment) constraint, less a seed-class correction for "nonzero" of \(-\log_2(1-2^{-16})\approx2\times10^{-5}\) bits.
+- **Gain.** For generations \(k-1\) and \(k\): \(g=s(E_{k-1})+s(E_k)-s(E_{k-1}\cap E_k)\). This is the single formula used for two generations; for one generation, \(g=s_{\rm dir}-s\), the direct per-region supply less the joint supply. Under the counting measure it is the number of bits by which one joint supply undercuts two separate per-generation supplies.
 - **Cross-time mutual information.** \(I_k=I(Y_{k-1};Y_k)\), where \(Y_k=(M^{n+\tau_P}x)|_{\cup R_j(k)}\) are complete-state readings and \(x\) is uniform. For linear readings, \(I_k=\operatorname{rank}Y_{k-1}+\operatorname{rank}Y_k-\operatorname{rank}(Y_{k-1},Y_k)\).
 - **Bound (from T2 applied to complete-state readings).** \(\operatorname{rank}Y_k=2\lvert\cup R_j(k)\rvert\). Modifying the 16 seed columns changes each rank by at most 16. Hence \(g\le I_k+16\), and \(g>16\) requires \(I_k>0\).
 
@@ -140,7 +139,7 @@ Each candidate is introduced by the physical property it would supply, then chal
 - *Property.* Equilibrium fluctuations yield a ready configuration.
 - *Native and supplied.* Native: the update and unconditioned counting on \((\mathbb Z/L_k)^3\), \(L_k=2^{k+4}\), which exceeds the configuration diameter \(2^{k+3}+5\). Supplied: nothing. Locating an occurrence is L7.
 - *Posits.* (iv), restricted to unconditioned counting; (xiii); linearity. None added.
-- *Corollary A.* By T2, \(s(E_k)\in[2\lvert\cup R_j(k)\rvert-16,\;2\lvert\cup R_j(k)\rvert]\) for every \(k\) and every bijective update. The region size \(\lvert\cup R_j(k)\rvert\) grows as \(2^{3k}\), from P's window, while \(\log_2W_k=4k+16\). So \(s-\log_2W_k\to\infty\): DIV holds.
+- *Corollary A.* By T2, \(s(E_k)\in[2\lvert\cup R_j(k)\rvert-16,\;2\lvert\cup R_j(k)\rvert]\) for every \(k\); the lower bound holds for every bijective update, the upper end for linear updates. The region size \(\lvert\cup R_j(k)\rvert\) grows as \(2^{3k}\), from P's window, while \(\log_2W_k=4k+16\). So \(s-\log_2W_k\to\infty\): DIV holds.
 - *Scope of Corollary A.* It follows from counting, bijectivity and P's window alone and says nothing specific to OI's update. It is a selection-branch statement under unconditioned (iv). Laws conditioned on records or on observer existence, where observers are ordinary subsystems, and orbit-uniform invariant laws, are complement classes left open.
 - *Independent prediction (stated as a value).* For the G-full window, the joint map from the complete state on \(B^{(1)}\) at tick 0 and on \(C_j^{(1)}\) at tick \(n\) has full rank 128: zero mutual information, so self-imaging is invisible in typical states. It is computed in K-GEN at \(k=2,3\).
 - *Level.* Negative for (iii) under unconditioned counting.
@@ -160,13 +159,13 @@ Each candidate is introduced by the physical property it would supply, then chal
 
 - *Proposition attempted (all \(k\ge2\)): \(I_k=0\).* By the symmetry of \(M\), a linear relation between \(Y_{k-1}\) and \(Y_k\) exists iff some nonzero \(b\) supported on \(\cup R_j(k)\) has \(M^{\Delta}b\) supported on \(\cup R_j(k-1)\), where \(\Delta=2^k\).
 - *Candidate route.* Use (D1) for \(M^{\Delta}\) and an extreme-point argument in each axis direction. The image of a nonzero \(b\) should reach \(\Delta-1\) beyond \(b\)'s extent, while \(\cup R_j(k-1)\) has axis width \(3\cdot2^{k-1}-2\) for three copies (\(2^{k+1}-2\) for six), against \(2\Delta-1=2^{k+1}-1\).
-- *Known difficulty.* At the extreme face, the copy term and \(M^{-\Delta}b\) can cancel in one slice. This is the same mechanism that defines \(K_{\rm site}\), and the route must handle it.
-- *Status.* Until a proof is written and reviewed, D's label is INCONCLUSIVE.
+- *Missing lemma.* For every nonzero \(b\) supported on \(\cup R_j(k)\), the axis extent of \(\operatorname{supp}M^{\Delta}b\) exceeds that of \(b\) by at least \(\Delta-1\) on each side. The unproved case is a \(b\) whose \(u\)-slice vanishes on its extreme face, so that the copy term can cancel against the \(v\)-part of \(M^{-\Delta}b\) in that slice; this is the mechanism that defines \(K_{\rm site}\). For six copies the width comparison leaves a margin of exactly 1, so the route needs the full \(\Delta-1\) on both sides.
+- *Status.* Until a proof of the lemma is written and independently reviewed, D's label is INCONCLUSIVE.
 - *Level.* (i) under IR, with \(s\) reported.
 
 ### 3.3 Disclosed drafting-time computations
 
-The reviewer of the first draft computed these values in exact GF(2) arithmetic, and the writer re-derived them with separate code (column-wise forward simulation; scratch only, not committed). They are disclosed because they decide D at the tested scales.
+The reviewer of the first draft computed, in exact GF(2) arithmetic, the full mutual information for two and three copies and the environment-only ranks for three copies; the two-copy environment-only and joint entries are the writer's. The writer re-derived all values with separate code (column-wise forward simulation; scratch only, not committed). They are disclosed because they decide D at the tested scales.
 
 | Pair | Copies | \(\operatorname{rank}Y_{k-1}\) | \(\operatorname{rank}Y_k\) | joint | \(I_k\) | env-only ranks \(r_a, r_b, r_{ab}\) | \(g\) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -188,7 +187,7 @@ All arithmetic is exact. Every check writes its verdict as an exit status and a 
 | K1 | (a) T2: rank of \(x\mapsto(M^tx)|_R\) on \((\mathbb Z/8)^3\), \(R=B^{(r)}\), \(r\le2\), \(t\le8\), equals \(2\lvert R\rvert\). (b) T1: \(M^L=I\) for \(L=4,8,16\), checked on the two single-site states, which span by translation invariance. | (a) any rank below \(2\lvert R\rvert\); (b) any state not returned at tick \(L\) | (a) First-order rule \(S\) on \((\mathbb Z/8)^3\) is nilpotent (\(S^8=6I=0\)): rank 0 at \(t=8\). (b) \((\mathbb Z/6)^3\): the single-site states (\(u\) and \(v\) slice) are not returned at tick 6 and are returned at tick 12; by translation invariance they span, so \(M^6\ne I=M^{12}\). |
 | K3 | Kernel of \((M^p-T^a)\) on states supported in the box \(\{0,\dots,5\}^3\), computed on the torus \((\mathbb Z/24)^3\) (no wrap for \(p\le8\)), \(1\le p\le8\), \(\lvert a\rvert_1\le p\). | any nonzero kernel element | Linear fixture through the same GF(2) kernel code: the translation rule \(u'=T_{+x}u\) (one slice, \(\mathbb F_2^{(\mathbb Z/24)^3}\)). At \((p,a)=(p,p\hat e_x)\) the kernel has dimension 216 for every \(p\). Nonlinear countercontrol: rule Q over centred amplitudes \(\{-1,0,1\}\) on a \(2\times2\times2\) current slice, previous slice zero, must find the period-4 single site (round control C3). |
 | K-GEN | Joint ranks, \(I_k\) and \(g\) for pairs \((1,2)\), \((2,3)\), two and three copies, on \((\mathbb Z/32)^3\) and \((\mathbb Z/64)^3\). Single-generation joint and environment ranks at \(k=2,3\). A's rank-128 prediction at \(k=2,3\). | (a measurement; it decides nothing beyond §3.3's disclosure and A's prediction) | Calibration: the translation rule on \(\mathbb F_2^{(\mathbb Z/16)^3}\), events "\(R\) holds its target at \(t_1\)" and "\(T_{+x}^{t_2-t_1}R\) holds the translated target at \(t_2\)". Both read the same initial coordinates, so \(g=2\lvert R\rvert\) exactly. |
-| P-ALL | Attempted all-\(k\) proof of \(I_k=0\) (§3.2 D), checked against K-GEN at \(k=2,3\). | a proof step contradicted by K-GEN | Independent non-author review of the proof. |
+| P-ALL | Attempted all-\(k\) proof of \(I_k=0\) (§3.2 D), checked against K-GEN at \(k=2,3\). | no proof of the missing lemma (§3.2 D) accepted by independent review; a step contradicted by K-GEN fails it at once | Independent non-author review of the proof (the decisive control). |
 | K8 | Only if routed here (Q1). In Q, does a frozen domain of thickness \(h\in\{1,2,3,4\}\) keep its interior unchanged for \(\tau\le16\) ticks against 100 uniform random exteriors with amplitudes in \(\{-1,0,1\}\)? | Predicates per \(h\): SHIELD if unchanged in all 100 samples; NOSHIELD if changed in all 100; otherwise MIXED, reported with the fraction. | Control: an all-frozen state stays in the frozen class every tick. Countercontrol \(h=0\): with every exterior site adjacent to the interior at amplitude \(+1\), an interior boundary site has neighbour sum at least 2 and changes at tick 1. |
 
 **Dropped from the first draft.** The sampling check K4, the rank check at \(k=4\), the background-dependence part of K7, and the shell-uniform robustness check were removed under proportionality. They are not needed for any label.
@@ -225,10 +224,10 @@ All arithmetic is exact. Every check writes its verdict as an exit status and a 
 | --- | --- | --- |
 | Typicality | A (B if a native law is found) | VOID if ¬P0; NATIVE-SOURCED if NS; NATIVE-WITH-RATE if ¬NS ∧ NR ∧ ¬DIV; OBSTRUCTED if DIV; otherwise INCONCLUSIVE. |
 | Formation | C-1, C-2 | VOID if ¬P0; OBSTRUCTED (narrow class of §3.2) if \(P_{C1}\), resp. \(P_{C2}\), holds; otherwise INCONCLUSIVE. NS, NR and DIV are not computed for them. |
-| Supply | D | VOID if ¬P0; RELOCATED-FURTHER if RF; OBSTRUCTED if P-ALL proves \(I_k=0\) for all \(k\); otherwise INCONCLUSIVE. |
+| Supply | D | VOID if ¬P0; RELOCATED-FURTHER if RF; OBSTRUCTED if P-ALL gives a reviewed proof of \(I_k=0\) for all \(k\); otherwise INCONCLUSIVE. |
 | Record stability | C-4 | No L6 label. Reports SHIELD, NOSHIELD or MIXED per \(h\). |
 
-**Overall L6 outcome.** VOID if any executed candidate is VOID. Otherwise the highest label in the order NATIVE-SOURCED, NATIVE-WITH-RATE, RELOCATED-FURTHER, OBSTRUCTED, INCONCLUSIVE, except that OBSTRUCTED is the overall label only if every labelled candidate is OBSTRUCTED. Each obstruction is reported with its class and law, and every open hypothesis (H-B, H-C3a, H-C3b, the conditioned-law and orbit-uniform complements of A) is listed as a complement class left open.
+**Overall L6 outcome.** VOID if any executed candidate is VOID. Otherwise the highest label in the order NATIVE-SOURCED, NATIVE-WITH-RATE, RELOCATED-FURTHER, OBSTRUCTED, INCONCLUSIVE, except that OBSTRUCTED is the overall label only if every labelled candidate is OBSTRUCTED; a mix of OBSTRUCTED and INCONCLUSIVE gives INCONCLUSIVE overall. Each obstruction is reported with its class and law, and every open hypothesis (H-B, H-C3a, H-C3b, the conditioned-law and orbit-uniform complements of A) is listed as a complement class left open.
 
 ### 5.3 Reachability (calibrations through the same decision code)
 
@@ -283,7 +282,7 @@ No claim read requires (iv). The owner's guidance (comment 7367614223) is that n
 - Adoption of any open hypothesis.
 - Any change to the posit ledger, including (iv).
 
-**Proportionality.** Most labels follow on paper or are already decided at the tested scales (§7). The new information an execution can add is limited to: the reviewed paper note (§3); P-ALL; A's rank-128 prediction; K1, K3 and K-GEN as code checks. The owner's guidance is that the sourcing criteria may be unnecessarily strong and should not automatically become a prerequisite. So the plan recommends answering Q2 and deciding Q6 before any execution.
+**Proportionality.** Most labels follow on paper or are already decided at the tested scales (§7). The new information an execution can add is limited to: the reviewed paper note (§3); P-ALL; K1, K3 and K-GEN as code checks. A's rank-128 prediction is already computed (128 of 128 at \(k=2,3\), copies \(+x,+y,+z,-x\), by the reviewer) and is a code check, not new information. The owner's guidance is that the sourcing criteria may be unnecessarily strong and should not automatically become a prerequisite. So the plan recommends answering Q2 and deciding Q6 before any execution.
 
 **Open questions for the owner.**
 1. **Q1.** Route C-4 (frozen phase in Q as record medium or shield) here, or leave it with #1461?
@@ -327,6 +326,9 @@ T2, Lemma N and Corollary A are theorems for every bijective update. Their check
 **3. Non-predetermination.** Disclosed:
 - A's OBSTRUCTED follows from Corollary A (counting, T2, P's window). It is fixed by bijectivity and the accepted criterion, not by label order, score choice or horizon. It is generic to every bijective update.
 - D cannot be RELOCATED-FURTHER at the tested pairs: \(I_k=0\) gives \(g\le16\), and §3.3 shows \(g=0\). D's label is INCONCLUSIVE unless P-ALL succeeds, and then OBSTRUCTED. RELOCATED-FURTHER is reachable for D only at untested \(k\) where \(I_k>0\), which P-ALL would exclude.
+- C-1's OBSTRUCTED for its narrow class is forced by linearity: the coset statement holds identically. C-2's follows from a proof already written in §3.2, pending its review.
+- A's rank-128 prediction is already computed (128 of 128 at \(k=2,3\)).
+- The overall label is therefore OBSTRUCTED if P-ALL gives a reviewed proof and C-2's proof passes review (with K3 green), and INCONCLUSIVE otherwise.
 - The round's \(S_0\) is not used as a comparator, since \(Z_k\) is a causally sufficient region and any necessary condition is smaller by construction.
 - Changed levels carry no label.
 - C-4 carries no L6 label, so its result cannot force one.
