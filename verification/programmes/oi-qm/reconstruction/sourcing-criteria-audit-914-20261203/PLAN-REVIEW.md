@@ -33,3 +33,41 @@
 5. The census runs at the accepted head. A failed control voids every Stage 2 verdict. The result receives one independent non-author review, which also checks any new composition proof.
 
 The owner's checklist was applied in every round: test sensitivity, discriminability, non-predetermination and satisfiability of validity conditions. Under #914 comment 7368335270 the audit runs without further owner approval while its scope stays as accepted. The review is evidence of review, not mathematical verification.
+
+## Result review
+
+An independent non-author reviewer reviewed the combined result (RESULT.md) against the accepted plan. The reviewer:
+
+- read the cited owner comments through the API and confirmed every owner quotation verbatim;
+- re-derived the Stage 1 composition;
+- confirmed each direction of the finite-horizon equivalence against its kernel witness;
+- spot-checked SC-02, SC-03, SC-05, SC-08, SC-09 and SC-24 to SC-28 against their sites.
+
+| Round | Result commit | RESULT.md SHA-256 | Verdict |
+|---|---|---|---|
+| 1 | `d92669e0` | `eadd857de4f953468bd161c0d513437db390387152e3559a9106a2349562fdb0` | revise (12 wording fixes) |
+| 2 | `57cc739e` | `0d71009a49f26e4ae8ab2d2af193b5a739782b9f0047b8a3aaaba7c036d22939` | accept |
+
+Round 1's fixes:
+
+- witnesses for both directions of the (C2-structural) statement;
+- a corrected Main citation;
+- SC-08 reclassified as traced in part;
+- a ninth orphan;
+- completed lists;
+- the split (A) level difference stated (R-o against R-f);
+- quotations of the off-main rows used;
+- removal of references to an unrecorded review;
+- a corrected section reference;
+- the K− and SC-09 readings recorded;
+- one label corrected.
+
+No verdict was reversed. Round 2's three optional points are applied in the accepting commit.
+
+The accepted result is RESULT.md with SHA-256 `e1906cbf7fdb8c30bb0e040603d00af6a7fa08b1245bc27ee6aecaff2f3c6167`. Of the 25 criteria with dependent claims:
+
+- one verdict is decided by a traced claim;
+- two are traced in part;
+- 22 rest on reading only.
+
+The classification is therefore not established as a whole. The proposals in Part III are for owner decision, and none is adopted. Physical measurement sourcing remains NOT PASSED.

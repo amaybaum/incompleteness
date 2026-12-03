@@ -131,7 +131,7 @@ not separated. Retrieval is narrow-sense, as in link 4. The carrier changes betw
 owner's definition allows.
 
 **Verdict.** Composition is established in the narrow sense on the transversely uniform sector of
-the §3.2 rule, by the derivation above, subject to the independent result review.
+the §3.2 rule, by the derivation above, which the independent result review re-derived and found correct.
 
 **Remaining gap.** Two items remain open:
 - an executing read that writes the retrieved value into a further held record;
@@ -685,10 +685,9 @@ for it.
 
 **Effect on the verdicts.** None of the orphans without a defining site enters a verdict. Each is a
 gate whose S is unknown, so the inventory-complete invariant (orphans zero) cannot be met from
-`main` alone: nine orphans have no defining site on `main` (the eight gates above and "I13" /
+`main` alone: nine orphans have no defining site on `main` (the eight gates listed in §II.8 item 4 and "I13" /
 "untailored prior"), and one (Q-C2-1/2) is defined only off `main`. The writer's text in #914 comment
-7370262762 counts "the nine items that cannot be closed from `main`" (eight orphans and Q-C2-1/2,
-as supplied by the designated writer); with "I13" / "untailored prior" the count is ten.
+7370262762 counts "the nine items that cannot be closed from `main`" (read by the designated writer, its author, as eight orphans and Q-C2-1/2); with "I13" / "untailored prior" the count is ten.
 
 ### II.8b Orphan search
 
@@ -872,7 +871,7 @@ status. Every entry keeps its basis label (traced or reading-only).
     on the transversely uniform sector (§I.1). Traced.
   - Delayed retrieval and the composed sequence in the plan's narrow sense: a new paper derivation
     (§I.2), at R-o on the transversely uniform sector. Traced to `main` inputs; the derivation itself
-    awaits the result review.
+    was re-derived and found correct in the independent result review.
   - The anti-Boltzmann-brain exclusion i11, at {R-f, F, T}, conditional on (EM) (Main L758, L762,
     L766, L770). Traced. It concerns where observers can exist, not quantum behaviour.
 - *Remaining gap:* an executing read that writes the retrieved value into a further held record,
