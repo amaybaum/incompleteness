@@ -166,10 +166,14 @@ result is robust across that class."
 
 ## 2. Stage 1: information persistence on `main` (Q-A)
 
-**Dynamics.** Q-A is answered for the specified rule: the second-order update of Main's posit
-ledger item (xiii) on the cubic lattice of item (viii) (Main L740), with the carriers that records on
-`main` state under it. The class reading (any finite bijection) is answered by Main L594's single
-controlled dynamics; that is a representation-axis result for supplied data, its answer is known in
+**Dynamics.** Q-A is answered for the specified rule: Main's §3.2 instance of posit-ledger item
+(xiii) on the simple-cubic graph of item (x), with \(q=2\) and \(F\) the nearest-neighbour sum (Main
+L740), together with the carriers that records on `main` state under it. Item (xiii) alone fixes only
+the second-order form and leaves the group and the local \(F\) free. Sequences established on `main`
+under another instance of (xiii), such as the rounded N3 rule at \(q=4\), are reported separately and
+labelled with their instance. They do not count toward Q-A for the §3.2 instance, because the free
+form includes universal rules and lies close to the class reading. The class reading (any finite
+bijection) is answered by, for example, Main L594's single controlled dynamics; that is a representation-axis result for supplied data, its answer is known in
 advance (§6), and it is not counted toward Q-A.
 
 **Question.** Do results on `main` at the census commit establish, under the specified rule, a
@@ -190,6 +194,11 @@ difference in future conditionals that (C4) witnesses stays nonzero. The auditor
 where `main` states one. Persistence must also cover "the relevant operational timescale, including
 later retrieval, rather than merely a few ticks after measurement" (§0). No named use on `main` fixes
 an observer-record delay and fidelity for an experiment class; this is reported as a Q-A finding.
+Adequacy against (C2-structural) holds by reversibility in every bijective realization (Main L18,
+L76), so it is positive in advance (§6), and it concerns a hidden record, not an observer's
+retrieval. Q-A is therefore reported in two parts: adequacy against (C2-structural), and
+observer-record adequacy. The second is "not shown" unless a sequence on `main` meets a stated
+observer-record delay and fidelity.
 
 **Rules for each link.**
 - One model and one connected configuration space; carriers may differ between links.
@@ -301,7 +310,9 @@ on `main` whose \(U\) exceeds or falls short of its Q2 row, or fits no row, is a
 
 **Per (criterion, claim) pair** \((c,i)\) with \(i\in D(c)\): report excess \(S(c)\setminus U_i\) and
 deficit \(U_i\setminus S(c)\), or "untraceable" with the gap named. These pairs are reported before
-the per-criterion summary.
+the per-criterion summary. Each pair whose \(U_i\) rests only on the writer's reading of an open
+target, with no traced claim on `main`, is marked as such, and so is each per-criterion verdict that
+rests only on such pairs.
 
 **Per criterion**, with \(U=\bigcup_iU_i\) over traced claims, by precedence:
 
@@ -345,6 +356,8 @@ control the synthetic claim cites that control's criterion as gating it, so \(D(
 - *X-form.* s1: a precursor class \(P\) is fixed without reference to the target (F). s2: the
   dynamics carries every member of \(P\) to the target (F). Conclusion: the target forms from \(P\).
   \(U=\{\)R-f, F\(\}\).
+- *X-copy.* s1: an interaction copies \(v\) into a blank record, consuming one blank state; the blank
+  state's source is not stated. Conclusion: a copy of \(v\) exists. \(U=\{\)R-f\(\}\).
 - *X-exist.* s1: a configuration with the stated capability exists (R-f). Conclusion: a measurement
   of that kind is possible. \(U=\{\)R-f\(\}\).
 
@@ -355,9 +368,11 @@ control the synthetic claim cites that control's criterion as gating it, so \(D(
 | K4 | A record configuration exists, \(\{\)R-f\(\}\) | X-mem | (5), deficit \(\{\)R-o\(\}\) | any other verdict |
 | K− | The apparatus arises with stated probability under the counting measure, \(\{\)R-f, F, T\(\}\) | X-exist | (4), excess \(\{\)F, T\(\}\); no G-test fires; restatement keeps only R-f | any other verdict, or a G-test fires |
 | K-M | \(\{\)R-f, F\(\}\) as in K-J | X-mem | (6), excess \(\{\)F\(\}\), deficit \(\{\)R-o\(\}\) | any other verdict |
+| K-G | Copying with blank stock accounted, \(\{\)R-f, R-o\(\}\) | X-copy | (4), excess \(\{\)R-o\(\}\); G4 fires; restatement keeps the blank-stock accounting | any other verdict, or the accounting is dropped |
 
 The controls reach verdicts (3), (4), (5) and (6); K+ and K− both reach (4) and are separated by
-G2, which fires on K+ and not on K−. Verdicts (1) and (2) are definitional and not controlled. The
+G2, which fires on K+ and not on K−. K-G is the control in which a G-test keeps an excess
+component that the claim's derivation relies on without stating it. Verdicts (1) and (2) are definitional and not controlled. The
 claims gated by L6, O-INS and Main L652 are ordinary data: an origin step found there is a finding,
 not a control failure.
 
@@ -386,7 +401,8 @@ not a control failure.
      under IR; if R-o suffices for the L6-gated claims, L6 would be proposed as not a prerequisite.
   6. Several Q-A starting records stop at source admission (`temporal-access-914-20261201`,
      `o-acc-native-record-20261117`) or are inconclusive (`hobs-late-read-914-20261201`); a link or
-     composition gap is a possible outcome. The observer-record named-use finding (§2) is known now.
+     composition gap is a possible outcome. The observer-record named-use finding (§2) is known now, and
+     adequacy against (C2-structural) holds by reversibility in every bijective realization.
   7. The open targets' \(U\) is fixed by the writer's reading of their statements (§3), with the #914 obligations at \{R-f, R-o\}. A criterion stated at F or above against those targets alone is therefore stronger than needed by construction, subject to G1–G4. The census reports any obligation whose statement or traced step uses a higher level, and that obligation's \(U\) is then corrected in the result with the line cited.
 
 ***
@@ -416,9 +432,12 @@ not a control failure.
 
 ## 8. Consequences (proposals; deciding nothing)
 
-- If Q-A is established and the L6/O-RDY criteria are stronger than needed with guards kept:
+- If Q-A is established, including observer-record adequacy, and the L6/O-RDY criteria are stronger
+  than needed with guards kept:
   #1735 and #1736 are proposed as off the critical path, preserved; the sourcing gate is proposed
-  for restatement at R-o with the guards.
+  for restatement at R-o with the guards. The proposal states whether it rests on at least one
+  traced claim on `main`, or only on open-target \(U\) fixed by the writer. If Q-A rests on
+  (C2-structural) adequacy alone, it is reported as not established for observer records.
 - If Q-A has a concrete gap: the gap names the investigation that would close it; #1736 is resumed
   only if it is that investigation.
 - If a criterion is justified at F or T, or weaker than needed: the status stays NOT PASSED and the
