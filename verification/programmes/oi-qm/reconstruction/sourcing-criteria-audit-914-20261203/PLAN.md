@@ -12,7 +12,7 @@ measurement-sourcing criteria. #1147 supplies preparation-specific evidence, def
 dependencies. PRs #1735 (native sourcing) and #1736 (record stability) are dependent
 investigations whose execution is held until the audit establishes their scientific necessity.
 
-**Writer and review.** The coordinating session writes and executes the audit. Plan acceptance and
+**Writer and review.** The coordinating session writes and executes the audit, as the designated writer under the owner's decision at #914 comment 7367335921 (`amaybaum`, 2026-12-03T04:09:56Z; given at 04:09Z), excerpt: "Claude remains the designated writer; Codex remains halted." Plan acceptance and
 the result review are each by an independent non-author agent that took no part in drafting or
 executing it.
 
@@ -394,6 +394,7 @@ This plan does not land on `main` before every gap below is closed.
 | Reference | Used for | Class |
 | --- | --- | --- |
 | #914 comments 7368335270, 7368510135, 7368590789, 7368594015, 7368650338, 7368655666 | authority, scope, record properties, Q-A target | quoted in §0: support on `main` when this plan lands |
+| #914 comment 7367335921 | writer designation | quoted in §0: support on `main` when this plan lands |
 | #914 comment 7367614223 | IR | quoted in §1: support on `main` when this plan lands |
 | #1147 comment 6894144708; #1169 comment 6894115930; #866 comment 6649267203 (as cited) | Q8/Q9, D-OB7 | quoted in §3: support on `main` when this plan lands; D-OB7's original is quoted in the result |
 | #914 Issue body; #914 comment 7354364964; #1064 | inventory starting points | provenance; any wording used is quoted in the result |
