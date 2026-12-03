@@ -7,9 +7,9 @@ candidate. Prepare a bounded research plan investigating record stability as a g
 requirement of observation."; "Nonequilibrium structures: Consider dynamically maintained nonequilibrium
 structures as candidate mechanisms for native preparation and record stability. Planning only; no
 hypothesis is adopted."; "Native preparation and record stability have the highest scientific
-priority." The plan also carries the owner's conceptual framing relayed by the coordinating session on
-2026-12-03 (observers are ordinary subsystems; four claim strengths; robustness criterion); the GitHub
-record of that framing is to be cited when it exists. Guiding draft PR: #1736. Accountable Issue: #1059
+priority." The plan also carries the owner's conceptual guidance of 2026-12-03 (observers are ordinary
+subsystems; four claim strengths), recorded at #914 comment 7367614223, and the robustness criterion
+stated there. Guiding draft PR: #1736. Accountable Issue: #1059
 through #1736 (see open question Q-1). Writer: the designated writer of branch
 `research/probability-selection-914-20261202`. Drafting snapshot `D`: `main` at
 `0907679d79ab0dea95e8c17fb87e4632b206ce94`; this branch at `bf5eb453c525481928f877920f5b19360e12b2a0`.
