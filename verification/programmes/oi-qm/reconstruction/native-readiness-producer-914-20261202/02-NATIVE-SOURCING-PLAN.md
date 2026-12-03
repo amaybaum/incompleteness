@@ -4,7 +4,7 @@
 
 **Authority and guidance.**
 - Owner `amaybaum`, #914 comment 7367335921, 2026-12-03T04:09Z: "Prepare a bounded plan for native production of the seed and quiet region. Allow independently motivated alternative constructions. Execution of the new investigation requires independent plan acceptance and my separate approval." The same comment: "Nonequilibrium structures: Consider dynamically maintained nonequilibrium structures as candidate mechanisms for native preparation and record stability. Planning only; no hypothesis is adopted." and "Native preparation and record stability have the highest scientific priority."
-- Owner guidance, #914 comment 7367614223 (`amaybaum`, 2026-12-03, after 04:09Z). It reached this writer through the coordinating session and is paraphrased here; its verbatim text and timestamp are to be quoted from the record before acceptance. The points used:
+- Owner guidance (`amaybaum`, given in the coordinating session on 2026-12-03 before 04:24Z), recorded with verbatim excerpts at #914 comment 7367614223 (2026-12-03T04:24:48Z). The points used, paraphrased:
   - native sourcing should not automatically become a prerequisite for downstream work;
   - the sourcing criteria may be unnecessarily strong;
   - reversibility does not obstruct formation from specified precursors or under a nonstationary initial law.
@@ -111,7 +111,7 @@ No web access is used. Measure invariance under a bijection, and the Loschmidt a
 - RECFORM-1/2 (draft PRs #1662, #1673) carry H-PH, an unadopted initial-law candidate (B).
 - #1461 (draft PRs #1523, #1549) covers local periodic structures in Q (C-4).
 - COMP-2, STRING-2 and ENERGY-INV are off `main` and not used.
-- #1147 Q8/Q9 is an owner answer, `amaybaum`, #1147 comment 6894144708. As [PLAN.md](PLAN.md) §1.1 records it: a ready marginal moved into place by a producer without an executed herald is classed *relocation*, not native; a use read conditionally on a herald without gating by the update is *representable only*. The answer's timestamp is to be quoted from the record before acceptance.
+- #1147 Q8/Q9 is an owner answer, `amaybaum`, #1147 comment 6894144708. As [PLAN.md](PLAN.md) §1.1 records it: a ready marginal moved into place by a producer without an executed herald is classed *relocation*, not native; a use read conditionally on a herald without gating by the update is *representable only*. The comment is dated 2026-11-15T12:13:48Z.
 
 ### 2.4 Torus facts (paper; the reviewer of the first draft confirmed both)
 
