@@ -166,6 +166,10 @@ def directed_F(L, d):
 def rev_set(base, pert, tp, upto):
     return [t for t in range(tp + 1, upto + 1) if base[t] == 1 and pert[t] < 1]
 
+def rev_set_r(base, pert, tp, tb):
+    """Restricted reversal set; applicable only when tau(O4) >= t'+1."""
+    return rev_set(base, pert, tp, tb) if tb >= tp + 1 else "n/a"
+
 def r3_checks():
     print("-- r3: N-RND two-site mover (previous slice 1 at site 3, current slice 1 at site 4), all-ready ring L=12")
     L = 12; sites, idx, nb = torus(L, 1); P = [0]*L; C = [0]*L; P[3] = 1; C[4] = 1; pos = []
@@ -184,23 +188,23 @@ def r3_checks():
         s_, _ = lin_engine(L, d, L, 4*L, {"reg": reg}, F=directed_F(L, d), src_both=True)
         t0 = next((t for t in range(1, 4*L + 1) if s_["reg"][t] < 1), None)
         print("  d=%d L=%d: register t0 = %s (closed form %d)" % (d, L, t0, L - 1 if L % 2 == 0 else 2*L - 1))
-    print("-- r3: K4 on native N-LIN, O1 reversal sets, w=2 (unrestricted / restricted to t <= tau(O4))")
+    print("-- r3: K4 on native N-LIN, O1 reversal sets, w=2 (unrestricted / restricted to t <= tau(O4), n/a unless tau(O4) >= t'+1)")
     for d, L in ((2, 8), (3, 5)):
         sites, idx, nb, reg, b2 = regions(L, d)
         base = lin_engine(L, d, 2, 4*L, {"reg": reg})[0]["reg"]; tb = tau(base, 0)
         row = []
         for tp in range(1, 9):
             pert = lin_engine(L, d, 2, 4*L, {"reg": reg}, o1_at=tp)[0]["reg"]
-            row.append((tp, rev_set(base, pert, tp, 4*L), rev_set(base, pert, tp, tb)))
+            row.append((tp, rev_set(base, pert, tp, 4*L), rev_set_r(base, pert, tp, tb)))
         print("  d=%d L=%d tau(O4)=%d:" % (d, L, tb), row)
-    print("-- r3: K4 countercontrol, directed register, O1 reversal sets restricted to t <= tau(O4)")
+    print("-- r3: K4 countercontrol, directed register, O1 reversal sets restricted to t <= tau(O4), n/a unless tau(O4) >= t'+1")
     for d, L in ((2, 8),):
         sites, idx, nb, reg, b2 = regions(L, d)
         base = lin_engine(L, d, 2, 4*L, {"reg": reg}, F=directed_F(L, d), src_both=True)[0]["reg"]; tb = tau(base, 0)
         row = []
         for tp in range(1, 9):
             pert = lin_engine(L, d, 2, 4*L, {"reg": reg}, F=directed_F(L, d), src_both=True, o1_at=tp)[0]["reg"]
-            row.append((tp, rev_set(base, pert, tp, tb)))
+            row.append((tp, rev_set_r(base, pert, tp, tb)))
         print("  d=%d L=%d tau(O4)=%d:" % (d, L, tb), row)
     print("-- r3: K2 measured, register vs radius-2 read (source excluded): tau and ticks where p_t differs")
     for w in (2, 3, 4):
