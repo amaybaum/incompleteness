@@ -60,7 +60,9 @@ No result on `main` shows, under this instance, an executing read that writes th
 into a further held record.
 - `verification/audits/foundations/p8-p12-forward-request-1411-20261119/RESULT.md` L255 and
   `verification/audits/foundations/p8-p12-rounded-cubic-20261119/RESULT.md` L166 corroborate this:
-  both state that executing read coupling remains open.
+  both state that executing read coupling remains open. The rounded-cubic record concerns the binary
+  rounded cubic rule, another instance (§4), so it corroborates the gap by analogy, not for this
+  instance.
 - BN L26–36 shows a native use of a held value: \(u_2(4)\) depends on the held \(v_1(2)\). The trace
   lifts exactly, but it is not counterfactually isolated (L38), it fails replay exclusion (L44), and
   its blank and its input are externally specified (L46).
@@ -117,9 +119,28 @@ preparation condition shared with BT L13, and it is not the first gap for Q-A.
 2. **Observer-record adequacy: not shown.** No named use on `main` fixes an observer-record delay
    and fidelity for an experiment class. The composed sequence ends at narrow-sense retrieval, not
    at a held observer record.
+3. **(C2-structural) does not stand in for observer-record adequacy.** Owner's correction, as relayed
+   by the designated writer on 2026-12-03, citing #914 comment 7368650338 and the coordinating
+   session record: global recoverability under reversibility is neither necessary nor sufficient
+   for operational persistence, so (C2-structural) cannot stand in for observer-record adequacy.
+   - The text of #914 comment 7368650338 saved for this audit (`amaybaum`, 2026-12-03T05:21:23Z)
+     records the related guidance ("If these capabilities can be composed to support later
+     retrieval, the requirement is satisfied") but not this sentence. The sentence rests on the
+     session record as relayed, and is quoted from the relay until that record is quoted with its
+     author and time.
+   - Re-derived here. Not sufficient: in a bijective realization the past is a function of the
+     global state, but an observer reads a bounded region in a bounded window, and the link that
+     remains open in §2 is exactly an executing read of the retained value into a held record.
+     Not necessary: an operational record needs only the delay and fidelity of its named use, and a
+     non-bijective (dissipative) dynamics can hold a bistable record for that window while erasing
+     global history.
+   - So item 1 stays true as stated, and carries no weight for item 2.
 
 ## 4. Other instances and classes (not counted)
 
+- `verification/audits/foundations/p8-p12-rounded-cubic-20261119/RESULT.md` L1–6 and L164–168: a
+  fixed two-slice read of the binary rounded cubic rule recovers its first requested response at the
+  next tick; a physical request producer, preparation and executing read coupling remain open.
 - `…/temporal-access-914-20261201/RESULT.md` L3: the rounded N3 rule at \(q=4\), STOPPED at the
   joint preparation and ready-reader source.
 - `…/o-acc-native-record-20261117/O-ACC.md` L219 and L338: an exact one-tick carry on the
@@ -171,7 +192,8 @@ p8-p12.
 1. Q-A for the §3.2 instance is **not established for observer records**.
    - Links 1–3 are established at R-o. Link 4 and the composition are established in the narrow
      sense on the transversely uniform sector.
-   - Adequacy rests on (C2-structural) alone.
+   - Adequacy rests on (C2-structural) alone, which cannot stand in for observer-record adequacy
+     (§3 item 3).
 2. **Named gap and the investigation that would close it.** The investigation is an executing read
    under the §3.2 rule that writes the retrieved value into a held record. It must be tested
    against a stated observer-record delay and fidelity. This is the obligation that
