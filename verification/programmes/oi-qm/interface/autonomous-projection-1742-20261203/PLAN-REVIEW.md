@@ -39,3 +39,25 @@ removes the dependence on S16.
 The accepted plan is PLAN.md with SHA-256
 `d76aac7b5081c1e3e764268d79090d112511305ce0c01dc60c46b785609bb88b`. Execution follows from it under
 the existing authorization.
+
+## Result review
+
+The same independent non-author reviewer reviewed the result against the accepted plan. The
+reviewer re-derived every proof by hand, one direction at a time, and found no disputed proof, so
+E1 was not run.
+
+| Round | Result commit | RESULT.md SHA-256 | Verdict |
+|---|---|---|---|
+| 1 | `333cedc0` | `a96d758c2c57fdaef944595201e6c7b280559df7c9ad17735b7d4f7dc76b35fa` | accept with nits (4 wording fixes) |
+| 2 | `82beaeb0` | `83fd9cdf76f2275304a19447532d32644bf71f8175555ca0098d1b0245142d55` | accept |
+
+Round 1 required four fixes:
+- narrow the (a1) remark for maps that are not injective;
+- apply S7 within its stated scope;
+- remove an unproved chain of model-size inequalities from the open question, which is stated in
+  its precise form only;
+- disclose that the measure deciding the (c3) refutation was added at execution.
+
+No verdict changed. The accepted result is RESULT.md with SHA-256
+`83fd9cdf76f2275304a19447532d32644bf71f8175555ca0098d1b0245142d55`. Every label marked `proved` is
+a paper proof in RESULT.md that this review re-derived; it is not kernel-checked.
