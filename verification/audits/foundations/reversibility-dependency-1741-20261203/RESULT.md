@@ -217,61 +217,62 @@ sufficiency, — = none); flag = statement stronger than its proof (§4 of this 
 |---|---|---|---|---|---|---|---|
 | H1 | Observational incompleteness, `V ⊊ S` (Main:14, :22–28) | Sub | (a) | definitional | paper derivation | — | — |
 | H2 | S ⇒ D (Main:530, :560, `S_imp_D`) | Real | (a) | bijection only in conclusion | kernel-checked | RS | — |
-| H3a | D ⇒ Q_fb, law level (`D_imp_Qfb`) | Real | (a) | any deterministic map's visible law is in S (pushforward), then S ⇒ D ⇒ Q_fb; the kernel route uses `R.step.symm` only because class D is defined bijective | paper derivation (first step), kernel (rest) | RS | — |
+| H3a | D ⇒ Q_fb, law level (`D_imp_Qfb`) | Real | (a) | any deterministic map's visible law is in S (pushforward), then S ⇒ D ⇒ Q_fb; the kernel route uses `R.step.symm` only because class D is defined bijective | paper derivation (weakest; first step), kernel (rest) | RS | — |
 | H3b | Q_fb ⇒ S (`Qfb_imp_S`) | Real | (a) | uses unitarity of `U` (unit columns), not `φ` | kernel-checked | — | — |
 | H4 | Existence of a unitary representation of the law (Main:272) | Real | (a) | via H2/H3a | kernel-checked | RS | — |
 | H5 | History-dependent statistics from readback; readback lemma (iii)⇒(ii) (Main:175, :644) | Sub | (a) | proof uses the forward map only | paper derivation (Main:644: not formalized) | — | — |
 | H6 | Unavoidable hidden predictive memory (a)–(c) (Main:618, :626–628, `unavoidable_hidden_predictive_memory`) | Sub | (a) | `Realization` carries `step : ≃`, proofs apply `R.step (x,h)` forward only; no inverse, injectivity or reindexing by the dynamics | paper derivation (kernel covers the bijective subclass) | — | — |
-| H7 | Capacity bound `m ≥ 2^{I*}` (Main:518, :526, :630; `c3_necessity`, `capacity_floor`) | Sub | (a) | determinism only; `capacity_floor_of_fun` already stated for functions | paper derivation | — | — |
+| H7 | Capacity bound `m ≥ 2^{I*}` (Main:518, :526, :630; `c3_necessity`, `capacity_floor`) | Sub | (a) | determinism only: the readout is a function of `(X_t, H_t)`; `capacity_floor_of_fun` is general in the readout `d`, and its `Realization` carries `step : ≃`, unused | paper derivation | — | — |
 | H8 | Operational information persistence (question row; no corpus statement found) | Sub | (c′) | W5 with re-encoding allowed; fails without W5: erase map `φ(r,j) = (r,a)` loses `j`; bijectivity neither necessary (that map keeps `r`) nor sufficient (a bijection can move a record to a never-read register) | paper derivation | MN (of W5) | — |
 | H9 | Recovery of the complete past from the present (Main:66, :99) | Sub | (c) | W1 (W2 also); fails without Wi: `φ(0)=1, φ(1)=1` with both initial states | paper derivation | MN, RS | — |
 | H10 | Global information preservation (Main:66) | Sub | (b) | finite carrier: injective ⟺ bijective; on infinite carriers injectivity is implied by (REV), not equivalent | paper derivation | MN, RS | — |
 | H11 | Return of every finite state (Main:123, :141) | Sub | (b) | control, §1.2 | paper derivation | MN | — |
 | H11′ | Return of every state of the initial support | Sub | (c) | W2 (W1); control | paper derivation | MN | — |
 | H11″ | Return of every state of `E` | Sub | (a) | control | paper derivation | — | — |
-| H12-1 | One-step recurrence theorem (Main:115) | Sub | (c) | W4 (kernel matrix-level overlap-and-return); non-injective model with W4: coin-die on `H = {1..6}` with extra state `7`, `F(v,7) = (v⊕1, 1)`; fails without Wi: `V={0,1}, H={a,b}`, `φ(v,a)=(0,a)`, `φ(v,b)=(1,a)` gives `Γ_1 = J/2`, `Γ_t` rows `δ₀` for `t ≥ 2`, P-divisible | kernel (matrix level), paper (application) | MN | SM:44 |
+| H12-1 | One-step recurrence theorem (Main:115) | Sub | (c) | W4 (kernel matrix-level overlap-and-return); non-injective model with W4: coin-die on `H = {1..6}` with extra state `7`, `F(v,7) = (v⊕1, 1)`; fails without Wi: `V={0,1}, H={a,b}`, `φ(v,a)=(0,a)`, `φ(v,b)=(1,a)` gives `Γ_1 = J/2`, `Γ_t` rows `δ₀` for `t ≥ 2`, P-divisible | paper derivation (weakest; application), kernel (matrix level) | MN | SM:44 |
 | H12-2 | Readback plus recurrence (Main:139) | Sub | (c) | sub-step gap ⇒ non-permutation `Γ_s`: (a); P-indivisibility: W4; the bound `s ≤ L−1` needs periodicity (W1/W2) | paper derivation | MN | — |
 | H12-3 | Overlap-and-return (Main:145; `pIndivisible_of_identity_return_of_overlap`, `c4r_of_rooted…`, `pIndivisible_of_rooted…`) | Sub | (c) | W4; the kernel docstring states bijectivity is not used; microscopic-return variants in `RootedRecurrenceBridge` assume return of states, stronger than W4 | kernel (matrix level), paper (row-stochastic application) | MN | — |
 | H12-4 | (NR) corollary and continuous-time form (Main:133, :159, :226) | Sub | (c′) | measurable carrier: W4 incomparable with (REV); fails under (REV) alone: plan's `V × ℤ` example (C−1 of A1-10) | paper derivation | MN | — |
 | H12-5 | Routed readback (Main:149; `routed*`, `not_implies*`) | Sub | (c) | instances of H12-3 | kernel (matrix level) | MN | — |
-| H12-6 | CP-indivisibility, finite carrier (Main:292, :330, :334, :338; `isDiag_Phi`) | Sub | (c) | inherits H12-3 (W4) | kernel (diagonal), paper (composition) | MN | — |
-| H12-6m | CP-indivisibility, measurable carrier (Main:338) | Sub | (c′) | W4 plus the off-menu fibrewise injectivity of `x ↦ F^t(x,h)` used to make `Ψ` CPTP; a measure-and-prepare family would avoid it (sketch, unreviewed) | paper derivation | MN | — |
+| H12-6 | CP-indivisibility, finite carrier (Main:292, :330, :334, :338; `isDiag_Phi`) | Sub | (c) | inherits H12-3 (W4) | paper derivation (weakest; composition), kernel (diagonal) | MN | — |
+| H12-6m | CP-indivisibility, measurable carrier (Main:338) | Sub | (c′) | W4 via (NR), together with fibrewise injectivity, a stated hypothesis of Main:338 and a W1-type condition (ρ-a.e.); the conjunction is incomparable with (REV) | paper derivation | MN | — |
 | H13 | Direct permutation unitary of the actual `φ` (Main:272, :334) | Sub | (b) | `U_φ` unitary ⟺ `φ` injective ⟺ bijective on a finite carrier | kernel (`permMatrix_mem_unitaryGroup`, one direction), paper (converse) | MN | — |
 | H13′ | Fixed-`Ĥ` form `U = e^{-iĤτ}` with `U = U_φ` (Main:544) | Sub | (b) | as H13 | paper derivation | MN, RS | — |
 | H13′-fh | Fixed-`Ĥ` form, law level, finite horizon | Real | (a) | via S ⇒ D | kernel-checked | RS | — |
 | H13′-at | Fixed-`Ĥ` form, law level, all integer times | Sub | (c) | W2; fails without Wi: `φ(0)=1, φ(1)=1` gives law `0,1,1,…`, not almost periodic (Main:656) | paper derivation | MN | — |
 | R14 | C2-structural retention by reversibility (Main:18, :76, :82, :184) | Rep | (c) | bijectivity gives disjoint posteriors (information-level retention), a consequence of W1 (W2); fails without Wi: `φ(v,h) = (h,0)`; bijectivity does not give W5 local persistence | paper derivation | MN, RS | — |
-| R15→ | All-time periodicity, forward (Main:654, `rootedMap_periodic`, `pper_of_finiteRootedRealizable`) | Real | (c) | W1 or W2 (periodicity of the orbit from the support); kernel uses bijectivity; fails without Wi: `φ(0)=1, φ(1)=1`, `Γ_0 = I` never recurs | paper derivation (weakening), kernel (bijective form) | MN | — |
+| R15→ | All-time periodicity, forward (Main:654, `rootedMap_periodic`, `pper_of_finiteRootedRealizable`) | Real | (c) | W1 or W2 (periodicity of the orbit from the support); kernel uses bijectivity; fails without Wi: `φ(0)=1, φ(1)=1`, `Γ_0 = I` never recurs | paper derivation (weakest; weakening), kernel (bijective form) | MN | — |
 | R15← | All-time realization of PPer families (`pper_has_responseRealization`) | Real | (a) | bijection only in conclusion | kernel-checked | RS | — |
 | R16a | Invariant measures of a finite bijection: uniform on each cycle (Main:56) | Rep | (a) | statement about a given bijection | paper derivation | — | — |
 | R16b | Counting measure invariant (Lemma 3) | Rep | (b) | counting measure invariant ⟺ bijective | paper derivation | MN, RS | — |
-| R16c | Uniform-prior visible marginal doubly stochastic (Main:62, :212, :278) | Rep | (d1) | fails for `φ(0)=φ(1)=0`; off-menu exact condition: fibre counts `|φ^{-1}({x} × C_H)| = |C_H|` (Main's (IP)); non-bijective model doubly stochastic at every step: `φ(0,a)=φ(0,b)=(0,a)`, `(1,·)` fixed | paper derivation | RS | — |
+| R16c | Uniform-prior visible marginal doubly stochastic (Main:62, :212, :278) | Rep | (d1) | fails for `φ(0)=φ(1)=0`; off-menu exact condition: the fibre counts `#φ^{-1}({x} × C_H) = #C_H` (Main's (IP)); non-bijective model doubly stochastic at every step: `φ(0,a)=φ(0,b)=(0,a)`, `(1,·)` fixed | paper derivation | RS | — |
 | R16d | Reverse lemma, doubly stochastic ⇒ bijective realization (Main:278) | Real | (a) | bijection only in conclusion | paper derivation | RS | — |
 | R17 | Thermal rate ratio from microreversibility (GR:68–70) | Sub | (e) | C = coarse-compatible time reversal; control | paper derivation | MN | — |
 | R18 | Bijectivity of every second-order update (Main:740 (xiii), `leapEquiv`, `a2_every_substratum`) | Sub | (a) | source row: `Substratum.φ := leapEquiv R.F` (`SubstratumInterfaceAudit.lean:81`), so A2 is a theorem for the second-order class, not a typing assumption | kernel-checked | — | — |
 | R19a | Observer-selection theorem (Main:760–762) | Rep | (a) | paper sketch; its effective-mixing hypothesis (IL) is W3-type | paper derivation (sketch) | — | — |
 | R19b | Koopman operator a permutation unitary; exact recurrence (Main:762) | Rep | (b) | as H13; "cannot mix exponentially" holds for every finite map | paper derivation | MN | — |
 | R20a | Injectivity recovery, registered prong (Main:36, :62, ledger (iii)) | Sub | (c′) | W5 at registered scope over finite intervals (O3) | paper derivation | PN (O3, finite intervals) | — |
-| R20b | Injectivity recovery, empirical prong (Main:62) | Sub | (a) | statistical hypothesis; a merge places target and orphan in different visible fibres and changes a step-one column sum | paper derivation | — | — |
+| R20b | Injectivity recovery, empirical prong (Main:62) | Sub | (a) | statistical hypothesis; a merge places target and orphan in different visible fibres and changes a step-one column sum | paper derivation | PN (E1, given ledger item (iv)) | — |
 | R20c | Injectivity recovery, eventual-image prong (Main:62) | Sub | (a) | every finite map is bijective on `E`; delivers W2 | paper derivation | — | — |
 | R21 | Stage 1 of the substratum reconstruction (Sub:123, :129) | Sub | (a) | via H6 | paper derivation | — | — |
 | R22 | Bell-type corollary (Main:424) | Sub | (a) | no use of injectivity | paper derivation | — | — |
 | R23 | Structure §6 class membership (Str:256–282) | Real | (a) | definitional | paper derivation | — | Str §6.2 |
 | R24-RIGID | A1-REMAINDER M11, RIGID | Sub | (d2) | bijective proof; no counterexample | paper derivation | — | — |
-| R24-HIST | A1-REMAINDER M11, HIST forward bound | Sub | (c′) | W3 (HIST RESULT line 51) | paper derivation | — | — |
+| R24-HIST | A1-REMAINDER M11, HIST forward bound | Sub | (c′) | W3: `verification/audits/foundations/a1-p8-history-bridge-20261119/RESULT.md` line 51 ("The forward calculation uses only a measure-preserving measurable update") | paper derivation | — | — |
 | R24-GLUE | A1-REMAINDER M11, GLUE | Real | (a) | bijection only in construction | paper derivation | RS | — |
 | R25 | GR App. A.8/A.9 cycle averages (GR:603–609, :791–867) | Sub | (d2) | under full support W1/W2 coincide with bijectivity; GR states no instance | paper derivation | — | — |
 | R26 | Operational completion and reversible control (iv) (Main:82(4), :218, :360, :364, :576, :596–606, :790) | Real | (d2) | (iv) is operational reversibility of the carrier, not bijectivity of `φ` | paper derivation | — | — |
 | R27 | Intervention dilation, gluing, uniform continuum; no uniform finite realization (Main:368, :494–500, :578–610, :698) | Real | (a) | | paper derivation | RS | — |
-| R28 | Non-permutation witness lemma (Main:449–451) | Rep | (d1) | uses double stochasticity; fails for a collapse; whether W4 suffices is open | paper derivation | — | — |
+| R28a | Non-permutation witness lemma, hidden-to-visible influence (Main:449–451) | Rep | (d1) | uses double stochasticity; fails for a collapse; W4 does not suffice without the uniform prior: the swap `φ(v,h) = (h,v)` with prior `δ₀` has `Γ_2 = I` and a deterministic non-permutation `Γ_1` with no hidden influence | paper derivation | — | — |
+| R28b | Non-permutation witness lemma, P-indivisibility by the return (Main:449–451) | Rep | (c) | W4, as H12-1; fails without Wi: H12-1's counterexample | paper derivation | MN | — |
 | R29 | One-step coherence theorem, linear lattice (Main:296–328) | Sub | (d2) | bijectivity supplied by (xiii) | paper derivation | — | — |
 | R30 | Physical-memory theorem (C2) (Main:467) | Sub | (a) | | paper derivation | — | — |
 | R31 | Canonical predictive quotient (Main:636) | Sub | (a) | the ledger extension is representational | paper derivation | RS | — |
 | R32 | Genericity of non-permutation maps (Main:151–155) | Rep | (a) | the count is relative to the uniform measure on bijections | paper derivation | — | — |
 
-**Summary.** 53 rows: (a) 25, (c) 10, (c′) 5, (b) 6, (e) 1, (d1) 2, (d2) 4. Role tags (a row may
-carry several): mathematical necessity 20, physical necessity 1, representational sufficiency 14,
-none 23. Layer: no row depends on a numerical or exhaustive-finite link; every
+**Summary.** 54 rows: (a) 25, (c) 11, (c′) 5, (b) 6, (e) 1, (d1) 2, (d2) 4. Role tags (a row may
+carry several): mathematical necessity 21, physical necessity 2, representational sufficiency 15,
+none 21. Layer: no row depends on a numerical or exhaustive-finite link; every
 weakening proposed here is a paper derivation, unreviewed.
 
 **What the classes imply for ledger item (iii) and for A2 in Sub:94 (proposal only).** Replacing
@@ -280,7 +281,7 @@ bijectivity by W2 (bijectivity on the eventual image, initial support in `E`) wo
 content of the condition is that the initial support lies in `E`. W4 alone carries the H12 family on
 finite carriers. The (b) rows (H10, H11, H13, H13′, R16b, R19b) are statements about the
 microscopic map or its direct permutation operator and would hold only on `E`. R17 needs more than
-bijectivity. R16c and R28 need the off-menu fibre-count condition or double stochasticity. Any change
+bijectivity. R16c and R28a need the off-menu fibre-count condition or double stochasticity. Any change
 is an owner decision (§A.50 items 2 and 6).
 
 ***
@@ -301,9 +302,11 @@ is an owner decision (§A.50 items 2 and 6).
   uniform measure is equivalent to bijectivity on a finite carrier (§9 item 4). Check: the
   off-menu fibre-count condition is necessary and sufficient for one step, by counting. Gap: no
   menu condition strictly weaker than bijectivity suffices; recorded, not reclassified.
-- **R28 (d1).** Strongest result: Main:449–451 from double stochasticity. Attempted from W4 by a
-  pigeonhole argument on the rooted maps; it did not close. Gap: whether W4 implies the
-  non-permutation witness is open. No computation was run (plan §5).
+- **R28a (d1).** Strongest result: Main:449–451 from double stochasticity. W4 does not suffice
+  without the uniform prior (reviewer's observation, checked by hand): the swap `φ(v,h) = (h,v)`
+  on `{0,1}²` with prior `δ₀` has `Γ_1` with both rows `δ₀`, a deterministic non-permutation
+  matrix with no hidden influence, and `Γ_2 = I`. Gap: the minimal condition beyond double
+  stochasticity is open. No computation was run (plan §5). R28b is (c) under W4, as H12-1.
 - **R24-RIGID, R25, R26, R29 (d2).** Each proof assumes bijectivity, which is supplied by a
   ledger item or by full support, and no counterexample to dropping it was constructed within the
   bounded scope. R26's (iv) is a different object (operational reversibility). Gaps open.
@@ -318,12 +321,12 @@ is an owner decision (§A.50 items 2 and 6).
 
 | Site | Statement | Proof it rests on | Proposal |
 |---|---|---|---|
-| SM:44 | the P-indivisibility result "requires a bijection on a finite set" | H12-1/H12-3: W4 suffices (kernel matrix level), and SM:44's next sentence names (NR) as a weaker sufficient condition | restate as "uses recurrence (W4), which a bijection on a finite set supplies" |
+| SM:44 | the P-indivisibility result "requires a bijection on a finite set" | H12-1/H12-3: W4 suffices (kernel matrix level), and SM:44's next sentence names (NR) as a weaker sufficient condition | restate as "uses recurrence, which a bijection on a finite set supplies; (NR) is a weaker sufficient condition" |
 | SM:44 | a continuous Hamiltonian system "is also deterministic and bijective (by Liouville's theorem)" | invertibility of the flow follows from uniqueness of solutions; Liouville gives volume preservation (W3-type) | attribute bijectivity to the flow, measure preservation to Liouville |
 | SM:44 | "Determinism is the core of the framework and cannot be weakened"; "there would be nothing to derive" | Main:82 (1): a stochastic finite-horizon law has a deterministic bijective realization; re-finds POSIT-MIN F1 | add SM:44 to F1's sites |
 | Sub:217 | A2 is "the key ontological commitment" | Main:62, :66 (representation choice; reversibility not adopted); POSIT-MIN F1 | already F1; re-found |
 | Str §6.2 (Str:274–282) | a stochastic substratum "breaks the framework's identification of substratum bijection with observable QM unitarity" | POSIT-MIN F5 | already F5; re-found |
-| Main:734 | the framework's structural claim is that the hidden sector is "a deterministic bijection on a set whose cardinality is left open" | Main:62, :66 state the bijective substratum as a representation choice and do not adopt reversibility of nature's dynamics | consistency finding within Main; propose stating the falsifiable claim as determinism with the bijective representative, per Main:62 |
+| Main:734 | the framework's structural claim is that the hidden sector is "a deterministic bijection on a set whose cardinality is left open" | Main:62, :66 state the bijective substratum as a representation choice and do not adopt reversibility of nature's dynamics; ledger item (iii) (Main:740) grounds injectivity of the representative by the record-preservation and eventual-image arguments of Lemma 3 | consistency finding within Main; propose stating the falsifiable claim as determinism with the bijective representative, per Main:62 |
 | book ch19:212, :216 (FULL mirror) | "deterministic bijectivity on a set of unspecified cardinality" as the framework's minimal axiom | as Main:734 | mirror of the Main:734 finding |
 | book ch02:36 (FULL mirror) | `φ` "is reversible by Lemma 3 of Chapter 1" | Lemma 3 makes bijectivity a representation choice with a two-pronged recovery of injectivity (R20) | restate as "is taken reversible (Lemma 3)" |
 
@@ -348,9 +351,8 @@ bijectivity premise of the models).
 2. Finite `X`, `φ` arbitrary: `φ^{a+L} = φ^a`; every law is eventually `L`-shift periodic.
    `φ(0)=1, φ(1)=1` on `X = V` realizes `0, 1, 1, …`. Holds by direct check.
 3. Infinite `X`, `φ` bijective: the shift on `ℤ` with visible value `a(x)` for `x ≥ 0` realizes
-   every deterministic sequence; with a finite visible alphabet and stochastic rooted targets the
-   product form `φ(v,h) = (v − a(h) + a(h+1), h+1)` on `V = ℤ_n × ℤ` gives the same at rooted
-   level. Holds.
+   every deterministic sequence. Holds. Stochastic rooted targets on infinite bijective carriers are
+   treated in A1-10 (C−1, C−2) and A1-REMAINDER M10 (GLUE), cited, not re-derived here.
 
 So, for this target, the obstruction needs finiteness and bijectivity together. In general,
 finiteness alone excludes targets that are not eventually periodic; bijectivity, or W2, tightens
@@ -441,7 +443,7 @@ All are proposals for the owner; none is applied.
 3. Book ch02:36 and FULL: "reversible by Lemma 3" → taken reversible under Lemma 3.
 4. POSIT-MIN F1: add SM:44 to its sites (record correction belongs to that audit's owner).
 5. Optional additions, not corrections: state item 2 and the eventually-periodic analogue beside
-   Main:654; state that the measurable CP-indivisibility corollary assumes fibrewise injectivity.
+   Main:654.
 6. Lean (separate unit, owner authorization needed): generalize `Realization` from `≃` to a
    function for H6/H7, and state the overlap-and-return results for `RootedRealization` without
    `≃`.
@@ -467,6 +469,12 @@ All are proposals for the owner; none is applied.
    and the two synthetic controls double as rows and controls.
 7. **H12 split.** The seed row H12 is split by form (one-step, readback, overlap-and-return, (NR),
    routed, CP); each form takes its own class.
+8. **Conjunctions.** Conjunctions of menu conditions (H12-2, H12-6m) are classed by the
+   conjunction's relation to bijectivity on R's carrier; the plan's rule is written for a single Wi.
+9. **PN basis.** The PN tag for R20a/R20b rests on the observation (O3; E1 with (iv)) supplying the
+   condition directly, not on a forced clause implying it.
+10. **R28 split.** The census row R28 is split into R28a (hidden influence from double
+    stochasticity) and R28b (P-indivisibility by the return).
 
 ***
 
@@ -487,9 +495,8 @@ offered as established (§A.46 item 1).
 
 ## 11. Open items
 
-- R28: whether W4 implies the non-permutation witness.
+- R28a: the minimal condition for the hidden-influence clause beyond double stochasticity.
 - R24-RIGID, R25, R26, R29: (d2), no counterexample attempted to completion within scope.
-- H12-6m: whether a measure-and-prepare construction removes the fibrewise-injectivity assumption.
 - The eventually-periodic analogue (§5): paper sketch, unreviewed.
 - Every weakening in §2 classified (a), (c) or (c′) on reading is a paper derivation and needs
   independent review before any use; kernel statements remain bijective.
