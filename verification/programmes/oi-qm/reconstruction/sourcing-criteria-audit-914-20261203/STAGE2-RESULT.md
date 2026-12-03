@@ -317,6 +317,35 @@ The table is quoted from #914 comment 7368335270 (`amaybaum`, 2026-12-03T05:03:5
    on the recorded searches.
 8. Physical measurement sourcing remains NOT PASSED. Any change is a separate owner decision.
 
+## 8a. Orphans: defining sites sought (block 3 of the continuation)
+
+An orphan is a gate named at an applying or restating site. For each, the full-tree `git grep` at
+the census commit was read from its earliest file forward. "None on `main`" means no file on `main`
+states what the gate requires; such a gate has no S(c), so no per-pair result or verdict is given
+for it.
+
+| Orphan | Earliest or fullest sites on `main` | Defining site | Disposition |
+| --- | --- | --- | --- |
+| B6 | `…/bsel-2-b4prime-20261105/SCOPE.md` L219 ("B6 (blocked on O-REC, O-SET)"); `…/native-preparation-quantum-behaviour-914-20261202/05-CONTEXTUALITY.md` L35 | not a criterion | A gated claim (the physical B6 inquiry, home #1064), entered as data: gated by O-REC and O-SET, which are #914 targets in D(SC-03) and D(SC-10). No new criterion. |
+| QX family (QX-0 to QX-4, QX-2, QX-4a, QX-6) | `…/hobs-accessibility-wave-914-20261201/PLAN.md` L3, L25, L39 ("QX-4a remains blocked pending a qualifying native interface"); `…/phase1-post-a1-obstructions-20261127/REPORT.md` L230 ("controller side of QPHEN QX-0 to QX-4") | none on `main` | Orphan with no defining site. The sites name experiments and their blocked status, not the condition that would unblock them. |
+| QPHEN | `…/prep-min-exact-t2-20261110/STATUS.md` L52 ("#1049/QPHEN", a stated nondependency); `…/access-detection-erasure-914-20261202/3-ERASURE-BOUND-RESULT.md` L68 ("QX-2 retains its QPHEN prerequisites") | none on `main` | Orphan with no defining site. |
+| Purification admission gates | 14 files, from `…/hobs-operational-purification-914-20261202/` on; e.g. `…/autonomous-extension-914-20261202/02-PREPARATION-LAW.md` L21 ("purification keeps its admission gates") | none on `main` | Orphan with no defining site. |
+| Partner-control gate | `…/hobs-operational-purification-914-20261202/03-purification-uniqueness.md` L20: "Realizing partner control for #1721 requires independent access to the relevant records and inverse operations." | partial: L20 | The one statement of content is an operational requirement (executed inverse operations and record access), so its S is read as {R-f, R-o}. No claim is cited as gated by it beyond the unit's own question, so it adds no pair. |
+| Spatial-screen gates | 8 files, earliest `…/access-detection-erasure-914-20261202/` (12-02) | none on `main` | Orphan with no defining site. |
+| Born-selection gates | `…/access-detection-erasure-914-20261202/02-SHARED-EXCITATION.md` L35; the BORN-SEL line `…/born-sel-b-measure-20261104/`, `…/born-sel-measure-1059-20261130/`, `verification/programmes/oi-qm/born/bs-nl-1059-20261201/` | none on `main` as a sourcing gate | The BORN-SEL records are law-selection research (SC-09's fork, i14), not a sourcing criterion. The "Born-selection gates" named at the 12-02 sites have no defining site. |
+| Detection correspondence | 4 files, all in `…/access-detection-erasure-914-20261202/` | none on `main` | Orphan with no defining site. |
+| Q-C2-1, Q-C2-2 | `verification/programmes/oi-qm/approximation/unit1/APPROX-UNIT1.md` L219, L715, L720 ("As defined by the round's preregistration draft … not restated here") | off `main` only: drafts at `820519cf` (`handoff-20261109/qc21/preregistration.draft.md` and its Q-C2-2 sibling), cited as provenance | Orphan whose definition is off `main`. Not read here; it is not entered as a criterion. |
+| INT-AVAIL "recorded contract" | `…/prep-min-exact-t2-20261110/PROOF.md` L374 and REVIEW-5843234635 L108 ("INT-AVAIL is not discharged"); `…/prep-min-robustness-1pct-20261110/PROOF.md` L394, REVIEW-5845916465 L162 ("open under the recorded contract"); `…/selection-discriminator-20261113/reviews/RECEIPTS.json` L182 ("future source-availability question") | none on `main` | Orphan with no defining site. The sites state that it concerns "sourceability and executable availability", which is SC-02's subject, but the contract itself is not on `main`. |
+| #1064 native obligations | `…/access-detection-erasure-914-20261202/1-TIMED-TAP-ACCESS-RESULT.md` L7 ("native preparation, setting, readout and access obligations"); `05-CONTEXTUALITY.md` L35 ("required native-to-lift correspondence") | none on `main` | Orphan. The sites enumerate its parts, which are the targets of SC-03, SC-06 and SC-10, but no file states what discharges them. |
+| #1358 outcome labels and rules | `…/native-producer-2-20261117/SOURCE-SCREEN.md` L29–34, L84–92; `…/prep-regress-1-20261119/RESULT.md` §2 | on `main` by quotation (PREP-REGRESS-1 NSC-1 to NSC-5) | Resolved: entered in SC-03 (§2, SC-03 consolidated). |
+| #914 c.6941836991 relay | `…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L28 | on `main` by quotation; "by its own text an assistant-written relay, 'not an owner-voice GitHub comment'" | Its items 1 and 4 (a physically sourced request/ready-state producer; a hard stop on any unsourced producer, cell or read) apply SC-03. Item 5 ("an externally checkable consequence") is a test requirement, not a level. Not an owner record, so not entered as a separate criterion. |
+| "I13", "untailored prior" | `…/accrec-914-20261201/QM-ACCREC-AUDIT.md` L40 (Finding F-1: "not defined in any file on `main`") | none on `main` | Orphan, found by the accrec audit itself; confirmed by this audit's search. |
+
+**Effect on the verdicts.** None of the orphans without a defining site enters a verdict. Each is a
+gate whose S is unknown, so the inventory-complete invariant (orphans zero) cannot be met from
+`main` alone: eight orphans have no defining site on `main`, and one (Q-C2-1/2) is defined only off
+`main`.
+
 ## 8b. Orphan search (block 2 of the continuation)
 
 **Method.** Three rounds of `git grep -i` at the census commit, over the census scope of PLAN.md §3
