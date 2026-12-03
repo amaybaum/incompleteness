@@ -30,6 +30,11 @@ into existence is a separate physical-origin problem; OI should derive the capab
 observers, not necessarily their existence as a historical consequence of the dynamics. The audit
 treats this as the owner's stated view, to be tested claim by claim, not as a premise.
 
+**Writer and review.** The designated writer is the coordinating session, under #914 comment
+7367335921 (owner `amaybaum`, 2026-12-03T04:09Z); the audit execution is carried out under that
+writership. Plan acceptance and the result review are each by an independent non-author agent that
+took no part in drafting or executing the audit.
+
 Drafting snapshot `D`: `main` at `0907679d79ab0dea95e8c17fb87e4632b206ce94`. Paths below are
 relative to the repository root at `D` unless a commit is named.
 
@@ -121,14 +126,59 @@ search also covers the off-`main` branches named in §2.3, read as provenance.
 | `verification/audits/physical-realization/` (c4-causal-readback, concrete-cut); `verification/audits/foundations/` observer audits (a1-05, a1-06, a1-08, a1-free-p12b) | physical realization and observer criteria |
 | Branch `research/native-readiness-producer-914-20261202` at `4cd01c5c`: `PLAN.md`, `RESULT.md`, `02-NATIVE-SOURCING-PLAN.md` (off `main`) | G, S, R, P (window \(\tau_P=2^k-2\)), Rd; IR; claim levels; L6 |
 | Branch `research/probability-selection-914-20261202` at `0a3cb835`: `02-RECORD-STABILITY-PLAN.md` (off `main`, under review) | context only |
-| #1147 comment 6894144708 (`amaybaum`, 2026-11-15T12:13:48Z), Q8/Q9 | native / relocation / representable-only classification of O-RDY |
-| #914 L-edges; #914 comment 7354364964 (B6, QX, purification gates) | planning record (read-only) |
+| #1147 comment 6894144708 (`amaybaum`, 2026-11-15T12:13:48Z): Q8/Q9 answers (quoted in §2.5); the O-RDY plan r5 it carries (conditions N-0 to N-8, origin rule, labels; reviewed ACCEPT at r5, not an owner decision) | native / relative to μ / relocation / representable-only classification of O-RDY |
+| #866 comment 6649267203 (D-OB7), as cited in #1147 comment 6894144708 | conditioning is not a physical selection or preparation mechanism (quoted in §2.5) |
+| #914 Issue body (`amaybaum`, 2026-12-03T05:03:53Z): planning-status block and obligation matrix | prerequisite edges, e.g. O-INS (quoted in §2.5) |
+| #914 comment 7354364964 (`amaybaum`, 2026-12-02T18:19:17Z) | names spatial-screen and purification gates and QX-4a's status (quoted in §2.5); defines neither B6 nor QX |
+| #1064 (native B6, per the #914 body's O-CTX row) | B6 gate; definition to be read and quoted by the audit if used |
 
 ### 2.4 Record per criterion
 
 Identifier (new, audit-local: `SC-nn`), source path and line at the execution head, exact wording,
 adopter (owner decision with author and time, review, or writer), date, and what it was introduced to
 protect against, quoted from its source where stated; "not stated" otherwise.
+
+GitHub records are read read-only; the designated writer supplies their text. Every owner decision
+or gate definition the audit relies on is quoted verbatim, with author and time, in the audit's
+record (§A.42 items 7 and 8).
+
+### 2.5 Owner criteria quoted (§A.42 items 7 and 8)
+
+From #1147 comment 6894144708, `amaybaum`, 2026-11-15T12:13:48Z, recording the owner's answers,
+confirmed at #1169 comment 6894115930 (`amaybaum`, 2026-11-15: "Confirmed, proceed as suggested"):
+
+> "**Q8, verbatim:** "Under *derived[μ-O]*, is a departure of `R`'s unconditional marginal from
+> `ρ_R`, used in place or moved into `R` by a producer without an executed herald, native, or
+> relative to `μ` and relocation?"
+> - **Answer: no, it is not native.** It is *relative to `μ`* if used in place, and *relocation* if
+>   moved by `φ`."
+
+> "**Q9, verbatim:** "Is a use read conditionally on a retained, executed herald record, without
+> gating by `φ`, a native ready input conditional on H-PREP, and if so, how does that stand with
+> D-OB7?"
+> - **Answer: no.** That case is *representable only*. A native ready input for a use needs gating
+>   by `φ`.
+> - D-OB7 (#866 c.6649267203) stands: conditioning "does not establish a physical mechanism that
+>   selects the probability law or generates a laboratory preparation"."
+
+D-OB7 is quoted as that comment cites it; #866 comment 6649267203 itself is read by the audit and
+its text quoted in the result.
+
+From the #914 Issue body, `amaybaum`, 2026-12-03T05:03:53Z, planning-status block:
+
+> "| O-INS: Native preparation and measurement instrument | High | O-RDY, O-SET, O-REC, O-ACC |
+> blocked: O-RDY, O-SET, O-REC, O-ACC | not authorized | …" (status-source cell omitted)
+
+From #914 comment 7354364964, `amaybaum`, 2026-12-02T18:19:17Z:
+
+> "Physical measurement sourcing remains **NOT PASSED**. Native preparation continues when a
+> concrete producer is available, with #1147 and #866 retained. Spatial-screen and purification
+> gates, QX-4a's blocked status, #1723's open deferral, and the planning scope of exchange and Bell
+> remain in force."
+
+The plan does not use the B6 or QX gates as criteria. The supplied records do not define them; the
+#914 body places native B6 on #1064. If the inventory enters either gate, its definition is read
+from its home and quoted verbatim with author and time in the result.
 
 ***
 
@@ -225,9 +275,10 @@ claim with such a line is fixed then, and the substitution is reported.
   2. Main's equivalence is a representability theorem for a supplied law (Main line 660), and the
      selection of the operational law is open; the "quantum statistics emerge" row will likely be
      reported as a claim the corpus does not make at derivation level, or a requirement not met.
-  3. O-RDY under #1147 Q8/Q9, as paraphrased on the off-`main` branch, is stated at formation level
-     by a native producer with an executed herald; whether any reconstruction claim uses F is the
-     open part.
+  3. O-RDY under the Q8/Q9 answers (§2.5) classes measure-carried readiness as relative to μ or
+     relocation and an ungated conditional use as representable only; a native ready input needs
+     gating by φ. That places the native criterion at F; whether any reconstruction claim uses F
+     is the open part.
   4. The native-readiness round's result (`RESULT.md` at `4cd01c5c`) is R-o under IR for one
      supplied seed and quiet region; if the audit finds R-o sufficient for the claims gated by L6,
      L6 would be proposed as not a prerequisite for them.
@@ -241,8 +292,8 @@ claim with such a line is fixed then, and the substitution is reported.
   counts recorded. No criterion's status is known at drafting to hinge on a cheap check, so none is
   named; adding one is a scope change.
 - No new premise, no manuscript or `AGENTS.md` change, no Lean or registry change, no merge.
-  Issues are read read-only; owner decisions used are quoted in the result with author and time
-  (§A.42 item 7).
+  GitHub records are read read-only; owner decisions and gate definitions used are quoted verbatim
+  with author and time (§2.4, §2.5; §A.42 items 7 and 8).
 - Established evidence is reused as it stands; no earlier verdict is recomputed.
 - **Stops:** a change to the decision rule or scope; a failed control (verdict void); a provenance
   anomaly (§A.26); a criterion whose classification would need a computation.
@@ -284,8 +335,15 @@ Stating these decides nothing.
 | Reference | Claim it attaches to | Class |
 | --- | --- | --- |
 | #914 comment 7368335270 | Authority | provenance; quoted verbatim above |
-| #914 comments 7367335921, 7367614223, 7354364964 | priority; IR attribution; B6/QX/purification gate names | provenance; the result quotes any wording it uses |
-| #1147 comment 6894144708 | O-RDY criterion wording (Q8/Q9) | not quoted on `main` at `D`: support off `main` if the result uses its wording; closed by quoting it verbatim with author and time in `RESULT.md` |
+| #914 comment 7367335921 | priority; writer designation | provenance |
+| #914 comment 7367614223 | IR attribution | provenance; IR's wording is classified from the branch (row below) |
+| #914 comment 7354364964 | NOT PASSED status; spatial-screen and purification gates; QX-4a status | quoted verbatim in §2.5: support on `main` when this plan lands |
+| #914 Issue body (2026-12-03T05:03:53Z) | O-INS prerequisite edges | quoted in §2.5: support on `main` when this plan lands; other rows the audit uses are quoted in the result |
+| #1147 comment 6894144708 | O-RDY criterion (Q8/Q9 answers) | quoted verbatim in §2.5: support on `main` when this plan lands |
+| #1169 comment 6894115930 | owner confirmation of the Q8/Q9 answers | quoted in §2.5 as recorded in #1147 comment 6894144708: support on `main` when this plan lands |
+| #866 comment 6649267203 (D-OB7) | conditioning not a mechanism | quoted in §2.5 as cited in #1147 comment 6894144708; the original's text is quoted in the result |
+| O-RDY plan r5 (in #1147 comment 6894144708) | N-0 to N-8, origin rule, labels | inventory source; criteria the audit classifies are quoted in the result |
+| #1064 (B6) | none in this plan | provenance; quoted in the result if the inventory uses it |
 | Branch `research/native-readiness-producer-914-20261202` at `4cd01c5c` | G, S, R, P, Rd, IR, L6 wording | support off `main`; the result quotes the wording it classifies, or the branch lands first |
 | Branch `research/probability-selection-914-20261202` at `0a3cb835` | none | provenance; context only |
 | PRs #1735, #1736 | §8 | provenance |
@@ -294,8 +352,5 @@ Stating these decides nothing.
 
 ## 10. Owner questions
 
-- **O1.** Accountable Issue: #914 (proposed) or #1147?
-- **O2.** The designated writer and the independent reviewer of the execution are not named in a
-  record read at drafting; to be recorded on the guiding thread before execution.
-- **O3.** The definitions of the B6 and QX gates were not located on `main`; the audit will read them
-  from #914 comment 7354364964 and quote them. Confirm that this is in scope.
+- **O1.** Accountable Issue: #914 is proposed, as the home of Q6 and of the OI–QM prerequisite
+  edges; #1147, the home of O-RDY, is the alternative.
