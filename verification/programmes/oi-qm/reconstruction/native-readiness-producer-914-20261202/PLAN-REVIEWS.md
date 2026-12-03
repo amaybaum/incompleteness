@@ -40,3 +40,27 @@ An independent non-author agent session reviewed the result: commits `3e630c98`,
 Outcome: POSITIVE, scoped, under a linear update taken as an explicit local hypothesis, in Main §3.2's displayed instance at q = 2, with the 2×2×2 seed class, the three matching levels and the preset windows. The 20 nonzero seeds in the G-full subspaces of at least two copy directions meet G, S, R, P (τ_P = 2^k − 2) and Rd at G-full, and the 132 in the G-cone(τ_P) subspaces of at least two directions meet them at G-cone(τ_P). This holds by exact GF(2) computation over controls C1–C7 for k = 1..6, with C4 holding by construction and the scorer's negative side resting on the stated two-sided cross-check; for all k it rests on an unreviewed paper derivation. The result is relocation under #1147 Q8, not a native source. The first unsupported link is L6: the seed and the quiet region are supplied and unsourced, and the quiet region is counted in the resource ledger (21,849,072 sites at k = 6). No extension beyond q = 2 is made.
 
 The reviewer independently reproduced (D1) for k ≤ 3 by explicit backward iteration, and the subspace dimensions and joint seed counts and lists for k ≤ 4 with separate code. This review is evidence of review, not independent mathematical verification; it does not cover the all-k derivation line by line. Physical measurement sourcing remains NOT PASSED.
+
+## Independent review of the all-k derivation
+
+An independent non-author agent session, uninvolved in the record's authoring or its result review, reviewed the paper derivation of [RESULT.md](RESULT.md) §2 at commit `d30f0fe5b581107f50e32460a8999c89a42f71a0` (RESULT.md SHA-256 `b7d1f0295354d5402853bb18ac0d6e440fc1a2191d4ac60997e83fd8688904b0`), as authorized at #914 comment 7367335921 (`amaybaum`, 2026-12-03T04:09Z). Verdict: verified, with scope corrections.
+
+**Accepted scope.** The derivation is correct for every k ≥ 1. It holds under the linear second-order update of Main §3.2's displayed instance at q = 2, with linearity an explicit local hypothesis, on ℤ³ or on a torus larger than the causal reach.
+- The seed classes are independent of k: K_site and K_cone(τ_P) have dimension 8, and K_full has dimension 4 per copy.
+- The 132 G-cone(τ_P) seeds and the 20 G-full seeds meet G, S, R, P (τ_P = 2^k − 2, k ≥ 2) and Rd(i), given the supplied, unsourced seed and quiet region Z_k.
+
+The reviewer re-derived each step. They checked with their own exact GF(2) code:
+- the constraint rows;
+- the dimensions;
+- the pair intersections and the seed list;
+- the forward evolution on a torus for k = 3 to 7;
+- |Z_k| for k ≤ 5.
+
+**Corrections.** The scope corrections were applied at `62e6ac8e` and in the commit recording this review:
+- the lattice condition;
+- the window-edge statements at t = 2^k − 1 and t = 2^k, scoped to k ≤ 6;
+- Rd for k > 6, which rests on Z_k's definition and radii;
+- longitudinal overshoot in the §2 proof;
+- §2's review status.
+
+A delta check accepted them. The derivation remains a paper derivation [W]; it is not kernel-checked. Under #1147 Q8 the outcome remains relocation, and L6 remains the first unsupported link. Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification beyond the steps and exact checks it reports.
