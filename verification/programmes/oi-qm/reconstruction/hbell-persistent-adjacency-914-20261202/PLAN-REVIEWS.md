@@ -45,3 +45,25 @@ An independent non-author agent session reviewed [02-STATE-DEPENDENT-CANDIDATE-P
 - the "Introduce, then challenge" statement in §0, and the O-K2 (#868) and QX-6 (#1210) statements.
 
 The acceptance is of a paper-only research plan for the named conditional hypothesis H-SDC, investigated provisionally and not adopted. It authorizes no execution, changes no posit and confers no scientific status. Execution needs separate owner approval of this file and of the route chosen under Q-3; Q-2 stays open, with the reviewer recommending that IP-3 stay a test recorded as DISAGREES. This review is evidence of review, not independent mathematical verification.
+
+## Independent result review of the state-dependent candidate execution
+
+An independent non-author agent session reviewed the direct-route execution authorized at #914 comment 7366688339:
+
+- [hsdc_direct_checks.py](hsdc_direct_checks.py), SHA-256 `84a923133f7cac429d45a62f29edb4646df8505e3fcb8a0115b4d88927911ea0`, fixed at commit `6b4655ca` before any joint record, with the reporting-only commit `a9325c4a`;
+- [02-STATE-DEPENDENT-CANDIDATE-RESULT.md](02-STATE-DEPENDENT-CANDIDATE-RESULT.md) at commit `7d71fedf924a773a17e1730df95c017aa10b609d`, SHA-256 `4d73848db950077173cacbcc7d481d8384eea8d7d935145240548ef2c6f3051e`;
+- the accepted plan, unchanged at SHA-256 `4c7cc2d687bfeeab6714ad16484b3ddb3f1d02751e4844b5d49575b92ff7c9f1`.
+
+The first review of the result note at `fc75d7a3` was revise, on two wording findings. First, the plan's score bounds CHSH at 2 for every pre-setting law. Second, the IP-4 agreement is vacuous. The revision at `7d71fedf` adds the score bound as §6 and corrects a step of the reviewer's own argument: the correlators need not be setting-independent in general, and the bound holds pointwise, S(λ) = ±2, because each wing's score depends only on the remote setting. The re-check accepted the revision.
+
+Verdict: accept.
+
+- The script's stdout reproduces byte-identically: SHA-256 `0b7d768f1c53aeba486b0f7c0c7ecb1d4ec9372a5132585540eed2373abd24bd`, exit 1, from K10.
+- D's failure is a property of the construction the plan fixed. On the uniform 2^15 background the sum is 3·2^16, which is divisible by 3, so the floor in ⌊(Σ+1)/3⌋ absorbs every unit change.
+- The chain class INCONCLUSIVE, from the failed K10 and the failed Q0 clause C14 (b), is correct under plan §10. D's own-criterion fail, F pass, P pass and NS holding are reported on their own lines.
+- IP-2 DISAGREES and IP-4 AGREES (vacuous) are forced by the plan's score and carry no information about H-SDC. IP-3 stands as recorded at plan time.
+- The negatives are scoped to H-SDC, P*, this schedule and window, unit settings, the plan's score and the uniform 2^15 background. H-SDC is not adopted.
+- The C14 (b) failure, the absorption and the score bound were derivable at plan time and were missed in the plan review.
+- One optional nit was not applied: narrowing "for any update of this form" in §6 to the hypotheses the proof uses.
+
+Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification.
