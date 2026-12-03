@@ -96,3 +96,59 @@ Controls used: K1 and K7 (H2 ⇐), K2 and K4 (H2 ⇒), K3 (bijectivity), K6 (b4)
 
 - **H1 (recorded form, second clause = H1's first two sentences): holds as stated.** (a1), cited. This was disclosed in advance as R1 and is not a finding. The class of H1 is finite `X`; the remark under (a1) shows the conclusion needs only finite `Y`.
 - **H2 (advisor wording): holds as stated**, with "standard lumpability" read as strong lumpability (plan §0.1): deterministic form (b1), cited; stochastic form (b2), cited for deterministic `f` and proved for general kernels. Under one preparation (weak reading), exact autonomy is equivalent to invariance on `S_μ` only ((a2′), (b3)), not on `X`.
+
+***
+
+## 3. CK-3: statements (c) and (d)
+
+Throughout (c), for a block `A` with `μ(A) > 0`, `q_A(B) = μ(A ∩ f⁻¹B)/μ(A)`, `d_A = 1 − max_B q_A(B)`, and `ν = P_*μ`. Added measure, for (c3): `ε_perm(μ) = 1 − max_σ Σ_A μ(A ∩ f⁻¹σ(A))`, `σ` ranging over permutations of `Y`: the one-step error of the best bijective block rule. `ε₁ ≤ ε_perm` always.
+
+### (c) Approximate autonomy
+
+**(c1)** — **proved**; one step, any `μ`.
+- `ε₁ ≤ η`: `Σ_B q² ≤ max q · Σ_B q = max q` per block. Equality iff in every block the nonzero `q_A(B)` are equal.
+- `η ≤ 2ε₁`: `Σ_B q² ≥ (max q)²`, so `1 − Σ q² ≤ (1 − max q)(1 + max q) ≤ 2(1 − max q)`. For `ε₁ > 0` the inequality is strict, and the constant 2 is asymptotically sharp: K9 has `η = (M/(M+2))(1 − (2 + (M−2)²)/M²) = (4M−6)/(M(M+2))`, so `η/ε₁ = 2 − 3/M → 2`.
+- Maximum-row defect `d_max = max_{A: μ(A)>0} d_A`: `ε₁ = Σ_A ν(A) d_A`, so `ε₁ ≤ d_max ≤ ε₁ / min_{A: μ(A)>0} ν(A)`.
+- Controls: K2 and K4 attain `ε₁ = η` (uniform nonzero entries); K9 the ratio above.
+
+**(c2)** — what S2, S3 and S6 deliver; **proved** where marked, **cited** otherwise.
+- *S2* (cited, paper proof): on a product partition under `μ_u`, `T` is doubly stochastic, so `ε₁ = 0` ⇔ every row is a point mass ⇔ `T` is a permutation. Hence `ε₁ > 0` ⇒ P-indivisible on `{0,…,N}`, `N` the order of `φ`.
+- *S3's argument, generalized* — **proved**; horizon `R_μ`. For any partition and invariant `μ`, let `K = Γ₁` on `V` (stochastic, (a2)). If `K` is not a permutation, two rows `a ≠ b` share a column `x` (S3's argument), `m = min(K(a,x), K(b,x)) > 0`, and `TV(δ_a K^n, δ_b K^n) ≤ TV(δ_a K, δ_b K) ≤ 1 − m` for all `n ≥ 1` (contraction). With `Γ_{R_μ} = I` (Lemma A), `1 = TV(δ_a, δ_b) ≤ 2 r_{R_μ} + (1 − m)`, so `r_{R_μ} ≥ m/2`. Under invariant `μ`, `ε₁ > 0` ⇔ `K` is not a permutation (a deterministic stochastic matrix preserving the full-support law `ν` on `V` is surjective, hence a permutation). Control: K2, `r₄ = ½ ≥ m/2 = ¼`.
+- *Overlap from `ε₁`* — **proved** for doubly stochastic `T` (equal blocks under `μ_u`), `n = |Y| ≥ 2`. Take `a` with `d_a = d_max ≥ ε₁` and `c` its modal column: `T(a,c) = 1 − d_a ≥ 1/n` and the column sum gives `Σ_{b≠a} T(b,c) = d_a`, so some `b` has `T(b,c) ≥ d_a/(n−1)`. Then `m ≥ d_a/(n−1)` and `r_N ≥ ε₁/(2(n−1))`.
+- *S6* (cited, paper proof): `M_k ≥ p₀δ²/ln 2` given a (C4) gap at order `k`. S2 and S3 deliver no lower bound on `M_t` at any fixed order; (c4) gives the order at which `ε₁ > 0` forces memory, and its size.
+
+**(c3)** — approximate H1.
+- *Equal blocks under `μ_u`* (doubly stochastic `T`) — **proved**; one step: `ε₁ ≤ ε_perm ≤ 2ε₁`. Rows with `d_a < ½` ("good") have distinct modal columns, since two entries above `½` in one column would exceed its sum 1 (this is R5). Bad rows number at most `2nε₁ − 2Σ_{good} d_a`, since each contributes at least `½` to `nε₁ = Σ_a d_a`. Let `σ` be the modal map on good rows, extended to a bijection. Then `n ε_perm ≤ Σ_{good} d_a + #bad ≤ Σ_{good} d_a + (2nε₁ − 2Σ_{good} d_a) ≤ 2nε₁`. In particular `ε₁ < 1/(2n)` makes the modal map itself a permutation.
+- *Unequal blocks under `μ_u`* — **refuted**; the refuted class: finite `X`, bijective `φ`, `μ = μ_u`, unequal blocks; no constant `C` gives `ε_perm ≤ C ε₁`, and `ε₁ → 0` is compatible with `ε_perm → ½`.
+  - *Lemma C (realizability).* For a nonnegative integer matrix `C` on `Y × Y` with every row sum and column sum of index `A` equal to `n_A`, a bijection of `X = ⊔_A A`, `|A| = n_A`, has `|A ∩ φ⁻¹B| = C(A,B)`. *Proof.* Partition each `A` into parts `A_B` of sizes `C(A,B)` (row sums) and each `B` into parts `B^A` of sizes `C(A,B)` (column sums); join bijections `A_B → B^A`. The domains partition `X`, the codomains partition `X`. ∎ Under `μ_u`, `μ(A ∩ φ⁻¹B) = C(A,B)/|X|`, and `μ_u` is invariant.
+  - *Family `T_d`, `d ≥ 1`.* Blocks: a complete binary tree of depth `d` whose level-`j` nodes (`0 ≤ j ≤ d`; leaves at `j = 0`, root at `j = d`) have size `2^j`, and a block `z` of size `2^{d+1}`. `C`: every non-root node sends all its elements to its parent; the root sends all `2^d` to `z`; `z` sends `2^d` to itself and one element to each leaf. Row sums are the sizes; column sums: leaf 1 (from `z`), level-`j` node `2·2^{j−1}`, `z`: `2^d + 2^d`. So Lemma C applies; `|X| = (d+1)2^d + 2^{d+1} = (d+3)2^d`.
+  - Only row `z` is split, with modal value `2^d` (itself) and `2^d` off-modal: `ε₁ = 1/(d+3)`.
+  - Any permutation uses each column once, so `Σ_A C(A,σA) ≤ Σ_B max_A C(A,B) = 2^d·1 + Σ_{j=1}^{d} 2^{d−j}·2^{j−1} + 2^d = (2 + d/2)2^d`. Hence `ε_perm ≥ 1 − (2 + d/2)/(d+3) = (d+2)/(2(d+3))`, which is `3/8` at `d = 1` and tends to `½`, while `ε₁ = 1/(d+3) → 0`. Also `η = (2/(d+3))(¾ − 2^{−d−2}) → 0`.
+  - K9 has a non-injective modal map, but its best bijective rule (`B ↦ B`, `a ↔ a′` or the identity) has error `4/(M+2) = 2ε₁`; under the measure `ε_perm`, K9 does not separate unequal from equal blocks (§7, D2). The family `T_d` does.
+
+**(c4)** — **proved**; invariant `μ`, any partition, all times. Write `h₁ = H(Y₁|Y₀)` and `h(·)` for the binary entropy.
+1. `M_t ≤ H(Y_{t+1}|Y_t) = h₁` for every `t` (conditional entropy is nonnegative; stationarity).
+2. If `R_μ ≥ 2`, `M_{R_μ−1} = h₁`: `Y_{R_μ} = Y₀` is a function of `Y_{≤R_μ−1}`, so `H(Y_{R_μ}|Y_{≤R_μ−1}) = 0`. Hence `max_t M_t = M_{R_μ−1} = h₁`. (If `R_μ = 1`, `Y` is constant and all three quantities vanish.)
+3. `h₁ ≥ −log₂(1 − η) ≥ −log₂(1 − ε₁) ≥ ε₁ log₂ e`. Per block, Shannon entropy is at least `−log₂ Σ_B q²` (Jensen: `E_q[−log q] ≥ −log E_q[q]`); averaging with `ν` and convexity of `−log` give `−log₂ Σ_A ν(A) Σ_B q² = −log₂(1 − η)`; then (c1).
+4. `h₁ ≤ h(ε₁) + ε₁ log₂(|Y| − 1)`: with `E = [Y₁ ≠ g(Y₀)]`, `g` the modal rule, `Pr(E) = ε₁`, `h₁ ≤ H(E|Y₀) + H(Y₁|E,Y₀) ≤ h(ε₁) + ε₁ log₂(|Y| − 1)`. This is Fano's inequality, proved here; the textbook citation is `unchecked` and not used.
+- So under invariant `μ`: `−log₂(1 − η) ≤ max_t M_t ≤ h(ε₁) + ε₁ log₂(|Y| − 1)`, both directions with explicit constants, the maximum attained at order `R_μ − 1`.
+- *At orders below `R_μ − 1`* — **refuted** (the converse "small accessible memory ⇒ small `ε₁`"): the rotation witness has `M_t = 0` for `1 ≤ t ≤ R−2`, `ε₁ = η = ½` and `M_{R−1} = 1` bit, for every `R = k ≥ 2`.
+- *Non-invariant `μ`*: item 2 becomes `M_{R_μ−1} = H(Y₀ | Y_{R_μ−1})`; items 1, 3 and 4 hold with time-`t` quantities in place of `h₁` and `ε₁`.
+- Controls: K8 (`R = 2`): `M₁ = h(1/3) ≈ 0.918 = h₁`; `−log₂(1 − η) = −log₂(5/9) ≈ 0.848`; Fano is an equality at `|Y| = 2`. K4 (`R = 2`): `h₁ = ½ = M₁`. K2 (`R = 4`): `h₁ = 1 = M₃`.
+
+### (d) Dependence on hidden state
+
+**(d1)** — **proved** (elementary), magnitude **cited** (S6). A (C4)-type gap at order `k` (two positive-probability histories with present `c` and different next-step laws) is a failure of the Markov property at step `k`, so ¬(AM-μ) on any horizon containing `k+1`; (AD-μ) and (AH-μ) each imply (AM-μ), so both fail. S6 bounds `M_k ≥ p₀δ²/ln 2`.
+
+**(d2)** — **proved** (gap), **cited** (posteriors, S7 with its caveat). If the Markov property fails at step `t`, two positive-probability histories ending in the same `y` have different next-step laws; otherwise every history ending in `y` would have the law `Pr(Y_{t+1} = · | Y_t = y)`. So a gap exists at order `t` with `p₀` the smaller of the two history masses and `δ` their next-step distance. In every faithful deterministic realization, S7 (a), (b) give `δ ≤ TV(μ_p, μ_p′)`: the gap is carried by differing hidden posteriors. S7 is stated for `C_V × C_H`; its proof uses only that the step is deterministic and applies to the conditional law of `x_t` within a block of unequal size. S7's caveat stands: the kernel proves it for a joint law of history, present and hidden state, and reading a realization's time-`t` law as that joint law is a step not formalized.
+
+**(d3)** — **proved**; all times.
+- *Non-converse.* K6: no gap at any order (one positive-probability history), (AM-μ) holds, (AH-μ) fails.
+- *Invariant `μ`.* No gap at any order ⇔ (AH-μ). (⇒) (d2): no gap at any order ⇔ (AM-μ) on all times; stationarity makes it homogeneous. (⇐) (d1). By (a2) both are equivalent to invariance of `ker P` on `supp μ`. On a window shorter than `R_μ` the equivalence fails: the rotation witness has no gap on `{0,…,R−1}` and violates (AH-μ_u) at `R`.
+
+**(d4)** — **proved**, each direction; product partition, `μ_u`, all times. "(C1) fails at a step" means, for that step, `π_V φ(v,h)` is independent of `h` on every state of positive probability; under `μ_u` every state has positive probability at every step.
+- `T` permutation ⇒ (C1) fails at every step: `T(v,·) = δ_{σ(v)}` with `T(v,σv) = |{h : π_Vφ(v,h) = σv}|/|C_H| = 1`, so every `h` gives `σ(v)`; the time-`t` law is `μ_u` (invariance), so the same holds at every step.
+- (C1) fails at every step ⇒ `T` permutation: at step 1, `π_Vφ(v,h) = g(v)` for all `h`, so `T(v,·) = δ_{g(v)}`; `T` is doubly stochastic, hence `g` is a bijection. S9's C1 necessity ("none anywhere ⟹ Markov") covers the further implication to the Markov property.
+- `T` permutation ⇒ (AH-μ_u): `Y_{t+1} = σ(Y_t)` pathwise.
+- (AH-μ_u) ⇒ `T` permutation: (a2) with `μ_u`, `supp μ_u = X` and `K = T`.
+- Instances: K7 (all three hold), K8 (all three fail). R7 disclosed this item as elementary.
