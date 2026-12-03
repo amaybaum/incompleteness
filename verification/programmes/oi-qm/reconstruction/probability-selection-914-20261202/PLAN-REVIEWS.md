@@ -35,3 +35,46 @@ Scope: the #1732 detector at the stated integer doses, with carry-over, H-RENEW 
 Nits not applied, recorded here: RESULT.md does not state the (e2), (d2) and pulse-log readings explicitly; CC-NOISE tests the label generator's routing rather than a dynamical refresh; the "repeated swap needs its own hold proof" remark is from #1731 l.17, with #1731 l.9 and plan §3.2 the stronger support for the reverse exchange.
 
 Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification.
+
+## Independent acceptance of the record-stability plan
+
+[02-RECORD-STABILITY-PLAN.md](02-RECORD-STABILITY-PLAN.md) has been accepted by an independent non-author reviewer at commit `e0d204086b15162f3ccb42d13eabf5f030595f0e`. The accepted files, by SHA-256:
+
+| File | SHA-256 |
+| --- | --- |
+| `02-RECORD-STABILITY-PLAN.md` | `ae3e066096aaab16c4a5a2216875d162d2074443eae52bfe72a4b4e5d571d30b` |
+| [recstab_plantime.py](recstab_plantime.py) | `45179a75fcb4e405950cbba36893dda85e0ecb102d1f7dc2eef57323275dfd71` |
+
+Running `python3 -I recstab_plantime.py` in this directory should produce stdout with SHA-256 `371665032efaf8378312505e461da2ba60d25bc62be0eaf965bd9a6ee661ce40`.
+
+**Review rounds**
+- **First review (`41e060ad`, `78808c94`): REVISE, findings R1–R10.** The chief one: the read region contained the source, so the record survived trivially.
+- **Revision r2 (`0a3cb835`): REVISE, findings F1–F8.** Remaining problems:
+  - countercontrols that could not fail;
+  - a K4 reversal set that counted revivals;
+  - a linearity exclusion broader than its proof;
+  - an underspecified K3-a and K3-b, with K3-b depending on an off-main record;
+  - a missing table value;
+  - the need to shrink execution.
+- **Revision r3 (`e8ad84f0`): REVISE, findings R-1 and R-2.** The drafter's dispute of F2 was upheld (t₀ = 4). Remaining problems:
+  - the K4 countercontrol could not meet the plan's own applicability condition;
+  - K3-b had no stated outside law and no defined comparison.
+- **Revision r4 (`e0d20408`): ACCEPT.**
+  - K4 now applies when τ_g(O4) ≥ t′+1.
+  - K3-b runs in a deterministic background, with its claim narrowed and its static-buffer comparison defined.
+  - The owner accepted both fixes and stated that no further review cycle was needed (#914 comment 7368590789; the time is corrected in 7368594015).
+
+**Scope.** A paper-only research plan:
+- carriers N-LIN, N-RND and N-Q;
+- the copy contact and R0 at w₀ = 2;
+- counting law outside R0 on N-LIN and N-RND, and the deterministic background on N-Q;
+- the register read, which is the moving read path on N-Q;
+- the operations of 𝒪.
+
+No premise is adopted, and H-STOCK is listed but not executed. The plan-time values in §3.3 are disclosed as measurements, not verdicts. L2 and L3 can be reached only through the synthetic calibration.
+
+**Execution is not authorized.** It is held pending the measurement-sourcing audit (#914; PR #1740). If execution is later justified, only the necessary controls plus K3-a and K3-b run, and only under a scope amendment that is independently accepted and separately owner-approved.
+
+One nit stays open by the reviewer's leave: the standing paragraph still cites r3 and `0a3cb835`. It is to be updated the next time the plan file is touched.
+
+The owner checklist (test sensitivity, discriminability, non-predetermination, satisfiability of validity conditions) was applied in every round. The review is evidence of review, not independent mathematical verification. Physical measurement sourcing remains NOT PASSED.
