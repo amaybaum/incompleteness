@@ -6,12 +6,10 @@
   `370539dcf1b03f56bc3543af7671ab1ba10ccbd2e84f712ff822997c1b6602b3`, re-hashed at the execution base
   `c9ff561d` and found identical. `PLAN-REVIEWS.md` records its independent acceptance. The plan is not
   changed by this execution.
-- **Execution authorization.** Owner `amaybaum`, 2026-12-03, recorded at #914 comment 7366688339:
-  "Execute #1738, excluding time-drifting deviations." The same record: "Retain independent result
-  reviews while minimizing verification and procedural complexity. No new premises, manuscript changes,
-  scope expansions or merges are authorized." The comment's time of day was not available to this
-  execution, which had no access to GitHub; the comment is the record and its timestamp is to be quoted
-  from it. OQ2 (PLAN §13) is thereby decided as its default: deviations that drift in time
+- **Execution authorization.** Owner `amaybaum`, 2026-12-03T03:33:13Z, recorded at #914 comment
+  7366688339: "Execute #1738, excluding time-drifting deviations." The same record: "Retain independent
+  result reviews while minimizing verification and procedural complexity. No new premises, manuscript
+  changes, scope expansions or merges are authorized." OQ2 (PLAN §13) is thereby decided as its default: deviations that drift in time
   or depend on history are excluded, and every negative below is scoped to non-drifting,
   history-independent deviations.
 - **Base.** `D` = `0907679d79ab0dea95e8c17fb87e4632b206ce94`. `origin/main` equals `D` at execution.
