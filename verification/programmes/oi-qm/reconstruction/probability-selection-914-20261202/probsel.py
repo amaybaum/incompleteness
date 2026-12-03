@@ -817,6 +817,247 @@ def generator_supplied(arm, MAPS, res):
     return "SUPPLIED-PROPORTIONAL" if (c1 and d2 and e2) else "SUPPLIED-NOT-PROPORTIONAL"
 
 
+
+# ==========================================================================
+# Cells (a)-(e) and the first-match label
+# ==========================================================================
+def dose_form(f, name):
+    """Return eta if f = (eta P0, eta P1, 1 - eta (P0 + P1)) with eta in (0, 1],
+    else None."""
+    P = TARGETS[name]
+    s = P[0] + P[1]
+    eta = (f[0] + f[1]) / s
+    if 0 < eta <= 1 and f[0] == eta * P[0] and f[1] == eta * P[1]:
+        return eta
+    return None
+
+
+def depth_J(seqs):
+    """Per-cycle and common smallest J with next outcome a function of the last J."""
+    def ok(J, group):
+        table = {}
+        for seq in group:
+            L = len(seq)
+            for j in range(L):
+                w = tuple(seq[(j - J + t) % L] for t in range(J))
+                nx = seq[j]
+                if table.setdefault(w, nx) != nx:
+                    return False
+        return True
+    per = []
+    for seq in seqs:
+        J = 0
+        while not ok(J, [seq]):
+            J += 1
+        per.append(J)
+    common = None
+    for J in range(0, max(len(s) for s in seqs) + 1):
+        if ok(J, seqs):
+            common = J
+            break
+    return per, common
+
+
+def moore(M, key):
+    """Refinement of initial states by the first t archive entries."""
+    cls = {h: 0 for h in H}
+    hist = []
+    t = 0
+    while True:
+        ids = {}
+        new = {}
+        for h in H:
+            k = (key(M[h]), cls[M[h][0]])
+            new[h] = ids.setdefault(k, len(ids))
+        t += 1
+        nc_old = len(set(cls.values()))
+        cls = new
+        hist.append(len(ids))
+        if len(ids) == nc_old and t > 1:
+            return t - 1, nc_old, hist
+        if t > 4096:
+            return None, len(ids), hist
+
+
+def next_write_function_of_past(M, tmax):
+    """Smallest t such that o_{t+1} is a function of (o_1..o_t) for every initial h."""
+    past = {h: () for h in H}
+    cur = {h: h for h in H}
+    for t in range(tmax + 1):
+        table = {}
+        good = True
+        for h in H:
+            nx = M[cur[h]][1]
+            if table.setdefault(past[h], nx) != nx:
+                good = False
+                break
+        if good:
+            return t
+        for h in H:
+            past[h] = past[h] + M[cur[h]][1]
+            cur[h] = M[cur[h]][0]
+    return None
+
+
+def cells_for_arm(arm, MAPS):
+    out(f"Arm {arm}: cells over all h in Z_32^2 x Z_2 (no law on h)")
+    CELL = {}
+    primary = {n: ("x0+x1 mod 32", lambda h: (h[0] + h[1]) % MOD) for n in SETTINGS}
+    primary["S7"] = ("x0-x1 mod 32", lambda h: (h[0] - h[1]) % MOD)
+    for n in SETTINGS:
+        M = MAPS[(arm, n)]
+        om = eventual_image(M)
+        cyc = cycles_of(M, om)
+        rch = reach(M, om, cyc)
+        seqs = [cycle_outcomes(M, c) for c in cyc]
+        fl = [freq(sq) for sq in seqs]
+        fset = {}
+        for h in H:
+            f = fl[rch[h][0]]
+            fset[f] = fset.get(f, 0) + 1
+        a = True                                   # finite carrier, all h quantified
+        b = len(fset) == 1
+        lab, inv = primary[n]
+        byclass = {}
+        for i, c in enumerate(cyc):
+            byclass.setdefault(inv(c[0]), set()).add(fl[i])
+        const_in_class = all(len(v) == 1 for v in byclass.values())
+        etas = {f: dose_form(f, n) for f in fset}
+        e2tv = []
+        for sq, f in zip(seqs, fl):
+            e2tv.append(e2_compare(lambda m, sq=sq: window_law_cyclic(sq, m), f))
+        e2 = all(not any(t) for t in e2tv)
+        e2max = [max(t[k] for t in e2tv) for k in range(3)]
+        Jper, Jcom = depth_J(seqs)
+        e1 = all(M[h][2][0][1][0] == M[h][2][0][1][1] for h in H)
+        tmax = max(r[1] for r in rch.values())
+        CELL[n] = dict(a=a, b=b, fset=fset, etas=etas, e2=e2, e2max=e2max, J=(max(Jper), Jcom),
+                       e1=e1, ncyc=len(cyc), omega=len(om), tmax=tmax, cls=(lab, len(byclass), const_in_class),
+                       seqs=seqs, fl=fl, rch=rch)
+        out(f"  {n}: |Omega|={len(om)} cycles={len(cyc)} max transient={tmax}  (a) every h reaches a limit cycle: {a}")
+        out(f"      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: "
+            + "; ".join(f"{fv(f)}:{v}" for f, v in sorted(fset.items())))
+        out(f"      (b) one law from every h: {b};  invariant {lab}: {len(byclass)} classes, "
+            f"f constant within each class: {const_in_class}, distinct f across classes: {len(set(fl))}")
+        out(f"      (c1) dose-proportional form per f: "
+            + "; ".join(f"{fv(f)}->{('eta=' + fs(e)) if e is not None else 'no'}" for f, e in sorted(etas.items())))
+        out(f"      (e1) W_i = R_i on every slot: {e1}")
+        out(f"      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: "
+            f"{[fs(t) for t in e2max]}  holds on every cycle: {e2}")
+        dp = [t for t, f in zip(e2tv, fl) if dose_form(f, n) is not None]
+        if dp:
+            dpm = [max(t[k] for t in dp) for k in range(3)]
+            out(f"      (e2) on the {len(dp)} cycles whose f has the dose-proportional form: max TV n=1,2,3 "
+                f"{[fs(t) for t in dpm]}; cycles passing: {sum(1 for t in dp if not any(t))}")
+        out(f"      J (beyond-window depth): max per-cycle {max(Jper)}, common over cycles: "
+            f"{Jcom if Jcom is not None else 'none'}")
+        # (d1)
+        dstab, dcls, _ = moore(M, lambda v: v[1])
+        fstab, fcls, _ = moore(M, lambda v: v[2])
+        nwf = next_write_function_of_past(M, 64)
+        zero = len({M[h][1] for h in H}) > 1
+        CELL[n]["d1"] = (zero, nwf, dstab, dcls, fstab, fcls)
+        out(f"      (d1) hidden (x0,x1,q) changes the first write with no archive: {zero}; next write is a function of")
+        out(f"           the archived outcomes from depth t = {nwf if nwf is not None else '>64'};"
+            f" outcome archive separates {dcls} classes of initial h (stable from depth {dstab});"
+            f" full archive entry (with pulse log) separates {fcls} (from depth {fstab})")
+    # (d2): alternating schedule
+    M = MAPS[(arm, "ALT")]
+    om = eventual_image(M)
+    cyc = cycles_of(M, om)
+    rch = reach(M, om, cyc)
+    altf = []
+    for c in cyc:
+        o1 = [M[g][1][0] for g in c]
+        o2 = [M[g][1][1] for g in c]
+        altf.append((freq(o1), freq(o2)))
+    same_h = True
+    pairs = {}
+    for h in H:
+        fa = altf[rch[h][0]]
+        f1 = CELL["S1"]["fl"][CELL["S1"]["rch"][h][0]]
+        f2 = CELL["S2"]["fl"][CELL["S2"]["rch"][h][0]]
+        same_h &= fa == (f1, f2)
+        pairs[(fa, (f1, f2))] = pairs.get((fa, (f1, f2)), 0) + 1
+    set_alt1 = {f[0] for f in altf}
+    set_alt2 = {f[1] for f in altf}
+    d2 = same_h and CELL["S1"]["b"] and CELL["S2"]["b"]
+    out(f"  ALT (S1, S2 alternating): cycles={len(cyc)}  per-setting frequencies on limit cycles:")
+    out("      S1 slots: " + "; ".join(fv(f) for f in sorted(set_alt1))
+        + "   S2 slots: " + "; ".join(fv(f) for f in sorted(set_alt2)))
+    out(f"      constant S1: " + "; ".join(fv(f) for f in sorted(CELL['S1']['fset']))
+        + "   constant S2: " + "; ".join(fv(f) for f in sorted(CELL['S2']['fset'])))
+    out(f"      (d2) per-setting frequencies equal the constant-setting ones from the same h, for every h: {same_h}")
+    # mixed-schedule (e2): windows from each phase vs product of per-setting cycle marginals
+    alt_e2 = True
+    alt_max = [Fr(0)] * 3
+    for c, (fa1, fa2) in zip(cyc, altf):
+        seq = []
+        for g in c:
+            seq.extend(M[g][1])
+        L = len(seq)
+        for phase in (0, 1):
+            for m in (1, 2, 3):
+                law = {}
+                starts = list(range(phase, L, 2))
+                for j in starts:
+                    w = tuple(seq[(j + t) % L] for t in range(m))
+                    law[w] = law.get(w, 0) + Fr(1, len(starts))
+                ref = {}
+                for w in product((0, 1, NONE), repeat=m):
+                    pr = Fr(1)
+                    for t, sym in enumerate(w):
+                        pr *= (fa1, fa2)[(phase + t) % 2][sym]
+                    if pr:
+                        ref[w] = pr
+                d = tv(law, ref)
+                alt_max[m - 1] = max(alt_max[m - 1], d)
+                alt_e2 &= d == 0
+    out(f"      (e2) along the mixed schedule, max TV vs product over scheduled settings, n=1,2,3: "
+        f"{[fs(t) for t in alt_max]}  holds: {alt_e2}")
+    CELL["ALT"] = dict(d2=d2, same_h=same_h, e2=alt_e2)
+    return CELL
+
+
+def label_arm(arm, CELL):
+    """First-match rule of PLAN.md section 4, generated from the cell table."""
+    bad = sorted(k[1] for k, v in CONTROL.items() if k[0] == arm and not v)
+    if bad:
+        return 1, "VOID", f"control(s) failed: {', '.join(bad)}"
+    b_false = [n for n in SETTINGS if not CELL[n]["b"]]
+    if b_false:
+        return 2, "NOT-SELECTED", f"(b) decided false at {', '.join(b_false)}"
+    etas = set()
+    c1 = True
+    for n in SETTINGS:
+        (f,) = CELL[n]["fset"]
+        e = dose_form(f, n)
+        if e is None:
+            c1 = False
+        etas.add(e)
+    c1 &= len(etas) == 1
+    if not c1:
+        return 3, "SELECTED-NOT-PROPORTIONAL", "(b) true at every setting; (c1) false"
+    e2 = all(CELL[n]["e2"] for n in SETTINGS) and CELL["ALT"]["e2"]
+    d2 = CELL["ALT"]["d2"]
+    if not (d2 and e2):
+        which = [w for w, v in (("(d2)", d2), ("(e2)", e2)) if not v]
+        return 4, "DOSE-PROPORTIONAL FREQUENCY ONLY", f"{' and '.join(which)} decided false"
+    return 5, "DOSE-PROPORTIONAL TO DEPTH 3", "(a), (b), (c1), (d2), (e2) hold (conditional; finite model, N4 pending)"
+
+
+def ck2(MAPS):
+    out("=" * 78)
+    out("CK-2  Arm A cells (a)-(e) at S1-S7 and the mixed schedules")
+    out("=" * 78)
+    CELL = cells_for_arm("A", MAPS)
+    lab = label_arm("A", CELL)
+    out("")
+    out(f"Arm A finite label: {lab[0]}. {lab[1]}  [{lab[2]}]")
+    out("")
+    return CELL, lab
+
+
 MAPS_GLOBAL = {}
 
 
@@ -829,6 +1070,9 @@ def main():
             MAPS_GLOBAL[(arm, name)] = build_map(name, arm)
     ck1(MAPS_GLOBAL)
     if THROUGH == "ck1":
+        return
+    CELL_A, LAB_A = ck2(MAPS_GLOBAL)
+    if THROUGH == "ck2":
         return
 
 

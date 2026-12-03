@@ -185,3 +185,85 @@ C-SEQ  (e2) comparison on two known record laws
 Arm A controls: all GREEN
 Arm B controls: FAILED: C-PRES
 
+==============================================================================
+CK-2  Arm A cells (a)-(e) at S1-S7 and the mixed schedules
+==============================================================================
+Arm A: cells over all h in Z_32^2 x Z_2 (no law on h)
+  S1: |Omega|=2048 cycles=1024 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (0, 1/2, 1/2):512; (1/2, 0, 1/2):512; (1/2, 1/2, 0):1024
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (0, 1/2, 1/2)->no; (1/2, 0, 1/2)->no; (1/2, 1/2, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '1/2', '3/4']  holds on every cycle: False
+      (e2) on the 512 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/2', '3/4']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 1, common over cycles: 2
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 2; outcome archive separates 6 classes of initial h (stable from depth 2); full archive entry (with pulse log) separates 72 (from depth 2)
+  S2: |Omega|=2048 cycles=512 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (1/2, 1/4, 1/4):768; (3/4, 0, 1/4):768; (3/4, 1/4, 0):512
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (1/2, 1/4, 1/4)->no; (3/4, 0, 1/4)->no; (3/4, 1/4, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '1/2', '13/16']  holds on every cycle: False
+      (e2) on the 128 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/8', '21/64']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 3, common over cycles: 4
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 4; outcome archive separates 20 classes of initial h (stable from depth 4); full archive entry (with pulse log) separates 304 (from depth 4)
+  S3: |Omega|=2048 cycles=256 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (1/4, 3/8, 3/8):16; (3/8, 1/4, 3/8):368; (3/8, 3/8, 1/4):64; (1/2, 1/8, 3/8):368; (1/2, 1/4, 1/4):384; (1/2, 3/8, 1/8):256; (5/8, 0, 3/8):16; (5/8, 1/8, 1/4):64; (5/8, 1/4, 1/8):256; (5/8, 3/8, 0):256
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 10
+      (c1) dose-proportional form per f: (1/4, 3/8, 3/8)->no; (3/8, 1/4, 3/8)->no; (3/8, 3/8, 1/4)->no; (1/2, 1/8, 3/8)->no; (1/2, 1/4, 1/4)->no; (1/2, 3/8, 1/8)->no; (5/8, 0, 3/8)->no; (5/8, 1/8, 1/4)->no; (5/8, 1/4, 1/8)->no; (5/8, 3/8, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '35/64', '101/128']  holds on every cycle: False
+      (e2) on the 32 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '9/32', '121/256']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 7, common over cycles: 8
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 8; outcome archive separates 136 classes of initial h (stable from depth 8); full archive entry (with pulse log) separates 1504 (from depth 8)
+  S4: |Omega|=2048 cycles=256 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (3/4, 1/8, 1/8):896; (7/8, 0, 1/8):896; (7/8, 1/8, 0):256
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (3/4, 1/8, 1/8)->no; (7/8, 0, 1/8)->no; (7/8, 1/8, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '15/64', '53/128']  holds on every cycle: False
+      (e2) on the 32 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/32', '45/512']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 7, common over cycles: 8
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 8; outcome archive separates 72 classes of initial h (stable from depth 8); full archive entry (with pulse log) separates 1248 (from depth 8)
+  S5: |Omega|=2048 cycles=512 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (0, 3/4, 1/4):768; (1/4, 1/2, 1/4):768; (1/4, 3/4, 0):512
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (0, 3/4, 1/4)->no; (1/4, 1/2, 1/4)->no; (1/4, 3/4, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '1/2', '13/16']  holds on every cycle: False
+      (e2) on the 128 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/8', '21/64']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 3, common over cycles: 4
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 4; outcome archive separates 20 classes of initial h (stable from depth 4); full archive entry (with pulse log) separates 304 (from depth 4)
+  S6: |Omega|=2048 cycles=1024 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (1, 0, 0):2048
+      (b) one law from every h: True;  invariant x0+x1 mod 32: 32 classes, f constant within each class: True, distinct f across classes: 1
+      (c1) dose-proportional form per f: (1, 0, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '0', '0']  holds on every cycle: True
+      (e2) on the 1024 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '0', '0']; cycles passing: 1024
+      J (beyond-window depth): max per-cycle 0, common over cycles: 0
+      (d1) hidden (x0,x1,q) changes the first write with no archive: False; next write is a function of
+           the archived outcomes from depth t = 0; outcome archive separates 1 classes of initial h (stable from depth 1); full archive entry (with pulse log) separates 4 (from depth 1)
+  S7: |Omega|=2048 cycles=512 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (0, 1/4, 3/4):256; (1/4, 0, 3/4):256; (1/4, 1/4, 1/2):1536
+      (b) one law from every h: False;  invariant x0-x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (0, 1/4, 3/4)->no; (1/4, 0, 3/4)->no; (1/4, 1/4, 1/2)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '1/2', '13/16']  holds on every cycle: False
+      (e2) on the 384 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/2', '13/16']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 3, common over cycles: 4
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 4; outcome archive separates 20 classes of initial h (stable from depth 4); full archive entry (with pulse log) separates 272 (from depth 4)
+  ALT (S1, S2 alternating): cycles=512  per-setting frequencies on limit cycles:
+      S1 slots: (1/4, 1/4, 1/2); (1/4, 1/2, 1/4); (1/2, 1/4, 1/4); (1/2, 1/2, 0)   S2 slots: (1/2, 1/4, 1/4); (3/4, 0, 1/4); (3/4, 1/4, 0)
+      constant S1: (0, 1/2, 1/2); (1/2, 0, 1/2); (1/2, 1/2, 0)   constant S2: (1/2, 1/4, 1/4); (3/4, 0, 1/4); (3/4, 1/4, 0)
+      (d2) per-setting frequencies equal the constant-setting ones from the same h, for every h: False
+      (e2) along the mixed schedule, max TV vs product over scheduled settings, n=1,2,3: ['0', '5/8', '13/16']  holds: False
+
+Arm A finite label: 2. NOT-SELECTED  [(b) decided false at S1, S2, S3, S4, S5, S7]
+
