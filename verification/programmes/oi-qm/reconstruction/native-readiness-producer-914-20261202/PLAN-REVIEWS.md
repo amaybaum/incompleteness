@@ -64,3 +64,39 @@ The reviewer re-derived each step. They checked with their own exact GF(2) code:
 - §2's review status.
 
 A delta check accepted them. The derivation remains a paper derivation [W]; it is not kernel-checked. Under #1147 Q8 the outcome remains relocation, and L6 remains the first unsupported link. Physical measurement sourcing remains NOT PASSED. This review is evidence of review, not independent mathematical verification beyond the steps and exact checks it reports.
+
+## Independent acceptance of the native-sourcing plan
+
+[02-NATIVE-SOURCING-PLAN.md](02-NATIVE-SOURCING-PLAN.md) is accepted at commit `4cd01c5c4ba040e664e85e3dde4d3df495c73634`, file SHA-256 `feeda78fe9d0d6378177bf8f58fdb8e11cb221a50402a2bcd5dd8b4b457c1bed`. The acceptance was made by an independent non-author reviewer after three rounds.
+
+**Review rounds.**
+- First review at `0ba428a8`: REVISE, eleven findings. These covered:
+  - K6 already decided at the tested pairs;
+  - A's OBSTRUCTED as a corollary of counting and bijectivity;
+  - the record-conditioned scope of posit (iv);
+  - the scope of Lemma N;
+  - test sensitivity, the owner records and proportionality.
+- Revision at `1b65fa36` and `23635ba6`. A delta check found ten findings resolved and one partly resolved, with three fixes required:
+  - a guidance point attributed to the owner that the cited record does not contain;
+  - disclosure of the verdicts already fixed at drafting time;
+  - an exact statement of P-ALL's missing lemma and of the label rules that depend on it.
+- These were fixed at `b4f396f9` and accepted. Two non-blocking nits were fixed at `4cd01c5c`, and a delta check carried the acceptance over.
+
+**Scope of the acceptance.**
+- A paper-first minimal plan for L6:
+  - Lemma N as scoped;
+  - Corollary A;
+  - C-1 and C-2 in their narrow classes;
+  - D's P-ALL attempt;
+  - code checks K1, K3 and K-GEN, and K8 only if the owner routes C-4 here (Q1).
+- It runs under linearity as an explicit local hypothesis, unconditioned counting under posit (iv) as scoped, q = 2, and the tested pairs (1,2) and (2,3).
+
+**Conditions.**
+- No premise is adopted, and every complement class stays listed as open.
+- Labels are read from the preregistered predicates as written.
+- Verdicts fixed at drafting time are reported as disclosed: A's OBSTRUCTED, D not RELOCATED-FURTHER at the tested pairs, C-1 by linearity, and A's rank-128 prediction (128 of 128 at k = 2, 3).
+- The plan recommends that the owner decide Q2 and Q6 before any execution. The possible overall outcomes are OBSTRUCTED or INCONCLUSIVE.
+
+The owner checklist (test sensitivity, discriminability, non-predetermination, satisfiability of validity conditions) was applied in each round.
+
+Execution is not authorized. It requires the owner's separate approval (#914 comment 7367335921). The review is evidence of review, not independent mathematical verification. Physical measurement sourcing remains NOT PASSED.
