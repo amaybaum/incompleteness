@@ -716,14 +716,13 @@ def nsres(led):
     return ("PASS" if n["A"] and n["B"] else "FAIL"), n
 
 
-def chain_class(controls_green, q0_ok, gates):
+def chain_class(failed_controls, failed_q0, gates):
     """Plan §10, one function: a failed control or Q0 clause gives INCONCLUSIVE; otherwise the first gate of
     F -> P -> D -> NS that does not pass decides. F, P, D are decided mathematically on the designed input,
     so a non-passing F, P or D is REFUTED-AT-<gate>. B and QB are dropped under the direct route."""
-    if not controls_green:
-        return "INCONCLUSIVE (failed control)"
-    if not q0_ok:
-        return "INCONCLUSIVE at Q0"
+    if failed_controls or failed_q0:
+        return ("INCONCLUSIVE (" + "; ".join(([f"failed control: {', '.join(failed_controls)}"] if failed_controls else [])
+                                         + ([f"failed Q0 clause: {', '.join(failed_q0)}"] if failed_q0 else [])) + ")")
     for name, v in gates:
         if v != "PASS":
             return "DEPENDENCE-SIGNALLING" if name == "NS" else f"REFUTED-AT-{name}"
@@ -778,20 +777,22 @@ def g_packet():
         return f[0], f[1], sl
     pk, ln = ACC.design(0, 1, 5), ACC.design(0, 0, 5)
     sp, sl_, k0p, k0l = with_slots(pk), with_slots(ln), (pk[0], pk[1], {}), (ln[0], ln[1], {})
-    first_diff, cross = None, None
+    near = [x for x in range(dims[0]) if abs(ACC.offset(x, dims[0])) <= 32]
+    first_diff, cross, line_diff = None, None, None
     for t in range(TG + 1):
         dS = ACC.diffsites(sp[:2], sl_[:2])
         d0 = ACC.diffsites(k0p[:2], k0l[:2])
         if first_diff is None and dS != d0:
             first_diff = t
+        if line_diff is None and any(r[0] in near for r in ACC.diffsites(sl_[:2], k0l[:2])):
+            line_diff = t
         bpos = wingB(t, dims)
         if cross is None and t >= 2 and d0 and any(r[0] == bpos[0] for r in d0):
             cross = t
         if t < TG:
             sp, sl_, k0p, k0l = U(sp), U(sl_), U(k0p), U(k0l)
-    near = [x for x in range(dims[0]) if abs(ACC.offset(x, dims[0])) <= 32]
-    bg = sum(1 for r in ACC.diffsites(sl_[:2], k0l[:2]) if r[0] in near)
-    return first_diff, cross, bg
+    sup = lambda d: (len(d), sorted({ACC.offset(r[0], dims[0]) for r in d}))
+    return first_diff, cross, line_diff, sup(dS), sup(d0)
 
 
 # ============================================================ main
@@ -931,7 +932,7 @@ def main():
     dT = ACC.d_check([dict(e, recA=e["recT"]) for e in ledA if "recT" in e]) if any("recT" in e for e in ledA) else None
     # side lines: G, E
     mN, Nsites, gl = g_line(DIMS)
-    gfd, gcross, gbg = g_packet()
+    gfd, gcross, gline, gsup, gsup0 = g_packet()
     # postdictions
     S_ip1 = chsh_ledger(ledI)
     ip2_ag, ip2_cls = ip2_eval(led2)
@@ -950,7 +951,8 @@ def main():
         print("VERDICTS VOID (failed checkpoint: " + ", ".join(n.split()[0] for n, ok in RESULTS if n in cps and not ok) + ")")
         return 1
     prot = lambda *ks: all(ctl[k] for k in ks)
-    out = lambda name, ks, text: print(f"VERDICT {name}: " + (text if prot(*ks) else "VOID (failed control)"))
+    out = lambda name, ks, text: print(f"VERDICT {name}: " + (text if prot(*ks) else
+        "VOID (failed control: " + ", ".join(k for k in ks if not ctl[k]) + "); measured, not a verdict: " + text))
     print("VERDICT Q0: " + ("PASS" if q0_ok else "INCONCLUSIVE (failing clause: "
                                                   + ", ".join(k for k, v in q0.items() if not v) + ")")
           + "; O-inv proved in the restricted form (result note); Main §3.2/§3.4 continuous path for H-SDC OPEN")
@@ -964,8 +966,11 @@ def main():
         f"{NSv} (wing A {nn['A']}, wing B {nn['B']}); L-MON cross-check (D in a direction implies NS fails on "
         f"that wing) {lmon_x}")
     gates = [("F", Fv), ("P", Pv), ("D", Dv), ("NS", NSv)]
-    cls = chain_class(green, q0_ok, gates)
+    cls = chain_class([k for k, v in sorted(ctl.items()) if not v], [k for k, v in q0.items() if not v], gates)
+    first_np = next((n for n, v in gates if v != "PASS"), None)
     print(f"VERDICT chain class: {cls}" + ("; F, P, D, NS NOT EVALUATED as chain gates" if cls.startswith("INCONCLUSIVE") else ""))
+    print(f"VERDICT first unsupported link: mathematical, first gate not passing on its own criterion: "
+          f"{first_np}; physical: L-prod (production of free registers; the input is designed)")
     out("N", ("K1", "K10"),
         f"{Nv} (arm: reading-set edges A-B {sum(len(e) for e in arm_edges)}; D from B in A's matched region "
         f"{dA_arm['A_on_y']}; sham: edge and D present {ctl['K10']}); transfer: the supplied register holds "
@@ -977,17 +982,21 @@ def main():
               + ", ".join(f"{diag[r]} (r_N = {r}, m_N = {mN[r]})" for r in RN) + f", N = {Nsites}")
     print(f"VERDICT G packet: W2 defect with P* links equals the K0 defect at every tick through {TG}: "
           f"{gfd is None}" + ("" if gfd is None else f" (first difference at tick {gfd})")
-          + f"; B endpoint on the packet's x at tick {gcross}; line sites (|offset| <= 32) differing from K0 at "
-            f"tick {TG}: {gbg}; registers move 1 edge per tick against wave speed 1/sqrt3 and packet speed 1/3; "
+          + f"; B endpoint on the packet's x at tick {gcross}; defect (support size, offsets) at tick {TG}: with "
+            f"links {gsup}, K0 {gsup0}; packet-free line with links differs from the K0 line within offset 32 at "
+            f"some tick through {TG}: {gline is not None}; registers move 1 edge per tick against wave speed 1/sqrt3 and packet speed 1/3; "
             "requirement (iii) (curvature stability, continuum step) OPEN")
     print(f"VERDICT E: G_ref distance between endpoints at t_s {gdist(a3, b3, DIMS)}, setting-to-readout "
-          f"{rdist([b3], region(a3, DIMS), DIMS)} > k = {K}; wave-cone reach k/sqrt3 and packet-cone reach k/3 "
-          f"below it (candidate metrics); G_phi^K distance 1 (link edge); NS as on its own line")
+          f"{rdist([b3], region(a3, DIMS), DIMS)} > k = {K}; wave-cone reach k/sqrt3 below it "
+          f"{3 * rdist([b3], region(a3, DIMS), DIMS) ** 2 > K * K}; packet-cone reach k/3 below it "
+          f"{3 * rdist([b3], region(a3, DIMS), DIMS) > K} (candidate metrics); G_phi^K distance between the "
+          f"endpoints 1 (link edge); NS as on its own line")
     print("VERDICT O-inv-dependent: H3 theorem form on the K6 class and on the removal-arm class after "
           f"transfer holds (O-inv proved; reading sets of the A region disjoint from the B region: K6 {noedge6}, "
           f"arm {not any(arm_edges)}); E(b) as above")
     ip = ("K1", "K4", "K5", "K6", "K7", "K7b", "K8")
-    out("IP-1", ip, "NOT EVALUATED (prerequisite D does not pass)" if Dv != "PASS" else
+    out("IP-1", ip, f"NOT EVALUATED (prerequisite D does not pass; second-round S measured {S_ip1}; the link "
+        f"survives the readout, link count {sorted(set(infI['links']))})" if Dv != "PASS" else
         (f"{'AGREES' if S_ip1 * S_ip1 <= 4 else 'DISAGREES'} (second-round S = {S_ip1}; link survives the "
          f"readout by the rule text)"))
     out("IP-2", ip, "NOT EVALUATED (prerequisite F does not pass)" if Fv != "PASS" else
