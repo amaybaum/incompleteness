@@ -97,8 +97,9 @@ the stated level, read from the cited wording.
 | SC-20b | `…/accrec-914-20261201/QM-ACCREC-PLAN.md` L39–46 (D2) | Native only if φ produces the access with no access choice beyond I6 and H-cur, no operation outside φ, no probability rule, and "every initial condition it uses is physically sourced, with the regress ended as PREP-REGRESS-1's NSC-2 requires"; ceiling K-16, quoted: "Sharp positives never exceed RR-AVAILABLE[H-sel] and cannot be promoted to SOURCED." | Unit plan, quoting the owner's D-07(a) and K-16 | as SC-20a, and an unsourced initial condition | {R-f, R-o, F, T}: inherits SC-03's regress endpoint through NSC-2 |
 
 **Starting sources read and classified as out of scope or applying** (no further defining site):
-- Main L76 and L99 are out of scope. They state conditions of the characterization that are met
-  in every realization, not provision requirements.
+- Main L76 is out of scope. It states conditions of the characterization that are met in every
+  realization, not provision requirements. Main L99 applies SC-01 and SC-02: "quantum instruments
+  characterized by five completion conditions … their physical sourcing open".
 - Main L594 is out of scope. It is a representation-axis construction for supplied data, with a
   resource count.
 - Main L602 is out of scope. It is a characterization theorem; its sourcing reading is SC-02.
@@ -132,8 +133,10 @@ new criterion; SC-03's S becomes {R-f, R-o, F, T}.
 - `…/drafts/unified-ledger-20261114/`: no hit for any Family 1 or Family 2 locator.
 - `verification/programmes/oi-qm/born/physical-law-selection-1059-20261201/RESULT.md` L3 applies
   SC-03 ("STOPPED at the native preload source"; no "independently justified identification").
-- `verification/audits/physical-realization/` (c4-causal-readback, concrete-cut, continuous-time)
-  is out of scope: realization of the substratum, not of a measurement interface.
+- `verification/audits/physical-realization/`: concrete-cut and continuous-time are out of scope
+  (realization of the substratum, not of a measurement interface). `c4-causal-readback/preregistration.md`
+  L48–51 applies SC-02: it separates "mathematical sufficiency" from "physical sourcing: whether
+  the presently stated OI architecture itself supplies that stronger property".
 - The a1-06 and a1-free-p12b observer audits apply SC-08 beyond the lines already listed.
 - The lift, phase and coherent-continuum source audits, and the `OIBridge` modules ExecSource,
   PhaseSource, LiftSource, CoherentContinuumSource, LieRankSource and SubstratumSource, apply SC-02.
@@ -313,6 +316,75 @@ The table is quoted from #914 comment 7368335270 (`amaybaum`, 2026-12-03T05:03:5
 7. **SC-14 to SC-17** are not entered as criteria unless a claim citing them is found. This rests
    on the recorded searches.
 8. Physical measurement sourcing remains NOT PASSED. Any change is a separate owner decision.
+
+## 8b. Orphan search (block 2 of the continuation)
+
+**Method.** Three rounds of `git grep -i` at the census commit, over the census scope of PLAN.md §3
+(`papers/`, `book/`, `verification/`).
+1. Round 1 extracted every hyphenated label within 40 characters of a narrow locator ("source
+   gate", "source stop", "first unsupported link", "ready supply", "resource boundary", "quiet
+   region", "selection branch", "invariance branch", "operation-source gate", "physical-source
+   gate") over `papers/Main.md`, `verification/programmes/oi-qm` and `verification/audits`.
+2. Round 2 extracted every phrase of the form "<qualifier> (source | sourcing | admission |
+   readiness | availability | access | preparation | herald | partner-control | purification |
+   spatial-screen) (gate | criterion | contract | rule | test | requirement)" occurring at least
+   twice in `verification/programmes/oi-qm` and `papers/Main.md`, and read the first sites of each
+   phrase not already inventoried.
+3. Round 3 ran "sourcing (gate | test | criterion | contract) | source (gate | contract) |
+   physical(ly) sourc" over the census scope outside `verification/programmes/oi-qm` and
+   `verification/audits/foundations`: 57 files.
+
+**Round 1 labels**, classified: OA-2, TC-A, SA-1, QX-6, O-ACC2, OBS-EMPIRICAL, NATIVE-INT-SRC-2,
+H-PREP, C-3, C-5 name units, theorems, hypotheses or tested claims, not criteria. H-PREP is a
+named supplied-preparation hypothesis (mechanism-1 DESIGN L929: "Supplied (P3, H-PREP, P2); fails
+natively"). INT-AVAIL and BORN-SEL go to §8a.
+
+**Round 2 phrases**, classified:
+- "access rule", "access contract", "observer-access rule": the stated observer interface that
+  SC-02 quantifies over; `…/drafts/tune-1-20261111/TUNE-1-STEP1.md` L1081 ("Every access contract
+  in this table supplies both from outside") applies IR (G3). No new criterion.
+- "first native source requirement" (`…/two-path-interference-914-20261202/6-BOUNDARIES-RESULT.md`
+  L3: "a matched incident preparation and setting generator on the pinned microscopic carrier")
+  applies SC-03.
+- "admission gates" and "partner-control gates" (14 and 9 files): orphans, §8a.
+- "affine source contract" (`…/native-y-continuation-20261024/CURRENT-HANDOFF.md` L99): a decoding
+  hypothesis of one unit; out of scope as a criterion.
+- "Candidate testable sourcing criterion" (`verification/programmes/oi-qm/approximation/delta-sourcing-o5-20261130/PLAN.md`
+  L199): a light-cone decoupling bound on spectator influence, stated "as a candidate, not as a
+  result". Out of scope: it bounds an approximation error and requires no operation to be provided.
+
+**Round 3 (outside `oi-qm`) found three defining sites**, entered as SC-21 to SC-23:
+
+| Id | Defining site | Wording (excerpt) | Adopter, date | Protects against | S(c) |
+| --- | --- | --- | --- | --- | --- |
+| SC-21 | `verification/programmes/substratum/continuous-substates/native-link-sourcing-gate.md` L98–126 ("Minimal actual-native sourcing test (candidate must pass all)") | Item 2: "specify finite public apparatus state, incoming preparation and two physically selectable setting-dependent update rules on the same ontology … decoding after the fact is not a native measurement"; item 3: "do not drop rejected attempts or replenish fresh pointer bits for free" | research note, status "research-only" (L3) | post hoc decoding; free resources | {R-f, R-o} for items 2–4. Items 1 and 5 (link carrier, Yang–Mills source) are out of scope. |
+| SC-22 | `verification/programmes/substratum/recursive-substates/f2-1-coherence-sourcing/preregistration.md` L36–48 | Representable / Available ("The observer's physically sourced operations execute it") / Derived ("That availability follows from independently justified OI principles, not from a premise posited for the purpose") | preregistration | availability resting on a premise posited for the purpose | {R-f, R-o} on the Op axis, with the Derived level on the Der axis. No F or T component. |
+| SC-23 | `verification/programmes/substratum/continuous-substates/observation-context-protocol.md` L60–68; `…/continuous-substates/README.md` L287–292 | "a specific, new physically sourced observer intervention whose existence is independently proved, not the post hoc choice of a different coarse-graining of the same passive record"; "The next candidate must be derived from one microscopic update and observer contract rather than post-hoc decoder freedom." | preregistered protocol (L3) | post hoc coarse-graining or decoder choice | {R-f, R-o}, with IR |
+
+**Round 3, other files classified.**
+- Applying SC-01 or SC-02: GR L70, L261, L271; Methodology L399, L415;
+  `verification/audits/operational/sourcing-propagation-audit.md` L31, L189;
+  `completion-assumption-audit.md` L75, L97; `dense-instrument-bridge-audit.md` L326, L442;
+  `OIBridge/StructuralClosure.lean` L53; `SubstratumInterface.lean` L23; `ReadWriteControl.lean`
+  L26; `verification/programmes/substratum/source-audit.md` L178, L215.
+- Applying SC-21 or SC-23: `…/continuous-substates/native-setting-source-feasibility.md` L70, L194;
+  `native-gn-screen.md` L152, L163; `README.md` L274, L294, L337.
+- Out of scope (gravitational or energy source, not a measurement interface): GR L30, L320, L420,
+  L438, L444, L705; Substratum L536; `…/hzm-energy-sourcing-20261126/`; `…/nl-energy-1049-20261201/`;
+  `…/q2r-energy-transfer-1049-20261201/`; `verification/audits/manuscript/prov-corr-20261120/LEDGER.md` L34.
+- Restating only (manuscript-edit records): `verification/audits/manuscript/` batch-a-integration
+  README L74, L107; bell-operational-reconciliation; intro-corpus-audit SC17 and SC42 tracks;
+  post982-minimum-diff; lean-manuscript-census.md L88.
+- Not yet classified: the remaining 16 files of round 3 in `verification/programmes/substratum`
+  (la-equal-gap, infinite-xor, later-operand, nonlinear-compensation, packet-stochastic-kernel,
+  shared-gauge-pointer, yangmills bridge, a5-feas, emergent-lin, nl-depth, recursive-substates
+  README, fixed-scale-skew, wave-sign), two probe scripts, the gauge PRESERVATION line, the
+  infrastructure retirement records, `verification/README.md` and the census JSON.
+
+**Termination.** Round 3 found new defining sites, so the stop condition of PLAN.md §3 ("each
+orphan triggers a locator search until none remains") is not met. A further round over the
+SC-21 to SC-23 vocabulary ("public apparatus", "post hoc decod", "selectable setting") and over the
+broad stems has not been run.
 
 ## 8. What remains (the census is not yet complete)
 
