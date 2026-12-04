@@ -3,9 +3,9 @@
 
 Executes 01-C-MENU-PLAN.md of this directory (git blob 1d7e65779a7a...). Run order:
 freeze/digest checkpoint (K9), then the controls in the plan's order (positive,
-countercontrol, relabeling, exactness, with K1, K2, K5 and K8), then the measurements.
-The plan's stop rule: a red control voids the verdict. The measurements are then not
-run and a halted result is written.
+countercontrol, relabeling, exactness, with K1, K2, K5 and K8). No measurement phase
+(T1-T3 on native layouts) is implemented. The plan's stop rule: a red control voids the
+verdict, and a halted result is written.
 
 Arithmetic: probabilities, linear algebra, cone enumeration and linear programs use
 fractions.Fraction and Python integers only. numpy is used only for integer state
@@ -20,7 +20,7 @@ arm L ranks and arm N reduction are reproduced by running that checker unchanged
 exit status 0 or 2 means every recorded value is reproduced; 1 means a value differs).
 
 Output: results/c-menu.json (deterministic; no timestamps or durations).
-Exit status: 0 = every control green (measurements would follow); 2 = a control is red,
+Exit status: 0 = every control green (no measurement phase is implemented; no verdict); 2 = a control is red,
 verdict void, halted result written; 1 = an internal check failed.
 Usage: python3 check_c_menu.py
 """
