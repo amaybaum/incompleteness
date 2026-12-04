@@ -51,7 +51,7 @@ Each admissible layout is judged at its own $t_R$, and every layout is reported:
 2. **Apparent violation without equivalence.** Some encoding has $S_{\max}>3/4$ but fails E; the report gives the distinguishing procedure.
 3. **Bound exceeded with equivalence.** E holds and $S_{\max}>3/4$ exactly. The observer statistics on that menu are preparation contextual.
 
-Outcomes 1–3 are not exclusive. A layout reports every outcome that applies, and outcome 3 takes precedence for that layout.
+Outcome 2 can occur together with outcome 0, 1 or 3. A layout reports every outcome that applies, and outcome 3 takes precedence for that layout.
 
 **Prediction (Lemma Q).** Arm L has no admissible layout (above); its P1-passing layouts serve as K4 and K9 controls only. Arm N is the only arm that can yield an admissible layout. An outcome 3 in arm L contradicts Lemma Q and voids the computation.
 
