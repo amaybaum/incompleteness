@@ -1,0 +1,778 @@
+{
+ "K9_digest": "7273f854047535d5a136d91bbd9714338ee89c974a04a4a98d9d93b970b95458",
+ "controls": {
+  "K10_lemmas_Q_W_review": {
+   "status": "pending non-author review"
+  },
+  "K1_native_law": {
+   "L8_exhaustive_bijective": true,
+   "L_local_inverse_all_n": true,
+   "N5_exhaustive_bijective": true,
+   "N6_exhaustive_bijective": true,
+   "N_local_inverse_all_n": true,
+   "N_rule_matches_existing_ring_step": true,
+   "randomness": "no coin: class A settings are conditions on O under the uniform law",
+   "status": "green"
+  },
+  "K2_writes_confined": {
+   "classA_writes": 0,
+   "status": "green",
+   "violations": 0,
+   "writes": 12240
+  },
+  "countercontrol_gbit": {
+   "G_rays": [
+    [
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "1"
+    ]
+   ],
+   "H_rays": [
+    [
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "-1"
+    ]
+   ],
+   "T1_simplex": false,
+   "T3_embeddable": false,
+   "certificate": "Farkas dual",
+   "certificate_checked": true,
+   "d": 3,
+   "dual_rays_effects": 4,
+   "dual_rays_states": 4,
+   "expected": {
+    "T3_embeddable": false
+   },
+   "farkas_Y": [
+    [
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "-1"
+    ]
+   ],
+   "n_effects": 4,
+   "n_preparations": 4,
+   "state_cone_extreme_rays": 4,
+   "status": "green",
+   "trace_Y": "-1"
+  },
+  "exactness_K4": {
+   "certificates": [
+    {
+     "case": "M0 square",
+     "checked_in_Q": true
+    },
+    {
+     "case": "M1 tetrahedron",
+     "checked_in_Q": true
+    },
+    {
+     "case": "gbit",
+     "checked_in_Q": true
+    }
+   ],
+   "status": "green"
+  },
+  "positive_M0_square": {
+   "G_rays": [
+    [
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "1"
+    ]
+   ],
+   "H_rays": [
+    [
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1",
+     "-1"
+    ]
+   ],
+   "T1_simplex": false,
+   "T3_embeddable": false,
+   "certificate": "Farkas dual",
+   "certificate_checked": true,
+   "d": 3,
+   "dual_rays_effects": 4,
+   "dual_rays_states": 4,
+   "expected": {
+    "T1_simplex": false,
+    "T3_embeddable": true
+   },
+   "farkas_Y": [
+    [
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "0",
+     "-1"
+    ]
+   ],
+   "n_effects": 16,
+   "n_preparations": 4,
+   "state_cone_extreme_rays": 4,
+   "status": "red",
+   "trace_Y": "-1"
+  },
+  "positive_M1_tetrahedron": {
+   "G_rays": [
+    [
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "1"
+    ]
+   ],
+   "H_rays": [
+    [
+     "0",
+     "-1",
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "-1",
+     "1"
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "-1"
+    ],
+    [
+     "2",
+     "1",
+     "-1",
+     "-1"
+    ]
+   ],
+   "T1_simplex": true,
+   "T3_embeddable": true,
+   "certificate": "embedding",
+   "certificate_checked": true,
+   "d": 4,
+   "dual_rays_effects": 8,
+   "dual_rays_states": 4,
+   "embedding": {
+    "(0,1,0,1)x(0,1,-1,1)": "1/2",
+    "(0,1,1,0)x(0,1,1,-1)": "1/2",
+    "(1,0,0,0)x(2,1,-1,-1)": "1/2",
+    "(1,0,1,1)x(0,-1,1,1)": "1/2"
+   },
+   "expected": {
+    "T1_simplex": true
+   },
+   "n_effects": 18,
+   "n_preparations": 4,
+   "ontic_states": 4,
+   "state_cone_extreme_rays": 4,
+   "status": "green"
+  },
+  "positive_nonnegativity_induced_operations": {
+   "property": "every induced operation of every computed menu procedure is a 0/1 matrix: each initial state yields exactly one record in range and one successor state (NonnegBounded, cf. permTheory_nonnegBounded)",
+   "scope": "the K8 menus",
+   "status": "green"
+  },
+  "positive_ranks_and_reduction": {
+   "checker_blob": "a782377b1a8eeb4568829857979e389f7d43485e",
+   "exit_status": 2,
+   "meaning": "0 or 2: every recorded value (ranks, reduction, digests) reproduced",
+   "status": "green"
+  },
+  "relabeling_K8": {
+   "scope": [
+    {
+     "arm": "L",
+     "class": "A",
+     "equal_after_transport": true,
+     "horizon": 8,
+     "images": 16,
+     "n": 8,
+     "procedures": 36,
+     "region": [
+      0
+     ]
+    },
+    {
+     "arm": "L",
+     "class": "A (enlarged O u M)",
+     "equal_after_transport": true,
+     "horizon": 8,
+     "images": 16,
+     "n": 8,
+     "procedures": 144,
+     "region": [
+      0,
+      7
+     ]
+    },
+    {
+     "arm": "L",
+     "class": "B",
+     "equal_after_transport": true,
+     "horizon": 2,
+     "images": 16,
+     "n": 8,
+     "procedures": 16,
+     "region": [
+      0
+     ]
+    },
+    {
+     "arm": "L",
+     "class": "A",
+     "equal_after_transport": true,
+     "horizon": 8,
+     "images": 16,
+     "n": 8,
+     "procedures": 144,
+     "region": [
+      0,
+      1
+     ]
+    },
+    {
+     "arm": "L",
+     "class": "A (enlarged O u M)",
+     "equal_after_transport": true,
+     "horizon": 8,
+     "images": 16,
+     "n": 8,
+     "procedures": 576,
+     "region": [
+      0,
+      1,
+      7
+     ]
+    },
+    {
+     "arm": "L",
+     "class": "B",
+     "equal_after_transport": true,
+     "horizon": 2,
+     "images": 16,
+     "n": 8,
+     "procedures": 256,
+     "region": [
+      0,
+      1
+     ]
+    },
+    {
+     "arm": "N",
+     "class": "A",
+     "equal_after_transport": true,
+     "horizon": 5,
+     "images": 10,
+     "n": 5,
+     "procedures": 96,
+     "region": [
+      0
+     ]
+    },
+    {
+     "arm": "N",
+     "class": "A (enlarged O u M)",
+     "equal_after_transport": true,
+     "horizon": 5,
+     "images": 10,
+     "n": 5,
+     "procedures": 1536,
+     "region": [
+      0,
+      4
+     ]
+    },
+    {
+     "arm": "N",
+     "class": "B",
+     "equal_after_transport": true,
+     "horizon": 1,
+     "images": 10,
+     "n": 5,
+     "procedures": 16,
+     "region": [
+      0
+     ]
+    },
+    {
+     "arm": "N",
+     "class": "A",
+     "equal_after_transport": true,
+     "horizon": 5,
+     "images": 10,
+     "n": 5,
+     "procedures": 1536,
+     "region": [
+      0,
+      1
+     ]
+    },
+    {
+     "arm": "N",
+     "class": "A (enlarged O u M)",
+     "equal_after_transport": true,
+     "horizon": 5,
+     "images": 10,
+     "n": 5,
+     "procedures": 24576,
+     "region": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "arm": "N",
+     "class": "B",
+     "equal_after_transport": true,
+     "horizon": 1,
+     "images": 10,
+     "n": 5,
+     "procedures": 256,
+     "region": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "green"
+  }
+ },
+ "diagnostic_M0_effect_cone_equals_gbit": true,
+ "diagnostic_M0_single_reads_equal_gbit": true,
+ "halted": true,
+ "layouts": [
+  {
+   "M": [
+    7
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 1,
+   "arm": "L",
+   "horizon_max": 8,
+   "n": 8
+  },
+  {
+   "M": [
+    7
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 2,
+   "arm": "L",
+   "horizon_max": 8,
+   "n": 8
+  },
+  {
+   "M": [
+    7
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 3,
+   "arm": "L",
+   "horizon_max": 8,
+   "n": 8
+  },
+  {
+   "M": [
+    7
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 4,
+   "arm": "L",
+   "horizon_max": 8,
+   "n": 8
+  },
+  {
+   "M": [
+    7
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 2,
+   "arm": "L",
+   "horizon_max": 8,
+   "n": 8
+  },
+  {
+   "M": [
+    7
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 3,
+   "arm": "L",
+   "horizon_max": 8,
+   "n": 8
+  },
+  {
+   "M": [
+    7
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 4,
+   "arm": "L",
+   "horizon_max": 8,
+   "n": 8
+  },
+  {
+   "M": [
+    4
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 1,
+   "arm": "N",
+   "horizon_max": 5,
+   "n": 5
+  },
+  {
+   "M": [
+    4
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 2,
+   "arm": "N",
+   "horizon_max": 5,
+   "n": 5
+  },
+  {
+   "M": [
+    4
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 2,
+   "arm": "N",
+   "horizon_max": 5,
+   "n": 5
+  },
+  {
+   "M": [
+    4
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 3,
+   "arm": "N",
+   "horizon_max": 5,
+   "n": 5
+  },
+  {
+   "M": [
+    5
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 1,
+   "arm": "N",
+   "horizon_max": 6,
+   "n": 6
+  },
+  {
+   "M": [
+    5
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 2,
+   "arm": "N",
+   "horizon_max": 6,
+   "n": 6
+  },
+  {
+   "M": [
+    5
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 3,
+   "arm": "N",
+   "horizon_max": 6,
+   "n": 6
+  },
+  {
+   "M": [
+    5
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 2,
+   "arm": "N",
+   "horizon_max": 6,
+   "n": 6
+  },
+  {
+   "M": [
+    5
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 3,
+   "arm": "N",
+   "horizon_max": 6,
+   "n": 6
+  },
+  {
+   "M": [
+    6
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 1,
+   "arm": "N",
+   "horizon_max": 7,
+   "n": 7
+  },
+  {
+   "M": [
+    6
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 2,
+   "arm": "N",
+   "horizon_max": 7,
+   "n": 7
+  },
+  {
+   "M": [
+    6
+   ],
+   "O": [
+    0
+   ],
+   "Sigma": 3,
+   "arm": "N",
+   "horizon_max": 7,
+   "n": 7
+  },
+  {
+   "M": [
+    6
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 2,
+   "arm": "N",
+   "horizon_max": 7,
+   "n": 7
+  },
+  {
+   "M": [
+    6
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 3,
+   "arm": "N",
+   "horizon_max": 7,
+   "n": 7
+  },
+  {
+   "M": [
+    6
+   ],
+   "O": [
+    0,
+    1
+   ],
+   "Sigma": 4,
+   "arm": "N",
+   "horizon_max": 7,
+   "n": 7
+  }
+ ],
+ "layouts_without_T3": [
+  "arm L n=8 O=[0] Sigma=1",
+  "arm L n=8 O=[0] Sigma=2",
+  "arm L n=8 O=[0] Sigma=3",
+  "arm L n=8 O=[0] Sigma=4",
+  "arm L n=8 O=[0, 1] Sigma=2",
+  "arm L n=8 O=[0, 1] Sigma=3",
+  "arm L n=8 O=[0, 1] Sigma=4",
+  "arm N n=5 O=[0] Sigma=1",
+  "arm N n=5 O=[0] Sigma=2",
+  "arm N n=5 O=[0, 1] Sigma=2",
+  "arm N n=5 O=[0, 1] Sigma=3",
+  "arm N n=6 O=[0] Sigma=1",
+  "arm N n=6 O=[0] Sigma=2",
+  "arm N n=6 O=[0] Sigma=3",
+  "arm N n=6 O=[0, 1] Sigma=2",
+  "arm N n=6 O=[0, 1] Sigma=3",
+  "arm N n=7 O=[0] Sigma=1",
+  "arm N n=7 O=[0] Sigma=2",
+  "arm N n=7 O=[0] Sigma=3",
+  "arm N n=7 O=[0, 1] Sigma=2",
+  "arm N n=7 O=[0, 1] Sigma=3",
+  "arm N n=7 O=[0, 1] Sigma=4"
+ ],
+ "measurements": "not executed: stop rule (a red control voids the verdict)",
+ "outcome": null,
+ "plan": "01-C-MENU-PLAN.md",
+ "plan_blob": "1d7e65779a7a3aa472748c33dfbf7ed437e13f39",
+ "red_controls": [
+  "positive_M0_square"
+ ],
+ "verdict_text": "No verdict. Red preregistered control(s): positive_M0_square. The plan's stop rule voids the verdict; the decision rule is not applied, and none of its outcomes (Positive, Partial, Negative) is reported. No layout has a computed T3 (22 layouts listed). The M0 square gives T1 fails and T3 fails (certificate: Farkas dual, checked in Q: True); the plan expected T1 fails and T3 holds. The M0 square's state and effect cones coincide with the gbit's, so the positive control and the countercontrol test one fragment with opposite expected T3 values."
+}
