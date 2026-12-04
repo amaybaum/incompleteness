@@ -28,6 +28,10 @@ A carrier $(S,\varphi)$ with observation map; preparations are laws $\mu$ the em
 
 Preregistered: NC holds for this quotient by definition, so it classifies (c). The open content sits in I1 and I2a.
 
+NC here is operational noncontextuality: one equivalence class, one probability. It is definitional and says nothing about whether operationally equivalent procedures share an ontic representation. Ontological (Spekkens) noncontextuality of the substratum model is not a Gleason–Busch premise and receives no class. Main disclaims it (`papers/Main.md` line 584 at `02aa9b11`); the audit records that site and any other the grep finds.
+
+Even if every premise held, Gleason–Busch would give $p(E)=\operatorname{Tr}(\rho E)$ for some $\rho$. It would not say which $\rho$ a physical preparation selects. That question, tied to the measure-selection posit (iv), is outside the audit's classification. The report lists it as an open question outside the classification.
+
 The audit records whether any record fixes the procedure set from the observer's physical capabilities, and checks explicitly that the set was not obtained by excluding procedures that would reveal hidden information. If no record fixes it, every premise that depends on the quotient carries the named open hypothesis "procedure set = supplied menu" and classifies at most (b). The exception is a derivation that holds for every procedure set.
 
 ## Sources
