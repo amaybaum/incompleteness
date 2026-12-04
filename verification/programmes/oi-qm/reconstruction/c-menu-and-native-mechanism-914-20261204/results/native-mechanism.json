@@ -1,0 +1,320 @@
+{
+ "K7": {
+  "digest": "319827f9d169471e3955b04df0f638ec98d100670c08499b93bc56a511997fc6",
+  "match": true,
+  "recorded": "319827f9d169471e3955b04df0f638ec98d100670c08499b93bc56a511997fc6"
+ },
+ "classA_n7_Sigma4": {
+  "J_blocks": 1024,
+  "X_size": 65536,
+  "dimV": 361,
+  "method": "certified rank (modular lower bound, exact orthogonal basis)",
+  "partitions": 256,
+  "product_witness": {
+   "classes": [
+    3,
+    0
+   ],
+   "procedures": [
+    [
+     0
+    ],
+    [
+     4
+    ]
+   ],
+   "z_star_on_product": 194
+  },
+  "rows": 1225,
+  "settings": 256,
+  "subalgebra": false
+ },
+ "controls": {
+  "Exactness import scan": {
+   "findings": [],
+   "status": "green"
+  },
+  "Exactness type check": {
+   "status": "green"
+  },
+  "K1 bijectivity": {
+   "detail": "local inverse (c,c') -> p = rnd(neighbours) - c' on all 64 local configurations (every ring); exhaustive on the 4^10 states of n=5",
+   "status": "green"
+  },
+  "K2 menu covers C_tR": {
+   "detail": "reduction = full-ring runs (random outside, R cells, written previous values; exhaustive over Sigma at n=5); adaptive-policy rows in the open-loop span (n=5, t=2)",
+   "status": "green"
+  },
+  "K3 prediction reproduced": {
+   "layouts": [
+    "n=5,Sigma=3",
+    "n=6,Sigma=3",
+    "n=6,Sigma=4",
+    "n=7,Sigma=3",
+    "n=7,Sigma=5"
+   ],
+   "status": "green"
+  },
+  "K4 classical positive control": {
+   "arm_L_all_subalgebra": true,
+   "arm_L_layouts": 65,
+   "native_reference": {
+    "n=5,Sigma=3": {
+     "E": true,
+     "score": "3/4"
+    },
+    "n=6,Sigma=3": {
+     "E": true,
+     "score": "3/4"
+    },
+    "n=6,Sigma=4": {
+     "E": true,
+     "score": "3/4"
+    }
+   },
+   "status": "green"
+  },
+  "K6 test not vacuous": {
+   "qubit": "1/2+1/4*sqrt2 = cos^2(pi/8); Z/X reads 3/4+0*sqrt2",
+   "status": "green",
+   "toy_J": 4,
+   "toy_T3": "not embeddable",
+   "toy_dimV": 3,
+   "toy_pom_best": "1",
+   "toy_pom_pairs": 36
+  },
+  "K7 digest before any test or score": {
+   "digest": "319827f9d169471e3955b04df0f638ec98d100670c08499b93bc56a511997fc6",
+   "status": "green"
+  },
+  "K9 symmetry and sign": {
+   "detail": "rule symmetric in neighbours; every record sigma-invariant; current high digit of site 1 not certainly recoverable; perturbed rule changes row and K7 digests",
+   "status": "green"
+  }
+ },
+ "deviations": [
+  "Run 1 (same K7 digest) exited 2: the exactness import scan flagged its own type test isinstance(node.value, float) as a float() call, so that run's verdict is void. The scan was corrected to flag float() calls only; no layout, readout, rule, preparation, cap or K7-digested source changed. Run 1's step-2 values equal this run's.",
+  "Class A at n=7, Sigma=4 takes the whole R configuration (previous and current values) as the tick-0 setting, per plan 01's class-A definition, and is reported only (step 2).",
+  "dim V is computed by a certified exact rank (modular lower bound, exactly verified integer orthogonal basis) for |J| > 64; the rational RREF is computed for |J| <= 64."
+ ],
+ "expectation": {
+  "n=7,Sigma=4": "step 3 not completed locally",
+  "t_R=1": "held"
+ },
+ "internal_failures": [],
+ "layout_status": {
+  "n=5, Sigma=2": "subalgebra",
+  "n=5, Sigma=3": "subalgebra",
+  "n=5, Sigma=4": "subalgebra",
+  "n=6, Sigma=2": "subalgebra",
+  "n=6, Sigma=3": "subalgebra",
+  "n=6, Sigma=4": "subalgebra",
+  "n=6, Sigma=5": "subalgebra",
+  "n=7, Sigma=2": "subalgebra",
+  "n=7, Sigma=3": "subalgebra",
+  "n=7, Sigma=4": "step 3 not completed locally",
+  "n=7, Sigma=5": "subalgebra",
+  "n=7, Sigma=6": "subalgebra"
+ },
+ "layouts": [
+  {
+   "J_blocks": 1,
+   "Sigma": 2,
+   "X_sites": [],
+   "X_size": 1,
+   "dimV": 1,
+   "method": "no tick before the deadline: the only record is the tick-0 read, independent of X",
+   "n": 5,
+   "subalgebra": true,
+   "t_R": 0
+  },
+  {
+   "J_blocks": 16,
+   "K3": true,
+   "Sigma": 3,
+   "X_sites": [
+    2,
+    4
+   ],
+   "X_size": 256,
+   "dimV": 16,
+   "method": "exact rational RREF and certified rank",
+   "n": 5,
+   "partitions": 4,
+   "rows": 25,
+   "subalgebra": true,
+   "t_R": 1
+  },
+  {
+   "J_blocks": 1,
+   "Sigma": 4,
+   "X_sites": [],
+   "X_size": 1,
+   "dimV": 1,
+   "method": "no tick before the deadline: the only record is the tick-0 read, independent of X",
+   "n": 5,
+   "subalgebra": true,
+   "t_R": 0
+  },
+  {
+   "J_blocks": 1,
+   "Sigma": 2,
+   "X_sites": [],
+   "X_size": 1,
+   "dimV": 1,
+   "method": "no tick before the deadline: the only record is the tick-0 read, independent of X",
+   "n": 6,
+   "subalgebra": true,
+   "t_R": 0
+  },
+  {
+   "J_blocks": 16,
+   "K3": true,
+   "Sigma": 3,
+   "X_sites": [
+    2,
+    5
+   ],
+   "X_size": 256,
+   "dimV": 16,
+   "method": "exact rational RREF and certified rank",
+   "n": 6,
+   "partitions": 4,
+   "rows": 25,
+   "subalgebra": true,
+   "t_R": 1
+  },
+  {
+   "J_blocks": 16,
+   "K3": true,
+   "Sigma": 4,
+   "X_sites": [
+    2,
+    5
+   ],
+   "X_size": 256,
+   "dimV": 16,
+   "method": "exact rational RREF and certified rank",
+   "n": 6,
+   "partitions": 4,
+   "rows": 25,
+   "subalgebra": true,
+   "t_R": 1
+  },
+  {
+   "J_blocks": 1,
+   "Sigma": 5,
+   "X_sites": [],
+   "X_size": 1,
+   "dimV": 1,
+   "method": "no tick before the deadline: the only record is the tick-0 read, independent of X",
+   "n": 6,
+   "subalgebra": true,
+   "t_R": 0
+  },
+  {
+   "J_blocks": 1,
+   "Sigma": 2,
+   "X_sites": [],
+   "X_size": 1,
+   "dimV": 1,
+   "method": "no tick before the deadline: the only record is the tick-0 read, independent of X",
+   "n": 7,
+   "subalgebra": true,
+   "t_R": 0
+  },
+  {
+   "J_blocks": 16,
+   "K3": true,
+   "Sigma": 3,
+   "X_sites": [
+    2,
+    6
+   ],
+   "X_size": 256,
+   "dimV": 16,
+   "method": "exact rational RREF and certified rank",
+   "n": 7,
+   "partitions": 4,
+   "rows": 25,
+   "subalgebra": true,
+   "t_R": 1
+  },
+  {
+   "J_blocks": 1024,
+   "Sigma": 4,
+   "X_sites": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "X_size": 65536,
+   "dimV": 361,
+   "method": "certified rank (modular lower bound, exact orthogonal basis)",
+   "n": 7,
+   "partitions": 64,
+   "product_witness": {
+    "classes": [
+     0,
+     0
+    ],
+    "procedures": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "z_star_on_product": 107
+   },
+   "rows": 1225,
+   "step3": {
+    "T3": "not run locally",
+    "d": 361,
+    "effects": 1225,
+    "states": 1024,
+    "subset_count": 377642969671721957379885357452530599082444637723841364697921978465919284177683122488613726375148988414985704435508164606354671585434962457743335749159585102445464102358566424184943279852858916717492978741558793518422657200337666583617819954476248287118938575632083237155328555358607800258742133021998717373314583264267600
+   },
+   "subalgebra": false,
+   "t_R": 2
+  },
+  {
+   "J_blocks": 16,
+   "K3": true,
+   "Sigma": 5,
+   "X_sites": [
+    2,
+    6
+   ],
+   "X_size": 256,
+   "dimV": 16,
+   "method": "exact rational RREF and certified rank",
+   "n": 7,
+   "partitions": 4,
+   "rows": 25,
+   "subalgebra": true,
+   "t_R": 1
+  },
+  {
+   "J_blocks": 1,
+   "Sigma": 6,
+   "X_sites": [],
+   "X_size": 1,
+   "dimV": 1,
+   "method": "no tick before the deadline: the only record is the tick-0 read, independent of X",
+   "n": 7,
+   "subalgebra": true,
+   "t_R": 0
+  }
+ ],
+ "outcome": "none: step 3 not completed locally at n=7, Sigma=4",
+ "plan": {
+  "blob": "a022d093",
+  "commit": "32d3b32d",
+  "file": "02-NATIVE-MECHANISM-REASSESSMENT-PLAN.md"
+ }
+}
