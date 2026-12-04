@@ -4,7 +4,7 @@ Execution of the frozen plan [02-NATIVE-MECHANISM-REASSESSMENT-PLAN.md](02-NATIV
 
 ## Outcome
 
-**No outcome class (Negative, Partial or Positive) is reached** for the model class (arm N, rounded rule, $q=4$, $n\in\{5,6,7\}$, $|R|=2$, cone deadline). Recorded outcome: none: step 3 not completed locally at n=7, Sigma=4. Negative needs, at every layout where $V$ is not a subalgebra, an exact T3 embedding; Partial and Positive need a T3 non-embeddability certificate. Neither exists where step 3 did not run.
+**No outcome class (Negative, Partial or Positive) is reached** for the model class (arm N, rounded rule, $q=4$, $n\in\{5,6,7\}$, $|R|=2$, cone deadline). Recorded outcome: none: step 3 not executable under the frozen step-3 code at n=7, Sigma=4. Negative needs, at every layout where $V$ is not a subalgebra, an exact T3 embedding; Partial and Positive need a T3 non-embeddability certificate. Neither exists where step 3 did not run.
 
 - n=5, Sigma=2: subalgebra.
 - n=5, Sigma=3: subalgebra.
@@ -15,7 +15,7 @@ Execution of the frozen plan [02-NATIVE-MECHANISM-REASSESSMENT-PLAN.md](02-NATIV
 - n=6, Sigma=5: subalgebra.
 - n=7, Sigma=2: subalgebra.
 - n=7, Sigma=3: subalgebra.
-- n=7, Sigma=4: step 3 not completed locally.
+- n=7, Sigma=4: step 3 not executable under the frozen step-3 code at n=7, Sigma=4.
 - n=7, Sigma=5: subalgebra.
 - n=7, Sigma=6: subalgebra.
 
@@ -41,7 +41,7 @@ Execution of the frozen plan [02-NATIVE-MECHANISM-REASSESSMENT-PLAN.md](02-NATIV
 | K7 digest before any test or score | green |
 | K9 symmetry and sign | green |
 
-K4 checked 65 arm L layouts ($n=6,\dots,10$, $|R|\in\{1,2\}$); the native reference scores 3/4 (E holds) at n=5,Sigma=3, 3/4 (E holds) at n=6,Sigma=3, 3/4 (E holds) at n=6,Sigma=4. K6: the four-point toy has $\dim V=3$, $|J|=4$, T3 not embeddable (Farkas dual verified in $\mathbb Q$), POM optimum 1 with E over 36 ordered test pairs; qubit reference 1/2+1/4*sqrt2 = cos^2(pi/8); Z/X reads 3/4+0*sqrt2. K8 (Lemmas J and T): statements accepted at plan review; the result review re-checks them against the checker.
+K4 checked 65 arm L layouts ($n=6,\dots,10$, $|R|\in\{1,2\}$); the native reference scores 3/4 (E holds) at n=5,Sigma=3, 3/4 (E holds) at n=6,Sigma=3, 3/4 (E holds) at n=6,Sigma=4. K6: the four-point toy has $\dim V=3$, $|J|=4$, T3 not embeddable (Farkas dual verified in $\mathbb Q$), POM optimum 1 with E over 36 ordered test pairs; qubit reference 1/2+1/4*sqrt2 = cos^2(pi/8); Z/X reads 3/4+0*sqrt2. K8 is not exercised: no verdict in this note depends on Lemma J or Lemma T.
 
 ## Step 2: $V$ at $t_R$
 
@@ -60,23 +60,23 @@ K4 checked 65 arm L layouts ($n=6,\dots,10$, $|R|\in\{1,2\}$); the native refere
 | 7 | 5 | 1 | 256 | 16 | 16 | yes |
 | 7 | 6 | 0 | 1 | 1 | 1 | yes |
 
-At $t_R=0$ the only record is the tick-0 read, independent of $X$. Parent class A alone at $n=7$, $\Sigma=4$ (256 tick-0 settings of the whole $R$ configuration, no later write, record $R$'s configuration at $t=2$): $|J|=1024$, $\dim V=361$, not a subalgebra. Reported only, as the plan specifies.
+At $t_R=0$ the only record is the tick-0 read, independent of $X$. Parent class A alone at $n=7$, $\Sigma=4$ (256 tick-0 settings of the whole $R$ configuration, no later write, record $R$'s configuration at $t=2$): $|J|=1024$, $\dim V=361$, not a subalgebra. Reported only, as the plan specifies. With the 16 settings whose previous values are 0: $|J|=576$, $\dim V=196$, not a subalgebra (reported only).
 
-At $n=7$, $\Sigma=4$ the product of record classes [0, 0] of the write words [[0, 0], [1, 0]] (letters $4w_0+w_1$, one per tick) lies outside $V$, so $V$ is not closed under pointwise product.
+At $n=7$, $\Sigma=4$ the product of the record classes word (0,0) with reads (0,0),(0,0) and word (1,0) with reads (1,0),(0,0) lies outside $V$ (letter = 4·(write at site 0) + (write at site 1), one letter per tick; reads are the currents at sites 0 and 1 at ticks 1, 2), so $V$ is not closed under pointwise product.
 
 ## Step 3
 
-$n=7$, $\Sigma=4$: $d=\dim V=361$, 1024 distinct point masses, 1225 distinct effects; T3 not run locally. The exact local T3 enumerates $(d-1)$-subsets of constraints for the cone extreme rays; here about 10^320 subsets against the frozen local limit 200000. Per the plan's proportionality clause, step 3 moves to CI under its own authorization; no POM pair was examined.
+$n=7$, $\Sigma=4$: $d=\dim V=361$, 1024 distinct point masses, 1225 distinct effects; T3 not run locally. The exact T3 enumerates $(d-1)$-subsets of constraints for the cone extreme rays; here about 10^320 subsets against the digested limit 200000. The frozen step-3 code cannot complete on any host: its T3 size guard is part of the digested code, and its POM stage enumerates every deterministic binary test (about 9.6×10^24, with up to 81 classes per procedure) before the pair cap applies. Completing step 3 needs an owner-approved amendment of the step-3 method. No POM pair was examined.
 
 ## Deviations from the plan
 
-- Run 1 (same K7 digest) exited 2: the exactness import scan flagged its own type test isinstance(node.value, float) as a float() call, so that run's verdict is void. The scan was corrected to flag float() calls only; no layout, readout, rule, preparation, cap or K7-digested source changed. Run 1's step-2 values equal this run's.
+- Run 1 (same K7 digest) exited 2 and its verdict is void: the exactness import scan, whose predicate flagged every name float, flagged its own type test isinstance(node.value, float). The scan now flags every name float or double except the type argument of isinstance, float literals, forbidden solver imports, numpy.linalg in import and import-from, and the attributes linalg, float64, float32, double and lstsq; a mutation self-test confirms it flags float(1), 1.0, .astype(float), dtype=float and from numpy.linalg import solve. No layout, readout, rule, preparation, cap or K7-digested source changed; run 1's step-2 values equal this run's.
 - Class A at n=7, Sigma=4 takes the whole R configuration (previous and current values) as the tick-0 setting, per plan 01's class-A definition, and is reported only (step 2).
 - dim V is computed by a certified exact rank (modular lower bound, exactly verified integer orthogonal basis) for |J| > 64; the rational RREF is computed for |J| <= 64.
 
 ## Advance expectation (reported, not evidence)
 
-At $t_R=1$ the expectation (V = all functions of $(c_A,c_B)$, dimension 16) held. At $n=7$, $\Sigma=4$, which the argument did not cover: step 3 not completed locally.
+At $t_R=1$ the expectation (V = all functions of $(c_A,c_B)$, dimension 16) held. At $n=7$, $\Sigma=4$, which the argument did not cover: step 3 not executable under the frozen step-3 code at n=7, Sigma=4.
 
 ## Scope
 

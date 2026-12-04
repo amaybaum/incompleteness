@@ -4,6 +4,31 @@
   "match": true,
   "recorded": "319827f9d169471e3955b04df0f638ec98d100670c08499b93bc56a511997fc6"
  },
+ "classA16_n7_Sigma4": {
+  "J_blocks": 576,
+  "X_size": 65536,
+  "dimV": 196,
+  "method": "certified rank (modular lower bound, exact orthogonal basis)",
+  "partitions": 16,
+  "product_witness": {
+   "classes": [
+    3,
+    0
+   ],
+   "procedures": [
+    [
+     0
+    ],
+    [
+     4
+    ]
+   ],
+   "z_star_on_product": 99
+  },
+  "rows": 400,
+  "settings": 16,
+  "subalgebra": false
+ },
  "classA_n7_Sigma4": {
   "J_blocks": 1024,
   "X_size": 65536,
@@ -32,6 +57,7 @@
  "controls": {
   "Exactness import scan": {
    "findings": [],
+   "mutation_self_test": "all mutants flagged; isinstance type argument exempt",
    "status": "green"
   },
   "Exactness type check": {
@@ -93,12 +119,12 @@
   }
  },
  "deviations": [
-  "Run 1 (same K7 digest) exited 2: the exactness import scan flagged its own type test isinstance(node.value, float) as a float() call, so that run's verdict is void. The scan was corrected to flag float() calls only; no layout, readout, rule, preparation, cap or K7-digested source changed. Run 1's step-2 values equal this run's.",
+  "Run 1 (same K7 digest) exited 2 and its verdict is void: the exactness import scan, whose predicate flagged every name float, flagged its own type test isinstance(node.value, float). The scan now flags every name float or double except the type argument of isinstance, float literals, forbidden solver imports, numpy.linalg in import and import-from, and the attributes linalg, float64, float32, double and lstsq; a mutation self-test confirms it flags float(1), 1.0, .astype(float), dtype=float and from numpy.linalg import solve. No layout, readout, rule, preparation, cap or K7-digested source changed; run 1's step-2 values equal this run's.",
   "Class A at n=7, Sigma=4 takes the whole R configuration (previous and current values) as the tick-0 setting, per plan 01's class-A definition, and is reported only (step 2).",
   "dim V is computed by a certified exact rank (modular lower bound, exactly verified integer orthogonal basis) for |J| > 64; the rational RREF is computed for |J| <= 64."
  ],
  "expectation": {
-  "n=7,Sigma=4": "step 3 not completed locally",
+  "n=7,Sigma=4": "step 3 not executable under the frozen step-3 code at n=7, Sigma=4",
   "t_R=1": "held"
  },
  "internal_failures": [],
@@ -112,7 +138,7 @@
   "n=6, Sigma=5": "subalgebra",
   "n=7, Sigma=2": "subalgebra",
   "n=7, Sigma=3": "subalgebra",
-  "n=7, Sigma=4": "step 3 not completed locally",
+  "n=7, Sigma=4": "step 3 not executable under the frozen step-3 code at n=7, Sigma=4",
   "n=7, Sigma=5": "subalgebra",
   "n=7, Sigma=6": "subalgebra"
  },
@@ -271,11 +297,48 @@
     ],
     "z_star_on_product": 107
    },
+   "product_witness_records": [
+    {
+     "reads": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "word": [
+      0,
+      0
+     ]
+    },
+    {
+     "reads": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "word": [
+      1,
+      0
+     ]
+    }
+   ],
    "rows": 1225,
    "step3": {
     "T3": "not run locally",
+    "T3_local_limit": 200000,
     "d": 361,
     "effects": 1225,
+    "max_classes_per_procedure": 81,
+    "pom_masks_before_pair_cap": 9671406845149059085500416,
     "states": 1024,
     "subset_count": 377642969671721957379885357452530599082444637723841364697921978465919284177683122488613726375148988414985704435508164606354671585434962457743335749159585102445464102358566424184943279852858916717492978741558793518422657200337666583617819954476248287118938575632083237155328555358607800258742133021998717373314583264267600
    },
@@ -311,7 +374,7 @@
    "t_R": 0
   }
  ],
- "outcome": "none: step 3 not completed locally at n=7, Sigma=4",
+ "outcome": "none: step 3 not executable under the frozen step-3 code at n=7, Sigma=4",
  "plan": {
   "blob": "a022d093",
   "commit": "32d3b32d",

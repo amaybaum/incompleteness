@@ -695,24 +695,47 @@ control("K7 digest before any test or score", K7 == K7_RECORDED, digest=K7)
 # =====================================================================================
 print(f"\n== Controls == [{elapsed()}s]")
 
-# Exactness: import scan of this file (no floating-point solver, no float literals)
-tree = ast.parse(open(os.path.abspath(__file__)).read())
-bad = []
-for node in ast.walk(tree):
-    if isinstance(node, (ast.Import, ast.ImportFrom)):
-        names = [a.name for a in node.names] + ([node.module] if isinstance(node, ast.ImportFrom) else [])
-        for nm in names:
-            if nm and nm.split(".")[0] in {"scipy", "cvxpy", "cvxopt", "pulp", "ortools", "mosek",
-                                           "gurobipy", "sympy"}:
-                bad.append(nm)
-    if isinstance(node, ast.Constant) and isinstance(node.value, float):
-        bad.append(f"float literal line {node.lineno}")
-    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-            and node.func.id == "float"):                    # a float() conversion
-        bad.append(f"float() line {node.lineno}")
-    if isinstance(node, ast.Attribute) and node.attr in {"linalg", "float64", "float32", "lstsq"}:
-        bad.append(f".{node.attr} line {node.lineno}")
-control("Exactness import scan", not bad, findings=bad)
+# Exactness: import scan of this file (no floating-point solver, no float use), with a
+# mutation self-test of the scan itself.
+FORBIDDEN = {"scipy", "cvxpy", "cvxopt", "pulp", "ortools", "mosek", "gurobipy", "sympy"}
+
+
+def float_scan(source):
+    tree = ast.parse(source)
+    exempt = set()                    # the type argument of isinstance(x, T)
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == "isinstance" and len(node.args) == 2
+                and isinstance(node.args[1], ast.Name)):
+            exempt.add(id(node.args[1]))
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                if a.name.split(".")[0] in FORBIDDEN or a.name.startswith("numpy.linalg"):
+                    found.append(f"import {a.name} line {node.lineno}")
+        if isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            if (mod.split(".")[0] in FORBIDDEN or mod.startswith("numpy.linalg")
+                    or (mod == "numpy" and any(a.name == "linalg" for a in node.names))):
+                found.append(f"from {mod} import line {node.lineno}")
+        if isinstance(node, ast.Constant) and isinstance(node.value, float):
+            found.append(f"float literal line {node.lineno}")
+        if isinstance(node, ast.Name) and node.id in {"float", "double"} and id(node) not in exempt:
+            found.append(f"name {node.id} line {node.lineno}")
+        if isinstance(node, ast.Attribute) and node.attr in {"linalg", "float64", "float32",
+                                                             "double", "lstsq"}:
+            found.append(f".{node.attr} line {node.lineno}")
+    return found
+
+
+MUTANTS = ["y = float(1)", "y = 1.0", "y = x.astype(float)", "y = np.zeros(3, dtype=float)",
+           "from numpy.linalg import solve", "import numpy.linalg", "from numpy import linalg",
+           "y = double(1)", "import scipy"]
+mut_ok = all(float_scan(m) for m in MUTANTS) and not float_scan("ok = isinstance(x, float)")
+bad = float_scan(open(os.path.abspath(__file__)).read())
+control("Exactness import scan", not bad and mut_ok, findings=bad,
+        mutation_self_test="all mutants flagged; isinstance type argument exempt" if mut_ok else "FAILED")
 
 # K1: bijectivity. Local inverse on all local configurations (every ring), and
 # exhaustive on the n=5 ring (as in check_native_contextuality.py).
@@ -959,6 +982,21 @@ for lay in layouts_N():
                              and len(np.unique(lab * 16 + cAB)) == 16)
         if not res["subalgebra"]:
             rec["step3"] = step3(parts, res["J_blocks"], res["dimV"])
+            # recorded beside the digested step-3 output (not part of it)
+            rec["step3"]["T3_local_limit"] = T3_LIMIT
+            rec["step3"]["pom_masks_before_pair_cap"] = sum(2 ** (int(p.max()) + 1) for _, p in parts)
+            rec["step3"]["max_classes_per_procedure"] = max(int(p.max()) + 1 for _, p in parts)
+            wt = res.get("product_witness")
+            if wt:
+                recw = []
+                for wd, k in zip(wt["procedures"], wt["classes"]):
+                    v = int(np.unique(recs[tuple(wd)][rep])[k])
+                    reads = []
+                    for _ in range(t):
+                        reads.append(((v % 16) >> 2, v % 4))
+                        v //= 16
+                    recw.append({"word": list(wd), "reads": [list(x) for x in reversed(reads)]})
+                rec["product_witness_records"] = recw
     LAY.append(rec)
     print(f"  n={n} Sigma={S} t_R={t}: |X|={rec['X_size']} |J|={rec['J_blocks']} "
           f"dim V={rec['dimV']} subalgebra={rec['subalgebra']} [{elapsed()}s]")
@@ -969,6 +1007,12 @@ control("K3 prediction reproduced", k3,
 
 resA = subalgebra_test(recsA)[0]
 OUT["classA_n7_Sigma4"] = dict(X_size=sizeA, settings=256, **resA)
+recsA16 = {k: v for k, v in recsA.items() if k[0] & 0b00110011 == 0}   # previous values 0
+check(len(recsA16) == 16, "class A: 16 settings with previous values 0")
+resA16 = subalgebra_test(recsA16)[0]
+OUT["classA16_n7_Sigma4"] = dict(X_size=sizeA, settings=16, **resA16)
+print(f"  class A (16 settings) n=7 Sigma=4: |J|={resA16['J_blocks']} dim V={resA16['dimV']} "
+      f"subalgebra={resA16['subalgebra']}")
 print(f"  class A n=7 Sigma=4: |J|={resA['J_blocks']} dim V={resA['dimV']} "
       f"subalgebra={resA['subalgebra']}")
 OUT["layouts"] = LAY
@@ -990,9 +1034,10 @@ for r in LAY:
         if s3["T3"] == "embeddable":
             status[lay_name(r)] = "embeddable"
         elif s3["T3"] == "not run locally":
-            status[lay_name(r)] = "step 3 not completed locally"
+            status[lay_name(r)] = ("step 3 not executable under the frozen step-3 code at "
+                                   f"n={r['n']}, Sigma={r['Sigma']}")
         elif s3.get("pom_witness"):
-            status[lay_name(r)] = "step 3 not completed locally (selection-list recomputation)"
+            status[lay_name(r)] = "step 3 incomplete (selection-list recomputation)"
         else:
             status[lay_name(r)] = f"not embeddable; {s3['pom']}"
 if RED:
@@ -1002,8 +1047,7 @@ elif all(v in ("subalgebra", "embeddable") for v in status.values()):
 elif any(v.startswith("not embeddable") for v in status.values()):
     outcome = "Partial"
 else:
-    outcome = "none: step 3 not completed locally at " + ", ".join(
-        k for k, v in status.items() if v.startswith("step 3 not completed locally"))
+    outcome = "none: " + "; ".join(v for v in status.values() if v.startswith("step 3"))
 OUT["layout_status"] = status
 OUT["outcome"] = outcome
 t1lay = [r for r in LAY if r["t_R"] == 1]
@@ -1106,8 +1150,8 @@ def render_note(J):
           f"K6: the four-point toy has $\\dim V={k6.get('toy_dimV')}$, $|J|={k6.get('toy_J')}$, "
           f"T3 {k6.get('toy_T3')} (Farkas dual verified in $\\mathbb Q$), POM optimum "
           f"{k6.get('toy_pom_best')} with E over {k6.get('toy_pom_pairs')} ordered test pairs; "
-          f"qubit reference {k6.get('qubit')}. K8 (Lemmas J and T): statements accepted at plan "
-          "review; the result review re-checks them against the checker.", "",
+          f"qubit reference {k6.get('qubit')}. K8 is not exercised: no verdict in this note depends "
+          "on Lemma J or Lemma T.", "",
           "## Step 2: $V$ at $t_R$", "",
           "| $n$ | $\\Sigma$ | $t_R$ | $|X|$ | $|J|$ | $\\dim V$ | subalgebra |",
           "|---|---|---|---|---|---|---|"]
@@ -1118,15 +1162,21 @@ def render_note(J):
           f"alone at $n=7$, $\\Sigma=4$ (256 tick-0 settings of the whole $R$ configuration, no "
           f"later write, record $R$'s configuration at $t=2$): $|J|={A['J_blocks']}$, "
           f"$\\dim V={A['dimV']}$, {'a' if A['subalgebra'] else 'not a'} subalgebra. "
-          "Reported only, as the plan specifies."]
+          "Reported only, as the plan specifies. With the 16 settings whose previous values "
+          f"are 0: $|J|={J['classA16_n7_Sigma4']['J_blocks']}$, "
+          f"$\\dim V={J['classA16_n7_Sigma4']['dimV']}$, "
+          f"{'a' if J['classA16_n7_Sigma4']['subalgebra'] else 'not a'} subalgebra (reported only)."]
     for r in L:
         if not r["subalgebra"]:
-            wt = r.get("product_witness") or {}
+            pr = r.get("product_witness_records") or []
+            desc = " and ".join(
+                f"word ({','.join(map(str, q['word']))}) with reads "
+                + ",".join(f"({a},{b})" for a, b in q["reads"]) for q in pr)
             w.append("")
-            w.append(f"At $n={r['n']}$, $\\Sigma={r['Sigma']}$ the product of record classes "
-                     f"{wt.get('classes')} of the write words {wt.get('procedures')} (letters "
-                     "$4w_0+w_1$, one per tick) lies outside $V$, so $V$ is not closed under "
-                     "pointwise product.")
+            w.append(f"At $n={r['n']}$, $\\Sigma={r['Sigma']}$ the product of the record classes "
+                     f"{desc} lies outside $V$ (letter = 4·(write at site 0) + (write at site 1), "
+                     "one letter per tick; reads are the currents at sites 0 and 1 at ticks "
+                     "1, 2), so $V$ is not closed under pointwise product.")
     s3 = [r for r in L if "step3" in r]
     w += ["", "## Step 3", ""]
     if not s3:
@@ -1137,10 +1187,16 @@ def render_note(J):
         line = (f"$n={r['n']}$, $\\Sigma={r['Sigma']}$: $d=\\dim V={x['d']}$, {x['states']} "
                 f"distinct point masses, {x['effects']} distinct effects; T3 {x['T3']}")
         if x["T3"] == "not run locally":
-            line += (f". The exact local T3 enumerates $(d-1)$-subsets of constraints for the "
-                     f"cone extreme rays; here about 10^{len(str(x['subset_count'])) - 1} subsets against the frozen "
-                     f"local limit {T3_LIMIT}. Per the plan's proportionality clause, step 3 "
-                     "moves to CI under its own authorization; no POM pair was examined.")
+            mk = x["pom_masks_before_pair_cap"]
+            line += (f". The exact T3 enumerates $(d-1)$-subsets of constraints for the cone "
+                     f"extreme rays; here about 10^{len(str(x['subset_count'])) - 1} subsets "
+                     f"against the digested limit {x['T3_local_limit']}. The frozen step-3 code "
+                     "cannot complete on any host: its T3 size guard is part of the digested "
+                     "code, and its POM stage enumerates every deterministic binary test (about "
+                     f"{str(mk)[0]}.{str(mk)[1]}×10^{len(str(mk)) - 1}, with up to "
+                     f"{x['max_classes_per_procedure']} classes per procedure) before the pair "
+                     "cap applies. Completing step 3 needs an owner-approved amendment of the "
+                     "step-3 method. No POM pair was examined.")
         else:
             line += (f"; POM pairs examined {x.get('pom_pairs_examined')} of cap {POM_CAP}, best "
                      f"{x.get('pom_best')}, result: {x.get('pom')}.")
@@ -1162,10 +1218,14 @@ def render_note(J):
 
 
 OUT["deviations"] = [
-    "Run 1 (same K7 digest) exited 2: the exactness import scan flagged its own type test "
-    "isinstance(node.value, float) as a float() call, so that run's verdict is void. The scan "
-    "was corrected to flag float() calls only; no layout, readout, rule, preparation, cap or "
-    "K7-digested source changed. Run 1's step-2 values equal this run's.",
+    "Run 1 (same K7 digest) exited 2 and its verdict is void: the exactness import scan, whose "
+    "predicate flagged every name float, flagged its own type test isinstance(node.value, "
+    "float). The scan now flags every name float or double except the type argument of "
+    "isinstance, float literals, forbidden solver imports, numpy.linalg in import and "
+    "import-from, and the attributes linalg, float64, float32, double and lstsq; a mutation "
+    "self-test confirms it flags float(1), 1.0, .astype(float), dtype=float and from "
+    "numpy.linalg import solve. No layout, readout, rule, preparation, cap or K7-digested "
+    "source changed; run 1's step-2 values equal this run's.",
     "Class A at n=7, Sigma=4 takes the whole R configuration (previous and current values) as "
     "the tick-0 setting, per plan 01's class-A definition, and is reported only (step 2).",
     "dim V is computed by a certified exact rank (modular lower bound, exactly verified integer "
@@ -1183,4 +1243,4 @@ if FAIL:
     sys.exit(1)
 if RED:
     sys.exit(2)
-sys.exit(3 if outcome.startswith("none: step 3") else 0)
+sys.exit(3 if outcome.startswith("none: step 3") else 0)  # step-3 gap: exit 3
