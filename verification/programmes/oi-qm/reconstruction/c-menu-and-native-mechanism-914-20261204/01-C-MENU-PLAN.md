@@ -1,6 +1,6 @@
 # C-MENU: the procedures an embedded subsystem realizes under the native dynamics
 
-Bounded paper plan under #914. Owner `amaybaum`, coordinating Claude session, received 2026-12-04, recorded at #914 comment 7422433149: "Prepare a bounded paper investigation into deriving the operational capabilities of embedded observers from existing dynamics and ordinary physical interactions." "Neither its necessity nor its sufficiency has been established." "Introduce no new foundational premises or manuscript changes." "Scientific execution requires separate approval."
+Bounded paper plan under #914. Owner `amaybaum`, coordinating Claude session, received by 2026-12-04 19:49 UTC, recorded at #914 comment 7422433149: "Prepare a bounded paper investigation into deriving the operational capabilities of embedded observers from existing dynamics and ordinary physical interactions." "Neither its necessity nor its sufficiency has been established." "Introduce no new foundational premises or manuscript changes." "Scientific execution requires separate approval."
 
 **Goal link (§A.47).** #914, missing condition C-MENU, the highest immediate scientific priority ("Give C-MENU the highest immediate scientific priority.", same instruction). It decides which procedures the model class realizes and whether their quotient is classical-sufficient per access class; not the Born law, composition or sourcing.
 
