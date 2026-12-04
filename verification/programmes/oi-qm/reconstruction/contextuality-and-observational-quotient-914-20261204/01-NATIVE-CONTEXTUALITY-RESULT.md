@@ -1,10 +1,10 @@
 # The preregistered native layouts fail their reference control, so the parity-oblivious test returns no verdict
 
-Paper execution of the accepted [plan](01-NATIVE-CONTEXTUALITY-PLAN.md) (blob `9d9c86b3`) under #914, as approved by the owner on 2026-12-04 (relayed to this execution): "Approve execution of the independently accepted native contextuality plan at cd23cf77, plan blob 9d9c86b3. Report both the preparation-noncontextual and quantum benchmarks. Retain exact operational-equivalence tests for every deadline." Goal link: the research target of §A.29, as stated in the plan. Physical measurement sourcing remains **NOT PASSED**.
+Paper execution of the accepted [plan](01-NATIVE-CONTEXTUALITY-PLAN.md) (blob `9d9c86b3`) under #914, as approved by owner `amaybaum` in the coordinating Claude session, received by 2026-12-04 17:00 UTC and recorded at [#914 c.7418317260](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7418317260): "Approve execution of the independently accepted native contextuality plan at cd23cf77, plan blob 9d9c86b3. Report both the preparation-noncontextual and quantum benchmarks. Retain exact operational-equivalence tests for every deadline." Goal link: the research target of §A.29, as stated in the plan. Physical measurement sourcing remains **NOT PASSED**.
 
 ## Outcome
 
-Three preregistered controls are red. The classical positive control (K4) gives $S_{\max}=1/2$ for the reference encoding at $t_R$ in both arms, not $3/4$. The native countercontrol (K6) is red in arm L: no receiver procedure recovers the label parity from the label cells at any deadline $t\le8$. The plan voids the verdict when a control is red and stops when a countercontrol is red, without revising the layout. No verdict is given, and the owner's three-outcome classification is not applied. The per-deadline table below is reported as computed.
+Three preregistered controls are red. The classical positive control (K4) gives $S_{\max}=1/2$ for the reference encoding at $t_R$ in both arms, not $3/4$. The native countercontrol (K6) is red in arm L: no receiver procedure recovers the label parity from the label cells at any deadline. The plan voids the verdict when a control is red and stops when a countercontrol is red, without revising the layout. No verdict is given, and the plan's decision rule is not applied. The per-deadline table below is reported as computed.
 
 ## Execution
 
@@ -58,7 +58,7 @@ Where E fails, the distinguishing procedure is an open-loop write word with a re
 | K5 quantum reference | green: $\cos^2(\pi/8)$ and $3/4$, exact |
 | K6 tap fixture | green: separation $1/2$ |
 | K6 native, arm N | green: label parity first recoverable at $t=4$; optimal guess $4251/8192$ with a label-independent carrier law |
-| K6 native, arm L | **red**: label never enters a record law for $t\le8$ |
+| K6 native, arm L | **red**: label never enters a record law at any deadline |
 | K7 digest first | green; digest above |
 | K8 written proofs | Lemma Q and Q′ written above; non-author review not yet done |
 
@@ -66,7 +66,7 @@ Where E fails, the distinguishing procedure is an open-loop write word with a re
 
 **Why K6 is red in arm L.** The linear map $x_0\mapsto\lambda_t$ has rank 8 at $t=6$ and $t=7$, so its row space is invariant under the update from $t=6$ on. The law of $\lambda_t$ does not depend on $u_0,v_0$ at $t\le8$, and therefore at no deadline. With a label-independent carrier law, E holds at every $t$.
 
-**Why K4 is red in arm N.** At $t\le1$ the record carries only $g=\lfloor(c_1+c_4+1)/2\rfloor$. The reference fixes the previous values $p_1$ or $p_4$, which reach site 0 only at $t=2$, past $t_R$. The plan's statement that reading both carriers attains $3/4$ does not hold on either layout at $t_R$.
+**Why K4 is red in arm N.** At $t\le1$ the record carries only $g=\lfloor(c_1+c_4+1)/2\rfloor$. The reference fixes the previous values $p_1$ or $p_4$, which reach site 0 only at $t=2$, past $t_R$. Since $g$ is symmetric in $c_1,c_4$, under any assignment of the four carrier bits the reference scores at most $9/16$, and no listed encoding exceeds $9/16$ at $t_R$. The plan's statement that reading both carriers attains $3/4$ does not hold on either layout at $t_R$.
 
 ## Computed facts without a verdict
 
