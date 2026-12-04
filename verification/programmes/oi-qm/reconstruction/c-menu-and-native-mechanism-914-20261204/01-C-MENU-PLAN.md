@@ -16,7 +16,7 @@ Observational incompleteness alone, classical hidden memory, reversibility, symm
 
 ## Model class (fixed in advance)
 
-Arm L: Main's $\mathbb F_2$ update (`M` line 298; ledger (xiii)), linear under A5 (`M` line 370), on one control ring $n=8$. Arm N: the one-dimensional rounded rule $(p_x,c_x)\mapsto(c_x,\ (\lfloor(c_{x-1}+c_{x+1}+1)/2\rfloor-p_x)\bmod 4)$, as defined and checked for bijectivity in `Q/check_native_contextuality.py` lines 356–357 (its receiver reduction is `Q/01-NATIVE-CONTEXTUALITY-RESULT.md` line 19), on rings $n=5,6,7$. It is a candidate rule outside Main's ledger, not the update Main posits (`M` line 298). An arm N result covers that rule only. $O$ is a contiguous block of one or two sites, $\Sigma$ one site outside $O$, horizons $t\le n$. Plan choice: one-dimensional rings, not the simple-cubic graph of (x), which exceeds §A.40 scale at $q=4$.
+Arm L: Main's $\mathbb F_2$ update (`M` line 298; ledger (xiii)), linear under A5 (`M` line 370), on one control ring $n=8$. Arm N: the one-dimensional rounded rule $(p_x,c_x)\mapsto(c_x,\ (\lfloor(c_{x-1}+c_{x+1}+1)/2\rfloor-p_x)\bmod 4)$, as defined in `Q/check_native_contextuality.py` lines 356–357, with bijectivity on all $4^{10}$ ring states confirmed at `Q/01-NATIVE-CONTEXTUALITY-RESULT.md` line 19, which also gives its receiver reduction, on rings $n=5,6,7$. It is a candidate rule outside Main's ledger, not the update Main posits (`M` line 298). An arm N result covers that rule only. $O$ is a contiguous block of one or two sites, $\Sigma$ one site outside $O$, horizons $t\le n$. Plan choice: one-dimensional rings, not the simple-cubic graph of (x), which exceeds §A.40 scale at $q=4$.
 
 ## Definitions and access classes
 
