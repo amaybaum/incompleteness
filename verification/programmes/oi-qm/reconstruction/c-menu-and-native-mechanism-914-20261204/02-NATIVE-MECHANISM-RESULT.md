@@ -66,7 +66,7 @@ At $n=7$, $\Sigma=4$ the product of the record classes word (0,0) with reads (0,
 
 ## Step 3
 
-$n=7$, $\Sigma=4$: $d=\dim V=361$, 1024 distinct point masses, 1225 distinct effects; T3 not run locally. The exact T3 enumerates $(d-1)$-subsets of constraints for the cone extreme rays; here about 10^320 subsets against the digested limit 200000. The frozen step-3 code cannot complete on any host: its T3 size guard is part of the digested code, and its POM stage enumerates every deterministic binary test (about 9.6×10^24, with up to 81 classes per procedure) before the pair cap applies. Completing step 3 needs an owner-approved amendment of the step-3 method. No POM pair was examined.
+$n=7$, $\Sigma=4$: $d=\dim V=361$, 1024 distinct point masses, 1225 distinct effects; T3 not run locally. The exact T3 enumerates $(d-1)$-subsets of constraints for the cone extreme rays; here about 10^320 subsets against the digested limit 200000. The frozen step-3 code cannot complete on any host: its T3 size guard is part of the digested code, and its POM stage iterates about 9.7×10^24 test masks (up to 81 classes per procedure) before the pair cap applies. Completing step 3 needs an owner-approved amendment of the step-3 method. No POM pair was examined.
 
 ## Deviations from the plan
 

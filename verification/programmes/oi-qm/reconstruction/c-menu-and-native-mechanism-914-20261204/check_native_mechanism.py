@@ -1078,6 +1078,18 @@ def jsonable(o):
     return o
 
 
+
+def _sci2(n):
+    """Integer n as 'a.b×10^e', rounded half up to two significant figures (exact)."""
+    e = len(str(n)) - 1
+    q, r = divmod(n * 10, 10 ** e)  # q has two digits: leading digit and first decimal (truncated)
+    if 2 * r >= 10 ** e:
+        q += 1
+    if q >= 100:
+        q //= 10
+        e += 1
+    return f"{q // 10}.{q % 10}×10^{e}"
+
 def render_note(J):
     """The result note, generated from the JSON record alone."""
     C, L, A = J["controls"], J["layouts"], J["classA_n7_Sigma4"]
@@ -1192,8 +1204,8 @@ def render_note(J):
                      f"extreme rays; here about 10^{len(str(x['subset_count'])) - 1} subsets "
                      f"against the digested limit {x['T3_local_limit']}. The frozen step-3 code "
                      "cannot complete on any host: its T3 size guard is part of the digested "
-                     "code, and its POM stage enumerates every deterministic binary test (about "
-                     f"{str(mk)[0]}.{str(mk)[1]}×10^{len(str(mk)) - 1}, with up to "
+                     "code, and its POM stage iterates about "
+                     f"{_sci2(mk)} test masks (up to "
                      f"{x['max_classes_per_procedure']} classes per procedure) before the pair "
                      "cap applies. Completing step 3 needs an owner-approved amendment of the "
                      "step-3 method. No POM pair was examined.")
