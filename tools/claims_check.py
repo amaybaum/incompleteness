@@ -126,6 +126,18 @@ EXEMPTIONS = [
      "reviewed E3-VOL record (#1661); reports the additive normalization of the "
      "de Sitter static-patch entropy in Chandrasekaran-Longo-Penington-Witten, "
      "not GR's T_Q (owner decision, #914 comment 7431835012, item 4)"),
+    ("verification/programmes/gravity/g3-scope-873-20261130/PLAN.md",
+     "entropy is defined up to a state-independent constant",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "reviewed G3-SCOPE record (#1663); states the additive normalization of the "
+     "renormalized entropy (Main:722), not GR's T_Q (owner decision, #914 "
+     "comment 7431835012, item 4)"),
+    ("verification/programmes/gravity/g3-scope-873-20261130/REPORT.md",
+     "defined up to a state-independent additive constant",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "reviewed G3-SCOPE record (#1663); states the additive normalization of the "
+     "renormalized entropy (Main:722), not GR's T_Q (owner decision, #914 "
+     "comment 7431835012, item 4)"),
 ]
 _RULES = {why: rx for rx, why in CLAIMS + OI_CLAIMS}
 for _path, _phrase, _rule, _reason in EXEMPTIONS:
