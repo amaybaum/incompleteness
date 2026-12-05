@@ -32,15 +32,22 @@ This executes [PLAN.md](PLAN.md) at `8ca56766d4bf913ca81d12a388c6f42f24f0b69b`. 
 
 | Node | Verdict | Layer |
 |---|---|---|
-| N1 | Survives natively, conditional on D1, in HA's sense (carrier's tick-0 state, separate reader $R_V$), through selection on current-slice records; $M$ holds $u_m(-1)$ in its current slot for one tick only (PAD, SS-2 reproduced). On the decision row (present state, single observer) the same records give isotropic $K_\Sigma(1)$ (Lemma W3). | [A] |
-| N2 | Identities (a)–(c) proved. Per class: single site, $q\in\{2,3\}$: isotropic for every $T$, both rows, arithmetic; single site, $q\ge5$: non-isotropic for some $T$; adjacent pair, $q\ne5$: non-isotropic for some $T$; enclosing observer, $\Sigma$ one cell: non-isotropic for some $T$ at every $q$ (bracket $-1$ over $\mathbb Z$); any $O$, $T$ within three consecutive ticks: isotropic, resting on declared current-slice access. | [A] |
-| N3 | Conditioning branch only. Both-slice read of $O\cup M$ at $t_k$ after one current-slice herald tick: conjugate pair exhibited (rests on declared both-slice access; does not count for (I1)). Current-slice read: open at a wall (E-1's question; not authorized). | [A] |
-| N4 | (i) $s$-free heralded route to a conjugate pair in $K_\Sigma(t_k)$ exhibited, conditional on D1. (ii) Linear heralds preserve the coset form and add exactly their functionals; nonlinear heralds leave it. (iii) Prices by PREP-R. | [A], [C] |
-| N5 | Native C9: $D_1=V_1=1$ for the carrier's present state with always-on contact, no SA-1(a′), E-iso or supplied meter; conditional on D1 (heralds) or on a history convention (chosen). | [A] |
-| N6 | "Arithmetic or declared only" (K4 green). | [A] |
+| N1 | Survives natively, conditional on D1, in HA's sense (carrier's tick-0 state, separate reader $R_V$), through selection on current-slice records; $M$ holds $u_m(-1)$ in its current slot for one tick only (PAD, SS-2 reproduced). On the decision row (present state, single observer) the same records give isotropic $K_\Sigma(1)$ (Lemma AW-7). | [A] |
+| N2 | Identities (a)–(c) proved. Per class: single site, $q\in\{2,3\}$: isotropic for every $T$, both rows, arithmetic; single site, $q\ge5$: non-isotropic for some $T$; adjacent pair, $q\ne5$: non-isotropic for some $T$; enclosing observer, $\Sigma$ one cell: non-isotropic for some $T$ at every $q$ (bracket $-1$ over $\mathbb Z$). Lemma AW-7: records spanning at most three consecutive current values give isotropic $K_\Sigma(t_k)$; it restricts $T$, and the same classes are non-isotropic once records span four (Instance C). | [A] |
+| N3 | Conditioning branch only. Both-slice read of $O\cup M$ at $t_k$ after one current-slice herald tick: conjugate pair exhibited (rests on declared both-slice access; does not count for (I1)). Current-slice read, $\Sigma=\{n\}$: excluded on this layout ($K_\Sigma=\{0\}$), resting on the declared current-slice read. | [A] |
+| N4 | (i) $s$-free heralded route to a conjugate pair in $K_\Sigma(t_k)$ exhibited, conditional on D1. (ii) Linear heralds preserve the coset form and add exactly their functionals; some nonlinear heralds leave it. (iii) Prices by PREP-R. | [A], [C] |
+| N5 | Native C9, conditional on D1 (P2 heralds): $D_1=V_1=1$ for the carrier's present state with always-on contact, no SA-1(a′), E-iso or supplied meter. Under a history convention instead, C9 holds but rests on that chosen item. | [A] |
+| N6 | "Arithmetic or declared only" under the per-class reading R1 (K4 green); "natural split" under the per-pattern reading (§7 verdict). | [A] |
 | N7, N8 | Not executed: the unit stops at §7's verdict (§8 stop rule). Slice access and R-2R stay open. | — |
 
-**§7 verdict.** (I1) is met through $s$-free heralding (N4): at $q=2$ (native, conditional on D1) and at every odd prime, conditional on the chosen group $\mathbb Z_q$ and on D1; $q=3$ and $q=5$ were examined explicitly, and the exhibited pair has bracket $-1$ over $\mathbb Z$. It is not met through physical retention without conditioning (N1, N3). (I2) is met: N6 returns "arithmetic or declared only". **The investigation stops and reports:** some native apparatus on the simple-cubic class acquires incompatible carrier information, for §5's access modes and carrier class, at $q=2$ and, conditional on the chosen group, at the odd primes examined; the acquisition is by selection on the apparatus's own current-slice records at three earlier ticks (P2, conditional on D1), which is conditioning (supplied knowledge), not physically acquired memory; the ledger does not force the restriction there; a restriction would be a new premise, judged under §A.29 and not proposed. This does not claim that every observer acquires incompatible information. No further layouts, graphs, coefficients, value groups, rule variants or apparatus models are searched.
+**§7 verdict.** (I1) is met through $s$-free heralding (N4): at $q=2$ (native, conditional on D1) and at every odd prime, conditional on the chosen group $\mathbb Z_q$ and on D1; $q=3$ and $q=5$ were examined explicitly, and the exhibited pair has bracket $-1$ over $\mathbb Z$. It is not met through physical retention:
+- with memory and no conditioning ($s$ unknown), $K_\Sigma(t_k)=\{0\}$ for every $\Sigma$ disjoint from $O\cup M$, by support alone ($K$ consists of functionals of $O\cup M$ at the single tick $t_k$); this is the purely physical memory case;
+- every non-isotropic native case found (Instances P and C, N4(i), N5) rests on P2 selection on records, which is supplied knowledge, not physically acquired memory;
+- the conditioned memory case with current-slice read is excluded for $\Sigma=\{n\}$ on the stated layout (N3); it is not open.
+
+(I2) is met under reading R1: each case is a class (region, $\Sigma$, $q$, access) quantified over $T$, as N2's per-class rule states ("isotropic for every $T$" … "non-isotropic for some $T$"), as §7's favourable alternative states ("every native retention, memory and herald pattern on a stated class with a structural proof"), and with N3 limited by "N3 evaluates that conditioning branch only". Under R1, N6 returns "arithmetic or declared only". Under the per-pattern reading, in which each N6 pattern with its $T$ is a case, Lemma AW-7 gives a native structurally isotropic case (nonzero, under every slice access), so N6 would return "natural split" and §7 "open". Which reading the plan intends is a question for the owner; the stop below is rendered under R1.
+
+**Conditional on D1, the investigation stops and reports:** some native apparatus on the simple-cubic class acquires incompatible carrier information, for §5's access modes and carrier class, at $q=2$ and, conditional on the chosen group, at the odd primes examined; the acquisition is by selection on the apparatus's own current-slice records at three earlier ticks (P2), which is conditioning (supplied knowledge), not physically acquired memory; the ledger does not force the restriction there; a restriction would be a new premise, judged under §A.29 and not proposed. This does not claim that every observer acquires incompatible information. No further layouts, graphs, coefficients, value groups, rule variants or apparatus models are searched under this plan.
 
 ***
 
@@ -82,7 +89,7 @@ by the backward recursion $u(t-1)=Lu(t)-u(t+1)$ with $w_0=c_o$, $w_1=p_o$. $K$ i
 | Row | N1 |
 |---|---|
 | Definiteness | not decided |
-| Present ($K_\Sigma(1)$, single observer) | isotropic for every $\Sigma$ disjoint from $O$, on current-slice and on HA's both-slice access (both reduce to ticks $-1..1$; Lemma W3) |
+| Present ($K_\Sigma(1)$, single observer) | isotropic for every $\Sigma$ disjoint from $O$, on current-slice and on HA's both-slice access (both reduce to current values at ticks $-1..1$; Lemma AW-7) |
 | Past ($\tau=0$) | non-isotropic across $O$ and $R_V$ (HA's $D=V=1$) |
 | Preparation | $g_M$ and the tick-0 values by selection; cost $\le$ (number of selected values)$\,\log_2q$ |
 | Quantum uncertainty | not decided |
@@ -101,9 +108,9 @@ Simple cubic: $p_0=1,p_2=5,p_4=73,p_6=1445$, odd $p_k=0$; $\beta(3,2)=6$, $\beta
 
 **Proposition S (single site, $q\mid6$) [A].** On $\mathbb Z^3$, on any region invariant under the point reflection through $o$ and the cyclic permutation of the axes about $o$, or containing $B_{\lfloor k/2\rfloor}(o)$ as an induced subgraph for the walks used: $W_n\equiv0\pmod 6$ for $n\ge1$. *Proof.* Step negation is a fixed-point-free involution on closed walks from $o$ (a step is never its own negative); the cyclic axis permutation generates a free $\mathbb Z_3$-action (no step is fixed). Hence $p_k=c_{k,0}+\sum_{j\ge1}c_{k,j}W_j\equiv U_k(0)$ mod 2 and mod 3, the values of an isolated vertex, for which every $E$-part vanishes; the bracket formula is a polynomial in the $p$'s, so $\beta\equiv0$. $\square$ *Consequences.* For $q\in\{2,3\}$ the single-site $K_\Sigma(t_k)$ is isotropic for every $T$, every $\Sigma$ and either slice access (both slots at $t$ are current values at $t-1,t$); the past row likewise (future offsets give the same polynomial form); PUR's two-time criterion $p_{t-1}^2-p_{t-2}p_t\equiv1$ holds at every $t$ and PUR-FH at every $t$. Over $\mathbb Z$ and for $q\ge5$, $\beta(3,2)=6\ne0$: **arithmetic**.
 
-**Lemma W3 (three ticks) [A].** For any $O$, any symmetric $L$, records at ticks in $[t_k-2,t_k]$, and $\Sigma\cap O=\emptyset$: $K_\Sigma(t_k)\subseteq\mathrm{span}\{p_x:x\in\Sigma\}$, isotropic over $\mathbb Z$. *Proof.* The $c$-parts of $w_0,w_1,w_2=(Le_o|-e_o)$ lie on $O$. $\square$ It rests on the declared current-slice access: both-slice reads at the same ticks reach $t_k-3$ (Instance C).
+**Lemma AW-7 (three consecutive current values) [A].** For any $O$, any symmetric $L$, records that are current values at ticks in $[t_k-2,t_k]$, and $\Sigma\cap O=\emptyset$: $K_\Sigma(t_k)\subseteq\mathrm{span}\{p_x:x\in\Sigma\}$, isotropic over $\mathbb Z$. *Proof.* The $c$-parts of $w_0,w_1,w_2=(Le_o|-e_o)$ lie on $O$. $\square$ Both-slice reads at $\{t_k-1,t_k\}$ give current values at $t_k-2..t_k$, so the lemma holds under every slice access, and $K_\Sigma(t_k)$ is nonzero in general (dimension 2 for $O=\{o,o'\}$ adjacent). It is a bound on the span of $T$, not a slice-access restriction: the classes it covers become non-isotropic once records span four consecutive current values (Instances P, C).
 
-**Instance P (adjacent pair) [A].** $O=\{o,o'\}$ adjacent, $\Sigma$ = sites of $E$ within distance 2 of $o$, records at $t_k-3..t_k$. $a=w_2^{(o)}+w_0^{(o)}-w_1^{(o')}=\sum_{l\sim o,l\ne o'}p_l$ and $b=w_3^{(o)}-5w_1^{(o)}+w_0^{(o')}=\big(\textstyle\sum_{|j-o|=2}(L^2)_{oj}p_j\,\big|\,-\sum_{l\sim o,l\ne o'}c_l\big)$ lie in $K_\Sigma(t_k)$ ($(L^2)_{oo'}=0$, no triangles); $\omega(a,b)=-5$. Non-isotropic at $q=2,3$ and every $q\ne5$ (at $q=5$ this $T$ gives $N=L_{OE}L_{OE}^{\mathsf T}\equiv0$, PUR's $t=2$ criterion reversed in time; arithmetic).
+**Instance P (adjacent pair) [A].** $O=\{o,o'\}$ adjacent, $\Sigma$ = sites of $E$ within distance 2 of $o$, records at $t_k-3..t_k$. $a=w_2^{(o)}+w_0^{(o)}-w_1^{(o')}=\sum_{l\sim o,l\ne o'}p_l$ and $b=w_3^{(o)}-5w_1^{(o)}+w_0^{(o')}=\big(\textstyle\sum_{|j-o|=2}(L^2)_{oj}p_j\,\big|\,-\sum_{l\sim o,l\ne o'}c_l\big)$ lie in $K_\Sigma(t_k)$ ($(L^2)_{oo'}=0$, no triangles); $\omega(a,b)=-5$. Non-isotropic at $q=2,3$ and every $q\ne5$. At $q=5$ and this $T$: $N=L_{OE}L_{OE}^{\mathsf T}=5I\equiv0$ (no common $E$-neighbours), and the brackets of the $a$'s and $b$'s are $0$, $-N$ and $\pm[L_{OO},N]$, all $\equiv0$: isotropic at this $T$, arithmetic ($-5$ over $\mathbb Z$); other $T$ at $q=5$ unchecked.
 
 **Instance C (enclosing observer) [A].** $\Sigma=\{n\}$, $o\in N(n)$, $O=N(n)\cup N(o)\setminus\{n\}$ (11 sites; or $B_2(n)\setminus\{n\}$). Current-slice records: $o$ at $t_k-3..t_k$, $N(o)\setminus n$ at $t_k-2,t_k-1$, $N(n)$ at $t_k-1$. All neighbours of $o$ other than $n$ lie in $O$, so
 $u_n(t_k-1)=u_o(t_k)+u_o(t_k-2)-\sum_{l\sim o,l\ne n}u_l(t_k-1)$, $u_n(t_k-2)=u_o(t_k-1)+u_o(t_k-3)-\sum_{l\sim o,l\ne n}u_l(t_k-2)$, $u_n(t_k)=\sum_{l\sim n}u_l(t_k-1)-u_n(t_k-2)$.
@@ -111,7 +118,17 @@ So $c_x=p_n=u_n(t_k-1)$ and $c_z=c_n=u_n(t_k)$ lie in $K_\Sigma(t_k)$, $\omega(c
 
 *Pressure test (single-site isotropy, favourable).* Every neighbour kept in $E$, uniform; no decoupling; the proof is on $K_\Sigma$ directly ($K$ itself holds both slots of $o$ and is non-isotropic, S-L7). The isotropy fails for $q\ge5$, over $\mathbb Z$, and on adding one adjacent site at $q=2,3$ (Instance P).
 
-*Verdict per class (simple cubic).* Single site, $q\in\{2,3\}$: **isotropic for every $T$** (both rows; arithmetic). Single site, $q\ge5$: **non-isotropic for some $T$**. Adjacent pair, $q\ne5$: **non-isotropic for some $T$**. Enclosing observer, $\Sigma$ one cell: **non-isotropic for some $T$**, every $q$. Any $O$, $T\subseteq[t_k-2,t_k]$: isotropic, declared current-slice access. *Classical:* Instance C is HIR-U behaviour; the single-site class at $q\in\{2,3\}$ is EPI under retention, arithmetically.
+*Verdict per class (simple cubic).* Single site, $\Sigma$ = sites of $E$ within distance 2 of $o$, $q\in\{2,3\}$: **isotropic for every $T$** (both rows; arithmetic). Single site, same $\Sigma$, $q\ge5$: **non-isotropic for some $T$**. Adjacent pair, $q\ne5$: **non-isotropic for some $T$**. Enclosing observer, $\Sigma$ one cell: **non-isotropic for some $T$**, every $q$. Lemma AW-7 restricts $T$ and is not a class. *Note (single site, smaller $\Sigma$).* The $p$-coefficient of $w_s^{(o)}$ at each axial site $o\pm(s-1)e_i$ is $1$ (one shortest walk), and no $w_{s'}$ with $s'<s$ reaches distance $s-1$ in its $p$-part. So if $\Sigma$ contains no site $o\pm ke_i$ with $k\ge2$ (for instance $\Sigma\subseteq N(o)$), only $s\le2$ contributes and $\dim K_\Sigma\le1$ for every $T$ and every $q$: such classes are trivially structural. Examples: $\Sigma=\{n\}$, $n\sim o$, gives $K_\Sigma=\{0\}$; $\Sigma=N(o)$ gives $\mathrm{span}\{\sum_{l\sim o}p_l\}$. Proposition S's statement for every $\Sigma$ stands as a proposition.
+
+| Row | N2 |
+|---|---|
+| Definiteness | not decided |
+| Present | per class, as above |
+| Past | single site, $q\in\{2,3\}$: isotropic for every $T$ (Prop. S); Instance C: non-isotropic at $\tau=t_k-1$ (recorded only) |
+| Preparation | history convention (chosen) or P2 heralds (D1-forced), priced in N4 |
+| Quantum uncertainty | not decided |
+
+*Classical:* Instance C is HIR-U behaviour; the single-site class at $q\in\{2,3\}$ is EPI under retention, arithmetically.
 
 ## N3. Native memory: history versus direct (conditioning branch)
 
@@ -121,20 +138,20 @@ So $c_x=p_n=u_n(t_k-1)$ and $c_z=c_n=u_n(t_k)$ lie in $K_\Sigma(t_k)$, $\omega(c
 
 *Both-slice read.* $R=O\cup M=B_4(n)\setminus\{n\}$, selection on $R$'s current slice at $t_k-3$, read of both slots of $R$ at $t_k$. $w_3^{(o)}$, $o\in N(n)$: its $p$-part lies in $R$, its $c$-part is $-c_n$ plus $R$-terms, so $c_n\in K_\Sigma$; $w_3^{(j)}$, $j=n+2e_1$: $p$-coefficient $(L^2)_{jn}=1$ at $n$, all other terms in $R$, so $p_n\in K_\Sigma$. Conjugate pair exhibited; **rests on the declared both-slice read**; does not count for (I1).
 
-*Current-slice read.* $K=\mathrm{span}\{c_j(t_k),\,w_s^{(j)}:j\in R\}$; a member of $K_\Sigma$ needs $U_{s-1}\alpha$ supported on $\Sigma$ for $\alpha$ supported on $R$. By the extreme-point argument (for generic $\theta$ the $\theta$-maximal point of $\mathrm{supp}\,U_{s-1}\alpha$ carries the coefficient $\alpha_{x^*}\ne0$), $\Sigma$ must enclose $\mathrm{supp}\,\alpha$; whether a conjugate pair then arises on a stated layout is not decided on paper. **Wall: E-1's question; E-1 not authorized.**
+*Current-slice read, same $R$, $\Sigma=\{n\}$.* $K=\mathrm{span}\{c_j(t_k),\,w_3^{(j)}:j\in R\}$. An element is $\sum_jb_jw_3^{(j)}+\sum_j\gamma_jc_j$ with $b$ supported on $R$; its $p$-part is $U_2b$, which no $c_j$ can cancel. If $b\ne0$, for generic $\theta$ let $x^*$ be the $\theta$-maximal point of $\mathrm{supp}\,b$ and $e_\theta$ the signed axis maximizing $\theta$; the unique maximal 2-walk puts $x^*+2e_\theta$ in $\mathrm{supp}\,U_2b$ with coefficient $b_{x^*}\ne0$ (the $-I$ term does not reach it). Support on $\{n\}$ requires that point to be $n$ for $\theta$ near $+e_1$ and near $-e_1$, so $n-2e_1$ and $n+2e_1$ are both in $\mathrm{supp}\,b$ and $n-2e_1$ has maximal first coordinate there, a contradiction. So $b=0$, and the element lies on $R\not\ni n$: $K_\Sigma(t_k)=\{0\}$. The same argument holds for one selection tick at any offset $s\ge2$ ($U_{s-1}$ has leading walk coefficient 1).
 
-*Verdict.* **Open**, gap: one-tick conditioning with current-slice memory read on a stated layout. Pressure test: the both-slice exhibit rests on a declared access, not on decoupling, terminality or a value of $q$. *Classical:* the both-slice exhibit is HIR-U under declared access; nothing native is placed in EPI here.
+*Verdict.* **Excluded on this layout for $\Sigma=\{n\}$ ($K_\Sigma=\{0\}$), resting on the declared current-slice read**; with a declared both-slice read the pair is exhibited (above). Pressure test: the both-slice exhibit rests on a declared access, not on decoupling, terminality or a value of $q$. *Classical:* the both-slice exhibit is HIR-U under declared access; nothing native is placed in EPI here.
 
 | Row | N3 |
 |---|---|
-| Present | non-isotropic on declared both-slice read; open on current-slice read |
+| Present | non-isotropic on declared both-slice read; $\{0\}$ on current-slice read ($\Sigma=\{n\}$) |
 | Past | not evaluated |
 | Preparation | $R$'s tick-$(t_k-3)$ current slice by selection, $\le|R|\log_2q$ bits |
 | Definiteness; quantum uncertainty | not decided |
 
 ## N4. Preparation and heralds
 
-*Controls.* K1, K6 green. *(i)* With $s$ unknown, records at $T$ and selection on $O$'s earlier records as heralds, $K$ is the span of all record functionals and the conditioned law is uniform on a coset of its annihilator. Instances P and C with heralds at $t_k-3..t_k-1$ and the read at $t_k$ (ticks $0..2$ and $3$; within $h_0=2$): conjugate pair in $K_\Sigma(t_k)$. **Native route exhibited, conditional on D1** ($q$ odd also conditional on $\mathbb Z_q$). *(ii)* A linear herald (a linear function of $O$ or $M$ at a tick) intersects the coset with an affine hyperplane: the coset form is preserved and $K$ gains exactly that functional. A nonlinear herald leaves it: at $q=2$, conditioning two independent uniform bits on $x\vee y=1$ gives support $\{01,10,11\}$, not a coset. **Proved both ways.** *(iii)* PREP-R prices conditioning at $\log_2 1/\mu(E)=r\log_2q$, $r$ the rank of the selected functionals: Instance C $r\le18$; Instance P $r\le6$; N1's $g_M$ alone $\log_2q$. Class-A setting of $s$: D1-forced, $|s|\log_2q$; Theorem S's herald: chosen (H-AR, MP-0b or (V-ii-H), heralds, C-PM, (PT)) and determines the whole configuration (PUR §2.6(b)); visible past: H-PREP, open; separate memory: N3. Conditioning is not preparation (H-PREP open).
+*Controls.* K1, K6 green. *(i)* With $s$ unknown, records at $T$ and selection on $O$'s earlier records as heralds, $K$ is the span of all record functionals and the conditioned law is uniform on a coset of its annihilator. Instances P and C with heralds at $t_k-3..t_k-1$ and the read at $t_k$ (ticks $0..2$ and $3$; within $h_0=2$): conjugate pair in $K_\Sigma(t_k)$. **Native route exhibited, conditional on D1** ($q$ odd also conditional on $\mathbb Z_q$). *(ii)* A linear herald (a linear function of $O$ or $M$ at a tick) intersects the coset with an affine hyperplane: the coset form is preserved and $K$ gains exactly that functional. Some nonlinear heralds leave it: at $q=2$, conditioning two independent uniform bits on $x\vee y=1$ gives support $\{01,10,11\}$, not a coset; $x\wedge y=1$ is nonlinear and gives the coset $\{11\}$. **Linear: proved; nonlinear: counterexample only.** *(iii)* PREP-R prices conditioning at $\log_2 1/\mu(E)=r\log_2q$, $r$ the rank of the selected functionals: Instance C $r\le18$; Instance P $r\le6$; N1's $g_M$ alone $\log_2q$. Class-A setting of $s$: D1-forced, $|s|\log_2q$; Theorem S's herald: chosen (H-AR, MP-0b or (V-ii-H), heralds, C-PM, (PT)) and determines the whole configuration (PUR §2.6(b)); visible past: H-PREP, open; separate memory: N3. Conditioning is not preparation (H-PREP open).
 
 | Row | N4 |
 |---|---|
@@ -149,7 +166,15 @@ So $c_x=p_n=u_n(t_k-1)$ and $c_z=c_n=u_n(t_k)$ lie in $K_\Sigma(t_k)$, $\omega(c
 
 *Postdictions (K2) [A from O].* Under SA-1 with E-iso the four A1-law rows follow from H1 (record readable iff $g$ known; kick $k u_m$) as in HA line 88; A1-C C9 (registered record, then the kick through a fresh meter, sharp carrier) follows from the same identity. Both reproduced; green. K5 green: Spekkens toy bit, Z read records $z$ and shifts $x$ by a uniform $w$, X read records $x+w$ and shifts $z$ by a uniform $w'$, so $r_3=z+w'$ and $P(r_3=r_1)=1/q$; each known space is one-dimensional, isotropic.
 
-*Instance [A].* Instance C read as successive contacts: meter $o$, carrier $n$, always-on. The record of $u_n(t_k-1)$ in $o$ is readable because $g=-u_o(t_k-2)+\sum_{l\sim o,l\ne n}u_l(t_k-1)$ is fixed by $O$'s own records; the carrier's update $h$-form $u_n(t_k)=u_o(t_k-1)+\sum_{l\sim n,l\ne o}u_l(t_k-1)-u_n(t_k-2)$ contains the kick $u_o(t_k-1)$ and the earlier record. $g$- and $h$-type functionals both lie in $K$; $D_1=V_1=1$ for $n$'s present state. No SA-1(a′), E-iso or supplied fresh meter. **Native C9**, conditional on D1 (heralds) or on a history convention (chosen). K7 green: point reflection through $n$ fixes $(p_n,c_n)$ and the bracket; $o\leftrightarrow o'$ leaves Instance P's $-5$ unchanged; $c\leftrightarrow m$ exchanges record and kick in the one-tick identity (HA K6).
+*Instance [A].* Instance C read as successive contacts: meter $o$, carrier $n$, always-on. The record of $u_n(t_k-1)$ in $o$ is readable because $g=-u_o(t_k-2)+\sum_{l\sim o,l\ne n}u_l(t_k-1)$ is fixed by $O$'s own records; the carrier's update $h$-form $u_n(t_k)=u_o(t_k-1)+\sum_{l\sim n,l\ne o}u_l(t_k-1)-u_n(t_k-2)$ contains the kick $u_o(t_k-1)$ and the earlier record. $g$- and $h$-type functionals both lie in $K$; $D_1=V_1=1$ for $n$'s present state. No SA-1(a′), E-iso or supplied fresh meter. **Native C9, conditional on D1 (P2 heralds)**; under a history convention instead, C9 holds but rests on that chosen item. K7 green: point reflection about $o$ fixes each $w_s^{(o)}$ (Proposition S's involution), so the single-site brackets are invariant, as $\beta$'s dependence on the $p_k$ alone shows; point reflection through $n$ fixes $(p_n,c_n)$ and the bracket; $o\leftrightarrow o'$ leaves Instance P's $-5$ unchanged; $c\leftrightarrow m$ exchanges record and kick in the one-tick identity (HA K6).
+
+| Row | N5 |
+|---|---|
+| Definiteness | not decided |
+| Present | $D_1=V_1=1$: non-isotropic |
+| Past | $u_n(t_k-2)$, $u_n(t_k-1)$ known: non-isotropic at $\tau=t_k-1$ (recorded only) |
+| Preparation | no supplied meter or readiness; P2 heralds, $\le18\log_2q$ bits (PREP-R) |
+| Quantum uncertainty | not decided |
 
 *Classical.* After a read at $D_1=1$ the observer also knows the conjugate: preparation-and-verification that quantum theory excludes and HIR-U admits.
 
@@ -159,17 +184,17 @@ So $c_x=p_n=u_n(t_k-1)$ and $c_z=c_n=u_n(t_k)$ lie in $K_\Sigma(t_k)$, $\omega(c
 
 | Pattern | Verdict |
 |---|---|
-| any $T\subseteq[t_k-2,t_k]$; none; any $O$; disjoint $\Sigma$; any $q$ | isotropic, structural; rests on declared current-slice access (W3) |
-| any $T$; none; $\{o\}$; any $\Sigma\not\ni o$; $q\in\{2,3\}$ | isotropic, arithmetic (Prop. S) |
+| current values spanning $\le3$ consecutive ticks; none; any $O$; disjoint $\Sigma$; any $q$ | isotropic, structural, every slice access (AW-7); restricts $T$, not a class under R1 |
+| any $T$; none; $\{o\}$; E within distance 2 of $o$; $q\in\{2,3\}$ | isotropic, arithmetic (Prop. S); $\Sigma$ with no axial site at distance $\ge2$: $\dim K_\Sigma\le1$, trivially structural |
 | $t_k-3..t_k$; none; $\{o\}$; E within distance 2; $q\ge5$ | non-isotropic ($\beta=6$) |
-| $t_k-3..t_k$; none; adjacent pair; E within distance 2 of $o$; $q\ne5$ | non-isotropic ($-5$); $q=5$ isotropic, arithmetic |
+| $t_k-3..t_k$; none; adjacent pair; E within distance 2 of $o$; $q\ne5$ | non-isotropic ($-5$); $q=5$: isotropic at this $T$, arithmetic; other $T$ unchecked |
 | $t_k-3..t_k$; none; enclosing $O$ (11 sites); $\{n\}$; every $q$ | non-isotropic ($-1$ over $\mathbb Z$); heralds native, conditional on D1 |
-| ticks $-2..1$; $M\in N(m)$, one tick; HA's $O$; $\{c\}$ | present isotropic (W3); past non-isotropic (two readers) |
-| $\{t_k-3,t_k\}$; $M\subset B_4(n)\setminus n$; $\{n\}$ | non-isotropic on declared both-slice read; current-slice open |
+| ticks $-2..1$; $M\in N(m)$, one tick; HA's $O$; $\{c\}$ | present isotropic (AW-7); past non-isotropic (two readers) |
+| $\{t_k-3,t_k\}$; $M\subset B_4(n)\setminus n$; $\{n\}$ | non-isotropic on declared both-slice read; current-slice: $K_\Sigma=\{0\}$ |
 | N5 successive contacts = Instance C | non-isotropic |
 | K4: shift on 3-cell ring, reader cell 0, $\Sigma$ cell 1 | current-slice: $K\subseteq$ current coordinates, isotropic, structural, rests on declared current-slice access; both-slice: non-isotropic, declared |
 
-*K4.* Applied to K4, the rule finds no non-isotropic native case and only declared isotropic cases: no "natural split"; **green**. *Verdict.* Non-isotropic native cases occur (Instances P, C; N5). Every native isotropic case classified is arithmetic (single site) or rests on declared current-slice access (W3, which fails under both-slice reads at the same ticks). **"Arithmetic or declared only."** Reading applied: N3 evaluates the conditioning branch only (PLAN N3), so the null $K_\Sigma=\{0\}$ of unconditioned memory is not a classified case; N2's verdicts are per class over all $T$, so single-tick nulls are not separate cases. *Classical:* no EPI regime is produced natively without an arithmetic coincidence or a declared access.
+*K4.* Applied to K4, the rule finds no non-isotropic native case and only declared isotropic cases: no "natural split"; **green**. *Verdict.* Non-isotropic native cases occur (Instances P, C; N5). Under R1 the native isotropic classes with nonzero knowledge beyond one dimension are the single-site classes at $q\in\{2,3\}$, which are arithmetic; Lemma AW-7 restricts $T$ and its classes are non-isotropic for some $T$; the null $K_\Sigma=\{0\}$ of unconditioned memory lies outside N3's conditioning branch. **"Arithmetic or declared only"** (R1). Under the per-pattern reading AW-7 is a native structurally isotropic case and the rule returns "natural split" (§7 verdict). *Classical:* no EPI regime is produced natively without an arithmetic coincidence or a declared access.
 
 ## Controls (all paper)
 
@@ -190,12 +215,13 @@ So $c_x=p_n=u_n(t_k-1)$ and $c_z=c_n=u_n(t_k)$ lie in $K_\Sigma(t_k)$, $\omega(c
 |---|---|---|---|
 | Instance C and P; N4(i); N5 native C9 | ELABORATING | yes | Extends S-L7's retention failure and A1-C C9 to a disjoint carrier's present state with neighbours carried and no readiness supplied; decides (I1); exact instance |
 | Proposition S | NEW | yes | Single-site isotropy at $q\in\{2,3\}$ for every $T$ and both rows; the arithmetic is $W_n\equiv0$ mod the order 6 of a freely acting symmetry group; closes PUR G1(i) beyond $t=5$ and PUR-FH beyond $t=4$ on paper |
-| Lemma W3 and N1's decision row | ELABORATING | borderline | HA-H4's $D=V=1$ concerns the carrier's tick-0 state with two readers; on the present row with one observer the same records are isotropic at any horizon of three ticks |
+| Lemma AW-7 and N1's decision row | ELABORATING | borderline | HA-H4's $D=V=1$ concerns the carrier's tick-0 state with two readers; on the present row with one observer the same records are isotropic. AW-7 restricts $T$ (three consecutive current values) and is not a class verdict |
 | N2 identities (a)–(c) | ELABORATING | no | Extend PUR-N1 and S-L7 to arbitrary separations; used as tools |
 | N3 both-slice exhibit; unconditioned null | CONFIRMING | no | Declared access; PREP-R content |
+| N3 current-slice exclusion for $\Sigma=\{n\}$ | ELABORATING | no | Extreme-walk argument on one layout; rests on declared access |
 | N4(ii), (iii) | CONFIRMING | no | Coset algebra; PREP-R prices |
 
-**Assumption-watch.** (AW-6) A claim about an observer's knowledge states which tick of the carrier it concerns: complementarity results about a carrier's state before the read (HA-H4) are past-row results. (AW-7) Present-state knowledge from retained or heralded reads changes character at four consecutive ticks (W3 against Instance C); a horizon bound such as $h_0$ decides the outcome only together with the read tick.
+**Assumption-watch.** (AW-6) A claim about an observer's knowledge states which tick of the carrier it concerns: complementarity results about a carrier's state before the read (HA-H4) are past-row results. (AW-7) Present-state knowledge from retained or heralded reads changes character at four consecutive current values (Lemma AW-7 against Instance C); a horizon bound such as $h_0$ decides the outcome only together with the read tick.
 
 ## Invariant checkpoints
 
@@ -205,7 +231,7 @@ So $c_x=p_n=u_n(t_k-1)$ and $c_z=c_n=u_n(t_k)$ lie in $K_\Sigma(t_k)$, $\omega(c
 | execution approved; no computation | authority above; E-1 unrun |
 | decision rules unchanged | `git diff 8ca56766 -- PLAN.md` empty |
 | verdicts over green controls | controls stated at each node and in the table |
-| rows of §1 | row tables at N1, N3, N4; N2, N5 rows in their verdicts |
+| rows of §1 | row tables at N1–N5 |
 | $\Sigma$ fixed first, never $E$ | input table |
 | §A.34 | (I1) and (I2) decided separately; $K\Rightarrow K_\Sigma$ not used (Prop. S is proved on $K_\Sigma$) |
 | §7 as written | verdict above, per $q$ |
@@ -228,5 +254,5 @@ So $c_x=p_n=u_n(t_k-1)$ and $c_z=c_n=u_n(t_k)$ lie in $K_\Sigma(t_k)$, $\omega(c
 ## Not established
 
 - Every [A] item, pending the independent result review the authorization requires.
-- N3 with current-slice memory read; nonlinear heralds beyond the coset failure; multi-site isotropy at $q\in\{2,3\}$ beyond the patterns listed; $\mathbb Z^d$, $d\ne3$.
+- N3 with current-slice memory read for $\Sigma\ne\{n\}$ or other layouts; nonlinear heralds beyond the one counterexample; Instance P at $q=5$ for other $T$; multi-site isotropy at $q\in\{2,3\}$ beyond the patterns listed; $\mathbb Z^d$, $d\ne3$.
 - Any conclusion using P2 or class A, until #1757 lands with content matching `251c85b0`.
