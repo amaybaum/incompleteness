@@ -35,13 +35,30 @@ confers no protection, and "the framework needs this to be true" is never an arg
   adjusted to fit any outcome.
 - **The substratum follows the most basic rules consistent with observation, and no more.**
   Every posit of the substratum model — the posit ledger of `papers/Main.md`, including
-  linearity (A5), the lattice and its coupling range, the form of the update and
+  the lattice and its coupling range, the form of the update and
   the measure selection — is a hypothesis that may be false, not a fixed part of the framework.
   A posit is kept only where observation forces it or a stated result needs it; it records why it
   was chosen, and a weaker alternative is sought wherever one may exist. What counts as "most
   basic" is fixed by a criterion stated in advance, never chosen once the outcome is known. A
   posit added because the framework needs it, rather than because observation requires it, is
   judged by the Layer-0 test above. (Adopted 2026-11-20 by owner decision, `amaybaum`.)
+- **Introduce, then challenge.** Do not prohibit the introduction of new scientific assumptions
+  merely because they lack an independent derivation. Introduce assumptions explicitly when they
+  enable meaningful theoretical progress, record which results depend on each, and subsequently
+  investigate their necessity, sufficiency, derivability and eliminability. Each introduced
+  assumption is a named hypothesis with a stated status, subject to the Layer-0 test above where it
+  alters the substratum. Never present an assumed result as an independently derived result.
+  A physical assumption begins from the physical property it describes, stated before its
+  mathematical representation, and carries a stated level of support at each of three levels:
+  mathematical (consistent and productive), physical (independently motivated, or with a
+  plausible mechanism) and empirical (supported by observation, including observed confirmation
+  of its distinctive predictions). Its ability to produce a desired result is not physical justification, an
+  independent prediction is not empirical confirmation, and mathematical consistency is not
+  physical justification. An assumption lacking physical justification may be investigated
+  provisionally, but is not presented as physically established. This
+  complements the rules above and replaces no other rule of this file; it governs research units
+  authorized after its adoption, and leaves existing authorizations and preregistrations unchanged.
+  (Adopted 2026-11-30 by owner decisions, `amaybaum`.)
 
 **OI's research target (a hypothesis, not a premise or a result).** OI tests whether quantum
 mechanics is the effective description an embedded observer obtains through finite measurements
