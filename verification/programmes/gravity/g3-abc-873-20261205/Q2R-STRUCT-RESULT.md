@@ -1,8 +1,8 @@
 # Q2R structures and clocks for G3-B's B3: result (comparative model, #873)
 
-**Status.** WIP / UNVERIFIED. Paper-only execution of `Q2R-STRUCT-PLAN.md` as frozen at `ac9bf41e`. Hand derivation only; no program was run. Every non-product case still needs the plan's second independent hand recomputation (§4), which is left to the reviewer (§9 lists what it checks). Until that recomputation agrees, the labels in §8 are provisional. No premise is adopted, no manuscript changes, and G3-C stays gated.
+**Status.** WIP / UNVERIFIED; recomputed independently; review findings applied. Paper-only execution of `Q2R-STRUCT-PLAN.md` as frozen at `ac9bf41e`, by hand derivation only. An independent hand review at `3eb5f7c2` recomputed every trace and label and agreed with all of them (§9). No premise is adopted, no manuscript changes, and G3-C stays gated.
 
-**Owner authorization** (`amaybaum`, 2026-12-05, as relayed to the writer): "Authorize paper-only execution at "ac9bf41e" under the accepted scope, fixed record region, time window, controls and stopping conditions. Q2R remains a comparative model. No physical premise is adopted, and G3-C remains gated."
+**Owner authorization** (`amaybaum`, 2026-12-05, #1783 comment 7443673626): "Authorize paper-only execution at "ac9bf41e" under the accepted scope, fixed record region, time window, controls and stopping conditions. Q2R remains a comparative model. No physical premise is adopted, and G3-C remains gated."
 
 **Goal link (§A.47).** #873, G3-B item B3 on C-Q2R. This result decides, for the plan's catalogue, backgrounds, placements and product embedding, the four labels the plan fixes. It decides no B3 label, no coupling law and nothing in G3-C.
 
@@ -36,9 +36,28 @@ where △ is the symmetric difference. On B0, β ≡ +. With Bg inserted at (p, 
 - The slice swap conjugates F to F⁻¹. On every returned trace below, the listed sequence satisfies R_{P_J−1−k} = swap(R_k), up to the stated reflection. This was not assumed; it is observed in each list and serves as a check on the trace.
 - In Bw at offset 1, the strip's mirror x ↦ 3 − x maps Bw to T·Bw. Because R_0 has empty first slice, L-FLIP makes every R_t mirror-symmetric. This halves the work: rows are traced for y ≥ 1, using the reflection y ↦ 1 − y.
 
-## 2. Stage L0 (literature)
+- Bs-A sits at the origin, so its absolute and block-relative coordinates coincide. The Bs-B and Bs-C traces in §5 are written in absolute coordinates (blocks {1,2} × {0,1} and {1,2}²), while the §5 table is block-relative.
 
-No source of §1 of the plan was read in this execution. Each is therefore recorded as **not read**: whether it decides Q1, Q2 or Q4 is undetermined, and nothing below depends on any of them. Takesue (1987) is excluded as one-dimensional. The plan's §7 checkpoint ("L0 precedes every trace") is met only in this recorded form. Whether that suffices is put to the owner (§10, item 1).
+## 2. Stage L0 (literature), performed late
+
+**Deviation.** Stage L0 was not performed before the traces; the §7 checkpoint "L0 precedes every trace" is not met. The labels rest on the traces alone and use no source.
+
+L0 was then performed, after the traces, as plan §1 defines it, using web search and fetch. Read in full, or as a fetched full text, only where stated:
+
+| Source (as listed in plan §1) | Read? | Decides Q1, Q2 or Q4 for this catalogue? | Q2R oscillators it records |
+| --- | --- | --- | --- |
+| Montalva-Medel, Rica and Urbina, arXiv:1903.11761 (DOI 10.1016/j.chaos.2020.109618) | Yes, the arXiv full text | No. Remark 4.6 gives QB2 on the all-plus background, (𝟙, x) → (x, 𝟙) → (x, x) → (𝟙, x), with period 3; Proposition 4.24 counts at least 6N period-3 cycles from its placements. It treats no perturbation of the block, no non-uniform background and no dependence of a period on surroundings. Its discussion states that the null neighbourhoods are decisive for cycles of period 3 or more, and that cycles of different periods can share an energy without a common pattern found | Fixed points and period-2 and period-3 characterizations (Theorems 4.1, 4.5, 4.7); four cycle types (Theorem 4.11); period-4 and period-5 examples; an exhaustive 4 × 4 torus census |
+| Journal version of the same, Chaos, Solitons & Fractals (2020) | No (DOI only) | Not determined | — |
+| Vichniac, Physica D 10 (1984) 96 | No (the full text found exceeded the fetch limit) | Not determined | Not determined |
+| Pomeau, J. Phys. A 17 (1984) L415 | No (bibliographic record only) | Not determined | Not determined |
+| Herrmann, J. Stat. Phys. 45 (1986) 145 | Abstract-level record only | No: a fast microcanonical Ising algorithm, by its record | None in the record |
+| Goles and Vichniac (1986) | No. The record found gives the title "Lyapunov functions for parallel neural networks" under an AIP DOI (10.1063/1.36274), which conflicts with the J. Phys. A 19 L961 citation | Not determined | Not determined |
+| Toffoli and Margolus, *Cellular Automata Machines* (1987) | No | Not determined | Not determined |
+| Herrmann, Carmesin and Stauffer, J. Phys. A 20 (1987) 4939 | No (found only in reference lists) | Not determined | Not determined |
+| Creutz, Ann. Phys. 167 (1986) 62 | Bibliographic record only | Not determined | Not determined |
+| Aizenman and Lebowitz, J. Phys. A 21 (1988) 3801 | Abstract only | No: bootstrap percolation, relevant only to cl₂ | Not applicable |
+
+Of the sources read, only Montalva-Medel, Rica and Urbina bears on the catalogue. It establishes QB2's period-3 orbit on the uniform background, which K-ISO re-derives independently. It does not decide CLOCK-CHANGED-IN, CONFIG-ONLY, PERIOD-IN-LOCAL-RECORD or AW-Q2. Nothing is claimed about the sources not read.
 
 ## 3. Controls (run before the stages they guard)
 
@@ -50,10 +69,10 @@ No source of §1 of the plan was read in this execution. Each is therefore recor
 | K-NULL | Green | R_0 = (∅ \| ∅) gives Z = ∅ for every t |
 | K-CC | Green | Bs-C at (p,+) (§5): R_1 = (Bk \| Bk) is the product. R_2 = (Bk \| Sh8), with Sh8 exactly the 8 predicted shell sites in the second slice, where the product predicts ∅. ΔE = 32 at t = 0, …, 5 |
 | K-FLIP | Green | On T·B0, β_t ∈ {+, −} and f(−B) = f(B), so Z_t = Z(B_t) and the ratio sequence is B0's. X_0 = (−, B): X_3 = T′(+, B) = (+, −B) ≠ X_0 and X_6 = X_0, so the absolute period is 6 |
-| K-LF2 | Green | Bw offset 2 (block in columns 2, 3) at (+, p): (∅ \| Bk₂) → (Bk₂ \| V′) → (V′ \| Bk₂) → (Bk₂ \| ∅) → (∅ \| Bk₂), with V′ the vertical shell. This is offset 0's sequence (§5) translated by 2e₁: P_int = 4 at both |
-| K-E | Green where informative | ΔE is constant along every Q1 trace and every Bs trace, checked tick by tick. In Bc and Bw offset 1, ΔE ≡ 0 identically by mirror symmetry, so K-E is uninformative there (§10, item 5). In Bw offset 0, it is verified in closed form for all t |
+| K-LF2 | Green | Bw offset 2 (block in columns 2, 3) at (+, p): (∅ \| Bk₂) → (Bk₂ \| V′) → (V′ \| Bk₂) → (Bk₂ \| ∅) → (∅ \| Bk₂), with V′ the vertical shell. This is offset 0's ratio sequence (§5) translated by 2e₁: P_int = 4 at both. Translation by 2e₁ turns the offset-0 state X into T′X, and E(T′X) = −E(X), so ΔE changes sign (32 to −32) while P_int is unchanged |
+| K-E | Green where informative | ΔE is constant along every Q1 trace and every Bs trace, checked tick by tick. In Bc and Bw offset 1, ΔE ≡ 0 identically by mirror symmetry, so K-E cannot detect an error there; the independent recomputation (§9) covers those traces. In Bw offset 0 (p,+), ΔE = 16 is verified in closed form for t ≤ 24 |
 | K-CONE | Green | On every trace the support at t lies within graph distance t of D₀. The Bw fronts advance one row per 2 ticks |
-| K-REF | Green by derivation | On an admitted case D_t ⊆ K ⊆ R* for all t, and R* + v (v = 9e₁ for Bs, 8e₁ otherwise) is disjoint from R*. So R_ref carries the bare background |
+| K-REF | Green | Holds by Λ_Bg-periodicity and admission: on an admitted case D_t ⊆ K ⊆ R* for all t, and R* + v (v = 9e₁ for Bs, 8e₁ otherwise) is disjoint from R* and lies at a period of the background. It adds no independent check |
 
 No control fails. No stage is void.
 
@@ -69,10 +88,10 @@ No control fails. No stage is void.
   - X6 = ({10,01,h}|Q), X7 = (Q|{00,11,h}), X8 = ({00,11,h}|{00,11}), X9 = ({00,11}|Q∪h), X10 = (Q∪h|{00,10,01,g}), X11 = ({00,10,01,g}|{10}).
 
   Then X_{23−k} = swap(X_k), and X24 = X0, traced directly. ΔE = 36 at every tick.
-- **O30**, from (∅|Q∪h):
+- **O30-start**, from (∅|Q∪h), traced over ticks 0–24:
   - X0 = (∅|Q∪h), X1 = (Q∪h|{10,01,11,g}), X2 = ({10,01,11,g}|{10,h}), X3 = ({10,h}|Q∪g), X4 = (Q∪g|{00,11}), X5 = ({00,11}|{00,11,g}), X6 = ({00,11,g}|{00,10,11,h}), X7 = ({00,10,11,h}|{10,01,11,g});
   - X8 = ({10,01,11,g}|{10,01,h}), X9 = ({10,01,h}|{10,01}), X10 = ({10,01}|Q∪h), X11 = (Q∪h|{11,g}), X12 = ({11,g}|{00,10,11,h}), X13 = ({00,10,11,h}|Q∪g), X14 = (Q∪g|∅), X15 = (∅|Q∪g).
-  - X15 = ρX0 with ρ: y ↦ 1 − y, and X_{14−k} = ρ·swap(X_k) for k ≤ 7. ΔE = 40.
+  - X15 = ρX0 with ρ: y ↦ 1 − y, so X_{15+k} = ρX_k for k ≤ 9, and no state up to tick 24 equals X0. ΔE = 40.
 
 **Per class.** D₀ is the initial support. P_int = P_J throughout, since no proper divisor is a ratio period.
 
@@ -85,13 +104,13 @@ No control fails. No stage is void.
 | C5 block, a, φ2 | (Q∖00\|∅) | O6 | 6 | 6 | Q | 1 | CLOCK-CHANGED |
 | C6 block, b, φ2 | (Q\|{00}) | O12 | 12 | 12 | Q | 0 | CLOCK-CHANGED |
 | C7 shell, a, φ0 | ({h}\|Q) | O24 | 24 | 24 | Q∪{h,g} | 1 | CLOCK-CHANGED |
-| C8 shell, b, φ0 | (∅\|Q∪h) | O30 | — | — | — | — | NOT-RETURNED at 24 |
+| C8 shell, b, φ0 | (∅\|Q∪h) | O30-start | — | — | — | — | NOT-RETURNED at 24 |
 | C9 shell, a, φ1 | (Q∪h\|Q) | O24 | 24 | 24 | Q∪{h,g} | 1 | CLOCK-CHANGED |
 | C10 shell, b, φ1 | (Q\|Q∪h) | O24 | 24 | 24 | Q∪{h,g} | 1 | CLOCK-CHANGED |
-| C11 shell, a, φ2 | (Q∪h\|∅) | O30 | — | — | — | — | NOT-RETURNED at 24 |
+| C11 shell, a, φ2 | (Q∪h\|∅) | O30-start, one tick earlier | — | — | — | — | NOT-RETURNED at 24 |
 | C12 shell, b, φ2 | (Q\|{h}) | O24 | 24 | 24 | Q∪{h,g} | 1 | CLOCK-CHANGED |
 
-For C8 and C11, no state up to tick 24 equals the initial one: X_{15+k} = ρX_k and ρX0 ≠ X0. The reflection identity gives a return at tick 30 for both. That return lies outside the window and enters no label (§10, item 4). Every K lies in cl₂(D₀), as L-B0 requires.
+Every K lies in cl₂(D₀), as L-B0 requires.
 
 ## 5. Q2: QB2 in the four backgrounds
 
@@ -101,7 +120,7 @@ For C8 and C11, no state up to tick 24 equals the initial one: X_{15+k} = ρX_k 
 - Bw: offset 0, block in columns 0, 1; offset 1, block in columns 1, 2.
 - Each at (p, +) and (+, p). That is 12 traces plus K-LF2, within HQ2 = 16.
 
-**Traces.** Π = (3ℤ)². Sh8 is the block's 8 shell sites and C4 = {00, 30, 03, 33}. In Bw, S[a, b] denotes columns 0, 1 over rows a..b.
+**Traces** (absolute coordinates). Π = (3ℤ)². Sh8 is the block's 8 shell sites and C4 = {00, 30, 03, 33}. In Bw, S[a, b] denotes columns 0, 1 over rows a..b.
 - **Bs-A (p,+):**
   - (∅|Bk), (Bk|Bk), (Bk|{10,01,20,02}), ({10,01,20,02}|{10,01}), ({10,01}|Bk), (Bk|{00,11}),
   - then ({00,11}|Bk), …, (Bk|∅), each the swap of its mirror state; return at 12.
@@ -114,10 +133,10 @@ For C8 and C11, no state up to tick 24 equals the initial one: X_{15+k} = ρX_k 
 - **Bs-C (+,p):** (∅|Bk), (Bk|Bk∪Sh8), (Bk∪Sh8|Bk∪Sh8∪C4), (Bk∪Sh8∪C4|Bk∪C4), (Bk∪C4|C4), then the swaps; return at 10.
 - **Bc, both phases:** Z_t = Z(B_t) at every tick (checkerboard sites have n ∈ {0, 4}, and around Bk only the block sites reach n = 2). The placement is therefore a product placement: by JP, P_J = 6 and P_int = 3.
 - **Bw offset 0 (+,p):** (∅|Bk), (Bk|V), (V|Bk), (Bk|∅), with V = rows −1 and 2 of columns 0, 1. Return at 4.
-- **Bw offset 0 (p,+):** R_{2m} = (S[−m+1, m] | S[−m, m+1]) and R_{2m+1} = (S[−m, m+1] | S[−m, m+1]) for every m ≥ 0, proved by induction.
+- **Bw offset 0 (p,+):** R_{2m} = (S[−m+1, m] | S[−m, m+1]) and R_{2m+1} = (S[−m, m+1] | S[−m, m+1]) for 0 ≤ m ≤ 12.
   - At β = +, the ends of a 2-wide strip have n = 2 and its interior n = 3.
   - At β = p, the sites just beyond the ends have n = 2: one strip neighbour and one minus outer column. Strip sites have n ≥ 3.
-  - So the support grows by one row at each end every 2 ticks without bound. ΔE = 16 at every t.
+  - A_t ≠ ∅ at every even t ≥ 2, so there is no return by 24. ΔE = 16.
 - **Bw offset 1 (+,p)**, rows y ≥ 1: (∅|I1), (I1|I2 O1), (I2 O1|O2), (O2|O3), (O3|O2), (O2|I2 O1), (I2 O1|I1), (I1|∅); return at 8.
 - **Bw offset 1 (p,+)**, rows y ≥ 1, t = 0, …, 24:
   - t = 0–5: (∅|I1), (I1|I1), (I1|I12 O1), (I12 O1|I12 O12), (I12 O12|I13 O13), (I13 O13|I13)
@@ -145,11 +164,17 @@ For C8 and C11, no state up to tick 24 equals the initial one: X_{15+k} = ρX_k 
 | Bs-C (+,p) | 10 | 10 | {−1..2}² | 2 | 32 | −32 |
 | Bc (p,+) | 3 | 6 | block | 0 | 0 | 0 |
 | Bc (+,p) | 3 | 6 | block | 0 | 0 | 0 |
-| Bw 0 (p,+) | NOT-RETURNED at 24 | — | unbounded (derived) | — | 16 | −16 |
+| Bw 0 (p,+) | NOT-RETURNED at 24 | — | — | — | 16 | −16 |
 | Bw 0 (+,p) | 4 | 4 | {0,1} × {−1..2} | 1 | 32 | −8 |
 | Bw 1 (p,+) | NOT-RETURNED at 24 | — | — | — | 0 | 0 |
 | Bw 1 (+,p) | 8 | 8 | {0,1} × {−1..2} ∪ {−1,2} × {−2..3} | 3 | 0 | 0 |
-| K-LF2: Bw 2 (+,p) | 4 | 4 | as Bw 0 (+,p) | 1 | 32 | −8 |
+| K-LF2: Bw 2 (+,p) | 4 | 4 | as Bw 0 (+,p) | 1 | −32 | +8 |
+
+**Derived facts outside the frozen stage (enter no label).**
+- C8 and C11 return at tick 30: X_{15+k} = ρX_k gives X30 = ρ²X0 = X0.
+- In Bw 0 (p,+), the induction above holds for every m ≥ 0, so the deviation grows by one row at each end every 2 ticks without bound.
+
+Both are derivations beyond the 24-tick window, not traces. The plan's labels use NOT-RETURNED for these cases.
 
 ## 6. Q3
 
@@ -157,11 +182,11 @@ FLIP-BLIND, as the plan decides by L-FLIP. K-FLIP is green: QB2's ratio sequence
 
 ## 7. Q4
 
-- **Admitted cases.** Every returned Q2 trace, with B0's settled case, has K ⊆ R* = {−3..4}². So all 11 returned Q2 cases are admitted, and no case is K-OUTSIDE-R. The Q1 classes that returned also have K ⊆ R*; including them changes no label (§10, item 3). Bw 0 (p,+), Bw 1 (p,+), C8 and C11 are outside Q4 as NOT-RETURNED.
-- **Q4a.** The admitted cases already have pairwise distinct R* records at t = 0, because their background patterns or insertion phases around the block differ. So the R* itinerary determines P_int across them (ker R* ⊆ ker P_int).
-- **Q4b.** Wherever two admitted cases in different backgrounds have different P_int, their ratio records (R_t on R*, since D_t ⊆ R*) differ, because P_int is a function of that record. The answer is CLOCK-SEPARATES.
+- **Admitted set.** The 10 returned listed Q2 traces plus B0's settled case: 11 cases. Each has K ⊆ R* = {−3..4}², so no case is K-OUTSIDE-R. K-LF2 is a control, not a case. Bw 0 (p,+) and Bw 1 (p,+) are outside Q4 as NOT-RETURNED. Admitting also the 10 returned Q1 classes and K-LF2 leaves every record pairwise distinct and the label unchanged.
+- **Q4a.** The admitted cases' R* records are pairwise distinct at t = 0, because their background patterns or insertion phases around the block differ. So the record determines the case and hence P_int (ker R* ⊆ ker P_int). This carries no evidence that P_int is read from the record's dynamics, or that any reading procedure exists.
+- **Q4b.** CLOCK-SEPARATES holds by definition on admitted cases (D_t ⊆ R*, P_J ≤ 24), since P_int is defined from the ratio sequence the record contains.
 
-## 8. Labels (first match; provisional until the second recomputation)
+## 8. Labels (first match)
 
 - **Q1: CLOCK-CHANGED-IN [C1].** Rule 2: C1, the first listed class, returns with P_int = 12 ≠ 3. Of the 12 classes, 10 return, with P_int 6, 12 or 24, and none keeps P_int = 3. C8 and C11 are NOT-RETURNED at 24.
 - **Q2: CONFIG-ONLY [Bs-A (p,+), P_int 12, against Bs-A (+,p), P_int 14] · NOT-RETURNED[Bw 0 (p,+), Bw 1 (p,+)].**
@@ -169,46 +194,55 @@ FLIP-BLIND, as the plan decides by L-FLIP. K-FLIP is green: QB2's ratio sequence
   - It fires again on the equal-energy pair: Bc (P_int 3) against Bw 0 (+,p) (4) and Bw 1 (+,p) (8).
   - Every Bs placement differs between its two insertion phases: 12/14, 8/10, 8/10.
 - **Q3: FLIP-BLIND** (decided in the plan; K-FLIP green).
-- **Q4: PERIOD-IN-LOCAL-RECORD [CLOCK-SEPARATES; K-OUTSIDE-R: none].**
+- **Q4: PERIOD-IN-LOCAL-RECORD [CLOCK-SEPARATES; K-OUTSIDE-R: none].** Rule 3 fires because the admitted cases' R* records are pairwise distinct at t = 0, so the record determines the case and hence P_int. The label carries no evidence that P_int is read from the record's dynamics, or that any reading procedure exists. CLOCK-SEPARATES holds by definition on admitted cases (D_t ⊆ R*, P_J ≤ 24), since P_int is defined from the ratio sequence the record contains.
 
 **Productivity (§A.31, plan §8).** Q2's CONFIG-ONLY test is decided, so the stage meets the bar.
-- The decided fact is stronger than a restatement: within one background and one placement, the insertion phase alone changes P_int. The phase relative to the background's alternation is therefore load-bearing.
-- This is recorded as assumption watch **AW-Q2**: P_int is not a function of the background and placement alone, and any energy attribution must fix the insertion phase.
-- On the listed backgrounds, QB2's rate is a configuration response. No energy attribution follows from this catalogue.
+- The decided fact is stronger than a restatement: within one background and one placement, the insertion phase of the background alone changes P_int.
+- This is recorded as assumption watch **AW-Q2**: P_int is not a function of the background and placement alone, and any energy attribution must fix the insertion phase. Its qualifiers:
+  - the structure's insertion phase is fixed at (+, B);
+  - the embedding is the product embedding (AW-Q1);
+  - 2 of the 6 relative phases between the structure's 3-cycle and the background's 2-cycle were tested;
+  - in Bs-A and Bs-B the phase change co-varies with ΔE (24 against 16; 24 against 32).
 
-## 9. Second recomputation (for the reviewer)
+  Bs-C is the equal-ΔE witness: ΔE = 32 at both phases, P_int 8 against 10. There E_nbhd differs (−48 against −32).
+- Among the sources read in L0 (§2), Montalva-Medel, Rica and Urbina gives QB2 on the uniform background only and treats no phase or background dependence. No novelty claim is made beyond that source.
+- On the listed backgrounds, placements and phases, under the product embedding, P_int is not a function of the background's energy per site. Bc against Bw 1 (+,p) shows that it is not a function of energy per site, ΔE and E_nbhd together either. No energy attribution follows from this catalogue.
 
-Recompute independently, from R_0 with the update of §1:
-1. C1 to C12. For O24, the full 24 ticks, checking X24 = X0 and the swap symmetry. For O30, ticks 0–15, checking X15 = ρX0.
-2. The six Bs traces to their returns, with ΔE at each tick.
-3. K-CC's first two steps.
-4. Bw 0 (+,p) and K-LF2 at offset 2.
-5. The induction for Bw 0 (p,+).
-6. Bw 1 (+,p) to its return.
-7. Bw 1 (p,+), all 24 ticks. Here K-E is uninformative, so a recomputation is the only check: confirm B_t ≠ ∅ at every odd t.
-8. The Bc product claim, Z_t = Z(B_t), at both phases.
+## 9. Independent recomputation
 
-## 10. Points the plan did not decide
+The independent hand review at `3eb5f7c2` recomputed every trace and agreed with every value and label. Its coverage per case:
+- O12: ticks 0–6 direct, 7–12 by point reflection.
+- O6, O24, and every Bs, Bw and K-CC trace: direct, in full.
+- O30-start: ticks 0–15 direct.
+- Bc: by C_Q at every site.
+- This covers the traces where K-E is uninformative: Bw 1 at both phases, and Bc.
 
-1. **L0.** No source was read. The plan requires L0 to precede every trace, but does not say what to do when the sources cannot be read. They are recorded as not read, and nothing depends on them.
-2. **Case-list checkpoint.** The plan's §7 calls for a pushed commit carrying the case lists before any trace commit. The lists are fixed in the frozen plan itself and are restated in §4 and §5 here. No separate commit was made, because none could be made in this execution.
-3. **Scope of Q4's "cases".** Revision 2 drops "returned traces of Q1 and Q2" and says only "a case". Q4 is evaluated on the Q2 cases; adding the returned Q1 classes gives the same label.
-4. **Behaviour beyond the window.** C8 and C11 return at tick 30 by the ρ-identity, and Bw 0 (p,+) is unbounded by induction. Both are derivations, not traces beyond 24, and the plan's labels use NOT-RETURNED. They are recorded here and do not change any label.
-5. **K-E coverage.** For Bc and Bw offset 1, ΔE vanishes identically by mirror symmetry, so K-E cannot detect a tracing error there. The plan does not supply another control for these traces.
-6. **Strength of Q4a.** Over a finite case set, Q4a holds as soon as the initial records are pairwise distinct, so PERIOD-IN-LOCAL-RECORD is met by injectivity at t = 0. The frozen rule decides this; it shows nothing about reading a period beyond that.
-7. **§6 rows.** The plan's §6 table has rows only for CLOCK-KEPT, RESPONDS-E, FLIP-BLIND and PERIOD-IN-LOCAL-RECORD. For CLOCK-CHANGED-IN and CONFIG-ONLY, the limits below are carried from the corresponding "would not decide" entries.
+## 10. Deviations from the plan, and points it did not decide
 
-## 11. Limits (from the plan's §6)
+1. **L0 order (deviation).** Stage L0 was not performed before the traces, so the §7 checkpoint "L0 precedes every trace" is not met. It was performed late (§2). The labels use no source.
+2. **Case-list commit (deviation).** §7 requires a pushed commit carrying the case lists before any trace commit. None was made: the writer had no push access, and the lists were not committed separately before the traces. The frozen plan nevertheless fixes the cases up to symmetry, so no case could have been chosen after results were seen. In the review's equivalence argument:
+   - the block stabilizer is transitive on block sites and on shell sites;
+   - Bs class B's two variants are related by the diagonal reflection;
+   - the Bw offset pairs are related by 2e₁ with L-FLIP/T′.
+3. **Scope of Q4's "cases".** Revision 2 of the plan says only "a case". Q4 is evaluated on the admitted set of §7; widening it changes no label.
+4. **Behaviour beyond the window.** This is stated once, in §5's derived facts, and enters no label.
+5. **K-E coverage.** For Bc and Bw offset 1, ΔE vanishes identically, and the plan supplies no other energy control there. The independent recomputation covers these traces (§9).
+6. **Strength of Q4a.** Rule 3 is met by the injectivity of the records at t = 0 (§7, §8).
+7. **§6 rows.** The plan's §6 has no rows for CLOCK-CHANGED-IN or CONFIG-ONLY. §11 states what they decide, as the writer's reading of §3's rules.
 
-- **Q1.** The result concerns the 12 listed perturbations of QB2 on B0 only. It does not decide confinement or stability in non-vacuum backgrounds, formation, motion, or larger or thermal perturbations.
-- **Q2.** The result holds for the listed backgrounds, placements and insertion phases under the product embedding. It does not decide:
+## 11. Limits
+
+**What CLOCK-CHANGED-IN and CONFIG-ONLY decide.** This is the writer's reading of §3's rules, not a frozen §6 row:
+- **CLOCK-CHANGED-IN:** none of the 12 listed single-spin perturbations of QB2 on B0 keeps P_int = 3; 10 return inside cl₂(D₀) with P_int 6, 12 or 24, and 2 do not return within 24.
+- **CONFIG-ONLY:** on the listed backgrounds, placements and phases, under the product embedding, P_int is not a function of the background's energy per site, nor of energy per site, ΔE and E_nbhd together. No energy attribution follows from this catalogue.
+
+**Carried from the plan's §6.**
+- **Q1.** It does not decide confinement or stability in non-vacuum backgrounds, formation, motion, or larger or thermal perturbations.
+- **Q2.** It does not decide:
   - whether any rate dependence is on energy rather than configuration or magnetization;
   - a source-conditioned clock-rate map or a derived local law;
   - the weak-field check (sign, a monopole proportional to ΔE, universality including binding);
   - any G3-B label.
-- **Q3.** Every ratio-defined response carries the flip-pair obstruction. The result does not decide whether a law restricted to one sector exists, nor any sign relative to E while μ's sign is unfixed (K-C1).
-- **Q4.** The result shows only that a finite external record contains P_int, in the model. It does not cover:
-  - physical reading: an embedded record, a co-located reference clock or the duration of an update;
-  - measurement sourcing, which stays NOT PASSED;
-  - retention of a reading.
+- **Q3.** Every ratio-defined response carries the flip-pair obstruction. It does not decide whether a law restricted to one sector exists, nor any sign relative to E while μ's sign is unfixed (K-C1).
+- **Q4.** A finite external record contains P_int, in the model. It does not decide physical reading (an embedded record, a co-located reference clock or the duration of an update), and it does not cover measurement sourcing (NOT PASSED) or retention.
 - **B3 and G3-C.** B3 runs under G3-B's frozen rules and R1 as adopted. No outcome here is a G3-B label. G3-C stays gated unless a class reaches G3-B label 4 or 5 under those rules. Every output is a result for the comparative model, carrying the E-g failure and the SEL record.
