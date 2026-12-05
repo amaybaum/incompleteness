@@ -1,6 +1,6 @@
 # Q2R structures and clocks for G3-B's B3: result (comparative model, #873)
 
-**Status.** WIP / UNVERIFIED; recomputed independently; review findings applied. Paper-only execution of `Q2R-STRUCT-PLAN.md` as frozen at `ac9bf41e`, by hand derivation only. An independent hand review at `3eb5f7c2` recomputed every trace and label and agreed with all of them (§9). No premise is adopted, no manuscript changes, and G3-C stays gated.
+**Status.** Recomputed independently; review findings applied. Paper-only execution of `Q2R-STRUCT-PLAN.md` as frozen at `ac9bf41e`, by hand derivation only. An independent hand review at `3eb5f7c2` checked every trace and label, with the coverage listed in §9, and agreed with all of them. No premise is adopted, no manuscript changes, and G3-C stays gated.
 
 **Owner authorization** (`amaybaum`, 2026-12-05, #1783 comment 7443673626): "Authorize paper-only execution at "ac9bf41e" under the accepted scope, fixed record region, time window, controls and stopping conditions. Q2R remains a comparative model. No physical premise is adopted, and G3-C remains gated."
 
@@ -46,7 +46,7 @@ L0 was then performed, after the traces, as plan §1 defines it, using web searc
 
 | Source (as listed in plan §1) | Read? | Decides Q1, Q2 or Q4 for this catalogue? | Q2R oscillators it records |
 | --- | --- | --- | --- |
-| Montalva-Medel, Rica and Urbina, arXiv:1903.11761 (DOI 10.1016/j.chaos.2020.109618) | Yes, the arXiv full text | No. Remark 4.6 gives QB2 on the all-plus background, (𝟙, x) → (x, 𝟙) → (x, x) → (𝟙, x), with period 3; Proposition 4.24 counts at least 6N period-3 cycles from its placements. It treats no perturbation of the block, no non-uniform background and no dependence of a period on surroundings. Its discussion states that the null neighbourhoods are decisive for cycles of period 3 or more, and that cycles of different periods can share an energy without a common pattern found | Fixed points and period-2 and period-3 characterizations (Theorems 4.1, 4.5, 4.7); four cycle types (Theorem 4.11); period-4 and period-5 examples; an exhaustive 4 × 4 torus census |
+| Montalva-Medel, Rica and Urbina, arXiv:1903.11761 (DOI 10.1016/j.chaos.2020.109618) | Yes, the arXiv full text | No. Remark 4.6 gives QB2 on the all-plus background, (𝟙, x) → (x, 𝟙) → (x, x) → (𝟙, x), with period 3, in the paper's update (x, y) → (φ(x)⊙y, x), which is the plan's F with the slices swapped. Proposition 4.24 gives at least 6N period-3 configurations, that is at least 2N period-3 cycles, from the block's placements and their global flips. It treats staggered states as fixed points (Proposition 4.23) but no perturbation of the block, no structure placed in a non-uniform background and no dependence of a period on surroundings. Its discussion states that the null neighbourhoods are decisive for cycles of period 3 or more, and, from preliminary numerical simulations, that cycles of different periods can share an energy without a common pattern found | Fixed points and period-2 and period-3 characterizations (Theorems 4.1, 4.5, 4.7); four cycle types (Theorem 4.11); period-4 and period-5 examples; an exhaustive 4 × 4 torus census |
 | Journal version of the same, Chaos, Solitons & Fractals (2020) | No (DOI only) | Not determined | — |
 | Vichniac, Physica D 10 (1984) 96 | No (the full text found exceeded the fetch limit) | Not determined | Not determined |
 | Pomeau, J. Phys. A 17 (1984) L415 | No (bibliographic record only) | Not determined | Not determined |
@@ -88,7 +88,7 @@ No control fails. No stage is void.
   - X6 = ({10,01,h}|Q), X7 = (Q|{00,11,h}), X8 = ({00,11,h}|{00,11}), X9 = ({00,11}|Q∪h), X10 = (Q∪h|{00,10,01,g}), X11 = ({00,10,01,g}|{10}).
 
   Then X_{23−k} = swap(X_k), and X24 = X0, traced directly. ΔE = 36 at every tick.
-- **O30-start**, from (∅|Q∪h), traced over ticks 0–24:
+- **O30-start**, from (∅|Q∪h), traced over ticks 0–15; ticks 16–24 by X_{15+k} = ρX_k:
   - X0 = (∅|Q∪h), X1 = (Q∪h|{10,01,11,g}), X2 = ({10,01,11,g}|{10,h}), X3 = ({10,h}|Q∪g), X4 = (Q∪g|{00,11}), X5 = ({00,11}|{00,11,g}), X6 = ({00,11,g}|{00,10,11,h}), X7 = ({00,10,11,h}|{10,01,11,g});
   - X8 = ({10,01,11,g}|{10,01,h}), X9 = ({10,01,h}|{10,01}), X10 = ({10,01}|Q∪h), X11 = (Q∪h|{11,g}), X12 = ({11,g}|{00,10,11,h}), X13 = ({00,10,11,h}|Q∪g), X14 = (Q∪g|∅), X15 = (∅|Q∪g).
   - X15 = ρX0 with ρ: y ↦ 1 − y, so X_{15+k} = ρX_k for k ≤ 9, and no state up to tick 24 equals X0. ΔE = 40.
@@ -205,15 +205,16 @@ FLIP-BLIND, as the plan decides by L-FLIP. K-FLIP is green: QB2's ratio sequence
   - in Bs-A and Bs-B the phase change co-varies with ΔE (24 against 16; 24 against 32).
 
   Bs-C is the equal-ΔE witness: ΔE = 32 at both phases, P_int 8 against 10. There E_nbhd differs (−48 against −32).
-- Among the sources read in L0 (§2), Montalva-Medel, Rica and Urbina gives QB2 on the uniform background only and treats no phase or background dependence. No novelty claim is made beyond that source.
+- Among the sources read in L0 (§2), Montalva-Medel, Rica and Urbina gives QB2 on the uniform background only and treats no phase or background dependence. No novelty is claimed. Of the L0 sources only Montalva-Medel, Rica and Urbina was read, and it does not treat the phase or background dependence; the other sources were not read.
 - On the listed backgrounds, placements and phases, under the product embedding, P_int is not a function of the background's energy per site. Bc against Bw 1 (+,p) shows that it is not a function of energy per site, ΔE and E_nbhd together either. No energy attribution follows from this catalogue.
 
 ## 9. Independent recomputation
 
-The independent hand review at `3eb5f7c2` recomputed every trace and agreed with every value and label. Its coverage per case:
+The independent hand review at `3eb5f7c2` checked every trace and label and agreed with every value. Its coverage per case:
 - O12: ticks 0–6 direct, 7–12 by point reflection.
-- O6, O24, and every Bs, Bw and K-CC trace: direct, in full.
-- O30-start: ticks 0–15 direct.
+- O6 and O24: direct, in full; classes C3 to C12 by orbit membership.
+- Bs and K-CC: direct, in full. Bw 0 (+,p) and K-LF2: direct. Bw 0 (p,+): by induction. Bw 1: by row reduction under σ and ρ.
+- O30-start: ticks 0–15 direct; ticks 16–24 by X_{15+k} = ρX_k.
 - Bc: by C_Q at every site.
 - This covers the traces where K-E is uninformative: Bw 1 at both phases, and Bc.
 
