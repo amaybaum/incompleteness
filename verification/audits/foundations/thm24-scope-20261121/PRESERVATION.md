@@ -9,7 +9,7 @@ dynamics is necessary, whether text on `main` overstates Theorem 24, and two def
 N4). THM24-DEF tests a candidate definition of $\mathcal G_{\rm sub}$ (`DEFINITION-PROPOSAL.md`)
 against the corpus. The owner directed preparation of this reconciliation, reusing the existing
 inventory and independent reviews and preferring a consolidated preservation package
-([#1169 c.TBD][auth]).
+([#914 c.7434025368][auth], 2026-12-05).
 
 **Goal link (§A.47).** As stated in #1485's planning-status block: "A1-EXIT (#1477): decides whether
 membership in Theorem 24(iii) must be restricted to bijective dynamics and whether text on `main`
@@ -127,7 +127,7 @@ decision (§A.46 item 8).
 [issue]: https://github.com/amaybaum/incompleteness/issues/1485
 [pr1486]: https://github.com/amaybaum/incompleteness/pull/1486
 [pr1495]: https://github.com/amaybaum/incompleteness/pull/1495
-[auth]: https://github.com/amaybaum/incompleteness/issues/1169
+[auth]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434025368
 [a1]: https://github.com/amaybaum/incompleteness/issues/1169#issuecomment-7063843557
 [a2]: https://github.com/amaybaum/incompleteness/issues/1169#issuecomment-7064942473
 [r1]: https://github.com/amaybaum/incompleteness/pull/1486#issuecomment-7064081266
