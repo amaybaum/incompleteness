@@ -2,7 +2,7 @@
 
 **Status.** A2(i)/(iv) unit result, rev1. It answers the independent review of rev0 at `47e6f742`: REVISE, findings 1–3, nits 4–12. WIP / UNVERIFIED until accepted. Paper-only.
 
-The labels below use the criteria as A1 leaves them: A1, accepted at `130801ee` (coordinator's report), keeps all of E-a to E-g mandatory. The class labels also depend on A3 (§3).
+The labels below use the criteria as A1 leaves them: A1, accepted with nits at `130801ee` by the independent review recorded at #1783, keeps all of E-a to E-g mandatory. The class labels also depend on A3 (§3).
 
 **Plan and base.** `PLAN.md` and `STAGE0.md` in `verification/programmes/gravity/g3-abc-873-20261205/` at `02429650`. Sources are read on `main` at `63a7fc63`. Paths below are under `verification/programmes/` unless they start with `papers/` or `verification/`. The short names are:
 - NE = `substratum/nl-energy-1049-20261201/NE-PAPER-RESULT.md`;
@@ -53,7 +53,7 @@ This is a paper analogue, for the locality criterion, of GR's operational orient
 - CT3 is open on the 1D corpus rule (CTA:407, :511).
 - On that rule, the spectral (function-of-P) branch is nonlocal at every width below L (CTA:452).
 
-The class coverage was checked by a search of `papers/`, `book/` and `verification/` at `63a7fc63` for "static generator", "static local generator", "local Hamiltonian embedding", "time-independent finite-range interaction" and "CT3", reading each hit in context. The only records that treat existence are CTA, its probes (`verification/lean/static_generator_probe.py`, `spectral_logarithm_probe.py`, `centralizer_basis_probe.py`, `wave_period_probe.py`), `ct3-r2b-q2-period-and-cycles.md` and `verification/README.md`'s summary. All of them concern the 1D corpus rule. None treats d = 2, 3 class P or Q2R.
+The class coverage was checked by a search of `papers/`, `book/` and `verification/` at `63a7fc63` for "static generator", "static local generator", "local Hamiltonian embedding", "time-independent finite-range interaction" and "CT3", reading each hit in context. `papers/GR.md:290` and `verification/audits/manuscript/lean-manuscript-census.md:138` state, without restriction on dimension, that a time-independent finite-range interaction is open. The only records that decide or probe existence are CTA, its probes (`verification/lean/static_generator_probe.py`, `spectral_logarithm_probe.py`, `centralizer_basis_probe.py`, `wave_period_probe.py`), `ct3-r2b-q2-period-and-cycles.md` and `verification/README.md`'s summary. All of them concern the 1D corpus rule. None treats d = 2, 3 class P or Q2R.
 
 **1.3 The native drive is not a branch.** `driveQ_isContinuousPath` (Main:276) is stated for sites ι with `DecidableEq` and a finite `AddCommGroup` per-site value type V (`SecondOrderDrive.lean:78`, `:130-135`).
 - C-LIN fits with V = (ℤ/q)^K.
@@ -107,7 +107,7 @@ The candidate is `ρ_i(a, b) = −a_i S_i(b)`, `E = Σ_i ρ_i`, on tori with d =
   - Their difference is nonconstant. With b all plus, a all plus gives E₁ − E₂ = 0, and a minus exactly on the even sites gives E₁ − E₂ = 2dN.
   - Under F only E₁ + E₂ = E is conserved, consistent with NE:82. Under F², E₁ and E₂ are independent quadratic additive invariants, and E-f fails.
   - PLAN fixes φ = F, so this decides nothing for E-f. It records the tick as a choice the E-f verdict depends on, an assumption-watch marker for A2(iii) and A3.
-- **Non-additive invariants.** `(E₁ − E₂)²` is conserved by F and nonconstant (0 and 4d²N² in the witness above). It is not the total of a fixed-range density, so E-c and E-e exclude it.
+- **Non-additive invariants.** `(E₁ − E₂)²` is conserved by F and nonconstant (0 and 4d²N² in the witness above). That it is not the total of a fixed-range density is asserted, not proved here; on that assertion E-c and E-e exclude it.
 
 Deciding E-f at all ranges needs either a paper classification of conserved densities of range ≥ 2, which is not on `main`, or an enumeration on small tori. Enumeration is computation, so it stops here and goes to the owner (PLAN §6, §8). A literature search for known higher-degree local invariants of Q2R in d = 2, 3 (audit Step 4) must precede any closure attempt on E-f. It is not done in this unit.
 
@@ -135,7 +135,7 @@ Deciding E-f at all ranges needs either a paper classification of conserved dens
 
 This is not a result for OI's selected update. Any G3-B or G3-C label built on it carries the E-g failure and the E-f openness.
 
-**C-LIN: OPEN on current routes**, pending A3 and A1.
+**C-LIN: OPEN on current routes**, pending A3.
 - The A2(i) generator and phase routes need P-BR, P-OP, P-OR, P-LIFT or P-POL (§1).
 - The configuration-function route is closed at finite range by K-A1 (MOD-Q-ONLY) without a premise.
 - Rule 1 therefore does not match, and rules 2 to 4 do not match either.
