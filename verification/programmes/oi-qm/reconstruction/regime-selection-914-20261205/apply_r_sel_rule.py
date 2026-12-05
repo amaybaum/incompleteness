@@ -9,6 +9,8 @@ Exit: 0 = an outcome other than Incomplete, for both the unlabelled case and the
 import json
 import os
 import sys
+from collections import Counter
+from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "results")
@@ -17,6 +19,14 @@ R = os.path.join(HERE, "results")
 def load(name):
     with open(os.path.join(R, name)) as fh:
         return json.load(fh)
+
+
+def above_tsirelson_pom(c2):
+    """Exact test LP_value > cos^2(pi/8) = (2+sqrt2)/4, for a completed C2 run (exit 5)."""
+    if c2.get("exit_status") != 5 or "LP_value" not in c2:
+        return False
+    w = 4 * Fraction(c2["LP_value"]) - 2
+    return w > 0 and w * w > 2
 
 
 def main():
@@ -34,7 +44,8 @@ def main():
         if f["placement"] == "from C2":
             try:
                 c2 = load(f["c2"])
-                f["placement"] = "R-B" if c2["exit_status"] == 0 else "unclassified (C2 incomplete)"
+                f["placement"] = ("R-B" if c2["exit_status"] == 0 or above_tsirelson_pom(c2)
+                                  else "unclassified (C2 incomplete)")
                 f["support"] = c2.get("verdict")
             except FileNotFoundError:
                 f["placement"] = "unclassified (C2 not run)"
@@ -76,7 +87,10 @@ def main():
     t1, t1_l = outcome(True)
     env = [f for f in frags if f["procedure"] == "envelope"]
     chosen_or_supplied = [f for f in frags if not f["counted"]]
-    out = {"schema": "r-sel-outcome/1", "unlabelled": un, "unlabelled_unclassified": un_l,
+    tally = dict(sorted(Counter(v["finite"] for v in d2.values()).items()))
+    out = {"schema": "r-sel-outcome/1", "D2_finite_form_tally": tally,
+           "D2_unclassified_rows": sorted(k for k, v in d2.items() if v["finite"] == "unclassified"),
+           "D2_unresolved_notes": {k: v["unresolved"] for k, v in d2.items() if "unresolved" in v}, "unlabelled": un, "unlabelled_unclassified": un_l,
            "T1_variant": t1, "T1_unclassified": t1_l, "routes_supporting_positive": route_ok,
            "routes_judged_in_limiting_form": sorted(limiting),
            "not_counted": [{"id": f["id"], "procedure": f["procedure"],
@@ -85,6 +99,7 @@ def main():
     with open(os.path.join(R, "r-sel-outcome.json"), "w") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write("\n")
+    print("D2 finite-form tally:", tally)
     print(f"Unlabelled outcome: {un}; unclassified: {un_l or 'none'}")
     print(f"T1 variant: {t1}; unclassified: {t1_l or 'none'}")
     print("Routes supporting Positive:", {k: v for k, v in route_ok.items()},

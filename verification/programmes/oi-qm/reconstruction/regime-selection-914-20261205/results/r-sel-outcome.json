@@ -1,4 +1,17 @@
 {
+ "D2_finite_form_tally": {
+  "conditional": 4,
+  "fails": 1,
+  "follows": 2,
+  "needs an additional premise": 10,
+  "unclassified": 1
+ },
+ "D2_unclassified_rows": [
+  "embeddability_transfer"
+ ],
+ "D2_unresolved_notes": {
+  "purification": "whether it fails in finite form (literature check not readable here); limiting form needs an additional premise either way"
+ },
  "T1_unclassified": [
   "arm N, t_R=1 layouts (5)",
   "arm N, n=7, Sigma=4",
