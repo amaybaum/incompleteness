@@ -1,270 +1,354 @@
-# C-MENU result: a two-sided character criterion for linear native menus, and a native asymmetry by region assignment
+# C-MENU result: a two-sided character criterion for linear native menus
 
-Paper execution of [PLAN.md](PLAN.md) (blob `402dfe06`, commit `f833a84d`) under #914. Authorization: owner `amaybaum`, #914 comment 7435271057 (2026-12-05, about 08:55Z), as relayed by the coordinating session: paper-only execution of the plan at `f833a84d` with its stated qualifications. It authorizes no computation and no foundational premise. Existing exact certificates may be cited. Any new LP, Farkas, T3 or enumeration run is recorded as needing separate approval, and no verdict that depends on one is rendered. The owner's added qualification is to distinguish generalized contextuality, quantum-compatible behaviour and beyond-quantum behaviour within explicitly specified fragments. Failure of simplex embeddability establishes generalized contextuality for that fragment only, and not the absence of an unrestricted classical representation. Whether each fragment respects quantum bounds is also determined. The verbatim text is at the comment cited. No computation was run, no premise is adopted, and all gates, holds and posit-ledger entries are unchanged. Physical measurement sourcing remains **NOT PASSED**. Goal link: as frozen in the plan.
+Paper execution of [PLAN.md](PLAN.md) (blob `402dfe06`, commit `f833a84d`) under #914.
 
-**Review standing.** Every argument marked [A] is the executor's own paper reasoning. It is **unreviewed** and is not to be used as a premise before an independent non-author review (§A.46 item 7). [P] marks literature already cited in the corpus and not re-read here (no network access). [E] marks exact certificates that already exist in the corpus.
+**Authorization.** Owner `amaybaum`, given in session on 2026-12-05 at about 08:55Z and recorded at #914 comment 7435271057. Quoted:
 
-**Not addressed.** The following are not addressed: stopped policies (a record-dependent readout tick); adaptive records under nonlinear write policies (class-B envelope); N3 mechanisms (c) and (d), because the node ended at (b); and N5, which is stated only.
+> I adopt the proposed owner authorization in full.
+>
+> Approve paper-only execution of all four independently reviewed investigations in parallel:
+>
+> - H-ARCH at 45277fb3.
+> - PUR at 27657ed6.
+> - C-MENU at f833a84d.
+> - GR at dbebc402.
+>
+> Retain all stated scientific qualifications and dependencies.
+>
+> Confirm the 2σ threshold for GR as a prospective observational-test criterion, not an empirical exclusion.
+>
+> Accept the BORN-SEL blocker at e16b7398. Retain the C1/C2 deferrals unchanged.
+>
+> Prepare the proposed book corrections for separate approval. Do not modify the manuscripts yet.
+>
+> Obtain one independent result review per investigation.
+>
+> Continue the existing merge queue independently.
+>
+> Introduce no new foundational premises. Maintain all existing scientific gates, holds and deferrals.
+>
+> Physical measurement sourcing remains NOT PASSED.
+>
+> Minimize unnecessary verification and procedural complexity.
+
+The C-MENU clause of the adopted text: "For C-MENU, distinguish generalized contextuality, quantum-compatible behaviour and beyond-quantum behaviour within explicitly specified operational fragments." The adopted text also states: "No additional computation or foundational premise adoption is authorized."
+
+No computation was run, and no premise is adopted. All gates, holds and posit-ledger entries are unchanged. Physical measurement sourcing remains **NOT PASSED**. Goal link: as frozen in the plan.
+
+**Review standing.**
+
+- [A] marks the executor's own paper reasoning. It is not to be used as a premise until an independent non-author review accepts it (§A.46 item 7).
+- [P] marks literature already cited in the corpus and not re-read here (no network access).
+- [E] marks an exact certificate already in the corpus.
+
+**Not addressed.**
+
+- Stopped policies.
+- Adaptive records under nonlinear write policies.
+- N3 mechanism (c) beyond the instance of Lemma S, and mechanism (d).
+- Preparation families strictly smaller than the effect family ($\mathcal W'\subsetneq\mathcal W$) beyond the instance of Lemma S.
+- N5, which is stated only.
 
 ## Outcome
 
-1. **N1 [A].** On Main's linear rule, the span of the class-A (and A\*) record indicators is the span of the characters in $U_E=\bigcup_tW_t$, with $W_t=(\ker B_t)^\perp$. Under point masses, the fragment is simplex-embeddable iff $U_E$ is a subgroup. Each direction is proved separately.
-2. **N2 [A].** The plan's candidate holds as stated: (S) together with "$K$ a subgroup" is sufficient. A strictly weaker two-sided condition (T) is also sufficient. Two exact counterexamples [A] separate the conditions:
-   - a fragment satisfying (S) that is not embeddable, so the subgroup hypothesis cannot be dropped;
-   - an embeddable fragment violating (S), so (S) is not necessary.
+1. **N1 [A].** On Main's linear rule, the class-A and A\* record indicators span exactly the characters in $U_E=\bigcup_tW_t$, where $W_t=(\ker B_t)^\perp$. Under point masses, the fragment is simplex-embeddable iff $U_E$ is a subgroup; each direction is proved separately. On the $d=1$, $q=2$ instance with a single-site observer (Lemma S), $U_E$ is a subgroup for $t_R\le2$ and not for $t_R=3$.
+2. **N2 [A].** The plan's candidate holds: (S) together with "$K$ a subgroup" is sufficient for embeddability. A weaker two-sided trace condition (T) is also sufficient (Theorem T). Two exact counterexamples [A] fix the relation between the conditions:
+   - X1 satisfies (S) and is not embeddable, so the subgroup hypothesis cannot be dropped.
+   - X2 violates (S) and is embeddable, so (S) is not necessary.
 
-   On $Y=\mathbb Z_2^2$ (T) is necessary and sufficient. In general its necessity is open. The smallest open case is $\mathbb Z_2^3$, which needs computation approval.
-3. **N3 [A].** If the preparer and the measurer use the same record family, (S) holds, and (T) holds whenever the two families are equal. Such fragments are therefore R-C.
+   On $\mathbb Z_2^2$, (T) holds iff the fragment is embeddable. Whether (T) is necessary in general is open. The smallest open case is $\mathbb Z_2^3$, and settling it needs computation approval.
+3. **N3 [A].** Under NR as fixed (one observer region $O$, records from $O$ or from $O'\supseteq O$), I find no native violation of (S):
+   - (a) and (b) are proved to preserve (S).
+   - (c) preserves (S) in the instance of Lemma S for $h_0,t_R\in\{2,3\}$.
+   - (d) is not examined.
 
-   A native asymmetry exists through region exclusion. On the $d=1$ instance of (xiii) with A5 and $q=2$, take a single-site measurer with class-A readouts at ticks $\le3$. The preparer is the measurer's read domain and selects on its own tick-0 configuration. (S) fails for this fragment.
+   (S) does fail under one further reading, **R-2R**: that a second region's tick-0 setting counts as a realizable preparation for $O$'s fragment. Whether R-2R is admissible is an **owner question**. Under R-2R the violation comes from region assignment together with the T1 cone deadline at $t_R=3$, and so engages mechanism (c) in part. It is the mechanism already characterized in OA-3 N4.2 and MECH-2 (CONFIRMING/BORDERLINE). The same construction gives R-B on a trivial shift, so it is no evidence about Main's rule.
 4. **N4 [A].**
-   - (a) Exact joint realizability holds iff one realizable record refines both, with capacity cost $|W_t+W_{t'}|$. The measurer of N3 cannot jointly read its tick-2 and tick-3 records.
-   - (b) The realizable effect characters form a finite orbit segment of the transposed update. At cone-bounded horizons the segment is not closed under that action, so the finite form of V4′ is not supplied.
-   - (c) The N3 configuration has a Lemma D square, and its four corner preparations are realizable. The plan's rule therefore reports **R-B**.
+   - (a) Exact joint realizability holds iff one realizable record refines both. The capacity cost is $|W_t+W_{t'}|$.
+   - (b) In the instance of Lemma S, the realizable character segment is not closed under the induced update action at $t_R=2$.
+   - (c) Under R-2R, the configuration of N3 carries a square whose four corners are realizable, so the plan's rule gives **R-B (T1 variant)**. This is a placement of a restricted description, not nonclassicality of the dynamics. It is not counted.
+5. **Regimes on Main's linear rule in this scope.**
+   - Symmetric capability ($\mathcal W'=\mathcal W$): R-C.
+   - Asymmetry under R-2R with T1: R-B.
+   - Quantum-compatible nonclassical (R-N(q)): none found. Mechanisms (c), (d) and $\mathcal W'\subsetneq\mathcal W$ are not examined in general.
 
-   The R-B label applies to that restricted description of a deterministic classical carrier. It is not nonclassicality of the dynamics.
-5. **Regimes found on Main's linear rule in this scope:**
-   - R-C under symmetric capability;
-   - R-B under region asymmetry;
-   - no R-N(q) mechanism.
+   X1 (abstract) is contextual and has POM score exactly $3/4$, yet admits no quantum model. It is a witness of R-SEL's own caveat that R-N certifies the bounds only.
 
-   An abstract fragment of the dual-gbit type (N2) is contextual and meets the two-bit POM bound $3/4$, yet has no quantum realization. The R-SEL battery label R-N therefore admits fragments that are provably not quantum-realizable.
+**Gem verdict (§A.31, test fixed in §4): gem.** NEW at N2 (Theorem T and Corollary ii). N1 is ELABORATING, N3 CONFIRMING/BORDERLINE, N4 CONFIRMING/ELABORATING. Propagation is deferred to independent review, and no manuscript is changed.
 
-**Gem verdict (§A.31, test fixed in §4): gem.** NEW at N2 and N3; N1 ELABORATING; N4 CONFIRMING/ELABORATING. Propagation is deferred to independent review. No manuscript is changed.
+**Prior work (§A.19).**
+
+- N1's affine record form is MECH-1 Lemma A, as restated in OA-2 Theorem E(a). Coset-uniform record laws are obsmu Proposition C and TUNE-1 Lemma A-T (all cited in `oa-2-20261112/OA-2-REPORT-r4.md` N2.4).
+- X1 is the "gbit's dual form" of OA-2's "Counterexample to r1's version" (`OA-2-REPORT-r4.md`, about lines 290–316), and the "shape (b) dual" of `oa-3-20261112/OA-3-REPORT-r4.md`.
+- OA-2 Theorem E(b) gives embeddability of the affine class under nested records (its (H4)) and spanning (SP). OA-3 N4 treats non-nested reads under heralded composites.
+- Theorem T assumes neither nested records nor heralded composites; its hypothesis is the trace condition instead. Its relation to OA-3 N4.3 is not traced in detail here.
 
 ## Notation and hypotheses
 
-- $Y$ is the configuration group of the measurer's read domain. It is finite abelian (Lemma A, restated in `PUR/RESULT.md`), with the value group $G$ of (xiii).
-- $\widehat Y$ is its character group, written additively. For $G=\mathbb Z_2$, characters are $\mathbb F_2$-linear functionals $w$ with $\chi_w(y)=(-1)^{w(y)}$.
-- For $H\le Y$, $H^\perp\le\widehat Y$ is its annihilator, and $|H^\perp|=|Y/H|$.
-- A record is affine, $y\mapsto a+By$, with $B:Y\to C$ a homomorphism; its *character group* is $W(B)=(\ker B)^\perp$.
-- The measurer's records form the effect family $\mathcal W=\{W_t\}$. The preparation selection records form the preparation family $\mathcal W'=\{W'_i\}$.
-- Write $U_E=\bigcup\mathcal W$, $K'=\bigcup\mathcal W'$ and $M=K'\cap U_E$. The plan's $K$ is $K'\cap\langle U_E\rangle$, the support pushed to $J=Y/\bigcap_t\ker B_t$, with $\widehat J=\langle U_E\rangle$.
+**The read domain.** $Y$ is the configuration group of the measurer's read domain. It is finite abelian directly from the posit ledger: the ball is finite by (ix), and each site carries a previous and a current value in the finite group $G$ of (xiii), under (viii).
 
-Hypotheses for N2–N4:
+**Characters.** $\widehat Y$ is the character group of $Y$, written additively. For $G=\mathbb Z_2$, characters are $\mathbb F_2$-linear functionals $w$, with $\chi_w(y)=(-1)^{w(y)}$. For $H\le Y$, $H^\perp\le\widehat Y$ is the annihilator, and $|H^\perp|=|Y/H|$.
 
-- (H1) Every effect record and every selection record is affine in $y$. N1 shows this for class A and A\* on the linear rule.
-- (H2) The law on $Y$ is uniform, under (iv).
-- (H3) Each selecting record contributes its selection on every value. This is P2's "every record value".
-- (H4) Effects are coarse-grainings and mixtures of record indicators. Preparations are mixtures of selections; any subset of the mixtures may be realizable.
+**Records.** A record is affine, $y\mapsto a+By$, where $B$ is a homomorphism. Its character group is $W(B)=(\ker B)^\perp$.
+
+**Families.** The effect family is $\mathcal W=\{W_t\}$ and the preparation family is $\mathcal W'=\{W'_i\}$. We write
+$$U_E=\textstyle\bigcup\mathcal W,\qquad K'=\bigcup\mathcal W',\qquad M=K'\cap U_E,$$
+and $K=K'\cap\langle U_E\rangle$, which is the plan's $K$ on $J=Y/\bigcap_t\ker B_t$, with $\widehat J=\langle U_E\rangle$.
+
+**Hypotheses.**
+
+- (H1) Effect and selection records are affine in $y$.
+- (H2) The law on $Y$ is uniform, by (iv).
+- (H3) Each selecting record contributes its selection on every value.
+- (H4) Every coarse-graining of every effect record is realizable (NR item 3). Effects are those coarse-grainings and their mixtures. Preparations are mixtures of selections; any subset of the mixtures may be realizable.
 - (H5) Selection records do not depend on the measurer's choice of procedure.
 
-Fourier facts used [A]:
+**Fourier facts [A].**
 
-- The uniform law on a coset $a+H$ has transform $\overline{\chi_w(a)}\,\mathbf 1[w\in H^\perp]$.
-- The indicator of a coset of $H$ has transform supported on $H^\perp$.
-- For a subgroup $S\le\widehat Y$, multiplying a transform by $\mathbf 1_S$ is convolution with the uniform law on $S^\perp$. It therefore maps probability laws to probability laws and $[0,1]$-valued functions to $[0,1]$-valued functions.
+- The uniform law on a coset $a+H$ has transform $\overline{\chi_w(a)}\mathbf 1[w\in H^\perp]$.
+- Indicators of cosets of $H$ have transforms supported on $H^\perp$.
+- For a subgroup $S\le\widehat Y$, multiplying a transform by $\mathbf 1_S$ is convolution with the uniform law on $S^\perp$. It preserves probability laws and $[0,1]$-valued functions.
 - Parseval: $\sum_yP(y)e(y)=|Y|^{-1}\sum_w\hat P(w)\overline{\hat e(w)}$.
 
 ## N1. Character form of class-A records [A]
 
-*Restated Lemma W.* By A5, $F$ in (xiii) is a group endomorphism, so the phase-space step $\Phi$ is one. A setting $s$ gives $x(0)=E_Os+E_{\bar O}y$, so the record is $r_t=P_O\Phi^tx(0)=A_ts+B_ty$, with $A_t$ and $B_t$ homomorphisms. For A\*, replace $O$ by $O'$ in the embeddings, take $B_t=P_O\Phi^tE_{\overline{O'}}$ on the ball of $O'$, and the proof is unchanged.
+*Lemma W, restated.* By A5, the update $\Phi$ is a group endomorphism. Hence
+$$r_t=P_O\Phi^t(E_Os+E_{\bar O}y)=A_ts+B_ty.$$
+For A\*, take $B_t=P_O\Phi^tE_{\overline{O'}}$ on the ball of $O'$.
 
-*Span, (⊆).* For fixed $(s,t)$, $\mathbf 1[r_t=c]=\mathbf 1[B_ty=c-A_ts]$. This is the indicator of a coset of $\ker B_t$, or zero, and coarse-grainings are sums of such indicators. These are $\ker B_t$-invariant, hence in $\mathrm{span}\{\chi_w:w\in W_t\}$.
+*Span, (⊆).* $\mathbf 1[r_t=c]=\mathbf 1[B_ty=c-A_ts]$ is a coset indicator of $\ker B_t$, or zero. Coarse-grainings are sums of these. All of them lie in $\mathrm{span}\{\chi_w:w\in W_t\}$.
 
-*Span, (⊇).* With $s$ fixed, as $c$ ranges over $\mathrm{im}B_t$ the indicators run over all cosets of $\ker B_t$. Their span is all $\ker B_t$-invariant functions, which is $\mathrm{span}\{\chi_w:w\in W_t\}$. Characters are linearly independent, so the union over $t$ spans $\mathrm{span}\{\chi_w:w\in U_E\}$. ∎
+*Span, (⊇).* As $c$ ranges over $\mathrm{im}B_t$, the cosets of $\ker B_t$ span all $\ker B_t$-invariant functions. Characters are linearly independent, so the union over $t$ spans exactly the characters in $U_E$. ∎
 
-The setting only relabels outcomes, so the span does not depend on $s$. Adaptive records under nonlinear policies are not coset indicators in general and are not covered.
+The setting only relabels outcomes.
 
-*(G), (⇐).* If $U_E$ is a subgroup, it equals $\langle U_E\rangle=\widehat J$. Then $V=\mathrm{Fun}(J)$, which is a unital subalgebra, and Lemma C (sufficiency) gives embeddability. ∎
+*(G), (⇐).* With point masses, $\widehat Y\in\mathcal W'$. If $U_E$ is a subgroup, every trace is a subgroup: $W_t\cap K'=W_t$ and $\widehat Y\cap U_E=U_E$. Theorem T (N2) then gives embeddability. Equivalently: $V=\mathrm{Fun}(J)$, so no two distinct point-mass states are equivalent, and the identity on $J$ is an embedding. ∎
 
-*(G), (⇒).* Suppose the fragment is embeddable. Then $V$ is a unital subalgebra by Lemma C (necessity), restated below. For $w,w'\in U_E$, $\chi_w\chi_{w'}=\chi_{w+w'}\in V$, and by independence of characters $w+w'\in U_E$. So $U_E$ is a finite subset closed under addition and containing $0$, hence a subgroup. ∎
+*(G), (⇒).* An embedding makes $V$ a unital subalgebra, by Lemma C (necessity), restated below. Then $\chi_w\chi_{w'}=\chi_{w+w'}\in V$, and by independence of characters $w+w'\in U_E$. So $U_E$ is a subgroup. ∎
 
-*Lemma C (necessity), restated from R-SEL (off `main`).* Let $p_j=\iota_S(\delta_j)$ and $r_e=\iota_E(e)$. From $r_e\cdot p_j=e(j)\in\{0,1\}$, distinct atoms have disjoint supports, so the $p_j$ are linearly independent. Then $c\in V^\perp$ gives $\sum c_jp_j=0$, hence $c=0$, and $V=\mathrm{Fun}(J)$. ∎
+*Lemma C, necessity direction (restated from R-SEL; the sufficiency direction is not used here).* Let $p_j=\iota_S(\delta_j)$ and $r_e=\iota_E(e)$. Since $r_e\cdot p_j=e(j)\in\{0,1\}$, distinct atoms have disjoint supports, so the $p_j$ are linearly independent. Any $c\in V^\perp$ then gives $\sum c_jp_j=0$, hence $c=0$, so $V=\mathrm{Fun}(J)$. ∎
 
-*Postdictions, without adjustment.*
+*Postdictions.*
 
-- $\mathcal M_0$ has $U_E=\{0,e_z,e_x\}$. This is not a subgroup, so the fragment is not embeddable, in agreement with the Farkas certificate in $\mathbb Q$ [E, `CM/01`, off `main`].
-- $\mathcal M_1$ adds $e_z+e_x$, giving the whole group, so the fragment is embeddable, in agreement with the 4-term embedding [E, same].
-- Arm L, `CM/02` K4. Lemma Q (on `main`) states that the undisturbed sequence $\lambda_t$ is a record of the K4 menu, and that every record is a function of $\lambda_t$. With open-loop words every record is affine, so $U_E=W(\lambda_t)$, a subgroup, and the fragment is a subalgebra. This is a structural postdiction conditional on Lemma Q. Reproducing the 65 layouts numerically needs approval.
+- $\mathcal M_0$: $U_E=\{0,e_z,e_x\}$ is not a subgroup, so the fragment is not embeddable [E, `CM/01` Farkas certificate, off `main`].
+- $\mathcal M_1$: adding $e_z+e_x$ gives a subgroup, so the fragment is embeddable [E].
+- Arm L, `CM/02` K4: if $\lambda_t$ is a record of that menu (Lemma Q, on `main`), then $U_E=W(\lambda_t)$ is a subgroup and the fragment is a subalgebra. This is structural and conditional on Lemma Q. The numeric check needs approval.
 
-The criterion is not applied to arm N (C-scope).
+The criterion is not applied to arm N.
 
-*Single-site records on the $d=1$ instance (Lemma S) [A].* Take $q=2$, $F_i=x_{i-1}+x_{i+1}$ (center independence (xi)), and a ring of $n\ge7$ sites. Write $p_i=x_i(-1)$ and $c_i=x_i(0)$, with $O=\{0\}$ and setting $(p_0,c_0)$. Then:
+*Lemma S (the $d=1$ instance).* Setting: $q=2$, $F_i=x_{i-1}+x_{i+1}$, a ring of $n\ge7$ sites, $p_i=x_i(-1)$, $c_i=x_i(0)$, $O=\{0\}$, and setting $(p_0,c_0)$. Then
+$$x_i(1)=c_{i-1}+c_{i+1}+p_i,$$
+$$x_i(2)=c_{i-2}+c_i+c_{i+2}+p_{i-1}+p_{i+1},$$
+$$x_0(3)=c_{-3}+c_3+p_{-2}+p_2+c_{-1}+c_1+p_0.$$
+Put $f_1=c_{-1}+c_1$, $f_2=c_{-2}+c_2+p_{-1}+p_1$ and $h=c_{-3}+c_3+p_{-2}+p_2$. These are independent. The record character groups are
+$$W_1=\langle f_1\rangle,\qquad W_2=\langle f_1,f_2\rangle,\qquad W_3=\langle f_2,f_1+h\rangle.$$
 
-- $x_i(1)=c_{i-1}+c_{i+1}+p_i$;
-- $x_i(2)=c_{i-2}+c_i+c_{i+2}+p_{i-1}+p_{i+1}$;
-- $x_0(3)=x_{-1}(2)+x_1(2)+x_0(1)=c_{-3}+c_3+p_{-2}+p_2+c_{-1}+c_1+p_0$.
+- $t_R\le2$: $U_E=W_2$, a subgroup.
+- $t_R=3$: $U_E=W_2\cup W_3$ has 6 elements and $\langle U_E\rangle$ has 8. It misses $h$ and $f_2+h$, so it is not a subgroup.
+- The reflection $i\mapsto-i$ fixes $f_1$, $f_2$ and $h$ (C-sym).
 
-With $f_1=c_{-1}+c_1$, $f_2=c_{-2}+c_2+p_{-1}+p_1$ and $h=c_{-3}+c_3+p_{-2}+p_2$, which are independent with disjoint supports:
-
-- $W_1=\langle f_1\rangle$;
-- $W_2=\langle f_1,f_2\rangle$;
-- $W_3=\langle f_2,f_1+h\rangle$.
-
-For $t_R\le2$, $W_1\subseteq W_2$ and $U_E=W_2$ is a subgroup. For $t_R=3$, $U_E=W_2\cup W_3$ has 6 elements, while $\langle U_E\rangle$ has 8. The missing characters are $h$ and $f_2+h$, so $U_E$ is not a subgroup.
-
-The reflection $i\mapsto-i$ fixes $O$, and it fixes $f_1$, $f_2$ and $h$ elementwise (C-sym, green on paper).
-
-*Decision.* Both directions are proved, so the node goes to N2. **ELABORATING.** (G) is Lemma C in characters. Lemma S is a new evaluation, but under point masses only.
+*Decision.* Both directions are proved, so the investigation proceeds to N2. **ELABORATING.**
 
 ## N2. Capability symmetry (decisive node) [A]
 
-**Theorem T (sufficiency).** Assume (H1)–(H5). Suppose every effect trace $W_t\cap K'$ and every preparation trace $W'_i\cap U_E$ is a subgroup. Then the fragment is simplex-embeddable on the ontic space $\Lambda=Y$.
+**Theorem T (sufficiency).** Assume (H1)–(H5). Suppose every effect trace $W_t\cap K'$ and every preparation trace $W'_i\cap U_E$ is a subgroup. Then the fragment is simplex-embeddable on $\Lambda=Y$.
 
-*Proof.* Define the two maps by Fourier restriction to $M$:
+*Proof.*
 
-- $\iota_S(P)$ is the function with transform $\hat P\,\mathbf 1_M$;
-- $\iota_E(e)$ is the function with transform $\hat e\,\mathbf 1_M$.
+1. *The maps.* Let $\iota_S(P)$ be the function with transform $\hat P\mathbf 1_M$, and $\iota_E(e)$ the function with transform $\hat e\mathbf 1_M$. Both are linear.
+2. *States are positive.* For a selection on record $i$, $\hat P\mathbf 1_M=\hat P\mathbf 1_{W'_i\cap U_E}$. This is $P$ convolved with the uniform law on $(W'_i\cap U_E)^\perp$, so it is a probability law. Mixtures go to mixtures.
+3. *Effects lie in $[0,1]$.* For a coarse-grained indicator of record $t$, $\hat e\mathbf 1_M=\hat e\mathbf 1_{W_t\cap K'}$. This is a coset average, so it lies in $[0,1]$. Also $\iota_E(1)=1$.
+4. *Pairings are kept.* By Parseval the pairing reads only $M$, and both maps keep exactly $M$.
+5. *Effect classes.* By (H3) the preparations span the characters in $K'$. So effects are equivalent iff their transforms agree on $M$, and $\iota_E$ is constant on classes. This step and step 3 use (H4) for every coarse-graining.
+6. *State classes.* By (H4) the effects span the characters in $U_E$. So equivalent preparations agree on $M$, and $\iota_S$ is constant on classes.
 
-*Linearity.* Both maps are linear.
-
-*Positivity of $\iota_S$.* A selection on record $i$ has $\hat P$ supported on $W'_i\subseteq K'$, so $\hat P\mathbf 1_M=\hat P\mathbf 1_{W'_i\cap U_E}$. This is $P$ convolved with the uniform law on $(W'_i\cap U_E)^\perp$, a probability law. Mixtures map to mixtures.
-
-*Positivity of $\iota_E$.* A coarse-grained indicator of record $t$ has $\hat e$ supported on $W_t\subseteq U_E$, so $\hat e\mathbf 1_M=\hat e\mathbf 1_{W_t\cap K'}$. This is a coset average, with values in $[0,1]$. Mixtures map to mixtures, and $\iota_E(1)=1$ because $0\in M$.
-
-*Probabilities.* $\hat P$ is supported in $K'$ and $\hat e$ in $U_E$, so by Parseval the pairing reads only $M$. Both maps keep exactly the $M$-components, so all probabilities are reproduced.
-
-*Effect quotient.* By (H3) the selections on all values of record $i$ span $\mathrm{span}\{\chi_w:w\in W'_i\}$. So the preparations span $\mathrm{span}\{\chi_w:w\in K'\}$. Two effects are operationally equivalent iff their transforms agree on $K'\cap U_E=M$. Hence $\iota_E$ is constant on effect classes.
-
-*States.* Effects span $\mathrm{span}\{\chi_w:w\in U_E\}$, so equivalent preparations agree on $U_E$, hence on $M$. Hence $\iota_S$ is constant on state classes.
-
-The construction does not depend on which mixtures are realizable, so it holds with or without NR item 4. ∎
+Restricting the realizable mixtures changes nothing above. ∎
 
 **Corollaries [A].**
 
-- **(i) The plan's candidate.** Assume (S) and that $K$ is a subgroup. Then $M=K$, and every trace is an intersection of subgroups: $W_t\cap K'=W_t\cap K$ and $W'_i\cap U_E=W'_i\cap\langle U_E\rangle$. So (T) holds, and the fragment is embeddable.
+- **(i) Plan's candidate.** Assume (S) and that $K$ is a subgroup. Then $M=K$, and the traces are $W_t\cap K$ and $W'_i\cap\langle U_E\rangle$, both subgroups. So (T) holds. The construction in §3 of the plan is the same map. It needs (H3) for constancy on classes.
+- **(ii) Equal families.** If $\mathcal W'=\mathcal W$, then $M=U_E$ and every trace is a $W_t$. The fragment is embeddable whether or not $U_E$ is a subgroup.
+- **(iii) Point masses.** If $\widehat Y\in\mathcal W'$, then (T) is equivalent to (G). By Lemma C (necessity), (T) is then necessary and sufficient.
 
-  The §3 construction ($\Lambda=J/K^\perp$, conditional expectation on effect classes) is the same map. It needs (H3) for class-independence, which the plan did not state.
-- **(ii) Equal families.** If $\mathcal W'=\mathcal W$, then $M=U_E$ and every trace is $W_t$ itself. The fragment is therefore embeddable whether or not $U_E$ is a subgroup.
-- **(iii) Point masses.** Suppose $\widehat Y\in\mathcal W'$. Then (T) holds iff $U_E$ is a subgroup, which is (G). On this class (T) is therefore necessary and sufficient, by Lemma C (C-Lemma C, on paper, in general).
+**Scope.** Theorem T extends (G) from point masses to coset selections on the affine class. Within this class it reduces to Lemma G (ii): under spanning on both sides, $M=\widehat Y$, so every trace is trivially a subgroup. Lemma C covers arbitrary 0/1 records, including arm N, and Lemma G covers general classical controls. Neither is subsumed by Theorem T.
 
-**Counterexample X1: (S) without the subgroup hypothesis is not sufficient (exact) [A].** Take $Y=\mathbb Z_2^2$, $\mathcal W=\{\widehat Y\}$ (a complete read) and $\mathcal W'=\{\langle e_z\rangle,\langle e_x\rangle\}$.
+**X1: (S) without the subgroup hypothesis is not sufficient (exact) [A].** This is OA-2's "gbit's dual form" (OA-3's "shape (b) dual"). The new elements here are the exact POM value, the absence of any quantum model, and its role as a counterexample to (S).
 
-- (S) holds, since $K=\{0,e_z,e_x\}\subseteq U_E$.
-- $K$ is not a subgroup.
-- In coordinates $(1,\langle\chi_z\rangle,\langle\chi_x\rangle)$ the states are $(1,\pm1,0)$ and $(1,0,\pm1)$, a diamond cone. The effect cone is generated by $(1,\pm1,\pm1)/4$, a square cone.
-- The map $L(1,u,v)=(1,u+v,u-v)$, with $L^{-T}$ on effects, fixes the unit. It carries this pair onto the gbit's: states $(1,\pm1,\pm1)$, effects generated by $u\pm z$ and $u\pm x$.
+*Setup.* $Y=\mathbb Z_2^2$. Effects: a complete read, $\mathcal W=\{\widehat Y\}$. Preparations: $\mathcal W'=\{\langle e_z\rangle,\langle e_x\rangle\}$. Then (S) holds, since $K=\{0,e_z,e_x\}\subseteq U_E$, but $K$ is not a subgroup.
 
-Embeddability depends only on the state cone, the effect cone and the unit, for effect sets closed under $e\mapsto u-e$. The reason is that positivity of $\iota_E$ on an effect set is positivity on its cone. The gbit is not embeddable by Lemma C, and the corpus also holds a Farkas certificate for it [E, `CM/01`]. So X1 is not embeddable.
+*Cones.* In coordinates $(1,\langle\chi_z\rangle,\langle\chi_x\rangle)$:
 
-**Counterexample X2: (S) is not necessary (exact) [A].** Take $Y=\mathbb Z_2^2$, $\mathcal W=\{\langle e_z\rangle,\langle e_x\rangle\}$ ($Z$ and $X$ reads) and $\mathcal W'=\{\langle e_z\rangle,\langle e_x\rangle,\langle e_z+e_x\rangle\}$.
+- the states are $(1,\pm1,0)$ and $(1,0,\pm1)$;
+- the effect cone is generated by $(1,\pm1,\pm1)/4$.
 
-- (S) fails: $K=\widehat Y\not\subseteq U_E$, because the parity preparations resolve $e_z+e_x$.
-- (T) holds: the traces are $\langle e_z\rangle$, $\langle e_x\rangle$ and $\{0\}$.
-- An explicit embedding exists. Every preparation goes to its actual law, except that the parity preparations go to the uniform law. Effects go to their actual indicators. This is a subfragment of Spekkens' toy bit, consistent with CC4.
+*Isomorphism with the gbit.* The map $L(1,u,v)=(1,u+v,u-v)$, with $L^{-T}$ on effects, fixes the unit. It carries the triple (state cone, effect cone, unit) onto the gbit's. Embeddability depends only on that triple, for effect sets closed under $e\mapsto u-e$, because positivity on an effect set is positivity on its cone. The gbit is not embeddable by Lemma C (necessity), so neither is X1.
+
+*Effect sets differ.* The two fragments differ in their effect sets. Under $L^{-T}$, X1's sharp effects (the classes of the point indicators) go to $Z_0/2$, $Z_1/2$, $X_0/2$ and $X_1/2$, where $Z_0=(u+z)/2$ and so on. This is why X1's POM score is $3/4$ (footnote \*).
+
+**X2: (S) is not necessary (exact) [A].**
+
+*Setup.* $Y=\mathbb Z_2^2$. Effects: the $Z$ and $X$ reads, $\mathcal W=\{\langle e_z\rangle,\langle e_x\rangle\}$. Preparations: $\mathcal W'=\{\langle e_z\rangle,\langle e_x\rangle,\langle e_z+e_x\rangle\}$.
+
+*Conditions.* (S) fails: $K=\widehat Y\not\subseteq U_E$. (T) holds: the traces are $\langle e_z\rangle$, $\langle e_x\rangle$ and $\{0\}$.
+
+*Embedding.* Send each preparation to its actual law, except the parity preparations, which go to the uniform law. Send each effect to its actual indicator. This is a subfragment of Spekkens' toy bit, consistent with CC4.
 
 **Necessity on $\mathbb Z_2^2$ [A].** On $\mathbb Z_2^2$, a union of subgroups fails to be a subgroup exactly when it is two lines. So (T) fails in exactly two cases:
 
-- (A) $\widehat Y\in\mathcal W'$ and $U_E$ is two lines. This is the gbit: the state set is the convex hull of the point masses whatever else is prepared. It is not embeddable.
-- (B) $\widehat Y\in\mathcal W$ and $K'$ is two lines. This is X1, which is not embeddable.
+- (A) $\widehat Y\in\mathcal W'$ and $U_E$ is two lines. This is the gbit, which is not embeddable.
+- (B) $\widehat Y\in\mathcal W$ and $K'$ is two lines. This is X1, using (H4) for the complete read's coarse-grainings. It is not embeddable.
 
-So on $\mathbb Z_2^2$, (T) holds iff the fragment is embeddable, with one direction per case. The smallest open case is $\mathbb Z_2^3$: enumerating the pairs of subgroup families up to $GL(3,2)$ with an exact T3 for each case. **This needs separate approval.**
+Hence on $\mathbb Z_2^2$, (T) holds iff the fragment is embeddable. The smallest open case is $\mathbb Z_2^3$; it **needs separate approval**.
 
-*Decision.* Sufficiency is proved with the effect quotient handled, under hypotheses (H1)–(H5). (S) stands in the proved direction only. The route stays open, and N3 runs. **NEW.** Theorem T is strictly stronger than Lemma C, Lemma G (ii) and the plan's candidate. Corollary (ii) constrains the regimes: on the linear rule with symmetric capability, every fragment is R-C. X1 and X2 are exact.
+*Decision.* Sufficiency is proved under (H1)–(H5), with the effect quotient handled. (S) stands in the proved direction only, so the investigation proceeds to N3. **NEW**: Corollary (ii) constrains the regimes, since on the linear rule symmetric capability gives R-C. X1 and X2 are exact.
 
 ## N3. Native source of asymmetry [A]
 
-(S) is tested as the plan's rule requires. (T) is reported beside it.
+**(a) Same region with internal memory (A\*): (S) is preserved.**
 
-**(a) Same region with internal memory (A\*): (S) preserved.** Every selection record of the measurer's own class at a tick $\le t_R$ is a record in $\mathcal W$, so $\mathcal W'\subseteq\mathcal W$ and $K\subseteq K'\subseteq U_E$.
+- A selection record of the observer's own class at tick $\le t_R$ lies in $\mathcal W$.
+- A joint record is one configuration of $O'$ at one tick. Later overwrite under (xv) does not remove it from $\mathcal W$.
+- Sequential discarding requires the decision to be held, so it is again a joint record.
 
-A joint record used to select exists only as one configuration of $O'$ at one tick $T$. If $T\le t_R$, that configuration is a member of $\mathcal W$, and later overwrite under (xv) cannot remove it. Overwrite matters only if $T>t_R$, which is mechanism (c). Sequential discarding on two ticks needs the discard decision to be held as a record, so it is again a joint record of some region.
+Hence $K\subseteq K'\subseteq U_E$. If $\mathcal W'=\mathcal W$, (T) also holds. In the instance of Lemma S with $\mathcal W'\subsetneq\mathcal W$, (T) holds for $h_0,t_R\in\{2,3\}$; for example $W_3\cap W_2=\langle f_2\rangle$.
 
-When the two families are equal, (T) holds by Corollary (ii). When $\mathcal W'\subsetneq\mathcal W$, (T) can fail (the type of X1). For Lemma S it does not: with $h_0,t_R\in\{2,3\}$ every trace is a subgroup, for example $W_3\cap W_2=\langle f_2\rangle$.
+**(b) Screened mixing selectors: (S) is preserved.** Under NR item 4, a mixture is $\sum_vP(\sigma=v)P_v$, where the components $P_v$ are realizable preparations, i.e. selections on records of the class. Its transform is supported in $\bigcup_v\mathrm{supp}\hat P_v\subseteq K'$. Mixing therefore adds no character, whether the selector is screened by region exclusion or by the cone. A selector's own characters enter $K$ only if a preparation selects on the selector itself, and for a selector outside $O$ and $O'$ that is reading R-2R.
 
-**(b) Screening by region exclusion: first violation.** The configuration:
+**(c) The cone deadline.** In the instance of Lemma S, (S) and (T) hold for every pair $h_0,t_R\in\{2,3\}$. For $t_R=2$ and $h_0=3$, for instance, $K=(W_2\cup W_3)\cap W_2=W_2\subseteq U_E$. No general proof is given; that is the remaining gap.
 
-- *Substratum:* the $d=1$ periodic instance of (xiii) with A5, $q=2$, $F$ the nearest-neighbour sum, and $n\ge7$ sites.
-- *Measurer:* $O=\{0\}$, class A, all settings, readout ticks $t\le3$. Its capacity is $|C_O|=4$.
-- *Preparer:* $E=B(0,3)\setminus\{0\}$, the measurer's read domain. Its capacity is $2^{12}$.
-- *Preparation:* $E$ selects on its tick-0 configuration under uniform (iv). This is NR's selection on a realizable record: a class-A record at readout tick 0, which is $E$'s setting in the sense of R-SEL D1, P1.
+**(d) Symplectic access (S-L7, CC4).** Not examined; this is also a remaining gap.
 
-The selection precedes every readout. It is independent of the measurer's procedure, because $E\cap O=\varnothing$. It gives point masses on $Y$. So $K=\langle U_E\rangle=\langle f_1,f_2,h\rangle\not\subseteq U_E$, and (S) fails. The trace $\widehat Y\cap U_E=U_E$ is not a subgroup, so (T) fails too.
+**Outcome under NR as fixed.** No native violation of (S) was found in (a), in (b), or in (c) within the instance. The gaps are (c) in general and (d). If the observer is $O\cup E$, with $E$ as below, then (S) holds.
 
-Region exclusion, as worded in the plan, keeps the selector out of $O$'s cells but not out of $O$'s dependency ball, so it does not screen the selector's content. The parity mixtures that N4(c) needs come from coarse-grained selection on $E$'s record, with no mixing selector.
+**Reading R-2R (owner question): the construction.**
 
-**Outcome:** native asymmetry exists. Mechanisms (c) (cone deadline) and (d) (symplectic access, S-L7 and CC4) are not examined, because the rule ends the node at the first violation. They remain the stated gaps for any symmetric-capability claim beyond (a).
+- Substratum: the $d=1$ instance of (xiii) with A5, $q=2$, $n\ge7$.
+- Measurer: $O=\{0\}$, class A, $t_R=3$, capacity 4.
+- Preparer: the region $E=B(0,3)\setminus\{0\}$, selecting on its tick-0 configuration under uniform (iv), which is $E$'s setting in the sense of R-SEL D1/P1. This gives point masses on $Y$.
+- (H5) holds, since $E\cap O=\varnothing$.
 
-**Hidden assumption exposed (NEW).** R-SEL counts point-mass preparations as "supplied, not native". That classification restricts preparations to records of the measuring class (R-SEL's P2). Under this plan's NR, a second region's class-A setting on the read domain is a realizable preparation and gives point masses natively. R-SEL's C1 placement is in arm N, outside this criterion's scope. Whether its counting changes is left to an owner decision on R-SEL and is not applied here. The R-B placements on the linear rule depend, as the productivity test anticipated, on preparation capability exceeding measurement capability. N3(b) shows that excess is reachable natively, by assigning regions.
+Then $K=\langle f_1,f_2,h\rangle\not\subseteq U_E$, so (S) fails, and (T) fails as well.
+
+*The deadline is essential.* At $t_R\le2$, $U_E$ is a subgroup and the same preparations are embeddable (Corollary iii). The violation therefore comes from region assignment together with the T1 cone deadline, which engages mechanism (c) in part.
+
+*Prior work.* This is the mechanism of OA-3 N4.2: a preparation with more capability than a one-cell reader gives an exact gbit, there "imposed by convention, not native". It is also MECH-2's read-restriction instance with its caveat, quoted in OA-2 Corollary B′: "not a nonclassicality witness unless the missing reads are absent for a physical reason". **CONFIRMING/BORDERLINE.**
+
+*Shift countercontrol.* Take the 3-cell cyclic shift of OA-3 N4.2 with a single-cell reader. Its tick-1 and tick-2 reads have character groups $\langle x\rangle$ and $\langle y\rangle$. Point masses come from the other cells' tick-0 setting. Then $U_E=\langle x\rangle\cup\langle y\rangle$ is not a subgroup, and the fragment is gbit-type, R-B. The construction thus does not discriminate a trivial shift. It is scoped accordingly: it bears on no property of Main's rule.
+
+*Owner's inactive list.* The construction is a contextuality construction resting only on restricted access, which is the owner's inactive item. It is recorded only, and nothing further is pursued.
+
+*On R-SEL.* R-SEL's P2 states its same-class restriction openly (records of the measuring class at horizon $\ge1$; C2 used horizons 1 and 2). D1 classes P2 as forced but gives no argument that preparations must be same-class. R-2R is the alternative reading. Whether it is admissible is for the owner, and R-SEL's counting is not changed here.
 
 ## N4. Joint measurability, transformations, squares [A]
 
-**(a) Joint realizability.** Two record families $t$ and $t'$ are jointly realizable as functions on $Y$ iff some realizable record $R$ has $W_t+W_{t'}\subseteq W(R)$.
+**(a) Joint realizability.** Records $t$ and $t'$ are jointly realizable as functions on $Y$ iff some realizable record $R$ has $W_t+W_{t'}\subseteq W(R)$.
 
-- *(⇐)* $\ker B_R\subseteq\ker B_t\cap\ker B_{t'}$, so both records factor through $B_R$, and coarse-grainings of $R$ give both.
-- *(⇒)* An indicator is an extreme point of $[0,1]^Y$. So a mixture of stochastic post-processings of records that equals it does so in every component. A component $\sum_mq(c\mid m)\mathbf 1[R=m]$ that is $\{0,1\}$-valued makes $r_t$ constant on $R$-cosets, which gives $\ker B_R\subseteq\ker B_t$. The same holds for $t'$.
+- (⇐) Both records factor through $B_R$.
+- (⇒) An indicator is an extreme point of $[0,1]^Y$, so every component of a mixture that equals it is $\{0,1\}$-valued. Such a component makes $r_t$ constant on $R$-cosets.
 
-*Capacity.* $R$ takes at least $|Y/(\ker B_t\cap\ker B_{t'})|=|W_t+W_{t'}|$ values, so its region needs $|C_{O_R}|\ge|W_t+W_{t'}|$ under (xv). In Lemma S, $|W_2+W_3|=8>|C_O|=4$, so the tick-2 and tick-3 reads of site 0 have no joint realization within $O$. The region $\{-1,0,1\}$ at tick 3 does realize them, since $x_0(1)=x_0(3)+x_{-1}(2)+x_1(2)$.
+*Capacity.* $R$ takes at least $|W_t+W_{t'}|$ values (xv). In Lemma S, $|W_2+W_3|=8>|C_O|=4$, so $O$ cannot jointly read its tick-2 and tick-3 records. The region $\{-1,0,1\}$ at tick 3 holds both, since $x_0(1)=x_0(3)+x_{-1}(2)+x_1(2)$. For operational joint measurability only (⇐) is claimed. **CONFIRMING/ELABORATING.**
 
-Operational joint measurability, which only requires agreement on the realizable preparations, is weaker. Only (⇐) is claimed for it.
+**(b) Induced action, instance of Lemma S.**
 
-**(b) Induced action.** The pullback of $\chi_w$ under $\Phi$ is $\chi_{\Phi^Tw}$. So $W_t=E_{\bar O}^T(\Phi^T)^t\widehat W_O$, where $\widehat W_O$ is the group of characters supported on $O$. The realizable effect characters are the image of the finite orbit segment $\bigcup_{t\le t_R}(\Phi^T)^t\widehat W_O$.
+- The pullback of $\chi_w$ under $\Phi$ is $\chi_{\Phi^Tw}$, so $W_t=E_{\bar O}^T(\Phi^T)^t\widehat W_O$.
+- At $t_R=2$, the next step contains $x_0(3)$, which reads $c_{\pm3}$. So the segment $\bigcup_{t\le2}(\Phi^T)^t\widehat W_O$ is not closed under $\Phi^T$.
+- In this instance, therefore, the finite form of V4′ (`SeedOrbitAvailable`) is not supplied at that deadline. On a finite ring, closure holds once $t_R$ reaches the period of $\Phi$.
 
-The segment is closed under $\Phi^T$ iff $(\Phi^T)^{t_R+1}\widehat W_O$ lies in it. In Lemma S with $t_R=2$, the next step contains $x_0(3)$, which reads $c_{\pm3}$, outside every character of ticks $\le2$. So the segment is not closed.
+The general claim is not proved. It would need the light-cone edge coefficient to be nonzero, and over non-prime $\mathbb Z_q$ that coefficient can vanish. **ELABORATING.**
 
-On a finite ring the orbit is periodic, and closure holds once $t_R$ reaches the period of $\Phi$. For a deadline-bounded menu, the finite form of V4′ (`SeedOrbitAvailable`, the native cyclic group acting on the seed) is therefore not supplied. OG-1 and EFF-1 keep it as an unsourced hypothesis. **ELABORATING.**
+**(c) Square, under R-2R.**
 
-**(c) Square for the N3 configuration.** Use coordinates $(f_1,f_2,h)$ on $J\cong\mathbb F_2^3$, with $v_1=(0,0,1)$ and $v_2=(1,0,1)$. Every $w\in U_E=\{0,f_1,f_2,f_1+f_2,f_1+h,f_1+f_2+h\}$ vanishes on $v_1$ or on $v_2$. So for the atoms $a=0$, $b=v_1$, $c=v_2$, $d=v_1+v_2$:
-$$\chi_w(a)+\chi_w(d)-\chi_w(b)-\chi_w(c)=\chi_w(a)(1-\chi_w(v_1))(1-\chi_w(v_2))=0,$$
-and $e_a+e_d-e_b-e_c\in V^\perp$. The entries are integers.
+*The square.* Work in coordinates $(f_1,f_2,h)$ on $J\cong\mathbb F_2^3$, with $v_1=(0,0,1)$ and $v_2=(1,0,1)$. Every $w\in U_E$ vanishes on $v_1$ or on $v_2$. Hence, for the atoms $a=0$, $b=v_1$, $c=v_2$, $d=v_1+v_2$:
+$$\chi_w(a)+\chi_w(d)-\chi_w(b)-\chi_w(c)=\chi_w(a)(1-\chi_w(v_1))(1-\chi_w(v_2))=0.$$
+So $e_a+e_d-e_b-e_c\in V^\perp$, with integer entries.
 
-The corners are realizable as selections on $E$'s tick-0 configuration, for example $0$, $\{c_3=1\}$, $\{c_1=c_3=1\}$ and $\{c_1=1\}$. They are checked directly, without Lemma D:
+*Corners and queries.* The corners are realized by selections on $E$'s tick-0 configuration: $0$, $\{c_3=1\}$, $\{c_1=c_3=1\}$ and $\{c_1=1\}$. Then:
 
-- $r_2$ reads $f_1$, which separates $\{a,b\}$ from $\{c,d\}$;
-- $r_3$ reads $f_1+h$, which separates $\{a,c\}$ from $\{b,d\}$;
+- $r_2$ reads $f_1$ and separates $\{a,b\}$ from $\{c,d\}$;
+- $r_3$ reads $f_1+h$ and separates $\{a,c\}$ from $\{b,d\}$;
 - the parity mixtures agree on $V$.
 
-**Verdict by the plan's rule: R-B.** No score is computed. The certain outcomes and parity-obliviousness on $V$ are the structural content. Labels for this fragment:
-
-- *Generalized contextuality:* yes, for this fragment only.
-- *Quantum bound:* the two-bit POM quantum maximum $\cos^2(\pi/8)$ [P, Spekkens et al. 2009] is exceeded.
-- *Unrestricted classical representation:* not excluded. The carrier is deterministic and classical, and if the measurer also reads $\{-1,0,1\}$ at tick 3, $U_E$ becomes $\widehat J$ and the fragment is R-C.
-
-This is the gbit mechanism realized with NR preparations. Under the owner's inactive list, no score, search or extension is pursued. **CONFIRMING.**
+*Verdict.* By the plan's rule, **R-B (T1 variant)**, conditional on R-2R. No score is computed, and the result is not counted. The fragment is generalized-contextual for this fragment only. An unrestricted classical representation is not excluded: the configurations of $Y$, with their actual laws and response functions, reproduce every statistic, and are contextual only relative to the fragment's equivalences. Gbit statistics have no quantum model (footnote \*\*). **CONFIRMING.**
 
 ## Owner qualification: fragment table
 
-POM denotes the two-bit parity-oblivious multiplexing bound. CHSH is not applicable, because no composite is involved.
+POM is two-bit parity-oblivious multiplexing. CHSH does not apply, since no composite is involved.
 
-| Fragment | Generalized contextual (this fragment) | Quantum bounds | Quantum-realizable | Label |
-|---|---|---|---|---|
-| $\mathcal M_0$ = gbit ($Z/X$ reads, point masses) | yes (Lemma C) [A][E] | POM 1: violated | no | R-B |
-| $\mathcal M_1$ | no | respected | yes (classical) | R-C |
-| X1, dual gbit (complete read; $Z$/$X$-selected preparations) | yes [A] | POM $=3/4$ exactly: respected [A]\* | no [A]\*\* | battery R-N, not R-N(q) |
-| X2, toy subfragment | no | respected | yes | R-C |
-| Linear native, $\mathcal W'=\mathcal W$ (Corollary ii) | no | respected | yes | R-C |
-| N3/N4(c) configuration | yes [A] | POM 1: violated | no | R-B |
+R-SEL's labels:
 
-\* For preparations $m\pm p$ and $m\pm q$ in the diamond, with effects in the zonotope (whose linear part is $|b|+|c|\le\frac12$), the success is $\frac12+\frac18(\|p+q\|_\infty+\|p-q\|_\infty)\le\frac34$, since $\|p\|_1,\|q\|_1\le1$ and the sum is at most $2\max_i(|p_i|,|q_i|)$ (same coordinate) or $\|p\|_1+\|q\|_1$ (different coordinates), both $\le2$. The value $3/4$ is attained.
+- "R-N certifies these two bounds only."
+- "Sub-label **R-N(q)** when an exact finite-dimensional quantum realization of the fragment is exhibited; only R-N(q) is described as quantum-realizable."
 
-\*\* Suppose there is a quantum model $Q$. The generators $F_{ss'}$ (classes of the point indicators) satisfy $F_{++}+F_{--}=u/2$, so $Q(F_{++})\le I/2$, and $2Q(F_{++})$ and $2Q(F_{+-})$ are valid quantum effects. On the preparations $(z_0,x_0,x_1,z_1)$, labelled $00,01,10,11$, they give gbit statistics, with equal parity mixtures as density operators. That would give a quantum POM score of 1, above the quantum maximum [P]. So no quantum model exists, although the fragment's own effect set is not closed under that rescaling.
+| Fragment | Generalized contextual (this fragment) | Unrestricted classical model excluded? | Quantum bounds | Quantum-realizable | Label |
+|---|---|---|---|---|---|
+| $\mathcal M_0$ = gbit | yes | no | POM 1, above $\cos^2(\pi/8)$ [P]\*\*\* | no (\*\*) | R-B |
+| $\mathcal M_1$ | no | no | respected | yes | R-C |
+| X1 (dual gbit) | yes | no | POM exactly $3/4$ (\*) | no (\*\*) | R-N by the battery; no R-N(q) |
+| X2 | no | no | respected | yes | R-C |
+| Linear, $\mathcal W'=\mathcal W$ (Cor. ii) | no | no | respected | yes | R-C |
+| N3/N4(c), under R-2R | yes | no | POM 1 [P]\*\*\* | no (\*\*) | R-B (T1 variant), not counted |
 
-## Controls (§7), all on paper; no verdict rests on a computation
+X1 witnesses R-SEL's caveat. It satisfies the battery and has no quantum realization.
+
+\* The preparations are $m\pm p$ and $m\pm q$ in the diamond. The effects form a zonotope whose linear part is $|b|+|c|\le\frac12$. The success probability is
+$$\tfrac12+\tfrac18\big(\|p+q\|_\infty+\|p-q\|_\infty\big)\le\tfrac34.$$
+The bound holds because $\|p\|_1,\|q\|_1\le1$, and the sum is at most $2\max_i(|p_i|,|q_i|)$ (same coordinate) or $\|p\|_1+\|q\|_1$ (different coordinates). The value $3/4$ is attained.
+
+\*\* Suppose four density operators $\rho_{ab}$ satisfy $\rho_{00}+\rho_{11}=\rho_{01}+\rho_{10}$, and two effects $0\le A,B\le I$ have $\mathrm{tr}(A\rho_{ab})=[a=0]$ and $\mathrm{tr}(B\rho_{ab})=[b=0]$. Then:
+
+- $\mathrm{tr}((I-A)\rho_{0b})=0$ puts $\mathrm{supp}\,\rho_{0b}$ in $\ker(I-A)$;
+- $\mathrm{tr}(A\rho_{1b})=0$ puts $\mathrm{supp}\,\rho_{1b}$ in $\ker A$, which is orthogonal to $\ker(I-A)$;
+- compressing the identity by the projector onto $\ker(I-A)$ gives $\rho_{00}=\rho_{01}$;
+- this contradicts $\mathrm{tr}(B\rho_{00})=1\ne0=\mathrm{tr}(B\rho_{01})$.
+
+So gbit statistics have no quantum model in any dimension. For X1, a quantum model $Q$ would give such $A$ and $B$. The generator relations $F_{++}+F_{--}=F_{+-}+F_{-+}=u/2$ give $Q(F_{\pm\pm})\le I/2$, so $A=2Q(F_{++})$ and $B=2Q(F_{+-})$ are valid effects. They give the gbit statistics on $(z_0,x_0,x_1,z_1)$, labelled $00,01,10,11$, which is impossible. ∎ [A]
+
+\*\*\* The comparison with $\cos^2(\pi/8)$ cites Spekkens et al. 2009 [P]. I did not check here whether that source proves the quantum maximum in arbitrary dimension. Non-realizability does not depend on it (\*\*).
+
+## Controls (§7), all on paper
 
 | Control | Status |
 |---|---|
-| C-$\mathcal M_0$, C-$\mathcal M_1$ | (G) reproduces both. Certificates cited [E, `CM/01`, off `main`]; not recomputed |
-| C-toy | green on paper: $\mathcal W'=\mathcal W$, so (T) holds, consistent with CC4 and Lemma G (ii) |
-| C-Lemma C | green on paper in general (Corollary iii); no enumeration |
-| C-arm L | structural postdiction conditional on Lemma Q; numeric reproduction **needs approval** |
-| C-prior | the paper statement holds: for a non-uniform law, selection gives a law restricted to a coset with full Fourier support in general, so (H2) fails and the criterion is inapplicable. The enumerated case **needs approval** |
-| C-neg | (H1)–(H3) fail (product laws are not selections), so no R-C is reported. POM $7/8>3/4$ [P]. The T3 Farkas certificate **needs approval** |
-| C-sym | green on paper for Lemma S and N3: the reflection fixes $f_1$, $f_2$, $h$, $v_1$ and $v_2$ |
+| C-$\mathcal M_0$, C-$\mathcal M_1$ | (G) reproduces both; certificates cited [E, off `main`] |
+| C-toy | green on paper (Corollary ii); consistent with CC4 and Lemma G (ii) |
+| C-Lemma C | green on paper in general (Corollary iii) |
+| C-arm L | structural, conditional on Lemma Q; numeric check **needs approval** |
+| C-prior | on paper: selection under a non-uniform law gives full Fourier support in general, so (H2) fails and the criterion is inapplicable; enumeration **needs approval** |
+| C-neg | vacuous here: product laws fall outside (H1)–(H3), so the criterion reports nothing. The working negative controls are X1 and case (A) on $\mathbb Z_2^2$. The T3 certificate **needs approval** |
+| C-sym | green on paper for Lemma S and N4(c): the reflection fixes $f_1$, $f_2$, $h$, $v_1$ and $v_2$ |
 | C-scope | arm N not evaluated |
+| Shift (N3) | the R-2R construction gives R-B on a shift, so it is scoped away from Main's rule |
 
 ## N5 (stated only)
 
-On the arm N rounded rule, the first step to fail is N1's: records are not affine, so their indicators are not coset indicators. Theorem T's Fourier-restriction maps then lose their positivity argument. No computation is planned.
+On arm N, N1 fails first: records are not affine, so their indicators are not coset indicators. Theorem T's positivity argument is then unavailable.
 
 ## Items needing separate approval (none started)
 
-1. Necessity of (T) at $\mathbb Z_2^3$: exhaustive subgroup-family pairs with exact T3.
-2. C-arm L: the 65 K4 layouts from $U_E$.
-3. C-neg T3 certificate, and the C-prior enumeration.
-4. Recomputation of the $\mathcal M_0$ and $\mathcal M_1$ certificates, if #1755 does not land.
-5. Any T3 decision for a native dual-gbit-type configuration ($\mathcal W'\subsetneq\mathcal W$ with non-subgroup effect traces). None was constructed on paper.
+1. Necessity of (T) at $\mathbb Z_2^3$: exhaustive subgroup-family pairs, each with an exact T3.
+2. C-arm L: the 65 K4 layouts, recomputed from $U_E$.
+3. The C-neg T3 certificate, and the C-prior enumeration.
+4. The $\mathcal M_0$ and $\mathcal M_1$ certificates, if #1755 does not land.
+5. A T3 decision for any native configuration of the dual-gbit type. None has been constructed.
 
-## Inputs off `main` (§A.42 item 8)
+## Inputs (§A.42 item 8)
 
-- **R-SEL (#1757)**:
-  - Lemma C: its necessity proof is restated above, so the support is on this record.
-  - D1, P1 (the reading of a setting as a condition): support off `main` for N3(b)'s classification of $E$'s selection.
-  - Point-mass classification: provenance for the N3 finding.
-- **`CM/01` (#1755)**:
-  - Lemma W: restated in N1.
-  - $\mathcal M_0$ and $\mathcal M_1$ certificates: support off `main` for C-$\mathcal M_0$ and C-$\mathcal M_1$ only. No verdict here rests on them.
-- **`CM/02` (#1755)**: K4 values, support off `main` for C-arm L only.
-- **`PUR/RESULT.md` (#1758)**: Lemma A (finiteness of $Y$, used in (H2)) and Proposition R (cited). Lemma A's proof is short and is in that record. It is support off `main` until #1758 lands.
-- **On `main`**: Lemma Q (`contextuality-and-observational-quotient-914-20261204/01-NATIVE-CONTEXTUALITY-RESULT.md`), S-L7 and CC4 (`measurement-record-formation/amendments/MR-star.md`), and the posit ledger (`papers/Main.md`, (iv), (xi), (xiii), (xv), A5).
-- **#914 comments 7434606745 and 7435271057**: provenance for the authorization.
+**Off `main`:**
+
+- R-SEL (#1757):
+  - Lemma C: only the necessity direction is used here, and it is restated above.
+  - D1/P1: support off `main` for the statement of reading R-2R.
+  - P2 and the "supplied" classification: provenance.
+- `CM/01` (#1755): Lemma W is restated in N1. The $\mathcal M_0$/$\mathcal M_1$ certificates support only the two controls of the same name.
+- `CM/02` (#1755): the K4 values, used only for C-arm L.
+- `PUR/RESULT.md` (#1758): Proposition R, cited only.
+
+**On `main`:**
+
+- Lemma Q (`contextuality-and-observational-quotient-914-20261204/01-NATIVE-CONTEXTUALITY-RESULT.md`).
+- S-L7 and CC4 (`measurement-record-formation/amendments/MR-star.md`).
+- OA-2 and OA-3 (`oa-2-20261112/OA-2-REPORT-r4.md`, `oa-3-20261112/OA-3-REPORT-r4.md`).
+- MECH-1 and MECH-2 (`mechanism-1-20261107/`, `mechanism-2-20261108/`).
+- The posit ledger (`papers/Main.md`: (iv), (viii), (ix), (xi), (xiii), (xv), A5).
+
+**Provenance:** #914 comments 7434606745 and 7435271057.
