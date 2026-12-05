@@ -117,6 +117,7 @@ Under forced restrictions alone (no T1) nothing is classified on this class. The
 - `papers/Main.md` at `a8d4ab96` (blob `b38092d0`) is on `main`'s history; current `main` carries blob `a164081a`. **Support on `main`, with these differences.** The posit ledger at `main` no longer lists (ii) total finiteness; results that use a finite representative carry that scope where stated, and §1.2 imposes no restriction on $|S|$. Every condition "(ii)" in D1 (P1) and D2 reads at `main` as "on a finite representative". The ledger no longer lists (vii). It adds (xv), the finite-capacity clause on which F1 and Lemma 1 rest, and (xvi), composition. (iv), (viii), (ix), (xiii) and (xiv) are unchanged in content. No status or outcome here changes.
 - `R/selection-discriminator-20261113/ASSESSMENT.md` and `R/round-comp-1-composite-interface/result.md`: on `main`.
 - Lemma D's proof is written in this record (no off-`main` support).
+- The independent result review recorded on PR #1757 (comments 7432225466 and its confirmation) is cited for K8 of Lemmas A–D: **provenance**. The lemmas' proofs are written in this record, which a reader checks from `main` without the review.
 - The checkers read the CM blob with `git cat-file`. Commits `2c3699bc` and `982cba20` must therefore be reachable from `main` when this record lands; neither is now.
 - C2 reproducibility: `setup_s` in `results/r-sel-c2-*.json` is a duration and is excluded from the reproducible output. Every other field is deterministic up to the ten-minute limit.
 
