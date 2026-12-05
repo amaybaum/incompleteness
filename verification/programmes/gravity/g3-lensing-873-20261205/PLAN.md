@@ -5,7 +5,7 @@
 plans for #873 and #1634, beginning with duplicate-scope checks", together with "No new physical
 premises, computational experiments or manuscript changes are authorized" and "Item 4's plans are
 planning records. Any execution they propose comes back to the owner." The plan starts nothing. It
-was written by a model and has not been reviewed. All `main` citations are at
+was written by a model and reviewed once (§12). All `main` citations are at
 `47d61016fe1b9ba9d3b73f5f3ebfeab7f23af2f2` (written `@M`).
 
 ***
@@ -226,7 +226,7 @@ sides; it does not decide which programme matches data.
 - **OQ-1.** Q-L falls under #1169 c.7044998279 on the LAT-EXP ruling (`lat-exp-873-20261130/PLAN.md@M:121`,
   `:270–273`; `REVIEWS.md@M:70`). Two options: (i) a scoped lift for this unit, as for G3-SCOPE
   (#873 c.7280724333) and GRAV-PHYS (#873 c.7285834372); (ii) the default, under which sector (b) and
-  every node that uses C-0 or C-E is SCOPE-BLOCKED, and only S1 and the Ψ = 0 ledger question run.
+  every node that uses C-0 or C-E is SCOPE-BLOCKED, and only S1 and the Ψ = 0 ledger question run. Under (ii) the Ψ = 0 question is limited to reading statements on `main`; no completion is constructed or analysed, and anything more stops under the #1169 stop of §7.
 - **OQ-2.** Is Q-M wanted now, given BTFR-z on `main`, or should the unit stop at Q-L? If S1 shows
   nothing beyond relabelling of GR:372, :530 and :701 is in reach, the unit may stop at S1.
 - **OQ-3.** Route F-1 and F-2 to #1385, to another correction thread, or leave them on #873?
@@ -236,3 +236,5 @@ sides; it does not decide which programme matches data.
 
 One independent non-author review of `c0b6d6f05be00a35304c7e5100c315ed287395d8` returned REVISE, with
 two blocking findings. This revision applies its findings 1–6.
+
+The confirmation pass on `85fe214b517764a79f329dd129fc52ad4b216c15` returned ACCEPT WITH NITS; its two nits (the Ψ = 0 question under option (ii), and the Standing wording) are applied in the following revision.
