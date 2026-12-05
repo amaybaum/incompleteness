@@ -3,7 +3,9 @@
 **Status.** A1 result draft, rev1 (answers the independent review of rev0 at `4ce9e2df`: REVISE, B1–B5, N1–N7). WIP / UNVERIFIED, for re-review. Paper-only: source reading and derivation on paper. No computation, no Lean, no manuscript change. A1 outcome: **all of E-a to E-g stay mandatory.**
 - Forced by observation at finite precision: E-b, E-d and E-e; E-g in its interface form ΔE = h·Δν (B1).
 - Needed by stated results that are conditional: E-b, E-d and E-e (GR:58); exact global conservation, which is E-c on the whole torus (GR:58, :70).
-- Neither: E-a, E-f and E-c's lattice local form. E-a and E-f are neither; whether E-c's local form is needed is open. All three stay mandatory under PLAN §4.1 unless the owner decides otherwise.
+- Neither: E-a and E-f.
+- Open: whether E-c's lattice local form is needed.
+- All three stay mandatory under PLAN §4.1 unless the owner decides otherwise.
 
 A1(ii)'s work channel is DEPENDS (#1781/#1778).
 
@@ -25,7 +27,7 @@ A1(ii)'s work channel is DEPENDS (#1781/#1778).
 | E-d configuration dependence | Yes, for inertial mass: preparations of the same constituents differ in mass (mass defect, G3-CF:41; Rainville et al., `verification/programmes/gravity/g3-scope-873-20261130/EVIDENCE.md:200`) | Yes, conditional: GR:58 needs e_i to vary with i. GRAV-PHYS's C-REL is a criterion that agrees, not a result (`verification/programmes/gravity/grav-phys-873-20261130/PLAN.md:248`) | Forced (inertial), and needed (conditional). Mandatory |
 | E-e composition | Yes, up to interaction energy: composite = parts + binding (G3-CF:41) | Yes, conditional: E_H = E − e_i "if the boundary interaction is negligible at the shell scale" (GR:58) | Forced, and needed (conditional). Mandatory. The c·\|∂A∩∂B\| form holds automatically for finite-range densities (`verification/programmes/gravity/energy-inv-873-20261130/PLAN.md:70`), so it does not discriminate |
 | E-f uniqueness | No. Observation shows further additive conserved charges besides energy, such as electric charge and baryon number [external, standard physics; not recorded on `main`] | No established result. SM's shell-sampling candidate needs it: further invariants defeat full-shell sampling (`papers/SM.md:294`, `:811`, a candidate). GR:58 posits uniform counting on one shell and does not derive it | Neither. Mandatory (§4.1). Failure is a selection problem, not an absence of energy. It caps the label at PARTIAL-E, with E-f named |
-| E-g correspondence | Yes, in interface form at finite precision (B1). Rainville et al. compare a Penning-trap mass difference times c² with a γ-ray energy obtained from its wavelength through h. One universal constant ties configuration energy differences to transition frequency: ΔE = h·Δν. This reading draws on the paper itself, which is outside the `main` corpus; EVIDENCE.md:200 records only the citation. STAGE0 §5's lattice-mode form is not forced | None found. GR:70 and :74 *derive* E_n = ħω_n + E_0, conditionally, from the identification of shell and detector transitions. That identification is their input, not E-g. GR:78 states the form `H_phys = a_* Ω_eff`; GR:108 consumes the derived calibration | Forced (interface form). Mandatory. Under STAGE0 §5's map no configuration function meets it in C-LIN, C-RND or C-Q2R. A1 does not relax it |
+| E-g correspondence | Yes, in interface form at finite precision: transition energies and frequencies are related by one universal constant, ΔE = h·Δν [external, standard physics; not recorded on `main`]. Rainville et al. (EVIDENCE.md:200, which records only the citation) is an example of such a comparison. That paper was not read for this note, and the independent review supplied the description of its method: a Penning-trap mass difference times c² against a γ-ray energy obtained from its wavelength through h. STAGE0 §5's lattice-mode form is not forced | None found, on a search of `papers/` and the FULL book. GR:70 and :74 *derive* E_n = ħω_n + E_0, conditionally, from the identification of shell and detector transitions. That identification is their input, not E-g. GR:78 states the form `H_phys = a_* Ω_eff`; GR:108 consumes the derived calibration | Forced (interface form). Mandatory. Under STAGE0 §5's map no configuration function meets it in C-LIN, C-RND or C-Q2R. A1 does not relax it |
 
 **Gem-mode check (§A.31) on the favourable readings.**
 - "E-c is forced" fails: observation forces regional balance only.
@@ -86,7 +88,7 @@ Lower boundedness is not among E-a to E-g. It is the positive-definiteness that 
 ## Not established, and owner items
 
 - Each "needed" inherits its consumer's conditional status. None is an established claim (§A.46 item 1).
-- E-g's interface form is forced only through a reading of Rainville et al. made outside the `main` corpus. No stated OI result consumes E-g.
+- E-g's interface form is forced only by standard physics not recorded on `main` (ΔE = h·Δν). Rainville et al. is cited as an example and was not read for this note. No stated OI result consumes E-g.
 - Whether any result needs E-c's lattice local form, rather than global conservation or coarse-grained balance, is open.
 - The work channel of (ii) waits on #1781/#1778 landing on `main`.
 - **Owner (PLAN §6).** E-a and E-f are neither forced nor needed; under §4.1 they stay mandatory unless you decide otherwise. For E-f in particular, observation positively shows further additive conserved charges, so STAGE0 §5's empty admitted-charge set is stronger than observation supports.
