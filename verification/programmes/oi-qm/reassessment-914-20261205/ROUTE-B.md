@@ -1,6 +1,6 @@
 # Route B: conservation laws and boundary conditions as physical selection
 
-**Standing.** Paper-only Route B investigation under #914. Owner authorization: `amaybaum`, #914 comment 7438942660 (2026-12-05): "A bounded paper-only Route B investigation of physical selection, screened against X1–X13, prioritizing conservation laws and boundary conditions." and "No new physical premises, computational experiments or manuscript changes are authorized. Use minimum-sufficient verification." No computation, no Lean, no manuscript, ledger or registry change. No premise is proposed for adoption or adopted; a candidate that needs one is recorded as conditional and stops (§A.50 item 6). This record is model-written and unreviewed. Arguments marked [here] are argued by hand in this record. A pass would not establish the Born rule. Physical measurement sourcing remains NOT PASSED.
+**Standing.** Paper-only Route B investigation under #914. Owner authorization: `amaybaum`, #914 comment 7438942660 (2026-12-05): "A bounded paper-only Route B investigation of physical selection, screened against X1–X13, prioritizing conservation laws and boundary conditions." and "No new physical premises, computational experiments or manuscript changes are authorized. Use minimum-sufficient verification." No computation, no Lean, no manuscript, ledger or registry change. No premise is proposed for adoption or adopted; a candidate that needs one is recorded as conditional and stops (§A.50 item 6). This record is model-written; one independent non-author review is recorded in §6. Arguments marked [here] are argued by hand in this record. A pass would not establish the Born rule. Physical measurement sourcing remains NOT PASSED.
 
 **Goal link (§A.47).** #914. This unit decides whether the substratum's conservation laws or physically fixed boundary conditions supply the missing Route B principle of Stage 0, and, if not, how that principle is to be stated more precisely. It decides no P1′ obligation.
 
@@ -30,7 +30,7 @@ A record law is `(D_c)_#μ` with `D_c = R∘φ^t` on `K_c` ([S0]:28; [BSEL]:43�
 
 **Productivity test (§A.31, fixed before N1).** A node is a gem only if it yields a fact strictly stronger than "conservation/boundary data are part of the dynamics or of `c`" and either meets (T1)–(T3) or exposes a hidden assumption in the target. A node favourable to the framework is pressure-tested before acceptance.
 
-**Preliminary lemma L0 (support restrictions keep point masses) [here, derivation].** Call a class *support-defined* if it is `{μ : supp μ ⊆ A}` for some set `A`, or a union or intersection of such classes. Every support-defined class contains `δ_x` for every `x ∈ A`. Its cone marginal conditioned on `K_c` therefore contains `δ_k` for every `k` in the projection of `A` onto `K_c`. So a support-defined class meets (T1) only if that projection meets `K_c` in at most one point. At most one point, the record is deterministic and no non-degenerate law arises. *Proof:* `δ_x` has support `{x} ⊆ A`, and the marginal of a point mass is a point mass. This is the static form of [S0]:79.
+**Preliminary lemma L0 (support restrictions keep point masses) [here, derivation].** Call a class *support-defined* if it is `{μ : supp μ ⊆ A}` for some set `A`, or a union or intersection of such classes. Every support-defined class contains `δ_x` for every `x ∈ A`. Its cone marginal conditioned on `K_c` therefore contains `δ_k` for every `k` in the projection of `A` onto `K_c`. So a support-defined class never meets (T1) unless it carries no law on `K_c`. *Proof:* `δ_x` has support `{x} ⊆ A`, and the marginal of a point mass is a point mass. This is the static form of [S0]:79.
 
 ***
 
@@ -57,8 +57,8 @@ A conservation law `I∘φ = I` constrains a law only through `I`. The ways it c
 **C2(a) Support reading: superselection to a level set.** Suppose the source law is confined to a level set `{I = I_0}` (or to a single cycle). Then `𝒞_c` is support-defined. By L0 it contains every point mass on the projection of that set onto `K_c`.
 
 - *Result [here, derivation].* Conservation at most shrinks `K_c` to `K_c ∩ π_cone{I = I_0}`. Within that set every point mass remains, so (T1) fails. N2 with `m = 1`, applied on the shrunken fibre, gives a common law only if `D_c` is constant there.
-- *Sharper result for `E` [here, derivation, exact linear rule, torus].* The shrinkage is in fact empty. Take four sites `S` far from the cone, pairwise non-adjacent, with `u = 0` on `S ∪ N(S)`. Then `E = E_0 + Σ_{j∈S} v_j²`, where `E_0` does not depend on `v_S`. By Lagrange's four-square theorem this sum takes every residue mod `q`. So every cone configuration extends to every value of `E`, and `π_cone{E = E_0} = ` all cone configurations.
-- *Hypotheses.* The torus leaves at least `|S ∪ N(S)|` sites outside the cone. `A` has zero diagonal, as for the neighbour sum.
+- *Sharper result for `E` [here, derivation, exact linear rule, torus].* The shrinkage is in fact empty. Take four sites `S` far from the cone, with `u = 0` on `S ∪ N(S)`. Then `E = E_0 + Σ_{j∈S} v_j²`, where `E_0` does not depend on `v_S`. By Lagrange's four-square theorem this sum takes every residue mod `q`. So every cone configuration extends to every value of `E`, and `π_cone{E = E_0} = ` all cone configurations.
+- *Hypotheses.* The torus leaves at least `|S ∪ N(S)|` sites outside the cone. Zero diagonal of `A` and pairwise non-adjacency of `S` are not used: `u_S = 0` removes those terms.
 - *Not decided here.* Whether the joint level set of the whole `Q_B`, `P_C` family projects onto the cone surjectively. This is a gap; deciding it on instances would need computation (not authorized; named as K-C below). It does not affect the verdict, because L0 keeps point masses in either case.
 - *If the level value is controlled.* When `I_0` is part of the controlled setting or of an accessible record, the restriction is conditioning on an event. That is X6, which removes law dependence only for observables the event determines ([BSEL]:24).
 - *Outcome:* **rejected (reduces to X6)** when the level value is controlled. Otherwise **violation of (T1)** by L0: a support restriction cannot exclude point masses.
@@ -80,7 +80,7 @@ A conservation law `I∘φ = I` constrains a law only through `I`. The ways it c
 - The splitting of shells into exponentially many cycles ([SM]:296) *enlarges* this freedom.
 - *Outcome:* **rejected (reduces to X1/X2/X3–X4)**. It is a Route A item, not Route B, since it is permutation-symmetric within the shell (N3).
 
-**Node C2 verdict.** Conservation is a property of `φ`. At the source it acts only as a support restriction, as a prescribed charge law, or as invariance. None meets (T1). Conservation at most shrinks `K_c` to a level-set projection, and for `E` on the exact rule not even that. **Support:** derivation (L0, C2(a)–(c)); sketch for the surjectivity hypothesis on the torus. **Outcome: no candidate; reductions to X6, X10/X11, X5, X1/X2/X3–X4.**
+**Node C2 verdict.** Conservation is a property of `φ`. At the source it acts only as a support restriction, as a prescribed charge law, or as invariance. None meets (T1). Conservation at most shrinks `K_c` to a level-set projection, and for `E` on the exact rule not even that. **Support:** derivation (L0, C2(a)–(c)), including a complete derivation of the four-squares surjectivity for `E` on the torus. **Outcome: no candidate; reductions to X6, X10/X11, X5, X1/X2/X3–X4.**
 
 ### Node C3. Local conservation on the dependency cone
 
@@ -95,7 +95,7 @@ On an infinite carrier, or a large torus, the relevant object is the energy in t
 **Finding [here].** The phrase "acting at the preparation's source" in the target ([S0]:131) hides a requirement that conservation laws cannot meet.
 
 - Every conserved or boundary quantity on the carrier is a *function of the configuration*.
-- A restriction phrased through such a function is either support-defined (L0) or prescribes that function's law, which is inheritance (C2(b)).
+- Among the forms examined here, a restriction phrased through such a function is either support-defined (L0) or prescribes that function's law, which is inheritance (C2(b)). Moment and entropy constraints on the law are not covered by this dichotomy and are unexamined.
 - Neither bounds the law's concentration on the *cone fibre*.
 - A global spread does not imply cone spread. A law can be spread over the environment while being a point mass on the cone coordinates, as in the marginalization remark at [S0]:81.
 
@@ -123,7 +123,7 @@ On the bijective carrier with no arrow of time ([SUB]:58), a final-time conditio
 - **Final support condition** `φ^T x ∈ B`: this pulls back to `x ∈ φ^{-T}B`, which is support-defined. By L0 every point mass on the projection survives.
   - If `B` is an accessible later record, this is post-selection: conditioning, X6 ([BSEL]:24).
   - If `B` is chosen so that the surviving fraction reproduces target weights (the two-time, ABL-type use), it references quantum data or outcome frequencies: violation of condition 3 or 2 ([PROP]:55–56).
-- **Final law** `ν_F` at time `T`: this pulls back to `(φ^{-T})_#ν_F`. A bijection maps flat laws to flat laws of the same size, so a final class meets (T1)–(T3) iff its pullback does [here, derivation; the converse of [S0]:79 under `φ^{-1}`]. A final-law principle is therefore the missing principle stated at the other end. A source at time `T` inherits as X10/X11 does, by time reversal. Nothing is gained.
+- **Final law** `ν_F` at time `T`: this pulls back to `(φ^{-T})_#ν_F`. A bijection maps flat laws to flat laws of the same size, so (T1)–(T3) for a final class are evaluated on the pullback [here, derivation; the converse of [S0]:79 under `φ^{-1}`]. A final-law principle is therefore the missing principle stated at the other end. A source at time `T` inherits as X10/X11 does, by time reversal. Nothing is gained.
 - **Two-time conditions** (initial class `Λ`, final support `B`): the class is `Λ` restricted to `φ^{-T}B`. Restriction preserves point masses of `Λ` (L0). So (T1) holds only if `Λ` already meets it. This is the inheritance of [S0]:81, unchanged.
 - **A final condition fixed by physics rather than target** (cosmological, horizon): the corpus contains no statement of one. GR's horizon uses a supplied classical metric and uniform counting under H-count ([GR]:58; [GR]:342). That is a Route A ingredient (X3/X4, P-A), not a final selection.
 
@@ -149,7 +149,7 @@ No favourable branch survives.
 
 ***
 
-## 3. Other physical sources (priority 3: reduction only)
+## 3. Other physical sources (priority 3: reduction sketch)
 
 - **System formation:** a preparation process stops at the source of the preparation law (X11), and observer formation is X12.
 - **Interactions:** any interaction is part of `φ`, so it changes `D_c` and not `μ` (N1). Nonlinear or donor couplings are X8 or X10.
@@ -171,7 +171,7 @@ No favourable branch survives.
 | Carrier spatial boundary conditions | B1 | derivation | no restriction on `μ` | (N1) | **violation (T1)** |
 | Measurement independence (xiv) as an initial restriction | B1 | derivation | no | none | **violation (T1)**; not a selector |
 | Final support condition (post-selection) | B2 | derivation | no (L0) | X6; condition 2/3 if target-fixed | **rejected (X6)** / **violation** |
-| Final law, pulled back | B2 | derivation | iff its pullback does | X10/X11 under time reversal | **gap** (equivalent to the missing principle) |
+| Final law, pulled back | B2 | derivation | (T1)–(T3) evaluated on the pullback | X10/X11 under time reversal | **gap** (equivalent to the missing principle) |
 | Physically fixed final (cosmological) condition | B2 | corpus search | not stated | — | **gap**; conditional on a new premise if stated |
 | Observer-embedding boundary | B3 | citation | no | X12; X2/X5 | **rejected (X12, X2/X5)** |
 | System formation / interactions / observer–system relations | §3 | reduction | — | X11, X12, X8, X10, X2, X5, X6 | **rejected** |
@@ -180,7 +180,7 @@ No favourable branch survives.
 
 ## 5. Verdict
 
-**No physically motivated, target-free selection mechanism survives.** No candidate from conservation laws or boundary conditions passes (T1)–(T3), and none is conditional on a named premise within the present corpus. Every candidate is one of the following:
+**Among the conservation-law and boundary-condition candidates screened here (§1–2), none survives as a physically motivated, target-free selection mechanism.** None passes (T1)–(T3), and none is conditional on a named premise within the present corpus. Every candidate is one of the following:
 
 - a violation of (T1) by L0;
 - a reduction to X1, X2, X3–X4, X5, X6, X7, X10/X11 or X12;
@@ -191,7 +191,7 @@ Conservation, being a property of `φ`, acts at the source only through function
 **Refined missing principle [here].** A physical principle, not stated in terms of target weights, that bounds the *concentration of the cone-marginal hidden-resource law* at the preparation's source, so that (T1)–(T3) hold. The bound applies to `μ_c` on `K_c` directly: it excludes point masses, excludes complete small flat families, and is not permutation-symmetric. It is also subject to three further requirements:
 
 - (R1) It is not expressible as a restriction of support, whether a level set, a boundary value, a final set or a conditioning event, since such restrictions keep point masses (L0).
-- (R2) It is not a prescribed law of any configuration function, conserved charge or boundary datum, since that relocates the selection to that law (X10/X11).
+- (R2) A prescribed law of a conserved charge fails on `K_c` (C2(b)); a prescribed law of any other configuration function reduces to X10/X11 unless its own physical source is supplied.
 - (R3) It holds for the cone marginal, not merely for the global law, since global spread does not imply cone spread (C4; [S0]:81).
 
 On the bijective, time-symmetric carrier, such a principle stated at a final time is equivalent to one stated at the initial time (B2). Its time placement therefore carries no selective content.
@@ -208,3 +208,9 @@ No candidate is conditional, so no premise stop fires.
 1. Is the refined principle (concentration bound on the cone marginal, with R1–R3) to be opened as its own accountable research question? Or is Route B closed for P1′, leaving P1′ to Route A (P-A) or to stop?
 2. Should a physical final or cosmological boundary condition be stated as a named provisional hypothesis under §A.29 "Introduce, then challenge" ([AG]:45–61), physical property first? It would have to meet R1–R3 at the final time, and B2 shows it would carry no gain over the initial-time form. Or is that branch closed?
 3. Should the reductions in §4 be recorded in the BORN-SEL screen's class list, to keep the X-screen current, without reopening X1–X13 ([PROP]:167)?
+
+***
+
+## 6. Review
+
+One independent non-author review of this record at `0864b33d3d110939b745e11a4fef9c7c4eab5e16` returned CONFIRMED WITH CORRECTIONS. This revision applies its findings B1–B5: the verdict scoped to the candidates screened in §1–2 and §3 labelled a reduction sketch; R2 reworded and C4's dichotomy limited to the forms examined, with moment and entropy constraints noted as unexamined; L0's closing clause restated; the four-squares result labelled a complete derivation, with its unused hypotheses marked; and the final-law entry restated as evaluating (T1)–(T3) on the pullback.
