@@ -2,7 +2,7 @@
 
 **Standing.** This record executes [PLAN.md](PLAN.md), frozen at `3af7bbe0d1cc4f977dc69d3901d30122072a4707` (PR #1786; the commit must be reachable from `main` when this record lands; freeze record at #1786 comment 7447139330). Execution is authorized by owner `amaybaum` at #914 comment 7447093116 (2026-12-05T22:50:01Z).
 
-The work is paper only: hand derivations and citations, with no scripts, computation or Lean. Sources were read at `main` `c48e6c0d`. Nothing is adopted, and no manuscript, Lean module or registry changes. Verification status: unreviewed. One independent non-author result review is required (PLAN §5).
+The work is paper only: hand derivations and citations, with no scripts, computation or Lean. Sources were read at `main` `c48e6c0d`. Nothing is adopted, and no manuscript, Lean module or registry changes. Verification status: one independent non-author result review (PLAN §5) returned REVISE; its findings are applied in this text, and a targeted check confirmed the new arguments (result record at #1786 comment 7447333936). Preserved on `main` by owner decision (`amaybaum`, 2026-12-05T23:21Z, recorded at #914 comment 7447534528: "#1786 — QM extension E | Approve preservation"). The review is evidence of review, not independent mathematical verification: the record is a model-reviewed paper derivation, and no statement in it is established (§A.46 items 1 and 8) or used as an established premise (§A.46 item 7). The scientific questions it leaves open are stated in its outcome and stay with #914; a second independent review or a kernel check of a specific lemma would raise the evidence layer for that statement, and neither is authorized or planned.
 
 **Goal link (§A.47).** As frozen in the plan.
 
