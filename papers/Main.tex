@@ -5640,51 +5640,50 @@ and, at prime \(q\) not dividing the lattice size, for \(d\ge2\) splits
 its largest energy shell into exponentially many cycles {[}SM §4.2{]},
 so that numerical motivation comes from the rounded candidate of {[}SM
 §4.2{]}, which behaves chaotically at the sizes measured, while whether
-the realized hidden sector satisfies the mixing hypothesis remains open
---- this is the same open dynamical question as the typicality selection
-in (iv), one conditional wearing two hats; (vi) spatial isotropy,
-entering as empirical input E4 of the reconstruction; and, for the
-spatial results --- the causal cone and Bell ceiling of §3.3, the
-observer selection of §4.6 and the companion reconstruction --- the
-spatial constitution, which the characterization theorem of §3.4 does
-not use: (viii) site factorization --- the configuration space is
-identified with a product of local configuration spaces over a set of
-sites; given that identification the dynamics determines its coupling
-graph, and the coupling graph, its causal cone and the regions of §3.3
-and §4.6 are read relative to it, while no criterion depending only on
-the identification's shape, the coordinate form of the dynamics and the
-pushforward of a \(\varphi\)-invariant law singles out, up to
-relabelling within factors and permutation of factors, an identification
-in which the dynamics couples two sites (§3.3, Remark (selection of the
-identification)), and selection by other data, within a restricted class
-of identifications or up to a coarser equivalence, is open; (ix) bounded
-coupling degree (A3), as one degree bound across the family of finite
-representatives --- at a single finite lattice the bound holds
-automatically, so the item has content only in family form, where it
-gives the cone of §3.3 bounded growth and is used by §4.6; (x) the
-nearest-neighbour range --- on the reference vacuum/uniform state class
-the coupling graph \(G_\varphi^{\rm ref}\) of §3.3 is the simple-cubic
-graph --- on which the form of the wave rule, its dispersion and the
-six-link carrier of the companion construction rest, and which the cone
-of §3.3 does not require; (xi) center independence (A4), in two clauses:
-the update commutes with lattice translations up to gauge, and the
-update at a site contains no explicit copy of that site's present value;
-(xii) background independence (A6), covariance of the dynamics under
-site-dependent internal-index transformations with the link coupling
-transformed alongside, which, in the form formalized (additive link
-couplings), imposes no restriction on such a rule and fixes the
-interface through which the gauge symmetry is read locally; and, for the
-continuous path of \(*\)-automorphisms from the identity to the update
-in §3.2 and §3.4, (xiii) the second-order form of the update, a posit of
-the selected lattice model, not derived and not an axiom of OI: each
-site of (viii) carries a previous and a current value in a finite
-abelian group, and one step is \(x(t+1) = F(x(t)) - x(t-1)\), in
-phase-space form \((x(t-1), x(t)) \mapsto (x(t), F(x(t)) - x(t-1))\),
-with each \(F_i\) reading the current values at finitely many sites and
-each site read by finitely many \(F_i\) (kernel: \texttt{ruleDynamics}
-in \texttt{OIBridge/SecondOrderDrive.lean}), the update displayed in
-§3.2 being its instance with \(q = 2\) and \(F\) the nearest-neighbour
-sum; and, for the Bell analysis of §3.3, (xiv) measurement independence,
+the realized hidden sector satisfies the mixing hypothesis remains open;
+(vi) spatial isotropy, entering as empirical input E4 of the
+reconstruction; and, for the spatial results --- the causal cone and
+Bell ceiling of §3.3, the observer selection of §4.6 and the companion
+reconstruction --- the spatial constitution, which the characterization
+theorem of §3.4 does not use: (viii) site factorization --- the
+configuration space is identified with a product of local configuration
+spaces over a set of sites; given that identification the dynamics
+determines its coupling graph, and the coupling graph, its causal cone
+and the regions of §3.3 and §4.6 are read relative to it, while no
+criterion depending only on the identification's shape, the coordinate
+form of the dynamics and the pushforward of a \(\varphi\)-invariant law
+singles out, up to relabelling within factors and permutation of
+factors, an identification in which the dynamics couples two sites
+(§3.3, Remark (selection of the identification)), and selection by other
+data, within a restricted class of identifications or up to a coarser
+equivalence, is open; (ix) bounded coupling degree (A3), as one degree
+bound across the family of finite representatives --- at a single finite
+lattice the bound holds automatically, so the item has content only in
+family form, where it gives the cone of §3.3 bounded growth and is used
+by §4.6; (x) the nearest-neighbour range --- on the reference
+vacuum/uniform state class the coupling graph \(G_\varphi^{\rm ref}\) of
+§3.3 is the simple-cubic graph --- on which the form of the wave rule,
+its dispersion and the six-link carrier of the companion construction
+rest, and which the cone of §3.3 does not require; (xi) center
+independence (A4), in two clauses: the update commutes with lattice
+translations up to gauge, and the update at a site contains no explicit
+copy of that site's present value; (xii) background independence (A6),
+covariance of the dynamics under site-dependent internal-index
+transformations with the link coupling transformed alongside, which, in
+the form formalized (additive link couplings), imposes no restriction on
+such a rule and fixes the interface through which the gauge symmetry is
+read locally; and, for the continuous path of \(*\)-automorphisms from
+the identity to the update in §3.2 and §3.4, (xiii) the second-order
+form of the update, a posit of the selected lattice model, not derived
+and not an axiom of OI: each site of (viii) carries a previous and a
+current value in a finite abelian group, and one step is
+\(x(t+1) = F(x(t)) - x(t-1)\), in phase-space form
+\((x(t-1), x(t)) \mapsto (x(t), F(x(t)) - x(t-1))\), with each \(F_i\)
+reading the current values at finitely many sites and each site read by
+finitely many \(F_i\) (kernel: \texttt{ruleDynamics} in
+\texttt{OIBridge/SecondOrderDrive.lean}), the update displayed in §3.2
+being its instance with \(q = 2\) and \(F\) the nearest-neighbour sum;
+and, for the Bell analysis of §3.3, (xiv) measurement independence,
 \(p(\Omega\mid a,b)=p(\Omega)\) --- the response-relevant pre-setting
 variable \(\Omega\) is uncorrelated with the setting generators' outputs
 --- a posit about the initial condition, not derived; and, as
@@ -6390,4 +6389,4 @@ of probabilities, probability on trajectories, and the
 stochastic-quantum correspondence,'' arXiv:2602.23491v1 (2026).
 
 \end{document}
-% source-sha256: cbd1f0818bdf229aad6eda07259d28a5052f7a56245b820cc972b44729cd1545
+% source-sha256: 4c90d1a2c09e58e3b7eaeef41a78ae5c8262378e4e03125ac8f8a43c0c82d992
