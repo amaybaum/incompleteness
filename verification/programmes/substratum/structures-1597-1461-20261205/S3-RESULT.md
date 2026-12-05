@@ -1,10 +1,10 @@
 # #1461 and #1597, stage S3 (I1 only): result
 
-**Status.** WIP / UNVERIFIED, for independent review. Hand derivation only: no script or program was written or run. No manuscript, premise or status changes.
+**Status.** WIP / UNVERIFIED, for independent review (rev1, revising the reviewed version `86015f16`). Hand derivation only: no script or program was written or run. No manuscript, premise or status changes.
 
 **Goal link (§A.47).** This serves #1461 (stable interacting structures) through the plan's I1 question: do two K1 components at fixed same-sublattice placements form a confined composite that differs from their product? The answer decides whether the fixed I1 list contains a bound pair. It decides no motion, scattering, transfer or label change.
 
-**Authorization.** Owner `amaybaum`, 2026-12-05: "begin S3 only after the existing review conditions are met". Recorded at #1782 comment 7443018066. S1/S2 is accepted at `ade4fe2c` (#1782 c.7442982414). The plan is `097d99d7`, §S3. Its definitions, budgets and controls are used unchanged.
+**Authorization.** Owner `amaybaum`, 2026-12-05, #1782 c.7443018066: "Continue S1 and S2 under the accepted scope. Retain the 40-case computation gate and begin S3 only after the existing review conditions are met." Later in the same comment: "Keep S3 subject to the existing review conditions." S1/S2 is accepted at `ade4fe2c` (#1782 c.7442982414). The plan is `097d99d7`, §S3. Its definitions, budgets and controls are used unchanged.
 
 **Scope.** I1 only. I2 and I3 do not qualify: the accepted S1/S2 record gives DEP for every fixed mediator and label placement against W1. No I2 or I3 case is entered.
 
@@ -24,7 +24,7 @@ The in-phase partner at $(2,0,0)$ is decided by K-BREACH-T (BREACH at $t=4$) and
 
 **Common-sublattice check (before tracing).** For the K1 at $O=(0,0,0)$, the nonzero entry is at $t=-1$, so $\sigma=0-1\equiv1$. For the partner at $P=(1,1,0)$, the nonzero entry is also at $t=-1$, so $\sigma=2-1\equiv1$. Both components lie on $\sigma=1$, as the plan requires for I1.
 
-**Geometry.** $O$ and $P$ share exactly two neighbours, $X=(1,0,0)$ and $Y=(0,1,0)$, the bridging sites. Their bridging sum at reading tick $-1$ is $1+1=2$. The square $Q=\{O,X,P,Y\}$ is closed: an exterior site has at most one neighbour in $Q$. Every site of $Q$ lies in $\partial Q$.
+**Geometry.** $O$ and $P$ share exactly two neighbours, $X=(1,0,0)$ and $Y=(0,1,0)$, the bridging sites. This is the plan's in-phase partner (slice $-1$ sum 2). The operative fact is the violation of C at reading tick 1, sum $-2$. The square $Q=\{O,X,P,Y\}$ is closed: an exterior site has at most one neighbour in $Q$. Every site of $Q$ lies in $\partial Q$.
 
 **Pass 1 (reduced by the two diagonal reflections of $Q$, which fix the initial state).** Let $u_t=y_t(O)=y_t(P)$ and $w_t=y_t(X)=y_t(Y)$. Within $Q$, $O$ and $P$ read $X+Y$, and $X$ and $Y$ read $O+P$. So, while all values are ternary and the exterior is 0,
 $u_{t+1}=G(2w_t)-u_{t-1}$ and $w_{t+1}=G(2u_t)-w_{t-1}$.
@@ -49,14 +49,14 @@ $(u,w)$ at $(5,6)$ equals $(u,w)$ at $(-1,0)$, so the joint orbit has period 6. 
 | 5 | 1 | 1 | 0 | 0 | 0 | $O,P$: $G(2)-0=1$. $X,Y$: $G(0)-0$. ext: $G(1)-0=0$ |
 | 6 | 0 | 0 | 0 | 0 | 0 | $O,P$: $G(0)-0$. $X,Y$: $G(2)-1=0$. ext: $G(1)-0=0$ |
 
-Slices $(5,6)$ equal slices $(-1,0)$. The two passes agree in every row. All values are ternary at every tick, and every exterior site stays 0 (MQ1). The state returns exactly at period 6, so by injectivity (MQ4) the joint evolution is this period-6 orbit for all $t$. This is a finite check, not a windowed claim, and lies well within HB3's 48-tick budget.
+Slices $(5,6)$ equal slices $(-1,0)$. The two passes agree in every row. All values are ternary at every tick, and every exterior site stays 0 (MQ1). The state returns exactly at period 6, so by determinism (a return to the initial two slices) the joint evolution is this period-6 orbit for all $t$. This is a finite check, not a windowed claim, and lies well within HB3's 48-tick budget.
 
 **Comparison with the product.** Run alone, each K1 gives $O$ and $P$ the values $1,0,-1,0,1,0,\dots$ and leaves $X$ and $Y$ at 0. The joint run first differs from the product at slice 2, where $X=Y=-1$. This follows the violation of criterion C at reading tick 1, bridging sum $-2$. It also differs at slice 3, where $O=P=0$ against the product's 1.
 
 **Outcome: BOUND** under the plan's definition. The joint class stays confined (finite check, all $t$), never breaches (all values on $\partial Q$ ternary), and differs from the product.
 
-**Pressure test of the favourable reading (§A.31).** The bound pair is a structure already in the catalogue. Its current words over one period are $a,0,-a,-b,0,b$, where $a$ means $O,P$ (the $A,D$ diagonal) and $b$ means $X,Y$. Reverse α's words $a,b,0,-b,-a,0$ in time ($z_s=y_{-s}$, valid because RZ's inverse has the same form) and the result is $a,0,-a,-b,0,b$. The initial state $(y_{-1},y_0)=(\delta_O+\delta_P,0)$ is the slice exchange of α's state $(0,\delta_A+\delta_D)$. So I1-c is K2 under time reversal, an element of 𝒢. Two in-phase K1 components on a diagonal of a plaquette, started together, are exactly the time-reversed plaquette. The "bound pair" is K2 written as a sum of two K1 initial entries, not a new confined object. Two consequences follow:
-- **Stability.** Time reversal maps single-entry perturbations of α to single-entry perturbations of I1-c, but it also reverses time. A forward breach of a perturbed I1-c therefore corresponds to a backward breach of a perturbed α. S2 traced only forward evolution, so its Π1-FRAGILE result for K2 does not transfer to I1-c. The Π1 stability of I1-c is not decided here, and no perturbation was traced.
+**Pressure test of the favourable reading (§A.31).** The bound pair is a structure already in the catalogue. Write $a$ for the $O,P$ diagonal (the $A,D$ diagonal) and $b$ for $X,Y$. α's two-slice orbit is $(0,a)\to(a,b)\to(b,0)\to(0,-b)\to(-b,-a)\to(-a,0)$. So $-α$ at phase $t_K+5$ is the state $(a,0)$, which is I1-c's initial state $(\delta_O+\delta_P,0)$. I1-c is therefore K2 under oddness and a time shift. Two in-phase K1 components on a diagonal of a plaquette, started together, are exactly a phase of $-α$. The bound pair is K2 written as a sum of two K1 initial entries, not a new composite. (It is also the slice exchange of α's state $(0,a)$, i.e. K2 under time reversal; this is not needed for the identification.) Two consequences follow:
+- **Stability.** S2 perturbed only α at phase $(0,a)$. Under oddness, a perturbation of I1-c is a perturbation of α at phase $(-a,0)$, which S2 did not test. Under time reversal it corresponds to a backward run of a perturbed α, which S2 also did not test. Neither reproduces S2's test, so the Π1 stability of I1-c is not decided here, and no perturbation was traced.
 - **The operational content of BOUND is narrow.** Two K1 components placed in phase at diagonal distance 2 do not coexist as a product. They are the plaquette. No other fixed I1 placement gives a bound pair: I1-a and I1-b are products, and the in-phase $(2,0,0)$ placement breaches.
 
 ## Controls
@@ -78,7 +78,7 @@ All controls are green. Read window: I1 has no packet, so $T_{\rm exit}$ is unde
 |---|---|---|---|
 | I1-a, $(1,0,0)$, orbit index 1 | Not BOUND (exact product) | — | S2, accepted, cited |
 | I1-b, $(1,0,0)$, orbit index 3 | Not BOUND (exact product) | — | S2, accepted, cited |
-| I1-c, $(1,1,0)$ in phase | BOUND, period 6, all $t$; identical to K2 under time reversal | first difference at slice 2 | Two hand passes |
+| I1-c, $(1,1,0)$ in phase | BOUND, period 6, all $t$; identical to K2 (−α at phase $t_K+5$) | first difference at slice 2 | Two hand passes |
 | $(2,0,0)$ in phase | BREACH | $t=4$ | K-BREACH-T, cited |
 | $(2,0,0)$ anti-phase (control) | SEPARABLE | — | C, JP |
 
@@ -90,7 +90,7 @@ All controls are green. Read window: I1 has no packet, so $T_{\rm exit}$ is unde
   - Any motion or scattering of composites.
   - Any interaction at other placements, phases or partner types, including K2 pairs, which are gated.
   - Any I2 transfer or I3 label change, since neither was entered.
-  - Π1 stability of I1-c: S2's forward result for K2 does not transfer under time reversal.
+  - Π1 stability of I1-c: S2 tested only α at phase $(0,a)$, and neither oddness nor time reversal reproduces that test.
   - Any physical reading.
 - **Novelty.** None is claimed. The literature check of L0 was shallow.
 
@@ -102,7 +102,7 @@ None. The trace closed at period 6, within HB3. No case fell outside the fixed l
 
 | Item | Class |
 |---|---|
-| I1-c BOUND is K2 under time reversal | ELABORATING: it ties the I1 bound pair to the catalogue |
+| I1-c BOUND is K2 under oddness and a time shift | ELABORATING: it ties the I1 bound pair to the catalogue |
 | I1-a and I1-b products; $(2,0,0)$ in-phase breach and anti-phase separability | CONFIRMING |
 
-Assumption-watch marker: an I1 outcome of BOUND whose composite lies in the 𝒢-orbit of a catalogue structure is a re-decomposition, not a new interaction. A later interaction stage should screen its composites against 𝒦 under 𝒢, time reversal included, before classing them.
+Assumption-watch marker: an I1 outcome of BOUND whose composite lies in the 𝒢-orbit of a catalogue structure is not a new composite; the entries still interact, since their joint run is not the product. A later interaction stage should screen its composites against 𝒦 under 𝒢 before classing them. Here a screen under oddness and time shift alone would have caught the case.
