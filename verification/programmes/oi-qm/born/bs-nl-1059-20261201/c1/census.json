@@ -1,0 +1,40 @@
+{
+ "schema": "bs-nl-c1/1",
+ "plan_blob": "5e9f0723edf98c37f086bec6bcb811d9f7fd0cc4",
+ "mode": "census",
+ "records": [],
+ "controls": {},
+ "open_points": [
+  {
+   "id": "OP-1 Q4c marginals",
+   "plan_text": [
+    "- *Q4c (computation C1, only if approved).* Per instance: the Q4b label, the fraction of phase space in the largest cycle, and TYPICAL or NOT-TYPICAL.",
+    "- TYPICAL: cycles whose one-site and adjacent-pair empirical marginals lie within total variation 0.05 of uniform hold at least 0.99 of phase space."
+   ],
+   "readings": [
+    "site variable: the (current, previous) pair in (Z/q)^2 (section 2, S-tor) or the current value in Z/q",
+    "per cycle: the marginal at every site and every adjacent pair (each within 0.05), or the marginal averaged over sites and over adjacent pairs",
+    "adjacent pairs at d >= 2: along every axis, or along one axis"
+   ]
+  },
+  {
+   "id": "OP-2 d = 2 analogs, R_q",
+   "plan_text": [
+    "All the rules are test objects, not premises (\u00a7A.50 item 6). The definitions are those on `main`. The d = 1 analogs, which only the computations of \u00a79 use, are fixed here.",
+    "| `R_q` | `\u230a(\u03a3_{j\u223ci}\u27e6x_j\u27e7 + 1)/3\u230b`; d = 1: `\u230a(\u03a3 + 1)/2\u230b` | SM:294 | member, flag MS3 | way out (i) of SM:294, motivated by the target; credited only with the flag |",
+    "- The d = 1 analogs replace the six neighbours by two and keep each formula; S3's count lies in `{0, 1, 2}`.",
+    "- d = 2, L = 3, `q = 2`: 2\u00b9\u2078 states."
+   ],
+   "readings": [
+    "the plan fixes the d = 3 and d = 1 forms only; for members written over the neighbours the four-neighbour reading at d = 2 is literal, but R_q's divisor at d = 2 is not fixed (3 as at d = 3, 2 as at d = 1, or no R_q cell at d = 2)"
+   ]
+  }
+ ],
+ "resources": {
+  "cpu_seconds_total": 143.6,
+  "cpu_budget_seconds": 7200,
+  "rlimit_as_bytes": 4294967296,
+  "peak_rss_kib_max": 0
+ },
+ "status": "NOT-RUN: open plan points (OP-*) must be resolved by the owner first"
+}
