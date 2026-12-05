@@ -140,7 +140,7 @@ recorded. Rule 5 therefore fires on the paper Q5 cells, and the C1 cells add not
 DIFFERS, from the paper cells only (Q5, M6, DEEP-DEPENDENT at t = 1 for R_q, X-NL and S1 to S3, where LIN is
 CLOSED). No [EC] cell differs from LIN at its instance.
 
-Independent reviewer evidence (exhaustive finite for the radius-1 class; sampled elsewhere; not a proof): At the other instances TYPICAL is not excluded by size: uniform random permutations of phase space reach it at d = 1, q = 2, L = 7 and 8; at d = 2; and at d = 1, q = 4, L = 5. But no radius-1 rule of 𝒞 at d = 1, q = 2 reaches it (exhaustive, L = 5 to 8; largest governing mass 0.22). No sampled local rule of 𝒞 at the other instances reaches it either (40 tables at d = 1, q = 4, L = 5; 3 at L = 6; 40 at d = 2; 20 at d = 3). At these sizes NOT-TYPICAL does not separate the members from generic local rules of 𝒞, and the 62 SAME comparisons with LIN carry no information.
+At these sizes NOT-TYPICAL does not separate the members from generic local rules of 𝒞 (independent reviewer evidence, Labels section), so these 62 SAME comparisons carry no information.
 
 ## Limits
 
@@ -148,7 +148,7 @@ These are exact statements at the listed instances only. They carry no POS and s
 They say nothing about other L, q, d, or about larger tori. NON-UNIQUE at an instance is not the paper Q4b label,
 and NOT-TYPICAL does not exclude typicality at other sizes.
 
-At d = 3, L = 2, q = 2, TYPICAL is unattainable for every map that commutes with the unit translations, under both readings. The 724 states fixed by some unit translation form a φ-invariant set of mass 724/65536 > 1/100. On it, the adjacent-pair marginal along the fixing axis is supported on the diagonal, so its TV is at least 3/4 (at least 1/2 for current values). NOT-TYPICAL at this instance is therefore not a finding about R_q, S1 or S2.
+At d = 3, L = 2, q = 2, NOT-TYPICAL is not a finding about any member: TYPICAL is unattainable there for every translation-commuting map (Labels section).
 
 ## Resources
 
