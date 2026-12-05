@@ -14,7 +14,7 @@ was written by a model and has not been reviewed. All `main` citations are at
 
 ### 1.1 Sources read
 
-The #873 body and its 37 comments to c.7289372272. The original plan,
+The #873 body and its 37 comments to c.7289372272 (count from a paginated REST read, 2026-12-05). The original plan,
 `verification/programmes/physical-realization/research-planning/mannheim-gravity-comparison.md@10c34d98d82f753a9c0612829c9e362c9e601e63`
 (PR #847, closed, not on `main`). `papers/GR.md@M` §§6.2, 7.1–7.4, 8.7. `papers/SM.md@M:160`.
 `book/ch09-universality.md@M:248–258` (§9.6c, conformal gravity) and `book/ch19-open-problems.md@M:46`.
@@ -41,10 +41,17 @@ gravity ladder; no overlap.
 
 The general restriction "No new gravitational-mechanism unit is authorized" (#1169 c.7044998279,
 `amaybaum`, 2026-11-20T16:37:21Z) remains in force; GRAV-PHYS and G3-SCOPE each ran under a
-scoped lift (#873 c.7285834372, c.7280724333).
+scoped lift (#873 c.7285834372, c.7280724333). LAT-EXP, on `main`, ruled that a PPN route "needs a
+gravitational response (G3, 𝓘1)" and is SCOPE-BLOCKED under that restriction
+(`verification/programmes/gravity/lat-exp-873-20261130/PLAN.md@M:121`, `:270–273`;
+`REVIEWS.md@M:70`). Q-L below is the PPN γ question, and its completions C-0 and C-E specify how a
+source enters the spatial metric, which is coupling content; Q-L therefore falls within that ruling.
 
 ### 1.3 What is established, and at what layer
 
+- Light deflection conditional on the Einstein form: if the emergent equations are Einstein's (the
+  open G3 target), the framework inherits every vacuum-solution confirmation, light deflection
+  included (`papers/GR.md@M:372`, paper statement).
 - Common-shift invariance of transition probabilities: kernel-checked, `OIBridge/BohrFrequency.lean`
   `shift_modsq`; not a source theorem (`papers/GR.md@M:581`).
 - Newtonian limit: `a = GM/r²` and the Poisson equation at the framework's G, carried by g₀₀ alone,
@@ -94,6 +101,16 @@ pair of outputs discriminating in principle?
 
 Q-M depends on Q-L for lensing only. Neither question decides G3 or Λ.
 
+**Expected classifications, stated in advance.** Both sectors' classifications under §4 can already
+be read from `main`: sector (a) is FIXED-CONDITIONAL{Einstein form} by `papers/GR.md@M:372`; sector
+(b) is open by `:530` and `:701`, and a witness pair built to agree on g₀₀ and differ in Ψ makes
+UNDERDETERMINED true by construction. Reaching either label is therefore not a result. **Productivity
+bar:** the unit is productive only if it establishes something not already stated on `main`. The
+candidate is a hidden assumption: whether GR:699's reading, that g₀₀ carries the field "not by
+spatial curvature", admits a Ψ = 0 completion for baryons. That completion gives γ = 0, half the
+observed deflection. Whether the corpus excludes it, and by which statement, is the question;
+confronting it with data is not in scope and goes to the owner.
+
 ## 3. Inputs and named hypotheses
 
 | Item | Status | Use |
@@ -124,17 +141,21 @@ For Q-L, per sector, the first matching outcome:
 For Q-M, per observable class: **DISCRIMINATING-STATED** (both programmes fix the observable from
 stated inputs and the outputs differ in form), **NON-DISCRIMINATING**, **BLOCKED{Q-L | G3 | named
 input}**. Every row carries the §A.24 class of the datum it would be compared with: rotation
-velocities and lensing deflections raw-direct; baryonic masses through mass-to-light ratios and gas
-recipes inferred; cluster masses inferred; the Hubble diagram raw-direct in its distance moduli.
+velocities raw-direct after kinematic modelling (inclination, asymmetric drift); lensing deflections
+raw-direct; baryonic masses through mass-to-light ratios and gas recipes inferred; cluster masses
+inferred; supernova distance moduli inferred, because light-curve standardization fits nuisance
+parameters jointly with cosmology.
 
 Verdict text is written from the classification, not from expected outcomes.
 
 ## 5. Controls
 
 - **K-N (Newtonian limit).** Every completion admitted reproduces `papers/GR.md@M:699` for g₀₀.
-  A completion failing it is excluded; a classifier admitting it fails the control.
+  Negative case: a completion whose g₀₀ is modified (for example, with Φ scaled by a constant
+  factor other than 1) must be rejected; a classifier that admits it fails the control.
 - **K-E (countercontrol).** Under C-E the standard result Ψ = Φ (PPN γ = 1) holds; the classifier
-  must label it FIXED-CONDITIONAL{G3 Einstein form}, never FIXED-NATIVE.
+  must label it FIXED-CONDITIONAL{G3 Einstein form}, never FIXED-NATIVE. This control checks only
+  the labelling, not any physical content of C-E.
 - **K-C (circularity).** A completion that sets the lensing mass equal to the dynamical mass by
   definition is classed as an import.
 - **K-O (no overlap).** Completions that differ only by a uniform vacuum offset are not counted as
@@ -153,7 +174,9 @@ this plan owns Q-L or Q-M; record the owner's answers to OQ-1 to OQ-4. Verdict: 
 
 **S1. Source ledger (cheapest decisive step).** List every statement on `main`, in papers, book,
 Lean modules and verification records, that constrains g_ij, Ψ, light deflection, the
-displacement potential Ψ_D or lensing, with its hypotheses and layer. Verdict: either a statement
+displacement potential Ψ_D or lensing, with its hypotheses and layer. Seed: `papers/GR.md@M:372`,
+`:530`, `:699`, `:701`. S1 also records whether any statement excludes a Ψ = 0 completion for
+baryons (§2). Verdict: either a statement
 fixing Ψ is found (go to S2 skeptical pass) or none is (go to S2 witness check). If S1 alone
 decides a sector, S2 records that and does no further work on it.
 
@@ -173,6 +196,8 @@ named minimal input); one independent result review; owner acceptance.
 
 - Any step that needs a new premise, or would adopt a completion: stop; to the owner (§A.50 item 6).
 - Any step that needs a computation, numerical evaluation or data comparison: stop; to the owner.
+- Any node within the #1169 restriction (c.7044998279), including every node that uses C-0 or C-E,
+  without a recorded scoped lift: stop; to the owner.
 - Any overlap found with an owned thread, including the G3 units, QB5(a), Q-P3 or #1385: stop; to
   the owner.
 - A control failure or a conflict with a preserved result: stop and record.
@@ -198,8 +223,16 @@ sides; it does not decide which programme matches data.
 
 ## 11. Owner questions
 
-- **OQ-1.** Does executing Q-L fall under #1169 c.7044998279, and if so is a scoped lift intended?
-  Q-L constructs witness completions but proposes no mechanism.
-- **OQ-2.** Is Q-M wanted now, given BTFR-z on `main`, or should the unit stop at Q-L?
+- **OQ-1.** Q-L falls under #1169 c.7044998279 on the LAT-EXP ruling (`lat-exp-873-20261130/PLAN.md@M:121`,
+  `:270–273`; `REVIEWS.md@M:70`). Two options: (i) a scoped lift for this unit, as for G3-SCOPE
+  (#873 c.7280724333) and GRAV-PHYS (#873 c.7285834372); (ii) the default, under which sector (b) and
+  every node that uses C-0 or C-E is SCOPE-BLOCKED, and only S1 and the Ψ = 0 ledger question run.
+- **OQ-2.** Is Q-M wanted now, given BTFR-z on `main`, or should the unit stop at Q-L? If S1 shows
+  nothing beyond relabelling of GR:372, :530 and :701 is in reach, the unit may stop at S1.
 - **OQ-3.** Route F-1 and F-2 to #1385, to another correction thread, or leave them on #873?
 - **OQ-4.** Writer, branch and lane for execution, within the current cap.
+
+## 12. Plan review
+
+One independent non-author review of `c0b6d6f05be00a35304c7e5100c315ed287395d8` returned REVISE, with
+two blocking findings. This revision applies its findings 1–6.
