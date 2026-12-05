@@ -166,8 +166,8 @@ Under P-CONS together with K-NULL or K-VOL, with the imports 𝓘1 and CM, A1–
 
 | Reference | Claim it is attached to | Class |
 | --- | --- | --- |
-| `PLAN.md` at `b509f0c9` (branch `research/grav-src-873-20261205`) | Rules, items and controls used throughout | Support off `main`: a gap until the directory lands |
-| CRITERIA-REV1, B1-B2-RESULT, PLAN rev4 (branch `research/g3-abc-873-20261205`) | C-EMG cap, G3-C gate, OI status of P-CONS | Support off `main`: a gap until that directory lands |
+| `PLAN.md` at `b509f0c9` (branch `research/grav-src-873-20261205`) | Rules, items and controls used throughout | Support on `main`: lands with this record, in the same pull request (#1788) |
+| CRITERIA-REV1, B1-B2-RESULT, PLAN rev4 (`verification/programmes/gravity/g3-abc-873-20261205/`, landed through #1783 at `3ddf8acf`) | C-EMG cap, G3-C gate, OI status of P-CONS | Support on `main` |
 | G3-COUPLING-FEASIBILITY; g3-scope REPORT (R-A, R-E, R1, C-OFF) | CC-FIAT, closed-route mapping, R1 wording | Support on `main` |
 | papers/GR.md §6.2, §8.3, App. A | The offset forms; the A5 sources | Support on `main` |
 | papers/GR.md §8.5 | Emergent Lorentz invariance open (CM import) | Support on `main` |
