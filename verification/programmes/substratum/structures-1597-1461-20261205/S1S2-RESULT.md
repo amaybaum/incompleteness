@@ -274,7 +274,7 @@ All single-neighbour exterior sums lie in $\{-1,0,1\}$.
 
 ## What is and is not established (scoped to the classes treated)
 
-All of the following is at hand-derivation level [W]. An independent reviewer (#1782) checked on paper the stage labels, the S2 per-class outcomes, the K2–W1 $y_0=1$ first violations, and T1 and T2. The other first-violation entries (tick, site and sum) were checked on paper only where the acceptance diff touched them, and the fates traced beyond the first violation are not independently checked. The results hold for RZ in the ternary window, for 𝒦 = {K1, K2 in the $z=0$ plane with its near edge parallel to the wire} and for single bare straight W1 and W2 wires on their own sublattice.
+All of the following is at hand-derivation level [W]. An independent reviewer (#1782 comments 7443343639 and 7443389581) checked on paper the stage labels, the S2 per-class outcomes, every first-violation entry, and T1 and T2. The fates traced beyond the first violation are not independently checked. The results hold for RZ in the ternary window, for 𝒦 = {K1, K2 in the $z=0$ plane with its near edge parallel to the wire} and for single bare straight W1 and W2 wires on their own sublattice.
 
 - **R3 is complete for these 23 cases.**
   - At distance 1, every catalogue–wire contact is DEP.

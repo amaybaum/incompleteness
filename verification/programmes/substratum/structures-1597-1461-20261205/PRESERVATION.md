@@ -30,7 +30,7 @@ Every off-`main` reference in the three files was traced to the claim it is atta
 |---|---|---|---|
 | #1597 c.7441888385, #1461 c.7441888930, #1597 c.7442222623, #1782 c.7443018066 | PLAN header; result authorization lines | Owner decisions quoted with author and time (§A.42 item 7) | Provenance. The quotations are in the records. |
 | #1782 c.7442303133, c.7442982414, c.7443071238 | Result headers; status lines | Acceptance of the plan and the results | Provenance: review records. No scientific claim uses them. |
-| `097d99d7`, `0a4fb960`, `ade4fe2c`, `86015f16` (branch-only commits) | Result headers | Version of the plan executed; versions reviewed | Provenance. `PLAN.md` at the branch head is byte-identical to `097d99d7`. The landed copy differs from it only by the status-line correction and the X2 narrowing, which change no definition, case list, control or decision rule. So the plan the results follow lands with them. |
+| `097d99d7`, `0a4fb960`, `ade4fe2c`, `86015f16` (branch-only commits) | Result headers | Version of the plan executed; versions reviewed | Provenance. `PLAN.md` at `097d99d7` is the executed, accepted plan. The copy at the branch head differs from it only by the status-line correction and the X2 narrowing, which change no definition, case list, control, decision rule or verdict. So the plan the results follow lands with them. |
 | `6b1d5151` (#1597 feed and launch result) | PLAN §0; X1 | X1 notes that the static-bank feeds "concern formation, not entered" | Provenance. No S1–S3 claim uses the feed result. It is landed separately if `localized-standard-launch-1597-20261205/` is preserved (recommended). |
 | `fdae0d14` (#1461 head-on W1 result, PR #1780) and #1780 c.7441600757 | PLAN §0; X2 | X2 excludes same-wire head-on encounters of two E1 W1 packets. It states that they "form one orbit, decided by `fdae0d14` (off-wire leak at tick 5)". | Provenance for the exclusion, which rests on the owner's instruction to avoid the already excluded collision classes (#1597 c.7441888385). The orbit statement and the tick-5 leak are not established on `main`: the packet mapping $R_m\to R_{m+2}$ is checked only in the off-`main` review, and the leak only in `fdae0d14`. **Gap, closed by narrowing:** X2 is reworded to say that the orbit reduction is the #1780 review's, that `fdae0d14` reports the leak, and that neither is established on `main`. No S1–S3 result uses either. The `fdae0d14` text was read and does report an off-wire value $c-1$ at tick 5. |
 | #1782 c.7441741990 (junction review) and the withdrawn plan `39e04b9f` | PLAN X1; S1S2 K-NEG(ii) | X1 excludes a rest cycle beside the two-rail junction for α and −α started at ticks 1, 3 and 5, and for the one-site oscillators at A and D. K-NEG(ii) uses the junction geometry. | Before preparation, K-NEG(ii) re-derived only the tick-1 failure, and the rest of X1 rested on the review comment. **Gap, closed by landing content:** the derivation below re-establishes all of X1 on paper from the geometry restated in the record. `39e04b9f` is then provenance: K-NEG(ii) restates the geometry in full, with coordinates, rail phases and signs. |
@@ -50,6 +50,7 @@ Every off-`main` reference in the three files was traced to the claim it is atta
 
 For α started at odd $t_0$, the words are: $A,D=1$ at $t_0$; $B,C=1$ at $t_0+1$; 0 at $t_0+2$; $B,C=-1$ at $t_0+3$; $A,D=-1$ at $t_0+4$; 0 at $t_0+5$. Criterion C has two conditions:
 - (ii): a core site with own sum $s$ and rail value $r$ needs $G(s+r)=G(s)$. $B$ and $C$ read $s=A+D$ at odd reading ticks, where their rail neighbours carry $v(t)$ and $-v(t)$.
+- (ii) also applies at the rail sites next to the core; there it fails at the same reading ticks as the bridges ($t_0=1$: $(1,2,0)$ at reading tick 1; $t_0=3$: $(-1,3,0)$ at reading tick 4; $t_0=5$: $(-1,2,0)$ at reading tick 5), so it changes no first tick below.
 - (i): an exterior bridging site needs $|u+w|\le1$. The bridges $(1,3,0)$ (between $B$ and $R_2$ at $k=0$) and $(0,2,2)$ (between $C$ and $R_2$ at $k=2$) read $B$ or $C$ together with $-v(t)$ at even reading ticks.
 
 The first violation for each start tick is:
@@ -79,14 +80,15 @@ The records are at the level of paper derivation. No result is kernel-checked, a
   - the K2 Π1-FRAGILE label;
   - every S2 K2 per-class outcome;
   - the K2–W1 $y_0=1$ first violations.
+- **Same review, next round (#1782 comment 7443389581).** The reviewer states that it has checked by hand every S1 first-violation entry (tick, site and sum): K1–W1, K1–W2, K2–W1 $y_0=1$ and $y_0=2$, and K2–W2.
 
 Together these rounds give an independent paper check of:
 - every stage label (INDEP, DEP, Π1-STABLE, Π1-FRAGILE);
 - every S2 K2 per-class outcome;
-- every K2–W1 $y_0=1$ first violation;
+- every S1 first-violation entry (tick, site and sum);
 - T1 and T2, checked line by line.
 
-`S3-RESULT.md` was checked line by line on paper over two rounds, with no simulation. The other first-violation entries (tick, site and sum) were checked on paper only where the acceptance diff touched them. The DEP fates traced beyond the first violation, other than T1 and T2, are not independently checked.
+`S3-RESULT.md` was checked line by line on paper over two rounds, with no simulation. The DEP fates traced beyond the first violation, other than T1 and T2, are not independently checked.
 
 | Open item | Current evidence | Missing verification | Accountable Issue | Would resolve |
 |---|---|---|---|---|
@@ -94,7 +96,6 @@ Together these rounds give an independent paper check of:
 | Count of R3 classes under the full 𝒢 (with time reversal); pairwise distinctness of the 12 K2–W1 values of $q$ | 23 case representatives, an upper bound | An orbit count under the full group | #1597 | A paper orbit count, or an exact enumeration if authorized. No label depends on it. |
 | Π1 stability of the I1-c composite | Identified as −α at phase $t_K+5$; S2 tested α only at phase $(0,a)$ | Π1 at that phase | #1461 | A Π1 trace of α at phase $(-a,0)$ within HB2 |
 | DEP fates beyond the first violation (the Fate entries other than T1 and T2) | Author's hand traces | No independent check | #1597 | Independent paper check of the traced fates, or an authorized computation; open |
-| First-violation entries (tick, site, sum) outside K2–W1 $y_0=1$ and the acceptance diff | Author's hand traces; the DEP labels they support are independently checked | Partial | #1597 | Independent paper check of those entries; open |
 | Novelty of the R3 table and of K2 fragility | L0 read abstracts and secondary sources only | A §A.19 search | #1597 | A literature search with full texts |
 | K-LIN | Cited, paper proof with one review | Kernel or second review of OI-STRING §5.2 | #1556 (OI-STRING) | As stated there |
 
