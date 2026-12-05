@@ -1,0 +1,314 @@
+==============================================================================
+CK-0  targets, settings, rule quotation and determinacy audit
+==============================================================================
+PLAN.md SHA-256 35ff7688f95c5ff96e1e53c28b752e4a52f072406c09191f206e86597fe5cbe1
+accepted SHA-256 35ff7688f95c5ff96e1e53c28b752e4a52f072406c09191f206e86597fe5cbe1  match=True
+
+C-TGT  targets committed before any mechanism call: True
+setting  phi                  doses  reject  Born target (P0, P1, Ploss)   plan row match
+S1       pi/2                 (4, 4)      0  (1/2, 1/2, 0)                 True
+S2       pi/3                 (6, 2)      0  (3/4, 1/4, 0)                 True
+S3       arccos(1/4)          (5, 3)      0  (5/8, 3/8, 0)                 True
+S4       arccos(3/4)          (7, 1)      0  (7/8, 1/8, 0)                 True
+S5       2pi/3                (2, 6)      0  (1/4, 3/4, 0)                 True
+S6       0                    (8, 0)      0  (1, 0, 0)                     True
+S7       left aperture only   (2, 2)      4  (1/4, 1/4, 1/2)               True
+CK-0 diff of settings, doses and targets against PLAN.md section 3.3: none
+Dose fractions e_i/8 equal (P0, P1) at every setting (H-DOSE with the fixture energies).
+Test depth n <= 3; phi_H = 1 rad (N4 only); arms A and B; mixed schedules: S1, S2, S1/S2 alternating.
+
+Rule quotation, #1732 plan 02-ENERGY-SENSITIVE-CAPTURE.md (SHA-256 f992a08c52eb8f7bf8479cd43af3758d54fbeea5403475b2e2625a3170e26cc8):
+  > For tick \(k=1,2,3,4\), add \(e_i=E_i/E_{\rm gate}\) to \(x_i\) modulo 32 at offset \(T/2\) within the tick, once the exposure window ends.
+  > \operatorname{rep}_{32}(x_i-e_i)<8\leq\operatorname{rep}_{32}(x_i),
+  > In the admitted sector a crossing presents at most one contact per port. A refused crossing is recorded with its time and does not retry.
+  > At offset \(3T/4\) offer the contact to port \(q\) when its threshold pulses, and at \(7T/8\) do likewise for port \(1-q\).
+  > At an enabled port with contact-ready \(u_i=1\) and \(F_i+L_i=1\), exchange the source and that detector store's token occupations. Exchange its latch funding \(F_i\) and record \(L_i\) when the occupation XOR is one.
+  > At the admitted inputs, the first-crossing schedule offers no later transfer on an edge after that port's opportunity.
+
+Determinacy audit on canonical representatives:
+  predicate cases with x - e < 0 as integers (wrapped predecessor), e in 0..8: 36; predicate true on 0
+  The predicate is a total function of (rep(x), e): every wrapped case is determined (false).
+  The gate text determines the action at every contact: XOR 1 exchanges, XOR 0 leaves both
+  endpoints empty.  A second contact at the port holding the token (reopened edge) has
+  u_i = 1, F_i + L_i = 0 + 1 = 1 and occupation XOR 1, so the quoted gate text exchanges back;
+  under H-BACK 'the reverse exchange adds 8' (PLAN.md section 3.2).  #1732 states that its
+  admitted inputs offer no later transfer on an edge and that a repeated swap needs its own
+  hold proof; it does not leave the action undetermined.
+  Reopened-edge and multi-pulse counts over all h (one slot):
+  arm  setting  h with >1 pulse at one port   h with a reopened edge
+  A    S1                                  0                        0
+  A    S2                                  0                        0
+  A    S3                                  0                        0
+  A    S4                                  0                        0
+  A    S5                                  0                        0
+  A    S6                                  0                        0
+  A    S7                                  0                        0
+  B    S1                                896                      896
+  B    S2                                936                      936
+  B    S3                                904                      904
+  B    S4                               1222                     1222
+  B    S5                                936                      936
+  B    S6                               1536                     1536
+  B    S7                                  0                        0
+  No case is left undetermined; no cell stops INCONCLUSIVE at CK-0.
+
+==============================================================================
+CK-1  controls (all before any (b), (c1), (d2) or (e2) cell)
+==============================================================================
+C-REP  re-derivation of #1732 slot-1 winners and #1731 energy-blind projection
+    stock (0, 0) doses (4, 4): (k0,k1)=(2, 2) winners q=0:0 q=1:1  record (2, 2),0,1  agree
+    stock (0, 0) doses (6, 2): (k0,k1)=(2, 4) winners q=0:0 q=1:0  record (2, 4),0,0  agree
+    stock (0, 4) doses (4, 4): (k0,k1)=(2, 1) winners q=0:1 q=1:1  record (2, 1),1,1  agree
+    stock (0, 4) doses (6, 2): (k0,k1)=(2, 2) winners q=0:0 q=1:1  record (2, 2),0,1  agree
+    tied fresh-stock train, q1=0: winners 010101  alternating=True
+    tied fresh-stock train, q1=1: winners 101010  alternating=True
+    #1731 energy-blind projection equal at (4,4) and (6,2) and equal to c_i formula: True
+  [A] C-REP    GREEN  (mechanism-level; shared by both arms)
+  [B] C-REP    GREEN  (mechanism-level; shared by both arms)
+C-PERM  global injectivity with archive and stock booked; M_s injectivity and |Omega_s|
+    (micro level) each substep is a bijection on (x0,x1,q,token,p0,p1); p_i are the pulse
+    registers that the archive takes at each tick (#1732 records threshold pulses).
+    [A] all substeps bijective at S1-S7: True
+    [A] map    M_s injective   |Omega_s|   h->(M_s h, archive entry) injective   h->(M_s h, outcomes) injective
+    [A] S1     True                  2048   True                                  True
+    [A] S2     True                  2048   True                                  True
+    [A] S3     True                  2048   True                                  True
+    [A] S4     True                  2048   True                                  True
+    [A] S5     True                  2048   True                                  True
+    [A] S6     True                  2048   True                                  True
+    [A] S7     True                  2048   True                                  True
+    [A] ALT    True                  2048   True                                  True
+  [A] C-PERM   GREEN  booking one stock unit and one archive entry per slot: True
+    [B] all substeps bijective at S1-S7: True
+    [B] map    M_s injective   |Omega_s|   h->(M_s h, archive entry) injective   h->(M_s h, outcomes) injective
+    [B] S1     False                  768   True                                  True
+    [B] S2     False                  384   True                                  True
+    [B] S3     False                  674   True                                  True
+    [B] S4     False                  684   True                                  True
+    [B] S5     False                  384   True                                  True
+    [B] S6     False                 1536   True                                  True
+    [B] S7     False                  512   True                                  True
+    [B] ALT    False                  704   True                                  True
+  [B] C-PERM   GREEN  booking one stock unit and one archive entry per slot: True
+C-PRES  Arm B slot-1 outcome equals Arm A slot-1 outcome for every h
+    S1: h with a changed slot-1 outcome: 896  first witness h=(0, 0, 0): A outcome 0, B outcome -, B log ((2, 0, 'capture'), (2, 1, 'idle'), (4, 0, 'reverse'))
+    S2: h with a changed slot-1 outcome: 936  first witness h=(0, 0, 0): A outcome 0, B outcome 1, B log ((2, 0, 'capture'), (3, 0, 'reverse'), (4, 1, 'capture'))
+    S3: h with a changed slot-1 outcome: 904  first witness h=(0, 0, 0): A outcome 0, B outcome -, B log ((2, 0, 'capture'), (3, 1, 'idle'), (4, 0, 'reverse'))
+    S4: h with a changed slot-1 outcome: 1222  first witness h=(0, 0, 0): A outcome 0, B outcome -, B log ((2, 0, 'capture'), (3, 0, 'reverse'))
+    S5: h with a changed slot-1 outcome: 936  first witness h=(0, 0, 0): A outcome 1, B outcome 0, B log ((2, 1, 'capture'), (3, 1, 'reverse'), (4, 0, 'capture'))
+    S6: h with a changed slot-1 outcome: 1536  first witness h=(0, 0, 0): A outcome 0, B outcome -, B log ((1, 0, 'capture'), (2, 0, 'reverse'))
+    S7: h with a changed slot-1 outcome: 0
+  [B] C-PRES   FAILED  (Arm B control)
+C-INV  invariants of M_s on Omega_s found (linear forms a*x0 + b*x1 mod 32)
+    [A] S1    invariant forms mod 32:  512 (incl. 0)   named: x0+x1 mod 32, x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S2    invariant forms mod 32:  256 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S3    invariant forms mod 32:  128 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S4    invariant forms mod 32:  128 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S5    invariant forms mod 32:  256 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S6    invariant forms mod 32: 1024 (incl. 0)   named: x0+x1 mod 32, x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] S7    invariant forms mod 32:  256 (incl. 0)   named: x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [A] ALT   invariant forms mod 32:  256 (incl. 0)   named: x0+x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S1    invariant forms mod 32:  512 (incl. 0)   named: x0+x1 mod 32, x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S2    invariant forms mod 32:   64 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S3    invariant forms mod 32:   32 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S4    invariant forms mod 32:   32 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S5    invariant forms mod 32:   64 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S6    invariant forms mod 32: 1024 (incl. 0)   named: x0+x1 mod 32, x0-x1 mod 32, x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] S7    invariant forms mod 32:   64 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+    [B] ALT   invariant forms mod 32:   64 (incl. 0)   named: x0+x1 mod 8, x0 mod 4, x1 mod 4
+  [A] C-INV    GREEN  listed; each (b) cell reports f per class of the listed invariants
+  [B] C-INV    GREEN  listed; each (b) cell reports f per class of the listed invariants
+C-FINE  TV between two initial laws on (h, archive) is preserved; h-marginal contraction
+        reported with the distance moved into the archive.  mu = counting law on H,
+        nu = counting law on {x0 = x1 = 0}.
+    [A] S1: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S2: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S3: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S4: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S5: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S6: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+    [A] S7: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+  [A] C-FINE   GREEN  no cell claims fine-grained convergence (generator asserts)
+    [B] S1: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 255/256; moved into archive 3/1024
+    [B] S2: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 2033/2048; moved into archive 13/2048
+    [B] S3: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1021/1024; moved into archive 1/512
+    [B] S4: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1021/1024; moved into archive 1/512
+    [B] S5: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 2033/2048; moved into archive 13/2048
+    [B] S6: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 511/512; moved into archive 1/1024
+    [B] S7: TV(h,A) t=0..12 constant 1023/1024: True;  TV(h) at t=12 1023/1024; moved into archive 0
+  [B] C-FINE   GREEN  no cell claims fine-grained convergence (generator asserts)
+C-DET  S6 gives no port-1 capture
+  [A] C-DET    GREEN  h with a port-1 capture at S6: 0
+  [B] C-DET    GREEN  h with a port-1 capture at S6: 0
+C-ARM  per-slot threshold-crossing frequency per port on every limit cycle
+        reported comparison (not a criterion), amplitude-proportional targets:
+        S2: sqrt3/(sqrt3+1) = 0.6340..., S4: sqrt7/(sqrt7+1) = 0.7257...
+    [A] S1    cycles 1024  crossing frequencies (port0, port1) -> #cycles: (1/2, 1/2)x1024   e/8 = (1/2, 1/2)  identity on every cycle: True
+    [A] S2    cycles  512  crossing frequencies (port0, port1) -> #cycles: (3/4, 1/4)x512   e/8 = (3/4, 1/4)  identity on every cycle: True
+    [A] S3    cycles  256  crossing frequencies (port0, port1) -> #cycles: (5/8, 3/8)x256   e/8 = (5/8, 3/8)  identity on every cycle: True
+    [A] S4    cycles  256  crossing frequencies (port0, port1) -> #cycles: (7/8, 1/8)x256   e/8 = (7/8, 1/8)  identity on every cycle: True
+    [A] S5    cycles  512  crossing frequencies (port0, port1) -> #cycles: (1/4, 3/4)x512   e/8 = (1/4, 3/4)  identity on every cycle: True
+    [A] S6    cycles 1024  crossing frequencies (port0, port1) -> #cycles: (1, 0)x1024   e/8 = (1, 0)  identity on every cycle: True
+    [A] S7    cycles  512  crossing frequencies (port0, port1) -> #cycles: (1/4, 1/4)x512   e/8 = (1/4, 1/4)  identity on every cycle: True
+    [A] ALT   cycles  512  (S1 p0, S1 p1, S2 p0, S2 p1) -> #cycles: (1/2, 1/2, 3/4, 1/4)x512   (reported)
+  [A] C-ARM    GREEN  identity decisive on S1-S7
+    [B] S1    cycles  384  crossing frequencies (port0, port1) -> #cycles: (1/2, 1)x128; (1, 1/2)x128; (1, 1)x128   e/8 = (1/2, 1/2)  identity on every cycle: False
+    [B] S2    cycles   72  crossing frequencies (port0, port1) -> #cycles: (3/4, 1)x24; (1, 1)x16; (5/4, 1)x16; (9/7, 4/7)x4; (10/7, 4/7)x4; (5/3, 1/2)x8   e/8 = (3/4, 1/4)  identity on every cycle: False
+    [B] S3    cycles   64  crossing frequencies (port0, port1) -> #cycles: (7/8, 1)x12; (1, 1)x12; (11/10, 4/5)x14; (8/7, 11/14)x3; (8/7, 6/7)x4; (19/16, 3/4)x4; (5/4, 11/16)x7; (5/4, 3/4)x2; (4/3, 2/3)x3; (3/2, 1/2)x3   e/8 = (5/8, 3/8)  identity on every cycle: False
+    [B] S4    cycles   64  crossing frequencies (port0, port1) -> #cycles: (4/3, 1/2)x10; (5/3, 1/4)x18; (7/4, 1/4)x18; (11/6, 1/4)x14; (11/6, 1/2)x4   e/8 = (7/8, 1/8)  identity on every cycle: False
+    [B] S5    cycles   72  crossing frequencies (port0, port1) -> #cycles: (1/2, 5/3)x8; (4/7, 9/7)x4; (4/7, 10/7)x4; (1, 3/4)x24; (1, 1)x16; (1, 5/4)x16   e/8 = (1/4, 3/4)  identity on every cycle: False
+    [B] S6    cycles  768  crossing frequencies (port0, port1) -> #cycles: (2, 0)x768   e/8 = (1, 0)  identity on every cycle: False
+    [B] S7    cycles  128  crossing frequencies (port0, port1) -> #cycles: (1/4, 1)x64; (1, 1/4)x64   e/8 = (1/4, 1/4)  identity on every cycle: False
+    [B] ALT   cycles  128  (S1 p0, S1 p1, S2 p0, S2 p1) -> #cycles: (3/4, 3/2, 1, 1/2)x8; (3/4, 3/2, 5/4, 1/2)x24; (4/5, 6/5, 7/5, 2/5)x16; (1, 9/8, 11/8, 3/8)x24; (1, 9/7, 8/7, 3/7)x16; (1, 9/7, 9/7, 3/7)x16; (7/4, 3/4, 1, 1/4)x8; (2, 2/3, 1, 1/3)x16   (reported)
+  [B] C-ARM    GREEN  reported for every cycle; no identity asserted
+CC-SUP  supplied laws on h reproducing the S1-S7 targets, labelled by the generator
+    [A] distinct outcome signatures over S1-S7: 27
+    [A] tailored per-setting supplied law: exists, eta = 1; generator label: SUPPLIED-PROPORTIONAL
+    [A] setting-independent supplied law: exists, eta = 1; generator label: SUPPLIED-PROPORTIONAL
+  [A] CC-SUP   GREEN  generator labels supplied laws SUPPLIED-PROPORTIONAL, never label 5; (a) not credited
+    [B] distinct outcome signatures over S1-S7: 67
+    [B] tailored per-setting supplied law: exists, eta = 1; generator label: SUPPLIED-PROPORTIONAL
+    [B] setting-independent supplied law: exists, eta = 2/5; generator label: SUPPLIED-PROPORTIONAL
+  [B] CC-SUP   GREEN  generator labels supplied laws SUPPLIED-PROPORTIONAL, never label 5; (a) not credited
+CC-NOISE  i.i.d. refresh of q each slot (K-LL template) is labelled supplied
+  [A] CC-NOISE GREEN  refresh cell routed to the supplied-law branch; (a) not credited
+  [B] CC-NOISE GREEN  refresh cell routed to the supplied-law branch; (a) not credited
+C-SEQ  (e2) comparison on two known record laws
+    (i) alternating mixture: TV to product at n=1,2,3: ['0', '1/2', '3/4']  fails (e2): True
+        winner-projection distance to the independent balanced law equals 1-2^(1-N), N=2..8: True
+    (ii) independent product of the S1 law: TV at n=1,2,3: ['0', '0', '0']  passes (e2): True
+  [A] C-SEQ    GREEN  
+  [B] C-SEQ    GREEN  
+  [A] C-TGT    GREEN  targets computed and committed at CK-0 before any mechanism call
+  [B] C-TGT    GREEN  targets computed and committed at CK-0 before any mechanism call
+
+Arm A controls: all GREEN
+Arm B controls: FAILED: C-PRES
+
+==============================================================================
+CK-2  Arm A cells (a)-(e) at S1-S7 and the mixed schedules
+==============================================================================
+Arm A: cells over all h in Z_32^2 x Z_2 (no law on h)
+  S1: |Omega|=2048 cycles=1024 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (0, 1/2, 1/2):512; (1/2, 0, 1/2):512; (1/2, 1/2, 0):1024
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (0, 1/2, 1/2)->no; (1/2, 0, 1/2)->no; (1/2, 1/2, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '1/2', '3/4']  holds on every cycle: False
+      (e2) on the 512 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/2', '3/4']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 1, common over cycles: 2
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 2; outcome archive separates 6 classes of initial h (stable from depth 2); full archive entry (with pulse log) separates 72 (from depth 2)
+  S2: |Omega|=2048 cycles=512 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (1/2, 1/4, 1/4):768; (3/4, 0, 1/4):768; (3/4, 1/4, 0):512
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (1/2, 1/4, 1/4)->no; (3/4, 0, 1/4)->no; (3/4, 1/4, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '1/2', '13/16']  holds on every cycle: False
+      (e2) on the 128 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/8', '21/64']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 3, common over cycles: 4
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 4; outcome archive separates 20 classes of initial h (stable from depth 4); full archive entry (with pulse log) separates 304 (from depth 4)
+  S3: |Omega|=2048 cycles=256 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (1/4, 3/8, 3/8):16; (3/8, 1/4, 3/8):368; (3/8, 3/8, 1/4):64; (1/2, 1/8, 3/8):368; (1/2, 1/4, 1/4):384; (1/2, 3/8, 1/8):256; (5/8, 0, 3/8):16; (5/8, 1/8, 1/4):64; (5/8, 1/4, 1/8):256; (5/8, 3/8, 0):256
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 10
+      (c1) dose-proportional form per f: (1/4, 3/8, 3/8)->no; (3/8, 1/4, 3/8)->no; (3/8, 3/8, 1/4)->no; (1/2, 1/8, 3/8)->no; (1/2, 1/4, 1/4)->no; (1/2, 3/8, 1/8)->no; (5/8, 0, 3/8)->no; (5/8, 1/8, 1/4)->no; (5/8, 1/4, 1/8)->no; (5/8, 3/8, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '35/64', '101/128']  holds on every cycle: False
+      (e2) on the 32 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '9/32', '121/256']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 7, common over cycles: 8
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 8; outcome archive separates 136 classes of initial h (stable from depth 8); full archive entry (with pulse log) separates 1504 (from depth 8)
+  S4: |Omega|=2048 cycles=256 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (3/4, 1/8, 1/8):896; (7/8, 0, 1/8):896; (7/8, 1/8, 0):256
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (3/4, 1/8, 1/8)->no; (7/8, 0, 1/8)->no; (7/8, 1/8, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '15/64', '53/128']  holds on every cycle: False
+      (e2) on the 32 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/32', '45/512']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 7, common over cycles: 8
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 8; outcome archive separates 72 classes of initial h (stable from depth 8); full archive entry (with pulse log) separates 1248 (from depth 8)
+  S5: |Omega|=2048 cycles=512 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (0, 3/4, 1/4):768; (1/4, 1/2, 1/4):768; (1/4, 3/4, 0):512
+      (b) one law from every h: False;  invariant x0+x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (0, 3/4, 1/4)->no; (1/4, 1/2, 1/4)->no; (1/4, 3/4, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '1/2', '13/16']  holds on every cycle: False
+      (e2) on the 128 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/8', '21/64']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 3, common over cycles: 4
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 4; outcome archive separates 20 classes of initial h (stable from depth 4); full archive entry (with pulse log) separates 304 (from depth 4)
+  S6: |Omega|=2048 cycles=1024 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (1, 0, 0):2048
+      (b) one law from every h: True;  invariant x0+x1 mod 32: 32 classes, f constant within each class: True, distinct f across classes: 1
+      (c1) dose-proportional form per f: (1, 0, 0)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '0', '0']  holds on every cycle: True
+      (e2) on the 1024 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '0', '0']; cycles passing: 1024
+      J (beyond-window depth): max per-cycle 0, common over cycles: 0
+      (d1) hidden (x0,x1,q) changes the first write with no archive: False; next write is a function of
+           the archived outcomes from depth t = 0; outcome archive separates 1 classes of initial h (stable from depth 1); full archive entry (with pulse log) separates 4 (from depth 1)
+  S7: |Omega|=2048 cycles=512 max transient=0  (a) every h reaches a limit cycle: True
+      (b) limit-cycle frequency vectors (P(0), P(1), P(none)) -> #h reaching: (0, 1/4, 3/4):256; (1/4, 0, 3/4):256; (1/4, 1/4, 1/2):1536
+      (b) one law from every h: False;  invariant x0-x1 mod 32: 32 classes, f constant within each class: False, distinct f across classes: 3
+      (c1) dose-proportional form per f: (0, 1/4, 3/4)->no; (1/4, 0, 3/4)->no; (1/4, 1/4, 1/2)->eta=1
+      (e1) W_i = R_i on every slot: True
+      (e2) max TV over cycles, joint vs product of the cycle marginal, n=1,2,3: ['0', '1/2', '13/16']  holds on every cycle: False
+      (e2) on the 384 cycles whose f has the dose-proportional form: max TV n=1,2,3 ['0', '1/2', '13/16']; cycles passing: 0
+      J (beyond-window depth): max per-cycle 3, common over cycles: 4
+      (d1) hidden (x0,x1,q) changes the first write with no archive: True; next write is a function of
+           the archived outcomes from depth t = 4; outcome archive separates 20 classes of initial h (stable from depth 4); full archive entry (with pulse log) separates 272 (from depth 4)
+  ALT (S1, S2 alternating): cycles=512  per-setting frequencies on limit cycles:
+      S1 slots: (1/4, 1/4, 1/2); (1/4, 1/2, 1/4); (1/2, 1/4, 1/4); (1/2, 1/2, 0)   S2 slots: (1/2, 1/4, 1/4); (3/4, 0, 1/4); (3/4, 1/4, 0)
+      constant S1: (0, 1/2, 1/2); (1/2, 0, 1/2); (1/2, 1/2, 0)   constant S2: (1/2, 1/4, 1/4); (3/4, 0, 1/4); (3/4, 1/4, 0)
+      (d2) per-setting frequencies equal the constant-setting ones from the same h, for every h: False
+      (e2) along the mixed schedule, max TV vs product over scheduled settings, n=1,2,3: ['0', '5/8', '13/16']  holds: False
+
+Arm A finite label: 2. NOT-SELECTED  [(b) decided false at S1, S2, S3, S4, S5, S7]
+
+==============================================================================
+CK-3  Arm B (H-BACK)
+==============================================================================
+  S1: |Omega|=768 cycles=384 max transient=4  (structure only; no cell evaluated)
+  S2: |Omega|=384 cycles=72 max transient=12  (structure only; no cell evaluated)
+  S3: |Omega|=674 cycles=64 max transient=9  (structure only; no cell evaluated)
+  S4: |Omega|=684 cycles=64 max transient=7  (structure only; no cell evaluated)
+  S5: |Omega|=384 cycles=72 max transient=12  (structure only; no cell evaluated)
+  S6: |Omega|=1536 cycles=768 max transient=1  (structure only; no cell evaluated)
+  S7: |Omega|=512 cycles=128 max transient=3  (structure only; no cell evaluated)
+Arm B finite label: 1. VOID  [control(s) failed: C-PRES]
+No (a)-(e) cell is evaluated over a failed control; N4 and N5 do not run for Arm B.
+
+==============================================================================
+CK-4  N5 supplied-law branch (H-MIX: counting law on h refreshed each slot)
+==============================================================================
+  [A] S1: per-incident law (3/8, 3/8, 1/4)   target (1/2, 1/2, 0)   dose-proportional form: eta=3/4
+  [A] S2: per-incident law (21/32, 5/32, 3/16)   target (3/4, 1/4, 0)   dose-proportional form: no
+  [A] S3: per-incident law (65/128, 33/128, 15/64)   target (5/8, 3/8, 0)   dose-proportional form: no
+  [A] S4: per-incident law (105/128, 9/128, 7/64)   target (7/8, 1/8, 0)   dose-proportional form: no
+  [A] S5: per-incident law (5/32, 21/32, 3/16)   target (1/4, 3/4, 0)   dose-proportional form: no
+  [A] S6: per-incident law (1, 0, 0)   target (1, 0, 0)   dose-proportional form: eta=1
+  [A] S7: per-incident law (7/32, 7/32, 9/16)   target (1/4, 1/4, 1/2)   dose-proportional form: eta=7/8
+  [A] (c1) one common eta: False;  (d2): True (fresh draw per slot);  (e2): True (independent slots)
+  [A] N5 sublabel: SUPPLIED-NOT-PROPORTIONAL   (supplied law; generator check: not counted for (a) or (b))
+
+==============================================================================
+RESULT (generated from the cell table by the PLAN.md section 4 rule)
+==============================================================================
+Preparation dependence and exponent supplied by H-DOSE and the fixture; the unit tests dose-to-frequency transduction and selection only. Physical measurement sourcing NOT PASSED.
+Conditional inputs in every statement: H-RENEW (with its supplied low-entropy stock), H-DOSE,
+the supplied #1729 fixture (incident energy, clock, pulse schedule, delay); Arm B also H-BACK.
+
+Arm A label: NOT-SELECTED  [(b) decided false at S1, S2, S3, S4, S5, S7]
+  N5 sublabel (supplied law, never selection): SUPPLIED-NOT-PROPORTIONAL
+  decided cell-level negatives: (b) false at S1: 3 limit-cycle laws; (e2) false at S1; (b) false at S2: 3 limit-cycle laws; (e2) false at S2; (b) false at S3: 10 limit-cycle laws; (e2) false at S3; (b) false at S4: 3 limit-cycle laws; (e2) false at S4; (b) false at S5: 3 limit-cycle laws; (e2) false at S5; (b) false at S7: 3 limit-cycle laws; (e2) false at S7; (d2) false under S1/S2 alternation; (e2) false along the S1/S2 mixed schedule
+  reported checks: (e1) W_i = R_i on every slot at every setting: True; J (max per-cycle, common): S1 1,2, S2 3,4, S3 7,8, S4 7,8, S5 3,4, S6 0,0, S7 3,4
+  first unsupported link: physical chain L0 (native incident preparation and delivery);
+  tested chain within the conditional scope: L4 ((a)/(b) selection): (b) decided false at S1, S2, S3, S4, S5, S7
+
+Arm B label: VOID  [control(s) failed: C-PRES]
+  first unsupported link: physical chain L0 (native incident preparation and delivery);
+  tested chain within the conditional scope: not evaluated (control(s) failed: C-PRES; the arm's construction does not pass its controls)
+N4 (continuum) not run: no arm reached finite label 4 or 5.
+Fine-grained convergence on (h, archive, stock) is not claimed (C-FINE).
