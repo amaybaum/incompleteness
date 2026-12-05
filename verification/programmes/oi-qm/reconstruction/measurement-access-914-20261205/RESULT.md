@@ -26,7 +26,7 @@ The authorization adopted, as presented to the owner, quoted:
 
 This executes [PLAN.md](PLAN.md) at `8ca56766d4bf913ca81d12a388c6f42f24f0b69b`. No computation, enumeration, script or Lean build was run; E-1 was not run. No premise is proposed for adoption. Every gate, hold, deferral, blocker and posit-ledger entry is unchanged. Physical measurement sourcing remains **NOT PASSED**.
 
-**Decision rules.** `git diff 8ca56766 -- PLAN.md` is empty at this record. **Layers.** [A]: derivation on paper by the author of this record, exact algebra over $\mathbb Z$ reduced mod prime $q$; **unreviewed**. [C]: corpus record on `main`, cited as in PLAN §2. [O]: off-`main` record (table at the end). No item has kernel, exhaustive or numerical support. **D1.** #1757 has not landed: `251c85b0` is not an ancestor of `origin/main` (`7a1235eb`, fetched 2026-12-05); the only `git log origin/main | grep 1757` hit is commit `1ddc1757a` (PR #414), unrelated. Every verdict using a D1-forced input carries "conditional on D1".
+**Decision rules.** `git diff 8ca56766 -- PLAN.md` is empty at this record. **Layers.** [A]: derivation on paper by the author of this record, exact algebra over $\mathbb Z$ reduced mod prime $q$; **unreviewed**. [C]: corpus record on `main`, cited as in PLAN §2. [O]: off-`main` record (table at the end). No item has kernel, exhaustive or numerical support. **D1.** #1757 is merged at `690275a73ac937f8ba1171a9e6a6a103b07636f0`; `251c85b0` is its ancestor, and D1's table (`verification/programmes/oi-qm/reconstruction/regime-selection-914-20261205/01-R-SEL-RESULT.md:45-58`) is byte-identical at both commits. Every verdict using a D1-forced input carries "conditional on D1".
 
 ## Summary
 
@@ -249,11 +249,11 @@ So $c_x=p_n=u_n(t_k-1)$ and $c_z=c_n=u_n(t_k)$ lie in $K_\Sigma(t_k)$, $\omega(c
 | First unit RESULT (`b8267f8a`) | HIR-U | closed by PLAN §5's definition |
 | PUR RESULT (`dad1345c`) | consistency checks; sources of $s$ | identity (c) re-proves PUR-N1 here; PUR-FH values used as consistency only |
 | C-MENU RESULT (`797884d5`) | R-2R statement | provenance; K4's shift is stated in PLAN §8 |
-| R-SEL D1 (`251c85b0`, #1757, not on `main`) | D1-forced inputs | support off `main`: every native verdict is conditional on D1. D1's items, quoted: "F1 finite records \| forced"; "F2 trace-out \| forced"; "F3 cone, finite $X$ \| forced, relative to (viii), (ix), (xiii)"; "F4 no joint read before contact \| forced, relative to (viii), (ix)"; "P1 class A \| forced (native)"; "P2 selection on records \| forced (native)"; "P2 bound $h_0=2$ \| chosen \| truncation; a witness under it is native". D1's C1/C2 rest on `CM/check_native_mechanism.py` of PR #1755 (`982cba20`), and its Lemmas A–D are model-reviewed only |
+| R-SEL D1 (`690275a73ac937f8ba1171a9e6a6a103b07636f0`, #1757, on `main`) | D1-forced inputs | support on `main`, identical to the cited `251c85b0`: every native verdict is conditional on D1. D1's items, quoted: "F1 finite records \| forced"; "F2 trace-out \| forced"; "F3 cone, finite $X$ \| forced, relative to (viii), (ix), (xiii)"; "F4 no joint read before contact \| forced, relative to (viii), (ix)"; "P1 class A \| forced (native)"; "P2 selection on records \| forced (native)"; "P2 bound $h_0=2$ \| chosen \| truncation; a witness under it is native". D1's C1/C2 rest on `CM/check_native_mechanism.py` of PR #1755 (`982cba20`, on `main`), and its Lemmas A–D are model-reviewed only |
 | #1758 (`3e089db6`) | context | provenance |
 
 ## Not established
 
 - Every [A] item, pending the independent result review the authorization requires.
 - N3 with current-slice memory read for $\Sigma\ne\{n\}$ or other layouts; nonlinear heralds beyond the one counterexample; Instance P at $q=5$ for other $T$; multi-site isotropy at $q\in\{2,3\}$ beyond the patterns listed; $\mathbb Z^d$, $d\ne3$.
-- Any conclusion using P2 or class A, until #1757 lands with content matching `251c85b0`.
+- Any conclusion using P2 or class A beyond D1's own status: D1's Lemmas A–D are model-reviewed only.
