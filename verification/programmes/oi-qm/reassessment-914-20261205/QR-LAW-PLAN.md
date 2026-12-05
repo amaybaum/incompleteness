@@ -1,41 +1,67 @@
-# QR-LAW: law-level constraints on the cone marginal as preparation selection (draft plan, not authorized)
+# QR-LAW: can the ledger source a Route B preparation class? (draft plan, revision 1, not authorized)
 
-**Standing.** Draft plan, paper only. It starts nothing; execution needs a recorded owner authorization (§A.45 rule 3). No computation, no new premise, no manuscript, ledger or registry change. Physical measurement sourcing remains NOT PASSED. Sources: #1768 head `365b677d`, `verification/programmes/oi-qm/reassessment-914-20261205/` [PROP], [S0], [RA], [RB] (all off `main`); BORN-SEL `BLOCKER.md@e16b7398` [BSEL], context only.
+**Standing.** Draft plan, paper only. It starts nothing; execution needs a recorded owner authorization and a designated writer (§A.45 rule 3). No computation, no new premise, no manuscript, ledger or registry change. Physical measurement sourcing remains NOT PASSED. Citations are `[label]:line`. Labels [PROP], [S0] and [RB] are `P1P2-PROPOSAL.md`, `STAGE0.md` and `ROUTE-B.md` in `verification/programmes/oi-qm/reassessment-914-20261205/` at `be7ca84a` (off `main`). [BSEL] is `born/bornsel-screen-1059-20261205/BLOCKER.md@e16b7398` (off `main`), used as context only. [MAIN] is `papers/Main.md@be7ca84a`.
 
-**Goal link (§A.47).** #914, P1′ (Foundational; owner objective 2026-12-05: "Identify physical preparation-selection mechanisms"). Decides whether any law-level constraint on the cone-marginal law, of a form Route B left unexamined, has a ledger source and meets T1–T3 ([RB] §0). It does not decide whether such a constraint exists in nature.
+**Goal link (§A.47).** #914, P1′, for the owner objective of 2026-12-05: "Identify physical preparation-selection mechanisms". The unit decides one thing: whether any ledger item or embedding datum can source a class of cone-marginal laws meeting T1–T3 ([RB]:21–29). It does not decide whether such a mechanism exists in nature, or anything about P-A, P-E or a change of carrier.
 
-**Question.** [RB] C4 shows that support restrictions (L0) and prescribed laws of configuration functions (C2(b)) cannot meet (T1). It leaves moment and entropy constraints unexamined ([RB]:C4, review B2). Does any constraint in a closed list of forms meet T1–T3, R1–R3 and conditions 1–4 of [PROP] §2 without reducing to X1–X13? The closed list:
-- F1, permutation-invariant functionals on `K_c`, e.g. entropy bounds and `max_k μ_c(k) ≤ θ`, the form [RB] §5 gives as its own example;
-- F2, linear or moment constraints `E_μ f ∈ A`, with `f` a ledger quantity (E, Q_B, P_C, a cycle label);
-- F3, structure-dependent functionals fixed by the dynamics: relative entropy to a ledger-fixed reference; locality or conditional-independence constraints between cone interior and boundary fluxes (C3).
+**Question.** [RB]:199 surveys the ledger without classifying each item. Here each item is classified, whatever form a constraint built from it takes. Does each item and datum that can constrain `μ` yield one of the following, or none of them?
+- (a) a support-defined class, which keeps point masses (L0, [RB]:33);
+- (b) a class that is φ-invariant (X1, [BSEL]:19) or permutation-symmetric on `K_c` (N3, [BSEL]:60);
+- (c) an independence class that contains point masses.
 
-**Inputs and status.**
-- Ledger posits (iii), (iv) on a finite representative, (xiii), (xiv), (xv): `papers/Main.md` on `main`; posited.
-- Record-map frame `D_c = R∘φ^t`, with R, t and the window taken from the apparatus specification. Hand-argued ([BSEL] N1); R's justification under §A.29 is open ([S0] §0).
-- N2 and N3: hand-argued and unreviewed. They are checked first, by the unit's reviewer.
-- L0, C2(b), C4, T1–T3, R1–R3: [RB], one non-author review, off `main`.
-- Lemma C and the conservation content: [RA] and [RB] C1, as cited there.
+**Inputs (closed list) and status.**
+- **(iii) bijectivity / REV:** posited, [MAIN]:740.
+- **(iv) measure selection:** posited only on a finite representative, [MAIN]:740.
+- **(v) hidden-sector mixing and (EM):** open hypotheses, [MAIN]:740; [RB]:199.
+- **(xiv) measurement independence:** posited, [RB]:113–115.
+- **(xv) finite capacity:** posited. It is epistemic per N5 ([BSEL]:75), which is unreviewed.
+- **Embedding data:** the controlled setting `c`, the readout `R`, the time `t` and the window, frozen at [S0]:30. Their justification under §A.29 is open.
+- **Items that enter only φ** ((viii), (xiii), (xvi), A5): closed by citation. They change `D_c`, not `μ` ([S0]:79; [RB]:90).
+- **N2–N3** ([BSEL]:53–65) are hand-argued. A reviewer independent of both the BORN-SEL author and this writer records a review of them before any label is rendered. N1 ([BSEL]:43) stays scoped to the deterministic bijective carrier.
 
-**Supplied versus derived.** Supplied: the ledger, the frame, T1–T3 and the X1–X13 screen. Derived, per form: whether it meets T1–T3 and R1–R3; which X-class it reduces to, if any; the ledger item or embedding fact that would fix its parameters (θ, A, f, the reference), or a statement that none does.
+**Supplied versus derived.** Supplied: the list above, T1–T3 and R1–R3 ([RB]:193–195), X1–X13, and conditions 1–4 of [PROP]:54–57. Derived: each item's class (a), (b), (c) or "none", with a proof or a cited record.
 
-**Controls.**
-- (C-pos) The screen reproduces known verdicts. Fibre-Haar fails T3 (N3). A support-defined class fails T1 (L0). A charge law reduces to X10/X11 (C2(b)).
-- (C-Born, countercontrol) An F2 class with `A` chosen so that `P(r|c)` matches `cos²(θ/2)` is run through the screen. The screen must reject it under condition 2 or 3. If it passes, the screen is void.
-- (C-swap) Each candidate's derivation is repeated with the target dependence replaced by a non-quadratic law, such as exponent 1 (O1). A form whose parameters can be fixed to give either law is target-adjustable and fails §A.29.
+**Worked instances only** (closed; finite intersections of these forms are covered, each labelled as its own form):
+- **F1:** every class invariant under all permutations of `K_c`. This is settled in advance: averaging over permutations puts `u_{K_c}` in the convex hull, so T3 fails (N3). [RB]:102's own example has this form.
+- **F2:** `{μ : E_μ f ∈ A}`, with `f` a ledger quantity and `A` an arbitrary set.
+- **F3:** exactly two sub-forms. F3a is `D(μ‖ρ) ≤ h` with `ρ` fixed by the ledger. F3b is conditional independence between the cone interior and the boundary-flux coordinates.
 
-**Decision rule (preregistered).** Each form receives one label.
-- **CANDIDATE:** meets T1–T3, R1–R3 and conditions 1–4, with its parameters fixed by a cited ledger item or embedding fact. It goes to the owner; conditions 5–6 are not tested here.
-- **CONDITIONAL:** as CANDIDATE, but a parameter needs a named premise. It stops under §A.50 item 6.
-- **GAP:** meets T1–T3 mathematically, but nothing in the corpus fixes its parameters.
-- **REDUCES or FAILS:** reduces to an X-class, to N3 symmetry, or to inheritance of its parameter (X10/X11); or it fails T1–T3.
-- **Unit verdict:** OPEN if any form is CANDIDATE or CONDITIONAL. CLOSED-FAMILY if every form reduces or fails; the missing principle is then restated as excluding F1–F3. VOID on any control failure.
+**Labels for each form.**
+- **CANDIDATE:** meets T1–T3, R1–R3 and conditions 1–4, and has both of the following:
+  - a derivation, from the ledger, the dynamics and the embedding, that every embedded preparation satisfies the constraint;
+  - a physical-first statement ([PROP]:148–152).
+
+  "Embedding" means only `c`, (xv), `R`, `t` and the window; no further apparatus data.
+- **CONDITIONAL:** as CANDIDATE, but the constraint is asserted rather than derived, or it needs a named premise. It stops under §A.50 item 6.
+- **T-ONLY:** meets T1–T3 but fails R1–R3 or conditions 1–3.
+- **GAP vs REDUCES (exact criterion):** applies to a form whose parameters (`A`, `f`, `ρ`, `h`) are the open point.
+  - **REDUCES (X10/X11):** a corpus record fixes the parameter as the law of configuration variables outside `K_c` or at an earlier stage ([BSEL]:28–29; [RB]:72, 111).
+  - **GAP:** no item fixes it.
+  - **GAP, not pursued:** the parameter could be sourced only by identifying the preparation process or controller. It is labelled GAP with a pointer to #866.
+- **FAILS:** fails T1–T3.
+- **Sourcing criterion:** the cited item fixes the value uniquely, without reference to `D_c` or to record laws.
+- **Adjustability test:** could the cited source equally fix a different value? If so, the criterion is not met.
+- **Combining a family:** a family takes the best label any of its members reaches, in the order CANDIDATE > CONDITIONAL > GAP > T-ONLY > REDUCES > FAILS.
+
+**Controls.** Each must give its stated result, or the unit is VOID.
+- **Positive controls, which must reproduce:** L0, so a support class fails T1; N3, so fibre-Haar fails T3; and [RB]:66–74, so a charge law reduces to X10/X11.
+- **Positive controls, which must come out GAP:**
+  - `{μ : E_μ f ∈ A}`, with `f` non-constant on `K_c`, `A` inside `f`'s range, and every `f(k)` and `E_u f` excluded from `A`;
+  - `D(μ‖ρ) ≤ h`, with `ρ` non-uniform.
+- **Blind countercontrol:** the coordinator inserts one unlabelled parameter, solved backwards from a Born target and written as a ledger-expressed value with no provenance. The sourcing criterion alone must reject it.
+
+**Unit verdict.**
+- **OPEN:** any CANDIDATE or CONDITIONAL.
+- **ITEM-NAMED:** an item yields none of (a), (b), (c), but the best instance is GAP or worse. The item is reported to the owner.
+- **CLOSED-LEDGER:** every item yields (a), (b) or (c), or enters only φ. The best instance is then at most GAP (GAP-only outcomes included): no ledger-sourced class meets T1–T3. This is conditional on N2–N3, L0 ([RB]:33), C2(b) ([RB]:66–74) and the X10/X11 records.
+- **VOID:** a control fails, or N2–N3 fail review.
 
 **Stops.**
-1. N2 or N3 fails review; [PROP]:9 then requires revisiting the split.
-2. A step needs computation.
-3. A step needs a premise.
+1. N2–N3 fail review ([PROP]:9).
+2. A step needs computation. In particular, joint level-set surjectivity for `Q_B` and `P_C` is K-C ([RB]:62, 203). For `E` the four-squares argument suffices ([RB]:60).
+3. A premise is needed.
 4. A control fails.
-5. Work would search for preparation processes or native interactions (#866, X11) or localized structures (#1597), or would touch QX-4a, F7, BORN-SEL C1/C2, PUR C2, C-MENU, E-1 or a QM model search.
-6. All forms are labelled. The unit ends there and does not extend itself.
+5. The work would enter #866, #1597, QX-4a, F7, BORN-SEL C1/C2, PUR C2, C-MENU, E-1 or a QM model search.
+6. All items and instances are labelled. The unit ends.
 
-**Would and would not establish.** CANDIDATE: a ledger-sourced law form that passes the preliminary conditions, nothing more. It would establish no common law, no condition 5, no soundness (c) and no Born rule. CLOSED-FAMILY: a no-go for F1–F3 on the deterministic bijective carrier under the N1 frame, conditional on N2–N3. It would not be a no-go for other forms, for P-A, or for a carrier change.
+**Would and would not establish.** CLOSED-LEDGER is a no-go for sourcing T1–T3 from the present ledger on the N1 carrier, under the conditions above. It is not a no-go for P-A, for new premises or for other carriers. OPEN establishes only that a sourced class passes the preliminary conditions. It establishes no common law, no condition 5, no soundness and no Born rule.
