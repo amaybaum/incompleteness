@@ -1,6 +1,6 @@
 # G3-B unit 1: B1 in every class, B2 on C-Q2R (#873)
 
-**Status.** rev3, WIP / UNVERIFIED, for independent review. rev1 answered the independent review of rev0 at `58879bcb` (REVISE: blocking findings 1–2, nits 3–9). rev2 answered the confirmation review of rev1 at `5c287379` (REVISE: blocking N1, nits N2–N3). rev3 answers the confirmation review of rev2 at `493db2f6` (REVISE: blocking N4). Paper-only: source reading and derivation on paper [EA-here]. No computation, no Lean, no manuscript change, no premise adopted. Nothing here is established (§A.46 item 1).
+**Status.** WIP / UNVERIFIED. Accepted at `9b69631d` (#1783 comment 7442686792), after independent reviews at `58879bcb`, `5c287379` and `493db2f6`. §4–§6 apply the owner decision recorded at #1783 comment 7443138984. Paper-only: source reading and derivation on paper [EA-here]. No computation, no Lean, no manuscript change, no premise adopted. Nothing here is established (§A.46 item 1).
 
 **Goal link (§A.47).** #873, G3-B: decides which geometric quantities OI defines natively in each class, and whether the C-Q2R candidate of G3-A yields G3-CF's local stress/flux map. It does not decide B3, a coupling law, G3-C or any observable.
 
@@ -73,14 +73,20 @@ The common test metric is granted in G3-CF's comparison; in this plan it cannot 
 
 ## 4. B3 on C-Q2R: no source of structures or clocks
 
-STAGE0 §5 and §8 attach the dependency on #1597 to C-RND only, and #1597 does not concern Q2R. No track is scheduled to produce Q2R structures or clocks, and PLAN §1.3 forbids building them here. No Q2R structure or clock record is on `main` (§8). B3 on C-Q2R therefore has no input source. Under PLAN §8 this is a stop on that sub-question, reported to the owner as a gap under §A.47 item 4, with #873 as its accountable Issue.
+STAGE0 §5 and §8 attach the dependency on #1597 to C-RND only, and #1597 does not concern Q2R. No track is scheduled to produce Q2R structures or clocks, and PLAN §1.3 forbids building them here. No Q2R structure or clock record is on `main` (§8). B3 on C-Q2R therefore has no input source. Under PLAN §8 this is a stop on that sub-question, reported to the owner as a gap under §A.47 item 4, with #873 as its accountable Issue. A bounded paper-only Q2R structure and clock plan is being prepared for review (owner decision, #1783 comment 7443138984, item 2). B3 on C-Q2R waits for that plan's accepted results.
 
-## 5. C-Q2R G3-B label: unresolved, owner questions on reading rules 3–5
+## 5. C-Q2R G3-B label
 
-§1.2 gives native dependences of B1 quantities on E: the one-step reading set at a site, set by |ρ_i|, and the shell graph, nonconstant in E. Two readings of PLAN §5's rules exist. This unit selects neither, because the text was read after these facts were known (STAGE0 §6). The reading is put to the owner.
+**Recorded label, C-Q2R: OPEN, under R1.** Owner decision (`amaybaum`, 2026-12-05, recorded verbatim at #1783 comment 7443138984): "Adopt R1 for Q2R's G3-B classification. Preserve the obstruction across energy-sign flip pairs. Threshold dependence alone does not constitute a gravitational coefficient or sign. Keep G3-B open and G3-C gated."
+- B3 has no input source (§4).
+- The flip-pair obstruction stands (§1.2, AW-B6).
+- The label carries the E-g failure and the SEL record [basis {E}, complete for degree ≤ 2 multilinear totals], undischarged. It is a result for the comparative model only.
+- G3-C stays gated: PLAN §5 runs it only if some class reaches G3-B label 4 or 5, and none does.
 
-- **R1.** Rules 3–5 classify the dependence B3 asks for: "whether the local candidate energy, or a structure carrying it, changes the clock rate or the effective propagation speed in its neighbourhood". Rule 3 refers to B3's check ("The weak-field result is compared … against an attractive sign, a monopole proportional to the total ΔE, and universality"), and rule 4 requires "a derived local law". On this reading §1.2's facts do not engage rules 3–5. The site dependence is on-site, not in the neighbourhood of a localized source. The shell dependence is a property of a whole invariant class. A one-step graph becomes a speed only through a multi-step cone and LAT-EXP's unowned calibration. The walk is then: rules 1, 2 no (G3-A label 4; not every route examined needs a premise or import); 3–5 no; 6 no proof; **7. OPEN**, with B3 lacking an input source (§4).
-- **R2.** Any native dependence of a B1 quantity on E engages the rules, with §1.2's graph dependence taken as the response to be checked.
+§1.2 gives native dependences of B1 quantities on E: the one-step reading set at a site, set by |ρ_i|, and the shell graph, nonconstant in E. The two readings of PLAN §5's rules are stated below. R1 is the adopted reading; R2 is analysed as the reading not adopted.
+
+- **R1, adopted.** Rules 3–5 classify the dependence B3 asks for: "whether the local candidate energy, or a structure carrying it, changes the clock rate or the effective propagation speed in its neighbourhood". Rule 3 refers to B3's check ("The weak-field result is compared … against an attractive sign, a monopole proportional to the total ΔE, and universality"), and rule 4 requires "a derived local law". On this reading §1.2's facts do not engage rules 3–5. The site dependence is on-site, not in the neighbourhood of a localized source. The shell dependence is a property of a whole invariant class. A one-step graph becomes a speed only through a multi-step cone and LAT-EXP's unowned calibration. The walk is then: rules 1, 2 no (G3-A label 4; not every route examined needs a premise or import); 3–5 no; 6 no proof; **7. OPEN**, with B3 lacking an input source (§4).
+- **R2, not adopted.** Any native dependence of a B1 quantity on E engages the rules, with §1.2's graph dependence taken as the response to be checked.
   - No graph-based response can satisfy a ΔE-proportional law that holds on both members of each flip pair.
   - A sector-restricted law is not excluded.
   - The attractive sign relative to E is undefined while μ's sign is unfixed (K-C1).
@@ -100,25 +106,7 @@ STAGE0 §5 and §8 attach the dependency on #1597 to C-RND only, and #1597 does 
 
   A FORM-ONLY entry that relies on a conversion odd under a → −a is not made: such a conversion would have to depend on the state, and none is on `main`.
 
-**Owner questions.**
-- (i) R1 or R2.
-- (ii) Under R2, whether the check covers flip pairs.
-- (iii) Under R2-S, whether a threshold dependence has a coefficient or sign in rule 5's sense.
-
-Consequence: PLAN §5 runs G3-C only if some class reaches G3-B label 4 or 5. Among the outcomes above, only R2-S with (iii) answered yes (FORM-ONLY) would let G3-C open on C-Q2R. With every other class BLOCKED-BY-A, it is the only route to G3-C in this unit.
-
-Owner context, quoted as context and not as support (`amaybaum`, instruction to the coordinating session, 2026-12-05): "This rules out a signed gravitational response constructed solely from that pattern across both sectors. It does not rule out gravitational coupling through other physical quantities or within an independently justified physical sector."
-
-**Recorded label, C-Q2R: unresolved pending the owner's answers to (i)–(iii).** It is not OPEN by default, and no G3-C gating decision is taken on it until then. The complete outcomes are:
-
-| Reading | Outcome |
-| --- | --- |
-| R1 | 7. OPEN |
-| R2-F | 3. WRONG-FORM |
-| R2-S, (iii) yes | 5. FORM-ONLY |
-| R2-S, (iii) no | 7. OPEN |
-
-Every outcome carries the E-g failure and the SEL record [basis {E}, complete for degree ≤ 2 multilinear totals], undischarged. On R1 and on R2-S with (iii) no, OPEN also has B3 lacking an input source (§4). Each is a result for the comparative model only.
+Under R2 the outcomes are 3. WRONG-FORM (R2-F), and 5. FORM-ONLY or 7. OPEN (R2-S, according to whether a threshold dependence has a coefficient or sign). Each carries the E-g failure and the SEL record. The owner decision also states that threshold dependence alone does not constitute a gravitational coefficient or sign, so under R2-S the outcome would be OPEN.
 
 ## 6. Controls and checks
 
@@ -128,7 +116,7 @@ Every outcome carries the E-g failure and the SEL record [basis {E}, complete fo
 | Premises | None adopted. No branch, lift or polarization used |
 | K-REL-C, K-BIND, K-LOC | Not engaged: no coupling law is formed |
 | K-C1, K-C2 | Inherited from A2(iv); the flip T of K-C1 drives §1.2's flip invariance |
-| STAGE0 §6 | No criterion, candidate or G3-A label is revisited; the rule reading goes to the owner |
+| STAGE0 §6 | No criterion, candidate or G3-A label is revisited; the rule reading (R1) is the owner's |
 
 ## 7. Assumption-watch
 

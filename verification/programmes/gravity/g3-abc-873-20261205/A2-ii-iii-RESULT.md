@@ -1,6 +1,6 @@
 # G3-A, A2(ii) and A2(iii) on C-RND (#873)
 
-**Status.** rev1, WIP / UNVERIFIED. It answers the independent review of rev0 at `851aeb6a` (REVISE: blocking findings 1–2, nits 3–11). Rev0 was independently reviewed (REVISE); rev1 was re-reviewed by the same reviewer (ACCEPT WITH NITS, nits applied). Paper-only. Model-written derivation [W]: not kernel-checked, no computation run. Plan and Stage 0: `programmes/gravity/g3-abc-873-20261205/PLAN.md` and `STAGE0.md` at `02429650`. A1: `A1-RESULT.md`, accepted with nits at `130801ee` and recorded on #1783. Base `main` `63a7fc63`. Paths are under `verification/` unless they start with `papers/`.
+**Status.** rev1, WIP / UNVERIFIED. It answers the independent review of rev0 at `851aeb6a` (REVISE: blocking findings 1–2, nits 3–11). Rev0 was independently reviewed (REVISE); rev1 was re-reviewed by the same reviewer (ACCEPT WITH NITS, nits applied). Paper-only. Model-written derivation [W]: not kernel-checked, no computation run. Plan and Stage 0: `programmes/gravity/g3-abc-873-20261205/PLAN.md` and `STAGE0.md` at `02429650`. A1: `A1-RESULT.md`, accepted with nits at `130801ee` and recorded on #1783. Base `main` `63a7fc63`. Paths are under `verification/` unless they start with `papers/`. §1.4 and the A2(ii) label apply the owner decision recorded at #1783 comment 7443138984.
 
 **Goal link (§A.47).** #873: decides, on C-RND, whether approximate balance (A2(ii)) or an exactly conserved additive real E (A2(iii), Q-P3's primary question) supplies a G3-A candidate.
 
@@ -48,20 +48,19 @@ J is antisymmetric with range 1. So on any region V, the change of E_lin is the 
 - PLAN §5 says "so the exit is not reduced to exact conservation". This holds only in the sense that Σ is not all states. Recorded as assumption-watch marker AW-AB-1: the whole-torus clause on lift-closed tori removes the approximation from the global part.
 - *Under another reading* — per-site error that vanishes as η₀ → 0 rather than as |V| → ∞ — lifting does not collapse the exit. The 1.2 witness still excludes E_lin whenever q is unbounded in the class.
 
-**1.4 Readings that PLAN §5 and STAGE0 leave unfixed, and their literal outcomes under the frozen rule.** At fixed q, η is discrete, with step 2/q (STAGE0 §5, *Scope*).
-- **C-some.** Some η₀ may be chosen, as in E-g's "for every κ there is η₀", at fixed q. Then η₀ < 2/q is allowed, and Σ is the spatially uniform cycles `(a,b) ↦ (b, 2b − a)`.
+**1.4 Readings of the bound, and their literal outcomes under the frozen rule.** C-every governs, with the microscopic rule fixed (owner `amaybaum`, 2026-12-05, recorded at #1783 comment 7443138984, item 4). C-some and S are kept with their outcomes as results conditional on those readings. At fixed q, η is discrete, with step 2/q (STAGE0 §5, *Scope*).
+- **C-some (conditional).** Some η₀ may be chosen, as in E-g's "for every κ there is η₀", at fixed q. Then η₀ < 2/q is allowed, and Σ is the spatially uniform cycles `(a,b) ↦ (b, 2b − a)`.
   - E_lin restricts there to N(b−a)², which is invariant.
   - *Literal outcome.* E_lin meets E-a, E-b, E-d and E-e, and meets E-c in its approximate form only. K-TRIV holds. E-f fails: the domain-wall counter `h = 1[y_n ≠ y_{n+e_1}]` is an independent quantity that also passes. E-g fails (STAGE0 §5). Rule 4 therefore gives **PARTIAL-E (E_lin; E-c approximate, tested on uniform states only; E-f and E-g fail)**.
   - If temporal crossings count, Σ is the fixed points and S_g is empty, the vacuous case. The literal outcome is the same, with E-g untestable.
-- **S.** The states are S_g's eigenvectors, evaluated by expectation as STAGE0 fixes. Every configuration function has a stationary expectation in an eigenvector (STAGE0's proof). So every density passes with zero current. *Literal outcome:* **PARTIAL-E** for E_lin, with E-f and E-g failing, as under C-some.
-- **C-every.** The bound must hold for every η₀ ≤ 1, or q is unbounded in the class. Σ contains the 1.2 cycle, so **E_lin fails A2(ii)**. No other candidate is examined. *Literal outcome:* **OPEN**. Theorem R (§2) does not transfer, because its configurations need not have their cycles inside Σ.
+- **S (conditional).** The states are S_g's eigenvectors, evaluated by expectation as STAGE0 fixes. Every configuration function has a stationary expectation in an eigenvector (STAGE0's proof). So every density passes with zero current. *Literal outcome:* **PARTIAL-E** for E_lin, with E-f and E-g failing, as under C-some.
+- **C-every (governing).** With the microscopic rule, and so q, fixed, the bound must hold for every η₀ ≤ 1; no unbounded alphabet is required. Σ contains the 1.2 cycle (η = 2/q), so **E_lin fails A2(ii)**. No other candidate is examined. *Literal outcome:* **OPEN**. Theorem R (§2) does not transfer, because its configurations need not have their cycles inside Σ.
 
-**Recommendation for the owner's decision.** Treat C-some and S as defective:
-- each passes a quantity with no energetic content (the domain-wall counter), and under S every density passes;
-- the counter is not on K-TRIV's frozen reject list, so PLAN §4.2's defect clause does not fire literally;
-- whether to treat these readings as defective, and which reading governs, is a frozen-parameter decision (STAGE0 §6).
+**Limits of the conditional readings.**
+- C-some and S each pass a quantity with no energetic content (the domain-wall counter), and under S every density passes.
+- The counter is not on K-TRIV's frozen reject list, so PLAN §4.2's defect clause does not fire literally.
 
-**A2(ii) label on C-RND: OPEN, pending the reading.** The literal outcomes per reading are as stated above. Deciding C-every needs computation, which is gated, and it yields necessary conditions only (1.3). The computation would solve the exact conservation equations, for a stated density class and range, on explicitly constructed slowly varying cycles, with G3-W1-style rank certificates and independent controls. The cycles would be small-period patterns whose RZ orbit stays in a window of radius < q/2, found by orbit enumeration at small amplitude.
+**A2(ii) label on C-RND: OPEN** (C-every). Under C-some and S the literal outcomes above stand as conditional results. Deciding C-every needs computation, which is gated, and it yields necessary conditions only (1.3). The computation would solve the exact conservation equations, for a stated density class and range, on explicitly constructed slowly varying cycles, with G3-W1-style rank certificates and independent controls. The cycles would be small-period patterns whose RZ orbit stays in a window of radius < q/2, found by orbit enumeration at small amplitude.
 
 ***
 
@@ -122,13 +121,13 @@ J is antisymmetric with range 1. So on any region V, the change of E_lin is the 
 
 | Control | Status |
 | --- | --- |
-| K-TRIV | Orbit functions are not finite-range. SM:292–296's E, Q_B and P_C are not real and are not conserved by Q. The domain-wall counter is not on the frozen list. It passes under C-some and S, which is the basis of §1.4's recommendation |
+| K-TRIV | Orbit functions are not finite-range. SM:292–296's E, Q_B and P_C are not real and are not conserved by Q. The domain-wall counter is not on the frozen list. It passes under C-some and S (§1.4, limits of the conditional readings) |
 | K-A1 | C-RND is outside class P. Step (i) uses the real linear map, not the mod-q rule. No conflict with MOD-Q-ONLY |
 | K-A2 | Consistent. No exactly conserved candidate. P3(2) and P3(3) are reproduced on paper for the integer rule |
 | K-A3 | Not engaged |
 | K-C1 | For the literal PARTIAL-E under C-some and S: E_lin has the freedom μE + λN, and the counter adds further freedom |
 | K-C2, K-C3 | Not engaged |
-| §3 forbidden inputs, premises | None used. No criterion or parameter changed. The readings in §1.4 are reported with their literal outcomes, not chosen |
+| §3 forbidden inputs, premises | None used. No criterion or parameter changed. The governing reading in §1.4 is fixed by owner decision; the other readings keep their literal outcomes as conditional results |
 
 **§A.31.**
 - Theorem R: NEW. It is an obstruction for 𝒫, of any degree and range, for the integer rule; for C-RND it holds only on windows, per (b).
