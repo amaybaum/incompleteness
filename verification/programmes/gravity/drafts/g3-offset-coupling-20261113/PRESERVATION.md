@@ -7,7 +7,7 @@
 - **unit 2(a)**, whether GR §6.2's non-circularity argument excludes a self-consistent fixed point;
 - **unit 2(b)**, the bridge premise B_G, grounding or co-constraint.
 
-`G3-COUPLING-FEASIBILITY.md` on `main` states these units' conclusions, linking to them at commits off `main` (its "Source baseline" and the paragraph beginning "Unit 1 distinguishes"). Landing them puts that support on `main`. The owner directed preparation of this package (owner instruction quoted under "Owner decisions").
+`G3-COUPLING-FEASIBILITY.md` on `main` uses these units' reviewed conclusions: its "Source baseline" (line 7) without links, and the paragraph beginning "Unit 1 distinguishes" (line 13) with links to them at four commits off `main`. Landing them puts that support on `main`. The owner directed preparation of this package (owner instruction quoted under "Owner decisions").
 
 **Goal link (§A.47).** G3 (#873), the vacuum-energy half of OI's research target (§A.29): what the corpus's own arguments establish about decoupling a convention-fixed zero-point offset from gravity. The units decide this on paper; they do not decide the magnitude of Λ or adopt a coupling.
 
@@ -40,7 +40,7 @@ Directory `verification/programmes/gravity/drafts/g3-offset-coupling-20261113/`,
 | CONFIRM-BG-r4.md | Check of unit 2(b) r4 | `905b68cc` | `7350ffbe888680f9cfc01d03b15341afbd0e11618471fc5c72b29aae820de7c5` |
 
 - Unit 1: reviews REVISE (r1, r2), NOT CONFIRMED (r3), CONFIRMED with D-1 to D-3 (r4, `CONFIRM-r4.md`); r5 applies D-1 to D-3. Exact-head review of r5 posted by `amaybaum`, [PR review 5896999577][u1] (2026-11-13T19:41:56Z): "ACCEPT as a conditional, paper-only source-map/coupling audit, not as a proof of dynamical zero-point decoupling."
-- Forward correction: r1 CONFIRMED with K-1 to K-4 (`CONFIRM-CORR-r1.md` at `3945940c`, on the branch); r2 applies them.
+- Forward correction: r1 CONFIRMED with K-1 to K-4 (`CONFIRM-CORR-r1.md` at `3945940c`, on the branch); r2 applies them. The exact-head review 5900793408 at `8d661a64` read r2: its corrections "remain forward explanatory material, not edits to unit 1 r5 or a proof that B_G is true."
 - Unit 2(a): r1 REVISE; r2 CONFIRMED (`CONFIRM-U2A-r2.md`); r3 applies Y-1 to Y-5. Exact-head review posted by `amaybaum`, [PR review 5898121925][u2a] (2026-11-13T21:12:40Z): "ACCEPT outcome (C) at its stated scope, with a forward unit-1 correction obligation before joint landing." The forward correction discharges that obligation.
 - Unit 2(b): r1 REVISE; r2 REVISE; r3 and r4 ACCEPT WITH CHANGES (`CONFIRM-BG-r4.md`); r5 applies DF-1 to DF-4. Exact-head review posted by `amaybaum`, [PR review 5900793408][u2b] (2026-11-14T02:16:57Z): "ACCEPT outcome (C), paper-only, conditional on Reading G (case β) and N5-G."
 
@@ -63,6 +63,8 @@ The other 57 files stay on the branch at `14d25977`: earlier revisions, reviews,
 | `main` at `c3b5f37a`; corpus `file:line` | Readings of GR, SM, Main, Substratum and Structure | Support on `main`: `c3b5f37a` is an ancestor of `main`. The cited GR passages differ on `main` today, as stated above. |
 | Earlier revisions, reviews and responses on the branch (r1–r4, REVIEW-*, RESPONSE-*, other NOTES-*) | Revision history | Provenance; each final record states its results with their support. |
 | `NOTES-r5.md` at `e81e4fb2`; `CONFIRM-CORR-r1.md` at `3945940c` | Unit 1 working log; review of the correction's r1 | Provenance; the corrected statements are quoted in `G3-UNIT1-CORR-r2.md`, and the review is evidence, not a premise. |
+| `CONFIRM-BG-r2.md` at `27c409a0` and `G3-UNIT2B-BG-r2.md` at `8a3c43e1` (`NOTES-BG-r3.md`:103–104); `REVIEW-U2A-r1.md` (`G3-UNIT1-CORR-r2.md`:16–17) | Revision history of unit 2(b); a review of unit 2(a) r1 | Provenance. No preserved result uses their content. The preserved files say these land with the record; this subset does not meet those statements, and the files stay on the retained branch. |
+| `NOTES-r2.md` §2, deferring to `NOTES-r1.md` §2 (`G3-UNIT1-r5.md`:166) | Search patterns behind §1.3's negative Lean claim | Provenance. Both files stay on the branch; the search can be re-run against `c3b5f37a`, which is on `main`, and Parts 1–2 do not depend on it. |
 | `qb5a/G3-QB5A-PREREG-r4.md` at `8dd0de90` | Named in the remediation table as a candidate test | Provenance; no claim here uses it. |
 | PR reviews 5896999577, 5898121925, 5900793408; #873 authorizations | Review verdicts; authority | Provenance. |
 | `G3-COUPLING-FEASIBILITY.md` on `main`, linking to `e81e4fb2`, `14d25977`, `1ad01923`, `8d661a64` | Its summary of these units | Support carried by this landing: the linked files are byte-identical at those commits and at the head, and land here. |

@@ -2,7 +2,7 @@
 
 **Accountable issue.** [#873][issue]. **Guiding pull request.** [#1545][pr].
 
-**Landing basis.** AGENTS.md §A.46 item 8. Preserve the preregistration and the paper-only result of G3-OFFDS with their review record. The unit asks whether the off-de-Sitter energy functional, the horizon temperature and the exchange law are fixed by the corpus together with standard results, and whether they select one of G3-HOM's three completions R1–R3. GRAV-PHYS on `main` cites the record at `9b84dbe9` as provenance for its H-BI merge; landing it puts that content on `main`. The owner directed preparation of this package (owner instruction quoted under "Owner decisions").
+**Landing basis.** AGENTS.md §A.46 item 8. Preserve the plan and the paper-only result of G3-OFFDS with their review record. The unit asks whether the off-de-Sitter energy functional, the horizon temperature and the exchange law are fixed by the corpus together with standard results, and whether they select one of G3-HOM's three completions R1–R3. GRAV-PHYS on `main` cites the record at `9b84dbe9` as provenance for its H-BI merge; landing it puts that content on `main`. The owner directed preparation of this package (owner instruction quoted under "Owner decisions").
 
 **Goal link (§A.47).** As stated in PLAN: "This unit decides, on paper, whether the corpus together with standard results fixes those three inputs and thereby selects one of G3-HOM's completions, or which input is minimal for selecting one. It does not decide which completion matches data."
 
@@ -45,6 +45,7 @@ Directory `verification/programmes/gravity/drafts/g3-offds-20261122/`, byte for 
 | G3-HOM, G3-W1 and G3-CF records | R1–R3, Node 4; the excluded classes; the coupling assessment | Support on `main`; each file is unchanged between `D` and `main`. |
 | Ledger `verification/audits/foundations/a1exit-deletion-20261121/ledger.json` at `fef0f158` (PLAN) | Write-path check before the plan commit | Provenance; `fef0f158` is reachable from `main`. |
 | Literature in NOTE "References and their role" | [L] items | External published support, as NOTE classifies it. |
+| Commits `bd8255f4` (PLAN), `96ffff23` (NOTE, first version) and `1131aa43` (NOTE, revised), off `main` | That PLAN was committed before NOTE | Provenance. The order is attested by review c.7076925155 and the branch, not checkable from `main`; the derivations and the conditional selection do not depend on it. |
 | #1169 c.7076731666; the reviews c.7076925155, c.7076975935, c.7076996839 | Authorization; review verdicts | Provenance; every result is checkable from `main` and the cited literature without them. |
 | GRAV-PHYS on `main` (EVIDENCE, PLAN, REVIEWS, VERDICT-S5, PRESERVATION), citing `9b84dbe9` | H-BI merge | Unchanged; their classification of `9b84dbe9` as provenance stands, and the cited content is now also on `main`. |
 
