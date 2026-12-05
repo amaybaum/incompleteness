@@ -36,6 +36,8 @@ That unit fully covers objective 4 (deduction), the string case study (comment 7
 | Transition data fix frequency content; `ħ` not fixed by such data; D-gauge completeness | `papers/GR.md:166-176` | Two-branch form conditional on H-BG |
 | Generative/limitative faces of the observation map; fixed versus fluctuating missing information | `papers/Main.md:676-692` | Lemma (one direction) and interpretive remark |
 | Record identification versus Gödel/Turing scope; proper observer; Breuer pointer | `papers/Computation.md:72-76`; `papers/Introduction.md:38`; `papers/Substratum.md:60` | Expository, citing Prop 24.5 |
+| Wolpert [9] and Breuer [55] "establish barriers of the same type for any embedded inference device under far weaker assumptions" | `papers/GR.md:364` | Manuscript assertion; its scope is checked under Q3 |
+| Completed #1723 comparison: Breuer's "proper inclusion and meshing conditions concern contemporaneous apparatus restrictions of global states"; verdict "known diagonalization in a bounded reversible model" | `verification/programmes/oi-qm/reconstruction/hobs-readiness-self-reference-914-20261202/2-H-SR-RESULT.md@eaac62352200ec907c0ec18f656f173897d3527d:44-48` | Paper result, independent ACCEPT (#1724) |
 | Fixed causal diamond admits unboundedly many ideal timing records | `verification/audits/foundations/unify-capacity-20261128/REPORT.md@M` | Paper result, preserved; material bound open |
 
 ### 1.3 Overlapping threads
@@ -70,11 +72,13 @@ The only part not already covered is assembling the existing law-level results i
 
 ## 2. Questions
 
-- **Q1 (ladder).** For OI's finite passive class (a known or unknown permutation `P` of finite `Ω`, deterministic readout `r = π_V`, full-support prior), which targets `q` are identified at each data level? The levels are (D1) one retained word; (D2) the exact word law to length `L` with a known state bound; (D3) the exact law at all lengths, with no bound; (D4) D3 plus a declared intervention menu. For each level the plan asks which equivalence relation the identifiable targets are invariant under. Candidates are: the fibre, conjugacy of predictive quotients, `∼_obs` (Def 9.3), and the orbit of `G_sub`.
+- **Q1 (ladder).** For OI's finite passive class (deterministic readout `r = π_V`, full-support prior), with known `P` (K-KNOW) and unknown `P` treated as separate columns so that each cell's admitted class is defined, which targets `q` are identified at each data level? The levels are (D1) one retained word; (D2) the exact word law to length `L` with a known state bound; (D3) the exact law at all lengths, with no bound; (D4) D3 plus a declared intervention menu. For each level the plan asks which equivalence relation the identifiable targets are invariant under. Candidates are: the fibre, conjugacy of predictive quotients, `∼_obs` (Def 9.3), and the orbit of `G_sub`.
 - **Q2 (capacity).** From an exact finite-horizon passive law, is the predicate `|C_H| ≥ 2^{I*}` identified while no predicate `|C_H| ≤ N` is? Does this already follow from Main:526 and Substratum:268, and is it already stated (GR:138)?
-- **Q3 (self-knowledge scope).** In Prop 24.5's setting with the observer's own record registers inside `Ω`, which identifications survive? Does Breuer's result restrict uniform identification, instance identification, or neither? Each direction is checked separately.
+- **Q3 (self-knowledge scope).** Check the scope of GR:364's Wolpert/Breuer assertion against the #1723 comparison (2-H-SR-RESULT:48); a mismatch goes to the owner under §8. In Prop 24.5's setting with the observer's own record registers inside `Ω`, which identifications survive? Does Breuer's result restrict uniform identification, instance identification, or neither? Each direction is checked separately.
 
 Observable, knowable and uniquely inferable are kept apart. *Observable*: sampled at its locus by a declared primitive. *Knowable at level Dk*: constant on the Dk-equivalence class of the admitted set. *Uniquely inferable*: uniform recovery over the admitted class.
+
+A definition of "knowable at Dk" makes no claim by itself. The nontrivial content of each cell is the identification of the Dk class with an independently defined relation: the fibre, conjugacy of predictive quotients, `∼_obs`, or the `G_sub` orbit. Each such identification is checked one direction at a time (§A.34).
 
 ## 3. Hypotheses (named, with status)
 
@@ -85,8 +89,15 @@ Observable, knowable and uniquely inferable are kept apart. *Observable*: sample
 | K-BND | Known state bound `B` | Hypothesis of Prop 24.4; dropped at D3 |
 | K-SUPP | Full-support quotient prior | Hypothesis of Prop 24.4 |
 | K-MENU | A declared intervention menu (D4 only) | Open; Main:492-494 supplies the comb form; the physical menu is not sourced |
+| K-KNOW | Known permutation `P`, known initial law and support `A` | Hypothesis of Prop 24.5 (Substratum:348); underlies D1, the swap-model control and the Prop 24.5 preserved control. Cells are split into known-`P` and unknown-`P` columns |
+| K-REAL | Realization class: deterministic-bijection realizations, read through the hidden-prior channel | Scope of Main:526; Q2 holds only within it |
 
-No hypothesis outside this table may be used. Using one is a stop (§6).
+No hypothesis outside this table may be used. Using one is a stop (§8).
+
+**Inherited statuses.** These carry into every cell that uses them (§5):
+- A cell using `∼_obs` inherits Prop 9.5's proof-sketch status.
+- Def 9.3 is stated for operator-algebraic observers, so applying it to the classical passive class needs an explicit formal map, written out in the cell. Without that map the cell is STOP-SCOPE.
+- A cell resting on GR:138 or Substratum:268's finite-window transfer carries H-BD, or GR App. B's (D1)–(D5).
 
 ## 4. What would be derived
 
@@ -103,25 +114,25 @@ For each cell and direction:
 
 1. **Already stated** at its scope → attribute; verdict OVERLAP.
 2. **Follows** from cited results by an argument checkable on paper, using only §3's hypotheses → verdict SYNTHESIS (or GEM, if §4's test passes), with the argument written out.
-3. **Requires** a hypothesis not listed in §3, a computation, or argument inside #1037 U1/U3 or #1723 → verdict STOP-SCOPE, recording the first missing step.
+3. **Requires** a hypothesis not listed in §3, a computation, or argument inside #1037 U1/U3 or #1723 without a Stage 0 assignment → verdict STOP-SCOPE, recording the first missing step.
 4. **Counterexample** exhibited on paper with records equal and targets different → verdict REFUTED for that cell. A countermodel that uses an unlisted input invalidates itself.
 
-Verdict text is generated from these outcomes, not drafted in advance.
+Each verdict carries the inherited statuses of §3: Prop 9.5's proof-sketch status for `∼_obs`, the explicit formal map for Def 9.3, and H-BD or (D1)–(D5) for GR:138 or Substratum:268. Verdict text is generated from these outcomes, not drafted in advance.
 
 ## 6. Controls
 
 - **Preserved results** (must be reproduced unchanged): Prop 24.5(i) and (ii); the instance/uniform directions of the completed #1634 report; Prop 24.4 under K-BND; Theorem 24(i)/(iii) channel invariance; Main:526; the `S ⇔ D ⇔ Q_fb` equivalence.
 - **Positive controls**: the swap model and shifted-bit store (Substratum:359), where every bit is identified by `m+1` readings; the decoupled-spectator case, where the passive class is not a singleton.
-- **Negative controls**: a decoupled extension of different cardinality with an identical channel family (cardinality must come out unidentified at D1–D3); the delayed-revival family (Main:453), where `T^{(1)}` alone must not identify P-indivisibility; the latch countermodel (#1634 report), where the record is fixed and the premises vary.
+- **Negative controls**: a decoupled extension of different cardinality with an identical channel family (cardinality must come out unidentified at D1–D3); the delayed-revival family (Main:453), where `T^{(1)}` alone must not identify P-indivisibility; the latch countermodel (#1634 report), where the record is fixed and the premises vary; the Substratum:344 countermodel, in which full-support uniform laws on binary de Bruijn cycles of orders `k` and `k+1` agree through length `k` and differ later, which controls the D2/D3 boundary and the quantifier control.
 - **Quantifier control**: no cell may state `∃F∀K` from `∀K∃F_K`.
 - **Directional control**: every "iff" is checked against its witnesses one direction at a time.
 
 ## 7. Stages
 
-- **Stage 0: owner scope decision (no work).** The owner decides whether Q1 at D3/D4 and Q2 belong to #1634 or to #1037 U1/U3, and whether Q3 belongs to #1634 or #1723. Verdict: assignment recorded by the owner.
-- **Stage 1: cheapest decisive step (paper; about one session).** Assemble the D1–D2 rows and Q2 from §1.2 sources only, applying rule §5. This is decisive because if Q2 and D1–D2 all come out OVERLAP, the remaining value of #1634 lies in D3/D4 and Q3, so the unit narrows or closes there. Verdict: per-cell OVERLAP / SYNTHESIS / GEM / STOP-SCOPE / REFUTED.
+- **Stage 0: owner scope decision (no work).** The owner decides whether Q1 at D3/D4 and Q2 belong to #1634 or to #1037 U1/U3, and whether Q3 belongs to #1634 or #1723. Verdict: assignment recorded by the owner. The stages below work under either assignment. Recorded at #914 comment 7439048549 (owner `amaybaum`, 2026-12-05): "#1634: epistemic interpretation and synthesis. #1037: technical law-level, cardinality and intervention questions. #1723: remains deferred." Under it, the technical content of Q1 at D3/D4 and of Q2 is #1037's, and #1634 interprets existing results. Q3, the general limits on self-knowledge, is epistemic and stays in #1634; physical self-reference as a source of quantum structure is #1723's and is not touched.
+- **Stage 1: cheapest decisive step (paper; about one session).** Assemble the D1–D2 rows from §1.2 sources only, applying rule §5. Q2 is included according to the Stage 0 assignment. If Q2 is assigned to #1634, it is treated in full. If it is assigned to #1037, Q2 is limited to interpreting existing results, and the no-upper-bound claim is stated only as an open #1037 question, with its conditions (K-REAL; H-BD or (D1)–(D5)) named. This is decisive because if Q2 and D1–D2 all come out OVERLAP, the remaining value of #1634 lies in D3/D4 and Q3, so the unit narrows or closes there. Verdict: per-cell OVERLAP / SYNTHESIS / GEM / STOP-SCOPE / REFUTED.
 - **Stage 2 (only if Stage 0 assigns them).** D3/D4 rows: compare conjugacy of predictive quotients, `∼_obs` and the `G_sub` orbit, without touching Theorem 24 completeness (#983). Then Q3. Verdicts as for Stage 1.
-- **Stage 3: literature attribution (§ Step 4 of the audit method).** These references are to be checked, not cited as claims: Moore, "Gedanken-experiments on sequential machines" (Automata Studies, 1956), on state distinguishability and the need for a state bound; Ho and Kalman (1966) and Heller (1965), on minimal and stochastic realization; Petrie (1969) and Ito, Amari and Kobayashi (IEEE Trans. Inf. Theory 38, 1992), on identifiability of hidden Markov sources; Koopmans and Reiersøl (1950) and Rothenberg (1971), on identification; Kalman observability; Glymour (1977), Malament (1977) and Manchak (2009), on observationally indistinguishable spacetimes; Laudan and Leplin (1991) and van Fraassen (1980), on empirical equivalence; Wolpert (2008), on physical limits of inference; Breuer (1995); Halpern and Moses. The verdict is an attribution for each cell. Prior art turned up by the literature check demotes a GEM to SYNTHESIS.
+- **Stage 3: literature attribution (§ Step 4 of the audit method).** This stage applies only to cells whose verdict is SYNTHESIS or GEM. These references are to be checked, not cited as claims: Moore, "Gedanken-experiments on sequential machines" (Automata Studies, 1956), on state distinguishability and the need for a state bound; Ho and Kalman (1966) and Heller (1965), on minimal and stochastic realization; Petrie (1969) and Ito, Amari and Kobayashi (IEEE Trans. Inf. Theory 38, 1992), on identifiability of hidden Markov sources; Koopmans and Reiersøl (1950) and Rothenberg (1971), on identification; Kalman observability; Glymour (1977), Malament (1977) and Manchak (2009), on observationally indistinguishable spacetimes; Laudan and Leplin (1991) and van Fraassen (1980), on empirical equivalence; Wolpert (2008), on physical limits of inference; Breuer (1995); Halpern and Moses. The verdict is an attribution for each cell. Prior art turned up by the literature check demotes a GEM to SYNTHESIS.
 - **Deliverable.** One paper report containing the table, the arguments and the attributions, submitted for its own independent exact-head review.
 
 ## 8. Stop conditions
@@ -139,3 +150,7 @@ Physical realization of records; any empirical knowability claim; Theorem 24 com
 ## 10. Review
 
 One independent non-author review of this plan at its exact published commit, before Stage 1. The reviewer checks §1 for completeness against the corpus and the Issues, and §§3–6 for sufficiency. The writer, the reviewer and the publication route are fixed by the owner's execution decision. This record designates none of them.
+
+## 11. Plan review
+
+One independent non-author review of `a5b95a93e175fc7dfe65839732bffb12901f4bf5` returned REVISE, with one blocking finding. This revision applies findings 1–7.
