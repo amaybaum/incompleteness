@@ -1,142 +1,270 @@
 # G3-A/B/C: physical energy, gravitational coupling and vacuum-energy decoupling (#873)
 
-**Status.** Plan, rev0, for independent review. Paper-only. No stage runs before the plan is accepted and the owner authorizes execution.
+**Status.** Plan, rev1, for independent re-review. Paper-only. No stage runs before the plan is accepted and the owner authorizes execution.
 
-**Authority.** Owner `amaybaum`, 2026-12-05, WP-2 writer session chat, recorded at #873 c.7441126093: G3 is redirected, not deferred. "G3-A and G3-B are the immediate priorities. G3-C may follow naturally from their resolution." "No additional foundational assumptions should be adopted." Planning only: "No new premises, computations or manuscript changes are authorized." Writer: Claude.
+**Revision.** rev1 answers the independent review of rev0 at `299c3b21`. That review returned REVISE: eight blocking findings (R1–R8) and four nits (R9–R12), all applied here. rev1 also applies the owner's guidance on the three directions and the division of work with Codex (§1.3).
 
-**Goal link (§A.47).** #873 (High, owner). The plan decides, for stated classes of the substratum dynamics, whether OI supplies (A) a physical energy, (B) a native response of geometry to it and (C) a coupling insensitive to emergent vacuum-energy offsets, or which missing mechanism blocks each. It does not decide the value of Λ, w(z) or any observable.
+**Authority.** Owner `amaybaum`, 2026-12-05, WP-2 writer session chat, recorded at #873 c.7441126093:
+- G3 is redirected, not deferred. "G3-A and G3-B are the immediate priorities. G3-C may follow naturally from their resolution."
+- "No additional foundational assumptions should be adopted."
+- Planning only: "No new premises, computations or manuscript changes are authorized."
 
-**Drafting snapshot D.** `main` at `63a7fc6320259a74d290446ee329805c30d468a2`. Every line number below is at D.
+Writer: Claude.
+
+**Goal link (§A.47).** #873 (High, owner). For the classes fixed in §2, the plan decides whether OI supplies:
+- (A) a physical energy;
+- (B) a native response of geometry to that energy;
+- (C) a coupling to which arbitrary offsets of the emergent energy are invisible while physical energy differences are not.
+
+Where OI does not supply one, it decides which missing mechanism blocks it. It does not decide the value of Λ, w(z) or any observable.
+
+**Drafting snapshot D.** `main` at `63a7fc6320259a74d290446ee329805c30d468a2`. Line numbers are at D. Paths are under `verification/programmes/` unless they start with `papers/` or `verification/`.
 
 ***
 
-## 1. What is already settled and is not repeated
+## 1. Starting point
 
-The plan reuses the following results as fixed inputs and controls. Paths are under `verification/programmes/gravity/` unless stated.
+### 1.1 Settled on `main`, reused and not repeated
 
-| Result on `main` | Source | Use here |
-| --- | --- | --- |
-| Routes R-A to R-F cannot be formulated without an import. Earliest imports: 𝓘1 for R-A, R-B, R-E and R-F; 𝓘2 for R-D; 𝓘3 for R-C | `g3-scope-873-20261130/REPORT.md:331-355` | Those routes stay closed. 𝓘1–𝓘3 are forbidden inputs (§3) |
-| Exact linear rule: no real additive conserved quantity beyond N, at any finite range, for d = 2, 3 (MOD-Q-ONLY) | `energy-inv-873-20261130/VERDICT-S5.md:38-82` | Control K-A1 (§4) |
-| Rounded rule, 47 tested classes: only λN is conserved and additive | `drafts/g3-w1-20261120/RESULT.md:31-50` | Control K-A2 |
-| Any native additive conserved energy has the zero freedom E → μE + λN; G-REF: no principle tested selects λ | `g3-scope-873-20261130/REPORT.md:212-216`; `grav-phys-873-20261130/VERDICT-S5.md:43-60` | Control K-C1; marker AW-1 below |
-| A uniform energy shift is unobservable in transition data | `shift_modsq`, `verification/lean-mathlib/OIBridge/BohrFrequency.lean:235`; `papers/GR.md:581` | Control K-C2 |
-| C-OFF: two completions with and without ρ_C g share all substratum, partition and quantum data | `papers/GR.md:354`; `g3-scope-873-20261130/REPORT.md:68` | Control K-C3: no criterion from shared data alone may be claimed to select |
-| The configuration-diagonal shell state is not Gibbs for Ω_eff; naive H-energy fails | `papers/GR.md:84-86` | Control K-A3 |
-| Coupling feasibility: the first missing input is a native local stress/flux map from the same (S, φ) | `drafts/g3-coupling-feasibility-20261118/G3-COUPLING-FEASIBILITY.md:45-49` | Target of B2 |
-| LAT-EXP: comoving and fixed-spacing lattices differ physically; C-DRIFT, SL, Q-L3 and the metric functional are unowned | `lat-exp-873-20261130/VERDICT-S5.md:81-85, :127-133, :149` | Inputs that B1 states and does not decide |
-| UNIFY-1B: compatible with a static weak-field metric when a lapse is supplied; a native branch needs a source-conditioned clock-rate map | `verification/audits/foundations/unify-capacity-20261128/PRESERVATION.md:9` | Target of B3 |
-| Off de Sitter, no completion is selected without A-KH | `drafts/g3-offds-20261122/PRESERVATION.md:11-15` | Out of scope (§2) |
-| W1 is not derived by any of the examined arguments | `verification/programmes/physical-realization/w1-1-20261112/STATUS.md:48-84` | Not re-examined |
+Each entry states its evidence status. "Model-reviewed" means a paper derivation with independent model review; such entries are fixed inputs for planning and are not established claims (§A.46 items 1 and 7).
 
-**Assumption-watch marker AW-1, and the plan's starting point.** Every native energy test on `main` asked for a quantity that is local, additive and exactly conserved. Additivity is what produces the λN freedom, and on the tested rules it leaves only λN. No record asks whether physical energy can be defined from the update itself, through the generator conjugate to the update, the "update-conjugate generator" that LAT-EXP mentions (`lat-exp-873-20261130/VERDICT-S5.md:95`). Nor does any record ask whether a non-additive or quasi-local conserved structure can serve. Gem-finding mode (§A.31) applies: the plan asks first which requirement on "energy" is load-bearing and whether it is forced by observation or only by the earlier plans.
+**On what energy is (G3-A)**
 
-## 2. Scope
+| Result | Source | Status | Use here |
+| --- | --- | --- | --- |
+| A finite permutation generates no continuous flow. Any one-parameter interpolation is additional structure, chosen rather than derived, and no generator is exhibited. | `papers/Main.md:276` | Main, with kernel results for the continuous path | Excludes the bare "generator of the update" as a candidate. A branch choice is a premise (§3) |
+| `U_φ = e^{-iΩ}` has a non-unique Hermitian logarithm, and a conserved classical energy is merely constant on cycles. The configuration-diagonal shell state is not Gibbs for Ω_eff. | `papers/GR.md:84-86` | Main corpus | Control K-A3. Orbit functions are trivial (K-TRIV) |
+| Before the action scale is fixed, the physical energy generator can only be `H_phys = a_* Ω_eff` for a universal constant `a_*` | `papers/GR.md:78` | Main corpus | Form of the correspondence criterion E-g |
+| A uniform shift of the emergent spectrum leaves every fixed-basis transition probability unchanged | `shift_modsq`, `verification/lean-mathlib/OIBridge/BohrFrequency.lean:235`; `papers/GR.md:581` | Kernel | Control K-C2 |
+| Exact linear rule, class P: no real additive conserved quantity beyond N, at any finite range (MOD-Q-ONLY), for d = 3 and d = 2. Class P is nearest-neighbour coupling, α a unit mod q, finite range and the full phase space. The mod-q E has a local mod-q current but is rejected as an energy: "A ℤ/q continuity equation gives no real ordering, no thermal derivative β = s′(E) and no real flux" (F1). | `gravity/energy-inv-873-20261130/VERDICT-S5.md:38-82`, `:96` | Model-reviewed, exact cross-checks | Control K-A1. The mod-q E is a K-TRIV case |
+| Exits from class P (AW-EI-1), not tested: quasi-local densities of unbounded range, sector-only invariants, non-additive lifts, and other couplings and site identifications | `gravity/energy-inv-873-20261130/VERDICT-S5.md:91`, `:139` | Model-reviewed | The exits that A2 examines (§5) |
+| Physical-energy criteria T4a–T4e, and which of them discriminate: T4b(ii) uniqueness and T4d correspondence do; T4a and T4c do not | `gravity/energy-inv-873-20261130/PLAN.md:70-78` | Accepted plan | The criteria E-a to E-g of §4 are built from them |
+| Q2R tori: the bond total spans the real conserved polynomial totals through degree two modulo constants, with a local balance current. Physical energy, higher-degree uniqueness and phase selection are open. A fixed-step discrete Lagrangian gives no exact energy conservation through Noether (P-3). | `substratum/nl-energy-1049-20261201/PRESERVATION.md:9`; `NE-PAPER-RESULT.md:35` | Model-reviewed, independent ACCEPT | Class C-Q2R (§2). The gap between invariant and physical energy is G3-A's question |
+| The SM:811 energy fails positive-definiteness on the full space | `substratum/hzm-energy-sourcing-20261126/REPORT-r3.md` §0 | Model-reviewed | Input to A1 |
+| The real lift has a conserved quadratic. The RD6 cut has no physically interpreted real energy (SOURCE GAP). | `verification/audits/foundations/a1-07-p7-energy-state/DECISION.md:3` | Recorded decision | Input to A1 |
+| Any function constant on orbits is conserved. Existence is trivial; locality is the content. | `gravity/drafts/g3-hom-20261119/RESULT.md:68-75` | Model-reviewed | K-TRIV |
+| Rounded rule, 47 tested classes: only λN is conserved and additive | `gravity/drafts/g3-w1-20261120/RESULT.md:3-5`, `:31-50` | WIP / UNVERIFIED, no independent review | Consistency check K-A2 only, not a fixed input |
+| Q-P3, a real additive conserved E for the rounded rule, is an existing planning-only lane | `gravity/grav-phys-873-20261130/VERDICT-S5.md:50`; #873 c.7123396974 | Planning lane | Stage 0 decides whether A2(iii) is that lane or replaces it |
+| W1 is not derived by any examined argument | `physical-realization/w1-1-20261112/STATUS.md:48-84` | Model-reviewed | Not re-examined. W1 is a forbidden input (§3) |
 
-**In scope.** The exact linear rule of [Main §3.2] (ledger items (viii), (xi), (xiii)) and the rounded rule, at the classes ENERGY-INV and G3-W1 fixed, together with the observer interface of [Main] and the emergent description of GR §2–§3. All work is paper derivation from records on `main`, with literature where cited.
+**On geometry (G3-B)**
 
-**Out of scope.** New rules or substratum posits; site creation (LAT-EXP (iv), H-GROW), which is recorded in §6 as a premise question for the owner; off-de-Sitter completions; lensing; any E3 reading; H-BD; any value of Λ, w(z) or a₀.
+| Result | Source | Status | Use here |
+| --- | --- | --- | --- |
+| The causal cone is defined by one-step dependence "for some state" | `papers/Main.md:370` | Main | B1 |
+| M3: under A5, the dispersion of free excitations does not depend on the background state, so a state-dependent scale can live only in the emergent interacting sector, not in the bare dispersion | `gravity/lat-exp-873-20261130/VERDICT-S5.md:162`; `CHECKPOINT-S4b.md:43` | Model-reviewed | Settles B3 at the bare level for C-LIN: no. B3 is aimed elsewhere (§5) |
+| Comoving and fixed-spacing lattices differ physically. C-DRIFT, SL, Q-L3 and the metric functional are unowned. | `gravity/lat-exp-873-20261130/VERDICT-S5.md:80`, `:127-133`, `:149` | Model-reviewed | B1 states them and decides none |
+| The first missing input is a native local stress/flux map for one complete pair of configurations, from the same (S, φ). This holds after granting continuum geometry and a physically normalized scalar energy. | `gravity/drafts/g3-coupling-feasibility-20261118/G3-COUPLING-FEASIBILITY.md:45-49` | Model-reviewed | Target of B2 |
+| UNIFY-1B: compatible with a static weak-field metric when a lapse is supplied. A native branch needs a source-conditioned clock-rate map. | `verification/audits/foundations/unify-capacity-20261128/PRESERVATION.md:9` | Model-reviewed | Target of B3 |
+| Off de Sitter, no completion is selected without A-KH | `gravity/drafts/g3-offds-20261122/PRESERVATION.md:11-15` | Model-reviewed | Out of scope |
 
-## 3. Forbidden inputs (non-circularity)
+**On offsets (G3-C)**
 
-No stage may use as an input:
-- Einstein's or Friedmann's equations, or any hypothesis of Jacobson's step (𝓘1);
-- the horizon first law (𝓘2);
-- ρ_vac, Λ, or the dynamics of a supplied metric (𝓘3);
-- H-count, H-slope or H-balance as a premise of G3-A (they may be compared with A's output, §4 K-A4);
-- an E3 reading, or H-BD.
+| Result | Source | Status | Use here |
+| --- | --- | --- | --- |
+| Routes R-A to R-F cannot be formulated without import. Earliest imports: 𝓘1 for R-A, R-B, R-E and R-F; 𝓘2 for R-D; 𝓘3 for R-C. This is conditional on E3-VOL and decision N and concerns formulation only. R-B is UNDECIDED. | `gravity/g3-scope-873-20261130/REPORT.md:331-355` | Model-reviewed | Those routes stay closed. 𝓘1–𝓘3 are forbidden (§3) |
+| C-OFF: no criterion built from data shared by the completions with and without ρ_C g selects between them | `papers/GR.md:354`; `gravity/g3-scope-873-20261130/REPORT.md:70` | Main corpus; model-reviewed | Control K-C3 |
+| Any native additive conserved energy has the zero freedom E → μE + λN. G-REF: no principle tested selects λ. H-EQ is negative in every Q-P3 branch. | `gravity/g3-scope-873-20261130/REPORT.md:212-216`; `gravity/grav-phys-873-20261130/VERDICT-S5.md:43-60` | Model-reviewed | Control K-C1 |
+| With complete conserved tensors on one metric, a common offset cancels in ΔT when the physical reference is fixed, and the far field keeps ΔE/c². Controls: binding energy, Casimir energy and a one-region shift. | `gravity/drafts/g3-coupling-feasibility-20261118/G3-COUPLING-FEASIBILITY.md:3`, `:37-43` | Model-reviewed | The continuum target that C1 must reach natively. K-BIND, K-REL-C and K-LOC come from it |
+| Offset units: unit 1 (a convention-fixed offset, DZ); unit 2(a) (the K_cpl^free witness, Λ₀ undetermined); unit 2(b) (grounding against co-constraint, B_G) | `gravity/drafts/g3-offset-coupling-20261113/PRESERVATION.md:16-18` | Model-reviewed | C1 starts from them |
+| "The value of that reference and the response to a change in the vacuum state require further dynamics" | `papers/GR.md:579` | Main corpus | K-LOC |
 
-A stage that cannot proceed without one of these stops with the label NEEDS-IMPORT and names the item.
+### 1.2 The starting assumption (AW-1)
 
-## 4. Controls
+The corpus contains the route "energy from the update itself" as an interpolation or branch choice, and Main:276 calls that additional structure, chosen rather than derived. Every native test of an energy that is not a branch choice required a quantity that is local, additive, real and exactly conserved. Additivity produces the λN freedom, and on the tested linear and rounded classes it leaves only λN.
 
-Each must hold for any candidate a stage proposes; a candidate that fails a control is rejected, and the failure is recorded.
+The open questions are therefore narrower than "is there a generator":
+- whether (S, φ) alone selects any branch or phase structure with local content;
+- whether any of the remaining exits carries a physical energy: approximate balance, the rounded rule, quasi-local, sector and non-additive structure, and the emergent interface energy `a_* Ω_eff`.
 
-- **K-A1.** Reproduces MOD-Q-ONLY for the exact rule's additive invariants: a candidate claimed as an additive real conserved quantity on that rule is a contradiction.
-- **K-A2.** Consistent with G3-W1's 47 classes.
-- **K-A3.** Does not reinstate the Gibbs shell identification of GR:84–86.
-- **K-A4.** Comparison only: where a candidate energy exists, its relation to emergent ħω (GR:70–74) is stated, not assumed.
-- **K-C1.** States how the candidate transforms under E → μE + λN, or why that freedom does not arise for it.
-- **K-C2.** Respects the unobservability of a uniform shift in transition data.
-- **K-C3.** Claims no selection from data that C-OFF shows to be shared.
-- **K-REL (Casimir).** A configuration-dependent interaction energy must still source the response. A mechanism that removes all constant offsets by removing all energy fails.
+The second question carries the condition that A1 decides which of the required properties observation actually forces. Gem-finding mode (§A.31) applies to A1. (LAT-EXP's "lattice energy unit as the update-conjugate generator", `VERDICT-S5.md:95`, is a condition on an energy unit in its LE-C branch, not a candidate energy, and is not used as one.)
+
+### 1.3 Division of work with Codex (owner, 2026-12-05)
+
+The owner's proposed division, which moves no track:
+- Claude leads the fundamental definition of energy.
+- Codex leads the formation and stability of structures (#1597), and the physical measurement of thermodynamic work (#1112).
+- The relation between clock rates and gravity is coordinated by both; Codex's #1597 covers motion and internal clocks.
+
+So this plan:
+- builds no mechanism for structure formation or clocks of its own;
+- takes such results from Codex's tracks only where they are on `main`, citing them as inputs;
+- takes the measurement of energy as work from #1112's results where they are on `main`.
+
+A sub-question that depends on unlanded Codex work stops and records the dependency. Stage 0 checks the overlap.
+
+## 2. Classes (fixed now; Stage 0 confirms or narrows them)
+
+- **C-LIN.** The exact linear rule of `papers/Main.md` (ledger items (viii), (x) nearest-neighbour range, (xi), (xiii)), with class P as ENERGY-INV fixes it.
+- **C-RND.** The rounded rule as `papers/SM.md:298` states the two roles of the dynamics, on the tori the G3-W1 classes use.
+- **C-Q2R.** The Q2R tori of NL-ENERGY (d = 2, 3, side ≥ 3). It is a nonlinear member, outside A5. Examining it adopts nothing: A5 is a named conditional assumption, and a class without it is examined as an alternative.
+- **C-EMG.** The emergent description at the visible interface: Ω_eff and `H_phys = a_* Ω_eff` of GR §2–§3, under the conditions those sections state.
+
+A result is stated for the class it was obtained in and no wider ("Bridge and no-go scope").
+
+**Out of scope:**
+- new rules or substratum posits;
+- site creation (H-GROW), kept deferred and unadopted by the owner;
+- off-de-Sitter completions;
+- lensing;
+- any E3 reading;
+- H-BD;
+- the observed value of Λ, w(z) or a₀ (G3-C's table, §5).
+
+## 3. Forbidden inputs
+
+No stage uses any of the following as an input. They may be compared with an output where §4 says so.
+
+1. Einstein's or Friedmann's equations, or any hypothesis of Jacobson's step (𝓘1).
+2. The horizon first law (𝓘2), and the calibration `ε = 2√σ l_p` that carries it (`gravity/g3-scope-873-20261130/REPORT.md:421-422`; `papers/GR.md:98`).
+3. ρ_vac, Λ, or the dynamics of a supplied metric (𝓘3).
+4. A supplied lapse, metric or calibrated clocks.
+5. The Newtonian Poisson equation, or G.
+6. A presupposed continuum stress tensor or Laue form.
+7. H-count, H-slope, H-balance, H-state, H-spectrum, W1, A-KH and H-GROW, as premises of any stage.
+8. Any E3 reading, and H-BD.
+9. A choice of branch of log U_φ, or of a continuous interpolation, that (S, φ) does not itself select (Main:276). Such a choice is a selection principle (§A.50 item 6).
+
+A stage that needs item 1–8 stops with NEEDS-IMPORT and names the item. A stage that needs item 9, or any other new premise, stops with NEEDS-PREMISE and names it.
+
+## 4. Criteria and controls
+
+### 4.1 Criteria for a physical energy (G3-A)
+
+Built from ENERGY-INV's T4 criteria. A candidate is a function on configurations, or on the interface description for C-EMG.
+
+- **E-a, native.** Defined from (S, φ) and the observer interface alone, with no item of §3.
+- **E-b, real.** Real-valued, so it carries an ordering and a β.
+- **E-c, local balance.** For every finite region V it has a density and a current with total change on V equal to the boundary flux, exactly or up to a boundary term bounded by c·|∂V| with c independent of the state.
+- **E-d, configuration dependence (T4a, = K-REL-A).** On a fixed region its total takes at least two values over states.
+- **E-e, composition (T4c).** Additive over disjoint regions up to a boundary term bounded by c·|∂A ∩ ∂B|, with c independent of the state.
+- **E-f, uniqueness (T4b(ii)).** Within the class, every quantity meeting E-a to E-e equals μ·(candidate) + λN up to a trivial density, except for symmetry charges named in Stage 0 before the stage runs. Failure of E-f is the generalized-Gibbs ambiguity.
+- **E-g, correspondence (T4d form).** On a stated set of interface states, fixed in Stage 0, the candidate's differences agree with differences of `a_* Ω_eff` (GR:78) to leading order in a stated small parameter, with one universal `a_*`.
+
+**A1's effect on the criteria.** A property that A1 shows to be forced by observation, or needed by a stated OI result, is mandatory and stays in E-a to E-g. A property A1 shows to be neither is recorded as such and stays mandatory unless the owner decides to drop it. Dropping a property changes what "energy" means, so no stage does it on its own.
+
+### 4.2 Controls
+
+- **K-TRIV (countercontrol).** The rule must reject orbit functions (period, orbit indicators) and SM:296's mod-q E. A candidate that these also satisfy is not accepted.
+- **K-A1.** Consistency with MOD-Q-ONLY on class P.
+- **K-A2.** Consistency with G3-W1's 47 classes, as a consistency check only, given that record's status.
+- **K-A3.** No reinstatement of the Gibbs shell identification of GR:84–86.
+- **K-C1.** The candidate's behaviour under E → μE + λN is stated, or why that freedom does not arise.
+- **K-C2.** A uniform shift of the emergent spectrum stays unobservable in transition data.
+- **K-C3.** No selection is claimed from data that C-OFF shows to be shared.
+- **K-REL-C.** The coupling keeps configuration-dependent energy differences. This is GRAV-PHYS's C-REL (`gravity/grav-phys-873-20261130/PLAN.md:248`) and G3-CF's Casimir row (`G3-COUPLING-FEASIBILITY.md:42`).
+- **K-BIND.** The coupling is to total energy including binding energy, with its sign: G3-CF's binding-energy row (`:41`), anchored in observed mass defects and equivalence-principle data.
+- **K-LOC.** A shift applied to one region or one preparation only must change the response (G3-CF:43; GR:579).
 
 ## 5. Stages
 
-Stages run in order. Each ends with a result note, one independent non-author review, and a checkpoint on the guiding pull request. A stage's labels are applied by the rule stated with it; the rule is fixed here, not after the result.
+Stages run in order. Each ends with:
+- a result note carrying a control table;
+- one independent non-author review;
+- a checkpoint on the guiding pull request.
 
-### Stage 0. Duplicate-scope check
+Labels follow the rules below, which are fixed now.
 
-Confirm against `main` at the execution base, and the open pull requests that touch #873, #1245, #914 and #1169, that A1–A3, B1–B3 and C1 are not already answered or in progress. That includes the NL-ENERGY record cited from `verification/programmes/oi-qm/reconstruction/observer-domain-preservation-914-20261201/PRESERVATION.md:21`, which is off `main`. A sub-question already answered is replaced by a citation; one in progress elsewhere is removed and its home named. Output: the confirmed list.
+### Stage 0. Duplicate-scope check and class fixing
+
+Check §1 against `main` at the execution base and against open pull requests touching #873, #1245, #914, #1169, #1597, #1461 and #1112. Decide whether A2(iii) on C-RND is the Q-P3 lane (#873 c.7123396974) or replaces it. Fix the symmetry charges of E-f, the interface state set and small parameter of E-g, and the class of each sub-question. Output: the confirmed list. A sub-question already answered becomes a citation; one owned elsewhere is removed and its owner named.
 
 ### G3-A. Physical energy (priority)
 
-- **A1. Which requirement is load-bearing.** List the properties earlier work required of "physical energy": additivity over sites, locality of a current, exact conservation, reality, configuration dependence, connection to emergent frequency. For each, state whether observation forces it (with the observation), whether a stated OI result needs it (with the result), or neither. Gem-finding: the question is which of these is an unexamined assumption.
-- **A2. Energy from the update.** For the exact rule, derive on paper whether the substratum carries a quantity defined from φ itself (the generator conjugate to the update, a local phase or frequency of the dynamics, or an orbit-level quantity) that:
-  - (a) is defined from (S, φ) and the interface alone;
-  - (b) has a local density and a local balance law, exact or with a stated error;
-  - (c) is configuration-dependent (K-REL);
-  - (d) relates to emergent ħΔω at the visible interface in a stated way (K-A4).
+- **A1. What energy is, how it is measured, why it is conserved, why its zero is invisible.** Treat the four separately, as the owner asked:
+  - **(i) Fundamental.** Which properties of E-a to E-g does observation force, and which does a stated OI result need?
+  - **(ii) Measured.** How an embedded observer measures energy: as transferred work or frequency at the interface. Codex's #1112 measurement-of-work results are used where they are on `main`.
+  - **(iii) Conserved.** Whether observed conservation needs exact conservation of the fundamental quantity, or only of its interface image.
+  - **(iv) Zero point.** Why an arbitrary zero leaves ordinary measurements unchanged (K-C2), and whether that invariance must also hold for gravity (G3-C).
 
-  The rounded rule is treated only where the result transfers by an argument, not by enumeration.
-- **A3. Non-additive and quasi-local structure.** ENERGY-INV's out-of-scope classes, on paper only: quasi-local densities of unbounded range, sector invariants, and non-additive lifts of the mod-q invariants. Specifically, whether a coarse-grained version of a non-additive conserved function can carry (b) and (c). Anything that would need enumeration stops and is put to the owner.
+  The output fixes, per §4.1, which criteria are mandatory.
+- **A2. The remaining exits**, each in the class named:
+  - **(i) Phase structure.** C-LIN and C-Q2R. Does (S, φ) alone select a branch or local phase structure with local content? If a choice is needed: NEEDS-PREMISE.
+  - **(ii) Approximate balance.** C-LIN and C-RND. A real quantity with a balance law holding to the boundary bound of E-c.
+  - **(iii) The rounded rule.** C-RND: Q-P3 as Stage 0 fixes it, on paper.
+  - **(iv) Beyond the conserved count.** C-Q2R: whether the bond total meets E-b to E-g, with E-g the open gap.
+  - **(v) Interface energy.** C-EMG: whether `a_* Ω_eff` has a local decomposition meeting E-c and E-e at the interface, and what fixes its zero.
+- **A3. Quasi-local, sector and non-additive structure** (AW-EI-1's exits), on paper. Specifically, whether a coarse-grained version of a non-additive conserved function meets E-b to E-e. Anything that needs enumeration stops and goes to the owner.
 
-**Rule for G3-A** (first match):
-1. **NATIVE-E:** a candidate meets (a)–(d) and all controls.
-2. **PARTIAL-E:** a candidate meets (a) and (c) and all controls, and the result note names exactly which of (b) and (d) fails.
-3. **NEEDS-IMPORT:** every candidate examined needs a forbidden input.
-4. **NONE-IN-CLASS:** for the stated class, a proof that no candidate meets (a) and (c).
-5. **OPEN.**
-
-Labels 4 and 5 are stated for the class examined only (Code Review Rules, "Bridge and no-go scope").
+**Rule for G3-A, per class** (first match):
+1. **NEEDS-PREMISE:** every route examined needs a new premise, named.
+2. **NEEDS-IMPORT:** every route examined needs an item of §3, named.
+3. **NATIVE-E:** a candidate meets every mandatory criterion and every control.
+4. **PARTIAL-E:** a candidate meets E-a to E-e, K-TRIV and the other controls, and the note names which of E-f and E-g fails.
+5. **NONE-IN-CLASS:** a proof that no quantity in the class meets E-a to E-e.
+6. **OPEN.**
 
 ### G3-B. Gravitational coupling (priority; uses A's output)
 
-- **B1. What geometry is, natively.** From records on `main`, state which geometric quantities OI already defines without import: the causal cone of the update, the site-count-to-distance relation, the clock rate set by the update, and the partition boundary. For each, state whether it is native, supplied, or depends on an unowned LAT-EXP input (C-DRIFT, SL, Q-L3, the metric functional). This step decides nothing about LAT-EXP.
-- **B2. Native stress and flux.** If G3-A ends at label 1 or 2, derive whether its candidate yields a local stress/flux map from the same (S, φ): the first missing input of G3-CF.
-- **B3. Response of geometry to energy.** Ask whether the update makes any native geometric quantity from B1 depend on the local candidate energy. In particular, ask whether the clock rate or the effective causal speed depends on it. That is the source-conditioned clock-rate map that UNIFY-1B names. The weak-field limit is compared with the Newtonian potential only as a check, with G a stated calibration, not an input.
+- **B1. What geometry is, natively.** From `main`, for each class: which geometric quantities OI defines without import. These include:
+  - the causal cone (Main:370);
+  - the site-count-to-distance relation;
+  - the clock rate set by the update;
+  - the partition boundary.
 
-**Rule for G3-B** (first match):
-1. **NATIVE-COUPLING:** a native geometric quantity depends on the candidate energy through a derived local law, and the weak-field comparison is stated.
-2. **FORM-ONLY:** a dependence exists, but its coefficient or sign needs an unowned input; the input is named.
-3. **NEEDS-IMPORT:** as for G3-A.
-4. **NONE-IN-CLASS:** for the stated class, a proof that no native geometric quantity of B1 depends on the candidate energy.
-5. **BLOCKED-BY-A:** G3-A ended at label 3, 4 or 5.
-6. **OPEN.**
+  Each is classed native, supplied, or dependent on an unowned LAT-EXP input. For C-LIN, M3 is recorded: the bare dispersion does not depend on the state.
+- **B2. Native stress and flux.** If G3-A reached label 3 or 4 in a class: whether its candidate yields G3-CF's local stress/flux map from the same (S, φ).
+- **B3. Do structures change the rate of processes or the propagation of information around them?**
+  - Asked where M3 leaves room: the interacting emergent sector (C-EMG), C-RND and C-Q2R.
+  - The question is whether the local candidate energy, or a structure carrying it, changes the clock rate or the effective propagation speed in its neighbourhood. That is the source-conditioned clock-rate map that UNIFY-1B names.
+  - Stable structures and clocks are taken from Codex's #1597 where on `main`, and not built here.
+  - The weak-field result is compared, as a check and not an input, against an attractive sign, a monopole proportional to the total ΔE, and universality including binding energy (K-BIND).
+
+**Rule for G3-B, per class** (first match):
+1. **BLOCKED-BY-A:** G3-A in this class ended at label 1, 2, 5 or 6.
+2. **NEEDS-PREMISE**, or **NEEDS-IMPORT:** as for G3-A.
+3. **WRONG-FORM:** a native dependence exists but fails the sign, monopole or universality check. The failure is named.
+4. **NATIVE-COUPLING:** a native geometric quantity of B1 depends on the candidate energy through a derived local law, and the weak-field check passes, with K-REL-C and K-BIND.
+5. **FORM-ONLY:** a dependence exists, but its coefficient or sign needs an unowned input, named.
+6. **NONE-IN-CLASS:** a proof that no native geometric quantity of B1 depends on the candidate energy in the class.
+7. **OPEN.**
 
 ### G3-C. Vacuum-energy decoupling (conditional)
 
-Runs only if G3-B ends at label 1 or 2.
+Runs only if G3-B reached label 4 or 5 in some class.
 
-- **C1.** For the coupling of G3-B, decide whether a constant offset of the emergent energy (Ω_eff → Ω_eff + C·I, the C of GR:354) enters the response. The answer must be derived from the coupling law, not chosen (K-C3), and must pass K-REL.
+- **C1.** Start from the offset units and G3-CF. For the coupling of G3-B, decide on the owner's distinctions:
+
+| Contribution | Required |
+| --- | --- |
+| Constant added to the emergent Hamiltonian | Does not change the response |
+| Physical energy differences | Change the response (K-REL-C, K-BIND) |
+| Configuration-dependent vacuum contributions | Are not removed wholesale (K-LOC) |
+| Observed cosmological constant | Out of scope: needs a separate explanation |
+
+The answer must follow from the coupling law, with the reference it uses.
 
 **Rule for G3-C** (first match):
-1. **DECOUPLES:** the response depends only on differences of the candidate energy, by the coupling law itself, and K-REL holds.
-2. **COUPLES:** a constant offset enters the response.
-3. **ZERO-CHOICE:** the result depends on a choice of λ that nothing derived fixes. This is the G-REF situation again; the result note states whether the candidate changes anything relative to G-REF.
-4. **OPEN.**
+1. **NEEDS-PREMISE**, or **NEEDS-IMPORT.**
+2. **COUPLES:** a constant offset changes the response.
+3. **ZERO-CHOICE:** the response depends on differences from a reference that is supplied, or chosen, rather than derived. The note states whether this differs from G-REF.
+4. **DECOUPLES:** the response depends only on differences of the candidate energy, the reference is derived natively from (S, φ) and the interface, and K-REL-C, K-BIND and K-LOC hold.
+5. **OPEN.**
 
 ## 6. Questions for the owner (not acted on)
 
-- **Site creation (LAT-EXP (iv), H-GROW).** It is the one recorded route on which λN stops being a pure zero choice (`grav-phys-873-20261130/CHECKPOINT-S4.md:66, :79`). Investigating it would add a premise. It is outside this plan and listed only so that the choice is visible.
-- **GR:342.** Its sentence on a native source that "would obtain a local conserved source" collides with λN being the only such quantity in the tested classes (`g3-scope-873-20261130/REPORT.md:423`). It is recorded, not corrected; manuscript changes are not authorized.
-- **Computation.** Where A3 or B3 would need enumeration, the stage stops and the computation is put to the owner.
+- **GR:342.** The sentence on a native source that "would obtain a local conserved source" collides with λN being the only such quantity in the tested classes (`gravity/g3-scope-873-20261130/REPORT.md:423`). It is recorded only; manuscript changes are not authorized.
+- **Computation.** Where A3, A2(iii) or B3 would need enumeration, the stage stops and the computation goes to the owner.
+- **Dropping a criterion.** If A1 finds a criterion neither forced nor needed (§4.1), keeping or dropping it is the owner's decision.
 
 ## 7. Invariant → checkpoint
 
 | Property asserted of the execution | Checkpoint that measures it |
 | --- | --- |
-| No forbidden input (§3) is used | Each stage's review checks §3 line by line |
-| Every candidate passes the controls of §4 | Each stage's result note carries a control table; the review checks it |
-| Labels follow the rules of §5 as frozen | Review of each result note |
-| No premise is adopted and no manuscript changes | Diff of each checkpoint: only files in this directory |
-| Stage 0 removes duplicated questions | Stage 0's confirmed list, reviewed before G3-A starts |
+| No forbidden input of §3 is used | Each stage's review checks §3 item by item |
+| No premise is adopted | Each stage's review checks the note against the posit ledger (`papers/Main.md:740`) and §3 item 9 |
+| Candidates pass §4's controls, K-TRIV included | Control table in each result note, checked by its review |
+| Labels follow §5's rules as frozen | Review of each result note |
+| No manuscript or other file outside this directory changes | Diff of each checkpoint |
+| Duplicated questions are removed and classes fixed before G3-A | Stage 0's confirmed list, reviewed first |
+| No dependence on unlanded Codex work | Stage 0 list and each stage's review |
 
 ## 8. Budget and stop rules
 
-- One writer (Claude) and one independent non-author review per stage result. The plan gets one review before acceptance.
-- A stage stops on NEEDS-IMPORT, on a need for computation, or on a need for a new premise, and reports to the owner.
-- A route closed by a stage is recorded with the same care as a route opened (§A.29).
+- One writer (Claude) and one independent non-author review per stage result.
+- This plan gets one re-review before acceptance.
+- A stage stops on NEEDS-IMPORT, NEEDS-PREMISE, a need for computation, or a dependence on unlanded Codex work, and reports to the owner.
+- A route closed is recorded with the same care as a route opened (§A.29).
 - Productivity test (§A.31), fixed now: a stage is a gem only if it yields a fact strictly stronger than a restatement of §1, and that fact either constrains a candidate or exposes a hidden assumption.
 
 ## 9. Evidence layer
