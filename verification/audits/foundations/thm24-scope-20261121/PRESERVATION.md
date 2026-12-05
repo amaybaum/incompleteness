@@ -78,7 +78,7 @@ The script and output digests are those NOTE §14 records.
 Independent non-author model reviews:
 - #1486 at `0dd84647`: REVISE (six items), [c.7064081266][r1].
 - #1486 `79017141` → `26b811be`: CONFIRMED WITH NITS, [c.7064186457][r2]; nits applied at `19019459`.
-- #1486 `DEFINITION-PROPOSAL.md` and NOTE §§14–16 at `736eadb8`: CONFIRMED WITH NITS, [c.7064406561][r3].
+- #1486 `DEFINITION-PROPOSAL.md` and NOTE §§14–16 at `736eadb8`: CONFIRMED WITH NITS, [c.7064406561][r3]; nits applied at `5b98f76a`.
 - #1486 at `c6421e2a`: CONFIRMED WITH NITS, [c.7064567185][r4]; the nit is applied at `8b478284`.
 - #1495 at `3af80881`: REVISE, Proposition A holding, [c.7064909915][r5].
 - #1495 `3af80881` → `7cbfab17`: CONFIRMED WITH NITS, [c.7065005300][r6].
@@ -94,6 +94,7 @@ Independent non-author model reviews:
 | R6, R7 site verdicts | Prose reading, reviewed with nits. | [#1485][issue] | Independent review of each verdict before any correction relies on it. |
 | R7 F-class sites (Methodology, Structure:347 and :375, ch09:258) | Recorded; no correction drafted. Line numbers at `df6da1c6`. | [#1485][issue] | An owner routing decision and a separately reviewed correction. |
 | F1, F3, F4 and the P3b, P4b mirrors | Drafted in the separate correction pull request against current `main`. | [#1485][issue] | Its review and merge; not part of this record. |
+| F2 (P2) | Corrected on `main` by #1494 (`98e55009`). | [#1485][issue] | None. |
 | N3 wording (P5), F5 (P6), F6 | Recorded proposals; not drafted. | [#1485][issue] | An owner routing decision. |
 | `DEFINITION-PROPOSAL.md` | Proposal, not adopted. | [#1485][issue] | An owner decision on any definition (§A.50 item 6 where it changes a premise). |
 | NOTE §§15–16 routing and landing order | Stated before #1477 landed; superseded as routing. | [#1485][issue] | None; records are not edited (§A.42 item 6). |
@@ -106,8 +107,10 @@ Independent non-author model reviews:
 | `main` at `df6da1c6`; `edits.json` and `preserve_check.py` at `55544cc3` | Quoted text, ledger statuses | Support on `main`. |
 | Lean modules `SemigroupTransfer`, `WordTraceSufficiency`, `OperationalSourcing`, `PassiveQuotient`, `QuantumRepresentation`, `DiagonalTheory`, `DilationChoice` | R1, R2, R6, Lean paragraphs | Support on `main`; every cited identifier resolves there. |
 | Records `a1exit-r6-20261120/RESULT.md`, `a1exit-regression-20261121/snapshot.json`, `sc42-integration-result.json`, `SC45-generator-soundness/README.md`, `interface-audit.md`, `lemma-24-1-semigroup-transfer/preregistration.md` | K4 countermodel analogue, sweeps, SC-42 hold, ST4 framing | Support on `main`. |
-| Draft heads `74627b77` (#1492), `902c1c83` (#1493) | NOTE §16: checks passed at each draft head | Support off `main` for that descriptive sentence only. No result, control or verdict of either record uses it, and the refreshed correction supersedes both heads. Lands by owner decision (§A.42 item 8), or moot if #1492 and #1493 are closed. |
-| `98e55009` (#1494) | NOTE §16 | On `main`. |
+| Draft heads `74627b77` (#1492, branch `research/thm24-fix-prior-20261121`), `902c1c83` (#1493, branch `research/thm24-fix-interface-20261121`) | NOTE §16: checks passed at each draft head | Support off `main` for that descriptive sentence only. No result, control or verdict of either record uses it, and the refreshed correction supersedes both heads. Lands by owner decision (§A.42 item 8). |
+| `98e55009` (#1494, branch `research/thm24-fix-prior-p2-20261121`) | NOTE §16 | On `main`. |
+| #1492's and #1493's trees | NOTE §15: splice counts (62–63 on #1492's tree, 25 on #1493's) | Provenance: no result uses them. |
+| #1493 | DEFINITION-CONSISTENCY:138 and :140: mentions of #1493's corrections | Provenance: no result uses them. |
 | Review and owner comments on #1169, #1486, #1495 | Verdicts, authority | Provenance; every result is checkable from `main` without them. |
 
 ## Owner decisions
