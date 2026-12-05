@@ -34,7 +34,7 @@ Directory `verification/programmes/oi-qm/reconstruction/purification-914-2026120
 - Plan and result `cff1f6d1`: independent non-author review ACCEPT WITH REQUIRED FIXES (R1–R7). The reviewer fetched only the four named arXiv PDFs, and their SHA-256 values matched the record.
 - `2f0dc282` changes RESULT.md only, applying R1–R7 and the CDP point on the Main §3.2 flag: CONFIRMED; verdict ACCEPT.
 
-The review is recorded at [#1758 c.7432824257][rev] (2026-12-05T05:42:31Z), which states the verdicts, checks and required fixes. The full review text is held only in the session scratchpad, not on GitHub. A normal merge commit makes both commits reachable from `main`.
+The review is recorded at [#1758 c.7432824257][rev] (2026-12-05T05:42:31Z), which states the verdicts, checks and required fixes. The full review text is not retained in the repository or on GitHub. A normal merge commit makes both commits reachable from `main`.
 
 ## Verification status and remediation
 
@@ -48,7 +48,7 @@ The review is recorded at [#1758 c.7432824257][rev] (2026-12-05T05:42:31Z), whic
 | MM 4 conflation in the `papers/Main.md` §3.2 sentence | Rewording approved (#914 c.7432960777, item 5); targeted review CONFIRMED (#1759 c.7433042445). | [#914][issue] | The merge of #1759; not part of this record. |
 | MM 4 conflation in the R-SEL D2 row | Flagged; R-SEL's record is unchanged. | [#914][issue] | An owner decision on a mutable record or round (RESULT Proposal 2). |
 | SYNTHESIS.md (input object) | Unreviewed. It contains unreviewed sketches ([S]), literature recalled from memory ([L]), and wording that RESULT Q1, Q3 and Q4 correct. It is not a premise of any claim (§A.46 item 7). It is identified as the checked version because every synthesis phrase RESULT quotes occurs in it and it predates `cff1f6d1`. | [#914][issue] | None for its role as the object checked; any use as a premise needs independent validation. |
-| Full review text | Session scratchpad only; verdicts, checks and fixes recorded at c.7432824257. | [#914][issue] | Retrieval into a review record, or an owner decision. |
+| Full review text | Not retained in the repository; verdicts, checks and fixes recorded at c.7432824257. | [#914][issue] | Retrieval into a review record, or an owner decision. |
 
 ## Dependency trace (§A.42 item 8)
 
@@ -62,7 +62,7 @@ The branch is cut from `main` at `e720532a`. `main` at `f884a745` merges with th
 | arXiv copies of Hardy (quant-ph/0101012v4), CDP 2010 (0908.1583v5), CDP 2011 (1011.6451v3) and MM (1004.1483v4), SHA-256 in RESULT | [P] statements | External published support. |
 | `papers/Main.md` (blob `a164081a`, unchanged since `e720532a`); `papers/Substratum.md` Proposition 24.5; `OIBridge/TransitiveBody.lean` (`TransBody`); the reconstruction records cited ([C]: `round-trb-1-transitive-body`, `reversible-readiness-914-20261202`, `two-path-interference-914-20261202`, `access-detection-erasure-914-20261202`, `native-preparation-quantum-behaviour-914-20261202`, `hobs-operational-purification-914-20261202`, `measurement-record-formation`, `selection-discriminator-20261113`) | [K] and [C] items; H-ARCH context | Support on `main`. |
 | PR #1759 (branch `correction/main-reconstruction-attribution-20261205`) | Main §3.2 flag | Provenance; no claim here uses it. |
-| PR #1758 review record c.7432824257; the session scratchpad review text | Review verdicts | Provenance; every result is checkable from `main` and the cited sources without them. |
+| PR #1758 review record c.7432824257; the unretained review text | Review verdicts | Provenance; every result is checkable from `main` and the cited sources without them. |
 | Owner records #914 c.7432401153, c.7432580598, c.7432960777 | Authority; context; preservation direction | Provenance of authority. |
 
 Once #1755 and #1757 land no later than this record, no claim rests on support off `main`.
