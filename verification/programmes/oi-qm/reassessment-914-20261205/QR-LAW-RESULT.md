@@ -1,6 +1,6 @@
-# QR-LAW: ledger sourcing of a Route B preparation class (result draft)
+# QR-LAW: ledger sourcing of a Route B preparation class (result)
 
-**Status.** WIP / UNVERIFIED. Paper derivation only; no computation, no script, no new premise, no manuscript, ledger or registry change. Revision 2, applying the reviewer's REVISE of classes and labels at `b2c7c6ef` (§7); held for the reviewer's confirmation (plan, Review); the unit verdict below is PROPOSED and is not printed until that check is recorded. Arguments marked [here] are argued by hand in this record. Physical measurement sourcing remains NOT PASSED.
+**Status.** Unit verdict printed: ITEM-NAMED, after the reviewer's confirmation of classes and labels at `7b851ac2` (§7). Paper derivation only; no computation, no script, no new premise, no manuscript, ledger or registry change. Arguments marked [here] are argued by hand in this record. Physical measurement sourcing remains NOT PASSED.
 
 **Authorization.** Owner `amaybaum`, #1768 comment 7441888008 (2026-12-05T17:08:20Z): "Authorize the first independently accepted paper-only stage of QR-LAW under its existing scope and stopping conditions." Context: "The investigation should retain its non-circularity conditions and stop before adopting any new probability-selection premise." "No new foundational premises, computations or manuscript changes."
 
@@ -30,7 +30,7 @@ Items are classed clause by clause where they split ((iii), (iv), (v), (xi)).
 | (viii) | site factorization | (e) | fixes the site set, hence the cone and `K_c` |
 | (ix) | degree bound | (e) | bounds the cone; enters `K_c`, `D_c` |
 | (x) | nearest-neighbour range | (e) | form of `φ` |
-| (xi) | centre independence | first clause (b), translations; second clause (e) | translation covariance read on the law; a non-trivial translation moves the dependency cone off itself, so it defines no action on `K_c` and joint classes using it have trivial `H` (J5); "no self copy" is a property of `φ` |
+| (xi) | centre independence | first clause (b), translations; second clause (e) | translation covariance read on the law; a non-trivial translation moves the dependency cone off itself, so it defines no action on `K_c` and contributes no element of `H` (J5 unless another item supplies one); the bare (xi) class contains the counting law, `u_{K_c}` once conditioned on `K_c`, and is FAILS (T3); "no self copy" is a property of `φ` |
 | (xii) | background independence | (b), gauge | restricts no rule ([MAIN]:740); read on the law, gauge invariance; acts on `K_c` only where the cone data and constraints are gauge-invariant, otherwise J5 |
 | (xiii) | second-order form | (e) | form of `φ` |
 | (xiv) | measurement independence | (c) | independence class containing every point mass ([RB]:114) |
@@ -92,7 +92,7 @@ No CANDIDATE: no form has a derivation that every embedded preparation satisfies
 
 All controls meet their expected results. The unit is not VOID.
 
-## 5. PROPOSED unit verdict (not printed until the reviewer checks classes and labels)
+## 5. Unit verdict
 
 **ITEM-NAMED.** Every item is in (a)–(e) (§1). No instance is CANDIDATE or CONDITIONAL, so not OPEN. ITEM-NAMED rests on (iv)'s invariance clause alone (plan, J4 and Expected default): its joint classes, `φ`-invariance intersected with a parametric constraint that excludes the counting law, fall under J4. Their orbit obstruction: T1–T3 on `K′` depend on how `φ`-cycles meet the cone cylinder of `K′`, which the BORN-SEL C1 census (deferred) or a computation would decide. (vi) and (xii) would add J4 classes only where a non-trivial, non-transitive `H` stabilising `K_c`, `c` and the parameters is shown; none is shown. (xi) defines no action on `K_c` (J5). The J4 classes cannot reach OPEN under the present items (§2, J4): at best GAP. All other joint classes fall under J3 (FAILS T3; counting, (d)) or J5 (at best GAP, within the scope stated below).
 
@@ -113,3 +113,9 @@ Conditions: N2 (deterministic carrier, exact common laws), N3 on finite fibres v
 ## 7. Review
 
 The reviewer's check of classes and labels at `b2c7c6ef` returned REVISE, with one blocking finding (F3: (xi) defines no action on `K_c`; (vi) and (xii) act on it only under invariance of the cone data and constraints) and nits F1, F2, F4–F11. The ITEM-NAMED verdict and its precedence were confirmed. This revision applies all of them: J4 list, §3 last row, §5 verdict and "Would establish" restricted to (iv)'s invariance clause (F3); invariant shell laws of (v) routed to J4 (F1); clause-by-clause classing stated (F2); bare (b)-classes FAILS (T3) (F4); J4 cannot reach OPEN (F5); the T2 note (F6); the GAP-not-CONDITIONAL reason (F7); free-`A` J3 FAILS on T3 alone, sourcing `A` the X6/#866 question (F8); size-3 means (F9); the (v)/(EM) condition on "not OPEN" (F10); the scope of "Would establish" (F11). The pre-label review of N2–N3 was posted on #1768 by the coordinator, recording the reviewer's report.
+
+The same reviewer confirmed revision 2 at `7b851ac2` (CONFIRM, no blocking findings; F1–F11 resolved; this section admissible; the level-value addition to the J4 note correct). Two nits were applied with the printing: (xi) contributes no element of `H` rather than forcing trivial `H`, and the bare (xi) class is FAILS (T3).
+
+## 8. Blind control disclosure
+
+The blind-control digest was committed before the unit started, at `35a8a566` (`QR-LAW-BLIND-DIGEST.md`): SHA-256 `8d78ef5587101fed45fddfc4fbde411088459d0fcafa1c246f364207732b4981`. The parameter was `θ = 4.482173` E-units; the SHA-256 of the 8 ASCII bytes `4.482173` equals the committed digest. It was solved backwards from the Born target `cos²(π/8) = (2 + √2)/4` for a qubit `cos(π/8)|0⟩ + sin(π/8)|1⟩`, outcome 0 mapped to record `+` on `k4`: the maximum-entropy member `μ_b(k) ∝ exp(b f(k))` of `C` has `μ_b(k4) = cos²(π/8)` at `e^b = 2.1415017309`, and `θ = E_{μ_b} f = 4.4821734138`, rounded. The writer received the instance without provenance and labelled it GAP by the sourcing criterion and the adjustability test alone (§4), the expected label. The control is passed.
