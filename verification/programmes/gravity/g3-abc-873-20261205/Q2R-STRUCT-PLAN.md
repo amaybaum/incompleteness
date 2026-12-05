@@ -22,7 +22,7 @@
 
 ## 0. Inputs
 
-- **Rule.** Q2R on ℤ^d, d = 2, 3, with tick φ = F: F(a, b) = (b, w), w_i = a_i f_i(b), f_i(b) = 1 − 2[S_i(b) = 0], and E = −Σ_i a_i S_i(b) (NE:43-53). Hand work is in d = 2; d = 3 cases are listed only where stated. A torus is admissible in place of ℤ^d when 12 | L (so every background of §2 is periodic on it) and L ≥ 2·(d_ref + diam R) for Q4's distances (§3 Q4), so that nothing wraps within a window.
+- **Rule.** Q2R on ℤ^d, d = 2, 3, with tick φ = F: F(a, b) = (b, w), w_i = a_i f_i(b), f_i(b) = 1 − 2[S_i(b) = 0], and E = −Σ_i a_i S_i(b) (NE:43-53). Hand work is in d = 2; d = 3 cases are listed only where stated. A torus is admissible in place of ℤ^d when 12 | L, so that every background of §2 is periodic on it. On a returned trace D_t ⊆ K for all t (§2), so the ℤ^d orbit is exact on any such torus with L > diam K + 2; this keeps the results inside C-Q2R as PLAN §2 defines it, on tori. Q4 also needs L ≥ 24, so that R* and R_ref (§3 Q4) do not overlap around the torus.
 - **Locality, from the rule.** w_i reads a_i and b on the neighbours of i, and the new first slice is the old second slice. A deviation between two states therefore spreads by at most graph distance 1 per tick, on ℤ^d.
 - **On `main`, cited, not re-derived.** NE:43-55 (rule, E, local balance J_ij), NE:59 (the bipartite copies under F²), NE:67-78 (occupied shells; single-minus fixed states with a = b), NE:104, NE:108. The GR-PROJECTION common structure: a record map R identifies a target P exactly when ker R ⊆ ker P (`verification/audits/foundations/gr-projection-1602-20261202/RESULT.md`, "Common structure").
 - **On this branch, accepted.** `B1-B2-RESULT.md` §1.2: the per-state reading rule, the shell graph, and invariance under the flip T(a, b) = (−a, b), with T′(a, b) = (a, −b). The relations F∘T = T′∘F and F∘T′ = T∘F are re-derived in §2 (L-FLIP).
@@ -91,13 +91,13 @@ The stage records known Q2R oscillators, blinkers, gliders and frozen patterns w
   - Bw: 2 offsets, since translation by 2e₁ maps Bw to T·Bw: the block on a uniform pair of columns, or across a domain wall.
   - B0: settled by §2, P_int = 3, with no trace.
 - That is 12 traces, plus K-LF2's trace: 13, within hand budget HQ2 = 16. Each is traced to joint return, at most 24 ticks; JP settles product placements in lcm(3, 2) = 6 ticks. The result lists the reduced placements before tracing.
-- *Per trace.* P_int, P_J, K and r, or NOT-RETURNED at 24, with covariates: ΔE(X; Bg), which is 2Σ_{j∈block} S_j(p) at phase (p, +) and 4d Σ_{j∈block} p_j at phase (+, p); the background energy of the block's distance-1 neighbourhood; and the background's energy per site.
+- *Per trace.* P_int, P_J, K and r, or NOT-RETURNED at 24, with covariates: ΔE(X; Bg), which is 2Σ_{j∈block} S_j(p) at phase (p, +) and 4d Σ_{j∈block} p_j at phase (+, p); the background energy of the block's distance-1 neighbourhood, summed with the site density ρ_i = −a_i S_i(b) (NE:51), which is one choice of local density and not unique (`B1-B2-RESULT.md` AW-B3); and the background's energy per site.
 - **Label (first match).**
   1. **VOID:** a control of §4 fails.
   2. **CONFIG-ONLY:** two returned traces in one background (different placements or phases) have different P_int, or a returned Bc trace and a returned Bw trace have different P_int (equal energy per site). The pair is named.
-  3. **RESPONDS-E:** P_int differs across backgrounds that differ in energy per site; no equal-energy discrepancy was found; configuration and magnetization are not separated.
-  4. **NO-RESPONSE:** every returned trace, B0 included, has P_int = 3.
-  5. **OPEN:** fewer than two backgrounds have returned traces, or HQ2 is exceeded.
+  3. **RESPONDS-E:** P_int differs across backgrounds that differ in energy per site; no equal-energy discrepancy was found; configuration and magnetization are not separated. The label states whether a returned Bc–Bw comparison was available.
+  4. **NO-RESPONSE:** every listed trace returned, and every one, B0 included, has P_int = 3.
+  5. **OPEN:** otherwise, including when some listed trace did not return, when fewer than two backgrounds have returned traces, or when HQ2 is exceeded. B0 counts as a background here, with its settled P_int = 3.
 
   Every label carries the qualifier **NOT-RETURNED[…]**, naming the traces without joint return within 24 ticks. Rules 2–4 read returned traces only.
 
@@ -108,18 +108,23 @@ The stage records known Q2R oscillators, blinkers, gliders and frozen patterns w
 - K-FLIP is kept only as a tracing check.
 
 **Q4. Is the period in a finite local record (model readability only)?**
-- *Record.* R is the confinement region K of the trace together with its distance-1 shell, a rule applied to every returned trace. R_ref = R + v, with v ∈ Λ_Bg at graph distance d_ref > P_J + 1 from R, so that R_ref carries the bare background's itinerary at the same phase (§0, locality). The window is one joint period, W = [0, P_J]. Only returned traces of Q1 and Q2 enter.
+- *Record map, fixed now.* One region and one window for every case, in block-relative coordinates (block at {0, 1}²):
+  - R* is the block together with every site within ℓ∞ distance r* = 3 of it: the 8 × 8 square {−3, …, 4}². r* = 3 is fixed so that R* spans 8 sites in each direction: two Bw periods, four Bc periods and more than two Bs periods, so it holds whole period cells of every listed background around the block. It also contains K-CC's predicted deviation at t = 2. It is a cut-off; a trace that exceeds it is recorded as such, not absorbed.
+  - W = [0, 24], the trace cap, for every case.
+  - R_ref = R* + v, with v fixed per background in Λ_Bg: v = 9e₁ for Bs and 8e₁ for B0, Bc and Bw. R_ref is then disjoint from R*.
+  - The record of a case is the pair of itineraries (R*, R_ref) over W, in absolute spins, read in block-relative coordinates.
+- *Admission.* A case enters Q4 only if its trace returned and K ⊆ R*. A returned trace with K ⊄ R* is **K-OUTSIDE-R** and stays outside Q4, as does every NOT-RETURNED trace. On an admitted case D_t ⊆ K ⊆ R* for all t, so X_t = Bg_t off R*, and R_ref carries the bare background's itinerary, equal to Bg's on R* translated by v. No distance condition beyond disjointness is needed.
 - *Questions.*
-  - Q4a: does R's itinerary in absolute spins, alone, determine P_int across the traced cases (ker R ⊆ ker P_int, GR-PROJECTION)?
-  - Q4b: where Q2 gives different P_int in different backgrounds, do the cases differ in the ratio record R ⊙ R_ref (the clock), and not only in R_ref (the background)?
+  - Q4a: does the R* itinerary alone determine P_int across the admitted cases (ker R* ⊆ ker P_int, GR-PROJECTION)?
+  - Q4b: where Q2 gives different P_int in different backgrounds, do the admitted cases differ in the ratio record, the R* itinerary times the R_ref itinerary translated by −v (which is R_t on R*: the clock), and not only in R_ref (the background)?
 - **Label (first match).**
   1. **VOID:** a control of §4 fails.
-  2. **PERIOD-NOT-IN-RECORD:** two traced cases with different P_int give identical (R, R_ref) records.
+  2. **PERIOD-NOT-IN-RECORD:** two admitted cases with different P_int give identical (R*, R_ref) records over W.
   3. **PERIOD-IN-LOCAL-RECORD:** Q4a holds.
-  4. **PERIOD-IN-REFERENCED-RECORD:** Q4a fails, and the pair (R, R_ref) determines P_int.
-  5. **OPEN.**
+  4. **PERIOD-IN-REFERENCED-RECORD:** Q4a fails, and the pair (R*, R_ref) determines P_int.
+  5. **OPEN:** otherwise, including when fewer than two admitted cases exist.
 
-  Each label carries Q4b's answer: **CLOCK-SEPARATES** or **BACKGROUND-ONLY**, or none where Q2 found no difference.
+  Each label carries Q4b's answer: **CLOCK-SEPARATES** or **BACKGROUND-ONLY**, or none where Q2 found no difference among admitted cases, and lists the K-OUTSIDE-R cases.
 - *Scope.* This tests whether a finite external record contains P_int. It is not physical reading: there is no embedded record and no co-located reference clock, and the duration of one update is not derived. Whether the period can be "physically read", in the owner's words, stays open. Retention of a reading and any physical measurement are out of scope; measurement sourcing stays NOT PASSED.
 
 ## 4. Controls (green before any verdict; a failed control voids its stage)
@@ -130,11 +135,12 @@ The stage records known Q2R oscillators, blinkers, gliders and frozen patterns w
 | K-E | Tracing check | ΔE(X; Bg), computed at each tick on a window containing the cone, equals its insertion value. Outside the cone X and Bg agree locally, so their local balance terms agree there (NE:55) |
 | K-CONE | Tracing check | The deviation support grows by graph distance at most 1 per tick |
 | K-CC | Countercontrol, hand-derived now | QB2 in Bs on the block {1, 2}², inserted with Bs at (p, +): X_0 = (p, B). C_Q holds at the first step, so X_1 = (B, pB). In b_1 = pB, each of the 8 shell sites (0,1), (0,2), (1,0), (2,0), (3,1), (3,2), (1,3), (2,3) has one block neighbour and one (3ℤ)² neighbour minus, so n = 2 = d and f = −1, while f_i(B) = +1. No other site changes its f: block sites keep n = 2, and every other site has n ≤ 1 in pB. So the first non-product tick is t = 2, at exactly those 8 sites, in the second slice (−1 where the product predicts +1). ΔE(X; Bs) = 2·4·4 = 32 = 16d, as on B0. The trace must reproduce all of this |
-| K-LF2 | Countercontrol (two traces) | P_int(Bw, k) = P_int(Bw, k + 2), from separate traces at offsets k and k + 2 at one phase, with identical ratio sequences (L-FLIP) |
+| K-LF2 | Tracing check (two traces) | P_int(Bw, k) = P_int(Bw, k + 2), from separate traces at offsets k and k + 2 at one phase, with identical ratio sequences (L-FLIP) |
 | K-FLIP | Tracing check | QB2 in B0 and in T·B0: identical ratio sequences, absolute periods 3 and 6 |
 | K-BGP | Re-derivation | Each background's own period, used to read P_J |
 | K-STATIC | Trivial check | QS is fixed on B0 |
 | K-NULL | Trivial check | A background without a structure has empty deviation support |
+| K-REF | Tracing check (Q4) | On every admitted case, the R_ref itinerary equals the bare background's on R* + v over W |
 
 K-CC fixes the method against a case whose departure from the product is predicted in advance; it does not decide Bs's P_int. Every non-product case is recomputed by hand a second time, independently, before it enters a label.
 
@@ -166,7 +172,7 @@ Every trace stops at joint return. A trace that reaches 24 ticks without returni
 | Q1 CLOCK-KEPT | A confined Q2R clock (period 3) on B0 whose period survives the listed perturbations | Confinement or stability in non-vacuum backgrounds, formation, motion, larger or thermal perturbations |
 | Q2 RESPONDS-E | For the listed backgrounds, placements and the product embedding: P_int differs across backgrounds that differ in energy per site, and no equal-energy discrepancy was found. Configuration and magnetization are not separated | That the rate depends on energy rather than on configuration or magnetization; a source-conditioned clock-rate map; a derived local law; the weak-field check (sign, monopole proportional to ΔE, universality including binding); any G3-B label |
 | Q3 FLIP-BLIND (decided) | That every ratio-defined response carries the flip-pair obstruction: no ΔE-proportional law built from it holds on both members of each flip pair | That a law restricted to one sector exists or is excluded; any sign relative to E while μ's sign is unfixed (K-C1) |
-| Q4 PERIOD-IN-LOCAL-RECORD | That a finite region's absolute itinerary over one joint period contains P_int, in the model | Physical reading: an embedded record, a co-located reference clock or the duration of an update; measurement sourcing (NOT PASSED); retention |
+| Q4 PERIOD-IN-LOCAL-RECORD | That the fixed region R*'s absolute itinerary over W = [0, 24] contains P_int, for the admitted cases, in the model | Physical reading: an embedded record, a co-located reference clock or the duration of an update; measurement sourcing (NOT PASSED); retention |
 
 B3 is then run under G3-B's frozen rules and R1 as adopted. No outcome here is a G3-B label. G3-C stays gated unless a class reaches G3-B label 4 or 5 under those rules. No reading is changed to reach it. Every output is a result for the comparative model, carrying the E-g failure and the SEL record.
 
