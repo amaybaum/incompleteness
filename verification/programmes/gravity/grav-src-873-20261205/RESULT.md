@@ -1,6 +1,6 @@
 # GRAV-SRC: result (#873)
 
-**Status.** WIP / UNVERIFIED. This is the paper-only execution of `PLAN.md`, frozen at `b509f0c9` (freeze record at #1788 comment 7447139847). It is a model-written derivation with no computation, Lean or manuscript change, and no premise is adopted. Nothing here is established (§A.46 item 1). G3-C stays gated, and no G3 label is issued.
+**Status.** One independent non-author result review returned REVISE; its findings are applied in this text (result record at #1788 comment 7447334721). Preserved on `main` by owner decision (`amaybaum`, 2026-12-05T23:21Z, recorded at #914 comment 7447534528: "#1788 — Gravity | Merge after its supporting G3 records land"). The review is evidence of review, not independent mathematical verification: the record is a model-reviewed paper derivation, and no statement in it is established (§A.46 items 1 and 8) or used as an established premise (§A.46 item 7). The scientific questions it leaves open are stated in its outcome and stay with #873; a second independent review or a kernel check of a specific lemma would raise the evidence layer for that statement, and neither is authorized or planned. This is the paper-only execution of `PLAN.md`, frozen at `b509f0c9` (freeze record at #1788 comment 7447139847). It is a model-written derivation with no computation, Lean or manuscript change, and no premise is adopted. G3-C stays gated, and no G3 label is issued.
 
 **Authorization.** Owner `amaybaum`, 2026-12-05T22:50:01Z, #914 comment 7447093116. The decision is quoted in part:
 - "Retain A5."
