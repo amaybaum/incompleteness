@@ -1,6 +1,6 @@
 # #1461 and #1597, stage S3 (I1 only): result
 
-**Status.** WIP / UNVERIFIED, for independent review (rev1, revising the reviewed version `86015f16`). Hand derivation only: no script or program was written or run. No manuscript, premise or status changes.
+**Status.** Checked on paper by an independent reviewer (#1782). Hand derivation only: no script or program was written or run. No manuscript, premise or status changes.
 
 **Goal link (§A.47).** This serves #1461 (stable interacting structures) through the plan's I1 question: do two K1 components at fixed same-sublattice placements form a confined composite that differs from their product? The answer decides whether the fixed I1 list contains a bound pair. It decides no motion, scattering, transfer or label change.
 
@@ -82,7 +82,7 @@ All controls are green. Read window: I1 has no packet, so $T_{\rm exit}$ is unde
 | $(2,0,0)$ in phase | BREACH | $t=4$ | K-BREACH-T, cited |
 | $(2,0,0)$ anti-phase (control) | SEPARABLE | — | C, JP |
 
-## What is and is not established (RZ, ternary window, these placements; unreviewed, hand level)
+## What is and is not established (RZ, ternary window, these placements; hand level, independently reviewed)
 
 - **Established on paper.** At the fixed I1 placements, two K1 components in phase across a plaquette diagonal evolve as the time-reversed plaquette, which is confined, periodic with period 6 and not a product. At distance 1 in quadrature they are an exact product. In phase at distance 2 along an axis they breach at $t=4$. Anti-phase at distance 2 along an axis they are separable.
 - **Not established.**
