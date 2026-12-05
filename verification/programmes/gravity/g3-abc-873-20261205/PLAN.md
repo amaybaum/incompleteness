@@ -1,10 +1,11 @@
 # G3-A/B/C: physical energy, gravitational coupling and vacuum-energy decoupling (#873)
 
-**Status.** Plan, rev2, for independent re-review. Paper-only. No stage runs before the plan is accepted and the owner authorizes execution.
+**Status.** Plan, rev3, accepted with nits by independent review; nits applied. Paper-only. No stage runs before the plan is accepted and the owner authorizes execution.
 
 **Revision.**
 - rev1 answered the independent review of rev0 at `299c3b21` (REVISE: eight blocking findings R1–R8, four nits R9–R12). It also applied the owner's guidance on the three directions and the division of work with Codex (§1.3).
-- rev2 answers the same reviewer's delta re-review of rev1 at `293c2ef4` (REVISE: four blocking findings N1–N4, four nits N5–N8), all applied here.
+- rev2 answered the same reviewer's delta re-review of rev1 at `293c2ef4` (REVISE: four blocking findings N1–N4, four nits N5–N8).
+- The delta check of rev2 at `f46b268d` returned ACCEPT WITH NITS. rev3 applies its two nits, D1 (A2(ii) bound) and D2 (C-LIN's G3-B label).
 
 **Authority.** Owner `amaybaum`, 2026-12-05, WP-2 writer session chat, recorded at #873 c.7441126093:
 - G3 is redirected, not deferred. "G3-A and G3-B are the immediate priorities. G3-C may follow naturally from their resolution."
@@ -191,7 +192,7 @@ Check §1 against `main` at the execution base and against open pull requests to
   The output fixes, per §4.1, which criteria are mandatory.
 - **A2. The remaining exits**, each in the class named:
   - **(i) Phase structure.** C-LIN and C-Q2R. Does (S, φ) alone select a branch or local phase structure with local content? If a choice is needed: NEEDS-PREMISE.
-  - **(ii) Approximate balance.** C-RND only. A real quantity whose balance error, fixed now, vanishes to leading order on the slowly varying states of E-g, and is otherwise within the bound of E-c. On C-LIN this exit is already closed: with V the whole torus, E-c forces exact global conservation, which MOD-Q-ONLY excludes for every finite-range real candidate on class P.
+  - **(ii) Approximate balance.** C-RND only. A real quantity whose change on any region V, per step, is its boundary flux plus an error that is o(|V|) on the slowly varying states of E-g. The bound is fixed now and applies to the whole torus as well, so the exit is not reduced to exact conservation (A2(iii)). A candidate found here meets E-c only in this approximate form, and its label says so. On C-LIN this exit is already closed: with V the whole torus, E-c forces exact global conservation, which MOD-Q-ONLY excludes for every finite-range real candidate on class P.
   - **(iii) The rounded rule.** C-RND: Q-P3 as Stage 0 fixes it, on paper.
   - **(iv) Beyond the conserved count.** C-Q2R: whether the bond total meets E-b to E-g, with E-g the open gap.
   - **(v) Interface energy.** C-EMG: whether `a_* Ω_eff` has a local decomposition meeting E-c and E-e at the interface, and what fixes its zero.
@@ -213,7 +214,7 @@ Check §1 against `main` at the execution base and against open pull requests to
   - the clock rate set by the update;
   - the partition boundary.
 
-  Each is classed native, supplied, or dependent on an unowned LAT-EXP input. For C-LIN, M3 is recorded: the bare dispersion does not depend on the state. B3 is therefore not asked at the bare level on C-LIN, and C-LIN's G3-B label is NONE-IN-CLASS at that level, citing M3. Its emergent sector is treated under C-EMG.
+  Each is classed native, supplied, or dependent on an unowned LAT-EXP input. For C-LIN, M3 is recorded: the bare dispersion does not depend on the state. If G3-A reached label 3 or 4 on C-LIN, B3's bare-level answer there is no, by M3, for the dispersion only; the site-count-to-distance relation and the partition boundary are still classed in B1. Otherwise C-LIN's G3-B label is BLOCKED-BY-A, with M3 recorded. Its emergent sector is treated under C-EMG.
 - **B2. Native stress and flux.** If G3-A reached label 3 or 4 in a class: whether its candidate yields G3-CF's local stress/flux map from the same (S, φ).
 - **B3. Do structures change the rate of processes or the propagation of information around them?**
   - Asked where M3 leaves room: the interacting emergent sector (C-EMG), C-RND and C-Q2R.
