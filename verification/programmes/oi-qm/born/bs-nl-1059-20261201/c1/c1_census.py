@@ -14,9 +14,10 @@ the current slice u, digits N..2N-1 the previous slice v; index = sum_k digit_k 
 
 Modes
   --controls OUTDIR   run K-LIN-C1 and K-DEG (section 8) and write OUTDIR/controls.json.
-  --census OUTDIR     run the C1 census cells and write OUTDIR/census.json. The census refuses to run while
-                      OPEN_POINTS is non-empty: those are points on which the plan does not fix the
-                      computation, and they are reported, not chosen.
+  --census OUTDIR     run the C1 census cells under the owner's RESOLUTION of OPEN_POINTS, apply the Q4c rule
+                      (governing carrier-pair reading, secondary current-value reading), generate the section 7
+                      verdict, and write OUTDIR/census.json. It refuses to run unless OUTDIR/controls.json was
+                      written by this exact script (sha256) and K-LIN-C1 and K-DEG passed.
   --worker TASK       internal: run one instance (JSON task) and print its JSON record.
 
 Resource enforcement: every instance runs in its own subprocess under RLIMIT_AS = 4 GiB and RLIMIT_CPU =
@@ -37,8 +38,14 @@ Output schema (controls.json; census.json has the same envelope)
             "longest_invariance": {"translations": {axis(str): n_invariant}, "all_translations": n,
                                    "R": n_invariant},       # number of longest cycles mapped to themselves
             "q4b_instance_label": "UNIQUE"|"NON-UNIQUE",
-            "marginal_summary": null | {...}, "q4c_label": null | "TYPICAL"|"NOT-TYPICAL",
-            "q4c_note": str, "cpu_seconds": float, "peak_rss_kib": int, ...control-specific fields}
+            "marginal_summary": null | {"governing": summary, "secondary": summary},
+            "q4c_label": null | "TYPICAL"|"NOT-TYPICAL", "q4c_secondary_label": ..., "q4c_note": str,
+            "cpu_seconds": float, "peak_rss_kib": int, ...control- or cell-specific fields}
+  summary = {"reading", "K_site", "K_pair", "tabulated_cycles", "by_length_tabulated": {length: [cycles,
+             passing]}, "typical_cycles", "typical_mass": "num/den", "min_over_tabulated_of_max_tv",
+             "longest_cycles": {...}, "label"}
+  census.json adds "resolution", "controls_record", "label_table" and "verdict" {"rule_fired", "sentence",
+  "paper_inputs", "ec_comparisons"}.
 """
 import json
 import math
@@ -54,8 +61,8 @@ CPU_BUDGET_SECONDS = 7200
 AS_LIMIT_BYTES = 4 * 1024 ** 3
 SCHEMA = "bs-nl-c1/1"
 
-# Points on which BS-PLAN.md does not fix the computation. Quoted exactly. Each must be resolved by the owner
-# before the census runs; none is chosen here.
+# Points on which BS-PLAN.md does not fix the computation, quoted exactly, and the owner's resolution of them
+# (RESOLUTION), which governs the census.
 OPEN_POINTS = [
     {
         "id": "OP-1 Q4c marginals",
@@ -77,6 +84,19 @@ OPEN_POINTS = [
         ],
     },
 ]
+
+RESOLUTION = {
+    "record": "#1059 comment 7445531577, owner amaybaum, 2026-12-05",
+    "quote": ["- OP-1: adopt the strict full-carrier-pair reading at every site and adjacent pair along every "
+              "axis. Report the current-value-only reading as a secondary, non-governing result.",
+              "- OP-2: select option (a), omitting the undefined two-dimensional R_q case."],
+    "governing_rule": ("a cycle counts toward TYPICAL iff (i) at every site its empirical marginal of the carrier "
+                       "pair in (Z/q)^2 and (ii) at every adjacent pair of sites along every axis its empirical "
+                       "marginal of the joint carrier pairs in (Z/q)^4 are each within TV 0.05 of uniform (TV <= "
+                       "1/20, exact); TYPICAL iff such cycles cover at least 99/100 of phase space; marginals over "
+                       "the cycle's states, each weighted equally"),
+    "secondary_rule": "the same rule with current values: Z/q at one site, (Z/q)^2 at an adjacent pair",
+}
 
 
 # ----------------------------------------------------------------------------------------------- the model
@@ -299,8 +319,251 @@ def census_record(P, D, d, L, q):
         "q4b_instance_label": "UNIQUE" if longest_reps.size == 1 else "NON-UNIQUE",
         "marginal_summary": None,
         "q4c_label": None,
-        "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+        "q4c_note": "Q4c is not part of a control record",
     }, lab
+
+
+# ------------------------------------------------------------------------------------- Q4c marginals (exact)
+
+def forward_neighbour(d, L, axis):
+    coords, index = torus_sites(d, L)
+    out = []
+    for c in coords:
+        c2 = list(c)
+        c2[axis] = (c2[axis] + 1) % L
+        out.append(index[tuple(c2)])
+    return out
+
+
+def fr(num, den):
+    return str(Fraction(int(num), int(den)))
+
+
+def q4c_evaluate(lab, sizes, D, d, L, q, reading):
+    """Exact Q4c evaluation under one reading ("carrier-pair" governs, "current-value" is secondary).
+
+    For a cycle of length l and a marginal on K values with counts n_x, TV = sum_x |K n_x - l| / (2 K l).
+    TV <= 1/20  iff  10 * sum_x |K n_x - l| <= K l   (integers, exact).
+    Support bound: a cycle of length l has at most l support points, so TV >= (K - l)/K; if 20 l < 19 K then
+    TV > 1/20 and the cycle fails. Only cycles with 20 l >= 19 K_pair are tabulated (K_pair >= K_site)."""
+    import numpy as np
+    N = L ** d
+    S = lab.size
+    if reading == "carrier-pair":
+        K1 = q * q
+
+        def code(i, idx):
+            return D[i][idx].astype(np.int64) + q * D[N + i][idx].astype(np.int64)
+    else:
+        K1 = q
+
+        def code(i, idx):
+            return D[i][idx].astype(np.int64)
+    K2 = K1 * K1
+    lens_state = sizes[lab]
+    cand_states = np.nonzero(20 * lens_state >= 19 * K2)[0]
+    uniq, inv = np.unique(lab[cand_states], return_inverse=True)
+    nc = int(uniq.size)
+    ell = sizes[uniq].astype(np.int64)
+    max1 = np.zeros(nc, dtype=np.int64)
+    max2 = np.zeros(nc, dtype=np.int64)
+    if nc:
+        base1 = inv.astype(np.int64) * K1
+        for i in range(N):
+            h = np.bincount(base1 + code(i, cand_states), minlength=nc * K1).reshape(nc, K1)
+            s = np.abs(K1 * h - ell[:, None]).sum(axis=1)
+            np.maximum(max1, s, out=max1)
+            del h
+        base2 = inv.astype(np.int64) * K2
+        for j in range(d):
+            fwd = forward_neighbour(d, L, j)
+            for i in range(N):
+                c = code(i, cand_states) + K1 * code(fwd[i], cand_states)
+                h = np.bincount(base2 + c, minlength=nc * K2).reshape(nc, K2)
+                s = np.abs(K2 * h - ell[:, None]).sum(axis=1)
+                np.maximum(max2, s, out=max2)
+                del h
+    pass1 = 10 * max1 <= K1 * ell
+    pass2 = 10 * max2 <= K2 * ell
+    typ = pass1 & pass2
+    mass = int(ell[typ].sum())
+    label = "TYPICAL" if 100 * mass >= 99 * S else "NOT-TYPICAL"
+    by_len = {}
+    for l_, t_ in zip(ell.tolist(), typ.tolist()):
+        e = by_len.setdefault(str(l_), [0, 0])
+        e[0] += 1
+        e[1] += int(t_)
+    longest = int(sizes.max())
+    lmask = ell == longest
+    if lmask.any():
+        lo = {"tabulated": True, "count": int(lmask.sum()), "pass": int(typ[lmask].sum()),
+              "max_tv_site_range": [fr(max1[lmask].min(), 2 * K1 * longest), fr(max1[lmask].max(), 2 * K1 * longest)],
+              "max_tv_pair_range": [fr(max2[lmask].min(), 2 * K2 * longest), fr(max2[lmask].max(), 2 * K2 * longest)]}
+    else:
+        lo = {"tabulated": False, "pass": 0,
+              "note": "20 l < 19 K_pair: every longest cycle has adjacent-pair TV > 1/20 by the support bound"}
+    best = None
+    if nc:
+        tv = [max(Fraction(int(a), 2 * K1 * int(l)), Fraction(int(b), 2 * K2 * int(l)))
+              for a, b, l in zip(max1.tolist(), max2.tolist(), ell.tolist())] if nc <= 200000 else None
+        if tv is not None:
+            best = str(min(tv))
+    return {
+        "reading": reading, "K_site": K1, "K_pair": K2,
+        "tabulation_rule": "cycles with 20 l >= 19 K_pair; all others fail by the support bound",
+        "tabulated_cycles": nc,
+        "by_length_tabulated": by_len,                     # length -> [cycles, cycles meeting (i) and (ii)]
+        "typical_cycles": int(typ.sum()),
+        "typical_mass": fr(mass, S),
+        "threshold": "99/100",
+        "min_over_tabulated_of_max_tv": best,
+        "longest_cycles": lo,
+        "label": label,
+    }, (uniq, max1, max2, ell)
+
+
+def direct_cycle_tv(P, D, d, L, q, start, reading):
+    """Independent check: walk one cycle and compute the worst site and adjacent-pair TV with Fractions."""
+    N = L ** d
+    Pl = P
+    states = [int(start)]
+    x = int(Pl[start])
+    while x != start:
+        states.append(x)
+        x = int(Pl[x])
+    l = len(states)
+    Dc = [[int(D[k][s]) for s in states] for k in range(2 * N)]
+
+    def val(i, t):
+        return Dc[i][t] + q * Dc[N + i][t] if reading == "carrier-pair" else Dc[i][t]
+    K1 = q * q if reading == "carrier-pair" else q
+
+    def tv(counts, K):
+        return sum(abs(Fraction(counts.get(k, 0), l) - Fraction(1, K)) for k in range(K)) / 2
+    w1 = max(tv(_count([val(i, t) for t in range(l)]), K1) for i in range(N))
+    w2 = Fraction(0)
+    for j in range(d):
+        fwd = forward_neighbour(d, L, j)
+        for i in range(N):
+            w2 = max(w2, tv(_count([val(i, t) + K1 * val(fwd[i], t) for t in range(l)]), K1 * K1))
+    return l, w1, w2
+
+
+def _count(vals):
+    c = {}
+    for v in vals:
+        c[v] = c.get(v, 0) + 1
+    return c
+
+
+def task_census(t):
+    import numpy as np
+    d, L, q = t["d"], t["L"], t["q"]
+    P, D = step_permutation(t["member"], d, L, q, t.get("alpha"))
+    rec, lab = census_record(P, D, d, L, q)
+    sizes = np.bincount(lab, minlength=P.size)
+    gov, gdat = q4c_evaluate(lab, sizes, D, d, L, q, "carrier-pair")
+    sec, sdat = q4c_evaluate(lab, sizes, D, d, L, q, "current-value")
+    checks = []
+    if P.size <= 2 ** 20:
+        longest_rep = int(np.nonzero(sizes == sizes.max())[0][0])
+        for reading, (uniq, m1, m2, ell) in (("carrier-pair", gdat), ("current-value", sdat)):
+            K1 = q * q if reading == "carrier-pair" else q
+            K2 = K1 * K1
+            order = np.argsort(-ell, kind="stable")[:3].tolist() if uniq.size else []
+            for k in order:
+                l, w1, w2 = direct_cycle_tv(P, D, d, L, q, int(uniq[k]), reading)
+                checks.append(bool(l == int(ell[k]) and w1 == Fraction(int(m1[k]), 2 * K1 * l)
+                                   and w2 == Fraction(int(m2[k]), 2 * K2 * l)))
+            if not uniq.size or longest_rep not in set(uniq.tolist()):
+                l, w1, w2 = direct_cycle_tv(P, D, d, L, q, longest_rep, reading)
+                checks.append(bool(20 * l < 19 * K2 and w2 > Fraction(1, 20)))
+    rec.update({
+        "member": t["member"] + ("" if t.get("alpha") is None else " (alpha = %d)" % t["alpha"]),
+        "role": "census cell", "comparable_to_LIN": t["comparable"],
+        "marginal_summary": {"governing": gov, "secondary": sec},
+        "q4c_label": gov["label"], "q4c_secondary_label": sec["label"],
+        "q4c_note": "[EC] at this instance only; governing reading carrier-pair, secondary current-value",
+        "implementation_check_direct_tv": checks,
+    })
+    rec["pass"] = bool(rec["bijective"] and all(checks))
+    return rec
+
+
+def census_tasks():
+    tasks = []
+
+    def add(d, L, q, member, alpha=None, comparable=True):
+        tasks.append({"kind": "census", "d": d, "L": L, "q": q, "member": member, "alpha": alpha,
+                      "comparable": comparable,
+                      "id": "%s%s d=%d L=%d q=%d" % (member, "" if alpha is None else " a=%d" % alpha, d, L, q)})
+    for L in (5, 6, 7, 8):                         # R_q = S1 duplicate, S2, S3 degenerate; X-NL at q = 4 only
+        for m in ("LIN", "S4", "S1"):
+            add(1, L, 2, m, 1 if m == "LIN" else None)
+    for L in (5, 6):                               # S2 degenerate at d = 1
+        add(1, L, 4, "LIN", 1)
+        add(1, L, 4, "LIN", 3)
+        for m in ("S4", "R_q", "S1", "S3", "X-NL"):
+            add(1, L, 4, m)
+    for m in ("LIN", "S4", "S1", "S2"):            # S3, X-NL degenerate; R_q omitted (OP-2 resolution)
+        add(2, 3, 2, m, 1 if m == "LIN" else None)
+    for m in ("R_q", "S1", "S2"):                  # LIN, S3, S4, X-NL degenerate; no DISCRIMINATES counted
+        add(3, 2, 2, m, comparable=False)
+    return tasks
+
+
+# Paper cells read by the section 7 rule, from BS-PAPER-RESULT.md on main (blob 0502f2372dfd34d9085a7d8dcec3bf9cb67ab808),
+# with its independent ACCEPT (BS-PAPER-RESULT-REVIEW.md). Inputs to the unchanged rule, not recomputed here.
+PAPER_CELLS = {
+    "paper_void_controls_pass": True,
+    "ck0_precedes": True,
+    "eligible_selects_cells": [],        # no SELECTS (Q3 discriminating, Q3b, Q4b), SELECTED-ON-D+ or PREDICTION-FIXED
+    "relocates_cells": [],
+    "discriminating_cells": ["Q5 (M6) DEEP-DEPENDENT at t0 = t1 = 1 for R_q, X-NL, S1, S2, S3; LIN CLOSED"],
+}
+
+
+def generate_verdict(controls_green, census_records):
+    """Q6 comparison of the [EC] cells with LIN at the same instance, then section 7, first match, unchanged."""
+    by_inst = {}
+    for r in census_records:
+        i = r["instance"]
+        by_inst.setdefault((i["d"], i["L"], i["q"]), []).append(r)
+    comparisons = []
+    ec_differs = []
+    for key in sorted(by_inst):
+        rs = by_inst[key]
+        lins = [r for r in rs if r["member"].startswith("LIN")]
+        for r in rs:
+            if r["member"].startswith("LIN") or not r["comparable_to_LIN"]:
+                continue
+            for lr in lins:
+                for fld in ("q4b_instance_label", "q4c_label"):
+                    same = r[fld] == lr[fld]
+                    comparisons.append({"instance": "d=%d L=%d q=%d" % key, "member": r["member"],
+                                        "against": lr["member"], "field": fld, "member_label": r[fld],
+                                        "LIN_label": lr[fld], "comparison": "SAME" if same else "DISCRIMINATES"})
+                    if not same:
+                        ec_differs.append("%s at d=%d L=%d q=%d: %s %s, %s %s" % (
+                            r["member"], key[0], key[1], key[2], fld, r[fld], lr["member"], lr[fld]))
+    if not controls_green:
+        rule, sentence = "1 VOID", "VOID: a computation control (K-LIN-C1 or K-DEG) failed; every computed cell is void."
+    elif not (PAPER_CELLS["paper_void_controls_pass"] and PAPER_CELLS["ck0_precedes"]):
+        rule, sentence = "1 VOID", "VOID: a paper control failed or CK-0 did not precede Q1-Q5."
+    elif PAPER_CELLS["eligible_selects_cells"]:
+        rule, sentence = "2/3 POS or POS-COND", "requires the paper cells; not generated here"
+    elif PAPER_CELLS["relocates_cells"]:
+        rule, sentence = "4 RELOCATES", "requires the paper cells; not generated here"
+    elif PAPER_CELLS["discriminating_cells"] or ec_differs:
+        rule = "5 DIFFERS"
+        sentence = ("DIFFERS. Discriminating paper cells: " + "; ".join(PAPER_CELLS["discriminating_cells"]) +
+                    ". [EC] cells at the listed instances that differ from LIN at the same instance: " +
+                    ("; ".join(ec_differs) if ec_differs else "none") +
+                    ". Q4c cells cannot carry POS or POS-COND (section 6, Q4c) and support no class statement.")
+    else:
+        rule, sentence = "7 INCONCLUSIVE", "INCONCLUSIVE."
+    return {"rule_fired": rule, "sentence": sentence, "paper_inputs": PAPER_CELLS,
+            "ec_comparisons": comparisons}
 
 
 # ------------------------------------------------------------------------------------------- worker tasks
@@ -382,6 +645,8 @@ def run_worker(task_json):
         out = task_klin_c1(t)
     elif t["kind"] == "kdeg":
         out = task_kdeg(t)
+    elif t["kind"] == "census":
+        out = task_census(t)
     else:
         raise ValueError(t["kind"])
     sys.stdout.write(json.dumps(out))
@@ -457,42 +722,79 @@ def run_task(task, remaining_cpu):
     return json.loads(out), cpu, rss, None
 
 
-def drive_mode(mode, outdir):
-    os.makedirs(outdir, exist_ok=True)
-    ledger_path = os.path.join(outdir, "cpu_ledger.json")
-    led = load_ledger(ledger_path)
-    envelope = {"schema": SCHEMA, "plan_blob": PLAN_BLOB, "mode": mode, "records": [], "controls": {},
-                "open_points": OPEN_POINTS, "resources": {}}
+def script_digest():
+    import hashlib
+    with open(os.path.abspath(__file__), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def run_tasks(mode, tasks, envelope, led, ledger_path):
+    """Run tasks in order under the limits; return (stop reason or None, peak rss)."""
     peak = 0
-    if mode == "census":
-        if OPEN_POINTS:
-            envelope["status"] = "NOT-RUN: open plan points (OP-*) must be resolved by the owner first"
-            write_json(os.path.join(outdir, "census.json"), envelope, led, peak)
-            print(envelope["status"])
-            return 3
-        raise SystemExit("census execution requires the resolved Q4c rule; not implemented before resolution")
-    tasks = control_tasks()
-    stopped = None
     for t in tasks:
         remaining = CPU_BUDGET_SECONDS - led["cpu_seconds_total"]
         if remaining <= 1:
-            stopped = "cpu budget exhausted before " + t["id"]
-            break
+            return "cpu budget exhausted before " + t["id"], peak
         rec, cpu, rss, fail = run_task(t, remaining)
         led["cpu_seconds_total"] += cpu
         led["runs"].append({"mode": mode, "id": t["id"], "cpu_seconds": round(cpu, 3), "peak_rss_kib": rss})
         save_ledger(ledger_path, led)
         peak = max(peak, rss)
         if fail is not None:
-            stopped = "%s: %s" % (t["id"], fail)
             envelope["controls"][t["id"]] = {"pass": False, "detail": fail}
-            break
+            return "%s: %s" % (t["id"], fail), peak
         rec["cpu_seconds"] = round(cpu, 3)
         rec["peak_rss_kib"] = rss
         if "note" in t:
             rec["degenerate_form"] = t["note"]
         envelope["records"].append(rec)
         envelope["controls"][t["id"]] = {"pass": rec["pass"]}
+    return None, peak
+
+
+def drive_mode(mode, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    ledger_path = os.path.join(outdir, "cpu_ledger.json")
+    led = load_ledger(ledger_path)
+    envelope = {"schema": SCHEMA, "plan_blob": PLAN_BLOB, "mode": mode, "script_sha256": script_digest(),
+                "records": [], "controls": {}, "open_points": OPEN_POINTS, "resolution": RESOLUTION,
+                "resources": {}}
+    if mode == "census":
+        try:
+            with open(os.path.join(outdir, "controls.json")) as f:
+                ctl = json.load(f)
+        except FileNotFoundError:
+            ctl = {}
+        green = (ctl.get("script_sha256") == envelope["script_sha256"] and ctl.get("status") == "complete"
+                 and ctl.get("summary", {}).get("K-LIN-C1") == "PASS" and ctl.get("summary", {}).get("K-DEG") == "PASS")
+        envelope["controls_record"] = {"script_sha256_match": ctl.get("script_sha256") == envelope["script_sha256"],
+                                       "K-LIN-C1": ctl.get("summary", {}).get("K-LIN-C1"),
+                                       "K-DEG": ctl.get("summary", {}).get("K-DEG"), "green": green}
+        if not green:
+            envelope["status"] = "NOT-RUN: controls from this exact script are not green (run --controls first)"
+            envelope["verdict"] = generate_verdict(False, [])
+            write_json(os.path.join(outdir, "census.json"), envelope, led, 0)
+            print(envelope["status"])
+            return 3
+        stopped, peak = run_tasks(mode, census_tasks(), envelope, led, ledger_path)
+        impl_ok = stopped is None and all(r["pass"] for r in envelope["records"])
+        envelope["status"] = "stopped: " + stopped if stopped else ("complete" if impl_ok else
+                                                                    "implementation check failed")
+        if stopped is None and impl_ok:
+            envelope["label_table"] = [{"instance": "d=%(d)d L=%(L)d q=%(q)d" % r["instance"], "member": r["member"],
+                                        "longest_count": r["longest_count"],
+                                        "largest_cycle_fraction": r["largest_cycle_fraction"],
+                                        "q4b_instance_label": r["q4b_instance_label"],
+                                        "q4c_label": r["q4c_label"], "q4c_secondary_label": r["q4c_secondary_label"],
+                                        "comparable_to_LIN": r["comparable_to_LIN"], "tag": "[EC]"}
+                                       for r in envelope["records"]]
+            envelope["verdict"] = generate_verdict(True, envelope["records"])
+        write_json(os.path.join(outdir, "census.json"), envelope, led, peak)
+        print(envelope["status"])
+        if "verdict" in envelope:
+            print(envelope["verdict"]["sentence"])
+        return 0 if envelope["status"] == "complete" else 4
+    stopped, peak = run_tasks(mode, control_tasks(), envelope, led, ledger_path)
     all_pass = stopped is None and all(v["pass"] for v in envelope["controls"].values())
     kl = [r for r in envelope["records"] if r["role"] == "control K-LIN-C1"]
     kd = [r for r in envelope["records"] if r["role"] == "control K-DEG"]

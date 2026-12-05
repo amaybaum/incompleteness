@@ -2,6 +2,7 @@
  "schema": "bs-nl-c1/1",
  "plan_blob": "5e9f0723edf98c37f086bec6bcb811d9f7fd0cc4",
  "mode": "controls",
+ "script_sha256": "57550565c9e25c6610692c9400f25f2d5b6234c79d5b243bd3232003c0f39444",
  "records": [
   {
    "instance": {
@@ -31,7 +32,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "LIN (alpha = 1)",
    "role": "control K-LIN-C1",
    "energy_conserved_mod_q": true,
@@ -43,8 +44,8 @@
    },
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.148,
-   "peak_rss_kib": 39888
+   "cpu_seconds": 0.17,
+   "peak_rss_kib": 40884
   },
   {
    "instance": {
@@ -74,7 +75,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "X-NL",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -83,243 +84,243 @@
     "2": 1,
     "5": 102,
     "10": 51
-   },
-   "map_equal_on_every_state": true,
-   "outputs_equal": true,
-   "traversal_crosscheck": true,
-   "pass": true,
-   "cpu_seconds": 0.103,
-   "peak_rss_kib": 32908,
-   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
-  },
-  {
-   "instance": {
-    "d": 1,
-    "L": 5,
-    "q": 2,
-    "states": 1024
-   },
-   "bijective": true,
-   "cycle_lengths": {
-    "1": 2,
-    "2": 1,
-    "5": 102,
-    "10": 51
-   },
-   "cycles": 156,
-   "longest_length": 10,
-   "longest_count": 51,
-   "largest_cycle_fraction": "5/512",
-   "longest_invariance": {
-    "translations": {
-     "0": 6
-    },
-    "all_translations": 6,
-    "R": 15
-   },
-   "q4b_instance_label": "NON-UNIQUE",
-   "marginal_summary": null,
-   "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
-   "member": "S3",
-   "role": "control K-DEG",
-   "reference": "LIN (alpha = 1)",
-   "reference_cycle_lengths": {
-    "1": 2,
-    "2": 1,
-    "5": 102,
-    "10": 51
-   },
-   "map_equal_on_every_state": true,
-   "outputs_equal": true,
-   "traversal_crosscheck": true,
-   "pass": true,
-   "cpu_seconds": 0.101,
-   "peak_rss_kib": 32860,
-   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
-  },
-  {
-   "instance": {
-    "d": 1,
-    "L": 6,
-    "q": 2,
-    "states": 4096
-   },
-   "bijective": true,
-   "cycle_lengths": {
-    "1": 4,
-    "2": 6,
-    "3": 20,
-    "6": 670
-   },
-   "cycles": 700,
-   "longest_length": 6,
-   "longest_count": 670,
-   "largest_cycle_fraction": "3/2048",
-   "longest_invariance": {
-    "translations": {
-     "0": 20
-    },
-    "all_translations": 20,
-    "R": 138
-   },
-   "q4b_instance_label": "NON-UNIQUE",
-   "marginal_summary": null,
-   "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
-   "member": "X-NL",
-   "role": "control K-DEG",
-   "reference": "LIN (alpha = 1)",
-   "reference_cycle_lengths": {
-    "1": 4,
-    "2": 6,
-    "3": 20,
-    "6": 670
-   },
-   "map_equal_on_every_state": true,
-   "outputs_equal": true,
-   "traversal_crosscheck": true,
-   "pass": true,
-   "cpu_seconds": 0.105,
-   "peak_rss_kib": 33296,
-   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
-  },
-  {
-   "instance": {
-    "d": 1,
-    "L": 6,
-    "q": 2,
-    "states": 4096
-   },
-   "bijective": true,
-   "cycle_lengths": {
-    "1": 4,
-    "2": 6,
-    "3": 20,
-    "6": 670
-   },
-   "cycles": 700,
-   "longest_length": 6,
-   "longest_count": 670,
-   "largest_cycle_fraction": "3/2048",
-   "longest_invariance": {
-    "translations": {
-     "0": 20
-    },
-    "all_translations": 20,
-    "R": 138
-   },
-   "q4b_instance_label": "NON-UNIQUE",
-   "marginal_summary": null,
-   "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
-   "member": "S3",
-   "role": "control K-DEG",
-   "reference": "LIN (alpha = 1)",
-   "reference_cycle_lengths": {
-    "1": 4,
-    "2": 6,
-    "3": 20,
-    "6": 670
-   },
-   "map_equal_on_every_state": true,
-   "outputs_equal": true,
-   "traversal_crosscheck": true,
-   "pass": true,
-   "cpu_seconds": 0.108,
-   "peak_rss_kib": 33296,
-   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
-  },
-  {
-   "instance": {
-    "d": 1,
-    "L": 7,
-    "q": 2,
-    "states": 16384
-   },
-   "bijective": true,
-   "cycle_lengths": {
-    "1": 2,
-    "2": 1,
-    "7": 1170,
-    "14": 585
-   },
-   "cycles": 1758,
-   "longest_length": 14,
-   "longest_count": 585,
-   "largest_cycle_fraction": "7/8192",
-   "longest_invariance": {
-    "translations": {
-     "0": 18
-    },
-    "all_translations": 18,
-    "R": 63
-   },
-   "q4b_instance_label": "NON-UNIQUE",
-   "marginal_summary": null,
-   "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
-   "member": "X-NL",
-   "role": "control K-DEG",
-   "reference": "LIN (alpha = 1)",
-   "reference_cycle_lengths": {
-    "1": 2,
-    "2": 1,
-    "7": 1170,
-    "14": 585
-   },
-   "map_equal_on_every_state": true,
-   "outputs_equal": true,
-   "traversal_crosscheck": true,
-   "pass": true,
-   "cpu_seconds": 0.121,
-   "peak_rss_kib": 34988,
-   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
-  },
-  {
-   "instance": {
-    "d": 1,
-    "L": 7,
-    "q": 2,
-    "states": 16384
-   },
-   "bijective": true,
-   "cycle_lengths": {
-    "1": 2,
-    "2": 1,
-    "7": 1170,
-    "14": 585
-   },
-   "cycles": 1758,
-   "longest_length": 14,
-   "longest_count": 585,
-   "largest_cycle_fraction": "7/8192",
-   "longest_invariance": {
-    "translations": {
-     "0": 18
-    },
-    "all_translations": 18,
-    "R": 63
-   },
-   "q4b_instance_label": "NON-UNIQUE",
-   "marginal_summary": null,
-   "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
-   "member": "S3",
-   "role": "control K-DEG",
-   "reference": "LIN (alpha = 1)",
-   "reference_cycle_lengths": {
-    "1": 2,
-    "2": 1,
-    "7": 1170,
-    "14": 585
    },
    "map_equal_on_every_state": true,
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
    "cpu_seconds": 0.122,
-   "peak_rss_kib": 34908,
+   "peak_rss_kib": 33940,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 5,
+    "q": 2,
+    "states": 1024
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "5": 102,
+    "10": 51
+   },
+   "cycles": 156,
+   "longest_length": 10,
+   "longest_count": 51,
+   "largest_cycle_fraction": "5/512",
+   "longest_invariance": {
+    "translations": {
+     "0": 6
+    },
+    "all_translations": 6,
+    "R": 15
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "5": 102,
+    "10": 51
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.116,
+   "peak_rss_kib": 33804,
+   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 6,
+    "q": 2,
+    "states": 4096
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "cycles": 700,
+   "longest_length": 6,
+   "longest_count": 670,
+   "largest_cycle_fraction": "3/2048",
+   "longest_invariance": {
+    "translations": {
+     "0": 20
+    },
+    "all_translations": 20,
+    "R": 138
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "X-NL",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.116,
+   "peak_rss_kib": 34320,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 6,
+    "q": 2,
+    "states": 4096
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "cycles": 700,
+   "longest_length": 6,
+   "longest_count": 670,
+   "largest_cycle_fraction": "3/2048",
+   "longest_invariance": {
+    "translations": {
+     "0": 20
+    },
+    "all_translations": 20,
+    "R": 138
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.113,
+   "peak_rss_kib": 34344,
+   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 7,
+    "q": 2,
+    "states": 16384
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "cycles": 1758,
+   "longest_length": 14,
+   "longest_count": 585,
+   "largest_cycle_fraction": "7/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 18
+    },
+    "all_translations": 18,
+    "R": 63
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "X-NL",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.125,
+   "peak_rss_kib": 35776,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 7,
+    "q": 2,
+    "states": 16384
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "cycles": 1758,
+   "longest_length": 14,
+   "longest_count": 585,
+   "largest_cycle_fraction": "7/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 18
+    },
+    "all_translations": 18,
+    "R": 63
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.126,
+   "peak_rss_kib": 35876,
    "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
   },
   {
@@ -350,7 +351,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "X-NL",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -364,8 +365,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.171,
-   "peak_rss_kib": 41784,
+   "cpu_seconds": 0.175,
+   "peak_rss_kib": 43288,
    "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
   },
   {
@@ -396,7 +397,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S3",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -410,8 +411,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.166,
-   "peak_rss_kib": 42228,
+   "cpu_seconds": 0.173,
+   "peak_rss_kib": 43108,
    "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
   },
   {
@@ -443,7 +444,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "X-NL",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -457,8 +458,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.511,
-   "peak_rss_kib": 71064,
+   "cpu_seconds": 0.564,
+   "peak_rss_kib": 72192,
    "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
   },
   {
@@ -490,7 +491,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S3",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -504,8 +505,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.522,
-   "peak_rss_kib": 70988,
+   "cpu_seconds": 0.651,
+   "peak_rss_kib": 71712,
    "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
   },
   {
@@ -536,7 +537,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "X-NL",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -548,8 +549,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.196,
-   "peak_rss_kib": 43588,
+   "cpu_seconds": 0.244,
+   "peak_rss_kib": 44664,
    "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
   },
   {
@@ -580,7 +581,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S3",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -593,8 +594,8 @@
    "traversal_crosscheck": true,
    "phi_squared_is_identity": true,
    "pass": true,
-   "cpu_seconds": 0.2,
-   "peak_rss_kib": 43544,
+   "cpu_seconds": 0.203,
+   "peak_rss_kib": 44544,
    "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
   },
   {
@@ -625,7 +626,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S2",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -639,8 +640,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.104,
-   "peak_rss_kib": 32668,
+   "cpu_seconds": 0.122,
+   "peak_rss_kib": 33800,
    "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
   },
   {
@@ -679,7 +680,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "R_q",
    "role": "control K-DEG",
    "reference": "S1",
@@ -701,8 +702,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.104,
-   "peak_rss_kib": 32672,
+   "cpu_seconds": 0.107,
+   "peak_rss_kib": 33708,
    "degenerate_form": "R_q at d = 1, q = 2 is OR, the duplicate of S1"
   },
   {
@@ -733,7 +734,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S2",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -747,8 +748,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.107,
-   "peak_rss_kib": 33216,
+   "cpu_seconds": 0.109,
+   "peak_rss_kib": 34216,
    "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
   },
   {
@@ -789,7 +790,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "R_q",
    "role": "control K-DEG",
    "reference": "S1",
@@ -813,8 +814,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.105,
-   "peak_rss_kib": 33164,
+   "cpu_seconds": 0.112,
+   "peak_rss_kib": 34140,
    "degenerate_form": "R_q at d = 1, q = 2 is OR, the duplicate of S1"
   },
   {
@@ -845,7 +846,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S2",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -859,8 +860,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.12,
-   "peak_rss_kib": 34812,
+   "cpu_seconds": 0.124,
+   "peak_rss_kib": 35724,
    "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
   },
   {
@@ -909,7 +910,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "R_q",
    "role": "control K-DEG",
    "reference": "S1",
@@ -942,7 +943,7 @@
    "traversal_crosscheck": true,
    "pass": true,
    "cpu_seconds": 0.119,
-   "peak_rss_kib": 34708,
+   "peak_rss_kib": 35656,
    "degenerate_form": "R_q at d = 1, q = 2 is OR, the duplicate of S1"
   },
   {
@@ -973,7 +974,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S2",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -987,8 +988,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.169,
-   "peak_rss_kib": 42172,
+   "cpu_seconds": 0.17,
+   "peak_rss_kib": 43076,
    "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
   },
   {
@@ -1033,7 +1034,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "R_q",
    "role": "control K-DEG",
    "reference": "S1",
@@ -1061,8 +1062,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.171,
-   "peak_rss_kib": 40596,
+   "cpu_seconds": 0.174,
+   "peak_rss_kib": 41692,
    "degenerate_form": "R_q at d = 1, q = 2 is OR, the duplicate of S1"
   },
   {
@@ -1095,7 +1096,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S2",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -1111,8 +1112,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 2.228,
-   "peak_rss_kib": 151348,
+   "cpu_seconds": 2.394,
+   "peak_rss_kib": 152136,
    "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
   },
   {
@@ -1145,7 +1146,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S2",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -1161,8 +1162,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 65.846,
-   "peak_rss_kib": 1719192,
+   "cpu_seconds": 72.818,
+   "peak_rss_kib": 1721348,
    "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
   },
   {
@@ -1193,7 +1194,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "LIN (alpha = 1)",
    "role": "control K-DEG",
    "reference": "LIN (alpha = 1)",
@@ -1206,8 +1207,8 @@
    "traversal_crosscheck": true,
    "phi_squared_is_identity": true,
    "pass": true,
-   "cpu_seconds": 0.2,
-   "peak_rss_kib": 43440,
+   "cpu_seconds": 0.223,
+   "peak_rss_kib": 44592,
    "degenerate_form": "d = 3, L = 2, q = 2: F = 2(a + b + c) = 0, phi^2 = id"
   },
   {
@@ -1239,7 +1240,7 @@
    "q4b_instance_label": "NON-UNIQUE",
    "marginal_summary": null,
    "q4c_label": null,
-   "q4c_note": "not computed: the Q4c marginal rule is an open point (OP-1)",
+   "q4c_note": "Q4c is not part of a control record",
    "member": "S4",
    "role": "control K-DEG",
    "reference": "LIN-ONCE",
@@ -1252,8 +1253,8 @@
    "outputs_equal": true,
    "traversal_crosscheck": true,
    "pass": true,
-   "cpu_seconds": 0.199,
-   "peak_rss_kib": 41584,
+   "cpu_seconds": 0.203,
+   "peak_rss_kib": 42108,
    "degenerate_form": "d = 3, L = 2, q = 2: e2 of {a,a,b,b,c,c} = a + b + c, the once-read neighbour sum"
   }
  ],
@@ -1360,11 +1361,20 @@
    ]
   }
  ],
+ "resolution": {
+  "record": "#1059 comment 7445531577, owner amaybaum, 2026-12-05",
+  "quote": [
+   "- OP-1: adopt the strict full-carrier-pair reading at every site and adjacent pair along every axis. Report the current-value-only reading as a secondary, non-governing result.",
+   "- OP-2: select option (a), omitting the undefined two-dimensional R_q case."
+  ],
+  "governing_rule": "a cycle counts toward TYPICAL iff (i) at every site its empirical marginal of the carrier pair in (Z/q)^2 and (ii) at every adjacent pair of sites along every axis its empirical marginal of the joint carrier pairs in (Z/q)^4 are each within TV 0.05 of uniform (TV <= 1/20, exact); TYPICAL iff such cycles cover at least 99/100 of phase space; marginals over the cycle's states, each weighted equally",
+  "secondary_rule": "the same rule with current values: Z/q at one site, (Z/q)^2 at an adjacent pair"
+ },
  "resources": {
-  "cpu_seconds_total": 143.6,
+  "cpu_seconds_total": 530.076,
   "cpu_budget_seconds": 7200,
   "rlimit_as_bytes": 4294967296,
-  "peak_rss_kib_max": 1719192
+  "peak_rss_kib_max": 1721348
  },
  "summary": {
   "K-LIN-C1": "PASS",
