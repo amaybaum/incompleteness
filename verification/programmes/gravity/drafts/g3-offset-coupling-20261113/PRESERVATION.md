@@ -53,7 +53,7 @@ The other 57 files stay on the branch at `14d25977`. Each is classified below by
 | `RESPONSE-r1.md`, `RESPONSE-r2.md`, `RESPONSE-r3.md`, `RESPONSE-r4.md` | G3-UNIT1-r5:13; CONFIRM-r4:5, :8, :15–17; G3-UNIT1-CORR-r2:299 | Dispositions. That r5 omits the D-2 note (CORR-r2:299) can be checked in G3-UNIT1-r5 against CONFIRM-r4:92. | (a) |
 | `NOTES-r3.md`, `NOTES-r4.md` | CONFIRM-r4:15–16, :52, :65, :78, :112 | Working logs of the reviewed revisions. | (a) |
 | `NOTES-r5.md` | G3-UNIT1-CORR-r2:14, :24, :27, :340–383; G3-UNIT2A-r3:10 | The statements the correction replaces. | (b): quoted in G3-UNIT1-CORR-r2 X-18 to X-21 (:340–387); the caveat completing its Q8 is G3-UNIT1-r5:695. |
-| `NOTES-r1.md`, `NOTES-r2.md` | G3-UNIT1-r5:166, which cites `NOTES-r2.md` §2; that section takes r1's set from `NOTES-r1.md` §2. Also CONFIRM-r4:16 (files unchanged) | The Lean search patterns behind §1.3's absence statements and "not in Lean" at G3-UNIT1-r5:139. | (c) |
+| `NOTES-r1.md`, `NOTES-r2.md` | G3-UNIT1-r5:166, which cites `NOTES-r2.md` §2; that section takes r1's set from `NOTES-r1.md` §2. Also CONFIRM-r4:16 (files unchanged) | The Lean search patterns behind §1.3's absence statements and "not in Lean" at G3-UNIT1-r5:139. | (b): quoted below under "Search patterns of unit 1 §1.3". |
 | `G3-UNIT1-CORR-r1.md`, `CONFIRM-CORR-r1.md`, `RESPONSE-CORR-r1.md` | G3-UNIT1-CORR-r2:19–20; G3-UNIT2B-BG-r5:22 | Revision and check history of the correction. K-1 to K-4 are applied in CORR-r2 (:377–387, :419–420, :395–397, :109–110). | (a) |
 | `G3-UNIT2A-r1.md`, `G3-UNIT2A-r2.md` | G3-UNIT2A-r3:15, :17; NOTES-U2A-r2:8, :16, :78; CONFIRM-U2A-r2:16, :18, :91, and its `r1:n` and `r2:n` references | Revision history; r3 is the final. | (a) |
 | `REVIEW-U2A-r1.md`, `RESPONSE-U2A-r1.md`, `RESPONSE-U2A-r2.md` | G3-UNIT2A-r3:16, :19, :61, :180–187, :251, :746, :827; G3-UNIT1-CORR-r2:16; NOTES-U2A-r2:9, :15–16, :32, :44, :53, :76, :78; CONFIRM-U2A-r2:1, :5, :13–18 | Attribution of each change to a finding; r3 argues each change itself. | (a) |
@@ -66,7 +66,40 @@ The other 57 files stay on the branch at `14d25977`. Each is classified below by
 | `NOTES-BG-r5.md` | none | The working log of r5. | (b): its §3 reading of K3 is CONFIRM-BG-r4:49 and :197. |
 | `qb5a/`: `G3-QB5A-PREREG-r1.md`, `G3-QB5A-PREREG-r2.md`, `G3-QB5A-PREREG-r3.md`, `G3-QB5A-PREREG-r4.md`, `REVIEW-QB5A-PREREG-r1.md`, `REVIEW-QB5A-PREREG-r2.md`, `CONFIRM-QB5A-PREREG-r3.md`, `CONFIRM-QB5A-PREREG-r4.md`, `CONFIRM-QB5A-PREREG-r4b.md`, `RESPONSE-QB5A-r1.md`, `RESPONSE-QB5A-r2.md`, `RESPONSE-QB5A-r3.md`, `NOTES-QB5A-r1.md`, `NOTES-QB5A-r2.md`, `NOTES-QB5A-r3.md`, `NOTES-QB5A-r4.md` | none | The QB5(a) preregistration, frozen at `8dd0de90`; its execution is not authorized. | (a), planning |
 
-Counts: (a) 52, of which 16 are planning; (b) 3; (c) 2.
+Counts: (a) 52, of which 16 are planning; (b) 5; (c) 0.
+
+### Search patterns of unit 1 §1.3
+
+Verbatim excerpts. Each omits the rest of its file; the omitted lines contain no pattern that §1.3 uses.
+
+`NOTES-r1.md` lines 20–31; omitted lines 1–19 and 32–149. Source: `verification/programmes/gravity/drafts/g3-offset-coupling-20261113/NOTES-r1.md` at `e64b9a3c219c8f2676885964b26c29dd78d83c6b`, unchanged to `14d25977`; blob `2676b55b9e7c7261abc3b0b072f5d586e214a3fc`; file SHA-256 `35cebaac14118db86466892fabc02d9dbc5a8cc5d29c44a03711cf9de1d25d8b`.
+
+```text
+## 2. Searches before any absence claim (§A.19)
+
+**Lean trees.** `verification/lean/` holds 6 `.lean` files and `verification/lean-mathlib/` holds 240.
+The searches were case-insensitive, over `*.lean`:
+
+- `stress.?energy`, `einstein`, `bianchi`, `cosmolog`, `vacuum`, `zero.point`, `energy origin`,
+  `energy.shift`, `common shift`, `additive (energy|shift)`;
+- `clausius`, `unruh`, `raychaudhuri`, `jacobson`, `bekenstein`, `hawking`, `area law`, `gravit`,
+  `metric tensor`, `E₀`;
+- `ricci`, `curvature`, `newton`, `poisson`, `first law`, `temperature`, `heat `, `boltzmann`,
+  `equipartition`, `conserved energy`, `energy function`, `real energy`;
+- `hbar`, `ℏ`, `action scale`, `tauK`, `τK`.
+```
+
+`NOTES-r2.md` lines 20–26; omitted lines 1–19 and 27–127. Source: `verification/programmes/gravity/drafts/g3-offset-coupling-20261113/NOTES-r2.md` at `1aaf87a2d34ff815b0fdb1bda73ffa0133415b5e`, unchanged to `14d25977`; blob `e2e81781ec4aa57d832729ebd167cf429c4e2f6d`; file SHA-256 `283908d79ae987cf6f9e02178a85bb0d73203e390b9d027f9d6671e5add2a89a`.
+
+```text
+## 2. Searches (§A.19)
+
+r2 carries r1's search set, recorded at NOTES-r1 §2, with these additions.
+
+- **The `Λ` sentence (N-1).** `Λ` occurs in 22 `.lean` files. Each instance re-checked denotes a region
+  `Finset` (`SecondOrderDrive.lean`:59, :361), a matrix (`MinimalRepertoire.lean`:21) or the exterior
+  power (`OI_Regulator_Symmetry.lean`:21 and :174 onward). None denotes a cosmological constant.
+```
 
 ## Verification status and remediation
 
@@ -76,7 +109,6 @@ Counts: (a) 52, of which 16 are planning; (b) 3; (c) 2.
 | B_G; the choice between F4 and F5; F4-c (K3 undetermined) | Open. | [#873][issue] | Separately authorized work; QB5(a) is the frozen candidate. |
 | Unit 2(a) outside exact de Sitter or without M1 | Not examined. | [#873][issue] | Separately authorized work. |
 | Unit 2(b)'s decision rule | Rule of record, repaired after review; not preregistered. | [#873][issue] | None for the scoped result; a prospective test is QB5(a). |
-| Unit 1 §1.3: no listed declaration in the Lean trees | Search patterns recorded only in `NOTES-r1.md` §2 and `NOTES-r2.md` §2 on the branch. | [#873][issue] | An owner decision under §A.42 item 8: land the pattern lists on `main`, or record an exception for §1.3. |
 | Readings of GR passages since rewritten on `main` | Describe the text at `c3b5f37a`. | [#873][issue] | None for the scoped result; an owner decision if a reading is to be carried to the current text. |
 
 ## Dependency trace (§A.42 item 8)
@@ -87,13 +119,13 @@ Counts: (a) 52, of which 16 are planning; (b) 3; (c) 2.
 | Omitted files of class (a) or (b) in the table above | Revision history; restated content | Provenance for (a); for (b), the content used is on `main` in the preserved file the table names. |
 | `NOTES-r5.md` at `e81e4fb2`; `CONFIRM-CORR-r1.md` at `3945940c` | Unit 1 working log; review of the correction's r1 | Provenance; the corrected statements are quoted in `G3-UNIT1-CORR-r2.md`, and the review is evidence, not a premise. |
 | `CONFIRM-BG-r2.md` at `27c409a0` and `G3-UNIT2B-BG-r2.md` at `8a3c43e1` (`NOTES-BG-r3.md`:103–104); `REVIEW-U2A-r1.md` (`G3-UNIT1-CORR-r2.md`:16–17) | Revision history of unit 2(b); a review of unit 2(a) r1 | Provenance. No preserved result uses their content. The preserved files say these land with the record; this subset does not meet those statements, and the files stay on the retained branch. |
-| `NOTES-r2.md` §2 at `1aaf87a2` and `NOTES-r1.md` §2 at `e64b9a3c` (`G3-UNIT1-r5.md`:166; `NOTES-r2.md`:22) | §1.3's statements that no listed declaration is in the Lean trees at `c3b5f37a`, and "not in Lean" at `G3-UNIT1-r5.md`:139 | Support off `main`: a gap. Both files contain model identifiers and do not land. Parts 1–2 of unit 1 and units 2(a) and 2(b) do not use §1.3. Closing the gap needs an owner decision (below). |
+| `NOTES-r2.md` §2 at `1aaf87a2` and `NOTES-r1.md` §2 at `e64b9a3c` (`G3-UNIT1-r5.md`:166; `NOTES-r2.md`:22) | §1.3's statements that no listed declaration is in the Lean trees at `c3b5f37a`, and "not in Lean" at `G3-UNIT1-r5.md`:139 | Support on `main`: the patterns are quoted verbatim under "Search patterns of unit 1 §1.3", and `c3b5f37a` is an ancestor of `main`. |
 | `qb5a/G3-QB5A-PREREG-r4.md` at `8dd0de90` | Named in the remediation table as a candidate test | Provenance; no claim here uses it. |
 | PR reviews 5896999577, 5898121925, 5900793408; #873 authorizations | Review verdicts; authority | Provenance. |
 | `G3-COUPLING-FEASIBILITY.md` on `main`, linking to `e81e4fb2`, `14d25977`, `1ad01923`, `8d661a64` | Its summary of these units | Support carried by this landing: the linked files are byte-identical at those commits and at the head, and land here. |
 | GRAV-PHYS on `main` (C-NULL) | Uniform terms carry zero null flux | Support on `main` for the same statement in unit 1, established independently there. |
 
-Apart from §1.3 of unit 1, no claim in these records rests on support off `main`.
+No claim in this record rests on support off `main`.
 
 ## Owner decisions
 
@@ -101,7 +133,7 @@ Authorizations, owner `amaybaum`, on #873: unit 1, c.6859687612 (2026-11-13T17:0
 
 Preparation of this package, owner `amaybaum` (2026-12-05), recorded at [#914 c.7434025368](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434025368): "approve preparation of ... Gravity research assessment: #1545 and #1275. Reuse the existing inventory and independent reviews. Prefer consolidated preservation packages. Bring specific integration, correction, closure and scientific execution decisions for separate approval."
 
-The gap at unit 1 §1.3 (dependency trace) is closed, or excepted for that claim alone, by a recorded owner decision before the merge (§A.42 item 8). Landing this record adopts no premise and authorizes no QB5(a) execution. The merge needs a separate recorded owner decision (§A.46 item 8, §A.50 item 1).
+Landing this record adopts no premise and authorizes no QB5(a) execution. The merge needs a separate recorded owner decision (§A.46 item 8, §A.50 item 1).
 
 [issue]: https://github.com/amaybaum/incompleteness/issues/873
 [pr]: https://github.com/amaybaum/incompleteness/pull/1275
