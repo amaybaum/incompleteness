@@ -120,6 +120,12 @@ EXEMPTIONS = [
      "frozen TUNE-1 record; describes TUNE-1's own Q3 condition on the gate "
      "records of the model, not GR's T_Q (owner decision on PR #1237, "
      "2026-11-12)"),
+    ("verification/programmes/gravity/e3-vol-1245-20261130/stage0/MEMO.md",
+     "entropy defined up to a state-independent constant",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "reviewed E3-VOL record (#1661); reports the additive normalization of the "
+     "de Sitter static-patch entropy in Chandrasekaran-Longo-Penington-Witten, "
+     "not GR's T_Q (owner decision, #914 comment 7431835012, item 4)"),
 ]
 _RULES = {why: rx for rx, why in CLAIMS + OI_CLAIMS}
 for _path, _phrase, _rule, _reason in EXEMPTIONS:
