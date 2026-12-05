@@ -4,6 +4,8 @@
 
 **Goal link (§A.47).** Retain the reviewed negative result on forming a rest standard from static feed banks, which the shared structures record (`structures-1597-1461-20261205/`) cites as the closed formation class.
 
+**Rationale.** The record is nonredundant: no record on `main` treats writing a plaquette from prepared feed banks beside a W1 rail, and its failure mode (adjacent residual excitations driving corners to −2 before a cycle completes) is stated nowhere else.
+
 ## Scope and retained evidence
 
 `PLAN.md` and `RESULT.md` are preserved byte-identical to the reviewed heads.
