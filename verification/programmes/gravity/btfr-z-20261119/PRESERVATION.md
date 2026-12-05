@@ -98,15 +98,15 @@ retained); a retained branch is provenance, not retention on `main` (§A.42 item
 | --- | --- | --- | --- |
 | data/SPARC_Lelli2016c.mrt | `https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt` | Lelli, McGaugh & Schombert 2016, AJ 152, 157 (the SPARC site asks for this citation) | None stated on the SPARC site. |
 | data/Rotmod_LTG.zip | `https://astroweb.case.edu/SPARC/Rotmod_LTG.zip` | As above | None stated on the SPARC site. |
-| data/lelli2016_btfr_fig2.tsv | VizieR J/ApJ/816/L14/figure2 via `vizier.cfa.harvard.edu` (full request URL in the file header); doi:10.26093/cds/vizier.18169014 | Lelli, McGaugh & Schombert 2016, ApJL 816, L14; "CDS/VizieR" and the DOI, as the CDS terms of use require | The file names the general VizieR licence page as its licence URI. The CDS terms of use distribute public datasets under an open licence (Etalab Open Licence, ODbL or CC-BY) and show any dataset-specific licence on the dataset page; that page could not be read during a CDS service incident. |
-| data/ubler2017_table3.tsv | VizieR J/ApJ/842/121/table3 via `vizier.cfa.harvard.edu` (full request URL in the file header); doi:10.26093/cds/vizier.18420121 | Übler et al. 2017, ApJ 842, 121; "CDS/VizieR" and the DOI | As for the previous row. |
+| data/lelli2016_btfr_fig2.tsv | VizieR J/ApJ/816/L14/figure2 via `vizier.cfa.harvard.edu` (full request URL in PREREG §3); doi:10.26093/cds/vizier.18169014 | Lelli, McGaugh & Schombert 2016, ApJL 816, L14; "CDS/VizieR" and the DOI, the citation CDS asks for | The file names the general VizieR licence page as its licence URI. The CDS terms of use distribute public datasets under an open licence (Etalab Open Licence, ODbL or CC-BY) and show any dataset-specific licence on the dataset page; that page could not be read during a CDS service incident. |
+| data/ubler2017_table3.tsv | VizieR J/ApJ/842/121/table3 via `vizier.cfa.harvard.edu` (full request URL in PREREG §3); doi:10.26093/cds/vizier.18420121 | Übler et al. 2017, ApJ 842, 121; "CDS/VizieR" and the DOI | As for the previous row. |
 
 **Evidence verifiable from `main`.** The preregistration text, both amendments, the scripts, the
 recorded input hashes, `results.json` and RESULT, each byte-identical to the reviewed head; the
 recipe and its expected outputs; and the published sources, identified by address, DOI and SHA-256.
 A reproduction from `main` needs the four input files fetched from those sources; a source that
-changes its files leaves the recorded result unreproducible from `main` until matching bytes are
-recovered.
+changes its files leaves the recorded result unreproducible from `main` until files that pass the
+script's recorded hash check (PREREG §3) are recovered.
 
 **Historical evidence off `main`.** The claim that the preregistration was pushed before any statistic
 was computed rests on the order of commits `7b518140`, `9b1d609f` and `98a264fe`, which are not
