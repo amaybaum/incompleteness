@@ -1,0 +1,20 @@
+R_q                          c=2
+   TV(history to t | D) t=1..6: 0 (0.0000), 0 (0.0000), 143/1024 (0.1396), 143/1024 (0.1396), 371/2048 (0.1812), 371/2048 (0.1812)
+   C4 M_t>0 for t=2..5: [True, True, True, True]  values(bits): ['0.016282', '1.000000', '0.021998', '1.000000']
+   SL: non-background states confined within distance 2 for t<=6 and non-zero at t=6: 569 of 16384
+control lin alpha=3 (c=2)    c=2
+   TV(history to t | D) t=1..6: 0 (0.0000), 0 (0.0000), 0 (0.0000), 0 (0.0000), 0 (0.0000), 0 (0.0000)
+   C4 M_t>0 for t=2..5: [True, True, True, True]  values(bits): ['1.000000', '1.000000', '1.000000', '1.000000']
+   SL: non-background states confined within distance 2 for t<=6 and non-zero at t=6: 0 of 16384
+X-NL                         c=0
+   TV(history to t | D) t=1..6: 0 (0.0000), 0 (0.0000), 0 (0.0000), 0 (0.0000), 1/16 (0.0625), 1/16 (0.0625)
+   C4 M_t>0 for t=2..5: [False, True, True, True]  values(bits): ['0.000000', '1.000000', '0.022783', '1.000000']
+   SL: non-background states confined within distance 2 for t<=6 and non-zero at t=6: 0 of 16384
+S1                           c=0
+   TV(history to t | D) t=1..6: 45/512 (0.0879), 45/512 (0.0879), 45/512 (0.0879), 45/512 (0.0879), 45/512 (0.0879), 45/512 (0.0879)
+   C4 M_t>0 for t=2..5: [True, False, False, False]  values(bits): ['0.005575', '0.000000', '0.000000', '0.000000']
+   SL: non-background states confined within distance 2 for t<=6 and non-zero at t=6: 0 of 16384
+control lin alpha=3 (c=0)    c=0
+   TV(history to t | D) t=1..6: 0 (0.0000), 0 (0.0000), 0 (0.0000), 0 (0.0000), 0 (0.0000), 0 (0.0000)
+   C4 M_t>0 for t=2..5: [True, True, True, True]  values(bits): ['1.000000', '1.000000', '1.000000', '1.000000']
+   SL: non-background states confined within distance 2 for t<=6 and non-zero at t=6: 0 of 16384
