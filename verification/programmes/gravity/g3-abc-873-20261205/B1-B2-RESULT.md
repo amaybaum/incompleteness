@@ -1,6 +1,6 @@
 # G3-B unit 1: B1 in every class, B2 on C-Q2R (#873)
 
-**Status.** WIP / UNVERIFIED. Accepted at `9b69631d` (#1783 comment 7442686792), after independent reviews at `58879bcb`, `5c287379` and `493db2f6`. §4–§6 apply the owner decision recorded at #1783 comment 7443138984. Paper-only: source reading and derivation on paper [EA-here]. No computation, no Lean, no manuscript change, no premise adopted. Nothing here is established (§A.46 item 1).
+**Status.** WIP / UNVERIFIED. Accepted at `9b69631d` (#1783 comment 7442686792), after independent reviews at `58879bcb`, `5c287379` and `493db2f6` (REVISE) and at `b7b5366c` (ACCEPT WITH NITS). §4–§6 apply the owner decision recorded at #1783 comment 7443138984. Paper-only: source reading and derivation on paper [EA-here]. No computation, no Lean, no manuscript change, no premise adopted. Nothing here is established (§A.46 item 1).
 
 **Goal link (§A.47).** #873, G3-B: decides which geometric quantities OI defines natively in each class, and whether the C-Q2R candidate of G3-A yields G3-CF's local stress/flux map. It does not decide B3, a coupling law, G3-C or any observable.
 

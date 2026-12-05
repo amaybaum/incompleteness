@@ -12,61 +12,77 @@
 
 ## 1. Role and limits
 
-- **Scope.** The screen applies to C-EMG candidates only. Once frozen, it is an addition to K-TRIV for C-EMG (`CRITERIA-REV1.md` §5(b)).
+- **Scope.** The screen applies to C-EMG candidates only. It is a gate on physical status only, outside K-TRIV and outside 𝒬 (`CRITERIA-REV1.md` §1, §5(b)). It removes no element of 𝒬, changes no G3-A, G3-B or G3-C label and never discharges SEL, by exclusion or otherwise.
 - **What passing gives.** Passing is necessary before any physical-energy content is claimed for a C-EMG candidate. It is not sufficient.
-- **What passing does not give.** It does not discharge SEL, by exclusion or otherwise. It does not lift the C-EMG physical-status cap, which holds until SEL is discharged (`CRITERIA-REV1.md` §1). It is not evidence of correspondence: on C-EMG, E-g holds by construction (STAGE0 §5).
-- **What a failure does.** A screen failure changes no G3-A label. It records that the candidate's physical-energy content is not established.
+- **What passing does not give.** It does not lift the C-EMG physical-status cap, which holds until SEL is discharged (`CRITERIA-REV1.md` §1). It is not evidence of correspondence: on C-EMG, E-g holds by construction (STAGE0 §5).
+- **What a failure does.** It records that the candidate's physical-energy content is not established. Nothing else changes.
 
 ## 2. Definitions (fixed now)
 
-- **Defining data D_def(C).** Everything C's definition reads: the visible evolution's transition data and eigenphases, `a_*`, any lift or branch, and any premise named for C. The result lists it before any test.
-- **Declared composite.** A visible system split into two parts V₁, V₂, each a region of the partition, coupled by the native dynamics of (S, φ). Alternatively, the visible system V together with an independently specified probe P that has its own native evolution. The composite and its preparation class 𝒫 are fixed before the test.
+- **Declared composite.** A family, indexed by the torus side L, of visible systems split into two parts V₁, V₂, each a region of the partition, coupled by the native dynamics of (S, φ), with |∂V₁| (crossing unoriented edges, with multiplicity) growing more slowly than |V₁|. Alternatively, the visible system V together with an independently specified probe P that has its own native evolution, coupled to V. The family, the preparation class 𝒫 and the evaluation interval [0, T] (T may range over a stated set) are fixed before the test.
 - **Restriction rule.** C must be defined on each part by the same rule, from that part's data only. If no such rule exists without a premise, the tests below are UNTESTABLE, with the premise named.
+- **Defining data D_def(C|V₁).** The configuration variables, with their times, within the range of C's definition on V₁ at the evaluation times, together with every non-configuration datum that definition reads: transition data and eigenphases, `a_*`, any lift or branch, and any premise named for C. The result lists it before any test.
+- **Bound.** A constant c independent of the state, of L and of T. All bounds below are c·|∂V₁|.
+- **Non-vacuity (NV).** For every constant c′, 𝒫 contains preparations, at some L and T, with |ΔC(V₁)| > c′·|∂V₁| over [0, T]. NV is fixed with the composite and checked before the tests. Without it, PC-1 and PC-2 hold for any quantity whose part changes are bounded by the boundary, with the zero record function.
 
 ## 3. Tests
 
-- **PC-1, exchange balance.** For every preparation in 𝒫, over the coupled evolution, ΔC(V₁) + ΔC(V₂) is zero, up to a boundary term bounded by c·|∂V₁| with c independent of the state.
+- **PC-1, exchange balance.** For every preparation in 𝒫 and every T, |ΔC(V₁) + ΔC(V₂)| ≤ c·|∂V₁| over [0, T].
   - The balance must be derived from the dynamics: an identity or a theorem about the coupled evolution.
   - Conservation of the total C(V) because C(V) is a function of the visible evolution U_V does not count: any such function commutes with U_V.
-- **PC-2, independent record.** There is a record procedure R, specified before the test, whose records read only data outside D_def(C), such as the other part's or the probe's configurations. Its records determine ΔC(V₁) on 𝒫, in the sense ker R ⊆ ker ΔC(V₁) (GR-PROJECTION, "Common structure").
-- **PC-3, non-circularity audit.** The derivations used in PC-1 and PC-2 do not use:
+- **PC-2, independent record.** There is a record procedure R, specified before the test, that reads only variables outside D_def(C|V₁): the probe's own variables, or V₂'s variables beyond the range of C on V₁, at stated times, which may be later than T. R determines ΔC(V₁) up to the bound: there is a function g of R's records with |ΔC(V₁) − g(R)| ≤ c·|∂V₁| on 𝒫. With c = 0 this is ker R ⊆ ker ΔC(V₁) (GR-PROJECTION, "Common structure").
+- **PC-3, non-circularity audit.** The derivations used in NV, PC-1 and PC-2 do not use:
   - C's agreement with `a_*` Ω_eff;
   - E-g;
-  - any premise adopted to define C.
+  - any premise adopted to define C, on V or on its parts.
 
-  The result lists every input of both derivations and checks each against this list.
+  The result lists every input of these derivations and checks each against this list.
 
 ## 4. Decision rule (first match, per candidate)
 
-1. **VOID:** a control of §5 fails. No candidate verdict is issued.
+1. **VOID:** a control of §5 fails its required outcome. No candidate verdict is issued.
 2. **UNTESTABLE-PC:** a test needs a premise or a PLAN §3 item. The premise or item is named. This does not count as a pass.
-3. **FAIL-PC:** PC-1, PC-2 or PC-3 fails. The failing test is named.
-4. **PASS-PC:** all three pass.
+3. **FAIL-PC:** NV, PC-1, PC-2 or PC-3 fails. Every failing test is named.
+4. **PASS-PC:** NV and all three tests pass.
 5. **OPEN:** undecided on paper. Anything needing enumeration stops and goes to the owner (PLAN §6).
 
-A verdict is stated for the declared composite and 𝒫 only. It carries the C-EMG cap and SEL's status.
+A verdict is stated for the declared composite, 𝒫 and the interval set only. It carries the C-EMG cap and SEL's status. A control result evaluates NV, PC-1, PC-2 and PC-3 each, not only the first that fails.
 
 ## 5. Controls (fixed now, run before any candidate)
 
-| Control | Object | Required outcome | Expected reason |
+| Control | Object | Required outcome | Derivation the control result must contain |
 | --- | --- | --- | --- |
-| K-BC (negative) | C_bc = `a_*` Ω_eff under any lift, and any function of it | Not PASS-PC (FAIL-PC or UNTESTABLE-PC) | PC-1: its total is conserved because it is a function of U_V. Its parts' values need a lift and a locality-selected branch, P-LIFT and P-LOCBR (`A2v-A3-RESULT.md` §1). PC-2: its only records are the transition data in D_def |
-| K-ORB (negative) | A cycle period or orbit indicator of the visible evolution | Not PASS-PC | Conservation by construction; no restriction rule to parts; no exchange |
-| K-POS (positive, synthetic, outside C-EMG) | The Q2R bond total on a torus split by a cut into V₁ and V₂, with its configuration-defined density | PASS-PC | PC-1 by the identity of NE:53-55: ΔE(V₁) = −flux across the cut = −ΔE(V₂), up to at most 2 per crossing edge. PC-2 by V₂'s configuration records. PC-3: no eigenphase, `a_*` or E-g enters |
+| K-BC (negative) | C_bc = `a_*` Ω_eff under any lift, and any function of it, with no premise granted | Not PASS-PC (UNTESTABLE-PC or FAIL-PC) | Either that the restriction rule needs P-LIFT and P-LOCBR (`A2v-A3-RESULT.md` §1), so the parts' values are undefined without a premise, or the derivation of the test it fails |
+| K-BC′ (negative) | C_bc as in K-BC, with P-LIFT and P-LOCBR granted to define its parts | FAIL-PC, with PC-3 failing | That every derivation of PC-1 for C_bc evaluates C_bc on the parts, so uses the granted premises (PC-3, third item). Separately, PC-2's outcome: whether any R outside D_def(C_bc\|V₁), whose non-configuration part is V₁'s transition data and eigenphases, determines ΔC_bc(V₁) up to the bound. The control result derives this outcome or records it as open |
+| K-ORB (negative) | A cycle period or orbit indicator of the visible evolution | Not PASS-PC (UNTESTABLE-PC or FAIL-PC) | Either that no rule defines it on each part from that part's data without a premise, or the derivation of the test it fails |
+| K-NV (negative) | C(V_k) = λ·\|V_k\| for a fixed λ ≠ 0, on any composite | FAIL-PC, with NV failing | ΔC(V₁) = 0 for every preparation, so NV fails; PC-1, PC-2 (g = 0) and PC-3 then hold, which shows NV is what excludes it |
+| K-MAG (negative, synthetic, outside C-EMG) | Q2R current-slice magnetization M(V_k) = Σ_{i∈V_k} b_i on the half-torus family | FAIL-PC, with PC-1 failing and NV holding | The preparation a ≡ +1, b ≡ −1: S_i(b) = −2d ≠ 0, so f ≡ 1, w = a and one step gives b′ ≡ +1. Then ΔM(V₁) = 2\|V₁\| and ΔM(V₁) + ΔM(V₂) = 2N, both unbounded relative to \|∂V₁\| along the family |
+| K-POS (positive, synthetic, outside C-EMG) | Q2R bond-based regional total E_B(V_k) = −Σ over unoriented edges with both endpoints in V_k of (a_i b_j + a_j b_i), on a torus family split by a cut | PASS-PC, with c = 4 | PC-1: E is conserved (NE:53) and E = E_B(V₁) + E_B(V₂) + X, where X sums the crossing-edge terms, each of absolute value at most 2 (NE:55). Hence \|ΔE_B(V₁) + ΔE_B(V₂)\| = \|X(T) − X(0)\| ≤ 4 per crossing edge, for every T. PC-2: R reads V₂'s configuration at 0 and T, outside D_def(E_B\|V₁) = {(a_i, b_i): i ∈ V₁} at 0 and T, and g = −ΔE_B(V₂) meets the same bound. NV: a preparation family on which \|ΔE_B(V₁)\|/\|∂V₁\| is unbounded, derived. PC-3: the inputs are NE:53 and NE:55 only; no eigenphase, `a_*`, E-g or premise enters |
 
-K-POS shows that the screen can be passed. It is a control of the screen's logic, not a C-EMG candidate. It confers nothing on Q2R, which stays a comparative model failing E-g. If K-BC or K-ORB passes, or K-POS fails, the screen is defective and stays unfrozen.
+**Discrimination.** Each condition has a control it must fail and that the others do not fail first:
+
+| Condition | Control that must fail it | Its other conditions |
+| --- | --- | --- |
+| NV | K-NV | PC-1, PC-2, PC-3 hold |
+| PC-1 | K-MAG | NV, PC-3 hold |
+| PC-3 | K-BC′ | Its NV and PC-1 status is recorded by the control result |
+| PC-2 | K-BC′, where its result derives the PC-2 failure | Otherwise no control isolates PC-2 (see below) |
+
+K-POS passes all four. Among quantities defined from configuration variables alone by a part-local rule, PC-1 with g = −ΔC(V₂) implies PC-2; PC-2 can therefore fail only for a quantity whose parts read non-configuration data, which is K-BC′'s case. If the control result neither derives K-BC′'s PC-2 failure nor exhibits another control that holds NV, PC-1 and PC-3 and fails PC-2, PC-2 is recorded as not shown to discriminate, and the owner decides whether to keep it before the freeze.
+
+K-POS and K-MAG are controls of the screen's logic, not C-EMG candidates. They confer nothing on Q2R, which stays a comparative model failing E-g. If a negative control passes, or K-POS fails, including for want of a derived NV family, the screen is defective and stays unfrozen.
 
 ## 6. Freeze and order
 
 - The tests, definitions, decision rule and controls are fixed by this record once the owner approves its freeze. They are not revised after any candidate is examined (STAGE0 §6).
-- Before freezing, the controls are re-derived on paper in a separate result and independently reviewed.
-- Candidates are examined only after the freeze. Each candidate's composite and preparation class are declared before its tests.
+- Before freezing, the controls are derived on paper in a separate result and independently reviewed.
+- Candidates are examined only after the freeze. Each candidate's composite family, preparation class, interval set and NV derivation are declared before its tests.
 
 ## 7. Invariant → checkpoint (§A.41)
 
 | Property asserted | Checkpoint |
 | --- | --- |
 | Fixed before any candidate | The freeze commit precedes every candidate record; checked by review |
-| Controls behave as required | Control result, reviewed before the freeze |
-| D_def and the input lists are complete | Listed in each candidate result; checked by review |
-| No SEL discharge, cap lift or label change through the screen | Review of each candidate result against §1 |
+| Controls behave as required, and each condition discriminates | Control result, reviewed before the freeze |
+| D_def(C\|V₁), the NV declaration and the input lists are complete | Listed in each candidate result; checked by review |
+| No SEL discharge, cap lift, 𝒬 change or label change through the screen | Review of each candidate result against §1 |
