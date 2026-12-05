@@ -7,9 +7,10 @@ the already excluded symmetry and collision classes." For #1597: "Investigate wh
 existence and stability first." For #1461: "Stable interacting structures", "Controlled information transfer between different paths", "Persistent changes in the state of another structure".
 
 **Goal link (§A.47).** #1597 needs a structure that persists before formation, launch or a clock can be studied; #1461 needs interacting structures before any gate; G3-B (#873, plan on #1783, item B3) takes stable structures from
-#1597 on `main` and asks whether a structure changes the rate of processes around it. The plan decides, for a fixed catalogue beside straight supplied wires, which contacts leave a structure and its surroundings independent, how
-the structure responds to single-entry perturbations, and whether fixed encounters give a bound pair, a transfer between paths or a persistent label change. For G3-B it records the bare-level null case already on `main` (no
-influence beyond distance 2 in the ternary sector) and adds the contact table. It decides no formation, motion, readable phase, universality, or relativistic or gravitational law.
+#1597 on `main` and asks whether a structure changes the rate of processes around it. Two parts of the question are settled on `main`: independence at distance ≥ 3 in the ternary sector (MQ2(b)), and independence at every distance
+between opposite space-time sublattices (UNIV-2 A1). The open part is same-sublattice contact at distance 1 or 2. The plan decides it for a fixed catalogue beside straight supplied wires, how the structure responds to single-entry
+perturbations, and whether fixed encounters give a bound pair, a transfer between paths or a persistent label change. For G3-B it records the bare-level null case on `main` (no influence beyond distance 2 in the ternary sector,
+none across sublattices) and adds the contact table. It decides no formation, motion, readable phase, universality, or relativistic or gravitational law.
 
 ## 0. Inputs
 
@@ -51,9 +52,9 @@ collision phase shifts).
 **S1. Existence and independence.**
 - *Settled on `main`, recorded only.* Existence on 𝓔0: K1 and K2 (and UNIV-1 S3's oscillator census). Independence at $r\ge3$ from 𝓔1 for every $S$ with ternary $\partial\Sigma$: MQ2(b) directly, wires included (Lemma 2.2 keeps a
   packet on its line). For G3-B: a ternary-confined structure has no bare-level effect on any ternary-confined process beyond distance 2.
-- *P0, parity split (proved in two lines in the result).* $y_{t+1}(r)$ reads $y_t$ at neighbours and $y_{t-1}(r)$, all with $|s|_1+\tau\equiv|r|_1+t+1 \pmod 2$, so the two space-time sublattices evolve independently. K1 and K2
-  each lie on one sublattice, and so does each wire (checked in the result). An opposite-sublattice placement is independent at every distance and can never interact. *Assumption watch:* independence obtained by parity excludes
-  every interaction S3 needs, so the open question is same-sublattice contact.
+- *P0, parity split, on `main` as UNIV-2 A1 [W, EC] (`univ-2-20261120/RESULT.md`, §4).* $y_{t+1}(r)$ reads $y_t$ at neighbours and $y_{t-1}(r)$, so the sets $\{(r,t): |r|_1+t \text{ even}\}$ and its complement evolve
+  independently. Write $\sigma=|r|_1+t \bmod 2$ for the sublattice of a nonzero value. K1, K2, each W1 wire (with its E1 packets) and each W2 wire lie on one sublattice; the result records each $\sigma$. Opposite-sublattice
+  placements are independent at every distance and never interact (settled). *Assumption watch:* independence by parity excludes every interaction S3 needs, so the open question is same-sublattice contact.
 - *Contact criterion C (from MQ1 and the RZ properties; stated, not new).* For closed $\Sigma$ and $D_e$ at distance 1 or 2 the joint step is the product iff (i) every exterior bridging site, with one neighbour in $\Sigma$ and one
   in $D_e$, reads current values $u,v$ with $|u+v|\le1$, and (ii) at distance 1, every site of $\Sigma$ adjacent to $D_e$ has $G(s_{\rm own}+s_{\rm other})=G(s_{\rm own})$, and symmetrically. The first violation makes the next
   slice differ (MQ1's converse). *Joint-period lemma JP:* if C holds through one joint period, it holds for all $t$.
@@ -61,9 +62,10 @@ collision phase shifts).
   $(x_0,1,1)$, $x_0\in\{0,1\}$: 6 placements. Same-sublattice joint orbits per placement: W1, $24/12$ joint orbits, 1 same-sublattice; W2, $16/4$, 2. K2 in the plane $z=0$, near edge parallel to $\ell$ at $y_0\in\{1,2\}$,
   $x_0\in\{0,1\}$: 4 placements; W1, $36/6$, 3 same-sublattice; W2, $24/12$, 1. Count at most $6+12+12+4=34$ tables of at most 12 ticks on the contact sites only. The result lists the reduced cases (the W1 half-period symmetry may
   merge some) before any tracing; above the hand budget HB1 = 40 tables, R3 is computation (§4).
-- *Controls.* K-ISO: isolated orbits reproduce the published words. K-SEP: MQ2(b) at UNIV-1 E4 separation 3. K-NEG: criterion C flags E4 at separation 2 ($t=3$) and the #1782 junction case (C on tick 2 for $\alpha$ started at tick
-  1), re-derived here. K-PAR: an opposite-sublattice placement is classed independent by P0 and by C. K-LIN: D1 admits no structure for the exact linear rule under OI-STRING §5.2's conditions ($d\ge2$, $\alpha$ a unit modulo every
-  prime factor of $q$, infinite lattice). Screen (not a control): every case is checked against the 𝒢-orbits of §3.
+- *Controls.* K-ISO: isolated orbits reproduce the published words. K-PAR: UNIV-1 E4 as published (W1, $\sigma=0$; W2 at $x=24$, $z=3$, previous slice on odd $y$, $\sigma=z \bmod 2=1$) is independent by P0 and is classed so by C.
+  K-SEP: the same geometry with the W2 wire shifted by one tick ($\sigma=0$), a same-sublattice pair at separation 3, is a product by MQ2(b) and is classed so by C. K-NEG: C flags E4 at separation 2 (W2 at $z=2$, $\sigma=0$;
+  failure at $t=3$) and the #1782 junction case (C on tick 2 for $\alpha$ started at tick 1), re-derived here. K-LIN: D1 admits no structure for the exact linear rule under OI-STRING §5.2's conditions ($d\ge2$, $\alpha$ a unit
+  modulo every prime factor of $q$, infinite lattice). Screen (not a control): every case is checked against the 𝒢-orbits of §3.
 - *Decision rule, per case and per $r\in\{1,2\}$.* INDEP$(r)$: C holds through a joint period (JP), all controls green. DEP$(r)$: the first violating tick, site and sum. OPEN$(r)$: undecided within HB1. Stage labels per $r$ and
   wire type: ALL-INDEP, ALL-DEP, MIXED (cases listed), OPEN. A failed control voids the stage.
 - *Productivity test (§A.31), fixed now.* The restatements above are coherence. A complete R3 table is better than coherence: it fixes which same-sublattice contacts a straight medium permits, beyond X1's junction. A partial table
@@ -75,24 +77,29 @@ collision phase shifts).
   decided by P0, two (a neighbour's current slice ±1) are traced. K2: 78 raw entries under an order-8 stabilizer; the result lists the classes before tracing.
 - *Outcomes.* SAME-ORBIT, OTHER (confined, different orbit), BREACH (a value outside $\{-1,0,1\}$ on $\partial\,\mathrm{cl}_2$ of the perturbed support, MQ3), NULL. Each case is traced at most 24 ticks; a case confined but not yet
   periodic by then is CONFINED-THROUGH-24, claimed for that window only. Hand budget HB2: 16 traced classes per structure.
-- *Controls.* K-SAME: K1's time-successor $(0,-1)$, presented as a perturbed input, is classed SAME-ORBIT. K-BREACH: $(2,0)$ at one site gives $-2$ at $t=1$, a breach by MQ1's converse, and is classed BREACH.
+- *Controls* (classifier controls, not Π1 cases). K-SAME: K1's time-successor $(0,-1)$, given as an input, is classed SAME-ORBIT. K-BREACH (alphabet check): $(2,0)$ at one site gives $-2$ at $t=1$ and is classed BREACH by MQ1's
+  converse. K-BREACH-T (a ternary input that breaches later; derived by hand for this plan and re-derived in the result): K1 at $0$ and at $(2,0,0)$, both $(1,0)$. The bridging site $(1,0,0)$ gets $y_2=G(-2)-0=-1$; then $y_3=1$ at
+  both ends; then $y_4(1,0,0)=G(2)-(-1)=2$, a breach at $t=4$. It must be classed BREACH at $t=4$, not earlier.
 - *Backgrounds.* Uniform $c\in[1,q-2]$: MQ1, recorded. Wires at distance 1–2: R3. A passing packet at distance ≥ 3: MQ2(b), recorded; at distance ≤ 2 it is I3. Random or thermal backgrounds: §4.
 - *Decision rule.* Π1-STABLE if no traced class BREACHes, Π1-FRAGILE with the first breaching class, OPEN beyond HB2.
 
-**S3 (#1461; entered only if R3 has an INDEP case and S2 a Π1-STABLE entry).** Hand budget HB3: 12 traces of at most 48 ticks. Packets move 1/3 site per tick (W1: 2 per 6 ticks; W2: 1 per 3). A packet starts with its centre at the
-odd site of $\{x_S-5,x_S-6\}$ (W1 centres are odd) and its residue (the difference from the bare wire) clears distance 3 beyond the structure by $T_{\rm exit}\le33$; a 12-tick read window ends by tick 45. The two offsets are the
-two same-sublattice orbit indices $k_0$ and $k_0+2$ of the structure at tick 0 ($S$ and $-S$ for K1).
-- *I1, bound pair.* K1 at the origin with a K1 partner at $(2,0,0)$ or $(1,1,0)$ in phase (bridging sum 2), or at $(1,0,0)$ with partner index 1 or 3: 4 traces. BOUND: the joint class stays confined (finite check, or through 48
-  ticks, labelled) and differs from the product at some tick. BREACH. Control: the anti-phase partner at $(2,0,0)$ has bridging sum 0 and is SEPARABLE by C.
-- *I2, transfer between paths.* UNIV-1 E4's wires: W1 along $e_1$ at $z=0$, W2 along $e_2$ at $x=24$, $z=3$, in E4's phases, or W2 shifted by one tick if P0 decouples the wires. Mediator K1 at $(24,0,1)$ or $(24,0,2)$, offsets
-  $k_0,k_0+2$: 4 traces, each entered only if R3 gives the mediator INDEP of both bare wires (quiescence, UNIV-2 R1). Input: one right-moving W1 packet, present or absent. TRANSFER: as UNIV-2 R2, R3 and R6: a W2 defect matching K0
-  on wire 2 at distance ≥ 5 from the column within the read window, wire 2 at its reference elsewhere, wire 1 restored past the column (packet template or bare background), mediator in a catalogue orbit, every site off the wires
-  and $\mathrm{cl}_2$ of the mediator blank at every tick, and no output without input. DISTURBANCE: an input-dependent confined change of wire 2 without these. BREACH, NONE. *Relation to held work.* PLANAR-TURN (#1515) covers
-  planar ternary gadgets at J1 and J2 corner junctions of W2 lines ending at the junction, $r\le2$; its H0 says nothing about non-planar geometries or W1. I2 is non-planar, has no line ending, uses W1 input and a recurrent
-  mediator, and is a fixed case list, not a search. NATIVE-UNIV NU4–NU6 (#1499) are provenance. If the owner places I2 inside a held class, it stops.
-- *I3, persistent label change.* K1 at $(x_S,1,0)$ or $(x_S,2,0)$ beside a W1 wire, offsets $k_0,k_0+2$: 4 traces, entered only where R3 gives INDEP for the starting label. CHANGE: by $T_{\rm exit}$ the residue is at distance ≥ 3
-  and the structure carries a K1 orbit label $L_b\ne L_a$ over $[T_{\rm exit},T_{\rm exit}+12]$. Persistence for all $t$ is claimed only if R3 gives INDEP for $L_b$ at that placement and the resulting relative phase (then JP);
-  otherwise only within the window. MQ4's erasure concerns records of a class's initial carrier, which is consistent with a label kept by an isolated class; the result states this.
+**S3 (#1461; entered only if R3 has an INDEP case and S2 a Π1-STABLE entry).** Hand budget HB3: 12 traces of at most 48 ticks. Packets move 1/3 site per tick (W1: 2 per 6 ticks; W2: 1 per 3). A W1 input packet starts at tick 0
+with its centre at the odd site of $\{x_S-5,x_S-6\}$, with $x_S=24$ throughout (centre 19), and reaches the structure's column by tick 15. A free packet's residue (the difference from the bare wire) clears distance 3 beyond the
+structure by $T_{\rm exit}\le33$; if it has not cleared by tick 33 the outcome is OPEN. The read window is $[T_{\rm exit},T_{\rm exit}+12]$, ending by tick 45. In I2 and I3 every placement and offset is on the common sublattice $\sigma=0$ of the wires and the input packet; in I1 the two structures share a sublattice ($\sigma=1$). The result checks this before tracing and replaces any case that is not.
+- *I1, bound pair.* K1 $(1,0)$ at the origin with a K1 partner at $(1,1,0)$ in phase (bridging sum 2), or at $(1,0,0)$ with partner orbit index 1 or 3: 3 traces. The in-phase partner at $(2,0,0)$ is K-BREACH-T and is not retraced.
+  BOUND: the joint class stays confined (finite check, or through 48 ticks, labelled) and differs from the product at some tick. BREACH. Control: the anti-phase partner at $(2,0,0)$ has bridging sum 0 and is SEPARABLE by C.
+- *I2, transfer between paths.* W1 along $e_1$ at $y=z=0$ ($\sigma=0$); W2 along $e_2$ at $x=24$, $z=3$, shifted by one tick from E4 so that $\sigma=0$ (the K-SEP pair). Mediator K1 at $(24,0,1)$ ($|m|_1=25$, so nonzero values at
+  odd ticks: offsets $(1,0)$ and $(-1,0)$) or at $(24,0,2)$ ($|m|_1=26$, even ticks: offsets $(0,-1)$ and $(0,1)$): 4 traces, each entered only if R3 gives the mediator INDEP of both bare wires (quiescence, UNIV-2 R1). Input: one
+  right-moving W1 packet, centre 19 at tick 0, present or absent. Timing: the packet reaches $x=24$ by tick 15; a W2 output must reach distance ≥ 5 from the column at 1/3 site per tick, so it must leave by about tick 30 to be read
+  in $[33,45]$. TRANSFER: as UNIV-2 R2, R3 and R6: a W2 defect matching K0 on wire 2 at distance ≥ 5 from the column in the read window, wire 2 at its reference elsewhere, wire 1 restored past the column (packet template or bare
+  background), mediator in a catalogue orbit, every site off the wires and $\mathrm{cl}_2$ of the mediator blank at every tick, and no output without input. DISTURBANCE: an input-dependent confined change of wire 2 without these.
+  BREACH, NONE. *Relation to held work.* PLANAR-TURN (#1515) covers planar ternary gadgets at J1 and J2 corner junctions of W2 lines ending at the junction, $r\le2$; its H0 says nothing about non-planar geometries or W1. I2 is
+  non-planar, has no line ending, uses W1 input and a recurrent mediator, and is a fixed case list, not a search. NATIVE-UNIV NU4–NU6 (#1499) are provenance. If the owner places I2 inside a held class, it stops.
+- *I3, persistent label change.* Beside the W1 wire with the packet above: K1 at $(24,1,0)$ (offsets $(1,0)$, $(-1,0)$) or $(24,2,0)$ (offsets $(0,-1)$, $(0,1)$): 4 traces, entered only where R3 gives INDEP for the starting state.
+  *Admissible labels.* On one sublattice the ternary states of a single site form two orbits only: 0 and the K1 orbit $\{(1,0),(0,-1),(-1,0),(0,1)\}$. A shift $k_0\to k_0+2$ stays in the K1 orbit and is not a change. $L_b$ is
+  therefore 0 (erasure) or a confined orbit of the same component whose support leaves the site (named by its isolated orbit). CHANGE: by $T_{\rm exit}$ the residue is at distance ≥ 3 and the structure carries $L_b\ne L_a$
+  throughout the read window. Persistence for all $t$ is claimed only if R3 (or, for $L_b=0$, the bare wire alone) gives independence for $L_b$ at that placement and relative phase (then JP); otherwise only within the window.
+  MQ4's erasure concerns records of a class's initial carrier, which is consistent with a label kept by an isolated class; the result states this.
 - *Controls.* No packet or no partner: product evolution. Distance 3: no effect (MQ2(b)). Oddness: negating the whole joint state, wires included, negates the outcome. Time reversal: running the final two slices backward
   reproduces the input (an arithmetic check only). BOUND, TRANSFER or CHANGE is accepted only after a second independent hand recomputation of every row from tick 0 over the full slices.
 
@@ -124,7 +131,7 @@ Stop and report to the owner at the first of:
 
 | Outcome | Would establish | Would not establish |
 |---|---|---|
-| R3 INDEP cases | A catalogue structure on a straight wire's sublattice that coexists with it at distance 1 or 2 for all time, with the contact condition | Native formation; that the wire is native (W1 needs a supplied unbounded line) |
+| R3 INDEP cases | A catalogue structure on a straight wire's own sublattice that coexists with it at distance 1 or 2 for all time, with the contact condition (opposite-sublattice coexistence is settled on `main`, UNIV-2 A1) | Native formation; that the wire is native (W1 needs a supplied unbounded line) |
 | R3 ALL-DEP | A same-sublattice contact obstruction for 𝒦 beside straight W1/W2 wires | Any obstruction outside 𝒦, these placements or these wires |
 | S2 Π1-STABLE / FRAGILE | Confinement under single-entry ternary perturbations | Stability to larger, non-ternary or thermal perturbations; any relaxation |
 | I1 BOUND | A confined interacting composite of two K1 components | Motion or scattering of composites |
