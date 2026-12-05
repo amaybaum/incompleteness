@@ -1,0 +1,43 @@
+{
+ "T1_unclassified": [
+  "arm N, t_R=1 layouts (5)",
+  "arm N, n=7, Sigma=4",
+  "arm L, n=8 (T1 layouts)",
+  "arm N, |R|=1 layouts"
+ ],
+ "T1_variant": "Incomplete",
+ "not_counted": [
+  {
+   "id": "arm N, n=7, Sigma=4",
+   "placement": "R-B",
+   "preparations": "point masses (supplied)",
+   "procedure": "classA"
+  },
+  {
+   "id": "arm N, n=7, Sigma=4",
+   "placement": "R-B",
+   "preparations": "point masses (supplied)",
+   "procedure": "envelope"
+  },
+  {
+   "id": "arm N, n=7, Sigma=4",
+   "placement": "unclassified (C2 incomplete)",
+   "preparations": "P2",
+   "procedure": "envelope"
+  }
+ ],
+ "routes_judged_in_limiting_form": [
+  "Hardy",
+  "Masanes-Mueller"
+ ],
+ "routes_supporting_positive": {
+  "CDP": false,
+  "Hardy": false,
+  "Masanes-Mueller": false
+ },
+ "schema": "r-sel-outcome/1",
+ "unlabelled": "Incomplete (no D1 derivation removes T1; no fragment without T1 classified)",
+ "unlabelled_unclassified": [
+  "any layout without T1"
+ ]
+}
