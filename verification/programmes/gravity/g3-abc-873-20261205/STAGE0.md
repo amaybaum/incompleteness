@@ -13,7 +13,7 @@ Paths are under `verification/` unless they start with `papers/`.
 ## 1. Sources checked
 
 - Every record cited in PLAN §1.1 exists on `main` at the base.
-- Open pull requests on energy, conservation, geometry, clocks, structure formation, thermodynamic work, nonlinear rules, Ω_eff, vacuum energy and relativity. That is #1410, #1523, #1549, #1768, #1770, #1772–#1774, #1776–#1778 and #1780–#1782.
+- Open pull requests on energy, conservation, geometry, clocks, structure formation, thermodynamic work, nonlinear rules, Ω_eff, vacuum energy and relativity. That is #1410, #1489, #1499, #1515, #1523, #1549, #1768, #1770, #1772–#1774, #1776–#1778 and #1780–#1782.
 - Issues #873, #1245, #914, #1169, #1597, #1461 and #1112: bodies and recent comments.
 
 ## 2. Disposition of each sub-question
@@ -21,8 +21,8 @@ Paths are under `verification/` unless they start with `papers/`.
 | Sub-question | Overlap found | Status | Disposition |
 | --- | --- | --- | --- |
 | A1(i) fundamental | None | — | KEEP |
-| A1(ii) measured | Q2R-ENERGY-TRANSFER (#1709, Codex): "STOPPED AT SOURCE ADMISSION"; physical energy identification open | On `main`: `programmes/substratum/q2r-energy-transfer-1049-20261201/RESULT.md:3`, `:23`, `:29` | CITE. Added to the plan's starting point (§4) |
-|  | #1781 and #1778 (#1112, Codex): work in an annealer register; ideal thermal reset | Reviewed, open, **not on `main`**; queued for preservation (#1774 → #1778) | DEPENDS. A1(ii) uses only records on `main`. Where its answer needs these results, it stops and records the dependency (PLAN §8) |
+| A1(ii) measured | Q2R-ENERGY-TRANSFER (#1709): "STOPPED AT SOURCE ADMISSION"; physical energy identification open | On `main`: `programmes/substratum/q2r-energy-transfer-1049-20261201/RESULT.md:3`, `:23`, `:29` | CITE. Added to the plan's starting point (§4) |
+|  | #1781 and #1778 (#1112): work in an annealer register; ideal thermal reset | Reviewed, open, **not on `main`**; queued for preservation (#1774 → #1778) | DEPENDS. A1(ii) uses only records on `main`. Where its answer needs these results, it stops and records the dependency (PLAN §8) |
 | A1(iii) conserved | #1768 (reassessment, ROUTE-B.md) discusses uses of conservation | Writer's assessment, open, not for merge | KEEP. Not a result |
 | A1(iv) zero point | #1778's sentence on an offset added equally to all logical states cancelling at switch-off | Model-level, not on `main` | KEEP. K-C2 already covers the transition-data statement |
 | A2(i) phase structure | Q2R-ENERGY-TRANSFER: phase or complex-structure selection "Unevaluated" | On `main` (`RESULT.md:27`) | KEEP |
@@ -31,29 +31,41 @@ Paths are under `verification/` unless they start with `papers/`.
 | A2(iv) Q2R beyond the count | NL-ENERGY (in PLAN §1.1); Q2R-ENERGY-TRANSFER | On `main` | CITE both. E-g remains the open gap |
 | A2(v) interface energy | None | — | KEEP |
 | A3 | None | — | KEEP |
-| B1 native geometry | #1772 (#1597, Codex): moving laboratory, timelike line and common cone | Reviewed, open, not on `main` | KEEP. #1772 is cited only once it lands |
+| B1 native geometry | #1772 (#1597): moving laboratory, timelike line and common cone | Reviewed, open, not on `main` | KEEP. #1772 is cited only once it lands. B1 asks how a candidate energy enters the causal cone and clock rate, which is G3's question; #1772 asks what a moving laboratory can read, without an energy |
 | B2 stress and flux | None | — | KEEP |
 | B3 rates and propagation | GR-PROJECTION (#1602): "The first unsupported GR link in this comparison is a calibrated assignment from the native state to the lapse" | On `main`: `audits/foundations/gr-projection-1602-20261202/RESULT.md:5`, `:51` | CITE. Added to the starting point (§4). It states B3's target from the GR side |
-|  | UNIV-1 and MEAS-Q: signals on pre-laid lines at speed 1/3; period-4 and period-6 objects; verified blocks non-interacting | On `main`: `programmes/oi-qm/reconstruction/univ-1-20261119/RESULT.md:76-78`; `meas-q-20261120/RESULT.md:329-333` | CITE as available C-RND structures |
-|  | #1782 (#1597, Codex): prelaunch cycle fails within ticks 0–8; launch, motion and phase readback unreached. #1776, #1780 (Codex). #1523, #1549 (NU9, unreviewed) | Open, not on `main` | DEPENDS. B3 on C-RND needs a structure whose rate can be read. That is Codex's (#1597), and B3 waits for it on `main` |
+|  | UNIV-1: signals on pre-laid lines at speed 1/3, period-4 memory, every verified block non-interacting. MEAS-Q: the weight-1 delivery's two branches have periods 4 and 6, and its record is erased at t = 12, so these are a measurement transient, not standing objects. Both are obtained on ℤ³ at q = 2^16 on a uniform background | On `main`: `programmes/oi-qm/reconstruction/univ-1-20261119/RESULT.md:76-82`; `meas-q-20261120/RESULT.md:329-337` | CITE, for the class they were obtained in. Use on C-RND's tori needs that class to contain them |
+|  | #1782 (#1597): prelaunch cycle fails within ticks 0–8; launch, motion and phase readback unreached. #1776, #1780. #1523, #1549 (NU9, unreviewed) | Open, not on `main` | DEPENDS. B3 on C-RND needs a structure whose rate can be read. That is #1597's question, and B3 waits for its result on `main` |
+|  | #1773 (#1461, nonlinear feasibility for the fixed native rule); #1410 (rounded rule, neighbouring response); #1489, #1499, #1515 (NATIVE-UNIV structures on the rounded rule) | Open, not on `main` | No overlap: none states a conserved quantity, a balance law or a rate assignment. A2(ii), A2(iii) and B3 do not depend on them |
+|  | #1774, #1777 | Open, not on `main` | No overlap with any sub-question |
 | C1 | #1770 (lensing and Mannheim plan) | Open plan; lensing out of scope and blocked | KEEP |
 
 No sub-question is answered on `main` in full, so none is removed. None is owned elsewhere as active work.
 
 ## 3. Q-P3
 
-Q-P3 asks whether the rounded rule carries a real additive conserved E: the (E), (X) and (M) outcomes of the G3-HCOUNT note. The lane is planning only, with no writer and no work.
+Q-P3 asks whether the rounded rule carries a real additive conserved E (#873 c.7123396974). Its outcomes are (E) an explicit conserved additive real energy, with proof; (X) a non-existence theorem for a stated class; (M) a precisely named missing native mechanism. The lane is planning only, with no writer and no work.
 
-- **Primary question.** A2(iii) asks it on C-RND under PLAN §4.1's criteria and labels, which are stricter than Q-P3's (uniqueness, correspondence and K-TRIV). A2(iii)'s G3-A label on C-RND is recorded on #873 as the answer to that question.
+- **Primary question.** A2(iii) asks it on C-RND under PLAN §4.1's criteria and labels, which are stricter than Q-P3's (uniqueness, correspondence and K-TRIV). A2(iii)'s label is translated into Q-P3's outcomes by the fixed map below and recorded on #873 as Q-P3's answer **on C-RND only**.
+
+  | A2(iii) label on C-RND | Q-P3 outcome |
+  | --- | --- |
+  | NATIVE-E, or PARTIAL-E, whose candidate is exactly conserved on the torus and exactly additive (boundary terms of E-c and E-e equal to zero) | (E) |
+  | NATIVE-E or PARTIAL-E whose candidate needs a nonzero boundary term | None. Q-P3 stays open; the candidate is reported with its boundary terms |
+  | NONE-IN-CLASS | (X) for C-RND, for the quantities E-a to E-e describe: native, real, nontrivial, with a local density and current. A conserved additive quantity is covered once A2(iii) shows that it has a local current. Otherwise the (X) is stated for the narrower class |
+  | NEEDS-PREMISE or NEEDS-IMPORT | (M), naming the premise or the §3 item |
+  | OPEN | None. Q-P3 stays open |
+
+- **Class.** C-RND is the rounded rule on the tori the G3-W1 classes use (`programmes/gravity/drafts/g3-w1-20261120/`). Q-P3's class is ℤ³ and its checkerboard-compatible periodic quotients. A2(iii)'s answer covers Q-P3 only on C-RND, and Q-P3 stays open on ℤ³ and on every other quotient. Q-P3 also requires a class strictly larger than those already excluded or reduced (G3-W1's 47 classes and G3-HCOUNT §2.2). The G3-HCOUNT record (`NOTE.md` at `95a02691`) is not on `main`, so that comparison cannot be checked from `main` (§A.42 item 8). A2(iii) states its candidate class explicitly and compares it with G3-W1's classes on `main`. It makes no claim about G3-HCOUNT §2.2.
 - **What A2(iii) does not take over.** Q-P3's secondary question, whether a weaker object suffices for GR:58's counting step, is not a G3-A question. It stays with the Q-P3 lane, unexecuted.
-- **Downstream consumers.** GRAV-PHYS's conditional labels that depend on Q-P3 (`programmes/gravity/grav-phys-873-20261130/CHECKPOINT-S4.md:84-116`) are noted as consumers of A2(iii)'s label. They are not re-evaluated here.
+- **Downstream consumers.** GRAV-PHYS's labels that depend on Q-P3 are noted as consumers of the translated outcome. They are listed in `programmes/gravity/grav-phys-873-20261130/VERDICT-S5.md:50-60`; the conditional labels are at `CHECKPOINT-S4.md:84-122`, including R4.2. They are not re-evaluated here.
 
 ## 4. Additions to the starting point
 
 These records on `main` are added to PLAN §1.1's inputs for the stages, with the same use rules:
 - **A1(ii) and A2(iv):** Q2R-ENERGY-TRANSFER, `programmes/substratum/q2r-energy-transfer-1049-20261201/RESULT.md:3`, `:23`, `:29`. Q2R's conservation and local balance stand at their mathematical scope. Physical energy identification and measurement sourcing are open, with sourcing NOT PASSED.
 - **B1 and B3:** GR-PROJECTION, `audits/foundations/gr-projection-1602-20261202/RESULT.md:51`. The first unsupported link is a calibrated assignment from the native state to the lapse.
-- **B3:** UNIV-1 `RESULT.md:76-78` and MEAS-Q `RESULT.md:329-333`, the C-RND structures that are verified and on `main`.
+- **B3:** UNIV-1 `RESULT.md:76-82` and MEAS-Q `RESULT.md:329-337`, structures verified on ℤ³ at q = 2^16 and on `main`. MEAS-Q's periods are the delivery's branch periods, a transient.
 
 ## 5. Criterion parameters fixed before G3-A
 
@@ -61,14 +73,16 @@ These records on `main` are added to PLAN §1.1's inputs for the stages, with th
   - SM:292–296's mod-q E, Q_B and P_C are not real (K-TRIV) and are not admitted as charges.
   - In C-Q2R, NL-ENERGY's degree-≤2 result admits no second charge.
 
-  Any further independent quantity found that meets E-a to E-e is the generalized-Gibbs ambiguity: E-f fails, and the candidate is at best PARTIAL-E. Adding a charge needs an owner decision before the stage that uses it.
-- **E-g, state set and small parameters.**
-  - **The state set S_g.** Pairs of states of the class (preparations, for C-EMG) that satisfy all three conditions:
-    - they vary slowly on the lattice scale, with gradient parameter η = (lattice spacing)/(variation length);
-    - in C-LIN, C-RND and C-Q2R, they cross no alphabet boundary (the T4d condition, `programmes/gravity/energy-inv-873-20261130/PLAN.md:77`);
-    - their visible eigenphase differences per update step satisfy |Δθ| ≤ π/4.
-  - **The comparison.** Differences of the candidate agree with differences of `a_* Ω_eff` read from those eigenphases to leading order in η and in δ = |Δθ|/π, with one universal `a_*`.
-  - **Branch independence.** The bound π/4 is well below π, so the eigenphase differences are branch-independent and no branch of log U_φ enters (PLAN §3 item 9).
+  Any further independent quantity found that meets E-a to E-e is the generalized-Gibbs ambiguity: E-f fails, and the candidate is at best PARTIAL-E. A charge can be added only by an owner decision made before G3-A starts.
+- **E-g, the state-to-eigenphase map.** In C-LIN, C-RND and C-Q2R, the evolution on a finite torus is a permutation of configurations. A configuration is not an eigenstate. It spreads over the eigenphases 2πk/p of its cycle of period p, so a configuration has no eigenphase of its own. The only map the class itself supplies is through the eigenvectors of U_φ. On each cycle of period p these are the cycle's Fourier modes, with eigenphases 2πk/p, k = 0, …, p − 1. A candidate is evaluated on an eigenvector by its expectation value. Any other map would be a new premise, and a stage that needs one stops with NEEDS-PREMISE. The stages apply to this map the fact recorded at GR:84-86: a conserved classical function is constant on each cycle (K-A3).
+- **E-g, the state set S_g.** On a torus of side L, S_g(L, η, δ) is the set of pairs of eigenvectors of U_φ satisfying:
+  - their eigenphase difference, taken as its principal representative, has |Δθ| ≤ π/4, and δ = |Δθ|/π;
+  - in C-LIN and C-RND, every configuration in their support crosses no alphabet boundary (the T4d condition, `programmes/gravity/energy-inv-873-20261130/PLAN.md:77`), and varies slowly: η is the largest difference between neighbouring site values over the support, divided by q/2.
+
+  In C-Q2R the spins are ±1. Neither the alphabet condition nor η applies there, and S_g(L, δ) is defined by the first condition alone.
+- **E-g, the comparison.** E-g holds when one constant `a_*` > 0, the same for every state pair and every torus, satisfies ΔE = `a_*` Δθ (1 + ε) on S_g, where the supremum of |ε| over S_g tends to 0 as L → ∞, η → 0 and δ → 0 jointly. Joint means along every sequence in which all three tend to their limits; no order of limits is chosen. The error is relative. The tori are the class's own: C-LIN and C-RND at the fixed q of PLAN §2, and C-Q2R at the sides NL-ENERGY admits. A class that admits no unbounded sequence of sides has no limit, and E-g leads to NEEDS-PREMISE there (PLAN §4.1). `a_*` is not fitted to a candidate: its existence is part of what E-g asserts.
+- **E-g, branch independence.** Any bound below π makes the principal representative of an eigenphase difference modulo 2π unique, so no branch of log U_φ is chosen (PLAN §3 item 9). The bound π/4 only delimits S_g. It does not exclude that the relevant difference is Δθ + 2πk. That is excluded by the limit δ → 0, along pairs whose differences tend to 0, and it is this limit that makes the comparison branch-free.
+- **E-g on C-EMG.** In A2(v) the candidate is `a_*` Ω_eff itself, so E-g holds there by construction and does not discriminate, as T4a and T4c did not in ENERGY-INV. A2(v)'s label rests on E-a to E-f, and a pass of E-g there is not evidence of correspondence. η is not defined for C-EMG preparations, and E-g is not applied in C-EMG elsewhere.
 - **Classes per sub-question.**
 
   | Sub-question | Classes |
@@ -79,22 +93,26 @@ These records on `main` are added to PLAN §1.1's inputs for the stages, with th
   | A2(iii) | C-RND |
   | A2(iv) | C-Q2R |
   | A2(v) | C-EMG |
-  | A3 | C-LIN, C-RND |
-  | B1–B3 | As PLAN §5 states, with B3 on C-RND waiting for Codex's #1597 on `main` |
+  | A3 | C-LIN, C-RND. AW-EI-1's exits are exits from class P, the integer rules of ENERGY-INV, so C-Q2R's spin rule is not in their scope |
+  | B1–B3 | As PLAN §5 states, with B3 on C-RND waiting for #1597's result on `main` |
   | C1 | The classes where G3-B reaches label 4 or 5 |
 
 ## 6. Independence commitment (owner safeguard)
 
-The owner's safeguards for G3-A are uniqueness, physical correspondence and independence (2026-12-05, session): "Do not choose the energy definition because it produces the desired gravitational behaviour or eliminates vacuum energy." Under the plan as accepted:
-- E-a to E-g, K-TRIV and the parameters of §5 are fixed here, before G3-A.
-- G3-A's label in each class is recorded and reviewed before G3-B starts.
-- No G3-B or G3-C outcome reopens, revises or selects among G3-A's criteria, candidates or labels.
+The owner's safeguards for G3-A are uniqueness, physical correspondence and independence. Owner `amaybaum`, WP-2 writer session, 2026-12-05T16:32:34Z:
 
-A change to any of them after G3-B begins needs an owner decision, and the change is stated with the outcome that prompted it. This adds no scope: it states the order the plan already fixes.
+> Independence: Do not choose the energy definition because it produces the desired gravitational behaviour or eliminates vacuum energy.
+
+Under the plan as accepted:
+- E-a to E-g, K-TRIV and the parameters of §5 are fixed by this stage. They are frozen from Stage 0's acceptance, before G3-A starts.
+- G3-A's label in each class is recorded and reviewed before G3-B starts.
+- No G3-A, G3-B or G3-C outcome reopens, revises or selects among the criteria, parameters, candidates or labels.
+
+A change to any of them after Stage 0's acceptance needs an owner decision. The decision is recorded together with the outcome that prompted it. This adds no scope: it states the order the plan already fixes.
 
 ## 7. Coordination source
 
-PLAN §1.3 quotes the owner's earlier proposed division. The coordination model in force is the one the owner adopted later, at #914 c.7441326199: Claude is lead writer for gravitational reconstruction, and Codex is lead writer for relativity, native structure formation and thermodynamics. §1.3's operative content is unchanged: the plan builds no structure or clock mechanism and uses Codex's results once they are on `main`. That comment is the source from this stage on.
+PLAN §1.3 quotes the owner's earlier proposed division. The coordination model in force is the owner's consolidation decision recorded at #914 c.7441426545, which supersedes c.7441326199. Claude is the writer for G3 and for #1597, #1461 and #1112. §1.3's operative content is unchanged: the plan builds no structure or clock mechanism of its own, and uses those tracks' results once they are on `main`.
 
 ## 8. Output: the confirmed list
 
@@ -103,7 +121,7 @@ PLAN §1.3 quotes the owner's earlier proposed division. The coordination model 
 | A1(i)–(iv) | Proceed; A1(ii) uses only `main` |
 | A2(i)–(v) | Proceed, with Q-P3's primary question taken over by A2(iii) |
 | A3 | Proceeds |
-| B1–B3 | Proceed after G3-A, per the plan's gate. B3 on C-RND depends on Codex's #1597 |
+| B1–B3 | Proceed after G3-A, per the plan's gate. B3 on C-RND depends on #1597's result on `main` |
 | C1 | Conditional, as planned |
 
 No premise is adopted. No forbidden input is used. No computation, and no change outside this directory.
