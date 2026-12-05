@@ -8,6 +8,8 @@
   line, the physical level, Q-T, Q-REC-2 and Proposition R are unchanged.
 - Revision 2: answers the delta check of `28757ff3` (R4): E-int-S's G-3 cell depends on the complement's law;
   G-3 stays CONTESTED, and Q-T under E-int is stated for finite carriers and for S-inf.
+- Revision 3: answers the independent review of revision 2: S-inf freshness is stated for the half-space
+  witness shown, and the ranking conventions for G-1, G-5 and G-3 are explained; no class or verdict changes.
 - Execution authorized by the owner's decision of 2026-11-30T14:48:35Z, confirmed at 14:55:26Z and recorded at
   #1059 c.7282171743 (`amaybaum`, 2026-11-30T14:56:28Z), quoted:
   "Approve execution under accepted plan 0680073b. The central objective remains identifying a physically
@@ -75,7 +77,7 @@ plan §2.3.
 | M1s strict stochastic stability | IND-UNLINKED: present | IND-UNLINKED: all (periphery) | IND-UNLINKED: all (periphery) | IND-UNLINKED: all (periphery) | IND-UNLINKED: full list incl. NC-Z (periphery) | IND-UNLINKED: O1 | IND-UNLINKED: weak |
 | M1g generic stochastic stability | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | **NOT-INDEPENDENT** (I-4) | IND-UNLINKED: O1 | IND-UNLINKED: weak |
 | M2 outside environment (E-ext) | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING |
-| M3 E-int-S (spatial complement) | LINKED only under H-cmp (circular): present at `∂R` | **LINKED**: boundary-localized (periphery) | law-dependent (not fresh on finite carriers; fresh under a Haar complement on S-inf): NOT-SELECTING | **LINKED**: additive | LINKED only under H-cmp (circular): state-independent displacement (core) | NOT-SELECTING | NOT-SELECTING |
+| M3 E-int-S (spatial complement) | LINKED only under H-cmp (circular): present at `∂R` | **LINKED**: boundary-localized (periphery) | law-dependent (not fresh on finite carriers; can be fresh under a Haar complement on S-inf, shown for a half-space): NOT-SELECTING | **LINKED**: additive | LINKED only under H-cmp (circular): state-independent displacement (core) | NOT-SELECTING | NOT-SELECTING |
 | M3 E-int-H (per-site hidden) | IND-UNLINKED: present | NOT-SELECTING | NOT-SELECTING | IND-UNLINKED: additive | IND-UNLINKED: state-independent (core) | NOT-SELECTING | NOT-SELECTING |
 | M4 unresolved degrees of freedom | IND-UNLINKED: present (description level) | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING | NOT-SELECTING |
 | M5 entropy increase | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT | NOT-INDEPENDENT |
@@ -104,8 +106,10 @@ plan §2.3.
   under a Haar complement it can hold: for `d = 1`, `q = 2`, `α = 1`, `R = {i ≤ 0}`, the influence on site 0
   at tick `t` is `u_1(t)`, which as a function of the tick-0 state contains `u_{1+t}(0)` with coefficient
   `α^t = 1` (a unique extremal path), while `R`'s past and the earlier influences depend only on tick-0 sites
-  `≤ t`; so under Haar the influence sequence is i.i.d. uniform and independent of `R`'s past. The same
-  extremal-site argument applies to a half-space in any `d`. E-int-S therefore selects no G-3 value
+  `≤ t`; so under Haar the influence sequence is i.i.d. uniform and independent of `R`'s past. For a half-space
+  in any `d` the same extremal-site argument is sketched, not proved; other `q` and `α` (`α^t` must be a unit
+  mod `q`), other regions `R`, and joint independence across all boundary sites are not shown. The witness
+  suffices for what follows. E-int-S therefore selects no G-3 value
   independently of the law: NOT-SELECTING. It fixes neither G-6 nor G-7.
   **Condition H-cmp (review R3).** The complement exerts an influence (G-1) and moves every state of the
   boundary sites (G-5) only if the law of `u_{R^c}` near `∂R` is not a point mass. That law is the unselected
@@ -139,13 +143,18 @@ plan §2.3.
 | G-6 | IND-UNLINKED (M1s, M1g) | — | PROVISIONAL |
 | G-7 | IND-UNLINKED (M1s, M1g) | — | PROVISIONAL (definitional) |
 
+The conventions differ because G-1 and G-5 hold under every complement law that is not a point mass, so their
+cells rank as IND-UNLINKED under H-cmp, while G-3's value differs between laws and carriers, so E-int-S selects
+no G-3 value. Under either convention G-3 is CONTESTED: ABSENT.
+
 G-1 to G-6 are load-bearing (§3: K-ZERO, K-SC, K-FRZ, K-MUL and K-RST, O2). The overall physical level is
 **ABSENT**. A5 itself has no stated physical support (posit review, #914 c.7279708462), so the G-4 level
 inherits that condition.
 
 **The physical finding.** The one candidate that is linked to the substratum's own rule, its own complement,
 supplies boundary-localized noise (G-2, a periphery value); its freshness depends on the complement's law
-(fresh under a Haar complement on S-inf; not fresh on finite carriers, BSM-1). The substratum does not supply
+(it can be fresh under a Haar complement on S-inf, shown for a half-space; not fresh on finite carriers,
+BSM-1). The substratum does not supply
 H-P4's noise to its own bulk. The features that make H-P4 select (decorrelation in space and
 time) have no independent physical motivation in the list.
 
@@ -491,7 +500,8 @@ both constrains H-P4 (T-FAIL settled; decided subclasses; NO-LIMIT controls) and
   at `d = 1`. Universality of P4 therefore turns on the noise satisfying no linear constraint, a property no
   listed motivation supplies.
 - **ELABORATING.** The substratum's own complement supplies only boundary-localized additive noise, whose
-  freshness depends on the complement's law (fresh under a Haar complement on S-inf; not fresh on finite
+  freshness depends on the complement's law (can be fresh under a Haar complement on S-inf, shown for a
+  half-space; not fresh on finite
   carriers, BSM-1) (§1, M3), so it cannot supply H-P4's bulk noise.
 - **POSITIVE.**
   - NC-D1 is UNIVERSAL at `q = 3`, and on `β < 1` at every `q` (Lemma D).
