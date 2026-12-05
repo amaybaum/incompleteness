@@ -65,7 +65,7 @@ commits.
 | --- | --- | --- |
 | Main pin `32322301`: SEL-DISC-1 (`selection-discriminator-20261113/ASSESSMENT.md`), `papers/Methodology.md` Part III, the native-apparatus assessment, and the Main, Substratum, StochasticInterface and RouteB sources the ingredient table cites | I1–I5 findings | Support on `main` at the pinned commit, an ancestor of `main`. |
 | Q-A (`qa-selection-20261116/INVENTORY-r1.md`) at `87eca8ca` | The question; the conditional IC₂ discriminator exists | Support on `main`: the commit is an ancestor of `main`. |
-| Foundational assessment r7 at `c6e85058` (branch `research/a1-foundations-1169-20261115`) | The question and candidate map; the remark that its broad "no discriminator" phrasing is qualified by Q-A | Provenance. The record states that its stop rests on the primary sources traced, not on r7; the remark describes r7's wording (r7 line 66) and no result of the record uses it. |
+| Foundational assessment r7 at `c6e85058` (branch `research/a1-foundations-1169-20261115`) | The question and candidate map; the remark that its broad "no discriminator" phrasing is qualified by Q-A | Provenance. The record states that its stop rests on the primary sources traced, not on r7; the remark describes r7's wording (`a1-foundations-20261115/assessment/FOUND-ASSESS-r7.md` line 66) and no result of the record uses it. |
 | #1169 c.6910962487 (authority), c.6891338304 (D-CQ) | Authority and context | Provenance. |
 | Review records c.6911340361 and c.6911429454 | Review verdicts | Provenance; the result is checkable from `main` without them. |
 

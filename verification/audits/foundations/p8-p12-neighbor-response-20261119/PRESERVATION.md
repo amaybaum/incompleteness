@@ -43,8 +43,8 @@ premise is adopted.
   gaps and the third-phase support contradiction, and asked that a later preservation review trace
   the P8 attribution under §§A.42 and A.46.
 - Preservation assessment, [#1410 c.7017201143][assess] (2026-11-19T17:46:02Z), the same blob and
-  SHA-256 as above. It found the P8 attribution off `main` at that time; that is now closed (trace
-  below).
+  SHA-256 as above. It found the P8 attribution off `main`; the trace below gives its support on
+  `main`.
 
 ## Verification status and remediation
 
@@ -62,7 +62,7 @@ commits.
 | --- | --- | --- |
 | `papers/SM.md` at `5809c6c7` (rounded update, L294) | The fixed rule | Support on `main` at the pinned commit, which is an ancestor of `main`. |
 | `p8-p12-rounded-cubic-20261119/RESULT.md` at `c7109d93`; `p8-p12-bridge-20261119/RESULT.md` at `1cf5374c` | Comparison questions | Provenance: the record derives its laws from the stated recurrence and law. Both commits are ancestors of `main`. |
-| `a1-p8-history-bridge-20261119/RESULT.md` at `62edb816`, L9–L29 | The P8 positivity condition is the one P8's bound uses | Support on `main`: `62edb816` is now an ancestor of `main`. The current file differs from that blob; the cited condition was found unchanged on #1400's preservation head by the assessment. |
+| `a1-p8-history-bridge-20261119/RESULT.md` at `62edb816`, L9–L29 | The P8 positivity condition is the one P8's bound uses | Support on `main`: `62edb816` is an ancestor of `main`. L9–L29 are identical at `62edb816` and on `main`; the file differs elsewhere. |
 | #1409, #1169 c.7011681058, #866 | Accountability, authority, physical sourcing | Provenance. |
 | #1410 review 5976825210 and c.7017201143 | Review record | Provenance; the result is checkable from `main` without them. |
 
