@@ -33,6 +33,40 @@ confers no protection, and "the framework needs this to be true" is never an arg
   revision preserves (these become its controls); deliver at least one independent prediction
   or postdiction beyond the problem it was built to fix; reject any variant that can be
   adjusted to fit any outcome.
+- **The substratum follows the most basic rules consistent with observation, and no more.**
+  Every posit of the substratum model — the posit ledger of `papers/Main.md`, including
+  the lattice and its coupling range, the form of the update and
+  the measure selection — is a hypothesis that may be false, not a fixed part of the framework.
+  A posit is kept only where observation forces it or a stated result needs it; it records why it
+  was chosen, and a weaker alternative is sought wherever one may exist. What counts as "most
+  basic" is fixed by a criterion stated in advance, never chosen once the outcome is known. A
+  posit added because the framework needs it, rather than because observation requires it, is
+  judged by the Layer-0 test above. (Adopted 2026-11-20 by owner decision, `amaybaum`.)
+- **Introduce, then challenge.** Do not prohibit the introduction of new scientific assumptions
+  merely because they lack an independent derivation. Introduce assumptions explicitly when they
+  enable meaningful theoretical progress, record which results depend on each, and subsequently
+  investigate their necessity, sufficiency, derivability and eliminability. Each introduced
+  assumption is a named hypothesis with a stated status, subject to the Layer-0 test above where it
+  alters the substratum. Never present an assumed result as an independently derived result.
+  A physical assumption begins from the physical property it describes, stated before its
+  mathematical representation, and carries a stated level of support at each of three levels:
+  mathematical (consistent and productive), physical (independently motivated, or with a
+  plausible mechanism) and empirical (supported by observation, including observed confirmation
+  of its distinctive predictions). Its ability to produce a desired result is not physical justification, an
+  independent prediction is not empirical confirmation, and mathematical consistency is not
+  physical justification. An assumption lacking physical justification may be investigated
+  provisionally, but is not presented as physically established. This
+  complements the rules above and replaces no other rule of this file; it governs research units
+  authorized after its adoption, and leaves existing authorizations and preregistrations unchanged.
+  (Adopted 2026-11-30 by owner decisions, `amaybaum`.)
+
+**OI's research target (a hypothesis, not a premise or a result).** OI tests whether quantum
+mechanics is the effective description an embedded observer obtains through finite measurements
+of a deeper dynamics that need not be quantum or finite, and whether that distinction explains
+how vacuum energy gravitates. The test is whether one independently specified substratum and
+observer interface derive what is actually measured, consistently across experiments.
+Representing quantum statistics is not deriving them; where a derivation fails, that is a
+finding, and quantum rules are not inserted to fill it. Status is stated in the papers.
 
 ---
 
@@ -428,7 +462,8 @@ revision record.
 - **Fix the root cause, not the label.**
 - **Claim IDs are identifiers, not ordinals** (e.g. appendix-a `G`-rows): never renumber
   successors, never reuse a retired ID, never annotate the gap. And a removed claim can hide in
-  a **count** — after any inventory change, grep the totals corpus-wide (§A.25).
+  a **count** — after any inventory change, grep the totals corpus-wide (§A.25). The one
+  exception is renaming or renumbering under an identifier migration (§A.48); no ID is ever reused.
 
 ---
 
@@ -495,8 +530,8 @@ pandoc papers/<NAME>.md -s --pdf-engine=xelatex \
 pandoc papers/<NAME>.md -s --pdf-engine=xelatex \
   --include-in-header=tools/unicode-fix.tex -o papers/<NAME>.pdf
 
-# Book (adds a table of contents):
-pandoc book/The-Incompleteness-of-Observation-FULL.md -s --toc --toc-depth=3 \
+# Book (populates the manuscript's Contents after the cover):
+pandoc book/The-Incompleteness-of-Observation-FULL.md -s --toc --metadata=toc:false \
   --pdf-engine=xelatex --include-in-header=tools/unicode-fix.tex \
   -o book/The-Incompleteness-of-Observation-FULL.tex   # and .pdf
 ```
@@ -562,8 +597,9 @@ The `.tex` outputs are unaffected (pandoc emits them without invoking LaTeX).
 - **§A.18 Guard the recency ratchet.** The newest thread is always the one in working memory;
   rebuild the assessment of what matters from the whole record, not from the latest marker.
 - **§A.19 Read the whole framework first.** Answers are distributed across companion papers;
-  before any negative or gap claim ("the framework is silent on / omits / contradicts X"), search
-  the full corpus — the answer is often already there.
+  before any negative, gap or novelty claim ("the framework is silent on / omits / contradicts
+  X"), wherever it is made, a research plan included, search the full corpus — the answer is
+  often already there.
 - **§A.21 A probe's sign can be an artifact.** Before trusting the direction of a numerical
   result, run an exactness or symmetry control that checks the modeled operation preserves what it
   provably must.
@@ -573,7 +609,10 @@ The `.tex` outputs are unaffected (pandoc emits them without invoking LaTeX).
 - **§A.28 Repo minimalism.** The repo is public and permanent; the burden of proof is on adding,
   not omitting. Before committing a file: it must be needed by a reader of the manuscripts or the
   code, be maintained, and not leak process. Process artifacts are cheap to add and expensive to
-  retire.
+  retire. The standard is symmetric for active material (§A.48): obsolete text, terminology or
+  structure is not kept merely because it exists. Removing a scientifically meaningful premise,
+  proof condition or dependency still requires evidence that the surviving claims remain valid;
+  evidence on `main` is removed only under §A.46 item 6.
 - **§A.40 Where verification runs; CI-first resource discipline.** Run bounded, deterministic
   smoke checks locally before a push: one tool self-test, the V3 verifier's self-test and corpus,
   `legacy_records_check.py`, cheap round controls, and Python compilation/static checks.
@@ -581,17 +620,16 @@ The `.tex` outputs are unaffected (pandoc emits them without invoking LaTeX).
   campaigns, large enumerations, full probe suites, Lean kernel/Mathlib builds and the release
   gate run in CI; shard independent cases with a matrix where useful. If a local task becomes
   heavy, stop and publish the partial state and proposed CI plan instead of running for hours.
-  The exact-head host runs dispatched on exactly `F` and `E` are the `check-run` attestations
-  a receipt records: verification evidence, not protocol validity, which remains
-  `tools/v3_verifier.py --verify-round Q` printing `VERDICT  HOLDS` (§A.39). A local run is
-  evidence for the executor and is never recorded as a `check-run` attestation. Any special
-  dispatch or launch still requires owner approval (§A.43).
-  **Keep local checkouts small.** Prefer repository APIs and reuse of an existing worktree,
-  sparse checkout or partial clone over repeated full clones and duplicate object stores.
-  Full-history gates and isolated, no-alternates recovery tests belong in CI with the complete
-  required objects; a shallow or shared-store test is not equivalent. Never delete unapproved
-  evidence to make room. RAM-backed scratch is disposable: preserve substantive work and review
-  evidence durably before it can be lost.
+  Exact-head `check-run` attestations are §A.39's; launch approval is §A.43 item 4's.
+  **Keep local checkouts small.** Prefer repository APIs and reuse of an existing worktree, sparse
+  checkout or partial clone over repeated full clones and duplicate object stores. Full-history
+  gates and isolated, no-alternates recovery tests belong in CI with the complete required objects;
+  a shallow or shared-store test is not equivalent. Never delete unapproved evidence to make room,
+  and never treat a generated artifact as redundant because its generator is kept: a kept generator
+  does not guarantee exact reconstruction. RAM-backed scratch is disposable: preserve substantive
+  work and review evidence durably, with its digest, as soon as it exists. A result is reported as
+  obtained only once it is so preserved, and a worker as running only on evidence of its current
+  activity.
   **Disk thresholds.** Measure free space on the filesystem that holds session and agent
   transcripts before starting an agent or allocating a checkout. Below 500 MB free, start no
   additional agents; below 250 MB free, suspend nonessential work and preserve its progress.
@@ -602,19 +640,21 @@ The `.tex` outputs are unaffected (pandoc emits them without invoking LaTeX).
   garbage-collects it; it is retired only by coordinated retirement, after every dependent has
   been made independent or itself retired. Prefer independently recoverable clones that can
   refetch every object from the GitHub repository whenever practical.
-- **§A.41 Every stated invariant is measured.** A preregistration carries an invariant→checkpoint
-  table: every property it asserts of its execution names the checkpoint that measures it, and an
-  invariant with no checkpoint is either given one or not asserted. A named hazard whose mitigation
-  is cheap carries the mitigation as a frozen precondition or checkpoint; naming it is not enough.
-
-- **§A.43 Issues for planning; draft PRs for active work.** Unstarted and inactive plans
-  belong in open Issues; active research, implementations and native V3 rounds have one
-  guiding draft PR with continuously pushed safe checkpoints. Migrate planning-only PRs
-  to cross-linked Issues and close without merge or branch deletion. The §A.39 pre-F
-  control-plane chain, candidate-F/E holds and separate launch approvals remain intact.
-- **§A.44 Verdicts read structured data, not log text.** A computational verdict reads exit
-  statuses, the host's job and step conclusions and files in a stated schema; a fact visible
-  only in printed output is turned into such a signal inside the job. Logs are diagnostics.
+- **§A.41 Verification proportionate to the assurance required.** Verification is designed
+  around the assurance a result needs, not around a comprehensive verification system. A check,
+  tool, review or gate is added only for a stated material risk that existing checkers, reviews,
+  proofs and CI do not cover; an approach whose verification outgrows the result it protects, or
+  whose requirements mainly protect its own machinery, is simplified or put to the owner beside a
+  direct route. A preregistration carries an invariant→checkpoint table: every property it asserts
+  of its execution names the checkpoint that measures it, or is not asserted, and a cheap
+  mitigation of a named hazard is a frozen precondition or checkpoint. An accepted check or review
+  is reused where the inputs it read are shown byte- or tree-identical, and otherwise reviewed
+  again only for the change and what it affects. A review plan fixes its writer, reviewers and
+  cycles in advance; work ends when its criteria are met. A failed check showing a defect in the
+  candidate blocks, whatever another cycle costs; one showing only that the checker cannot apply
+  may, with the owner's approval, be replaced by a check establishing the same requirement
+  directly, the failed result kept. A frozen plan rehearses its landing against the repository's
+  actual rulesets, required checks and checker modes before freeze.
 
 ---
 
@@ -691,6 +731,14 @@ The `.tex` outputs are unaffected (pandoc emits them without invoking LaTeX).
   pull request's kept branch. Keeping that branch and assigning the gap to an Issue were taken as
   enough. Hence §A.42 item 8: every off-`main` reference is traced to its claim before landing,
   and responsibility is not retention.
+- For at least four weeks, agent-written Issue and pull-request text was stored with long
+  repository links (`blob` and `tree`) rewritten into code spans, so that they no longer linked,
+  and some texts gained a footer; the cause is not located. It was found only when a byte-exact
+  read-back compared the stored text with what was sent. Hence §A.49.
+- In the A1 retirement a self-protecting verification tool gave way to a direct route, landing
+  conflicts and an evidence gap surfaced late, and a delegated cleanup worker retried a refused
+  deletion, exceeded its scope and deleted fixtures whose generator was kept. Hence §A.41, §A.42
+  item 8, §A.40, §A.50 item 3, §A.51.
 
 ---
 
@@ -1055,10 +1103,11 @@ by an independent reviewer from `main` alone.
    once the round lands, so the round's workflow run at `E` re-establishes its computational
    claims, and no separate retention pull request is needed. An owner designation a record relies
    on is quoted in that record with its author and time.
-8. **Trace every off-`main` reference.** Before a record lands, every reference it makes to content
-   not on `main`, such as a commit, branch, pull request, Issue, comment, CI run or path, named by
-   id or by number, is traced to the claim it is attached to. Each reference is classified by
-   reading that claim:
+8. **Trace every off-`main` reference.** Every reference a record makes to content not on `main`,
+   such as a commit, branch, pull request, Issue, comment, CI run or path, named by id or by number,
+   is traced to the claim it is attached to when its landing is planned (before freeze for a frozen
+   plan), so that what a claim needs lands no later than the record, and again before it lands. Each
+   reference is classified by reading that claim:
    - **provenance:** the claim does not use the referenced content;
    - **support on `main`:** the content the claim uses (for a result proved elsewhere, its proof) is
      on `main` and supports the claim as it stands there; any difference from the cited version is
@@ -1143,15 +1192,16 @@ status, which rests on the proofs, Lean modules, manuscripts and verification re
    From the start of a candidate `F` or `E` exact-head hold until owner designation or
    explicit release of that hold, the round's branch must not move. After `F` is
    designated, §A.39's linear `F`→`E` execution and reconciliation rules govern it.
-4. **Do not confuse publication with authorization.** A normal WIP branch push or draft
-   PR update is allowed by default. It does **not** authorize `workflow_dispatch`, a
-   special workflow launch, F/E designation, acceptance, merge to `main`, destructive
-   ref movement or branch deletion. Before pushing, inspect
-   all `push`-triggered workflows, including path-filtered workflows whose triggers depend
-   on the diff or branch history (especially a non-fast-forward update). A push to a
-   special trigger branch that starts a governed launch is itself a launch and still
-   needs separate owner authorization. Ordinary automatic draft-PR CI is not an
-   exact-head F/E attestation (§A.39, §A.40).
+4. **Do not confuse publication with authorization.** An agent's WIP branch push or draft PR update
+   is made by the designated writer of that branch under a recorded owner authorization that covers
+   the work (§A.45 rule 3), a work package or another, with §A.51 item 3's preflight and read-back;
+   a text write is made under §A.49. It does **not** authorize F/E designation, acceptance, merge to
+   `main`, destructive ref movement or branch deletion. Before pushing, inspect every workflow that
+   the push or its pull request triggers, including path-filtered workflows whose triggers depend on
+   the diff or branch history (especially a non-fast-forward update). A push to a special trigger
+   branch that starts a governed launch is itself a launch. A `workflow_dispatch` or special launch
+   needs a work package that names it (§A.51 item 4), or otherwise the owner's approval each time.
+   Ordinary automatic draft-PR CI is not an exact-head F/E attestation (§A.39, §A.40).
 5. **Exceptions are narrow and explicit.** An owner-imposed hold on pushing must name
    its affected ref or artifact, reason and release condition and be recorded on the
    guiding PR where safe. Never infer a blanket `no push` rule from `no merge`,
@@ -1228,6 +1278,10 @@ rules below govern that record (owner, 2026-11-03).
    - a recorded owner authorization covers that work;
    - a designated writer is recorded for that work;
    - no active item with a different writer writes the same branch, file or artifact.
+
+   A work package (§A.51) is one such authorization: it covers the work its record names, by its
+   designated writers, without a further authorization for each step, except as §A.51 item 2
+   requires.
 
    Several items may be active at once (owner, 2026-11-03). Each new start also respects §A.40's
    resource limits.
@@ -1383,8 +1437,8 @@ citation to a file on it, never by itself certifies a premise for future researc
    - it contains a substantive, nonredundant result, which may be conditional, negative or
      inconclusive;
    - its precise scope and the limits of its evidence are documented;
-   - it has had an independent non-author review and a ChatGPT exact-head review, and the checks
-     its landing requires, including §A.42 item 8's tracing, are complete;
+   - it has had an independent non-author review (an exact-head review by a further model is
+     optional), and the checks its landing requires, including §A.42 item 8's tracing, are complete;
    - it has an accountable Issue, a verification status and, for each verification gap still open,
      a remediation plan (item 4);
    - its preservation has an explicit rationale, and a separate recorded owner decision authorizes
@@ -1415,7 +1469,10 @@ by owner decision (`amaybaum`, #1169 comment 6874035457, 2026-11-14T07:45:39Z), 
 conditions on which a research record is preserved on `main`, what a remediation plan states, that a
 preserved record's scoped result is a surviving claim, and the reconciliation of records already on
 `main`, as directed by the rulings of 2026-11-13 and 2026-11-14 (#1169 comments 6865680499,
-6872005186, 6872344927 and 6872828604).
+6872005186, 6872344927 and 6872828604). Amended 2026-11-17 by owner decision (`amaybaum`,
+recorded at #1169 comment 6939659793), to make an exact-head review by a further model optional,
+and the same day by owner decision (`amaybaum`, coordinating session) to state the rules without
+naming specific models.
 
 ***
 
@@ -1447,3 +1504,425 @@ has ranked highest under §A.45; a provisional tier is not such a ranking.
    (§A.45 rule 6).
 
 Adopted 2026-11-15 by owner decision (owner `amaybaum`, 2026-11-15).
+
+***
+
+## §A.48 Canonical clarity over historical compatibility
+
+The active material presents the clearest scientifically justified version of OI. Active material
+is `papers/`, `book/`, the READMEs, AGENTS.md (except its record sections, such as §A.37 and the
+provenance paragraphs of §A.42), code comments, and the Lean formalization's names and docstrings.
+It excludes verification records and every record that §A.39, §A.42 or §A.46 governs. Historical identifiers, terminology and structures are kept in active material only while
+they remain useful; traceability lives in Git history and in the preserved research records, not
+in the presentation of the current theory.
+
+1. **Active material states the current theory.** Obsolete terminology, retired premises and
+   superseded structures in active material are defects under §A.25. They are removed or rewritten
+   where they appear (§A.27, §A.30), as their own scoped and propagated change, not bundled with
+   another correction, not kept for compatibility and not explained by historical notes.
+2. **Evidence stays trustworthy.** Frozen records, receipts, legacy records, preserved research
+   records, and the evidence and status records that §A.46 items 4, 6 and 7 require are not edited
+   for clarity (§A.39, §A.42 item 6, §A.46). Clarity never licenses a changed conclusion, a weakened
+   claim, a broken proof dependency or a hidden premise; a result that needs a condition states it.
+3. **Identifier migration.** A manuscript-facing identifier (a claim, posit, hypothesis or condition
+   ID, or a kernel identifier that the manuscripts, the census or a record cites) may be renamed or
+   renumbered only by an explicit migration that the owner approves in advance and an independent
+   non-author review accepts. The migration:
+   - states and demonstrates the clarity gain it delivers;
+   - maps every old identifier to its successor, and reuses no ID: no identifier takes a meaning
+     different from the one any record has given it;
+   - traces every reference across the active material, the Lean modules, the census registry
+     (§A.35), the guards and the coverage ledger, and updates each in the same change;
+   - leaves frozen and preserved records unchanged, and records, in a mutable index on `main`, the
+     successor of every old identifier those records cite;
+   - is verified by the build, the kernel and every check that reads the identifiers.
+
+   A §A.35 supersession of a strengthened theorem is not a migration. Outside a migration, §A.30's
+   prohibition on renumbering and reuse is unchanged.
+4. **Additions and removals carry the same burden** (§A.28). Removing obsolete active material
+   needs no reason beyond its obsolescence; removing a scientifically meaningful premise, proof
+   condition or dependency needs evidence that the surviving claims remain valid; evidence on
+   `main` is removed only under §A.46 item 6.
+
+This section authorizes no work (§A.45 rule 3); cleanup under it is housekeeping under §A.47
+item 2.
+
+Adopted 2026-11-21 by owner decision (`amaybaum`, #1169 comment 7058897767), implementing the
+principle recorded at #1169 comment 7058521984, within the drafting scope of #1169 comment
+7058574403 and the strict reading of identifier reuse confirmed at #1169 comment 7058783437.
+
+***
+
+## §A.49 Automated GitHub writes
+
+Text that an automated agent writes to GitHub (Issue and pull-request bodies, titles, comments and
+reviews), whatever the tool, can be changed before GitHub stores it. With Claude Code, long
+repository links (`blob` and `tree`) rewritten into code spans and a trailing attribution footer have
+been observed; their source and exact rules are not established. Whatever the tool or its attribution
+settings:
+
+1. **Check before writing.** Files and directories are named by path and commit, or by a github.com
+   repository link (`blob` or `tree`; the URL counted alone, bare or in Markdown) of at most 101
+   characters or with a `#fragment`. Text containing a longer such link without a `#fragment`, a
+   carriage return or an invisible character (Unicode format characters, category Cf, including
+   zero-width characters and the byte-order mark, or a non-ASCII space such as the no-break space) is
+   not sent.
+2. **Exact read-back.** After every write, the stored text is read back and compared byte for
+   byte with an expected text fixed before the write: the text sent, for every body, title,
+   comment, review and review comment. The stored text is accepted only when it is byte-identical
+   to the expected text, or when it differs from it only by one transformation listed, by
+   identifier and version, in the transport-difference allowlist stated in this rule. Each listed
+   transformation states the fields it applies to and the exact characters it lets differ, and is
+   decided by exact construction. This text is authoritative: a registry in code that applies the
+   allowlist lists the same entries with the same effect, and where the two differ this text
+   governs. The allowlist has one entry, `footer-attribution-1` version 1: in the body of an
+   Issue, a pull request or a comment only, never in a title, a review or a review comment, the
+   attribution footer (the line `---` followed by the line
+   `_Generated by [Claude Code](https://claude.ai/code)_`) after content that is not empty, once
+   at the very end of the stored text and not repeated there, and absent from, or likewise at the
+   very end of, the text sent, with only the number of newlines before it (at least two) and after
+   it differing; spaces, tabs and every other character are compared exactly. The newlines at the
+   end of the content are not protected: where the content ends inside an unclosed block, such as
+   a fenced code block, an HTML `<pre>`, `<textarea>` or comment, or a math block, a change in
+   their number can be visible, and the footer can fall inside the block or be hidden. For every
+   accepted difference, the complete sent
+   and stored texts, their SHA-256 digests, the exact diff, and the identifier and version of the
+   permitting transformation are kept as a record. The allowlist applies to an operation validated
+   under it and to the write that validates an operation (§A.51 item 2); an operation validated by
+   an exact match before the allowlist was adopted is held to an exact match until it is validated
+   again under the allowlist. A transformation enters, changes in or leaves
+   the allowlist only by owner decision, with independent review and its own regression
+   controls; none is added because it has been observed. The text sent is chosen from the footer
+   handling observed for that operation. Observed with Claude Code on 2026-11-23: comments posted
+   through the REST API and pull requests opened through the GitHub connector were stored
+   unchanged when the text sent ended with one blank line, `---`, the footer line and no trailing
+   newline; a pull-request description edited through the connector had such a footer removed,
+   and was stored unchanged when sent without one. Observed on 2026-11-25: Issue bodies edited
+   through the REST API and sent without the footer were stored with it appended after one blank
+   line, and one sent with two blank lines before the footer was stored with one. These are
+   observations, not rules of the tooling. No normalization or fuzzy comparison is allowed. Any
+   other difference, or a read-back that fails or cannot be completed, is a mismatch, resolved under
+   rule 3.
+3. **Resolve each write by its read-back.** Whatever the request returned, rule 2's read-back,
+   made in full, decides:
+   - *stored exactly as intended* (accepted under rule 2, in one object, with no field the write did
+     not send, no label and no state changed): the sequence continues, with no owner decision;
+   - *confirmed not stored* (a complete read-back, made after the request has ended and after the
+     interval the agent service sets for a result to become visible, and for a create whose request
+     returned no id repeated after that interval, shows the write created and changed nothing): the
+     write is retried once, counting any earlier attempt of the same write, through the same
+     operation and resolved in the same way, and any outcome of the retry but the first is a stop. A
+     retry is the same write under the same grant, and validates the operation if it is stored
+     exactly as intended (§A.51 item 2);
+   - *stored with unintended modifications, duplicate or conflicting records,* or *uncertain*, an
+     absence seen sooner and a read-back that fails, is partial or cannot be completed included: a
+     stop, never a retry. Every stop keeps the evidence under §A.26, whatever was found, and tells
+     the owner through a channel other than an automated GitHub write.
+
+   A stop ends the sequence in which it occurs: no further GitHub write
+   or push is made in that sequence, whatever the writer does on the failure; catching or ignoring
+   the error does not continue it. A sequence is the writes made by one run of a plan (every
+   automated writer runs one), in one writer process unless the plan's record names several, and
+   then in all of them. The plan's identifier is fixed in the plan's record before the run and is
+   never generated per process. The plan's record is not deleted, replaced or rewritten while the
+   plan is active, and a plan whose sequence a halt has ended stays active until a recorded owner
+   decision resolves that halt. The end of a sequence is recorded persistently for its plan; every
+   process of the plan checks that record at the start of each write and push and again immediately
+   before the write request, restarting a process does not continue the sequence, and only a
+   recorded owner decision clears the record. Every automated GitHub text write, for every agent and
+   session, then stops as well, unless every one of the following conditions holds, each decided
+   mechanically from the write, its read-back and the local halt record; a stop the writer
+   cannot see there does not count:
+   - the read-back succeeded and found the write in exactly one object, and no field the write did
+     not send, no label and no state differs from what the write should leave, judged against the
+     read made before the write or, for a created object, the values a new object has;
+   - every rejected difference lies wholly in a footer-shaped tail after the last character of the
+     sent content: the text sent, less the newlines and any attribution footer at its very end
+     (rule 2), is not empty and is stored unchanged as the start of the stored text, and what
+     follows it there consists only of newlines and at most one exact copy of the attribution
+     footer. Any other appended text stops every automated text write. This shape decides only how
+     far the stop extends; a difference is accepted only as rule 2 provides;
+   - no other operation has a stop under this rule outstanding, that is, one that no recorded owner
+     decision has yet resolved.
+
+   When all of them hold, only the failed operation is suspended, for every agent and session: its
+   tool (the client, such as `gh api`), its path (the API endpoint, such as
+   `PATCH /repos/{owner}/{repo}/issues/{number}`) and its kind of write (such as a body edit, as
+   distinct from closing an Issue through the same endpoint). Other operations may then continue, in
+   a later sequence, through validated mechanisms, once that evidence is kept and the owner told.
+   Only a recorded owner decision resumes a suspended operation, after it is corrected and
+   validated (§A.51 item 2), or lifts a stop of every automated text write; a later correction does
+   not make a failed write a pass.
+4. **No automated form comments.** In a governed thread, an Issue or pull request in which a frozen
+   plan, an authority record or an owner decision admits the owner's form comments, no automated
+   text whose first line begins, after leading whitespace and in any letter case, with `oi-` is
+   written. No existing comment whose first line so begins is edited by an automated agent or tool,
+   in a governed thread or elsewhere, nor is such a comment deleted, hidden, replaced or recreated
+   by one so as to change what it says. The owner posts form comments by hand.
+
+An authorization to write, for one write or standing (§A.51 item 2), waives none of these rules.
+
+Adopted 2026-11-23 by owner decision (`amaybaum`, coordinating session); rule 2 amended the same
+day; rule 4 and the closing sentence on authorizations added 2026-11-24 by owner decision
+(`amaybaum`, #1169 comment 7124456482); rule 3 amended 2026-11-25 by owner decision
+(`amaybaum`, #1169 comment 7171625550; drafted under #1169 comments 7165155374 and 7166845267), to
+end the sequence on every mismatch and to stop every automated text write unless stated conditions
+confine the mismatch to the failed operation; rule 2 amended 2026-11-25 by owner decision
+(`amaybaum`, #1169 comment 7171625550; drafted under #1548 comment 7166079053), to accept a
+difference from the expected text only when it is a transformation listed in the allowlist the
+rule states, with a record of it; rule 3 amended 2026-11-27 by owner decision (`amaybaum`,
+#1633 comment 7220499370), drafted under #1577 comment 7220195853, item 2, to retry once a write
+confirmed not stored and to stop only on the other unresolved outcomes.
+
+***
+
+## §A.50 Actions that need the owner's approval each time
+
+Rules that exist only in a session lapse unless this file states them or the owner restates them.
+Beyond the gates of a frozen plan or round, which stand as written, these actions need the owner's
+explicit approval each time:
+
+1. merging into `main`;
+2. for a plan that changes the posit ledger of `papers/Main.md` (including adding, removing,
+   weakening, strengthening, replacing or reinstating a posit), such as the A1 retirement plan of
+   #1169: freezing it, amending it once frozen, executing it, or dispatching its trials. A trial is
+   any run that uses the plan's designated trial records, executes its trial procedure, or could
+   change the plan's scientific status. Unit tests, synthetic controls and ordinary CI controls
+   that do none of these are not trials; a case that may be one is put to the owner first;
+3. deleting branches, Issues, pull requests or evidence, except deleting a branch reference when
+   all of the following are checked before the deletion and the check is recorded, under §A.49, on
+   the pull request that merged the branch or on its accountable Issue, stating the branch, the head
+   commit checked, the `main` commit checked against and the result of each condition:
+   - the head commit is an ancestor of `main`, so that every commit on the branch is reachable from
+     `main` and nothing on the branch exists only there (§A.42 items 5 and 8);
+   - no frozen record or protocol, verification mechanism (a workflow, including one whose trigger
+     pattern matches the branch, a guard, a check or a tool) or operative record (a work package, an
+     active workstream's checkpoint, or an open pull request whose base is the branch) depends on
+     the branch by its name rather than on commits reachable from `main`; a record that cites the
+     branch only as provenance does not count;
+   - the branch is not protected by branch protection or a ruleset, and is not held at a candidate
+     `F` or `E` (§A.43 item 3).
+
+   The deletion is made only if the branch still points at the head commit checked. A deletion the
+   host makes automatically at a merge is covered only when the merge is a merge commit into `main`
+   made at the head commit checked, the repository permits no other merge method into `main`, and
+   the other conditions were checked and recorded before the merge. Every other deletion of a
+   branch, and every deletion of an Issue, a pull request or evidence, needs the owner's approval.
+   An approval to delete covers only what it names; a changed inventory does not widen it;
+4. sending material outside GitHub;
+5. freezing a preregistration, protocol or experimental plan, including designating a round's `F`
+   or `E` (§A.39), or amending one once frozen;
+6. adopting, withdrawing, weakening, strengthening, replacing or reinstating a premise of the
+   framework: a posit, axiom, mechanism or selection principle (§A.29, §A.45 rule 5).
+
+Other work follows this file: work packages under §A.51, GitHub writes under §A.49.
+
+Adopted 2026-11-23 by owner decision (`amaybaum`, coordinating session); item 2 amended, items 5
+and 6 added and the closing line reworded 2026-11-24 by owner decision (`amaybaum`, #1169 comment
+7124456482); item 3's exception for fully merged branch references added 2026-11-26 by owner
+decision (`amaybaum`, #1169 comment 7202467295), drafted under #1169 comment 7202329986, item 3.
+
+***
+
+## §A.51 Work packages
+
+A work package is one recorded owner authorization (§A.45 rule 3) for a bounded unit of work.
+Within its boundaries it covers routine planning, implementation, corrections, reviews and evidence
+recording, without a separate authorization for each comment, Issue update, pull request, push or
+ordinary CI run. Its record is the owner's recorded comment that the item's Authorization entry
+links. A package record, a change to one or a resumption of one that automation writes quotes the
+owner's actual instruction with its author and time (§A.42 item 7); an agent infers from it no
+permission broader than the instruction grants. Its limits and this file's bind every agent a writer
+delegates work to, and an agent's assessment that the owner relays is not the owner's instruction.
+
+1. **What it names.** The record fixes, and only a new owner record changes:
+   - *scope:* the Issues and pull requests it works in, the paths it may change, the branches it may
+     push to (item 3), the GitHub write operations and targets it may use, with the write that
+     validated each (item 2), and the workflows it may run (item 4);
+   - *writers:* the designated writer of each branch, file and artifact, with no conflicting writer
+     (§A.45 rule 3);
+   - *review:* which results need an independent non-author review, and before which step, beyond
+     the reviews this file or a frozen plan requires;
+   - *resource limits:* agents, CI runs and their cost, within §A.40;
+   - *stop conditions*, beyond those of item 5;
+   - its *Goal link* (§A.47).
+
+   Work outside these boundaries is outside the package. A case the package does not clearly cover
+   is put to the owner before it is done.
+2. **Standing write grants.** An operation is validated when one write of it, made through the same
+   tool and path under the owner's grant for that one write, passed §A.49's read-back: an exact
+   match, or a difference that rule 2's allowlist permits, recorded as that rule requires. A
+   package may grant its writers standing use of validated operations on its targets, without a
+   grant for each write. An operation that is not validated needs a grant for each write. A
+   standing grant to edit comments extends only to comments that the package's designated writers
+   wrote under it; editing a comment written under another work package, or by the owner in person,
+   needs a separate authorization. Every write remains subject to §A.49.
+3. **Pushes.** A package's writers push only to the branches it designates. None of them is `main`,
+   a protected branch, a branch held at a candidate `F` or `E` (§A.43 item 3), or a trigger branch
+   whose push starts a launch the package does not name. Before each push the writer confirms that
+   no stop is in force (item 5); that the push creates a ref, fast-forwards one or, as this item
+   permits, deletes one with a lease on the head commit checked; that the commits meet §A.43 items 1
+   and 5, the applicable checks of §A.40 have been run on them and any that fail are stated as §A.43
+   item 2 requires; and that the push starts no launch the package does not name (§A.43 item 4).
+   After the push the remote ref is read back and must equal the commit pushed, or, after a
+   deletion, be absent. No force-push or history rewrite is made under a package, and no ref
+   deletion except the deletion, under §A.50 item 3's exception, of a branch the package designates
+   and names for deletion in its scope. An agent's push under another authorization meets the same
+   conditions, with that authorization in place of the package.
+4. **CI.** The workflows that run automatically on the package's pushes and pull requests run under
+   it, within its resource limits. The package may name further workflows that its writers may
+   dispatch or launch, each with its branch, its inputs or the rule that fixes them, and its limit;
+   a launch condition that the workflow itself states stands. It does not cover the exact-head
+   `check-run` dispatches at a candidate `F` or `E` (§A.39) or any run §A.50 reserves.
+5. **Stop.** An unknown outcome of a push or launch, a step outside the package's scope, a failed
+   preflight or push read-back (item 3), a §A.49 rule 1 refusal, a failed check the package names as
+   a stop, or evidence that conflicts with the package's records stops the package's automated
+   operations at once, as does a write that §A.49 rule 3 resolves as a stop, with the reach that
+   rule gives it. A refused operation is handled by the rule that governs the refusal, not retried
+   in another form, even a valid one the refusal suggests. The evidence is kept under §A.26 and the
+   owner is told. Only a recorded owner decision resumes a stopped package or a suspended operation.
+6. **What it does not do.** A package grants none of the actions of §A.50, waives no review, check
+   or gate that this file, a frozen plan or a round requires, confers no scientific status (§A.45
+   rule 1), changes no frozen record or its protocol (§A.39, §A.42 item 6) and authorizes no
+   integration or publication (§A.45 rule 7). Planning-status maintenance (§A.45 rule 3) does not
+   widen it.
+
+Adopted 2026-11-24 by owner decision (`amaybaum`, #1169 comment 7124456482); items 2 and 5
+amended 2026-11-25 by owner decision (`amaybaum`, #1169 comment 7171625550), to let a
+difference that §A.49 rule 2's allowlist permits pass a validation write, and to confine a §A.49
+mismatch to the failed operation where §A.49 rule 3 does; item 3 amended 2026-11-26 by owner
+decision (`amaybaum`, #1169 comment 7202467295), to admit a leased deletion of a branch reference
+under §A.50 item 3's exception; item 5 amended 2026-11-27 with §A.49 rule 3, to match it.
+
+***
+
+## §A.52 Writer handover
+
+A designated writer (§A.45 rule 3, §A.51) may be replaced by another agent session, of the same or
+another provider, without repeating approvals already recorded, restarting completed reviews or
+resetting the work.
+
+1. **Checkpoint.** The outgoing writer pushes its work to the designated branch (§A.43 item 2) and
+   records a handover checkpoint as a comment on the guiding pull request, or on the accountable
+   Issue for work that has none. The checkpoint states:
+   - the exact branch and commit;
+   - the completed and outstanding obligations;
+   - the open scientific questions;
+   - the review status and unresolved findings;
+   - the authorized scope and restrictions;
+   - any artifact withheld from the branch under §A.43 item 5, and where it is held;
+   - the next concrete action.
+
+   The checkpoint is kept current under §A.43 item 2; where the outgoing writer cannot write one at
+   handover, its latest checkpoint and the pushed branch head are the state the replacement verifies.
+2. **Designation.** The owner's decision designating the replacement writer is recorded on the same
+   thread, or in a record linked from it (§A.51: quoted with its author and time when automation
+   writes it). The outgoing writer then stops writing to that branch, file or artifact; until then
+   it remains the writer (§A.45 rule 3). At a handover between sessions, the owner's decision also
+   establishes the writer of each branch, file and artifact it covers and, from the records, which
+   stops of every automated text write and which suspended operations stand (§A.49 rule 3, §A.51
+   item 5); an unresolved incident stands across the change of session.
+3. **Resumption.** The replacement writer:
+   - reconstructs the context from this file, the owner records, the accountable Issue, the plan, the
+     branch and its reviews;
+   - confirms that the branch head equals the recorded commit;
+   - continues under the existing scope, authorization and acceptance criteria.
+
+   A mismatch is a stop under §A.51 item 5.
+4. **Review.** A reviewer uninvolved in the work of either writer is preferred.
+5. **Interrupted session.** When a writer's session stops without a handover, one owner instruction
+   may start the recovery. It identifies the interrupted session and designates the replacement for
+   the workstreams it names, directly or as those whose recorded writer is that session (item 2); a
+   workstream the replacement cannot resolve from the records is put to the owner (§A.51 item 1). It
+   may grant one validation write for each operation that the recorded authorizations already permit
+   and whose tool and path are not validated for the replacement (§A.51 item 2), each within a
+   package's targets or, for the record below, on the thread that record goes to. Such a grant
+   permits only that write: it adds no operation, widens no scope and waives no approval, and a
+   mismatch is handled under §A.49 rule 3. Neither the designation nor such a grant lifts a stop of
+   every automated text write or resumes a suspended operation (§A.49 rule 3, §A.51 item 5); a write
+   through a suspended operation, its validation write included, is made only as its resumption
+   under those rules provides. A push is not validated under §A.51 item 2; each push meets §A.51
+   item 3. Before any write, the replacement establishes which stops of every automated text write
+   and which suspended operations stand (§A.49 rule 3, §A.51 item 5), from the owner's decisions
+   (item 2) and from the threads it will write to and the records they link. A restriction that a
+   record shows and no recorded owner decision has lifted or resumed stays in force; a record it
+   cannot read, the interrupted session's halt record included, is treated as item 6 provides.
+   While a stop stands it writes
+   nothing; it makes no write through a suspended operation; and it tells the owner by the
+   instruction's own channel. Its first write is the record of the designation and the takeover on
+   the guiding pull request or accountable Issue of a workstream it takes over (item 1), quoting the
+   instruction (§A.42 item 7) and listing each workstream the designation covers; its writes are a
+   run of its own plan (§A.49 rule 3), and the replacement makes no other write until that record
+   has passed §A.49's read-back. Where the comment operation is not validated, that record is its
+   validation write. The replacement then:
+   - reconstructs the state as item 3 requires, reading each thread beyond its latest checkpoint; in
+     place of item 3's equality check, a branch head that descends from the recorded commit is
+     accepted once each later commit is accounted for as the interrupted session's unreviewed work,
+     and any other difference is a stop under §A.51 item 5;
+   - reconciles every write, push, merge or launch the interrupted session may have begun against
+     GitHub before repeating it; an outcome it cannot determine is a stop (§A.51 item 5);
+   - treats work that is not on GitHub as unavailable, not recovered, and reconstructs it where
+     needed from the latest checkpoint and the preserved records;
+   - posts a recovery checkpoint (item 1) on each workstream thread, linking the record of the
+     designation (item 2), and tells the owner, by the instruction's own channel, of the
+     discrepancies, unavailable work and decisions that need the owner;
+   - continues under the recorded authorizations, which a change of session does not renew or
+     withdraw (§A.45 rule 3, §A.51); a recommendation, review or writer proposal is not one.
+
+   The replacement writer reviews none of the work it or the interrupted session wrote. If the
+   interrupted session resumes, it is no longer the writer of the designated workstreams (§A.45
+   rule 3) and writes nothing to them.
+6. **Entry point and missing records.** Recovery needs only the repository's identity and the
+   owner's instruction. It starts from this file on `main`, which names, in §A.45 "Where things
+   live", the Project and the planning record in open Issues. No one of these is indispensable:
+   where one is missing or cannot be read, the replacement discovers the workstreams from the
+   others, from open pull requests and their branches, and from the records on `main`. A record that
+   something references, or that the host reports as deleted or inaccessible, is unavailable rather
+   than nonexistent; where recovery depends on it, it is put to the owner. An authorization, review
+   verdict or owner decision lifting a stop that cannot be read is not held unless a record on
+   `main` quotes it (§A.42 item 7). No change of session, writer or environment lifts a stop or
+   resumes a suspended operation, and no change of tool lifts a stop (§A.49 rule 3). A record of a
+   stop or suspension that cannot be read, or the loss of a record that would show whether one
+   stands, keeps in force the restriction it could show until the owner decides: no write for a
+   possible stop, no write through the operation for a possible suspension, and no write where the
+   kind cannot be established.
+
+A handover authorizes nothing new and changes no scientific status. No handover file is added to the
+repository.
+
+Adopted 2026-11-26 by owner decision (`amaybaum`, #1169 comment 7190776267); items 5 and 6 added
+the same day by owner decision (`amaybaum`, #1169 comments 7191506837 and
+7191552531); items 2, 5 and 6 amended the same day by owner decision (`amaybaum`, #1169 comment
+7202075726).
+
+***
+
+## §A.53 Workstreams and session providers
+
+Work falls in three permanent workstreams: **framework integrity**, which maintains and improves the
+existing framework; **scientific research**, which produces new mathematical and physical results;
+and **verification and operations**, which maintains verification tools, infrastructure and
+governance. The designated writer assigns work to a workstream dynamically, as the active packages
+provide; no label records the assignment and no allocation of resources between workstreams is
+fixed. Priorities and status stay in the planning record and the Project, and §A.45's rules and
+every gate of this file apply unchanged. In §A.43, §A.45 and §A.52 a workstream is a unit of work
+with its own branch and thread, not one of these three. The active work packages (§A.51) are WP-1,
+WP-2 and WP-3, one for each workstream in that order, whose records are #1169 comments 7199703288,
+7199704501 and 7199705637 (owner decision, `amaybaum`, 2026-11-26T17:49Z).
+
+This file governs the repository: what work is authorized, how it is reviewed and verified, and what
+lands. The management of agents inside a session, their number, concurrency, scheduling and
+resources, and the recovery of a session's internal state are the session provider's, within the
+provider's limits, any budget the owner sets and §A.40; the active packages' shared agent cap no
+longer applies. No coordination Issue is kept. Where an active package's record names #1169 as the
+place its writer is recorded, the writer is the one the owner's latest designation names (§A.52 item
+2); where it names #1169 as a target for records of owner decisions and checkpoints, that target is
+the Issue or pull request concerned among the package's targets; the package is otherwise unchanged.
+#1169 is the accountable Issue of OI-QM-EXT-1. The records, owner decisions and authorizations it
+holds stay in force as they apply, and a writer designation, stop or suspension recorded there
+stands until a recorded owner decision lifts, resumes or replaces it (§A.49 rule 3, §A.51 item 5,
+§A.52 item 2).
+
+Adopted 2026-11-26 by owner decision (`amaybaum`, #1169 comment 7202075726), including the changes
+to the active packages' writer reference and record targets stated above and the removal of their
+shared agent cap, first decided at #1169 comment 7201128226.
