@@ -82,7 +82,7 @@ Not in this package (all committed at `7b518140`; SHA-256 values as PREREG §3 r
 | Preregistered T2 verdict, U2 outcome, sensitivity and power | Deterministic computation reproduced by the reviewer; model review only; one sample (KMOS³D); inferred masses. | [#873][issue] | Replication on an independent high-z sample; the reproduction re-run from `main` (needs the data, below). |
 | Preregistration order (PREREG pushed before any statistic was computed) | Historical evidence off `main`, under a recorded owner exception: commit order `7b518140` → `9b1d609f` → `98a264fe`, checked by the reviewer; computation before the push cannot be excluded by Git. | [#873][issue] | Landing the source commits on `main` once the data licences are confirmed. |
 | Reproduction from `main` | The scripts, recorded hashes and expected outputs are on `main`; the four input files are not. The recipe needs them fetched from the sources below; the script refuses to run unless they match the recorded hashes (file hash for the two SPARC files, hash of the non-`#` lines for the two VizieR tables). | [#873][issue] | Confirmed redistribution licences and the data landed, or a successful re-fetch. |
-| Reviewer independence | Owner question stated in both reviews. | [#873][issue] | An owner decision. |
+| Reviewer independence | Both reviews were made by a separate agent context spawned by the coordinating session; the reviewer wrote no part of the record. Independence from the coordinating session is not established, and no human or external review exists, so the analysis is not presented as independently verified ([#914 c.7434567212][own3]). | [#873][issue] | A review independent of the coordinating session. |
 | Manuscript consequences (`papers/GR.md` §7.3 "not yet statistically quantified" at the reviewed pin; status-surface findings RESULT lists) | Not acted on; no manuscript is changed. | [#873][issue] | Separate correction decisions (§A.25, §A.27). |
 
 ## The input data
@@ -145,8 +145,12 @@ Input data and exception: owner `amaybaum`, recorded at [#914 c.7434352829][own2
 >
 > Approve a narrowly scoped preservation exception for #1429's historical preregistration-order evidence remaining off main.
 
-Open for the owner: whether the reviews meet the independence standard; and, separately, any
-manuscript correction the result bears on.
+Review limitation: owner `amaybaum`, recorded at [#914 c.7434567212][own3]
+(2026-12-05T08:01:37Z), adopting: "If independence
+cannot be established, preserve the analysis with that limitation explicitly recorded rather than
+presenting it as independently verified."
+
+Open for the owner: any manuscript correction the result bears on.
 
 Landing this record adopts no premise. The merge needs a separate recorded owner decision, recorded
 on the guiding pull request when given (§A.46 item 8).
@@ -157,3 +161,4 @@ on the guiding pull request when given (§A.46 item 8).
 [rev2]: https://github.com/amaybaum/incompleteness/pull/1429#issuecomment-7025938650
 [own1]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434273917
 [own2]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434352829
+[own3]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434567212
