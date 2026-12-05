@@ -2464,6 +2464,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *(E3) Finite boundary entropy.* The entropy of any bounded r..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *(E7) Boundary-entropy concordance.* Near spatial flatness i..."
     },
     {
@@ -2484,7 +2488,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *(A5) Linearity.* The wave equation governing $\\varphi$ is l..."
+      "predicate": "chapter line mirrored in FULL: *(A5) Linearity of the update.* The update map is linear; fo..."
     },
     {
       "ok": true,
@@ -2501,6 +2505,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The dimension argument follows the three-filter convergence ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The wave equation follows from center independence (A4), iso..."
     },
     {
       "ok": true,
@@ -3124,6 +3132,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Given a bijection $\\varphi$ and a product factorization, def..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The proposed amplitude-scale gauge uses affine relabellings ..."
     },
     {
@@ -3640,7 +3652,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The counting also sits at the intersection of an independent..."
+      "predicate": "chapter line mirrored in FULL: The counting is also motivated by an independent family of r..."
     },
     {
       "ok": true,
@@ -7488,6 +7500,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **A retracted mechanism.** An earlier treatment proposed clo..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *The Higgs as inflaton.* The framework accommodates an input..."
     },
     {
@@ -7497,6 +7513,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *Initial conditions as gauge.* The deep hidden sector's card..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Framework status.** Partially addressed, partially outside..."
     },
     {
       "ok": true,

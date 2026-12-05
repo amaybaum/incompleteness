@@ -2346,10 +2346,10 @@
     {
       "id": "STRUCTURE:P-9.5",
       "paper": "papers/Structure.md",
-      "line": 645,
+      "line": 629,
       "kind": "Proposition",
       "label": "9.5",
-      "fingerprint": "a23907b7f57bbb9d",
+      "fingerprint": "7cc55c295ea6bc33",
       "area": "reconstruction",
       "assumptions": "see the statement; restricted to a hidden permutation applied in every visible fibre and exactly decoupled deep-sector enlargement",
       "checks": [],

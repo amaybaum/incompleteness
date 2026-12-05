@@ -1,0 +1,11 @@
+# Independent plan acceptance
+
+One non-author reviewer accepted each exact paper scope before execution. The native producer test takes scientific priority. The three fixed comparisons can proceed independently. [Owner decision](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7355042428) · [Prior paper synthesis](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7354702966)
+
+| Plan | Exact SHA-256 | Independent reviewer | Verdict |
+| --- | --- | --- | --- |
+| [Forward W2 inlet production](01-NATIVE-PRODUCER.md) | `fed48fe170f5ad991795bde8b64695824ee2274e7028efa082c9a6fe63aa7813` | Exchange and Bell planning author | ACCEPT. Fixed Q, fixed two-tick transverse stock family and parked control, with intermediate off-line contributions and the adjacent inlet neighbour required in the paper test. Physical access to the clock, the joint receiver precursor and the matched contact are separate gates. |
+| [Energy-sensitive shared capture](02-ENERGY-SENSITIVE-CAPTURE.md) | `f992a08c52eb8f7bf8479cd43af3758d54fbeea5403475b2e2625a3170e26cc8` | Timed-tap accessibility author | ACCEPT. The dose is calibrated against the supplied full-energy reference independently of target event probabilities. Both splits use the same reversible rule, held token, funded reads and failure-inclusive successive records. Native detector sourcing and physical probability selection remain gated. |
+| [Two-reference erasure](03-ALTERNATIVE-ERASURE.md) | `1c9fa5486dbc819fe0ba30d4c27d0f532ef52b8c3e4d59f67e73976b37402dcd` | Operational boundary author | ACCEPT. One alternative marker preparation, with the original reciprocal contact, phase reference and response. The full earlier marginal, every late status and unselected preparation weights are retained. The benchmark concerns conditional energy and leaves the detector-event law open. |
+
+The exact reviewed draft reports in #1730 and #1731 supply prior scientific controls and remain subject to their separate preservation decisions under §A.42. This paper checkpoint uses those controls conditionally and retains their source boundaries. Physical measurement sourcing is **NOT PASSED**. Existing QPHEN, spatial-screen, purification, exchange, Bell, QX-4a and #1723 dispositions apply.
