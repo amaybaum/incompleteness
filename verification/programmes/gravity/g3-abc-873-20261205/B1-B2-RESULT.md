@@ -1,6 +1,6 @@
 # G3-B unit 1: B1 in every class, B2 on C-Q2R (#873)
 
-**Status.** rev2, WIP / UNVERIFIED, for independent review. rev1 answered the independent review of rev0 at `58879bcb` (REVISE: blocking findings 1–2, nits 3–9). rev2 answers the confirmation review of rev1 at `5c287379` (REVISE: blocking N1, nits N2–N3). Paper-only: source reading and derivation on paper [EA-here]. No computation, no Lean, no manuscript change, no premise adopted. Nothing here is established (§A.46 item 1).
+**Status.** rev3, WIP / UNVERIFIED, for independent review. rev1 answered the independent review of rev0 at `58879bcb` (REVISE: blocking findings 1–2, nits 3–9). rev2 answered the confirmation review of rev1 at `5c287379` (REVISE: blocking N1, nits N2–N3). rev3 answers the confirmation review of rev2 at `493db2f6` (REVISE: blocking N4). Paper-only: source reading and derivation on paper [EA-here]. No computation, no Lean, no manuscript change, no premise adopted. Nothing here is established (§A.46 item 1).
 
 **Goal link (§A.47).** #873, G3-B: decides which geometric quantities OI defines natively in each class, and whether the C-Q2R candidate of G3-A yields G3-CF's local stress/flux map. It does not decide B3, a coupling law, G3-C or any observable.
 
@@ -75,7 +75,7 @@ The common test metric is granted in G3-CF's comparison; in this plan it cannot 
 
 STAGE0 §5 and §8 attach the dependency on #1597 to C-RND only, and #1597 does not concern Q2R. No track is scheduled to produce Q2R structures or clocks, and PLAN §1.3 forbids building them here. No Q2R structure or clock record is on `main` (§8). B3 on C-Q2R therefore has no input source. Under PLAN §8 this is a stop on that sub-question, reported to the owner as a gap under §A.47 item 4, with #873 as its accountable Issue.
 
-## 5. C-Q2R G3-B label: an owner question on what rules 3–5 classify
+## 5. C-Q2R G3-B label: unresolved, owner questions on reading rules 3–5
 
 §1.2 gives native dependences of B1 quantities on E: the one-step reading set at a site, set by |ρ_i|, and the shell graph, nonconstant in E. Two readings of PLAN §5's rules exist. This unit selects neither, because the text was read after these facts were known (STAGE0 §6). The reading is put to the owner.
 
@@ -85,11 +85,39 @@ STAGE0 §5 and §8 attach the dependency on #1597 to C-RND only, and #1597 does 
   - A sector-restricted law is not excluded.
   - The attractive sign relative to E is undefined while μ's sign is unfixed (K-C1).
 
-  R2 gives **3. WRONG-FORM** [monopole: no ΔE-proportional law holds on both members of each flip pair] only if PLAN §5's check is read as covering flip pairs. Otherwise rules 3–6 do not match on these facts, and R2 also gives **7. OPEN**. A FORM-ONLY entry would need a conversion from sites per update to a speed that is odd under a → −a. Such a conversion would have to depend on the state, and none is on `main`, so that entry is not made.
+  - **R2-F (the check covers flip pairs).** Rules 1 and 2 do not match, as under R1. Rule 3 matches: **3. WRONG-FORM** [monopole: no ΔE-proportional law holds on both members of each flip pair].
+  - **R2-S (the check does not cover flip pairs).** Rules 1 and 2 do not match. Rule 3 does not match, because no failure is shown within one sector. Rule 4 does not match: there is no derived local law and no weak-field check. Rule 5 is walked below. Rule 6 cannot match, since under R2 a dependence exists.
+    - *Rule 5.* It matches when "a dependence exists, but its coefficient or sign needs an unowned input, named". Within one sector, a law relating the graph dependence to ΔE would need two inputs:
+      - the conversion from sites per update to a speed, which is LAT-EXP's unowned calibration (C-DRIFT, the metric functional; LX:127, :130);
+      - μ's sign, unfixed by K-C1, which fixes the direction relative to physical energy. Near E = −2dN the graph gains edges as E rises; near +2dN it gains them as E falls.
+    - *Against rule 5.* The dependence is a threshold, not a magnitude:
+      - per state, an indicator of |ρ_i| ≤ 2;
+      - per shell, empty at the two extremes and, on the shells examined by the reviewer's check (not proved here in general), full elsewhere.
 
-The owner questions are therefore: (i) R1 or R2; (ii) under R2, whether the check covers flip pairs. Owner context, quoted as context and not as support (`amaybaum`, instruction to the coordinating session, 2026-12-05): "This rules out a signed gravitational response constructed solely from that pattern across both sectors. It does not rule out gravitational coupling through other physical quantities or within an independently justified physical sector."
+      It carries no coefficient for a calibration to fix.
+    - *Outcome.* Whether a threshold dependence has a coefficient or sign in rule 5's sense is itself a reading. If it does: **5. FORM-ONLY** [LAT-EXP sites-per-update calibration (C-DRIFT; metric functional); μ's sign (K-C1)]. If it does not: rules 3–6 do not match, and the outcome is **7. OPEN**.
 
-Under either reading the label carries the E-g failure and the SEL record [basis {E}, complete for degree ≤ 2 multilinear totals], undischarged. It is a result for the comparative model only.
+  A FORM-ONLY entry that relies on a conversion odd under a → −a is not made: such a conversion would have to depend on the state, and none is on `main`.
+
+**Owner questions.**
+- (i) R1 or R2.
+- (ii) Under R2, whether the check covers flip pairs.
+- (iii) Under R2-S, whether a threshold dependence has a coefficient or sign in rule 5's sense.
+
+Consequence: PLAN §5 runs G3-C only if some class reaches G3-B label 4 or 5. Among the outcomes above, only R2-S with (iii) answered yes (FORM-ONLY) would let G3-C open on C-Q2R. With every other class BLOCKED-BY-A, it is the only route to G3-C in this unit.
+
+Owner context, quoted as context and not as support (`amaybaum`, instruction to the coordinating session, 2026-12-05): "This rules out a signed gravitational response constructed solely from that pattern across both sectors. It does not rule out gravitational coupling through other physical quantities or within an independently justified physical sector."
+
+**Recorded label, C-Q2R: unresolved pending the owner's answers to (i)–(iii).** It is not OPEN by default, and no G3-C gating decision is taken on it until then. The complete outcomes are:
+
+| Reading | Outcome |
+| --- | --- |
+| R1 | 7. OPEN |
+| R2-F | 3. WRONG-FORM |
+| R2-S, (iii) yes | 5. FORM-ONLY |
+| R2-S, (iii) no | 7. OPEN |
+
+Every outcome carries the E-g failure and the SEL record [basis {E}, complete for degree ≤ 2 multilinear totals], undischarged. On R1 and on R2-S with (iii) no, OPEN also has B3 lacking an input source (§4). Each is a result for the comparative model only.
 
 ## 6. Controls and checks
 
