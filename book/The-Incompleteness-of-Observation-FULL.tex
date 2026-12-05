@@ -1279,10 +1279,10 @@ The history-memory characterization concerns C1, C3 and C4, with the
 physical persistence hypothesis C2 separately stated. Chapter 2 uses a
 finite bijective representative \((S,\varphi)\) for the results stated
 on it, each of which names the conditions it uses. Under the named
-empirical and structural inputs, M1-T, C2 mixing and the
-nearest-neighbor restriction, the reconstruction fixes the local
-propagating lattice/gauge residue with its carrier, charged-action,
-matter and horizon qualifications. M1-B and H-Bell separately condition
+empirical and structural inputs, M1-T and the nearest-neighbor
+restriction, the reconstruction fixes the local propagating
+lattice/gauge residue with its carrier, charged-action, matter and
+horizon qualifications. M1-B and H-Bell separately condition
 Bell-inclusive existence, whose uniqueness remains open. Chapter 3
 develops the framework's hierarchical structural realism, including its
 relation to Bell, Kochen-Specker and PBR-type no-go theorems through
@@ -1963,17 +1963,17 @@ any bijection it is at most Landau's function \(g(n)\), the largest
 order of a permutation of \(n\) points, with
 \(\ln g(n) \sim \sqrt{n \ln n}\), and it divides
 \(\mathrm{lcm}(1, \ldots, n) = e^{(1 + o(1))\,n}\); under the exactly
-linear update rule (A5) it is below \(n\) (Chapter 18 §18.7). The
-framework bounds \(N\) but does not compute it, and \(n\) is not fixed
-by visible data. For \(N\) of astronomical size the distinguishability
-restoration at \(t = N\) is not directly observable. What an observer
-can measure is memory on \emph{accessible} timescales --- times short
-compared to \(\tau_B\), the hidden sector's intrinsic memory time ---
-not at recurrence. The accessible-timescale lemma supplies that memory,
-as conditional mutual information, wherever the stored record is read
-back (C4). It does not supply P-indivisibility on those windows: a
-readback gap is compatible with a population law that is divisible on
-every window short of recurrence ({[}Main §2.3{]}).
+linear update rule of the selected model it is below \(n\) (Chapter 18
+§18.7). The framework bounds \(N\) but does not compute it, and \(n\) is
+not fixed by visible data. For \(N\) of astronomical size the
+distinguishability restoration at \(t = N\) is not directly observable.
+What an observer can measure is memory on \emph{accessible} timescales
+--- times short compared to \(\tau_B\), the hidden sector's intrinsic
+memory time --- not at recurrence. The accessible-timescale lemma
+supplies that memory, as conditional mutual information, wherever the
+stored record is read back (C4). It does not supply P-indivisibility on
+those windows: a readback gap is compatible with a population law that
+is divisible on every window short of recurrence ({[}Main §2.3{]}).
 
 For an illustration of retention, suppose that uniform exponential
 erosion in the iterated coarse channel gives a per-step retained
@@ -3069,10 +3069,10 @@ experimentally since Aspect's 1982 measurements and refined in
 loophole-free tests since 2015.
 
 \emph{(E3) Finite boundary entropy.} The entropy of any bounded region
-of spacetime is finite and scales as the boundary area rather than the
-volume. This is the holographic bound --- a theoretical bound rather
-than a direct observation --- supported by black-hole thermodynamics and
-applied to the cosmological horizon.
+of spacetime is finite and bounded above by a quantity of order the
+boundary area rather than the volume. This is the holographic bound ---
+a theoretical bound rather than a direct observation --- supported by
+black-hole thermodynamics and applied to the cosmological horizon.
 
 \emph{(E4) Spatial isotropy.} Observed physics is rotationally
 invariant; no spatial direction is preferred. Confirmed across
@@ -3153,11 +3153,13 @@ each result that uses it), and the update at a site contains no explicit
 copy of that site's present value. The second property is what the
 derivation of the wave equation in Stage 2 below uses.
 
-\emph{(A5) Linearity.} The wave equation governing \(\varphi\) is
-linear. The affine characterization uses the stipulated
-base-point-independent first differences. Linearity is a further
-restriction. Covariance under affine relabelling also permits nonlinear
-rules (SM §2.7).
+\emph{(A5) Linearity of the update.} The update map is linear; for the
+alphabet \(\mathbb{Z}/q\) this is equivalent to additivity of the
+update. A5 is a named conditional assumption, not a universal condition
+on the substratum: the results that use it state it as a hypothesis, and
+nonlinear updates are admissible. Base-point-independent first
+differences give exactly the affine rules, and A5 adds the zero-constant
+condition (SM §4.1).
 
 \emph{(A6) Background independence.} The dynamics is covariant under
 spatially varying internal-index transformations: a site-dependent
@@ -3179,9 +3181,9 @@ the graph itself evolves with the state, is a separate principle that
 shares the name.
 
 The reconstruction theorem's claim is that, for a finite substratum
-under E1--E7 and A2--A6 with M1-T, C2-mixing and the nearest-neighbor
-restriction, the \textbf{local propagating lattice/gauge residue} is
-fixed, including the listed Standard-Model/discrete outputs and
+under E1--E7, A2--A6, with M1-T and the nearest-neighbor restriction,
+the \textbf{local propagating lattice/gauge residue} is fixed, including
+the listed Standard-Model/discrete outputs and
 \(\hbar = c^3\epsilon^2/(4G\sigma)\) with their stated qualifications.
 Bell violation is handled independently by M1-B: a common
 measurement-independent deterministic completion exists only conditional
@@ -3239,14 +3241,14 @@ the stated continuum branch; they do not supply the integer-rank lattice
 assumption itself.
 
 The wave equation follows from center independence (A4), isotropy (E4),
-and linearity (A5), together with the nearest-neighbor restriction (an
-assumption beyond A3's bounded coupling degree). The unique second-order
-reversible nearest-neighbor dynamics compatible with these constraints
-has the form \(f = \alpha(x_1 + x_2 + \cdots + x_{2d}) \bmod q\), with
-coupling coefficient \(\alpha\). The coefficient is not the propagation
-speed: causal support travels at most one lattice edge per update
-whatever its value, and on the observer-level normalized branch it
-equals \(1/d\).
+and linearity of the update (A5), together with the nearest-neighbor
+restriction (an assumption beyond A3's bounded coupling degree). The
+unique second-order reversible nearest-neighbor dynamics compatible with
+these constraints has the form
+\(f = \alpha(x_1 + x_2 + \cdots + x_{2d}) \bmod q\), with coupling
+coefficient \(\alpha\). The coefficient is not the propagation speed:
+causal support travels at most one lattice edge per update whatever its
+value, and on the observer-level normalized branch it equals \(1/d\).
 
 The number of internal components per lattice site follows from the link
 count under H-link. It gives \(K = 2dm\), with the single-copy clause
@@ -3354,8 +3356,8 @@ restriction. The theorem does not exclude alternative substrates outside
 this class: intrinsically continuum theories (outside the finite class),
 intrinsically stochastic theories (violating A2), theories with
 unbounded coupling (violating A3), or theories violating center
-independence, linearity, or background independence (violating A4--A6).
-The framework's defense of A2--A6 is that they are the natural
+independence or background independence (violating A4 or A6). The
+framework's defense of A2--A4 and A6 is that they are the natural
 assumptions given the empirical inputs, but this defense is an argument
 rather than a theorem. A separate analysis would be needed to rule out
 alternatives violating any \(A_i\).
@@ -3399,7 +3401,17 @@ the particular data stated in Substratum Theorem 24: uniform
 hidden-coordinate relabelling of a finite \(\mathcal{C}_H\) and
 independently prepared decoupled enlargement preserve the coherent
 family; alphabet change retains its separate hypothesis. This is not a
-classification over all partitions of a structural class.
+classification over all partitions of a structural class. Here
+\(\mathcal G_{\text{sub}}\) denotes the data-preserving permutations of
+the representatives at the specified interface, and
+\([(S,\varphi)]/\mathcal G_{\text{sub}}\) denotes the classes of
+observational equivalence at that interface. The families of Substratum
+Theorem 24 are contained in \(\mathcal G_{\text{sub}}\) through the
+permutations their instances induce (for family (iii), the exchange of a
+representative and its decoupled enlargement); as maps of configurations
+their composites compare different carriers (family (iii)) rather than
+act on one carrier, and whether they generate observational equivalence
+at that interface is open.
 
 The gauge group is not a symmetry of a Lagrangian or an action. There is
 no Lagrangian at the substratum level; the substratum is a set with a
@@ -3547,9 +3559,13 @@ its scope.
 Model gauge group
 \(\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)\) acts on
 the emergent fields after Stage 2 of the reconstruction has produced
-them. It follows from the substratum construction (Stage 2) and acts on
-internal components within the blocks of the equivariant condensate
-\(\Sigma\).
+them. Conditionally on H-link with its single-copy clause and H-cust, it
+follows from the substratum construction (Stage 2): its reduction from
+the stabilizer \(\mathrm U(3)\times\mathrm U(2)\times\mathrm U(1)\) of
+the equivariant condensate \(\Sigma\) carries the amplitude-scale-gauge
+and background-independence premises, a specified charged matter action
+and the further physical input of {[}SM{]} Proposition 14a. It acts on
+internal components within the blocks of \(\Sigma\).
 
 \emph{Level 1 --- emergent Hamiltonian gauge.} A residual
 diagonal-unitary freedom \(H \to D H D^\dagger\) (where \(D\) is a
@@ -3779,22 +3795,23 @@ covariant closure G3 open. The horizon clock uses the background and its
 ordering premises, with alignment of the other arrows still open.
 
 The shared structure is not metaphor or analogy. The same local lattice
-sector that gives the Standard Model gauge group from the stabilizer of
-the equivariant condensate gives, under H-count, the Bekenstein-Hawking
-entropy as the boundary mode count. H-Bell is required only for
-identifying that local sector with the Bell-violating total completion.
-The conditions C1--C4 that characterize the memory-bearing sector ---
-whose conditional memory readback makes measurable --- for the
-visible-sector projection produce the persistence-based observer
-selection for the horizon-clock projection. The substratum gauge group
-\(\mathcal{G}_{\text{sub}}\) controls the gauge equivalences of the
-\textbf{locally reconstructed residue} across the three projections; it
-does not classify all preparation-indexed Bell-composite rules. The
-framework proposes that the three projections are co-derived from a
-single construction, not three separate applications of similar
-machinery; the common physical realization, the native operational
-completion and the covariant field equations with their source coupling
-G3 remain open.
+sector that gives, conditionally on H-link, H-cust and the further
+premises of the reduction (§2.5, Level 2), the Standard Model gauge
+group from the stabilizer of the equivariant condensate gives, under
+H-count, the Bekenstein-Hawking entropy as the boundary mode count.
+H-Bell is required only for identifying that local sector with the
+Bell-violating total completion. The conditions C1--C4 that characterize
+the memory-bearing sector --- whose conditional memory readback makes
+measurable --- for the visible-sector projection produce the
+persistence-based observer selection for the horizon-clock projection.
+The substratum gauge group \(\mathcal{G}_{\text{sub}}\) controls the
+gauge equivalences of the \textbf{locally reconstructed residue} across
+the three projections; it does not classify all preparation-indexed
+Bell-composite rules. The framework proposes that the three projections
+are co-derived from a single construction, not three separate
+applications of similar machinery; the common physical realization, the
+native operational completion and the covariant field equations with
+their source coupling G3 remain open.
 
 \hypertarget{the-qm-gr-incompatibility-as-a-category-error}{%
 \subsection{2.7 The QM-GR incompatibility as a category
@@ -3897,14 +3914,15 @@ prediction (Chapter 8), and the dark-sector predictions specific to the
 boundary-thermodynamic projection (Chapter 7). What the synthesis claim
 proposes is that these predictions are not independent: the same
 construction that produces the Standard Model would produce the
-gravitational sector. The same trace-out that gives the Standard Model
-gauge group from the stabilizer of the equivariant condensate gives,
-under H-count, the Bekenstein-Hawking entropy as the boundary mode
-count. On this proposal, the framework's derivations across Chapters 5,
-6, and 7 are not separate applications of similar machinery but
-co-derived consequences of a single construction; the common physical
-realization, the native operational completion and the covariant field
-equations with their source coupling G3 remain open.
+gravitational sector. The same trace-out that gives, conditionally on
+H-link, H-cust and the further premises of the reduction (§2.5, Level
+2), the Standard Model gauge group from the stabilizer of the
+equivariant condensate gives, under H-count, the Bekenstein-Hawking
+entropy as the boundary mode count. On this proposal, the framework's
+derivations across Chapters 5, 6, and 7 are not separate applications of
+similar machinery but co-derived consequences of a single construction;
+the common physical realization, the native operational completion and
+the covariant field equations with their source coupling G3 remain open.
 
 \hypertarget{what-follows}{%
 \subsection{2.8 What follows}\label{what-follows}}
@@ -4137,7 +4155,7 @@ The universality-class structure is broader than the substratum gauge
 group of Chapter 2. The substratum gauge group
 \(\mathcal{G}_{\text{sub}}\) relates some observationally equivalent
 substrata \emph{within OI's specific structural class} --- finite
-substrata satisfying A2--A6 of the reconstruction theorem; whether the
+substrata satisfying the reconstruction theorem's A2--A6; whether the
 stated generators exhaust the relevant equivalences is open. The
 universality-class equivalence operates more broadly: substrata in
 different structural classes can be observationally equivalent if they
@@ -4203,25 +4221,26 @@ because Level D is where the structural commitments become specific
 enough to produce specific numerical predictions.
 
 The relationship between Levels D and C deserves a separate remark. The
-finite scope and the structural conditions A2--A6 that define Level D
-are not the same as the observer-admission conditions C1--C4 that define
-Level B. C1--C4 concern the specified memory-bearing and physical
-persistence regime; finiteness and A2--A6 are conditions for membership
-in the finite OI class, the finite subclass of OI's \emph{specific}
-universality class within the observer-admitting subset. Some of these
-conditions relate to but are distinct from C's: finiteness of the total
-configuration space is the scope of the finite class and is not asserted
-of nature. C3 bounds the hidden-sector capacity needed for a given law.
-A2 (determinism via bijection) selects deterministic-substratum members
-of a universality class, but observers can in principle exist on
-stochastic dynamics that satisfy the partial-trace observational
-features differently. A3--A6 (bounded coupling, center independence,
-linearity, background independence) are pure class-specific conditions,
-required for OI's specific gauge-structure derivation but not necessary
-for observer admission. The Level D commitment selects a specific
-universality class within the observer-admitting subset, with both the
-empirical inputs of physics and the framework's choice of structural
-assumptions playing a role in the selection.
+finite scope and the structural conditions A2--A4 and A6 that define
+Level D are not the same as the observer-admission conditions C1--C4
+that define Level B. C1--C4 concern the specified memory-bearing and
+physical persistence regime; finiteness, A2--A4 and A6 are conditions
+for membership in the finite OI class, the finite subclass of OI's
+\emph{specific} universality class within the observer-admitting subset.
+Some of these conditions relate to but are distinct from C's: finiteness
+of the total configuration space is the scope of the finite class and is
+not asserted of nature. C3 bounds the hidden-sector capacity needed for
+a given law. A2 (determinism via bijection) selects
+deterministic-substratum members of a universality class, but observers
+can in principle exist on stochastic dynamics that satisfy the
+partial-trace observational features differently. A3, A4 and A6 (bounded
+coupling, center independence, background independence) are pure
+class-specific conditions, required for OI's specific gauge-structure
+derivation but not necessary for observer admission. The Level D
+commitment selects a specific universality class within the
+observer-admitting subset, with both the empirical inputs of physics and
+the framework's choice of structural assumptions playing a role in the
+selection.
 
 \textbf{The hierarchy nests.} Each deeper level is a more specific
 commitment, with Level A \(\supset\) Level B \(\supset\) Level C
@@ -4422,11 +4441,10 @@ the relationship between OI's cubic-lattice substratum and
 string-theoretic compactifications that reproduce the Standard Model.
 The two are not related by any \(\mathcal{G}_{\text{sub}}\) generator
 --- OI's bounded-coupling, deterministic structure is not preserved by
-string-theoretic compactifications, which violate A2 (determinism) and
-A5 (linearity) at the matrix-model bridge --- but they may produce
-equivalent algebra-channel pairs, making them universality-class
-equivalent at Level G4 even though they are not gauge-equivalent at
-Level G3.
+string-theoretic compactifications, which violate A2 (determinism) at
+the matrix-model bridge --- but they may produce equivalent
+algebra-channel pairs, making them universality-class equivalent at
+Level G4 even though they are not gauge-equivalent at Level G3.
 
 Level G4 compares systems at a specified interface by their visible
 algebra and channel. The comparison can include memoryless visible laws.
@@ -5279,9 +5297,9 @@ channel-level unitarity, memory/divisibility, commutant
 gauge-invariance) characterizing the cross-framework universality-class
 membership and identifying what transports between the two programs and
 what does not. The negative technical result on substratum-level
-equivalence (that string-theoretic matrix models fail OI's A2 and A5)
-and the positive result on universality-class equivalence are both
-developed there.
+equivalence (that string-theoretic matrix models fail OI's A2) and the
+positive result on universality-class equivalence are both developed
+there.
 
 Parts II--IV develop the framework's empirical content at the various
 levels identified in this chapter. The Level G3 × Level D predictions
@@ -5336,8 +5354,9 @@ the framework begins with two observation axioms. Tokened
 differentiation occurs, and it recurs. The second is a separate posit.
 The finite-capacity definition and the explicit hypotheses used in the
 derivations enter alongside them, including the structural assumptions
-A2--A6 with the finite-substratum scope of the reconstruction theorem,
-site factorization and the nearest-neighbour range (§4.2 and {[}Main
+A2--A4 and A6, with A5 for the results that use it, with the
+finite-substratum scope of the reconstruction theorem, site
+factorization and the nearest-neighbour range (§4.2 and {[}Main
 §4.5{]}). Other foundational physics programs commit to multiple
 primitives (string theory commits to extended one-dimensional objects,
 supersymmetry, and a specific dimensional structure; loop quantum
@@ -5427,23 +5446,27 @@ which case the framework's foundational economy has been compromised).
 The framework's content satisfies this discipline imperfectly but
 explicitly. The structural assumptions A2--A6 identified in Chapter 2's
 reconstruction theorem (determinism, bounded coupling, center
-independence, linearity, background independence), with its
-finite-substratum scope, are not derivable from the foundational
+independence, background independence, linearity of the update), with
+its finite-substratum scope, are not derivable from the foundational
 premise; they are restrictions on the class of substrata the
 reconstruction considers. The discipline requires acknowledging this
 honestly: the framework's uniqueness is \emph{within} the class of
 finite substrata defined by A2--A6 and the nearest-neighbor restriction,
 not absolute. Alternatives outside this class would require separate
-derivations. The framework's defense of A2--A6 is an argument from the
-empirical inputs of physics, not a derivation from the foundational
-premise --- A2 by the structural requirement that observer records not
-be erasable, A3--A6 by the empirical content of the observed gauge
-structure --- and empirical motivation does not make an assumption
-logically necessary. The same holds for site factorization, the
-identification of the configuration space as a product over sites: given
-it, the dynamics determines the coupling graph, but the dynamics alone
-has not been shown to select it. The honest acknowledgement is that the
-framework rests on the foundational premise \emph{plus} these
+derivations. The framework's defense of A2--A4 and A6 is an argument
+from the empirical inputs of physics, not a derivation from the
+foundational premise --- A2 by the structural requirement that observer
+records not be erasable, A3, A4 and A6 by the empirical content of the
+observed gauge structure --- and empirical motivation does not make an
+assumption logically necessary. The same holds for site factorization,
+the identification of the configuration space as a product over sites:
+given it, the dynamics determines the coupling graph, but no criterion
+that depends only on the shape of the product, the form the dynamics
+takes in its coordinates and a law the dynamics leaves invariant singles
+out, up to relabelling within sites and permutation of sites, an
+identification in which the dynamics couples sites {[}Main §3.3{]};
+whether other data select it is open. The honest acknowledgement is that
+the framework rests on the foundational premise \emph{plus} these
 assumptions, identified explicitly so that any reader can evaluate them.
 The posit ledger of {[}Main §4.5{]} collects them: it is the audited
 inventory of the explicit premises the derivations consume, not an
@@ -6550,16 +6573,19 @@ This chapter's content is structured. Section 5.2 establishes the
 minimal mathematical object --- a set with a deterministic bijection of
 bounded coupling degree, with the coupling graph read off from the
 bijection once a product factorization of the state space is given; the
-factorization itself is an input the dynamics has not been shown to
-select. Section 5.3 selects \(d=3\) within A4's assumed periodic-lattice
-class under the continuum conditions: propagating gravity and stable
-matter give the two bounds, and boundary-entropy concordance is a
-further consistency check. Section 5.4 develops the observer-level
-lattice-wave branch and its staggered factorization, then states H-link:
-the physical carrier is a copy of the six signed links, possibly with
-multiplicity, with \(K=6\) only on the single-copy branch. Section 5.5
-derives the exact six-link \((3,2,1)\) decomposition and, under H-link +
-H-cust plus the stated gauge premises, the corresponding
+factorization itself is an input, and no criterion depending only on its
+shape, the form the dynamics takes in its coordinates and a law the
+dynamics leaves invariant singles out, up to relabelling within and
+permutation of sites, a factorization in which the dynamics couples
+sites {[}Main §3.3{]}. Section 5.3 selects \(d=3\) within A4's assumed
+periodic-lattice class under the continuum conditions: propagating
+gravity and stable matter give the two bounds, and boundary-entropy
+concordance is a further consistency check. Section 5.4 develops the
+observer-level lattice-wave branch and its staggered factorization, then
+states H-link: the physical carrier is a copy of the six signed links,
+possibly with multiplicity, with \(K=6\) only on the single-copy branch.
+Section 5.5 derives the exact six-link \((3,2,1)\) decomposition and,
+under H-link + H-cust plus the stated gauge premises, the corresponding
 condensate-stabilizer/local-gauge construction. Section 5.6 develops the
 spin--taste grading, the open weak-chirality hypothesis H-χ' and the
 anomaly calculation for the specified family on the nonzero-\(Y_Q\)
@@ -6587,7 +6613,7 @@ amplitude-scale gauge and a specified charged matter action.
 The chapter takes as input the framework's prior content. The
 quantum-mechanical emergence theorem of Chapter 1 is invoked where
 needed but not reproved. The reconstruction theorem of Chapter 2
-provides the finite-substratum scope, the structural assumptions A2--A6
+provides the finite-substratum scope, the structural assumptions A2--A6,
 and the stated modeling/completeness conditions and nearest-neighbor
 premise under which the \textbf{local lattice/gauge residue} is uniquely
 fixed. The Bell-inclusive completion is not uniquely determined by that
@@ -6630,7 +6656,11 @@ for at least one state \(s \in S\). The coupling graph is not an
 additional structure imposed on the system; once the factorization is
 given, it is read off from the bijection. The factorization itself is an
 input --- site factorization, in the posit ledger of {[}Main §4.5{]} ---
-and the dynamics alone has not been shown to select it.
+and no criterion depending only on its shape, the form \(\varphi\) takes
+in its coordinates and a law \(\varphi\) leaves invariant singles out,
+up to relabelling within and permutation of the factors, a factorization
+in which \(\varphi\) couples distinct factors {[}Main §3.3{]}; whether
+other data select it is open.
 
 Minimizing the coupling degree --- the number of edges per vertex ---
 over all product decompositions does not select it. The wave equation in
@@ -9095,13 +9125,13 @@ boundary modes --- the degrees of freedom at the horizon itself ---
 under a posited bound on the deep sector's influence on the boundary
 layer, H-BD, with influence time \(\tau_{BD}\): the corrections are then
 of order \(t/\tau_{BD}\), which is \(10^{-32}\) for laboratory processes
-when \(\tau_{BD} \gtrsim 1/H\), a value that is not derived, and for the
-framework's linear update the bound with an influence time longer than
-two update steps holds only if the deep sector does not act on the
-boundary at all ({[}GR §3.2{]}). The transition data fix the emergent
-dynamics in units of inverse time but not the action scale that converts
-it to energy, so this step does not bear on \(\hbar\): with Step 3 it is
-a consistency check, and the calibration of Step 4 fixes \(\hbar\).
+when \(\tau_{BD} \gtrsim 1/H\), a value that is not derived, and under
+A5 the bound with an influence time longer than two update steps holds
+only if the deep sector does not act on the boundary at all ({[}GR
+§3.2{]}). The transition data fix the emergent dynamics in units of
+inverse time but not the action scale that converts it to energy, so
+this step does not bear on \(\hbar\): with Step 3 it is a consistency
+check, and the calibration of Step 4 fixes \(\hbar\).
 
 \textbf{Step 3 (dimensional analysis of \(\hbar\)).} The cancellation of
 surface gravity in Step 4 leaves \(c\), \(\epsilon\) and \(G\) as
@@ -9183,19 +9213,19 @@ therefore, \(\epsilon^2\) is two thirds of the squared lattice spacing,
 and the lattice spacing is \(\sqrt{6\sigma}\,l_p\) ({[}GR §3.1{]}); one
 mode per area \(\epsilon^2\) does not establish one nat per mode.
 
-The counting also sits at the intersection of an independent family of
-results: the Bekenstein bound and Bousso's covariant entropy bound each
-cap the entropy of a region by its boundary area in Planck units ---
-area-law mode counting reached from quantum field theory and from
-light-sheet geometry respectively. One caution keeps the logic clean:
-those bounds are formulated with \(\hbar\) already in hand, and the
-framework's relation for \(\hbar\) comes downstream of this counting, so
-the family can serve only as downstream convergence --- the emergent
-theory, once \(\hbar = c^3\epsilon^2/(4G\sigma)\) is fixed, satisfies
-both bounds --- and never as motivation for the counting, which stands
-on the definitional argument above alone. Citing the bounds as
-motivation would re-import the circularity that the definitional
-argument removed.
+The counting is also motivated by an independent family of results: the
+Bekenstein bound and Bousso's covariant entropy bound each cap the
+entropy of a region by its boundary area in Planck units --- area-law
+entropy bounds reached from quantum field theory and from light-sheet
+geometry respectively. One caution keeps the logic clean: those bounds
+are formulated with \(\hbar\) already in hand, and the framework's
+relation for \(\hbar\) comes downstream of this counting, so the family
+can motivate the counting but never serve as a premise of it; the
+counting stands on the definitional argument above alone. Deriving the
+counting from the bounds would re-import the circularity that the
+definitional argument removed. Whether the emergent theory, once
+\(\hbar = c^3\epsilon^2/(4G\sigma)\) is fixed, satisfies both bounds is
+unresolved.
 
 \textbf{The consequences of the gap equation.} Given \(\epsilon\), the
 gap equation fixes \(\hbar\); the specific relationship
@@ -11681,7 +11711,7 @@ in specific limits.
 
 The bridge would be: identify the framework's finite-bijection structure
 with a specific matrix model whose continuum limit produces a
-string-theoretic spacetime. The finite scope and five structural axioms
+string-theoretic spacetime. The finite scope and four structural axioms
 must be checked for compatibility under such a bridge.
 
 \emph{Finiteness.} The framework's finite-only results use a
@@ -11714,11 +11744,6 @@ translations up to gauge, and the update at a site contains no explicit
 copy of that site's present value. Matrix models have natural
 translation symmetries, which supply the first clause; the second is a
 further condition on the matrix-model update.
-
-\emph{A5 (linearity).} The framework's emergent dynamics is linear at
-the visible-sector level. Matrix models with linear evolution on matrix
-degrees of freedom are consistent; non-linear matrix dynamics would not
-be.
 
 \emph{A6 (background independence).} The framework's assumption is
 covariance under spatially varying internal-index transformations, with
@@ -19103,14 +19128,14 @@ exact-return form. Infinite hidden sectors would break the finite-order
 argument that drives that form. P-indivisibility itself does not require
 finite \(S\): any revival of distinguishability between the visible laws
 of two roots implies it, whatever the size of the hidden sector. For the
-selected linear update on the infinite lattice, with prime \(q\), a
-nonzero coupling coefficient, a uniform product prior on the hidden
-sites and lattice-convex visible windows, no such revival occurs, and
-the process is P-divisible at every horizon. Accessible non-Markovianity
-would survive through readback, and the imported representation is gated
-by (T) rather than by recurrence, so for that update and prior an
-infinite substratum removes this route rather than the framework's
-quantum representation.
+exact linear rule of the selected model on the infinite lattice, with
+prime \(q\), a nonzero coupling coefficient, a uniform product prior on
+the hidden sites and lattice-convex visible windows, no such revival
+occurs, and the process is P-divisible at every horizon. Accessible
+non-Markovianity would survive through readback, and the imported
+representation is gated by (T) rather than by recurrence, so for that
+update and prior an infinite substratum removes this route rather than
+the framework's quantum representation.
 
 Finite information is therefore neither a quantitative claim about the
 specific cardinality nor a metaphysical preference for finitism. For a
@@ -19149,7 +19174,8 @@ framework does not adopt; Chapter 3 §3.2 holds that random permutations
 of finite sets typically lack the structure C1--C4 require.
 
 The substratum's cardinality is not fixed by visible data. {[}Substratum
-§4{]} bounds only the visible-plus-boundary sector,
+§4{]} bounds, with E3 read as a Hilbert-space dimension cutoff, only the
+visible-plus-boundary sector,
 \(|\mathcal{C}_V \times \mathcal{C}_B| \le e^{10^{122}}\) at the de
 Sitter horizon; the deep sector's cardinality is gauge (above). For
 illustration only, if \(|S|\) were of order \(e^{10^{122}}\), the first
@@ -19160,8 +19186,8 @@ sharper: no bijection of that set has period above \(g(|S|)\), with
 \(\ln g(|S|) \sim \sqrt{|S| \ln |S|} \sim 10^{61}\, e^{5 \times 10^{121}}\).
 
 The exactly linear rule on a fixed coupling graph is far more
-constrained than an arbitrary bijection. Under linearity (A5, Chapter 2
-§2.4) the update is an invertible linear map of
+constrained than an arbitrary bijection. Under A5 (Chapter 2 §2.4) the
+update is an invertible linear map of
 \(S = (\mathbb{Z}/q\mathbb{Z})^D\), where \(D\) counts every stored
 component, including the previous-time copy that a second-order rule
 carries. Its powers \(\varphi^0, \ldots, \varphi^{N-1}\) are distinct
@@ -20703,14 +20729,14 @@ with action \(S \sim O(1)\), giving a suppression \(e^{-O(1)}\) rather
 than the electroweak \(e^{-2\pi/\alpha_W}\). This mechanism is
 \textbf{retracted}, and the reason is structural rather than
 quantitative. The substratum has no Euclidean action functional: it is
-the deterministic linear bijection of the wave-equation update rule
-(Chapter 2), not a path-integral system. ``Substratum-level instantons
-with action \(S \sim O(1)\)'' is therefore type-mismatched with what the
-substratum is --- there is no action whose minima would constitute
-instantons. The correct picture is the one Chapter 6's treatment of
-baryon number already gives: substratum-level \(B\) is conserved at the
-bilinear level, and non-perturbative \(B+L\) violation enters through
-the \emph{emergent} fermion-determinant topology governed by standard
+the deterministic bijection of the update rule (Chapter 2), not a
+path-integral system. ``Substratum-level instantons with action
+\(S \sim O(1)\)'' is therefore type-mismatched with what the substratum
+is --- there is no action whose minima would constitute instantons. The
+correct picture is the one Chapter 6's treatment of baryon number
+already gives: substratum-level \(B\) is conserved at the bilinear
+level, and non-perturbative \(B+L\) violation enters through the
+\emph{emergent} fermion-determinant topology governed by standard
 sphaleron physics. There is no additional substratum-level
 baryon-number-violating channel.
 
@@ -20821,14 +20847,14 @@ particular bijection \(\varphi\) rather than some other? Why these
 particular initial conditions for the bijection's evolution?
 
 \textbf{Framework status.} Partially addressed, partially outside scope.
-The reconstruction theorem establishes --- under its stated modeling,
-mixing and nearest-neighbor premises --- uniqueness only of the
-\textbf{local propagating lattice/gauge residue}. The Bell-inclusive
-full substratum remains underdetermined: H-Bell conditions the existence
-of the adopted preparation-indexed Bell completion, and uniqueness of
-that Bell-composite rule remains open. The question ``why this
-\(\varphi\)?'' therefore has a gauge-local layer and an additional
-Bell-completion layer.
+The reconstruction theorem establishes --- under its stated modeling and
+nearest-neighbor premises --- uniqueness only of the \textbf{local
+propagating lattice/gauge residue}. The Bell-inclusive full substratum
+remains underdetermined: H-Bell conditions the existence of the adopted
+preparation-indexed Bell completion, and uniqueness of that
+Bell-composite rule remains open. The question ``why this \(\varphi\)?''
+therefore has a gauge-local layer and an additional Bell-completion
+layer.
 
 \emph{Within the reconstructed local equivalence class.} Gauge --- no
 answer is physically required for representative choices that Theorem 24
@@ -20838,12 +20864,12 @@ all Bell-inclusive completions with one another.
 \emph{Why this equivalence class rather than another.} The framework's
 axioms --- deterministic bijectivity, causal partition, classical
 probability --- constrain the class. The reconstruction's model-class
-assumptions (bounded coupling, center independence, linearity and
-background independence, with the nearest-neighbor restriction and the
-cubic lattice; Chapter 2) and the construction inputs of Chapters 5--7
-narrow it further, and the structural content derived under them is what
-the empirical record tests. But the axioms themselves are not derived
-from anything deeper.
+assumptions (bounded coupling, center independence and background
+independence, with A5 in the wave-equation model, with the
+nearest-neighbor restriction and the cubic lattice; Chapter 2) and the
+construction inputs of Chapters 5--7 narrow it further, and the
+structural content derived under them is what the empirical record
+tests. But the axioms themselves are not derived from anything deeper.
 
 The existence question --- ``why does \((S, \varphi)\) exist at all?''
 --- is the framework's irreducible mystery. The framework's structural
@@ -20909,8 +20935,11 @@ Standard Model from a cubic lattice'' and ``the lattice is cubic because
 we observe \(\mathrm{SU}(3)\)'' are one fact stated in two directions.
 The threshold \(\delta_0\) and the absolute mass scales are likewise
 empirical. \emph{Tier 3 --- stipulation.} Site factorization (the
-identification of sites, which the dynamics has not been shown to select
-and coupling-degree minimization does not), the single-copy clause of
+identification of sites, which, since the dynamics couples sites in it,
+no criterion depending only on its shape, the form the dynamics takes in
+its coordinates and a law the dynamics leaves invariant singles out up
+to relabelling within and permutation of sites {[}Main §3.3{]},
+coupling-degree minimization among them), the single-copy clause of
 H-link (from which \(K=2d\) follows), the nearest-neighbor restriction,
 and the C1--C4 architecture itself are choices about what counts as
 physical structure rather than facts the bijection forces; they are
@@ -23181,12 +23210,12 @@ average over \(d\) therefore lies within \(\ell_1\) distance
 \(2t/\tau_{BD}\) of \(\delta_{x_j}[\pi_V((\varphi^{VB})^n(x_i, b))]\),
 and the average over \(b\) keeps the bound. \(\square\)
 
-Nothing in the framework fixes \(\tau_{BD}\). For a linear update on a
-finite abelian group with \(\mathcal{C}_D\) a direct summand, H-BD with
-\(\tau_{BD} > 2\Delta t\) holds if the deep sector does not enter the
-\(V \times B\) update and fails otherwise, and the linear lattice update
-of {[}Main §3.2{]} does not meet that condition at any cut where a
-boundary site has a deep neighbour ({[}GR §3.2{]}).
+Nothing in the framework fixes \(\tau_{BD}\). For a linear update (A5)
+on a finite abelian group with \(\mathcal{C}_D\) a direct summand, H-BD
+with \(\tau_{BD} > 2\Delta t\) holds if the deep sector does not enter
+the \(V \times B\) update and fails otherwise, and the linear lattice
+update of {[}Main §3.2{]} does not meet that condition at any cut where
+a boundary site has a deep neighbour ({[}GR §3.2{]}).
 
 \textbf{Lemma B.4.3 (Causal cone).} \emph{Let the bijective update act
 on a finite product of site configuration spaces, with the uniform
@@ -24689,14 +24718,15 @@ horizon in the lattice frame, the area-averaged orientation factor is
 \(3/2\) and the lattice spacing is \(\sqrt{6\sigma}\, l_p\).
 
 A referee who denies that the universe as a whole is finite does not
-thereby reject the Bekenstein bound, which is independently established
-in semiclassical gravity and string theory across multiple programs
-(Hawking 1976, Bekenstein 1981, `t Hooft 1993, Susskind 1995, Bousso
-1999, and many subsequent developments): the bound constrains the
-observationally accessible sector and does not establish finiteness of
-the whole of \(S\). The framework's finite-only results agree with
-mainstream physics' commitment to the Bekenstein bound on the accessible
-sector and make no claim about the whole of \(S\).
+thereby reject the Bekenstein bound, which is supported in semiclassical
+gravity and string theory across multiple programs (Hawking 1976,
+Bekenstein 1981, 't Hooft 1993, Susskind 1995, Bousso 1999, and many
+subsequent developments): the bound constrains the observationally
+accessible sector and does not establish finiteness of the whole of
+\(S\). These programs motivate input E3 but do not establish it: E3
+enters as a posit, and whether the framework's visible sector is
+compatible with the bound is unresolved. The framework's finite-only
+results make no claim about the whole of \(S\).
 
 \textbf{The ``finite degrees of freedom'' framing.} The standard
 intuition that ``the universe has infinitely many degrees of freedom''
@@ -25938,11 +25968,15 @@ value of \(\hbar\). Developed in Chapter 7 §7.3 and Appendix B §B.4.
 \textbf{Gauge group.} A continuous group of local symmetries under which
 the dynamics is invariant. The Standard Model gauge group is
 \(\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)\).
-Conditionally on H-link, the framework derives this gauge group from the
-stabilizer of a cubic-equivariant condensate with distinct block values
-on the substratum lattice (the coupling matrix itself is scalar); the
-stabilizer computation is exact, the physical-carrier identification is
-the premise. Developed in Chapter 5.
+Conditionally on H-link with its single-copy clause and H-cust, the
+framework obtains this gauge group from the stabilizer of a
+cubic-equivariant condensate, the reduction carrying the
+amplitude-scale-gauge and background-independence premises, a specified
+charged matter action and the further physical input of {[}SM{]}
+Proposition 14a with distinct block values on the substratum lattice
+(the coupling matrix itself is scalar); the stabilizer computation is
+exact, the physical-carrier identification is the premise. Developed in
+Chapter 5.
 
 \textbf{Generation (fermion).} In the Standard Model, the three sets of
 fermions with identical gauge-quantum-number assignments but different
@@ -27129,4 +27163,4 @@ convergence in proteins. In: V. Bryson \& H. J. Vogel (eds.),
 {[}Origin of the molecular clock hypothesis.{]}
 
 \end{document}
-% source-sha256: 5e8c3233e68baa4eceecd22aeba912044ec797ea36c3eced8608a3b117617c4d
+% source-sha256: 0964a30b7c00dca6b692c37ef2d75fa0b7771b0c71126f8bc9d0001612f439f9

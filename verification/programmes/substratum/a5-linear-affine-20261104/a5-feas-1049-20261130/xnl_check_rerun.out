@@ -1,0 +1,8 @@
+n=2 F(0)=0 additivity defect=1 downward transfer at every level m<n: True
+n=3 F(0)=0 additivity defect=1 downward transfer at every level m<n: True
+n=4 F(0)=0 additivity defect=1 downward transfer at every level m<n: True
+n=16 F(0)=0 additivity defect=1 downward transfer at every level m<n: True
+ring 3 n 2 fixed points 8
+ring 4 n 2 fixed points 4
+ring 5 n 2 fixed points 2
+ring 3 n 3 fixed points 2
