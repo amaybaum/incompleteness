@@ -1,6 +1,6 @@
 # BORN-MIX: minimum readout-mixing conditions for the §18.2 mechanism, with measure and exponent kept separate (plan, draft 2)
 
-**Standing.** Draft plan, paper only, model-written. Revision 2 applies the independent review of draft 1 (REVISE; B-1 to B-7, N-1 to N-12). It authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript or record. No scripts or simulations. Constructions are checked by hand at $|\mathcal C_V|\le 3$, $|H|\le 4$. An optional exact-rational check of these constructions is allowed as a checkpoint.
+**Standing.** Draft plan, paper only, model-written. Revision 2 applies the independent review of draft 1 (REVISE; B-1 to B-7, N-1 to N-12). It authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript or record. No scripts or simulations. Constructions are checked by hand at $|\mathcal C_V|\le 3$, $|H|\le 4$.
 
 **Owner direction.** `amaybaum`, 2026-12-05, #914 comment 7446188258: "Born probabilities: the minimum readout-mixing conditions needed by the existing §18.2 mechanism, distinguishing measure selection from exponent selection". The owner added that invariance of the uniform ensemble "does not explain why physical preparations select it", and that measure, mixing and exponent "must remain distinct scientific questions".
 
@@ -9,7 +9,7 @@
 - (M) what posit (iv) supplies toward measure selection, and what it leaves open;
 - (B) whether any existing OI principle bears on the quadratic exponent.
 
-Part (a) is "blocked: owner questions" (O1, O5), so (B) runs only as stated under its readiness. **Accountable Issue:** #1059.
+(B) is authorized under #1059 (a) and O5 by the owner at #914 comment 7447093116. **Accountable Issue:** #1059.
 
 **Inputs.**
 - On `main`: Book §18.2; Main §3.1, §3.4 and §4.5 (iv), (v); GR §3.3; `BS-PLAN.md` and `BS-PAPER-RESULT.md`.
@@ -85,7 +85,7 @@ Added here:
 - T-X2 does not imply X-H uniformly (rare histories); a construction is required.
 
 **Strictness constructions.** Each has a stated model and horizon.
-- **W3 without (v).** Finite bijective model; the canonical dilation of an i.i.d. uniform law with $\tau_B=\infty$, at $n_V=2$, $|H|=4$, $K_{\max}=2$. Read cells retain point masses, so full TV ≥ 1/2, while $r_k=0$ and $M_k=0$.
+- **W3 without (v).** Finite bijective model; the cyclic-shift bijection $(x,a,b)\mapsto(a,b,x)$, $n_V=2$, $|H|=4$, counting law, $K_{\max}=1$ (records $X_0,X_1,X_2$). Read cells retain point masses, so full TV ≥ 1/2, while $r_k=0$ and $M_k=0$.
 - **X-H without W3.** General (M1) kernel model, with $\pi_H$ kept distinct from $\mu$'s hidden marginal.
 - **X-A without X-H.** Rare histories.
 - **X-C without X-A.** Signed deviations that alternate and cancel in the Cesàro average. If no construction is found, that converse is labelled OPEN.
@@ -117,11 +117,7 @@ Added here:
 
 **Separation lemma.** It is stated in the finite bijective model with horizon $K_{\max}$, and it is the formal basis for K1.
 - **Witness 1.** The canonical dilation with $\tau_B=\infty$, the counting prior and $M_k\ge m_0>0$. It satisfies (iv). Its sup full TV ≥ sup $r_k$ ≥ $\varepsilon_{\min}(m_0,n_V)>\varepsilon$, so it fails (v).
-- **Witness 2.** A $\varphi$-invariant non-counting law:
-  - unequal weights on a conserved label that is never read;
-  - times a sector whose fresh reads keep the full TV from $\pi_H$ at 0 up to $K_{\max}$, with $\pi_H$ that law's hidden marginal.
-
-  It satisfies (v) with ε = 0 up to $K_{\max}$, and it fails (iv).
+- **Witness 2.** $K(x,h;\cdot)=\delta_{\sigma(x)}$ with $\sigma$ a permutation of $\mathcal C_V$, so nothing hidden is read; $\mu=u_{\mathcal C_V}\otimes w$, with $w$ a non-uniform law on a conserved, unread hidden label. $\mu$ is $\varphi$-invariant, the hidden conditional equals $\pi_H=w$ for every history at every $k$, so (v) holds with ε = 0 at every horizon, and (iv) fails because its maximum-entropy law compatible with the records is uniform on the label.
 - **Scope.** The lemma separates (iv) and (v) as propositions. It does not by itself address Main's "same open dynamical question".
 
 **Labels.** First match, in this order:
@@ -134,7 +130,7 @@ Added here:
 
 ## (B) Exponent selection
 
-**Readiness.** B1 runs only on explicit owner authorization covering #1059 (a) and O5; otherwise B is recorded as not run.
+**Readiness.** Authorized (#914 comment 7447093116); B1 runs in parallel with X1–M1. Stage R follows all stages.
 - BORN-SRC-1 (#914 c.6567852459) found the relevant lemma already known: Logiurato–Smerzi, arXiv:1202.2728; Aaronson, quant-ph/0401062; Masanes–Galley–Müller, arXiv:1811.11060.
 - O5, BORN-1 to a cited scope remark, is open.
 - B does not touch O1 (Gleason-type context independence, (d)).
@@ -170,8 +166,8 @@ Added here:
 
 | Control | Construction | Required outcome |
 |-|-|-|
-| CC-static | finite bijective model; the period-2 revival bijection of Main §3.4 ($n_V=2$, two hidden states, $\tau_B=\infty$, counting prior), with one bit of conditional memory at $k=2$, confirmed by hand at stage 0 | satisfies (iv); $\sup r\ge\varepsilon_{\min}(M_k,n_V)$, so W3 fails below that ε; $\sup d\ge f^{-1}(M_k)$, so X-H fails below that η; a candidate X condition that passes it is void |
-| CC-static-blind | the i.i.d. uniform canonical dilation of the W3-without-(v) construction | passes W3 ($r_k=0$, $M_k=0$) and fails (v) (full TV ≥ 1/2): separates X from Main's hypothesis |
+| CC-static | finite bijective model; the swap bijection $\varphi(x,h)=(h,x)$ ($n_V=2$, $|H|=2$, $\tau_B=\infty$, counting law; $X_{k+2}=X_k$, $M_1=M_2=1$ bit; $\sup r=\sup d=1/2$) | satisfies (iv); $\sup r\ge\varepsilon_{\min}(M_k,n_V)$, so W3 fails below that ε; $\sup d\ge f^{-1}(M_k)$, so X-H fails below that η; a candidate X condition that passes it is void |
+| CC-static-blind | the cyclic-shift bijection $(x,a,b)\mapsto(a,b,x)$, $n_V=2$, $|H|=4$, counting law, $K_{\max}=1$ (records $X_0,X_1,X_2$) | passes W3 ($r_k=0$, $M_k=0$) and fails (v) (full TV ≥ 1/2): separates X from Main's hypothesis |
 | CC-classical | classical i.i.d. or Markov law with fresh randomness (X5), general (M1) model | passes X-H and lies in $Q_{\mathrm{fb}}$; must not yield SOURCED in (M) or SELECTS in (B) |
 | CC-p | monomial arm: the same records under $|U|^p$, $p\ne2$, on monomial dilations, used only as a filter on SELECTS. Live arm: a non-monomial unitary (Hadamard), row sum $2^{1-p/2}\ne1$ for $p\ne2$ | a (B) route that does not flag the live arm is void; no route that passes the monomial arm may label SELECTS |
 | CC-repro | reproduction of QR-LAW's disclosed backward-solved parameter (`cos^2(pi/8)`, θ = 4.482173; not blind) | a parameter solved to fit a weight is GAP, never SOURCED |
@@ -182,12 +178,12 @@ The writer is the designated writer named in the owner's authorization. The revi
 
 | Stage | Content | Decision rule | Bound |
 |-|-|-|-|
-| 0 | Fix definitions, targets, labels and controls (this plan); confirm the CC-static instance | independent review, then owner authorization to freeze (§A.50 item 5) | at most one cycle |
+| 0 | Fix definitions, targets, labels and controls (this plan) | independent review, then owner authorization to freeze (§A.50 item 5) | at most one cycle |
 | X1 | (v)⇒W3⇒X-H; the two W3/T-X1/T-X4 implications; T-X2 bounds; strictness constructions | label each arrow and converse Pp, REFUTED or OPEN | about 4 pages; at most two cycles |
 | X2 | X-A, X-C; T-X3 sufficiency and necessity; Azuma constant; correction bounds | as X1 | about 4 pages; at most two cycles |
 | M1 | supply map of (iv); routes M-b to M-d from recorded results; separation lemma | first match as listed under (M) | about 3 pages; at most one cycle |
-| B1 | B-a lemma; B-b1 proof; B-b2 citation check; B-c | label per route | about 2 pages; at most one cycle; runs only as (B) readiness states |
-| R | generated verdict text per question; §A.42 item 8 trace | text generated from the labels; no valence beyond them (§A.22) | at most one cycle |
+| B1 | B-a lemma; B-b1 proof; B-b2 citation check; B-c | label per route | about 2 pages; at most one cycle; runs in parallel with X1–M1 |
+| R | after all stages: generated verdict text per question; §A.42 item 8 trace | text generated from the labels; no valence beyond them (§A.22) | at most one cycle |
 
 **Stops.**
 - **S1.** A control fails: the stage is void, nothing is labelled, and the owner is told.
@@ -209,7 +205,7 @@ A refuted arrow is recorded and does not stop the unit.
 | Necessary and sufficient directions are separate | X1, X2: one label per direction |
 | Verdicts only over green controls | controls table filled before each stage's labels |
 | Off-`main` support traced | stage R: §A.42 item 8 classification |
-| No computation beyond the optional exact-rational check | stage review confirms the constructions at the stated sizes |
+| No computation | stage review confirms the hand checks at the stated sizes |
 
 ## Deferred (not decided here; nothing here depends on them)
 
@@ -217,4 +213,4 @@ A refuted arrow is recorded and does not stop the unit.
 - R-SEL D2.
 - QR-LAW's further stages: J4 classes on $K'$.
 - The four consistency findings identified for the owner: K1, K3, K5 and K6 (owner item 7, separate).
-- O1, O5 and #1059 (c), (d).
+- O1, the owner's decision on O5, and #1059 (c), (d).
