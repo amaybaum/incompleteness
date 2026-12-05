@@ -1,8 +1,10 @@
 # G3-A/B/C: physical energy, gravitational coupling and vacuum-energy decoupling (#873)
 
-**Status.** Plan, rev1, for independent re-review. Paper-only. No stage runs before the plan is accepted and the owner authorizes execution.
+**Status.** Plan, rev2, for independent re-review. Paper-only. No stage runs before the plan is accepted and the owner authorizes execution.
 
-**Revision.** rev1 answers the independent review of rev0 at `299c3b21`. That review returned REVISE: eight blocking findings (R1–R8) and four nits (R9–R12), all applied here. rev1 also applies the owner's guidance on the three directions and the division of work with Codex (§1.3).
+**Revision.**
+- rev1 answered the independent review of rev0 at `299c3b21` (REVISE: eight blocking findings R1–R8, four nits R9–R12). It also applied the owner's guidance on the three directions and the division of work with Codex (§1.3).
+- rev2 answers the same reviewer's delta re-review of rev1 at `293c2ef4` (REVISE: four blocking findings N1–N4, four nits N5–N8), all applied here.
 
 **Authority.** Owner `amaybaum`, 2026-12-05, WP-2 writer session chat, recorded at #873 c.7441126093:
 - G3 is redirected, not deferred. "G3-A and G3-B are the immediate priorities. G3-C may follow naturally from their resolution."
@@ -41,8 +43,8 @@ Each entry states its evidence status. "Model-reviewed" means a paper derivation
 | Physical-energy criteria T4a–T4e, and which of them discriminate: T4b(ii) uniqueness and T4d correspondence do; T4a and T4c do not | `gravity/energy-inv-873-20261130/PLAN.md:70-78` | Accepted plan | The criteria E-a to E-g of §4 are built from them |
 | Q2R tori: the bond total spans the real conserved polynomial totals through degree two modulo constants, with a local balance current. Physical energy, higher-degree uniqueness and phase selection are open. A fixed-step discrete Lagrangian gives no exact energy conservation through Noether (P-3). | `substratum/nl-energy-1049-20261201/PRESERVATION.md:9`; `NE-PAPER-RESULT.md:35` | Model-reviewed, independent ACCEPT | Class C-Q2R (§2). The gap between invariant and physical energy is G3-A's question |
 | The SM:811 energy fails positive-definiteness on the full space | `substratum/hzm-energy-sourcing-20261126/REPORT-r3.md` §0 | Model-reviewed | Input to A1 |
-| The real lift has a conserved quadratic. The RD6 cut has no physically interpreted real energy (SOURCE GAP). | `verification/audits/foundations/a1-07-p7-energy-state/DECISION.md:3` | Recorded decision | Input to A1 |
-| Any function constant on orbits is conserved. Existence is trivial; locality is the content. | `gravity/drafts/g3-hom-20261119/RESULT.md:68-75` | Model-reviewed | K-TRIV |
+| The real lift has a conserved quadratic. The RD6 cut has no physically interpreted real energy (SOURCE GAP). | `verification/audits/foundations/a1-07-p7-energy-state/DECISION.md:3`, `:18` | Recorded decision | Input to A1 |
+| Any function constant on orbits is conserved. Existence is trivial; locality is the content. | `gravity/drafts/g3-hom-20261119/RESULT.md:82` | Model-reviewed | K-TRIV |
 | Rounded rule, 47 tested classes: only λN is conserved and additive | `gravity/drafts/g3-w1-20261120/RESULT.md:3-5`, `:31-50` | WIP / UNVERIFIED, no independent review | Consistency check K-A2 only, not a fixed input |
 | Q-P3, a real additive conserved E for the rounded rule, is an existing planning-only lane | `gravity/grav-phys-873-20261130/VERDICT-S5.md:50`; #873 c.7123396974 | Planning lane | Stage 0 decides whether A2(iii) is that lane or replaces it |
 | W1 is not derived by any examined argument | `physical-realization/w1-1-20261112/STATUS.md:48-84` | Model-reviewed | Not re-examined. W1 is a forbidden input (§3) |
@@ -97,13 +99,15 @@ A sub-question that depends on unlanded Codex work stops and records the depende
 
 - **C-LIN.** The exact linear rule of `papers/Main.md` (ledger items (viii), (x) nearest-neighbour range, (xi), (xiii)), with class P as ENERGY-INV fixes it.
 - **C-RND.** The rounded rule as `papers/SM.md:298` states the two roles of the dynamics, on the tori the G3-W1 classes use.
-- **C-Q2R.** The Q2R tori of NL-ENERGY (d = 2, 3, side ≥ 3). It is a nonlinear member, outside A5. Examining it adopts nothing: A5 is a named conditional assumption, and a class without it is examined as an alternative.
-- **C-EMG.** The emergent description at the visible interface: Ω_eff and `H_phys = a_* Ω_eff` of GR §2–§3, under the conditions those sections state.
+- **C-Q2R.** The Q2R tori of NL-ENERGY (d = 2, 3, side ≥ 3). Q2R is a different rule from OI's φ and lies outside A5. It is examined only as an investigation of the posit A5 (§A.29), not as OI's dynamics.
+  - Every label obtained on C-Q2R is stated as "conditional on replacing A5 (not adopted)".
+  - A positive C-Q2R chain is reported to the owner and is never presented as an OI-native result. Replacing A5 is a §A.50 item 6 decision the plan does not take.
+- **C-EMG.** The emergent description at the visible interface, restricted to what the transition data fix: the eigenphases of the visible evolution modulo 2π, with `a_*` free. None of the H-* conditions of GR §2–§3 is assumed, and no branch of log U_φ or continuous interpolation is chosen (§3 item 9; Main:276). Wherever a step needs a continuous-time Ω_eff, it stops with NEEDS-PREMISE.
 
 A result is stated for the class it was obtained in and no wider ("Bridge and no-go scope").
 
 **Out of scope:**
-- new rules or substratum posits;
+- new rules or substratum posits, other than C-Q2R in the conditional role stated above;
 - site creation (H-GROW), kept deferred and unadopted by the owner;
 - off-de-Sitter completions;
 - lensing;
@@ -136,16 +140,23 @@ Built from ENERGY-INV's T4 criteria. A candidate is a function on configurations
 - **E-a, native.** Defined from (S, φ) and the observer interface alone, with no item of §3.
 - **E-b, real.** Real-valued, so it carries an ordering and a β.
 - **E-c, local balance.** For every finite region V it has a density and a current with total change on V equal to the boundary flux, exactly or up to a boundary term bounded by c·|∂V| with c independent of the state.
-- **E-d, configuration dependence (T4a, = K-REL-A).** On a fixed region its total takes at least two values over states.
+- **E-d, nontrivial configuration dependence (T4a, = K-REL-A).** On a fixed region, its total is not a multiple of N plus the total of a trivial density. Trivial densities are constants plus coboundaries Σ_j (g_j∘σ_j − g_j), as ENERGY-INV defines them (`gravity/energy-inv-873-20261130/PLAN.md:48`). The total takes at least two values over states.
 - **E-e, composition (T4c).** Additive over disjoint regions up to a boundary term bounded by c·|∂A ∩ ∂B|, with c independent of the state.
 - **E-f, uniqueness (T4b(ii)).** Within the class, every quantity meeting E-a to E-e equals μ·(candidate) + λN up to a trivial density, except for symmetry charges named in Stage 0 before the stage runs. Failure of E-f is the generalized-Gibbs ambiguity.
-- **E-g, correspondence (T4d form).** On a stated set of interface states, fixed in Stage 0, the candidate's differences agree with differences of `a_* Ω_eff` (GR:78) to leading order in a stated small parameter, with one universal `a_*`.
+- **E-g, correspondence (T4d form).** On a set of interface states and a small parameter, both fixed in Stage 0, the candidate's differences agree with differences of `a_* Ω_eff` (GR:78) to leading order, with one universal `a_*`.
+  - The comparison is branch-independent: it uses eigenphase differences well below π, so that no branch of log U_φ enters.
+  - If Stage 0 cannot fix such a set, E-g leads to NEEDS-PREMISE, and the note says so.
 
 **A1's effect on the criteria.** A property that A1 shows to be forced by observation, or needed by a stated OI result, is mandatory and stays in E-a to E-g. A property A1 shows to be neither is recorded as such and stays mandatory unless the owner decides to drop it. Dropping a property changes what "energy" means, so no stage does it on its own.
 
 ### 4.2 Controls
 
-- **K-TRIV (countercontrol).** The rule must reject orbit functions (period, orbit indicators) and SM:296's mod-q E. A candidate that these also satisfy is not accepted.
+- **K-TRIV (countercontrol).** The rule must reject:
+  - orbit functions (period, orbit indicators);
+  - SM:296's mod-q E;
+  - coboundaries and multiples of N (the trivial densities of E-d).
+
+  A criterion set that any of these also satisfies is defective, and no candidate is accepted under it.
 - **K-A1.** Consistency with MOD-Q-ONLY on class P.
 - **K-A2.** Consistency with G3-W1's 47 classes, as a consistency check only, given that record's status.
 - **K-A3.** No reinstatement of the Gibbs shell identification of GR:84–86.
@@ -180,7 +191,7 @@ Check §1 against `main` at the execution base and against open pull requests to
   The output fixes, per §4.1, which criteria are mandatory.
 - **A2. The remaining exits**, each in the class named:
   - **(i) Phase structure.** C-LIN and C-Q2R. Does (S, φ) alone select a branch or local phase structure with local content? If a choice is needed: NEEDS-PREMISE.
-  - **(ii) Approximate balance.** C-LIN and C-RND. A real quantity with a balance law holding to the boundary bound of E-c.
+  - **(ii) Approximate balance.** C-RND only. A real quantity whose balance error, fixed now, vanishes to leading order on the slowly varying states of E-g, and is otherwise within the bound of E-c. On C-LIN this exit is already closed: with V the whole torus, E-c forces exact global conservation, which MOD-Q-ONLY excludes for every finite-range real candidate on class P.
   - **(iii) The rounded rule.** C-RND: Q-P3 as Stage 0 fixes it, on paper.
   - **(iv) Beyond the conserved count.** C-Q2R: whether the bond total meets E-b to E-g, with E-g the open gap.
   - **(v) Interface energy.** C-EMG: whether `a_* Ω_eff` has a local decomposition meeting E-c and E-e at the interface, and what fixes its zero.
@@ -191,7 +202,7 @@ Check §1 against `main` at the execution base and against open pull requests to
 2. **NEEDS-IMPORT:** every route examined needs an item of §3, named.
 3. **NATIVE-E:** a candidate meets every mandatory criterion and every control.
 4. **PARTIAL-E:** a candidate meets E-a to E-e, K-TRIV and the other controls, and the note names which of E-f and E-g fails.
-5. **NONE-IN-CLASS:** a proof that no quantity in the class meets E-a to E-e.
+5. **NONE-IN-CLASS:** a proof that no nontrivial quantity in the class (E-d) meets E-a to E-e.
 6. **OPEN.**
 
 ### G3-B. Gravitational coupling (priority; uses A's output)
@@ -202,7 +213,7 @@ Check §1 against `main` at the execution base and against open pull requests to
   - the clock rate set by the update;
   - the partition boundary.
 
-  Each is classed native, supplied, or dependent on an unowned LAT-EXP input. For C-LIN, M3 is recorded: the bare dispersion does not depend on the state.
+  Each is classed native, supplied, or dependent on an unowned LAT-EXP input. For C-LIN, M3 is recorded: the bare dispersion does not depend on the state. B3 is therefore not asked at the bare level on C-LIN, and C-LIN's G3-B label is NONE-IN-CLASS at that level, citing M3. Its emergent sector is treated under C-EMG.
 - **B2. Native stress and flux.** If G3-A reached label 3 or 4 in a class: whether its candidate yields G3-CF's local stress/flux map from the same (S, φ).
 - **B3. Do structures change the rate of processes or the propagation of information around them?**
   - Asked where M3 leaves room: the interacting emergent sector (C-EMG), C-RND and C-Q2R.
@@ -219,18 +230,20 @@ Check §1 against `main` at the execution base and against open pull requests to
 6. **NONE-IN-CLASS:** a proof that no native geometric quantity of B1 depends on the candidate energy in the class.
 7. **OPEN.**
 
+A G3-B or G3-C label built on a PARTIAL-E candidate carries that candidate's named E-f or E-g failure into its conclusion.
+
 ### G3-C. Vacuum-energy decoupling (conditional)
 
 Runs only if G3-B reached label 4 or 5 in some class.
 
 - **C1.** Start from the offset units and G3-CF. For the coupling of G3-B, decide on the owner's distinctions:
 
-| Contribution | Required |
-| --- | --- |
-| Constant added to the emergent Hamiltonian | Does not change the response |
-| Physical energy differences | Change the response (K-REL-C, K-BIND) |
-| Configuration-dependent vacuum contributions | Are not removed wholesale (K-LOC) |
-| Observed cosmological constant | Out of scope: needs a separate explanation |
+| Contribution | Behaviour tested | Standing |
+| --- | --- | --- |
+| Constant added to the emergent Hamiltonian | Does not change the response | Hypothesis (owner): the question C1 decides. COUPLES is a legitimate outcome |
+| Physical energy differences | Change the response | Observation; controls K-REL-C, K-BIND |
+| Configuration-dependent vacuum contributions | Are not removed wholesale | Observation and theory; control K-LOC |
+| Observed cosmological constant | Out of scope | Needs a separate explanation |
 
 The answer must follow from the coupling law, with the reference it uses.
 
@@ -238,8 +251,9 @@ The answer must follow from the coupling law, with the reference it uses.
 1. **NEEDS-PREMISE**, or **NEEDS-IMPORT.**
 2. **COUPLES:** a constant offset changes the response.
 3. **ZERO-CHOICE:** the response depends on differences from a reference that is supplied, or chosen, rather than derived. The note states whether this differs from G-REF.
-4. **DECOUPLES:** the response depends only on differences of the candidate energy, the reference is derived natively from (S, φ) and the interface, and K-REL-C, K-BIND and K-LOC hold.
-5. **OPEN.**
+4. **OVER-DECOUPLES:** a constant offset leaves the response unchanged and the reference is native, but K-LOC, K-REL-C or K-BIND fails. The note names the failed control. This is a closed route, not an open one.
+5. **DECOUPLES:** the response depends only on differences of the candidate energy, the reference is derived natively from (S, φ) and the interface, and K-REL-C, K-BIND and K-LOC hold.
+6. **OPEN.**
 
 ## 6. Questions for the owner (not acted on)
 
