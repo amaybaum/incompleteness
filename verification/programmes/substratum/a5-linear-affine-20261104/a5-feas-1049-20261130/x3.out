@@ -1,0 +1,8 @@
+(a) t=1: rank 27 over 81 hidden digit-1 bits; single hidden bits recoverable: 0
+(b) TV of the centre's readout history (T=6, N=60000 per class)
+    positive control: X-NL, parity of centre neighbours' digit 1   TV = 1.0000
+    negative control: linear alpha=11, centre digit 3              TV = 0.0153
+    X-NL, centre digit 3                                           TV = 0.0183
+    X-NL, centre digit 2                                           TV = 0.0170
+    X-NL, neighbour digit 1                                        TV = 0.0182
+    X-NL, neighbour digit 3                                        TV = 0.0166

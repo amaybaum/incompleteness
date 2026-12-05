@@ -920,7 +920,7 @@ manuscript statement changes, which is a propagation round of its own. Guards `R
 `R7-RB1`.
 
 `MANUSCRIPT-AXIOM-AUDIT.md` and `OIBridge/ManuscriptAxioms.lean` test the Route B witness against
-the Substratum paper's conditions on a substratum, finiteness of the configuration space (the scope
+the conditions on a substratum that the Substratum paper stated at the audit's base, finiteness of the configuration space (the scope
 of the reconstruction theorem) and A2–A6, each given a representability verdict before any proof, with a scope repair recorded at review.
 Every one of the six is a condition on a substratum `(S, φ)`, and a finite operational theory has
 no distinguished underlying substratum: what it carries is the realized sealed core, which
@@ -1669,8 +1669,8 @@ carried to `Substratum.Conf`. Determination is tested by one predicate of the dy
 `EnsembleDetermined φ`, exactly one invariant probability law, invariance being the only ensemble
 constraint the architecture states. The positive route the round's scope amendment admits is stated
 first: a transitive dynamics determines its ensemble, the orbit-uniform law, by the kernel's
-single-orbit uniqueness (`ensembleDetermined_of_transitive`). It is then closed by the
-architecture's own axiom. A5, additivity, gives `F 0 = 0`, so the phase-space step fixes the
+single-orbit uniqueness (`ensembleDetermined_of_transitive`). It is then closed under
+additivity, the kernel predicate `A5`, which gives `F 0 = 0`, so the phase-space step fixes the
 all-zero configuration (`phi_fixes_zero`, `waveSubstratum_phi_fixes_zero`); the singleton `{0}` and
 the orbit of any other configuration are disjoint nonempty invariant sets, which is exactly the
 hypothesis of `invariance_does_not_select`; so invariance leaves the law undetermined
@@ -1686,7 +1686,7 @@ configurations; and `vis` lives on the census core. Verdict: outcome A, the inte
 legs, the ensemble leg by theorem; stage 2 is not entered, so the induced process is not defined and
 no divisibility predicate exists in the kernel. No claim of refutation, of a limit on what an
 extension could supply, of anything about divisibility or Markovianity, or of a predicate for A6;
-the ensemble result is conditional on A5 and on a configuration space carrying more than the zero
+the ensemble result is conditional on additivity (`A5`) and on a configuration space carrying more than the zero
 configuration, and both hypotheses are stated. Twelve named results, each printing only `propext`,
 `Classical.choice`, `Quot.sound`. Guard `R7-SOI`.
 
@@ -2310,7 +2310,7 @@ consuming it, otherwise HO, and no claim about higher orders. `HB3`: the block-c
 state at `L = 4`, `b = 2` does not close (`hb3a_block_state_not_closed`, `hb3a_no_closure`) and
 the charge sectors are invariant (`hexGas_bijOn_sector`) — H3 HO, no timescale asserted. **Round
 H-B is not reported closed**: the execution establishes a reversible fluid witness in the
-class of substrata with a finite configuration space satisfying A2–A4 and not A5, and whether that class is admissible as OI physics is recorded as open.
+class of substrata with a finite configuration space satisfying A2–A4 with a non-additive rule; whether it meets the remaining conditions is open.
 Seventy-one named results, no `sorry`, no `axiom`, no `native_decide`, every axiom line within
 `propext`, `Classical.choice`, `Quot.sound`; all eight definition slots fired; no manuscript
 edit. Guard `R7-HYB` pins the preregistration blob by content, certifies the strengthened
