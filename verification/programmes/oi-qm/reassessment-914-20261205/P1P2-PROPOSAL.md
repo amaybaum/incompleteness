@@ -1,6 +1,6 @@
 # P1′–P2′ research proposal (planning only)
 
-**Standing.** This is a planning record. It starts nothing. Each stage below needs its own owner authorization before it begins, and so does any freeze, any computation and any premise question (§A.45 rule 3; §A.50 items 2, 5 and 6). It adopts no premise, changes no manuscript, and changes no gate, hold, deferral or posit-ledger entry. It is model-written; one independent plan review (§8) preceded Stage 0. Physical measurement sourcing remains NOT PASSED.
+**Standing.** This is a planning record. It starts nothing. Each stage below needs its own owner authorization before it begins, and so does any freeze, any computation and any premise question (§A.45 rule 3; §A.50 items 2, 5 and 6). It adopts no premise, changes no manuscript, and changes no gate, hold, deferral or posit-ledger entry. It is model-written; one independent plan review (§8) is recorded. Physical measurement sourcing remains NOT PASSED.
 
 **Authority.** Owner `amaybaum`, #914 comment 7438412698 (2026-12-05T13:01:56Z): "Authorize the P1′–P2′ proposal and the #1245 H-BD check". Item 1 of that comment authorizes a coordinated proposal with the scope stated there: "Planning only: anything the proposal would start comes back to the owner first." The #1245 H-BD check is a separate item and is not part of this proposal.
 
@@ -35,7 +35,7 @@ Neither route is excluded in advance. Equal weights on configurations can give u
 | A: symmetric counting | Why the physical structure produces the required preimage measures. |
 | B: non-symmetric preparation | Why physical principles select that particular non-symmetric distribution. |
 
-Neither route may choose its measure, or the map from configurations to records, because the choice reproduces quantum probabilities (conditions 1–3 of §2). Condition 4 of §2 (non-symmetry) therefore applies to Route B only, and Route A's burden falls on condition 5. Owner `amaybaum`, in session, recorded at #914 comment 7438703897 (2026-12-05T13:24Z): "I approve the condition-4 scoping and authorize Stage 0 of #1768 after one successful independent plan review. Stage 0 remains paper-only, with no computation, new premises or manuscript changes.
+Neither route may choose its measure, or the map from configurations to records, because the choice reproduces quantum probabilities (conditions 1–3 of §2). Condition 4 of §2 (non-symmetry) therefore applies to Route B only, and Route A's burden falls on condition 5. Owner `amaybaum`, in session, recorded at #914 comment 7438703897 (2026-12-05T13:24Z): "I approve the condition-4 scoping and authorize Stage 0 of #1768 after one successful independent plan review. Stage 0 remains paper-only, with no computation, new premises or manuscript changes."
 
 ### P2′: building H-Bell
 
@@ -112,7 +112,7 @@ For each candidate, on paper:
 2. check by reference that it meets conditions 2–3;
 3. for Route B, derive non-symmetry and the exclusion of the small flat laws, or name the gap.
 
-Each candidate receives one §2 outcome: pass, violation, conditional on a named premise, or named gap. The Stage 0 verdict is recorded in `STAGE0.md` in this directory on #1768. Stage 0 ends with at least one passing candidate, a set of conditional candidates stopped at named premises, or a recorded missing principle (§7, stops 1–2).
+Each candidate receives one §2 outcome: pass, violation, conditional on a named premise, or named gap. The Stage 0 verdict is recorded in `STAGE0.md` in this directory on #1768. Stage 0 ends with at least one passing candidate, a set of conditional candidates stopped at named premises, or a named gap recorded as a missing principle (§7, stops 1–2).
 
 **Stage 1. P1′, per obligation**, on the passing candidates, after the owner's authorization of Stage 1:
 - (a) the common law and condition 5;
@@ -186,4 +186,4 @@ One independent non-author plan review of this proposal at `367a3c04238dd53e5685
 2. the record-map loophole in condition 1, and the condition scoping;
 3. Stage 0's open candidate list and its unnamed output.
 
-The same reviewer confirms the revision before Stage 0 begins.
+The same reviewer's confirmation pass on the revision at `9642886c55d9955bfbcdb5b3e8da9fc9689c0d92` returned PASS WITH NITS: all seven findings resolved and no new blocking defect. The three nits are applied in the following revision.
