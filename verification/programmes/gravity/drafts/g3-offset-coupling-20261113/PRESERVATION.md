@@ -44,7 +44,29 @@ Directory `verification/programmes/gravity/drafts/g3-offset-coupling-20261113/`,
 - Unit 2(a): r1 REVISE; r2 CONFIRMED (`CONFIRM-U2A-r2.md`); r3 applies Y-1 to Y-5. Exact-head review posted by `amaybaum`, [PR review 5898121925][u2a] (2026-11-13T21:12:40Z): "ACCEPT outcome (C) at its stated scope, with a forward unit-1 correction obligation before joint landing." The forward correction discharges that obligation.
 - Unit 2(b): r1 REVISE; r2 REVISE; r3 and r4 ACCEPT WITH CHANGES (`CONFIRM-BG-r4.md`); r5 applies DF-1 to DF-4. Exact-head review posted by `amaybaum`, [PR review 5900793408][u2b] (2026-11-14T02:16:57Z): "ACCEPT outcome (C), paper-only, conditional on Reading G (case β) and N5-G."
 
-The other 57 files stay on the branch at `14d25977`: earlier revisions, reviews, responses and working logs, including `NOTES-r5.md` and `CONFIRM-CORR-r1.md`, and the QB5(a) preregistration, frozen at `8dd0de90`, whose execution is not authorized. `G3-UNIT1-CORR-r2.md` quotes in full each `NOTES-r5.md` statement it corrects.
+The other 57 files stay on the branch at `14d25977`. Each is classified below by what the preserved files take from it: (a) revision, review or planning history whose content no preserved claim uses; (b) content restated in a preserved file; (c) content a preserved claim uses and that is found only in the omitted file. Citations are `file:line` in the preserved files, with `.md` dropped.
+
+| Omitted files | Cited at | What the citing text takes from them | Class |
+| --- | --- | --- | --- |
+| `G3-UNIT1-r1.md`, `G3-UNIT1-r2.md`, `G3-UNIT1-r3.md`, `G3-UNIT1-r4.md` | CONFIRM-r4:15–17, :23, and its `r4:n` references | The revisions the delta check compares; r5 is the final. | (a) |
+| `REVIEW-r1.md`, `REVIEW-r2.md`, `CONFIRM-r3.md` | G3-UNIT1-r5:9–11; CONFIRM-r4:1, :14–16, :39, :111; G3-UNIT2A-r3:10 | Review history. CONFIRM-r4:111 cites CONFIRM-r3's search for "no corpus text adopts", which G3-UNIT1-CORR-r2 X-3 (:94–113) replaces. | (a) |
+| `RESPONSE-r1.md`, `RESPONSE-r2.md`, `RESPONSE-r3.md`, `RESPONSE-r4.md` | G3-UNIT1-r5:13; CONFIRM-r4:5, :8, :15–17; G3-UNIT1-CORR-r2:299 | Dispositions. That r5 omits the D-2 note (CORR-r2:299) can be checked in G3-UNIT1-r5 against CONFIRM-r4:92. | (a) |
+| `NOTES-r3.md`, `NOTES-r4.md` | CONFIRM-r4:15–16, :52, :65, :78, :112 | Working logs of the reviewed revisions. | (a) |
+| `NOTES-r5.md` | G3-UNIT1-CORR-r2:14, :24, :27, :340–383; G3-UNIT2A-r3:10 | The statements the correction replaces. | (b): quoted in G3-UNIT1-CORR-r2 X-18 to X-21 (:340–387); the caveat completing its Q8 is G3-UNIT1-r5:695. |
+| `NOTES-r1.md`, `NOTES-r2.md` | G3-UNIT1-r5:166, which cites `NOTES-r2.md` §2; that section takes r1's set from `NOTES-r1.md` §2. Also CONFIRM-r4:16 (files unchanged) | The Lean search patterns behind §1.3's absence statements and "not in Lean" at G3-UNIT1-r5:139. | (c) |
+| `G3-UNIT1-CORR-r1.md`, `CONFIRM-CORR-r1.md`, `RESPONSE-CORR-r1.md` | G3-UNIT1-CORR-r2:19–20; G3-UNIT2B-BG-r5:22 | Revision and check history of the correction. K-1 to K-4 are applied in CORR-r2 (:377–387, :419–420, :395–397, :109–110). | (a) |
+| `G3-UNIT2A-r1.md`, `G3-UNIT2A-r2.md` | G3-UNIT2A-r3:15, :17; NOTES-U2A-r2:8, :16, :78; CONFIRM-U2A-r2:16, :18, :91, and its `r1:n` and `r2:n` references | Revision history; r3 is the final. | (a) |
+| `REVIEW-U2A-r1.md`, `RESPONSE-U2A-r1.md`, `RESPONSE-U2A-r2.md` | G3-UNIT2A-r3:16, :19, :61, :180–187, :251, :746, :827; G3-UNIT1-CORR-r2:16; NOTES-U2A-r2:9, :15–16, :32, :44, :53, :76, :78; CONFIRM-U2A-r2:1, :5, :13–18 | Attribution of each change to a finding; r3 argues each change itself. | (a) |
+| `NOTES-U2A-r1.md` | G3-UNIT2A-r3:109; NOTES-U2A-r2:8, :14; CONFIRM-U2A-r2:16 | The writer's account of when r1's rule was written, stated at :109 as not pinned by a commit. | (a) |
+| `NOTES-U2A-r3.md` | none | The working log of r3. | (b): identical to `NOTES-U2A-r2.md` except the title and the §1 commit-state lines. |
+| `G3-UNIT2B-BG-r1.md`, `G3-UNIT2B-BG-r2.md`, `G3-UNIT2B-BG-r3.md`, `G3-UNIT2B-BG-r4.md` | G3-UNIT2B-BG-r5:11–14; NOTES-BG-r3:8, :17, :84, :104, and its `r2:n` references; CONFIRM-BG-r4:22, :26, and its `r4:n` references | Revision history. R-1 to R-7 (G3-UNIT2B-BG-r5 §1.6) record each edit; the rule applied is §1.1–§1.5 of r5. | (a) |
+| `REVIEW-BG-r1.md`, `CONFIRM-BG-r2.md`, `CONFIRM-BG-r3.md`, `RESPONSE-BG-r1.md`, `RESPONSE-BG-r2.md`, `RESPONSE-BG-r3.md`, `RESPONSE-BG-r4.md` | G3-UNIT2B-BG-r5:11–17, :146–148, :260, :269, :293–304, :691, :818; NOTES-BG-r3:8–26, :35, :53, :61, :77, :85, :103; CONFIRM-BG-r4:1, :22–26 | Review history and attribution; :146–148 date the rule's repairs relative to these reviews. | (a) |
+| `NOTES-BG-r1.md` | G3-UNIT2B-BG-r5:145 | The writer's account that r1's rule followed the reading of the sources. | (a) |
+| `NOTES-BG-r2.md`, `NOTES-BG-r4.md` | NOTES-BG-r3:8, :13–15, :99; CONFIRM-BG-r4:22, :26 | Working logs of r2 and r4. | (a) |
+| `NOTES-BG-r5.md` | none | The working log of r5. | (b): its §3 reading of K3 is CONFIRM-BG-r4:49 and :197. |
+| `qb5a/`: `G3-QB5A-PREREG-r1.md`, `G3-QB5A-PREREG-r2.md`, `G3-QB5A-PREREG-r3.md`, `G3-QB5A-PREREG-r4.md`, `REVIEW-QB5A-PREREG-r1.md`, `REVIEW-QB5A-PREREG-r2.md`, `CONFIRM-QB5A-PREREG-r3.md`, `CONFIRM-QB5A-PREREG-r4.md`, `CONFIRM-QB5A-PREREG-r4b.md`, `RESPONSE-QB5A-r1.md`, `RESPONSE-QB5A-r2.md`, `RESPONSE-QB5A-r3.md`, `NOTES-QB5A-r1.md`, `NOTES-QB5A-r2.md`, `NOTES-QB5A-r3.md`, `NOTES-QB5A-r4.md` | none | The QB5(a) preregistration, frozen at `8dd0de90`; its execution is not authorized. | (a), planning |
+
+Counts: (a) 52, of which 16 are planning; (b) 3; (c) 2.
 
 ## Verification status and remediation
 
@@ -54,6 +76,7 @@ The other 57 files stay on the branch at `14d25977`: earlier revisions, reviews,
 | B_G; the choice between F4 and F5; F4-c (K3 undetermined) | Open. | [#873][issue] | Separately authorized work; QB5(a) is the frozen candidate. |
 | Unit 2(a) outside exact de Sitter or without M1 | Not examined. | [#873][issue] | Separately authorized work. |
 | Unit 2(b)'s decision rule | Rule of record, repaired after review; not preregistered. | [#873][issue] | None for the scoped result; a prospective test is QB5(a). |
+| Unit 1 §1.3: no listed declaration in the Lean trees | Search patterns recorded only in `NOTES-r1.md` §2 and `NOTES-r2.md` §2 on the branch. | [#873][issue] | An owner decision under §A.42 item 8: land the pattern lists on `main`, or record an exception for §1.3. |
 | Readings of GR passages since rewritten on `main` | Describe the text at `c3b5f37a`. | [#873][issue] | None for the scoped result; an owner decision if a reading is to be carried to the current text. |
 
 ## Dependency trace (§A.42 item 8)
@@ -61,16 +84,16 @@ The other 57 files stay on the branch at `14d25977`: earlier revisions, reviews,
 | Reference | Claim it accompanies | Landing classification |
 | --- | --- | --- |
 | `main` at `c3b5f37a`; corpus `file:line` | Readings of GR, SM, Main, Substratum and Structure | Support on `main`: `c3b5f37a` is an ancestor of `main`. The cited GR passages differ on `main` today, as stated above. |
-| Earlier revisions, reviews and responses on the branch (r1–r4, REVIEW-*, RESPONSE-*, other NOTES-*) | Revision history | Provenance; each final record states its results with their support. |
+| Omitted files of class (a) or (b) in the table above | Revision history; restated content | Provenance for (a); for (b), the content used is on `main` in the preserved file the table names. |
 | `NOTES-r5.md` at `e81e4fb2`; `CONFIRM-CORR-r1.md` at `3945940c` | Unit 1 working log; review of the correction's r1 | Provenance; the corrected statements are quoted in `G3-UNIT1-CORR-r2.md`, and the review is evidence, not a premise. |
 | `CONFIRM-BG-r2.md` at `27c409a0` and `G3-UNIT2B-BG-r2.md` at `8a3c43e1` (`NOTES-BG-r3.md`:103–104); `REVIEW-U2A-r1.md` (`G3-UNIT1-CORR-r2.md`:16–17) | Revision history of unit 2(b); a review of unit 2(a) r1 | Provenance. No preserved result uses their content. The preserved files say these land with the record; this subset does not meet those statements, and the files stay on the retained branch. |
-| `NOTES-r2.md` §2, deferring to `NOTES-r1.md` §2 (`G3-UNIT1-r5.md`:166) | Search patterns behind §1.3's negative Lean claim | Provenance. Both files stay on the branch; the search can be re-run against `c3b5f37a`, which is on `main`, and Parts 1–2 do not depend on it. |
+| `NOTES-r2.md` §2 at `1aaf87a2` and `NOTES-r1.md` §2 at `e64b9a3c` (`G3-UNIT1-r5.md`:166; `NOTES-r2.md`:22) | §1.3's statements that no listed declaration is in the Lean trees at `c3b5f37a`, and "not in Lean" at `G3-UNIT1-r5.md`:139 | Support off `main`: a gap. Both files contain model identifiers and do not land. Parts 1–2 of unit 1 and units 2(a) and 2(b) do not use §1.3. Closing the gap needs an owner decision (below). |
 | `qb5a/G3-QB5A-PREREG-r4.md` at `8dd0de90` | Named in the remediation table as a candidate test | Provenance; no claim here uses it. |
 | PR reviews 5896999577, 5898121925, 5900793408; #873 authorizations | Review verdicts; authority | Provenance. |
 | `G3-COUPLING-FEASIBILITY.md` on `main`, linking to `e81e4fb2`, `14d25977`, `1ad01923`, `8d661a64` | Its summary of these units | Support carried by this landing: the linked files are byte-identical at those commits and at the head, and land here. |
 | GRAV-PHYS on `main` (C-NULL) | Uniform terms carry zero null flux | Support on `main` for the same statement in unit 1, established independently there. |
 
-No claim in this record rests on support off `main`.
+Apart from §1.3 of unit 1, no claim in these records rests on support off `main`.
 
 ## Owner decisions
 
@@ -78,7 +101,7 @@ Authorizations, owner `amaybaum`, on #873: unit 1, c.6859687612 (2026-11-13T17:0
 
 Preparation of this package, owner `amaybaum` (2026-12-05), recorded at [#914 c.7434025368](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434025368): "approve preparation of ... Gravity research assessment: #1545 and #1275. Reuse the existing inventory and independent reviews. Prefer consolidated preservation packages. Bring specific integration, correction, closure and scientific execution decisions for separate approval."
 
-Landing this record adopts no premise and authorizes no QB5(a) execution. The merge needs a separate recorded owner decision (§A.46 item 8, §A.50 item 1).
+The gap at unit 1 §1.3 (dependency trace) is closed, or excepted for that claim alone, by a recorded owner decision before the merge (§A.42 item 8). Landing this record adopts no premise and authorizes no QB5(a) execution. The merge needs a separate recorded owner decision (§A.46 item 8, §A.50 item 1).
 
 [issue]: https://github.com/amaybaum/incompleteness/issues/873
 [pr]: https://github.com/amaybaum/incompleteness/pull/1275
