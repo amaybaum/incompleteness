@@ -189,7 +189,7 @@ The apparent overlap between the two programs — both predict the Standard Mode
 
 **The matrix-model bridge.** A potential bridge between the two programs runs through matrix models. The framework's bijection $\varphi$ acts on a configuration space, finite where the framework's finite-only results apply, with the dynamics expressible in terms of matrix operations on finite-dimensional state spaces. String theory has matrix-model formulations (BFSS, BMN, IKKT, banks-fischler-shenker-susskind) where the dynamics is similarly expressible in matrix terms, with the continuum string theory emerging in specific limits.
 
-The bridge would be: identify the framework's finite-bijection structure with a specific matrix model whose continuum limit produces a string-theoretic spacetime. The finite scope and five structural axioms must be checked for compatibility under such a bridge.
+The bridge would be: identify the framework's finite-bijection structure with a specific matrix model whose continuum limit produces a string-theoretic spacetime. The finite scope and four structural axioms must be checked for compatibility under such a bridge.
 
 *Finiteness.* The framework's finite-only results use a representative with finite $|S|$. Matrix models with $N \to \infty$ limits lie outside that finite scope; at finite $N$ the matrix entries remain continuous, so the bridge is consistent only for finite $N$ with discretized, bounded entries. This comparison assumes finite $N$ and bounded discrete matrix entries for the proposed finite representative. The cardinality of the total configuration space is left open. This distinguishes the framework's bridge from standard matrix-model interpretations.
 
@@ -198,8 +198,6 @@ The bridge would be: identify the framework's finite-bijection structure with a 
 *A3 (bounded coupling degree).* The framework retains bounded local coupling as a substratum condition, but it does not derive the physical carrier dimension $K=6$ from coupling-degree minimization. Matrix models with arbitrary connectivity therefore still need a bounded-locality bridge, while the separate H-link single-copy condition controls whether the six geometric links are the physical carrier.
 
 *A4 (center independence).* The update commutes with lattice translations up to gauge, and the update at a site contains no explicit copy of that site's present value. Matrix models have natural translation symmetries, which supply the first clause; the second is a further condition on the matrix-model update.
-
-*A5 (linearity).* The framework's emergent dynamics is linear at the visible-sector level. Matrix models with linear evolution on matrix degrees of freedom are consistent; non-linear matrix dynamics would not be.
 
 *A6 (background independence).* The framework's assumption is covariance under spatially varying internal-index transformations, with the link coupling transformed alongside; separately, the framework has no fixed spacetime background — the substratum is the background, with spacetime emergent — and that is a different sense of the same words. Matrix models with explicit background spacetime are not background-independent in the emergent-spacetime sense; the bridge would require the matrix model to be of background-independent form (BFSS in its M-theory interpretation, for instance, where spacetime emerges from the matrix dynamics), and whether its matrix-internal gauge covariance then plays the role the assumption requires depends on that matrix-spatial bridge.
 
