@@ -2,7 +2,7 @@
 
 **Status.** Draft plan, for independent review. Paper only, with a gated computation list (§5). No computation, no new premise, no manuscript change. Execution needs an independent non-author plan review and the owner's approval of its freeze (§A.50 item 5). Numerical work stays separately gated.
 
-**Owner decision** (`amaybaum`, 2026-12-05, recorded verbatim at #1783 comment 7443138984), item 2: "Prepare a bounded paper-only Q2R structure and clock investigation, using existing literature and results first. Investigate stable localized structures, energy-dependent internal evolution and physical readability. Q2R remains a comparative model." From the same instruction: "We should not choose a weaker interpretation simply because it allows G3-C to begin." "Keep Q2R as a comparative model, without adopting it as OI's physical rule."
+**Owner decision** (`amaybaum`, 2026-12-05, recorded verbatim at #1783 comment 7443138984), item 2: "Prepare a bounded paper-only Q2R structure and clock investigation, using existing literature and results first. Investigate stable localized structures, energy-dependent internal evolution and physical readability. Q2R remains a comparative model." From the same instruction: "We should not choose a weaker interpretation simply because it allows G3-C to begin." "Keep Q2R as a comparative model, without adopting it as OI's physical rule." Item 2 is what permits this plan to build Q2R structures and clocks, given PLAN §1.3's division of work and `B1-B2-RESULT.md` §4.
 
 **The owner's questions.**
 - Q1: "Whether stable, localized periodic structures exist."
@@ -22,127 +22,151 @@
 
 ## 0. Inputs
 
-- **Rule.** Q2R on ℤ^d and on tori of side L ≥ 3, d = 2, 3, with tick φ = F: F(a, b) = (b, w), w_i = a_i f_i(b), f_i(b) = 1 − 2[S_i(b) = 0], and E = −Σ_i a_i S_i(b) (NE:43-53). Hand work is in d = 2; d = 3 cases are listed only where stated.
-- **On `main`, cited, not re-derived.** NE:43-55 (rule, E, local balance J_ij), NE:59 (the bipartite copies under F²), NE:67-78 (occupied shells; single-minus fixed states with a = b), NE:104, NE:108. Main:370 (the causal cone: influence advances at most one site per tick). The GR-PROJECTION common structure: a record map R identifies a target P exactly when ker R ⊆ ker P (`verification/audits/foundations/gr-projection-1602-20261202/RESULT.md`, "Common structure").
-- **On this branch, accepted.** `B1-B2-RESULT.md` §1.2: the per-state reading rule, the shell graph, and invariance under the flip T(a, b) = (−a, b), with T′(a, b) = (a, −b), F∘T = T′∘F and F∘T′ = T∘F.
+- **Rule.** Q2R on ℤ^d, d = 2, 3, with tick φ = F: F(a, b) = (b, w), w_i = a_i f_i(b), f_i(b) = 1 − 2[S_i(b) = 0], and E = −Σ_i a_i S_i(b) (NE:43-53). Hand work is in d = 2; d = 3 cases are listed only where stated. A torus is admissible in place of ℤ^d when 12 | L (so every background of §2 is periodic on it) and L ≥ 2·(d_ref + diam R) for Q4's distances (§3 Q4), so that nothing wraps within a window.
+- **Locality, from the rule.** w_i reads a_i and b on the neighbours of i, and the new first slice is the old second slice. A deviation between two states therefore spreads by at most graph distance 1 per tick, on ℤ^d.
+- **On `main`, cited, not re-derived.** NE:43-55 (rule, E, local balance J_ij), NE:59 (the bipartite copies under F²), NE:67-78 (occupied shells; single-minus fixed states with a = b), NE:104, NE:108. The GR-PROJECTION common structure: a record map R identifies a target P exactly when ker R ⊆ ker P (`verification/audits/foundations/gr-projection-1602-20261202/RESULT.md`, "Common structure").
+- **On this branch, accepted.** `B1-B2-RESULT.md` §1.2: the per-state reading rule, the shell graph, and invariance under the flip T(a, b) = (−a, b), with T′(a, b) = (a, −b). The relations F∘T = T′∘F and F∘T′ = T∘F are re-derived in §2 (L-FLIP).
 - **Method reused, not results.** The shared structures plan (`verification/programmes/substratum/structures-1597-1461-20261205/PLAN.md` at `097d99d7`, accepted on #1782) and its accepted S1/S2 and S3 results concern RZ, not Q2R. None of their verdicts is used here. Their method is reused: the closed-support definitions (D1–D4), contact criterion C, the joint-period lemma JP, hand budgets with a computation gate, classifier controls stated before tracing, and decision rules fixed in advance. Coordination with #1782 avoids duplication: no RZ case is entered here, and no Q2R case is entered there.
 
 ## 1. Literature and existing results first (stage L0)
 
-Before any trace, the result records, for each source, whether it already decides Q1–Q4 for Q2R, or names an obstruction. Cited from memory; nothing depends on them until read:
-- Vichniac, Physica D 10 (1984) 96; Pomeau, J. Phys. A 17 (1984) L415; Herrmann, J. Stat. Phys. 45 (1986) 145; Goles and Vichniac, J. Phys. A 19 (1986) L961; Takesue, Phys. Rev. Lett. 59 (1987) 2499; Toffoli and Margolus, *Cellular Automata Machines* (1987);
-- Montalva-Medel, Rica and Urbina, "Phase space classification of an Ising cellular automaton: the Q2R model", arXiv:1903.11761 (cited on `main` at Q2R-ENERGY-TRANSFER `RESULT.md:13`): its cycle census on small lattices.
+Before any trace, the result records, for each source, whether it already decides Q1, Q2 or Q4 for Q2R, or names an obstruction. All are cited from memory, and nothing depends on them until read:
+- Vichniac, Physica D 10 (1984) 96; Pomeau, J. Phys. A 17 (1984) L415; Herrmann, J. Stat. Phys. 45 (1986) 145; Goles and Vichniac, J. Phys. A 19 (1986) L961 (its content to be checked); Toffoli and Margolus, *Cellular Automata Machines* (1987);
+- Herrmann, Carmesin and Stauffer, J. Phys. A 20 (1987) 4939: cycle periods and low-energy non-ergodicity;
+- Creutz, Ann. Phys. 167 (1986) 62: the demon thermometer;
+- Aizenman and Lebowitz, J. Phys. A 21 (1988) 3801: bootstrap percolation, for the closure cl₂ of §2;
+- Montalva-Medel, Rica and Urbina, "Phase space classification of an Ising cellular automaton: the Q2R model", arXiv:1903.11761 (cited on `main` at Q2R-ENERGY-TRANSFER `RESULT.md:13`), and its journal version in Chaos, Solitons & Fractals (2020), to be checked: its cycle census on small lattices.
 
-The stage records known Q2R oscillators, blinkers, gliders and frozen patterns with their periods, and whether any source treats a period's dependence on its surroundings. Movers (return up to translation) are recorded but deferred (§5).
+Takesue, Phys. Rev. Lett. 59 (1987) 2499, treats one-dimensional elementary reversible automata, not Q2R (Q2R-ENERGY-TRANSFER `RESULT.md:14`), and is not a Q2R source here.
+
+The stage records known Q2R oscillators, blinkers, gliders and frozen patterns with their periods, and whether any source treats a period's dependence on its surroundings. Movers (return up to translation) are recorded but deferred (§5). On B0 they do not exist (L-B0, §2).
 
 **Existing results on `main` and this branch.** NE:78 gives fixed states (a = b, one minus site). No record on `main` or this branch treats a Q2R oscillator, glider or clock (`B1-B2-RESULT.md` §8).
 
-## 2. Definitions (fixed before execution)
+## 2. Definitions and settled facts (fixed before execution)
 
-- **Backgrounds.** A background is a state Bg = (p, +) with b all plus and p periodic with no zero-field site (S_i(p) ≠ 0 at every i). Its orbit is (p, +) → (+, p) → (p, +), period ≤ 2, and E = −2d Σ_i p_i [EA-here, re-derived in the result]. The fixed list in d = 2:
+- **Backgrounds.** A background is a state Bg = (p, +) with b all plus and S_i(p) ≠ 0 at every i. Since f(+) ≡ 1 and f(p) ≡ 1, F(p, +) = (+, p) and F(+, p) = (p, +): period 2, or 1 when p ≡ +. Its energy is E = −Σ_i p_i S_i(+) = −2d Σ_i p_i, so the energy per site is −2d times the magnetization of p; the two are not separated anywhere in this plan. The fixed list in d = 2, with its period lattices Λ_Bg:
 
-  | Background | p | Energy per site |
-  | --- | --- | --- |
-  | B0 | all plus | −2d |
-  | Bs | minus exactly on (3ℤ)², plus elsewhere | −14d/9 |
-  | Bc | checkerboard | 0 |
-  | Bw | stripes + + − − along e₁ | 0 |
+  | Background | p | Energy per site | Λ_Bg | No zero field, because |
+  | --- | --- | --- | --- | --- |
+  | B0 | all plus | −2d | ℤ² | n_i = 0 |
+  | Bs | minus exactly on (3ℤ)² | −14d/9 | 3ℤ² | two neighbours of a site differ by at most 2 in each coordinate, so at most one lies in (3ℤ)²: n_i ≤ 1 |
+  | Bc | checkerboard | 0 | {x : x₁ + x₂ even} | n_i ∈ {0, 4} |
+  | Bw | stripes + + − − along e₁ | 0 | 4ℤe₁ + ℤe₂ | n_i = 1 on the plus columns, 3 on the minus columns |
 
-  Their flips T·Bg are the flip partners. T·Bc is a translate of Bc.
-- **Embedding.** A structure S, a state that differs from (+, +) on a finite set, is placed in Bg as X = Bg ⊙ S, the site-wise product of spins in both slices.
-- **Ratio and deviation.** At tick t, R_t(X; Bg) = F^t(X) ⊙ F^t(Bg). The deviation support is the set of sites where R_t ≠ (+, +).
-- **Internal period.** P_int(X; Bg) is the least P ≥ 1 with R_{t+P} = R_t for all t, and with the deviation support confined: it stays in the ℓ₁ 2-neighbourhood of its initial closure (D1's cl₂ analogue). The absolute joint period, the least P with F^P(X) = X, is recorded beside it.
-- **Contact criterion C_Q.** F(X) agrees with the product prediction at site i iff f_i of the joint b-slice equals f_i of the component owning i (the background for sites outside the structure). This is criterion C restated for Q2R's threshold. **JP** applies unchanged: if C_Q holds through one joint period, it holds for all t.
-- **Catalogue 𝒦_Q** [derived by hand for this plan; re-derived in the result].
-  - **QB2** (d = 2): S = (+, B) with B minus exactly on a 2 × 2 block. Each block site has d of its 2d neighbours minus, so S_i(B) = 0 there. A site outside touches at most one block site, so S_i ≠ 0. The orbit (+, B) → (B, B) → (B, +) → (+, B) has period 3.
+  The flip partners T·Bg = (−p, +) also have no zero field, since S(−p) = −S(p). T·Bc is Bc translated by e₁, and T·Bw is Bw translated by 2e₁. T·B0 = (−, +) has period 2.
+- **Embedding.** A structure S, a state that differs from (+, +) on a finite set, is placed in Bg as X = Bg ⊙ S, the site-wise product of spins in both slices. Its insertion phase is S at (+, B) and Bg at (p, +) or at (+, p).
+- **Ratio, deviation and joint return.** R_t(X; Bg) = F^t(X) ⊙ F^t(Bg). The deviation support D_t is the set of sites where R_t ≠ (+, +). The joint period P_J is the least P ≥ 1 with F^P(X) = X and F^P(Bg) = Bg, certified by an observed joint return X_{P_J} = X_0, Bg_{P_J} = Bg_0; determinism then gives F^{t+P_J} = F^t on both for all t ≥ 0. A trace that does not return within its window is NOT-RETURNED at that window, and no periodicity or confinement is claimed for it.
+- **Confinement region and deviation radius.** For a returned trace, K = ⋃_{0≤t<P_J} D_t, which is then the deviation support for all t. Its deviation radius r is the largest graph distance from a site of K to D₀. r is recorded, not thresholded.
+- **Internal period.** For a returned trace, P_int(X; Bg) is the least divisor P of P_J with R_{(t+P) mod P_J} = R_t for 0 ≤ t < P_J. The absolute joint period P_J is recorded beside it.
+- **Contact criterion C_Q.** Comparing F(X) with F(Bg) ⊙ F(S): the first slices always agree, and the second agrees at i exactly when f_i(b_X) = f_i(b_Bg)·f_i(b_S). Every listed background has f(b_Bg) ≡ 1 in both phases, so C_Q at i is f_i(b_X) = f_i(b_S), at every site, including sites off S's support. **JP for Q2R.** If C_Q holds at every site for the ticks 0 to M − 1, with M = lcm(3, period of Bg), then X_M = Bg_M ⊙ S_M = X_0, so X returns jointly with P_J = M and P_int = 3. Such product placements are settled by M ticks of C_Q checks, without longer traces.
+- **L-B0, the vacuum lemma** [proved here; the result re-checks the proof]. Let d ≥ 2 and let D be cl₂-closed: every site with at least two neighbours in D lies in D. If a_i = b_i = +1 for every i ∉ D, then the same holds for F(a, b).
+  - *Proof.* The new first slice is b, plus off D. A site i ∉ D has at most one neighbour in D, so n_i(b) ≤ 1 < d, S_i(b) ≠ 0 and f_i = +1, giving w_i = a_i = +1.
+  - *Consequences.* A deviation from B0 never leaves cl₂ of its initial support, in d = 2 and d = 3, so on B0 BREACH is impossible and no mover exists. On ℤ^d a box is cl₂-closed: a site outside it has at most one neighbour inside. So cl₂(D₀) lies in the bounding box of D₀. The states equal to (+, +) off cl₂(D₀) then form a finite set that F maps into itself injectively, so F permutes it: every finite deviation from B0 returns jointly, with K ⊆ cl₂(D₀).
+- **L-FLIP** [proved here]. F(−a, b) = (b, −a f(b)) = T′F(a, b), and F(a, −b) = (−b, a f(−b)) = (−b, a f(b)) = T F(a, b), since S(−b) = −S(b). Hence F^t∘T = T_t∘F^t, with T_t = T for even t and T′ for odd t, independent of the state. T_t multiplies the same slice of both F^t(X) and F^t(Bg) by −1 at every site, so R_t(TX; T·Bg) = R_t(X; Bg) for every t, every structure, every background, every placement and every insertion phase.
+- **Catalogue 𝒦_Q** [derived here; re-derived in the result].
+  - **QB2** (d = 2): S = (+, B) with B minus exactly on a 2 × 2 block. Each block site has d = 2 minus neighbours, so f = −1 there. A site outside touches at most one block site, so f = +1. Then (+, B) → (B, B) → (B, +) → (+, B): period 3. The block is cl₂-closed, so by L-B0 this is QB2's whole orbit on B0, with K = block, r = 0 and P_int = P_J = 3. Its energy above B0 is 16d.
   - **QB3** (d = 3): the 2 × 2 × 2 cube, by the same argument; period 3.
-  - **QS**: the single-minus fixed state of NE:78. Period 1, a control (K-STATIC).
+  - **QS**: the single-minus fixed state of NE:78. Period 1, a control.
+- **Assumption watch AW-Q1.** The embedding X = Bg ⊙ S is a choice: the structure's spins multiply the background's rather than replace them. An overwrite embedding (S's spins on its support, Bg's elsewhere) gives different states in non-vacuum backgrounds and is gated (§5). Every Q2 and Q4 output is stated for the product embedding.
 
 ## 3. Stages and decision rules
 
-**Q1. Existence and stability (QB2; QB3's stability is gated).**
-- K-ISO: re-derive the QB2 and QB3 orbits.
-- Π1: one spin of Σ or its distance-1 shell flipped, in one slice, at each of the 3 orbit phases. Reduce by the block's stabilizer (order 8). For QB2 that is 2 site classes × 2 slices × 3 phases = 12 classes. The result lists the classes before tracing.
-- Outcomes per class: SAME-ORBIT, OTHER (confined, another orbit), BREACH (deviation leaves cl₂ of the perturbed support), NULL. Each class is traced at most 24 ticks; a confined but not yet periodic case is CONFINED-THROUGH-24, claimed for that window only. RZ-style relaxation criteria are void: F is a bijection.
-- **Label.**
-  - **EXISTS-STABLE:** a catalogue entry is confined with P_int ≥ 3, beyond the slice swap, and no traced Π1 class breaches.
-  - **EXISTS-FRAGILE:** as before, with the first breaching class named.
-  - **NONE-IN-LIST.**
-  - **OPEN** beyond hand budget HQ1 = 12 classes.
+**Q1. Existence and stability of the clock (QB2 on B0; QB3's stability is gated).**
+- *Settled by §2.* QB2 exists on B0, with P_int = 3, beyond the period ≤ 2 alternation of every background. By L-B0, every perturbation of it on B0 stays in cl₂ of its support and returns jointly. Confinement on B0 is therefore not tested. It is tested only in the non-vacuum backgrounds, through Q2's NOT-RETURNED qualifier and the gated Π1 cases there (§5).
+- Π1: one spin of the block or of its distance-1 shell flipped, in one slice, at each of the 3 orbit phases. Reduced by the block's stabilizer (order 8, transitive on the 4 block sites and on the 8 shell sites), that is 2 site classes × 2 slices × 3 phases = 12 classes. The result lists them before tracing. Each class is traced until joint return, at most 24 ticks.
+- Outcome per class: **CLOCK-KEPT** (returned, with P_int = 3) or **CLOCK-CHANGED** (returned, with P_int ≠ 3, the new P_int and K recorded), or NOT-RETURNED at 24.
+- **Label (first match).**
+  1. **VOID:** a control of §4 fails.
+  2. **CLOCK-CHANGED-IN:** some class is CLOCK-CHANGED. The first such class is named.
+  3. **CLOCK-KEPT:** all 12 classes are CLOCK-KEPT.
+  4. **OPEN:** otherwise. The classes NOT-RETURNED at 24 are named.
 
-**Q2. Response of P_int to the surrounding energy (QB2; entered only if Q1 gives QB2 EXISTS-STABLE or EXISTS-FRAGILE).**
-- Placements: block offsets relative to the background's period, reduced by the common symmetries.
-  - Bs: at most 4 offsets × 2 background phases.
-  - Bc: 1 offset × 2 phases.
-  - Bw: at most 3 offsets × 2 phases.
-  - B0: 1.
-- That is at most 21 traces of at most 24 ticks each, on the deviation support and its distance-1 shell. The result lists the reduced placements before tracing. Hand budget HQ2 = 24 traces.
-- Per trace: P_int, the absolute joint period, or UNCONFINED with its first tick.
-- **Label, per background pair.**
-  - **RESPONDS-E:** P_int differs between some two backgrounds of different energy per site, and agrees between the equal-energy pair Bc and Bw at corresponding placements (K-EQE).
-  - **CONFIG-ONLY:** P_int differs between Bc and Bw, or between placements in one background, so the response is to configuration and is not attributable to energy.
-  - **NO-RESPONSE:** P_int is the same on every confined trace.
-  - **UNCONFINED-IN-BG:** named backgrounds where QB2 is not confined.
-  - **OPEN** beyond HQ2.
+  A catalogue without a P_int ≥ 3 entry would need K-ISO to fail, which voids the stage, so no NONE-IN-LIST label is kept.
 
-**Q3. Flip pairs.**
-- **L-FLIP** [EA-here; proved or refuted in the result]. F^t∘T = T_t∘F^t with T_t ∈ {T, T′} independent of the state. T_t multiplies one slice by −1 at every site, so it cancels in the product, and R_t(TX; T·Bg) = R_t(X; Bg) for every t. Every ratio-defined quantity, P_int included, then agrees on flip pairs.
-- The absolute joint period can differ, through the background's own period: B0 is fixed, and T·B0 = (−, +) has period 2. K-BGP traces the bare backgrounds to separate this.
-- **Label.**
-  - **FLIP-BLIND:** L-FLIP holds, and every absolute difference is accounted for by K-BGP.
-  - **FLIP-DISTINGUISHING:** a quantity of §2 differs across a flip pair beyond the background's own period.
-  - **OPEN.**
+**Q2. Response of P_int to the surrounding energy (QB2; entered once Q1 is not VOID).**
+- *Placements.* Block offsets modulo Λ_Bg, reduced by the background's point symmetries and, for Bw, by L-FLIP. Each is taken at both insertion phases.
+  - Bs: 3 offset classes: the block contains a minus site; the block's rows or columns, but not both, meet 3ℤ; the block is {1, 2}². The 9 offsets mod 3 split 4 + 4 + 1 under the point group about a minus site.
+  - Bc: 1 offset, since translation by e₁ maps Bc to T·Bc and L-FLIP applies.
+  - Bw: 2 offsets, since translation by 2e₁ maps Bw to T·Bw: the block on a uniform pair of columns, or across a domain wall.
+  - B0: settled by §2, P_int = 3, with no trace.
+- That is 12 traces, plus K-LF2's trace: 13, within hand budget HQ2 = 16. Each is traced to joint return, at most 24 ticks; JP settles product placements in lcm(3, 2) = 6 ticks. The result lists the reduced placements before tracing.
+- *Per trace.* P_int, P_J, K and r, or NOT-RETURNED at 24, with covariates: ΔE(X; Bg), which is 2Σ_{j∈block} S_j(p) at phase (p, +) and 4d Σ_{j∈block} p_j at phase (+, p); the background energy of the block's distance-1 neighbourhood; and the background's energy per site.
+- **Label (first match).**
+  1. **VOID:** a control of §4 fails.
+  2. **CONFIG-ONLY:** two returned traces in one background (different placements or phases) have different P_int, or a returned Bc trace and a returned Bw trace have different P_int (equal energy per site). The pair is named.
+  3. **RESPONDS-E:** P_int differs across backgrounds that differ in energy per site; no equal-energy discrepancy was found; configuration and magnetization are not separated.
+  4. **NO-RESPONSE:** every returned trace, B0 included, has P_int = 3.
+  5. **OPEN:** fewer than two backgrounds have returned traces, or HQ2 is exceeded.
 
-  Q3 needs no trace beyond one control pair (K-FLIP).
+  Every label carries the qualifier **NOT-RETURNED[…]**, naming the traces without joint return within 24 ticks. Rules 2–4 read returned traces only.
 
-**Q4. Readability by a local observer within Q2R.**
-- *Record.* A local observer is a fixed finite region with its two-slice itinerary over a finite window: the visible sector of Main's partition, read in absolute spins. The plan fixes two regions: R, the 3 × 3 square containing the block's closure; and R_ref, a 3 × 3 square in the same background at ℓ₁ distance ≥ 30 from R. The deviation starts inside R and spreads at most one site per tick, so over the 24-tick window it cannot reach R_ref, and R_ref's itinerary is the bare background's (Main:370). The window is W = [0, 24].
-- *Question.* Does the pair of itineraries (R, R_ref) over W determine P_int, and, where Q2 gives different P_int, distinguish the backgrounds (ker R ⊆ ker P_int, GR-PROJECTION)?
-- **Label.**
-  - **READABLE-DIFF:** both hold for every traced case.
-  - **READABLE-LOCAL:** P_int is determined, but backgrounds with different P_int are not distinguished, or Q2 found none.
-  - **NOT-READABLE:** two traced cases with different P_int give identical record pairs.
-  - **OPEN.**
-- *Scope.* Retention of the reading in a separate held record, and any physical measurement, are out of scope. Measurement sourcing stays NOT PASSED.
+**Q3. Flip pairs: decided here.**
+- **Answer: FLIP-BLIND,** by L-FLIP (§2). Every ratio-defined quantity, P_int, K and r included, agrees on every flip pair, for every structure, background, placement and insertion phase.
+- *Absolute period.* By L-FLIP, F^P(TX) = TX exactly when T_P F^P(X) = T X, that is, when P is even and F^P(X) = X, or P is odd and F^P(X) = −X with −X = (−a, −b) (T′T is the global flip). The absolute period of TX is the least such P. For QB2 in T·B0, the orbit of (+, B) never meets (−, −B), so the period is the least even multiple of 3: 6.
+- Records in absolute spins separate flip partners through the background, whose spins differ, and not through the clock, whose ratio sequence is identical.
+- K-FLIP is kept only as a tracing check.
+
+**Q4. Is the period in a finite local record (model readability only)?**
+- *Record.* R is the confinement region K of the trace together with its distance-1 shell, a rule applied to every returned trace. R_ref = R + v, with v ∈ Λ_Bg at graph distance d_ref > P_J + 1 from R, so that R_ref carries the bare background's itinerary at the same phase (§0, locality). The window is one joint period, W = [0, P_J]. Only returned traces of Q1 and Q2 enter.
+- *Questions.*
+  - Q4a: does R's itinerary in absolute spins, alone, determine P_int across the traced cases (ker R ⊆ ker P_int, GR-PROJECTION)?
+  - Q4b: where Q2 gives different P_int in different backgrounds, do the cases differ in the ratio record R ⊙ R_ref (the clock), and not only in R_ref (the background)?
+- **Label (first match).**
+  1. **VOID:** a control of §4 fails.
+  2. **PERIOD-NOT-IN-RECORD:** two traced cases with different P_int give identical (R, R_ref) records.
+  3. **PERIOD-IN-LOCAL-RECORD:** Q4a holds.
+  4. **PERIOD-IN-REFERENCED-RECORD:** Q4a fails, and the pair (R, R_ref) determines P_int.
+  5. **OPEN.**
+
+  Each label carries Q4b's answer: **CLOCK-SEPARATES** or **BACKGROUND-ONLY**, or none where Q2 found no difference.
+- *Scope.* This tests whether a finite external record contains P_int. It is not physical reading: there is no embedded record and no co-located reference clock, and the duration of one update is not derived. Whether the period can be "physically read", in the owner's words, stays open. Retention of a reading and any physical measurement are out of scope; measurement sourcing stays NOT PASSED.
 
 ## 4. Controls (green before any verdict; a failed control voids its stage)
 
-| Control | Check |
-| --- | --- |
-| K-ISO | QB2 and QB3 isolated orbits as in §2 |
-| K-E | E is constant along every trace, checked from the traced slices (catches tracing errors) |
-| K-CONE | The deviation support grows by at most one site per tick (Main:370) |
-| K-STATIC | QS is fixed on B0 |
-| K-TRANS | A translate of a background by its period gives the same P_int |
-| K-GFLIP | The global flip (a, b) ↦ (−a, −b) commutes with F and preserves E. Applied to X and Bg, it gives the same P_int |
-| K-FLIP | One traced pair, QB2 in B0 and in T·B0, gives identical ratio sequences (L-FLIP) |
-| K-BGP | Bare-background traces give each background's own period, used to read the absolute joint periods |
-| K-EQE | The equal-energy pair Bc, Bw separates an energy response from a configuration response |
-| K-NULL | A background without a structure has empty deviation support |
+| Control | Kind | Check |
+| --- | --- | --- |
+| K-ISO | Re-derivation | QB2's and QB3's orbits as in §2 |
+| K-E | Tracing check | ΔE(X; Bg), computed at each tick on a window containing the cone, equals its insertion value. Outside the cone X and Bg agree locally, so their local balance terms agree there (NE:55) |
+| K-CONE | Tracing check | The deviation support grows by graph distance at most 1 per tick |
+| K-CC | Countercontrol, hand-derived now | QB2 in Bs on the block {1, 2}², inserted with Bs at (p, +): X_0 = (p, B). C_Q holds at the first step, so X_1 = (B, pB). In b_1 = pB, each of the 8 shell sites (0,1), (0,2), (1,0), (2,0), (3,1), (3,2), (1,3), (2,3) has one block neighbour and one (3ℤ)² neighbour minus, so n = 2 = d and f = −1, while f_i(B) = +1. No other site changes its f: block sites keep n = 2, and every other site has n ≤ 1 in pB. So the first non-product tick is t = 2, at exactly those 8 sites, in the second slice (−1 where the product predicts +1). ΔE(X; Bs) = 2·4·4 = 32 = 16d, as on B0. The trace must reproduce all of this |
+| K-LF2 | Countercontrol (two traces) | P_int(Bw, k) = P_int(Bw, k + 2), from separate traces at offsets k and k + 2 at one phase, with identical ratio sequences (L-FLIP) |
+| K-FLIP | Tracing check | QB2 in B0 and in T·B0: identical ratio sequences, absolute periods 3 and 6 |
+| K-BGP | Re-derivation | Each background's own period, used to read P_J |
+| K-STATIC | Trivial check | QS is fixed on B0 |
+| K-NULL | Trivial check | A background without a structure has empty deviation support |
+
+K-CC fixes the method against a case whose departure from the product is predicted in advance; it does not decide Bs's P_int. Every non-product case is recomputed by hand a second time, independently, before it enters a label.
 
 ## 5. Stops and gated computation
 
 Stop and report to the owner at the first of:
-- **Computation needed:** HQ1 or HQ2 exceeded, or any case outside the fixed lists. The result names the exact Boolean computation and runs nothing. Already gated:
-  - QB3's Π1 and Q2 cases in d = 3;
-  - other backgrounds or energies;
-  - larger blocks and other oscillators found in L0;
-  - movers;
+- **Computation needed:** HQ1 (12 classes) or HQ2 (16 traces) exceeded, or any case outside the fixed lists. The result names the exact Boolean computation and runs nothing. Already gated:
+  - Π1 in the non-vacuum backgrounds (confinement testing);
+  - QB3's Π1, Q2 and Q4 cases in d = 3;
+  - other backgrounds or energies, and interfaces between two backgrounds;
+  - other insertion phases of S, and the overwrite embedding (AW-Q1);
+  - larger blocks and other oscillators found in L0, and a census of small cl₂-closed oscillators in B0;
+  - movers in non-vacuum backgrounds (none exist on B0, by L-B0);
   - windows beyond 24 ticks;
   - thermal or random backgrounds.
-- **Premise needed:** a change of rule, tick (F² in place of F), alphabet, neighbourhood, background measure or selection principle (§A.29; §A.50 item 6).
+
+  The flip-partner backgrounds T·Bg need no case: L-FLIP settles them.
+- **Premise needed:** a change of rule, tick (F² in place of F), alphabet, neighbourhood, embedding, background measure or selection principle (§A.29; §A.50 item 6).
 - **Control failing:** that stage's verdict is void.
 - **Scope exit:** formation of structures, motion, record retention, a coupling law, the weak-field check, G3-B's label, or G3-C.
 - **Dependence:** no result of #1597, #1461 or #1782 is used as a premise.
+
+Every trace stops at joint return. A trace that reaches 24 ticks without returning stops there, NOT-RETURNED.
 
 ## 6. What a positive answer would and would not decide for B3
 
 | Outcome | Would decide | Would not decide |
 | --- | --- | --- |
-| Q1 EXISTS-STABLE | A confined Q2R clock (period 3) for the listed perturbations | Formation, motion, stability to larger or thermal perturbations |
-| Q2 RESPONDS-E | For the listed backgrounds and placements, a native dependence of a clock's rate on the energy per site of its surroundings, with configuration separated by K-EQE: an input that B3 can examine | A source-conditioned clock-rate map in a structure's neighbourhood, a derived local law, the weak-field check (sign, monopole proportional to ΔE, universality including binding), or any G3-B label |
-| Q3 FLIP-BLIND | That the response carries the flip-pair obstruction: no ΔE-proportional law built from it holds on both members of each flip pair | That a law restricted to one sector exists or is excluded; any sign relative to E while μ's sign is unfixed (K-C1) |
-| Q4 READABLE-DIFF | That a local two-region record determines the period and separates the backgrounds, in the model | A physical measurement (sourcing NOT PASSED) or a retained record |
+| Q1 CLOCK-KEPT | A confined Q2R clock (period 3) on B0 whose period survives the listed perturbations | Confinement or stability in non-vacuum backgrounds, formation, motion, larger or thermal perturbations |
+| Q2 RESPONDS-E | For the listed backgrounds, placements and the product embedding: P_int differs across backgrounds that differ in energy per site, and no equal-energy discrepancy was found. Configuration and magnetization are not separated | That the rate depends on energy rather than on configuration or magnetization; a source-conditioned clock-rate map; a derived local law; the weak-field check (sign, monopole proportional to ΔE, universality including binding); any G3-B label |
+| Q3 FLIP-BLIND (decided) | That every ratio-defined response carries the flip-pair obstruction: no ΔE-proportional law built from it holds on both members of each flip pair | That a law restricted to one sector exists or is excluded; any sign relative to E while μ's sign is unfixed (K-C1) |
+| Q4 PERIOD-IN-LOCAL-RECORD | That a finite region's absolute itinerary over one joint period contains P_int, in the model | Physical reading: an embedded record, a co-located reference clock or the duration of an update; measurement sourcing (NOT PASSED); retention |
 
 B3 is then run under G3-B's frozen rules and R1 as adopted. No outcome here is a G3-B label. G3-C stays gated unless a class reaches G3-B label 4 or 5 under those rules. No reading is changed to reach it. Every output is a result for the comparative model, carrying the E-g failure and the SEL record.
 
@@ -151,13 +175,15 @@ B3 is then run under G3-B's frozen rules and R1 as adopted. No outcome here is a
 | Property asserted of the execution | Checkpoint that measures it |
 | --- | --- |
 | L0 precedes every trace | The result's L0 section, checked by the review |
-| Hand budgets are respected; nothing is run | Case counts listed before tracing; the review checks them against HQ1 and HQ2 |
+| Case lists are fixed before tracing | A pushed commit carrying the Π1 classes and the reduced placements precedes every trace commit |
+| Hand budgets are respected; nothing is run | Case counts against HQ1 and HQ2, checked by the review |
+| Every non-product case is recomputed independently | The second hand recomputation, listed per case in the result |
 | Controls are green before verdicts | Control table in the result |
 | Labels follow §3's rules as frozen | Review of the result |
-| No premise; tick φ = F; comparative scope carried | Review against PLAN §3 and the posit ledger (Main:740) |
+| No premise; tick φ = F; product embedding; comparative scope carried | Review against PLAN §3 and the posit ledger (Main:740) |
 | No RZ or #1782 result used as a premise | Review of the citations |
 | No file outside this directory changes | Diff of each checkpoint |
 
 ## 8. Productivity test (§A.31), fixed now
 
-A stage is a gem only if it yields a fact strictly stronger than a restatement of §0, and that fact constrains B3 on C-Q2R or exposes a hidden assumption. A Q2 table with K-EQE green meets the bar whatever its label. L-FLIP alone elaborates `B1-B2-RESULT.md` §1.2.
+A stage is a gem only if it yields a fact strictly stronger than a restatement of §0 and §2, and that fact constrains B3 on C-Q2R or exposes a hidden assumption. A Q2 table whose CONFIG-ONLY test (rule 2) is decided meets the bar whatever its label. L-FLIP and Q3 elaborate `B1-B2-RESULT.md` §1.2; L-B0 is settled in this plan and is not counted as a stage's gem.
