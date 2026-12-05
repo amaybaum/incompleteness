@@ -1,87 +1,166 @@
 # QM-E: a sourced operation outside both invariants, with an independent consequence (paper plan)
 
-**Standing.** Bounded paper-only plan under #914, drafted for owner decision. Owner `amaybaum`, 2026-12-05, recorded at #914 comment 7446188258: "Prepare three bounded research plans in parallel: QM: extension E and its independently testable nonclassical consequence." and "No new physical premises are adopted. Conditional characterizations must not be promoted to unconditional derivations." Read at `main` `c48e6c0d`. It authorizes nothing, adopts no premise and plans no detector or apparatus construction.
+**Standing.** Bounded paper-only plan under #914, for owner decision. The governing record is owner `amaybaum`, 2026-12-05, #914 comment 7446188258, item 3: "Prepare three bounded research plans in parallel: […] QM: extension E and its independently testable nonclassical consequence." The same record adds: "No new physical premises are adopted. Conditional characterizations must not be promoted to unconditional derivations." The aim is stated in the owner's words (`amaybaum`, coordinating session, 2026-12-05): "establish whether OI's existing principles can produce a genuinely nonclassical operation with an independently testable consequence." Sources were read at `main` `c48e6c0d`. The plan authorizes nothing and adopts no premise. It plans no construction of a detector or apparatus. O-PHASE's Authorization reads "not authorized", so execution needs a separate owner decision.
 
-**Goal link (§A.47).** #914 F2 extension (row 21) through O-PHASE (#914 leverage item 1; rows 8, 9, 11, 12). The unit decides whether OI's existing principles, with named hypotheses of stated status, source one operation outside both invariants together with an independent consequence, or else which premise E would have to add. Accountable Issue: #914.
+**Goal link (§A.47).** The plan serves #914 F2, the extension part (row 21), through O-PHASE (#914 leverage item 1; rows 8, 9, 11, 12). It decides one question: do OI's existing principles source an operation that is outside both invariants, operationally visible and load-bearing, and that carries an independent consequence? If they do not, it names the premise E would have to add. Accountable Issue: #914.
 
 ## 1. The question
 
-The starting point is the existing representation and characterization: S ⇔ D ⇔ Q_fb (`finite_horizon_equivalence`); exact finite operational QM ⇔ conditions (i)–(v) (`exactAll_iff_physical_general`); bare OI does not select QM (`oi_alone_not_qm`, `five_way_minimality`); OI⁺ and OIPlusMin ⇔ QM (`carrier_general_oiPlus`, `oiPlusMin_iff_qm`). None of these is re-derived.
+**Starting point.** Four results are used as stated and are not re-derived:
+- S ⇔ D ⇔ Q_fb (`finite_horizon_equivalence`);
+- exact finite operational QM ⇔ conditions (i)–(v) (`exactAll_iff_physical_general`);
+- bare OI does not select QM (`oi_alone_not_qm`, `five_way_minimality`);
+- OI⁺ ⇔ QM and OIPlusMin ⇔ QM (`carrier_general_oiPlus`, `oiPlusMin_iff_qm`).
 
-**The invariants.** The configuration-level observer theory is `NonnegBounded` (`obsTheory_nonnegBounded`), which excludes the quarter phase and dense control (`permTheory_phase_ceiling`, `permTheory_dense_ceiling`) for every rule. `OnesFixing` classes (admissible isometries fix the all-ones vector up to a scalar) generate a non-monomial theory that is still not QM (`flow_endpoint_refuted`).
+**The invariants.**
+- The configuration-level observer theory is `NonnegBounded` (`obsTheory_nonnegBounded`). For every rule this excludes the quarter phase (`permTheory_phase_ceiling`) and dense control (`permTheory_dense_ceiling`).
+- Every operation that a ones-fixing class realizes is `OnesNormal` (`instAvail_onesNormal`). Such a class generates a non-monomial theory that is still not QM (`flow_endpoint_refuted`).
 
-**E, in OI's terms.** #914 §4 asks: "Which access or interface makes available an operation that neither preserves nonnegativity nor fixes the all-ones ray? Non-monomial alone is not enough (`flow_endpoint_refuted`); changing the rule alone cannot (`obsTheory_rule_independent`)." #914 §1 adds: "It needs its own sourcing argument and at least one consequence beyond the resource it supplies (§A.29). Assuming the resource states it; it does not source it."
+#914 §4 asks: "Which access or interface makes available an operation that neither preserves nonnegativity nor fixes the all-ones ray? Non-monomial alone is not enough (`flow_endpoint_refuted`); changing the rule alone cannot (`obsTheory_rule_independent`)." #914 §1 adds that E "needs its own sourcing argument and at least one consequence beyond the resource it supplies (§A.29). Assuming the resource states it; it does not source it."
 
-The plan fixes these terms as follows.
-- **Outside both invariants:** one operation Φ, available at some ancilla level n in the theory the route generates, with (a) ¬`PreservesNonneg` Φ and (b) Φ not realized by `onesClass` at level n.
-- **Available:** generated by the route's declared implementation class under the six rules of `FiniteOperationalTheory`, from premises in the posit ledger (`papers/Main.md` §4.5) or named hypotheses. Representable is not available.
-- **Independent consequence:** a quantity fixed now and not used to build Φ. For a single system it is the two-bit parity-oblivious multiplexing (POM) success: native procedures must reach POM > 3/4, and every native procedure pair must stay within POM ≤ cos²(π/8). The two bounds together give the R-N regime, and an exact finite quantum realization of the fragment gives R-N(q) (R-SEL plan). The upper bound is the content beyond the resource; POM is laboratory-tested. Agreement with the quantum bound is a postdiction (consistency axis, §A.23). p = 2 belongs to the Born plan.
+**Definitions** (the plan's proposal; OQ-1). Let Φ be a one-outcome operation available at some ancilla level n. Conditions (a) and (b) are evaluated in the configuration or record basis of the route's (Obs, μ), which Stage 0 fixes.
+- (a) ¬`PreservesNonneg` Φ.
+- (b) ¬`OnesNormal` Φ. For a unitary conjugation by U, (b) says that U·1 is not a multiple of 1. Condition (b) implies that Φ is unavailable in every theory generated by a ones-fixing class.
+- (c) **Operational visibility.** Φ changes the outcome law of some pair consisting of an accessible preparation and an accessible effect of the route.
 
-**Success (fixed in advance).** S1 Φ exists, and is available rather than represented; S2 every premise passes the circularity check (§4); S3 the consequence holds as R-N(q); S4 the rejection clause of #914 §4 is not triggered: "It is to be rejected if Θ or the internal space can be tuned to fit any statistics"; S5 #914 §4's preserved results remain true. Label: *conditional derivation* if any premise is a named hypothesis.
+**Available.** Every generator of the route's implementation class is the interface image of a named substratum process: the update, its inverse, records, or a record-conditioned preparation. Each generating step lists its premise. A premise is either a posit-ledger item (`papers/Main.md` §4.5) or a hypothesis already in the corpus with a stated status before this plan, such as A5. Being representable does not make Φ available.
 
-**Failure.** F1 no route yields Φ without a premise outside the ledger. The result then names that premise for §A.29 judgment, and the premise is not adopted. F2 the route yields only R-C, or yields R-B. An R-B fragment under native preparations is a finding against forced restrictions (R-SEL D4 rule, item 1). F3 the route is tunable. F4 a control fails. In that case the verdict is void, not negative.
+**Independent consequence** (OQ-3). The consequence is the native maximum of two-bit parity-oblivious multiplexing (POM) success. It is taken over all native preparation quadruples and measurement pairs. Parity-obliviousness is judged on all of the fragment's effects, as in R-SEL. The required value lies in (3/4, cos²(π/8)].
+- The upper bound must be derived from the route's premises and its native procedure class alone. It may not use any quantum realization or the map of S1. The quantum maximum, cos²(π/8), holds in every dimension, so citing a realization would assume the bound.
+- An exact quantum realization (R-N(q)) is reported separately, as a representation status only.
+- R-N's CHSH clause does not apply to a single system.
+- The optimal POM states and effects are real, so the consequence says nothing about the field.
+- Agreement with the quantum value is a postdiction, which belongs on the consistency axis (§A.23).
 
-## 2. What a positive answer would not establish
+**Success for a route.** S1–S6 must all hold.
+- S1: Φ meets (a)–(c) and is available.
+- S2: the circularity check passes (§4).
+- S3: the consequence holds, with its upper bound derived as required above.
+- S4: the route is not tunable. #914 §4's clause, "It is to be rejected if Θ or the internal space can be tuned to fit any statistics", applies to every route on the ground of §A.29.
+- S5: the applicable preservation controls hold.
+- S6: **load-bearing use.** The native procedures that reach POM > 3/4 are generated using Φ. With every operation outside the invariants removed, the same theory is R-C, or at least has POM ≤ 3/4.
 
-Statuses are #914's, as read at `main`:
-- Full reversible control, condition (iv): **I** for the stated architecture (`substratumGen_not_control`); open for extensions. Phase-free richness: **K** separation, since phases granted do not give QM (`routeB_target`).
-- (iii) and (v): open; (i) and (ii): open as sourced. Complex kinematics: taken as given, derivation open.
-- Rows 5, 6, 7 (K2, K∞, Kₙ), 14 ((Obs, μ)), 15, 16 (Bell, Tsirelson; H-Bell), 18 and 1e: **O**. Orientation: QM/ℤ₂^anti (GR §3.3).
-- No fixed finite carrier reproduces a qubit's full theory (Main §3.4 Proposition), so a fixed-carrier result is a fragment.
-- O-INS, O-ACC and O-REC stay as recorded. Physical measurement sourcing remains NOT PASSED.
+**Outcomes for a route**, generated from that route's tables:
+- **Positive:** S1–S6 hold, using existing principles only.
+- **Partial:** S1, S2, S4 and S6 hold, but S3's upper bound is not derived. This outcome also covers a Φ that exists only in the quotient description of a classical carrier; that case stays Partial until OQ-2 is answered.
+- **Incomplete:** a decision needs a computation, or a stage exceeds its bound.
+- **Negative:** one of the following holds.
+  - F1: Φ needs a premise new to this plan. Introducing H-Θ makes a route F1 for the existing-principles question. The premise is then named for §A.29 judgment and not adopted. Any conditional result under H-Θ is reported separately, never as success and never as "sourced".
+  - F2: the route yields only R-C, or a native fragment is R-B. Under R-SEL D4, item 1, the R-B case is a finding against forced restrictions.
+  - F3: the route is tunable.
+- **Void:** a control that this route's verdict depends on fails. A void route is reported and not counted.
+
+**Overall outcome.** Positive takes precedence over Partial, Partial over Incomplete, and Incomplete over Negative. Incomplete counts only where its open decision could change the outcome. If every route is void, the overall outcome is Void. A label of *complete reconstruction* is never available here (§2).
+
+## 2. Requirements that stay open even after a positive answer
+
+- **Conditions (i)–(v)** (Main §3.4; `exactAll_iff_physical_general`).
+  - (iv), full reversible control: not supplied by the stated architecture (`substratumGen_not_control`). Open for extensions.
+  - (iii), inert spectators, and (v), iterated composition: open (GR §3.3).
+  - (i), valid probabilities, and (ii), trivial-ancilla consistency: well-formedness conditions. Their sourcing is open (GR §3.3).
+  - Five-way independence holds (`five_way_minimality`).
+- **Phase-free richness.** Granting phases leaves QM unreached (`routeB_target`, `derivedOI_qm_iff_phaseFree`; #914 row 9b, K).
+- **Soundness.**
+  - Kraus soundness for the dense bridge (#914 row 10, K/C).
+  - Complex matrix kinematics: taken as given; its derivation is open (Main §3.4).
+- **F2** (#914 §1), all three parts O. One operation addresses at most part of the extension clause, which must source "the nonclassical operations, valid measurements and compatible transformations". Sufficiency needs a granted resource. Necessity is open for each principle.
+- **#914 rows.**
+  - O: rows 1e, 5 (conditional theorem), 6, 7, 14 (negative bound), 15, 16 (H-Bell open), 17c, 18 and 20 (instrument).
+  - Orientation: QM/ℤ₂^anti (GR §3.3).
+- **Fixed carriers.** No fixed finite carrier reproduces a qubit's full theory (Main §3.4, Proposition). A fixed-carrier result is therefore a fragment.
+- **Measurement sourcing.** O-INS, O-ACC and O-REC stand as recorded. Physical measurement sourcing remains NOT PASSED.
 
 ## 3. Candidate routes, ranked by weakness of premises
 
-**R1. Cardinality** (#1007, at the present interface). Premises: the ledger leaves |S| open; (REV). No new premise. #914 §4: such dynamics "plausibly stays inside the nonnegativity invariant. This is unproved." Question: does `NonnegBounded` extend to every carrier read through configuration-level records, record-conditioned preparations under an invariant measure, and measurable maps (expected tool: Markov-operator positivity)? A proof closes "cardinality alone"; a counterexample is a candidate Φ. A continuum route that changes the interface (Θ) needs a new premise: flagged, not pursued.
+**R1. Cardinality at the present interface** (#1007).
+- **Premises.** The ledger leaves |S| open, plus (REV). Nothing else.
+- **Claim to settle.** For every invariant probability measure μ (a universal quantifier, so no selection premise is needed), at every finite record alphabet and ancilla level: do the operations induced by measurable maps, records and record-conditioned preparations satisfy the counterparts of the invariants? The counterparts are that the induced Markov operators on L²(μ) preserve positivity and fix the constant function.
+- **Expectation.** A proof is the expected outcome. It closes "cardinality alone", but only for the present configuration-level interface.
+- **Counterexample.** One is admitted only at this interface, with no choice of matrix lift, since a lift choice is Θ.
 
-**R2. Restricted access** (the observational fragment). Premises: forced restrictions F1–F4 (relative to (viii), (ix), (xiii)), native selection on records P2 and posit (iv), as classified in R-SEL D1. No new premise, and no T1 deadline, X1 menu or class-B envelope. Restricted descriptions of a classical carrier are already non-simplex-embeddable, and overshoot to R-B under supplied point masses (R-SEL C1). Questions: (a) an explicit formal map from the fragment's transformations into the matrix kinematics under which Φ meets (a)–(b); without one, no identification is made; (b) whether native fragments reach R-N rather than R-B. By R-SEL Lemma A each fixed-carrier fragment is a polytope with a finite reversible group, so full reversible control (condition (iv)) stays open regardless.
+**R2. Restricted access.**
+- **Premises.** The forced restrictions F1–F4, relative to (viii), (ix) and (xiii); native selection on records (P2); and posit (iv), as classified in R-SEL D1. No T1 deadline, X1 menu or class-B envelope is used.
+- **Stage 0 fixes:**
+  - the model class: rule, lattice, n and region;
+  - the procedure class;
+  - the h₀ ≤ 2 truncation, which is a stated scope;
+  - the map from the fragment's transformations into the matrix kinematics, together with its basis. The map is the record-basis representation of (Obs, μ), chosen by a criterion that does not mention (a)–(c).
+- **What is already known.** Every carrier-level R2 operation is a permutation, so in that basis it preserves nonnegativity. An exit from the invariants can therefore come only from the quotient description, as in the gbit fragment, where a permutation of carrier points has negative entries in the fiducial (Z, X) basis. Whether that counts is OQ-2.
+- **The R-SEL limit.** R-SEL classified nothing without T1, and its R-B finding needs both T1 and supplied point masses.
 
-**R3. Linear-wave coherent lift** (row 12 L3). Premises: A5 (a named conditional assumption), (xiii) (a posit of the selected lattice model) and (x). Amplitude representations of the wave step leave both invariants; making them available needs an amplitude-reading interface Θ, a **new premise, flagged and not adopted**. The only question: do A5, (xiii) and (x) select Θ uniquely, with no free parameter? If so, Θ enters as named hypothesis H-Θ (open, not adopted; "introduce, then challenge"), and the result is at most a conditional derivation. The Approximate LIFT unit is read, not repeated.
+**R3. Linear-wave coherent lift** (row 12, L3).
+- **Premises.**
+  - A5, a named conditional assumption.
+  - (xiii) and (x).
+  - The real wave rule G(x, y) = (⅓P_ℝx − y, x). Its coefficient 1/3 is SM §4.1's proposed gapless normalization for d = 3; the native coefficient is 1 in 𝔽₂.
+- **What is needed.** Availability requires an amplitude-reading interface Θ. That is a new premise, flagged and not adopted (OQ-5), so R3 is F1 for the existing-principles question.
+- **The question it tests.** Whether A5, (xiii) and (x) select Θ uniquely, with no free coefficient. The answer names the premise precisely.
+- **Preservation control.** The exact LIFT obstruction (`lift-914-20261128/REPORT.md`): no readout-preserving measurable lift of the binary cubic rule to G exists under product Haar. The Approximate LIFT unit is read, not repeated.
 
-## 4. Countercontrols
+## 4. Controls
 
 | Control | Object | Required result |
 |---|---|---|
-| Classical C1 | `permTheory` / `obsTheory` of any finite substratum | no Φ (it is `NonnegBounded`) |
-| Classical C2 | `onesTheory` | its non-monomial operations are not counted: they fail definition (b) |
-| Classical C3 | `oi_alone_not_qm` witness; full classical theory Δ(X), Fun(X) | no Φ; R-C |
-| Beyond-quantum B1 | gbit square fragment and the R-SEL n = 7, Σ = 4 squares | placed R-B and not counted |
-| Beyond-quantum B2 | PR box (Main §3.3: the finite construction realizes it) | any composite claim distinguishes it |
-| Beyond-quantum B3 | real-amplitude QM | a field claim distinguishes it, or makes none |
-| Circularity | every premise | none states or entails a quarter phase, Main's stated phase intervention, `HasCompositeUnitaryControl`, Lie rank, Q_fb's Born dictionary, supplied quantum conditionals, chosen menus or supplied point masses; deleting a suspect premise must remove Φ, not leave it stipulated |
-| Tunability | Θ, internal space, menu | no admissible choice fits both R-C and R-B data, else S4 fails |
-| Preservation | #914 §4 list | S ⇔ D ⇔ Q_fb, `C4r`, the `PPer` scope, the frozen-sourcing and Route B verdicts for the present interface, `oiPlusMin_iff_qm` as target, NATIVE-PADIC-1, and #1003's w vs w² |
+| D1, definition check (not a countercontrol; kernel-fixed) | `obsTheory` / `permTheory` | no Φ meets (a) |
+| C2 | `onesTheory` | every available Φ is `OnesNormal`; none meets (b) |
+| C3 | `diagTheory`, the `oi_alone_not_qm` witness | a Φ meeting (a)–(b) exists (the quarter phase, a diagonal conjugation, `phaseGate_not_preservesNonneg`); it fails (c); POM ≤ 3/4 |
+| C4 | Spekkens' toy theory (restricted, noncontextual) | POM ≤ 3/4; no success |
+| B1 | the gbit square fragment and the R-SEL n = 7, Σ = 4 squares | R-B; not counted |
+| B4 | a polygon theory (nonclassical, not quantum) | its POM is placed exactly; inside the band it must fail S2, S6 or the derivation of the upper bound, not pass by coincidence |
+| B2 (inactive unless a composite claim is made) | PR box | distinguished |
+| B3 | real-amplitude QM | no field claim is made (§1) |
+| Circularity | every premise | entails none of: a quarter phase; Main's stated phase intervention; the DerivedOI phase conjunct; `PhasesAvailable`; `PhaseFreeRichness`; dense control; `HasCompositeUnitaryControl`; Lie rank; read-write operators at continuous coupling; the OI⁺ or OIPlusMin principles; K-chain resources (a native entangling gate, Drive/Trans); local tomography (COMP-1); the calibrated 12-state menu (#885); Q_fb's Born dictionary; supplied quantum conditionals; chosen menus; supplied point masses; the S1 map or a quantum realization; cos²(π/8) or Tsirelson as a premise; a preparation law or measure fitted to quantum values. Deleting a suspect premise must remove Φ, not leave Φ stipulated |
+| Tunability | every choice fixed in Stage 0 | the POM value and regime depend on none of them; otherwise F3 |
+| Preservation (§A.29 ground) | #914 §4 list | S ⇔ D ⇔ Q_fb; `C4r`; the frozen-sourcing and Route B verdicts for the present interface; `oiPlusMin_iff_qm` as target; #1003's w vs w²; for R3, the LIFT obstruction. Continuum route only: the `PPer` restatement and NATIVE-PADIC-1 |
 
 ## 5. Stages
 
-Paper only; no computation; Lean only where already standard (none expected). One writer; one independent non-author plan review and one result review, which pressure-tests any favorable branch (§A.31). Budget: four writer sessions, about 25 pages; a stage over its bound stops and reports.
+**Conditions of execution.**
+- Paper derivations only, with no computation. Lean is used only where already standard, and none is expected.
+- One writer. One independent non-author plan review, and one result review that pressure-tests any favorable branch (§A.31).
+- Budget: four writer sessions and about 25 pages.
+- A route verdict prints only over green controls.
 
 | Stage | Content | Decision rule | Stop | Bound |
 |---|---|---|---|---|
-| 0 | Fix definitions (a)–(b), the interface (Obs, μ) for each route, and the premise ledger for each route | each premise is a ledger item or a named hypothesis with status, or the route is dropped | a needed premise cannot be stated without quantum terms (circularity) | 0.5 session |
-| 1 | R1 ceiling transfer | proof ⇒ R1 closed, and #914 §4's "plausibly" becomes proved; counterexample ⇒ go to Stage 4 | the proof needs a hypothesis outside the ledger (stated as scope) | 1 session |
-| 2 | R2 formal map and regime lemmas (Lemma C/D type) | no map ⇒ the fragment is labelled "nonclassical, outside the characterization's kinematics", not E; R-C ⇒ closed for the class; R-B native ⇒ negative finding; R-N(q) ⇒ Stage 4 | a decision needs computation (e.g. R-SEL C2): record "undetermined; needs separate authorization" | 1 session |
-| 3 | R3 selection of Θ | not unique ⇒ F1 for R3, naming the premise; unique ⇒ H-Θ, then Stage 4 | none needed | 0.5 session |
-| 4 | Controls of §4; derive the consequence; classify | S1–S5 all hold ⇒ success label; any control fails ⇒ void | first failed control | 0.5 session |
-| 5 | Synthesis: outcome, the §2 list, premises named for §A.29 | — | — | 0.5 session |
+| 0 | Fix (a)–(c) and the basis; (Obs, μ) for each route; R2's model class, procedure class, h₀ and map; Θ and any coefficient; internal space; preparation law. Write each route's premise ledger. Run D1, C2, C3, C4, B1, B4 | a definition control fails ⇒ revise the definition before any route runs, and record the failure; a premise that is neither on the ledger nor a prior corpus hypothesis ⇒ that route is F1 | a premise cannot be stated without quantum terms | 0.75 session |
+| 1 | R1: circularity and tunability checks, then the proof or counterexample | proof ⇒ R1 Negative (closed at the present interface); admissible counterexample ⇒ go to Stage 4 | the proof needs a hypothesis outside the ledger (stated as scope) | 0.75 session |
+| 2 | R2: circularity and tunability checks, then the regime lemmas (Lemma C/D type) | R-C ⇒ Negative; native R-B ⇒ Negative (F2); Φ only in the quotient ⇒ Partial (OQ-2); R-N with a derived upper bound ⇒ go to Stage 4 | a decision needs computation (for example R-SEL C2) ⇒ Incomplete | 1 session |
+| 3 | R3: selection of Θ | F1 in every case; record whether Θ is unique | selecting Θ needs a free coefficient ⇒ record "not selected" and stop | 0.5 session |
+| 4 | S1–S6 for any candidate, including S6's removal test; derive the upper bound | the per-route outcome rule of §1 | first failed control ⇒ Void | 0.5 session |
+| 5 | Overall outcome by the precedence of §1; the §2 list; premises named for §A.29; §A.42 item 8 trace of off-`main` inputs (the R-SEL `CM/` files) | — | — | 0.5 session |
 
 **Invariant → checkpoint (§A.41).**
 
 | Asserted property | Checkpoint |
 |---|---|
-| no new premise adopted | Stage 0 ledger; Stage 5 premise list |
-| Φ available, not represented | Stage 0 definition; Stage 4 S1 |
-| no quantum capability assumed | circularity control, Stage 4 |
-| classical models fail | C1–C3, Stage 4 |
-| beyond-quantum models fail or are distinguished | B1–B3, Stage 4 |
-| consequence fixed before derivation | §1 text at plan freeze |
-| not tunable | tunability control |
-| existing results preserved | preservation control |
-| conditional not promoted | outcome label rule, Stage 5 |
+| no new premise adopted; H-Θ never counted as success | Stage 0 ledgers; F1 rule; Stage 5 |
+| Φ available, not stipulated | Stage 0 generator list; S1 |
+| Φ operationally visible | condition (c); control C3 |
+| Φ load-bearing | S6 removal test, Stage 4 |
+| upper bound derived without a quantum realization | S3, Stage 4; circularity row |
+| no quantum capability assumed | circularity check, before each route verdict |
+| classical and beyond-quantum controls behave as required | Stage 0 (D1, C2–C4, B1, B4) |
+| choices fixed before derivation | Stage 0; tunability check |
+| existing results preserved | preservation row, Stage 4 |
+| outcomes exhaustive and ordered | §1 rule; Stage 5 |
+| off-`main` inputs traced | Stage 5, §A.42 item 8 |
+| conditional not promoted | outcome rule; Stage 5 |
 
-## 6. Deferred and out of scope
+## 6. Owner questions
 
-- Microscopic detector, recorder or apparatus construction (O-INS, O-ACC, O-REC, O-SET, O-RDY); computation, including R-SEL C2.
-- The deferred R-SEL D2 correction (not started; no D2 row is used in a way it could change); Born exponent selection.
-- Bell and H-Bell; Kₙ, K2, K∞; manuscript edits (any bearing goes to the owner); adoption of any premise (§A.50 item 6).
-- O-PHASE's planning block reads "blocked: O-OBSMU". The plan fixes (Obs, μ) for each route in Stage 0 and states each result relative to it. Whether that meets the block is an owner decision.
+- **OQ-1.** Confirm the operation-level reading of (b), ¬`OnesNormal` (for a unitary, U·1 not a multiple of 1). The alternative reading is "not realized by `onesClass`".
+- **OQ-2.** Does an operation outside the invariants that exists only in the quotient description of a restricted classical carrier (R2) count as a genuinely nonclassical operation for E?
+- **OQ-3.** Is the two-bit POM regime accepted as the fixed consequence, in place of #914 §4's examples (Wilson action, p = 2, a definite composite cone)? Does a postdiction meet "independently testable"? A laboratory comparison would also depend on the native-instrument bridge, which is NOT PASSED.
+- **OQ-4.** Does fixing (Obs, μ) per route, or quantifying over μ, meet O-PHASE's "blocked: O-OBSMU"?
+- **OQ-5.** Is introducing H-Θ as a named, non-adopted hypothesis consistent with "No new physical premises are adopted"?
+
+## 7. Deferred and out of scope
+
+- Construction of a microscopic detector, recorder or apparatus (O-INS, O-ACC, O-REC, O-SET, O-RDY).
+- Computation, including R-SEL C2.
+- The deferred R-SEL D2 correction: not started, and no D2 row is used.
+- Selection of the Born exponent.
+- Bell and H-Bell; Kₙ, K2 and K∞.
+- Manuscript edits.
+- Adoption of any premise (§A.50 item 6).
