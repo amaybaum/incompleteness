@@ -1,0 +1,13 @@
+T0'' (pre-freeze gate re-run, workstream 1, item 1) from P_c2 f0fc684e19319f1ed8a725c84d2d7cc415f97fbd
+commit fdff4cdb55ca799c3f143a96ff6e587424d1843c
+tree   d3055df6dcbf3993f607cd8ea8bad80226523188
+parent feca0cd4368d8845ea9570f77844df19098b81d8 (H, the only parent)
+builds: two, identical commit and tree ids (b1, b2), each a new hand-built clone (git init, alternates to <repository clone>/.git/objects, copy of its shallow file) with a new work directory (work-b1, work-b2).
+how: the same builder as pfg-1, build_t0dd.sh sha256 8c1f018c353b0233e39926d4fd401aa5429b10c633f338be9f79f51a015753ef (byte-identical copy), T0P_REMOTE_CHECK=0 (P_c2 is not on origin).
+  git commit-tree <tree> -p H -F message.txt, unsigned (--no-gpg-sign, commit.gpgSign=false)
+  author    Claude <<commit identity e-mail>> 2026-11-29T12:00:00+0000
+  committer Claude <<commit identity e-mail>> 2026-11-29T12:00:00+0000 (LC_ALL=C TZ=UTC)
+  message: work-b1/message.txt, byte-identical in work-b2 (it names P_c2's first 8 hex and full id)
+changed paths vs H: 70 (49 ledgered, 10 TeX, 2 other, 10 record).
+vs the f1d87823 T0'' (d3973e7d, tree 5a76a5a9): the trees differ only in the record directory (PREREG.md blob changed, item2ii-lexical-false-positives.json added); see out/tree-old.txt, out/tree-new.txt.
+The commit exists only in the object stores of clones b1 and b2; no ref names it; nothing pushed.
