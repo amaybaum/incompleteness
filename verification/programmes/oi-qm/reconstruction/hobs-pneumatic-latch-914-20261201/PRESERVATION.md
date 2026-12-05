@@ -1,0 +1,37 @@
+# Preservation basis for the one-latch H-OBS assessment
+
+## Preserved result
+
+This addition records a preservation basis under AGENTS.md §A.46 item 8. The independent paper assessment at `7ed2ce8330ad210ff97081facf1ba4cff600558c` is **INCONCLUSIVE** for a particular classical cycle using the Decker et al. latch. It identifies the first unqualified requirement for the proposed finite pressure budget and supplies conditional, testable write and read criteria. The mechanical orientation and separate counter remain component evidence. These findings and the independent review make the result useful as a reproducible source-screen record for H-OBS. Physical measurement sourcing remains **NOT PASSED**. [Accountable Issue #914](https://github.com/amaybaum/incompleteness/issues/914) · [Exact review record](https://github.com/amaybaum/incompleteness/pull/1713#issuecomment-7323243868)
+
+The independently reviewed files remain byte-identical. The intended normal merge preserves both named commits as ancestors. The owner accepted the exact scoped scientific result on #914, recorded by the designated coordinator on 2026-12-01 20:02:36 UTC. This owner decision covers preservation preparation and leaves a separate landing decision. [Owner record](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7323932559)
+
+| Retained file | Git blob | SHA-256 |
+| --- | --- | --- |
+| `PLAN.md` at `68411cbc7766e05bd91ade6cc4009375085286b7` | `d1441ecbc0f9aeb906b9048d4d1107a423f8def3` | `7b15b839b9cd78d08e0a77076c70bdcd2bc5d4c70f96376fc9400f1a3cf1ebd1` |
+| `REPORT.md` at `7ed2ce8330ad210ff97081facf1ba4cff600558c` | `2481a519252c2df86d152f70a0ef8ec3e34d6bd4` | `4587c264ac2339be46b10d44df85e5d94d628ee740775d867205fad5faf118aa` |
+
+## Dependency trace under §A.42 item 8
+
+| Reference from the retained files | Claim and disposition |
+| --- | --- |
+| #914, owner scope comment 7322944725, and reviewed plans and review comments 7320991823 and 7321057312 | Accountable question, execution authorization and plan selection. These are historical provenance. The exact operations, apparatus pins, controls and first-source-stop rule used by the result are stated in the retained plan. |
+| Pinned `PLAN.md` at `68411cbc7766e05bd91ade6cc4009375085286b7`, including its chosen operating values | Direct support joined by ancestry. The result's comparison, 1.0 s hold, resource cap, ±5 kPa total read error and 5 kPa switching guard refer to that plan. The thresholds are prospective. |
+| `2e463c434cabd5eff5a01ceb9587f44c85f4d98c` and its `papers/Main.md` observer and reversible-representation remarks | Drafting snapshot provenance and supporting OI scope on main. The paper analysis uses finite visible resolution and only conditionally discusses a reversible microscopic description. The pressure and readiness findings require the physical source evidence. |
+| Decker et al. DOI 10.1073/pnas.2205922119, its author-hosted copy, Fig. 3, Fig. 5 and §4 | Primary external component observations and methods. The retained report identifies the exact sections, measured logic-pressure range and separate apparatus roles. It documents the inaccessible supplementary files and distinguishes their unknown contents from an identified physical failure. |
+| Panasonic PS-A specification, part ADP5151 | Primary external calibration reference for the bench sensor's nominal rating. The retained plan states the part, accuracy, error ceiling and difference in scope between the sensor and the native read chain. |
+| #1210 freeze comment 6743200254 and the disturbance-review provisions in #914 comment 7321057312 | Provenance for frozen criteria of an inactive future comparison. The latch result uses no particular QX-4a verdict, theorem or experimental record. The carried control restriction is recorded below. |
+| #1713 review comment 7323243868 and Actions run 46728869690 | Exact-result independent assessment and ordinary CI provenance. The assessment is retained below. CI is a repository check; the source assessment and conditional argument are in the retained files. |
+| #914 owner acceptance comment 7323932559 | Exact-scoped owner disposition and preservation-preparation provenance. The scientific statements remain those of the two retained files. |
+
+The retained disturbance-control constraint for any future QX-4a comparison is the reviewed replay, state-dependent classical memory and calibrated reversible-kick comparators, applicable kick, omitted-middle and live/sham timing controls, matched histories and complete attempt laws including failure. The final-Z marginal contrast sums over the middle outcome. This comparison still requires a separately qualified native interface. [Control review](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7321057312)
+
+## Evidence level and open sourcing
+
+The results have an independent non-author paper review. They can be checked against the cited primary sections and the inline derivation. The supplement and video files remain uninspected. The first open admission obligation is to bound delivered pressure, flow and available work over the complete cycle from the declared resource. Under #914, resolving it requires evidence for that supply under the joint load and reset boundary. The source would still need to establish common preparation, the physically available alternative routes, disengagement, retention, a loaded native read and restoration. The read requires calibrated support, fixed resolution, a no-switch bound and the matched disabled-write attribution control. The source record supplies no hidden-preparation calibration or failure rate for the proposed chain.
+
+## Independent result review retained from #1713
+
+Exact verdict by the independent non-author reviewer `hobs_latch_result_review`, posted by the designated coordinating writer on 2026-12-01 19:41:35 UTC. [Source review](https://github.com/amaybaum/incompleteness/pull/1713#issuecomment-7323243868)
+
+> Independent exact-head verdict: ACCEPT. I verified draft #1713 at `7ed2ce8330ad210ff97081facf1ba4cff600558c`, the pinned-plan parent `68411cbc7766e05bd91ade6cc4009375085286b7`, and the report bytes (SHA-256 `4587c264ac2339be46b10d44df85e5d94d628ee740775d867205fad5faf118aa`). I read the Lane 1 plan, plan review, and owner decision, Decker et al.'s publisher text and author-hosted PDF (Fig. 3D, Fig. 5E–H, §§2.3, 2.5.1, 4), and the Panasonic ADP5151 table. The supplement download was forbidden and the public archive copy was inaccessible. The report correctly limits the observed result to the valve's memory and the separately demonstrated threshold counter. The robot volume, counter steps, tested logic pressure and sensor accuracy provide design scales. They leave the isolated supply's usable pressure and work across the complete cycle unqualified. INCONCLUSIVE at that first gate implements the approved stop, with native two-route selection, preparations, timing/disengagement, calibrated loaded read, control and restoration preserved as open obligations. The conditional write and no-switch guards, >10 kPa decoder gap at bounded ±5 kPa error, failure-inclusive success bound, and repeated-use budget are mathematically valid within their named envelopes. The report correctly scopes injectivity, local pressure disequilibrium versus global H-PH, physical OI embedding and the classical and frozen QX-4a controls. I found no blocking correction. Physical measurement sourcing remains NOT PASSED.

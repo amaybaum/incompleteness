@@ -1,0 +1,31 @@
+plan: f0fc684e19319f1ed8a725c84d2d7cc415f97fbd; 10 record files; pin findings 0
+ledger: 475 splices in 49 files at feca0cd4368d; sha256 d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0; 0 validation findings
+scope assertions (PREREG §31.7 item 6): 46 present, 25 absent required; 0 findings
+candidate: 0 findings; PDFs of ledgered sources rebuilt (checked by the CI build): 10
+  PDF book/The-Incompleteness-of-Observation-FULL.pdf
+  PDF papers/Complexity.pdf
+  PDF papers/Computation.pdf
+  PDF papers/GR.pdf
+  PDF papers/Juno.pdf
+  PDF papers/Main.pdf
+  PDF papers/Methodology.pdf
+  PDF papers/SM.pdf
+  PDF papers/Structure.pdf
+  PDF papers/Substratum.pdf
+pdf compare against the CI build: 10 findings
+  FAIL book/The-Incompleteness-of-Observation-FULL.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/Complexity.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/Computation.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/GR.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/Juno.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/Main.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/Methodology.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/SM.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/Structure.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  FAIL papers/Substratum.pdf: stale: the built PDF is byte-identical to the committed one, so it was not rebuilt
+  ok  tree mutant papers/GR.tex: fails with "differs from its rebuild"
+  ok  tree mutant verification/audits/manuscript/bell-operational-reconciliation-20261029/sc42-integration-result.json: fails with "differs from the SC-42 checker"
+  ok  tree mutant verification/audits/foundations/a1exit-deletion-20261121/ledger.json: fails with "record file differs from the plan"
+  ok  tree mutant verification/audits/foundations/a1exit-deletion-20261121/preserve_check.py: fails with "record file differs from the plan"
+  ok  tree mutant verification/coverage/LEDGER.json: fails with "verification/coverage/LEDGER.json"
+RESULT FAIL
