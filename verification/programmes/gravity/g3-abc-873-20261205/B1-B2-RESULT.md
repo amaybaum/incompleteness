@@ -87,15 +87,16 @@ STAGE0 §5 and §8 attach the dependency on #1597 to C-RND only, and #1597 does 
 
   - **R2-F (the check covers flip pairs).** Rules 1 and 2 do not match, as under R1. Rule 3 matches: **3. WRONG-FORM** [monopole: no ΔE-proportional law holds on both members of each flip pair].
   - **R2-S (the check does not cover flip pairs).** Rules 1 and 2 do not match. Rule 3 does not match, because no failure is shown within one sector. Rule 4 does not match: there is no derived local law and no weak-field check. Rule 5 is walked below. Rule 6 cannot match, since under R2 a dependence exists.
-    - *Rule 5.* It matches when "a dependence exists, but its coefficient or sign needs an unowned input, named". Within one sector, a law relating the graph dependence to ΔE would need two inputs:
+    - *Rule 5.* It matches when "a dependence exists, but its coefficient or sign needs an unowned input, named". Within one sector, a law relating the graph dependence to ΔE would need at least these inputs; the list is not shown to be complete:
       - the conversion from sites per update to a speed, which is LAT-EXP's unowned calibration (C-DRIFT, the metric functional; LX:127, :130);
+      - which cone, graph or wave, is the physical light cone, not derived (Main:428; AW-B5);
       - μ's sign, unfixed by K-C1, which fixes the direction relative to physical energy. Near E = −2dN the graph gains edges as E rises; near +2dN it gains them as E falls.
     - *Against rule 5.* The dependence is a threshold, not a magnitude:
-      - per state, an indicator of |ρ_i| ≤ 2;
+      - per state, an indicator of |ρ_i| ≤ 2 for the site-based density (with another choice of (ρ, J), AW-B3, this restatement changes; the shell dependence below does not depend on that choice);
       - per shell, empty at the two extremes and, on the shells examined by the reviewer's check (not proved here in general), full elsewhere.
 
       It carries no coefficient for a calibration to fix.
-    - *Outcome.* Whether a threshold dependence has a coefficient or sign in rule 5's sense is itself a reading. If it does: **5. FORM-ONLY** [LAT-EXP sites-per-update calibration (C-DRIFT; metric functional); μ's sign (K-C1)]. If it does not: rules 3–6 do not match, and the outcome is **7. OPEN**.
+    - *Outcome.* Whether a threshold dependence has a coefficient or sign in rule 5's sense is itself a reading. If it does: **5. FORM-ONLY** [LAT-EXP sites-per-update calibration (C-DRIFT; metric functional); the physical light cone (AW-B5); μ's sign (K-C1); list not shown complete]. If it does not: rules 3–6 do not match, and the outcome is **7. OPEN**.
 
   A FORM-ONLY entry that relies on a conversion odd under a → −a is not made: such a conversion would have to depend on the state, and none is on `main`.
 
