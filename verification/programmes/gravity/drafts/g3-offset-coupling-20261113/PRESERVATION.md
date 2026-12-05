@@ -74,7 +74,7 @@ No claim in this record rests on support off `main`.
 
 Authorizations, owner `amaybaum`, on #873: unit 1, c.6859687612 (2026-11-13T17:07:37Z), "Authorize, start now (Recommended)", paper-only; unit 2(a), c.6863416405 (2026-11-13T19:58:10Z), "a paper-only test … The test adds no new premise, changes no manuscript and starts no Lean build"; the forward correction and unit 2(b), c.6865179466 (2026-11-13T21:19:37Z), QU4 and QU5.
 
-Preparation of this package, owner `amaybaum` (instruction to the coordinating session; its record is cited on the guiding pull request): "approve preparation of ... Gravity research assessment: #1545 and #1275. Reuse the existing inventory and independent reviews. Prefer consolidated preservation packages. Bring specific integration, correction, closure and scientific execution decisions for separate approval."
+Preparation of this package, owner `amaybaum` (2026-12-05), recorded at [#914 c.7434025368](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434025368): "approve preparation of ... Gravity research assessment: #1545 and #1275. Reuse the existing inventory and independent reviews. Prefer consolidated preservation packages. Bring specific integration, correction, closure and scientific execution decisions for separate approval."
 
 Landing this record adopts no premise and authorizes no QB5(a) execution. The merge needs a separate recorded owner decision (§A.46 item 8, §A.50 item 1).
 

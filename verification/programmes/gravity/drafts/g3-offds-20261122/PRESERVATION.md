@@ -54,7 +54,7 @@ No claim in this record rests on support off `main`.
 
 Authorization, owner `amaybaum`, [#1169 c.7076731666][auth] (2026-11-22), item 2, as quoted in PLAN: "The earlier prohibition on new gravitational-mechanism units (c.7044998279) is lifted explicitly for this one bounded, paper-only investigation. … No new physical premise may be adopted. No numerical experiment and no manuscript change is authorized."
 
-Preparation of this package, owner `amaybaum` (instruction to the coordinating session; its record is cited on the guiding pull request): "approve preparation of ... Gravity research assessment: #1545 and #1275. Reuse the existing inventory and independent reviews. Prefer consolidated preservation packages. Bring specific integration, correction, closure and scientific execution decisions for separate approval."
+Preparation of this package, owner `amaybaum` (2026-12-05), recorded at [#914 c.7434025368](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434025368): "approve preparation of ... Gravity research assessment: #1545 and #1275. Reuse the existing inventory and independent reviews. Prefer consolidated preservation packages. Bring specific integration, correction, closure and scientific execution decisions for separate approval."
 
 Landing this record adopts no premise; A-KH is not adopted. The merge needs a separate recorded owner decision (§A.46 item 8, §A.50 item 1).
 
