@@ -1,11 +1,12 @@
 # G3-A/B/C: physical energy, gravitational coupling and vacuum-energy decoupling (#873)
 
-**Status.** Plan, rev3, accepted with nits by independent review; nits applied. Paper-only. No stage runs before the plan is accepted and the owner authorizes execution.
+**Status.** Plan, rev4. Accepted by the owner at `314b4e3c`, subject to the A5 correction applied here. Paper-only execution is authorized from Stage 0 under §5's gates and §8's stop rules. Paper-only. No stage runs before the plan is accepted and the owner authorizes execution.
 
 **Revision.**
 - rev1 answered the independent review of rev0 at `299c3b21` (REVISE: eight blocking findings R1–R8, four nits R9–R12). It also applied the owner's guidance on the three directions and the division of work with Codex (§1.3).
 - rev2 answered the same reviewer's delta re-review of rev1 at `293c2ef4` (REVISE: four blocking findings N1–N4, four nits N5–N8).
 - The delta check of rev2 at `f46b268d` returned ACCEPT WITH NITS. rev3 applies its two nits, D1 (A2(ii) bound) and D2 (C-LIN's G3-B label).
+- rev4 corrects §2's description of A5 to reflect its completed retirement, at the owner's instruction on acceptance. The scope is unchanged.
 
 **Authority.** Owner `amaybaum`, 2026-12-05, WP-2 writer session chat, recorded at #873 c.7441126093:
 - G3 is redirected, not deferred. "G3-A and G3-B are the immediate priorities. G3-C may follow naturally from their resolution."
@@ -100,15 +101,16 @@ A sub-question that depends on unlanded Codex work stops and records the depende
 
 - **C-LIN.** The exact linear rule of `papers/Main.md` (ledger items (viii), (x) nearest-neighbour range, (xi), (xiii)), with class P as ENERGY-INV fixes it.
 - **C-RND.** The rounded rule as `papers/SM.md:298` states the two roles of the dynamics, on the tori the G3-W1 classes use.
-- **C-Q2R.** The Q2R tori of NL-ENERGY (d = 2, 3, side ≥ 3). Q2R is a different rule from OI's φ and lies outside A5. It is examined only as an investigation of the posit A5 (§A.29), not as OI's dynamics.
-  - Every label obtained on C-Q2R is stated as "conditional on replacing A5 (not adopted)".
-  - A positive C-Q2R chain is reported to the owner and is never presented as an OI-native result. Replacing A5 is a §A.50 item 6 decision the plan does not take.
+- **C-Q2R.** The Q2R tori of NL-ENERGY (d = 2, 3, side ≥ 3). Q2R is a nonlinear rule, different from the selected update of [Main §3.2].
+  - Linearity (A5) is not a universal posit of OI: its retirement (#1049, #1692) leaves it a conditional assumption used by particular results, such as C-LIN's. Nonlinear dynamics are therefore not excluded from OI for being nonlinear.
+  - C-Q2R is a comparative model. Whether it is admissible as OI's physical rule is a separate question that this plan does not decide.
+  - Every C-Q2R label is stated as a result for that model, not for OI's selected update. A positive C-Q2R chain is reported to the owner and is never presented as OI's result. Adopting Q2R, or any other rule, as the physical rule would be a §A.50 item 6 decision that the plan does not take.
 - **C-EMG.** The emergent description at the visible interface, restricted to what the transition data fix: the eigenphases of the visible evolution modulo 2π, with `a_*` free. None of the H-* conditions of GR §2–§3 is assumed, and no branch of log U_φ or continuous interpolation is chosen (§3 item 9; Main:276). Wherever a step needs a continuous-time Ω_eff, it stops with NEEDS-PREMISE.
 
 A result is stated for the class it was obtained in and no wider ("Bridge and no-go scope").
 
 **Out of scope:**
-- new rules or substratum posits, other than C-Q2R in the conditional role stated above;
+- new rules or substratum posits, other than C-Q2R in the comparative role stated above;
 - site creation (H-GROW), kept deferred and unadopted by the owner;
 - off-de-Sitter completions;
 - lensing;
