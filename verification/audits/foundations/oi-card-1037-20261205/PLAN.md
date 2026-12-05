@@ -36,6 +36,12 @@ No #1037 unit has started; no OI-CARD record exists under `verification/` at `@M
 | Finite cyclic register `F_q` and infinite stream `I_R` share complete logs through horizon `q`; first mismatch at `q+1`; no fixed finite permutation matches for all horizons | `verification/audits/foundations/a1-04-finite-infinite-discrimination/PROTOCOL.md@M:44-67` | Author paper comparison; one focused non-author review (ACCEPT WITH SCOPE LIMITS, PR #1331); owner questions open (#1330) |
 | Infinite lattice `ℤ^3` and torus `(ℤ/8)^3`: equal three-read laws | `verification/audits/foundations/local-observer-infinite-lattice-1478-20261205/RESULT.md@M:3-35` | Paper result, one independent review; preservation pending |
 | Count bound `|q(A)| ≤ K` | `verification/audits/foundations/epistemic-1634-20261128/REPORT.md@M:33` | Paper; preserved, not established |
+| Passive minimal carrier `MinimalCarrier` = `S/∼_∞` (complete passive law) | `verification/lean-mathlib/OIBridge/PassiveQuotient.lean@M:133` | Kernel definition; census-registered |
+| `ItinerarySeparating`: distinct states have distinct visible itineraries | `verification/lean-mathlib/OIBridge/DomainGlue.lean@M:144` | Kernel definition; census-registered |
+| `ActionSeparating` (deterministic menu of permutations); `controlled_actionSeparating`: the controlled quotient is action-separating | `verification/lean-mathlib/OIBridge/ControlledQuotient.lean@M:185-190` | Kernel-checked; census-registered |
+| `controlledMinimal_iff_actionSeparating`: controlled minimality ⇔ action separation, each direction proved separately (`constructor`, two branches) | `verification/lean-mathlib/OIBridge/ControlledQuotient.lean@M:210` | Kernel-checked, both directions; carrier finiteness not assumed |
+| `controlledToPassive_surjective`: the controlled quotient refines the passive one; `intervention_separates_passive_fibre`: an intervention word can split a passive fibre | `verification/lean-mathlib/OIBridge/ControlledQuotient.lean@M:232-243` | Kernel-checked; census-registered |
+| Corollary 9.8: the observer triple does not fix the realization; "non-minimal realizations introduce further enlargement freedom" | `papers/Structure.md:664` | Paper corollary |
 
 ### 1.3 Overlapping threads
 
@@ -50,7 +56,7 @@ No #1037 unit has started; no OI-CARD record exists under `verification/` at `@M
 
 ### 1.4 What remains
 
-The lower-bound ingredients exist. No record states, class by class, whether the *complete* law (all horizons, or all horizons and a declared intervention menu) bounds capacity *from above*, nor separates the three targets of §2. That per-class table, with directional witnesses, is the residual.
+The lower-bound ingredients exist. The kernel already fixes the minimal carriers: the passive one (`MinimalCarrier`) and the controlled one, whose minimality is exactly `ActionSeparating` and which refines the passive one; Structure Corollary 9.8 records the enlargement freedom of non-minimal realizations. No record states, class by class, whether the *complete* law (all horizons, or all horizons and a declared intervention menu) bounds `κ_car` *from above* without a separation condition, nor separates the three targets of §2. That per-class table, with directional witnesses, is the residual; the cells that answer the owner's question are K5, K6, and K1-min and K4 without H-IC.
 
 ***
 
@@ -61,7 +67,7 @@ A realization `R = (Ω, φ, μ, r, 𝓜)`: carrier `Ω` (finite or measurable in
 Three targets are kept apart:
 
 - `κ_car(R) = |Ω|` (or `|C_H|`), the physical capacity;
-- `κ_min(L) = min{κ_car(R') : R' ∈ F(R)}`, the minimal realization size;
+- `κ_min(L) = min{κ_car(R') : R' ∈ F(R)}`, the minimal realization size (Main's bijective substratum is itself chosen as the minimal recurrent representative, `papers/Main.md:62`);
 - `κ_pred(R) = |Q|`, the passive predictive quotient (or its menu-relative analogue).
 
 Verdicts, per class and per `H`:
@@ -81,17 +87,16 @@ Each class states every attribute. Total microscopic finiteness is never a blank
 
 | Class | Dynamics | Carrier | Known? | Horizon | Menu | Extension closure |
 |---|---|---|---|---|---|---|
-| K0 (control) | Deterministic bijection | Finite | `φ, μ` known (Prop 24.5 setting) | Any | Passive | — (carrier given) |
-| K1 | Deterministic bijection, full-support quotient prior | Finite, no bound | `φ, μ` unknown | `{0..K}`; `ℕ` | Passive | Closed under Thm 24(iii) |
-| K1-min | As K1, restricted to members with `Q = Ω` (future-trace separating) | Finite | Unknown | `{0..K}`; `ℕ` | Passive | Not closed |
+| K0 (sanity check) | Deterministic bijection | Finite | `φ, μ` known (Prop 24.5 setting) | Any | Passive | — (carrier given) |
+| K1 | Deterministic bijection, full-support quotient prior | Finite, no bound | `φ, μ` unknown | `{0..K}`; `ℕ` | Passive | Closed under finite decoupled extension (Thm 24(iii) admits any cardinality; K1's members are finite) |
+| K1-min | K1 ∩ H-IC(passive): members with `Q = Ω` (`ItinerarySeparating`) | Finite | Unknown | `{0..K}`; `ℕ` | Passive | Not closed |
 | K2 | Deterministic bijection, hidden-prior channel | Finite or measurable infinite (REV) | Unknown | `{0..K}`; `ℕ` | Passive | Closed |
-| K3 | Stochastic or non-bijective hidden dynamics (HMM-type) | Finite or infinite | Unknown | `{0..K}`; `ℕ` | Passive | Closed |
+| K3 (comparison class, not an OI posit) | Stochastic or non-bijective hidden dynamics (HMM-type) | Finite or infinite | Unknown | `{0..K}`; `ℕ` | Passive | Closed |
 | K4 | As K2 | As K2 | Unknown | `{0..K}`; `ℕ` | Finite classical menu at the interface (comb, `Main:494`) | Closed for factors the menu does not address |
 | K5 | Local update fixed by the ledger (site factorization, fixed rule and range), product preparation, finite window readout | `ℤ^d` or tori of unknown side | Rule known, size unknown | `{0..K}`; `ℕ` | Passive | Not closed (no decoupled sites under a connected rule) |
 | K6 | Local, rule unknown within a stated locality class | As K5 | Unknown | `{0..K}`; `ℕ` | Passive | To be determined in Stage 2 |
-| K7 | Unitary, fully visible configuration space, GR:168 hypotheses | Finite | `H` unknown | `ℝ` | Passive | — |
 
-K5 and K6 are the intermediate, physically relevant classes the owner's condition asks for: hidden extensions are constrained by locality and by dynamics fixed in the ledger, not by a finiteness axiom.
+K5 and K6 are the intermediate, physically relevant classes the owner's condition asks for: hidden extensions are constrained by locality and by dynamics fixed in the ledger, not by a finiteness axiom. Every K1-min verdict is conditional on H-IC(passive).
 
 ***
 
@@ -99,7 +104,9 @@ K5 and K6 are the intermediate, physically relevant classes the owner's conditio
 
 Only the §1.2 results, their stated hypotheses (full support, known bound `B`, REV, H-BD or the GR §3.2 scope, H-BG, site factorization (viii) of `papers/Main.md:740`), and standard mathematics may be used. Each use names its hypothesis, and the verdict carries it.
 
-One named hypothesis may appear **only as the antecedent of a conditional statement and is not adopted**: **H-IC (interface completeness)**, that the declared menu and readout separate every pair of carrier states. Its role is to locate the premise an upper bound on `κ_car` would need. Using it as a premise of an unconditional verdict is a stop (§8).
+**H-IC** is an alias for existing kernel conditions, not a new name or a new physical premise: H-IC(passive) is `ItinerarySeparating` (`DomainGlue.lean@M:144`) and H-IC(menu) is `ActionSeparating` (`ControlledQuotient.lean@M:185`). It enters only as a labelled antecedent: as the defining condition of K1-min, and as the antecedent of conditional statements in K4. Every verdict that uses it is stated as conditional on it; it is not adopted, and an unconditional verdict resting on it is a stop (§8).
+
+Verdicts that use the #1478 RESULT (preservation pending), the A1-04 protocol (owner questions open) or the #1634 report (not established) carry that status (§A.46 item 7).
 
 ***
 
@@ -109,7 +116,7 @@ For each class × horizon × target, and for each direction of any displayed equ
 
 1. **Already stated** at that scope in a §1.2 source → verdict as stated, with attribution (OVERLAP).
 2. **Follows** by a written paper argument from §4 inputs → verdict UPPER-BOUND / LOWER-ONLY / NONE, with the argument.
-3. **Counterexample**: two members of the class with equal `L_H` and different `κ_car` at every size → not UPPER-BOUND; the pair is exhibited, and every attribute it uses is in the class definition. A countermodel outside the class does not count.
+3. **Counterexample**: a family in the class with equal `L_H` and unbounded `κ_car` (for `κ_pred` at horizon `{0..k}`, de Bruijn orders `k' ≥ k`) → not UPPER-BOUND; the family is exhibited, and every attribute it uses is in the class definition. A countermodel outside the class does not count.
 4. **Needs** an unlisted hypothesis, a computation, Theorem 24 completeness, or another thread's scope → OPEN with the first missing step, and a stop where §8 says so.
 
 Verdict text is written from these outcomes. Productivity test (§A.31): a cell is NEW only if it is strictly stronger than a restatement of Main:526, Substratum:268 or Prop 24.4 and either constrains a stated claim or exposes a hidden assumption; otherwise it is synthesis.
@@ -118,9 +125,9 @@ Verdict text is written from these outcomes. Productivity test (§A.31): a cell 
 
 ## 6. Controls
 
-- **Preserved result (lower bound).** Reproduce Main:526 in K2 at `H = ℕ` with its hypotheses unchanged. Failure voids every LOWER-ONLY verdict.
+- **Preserved result (lower bound).** Reproduce Main:526 in K2 at `H = ℕ` with its hypotheses unchanged, for finite members only: Main:526 and `card_hidden_ge_two_pow_Istar` assume a finite hidden space (`Fintype H`); infinite members of K2 are outside this control. Failure voids every LOWER-ONLY verdict.
 - **Countermodel.** The de Bruijn pair (Substratum:344) must come out as: K1-min at `{0..k}` gives no upper bound on `κ_pred`. Failure voids the horizon column.
-- **Positive control.** K0 must come out UPPER-BOUND (trivially, `κ_car` is given). K1-min at `H = ℕ` is checked through Prop 24.4's Hankel-rank clause; if that route fails, the plan records why rather than substituting another.
+- **Positive control (Stage 1).** K1-min at `H = ℕ`, through Prop 24.4's Hankel-rank clause, must give UPPER-BOUND on `κ_car` conditional on H-IC(passive); if that route fails, the plan records why rather than substituting another. K0 is a sanity check only (`κ_car` is given).
 - **Extension control.** Thm 24(iii) / Corollary (iii) must make every extension-closed class at least non-UPPER-BOUND for `κ_car`.
 - **Directional control (§A.34).** "Upper bound fails if the class is closed under law-preserving enlargement" and "upper bound holds if every member is minimal and minimal realizations are unique" are separate statements, each with its own witness. Neither is the converse of the other. No display of the form "upper bound iff no decoupled extension" is made, since its converse would be Theorem 24 completeness (open). An extension, uniqueness or density theorem never counts as a converse.
 - **Quantifier control.** Main:530 and Main:578-588 bound `κ_min`; neither may be cited for `κ_car`.
@@ -129,9 +136,9 @@ Verdict text is written from these outcomes. Productivity test (§A.31): a cell 
 
 ## 7. Stages
 
-- **Stage 1 — cheapest decisive step (paper, about one session).** Rows K0, K1, K2 at both horizons, all three targets, from §1.2 sources only, plus the controls of §6. Decisive: if K1 and K2 come out LOWER-ONLY from the extension control alone, the asymmetry holds for every extension-closed class and only the non-closed classes remain. Verdict per cell.
-- **Stage 2 — intermediate classes.** K1-min, K5, K6 and K7. For K5, check on paper whether A1-04's `F_q`/`I_R` family (fixed coupled rule, all horizons) separates sizes, and whether #1478's finite-window equality is horizon-limited, with the identity rule as the NONE control. For the ledger's selected update, record OPEN unless a paper argument from §1.2 settles it; deciding it by enumeration is a stop. For K6, determine from the ledger text whether a decoupled sublattice is admitted. For K7, read GR:168's nonvanishing-overlap hypothesis as a minimality condition and check whether the frequency set bounds `m` in either direction once hidden sectors with vanishing overlap are admitted. Verdict per cell.
-- **Stage 3 — interventions.** K3 and K4: whether a finite interface menu raises the lower bound (operational dimension of the menu-relative quotient) and whether any upper bound on `κ_car` follows without H-IC; then the conditional statement under H-IC. Verdict per cell.
+- **Stage 1 — cheapest decisive step (paper, about one session).** Rows K0, K1, K1-min and K2 at both horizons, from §1.2 sources only, with the §6 controls. The `κ_car` cells of extension-closed classes follow from the definition of extension closure and are recorded as such, not as findings. The decisive cells are `κ_min` and `κ_pred`: whether the all-horizon Hankel rank (Prop 24.4) fixes `κ_pred` without a known bound `B`, against the de Bruijn family at finite horizons, and the K1-min positive control. Verdict per cell.
+- **Stage 2 — intermediate classes.** K3, K5 and K6. For K5, check on paper whether A1-04's `F_q`/`I_R` family (fixed coupled rule, all horizons) separates sizes, and whether #1478's finite-window equality is horizon-limited, with the identity rule as the NONE control. For the ledger's selected update, record OPEN unless a paper argument from §1.2 settles it; deciding it by enumeration is a stop. For K6, determine from the ledger text whether a decoupled sublattice is admitted. For K3, compare with K2 (passive comparison class; HMM non-identifiability is attribution, Stage 4). Verdict per cell.
+- **Stage 3 — interventions.** K4, building on `ControlledQuotient.lean` rather than re-deriving it: the controlled quotient refines the passive one (`controlledToPassive_surjective`), so the menu can only raise the law-determined lower bound (`intervention_separates_passive_fibre`); controlled minimality is `ActionSeparating` (`controlledMinimal_iff_actionSeparating`). The open cell is whether any upper bound on `κ_car` follows without H-IC(menu) for a finite interface menu on extension-closed members; the conditional statement under H-IC(menu) is then read from the kernel results. Verdict per cell.
 - **Stage 4 — literature attribution (references to check, not claims).** Moore (1956) and Myhill–Nerode, on minimal automata; Kalman (1963) canonical decomposition and Ho–Kalman (1966), on minimal realization and the unobservable or unreachable part; Heller (1965), Petrie (1969), Ito–Amari–Kobayashi (1992), on hidden Markov realization and identifiability; positive-realization and nonnegative-rank results; Crutchfield–Young (1989) and Shalizi–Crutchfield (2001), on ε-machines as minimal, not maximal, predictive representations; Stinespring (1955) and the Kraus-rank minimum of dilations, on non-uniqueness of the environment; Rothenberg (1971), on identification. Prior art demotes NEW to synthesis.
 - **Deliverable.** One report: the class × horizon × target table with each verdict's argument, hypothesis and attribution, and the precise conditions under which the asymmetry holds or fails. It receives its own independent review.
 
@@ -156,3 +163,9 @@ Manuscript edits; Lean work; computations; reversible undecidability (U2); finit
 ## 10. Review
 
 One independent non-author review of this plan at its exact published commit before Stage 1. The reviewer checks §1 for completeness against the corpus and the Issues, §3 for whether the classes meet the owner's condition, and §§5–6 for sufficiency and directionality. Execution after acceptance is paper-only; publication route and placement follow the owner's records.
+
+***
+
+## 11. Plan review
+
+One independent non-author review of `807c31f1a14654bc52573ffda2c90e76eabad5b3` returned REVISE, with three blocking findings. This revision applies findings 1–10 of that review.
