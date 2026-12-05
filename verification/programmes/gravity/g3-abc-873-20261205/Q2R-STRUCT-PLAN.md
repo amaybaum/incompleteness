@@ -110,7 +110,7 @@ The stage records known Q2R oscillators, blinkers, gliders and frozen patterns w
 **Q4. Is the period in a finite local record (model readability only)?**
 - *Record map, fixed now.* One region and one window for every case, in block-relative coordinates (block at {0, 1}²):
   - R* is the block together with every site within ℓ∞ distance r* = 3 of it: the 8 × 8 square {−3, …, 4}². r* = 3 is fixed so that R* spans 8 sites in each direction: two Bw periods, four Bc periods and more than two Bs periods, so it holds whole period cells of every listed background around the block. It also contains K-CC's predicted deviation at t = 2. It is a cut-off; a trace that exceeds it is recorded as such, not absorbed.
-  - W = [0, 24], the trace cap, for every case.
+  - W = [0, 24], the trace cap, for every case. On an admitted (returned) case the itineraries over W are extended from the traced joint period by periodicity, which determinism justifies; no further ticks are traced.
   - R_ref = R* + v, with v fixed per background in Λ_Bg: v = 9e₁ for Bs and 8e₁ for B0, Bc and Bw. R_ref is then disjoint from R*.
   - The record of a case is the pair of itineraries (R*, R_ref) over W, in absolute spins, read in block-relative coordinates.
 - *Admission.* A case enters Q4 only if its trace returned and K ⊆ R*. A returned trace with K ⊄ R* is **K-OUTSIDE-R** and stays outside Q4, as does every NOT-RETURNED trace. On an admitted case D_t ⊆ K ⊆ R* for all t, so X_t = Bg_t off R*, and R_ref carries the bare background's itinerary, equal to Bg's on R* translated by v. No distance condition beyond disjointness is needed.
