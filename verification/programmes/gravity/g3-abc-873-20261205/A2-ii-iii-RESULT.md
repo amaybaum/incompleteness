@@ -1,6 +1,6 @@
 # G3-A, A2(ii) and A2(iii) on C-RND (#873)
 
-**Status.** rev1, WIP / UNVERIFIED. It answers the independent review of rev0 at `851aeb6a` (REVISE: blocking findings 1–2, nits 3–11). Drafting writer's result, for re-review. Paper-only. Model-written derivation [W]: not independently reviewed, not kernel-checked, no computation run. Plan and Stage 0: `programmes/gravity/g3-abc-873-20261205/PLAN.md` and `STAGE0.md` at `02429650`. A1: `A1-RESULT.md`, accepted with nits at `130801ee` and recorded on #1783. Base `main` `63a7fc63`. Paths are under `verification/` unless they start with `papers/`.
+**Status.** rev1, WIP / UNVERIFIED. It answers the independent review of rev0 at `851aeb6a` (REVISE: blocking findings 1–2, nits 3–11). Rev0 was independently reviewed (REVISE); rev1 was re-reviewed by the same reviewer (ACCEPT WITH NITS, nits applied). Paper-only. Model-written derivation [W]: not kernel-checked, no computation run. Plan and Stage 0: `programmes/gravity/g3-abc-873-20261205/PLAN.md` and `STAGE0.md` at `02429650`. A1: `A1-RESULT.md`, accepted with nits at `130801ee` and recorded on #1783. Base `main` `63a7fc63`. Paths are under `verification/` unless they start with `papers/`.
 
 **Goal link (§A.47).** #873: decides, on C-RND, whether approximate balance (A2(ii)) or an exactly conserved additive real E (A2(iii), Q-P3's primary question) supplies a G3-A candidate.
 
@@ -36,7 +36,7 @@ J is antisymmetric with range 1. So on any region V, the change of E_lin is the 
 - Along the cycle σ = ±1/3 at every site, with the sign alternating each step. So ΔE_lin = ±N/3 per step on the whole torus, and ±|V|/3 + O(|∂V|) on boxes.
 - Check against the direct values: E per 2-site cell is 2/3, 4/3, 2/3, 4/3.
 
-**S_g pairing.** A right-moving body-diagonal plane wave of odd period P is exactly d'Alembert (G3-W1 Lemma 2; directly, `S y ≡ 0 mod 3`), and has values in {a, a+1}. Its eigenphases are 2πj/P. Since 4j − P is odd, the nearest of them to π/2 is π/(2P) away.
+**S_g pairing.** A right-moving body-diagonal plane wave whose profile has minimal period exactly P, P odd, so that the cycle has period P and every j occurs, is exactly d'Alembert (G3-W1 Lemma 2; directly, `S y ≡ 0 mod 3`), and has values in {a, a+1}. Its eigenphases are 2πj/P. Since 4j − P is odd, the nearest of them to π/2 is π/(2P) away.
 - So on tori whose sides are multiples of 2P, this cycle's mode at θ = π/2 and a mode of that wave form an S_g pair with δ = 1/(2P) (STAGE0 §5). P = 9, at side 18, gives π/18.
 - Pairs therefore exist with arbitrarily small δ on arbitrarily large tori.
 
