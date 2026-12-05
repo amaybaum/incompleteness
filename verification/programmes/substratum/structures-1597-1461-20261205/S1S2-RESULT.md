@@ -1,6 +1,6 @@
 # #1597 and #1461, stages L0, S1 and S2: result
 
-**Status.** WIP / UNVERIFIED, for independent review (rev1, revising the reviewed version `0a4fb960`). Hand derivation only: no script or program was written or run. S3 has not been entered; it waits for the review of S1 and S2. Nothing here changes a manuscript, a premise or a status.
+**Status.** Accepted after independent non-author review (#1782 c.7442982414). Hand derivation only: no script or program was written or run. S3 is reported in `S3-RESULT.md`. Nothing here changes a manuscript, a premise or a status.
 
 **Goal link (§A.47).** This serves #1597 (existence and stability of localized structures, first) and the prerequisite of #1461 and G3-B. It decides two things: which same-sublattice contacts at distance 1 or 2 between the catalogue 𝒦 = {K1, K2} and a straight W1 or W2 wire are products (R3), and whether K1 and K2 stay confined under single-entry ternary perturbations (S2). It does not decide formation, motion, readout, universality or any physical law.
 
@@ -290,7 +290,7 @@ All of the following is at hand-derivation level [W], checked on paper by an ind
   - This says nothing about larger, non-ternary, multi-entry or thermal perturbations, nor about any relaxation, which bijectivity excludes.
 - **Not established:** formation, motion, any interaction or transfer (S3 has not been run), K2 in other orientations, or any physical reading.
 
-**Consequence for S3 (recorded for the reviewer, not executed).** The entry condition of S3 (an INDEP case in R3 and a Π1-STABLE entry in S2) is met. However, the fixed I2 and I3 placements are:
+**Consequence for S3.** The entry condition of S3 (an INDEP case in R3 and a Π1-STABLE entry in S2) is met. However, the fixed I2 and I3 placements are:
 - K1 at $(24,0,1)$, $(24,0,2)$, $(24,1,0)$ and $(24,2,0)$;
 - relative to W1, these are of shape d1 or d2s, all DEP;
 - and $(24,0,2)$ is also at distance 1 from the shifted W2.
@@ -311,8 +311,8 @@ The productivity test is met: a complete R3 table for the fixed list is better t
 
 | Item | Class |
 |---|---|
-| R3 contact table, including the four ALL-DEP cells at $r=1$ and the phase-selective INDEP at $r=2$ | NEW (pending review) |
-| K2 Π1-fragility | NEW (pending review) |
+| R3 contact table, including the four ALL-DEP cells at $r=1$ and the phase-selective INDEP at $r=2$ | NEW |
+| K2 Π1-fragility | NEW |
 | K1 Π1-stability | POSITIVE |
 | Controls and the K-NEG re-derivations | CONFIRMING |
 

@@ -1,6 +1,6 @@
 # #1461 and #1597, stage S3 (I1 only): result
 
-**Status.** Checked on paper by an independent reviewer (#1782). Hand derivation only: no script or program was written or run. No manuscript, premise or status changes.
+**Status.** Accepted after independent non-author review (#1782 c.7443071238). Hand derivation only: no script or program was written or run. No manuscript, premise or status changes.
 
 **Goal link (§A.47).** This serves #1461 (stable interacting structures) through the plan's I1 question: do two K1 components at fixed same-sublattice placements form a confined composite that differs from their product? The answer decides whether the fixed I1 list contains a bound pair. It decides no motion, scattering, transfer or label change.
 

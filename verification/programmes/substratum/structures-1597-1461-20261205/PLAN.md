@@ -1,6 +1,6 @@
 # #1597 and #1461: localized recurrent structures of the rounded rule, their independence, stability and interaction
 
-**Status.** Draft plan, not authorized. Paper only, with a gated computation list (§4). No computation, new premise or manuscript change. Execution needs an independent non-author plan review and a separate owner decision. Numerical work stays separately gated.
+**Status.** Accepted after independent non-author plan review (#1782 c.7442303133) and executed under the owner's authorizations (#1597 c.7442222623; S3: #1782 c.7443018066). Results: `S1S2-RESULT.md` (L0, S1, S2) and `S3-RESULT.md` (S3, I1 only), each accepted after independent review. Paper only. The gated computations of §4 were not run. No new premise or manuscript change.
 
 **Owner decision** (owner `amaybaum`, 2026-12-05, recorded on #1597 c.7441888385 and #1461 c.7441888930): "Prepare bounded follow-up plans for #1597 and #1461, sharing the investigation of stable localized structures and avoiding
 the already excluded symmetry and collision classes." For #1597: "Investigate whether the existing nonlinear dynamics admit localized, recurrent structures that can remain dynamically independent of their surroundings. Establish
@@ -106,8 +106,8 @@ structure by $T_{\rm exit}\le33$; if it has not cleared by tick 33 the outcome i
 - **X1, junction rest cycle** (#1782 review c.7441741990). W1 rail $R_1=\{(-1,k,0)\}$ and its sign reversal $R_2=\{(1,2,k)\}$; corner A is their only common neighbour. Cancellation at A forces antisymmetric drives on B and C,
   which excludes a rest cycle beside that medium for $\alpha$ and $-\alpha$ started at ticks 1, 3, 5 (the start ticks that share the rails' sublattice) and for the one-site oscillators at A and D. It does not exclude even start
   ticks (other sublattice, decoupled by P0), the one-site oscillator at B or C, single-rail placements, or anything at distance ≥ 3. The static-bank feeds of `6b1d5151` concern formation, not entered.
-- **X2, same-wire head-on orbit** (#1780 review c.7441600757). The half-period symmetry $-T_{\pm1}\Phi_3$ preserves the W1 background and maps $R_m\to R_{m+2}$, $L_m\to L_{m-2}$, so same-wire head-on encounters of two E1 W1
-  packets form one orbit, decided by `fdae0d14` (off-wire leak at tick 5). Excludes any timing or transfer operation built from such an encounter. Not excluded: W2 or mixed encounters, a packet meeting a stationary structure,
+- **X2, same-wire head-on orbit** (#1780 review c.7441600757). The half-period symmetry $-T_{\pm1}\Phi_3$ preserves the W1 background and maps $R_m\to R_{m+2}$, $L_m\to L_{m-2}$, so, by that review, same-wire head-on encounters of two E1 W1
+  packets form one orbit; `fdae0d14` reports an off-wire leak at tick 5. Neither is established on `main`, and no stage of this plan uses either. Excludes any timing or transfer operation built from such an encounter. Not excluded: W2 or mixed encounters, a packet meeting a stationary structure,
   different wires, the post-leak evolution.
 - **X3, bounded searches on `main`.** UNIV-1 S1 (729 three-site W2 turn gadgets), S2 (324 bridge cases between parallel W2 wires), S3, S4; UNIV-2's 52 436 gadgets × 4 phases = 209 744 junction configurations, of which 2 720 are
   quiescent and all radiate. A case inside these sets takes their verdict at their scope.
