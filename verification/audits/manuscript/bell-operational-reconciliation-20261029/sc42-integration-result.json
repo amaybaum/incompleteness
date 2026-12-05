@@ -2304,6 +2304,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The dynamics in this regime is fully classical in character:..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The C1 limit therefore illuminates a structural point: class..."
     },
     {
@@ -2313,6 +2317,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: C2 requires persistence of the record used at readback. The ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The dynamics in this regime is *fully Markovian*. The reduce..."
     },
     {
       "ok": true,
@@ -2329,6 +2337,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: C3 requires sufficient hidden memory capacity — $\\log_2|\\mat..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The dynamics in this limit is fully deterministic and fully ..."
     },
     {
       "ok": true,
@@ -3788,6 +3800,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: No embedded observer can determine from within whether the g..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Convergence with the de Sitter observer literature.** The ..."
     },
     {
@@ -3921,6 +3937,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: This is the deep-MOND baryonic Tully-Fisher relation on the ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Step 4: Redshift evolution.* On extending the conditional r..."
     },
     {
       "ok": true,

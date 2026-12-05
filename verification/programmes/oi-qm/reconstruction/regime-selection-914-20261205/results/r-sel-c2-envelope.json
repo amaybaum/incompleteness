@@ -1,0 +1,32 @@
+{
+ "K7_match": true,
+ "LP_size": {
+  "rows": 365,
+  "variables": 5004
+ },
+ "P2_list_size": 1251,
+ "class": "envelope (class B)",
+ "class_key": "envelope",
+ "exit_status": 6,
+ "internal_failures": [],
+ "limit_s": 600,
+ "schema": "r-sel-c2/1",
+ "setup_s": 23,
+ "test_pair": {
+  "T0_procedure": [
+   0,
+   1
+  ],
+  "T1_procedure": [
+   4,
+   0
+  ],
+  "square_atoms_j00_j01_j10_j11": [
+   453,
+   455,
+   468,
+   470
+  ]
+ },
+ "verdict": "Incomplete for native preparations: the exact LP did not complete within the ten-minute local limit"
+}
