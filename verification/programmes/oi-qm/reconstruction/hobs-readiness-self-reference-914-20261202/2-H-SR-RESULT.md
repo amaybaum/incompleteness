@@ -1,0 +1,48 @@
+# H-SR — Reversible prediction and feedback
+
+**Goal link (§A.47).** Under #1723 and #914, determine which prediction, read and control operations can jointly satisfy their declared specifications when the prediction enters the same trial's target dynamics. This is the bounded paper result. The complement actuator realizes the known diagonal obstruction. Physical source admission stops at common native preparation of the clock, latches and record registers. [Owner scope](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7344451082) · [H-SR activation](https://github.com/amaybaum/incompleteness/issues/1723#issuecomment-7344534202) · [Exact accepted plan](https://github.com/amaybaum/incompleteness/blob/45863749530a7018d8ca5d23fbca34eeba49f475/verification/programmes/oi-qm/reconstruction/hobs-readiness-self-reference-914-20261202/02-H-SR.md#L17)
+
+## Reversible trial and record laws
+
+Use phase \(c\in\mathbb Z_5\) and register state \(z=(s,u,v,p,d,y,r_p,r_y)\). The source \(s\), delivery command \(u\) and actuator command \(v\) are retained. Fix the Boolean rule \(f\) for a trial. At phases 0–3 let \(G_c\) apply the plan's XOR operations in order. Phase 0 toggles \(p\) by \(f(s)\). Phase 1 toggles \(r_p\) by \(p\) and \(d\) by \(up\). Phase 2 toggles \(y\) by \(1\oplus d\) when \(v=1\) and by \(s\) when \(v=0\). Phase 3 toggles \(r_y\) by \(y\). Phase 4 uses the identity data gate. Each \(G_c\) is its own inverse because its controls survive its write. The two phase 1 writes have different targets and share the unchanged \(p\). Thus the complete clocked update has the following inverse on the entire logical state space.
+
+\[
+F(c,z)=(c+1,G_cz),\qquad F^{-1}(c,z)=(c-1,G_{c-1}z)
+\]
+
+Start at \(c=0\) with \(p,d,y,r_p,r_y\) all zero. Read the final records at \(c=4\), before wraparound, and evaluate the forecast against the target record from the same trial. The four gates give
+
+\[
+p=r_p=f(s),\qquad d=u f(s),\qquad
+r_y=y=\begin{cases}
+1\oplus u f(s),&v=1,\\
+s,&v=0.
+\end{cases}
+\]
+
+Here \(uf(s)\) is the product of bits. In the active route with \(u=v=1\), faithful delivery gives \(d=p\), and the terminal record is \(r_y=1\oplus p\). Since \(r_p=p\), \(r_p\oplus r_y=1\) for both source values and every fixed \(f\). Source read, forecast recording, delivery, complement actuation and target recording coexist in the reversible schedule. The incompatible conjunction adds exact same-run agreement \(r_p=r_y\) to those operations with the stated ready values, timing and readout. Each state evolves to a definite record pair, and wraparound advances the clock with the data retained. Repeating from the ready values requires a separate preparation.
+
+## Matched and distinct controls
+
+| Trial | Source | Delivered latch \(d\) | Forecast record | Target record \(r_y\) | Agreement |
+| --- | --- | --- | --- | --- | --- |
+| Matched block, \(f\equiv1,\ v=1,\ u=0\) | Both \(s\) values | 0 | 1 | 1 | Exact |
+| Matched delivery, \(f\equiv1,\ v=1,\ u=1\) | Both \(s\) values | 1 | 1 | 0 | Absent |
+| Restricted actuator, \(f(s)=s,\ v=0,\ u=1\) | Both \(s\) values | \(s\) | \(s\) | \(s\) | Exact |
+| Disconnected exterior recorder, forecast 1 and target rule \(v=1\) | Both \(s\) values | 0 | 1 at the exterior recorder | 1 | Exact |
+
+The first pair uses the same forecast, actuator rule, ready values, deadline and record registers. Routing \(u\) acts at the delivery gate alone, so the target change in this circuit follows \(u\to d\to y\to r_y\). The restricted actuator changes \(v\) and the forecast rule. It calibrates accuracy with a different actuation that uses the source. The exterior comparison requires the same target rule and a certified absence of a return before actuation. A coupled exterior announcement with the same faithful delivery and response obeys the same disagreement relation. The logical comparison identifies a condition on the causal route for either placement.
+
+For each ideal trial the core record has the indicated deterministic values at its deadline. A physical complete record must also retain accessible setup, timing, delivery, failure and side fields. Keep every intended attempt, with separate outcomes for unavailable settings, failed preparation, missed delivery and missing or late reads. In an attempted active arm, an accidental delivery block that gives agreement belongs to the missed-delivery class. For any law over attempts, the probability of the intersection of qualified active execution and exact agreement is zero when the stipulated gate and encoding requirements hold on qualified executions. An accuracy conditional on qualified execution has meaning only if that class has positive mass. The attempt weights and the size of the failure classes require a physical preparation and record law.
+
+## Physical admission and operational scope
+
+The ready set in this calculation is a specified logical input set. Its first unsourced physical link is one native preparation history that attains phase zero and the blank latch and record boundary for both \(s\) values and both routing choices at fixed forecast and \(v=1\), with matching timing and accounted resources. The pinned source assessment gives supplied ideal ready laws for the earlier reader and identifies native matched preparation as the first unresolved condition. The native preparation of this clocked feedback fixture has no qualifying construction in those sources. Admission stops there. Native joint setting availability, the phase and delivery controls, the exterior disconnection and accessible complete record readouts remain unevaluated. [Earlier ready preparation boundary](https://github.com/amaybaum/incompleteness/blob/5beb9ac22c2abf08d2e72263f138cb9941163eed/verification/programmes/oi-qm/reconstruction/hobs-operational-purification-914-20261202/2-EXISTENCE.md#L7-L28) · [Readiness and operation dependencies](https://github.com/amaybaum/incompleteness/blob/5beb9ac22c2abf08d2e72263f138cb9941163eed/verification/programmes/oi-qm/reconstruction/hobs-operational-purification-914-20261202/SYNTHESIS.md#L11-L28)
+
+The joint specification excludes an always-correct forecast that is also the delivered control of this actuator. It supplies a conditional constraint on the composed tasks. All declared setup tuples exist in the logical ready set. Native reachability of those tuples and statistical independence of preparation and intervention each require evidence about the physical preparation. The matched contrast varies a declared command. To establish recovery of a hidden distinction would require two attained hidden preparations with matched accessible prefixes at the same declared settings, followed by a physically admitted continuation. Qualification of operational readiness would require agreement of complete continuation laws across the declared menu. This calculation leaves those physical claims and the admissible geometry open. Conditional probability selection requires a sourced law. Quantum measurement compatibility and purification require their own operations and criteria. [Complete-record and geometry scope](https://github.com/amaybaum/incompleteness/blob/5beb9ac22c2abf08d2e72263f138cb9941163eed/verification/programmes/oi-qm/reconstruction/hobs-operational-purification-914-20261202/SYNTHESIS.md#L5-L28)
+
+## Novelty verdict
+
+Wolpert's Proposition 1(ii) constructs a probe whose correct value is the negation of the device conclusion. Under the sign encoding \((-1)^b\) for a bit \(b\), the active record equation has precisely that negation relation. The present paper result provides the explicit finite reversible gates and a matched delivery control for that known diagonal pattern. Theorem 1 treats reciprocal weak inference between two devices with jointly selectable setups. Its reciprocal-device hypotheses remain unevaluated in this single-forecast, single-actuator comparison. Wolpert's later knowledge definition requires weak inference in the history space and attainment of the designated setups with the prescribed conclusion on the relevant subset. The passive OI question of identifying a target from compatible histories uses an attained record and a fixed admitted preparation and control policy. [Wolpert 2008, Proposition 1(ii) and Theorem 1](https://arxiv.org/pdf/0708.1362#page=11) · [Wolpert 2008, proof of Proposition 1(ii)](https://arxiv.org/pdf/0708.1362#page=31) · [Wolpert 2017, Definition 11](https://arxiv.org/pdf/1711.03499#page=17) · [OI record identification](https://github.com/amaybaum/incompleteness/blob/eb63c4323e4d4fe8260a156609ebf33f5958d60d/papers/Computation.md#L70-L88)
+
+Breuer's proper inclusion and meshing conditions concern contemporaneous apparatus restrictions of global states. This comparison obtains its obstruction through delivery and the later complement action. Gödel's Proposition VI concerns formal deduction under its arithmetic hypotheses, and Turing's §8 concerns a general decision procedure over machine descriptions. Here the finite clocked orbit and target record are explicit. The verdict is **known diagonalization in a bounded reversible model**. The additional physical consequence remains open at the source stop. [Breuer, Propositions 1–2](https://cqi.inf.usi.ch/qic/Breuer95.pdf#page=13) · [Gödel, Proposition VI](https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf#page=60) · [Turing, §8](https://www.cs.unibo.it/~martini/CS/Turing_Paper_1936.pdf#page=18) · [Book §0.4](https://github.com/amaybaum/incompleteness/blob/eb63c4323e4d4fe8260a156609ebf33f5958d60d/book/ch00-introduction.md#L57-L67)
