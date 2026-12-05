@@ -26,7 +26,14 @@ The two routes (a) and (b) of reassessment U1 are kept as alternatives, and the 
 - **Route A:** a counting or typicality law, the extension of (iv), with dynamics that produce the right preimage measures;
 - **Route B:** a non-symmetric resource class fixed by physics.
 
-Condition 4 of §2 (non-symmetry) applies to Route B only. Route A is symmetric by construction, so its burden falls on condition 5. This scoping is the writer's reading of BORN-SEL N3–N4, stated here so the owner can confirm it before any freeze.
+Neither route is excluded in advance. Equal weights on configurations can give unequal record probabilities when different records have preimages of different sizes, so symmetric counting is not ruled out by its symmetry. Each route carries its own burden:
+
+| Route | What must be explained |
+|---|---|
+| A: symmetric counting | Why the physical structure produces the required preimage measures. |
+| B: non-symmetric preparation | Why physical principles select that particular non-symmetric distribution. |
+
+Neither route may choose its measure, or the map from configurations to records, because the choice reproduces quantum probabilities (conditions 1–3 of §2). Condition 4 of §2 (non-symmetry) therefore applies to Route B only, and Route A's burden falls on condition 5. This scoping is the writer's reading of BORN-SEL N3–N4, stated here so the owner can confirm it before any freeze.
 
 ### P2′: building H-Bell
 
@@ -40,7 +47,7 @@ The mechanism is specified before any test. No-signalling, the Tsirelson bound a
 
 ## 2. Non-circularity conditions (preregistered for every P1′ candidate)
 
-1. The class is defined from ledger posits, the dynamics and the observer's embedding before any comparison with a quantum datum.
+1. The class, and the map from configurations to records it is evaluated through, are defined from ledger posits, the dynamics and the observer's embedding before any comparison with a quantum datum.
 2. It does not reference the outcome frequencies of the experiments it explains. The phrase "compatible with the observer's records" in (iv) excludes those frequencies.
 3. It does not reference Born weights, amplitudes, the Bloch ball, or D² + V² ≤ 1.
 4. (Route B) It is not permutation-symmetric on the fibre (BORN-SEL N3) and it excludes the small flat laws (N2). Both must follow as consequences, not as stipulations.
