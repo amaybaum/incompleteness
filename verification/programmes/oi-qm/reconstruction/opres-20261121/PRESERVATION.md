@@ -58,7 +58,7 @@ Corpus citations are against `main` at `df6da1c6`. The merge adds only `i3-sourc
 
 ## I3-SOURCE (#1508), landed with this record
 
-**Accountable issue.** #1507. **Scope.** The unit asks what counts as a genuine physical source for OI's quantum operations (GATE-A decision D5), by an independently justified criterion. Goal link: #1169, GATE-A decision D5. The Phase 1 obstruction record on `main` states three of its rows as conditional on it.
+**Accountable issue.** #1507. **Scope.** The unit asks what counts as a genuine physical source for OI's quantum operations (GATE-A decision D5), by an independently justified criterion. Goal link: #1169, GATE-A decision D5. The Phase 1 obstruction record on `main` states three of its rows (P1-08, J-2 and J-3) as conditional on it.
 
 **Result and evidence layer.** From NOTE §0 and §9, no independently justified sourcing criterion is found, and D5 stays open. Within that:
 - **Lemma S1** ((I), layer X): a permutation dilation realizes a unitary channel Ad_W only if W is monomial, under assumptions (a)–(e) of NOTE §2.1. Countermodels CM-1 to CM-5 show which assumptions are load-bearing.
@@ -112,7 +112,7 @@ Retargeting, owner `amaybaum`, recorded at #914 c.7431835012 (2026-12-05T04:26:1
 
 > Approve retargeting #1511, carrying #1508, to main and preparing it for preservation.
 
-Landing these records adopts no criterion or premise.
+Landing these records adopts no criterion or premise. The merge needs a separate recorded owner decision, recorded on the guiding pull request when given.
 
 [issue]: https://github.com/amaybaum/incompleteness/issues/1509
 [pr]: https://github.com/amaybaum/incompleteness/pull/1511
