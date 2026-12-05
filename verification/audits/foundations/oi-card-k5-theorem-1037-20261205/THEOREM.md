@@ -1,6 +1,6 @@
 # OI-CARD (#1037): the K5 finite-fibre theorem
 
-**Standing.** This is a paper-only mathematical record. It restates the reviewed K5 result of Stage 2 as a self-contained theorem with a complete proof, using only that result's reviewed proof and assumptions. It is made under the owner decision (`amaybaum`, 2026-12-05, WP-2 writer session chat; no GitHub comment), quoted: "I authorize: [...] 2. A bounded paper-only development of the K5 result into a standalone mathematical theorem, using its existing reviewed proof and assumptions. Keep mathematical novelty provisional and explicitly acknowledge the literature-access limitations. Use one independent mathematical review of the theorem. No Lean formalization, manuscript integration, new premises or computational experiments are authorized. Keep Stage 3 and the remaining open cells deferred." No computation, enumeration or Lean build was used; no manuscript is changed; no premise is adopted. The record was written by a model and has not yet been reviewed.
+**Standing.** This is a paper-only mathematical record. It restates the reviewed K5 result of Stage 2 as a self-contained theorem with a complete proof, using only that result's reviewed proof and assumptions. It is made under the owner decision (`amaybaum`, 2026-12-05, WP-2 writer session chat; no GitHub comment), quoted: "I authorize: [...] 2. A bounded paper-only development of the K5 result into a standalone mathematical theorem, using its existing reviewed proof and assumptions. Keep mathematical novelty provisional and explicitly acknowledge the literature-access limitations. Use one independent mathematical review of the theorem. No Lean formalization, manuscript integration, new premises or computational experiments are authorized. Keep Stage 3 and the remaining open cells deferred." No computation, enumeration or Lean build was used; no manuscript is changed; no premise is adopted. The record was written by a model; one independent non-author mathematical review returned CONFIRMED WITH CORRECTIONS, applied in this revision (§7).
 
 **Goal link (§A.47).** #1037 (OI-CARD): the conditions under which complete observational knowledge bounds hidden capacity. This record decides only whether the K5 all-horizon cell can be stated and proved as a standalone theorem within its reviewed hypotheses, and which of those hypotheses each step uses.
 
@@ -42,7 +42,7 @@ with `ι = id` on `ℤ^d` and `ι = π_L` on `T_L`. The *record word through `K`
 - **(R1) Product preparation.** K5b's "a product preparation of both slices ... whose single-site marginal of `a` has support of size `s ≥ 2`" is read as §1.3: the pairs `(a(i), b(i))` are i.i.d. over sites. The reading in which `a` and `b` are in addition independent is the case `π = π_a ⊗ π_b`, and is contained. Site laws that vary from site to site are not covered. The proof does not use independence of `a` and `b`.
 - **(R2) Shared attributes of the fibre.** The fibre shares `q`, `d`, `w` and `W`, and its members may carry a different site law `π'` with `s' ≥ 2`, as Stage 4 reads G (`D/STAGE4-K5.md@3d0b7089fd76c82dee576ef806cfb9619e0a4388:40`). Fixing one `π` across the class gives a subset of each fibre, so the theorem covers that reading as well.
 - **(R3) Window.** `W` is nonempty; this is implicit in "a fixed finite window of ℓ1-radius `w`, read at every tick". The record starts at `t = 0` and is indexed by `W` (`D/STAGE1.md@3d0b7089fd76c82dee576ef806cfb9619e0a4388:9`), so it is defined on tori so small that `π_L` identifies window sites.
-- **(R4) Small tori.** On `T_L` with `L ≥ 3`, `D` is the nearest-neighbour sum over `2d` distinct neighbours. For `L ∈ {1, 2}` the record does not fix a convention; §1.2 uses the operator `Σ_k (S_k + S_k^{−1})`, counting neighbours with multiplicity. This is the convention under which periodic lifting commutes with the rule (Lemma 2). Lemma 1 does not depend on it, and Theorem (a)'s finiteness does not depend on it for sides `L' ≤ 2` (they are finitely many); see Remark 4.
+- **(R4) Small tori.** On `T_L` with `L ≥ 3`, `D` is the nearest-neighbour sum over `2d` distinct neighbours. For `L ∈ {1, 2}` the record does not fix a convention; §1.2 uses the operator `Σ_k (S_k + S_k^{−1})`, counting neighbours with multiplicity. This is the convention under which periodic lifting commutes with the rule (Lemma 2). Lemma 1 does not depend on it, and under any other convention for sides `≤ 2` the explicit bound of (a), part (b) and the Corollary hold unchanged; see Remark 4.
 
 ***
 
@@ -108,7 +108,7 @@ For every member `(ℤ^d, π)` with `s ≥ 2` and every `K ≥ 0`, `W_{K+1}(ℤ^
 
 *Proof.* Let `B = B_{w+K}(c)` and `Φ_K` be as in Lemma 2, Step 1. Since `(a, b)|_B` has law `⊗_{i∈B} π` on a finite set, a word `ω` has positive probability if and only if `ω = Φ_K(y)` for some `y ∈ ∏_{i∈B} supp π` (a product of point masses `∏_i π(y_i)` is positive exactly when each factor is). So `W_{K+1} = |Φ_K(∏_{i∈B} supp π)|`.
 
-*Choice of sites.* Let `i* ∈ W` have maximal first coordinate (W is finite and nonempty). Put `j_t = i* + t e_1` for `0 ≤ t ≤ K`. The `j_t` are distinct, and `|j_t − c|_1 ≤ |i* − c|_1 + t ≤ w + K`, so each `j_t ∈ B`. For `u ≥ 0`, `|j_u − i*|_1 = u`.
+*Choice of sites.* Let `i* ∈ W` have maximal first coordinate (W is finite and nonempty; any `i* ∈ W` serves; the maximal choice is kept to match argument F). Put `j_t = i* + t e_1` for `0 ≤ t ≤ K`. The `j_t` are distinct, and `|j_t − c|_1 ≤ |i* − c|_1 + t ≤ w + K`, so each `j_t ∈ B`. For `u ≥ 0`, `|j_u − i*|_1 = u`.
 
 *Free values.* For each `α ∈ S_a` fix one `β(α) ∈ G` with `π(α, β(α)) > 0` (it exists because `π_a(α) > 0`). Fix one `y^0 ∈ ∏_{i∈B} supp π` (nonempty). For `α = (α_0, …, α_K) ∈ S_a^{K+1}`, let `y(α)` agree with `y^0` off `{j_0, …, j_K}` and have `y(α)_{j_t} = (α_t, β(α_t))`. Then `y(α) ∈ ∏_{i∈B} supp π`.
 
@@ -137,7 +137,7 @@ Part (b) is the combination of an unbounded word count with the counting bound o
 1. **What each hypothesis does.** `s ≥ 2` (for `R'`) drives Lemma 3. The unit coefficient `A_t(i*, i* + t e_1) = 1` comes from the rule's nearest-neighbour coefficient `1` and from `P_t` being monic. Cubic tori are used in Lemma 2, Step 3 (`π_L` injective on an ℓ1-ball of diameter `< L`) and in Step 2 (lifting). The rule being known enters as the fixed rule of the class: Lemma 1 and Lemma 2 compare members that run the same rule.
 2. **What is not used.** Bijectivity of the phase-space map, independence of `a` and `b`, knowledge of `π`, and any property of the source preparation `π` beyond its being a probability.
 3. **The separating horizon.** The proof separates `L'` from `L` at horizon `K ≈ L'/2 − w`, which grows with `L'`. It gives no fixed-horizon test.
-4. **Small tori (R4).** Lemma 2 is applied to `T_{L'}` only with `L' > 2(w + K) ≥ 0`, which includes `L' ∈ {1, 2}` when `w = K = 0`. Under a convention for `L' ≤ 2` other than §1.2's, the explicit bound of (a) is replaced by `L' ≤ max(2, 2w + 4L^d log_2 q)`, and the finiteness in (a) and the Corollary are unchanged.
+4. **Small tori (R4).** Lemma 2 is applied to `T_{L'}` only with `L' > 2(w + K) ≥ 0`, which includes `L' ∈ {1, 2}` when `w = K = 0`. Under any other convention for sides `≤ 2`, the explicit bound of (a), part (b) and the Corollary hold unchanged: the bound is at least 4, because `s' ≤ q`, and Lemma 1 holds for every deterministic rule.
 
 **Closure.** Every step closed within the reviewed assumptions K5a-d, under readings R1-R4. No gap was found that needed a further hypothesis.
 
@@ -164,7 +164,7 @@ No priority is claimed. The novelty of (a) is provisional: no source found state
 - Hedlund, "Endomorphisms and automorphisms of the shift dynamical system", Math. Systems Theory 3 (1969) 320-375, was not available.
 - Shereshevsky and Afraimovich, "Bipermutative cellular automata are topologically conjugate to the one-sided Bernoulli shift", Random Comput. Dynam. 1 (1992/93) 91-98, was not available; only a secondary account (Boyle and Maass, J. Math. Soc. Japan 52 (2000) 725-740, §7) was read.
 
-A statement of (a) in the unread full texts cannot be excluded. The other sources sampled, in realization theory, hidden Markov identifiability and cellular-automaton identification, were read at abstract or record level (`D/STAGE4-K5.md@3d0b7089fd76c82dee576ef806cfb9619e0a4388:44-59`).
+A statement of (a) in the unread full texts cannot be excluded. The other sources sampled, in realization theory, hidden Markov identifiability and cellular-automaton identification, were read at abstract or record level (`D/STAGE4-K5.md@3d0b7089fd76c82dee576ef806cfb9619e0a4388:44-59`). Other sources were not read in full (`verification/audits/foundations/oi-card-1037-20261205/STAGE4-K5.md@3d0b7089fd76c82dee576ef806cfb9619e0a4388:101`), and some adjacent literatures, including observability of linear cellular automata on bounded lattices, were not searched (`:59`).
 
 The ingredients are standard: the counting bound for a finite deterministic system (Lemma 1); the light cone of a finite-range rule and agreement of the torus with the infinite lattice before wraparound (Lemma 2); and the injection of a fresh symbol per tick through an extreme unit coefficient, the mechanism of permutive cellular automata (Lemma 3). Part (b) is an application of standard facts. What may be new is the statement (a) at its scope and the short derivation of Lemma 3 for this second-order `d`-dimensional rule under a product law with support `s`.
 
@@ -173,7 +173,7 @@ The ingredients are standard: the counting bound for a finite deterministic syst
 ## 6. Standing and status
 
 - **Goal link.** #1037 (OI-CARD): conditions under which complete observational knowledge bounds hidden capacity. This record states the K5 result as a theorem; it does not change Stage 2's cell or its hypotheses.
-- **Status.** Paper proof, model-written, awaiting one independent mathematical review. It is not established (§A.46 item 1). The underlying Stage 2 arguments E, F and G have one independent non-author review applied (`D/STAGE2.md@3d0b7089fd76c82dee576ef806cfb9619e0a4388:131`); this restatement has none yet.
+- **Status.** Paper proof, model-written; reviewed; not established (§A.46 item 1). The underlying Stage 2 arguments E, F and G have one independent non-author review applied (`D/STAGE2.md@3d0b7089fd76c82dee576ef806cfb9619e0a4388:131`); this restatement has its own review (§7).
 - **Deferred.** Stage 3, the remaining open cells of Stage 2 §7, Lean formalization and manuscript integration are not entered.
 - **Flagged readings.** R1-R4 (§1.7); the reviewer is asked to check each against the reviewed record.
 
@@ -181,4 +181,6 @@ The ingredients are standard: the counting bound for a finite deterministic syst
 
 ## 7. Review
 
-Pending: one independent mathematical review of this record.
+One independent non-author mathematical review of `d5b0349cb240ab8d2eaa78d1a7d02767a4516cd1` returned CONFIRMED WITH CORRECTIONS: no blocking findings, 3 corrections and 1 landing condition. The reviewer verified every proof step and the constants of (a) by hand, and found readings R1-R4 within the reviewed scope. This revision applies corrections 1-3: the small-tori convention (Remark 4 and R4), the choice of `i*` in Lemma 3, and the literature-coverage limits of §5.
+
+**Landing condition.** The Stage files cited at `3d0b7089fd76c82dee576ef806cfb9619e0a4388` must be reachable from `main` before this record lands. They will be once #1771 merges.
