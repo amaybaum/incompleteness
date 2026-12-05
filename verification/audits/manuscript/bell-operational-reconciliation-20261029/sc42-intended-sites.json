@@ -1,7 +1,7 @@
 {
   "schema": "sc42-integration-sites-v1",
   "historical_checker_blob": "fe433673a6c007b9436a0796d496c7f34c893362",
-  "basis": "Original SC42 scope-restatement table, with two intentionally added Methodology premises, the concrete Bell/completion comparison and its separate-assumption conclusion, and the status sentence of Main §1.2. Every counted paragraph is anchored explicitly.",
+  "basis": "Original SC42 scope-restatement table, with two intentionally added Methodology premises, the concrete Bell/completion comparison and its separate-assumption conclusion, the status sentence of Main §1.2, and the §18.2 status ledger. Every counted paragraph is anchored explicitly.",
   "files": {
     "papers/GR.md": {
       "expected_mentions": 3,
@@ -258,8 +258,14 @@
       ]
     },
     "book/ch18-beyond.md": {
-      "expected_mentions": 0,
-      "sites": []
+      "expected_mentions": 1,
+      "sites": [
+        {
+          "anchor": "**Status ledger for §18.2.** Layer by layer:",
+          "mentions": 1,
+          "role": "The §18.2 status ledger scopes the operational characterization to its assumed matrix setting (K5 correction)."
+        }
+      ]
     },
     "book/ch19-open-problems.md": {
       "expected_mentions": 3,
@@ -304,7 +310,7 @@
       "sites": []
     },
     "book/The-Incompleteness-of-Observation-FULL.md": {
-      "expected_mentions": 17,
+      "expected_mentions": 18,
       "sites": [
         {
           "anchor": "The qualification is equally important. Universal Hilbert-space representability is not by itself a uniqueness theorem for the whole operational theory of quantum mechanics. Finite",
@@ -385,6 +391,11 @@
           "anchor": "**Operational gluing theorem.** The framework's finite-resolution operational result ([Main §3.4]): for a fixed initial state, finite instrument family $\\mathcal{F}$, horizon $K$ a",
           "mentions": 1,
           "role": "SC42 restatement explicitly scopes the operational theory to its assumed matrix setting."
+        },
+        {
+          "anchor": "**Status ledger for §18.2.** Layer by layer:",
+          "mentions": 1,
+          "role": "The §18.2 status ledger scopes the operational characterization to its assumed matrix setting (K5 correction)."
         }
       ]
     }
