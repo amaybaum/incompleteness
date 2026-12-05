@@ -49,7 +49,7 @@ Reproduction, as the record states: from the directory, `python3 check_r_sel_c1.
 - Plan frozen at `2c3699bc` (blob `6727f847`) by the owner's decision at #914 c.7431835012, item 1.
 - Execution `67f7bb0d`: result review ACCEPT WITH REQUIRED FIXES (1–6); none changes the outcome. `46e98843` applies the fixes and the cheap recommendations; CONFIRMED at `46e98843`. `c9823c62` adds the trace entry the confirmation required (N1). The plan blob is `6727f847` at every execution commit.
 
-The plan review is recorded at [#1757 c.7428659265][planrev] (2026-12-05T00:49:09Z), the freeze at [#1757 c.7431849069][freeze] (2026-12-05T04:27:24Z), the independent non-author result review at [#1757 c.7432225466][resrev] (2026-12-05T04:54:16Z) and its confirmation at [#1757 c.7432263580][confirm] (2026-12-05T04:57:20Z). The PR records state the verdicts, checks and required fixes; the full review texts are held only in the session scratchpad, not on GitHub. A normal merge commit makes all six commits reachable from `main`.
+The plan review is recorded at [#1757 c.7428659265][planrev] (2026-12-05T00:49:09Z), the freeze at [#1757 c.7431849069][freeze] (2026-12-05T04:27:24Z), the independent non-author result review at [#1757 c.7432225466][resrev] (2026-12-05T04:54:16Z) and its confirmation at [#1757 c.7432263580][confirm] (2026-12-05T04:57:20Z). The PR records state the verdicts, checks and required fixes; the full review texts are not retained in the repository or on GitHub. A normal merge commit makes all six commits reachable from `main`.
 
 ## Verification status and remediation
 
@@ -61,7 +61,7 @@ The plan review is recorded at [#1757 c.7428659265][planrev] (2026-12-05T00:49:0
 | R-C under P2 at the $t_R=1$ and arm L layouts; arm N $\lvert R\rvert=1$; fragments without T1 | Not computed. | [#914][issue] | Separately authorized work. |
 | D2 classifications; the embeddability-transfer row; purification's finite form | From the plan's wording and its review's bibliographic check; sources not re-read; two items unclassified. | [#914][issue] | Reading of the named sources. |
 | Lemma T and the `CM/` results used in D1–D3 | As recorded in PR #1755's preservation note. | [#914][issue] | As stated there. |
-| Full texts of the plan and result reviews | Session scratchpad only; verdicts, checks and fixes recorded on PR #1757. | [#914][issue] | Retrieval into a review record, or an owner decision. |
+| Full texts of the plan and result reviews | Not retained in the repository; verdicts, checks and fixes recorded on PR #1757. | [#914][issue] | Retrieval into a review record, or an owner decision. |
 
 ## Dependency trace (§A.42 item 8)
 
@@ -79,7 +79,7 @@ The branch is cut from `main` at `111e5128`; `main` at `e720532a` merges with th
 | `R/selection-discriminator-20261113/ASSESSMENT.md`; `R/round-comp-1-composite-interface/result.md` (COMP-1) | Hardy 1 row; local tomography as a premise | Support on `main`. |
 | H-Bell and option (a) | Named as open in the IC, ML and LO rows | Provenance; no verdict uses their content. |
 | PR #1757 review records c.7428659265, c.7432225466, c.7432263580 | Plan acceptance; K8 for Lemmas A–D | Provenance; the lemmas' proofs are written in the record. |
-| Session scratchpad review texts and the reviewer's independent implementation | The reviewer's checks | Provenance. |
+| Unretained review texts and the reviewer's independent implementation | The reviewer's checks | Provenance. |
 | Owner records #914 c.7428315943, c.7431835012, c.7432401153 | Authority; freeze; preservation direction | Provenance of authority. |
 | Published literature (Hardy; Chiribella, D'Ariano and Perinotti; Masanes and Müller; Pawłowski et al.; Navascués et al.; Fritz et al.; Selby et al.; Shahandeh; Spekkens et al.; Tsirelson; Popescu and Rohrlich; Barrett) | Benchmarks and D2 axioms | External; not re-read in execution, and the embeddability row stops for that reason. |
 
