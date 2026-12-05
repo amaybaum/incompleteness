@@ -1,6 +1,6 @@
 # G3-B unit 1: B1 in every class, B2 on C-Q2R (#873)
 
-**Status.** rev1, WIP / UNVERIFIED, for independent review. It answers the independent review of rev0 at `58879bcb` (REVISE: blocking findings 1–2, nits 3–9). Paper-only: source reading and derivation on paper [EA-here]. No computation, no Lean, no manuscript change, no premise adopted. Nothing here is established (§A.46 item 1).
+**Status.** rev2, WIP / UNVERIFIED, for independent review. rev1 answered the independent review of rev0 at `58879bcb` (REVISE: blocking findings 1–2, nits 3–9). rev2 answers the confirmation review of rev1 at `5c287379` (REVISE: blocking N1, nits N2–N3). Paper-only: source reading and derivation on paper [EA-here]. No computation, no Lean, no manuscript change, no premise adopted. Nothing here is established (§A.46 item 1).
 
 **Goal link (§A.47).** #873, G3-B: decides which geometric quantities OI defines natively in each class, and whether the C-Q2R candidate of G3-A yields G3-CF's local stress/flux map. It does not decide B3, a coupling law, G3-C or any observable.
 
@@ -37,7 +37,12 @@ Main:426 gives only that every edge of G_φ is a nearest-neighbour edge. Equalit
 The output at i is (b_i, a_i f_i(b)), with f_i(b) = 1 − 2[S_i(b) = 0] (NE:45); it reads a neighbour j only through f_i, and changing b_j moves S_i(b) by ±2. As a directed relation, i's output reads j at state s iff S_i(b) = 0 or S_i(b) = 2b_j, so i's output reads no neighbour iff |S_i(b)| ≥ 4. Main:370 symmetrizes this relation for the graph.
 - **Local dependence on the density.** Since |a_i| = 1, |S_i(b)| = |ρ_i(a, b)|. At every state, i's output reads a neighbour iff |ρ_i| ≤ 2: the reading set at a site is fixed by the candidate's own density there.
 - **Shell dependence.** Energy shells are invariant classes. E = ±2dN forces |ρ_i| = 2d ≥ 4 at every site, so G_φ^K is empty on both extreme shells. A state with some S_i(b) = 0 has |ρ_i| = 0, so it lies on an interior shell, and that shell's graph has every edge at i. So shell ↦ G_φ^K is a nonconstant function of E. The reviewer's exhaustive check (d = 2, L = 3 and 4) found G_φ^K full on every interior shell; that is not proved here in general.
-- **Evenness under the flip [EA-here].** Let T(a, b) = (−a, b) and T′(a, b) = (a, −b). T sends E to −E (NE:71), and F∘T = T′∘F, F∘T′ = T∘F (`A2-i-iv-RESULT.md`, K-C1). So F^t(TX) is T F^t X or T′ F^t X, and both preserve every |S_i|. The sequence of one-step graphs along the trajectory of TX is that of X. Every response built from these graphs, at one step or over many, is even under E → −E; across the pairs (X, X₀) and (TX, TX₀) it cannot be proportional to ΔE with a fixed sign unless it vanishes.
+- **Invariance under the flip [EA-here].** Let T(a, b) = (−a, b) and T′(a, b) = (a, −b). T sends E to −E (NE:71), and F∘T = T′∘F, F∘T′ = T∘F (`A2-i-iv-RESULT.md`, K-C1). So F^t(TX) is T F^t X or T′ F^t X.
+  - T leaves b unchanged.
+  - T′ negates b, and with it every S_i(b) and every b_j jointly. That preserves each condition "S_i(b) = 0 or S_i(b) = 2b_j".
+  - So the directed reading relation at each step is unchanged, and the sequence of one-step graphs along the trajectory of TX is that of X.
+
+  A response built from these graphs, at one step or over many, therefore takes the same value at X and at TX, while E changes sign. No such response can satisfy a ΔE-proportional law that holds on both members of each flip pair. T sends a background near one extreme shell to one near the opposite extreme, so a law restricted to one background sector is not excluded.
 
 ## 2. Gate: G3-B rule 1 per class
 
@@ -75,7 +80,14 @@ STAGE0 §5 and §8 attach the dependency on #1597 to C-RND only, and #1597 does 
 §1.2 gives native dependences of B1 quantities on E: the one-step reading set at a site, set by |ρ_i|, and the shell graph, nonconstant in E. Two readings of PLAN §5's rules exist. This unit selects neither, because the text was read after these facts were known (STAGE0 §6). The reading is put to the owner.
 
 - **R1.** Rules 3–5 classify the dependence B3 asks for: "whether the local candidate energy, or a structure carrying it, changes the clock rate or the effective propagation speed in its neighbourhood". Rule 3 refers to B3's check ("The weak-field result is compared … against an attractive sign, a monopole proportional to the total ΔE, and universality"), and rule 4 requires "a derived local law". On this reading §1.2's facts do not engage rules 3–5. The site dependence is on-site, not in the neighbourhood of a localized source. The shell dependence is a property of a whole invariant class. A one-step graph becomes a speed only through a multi-step cone and LAT-EXP's unowned calibration. The walk is then: rules 1, 2 no (G3-A label 4; not every route examined needs a premise or import); 3–5 no; 6 no proof; **7. OPEN**, with B3 lacking an input source (§4).
-- **R2.** Any native dependence of a B1 quantity on E engages the rules. Taking §1.2's graph dependence as the response to be checked, it fails the monopole and sign check: it is even under E → −E. **3. WRONG-FORM** [monopole/sign: every graph-based response is even under E → −E]. The exception is a conversion from sites per update to a speed that is itself odd under the flip. That conversion is LAT-EXP's unowned calibration, and in that case the label is **5. FORM-ONLY** [naming that calibration].
+- **R2.** Any native dependence of a B1 quantity on E engages the rules, with §1.2's graph dependence taken as the response to be checked.
+  - No graph-based response can satisfy a ΔE-proportional law that holds on both members of each flip pair.
+  - A sector-restricted law is not excluded.
+  - The attractive sign relative to E is undefined while μ's sign is unfixed (K-C1).
+
+  R2 gives **3. WRONG-FORM** [monopole: no ΔE-proportional law holds on both members of each flip pair] only if PLAN §5's check is read as covering flip pairs. Otherwise rules 3–6 do not match on these facts, and R2 also gives **7. OPEN**. A FORM-ONLY entry would need a conversion from sites per update to a speed that is odd under a → −a. Such a conversion would have to depend on the state, and none is on `main`, so that entry is not made.
+
+The owner questions are therefore: (i) R1 or R2; (ii) under R2, whether the check covers flip pairs. Owner context, quoted as context and not as support (`amaybaum`, instruction to the coordinating session, 2026-12-05): "This rules out a signed gravitational response constructed solely from that pattern across both sectors. It does not rule out gravitational coupling through other physical quantities or within an independently justified physical sector."
 
 Under either reading the label carries the E-g failure and the SEL record [basis {E}, complete for degree ≤ 2 multilinear totals], undischarged. It is a result for the comparative model only.
 
@@ -86,7 +98,7 @@ Under either reading the label carries the E-g failure and the SEL record [basis
 | PLAN §3 items 1–9 | None used; item 4 is named where a metric response would need it |
 | Premises | None adopted. No branch, lift or polarization used |
 | K-REL-C, K-BIND, K-LOC | Not engaged: no coupling law is formed |
-| K-C1, K-C2 | Inherited from A2(iv); the flip T of K-C1 drives §1.2's evenness |
+| K-C1, K-C2 | Inherited from A2(iv); the flip T of K-C1 drives §1.2's flip invariance |
 | STAGE0 §6 | No criterion, candidate or G3-A label is revisited; the rule reading goes to the owner |
 
 ## 7. Assumption-watch
@@ -96,7 +108,7 @@ Under either reading the label carries the E-g failure and the SEL record [basis
 - **AW-B3.** A local flux map needs a rule fixing (ρ, J) beyond the total; E-c and E-e do not fix it. This applies to any class.
 - **AW-B4.** Reflection-oddness is necessary for a momentum, not sufficient. On even tori E₁ − E₂ is conserved by F² and odd under the bond-centred reflection, yet it is not a momentum. Quasi-momentum from translations is a phase, not a real total. B2-P covers degree ≤ 2 and φ = F only.
 - **AW-B5.** Which cone, graph or wave, is the physical light cone is not derived (Main:428). B3's "propagation speed" must name its cone.
-- **AW-B6.** On C-Q2R, any response built from dependence graphs is even under E → −E (§1.2); a response proportional to ΔE needs an ingredient odd under the flip.
+- **AW-B6.** On C-Q2R, a response built from dependence graphs takes the same value at X and TX while E changes sign (§1.2). No such response satisfies a ΔE-proportional law on both members of each flip pair. A law restricted to one background sector, or coupling through other quantities, is not excluded, and the sign relative to E is undefined while μ's sign is unfixed (K-C1).
 - **AW-B7.** C-Q2R's physical realization stopped at source admission (`verification/programmes/substratum/q2r-energy-transfer-1049-20261201/RESULT.md:3`, `:29`).
 
 ## 8. Search and trace
@@ -112,6 +124,6 @@ Under either reading the label carries the E-g failure and the SEL record [basis
   - None supplies a Q2R structure, clock, native stress map or source-conditioned clock-rate map. Novelty relative to the cellular-automaton literature is not assessed.
 - **Off-`main` references (§A.42 item 8).** The seven records at `2007bf65` support the gates and the C-Q2R candidate. They are support off `main` until the directory lands. The review at `58879bcb` is provenance.
 - **Productivity (PLAN §8).**
-  - §1.2's evenness under the flip is a fact beyond restatement that constrains every graph-based B3 candidate on C-Q2R: NEW, subject to review.
+  - §1.2's invariance under the flip is a fact beyond restatement. It excludes, for graph-based B3 candidates on C-Q2R, any ΔE-proportional law holding on both members of each flip pair, and no more: NEW at that strength, subject to review.
   - §1.2's shell dependence: ELABORATING (Main:370 applied to C-Q2R).
   - Lemma B2-P: ELABORATING (adds E's reflection-evenness to NE:82 and NE:104).
