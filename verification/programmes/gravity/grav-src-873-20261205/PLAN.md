@@ -1,6 +1,6 @@
 # GRAV-SRC: physical source and coupling principles for vacuum-offset decoupling (#873)
 
-**Status.** Draft plan, rev1, answering the independent review of rev0 at `17b423fd` (REVISE). Paper only. It adopts no premise, evaluates no class, issues no G3 label, and changes no record or manuscript. Freezing it needs the owner's approval (§A.50 item 5).
+**Status.** Draft plan, rev1, answering the independent review of rev0 at `17b423fd` (REVISE). Paper only. It adopts no premise, evaluates no class, issues no G3 label, and changes no record or manuscript. Freezing it needs the owner's approval (§A.50 item 5). Execution is authorized by #914 comment 7447093116 (`amaybaum`, 2026-12-05T22:50:01Z), from the freeze commit recorded on PR #1788.
 
 **Owner decision** (`amaybaum`, 2026-12-05T21:57:44Z, recorded at #914 comment 7446188258): "Gravity: independently justified physical source and coupling principles, with G3-C remaining gated." "No new physical premises are adopted. Conditional characterizations must not be promoted to unconditional derivations." The owner's further instruction for this plan was relayed to the writer and is not quoted here. One criterion is carried from it: the physical justification of P and K is required separately, and a CONDITIONAL-THEOREM does not by itself establish the dissolution.
 
@@ -27,7 +27,7 @@
 
 *Check.* Each clause is derived from P, K and Γ, compared with the benchmarks of §2 and checked against §2's data.
 
-**(B) Non-gravitation of an arbitrary emergent offset.** The offset Ω_eff → Ω_eff + C·1 is taken in the per-site form λN (in the continuum, ρ_C g_μν). The form "a constant per region" is recorded but not used: it is not additive under nested partitions (GR App. A, Cor. A.3). (B) states that Γ(Ω_eff + C·1) = Γ(Ω_eff) and that the response is the same for every C.
+**(B) Non-gravitation of an arbitrary emergent offset.** The offset is Ω_eff → Ω_eff + C·1. The offset is taken in both forms: an arbitrary constant added to each region's emergent Hamiltonian, chosen independently for each region and description (GR §6.2; App. A, Cor. A.3), and the per-site form λN (continuum ρ_C g_μν), its additive special case. (B) states that Γ(Ω_eff + C·1) = Γ(Ω_eff), and that the response is the same for every such offset. The per-region constant is not additive under nested partitions, which is why Γ must ignore it.
 
 **ZERO-CHOICE.**
 - *Definition.* Invariance is ZERO-CHOICE when it depends on a reference preparation, reference source or constant that is supplied, chosen or re-chosen, rather than fixed by a P or K item stated in S1 (PLAN rev4, G3-C rule 3; g3-scope C-OFF).
@@ -93,7 +93,7 @@ No source is defined as `a_*` Ω_eff (C-EMG cap; CRITERIA-REV1 §1). Applying an
 **K-VOL**
 - *Statement.* The field equations are invariant only under volume-preserving diffeomorphisms, with the volume element fixed by a counting measure.
 - *Consequence and preserved results.* The same as K-NULL. Without P-CONS, Λ_eff follows non-conservation (Josset, Perez and Sudarsky 2017); this is stated and checked.
-- *Corpus relation.* Route R-E. Its import 𝓘1, the unimodular constraint, becomes a named condition, and R-E stays closed as a native route (g3-scope REPORT §5). The variant with a global 4-volume and sequestering (Kaloper and Padilla 2014) is excluded, since it bears on the retired posit A1 (#1477). The site-count-to-volume map has no owner (LAT-EXP).
+- *Corpus relation.* Route R-E. Its import 𝓘1, the unimodular constraint, becomes a named condition, and R-E stays closed as a native route (g3-scope REPORT §5). The variant with a global 4-volume and sequestering (Kaloper and Padilla 2014) is excluded, since it bears on the retired posit A1 (#1477). The site-count-to-volume map has no owner (LAT-EXP). Admitted only as a comparison or conditional route (owner, #914 comment 7447093116); a CONDITIONAL-THEOREM through K-VOL is a conditional result, never a derivation from OI.
 
 **K-MIN**
 - *Statement.* Minimal coupling with fixed law constants.
@@ -107,7 +107,7 @@ No source is defined as `a_*` Ω_eff (C-EMG cap; CRITERIA-REV1 §1). Applying an
 - **G-3, independent consequence.** Each item's stated consequence is derived in S3. An item whose only derived consequence is (B) is NO-CONSEQUENCE and gets no CONDITIONAL-THEOREM.
 - **G-4, C-EMG cap.** No source comes from `a_*` Ω_eff or is validated by E-g. SEL is not discharged here.
 - **G-5, threshold.** A dependence without a derived coefficient is not a gravitational coefficient or sign (owner, #1783 comment 7443138984).
-- **G-6, productivity (§A.31).** A (B) obtained through K-NULL or K-VOL alone is ELABORATING. The prior art is:
+- **G-6, productivity (§A.31).** A (B) obtained through K-NULL or K-VOL alone is ELABORATING. Neither K-NULL nor K-VOL counts as a derivation from OI merely because it removes an arbitrary offset (owner, #914 comment 7447093116). The prior art is:
   - Jacobson 1995;
   - Padmanabhan's variational principle based on T(k,k), which is immune to bulk vacuum shifts;
   - Henneaux and Teitelboim 1989, and Unruh 1989;
@@ -169,6 +169,4 @@ The plan's freeze precedes S0.
   - Execution of the C-EMG physical-content screen. It is frozen at `7a67098b` (#1783 comment 7443673626) and not authorized to run.
   - Lattice clocks and structure construction.
 - **Rulings that stand unchanged.** The R1 ruling for G3-B and C-every for A2(ii).
-- **Owner questions.**
-  - Is K-VOL admissible while the site-count-to-volume map has no owner?
-  - Should A5 be excluded? If it is, every conclusion carries "physical vacuum changes and homogeneous sources untested", and CC-FILTER cannot be distinguished.
+- A5 is retained (owner, #914 comment 7447093116).
