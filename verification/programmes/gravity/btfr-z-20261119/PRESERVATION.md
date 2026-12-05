@@ -36,7 +36,7 @@ throughout. This falls short of a robust exclusion."
   other readings are descriptive only and are adjustable variants under §A.29 if adopted later.
 
 Evidence layer: deterministic numerical computation on published, inferred quantities (§A.24), with
-the controls RESULT lists all green, and model-written text. Independent non-author model review
+the controls RESULT lists all green, and model-written text. Non-author model review, by a context the coordinating session spawned,
 only; the result is unreplicated. No premise is adopted, and no manuscript is changed.
 
 ## Exact contents and review history
@@ -61,19 +61,18 @@ Not in this package (all committed at `7b518140`; SHA-256 values as PREREG §3 r
 | data/lelli2016_btfr_fig2.tsv | `3f9ba305916f76327ce370befaebf31a34f4e23c` | `d6f4e0f02be2f2ff2d0c157a4aa7542eb8d0afaf90c9522104310292b8093c1c` | 19487 | VizieR J/ApJ/816/L14/figure2 |
 | data/ubler2017_table3.tsv | `499aeedb0c7c38e83f413cf831063fcd85ac85e3` | `551a1843395c21690adab64bd713121169b3ddb566cf3d259e08954daa7da2ae` | 8332 | VizieR J/ApJ/842/121/table3 |
 
-- Independent non-author review, REVISE at `9b1d609f`, [#1429 c.7025329707][rev1]
+- Non-author review, REVISE at `9b1d609f`, [#1429 c.7025329707][rev1]
   (2026-11-19T23:38:55Z). It reproduced `results.json` byte for byte, confirmed the data hashes and
   the freeze order, and required three text changes (F1 statistic switch, F2 gas-allowance margins,
   F3 full-budget power) and a rewording of the ΛCDM row; no number or rule changed.
-- Independent re-review, ACCEPT WITH NITS at `98a264fe`, [#1429 c.7025938650][rev2]
+- Non-author re-review, ACCEPT WITH NITS at `98a264fe`, [#1429 c.7025938650][rev2]
   (2026-11-20T00:11:08Z). All findings addressed; two clean runs reproduced `results.json` and
   RESULT.md at the SHA-256 values above; PREREG, data and `oi_model.py` unchanged since `7b518140`.
   Of its four nonblocking nits, the pull-request description was brought into line; RESULT's
   "0.0e+00 dex" formatting, a clause on which truth the Gaussian power assumes, and amendment 2's
   title date (2026-11-19, committed 2026-11-20T00:04Z) remain as reviewed.
 - Both reviews state that the reviewer ran as a separate agent context spawned by the coordinating
-  session, and leave to the owner whether that meets the independent non-author review §A.46 item 8
-  requires.
+  session. Independence from that session is not established; the limitation is recorded below.
 
 ## Verification status and remediation
 
