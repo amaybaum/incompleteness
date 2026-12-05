@@ -98,7 +98,7 @@ commutes with every translation up to an element of `G`. -/
 def A4 (G : Subgroup (Equiv.Perm 𝒮.Conf)) : Prop :=
   ∀ v : 𝒮.ι, ∃ g ∈ G, ∀ x : 𝒮.Conf, 𝒮.φ (shiftBy v x) = g (shiftBy v (𝒮.φ x))
 
-/-- **(A5) LINEARITY**: the rule is additive over the alphabet. -/
+/-- **Additivity**: the rule is additive over the alphabet; a hypothesis of the theorems that take it. -/
 def A5 : Prop := ∀ c c' : 𝒮.ι → 𝒮.V, 𝒮.R.F (c + c') = 𝒮.R.F c + 𝒮.R.F c'
 
 /-- **A2 HOLDS FOR EVERY SUBSTRATUM OF THE STRUCTURE**: bijectivity is automatic for the

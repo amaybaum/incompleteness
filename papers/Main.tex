@@ -1955,33 +1955,46 @@ of \(\hat{H}_{\text{eff}}\), because the uniform-bath partial trace is
 invariant under any unitary on the hidden factor; such
 factorization-preserving symmetries are not lifted, and the
 visible-internal ones among them --- those acting entirely within the
-visible sector and commuting with the trace-out --- are precisely the
-gauge symmetries of the emergent description. Gauge degeneracies
-correspond to physically equivalent states and do not affect the
-phase-locking argument, which operates on gauge-inequivalent transition
-data.) Because the spatial symmetries of an observer-centered partition
-are factorization-breaking, \(\hat{H}_{\text{eff}}\) satisfies G1
-(non-degenerate spectrum) not by typicality in an abstract ensemble but
-because the partition acts as a symmetry-breaking mechanism. Condition
-G2 (non-degenerate energy gaps) is not symmetry-protected --- gap
-coincidences are a codimension-one condition rather than a
-group-theoretic one --- so it is not delivered by the partition
-mechanism and rests on genericity directly. G2 holds for generic
-\(\hat{H}_{\text{eff}}\); it can fail only on a measure-zero set, and we
-are not aware of a structural feature of the substratum that forces such
-failure systematically. (In particular, single-cycle hidden dynamics
-does not: although the unitary cycle operator has equally-spaced phases
-on the unit circle, the Hermitian effective generator
-\(\hat{H}_{\text{eff}}\) has real eigenvalues that are not equally
-spaced, and retains non-degenerate gaps after the trace-out.) Condition
-(G4) has the standing of G2. The triangle identities are the only
-relations \(\omega_1 + \omega_2 = \omega_3\) among frequencies of three
-different pairs of levels that hold for every spectrum, so (G4) excludes
-only relations that are not forced, each a non-trivial linear equation
-on the levels; relations with four or more terms, including forced ones
-such as \(\omega_{kl} + \omega_{mn} = \omega_{kn} - \omega_{lm}\), are
-not restricted. (G4) therefore fails only on finitely many hyperplanes
-of the spectrum, is not delivered by the partition mechanism, and is not
+visible sector and commuting with the trace-out --- act as symmetries of
+\(\hat H_{\text{eff}}\). The partition does not lift the degeneracies
+they protect, and for those degeneracies (G1) remains a hypothesis of
+the phase-locking lemma.) Because the spatial symmetries of an
+observer-centered partition are factorization-breaking,
+\(\hat{H}_{\text{eff}}\) satisfies G1 (non-degenerate spectrum) with
+respect to the degeneracies those symmetries would protect, not by
+typicality in an abstract ensemble but because the partition acts as a
+symmetry-breaking mechanism. Condition G2 (non-degenerate energy gaps)
+is not symmetry-protected --- gap coincidences are a codimension-one
+condition rather than a group-theoretic one --- so it is not delivered
+by the partition mechanism and rests on genericity directly. G2 holds
+for generic \(\hat{H}_{\text{eff}}\), but whether it holds for the
+generator of a given substratum depends on the branch chosen for the
+continuous interpolation of \(U_\varphi\), which is additional structure
+(§3.2). A generator from a real logarithm forces failure: \(U_\varphi\)
+is a real permutation matrix, and such a generator \(\hat{H} = iA\) with
+\(A\) real antisymmetric, which exists exactly when \(\varphi\) is an
+even permutation and is the principal branch when \(\varphi\) has no
+cycle of even length, has a spectrum symmetric about zero; the symmetry
+passes to the dilated generator and to \(\hat{H}_{\text{eff}}\) under
+any real hidden prior, so G2 fails whenever \(\hat{H}_{\text{eff}}\) has
+three or more levels. Single-cycle hidden dynamics gives an instance: a
+cycle of length 9, read as three visible and three hidden values with
+the uniform hidden prior and the principal (here real) branch, gives
+\(\hat{H}_{\text{eff}}\) the equally spaced spectrum
+\(\{-\lambda, 0, \lambda\}\) with \(\lambda > 0\). A non-real branch can
+avoid this symmetry; no branch is derived here, so the lemma is a
+conditional result, applying to a substratum under an interpolation for
+which its conditions hold. Condition (G4) has the standing of G2; a
+generator from a real logarithm violates it when
+\(\hat{H}_{\text{eff}}\) has four or more levels. The triangle
+identities are the only relations \(\omega_1 + \omega_2 = \omega_3\)
+among frequencies of three different pairs of levels that hold for every
+spectrum, so (G4) excludes only relations that are not forced, each a
+non-trivial linear equation on the levels; relations with four or more
+terms, including forced ones such as
+\(\omega_{kl} + \omega_{mn} = \omega_{kn} - \omega_{lm}\), are not
+restricted. (G4) therefore fails only on finitely many hyperplanes of
+the spectrum, is not delivered by the partition mechanism, and is not
 derived from the substratum: it is a posited genericity hypothesis, and
 the lemma is conditional on it. It enters only the identification of
 level pairs.
@@ -2711,14 +2724,15 @@ dispersion relation. For a class of states \(K\subseteq S\), write
 from \(s\) only in the \(j\)th component have
 \((\varphi(s))_i\neq(\varphi(s'))_i\) (symmetrized as above); then
 \(G_\varphi=G_\varphi^S\), and \(G_\varphi^{\rm ref}\) denotes this
-graph for the reference vacuum/uniform state class. For a linear update
-(ledger item (vii), §4.5) the difference
+graph for the reference vacuum/uniform state class. Under A5, linearity
+of the update map (a named conditional assumption, stated as a
+hypothesis by the results that use it), the difference
 \((\varphi(s'))_i-(\varphi(s))_i\) depends only on \(s'-s\), so
 \(G_\varphi^K=G_\varphi\) for every non-empty \(K\); a graph that
-differs between state classes requires an update outside (vii). On a
-site set \(V\) of any cardinality the same induction holds when each
-output component is given as a function of the components in a finite
-reading set \(N_i\subseteq V\): with \(N^0(R)=R\) and
+differs between state classes requires a non-linear update. On a site
+set \(V\) of any cardinality the same induction holds when each output
+component is given as a function of the components in a finite reading
+set \(N_i\subseteq V\): with \(N^0(R)=R\) and
 \(N^{k+1}(R)=\bigcup_{x\in N^k(R)}N_x\), finite when \(R\) is, two
 states that agree on \(N^k(R)\) have \(k\)-step images that agree on
 \(R\) (induction on \(k\): \(N^{k+1}(R)=N^k(N^1(R))\), so agreement
@@ -2727,6 +2741,39 @@ there gives agreement of the \(k\)-step images on \(N^1(R)\), and the
 \(N^1(R)\)); and if every \(j\in N_i\) other than \(i\) is adjacent to
 \(i\) in a graph \(\Gamma\), every site of \(N^k(R)\) lies within
 \(\Gamma\)-distance \(k\) of \(R\), by the same induction.
+
+\emph{Remark (selection of the identification).} The product form above
+is an identification: a bijection \(\beta: S\to\prod_{i\in V}S_i\) of a
+given shape (the family \((S_i)_{i\in V}\), \(|V|\ge2\)), in whose
+coordinates the dynamics is \(\beta\varphi\beta^{-1}\) and from which
+\(G_\varphi\) is read. Let \(G_{\rm rel}\) be the group of bijections of
+\(\prod_{i\in V}S_i\) that apply a bijection within each factor and
+permute factors of equal size, and call \(\beta\) and \(\gamma\)
+equivalent when \(\gamma=g\beta\) with \(g\in G_{\rm rel}\); every
+\(g\in G_{\rm rel}\) makes each output component a function of exactly
+one input component. Let \(\mu\) be a law on \(S\) with
+\(\varphi_*\mu=\mu\), and let \(\mathcal C\) be a criterion on
+identifications whose value at \(\beta\) depends only on the shape, on
+\(\beta\varphi\beta^{-1}\) and on \(\beta_*\mu\). Then
+\(\mathcal C(\beta\varphi)=\mathcal C(\beta)\), since
+\((\beta\varphi)\varphi(\beta\varphi)^{-1}=\beta\varphi\beta^{-1}\) and
+\((\beta\varphi)_*\mu=\beta_*\varphi_*\mu=\beta_*\mu\). Since
+\(\beta\varphi=(\beta\varphi\beta^{-1})\beta\), \(\beta\varphi\) is
+equivalent to \(\beta\) exactly when
+\(\beta\varphi\beta^{-1}\in G_{\rm rel}\), which fails whenever
+\(\varphi\) couples two sites in \(\beta\), that is, whenever some
+component of \(\beta\varphi\beta^{-1}\) depends on two distinct
+components. Any selection made from the values of \(\mathcal C\) (its
+minimizers, or the identifications meeting a threshold) therefore
+contains, with each identification in which \(\varphi\) couples two
+sites, an inequivalent one, and no such criterion singles out, up to
+this equivalence, an identification in which \(\varphi\) couples sites.
+The statement is confined to this class of criteria and this
+equivalence: equivalence up to \(G_{\rm rel}\) and powers of
+\(\varphi\), laws that \(\varphi\) does not leave invariant, a partition
+given by an observer, a class of identifications not closed under
+composition with \(\varphi\), and other selection data lie outside it,
+and whether any of them selects the identification is open.
 
 The causal-cone statement is pointwise in the pre-setting microstate. It
 must be distinguished from \textbf{operational setting screening}. In a
@@ -2879,11 +2926,10 @@ its mod-\(q\) area-law proof is explicitly for uniform initial
 conditions. A measurement-independent Bell completion may therefore use
 preparation-indexed nonlocal edges while leaving the reference
 uniform/vacuum graph local; such edges are dependences present at some
-states and absent at others, so the update of this branch lies outside
-ledger item (vii) (§4.5). What remains to be proved for this branch is
-the part of H-Bell that this analysis bears on: that the prepared graph
-family supplies the required response dependence while preserving
-operational no-signaling.
+states and absent at others, so the update of this branch is not linear.
+What remains to be proved for this branch is the part of H-Bell that
+this analysis bears on: that the prepared graph family supplies the
+required response dependence while preserving operational no-signaling.
 
 \textbf{(b) Ontic measurement dependence --- recorded, not adopted.} If
 instead the pre-setting ensemble is allowed to depend on the settings,
@@ -5338,8 +5384,7 @@ and a boundary-entropy bound on the boundary layer \(\mathcal{C}_B\)
 would rest on the holographic input that this layer excludes. In the
 reconstruction direction it is \emph{constructed} rather than assumed
 (§3.2's dilation supplies a finite hidden space). Holographic entropy
-bounds {[}2{]} are compatible with finite representatives and are not
-premises of them.
+bounds {[}2{]} are not premises of finite representatives.
 
 \hypertarget{relation-to-prior-work}{%
 \subsubsection{4.4 Relation to Prior
@@ -5587,83 +5632,103 @@ compatible with the observer's records'') on a finite representative ---
 a standard but substantive epistemic postulate, not derived; (v) the
 hidden-sector mixing hypothesis (ETH-motivated) conditioning the
 slow-bath form of the C2-necessity direction, for a system class
-(emergent descriptions of linear-mod-\(q\) automata) on which the
-standard ETH evidence base is silent, and whose exact linear rule
-conserves a quadratic invariant for every symmetric
-translation-invariant coupling and, at prime \(q\) not dividing the
-lattice size, for \(d\ge2\) splits its largest energy shell into
-exponentially many cycles {[}SM §4.2{]}, so that numerical motivation
-comes from the rounded candidate of {[}SM §4.2{]}, which behaves
-chaotically at the sizes measured, while whether the realized hidden
-sector satisfies the mixing hypothesis remains open --- this is the same
-open dynamical question as the typicality selection in (iv), one
-conditional wearing two hats; (vi) spatial isotropy, entering as
-empirical input E4 of the reconstruction; (vii) linearity of the
-substratum update (A5), a further restriction beyond the affine
-condition. The affine step uses base-point-independent first
-differences, which telescope to a constant plus an additive map; and,
-for the spatial results --- the causal cone and Bell ceiling of §3.3,
-the observer selection of §4.6 and the companion reconstruction --- the
+(emergent descriptions of mod-\(q\) automata) on which the standard ETH
+evidence base is silent, and whose exact linear rule conserves a
+quadratic invariant for every symmetric translation-invariant coupling
+and, at prime \(q\) not dividing the lattice size, for \(d\ge2\) splits
+its largest energy shell into exponentially many cycles {[}SM §4.2{]},
+so that numerical motivation comes from the rounded candidate of {[}SM
+§4.2{]}, which behaves chaotically at the sizes measured, while whether
+the realized hidden sector satisfies the mixing hypothesis remains open
+--- this is the same open dynamical question as the typicality selection
+in (iv), one conditional wearing two hats; (vi) spatial isotropy,
+entering as empirical input E4 of the reconstruction; and, for the
+spatial results --- the causal cone and Bell ceiling of §3.3, the
+observer selection of §4.6 and the companion reconstruction --- the
 spatial constitution, which the characterization theorem of §3.4 does
 not use: (viii) site factorization --- the configuration space is
 identified with a product of local configuration spaces over a set of
 sites; given that identification the dynamics determines its coupling
-graph, the dynamics alone has not been shown to select the
-identification, and the coupling graph, its causal cone and the regions
-of §3.3 and §4.6 are read relative to it; (ix) bounded coupling degree
-(A3), as one degree bound across the family of finite representatives
---- at a single finite lattice the bound holds automatically, so the
-item has content only in family form, where it gives the cone of §3.3
-bounded growth and is used by §4.6; (x) the nearest-neighbour range ---
-on the reference vacuum/uniform state class the coupling graph
-\(G_\varphi^{\rm ref}\) of §3.3 is the simple-cubic graph --- on which
-the form of the wave rule, its dispersion and the six-link carrier of
-the companion construction rest, and which the cone of §3.3 does not
-require; (xi) center independence (A4), in two clauses: the update
-commutes with lattice translations up to gauge, and the update at a site
-contains no explicit copy of that site's present value; (xii) background
-independence (A6), covariance of the dynamics under site-dependent
-internal-index transformations with the link coupling transformed
-alongside, which in the form formalized imposes no restriction on the
-rule and fixes the interface through which the gauge symmetry is read
-locally; and, for the continuous path of \(*\)-automorphisms from the
-identity to the update in §3.2 and §3.4, (xiii) the second-order form of
-the update, a posit of the selected lattice model, not derived and not
-an axiom of OI: each site of (viii) carries a previous and a current
-value in a finite abelian group, and one step is
-\(x(t+1) = F(x(t)) - x(t-1)\), in phase-space form
-\((x(t-1), x(t)) \mapsto (x(t), F(x(t)) - x(t-1))\), with each \(F_i\)
-reading the current values at finitely many sites and each site read by
-finitely many \(F_i\) (kernel: \texttt{ruleDynamics} in
-\texttt{OIBridge/SecondOrderDrive.lean}), the update displayed in §3.2
-being its instance with \(q = 2\) and \(F\) the nearest-neighbour sum;
-and, for the Bell analysis of §3.3, (xiv) measurement independence,
+graph, and the coupling graph, its causal cone and the regions of §3.3
+and §4.6 are read relative to it, while no criterion depending only on
+the identification's shape, the coordinate form of the dynamics and the
+pushforward of a \(\varphi\)-invariant law singles out, up to
+relabelling within factors and permutation of factors, an identification
+in which the dynamics couples two sites (§3.3, Remark (selection of the
+identification)), and selection by other data, within a restricted class
+of identifications or up to a coarser equivalence, is open; (ix) bounded
+coupling degree (A3), as one degree bound across the family of finite
+representatives --- at a single finite lattice the bound holds
+automatically, so the item has content only in family form, where it
+gives the cone of §3.3 bounded growth and is used by §4.6; (x) the
+nearest-neighbour range --- on the reference vacuum/uniform state class
+the coupling graph \(G_\varphi^{\rm ref}\) of §3.3 is the simple-cubic
+graph --- on which the form of the wave rule, its dispersion and the
+six-link carrier of the companion construction rest, and which the cone
+of §3.3 does not require; (xi) center independence (A4), in two clauses:
+the update commutes with lattice translations up to gauge, and the
+update at a site contains no explicit copy of that site's present value;
+(xii) background independence (A6), covariance of the dynamics under
+site-dependent internal-index transformations with the link coupling
+transformed alongside, which, in the form formalized (additive link
+couplings), imposes no restriction on such a rule and fixes the
+interface through which the gauge symmetry is read locally; and, for the
+continuous path of \(*\)-automorphisms from the identity to the update
+in §3.2 and §3.4, (xiii) the second-order form of the update, a posit of
+the selected lattice model, not derived and not an axiom of OI: each
+site of (viii) carries a previous and a current value in a finite
+abelian group, and one step is \(x(t+1) = F(x(t)) - x(t-1)\), in
+phase-space form \((x(t-1), x(t)) \mapsto (x(t), F(x(t)) - x(t-1))\),
+with each \(F_i\) reading the current values at finitely many sites and
+each site read by finitely many \(F_i\) (kernel: \texttt{ruleDynamics}
+in \texttt{OIBridge/SecondOrderDrive.lean}), the update displayed in
+§3.2 being its instance with \(q = 2\) and \(F\) the nearest-neighbour
+sum; and, for the Bell analysis of §3.3, (xiv) measurement independence,
 \(p(\Omega\mid a,b)=p(\Omega)\) --- the response-relevant pre-setting
 variable \(\Omega\) is uncorrelated with the setting generators' outputs
---- a posit about the initial condition, not derived. Thirteen items, of
-unequal weight, and not thirteen independent physical assumptions:
-(viii) is foundational and (ix)--(xi) and (xiii) are stated relative to
-it; (x) implies the bound of (ix) for \(G_\varphi^{\rm ref}\), and with
-(vii) for \(G_\varphi\); the second clause of (xi) depends on the
-identification of (viii) as well as on the rule; (xii) restricts no
-rule; and (xiv) enters only the Bell analysis of §3.3. Part I of the
-companion methodology paper gives the complementary view: an eight-rung
-analysis of observational structure. The perspectival reading gives the
-proper-part locus. A successor map uses successive moments and a
-persisting locus, and preservation of registered distinctions implies
-injectivity on states with different registered content. The analysis
-takes per-moment finiteness of the visible configuration space from the
-finite-capacity clause of the Definition, and isolates recurrence (Axiom
-2) as the one rung requiring a further axiom; items (iv)--(xiv) lie
-outside the layer it treats. The two accounts describe one structure ---
-the rung analysis counts what is \emph{recovered}, this ledger counts
-what is \emph{assumed} --- and agree on the substance, including that
-the injectivity recovery closes its hidden-sector margin on a finite
-representative with an empirical input and that visible finiteness is
-stipulated per moment rather than derived. The two-axiom statement
-remains correct about what is \emph{primitive}; this ledger states what
-is \emph{assumed}, and the framework's claims are conditional on the
-full list.
+--- a posit about the initial condition, not derived; and, as
+foundational inputs beside the two axioms, (xv) the finite-capacity
+clause of the Definition (§1.2), the observer having finitely many
+distinguishable internal states --- stipulated, not derived from Axioms
+1--2 (§4.3); its physical motivation is the finite resolution of
+physical observers, which bounds each occurrence but does not by itself
+give the uniform bound used; it is the input from which Lemma 1 gives a
+finite visible configuration space, and through Lemma 1 it is consumed
+throughout §2--§3 --- and (xvi) composition, the update over \(t\) ticks
+followed by \(s\) ticks being the update over \(t+s\), so that the
+evolution is the iterate \(\varphi^t\) of one map (§1.2) --- not implied
+by Axiom 2, which leaves the law at successive moments open; its
+physical motivation is the time-translation invariance of the law; it
+excludes no finite-horizon law on a finite visible alphabet, each being
+the visible marginal of one fixed map carrying a clock and a trajectory
+record in the hidden sector (§3.4), and it is consumed by results stated
+for a given carrier's map, among them the recurrence theorems (§2.3),
+Lemma 3's invariant measure, the channel family and its
+CP-indivisibility (§3.2), the causal cone (§3.3), class (D) of §3.4, and
+§4.6. Fourteen items, of unequal weight, and not fourteen independent
+physical assumptions: (viii) is foundational and (ix)--(xi) and (xiii)
+are stated relative to it; (x) implies the bound of (ix) for
+\(G_\varphi^{\rm ref}\), and, under A5, for \(G_\varphi\); the second
+clause of (xi) depends on the identification of (viii) as well as on the
+rule; (xii) restricts no rule; and (xiv) enters only the Bell analysis
+of §3.3. Part I of the companion methodology paper gives the
+complementary view: an eight-rung analysis of observational structure.
+The perspectival reading gives the proper-part locus. A successor map
+uses successive moments and a persisting locus, and preservation of
+registered distinctions implies injectivity on states with different
+registered content. The analysis takes per-moment finiteness of the
+visible configuration space from the finite-capacity clause of the
+Definition, item (xv), and iteration of one map from composition, item
+(xvi), and isolates recurrence (Axiom 2) as the one rung requiring a
+further axiom; items (iv)--(xiv) lie outside the layer it treats. The
+two accounts describe one structure --- the rung analysis counts what is
+\emph{recovered}, this ledger counts what is \emph{assumed} --- and
+agree on the substance, including that the injectivity recovery closes
+its hidden-sector margin on a finite representative with an empirical
+input and that visible finiteness is stipulated per moment rather than
+derived. The two-axiom statement remains correct about what is
+\emph{primitive}; this ledger states what is \emph{assumed}, and the
+framework's claims are conditional on the full list.
 
 \textbf{Status ledger (theorems and conditions).} The table transcribes
 the standing status of each load-bearing claim of this paper's
@@ -6324,4 +6389,4 @@ of probabilities, probability on trajectories, and the
 stochastic-quantum correspondence,'' arXiv:2602.23491v1 (2026).
 
 \end{document}
-% source-sha256: 9c2c1d3567ab52d21dac58525825669763760d34ea69001e64f3af71a1b72c02
+% source-sha256: 278074ebb4db3c6095b87a2ddaabb4b4bc785c904042cf3009b674fbe19e2307

@@ -86,7 +86,7 @@ re-proved.
 representative rule, one stencil, one class of coarse variables, and one candidate conserved field;
 round H-B's construction question is untouched and alive. **Nothing here is a continuum
 statement**: no limit is taken and no PDE is asserted or denied. **Nothing here changes the substratum conditions**;
-A5 is consumed as proved. **Nothing here bears on the OI → QM chain, on Track B, on Bell, or on
+`A5` is proved for the wave substratum, a linear update, and consumed as proved. **Nothing here bears on the OI → QM chain, on Track B, on Bell, or on
 gravity.** The `q`-gauge principle is consumed as the manuscripts state it, not tested. No
 manuscript is edited.
 -/

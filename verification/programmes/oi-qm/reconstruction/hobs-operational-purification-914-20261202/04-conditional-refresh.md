@@ -1,0 +1,29 @@
+# 4. Conditional refresh and probability selection
+
+**Goal link (§A.47).** Advance OI–QM reconstruction under #914 by testing whether one native source can supply the conditional refresh that reproduces the declared two-slot Pauli \(Z/X\) records. The reviewed circuit takes supplied biased preparations and a refresh bit. Its first read preserves the selected bit and swaps the refresh into the other carrier coordinate. The crossed read returns that bit. [#1721 quantum-fragment report][fragment]
+
+## First paper test
+
+Screen one two-port donor at the refresh input to the first swap. A single retained load occupies either of two exchange-related ports and the swap uses the port index as its bit. Port exchange is motivated by the symmetry of a donor with identical paths and supplies a testable control even for a different readout task. Require a single pinned update and independently motivated preparation history for the donor, carrier, blank record and controller. Trace the ready condition, release, timing, coupling, disengagement and outgoing records through that update. Account for each finite load and any renewal or external intervention. The symmetric donor is a candidate at the model level. [#1721 preparation boundary][fragment] · [Earlier #1059 donor screen][donor]
+
+For each of the four preparation labels, first request and occupied successful prefix at which the common policy can choose a crossed read, define the conditional donor ensemble \(\nu_h\). Include the complete first record, admitted controls and any earlier attempt or side record the policy can use. Test whether the native port exchange induces an involution \(T\) that fixes these givens, preserves the conditional preparation law and changes \(R\) to \(1-R\). This would give \(\Pr(R=1\mid h)=1/2\) on each such branch. The law-preservation justification must come from the preparation independently of observed fairness. Exchange symmetry of the update alone leaves asymmetric loads and history-dependent preparations possible.
+
+Compare matched port relabelling, a deliberately unequal load, and fresh versus retained donor state. Include a pooled-fair but conditionally biased control. Check whether side records or the controller distinguish port orientation before the crossed read. Pin the declared deadline and include failed preparation, missed coupling and unreadable outcomes in the full attempt record. Stop source assessment at the first independently unsupported link. A verified pairing under a stipulated law would establish a conditional result. A second attempt with the same resource rule tests renewal only if the preparation and timing for reuse qualify. [Pooled and retained-correlation controls][fragment]
+
+## Proposed robustness check
+
+Use \(\frac12 d_{\rm TV}(\nu_h,T_*\nu_h)\) to bound refresh-bit bias when port exchange flips the bit. To extend this to full records, verify that delivery realizes \(R\) and that the models have the same joint continuation kernel given the complete prefix, chosen action and delivered bit. Compare side fields, timing and failure or unreadability records jointly. Account for absent or incorrect delivery, including the probability and joint record of the no-delivery branch, and charge any conditional-kernel discrepancy separately in total variation. As a control, a fair \(R\) with \(W=R\) in one model and \(W=1-R\) in the other has equal bit and side-field marginals and joint total variation one.
+
+Match the complete first-prefix law and non-crossed conditional responses or budget their total-variation deviations. With common policy inputs and any correlated controller state accounted for, weight crossed-branch bounds by their prefix and action probabilities, including adaptive stopping. For optional reuse, check the same conditional budgets at equal complete prior histories and compose the per-attempt bounds by sequential coupling through those histories. [Continuation result][continuation]
+
+## Evidence and stopping point
+
+Pollock et al., Eq. (2) and Appendix A, assessed in full text. Differing future conditional states after the same re-preparation witness memory. The converse uses a spanning control set and linearity of the quantum process tensor. An environment can carry dependence across a reset. OI has the scoped conditional record-law calculation and retained-correlation control. Applying the comparison to a native reset or donor requires physical evidence for those operations and the preparation law. [Pollock et al. 2018][pollock] · [#1721 result][fragment]
+
+BORN-SEL's accepted nonlinear comparison changes dependence on the input law in its stated setting and leaves physical law selection open. The later donor screen stopped at preload preparation. Reuse those distinctions between invariance, conditioning and actual production of a law. Deliver a source ledger and one scoped verdict, with independently sourced conditional fairness, a conditional law and its falsifier, a pairing obstruction, or the first unsupported link. Stop after this one donor and the bounded reuse check. [BORN-SEL independent review][born] · [#1059 source stop][donor]
+
+[fragment]: https://github.com/amaybaum/incompleteness/blob/85b1cc8de64335e1c81209e92c3b5869b8c9414e/verification/programmes/oi-qm/reconstruction/hobs-quantum-structure-914-20261202/1-QUANTUM.md
+[continuation]: https://github.com/amaybaum/incompleteness/blob/2626fc622aac7079ec09d0aa121968767dc81bb6/verification/programmes/oi-qm/reconstruction/hobs-operational-sufficiency-914-20261202/1-PREDICTIVE.md#L9-L26
+[donor]: https://github.com/amaybaum/incompleteness/blob/2626fc622aac7079ec09d0aa121968767dc81bb6/verification/programmes/oi-qm/born/physical-law-selection-1059-20261201/RESULT.md
+[born]: https://github.com/amaybaum/incompleteness/blob/2626fc622aac7079ec09d0aa121968767dc81bb6/verification/programmes/oi-qm/born/bs-nl-1059-20261201/BS-PAPER-RESULT-REVIEW.md
+[pollock]: https://arxiv.org/pdf/1801.09811
