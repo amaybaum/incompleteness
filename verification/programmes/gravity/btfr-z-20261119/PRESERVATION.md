@@ -9,8 +9,8 @@ the correctness axis (§A.23): a preregistered confrontation of the conditional 
 $a_0(z)=cH(z)/6$ of `papers/GR.md` §7.3 with published baryonic Tully–Fisher data at
 $z\approx0.9$–$2.3$. Its outcome is unfavourable to that extension under the preregistered rule.
 The files below are copied byte for byte from the reviewed head, at the paths they have there. The
-four input data files under `data/` are not in this package: whether they land is an owner decision
-(below). The owner directed preparation of this preservation in a consolidated package (#914
+four input data files under `data/` are not in this package, by owner decision, until their
+redistribution licences are confirmed (below). The owner directed preparation of this preservation in a consolidated package (#914
 c.7434025368).
 
 **Goal link (§A.47).** As stated in RESULT: "decides whether a₀(z) = cH(z)/6 survives the published
@@ -80,50 +80,53 @@ Not in this package (all committed at `7b518140`; SHA-256 values as PREREG §3 r
 | Claim or obligation | Current evidence | Accountable issue | Evidence that would close the gap |
 | --- | --- | --- | --- |
 | Preregistered T2 verdict, U2 outcome, sensitivity and power | Deterministic computation reproduced by the reviewer; model review only; one sample (KMOS³D); inferred masses. | [#873][issue] | Replication on an independent high-z sample; the reproduction re-run from `main` (needs the data, below). |
-| Preregistration order (PREREG pushed before any statistic was computed) | Commit order `7b518140` → `9b1d609f` → `98a264fe`, checked by the reviewer; computation before the push cannot be excluded by Git. | [#873][issue] | Landing the source commits on `main` (option A below). |
-| Reproduction from `main` | Without the data, the recipe needs the four files re-fetched from the PREREG §3 sources; the script refuses to run unless they match the recorded hashes (file hash for the two SPARC files, hash of the non-`#` lines for the two VizieR tables). | [#873][issue] | Option A below, or a successful re-fetch. |
+| Preregistration order (PREREG pushed before any statistic was computed) | Historical evidence off `main`, under a recorded owner exception: commit order `7b518140` → `9b1d609f` → `98a264fe`, checked by the reviewer; computation before the push cannot be excluded by Git. | [#873][issue] | Landing the source commits on `main` once the data licences are confirmed. |
+| Reproduction from `main` | The scripts, recorded hashes and expected outputs are on `main`; the four input files are not. The recipe needs them fetched from the sources below; the script refuses to run unless they match the recorded hashes (file hash for the two SPARC files, hash of the non-`#` lines for the two VizieR tables). | [#873][issue] | Confirmed redistribution licences and the data landed, or a successful re-fetch. |
 | Reviewer independence | Owner question stated in both reviews. | [#873][issue] | An owner decision. |
 | Manuscript consequences (`papers/GR.md` §7.3 "not yet statistically quantified" at the reviewed pin; status-surface findings RESULT lists) | Not acted on; no manuscript is changed. | [#873][issue] | Separate correction decisions (§A.25, §A.27). |
 
-## Owner decision: the input data
+## The input data
 
-No licence or redistribution statement for the data appears in the pull request, PREREG or RESULT.
-The two VizieR tables carry the header line `#INFO rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html`
-pointing to the data centre's licence page, whose terms were not read here. The two SPARC files carry
-no rights statement. No SPARC or VizieR data file is on `main`.
+The owner chose to keep the four data files out of this package until their redistribution licences
+are confirmed, and approved an exception for the preregistration-order evidence ([#914
+c.7434352829][own2], 2026-12-05T07:44:02Z; licence check under [#914 c.7434273917][own1]). No SPARC or
+VizieR data file is on `main`. The exact analysed bytes are identified by the blob ids and SHA-256
+values in the table above, at the reviewed head `98a264fe` (branch `research/btfr-z-20261119`,
+retained); a retained branch is provenance, not retention on `main` (§A.42 items 2 and 8).
 
-- **Option A, land with the data.** Merge #1429's head `98a264fe` (or that head into this package)
-  instead of copying, so that the four data files land and `7b518140`, `9b1d609f` and `98a264fe`
-  become reachable from `main`. The recipe then runs from `main` alone, and the preregistration-order
-  claim rests on commits reachable from `main`. This needs the redistribution terms of SPARC and of
-  the VizieR tables to be established first. The copied files are identical to those on the head, so
-  the merge adds only `data/`.
-- **Option B, land without the data.** Land the eight files above as copied. Reproduction depends
-  on the external sources still serving files that match the recorded hashes. The
-  preregistration-order claim then rests on commits not reachable from `main` (support off `main`,
-  below); that gap lands only by a recorded owner decision naming it (§A.42 item 8), or the claim is
-  not presented as preregistered evidence from `main`.
+| File | Source address (PREREG §3, fetched 2026-11-19) | Attribution | Redistribution terms found |
+| --- | --- | --- | --- |
+| data/SPARC_Lelli2016c.mrt | `https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt` | Lelli, McGaugh & Schombert 2016, AJ 152, 157 (the SPARC site asks for this citation) | None stated on the SPARC site. |
+| data/Rotmod_LTG.zip | `https://astroweb.case.edu/SPARC/Rotmod_LTG.zip` | As above | None stated on the SPARC site. |
+| data/lelli2016_btfr_fig2.tsv | VizieR J/ApJ/816/L14/figure2 via `vizier.cfa.harvard.edu` (full request URL in the file header); doi:10.26093/cds/vizier.18169014 | Lelli, McGaugh & Schombert 2016, ApJL 816, L14; "CDS/VizieR" and the DOI, as the CDS terms of use require | The file names the general VizieR licence page as its licence URI. The CDS terms of use distribute public datasets under an open licence (Etalab Open Licence, ODbL or CC-BY) and show any dataset-specific licence on the dataset page; that page could not be read during a CDS service incident. |
+| data/ubler2017_table3.tsv | VizieR J/ApJ/842/121/table3 via `vizier.cfa.harvard.edu` (full request URL in the file header); doi:10.26093/cds/vizier.18420121 | Übler et al. 2017, ApJ 842, 121; "CDS/VizieR" and the DOI | As for the previous row. |
 
-Under either option the exact input bytes stay identified: the table above gives each file's blob id
-at the reviewed head `98a264fe` and its SHA-256, and the head's branch is retained. A retained branch
-is provenance, not retention on `main` (§A.42 items 2 and 8), so under option B a reproduction from
-`main` rests on the published sources serving bytes that match those digests; a source that changes
-its files leaves the recorded result unreproducible from `main` until the data are recovered.
+**Evidence verifiable from `main`.** The preregistration text, both amendments, the scripts, the
+recorded input hashes, `results.json` and RESULT, each byte-identical to the reviewed head; the
+recipe and its expected outputs; and the published sources, identified by address, DOI and SHA-256.
+A reproduction from `main` needs the four input files fetched from those sources; a source that
+changes its files leaves the recorded result unreproducible from `main` until matching bytes are
+recovered.
+
+**Historical evidence off `main`.** The claim that the preregistration was pushed before any statistic
+was computed rests on the order of commits `7b518140`, `9b1d609f` and `98a264fe`, which are not
+reachable from `main`. It lands under the owner's exception for that claim alone (§A.42 item 8). The
+scientific findings of the record are unchanged by this limitation.
 
 ## Dependency trace (§A.42 item 8)
 
 | Reference | Claim it accompanies | Landing classification |
 | --- | --- | --- |
-| PREREG at `7b518140`; analysis at `9b1d609f`; amendment 2 at `98a264fe` | Preregistration order: "pushed before any statistic was computed from the data" | Under option B, support off `main`: a gap, since the claim uses the commits' order and copying their files does not make them reachable. Under option A, support on `main`. |
-| PREREG §3 sources (VizieR J/ApJ/816/L14/figure2, J/ApJ/842/121/table3; SPARC `SPARC_Lelli2016c.mrt`, `Rotmod_LTG.zip`) | All computed values | External published support, identified by SHA-256; under option A, also on `main`. |
+| PREREG at `7b518140`; analysis at `9b1d609f`; amendment 2 at `98a264fe` | Preregistration order: "pushed before any statistic was computed from the data" | Support off `main`, landed under the owner's exception for this claim alone ([#914 c.7434352829][own2]); copying the files does not make the commits reachable. |
+| PREREG §3 sources (VizieR J/ApJ/816/L14/figure2, J/ApJ/842/121/table3; SPARC `SPARC_Lelli2016c.mrt`, `Rotmod_LTG.zip`) | All computed values | External published support, identified by address, DOI and SHA-256 (table above). |
 | `papers/GR.md` at `b023b92d` (§7.3, lines 56, 510–516, 547) | The prediction tested and its status | Support on `main` at the pinned commit, an ancestor of `main`. |
 | G3-HOM draft on PR #1430 at `46056261` (`gravity/drafts/g3-hom-20261119/RESULT.md`) | Amendment 1 trigger and the post hoc readings | Support on `main`: `46056261` is an ancestor of `main`. |
 | G3-SCOPE U2, #873 c.7022640763 | The planning statistic and PREREG's departure from it | Support carried by this merge: amendment 2 quotes the U2 rule, and the U2 outcome is computed from that stated definition. The comment itself is provenance. |
 | #1169 c.7023834853 (authority); #1429 c.7025329707 and c.7025938650 (reviews) | Authority; review record | Provenance. |
 | `book/ch09-universality.md`, `book/ch07-gravity.md` and the FULL mirror, at their RESULT line numbers | Routed status findings | Provenance; no result of the record uses them. |
 
-Under option A no claim rests on support off `main`. Under option B the preregistration-order claim
-does, as stated.
+Apart from the preregistration-order claim, landed under the owner's exception, no claim rests on
+support off `main`.
 
 ## Owner decisions
 
@@ -135,8 +138,15 @@ c.7434025368 (2026-12-05T07:17:33Z); quoted in part:
 >
 > - Scientific preservation: #1410, #1380, #1392, #1274, #1316 and #1429.
 
-Open for the owner: option A or B for the data; whether the reviews meet the independence standard;
-and, separately, any manuscript correction the result bears on.
+Input data and exception: owner `amaybaum`, recorded at [#914 c.7434352829][own2]
+(2026-12-05T07:44:02Z); quoted in part:
+
+> Keep all four experimental data files out of the preservation package until their redistribution licences can be confirmed.
+>
+> Approve a narrowly scoped preservation exception for #1429's historical preregistration-order evidence remaining off main.
+
+Open for the owner: whether the reviews meet the independence standard; and, separately, any
+manuscript correction the result bears on.
 
 Landing this record adopts no premise. The merge needs a separate recorded owner decision, recorded
 on the guiding pull request when given (§A.46 item 8).
@@ -145,3 +155,5 @@ on the guiding pull request when given (§A.46 item 8).
 [pr]: https://github.com/amaybaum/incompleteness/pull/1429
 [rev1]: https://github.com/amaybaum/incompleteness/pull/1429#issuecomment-7025329707
 [rev2]: https://github.com/amaybaum/incompleteness/pull/1429#issuecomment-7025938650
+[own1]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434273917
+[own2]: https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7434352829
