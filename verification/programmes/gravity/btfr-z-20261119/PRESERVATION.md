@@ -104,6 +104,12 @@ no rights statement. No SPARC or VizieR data file is on `main`.
   below); that gap lands only by a recorded owner decision naming it (§A.42 item 8), or the claim is
   not presented as preregistered evidence from `main`.
 
+Under either option the exact input bytes stay identified: the table above gives each file's blob id
+at the reviewed head `98a264fe` and its SHA-256, and the head's branch is retained. A retained branch
+is provenance, not retention on `main` (§A.42 items 2 and 8), so under option B a reproduction from
+`main` rests on the published sources serving bytes that match those digests; a source that changes
+its files leaves the recorded result unreproducible from `main` until the data are recovered.
+
 ## Dependency trace (§A.42 item 8)
 
 | Reference | Claim it accompanies | Landing classification |
