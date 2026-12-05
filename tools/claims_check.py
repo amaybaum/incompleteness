@@ -101,6 +101,18 @@ OI_CLAIMS = [
 # match of the rule in the same file or paragraph, is still checked. Paths are
 # relative to --root, with '/' separators.
 EXEMPTIONS = [
+    ("verification/programmes/oi-qm/reconstruction/bsm2-1059-20261130/REPORT.md",
+     "state-independent displacement (core)",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "BSM-2 record; describes the additive displacement of the E-int-S "
+     "complement noise, not GR's T_Q (owner decision #914 comment "
+     "7432960777, item 2)"),
+    ("verification/programmes/oi-qm/reconstruction/bsm2-1059-20261130/REPORT.md",
+     "IND-UNLINKED: state-independent (core)",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "BSM-2 record; describes the displacement of the E-int-H hidden-sector "
+     "noise in the same table, not GR's T_Q (owner decision #914 comment "
+     "7432960777, item 2)"),
     ("verification/programmes/oi-qm/reconstruction/drafts/tune-1-20261111/"
      "TUNE-1-STEP2-AMENDMENT-1.md",
      "unamended Q3 (state-independent gate records of the model `\U0001D514`)",
