@@ -1,0 +1,59 @@
+infinity-assertion scan (new and new_step2): 0 hits
+register scan (added text, §A.32/§A.33, history phrases): 0 hits; new capitals (3+ letters): 0
+identifier rule (new and new_step2): 0 findings
+preservation check (required content in every replacement variant): 0 findings
+mirror parity (every chapter edit byte-identical to its FULL mirror): 0 findings
+Lean docstring-only check (edited file equals the original outside comments): 0 findings
+sitemap cross-check: 191 ptr sites in the map, 170 with an edit; 51 findings
+  MAP D007: declared site papers/Main.md:586 is not a ptr site of the map
+  MAP D008: declared site papers/Main.md:594 is not a ptr site of the map
+  MAP D009: declared site papers/Main.md:646 is not a ptr site of the map
+  MAP D010: declared site papers/Main.md:708 is not a ptr site of the map
+  MAP D011: declared site papers/Main.md:708 is not a ptr site of the map
+  MAP D012: declared site papers/Main.md:726 is not a ptr site of the map
+  MAP D174: declared site book/ch09-universality.md:182 is not a ptr site of the map
+  MAP D175: mirror line book/The-Incompleteness-of-Observation-FULL.md:2597 is not a ptr site of the map
+  MAP D176: declared site book/ch09-universality.md:188 is not a ptr site of the map
+  MAP D177: mirror line book/The-Incompleteness-of-Observation-FULL.md:2603 is not a ptr site of the map
+  MAP D178: declared site book/ch09-universality.md:192 is not a ptr site of the map
+  MAP D179: mirror line book/The-Incompleteness-of-Observation-FULL.md:2607 is not a ptr site of the map
+  MAP D180: declared site book/ch09-universality.md:192 is not a ptr site of the map
+  MAP D183: mirror line book/The-Incompleteness-of-Observation-FULL.md:5196 is not a ptr site of the map
+  MAP D191: mirror line book/The-Incompleteness-of-Observation-FULL.md:5430 is not a ptr site of the map
+  MAP D193: mirror line book/The-Incompleteness-of-Observation-FULL.md:6171 is not a ptr site of the map
+  MAP D195: mirror line book/The-Incompleteness-of-Observation-FULL.md:6251 is not a ptr site of the map
+  MAP D199: mirror line book/The-Incompleteness-of-Observation-FULL.md:6257 is not a ptr site of the map
+  MAP D209: mirror line book/The-Incompleteness-of-Observation-FULL.md:6265 is not a ptr site of the map
+  MAP D211: mirror line book/The-Incompleteness-of-Observation-FULL.md:6267 is not a ptr site of the map
+  MAP D219: mirror line book/The-Incompleteness-of-Observation-FULL.md:6291 is not a ptr site of the map
+  MAP D223: mirror line book/The-Incompleteness-of-Observation-FULL.md:6628 is not a ptr site of the map
+  MAP D224: declared site papers/Main.md:732 is not a ptr site of the map
+  MAP D225: declared site papers/Main.md:732 is not a ptr site of the map
+  MAP D226: declared site papers/Main.md:732 is not a ptr site of the map
+  MAP D227: declared site papers/Main.md:732 is not a ptr site of the map
+  MAP D228: declared site papers/Main.md:732 is not a ptr site of the map
+  MAP D253: declared site papers/Main.md:732 is not a ptr site of the map
+  MAP D236: mirror line book/The-Incompleteness-of-Observation-FULL.md:6502 is not a ptr site of the map
+  MAP D359: declared site book/ch09-universality.md:192 is not a ptr site of the map
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:2599 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:2605 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:2609 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:5198 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:5288 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:5432 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:6173 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:6255 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:6273 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:6293 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:6506 has no edit
+  MAP ptr site book/The-Incompleteness-of-Observation-FULL.md:6630 has no edit
+  MAP ptr site book/ch09-universality.md:184 has no edit
+  MAP ptr site book/ch09-universality.md:190 has no edit
+  MAP ptr site book/ch09-universality.md:194 has no edit
+  MAP ptr site book/ch19-open-problems.md:212 has no edit
+  MAP ptr site papers/Main.md:598 has no edit
+  MAP ptr site papers/Main.md:650 has no edit
+  MAP ptr site papers/Main.md:712 has no edit
+  MAP ptr site papers/Main.md:730 has no edit
+  MAP ptr site papers/Main.md:736 has no edit
+RESULT FAIL
