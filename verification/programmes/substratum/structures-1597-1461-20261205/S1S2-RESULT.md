@@ -274,7 +274,7 @@ All single-neighbour exterior sums lie in $\{-1,0,1\}$.
 
 ## What is and is not established (scoped to the classes treated)
 
-All of the following is at hand-derivation level [W], checked on paper by an independent reviewer (#1782), and holds for RZ in the ternary window, for 𝒦 = {K1, K2 in the $z=0$ plane with its near edge parallel to the wire} and for single bare straight W1 and W2 wires on their own sublattice.
+All of the following is at hand-derivation level [W]. An independent reviewer (#1782) checked on paper the stage labels, the S2 per-class outcomes, the K2–W1 $y_0=1$ first violations, and T1 and T2. The other first-violation entries (tick, site and sum) were checked on paper only where the acceptance diff touched them, and the fates traced beyond the first violation are not independently checked. The results hold for RZ in the ternary window, for 𝒦 = {K1, K2 in the $z=0$ plane with its near edge parallel to the wire} and for single bare straight W1 and W2 wires on their own sublattice.
 
 - **R3 is complete for these 23 cases.**
   - At distance 1, every catalogue–wire contact is DEP.
@@ -288,7 +288,7 @@ All of the following is at hand-derivation level [W], checked on paper by an ind
   - K1 is Π1-STABLE: every single ternary entry of Σ or its distance-1 shell gives a confined periodic state. A single entry at distance 2 can breach (K-BREACH-T).
   - K2 is Π1-FRAGILE: 9 of its 11 same-sublattice single-entry classes breach within 6 ticks.
   - This says nothing about larger, non-ternary, multi-entry or thermal perturbations, nor about any relaxation, which bijectivity excludes.
-- **Not established:** formation, motion, any interaction or transfer (S3 has not been run), K2 in other orientations, or any physical reading.
+- **Not established:** formation, motion, any interaction or transfer (S3 is reported in `S3-RESULT.md`), K2 in other orientations, or any physical reading.
 
 **Consequence for S3.** The entry condition of S3 (an INDEP case in R3 and a Π1-STABLE entry in S2) is met. However, the fixed I2 and I3 placements are:
 - K1 at $(24,0,1)$, $(24,0,2)$, $(24,1,0)$ and $(24,2,0)$;
