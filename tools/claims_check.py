@@ -108,6 +108,18 @@ EXEMPTIONS = [
      "frozen TUNE-1 record; describes TUNE-1's own Q3 condition on the gate "
      "records of the model, not GR's T_Q (owner decision on PR #1237, "
      "2026-11-12)"),
+    ("verification/programmes/gravity/g3-scope-873-20261130/PLAN.md",
+     "entropy is defined up to a state-independent constant",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "reviewed G3-SCOPE record (#1663); states the additive normalization of the "
+     "renormalized entropy (Main:722), not GR's T_Q (owner decision, #914 "
+     "comment 7431835012, item 4)"),
+    ("verification/programmes/gravity/g3-scope-873-20261130/REPORT.md",
+     "defined up to a state-independent additive constant",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "reviewed G3-SCOPE record (#1663); states the additive normalization of the "
+     "renormalized entropy (Main:722), not GR's T_Q (owner decision, #914 "
+     "comment 7431835012, item 4)"),
 ]
 _RULES = {why: rx for rx, why in CLAIMS + OI_CLAIMS}
 for _path, _phrase, _rule, _reason in EXEMPTIONS:
