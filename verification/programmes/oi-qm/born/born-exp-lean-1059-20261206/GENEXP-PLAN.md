@@ -66,6 +66,17 @@ theorem pairWr_cross_pos (r : ℕ) (hr : 2 ≤ r) (c0 c1 c2 x y : ℝ)
       0 < pairWr r c0 c1 c2 x * (y + y ^ (2 * r - 1)) - pairWr r c0 c1 c2 y * (x + x ^ (2 * r - 1)))
 ```
 
+**G-row-alt (refutation form of G-row).**
+```lean
+theorem exists_pairWr_cross_violation :
+    ∃ (r : ℕ) (c0 c1 c2 x y : ℝ), 2 ≤ r ∧ 0 ≤ c0 ∧ 0 ≤ c2 ∧ c1 ^ 2 ≤ 4 * c0 * c2 ∧
+      0 < y ∧ y < x ∧ x ≤ 1 ∧
+      (pairWr r c0 c1 c2 x * (y + y ^ (2 * r - 1)) - pairWr r c0 c1 c2 y * (x + x ^ (2 * r - 1)) < 0 ∨
+        (0 < c0 * c2 ∧
+          pairWr r c0 c1 c2 x * (y + y ^ (2 * r - 1)) - pairWr r c0 c1 c2 y * (x + x ^ (2 * r - 1)) ≤ 0))
+```
+A proof names `r` and the row and points as explicit rationals, checked by `norm_num` on exact values.
+
 **G-pairs (target; general-`r` form of `disjoint_of_admissible_face_p8_of_pairs`).**
 ```lean
 theorem disjoint_of_admissible_face_of_pairs {m : ℕ} (r : ℕ) (hr : 2 ≤ r) (N : ℕ) (hN : 0 < N)
@@ -105,13 +116,28 @@ theorem exists_nondisjoint_admissible_face_N4_some_r :
 ```
 and `…_N5_some_r`. A proof names the `r` and the configuration explicitly.
 
+**G-alt-T (refutation form of GT, any cell `N ≥ 4`).**
+```lean
+theorem exists_nondisjoint_admissible_face_some_r_N :
+    ∃ r N : ℕ, 2 ≤ r ∧ 4 ≤ N ∧ ∃ (m : ℕ) (a b : Fin m → ℂ), (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧
+      ∀ k : ℕ, k ≤ N →
+        ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1
+```
+A proof names `r`, `N` and the configuration explicitly. At `N = 4, 5` it is G-alt; it is needed for a cell `N ≥ 6` that is not a multiple of 4 or 5.
+
 **Controls.**
-- **C-fid (statement fidelity).** `pairWr_four : pairWr 4 c0 c1 c2 x = pairW c0 c1 c2 x`, and, if G4, G5 are proved, `example`s showing that their instances at `r = 2, 3, 4` are the propositions of `disjoint_of_admissible_face 2 4`, `disjoint_of_admissible_face_p6_N4`, `_p6_N5`, `disjoint_of_admissible_face_p8_N4` and `_p8_N5` (closed by those existing theorems). This checks that the general statement generalizes the reviewed cells and is not a different proposition; it is not evidence for the general case.
+- **C-fid (statement fidelity, two-sided).** `pairWr_four : pairWr 4 c0 c1 c2 x = pairW c0 c1 c2 x`, and `example`s, each an `Iff` between two propositions quantified over `m`, `a`, `b`, proved by numeral normalization alone and without invoking either side's theorem:
+  - the G4 and G5 statements at `r = 2, 3, 4` (with `hr`, and the existing theorem's `hN` where present, discharged) against the propositions of `disjoint_of_admissible_face 2 4`, `disjoint_of_admissible_face 2 5`, `disjoint_of_admissible_face_p6_N4`, `_p6_N5`, `disjoint_of_admissible_face_p8_N4` and `_p8_N5`;
+  - the GT statement at `N = 4` (with `hN` discharged) against the G4 statement, for every `r`;
+  - the GT statement at `r = 4` against the proposition of `disjoint_of_admissible_face_p8_of_six_le`, for every `N ≥ 6`.
+
+  These are checked against the statements and compile whether or not G4, G5 or GT is proved. They check that the general statements generalize the reviewed cells and are not different propositions; they are not evidence for the general case.
+- **K-face.** `face_norm_left r N` and `face_norm_right r N` at every `r ≠ 0`, `N ≠ 0`: the inputs `k = N` and `k = 0` of every target's hypothesis `h` are the two column normalizations that G-pairs' proof uses.
 - **K-mono.** `permPhase_face_admissible r N` at every `r`, `N`: the hypothesis of every target is satisfiable, so FORCED is not vacuous.
 - **K-axioms.** `#print axioms` on every new declaration.
 
 **Countercontrols (the target hypotheses must exclude these).**
-- **CC-quad (`r = 1`).** `hadamard_face_admissible 4` and `hadamard_columns_overlap`: at `p = 2` the `N = 4` face is normalized by an overlapping pair, so `hr` cannot be dropped from G4, G5, GT.
+- **CC-quad (`r = 1`).** An `example : ¬ (∀ (m : ℕ) (a b : Fin m → ℂ), (∀ k : ℕ, k ≤ 4 → ∑ i, ‖((encW 1 4 k : ℝ) : ℂ) * a i + ((encW 1 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 1) = 1) → ∀ i, a i = 0 ∨ b i = 0)`, the G4 statement at `r = 1`, built from `hadamard_face_admissible 4` and `hadamard_columns_overlap` (which write `^ 2` for `^ (2 * 1)`): at `p = 2` the `N = 4` face is normalized by an overlapping pair, so `hr` cannot be dropped from G4, G5, GT.
 - **CC-row1 (new).** `pairWr_cross_r1 : ∀ c0 c1 c2 x y, pairWr 1 c0 c1 c2 x * (y + y ^ (2 * 1 - 1)) - pairWr 1 c0 c1 c2 y * (x + x ^ (2 * 1 - 1)) = 0`: at `r = 1` the strict clause of G-row fails (for example at the row `(1, 0, 1)`), so G-row's proof must use `r ≥ 2`.
 - **CC-one-pair (`N = 3`).** `exists_nondisjoint_admissible_N3 r` for every `r ≥ 2`: one reciprocal pair does not force, so `hN : 4 ≤ N` cannot be lowered, and G-pairs' hypothesis of two pairs with distinct `faceX` cannot be dropped.
 
@@ -132,15 +158,16 @@ CC-one-pair is its countercontrol too: one orbit (with the axis inputs) does not
 
 ## 4. Decision rule and productivity test
 
-Labels are generated from kernel outcomes, over green K-mono, K-axioms and C-fid, with the registered statements unchanged.
+Labels are generated from kernel outcomes, over green K-mono, K-face, K-axioms and C-fid, with the registered statements unchanged.
 - **G4 ∧ G5 PROVED:** the §12 target is PROVED: for every `r ≥ 2`, cells `N = 4, 5` (and their multiples) are FORCED.
 - **GT PROVED:** reported statement, a combination of kernel theorems: "for every even `p ≥ 4` the grid forcing threshold is 4; non-disjoint admissible pairs exist exactly for `N ≤ 3`", T2(iii) answered for even `p`.
 - **G-alt PROVED at some `r`, `N`:** the target is REFUTED, reported with `r` and the configuration; the threshold at that `p` exceeds `N`.
-- **G-row REFUTED** (a kernel-checked explicit `r`, row and `x, y`, by `norm_num` on exact values): the route of §2 is closed in that form; this is not a refutation of G4, G5 or GT, which then stay OPEN unless G-alt is proved.
+- **G-alt-T PROVED at some `r` and a cell `N ≥ 6`:** GT is REFUTED, reported with `r`, `N` and the configuration; the threshold at that `p` exceeds `N`. G4 and G5 are labelled by their own statements.
+- **G-row REFUTED** (G-row-alt proved: a kernel-checked explicit `r`, row and `x, y`, by `norm_num` on exact values): the route of §2 is closed in that form; this is not a refutation of G4, G5 or GT, which then stay OPEN unless G-alt or G-alt-T is proved.
 - **Otherwise OPEN**, with the step that failed named.
 - A proof for one or more further individual `r` is not reported as a result of this target.
 
-**Productivity test (§A.31), fixed now.** The unit is a gem iff G4 ∧ G5, or GT, is proved for all `r` (a threshold statement for all `r`, PLAN §7's second clause), or G-alt is proved (the threshold grows). G-row alone proved, without G-pairs, is ELABORATING. A G-row refutation without a witness is a closed route, recorded with the same care (§A.29), and BORDERLINE. C-fid, the instances at `r = 2, 3, 4` and the countercontrols are CONFIRMING. S-orb proved is ELABORATING on the main result (it is the same proof on a weaker point set). Novelty stays provisional under the S6 survey still owed (RESULT §8), whatever the outcome.
+**Productivity test (§A.31), fixed now.** The unit is a gem iff G4 ∧ G5, or GT, is proved for all `r` (a threshold statement for all `r`, PLAN §7's second clause), or G-alt or G-alt-T is proved (the threshold exceeds 4 at that `p`). G-row alone proved, without G-pairs, is ELABORATING. A G-row refutation without a witness is a closed route, recorded with the same care (§A.29), and BORDERLINE. C-fid, the instances at `r = 2, 3, 4` and the countercontrols are CONFIRMING. S-orb proved is ELABORATING on the main result (it is the same proof on a weaker point set). Novelty stays provisional under the S6 survey still owed (RESULT §8), whatever the outcome.
 
 ## 5. Scope
 
@@ -153,9 +180,9 @@ Labels are generated from kernel outcomes, over green K-mono, K-axioms and C-fid
 
 - **Budget.** About two sessions, one writer, at most one helper agent, within §A.40.
   - *Session 1.* The literature queries of §8; a paper route to a uniform bound (G-row), starting from the reformulation of §2 step 5; an exact rational screen of G-row at bounded `r` (up to `r = 16`), as guidance only, not committed and not evidence for any label.
-  - *Session 2.* The kernel proof of G-row, G-pairs, G4, G5, GT and the controls; or, if the screen found a violating row, the exact-witness question for G-alt.
+  - *Session 2.* The kernel proof of G-row, G-pairs, G4, G5, GT and the controls; or, if the screen found a violating row, the exact-witness question for G-alt or G-alt-T.
 - **G-stop.** If no uniform paper bound is found by the end of session 1, stop: G4, G5 and GT are reported OPEN with the gap named, and no kernel work on them starts.
-- **Witness stop.** A violating row found by the screen is kernel-checked as a G-row refutation; a G-alt witness is attempted only within session 2, and only in exact form.
+- **Witness stop.** A violating row found by the screen is kernel-checked as a G-row refutation (G-row-alt); a G-alt or G-alt-T witness is attempted only within session 2, and only in exact form. When the screen finds a violating row, the witness stop governs: the G-stop bars kernel work toward G4, G5 and GT, not the kernel check of G-row-alt or the exact-witness attempt.
 - **S-orb** is attempted only after GT is proved and within a quarter of a session; otherwise it is reported "not attempted", not OPEN.
 - PLAN §9 S1–S7 apply, S4 per statement (one file check above 20 minutes or 4 GB stops). Stops of every automated text write and suspended operations stand as recorded (§A.49, §A.51 item 5).
 
@@ -166,9 +193,13 @@ Labels are generated from kernel outcomes, over green K-mono, K-axioms and C-fid
 | Registered statements unchanged | Diff of each statement's text in the module against §3 of this file at its accepted commit |
 | No existing declaration changed | `git diff` of `BornExpThreshold.lean` from the accepted plan's commit shows added lines only |
 | Kernel results sound | The recipe of §9: no error, no `sorry`, axiom lines within K-axioms |
-| Controls green before any label | C-fid, K-mono, K-axioms, CC-quad, CC-row1, CC-one-pair each compiled, recorded in RESULT before the label |
+| Controls green before any label | C-fid, K-face, K-mono, K-axioms, CC-quad, CC-row1, CC-one-pair each compiled, recorded in RESULT before the label |
 | Guidance computation not cited as evidence | RESULT text review: no label cites the screen |
 | Budget respected | Session count and the G-stop recorded in RESULT with the commit at which session 1 ended |
+| Literature queries before any closure attempt | The queries of §8 and their results recorded in RESULT at a commit that precedes the first commit of a closure attempt (paper route or kernel work) |
+| At most one helper agent | Each helper agent recorded in RESULT with its start and end commits; no two intervals overlap |
+| S4 per statement | Elapsed time and peak memory of each file check recorded in RESULT; a check above 20 minutes or 4 GB recorded as a stop |
+| S-orb only after GT, within a quarter session | RESULT records the first and last commits of S-orb work with their commit times; the first descends from the commit at which GT is proved, and the interval between their commit times is at most a quarter of session 1's, measured the same way |
 | Statuses unchanged | No diff under `papers/`, `book/`, or other threads' files; review of RESULT against §5 |
 
 ## 8. Literature
