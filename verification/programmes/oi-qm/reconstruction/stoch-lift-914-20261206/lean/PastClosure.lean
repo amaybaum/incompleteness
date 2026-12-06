@@ -1,0 +1,68 @@
+import Mathlib.LinearAlgebra.Charpoly.BaseChange
+import Mathlib.LinearAlgebra.Determinant
+
+/-!
+# Past closure implies two-sided closure (finite free modules)
+
+Abstract form of the closure check for character record algebras.  Labels form a module `M`
+over a commutative ring `R` (for the binary cubic rule: `M = 𝔽₂[ℤ³]²`, `R = 𝔽₂[Λ']` for a
+finite-index sublattice `Λ'`, so that `M` is free of finite rank over `R`).  The time step acts
+on labels by an `R`-linear automorphism `φ` (the label map `A`).  A record label group that is
+invariant under `R` (the sublattice translations) and under `φ⁻¹` (past closure) is then also
+invariant under `φ`: by Cayley–Hamilton, `φ` is a polynomial in `φ⁻¹`.
+-/
+
+open Polynomial
+
+namespace StochLift
+
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+
+/-- A submodule closed under an endomorphism `g` is closed under every polynomial in `g`. -/
+theorem aeval_mem_of_invariant (g : M →ₗ[R] M) (G : Submodule R M)
+    (hg : ∀ x ∈ G, g x ∈ G) (q : R[X]) : ∀ x ∈ G, aeval g q x ∈ G := by
+  induction q using Polynomial.induction_on with
+  | C a => intro x hx; simpa [Module.algebraMap_end_apply] using G.smul_mem a hx
+  | add p q hp hq => intro x hx; simpa using G.add_mem (hp x hx) (hq x hx)
+  | monomial n a ih =>
+    intro x hx
+    have := ih x hx
+    simp only [map_mul, map_pow, aeval_X, aeval_C, Module.End.mul_apply] at this ⊢
+    simpa [pow_succ', Module.End.mul_apply] using hg _ this
+
+variable [Module.Free R M] [Module.Finite R M]
+
+/-- **Past closure implies two-sided closure.**  If an `R`-submodule `G` of a free module of
+finite rank is closed under the inverse `φ⁻¹` of a linear automorphism `φ`, it is closed under
+`φ`. -/
+theorem mem_of_symm_invariant (φ : M ≃ₗ[R] M) (G : Submodule R M)
+    (h : ∀ x ∈ G, φ.symm x ∈ G) : ∀ x ∈ G, φ x ∈ G := by
+  set g : M →ₗ[R] M := (φ.symm : M ≃ₗ[R] M).toLinearMap with hgdef
+  have hχ : aeval g g.charpoly = 0 := LinearMap.aeval_self_charpoly g
+  have hdet : IsUnit (LinearMap.det g) := LinearEquiv.isUnit_det' φ.symm
+  rw [LinearMap.det_eq_sign_charpoly_coeff] at hdet
+  have hc0 : IsUnit (g.charpoly.coeff 0) := isUnit_of_mul_isUnit_right hdet
+  obtain ⟨q, hq⟩ := X_dvd_sub_C (p := g.charpoly)
+  have hsplit : g.charpoly = X * q + C (g.charpoly.coeff 0) := by
+    rw [← hq]; ring
+  set c₀ := g.charpoly.coeff 0 with hc₀
+  -- g ∘ q(g) = - c₀
+  have key : ∀ y, g (aeval g q y) = - c₀ • y := by
+    intro y
+    have hχ' := hχ
+    rw [hsplit] at hχ'
+    have := congrArg (fun T : Module.End R M => T y) hχ'
+    simp only [map_add, map_mul, aeval_X, aeval_C, Module.End.mul_apply,
+      LinearMap.add_apply, Module.algebraMap_end_apply, LinearMap.zero_apply] at this
+    rw [neg_smul]; exact eq_neg_of_add_eq_zero_left this
+  intro x hx
+  obtain ⟨u, hu⟩ := hc0
+  have h2 : aeval g q x = - c₀ • φ x := by
+    have := congrArg φ (key x)
+    simpa [hgdef] using this
+  have hφ : φ x = - ((↑u⁻¹ : R) • aeval g q x) := by
+    rw [h2, ← hu, neg_smul, smul_neg, neg_neg, smul_smul, Units.inv_mul, one_smul]
+  rw [hφ]
+  exact G.neg_mem (G.smul_mem _ (aeval_mem_of_invariant g G h q x hx))
+
+end StochLift
