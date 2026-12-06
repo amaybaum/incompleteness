@@ -4,10 +4,11 @@ Finite-input exponent threshold for linear readouts (#1059).
 Setting: a linear map acting on phase-free encoded counting laws `mu ^ (1 / p)`, with
 `N * mu` integral, and the power readout `sum_x |(A psi)_x| ^ p`. Every theorem here is a
 conditional mathematical statement within this finite model. Its hypotheses H0 (power
-readout), H1 (a linear map acts), H2 (phase-free encoding) and H3 (normalization on the
-counting inputs) appear as the admissibility hypothesis `h`, and none of them, nor P6 (some
-acting map is non-monomial), is adopted as a physical premise. Excluding non-monomial maps at
-an exponent is not a derivation of the Born rule or of `p = 2`.
+readout), H1 (a linear map acts) and H2 (phase-free encoding) fix the form of the
+admissibility hypothesis `h`, and H3 (normalization on the counting inputs) is `h` itself.
+None of them, nor P6 (some acting map is non-monomial), is adopted as a physical premise.
+Excluding linear maps with overlapping column supports (non-monomial maps, for square maps
+with nonzero columns) at an exponent is not a derivation of the Born rule or of `p = 2`.
 
 Contents.
 * T1, known mathematics (a finite-input form of the even-exponent argument of Aaronson,
@@ -18,8 +19,12 @@ Contents.
 * T2 (ii): `disjoint_of_admissible_face_p6_N4`, `disjoint_of_admissible_face_p6_N5`. At
   `p = 6` disjointness is forced already at `N = 4`, so the bound `N >= 2r` of T1 is not sharp
   at `r = 3`.
+* T3 (i): `disjoint_of_admissible_points`. Any `2r + 1` pairwise non-proportional real points
+  on `s^(2r) + t^(2r) = 1` force disjoint supports, `r >= 2`.
+* T3 (ii), well-chosen points: `fewer_points_force_r3`. At `r = 3` five points of the `N = 4`
+  grid, fewer than `2r + 1`, force disjoint supports.
 * Controls: `face_norm_left`, `face_norm_right` (K-face), `identity_admissible`,
-  `permPhase_face_admissible` (K-mono), `hadamard_face_admissible` (K-quad, `p = 2`),
+  `permPhase_face_admissible` (K-mono), `hadamard_face_admissible`, `hadamard_columns_overlap` (K-quad, `p = 2`),
   `stochastic_admissible_p1`, `half_admissible_p1_N4` (K-lin, `p = 1`), `not_forced_p4_N3`
   (K-thresh).
 -/
@@ -810,6 +815,186 @@ theorem disjoint_of_admissible_face_p6_N4 {m : ℕ} (a b : Fin m → ℂ)
   show P.coeff 4 = 0
   rw [hc 4, hGc]; norm_num; rw [h0.1, h0.2]; ring
 
+/-! ### T3 (i): the point-set form -/
+
+/-- `faceP` has degree at most `2r`, and at most `2r - 1` once the first column is
+normalized. -/
+lemma faceP_natDegree_le {m : ℕ} (r : ℕ) (a b : Fin m → ℂ) (hnorm : ∑ i, ‖a i‖ ^ (2 * r) = 1) :
+    (faceP r a b).natDegree ≤ 2 * r - 1 := by
+  have hNorm : ∑ i, (‖a i‖ ^ 2) ^ r = 1 := by simpa [pow_mul] using hnorm
+  rw [natDegree_le_iff_coeff_eq_zero]
+  intro M hM
+  have hq : ∀ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r).natDegree
+      ≤ 2 * r := fun i => (natDegree_pow_le).trans (by
+        have := natDegree_quad_le (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)
+        nlinarith)
+  rcases (show M = 2 * r ∨ 2 * r < M by omega) with hM' | hM'
+  · subst hM'
+    have hc : ∀ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r).coeff
+        (2 * r) = (‖a i‖ ^ 2) ^ r := by
+      intro i
+      rw [show 2 * r = r * 2 by ring, coeff_pow_of_natDegree_le (natDegree_quad_le _ _ _),
+        quad_coeff2]
+    simp only [faceP, coeff_sub, finsetSum_coeff, hc, coeff_X_pow, if_true, coeff_one]
+    rw [hNorm]; simp; omega
+  · have hc : ∀ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r).coeff
+        M = 0 := fun i => coeff_eq_zero_of_natDegree_lt ((hq i).trans_lt hM')
+    simp only [faceP, coeff_sub, finsetSum_coeff, hc, coeff_X_pow, coeff_one]
+    rw [if_neg (by omega), if_neg (by omega)]; simp
+
+lemma faceP_natDegree_le' {m : ℕ} (r : ℕ) (a b : Fin m → ℂ) :
+    (faceP r a b).natDegree ≤ 2 * r := by
+  rw [natDegree_le_iff_coeff_eq_zero]
+  intro M hM
+  have hq : ∀ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r).natDegree
+      ≤ 2 * r := fun i => (natDegree_pow_le).trans (by
+        have := natDegree_quad_le (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)
+        nlinarith)
+  have hc : ∀ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r).coeff
+      M = 0 := fun i => coeff_eq_zero_of_natDegree_lt ((hq i).trans_lt (by exact_mod_cast hM))
+  simp only [faceP, coeff_sub, finsetSum_coeff, hc, coeff_X_pow, coeff_one]
+  have hM' : (2 * r : ℕ) < M := by exact_mod_cast hM
+  rw [if_neg (by omega), if_neg (by omega)]; simp
+
+/-- A point `(s, t)` with `t ≠ 0` on the curve `s^(2r) + t^(2r) = 1` at which the readout is
+normalized gives the root `s / t` of `faceP`. -/
+lemma faceP_eval_point {m : ℕ} (r : ℕ) (a b : Fin m → ℂ) (s t : ℝ) (ht : t ≠ 0)
+    (hon : s ^ (2 * r) + t ^ (2 * r) = 1)
+    (hk : ∑ i, ‖(s : ℂ) * a i + (t : ℂ) * b i‖ ^ (2 * r) = 1) :
+    (faceP r a b).eval (s / t) = 0 := by
+  set x := s / t
+  have hsx : s = x * t := by simp only [x]; field_simp
+  have hterm : ∀ i, ‖(s : ℂ) * a i + (t : ℂ) * b i‖ ^ (2 * r)
+      = t ^ (2 * r) * (‖b i‖ ^ 2 + 2 * (a i * (starRingEnd ℂ) (b i)).re * x + ‖a i‖ ^ 2 * x ^ 2) ^ r := by
+    intro i
+    rw [pow_mul, norm_sq_comb, hsx]
+    rw [show t ^ (2 * r) * (‖b i‖ ^ 2 + 2 * (a i * (starRingEnd ℂ) (b i)).re * x + ‖a i‖ ^ 2 * x ^ 2) ^ r
+        = (t ^ 2 * (‖b i‖ ^ 2 + 2 * (a i * (starRingEnd ℂ) (b i)).re * x + ‖a i‖ ^ 2 * x ^ 2)) ^ r
+        by rw [mul_pow, pow_mul]]
+    congr 1; ring
+  simp only [hterm] at hk
+  rw [← Finset.mul_sum] at hk
+  have hxs : x ^ (2 * r) * t ^ (2 * r) = s ^ (2 * r) := by rw [hsx, mul_pow]
+  have htp : 0 < t ^ (2 * r) := by
+    rw [pow_mul]; exact pow_pos (by positivity) _
+  simp only [faceP, eval_sub, eval_finsetSum, eval_pow, quad_eval, eval_X, eval_one]
+  have : t ^ (2 * r) * ((∑ i, (‖b i‖ ^ 2 + 2 * (a i * (starRingEnd ℂ) (b i)).re * x
+      + ‖a i‖ ^ 2 * x ^ 2) ^ r) - x ^ (2 * r) - 1) = 0 := by nlinarith
+  rcases mul_eq_zero.1 this with h0 | h0
+  · exact absurd h0 htp.ne'
+  · exact h0
+
+/-- `faceP r a b = 0` with `r ≥ 2` forces disjoint supports, by the `x²` coefficient. -/
+lemma disjoint_of_faceP_eq_zero {m : ℕ} (r : ℕ) (hr : 2 ≤ r) (a b : Fin m → ℂ)
+    (hP0 : faceP r a b = 0) : ∀ i, a i = 0 ∨ b i = 0 := by
+  set α : Fin m → ℝ := fun i => ‖a i‖ ^ 2
+  set β : Fin m → ℝ := fun i => (a i * (starRingEnd ℂ) (b i)).re
+  set γ : Fin m → ℝ := fun i => ‖b i‖ ^ 2
+  set P : ℝ[X] := (∑ i, (quad (γ i) (2 * β i) (α i)) ^ r) - X ^ (2 * r) - 1 with hP
+  replace hP0 : P = 0 := hP0
+  clear_value P
+  obtain ⟨n, rfl⟩ : ∃ n, r = n + 2 := ⟨r - 2, by omega⟩
+  have hc2 : ∀ i, 2 * ((quad (γ i) (2 * β i) (α i)) ^ (n + 2)).coeff 2
+      = 2 * (n + 2) * γ i ^ (n + 1) * α i + (n + 2) * (n + 1) * γ i ^ n * (2 * β i) ^ 2 :=
+    fun i => (quad_pow_coeffs _ _ _ n).2.2
+  have hsum : ∑ i, 2 * ((quad (γ i) (2 * β i) (α i)) ^ (n + 2)).coeff 2 = 0 := by
+    have := congrArg (fun p : ℝ[X] => 2 * p.coeff 2) hP0
+    rw [hP] at this
+    simp only [coeff_sub, finsetSum_coeff, coeff_X_pow, coeff_one, coeff_zero] at this
+    rw [← Finset.mul_sum]; simpa using this
+  have hnn : ∀ i ∈ (Finset.univ : Finset (Fin m)),
+      0 ≤ 2 * ((quad (γ i) (2 * β i) (α i)) ^ (n + 2)).coeff 2 := by
+    intro i _; rw [hc2]
+    have : 0 ≤ γ i := by positivity
+    have : 0 ≤ α i := by positivity
+    positivity
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 hsum
+  intro i
+  have hi := hz i (Finset.mem_univ _)
+  rw [hc2] at hi
+  have hg : 0 ≤ γ i := by positivity
+  have ha : 0 ≤ α i := by positivity
+  have h1 : 0 ≤ 2 * (n + 2 : ℝ) * γ i ^ (n + 1) * α i := by positivity
+  have h2 : 0 ≤ (n + 2 : ℝ) * (n + 1) * γ i ^ n * (2 * β i) ^ 2 := by positivity
+  have h3 : γ i ^ (n + 1) * α i = 0 := by
+    have : 2 * (n + 2 : ℝ) * γ i ^ (n + 1) * α i = 0 := by linarith
+    have hpos : (0 : ℝ) < 2 * (n + 2) := by positivity
+    nlinarith [mul_pos hpos hpos]
+  rcases mul_eq_zero.1 h3 with h4 | h4
+  · right; have := pow_eq_zero_iff (n := n + 1) (by omega) |>.1 h4
+    simpa [γ] using this
+  · left; simpa [α] using h4
+
+/-- T3 (i), point-set form: any `2r + 1` pairwise non-proportional real points on the curve
+`s^(2r) + t^(2r) = 1` at which the readout is normalized force disjoint supports, `r ≥ 2`. -/
+theorem disjoint_of_admissible_points {m : ℕ} (r : ℕ) (hr : 2 ≤ r) (a b : Fin m → ℂ)
+    (pt : Fin (2 * r + 1) → ℝ × ℝ)
+    (hon : ∀ j, (pt j).1 ^ (2 * r) + (pt j).2 ^ (2 * r) = 1)
+    (hnp : ∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2)
+    (h : ∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  apply disjoint_of_faceP_eq_zero r hr a b
+  have hinj : ∀ j k, (pt j).2 ≠ 0 → (pt k).2 ≠ 0 → (pt j).1 / (pt j).2 = (pt k).1 / (pt k).2 →
+      j = k := by
+    intro j k hj hk hjk
+    by_contra hne
+    apply hnp j k hne
+    rw [div_eq_div_iff hj hk] at hjk; exact hjk
+  by_cases h0 : ∃ j0, (pt j0).2 = 0
+  · obtain ⟨j0, hj0⟩ := h0
+    have hs0 : (pt j0).1 ^ (2 * r) = 1 := by
+      have := hon j0; rw [hj0, zero_pow (show 2 * r ≠ 0 by omega), add_zero] at this; exact this
+    have hnorm : ∑ i, ‖a i‖ ^ (2 * r) = 1 := by
+      have := h j0
+      simp only [hj0, Complex.ofReal_zero, zero_mul, add_zero, norm_mul, mul_pow,
+        Complex.norm_real, Real.norm_eq_abs, pow_abs, hs0, abs_one, one_mul] at this
+      exact this
+    have htne : ∀ j : {j // j ≠ j0}, (pt j.1).2 ≠ 0 := by
+      intro j hj
+      apply hnp j.1 j0 j.2
+      rw [hj, hj0]; ring
+    let x : {j // j ≠ j0} → ℝ := fun j => (pt j.1).1 / (pt j.1).2
+    exact eq_zero_of_natDegree_lt_card_of_eval_eq_zero (faceP r a b) (f := x)
+      (fun j k hjk => Subtype.ext (hinj j.1 k.1 (htne j) (htne k) hjk))
+      (fun j => faceP_eval_point r a b _ _ (htne j) (hon j.1) (h j.1))
+      (by
+        have hc : Fintype.card {j // j ≠ j0} = 2 * r := by
+          rw [Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_unique]; omega
+        rw [hc]; have := faceP_natDegree_le r a b hnorm; omega)
+  · push Not at h0
+    let x : Fin (2 * r + 1) → ℝ := fun j => (pt j).1 / (pt j).2
+    exact eq_zero_of_natDegree_lt_card_of_eval_eq_zero (faceP r a b) (f := x)
+      (fun j k hjk => hinj j k (h0 j) (h0 k) hjk)
+      (fun j => faceP_eval_point r a b _ _ (h0 j) (hon j) (h j))
+      (by rw [Fintype.card_fin]; have := faceP_natDegree_le' r a b; omega)
+
+/-- T3 (ii), well-chosen points: at `r = 3` the five points of the `N = 4` grid, fewer than
+`2r + 1 = 7`, force disjoint supports; this is `disjoint_of_admissible_face_p6_N4` read as a
+point-set statement. -/
+theorem fewer_points_force_r3 :
+    ∃ pt : Fin 5 → ℝ × ℝ,
+      (∀ j, (pt j).1 ^ (2 * 3) + (pt j).2 ^ (2 * 3) = 1) ∧
+      (∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2) ∧
+      ∀ {m : ℕ} (a b : Fin m → ℂ),
+        (∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) →
+        ∀ i, a i = 0 ∨ b i = 0 := by
+  refine ⟨fun j => (encW 3 4 j, encW 3 4 (4 - j)), ?_, ?_, ?_⟩
+  · intro j
+    simp only [encW_pow 3 4 _ (by norm_num)]
+    rw [Nat.cast_sub (by omega : (j : ℕ) ≤ 4)]; field_simp; ring
+  · intro j k hjk heq
+    apply hjk
+    have hj := j.2; have hk := k.2
+    have hp := congrArg (fun z : ℝ => z ^ (2 * 3)) heq
+    simp only [mul_pow, encW_pow 3 4 _ (by norm_num)] at hp
+    rw [Nat.cast_sub (by omega : (j : ℕ) ≤ 4), Nat.cast_sub (by omega : (k : ℕ) ≤ 4)] at hp
+    have : ((j : ℕ) : ℝ) = (k : ℕ) := by field_simp at hp; linear_combination hp / 4
+    exact Fin.ext (by exact_mod_cast this)
+  · intro m a b h
+    apply disjoint_of_admissible_face_p6_N4 a b
+    intro k hk
+    exact h ⟨k, by omega⟩
+
 /-! ### Controls -/
 
 /-- K-mono: the identity is admissible in the matrix form of T1, at every `r ≥ 1`
@@ -865,6 +1050,12 @@ theorem hadamard_face_admissible (N : ℕ) (hN : 1 ≤ N) (k : ℕ) (hk : k ≤ 
     sq_abs, sq_abs, mul_pow, mul_pow, hh]
   nlinarith [hst]
 
+/-- K-quad: the two columns of `hadamard` overlap, so it is not disjoint-column. -/
+theorem hadamard_columns_overlap :
+    ∃ i, OIBridge.C5Discovery.hadamard i 0 ≠ 0 ∧ OIBridge.C5Discovery.hadamard i 1 ≠ 0 :=
+  ⟨0, by simp [OIBridge.C5Discovery.hadamard_apply, OIBridge.C5Discovery.hc_ne_zero],
+    by simp [OIBridge.C5Discovery.hadamard_apply, OIBridge.C5Discovery.hc_ne_zero]⟩
+
 /-- K-lin and T4: at `p = 1` every column-stochastic real matrix keeps the readout
 normalized on every counting input, at every `N ≥ 1`. -/
 theorem stochastic_admissible_p1 {m n : ℕ} (N : ℕ) (hN : N ≠ 0) (A : Matrix (Fin m) (Fin n) ℝ)
@@ -917,3 +1108,6 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.stochastic_admissible_p1
 #print axioms OIBorn.ExpThreshold.half_admissible_p1_N4
 #print axioms OIBorn.ExpThreshold.not_forced_p4_N3
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_points
+#print axioms OIBorn.ExpThreshold.fewer_points_force_r3
+#print axioms OIBorn.ExpThreshold.hadamard_columns_overlap

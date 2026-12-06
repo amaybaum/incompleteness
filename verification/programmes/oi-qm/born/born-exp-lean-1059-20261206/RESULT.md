@@ -1,0 +1,208 @@
+# BORN-EXP-LEAN: result
+
+**Standing.** A paper-and-kernel research record under #1059, on branch `research/bornsel-lean-1059-20261206`. It covers:
+- `BornExpThreshold.lean`, blob `99d81f81d79f59801d3171e1ead666c495d1c86c`, in the commit that adds this file. That commit supersedes the reviewed version at `9630493739d6d1b0ba92c69d0ddd48892fada28c`, blob `f738c787`, as follows:
+  - it rewords the header (review F4, F12);
+  - it adds `hadamard_columns_overlap` (F6) and the T3 section;
+  - it leaves every theorem reviewed at `96304937` unchanged.
+- `PLAN.md`, blob `92af655371577e4bbe839c0dcd86685952bc8474`, unchanged since the accepted plan `255a8336`.
+
+The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS. The nits are applied here. Whatever this commit adds beyond `96304937`, the T3 section and the S6 and T5 records, has not yet been reviewed.
+
+This record authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript, ledger or status surface. Landing is a separate owner decision (§A.46 item 8).
+
+**Authorization.** As quoted in PLAN.md, by `amaybaum`:
+- #914 comment 7453478218 (2026-12-06);
+- #914 comment 7453648060 (2026-12-06);
+- #1059 comment 7453643987 (2026-12-06T07:23:48Z);
+- earlier, #914 comment 7447093116 (2026-12-05).
+
+**Goal link (§A.47).** #1059 (Foundational), part (a), the exponent; #914 row 1e. For the finite model of PLAN §3 the unit decides:
+- how many nonnegative counting inputs force a linear map that keeps a power readout normalized to have disjoint column supports;
+- whether that number is sharp, and how it depends on the exponent.
+
+It does not decide (a), which stays open with its status unchanged.
+
+**Accountable Issue.** #1059.
+
+***
+
+## 1. How every result is stated
+
+Every result is a conditional mathematical theorem within the finite model of PLAN §3: "H0 ∧ H1 ∧ H2 ∧ H3 ⇒ …".
+- H0 (power readout), H1 (a linear map acts) and H2 (phase-free encoding) fix the form of the admissibility hypothesis `h`.
+- H3 (normalization on the counting inputs) is `h` itself.
+- The exclusion reading also carries P6.
+
+H0–H3 and P6 stay open, and none is adopted as a physical premise.
+
+**Kernel check.**
+- The module is checked with `lake env lean` against the pinned Mathlib and the built `OIBridge.C5Discovery`. It contains no `sorry`.
+- Each of its 17 `#print axioms` lines shows only `propext`, `Classical.choice` and `Quot.sound` (K-axioms).
+
+**Notation.** `encW r N k := ((k : ℝ) / N) ^ ((1 : ℝ) / (2 * r))`. The face hypothesis at `(r, N)` is
+```lean
+h : ∀ k : ℕ, k ≤ N →
+  ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1
+```
+
+## 2. Theorems
+
+| Lean name | Statement (H0–H3 ⇒ …) | Label | Field |
+|-|-|-|-|
+| `disjoint_of_admissible_face` | `{m} (r N) (hr : 2 ≤ r) (hN : 2 * r ≤ N) (a b : Fin m → ℂ) (h) : ∀ i, a i = 0 ∨ b i = 0` | T1, PROVED | complex `a, b`, any `m` |
+| `disjointCols_of_admissible` | `{m n} (r N) (hr : 2 ≤ r) (hN : 2 * r ≤ N) (A : Matrix (Fin m) (Fin n) ℂ) (h : ∀ μ : Fin n → ℕ, ∑ j, μ j = N → ∑ i, ‖∑ j, A i j * (((μ j : ℝ) / N) ^ ((1 : ℝ) / (2 * r)) : ℝ)‖ ^ (2 * r) = 1) : ∀ i j j', j ≠ j' → A i j = 0 ∨ A i j' = 0` | T1, PROVED | complex `A` |
+| `exists_nondisjoint_admissible_N2` | `(r) (hr : 2 ≤ r) : ∃ a b : Fin 2 → ℂ, (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧ h` at `N = 2` | T2(i), WITNESS | statement over `ℂ`; witnesses real by construction |
+| `exists_nondisjoint_admissible_N3` | the same at `N = 3` | T2(i), WITNESS | as above |
+| `disjoint_of_admissible_face_p6_N4` | `{m} (a b : Fin m → ℂ) (h at r = 3, N = 4) : ∀ i, a i = 0 ∨ b i = 0` | T2(ii), FORCED | complex `a, b`, any `m` |
+| `disjoint_of_admissible_face_p6_N5` | the same at `N = 5` | T2(ii), FORCED | as above |
+| `disjoint_of_admissible_points` | `{m} (r) (hr : 2 ≤ r) (a b : Fin m → ℂ) (pt : Fin (2 * r + 1) → ℝ × ℝ) (hon : ∀ j, (pt j).1 ^ (2 * r) + (pt j).2 ^ (2 * r) = 1) (hnp : ∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2) (h : ∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) : ∀ i, a i = 0 ∨ b i = 0` | T3(i), PROVED | complex `a, b`; real points |
+| `fewer_points_force_r3` | `∃ pt : Fin 5 → ℝ × ℝ, (on the curve at r = 3) ∧ (pairwise non-proportional) ∧ ∀ {m} (a b : Fin m → ℂ), (readout normalized at every point) → ∀ i, a i = 0 ∨ b i = 0` | T3(ii), well-chosen points, PROVED | as above |
+
+Two of these are restatements of others:
+- `disjointCols_of_admissible` is derived from the face form, which assumes less, since it uses only the inputs on the face spanned by two columns.
+- `fewer_points_force_r3` is `disjoint_of_admissible_face_p6_N4` read as a point-set statement, on the five points of the `N = 4` grid.
+
+The T3(i) proof is T1's argument with the grid replaced by points: interpolation through the point ratios `s / t`, followed by the `x²` coefficient.
+- At most one point can have `t = 0`. Any such point supplies the normalization of the first column.
+- The helper lemmas are `faceP_eval_point`, `faceP_natDegree_le`, `faceP_natDegree_le'` and `disjoint_of_faceP_eq_zero`.
+
+**Not kernel-checked (review F5).**
+- *The square-matrix corollary of T1.* For a square `A` with nonzero columns, disjoint supports make `A` monomial. This is an elementary paper consequence: `n` pairwise disjoint nonempty supports in `n` rows are singletons. It is not a lemma of the module.
+- *Realness of the T2(i) witnesses.* It holds by the definitions `wa` and `wb`, which are `ofReal` casts. The exported theorems quantify over `ℂ`.
+- *Invertibility of `A_r`.* PLAN T2(i) calls `A_r` invertible. That is not reported here: `det A_r = −2xy` needs `Y < 1`, and the module proves only `Y ≤ 1` at `N = 3`. The exported theorems prove non-disjointness only.
+
+## 3. Cells and the sharpness verdict
+
+**p = 6 (r = 3).**
+
+| N | Label | Source |
+|-|-|-|
+| 1 | WITNESS | By the §7 containment rule (the `N = 1` grid lies in the `N = 2` grid), applied to `exists_nondisjoint_admissible_N2 3`. Not a separate kernel theorem |
+| 2 | WITNESS | `exists_nondisjoint_admissible_N2 3` |
+| 3 | WITNESS | `exists_nondisjoint_admissible_N3 3` |
+| 4 | FORCED | `disjoint_of_admissible_face_p6_N4` |
+| 5 | FORCED | `disjoint_of_admissible_face_p6_N5` |
+
+**Convention.** The §7 rule does not say which `N₀` is reported when several cells are FORCED. The verdict reports the least FORCED cell.
+
+> p = 6: NOT-SHARP at N₀ = 4 (least FORCED cell; cells 1–3 WITNESS, cells 4–5 FORCED, N ≥ 6 FORCED by T1).
+
+Together with T1 at `r = 3`, this classifies the face condition at `p = 6` completely within the model: non-disjoint admissible pairs exist exactly for `N ≤ 3`. That classification combines kernel theorems; it is not itself a single kernel theorem.
+
+**p = 4 (r = 2).** Cells `N ≤ 3` are WITNESS (T2(i)), and `N ≥ 4` is FORCED (T1). The threshold of T1 is sharp at 4.
+
+**Controls licensing the labels.**
+- **K-face:** `face_norm_left` and `face_norm_right`, used by T1, T2(ii) and T3(i) through `faceP_natDegree` and `faceP_natDegree_le`.
+- **K-mono:** `identity_admissible` (matrix form) and `permPhase_face_admissible` (face form, every `r` and `N`). The hypotheses of T1, T2(ii) and T3(i) are therefore satisfiable, so the FORCED statements are not vacuous.
+- **K-quad and T4:** `hadamard_face_admissible`, for every `N ≥ 1`, together with `hadamard_columns_overlap`. At `p = 2` an overlapping-column map is admissible, so `r ≥ 2` cannot be dropped. The latter agrees with the kernel fact `hadamard_not_monomial` in `C5Discovery`.
+- **K-lin and T4:** `stochastic_admissible_p1` and `half_admissible_p1_N4`. At `p = 1` every column-stochastic real matrix is admissible, including a non-monomial one.
+- **K-thresh:** `not_forced_p4_N3`.
+- **K-axioms:** green.
+
+No control failed, so the verdicts above may be printed.
+
+## 4. Classification (§A.31) and the S6 literature check
+
+| Result | Class |
+|-|-|
+| T1 | ELABORATING. Known mathematics, as PLAN §4 fixed in advance: a finite, unsigned form of the even-p polynomial-identity argument of Aaronson, quant-ph/0401062 §2. The kernel proof is new to the corpus, not to mathematics |
+| T2(i) | ELABORATING (PLAN §7: T1 with T2(i) alone is ELABORATING). Sharpness of T1 at `p = 4` |
+| T2(ii) | NEW, provisional. It meets the productivity test as preregistered: a cell with `4 ≤ N ≤ 2r − 1` is decided. The S6 check below found no prior statement. It stays provisional until a literature check wider than the one recorded here, as fixed below |
+| T3(i) | ELABORATING. The same interpolation argument on a general point set |
+| T3(ii), well-chosen points | NEW, provisional, on the same basis as T2(ii), of which it is a reading |
+| Controls | CONFIRMING |
+
+**Exposed assumption.** The result exposes one hidden assumption: that the interpolation count `2r` (T1, T3(i)) is the threshold. The `p = 6` forcing uses two further ingredients, which degree counting ignores:
+- *Reciprocal pairs on every counting grid.* `faceX_mul_symm` gives `x_k · x_{N−k} = 1`, and at even `N` the midpoint gives `x = 1`.
+- *The `r = 3` coefficient inequality.* `faceP3_cs` gives `9 p₃² ≤ 16 p₄ p₂`. It is proved row by row, from `β² ≤ αγ` and the identity `16XZ − 9Y² = 144(αγ − β²)(α²γ² + 4β⁴)`, and summed by a discriminant argument.
+
+**S6 record.** Sources searched for a finite-sample, nonnegative-input or carrier-size version of the isometry theorems:
+- Aaronson quant-ph/0401062 §2 (read first-hand at plan stage);
+- Banach–Lamperti and their successors, including the preserver literature on finite-dimensional `ℓ_p`: Li–So, and Li–Tsai–Wang–Wong, arXiv:2407.19276;
+- Lyubich–Vaserstein, *Geom. Dedicata* 47 (1993), and the cubature, design and Hilbert-identity literature around it: Reznick's sums of even powers of real linear forms, and the Lyubich projective-cubature papers;
+- the even-`p` subspace results of the "question of Pietsch" literature.
+
+The searches were web searches, by the reviewer and by the author. They returned only:
+- whole-space characterizations, where a map preserving the norm on every vector is a generalized permutation for `p ≠ 2`;
+- preservers of parallel or triangle-equality pairs;
+- `ℓ_2 → ℓ_{2k}` embeddings and their cubature equivalents.
+
+None states a forcing result on a finite set of nonnegative inputs, or a carrier-size threshold. The check is a search, not a survey. If the result is found in the literature, it is recorded as known (S6).
+
+## 5. Open items
+
+- **T2(iii): OPEN.** Is the forcing threshold `2r` for every `r`, or bounded independently of `r`? No answer is conjectured. As data only, with no inference: the threshold is 4 at `p = 4` and at `p = 6`.
+- **T3(ii), arbitrary points: OPEN.** Whether every set of fewer than `2r + 1` admissible points forces, or which sets do, is not decided.
+  - At `r = 3` the `N = 4` grid's five points force (`fewer_points_force_r3`). The proof uses that grid's structure, including `x = 1`, so it says nothing about five arbitrary points.
+  - At `r = 2` the four points of the `N = 3` grid do not force (`not_forced_p4_N3`). Whether some other four points force is not decided.
+- **Odd and non-integer `p`:** open and not targeted. T1's method does not extend to them.
+- **T5, the source check on `main`, with no new physical assumption.** Labels as PLAN T5 defines them:
+
+| Hypothesis | Label | Source |
+|-|-|-|
+| H0 (power readout) | STAYS-OPEN | No OI result on `main` sources a modulus-only power readout. The product-carrier route trades H0 for a tensor encoding of amplitudes, multiplicativity of the readout and continuity. None of these is sourced. The trade is recorded and none of its conditions is adopted |
+| H1 (a linear map acts) | STAYS-OPEN | The native one-step maps are bijections, so their marginals are doubly stochastic, convex combinations of permutations (Main §3.2, Lemma "Reverse direction, scoped"). On permutation maps T1 is vacuous, since they satisfy its hypothesis and already have disjoint columns (K-mono). No OI result supplies a non-permutation linear action on amplitudes |
+| H2 (phase-free encoding) | STAYS-OPEN | It rests on W6 (BORN-MIX RESULT §5), which is open |
+| H3 (normalization on counting inputs) | STAYS-OPEN | The native counting pushforward is normalized. That the readout of `Aψ` is such a pushforward is W6 again |
+| P6 (some acting map is non-monomial) | STAYS-OPEN | BORN-MIX RESULT §4 lists candidates only, none a source |
+
+What the proofs use of H3 is less than H3, and this is proved:
+- normalization on the `N + 1` face inputs of one column pair (face forms);
+- or on any `2r + 1` pairwise non-proportional points (`disjoint_of_admissible_points`).
+
+This is not WEAKENED in PLAN T5's sense: the reduced condition is not implied by H0 together with results on `main`. It is recorded as a mathematical reduction of what the theorems consume.
+
+No proof needed a hypothesis outside H0–H3 (S2 was not triggered). The complex entries enter only through `Re(a · conj b)` and the Cauchy–Schwarz bound `β² ≤ αγ`. No result depends on complex matrix kinematics.
+
+## 6. Exclusion, not derivation
+
+Under H0–H3:
+- T1 excludes linear maps with overlapping column supports at `p = 2r`, `r ≥ 2`, on a carrier of size `N ≥ 2r`. For square maps with nonzero columns, these are the non-monomial maps.
+- T2(ii) excludes them at `p = 6` already for `N ≥ 4`.
+- An exclusion of those exponents also needs P6.
+
+These results:
+- derive neither the Born rule nor `p = 2`;
+- do not separate `p = 2` from `p = 1` (K-lin) or from odd or non-integer `p`;
+- source none of H0–H3 or P6;
+- say nothing about OI's preparation measure;
+- are not read as a constraint on OI's relating evolution.
+
+## 7. Owner conditions
+
+The owner conditions are #1059 comment 7453643987. Each is met as follows:
+- **Conditional theorems.** All results are recorded as conditional mathematical theorems within the finite model (§1, §2).
+- **Hypotheses open.** H0–H3 and P6 stay open; none is adopted as a physical premise.
+- **Obligation (a).** (a) stays open, and its scientific status is unchanged.
+- **O1 and (d).** O1 is not decided, no comparison with O1 options is made, and no formal target for (d) is adopted.
+- **Sharpness.** The bound on `N` was investigated with counterexamples (T2(i)), forced cells (T2(ii)) and weaker sufficient conditions (T3, and the H3 reduction of §5).
+- **Exclusion, not derivation.** §6 states the distinction.
+- **Deferrals and suspensions.** The deferral and suspension table of PLAN §8 is preserved unchanged. In particular, the #1082 measure analysis and C-1 are not touched, and coherent-evolution selection stays suspended.
+- **Hypotheses weakened or derived.** T5 is in §5.
+
+## 8. Remaining obligations
+
+- No manuscript, ledger or status surface is changed. Any bearing on `papers/Main.md` goes to the coordinator for §A.25 handling.
+- An independent non-author review is needed for what this commit adds beyond `96304937`: the T3 section, the S6 record and the T5 table.
+- Remediation plan for each open item (§A.46 item 4), all under #1059:
+  - **T2(iii).** Evidence level: two exponents decided. Missing: a statement for all `r`. Would resolve it: a kernel theorem either way.
+  - **T3(ii) for arbitrary points.** Evidence level: one forcing grid (r = 3) and one non-forcing grid (r = 2). Missing: a characterization of the forcing point sets. Would resolve it: a kernel theorem, or a witness for a specified set.
+  - **The novelty of T2(ii).** Evidence level: one web search by each of two parties. Missing: a survey of the design and cubature literature. Would resolve it: that survey, or a located prior statement.
+  - **H0–H3 and P6.** Missing: OI sources. Would resolve it: a sourced derivation on `main`.
+  - Each of these may remain open.
+- Landing is a separate owner decision (§A.46 item 8).
+
+## 9. §A.42 item 8 trace
+
+| Reference | Used by | Classification |
+|-|-|-|
+| `9630493739d6d1b0ba92c69d0ddd48892fada28c` (branch) | review provenance | provenance; the reviewed theorems are unchanged in this commit's module |
+| `255a8336` (branch) | plan provenance | provenance; PLAN.md blob unchanged |
+| #914 comments 7453478218, 7453648060, 7447093116; #1059 comment 7453643987 | authorization, conditions | provenance; quoted in PLAN.md |
+| BORN-MIX `RESULT.md` §4, §5 | T5 | on `main`; model-reviewed, not established; a source check, never a premise (§A.46 item 7) |
+| `papers/Main.md` §3.2, Lemma "Reverse direction, scoped" | T5, H1 | on `main` |
+| `OIBridge.C5Discovery` (`hadamard`, `hc_ne_zero`, `hadamard_not_monomial`) | K-quad, T4 | on `main` |
+| Aaronson quant-ph/0401062; Banach; Lamperti; Li–So; arXiv:2407.19276; Lyubich–Vaserstein 1993; Reznick | §4, S6 | external literature, independently checkable |
+
+No off-`main` content supports any theorem. Every theorem is re-established by checking `BornExpThreshold.lean` at this commit.
