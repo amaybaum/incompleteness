@@ -698,3 +698,62 @@ Outcome:
 - No source reached states, or evidently implies, L-coef, L, L-tay or G-row. Lemma L is not recorded as known.
 - The applicable tool found is the Biernacki–Krzyż lemma, together with its refinements by Yang and coauthors and by Mao–Tian. They decide the monotonicity of a quotient of power series with positive denominator coefficients and numerator coefficients of either sign. This is the tool route R-ratio names.
 - The S6 survey and the sources owed under §8 and §13.A stay owed. In particular, the full text of Reznick's memoir and of Lyubich–Vaserstein was not reached.
+
+### B. L-coef: a paper proof
+
+This is a paper proof, written for independent checking. It is not kernel-checked. Notation is that of AMENDMENT-1 §2: `r ≥ 2`, `n = r − 1`, `C = cosh z`, and `σ = 2 sinh(z/2)`. The proof works in `s = σ² = 2(C − 1) = 2t`. A coefficient in `s` is `2^i` times the coefficient in `t`, so nonnegativity in `s` is L-coef.
+
+**Coefficients of `T_k` at `1 + s/2`.** By the standard expansion of `T_k(1 + x)`, `T_k(1 + s/2) = Σ_i γ_k(i) s^i`, where:
+- `γ_k(0) = 1`;
+- for `i ≥ 1`, `γ_k(i) = (k/(k + i)) C(k + i, 2i) = k² ∏_{l=1}^{i−1} (k² − l²) / (2i)!`;
+- `γ_k(i)` is 0 for integers `0 ≤ k < i`;
+- consecutive terms satisfy `γ_k(i + 1)/γ_k(i) = (k² − i²)/((2i + 1)(2i + 2))`.
+
+**Step 1 (closed form).** Write `A(z) = cosh(nz) H_r(z)`, so that `L_r(cosh z) = A′(z) cosh(nz) − n A(z) sinh(nz)`.
+1. From `f_r = σ^{2r} − 2cosh(rz) = Σ_{|m|≤n} (−1)^{r+m} C(2r, r+m) e^{mz}`, `A(z) = Σ_{s=1}^{2n−1} (−1)^{s+1} (2n − s) C(2r, s + 1) sinh(sz)`.
+2. Summing that series by the binomial theorem gives `A = sinh((2n+1)z) + (2n+1) sinh z − σ^{2n+1} [cosh((n+½)z) + (2n+1) cosh((n−½)z)]`.
+3. Product-to-sum formulas then give `L_r = D_P − σ^{2n} Q`, where:
+   - `D_P = ((n+1)/2) T_{3n+1} + (1 + 2n − n²) T_{n+1} + ((2n+1)(n+1)/2) T_{n−1}`;
+   - `Q = ((n+1)/2) T_{2n+1} + n(n+1) T_{2n} + ((2n+1)(n+1)/2) T_{2n−1} + (1 + 2n − n²) T_1 + (3n² + n)`;
+   - all `T_k` are evaluated at `C`.
+
+**Step 2 (coefficients).** Because `σ^{2n} = s^n`, the coefficient of `s^i` in `L_r` is `ℓ_i = Σ_k d_k γ_k(i) − Σ_k q_k γ_{k}(i − n)`. Here `d_k` and `q_k` are the coefficients of `T_k` in `D_P` and `Q`, and the second sum is absent for `i < n`.
+
+**Step 3 (`i ≤ n − 1`).**
+- Write `p_i(x) = x ∏_{l=1}^{i−1} (x − l²)`, so that `γ_k(i) = p_i(k²)/(2i)!`.
+- `p_i` is real-rooted with largest root `(i − 1)²`. All its derivatives are therefore positive beyond that root, and it is convex on `[(i−1)², ∞)`.
+- For `n ≥ 3` the middle weight `1 + 2n − n²` is negative, and the node `(n+1)²` is a convex combination of `(3n+1)²` and `(n−1)²`, with weight `λ = 1/(2(n+1))` on the first. By convexity, `ℓ_i ≥ [(n+1)/2 − λ(n² − 2n − 1)] p_i((3n+1)²) + [(2n+1)(n+1)/2 − (1 − λ)(n² − 2n − 1)] p_i((n−1)²)` (up to the positive factor `1/(2i)!`).
+- Both brackets are nonnegative, because `n² − 2n − 1 ≤ (n+1)²`. So `ℓ_i ≥ 0`.
+- For `n ≤ 2` every weight is nonnegative.
+
+**Step 4 (`i = n`).**
+- `ℓ_n = (n + 1)[γ_{3n+1}(n)/2 − (n + 1)²]`.
+- Let `G(n) = γ_{3n+1}(n) = (3n+1) C(4n+1, 2n)/(4n+1)`. Then `G(1) = 8 = 2·2²`, and `G(n+1)/G(n) ≥ (5/9) · 2(4n+5)(4n+3)/((n+1)(2n+3)) > 9/4 ≥ (n+2)²/(n+1)²` for `n ≥ 1`.
+- So `G(n) ≥ 2(n + 1)²` by induction, and `ℓ_n ≥ 0`, with equality only at `n = 1`.
+
+**Step 5 (`i = n + j`, `1 ≤ j ≤ 2n + 1`).**
+- For these `j`, the terms in `T_{n+1}` and `T_1` cancel at `j = 1`, and vanish at `j ≥ 2`. The terms in `T_{n−1}` and the constant vanish.
+- So `ℓ_{n+j} = ((n+1)/2) γ_{3n+1}(n + j) (1 − F(j))`, with `F(j) = Φ_j B(j)`, where:
+  - `Φ_j = (2n + j − 2)! (2n + 2j)! / ((3n + 1)(2j)! (4n + j)!)`;
+  - `B(j) = (2n+1)(2n+j)(2n+j−1) + 4n²(2n+j−1)(2n+1−j) + (4n²−1)(2n+1−j)(2n−j)`.
+- `F(2n) = 1` exactly, since `B(2n) = 4n(3n+1)(4n−1)`.
+- `F(j + 1) ≥ F(j)` is equivalent to `M(n, j) = (2n+j−1)(2n+2j+1)(2n+2j+2) B(j+1) − (2j+1)(2j+2)(4n+j+1) B(j) ≥ 0`.
+- With `j = 1 + a` and `2n = j + 1 + b`, which cover exactly `1 ≤ j ≤ 2n − 1`, `M` is a polynomial in `a, b` with every coefficient nonnegative. This is an identity of polynomials, expanded symbolically for indeterminate `a, b`.
+- So `F` is nondecreasing on `1 ≤ j ≤ 2n`, `F(j) ≤ 1`, and `ℓ_{n+j} ≥ 0`.
+- At `j = 2n` and `j = 2n + 1`, `ℓ_{n+j} = 0`, so `deg L_r = 3n − 1`.
+
+**Step 6.** For `i ≥ 3n + 2`, every `γ` in Step 2 vanishes.
+
+**Conclusion (paper).** Every coefficient of `L_r(1 + t)` is nonnegative for every `r ≥ 2`, so L-coef holds. With `L_r(1) = 4r − 2 > 0`, L follows.
+
+**Checks made of this proof (guidance, not evidence for a label).**
+- The coefficient formula of Step 2, including the Step 4 identity, was compared with the direct expansion of `L_r(1 + s/2)` in exact rational arithmetic for `r = 2, …, 13`, and agreed at every coefficient.
+- The closed form of Step 1 was compared with the definition symbolically for `r = 2, …, 9`.
+- The Step 5 certificate, nonnegative coefficients in `a, b`, is a single symbolic computation, valid for all `n`.
+
+**Skepticism (§A.31).** The favourable outcome invites three specific doubts.
+1. *Step 1 for general `r`* is a hand derivation, checked symbolically for nine values only. It is the step a kernel proof must carry first.
+2. *Step 3's convexity argument* needs the weights in their exact form. It uses `n² − 2n − 1 ≤ (n + 1)²`, which holds for all `n`.
+3. *Step 5's polynomial `M`* was expanded by a computer algebra system, not by hand. It is a finite expansion and can be re-expanded independently.
+
+Neither the proof nor L-lit shows that the result is known. Novelty stays provisional (AMENDMENT-1 §6).
