@@ -33,9 +33,25 @@ Second theorem (LIN-REC). A holder whose state is `M a + N e + c`, with `M`, `N`
 environment `e` unconstrained, records `f a` iff `f` is constant on the cosets of
 `{a | M a ∈ range N}` (`lin_rec`); for an additive dynamics this is the holder's state after `t`
 steps from a ready start (`lin_holder`, `lin_rec_dynamics`).
+For the second-order update `leap ⇑F` with additive `F` the criterion holds in the native
+coordinates of `ι → Q × Q` (`lin_rec_native`), and for `ruleDynamics (waveRule d L 2 1)` in
+particular (`lin_rec_wave`), a theorem about that kernel map whose reading as the substratum's
+update is conditional on ledger items (xiii), (viii) and (x).
 
-Not claimed: any physical preparation or measurement sourcing; any statement about a particular
-native update beyond the additive form; any literature novelty of the counting.
+Lattice (OF-1.4). On finitely many sites, a region registers some function of its complement iff
+one of its sites reads a site outside it (`region_formsRecord_iff`). For the update
+`leap (waveRule d L 2 1).F`, which is ledger item (xiii)'s `ruleDynamics` with alphabet `ZMod 2`
+and `α = 1`, every proper nonempty region registers when `L ≥ 3` (`wave_region_registers`), and
+none does at `L = 2` (`wave_L2_no_register`). These are statements about that map; they bear on
+OI's substratum only under ledger items (viii), (x) and (xiii).
+
+Autonomy count (OF-1.5): the holder-autonomous bijections number `|V|! (|A|!)^|V|`
+(`card_autonomous`). Persistence (OF-2): `persist_lt_lcm`, `persist_quadratic`,
+`persist_construction`.
+
+Not claimed: any physical preparation or measurement sourcing; any statement about the native
+update beyond the additive form and the `waveRule` instance above; any literature novelty of the
+counting.
 -/
 
 namespace ObsFound
@@ -1352,7 +1368,8 @@ theorem control_lin_copy (c : ZMod 2) :
   simpa [sub_eq_zero] using this
 
 /-- **Control (REC-CHAR-E, prepared environment and holder).** Holder `Fin 3`, target and
-environment bits, joint preparation `{0} × E`: the bit is recordable. -/
+environment bits, holder prepared at `0`, environment free (`P = {0} × E`): the bit is
+recordable. -/
 theorem control_env_prepared_bit :
     ∃ φ : Equiv.Perm (Fin 3 × (Bool × Bool)),
       HoldsRecord (⇑φ) Prod.fst {s | (s.1, s.2.2) ∈ ({0} ×ˢ univ : Finset (Fin 3 × Bool))} 1
@@ -1381,6 +1398,23 @@ theorem control_swapEnv_direct :
     HoldsRecord (⇑swapEnv) Prod.fst {s | (s.1, s.2.2) ∈ (univ : Finset (Bool × Bool))} 1
       (fun s => s.2.1) :=
   ⟨id, fun _ _ => rfl⟩
+
+/-- **Control (REC-CHAR-E, environment prepared, holder free).** Holder `Fin 3`, target and
+environment bits, `P = V × {false}`: `∑_c ⌈3 · 1 / 4⌉ = 2 ≤ 3`, so the bit is recordable,
+while with `P = V × E` it is not (`control_env_unprepared_bit`). -/
+theorem control_env_only_prepared_bit :
+    ∃ φ : Equiv.Perm (Fin 3 × (Bool × Bool)),
+      HoldsRecord (⇑φ) Prod.fst {s | (s.1, s.2.2) ∈ ((univ : Finset (Fin 3)) ×ˢ {false})} 1
+        (fun s => id s.2.1) := by
+  rw [rec_char_env]
+  decide
+
+/-- **Independent control (OF-1.5).** Direct enumeration of the 24 bijections of
+`Fin 2 × Fin 2`: 8 are holder-autonomous, `2! · (2!)^2`. -/
+theorem control_card_autonomous_direct :
+    (Finset.univ.filter fun φ : Equiv.Perm (Fin 2 × Fin 2) =>
+      ∀ (v : Fin 2) (a a' : Fin 2), (φ (v, a)).1 = (φ (v, a')).1).card = 8 := by
+  decide
 
 end Controls
 
@@ -1436,3 +1470,8 @@ end ObsFound
 #print axioms ObsFound.lin_rec_native
 #print axioms ObsFound.coe_waveHom
 #print axioms ObsFound.lin_rec_wave
+#print axioms ObsFound.dependsOnlyOn_of_not_reads
+#print axioms ObsFound.torus_boundary
+#print axioms ObsFound.waveF_L2_eq_zero
+#print axioms ObsFound.control_env_only_prepared_bit
+#print axioms ObsFound.control_card_autonomous_direct

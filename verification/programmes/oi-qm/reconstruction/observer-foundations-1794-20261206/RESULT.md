@@ -24,18 +24,21 @@ lists only `propext`, `Classical.choice` and `Quot.sound` (section 2).
 | OF-1 controls | `delayed_record`, `otp_not_autonomous`, `otp_registers_odd`, `otp_no_record`, `swap_formsRecord`, `decoupled_no_record` | PROVED |
 | OF-2.1 controls | `copy_eternal`, `conveyor_eternal` | PROVED |
 | REC-CHAR controls | `control_swap_direct` (independent), `control_three_no_unprepared_bit`, `control_two_unprepared_bit`, `control_three_prepared_bit` | PROVED |
-| REC-CHAR-E controls | `control_swapEnv_direct` (independent), `control_env_prepared_bit`, `control_env_unprepared_bit` | PROVED |
+| REC-CHAR-E controls | `control_swapEnv_direct` (independent), `control_env_prepared_bit`, `control_env_unprepared_bit`, `control_env_only_prepared_bit` | PROVED |
 | LIN-REC (OF-6.3) | `lin_rec`, `lin_holder`, `lin_rec_dynamics` | PROVED |
 | LIN-REC controls | `control_lin_otp`, `control_lin_copy` (countercontrol) | PROVED |
 | OF-1.4 and path lemma | `region_formsRecord_iff`, `eq_of_not_reads`, `dependsOnlyOn_of_not_reads` | PROVED |
-| OF-1.4 instance, conditional on ledger item (xiii) | `wave_reads`, `torus_boundary`, `wave_region_registers` | PROVED |
+| OF-1.4 instance (read as a statement about OI's substratum only under ledger items (xiii), (viii) and (x)) | `wave_reads`, `torus_boundary`, `wave_region_registers` | PROVED |
 | OF-1.4 control (`L = 2`) | `waveF_L2_eq_zero`, `wave_L2_no_register` | PROVED |
-| OF-1.5 | `card_autonomous`, via `autonomousEquiv` | PROVED |
+| OF-1.5 | `card_autonomous`, via `autonomousEquiv`; independent control `control_card_autonomous_direct` | PROVED |
 | OF-2 rung target | `persist_lt_lcm`, `persist_quadratic`, `persist_construction` (section 6) | PROVED |
 | OF-2.2 | not built | OPEN |
 | LIN-REC native application | `leapHom`, `coe_leapHom`, `regionSplit`, `regionSplit_apply`, `splitDyn`, `splitDyn_iterate`, `lin_rec_native` | PROVED |
-| LIN-REC, `waveRule` instance (reading as the substratum's update conditional on ledger item (xiii)) | `waveHom`, `coe_waveHom`, `lin_rec_wave` | PROVED |
+| LIN-REC, `waveRule` instance (reading as the substratum's update conditional on ledger items (xiii), (viii) and (x)) | `waveHom`, `coe_waveHom`, `lin_rec_wave` | PROVED |
 | OF-3 to OF-6 (other than LIN-REC) | not built | OPEN |
+
+The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
+arithmetic (`⌈m_c/|A|⌉ = 1`; `2⌈|V|/2⌉ ≤ |V|` iff `|V|` is even) and are not stated in the kernel.
 
 `delayedPerm` is built from an explicit function and its explicit inverse, as review 2 required,
 in place of the plan's `Equiv.ofBijective` form. In place of the plan's direct
@@ -48,13 +51,11 @@ recorded in the kernel file.
 **Rung verdicts.**
 - OF-1: the core propositions (REC-CHAR with REC-CHAR-E, OF-1.1, OF-1.3, OF-1.4, OF-1.5) and every
   named control (`delayed_record`, the one-time pad, the `L = 2` control) are PROVED. Verdict:
-  ESTABLISHED at the following scope. Finite holder and target; necessity for every fixed
+  ESTABLISHED at the following scope. Finite holder and target; bijectivity (H-bij, Main's representation choice) and finiteness (H-fin, open as a physical claim) as hypotheses of the results that use them; necessity for every fixed
   bijection at every time; sufficiency by an arbitrary bijection of the carrier, not a local or
-  native update; OF-1.4 for finitely many sites and any update, its `waveRule` instance
-  conditional on ledger item (xiii) with alphabet `ZMod 2`, `α = 1` and `L ≥ 3`.
+  native update; OF-1.4 for finitely many sites and any update, its `waveRule` instance (alphabet `ZMod 2`, `α = 1`, `L ≥ 3`) a theorem about that map, read as a statement about OI's substratum only under ledger items (xiii), (viii) and (x).
 - OF-2: the registered target statements and the named controls (`copy_eternal`,
-  `conveyor_eternal`) are PROVED. The target is settled for a bit (`k = 2`, `Θ(N²)`, section 6);
-  the least carrier for `k ≥ 3` beyond the upper bound, and OF-2.2, are OPEN. No rung verdict is
+  `conveyor_eternal`) are PROVED. For a bit (`k = 2`), the least carrier size is determined up to an additive constant: a window of length `W` needs `N > 2√W` (`persist_quadratic`), and the construction attains `W ≥ N²/4 − 5` on carriers `V × Bool` of every even size `N ≥ 6` (paper arithmetic on `persist_construction`, section 6). The exact least carrier, the least `|V|`, the least carrier for `k ≥ 3` beyond the upper bound, and OF-2.2 are OPEN. No rung verdict is
   recorded for OF-2.
 - No other rung verdict is recorded.
 
@@ -67,7 +68,7 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 50 propositions listed below. 48 print
+The file ends with one `#print axioms` line for each of the 55 propositions listed below. 53 print
 "depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
 "does not depend on any axioms".
 
@@ -121,6 +122,11 @@ The file ends with one `#print axioms` line for each of the 50 propositions list
     'ObsFound.lin_rec_native' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.coe_waveHom' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.lin_rec_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.dependsOnlyOn_of_not_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.torus_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.waveF_L2_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_env_only_prepared_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_card_autonomous_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -140,14 +146,18 @@ additive `F`, `leap ⇑F` is additive (`leapHom`), the sites split additively in
 and environment regions (`regionSplit`), and the record criterion holds in the native
 coordinates of `ι → Q × Q` (section 7). `lin_rec_wave` states it for
 `(ruleDynamics (waveRule d L 2 1)).φ`. That is a theorem about the kernel's `waveRule`
-definition; its reading as the substratum's own update is conditional on ledger item (xiii).
+definition; its reading as the substratum's own update is conditional on ledger items (xiii), (viii) (the site split) and (x) (the nearest-neighbour form).
 
 OF-1.4's equivalence holds for any update on finitely many sites; `Reads` is Main §3.3's edge
 relation of `G_φ`, unsymmetrized. Its `waveRule` instance uses the second-order form of ledger
-item (xiii), a posit of the selected lattice model, and holds conditionally on it; it says that
+item (xiii), a posit of the selected lattice model. The kernel statement is unconditional for that map; it applies to OI's substratum only under (xiii), site factorization (viii) and the nearest-neighbour range (x). It says that
 every proper nonempty region of the torus is coupled to its complement in one step, not that the
 region holds a record of any particular quantity. At `L = 2` with alphabet `ZMod 2` the wave rule
 vanishes, so that update is site-local.
+
+`card_autonomous` kernel-checks Main §2.3's count of holder-autonomous (shear) bijections. Main's
+further statement, that `T` is a permutation matrix exactly for these bijections, is not
+checked here.
 
 REC-CHAR's sufficiency witness is an arbitrary bijection of `V × A`; it shows which carriers
 admit recording, not that a local or native update realizes it. Its necessity half constrains
@@ -168,15 +178,19 @@ questions of #866 or the readiness records.
   injectivity count of reversible maps (Landauer 1961; Bennett 1973, 1982), the same count as
   `reversible-readiness-914-20261202/A-THEOREM-RESULT.md` in the dual direction: CONFIRMING.
 - **REC-CHAR-E:** part of the same result. With `P = V × E` its condition reduces to REC-CHAR's
-  at `PV = V`, so an unprepared environment neither helps nor hinders; preparing the environment
-  jointly with the holder lowers the demand (`control_env_prepared_bit` against
-  `control_env_unprepared_bit`). The one-time pad is one dynamics that fails, not a capacity
+  at `PV = V`, so an unprepared environment neither helps nor hinders; preparation enters only through `|P|`, so preparing the holder, the environment or both lowers the demand (holder prepared: `control_env_prepared_bit` against `control_env_unprepared_bit`; environment prepared, holder free: `control_env_only_prepared_bit`). The one-time pad is one dynamics that fails, not a capacity
   obstruction.
 - **LIN-REC: ELABORATING.** It is the standard unknown-input observability fact for linear
   channels; its use here is instrumental for §7(ii).
-- OF-1.1, OF-1.3 and OF-2.1: ELABORATING, as the plan expected.
-- OF-2 target (`persist_*`), OF-1.4 and OF-1.5: their classification is left to the result
-  review.
+- OF-1.1 and OF-1.3: ELABORATING, as the plan expected.
+- OF-2 target (`persist_*`): NEW at corpus level, with no literature novelty (finite recurrence
+  and the maximization of `lcm(ℓ₁, ℓ₂)` under `ℓ₁ + ℓ₂ ≤ N`, a two-part case of Landau's
+  function). OF-2.1: CONFIRMING.
+- OF-1.4 and the `waveRule` instance: ELABORATING. The path lemma: CONFIRMING (a kernel check of
+  Main §3.3's finiteness step).
+- OF-1.5: CONFIRMING (a kernel check of Main §2.3's count; the order of a wreath product).
+- The native application of LIN-REC (`leapHom`, `regionSplit`, `splitDyn`, `lin_rec_native`,
+  `lin_rec_wave`): ELABORATING.
 
 ## 6. OF-2: registered signatures and evidence
 
@@ -216,14 +230,15 @@ the two ready states; it is stated with divisibility and needs no coprimality hy
 Reading, paper arithmetic on the kernel statements: for coprime `ℓ₀, ℓ₁` the construction holds a
 bit on `[1, ℓ₀ℓ₁ − 1]` on a carrier of size `N = ℓ₀ + ℓ₁`. For even `N = 2n ≥ 6`, the odd lengths
 `n ± 1` (`n` even) or `n ± 2` (`n` odd) are coprime and give a window of at least `N²/4 − 5`.
-With `persist_quadratic`, the longest window for a bit from a ready state is `Θ(N²)` in the
-carrier size, with recurrence as the obstruction. Only this reading uses coprimality. The upper
+With `persist_quadratic`, the longest window for a bit from a ready state is `Θ(N²)` along carriers `V × Bool` of even size `N`, with recurrence as the obstruction. Reading `persist_construction` as recording the bit uses `formsRecord_bool_iff` and the injectivity of a nonconstant two-valued `q`; this step is not stated in the kernel. Only this reading uses coprimality. The upper
 bound holds for every `k ≥ 2`; the least carrier for a `k`-valued record with `k ≥ 3` is not
 addressed beyond it, and is OPEN.
 
 **Exhaustive finite computation (plan §7(i)).** `comp/persist.py` enumerates every bijection of
 `V × A` at the four registered sizes, every partition of `A` with `k ≥ 2` classes and the ready
-state `0` (every other ready state is the same up to relabelling `V`), over one full period.
+state `0` (every other ready state is the same up to relabelling `V`), over one full period. Registering windows in the sense of `FormsRecord`, where the recorded
+function may change with `t`, were not computed; the windows reported are for a fixed partition
+`q`, which includes the full record.
 Output (`comp/persist.out`), the longest window from `t = 1` and the longest run anywhere, by `k`:
 
     2 2 from t=1: {2: 2} any window: {2: 2}
@@ -242,10 +257,7 @@ The stage gate requires signatures before proofs. The following were registered 
 proof attempt, approved at the stage gate as registered, and then proved without change to the
 statements; all are PROVED (section 1). `leapHom` makes `leap` additive, `regionSplit` splits
 the sites, and `lin_rec_native` states the criterion in the native
-coordinates, for the update `leap ⇑F` on `ι → Q × Q` itself. `lin_rec_wave` is its instance for
-the selected model's update `(ruleDynamics (waveRule d L 2 1)).φ`, conditional on ledger item
-(xiii): it is a theorem about the kernel's `waveRule` definition, and its reading as the
-substratum's own update holds only under that posit. The holder `H` starts in the configuration
+coordinates, for the update `leap ⇑F` on `ι → Q × Q` itself. `lin_rec_wave` is its instance for the selected model's update `(ruleDynamics (waveRule d L 2 1)).φ`: it is a theorem about the kernel's `waveRule` definition, and its reading as the substratum's own update is conditional on ledger items (xiii), (viii) (the site split) and (x) (the nearest-neighbour form). The holder `H` starts in the configuration
 `r`; the target `T` and the environment, every other site, are free. The kernel file imports
 `OIBridge.SecondOrderDrive` for `ruleDynamics`.
 
@@ -375,9 +387,7 @@ the target by the `K_t` of `lin_rec_wave`. The direct-simulation control codes t
 separately and agrees with `r_t` wherever it was run. This correspondence is stated, not
 kernel-checked.
 
-**Reading, conditional on ledger item (xiii).** At these sizes and for these regions, a
-single-site holder with the environment free records no part of the target at any time
-(`r_t = 0`), while with no environment the holder records up to both components; at `L = 2`
+**Reading, conditional on ledger items (xiii), (viii) and (x).** At these sizes, for the holder `{0}` and the single-site targets computed (the neighbour `e₀`, and at `L = 4` the site `(⌊L/2⌋, 0, …)`), the holder with the environment free records no part of the target at any `t ≤ 2 · period` (`r_t = 0`), while with no environment the holder records up to both components; at `L = 2`
 nothing reaches the holder. This is exact finite computation at the listed sizes only. No general
 statement about single-site holders is made.
 
