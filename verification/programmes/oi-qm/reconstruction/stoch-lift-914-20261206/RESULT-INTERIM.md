@@ -431,3 +431,63 @@ The record-algebra half follows by conditional expectation on a finite σ-algebr
 **Budget.** Two to three hours of Lean. No computation.
 
 **Limit.** It decides finite volume only. Volume-uniform RB beyond A5 stays open, and no 3D torus beyond (ℤ/2)³ is small enough for exact computation of the zero-defect correlation.
+
+### 9.1 Registered kernel statements (Q2 first, then Q1; approved by the coordinator)
+
+Both questions proceed under the productivity tests and limits of §9. The statements below typecheck with `sorry` and are fixed before any proof. A statement that fails is reported with a counterexample and a proposed replacement, and it is not edited. Neither result adopts or retires A5.
+
+**Q2** (new file `lean/FiniteCarrier.lean`).
+- `not_RB_of_kernel` is the abstract step. A vector in the kernel of the law with nonzero correlation with b refutes RB(C) for every C.
+- `finite_not_RB` is the finite-carrier instance, with these ingredients:
+  - inner product: counting measure on a finite X, in `EuclideanSpace ℝ X`;
+  - law terms: the permutation operators of bijections σ_i, f ↦ f ∘ σ_i⁻¹, with coefficients summing to zero. The binary cubic law has terms U, U⁻¹ and the six translations, with coefficients 1, 1 and −⅓ (six times).
+  - common fixed point: x₀, for example the all-zero configuration;
+  - target: b with b(x₀) ≠ 0.
+
+  Uniform probability measure only rescales the inner product, which does not affect the negation.
+- `factor_exact_escape` is the record half. K is a record subspace invariant under each law term and its inverse, i.e. a factor, and K contains b. The kernel vector is projected into K, giving an exact escape with δ_O = δ = 0, the same correlation, and no larger norm.
+
+```lean
+theorem not_RB_of_kernel {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {ι : Type*} [Fintype ι] (W : ι → E →L[ℝ] E) (a : ι → ℝ) (b v : E)
+    (hv : ∑ i, a i • W i v = 0) (hbv : ⟪b, v⟫_ℝ ≠ 0) (C : ℝ) :
+    ¬ ∀ lam : ℝ, 0 < lam → ∀ Z : E,
+      ⟪b, Z⟫_ℝ ^ 2 ≤ C / lam * (‖∑ i, a i • W i Z‖ ^ 2 + lam ^ 2 * ‖Z‖ ^ 2)
+theorem finite_not_RB {X : Type*} [Fintype X] [DecidableEq X] {ι : Type*} [Fintype ι]
+    (σ : ι → X ≃ X) (a : ι → ℝ) (ha : ∑ i, a i = 0) (x₀ : X) (hfix : ∀ i, σ i x₀ = x₀)
+    (b : EuclideanSpace ℝ X) (hb : b x₀ ≠ 0) (C : ℝ) :
+    ¬ ∀ lam : ℝ, 0 < lam → ∀ Z : EuclideanSpace ℝ X,
+      ⟪b, Z⟫_ℝ ^ 2 ≤ C / lam *
+        (‖∑ i, a i • LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (σ i) Z‖ ^ 2 + lam ^ 2 * ‖Z‖ ^ 2)
+theorem factor_exact_escape {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (K : Submodule ℝ E) [K.HasOrthogonalProjection] {ι : Type*} [Fintype ι]
+    (W : ι → E ≃ₗᵢ[ℝ] E) (hK : ∀ i, ∀ x ∈ K, W i x ∈ K) (hK' : ∀ i, ∀ x ∈ K, (W i).symm x ∈ K)
+    (a : ι → ℝ) (v b : E) (hv : ∑ i, a i • W i v = 0) (hb : b ∈ K) :
+    ∃ Z ∈ K, ∑ i, a i • W i Z = 0 ∧ ⟪b, Z⟫_ℝ = ⟪b, v⟫_ℝ ∧ ‖Z‖ ≤ ‖v‖
+```
+
+**Q1** (added to `lean/PastClosure.lean`).
+- `mem_of_symm_invariant_finite` is `mem_of_symm_invariant` with `Module.Free` removed.
+- `principal_oneSided_finite` is `principal_oneSided` with `[Module.Free R M]` removed and otherwise as registered in §7.1, E bound in place.
+- `finiteness_needed` is the counterexample on the infinitely generated module ℤ →₀ ℚ over ℚ, with φ the shift.
+
+```lean
+theorem mem_of_symm_invariant_finite {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    [Module.Finite R M] (φ : M ≃ₗ[R] M) (G : Submodule R M) (h : ∀ x ∈ G, φ.symm x ∈ G) :
+    ∀ x ∈ G, φ x ∈ G
+theorem principal_oneSided_finite
+    {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
+    {ι : Type*} [Fintype ι] (φ : ι → M ≃ₗ[R] M) (a : ι → ℝ) (G : Submodule R M)
+    (htest : ∀ i, (∀ x ∈ G, φ i x ∈ G) ∨ (∀ x ∈ G, (φ i).symm x ∈ G))
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    (χ : M → E) (W : ι → E →L[ℝ] E) (hW : ∀ i w, W i (χ w) = χ (φ i w))
+    (C : ℝ) (b : E)
+    (hRB : ∀ lam : ℝ, 0 < lam → ∀ Z : E,
+      ⟪b, Z⟫_ℝ ^ 2 ≤ C / lam * (‖∑ i, a i • W i Z‖ ^ 2 + lam ^ 2 * ‖Z‖ ^ 2)) :
+    let K := (Submodule.span ℝ (χ '' (G : Set M))).topologicalClosure
+    ∀ F ∈ K, K.starProjection (∑ i, a i • W i F) = ∑ i, a i • W i F ∧
+      ⟪b, F⟫_ℝ ^ 2 ≤ 2 * C * ‖F‖ * ‖K.starProjection (∑ i, a i • W i F)‖
+theorem finiteness_needed :
+    ∃ (φ : (ℤ →₀ ℚ) ≃ₗ[ℚ] (ℤ →₀ ℚ)) (G : Submodule ℚ (ℤ →₀ ℚ)),
+      (∀ x ∈ G, φ.symm x ∈ G) ∧ ¬ ∀ x ∈ G, φ x ∈ G
+```
