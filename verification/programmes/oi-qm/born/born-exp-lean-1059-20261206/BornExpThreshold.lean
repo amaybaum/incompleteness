@@ -2205,3 +2205,131 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.pairWr
 #print axioms OIBorn.ExpThreshold.pairWr_four
 #print axioms OIBorn.ExpThreshold.pairWr_cross_r1
+
+/-! ## Lemma L (AMENDMENT-1): definitions and controls
+
+`f_r(C) = 2^r (C − 1)^r − 2 T_r(C)` and, with `n = r − 1`,
+`L_r = n f_r′ (C² − 1) U_{n−1} T_n + n² f_r − (f_r″ (C² − 1) + f_r′ C) T_n²`. The statements here
+are polynomial identities and inequalities; none of them assumes or concludes anything about
+amplitudes, linear maps or normalization. Lemma L itself is not proved here. -/
+
+namespace OIBorn.ExpThreshold
+
+section LemmaL
+
+open Polynomial.Chebyshev
+
+/-- `f_r(C) = 2^r (C − 1)^r − 2 T_r(C)`. -/
+noncomputable def lemF (r : ℕ) : ℝ[X] :=
+  (2 : ℝ[X]) ^ r * (X - 1) ^ r - 2 * T ℝ (r : ℤ)
+
+/-- The construction `L` applied to a polynomial `f`; here `n = r − 1`, so `U_{n−1} = U_{r−2}`
+and `T_n = T_{r−1}`. -/
+noncomputable def lemLOf (r : ℕ) (f : ℝ[X]) : ℝ[X] :=
+  ((r - 1 : ℕ) : ℝ[X]) * derivative f * (X ^ 2 - 1) * U ℝ ((r : ℤ) - 2) * T ℝ ((r : ℤ) - 1)
+    + ((r - 1 : ℕ) : ℝ[X]) ^ 2 * f
+    - (derivative (derivative f) * (X ^ 2 - 1) + derivative f * X) * T ℝ ((r : ℤ) - 1) ^ 2
+
+/-- `L_r`. -/
+noncomputable def lemL (r : ℕ) : ℝ[X] := lemLOf r (lemF r)
+
+lemma lemL_eq (r : ℕ) : lemL r = lemLOf r (lemF r) := rfl
+
+lemma lemF_eval_one (r : ℕ) (hr : 1 ≤ r) : (lemF r).eval 1 = -2 := by
+  unfold lemF
+  simp [T_eval_one, zero_pow (by omega : r ≠ 0)]
+
+lemma lemF_derivative_eval_one (r : ℕ) (hr : 2 ≤ r) :
+    (derivative (lemF r)).eval 1 = -2 * (r : ℝ) ^ 2 := by
+  unfold lemF
+  have h2 : derivative ((2 : ℝ[X]) ^ r) = 0 := by
+    rw [show (2 : ℝ[X]) ^ r = Polynomial.C (2 ^ r) by rw [Polynomial.C_pow]; rfl]
+    exact derivative_C
+  have hT := derivative_T_eval_one (R := ℝ) (r : ℤ)
+  simp only [derivative_sub, derivative_mul, h2, zero_mul, zero_add, derivative_pow,
+    eval_sub, eval_mul, eval_pow, eval_C, eval_X, eval_one, sub_self,
+    zero_pow (by omega : r - 1 ≠ 0), mul_zero, zero_mul, derivative_ofNat] at *
+  simp [hT]
+
+/-- C-L1: `L_r(1) = 4r − 2` for every `r ≥ 2`. -/
+lemma lemL_eval_one (r : ℕ) (hr : 2 ≤ r) : (lemL r).eval 1 = 4 * r - 2 := by
+  have hf := lemF_eval_one r (by omega)
+  have hd := lemF_derivative_eval_one r hr
+  have hT : (T ℝ ((r : ℤ) - 1)).eval 1 = 1 := T_eval_one (R := ℝ) _
+  unfold lemL lemLOf
+  simp only [eval_add, eval_sub, eval_mul, eval_pow, eval_X, eval_one, eval_natCast, hf, hd, hT]
+  have : ((r - 1 : ℕ) : ℝ) = r - 1 := by rw [Nat.cast_sub (by omega)]; simp
+  rw [this]; ring
+
+/-- C-L2: `L_2 = 6`. -/
+lemma lemL_two : lemL 2 = Polynomial.C 6 := by
+  unfold lemL lemLOf lemF
+  have h1 : ((2 : ℕ) : ℤ) - 1 = 1 := by norm_num
+  have h0 : ((2 : ℕ) : ℤ) - 2 = 0 := by norm_num
+  have h2 : ((2 : ℕ) : ℤ) = 2 := by norm_num
+  rw [h1, h0, h2, T_two, T_one, U_zero]
+  simp only [derivative_sub, derivative_mul, derivative_pow, derivative_X, derivative_one,
+    derivative_ofNat]
+  norm_num
+  rw [show (Polynomial.C (2 : ℝ)) = 2 from map_ofNat Polynomial.C 2,
+    show (Polynomial.C (6 : ℝ)) = 6 from map_ofNat Polynomial.C 6]
+  ring
+
+lemma chebT_three : T ℝ 3 = 4 * X ^ 3 - 3 * X := by
+  rw [show (3 : ℤ) = 1 + 2 by norm_num, T_add_two, show (1 : ℤ) + 1 = 2 by norm_num, T_two,
+    T_one]
+  ring
+
+lemma lemL_three_poly :
+    lemL 3 = 120 * (X - 1) ^ 5 + 600 * (X - 1) ^ 4 + 960 * (X - 1) ^ 3 + 480 * (X - 1) ^ 2
+      + 90 * (X - 1) + 10 := by
+  unfold lemL lemLOf lemF
+  have h1 : ((3 : ℕ) : ℤ) - 1 = 2 := by norm_num
+  have h0 : ((3 : ℕ) : ℤ) - 2 = 1 := by norm_num
+  have h3 : ((3 : ℕ) : ℤ) = 3 := by norm_num
+  rw [h1, h0, h3, chebT_three, T_two, U_one]
+  simp only [derivative_sub, derivative_mul, derivative_pow, derivative_X, derivative_one,
+    derivative_ofNat, derivative_add]
+  norm_num
+  rw [show (Polynomial.C (2 : ℝ)) = 2 from map_ofNat Polynomial.C 2,
+    show (Polynomial.C (3 : ℝ)) = 3 from map_ofNat Polynomial.C 3]
+  ring
+
+/-- C-L3: the coefficients of `t ↦ L_3(1 + t)`, as stated in advance. -/
+lemma lemL_three_comp :
+    (lemL 3).comp (X + 1) = Polynomial.C 120 * X ^ 5 + Polynomial.C 600 * X ^ 4
+      + Polynomial.C 960 * X ^ 3 + Polynomial.C 480 * X ^ 2 + Polynomial.C 90 * X
+      + Polynomial.C 10 := by
+  rw [lemL_three_poly]
+  simp only [add_comp, mul_comp, pow_comp, sub_comp, X_comp, ofNat_comp, one_comp]
+  simp only [map_ofNat]
+  ring
+
+/-- CC-dom: `L_3(−1) = −170`, so the domain `C ≥ 1` cannot be dropped from Lemma L. -/
+lemma lemL_three_eval_neg_one : (lemL 3).eval (-1) = -170 := by
+  rw [lemL_three_poly]; norm_num
+
+lemma lemLOf_neg (r : ℕ) (f : ℝ[X]) : lemLOf r (-f) = -lemLOf r f := by
+  unfold lemLOf; simp only [derivative_neg]; ring
+
+/-- CC-sign at `r = 2`: with `−f_2` in place of `f_2` the value at `C = 1` is negative. -/
+example : (lemLOf 2 (-lemF 2)).eval 1 = -(4 * 2 - 2) := by
+  rw [lemLOf_neg, eval_neg, ← lemL_eq, lemL_eval_one 2 le_rfl]; norm_num
+
+/-- CC-sign at `r = 3`. -/
+example : (lemLOf 3 (-lemF 3)).eval 1 = -(4 * 3 - 2) := by
+  rw [lemLOf_neg, eval_neg, ← lemL_eq, lemL_eval_one 3 (by norm_num)]; norm_num
+
+end LemmaL
+
+end OIBorn.ExpThreshold
+
+#print axioms OIBorn.ExpThreshold.lemF_eval_one
+#print axioms OIBorn.ExpThreshold.lemF_derivative_eval_one
+#print axioms OIBorn.ExpThreshold.lemL_eval_one
+#print axioms OIBorn.ExpThreshold.lemL_two
+#print axioms OIBorn.ExpThreshold.chebT_three
+#print axioms OIBorn.ExpThreshold.lemL_three_poly
+#print axioms OIBorn.ExpThreshold.lemL_three_comp
+#print axioms OIBorn.ExpThreshold.lemL_three_eval_neg_one
+#print axioms OIBorn.ExpThreshold.lemLOf_neg

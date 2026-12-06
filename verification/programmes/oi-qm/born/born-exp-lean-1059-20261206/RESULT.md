@@ -757,3 +757,20 @@ This is a paper proof, written for independent checking. It is not kernel-checke
 3. *Step 5's polynomial `M`* was expanded by a computer algebra system, not by hand. It is a finite expansion and can be re-expanded independently.
 
 Neither the proof nor L-lit shows that the result is known. Novelty stays provisional (AMENDMENT-1 §6).
+
+### C. Controls (AMENDMENT-1 §4, kernel)
+
+The definitions `lemF`, `lemLOf` and `lemL` of AMENDMENT-1 §2 and the controls of §4 are added to `BornExpThreshold.lean` in a new section, `LemmaL`, after every existing declaration; no existing line changes. All are green:
+- *C-L1:* `lemL_eval_one`, `(lemL r).eval 1 = 4 * r - 2` for every `r ≥ 2`, from `lemF_eval_one` (`f_r(1) = −2`) and `lemF_derivative_eval_one` (`f_r′(1) = −2r²`, through Mathlib's `derivative_T_eval_one`).
+- *C-L2:* `lemL_two`, `lemL 2 = Polynomial.C 6`.
+- *C-L3:* `lemL_three_comp`, the six coefficients stated in advance, through `lemL_three_poly` (`L_3` written in powers of `X − 1`) and `chebT_three` (`T_3 = 4X³ − 3X`, from Mathlib's `T_add_two`).
+- *CC-dom:* `lemL_three_eval_neg_one`, `(lemL 3).eval (-1) = -170`.
+- *CC-sign:* the two `example`s of §4 at `r = 2, 3`, through `lemLOf_neg` (`lemLOf r (-f) = -lemLOf r f`, for every `r` and `f`) and C-L1.
+- *K-axioms:* every new `#print axioms` line lists exactly `propext`, `Classical.choice` and `Quot.sound`. The file contains no `sorry`, `admit` or `native_decide`.
+- *Inherited controls:* the controls of §13.D are unchanged.
+
+**Elaboration-only change (AMENDMENT-1 §2).** With `open Polynomial Polynomial.Chebyshev`, the name `C` is ambiguous between the constant embedding `Polynomial.C` and Mathlib's Chebyshev family `Polynomial.Chebyshev.C`. The statements of C-L2 and C-L3 therefore write `Polynomial.C`, which is the constant polynomial the amendment means; and the section opens `Polynomial.Chebyshev` locally, inside `LemmaL`, rather than for the whole namespace. The mathematical content is unchanged.
+
+**Resources (S4 as amended).** Baseline in this session, on this machine: the import-only file reached 6.48 GB in 4.5 s. The module with this section reached 7.13 GB in 43 s, 0.65 GB above the baseline. 35 axiom lines, all within K-axioms.
+
+**End of stage A1.** A1 runs from `1616c53e` (L-lit, 11:20:16 UTC) to this commit. It ends with a paper proof of L-coef written in RESULT at `eaaffa37` (§14.B), which is the first entry condition of session A2 (AMENDMENT-1 §5). No refutation was found, so no refutation stop applies. R-ratio, R-tay and R-dual were not pursued: the L-coef route, first in the registered order, gave a paper proof, so the R-dual stop does not apply. The P-stop does not apply.
