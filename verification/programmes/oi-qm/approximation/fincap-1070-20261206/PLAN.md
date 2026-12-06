@@ -1,9 +1,10 @@
-# FINCAP-1: finite observational capacity (plan, r1)
+# FINCAP-1: finite observational capacity (plan, r1a)
 
 - **Accountable Issue:** #1070 (KINF-V4). Linked: #1037 (OI-CARD, sub-unit U1), #1500 (OIQM-UNBOUNDED,
   link O2). #872 is linked from #1500 as a pointer only; it gets no target of its own here.
-- **Status:** draft, awaiting independent review. Nothing has been proved, computed or committed in
-  Lean for this plan. No premise is introduced, adopted or changed.
+- **Status:** independently reviewed: REVISE on r0, then ACCEPT on the r1 delta at `db5dfae2` with
+  two nits, which r1a applies (§3.1, `avail_infinite_of_V4`; §4, T-B1 route). No premise is
+  introduced, adopted or changed.
 - **Drafting snapshot `D`:** `main` at `e91285aafa24ddecfa2e4f5f12196f55fd9e5fde`. That commit contains
   the merged FINPREC-LEAN-1 record. Every module and identifier cited below was checked to exist
   at `D`.
@@ -139,8 +140,7 @@ theorem avail_infinite_of_cone_eq {d : ℕ} (hd : 2 ≤ d) {A : Set ((Fin d → 
 theorem avail_infinite_of_V4 {d : ℕ} (hd : 2 ≤ d) {G : Set ((Fin d → ℝ) ≃ᵃ[ℝ] (Fin d → ℝ))}
     {r : (Fin d → ℝ) →ᵃ[ℝ] ℝ} {avail : Set ((Fin d → ℝ) →ᵃ[ℝ] ℝ)}
     (hG : PreservesBody (eball d) G) (hP1 : SharpSeed (eball d) r)
-    (hK : BoundaryTransitive (eball d) G) (hV4 : SeedOrbitAvailable G r avail)
-    (hE : EffectsOn (eball d) avail) : avail.Infinite
+    (hK : BoundaryTransitive (eball d) G) (hV4 : SeedOrbitAvailable G r avail) : avail.Infinite
 theorem seedOrbit_infinite {d : ℕ} (hd : 2 ≤ d) {G : Set ((Fin d → ℝ) ≃ᵃ[ℝ] (Fin d → ℝ))}
     {r : (Fin d → ℝ) →ᵃ[ℝ] ℝ} (hG : PreservesBody (eball d) G) (hP1 : SharpSeed (eball d) r)
     (hK : BoundaryTransitive (eball d) G) : (seedOrbit G r).Infinite
@@ -172,7 +172,9 @@ The axis family instance (`maxConeOf axisFamily ≠ maxCone (eball 3)`) is a cor
 
 The two V4 forms of T-A1c, `avail_infinite_of_V4` and `seedOrbit_infinite`, follow from
 `sharpFamily_subset_avail` alone, since `sharpFamily d` is infinite for `d ≥ 2`. They do not need
-T-A1 or `maxConeOf_avail_eq`, and `hE` is not used by that route.
+T-A1 or `maxConeOf_avail_eq`, so `avail_infinite_of_V4` carries no `EffectsOn` hypothesis (r1a
+drops the unused `hE` of r1). C-A3 keeps its `EffectsOn` conjunct: the V4 hypotheses are then
+jointly satisfiable together with the effect condition of `maxConeOf_avail_eq`.
 
 **Deferred, not registered.** A quantified margin at `d = 2` is set aside: it is classical planar
 geometry (circumscribed polygons), it concerns one slice only, and #1070's question needs only
@@ -331,11 +333,11 @@ on infinite orbits and fix `δ, η > 0`.
 
 1. Truncate the periodic weight to a finite set `S` of points on finite orbits carrying all but
    `δ` of it. The partial law `k ↦ ∑_{c ∈ S} μ c ξ((g^k) c)` is `P`-periodic, with `P` a common
-   period of the points of `S`. Write `c₀` for its value at `k₀`.
+   period of the points of `S`. Write `v₀` for its value at `k₀`.
 2. Along `k₀ + P j`, `benchmark_near` (with `gateLaw_eq_half`) gives a `j` with the gate within
    `η` of `1` and another with the gate within `η` of `0`.
 3. The aperiodic part lies in `[0, m]` and the periodic tail in `[0, δ]`. Tracking then gives
-   `c₀ + δ + m ≥ 1 - η - ε` and `c₀ ≤ η + ε`, so `m ≥ 1 - 2ε - 2η - δ`. Let `δ, η → 0`.
+   `v₀ + δ + m ≥ 1 - η - ε` and `v₀ ≤ η + ε`, so `m ≥ 1 - 2ε - 2η - δ`. Let `δ, η → 0`.
 
 **T-B1c.** Under `hfin` the infinite-orbit weight is `0`, so T-B1 gives `1 - 2ε ≤ 0`.
 
