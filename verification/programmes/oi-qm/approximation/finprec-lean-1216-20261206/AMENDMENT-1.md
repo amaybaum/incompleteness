@@ -19,6 +19,8 @@
   `Real.exists_int_int_abs_mul_sub_le`). With the first import, the five
   statements below (three registered, two controls) were elaborated with `sorry` bodies against
   the file at `1cdd491e`, to check that they are well-formed; no proof was attempted.
+  The independent confirmation review re-elaborated them with both imports against the file at
+  `11c63947`; only `sorry` warnings resulted.
 
 ***
 
