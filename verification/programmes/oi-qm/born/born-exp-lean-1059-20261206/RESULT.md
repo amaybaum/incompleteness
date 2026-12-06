@@ -1015,7 +1015,7 @@ The four conditions are: (1) an amplitude representation, (2) a linear action, (
 
 None of these hypotheses is adopted as a physical premise.
 
-### F. Stop and scope
+### F. Stop and scope of stage A3
 
 **Stop reached.** The order of AMENDMENT-1 §5 is complete within the first session of A3. The work fit, so no partial state is recorded. S-orb is outside the A3 scope and was not attempted. No further kernel work follows without a new owner decision.
 
