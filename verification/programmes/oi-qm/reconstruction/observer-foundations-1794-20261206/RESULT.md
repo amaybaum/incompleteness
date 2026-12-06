@@ -53,6 +53,8 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | Copy controls (section 10) | `freeAdd`, `control_copy_swap`, `control_copy_cnot`, `control_copy_cnot_free` | PROVED |
 | Nothing-ready no-copy (section 10) | `no_copy_unready` | PROVED |
 | Native and `waveRule` copy forms | not registered; scan in section 10 | OPEN |
+| Site return and SLICE on every torus (section 12) | `diag_pow_char2`, `site_return_char2`, `wave_site_return`, `wave_noslice`: signatures registered, not built; paper proof reviewed | OPEN |
+| Free single-site holder records nothing (section 12) | `wave_site_free_no_record`: signature registered, not built; paper proof reviewed | OPEN |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -273,7 +275,7 @@ questions of #866 or the readiness records.
 | Copy scan: COPY-FREE YES on 353, never for a single-site holder | ELABORATING at grid scope, BORDERLINE as to generality | Shows that the native map realizes environment-ancilla copying; the readiness conclusion is classical reversible copying (Bennett) |
 | Nothing-ready no-copy argument, `no_copy_unready` | CONFIRMING | Classical reversible copying needs a known-state ancilla |
 | Kernel instances `wave_noprep_site_L3`, `wave_noslice_site_L3`, `wave_func_prep_L4` | CONFIRMING | Kernel spot checks of the scan |
-| Scan: SLICE NO on 783 cases, FUNC YES on 711 | NEW at grid scope (exhaustive finite computation), BORDERLINE as to generality | Passes the productivity test: stronger than a restatement, and it constrains a capability (resetting a region's field values) while showing a weaker one (fixing parities). It is not a theorem, and its general form is OPEN |
+| Scan: SLICE NO on 783 cases, FUNC YES on 711 | NEW at grid scope (exhaustive finite computation), BORDERLINE as to generality | Passes the productivity test: stronger than a restatement, and it constrains a capability (resetting a region's field values) while showing a weaker one (fixing parities). SLICE's general form is proved on paper for every torus (section 12); FUNC's general form is OPEN |
 - OF-3 (`ready_copy_iff`, `copy_preserves_record`, `unready_reader_no_record`): CONFIRMING
   (reversible classical copying; Bennett 1973, 1982). The refutation of OF-3.1 as registered is a
   defect of the registered statement at an empty holder, not a finding about readout.
@@ -872,12 +874,11 @@ what it can do is fix some parities of a region. W3 checks the counts against th
 the same matrix; the matrix's agreement with the kernel definitions is by reading, as above, and
 the kernel instance `wave_noprep_site_L3` agrees with the scan at `L = 3`. The positive cases use every site outside the region as a ready resource (by Main §3.3's cone only the radius-`t` ball around `R` enters, which on these tori is the whole torus at the scanned times). Whether a prepared parity is enough preparation for a later record by the same update is not examined. Because the region's reachable states at `t` form a coset of `range B_t`, FUNC is equivalent to the preparation of some nonconstant function of the region's state, additive or not.
 
-**Scope and open questions.** The computations cover `ZMod 2`, `α = 1` and the grid only. Whether
-the update prepares a full region or a full current slice on any torus is OPEN. A candidate
-structural cause is the form `c·π′ − π·c′`, which the update preserves (a paper check: `waveF` is
-symmetric), together with locality; it is a candidate only: a map preserving such a form can still
-move a region's content entirely into a large enough rest, so the form alone does not force the
-grid result.
+**Scope and open questions.** The computations cover `ZMod 2`, `α = 1` and the grid only. On every
+torus the update prepares no full region and no full current slice (section 12, a paper proof;
+kernel statements registered, not built). The cause is the site-return theorem of section 12:
+each site's own block of the `t`-step map is the identity or the swap, so its current-slot row is
+never zero. Whether nonzero linear functions of a region are prepared beyond the grid is OPEN.
 
 ## 10. Native recording into a free holder: registered signatures and decision rule
 
@@ -1218,7 +1219,7 @@ end NoCopy
   removed; the "moved" part is a statement about the kernel map `waveRule d L 2 1` on the grid
   only, and read as a statement about OI's substratum it is conditional on ledger items (xiii),
   (viii) and (x).
-- OPEN: the general torus (the SLICE and copy results beyond the grid), OF-4.2 for general
+- OPEN: the copy results beyond the grid (SLICE on every torus: section 12), OF-4.2 for general
   bijections, OF-4.3, OF-5 and OF-6 (other than LIN-REC). No result of this stage is physical
   measurement or preparation sourcing (section 4).
 
@@ -1228,8 +1229,8 @@ OF-4's additive criterion is kernel-checked on the native update (`lin_prep`, `l
 `lin_prep_wave`, section 9); the grid scans show that the update never resets a region's current
 slice and does fix some parities. OF-5 and OF-6 are not started: OF-5.1 and OF-5.2 concern
 arbitrary families of permutations, which are added constructions, and OF-6.1 and OF-6.2 are
-counting corollaries of REC-CHAR, expected CONFIRMING. A general-torus SLICE theorem is not
-proved; section 12 proposes a route. The next native question (assessment, from the OF-3/OF-4 result review):
+counting corollaries of REC-CHAR, expected CONFIRMING. SLICE NO on every torus is proved on
+paper in section 12. The next native question (assessment, from the OF-3/OF-4 result review):
 can `waveRule` record a target function into a holder whose own initial state is free, with the
 environment ready? It decides whether the native update needs readiness at the holder itself, and
 its criterion is `lin_rec` with the holder's own block as an input beside the environment.
@@ -1304,9 +1305,9 @@ posit. Every reading for `waveRule` is conditional on ledger items (xiii), (viii
 - *Why it is not a restatement of a known fact.* REC-CHAR and OF-2 bound persistence for
   arbitrary bijections by carrier size (`persist_quadratic`). They say nothing about how a wave
   update disperses a record out of a bounded region. Over `GF(2)` the wave's light cone has
-  holes, so dispersal is not automatic, and Q1, if it holds, shows that a site keeps its own
-  initial state for ever. Whether a region can keep a record of something else is open, and it
-  is a property of the native coupling.
+  holes, so dispersal is not automatic. Q1 shows that with the rest at `0` a site's pair returns
+  at every even time; with an unknown rest it is not kept. Whether a region can keep a record of
+  something else is open, and it is a property of the native coupling.
 - *Productivity test (fixed now).* A gem iff one of the following holds:
   - an `L`-independent bound on the window, with a structural reason (light-cone or polynomial
     identity) beyond the grid;
@@ -1329,9 +1330,7 @@ posit. Every reading for `waveRule` is conditional on ledger items (xiii), (viii
   if the windows show a clean `L`-independent pattern. No kernel work and no workflow dispatch
   without a further owner decision.
 
-Q1 is proposed first: its route is short, its answer either way bears directly on H-prep, and
-its hypotheses (even degree, characteristic 2) give Q2 a check, since a site that keeps its own
-state for ever is a lower bound on the record lifetime of its own content.
+Q1 is proposed first: its route is short, and its answer either way bears directly on H-prep.
 
 **Q1: authorization and decision rule (committed before the check).** Q1 is authorized by the
 coordinator under the owner's direction of 2026-12-06 (owner `amaybaum`, 2026-12-06T09:12Z,
@@ -1401,16 +1400,21 @@ definition. For each torus it computes:
   - X2 fails I2 at `k = 2` for `ZMod 3`. There the `GF(3)` block is also not invertible at some `t`.
   - T passes.
   - B passes for every rest configuration, not only the two registered.
+  - Added after the registered run, at the independent review (not part of the registered gate):
+    X3, the all-ones `4 × 4` matrix ((S) and (E) hold, (Z) fails), and X4, the directed graph
+    `0 → 1, 3`, `1 → 2, 3`, `2 → 0, 3` ((Z) and (E) hold, (S) fails). Both break the site return
+    itself (I1 and I3 fail), not only I2.
 - **Main check.** I1, I2 and I3 hold on all 152 tori. The cap was never reached: on every torus
   both unit orbits return within at most 2046 steps. That return time `K` is the order of the
-  one-step map, because by translation (control T) every unit state returns with them. So every
+  one-step map, because `waveF` is translation-equivariant by definition (control T spot-checks
+  this), every unit state returns with them. So every
   `t` is covered, by periodicity, and so is every `k ≤ K`.
 - **Verdict (registered rule).** The result is consistent with the paper proof on the tori and
   times checked. This is exact finite computation for `d = 1`, `L ≤ 128`; `d = 2`, `L ≤ 16`; and
   `d = 3`, `L ≤ 8`. The run takes about a second.
 
-**Q1: paper proof (not yet reviewed).** This is a paper proof until an independent reviewer
-checks it; no kernel proof exists.
+**Q1: paper proof.** Independent non-author review of `4c85a4dd` (#1796 comment 7455105449):
+REVISE (wording), mathematics accepted; applied here. No kernel proof exists.
 
 *Hypotheses.* `ι` is a finite set, and `A` is an `ι × ι` matrix over `GF(2)` (characteristic 2)
 with:
@@ -1428,6 +1432,9 @@ The kernel definitions place `waveF d L 2 1` in this class for every `d` and eve
   (Z) and the second because the characteristic is 2.
 - *Even `k = 2m`, `m ≥ 1`.* `(A^k)_{ii} = Σ_j (A^m)_{ij} (A^m)_{ji} = Σ_j (A^m)_{ij}²`. Since
   `z² = z` in `GF(2)`, this equals `Σ_j (A^m)_{ij} = (A^{m−1} (A 1))_i = 0`, by (E).
+- *Hypotheses used.* The odd case uses (S) and (Z), not (E); the even case uses (S) and (E), not
+  (Z). Every `t ≥ 2` uses both halves through the block's entries (Lemma 3); the countercontrols
+  X3 ((Z) fails) and X4 ((S) fails) break the site return itself.
 
 *Lemma 2.* Let `U_{−1} = 0`, `U_0 = I` and `U_{n+1} = A U_n + U_{n−1}`. From
 `(previous, current) = (x_0, x_1)`, the state after `t ≥ 1` steps is
@@ -1454,11 +1461,15 @@ steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
   - So `curR ∘ linB ≠ 0`, and by `lin_prep_proj_wave` the current slice is not prepared. In
     particular no region is prepared (`lin_prep_wave`).
 - (ii) *A free single-site holder never records.* The single-site block `B_t` is invertible, so
-  `range B_t` is everything. By the free-holder criterion, which is `lin_rec` with `N = B_t`,
-  only constant functions are recorded.
-- (iii) *Every site keeps its own initial pair.* With the rest at `0` it keeps the pair at every
-  time. With any fixed rest, the site's pair at `t` is a bijective function of its initial pair
-  (control B checks this by brute force).
+  `range B_t` is everything. With the environment fixed, the holder's state is `B_t v + M_t a`
+  plus a constant (`lin_region`, proved), so by `lin_rec` (proved) with `N = B_t` only constant
+  functions are recorded.
+- (iii) *A site's own pair is never lost to its own block.* With the rest at `0` the pair at
+  `t` is the initial pair (even `t`) or the initial pair swapped (odd `t`). With any fixed rest,
+  the pair at `t` is `B_t` applied to the initial pair plus a term fixed by the rest, so it is a
+  bijective function of the initial pair, and the initial pair is recoverable from it when that
+  term is known (control B checks bijectivity by brute force for `d = 1`, `L ≤ 5`; in general it
+  follows from the invertibility of `B_t`).
 
 *Scope and bearing.*
 - **For `waveRule`.** These are statements about the kernel map `waveRule d L 2 1`. Read as
@@ -1468,11 +1479,15 @@ steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
   this update. Where it is needed, it is a premise (H-prep) or a datum the native update does not
   source. Weaker readiness, the preparation of parities (FUNC, section 9), is supplied on some
   tori. No posit is adopted, retired or changed by this result.
-- **The hypotheses do work.** The countercontrols violate (E) or the characteristic, and in them
-  the conclusion fails, not only Lemma 1: for `K4` and for `ZMod 3` the site block is singular at
-  some `t`. The hypotheses are shown sufficient, not necessary.
-- **Literature.** Not searched. Lemma 1 is an elementary parity fact about closed walks, and no
-  literature novelty is claimed.
+- **The hypotheses do work.** The countercontrols violate (E), (Z), (S) or the characteristic,
+  one at a time, and in each the conclusion fails, not only Lemma 1: for `K4`, the all-ones
+  `4 × 4` matrix, the directed graph X4 and `ZMod 3` the site block is singular at some `t`. The
+  hypotheses are shown sufficient, not necessary.
+- **Literature.** The characteristic-2 tools of Lemma 1 (cancellation of the off-diagonal terms
+  of `yᵀAy`, and `z² = z`) are standard. The polynomial form of second-order mod-2 linear
+  automata (Chebyshev, Lucas and Fibonacci polynomials mod 2) is known: Vlasov, arXiv:1407.6553;
+  σ-automata, arXiv:2502.10898. The site-return identity was not found stated, and is a short
+  corollary of these.
 
 *What the theorem does not establish.*
 - That a single free site's block is invertible does not establish that prepared subsystems
@@ -1484,10 +1499,12 @@ steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
   grid shows recording and copying there (section 10). Consequence (iii) holds with the rest
   fixed and known, and with the rest at `0` for the identity-or-swap form.
 
-*Classification (§A.31), pending review.* The result passes Q1's productivity test as a paper
-proof for all `d` and `L`, with its hypotheses explicit. It is stronger than the grid result: it
-covers every torus, and it gives the identity-or-swap form, not only `B_t ≠ 0`. Class: NEW at
-corpus level if the review confirms it.
+*Classification (§A.31).* The result passes Q1's productivity test as a paper proof for all `d`
+and `L`, with its hypotheses explicit. It is stronger than the grid result: it covers every torus,
+and it gives the identity-or-swap form, not only `B_t ≠ 0`. Class: Lemma 1 CONFIRMING (known
+technique); the site-return theorem ELABORATING; consequence (i), SLICE NO on every torus for
+`waveRule d L 2 1`, NEW at corpus scope, closing the generality question of section 9 for the
+current slice and the full region; consequence (ii) CONFIRMING.
 
 **Q1: registered kernel statements (not built).** They are registered before any proof attempt and
 type-check with `sorry` against the kernel file. Whether to build them is decided after an
@@ -1546,6 +1563,9 @@ end SiteReturn
     `L = 2`.
 - `wave_noslice`: consequence (i), stated with `curR` and `linB` as in `wave_noslice_site_L3`.
   It covers every nonempty region of every torus.
+- Edge exclusions: `hk : 0 < k` in `diag_pow_char2` (the statement is false at `k = 0`, where
+  the diagonal of `A^0 = 1` is `1`), and `hR : R.Nonempty` in `wave_noslice` (false at `R = ∅`,
+  where `curR` of the empty region is `0`).
 - `wave_site_free_no_record`: consequence (ii), stated in the split coordinates of section 10.
   The environment is fixed at `e`, and the holder `{i}` is free.
 

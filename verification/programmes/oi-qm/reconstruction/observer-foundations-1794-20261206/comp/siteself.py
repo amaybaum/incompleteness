@@ -6,7 +6,6 @@ waveF d L q 1 c i = sum over p in Fin d x Bool of c (i + dir p), dir (k, true) =
 dir (k, false) = -e_k.
 """
 import itertools
-import random
 
 CAP = 2048
 
@@ -128,6 +127,15 @@ def main():
     lines.append(f"B  brute force d=1 L=1..5, every rest, t<=min(K,64): {'PASS' if B else 'FAIL'}")
     controls = P and X1 and X2 and T and B
     lines.append(f"CONTROLS {'PASS' if controls else 'FAIL'}")
+    # Countercontrols added after the registered run (independent review, nit N1); they are not
+    # part of the registered gate above. Each violates one hypothesis only and must break the
+    # site return itself (I1 and I3 false), not only I2.
+    K, i1, i2, i3, f2 = check([[0, 1, 2, 3]] * 4, 2)
+    X3 = not i1 and not i3
+    lines.append(f"X3 all-ones 4x4 GF(2) (S, E hold; Z fails): K={K} I1={i1} I2={i2} (first k: {f2}) I3={i3} -> {'PASS' if X3 else 'FAIL'}")
+    K, i1, i2, i3, f2 = check([[1, 3], [2, 3], [0, 3], []], 2)
+    X4 = not i1 and not i3
+    lines.append(f"X4 directed 0->1,3; 1->2,3; 2->0,3 GF(2) (Z, E hold; S fails): K={K} I1={i1} I2={i2} (first k: {f2}) I3={i3} -> {'PASS' if X4 else 'FAIL'}")
     lines.append("# main check")
     fails = []
     for d, Ls in ((1, range(1, 129)), (2, range(1, 17)), (3, range(1, 9))):
