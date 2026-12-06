@@ -42,7 +42,8 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-3.1 composite | `readStage`, `copy_preserves_record` | PROVED |
 | OF-3.2 | `unready_reader_no_record` | PROVED |
 | OF-3 controls | `cnot`, `control_cnot_copies`, `control_reader_too_small`, `control_cnot_unready`, `control_reader_swap` | PROVED |
-| OF-4 to OF-6 (other than LIN-REC) | not built | OPEN |
+| OF-4 on the native update | signatures registered in section 9, not built; computation in section 9 | OPEN |
+| OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
 arithmetic (`⌈m_c/|A|⌉ = 1`; `2⌈|V|/2⌉ ≤ |V|` iff `|V|` is even) and are not stated in the kernel.
@@ -533,9 +534,154 @@ declared carrier, under plan §8's physical scope.
 
 **Computations.** Plan §7 names no finite computation for OF-3, and none was run.
 
-## 9. Next
+## 9. OF-4 on the native update: registered signatures and computation
 
-OF-4 to OF-6 are not started; they wait for the result review of OF-3. Measured against the
+The question: can the update `leap (waveF)` of `waveRule d L 2 1` (alphabet `ZMod 2`, `α = 1`) on
+the finite torus `(ZMod L)^d` prepare a region `R` from a ready rest, and at which times? Region
+`R` is prepared at time `t` when its state after `t` steps is the same for every initial state of
+`R`, with every site outside `R` started in a fixed state `e`. The statements below are theorems
+about the kernel definitions; reading `waveRule` and `ruleDynamics` as the substratum's update is
+conditional on ledger items (xiii), (viii) and (x). They are registered here before any proof
+attempt and type-check with `sorry` against the kernel file; none is built.
+
+```lean
+section LinPrep
+
+variable {V A E : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E]
+
+def linB (φ : AddMonoid.End (V × (A × E))) (t : ℕ) : V →+ V :=
+  (AddMonoidHom.fst V (A × E)).comp ((φ ^ t).comp (AddMonoidHom.inl V (A × E)))
+
+def linC (φ : AddMonoid.End (V × (A × E))) (t : ℕ) : A × E →+ V :=
+  (AddMonoidHom.fst V (A × E)).comp ((φ ^ t).comp (AddMonoidHom.inr V (A × E)))
+
+theorem lin_prep (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (b : A × E) :
+    (∃ v₀ : V, ∀ v : V, ((⇑φ)^[t] (v, b)).1 = v₀) ↔ linB φ t = 0
+
+theorem lin_prep_surjective (φ : AddMonoid.End (V × (A × E))) (hφ : Function.Bijective ⇑φ)
+    (t : ℕ) (h : linB φ t = 0) : Function.Surjective (linC φ t)
+
+theorem lin_prep_never [Subsingleton A] [Subsingleton E] [Nontrivial V]
+    (φ : AddMonoid.End (V × (A × E))) (hφ : Function.Bijective ⇑φ) (t : ℕ) :
+    linB φ t ≠ 0
+
+end LinPrep
+
+section LinPrepNative
+
+open OIBridge.SecondOrderCircuit (leap)
+open OIBridge.SubstratumInterfaceAudit (waveRule)
+
+variable {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+
+theorem lin_prep_native (F : (ι → Q) →+ (ι → Q)) (R : Finset ι) (t : ℕ) (e : ι → Q × Q) :
+    (∃ y : R → Q × Q, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
+        (fun i : R => (leap ⇑F)^[t] x i) = y) ↔
+      linB (splitDyn F R ∅ (Finset.disjoint_empty_right R)) t = 0
+
+theorem lin_prep_wave (d L : ℕ) [NeZero L] (R : Finset (Fin d → ZMod L)) (t : ℕ)
+    (e : (Fin d → ZMod L) → ZMod 2 × ZMod 2) :
+    (∃ y : R → ZMod 2 × ZMod 2, ∀ x : (Fin d → ZMod L) → ZMod 2 × ZMod 2,
+        (∀ i, i ∉ R → x i = e i) →
+        (fun i : R =>
+          (⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ)^[t] x i) = y) ↔
+      linB (splitDyn (waveHom d L 2 1) R ∅ (Finset.disjoint_empty_right R)) t = 0
+
+theorem wave_noprep_site_L3 (t : ℕ) :
+    linB (splitDyn (waveHom 1 3 2 1) {0} ∅ (Finset.disjoint_empty_right _)) t ≠ 0
+
+end LinPrepNative
+
+section PrepControls
+
+def prepSwap : AddMonoid.End (ZMod 2 × (ZMod 2 × ZMod 2)) where
+  toFun s := (s.2.1, (s.1, s.2.2))
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+theorem control_prep_swap :
+    linB prepSwap 1 = 0 ∧ ∀ b, ∃ v₀ : ZMod 2, ∀ v, (prepSwap (v, b)).1 = v₀
+
+theorem control_prep_identity (t : ℕ) :
+    linB (1 : AddMonoid.End (ZMod 2 × (ZMod 2 × ZMod 2))) t ≠ 0
+
+end PrepControls
+```
+
+**What each statement is.**
+- `linB`, `linC`: the region-to-region and rest-to-region blocks of the `t`-step map, in the
+  coordinates of `linM` and `linN` (section 7).
+- `lin_prep` (general additive criterion): from a ready rest `b`, the region is prepared at time
+  `t` iff `linB φ t = 0`. The criterion does not depend on `b`: under an additive update, which
+  ready state the rest is in does not matter, only that it is fixed.
+- `lin_prep_surjective` (additive form of OF-4.2, the mirror of OF-1.1): for a bijective additive
+  update, a prepared region is reached from the rest onto, so preparation needs influence of the
+  rest on the region; with finitely many sites and one alphabet this gives `|R| ≤ |rest|` by
+  paper arithmetic.
+- `lin_prep_never`: with a trivial rest, a bijective additive update never prepares a nontrivial
+  region.
+- `lin_prep_native`: `lin_prep` for `leap ⇑F` with `F` additive, through `splitDyn` with the
+  region as holder, an empty target and the rest as environment.
+- `lin_prep_wave`: the `waveRule` instance, through `ruleDynamics (waveRule d L 2 1)).φ = leap
+  ⇑(waveHom d L 2 1)` (definitional, as in `lin_rec_wave`).
+- `wave_noprep_site_L3`: a kernel instance of the computation below: on the ring `L = 3`, `d = 1`,
+  the single site `{0}` is never prepared.
+
+**Controls.**
+- `control_prep_swap` (positive): the swap of region and one rest coordinate prepares the region in
+  one step, checked both through `linB` and directly from the definition.
+- `control_prep_identity` (negative): the identity never prepares.
+- `lin_prep_never` (negative, bijectivity): a region that is the whole carrier is never prepared.
+
+**Hypotheses, traced to the plan (§6).**
+
+| Statement | Hypotheses | Plan source |
+| --- | --- | --- |
+| `lin_prep` | H-prod (`V × (A × E)`), H-prep (ready rest `b`), additivity of `φ`; no bijectivity, no finiteness | §4 OF-4.2, OF-4.3 |
+| `lin_prep_surjective`, `lin_prep_never` | as `lin_prep`, and H-bij | §4 OF-4.2; §6 |
+| `lin_prep_native` | additivity of `F`; H-prep (rest fixed at `e`); no finiteness | §4 OF-4 |
+| `lin_prep_wave`, `wave_noprep_site_L3` | the kernel `waveRule` (additivity is proved, `waveHom`); finite torus (H-fin as a property of the model); the substratum reading needs ledger items (xiii), (viii) and (x) | §4 OF-4; §8 |
+
+**Decision rule, fixed in advance.**
+- Kernel. The core is `lin_prep`, `lin_prep_native` and `lin_prep_wave`, with the three controls
+  above; labels and verdict as plan §7. `wave_noprep_site_L3` is proved by evaluation (the period
+  `M^6 = 1` and a nonzero witness for each `t ≤ 6`) without `native_decide`; if the kernel cannot
+  evaluate it, it is OPEN and the computation below stays the only evidence for it.
+- Computation, written before it was run. Object: the linear map `M` of one step on `GF(2)^(2n)`,
+  `n = L^d`, and for a region `R` the `R`-to-`R` block `B_t` of `M^t`; `R` is prepared at `t` iff
+  `B_t = 0`. Grid: `d = 1`, `L = 3..16`; `d = 2`, `L = 3..6`. Regions: for `d = 1`, every interval
+  `{0..k-1}`, `k = 1..L-1`, and every subset of size at most 3 containing 0; for `d = 2`, the single
+  site, the horizontal pair and the `2 × 2` square. Times: `t = 1..ord(M)`, `ord(M)` the least
+  `t ≥ 1` with `M^t = I`, searched to a cap of 200000; `B_t` has period `ord(M)`, so one period is
+  exhaustive for that case. Outcome per case: PREP (some `t` has `B_t = 0`; the times are
+  reported), NOPREP (`ord(M)` found and no `t` in one period has `B_t = 0`), UNDECIDED (cap
+  exceeded). Verdict: "some region in the grid is prepared" iff some case is PREP; "no region in
+  the grid is prepared" iff every case is NOPREP; otherwise the UNDECIDED cases are named. No
+  verdict beyond the grid, and no family added after the results. Controls, each required: C1, the
+  whole torus as region is NOPREP on every torus; C2, `F = 0` gives NOPREP for every region; C3,
+  for `d = 1`, `L = 3..6`, every region and `t ≤ min(2 ord(M), 64)`, brute force over every initial
+  state with the rest fixed at 0 and at one seeded random state agrees with `B_t = 0`; C4, the
+  cyclic shift of `GF(2)^5` with region `{0}` has `B_1 = 0`.
+
+**Computation (exhaustive finite computation over the grid; `comp/prep.py`, output
+`comp/prep.out`).** Controls C1–C4 pass. All 783 cases are NOPREP; none is PREP or UNDECIDED.
+Verdict over the grid: no region in the grid is prepared by `waveRule d L 2 1` from a ready rest at
+any time. `ord(M)` is `L` for even `L` and `2L` for odd `L` when `d = 1`, and 6, 4, 30, 12 for
+`d = 2`, `L = 3..6`. C3 checks the criterion against the definition on the same matrix; the
+matrix's agreement with `waveF` and `leap` (sum over the `2d` signed axis neighbours with
+multiplicity; `(c, π) ↦ (π, F(π) − c)`) is by reading the script against the kernel definitions,
+as for `comp/linrec.py`.
+
+**Scope and open questions.** The computation decides full-region preparation only, on the grid
+only, for `ZMod 2` and `α = 1`. Whether the update ever prepares a proper region on any torus, and
+whether it prepares a nonzero linear function of a region (a weaker capability, decided by the
+same blocks), are OPEN; neither is registered. Whether the grid result follows from structure the
+update has (by a paper check it preserves the form `c·π′ − π·c′`, since `waveF` is symmetric, and
+it is local) is OPEN.
+
+## 10. Next
+
+OF-5 and OF-6 are not started. OF-4 on the native update is registered in section 9. Measured against the
 priority of capabilities that follow from the native update (`ruleDynamics`, `waveRule`,
 `lin_rec_wave`) rather than from added observer hypotheses, OF-4 fits best: preparation is the
 dual of recording, and under an additive update a region is prepared from a ready environment at
@@ -552,7 +698,7 @@ fixed by counting or by any result on `main`. Posing it natively needs registere
 approval, since plan §4 states OF-4.3 for one fixed but arbitrary `φ`. This is an assessment, not
 a result.
 
-## 10. Provenance
+## 11. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
   superseded as evidence for REC-CHAR and REC-CHAR-E by the kernel proofs. They remain provenance
