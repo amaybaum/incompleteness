@@ -21,6 +21,11 @@ raised independently with probability `f j`; `mom s F f` is the first moment of 
   profile gradient every integer rule has slope `g` with `g 0 ∈ ℤ`, so `g ≠ 1/d` and
   `g x = 1/d` at no more than `n - 1` fractions (`mom_split`, `slope_diag_ne_inv`). Control:
   `asym_diag`, a non-symmetric layer-balanced rule.
+* Target 3: for `R_q`, `roundG s = ⌊(s+1)/3⌋`, the residual is `-(2/(3√3)) Im ω^s`
+  (`residual_eq`); under independent integer offsets with any finitely supported laws the mean
+  residual is `-(2/(3√3)) Im ∏ j, ν̂ j ω` (`meanResidual_eq`), so it vanishes iff that product is
+  real (`meanResidual_eq_zero_iff`). Control: direct enumeration (`enumResidual_quarter`,
+  `enumResidual_half`) against the formula (`residueFormula_quarter`, `residueFormula_half`).
 -/
 
 open Finset
@@ -506,6 +511,126 @@ theorem asym_diag (x : ℚ) :
 
 end Diagonal
 
+/-! ## Target 3: residue criterion for `R_q` under any product law -/
+
+section Residue
+
+/-- Primitive cube root of unity. -/
+noncomputable def ω : ℂ := ⟨-1 / 2, Real.sqrt 3 / 2⟩
+
+lemma sqrt3_sq : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+
+lemma ω_sq : ω ^ 2 = ⟨-1 / 2, -(Real.sqrt 3 / 2)⟩ := by
+  apply Complex.ext <;> simp [ω, pow_two] <;> nlinarith [sqrt3_sq]
+
+lemma ω_cube : ω ^ 3 = 1 := by
+  rw [pow_succ, ω_sq]
+  apply Complex.ext <;> simp [ω] <;> nlinarith [sqrt3_sq]
+
+lemma ω_ne_zero : ω ≠ 0 := by
+  intro h; have := congrArg (· ^ 3) h; simp [ω_cube] at this
+
+lemma ω_zpow_emod (s : ℤ) : ω ^ s = ω ^ (s % 3) := by
+  have hs : s % 3 + 3 * (s / 3) = s := by omega
+  conv_lhs => rw [← hs]
+  rw [zpow_add₀ ω_ne_zero, zpow_mul, zpow_ofNat, ω_cube, one_zpow, mul_one]
+
+/-- The rounding rule of `R_q`: `roundG s = ⌊(s + 1) / 3⌋`. -/
+def roundG (s : ℤ) : ℤ := (s + 1) / 3
+
+/-- Residual identity: `roundG s - s/3 = -(2/(3√3)) Im ω^s`. -/
+theorem residual_eq (s : ℤ) :
+    ((roundG s : ℝ) - (s : ℝ) / 3) = -(2 / (3 * Real.sqrt 3)) * (ω ^ s).im := by
+  have h3 : Real.sqrt 3 ≠ 0 := by positivity
+  rw [ω_zpow_emod]
+  have hs : s % 3 + 3 * (s / 3) = s := by omega
+  have hr := Int.emod_nonneg s (by norm_num : (3 : ℤ) ≠ 0)
+  have hr' := Int.emod_lt_of_pos s (by norm_num : (0 : ℤ) < 3)
+  set q := s / 3
+  set r := s % 3
+  have hG : roundG s = q + (if r = 2 then 1 else 0) := by
+    unfold roundG; split_ifs <;> omega
+  have hsR : (s : ℝ) = r + 3 * q := by rw [← hs]; push_cast; ring
+  interval_cases r
+  · rw [hG, hsR]; simp
+  · rw [hG, hsR]; simp [ω]; field_simp; ring
+  · rw [hG, hsR]; simp only [zpow_ofNat, ω_sq]; simp; field_simp; ring
+
+lemma zpow_sum_ω {ι : Type*} (t : Finset ι) (y : ι → ℤ) :
+    ω ^ (∑ j ∈ t, y j) = ∏ j ∈ t, ω ^ y j := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp
+  | insert a t ha ih => rw [sum_insert ha, prod_insert ha, zpow_add₀ ω_ne_zero, ih]
+
+/-- Target 3, residue criterion: for independent integer offsets `Y j` with finitely supported
+laws `ν j` (supports `T j`), the mean residual of `R_q` is
+`-(2/(3√3)) Im ∏ j, ν̂ j ω`, with `ν̂ j ω = ∑ y, ν j y ω^y`. -/
+theorem meanResidual_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (T : ι → Finset ℤ)
+    (ν : ι → ℤ → ℝ) :
+    ∑ y ∈ Fintype.piFinset T, (∏ j, ν j (y j)) * ((roundG (∑ j, y j) : ℝ) - (∑ j, y j : ℤ) / 3) =
+      -(2 / (3 * Real.sqrt 3)) * (∏ j, ∑ y ∈ T j, (ν j y : ℂ) * ω ^ y).im := by
+  rw [prod_univ_sum, Complex.im_sum, mul_sum]
+  refine sum_congr rfl fun y _ => ?_
+  rw [residual_eq, zpow_sum_ω, prod_mul_distrib, ← Complex.ofReal_prod, Complex.im_ofReal_mul]
+  ring
+
+theorem meanResidual_eq_zero_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (T : ι → Finset ℤ)
+    (ν : ι → ℤ → ℝ) :
+    ∑ y ∈ Fintype.piFinset T, (∏ j, ν j (y j)) * ((roundG (∑ j, y j) : ℝ) - (∑ j, y j : ℤ) / 3) = 0 ↔
+      (∏ j, ∑ y ∈ T j, (ν j y : ℂ) * ω ^ y).im = 0 := by
+  rw [meanResidual_eq]
+  have : (2 / (3 * Real.sqrt 3)) ≠ 0 := by positivity
+  constructor
+  · intro h; simpa [this] using h
+  · intro h; rw [h, mul_zero]
+
+
+/-! ### Control: `R_q` with six Bernoulli neighbours, evaluated two independent ways -/
+
+/-- Direct enumeration of the first-step mean residual over the `2^6` offset patterns. -/
+def enumResidual (f : ℚ) : ℚ :=
+  ∑ X : Fin 6 → Fin 2, (∏ j, (if X j = 1 then f else 1 - f)) *
+    ((roundG (∑ j, ((X j : ℕ) : ℤ)) : ℚ) - (∑ j, ((X j : ℕ) : ℚ)) / 3)
+
+theorem enumResidual_quarter : enumResidual (1 / 4) = -15 / 512 := by
+  unfold enumResidual roundG; decide +kernel
+
+theorem enumResidual_half : enumResidual (1 / 2) = 0 := by
+  unfold enumResidual roundG; decide +kernel
+
+/-- The residue formula at `f = 1/4`: `-(2/(3√3)) Im (3/4 + ω/4)^6 = -15/512`. -/
+theorem residueFormula_quarter :
+    -(2 / (3 * Real.sqrt 3)) * (((3 / 4 : ℂ) + (1 / 4 : ℂ) * ω) ^ 6).im = -15 / 512 := by
+  have hz : ((3 / 4 : ℂ) + (1 / 4 : ℂ) * ω) = ⟨5 / 8, Real.sqrt 3 / 8⟩ := by
+    apply Complex.ext <;> simp [ω] <;> ring
+  have h3 : Real.sqrt 3 ≠ 0 := by positivity
+  rw [hz]
+  simp [pow_succ, Complex.mul_im, Complex.mul_re]
+  field_simp
+  ring_nf
+  have h2 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h4 : Real.sqrt 3 ^ 4 = 9 := by rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, h2]; norm_num
+  have h6 : Real.sqrt 3 ^ 6 = 27 := by rw [show (6 : ℕ) = 2 * 3 from rfl, pow_mul, h2]; norm_num
+  simp only [h2, h4, h6]
+  ring
+
+theorem residueFormula_half :
+    -(2 / (3 * Real.sqrt 3)) * (((1 / 2 : ℂ) + (1 / 2 : ℂ) * ω) ^ 6).im = 0 := by
+  have hz : ((1 / 2 : ℂ) + (1 / 2 : ℂ) * ω) = ⟨1 / 4, Real.sqrt 3 / 4⟩ := by
+    apply Complex.ext <;> simp [ω] <;> ring
+  rw [hz]
+  simp [pow_succ, Complex.mul_im, Complex.mul_re]
+  ring_nf
+  have h2 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h4 : Real.sqrt 3 ^ 4 = 9 := by rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, h2]; norm_num
+  have h3 : Real.sqrt 3 ^ 3 = 3 * Real.sqrt 3 := by rw [pow_succ, h2]
+  have h5 : Real.sqrt 3 ^ 5 = 9 * Real.sqrt 3 := by rw [pow_succ, h4]
+  simp only [h2, h3, h4, h5]
+  ring
+
+end Residue
+
 end MeanDefect
 
 #print axioms MeanDefect.aeval_momPoly
@@ -521,3 +646,10 @@ end MeanDefect
 #print axioms MeanDefect.mom_split
 #print axioms MeanDefect.slope_diag_ne_inv
 #print axioms MeanDefect.asym_diag
+#print axioms MeanDefect.residual_eq
+#print axioms MeanDefect.meanResidual_eq
+#print axioms MeanDefect.meanResidual_eq_zero_iff
+#print axioms MeanDefect.enumResidual_quarter
+#print axioms MeanDefect.residueFormula_quarter
+#print axioms MeanDefect.enumResidual_half
+#print axioms MeanDefect.residueFormula_half
