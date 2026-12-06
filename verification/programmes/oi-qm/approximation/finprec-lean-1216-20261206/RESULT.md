@@ -161,7 +161,7 @@ permutation's characteristic polynomial). The second leg of the test is met only
 
 **Classification (§A.31 output classes), from the independent result review.** T2-exact+ is
 ELABORATING. T1a–T1f, T2-exact, T2-sharp, T2-table and T2a are CONFIRMING. Nothing is NEW. The
-overall outcome is BORDERLINE pending T2c.
+outcome for T1 and T2 is BORDERLINE; the outcome for T2c is in §6.4.
 
 ## 6. T2c: the carrier law at `ε > 0` (amendment 1)
 
@@ -229,8 +229,8 @@ let `g : Equiv.Perm (Fin n)` with a valid law (`μ ≥ 0`, `∑ μ = 1`, `0 ≤ 
 
 At `θ = π√2` (C9, `c = 1/4`) and every `ε ∈ (0, 1/4)`, `n ≥ c₀ K^{1/2}` for all `K ≥ K₀`, with
 `c₀ = √((1/4 - ε)/4)` and `K₀ = ⌈2E/(1/4 - ε)⌉₊`. C11 gives a valid realization within `ε` on at
-most `√(4πK/ε) + 1` states at every `K`. Together with T2c-ba, `N*(K, ε) = Θ(√K)` over valid laws
-for badly approximable gates at `ε < 1/4`.
+most `√(4πK/ε) + 1` states at every `K`. Together with T2c-ba, `N*(K, ε) = Θ(√K)` as `K → ∞`, over
+valid laws, for badly approximable gates at fixed `ε ∈ (0, 1/4)`.
 
 *Kernel route.* The route registered in `AMENDMENT-2.md` §3, test sequence `cos(2kθ)`:
 
@@ -247,32 +247,43 @@ for badly approximable gates at `ε < 1/4`.
    `|sin(lθ)| ≥ 2c/l` (`sin_mul_ge_of_ba`), so each state contributes at most `n²/(2c)`, and
    `∑ μ = 1` bounds the realized sum by `n²/(2c)`.
 
-*Hypotheses not used.* The proof of `carrier_lower_rate` does not use `ε < 1/4`, and the proof of
-`sqrt_two_tracked` does not use it either. For `ε ≥ 1/4` the bound of `carrier_lower_rate` is
-nonpositive for large `K` and says nothing; the hypothesis marks the informative range. The
-statements are kept as registered.
+*Hypotheses not used.* The proofs of `carrier_lower_rate` and `sqrt_two_tracked` do not use
+`ε < 1/4`, and the proof of `carrier_lower_sqrt_two` does not use `0 < ε`. For `ε ≥ 1/4` the bound
+of `carrier_lower_rate` is negative for every `K` and says nothing; the hypothesis marks the
+informative range. The statements are kept as registered.
 
 *Where the method stops.* The test sequence detects only the `1/4` amplitude of the `cos(2kθ)`
 component of the benchmark, so the bound is empty for `ε ≥ 1/4`. Whether a power lower rate holds
 for `1/4 ≤ ε < 1/2` is open; T2c-unb gives only unboundedness there.
 
 For Level B (`AMENDMENT-2.md` §5): a Level-B class containing a badly approximable gate, realized
-step-locally with valid laws at accuracy `ε < 1/4`, must declare carrier growth of at least order
-`√K`. With T2c-ba, `N*(K, ε)` over valid laws is of order `√K` for such gates. With T2c-liou, gates
-of different Diophantine type differ in `N*(K, ε)` over valid laws itself, at `ε < 1/4`: at
-`θ = π√2` it is at least `c₀ √K`, while for a Liouville gate, along a sequence of horizons, it is at
-most `K^s` for every `s > 0`.
+step-locally with valid laws at accuracy `ε ∈ (0, 1/4)`, must declare carrier growth of at least
+order `√K`. With T2c-ba, `N*(K, ε)` over valid laws is of order `√K` for such gates. With T2c-liou,
+gates of different Diophantine type differ in `N*(K, ε)` over valid laws itself, at
+`ε ∈ (0, 1/4)`: at `θ = π√2` it is at least `c₀ √K` for all `K ≥ K₀`, while for a Liouville gate
+and each `s > 0` there is a sequence of horizons, depending on `s` and `ε`, along which it is at
+most `K^s`. Taking `s < 1/2`, the two differ at infinitely many horizons; a difference at every `K`
+is not shown.
 
 ### 6.4 Productivity (§A.31)
 
 Under the rule fixed in `AMENDMENT-1.md` §4, T2c is a gem iff T2c-unb is PROVED and a power lower
 rate of the fixed form is PROVED; by `AMENDMENT-2.md` §5, the fixed form is
-`carrier_lower_sqrt_two`, PROVED with C11 green. T2c-unb is PROVED, and `carrier_lower_sqrt_two` is
+`carrier_lower_sqrt_two`, with C11 green. T2c-unb is PROVED, and `carrier_lower_sqrt_two` is
 PROVED with C11 green. Under that rule, T2c is a gem.
 
-Output classes recorded so far, from the independent result review: T2c-unb, T2c-ba and T2c-liou
-are CONFIRMING. The output class of the lower rate and the overall outcome are assigned by the
-independent result review.
+Output classes, from the independent result review: T2c-unb, T2c-ba, T2c-liou and C11 are
+CONFIRMING; `carrier_lower_rate` and `carrier_lower_sqrt_two` are ELABORATING (a standard
+exponential-sum and Diophantine argument applied to this class; sharp in exponent by C11). Nothing
+is NEW. Overall, T2c is a gem under the preregistered rule, with output class ELABORATING.
+
+Literature, as checked by the independent result review: one web search, for lower bounds on the
+speed of approximation of an irrational rotation by periodic transformations at badly approximable
+angles. It returned the Katok–Stepin framework of cyclic approximation by periodic transformations
+(Iwanik 1993, Acta Univ. Carolinae 34), papers on Birkhoff-average and Wasserstein rates for badly
+approximable rotations, and arXiv:2608.11763, which was not read. None stated a lower bound of the
+form proved here. A grep of the corpus at `D` for Katok, periodic approximation and badly
+approximable found nothing. The literature statement rests on that one search only.
 
 ## 7. Open items
 

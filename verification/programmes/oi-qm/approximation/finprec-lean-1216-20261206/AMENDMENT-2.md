@@ -98,7 +98,8 @@ A real-valued form of `RESULT.md` §6.3, with the test sequence `cos(2kθ)` in p
    `k = r + t l` and applying step 1 with `x = 2lθ` gives
    `|∑_{k ≤ K} ξ((gᵏ) c) cos(2kθ)| ≤ l / |sin(lθ)|`, using `0 ≤ ξ ≤ 1`. No cycle decomposition is
    needed.
-5. *Diophantine input.* `|sin(πx)| ≥ 2 · dist(x, ℤ)` (Jordan's inequality, `Real.mul_le_sin`), and the hypothesis at `q = l` gives `dist(lθ/π, ℤ) ≥ c/l`, so `|sin(lθ)| ≥ 2c/l` and
+5. *Diophantine input.* `|sin(πx)| ≥ 2 · dist(x, ℤ)` (Jordan's inequality, `Real.mul_le_sin`),
+   and the hypothesis at `q = l` gives `dist(lθ/π, ℤ) ≥ c/l`, so `|sin(lθ)| ≥ 2c/l` and
    each state contributes at most `μ c · l²/(2c) ≤ μ c · n²/(2c)`. Summing with `∑ μ = 1`, the
    realized sum is at most `n²/(2c)` in absolute value.
 6. Steps 2–5 give `(K + 1)/4 − E − ε(K + 1) ≤ n²/(2c)`, which is the statement.
