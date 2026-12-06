@@ -15,7 +15,8 @@
 | `lean/ForwardChannel.lean` | channel layer: C1, C2, C3, C4, C5, C̃1, C̃2, C̃4, specializations |
 | `lean/ForwardOrder.lean` | menu order O1–O5, sanity models, T-B forward forms, countermodels |
 | `lean/ForwardChannel.out`, `lean/ForwardOrder.out` | compiler output of the recipe (axiom lines) |
-| `comp/channel_enum.py`, `comp/channel_enum.out` | exact enumeration controls and their output |
+| `comp/channel_enum.py`, `comp/channel_enum.out` | exact enumeration controls and their output, gated on X4b |
+| `comp/channel_enum_x4.out` | the earlier run gated on X4, kept (§4.3) |
 | `PLAN.md` | the executed plan |
 | `RESULT.md` | this record |
 
@@ -41,7 +42,7 @@ Exact enumeration, from `comp/`:
 python3 -I channel_enum.py
 ```
 
-Expected: exit status 1 and output equal to `comp/channel_enum.out`, whose last line reads `VERDICT: a check or a control failed` (§4.3 says why).
+Expected: exit status 0 and output equal to `comp/channel_enum.out`, whose last line reads `VERDICT: every check holds on every enumerated member; controls green`. The earlier run gated on X4 exited 1 and is kept as `comp/channel_enum_x4.out` (§4.3).
 
 **Outcome.** Run as the toolchain's `lean` with `LEAN_PATH` set to the pinned Mathlib package builds and to the `OIBridge` modules compiled from a commit whose `verification/lean-mathlib/OIBridge` tree (`018ac17faecc6a2bce7d4c00c0c66ce38c9e72c3`), `lakefile.toml` and `lean-toolchain` equal the base's, which is what `lake env lean` supplies. All three files: exit status 0, no error, no warning. 52 `#print axioms` lines: 51 read `[propext, Classical.choice, Quot.sound]` and `chainStep_iterate` reads `[propext, Quot.sound]`. `ForwardChannel.lean` 640 lines, `ForwardOrder.lean` 469 lines. The enumeration took 173 s.
 
@@ -138,10 +139,10 @@ X3 FI_1 without FI_2 found: pass
 X4 kernel permMatrix convention gives phi^-1 populations, differing from phi's: FAIL
 X4b the same under the prior delta_0: pass
 Phi~ != Phi^F at t=1, uniform prior, fibrewise injective non-injective F on |H|=3: [((0, 0), (0, 0)), ((0, 1), (0, 0)), ((0, 2), (0, 0)), ((1, 0), (0, 1)), ((1, 1), (0, 1)), ((1, 2), (1, 0))]
-VERDICT: a check or a control failed
+VERDICT: every check holds on every enumerated member; controls green
 ```
 
-**X4.** The first run carried X4 alone and failed it with every other line as above. X4 has two parts: that the kernel's convention gives the populations of `φ⁻¹` (inside K1, no failure), and that these differ from `φ`'s for some bijective `φ`. The second part cannot hold on this carrier: under the uniform prior the populations of `φ⁻¹` are the transpose of those of `φ`, and a `2 × 2` doubly stochastic matrix is symmetric. X4 is kept unchanged and still fails; X4b, the second part under the prior `δ_0`, is added beside it and passes, and the VERDICT line reads every check, X4 included. Replacing X4 by X4b needs the owner's approval (§A.41) and is not made here. No verdict in §5 reads this enumeration; the printed `Φ̃ ≠ Φ^F` witness does not depend on X4 and is checked by hand (at `g = 2`, `Φ^F_1(|0⟩⟨1|) = 1/3|0⟩⟨1|`, while the enumerating labelling gives `Φ̃_1(|0⟩⟨1|) = 0`); the convention it tests is kernel-proved (`PhiF_inv_eq_Phi`).
+**X4.** The first run carried X4 alone and failed it with every other line as above. X4 has two parts: that the kernel's convention gives the populations of `φ⁻¹` (inside K1, no failure), and that these differ from `φ`'s for some bijective `φ`. The second part cannot hold on this carrier: under the uniform prior the populations of `φ⁻¹` are the transpose of those of `φ`, and a `2 × 2` doubly stochastic matrix is symmetric. X4 is kept unchanged and still fails; X4b, the second part under the prior `δ_0`, is added beside it and passes, and the VERDICT line reads every check, X4 included. By owner decision (#1741 comment 7464460748, `amaybaum`, 2026-12-06, under §A.41) X4b replaces X4 as the gated control: X4 is still computed and printed, the VERDICT line reads every other check and X4b, and the earlier run is kept as `comp/channel_enum_x4.out`; the two outputs differ only in X4's label and the VERDICT line. No verdict in §5 reads this enumeration; the printed `Φ̃ ≠ Φ^F` witness does not depend on X4 and is checked by hand (at `g = 2`, `Φ^F_1(|0⟩⟨1|) = 1/3|0⟩⟨1|`, while the enumerating labelling gives `Φ̃_1(|0⟩⟨1|) = 0`); the convention it tests is kernel-proved (`PhiF_inv_eq_Phi`).
 
 The enumeration also confirms plan §10's statement that `Φ̃^{F,j}_t ≠ Φ^F_t` for a fibrewise-injective, non-injective `F` with `|V| = 2`, `|H| = 3`, `t = 1` (the printed `F`, enumerating labelling, uniform prior). Layer: exhaustive exact finite computation.
 
@@ -185,7 +186,7 @@ Assumption-watch marker (CONFIRMING; the orientation is already recorded on `mai
 ## 9. Open items
 
 1. Done: the independent non-author review of this record (REVISE; fixes applied).
-2. The owner's decision on replacing X4 by X4b (§4.3).
+2. Done: the owner's decision replacing X4 by X4b (§4.3).
 3. Complete positivity of `Φ^F_t` and `Φ̃^{F,j}_t` is not kernel-checked here. Paper: each is the composition of `ρ ↦ ρ ⊗ μ_H` (completely positive for `μ ≥ 0`), conjugation by a matrix and a partial trace. So "CPTP up to the return time under W4" is kernel-checked for trace preservation (`PhiF_tracePreserving_upto_return`) and paper for complete positivity.
 4. The plan's parenthetical equivalence of W2s with injectivity of `F` on the set reachable from `V × S` is not kernel-checked. Paper: a union of cycles is mapped injectively; conversely `F` restricted to the finite invariant reachable set is injective, hence bijective, so every point of it lies on a cycle.
 5. Which channel family is physically right for a non-injective update (§8).

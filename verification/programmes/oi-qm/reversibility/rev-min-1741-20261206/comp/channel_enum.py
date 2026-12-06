@@ -32,7 +32,7 @@ Countercontrols:
   X4b X4's second half under the prior delta_0. X4 as stated is unsatisfiable on |V| = 2: under the
       uniform prior the populations of phi^{-1} are the transpose of those of phi, and a 2 x 2
       doubly stochastic matrix is symmetric. X4 is kept unchanged and its failure is reported;
-      X4b is added beside it, and the VERDICT line still reads every check, X4 included.
+      X4b is added beside it. By owner decision (#1741 comment 7464460748, under §A.41) X4b replaces X4 as the gated control; X4 is still computed and printed, and the run that gated on it is kept as channel_enum_x4.out.
 """
 
 from fractions import Fraction
@@ -287,12 +287,12 @@ def main():
     print(f"X2 non-diagonal mu_H breaks C1: {'pass' if x2 else 'FAIL'}")
     print(f"X3 FI_1 without FI_2 found: {'pass' if x3 else 'FAIL'}")
     print(f"X4 kernel permMatrix convention gives phi^-1 populations, differing from phi's: "
-          f"{'pass' if x4 else 'FAIL'}")
+          f"{'pass' if x4 else 'FAIL'} (reported, not gated: replaced by X4b by owner decision, #1741 comment 7464460748)")
     print(f"X4b the same under the prior delta_0: {'pass' if x4b else 'FAIL'}")
     if ex is not None:
         print("Phi~ != Phi^F at t=1, uniform prior, fibrewise injective non-injective F on |H|=3:",
               sorted(ex.items()))
-    good = (all(v == 0 for v in fails.values()) and k7 and x1 and x2 and x3 and x4 and x4b
+    good = (all(v == 0 for v in fails.values()) and k7 and x1 and x2 and x3 and x4b
             and ex is not None)
     print("VERDICT: every check holds on every enumerated member; controls green" if good
           else "VERDICT: a check or a control failed")
