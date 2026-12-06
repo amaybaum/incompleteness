@@ -27,8 +27,9 @@ yet been made. Nothing is adopted; no manuscript, posit ledger, registry or CI c
 
 Decision rule of `PLAN.md`, applied to what is proved:
 
-- **generalizes**: targets 1 and 2 are proved [kernel], for every finite coordinate set, every
-  field (target 1) and every d ≥ 2.
+- **generalizes**: targets 1 and 2 are proved [kernel], for one update under independent two-point
+  offsets, every finite coordinate set and every d ≥ 2; target 1's equivalence over every field,
+  its 1/d obstruction and target 2 over ℚ.
 - **counterexample**: none. No rule or law refutes target 1 or 2. The layer-balanced rule `asym` is
   not one: it is not constant on the one-hot patterns, and target 2 asserts non-balance only for
   such rules. No law outside the classes of targets 3–4 with mean residual zero at every step was
@@ -39,8 +40,10 @@ Decision rule of `PLAN.md`, applied to what is proved:
   independent, and the identity below follows. The exact step-3 cone is 2^63 configurations, so
   the stop condition (above about 2^24) parks it.
 
-Verdict: **generalizes**, with target 5 **undecided** at step 3. The first-moment obstruction holds
-for every integer rule with the stated symmetry. For R_q at step 1 under product laws, the
+Verdict: **generalizes**, with target 5 **undecided** at step 3. For one update under independent two-point
+offsets, the first-moment obstruction holds for every integer rule (target 1) and, on the diagonal,
+for every rule constant on the one-hot patterns (target 2), R_q included, whose rule then depends
+only on the number of raised neighbours. For R_q at step 1 under product laws, the
 preparation laws that evade it are exactly those meeting target 3's criterion. Laws invariant under
 a reflection keep the mean residual and the mean block error zero at every step.
 
@@ -75,7 +78,10 @@ fraction f on both slices:
 | 1/4 | −15/512 | 23114667567/2^44 ≈ 1.314·10^−3 | 0.0366 |
 | 1/8 | −1365/16384 | ≈ 1.844·10^−2 | 0.3373 |
 
-At every listed f the step-2 value equals the identity's prediction and its decomposition exactly.
+At every listed f the step-2 value, computed from the enumerated law of Σ_{j∼0} G(S_j(1)) mod 3 and
+the independent law of S_0(0) mod 3, equals the identity's prediction and its decomposition exactly;
+this agreement checks the mod-3 Fourier algebra, and the countercontrol (§3 item 6) tests the
+independence hypothesis.
 The step-1 value equals direct enumeration, the residue formula and β₁(f) =
 f(1−f)(2f−1)(3f−1)(3f−2).
 
@@ -84,7 +90,9 @@ f(1−f)(2f−1)(3f−1)(3f−2).
 1. **Two fraction values per coordinate suffice** (target 1). The plan's "all such laws" is not
    needed: mean-linearity on any grid {p_j, q_j}, p_j ≠ q_j, already forces affinity. The weight
    obstruction uses only the empty and one-hot patterns, and holds for every integer rule with no
-   symmetry hypothesis. The only property of d used is 0 < 1/d < 1.
+   symmetry hypothesis. The only property of d used is 0 < 1/d < 1. The integrality is the standard fact that the multilinear coefficients of an integer function on
+   the cube are integers, and target 2's diagonal form is the standard Bernstein (symmetrization)
+   expansion in layer sums; the record's content is their application here and the kernel check.
 2. **Only layers 0 and 1 carry the symmetric obstruction** (target 2). `not_layerBalanced_oneHot`
    uses only that the rule is constant on the one-hot patterns, not full O_h symmetry. The
    hypothesis cannot be dropped: `asym_diag` exhibits a non-symmetric, nonlinear rule with zero
@@ -94,7 +102,9 @@ f(1−f)(2f−1)(3f−1)(3f−2).
    from 1/d as a polynomial, and equals it at no more than n − 1 fractions.
 4. **The residue criterion needs neither identical laws nor a two-point form** (target 3). It holds
    for any finitely supported integer law per neighbour and any number of neighbours. The criterion
-   is the reality of one complex number.
+      is the reality of one complex number. The identical-law form is BLOCK-TYP's
+   β_w(f) = −(2/(3√3)) Im h_w(f)⁶, and the mod-3 Fourier calculation is that of EL-RESULT
+   Proposition 10.
 5. **Reflection persistence needs neither the lattice, translation invariance nor a window**
    (target 4). One hypothesis, G(n_i k − S) = 2k − G(S) with k ∈ ℤ, combines oddness and covariance.
    R_q meets it for all integers. The invariance required is of the joint law of both slices under
@@ -117,7 +127,7 @@ f(1−f)(2f−1)(3f−1)(3f−2).
   kernel check fail. Every headline theorem's `#print axioms` shows no `sorryAx`.
 - Exact (`comp/mean_defect_comp.py`):
   - step 1: three-way agreement;
-  - step 2: identity and decomposition, exact;
+    - step 2: identity and decomposition, exact (an algebra check under independence, §2);
   - countercontrol with correlated slices: disagreement, as the independence hypothesis requires;
   - step-3 cone count;
   - target 4 on K7: zero mean residual and zero mean block error at steps 1–5 for the invariant law
@@ -142,7 +152,9 @@ f(1−f)(2f−1)(3f−1)(3f−2).
   steps it is proved for reflection-invariant laws (target 4). Laws outside both classes with zero
   mean residual at every step were not searched for.
 - The fluctuation half of gap G1 has no Lean formulation (as stated in the plan).
-- The plan's independent review.
+
+
+Review: one independent non-author review returned REVISE (minor); its fixes are applied in this record.
 
 ## 7. Recipe
 
