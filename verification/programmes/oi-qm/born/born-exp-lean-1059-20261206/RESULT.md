@@ -1,13 +1,13 @@
 # BORN-EXP-LEAN: result
 
 **Standing.** A paper-and-kernel research record under #1059, on branch `research/bornsel-lean-1059-20261206`. It covers:
-- `BornExpThreshold.lean`, blob `99d81f81d79f59801d3171e1ead666c495d1c86c`, in the commit that adds this file. That commit supersedes the reviewed version at `9630493739d6d1b0ba92c69d0ddd48892fada28c`, blob `f738c787`, as follows:
+- `BornExpThreshold.lean`, blob `99d81f81d79f59801d3171e1ead666c495d1c86c`, first committed at `0ebece2036e14381b7dc3e6edfb0d93987737c96` and unchanged since. That version supersedes the reviewed version at `9630493739d6d1b0ba92c69d0ddd48892fada28c`, blob `f738c787`, as follows:
   - it rewords the header (review F4, F12);
   - it adds `hadamard_columns_overlap` (F6) and the T3 section;
   - it leaves every theorem reviewed at `96304937` unchanged.
 - `PLAN.md`, blob `92af655371577e4bbe839c0dcd86685952bc8474`, unchanged since the accepted plan `255a8336`.
 
-The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS. The nits are applied here. Whatever this commit adds beyond `96304937`, the T3 section and the S6 and T5 records, has not yet been reviewed.
+The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS. The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS. The nits are applied here.
 
 This record authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript, ledger or status surface. Landing is a separate owner decision (§A.46 item 8).
 
@@ -67,6 +67,8 @@ The T3(i) proof is T1's argument with the grid replaced by points: interpolation
 - At most one point can have `t = 0`. Any such point supplies the normalization of the first column.
 - The helper lemmas are `faceP_eval_point`, `faceP_natDegree_le`, `faceP_natDegree_le'` and `disjoint_of_faceP_eq_zero`.
 
+T3(i) carries H0 and H1, and its own hypothesis that the readout is normalized at the given points; the points may be signed. Its counting-grid instance, at `N ≥ 2r`, is the case covered by H2 and H3.
+
 **Not kernel-checked (review F5).**
 - *The square-matrix corollary of T1.* For a square `A` with nonzero columns, disjoint supports make `A` monomial. This is an elementary paper consequence: `n` pairwise disjoint nonempty supports in `n` rows are singletons. It is not a lemma of the module.
 - *Realness of the T2(i) witnesses.* It holds by the definitions `wa` and `wb`, which are `ofReal` casts. The exported theorems quantify over `ℂ`.
@@ -110,25 +112,42 @@ No control failed, so the verdicts above may be printed.
 | T2(i) | ELABORATING (PLAN §7: T1 with T2(i) alone is ELABORATING). Sharpness of T1 at `p = 4` |
 | T2(ii) | NEW, provisional. It meets the productivity test as preregistered: a cell with `4 ≤ N ≤ 2r − 1` is decided. The S6 check below found no prior statement. It stays provisional until a literature check wider than the one recorded here, as fixed below |
 | T3(i) | ELABORATING. The same interpolation argument on a general point set |
-| T3(ii), well-chosen points | NEW, provisional, on the same basis as T2(ii), of which it is a reading |
+| T3(ii), well-chosen points | Carries T2(ii)'s classification (NEW, provisional); a restatement of `disjoint_of_admissible_face_p6_N4` as a point-set statement, not a separate finding |
 | Controls | CONFIRMING |
 
 **Exposed assumption.** The result exposes one hidden assumption: that the interpolation count `2r` (T1, T3(i)) is the threshold. The `p = 6` forcing uses two further ingredients, which degree counting ignores:
 - *Reciprocal pairs on every counting grid.* `faceX_mul_symm` gives `x_k · x_{N−k} = 1`, and at even `N` the midpoint gives `x = 1`.
 - *The `r = 3` coefficient inequality.* `faceP3_cs` gives `9 p₃² ≤ 16 p₄ p₂`. It is proved row by row, from `β² ≤ αγ` and the identity `16XZ − 9Y² = 144(αγ − β²)(α²γ² + 4β⁴)`, and summed by a discriminant argument.
 
-**S6 record.** Sources searched for a finite-sample, nonnegative-input or carrier-size version of the isometry theorems:
-- Aaronson quant-ph/0401062 §2 (read first-hand at plan stage);
-- Banach–Lamperti and their successors, including the preserver literature on finite-dimensional `ℓ_p`: Li–So, and Li–Tsai–Wang–Wong, arXiv:2407.19276;
-- Lyubich–Vaserstein, *Geom. Dedicata* 47 (1993), and the cubature, design and Hilbert-identity literature around it: Reznick's sums of even powers of real linear forms, and the Lyubich projective-cubature papers;
-- the even-`p` subspace results of the "question of Pietsch" literature.
+**S6 record.** The check looked for a finite-sample, nonnegative-input or carrier-size version of the isometry theorems. Who searched what:
+- **Reviewer.** One web search, on finite-set and nonnegative-input p-norm preservers. It returned whole-space p-isometry results (Li–So and its summaries) and parallel-pair preservers (arXiv:2407.19276).
+- **Plan stage.** Aaronson quant-ph/0401062 §2 was read first-hand. Lyubich–Vaserstein (*Geom. Dedicata* 47, 1993) is cited in PLAN §2 from its published statement; its full text was not read first-hand.
+- **Author.** Four web searches:
+  - finite sets of nonnegative test vectors for `ℓ_p`-norm preservers;
+  - `ℓ_p` isometries determined by finitely many vectors at even `p`;
+  - Lyubich–Vaserstein, cubature and sums of powers;
+  - Aaronson's `p`-norm result.
 
-The searches were web searches, by the reviewer and by the author. They returned only:
+  The author also read the abstract page of arXiv:2407.19276 first-hand (Li–Tsai–Wang–Wong, preservers of `ℓ_p`-norm parallel vectors on `F^n`).
+
+  The author's searches returned only search-engine summaries of four further sources, none of them consulted first-hand: the Lyubich–Vaserstein abstract, Reznick's memoir on sums of even powers of real linear forms, the Lyubich projective-cubature papers, and the even-`p` subspace results of the "question of Pietsch" literature.
+
+Together these returned only:
 - whole-space characterizations, where a map preserving the norm on every vector is a generalized permutation for `p ≠ 2`;
 - preservers of parallel or triangle-equality pairs;
 - `ℓ_2 → ℓ_{2k}` embeddings and their cubature equivalents.
 
-None states a forcing result on a finite set of nonnegative inputs, or a carrier-size threshold. The check is a search, not a survey. If the result is found in the literature, it is recorded as known (S6).
+None states a forcing result on a finite set of nonnegative inputs, or a carrier-size threshold.
+
+Sources not consulted first-hand, and still owed (§8):
+- the full text of Lyubich–Vaserstein;
+- Reznick;
+- the projective-cubature papers;
+- the Pietsch literature;
+- Li–So, which the author did not locate first-hand;
+- the full text of arXiv:2407.19276.
+
+The check is a search, not a survey. If the result is found in the literature, it is recorded as known (S6).
 
 ## 5. Open items
 
@@ -142,16 +161,16 @@ None states a forcing result on a finite set of nonnegative inputs, or a carrier
 | Hypothesis | Label | Source |
 |-|-|-|
 | H0 (power readout) | STAYS-OPEN | No OI result on `main` sources a modulus-only power readout. The product-carrier route trades H0 for a tensor encoding of amplitudes, multiplicativity of the readout and continuity. None of these is sourced. The trade is recorded and none of its conditions is adopted |
-| H1 (a linear map acts) | STAYS-OPEN | The native one-step maps are bijections, so their marginals are doubly stochastic, convex combinations of permutations (Main §3.2, Lemma "Reverse direction, scoped"). On permutation maps T1 is vacuous, since they satisfy its hypothesis and already have disjoint columns (K-mono). No OI result supplies a non-permutation linear action on amplitudes |
+| H1 (a linear map acts) | STAYS-OPEN | The native one-step maps are bijections, so their marginals are doubly stochastic, convex combinations of permutations (Main §3.2, Lemma "Reverse direction, scoped"). On permutation maps T1's conclusion holds trivially, since they satisfy its hypothesis and already have disjoint columns (K-mono). No OI result supplies a non-permutation linear action on amplitudes |
 | H2 (phase-free encoding) | STAYS-OPEN | It rests on W6 (BORN-MIX RESULT §5), which is open |
 | H3 (normalization on counting inputs) | STAYS-OPEN | The native counting pushforward is normalized. That the readout of `Aψ` is such a pushforward is W6 again |
 | P6 (some acting map is non-monomial) | STAYS-OPEN | BORN-MIX RESULT §4 lists candidates only, none a source |
 
-What the proofs use of H3 is less than H3, and this is proved:
-- normalization on the `N + 1` face inputs of one column pair (face forms);
-- or on any `2r + 1` pairwise non-proportional points (`disjoint_of_admissible_points`).
+What the proofs consume, proved:
+- the face forms consume only normalization on the `N + 1` face inputs of one column pair, a subset of H3's inputs;
+- `disjoint_of_admissible_points` consumes normalization on any `2r + 1` pairwise non-proportional points of the curve. H3 at any `N ≥ 2r` supplies such a set, the face grid, but the point-set hypothesis is a different condition, not a subset of H3.
 
-This is not WEAKENED in PLAN T5's sense: the reduced condition is not implied by H0 together with results on `main`. It is recorded as a mathematical reduction of what the theorems consume.
+The face-form reduction is not WEAKENED in PLAN T5's sense: the reduced condition is not implied by H0 together with results on `main`. It is recorded as a mathematical reduction of what the theorems consume.
 
 No proof needed a hypothesis outside H0–H3 (S2 was not triggered). The complex entries enter only through `Re(a · conj b)` and the Cauchy–Schwarz bound `β² ≤ αγ`. No result depends on complex matrix kinematics.
 
@@ -184,11 +203,11 @@ The owner conditions are #1059 comment 7453643987. Each is met as follows:
 ## 8. Remaining obligations
 
 - No manuscript, ledger or status surface is changed. Any bearing on `papers/Main.md` goes to the coordinator for §A.25 handling.
-- An independent non-author review is needed for what this commit adds beyond `96304937`: the T3 section, the S6 record and the T5 table.
+- A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS. The nits are applied here. Re-review of their application is limited to its nits N1–N5 and the H1-row wording; the `.lean` blob is unchanged.
 - Remediation plan for each open item (§A.46 item 4), all under #1059:
   - **T2(iii).** Evidence level: two exponents decided. Missing: a statement for all `r`. Would resolve it: a kernel theorem either way.
   - **T3(ii) for arbitrary points.** Evidence level: one forcing grid (r = 3) and one non-forcing grid (r = 2). Missing: a characterization of the forcing point sets. Would resolve it: a kernel theorem, or a witness for a specified set.
-  - **The novelty of T2(ii).** Evidence level: one web search by each of two parties. Missing: a survey of the design and cubature literature. Would resolve it: that survey, or a located prior statement.
+  - **The novelty of T2(ii).** Evidence level: one reviewer web search, four author web searches, Aaronson §2 first-hand and one abstract first-hand (§4). Missing: first-hand checks of the sources listed in §4 as still owed. Those are the full text of Lyubich–Vaserstein, Reznick, the projective-cubature papers, the Pietsch literature, Li–So and the full text of arXiv:2407.19276, together with a survey of the design and cubature literature. Would resolve it: that check, or a located prior statement.
   - **H0–H3 and P6.** Missing: OI sources. Would resolve it: a sourced derivation on `main`.
   - Each of these may remain open.
 - Landing is a separate owner decision (§A.46 item 8).
