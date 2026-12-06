@@ -960,9 +960,9 @@ theorem two_ne_zero_of_three_le (hL3 : 3 ≤ L) : (2 : ZMod L) ≠ 0 := by
 
 /-- T3 instantiated on the ring. For even `L ≥ 4`, a finite commutative coefficient ring, HM
 (weakest instance) and DQ (i) at every time, the readouts at any two times commute on the
-support `S` of the fully free preparation. -/
-theorem ring_readouts_commute [Fintype R] [DecidableEq R] [NeZero L] {H : Type*}
-    [AddCommGroup H] [Module R H] (he : Even L) (hL3 : 3 ≤ L) (M : T3.Model R H (ZMod L) R)
+support `S` of the fully free preparation, for a module `H` over any commutative ring `𝕜`. -/
+theorem ring_readouts_commute [Fintype R] [DecidableEq R] [NeZero L] {𝕜 H : Type*} [CommRing 𝕜]
+    [AddCommGroup H] [Module 𝕜 H] (he : Even L) (hL3 : 3 ≤ L) (M : T3.Model 𝕜 H (ZMod L) R)
     (hf : M.f = slice) (hT : ∀ t, t ∈ M.T) (s t : ℕ) (y y' : ZMod L → R) :
     ∀ w ∈ M.S, (M.Q s).P y ((M.Q t).P y' w) = (M.Q t).P y' ((M.Q s).P y w) := by
   have h2 : 2 ∣ L := even_iff_two_dvd.1 he
@@ -979,12 +979,12 @@ theorem ring_readouts_commute [Fintype R] [DecidableEq R] [NeZero L] {H : Type*}
     (hℓ s) (hℓ t) y y'
 
 /-- The same on `K = ⨆ m, U^m S`, for readouts of the form `U^{-t} P_y U^t`. -/
-theorem ring_readouts_commute_K [Fintype R] [DecidableEq R] [NeZero L] {H : Type*}
-    [AddCommGroup H] [Module R H] (he : Even L) (hL3 : 3 ≤ L) (M : T3.Model R H (ZMod L) R)
-    (hf : M.f = slice) (hT : ∀ t, t ∈ M.T) (P : (ZMod L → R) → Module.End R H)
-    (U : (Module.End R H)ˣ) (hQ : ∀ t y, (M.Q t).P y = T3.heis U t (P y))
+theorem ring_readouts_commute_K [Fintype R] [DecidableEq R] [NeZero L] {𝕜 H : Type*} [CommRing 𝕜]
+    [AddCommGroup H] [Module 𝕜 H] (he : Even L) (hL3 : 3 ≤ L) (M : T3.Model 𝕜 H (ZMod L) R)
+    (hf : M.f = slice) (hT : ∀ t, t ∈ M.T) (P : (ZMod L → R) → Module.End 𝕜 H)
+    (U : (Module.End 𝕜 H)ˣ) (hQ : ∀ t y, (M.Q t).P y = T3.heis U t (P y))
     (s t : ℕ) (y y' : ZMod L → R) :
-    ∀ w ∈ ⨆ m : ℕ, M.S.map ((U ^ m : (Module.End R H)ˣ) : Module.End R H),
+    ∀ w ∈ ⨆ m : ℕ, M.S.map ((U ^ m : (Module.End 𝕜 H)ˣ) : Module.End 𝕜 H),
       (M.Q s).P y ((M.Q t).P y' w) = (M.Q t).P y' ((M.Q s).P y w) := by
   simp only [hQ]
   refine T3.commute_on_orbit P U M.S (fun s t y y' w hw => ?_) s t y y'
