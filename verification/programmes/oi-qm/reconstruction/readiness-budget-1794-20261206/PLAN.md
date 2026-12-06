@@ -169,8 +169,8 @@ status.
   `Real.log (Fintype.card (Conf R Q))` and pushes to the point mass at `r`.
 - Corollaries stated, not separate questions: readiness of `R` at `t` needs cone departure
   `≥ |R|·log|Q|`; for disjoint `R₁`, `R₂` both ready at `t`, `RB-2a` on `R₁ ∪ R₂` gives
-  `≥ (|R₁| + |R₂|)·log|Q|` in `ball G (R₁ ∪ R₂) t` (no reuse of one deficit for two simultaneously
-  ready regions).
+  `≥ (|R₁| + |R₂|)·log|Q|` in `ball G (R₁ ∪ R₂) t` (no reuse of one deficit for two
+  simultaneously ready regions).
 
 **RB-3 (T), the three explanations.**
 - `RB-3a` (E, (C) ⇒ (N) in the cone): for `RB-2a`'s data and nonempty `E : Finset (Conf R Q)`,
@@ -192,12 +192,13 @@ status.
   (i) (C) `marg (evolve φ t μ) r = marg μ r` for every `t : ℤ`; for a family
   `φ : σ → Equiv.Perm S` sharing `μ`, the readout law is independent of the setting `σ` and of `t`;
   (ii) (E) with `IsLaw μ`: if `marg μ r` is the point mass at `y₀`, then
-  `∀ x, μ x ≠ 0 → ∀ t : ℤ, r ((φ ^ t) x) = y₀` (ready under an invariant law implies frozen on the
-  support);
+  `∀ x, μ x ≠ 0 → ∀ t : ℤ, r ((φ ^ t) x) = y₀` (ready under an invariant law implies frozen on
+  the support);
   (iii) (A) corollary of (ii), with `IsLaw μ` and `marg μ r` the point mass at `y₀`: for any
-  `q : S → Z` and `t : ℕ`, `HoldsRecord ⇑φ r {x | μ x ≠ 0} t q → ∃ z, ∀ x, μ x ≠ 0 → q x = z`: a
-  holder ready under an invariant law records no quantity that varies on the support (no rung (L2)
-  of R3, hence none above it);
+  `q : S → Z` and `t : ℕ`,
+  `HoldsRecord ⇑φ r {x | μ x ≠ 0} t q → ∃ z, ∀ x, μ x ≠ 0 → q x = z`: a holder ready under an
+  invariant law records no quantity that varies on the support (no rung (L2) of R3, hence none
+  above it);
   (iv) (E) for nonempty `Ω* : Finset S` with `φ s ∈ Ω* ↔ s ∈ Ω*`: `condUnif Ω*` is a law, is
   `φ`-invariant, and has `relEnt (condUnif Ω*) (unif S) = Real.log (Fintype.card S / Ω*.card)`.
   So (S) does supply ready regions (any `r` constant on `Ω*`); it supplies none that records.
@@ -268,7 +269,7 @@ carriers, `norm_num`, `Real.log` lemmas) are allowed, `native_decide` never.**
 - `X-3` (departure in the cone without readiness): for `leap (waveF 1 6 2 1)` (sites
   `Fin 1 → ZMod 6`), the law fixing site `1`'s pair at `(0, 0)` and uniform elsewhere has departure
   `log 4`, inside site `0`'s cone `{5, 0, 1}`. Site `0`'s pair at `t = 1` is `(c₀, c₅ − p₀)`
-  (`leap_apply`, `waveF`, `dir`, with `c₁ = 0`), a bijective image of the free `(p₀, c₀, c₅)`, so
+  (`leap_apply`, `waveF`, `dir`, with `c₁ = 0`), a balanced image of the free `(p₀, c₀, c₅)`, so
   its law is uniform. The departure equals CO-1's bound `|R|·log|Q| = log 4` for one pair, yet the
   site is not ready: CO-1's bound is necessary, not sufficient, even at equality.
 - `X-8` (departure in correlations only): on `Fin 2 → Bool` with `φ = id` (or the swap of the two
@@ -365,8 +366,8 @@ near the obvious restatement of conservation, data processing, conditioning, sta
 counting): `RB-2a`, `RB-2b`, `RB-2c`, `RB-3a`, `RB-3c`(ii)–(iv), `RB-4c`, `RB-6`, `RB-7`. A
 **gem** iff at least one of the following holds:
 - a registered target whose hypotheses were checked at plan acceptance is REFUTED;
-- a result beyond counting and data processing, for example the OPEN (L5) renewal cost under `leap`
-  with a fixed environment, if it is later registered.
+- a target registered by a later amendment whose result goes beyond counting and data processing,
+  for example the OPEN (L5) renewal cost under `leap` with a fixed environment.
 
 The plan may yield no gem.
 
