@@ -1394,6 +1394,91 @@ definition. For each torus it computes:
   reported, with the torus, `t` or `k`, and the block.
 - No verdict is drawn beyond the tori and times checked.
 
+**Q1: computation (exact finite computation; `comp/siteself.py`, output `comp/siteself.out`).**
+- **Controls.** All controls pass:
+  - P holds for `K5`.
+  - X1 fails I2 at `k = 2` for `K4`. On `K4`, I1 and I3 fail as well.
+  - X2 fails I2 at `k = 2` for `ZMod 3`. There the `GF(3)` block is also not invertible at some `t`.
+  - T passes.
+  - B passes for every rest configuration, not only the two registered.
+- **Main check.** I1, I2 and I3 hold on all 152 tori. The cap was never reached: on every torus
+  both unit orbits return within at most 2046 steps. That return time `K` is the order of the
+  one-step map, because by translation (control T) every unit state returns with them. So every
+  `t` is covered, by periodicity, and so is every `k ≤ K`.
+- **Verdict (registered rule).** The result is consistent with the paper proof on the tori and
+  times checked. This is exact finite computation for `d = 1`, `L ≤ 128`; `d = 2`, `L ≤ 16`; and
+  `d = 3`, `L ≤ 8`. The run takes about a second.
+
+**Q1: paper proof (not yet reviewed).** This is a paper proof until an independent reviewer
+checks it; no kernel proof exists.
+
+*Hypotheses.* `ι` is a finite set, and `A` is an `ι × ι` matrix over `GF(2)` (characteristic 2)
+with:
+- (S) `A` symmetric;
+- (Z) every diagonal entry zero;
+- (E) every row sum zero (`A 1 = 0`).
+
+The update is `leap` with `F = A`, so the current slot obeys `x_{n+1} = A x_n + x_{n−1}`.
+The kernel definitions place `waveF d L 2 1` in this class for every `d` and every `L ≥ 1`
+(decision rule above).
+
+*Lemma 1.* `(A^k)_{ii} = 0` for every `i` and every `k ≥ 1`.
+- *Odd `k = 2m + 1`.* `A^m` is symmetric by (S). With `y = A^m e_i`,
+  `(A^k)_{ii} = yᵀ A y = Σ_j A_{jj} y_j² + 2 Σ_{j<l} A_{jl} y_j y_l`. The first sum vanishes by
+  (Z) and the second because the characteristic is 2.
+- *Even `k = 2m`, `m ≥ 1`.* `(A^k)_{ii} = Σ_j (A^m)_{ij} (A^m)_{ji} = Σ_j (A^m)_{ij}²`. Since
+  `z² = z` in `GF(2)`, this equals `Σ_j (A^m)_{ij} = (A^{m−1} (A 1))_i = 0`, by (E).
+
+*Lemma 2.* Let `U_{−1} = 0`, `U_0 = I` and `U_{n+1} = A U_n + U_{n−1}`. From
+`(previous, current) = (x_0, x_1)`, the state after `t ≥ 1` steps is
+`(U_{t−2} x_0 + U_{t−1} x_1, U_{t−1} x_0 + U_t x_1)`, with `U_{−1} = 0` at `t = 1`.
+- *Proof.* By induction, `x_{n+1} = U_n x_1 + U_{n−1} x_0`. At `t = 1` the previous slot is
+  `x_1`.
+
+*Lemma 3.* `U_n` is a polynomial in `A` whose constant term `c_n` obeys `c_{−1} = 0`, `c_0 = 1`
+and `c_{n+1} = c_{n−1}`. Hence `c_n = 1` for even `n ≥ 0` and `c_n = 0` for odd `n`.
+- By Lemma 1, `(U_n)_{ii} = c_n`.
+
+*Theorem (site return).* If every site other than `i` starts at `0`, the pair at `i` after `t`
+steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
+- Equivalently, the `{i} → {i}` block of the `t`-step map is the identity for even `t` and the
+  swap for odd `t`.
+- *Proof.* By Lemmas 2 and 3 the block is `[[c_{t−2}, c_{t−1}], [c_{t−1}, c_t]]`, which is `I` for
+  even `t` and the swap for odd `t`. Only the diagonal entries of `U_n` enter.
+
+*Consequences* (paper, from the theorem and the kernel criteria):
+- (i) *SLICE NO on every torus.* No nonempty region's current slice is prepared at any `t`.
+  - The `R → R` block of the `t`-step map contains, for each site `i` of `R`, the `{i} → {i}`
+    block. That block does not depend on `R`; it is an entry block of the same matrix.
+  - Its current-slot row is `(c_{t−1}, c_t) ≠ 0`.
+  - So `curR ∘ linB ≠ 0`, and by `lin_prep_proj_wave` the current slice is not prepared. In
+    particular no region is prepared (`lin_prep_wave`).
+- (ii) *A free single-site holder never records.* The single-site block `B_t` is invertible, so
+  `range B_t` is everything. By the free-holder criterion, which is `lin_rec` with `N = B_t`,
+  only constant functions are recorded.
+- (iii) *Every site keeps its own initial pair.* With the rest at `0` it keeps the pair at every
+  time. With any fixed rest, the site's pair at `t` is a bijective function of its initial pair
+  (control B checks this by brute force).
+
+*Scope and bearing.*
+- **For `waveRule`.** These are statements about the kernel map `waveRule d L 2 1`. Read as
+  statements about OI's substratum, they are conditional on ledger items (xiii), (viii) and (x).
+- **On H-prep.** The native update does not supply readiness at a site, or at a region's current
+  slice, from any ready rest, on any torus. A ready site or slice is therefore not produced by
+  this update. Where it is needed, it is a premise (H-prep) or a datum the native update does not
+  source. Weaker readiness, the preparation of parities (FUNC, section 9), is supplied on some
+  tori. No posit is adopted, retired or changed by this result.
+- **The hypotheses do work.** The countercontrols violate (E) or the characteristic, and in them
+  the conclusion fails, not only Lemma 1: for `K4` and for `ZMod 3` the site block is singular at
+  some `t`. The hypotheses are shown sufficient, not necessary.
+- **Literature.** Not searched. Lemma 1 is an elementary parity fact about closed walks, and no
+  literature novelty is claimed.
+
+*Classification (§A.31), pending review.* The result passes Q1's productivity test as a paper
+proof for all `d` and `L`, with its hypotheses explicit. It is stronger than the grid result: it
+covers every torus, and it gives the identity-or-swap form, not only `B_t ≠ 0`. Class: NEW at
+corpus level if the review confirms it.
+
 ## 13. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
