@@ -29,7 +29,7 @@ Countercontrols:
   X4  the kernel's permutation-matrix convention: Tr_H[P (rho (x) mu) P^-1] with P_{ij} =
       [phi(i) = j] must have the populations of phi^{-1}, which differ from those of phi for some
       bijective phi.
-  X4b X4's second half under the prior delta_0. X4 as stated is vacuous on |V| = 2: under the
+  X4b X4's second half under the prior delta_0. X4 as stated is unsatisfiable on |V| = 2: under the
       uniform prior the populations of phi^{-1} are the transpose of those of phi, and a 2 x 2
       doubly stochastic matrix is symmetric. X4 is kept unchanged and its failure is reported;
       X4b is added beside it, and the VERDICT line still reads every check, X4 included.

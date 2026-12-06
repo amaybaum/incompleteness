@@ -14,7 +14,7 @@ a map `out : V × H → V × K`; `chan_apply` gives its entries.
 
 Contents (statement labels of the unit plan):
 * C1, `PhiF_isDiag`: diagonal preservation for every `F`.
-* C2, `PhiF_tracePreservingAt_iff`: `Φ^F_t` is trace preserving on all of `Matrix V V ℂ` iff
+* C2, `PhiF_traceToPreservingAt_iff`: `Φ^F_t` is trace preserving on all of `Matrix V V ℂ` iff
   `x ↦ F^t (x, h)` is injective for every `h` of positive prior (FI_t on the support).
 * C3, `fiInfty_iff_injOn_orbits`: FI∞ on the support iff `F` is injective on `F^t (V × {h})` for
   every `t` and every `h` of positive prior.
