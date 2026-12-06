@@ -49,7 +49,7 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-4 native, the `t = 1` reason and the slot identity | `lin_prep_native_one`, `leap_prev_succ` | PROVED |
 | OF-4 native, kernel instances of the weaker-notion scan | `wave_noslice_site_L3` (auxiliaries `siteBoth`, `siteBoth_period`, `siteBoth_ne`), `wave_func_prep_L4` | PROVED |
 | Native recording into a free holder (section 10) | signatures registered, not built; scan in section 10 | OPEN |
-| Native copying, free and ready holder (section 10) | signatures registered, not built; scan not run | OPEN |
+| Native copying, free and ready holder (section 10) | signatures registered, not built; scan in section 10 | OPEN |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -1101,6 +1101,37 @@ end CopyControls
 - Copy implies record (`copyfree ≤ free`, `copyready ≤ ready`); an identity, reported, not a
   control.
 - The `waveRule` reading of any verdict is conditional on ledger items (xiii), (viii) and (x).
+
+**Copy: computation (exhaustive finite computation over the grid; `comp/copyrec.py`, output
+`comp/copyrec.out`).** S, C, N2 and B2 pass; C fires (`copyready(1) = 1` for the controlled-not)
+and S is NO. Of 613 cases:
+
+| Notion | YES | NO | UNDECIDED |
+| --- | --- | --- | --- |
+| COPY-FREE (outside the holder) | 353 | 260 | 0 |
+| COPY-READY (outside the holder) | 599 | 14 | 0 |
+| COPY-FREE, target alone | 126 | 487 | 0 |
+| COPY-READY, target alone | 587 | 26 | 0 |
+
+- Every case with a single-site holder is COPY-FREE NO, for both notions. 246 cases are
+  COPY-READY YES and COPY-FREE NO.
+- COPY-FREE YES occurs only for holders of two or three sites with a nonempty environment, never
+  at `t = 1`, with copied dimension 1 or 2 (1 for every target-alone case).
+- The five cases with an empty environment are COPY-FREE NO for both notions, including the two
+  that were FREE YES: on those two the free-holder record was transfer, not copy. They are
+  COPY-READY YES.
+- Copy implies record on every case, as it must.
+
+Verdict over the grid (a statement about the kernel map `waveRule d L 2 1`; read as a statement
+about OI's substratum it is conditional on ledger items (xiii), (viii) and (x)): the native update
+copies a nonconstant function of the target into a free holder of two or three sites on some
+cases, always with a ready environment, and never into a free single-site holder; with no ready
+site (empty environment) it never copies into a free holder on the grid. By counting, a
+reversible map cannot copy a balanced function (every nonconstant linear `f` over `ZMod 2` is
+balanced) with nothing ready (paper argument), so the empty-environment result is the expected
+one and serves as a check, not a finding; it was not a preregistered control. On the grid,
+readiness for copying into a free holder is therefore supplied by the environment rather than the
+holder in the COPY-FREE YES cases; it is not removed. The general torus is not examined.
 
 
 ## 11. Next
