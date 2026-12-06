@@ -16,8 +16,9 @@ mathematical results from physically sourced operations."
 
 Review. An independent non-author result review of `42151829` returned ACCEPT WITH NITS. Its
 wording nits are applied in the modules committed with this note, and its two optional lemmas are
-added (`corr_eq_outcomes`, `robustlyValid_iff_minBody_of_simplexBody`). The review is cited on the
-guiding thread.
+added (`corr_eq_outcomes`, `robustlyValid_iff_minBody_of_simplexBody`). The review is posted on the
+guiding pull request #1795 (comment 7454210878), with the confirmation review of the applied nits
+(comment 7454211172); #868 comment 7454215833 links the pull request.
 
 ***
 
@@ -30,7 +31,7 @@ Labels are from the plan's fixed set (PROVED / COUNTEREXAMPLE / OPEN / PLAN-DEFE
 | T1a, LHV decomposition for a simplex second factor, no local tomography | PROVED |
 | T1b, body = minimal body under local tomography | PROVED |
 | T1c, minimal body = maximal body in the coordinate model | PROVED |
-| T1c corollary, joint-test validity fixed by the factors | PROVED |
+| T1c corollary, joint-test validity fixed by the factors (simplex second factor, coordinate model) | PROVED |
 | T1d, CHSH at most 2 | PROVED |
 | T1e, T1a–d for `IsSimplexBody` as second factor | PROVED |
 | T1e, T1a–d for `IsSimplexBody` as first factor | PROVED |
@@ -124,11 +125,12 @@ versions do.
 ## 4. Recipe
 
 The two modules are not part of the `verification/lean-mathlib` package, so continuous integration
-does not check them. They are checked from `main`, once this record is on it, with:
+does not check them. They are checked from `main`, once this record is on it, with the commands
+below. Run from the repository root; the second command runs in the same shell, after the first.
 
 ```
 cd verification/lean-mathlib && lake exe cache get && lake build OIBridge.CompositeInterface OIBridge.CompositeDimension OIBridge.EqvK2Converse && lake env lean ../programmes/oi-qm/reconstruction/compose-868-20261206/lean/ClassicalComposition.lean
-cd verification/lean-mathlib && lake env lean ../programmes/oi-qm/reconstruction/compose-868-20261206/lean/BallPairBodies.lean
+lake env lean ../programmes/oi-qm/reconstruction/compose-868-20261206/lean/BallPairBodies.lean
 ```
 
 Expected output: no errors, and exactly the axiom lines of §3 (up to Lean's line wrapping). The
@@ -240,7 +242,8 @@ proved in both directions within one theorem.
 ## 9. Verification status and remediation
 
 - Evidence layer: kernel-checked (Lean 4, Mathlib), standard axioms only (§3).
-- Review: one independent non-author result review (ACCEPT WITH NITS), cited on the guiding thread.
+- Review: one independent non-author result review (ACCEPT WITH NITS), posted on the guiding pull
+  request #1795 (comment 7454210878), and its confirmation review (comment 7454211172).
 - No manuscript, `OIBridge`, census (§A.35) or frozen-record change; the frozen H-Bell record
   (#1060) is not edited or used.
 - Continuous integration does not check the modules (§4); the recipe re-establishes them from
@@ -254,8 +257,8 @@ proved in both directions within one theorem.
 Item served: #868 (tier High, provisional), feeding the OI–QM reconstruction (#914 KF-T row; #1169),
 unchanged from plan §8. What the work decided: given the product data, for a simplex factor in
 either position the interface clauses fix the joint body (the minimal body) and with it joint-test
-validity; for every pair of Euclidean balls of dimension at least two they do not, and for the qubit
-ball pair three distinct locally tomographic bodies exist. Additional structure is therefore needed
+validity; over the coordinate model's product data, for every pair of Euclidean balls of dimension at least
+two they do not, and for the qubit ball pair three distinct locally tomographic bodies exist. Additional structure is therefore needed
 to fix the joint body of such a pair. Whether OI supplies it is not decided.
 
 ## 11. §A.42 item 8 trace
@@ -266,7 +269,7 @@ to fix the joint body of such a pair. Whether OI supplies it is not decided.
 | #914 comment 7453648060 | owner record | the thread description | provenance (quoted above with author and time) |
 | #868 body and comments | Issue | the block preserved; accountable Issue | provenance |
 | #1060 frozen H-Bell record | Issue/record | none; not edited, not used | provenance |
-| result review of `42151829` | review | review status (§9) | provenance; cited on the guiding thread |
+| result review of `42151829` and its confirmation review | review | review status (§9) | provenance; posted on the guiding pull request #1795 (comments 7454210878 and 7454211172) |
 | `421518297931cc89bb6cace46bc4137431966d96` | commit on this branch | the reviewed state; an ancestor of the commit carrying this note | support lands with this note |
 | `PLAN.md` at `d97dd5d6` | record in this directory | targets and labels | support, lands with this note |
 | `OIBridge` modules on `main` at the read pin | kernel | definitions and lemmas reused by T1–T4 | support on `main` |
