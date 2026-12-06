@@ -6,8 +6,9 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 # Past closure implies two-sided closure (finite free modules)
 
 Abstract form of the closure check for character record algebras.  Labels form a module `M`
-over a commutative ring `R` (for the binary cubic rule: `M = 𝔽₂[ℤ³]²`, `R = 𝔽₂[Λ']` for a
-finite-index sublattice `Λ'`, so that `M` is free of finite rank over `R`).  The time step acts
+over a commutative ring `R` (for the binary cubic rule, by a paper derivation not formalized
+here: `M = 𝔽₂[ℤ³]²`, `R = 𝔽₂[Λ']` for a finite-index sublattice `Λ'`, with `M` free of finite
+rank over `R`).  The time step acts
 on labels by an `R`-linear automorphism `φ` (the label map `A`).  A record label group that is
 invariant under `R` (the sublattice translations) and under `φ⁻¹` (past closure) is then also
 invariant under `φ`: by Cayley–Hamilton, `φ` is a polynomial in `φ⁻¹`.

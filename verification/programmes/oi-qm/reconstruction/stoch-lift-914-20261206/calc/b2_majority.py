@@ -9,6 +9,10 @@ Default mode verifies two witness pairs against the all-zero history A (records 
   B12 : every bit on 2Z^3 is 0 at ticks 0..-12 (nonzero at -13), and u(1)_0 = 1.
 Records vanish on all of 2Z^3, so each pair refutes FutureBitDetermined for every radius at
 the stated depth. Nothing is computed about larger depths.
+It also verifies OSC120: a pair of odd-sublattice configurations in {-2,...,2}^3 whose pair state
+first recurs after exactly 120 ticks, with no bit on 2Z^3 set at any tick of the period and some
+site triggered (so it is not a period-2 history). Since the pair map is a bijection, the history
+is periodic for all time and never sets a bit on 2Z^3.
 
 --survey SEED TRIALS T: random odd-sublattice seeds, classified by whether some bit on 2Z^3
 becomes nonzero within T ticks, the pair (u(t), u(t+1)) repeats first, or neither.
@@ -68,6 +72,33 @@ B12_0 = [[-1,-1,-1],[-1,-1,1],[-1,0,-1],[-1,0,0],[-1,0,1],[-1,1,-1],[0,-1,-1],[0
 B12_1 = [[-1,0,-1],[-1,0,1],[-1,1,-1],[-1,1,0],[0,-1,1],[0,1,-1],[0,1,0],[1,-1,0],
          [1,0,-1],[1,0,1],[1,1,-1],[1,1,0]]
 
+OSC120_0 = [[-2,-1,-2],[-2,-1,-1],[-2,-1,0],[-2,-1,1],[-2,0,1],[-1,-2,-1],[-1,-2,0],[-1,-2,1],
+            [-1,-1,-1],[-1,-1,1],[-1,-1,2],[-1,0,-1],[-1,0,0],[-1,1,-1],[-1,1,0],[-1,1,1],[-1,1,2],
+            [-1,2,-2],[-1,2,0],[-1,2,1],[0,-2,1],[0,-1,-1],[0,-1,2],[0,1,-2],[0,1,-1],[0,2,1],
+            [1,-2,-2],[1,-2,2],[1,-1,1],[1,-1,2],[1,0,-2],[1,0,2],[1,1,-2],[1,1,-1],[2,-2,1],
+            [2,-1,2],[2,1,-1],[2,1,0]]
+OSC120_1 = [[-2,-2,-1],[-2,0,-1],[-2,1,-1],[-2,1,0],[-2,1,1],[-2,1,2],[-2,2,1],[-1,-2,-1],
+            [-1,-2,2],[-1,-1,-1],[-1,0,-2],[-1,0,-1],[-1,0,2],[-1,1,0],[-1,2,-1],[0,-2,1],
+            [0,0,-1],[1,-2,0],[1,-2,1],[1,-2,2],[1,-1,0],[1,0,-1],[1,0,1],[1,0,2],[1,1,-1],
+            [1,1,1],[1,1,2],[1,2,0],[1,2,1],[2,-2,1],[2,-1,-1],[2,-1,2],[2,0,-1],[2,1,-1],
+            [2,1,0],[2,1,1],[2,1,2],[2,2,-1]]
+
+def check_osc(a, b, period):
+    """Exact: first recurrence of the pair state at `period`, no bit on 2Z^3 in the period,
+    support inside {-2,...,2}^3, and some site triggered in the period."""
+    x, y = cfg(a), cfg(b)
+    x0, y0 = x.copy(), y.copy()
+    inner = (np.abs(IDX) <= 2).all(0)
+    trig = False
+    for t in range(1, period + 1):
+        if np.any(x[EVEN]) or np.any(x & ~inner):
+            return False
+        trig |= bool(np.any(nbsum(x) >= K))
+        x, y = step(x, y), x
+        if np.array_equal(x, x0) and np.array_equal(y, y0):
+            return t == period and trig
+    return False
+
 def survey(seed, trials, T):
     rng = np.random.default_rng(seed)
     counts = {"even": 0, "repeat": 0, "neither": 0}
@@ -102,6 +133,9 @@ if __name__ == "__main__":
         ok &= good
         print("%s: u(1)_0 = %d; records on 2Z^3 zero at ticks 0..-%d, first nonzero at tick %s: %s"
               % (name, fut, depth, first, "PASS" if good else "FAIL"))
+    osc = check_osc(OSC120_0, OSC120_1, 120)
+    ok &= osc
+    print("OSC120: least period 120, no bit on 2Z^3, triggered sites present:", "PASS" if osc else "FAIL")
     print("control: all-zero history gives u(1)_0 =", check(cfg([]), cfg([]), 0)[0])
     # control: the simulator is exactly reversible (20 ticks forward, then 20 back)
     x, y = cfg(B12_0), cfg(B12_1)

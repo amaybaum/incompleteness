@@ -8,7 +8,8 @@ import Mathlib.Data.Fintype.Powerset
 # Finite volume: forward closure of a record algebra gives two-sided closure
 
 On a finite carrier, for any bijection `F` (any reversible rule, linear or not) and any record
-σ-algebra closed under images by `F`, the σ-algebra is also closed under preimages.  Applied to
+σ-algebra closed under images by `F`, the σ-algebra is also closed under preimages (record sets
+closed under images, or by the lemma for `F.symm` under preimages).  Applied to
 each law term, plan §3's testability then makes every record algebra invariant, hence a factor.
 No linearity of the rule (A5), no character structure and no invariant measure is used.
 -/
