@@ -51,6 +51,7 @@ For a single site (no spatial shifts), no certificate exists up to depth 12. Thi
 Two files check standalone with `lake env lean` against Mathlib v4.33.0, with no `sorry`. Their axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 **`lean/PastClosure.lean`**
+- `StochLift.invariant_of_testable`: if, for each term, G is closed under φ_i or under φ_i⁻¹, then it is closed under both, for every term.
 - `StochLift.aeval_mem_of_invariant`: a submodule closed under an endomorphism g is closed under every polynomial in g.
 - `StochLift.mem_of_symm_invariant`: let M be a free module of finite rank over a commutative ring, φ a linear automorphism of M, and G a submodule. If φ⁻¹G ⊆ G, then φG ⊆ G.
 
@@ -125,18 +126,148 @@ The escape uses one law test only, at tick −1. The defect sits at (1,0) and (�
 - Whether any of this holds for a rule outside A5. RB is not known for any nonlinear rule.
 - O-SK (plan §3), unchanged.
 
-## 7. Recommendation (for the owner, with the independent result review)
+## 7. Principal target (adopted by the owner, #914 comment 7454308805)
 
-The writer recommends that the one-sided QO-4 result become the principal theorem target, with M1 kept as its abstract layer. It consists of:
-- **Headline (A5-scoped, character record algebras).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant (`mem_of_symm_invariant`, with freeness of R² over 𝔽₂[Λ′] still to be formalized or stated as a hypothesis). Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis.
+**Adoption.** Owner `amaybaum`, given to the coordinating session at 2026-12-06T08:20Z and recorded verbatim at #914 comment 7454308805: "My previous conditional approval stands. Adopt the past-record theorem as the principal research target once the revised result passes independent review. Retain the elementary core as its abstract layer. Continue investigating the necessity of the hypotheses and possible generalizations beyond A5." The condition (passage of independent review) was met at `ffff6b9f`.
+
+The target consists of:
+- **Headline (A5-scoped, character record algebras).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant. Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis.
 - **Supplement without cocompactness.** No finite Walsh polynomial escape for any past-closed record set (`wave_not_recordEscape`). ℓ² versions are [W].
 - **Necessity.** CE7 (finite depth, single site) and CE8 (depth-2 window on 2ℤ³, failing testability) show that past closure and testability are needed. The odd-depth no-escape result is a control.
 
-Reasons:
-- It answers the past-record question directly.
-- Its content is new to the corpus.
-- It is largely kernel-checked already.
-
 Its limit: it is A5-scoped at the headline and covers character record algebras only (§6); M1 is A5-free but conditional on RB.
 
-This is a recommendation only. The plan's target is unchanged until the owner decides.
+### 7.1 Registered statement of the headline
+
+The statement below typechecks against Mathlib v4.33.0 with its proof left open. It is registered, not proved.
+
+```lean
+theorem principal_oneSided
+    {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
+    {ι : Type*} [Fintype ι] (φ : ι → M ≃ₗ[R] M) (a : ι → ℝ) (G : Submodule R M)
+    (htest : ∀ i, (∀ x ∈ G, φ i x ∈ G) ∨ (∀ x ∈ G, (φ i).symm x ∈ G))
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    (χ : M → E) (W : ι → E →L[ℝ] E) (hW : ∀ i w, W i (χ w) = χ (φ i w))
+    (C : ℝ) (b : E)
+    (hRB : ∀ lam : ℝ, 0 < lam → ∀ Z : E,
+      ⟪b, Z⟫_ℝ ^ 2 ≤ C / lam * (‖∑ i, a i • W i Z‖ ^ 2 + lam ^ 2 * ‖Z‖ ^ 2)) :
+    let K := (Submodule.span ℝ (χ '' (G : Set M))).topologicalClosure
+    ∀ F ∈ K, K.starProjection (∑ i, a i • W i F) = ∑ i, a i • W i F ∧
+      ⟪b, F⟫_ℝ ^ 2 ≤ 2 * C * ‖F‖ * ‖K.starProjection (∑ i, a i • W i F)‖
+```
+
+**Hypotheses, named, with their status in the A5 model.**
+
+| Hypothesis | Content | Status in the model |
+|-|-|-|
+| H-FREE | `Module.Free R M`, `Module.Finite R M`, with M the label module 𝔽₂[ℤ³]² and R = 𝔽₂[Λ′] for a finite-index Λ′ | true, standard (coset basis) [W]; enters as typeclass hypotheses |
+| H-LIN (A5) | each law term acts on labels by an R-linear automorphism φ_i (A, z^{±e_k}) | true for the binary cubic rule [W]; this is where A5 enters |
+| H-REC | G is an R-submodule: the record algebra is spanned by characters and equivariant under Λ′ | definition of the class |
+| H-TEST | each term closes G in at least one direction (plan §3 testability, in label form) | the class condition; CE8 shows it is needed |
+| H-INT | W_i(χ_w) = χ_{φ_i w}, with W_i continuous | true for the Koopman operators [LIFT REPORT] |
+| H-RB | RB(C) for b and L = Σ a_i W_i | hypothesis; C = 96/π² for Haar is a paper result (A-LIFT, LAW Q1b), not formalized |
+
+No orthonormality hypothesis appears. The factor conclusion (δ_O = δ) uses only H-FREE, H-LIN, H-REC, H-TEST and H-INT, so it holds for any invariant law on the carrier. Haar measure enters only through the constant in H-RB.
+
+**Lemma map.**
+
+| Piece | Supplies | Status |
+|-|-|-|
+| P1 `invariant_of_testable` (`lean/PastClosure.lean`) | H-TEST ⇒ G closed under every φ_i and φ_i⁻¹ | proved (direct assembly of `mem_of_symm_invariant`) |
+| P2 `closure_span_law_mem` | G invariant ⇒ L maps the closed record subspace K into itself | missing; registered below |
+| P3 (first conjunct) | L F ∈ K ⇒ P(LF) = LF, so δ_O = δ (Part II(c)) | missing; one line from P2 and `Submodule.starProjection_eq_self_iff` |
+| P4 `rb_correlation_bound` (M1 core, Part I(b)) | RB(C) ⇒ ⟪b,Z⟫² ≤ 2C‖Z‖‖LZ‖ | missing; registered below |
+| instance of H-FREE and H-LIN for 𝔽₂[ℤ³]² | the model | [W]; not formalized |
+
+```lean
+theorem closure_span_law_mem {Λ ι E : Type*} [Fintype ι] [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (χ : Λ → E) (σ : ι → Λ → Λ) (W : ι → E →L[ℝ] E)
+    (hW : ∀ i w, W i (χ w) = χ (σ i w)) (G : Set Λ) (hG : ∀ i, ∀ x ∈ G, σ i x ∈ G) (a : ι → ℝ) :
+    ∀ F ∈ (Submodule.span ℝ (χ '' G)).topologicalClosure,
+      ∑ i, a i • W i F ∈ (Submodule.span ℝ (χ '' G)).topologicalClosure
+
+theorem rb_correlation_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (L : E →L[ℝ] E) (b : E) (C : ℝ)
+    (hRB : ∀ lam : ℝ, 0 < lam → ∀ Z : E, ⟪b, Z⟫_ℝ ^ 2 ≤ C / lam * (‖L Z‖ ^ 2 + lam ^ 2 * ‖Z‖ ^ 2)) :
+    ∀ Z : E, ⟪b, Z⟫_ℝ ^ 2 ≤ 2 * C * ‖Z‖ * ‖L Z‖
+```
+
+## 8. Registered next targets (not started; awaiting approval)
+
+### 8.1 Necessity of hypotheses not covered by CE7 and CE8
+
+CE7 covers past closure (finite depth) and CE8 covers testability. H-RB is covered by the plan's CE2. H-REC's character restriction and H-LIN are the subject of §8.2. The one uncovered hypothesis is H-FREE: the finite index of Λ′, or cocompactness.
+
+**N1 (cocompactness is needed for two-sidedness).** Single-site past records: labels in 𝔽₂[p]², with p ↦ X. G is the 𝔽₂-span of the labels A^{−k}e₁; this is a ZMod 2-submodule, not a module over a ring over which the labels are free of finite rank. G is closed under A⁻¹, and the claim is that A e₁ = (X, 1) ∉ G, by a degree argument [W].
+
+```lean
+noncomputable def Ainv : (Polynomial (ZMod 2) × Polynomial (ZMod 2)) →ₗ[ZMod 2]
+    (Polynomial (ZMod 2) × Polynomial (ZMod 2)) where
+  toFun w := (w.2, Polynomial.X * w.2 + w.1)
+  map_add' := by intro x y; ext <;> simp [mul_add] <;> abel
+  map_smul' := by intro c x; ext <;> simp
+
+theorem singleSite_not_twoSided :
+    let G := Submodule.span (ZMod 2) (Set.range fun k : ℕ => (Ainv ^ k) (1, 0))
+    (Polynomial.X, 1) ∉ G
+```
+
+Reading: without H-FREE the factor conclusion (δ_O = δ) fails. No escape still holds for finite Walsh polynomials (`wave_not_recordEscape`) and, at the single site, in ℓ² [W, §4]. So cocompactness is needed for the headline but not for no-escape. N1 confirms a [W] step and does not create a new result.
+
+### 8.2 Beyond A5
+
+**B1 (finite volume, any bijective rule, any record algebra).** On a finite carrier, for any bijection F (linear or not) and any record σ-algebra closed under F in one direction, the σ-algebra is closed in both directions. Applied to each law term, plan §3 testability then makes every record algebra a factor, so δ_O = δ. This holds for every reversible rule on a finite torus, without A5, without characters and without Haar measure.
+
+```lean
+theorem finite_forwardClosed_invariant {X : Type*} [Finite X] (F : X ≃ X) (m : MeasurableSpace X)
+    (h : ∀ A : Set X, m.MeasurableSet' A → m.MeasurableSet' (F '' A)) :
+    ∀ A : Set X, m.MeasurableSet' A → m.MeasurableSet' (F ⁻¹' A)
+```
+
+Proof idea: A ↦ F '' A is an injection of the finite family of record sets into itself, hence a bijection. Lean cost is low. The result is elementary. Its value is the reduction: in finite volume, one-sided closure is never a route to escape, for any rule. The remaining finite-volume question is then b ⊥ ker L, the finite-dimensional form of RB (plan §4).
+
+**B2 (infinite volume beyond A5; open).** Let F be a reversible nonlinear rule over 𝔽₂ in the second-order form u(t+1) = f(u(t) on neighbours) + u(t−1), with f non-additive, on ℤ³. Let the record algebra be generated by the bits on a finite-index sublattice Λ′ at all ticks ≤ 0. Question: is it closed under U (two-sided), as in the A5 case?
+- **Positive (closed).** This would carry the headline beyond A5 for sublattice bit records.
+- **Negative (not closed).** A cocompact, past-closed record algebra that is not a factor would reopen plan §3's one-sided route beyond A5. It is the first candidate class in which δ_O < δ is possible under testability.
+
+The Lean form is registered as a light-cone statement: the future bit u(1)₀ is a function of the recorded bits in some bounded past window. Two-sidedness for all sublattice bits follows from this by translation and induction [W]. For a fixed f and window, locality reduces it to a finite check.
+
+```lean
+abbrev Cfg := (Fin 3 → ℤ) → Bool
+def nb : Fin 6 → (Fin 3 → ℤ) :=
+  ![Pi.single 0 1, Pi.single 1 1, Pi.single 2 1, Pi.single 0 (-1), Pi.single 1 (-1), Pi.single 2 (-1)]
+/-- Second-order rule `u(t+1) = f(u(t) on neighbours) xor u(t-1)`; the same formula runs it backward. -/
+def step (f : (Fin 6 → Bool) → Bool) (u w : Cfg) : Cfg :=
+  fun j => xor (f fun d => u (j + nb d)) (w j)
+/-- `(u(-k), u(-k-1))` from `(u(0), u(-1)) = (x, y)`. -/
+def pastSeq (f : (Fin 6 → Bool) → Bool) (x y : Cfg) : ℕ → Cfg × Cfg
+  | 0 => (x, y)
+  | k + 1 => ((pastSeq f x y k).2, step f (pastSeq f x y k).2 (pastSeq f x y k).1)
+/-- The future bit `u(1)₀` is a function of the recorded bits on `sub` within radius `ρ`, at
+ticks `-D..0`. -/
+def FutureBitDetermined (f : (Fin 6 → Bool) → Bool) (sub : (Fin 3 → ℤ) → Prop) (ρ D : ℕ) : Prop :=
+  ∀ x y x' y' : Cfg,
+    (∀ k ≤ D, ∀ j, sub j → (∀ i, |j i| ≤ ρ) → (pastSeq f x y k).1 j = (pastSeq f x' y' k).1 j) →
+    step f x y 0 = step f x' y' 0
+/-- B2: are sublattice past records two-sided for the rule `f`? -/
+def SublatticePastTwoSided (f : (Fin 6 → Bool) → Bool) (sub : (Fin 3 → ℤ) → Prop) : Prop :=
+  ∃ ρ D, FutureBitDetermined f sub ρ D
+```
+
+Target: decide `SublatticePastTwoSided f (fun j => ∀ i, Even (j i))` for a named non-additive symmetric f (for example majority of the six neighbours), proving it, or proving its negation. For additive f (f = parity) it holds by the A5 certificate of §2, with ρ = 2 and D = 3; this is the control. The definitions above typecheck.
+
+Deciding it for a fixed window is an exact finite computation that plan §10 does not name. Running it needs the owner's approval; the statement is registered only. A negative answer needs a proof for every window, which is a paper or Lean argument, not a computation.
+
+### 8.3 Which is most likely to give a new result
+
+**B2.**
+- For A5 the answer is fixed by Cayley–Hamilton over the label module.
+- For a non-additive f the labels do not form a module, and no corpus result decides the question either way.
+- Both outcomes are substantive. A positive answer removes A5 from the headline for sublattice records. A negative answer exhibits the first admissible one-sided record class.
+
+B1 is a cheap, sound, A5-free reduction but elementary. N1 is confirming.
+
+**Proposed order:**
+1. P2–P4, completing the principal statement.
+2. B1, if approved, as the A5-free finite-volume reduction.
+3. B2: paper analysis, then the exact light-cone computation if approved.

@@ -65,4 +65,15 @@ theorem mem_of_symm_invariant (φ : M ≃ₗ[R] M) (G : Submodule R M)
   rw [hφ]
   exact G.neg_mem (G.smul_mem _ (aeval_mem_of_invariant g G h q x hx))
 
+/-- **Testability implies invariance.**  If, for each law term, the record label group is closed
+under the term or under its inverse, it is closed under both, for every term.  (Direct assembly
+of `mem_of_symm_invariant`.) -/
+theorem invariant_of_testable {ι : Type*} (φ : ι → M ≃ₗ[R] M) (G : Submodule R M)
+    (htest : ∀ i, (∀ x ∈ G, φ i x ∈ G) ∨ (∀ x ∈ G, (φ i).symm x ∈ G)) :
+    ∀ i, (∀ x ∈ G, φ i x ∈ G) ∧ (∀ x ∈ G, (φ i).symm x ∈ G) := by
+  intro i
+  rcases htest i with h | h
+  · exact ⟨h, mem_of_symm_invariant (φ i).symm G (by simpa using h)⟩
+  · exact ⟨mem_of_symm_invariant (φ i) G h, h⟩
+
 end StochLift
