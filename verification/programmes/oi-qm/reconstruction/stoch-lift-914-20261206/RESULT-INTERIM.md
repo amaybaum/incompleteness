@@ -67,6 +67,8 @@ Two files check standalone with `lake env lean` against Mathlib v4.33.0, with no
   - Field: `altField M`, that is Σ_{m ≤ M} (−1)^m χ(u(−2m)₀).
   - Result: δ_O = 0 and coefficient 1 on the target label. P U f ≠ 0, so the instance is not vacuous in plan §3's sense.
   - Role: counterexample CE7. Dropping past closure, so that the records have finite depth, admits an exact record-correlated escape.
+- `StochLift.path_kernel_zero` and `StochLift.window_odd_not_recordEscape M`: on the single-site window of odd depth 2M+1, every finite Walsh polynomial with δ_O = 0 vanishes, so no escape exists.
+- `StochLift.window2_recordEscape`. On the record set `window2` = {(t,n) : n ∈ 2ℤ³, t even or t = −1}, the field `f2` = χ(u(0)₀) − χ(u(−2)₀) has δ_O = 0 and coefficient 1 on the target label (§5).
 
 **Not formalized [W].**
 - The identification of an orbit sector with ℓ²(ℤ × ℤ³). This uses label freeness from the LIFT report.
@@ -82,20 +84,52 @@ Two files check standalone with `lake env lean` against Mathlib v4.33.0, with no
   - Even K: it has a one-dimensional kernel, and the largest correlation at δ_O = 0 is (K/2+1)^{−1/2}.
   - Odd K: it has no kernel.
 
-## 5. Open cases
+## 5. Finite-depth windows on 2ℤ³
+
+The window of depth K on 2ℤ³ records u(s)_j for j ∈ 2ℤ³ and −K ≤ s ≤ 0. Its label group is G_K, the 𝔽₂[z^{±2}]-span of the labels A^{−k}e₁ for 0 ≤ k ≤ K.
+
+Spatial terms are invisible on the target's orbit, since G_K ⊆ S² and z^nS² ∩ S² = 0 for n ∉ 2ℤ³ [W]. So the record set on that orbit is T_K × 2ℤ³, and the compressed law is the path adjacency induced on the time set T_K.
+
+**Method (`calc/window.py`).** Write each entry of 𝔽₂[p] as α(p²) + pβ(p²). Membership over 𝔽₂[z^{±2}] then reduces to membership over the polynomial ring 𝔽₂[s] with s = p² [W: faithful flatness of 𝔽₂[z^{±2}] over 𝔽₂[s]]. The script decides membership exactly by a Hermite basis, scans t over a finite range, and reports a kernel only when the component of the target's tick is finite.
+
+| Depth K | T_K near 0 | Compressed law on the target's component | Escape |
+|-|-|-|-|
+| 0 | {0} | 0 | vacuous only (every term invisible; plan Part II(d)) |
+| 1 | {−1, 0} | an edge | none |
+| 2 | 2ℤ ∪ {−1}; component {−2, −1, 0} | path on 3 vertices | **exact**: ‖Π_ker b‖² = 1/2 |
+| ≥ 3 | ℤ | full time law | none in the limit: G_K = S², the full R1-past algebra (§2), since A^{−3}e₁ supplies (p,0) |
+
+**Depth 2 [W, with exact check].** G₂ = R′ × S. A^t e₁ = (Q_t, Q_{t−1}), with Q_t ∈ 𝔽₂[p²] for even t and Q_t ∈ p𝔽₂[p²] for odd t, and Q_{−1} = 0. Hence T₂ = 2ℤ ∪ {−1} exactly. `calc/win2check.py` confirms this on [−200, 200].
+
+The field f = (−1)^{u(0)₀} − (−1)^{u(−2)₀} has:
+- δ_O = 0 (Lean: `window2_recordEscape`);
+- c = 1 and ‖f‖² = 2;
+- P U f ≠ 0, so it is not vacuous in plan §3's sense;
+- equivariance under 2ℤ³.
+
+The bits u(0)₀ and u(−2)₀ are independent fair bits (their labels are independent). So the decoder sign(f) recovers b with probability ¾, while p_½(f/2) = ½.
+
+**Admissibility (open, for review).** The window meets plan §3's admissibility (i): f and the records are equivariant under the cocompact subgroup 2ℤ³. H7 holds with the spatial subgroup 2ℤ³.
+
+It fails the plan's set-level testability condition, since neither U𝓡 ⊆ 𝓡 nor U⁻¹𝓡 ⊆ 𝓡. Whether δ_O is nonetheless computable from stationary record statistics is not settled here: each pairing needed reduces to correlations of recorded ticks under one tick of stationarity [W, unchecked].
+
+By plan §5 the candidate is therefore not labelled POSITIVE. It is a borderline lead whose admissibility is for the reviewer and the owner.
+
+The escape uses one law test only, at tick −1. The defect sits at ticks 1 and −3, outside the record set.
+
+## 6. Open cases
 
 - Record algebras not spanned by characters (nonlinear records), even when equivariant and closed under U⁻¹.
 - Finite record regions over the infinite past, in ℓ²: only the single-site case is done.
-- Finite-depth windows on a cocompact sublattice, which are the positive lead. Their time sets and the flat band at 0 are being computed.
 - Whether any of this holds for a rule outside A5. RB is not known for any nonlinear rule.
 - O-SK (plan §3), unchanged.
 
-## 6. Recommendation (for the owner, with the independent result review)
+## 7. Recommendation (for the owner, with the independent result review)
 
 The writer recommends that the one-sided QO-4 result replace the elementary M1 core as the principal theorem target. It consists of:
 - the past-closure lemma;
 - the finite-Walsh obstruction for every past-closed record set;
-- the finite-depth escape and its horizon.
+- the finite-depth escapes (single-site, even depth; 2ℤ³, depth 2) and the odd-depth no-escape.
 
 Reasons:
 - It answers the past-record question directly.

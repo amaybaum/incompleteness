@@ -285,4 +285,168 @@ theorem window_recordEscape (M : ℕ) : RecordEscape waveσ waveCoeff (window (2
 
 end WaveModel
 
+section OddWindow
+
+/-- The free path recurrence `g(t-1) + g(t+1) = 0` on `[-K, 0]`, with `g` zero outside, has only
+the zero solution when `K` is odd. -/
+theorem path_kernel_zero (g : ℤ → ℝ) (K : ℕ) (hK : Odd K)
+    (hout : ∀ t, (t < -(K : ℤ) ∨ 0 < t) → g t = 0)
+    (hrec : ∀ t, -(K : ℤ) ≤ t → t ≤ 0 → g (t - 1) + g (t + 1) = 0) : ∀ t, g t = 0 := by
+  have bot : ∀ j : ℕ, g (-(K : ℤ) + 1 + 2 * j) = 0 := by
+    intro j
+    induction j with
+    | zero =>
+      have h := hrec (-(K : ℤ)) le_rfl (by omega)
+      rw [hout _ (Or.inl (by omega)), zero_add] at h
+      simpa using h
+    | succ j ih =>
+      by_cases hle : -(K : ℤ) + 2 + 2 * j ≤ 0
+      · have h := hrec (-(K : ℤ) + 2 + 2 * j) (by omega) hle
+        have e1 : -(K : ℤ) + 2 + 2 * j - 1 = -(K : ℤ) + 1 + 2 * j := by ring
+        have e2 : -(K : ℤ) + 2 + 2 * j + 1 = -(K : ℤ) + 1 + 2 * ((j + 1 : ℕ) : ℤ) := by push_cast; ring
+        rw [e1, ih, zero_add, e2] at h; exact h
+      · exact hout _ (Or.inr (by push_cast; omega))
+  have top : ∀ j : ℕ, g (-1 - 2 * j) = 0 := by
+    intro j
+    induction j with
+    | zero =>
+      have h := hrec 0 (by omega) le_rfl
+      norm_num at h
+      rw [hout 1 (Or.inr one_pos), add_zero] at h
+      simpa using h
+    | succ j ih =>
+      by_cases hge : -(K : ℤ) ≤ -2 - 2 * j
+      · have h := hrec (-2 - 2 * j) hge (by omega)
+        have e1 : (-2 - 2 * (j : ℤ) - 1) = -1 - 2 * ((j + 1 : ℕ) : ℤ) := by push_cast; ring
+        have e2 : (-2 - 2 * (j : ℤ) + 1) = -1 - 2 * (j : ℤ) := by ring
+        rw [e2, ih, add_zero, e1] at h; exact h
+      · exact hout _ (Or.inl (by push_cast; omega))
+  intro t
+  by_cases hr : t < -(K : ℤ) ∨ 0 < t
+  · exact hout t hr
+  · push Not at hr
+    obtain ⟨k, hk⟩ := hK
+    rcases Int.emod_two_eq_zero_or_one t with he | ho
+    · have := bot ((t + K - 1) / 2).toNat
+      rw [Int.toNat_of_nonneg (by omega)] at this
+      convert this using 2; omega
+    · have := top ((-1 - t) / 2).toNat
+      rw [Int.toNat_of_nonneg (by omega)] at this
+      convert this using 2; omega
+
+/-- **Odd-depth single-site windows admit no escape.**  On the window of depth `2M+1` every
+finite Walsh polynomial with `δ_O = 0` vanishes. -/
+theorem window_odd_not_recordEscape (M : ℕ) (β : Orb) :
+    ¬ RecordEscape waveσ waveCoeff (window (2 * M + 1)) β := by
+  rintro ⟨f, hs, hl, hb⟩
+  have hoff : ∀ x : Orb, x ∉ window (2 * M + 1) → f x = 0 := by
+    intro x hx
+    by_contra h
+    exact hx (hs (Finsupp.mem_support_iff.mpr h))
+  have hsp : ∀ (t : ℤ) (k : Fin 3) (s : ℤ), s ≠ 0 → f ((t, 0) - (0, Pi.single k s)) = 0 := by
+    intro t k s hs'
+    apply hoff
+    rintro ⟨h2, -, -⟩
+    have := congrFun h2 k
+    simp at this
+    exact hs' this
+  set g : ℤ → ℝ := fun t => f (t, 0) with hg
+  have hzero : ∀ t, g t = 0 := by
+    apply path_kernel_zero g (2 * M + 1) ⟨M, rfl⟩
+    · intro t ht
+      apply hoff
+      rintro ⟨-, h1, h2⟩
+      push_cast at h1 h2
+      omega
+    · intro t h1 h2
+      have h := hl (t, 0) ⟨rfl, by simpa using h1, h2⟩
+      unfold lawCoeff at h
+      simp only [Fin.sum_univ_eight, waveσ_symm_apply, waveShift] at h
+      rw [hsp t 0 1 one_ne_zero, hsp t 1 1 one_ne_zero, hsp t 2 1 one_ne_zero,
+        hsp t 0 (-1) (by norm_num), hsp t 1 (-1) (by norm_num),
+        hsp t 2 (-1) (by norm_num)] at h
+      simp only [waveCoeff, mul_zero, add_zero, one_mul, Prod.mk_sub_mk, sub_zero] at h
+      simp only [hg]
+      have e : t - -1 = t + 1 := by ring
+      rw [e] at h
+      exact h
+  apply hb
+  by_cases hβ : β.2 = 0
+  · have := hzero β.1
+    simp only [hg] at this
+    rw [show β = (β.1, 0) from Prod.ext rfl hβ]; exact this
+  · exact hoff β (fun h => hβ h.1)
+
+end OddWindow
+
+section SublatticeWindow
+
+/-! The depth-2 window on the sublattice `2ℤ³`: records `u(0)`, `u(-1)`, `u(-2)` at the sites of
+`2ℤ³`.  On the target's orbit its record set is `{(t,n) : n ∈ 2ℤ³, t even or t = -1}` (exact
+label computation, `calc/window.py`, `calc/win2check.py`; the parity argument is [W]). -/
+
+/-- Record set of the depth-2 window on `2ℤ³`, in orbit coordinates. -/
+def window2 : Set Orb := {x | (∀ k, Even (x.2 k)) ∧ (Even x.1 ∨ x.1 = -1)}
+
+/-- The field `χ(u(0)₀) - χ(u(-2)₀)` in orbit coordinates. -/
+noncomputable def f2 : Orb →₀ ℝ := Finsupp.single (0, 0) 1 - Finsupp.single (-2, 0) 1
+
+theorem f2_apply (x : Orb) :
+    f2 x = (if x = (0, 0) then 1 else 0) - (if x = (-2, 0) then 1 else 0) := by
+  simp only [f2, Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_apply]
+  congr 1 <;> split_ifs <;> simp_all [eq_comm]
+
+/-- A label whose spatial part has an odd coordinate is not `(0,0)` or `(-2,0)`. -/
+theorem f2_eq_zero_of_odd (x : Orb) (k : Fin 3) (hk : ¬ Even (x.2 k)) : f2 x = 0 := by
+  rw [f2_apply, if_neg, if_neg]
+  · ring
+  · rintro rfl; exact hk (by simp)
+  · rintro rfl; exact hk (by simp)
+
+/-- **Exact escape on a cocompact finite-depth window.**  On the depth-2 window over `2ℤ³`, the
+field `χ(u(0)₀) - χ(u(-2)₀)` has `δ_O = 0` and coefficient `1` on the target label. -/
+theorem window2_recordEscape : RecordEscape waveσ waveCoeff window2 (0, 0) := by
+  refine ⟨f2, ?_, ?_, ?_⟩
+  · intro x hx
+    rw [Finset.mem_coe, Finsupp.mem_support_iff, f2_apply] at hx
+    by_cases h0 : x = (0, 0)
+    · subst h0; exact ⟨fun k => by simp, Or.inl (by simp)⟩
+    · by_cases h2 : x = (-2, 0)
+      · subst h2; exact ⟨fun k => by simp, Or.inl (by decide)⟩
+      · rw [if_neg h0, if_neg h2] at hx; simp at hx
+  · rintro ⟨t, n⟩ ⟨hn, ht⟩
+    simp only at hn ht
+    unfold lawCoeff
+    simp only [Fin.sum_univ_eight, waveσ_symm_apply]
+    -- spatial terms: the spatial coordinate k becomes odd
+    have hsp : ∀ (k : Fin 3) (s : ℤ), Odd s →
+        f2 ((t, n) - (0, Pi.single k s)) = 0 := by
+      intro k s hs
+      apply f2_eq_zero_of_odd _ k
+      simp only [Prod.snd_sub, Pi.sub_apply, Pi.single_eq_same]
+      rw [Int.not_even_iff_odd]
+      exact (hn k).sub_odd hs
+    simp only [waveShift]
+    rw [hsp 0 1 odd_one, hsp 1 1 odd_one, hsp 2 1 odd_one, hsp 0 (-1) (by decide),
+      hsp 1 (-1) (by decide), hsp 2 (-1) (by decide)]
+    simp only [waveCoeff, mul_zero, add_zero, one_mul, f2_apply, Prod.mk_sub_mk, sub_zero]
+    by_cases hn0 : n = 0
+    · subst hn0
+      rcases ht with ht | ht
+      · -- t even: t - 1 and t + 1 are odd, so neither is 0 or -2
+        obtain ⟨r, hr⟩ := ht
+        simp only [Prod.mk.injEq, and_true]
+        rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        ring
+      · subst ht
+        simp only [Prod.mk.injEq, and_true]
+        norm_num
+    · have : ∀ c : ℤ, ((c, n) : Orb) ≠ (0, 0) ∧ ((c, n) : Orb) ≠ (-2, 0) := by
+        intro c; constructor <;> intro h <;> exact hn0 (Prod.mk.inj h).2
+      rw [if_neg (this _).1, if_neg (this _).2, if_neg (this _).1, if_neg (this _).2]
+      ring
+  · rw [f2_apply]; norm_num
+
+end SublatticeWindow
+
 end StochLift
