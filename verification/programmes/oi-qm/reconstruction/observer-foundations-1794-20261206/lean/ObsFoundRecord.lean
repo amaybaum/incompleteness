@@ -2409,6 +2409,1562 @@ theorem wave_site_free_no_record {R : Type*} (d L : ℕ) [NeZero L] (i : Fin d �
 
 end SiteReturn
 
+section R3
+
+open OIBridge.SecondOrderCircuit (leap curOf prevOf)
+open Polynomial (aeval)
+open Polynomial.Chebyshev (S)
+
+/-! ### 1. The general preparation criterion (Lemma C, criterion P, Lemma D) -/
+
+theorem endo_sub_apply {M : Type} [AddCommGroup M] (F G : AddMonoid.End M) (v : M) :
+    (F - G) v = F v - G v := rfl
+
+theorem endo_neg_apply {M : Type} [AddCommGroup M] (F : AddMonoid.End M) (v : M) :
+    (-F) v = -F v := rfl
+
+theorem aeval_S_succ {M : Type} [AddCommGroup M] (F : AddMonoid.End M) (n : ℤ) :
+    aeval F (S ℤ (n + 1)) = F * aeval F (S ℤ n) - aeval F (S ℤ (n - 1)) := by
+  rw [Polynomial.Chebyshev.S_add_one]; simp
+
+/-- Lemma C. From `(previous, current) = (x₀, x₁)`, the state after `t` steps of the
+second-order update with additive `F` is `(U_{t−1} x₁ − U_{t−2} x₀, U_t x₁ − U_{t−1} x₀)`, with
+`U_n = S ℤ n` evaluated at `F` (`U_{−1} = 0`, `U_{−2} = −1`). -/
+theorem leap_cheb {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (F : AddMonoid.End (ι → Q))
+    (t : ℕ) (x : ι → Q × Q) (i : ι) :
+    (leap ⇑F)^[t] x i =
+      (aeval F (S ℤ ((t : ℤ) - 1)) (curOf x) i - aeval F (S ℤ ((t : ℤ) - 2)) (prevOf x) i,
+       aeval F (S ℤ (t : ℤ)) (curOf x) i - aeval F (S ℤ ((t : ℤ) - 1)) (prevOf x) i) := by
+  induction t generalizing i with
+  | zero =>
+    simp only [Nat.cast_zero, zero_sub, Polynomial.Chebyshev.S_neg_one,
+      Polynomial.Chebyshev.S_neg_two, Polynomial.Chebyshev.S_zero, map_zero, map_neg, map_one,
+      Function.iterate_zero, id_eq, endo_neg_apply, AddMonoid.End.one_apply]
+    simp
+  | succ t ih =>
+    have hc : curOf ((leap ⇑F)^[t] x) =
+        aeval F (S ℤ (t : ℤ)) (curOf x) - aeval F (S ℤ ((t : ℤ) - 1)) (prevOf x) := by
+      funext j
+      simp only [OIBridge.SecondOrderCircuit.curOf_apply, ih j, Pi.sub_apply]
+    rw [Function.iterate_succ_apply', OIBridge.SecondOrderCircuit.leap_apply, hc, ih i]
+    have e1 : ((t + 1 : ℕ) : ℤ) - 1 = t := by push_cast; ring
+    have e2 : ((t + 1 : ℕ) : ℤ) - 2 = (t : ℤ) - 1 := by push_cast; ring
+    have e3 : ((t + 1 : ℕ) : ℤ) = (t : ℤ) + 1 := by push_cast; ring
+    have hp : aeval F (S ℤ (t : ℤ)) (prevOf x) i =
+        F (aeval F (S ℤ ((t : ℤ) - 1)) (prevOf x)) i - aeval F (S ℤ ((t : ℤ) - 2)) (prevOf x) i := by
+      have r0 := aeval_S_succ F ((t : ℤ) - 1)
+      rw [sub_add_cancel, sub_sub, show (1 : ℤ) + 1 = 2 by norm_num] at r0
+      rw [r0]; rfl
+    rw [e1, e2, e3, aeval_S_succ F (t : ℤ), hp]
+    refine Prod.ext rfl ?_
+    simp only [map_sub, Pi.sub_apply, endo_sub_apply]
+    change F (aeval F (S ℤ ↑t) (curOf x)) i - F (aeval F (S ℤ (↑t - 1)) (prevOf x)) i -
+        (aeval F (S ℤ (↑t - 1)) (curOf x) i - aeval F (S ℤ (↑t - 2)) (prevOf x) i) =
+      F (aeval F (S ℤ ↑t) (curOf x)) i - aeval F (S ℤ (↑t - 1)) (curOf x) i -
+        (F (aeval F (S ℤ (↑t - 1)) (prevOf x)) i - aeval F (S ℤ (↑t - 2)) (prevOf x) i)
+    abel
+
+theorem block_zero_iff {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (G : AddMonoid.End (ι → Q))
+    (R : Finset ι) (i : ι) (b : ι → Q) :
+    (∀ j ∈ R, ∀ a : Q, G (Pi.single j a) i = 0) ↔
+      ∀ v : ι → Q, (∀ k, k ∉ R → v k = b k) → G v i = G b i := by
+  constructor
+  · intro h v hv
+    have hs : v - b = ∑ j ∈ R, Pi.single j ((v - b) j) := by
+      funext k
+      rw [Finset.sum_apply, Finset.sum_pi_single]
+      split_ifs with hk
+      · rfl
+      · simp [hv k hk]
+    have : G v i - G b i = 0 := by
+      rw [← Pi.sub_apply, ← map_sub, hs, map_sum, Finset.sum_apply]
+      exact Finset.sum_eq_zero fun j hj => h j hj _
+    exact sub_eq_zero.1 this
+  · intro h j hj a
+    have hv := h (b + Pi.single j a) (fun k hk => by
+      have : k ≠ j := fun hkj => hk (hkj ▸ hj)
+      simp [this])
+    rw [map_add, Pi.add_apply] at hv
+    simpa using hv
+
+/-- Criterion P, slice form. With every site outside `R` fixed at `e`, the current slice of `R`
+after `t` steps does not depend on `R`'s initial pairs iff the `R × R` blocks of `U_t` and
+`U_{t−1}` vanish. -/
+theorem slice_prep_iff_cheb {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+    (F : AddMonoid.End (ι → Q)) (R : Finset ι) (t : ℕ) (e : ι → Q × Q) :
+    (∃ y : R → Q, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
+        (fun i : R => ((leap ⇑F)^[t] x i).2) = y) ↔
+      ∀ i ∈ R, ∀ j ∈ R, ∀ a : Q,
+        aeval F (S ℤ (t : ℤ)) (Pi.single j a) i = 0 ∧
+          aeval F (S ℤ ((t : ℤ) - 1)) (Pi.single j a) i = 0 := by
+  constructor
+  · rintro ⟨y, hy⟩ i hi
+    have key : ∀ x : ι → Q × Q, (∀ k, k ∉ R → x k = e k) →
+        aeval F (S ℤ (t : ℤ)) (curOf x) i - aeval F (S ℤ ((t : ℤ) - 1)) (prevOf x) i =
+          aeval F (S ℤ (t : ℤ)) (curOf e) i - aeval F (S ℤ ((t : ℤ) - 1)) (prevOf e) i := by
+      intro x hx
+      have h1 := congrFun (hy x hx) ⟨i, hi⟩
+      have h2 := congrFun (hy e fun _ _ => rfl) ⟨i, hi⟩
+      simp only [leap_cheb] at h1 h2
+      rw [h1, h2]
+    have hA := (block_zero_iff (aeval F (S ℤ (t : ℤ))) R i (curOf e)).2 fun v hv => by
+      have := key (fun k => ((e k).1, v k)) fun k hk => Prod.ext rfl (hv k hk)
+      exact sub_left_inj.1 this
+    have hB := (block_zero_iff (aeval F (S ℤ ((t : ℤ) - 1))) R i (prevOf e)).2 fun v hv => by
+      have := key (fun k => (v k, (e k).2)) fun k hk => Prod.ext (hv k hk) rfl
+      exact sub_right_inj.1 this
+    exact fun j hj a => ⟨hA j hj a, hB j hj a⟩
+  · intro h
+    refine ⟨fun i : R => ((leap ⇑F)^[t] e i).2, fun x hx => funext fun ⟨i, hi⟩ => ?_⟩
+    simp only [leap_cheb]
+    rw [(block_zero_iff (aeval F (S ℤ (t : ℤ))) R i (curOf e)).1
+        (fun j hj a => (h i hi j hj a).1) (curOf x) (fun k hk => by simp [hx k hk]),
+      (block_zero_iff (aeval F (S ℤ ((t : ℤ) - 1))) R i (prevOf e)).1
+        (fun j hj a => (h i hi j hj a).2) (prevOf x) (fun k hk => by simp [hx k hk])]
+
+/-- Criterion P, region form: in addition the `R × R` block of `U_{t−2}` vanishes. -/
+theorem region_prep_iff_cheb {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+    (F : AddMonoid.End (ι → Q)) (R : Finset ι) (t : ℕ) (e : ι → Q × Q) :
+    (∃ y : R → Q × Q, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
+        (fun i : R => (leap ⇑F)^[t] x i) = y) ↔
+      ∀ i ∈ R, ∀ j ∈ R, ∀ a : Q,
+        aeval F (S ℤ (t : ℤ)) (Pi.single j a) i = 0 ∧
+          aeval F (S ℤ ((t : ℤ) - 1)) (Pi.single j a) i = 0 ∧
+          aeval F (S ℤ ((t : ℤ) - 2)) (Pi.single j a) i = 0 := by
+  constructor
+  · rintro ⟨y, hy⟩ i hi
+    have key : ∀ x : ι → Q × Q, (∀ k, k ∉ R → x k = e k) → (leap ⇑F)^[t] x i = (leap ⇑F)^[t] e i := by
+      intro x hx
+      have h1 := congrFun (hy x hx) ⟨i, hi⟩
+      have h2 := congrFun (hy e fun _ _ => rfl) ⟨i, hi⟩
+      exact h1.trans h2.symm
+    have hA := (block_zero_iff (aeval F (S ℤ (t : ℤ))) R i (curOf e)).2 fun v hv => by
+      have := congrArg Prod.snd (key (fun k => ((e k).1, v k)) fun k hk => Prod.ext rfl (hv k hk))
+      simp only [leap_cheb] at this
+      exact sub_left_inj.1 this
+    have hB := (block_zero_iff (aeval F (S ℤ ((t : ℤ) - 1))) R i (prevOf e)).2 fun v hv => by
+      have := congrArg Prod.snd (key (fun k => (v k, (e k).2)) fun k hk => Prod.ext (hv k hk) rfl)
+      simp only [leap_cheb] at this
+      exact sub_right_inj.1 this
+    have hC := (block_zero_iff (aeval F (S ℤ ((t : ℤ) - 2))) R i (prevOf e)).2 fun v hv => by
+      have := congrArg Prod.fst (key (fun k => (v k, (e k).2)) fun k hk => Prod.ext (hv k hk) rfl)
+      simp only [leap_cheb] at this
+      exact sub_right_inj.1 this
+    exact fun j hj a => ⟨hA j hj a, hB j hj a, hC j hj a⟩
+  · intro h
+    refine ⟨fun i : R => (leap ⇑F)^[t] e i, fun x hx => funext fun ⟨i, hi⟩ => ?_⟩
+    simp only [leap_cheb]
+    have hc : ∀ k, k ∉ R → curOf x k = curOf e k := fun k hk => by simp [hx k hk]
+    have hp : ∀ k, k ∉ R → prevOf x k = prevOf e k := fun k hk => by simp [hx k hk]
+    rw [(block_zero_iff (aeval F (S ℤ (t : ℤ))) R i (curOf e)).1
+        (fun j hj a => (h i hi j hj a).1) (curOf x) hc,
+      (block_zero_iff (aeval F (S ℤ ((t : ℤ) - 1))) R i (curOf e)).1
+        (fun j hj a => (h i hi j hj a).2.1) (curOf x) hc,
+      (block_zero_iff (aeval F (S ℤ ((t : ℤ) - 1))) R i (prevOf e)).1
+        (fun j hj a => (h i hi j hj a).2.1) (prevOf x) hp,
+      (block_zero_iff (aeval F (S ℤ ((t : ℤ) - 2))) R i (prevOf e)).1
+        (fun j hj a => (h i hi j hj a).2.2) (prevOf x) hp]
+
+/-- Lemma D. For a unit `s` of any ring, `U_n(s + s⁻¹) = Σ_{k=0}^{n} s^{n−2k}`. -/
+theorem cheb_add_inv {K : Type*} [Ring K] (s : Kˣ) (n : ℕ) :
+    aeval ((s : K) + ((s⁻¹ : Kˣ) : K)) (S ℤ (n : ℤ)) =
+      ∑ k ∈ Finset.range (n + 1), ((s ^ ((n : ℤ) - 2 * (k : ℤ)) : Kˣ) : K) := by
+  have hu : ∀ m : ℤ, ((s : K) + ((s⁻¹ : Kˣ) : K)) * ((s ^ m : Kˣ) : K) =
+      ((s ^ (m + 1) : Kˣ) : K) + ((s ^ (m - 1) : Kˣ) : K) := by
+    intro m
+    rw [add_mul, ← Units.val_mul, ← Units.val_mul, ← zpow_one_add, ← zpow_neg_one, ← zpow_add,
+      add_comm (1 : ℤ) m, neg_add_eq_sub]
+  induction n using Nat.twoStepInduction with
+  | zero => simp
+  | one =>
+    simp [Finset.sum_range_succ, Polynomial.Chebyshev.S_one]
+  | more n h0 h1 =>
+    have e2 : ((n + 2 : ℕ) : ℤ) = (n : ℤ) + 2 := by push_cast; ring
+    have e1 : ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 := by push_cast; ring
+    rw [e1] at h1
+    rw [e2, Polynomial.Chebyshev.S_add_two, map_sub, map_mul, Polynomial.aeval_X, h1, h0,
+      Finset.mul_sum]
+    simp_rw [hu]
+    rw [Finset.sum_add_distrib, Finset.sum_range_succ (fun k : ℕ => ((s ^ ((n : ℤ) + 1 - 2 * (k : ℤ) - 1) : Kˣ) : K)),
+      Finset.sum_range_succ (fun k : ℕ => ((s ^ ((n : ℤ) + 2 - 2 * (k : ℤ)) : Kˣ) : K))]
+    have a1 : ∀ k : ℕ, (n : ℤ) + 1 - 2 * (k : ℤ) + 1 = (n : ℤ) + 2 - 2 * (k : ℤ) := fun k => by ring
+    have a2 : ∀ k : ℕ, (n : ℤ) + 1 - 2 * (k : ℤ) - 1 = (n : ℤ) - 2 * (k : ℤ) := fun k => by ring
+    simp only [a1, a2]
+    have a3 : (n : ℤ) - 2 * ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 2 - 2 * ((n + 2 : ℕ) : ℤ) := by
+      push_cast; ring
+    rw [a3]
+    abel
+
+/-! ### 2. The ring half-turn -/
+
+/-- Translation of a ring configuration by `a`. -/
+def ringShift (L q : ℕ) (a : Fin 1 → ZMod L) : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q) where
+  toFun c := fun i => c (i + a)
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+theorem ringShift_apply (L q : ℕ) (a : Fin 1 → ZMod L) (c : (Fin 1 → ZMod L) → ZMod q)
+    (i : Fin 1 → ZMod L) : ringShift L q a c i = c (i + a) := rfl
+
+/-- The unit translation of the ring as a unit of the endomorphism ring. -/
+def ringShiftU (L q : ℕ) : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ where
+  val := ringShift L q (fun _ => 1)
+  inv := ringShift L q (fun _ => -1)
+  val_inv := by
+    refine AddMonoidHom.ext fun c => funext fun i => ?_
+    show c (i + (fun _ => 1) + fun _ => -1) = c i
+    congr 1; funext k; simp
+  inv_val := by
+    refine AddMonoidHom.ext fun c => funext fun i => ?_
+    show c (i + (fun _ => -1) + fun _ => 1) = c i
+    congr 1; funext k; simp
+
+theorem ringShiftU_zpow (L q : ℕ) (m : ℤ) (c : (Fin 1 → ZMod L) → ZMod q)
+    (i : Fin 1 → ZMod L) :
+    ((ringShiftU L q ^ m : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+        AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) c i = c (i + fun _ => (m : ZMod L)) := by
+  induction m using Int.induction_on generalizing c i with
+  | zero =>
+    simp only [zpow_zero, Units.val_one, Int.cast_zero]
+    show c i = _
+    congr 1; funext k; simp
+  | succ n ih =>
+    rw [zpow_add_one, Units.val_mul]
+    show ((ringShiftU L q ^ (n : ℤ) : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+        AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) (ringShift L q (fun _ => 1) c) i = _
+    rw [ih, ringShift_apply]
+    congr 1; funext k; simp only [Pi.add_apply]; push_cast; ring
+  | pred n ih =>
+    rw [zpow_sub_one, Units.val_mul]
+    show ((ringShiftU L q ^ (-(n : ℤ)) : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+        AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) (ringShift L q (fun _ => -1) c) i = _
+    rw [ih, ringShift_apply]
+    congr 1; funext k; simp only [Pi.add_apply]; push_cast; ring
+
+open OIBridge.SubstratumInterfaceAudit (waveF dir) in
+theorem waveHom_one_eq (L q : ℕ) :
+    ⇑(waveHom 1 L q 1) = ⇑(((ringShiftU L q : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+          AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) +
+        ((ringShiftU L q)⁻¹ : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+          AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) := by
+  funext c i
+  show waveF 1 L q 1 c i = c (i + fun _ => 1) + c (i + fun _ => -1)
+  simp only [waveF, one_mul, Fintype.sum_prod_type, Fin.sum_univ_one, Fintype.sum_bool, dir]
+  simp only [if_true, Bool.false_eq_true, if_false]
+  congr 2 <;> funext k <;> fin_cases k <;> simp
+
+theorem sum_range_periodic {M : Type*} [AddCommMonoid M] (f : ℕ → M) (h : ℕ)
+    (hf : ∀ k, f (k + h) = f k) (q : ℕ) :
+    ∑ k ∈ Finset.range (q * h), f k = q • ∑ k ∈ Finset.range h, f k := by
+  have hp : ∀ m k, f (m * h + k) = f k := by
+    intro m; induction m with
+    | zero => simp
+    | succ m ih => intro k; rw [show (m + 1) * h + k = (m * h + k) + h by ring, hf, ih]
+  induction q with
+  | zero => simp
+  | succ q ih =>
+    rw [show (q + 1) * h = q * h + h by ring, Finset.sum_range_add, ih, succ_nsmul]
+    simp only [hp]
+
+theorem nsmul_char_end (q : ℕ) {V : Type} (X : AddMonoid.End (V → ZMod q)) : q • X = 0 := by
+  refine AddMonoidHom.ext fun c => funext fun i => ?_
+  show q • X c i = 0
+  rw [nsmul_eq_mul, ZMod.natCast_self, zero_mul]
+
+theorem ring_cheb_block (L q h : ℕ) (hLh : L = h + h) (a : ℤ) :
+    ∑ k ∈ Finset.range (q * h),
+      ((ringShiftU L q ^ (a - 2 * (k : ℤ)) : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+        AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) = 0 := by
+  rw [sum_range_periodic _ h (fun k => ?_) q, nsmul_char_end]
+  refine AddMonoidHom.ext fun c => funext fun i => ?_
+  refine (ringShiftU_zpow L q _ c i).trans (Eq.trans ?_ (ringShiftU_zpow L q _ c i).symm)
+  congr 1; funext m; simp only [Pi.add_apply]; congr 1
+  have : ((a - 2 * ((k + h : ℕ) : ℤ) : ℤ) : ZMod L) = ((a - 2 * (k : ℤ) : ℤ) : ZMod L) - (L : ZMod L) := by
+    rw [hLh]; push_cast; ring
+  rw [this, ZMod.natCast_self, sub_zero]
+
+/-- R3-2. On the ring with even `L` and alphabet `ZMod q`, `q` odd, `qL/2` steps translate the
+whole configuration, both slots, by half the ring. -/
+theorem ring_half_turn (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i : Fin 1 → ZMod L) :
+    (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x i = x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) := by
+  obtain ⟨h, hLh⟩ := hL
+  obtain ⟨r, hr⟩ := hq
+  have hh : L / 2 = h := by omega
+  have hT : q * L / 2 = q * h := by
+    rw [hLh, show q * (h + h) = 2 * (q * h) by ring, Nat.mul_div_cancel_left _ two_pos]
+  have hpos : 0 < h := by
+    have := NeZero.ne L; omega
+  obtain ⟨n, hn⟩ : ∃ n, q * h = n + 1 := ⟨q * h - 1, by
+    have : 0 < q * h := Nat.mul_pos (by omega) hpos
+    omega⟩
+  set U := ringShiftU L q
+  set G : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q) :=
+    (U : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) + ((U⁻¹ : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+      AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))
+  have hG : ⇑(waveHom 1 L q 1) = ⇑G := waveHom_one_eq L q
+  have h1 : aeval G (S ℤ (((q * h : ℕ) : ℤ) - 1)) = 0 := by
+    rw [hn, show (((n + 1 : ℕ) : ℤ) - 1) = (n : ℤ) by push_cast; ring, cheb_add_inv, ← hn]
+    exact ring_cheb_block L q h hLh _
+  have h0 : ∀ c j, aeval G (S ℤ ((q * h : ℕ) : ℤ)) c j = c (j + fun _ => ((h : ℕ) : ZMod L)) := by
+    intro c j
+    rw [cheb_add_inv, Finset.sum_range_succ, ring_cheb_block L q h hLh, zero_add, ringShiftU_zpow]
+    congr 1; funext m; simp only [Pi.add_apply]; congr 1
+    have : ((((q * h : ℕ) : ℤ) - 2 * ((q * h : ℕ) : ℤ) : ℤ) : ZMod L) =
+        ((h : ℕ) : ZMod L) - ((r + 1 : ℕ) : ZMod L) * (L : ZMod L) := by
+      rw [hLh, hr]; push_cast; ring
+    rw [this, ZMod.natCast_self, mul_zero, sub_zero]
+  have h2 : aeval G (S ℤ (((q * h : ℕ) : ℤ) - 2)) = -aeval G (S ℤ ((q * h : ℕ) : ℤ)) := by
+    have r0 := aeval_S_succ G (((q * h : ℕ) : ℤ) - 1)
+    rw [sub_add_cancel, sub_sub, show (1 : ℤ) + 1 = 2 by norm_num, h1, mul_zero, zero_sub] at r0
+    rw [r0, neg_neg]
+  rw [hG, hT, leap_cheb, hh, h1, h2]
+  refine Prod.ext ?_ ?_
+  · show (0 : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) (curOf x) i -
+        (-aeval G (S ℤ ((q * h : ℕ) : ℤ))) (prevOf x) i = _
+    rw [endo_neg_apply, Pi.neg_apply, h0]
+    simp
+  · show aeval G (S ℤ ((q * h : ℕ) : ℤ)) (curOf x) i -
+        (0 : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) (prevOf x) i = _
+    rw [h0]
+    simp
+
+/-- R3-3. Under R3-2, every region disjoint from its half-turn translate is prepared at `qL/2`. -/
+theorem ring_region_prep (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (R : Finset (Fin 1 → ZMod L))
+    (hR : Disjoint R (R.image (· + fun _ => ((L / 2 : ℕ) : ZMod L)))) :
+    linB (splitDyn (waveHom 1 L q 1) R ∅ (Finset.disjoint_empty_right R)) (q * L / 2) = 0 := by
+  rw [← lin_prep_native (waveHom 1 L q 1) R (q * L / 2) 0]
+  refine ⟨fun _ => 0, fun x hx => funext fun ⟨i, hi⟩ => ?_⟩
+  show (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x i = 0
+  rw [ring_half_turn L q hL hq x i]
+  exact hx _ fun h => Finset.disjoint_left.1 hR h (Finset.mem_image_of_mem _ hi)
+
+/-- R3-1 (b). Every single site is prepared, both slots, at `qL/2`. -/
+theorem ring_site_prep (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q) (i : Fin 1 → ZMod L) :
+    linB (splitDyn (waveHom 1 L q 1) {i} ∅ (Finset.disjoint_empty_right _)) (q * L / 2) = 0 := by
+  apply ring_region_prep L q hL hq
+  rw [Finset.image_singleton, Finset.disjoint_singleton]
+  intro h
+  obtain ⟨m, hm⟩ := hL
+  have hpos : 0 < m := by have := NeZero.ne L; omega
+  have hh : L / 2 = m := by omega
+  have h0 : ((L / 2 : ℕ) : ZMod L) = 0 := by
+    have := congrFun h 0
+    simp only [Pi.add_apply] at this
+    exact (left_eq_add.1 this)
+  rw [ZMod.natCast_eq_zero_iff, hh] at h0
+  have := Nat.le_of_dvd hpos h0
+  omega
+
+/-! ### 3. Even alphabets -/
+
+theorem wave_cast_iterate (d L q : ℕ) (hq : 2 ∣ q) (t : ℕ)
+    (x : (Fin d → ZMod L) → ZMod q × ZMod q) (j : Fin d → ZMod L) :
+    Prod.map (ZMod.castHom hq (ZMod 2)) (ZMod.castHom hq (ZMod 2))
+        ((leap ⇑(waveHom d L q 1))^[t] x j) =
+      (leap ⇑(waveHom d L 2 1))^[t]
+        (fun k => Prod.map (ZMod.castHom hq (ZMod 2)) (ZMod.castHom hq (ZMod 2)) (x k)) j := by
+  induction t generalizing x with
+  | zero => rfl
+  | succ t ih =>
+    rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ih]
+    have hs : (fun k => Prod.map (ZMod.castHom hq (ZMod 2)) (ZMod.castHom hq (ZMod 2))
+        (leap ⇑(waveHom d L q 1) x k)) =
+        leap ⇑(waveHom d L 2 1)
+          (fun k => Prod.map (ZMod.castHom hq (ZMod 2)) (ZMod.castHom hq (ZMod 2)) (x k)) := by
+      funext k
+      simp only [OIBridge.SecondOrderCircuit.leap_apply, Prod.map_apply, map_sub]
+      refine Prod.ext rfl ?_
+      show ZMod.castHom hq (ZMod 2) (OIBridge.SubstratumInterfaceAudit.waveF d L q 1 (curOf x) k) -
+          _ = OIBridge.SubstratumInterfaceAudit.waveF d L 2 1 _ k - _
+      simp [OIBridge.SubstratumInterfaceAudit.waveF, map_sum]
+    rw [hs]
+
+/-- R3-4. For even `q`, in every dimension and on every torus, no nonempty region's current
+slice is prepared at any time. At `q = 2` this is `wave_noslice`. -/
+theorem wave_noslice_even (d L q : ℕ) [NeZero L] (hq : Even q)
+    (R : Finset (Fin d → ZMod L)) (hR : R.Nonempty) (t : ℕ) :
+    (curR R (Q := ZMod q)).comp
+      (linB (splitDyn (waveHom d L q 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0 := by
+  intro h
+  obtain ⟨i, hi⟩ := hR
+  obtain ⟨w, hy⟩ := (lin_prep_proj_native (waveHom d L q 1) R t 0 (curR R)).2 h
+  have h0 := hy 0 fun _ _ => rfl
+  let x : (Fin d → ZMod L) → ZMod q × ZMod q := fun j => if j = i then (1, 1) else 0
+  have hxo : ∀ j, j ∉ R → x j = (0 : (Fin d → ZMod L) → ZMod q × ZMod q) j := by
+    intro j hj
+    have hji : j ≠ i := fun hji => hj (hji ▸ hi)
+    simp [x, hji]
+  have h2 := congrFun ((hy x hxo).trans h0.symm) ⟨i, hi⟩
+  change ((leap ⇑(waveHom d L q 1))^[t] x i).2 =
+    ((leap ⇑(waveHom d L q 1))^[t] (0 : (Fin d → ZMod L) → ZMod q × ZMod q) i).2 at h2
+  have hz : (leap ⇑(waveHom d L q 1))^[t] (0 : (Fin d → ZMod L) → ZMod q × ZMod q) = 0 :=
+    Function.iterate_fixed (f := leap ⇑(waveHom d L q 1)) (map_zero (leapHom _)) t
+  rw [hz] at h2
+  have h2q : (2 : ℕ) ∣ q := even_iff_two_dvd.1 hq
+  have h3 := congrArg Prod.snd (wave_cast_iterate d L q h2q t x i)
+  simp only [Prod.map_snd, h2, Pi.zero_apply, Prod.snd_zero, map_zero] at h3
+  set y : (Fin d → ZMod L) → ZMod 2 × ZMod 2 :=
+    fun k => Prod.map (ZMod.castHom h2q (ZMod 2)) (ZMod.castHom h2q (ZMod 2)) (x k)
+  have hyo : ∀ j, j ≠ i → y j = 0 := by
+    intro j hj
+    show Prod.map _ _ (x j) = 0
+    rw [show x j = 0 by simp [x, hj]]
+    exact Prod.ext (map_zero _) (map_zero _)
+  have hyi : y i = (1, 1) := by
+    show Prod.map _ _ (x i) = _
+    rw [show x i = (1, 1) by simp [x]]
+    exact Prod.ext (map_one _) (map_one _)
+  rw [wave_site_return d L i t y hyo, hyi] at h3
+  split_ifs at h3 <;> simp at h3
+
+/-! ### 4. The ring characterization -/
+
+theorem endo_add_apply {M : Type} [AddCommGroup M] (F G : AddMonoid.End M) (v : M) :
+    (F + G) v = F v + G v := rfl
+
+/-- The diagonal sequence of the ring's Chebyshev operators, as integers. -/
+def ringDiag (L : ℕ) : ℕ → ℤ
+  | 0 => 1
+  | 1 => if L ∣ 1 then 2 else 0
+  | n + 2 => ringDiag L n + if L ∣ n + 2 then 2 else 0
+
+theorem ringDiag_step (L : ℕ) (hL : Odd L) (n : ℕ) :
+    ringDiag L (n + 1) - ringDiag L n = (-1) ^ (n + 1 + (n + 1) / L) := by
+  have hL0 : L ≠ 0 := by rintro rfl; exact (Nat.not_odd_zero hL)
+  induction n with
+  | zero =>
+    simp only [ringDiag, zero_add]
+    by_cases h1 : L = 1
+    · subst h1; norm_num
+    · have : ¬ L ∣ 1 := fun h => h1 (Nat.dvd_one.1 h)
+      rw [if_neg this, Nat.div_eq_of_lt (by omega)]
+      norm_num
+  | succ n ih =>
+    have e : ringDiag L (n + 1 + 1) = ringDiag L n + if L ∣ n + 2 then 2 else 0 := rfl
+    have hsd : (n + 2) / L = (n + 1) / L + if L ∣ n + 2 then 1 else 0 := Nat.succ_div
+    rw [e, show n + 1 + 1 = n + 2 by ring, hsd]
+    by_cases hd : L ∣ n + 2
+    · rw [if_pos hd, if_pos hd]
+      have hev : Even (n + 1 + (n + 1) / L) := by
+        obtain ⟨j, hj⟩ := hd
+        have hj1 : (n + 1) / L + 1 = j := by
+          have := hsd
+          rw [if_pos ⟨j, hj⟩, hj, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hL0)] at this
+          omega
+        have h2 : Even (n + 1 + (n + 1) / L + 2) := by
+          have : n + 1 + (n + 1) / L + 2 = (L + 1) * j := by
+            rw [add_mul, one_mul, ← hj, ← hj1]; ring
+          rw [this]
+          exact (hL.add_one).mul_right j
+        exact (Nat.even_add.1 h2).2 even_two
+      have hp : ((-1 : ℤ)) ^ (n + 1 + (n + 1) / L) = 1 := hev.neg_one_pow
+      rw [hp] at ih
+      rw [show n + 2 + ((n + 1) / L + 1) = n + 1 + (n + 1) / L + 2 by ring, pow_add, hp]
+      linarith
+    · rw [if_neg hd, if_neg hd, add_zero, add_zero]
+      rw [show n + 2 + (n + 1) / L = n + 1 + (n + 1) / L + 1 by ring, pow_succ]
+      linarith
+
+theorem ringShiftU_zpow_diag (L q : ℕ) (m : ℤ) (i : Fin 1 → ZMod L) :
+    ((ringShiftU L q ^ m : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+        AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) (Pi.single i 1) i =
+      if (L : ℤ) ∣ m then 1 else 0 := by
+  rw [ringShiftU_zpow]
+  by_cases hm : (L : ℤ) ∣ m
+  · have : (m : ZMod L) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd m L).2 hm
+    rw [if_pos hm, this]
+    have : (i + fun _ => (0 : ZMod L)) = i := by funext k; simp
+    rw [this, Pi.single_eq_same]
+  · rw [if_neg hm]
+    apply Pi.single_eq_of_ne
+    intro h
+    have := congrFun h 0
+    simp only [Pi.add_apply, add_eq_left] at this
+    exact hm ((ZMod.intCast_zmod_eq_zero_iff_dvd m L).1 this)
+
+theorem ring_diag_eq (L q : ℕ) (i : Fin 1 → ZMod L) (n : ℕ) :
+    aeval ((ringShiftU L q : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) +
+        (((ringShiftU L q)⁻¹ : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+          AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))) (S ℤ (n : ℤ)) (Pi.single i 1) i =
+      (ringDiag L n : ZMod q) := by
+  induction n using Nat.twoStepInduction with
+  | zero => simp [ringDiag]
+  | one =>
+    rw [cheb_add_inv, Finset.sum_range_succ, Finset.sum_range_one]
+    rw [endo_add_apply, Pi.add_apply, ringShiftU_zpow_diag, ringShiftU_zpow_diag]
+    simp only [ringDiag]
+    by_cases h : L ∣ 1
+    · have h' : (L : ℤ) ∣ 1 := Int.natCast_dvd_natCast.2 h
+      rw [if_pos h]
+      simp [h']
+      norm_num
+    · have h' : ¬ (L : ℤ) ∣ 1 := fun h' => h (Int.natCast_dvd_natCast.1 h')
+      rw [if_neg h]
+      simp [h']
+  | more n h0 h1 =>
+    rw [cheb_add_inv, Finset.sum_range_succ, Finset.sum_range_succ']
+    have hs : ∑ k ∈ Finset.range (n + 1),
+        ((ringShiftU L q ^ (((n + 2 : ℕ) : ℤ) - 2 * ((k + 1 : ℕ) : ℤ)) :
+          (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) =
+        aeval ((ringShiftU L q : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) +
+          (((ringShiftU L q)⁻¹ : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+            AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))) (S ℤ (n : ℤ)) := by
+      rw [cheb_add_inv]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      congr 2; push_cast; ring
+    rw [hs]
+    rw [endo_add_apply, endo_add_apply, Pi.add_apply, Pi.add_apply, h0, ringShiftU_zpow_diag, ringShiftU_zpow_diag]
+    have e1 : ((n + 2 : ℕ) : ℤ) - 2 * ((0 : ℕ) : ℤ) = ((n + 2 : ℕ) : ℤ) := by push_cast; ring
+    have e2 : ((n + 2 : ℕ) : ℤ) - 2 * ((n + 2 : ℕ) : ℤ) = -((n + 2 : ℕ) : ℤ) := by ring
+    rw [e1, e2]
+    show _ = ((ringDiag L n + if L ∣ n + 2 then 2 else 0 : ℤ) : ZMod q)
+    by_cases h : L ∣ n + 2
+    · have h' : (L : ℤ) ∣ ((n + 2 : ℕ) : ℤ) := Int.natCast_dvd_natCast.2 h
+      have h'' : (L : ℤ) ∣ -((n + 2 : ℕ) : ℤ) := (dvd_neg).2 h'
+      simp only [if_pos h, if_pos h', if_pos h'']; push_cast; ring
+    · have h' : ¬ (L : ℤ) ∣ ((n + 2 : ℕ) : ℤ) := fun h' => h (Int.natCast_dvd_natCast.1 h')
+      have h'' : ¬ (L : ℤ) ∣ -((n + 2 : ℕ) : ℤ) := fun h'' => h' ((dvd_neg).1 h'')
+      simp only [if_neg h, if_neg h', if_neg h'']; push_cast; ring
+
+theorem ring_diag_ne (L q : ℕ) (hL : Odd L) (hq : 2 ≤ q) (i : Fin 1 → ZMod L) (t : ℕ) :
+    ¬ (aeval ((ringShiftU L q : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) +
+        (((ringShiftU L q)⁻¹ : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+          AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))) (S ℤ (t : ℤ)) (Pi.single i 1) i = 0 ∧
+      aeval ((ringShiftU L q : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) +
+        (((ringShiftU L q)⁻¹ : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+          AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))) (S ℤ ((t : ℤ) - 1)) (Pi.single i 1) i = 0) := by
+  have : Fact (1 < q) := ⟨by omega⟩
+  rintro ⟨ha, hb⟩
+  cases t with
+  | zero =>
+    rw [ring_diag_eq] at ha
+    simp [ringDiag] at ha
+  | succ n =>
+    rw [ring_diag_eq] at ha
+    rw [show ((n + 1 : ℕ) : ℤ) - 1 = (n : ℤ) by push_cast; ring, ring_diag_eq] at hb
+    have hd := congrArg (fun z : ℤ => (z : ZMod q)) (ringDiag_step L hL n)
+    simp only [Int.cast_sub, ha, hb, sub_zero, Int.cast_pow, Int.cast_neg, Int.cast_one] at hd
+    exact ((isUnit_neg_one (α := ZMod q)).pow _).ne_zero hd.symm
+
+theorem ring_noslice_odd (L q : ℕ) [NeZero L] (hL : Odd L) (hq : 2 ≤ q)
+    (R : Finset (Fin 1 → ZMod L)) (hR : R.Nonempty) (t : ℕ) :
+    (curR R (Q := ZMod q)).comp
+      (linB (splitDyn (waveHom 1 L q 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0 := by
+  intro h
+  obtain ⟨i, hi⟩ := hR
+  obtain ⟨w, hy⟩ := (lin_prep_proj_native (waveHom 1 L q 1) R t 0 (curR R)).2 h
+  have hG := waveHom_one_eq L q
+  have hp := (slice_prep_iff_cheb ((ringShiftU L q : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) +
+      (((ringShiftU L q)⁻¹ : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+        AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))) R t 0).1
+    ⟨w, fun x hx => by rw [← hG]; exact hy x hx⟩ i hi i hi 1
+  exact ring_diag_ne L q hL hq i t hp
+
+/-- R3-1, (a) ↔ (c). On the ring, some nonempty region's current slice is prepared at some time
+iff `L` is even and `q` is odd. -/
+theorem ring_slice_iff (L q : ℕ) [NeZero L] (hq : 2 ≤ q) :
+    (∃ (R : Finset (Fin 1 → ZMod L)) (_ : R.Nonempty) (t : ℕ),
+        (curR R (Q := ZMod q)).comp
+          (linB (splitDyn (waveHom 1 L q 1) R ∅ (Finset.disjoint_empty_right R)) t) = 0) ↔
+      Even L ∧ Odd q := by
+  constructor
+  · rintro ⟨R, hR, t, h⟩
+    rcases Nat.even_or_odd q with hqe | hqo
+    · exact absurd h (wave_noslice_even 1 L q hqe R hR t)
+    refine ⟨?_, hqo⟩
+    by_contra hLo
+    rw [Nat.not_even_iff_odd] at hLo
+    exact ring_noslice_odd L q hLo hq R hR t h
+  · rintro ⟨hL, hq'⟩
+    refine ⟨{0}, Finset.singleton_nonempty 0, q * L / 2, ?_⟩
+    rw [ring_site_prep L q hL hq' 0, AddMonoidHom.comp_zero]
+
+/-! ### 5. Recording -/
+
+theorem waveHom_one_val (L q : ℕ) (c : (Fin 1 → ZMod L) → ZMod q) (m : Fin 1 → ZMod L) :
+    waveHom 1 L q 1 c m = c (m + fun _ => 1) + c (m + fun _ => -1) := by
+  rw [waveHom_one_eq]; rfl
+
+theorem ring_leap_apply (L q : ℕ) (y : (Fin 1 → ZMod L) → ZMod q × ZMod q) (m : Fin 1 → ZMod L) :
+    leap ⇑(waveHom 1 L q 1) y m =
+      ((y m).2, (y (m + fun _ => 1)).2 + (y (m + fun _ => -1)).2 - (y m).1) := by
+  rw [OIBridge.SecondOrderCircuit.leap_apply, waveHom_one_val]; rfl
+
+theorem ring_half_turn_succ (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (m : Fin 1 → ZMod L) :
+    (leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x m =
+      ((x (m + fun _ => ((L / 2 : ℕ) : ZMod L))).2,
+        (x (m + (fun _ => ((L / 2 : ℕ) : ZMod L)) + fun _ => 1)).2 +
+          (x (m + (fun _ => ((L / 2 : ℕ) : ZMod L)) + fun _ => -1)).2 -
+          (x (m + fun _ => ((L / 2 : ℕ) : ZMod L))).1) := by
+  have hT : (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x =
+      fun k => x (k + fun _ => ((L / 2 : ℕ) : ZMod L)) := funext (ring_half_turn L q hL hq x)
+  rw [Function.iterate_succ_apply', hT, ring_leap_apply]
+  simp only [add_right_comm _ (fun _ => ((L / 2 : ℕ) : ZMod L))]
+
+theorem ring_ne_add (L : ℕ) (n : ℕ) (hn0 : 0 < n) (hn : n < L) (i : Fin 1 → ZMod L) :
+    (i + fun _ => (n : ZMod L)) ≠ i := by
+  intro h
+  have := congrFun h 0
+  simp only [Pi.add_apply, add_eq_left] at this
+  have := Nat.le_of_dvd hn0 ((ZMod.natCast_eq_zero_iff n L).1 this)
+  omega
+
+/-- Case A, (L1) and (L2). At `qL/2` the region `R` holds the initial pairs of `R + L/2`, with
+every site free, and no site outside `R` depends on them. -/
+theorem ring_half_turn_swap (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (R : Finset (Fin 1 → ZMod L)) :
+    HoldsRecord (leap ⇑(waveHom 1 L q 1))
+        (fun (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i : R) => x i) Set.univ (q * L / 2)
+        (fun (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i : R) =>
+          x ((i : Fin 1 → ZMod L) + fun _ => ((L / 2 : ℕ) : ZMod L))) ∧
+      ∀ x x' : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+        (∀ k, k ∉ R.image (· + fun _ => ((L / 2 : ℕ) : ZMod L)) → x k = x' k) →
+        ∀ k, k ∉ R →
+          (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x k = (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x' k := by
+  refine ⟨⟨id, fun x _ => funext fun i => ring_half_turn L q hL hq x i⟩, fun x x' hx k hk => ?_⟩
+  rw [ring_half_turn L q hL hq x k, ring_half_turn L q hL hq x' k]
+  refine hx _ fun hm => hk ?_
+  obtain ⟨r, hr, hrk⟩ := Finset.mem_image.1 hm
+  rwa [add_right_cancel hrk] at hr
+
+/-- Case A, (L3). At `qL/2 + 1` the holder `{i}` and the sites other than `i` both determine the
+current value `c_j` of `j = i + L/2`, with only the previous value `p_{j+1}` fixed. -/
+theorem ring_copy_cur (L q : ℕ) [NeZero L] (hL : Even L) (hL4 : 4 ≤ L) (hq : Odd q)
+    (i : Fin 1 → ZMod L) (p : ZMod q) :
+    (∃ dec : ZMod q × ZMod q → ZMod q, ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+        dec ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x i) =
+          (x (i + fun _ => ((L / 2 : ℕ) : ZMod L))).2) ∧
+      (∃ dec' : ({k : Fin 1 → ZMod L // k ≠ i} → ZMod q × ZMod q) → ZMod q,
+        ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+          (x (i + fun _ => ((L / 2 + 1 : ℕ) : ZMod L))).1 = p →
+          dec' (fun k => (leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x k) =
+            (x (i + fun _ => ((L / 2 : ℕ) : ZMod L))).2) := by
+  refine ⟨⟨Prod.fst, fun x => by rw [ring_half_turn_succ L q hL hq]⟩, ?_⟩
+  have h1 : (i + fun _ => ((1 : ℕ) : ZMod L)) ≠ i := ring_ne_add L 1 one_pos (by omega) i
+  have h2 : (i + fun _ => ((2 : ℕ) : ZMod L)) ≠ i := ring_ne_add L 2 two_pos (by omega) i
+  refine ⟨fun s => (s ⟨_, h1⟩).2 - (s ⟨_, h2⟩).1 + p, fun x hp => ?_⟩
+  simp only [ring_half_turn_succ L q hL hq]
+  have e1 : (i + (fun _ => ((1 : ℕ) : ZMod L)) + (fun _ => ((L / 2 : ℕ) : ZMod L)) + fun _ => -1) =
+      i + fun _ => ((L / 2 : ℕ) : ZMod L) := by
+    funext k; simp only [Pi.add_apply]; push_cast; ring
+  have e2 : (i + fun _ => ((2 : ℕ) : ZMod L)) + (fun _ => ((L / 2 : ℕ) : ZMod L)) =
+      (i + (fun _ => ((1 : ℕ) : ZMod L)) + (fun _ => ((L / 2 : ℕ) : ZMod L)) + fun _ => 1) := by
+    funext k; simp only [Pi.add_apply]; push_cast; ring
+  have e3 : (i + (fun _ => ((1 : ℕ) : ZMod L)) + fun _ => ((L / 2 : ℕ) : ZMod L)) =
+      i + fun _ => ((L / 2 + 1 : ℕ) : ZMod L) := by
+    funext k; simp only [Pi.add_apply]; push_cast; ring
+  rw [e1, e2, e3, hp]
+  ring
+
+/-- Case A, (L3), the bound. At `qL/2 + 1` the state of the sites other than `i` does not depend
+on the previous value `p_j` of `j = i + L/2`, whatever every other value is. -/
+theorem ring_copy_cur_only (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (i : Fin 1 → ZMod L) (x x' : (Fin 1 → ZMod L) → ZMod q × ZMod q)
+    (hx : ∀ k, k ≠ i + (fun _ => ((L / 2 : ℕ) : ZMod L)) → x k = x' k)
+    (hc : (x (i + fun _ => ((L / 2 : ℕ) : ZMod L))).2 = (x' (i + fun _ => ((L / 2 : ℕ) : ZMod L))).2)
+    (k : Fin 1 → ZMod L) (hk : k ≠ i) :
+    (leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x k =
+      (leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x' k := by
+  have hcur : ∀ m, (x m).2 = (x' m).2 := by
+    intro m
+    by_cases hm : m = i + fun _ => ((L / 2 : ℕ) : ZMod L)
+    · rw [hm]; exact hc
+    · rw [hx m hm]
+  have hkx : x (k + fun _ => ((L / 2 : ℕ) : ZMod L)) = x' (k + fun _ => ((L / 2 : ℕ) : ZMod L)) :=
+    hx _ fun h => hk (add_right_cancel h)
+  rw [ring_half_turn_succ L q hL hq, ring_half_turn_succ L q hL hq, hcur, hcur, hcur, hkx]
+
+/-- The ring's coupling as `s + s⁻¹` in the endomorphism ring. -/
+def ringG (L q : ℕ) : AddMonoid.End ((Fin 1 → ZMod L) → ZMod q) :=
+  ((ringShiftU L q : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ) :
+      AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) +
+    ((ringShiftU L q)⁻¹ : (AddMonoid.End ((Fin 1 → ZMod L) → ZMod q))ˣ)
+
+theorem ring_cheb_entry (L q n : ℕ) (m j : Fin 1 → ZMod L) (a : ZMod q) :
+    aeval (ringG L q) (S ℤ (n : ℤ)) (Pi.single m a) j =
+      ∑ k ∈ Finset.range (n + 1),
+        if (j + fun _ => (((n : ℤ) - 2 * (k : ℤ) : ℤ) : ZMod L)) = m then a else 0 := by
+  rw [ringG, cheb_add_inv]
+  rw [show ∀ (f : ℕ → AddMonoid.End ((Fin 1 → ZMod L) → ZMod q)) (v : (Fin 1 → ZMod L) → ZMod q),
+      (∑ k ∈ Finset.range (n + 1), f k) v = ∑ k ∈ Finset.range (n + 1), f k v from
+    fun f v => AddMonoidHom.finsetSum_apply _ _ _, Finset.sum_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [ringShiftU_zpow, Pi.single_apply]
+
+theorem ring_entry_diag (L q : ℕ) [NeZero L] (n : ℤ) (h1 : -1 ≤ n) (h2 : n < L)
+    (j : Fin 1 → ZMod L) (a : ZMod q) :
+    aeval (ringG L q) (S ℤ n) (Pi.single j a) j = if Even n then a else 0 := by
+  obtain rfl | ⟨r, rfl⟩ : n = -1 ∨ ∃ r : ℕ, n = r := by
+    rcases le_or_gt 0 n with h | h
+    · exact Or.inr ⟨n.toNat, (Int.toNat_of_nonneg h).symm⟩
+    · exact Or.inl (by omega)
+  · rw [Polynomial.Chebyshev.S_neg_one, map_zero]
+    have : ¬ Even (-1 : ℤ) := by decide
+    rw [if_neg this]; rfl
+  · rw [ring_cheb_entry]
+    have hc : ∀ k ∈ Finset.range (r + 1),
+        ((if (j + fun _ => (((r : ℤ) - 2 * (k : ℤ) : ℤ) : ZMod L)) = j then a else 0) =
+          if r = 2 * k then a else 0) := by
+      intro k hk
+      have hk' : k ≤ r := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
+      congr 1
+      apply propext
+      constructor
+      · intro h
+        have := congrFun h 0
+        simp only [Pi.add_apply, add_eq_left] at this
+        have hd := (ZMod.intCast_zmod_eq_zero_iff_dvd _ L).1 this
+        have := Int.eq_zero_of_abs_lt_dvd hd (by rw [abs_lt]; constructor <;> omega)
+        omega
+      · intro h
+        funext t
+        simp only [Pi.add_apply]
+        rw [h]; push_cast; simp
+    rw [Finset.sum_congr rfl hc]
+    by_cases he : Even (r : ℤ)
+    · obtain ⟨u, hu⟩ := (Int.even_coe_nat r).1 he
+      rw [if_pos he, Finset.sum_eq_single u]
+      · rw [if_pos (by omega)]
+      · intro b _ hb; rw [if_neg (by omega)]
+      · intro hu'; exact absurd (Finset.mem_range.2 (by omega)) hu'
+    · rw [if_neg he]
+      refine Finset.sum_eq_zero fun k _ => if_neg fun h => he ?_
+      exact (Int.even_coe_nat r).2 ⟨k, by omega⟩
+
+theorem ring_entry_far (L q H : ℕ) [NeZero L] (hLH : L = H + H) (n : ℤ) (h1 : -1 ≤ n) (h2 : n < H)
+    (j m : Fin 1 → ZMod L) (hm : m = j + fun _ => (H : ZMod L)) (a : ZMod q) :
+    aeval (ringG L q) (S ℤ n) (Pi.single m a) j = 0 := by
+  obtain rfl | ⟨r, rfl⟩ : n = -1 ∨ ∃ r : ℕ, n = r := by
+    rcases le_or_gt 0 n with h | h
+    · exact Or.inr ⟨n.toNat, (Int.toNat_of_nonneg h).symm⟩
+    · exact Or.inl (by omega)
+  · rw [Polynomial.Chebyshev.S_neg_one, map_zero]; rfl
+  · rw [ring_cheb_entry]
+    refine Finset.sum_eq_zero fun k hk => if_neg fun h => ?_
+    have hk' : k ≤ r := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
+    rw [hm] at h
+    have := congrFun h 0
+    simp only [Pi.add_apply, add_right_inj] at this
+    have hd := (ZMod.intCast_eq_intCast_iff_dvd_sub _ ((H : ℕ) : ℤ) L).1 (by push_cast; exact this)
+    have := Int.eq_zero_of_abs_lt_dvd hd (by rw [abs_lt]; constructor <;> omega)
+    omega
+
+theorem end_apply_two {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (A : AddMonoid.End (ι → Q))
+    (v w : ι → Q) (i j : ι) (hij : i ≠ j) (h : ∀ m, m ≠ i → m ≠ j → v m = w m) (k : ι) :
+    A v k = A w k + A (Pi.single j (v j - w j)) k + A (Pi.single i (v i - w i)) k := by
+  have hv : v = w + Pi.single j (v j - w j) + Pi.single i (v i - w i) := by
+    funext m
+    by_cases hmi : m = i
+    · subst hmi; simp [hij]
+    · by_cases hmj : m = j
+      · subst hmj; simp [hmi]
+      · simp [hmi, hmj, h m hmi hmj]
+  conv_lhs => rw [hv]
+  rw [map_add, map_add]; rfl
+
+theorem ring_half_half (L : ℕ) (hL : Even L) (i : Fin 1 → ZMod L) :
+    (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) + fun _ => ((L / 2 : ℕ) : ZMod L)) = i := by
+  obtain ⟨H, hLH⟩ := hL
+  have hh : L / 2 = H := by omega
+  funext k; simp only [Pi.add_apply, hh]
+  rw [add_assoc, ← Nat.cast_add, ← hLH, ZMod.natCast_self, add_zero]
+
+/-- The window core: for `s < L/2`, the pair at `j` after `s` steps determines the initial pair
+at `j`, with every site other than `j` and `j + L/2` fixed. -/
+theorem ring_window_core (L q : ℕ) [NeZero L] (hL : Even L) (s : ℕ) (hs : s < L / 2)
+    (j : Fin 1 → ZMod L) (e : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
+    ∃ dec : ZMod q × ZMod q → ZMod q × ZMod q, ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+      (∀ m, m ≠ j + (fun _ => ((L / 2 : ℕ) : ZMod L)) → m ≠ j → x m = e m) →
+      dec ((leap ⇑(ringG L q))^[s] x j) = x j := by
+  obtain ⟨H, hLH⟩ := id hL
+  have hh : L / 2 = H := by omega
+  have hHL : H < L := by have := NeZero.ne L; omega
+  set i := j + fun _ => ((L / 2 : ℕ) : ZMod L) with hi0
+  have hij : i ≠ j := ring_ne_add L (L / 2) (by omega) (by omega) j
+  have hi : i = j + fun _ => ((H : ℕ) : ZMod L) := by rw [hi0, hh]
+  rcases Nat.eq_zero_or_pos s with rfl | hs0
+  · exact ⟨id, fun x _ => rfl⟩
+  set K := (leap ⇑(ringG L q))^[s] e j
+  refine ⟨fun v => if Even s then ((e j).1 + K.1 - v.1, (e j).2 + v.2 - K.2)
+      else ((e j).1 + K.2 - v.2, (e j).2 + v.1 - K.1), fun x hx => ?_⟩
+  have hK : K = _ := leap_cheb (ringG L q) s e j
+  rw [leap_cheb]
+  have hc : ∀ m, m ≠ i → m ≠ j → curOf x m = curOf e m := fun m h1 h2 => by simp [hx m h1 h2]
+  have hp : ∀ m, m ≠ i → m ≠ j → prevOf x m = prevOf e m := fun m h1 h2 => by simp [hx m h1 h2]
+  have hb : ∀ n : ℤ, -1 ≤ n → n < H → ∀ v w : (Fin 1 → ZMod L) → ZMod q,
+      (∀ m, m ≠ i → m ≠ j → v m = w m) →
+      aeval (ringG L q) (S ℤ n) v j = aeval (ringG L q) (S ℤ n) w j +
+        (if Even n then v j - w j else 0) := by
+    intro n h1 h2 v w hvw
+    rw [end_apply_two _ v w i j hij hvw, ring_entry_diag L q n h1 (by omega),
+      ring_entry_far L q H hLH n h1 h2 j i hi, add_zero]
+  have hs1 : ((s : ℤ) - 2) = -1 ∨ 0 ≤ (s : ℤ) - 2 := by omega
+  rw [hb (s : ℤ) (by omega) (by omega) _ _ hc, hb ((s : ℤ) - 1) (by omega) (by omega) _ _ hc,
+    hb ((s : ℤ) - 1) (by omega) (by omega) _ _ hp]
+  have hm2 : ∀ v w : (Fin 1 → ZMod L) → ZMod q, (∀ m, m ≠ i → m ≠ j → v m = w m) →
+      aeval (ringG L q) (S ℤ ((s : ℤ) - 2)) v j = aeval (ringG L q) (S ℤ ((s : ℤ) - 2)) w j +
+        (if Even ((s : ℤ) - 2) then v j - w j else 0) := by
+    intro v w hvw
+    rcases hs1 with h | h
+    · rw [h, Polynomial.Chebyshev.S_neg_one, map_zero]
+      have : ¬ Even (-1 : ℤ) := by decide
+      rw [if_neg this]; simp
+    · exact hb _ (by omega) (by omega) v w hvw
+  rw [hm2 _ _ hp]
+  simp only [OIBridge.SecondOrderCircuit.curOf_apply, OIBridge.SecondOrderCircuit.prevOf_apply] at *
+  have e1 : Even ((s : ℤ) - 1) ↔ ¬ Even s := by
+    rw [Int.even_sub_one, Int.even_coe_nat]
+  have e2 : Even ((s : ℤ) - 2) ↔ Even s := by
+    rw [Int.even_sub, Int.even_coe_nat]; simp
+  have e0 : Even (s : ℤ) ↔ Even s := Int.even_coe_nat s
+  by_cases hev : Even s
+  · simp only [e1, e2, e0, hev, not_true_eq_false, if_false, if_true, hK]
+    refine Prod.ext ?_ ?_ <;> simp <;> ring
+  · simp only [e1, e2, e0, hev, not_false_eq_true, if_false, if_true, hK]
+    refine Prod.ext ?_ ?_ <;> simp <;> ring
+
+/-- Case A, (L4), forward window. For `0 ≤ s < L/2`, the holder `{i}` determines the full initial
+pair of `j = i + L/2` at `qL/2 + s`, with every site other than `i` and `j` fixed at `e`. -/
+theorem ring_window_fwd (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q) (s : ℕ) (hs : s < L / 2)
+    (i : Fin 1 → ZMod L) (e : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
+    ∃ dec : ZMod q × ZMod q → ZMod q × ZMod q, ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+      (∀ m, m ≠ i → m ≠ i + (fun _ => ((L / 2 : ℕ) : ZMod L)) → x m = e m) →
+      dec ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 + s] x i) =
+        x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) := by
+  obtain ⟨dec, hdec⟩ := ring_window_core L q hL s hs (i + fun _ => ((L / 2 : ℕ) : ZMod L)) e
+  have hii := ring_half_half L hL i
+  refine ⟨dec, fun x hx => ?_⟩
+  rw [Function.iterate_add_apply, ring_half_turn L q hL hq, waveHom_one_eq]
+  exact hdec x fun m h1 h2 => hx m (by rwa [hii] at h1) h2
+
+/-- Time reversal of the second-order update: swapping both slots, stepping and swapping back
+undoes a step. -/
+theorem leap_swap_leap {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (F : (ι → Q) → (ι → Q)) (w : ι → Q × Q) :
+    leap F (fun m => (leap F w m).swap) = fun m => (w m).swap := by
+  funext m
+  have hc : curOf (fun m => (leap F w m).swap) = curOf w := by
+    funext k; simp [OIBridge.SecondOrderCircuit.leap_apply]
+  rw [OIBridge.SecondOrderCircuit.leap_apply, hc]
+  simp [OIBridge.SecondOrderCircuit.leap_apply, Prod.swap]
+
+theorem iterate_leap_swap {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (F : (ι → Q) → (ι → Q)) (s : ℕ)
+    (w : ι → Q × Q) :
+    (leap F)^[s] (fun m => ((leap F)^[s] w m).swap) = fun m => (w m).swap := by
+  induction s generalizing w with
+  | zero => rfl
+  | succ s ih =>
+    rw [Function.iterate_succ_apply, Function.iterate_succ_apply']
+    rw [leap_swap_leap, ih]
+
+/-- Case A, (L4), backward window: the same at `qL/2 − s` for `0 < s < L/2`. -/
+theorem ring_window_bwd (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q) (s : ℕ) (hs0 : 0 < s)
+    (hs : s < L / 2) (i : Fin 1 → ZMod L) (e : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
+    ∃ dec : ZMod q × ZMod q → ZMod q × ZMod q, ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+      (∀ m, m ≠ i → m ≠ i + (fun _ => ((L / 2 : ℕ) : ZMod L)) → x m = e m) →
+      dec ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 - s] x i) =
+        x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) := by
+  obtain ⟨dec, hdec⟩ := ring_window_core L q hL s hs i
+    (fun m => (e (m + fun _ => ((L / 2 : ℕ) : ZMod L))).swap)
+  refine ⟨fun v => (dec v.swap).swap, fun x hx => ?_⟩
+  have hsT : s ≤ q * L / 2 := by
+    obtain ⟨r, hr⟩ := hq
+    have : L / 2 ≤ q * L / 2 := Nat.div_le_div_right (Nat.le_mul_of_pos_left L (by omega))
+    omega
+  set f := leap ⇑(waveHom 1 L q 1)
+  set z := f^[q * L / 2 - s] x
+  have hz : f^[s] z = f^[q * L / 2] x := by
+    rw [← Function.iterate_add_apply, Nat.add_sub_cancel' hsT]
+  have hrev := iterate_leap_swap (⇑(waveHom 1 L q 1)) s z
+  rw [hz] at hrev
+  have hT : f^[q * L / 2] x = fun m => x (m + fun _ => ((L / 2 : ℕ) : ZMod L)) :=
+    funext (ring_half_turn L q hL hq x)
+  rw [hT] at hrev
+  have hzi : z i = ((f^[s] (fun m => (x (m + fun _ => ((L / 2 : ℕ) : ZMod L))).swap)) i).swap := by
+    have := congrFun hrev i
+    simp only at this
+    show z i = ((leap ⇑(waveHom 1 L q 1))^[s] _ i).swap
+    rw [this, Prod.swap_swap]
+  show (dec (z i).swap).swap = _
+  rw [hzi, Prod.swap_swap]
+  have hG : f = leap ⇑(ringG L q) := by
+    rw [show f = leap ⇑(waveHom 1 L q 1) from rfl, waveHom_one_eq]; rfl
+  rw [hG, hdec _ fun m h1 h2 => ?_]
+  · rfl
+  · congr 1
+    refine hx _ (fun h => h1 ?_) (fun h => h2 (add_right_cancel h))
+    rw [← h, ring_half_half L hL]
+
+/-- Case A, (L5). With exactly `p_i`, `c_{i−1}`, the pair `x_j` and `c_{j−1}` fixed
+(`j = i + L/2`), the holder `{i}` determines `c_{i+1}` at `t = 1`, holds a fixed pair at `qL/2`,
+and determines `c_{j+1}` at `qL/2 + 1`. -/
+theorem ring_memory_reuse (L q : ℕ) [NeZero L] (hL : Even L) (hL6 : 6 ≤ L) (hq : Odd q)
+    (i : Fin 1 → ZMod L) (e : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
+    ∃ (dec₁ : ZMod q × ZMod q → ZMod q) (y : ZMod q × ZMod q) (dec₃ : ZMod q × ZMod q → ZMod q),
+      ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+        (x i).1 = (e i).1 → (x (i - fun _ => 1)).2 = (e (i - fun _ => 1)).2 →
+        x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) = e (i + fun _ => ((L / 2 : ℕ) : ZMod L)) →
+        (x (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) - fun _ => 1)).2 =
+          (e (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) - fun _ => 1)).2 →
+        dec₁ (leap ⇑(waveHom 1 L q 1) x i) = (x (i + fun _ => 1)).2 ∧
+          (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x i = y ∧
+          dec₃ ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x i) =
+            (x (i + fun _ => ((L / 2 + 1 : ℕ) : ZMod L))).2 := by
+  have hm : ∀ m : Fin 1 → ZMod L, (m + fun _ => -1) = m - fun _ => 1 := fun m => by
+    funext k; simp [sub_eq_add_neg]
+  refine ⟨fun v => v.2 - (e (i - fun _ => 1)).2 + (e i).1, e (i + fun _ => ((L / 2 : ℕ) : ZMod L)),
+    fun v => v.2 - (e (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) - fun _ => 1)).2 +
+      (e (i + fun _ => ((L / 2 : ℕ) : ZMod L))).1, fun x hp hc hj hcj => ⟨?_, ?_, ?_⟩⟩
+  · rw [ring_leap_apply, hm, hp, hc]; ring
+  · rw [ring_half_turn L q hL hq x i, hj]
+  · rw [ring_half_turn_succ L q hL hq, hm, hcj, hj]
+    have e3 : (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) + fun _ => 1) =
+        i + fun _ => ((L / 2 + 1 : ℕ) : ZMod L) := by
+      funext k; simp only [Pi.add_apply]; push_cast; ring
+    rw [e3]; ring
+
+open OIBridge.SubstratumInterfaceAudit (waveF dir dir_flip)
+
+theorem dir_apply_axis (d L : ℕ) (p : Fin d × Bool) :
+    dir d L p p.1 = if p.2 then 1 else -1 := by
+  rcases p with ⟨k, b⟩; cases b <;> simp [dir]
+
+theorem dir_apply_off (d L : ℕ) (p : Fin d × Bool) (α : Fin d) (h : p.1 ≠ α) :
+    dir d L p α = 0 := by
+  rcases p with ⟨k, b⟩; cases b <;> simp [dir, Ne.symm h]
+
+theorem dir_axis_sq (d L : ℕ) (p : Fin d × Bool) : dir d L p p.1 * dir d L p p.1 = 1 := by
+  rw [dir_apply_axis]; split_ifs <;> simp
+
+/-- A step that is not the reversal of `a` reads at `a`'s axis either `a`'s own value or zero. -/
+theorem dir_coord (d L : ℕ) (a y : Fin d × Bool) (hy : y ≠ (a.1, !a.2)) :
+    dir d L y a.1 = dir d L a a.1 * ((if y = a then 1 else 0 : ℕ) : ZMod L) := by
+  by_cases h : y.1 = a.1
+  · have h2 : y.2 = a.2 := by
+      by_contra h2
+      exact hy (Prod.ext h (by cases hy2 : y.2 <;> cases ha : a.2 <;> simp_all))
+    have : y = a := Prod.ext h h2
+    subst this; simp
+  · have : y ≠ a := fun e => h (e ▸ rfl)
+    rw [dir_apply_off d L y a.1 h, if_neg this]; simp
+
+theorem small_cast_ne (L n : ℕ) (h0 : 0 < n) (h : n < L) : (n : ZMod L) ≠ 0 := by
+  intro hn
+  have := Nat.le_of_dvd h0 ((ZMod.natCast_eq_zero_iff n L).1 hn)
+  omega
+
+theorem nat_ite_le_one (P : Prop) [Decidable P] : (if P then 1 else 0 : ℕ) ≤ 1 := by
+  split_ifs <;> omega
+
+theorem dir_ne_zero (d L : ℕ) (hL : 2 ≤ L) (a : Fin d × Bool) : dir d L a ≠ 0 := by
+  intro h
+  have := congrFun h a.1
+  have hs := dir_axis_sq d L a
+  rw [this] at hs
+  have : Fact (1 < L) := ⟨by omega⟩
+  exact one_ne_zero (hs.symm.trans (by simp))
+
+theorem flip_of_sum2 (d L : ℕ) (hL : 5 ≤ L) (a b : Fin d × Bool) (h : dir d L a + dir d L b = 0) :
+    b = (a.1, !a.2) := by
+  by_contra hb
+  have h1 := congrFun h a.1
+  simp only [Pi.add_apply, Pi.zero_apply, dir_coord d L a b hb] at h1
+  have e : dir d L a a.1 * ((1 + (if b = a then 1 else 0 : ℕ) : ℕ) : ZMod L) = 0 := by
+    rw [Nat.cast_add, Nat.cast_one, mul_add, mul_one]; exact h1
+  have e2 := congrArg (dir d L a a.1 * ·) e
+  simp only [← mul_assoc, dir_axis_sq, one_mul, mul_zero] at e2
+  exact small_cast_ne L _ (by omega) (by have := nat_ite_le_one (b = a); omega) e2
+
+theorem flip_of_sum3 (d L : ℕ) (hL : 5 ≤ L) (a b c : Fin d × Bool)
+    (h : dir d L a + dir d L b + dir d L c = 0) : b = (a.1, !a.2) ∨ c = (a.1, !a.2) := by
+  by_contra hn
+  simp only [not_or] at hn
+  have h1 := congrFun h a.1
+  simp only [Pi.add_apply, Pi.zero_apply, dir_coord d L a b hn.1, dir_coord d L a c hn.2] at h1
+  have e : dir d L a a.1 * ((1 + (if b = a then 1 else 0 : ℕ) + (if c = a then 1 else 0 : ℕ) : ℕ) :
+      ZMod L) = 0 := by
+    rw [Nat.cast_add, Nat.cast_add, Nat.cast_one, mul_add, mul_add, mul_one]; exact h1
+  have e2 := congrArg (dir d L a a.1 * ·) e
+  simp only [← mul_assoc, dir_axis_sq, one_mul, mul_zero] at e2
+  exact small_cast_ne L _ (by omega)
+    (by have := nat_ite_le_one (b = a); have := nat_ite_le_one (c = a); omega) e2
+
+theorem flip_of_sum4 (d L : ℕ) (hL : 5 ≤ L) (a b c e : Fin d × Bool)
+    (h : dir d L a + dir d L b + dir d L c + dir d L e = 0) :
+    b = (a.1, !a.2) ∨ c = (a.1, !a.2) ∨ e = (a.1, !a.2) := by
+  by_contra hn
+  simp only [not_or] at hn
+  have h1 := congrFun h a.1
+  simp only [Pi.add_apply, Pi.zero_apply, dir_coord d L a b hn.1, dir_coord d L a c hn.2.1,
+    dir_coord d L a e hn.2.2] at h1
+  have e' : dir d L a a.1 * ((1 + (if b = a then 1 else 0 : ℕ) + (if c = a then 1 else 0 : ℕ) +
+      (if e = a then 1 else 0 : ℕ) : ℕ) : ZMod L) = 0 := by
+    rw [Nat.cast_add, Nat.cast_add, Nat.cast_add, Nat.cast_one, mul_add, mul_add, mul_add, mul_one]
+    exact h1
+  have e2 := congrArg (dir d L a a.1 * ·) e'
+  simp only [← mul_assoc, dir_axis_sq, one_mul, mul_zero] at e2
+  exact small_cast_ne L _ (by omega)
+    (by have := nat_ite_le_one (b = a); have := nat_ite_le_one (c = a); have := nat_ite_le_one (e = a); omega) e2
+
+theorem dir_fl (d L : ℕ) (p : Fin d × Bool) : dir d L (p.1, !p.2) = -dir d L p := dir_flip d L p
+
+theorem sum2_iff (d L : ℕ) (hL : 5 ≤ L) (a b : Fin d × Bool) :
+    dir d L a + dir d L b = 0 ↔ b = (a.1, !a.2) := by
+  refine ⟨flip_of_sum2 d L hL a b, fun h => ?_⟩
+  rw [h, dir_fl]; abel
+
+theorem sum3_ne (d L : ℕ) (hL : 5 ≤ L) (a b c : Fin d × Bool) :
+    dir d L a + dir d L b + dir d L c ≠ 0 := by
+  intro h
+  rcases flip_of_sum3 d L hL a b c h with hb | hc
+  · rw [hb, dir_fl, add_neg_cancel, zero_add] at h
+    exact dir_ne_zero d L (by omega) c h
+  · rw [hc, dir_fl, add_right_comm, add_neg_cancel, zero_add] at h
+    exact dir_ne_zero d L (by omega) b h
+
+theorem sum4_iff (d L : ℕ) (hL : 5 ≤ L) (a b c e : Fin d × Bool) :
+    dir d L a + dir d L b + dir d L c + dir d L e = 0 ↔
+      (b = (a.1, !a.2) ∧ e = (c.1, !c.2)) ∨ (c = (a.1, !a.2) ∧ e = (b.1, !b.2)) ∨
+        (e = (a.1, !a.2) ∧ c = (b.1, !b.2)) := by
+  constructor
+  · intro h
+    rcases flip_of_sum4 d L hL a b c e h with hb | hc | he
+    · left; refine ⟨hb, (sum2_iff d L hL c e).1 ?_⟩
+      rw [hb, dir_fl, add_neg_cancel, zero_add] at h; exact h
+    · right; left; refine ⟨hc, (sum2_iff d L hL b e).1 ?_⟩
+      rw [hc, dir_fl] at h; rw [← h]; abel
+    · right; right; refine ⟨he, (sum2_iff d L hL b c).1 ?_⟩
+      rw [he, dir_fl] at h; rw [← h]; abel
+  · rintro (⟨hb, he⟩ | ⟨hc, he⟩ | ⟨he, hc⟩)
+    · rw [hb, he, dir_fl, dir_fl]; abel
+    · rw [hc, he, dir_fl, dir_fl]; abel
+    · rw [he, hc, dir_fl, dir_fl]; abel
+
+theorem fl_inj {d : ℕ} (a b : Fin d × Bool) : ((a.1, !a.2) = (b.1, !b.2)) ↔ a = b := by
+  simp [Prod.ext_iff]
+
+theorem dir_inj (d L : ℕ) (hL : 5 ≤ L) (p p' : Fin d × Bool) :
+    dir d L p = dir d L p' ↔ p = p' := by
+  rw [← sub_eq_zero, sub_eq_add_neg, ← dir_fl, sum2_iff d L hL]
+  constructor
+  · intro h; exact ((fl_inj p' p).1 h).symm
+  · rintro rfl; rfl
+
+/-- Number of steps equal to `D`, read in `ZMod q`. -/
+def torN1 (d L q : ℕ) (D : Fin d → ZMod L) : ZMod q :=
+  ∑ p : Fin d × Bool, if dir d L p = D then 1 else 0
+
+/-- Number of two-step paths with displacement `D`. -/
+def torN2 (d L q : ℕ) (D : Fin d → ZMod L) : ZMod q :=
+  ∑ p : Fin d × Bool, torN1 d L q (D - dir d L p)
+
+/-- Number of three-step paths with displacement `D`. -/
+def torN3 (d L q : ℕ) (D : Fin d → ZMod L) : ZMod q :=
+  ∑ p : Fin d × Bool, torN2 d L q (D - dir d L p)
+
+theorem torN1_eq (d L q : ℕ) (hL : 5 ≤ L) (D : Fin d → ZMod L) :
+    torN1 d L q D = if ∃ p, dir d L p = D then 1 else 0 := by
+  split_ifs with h
+  · obtain ⟨p0, rfl⟩ := h
+    simp only [torN1, dir_inj d L hL]
+    rw [Finset.sum_ite_eq']; simp
+  · simp only [not_exists] at h
+    exact Finset.sum_eq_zero fun p _ => if_neg (h p)
+
+theorem card_steps (d : ℕ) : (Fintype.card (Fin d × Bool) : ℕ) = 2 * d := by
+  simp [Fintype.card_prod]; ring
+
+theorem torN2_zero (d L q : ℕ) (hL : 5 ≤ L) : torN2 d L q 0 = 2 * d := by
+  have : ∀ p : Fin d × Bool, torN1 d L q (0 - dir d L p) = 1 := by
+    intro p
+    rw [torN1_eq d L q hL, if_pos ⟨(p.1, !p.2), by rw [dir_fl]; simp⟩]
+  unfold torN2
+  rw [Finset.sum_congr rfl fun p _ => this p, Finset.sum_const, Finset.card_univ, card_steps,
+    nsmul_eq_mul, mul_one]
+  push_cast; ring
+
+theorem torN2_dir (d L q : ℕ) (hL : 5 ≤ L) (w : Fin d × Bool) : torN2 d L q (dir d L w) = 0 := by
+  refine Finset.sum_eq_zero fun p _ => ?_
+  rw [torN1_eq d L q hL, if_neg]
+  rintro ⟨p', hp'⟩
+  apply sum3_ne d L hL p' p (w.1, !w.2)
+  rw [hp', dir_fl]; abel
+
+theorem torN3_zero (d L q : ℕ) (hL : 5 ≤ L) : torN3 d L q 0 = 0 := by
+  refine Finset.sum_eq_zero fun p _ => ?_
+  rw [zero_sub, ← dir_fl, torN2_dir d L q hL]
+
+theorem fl_ne {d : ℕ} (a : Fin d × Bool) : a ≠ (a.1, !a.2) := by
+  intro h
+  have := congrArg Prod.snd h
+  simp only at this
+  cases ha : a.2 <;> rw [ha] at this <;> exact absurd this (by decide)
+
+theorem exists_three_iff (d L : ℕ) (hL : 5 ≤ L) (p0 p p' : Fin d × Bool) :
+    (∃ p'', dir d L p'' = dir d L p0 - dir d L p - dir d L p') ↔
+      (p' = p0 ∨ p = p0 ∨ p' = (p.1, !p.2)) := by
+  have key : ∀ p'', dir d L p'' = dir d L p0 - dir d L p - dir d L p' ↔
+      dir d L p'' + dir d L p + dir d L p' + dir d L (p0.1, !p0.2) = 0 := by
+    intro p''; rw [dir_fl, ← sub_eq_zero]; constructor <;> intro h
+    · rw [← sub_eq_zero.2 h]; abel
+    · rw [← h]; abel
+  simp only [key, sum4_iff d L hL, fl_inj]
+  constructor
+  · rintro ⟨p'', (⟨-, h⟩ | ⟨-, h⟩ | ⟨-, h⟩)⟩
+    · exact Or.inl h.symm
+    · exact Or.inr (Or.inl h.symm)
+    · exact Or.inr (Or.inr h)
+  · rintro (h | h | h)
+    · exact ⟨(p.1, !p.2), Or.inl ⟨by simp, h.symm⟩⟩
+    · exact ⟨(p'.1, !p'.2), Or.inr (Or.inl ⟨by simp, h.symm⟩)⟩
+    · exact ⟨p0, Or.inr (Or.inr ⟨rfl, h⟩)⟩
+
+theorem sum_ite_or_two {α : Type} [Fintype α] [DecidableEq α] {R : Type} [AddCommMonoidWithOne R]
+    (a b : α) (hab : a ≠ b) :
+    ∑ x : α, (if x = a ∨ x = b then (1 : R) else 0) = 2 := by
+  have : ∀ x : α, (if x = a ∨ x = b then (1 : R) else 0) =
+      (if x = a then 1 else 0) + (if x = b then 1 else 0) := by
+    intro x
+    by_cases ha : x = a
+    · subst ha; simp [hab]
+    · simp [ha]
+  rw [Finset.sum_congr rfl fun x _ => this x, Finset.sum_add_distrib, Finset.sum_ite_eq',
+    Finset.sum_ite_eq']
+  simp [one_add_one_eq_two]
+
+theorem torN3_dir (d L q : ℕ) (hL : 5 ≤ L) (p0 : Fin d × Bool) :
+    torN3 d L q (dir d L p0) = 6 * d - 3 := by
+  have hg : ∀ p : Fin d × Bool, torN2 d L q (dir d L p0 - dir d L p) =
+      2 + (if p = p0 then (2 * d - 2 : ZMod q) else 0) + (if p = (p0.1, !p0.2) then -1 else 0) := by
+    intro p
+    have h2 : torN2 d L q (dir d L p0 - dir d L p) =
+        ∑ p' : Fin d × Bool, if (p' = p0 ∨ p = p0 ∨ p' = (p.1, !p.2)) then 1 else 0 := by
+      refine Finset.sum_congr rfl fun p' _ => ?_
+      rw [torN1_eq d L q hL]
+      exact if_congr (exists_three_iff d L hL p0 p p') rfl rfl
+    rw [h2]
+    by_cases hp : p = p0
+    · subst hp
+      simp only [true_or, or_true, if_true, Finset.sum_const, Finset.card_univ, card_steps,
+        nsmul_eq_mul, mul_one, if_neg (fl_ne p)]
+      push_cast; ring
+    · by_cases hp' : p = (p0.1, !p0.2)
+      · subst hp'
+        have hne : (p0.1, !p0.2) ≠ p0 := (fl_ne p0).symm
+        simp only [hne, if_false, Bool.not_not, Prod.mk.eta, false_or, or_self, if_true]
+        rw [Finset.sum_ite_eq']; simp only [Finset.mem_univ, if_true]; norm_num
+      · simp only [hp, false_or, if_false, if_neg hp']
+        rw [sum_ite_or_two p0 (p.1, !p.2) (fun h => hp' (by rw [h]; simp))]
+        ring
+  simp only [torN3, hg, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, card_steps,
+    Finset.sum_ite_eq', Finset.mem_univ, if_true, nsmul_eq_mul]
+  push_cast; ring
+
+theorem torF_apply (d L q : ℕ) (c : (Fin d → ZMod L) → ZMod q) (x : Fin d → ZMod L) :
+    waveHom d L q 1 c x = ∑ p : Fin d × Bool, c (x + dir d L p) := by
+  show waveF d L q 1 c x = _
+  simp [waveF]
+
+theorem torF_single (d L q : ℕ) (m x : Fin d → ZMod L) (a : ZMod q) :
+    waveHom d L q 1 (Pi.single m a) x = torN1 d L q (m - x) * a := by
+  rw [torF_apply, torN1, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  rw [Pi.single_apply]
+  by_cases h : dir d L p = m - x
+  · rw [if_pos (eq_sub_iff_add_eq'.1 h), if_pos h, one_mul]
+  · rw [if_neg (fun h' => h (eq_sub_iff_add_eq'.2 h')), if_neg h, zero_mul]
+
+theorem torF2_single (d L q : ℕ) (m x : Fin d → ZMod L) (a : ZMod q) :
+    waveHom d L q 1 (waveHom d L q 1 (Pi.single m a)) x = torN2 d L q (m - x) * a := by
+  rw [torF_apply, torN2, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun p _ => by rw [torF_single, sub_add_eq_sub_sub]
+
+theorem torF3_single (d L q : ℕ) (m x : Fin d → ZMod L) (a : ZMod q) :
+    waveHom d L q 1 (waveHom d L q 1 (waveHom d L q 1 (Pi.single m a))) x =
+      torN3 d L q (m - x) * a := by
+  rw [torF_apply, torN3, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun p _ => by rw [torF2_single, sub_add_eq_sub_sub]
+
+theorem leap_three {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (F : (ι → Q) →+ (ι → Q))
+    (y : ι → Q × Q) (x : ι) :
+    (leap ⇑F)^[3] y x =
+      (F (F (curOf y)) x - curOf y x - F (prevOf y) x,
+        F (F (F (curOf y))) x - F (curOf y) x - F (curOf y) x -
+          (F (F (prevOf y)) x - prevOf y x)) := by
+  let G : AddMonoid.End (ι → Q) := F
+  have h1 : ∀ v, aeval G (S ℤ 1) v = G v := fun v => by
+    rw [Polynomial.Chebyshev.S_one, Polynomial.aeval_X]
+  have h2 : ∀ v, aeval G (S ℤ 2) v = G (G v) - v := fun v => by
+    rw [Polynomial.Chebyshev.S_two, map_sub, map_pow, Polynomial.aeval_X, map_one, endo_sub_apply,
+      pow_two]; rfl
+  have h3 : ∀ v, aeval G (S ℤ 3) v = G (G (G v)) - G v - G v := fun v => by
+    rw [show (3 : ℤ) = 1 + 2 by norm_num, Polynomial.Chebyshev.S_add_two,
+      show (1 : ℤ) + 1 = 2 by norm_num, map_sub, map_mul, Polynomial.aeval_X, endo_sub_apply]
+    change G (aeval G (S ℤ 2) v) - aeval G (S ℤ 1) v = _
+    rw [h2, h1, map_sub]
+  have key := leap_cheb G 3 y x
+  rw [show ((3 : ℕ) : ℤ) - 1 = 2 by norm_num, show ((3 : ℕ) : ℤ) - 2 = 1 by norm_num,
+    show ((3 : ℕ) : ℤ) = 3 by norm_num, h1, h2, h3, h2] at key
+  exact key
+
+theorem curOf_single {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (m : ι) (v : Q × Q) :
+    curOf (Pi.single m v) = Pi.single m v.2 := by
+  funext k; by_cases h : k = m
+  · subst h; simp
+  · simp [h]
+
+theorem prevOf_single {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (m : ι) (v : Q × Q) :
+    prevOf (Pi.single m v) = Pi.single m v.1 := by
+  funext k; by_cases h : k = m
+  · subst h; simp
+  · simp [h]
+
+theorem tor_contrib_same (d L q : ℕ) (hL : 5 ≤ L) (h2d : 2 * (d : ZMod q) - 1 = 0)
+    (m : Fin d → ZMod L) (v : ZMod q × ZMod q) :
+    (leap ⇑(waveHom d L q 1))^[3] (Pi.single m v) m = 0 := by
+  have h := leap_three (waveHom d L q 1) (Pi.single m v) m
+  rw [curOf_single, prevOf_single] at h
+  have n1 : torN1 d L q 0 = 0 := by
+    rw [torN1_eq d L q hL, if_neg]; rintro ⟨p, hp⟩; exact dir_ne_zero d L (by omega) p hp
+  refine h.trans ?_
+  rw [torF_single, torF_single, torF2_single, torF2_single, torF3_single, sub_self, n1,
+    torN2_zero d L q hL, torN3_zero d L q hL]
+  simp only [Pi.single_eq_same]
+  refine Prod.ext ?_ ?_
+  · show 2 * (d : ZMod q) * v.2 - v.2 - 0 * v.1 = 0
+    linear_combination v.2 * h2d
+  · show 0 * v.2 - 0 * v.2 - 0 * v.2 - (2 * (d : ZMod q) * v.1 - v.1) = 0
+    linear_combination -v.1 * h2d
+
+theorem tor_contrib_nbr (d L q : ℕ) (hL : 5 ≤ L) (h2d : 2 * (d : ZMod q) - 1 = 0)
+    (m x : Fin d → ZMod L) (p0 : Fin d × Bool) (hx : m - x = dir d L p0) (v : ZMod q × ZMod q) :
+    (leap ⇑(waveHom d L q 1))^[3] (Pi.single m v) x = (-v.1, -2 * v.2) := by
+  have h := leap_three (waveHom d L q 1) (Pi.single m v) x
+  rw [curOf_single, prevOf_single] at h
+  have hxm : x ≠ m := by
+    intro e; rw [e, sub_self] at hx; exact dir_ne_zero d L (by omega) p0 hx.symm
+  have n1 : torN1 d L q (dir d L p0) = 1 := by rw [torN1_eq d L q hL, if_pos ⟨p0, rfl⟩]
+  refine h.trans ?_
+  rw [torF_single, torF_single, torF2_single, torF2_single, torF3_single, hx, n1,
+    torN2_dir d L q hL, torN3_dir d L q hL]
+  simp only [Pi.single_eq_of_ne hxm]
+  refine Prod.ext ?_ ?_
+  · show 0 * v.2 - 0 - 1 * v.1 = -v.1
+    ring
+  · show (6 * (d : ZMod q) - 3) * v.2 - 1 * v.2 - 1 * v.2 - (0 * v.1 - 0) = -2 * v.2
+    linear_combination 3 * v.2 * h2d
+
+theorem leap_add_fn {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (F : (ι → Q) →+ (ι → Q))
+    (t : ℕ) (y z : ι → Q × Q) :
+    (leap ⇑F)^[t] (y + z) = (leap ⇑F)^[t] y + (leap ⇑F)^[t] z := by
+  induction t generalizing y z with
+  | zero => rfl
+  | succ t ih =>
+    rw [Function.iterate_succ_apply, Function.iterate_succ_apply, Function.iterate_succ_apply]
+    have : leap ⇑F (y + z) = leap ⇑F y + leap ⇑F z := by
+      have hc : curOf (y + z) = curOf y + curOf z := by funext k; simp
+      funext k
+      simp only [OIBridge.SecondOrderCircuit.leap_apply, hc, map_add, Pi.add_apply, Prod.fst_add,
+        Prod.snd_add, Prod.mk_add_mk]
+      refine Prod.ext rfl ?_
+      simp only; abel
+    rw [this, ih]
+
+theorem exists_dec_of_inj {X O R : Type*} [Zero R] (hyp : X → Prop) (obs : X → O) (val : X → R)
+    (h : ∀ x x', hyp x → hyp x' → obs x = obs x' → val x = val x') :
+    ∃ dec : O → R, ∀ x, hyp x → dec (obs x) = val x := by
+  classical
+  refine ⟨fun o => if hh : ∃ x, hyp x ∧ obs x = o then val (Classical.choose hh) else 0,
+    fun x hx => ?_⟩
+  have hh : ∃ x', hyp x' ∧ obs x' = obs x := ⟨x, hx, rfl⟩
+  dsimp only
+  rw [dif_pos hh]
+  exact h _ _ (Classical.choose_spec hh).1 hx (Classical.choose_spec hh).2
+
+/-- Case B, (L2) and (L3). For `q ∣ 2d − 1` and `L ≥ 5`, with every site other than `i` and
+`j = i + e_k` fixed at `e`, the holder `{i}` and the sites other than `i` both determine `j`'s
+full initial pair at `t = 3`. -/
+theorem torus_copy_three (d L q : ℕ) [NeZero L] (hL : 5 ≤ L) (hq : q ∣ 2 * d - 1)
+    (i : Fin d → ZMod L) (k : Fin d) (e : (Fin d → ZMod L) → ZMod q × ZMod q) :
+    (∃ dec : ZMod q × ZMod q → ZMod q × ZMod q, ∀ x : (Fin d → ZMod L) → ZMod q × ZMod q,
+        (∀ m, m ≠ i → m ≠ i + Pi.single k 1 → x m = e m) →
+        dec ((leap ⇑(waveHom d L q 1))^[3] x i) = x (i + Pi.single k 1)) ∧
+      (∃ dec' : ({m : Fin d → ZMod L // m ≠ i} → ZMod q × ZMod q) → ZMod q × ZMod q,
+        ∀ x : (Fin d → ZMod L) → ZMod q × ZMod q,
+          (∀ m, m ≠ i → m ≠ i + Pi.single k 1 → x m = e m) →
+          dec' (fun m => (leap ⇑(waveHom d L q 1))^[3] x m) = x (i + Pi.single k 1)) := by
+  have hd : 1 ≤ d := k.pos
+  have h2d : 2 * (d : ZMod q) - 1 = 0 := by
+    have := (ZMod.natCast_eq_zero_iff (2 * d - 1) q).2 hq
+    rw [Nat.cast_sub (by omega)] at this; push_cast at this; exact this
+  have hcancel : ∀ a : ZMod q, -2 * a = 0 → a = 0 := by
+    intro a ha; linear_combination (-(d : ZMod q)) * ha - a * h2d
+  set n := i + Pi.single k 1 with hn0
+  have hni : n ≠ i := by
+    intro h; have := congrFun h k
+    simp only [hn0, Pi.add_apply, Pi.single_eq_same, add_eq_left] at this
+    exact small_cast_ne L 1 one_pos (by omega) (by exact_mod_cast this)
+  have hdt : Pi.single k (1 : ZMod L) = dir d L (k, true) := by simp [dir]
+  have hdf : -Pi.single k (1 : ZMod L) = dir d L (k, false) := by simp [dir]
+  have hz : (leap ⇑(waveHom d L q 1))^[3] 0 = 0 := Function.iterate_fixed (f := leap ⇑(waveHom d L q 1))
+    (by
+      funext m
+      have : curOf (0 : (Fin d → ZMod L) → ZMod q × ZMod q) = 0 := funext fun _ => rfl
+      simp [OIBridge.SecondOrderCircuit.leap_apply, this]) 3
+  have hsplit : ∀ x x' : (Fin d → ZMod L) → ZMod q × ZMod q,
+      (∀ m, m ≠ i → m ≠ n → x m = e m) → (∀ m, m ≠ i → m ≠ n → x' m = e m) →
+      (leap ⇑(waveHom d L q 1))^[3] x = (leap ⇑(waveHom d L q 1))^[3] x' + (leap ⇑(waveHom d L q 1))^[3] (Pi.single i (x i - x' i)) + (leap ⇑(waveHom d L q 1))^[3] (Pi.single n (x n - x' n)) := by
+    intro x x' hx hx'
+    have : x = x' + (Pi.single i (x i - x' i) + Pi.single n (x n - x' n)) := by
+      funext m
+      by_cases hmi : m = i
+      · subst hmi; simp [Pi.single_eq_of_ne hni.symm]
+      · by_cases hmn : m = n
+        · subst hmn; simp [hni]
+        · simp [hmi, hmn, hx m hmi hmn, hx' m hmi hmn]
+    conv_lhs => rw [this]
+    rw [leap_add_fn, leap_add_fn, add_assoc]
+  have hfin : ∀ u : ZMod q × ZMod q, (-u.1, -2 * u.2) = 0 → u = 0 := by
+    intro u hu
+    have h1 := congrArg Prod.fst hu; have h2 := congrArg Prod.snd hu
+    simp only [Prod.fst_zero, Prod.snd_zero, neg_eq_zero] at h1 h2
+    exact Prod.ext h1 (hcancel _ h2)
+  constructor
+  · refine exists_dec_of_inj _ (fun x => (leap ⇑(waveHom d L q 1))^[3] x i) (fun x => x n) fun x x' hx hx' ho => ?_
+    have hs := congrFun (hsplit x x' hx hx') i
+    simp only [Pi.add_apply] at hs
+    rw [tor_contrib_same d L q hL h2d, tor_contrib_nbr d L q hL h2d n i (k, true)
+      (by rw [hn0, add_sub_cancel_left, hdt]), ho, add_zero] at hs
+    have := hfin _ (left_eq_add.1 hs)
+    exact (sub_eq_zero.1 this).symm.symm
+  · have hai : n + Pi.single k 1 ≠ i := by
+      intro h; have := congrFun h k
+      simp only [hn0, Pi.add_apply, Pi.single_eq_same, add_assoc] at this
+      rw [add_eq_left, one_add_one_eq_two] at this
+      exact small_cast_ne L 2 two_pos (by omega) (by exact_mod_cast this)
+    refine exists_dec_of_inj _ (fun x (m : {m // m ≠ i}) => (leap ⇑(waveHom d L q 1))^[3] x m) (fun x => x n)
+      fun x x' hx hx' ho => ?_
+    have hon := congrFun ho ⟨n, hni⟩
+    have hoa := congrFun ho ⟨n + Pi.single k 1, hai⟩
+    simp only at hon hoa
+    have hs := congrFun (hsplit x x' hx hx') n
+    simp only [Pi.add_apply] at hs
+    rw [tor_contrib_nbr d L q hL h2d i n (k, false)
+      (by rw [hn0, sub_add_cancel_left, hdf]), tor_contrib_same d L q hL h2d, hon, add_zero] at hs
+    have hi0 : x i - x' i = 0 :=
+      hfin _ (left_eq_add.1 hs)
+    have hs2 := congrFun (hsplit x x' hx hx') (n + Pi.single k 1)
+    simp only [Pi.add_apply] at hs2
+    rw [hi0, Pi.single_zero, hz, tor_contrib_nbr d L q hL h2d n (n + Pi.single k 1) (k, false)
+      (by rw [sub_add_cancel_left, hdf]), hoa] at hs2
+    simp only [Pi.zero_apply, add_zero] at hs2
+    exact sub_eq_zero.1 (hfin _ (left_eq_add.1 hs2))
+
+/-! ### Controls and countercontrols (proved before freeze) -/
+
+open OIBridge.SubstratumInterfaceAudit (waveF dir)
+
+/-- C-idx: the indexing of `U_n` against the paper's `U_1 = A`, `U_2 = A² − 1`, `U_3 = A³ − 2A`. -/
+theorem control_cheb_index {K : Type*} [Ring K] (a : K) :
+    aeval a (S ℤ (-1)) = 0 ∧ aeval a (S ℤ 0) = 1 ∧ aeval a (S ℤ 1) = a ∧
+      aeval a (S ℤ 2) = a ^ 2 - 1 ∧ aeval a (S ℤ 3) = a ^ 3 - 2 * a := by
+  have h3 : S ℤ 3 = Polynomial.X ^ 3 - 2 * Polynomial.X := by
+    have := Polynomial.Chebyshev.S_add_two ℤ 1
+    norm_num at this
+    rw [this, Polynomial.Chebyshev.S_two]; ring
+  refine ⟨by simp, by simp, by simp, by simp [Polynomial.Chebyshev.S_two], ?_⟩
+  simp [h3, map_ofNat]
+
+/-- The ring update in `ZMod L` coordinates (`d = 1`, `α = 1`). -/
+def ringStep (L q : ℕ) (y : ZMod L → ZMod q × ZMod q) : ZMod L → ZMod q × ZMod q :=
+  fun n => ((y n).2, (y (n + 1)).2 + (y (n - 1)).2 - (y n).1)
+
+/-- The ring rule (`d = 1`) as the sum of the two neighbours. -/
+theorem waveHom_one_apply (L q : ℕ) (c : (Fin 1 → ZMod L) → ZMod q) (i : Fin 1 → ZMod L) :
+    waveHom 1 L q 1 c i = c (fun _ => i 0 + 1) + c (fun _ => i 0 - 1) := by
+  show waveF 1 L q 1 c i = _
+  simp only [waveF, one_mul, Fintype.sum_prod_type, Fin.sum_univ_one, Fintype.sum_bool, dir]
+  simp only [if_true, Bool.false_eq_true, if_false]
+  congr 2 <;> funext k <;> fin_cases k <;> simp [sub_eq_add_neg]
+
+/-- The ring update read in `ZMod L` coordinates. -/
+theorem iterate_leap_wave_one (L q : ℕ) (t : ℕ) (x : (Fin 1 → ZMod L) → ZMod q × ZMod q)
+    (i : Fin 1 → ZMod L) :
+    (leap ⇑(waveHom 1 L q 1))^[t] x i = (ringStep L q)^[t] (fun n => x (fun _ => n)) (i 0) := by
+  induction t generalizing x with
+  | zero =>
+    have : (fun _ : Fin 1 => i 0) = i := funext fun k => by fin_cases k; rfl
+    simp [this]
+  | succ t ih =>
+    have hs : (fun n => leap ⇑(waveHom 1 L q 1) x (fun _ => n)) =
+        ringStep L q (fun n => x (fun _ => n)) := by
+      funext n
+      rw [OIBridge.SecondOrderCircuit.leap_apply, waveHom_one_apply]
+      rfl
+    rw [Function.iterate_succ_apply, ih, Function.iterate_succ_apply, hs]
+
+/-- K-inst: the half-turn at `L = 4`, `q = 3`, on every single-site configuration. -/
+theorem control_half_turn_L4_q3 (j : ZMod 4) (a b : ZMod 3) :
+    (leap ⇑(waveHom 1 4 3 1))^[6] (fun i => if i 0 = j then (a, b) else 0) =
+      fun i => if i 0 + 2 = j then (a, b) else 0 := by
+  funext i
+  rw [iterate_leap_wave_one]
+  generalize i 0 = n
+  revert n j a b
+  decide
+
+/-- CC-even: the half-turn fails at `q = 2` (`L = 4`), from an explicit witness. -/
+theorem countercontrol_half_turn_q2 :
+    ¬ ∀ (x : (Fin 1 → ZMod 4) → ZMod 2 × ZMod 2) (i : Fin 1 → ZMod 4),
+      (leap ⇑(waveHom 1 4 2 1))^[4] x i = x (i + fun _ => 2) := by
+  intro h
+  have h1 := h (fun i => if i 0 = 0 then (0, 1) else 0) 0
+  rw [iterate_leap_wave_one] at h1
+  revert h1
+  decide
+
+/-- CC-shift (mutation): `qL/2` steps are not the identity at `L = 4`, `q = 3`. -/
+theorem countercontrol_half_turn_shift :
+    ¬ ∀ (x : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3) (i : Fin 1 → ZMod 4),
+      (leap ⇑(waveHom 1 4 3 1))^[6] x i = x i := by
+  intro h
+  have h1 := h (fun i => if i 0 = 0 then (0, 1) else 0) 0
+  rw [iterate_leap_wave_one] at h1
+  revert h1
+  decide
+
+/-- CC-copy (mutation of fidelity): at `L = 4`, `q = 3`, with nothing fixed, the sites other
+than `0` at `t = 7` do not determine `c_2`. -/
+theorem countercontrol_copy_unfixed :
+    ∃ x x' : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3, (x 2).2 ≠ (x' 2).2 ∧
+      ∀ k, k ≠ 0 → (leap ⇑(waveHom 1 4 3 1))^[7] x k = (leap ⇑(waveHom 1 4 3 1))^[7] x' k := by
+  refine ⟨fun i => if i 0 = 0 then (2, 0) else if i 0 = 1 then (1, 1) else
+      if i 0 = 2 then (1, 2) else (0, 2),
+    fun i => if i 0 = 0 then (2, 0) else if i 0 = 1 then (0, 1) else
+      if i 0 = 2 then (2, 1) else (2, 2), by decide, fun k hk => ?_⟩
+  have hk' : k 0 ≠ 0 := fun h0 => hk (funext fun m => by fin_cases m; exact h0)
+  rw [iterate_leap_wave_one, iterate_leap_wave_one]
+  generalize k 0 = n at hk'
+  revert n
+  decide
+
+/-- CC-window: at `L = 4`, `q = 3`, with every site other than `0` and `2` at `0`, the holder `0`
+at `t = 8 = qL/2 + L/2` does not determine the pair at `2`: the bound `s < L/2` is used. -/
+theorem countercontrol_window_bound :
+    ∃ x x' : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3,
+      (∀ m, m ≠ 0 → m ≠ 2 → x m = 0 ∧ x' m = 0) ∧ x 2 ≠ x' 2 ∧
+        (leap ⇑(waveHom 1 4 3 1))^[8] x 0 = (leap ⇑(waveHom 1 4 3 1))^[8] x' 0 := by
+  refine ⟨fun i => if i 0 = 2 then (0, 2) else 0, fun i => if i 0 = 0 then (0, 1) else 0,
+    fun m h0 h2 => ?_, by decide, ?_⟩
+  · have a0 : m 0 ≠ 0 := fun h => h0 (funext fun k => by fin_cases k; exact h)
+    have a2 : m 0 ≠ 2 := fun h => h2 (funext fun k => by fin_cases k; exact h)
+    simp [a0, a2]
+  · rw [iterate_leap_wave_one, iterate_leap_wave_one]
+    decide
+
+/-- CC-odd: at `q = 3`, `L = 4`, the current slot of site `0` is prepared at `t = 5`, so
+`Even q` is used by `wave_noslice_even`. -/
+theorem countercontrol_noslice_odd :
+    (curR ({0} : Finset (Fin 1 → ZMod 4)) (Q := ZMod 3)).comp
+      (linB (splitDyn (waveHom 1 4 3 1) {0} ∅ (Finset.disjoint_empty_right _)) 5) = 0 := by
+  refine (lin_prep_proj_native (waveHom 1 4 3 1) {0} 5 0 (curR _)).1 ⟨0, fun x hx => ?_⟩
+  have hx' : x = fun i => if i 0 = 0 then x 0 else 0 := by
+    funext i
+    by_cases h : i 0 = 0
+    · have : i = 0 := funext fun m => by fin_cases m; exact h
+      simp [this]
+    · have hi : i ∉ ({0} : Finset (Fin 1 → ZMod 4)) := by
+        simp only [Finset.mem_singleton]
+        exact fun h' => h (by rw [h']; rfl)
+      rw [if_neg h, hx i hi]
+      rfl
+  funext k
+  obtain ⟨k, hk⟩ := k
+  rw [Finset.mem_singleton] at hk
+  subst hk
+  change ((leap ⇑(waveHom 1 4 3 1))^[5] x 0).2 = 0
+  rw [hx', iterate_leap_wave_one]
+  generalize x 0 = v
+  obtain ⟨a, b⟩ := v
+  revert a b
+  decide
+
+/-- The torus update for `d = 2` in `ZMod L × ZMod L` coordinates. -/
+def torusStep2 (L q : ℕ) (y : ZMod L × ZMod L → ZMod q × ZMod q) :
+    ZMod L × ZMod L → ZMod q × ZMod q :=
+  fun n => ((y n).2, (y (n.1 + 1, n.2)).2 + (y (n.1 - 1, n.2)).2 + (y (n.1, n.2 + 1)).2 +
+    (y (n.1, n.2 - 1)).2 - (y n).1)
+
+/-- A site of the `d = 2` torus from its two coordinates. -/
+def pt2 {L : ℕ} (n : ZMod L × ZMod L) : Fin 2 → ZMod L := fun k => if k = 0 then n.1 else n.2
+
+theorem pt2_eta {L : ℕ} (i : Fin 2 → ZMod L) : pt2 (i 0, i 1) = i :=
+  funext fun k => by fin_cases k <;> rfl
+
+/-- The rule for `d = 2` as the sum of the four axis neighbours. -/
+theorem waveHom_two_apply (L q : ℕ) (c : (Fin 2 → ZMod L) → ZMod q) (i : Fin 2 → ZMod L) :
+    waveHom 2 L q 1 c i = c (pt2 (i 0 + 1, i 1)) + c (pt2 (i 0 - 1, i 1)) +
+      c (pt2 (i 0, i 1 + 1)) + c (pt2 (i 0, i 1 - 1)) := by
+  show waveF 2 L q 1 c i = _
+  simp only [waveF, one_mul, Fintype.sum_prod_type, Fin.sum_univ_two, Fintype.sum_bool, dir]
+  simp only [if_true, Bool.false_eq_true, if_false]
+  have h1 : i + Pi.single 0 1 = pt2 (i 0 + 1, i 1) := by
+    funext k; fin_cases k <;> simp [pt2]
+  have h2 : i + -Pi.single 0 1 = pt2 (i 0 - 1, i 1) := by
+    funext k; fin_cases k <;> simp [pt2, sub_eq_add_neg]
+  have h3 : i + Pi.single 1 1 = pt2 (i 0, i 1 + 1) := by
+    funext k; fin_cases k <;> simp [pt2]
+  have h4 : i + -Pi.single 1 1 = pt2 (i 0, i 1 - 1) := by
+    funext k; fin_cases k <;> simp [pt2, sub_eq_add_neg]
+  rw [h1, h2, h3, h4]
+  abel
+
+/-- The `d = 2` update read in `ZMod L × ZMod L` coordinates. -/
+theorem iterate_leap_wave_two (L q : ℕ) (t : ℕ) (x : (Fin 2 → ZMod L) → ZMod q × ZMod q)
+    (i : Fin 2 → ZMod L) :
+    (leap ⇑(waveHom 2 L q 1))^[t] x i = (torusStep2 L q)^[t] (fun n => x (pt2 n)) (i 0, i 1) := by
+  induction t generalizing x with
+  | zero => simp [pt2_eta]
+  | succ t ih =>
+    have hs : (fun n => leap ⇑(waveHom 2 L q 1) x (pt2 n)) =
+        torusStep2 L q (fun n => x (pt2 n)) := by
+      funext n
+      rw [OIBridge.SecondOrderCircuit.leap_apply, waveHom_two_apply]
+      rfl
+    rw [Function.iterate_succ_apply, ih, Function.iterate_succ_apply, hs]
+
+/-- CC-div: at `(d, q, L) = (2, 5, 5)`, where `5 ∤ 3`, the holder's pair at `t = 3` depends on
+its own initial pair. -/
+theorem countercontrol_torus_div :
+    ∃ x x' : (Fin 2 → ZMod 5) → ZMod 5 × ZMod 5, (∀ m, m ≠ 0 → x m = 0 ∧ x' m = 0) ∧
+      (leap ⇑(waveHom 2 5 5 1))^[3] x 0 ≠ (leap ⇑(waveHom 2 5 5 1))^[3] x' 0 := by
+  refine ⟨fun m => if m = 0 then (0, 1) else 0, 0, fun m hm => ⟨by simp [hm], rfl⟩, ?_⟩
+  rw [iterate_leap_wave_two, iterate_leap_wave_two]
+  have h0 : ∀ n : ZMod 5 × ZMod 5, (pt2 n = 0) ↔ n = 0 := by
+    intro n
+    constructor
+    · intro h
+      have h1 := congrFun h 0
+      have h2 := congrFun h 1
+      simp [pt2] at h1 h2
+      exact Prod.ext h1 h2
+    · rintro rfl
+      funext k; fin_cases k <;> rfl
+  simp only [h0]
+  decide
+
+/-- C-fid-even (fidelity check, not a control): the `q = 2` instance of `wave_noslice_even` has
+the type of `wave_noslice`. -/
+theorem control_noslice_even_two (d L : ℕ) [NeZero L] (R : Finset (Fin d → ZMod L))
+    (hR : R.Nonempty) (t : ℕ) :
+    (curR R (Q := ZMod 2)).comp
+      (linB (splitDyn (waveHom d L 2 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0 :=
+  wave_noslice_even d L 2 even_two R hR t
+
+end R3
+
 end ObsFound
 
 #print axioms ObsFound.rec_char
@@ -2519,3 +4075,36 @@ end ObsFound
 #print axioms ObsFound.wave_site_return
 #print axioms ObsFound.wave_noslice
 #print axioms ObsFound.wave_site_free_no_record
+#print axioms ObsFound.leap_cheb
+#print axioms ObsFound.slice_prep_iff_cheb
+#print axioms ObsFound.region_prep_iff_cheb
+#print axioms ObsFound.cheb_add_inv
+#print axioms ObsFound.ring_half_turn
+#print axioms ObsFound.ring_region_prep
+#print axioms ObsFound.ring_site_prep
+#print axioms ObsFound.wave_noslice_even
+#print axioms ObsFound.ring_slice_iff
+#print axioms ObsFound.ring_half_turn_swap
+#print axioms ObsFound.ring_copy_cur
+#print axioms ObsFound.ring_copy_cur_only
+#print axioms ObsFound.ring_window_fwd
+#print axioms ObsFound.ring_window_bwd
+#print axioms ObsFound.ring_memory_reuse
+#print axioms ObsFound.torus_copy_three
+#print axioms ObsFound.control_cheb_index
+#print axioms ObsFound.ringStep
+#print axioms ObsFound.waveHom_one_apply
+#print axioms ObsFound.iterate_leap_wave_one
+#print axioms ObsFound.control_half_turn_L4_q3
+#print axioms ObsFound.countercontrol_half_turn_q2
+#print axioms ObsFound.countercontrol_half_turn_shift
+#print axioms ObsFound.countercontrol_copy_unfixed
+#print axioms ObsFound.countercontrol_window_bound
+#print axioms ObsFound.countercontrol_noslice_odd
+#print axioms ObsFound.torusStep2
+#print axioms ObsFound.pt2
+#print axioms ObsFound.pt2_eta
+#print axioms ObsFound.waveHom_two_apply
+#print axioms ObsFound.iterate_leap_wave_two
+#print axioms ObsFound.countercontrol_torus_div
+#print axioms ObsFound.control_noslice_even_two
