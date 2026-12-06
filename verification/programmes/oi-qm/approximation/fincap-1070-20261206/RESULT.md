@@ -23,7 +23,7 @@
 ## 1. Labels
 
 Decision rule of `PLAN.md` §5. Every statement below is stated in the file exactly as registered.
-Controls were labelled first; each target's verdict is printed over its green controls.
+All controls are PROVED in the final file (K-AX); each target's verdict is printed over them.
 
 | Item | Role | Lean name | Label |
 | --- | --- | --- | --- |
@@ -38,9 +38,10 @@ Controls were labelled first; each target's verdict is printed over its green co
 | T-A1c | T | `seedOrbit_infinite` | PROVED |
 
 No statement is OPEN or REFUTED, and no amendment was made. Output class: CONFIRMING, fixed in
-advance by §5. T-A1, T-A1core and T-A1c are the kernel form of classical non-polyhedrality of the
-ball, and of S2 row I-12 of the AOP-INTERFACE-2 record for `maxConeOf`; they do not formalize that
-record's S1(c) equivalence.
+advance by §5. T-A1core, T-A1 and `avail_infinite_of_cone_eq` are the kernel form of classical
+non-polyhedrality of the ball, and of S2 row I-12 of the AOP-INTERFACE-2 record for `maxConeOf`;
+they do not formalize that record's S1(c) equivalence. The V4 forms of T-A1c,
+`avail_infinite_of_V4` and `seedOrbit_infinite`, rest only on the infinitude of `sharpFamily d`.
 
 ## 2. Axioms
 
@@ -77,8 +78,9 @@ Controls:
 - **C-A1.** At `d = 1` the two sharp effects `sharpEff (fun _ => 1)` and `sharpEff (fun _ => -1)`
   give the ball's product-test cone, and two half-spaces cut out `eball 1`. The hypothesis
   `2 ≤ d` of T-A1 and T-A1core cannot be dropped.
-- **C-A2.** The infinite sharp family, and the countable seed orbit of the identity and the
-  reflections orthogonal to rational vectors at `d = 3`, attain the cone equality.
+- **C-A2.** The infinite sharp family, and the countable seed orbit of the axis test
+  `sharpEff (axisVec _)` under `ratRefl 3` (the identity and the reflections orthogonal to
+  rational vectors) at `d = 3`, attain the cone equality.
 - **C-A3.** At every `d ≥ 2` the hypotheses of `avail_infinite_of_V4` hold together, with
   `EffectsOn (eball d) avail` as well, witnessed by `fullAut d`, `sharpEff (axisVec _)` and
   `sharpUnitFamily d`. T-A1c is not vacuous.
@@ -91,8 +93,9 @@ is negative leaves `a` negative while staying in the ball. This injects the unit
 infinite for `d ≥ 2`, into the finite family. T-A1 restricts to the slice `x ↦ prodState x 0`,
 which lies in `maxConeOf A` exactly when `0 ≤ f 0 * e x` for all `e, f ∈ A` and in
 `maxCone (eball d)` exactly when `x ∈ eball d`, the forward direction tested by the unit effect
-and `sharpEff (-x / ‖x‖)`. T-A1c's V4 forms use only `sharpFamily_subset_avail` and the
-injectivity of `sharpEff`.
+and `sharpEff (-x / ‖x‖)`. T-A1c's V4 forms use only `sharpFamily_subset_avail` (for
+`avail_infinite_of_V4`) or `sharpFamily_subset_seedOrbit` (for `seedOrbit_infinite`), the
+infinitude of the unit sphere (`usphere_infinite`) and the injectivity of `sharpEff`.
 
 Not established: any statement about the physical availability of tests to an embedded observer,
 any derivation of V4′, and any approximate form of K1.
