@@ -1,0 +1,251 @@
+import OIBridge.DiscreteCompletion
+
+/-!
+# FINCAP-1 (#1500, #1037): carriers that are unions of finite pieces
+
+The statements are those registered in §3.2 of this directory's `PLAN.md`. The benchmark
+definitions and lemmas below are copied, with their proofs and under their names, from
+`../finprec-lean-1216-20261206/FinPrecHorizon.lean` at
+`e91285aafa24ddecfa2e4f5f12196f55fd9e5fde`; each copy cites its source line.
+-/
+
+namespace OIBridge.FinCapOrbit
+
+open OIBridge.StateMixingCoupling OIBridge.DiscreteCompletion
+
+/-! ### Copied from FINPREC -/
+
+/-- The quantum benchmark (FinPrecHorizon.lean:21). -/
+noncomputable def gateLaw (θ : ℝ) (k : ℕ) : ℝ := ‖((rot θ) ^ k) 0 0‖ ^ 2
+
+/-- FinPrecHorizon.lean:29. -/
+theorem gateLaw_eq (θ : ℝ) (k : ℕ) : gateLaw θ k = Real.cos (k * θ) ^ 2 := by
+  unfold gateLaw
+  rw [rot_pow]
+  simp only [rot, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.empty_val', Matrix.cons_val_fin_one]
+  rw [Complex.norm_real, Real.norm_eq_abs, sq_abs]
+
+/-- FinPrecHorizon.lean:36. -/
+theorem gateLaw_eq_half (θ : ℝ) (k : ℕ) :
+    gateLaw θ k = 1 / 2 + Real.cos (2 * (k * θ)) / 2 := by
+  rw [gateLaw_eq, Real.cos_sq]
+
+/-- FinPrecHorizon.lean:62. -/
+theorem exists_pos_return {β : ℝ} (hβ : Irrational (β / Real.pi)) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (n : ℕ) (m : ℤ), 0 < n ∧ 0 < |(n : ℝ) * β + m * (2 * Real.pi)| ∧
+      |(n : ℝ) * β + m * (2 * Real.pi)| < δ := by
+  set δ' := min δ Real.pi with hδ'
+  have hδ'pos : 0 < δ' := lt_min hδ Real.pi_pos
+  obtain ⟨k, m, hkm⟩ := dense_angles hβ (δ' / 2) (δ' / 2) (by positivity)
+  set v := (k : ℝ) * β + m * (2 * Real.pi) with hv
+  have hv0 : 0 < v := by
+    have := (abs_lt.mp hkm).1; linarith
+  have hv1 : v < δ' := by
+    have := (abs_lt.mp hkm).2; linarith
+  have hk : k ≠ 0 := by
+    rintro rfl
+    have hv' : v = m * (2 * Real.pi) := by rw [hv]; simp
+    rw [hv'] at hv0 hv1
+    have hpi := Real.pi_pos
+    have hm : (0 : ℝ) < m := by
+      by_contra h; push Not at h; nlinarith
+    have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast (Int.cast_pos.mp hm)
+    have : δ' ≤ Real.pi := min_le_right _ _
+    nlinarith
+  rcases lt_or_gt_of_ne hk with hneg | hpos
+  · refine ⟨(-k).toNat, -m, by omega, ?_, ?_⟩
+    · have : ((-k).toNat : ℝ) = -(k : ℝ) := by
+        rw [show (((-k).toNat : ℕ) : ℝ) = (((-k).toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg (by omega)]; push_cast; ring
+      rw [this]; push_cast
+      rw [show -(k : ℝ) * β + -(m : ℝ) * (2 * Real.pi) = -v by rw [hv]; ring, abs_neg]
+      exact abs_pos.mpr hv0.ne'
+    · have : ((-k).toNat : ℝ) = -(k : ℝ) := by
+        rw [show (((-k).toNat : ℕ) : ℝ) = (((-k).toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg (by omega)]; push_cast; ring
+      rw [this]; push_cast
+      rw [show -(k : ℝ) * β + -(m : ℝ) * (2 * Real.pi) = -v by rw [hv]; ring, abs_neg,
+        abs_of_pos hv0]
+      exact lt_of_lt_of_le hv1 (min_le_left _ _)
+  · refine ⟨k.toNat, m, by omega, ?_, ?_⟩
+    · have : (k.toNat : ℝ) = (k : ℝ) := by
+        rw [show ((k.toNat : ℕ) : ℝ) = ((k.toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg (by omega)]
+      rw [this, ← hv]; exact abs_pos.mpr hv0.ne'
+    · have : (k.toNat : ℝ) = (k : ℝ) := by
+        rw [show ((k.toNat : ℕ) : ℝ) = ((k.toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg (by omega)]
+      rw [this, ← hv, abs_of_pos hv0]
+      exact lt_of_lt_of_le hv1 (min_le_left _ _)
+
+/-- FinPrecHorizon.lean:111. -/
+theorem exists_nat_step {v T : ℝ} (hv : 0 < v) (hT : 0 ≤ T) :
+    ∃ ℓ : ℕ, |(ℓ : ℝ) * v - T| < v := by
+  refine ⟨⌊T / v⌋₊, ?_⟩
+  have h1 : (⌊T / v⌋₊ : ℝ) ≤ T / v := Nat.floor_le (div_nonneg hT hv.le)
+  have h2 : T / v < ⌊T / v⌋₊ + 1 := Nat.lt_floor_add_one _
+  have a : (⌊T / v⌋₊ : ℝ) * v ≤ T := by rwa [le_div_iff₀ hv] at h1
+  have b : T < ((⌊T / v⌋₊ : ℝ) + 1) * v := by rwa [div_lt_iff₀ hv] at h2
+  rw [abs_lt]; constructor <;> nlinarith
+
+/-- FinPrecHorizon.lean:121. -/
+theorem step_pos {v : ℝ} (hv : 0 < v) (t : ℝ) :
+    ∃ (ℓ : ℕ) (M : ℤ), |(ℓ : ℝ) * v + M * (2 * Real.pi) - t| < v := by
+  have hpi := Real.pi_pos
+  have hT : 0 ≤ t - ⌊t / (2 * Real.pi)⌋ * (2 * Real.pi) := by
+    have := Int.floor_le (t / (2 * Real.pi))
+    rw [le_div_iff₀ (by positivity)] at this; linarith
+  obtain ⟨ℓ, hℓ⟩ := exists_nat_step hv hT
+  refine ⟨ℓ, ⌊t / (2 * Real.pi)⌋, ?_⟩
+  have : (ℓ : ℝ) * v + (⌊t / (2 * Real.pi)⌋ : ℝ) * (2 * Real.pi) - t
+      = (ℓ : ℝ) * v - (t - ⌊t / (2 * Real.pi)⌋ * (2 * Real.pi)) := by ring
+  rw [this]; exact hℓ
+
+
+/-- FinPrecHorizon.lean:135. -/
+theorem forward_dense {β : ℝ} (hβ : Irrational (β / Real.pi)) (t : ℝ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (j : ℕ) (m : ℤ), |(j : ℝ) * β + m * (2 * Real.pi) - t| < δ := by
+  obtain ⟨n, m₀, hn, hv0, hvδ⟩ := exists_pos_return hβ hδ
+  set v := (n : ℝ) * β + m₀ * (2 * Real.pi) with hv
+  rcases lt_or_gt_of_ne (abs_pos.mp hv0) with hneg | hpos
+  · obtain ⟨ℓ, M, hℓ⟩ := step_pos (neg_pos.mpr hneg) (-t)
+    refine ⟨ℓ * n, ℓ * m₀ - M, ?_⟩
+    rw [abs_of_neg hneg] at hvδ
+    have : (((ℓ * n : ℕ) : ℝ) * β + ((ℓ * m₀ - M : ℤ) : ℝ) * (2 * Real.pi) - t)
+        = -((ℓ : ℝ) * (-v) + M * (2 * Real.pi) - -t) := by
+      rw [hv]; push_cast; ring
+    rw [this, abs_neg]; linarith
+  · obtain ⟨ℓ, M, hℓ⟩ := step_pos hpos t
+    refine ⟨ℓ * n, ℓ * m₀ + M, ?_⟩
+    rw [abs_of_pos hpos] at hvδ
+    have : (((ℓ * n : ℕ) : ℝ) * β + ((ℓ * m₀ + M : ℤ) : ℝ) * (2 * Real.pi) - t)
+        = (ℓ : ℝ) * v + M * (2 * Real.pi) - t := by
+      rw [hv]; push_cast; ring
+    rw [this]; linarith
+
+/-! ### T1a: the horizon-uniform gap -/
+
+/-- FinPrecHorizon.lean:158. -/
+theorem benchmark_near {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {P : ℕ} (hP : 0 < P) (k₀ : ℕ)
+    (t : ℝ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ j : ℕ, |Real.cos (2 * (((k₀ + P * j : ℕ) : ℝ) * θ)) - Real.cos t| < δ := by
+  have hβ : Irrational ((2 * P * θ) / Real.pi) := by
+    have h := hθ.natCast_mul (m := 2 * P) (by omega)
+    rw [show ((2 * P : ℕ) : ℝ) * (θ / Real.pi) = (2 * P * θ) / Real.pi by push_cast; ring] at h
+    exact h
+  obtain ⟨j, m, hjm⟩ := forward_dense hβ (t - 2 * (k₀ * θ)) hδ
+  refine ⟨j, ?_⟩
+  have hcos : Real.cos (2 * (((k₀ + P * j : ℕ) : ℝ) * θ))
+      = Real.cos ((j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) + 2 * (k₀ * θ)) := by
+    rw [show (j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) + 2 * (k₀ * θ)
+        = 2 * (((k₀ + P * j : ℕ) : ℝ) * θ) + m * (2 * Real.pi) by push_cast; ring,
+      Real.cos_add_int_mul_two_pi]
+  rw [hcos]
+  refine lt_of_le_of_lt (Real.abs_cos_sub_cos_le _ _) ?_
+  have : (j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) + 2 * (k₀ * θ) - t
+      = (j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) - (t - 2 * (k₀ * θ)) := by ring
+  rw [this]; exact hjm
+
+
+/-! ### Definitions (§3.2) -/
+
+noncomputable def realizedLawT {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ) (k : ℕ) : ℝ :=
+  ∑' c, μ c * ξ ((g ^ k) c)
+def FiniteOrbit {C : Type*} (g : Equiv.Perm C) (c : C) : Prop := ∃ l : ℕ, 0 < l ∧ (g ^ l) c = c
+
+/-! ### Registered statements (§3.2) -/
+
+-- T-B1 (T, main): uniform ε-tracking of an irrational gate puts weight ≥ 1 - 2ε on infinite
+-- orbits. Sharp: C-B4 attains equality. Vacuous for ε ≥ 1/2.
+theorem aperiodic_mass_bound {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    (hμ : ∀ c, 0 ≤ μ c) (hs : Summable μ) (hμ1 : ∑' c, μ c = 1)
+    (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ}
+    (h : ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε) :
+    1 - 2 * ε ≤ ∑' c, {c | ¬ FiniteOrbit g c}.indicator μ c := by
+  sorry
+
+-- T-B1c (T, corollary): carriers whose weight lies on finite orbits, of any cardinality, fail at
+-- every ε < 1/2. The threshold is sharp: the fair coin (C-B4 at m = 0) has error 1/2.
+theorem locallyFinite_no_uniform {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    (hμ : ∀ c, 0 ≤ μ c) (hs : Summable μ) (hμ1 : ∑' c, μ c = 1)
+    (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) (hfin : ∀ c, 0 < μ c → FiniteOrbit g c)
+    {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ} (hε : ε < 1 / 2) :
+    ¬ ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε := by
+  sorry
+
+-- T-B2 (T, corollary for #1500): no exact or uniformly ε-close (ε < 1/2) model lives on a
+-- carrier covered by finite g-invariant pieces, nested or not. The hypotheses hinv and hcov are
+-- equivalent to every orbit being finite, so T-B2 is a two-line corollary of T-B1c.
+theorem no_invariant_tower {C : Type*} (g : Equiv.Perm C) (P : ℕ → Finset C)
+    (hinv : ∀ n, ∀ c ∈ P n, g c ∈ P n) (hcov : ∀ c, ∃ n, c ∈ P n) (μ ξ : C → ℝ)
+    (hμ : ∀ c, 0 ≤ μ c) (hs : Summable μ) (hμ1 : ∑' c, μ c = 1)
+    (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ}
+    (hε : ε < 1 / 2) : ¬ ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε := by
+  sorry
+
+-- T-B3 (T, optional): FINPREC's rate with a mass term. For badly approximable θ, if the
+-- finite-orbit points have periods ≤ L, tracking within ε to horizon K forces
+--   2c((1/4 - ε - m)(K + 1) - E) ≤ L²,   m the weight on infinite orbits,
+-- with E = 1/(2|sin θ|) + 1/(4|sin 2θ|) as in `carrier_lower_rate`.
+theorem lower_rate_mass {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    (hμ : ∀ c, 0 ≤ μ c) (hs : Summable μ) (hμ1 : ∑' c, μ c = 1)
+    (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) {θ c₀ ε : ℝ} (hc : 0 < c₀)
+    (hba : ∀ (p : ℤ) (q : ℕ), 0 < q → c₀ / (q : ℝ) ^ 2 ≤ |θ / Real.pi - p / q|)
+    (L K : ℕ) (hL : ∀ c, FiniteOrbit g c → ∃ l, 0 < l ∧ l ≤ L ∧ (g ^ l) c = c)
+    (h : ∀ k ≤ K, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε) :
+    2 * c₀ * ((1 / 4 - ε - ∑' c, {c | ¬ FiniteOrbit g c}.indicator μ c) * (K + 1)
+      - (1 / (2 * |Real.sin θ|) + 1 / (4 * |Real.sin (2 * θ)|))) ≤ (L : ℝ) ^ 2 := by
+  sorry
+
+-- C-B1 (CC): infinite orbits are needed. The counter on ℤ is exact, with all its weight on
+-- an infinite orbit.
+theorem counter_exactT (θ : ℝ) (k : ℕ) :
+    realizedLawT (Equiv.addRight (1 : ℤ)) (Pi.single 0 1) (fun n : ℤ => Real.cos (n * θ) ^ 2) k
+      = gateLaw θ k := by
+  sorry
+theorem counter_aperiodic : ∀ n : ℤ, ¬ FiniteOrbit (Equiv.addRight (1 : ℤ)) n := by
+  sorry
+
+-- C-B2 (CC): irrationality is needed. At θ = π/2 a two-state cycle is exact, and every orbit
+-- is finite.
+theorem rational_exactT : ∃ (g : Equiv.Perm (Fin 2)) (μ ξ : Fin 2 → ℝ), (∀ i, 0 ≤ μ i) ∧
+    ∑' i, μ i = 1 ∧ (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧ (∀ i, FiniteOrbit g i) ∧
+    ∀ k, realizedLawT g μ ξ k = gateLaw (Real.pi / 2) k := by
+  sorry
+
+-- C-B3 (C): on a finite carrier, realizedLawT is FINPREC's sum, and every orbit is finite.
+theorem realizedLawT_fintype {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ : C → ℝ) (k : ℕ) :
+    realizedLawT g μ ξ k = ∑ c, μ c * ξ ((g ^ k) c) := by
+  sorry
+theorem finiteOrbit_of_finite {C : Type*} [Finite C] (g : Equiv.Perm C) (c : C) : FiniteOrbit g c := by
+  sorry
+
+-- C-B4 (CC, sharpness of T-B1 and of T-B1c's threshold): the counter with weight m plus a
+-- fixed point with weight 1 - m and response 1/2. Its law is valid, its uniform error is exactly
+-- (1 - m)/2, attained at k = 0, and its weight on infinite orbits is m, so T-B1 holds with
+-- equality at ε = (1 - m)/2. At m = 0 it is FINPREC's fair coin (`coin_le_half`).
+def mixPerm : Equiv.Perm (Option ℤ) := Equiv.optionCongr (Equiv.addRight (1 : ℤ))
+noncomputable def mixLaw (m : ℝ) (c : Option ℤ) : ℝ := Option.elim c (1 - m) (Pi.single 0 m)
+noncomputable def mixResp (θ : ℝ) (c : Option ℤ) : ℝ :=
+  Option.elim c (1 / 2) (fun n : ℤ => Real.cos (n * θ) ^ 2)
+theorem mixture_sharp (θ : ℝ) {m : ℝ} (hm0 : 0 ≤ m) (hm1 : m ≤ 1) :
+    (∀ c, 0 ≤ mixLaw m c) ∧ Summable (mixLaw m) ∧ ∑' c, mixLaw m c = 1 ∧
+    (∀ c, 0 ≤ mixResp θ c ∧ mixResp θ c ≤ 1) ∧
+    (∀ k, |realizedLawT mixPerm (mixLaw m) (mixResp θ) k - gateLaw θ k| ≤ (1 - m) / 2) ∧
+    |realizedLawT mixPerm (mixLaw m) (mixResp θ) 0 - gateLaw θ 0| = (1 - m) / 2 ∧
+    ∑' c, {c | ¬ FiniteOrbit mixPerm c}.indicator (mixLaw m) c = m := by
+  sorry
+
+end OIBridge.FinCapOrbit
+
+#print axioms OIBridge.FinCapOrbit.aperiodic_mass_bound
+#print axioms OIBridge.FinCapOrbit.locallyFinite_no_uniform
+#print axioms OIBridge.FinCapOrbit.no_invariant_tower
+#print axioms OIBridge.FinCapOrbit.lower_rate_mass
+#print axioms OIBridge.FinCapOrbit.counter_exactT
+#print axioms OIBridge.FinCapOrbit.counter_aperiodic
+#print axioms OIBridge.FinCapOrbit.rational_exactT
+#print axioms OIBridge.FinCapOrbit.realizedLawT_fintype
+#print axioms OIBridge.FinCapOrbit.finiteOrbit_of_finite
+#print axioms OIBridge.FinCapOrbit.mixture_sharp
