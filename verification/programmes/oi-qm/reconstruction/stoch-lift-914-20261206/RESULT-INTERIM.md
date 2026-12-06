@@ -351,3 +351,5 @@ By (C1), v(s+mP) is the translate of v(s) by mw for s ≥ s₀ − 1 and m ≥ 0
 In either case a glider says nothing about failure on a set of positive Haar measure, so δ_O < δ under Haar measure is not addressed (§8.2, scope).
 
 The counts of the outcomes "trigger", "periodic" and "none within 300" are reported as computed. Any record-free depth reached is reported as a finite stage only.
+
+**Result of the registered run** (`calc/glider_search.py`, independent checker `calc/glider_check.py`, output `calc/glider_search_out.txt`; finite computation). All four controls and the checker's control passed. All 20000 seeds ran within the cap. Every seed had outcome "trigger" within 300 ticks; there were no "periodic", no candidate and no "none" outcomes. The largest record-free depth reached was ticks 0 … −18; this is a finite stage only. Verdict under the frozen rule: **not found**. This gives no conclusion and is not evidence for a positive answer. `SublatticePastTwoSided maj (fun j => ∀ i, Even (j i))` remains open.
