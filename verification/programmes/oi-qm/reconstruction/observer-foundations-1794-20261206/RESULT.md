@@ -48,7 +48,7 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-4 native, weaker notions: criterion | `lin_prep_proj`, `curR`, `lin_prep_proj_native`, `lin_prep_proj_wave` | PROVED |
 | OF-4 native, the `t = 1` reason and the slot identity | `lin_prep_native_one`, `leap_prev_succ` | PROVED |
 | OF-4 native, kernel instances of the weaker-notion scan | `wave_noslice_site_L3` (auxiliaries `siteBoth`, `siteBoth_period`, `siteBoth_ne`), `wave_func_prep_L4` | PROVED |
-| Native recording into a free holder (section 10) | signatures registered, not built; scan in section 10 | OPEN |
+| Native recording into a free holder and its controls `control_free_swap`, `control_free_otp` (section 10) | signatures registered, not built; scan in section 10 | OPEN |
 | Copy into a free or ready holder, additive criterion (section 10) | `linX`, `linY`, `lin_copy_free_holder`, `lin_copy_ready_holder`; auxiliaries `lin_split`, `rec_iff_comap`, `rec_iff_ker`, `const_sup_iff` | PROVED |
 | Copy controls (section 10) | `freeAdd`, `control_copy_swap`, `control_copy_cnot`, `control_copy_cnot_free` | PROVED |
 | Native and `waveRule` copy forms | not registered; scan in section 10 | OPEN |
@@ -266,6 +266,10 @@ questions of #866 or the readiness records.
 | `lin_prep_surjective`, `lin_prep_never` | CONFIRMING | Bijectivity counting; the dual of A-THEOREM-RESULT |
 | `lin_prep_native_one` | ELABORATING | Exposes that full-state preparation of a second-order update asks for two slices; a modest hidden-assumption exposure |
 | `lin_copy_free_holder`, `lin_copy_ready_holder` | ELABORATING | Standard linear fact: two observability criteria joined; it separates copy from transfer |
+| Copy controls `control_copy_swap`, `control_copy_cnot`, `control_copy_cnot_free` | CONFIRMING | Non-vacuity checks |
+| Free-holder scan: FREE YES on 371 of 613 | BORDERLINE | Includes transfer; superseded as capability evidence by the copy scan |
+| Copy scan: COPY-FREE YES on 353, never for a single-site holder | ELABORATING at grid scope, BORDERLINE as to generality | Shows that the native map realizes environment-ancilla copying; the readiness conclusion is classical reversible copying (Bennett) |
+| Nothing-ready no-copy argument | CONFIRMING | Paper argument; classical reversible copying needs a known-state ancilla |
 | Kernel instances `wave_noprep_site_L3`, `wave_noslice_site_L3`, `wave_func_prep_L4` | CONFIRMING | Kernel spot checks of the scan |
 | Scan: SLICE NO on 783 cases, FUNC YES on 711 | NEW at grid scope (exhaustive finite computation), BORDERLINE as to generality | Passes the productivity test: stronger than a restatement, and it constrains a capability (resetting a region's field values) while showing a weaker one (fixing parities). It is not a theorem, and its general form is OPEN |
 - OF-3 (`ready_copy_iff`, `copy_preserves_record`, `unready_reader_no_record`): CONFIRMING
@@ -1128,7 +1132,14 @@ and S is NO. Of 613 cases:
 | COPY-READY, target alone | 587 | 26 | 0 |
 
 - Every case with a single-site holder is COPY-FREE NO, for both notions. 246 cases are
-  COPY-READY YES and COPY-FREE NO.
+  COPY-READY YES and COPY-FREE NO. B2 covers COPY-FREE YES cases at `L = 5` and `L = 6` but no
+  target-alone YES case (the first is at `L = 7`); the target-alone YES counts rest on the rank
+  computation, cross-checked by the independent reviewer's definitional spot checks at `L = 7`
+  and `L = 8`. No designed control fires COPY-FREE. A positive control such as
+  `(v, (a, e)) ↦ (a + e, (a, v))` (an environment ancilla at 0 swapped in, then a controlled-not)
+  would fire COPY-FREE and COPY-FREE, target alone, at `t = 1`; it is not run here.
+- COPY-READY YES coincides with READY YES on every case (copy implies record, and both counts are
+  599). This is not structural: the swap is READY YES and COPY-READY NO.
 - COPY-FREE YES occurs only for holders of two or three sites with a nonempty environment, never
   at `t = 1`, with copied dimension 1 or 2 (1 for every target-alone case).
 - The five cases with an empty environment are COPY-FREE NO for both notions, including the two
@@ -1140,12 +1151,15 @@ Verdict over the grid (a statement about the kernel map `waveRule d L 2 1`; read
 about OI's substratum it is conditional on ledger items (xiii), (viii) and (x)): the native update
 copies a nonconstant function of the target into a free holder of two or three sites on some
 cases, always with a ready environment, and never into a free single-site holder; with no ready
-site (empty environment) it never copies into a free holder on the grid. By counting, a
-reversible map cannot copy a balanced function (every nonconstant linear `f` over `ZMod 2` is
-balanced) with nothing ready (paper argument), so the empty-environment result is the expected
-one and serves as a check, not a finding; it was not a preregistered control. On the grid,
-readiness for copying into a free holder is therefore supplied by the environment rather than the
-holder in the COPY-FREE YES cases; it is not removed. The general torus is not examined.
+site (empty environment) it never copies into a free holder on the grid. With nothing ready, no
+surjective map copies a nonconstant function (paper argument): if
+`dec(Φ(s).1) = f(a) = dec'(Φ(s).2)` for every initial state `s = (v, (a, e))`, surjectivity of
+`Φ = φ^t` gives `dec(h) = dec'(o)` for every holder state `h` and outside state `o`, so `dec`
+is constant and so is `f`. The empty-environment result is therefore the expected one and serves
+as a check, not a finding; it was not a preregistered control. Every case with a nonempty
+environment has that environment fixed by the decision rule, so the grid shows only that a fixed
+environment suffices in the COPY-FREE YES cases; that some site must be ready is the paper
+argument, not a grid result. The general torus is not examined.
 
 
 **Stage report: OF-3, OF-4 and the record-holder question.**
@@ -1167,12 +1181,14 @@ holder in the COPY-FREE YES cases; it is not removed. The general torus is not e
   cases; this notion includes transfer. COPY-FREE YES on 353, only for holders of two or three
   sites with a nonempty environment; COPY-READY YES on 599; every single-site holder and every
   empty-environment case is COPY-FREE NO. No rung verdict is recorded for this question.
-- Readiness reading: on the grid, copying into a free holder occurs only with a ready
-  environment, so readiness is supplied by the environment rather than the holder; it is moved,
-  not removed. This is a statement about the kernel map `waveRule d L 2 1` on the grid only, not a
-  theorem; read as a statement about OI's substratum it is conditional on ledger items (xiii),
-  (viii) and (x). That nothing-ready copying of a balanced function is impossible for a
-  reversible map is a paper counting argument, consistent with the empty-environment cases.
+- Readiness reading: with the holder free, some other site must be ready, since no surjective
+  map copies a nonconstant function with nothing ready (paper argument, section 10; not
+  kernel-checked). On the grid, where every nonempty environment is fixed, a fixed environment
+  suffices for copying into a free holder of two or three sites on 353 cases and never for a
+  single-site holder. Readiness is in this sense moved from the holder to the environment, not
+  removed; the "moved" part is a statement about the kernel map `waveRule d L 2 1` on the grid
+  only, and read as a statement about OI's substratum it is conditional on ledger items (xiii),
+  (viii) and (x).
 - OPEN: the general torus (the SLICE and copy results beyond the grid), OF-4.2 for general
   bijections, OF-4.3, OF-5 and OF-6 (other than LIN-REC). No result of this stage is physical
   measurement or preparation sourcing (section 4).
@@ -1188,8 +1204,9 @@ structural route in hand. The next native question (assessment, from the OF-3/OF
 can `waveRule` record a target function into a holder whose own initial state is free, with the
 environment ready? It decides whether the native update needs readiness at the holder itself, and
 its criterion is `lin_rec` with the holder's own block as an input beside the environment.
-It is registered in section 10, scanned on the grid there, and its additive copy criterion is
-proved; the stage report closes section 10.
+Section 10 answers it on the grid and closes with a stage report. A cheap remaining item is a
+kernel proof of the nothing-ready no-copy argument for any surjective map; the native and
+`waveRule` copy forms are not registered.
 
 ## 12. Provenance
 
