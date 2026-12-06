@@ -184,6 +184,7 @@ its place. Whether a supplied blank holder counts as an arranged recording mecha
 question on the criterion, not a result of this unit; the verdicts above are reported under the condition as posted. Condition (i) asks where the holder's readiness comes from, which is close to the formation question the criterion sets aside. If (i) were replaced by a supplied blank holder plus a copy condition (the rest of the configuration still determines f at s), the E3 arrangements β_c and η with c = 0 would meet every other computed condition; η with c = 1 would still fail on persistence; the E2 slot-level holder would still fail (copy fails); and the half-turn into a blank holder would fail (it is a swap). Two related facts bear on that decision: the recorded η already contains
 holders that the update prepares (sites -1 and 3), one of which passes literally for E2's target;
 and Q4 holders retain their record for several ticks, Q2 holders for one tick only around s.
+Section 11 rechecks (b) under the owner's answer to this question.
 
 ## 8. Open items
 
@@ -227,3 +228,88 @@ Python 3.13 with numpy 2.x. From this directory's `comp/`:
 | `census.py` | `30dea5cc969e34bdc8f1e72101276eb75796f660ce547036c500fb153e54e782` |
 | `census.out` | `54d50e620a450a445d5d7b35d3688913500c44596aa552c947039f45bfaabc06` |
 | `census_issues.json` | `b60e815c945066f704c462dab4ef29a3e5405c4a5a7afa47fc3bdbe91b0f94a5` |
+
+
+## 11. Recheck under the owner's reading of a prepared recording mechanism
+
+**Decision.** #914 comment 7464995693 (`amaybaum`, 2026-12-06), answer "Admit with copy condition
+(Recommended)": "A blank holder supplied by the arranged configuration counts as a prepared
+recording mechanism; condition (i) is replaced by a copy condition (the rest of the configuration
+still determines the recorded value). Items 6 and 12 are rechecked under it; no status changes
+without your decision."
+
+**Scope.** The condition evaluated here is a copy-based sufficient condition for measurement. By
+the owner's scope note (#914 comment 7465023033, `amaybaum`, 2026-12-06), copying is sufficient for
+measurement but not necessary, destructive measurements are legitimate, and repeated measurement
+and reusable apparatus are not required. The broader measurement-existence question (an
+identifiable record that persists until an accessible readback, with no requirement that the
+target survive) is not evaluated in this section and is left for a separately approved follow-on.
+A failure below is a failure of the copy-based condition only.
+
+**Formalization (b'),** fixed in the header of `comp/meas_copy.py` before the run. For holder
+coordinates R, target coordinates T, statistic f, record time s and, where the item's named use is
+two opportunities (R2), last time s2, (b') holds iff:
+
+- R and T are disjoint as coordinate sets, and every value of T occurs (unchanged);
+- *ready:* R's state is constant over the support at some time t with 0 ≤ t < s, either supplied
+  blank by the arrangement at time 0 (t = 0) or prepared by the update at 0 < t < s from an
+  unconstrained state;
+- R's state at s determines a nonconstant f of T's initial value (unchanged);
+- *copy:* at s, the state of the coordinates outside R determines the same f;
+- R's state determines f at every time from s to s2 (R2, unchanged).
+
+This replaces Q-CON condition (i) by *ready* and *copy* for every holder, supplied or prepared by
+the update. Clause (a), (c1)-(c3), readings R2-R4, the laws Π, the decoders and the decision rule
+are unchanged, and the arrangements are those of `comp/meas_exist.py`, imported unchanged. The
+readiness budget applies to readiness prepared by the update and is reported for those passes
+only.
+
+**Controls** (run first; all pass):
+
+| Control | Construction | Result |
+| --- | --- | --- |
+| C0 | the original battery of section 3, rerun unchanged (K-nocopy included) | all pass; output identical |
+| K-valid' | Q4, L = 12, P = 4, q = 3 | passes (holder prepared by the update at t = 1; copy holds) |
+| K-one-tick' | Q2, L = 10, q = 3 | fails (b') on persistence alone; passes with one opportunity |
+| K-wire' | half-turn at qL/2 into a holder supplied blank at time 0 (L = 6, q = 3; R = site 0, T = site 3, all else free) | fails (b') on copy alone: every other (b') condition and (c1)-(c3) hold (a swap, not a copy) |
+| K-wire | half-turn into an unconstrained holder; R = T at s = 0 | both fail (b') |
+| K-copy+ | SM §4.1.2's `copy_cur` into a holder supplied blank at time 0 (L = 6, q = 3; R = site 0, p_4 fixed, T = c_3, s = qL/2 + 1) | passes (b') and the criterion |
+
+K-wire' and K-copy+ use supplied blank holders that differ only in whether the record is a copy; the
+copy condition decides between them and is not implied by the other conditions.
+
+**Verdict lines** (from `comp/meas_copy.out`, generated from the check booleans over "controls:
+all pass"):
+
+- Items 6, 12 (E3, two opportunities, s = 2-4): β_c, c = 0 and c = 1, L = 9-11: passes existence
+  under (b'). η, c = 0, L = 9-11: passes existence under (b'). η, c = 1, L = 9-11: fails (b') on
+  persistence alone (record held at times 2, 3; copy holds at 2-4).
+- Items 4 (F part), 5, 25 (E2), L = 9-11, η and β_c: the declared holder (site 1) fails (b') (R meets
+  T; not ready; not a copy). The slot-level holder X_1, supplied at time 0, fails (b') on copy alone:
+  the request is moved, not copied.
+- Item 2: the half-turn and the window fail (b') (holder not ready; not a copy); `copy_cur` and
+  `memory_reuse`'s first record fail (b') on readiness alone (the holder is unconstrained at time 0
+  and not prepared by the update before s); `memory_reuse`'s reuse record passes existence
+  (L = 6, 8; q = 3, 5).
+- Item 1: all six Q-CON witnesses pass existence under (b') (copy holds; persistence not required,
+  R2).
+
+Diagnostics, not verdicts: under η the undeclared site -1 (prepared by the update at t = 1) and
+under β_c the undeclared site -1 (supplied at time 0) meet every (b') condition for E2's target at
+s = 2.
+
+**Layer.** Exhaustive exact finite computation at the stated sizes (exact linear algebra over Z/q
+with literal enumeration up to 200000 elements; full enumeration of the binary-ring supports). A
+pass holds for that arrangement, rule and size only, under the copy-based sufficient condition; it
+does not establish formation, typicality, Born statistics or quantum coverage.
+
+**Status.** No recorded status changes with this section; any change to items 6 and 12, or to
+another item, is made only by the owner's decision on it.
+
+**Recipe.** From `comp/`: `python3 meas_copy.py` writes `meas_copy.out` (about 15 s;
+deterministic; imports `meas_exist.py` and `zq.py`).
+
+| File | SHA-256 |
+| --- | --- |
+| `meas_copy.py` | `25580d3f9c3de63839931615327e7c136e18bc93f10bc080926297caa1853aa1` |
+| `meas_copy.out` | `41880d110651fe052318ff1bf4be54915e371234465e47f1f7296749cdb11279` |
