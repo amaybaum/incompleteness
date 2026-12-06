@@ -1,0 +1,16 @@
+PASS TABLES count 256, local 16, one-way 48
+PASS C1 every local table has |s| <= 2
+PASS L-a pointwise: |s(t)| <= 2 + 2*[t dependent] for all 256 tables
+PASS C4 some dependent table reaches |s| = 4
+PASS L-c pointwise: some one-way table reaches |s| = 4
+PASS C2/L-c each of the 8 PR boxes = uniform law on two one-way tables, NS, uniform marginals
+PASS TSI box is NS with CHSH 2 sqrt2
+PASS TSI PR weight (S-2)/2 equals sqrt2 - 1
+PASS TSI local part: law on 8 local tables with E = (1/2, 1/2, 1/2, -1/2), zero marginals, CHSH 2
+PASS L-b TSI box = (1-w) local + w PR exactly, as a law on tables with p_dep = sqrt2 - 1
+PASS L-b least budget: L-a gives p_dep >= (2 sqrt2 - 2)/2 = sqrt2 - 1 at TSI, attained above
+PASS RIG shared-sign mixture: NS, E00=E01=E10=1, E11 = 1-2p, CHSH = 2+2p = 2+2 p_dep (p = 1/4, sqrt2-1, 1)
+PASS CC1 dropping the dependence budget fails: not all tables satisfy |s| <= 2
+PASS CC2 a PR weight other than sqrt2 - 1 does not reproduce the TSI box
+PASS CC3 a single table whose second-wing outcome follows the remote setting is caught by is_ns as signalling
+RESULT ALL CONTROLS PASS
