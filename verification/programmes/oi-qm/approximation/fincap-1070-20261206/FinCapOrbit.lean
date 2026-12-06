@@ -147,6 +147,141 @@ theorem benchmark_near {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {P : ℕ} (h
       = (j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) - (t - 2 * (k₀ * θ)) := by ring
   rw [this]; exact hjm
 
+/-! ### Copied from FINPREC for the optional T-B3 -/
+
+section Circle
+
+open Complex
+
+/-- De Moivre on the real unit circle (FinPrecHorizon.lean:337). -/
+theorem circ_pow (x : ℝ) (k : ℕ) :
+    ((Real.cos x : ℂ) + Real.sin x * I) ^ k = Real.cos (k * x) + Real.sin (k * x) * I := by
+  rw [Complex.ofReal_cos, Complex.ofReal_sin, Complex.cos_add_sin_mul_I_pow,
+    Complex.ofReal_cos, Complex.ofReal_sin]
+  push_cast; ring_nf
+
+/-- The benchmark node `z = e^{2iθ}` (FinPrecHorizon.lean:344). -/
+noncomputable def zNode (θ : ℝ) : ℂ := (Real.cos (2 * θ) : ℂ) + Real.sin (2 * θ) * I
+
+end Circle
+
+/-- FinPrecHorizon.lean:950. -/
+theorem periodic_cos_sum (θ : ℝ) (s : ℕ → ℝ) (l N : ℕ) (hs : ∀ k, |s k| ≤ 1)
+    (hp : ∀ k, s (k + l) = s k) :
+    |∑ k ∈ Finset.range N, s k * Real.cos (k * (2 * θ))| * |Real.sin (l * θ)| ≤ l := by
+  set z : ℂ := zNode θ with hzdef
+  have hzpow : ∀ k : ℕ, z ^ k = (Real.cos (k * (2 * θ)) : ℂ) + Real.sin (k * (2 * θ)) * Complex.I := by
+    intro k; rw [hzdef, zNode, circ_pow]
+  set u : ℕ → ℂ := fun k => (s k : ℂ) * z ^ k with hudef
+  have hnormz : ∀ k : ℕ, ‖z ^ k‖ = 1 := by
+    intro k
+    have h2 : ‖z ^ k‖ ^ 2 = 1 := by
+      rw [Complex.sq_norm, hzpow, Complex.normSq_apply]
+      simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.ofReal_im,
+        Complex.I_re, Complex.I_im, Complex.add_im, Complex.mul_im]
+      nlinarith [Real.sin_sq_add_cos_sq (k * (2 * θ))]
+    have h0 := norm_nonneg (z ^ k)
+    nlinarith
+  have hu : ∀ k, ‖u k‖ ≤ 1 := by
+    intro k
+    simp only [hudef, norm_mul, hnormz, mul_one, Complex.norm_real, Real.norm_eq_abs]
+    exact hs k
+  have hre : (∑ k ∈ Finset.range N, u k).re
+      = ∑ k ∈ Finset.range N, s k * Real.cos (k * (2 * θ)) := by
+    rw [Complex.re_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    simp only [hudef, hzpow, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+      Complex.add_re, Complex.add_im, Complex.mul_im, Complex.I_re, Complex.I_im]
+    ring
+  have hshift : z ^ l * ∑ k ∈ Finset.range N, u k = ∑ k ∈ Finset.Ico l (N + l), u k := by
+    rw [Finset.sum_Ico_eq_sum_range, Nat.add_sub_cancel, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    simp only [hudef]
+    rw [show l + k = k + l from add_comm l k, hp k, pow_add]
+    ring
+  have hkey : (1 - z ^ l) * ∑ k ∈ Finset.range N, u k
+      = ∑ k ∈ Finset.range l, u k - ∑ k ∈ Finset.Ico N (N + l), u k := by
+    have h1 := Finset.sum_range_add_sum_Ico u (show l ≤ N + l by omega)
+    have h2 := Finset.sum_range_add_sum_Ico u (show N ≤ N + l by omega)
+    rw [sub_mul, one_mul, hshift]
+    linear_combination h2 - h1
+  have hbound : ‖(1 - z ^ l) * ∑ k ∈ Finset.range N, u k‖ ≤ 2 * l := by
+    rw [hkey]
+    have hA : ‖∑ k ∈ Finset.range l, u k‖ ≤ l := by
+      refine (norm_sum_le _ _).trans ?_
+      calc ∑ k ∈ Finset.range l, ‖u k‖ ≤ ∑ _k ∈ Finset.range l, (1 : ℝ) :=
+            Finset.sum_le_sum fun k _ => hu k
+        _ = l := by simp
+    have hB : ‖∑ k ∈ Finset.Ico N (N + l), u k‖ ≤ l := by
+      refine (norm_sum_le _ _).trans ?_
+      calc ∑ k ∈ Finset.Ico N (N + l), ‖u k‖ ≤ ∑ _k ∈ Finset.Ico N (N + l), (1 : ℝ) :=
+            Finset.sum_le_sum fun k _ => hu k
+        _ = l := by simp
+    calc ‖∑ k ∈ Finset.range l, u k - ∑ k ∈ Finset.Ico N (N + l), u k‖
+        ≤ ‖∑ k ∈ Finset.range l, u k‖ + ‖∑ k ∈ Finset.Ico N (N + l), u k‖ := norm_sub_le _ _
+      _ ≤ 2 * l := by linarith
+  have hw : 2 * |Real.sin (l * θ)| ≤ ‖1 - z ^ l‖ := by
+    have hsq : ‖1 - z ^ l‖ ^ 2 = (2 * |Real.sin (l * θ)|) ^ 2 := by
+      rw [Complex.sq_norm, hzpow, Complex.normSq_apply]
+      simp only [Complex.sub_re, Complex.one_re, Complex.add_re, Complex.ofReal_re,
+        Complex.mul_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, Complex.sub_im,
+        Complex.one_im, Complex.add_im, Complex.mul_im]
+      rw [mul_pow, sq_abs, show (l : ℝ) * (2 * θ) = 2 * (l * θ) by ring, Real.cos_two_mul,
+        Real.sin_two_mul]
+      linear_combination (4 * Real.cos (l * θ) ^ 2 - 4) * Real.sin_sq_add_cos_sq (l * θ)
+    have h0 := norm_nonneg (1 - z ^ l)
+    have h1 := abs_nonneg (Real.sin (l * θ))
+    nlinarith
+  have hre' : |∑ k ∈ Finset.range N, s k * Real.cos (k * (2 * θ))|
+      ≤ ‖∑ k ∈ Finset.range N, u k‖ := by
+    rw [← hre]; exact Complex.abs_re_le_norm _
+  rw [norm_mul] at hbound
+  have h0 := abs_nonneg (Real.sin (l * θ))
+  have h1 := norm_nonneg (∑ k ∈ Finset.range N, u k)
+  nlinarith
+/-- FinPrecHorizon.lean:1026. -/
+theorem sin_ge_of_dist {y δ : ℝ} (h : ∀ p : ℤ, δ ≤ |y - p|) : 2 * δ ≤ |Real.sin (Real.pi * y)| := by
+  set p := round y
+  set d := y - p with hd
+  have hd2 : |d| ≤ 1 / 2 := abs_sub_round y
+  have hδ : δ ≤ |d| := h p
+  have hπ := Real.pi_pos
+  have hsin : |Real.sin (Real.pi * y)| = |Real.sin (Real.pi * d)| := by
+    rw [show Real.pi * y = Real.pi * d + p * Real.pi by rw [hd]; ring, Real.sin_add_int_mul_pi,
+      abs_mul, abs_zpow, abs_neg, abs_one, one_zpow, one_mul]
+  rw [hsin]
+  have key : ∀ x : ℝ, 0 ≤ x → x ≤ 1 / 2 → 2 * x ≤ Real.sin (Real.pi * x) := by
+    intro x hx0 hx1
+    have := Real.mul_le_sin (x := Real.pi * x) (by positivity) (by nlinarith)
+    rw [show 2 / Real.pi * (Real.pi * x) = 2 * x by field_simp] at this
+    exact this
+  rcases le_or_gt 0 d with h0 | h0
+  · rw [abs_of_nonneg h0] at hd2 hδ
+    have := key d h0 hd2
+    rw [abs_of_nonneg (by linarith)]
+    linarith
+  · rw [abs_of_neg h0] at hd2 hδ
+    have := key (-d) (by linarith) hd2
+    rw [show Real.pi * -d = -(Real.pi * d) by ring, Real.sin_neg] at this
+    rw [abs_of_neg (by linarith)]
+    linarith
+
+/-- FinPrecHorizon.lean:1053. -/
+theorem sin_mul_ge_of_ba {θ c : ℝ}
+    (hba : ∀ (p : ℤ) (q : ℕ), 0 < q → c / (q : ℝ) ^ 2 ≤ |θ / Real.pi - p / q|)
+    {l : ℕ} (hl : 0 < l) : 2 * (c / l) ≤ |Real.sin (l * θ)| := by
+  have hl' : (0 : ℝ) < l := by exact_mod_cast hl
+  have hπ := Real.pi_ne_zero
+  have h := sin_ge_of_dist (y := l * θ / Real.pi) (δ := c / l) (fun p => by
+    have := hba p l hl
+    have e : |(l : ℝ) * θ / Real.pi - p| = l * |θ / Real.pi - p / l| := by
+      rw [show (l : ℝ) * θ / Real.pi - p = l * (θ / Real.pi - p / l) by field_simp,
+        abs_mul, abs_of_pos hl']
+    rw [e, div_le_iff₀ hl']
+    rw [div_le_iff₀ (by positivity)] at this
+    nlinarith [abs_nonneg (θ / Real.pi - p / l)])
+  rwa [show Real.pi * (l * θ / Real.pi) = l * θ by field_simp] at h
+
 /-! ### Definitions (§3.2) -/
 
 noncomputable def realizedLawT {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ) (k : ℕ) : ℝ :=
@@ -351,7 +486,152 @@ theorem lower_rate_mass {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ)
     (h : ∀ k ≤ K, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε) :
     2 * c₀ * ((1 / 4 - ε - ∑' c, {c | ¬ FiniteOrbit g c}.indicator μ c) * (K + 1)
       - (1 / (2 * |Real.sin θ|) + 1 / (4 * |Real.sin (2 * θ)|))) ≤ (L : ℝ) ^ 2 := by
-  sorry
+  classical
+  have hs1 : 0 < |Real.sin θ| := by
+    have := sin_mul_ge_of_ba hba (l := 1) one_pos
+    rw [Nat.cast_one, one_mul] at this
+    linarith [div_pos hc (show (0 : ℝ) < ((1 : ℕ) : ℝ) by norm_num)]
+  have hs2 : 0 < |Real.sin (2 * θ)| := by
+    have := sin_mul_ge_of_ba hba (l := 2) two_pos
+    have hp : 0 < 2 * (c₀ / ((2 : ℕ) : ℝ)) := by positivity
+    push_cast at this hp
+    linarith
+  set A : Set C := {c | ¬ FiniteOrbit g c} with hA
+  set m := ∑' c, A.indicator μ c with hm
+  have hAs : Summable (A.indicator μ) := hs.indicator _
+  have hBs : Summable (Aᶜ.indicator μ) := hs.indicator _
+  have hsplit : ∀ c, A.indicator μ c + Aᶜ.indicator μ c = μ c :=
+    fun c => Set.indicator_self_add_compl_apply A μ c
+  have hm0 : 0 ≤ m := tsum_nonneg (fun c => Set.indicator_nonneg (fun c _ => hμ c) c)
+  have htot : m + ∑' c, Aᶜ.indicator μ c = 1 := by
+    rw [hm, ← hAs.tsum_add hBs]; simp_rw [hsplit]; exact hμ1
+  set Cs : ℕ → ℝ := fun k => Real.cos (k * (2 * θ)) with hCs
+  set S : C → ℝ := fun c => ∑ k ∈ Finset.range (K + 1), ξ ((g ^ k) c) * Cs k with hS
+  set Q : ℝ := (L : ℝ) ^ 2 / (2 * c₀) with hQ
+  have hQ0 : 0 ≤ Q := by positivity
+  have hSall : ∀ c, |S c| ≤ K + 1 := by
+    intro c
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    calc ∑ k ∈ Finset.range (K + 1), |ξ ((g ^ k) c) * Cs k|
+        ≤ ∑ _k ∈ Finset.range (K + 1), (1 : ℝ) := by
+          refine Finset.sum_le_sum fun k _ => ?_
+          rw [abs_mul]
+          have h1 := hξ ((g ^ k) c)
+          have h2 : |Cs k| ≤ 1 := Real.abs_cos_le_one _
+          rw [abs_of_nonneg h1.1]
+          nlinarith [abs_nonneg (Cs k)]
+      _ = K + 1 := by simp
+  have hSfin : ∀ c, FiniteOrbit g c → |S c| ≤ Q := by
+    intro c hc
+    obtain ⟨l, hl0, hlL, hret⟩ := hL c hc
+    have hper := periodic_cos_sum θ (fun k => ξ ((g ^ k) c)) l (K + 1)
+      (fun k => by have := hξ ((g ^ k) c); rw [abs_le]; constructor <;> linarith)
+      (fun k => by
+        show ξ ((g ^ (k + l)) c) = ξ ((g ^ k) c)
+        rw [pow_add, Equiv.Perm.mul_apply, hret])
+    have hsin := sin_mul_ge_of_ba hba hl0
+    have hl' : (0 : ℝ) < l := by exact_mod_cast hl0
+    have hlL' : (l : ℝ) ≤ L := by exact_mod_cast hlL
+    set X := |S c| with hX
+    have hX0 : 0 ≤ X := abs_nonneg _
+    have h1 : X * (2 * (c₀ / l)) ≤ l := (mul_le_mul_of_nonneg_left hsin hX0).trans hper
+    have h2 : X * (2 * c₀) ≤ (l : ℝ) ^ 2 := by
+      have : X * (2 * (c₀ / l)) * l = X * (2 * c₀) := by field_simp
+      nlinarith
+    rw [hQ, le_div_iff₀ (by positivity)]
+    nlinarith
+  have hterm : ∀ k, Summable (fun c => μ c * ξ ((g ^ k) c) * Cs k) := by
+    intro k
+    refine Summable.of_norm_bounded hs (fun c => ?_)
+    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg (hμ c), abs_of_nonneg (hξ _).1]
+    have h1 := hξ ((g ^ k) c)
+    have h2 : |Cs k| ≤ 1 := Real.abs_cos_le_one _
+    have h3 := hμ c
+    nlinarith [abs_nonneg (Cs k), mul_nonneg h3 h1.1]
+  set R := ∑ k ∈ Finset.range (K + 1), realizedLawT g μ ξ k * Cs k with hR
+  have hRe : R = ∑' c, μ c * S c := by
+    rw [hR]
+    have : ∀ k, realizedLawT g μ ξ k * Cs k = ∑' c, μ c * ξ ((g ^ k) c) * Cs k := by
+      intro k; unfold realizedLawT; rw [tsum_mul_right]
+    simp only [this]
+    rw [← Summable.tsum_finsetSum (fun k _ => hterm k)]
+    refine tsum_congr (fun c => ?_)
+    rw [hS, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    ring
+  have hpt : ∀ c, μ c * S c ≤ Aᶜ.indicator μ c * Q + A.indicator μ c * (K + 1) := by
+    intro c
+    by_cases hcA : c ∈ A
+    · rw [Set.indicator_of_mem hcA, Set.indicator_of_notMem (by simpa using hcA), zero_mul,
+        zero_add]
+      exact mul_le_mul_of_nonneg_left ((le_abs_self _).trans (hSall c)) (hμ c)
+    · rw [Set.indicator_of_notMem hcA, Set.indicator_of_mem (by simpa using hcA), zero_mul,
+        add_zero]
+      have hfo : FiniteOrbit g c := by simpa [hA] using hcA
+      exact mul_le_mul_of_nonneg_left ((le_abs_self _).trans (hSfin c hfo)) (hμ c)
+  have hlhs : Summable (fun c => μ c * S c) := by
+    refine Summable.of_norm_bounded (g := fun c => μ c * (K + 1)) (hs.mul_right _) (fun c => ?_)
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hμ c)]
+    exact mul_le_mul_of_nonneg_left (hSall c) (hμ c)
+  have hRle : R ≤ Q + m * (K + 1) := by
+    rw [hRe]
+    have h1 := hlhs.tsum_le_tsum hpt ((hBs.mul_right Q).add (hAs.mul_right _))
+    rw [(hBs.mul_right Q).tsum_add (hAs.mul_right _), hBs.tsum_mul_right, hAs.tsum_mul_right,
+      ← hm] at h1
+    have : ∑' c, Aᶜ.indicator μ c = 1 - m := by linarith
+    rw [this] at h1
+    nlinarith
+  -- the benchmark sum
+  set B := ∑ k ∈ Finset.range (K + 1), gateLaw θ k * Cs k with hB
+  have hB1 := periodic_cos_sum θ (fun _ => 1) 1 (K + 1) (fun _ => by simp) (fun _ => rfl)
+  have hB2 := periodic_cos_sum (2 * θ) (fun _ => 1) 1 (K + 1) (fun _ => by simp) (fun _ => rfl)
+  simp only [one_mul, Nat.cast_one] at hB1 hB2
+  set U := ∑ k ∈ Finset.range (K + 1), Real.cos (k * (2 * θ))
+  set V := ∑ k ∈ Finset.range (K + 1), Real.cos (k * (2 * (2 * θ)))
+  have hBe : B = U / 2 + (K + 1) / 4 + V / 4 := by
+    rw [hB]
+    have : ∀ k : ℕ, gateLaw θ k * Cs k
+        = Real.cos (k * (2 * θ)) / 2 + 1 / 4 + Real.cos (k * (2 * (2 * θ))) / 4 := by
+      intro k
+      rw [gateLaw_eq_half, hCs]
+      simp only
+      rw [show 2 * ((k : ℝ) * θ) = k * (2 * θ) by ring]
+      have := Real.cos_sq ((k : ℝ) * (2 * θ))
+      rw [show 2 * ((k : ℝ) * (2 * θ)) = k * (2 * (2 * θ)) by ring] at this
+      linear_combination this / 2
+    simp only [this, Finset.sum_add_distrib, ← Finset.sum_div, Finset.sum_const,
+      Finset.card_range, nsmul_eq_mul]
+    push_cast; ring
+  have hU : |U| ≤ 1 / |Real.sin θ| := by rw [le_div_iff₀ hs1]; exact hB1
+  have hV : |V| ≤ 1 / |Real.sin (2 * θ)| := by rw [le_div_iff₀ hs2]; exact hB2
+  have hBge : (K + 1 : ℝ) / 4 - (1 / (2 * |Real.sin θ|) + 1 / (4 * |Real.sin (2 * θ)|)) ≤ B := by
+    rw [hBe]
+    have e1 : 1 / (2 * |Real.sin θ|) = (1 / |Real.sin θ|) / 2 := by field_simp
+    have e2 : 1 / (4 * |Real.sin (2 * θ)|) = (1 / |Real.sin (2 * θ)|) / 4 := by field_simp
+    rw [e1, e2]
+    have := neg_abs_le U
+    have := neg_abs_le V
+    linarith
+  -- the tracking error
+  have hD : |R - B| ≤ ε * (K + 1) := by
+    rw [hR, hB, ← Finset.sum_sub_distrib]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    calc ∑ k ∈ Finset.range (K + 1), |realizedLawT g μ ξ k * Cs k - gateLaw θ k * Cs k|
+        ≤ ∑ _k ∈ Finset.range (K + 1), ε := by
+          refine Finset.sum_le_sum fun k hk => ?_
+          rw [← sub_mul, abs_mul]
+          have hk' : k ≤ K := by rw [Finset.mem_range] at hk; omega
+          have h1 := h k hk'
+          have h2 : |Cs k| ≤ 1 := Real.abs_cos_le_one _
+          have h3 := abs_nonneg (realizedLawT g μ ξ k - gateLaw θ k)
+          nlinarith [abs_nonneg (Cs k)]
+      _ = ε * (K + 1) := by simp; ring
+  have hfin : (1 / 4 - ε - m) * (K + 1)
+      - (1 / (2 * |Real.sin θ|) + 1 / (4 * |Real.sin (2 * θ)|)) ≤ Q := by
+    have := (abs_le.mp hD).1
+    nlinarith
+  rw [hQ, le_div_iff₀ (by positivity)] at hfin
+  linarith
 
 -- C-B1 (CC): infinite orbits are needed. The counter on ℤ is exact, with all its weight on
 -- an infinite orbit.
