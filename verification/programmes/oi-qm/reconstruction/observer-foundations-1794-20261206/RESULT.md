@@ -3,8 +3,9 @@
 Plan: `PLAN.md` in this directory (accepted after independent review). Kernel file:
 `lean/ObsFoundRecord.lean`, namespace `ObsFound`, checked with `lake env lean` against Lean
 v4.33.0, Mathlib and `OIBridge` at `main` `4a2c1d9bbffd72e13936fa194c1f607e90854a0e`. No
-`sorry`, no `native_decide`. Result review 1 (independent, non-author) of the first push:
-ACCEPT WITH NITS; its findings are applied here.
+`sorry`, no `native_decide`. Result review 1 (independent, non-author; #1796 comment 7454259089) of the first push and result
+review 2 (independent, non-author; #1796 comment 7454259367) of the later pushes: both ACCEPT WITH
+NITS; their findings are applied here.
 
 ***
 
@@ -35,12 +36,13 @@ lists only `propext`, `Classical.choice` and `Quot.sound` (section 2).
 | OF-2.2 | not built | OPEN |
 | LIN-REC native application | `leapHom`, `coe_leapHom`, `regionSplit`, `regionSplit_apply`, `splitDyn`, `splitDyn_iterate`, `lin_rec_native` | PROVED |
 | LIN-REC, `waveRule` instance (reading as the substratum's update conditional on ledger items (xiii), (viii) and (x)) | `waveHom`, `coe_waveHom`, `lin_rec_wave` | PROVED |
-| OF-3 to OF-6 (other than LIN-REC) | not built | OPEN |
+| OF-3 | signatures registered in section 8, not built | OPEN |
+| OF-4 to OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
 arithmetic (`⌈m_c/|A|⌉ = 1`; `2⌈|V|/2⌉ ≤ |V|` iff `|V|` is even) and are not stated in the kernel.
 
-`delayedPerm` is built from an explicit function and its explicit inverse, as review 2 required,
+`delayedPerm` is built from an explicit function and its explicit inverse, as plan review 2 required,
 in place of the plan's `Equiv.ofBijective` form. In place of the plan's direct
 `OIBridge.RegionTower` import, the file imports `OIBridge.SubstratumInterfaceAudit` (for `waveRule`,
 `dir` and, through it, `leap` and `RegionTower.DependsOnlyOn`). The (→) half of OF-1.4 is proved by
@@ -391,9 +393,102 @@ kernel-checked.
 nothing reaches the holder. This is exact finite computation at the listed sizes only. No general
 statement about single-site holders is made.
 
-## 8. Provenance
+## 8. OF-3: registered signatures
 
-- The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (review 1, off `main`) are
+Plan §5 requires OF-3's signatures in a stage report before they are built. They are registered
+here, OPEN, before any proof attempt. The holder `V` carries the record, the reader `W` reads it
+by one bijection `ψ` of `V × W`, and `w₀` is the reader's ready state. `HoldsRecord` is the kernel
+file's definition.
+
+```lean
+variable {V A W Q : Type*}
+
+-- OF-3.1
+theorem ready_copy_iff [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W] (w₀ : W) :
+    (∃ ψ : Equiv.Perm (V × W), (∀ v, (ψ (v, w₀)).1 = v) ∧
+        HoldsRecord (⇑ψ) Prod.snd {s | s.2 = w₀} 1 Prod.fst) ↔
+      Fintype.card V ≤ Fintype.card W
+
+def readStage (φ : Equiv.Perm (V × A)) (t : ℕ) (ψ : Equiv.Perm (V × W)) :
+    (V × A) × W → (V × A) × W :=
+  fun s => (((ψ (((⇑φ)^[t] s.1).1, s.2)).1, ((⇑φ)^[t] s.1).2), (ψ (((⇑φ)^[t] s.1).1, s.2)).2)
+
+-- OF-3.1, composite: the holder keeps its record and the reader acquires it
+theorem copy_preserves_record (φ : Equiv.Perm (V × A)) (ψ : Equiv.Perm (V × W))
+    (P : Set (V × A)) (t : ℕ) (q : V × A → Q) (w₀ : W)
+    (hrec : HoldsRecord (⇑φ) Prod.fst P t q) (hkeep : ∀ v, (ψ (v, w₀)).1 = v)
+    (hread : HoldsRecord (⇑ψ) Prod.snd {s | s.2 = w₀} 1 Prod.fst) :
+    HoldsRecord (readStage φ t ψ) (fun s => s.1.1) {s | s.1 ∈ P ∧ s.2 = w₀} 1 (fun s => q s.1) ∧
+      HoldsRecord (readStage φ t ψ) Prod.snd {s | s.1 ∈ P ∧ s.2 = w₀} 1 (fun s => q s.1)
+
+-- OF-3.2
+theorem unready_reader_no_record [Nonempty W] (ψ : Equiv.Perm (V × W))
+    (hV : ∀ v w, (ψ (v, w)).1 = v) (t : ℕ) (q : V → Q) (hq : ∃ v v', q v ≠ q v') :
+    ¬ HoldsRecord (⇑ψ) Prod.snd Set.univ t (q ∘ Prod.fst)
+
+-- controls
+def cnot : Equiv.Perm (Bool × Bool) :=
+  ⟨fun s => (s.1, xor s.1 s.2), fun s => (s.1, xor s.1 s.2),
+   by rintro ⟨v, w⟩; cases v <;> cases w <;> rfl, by rintro ⟨v, w⟩; cases v <;> cases w <;> rfl⟩
+
+theorem control_cnot_copies :
+    (∀ v, (cnot (v, false)).1 = v) ∧ HoldsRecord (⇑cnot) Prod.snd {s | s.2 = false} 1 Prod.fst
+
+theorem control_reader_too_small (w₀ : Bool) :
+    ¬ ∃ ψ : Equiv.Perm (Fin 3 × Bool), (∀ v, (ψ (v, w₀)).1 = v) ∧
+        HoldsRecord (⇑ψ) Prod.snd {s | s.2 = w₀} 1 Prod.fst
+
+theorem control_cnot_unready : ¬ HoldsRecord (⇑cnot) Prod.snd Set.univ 1 Prod.fst
+
+theorem control_reader_swap :
+    HoldsRecord (⇑(Equiv.prodComm Bool Bool)) Prod.snd Set.univ 1 Prod.fst
+```
+
+**What each statement is (plan §4, OF-3).**
+- `ready_copy_iff` (OF-3.1): a ready reader can copy the holder's state without changing it
+  iff `|V| ≤ |W|`.
+- `copy_preserves_record` (OF-3.1): if the holder records `q` after `t` steps of `φ` and a ready
+  reader then copies it without disturbance, the holder still records `q` and the reader records
+  it too. Applying it again with a second ready reader gives repeated readout.
+- `unready_reader_no_record` (OF-3.2): if the interaction leaves `V` unchanged for every reader
+  state, no reader whose initial state is unconstrained determines any nonconstant function of
+  `V`, at any time.
+- "Further readouts are bounded by REC-CHAR applied to each reader" (plan §4) is
+  `rec_char_necessary` with the reader as holder and the record as target. No new statement is
+  registered for it.
+
+**Controls.**
+- `control_cnot_copies`: the controlled-not copies a bit into a ready reader without
+  disturbance, checked from the definition (an instance of `ready_copy_iff` (←)).
+- `control_reader_too_small`: a two-state reader cannot copy a three-state holder (the (→)
+  direction discriminates).
+- `control_cnot_unready`: the same controlled-not with the reader unconstrained records nothing,
+  checked directly (an instance of OF-3.2).
+- `control_reader_swap`: the swap, which disturbs `V`, does let an unconstrained reader record the
+  holder; it shows that OF-3.2's hypothesis `hV` is used.
+
+**Hypotheses, traced to the plan (§6).**
+
+| Statement | Hypotheses | Plan source |
+| --- | --- | --- |
+| `ready_copy_iff` | H-prod (`V × W`), H-prep (ready reader `w₀`), H-bij (`ψ` a bijection), H-fin (`Fintype V`, `Fintype W`) | §4 OF-3.1; §6 |
+| `copy_preserves_record` | H-prod, H-prep (preparation `P` for the holder, ready reader), H-bij; no finiteness | §4 OF-3.1; §6 |
+| `unready_reader_no_record` | H-prod, H-bij (surjectivity of `ψ` makes each fibre map onto `W`), `Nonempty W`; no finiteness; `hV` is OF-3.2's "leaves `V` unchanged"; the unconstrained reader is the preparation `Set.univ` | §4 OF-3.2; §6 |
+
+`Nonempty W` excludes the vacuous case in which no initial state exists. `hq` makes the recorded
+quantity nonconstant; for a two-valued record this is plan §4's "a two-valued record", and the
+statement covers every nonconstant `q`.
+
+**Scope.** OF-3.1 is the classical fact that a ready reader copies a classical record and leaves
+it in place; the plan's contrast with OI-N1 (`OIBridge/PassiveObservation.lean`) is a contrast of
+settings and is not a kernel statement here. OF-3 concerns the existence of bijections on a
+declared carrier, under plan §8's physical scope.
+
+**Computations.** Plan §7 names no finite computation for OF-3, and none was run.
+
+## 9. Provenance
+
+- The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
   superseded as evidence for REC-CHAR and REC-CHAR-E by the kernel proofs. They remain provenance
   only, and no claim rests on them. Plan §7(iii)'s re-run is therefore not needed for any claim
   and was not run.
