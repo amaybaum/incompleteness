@@ -1,5 +1,5 @@
 /-
-  BallPairBodies.lean — COMPOSE-868, targets T2a, T2b, T2b′ and T2c: for two copies of the ball
+  BallPairBodies.lean — COMPOSE-868, targets T2a, T2b, T2b′, T2c and T3a: for two Euclidean balls
   the weak composite interface (COMP-1) does not determine the joint body.
 
   On the coordinate model `Model.modelData 3 3` with factor bodies `ball3`, the diagonal tables
@@ -14,6 +14,11 @@
   locally tomographic composite over the same product data (`quantumComposite`), strictly between
   the minimal and the maximal body (`three_bodies`): the singlet table `diagM (fun _ => -1)` is in
   `ΩQ` and not in the minimal body, and `diagM (fun _ => 1)` is in the maximal body and not in `Q3`.
+
+  T3a (`eball_minBody_ne_maxBody`). For `eball d`, `eball d'` with `d, d' ≥ 2` the minimal and
+  maximal bodies of `Model.modelData d d'` differ: the table with entries one at `(0, 0)`,
+  `(1, 1)` and `(2, 2)` is in the maximal body and is separated from the products by a linear
+  functional with value `-1`. The general statement for non-simplex factors (T3) is not proved here.
 
   CHSH countercontrol for T1d (`chsh_countercontrol`): with the tests `(1 + a · x) / 2` on `ball3`
   and the correlation convention of `ClassicalComposition.lean`, the CHSH combination is `14/5` at
@@ -475,8 +480,170 @@ theorem chsh_countercontrol :
 
 end CHSHControl
 
+/-! ### T3a: two Euclidean balls of dimension at least two -/
+
+section TwoBalls
+
+variable {d d' : ℕ}
+
+/-- An affine functional of the chart in its homogeneous coefficients. -/
+theorem eval_coeff (e : (Fin d → ℝ) →ᵃ[ℝ] ℝ) (x : Fin d → ℝ) :
+    e x = coeff e 0 + ∑ i, coeff e i.succ * x i := by
+  rw [← sum_coeff_hom e x, Fin.sum_univ_succ, hom_zero, mul_one]
+  exact congrArg (fun s => _ + s) (Finset.sum_congr rfl fun i _ => by rw [hom_succ])
+
+/-- The point with coordinates `a`, `b` at `i₁`, `i₂` and zero elsewhere. -/
+def pt2 (i₁ i₂ : Fin d) (a b : ℝ) : Fin d → ℝ :=
+  fun j => a * (if j = i₁ then 1 else 0) + b * (if j = i₂ then 1 else 0)
+
+theorem sum_mul_pt2 (c : Fin d → ℝ) (i₁ i₂ : Fin d) (a b : ℝ) :
+    ∑ j, c j * pt2 i₁ i₂ a b j = a * c i₁ + b * c i₂ := by
+  simp only [pt2, mul_add, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  ring
+
+theorem sum_sq_pt2 {i₁ i₂ : Fin d} (h12 : i₁ ≠ i₂) (a b : ℝ) :
+    ∑ j, pt2 i₁ i₂ a b j ^ 2 = a ^ 2 + b ^ 2 := by
+  have h : ∀ j, pt2 i₁ i₂ a b j ^ 2 =
+      a ^ 2 * (if j = i₁ then 1 else 0) + b ^ 2 * (if j = i₂ then 1 else 0) := fun j => by
+    simp only [pt2]
+    by_cases h1 : j = i₁
+    · subst h1; simp [h12]
+    · by_cases h2 : j = i₂
+      · subst h2; simp [h1]
+      · simp [h1, h2]
+  rw [Finset.sum_congr rfl fun j _ => h j]
+  simp only [Finset.sum_add_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+    Finset.mem_univ, if_true]
+
+theorem pair_sq_le {x : Fin d → ℝ} (hx : x ∈ TransitiveBody.eball d) {i₁ i₂ : Fin d}
+    (h12 : i₁ ≠ i₂) : x i₁ ^ 2 + x i₂ ^ 2 ≤ 1 := by
+  have hx' : ∑ j, x j ^ 2 ≤ 1 := hx
+  have h := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ {i₁, i₂})
+    (fun j _ _ => sq_nonneg (x j))
+  rw [Finset.sum_pair h12] at h
+  linarith
+
+/-- The coefficients of an effect on a Euclidean ball, on two coordinates. -/
+theorem coeff_bound2 {i₁ i₂ : Fin d} (h12 : i₁ ≠ i₂) {e : (Fin d → ℝ) →ᵃ[ℝ] ℝ}
+    (he : IsEffectOn (TransitiveBody.eball d) e) :
+    0 ≤ coeff e 0 ∧ coeff e i₁.succ ^ 2 + coeff e i₂.succ ^ 2 ≤ coeff e 0 ^ 2 := by
+  set c0 := coeff e 0
+  set c1 := coeff e i₁.succ
+  set c2 := coeff e i₂.succ
+  have h0 : 0 ≤ c0 := by
+    have h := (he 0 (by show ∑ j, (0 : Fin d → ℝ) j ^ 2 ≤ 1; simp)).1
+    rw [eval_coeff] at h
+    simpa using h
+  refine ⟨h0, ?_⟩
+  set C := c1 ^ 2 + c2 ^ 2 with hC
+  rcases eq_or_lt_of_le (show 0 ≤ C by positivity) with hz | hpos
+  · rw [← hz]; positivity
+  set r := Real.sqrt C with hr
+  have hr0 : 0 < r := Real.sqrt_pos.mpr hpos
+  have hrr : r ^ 2 = C := Real.sq_sqrt hpos.le
+  have hmem : pt2 i₁ i₂ (-c1 / r) (-c2 / r) ∈ TransitiveBody.eball d := by
+    show ∑ j, pt2 i₁ i₂ (-c1 / r) (-c2 / r) j ^ 2 ≤ 1
+    rw [sum_sq_pt2 h12, div_pow, div_pow, neg_sq, neg_sq, ← add_div, ← hC, ← hrr,
+      div_self (by positivity)]
+  have hval := (he _ hmem).1
+  rw [eval_coeff, sum_mul_pt2] at hval
+  have hval' : 0 ≤ c0 - C / r := by
+    have : -c1 / r * c1 + -c2 / r * c2 = -(C / r) := by rw [hC]; ring
+    linarith
+  have hCr : C / r = r := by rw [← hrr, sq, mul_div_assoc, div_self hr0.ne', mul_one]
+  rw [hCr] at hval'
+  rw [← hrr]
+  nlinarith
+
+/-- The table with entry one at `(μ₀, ν₀)` and zero elsewhere. -/
+def sglt (μ₀ : Fin (d + 1)) (ν₀ : Fin (d' + 1)) : Carrier d d' :=
+  fun μ ν => if μ = μ₀ ∧ ν = ν₀ then 1 else 0
+
+theorem pEff_sglt (e : (Fin d → ℝ) →ᵃ[ℝ] ℝ) (f : (Fin d' → ℝ) →ᵃ[ℝ] ℝ) (μ₀ : Fin (d + 1))
+    (ν₀ : Fin (d' + 1)) : pEff e f (sglt μ₀ ν₀) = coeff e μ₀ * coeff f ν₀ := by
+  rw [pEff_apply, Finset.sum_eq_single μ₀, Finset.sum_eq_single ν₀]
+  · simp [sglt]
+  · intro ν _ hν; simp [sglt, hν]
+  · intro h; exact absurd (Finset.mem_univ _) h
+  · intro μ _ hμ
+    exact Finset.sum_eq_zero fun ν _ => by simp [sglt, hμ]
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+theorem pEff_add' (e : (Fin d → ℝ) →ᵃ[ℝ] ℝ) (f : (Fin d' → ℝ) →ᵃ[ℝ] ℝ) (ω ω' : Carrier d d') :
+    pEff e f (ω + ω') = pEff e f ω + pEff e f ω' := by
+  simp only [pEff_apply, Pi.add_apply, mul_add, Finset.sum_add_distrib]
+
+/-- The witness table of T3a: entries one at `(0, 0)`, `(i₁ + 1, j₁ + 1)`, `(i₂ + 1, j₂ + 1)`. -/
+def tau (i₁ i₂ : Fin d) (j₁ j₂ : Fin d') : Carrier d d' :=
+  sglt 0 0 + sglt i₁.succ j₁.succ + sglt i₂.succ j₂.succ
+
+theorem pEff_tau (e : (Fin d → ℝ) →ᵃ[ℝ] ℝ) (f : (Fin d' → ℝ) →ᵃ[ℝ] ℝ) (i₁ i₂ : Fin d)
+    (j₁ j₂ : Fin d') : pEff e f (tau i₁ i₂ j₁ j₂) = coeff e 0 * coeff f 0 +
+      coeff e i₁.succ * coeff f j₁.succ + coeff e i₂.succ * coeff f j₂.succ := by
+  rw [tau, pEff_add', pEff_add', pEff_sglt, pEff_sglt, pEff_sglt]
+
+theorem tau_mem_maxBody {i₁ i₂ : Fin d} (h12 : i₁ ≠ i₂) {j₁ j₂ : Fin d'} (k12 : j₁ ≠ j₂) :
+    tau i₁ i₂ j₁ j₂ ∈ (modelData d d').maxBody (TransitiveBody.eball d)
+      (TransitiveBody.eball d') := by
+  refine ⟨?_, fun e f he hf => ?_⟩
+  · rw [modelData_prodEff, pEff_tau]
+    have h1 : ∀ {k : ℕ} (i : Fin k), coeff (unitEff k) i.succ = 0 := fun i => by
+      rw [coeff_succ, unitEff_linear, LinearMap.zero_apply]
+    rw [coeff_zero, coeff_zero, unitEff_apply, unitEff_apply]
+    simp only [h1]
+    ring
+  · rw [modelData_prodEff, pEff_tau]
+    obtain ⟨hc0, hc⟩ := coeff_bound2 h12 he
+    obtain ⟨hd0, hd⟩ := coeff_bound2 k12 hf
+    have := diag_pos_aux (c1 := coeff e i₁.succ) (c2 := coeff e i₂.succ) (c3 := 0)
+      (d1 := coeff f j₁.succ) (d2 := coeff f j₂.succ) (d3 := 0) (s0 := 1) (s1 := 1) (s2 := 0) hc0 hd0
+      (by linarith) (by linarith) (by norm_num) (by norm_num) (by norm_num)
+    linarith
+
+/-- The separating functional of T3a. -/
+def sepT (i₁ i₂ : Fin d) (j₁ j₂ : Fin d') (ω : Carrier d d') : ℝ :=
+  ω 0 0 - ω i₁.succ j₁.succ - ω i₂.succ j₂.succ
+
+theorem tau_not_mem_minBody {i₁ i₂ : Fin d} (h12 : i₁ ≠ i₂) {j₁ j₂ : Fin d'} (k12 : j₁ ≠ j₂) :
+    tau i₁ i₂ j₁ j₂ ∉ (modelData d d').minBody (TransitiveBody.eball d)
+      (TransitiveBody.eball d') := by
+  intro hmem
+  have hsub : Set.image2 (modelData d d').prodState (TransitiveBody.eball d)
+      (TransitiveBody.eball d') ⊆ {ω | 0 ≤ sepT i₁ i₂ j₁ j₂ ω} := by
+    rintro _ ⟨x, hx, y, hy, rfl⟩
+    have hx2 := pair_sq_le hx h12
+    have hy2 := pair_sq_le hy k12
+    show 0 ≤ sepT i₁ i₂ j₁ j₂ (pState x y)
+    simp only [sepT, pState, hom_zero, hom_succ]
+    nlinarith [sq_nonneg (x i₁ - y j₁), sq_nonneg (x i₂ - y j₂)]
+  have hconv : Convex ℝ {ω : Carrier d d' | 0 ≤ sepT i₁ i₂ j₁ j₂ ω} := by
+    intro ω hω ω' hω' a b ha hb hab
+    simp only [Set.mem_ofPred_eq, sepT, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hω hω' ⊢
+    nlinarith [mul_nonneg ha hω, mul_nonneg hb hω']
+  have h := convexHull_min hsub hconv hmem
+  have hz : (0 : Fin (d + 1)) ≠ i₁.succ := (Fin.succ_ne_zero i₁).symm
+  have hz2 : (0 : Fin (d + 1)) ≠ i₂.succ := (Fin.succ_ne_zero i₂).symm
+  have hs12 : i₁.succ ≠ i₂.succ := fun h => h12 (Fin.succ_injective _ h)
+  simp only [Set.mem_ofPred_eq, sepT, tau, sglt, Pi.add_apply] at h
+  simp [hz, hz2, hs12, hs12.symm, (Fin.succ_ne_zero i₁), (Fin.succ_ne_zero i₂)] at h
+  linarith
+
+/-- **T3a.** For two Euclidean balls of dimensions at least two, the minimal and maximal bodies of
+the coordinate model differ: the interface does not determine the composite. -/
+theorem eball_minBody_ne_maxBody (hd : 2 ≤ d) (hd' : 2 ≤ d') :
+    (modelData d d').minBody (TransitiveBody.eball d) (TransitiveBody.eball d') ≠
+      (modelData d d').maxBody (TransitiveBody.eball d) (TransitiveBody.eball d') := by
+  intro h
+  have h12 : (⟨0, by omega⟩ : Fin d) ≠ ⟨1, by omega⟩ := by simp [Fin.ext_iff]
+  have k12 : (⟨0, by omega⟩ : Fin d') ≠ ⟨1, by omega⟩ := by simp [Fin.ext_iff]
+  exact tau_not_mem_minBody h12 k12 (h ▸ tau_mem_maxBody h12 k12)
+
+end TwoBalls
+
 end
 
+#print axioms eball_minBody_ne_maxBody
 #print axioms chsh_countercontrol
 #print axioms prodState_mem_Q3
 #print axioms Q3_subset_maxCone

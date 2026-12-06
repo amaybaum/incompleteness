@@ -1,5 +1,5 @@
 /-
-  ClassicalComposition.lean — COMPOSE-868, targets T1a–T1d: a simplex factor determines the
+  ClassicalComposition.lean — COMPOSE-868, targets T1a–T1e and T4: a simplex factor determines the
   composite of the weak composite interface (COMP-1, `OIBridge.CompositeInterface`).
 
   Conditional mathematics on the interface. The interface fields (product data, a convex body
@@ -26,6 +26,10 @@
   here as the product pairing of their `±1` observables, `P.prodEff (2 • e - 1) (2 • f - 1) ω`
   (`corr`). The interface defines no correlation; this definition is this module's, and its
   relation to the correlations of any OI construction is not asserted.
+
+  T4 (bookkeeping, `robustlyValid_iff`): for compact factor bodies, a joint test of the coordinate
+  model is an effect on every composite over the model's product data exactly when it is an effect
+  on the maximal body.
 
   Padding control (`padded_body_ne_minBody`): the padded pre-composite over `bitComposite`, which has
   both factors simplices and is not locally tomographic, has a body different from its minimal
@@ -532,8 +536,35 @@ theorem padded_body_ne_minBody :
 
 end PaddingControl
 
+section JointTests
+
+variable {dA dB : ℕ} {ΩA : Set (Fin dA → ℝ)} {ΩB : Set (Fin dB → ℝ)}
+
+/-- A joint test of the coordinate model is robustly valid when it is an effect on the body of every
+composite over the coordinate model's product data. -/
+def RobustlyValid (ΩA : Set (Fin dA → ℝ)) (ΩB : Set (Fin dB → ℝ))
+    (g : Model.Carrier dA dB →ᵃ[ℝ] ℝ) : Prop :=
+  ∀ C : Composite ΩA ΩB (Model.Carrier dA dB), C.toProductData = Model.modelData dA dB →
+    IsEffectOn C.Ω g
+
+/-- **T4 (bookkeeping).** For compact factor bodies, a joint test of the coordinate model is
+robustly valid exactly when it is an effect on the maximal body. -/
+theorem robustlyValid_iff (hcA : IsCompact ΩA) (hcB : IsCompact ΩB)
+    (g : Model.Carrier dA dB →ᵃ[ℝ] ℝ) :
+    RobustlyValid ΩA ΩB g ↔ IsEffectOn ((Model.modelData dA dB).maxBody ΩA ΩB) g := by
+  constructor
+  · intro h
+    exact h (Model.maxComposite hcA hcB) rfl
+  · intro h C hC ω hω
+    have hmax := C.toPreComposite.subset_maxBody hω
+    rw [hC] at hmax
+    exact h ω hmax
+
+end JointTests
+
 end
 
+#print axioms robustlyValid_iff
 #print axioms exists_lhv_of_simplex
 #print axioms body_eq_minBody_of_simplex
 #print axioms minBody_eq_maxBody_of_simplex
