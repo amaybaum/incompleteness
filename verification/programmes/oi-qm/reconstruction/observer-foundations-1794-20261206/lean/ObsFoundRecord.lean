@@ -1,6 +1,7 @@
 import Mathlib
 import OIBridge.RecordFibreIdentification
 import OIBridge.SubstratumInterfaceAudit
+import OIBridge.SecondOrderDrive
 
 /-!
 # OI-OBS-FOUND: record formation by a subsystem of one reversible dynamics
@@ -1171,6 +1172,140 @@ theorem card_autonomous :
 
 end Autonomous
 
+section LinRecNative
+
+open OIBridge.SecondOrderCircuit (leap curOf)
+open OIBridge.SubstratumInterfaceAudit (waveRule waveF)
+
+variable {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+
+/-- The second-order step `leap F` is additive when `F` is. -/
+def leapHom (F : (ι → Q) →+ (ι → Q)) : (ι → Q × Q) →+ (ι → Q × Q) where
+  toFun := leap ⇑F
+  map_zero' := by
+    funext i
+    have h0 : curOf (0 : ι → Q × Q) = 0 := rfl
+    simp only [OIBridge.SecondOrderCircuit.leap_apply, h0, map_zero]
+    simp
+  map_add' x y := by
+    funext i
+    have hc : curOf (x + y) = curOf x + curOf y := rfl
+    simp only [OIBridge.SecondOrderCircuit.leap_apply, hc, map_add]
+    refine Prod.ext rfl ?_
+    show F (curOf x) i + F (curOf y) i - ((x i).1 + (y i).1) =
+      (F (curOf x) i - (x i).1) + (F (curOf y) i - (y i).1)
+    abel
+
+omit [DecidableEq ι] in
+theorem coe_leapHom (F : (ι → Q) →+ (ι → Q)) : ⇑(leapHom F) = leap ⇑F := rfl
+
+/-- The sites split into a holder region `H`, a target region `T` and the environment. -/
+def regionSplit {X : Type} [AddCommGroup X] (H T : Finset ι) (hHT : Disjoint H T) :
+    (ι → X) ≃+ ((H → X) × ((T → X) × ({i : ι // i ∉ H ∧ i ∉ T} → X))) where
+  toFun x := (fun i : H => x i, fun i : T => x i, fun i : {i : ι // i ∉ H ∧ i ∉ T} => x i)
+  invFun y i :=
+    if hi : i ∈ H then y.1 ⟨i, hi⟩ else if ht : i ∈ T then y.2.1 ⟨i, ht⟩ else y.2.2 ⟨i, hi, ht⟩
+  left_inv x := by
+    funext i
+    dsimp only
+    split_ifs <;> rfl
+  right_inv y := by
+    obtain ⟨h, t, e⟩ := y
+    refine Prod.ext (funext fun i => ?_) (Prod.ext (funext fun i => ?_) (funext fun i => ?_))
+    · simp [i.2]
+    · have : (i : ι) ∉ H := Finset.disjoint_right.1 hHT i.2
+      simp [this, i.2]
+    · simp [i.2.1, i.2.2]
+  map_add' _ _ := rfl
+
+theorem regionSplit_apply {X : Type} [AddCommGroup X] (H T : Finset ι) (hHT : Disjoint H T)
+    (x : ι → X) :
+    regionSplit H T hHT x =
+      (fun i : H => x i, fun i : T => x i, fun i : {i : ι // i ∉ H ∧ i ∉ T} => x i) := rfl
+
+/-- The native step in the split coordinates. -/
+def splitDyn (F : (ι → Q) →+ (ι → Q)) (H T : Finset ι) (hHT : Disjoint H T) :
+    AddMonoid.End ((H → Q × Q) × ((T → Q × Q) × ({i : ι // i ∉ H ∧ i ∉ T} → Q × Q))) :=
+  (regionSplit H T hHT).toAddMonoidHom.comp
+    ((leapHom F).comp (regionSplit H T hHT).symm.toAddMonoidHom)
+
+theorem splitDyn_iterate (F : (ι → Q) →+ (ι → Q)) (H T : Finset ι) (hHT : Disjoint H T)
+    (t : ℕ) (s) :
+    (⇑(splitDyn F H T hHT))^[t] s =
+      regionSplit H T hHT ((leap ⇑F)^[t] ((regionSplit H T hHT).symm s)) := by
+  induction t generalizing s with
+  | zero => simp
+  | succ t ih =>
+    have key : (regionSplit H T hHT).symm (splitDyn F H T hHT s) =
+        leap ⇑F ((regionSplit H T hHT).symm s) :=
+      (regionSplit H T hHT).symm_apply_apply _
+    rw [Function.iterate_succ_apply, ih, Function.iterate_succ_apply, key]
+
+/-- **LIN-REC on the native second-order update.** With the holder region `H` started in `r`
+and the target `T` and every other site free, a quantity `f` of the target's initial phase-space
+state is recorded by the holder's state after `t` steps of `leap ⇑F` iff `f` is constant on the
+cosets of `{a | M_t a ∈ range N_t}` of the split dynamics. -/
+theorem lin_rec_native {R : Type*} (F : (ι → Q) →+ (ι → Q)) (H T : Finset ι)
+    (hHT : Disjoint H T) (t : ℕ) (r : H → Q × Q) (f : (T → Q × Q) → R) :
+    (∃ dec : (H → Q × Q) → R, ∀ x : ι → Q × Q, (∀ i (hi : i ∈ H), x i = r ⟨i, hi⟩) →
+        dec (fun i : H => (leap ⇑F)^[t] x i) = f (fun i : T => x i)) ↔
+      ∀ a a' : T → Q × Q,
+        linM (splitDyn F H T hHT) t (a - a') ∈ (linN (splitDyn F H T hHT) t).range →
+          f a = f a' := by
+  rw [← lin_rec_dynamics (splitDyn F H T hHT) t r f]
+  constructor
+  · rintro ⟨dec, hdec⟩
+    refine ⟨dec, fun s hs => ?_⟩
+    change s.1 = r at hs
+    set x := (regionSplit H T hHT).symm s
+    have hx : regionSplit H T hHT x = s := AddEquiv.apply_symm_apply _ s
+    have hH : ∀ i (hi : i ∈ H), x i = r ⟨i, hi⟩ := by
+      intro i hi
+      rw [← hs, ← hx]
+      rfl
+    rw [splitDyn_iterate, ← hx, AddEquiv.symm_apply_apply]
+    exact hdec x hH
+  · rintro ⟨dec, hdec⟩
+    refine ⟨dec, fun x hx => ?_⟩
+    have hs : (regionSplit H T hHT x).1 = r := funext fun i => hx i.1 i.2
+    have := hdec (regionSplit H T hHT x) hs
+    rw [splitDyn_iterate, AddEquiv.symm_apply_apply] at this
+    exact this
+
+/-- The wave rule is additive. -/
+def waveHom (d L q : ℕ) (α : ZMod q) :
+    ((Fin d → ZMod L) → ZMod q) →+ ((Fin d → ZMod L) → ZMod q) where
+  toFun := waveF d L q α
+  map_zero' := by
+    funext i
+    simp [waveF]
+  map_add' c c' := by
+    funext i
+    simp [waveF, Finset.sum_add_distrib, mul_add]
+
+theorem coe_waveHom (d L q : ℕ) (α : ZMod q) : ⇑(waveHom d L q α) = (waveRule d L q α).F :=
+  rfl
+
+/-- **LIN-REC on the selected model's update** (`waveRule`, alphabet `ZMod 2`, `α = 1`): a
+theorem about the kernel definition; its reading as the substratum's own update is conditional on
+ledger item (xiii). -/
+theorem lin_rec_wave {R : Type*} (d L : ℕ) [NeZero L] (H T : Finset (Fin d → ZMod L))
+    (hHT : Disjoint H T) (t : ℕ) (r : H → ZMod 2 × ZMod 2) (f : (T → ZMod 2 × ZMod 2) → R) :
+    (∃ dec : (H → ZMod 2 × ZMod 2) → R, ∀ x : (Fin d → ZMod L) → ZMod 2 × ZMod 2,
+        (∀ i (hi : i ∈ H), x i = r ⟨i, hi⟩) →
+        dec (fun i : H =>
+          (⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ)^[t] x i) =
+          f (fun i : T => x i)) ↔
+      ∀ a a' : T → ZMod 2 × ZMod 2,
+        linM (splitDyn (waveHom d L 2 1) H T hHT) t (a - a') ∈
+          (linN (splitDyn (waveHom d L 2 1) H T hHT) t).range → f a = f a' := by
+  have hφ : ⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ =
+      leap ⇑(waveHom d L 2 1) := rfl
+  rw [hφ]
+  exact lin_rec_native (waveHom d L 2 1) H T hHT t r f
+
+end LinRecNative
+
 section Controls
 
 /-- **Control (REC-CHAR bound binds).** No bijection of `Fin 3 × Bool` lets a three-state holder
@@ -1295,3 +1430,9 @@ end ObsFound
 #print axioms ObsFound.wave_region_registers
 #print axioms ObsFound.wave_L2_no_register
 #print axioms ObsFound.card_autonomous
+#print axioms ObsFound.coe_leapHom
+#print axioms ObsFound.regionSplit_apply
+#print axioms ObsFound.splitDyn_iterate
+#print axioms ObsFound.lin_rec_native
+#print axioms ObsFound.coe_waveHom
+#print axioms ObsFound.lin_rec_wave

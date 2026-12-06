@@ -33,7 +33,8 @@ lists only `propext`, `Classical.choice` and `Quot.sound` (section 2).
 | OF-1.5 | `card_autonomous`, via `autonomousEquiv` | PROVED |
 | OF-2 rung target | `persist_lt_lcm`, `persist_quadratic`, `persist_construction` (section 6) | PROVED |
 | OF-2.2 | not built | OPEN |
-| LIN-REC native application | signatures registered in section 7, not built | OPEN |
+| LIN-REC native application | `leapHom`, `coe_leapHom`, `regionSplit`, `regionSplit_apply`, `splitDyn`, `splitDyn_iterate`, `lin_rec_native` | PROVED |
+| LIN-REC, `waveRule` instance (reading as the substratum's update conditional on ledger item (xiii)) | `waveHom`, `coe_waveHom`, `lin_rec_wave` | PROVED |
 | OF-3 to OF-6 (other than LIN-REC) | not built | OPEN |
 
 `delayedPerm` is built from an explicit function and its explicit inverse, as review 2 required,
@@ -66,7 +67,7 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 44 propositions listed below. 42 print
+The file ends with one `#print axioms` line for each of the 50 propositions listed below. 48 print
 "depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
 "does not depend on any axioms".
 
@@ -114,6 +115,12 @@ The file ends with one `#print axioms` line for each of the 44 propositions list
     'ObsFound.wave_region_registers' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.wave_L2_no_register' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.card_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.coe_leapHom' depends on axioms: [propext, Quot.sound]
+    'ObsFound.regionSplit_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.splitDyn_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_rec_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.coe_waveHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_rec_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -128,10 +135,12 @@ first-wave lemmas and controls were built before OF-1.4.
 ## 4. Scope
 
 LIN-REC is proved for additive maps `AddMonoid.End (V × (A × E))` of abelian groups; bijectivity
-and finiteness are not used. It is not yet applied to the native update: `ruleDynamics` is an
-`Equiv` on `ι → V × V`, and applying LIN-REC needs (i) additivity of `leap` for additive `F`
-(true for `waveF`) and (ii) an `AddEquiv` splitting the sites into holder, target and
-environment regions. Both are second-wave work with §7(ii).
+and finiteness are not used. It is applied to the second-order update by `lin_rec_native`: for
+additive `F`, `leap ⇑F` is additive (`leapHom`), the sites split additively into holder, target
+and environment regions (`regionSplit`), and the record criterion holds in the native
+coordinates of `ι → Q × Q` (section 7). `lin_rec_wave` states it for
+`(ruleDynamics (waveRule d L 2 1)).φ`. That is a theorem about the kernel's `waveRule`
+definition; its reading as the substratum's own update is conditional on ledger item (xiii).
 
 OF-1.4's equivalence holds for any update on finitely many sites; `Reads` is Main §3.3's edge
 relation of `G_φ`, unsymmetrized. Its `waveRule` instance uses the second-order form of ledger
@@ -227,17 +236,18 @@ Reproduce with `python3 -I comp/persist.py`. At these sizes the windows from `t 
 upper bounds. The construction first exceeds `N − 1` at `N = 8` (`ℓ = 3, 5`, window 14), outside
 the registered sizes. This is exhaustive finite computation, not proof.
 
-## 7. LIN-REC applied to the native update: registered signatures and evidence
+## 7. LIN-REC applied to the native update: signatures and evidence
 
-The stage gate requires signatures before proofs. The following are registered here, OPEN,
-before any proof attempt; they type-check against the kernel file's definitions (`linM`,
-`linN`) with every body left open. They close LIN-REC's scope gap of section 4: `leapHom`
-gives (i), `regionSplit` gives (ii), and `lin_rec_native` states the criterion in the native
+The stage gate requires signatures before proofs. The following were registered here before any
+proof attempt, approved at the stage gate as registered, and then proved without change to the
+statements; all are PROVED (section 1). `leapHom` makes `leap` additive, `regionSplit` splits
+the sites, and `lin_rec_native` states the criterion in the native
 coordinates, for the update `leap ⇑F` on `ι → Q × Q` itself. `lin_rec_wave` is its instance for
 the selected model's update `(ruleDynamics (waveRule d L 2 1)).φ`, conditional on ledger item
-(xiii). The holder `H` starts in the configuration `r`; the target `T` and the environment, every
-other site, are free. Building them adds the import `OIBridge.SecondOrderDrive` for
-`ruleDynamics`.
+(xiii): it is a theorem about the kernel's `waveRule` definition, and its reading as the
+substratum's own update holds only under that posit. The holder `H` starts in the configuration
+`r`; the target `T` and the environment, every other site, are free. The kernel file imports
+`OIBridge.SecondOrderDrive` for `ruleDynamics`.
 
 ```lean
 open OIBridge.SecondOrderCircuit (leap)
@@ -350,11 +360,26 @@ space too large). Output (`comp/linrec.out`; each entry `t:rank M_t,rank N_t,r_t
       t: rank M_t, rank N_t, r_t
       0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:0,0,0 5:1,0,1 6:2,0,2 7:1,0,1 8:0,0,0
 
-Reproduce with `python3 -I comp/linrec.py`. At these sizes a single-site holder with the
-environment free records no part of the target at any time (`r_t = 0`), while with no
-environment the holder records up to both components. At `L = 2` nothing reaches the holder. This
-is exact finite computation for these sizes and regions, not proof, and it is not yet tied to the
-kernel definitions: `lin_rec_wave` is the theorem that would make the matrices the native ones.
+Reproduce with `python3 -I comp/linrec.py`.
+
+**Correspondence with the kernel.** The script's coordinate `2k` is `(x k).1` and `2k + 1` is
+`(x k).2` at site `k`. Its one-step rows set the new first component to the old second and the
+new second to the sum of the second components over the `2d` axis neighbours, with multiplicity,
+plus the old first. That is `leap (waveF d L 2 1)`: `waveF` with `α = 1` sums `c (i + dir p)`
+over `p : Fin d × Bool`, `dir (k, true)` and `dir (k, false)` are the steps `+e_k` and `−e_k`,
+and `−x = x` in `ZMod 2`. `splitDyn` conjugates that map by `regionSplit`, which only restricts
+coordinates to `H`, `T` and the rest, so the script's `M_t` and `N_t` (holder rows and target or
+environment columns of the `t`-th power) are the matrices of `linM (splitDyn (waveHom d L 2 1) H T
+hHT) t` and `linN … t` in the coordinate bases, and `r_t` is the dimension of the quotient of
+the target by the `K_t` of `lin_rec_wave`. The direct-simulation control codes the step
+separately and agrees with `r_t` wherever it was run. This correspondence is stated, not
+kernel-checked.
+
+**Reading, conditional on ledger item (xiii).** At these sizes and for these regions, a
+single-site holder with the environment free records no part of the target at any time
+(`r_t = 0`), while with no environment the holder records up to both components; at `L = 2`
+nothing reaches the holder. This is exact finite computation at the listed sizes only. No general
+statement about single-site holders is made.
 
 ## 8. Provenance
 
