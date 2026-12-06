@@ -1053,9 +1053,10 @@ reading as in section 9.
 **Note: the free-holder notion includes transfer.** `lin_rec_free_holder`, like `HoldsRecord`,
 requires only that the holder's final state determine `f` of the target's initial state. It does
 not require the target, or anything else, to keep that information. A swap meets it with no
-readiness at all, and the positive control P1 is a swap. FREE YES is therefore not evidence that
-an observer can form records without readiness: it may be transfer of the target's content into
-the holder rather than a copy. The copy notion below separates the two.
+readiness at all, and the positive control P1 is a swap. A swap is a destructive measurement
+(14.8, rung (L2)), which needs no readiness. FREE YES is therefore not evidence of a copy
+(14.8, rung (L3)) without readiness: it may be transfer of the target's content into the holder.
+The copy notion below separates the two.
 
 **Copy: registered signatures.** The holder records `f` of the target's initial state,
 and `f` of the target's initial state is still recoverable outside the holder (from the target and
@@ -2098,6 +2099,11 @@ capabilities each native mechanism supports. I would investigate progressively s
 capabilities: Information transfer. Destructive measurement. Nondestructive recording. Persistent
 memory. Repeated measurement and memory reuse."
 
+The owner's decision (`amaybaum`, 2026-12-06, about 10:14Z; #914 comment 7455723609), verbatim: "An
+ordinary physical subsystem that acquires information about another subsystem can already
+constitute a minimal observer." "We should establish each capability separately and determine
+precisely what additional physical resources it requires."
+
 The decision of 10:00Z, quoted above, asks the same with every supplied environmental resource
 accounted for. This subsection takes the five capabilities in order, as rungs. A swap is a
 destructive measurement and is counted as one.
@@ -2107,14 +2113,18 @@ destructive measurement and is counted as one.
   `H` is disjoint from `T`.
 - *Holder start.* The holder starts **free** (its initial pairs `v` unrestricted) unless it is said
   to start **ready** (`v` fixed).
-- *Resources.* Every other site is fixed. The fixed sites, with any specific values they must take,
-  are the supplied environmental resources of the case.
+- *Resources.* Every other site is fixed unless a case states otherwise. For each rung a case
+  names the initial slot values its proof uses, with any specific values they must take; these are
+  the supplied environmental resources, and every other site may then be free. A set is called
+  *minimal* when the exact computation on the stated instances (14.9) shows that freeing any one of
+  its values breaks the rung; minimality is shown by that computation only, not proved. A set not
+  called minimal is only shown to be enough.
 - *Holder state.* For the linear rules the holder's pairs at `t` are `B_t v + M_t a + const`
   (`lin_region`, proved).
 
 **The rungs (each implies the one before only where stated).**
 - **(L1) Information transfer at `t`.** Some nonconstant function `f` of `a` is determined by the
-  state at `t` of the sites outside `T`.
+  state at `t` of the sites outside `T`, whatever `v` is (for a free holder).
 - **(L2) Destructive measurement at `t`.** The holder's state at `t` determines a nonconstant `f`
   of `a`, whatever `v` is (for a free holder), by a decoder fixed in advance. Nothing is required of
   what `T` keeps. A swap is an instance. (L2) implies (L1). For the linear rules, (L2) with a free
@@ -2122,9 +2132,9 @@ destructive measurement and is counted as one.
   `{a | M_t a ∈ range B_t}`. That criterion is `lin_rec_free_holder`, registered and not built; its
   paper derivation is `lin_rec` (proved) applied to the decomposition above.
 - **(L3) Nondestructive recording at `t`.** (L2) holds, and `f` is also determined by the state at
-  `t` of the sites outside the holder (target and environment): a copy, section 10's
-  `lin_copy_free_holder` (proved). The stronger form, *retained at the target*, asks that `T`'s own
-  state at `t` determine `f`.
+  `t` of the sites outside the holder (target and environment), whatever `v` is: a copy, section
+  10's `lin_copy_free_holder` (proved). The stronger form, *retained at the target*, asks that
+  `T`'s own state at `t` determine `f`.
 - **(L4) Persistent memory over a window.** (L2) holds for the same `f` at every time of a window
   of consecutive times. The decoder may depend on the time.
 - **(L5) Memory reuse.** The holder measures (L2) a nonconstant function of a target `T_1` at
@@ -2149,8 +2159,9 @@ on both slots and `M^{−1} = J M J` with `J(p, c) = (c, p)`. By R3-2, `M^{t_0 +
   - At `t_0`, `R` holds `T`'s initial pairs. `T` holds `R`'s, and each other site holds a
     translated environment value; the environment is invariant under the translation.
   - So `R` measures `T`'s full state, and nothing outside `R` depends on `a`: a swap, with no copy.
-  - *Resources:* every site outside `R ∪ T`, at any values. For a half ring there are none, in
-    agreement with `no_copy_unready` and with section 10's empty-environment cases.
+  - *Resources:* none, for every such `R`. `M^{t_0}` is a translation, so every other site may be
+    free. This agrees with `no_copy_unready` and with section 10's empty-environment cases.
+    Confirmed by exact computation on the instances, with every other site free.
   - At `q = 2` a free single site measures nothing (`wave_site_free_no_record`).
 - **(L3), dimension 1.** Take `L ≥ 4`, `H = {i}`, `T = {j}`, `j = i + L/2`, and every other site
   fixed.
@@ -2166,8 +2177,16 @@ on both slots and `M^{−1} = J M J` with `J(p, c) = (c, p)`. By R3-2, `M^{t_0 +
     `p_j` is copied while `c_j` is not.
   - The retained value sits at the environment sites `i ± 1`, not at the target. The target-retained
     form is OPEN.
-  - *Resources:* every site other than `i` and `j`; decoding uses the fixed values of `i ± 1` and
-    their neighbours.
+  - Exact computation on the instances, with every other site fixed, also finds full copies
+    (dimension 2) at `t_0 ± s` for `2 ≤ s ≤ L/2 − 1`. This is computation only, not proved.
+  - *Resources at `t_0 + 1`*, every other site free, confirmed by exact computation on the
+    instances:
+    - (L2) of the full pair: the current values `c_{j−1}` and `c_{j+1}`. Minimal.
+    - (L3), for `L ≥ 6`: in addition `c_{j+2}` and `p_{j+1}` (or the mirror pair `c_{j−2}`,
+      `p_{j−1}`). Enough, not minimal: `c_{j+2}` may be free, since site `i + 2` holds
+      `(Mx)(j + 2) = (c_{j+2}, …)`; `c_{j±1}` with `p_{j+1}` (or with `p_{j−1}`) is minimal.
+    - Decoding uses the initial values at `j ± 1` and `j ± 2`, which the translation carries to
+      `i ± 1` and `i ± 2`.
 - **(L4), a window of `L − 1` times.** Same `H` and `T`. For `|s| < L/2` the holder measures `T`'s
   full initial pair at `t_0 + s`.
   - *Proof.* The holder receives `(M^s x)(j)`. For `|s| < L/2 = dist(i, j)` this does not involve
@@ -2175,7 +2194,9 @@ on both slots and `M^{−1} = J M J` with `J(p, c) = (c, p)`. By R3-2, `M^{t_0 +
   - Its dependence on `x_j` is the site block of `M^{|s|}`, conjugated by `J` for `s < 0`. For
     `|s| < L`, Lemma E gives `u_n = [n even]`, so that block is the identity or the swap, up to
     sign. It is invertible.
-  - *Resources:* every site other than `i` and `j`.
+  - *Resources:* every site other than `i` and `j`. Minimal for the whole window: by exact
+    computation on the instances, freeing any one of their values breaks the full-pair
+    measurement at some time of it.
   - The window grows with `L`. Whether this bears on Q2 is for Q2, which is not authorized; no Q2
     conclusion is drawn.
 - **(L5), memory reuse.** Let `L ≥ 6`, holder `{i}` starting ready, `T_1 = {i + 1}` and
@@ -2184,9 +2205,11 @@ on both slots and `M^{−1} = J M J` with `J(p, c) = (c, p)`. By R3-2, `M^{t_0 +
   - At `t_0` it holds `j`'s fixed initial pair, so it is prepared again.
   - At `t_0 + 1` it holds `(c_j, c_{j−1} + c_{j+1} − p_j)`, so it measures `c_{T_2}`.
   - The holder is reset and reused by the same update.
-  - *Resources:* the holder's initial value (the first readiness), and `j`'s initial value (the
-    second readiness), carried to the holder by the half-turn. Also `i − 1`, `j − 1` and the rest.
-    Each readiness is supplied at time 0, and the reset consumes `j`'s.
+  - *Resources:* `x_i`, `c_{i−1}`, `x_j` and `c_{j−1}`; every other site may be free. Confirmed by
+    exact computation on the instances. Enough, not minimal: the holder's current value `c_i` may
+    be free, and `p_i`, `c_{i−1}`, `x_j`, `c_{j−1}` is minimal. The first readiness is the holder's
+    own initial value, the second is `j`'s initial pair, carried to the holder by the half-turn.
+    Each is supplied at time 0, and the reset consumes `j`'s.
   - More generally: if `T` is disjoint from `R ∪ R′`, with `R′ = R + L/2` fixed, then for
     `0 ≤ s < dist(R, R′)` the region `R` at `t_0 + s` measures exactly what the ready region `R′`
     measures at `s`. Beyond that bound it is OPEN.
@@ -2197,7 +2220,7 @@ on both slots and `M^{−1} = J M J` with `J(p, c) = (c, p)`. By R3-2, `M^{t_0 +
 `q ∣ 2d − 1`, and `L ≥ 5`. Let `H = {i}`, `T = {j}` with `j = i + e`, and every other site fixed.
 
 Site `s`'s pair at `t = 3` is `(−(U_1 x_0)_s + (U_2 x_1)_s, −(U_2 x_0)_s + (U_3 x_1)_s)`. For
-`L ≥ 5` no walk of length at most 3 wraps, and `(U_1, U_2, U_3)` is:
+`L ≥ 6` no walk of length at most 3 wraps, and `(U_1, U_2, U_3)` is:
 - `≡ (0, 0, 0)` on the diagonal;
 - `(1, 0, −2)` between neighbours. A walk of length 3 between neighbours takes the connecting step
   and a back-and-forth pair, in `6(d − 1) + 3 = 3(2d − 1) ≡ 0` ways;
@@ -2208,37 +2231,52 @@ So:
 - site `j` holds `(−p_i, −2c_i) + const`;
 - site `k` holds `(c_i − p_j, −p_i − 2c_j) + const`.
 
+At `L = 5`, `k = i + 2e = i − 3e`, so one walk of length 3 from `i` to `k` wraps: `(U_3)_{ki} = 1`,
+and site `k` holds `(c_i − p_j, −p_i + c_i − 2c_j) + const`. The other entries used are unchanged.
+Site `j` determines `x_i`, which removes the extra `c_i`.
+
 The rungs:
 - **(L1), (L2), (L3):** at `t = 3` the holder measures the full pair, and the outside (`j` and `k`)
-  determines it too: a full copy (dimension 2). The value is retained at the environment site `k`,
-  not at `j`; the target-retained form is OPEN. `L = 4` is not covered by this proof.
+  determines it too: a full copy (dimension 2), for `L ≥ 5`. The value is retained at the
+  environment site `k`, not at `j`; the target-retained form is OPEN. At `L = 4` the full copy is
+  checked only, by exact computation at `(d, q, L) = (2, 3, 4)` and `(3, 5, 4)`; it is not proved.
 - **(L4):** the holder's previous slot at `t = 4` is its current slot at `t = 3` (`leap_prev_succ`),
   so `c_j` is measured at `t = 3` and `t = 4`. Longer windows are OPEN.
 - **(L5):** OPEN.
-- *Resources:* every site other than `i` and `j`; decoding uses the fixed values within distance
-  3 of `j` and `k`.
+- *Resources:* for (L2), the sites within distance 3 of `i`, other than `i` and `j`; for (L3), in
+  addition those within distance 3 of `j` and `k`; every other site may be free. Shown to be
+  enough, by the cone of radius 3 and by exact computation at `(d, q, L) = (2, 3, 5)`, `(2, 3, 6)`,
+  `(2, 3, 7)` and `(3, 5, 5)`; not shown minimal.
 
 **Case C: odd degree (R3-6; outside (x)).** Let `A² = 1` over a commutative ring, with zero
 diagonal. Then `M³ x = (−A x_0, −A x_1)` and `M⁶ = 1`. Let `H = {i}`, `T = {j}`, with `A_{ij}` and
 `A_{ji}` units and every other site fixed.
 - **(L1), (L2):** at `t = 3` the holder holds `−A_{ij} x_j + const` and measures the full pair.
 - **(L3):** if some `k ∉ {i, j}` has `A_{kj}` a unit, then site `j` holds `−A_{ji} x_i + const`
-  and site `k` holds `−A_{ki} x_i − A_{kj} x_j + const`, so this is a full copy. Without such a `k`
-  it is a swap.
+  and site `k` holds `−A_{ki} x_i − A_{kj} x_j + const`, so this is a full copy. Over a field,
+  without such a `k` it is a swap; over a general ring that case is not treated, since nonzero
+  nonunit entries can leave information outside the holder.
   - Over `GF(2)`, `K4` and the cube satisfy `A² = 1` and copy; `K2` swaps.
   - For a general odd-degree coupling, the holder's first slot at `t = 3` is
     `p_j + (A²)_{ij} c_j + const`, so (L2) holds; (L3) is not treated.
 - **(L4):** `c_j` at `t = 3, 4` (previous slot). Longer windows are OPEN.
 - **(L5):** OPEN.
-- *Resources:* every site other than `i` and `j`.
+- *Resources:* for `A² = 1`, (L2) needs the neighbours of `i` other than `j`, and (L3) in addition
+  the neighbours of `j` and `k` other than `i` and `j`; every other site may be free. Shown to be
+  enough, from `M³ x = (−A x_0, −A x_1)` and by exact computation over `GF(2)` for `K4` and the
+  cube; not shown minimal. For the general odd-degree statement every other site is fixed.
 
-**Case D: the AND rule (R3-10; not the selected rule).** Fix `c_0(i − 2) = 0`, `p_0(i − 1) = 1` and
-`c_0(i + 2) = 1`; the other sites are fixed at any values. Let `H = {i}` and `T = {i + 1}`, both
-free.
+**Case D: the AND rule (R3-10; not the selected rule).** Let `L ≥ 5`. Fix `c_0(i − 2) = 0`,
+`p_0(i − 1) = 1` and `c_0(i + 2) = 1`; every other site may be free. Let `H = {i}` and
+`T = {i + 1}`, both free.
 - **(L1), (L2):** site `i`'s current value at `t = 2` is `p_0(i + 1)`.
   - *Proof.* `c_1(i − 1) = 1` and `c_1(i + 1) = b + p_0(i + 1)`, so
     `c_2(i) = (b + p_0(i + 1)) + b`.
   - The specific values are part of the resource.
+  - *Resources:* exactly the three slot values. Minimal: by exact computation over every
+    configuration at `L = 5, 6, 7, 8`, the record holds with every other value free, and freeing
+    any one of the three leaves no nonconstant function of the target's pair determined by the
+    holder at `t = 2`.
 - **(L3):** OPEN.
 - **(L4):** `p_0(i + 1)` at `t = 2, 3` (previous slot). Longer windows are OPEN.
 - **(L5):** OPEN.
@@ -2252,7 +2290,9 @@ or three sites with a fixed environment.
 **Deviation from the registered procedure.**
 - §13 registered for R3 a confirmation procedure: exact computation over one period, with the
   section 9 controls, for every PREP or SLICE YES. That procedure was not followed.
-- Every YES and every recording claim in this section rests on a paper proof.
+- Every YES and every recording claim in this section rests on a paper proof, except the
+  statements 14.8 marks as computation only: the minimality of resource sets, the further Case A
+  copies at `t_0 ± s`, and Case B at `L = 4`.
 - The writer's uncommitted evaluations are checks of the paper arguments only. They covered:
   - the 1D formulas at `L = 1..12`, `q ∈ {2, …, 9}`;
   - the `t = 2, 3` criterion at `(d, L, q) =` (2, 3, 3), (2, 4, 3), (2, 5, 3), (2, 4, 5), (3, 4, 5),
@@ -2260,7 +2300,11 @@ or three sites with a fixed environment.
   - the odd-degree graphs;
   - the AND rule at `L = 6, 7`;
   - the rung claims of 14.8 at small sizes (record and copy dimensions, the (L4) window at
-    `L = 6, 8, 10`, the (L5) construction, and the AND record at `L = 7`).
+    `L = 6, 8, 10`, the (L5) construction, and the AND record at `L = 7`);
+  - the resource sets of 14.8, with every other site free, and their minimality: Case A at
+    `q ∈ {3, 5, 7}`, `L ∈ {4, 6, 8, 10}` ((L3) and (L5) at `L ∈ {6, 8, 10}`); Case B at the
+    instances stated there; Case C for `K4` and the cube; Case D over every configuration at
+    `L = 5, 6, 7, 8`.
 - The independent review ran its own exact checks (independent non-author review of `e192c23a`,
   #1800 comment 7455586933).
   They are review checks only; the owner has not authorized them as the registered evidence.
@@ -2294,7 +2338,8 @@ or three sites with a fixed environment.
   - Every `F` at `t = 1` (R3-9).
 - *Within the ledger.* With odd alphabets the selected sum rule reaches (L1) to (L3) on the ring
   and in Case B, and (L4) and (L5) on the ring.
-- *Readiness.* Every one of these uses readiness supplied by a fixed environment at time 0.
+- *Readiness.* Every one of these except the swap of Case A uses readiness supplied by a fixed
+  environment at time 0.
 - *Posits.* No posit change is suggested under §A.29, and none is proposed.
 
 **Readiness budget (for the readiness-budget investigation under #1794).** R3 contributes the
@@ -2302,13 +2347,16 @@ following:
 - every positive preparation case moves readiness from the environment and creates none (D5, G);
 - preparing a region `V` from a fixed environment `E` needs `|V| ≤ |E|`, and leaves `V`'s initial
   state recoverable from `E` (T);
-- (L1) and (L2) as a swap need no ready site (Case A with a half ring);
+- (L1) and (L2) as a swap need no ready site (Case A at `qL/2`, for every `R` with
+  `R ∩ (R + L/2) = ∅`, with every other site free);
 - (L3) needs a ready site (`no_copy_unready`). In Cases A, B and C the retained value is stored in
   environment sites whose initial values were fixed, and decoding uses those values;
-- (L4) in Case A uses every site other than holder and target, fixed;
+- (L4) in Case A uses every site other than holder and target, fixed, and each is needed (minimal
+  on the instances);
 - (L5) in Case A consumes one supplied readiness per reset: the holder's own initial value, then a
   fixed environment site's value moved to the holder by the half-turn;
-- for the AND rule the needed resource is specific environment values, not mere fixedness.
+- for the AND rule the needed resource is three specific slot values, not mere fixedness, and
+  nothing else need be fixed.
 
 **Scope.**
 - These are statements about the kernel definitions `leap` and `waveF`, and, for R3-6, R3-10 and
@@ -2344,7 +2392,8 @@ following:
 | R3-10 | ELABORATING | Shows that the environment's value matters for nonlinear rules |
 | Rec-0 | ELABORATING | Immediate from section 10's decomposition |
 | Case A (L1), (L2); Case C | ELABORATING | Swap and copy read off a translation or an involution |
-| Case A (L3), (L4), (L5); Case B (L3) | NEW at corpus scope | Copies into a free single-site holder, a memory window growing with `L`, and a holder reset and reused, all by the selected rule's form |
+| Case A (L3), (L4) | NEW at corpus scope | Copies into a free single-site holder and a memory window growing with `L`, by the selected rule's form |
+| Case A (L5); Case B (L3) | ELABORATING | Case A (L5) is the (L2) of the ready region at `s`, translated by the half-turn; Case B's copy is an elementary walk count, like R3-5 |
 | Case D | ELABORATING | An instance |
 
 "NEW at corpus scope" claims no literature novelty.
@@ -2413,9 +2462,14 @@ theorem slice_prep_iff_cheb {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [Comm
         (fun i : R => ((leap (fun c => A.mulVec c))^[t + 1] x i).2) = y) ↔
       (∀ i ∈ R, ∀ j ∈ R, chebU A (t + 2) i j = 0 ∧ chebU A (t + 1) i j = 0)
 
--- Lemma D, for a unit S of any commutative ring (group-ring form)
+-- Lemma D, for a unit S of any commutative ring (group-ring form); chebU' is chebU for a scalar
+def chebU' {𝕜 : Type} [CommRing 𝕜] (z : 𝕜) : ℕ → 𝕜
+  | 0 => 0
+  | 1 => 1
+  | (n + 2) => z * chebU' z (n + 1) - chebU' z n
+
 theorem chebU_add_inv {𝕜 : Type} [CommRing 𝕜] (S : 𝕜ˣ) (n : ℕ) :
-    chebU' ((S : 𝕜) + (S⁻¹ : 𝕜ˣ)) (n + 1) = ∑ k in Finset.range (n + 1), ((S ^ (n : ℤ) * S ^ (-(2 * k : ℤ)) : 𝕜ˣ) : 𝕜)
+    chebU' ((S : 𝕜) + (S⁻¹ : 𝕜ˣ)) (n + 1) = ∑ k ∈ Finset.range (n + 1), ((S ^ (n : ℤ) * S ^ (-(2 * k : ℤ)) : 𝕜ˣ) : 𝕜)
 
 -- 2. half-turn, with the L = 4, q = 3 control by decide
 theorem ring_half_turn (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
@@ -2456,8 +2510,9 @@ theorem rec_of_linB_zero {V A E R : Type*} [AddCommGroup V] [AddCommGroup A] [Ad
       ∀ a a', linM φ t a = linM φ t a' → f a = f a'
 ```
 
-`chebU'` in the Lemma D sketch is `chebU` for a scalar argument. The half-turn instance of
-`rec_of_linB_zero` (Case A, (L2)) follows from `ring_half_turn`. Dropped from the earlier list:
+`chebU'`, defined in the Lemma D sketch, is `chebU` for a scalar argument. The half-turn
+instance of `rec_of_linB_zero` (Case A, (L2)) follows from `ring_half_turn`. Dropped from the
+earlier list:
 - `wave_site_prep_three`: elementary walk counting, for which `decide` instances suffice;
 - `wave_site_nofunc`: a corollary of `wave_site_return`;
 - G, T and R3-9: short; to be added only if a later statement consumes them.
