@@ -58,7 +58,8 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | Native and `waveRule` copy forms | not registered; scan in section 10 | OPEN |
 | Q1 site return, abstract (section 12) | `diag_pow_char2`, `site_return_char2`; operator forms `dot_pow_self_char2`, `site_return_lin`; general-ring matrix forms `diag_pow_char2_ring`, `site_return_char2_ring`; auxiliaries `alt_symm`, `alt_symm_pow`, `matrix_alt_char2`, `matrix_one_char2` | PROVED |
 | Q1 native corollaries, unrestricted initial configurations (section 12; read as the substratum only under ledger items (xiii), (viii) and (x)) | `wave_site_return`, `wave_noslice` (SLICE NO on every torus), `wave_site_free_no_record`; auxiliaries `wave_alt`, `wave_one` | PROVED |
-| R3, preparation and observational capabilities under alternative admissible dynamics (section 14) | paper statements G, T, R3-1 to R3-10, Rec-0 and the rungs of 14.8; candidate kernel names in section 14.10, not registered | paper proofs; first version reviewed (REVISE, mathematics accepted), revision unreviewed |
+| R3, kernel statements (section 14.10; review #1800 comment 7457175112) | `leap_cheb`, `slice_prep_iff_cheb`, `region_prep_iff_cheb`, `cheb_add_inv`, `ring_half_turn`, `ring_region_prep`, `ring_site_prep`, `wave_noslice_even`, `ring_slice_iff`, `ring_half_turn_swap`, `ring_copy_cur`, `ring_copy_cur_only`, `ring_window_fwd`, `ring_window_bwd`, `ring_memory_reuse`, `torus_copy_three`; controls in 14.10 | PROVED |
+| R3, other paper statements (section 14) | G, T, R3-5 to R3-10, Rec-0 and the rungs of 14.8 not in 14.10 | paper proofs; reviewed, accepted (#1800 comment 7456202326) |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -104,7 +105,8 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 108 propositions listed below. 105
+The file ends with one `#print axioms` line for each of the 108 propositions listed below, followed by
+the 33 lines of the R3 declarations (section 14.10). Of the 108, 105
 print "depends on axioms"; the other three, `formsRecord_iff_exists_record`, `swap_formsRecord` and
 `no_copy_unready`, print "does not depend on any axioms".
 
@@ -1749,8 +1751,9 @@ R2 stay pending.
 
 Status of everything in this section: paper derivations. The first version had an independent
 non-author review of `e192c23a` (#1800 comment 7455586933): REVISE; mathematics accepted; applied
-here. This revision is not yet reviewed. No kernel statement is registered or built, and no
-computation is committed. The Lean names in 14.10 are candidates for a later stage.
+here. The revision was reviewed at #1800 comments 7456201846 (REVISE) and 7456202100 (two
+defects), and accepted at `290e5a13` (#1800 comment 7456202326). No computation is committed.
+The statements listed in 14.10 are kernel-checked there.
 
 **Deviation from §13's decision rule.** §13's registered confirmation procedure (exact computation
 over one period for each PREP or SLICE YES) was not followed; the YES claims rest on paper proofs.
@@ -2326,7 +2329,7 @@ or three sites with a fixed environment.
 - *Within the form of (xiii), (x) and (xi), but not the rule Main §3.2 selects.* R3-10 and Case D.
   They show that the second-order form alone does not carry Q1's obstruction.
 
-**Per-case verdict (paper proofs, unreviewed; rungs of 14.8).** "yes" means proved on paper here.
+**Per-case verdict (paper proofs; rungs of 14.8; kernel-checked rungs in 14.10).** "yes" means proved on paper here.
 
 | Case | Ledger | Preparation | (L1) transfer, (L2) destructive measurement | (L3) nondestructive recording | (L4) persistent memory | (L5) reuse |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2443,86 +2446,97 @@ It is never available for `q = 2`, Main §3.2's instance.
 - The rungs marked OPEN in 14.8.
 - FUNC for multi-site regions beyond the grid (section 9).
 
-### 14.10 Candidate kernel statements (not registered, not type-checked)
+### 14.10 Kernel statements
 
-These are sketches for a later stage, kept to the substantive statements and listed in the
-recommended order, in the conventions of the kernel file (`leap`, `waveHom`, `splitDyn`, `linB`,
-`curR`). `chebU A n` is `U_{n−1}`, shifted so that the index is a natural number.
+The statements below are registered in `LEAN-PLAN.md` §3 and §5 of this directory (plan accepted
+at `56e983ea`) and proved in `lean/ObsFoundRecord.lean`, namespace `ObsFound`, section `R3`, at
+`10e4c12d6c6479ea1211d7cca40dea0fb972a3a6`. Recipe: plan §9, against Lean v4.33.0, the pinned
+Mathlib and `OIBridge` at `main` `a9aa5ae3408c2ebd3c4e33a4457b15e654d92a2a`. The file has no
+`sorry`, `admit` or `native_decide`. Independent non-author result review of `10e4c12d` (#1800
+comment 7457175112): ACCEPT WITH CHANGES; its changes are applied here.
 
-```lean
--- 1. infrastructure: chebU, Lemma C, criterion P, Lemma D
-def chebU {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜] (A : Matrix ι ι 𝕜) :
-    ℕ → Matrix ι ι 𝕜
-  | 0 => 0
-  | 1 => 1
-  | (n + 2) => A * chebU A (n + 1) - chebU A n
+**Labels (plan §6).** Each statement is in the file as registered, and each `#print axioms` line
+is `[propext, Classical.choice, Quot.sound]`. Every output is CONFIRMING: no statement is refuted,
+and no proof needs a hypothesis absent from the paper statement. Each paper statement keeps its
+class in 14.9; its evidence layer becomes a kernel-checked proof.
 
-theorem leap_cheb {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜] (A : Matrix ι ι 𝕜)
-    (n : ℕ) (x : ι → 𝕜 × 𝕜) (i : ι) :
-    (leap (fun c => A.mulVec c))^[n + 1] x i =
-      ((chebU A (n + 1)).mulVec (fun j => (x j).2) i - (chebU A n).mulVec (fun j => (x j).1) i,
-       (chebU A (n + 2)).mulVec (fun j => (x j).2) i - (chebU A (n + 1)).mulVec (fun j => (x j).1) i)
+| Plan §3 item | Names | Paper statement | Class in 14.9 | Label | §A.31 output |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `leap_cheb`, `slice_prep_iff_cheb`, `region_prep_iff_cheb`, `cheb_add_inv` | Lemma C, criterion P, Lemma D | ELABORATING | PROVED | CONFIRMING |
+| 2 | `ring_half_turn`, `ring_region_prep`, `ring_site_prep` | R3-2, R3-3 | NEW at corpus scope | PROVED | CONFIRMING |
+| 3 | `wave_noslice_even` | R3-4 | ELABORATING | PROVED | CONFIRMING |
+| 4 | `ring_slice_iff` | R3-1 | NEW at corpus scope | PROVED | CONFIRMING |
+| 5a | `ring_half_turn_swap` | Case A (L1), (L2) | ELABORATING | PROVED | CONFIRMING |
+| 5b | `ring_copy_cur`, `ring_copy_cur_only` | Case A (L3) | NEW at corpus scope | PROVED | CONFIRMING |
+| 5c | `ring_window_fwd`, `ring_window_bwd` | Case A (L4) | NEW at corpus scope | PROVED | CONFIRMING |
+| 5d | `ring_memory_reuse` | Case A (L5) | ELABORATING | PROVED | CONFIRMING |
+| 5e | `torus_copy_three` | Case B (L3) | ELABORATING | PROVED | CONFIRMING |
 
-theorem slice_prep_iff_cheb {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜]
-    (A : Matrix ι ι 𝕜) (R : Finset ι) (t : ℕ) (e : ι → 𝕜 × 𝕜) :
-    (∃ y : R → 𝕜, ∀ x : ι → 𝕜 × 𝕜, (∀ i, i ∉ R → x i = e i) →
-        (fun i : R => ((leap (fun c => A.mulVec c))^[t + 1] x i).2) = y) ↔
-      (∀ i ∈ R, ∀ j ∈ R, chebU A (t + 2) i j = 0 ∧ chebU A (t + 1) i j = 0)
+The `waveHom` statements concern the update `leap` with `waveHom d L q 1` on `ZMod q`. Read as
+statements about OI's substratum they carry ledger items (xiii), (viii) and (x), as in 14.9.
 
--- Lemma D, for a unit S of any commutative ring (group-ring form); chebU' is chebU for a scalar
-def chebU' {𝕜 : Type} [CommRing 𝕜] (z : 𝕜) : ℕ → 𝕜
-  | 0 => 0
-  | 1 => 1
-  | (n + 2) => z * chebU' z (n + 1) - chebU' z n
+**Controls (plan §5).** Each control below was proved, with its `#print axioms` line
+`[propext, Classical.choice, Quot.sound]`, at `708778b76`, the commit that registered the
+statements, before any label; it is unchanged at `10e4c12d`.
 
-theorem chebU_add_inv {𝕜 : Type} [CommRing 𝕜] (S : 𝕜ˣ) (n : ℕ) :
-    chebU' ((S : 𝕜) + (S⁻¹ : 𝕜ˣ)) (n + 1) = ∑ k ∈ Finset.range (n + 1), ((S ^ (n : ℤ) * S ^ (-(2 * k : ℤ)) : 𝕜ˣ) : 𝕜)
+| Control | Name | Covers (plan §3 item) |
+| --- | --- | --- |
+| C-idx | `control_cheb_index` | 1 |
+| K-inst | `control_half_turn_L4_q3` | 2, 4, 5a to 5d |
+| CC-even | `countercontrol_half_turn_q2` | 2, 4 |
+| CC-shift | `countercontrol_half_turn_shift` | 2 |
+| CC-odd | `countercontrol_noslice_odd` | 3 |
+| CC-window | `countercontrol_window_bound` | 5c |
+| CC-copy | `countercontrol_copy_unfixed` | 5b |
+| CC-div | `countercontrol_torus_div` | 5e |
 
--- 2. half-turn, with the L = 4, q = 3 control by decide
-theorem ring_half_turn (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
-    (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i : Fin 1 → ZMod L) :
-    (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x i = x (i + fun _ => ((L / 2 : ℕ) : ZMod L))
+The coordinate lemmas the controls use (`ringStep`, `waveHom_one_apply`, `iterate_leap_wave_one`,
+`torusStep2`, `pt2`, `pt2_eta`, `waveHom_two_apply`, `iterate_leap_wave_two`) print subsets of the
+same three axioms. `control_noslice_even_two` is a statement-fidelity check, not a control, and
+covers no label: it is `wave_noslice_even` at `q = 2`, with the type of Q1's `wave_noslice`. Its
+axiom line contained `sorryAx` through `wave_noslice_even` at `708778b76` and is
+`[propext, Classical.choice, Quot.sound]` from `16f1fc4c`, where that theorem is proved.
 
-theorem ring_half_turn_L4_q3 (x : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3) (i : Fin 1 → ZMod 4) :
-    (leap ⇑(waveHom 1 4 3 1))^[6] x i = x (i + fun _ => 2)
+**Unused hypotheses.** Two registered hypotheses are not used by the proofs.
+- `0 < s` in `ring_window_bwd`. At `s = 0` the conclusion is the half-turn swap read at the holder,
+  which is `ring_window_fwd` at `s = 0`; the hypothesis separates the two halves of the window.
+- `6 ≤ L` in `ring_memory_reuse`. At `L = 4`, `j − 1 = i + 1` and `j + 1 = i − 1`, so the fixed
+  values `x_j` and `c_{j−1}` fix both reused targets `c_{i+1}` and `c_{j+1}`: the statement holds
+  there with decoders that recover fixed values. For `L ≥ 6` both targets lie outside the fixed
+  set. The bound excludes this degenerate case and is not a necessary condition.
 
--- 3. even alphabets, every dimension
-theorem wave_noslice_even (d L q : ℕ) [NeZero L] (hq : Even q) (hq0 : q ≠ 0)
-    (R : Finset (Fin d → ZMod L)) (hR : R.Nonempty) (t : ℕ) :
-    (curR R (Q := ZMod q)).comp
-      (linB (splitDyn (waveHom d L q 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0
+The proved statements are therefore formally stronger than registered. No weaker-hypothesis
+variant is stated or claimed (plan §6).
 
--- 4. odd degree in characteristic 2
-theorem diag_pow_char2_odd {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜] [CharP 𝕜 2]
-    (A : Matrix ι ι 𝕜) (hs : A.IsSymm) (hd : ∀ i, A i i = 0) (hr : ∀ i, ∑ j, A i j = 1)
-    (k : ℕ) (i : ι) :
-    (A ^ k) i i = if Even k then 1 else 0
+**Resources used by the proofs.**
 
-theorem site_prep_odd_char2 {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜] [CharP 𝕜 2]
-    [Nontrivial 𝕜] (A : Matrix ι ι 𝕜) (hs : A.IsSymm) (hd : ∀ i, A i i = 0)
-    (hr : ∀ i, ∑ j, A i j = 1) (i : ι) (t : ℕ) :
-    ((chebU A (t + 1)) i i = 0 ∧ (chebU A t) i i = 0) ↔ t % 6 = 2 ∨ t % 6 = 3
+| Statement | Fixed sites | Other hypotheses |
+| --- | --- | --- |
+| `ring_half_turn_swap` | none | `L` even, `q` odd |
+| `ring_copy_cur`, `ring_copy_cur_only` | `p_{j+1}` only | `L` even, `q` odd, `L ≥ 4`; the proof uses it as `L ≥ 3` (a description of the proof, not a necessity result) |
+| `ring_window_fwd`, `ring_window_bwd` | every site other than `i` and `j` | `L` even, `q` odd, `s < L/2` |
+| `ring_memory_reuse` | exactly `p_i`, `c_{i−1}`, `x_j`, `c_{j−1}`; each is used by a decoder in the proof (a description of the proof, not a necessity result) | `L` even, `q` odd; `L ≥ 6` unused |
+| `torus_copy_three` | every site other than `i` and `i + e_k` | `L ≥ 5`, `q ∣ 2d − 1` |
 
--- 5. the ring dichotomy
-theorem ring_slice_iff (L q : ℕ) [NeZero L] (hq : 2 ≤ q) :
-    (∃ (R : Finset (Fin 1 → ZMod L)) (_ : R.Nonempty) (t : ℕ),
-        (curR R (Q := ZMod q)).comp
-          (linB (splitDyn (waveHom 1 L q 1) R ∅ (Finset.disjoint_empty_right R)) t) = 0) ↔
-      Even L ∧ Odd q
+CC-copy, CC-window and CC-div show that the fixed `p_{j+1}`, the window bound and the divisibility
+hypothesis are each used at one instance; CC-even and CC-odd do the same for the parity
+hypotheses. No control establishes that any other fixed value or bound is needed. The minimality
+of the resource sets of 14.8 is exhaustive finite computation, not proof.
 
--- 6. recording: a vanishing holder block gives free-holder recording of the functions of M_t a
-theorem rec_of_linB_zero {V A E R : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E]
-    (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (e : E) (h0 : linB φ t = 0) (f : A → R) :
-    (∃ dec : V → R, ∀ v a, dec ((⇑φ)^[t] (v, (a, e))).1 = f a) ↔
-      ∀ a a', linM φ t a = linM φ t a' → f a = f a'
-```
+**Budget (plan §7, §8).** Two writer sessions, one designated writer, no helper agent, no CI
+dispatch. Peak resident memory and time of each file check, against the imports-only baseline of
+6.32 GB (limit: baseline plus 2 GB):
 
-`chebU'`, defined in the Lemma D sketch, is `chebU` for a scalar argument. The half-turn
-instance of `rec_of_linB_zero` (Case A, (L2)) follows from `ring_half_turn`. Dropped from the
-earlier list:
-- `wave_site_prep_three`: elementary walk counting, for which `decide` instances suffice;
-- `wave_site_nofunc`: a corollary of `wave_site_return`;
-- G, T and R3-9: short; to be added only if a later statement consumes them.
+| Check | Commit | Time | Peak memory |
+| --- | --- | --- | --- |
+| Registration (16 `sorry` bodies) | `708778b76` | 17.3 s | 7.15 GB |
+| Session 1, items 1 to 4 (#1800 comment 7456850520) | `16f1fc4c` | 18.1 s | 7.29 GB |
+| Session 2, item 5 (#1800 comment 7457124162) | `10e4c12d` | 35.3 s | 7.24 GB |
+| Result review (#1800 comment 7457175112), baseline 6.41 GB | `10e4c12d` | 22.5 s | 7.37 GB |
+
+**Not registered.** The paper statements of section 14 outside the table above (G, T, R3-5 to
+R3-10, Rec-0 and the remaining rungs of 14.8) keep their paper status. R3-6 is not registered
+because no registered proof uses it.
 
 ## 15. Provenance
 
