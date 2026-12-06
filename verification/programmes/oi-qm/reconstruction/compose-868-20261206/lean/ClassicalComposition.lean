@@ -1,6 +1,7 @@
 /-
-  ClassicalComposition.lean — COMPOSE-868, targets T1a–T1e and T4: a simplex factor determines the
-  composite of the weak composite interface (COMP-1, `OIBridge.CompositeInterface`).
+  ClassicalComposition.lean — COMPOSE-868, targets T1a–T1e and T4: a simplex factor fixes, given the
+  product data, the body of every composite of the weak composite interface (COMP-1,
+  `OIBridge.CompositeInterface`): it is the minimal body.
 
   Conditional mathematics on the interface. The interface fields (product data, a convex body
   containing the products, product-test validity, normalization and, where stated, local
@@ -29,7 +30,8 @@
 
   T4 (bookkeeping, `robustlyValid_iff`): for compact factor bodies, a joint test of the coordinate
   model is an effect on every composite over the model's product data exactly when it is an effect
-  on the maximal body.
+  on the maximal body; with a simplex factor, exactly when it is an effect on the minimal body
+  (`robustlyValid_iff_minBody_of_simplexBody`, the corollary of T1c).
 
   Padding control (`padded_body_ne_minBody`): the padded pre-composite over `bitComposite`, which has
   both factors simplices and is not locally tomographic, has a body different from its minimal
@@ -304,6 +306,15 @@ def corr (P : PreComposite ΩA ΩB V) (e : (Fin dA → ℝ) →ᵃ[ℝ] ℝ)
     (f : (Fin dB → ℝ) →ᵃ[ℝ] ℝ) (ω : V) : ℝ :=
   P.prodEff ((2 : ℝ) • e - unitEff dA) ((2 : ℝ) • f - unitEff dB) ω
 
+/-- The correlation is the outcome-weighted sum of the four joint outcome probabilities. -/
+theorem corr_eq_outcomes (P : PreComposite ΩA ΩB V) (e : (Fin dA → ℝ) →ᵃ[ℝ] ℝ)
+    (f : (Fin dB → ℝ) →ᵃ[ℝ] ℝ) (ω : V) :
+    corr P e f ω = P.prodEff e f ω + P.prodEff (unitEff dA - e) (unitEff dB - f) ω
+      - P.prodEff e (unitEff dB - f) ω - P.prodEff (unitEff dA - e) f ω := by
+  simp only [corr, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply,
+      AffineMap.coe_sub, AffineMap.coe_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  ring
+
 /-- **T1d, barycentric form.** CHSH for a pre-composite whose second factor carries barycentric
 data. No local tomography. -/
 theorem chsh_le_two_of_bary (b : Bary ΩB n w) (hcA : IsCompact ΩA) (hconvA : Convex ℝ ΩA)
@@ -560,11 +571,21 @@ theorem robustlyValid_iff (hcA : IsCompact ΩA) (hcB : IsCompact ΩB)
     rw [hC] at hmax
     exact h ω hmax
 
+/-- With a simplex factor, a joint test of the coordinate model is robustly valid exactly when it is
+an effect on the minimal body. -/
+theorem robustlyValid_iff_minBody_of_simplexBody (hB : IsSimplexBody ΩB) (hcA : IsCompact ΩA)
+    (hconvA : Convex ℝ ΩA) (g : Model.Carrier dA dB →ᵃ[ℝ] ℝ) :
+    RobustlyValid ΩA ΩB g ↔ IsEffectOn ((Model.modelData dA dB).minBody ΩA ΩB) g := by
+  rw [robustlyValid_iff hcA (isCompact_of_isSimplexBody hB),
+    minBody_eq_maxBody_of_simplexBody hB hcA hconvA]
+
 end JointTests
 
 end
 
 #print axioms robustlyValid_iff
+#print axioms robustlyValid_iff_minBody_of_simplexBody
+#print axioms corr_eq_outcomes
 #print axioms exists_lhv_of_simplex
 #print axioms body_eq_minBody_of_simplex
 #print axioms minBody_eq_maxBody_of_simplex

@@ -441,8 +441,9 @@ theorem two_tEff_sub (a : Fin 3 → ℝ) : (2 : ℝ) • tEff a - unitEff 3 = ob
     Pi.add_apply, Pi.smul_apply, smul_eq_mul, unitEff_apply]
   ring
 
-/-- The correlation of two two-outcome tests at a table of the coordinate model, with the same
-definition as `corr` of `ClassicalComposition.lean`: the pairing of their `±1` observables. -/
+/-- The correlation of two two-outcome tests at a table of the coordinate model. It is definitionally
+`corr P` of `ClassicalComposition.lean` for `P` the maximal or the quantum ball-pair composite
+(checked by `rfl` when the two modules are compiled together). -/
 def corrM (e f : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ) (ω : Carrier 3 3) : ℝ :=
   (modelData 3 3).prodEff ((2 : ℝ) • e - unitEff 3) ((2 : ℝ) • f - unitEff 3) ω
 
@@ -630,7 +631,8 @@ theorem tau_not_mem_minBody {i₁ i₂ : Fin d} (h12 : i₁ ≠ i₂) {j₁ j₂
   linarith
 
 /-- **T3a.** For two Euclidean balls of dimensions at least two, the minimal and maximal bodies of
-the coordinate model differ: the interface does not determine the composite. -/
+the coordinate model differ; both are bodies of locally tomographic composites over the same product
+data (`Model.minComposite`, `Model.maxComposite`). -/
 theorem eball_minBody_ne_maxBody (hd : 2 ≤ d) (hd' : 2 ≤ d') :
     (modelData d d').minBody (TransitiveBody.eball d) (TransitiveBody.eball d') ≠
       (modelData d d').maxBody (TransitiveBody.eball d) (TransitiveBody.eball d') := by
