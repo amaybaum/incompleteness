@@ -7,7 +7,8 @@ v4.33.0, Mathlib and `OIBridge` at `main` `4a2c1d9bbffd72e13936fa194c1f607e90854
 review 2 (independent, non-author; #1796 comment 7454259367) of the later pushes: both ACCEPT WITH
 NITS; their findings are applied here. The confirming review of the Q1 revision and kernel build
 (independent, non-author; #1796 comment 7455296944) of `acb2ff7c`: ACCEPT WITH NITS; its findings
-are applied here.
+are applied here. Section 14 (R3): independent non-author review of `e192c23a` (#1800 comment
+7455586933): REVISE; mathematics accepted; applied here.
 
 ***
 
@@ -57,7 +58,7 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | Native and `waveRule` copy forms | not registered; scan in section 10 | OPEN |
 | Q1 site return, abstract (section 12) | `diag_pow_char2`, `site_return_char2`; operator forms `dot_pow_self_char2`, `site_return_lin`; general-ring matrix forms `diag_pow_char2_ring`, `site_return_char2_ring`; auxiliaries `alt_symm`, `alt_symm_pow`, `matrix_alt_char2`, `matrix_one_char2` | PROVED |
 | Q1 native corollaries, unrestricted initial configurations (section 12; read as the substratum only under ledger items (xiii), (viii) and (x)) | `wave_site_return`, `wave_noslice` (SLICE NO on every torus), `wave_site_free_no_record`; auxiliaries `wave_alt`, `wave_one` | PROVED |
-| R3, preparation under alternative admissible dynamics (section 14) | paper statements G, T, R3-1 to R3-10; candidate kernel names in section 14.9, not registered | paper proofs, unreviewed |
+| R3, preparation and observational capabilities under alternative admissible dynamics (section 14) | paper statements G, T, R3-1 to R3-10, Rec-0 and the rungs of 14.8; candidate kernel names in section 14.10, not registered | paper proofs; first version reviewed (REVISE, mathematics accepted), revision unreviewed |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -1649,7 +1650,7 @@ hypotheses: `F` is alternating for the dot product (`u ⬝ᵥ F u = 0` for every
 
 Q2 is pending until Q1's implications are understood.
 
-## 13. Proposed next bounded question: readiness beyond unrestricted configurations (not authorized)
+## 13. Proposed next bounded question: readiness beyond unrestricted configurations (R3 authorized, paper only; R1 and R2 pending)
 
 Authorization: as drafted, not authorized; this section was a proposal and no work under it had
 started. R3 was later authorized as paper only and is carried out in section 14; R1 and R2 are
@@ -1710,7 +1711,7 @@ exist, for other updates in the admissible class?
   pattern. No kernel work without a further owner decision.
 
 Order proposed: R3 first (cheapest, and it tests whether Q1's hypotheses are load-bearing in the
-native class), then R1, then R2. None is started.
+native class), then R1, then R2. As drafted, none was started; R3 is carried out in section 14.
 
 ## 14. R3: preparation under alternative admissible dynamics (paper only)
 
@@ -1727,25 +1728,32 @@ general impossibility theorems are equally valuable. Keep R1 and R2 pending unti
 Preserve H-prep and all other existing premise statuses. Prioritize substantive mathematical
 results suitable for Lean-driven discovery and apply minimum-sufficient verification."
 
+Owner decision (`amaybaum`, 2026-12-06T10:00Z; #914 comment 7455557074), operative parts, verbatim:
+"Preserve the distinction between preparation being dynamically possible and readiness being
+physically produced without initially supplied resources. Prioritize the outstanding recording
+question. Determine whether the positive preparation constructions enable subsequent reliable
+recording using the same native dynamics, accounting for every supplied environmental resource.
+Record the deviation from the registered computational confirmation procedure explicitly. The
+independent scratch checks may provide the missing evidence if authorized, but do not
+retrospectively treat the original procedure as having been followed. Distinguish results within
+the current posit ledger from mathematical counterexamples outside its conditions, particularly
+odd-degree couplings outside item (x). After review, recommend only the scientifically substantive
+statements for Lean formalization. Coordinate the findings with the readiness-budget investigation
+under #1794. Keep R1 and R2 pending, and leave H-prep and every other premise unchanged."
+
 Goal link: H-prep and OF-4 (#1794). R3 decides whether Q1's no-go (section 12) is a property of
 the selected rule `waveRule d L 2 1` or of reversible second-order updates in general, and so
 whether site readiness can be produced by an admissible update from a ready environment. R1 and
 R2 stay pending.
 
-Status of everything in this section: paper derivations, unreviewed. No kernel statement is
-registered or built, and no computation is committed. The Lean names below are candidates for a
-later stage.
+Status of everything in this section: paper derivations. The first version had an independent
+non-author review of `e192c23a` (#1800 comment 7455586933): REVISE; mathematics accepted; applied
+here. This revision is not yet reviewed. No kernel statement is registered or built, and no
+computation is committed. The Lean names in 14.10 are candidates for a later stage.
 
-**Deviation from §13's decision rule.** §13 registered for R3: "A case is PREP or SLICE YES only by
-exact computation over one period with the section 9 controls". The owner authorized R3 as paper
-only. Each PREP or SLICE YES below therefore rests on a paper proof of a statement covering every
-case it names, not on a committed computation. While drafting, small uncommitted evaluations were
-run to catch errors in the paper arguments. They agreed with every formula below on the cases
-they covered (1D: `L = 1..12`, alphabets `ZMod q` with `q ∈ {2, 3, 4, 5, 6, 7, 9}`; the d-dimensional
-`t = 2, 3` criterion at eight `(d, L, q)` choices; the odd-degree graphs `K2`, `K4`, the cube and
-the Petersen graph; the AND rule at `L = 6`). They are checks only and are not evidence for any
-statement. The second half of §13's rule stands: no posit change is adopted, and none is proposed
-(subsection 14.8).
+**Deviation from §13's decision rule.** §13's registered confirmation procedure (exact computation
+over one period for each PREP or SLICE YES) was not followed; the YES claims rest on paper proofs.
+The full record is in 14.9.
 
 ### 14.1 Setting and admissibility
 
@@ -1958,17 +1966,34 @@ Instances:
 - `d = 2`, `q = 3`: every site of every torus with `L ≥ 4` is prepared at `t = 3`.
 - `d = 3`, `q = 5`, likewise.
 - `d = 1` would need `q ∣ 1`, so on the ring short-time preparation never occurs, in agreement
-  with R3-1, whose first preparation time is `(q − 1)L/2`.
+  with R3-1, whose first slice preparation time is `(q − 1)L/2` and first full single-site
+  preparation time `(q − 1)L/2 + 1`.
 - The 1D obstruction at odd `L` does not extend: `d = 2`, `q = 3`, `L = 5` prepares a slice at
   `t = 2`.
 
-**What is not settled.** Whether `waveRule d L q 1` prepares any slice when `d ≥ 2`, `q` is odd
-and `q ∤ 2d − 1` (for example `d = 2`, `q = 5`) is OPEN.
-- R3-1 and R3-5 do not decide it.
-- Frobenius gives `M^q + M^{−q} = Σ_a (S_a^q + S_a^{−q})` in prime characteristic `q`. This is a
-  lead, not a proof.
-- The precise gap: the diagonal entries of `U_n(Σ_a (S_a + S_a^{−1}))` modulo `q` for `d ≥ 2` at
-  times beyond 3.
+**`t = 4`.** For `L ≥ 5`:
+- `(U_3)_{ii} = (A³)_{ii} = 0`.
+- `(U_4)_{ii} = (A⁴)_{ii} − 3(A²)_{ii} + 1`, since `U_4 = A⁴ − 3A² + 1`.
+- Closed walks of length 4 either stay on one axis (6 per axis) or use two axes, one back-and-forth
+  pair on each (24 per pair of axes). So `(A⁴)_{ii} = 6d + 12d(d − 1) = 12d² − 6d`.
+- Hence `(U_4)_{ii} = 12d² − 12d + 1`, and a single site's slice is prepared at `t = 4` iff
+  `q ∣ 12d² − 12d + 1`.
+
+Instances: 25 at `d = 2`, so `q = 5`; 73 at `d = 3`. The number is odd and `≡ 1 (mod 3)`, so the
+criterion never holds for `q = 2` or `q = 3`. This is a paper result.
+
+**What is not settled.** For `d ≥ 2` and odd `q` dividing neither `2d − 1` nor `12d² − 12d + 1`,
+whether `waveRule d L q 1` prepares any slice is OPEN. Examples are `d = 3` with `q = 7` or
+`q = 3`.
+- The review's exact checks (review checks only, not evidence here) found a slice at `d = 3`,
+  `q = 7`, `L = 4` (first at `t = 24`), and none within the orbit period at `L = 3, 5`, nor for
+  `d = 3`, `q = 3`, `L = 3, 4, 5`.
+- *Frobenius lead.* The one-step map satisfies `M + M^{−1} = A` on both slots, since
+  `M^{−1}(p, c) = (Ap − c, p)`. In prime characteristic `q`, Frobenius on the commutative algebra
+  generated by `M` and the shifts gives `M^q + M^{−q} = A^q = Σ_a (S_a^q + S_a^{−q})`. This is a lead,
+  not a proof.
+- *The precise gap.* The diagonal entries of `U_n(Σ_a (S_a + S_a^{−1}))` modulo `q` for `d ≥ 2`
+  at times beyond 4.
 
 ### 14.6 Odd-degree couplings in characteristic 2, and collective observables
 
@@ -1999,8 +2024,9 @@ every site at `t = 3`. For `K2` and `K4`, `A² = 1`, so the general identity
 
 With Q1, R3-6 gives both pure parity cases in characteristic 2. With every degree even, no site is
 ever prepared. With every degree odd, every site is prepared with period 6. A coupling with
-degrees of both parities has `(A^{2m})_{ii} = (A^m 1)_i`, which depends on the graph; that case is
-not treated. The cubic lattice has even coordination `2d` in every dimension, so in characteristic
+degrees of both parities has `(A^{2m})_{ii} = (A^m 1)_i` for a 0/1 coupling over `GF(2)` (over a
+general ring of characteristic 2, the square `((A^m 1)_i)²`), which depends on the graph; that case
+is not treated. The cubic lattice has even coordination `2d` in every dimension, so in characteristic
 2 the selected rule is always on the no-go side.
 
 **Statement R3-7 (single sites in characteristic 2 prepare no observable).** For
@@ -2057,41 +2083,247 @@ environment configuration: readiness supplied by the initial conditions in the s
 A general theory of which nonlinear `F` prepare is OPEN. R3-9 is the only obstruction proved for
 every `F`.
 
-### 14.8 Verdict, scope and classification
+### 14.8 Observational capabilities of the positive constructions
 
-**Verdict under §13's rule (paper form, deviation above).**
-- *The question.* §13 asks whether the no-go is a property of the selected model or of
-  second-order reversible updates in general.
-- *Not general.* Within the second-order form (xiii), PREP YES holds, by paper proof, for:
-  - the selected sum rule with odd alphabets: R3-1, R3-2 and R3-3 on even rings for every odd `q`;
-    R3-5 in `d` dimensions when `q ∣ 2d − 1`;
-  - odd-degree couplings in characteristic 2 (R3-6; outside (x));
-  - a nonlinear rule (R3-10; not the selected rule).
-- *Where the no-go extends.*
+The owner's emphasis (`amaybaum`, 2026-12-06T09:43Z; #914 comment 7455331628), verbatim:
+"Merely finding dynamics that escape Q1's obstruction is insufficient; we need to determine whether
+they actually support preparation and recording."
+
+The owner's decision (`amaybaum`, 2026-12-06T10:07Z, given in session), verbatim: "A swap transfers
+information. A copy creates an additional record while preserving the original information. The
+alternative native dynamics can apparently achieve the first. Whether they can achieve the second
+remains open. However, we should not require every physical measurement to preserve its target.
+Destructive measurements are also legitimate. The important question is which observational
+capabilities each native mechanism supports. I would investigate progressively stronger
+capabilities: Information transfer. Destructive measurement. Nondestructive recording. Persistent
+memory. Repeated measurement and memory reuse."
+
+The decision of 10:00Z, quoted above, asks the same with every supplied environmental resource
+accounted for. This subsection takes the five capabilities in order, as rungs. A swap is a
+destructive measurement and is counted as one.
+
+**Setting.**
+- *Regions.* The target `T` is a region. Its initial pairs `a` are free (unrestricted). The holder
+  `H` is disjoint from `T`.
+- *Holder start.* The holder starts **free** (its initial pairs `v` unrestricted) unless it is said
+  to start **ready** (`v` fixed).
+- *Resources.* Every other site is fixed. The fixed sites, with any specific values they must take,
+  are the supplied environmental resources of the case.
+- *Holder state.* For the linear rules the holder's pairs at `t` are `B_t v + M_t a + const`
+  (`lin_region`, proved).
+
+**The rungs (each implies the one before only where stated).**
+- **(L1) Information transfer at `t`.** Some nonconstant function `f` of `a` is determined by the
+  state at `t` of the sites outside `T`.
+- **(L2) Destructive measurement at `t`.** The holder's state at `t` determines a nonconstant `f`
+  of `a`, whatever `v` is (for a free holder), by a decoder fixed in advance. Nothing is required of
+  what `T` keeps. A swap is an instance. (L2) implies (L1). For the linear rules, (L2) with a free
+  holder is section 10's free-holder record: `f` is constant on the cosets of
+  `{a | M_t a ∈ range B_t}`. That criterion is `lin_rec_free_holder`, registered and not built; its
+  paper derivation is `lin_rec` (proved) applied to the decomposition above.
+- **(L3) Nondestructive recording at `t`.** (L2) holds, and `f` is also determined by the state at
+  `t` of the sites outside the holder (target and environment): a copy, section 10's
+  `lin_copy_free_holder` (proved). The stronger form, *retained at the target*, asks that `T`'s own
+  state at `t` determine `f`.
+- **(L4) Persistent memory over a window.** (L2) holds for the same `f` at every time of a window
+  of consecutive times. The decoder may depend on the time.
+- **(L5) Memory reuse.** The holder measures (L2) a nonconstant function of a target `T_1` at
+  `t_1`. At some `t_2 > t_1` its state does not depend on any free initial value (it is prepared
+  again). At `t_3 > t_2` it measures (L2) a nonconstant function of a second target `T_2`.
+  *Repeated measurement* of one quantity by a holder reset in between is the same with `T_2 = T_1`.
+
+**Rec-0 (vanishing holder block).** If `B_t = 0`, a free holder measures at `t` exactly what a
+ready holder measures: the functions of `M_t a`.
+
+*Proof.* The holder's pairs are `M_t a + const` whatever `v` is.
+
+`B_t = 0` is the holder's own preparation condition (criterion P), and it does not depend on which
+other sites are free. So each preparation time of a region is a time of (L2) for whatever its block
+from the free sites carries.
+
+**Case A: the half-turn (R3-1 to R3-3; within the ledger).** Let `L` be even and `q` odd, and put
+`t_0 = qL/2`. Write `M(p, c) = (c, Ac − p)` and `M^{−1}(p, c) = (Ap − c, p)`, so `M + M^{−1} = A`
+on both slots and `M^{−1} = J M J` with `J(p, c) = (c, p)`. By R3-2, `M^{t_0 + s} = S^{L/2} M^s`.
+
+- **(L1), (L2) as a swap.** Take `H = R` with `R ∩ (R + L/2) = ∅`, and `T = R + L/2`.
+  - At `t_0`, `R` holds `T`'s initial pairs. `T` holds `R`'s, and each other site holds a
+    translated environment value; the environment is invariant under the translation.
+  - So `R` measures `T`'s full state, and nothing outside `R` depends on `a`: a swap, with no copy.
+  - *Resources:* every site outside `R ∪ T`, at any values. For a half ring there are none, in
+    agreement with `no_copy_unready` and with section 10's empty-environment cases.
+  - At `q = 2` a free single site measures nothing (`wave_site_free_no_record`).
+- **(L3), dimension 1.** Take `L ≥ 4`, `H = {i}`, `T = {j}`, `j = i + L/2`, and every other site
+  fixed.
+  - At `t_0 + 1` the holder receives `(Mx)(j) = (c_j, c_{j−1} + c_{j+1} − p_j)`. Since `j ± 1 ≠ i`,
+    this is `(c_j, −p_j) + const`, and the holder measures the full pair.
+  - `c_j` also enters the second slot of `(Mx)(j ∓ 1)`, which the translation carries to the
+    environment sites `i ∓ 1`; that slot is `c_{j∓2} + c_j − p_{j∓1}`.
+    - For `L ≥ 6`, `j ∓ 2 ≠ i`, and the slot gives `c_j`.
+    - For `L = 4`, `j ∓ 2 = i`. Then `c_i` is read from the target site, which receives
+      `(Mx)(i) = (c_i, …)`.
+  - `p_j` enters only `(Mx)(j)`. So the copies are exactly the functions of `c_j`.
+  - At `t_0 − 1`, symmetrically, the holder receives `(M^{−1}x)(j)`, measures the full pair, and
+    `p_j` is copied while `c_j` is not.
+  - The retained value sits at the environment sites `i ± 1`, not at the target. The target-retained
+    form is OPEN.
+  - *Resources:* every site other than `i` and `j`; decoding uses the fixed values of `i ± 1` and
+    their neighbours.
+- **(L4), a window of `L − 1` times.** Same `H` and `T`. For `|s| < L/2` the holder measures `T`'s
+  full initial pair at `t_0 + s`.
+  - *Proof.* The holder receives `(M^s x)(j)`. For `|s| < L/2 = dist(i, j)` this does not involve
+    `x_i`, by the cone (`eq_of_not_reads`, OF-1.4; for `s < 0` through `M^{−1} = J M J`).
+  - Its dependence on `x_j` is the site block of `M^{|s|}`, conjugated by `J` for `s < 0`. For
+    `|s| < L`, Lemma E gives `u_n = [n even]`, so that block is the identity or the swap, up to
+    sign. It is invertible.
+  - *Resources:* every site other than `i` and `j`.
+  - The window grows with `L`. Whether this bears on Q2 is for Q2, which is not authorized; no Q2
+    conclusion is drawn.
+- **(L5), memory reuse.** Let `L ≥ 6`, holder `{i}` starting ready, `T_1 = {i + 1}` and
+  `T_2 = {j + 1}` with `j = i + L/2`. Every other site is fixed, among them `i − 1`, `j` and `j − 1`.
+  - At `t = 1` the holder's pair is `(c_i, c_{i−1} + c_{i+1} − p_i)`, so it measures `c_{T_1}`.
+  - At `t_0` it holds `j`'s fixed initial pair, so it is prepared again.
+  - At `t_0 + 1` it holds `(c_j, c_{j−1} + c_{j+1} − p_j)`, so it measures `c_{T_2}`.
+  - The holder is reset and reused by the same update.
+  - *Resources:* the holder's initial value (the first readiness), and `j`'s initial value (the
+    second readiness), carried to the holder by the half-turn. Also `i − 1`, `j − 1` and the rest.
+    Each readiness is supplied at time 0, and the reset consumes `j`'s.
+  - More generally: if `T` is disjoint from `R ∪ R′`, with `R′ = R + L/2` fixed, then for
+    `0 ≤ s < dist(R, R′)` the region `R` at `t_0 + s` measures exactly what the ready region `R′`
+    measures at `s`. Beyond that bound it is OPEN.
+  - Repeated measurement of one quantity by a reset holder is OPEN. The return `M^{qL} = 1` only
+    restores the initial configuration.
+
+**Case B: short-time preparation (R3-5; within the ledger).** Let `d ≥ 2`, `q` odd with
+`q ∣ 2d − 1`, and `L ≥ 5`. Let `H = {i}`, `T = {j}` with `j = i + e`, and every other site fixed.
+
+Site `s`'s pair at `t = 3` is `(−(U_1 x_0)_s + (U_2 x_1)_s, −(U_2 x_0)_s + (U_3 x_1)_s)`. For
+`L ≥ 5` no walk of length at most 3 wraps, and `(U_1, U_2, U_3)` is:
+- `≡ (0, 0, 0)` on the diagonal;
+- `(1, 0, −2)` between neighbours. A walk of length 3 between neighbours takes the connecting step
+  and a back-and-forth pair, in `6(d − 1) + 3 = 3(2d − 1) ≡ 0` ways;
+- `(0, 1, 0)` from `i` to `k = j + e`.
+
+So:
+- the holder holds `(−p_j, −2c_j) + const`;
+- site `j` holds `(−p_i, −2c_i) + const`;
+- site `k` holds `(c_i − p_j, −p_i − 2c_j) + const`.
+
+The rungs:
+- **(L1), (L2), (L3):** at `t = 3` the holder measures the full pair, and the outside (`j` and `k`)
+  determines it too: a full copy (dimension 2). The value is retained at the environment site `k`,
+  not at `j`; the target-retained form is OPEN. `L = 4` is not covered by this proof.
+- **(L4):** the holder's previous slot at `t = 4` is its current slot at `t = 3` (`leap_prev_succ`),
+  so `c_j` is measured at `t = 3` and `t = 4`. Longer windows are OPEN.
+- **(L5):** OPEN.
+- *Resources:* every site other than `i` and `j`; decoding uses the fixed values within distance
+  3 of `j` and `k`.
+
+**Case C: odd degree (R3-6; outside (x)).** Let `A² = 1` over a commutative ring, with zero
+diagonal. Then `M³ x = (−A x_0, −A x_1)` and `M⁶ = 1`. Let `H = {i}`, `T = {j}`, with `A_{ij}` and
+`A_{ji}` units and every other site fixed.
+- **(L1), (L2):** at `t = 3` the holder holds `−A_{ij} x_j + const` and measures the full pair.
+- **(L3):** if some `k ∉ {i, j}` has `A_{kj}` a unit, then site `j` holds `−A_{ji} x_i + const`
+  and site `k` holds `−A_{ki} x_i − A_{kj} x_j + const`, so this is a full copy. Without such a `k`
+  it is a swap.
+  - Over `GF(2)`, `K4` and the cube satisfy `A² = 1` and copy; `K2` swaps.
+  - For a general odd-degree coupling, the holder's first slot at `t = 3` is
+    `p_j + (A²)_{ij} c_j + const`, so (L2) holds; (L3) is not treated.
+- **(L4):** `c_j` at `t = 3, 4` (previous slot). Longer windows are OPEN.
+- **(L5):** OPEN.
+- *Resources:* every site other than `i` and `j`.
+
+**Case D: the AND rule (R3-10; not the selected rule).** Fix `c_0(i − 2) = 0`, `p_0(i − 1) = 1` and
+`c_0(i + 2) = 1`; the other sites are fixed at any values. Let `H = {i}` and `T = {i + 1}`, both
+free.
+- **(L1), (L2):** site `i`'s current value at `t = 2` is `p_0(i + 1)`.
+  - *Proof.* `c_1(i − 1) = 1` and `c_1(i + 1) = b + p_0(i + 1)`, so
+    `c_2(i) = (b + p_0(i + 1)) + b`.
+  - The specific values are part of the resource.
+- **(L3):** OPEN.
+- **(L4):** `p_0(i + 1)` at `t = 2, 3` (previous slot). Longer windows are OPEN.
+- **(L5):** OPEN.
+
+**Contrast, `q = 2` (Q1).** A free single-site holder never reaches (L2)
+(`wave_site_free_no_record`). Section 10's grid shows (L2) and (L3) for holders of two
+or three sites with a fixed environment.
+
+### 14.9 Verdict, scope and classification
+
+**Deviation from the registered procedure.**
+- §13 registered for R3 a confirmation procedure: exact computation over one period, with the
+  section 9 controls, for every PREP or SLICE YES. That procedure was not followed.
+- Every YES and every recording claim in this section rests on a paper proof.
+- The writer's uncommitted evaluations are checks of the paper arguments only. They covered:
+  - the 1D formulas at `L = 1..12`, `q ∈ {2, …, 9}`;
+  - the `t = 2, 3` criterion at `(d, L, q) =` (2, 3, 3), (2, 4, 3), (2, 5, 3), (2, 4, 5), (3, 4, 5),
+    (3, 3, 5), (2, 6, 3) and (3, 4, 3);
+  - the odd-degree graphs;
+  - the AND rule at `L = 6, 7`;
+  - the rung claims of 14.8 at small sizes (record and copy dimensions, the (L4) window at
+    `L = 6, 8, 10`, the (L5) construction, and the AND record at `L = 7`).
+- The independent review ran its own exact checks (independent non-author review of `e192c23a`,
+  #1800 comment 7455586933).
+  They are review checks only; the owner has not authorized them as the registered evidence.
+- The registered procedure is not satisfied, and nothing here treats it as satisfied.
+
+**Within the posit ledger versus outside it.**
+- *Within (xiii), (viii), (x) and (xi), with the alphabet `ZMod q` that (xiii) admits.* Main §3.2
+  displays `q = 2`. The results here are R3-1 to R3-5 (with the `t = 4` criterion), R3-7, R3-8,
+  Rec-0, Cases A and B of 14.8, and R3-9 for every `F`.
+- *Outside (x).* R3-6 and Case C: odd-degree couplings, which the cubic lattice's coordination `2d`
+  excludes. They are mathematical counterexamples to the generality of Q1's argument, not results
+  about the substratum model.
+- *Within the form of (xiii), (x) and (xi), but not the rule Main §3.2 selects.* R3-10 and Case D.
+  They show that the second-order form alone does not carry Q1's obstruction.
+
+**Per-case verdict (paper proofs, unreviewed; rungs of 14.8).** "yes" means proved on paper here.
+
+| Case | Ledger | Preparation | (L1) transfer, (L2) destructive measurement | (L3) nondestructive recording | (L4) persistent memory | (L5) reuse |
+| --- | --- | --- | --- | --- | --- | --- |
+| A: R3-1 to R3-3, ring, odd `q`, even `L` | within | yes | yes; full pairs of `R + L/2` at `qL/2` as a swap | yes, dimension 1 at `qL/2 ± 1`, retained in the environment; target-retained OPEN | yes, full pair over `L − 1` consecutive times | yes, holder reset by a fixed environment site; repeated measurement of one quantity OPEN |
+| B: R3-5, `q ∣ 2d − 1` | within | yes | yes, a neighbour's full pair at `t = 3` | yes, full pair (`L ≥ 5`), retained in the environment | `c_j` over two times; longer OPEN | OPEN |
+| C: R3-6, odd degree | outside (x) | yes | yes; full pair for involutive `A` | yes for involutive `A` with a third neighbour of `j`; `K2` a swap | two times; longer OPEN | OPEN |
+| D: R3-10, AND rule | form of (xiii), not the selected rule | yes, for 6 of 16 local environment values | yes, for a specific environment value | OPEN | two times; longer OPEN | OPEN |
+| `q = 2` (Q1, contrast) | within | never | section 10 grid: free-holder records for two- and three-site holders; (L2) never for a single-site free holder | section 10 grid: two- and three-site holders | not examined | not examined |
+
+- *The §13 question.* Q1's obstruction is not a property of second-order reversible updates in
+  general.
+- *Where the obstruction extends.*
   - Every even alphabet in every dimension (R3-4).
   - Every alphabet on odd rings (R3-1).
   - Every `F` at `t = 1` (R3-9).
-- *Load-bearing hypotheses.* The characteristic 2 of Q1, and more precisely the parity of the
-  alphabet together with the parity of the coordination, are load-bearing.
-- *Transfer in every case.* Every positive case is a transfer into a fixed environment (T), and
-  in the nonlinear case the environment's value matters.
-- *Posits.* No posit change is suggested by these results under §A.29, and none is proposed.
+- *Within the ledger.* With odd alphabets the selected sum rule reaches (L1) to (L3) on the ring
+  and in Case B, and (L4) and (L5) on the ring.
+- *Readiness.* Every one of these uses readiness supplied by a fixed environment at time 0.
+- *Posits.* No posit change is suggested under §A.29, and none is proposed.
+
+**Readiness budget (for the readiness-budget investigation under #1794).** R3 contributes the
+following:
+- every positive preparation case moves readiness from the environment and creates none (D5, G);
+- preparing a region `V` from a fixed environment `E` needs `|V| ≤ |E|`, and leaves `V`'s initial
+  state recoverable from `E` (T);
+- (L1) and (L2) as a swap need no ready site (Case A with a half ring);
+- (L3) needs a ready site (`no_copy_unready`). In Cases A, B and C the retained value is stored in
+  environment sites whose initial values were fixed, and decoding uses those values;
+- (L4) in Case A uses every site other than holder and target, fixed;
+- (L5) in Case A consumes one supplied readiness per reset: the holder's own initial value, then a
+  fixed environment site's value moved to the holder by the half-turn;
+- for the AND rule the needed resource is specific environment values, not mere fixedness.
 
 **Scope.**
-- These are statements about the kernel definitions `leap` and `waveF` (and, for R3-6 and R3-10,
-  about couplings and rules that are not the selected one).
+- These are statements about the kernel definitions `leap` and `waveF`, and, for R3-6, R3-10 and
+  Cases C and D, about couplings and rules other than the selected one.
 - Read as statements about OI's substratum, the `waveRule` results are conditional on ledger items
-  (xiii), (viii) and (x). Their alphabet is `ZMod q`, which (xiii) admits as a finite abelian
-  group, while Main §3.2 displays `q = 2`.
+  (xiii), (viii) and (x).
 - No physical applicability beyond the native model is claimed.
-- Every statement concerns unrestricted initial configurations of the region with a fixed
+- Every statement concerns unrestricted initial configurations of the free regions, with a fixed
   environment. Restricted and correlated ensembles are R1 and R2, which stay pending.
 - H-prep and every other premise keep their statuses.
-- For odd `q` the selected rule produces site readiness by evolution, but only from the
-  environment's readiness at `0`, so readiness is moved, not created (D5, G, T). Whether a ready
-  environment is itself sourced is untouched.
-- These results concern preparation, not visible transition probabilities. They do not test
-  Main's alphabet-size hypothesis (§1.2 Remark).
+- That preparation and recording are dynamically possible from a supplied ready environment is
+  what is shown. It does not show readiness physically produced without initially supplied
+  resources; G and T exclude that for every reversible update.
+- These results concern preparation and recording, not visible transition probabilities. They do
+  not test Main's alphabet-size hypothesis (§1.2 Remark).
 
 **Classification (§A.31), with the literature.**
 
@@ -2100,16 +2332,20 @@ every `F`.
 | G (global reversibility) | CONFIRMING | Landauer 1961; Bennett 1973 |
 | T (fixed environment forces transfer) | CONFIRMING | Counting, the injective form of `lin_prep_surjective`; A-THEOREM-RESULT's dual |
 | Lemma C, criterion P, short-time criterion | ELABORATING | Standard second-order (Fredkin) solution by Chebyshev polynomials |
-| Lemma D, Lemma E | ELABORATING | `U_n(z + z⁻¹) = Σ z^{n−2k}` is standard; the counts are elementary |
-| R3-1 (ring iff) | NEW at corpus scope | A complete characterization; not found stated |
-| R3-2, R3-3 (half-turn) | NEW at corpus scope | An explicit positive construction for the selected rule's form; periods of additive automata are classical (Martin, Odlyzko and Wolfram 1984), and this identity was not found stated |
-| R3-4 (even alphabets) | NEW at corpus scope | Extends Q1 from `q = 2` to every even `q` and every `d` by reduction mod 2 |
-| R3-5 (short-time preparation) | NEW at corpus scope | First native preparation in `d ≥ 2`; elementary |
-| R3-6 (odd degree, period 6) | NEW at corpus scope | The mirror of Q1; not found stated |
+| Lemma D, Lemma E | ELABORATING | `U_n(z + z⁻¹) = Σ z^{n−2k}` is standard; in 1D it is the exact discrete d'Alembert solution `f(i + t) + g(i − t)` of the lattice wave equation; the counts are elementary |
+| R3-1 (ring iff) | NEW at corpus scope | A complete characterization; the known structure behind it is the discrete d'Alembert solution; not found stated |
+| R3-2, R3-3 (half-turn) | NEW at corpus scope | The d'Alembert solution with the mod-`q` cancellation of the winding term; periods of additive automata are classical (Martin, Odlyzko and Wolfram 1984); the identity was not found stated |
+| R3-4 (even alphabets) | ELABORATING | A corollary of `wave_site_return` by a ring map, like R3-7 |
+| R3-5, and the `t = 4` criterion | ELABORATING | Elementary walk counts |
+| R3-6 (odd degree, period 6) | NEW at corpus scope | The mirror of Q1; outside (x); not found stated |
 | R3-7 | ELABORATING | A corollary of `wave_site_return` |
 | R3-8 | ELABORATING | An instance separating observable from slice |
 | R3-9 | ELABORATING | `lin_prep_native_one` without additivity |
 | R3-10 | ELABORATING | Shows that the environment's value matters for nonlinear rules |
+| Rec-0 | ELABORATING | Immediate from section 10's decomposition |
+| Case A (L1), (L2); Case C | ELABORATING | Swap and copy read off a translation or an involution |
+| Case A (L3), (L4), (L5); Case B (L3) | NEW at corpus scope | Copies into a free single-site holder, a memory window growing with `L`, and a holder reset and reused, all by the selected rule's form |
+| Case D | ELABORATING | An instance |
 
 "NEW at corpus scope" claims no literature novelty.
 
@@ -2121,72 +2357,81 @@ every `F`.
 
 *What was found.*
 - Fredkin's second-order construction (Toffoli and Margolus 1987).
-- Polynomial (Lucas, Fibonacci, Chebyshev) forms of second-order mod-2 automata: Vlasov,
-  arXiv:1407.6553.
-- Periods of additive automata via their polynomials: Martin, Odlyzko and Wolfram, Commun. Math.
-  Phys. 93 (1984) 219; σ-automata, arXiv:2502.10898.
+- Polynomial forms of second-order mod-2 automata: Vlasov, arXiv:1407.6553.
+- Periods of additive automata: Martin, Odlyzko and Wolfram, Commun. Math. Phys. 93 (1984) 219;
+  σ-automata, arXiv:2502.10898.
 - Periods of Chebyshev maps over finite fields.
 
-No source was found stating the preparation (site-reset) question, the half-turn identity, the
-odd/even alphabet dichotomy or the period-6 odd-degree pattern. The search was not exhaustive.
+No source was found stating the preparation or recording questions, the half-turn identity, the
+odd/even alphabet dichotomy or the period-6 pattern. The search was not exhaustive.
 
-**Productivity test (§A.31, as fixed for Q1 in section 12).** R3 passes. It yields facts strictly
-stronger than a restatement:
+**Productivity test (§A.31, as fixed for Q1 in section 12).** R3 passes. It yields:
 - an exact dichotomy for the ring (R3-1);
-- a lifting of the no-go to every even alphabet in every dimension (R3-4);
-- positive constructions (R3-2, R3-5, R3-6, R3-10), each a demonstration that the conclusion of
-  Q1 fails once one of its hypotheses is dropped.
+- a lifting of the no-go to every even alphabet (R3-4);
+- positive constructions of preparation and of the rungs (L1) to (L5);
 
-These constrain the reading of H-prep. With the selected sum rule, site readiness from a fixed
-environment is available exactly when the alphabet's parity allows it (on the ring: odd `q`, even
-`L`). It is never available for `q = 2`, Main §3.2's instance.
+each strictly stronger than a restatement. For the selected sum rule with a fixed environment, site
+readiness is available as follows:
+- on the ring, exactly when `q` is odd and `L` is even;
+- in every dimension, never for even `q`;
+- for odd `q` and `d ≥ 2`, at least where `q ∣ 2d − 1` (at `t = 2, 3`) or
+  `q ∣ 12d² − 12d + 1` (slice at `t = 4`), and otherwise OPEN.
+
+It is never available for `q = 2`, Main §3.2's instance.
 
 **OPEN.**
-- `d ≥ 2`, odd `q ∤ 2d − 1` (14.5).
+- The remaining `d ≥ 2`, odd `q` instances (14.5).
 - The exact family of prepared regions on even rings beyond `R ∩ (R + L/2) = ∅`.
 - Mixed-parity couplings in characteristic 2.
-- Which nonlinear `F` prepare.
+- Which nonlinear `F` prepare or record.
+- The rungs marked OPEN in 14.8.
 - FUNC for multi-site regions beyond the grid (section 9).
-- General finite rings other than `ZMod q` beyond the characteristic statements of R3-1 and R3-4.
 
-### 14.9 Candidate kernel statements (not registered, not type-checked)
+### 14.10 Candidate kernel statements (not registered, not type-checked)
 
-These are sketches for a later stage, in the conventions of the kernel file (`leap`, `waveHom`,
-`splitDyn`, `linB`, `curR`); the substantive ones come first. `chebU A n` is `U_{n−1}`, shifted so
-that the index is a natural number.
+These are sketches for a later stage, kept to the substantive statements and listed in the
+recommended order, in the conventions of the kernel file (`leap`, `waveHom`, `splitDyn`, `linB`,
+`curR`). `chebU A n` is `U_{n−1}`, shifted so that the index is a natural number.
 
 ```lean
--- U_{n-1}: chebU A 0 = 0, chebU A 1 = 1
+-- 1. infrastructure: chebU, Lemma C, criterion P, Lemma D
 def chebU {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜] (A : Matrix ι ι 𝕜) :
     ℕ → Matrix ι ι 𝕜
   | 0 => 0
   | 1 => 1
   | (n + 2) => A * chebU A (n + 1) - chebU A n
 
--- R3-1 (ring dichotomy)
-theorem ring_slice_iff (L q : ℕ) [NeZero L] (hq : 2 ≤ q) :
-    (∃ (R : Finset (Fin 1 → ZMod L)) (_ : R.Nonempty) (t : ℕ),
-        (curR R (Q := ZMod q)).comp
-          (linB (splitDyn (waveHom 1 L q 1) R ∅ (Finset.disjoint_empty_right R)) t) = 0) ↔
-      Even L ∧ Odd q
+theorem leap_cheb {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜] (A : Matrix ι ι 𝕜)
+    (n : ℕ) (x : ι → 𝕜 × 𝕜) (i : ι) :
+    (leap (fun c => A.mulVec c))^[n + 1] x i =
+      ((chebU A (n + 1)).mulVec (fun j => (x j).2) i - (chebU A n).mulVec (fun j => (x j).1) i,
+       (chebU A (n + 2)).mulVec (fun j => (x j).2) i - (chebU A (n + 1)).mulVec (fun j => (x j).1) i)
 
--- R3-2 (half-turn)
+theorem slice_prep_iff_cheb {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜]
+    (A : Matrix ι ι 𝕜) (R : Finset ι) (t : ℕ) (e : ι → 𝕜 × 𝕜) :
+    (∃ y : R → 𝕜, ∀ x : ι → 𝕜 × 𝕜, (∀ i, i ∉ R → x i = e i) →
+        (fun i : R => ((leap (fun c => A.mulVec c))^[t + 1] x i).2) = y) ↔
+      (∀ i ∈ R, ∀ j ∈ R, chebU A (t + 2) i j = 0 ∧ chebU A (t + 1) i j = 0)
+
+-- Lemma D, for a unit S of any commutative ring (group-ring form)
+theorem chebU_add_inv {𝕜 : Type} [CommRing 𝕜] (S : 𝕜ˣ) (n : ℕ) :
+    chebU' ((S : 𝕜) + (S⁻¹ : 𝕜ˣ)) (n + 1) = ∑ k in Finset.range (n + 1), ((S ^ (n : ℤ) * S ^ (-(2 * k : ℤ)) : 𝕜ˣ) : 𝕜)
+
+-- 2. half-turn, with the L = 4, q = 3 control by decide
 theorem ring_half_turn (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
     (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i : Fin 1 → ZMod L) :
     (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x i = x (i + fun _ => ((L / 2 : ℕ) : ZMod L))
 
--- R3-4 (even alphabets, every dimension)
+theorem ring_half_turn_L4_q3 (x : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3) (i : Fin 1 → ZMod 4) :
+    (leap ⇑(waveHom 1 4 3 1))^[6] x i = x (i + fun _ => 2)
+
+-- 3. even alphabets, every dimension
 theorem wave_noslice_even (d L q : ℕ) [NeZero L] (hq : Even q) (hq0 : q ≠ 0)
     (R : Finset (Fin d → ZMod L)) (hR : R.Nonempty) (t : ℕ) :
     (curR R (Q := ZMod q)).comp
       (linB (splitDyn (waveHom d L q 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0
 
--- R3-5 (b) (full single-site preparation at t = 3)
-theorem wave_site_prep_three (d L q : ℕ) [NeZero L] (hL : 4 ≤ L) (hd : 1 ≤ d) (hq : q ∣ 2 * d - 1)
-    (i : Fin d → ZMod L) :
-    linB (splitDyn (waveHom d L q 1) {i} ∅ (Finset.disjoint_empty_right _)) 3 = 0
-
--- R3-6 (odd degree in characteristic 2)
+-- 4. odd degree in characteristic 2
 theorem diag_pow_char2_odd {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜] [CharP 𝕜 2]
     (A : Matrix ι ι 𝕜) (hs : A.IsSymm) (hd : ∀ i, A i i = 0) (hr : ∀ i, ∑ j, A i j = 1)
     (k : ℕ) (i : ι) :
@@ -2197,43 +2442,25 @@ theorem site_prep_odd_char2 {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [Comm
     (hr : ∀ i, ∑ j, A i j = 1) (i : ι) (t : ℕ) :
     ((chebU A (t + 1)) i i = 0 ∧ (chebU A t) i i = 0) ↔ t % 6 = 2 ∨ t % 6 = 3
 
--- criterion P (any commutative ring), stated for the slice at t + 1
-theorem slice_prep_iff_cheb {ι 𝕜 : Type} [Fintype ι] [DecidableEq ι] [CommRing 𝕜]
-    (A : Matrix ι ι 𝕜) (R : Finset ι) (t : ℕ) (e : ι → 𝕜 × 𝕜) :
-    (∃ y : R → 𝕜, ∀ x : ι → 𝕜 × 𝕜, (∀ i, i ∉ R → x i = e i) →
-        (fun i : R => ((leap (fun c => A.mulVec c))^[t + 1] x i).2) = y) ↔
-      (∀ i ∈ R, ∀ j ∈ R, chebU A (t + 2) i j = 0 ∧ chebU A (t + 1) i j = 0)
+-- 5. the ring dichotomy
+theorem ring_slice_iff (L q : ℕ) [NeZero L] (hq : 2 ≤ q) :
+    (∃ (R : Finset (Fin 1 → ZMod L)) (_ : R.Nonempty) (t : ℕ),
+        (curR R (Q := ZMod q)).comp
+          (linB (splitDyn (waveHom 1 L q 1) R ∅ (Finset.disjoint_empty_right R)) t) = 0) ↔
+      Even L ∧ Odd q
 
--- R3-7, R3-9, T, G
-theorem wave_site_nofunc {W : Type} (d L : ℕ) [NeZero L] (i : Fin d → ZMod L) (t : ℕ)
-    (e : (Fin d → ZMod L) → ZMod 2 × ZMod 2) (p : ZMod 2 × ZMod 2 → W)
-    (h : ∃ w, ∀ x, (∀ j, j ≠ i → x j = e j) →
-      p ((leap ⇑(waveHom d L 2 1))^[t] x i) = w) (u v : ZMod 2 × ZMod 2) : p u = p v
-
-theorem leap_noslice_one {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] [Nontrivial Q]
-    (F : (ι → Q) → (ι → Q)) (R : Finset ι) (hR : R.Nonempty) (e : ι → Q × Q) :
-    ¬ ∃ y : R → Q, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
-        (fun i : R => (leap F x i).2) = y
-
-theorem prep_transfer {V E : Type*} (φ : V × E → V × E) (hφ : Function.Injective φ) (t : ℕ)
-    (e : E) (h : ∃ v₀, ∀ v, (φ^[t] (v, e)).1 = v₀) :
-    Function.Injective fun v => (φ^[t] (v, e)).2
-
-theorem global_no_const {X Y : Type*} (φ : X → X) (hφ : Function.Surjective φ) (t : ℕ)
-    (g : X → Y) (h : ∃ y, ∀ x, g (φ^[t] x) = y) (x x' : X) : g x = g x'
+-- 6. recording: a vanishing holder block gives free-holder recording of the functions of M_t a
+theorem rec_of_linB_zero {V A E R : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E]
+    (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (e : E) (h0 : linB φ t = 0) (f : A → R) :
+    (∃ dec : V → R, ∀ v a, dec ((⇑φ)^[t] (v, (a, e))).1 = f a) ↔
+      ∀ a a', linM φ t a = linM φ t a' → f a = f a'
 ```
 
-Recommended order for a later Lean stage:
-1. `ring_half_turn` and `wave_noslice_even`, the positive construction and the lifting;
-2. `ring_slice_iff`, the dichotomy, which needs the counts of Lemma E;
-3. `diag_pow_char2_odd` and `site_prep_odd_char2`, which reuse section 12's machinery;
-4. `wave_site_prep_three`;
-5. criterion P;
-6. `wave_site_nofunc`;
-7. R3-9, T and G, which are short.
-
-`ring_half_turn` may be proved by evaluating `chebU` through Lemma D, or for fixed `L` and `q` by
-`decide`. Instances such as `L = 4`, `q = 3` (`M^6` the translation by 2) are cheap controls.
+`chebU'` in the Lemma D sketch is `chebU` for a scalar argument. The half-turn instance of
+`rec_of_linB_zero` (Case A, (L2)) follows from `ring_half_turn`. Dropped from the earlier list:
+- `wave_site_prep_three`: elementary walk counting, for which `decide` instances suffice;
+- `wave_site_nofunc`: a corollary of `wave_site_return`;
+- G, T and R3-9: short; to be added only if a later statement consumes them.
 
 ## 15. Provenance
 
