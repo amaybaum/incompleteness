@@ -1,0 +1,18 @@
+REV-MIN forward channel enumeration: |V| = 2, |H| in {1,2,3}, exact arithmetic
+|H|=1 members=8
+|H|=2 members=512
+|H|=3 members=139968
+K1=pass (failures 0)
+K2=pass (failures 0)
+K3=pass (failures 0)
+K4=pass (failures 0)
+K5=pass (failures 0)
+K6=pass (failures 0)
+K7=pass
+X1 support restriction needed in C2: pass
+X2 non-diagonal mu_H breaks C1: pass
+X3 FI_1 without FI_2 found: pass
+X4 kernel permMatrix convention gives phi^-1 populations, differing from phi's: FAIL
+X4b the same under the prior delta_0: pass
+Phi~ != Phi^F at t=1, uniform prior, fibrewise injective non-injective F on |H|=3: [((0, 0), (0, 0)), ((0, 1), (0, 0)), ((0, 2), (0, 0)), ((1, 0), (0, 1)), ((1, 1), (0, 1)), ((1, 2), (1, 0))]
+VERDICT: a check or a control failed
