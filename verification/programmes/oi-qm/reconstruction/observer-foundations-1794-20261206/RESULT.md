@@ -1228,15 +1228,112 @@ OF-4's additive criterion is kernel-checked on the native update (`lin_prep`, `l
 `lin_prep_wave`, section 9); the grid scans show that the update never resets a region's current
 slice and does fix some parities. OF-5 and OF-6 are not started: OF-5.1 and OF-5.2 concern
 arbitrary families of permutations, which are added constructions, and OF-6.1 and OF-6.2 are
-counting corollaries of REC-CHAR, expected CONFIRMING. A general-torus SLICE theorem has no
-structural route in hand. The next native question (assessment, from the OF-3/OF-4 result review):
+counting corollaries of REC-CHAR, expected CONFIRMING. A general-torus SLICE theorem is not
+proved; section 12 proposes a route. The next native question (assessment, from the OF-3/OF-4 result review):
 can `waveRule` record a target function into a holder whose own initial state is free, with the
 environment ready? It decides whether the native update needs readiness at the holder itself, and
 its criterion is `lin_rec` with the holder's own block as an input beside the environment.
 Section 10 answers it on the grid, proves the nothing-ready no-copy lemma for any surjective map,
 and closes with a stage report. The native and `waveRule` copy forms are not registered.
 
-## 12. Provenance
+## 12. Proposed next questions (not authorized)
+
+Authorization: not authorized; this section is a proposal and no work under it has started.
+Goal link: OF-4 and H-prep (#1794). Each question decides whether a capability that an observer
+needs (resetting a site; keeping a record) is supplied by the native update or must enter as a
+posit. Every reading for `waveRule` is conditional on ledger items (xiii), (viii) and (x).
+
+**Q1. Every site a permanent record of its own initial state.**
+- *What it would establish.* For `leap (waveF d L 2 1)` on every torus (every `d`, every `L`),
+  the single-site block `B_t` (the site's `(previous, current)` pair at `t` as a function of its
+  own pair at `0`, the rest fixed) is invertible at every `t`. Consequences: no region's current
+  slice is ever prepared from a ready rest (SLICE NO on the general torus, since `G_t = 0` for a
+  region forces the current-slot entries of each of its sites' diagonal blocks to vanish), and no
+  single-site holder ever records anything into a free state (`range B_t` is everything). The
+  grid result of section 9 would become a theorem, with a reason.
+- *Candidate route (paper sketch made while drafting this proposal; unverified).* Write the
+  update as `x_{n+1} = A x_n + x_{n−1}` over `GF(2)`, with `A` the neighbour matrix of `waveF`.
+  Then the current slot at `t` is `U_t(A) x_1 + U_{t−1}(A) x_0`, with `U_{n+1} = A U_n + U_{n−1}`,
+  `U_0 = I`, `U_{−1} = 0`. `A` is symmetric (`dir_flip`), its diagonal vanishes mod 2 and so do
+  its row sums (`2d`). Over `GF(2)` this gives `(A^k)_{00} = 0` for every `k ≥ 1`: for odd `k`
+  the entry is a quadratic form `yᵀ A y` of a symmetric zero-diagonal matrix; for `k = 2m` it is
+  `Σ_j (A^m)_{0j}² = Σ_j (A^m)_{0j}`, the row sum of `A^m`. Hence `(U_n(A))_{00} = U_n(0)`,
+  which is `1` for even `n` and `0` for odd `n`, and `det B_t = u_t u_{t−2} + u_{t−1}² = 1` with
+  `u_n = (U_n(A))_{00}`.
+- *Why it is not a restatement of a known fact.* Reversible maps in general do reset sites
+  (`control_prep_swap`), and REC-CHAR allows it by counting; the claim is a property of this
+  update. The sketch also names hypotheses under which it holds, symmetry, zero diagonal and even
+  degree of the coupling mod 2, and so predicts where it fails. With odd degree,
+  `(A²)_{00} = deg ≡ 1`, so an odd-coordination coupling, or an odd alphabet `q`, where the
+  characteristic-2 steps do not apply, may reset sites. That is a hard-to-vary statement with a
+  falsifiable extension, not a relabelling.
+- *Productivity test (fixed now).* A gem iff one of the following holds:
+  - a proof for all `d` and `L` at `q = 2`, `α = 1`, with its hypotheses on the coupling made
+    explicit;
+  - a counterexample torus outside the grid;
+  - an exact demonstration that the conclusion fails for some admissible coupling or alphabet the
+    sketch excludes.
+
+  It constrains H-prep either way. If the theorem holds, site-level readiness is not supplied by
+  the native update from any rest, so H-prep at a site is a posit or a non-native datum. If it
+  fails, the failing tori or alphabets are where native site preparation exists. A proof that
+  only restates the grid is a non-gem.
+- *Cheapest decisive first step.* Check the identity `(A^k)_{00} = 0` (mod 2) and `det B_t = 1`
+  by exact `GF(2)` computation:
+  - beyond the grid: `d = 1` with `L` up to 128, `d = 2` with `L` up to 16, `d = 3` with `L` up
+    to 8, over one period each;
+  - with two countercontrols that must fail the identity: an odd-degree coupling (a 3-regular
+    graph) and the alphabet `ZMod 3`.
+
+  Then write the paper proof. A kernel proof is proposed only if the owner asks for one.
+- *Budget.* One session. The computation takes under a CPU-minute and is local. A paper proof
+  with an independent review. No workflow dispatch.
+
+**Q2. Native record lifetime.**
+- *What it would establish.* The longest window of consecutive times over which a holder region
+  of `h` sites keeps one and the same nonconstant function `f` of a target region under the
+  native update. Q2 asks two things:
+  - whether that window is bounded by a function of `h` (and the target) independent of `L`, up
+    to the recurrences at multiples of the period;
+  - whether it can grow with `L`.
+
+  The setting is a ready holder with the environment fixed, and also a free holder with the
+  environment fixed (section 10). For a ready holder, `f` is kept over a window iff it lies in the
+  intersection of the row spaces of `M_t` over the window; the free holder is similar with the
+  section 10 criterion.
+- *Why it is not a restatement of a known fact.* REC-CHAR and OF-2 bound persistence for
+  arbitrary bijections by carrier size (`persist_quadratic`). They say nothing about how a wave
+  update disperses a record out of a bounded region. Over `GF(2)` the wave's light cone has
+  holes, so dispersal is not automatic, and Q1, if it holds, shows that a site keeps its own
+  initial state for ever. Whether a region can keep a record of something else is open, and it
+  is a property of the native coupling.
+- *Productivity test (fixed now).* A gem iff one of the following holds:
+  - an `L`-independent bound on the window, with a structural reason (light-cone or polynomial
+    identity) beyond the grid;
+  - a proof that windows grow without bound for fixed `h`;
+  - an exact counterexample to the scaling suggested by the grid.
+
+  It constrains the observer posits either way. A bounded window means durable records, which any
+  observer comparing records over time needs (OF-2), are not supplied by bounded regions of the
+  native update. Unbounded windows identify a native memory mechanism. A table of windows on the
+  grid alone, without a structural statement, is BORDERLINE and is record-only.
+- *Cheapest decisive first step.* An exact `GF(2)` computation under a decision rule committed
+  before it runs, reusing the section 10 matrices and controls:
+  - *grid:* `d = 1` with `L = 3..32` and `h = 1..4`, `d = 2` with `L = 3..8`, over one period
+    each;
+  - *output:* for each case, the longest window over which the intersection of the recordable
+    spaces is nonzero;
+  - *controls:* a shift register that keeps a record for ever (positive); `F = 0` (negative); and
+    brute force on `L ≤ 6`.
+- *Budget.* One session. Local exact computation under a few CPU-minutes. A paper argument only
+  if the windows show a clean `L`-independent pattern. No kernel work and no workflow dispatch
+  without a further owner decision.
+
+Q1 is proposed first: its route is short, its answer either way bears directly on H-prep, and
+its hypotheses (even degree, characteristic 2) give Q2 a check, since a site that keeps its own
+state for ever is a lower bound on the record lifetime of its own content.
+
+## 13. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
   superseded as evidence for REC-CHAR and REC-CHAR-E by the kernel proofs. They remain provenance
