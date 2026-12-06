@@ -48,7 +48,7 @@
       "exit_code": 1,
       "expected_failed_predicate": "kinematics mention counts match the site table",
       "failed_predicates": [
-        "kinematics mention counts match the site table (61)"
+        "kinematics mention counts match the site table (63)"
       ],
       "passed": true
     },
@@ -126,6 +126,6 @@
     }
   ],
   "schema": "sc42-integration-controls-v1",
-  "site_table_sha256": "095d87f487a049fd82ae24ffa3d523b9880ea75dd95d299529be0bbc59470f05",
+  "site_table_sha256": "cd48635052165b121deb047607b13a7a0f0cc609798cf6a502b9e7582e9c10c4",
   "verdict": "PASS"
 }
