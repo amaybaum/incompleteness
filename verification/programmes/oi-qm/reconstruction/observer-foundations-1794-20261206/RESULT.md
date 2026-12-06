@@ -1474,6 +1474,16 @@ steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
 - **Literature.** Not searched. Lemma 1 is an elementary parity fact about closed walks, and no
   literature novelty is claimed.
 
+*What the theorem does not establish.*
+- That a single free site's block is invertible does not establish that prepared subsystems
+  cannot store records.
+- Nor does it establish that observers can recover their initial states without knowing the
+  environment.
+- The distinction between an unrestricted holder and a prepared holder is essential.
+  Consequence (ii) concerns a free holder. With a ready holder the criterion is `ker M_t`, and the
+  grid shows recording and copying there (section 10). Consequence (iii) holds with the rest
+  fixed and known, and with the rest at `0` for the identity-or-swap form.
+
 *Classification (§A.31), pending review.* The result passes Q1's productivity test as a paper
 proof for all `d` and `L`, with its hypotheses explicit. It is stronger than the grid result: it
 covers every torus, and it gives the identity-or-swap form, not only `B_t ≠ 0`. Class: NEW at
@@ -1487,6 +1497,11 @@ independent review of the paper proof.
 section SiteReturn
 
 open OIBridge.SecondOrderCircuit (leap)
+
+theorem diag_pow_char2 {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι (ZMod 2))
+    (hs : A.IsSymm) (hd : ∀ i, A i i = 0) (hr : ∀ i, ∑ j, A i j = 0) (k : ℕ) (hk : 0 < k)
+    (i : ι) :
+    (A ^ k) i i = 0
 
 theorem site_return_char2 {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι (ZMod 2))
     (hs : A.IsSymm) (hd : ∀ i, A i i = 0) (hr : ∀ i, ∑ j, A i j = 0) (i : ι) (t : ℕ)
@@ -1514,10 +1529,21 @@ theorem wave_site_free_no_record {R : Type*} (d L : ℕ) [NeZero L] (i : Fin d �
 end SiteReturn
 ```
 
-- `site_return_char2`: the theorem for any coupling matrix over `ZMod 2` satisfying (S), (Z) and
-  (E).
-- `wave_site_return`: the same for `waveHom d L 2 1`, for every `d` and every `L` with
-  `NeZero L`.
+- The abstract theorem has two statements, over any finite index type, with (S), (Z) and (E) as
+  explicit hypotheses:
+  - `diag_pow_char2`: every positive power of `A` has zero diagonal (Lemma 1);
+  - `site_return_char2`: the site-return theorem.
+
+  The index type need not be a torus, so the theorem covers irregular graphs of even degree and
+  finite geometries without periodicity.
+- `wave_site_return` is the native corollary: the same for `waveHom d L 2 1`, for every `d` and
+  every `L` with `NeZero L`.
+  - The kernel definitions give exactly `x_{n+1} = A x_n + x_{n−1}`: `leap` subtracts the previous
+    slot, which over `ZMod 2` is addition, and `waveF` has no on-site term.
+  - No small `L` is excluded. At `L = 1` every `dir p` is `0`, and the diagonal entry is
+    `2d ≡ 0`. At `L = 2` the two directions on an axis coincide, every count is even, and
+    `A = 0` mod 2. In both cases (S), (Z) and (E) hold, and the computation covers `L = 1` and
+    `L = 2`.
 - `wave_noslice`: consequence (i), stated with `curR` and `linB` as in `wave_noslice_site_L3`.
   It covers every nonempty region of every torus.
 - `wave_site_free_no_record`: consequence (ii), stated in the split coordinates of section 10.
@@ -1525,6 +1551,16 @@ end SiteReturn
 
 These are theorems about the kernel definitions. Their reading as statements about OI's
 substratum is conditional on ledger items (xiii), (viii) and (x).
+
+**Candidate next questions from Q1 (recorded, not started, not authorized).**
+- The weakest sufficient conditions for the site-return theorem, and whether (S), (Z) and (E) can
+  be weakened.
+- Counterexamples under other alphabets and under admissible nonlinear dynamics.
+- Record formation and persistence in prepared subsystems.
+- Whether readiness can emerge through larger regions or through restricted preparation
+  ensembles.
+
+Q2 is pending until Q1's implications are understood.
 
 ## 13. Provenance
 
