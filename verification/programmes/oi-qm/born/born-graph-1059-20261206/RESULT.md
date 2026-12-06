@@ -18,7 +18,7 @@
 | Path | Content |
 |-|-|
 | `PLAN.md` | the plan text |
-| `lean/GraphParity.lean` | 846 lines; imports Mathlib and `Parity` |
+| `lean/GraphParity.lean` | 848 lines; imports Mathlib and `Parity` |
 | `lean/GraphParity.out` | its output: 20 `#print axioms` lines |
 | `lean/Match.lean`, `lean/Match.out` | `BornGraph.step_eq_leap` (`rfl`), importing `OIBridge.SecondOrderCircuit` |
 | `comp/scan.py`, `comp/scan.out` | first cheap check, scan-level controls, pressure test, window data |
