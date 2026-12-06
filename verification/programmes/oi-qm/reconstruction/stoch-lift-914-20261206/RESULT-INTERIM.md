@@ -137,7 +137,7 @@ The escape uses one law test only, at tick −1. The defect sits at (1,0) and (�
 **Adoption.** Owner `amaybaum`, given to the coordinating session at 2026-12-06T08:20Z and recorded verbatim at #914 comment 7454308805: "My previous conditional approval stands. Adopt the past-record theorem as the principal research target once the revised result passes independent review. Retain the elementary core as its abstract layer. Continue investigating the necessity of the hypotheses and possible generalizations beyond A5." The condition (passage of independent review) was met at `ffff6b9f`.
 
 The target consists of:
-- **Headline (A5-scoped, character record algebras; abstract form kernel-checked as `principal_oneSided`, model reading conditional on the [W] instance of §7.1).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant. Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis.
+- **Headline (A5-scoped, character record algebras; abstract form kernel-checked as `principal_oneSided`, model reading conditional on the [W] instance of §7.1).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant. Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis. The stronger form `principal_oneSided_finite` needs only finite generation of the label module, which is necessary (`finiteness_needed`); for the binary cubic rule, finite generation is a paper derivation, not formalized. RB has content only uniformly in volume: on every finite carrier whose law terms share a fixed configuration x₀ with b(x₀) ≠ 0, RB(C) fails for every C (`finite_not_RB`, §9.2). The bound is therefore an infinite-volume statement.
 - **Supplement without cocompactness.** No finite Walsh polynomial escape for any past-closed record set (`wave_not_recordEscape`). ℓ² versions are [W].
 - **Necessity.** CE7 (finite depth, single site) and CE8 (depth-2 window on 2ℤ³, failing testability) show that past closure and testability are needed. The odd-depth no-escape result is a control.
 
@@ -145,7 +145,7 @@ Its limit: it is A5-scoped at the headline and covers character record algebras 
 
 ### 7.1 Registered statement of the headline
 
-The statement below is proved in `lean/PastClosure.lean` (`StochLift.principal_oneSided`; the inner-product space E is declared as a section variable, otherwise the statement is as registered). Its model reading is conditional on the [W] instance: that 𝔽₂[ℤ³]² is free of finite rank over 𝔽₂[Λ′] and that the law terms act 𝔽₂[Λ′]-linearly on labels. The bound is conditional on RB.
+The statement below is proved in `lean/PastClosure.lean` (`StochLift.principal_oneSided`; the inner-product space E is declared as a section variable, otherwise the statement is as registered). Its model reading is conditional on the [W] instance: that 𝔽₂[ℤ³]² is free of finite rank over 𝔽₂[Λ′] and that the law terms act 𝔽₂[Λ′]-linearly on labels. The bound is conditional on RB. `principal_oneSided_finite` (§9.2) proves the same statement with `[Module.Free R M]` removed, so its model reading needs only finite generation of 𝔽₂[ℤ³]² over 𝔽₂[Λ′] (a paper derivation, not formalized) and the linear action.
 
 ```lean
 theorem principal_oneSided
@@ -166,7 +166,7 @@ theorem principal_oneSided
 
 | Hypothesis | Content | Status in the model |
 |-|-|-|
-| H-FREE | `Module.Free R M`, `Module.Finite R M`, with M the label module 𝔽₂[ℤ³]² and R = 𝔽₂[Λ′] for a finite-index Λ′ | true, standard (coset basis) [W]; enters as typeclass hypotheses |
+| H-FREE | finite generation, `Module.Finite R M`, with M the label module 𝔽₂[ℤ³]² and R = 𝔽₂[Λ′] for a finite-index Λ′ (`principal_oneSided_finite`; `principal_oneSided` also assumes `Module.Free R M`). Necessary: `finiteness_needed` | true, standard (coset basis); a paper derivation, not formalized [W]; enters as typeclass hypotheses |
 | H-LIN (A5) | each law term acts on labels by an R-linear automorphism φ_i (A, z^{±e_k}) | true for the binary cubic rule [W]; this is where A5 enters |
 | H-REC | G is an R-submodule: the record algebra is spanned by characters and equivariant under Λ′ | definition of the class |
 | H-TEST | each term closes G in at least one direction (plan §3 testability, in label form) | the class condition; CE8 shows it is needed |
@@ -230,7 +230,7 @@ theorem finite_forwardClosed_invariant {X : Type*} [Finite X] (F : X ≃ X) (m :
     ∀ A : Set X, m.MeasurableSet' A → m.MeasurableSet' (F ⁻¹' A)
 ```
 
-Proved (`lean/FiniteVolume.lean`): A ↦ F '' A is an injection of the finite family of record sets into itself, hence a bijection. The lemma proves images ⇒ preimages; the converse is the same lemma applied to `F.symm`. The result is elementary and confirming. Its consequence holds for finite volume only. On a finite carrier, for any reversible rule, any record σ-algebra meeting plan §3's testability is invariant under every law term, hence a factor, and δ_O = δ. Whether an escape exists is then the open question b ⊥ ker L, the finite-dimensional form of RB (plan §4). It is not decided here for any rule. Nothing follows for infinite volume, where §8.2 B2 is the open case.
+Proved (`lean/FiniteVolume.lean`): A ↦ F '' A is an injection of the finite family of record sets into itself, hence a bijection. The lemma proves images ⇒ preimages; the converse is the same lemma applied to `F.symm`. The result is elementary and confirming. Its consequence holds for finite volume only. On a finite carrier, for any reversible rule, any record σ-algebra meeting plan §3's testability is invariant under every law term, hence a factor, and δ_O = δ. Whether an escape exists is then the question b ⊥ ker L, the finite-dimensional form of RB (plan §4). It is decided negatively for every rule whose law terms share a fixed configuration x₀ with b(x₀) ≠ 0, as the binary cubic and majority rules do with the all-zero configuration (`finite_not_RB`, `factor_exact_escape`, §9.2). Nothing follows for infinite volume, where §8.2 B2 is the open case.
 
 **B2 (infinite volume beyond A5; open).** Let F be a reversible nonlinear rule over 𝔽₂ in the second-order form u(t+1) = f(u(t) on neighbours) + u(t−1), with f non-additive, on ℤ³. Let the record algebra be generated by the bits on a finite-index sublattice Λ′ at all ticks ≤ 0. Question: is it closed under U (two-sided), as in the A5 case?
 - **Positive (closed).** This would carry the headline beyond A5 for sublattice bit records.
@@ -505,7 +505,7 @@ Consequence: on every finite carrier, RB(C) fails for every C for any target wit
 
 This decides, negatively, B1's open remainder (b ⊥ ker L) for every such rule. The content of H-RB is its uniformity in volume, and the principal bound applies in infinite volume only. Volume-uniform RB beyond A5 is not addressed.
 
-Productivity test (§9, Q2): met, so this is a gem. Classification: NEW. It exposes that H-RB is unsatisfiable on any finite carrier of this kind, and it constrains B1's remainder.
+Productivity test (§9, Q2): met, so this is a gem. Classification pending review. It exposes that H-RB is unsatisfiable on any finite carrier of this kind, and it constrains B1's remainder.
 
 **Q1 (`lean/PastClosure.lean`, section FiniteGeneration).**
 - `mem_of_symm_invariant_finite`: Cayley–Hamilton for finitely generated modules (`LinearMap.exists_monic_and_aeval_eq_zero`). If the monic p has degree 0, the module is trivial. Otherwise, multiplying p(φ) = 0 by φ⁻¹^(n−1) writes φ as a polynomial in φ⁻¹.
