@@ -214,6 +214,11 @@ displacement gives the conditional scale \(a_0=cH/6\) and the deep-MOND
 Tully-Fisher relation. The outer declines reported by Jiao et al.~and
 Genzel et al.~are in tension with this law, with a quantitative
 comparison requiring the systems' baryon profiles and kinematics (§7.3).
+The redshift evolution \(a_0(z)=cH(z)/6\) is excluded at
+\(3.3\)--\(4.3\sigma\) by a test of the baryonic Tully-Fisher relation
+between \(z\approx0.9\) and \(z\approx2.3\) under its stated error
+budget, on one sample with inferred masses and marginally for the
+forward-modelled prediction (§7.3).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1639,16 +1644,16 @@ test on the maximal body, both directions in one theorem (same record:
 \texttt{robustlyValid\_iff}). These modules are compiled by the record's
 recipe, not built by CI, and depend only on the axioms \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}. For every pair of
-factors neither of which is a simplex, the minimal and maximal bodies
-differ; this is the theorem of Aubrun, Lami, Palazuelos and Plávala
-(\emph{Geom. Funct. Anal.} 31 (2021) 181--205), an external result not
-reproduced in Lean. Beyond the classical case, local data therefore
-leave the joint system to further structure. The simplex and ball
-conditions are mathematical case hypotheses: no result identifies the
-state space of an OI wing with either, and no formal map relates these
-correlations to the Bell setting of {[}Main §3.3{]}. Whether OI supplies
-the structure that makes the tensor product the composite of OI wings is
-open.
+nonempty compact convex factors neither of which is a simplex, the
+minimal and maximal bodies in the coordinate model differ; this is the
+theorem of Aubrun, Lami, Palazuelos and Plávala (\emph{Geom. Funct.
+Anal.} 31 (2021) 181--205), an external result not reproduced in Lean.
+Beyond the classical case, local data therefore leave the joint system
+to further structure. The simplex and ball conditions are mathematical
+case hypotheses: no result identifies the state space of an OI wing with
+either, and no formal map relates these correlations to the Bell setting
+of {[}Main §3.3{]}. Whether OI supplies the structure that makes the
+tensor product the composite of OI wings is open.
 
 \textbf{Quantum-complete OI (OI⁺).} The characterization suggests a
 layered extension rather than a redefinition of observation
@@ -3061,41 +3066,50 @@ relation is the direct test of
 the law predicts a normalization shift
 \(\Delta\log M_B = \log(H_0/H(z)) = -0.48\) dex at \(z = 2\). The
 reported absence of evolution is therefore in tension with the law. A
-preregistered test quantifies the tension for one sample: the KMOS³D
-galaxies of Übler et al.~(2017), 65 at \(z\approx0.9\) and 46 at
-\(z\approx2.3\), fitted at the slope of the accurate-distance local
-relation of Lelli et al.~(2016) (record
-\texttt{verification/programmes/gravity/btfr-z-20261119/}). The
-preregistered evolution statistic is the change in the relation's
+test with a stated statistic and error budget quantifies the tension for
+one sample: the KMOS³D galaxies of Übler et al.~(2017, ApJ 842, 121), 65
+at \(z\approx0.9\) and 46 at \(z\approx2.3\), fitted at the slope of the
+accurate-distance local relation of Lelli et al.~(2016, ApJ 816, L14)
+(record \texttt{verification/programmes/gravity/btfr-z-20261119/}). The
+test's stated evolution statistic is the change in the relation's
 zero-point between the two epochs, in which the systematics common to
 the local calibration cancel; it was chosen with the published
 zero-points known. It measures \(+0.185\pm0.117\) dex, opposite in sign
 to the law's prediction of \(-0.311\) dex for the asymptotic relation
 and \(-0.200\) dex when the measured peak circular velocities of
 exponential disks are forward-modelled under the law. The law is
-excluded under the preregistered error budget (4.25σ asymptotic / 3.29σ
+excluded under the test's stated error budget (4.25σ asymptotic / 3.29σ
 forward-modelled). The forward-modelled exclusion is marginal to the
 gas-mass allowance: a coherent change of \(-0.06\) dex in the
 \(z\approx2.3\) gas masses brings it to \(3\sigma\), and gas allowances
 of \(0.15\)--\(0.20\) dex give \(2.6\)--\(2.9\sigma\). Against the local
 relation, each epoch's zero-point offset is consistent with the law, at
-\(1.4\sigma\) in each bin for the preregistered slope and at
-\(1.9\sigma\) and \(0.9\sigma\) for a planning statistic at slope 4 that
-the preregistration did not adopt and under which constant \(a_0\) is
-excluded at \(z\approx0.9\); those offsets carry the local calibration's
-velocity-definition and mass-scale uncertainties, and they are not
-independent of the evolution statistic, which is their difference. The
-evidence is one sample with inferred masses: the high-redshift baryonic
-masses combine SED stellar masses with a molecular-gas scaling relation
-rather than per-galaxy gas measurements, the velocities are model peak
-circular velocities with a pressure-support correction rather than the
-law's \(v_{\text{flat}}\), and every comparison is made at the level of
-these inferred quantities. The test has not been repeated on an
-independent high-redshift sample. Where only stellar mass is available,
-the stellar relation shifts at least as far as the baryonic one, since
-\(M_* = (1-f_{\text{gas}})\,M_B \leq M_B\); the large gas fractions at
-high redshift (\(f_{\text{gas}} \sim 50\text{–}70\%\) at \(z \sim 2\);
-Tacconi et al.~2018) enlarge the offset in \(M_*\), to
+\(1.4\sigma\) in each bin at the test's fixed slope and at \(1.9\sigma\)
+and \(0.9\sigma\) for a planning statistic at slope 4 that the test did
+not adopt and under which constant \(a_0\) is excluded at
+\(z\approx0.9\); at the fixed slope the \(z\approx0.9\) comparison does
+not discriminate the law from constant \(a_0\). Those offsets carry the
+local calibration's velocity-definition and mass-scale uncertainties,
+and they are not independent of the evolution statistic, which is their
+difference. The selection difference between the bins is not modelled:
+the \(z\approx0.9\) galaxies lie about \(1.6\times\) above the
+star-forming main sequence, the \(z\approx2.3\) galaxies on it. The
+test's power at the full error budget is low: with constant \(a_0\) as
+the truth, it excludes the asymptotic law with probability \(27\%\) and
+the forward-modelled law with probability \(1\%\), in mocks that do not
+model selection. The evidence is one sample with inferred masses: the
+high-redshift baryonic masses combine SED stellar masses with a
+molecular-gas scaling relation rather than per-galaxy gas measurements,
+the velocities are model peak circular velocities with a
+pressure-support correction rather than the law's \(v_{\text{flat}}\),
+and every comparison is made at the level of these inferred quantities.
+The test has not been repeated on an independent high-redshift sample,
+and the result falls short of a robust exclusion. Where only stellar
+mass is available, the stellar relation shifts at least as far as the
+baryonic one, since \(M_* = (1-f_{\text{gas}})\,M_B \leq M_B\); the
+large gas fractions at high redshift
+(\(f_{\text{gas}} \sim 50\text{–}70\%\) at \(z \sim 2\); Tacconi et
+al.~2018) enlarge the offset in \(M_*\), to
 \(\Delta\log M_* = \log[(1-f_{\text{gas}})\,H_0/H(z)] = -0.78\) dex at
 \(z = 2\) for \(f_{\text{gas}} = 0.5\) against a gas-poor local
 relation.
@@ -3128,7 +3142,8 @@ radial law and its inputs.
   so the mass discrepancy \(M_{\text{dyn}}/M_B\) is \(3.0\times\) the
   local value --- galaxies appear to need more dark matter at high
   \(z\). Testable with JWST and ALMA kinematics combined with
-  photometric baryonic mass estimates.
+  photometric baryonic mass estimates; a first test on one sample with
+  inferred masses is in tension with the law (§7.3).
 \item
   \emph{Radial acceleration comparison.} At fixed redshift the specified
   radial function gives a single \(g_{\rm total}\) for a given \(g_B\).
@@ -3264,8 +3279,7 @@ normalization comparison open \\
 Tully-Fisher evolution & \(a_0(z)=cH(z)/6\): zero-point change \(-0.31\)
 dex (\(-0.20\) forward-modelled) from \(z\approx0.9\) to \(2.3\) &
 KMOS³D, \(+0.185\pm0.117\) dex; one sample, inferred masses & excluded
-under the preregistered error budget (4.25σ asymptotic / 3.29σ
-forward-modelled, marginal to the gas-mass allowance) \\
+at 3.3--4.3σ; one sample, marginal (§7.3) \\
 Rotation curve crossover & \(r_M = \sqrt{6 G M_B/(cH)}\); nearly flat
 beyond & Milky Way: \(9\)--\(16\) kpc depending on the baryon budget
 (\(6\times10^{10}\)--\(2\times10^{11}\,M_\odot\)); Jiao et al.~2023
@@ -4050,8 +4064,11 @@ Under the stated de Sitter and heat-transfer inputs, with the factor
 \(1/6\) imported from Verlinde, the displacement model gives
 \(a_0=cH/6\) and the deep-MOND Tully-Fisher relation. The outer declines
 reported for the Milky Way and high-redshift galaxies remain in tension
-with the radial law. Quantitative comparisons require the respective
-baryonic profiles and kinematics (§7.3).
+with the radial law. A test of the baryonic Tully-Fisher evolution on
+one high-redshift sample with inferred masses excludes
+\(a_0(z)=cH(z)/6\) under its stated error budget, marginally for the
+forward-modelled prediction. Quantitative comparisons require the
+respective baryonic profiles and kinematics (§7.3).
 
 The foundational framework developed in {[}Main{]} and the cubic-lattice
 realization developed in {[}SM{]} are complementary to the present work:
@@ -5205,4 +5222,4 @@ entanglement,'' \emph{Commun. Math. Phys.} \textbf{265}, 95--117 (2006);
 arXiv:quant-ph/0407049.
 
 \end{document}
-% source-sha256: e324747bc8d3feb17a42026291ddb0cf56bad6762608353b1a1955ad8779c6b5
+% source-sha256: 1ee47d454e2698217fd4a9fd30348bd1a93717d68327a86fe6506ee269eb0d53
