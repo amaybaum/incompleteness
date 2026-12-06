@@ -1499,7 +1499,7 @@ steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
   configurations. It says nothing about restricted or correlated preparation ensembles, in which
   the initial states of the region are drawn from a subset, or are correlated with the rest; there
   the relevant block is the restriction of `B_t` to the ensemble's span, and a restricted
-  ensemble can have a constant image.
+  ensemble can have a constant image (section 13).
 - **On H-prep.** For unrestricted initial configurations, the native update does not supply
   readiness at a site, or at a region's current slice, from any ready rest, on any torus. A ready
   site or slice is therefore not produced by this update from an unrestricted start. Where it is needed, it is a premise (H-prep) or a datum the native update does not
@@ -1521,7 +1521,8 @@ steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
 - Nor does it establish that observers can recover their initial states without knowing the
   environment: the site's own block is invertible, but its pair at `t` also carries a term fixed
   by the rest.
-- Nor does it establish anything for restricted or correlated preparation ensembles.
+- Nor does it establish anything for restricted or correlated preparation ensembles; whether
+  readiness can emerge there is a proposed question (section 13).
 - The distinction between an unrestricted holder and a prepared holder is essential.
   Consequence (ii) concerns a free holder. With a ready holder the criterion is `ker M_t`, and the
   grid shows recording and copying there (section 10). Consequence (iii) holds with the rest
@@ -1643,7 +1644,67 @@ hypotheses: `F` is alternating for the dot product (`u ⬝ᵥ F u = 0` for every
 
 Q2 is pending until Q1's implications are understood.
 
-## 13. Provenance
+## 13. Proposed next bounded question: readiness beyond unrestricted configurations (not authorized)
+
+Authorization: not authorized; this section is a proposal and no work under it has started.
+Goal link: H-prep and OF-4 (#1794). Q1 shows that, for unrestricted initial configurations, the
+native update `waveRule d L 2 1` supplies no ready site or current slice. The question is whether
+readiness can emerge by a route Q1 does not cover, and so whether H-prep at a site must be a
+premise or can be sourced. Every reading for `waveRule` is conditional on ledger items (xiii),
+(viii) and (x); H-prep and every other premise keep their statuses.
+
+One caveat bounds every part. Local-block invertibility does not mean that a site can recover its
+own initial state: its pair at `t` is `B_t` applied to its initial pair plus a term fixed by the
+rest, so recovery needs that term.
+
+**R1. Restricted ensembles.** If the region's initial states range over a subset `S` (an affine
+subspace, or a general subset) rather than everything, is some region or slice prepared?
+- *What it decides.* Whether readiness can arise from a restriction on the initial configuration
+  rather than from a ready rest. For an affine `S = s₀ + W`, the slice is prepared at `t` iff
+  `curR ∘ B_t` vanishes on `W` (the criterion of `lin_prep_proj` restricted to `W`; paper).
+- *Likely counterexample.* `W` inside the kernel of `curR ∘ B_t`, for instance the span of the
+  parity functions FUNC found (section 9). Such a restriction is preparation by assumption, not
+  emergence, unless the restriction is itself produced by the update.
+- *Decision rule (fixed before any computation).* The question is answered YES only if a
+  restriction that the update itself produces from an unrestricted start (an invariant or an
+  attracting set of the update) makes a slice constant. A restriction that is merely posited
+  answers nothing. The answer is NO for every `W` that contains a state supported on one site of
+  the region with the pair `(1, 1)` there, by the argument of `wave_noslice`.
+- *Budget.* Paper argument plus exact `GF(2)` computation over the section 9 grid; one session.
+
+**R2. Physical correlations.** If the region is correlated with the rest (the joint initial state
+lies in a subspace coupling the two), can the region's state at `t` be constant on that subspace?
+- *What it decides.* Whether readiness can be moved into correlations with a ready rest. This is
+  the joint-ensemble form of REC-CHAR-E's counting, which allows it in principle
+  (`control_env_only_prepared_bit`).
+- *Likely counterexample.* A subspace `{(v, Mv)}` with `B_t v + C_t M v = 0`, which exists
+  whenever the range of `B_t` lies in the range of `C_t` (choose `M` with `C_t M = −B_t`); on it
+  the region's state at `t` is constant. The question is whether such correlations arise from the
+  update or must be imposed.
+- *Decision rule.* As R1: YES only for correlations produced by the update from an unrestricted
+  start with a ready rest; imposed correlations are recorded as a premise, not as emergence.
+- *Budget.* Paper argument; one session.
+
+**R3. Alternative admissible dynamics.** Does site return fail, and does native site preparation
+exist, for other updates in the admissible class?
+- Other alphabets: `ZMod q` for odd `q` (control X2 already shows a singular block at `q = 3`),
+  and `ZMod 4`.
+- Odd-degree couplings: graphs of odd coordination (control X1), where `(A²)_ii = 1`.
+- Nonlinear reversible rules: `leap F` with `F` not additive, which is still bijective.
+- *What it decides.* Which hypotheses of Q1 do the work in the native setting, and so whether
+  the no-go is a property of the selected model or of second-order reversible updates in general.
+- *Likely counterexample.* For odd `q` the block is singular at some `t`, so the slice may be
+  prepared; a candidate preparing torus would then be a NEW finding against the generality of Q1.
+- *Decision rule.* A case is PREP or SLICE YES only by exact computation over one period with the
+  section 9 controls; any posit change that it would suggest is put to the owner under §A.29 and
+  is not adopted.
+- *Budget.* Exact computation, local, a few CPU-minutes; a paper argument only for a clean
+  pattern. No kernel work without a further owner decision.
+
+Order proposed: R3 first (cheapest, and it tests whether Q1's hypotheses are load-bearing in the
+native class), then R1, then R2. None is started.
+
+## 14. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
   superseded as evidence for REC-CHAR and REC-CHAR-E by the kernel proofs. They remain provenance
