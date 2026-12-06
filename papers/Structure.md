@@ -42,7 +42,7 @@ The swampland program in particular has produced significant progress in constra
 
 ### 1.3 The substratum picture
 
-In a separate program [Main, SM, GR, Substratum], the Incompleteness of Observation (OI) framework approaches fundamental physics from a different direction. The starting point is an observer embedded in a finite deterministic system: the observer's finite-horizon law is the marginal of the substratum dynamics over the hidden sector, and every such law admits an exact fixed-basis unitary Born representation [Main §3.4]. The framework develops two technical results:
+In a separate program [Main, SM, GR, Substratum], the Incompleteness of Observation (OI) framework approaches fundamental physics from a different direction. The starting point is an observer embedded in a deterministic system: the observer's finite-horizon law is the marginal of the substratum dynamics over the hidden sector, and every such law admits an exact fixed-basis unitary Born representation [Main §3.4]. The framework develops two technical results:
 
 **Reconstruction theorem (Theorem 23, [Substratum §3]).** Under the stated empirical, structural and observer-operator conditions, the local geometric branch has $d=3$ and six-link block dimensions $(3,2,1)$. Single-copy H-link, H-cust and the specified charged action are the physical gauge hypotheses. The local matter result uses H-spin', H-χ', light-spectrum selection and the supplied Higgs, with the stated hypercharge and CKM-CP qualifications. The horizon scale relation uses the Stage-3 calibration conditions. H-Bell separately conditions the existence of a single Bell-inclusive completion, whose uniqueness remains open.
 
@@ -83,7 +83,7 @@ This proposal has three substantive consequences if defensible:
 
 ### 1.5 Question 2: why universality classes are substantively new
 
-The negative answer to Question 1 (Part I) does not exhaust the structural relationship between OI and string theory. OI's $\mathcal{G}_{\rm sub}$ relates some observationally equivalent substrata *within OI's structural class* — finite substrata satisfying the reconstruction theorem's A2–A6; exhaustive classification remains open. The reconstruction theorem establishes uniqueness of the local reconstructed residue within this class and the nearest-neighbour range, not uniqueness of the Bell-inclusive completion and not uniqueness across structural classes.
+The negative answer to Question 1 (Part I) does not exhaust the structural relationship between OI and string theory. OI's $\mathcal{G}_{\rm sub}$ relates some observationally equivalent substrata *within OI's structural class* — finite substrata satisfying A2–A4 and A6; exhaustive classification remains open. The reconstruction theorem, with A5 as a named conditional assumption, establishes uniqueness of the local reconstructed residue within this class and the nearest-neighbour range, not uniqueness of the Bell-inclusive completion and not uniqueness across structural classes.
 
 Question 2 asks whether observational features alone — without committing to specific structural conditions — generate equivalence classes across all candidate substratum descriptions. If substantive *universality classes* exist, they would represent a stronger structural-realism claim than OI's $\mathcal{G}_{\rm sub}$: not just "substrata are gauge-equivalent within OI's class" but "embedded-observer systems are gauge-equivalent across structural classes."
 
@@ -105,7 +105,7 @@ This section articulates the two axes, their orthogonality, and the multi-level 
 
 The observation hierarchy nests by inclusion: each deeper level is a more specific commitment.
 
-**Level A — The observation axiom.** The framework begins with the fact that *observation occurs* [Main §1]. An observer records distinguishable outcomes of interactions with a system not wholly under the observer's control. Level A commits to: there is something to observe; some part of reality is structured to record outcomes (observers are embedded in reality, not external to it); observation has structural consequences. This level is shared with mainstream observer-essentiality programs since 2022 (CLPW, Maldacena, HUZ, DEHK, Slagle-Preskill); the framework's distinguishing feature is producing the consequences from a finite deterministic substratum without extra dimensions or stochasticity.
+**Level A — The observation axiom.** The framework begins with the fact that *observation occurs* [Main §1]. An observer records distinguishable outcomes of interactions with a system not wholly under the observer's control. Level A commits to: there is something to observe; some part of reality is structured to record outcomes (observers are embedded in reality, not external to it); observation has structural consequences. This level is shared with mainstream observer-essentiality programs since 2022 (CLPW, Maldacena, HUZ, DEHK, Slagle-Preskill); the framework's distinguishing feature is producing the consequences from a deterministic substratum, with finite representatives where the results need them, without extra dimensions or stochasticity.
 
 **Level B — Observer admission.** Not every substratum admits observation. The framework identifies four conditions on a substratum's bijection $\varphi$ that are necessary for an embedded observer to exist [Main §3]:
 
@@ -131,9 +131,9 @@ Universality classes have internal sub-structure (§9.5). Three levels of refine
 
 Level C commits to: structural realism at this level is class-level (the universality class is real, specific representatives are gauge); the class is broader than OI's $\mathcal{G}_{\rm sub}$-equivalence (which operates within OI's specific structural class); multi-level structural realism is forced (different content at different sub-class refinements).
 
-**Level D — OI's specific representative.** OI's framework selects a specific universality class (and a specific substratum representative within that class) by restricting to finite substrata and adding structural conditions A2–A6 [Substratum §3]:
+**Level D — OI's specific representative.** OI's framework selects a specific universality class (and a specific substratum representative within that class) by restricting to finite substrata and adding structural conditions A2–A4 and A6, with A5 for the results that use it [Substratum §3]:
 
-Finiteness of $S$; (A2) Determinism (bijection); (A3) Bounded coupling degree; (A4) Center independence; (A5) Linearity of the update; (A6) Background independence.
+Finiteness of $S$; (A2) Determinism (bijection); (A3) Bounded coupling degree; (A4) Center independence; (A5) Linearity of the update, a named conditional assumption; (A6) Background independence.
 
 Combined with the empirical inputs and modeling assumptions stated in Theorem 23, these determine the **local lattice/gauge residue**. H-Bell separately conditions Bell-inclusive existence, whose uniqueness is open (Theorem 23 in [Substratum]).
 
@@ -311,7 +311,7 @@ The tally across finiteness, A2–A4 and A6:
 
 The outcome is mixed. A4 and the matrix-gauge reading of A6 are compatible with the existing model. Finiteness fails without a separate finite-value regulator. A2 and A3 on the natural reading fail for structural reasons beyond the choice of regulator.
 
-**The implication for the equivalence-class proposal.** For matrix models to be representatives of OI's equivalence class $[(S, \varphi)]/\mathcal{G}_{\text{sub}}$, they must satisfy the same A2–A6 that OI's reconstruction requires. The analysis above indicates this is not the case: at minimum A2 fails in ways that are not artifacts of the bridge but reflect genuine structural commitments. The equivalence-class reading therefore does not hold for matrix models as currently formulated.
+**The implication for the equivalence-class proposal.** For matrix models to be representatives of OI's equivalence class $[(S, \varphi)]/\mathcal{G}_{\text{sub}}$, they must satisfy A2–A4 and A6, the conditions for membership in OI's class (§2.1). The analysis above indicates this is not the case: at minimum A2 fails in ways that are not artifacts of the bridge but reflect genuine structural commitments. The equivalence-class reading therefore does not hold for matrix models as currently formulated.
 
 This conclusion is structural rather than technical. Matrix models are the most direct finite-dimensional formulations of string theory, and their structural divergence from OI's substratum at A2 is informative about the relationship between the two programs. OI and string theory are not gauge-equivalent in the sense the equivalence-class proposal asks.
 
@@ -508,7 +508,7 @@ Part II §9.6 formalizes a structural distinction between *observer-admitting* s
 
 The criterion applies once the observer interface and its record dynamics have been specified for the compactification.
 
-**The translation of C1–C4 to string-theoretic structure.** The structural conditions for observer admission [Main §3] are formulated for finite deterministic substrata. Translating them to string-theoretic compactifications requires identifying analogs in string-theoretic structure:
+**The translation of C1–C4 to string-theoretic structure.** The structural conditions for observer admission [Main §3] are formulated for finite representatives of deterministic substrata. Translating them to string-theoretic compactifications requires identifying analogs in string-theoretic structure:
 
 - *C1 (coupling)* requires substantial coupling between visible-sector and hidden-sector dynamics. In string-theoretic terms: the four-dimensional EFT must have non-trivial interaction between observable matter (chiral fermions, gauge fields, Higgs sector) and the gravitational / Kaluza-Klein / hidden gauge sectors. Compactifications with completely decoupled hidden sectors fail C1.
 
