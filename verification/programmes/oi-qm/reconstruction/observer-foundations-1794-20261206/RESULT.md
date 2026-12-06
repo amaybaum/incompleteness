@@ -33,6 +33,7 @@ lists only `propext`, `Classical.choice` and `Quot.sound` (section 2).
 | OF-1.5 | `card_autonomous`, via `autonomousEquiv` | PROVED |
 | OF-2 rung target | `persist_lt_lcm`, `persist_quadratic`, `persist_construction` (section 6) | PROVED |
 | OF-2.2 | not built | OPEN |
+| LIN-REC native application | signatures registered in section 7, not built | OPEN |
 | OF-3 to OF-6 (other than LIN-REC) | not built | OPEN |
 
 `delayedPerm` is built from an explicit function and its explicit inverse, as review 2 required,
@@ -226,7 +227,136 @@ Reproduce with `python3 -I comp/persist.py`. At these sizes the windows from `t 
 upper bounds. The construction first exceeds `N − 1` at `N = 8` (`ℓ = 3, 5`, window 14), outside
 the registered sizes. This is exhaustive finite computation, not proof.
 
-## 7. Provenance
+## 7. LIN-REC applied to the native update: registered signatures and evidence
+
+The stage gate requires signatures before proofs. The following are registered here, OPEN,
+before any proof attempt; they type-check against the kernel file's definitions (`linM`,
+`linN`) with every body left open. They close LIN-REC's scope gap of section 4: `leapHom`
+gives (i), `regionSplit` gives (ii), and `lin_rec_native` states the criterion in the native
+coordinates, for the update `leap ⇑F` on `ι → Q × Q` itself. `lin_rec_wave` is its instance for
+the selected model's update `(ruleDynamics (waveRule d L 2 1)).φ`, conditional on ledger item
+(xiii). The holder `H` starts in the configuration `r`; the target `T` and the environment, every
+other site, are free. Building them adds the import `OIBridge.SecondOrderDrive` for
+`ruleDynamics`.
+
+```lean
+open OIBridge.SecondOrderCircuit (leap)
+open OIBridge.SubstratumInterfaceAudit (waveRule)
+
+variable {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+
+def leapHom (F : (ι → Q) →+ (ι → Q)) : (ι → Q × Q) →+ (ι → Q × Q)
+theorem coe_leapHom (F : (ι → Q) →+ (ι → Q)) : ⇑(leapHom F) = leap ⇑F
+
+def regionSplit {X : Type} [AddCommGroup X] (H T : Finset ι) (hHT : Disjoint H T) :
+    (ι → X) ≃+ ((H → X) × ((T → X) × ({i : ι // i ∉ H ∧ i ∉ T} → X)))
+theorem regionSplit_apply {X : Type} [AddCommGroup X] (H T : Finset ι) (hHT : Disjoint H T)
+    (x : ι → X) :
+    regionSplit H T hHT x =
+      (fun i : H => x i, fun i : T => x i, fun i : {i : ι // i ∉ H ∧ i ∉ T} => x i)
+
+def splitDyn (F : (ι → Q) →+ (ι → Q)) (H T : Finset ι) (hHT : Disjoint H T) :
+    AddMonoid.End ((H → Q × Q) × ((T → Q × Q) × ({i : ι // i ∉ H ∧ i ∉ T} → Q × Q))) :=
+  (regionSplit H T hHT).toAddMonoidHom.comp
+    ((leapHom F).comp (regionSplit H T hHT).symm.toAddMonoidHom)
+
+theorem lin_rec_native {R : Type*} (F : (ι → Q) →+ (ι → Q)) (H T : Finset ι)
+    (hHT : Disjoint H T) (t : ℕ) (r : H → Q × Q) (f : (T → Q × Q) → R) :
+    (∃ dec : (H → Q × Q) → R, ∀ x : ι → Q × Q, (∀ i (hi : i ∈ H), x i = r ⟨i, hi⟩) →
+        dec (fun i : H => (leap ⇑F)^[t] x i) = f (fun i : T => x i)) ↔
+      ∀ a a' : T → Q × Q,
+        linM (splitDyn F H T hHT) t (a - a') ∈ (linN (splitDyn F H T hHT) t).range →
+          f a = f a'
+
+def waveHom (d L q : ℕ) (α : ZMod q) :
+    ((Fin d → ZMod L) → ZMod q) →+ ((Fin d → ZMod L) → ZMod q)
+theorem coe_waveHom (d L q : ℕ) (α : ZMod q) : ⇑(waveHom d L q α) = (waveRule d L q α).F
+
+theorem lin_rec_wave {R : Type*} (d L : ℕ) [NeZero L] (H T : Finset (Fin d → ZMod L))
+    (hHT : Disjoint H T) (t : ℕ) (r : H → ZMod 2 × ZMod 2) (f : (T → ZMod 2 × ZMod 2) → R) :
+    (∃ dec : (H → ZMod 2 × ZMod 2) → R, ∀ x : (Fin d → ZMod L) → ZMod 2 × ZMod 2,
+        (∀ i (hi : i ∈ H), x i = r ⟨i, hi⟩) →
+        dec (fun i : H =>
+          (⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ)^[t] x i) =
+          f (fun i : T => x i)) ↔
+      ∀ a a' : T → ZMod 2 × ZMod 2,
+        linM (splitDyn (waveHom d L 2 1) H T hHT) t (a - a') ∈
+          (linN (splitDyn (waveHom d L 2 1) H T hHT) t).range → f a = f a'
+```
+
+**Exact finite computation (plan §7(ii)).** `comp/linrec.py` builds the one-step matrix of the
+wave rule over `ZMod 2` with `α = 1` on `(ZMod L)^d` in phase-space form, for `d ∈ {1, 2}` and
+`L ∈ {2, 3, 4}` (`L = 2` the degenerate control), and computes, for `t ≤ 2 · period`, the exact
+ranks over `ZMod 2` of `M_t` and `N_t` and `r_t = rank [M_t | N_t] − rank N_t`, the dimension of
+the part of the target that LIN-REC says the holder records robustly. `period` is the order of the
+one-step matrix. Regions: `H = {0}` with `T` the neighbour `e₀` or, where distinct, the site
+`(⌊L/2⌋, 0, …)`; and, as a positive control, `T = {e₀}` with `H` every other site (no
+environment), where `r_t = rank M_t`. A second, independent control simulates the update on every
+initial state with the holder ready and counts the target classes the holder state can separate;
+it agrees with `r_t` at every listed case except `(d, L) = (2, 4)`, where it was not run (state
+space too large). Output (`comp/linrec.out`; each entry `t:rank M_t,rank N_t,r_t`):
+
+    d=1 L=2 H={0}, T={e0} (neighbour) period=2
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:0,0,0 2:0,0,0 3:0,0,0 4:0,0,0
+      control (direct simulation, class count): agrees [0, 0, 0, 0, 0]
+    d=1 L=2 H=all sites but e0, T={e0} (no environment) period=2
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:0,0,0 2:0,0,0 3:0,0,0 4:0,0,0
+      control (direct simulation, class count): agrees [0, 0, 0, 0, 0]
+    d=1 L=3 H={0}, T={e0} (neighbour) period=6
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:1,1,0 2:2,2,0 3:1,1,0 4:2,2,0 5:1,1,0 6:0,0,0 7:1,1,0 8:2,2,0 9:1,1,0 10:2,2,0 11:1,1,0 12:0,0,0
+      control (direct simulation, class count): agrees [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    d=1 L=3 H=all sites but e0, T={e0} (no environment) period=6
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:2,0,2 5:1,0,1 6:0,0,0 7:1,0,1 8:2,0,2 9:1,0,1 10:2,0,2 11:1,0,1 12:0,0,0
+      control (direct simulation, class count): agrees [0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 2, 1, 0]
+    d=1 L=4 H={0}, T={e0} (neighbour) period=4
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:1,1,0 2:2,2,0 3:1,1,0 4:0,0,0 5:1,1,0 6:2,2,0 7:1,1,0 8:0,0,0
+      control (direct simulation, class count): agrees [0, 0, 0, 0, 0, 0, 0, 0, 0]
+    d=1 L=4 H={0}, T={far} period=4
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:0,1,0 2:0,2,0 3:0,1,0 4:0,0,0 5:0,1,0 6:0,2,0 7:0,1,0 8:0,0,0
+      control (direct simulation, class count): agrees [0, 0, 0, 0, 0, 0, 0, 0, 0]
+    d=1 L=4 H=all sites but e0, T={e0} (no environment) period=4
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:0,0,0 5:1,0,1 6:2,0,2 7:1,0,1 8:0,0,0
+      control (direct simulation, class count): agrees [0, 1, 2, 1, 0, 1, 2, 1, 0]
+    d=2 L=2 H={0}, T={e0} (neighbour) period=2
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:0,0,0 2:0,0,0 3:0,0,0 4:0,0,0
+      control (direct simulation, class count): agrees [0, 0, 0, 0, 0]
+    d=2 L=2 H=all sites but e0, T={e0} (no environment) period=2
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:0,0,0 2:0,0,0 3:0,0,0 4:0,0,0
+      control (direct simulation, class count): agrees [0, 0, 0, 0, 0]
+    d=2 L=3 H={0}, T={e0} (neighbour) period=6
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:1,1,0 2:2,2,0 3:1,1,0 4:2,2,0 5:1,1,0 6:0,0,0 7:1,1,0 8:2,2,0 9:1,1,0 10:2,2,0 11:1,1,0 12:0,0,0
+      control (direct simulation, class count): agrees [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    d=2 L=3 H=all sites but e0, T={e0} (no environment) period=6
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:2,0,2 5:1,0,1 6:0,0,0 7:1,0,1 8:2,0,2 9:1,0,1 10:2,0,2 11:1,0,1 12:0,0,0
+      control (direct simulation, class count): agrees [0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 2, 1, 0]
+    d=2 L=4 H={0}, T={e0} (neighbour) period=4
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:1,1,0 2:2,2,0 3:1,1,0 4:0,0,0 5:1,1,0 6:2,2,0 7:1,1,0 8:0,0,0
+    d=2 L=4 H={0}, T={far} period=4
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:0,1,0 2:0,2,0 3:0,1,0 4:0,0,0 5:0,1,0 6:0,2,0 7:0,1,0 8:0,0,0
+    d=2 L=4 H=all sites but e0, T={e0} (no environment) period=4
+      t: rank M_t, rank N_t, r_t
+      0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:0,0,0 5:1,0,1 6:2,0,2 7:1,0,1 8:0,0,0
+
+Reproduce with `python3 -I comp/linrec.py`. At these sizes a single-site holder with the
+environment free records no part of the target at any time (`r_t = 0`), while with no
+environment the holder records up to both components. At `L = 2` nothing reaches the holder. This
+is exact finite computation for these sizes and regions, not proof, and it is not yet tied to the
+kernel definitions: `lin_rec_wave` is the theorem that would make the matrices the native ones.
+
+## 8. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (review 1, off `main`) are
   superseded as evidence for REC-CHAR and REC-CHAR-E by the kernel proofs. They remain provenance
