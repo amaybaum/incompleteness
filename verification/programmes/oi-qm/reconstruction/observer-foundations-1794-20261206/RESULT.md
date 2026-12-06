@@ -1479,6 +1479,53 @@ proof for all `d` and `L`, with its hypotheses explicit. It is stronger than the
 covers every torus, and it gives the identity-or-swap form, not only `B_t ≠ 0`. Class: NEW at
 corpus level if the review confirms it.
 
+**Q1: registered kernel statements (not built).** They are registered before any proof attempt and
+type-check with `sorry` against the kernel file. Whether to build them is decided after an
+independent review of the paper proof.
+
+```lean
+section SiteReturn
+
+open OIBridge.SecondOrderCircuit (leap)
+
+theorem site_return_char2 {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι (ZMod 2))
+    (hs : A.IsSymm) (hd : ∀ i, A i i = 0) (hr : ∀ i, ∑ j, A i j = 0) (i : ι) (t : ℕ)
+    (x : ι → ZMod 2 × ZMod 2) (hx : ∀ j, j ≠ i → x j = 0) :
+    (leap (fun c => A.mulVec c))^[t] x i = if Even t then x i else ((x i).2, (x i).1)
+
+theorem wave_site_return (d L : ℕ) [NeZero L] (i : Fin d → ZMod L) (t : ℕ)
+    (x : (Fin d → ZMod L) → ZMod 2 × ZMod 2) (hx : ∀ j, j ≠ i → x j = 0) :
+    (leap ⇑(waveHom d L 2 1))^[t] x i = if Even t then x i else ((x i).2, (x i).1)
+
+theorem wave_noslice (d L : ℕ) [NeZero L] (R : Finset (Fin d → ZMod L)) (hR : R.Nonempty)
+    (t : ℕ) :
+    (curR R (Q := ZMod 2)).comp
+      (linB (splitDyn (waveHom d L 2 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0
+
+theorem wave_site_free_no_record {R : Type*} (d L : ℕ) [NeZero L] (i : Fin d → ZMod L)
+    (T : Finset (Fin d → ZMod L)) (hiT : Disjoint {i} T) (t : ℕ)
+    (e : {j : Fin d → ZMod L // j ∉ ({i} : Finset (Fin d → ZMod L)) ∧ j ∉ T} → ZMod 2 × ZMod 2)
+    (f : (T → ZMod 2 × ZMod 2) → R)
+    (h : ∃ dec : (({i} : Finset (Fin d → ZMod L)) → ZMod 2 × ZMod 2) → R,
+      ∀ v a, dec ((⇑(splitDyn (waveHom d L 2 1) {i} T hiT))^[t] (v, (a, e))).1 = f a)
+    (a a' : T → ZMod 2 × ZMod 2) :
+    f a = f a'
+
+end SiteReturn
+```
+
+- `site_return_char2`: the theorem for any coupling matrix over `ZMod 2` satisfying (S), (Z) and
+  (E).
+- `wave_site_return`: the same for `waveHom d L 2 1`, for every `d` and every `L` with
+  `NeZero L`.
+- `wave_noslice`: consequence (i), stated with `curR` and `linB` as in `wave_noslice_site_L3`.
+  It covers every nonempty region of every torus.
+- `wave_site_free_no_record`: consequence (ii), stated in the split coordinates of section 10.
+  The environment is fixed at `e`, and the holder `{i}` is free.
+
+These are theorems about the kernel definitions. Their reading as statements about OI's
+substratum is conditional on ledger items (xiii), (viii) and (x).
+
 ## 13. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
