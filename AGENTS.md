@@ -1502,8 +1502,35 @@ has ranked highest under §A.45; a provisional tier is not such a ranking.
 4. **Gaps.** When the ranking shows an item needed to achieve the goal that no active item serves,
    that gap is itself a finding and is reported to the owner, with its accountable Issue
    (§A.45 rule 6).
+5. **Lean-driven research first.** Whenever a scientific investigation admits a substantive
+   mathematical formulation, prefer a theorem-driven approach with Lean kernel certification as its
+   intended endpoint.
+   - Identify the strongest scientifically meaningful theorem, characterization, quantitative bound
+     or impossibility result that could advance the research objective.
+   - Reuse existing kernel results, definitions and Mathlib infrastructure. Establish novelty before
+     introducing new formalizations.
+   - Prefer general results over model-specific calculations, and the weakest sufficient hypotheses
+     over unnecessarily restrictive assumptions.
+   - Use Lean as a research instrument for discovering missing hypotheses, testing conjectures and
+     developing proofs, not merely for verifying completed paper arguments.
+   - Prefer direct formal proof over repeated paper-only investigations or numerical experiments
+     where it is reasonably feasible. Use paper reasoning, computation and empirical investigation
+     where they provide a more productive route.
+   - Treat positive theorems and impossibility theorems as equally valuable scientific outcomes.
+   - Do not pursue trivial, redundant or scientifically unproductive formalizations merely to
+     increase kernel coverage.
+   - Keep mathematical derivation, physical justification and empirical support distinct. Kernel
+     certification establishes the stated mathematical implication, not the physical validity of
+     its hypotheses.
 
-Adopted 2026-11-15 by owner decision (owner `amaybaum`, 2026-11-15).
+   When Lean is not the appropriate approach, state the substantive reason briefly. No additional
+   audit or verification machinery is required. This item changes the default research method, not
+   the scientific objectives, evidence standards or authorization requirements (§A.45 rule 3,
+   §A.50, §A.51). Existing frozen plans remain unchanged (§A.39). Verification remains
+   proportionate under §A.41.
+
+Adopted 2026-11-15 by owner decision (owner `amaybaum`, 2026-11-15). Item 5 added 2026-12-06 by
+owner decision (`amaybaum`, coordinating session), for all OI research directions.
 
 ***
 
