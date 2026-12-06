@@ -30,7 +30,9 @@ Contents.
   four points of the `N = 3` grid do not force.
 * B: `disjoint_of_admissible_face_p8_N6`, `disjoint_of_admissible_face_p8_N7`. At `p = 8` the
   face condition forces disjoint supports at `N = 6, 7`, by the same route with the row bound
-  `5 p₃² ≤ 8 p₂ p₄` (`faceP4_cs`).
+  `5 p₃² ≤ 8 p₂ p₄` (`faceP4_cs`). `disjoint_of_admissible_face_p8_N4`,
+  `disjoint_of_admissible_face_p8_N5`: the cells `N = 4, 5`, by a linear functional on two
+  reciprocal pairs of grid roots that is nonnegative on every row (`pairV_nonneg`).
 * Controls: `face_norm_left`, `face_norm_right` (K-face), `identity_admissible`,
   `permPhase_face_admissible` (K-mono), `hadamard_face_admissible`, `hadamard_columns_overlap` (K-quad, `p = 2`),
   `stochastic_admissible_p1`, `half_admissible_p1_N4` (K-lin, `p = 1`), `not_forced_p4_N3`
@@ -1554,6 +1556,386 @@ theorem disjoint_of_admissible_face_p8_N7 {m : ℕ} (a b : Fin m → ℂ)
     ∀ i, a i = 0 ∨ b i = 0 :=
   disjoint_of_admissible_face_p8_of_six_le 7 (by norm_num) a b h
 
+/-! ### B: reciprocal pairs at p = 8 (cells N = 4, 5) -/
+
+/-- The pair functional in the shifted variables `e = u − 2`, `f = v − 2`, with the row
+written through `w = |c₁|/2`, `d = √(c₀c₂) − w` and `z = c₀ + c₂ − 2√(c₀c₂)`, at the
+worst sign of `c₁`. -/
+noncomputable def pairT (e f w d z : ℝ) : ℝ :=
+  (4 * (w + d) ^ 2 + 24 * w ^ 2) * ((2 * (w + d) + z) ^ 2 - 2 * (w + d) ^ 2)
+      * ((2 + e) ^ 2 * (2 + f) ^ 2 + (2 + e) * (2 + f) - 2 * (2 + e) ^ 2 - 2 * (2 + f) ^ 2 + 6)
+    - 8 * w * (2 * (w + d) + z) * (4 * w ^ 2 + 3 * (w + d) ^ 2)
+      * ((2 + e) * (2 + f) * ((2 + e) + (2 + f)))
+    + (16 * w ^ 4 + 48 * (w + d) ^ 2 * w ^ 2 + 6 * (w + d) ^ 4)
+      * (2 * ((2 + e) ^ 2 + (2 + e) * (2 + f) + (2 + f) ^ 2 - 3))
+
+/-- Part 1 of the nonnegative remainder of `pairT_sq`. -/
+noncomputable def pairR1 (_E F W D Z : ℝ) : ℝ :=
+  40*D^4*Z^4
+    + 160*D^6*Z^2
+    + 80*W^2*D^2*Z^4
+    + 96*W^2*D^4*Z^2
+    + 280*W^4*Z^4
+    + 672*W^4*D^2*Z^2
+    + 160*W^4*D^4
+    + 224*W^6*Z^2
+    + 112*W^6*D^2
+    + 40*F^2*D^4*Z^4
+    + 160*F^2*D^6*Z^2
+    + 152*F^2*D^8
+    + 80*F^2*W^2*D^2*Z^4
+    + 192*F^2*W^2*D^4*Z^2
+
+/-- Part 2 of the nonnegative remainder of `pairT_sq`. -/
+noncomputable def pairR2 (_E F W D Z : ℝ) : ℝ :=
+  32*F^2*W^2*D^6
+    + 280*F^2*W^4*Z^4
+    + 864*F^2*W^4*D^2*Z^2
+    + 240*F^2*W^4*D^4
+    + 448*F^2*W^6*Z^2
+    + 224*F^2*W^6*D^2
+    + 56*F^2*W^8
+    + 8*F^4*D^4*Z^4
+    + 32*F^4*D^6*Z^2
+    + 28*F^4*D^8
+    + 16*F^4*W^2*D^2*Z^4
+    + 48*F^4*W^2*D^4*Z^2
+    + 16*F^4*W^2*D^6
+    + 56*F^4*W^4*Z^4
+
+/-- Part 3 of the nonnegative remainder of `pairT_sq`. -/
+noncomputable def pairR3 (E F W D Z : ℝ) : ℝ :=
+  192*F^4*W^4*D^2*Z^2
+    + 72*F^4*W^4*D^4
+    + 112*F^4*W^6*Z^2
+    + 80*F^4*W^6*D^2
+    + 28*F^4*W^8
+    + 40*E^2*D^4*Z^4
+    + 160*E^2*D^6*Z^2
+    + 152*E^2*D^8
+    + 80*E^2*W^2*D^2*Z^4
+    + 192*E^2*W^2*D^4*Z^2
+    + 32*E^2*W^2*D^6
+    + 280*E^2*W^4*Z^4
+    + 864*E^2*W^4*D^2*Z^2
+    + 240*E^2*W^4*D^4
+
+/-- Part 4 of the nonnegative remainder of `pairT_sq`. -/
+noncomputable def pairR4 (E F W D Z : ℝ) : ℝ :=
+  448*E^2*W^6*Z^2
+    + 224*E^2*W^6*D^2
+    + 56*E^2*W^8
+    + 68*E^2*F^2*D^4*Z^4
+    + 272*E^2*F^2*D^6*Z^2
+    + 148*E^2*F^2*D^8
+    + 136*E^2*F^2*W^2*D^2*Z^4
+    + 624*E^2*F^2*W^2*D^4*Z^2
+    + 208*E^2*F^2*W^2*D^6
+    + 476*E^2*F^2*W^4*Z^4
+    + 2064*E^2*F^2*W^4*D^2*Z^2
+    + 648*E^2*F^2*W^4*D^4
+    + 1456*E^2*F^2*W^6*Z^2
+    + 752*E^2*F^2*W^6*D^2
+
+/-- Part 5 of the nonnegative remainder of `pairT_sq`. -/
+noncomputable def pairR5 (E F W D Z : ℝ) : ℝ :=
+  196*E^2*F^2*W^8
+    + 16*E^2*F^4*D^4*Z^4
+    + 64*E^2*F^4*D^6*Z^2
+    + 32*E^2*F^4*D^8
+    + 32*E^2*F^4*W^2*D^2*Z^4
+    + 168*E^2*F^4*W^2*D^4*Z^2
+    + 80*E^2*F^4*W^2*D^6
+    + 112*E^2*F^4*W^4*Z^4
+    + 528*E^2*F^4*W^4*D^2*Z^2
+    + 240*E^2*F^4*W^4*D^4
+    + 392*E^2*F^4*W^6*Z^2
+    + 304*E^2*F^4*W^6*D^2
+    + 112*E^2*F^4*W^8
+    + 8*E^4*D^4*Z^4
+
+/-- Part 6 of the nonnegative remainder of `pairT_sq`. -/
+noncomputable def pairR6 (E F W D Z : ℝ) : ℝ :=
+  32*E^4*D^6*Z^2
+    + 28*E^4*D^8
+    + 16*E^4*W^2*D^2*Z^4
+    + 48*E^4*W^2*D^4*Z^2
+    + 16*E^4*W^2*D^6
+    + 56*E^4*W^4*Z^4
+    + 192*E^4*W^4*D^2*Z^2
+    + 72*E^4*W^4*D^4
+    + 112*E^4*W^6*Z^2
+    + 80*E^4*W^6*D^2
+    + 28*E^4*W^8
+    + 16*E^4*F^2*D^4*Z^4
+    + 64*E^4*F^2*D^6*Z^2
+    + 32*E^4*F^2*D^8
+
+/-- Part 7 of the nonnegative remainder of `pairT_sq`. -/
+noncomputable def pairR7 (E F W D Z : ℝ) : ℝ :=
+  32*E^4*F^2*W^2*D^2*Z^4
+    + 168*E^4*F^2*W^2*D^4*Z^2
+    + 80*E^4*F^2*W^2*D^6
+    + 112*E^4*F^2*W^4*Z^4
+    + 528*E^4*F^2*W^4*D^2*Z^2
+    + 240*E^4*F^2*W^4*D^4
+    + 392*E^4*F^2*W^6*Z^2
+    + 304*E^4*F^2*W^6*D^2
+    + 112*E^4*F^2*W^8
+    + 4*E^4*F^4*D^4*Z^4
+    + 16*E^4*F^4*D^6*Z^2
+    + 8*E^4*F^4*D^8
+    + 8*E^4*F^4*W^2*D^2*Z^4
+    + 48*E^4*F^4*W^2*D^4*Z^2
+
+/-- Part 8 of the nonnegative remainder of `pairT_sq`. -/
+noncomputable def pairR8 (E F W D Z : ℝ) : ℝ :=
+  32*E^4*F^4*W^2*D^6
+    + 28*E^4*F^4*W^4*Z^4
+    + 144*E^4*F^4*W^4*D^2*Z^2
+    + 96*E^4*F^4*W^4*D^4
+    + 112*E^4*F^4*W^6*Z^2
+    + 128*E^4*F^4*W^6*D^2
+    + 56*E^4*F^4*W^8
+
+/-- `pairT` at squared arguments: a remainder with nonnegative coefficients. -/
+lemma pairT_sq (E F W D Z : ℝ) :
+    pairT (E ^ 2) (F ^ 2) (W ^ 2) (D ^ 2) (Z ^ 2)
+      = 28 * (W ^ 2) ^ 4 + 180 * (D ^ 2) ^ 4 + 8 * D ^ 4 * (W ^ 2 - D ^ 2) ^ 2
+        + (pairR1 E F W D Z + pairR2 E F W D Z + pairR3 E F W D Z + pairR4 E F W D Z + pairR5 E F W D Z + pairR6 E F W D Z + pairR7 E F W D Z + pairR8 E F W D Z) := by
+  unfold pairT pairR1 pairR2 pairR3 pairR4 pairR5 pairR6 pairR7 pairR8; ring
+
+/-- `pairT ≥ 28 w⁴ + 180 d⁴` for nonnegative arguments. -/
+lemma pairT_ge (e f w d z : ℝ) (he : 0 ≤ e) (hf : 0 ≤ f) (hw : 0 ≤ w) (hd : 0 ≤ d)
+    (hz : 0 ≤ z) : 28 * w ^ 4 + 180 * d ^ 4 ≤ pairT e f w d z := by
+  obtain ⟨E, rfl⟩ : ∃ E, e = E ^ 2 := ⟨√e, (Real.sq_sqrt he).symm⟩
+  obtain ⟨F, rfl⟩ : ∃ F, f = F ^ 2 := ⟨√f, (Real.sq_sqrt hf).symm⟩
+  obtain ⟨W, rfl⟩ : ∃ W, w = W ^ 2 := ⟨√w, (Real.sq_sqrt hw).symm⟩
+  obtain ⟨D, rfl⟩ : ∃ D, d = D ^ 2 := ⟨√d, (Real.sq_sqrt hd).symm⟩
+  obtain ⟨Z, rfl⟩ : ∃ Z, z = Z ^ 2 := ⟨√z, (Real.sq_sqrt hz).symm⟩
+  rw [pairT_sq]
+  have h1 : 0 ≤ 8 * D ^ 4 * (W ^ 2 - D ^ 2) ^ 2 := by positivity
+  have r1 : 0 ≤ pairR1 E F W D Z := by unfold pairR1; positivity
+  have r2 : 0 ≤ pairR2 E F W D Z := by unfold pairR2; positivity
+  have r3 : 0 ≤ pairR3 E F W D Z := by unfold pairR3; positivity
+  have r4 : 0 ≤ pairR4 E F W D Z := by unfold pairR4; positivity
+  have r5 : 0 ≤ pairR5 E F W D Z := by unfold pairR5; positivity
+  have r6 : 0 ≤ pairR6 E F W D Z := by unfold pairR6; positivity
+  have r7 : 0 ≤ pairR7 E F W D Z := by unfold pairR7; positivity
+  have r8 : 0 ≤ pairR8 E F W D Z := by unfold pairR8; positivity
+  linarith
+
+/-- The pair functional of one row `c₀ + c₁ X + c₂ X²` at `p = 8`, for two reciprocal pairs of
+roots with `u = x + x⁻¹` and `v = y + y⁻¹`: the weights of `a₂ + a₆`, `a₃ + a₅` and `a₄`. -/
+noncomputable def pairV (c0 c1 c2 u v : ℝ) : ℝ :=
+  (4 * c0 ^ 3 * c2 + 6 * c0 ^ 2 * c1 ^ 2 + (4 * c0 * c2 ^ 3 + 6 * c1 ^ 2 * c2 ^ 2))
+      * (u ^ 2 * v ^ 2 + u * v - 2 * u ^ 2 - 2 * v ^ 2 + 6)
+    + (4 * c0 * c1 ^ 3 + 12 * c0 ^ 2 * c1 * c2 + (4 * c1 ^ 3 * c2 + 12 * c0 * c1 * c2 ^ 2))
+      * (u * v * (u + v))
+    + (c1 ^ 4 + 12 * c0 * c1 ^ 2 * c2 + 6 * c0 ^ 2 * c2 ^ 2) * (2 * (u ^ 2 + u * v + v ^ 2 - 3))
+
+/-- For a positive-semidefinite row and `u, v ≥ 2`, the pair functional is nonnegative, and
+positive when `c₀ c₂ > 0`. -/
+lemma pairV_nonneg (c0 c1 c2 u v : ℝ) (h0 : 0 ≤ c0) (h2 : 0 ≤ c2) (h1 : c1 ^ 2 ≤ 4 * c0 * c2)
+    (hu : 2 ≤ u) (hv : 2 ≤ v) :
+    0 ≤ pairV c0 c1 c2 u v ∧ (0 < c0 * c2 → 0 < pairV c0 c1 c2 u v) := by
+  set p := √(c0 * c2) with hpdef
+  have hp0 : 0 ≤ p := Real.sqrt_nonneg _
+  have hp2 : p ^ 2 = c0 * c2 := Real.sq_sqrt (by positivity)
+  set w := |c1| / 2 with hwdef
+  have hw0 : 0 ≤ w := by positivity
+  have hw2 : c1 ^ 2 = (2 * w) ^ 2 := by rw [hwdef]; rw [show 2 * (|c1| / 2) = |c1| by ring, sq_abs]
+  have hwp : w ≤ p := by nlinarith
+  have hS : c0 + c2 = 2 * p + (c0 + c2 - 2 * p) := by ring
+  have hz : 0 ≤ c0 + c2 - 2 * p := by nlinarith [sq_nonneg (c0 - c2)]
+  have hc1 : 0 ≤ c1 + 2 * w := by
+    rw [hwdef]; have := neg_abs_le c1; linarith
+  have key : pairV c0 c1 c2 u v = pairT (u - 2) (v - 2) w (p - w) (c0 + c2 - 2 * p)
+      + (c1 + 2 * w) * (c0 + c2) * (4 * c1 ^ 2 + 12 * (c0 * c2)) * (u * v * (u + v)) := by
+    have eA : 4 * c0 ^ 3 * c2 + 6 * c0 ^ 2 * c1 ^ 2 + (4 * c0 * c2 ^ 3 + 6 * c1 ^ 2 * c2 ^ 2)
+        = (4 * (c0 * c2) + 6 * c1 ^ 2) * ((c0 + c2) ^ 2 - 2 * (c0 * c2)) := by ring
+    have eB : 4 * c0 * c1 ^ 3 + 12 * c0 ^ 2 * c1 * c2 + (4 * c1 ^ 3 * c2 + 12 * c0 * c1 * c2 ^ 2)
+        = c1 * (c0 + c2) * (4 * c1 ^ 2 + 12 * (c0 * c2)) := by ring
+    have eC : c1 ^ 4 + 12 * c0 * c1 ^ 2 * c2 + 6 * c0 ^ 2 * c2 ^ 2
+        = (c1 ^ 2) ^ 2 + 12 * (c0 * c2) * c1 ^ 2 + 6 * (c0 * c2) ^ 2 := by ring
+    unfold pairV pairT
+    rw [eA, eB, eC, ← hp2, hw2]
+    rw [hS]; ring
+  have hT := pairT_ge (u - 2) (v - 2) w (p - w) (c0 + c2 - 2 * p) (by linarith) (by linarith)
+    hw0 (by linarith) hz
+  have hextra : 0 ≤ (c1 + 2 * w) * (c0 + c2) * (4 * c1 ^ 2 + 12 * (c0 * c2)) * (u * v * (u + v)) := by
+    have : 0 ≤ u * v * (u + v) := by positivity
+    have : 0 ≤ c0 + c2 := by positivity
+    have : 0 ≤ 4 * c1 ^ 2 + 12 * (c0 * c2) := by positivity
+    positivity
+  have h4 : 0 ≤ 28 * w ^ 4 + 180 * (p - w) ^ 4 := by positivity
+  refine ⟨by rw [key]; linarith, fun hpos => ?_⟩
+  have hp : 0 < p := Real.sqrt_pos.2 hpos
+  have hstrict : 0 < 28 * w ^ 4 + 180 * (p - w) ^ 4 := by
+    rcases hw0.lt_or_eq with hw | hw
+    · have : 0 < w ^ 4 := by positivity
+      have : 0 ≤ (p - w) ^ 4 := by positivity
+      linarith
+    · rw [← hw, sub_zero]; positivity
+  rw [key]; linarith
+
+/-- The row form `W(x) = q(x)⁴ + q̃(x)⁴ − (1 + x⁸)(c₀⁴ + c₂⁴)`, `q̃` the reversed quadratic. -/
+noncomputable def pairW (c0 c1 c2 x : ℝ) : ℝ :=
+  (c0 + c1 * x + c2 * x ^ 2) ^ 4 + (c2 + c1 * x + c0 * x ^ 2) ^ 4 - (1 + x ^ 8) * (c0 ^ 4 + c2 ^ 4)
+
+/-- The cross combination of two points eliminates the coefficients `a₁ + a₇`:
+`W(x)(y + y⁷) − W(y)(x + x⁷) = x⁴ y⁴ (v − u) · pairV`. -/
+lemma pairW_cross (c0 c1 c2 x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) :
+    pairW c0 c1 c2 x * (y + y ^ 7) - pairW c0 c1 c2 y * (x + x ^ 7)
+      = x ^ 4 * y ^ 4 * ((y + y⁻¹) - (x + x⁻¹)) * pairV c0 c1 c2 (x + x⁻¹) (y + y⁻¹) := by
+  unfold pairW pairV
+  field_simp
+  ring
+
+
+/-- `x + x⁻¹` decreases on `(0, 1]`. -/
+lemma add_inv_lt_of_lt {x y : ℝ} (hy : 0 < y) (hyx : y < x) (hx1 : x ≤ 1) :
+    x + x⁻¹ < y + y⁻¹ := by
+  have hx : 0 < x := hy.trans hyx
+  have hxy : x * y < 1 := by nlinarith
+  have key : (y + y⁻¹) - (x + x⁻¹) = (x - y) * (1 - x * y) / (x * y) := by
+    field_simp; ring
+  have : 0 < (x - y) * (1 - x * y) / (x * y) := by
+    apply div_pos _ (mul_pos hx hy); apply mul_pos <;> linarith
+  linarith
+
+lemma two_le_add_inv {x : ℝ} (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
+  have key : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by field_simp; ring
+  have : 0 ≤ (x - 1) ^ 2 / x := by positivity
+  linarith
+
+/-- At `p = 8`, two reciprocal pairs of grid roots force disjoint supports: if the grid points
+`x_l < x_k ≤ 1` are both roots of the face polynomial with their reciprocals, the pair
+functional `pairV` vanishes on every row. -/
+lemma disjoint_of_admissible_face_p8_of_pairs {m : ℕ} (N : ℕ) (hN : 0 < N) (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW 4 N k : ℝ) : ℂ) * a i + ((encW 4 N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1)
+    (k l : ℕ) (hk0 : 0 < k) (hkN : k < N) (hl0 : 0 < l) (hlN : l < N)
+    (hlk : faceX 4 N l < faceX 4 N k) (hk1 : faceX 4 N k ≤ 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  set c0 : Fin m → ℝ := fun i => ‖b i‖ ^ 2
+  set c1 : Fin m → ℝ := fun i => 2 * (a i * (starRingEnd ℂ) (b i)).re
+  set c2 : Fin m → ℝ := fun i => ‖a i‖ ^ 2
+  have hA : ∑ i, c2 i ^ 4 = 1 := by
+    simpa [c2, ← pow_mul] using face_norm_left 4 N (by norm_num) hN.ne' a b h
+  have hB : ∑ i, c0 i ^ 4 = 1 := by
+    simpa [c0, ← pow_mul] using face_norm_right 4 N (by norm_num) hN.ne' a b h
+  have heval : ∀ z : ℝ, (faceP 4 a b).eval z
+      = ∑ i, (c0 i + c1 i * z + c2 i * z ^ 2) ^ 4 - z ^ 8 - 1 := by
+    intro z
+    simp only [faceP, eval_sub, eval_finsetSum, eval_pow, quad_eval, eval_X, eval_one]
+    rfl
+  -- each grid point with its reciprocal gives `∑ W = 0`
+  have hsumW : ∀ j, 0 < j → j < N → ∑ i, pairW (c0 i) (c1 i) (c2 i) (faceX 4 N j) = 0 := by
+    intro j hj0 hjN
+    set z := faceX 4 N j
+    have hz : 0 < z := faceX_pos 4 N (by norm_num) j hj0 hjN
+    have hr1 := faceP_root 4 N a b (by norm_num) hN h j hjN
+    have hr2 := faceP_root 4 N a b (by norm_num) hN h (N - j) (by omega)
+    have hinv : faceX 4 N (N - j) = z⁻¹ := by
+      have := faceX_mul_symm 4 N (by norm_num) j hj0 hjN
+      exact eq_inv_of_mul_eq_one_right this
+    rw [heval] at hr1
+    rw [hinv, heval] at hr2
+    have hrev : ∀ i, z ^ 8 * (c0 i + c1 i * z⁻¹ + c2 i * z⁻¹ ^ 2) ^ 4
+        = (c2 i + c1 i * z + c0 i * z ^ 2) ^ 4 := by
+      intro i; field_simp; ring
+    have h2' : ∑ i, (c2 i + c1 i * z + c0 i * z ^ 2) ^ 4 - 1 - z ^ 8 = 0 := by
+      have : z ^ 8 * (∑ i, (c0 i + c1 i * z⁻¹ + c2 i * z⁻¹ ^ 2) ^ 4 - z⁻¹ ^ 8 - 1) = 0 := by
+        rw [hr2, mul_zero]
+      rw [mul_sub, mul_sub, Finset.mul_sum] at this
+      simp only [hrev] at this
+      have hz8 : z ^ 8 * z⁻¹ ^ 8 = 1 := by rw [← mul_pow, mul_inv_cancel₀ hz.ne', one_pow]
+      linarith
+    unfold pairW
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_add_distrib,
+      hA, hB]
+    linarith
+  set x := faceX 4 N k
+  set y := faceX 4 N l
+  have hy : 0 < y := faceX_pos 4 N (by norm_num) l hl0 hlN
+  have hx : 0 < x := hy.trans hlk
+  have huv : x + x⁻¹ < y + y⁻¹ := add_inv_lt_of_lt hy hlk hk1
+  have hu2 : 2 ≤ x + x⁻¹ := two_le_add_inv hx
+  have hv2 : 2 ≤ y + y⁻¹ := two_le_add_inv hy
+  have hfac : 0 < x ^ 4 * y ^ 4 * ((y + y⁻¹) - (x + x⁻¹)) := by
+    have : 0 < (y + y⁻¹) - (x + x⁻¹) := by linarith
+    positivity
+  have hrow : ∀ i, 0 ≤ c0 i ∧ 0 ≤ c2 i ∧ c1 i ^ 2 ≤ 4 * c0 i * c2 i := by
+    intro i
+    refine ⟨by positivity, by positivity, ?_⟩
+    have := re_sq_le (a := a i) (b := b i)
+    simp only [c0, c1, c2]; nlinarith
+  have hcross : ∑ i, (pairW (c0 i) (c1 i) (c2 i) x * (y + y ^ 7)
+      - pairW (c0 i) (c1 i) (c2 i) y * (x + x ^ 7)) = 0 := by
+    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.sum_mul, hsumW k hk0 hkN,
+      hsumW l hl0 hlN]; ring
+  simp only [pairW_cross _ _ _ _ _ hx.ne' hy.ne'] at hcross
+  have hnn : ∀ i ∈ (Finset.univ : Finset (Fin m)), 0 ≤ x ^ 4 * y ^ 4 * ((y + y⁻¹) - (x + x⁻¹))
+      * pairV (c0 i) (c1 i) (c2 i) (x + x⁻¹) (y + y⁻¹) := by
+    intro i _
+    obtain ⟨h0, h2, h1⟩ := hrow i
+    exact mul_nonneg hfac.le (pairV_nonneg _ _ _ _ _ h0 h2 h1 hu2 hv2).1
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 hcross
+  intro i
+  obtain ⟨h0, h2, h1⟩ := hrow i
+  have hi := hz i (Finset.mem_univ _)
+  have hV : pairV (c0 i) (c1 i) (c2 i) (x + x⁻¹) (y + y⁻¹) = 0 := by
+    rcases mul_eq_zero.1 hi with h' | h'
+    · exact absurd h' hfac.ne'
+    · exact h'
+  have hprod : c0 i * c2 i = 0 := by
+    by_contra hne
+    have hpos : 0 < c0 i * c2 i := lt_of_le_of_ne (mul_nonneg h0 h2) (Ne.symm hne)
+    have := (pairV_nonneg _ _ _ _ _ h0 h2 h1 hu2 hv2).2 hpos
+    rw [hV] at this; exact lt_irrefl _ this
+  rcases mul_eq_zero.1 hprod with h' | h'
+  · right; simpa [c0] using h'
+  · left; simpa [c2] using h'
+
+lemma lt_of_pow_eight_lt {x y : ℝ} (h : x ^ 8 < y ^ 8) (hy : 0 ≤ y) : x < y := by
+  by_contra hle
+  push Not at hle
+  have := pow_le_pow_left₀ hy hle 8
+  linarith
+
+lemma le_of_pow_eight_le {x y : ℝ} (h : x ^ 8 ≤ y ^ 8) (hy : 0 ≤ y) : x ≤ y := by
+  by_contra hlt
+  push Not at hlt
+  have := pow_lt_pow_left₀ hlt hy (by norm_num : (8 : ℕ) ≠ 0)
+  linarith
+
+/-- B, cell `N = 4` at `p = 8`. -/
+theorem disjoint_of_admissible_face_p8_N4 {m : ℕ} (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 4 →
+      ∑ i, ‖((encW 4 4 k : ℝ) : ℂ) * a i + ((encW 4 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  have p1 := faceX_pow 4 4 (by norm_num) 1 (by norm_num)
+  have p2 := faceX_pow 4 4 (by norm_num) 2 (by norm_num)
+  norm_num at p1 p2
+  have h2 : 0 ≤ faceX 4 4 2 := (faceX_pos 4 4 (by norm_num) 2 (by norm_num) (by norm_num)).le
+  exact disjoint_of_admissible_face_p8_of_pairs 4 (by norm_num) a b h 2 1 (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (lt_of_pow_eight_lt (by rw [p1, p2]; norm_num) h2)
+    (le_of_pow_eight_le (by rw [p2]; norm_num) zero_le_one)
+
+/-- B, cell `N = 5` at `p = 8`. -/
+theorem disjoint_of_admissible_face_p8_N5 {m : ℕ} (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 5 →
+      ∑ i, ‖((encW 4 5 k : ℝ) : ℂ) * a i + ((encW 4 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  have p1 := faceX_pow 4 5 (by norm_num) 1 (by norm_num)
+  have p2 := faceX_pow 4 5 (by norm_num) 2 (by norm_num)
+  norm_num at p1 p2
+  have h2 : 0 ≤ faceX 4 5 2 := (faceX_pos 4 5 (by norm_num) 2 (by norm_num) (by norm_num)).le
+  exact disjoint_of_admissible_face_p8_of_pairs 5 (by norm_num) a b h 2 1 (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (lt_of_pow_eight_lt (by rw [p1, p2]; norm_num) h2)
+    (le_of_pow_eight_le (by rw [p2]; norm_num) zero_le_one)
+
 /-! ### Controls -/
 
 /-- K-mono: the identity is admissible in the matrix form of T1, at every `r ≥ 1`
@@ -1674,3 +2056,5 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.exists_nonforcing_four_points_p6
 #print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N6
 #print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N7
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N4
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N5

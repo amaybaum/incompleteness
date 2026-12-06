@@ -1,13 +1,13 @@
 # BORN-EXP-LEAN: result
 
 **Standing.** A paper-and-kernel research record under #1059, on branch `research/bornsel-lean-1059-20261206`. It covers:
-- `BornExpThreshold.lean`, now blob `af14044e9d0824cc69873d5a4a74851c28987a67`, which adds `exists_nonforcing_four_points_p6` and the B section (§10.B) to blob `eefe606e07f9187cc367e511073f8c2317b99904` of `1307312b` and changes no earlier theorem. Blob `eefe606e` added the A1 section (§10.A) to blob `99d81f81d79f59801d3171e1ead666c495d1c86c` of `0ebece2036e14381b7dc3e6edfb0d93987737c96`. The `0ebece20` version supersedes the reviewed version at `9630493739d6d1b0ba92c69d0ddd48892fada28c`, blob `f738c787`, as follows:
+- `BornExpThreshold.lean`, now blob `6ff861dd80fdbc450080c8e02f9ae5c421705c7e`, which adds the cells `N = 4, 5` of §10.B to blob `af14044e9d0824cc69873d5a4a74851c28987a67` of `a4d3bd4a` and changes no earlier theorem. Blob `af14044e` added `exists_nonforcing_four_points_p6` and the cells `N = 6, 7` of §10.B to blob `eefe606e07f9187cc367e511073f8c2317b99904` of `1307312b`. Blob `eefe606e` added the A1 section (§10.A) to blob `99d81f81d79f59801d3171e1ead666c495d1c86c` of `0ebece2036e14381b7dc3e6edfb0d93987737c96`. The `0ebece20` version supersedes the reviewed version at `9630493739d6d1b0ba92c69d0ddd48892fada28c`, blob `f738c787`, as follows:
   - it rewords the header (review F4, F12);
   - it adds `hadamard_columns_overlap` (F6) and the T3 section;
   - it leaves every theorem reviewed at `96304937` unchanged.
 - `PLAN.md`, blob `92af655371577e4bbe839c0dcd86685952bc8474`, unchanged since the accepted plan `255a8336`.
 
-The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS. The nits are applied here. Of the B cells registered in §10, `N = 6` and `N = 7` are proved and `N = 4` and `N = 5` are OPEN (§10, Outcome of B); the B proofs and `exists_nonforcing_four_points_p6` are not yet reviewed. A3, seven arbitrary points at `p = 8`, is registered (§10.C) and not yet attempted.
+The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS. The nits are applied here. An independent non-author review of `a4d3bd4a` and `78102b18` covered the cells `N = 6, 7`, `exists_nonforcing_four_points_p6` and the A3 registration: REVISE on one finding, with the mathematics accepted. The finding and its nits are applied here. All four B cells registered in §10 are proved (§10, Outcome of B); the proofs of the cells `N = 4, 5` are not yet reviewed. A3, seven arbitrary points at `p = 8`, is registered (§10.C) and not yet attempted.
 
 This record authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript, ledger or status surface. Landing is a separate owner decision (§A.46 item 8).
 
@@ -38,7 +38,7 @@ H0–H3 and P6 stay open, and none is adopted as a physical premise.
 
 **Kernel check.**
 - The module is checked with `lake env lean` against the pinned Mathlib and the built `OIBridge.C5Discovery`. It contains no `sorry`.
-- Each of its 21 `#print axioms` lines shows only `propext`, `Classical.choice` and `Quot.sound` (K-axioms).
+- Each of its 23 `#print axioms` lines shows only `propext`, `Classical.choice` and `Quot.sound` (K-axioms).
 
 **Notation.** `encW r N k := ((k : ℝ) / N) ^ ((1 : ℝ) / (2 * r))`. The face hypothesis at `(r, N)` is
 ```lean
@@ -62,6 +62,8 @@ h : ∀ k : ℕ, k ≤ N →
 | `exists_nonforcing_four_points_p6` | `∃ pt : Fin 4 → ℝ × ℝ, (on the curve at r = 3) ∧ (pairwise non-proportional) ∧ ∃ m (a b : Fin m → ℂ), (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧ (readout normalized at every point)` | WITNESS (the `N = 3` grid's points) | statement over `ℂ`; real points |
 | `disjoint_of_admissible_face_p8_N6` | `{m} (a b : Fin m → ℂ) (h at r = 4, N = 6) : ∀ i, a i = 0 ∨ b i = 0` (§10.B) | B, FORCED | complex `a, b`, any `m` |
 | `disjoint_of_admissible_face_p8_N7` | the same at `N = 7` | B, FORCED | as above |
+| `disjoint_of_admissible_face_p8_N4` | the same at `N = 4` | B, FORCED | as above |
+| `disjoint_of_admissible_face_p8_N5` | the same at `N = 5` | B, FORCED | as above |
 
 Two of these are restatements of others:
 - `disjointCols_of_admissible` is derived from the face form, which assumes less, since it uses only the inputs on the face spanned by two columns.
@@ -98,6 +100,8 @@ Together with T1 at `r = 3`, this classifies the face condition at `p = 6` compl
 
 **p = 4 (r = 2).** Cells `N ≤ 3` are WITNESS (T2(i)), and `N ≥ 4` is FORCED (T1). The threshold of T1 is sharp at 4.
 
+**p = 8 (r = 4).** Cells `N ≤ 3` are WITNESS (T2(i) and the containment rule), cells `4 ≤ N ≤ 7` are FORCED (§10, Outcome of B), and `N ≥ 8` is FORCED (T1). The verdict is "p = 8: NOT-SHARP at N₀ = 4" (§10, Outcome of B).
+
 **Controls licensing the labels.**
 - **K-face:** `face_norm_left` and `face_norm_right`, used by T1, T2(ii) and T3(i) through `faceP_natDegree` and `faceP_natDegree_le`.
 - **K-mono:** `identity_admissible` (matrix form) and `permPhase_face_admissible` (face form, every `r` and `N`). The hypotheses of T1, T2(ii) and T3(i) are therefore satisfiable, so the FORCED statements are not vacuous.
@@ -119,6 +123,7 @@ No control failed, so the verdicts above may be printed.
 | T3(ii), well-chosen points | Carries T2(ii)'s classification (NEW, provisional); a restatement of `disjoint_of_admissible_face_p6_N4` as a point-set statement, not a separate finding |
 | A1 (`disjoint_of_admissible_five_points_p6`) | NEW, provisional pending the same S6 survey as T2(ii) (§8). It implies the T2(ii) cells, whose grids supply five or six such points, so T2(ii) and A1 are one finding at `p = 6`, counted once |
 | B cells (`disjoint_of_admissible_face_p8_N6`, `_N7`, via `disjoint_of_admissible_face_p8_of_six_le`) | NEW, provisional pending the same S6 survey (§8). It meets the productivity test: cells `N = 6, 7` with `4 ≤ N ≤ 2r − 1` are decided at `r = 4`. Its method is A1's, at index 3 |
+| B cells `N = 4, 5` (`disjoint_of_admissible_face_p8_N4`, `_N5`, via `disjoint_of_admissible_face_p8_of_pairs`) | NEW, provisional pending the same S6 survey (§8). Its method differs from A1's: a linear functional on two reciprocal pairs of grid roots, nonnegative on every row, with no real-rootedness |
 | `exists_nonforcing_four_points_p6` | CONFIRMING; `exists_nondisjoint_admissible_N3 3` as a point-set statement |
 | Controls | CONFIRMING |
 
@@ -158,7 +163,7 @@ The check is a search, not a survey. If the result is found in the literature, i
 
 ## 5. Open items
 
-- **T2(iii): OPEN.** Is the forcing threshold `2r` for every `r`, or bounded independently of `r`? No answer is conjectured. As data only, with no inference: the threshold is 4 at `p = 4` and at `p = 6`, and lies in `{4, 5, 6}` at `p = 8` (§10, Outcome of B).
+- **T2(iii): OPEN.** Is the forcing threshold `2r` for every `r`, or bounded independently of `r`? No answer is conjectured. As data only, with no inference: the threshold is 4 at `p = 4`, at `p = 6` and at `p = 8` (§10, Outcome of B).
 - **T3(ii), arbitrary points.** At `r = 3`: A1 is PROVED (§10, Outcome). Every set of five pairwise non-proportional points forces, and the four points of the `N = 3` grid do not. For other `r`, and for which four-point sets force at `r = 3`, it is OPEN.
   - At `r = 3` the `N = 4` grid's five points force (`fewer_points_force_r3`). The proof uses that grid's structure, including `x = 1`, so it says nothing about five arbitrary points; A1 covers that case.
   - At `r = 2` the four points of the `N = 3` grid do not force (`not_forced_p4_N3`). Whether some other four points force is not decided.
@@ -187,7 +192,7 @@ Under H0–H3:
 - T1 excludes linear maps with overlapping column supports at `p = 2r`, `r ≥ 2`, on a carrier of size `N ≥ 2r`. For square maps with nonzero columns, these are the non-monomial maps.
 - T2(ii) excludes them at `p = 6` already for `N ≥ 4`.
 - A1 excludes them at `p = 6` given normalization at any five pairwise non-proportional real points of `s⁶ + t⁶ = 1`, under H0, H1 and that point-normalization hypothesis.
-- The B cells exclude them at `p = 8` for `N ≥ 6`.
+- The B cells exclude them at `p = 8` for `N ≥ 4`.
 - An exclusion of those exponents also needs P6.
 
 These results:
@@ -214,11 +219,11 @@ The owner conditions are #1059 comment 7453643987. Each is met as follows:
 - No manuscript, ledger or status surface is changed. Any bearing on `papers/Main.md` goes to the coordinator for §A.25 handling.
 - A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS. The nits are applied here. Re-review of their application is limited to its nits N1–N5 and the H1-row wording; the `.lean` blob is unchanged. The application was confirmed at `be288f08` (CONFIRMED WITH NITS).
 - Remediation plan for each open item (§A.46 item 4), all under #1059:
-  - **T2(iii).** Evidence level: two exponents decided, and at `p = 8` the threshold bounded to `{4, 5, 6}`. Missing: a statement for all `r`. Would resolve it: a kernel theorem either way.
+  - **T2(iii).** Evidence level: three exponents decided. Missing: a statement for all `r`. Would resolve it: a kernel theorem either way.
   - **T3(ii) for arbitrary points.** Evidence level: `r = 3` decided for five points (A1), one non-forcing four-point grid at `r = 2` and at `r = 3`. Missing: other `r`, and the four-point sets. Would resolve it: a kernel theorem, or a witness for a specified set.
   - An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS.
-  - **Review of B and of `exists_nonforcing_four_points_p6`.** An independent non-author review of the B section and of that lemma is owed.
-  - **B cells `N = 4, 5` at `p = 8`.** Evidence level: OPEN; floating-point guidance only (§10, Outcome of B). Missing: a proof or a witness for each cell. Would resolve it: a kernel theorem either way.
+  - An independent non-author review of `a4d3bd4a` and `78102b18` covered the cells `N = 6, 7`, `exists_nonforcing_four_points_p6` and the A3 registration: REVISE on one finding, with the mathematics accepted.
+  - **Review of the cells `N = 4, 5`.** An independent non-author review of `disjoint_of_admissible_face_p8_of_pairs` and its lemmas is owed.
   - **The novelty of T2(ii).** Evidence level: one reviewer web search, four author web searches, Aaronson §2 first-hand and one abstract first-hand (§4). Missing: first-hand checks of the sources listed in §4 as still owed. Those are the full text of Lyubich–Vaserstein, Reznick, the projective-cubature papers, the Pietsch literature, Li–So and the full text of arXiv:2407.19276, together with a survey of the design and cubature literature and of the literature on real-rooted polynomials and Newton's inequalities that A1 uses. Would resolve it: that check, or a located prior statement.
   - **H0–H3 and P6.** Missing: OI sources. Would resolve it: a sourced derivation on `main`.
   - Each of these may remain open.
@@ -368,19 +373,31 @@ The guidance computation of §10 is not cited as support for this label.
 3. *Real-rootedness.* Otherwise `P` has the `N ≥ 6` distinct grid roots and `deg P ≤ 7`, so it is real-rooted. By Rolle, so is `Q = P''`, which has `deg Q ≤ 5` and at least two distinct roots.
 4. *Strict Newton.* Newton's inequality at the bottom coefficients for degree at most 6 (`newton_bottom_strict_le 6`) gives `5 q₁² > 12 q₀ q₂`, that is `5 p₃² > 8 p₂ p₄`. This contradicts step 1.
 
-**Cells `N = 4, 5`: OPEN.** These cells have fewer than six grid roots, so `P` need not be real-rooted, and the route above does not apply.
+**Cells `N = 4, 5`: FORCED.** `disjoint_of_admissible_face_p8_N4` and `disjoint_of_admissible_face_p8_N5` are proved with the registered statements unchanged. Both depend only on `propext`, `Classical.choice` and `Quot.sound`. They are instances of `disjoint_of_admissible_face_p8_of_pairs`. These cells have fewer than six grid roots, so `P` need not be real-rooted, and the route above does not apply to them. The proof uses a linear functional instead.
 
-Numerical guidance, not evidence (floating point, not committed):
-- *Odd-index bounds alone.* The bounds at indices 1, 3, 5 and 7, with the even coefficients nonnegative, do not exclude a positive `x²` coefficient at `N = 4, 5`; they are too weak.
-- *Shifted and inverted bounds.* The same bounds applied to the shifted and inverted polynomials `s(x + c)` do exclude it at `N = 4, 5` on the tested grid of shifts, and do not at `N = 3`. The pointwise form of the index-3 bound is `5 (s‴)² ≤ 6 s″ s⁗`, where `s = Σ q⁴` (a paper derivation, not kernel-checked).
+**Proof, as checked by the kernel.** Write row `i` as `q = c₀ + c₁x + c₂x²` with `c₀ = ‖bᵢ‖²`, `c₁ = 2 Re(aᵢ conj bᵢ)`, `c₂ = ‖aᵢ‖²`, so that `c₁² ≤ 4c₀c₂`, and let `a_j` be the coefficients of `q⁴`.
+1. *Reciprocal pairs.* Each grid root `x = x_k`, `0 < k < N`, comes with the root `x⁻¹ = x_{N−k}` (`faceX_mul_symm`). The two root equations and the normalizations `Σ c₀⁴ = Σ c₂⁴ = 1` give `Σ_rows W(x) = 0`, where `W(x) = q(x)⁴ + q̃(x)⁴ − (1 + x⁸)(c₀⁴ + c₂⁴)` and `q̃` is the reversed quadratic. `W(x)/x⁴` is a combination of `a₂ + a₆`, `a₃ + a₅`, `a₄` and `a₁ + a₇` with coefficients that depend only on `u = x + x⁻¹`.
+2. *Two pairs.* For two grid points `x_l < x_k ≤ 1`, with `u = x_k + x_k⁻¹ < v = x_l + x_l⁻¹`, the combination `W(x_k)(x_l + x_l⁷) − W(x_l)(x_k + x_k⁷)` eliminates `a₁ + a₇`. It equals `x_k⁴ x_l⁴ (v − u)` times
+   ```
+   V = (a₂ + a₆)(u²v² + uv − 2u² − 2v² + 6) + (a₃ + a₅) uv(u + v) + a₄ · 2(u² + uv + v² − 3)
+   ```
+   (`pairW_cross`). Summed over rows it vanishes.
+3. *Row positivity.* For every positive-semidefinite row and `u, v ≥ 2`, `V ≥ 0`, and `V > 0` when `c₀c₂ > 0` (`pairV_nonneg`). With `p = √(c₀c₂)`, `w = |c₁|/2`, `d = p − w`, `z = c₀ + c₂ − 2p`, `e = u − 2` and `f = v − 2`, all nonnegative, `V` is at least a polynomial `pairT` in `e, f, w, d, z`. That polynomial equals `28w⁴ + 180d⁴ + 8d²(w − d)²` plus a polynomial with nonnegative coefficients (`pairT_sq`, `pairT_ge`).
+4. *Conclusion.* Every row has `V = 0`, so `c₀c₂ = 0`, and the supports are disjoint. The cells use the pairs `k = 2, l = 1`: at `N = 4`, `x₂ = 1` and `x₁⁸ = 1/3`; at `N = 5`, `x₂⁸ = 2/3` and `x₁⁸ = 1/4`.
 
-A proof of either form for these cells is not attempted here. One possible route to the FORCED form, suggested by the guidance, is a certificate from finitely many such shifted bounds at the irrational grid points.
+The route needs two grid points in `(0, 1]` with distinct `u`, that is two distinct reciprocal pairs, counting the midpoint `x = 1` as one. The `N = 3` grid has only one, which agrees with the WITNESS at cell 3.
+
+**How the functional was found.** This was an exploratory floating-point computation. It is guidance, not evidence, and it is not committed. No label rests on it.
+- *Dual search.* It searched for weights on the grid points that annihilate the coefficients 0, 1, 7 and 8 and are nonnegative on every row `q⁴`. At `N = 4` and `N = 5` the search found a symmetric choice with a positive margin on a sample of rows. At `N = 3` there is no such choice: the annihilation conditions leave only the zero weights.
+- *Monotonicity.* For random rows it also showed that `(Σ_{j=2}^{6} a_j (y^j + y^{8−j}))/(y + y⁷)` decreases on `y ≥ 1`. The kernel proof uses this as the functional `V`.
+
+Because this computation found certificates and no counterexample, no witness search beyond it was run. The kernel proof decides both cells, so the WITNESS forms are refuted for them.
 
 **Verdict for B (§10.B rule, least FORCED cell).**
 
-> p = 8: NOT-SHARP at N₀ = 6 (least FORCED cell among the decided cells; cells 1–3 WITNESS, cells 4–5 OPEN, cells 6–7 FORCED, N ≥ 8 FORCED by T1).
+> p = 8: NOT-SHARP at N₀ = 4 (least FORCED cell; cells 1–3 WITNESS, cells 4–7 FORCED, N ≥ 8 FORCED by T1).
 
-The forcing threshold at `p = 8`, the least `N₀` such that every cell `N ≥ N₀` is FORCED, therefore lies in `{4, 5, 6}`; which of these values it takes is OPEN. No statement about growth in `r` is made.
+The forcing threshold at `p = 8`, the least `N₀` such that every cell `N ≥ N₀` is FORCED, is therefore 4. Within the model, non-disjoint admissible pairs at `p = 8` exist exactly for `N ≤ 3`. That classification combines kernel theorems; it is not itself a single kernel theorem. No statement about growth in `r` is made.
 
 ### C. Seven arbitrary points at p = 8 (registered after the B outcome)
 
