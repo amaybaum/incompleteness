@@ -720,15 +720,16 @@ This is a paper proof, written for independent checking. It is not kernel-checke
 **Step 2 (coefficients).** Because `σ^{2n} = s^n`, the coefficient of `s^i` in `L_r` is `ℓ_i = Σ_k d_k γ_k(i) − Σ_k q_k γ_{k}(i − n)`. Here `d_k` and `q_k` are the coefficients of `T_k` in `D_P` and `Q`, and the second sum is absent for `i < n`.
 
 **Step 3 (`i ≤ n − 1`).**
+- The case `i = 0` is `ℓ_0 = L_r(1) = 4r − 2 > 0` (C-L1). For `1 ≤ i ≤ n − 1`:
 - Write `p_i(x) = x ∏_{l=1}^{i−1} (x − l²)`, so that `γ_k(i) = p_i(k²)/(2i)!`.
 - `p_i` is real-rooted with largest root `(i − 1)²`. All its derivatives are therefore positive beyond that root, and it is convex on `[(i−1)², ∞)`.
 - For `n ≥ 3` the middle weight `1 + 2n − n²` is negative, and the node `(n+1)²` is a convex combination of `(3n+1)²` and `(n−1)²`, with weight `λ = 1/(2(n+1))` on the first. By convexity, `ℓ_i ≥ [(n+1)/2 − λ(n² − 2n − 1)] p_i((3n+1)²) + [(2n+1)(n+1)/2 − (1 − λ)(n² − 2n − 1)] p_i((n−1)²)` (up to the positive factor `1/(2i)!`).
-- Both brackets are nonnegative, because `n² − 2n − 1 ≤ (n+1)²`. So `ℓ_i ≥ 0`.
+- Both brackets are nonnegative. The first is, because `n² − 2n − 1 ≤ (n+1)²`. The second is, because `n² − 2n − 1 ≤ (2n+1)(n+1)/2`, with difference `(7n + 3)/2`. So `ℓ_i ≥ 0`.
 - For `n ≤ 2` every weight is nonnegative.
 
 **Step 4 (`i = n`).**
 - `ℓ_n = (n + 1)[γ_{3n+1}(n)/2 − (n + 1)²]`.
-- Let `G(n) = γ_{3n+1}(n) = (3n+1) C(4n+1, 2n)/(4n+1)`. Then `G(1) = 8 = 2·2²`, and `G(n+1)/G(n) ≥ (5/9) · 2(4n+5)(4n+3)/((n+1)(2n+3)) > 9/4 ≥ (n+2)²/(n+1)²` for `n ≥ 1`.
+- Let `G(n) = γ_{3n+1}(n) = (3n+1) C(4n+1, 2n)/(4n+1)`. Then `G(1) = 8 = 2·2²`, and `G(n+1)/G(n) = [(3n+4)(4n+1)/((4n+5)(3n+1))] · 2(4n+5)(4n+3)/((n+1)(2n+3))`. The first factor is at least `5/9`, because `(3n+4)/(3n+1) > 1` and `(4n+1)/(4n+5) ≥ 5/9` for `n ≥ 1`. So `G(n+1)/G(n) ≥ (5/9) · 2(4n+5)(4n+3)/((n+1)(2n+3)) > 9/4 ≥ (n+2)²/(n+1)²` for `n ≥ 1`.
 - So `G(n) ≥ 2(n + 1)²` by induction, and `ℓ_n ≥ 0`, with equality only at `n = 1`.
 
 **Step 5 (`i = n + j`, `1 ≤ j ≤ 2n + 1`).**
@@ -748,13 +749,13 @@ This is a paper proof, written for independent checking. It is not kernel-checke
 
 **Checks made of this proof (guidance, not evidence for a label).**
 - The coefficient formula of Step 2, including the Step 4 identity, was compared with the direct expansion of `L_r(1 + s/2)` in exact rational arithmetic for `r = 2, …, 13`, and agreed at every coefficient.
-- The closed form of Step 1 was compared with the definition symbolically for `r = 2, …, 9`.
+- The closed form of Step 1 was compared with the definition symbolically for `r = 2, …, 9`. The independent review (#1797 comment 7456769805) verified it for general `n`: the series for `A` by its generating function, `D_P` by product-to-sum, and `Q` by an expansion in exponentials of `z/2` with `n` indeterminate, whose residual is identically 0; it also checked the identity exactly, as polynomials over ℚ, for `r` up to 30.
 - The Step 5 certificate, nonnegative coefficients in `a, b`, is a single symbolic computation, valid for all `n`.
 
 **Skepticism (§A.31).** The favourable outcome invites three specific doubts.
-1. *Step 1 for general `r`* is a hand derivation, checked symbolically for nine values only. It is the step a kernel proof must carry first.
-2. *Step 3's convexity argument* needs the weights in their exact form. It uses `n² − 2n − 1 ≤ (n + 1)²`, which holds for all `n`.
-3. *Step 5's polynomial `M`* was expanded by a computer algebra system, not by hand. It is a finite expansion and can be re-expanded independently.
+1. *Step 1 for general `r`* is a hand derivation. The independent review checked it for general `n` (see the checks above). This is a paper and computer-algebra check, not a kernel result; it is the step a kernel proof must carry first.
+2. *Step 3's convexity argument* needs the weights in their exact form. It uses `n² − 2n − 1 ≤ (n + 1)²` for the first bracket and `n² − 2n − 1 ≤ (2n+1)(n+1)/2` for the second, both of which hold for all `n`.
+3. *Step 5's polynomial `M`* was expanded by a computer algebra system, not by hand. The independent review re-expanded it: total degree 7, 34 terms, every coefficient a positive integer. This too is a computer-algebra check, not a kernel result.
 
 Neither the proof nor L-lit shows that the result is known. Novelty stays provisional (AMENDMENT-1 §6).
 
@@ -766,7 +767,7 @@ The definitions `lemF`, `lemLOf` and `lemL` of AMENDMENT-1 §2 and the controls 
 - *C-L3:* `lemL_three_comp`, the six coefficients stated in advance, through `lemL_three_poly` (`L_3` written in powers of `X − 1`) and `chebT_three` (`T_3 = 4X³ − 3X`, from Mathlib's `T_add_two`).
 - *CC-dom:* `lemL_three_eval_neg_one`, `(lemL 3).eval (-1) = -170`.
 - *CC-sign:* the two `example`s of §4 at `r = 2, 3`, through `lemLOf_neg` (`lemLOf r (-f) = -lemLOf r f`, for every `r` and `f`) and C-L1.
-- *K-axioms:* every new `#print axioms` line lists exactly `propext`, `Classical.choice` and `Quot.sound`. The file contains no `sorry`, `admit` or `native_decide`.
+- *K-axioms:* every new `#print axioms` line lists exactly `propext`, `Classical.choice` and `Quot.sound`. The definitions `lemF`, `lemLOf`, `lemL` and the lemma `lemL_eq` carry axiom lines too; with them the module has 40 axiom lines, all within K-axioms (6.62 GB peak, 57 s). The file contains no `sorry`, `admit` or `native_decide`.
 - *Inherited controls:* the controls of §13.D are unchanged.
 
 **Elaboration-only change (AMENDMENT-1 §2).** With `open Polynomial Polynomial.Chebyshev`, the name `C` is ambiguous between the constant embedding `Polynomial.C` and Mathlib's Chebyshev family `Polynomial.Chebyshev.C`. The statements of C-L2 and C-L3 therefore write `Polynomial.C`, which is the constant polynomial the amendment means; and the section opens `Polynomial.Chebyshev` locally, inside `LemmaL`, rather than for the whole namespace. The mathematical content is unchanged.
@@ -801,7 +802,7 @@ None of these was attempted in the kernel in this session. A2 pauses here with t
 
 No label cites a computation outside the kernel. The guidance computations of §14.B are not evidence for any of them.
 
-**Productivity (§A.31).** L-coef proved on paper for every `r ≥ 2`, with L-lit finding no prior statement that implies it, meets the gem criterion of AMENDMENT-1 §6. The classification is provisional on two counts: the paper proof has not had an independent review, and the queries that L-lit could not complete (§14.A: Reznick's memoir and the Lyubich–Vaserstein paper read only in part) stay owed. The kernel reduction `lemL_pos_of_comp_coeff_nonneg` is ELABORATING. The controls of §14.C are CONFIRMING.
+**Productivity (§A.31).** L-coef proved on paper for every `r ≥ 2`, with L-lit finding no prior statement that implies it, meets the gem criterion of AMENDMENT-1 §6. The paper proof has had an independent review, which found it valid for every `r ≥ 2` (#1797 comment 7456769805). The classification stays provisional because the queries that L-lit could not complete (§14.A: Reznick's memoir and the Lyubich–Vaserstein paper read only in part) stay owed. The kernel reduction `lemL_pos_of_comp_coeff_nonneg` is ELABORATING. The controls of §14.C are CONFIRMING.
 
 **Skepticism applied to the favourable outcome.** The paper result is the favourable branch, so it is held to the doubts of §14.B: Step 1 for general `r`, the exact weights of Step 3, and the machine expansion of `M`. The kernel status records only what is kernel-checked: the controls and the reduction. Lemma L remains a paper result until `lemL_pos` is proved.
 
@@ -817,3 +818,5 @@ No label cites a computation outside the kernel. The guidance computations of §
 - Exclusion is kept distinct from derivation.
 - No physical derivation of the Born rule is claimed.
 - Physical applicability and physical selection (#914 comment 7456448380) are not addressed.
+
+**Assumptions of the statements.** The Lemma L statements of this section (`lemF`, `lemLOf`, `lemL`, the controls and `lemL_pos_of_comp_coeff_nonneg`) are statements about `ℝ[X]` alone: they assume no amplitude representation, no linear action, no normalization and no nonmonomial mixing. The registered statements G4, G5 and GT assume complex amplitude columns `a b : Fin m → ℂ`, a linear action through the face form `encW r N k * a i + encW r N (N - k) * b i`, and the normalization hypothesis `h`. They also assume the even power readout `‖·‖ ^ (2 * r)` (H0) and the counting-grid inputs `encW r N k` (H2 and H3, through the grid). They do not assume nonmonomial mixing; their conclusion excludes it. The bridge from Lemma L to G-row (§13.B) uses the positive-semidefinite row structure that amplitudes give.

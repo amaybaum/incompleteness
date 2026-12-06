@@ -2345,6 +2345,10 @@ end LemmaL
 
 end OIBorn.ExpThreshold
 
+#print axioms OIBorn.ExpThreshold.lemF
+#print axioms OIBorn.ExpThreshold.lemLOf
+#print axioms OIBorn.ExpThreshold.lemL
+#print axioms OIBorn.ExpThreshold.lemL_eq
 #print axioms OIBorn.ExpThreshold.lemF_eval_one
 #print axioms OIBorn.ExpThreshold.lemF_derivative_eval_one
 #print axioms OIBorn.ExpThreshold.lemL_eval_one
