@@ -26,7 +26,11 @@ Contents.
 * A1: `disjoint_of_admissible_five_points_p6`. At `p = 6` any five pairwise non-proportional
   real points on `s^6 + t^6 = 1` force disjoint supports. The proof combines `faceP3_cs` with
   Newton's inequality for the second derivative of the face polynomial, which has only real
-  roots, and Rolle's theorem (`newton_bottom_strict`).
+  roots, and Rolle's theorem (`newton_bottom_strict`). `exists_nonforcing_four_points_p6`: the
+  four points of the `N = 3` grid do not force.
+* B: `disjoint_of_admissible_face_p8_N6`, `disjoint_of_admissible_face_p8_N7`. At `p = 8` the
+  face condition forces disjoint supports at `N = 6, 7`, by the same route with the row bound
+  `5 p₃² ≤ 8 p₂ p₄` (`faceP4_cs`).
 * Controls: `face_norm_left`, `face_norm_right` (K-face), `identity_admissible`,
   `permPhase_face_admissible` (K-mono), `hadamard_face_admissible`, `hadamard_columns_overlap` (K-quad, `p = 2`),
   `stochastic_admissible_p1`, `half_admissible_p1_N4` (K-lin, `p = 1`), `not_forced_p4_N3`
@@ -1272,6 +1276,284 @@ theorem disjoint_of_admissible_five_points_p6 {m : ℕ} (a b : Fin m → ℂ)
   rw [hq0, hq1, hq2] at hlt
   nlinarith [hcs]
 
+/-- The four points of the `N = 3` grid lie on `s^6 + t^6 = 1`, are pairwise non-proportional,
+and carry a non-disjoint admissible pair: some four-point set does not force at `p = 6`. -/
+theorem exists_nonforcing_four_points_p6 :
+    ∃ pt : Fin 4 → ℝ × ℝ,
+      (∀ j, (pt j).1 ^ (2 * 3) + (pt j).2 ^ (2 * 3) = 1) ∧
+      (∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2) ∧
+      ∃ (m : ℕ) (a b : Fin m → ℂ), (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧
+        ∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1 := by
+  refine ⟨fun j => (encW 3 3 j, encW 3 3 (3 - j)), ?_, ?_, ?_⟩
+  · intro j
+    simp only [encW_pow 3 3 _ (by norm_num)]
+    rw [Nat.cast_sub (by omega : (j : ℕ) ≤ 3)]; field_simp; ring
+  · intro j k hjk heq
+    apply hjk
+    have hj := j.2; have hk := k.2
+    have hp := congrArg (fun z : ℝ => z ^ (2 * 3)) heq
+    simp only [mul_pow, encW_pow 3 3 _ (by norm_num)] at hp
+    rw [Nat.cast_sub (by omega : (j : ℕ) ≤ 3), Nat.cast_sub (by omega : (k : ℕ) ≤ 3)] at hp
+    have : ((j : ℕ) : ℝ) = (k : ℕ) := by field_simp at hp; linear_combination hp / 3
+    exact Fin.ext (by exact_mod_cast this)
+  · obtain ⟨a, b, hnd, h⟩ := exists_nondisjoint_admissible_N3 3 (by norm_num)
+    exact ⟨2, a, b, hnd, fun j => h j (by omega)⟩
+
+/-! ### B: the cells at p = 8 -/
+
+lemma quad_quart (c0 c1 c2 : ℝ) : quad c0 c1 c2 ^ 4
+    = C (c0 ^ 4) + C (4 * c0 ^ 3 * c1) * X + C (4 * c0 ^ 3 * c2 + 6 * c0 ^ 2 * c1 ^ 2) * X ^ 2
+      + C (4 * c0 * c1 ^ 3 + 12 * c0 ^ 2 * c1 * c2) * X ^ 3
+      + C (c1 ^ 4 + 12 * c0 * c1 ^ 2 * c2 + 6 * c0 ^ 2 * c2 ^ 2) * X ^ 4
+      + C (4 * c1 ^ 3 * c2 + 12 * c0 * c1 * c2 ^ 2) * X ^ 5
+      + C (4 * c0 * c2 ^ 3 + 6 * c1 ^ 2 * c2 ^ 2) * X ^ 6 + C (4 * c1 * c2 ^ 3) * X ^ 7
+      + C (c2 ^ 4) * X ^ 8 := by
+  unfold quad
+  simp only [C_add, C_mul, C_pow, map_ofNat]
+  ring
+
+lemma faceP4_coeff {m : ℕ} (a b : Fin m → ℂ) (j : ℕ) (hj2 : 2 ≤ j) (hj4 : j ≤ 4) :
+    (faceP 4 a b).coeff j = ∑ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re)
+      (‖a i‖ ^ 2)) ^ 4).coeff j := by
+  simp only [faceP, coeff_sub, finsetSum_coeff, coeff_X_pow, coeff_one]
+  rw [if_neg (by omega), if_neg (by omega)]; simp
+
+lemma quart_coeff2 (c0 c1 c2 : ℝ) :
+    (quad c0 c1 c2 ^ 4).coeff 2 = 4 * c0 ^ 3 * c2 + 6 * c0 ^ 2 * c1 ^ 2 := by
+  rw [quad_quart]
+  simp only [coeff_add, coeff_C_mul_X_pow, coeff_C, coeff_C_mul_X]; norm_num
+lemma quart_coeff3 (c0 c1 c2 : ℝ) :
+    (quad c0 c1 c2 ^ 4).coeff 3 = 4 * c0 * c1 ^ 3 + 12 * c0 ^ 2 * c1 * c2 := by
+  rw [quad_quart]
+  simp only [coeff_add, coeff_C_mul_X_pow, coeff_C, coeff_C_mul_X]; norm_num
+lemma quart_coeff4 (c0 c1 c2 : ℝ) :
+    (quad c0 c1 c2 ^ 4).coeff 4 = c1 ^ 4 + 12 * c0 * c1 ^ 2 * c2 + 6 * c0 ^ 2 * c2 ^ 2 := by
+  rw [quad_quart]
+  simp only [coeff_add, coeff_C_mul_X_pow, coeff_C, coeff_C_mul_X]; norm_num
+
+/-- Per row at `p = 8`, for `c₁² ≤ 4 c₀ c₂`:
+`8 a₂ a₄ − 5 a₃² = c₀² (4 c₀ c₂ − c₁²)(32 c₁⁴ + 48 c₀² c₂²) ≥ 0`, so the quadratic
+`8 a₄ t² − 10 a₃ t + 5 a₂` is nonnegative. -/
+lemma row_quadratic_nonneg_r4 (α β γ t : ℝ) (hα : 0 ≤ α) (hγ : 0 ≤ γ) (hβ : β ^ 2 ≤ α * γ) :
+    0 ≤ 8 * ((2 * β) ^ 4 + 12 * γ * (2 * β) ^ 2 * α + 6 * γ ^ 2 * α ^ 2) * t ^ 2
+      - 10 * (4 * γ * (2 * β) ^ 3 + 12 * γ ^ 2 * (2 * β) * α) * t
+      + 5 * (4 * γ ^ 3 * α + 6 * γ ^ 2 * (2 * β) ^ 2) := by
+  set Xr := (2 * β) ^ 4 + 12 * γ * (2 * β) ^ 2 * α + 6 * γ ^ 2 * α ^ 2
+  set Yr := 4 * γ * (2 * β) ^ 3 + 12 * γ ^ 2 * (2 * β) * α
+  set Zr := 4 * γ ^ 3 * α + 6 * γ ^ 2 * (2 * β) ^ 2
+  have hXZ : 8 * Xr * Zr - 5 * Yr ^ 2
+      = γ ^ 2 * (4 * (α * γ - β ^ 2)) * (32 * (2 * β) ^ 4 + 48 * γ ^ 2 * α ^ 2) := by
+    simp only [Xr, Yr, Zr]; ring
+  have hXZ0 : 0 ≤ 8 * Xr * Zr - 5 * Yr ^ 2 := by
+    rw [hXZ]; have : 0 ≤ α * γ - β ^ 2 := by linarith
+    positivity
+  have hZ : 0 ≤ Zr := by simp only [Zr]; positivity
+  have hX : 0 ≤ Xr := by simp only [Xr]; positivity
+  rcases hX.lt_or_eq with hXp | hX0
+  · have key : 8 * Xr * (8 * Xr * t ^ 2 - 10 * Yr * t + 5 * Zr)
+        = (8 * Xr * t - 5 * Yr) ^ 2 + 5 * (8 * Xr * Zr - 5 * Yr ^ 2) := by ring
+    have : 0 ≤ 8 * Xr * (8 * Xr * t ^ 2 - 10 * Yr * t + 5 * Zr) := by rw [key]; positivity
+    have h8 : 0 < 8 * Xr := by linarith
+    nlinarith [this, h8]
+  · have hY : Yr = 0 := by
+      have : 5 * Yr ^ 2 ≤ 0 := by nlinarith
+      nlinarith [sq_nonneg Yr]
+    rw [hY, ← hX0]; linarith
+
+/-- Summed form at `p = 8`: `5 p₃² ≤ 8 p₄ p₂`, with `p₄, p₂ ≥ 0`. -/
+lemma faceP4_cs {m : ℕ} (a b : Fin m → ℂ) :
+    5 * ((faceP 4 a b).coeff 3) ^ 2 ≤ 8 * (faceP 4 a b).coeff 4 * (faceP 4 a b).coeff 2 ∧
+    0 ≤ (faceP 4 a b).coeff 4 ∧ 0 ≤ (faceP 4 a b).coeff 2 := by
+  rw [faceP4_coeff a b 2 le_rfl (by norm_num), faceP4_coeff a b 3 (by norm_num) (by norm_num),
+    faceP4_coeff a b 4 (by norm_num) le_rfl]
+  simp only [quart_coeff2, quart_coeff3, quart_coeff4]
+  set α : Fin m → ℝ := fun i => ‖a i‖ ^ 2
+  set β : Fin m → ℝ := fun i => (a i * (starRingEnd ℂ) (b i)).re
+  set γ : Fin m → ℝ := fun i => ‖b i‖ ^ 2
+  have hrow : ∀ i t, 0 ≤ 8 * ((2 * β i) ^ 4 + 12 * γ i * (2 * β i) ^ 2 * α i
+        + 6 * γ i ^ 2 * α i ^ 2) * t ^ 2
+      - 10 * (4 * γ i * (2 * β i) ^ 3 + 12 * γ i ^ 2 * (2 * β i) * α i) * t
+      + 5 * (4 * γ i ^ 3 * α i + 6 * γ i ^ 2 * (2 * β i) ^ 2) := fun i t =>
+    row_quadratic_nonneg_r4 _ _ _ t (by positivity) (by positivity) re_sq_le
+  set A := ∑ i, ((2 * β i) ^ 4 + 12 * γ i * (2 * β i) ^ 2 * α i + 6 * γ i ^ 2 * α i ^ 2)
+  set B := ∑ i, (4 * γ i * (2 * β i) ^ 3 + 12 * γ i ^ 2 * (2 * β i) * α i)
+  set Cc := ∑ i, (4 * γ i ^ 3 * α i + 6 * γ i ^ 2 * (2 * β i) ^ 2)
+  have hsum : ∀ t, 0 ≤ (8 * A) * (t * t) + (-10 * B) * t + 5 * Cc := by
+    intro t
+    simp only [A, B, Cc, Finset.mul_sum, Finset.sum_mul]
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_nonneg (fun i _ => ?_)
+    have := hrow i t
+    ring_nf at this ⊢; linarith
+  have hd := discrim_le_zero hsum
+  unfold discrim at hd
+  have hA : 0 ≤ A := Finset.sum_nonneg (fun i _ => by positivity)
+  have hC : 0 ≤ Cc := Finset.sum_nonneg (fun i _ => by positivity)
+  refine ⟨?_, ?_, ?_⟩
+  · show 5 * (∑ i, (4 * γ i * (2 * β i) ^ 3 + 12 * γ i ^ 2 * (2 * β i) * α i)) ^ 2
+      ≤ 8 * (∑ i, ((2 * β i) ^ 4 + 12 * γ i * (2 * β i) ^ 2 * α i + 6 * γ i ^ 2 * α i ^ 2))
+        * ∑ i, (4 * γ i ^ 3 * α i + 6 * γ i ^ 2 * (2 * β i) ^ 2)
+    nlinarith
+  · exact hA
+  · exact hC
+
+/-- From `coeff 2 = 0` of `faceP 4`, every row is disjoint. -/
+lemma disjoint_of_coeff2_r4 {m : ℕ} (a b : Fin m → ℂ) (h2 : (faceP 4 a b).coeff 2 = 0) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  rw [faceP4_coeff a b 2 le_rfl (by norm_num)] at h2
+  simp only [quart_coeff2] at h2
+  have hnn : ∀ i ∈ (Finset.univ : Finset (Fin m)),
+      0 ≤ 4 * (‖b i‖ ^ 2) ^ 3 * ‖a i‖ ^ 2
+        + 6 * (‖b i‖ ^ 2) ^ 2 * (2 * (a i * (starRingEnd ℂ) (b i)).re) ^ 2 :=
+    fun i _ => by positivity
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 h2
+  intro i
+  have hi := hz i (Finset.mem_univ _)
+  have h1 : 0 ≤ 4 * (‖b i‖ ^ 2) ^ 3 * ‖a i‖ ^ 2 := by positivity
+  have h2' : 0 ≤ 6 * (‖b i‖ ^ 2) ^ 2 * (2 * (a i * (starRingEnd ℂ) (b i)).re) ^ 2 := by
+    positivity
+  have h3 : (‖b i‖ ^ 2) ^ 3 * ‖a i‖ ^ 2 = 0 := by linarith
+  rcases mul_eq_zero.1 h3 with h | h
+  · right; simpa using h
+  · left; simpa using h
+
+/-- Newton's inequality at the bottom coefficients of a real-rooted polynomial of degree at
+most `n` with nonzero constant term, strict when two roots differ. -/
+lemma newton_bottom_strict_le (n : ℕ) (Q : ℝ[X]) (hQ : Multiset.card Q.roots = Q.natDegree)
+    (hdeg : Q.natDegree ≤ n) (h0 : Q.coeff 0 ≠ 0) {x y : ℝ} (hx : x ∈ Q.roots)
+    (hy : y ∈ Q.roots) (hxy : x ≠ y) :
+    2 * (n : ℝ) * Q.coeff 0 * Q.coeff 2 < ((n : ℝ) - 1) * Q.coeff 1 ^ 2 := by
+  have hQ0 : Q ≠ 0 := by rintro rfl; simp at h0
+  set s := Q.roots
+  have hs0 : ∀ r ∈ s, r ≠ 0 := by
+    intro r hr hr0; rw [hr0] at hr
+    have := (mem_roots hQ0).1 hr
+    rw [IsRoot.def, ← coeff_zero_eq_eval_zero] at this; exact h0 this
+  obtain ⟨i1, i2, i3⟩ := prod_coeff_invariants s hs0
+  set F := (s.map fun r => X - C r).prod
+  have hQF : Q = C Q.leadingCoeff * F := (C_leadingCoeff_mul_prod_multiset_X_sub_C hQ).symm
+  set c := Q.leadingCoeff
+  have hc : c ≠ 0 := leadingCoeff_ne_zero.2 hQ0
+  have q0 : Q.coeff 0 = c * F.coeff 0 := by rw [hQF, coeff_C_mul]
+  have q1 : Q.coeff 1 = c * F.coeff 1 := by rw [hQF, coeff_C_mul]
+  have q2 : Q.coeff 2 = c * F.coeff 2 := by rw [hQF, coeff_C_mul]
+  set w := s.map fun r => r⁻¹
+  set k : ℝ := ((Multiset.card w : ℕ) : ℝ)
+  have hk : k = Multiset.card s := by simp [k, w]
+  have hkn : k ≤ n := by rw [hk, hQ]; exact_mod_cast hdeg
+  have hS2 : (s.map fun r => (r⁻¹) ^ 2).sum = (w.map fun v => v ^ 2).sum := by
+    simp [w, Multiset.map_map]
+  have hid : k * (k * (w.map fun v => v ^ 2).sum - w.sum ^ 2)
+      = (w.map fun v => (k * v - w.sum) ^ 2).sum := card_mul_sum_sq_sub w
+  have hkpos : 0 < k := by
+    rw [hk]; exact_mod_cast Multiset.card_pos_iff_exists_mem.2 ⟨x, hx⟩
+  have hnn : ∀ u ∈ w.map (fun v => (k * v - w.sum) ^ 2), 0 ≤ u := by
+    intro u hu; obtain ⟨v', _, rfl⟩ := Multiset.mem_map.1 hu; positivity
+  have hxw : (k * x⁻¹ - w.sum) ^ 2 ≤ (w.map fun v => (k * v - w.sum) ^ 2).sum :=
+    Multiset.single_le_sum hnn _ (Multiset.mem_map_of_mem _ (Multiset.mem_map_of_mem _ hx))
+  have hyw : (k * y⁻¹ - w.sum) ^ 2 ≤ (w.map fun v => (k * v - w.sum) ^ 2).sum :=
+    Multiset.single_le_sum hnn _ (Multiset.mem_map_of_mem _ (Multiset.mem_map_of_mem _ hy))
+  have hinv : x⁻¹ ≠ y⁻¹ := fun e => hxy (inv_injective e)
+  have hpos : 0 < (w.map fun v => (k * v - w.sum) ^ 2).sum := by
+    by_contra hle
+    push Not at hle
+    have a1 : k * x⁻¹ - w.sum = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.1
+      (le_antisymm (hxw.trans hle) (by positivity))
+    have a2 : k * y⁻¹ - w.sum = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.1
+      (le_antisymm (hyw.trans hle) (by positivity))
+    have : k * (x⁻¹ - y⁻¹) = 0 := by linarith
+    rcases mul_eq_zero.1 this with h | h
+    · exact absurd h hkpos.ne'
+    · exact hinv (by linarith)
+  have hspread : 0 < k * (w.map fun v => v ^ 2).sum - w.sum ^ 2 := by
+    rw [← hid] at hpos
+    by_contra hneg; push Not at hneg
+    nlinarith
+  have hS2nn : 0 ≤ (w.map fun v => v ^ 2).sum :=
+    Multiset.sum_nonneg (fun u hu => by obtain ⟨v, _, rfl⟩ := Multiset.mem_map.1 hu; positivity)
+  have hn : 0 < (n : ℝ) * (w.map fun v => v ^ 2).sum - w.sum ^ 2 := by nlinarith
+  have hF0 : 0 < F.coeff 0 ^ 2 := by positivity
+  have key : ((n : ℝ) - 1) * F.coeff 1 ^ 2 - 2 * n * F.coeff 0 * F.coeff 2
+      = F.coeff 0 ^ 2 * ((n : ℝ) * (w.map fun v => v ^ 2).sum - w.sum ^ 2) := by
+    have hw : (s.map fun r => r⁻¹).sum = w.sum := rfl
+    rw [← hS2]
+    have : F.coeff 0 * F.coeff 2
+        = (F.coeff 1 ^ 2 - F.coeff 0 ^ 2 * (s.map fun r => (r⁻¹) ^ 2).sum) / 2 := by
+      linarith
+    rw [mul_assoc (2 * (n : ℝ)), this, i1, hw]; ring
+  have hFpos : 0 < ((n : ℝ) - 1) * F.coeff 1 ^ 2 - 2 * n * F.coeff 0 * F.coeff 2 := by
+    rw [key]; exact mul_pos hF0 hn
+  rw [q0, q1, q2]
+  have hc2 : 0 < c ^ 2 := by positivity
+  nlinarith [mul_pos hc2 hFpos]
+
+/-- At `p = 8`, the face condition on a grid of size `N ≥ 6` forces disjoint supports. -/
+lemma disjoint_of_admissible_face_p8_of_six_le {m : ℕ} (N : ℕ) (hN : 6 ≤ N) (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW 4 N k : ℝ) : ℂ) * a i + ((encW 4 N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  set P := faceP 4 a b with hPdef
+  obtain ⟨hcs, _, hp2⟩ := faceP4_cs a b
+  rcases eq_or_lt_of_le hp2 with h2 | h2
+  · exact disjoint_of_coeff2_r4 a b h2.symm
+  exfalso
+  have hP0 : P ≠ 0 := by
+    intro hz
+    have : (faceP 4 a b).coeff 2 = 0 := by rw [← hPdef, hz, coeff_zero]
+    rw [this] at h2; exact lt_irrefl _ h2
+  have hNpos : 0 < N := by omega
+  set S : Finset ℝ := (Finset.range N).image (faceX 4 N) with hSdef
+  have hinj : Set.InjOn (faceX 4 N) (Finset.range N : Finset ℕ) := by
+    intro j hj k hk hjk
+    exact faceX_inj 4 N (by norm_num) j k (Finset.mem_range.1 hj) (Finset.mem_range.1 hk) hjk
+  have hScard : S.card = N := by rw [hSdef, Finset.card_image_of_injOn hinj, Finset.card_range]
+  have hSroot : ∀ x ∈ S, P.eval x = 0 := by
+    intro x hx
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.1 hx
+    exact faceP_root 4 N a b (by norm_num) hNpos h k (Finset.mem_range.1 hk)
+  have hPdeg : P.natDegree ≤ 7 := faceP_natDegree 4 N a b (by norm_num) hNpos h
+  have hPr := card_roots_eq_of_roots P hP0 S hSroot (by omega)
+  set Q := derivative (derivative P)
+  have hQr : Multiset.card Q.roots = Q.natDegree :=
+    card_roots_derivative_eq _ (card_roots_derivative_eq _ hPr)
+  have hQdeg : Q.natDegree ≤ 6 := by
+    simp only [Q, natDegree_derivative]; omega
+  have hq0 : Q.coeff 0 = 2 * P.coeff 2 := by
+    simp only [Q, coeff_derivative]; norm_num; ring
+  have hq1 : Q.coeff 1 = 6 * P.coeff 3 := by
+    simp only [Q, coeff_derivative]; norm_num; ring
+  have hq2 : Q.coeff 2 = 12 * P.coeff 4 := by
+    simp only [Q, coeff_derivative]; norm_num; ring
+  have hQ0 : Q.coeff 0 ≠ 0 := by rw [hq0]; positivity
+  have hdist : 2 ≤ Q.roots.toFinset.card := by
+    show 2 ≤ (derivative (derivative P)).roots.toFinset.card
+    have r1 := card_roots_toFinset_le_derivative P
+    have r2 := card_roots_toFinset_le_derivative (derivative P)
+    have hsub : S ⊆ P.roots.toFinset := by
+      intro y hy; rw [Multiset.mem_toFinset, mem_roots hP0]; exact hSroot y hy
+    have := Finset.card_le_card hsub
+    omega
+  obtain ⟨x, hx, y, hy, hxy⟩ := Finset.one_lt_card.1 hdist
+  have hlt := newton_bottom_strict_le 6 Q hQr hQdeg hQ0 (Multiset.mem_toFinset.1 hx)
+    (Multiset.mem_toFinset.1 hy) hxy
+  rw [hq0, hq1, hq2] at hlt
+  norm_num at hlt
+  nlinarith [hcs]
+
+/-- B, cell `N = 6` at `p = 8`. -/
+theorem disjoint_of_admissible_face_p8_N6 {m : ℕ} (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 6 →
+      ∑ i, ‖((encW 4 6 k : ℝ) : ℂ) * a i + ((encW 4 6 (6 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 :=
+  disjoint_of_admissible_face_p8_of_six_le 6 le_rfl a b h
+
+/-- B, cell `N = 7` at `p = 8`. -/
+theorem disjoint_of_admissible_face_p8_N7 {m : ℕ} (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 7 →
+      ∑ i, ‖((encW 4 7 k : ℝ) : ℂ) * a i + ((encW 4 7 (7 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 :=
+  disjoint_of_admissible_face_p8_of_six_le 7 (by norm_num) a b h
+
 /-! ### Controls -/
 
 /-- K-mono: the identity is admissible in the matrix form of T1, at every `r ≥ 1`
@@ -1389,3 +1671,6 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.fewer_points_force_r3
 #print axioms OIBorn.ExpThreshold.hadamard_columns_overlap
 #print axioms OIBorn.ExpThreshold.disjoint_of_admissible_five_points_p6
+#print axioms OIBorn.ExpThreshold.exists_nonforcing_four_points_p6
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N6
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N7
