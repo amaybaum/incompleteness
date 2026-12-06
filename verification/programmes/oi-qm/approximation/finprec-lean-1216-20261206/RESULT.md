@@ -19,8 +19,8 @@
   directory, with the OIBridge modules built: `lake env lean <this directory>/FinPrecHorizon.lean`.
   Expected: exit status 0, no error or warning, and thirty-two `#print axioms` lines, each
   `depends on axioms: [propext, Classical.choice, Quot.sound]`.
-- **Status:** research record, landed on `main` by #1799 (merge `e91285aafa24ddecfa2e4f5f12196f55fd9e5fde`). Nothing here is adopted, promoted or proposed for the
-  manuscripts, and no premise is introduced.
+- **Status:** research record, landed on `main` by #1799 (merge `e91285aafa24ddecfa2e4f5f12196f55fd9e5fde`). Its results are stated in
+  Computation §4.7 with this record as their support; no premise is introduced.
 
 ***
 
