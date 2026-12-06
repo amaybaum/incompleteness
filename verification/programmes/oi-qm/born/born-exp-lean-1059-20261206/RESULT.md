@@ -855,7 +855,7 @@ There were five web searches and three fetches.
      - Taylor positivity of Ehrhart polynomials, arXiv:2609.03327 (abstract).
    - **Result:** none treats a polynomial of the form of `L_r`.
 
-**Outcome.** No source reached states, or evidently implies, L-coef, L, L-tay or G-row. The full texts of Reznick's memoir and of Lyubich–Vaserstein remain unreached, behind publisher access. Novelty therefore stays provisional on those two texts, as in §14.E.
+**Outcome.** No source reached states, or evidently implies, L-coef, L, L-tay or G-row. The full texts of Reznick's memoir and of Lyubich–Vaserstein were not reached in this search. The later independent check of §16.G read part of the memoir; its coverage bounds every novelty statement.
 
 **Precedents for the threshold theorems (statement level).** Two classical results are precedents for G4, G5 and GT, not for Lemma L. Neither states or implies L-coef, L or G-row: those are sign statements about one polynomial in one variable, and neither source contains a polynomial of that form.
 1. *Banach; Lamperti (Pacific J. Math. 8, 1958).* Read at statement level, as restated by Cambern (Pacific J. Math. 55, 1974, full text).
@@ -868,7 +868,7 @@ There were five web searches and three fetches.
    - **Hypotheses:** preservation on every vector.
    - **How G4, G5 and GT differ:** as for item 1, they assume normalization only on the finite grid preparations at even `p = 2r`, with a stated bound on the grid size.
 
-Reznick's memoir and Lyubich–Vaserstein concern cubature formulas, designs and isometric embeddings `ℓ_2^m → ℓ_q^n`. Their full texts were not read. Their published statements, as restated by Nozaki–Sawa, do not state or imply L-coef, L or G-row. No novelty is claimed beyond what these searches support.
+Reznick's memoir and Lyubich–Vaserstein concern cubature formulas, designs and isometric embeddings `ℓ_2^m → ℓ_q^n`. Their full texts were not read. Their published statements, as restated by Nozaki–Sawa, do not state or imply L-coef, L or G-row. Novelty is claimed only as §16.G allows.
 
 ### B. Kernel proof of L-coef and Lemma L
 
@@ -917,7 +917,7 @@ A new section, `LemmaLKernel`, is added to `BornExpThreshold.lean` after every e
 | `exists_lemL_neg`, `exists_lemL_lt_zero`, `exists_lemL_comp_coeff_neg` | not proved; each contradicts a kernel theorem above |
 | G-row, G-pairs, G4, G5, GT | PROVED (kernel), §16, labelled by GENEXP-PLAN §4 unchanged |
 
-**Productivity (§A.31).** L-coef and L are proved in the kernel for every `r ≥ 2`, and no source reached states or implies them (§15.A). This meets the gem criterion of AMENDMENT-1 §6. Novelty stays provisional on the two texts not reached in full: Reznick's memoir and Lyubich–Vaserstein.
+**Productivity (§A.31).** L-coef and L are proved in the kernel for every `r ≥ 2`, and no source reached states or implies them (§15.A). This meets the gem criterion of AMENDMENT-1 §6. Novelty of L-coef is provisional, within the coverage of §16.G.
 
 **Skepticism applied to the favourable outcome.**
 - The kernel statements are the registered ones, verbatim.
@@ -989,7 +989,7 @@ A new section is appended to `BornExpThreshold.lean` after every existing declar
 
 **Reported statement (GENEXP-PLAN §4).** Under H0–H3, at every even `p = 2r ≥ 4`, the face condition on the counting grid of any `N ≥ 4` forces disjoint column supports. This is GT. With `exists_nondisjoint_admissible_N2` and `_N3` (non-disjoint admissible pairs at `N = 2, 3` for every `r ≥ 2`), and `N = 1` by the containment rule, which is not a kernel theorem, the grid forcing threshold at even `p ≥ 4` is 4. Per §A.34 this is reported as two directions, the forcing direction (GT) and the existence direction (T2 (i)), not as one theorem. It answers T2 (iii) for even `p`. G4 and G5 settle the §12 target: for every `r ≥ 2` the cells `N = 4, 5`, and their multiples, are forced.
 
-**Productivity (§A.31).** GT and G4 ∧ G5 are proved for every `r ≥ 2`. This meets the gem criterion of GENEXP-PLAN §4 and AMENDMENT-1 §6. No novelty is claimed beyond §13.A and §15.A: the searches recorded in §13.A found no statement of G-row or GT, those in §15.A found none of G-row, and §15.A compares GT with its precedents. Their precedents are the Banach–Lamperti and Aaronson theorems, which assume preservation on every vector. Novelty stays provisional on the two texts not reached in full, Reznick's memoir and Lyubich–Vaserstein.
+**Productivity (§A.31).** GT and G4 ∧ G5 are proved for every `r ≥ 2`. This meets the gem criterion of GENEXP-PLAN §4 and AMENDMENT-1 §6. Novelty is claimed only as §16.G allows: provisionally, within its coverage, for G-row and for the forcing at `4 ≤ N < 2r` when `r ≥ 3`, together with the non-disjoint solutions at `N = 2, 3`. The continuum form of GT, forcing at `N ≥ 2r`, and the whole threshold at `p = 4` follow from known theorems (§16.G).
 
 **Skepticism applied to the favourable outcome.**
 - The statements are the registered ones, verbatim (§16.C). C-fid ties G4, G5 and GT at `r = 2, 3, 4` to the reviewed cells, and these were proved there by separate routes.
@@ -1026,3 +1026,26 @@ None of these hypotheses is adopted as a physical premise.
 - Exclusion is kept distinct from derivation (§6). GT excludes overlapping column supports under H0–H3; it derives neither the Born rule nor `p = 2`.
 - The result addresses only the first of the three obligations of #914 comment 7456448380, mathematical exclusion, and only for even exponents. Physical applicability and physical selection are not addressed.
 - No manuscript, ledger or status surface is changed. A bearing on Main goes to the coordinator for §A.25 handling.
+
+### G. Literature, independent check
+
+An independent, non-author literature check was posted on #1797 (comment 7458056027). It read the sources below and derived what they imply for L-coef, G-row and GT.
+
+**Coverage.**
+- Reznick, *Sums of even powers of real linear forms* (Mem. AMS 463, 1992): chapter 1 (pp. 1–12), and chapters 5, 7 and 8 in full. Chapters 2, 3, 4, 6, 9 and 10 were not read.
+- Lyubich–Shatalova (St. Petersburg Math. J. 16, 2005): §1, the statements. The proof sections were not read.
+- Lyubich–Vaserstein (Geom. Dedicata 47, 1993): the abstract, and its theorems as restated by Lyubich–Shatalova. The full text was not read.
+- Gardella (arXiv:1909.12096), §2, for Lamperti's lemma (Lemma 2.11 and Theorem 2.12). Lamperti's 1958 paper itself was not read.
+
+**Verdicts.**
+1. *L-coef:* not found in the sources read. Only the expansion of `T_n(1 + t)` in powers of `t` is classical.
+2. *G-row:* not found in the sources read.
+3. *GT:*
+   - The continuum form, with normalization on the whole arc rather than on the grid, is implied by Reznick's Theorem 5.1(i) together with the circle Hilbert identity (8.29). This is the binary, even-exponent case of the Banach–Lamperti disjointness result.
+   - Forcing for `N ≥ 2r` is implied by the same theorems: a binary form of degree `2r` that vanishes at `N + 1` pairwise non-proportional directions vanishes identically.
+   - At `p = 4` the whole threshold, forcing for every `N ≥ 4`, therefore follows from classical results.
+   - Not found in the sources read: forcing at `4 ≤ N < 2r` for `r ≥ 3`, that is, uniformity in `r` with five inputs; and the non-disjoint solutions at `N = 2, 3`.
+   - Lamperti's four-sample test needs the input `ξ − η`, which the nonnegative grid does not contain.
+   - Lyubich–Shatalova's Theorem A and Lyubich–Vaserstein assume `p ≠ q`, so they say nothing on `p = q = 2r`.
+
+**Bearing on this record.** Novelty is claimed, provisionally and within the coverage above, only for L-coef, G-row and the forcing at `4 ≤ N < 2r` for `r ≥ 3`, together with the non-disjoint solutions at `N = 2, 3`. No label changes, and the kernel results stand as proved.
