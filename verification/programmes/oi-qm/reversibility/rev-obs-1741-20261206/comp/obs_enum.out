@@ -1,0 +1,58 @@
+REV-OBS enumeration: |V| = 2, |H| in {1,2,3}, every map and support, uniform prior on S
+bijection signatures (|H'| <= 4): {'perm,K=1': 7, 'perm,K=2': 91, 'perm,K=3': 970, 'reset,K=1': 7, 'reset,K=2': 91, 'reset,K=3': 970, 'passive,K=1': 7, 'passive,K=2': 27, 'passive,K=3': 62}
+|H|=1 members=4
+|H|=2 members=768
+|H|=3 members=326592
+fc perm: (K, N(K), least matching |H'| or None) = [(1, True, 2), (2, True, None), (3, True, None)]
+fc reset: (K, N(K), least matching |H'| or None) = [(1, True, 2), (2, True, None), (3, True, None)]
+fc passive: (K, N(K), least matching |H'| or None) = [(1, True, 2), (2, True, 2), (3, True, 2)]
+sample |H|=4, E_perm, K=2, (N(2) and Coup, match within |H'|<=4): {(False, False): 19465, (True, True): 535}
+six-state intervened marginal (id, flip), scaled by 12: [[12, 0], [8, 4]]
+count ('E1', 'without', 'FI1', 'S<H') 1404
+count ('E1', 'without', 'FI1', 'S=H') 736
+count ('E1', 'without', 'FIinf', 'S<H') 1572
+count ('E1', 'without', 'FIinf', 'S=H') 904
+count ('E1', 'without', 'G', 'S<H') 42084
+count ('E1', 'without', 'G', 'S=H') 3308
+count ('E1', 'without', 'W2s', 'S<H') 25960
+count ('E1', 'without', 'W2s', 'S=H') 3308
+count ('E1', 'without', 'W4', 'S<H') 4109
+count ('E1', 'without', 'W4', 'S=H') 1466
+count ('E2&Red&Rec&S=H&notG',) 216
+count ('E2', 'without', 'G', 'S<H') 35906
+count ('E2', 'without', 'G', 'S=H') 1698
+count ('E2', 'without', 'W2s', 'S<H') 20598
+count ('E2', 'without', 'W2s', 'S=H') 1698
+count ('NR', 'without', 'G', 'S<H') 89007
+count ('NR', 'without', 'G', 'S=H') 4270
+count ('NR', 'without', 'W2s', 'S<H') 55639
+count ('NR', 'without', 'W2s', 'S=H') 4270
+count ('passive', 'first N failure', 1, 'first no-match', 1) 189958
+count ('passive', 'first N failure', 2, 'first no-match', 2) 86020
+count ('passive', 'first N failure', 3, 'first no-match', 3) 11120
+count ('passive', 'first N failure', None, 'first no-match', None) 40266
+count ('perm', 'first N failure', 1, 'first no-match', 1) 189958
+count ('perm', 'first N failure', 2, 'first no-match', 2) 102792
+count ('perm', 'first N failure', 3, 'first no-match', 3) 7416
+count ('perm', 'first N failure', None, 'first no-match', None) 27198
+count ('perm', 2, 'N and Coup', False, 'match', False) 44112
+count ('perm', 2, 'N and Coup', True, 'match', True) 2804
+count ('reset', 'first N failure', 1, 'first no-match', 1) 189958
+count ('reset', 'first N failure', 2, 'first no-match', 2) 102792
+count ('reset', 'first N failure', 3, 'first no-match', 3) 7416
+count ('reset', 'first N failure', None, 'first no-match', None) 27198
+example E2RedRec ((0, 0, 3, 2, 4, 4), (0, 1, 2))
+C1=pass
+C1-E1=pass
+C2=pass
+C3=pass
+C4=pass
+C5=pass
+C7=pass
+C6 six_state=pass
+C6 probe=pass
+C6 swap=pass
+C6 constant=pass
+C6 hidden_merge=pass
+C6 coupling_fc=pass
+VERDICT: every control holds; controls green
