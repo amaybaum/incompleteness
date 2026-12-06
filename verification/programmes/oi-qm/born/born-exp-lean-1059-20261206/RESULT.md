@@ -7,7 +7,7 @@
   - it leaves every theorem reviewed at `96304937` unchanged.
 - `PLAN.md`, blob `92af655371577e4bbe839c0dcd86685952bc8474`, unchanged since the accepted plan `255a8336`.
 
-The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS. The nits are applied here. Of the B cells registered in §10, `N = 6` and `N = 7` are proved and `N = 4` and `N = 5` are OPEN (§10, Outcome of B); the B proofs and `exists_nonforcing_four_points_p6` are not yet reviewed.
+The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS. The nits are applied here. Of the B cells registered in §10, `N = 6` and `N = 7` are proved and `N = 4` and `N = 5` are OPEN (§10, Outcome of B); the B proofs and `exists_nonforcing_four_points_p6` are not yet reviewed. A3, seven arbitrary points at `p = 8`, is registered (§10.C) and not yet attempted.
 
 This record authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript, ledger or status surface. Landing is a separate owner decision (§A.46 item 8).
 
@@ -379,3 +379,54 @@ The remaining step is a certificate from finitely many such shifted bounds at th
 > p = 8: NOT-SHARP at N₀ = 6 (least FORCED cell among the decided cells; cells 1–3 WITNESS, cells 4–5 OPEN, cells 6–7 FORCED, N ≥ 8 FORCED by T1).
 
 The forcing threshold at `p = 8` therefore lies in `{4, 5, 6}`; which of these values it takes is OPEN. No statement about growth in `r` is made.
+
+### C. Seven arbitrary points at p = 8 (registered after the B outcome)
+
+This statement is registered before any proof work on it. It is named A3 because the name A2 is already used in §10.A for the four-point data item.
+
+**A3. Seven arbitrary points (FORCED form).**
+```lean
+theorem disjoint_of_admissible_seven_points_p8 {m : ℕ} (a b : Fin m → ℂ)
+    (pt : Fin 7 → ℝ × ℝ)
+    (hon : ∀ j, (pt j).1 ^ (2 * 4) + (pt j).2 ^ (2 * 4) = 1)
+    (hnp : ∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2)
+    (h : ∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0
+```
+It carries the same hypotheses as A1: H0, H1 and the point-normalization hypothesis `h`, here at `r = 4`. The points may be signed. Eight or more points follow at once by restriction to seven of them, and are not registered separately.
+
+**A3-alt. The alternative form (WITNESS), if A3 fails.**
+```lean
+theorem exists_nonforcing_seven_points_p8 :
+    ∃ pt : Fin 7 → ℝ × ℝ,
+      (∀ j, (pt j).1 ^ (2 * 4) + (pt j).2 ^ (2 * 4) = 1) ∧
+      (∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2) ∧
+      ∃ (m : ℕ) (a b : Fin m → ℂ), (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧
+        ∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1
+```
+
+Both statements type-check against the module with a placeholder proof. That check is not committed.
+
+**Why A3 is registered.** No computation was run for this statement. The intended route, which is not a result, is the route of the B cells applied to arbitrary points:
+- Seven pairwise non-proportional real points give the face polynomial `P` a set `S` of distinct real roots with `deg P ≤ |S| + 1`. A point with `t = 0` lowers the degree by one and removes one root.
+- `P` is then real-rooted, and so is `P''`.
+- Strict Newton at the bottom coefficients (`newton_bottom_strict_le 6`) is to be set against `faceP4_cs`, with `p₂ = 0` handled by `disjoint_of_coeff2_r4`.
+
+The steps not yet checked are the case with a point at `t = 0` and the count of distinct roots of `P''`.
+
+**Decision rule for A3.** A label is issued only over green controls (K-mono, K-face, K-axioms), and neither the registered statements nor the module's existing theorems are changed.
+- FORCED-UNIVERSAL if A3 is proved with the registered statement unchanged.
+- WITNESS if A3-alt is proved.
+- Otherwise OPEN, with the remaining step named.
+
+**Consequence for `N₀(8)`.**
+- A3 does not change `N₀(8)` or the B verdict.
+  - The `N = 6` grid has seven points, so A3 restricted to that grid gives cell 6 again, which is already FORCED.
+  - The `N = 4` and `N = 5` grids have five and six points, so A3 decides neither cell.
+  - While cells 4 and 5 are OPEN, `N₀(8)` stays in `{4, 5, 6}`.
+- What A3 would decide is the arbitrary-points threshold at `p = 8`, the least `n` such that every set of `n` pairwise non-proportional points on `s⁸ + t⁸ = 1` forces. Proved, A3 would put it in `{5, 6, 7}`.
+  - The upper bound 7 is A3.
+  - The lower bound 5 is from the four points of the `N = 3` grid, which do not force (`exists_nondisjoint_admissible_N3 4`). That these points lie on `s⁸ + t⁸ = 1` and are pairwise non-proportional is an elementary check, not kernel-checked at `r = 4`.
+- If cell 5 were WITNESS, the six points of the `N = 5` grid would not force, and that threshold would be 7. If cell 4 were WITNESS, it would be at least 6.
+
+These are consequences, not results. No statement about growth in `r` is made.
