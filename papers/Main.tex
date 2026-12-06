@@ -1741,15 +1741,16 @@ has two columns with overlapping supports (for a square map with nonzero
 columns, it is not monomial).
 
 \textbf{Theorem (finite-grid exponent rigidity, conditional).} \emph{Let
-\(p=2r\) with \(r\ge2\) an integer, and \(m,n\ge1\). (i) Under power
-readout, amplitude linearity, phase-free encoding and grid normalization
-with \(N\ge4\), the columns of \(A\) have pairwise disjoint supports;
-for two columns only the \(N+1\) grid inputs supported on their two
-labels enter, five at \(N=4\). For a square \(A\) with nonzero columns,
-\(A\) is then monomial. (ii) For every \(r\ge2\) and \(N=2,3\) there are
-columns \(a,b\in\mathbb{C}^2\) with \(a_1b_1\neq0\) satisfying grid
-normalization; at \(N=2\), \(a=(x,y)\) and \(b=(x,-y)\) with
-\(x^{2r}=2^{1-2r}\) and \(y^{2r}=1-2^{1-2r}\). (iii) At \(p=2\) the
+\(m,n\ge1\), and in (i), (ii) and (iv) let \(p=2r\) with \(r\ge2\) an
+integer. (i) Under power readout, amplitude linearity, phase-free
+encoding and grid normalization with \(N\ge4\), the columns of \(A\)
+have pairwise disjoint supports; for two columns only the \(N+1\) grid
+inputs supported on their two labels enter, five at \(N=4\). For a
+square \(A\) with nonzero columns, \(A\) is then monomial. (ii) For
+every \(r\ge2\) and \(N=2,3\) there are columns \(a,b\in\mathbb{C}^2\)
+with \(a_1b_1\neq0\) satisfying grid normalization; at \(N=2\),
+\(a=(x,y)\) and \(b=(x,-y)\) with \(x^{2r}=2^{1-2r}\) and
+\(y^{2r}=1-2^{1-2r}\). (iii) For \(p=2\) and \(p=1\): at \(p=2\) the
 matrix
 \(H=\tfrac{1}{\sqrt2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\)
 satisfies grid normalization at every \(N\) and has overlapping columns;
@@ -1791,52 +1792,57 @@ a positive multiple of \(L_r(\cosh 2w)\), for an explicit polynomial
 nonnegative. For \(N\ge4\) the ratios at \(k=\lfloor N/2\rfloor\) and
 \(l=k-1\) satisfy \(0<x_l<x_k\le1\). Summing the row inequality over
 \(i\) gives zero, so every term vanishes and
-\(c_{0i}c_{2i}=|a_i|^2|b_i|^2=0\). Part (ii) is a direct check at
-\(N=2\) and a closed form at \(N=3\). In part (iv) the five zeros and
-Rolle's theorem make the face polynomial \(\sum_iq_i(x)^3-x^6-1\)
-real-rooted, Newton's inequality bounds its middle coefficients from
-below, and the row condition \(c_1^2\le4c_0c_2\) bounds them from above;
-the two bounds are incompatible unless the supports are disjoint. The
-argument uses standard mathematics and no input of the framework.
-\(\square\) (Lean, research record
+\(c_{0i}c_{2i}=|a_i|^2|b_i|^2=0\). Applying this to every pair of
+columns gives (i) for \(A\), and for a square \(A\) with nonzero columns
+the monomial form follows, since \(n\) pairwise disjoint nonempty
+supports in \(n\) rows are singletons. Part (ii) is a direct check at
+\(N=2\) and a closed form at \(N=3\). In part (iv) the five points give
+enough real zeros for the face polynomial \(\sum_iq_i(x)^3-x^6-1\) to
+split over \(\mathbb{R}\); by Rolle's theorem its second derivative does
+too, and Newton's inequality bounds its low coefficients from below, and
+the row condition \(c_1^2\le4c_0c_2\) bounds them from above; the two
+bounds are incompatible unless the supports are disjoint. The argument
+uses standard mathematics and no input of the framework. \(\square\)
+(Lean, for (i)--(ii) and (iv) for column pairs, research record
 \texttt{verification/programmes/oi-qm/born/born-exp-lean-1059-20261206/}:
 \texttt{disjoint\_of\_admissible\_face\_four\_le},
 \texttt{disjoint\_of\_admissible\_face\_of\_pairs},
-\texttt{pairWr\_cross\_pos}, \texttt{lemL\_pos},
-\texttt{exists\_nondisjoint\_admissible\_N2},
+\texttt{pairWr\_cross\_pos}, \texttt{lemL\_comp\_coeff\_nonneg},
+\texttt{lemL\_pos}, \texttt{exists\_nondisjoint\_admissible\_N2},
 \texttt{exists\_nondisjoint\_admissible\_N3},
 \texttt{disjoint\_of\_admissible\_five\_points\_p6},
 \texttt{exists\_nonforcing\_four\_points\_p6}; compiled by the record's
 recipe, \texttt{lake\ env\ lean} on its module from
 \texttt{verification/lean-mathlib}, not built by CI; every
 \texttt{\#print\ axioms} line lists only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}.)
+\texttt{Classical.choice} and \texttt{Quot.sound}. The matrix form of
+(i), the square-matrix monomial corollary and (iii) are paper steps.)
 
 The five conditions are hypotheses of this theorem, not premises of the
 framework, and do not enter the posit ledger (§4.5). Amplitude linearity
 is a complex-linear map on amplitude columns; it is distinct from
 linearity of the microscopic dynamics, whose native step maps are
 permutations of configurations (§3.4), from A5, linearity of the update
-map (§3.3), and from the real, nearest-neighbour observer-level lattice
-lift of the companion construction {[}SM §4.1{]}. Under the four
-conditions with \(N\ge4\) and non-monomial action the theorem excludes
-every even exponent \(p\ge4\); it does not derive the Born rule, since
-\(p=2\) and \(p=1\) admit mixing maps by (iii) and odd and non-integer
-exponents are not treated, and the physical derivation of its conditions
-is open. The continuum form of (i), with normalization on the whole
-curve \(s^{2r}+t^{2r}=1\), and forcing for \(N\ge2r\) follow from
-classical results: the continuum form from Reznick's theorem on sums of
-even powers of binary forms {[}65, Thm. 5.1(i){]} with the Hilbert
-identity on the circle, the binary even-exponent case of the
-Banach--Lamperti disjointness theorem {[}66{]}. Forcing for \(N\ge2r\)
-follows because a binary form of degree \(2r\) vanishing in
-\(N+1\ge2r+1\) pairwise non-proportional directions vanishes
-identically, a finite-input form of Aaronson's even-exponent argument
-{[}67{]}. In particular the whole threshold at \(p=4\) is classical.
-Forcing at \(4\le N<2r\) for \(r\ge3\), the row inequality and its
-positivity lemma, and the non-forcing pairs at \(N=2,3\) are not stated
-in the sources checked, which cover those works in part; their novelty
-is provisional.
+map, a named conditional assumption (§3.3), and from the real,
+nearest-neighbour observer-level lattice lift of the companion
+construction {[}SM §4.1{]}. Under the four conditions with \(N\ge4\) and
+non-monomial action the theorem excludes every even exponent \(p\ge4\);
+it does not derive the Born rule, since \(p=2\) and \(p=1\) admit mixing
+maps by (iii) and odd and non-integer exponents are not treated, and the
+physical derivation of its conditions is open. The continuum form of
+(i), with normalization on the whole curve \(s^{2r}+t^{2r}=1\), and
+forcing for \(N\ge2r\) follow from classical results: the continuum form
+from Reznick's theorem on sums of even powers of binary forms {[}65,
+Thm. 5.1(i) and (8.29){]} with the Hilbert identity on the circle, the
+binary even-exponent case of the Banach--Lamperti disjointness theorem
+{[}66{]}. Forcing for \(N\ge2r\) follows because a binary form of degree
+\(2r\) vanishing in \(N+1\ge2r+1\) pairwise non-proportional directions
+vanishes identically, a finite-input form of Aaronson's even-exponent
+argument {[}67, §2{]}. In particular forcing for every \(N\ge4\) at
+\(p=4\) is classical. Forcing at \(4\le N<2r\) for \(r\ge3\), the row
+inequality and the coefficient positivity of \(L_r\), and the
+non-forcing pairs at \(N=2,3\) are not stated in the sources checked,
+which cover those works in part; their novelty is provisional.
 
 \textbf{Phase uniqueness from continuous-time data.} The relation
 \(T_{ij}(t) = |U_{ij}(t)|^2\) discards phase information at any single
@@ -5927,14 +5933,14 @@ separation certified --- (C1)--(C3) alone admit zero-memory realizations
 (the coin) & §1.3, §2.3 \\
 Born-exponent rigidity: at even \(p=2r\ge4\), grid normalization with
 \(N\ge4\) forces disjoint column supports (five grid inputs at \(N=4\));
-non-disjoint pairs at \(N=2,3\); mixing maps at \(p=2\) and \(p=1\); at
-\(p=6\) any five pairwise non-proportional points force & Proved (Lean,
-research record; compiled by the record's recipe, not built by CI),
-conditional on power readout, amplitude linearity, phase-free encoding
-and grid normalization; the exclusion of \(p\ge4\) also on non-monomial
-action; these are hypotheses of the theorem, not posits, and their
-physical derivation is open; exclusion, not a derivation of the Born
-rule & §3.1 \\
+non-disjoint pairs at \(N=2,3\); mixing maps at \(p=2\) and \(p=1\)
+(paper, §3.1); at \(p=6\) any five pairwise non-proportional points
+force & Proved (Lean, research record; compiled by the record's recipe,
+not built by CI), conditional on power readout, amplitude linearity,
+phase-free encoding and grid normalization; the exclusion of \(p\ge4\)
+also on non-monomial action; these are hypotheses of the theorem, not
+posits, and their physical derivation is open; exclusion, not a
+derivation of the Born rule & §3.1 \\
 \end{longtable}
 
 \hypertarget{structural-exclusion-of-observers-from-fast-mixing-regions}{%
@@ -6521,4 +6527,4 @@ stochastic-quantum correspondence,'' arXiv:2602.23491v1 (2026).
 theoryspace?'', arXiv:quant-ph/0401062 (2004).
 
 \end{document}
-% source-sha256: 4609450c59bb8d0f9b229f09d3b1b7eca05ec8580dd12a4390216debe6832512
+% source-sha256: 1548404815a9a6af525a95da14dcfc7d81719aec53434c615c99ade38e5e7e2f
