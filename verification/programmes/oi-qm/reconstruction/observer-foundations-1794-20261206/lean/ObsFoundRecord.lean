@@ -1645,6 +1645,11 @@ open OIBridge.SubstratumInterfaceAudit (waveRule)
 
 variable {ι Q W : Type} [DecidableEq ι] [AddCommGroup Q] [AddCommGroup W]
 
+/-- In the leap form the previous slot at `t + 1` is the current slot at `t`. -/
+theorem leap_prev_succ (F : (ι → Q) → (ι → Q)) (x : ι → Q × Q) (t : ℕ) (i : ι) :
+    ((leap F)^[t + 1] x i).1 = ((leap F)^[t] x i).2 := by
+  rw [Function.iterate_succ_apply', OIBridge.SecondOrderCircuit.leap_apply]
+
 /-- The current slot of a region's state. -/
 def curR (R : Finset ι) : (R → Q × Q) →+ (R → Q) :=
   AddMonoidHom.compLeft (AddMonoidHom.snd Q Q) R
@@ -2008,3 +2013,4 @@ end ObsFound
 #print axioms ObsFound.siteBoth_ne
 #print axioms ObsFound.wave_noslice_site_L3
 #print axioms ObsFound.wave_func_prep_L4
+#print axioms ObsFound.leap_prev_succ

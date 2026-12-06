@@ -1,4 +1,4 @@
-# OF-4 native preparation, exact GF(2) computation per RULE.txt. Deterministic.
+# OF-4 native preparation, exact GF(2) computation per the decision rule in RESULT.md section 9. Deterministic.
 import itertools, random, sys
 CAP = 200000
 

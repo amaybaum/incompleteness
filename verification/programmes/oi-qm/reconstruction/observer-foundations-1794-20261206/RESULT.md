@@ -46,7 +46,7 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-4 native: kernel instance of the scan | `wave_noprep_site_L3`; auxiliaries `siteOne`, `siteOne_period`, `siteOne_ne` | PROVED |
 | OF-4 controls | `prepSwap`, `control_prep_swap`, `control_prep_identity`; `lin_prep_never` | PROVED |
 | OF-4 native, weaker notions: criterion | `lin_prep_proj`, `curR`, `lin_prep_proj_native`, `lin_prep_proj_wave` | PROVED |
-| OF-4 native, the `t = 1` reason | `lin_prep_native_one` | PROVED |
+| OF-4 native, the `t = 1` reason and the slot identity | `lin_prep_native_one`, `leap_prev_succ` | PROVED |
 | OF-4 native, kernel instances of the weaker-notion scan | `wave_noslice_site_L3` (auxiliaries `siteBoth`, `siteBoth_period`, `siteBoth_ne`), `wave_func_prep_L4` | PROVED |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
@@ -70,6 +70,18 @@ recorded in the kernel file.
 - OF-2: the registered target statements and the named controls (`copy_eternal`,
   `conveyor_eternal`) are PROVED. For a bit (`k = 2`), the least carrier size is determined up to an additive constant: a window of length `W` needs `N > 2√W` (`persist_quadratic`), and the construction attains `W ≥ N²/4 − 5` on carriers `V × Bool` of every even size `N ≥ 6` (paper arithmetic on `persist_construction`, section 6). The exact least carrier, the least `|V|`, the least carrier for `k ≥ 3` beyond the upper bound, and OF-2.2 are OPEN. No rung verdict is
   recorded for OF-2.
+- OF-3: the core OF-3.1 is REFORMULATED (the registered statement REFUTED, the replacement PROVED;
+  section 8); OF-3.2, the composite `copy_preserves_record` and the four named controls are PROVED.
+  Verdict (that of the replacement, plan §7): ESTABLISHED at scope: finite holder and reader, an
+  arbitrary readout bijection `ψ`, not a native update.
+- OF-4, additive preparation criterion: the core (`lin_prep`, `lin_prep_native`, `lin_prep_wave`)
+  and its named controls (`control_prep_swap`, `control_prep_identity`, `lin_prep_never`) are
+  PROVED. Verdict: ESTABLISHED at the following scope. Additive updates of abelian groups with the
+  rest fixed; `leap ⇑F` for additive `F`; its `waveRule` instance (alphabet `ZMod 2`, `α = 1`, any
+  `d`, `L`, region and ready rest) a theorem about that map, read as a statement about OI's
+  substratum only under ledger items (xiii), (viii) and (x). The grid scans are exhaustive finite
+  computation and are not part of this verdict. OF-4.2 for general bijections and OF-4.3 are OPEN;
+  OF-4.1 is cited.
 - No other rung verdict is recorded.
 
 The controls `control_three_*`, `control_two_*`, `control_env_prepared_bit` and
@@ -81,7 +93,7 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 82 propositions listed below. 80 print
+The file ends with one `#print axioms` line for each of the 83 propositions listed below. 81 print
 "depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
 "does not depend on any axioms".
 
@@ -167,6 +179,7 @@ The file ends with one `#print axioms` line for each of the 82 propositions list
     'ObsFound.siteBoth_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.wave_noslice_site_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.wave_func_prep_L4' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.leap_prev_succ' depends on axioms: [propext, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -231,6 +244,16 @@ questions of #866 or the readiness records.
 - OF-1.5: CONFIRMING (a kernel check of Main §2.3's count; the order of a wreath product).
 - The native application of LIN-REC (`leapHom`, `regionSplit`, `splitDyn`, `lin_rec_native`,
   `lin_rec_wave`): ELABORATING.
+
+| Item | Class | Reason |
+| --- | --- | --- |
+| `ready_copy_iff`, `copy_preserves_record`, `unready_reader_no_record` | CONFIRMING | Reversible classical copying (Bennett) |
+| `ready_copy_iff_counterexample` | not a finding | Defect of a statement at an empty type |
+| `lin_prep`, `lin_prep_proj` and their native and wave transfers | ELABORATING | Standard linear fact: constant output iff the block vanishes |
+| `lin_prep_surjective`, `lin_prep_never` | CONFIRMING | Bijectivity counting; the dual of A-THEOREM-RESULT |
+| `lin_prep_native_one` | ELABORATING | Exposes that full-state preparation of a second-order update asks for two slices; a modest hidden-assumption exposure |
+| Kernel instances `wave_noprep_site_L3`, `wave_noslice_site_L3`, `wave_func_prep_L4` | CONFIRMING | Kernel spot checks of the scan |
+| Scan: SLICE NO on 783 cases, FUNC YES on 711 | NEW at grid scope (exhaustive finite computation), BORDERLINE as to generality | Passes the productivity test: stronger than a restatement, and it constrains a capability (resetting a region's field values) while showing a weaker one (fixing parities). It is not a theorem, and its general form is OPEN |
 - OF-3 (`ready_copy_iff`, `copy_preserves_record`, `unready_reader_no_record`): CONFIRMING
   (reversible classical copying; Bennett 1973, 1982). The refutation of OF-3.1 as registered is a
   defect of the registered statement at an empty holder, not a finding about readout.
@@ -521,7 +544,7 @@ theorem control_reader_swap :
   holder's state without changing it iff `|V| ≤ |W|`.
 - `copy_preserves_record` (OF-3.1): if the holder records `q` after `t` steps of `φ` and a ready
   reader then copies it without disturbance, the holder still records `q` and the reader records
-  it too. Applying it again with a second ready reader gives repeated readout.
+  it too. The same argument with a second ready reader gives repeated readout (paper argument).
 - `unready_reader_no_record` (OF-3.2): if the interaction leaves `V` unchanged for every reader
   state, no reader whose initial state is unconstrained determines any nonconstant function of
   `V`, at any time.
@@ -554,7 +577,11 @@ statement covers every nonconstant `q`.
 **Scope.** OF-3.1 is the classical fact that a ready reader copies a classical record and leaves
 it in place; the plan's contrast with OI-N1 (`OIBridge/PassiveObservation.lean`) is a contrast of
 settings and is not a kernel statement here. OF-3 concerns the existence of bijections on a
-declared carrier, under plan §8's physical scope.
+declared carrier, under plan §8's physical scope. `readStage` composes `t` steps of `φ` with one
+step of a second map `ψ`; it is not the iterate of one fixed map (ledger item (xvi)), and
+realizing it inside one fixed dynamics needs a clock (plan OF-5.3). "Applying it again with a
+second ready reader" is a paper argument: `readStage` is not itself an `Equiv.Perm (V × A')`, so
+`copy_preserves_record` does not apply to it directly.
 
 **Computations.** Plan §7 names no finite computation for OF-3, and none was run.
 
@@ -672,6 +699,8 @@ end PrepControls
 | `lin_prep_native` | additivity of `F`; H-prep (rest fixed at `e`); no finiteness | §4 OF-4 |
 | `lin_prep_wave`, `wave_noprep_site_L3` | the kernel `waveRule` (additivity is proved, `waveHom`); finite torus (H-fin as a property of the model); the substratum reading needs ledger items (xiii), (viii) and (x) | §4 OF-4; §8 |
 
+Ledger items, Main §4.5: (viii) site factorization; (x) nearest-neighbour range; (xiii) second-order form. The torus (periodic boundary) and its finiteness are properties of the model's finite representative (H-fin). Every `φ^[t]` statement presumes (xvi), the evolution as the iterate of one map.
+
 **Decision rule, fixed in advance.**
 - Kernel. The core is `lin_prep`, `lin_prep_native` and `lin_prep_wave`, with the three controls
   above; labels and verdict as plan §7. `wave_noprep_site_L3` is proved by evaluation (the period
@@ -696,15 +725,13 @@ end PrepControls
 **Why `t = 1` always fails.** In the leap form a site holds two slots, the previous and the
 current value of the field. One step writes the region's current slot into its previous slot, so
 `B_1` contains the identity on the region's current slot and is never zero (registered below as
-`lin_prep_native_one`). More generally the previous slot at `t` is the current slot at `t − 1`, so
-full preparation at `t` holds iff the current slice is prepared at both `t` and `t − 1` (checked on
-every case of the weaker-notion scan below). Part of the full-region result is therefore a
-consequence of asking for both time slices, and it is not read as a constraint on a capability;
-the weaker notions below are the version that bears on capability.
+`lin_prep_native_one`). More generally, in the leap form the previous slot at `t + 1` is the current slot at `t` (`((leap F)^[t+1] x i).1 = ((leap F)^[t] x i).2`, immediate from `leap_apply`; kernel-checked as `leap_prev_succ`), so for `t ≥ 1` full preparation at `t` holds iff the current slice is prepared at both `t` and `t − 1`. In particular full preparation at `t` implies preparation of the current slice at `t`. On the grid the current slice is never prepared (SLICE below), so the full-region result follows from the single-slice result; the two-slice structure is decisive only at `t = 1`, where the slice at `t − 1 = 0` is the initial one (`lin_prep_native_one`). The constraint that bears on capability is therefore the single-slice one; the weaker notions below separate it from the preparation of parities.
 
 **Computation (exhaustive finite computation over the grid; `comp/prep.py`, output
 `comp/prep.out`).** Controls C1–C4 pass. All 783 cases are NOPREP; none is PREP or UNDECIDED.
-Verdict over the grid: no region in the grid is prepared by `waveRule d L 2 1` from a ready rest at
+One of them, `d = 1`, `L = 3`, `R = {0,1,2}`, is the whole torus (a C1/W1 case, NOPREP and NO by
+bijectivity). Verdict over the grid (a statement about the kernel map `waveRule d L 2 1`; read as
+a statement about OI's substratum it is conditional on ledger items (xiii), (viii) and (x)): no region in the grid is prepared by `waveRule d L 2 1` from a ready rest at
 any time. `ord(M)` is `L` for even `L` and `2L` for odd `L` when `d = 1`, and 6, 4, 30, 12 for
 `d = 2`, `L = 3..6`. C3 checks the criterion against the definition on the same matrix; the
 matrix's agreement with `waveF` and `leap` (sum over the `2d` signed axis neighbours with
@@ -806,7 +833,7 @@ map `(x₀, x₁, x₂) ↦ (x₂, x₁, x₀)` with region `{x₀, x₁}` has r
 `G_t = 0` and `G_{t−1} = 0`.
 
 **Weaker notions: computation (exhaustive finite computation over the grid;
-`comp/prepweak.py`, output `comp/prepweak.out`).** W1–W5 and the consistency check pass.
+`comp/prepweak.py`, output `comp/prepweak.out`).** W1–W5 pass. The consistency check also passes, but it is vacuous on this grid: every case is NOPREP and SLICE is NO, so both sides of the identity are false at every scanned time. It is not a control of any verdict; the identity rests on the paper argument above. No control exercises a positive SLICE detection; the risk is low because W3 validates `rank G_t` and C4 validates the shared zero test, and a rerun would add a toy map in which the current slot alone is overwritten from the rest.
 - SLICE: NO on all 783 cases. No region's current slice is prepared at any time.
 - FUNC: YES on 711 cases, NO on 72, UNDECIDED on none. Every single-site region is NO (on a single
   site `B_t` is invertible at every scanned time); the smallest YES cases are the pairs `{0, 1}` and
@@ -814,13 +841,16 @@ map `(x₀, x₁, x₂) ↦ (x₂, x₁, x₀)` with region `{x₀, x₁}` has r
   the `2 × 2` square are NO on every torus scanned.
 - SFUNC: YES on 554 cases, NO on 229.
 
-Verdict over the grid: the update prepares no full region and no full current slice, and it does
-prepare nonzero linear functions of regions of two or more sites, of the current slice included,
+Verdict over the grid (a statement about the kernel map `waveRule d L 2 1`; read as a statement
+about OI's substratum it is conditional on ledger items (xiii), (viii) and (x)): the update
+prepares no full region and no full current slice, and it does prepare nonzero linear functions of
+some regions of two or more sites (FUNC on 711 of the 783 cases; no single-site region and no
+`2 × 2` square), of the current slice included,
 at specific times. The full-region no-go is therefore not a no-go for preparation as a capability:
 what the native update cannot do on the grid is fix a whole region or a whole time slice of one;
 what it can do is fix some parities of a region. W3 checks the counts against the definition on
 the same matrix; the matrix's agreement with the kernel definitions is by reading, as above, and
-the kernel instance `wave_noprep_site_L3` agrees with the scan at `L = 3`.
+the kernel instance `wave_noprep_site_L3` agrees with the scan at `L = 3`. The positive cases use every site outside the region as a ready resource (by Main §3.3's cone only the radius-`t` ball around `R` enters, which on these tori is the whole torus at the scanned times). Whether a prepared parity is enough preparation for a later record by the same update is not examined. Because the region's reachable states at `t` form a coset of `range B_t`, FUNC is equivalent to the preparation of some nonconstant function of the region's state, additive or not.
 
 **Scope and open questions.** The computations cover `ZMod 2`, `α = 1` and the grid only. Whether
 the update prepares a full region or a full current slice on any torus is OPEN. A candidate
@@ -831,22 +861,15 @@ grid result.
 
 ## 10. Next
 
-OF-5 and OF-6 are not started. OF-4 on the native update is registered in section 9. Measured against the
-priority of capabilities that follow from the native update (`ruleDynamics`, `waveRule`,
-`lin_rec_wave`) rather than from added observer hypotheses, OF-4 fits best: preparation is the
-dual of recording, and under an additive update a region is prepared from a ready environment at
-time `t` exactly when the region-to-region block of the `t`-step map vanishes (a paper
-argument by the linearity used in LIN-REC, not kernel-checked), a block that `splitDyn` already
-exposes, so OF-4.2 and OF-4.3 can be posed for the `waveRule` instance itself
-(conditional, as there, on ledger items (xiii), (viii) and (x)) rather than for an arbitrary
-bijection. OF-5 fits worst: OF-5.1 and OF-5.2 concern arbitrary families of permutations, which
-are added constructions, and only OF-5.3's cone bound is native, where `eq_of_not_reads` already
-supplies it. OF-6.1 and OF-6.2 are counting corollaries of REC-CHAR and are likely CONFIRMING, and
-OF-6.3 is done. The most likely NEW result is therefore OF-4 on the native update: whether the
-reversible `waveRule` on a finite torus can prepare a region at all, and at which times, is not
-fixed by counting or by any result on `main`. Posing it natively needs registered signatures and
-approval, since plan §4 states OF-4.3 for one fixed but arbitrary `φ`. This is an assessment, not
-a result.
+OF-4's additive criterion is kernel-checked on the native update (`lin_prep`, `lin_prep_native`,
+`lin_prep_wave`, section 9); the grid scans show that the update never resets a region's current
+slice and does fix some parities. OF-5 and OF-6 are not started: OF-5.1 and OF-5.2 concern
+arbitrary families of permutations, which are added constructions, and OF-6.1 and OF-6.2 are
+counting corollaries of REC-CHAR, expected CONFIRMING. A general-torus SLICE theorem has no
+structural route in hand. The next native question (assessment, from the OF-3/OF-4 result review):
+can `waveRule` record a target function into a holder whose own initial state is free, with the
+environment ready? It decides whether the native update needs readiness at the holder itself, and
+its criterion is `lin_rec` with the holder's own block as an input beside the environment.
 
 ## 11. Provenance
 
@@ -856,3 +879,4 @@ a result.
   and was not run.
 - An earlier draft of `comp/persist.py` capped times at `N + 1` and under-reported windows; it
   was replaced before any claim used it.
+- The decision rules were written in session files before each scan ran; those files and their times are provenance only. The rules as applied are the text in §9.

@@ -1,4 +1,4 @@
-# OF-4 native, weaker preparation notions; exact GF(2) computation per RULE-weak.txt.
+# OF-4 native, weaker preparation notions; exact GF(2) computation per the decision rule in RESULT.md section 9.
 # The helpers below are copied unchanged from prep.py (which runs its scan on import).
 import itertools, random
 CAP = 200000
