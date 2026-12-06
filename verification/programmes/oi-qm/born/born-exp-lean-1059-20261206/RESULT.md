@@ -551,3 +551,97 @@ Recorded before any closure attempt. Six web searches; none is a survey, and eac
 - *Monotone ratios of hyperbolic or Chebyshev polynomials.* Query: "monotonicity, ratio cosh(kt)/cosh(nt), Chebyshev polynomial ratio, decreasing sum with sign-changing coefficients". Returned Jameson's note on monotonic ratios (JIPAM), which proves that `Σ a_k f_k / f` is monotone when the `a_k` are nonnegative and each ratio `f_k/f` is monotone, and covers `cosh(px)/cosh(x)`. It does not treat sign-changing coefficients, which is the obstacle of GENEXP-PLAN §2 step 4.
 
 Outcome: neither the uniform bound G-row nor the threshold statement GT was found in the sources reached. The nonnegative-coefficient case of the ratio monotonicity is known (Jameson). The sources owed under §8 stay owed.
+
+### B. Paper route to G-row (GENEXP-PLAN §2, session 1)
+
+This is a paper argument. It is not kernel-checked and is not a result. Notation is that of GENEXP-PLAN §2, with `n = r − 1`, `x = e^{−τ}` and `τ ≥ 0` for `0 < x ≤ 1`.
+
+1. *Reduction to one function.* From `W_r(x)/x^r = Σ_{k<r} F_k T_k(u)` and `Σ_{k≤r} F_k T_k(u) = (q/x)^r + (q̃/x)^r`, the identity of §2 step 5 holds at every `r`, and G-row is equivalent, row by row, to `Φ` being nonincreasing on `τ ≥ 0`, strictly decreasing when `c₀c₂ > 0`.
+2. *Phase averaging.* For real `x`, `q(x) = |aᵢx + bᵢ|²`. For complex `w` and `M = 2r + 1` equally spaced unit phases `ω_l`, `|w|^{2r} = (4^r / C(2r, r)) · (1/M) Σ_l (Re(w ω_l))^{2r}`. So `Φ` of a row is a positive multiple of the mean, over `l`, of `Φ` of the real rank-one rows `(t_l², 2s_l t_l, s_l²)`, with `s_l = Re(aᵢω_l)` and `t_l = Re(bᵢω_l)`. If `aᵢ, bᵢ ≠ 0`, then `s_l t_l ≠ 0` for some `l`, because each real part vanishes at no more than two of the `M ≥ 5` phases. It therefore suffices that, for real `s, t`, the real-row `Φ` is nonincreasing, and strictly decreasing when `st ≠ 0`. At `st = 0` it is identically 0.
+3. *Real rows with `st > 0`.* Write `s = ρe^{μ/2}` and `t = ρe^{−μ/2}`. The numerator of `Φ` is `ρ^{2r}[2C(2r, r) + 4 Σ_{k=1}^{r−1} C(2r, r−k) cosh(kμ) cosh(kτ)]`. Every coefficient is positive, and each `cosh(kτ)/cosh(nτ)` with `k < n` is strictly decreasing on `τ > 0`. So `Φ` is strictly decreasing. This is the nonnegative-coefficient case of Jameson's ratio lemma (§13.A).
+4. *Real rows with `st < 0`.* Write `s = ρe^{μ/2}` and `t = −ρe^{−μ/2}`, with `μ ≥ 0` by the swap symmetry. The numerator separates as `ρ^{2r}[f(α) + f(β)]`, with `f(w) = (2 sinh w)^{2r} − 2cosh(2rw)`, `α = (τ + μ)/2` and `β = (τ − μ)/2`. With `g = f/cosh(2nw)`, `Φ / (2ρ^{2r} cosh(nμ))` is the mean of `g(α)` and `g(|β|)` with weights `cosh(2nα)` and `cosh(2nβ)`. Differentiating in `τ` gives the following:
+   - where `τ ≥ μ`, `Φ` decreases provided `g` is nonincreasing on `w ≥ 0`;
+   - where `τ < μ`, `|β|` decreases as `τ` grows, and `Φ` decreases provided `h(w) = −g′(w) cosh(2nw)` is nondecreasing on `w ≥ 0` (strictly increasing for the strict clause). Since `h(0) = 0`, this also gives the first condition.
+5. *The remaining step (Lemma L).* With `z = 2w`, `C = cosh z`, `f_r(C) = 2^r (C − 1)^r − 2T_r(C)` and Chebyshev polynomials `T`, `U`, the condition of step 4 is that, for every `r ≥ 2`,
+   `L_r(C) = n f_r′(C)(C² − 1) U_{n−1}(C) T_n(C) + n² f_r(C) − (f_r″(C)(C² − 1) + f_r′(C) C) T_n(C)²`
+   is nonnegative on `C ≥ 1`, and positive on `C > 1`. Here `L_r(cosh z)` is `cosh²(nz)` times the derivative of `h` in `z`, up to a positive factor. Lemma L is not proved for general `r`.
+
+Partial uniform facts (paper):
+- `L_r(1) = 4r − 2`.
+- In the Taylor expansion of `L_r(cosh z)` in `z`, the coefficients of order below `2r − 2` come from the `cosh(rz)` term alone. They are positive for every `r`, by Jensen's inequality for the two-point law on `{3r − 2, r − 2}` with weights `1/(2r)` and `(2r − 1)/(2r)`, whose second moment is `r²`.
+- The coefficients of order `2r − 2` and above involve the binomial part, and no uniform bound for them was found.
+- Two certificates that would have closed the lemma termwise fail at `r ≥ 3`. Some coefficients of the `cosh(mz)` expansion of `L_r(cosh z)` are negative, and so is a residue in the partial-fraction expansion of `Φ` over the roots of `T_n`.
+
+### C. Guidance computation (not evidence)
+
+An exploratory computation, not committed, was run as GENEXP-PLAN §6 allows. No label below rests on it.
+- *Screen of G-row.* For `r = 2, …, 16`, it sampled rows (including rank-one rows at the worst sign `c₁ = −2√(c₀c₂)`) and points `τ ∈ (0, 10]`, in 50- and 60-digit arithmetic. It found no point at which `Φ` increases, so it found no violating row.
+- *Identities.* The identities of steps 2 and 4 agreed to working precision on random rows.
+- *Lemma L.* For `r = 2, …, 16`, exact integer arithmetic gave `L_r(1 + t)` with every coefficient in `t` nonnegative. The Taylor coefficients of `L_r(cosh z)` up to order 158 were nonnegative.
+
+These are finitely many `r` and say nothing about general `r`. Because no violating row was found, the witness stop of GENEXP-PLAN §6 does not apply, and G-row-alt, G-alt and G-alt-T were not attempted.
+
+### D. Controls (kernel)
+
+Appended to `BornExpThreshold.lean` as a new section after line 2060; the diff from `702d012e` adds 147 lines and removes none. The recipe of GENEXP-PLAN §9 exits with no error, no warning, and no `sorry`, `admit` or `native_decide`. All 26 `#print axioms` lines read `[propext, Classical.choice, Quot.sound]`.
+
+| Control | Kernel object | Status |
+|-|-|-|
+| C-fid, row form | `pairWr_four : pairWr 4 c0 c1 c2 x = pairW c0 c1 c2 x` | green; axioms `[propext, Classical.choice, Quot.sound]` |
+| C-fid, cells | six `example`s: the G4 or G5 statement at `r = 2, 3, 4`, as an `Iff` against the propositions of `disjoint_of_admissible_face 2 4`, `… 2 5`, `_p6_N4`, `_p6_N5`, `_p8_N4`, `_p8_N5`, each side written out and proved by `norm_num` alone | green |
+| C-fid, GT at `N = 4` | `example (r : ℕ)`: GT at `N = 4` against G4 | green |
+| C-fid, GT at `r = 4` | `example (N) (hN6 : 6 ≤ N)`: GT at `r = 4` against `disjoint_of_admissible_face_p8_of_six_le` | green |
+| C-fid, mutation | the `_p6_N4` example with its right side changed to the `N = 5` grid fails to compile (checked outside the module) | green: `norm_num` does not close a non-identical pair |
+| K-face | `face_norm_left`, `face_norm_right` (existing, every `r ≠ 0`, `N ≠ 0`) | green; axioms `[propext, Classical.choice, Quot.sound]` |
+| K-mono | `permPhase_face_admissible` (existing, every `r ≠ 0`, `N ≠ 0`) | green; axioms `[propext, Classical.choice, Quot.sound]` |
+| K-axioms | `#print axioms` on `pairWr`, `pairWr_four`, `pairWr_cross_r1` | green: each `[propext, Classical.choice, Quot.sound]` |
+| CC-quad | `example : ¬ (…)`: the G4 statement at `r = 1`, from `hadamard_face_admissible 4` and `hadamard_columns_overlap` | green |
+| CC-row1 | `pairWr_cross_r1`: the cross combination is identically 0 at `r = 1` | green; axioms `[propext, Classical.choice, Quot.sound]` |
+| CC-one-pair | `exists_nondisjoint_admissible_N3` (existing, every `r ≥ 2`) | green; axioms `[propext, Classical.choice, Quot.sound]` |
+
+The registered targets of GENEXP-PLAN §3 are not stated in the module: none is proved, and an unproved target carries no placeholder proof.
+
+### E. Labels (GENEXP-PLAN §4, over the green controls of §13.D)
+
+| Statement | Label | Step that failed |
+|-|-|-|
+| G-row `pairWr_cross_pos` | OPEN | Lemma L (§13.B step 5) for general `r` |
+| G-row-alt `exists_pairWr_cross_violation` | not attempted | no violating row (§13.C); witness stop not triggered |
+| G-pairs `disjoint_of_admissible_face_of_pairs` | OPEN | depends on G-row; no kernel work (G-stop) |
+| G4 `disjoint_of_admissible_face_N4`, G5 `…_N5` | OPEN | G-row |
+| GT `disjoint_of_admissible_face_four_le` | OPEN | G-row |
+| G-alt, G-alt-T | not attempted | witness stop not triggered |
+| S-orb `disjoint_of_two_swap_orbits` | not attempted | GT not proved (GENEXP-PLAN §6) |
+
+The grid forcing threshold at even `p ≥ 10` is not decided. The data of GENEXP-PLAN §1 (threshold 4 at `p = 4, 6, 8`) are unchanged. No statement about growth in `r` is made.
+
+**Productivity test (§A.31, as fixed in GENEXP-PLAN §4).** Not a gem: neither G4 ∧ G5 nor GT, nor G-alt or G-alt-T, is proved. The controls are CONFIRMING.
+
+The paper route of §13.B is not a kernel result, so it takes no label of the test. As an observation, it localizes the obstacle of GENEXP-PLAN §2 step 4 to one single-variable inequality in `r`, Lemma L. The `st > 0` rows and the region `τ ≥ μ` of the `st < 0` rows reduce to nonnegative-coefficient or weighted-mean arguments. The exact checks of Lemma L for `r ≤ 16` are finitely many cases, and favourable cases at small `r` were also the situation of §12 before this session. They are not taken as evidence for general `r`.
+
+### F. Stop, budget and checkpoints
+
+**G-stop reached.** No uniform paper bound was found in session 1. G4, G5 and GT are reported OPEN with the gap named (Lemma L), and no kernel work on G-row, G-pairs, G4, G5 or GT starts. Session 2 is not entered: its gating condition, a uniform paper bound, is not met. Session 1 ends at the commit that adds this subsection.
+
+| Property (GENEXP-PLAN §7) | Checkpoint result |
+|-|-|
+| Registered statements unchanged | no registered statement is added to the module; GENEXP-PLAN.md is not changed |
+| No existing declaration changed | `git diff 702d012e` of the module: 147 lines added, 0 removed |
+| Kernel results sound | recipe: no error, no `sorry`, every axiom line `[propext, Classical.choice, Quot.sound]` |
+| Controls green before any label | §13.D precedes §13.E in this record and in the commit order |
+| Guidance computation not cited as evidence | no label of §13.E cites §13.C |
+| Budget respected | one session, ended at the G-stop (above) |
+| Literature queries before any closure attempt | §13.A committed at `a1d4352ad`, before the paper route and before the module commit `d94972e4f` |
+| At most one helper agent | no helper agent was used |
+| S4 per statement | see below |
+| S-orb only after GT | not attempted |
+| Statuses unchanged | no diff under `papers/`, `book/` or other threads' files |
+
+**S4 measurements.** These are wall-clock time and peak resident memory of `lake env lean` on the whole file.
+- The module at `702d012e`: 1 min 17 s, 6.87 GB.
+- The module with the new section: 49 s, 6.97 GB.
+- A file containing only the module's two imports: 6 s, 6.31 GB.
+
+Every check is far below 20 minutes. Read as raw peak resident memory, every check exceeds the 4 GB threshold, including the import-only file and the accepted base module. The excess is the memory-mapped Mathlib import. The memory attributable to the file, above the import-only baseline, is 0.56 GB for the base module and 0.66 GB with the new section. This record does not treat the raw reading as an S4 stop, because the threshold cannot be met by any check of the recipe. That reading of S4 is put to review and to the owner. No result of this session depends on it beyond the control checks of §13.D.
+
+H0–H3 and P6 stay open. Obligation (a) and its status are unchanged. Exclusion is kept distinct from derivation (§6), and no Born-rule or `p = 2` derivation is claimed. The deferrals and suspensions of PLAN §8 are preserved.
