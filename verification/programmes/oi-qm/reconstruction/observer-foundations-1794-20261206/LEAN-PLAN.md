@@ -1,7 +1,8 @@
 # OI-OBS-FOUND R3: Lean stage (plan)
 
-**Standing.** Draft r1, answering plan review 1 (#1800 comment 7456468812: REVISE, four
-defects L-1 to L-4 and one nit), awaiting its delta review. A bounded plan for the kernel stage
+**Standing.** Draft r2. It answers plan review 1 (#1800 comment 7456468812: REVISE, four
+defects L-1 to L-4 and one nit) and its delta review (#1800 comment 7456591292: ACCEPT WITH
+CHANGES, change C-1 and option O-1). A bounded plan for the kernel stage
 of R3 (RESULT.md section 14 of this directory). It authorizes nothing (§A.45 rule 3), adopts no premise,
 changes no manuscript, ledger or status surface, and fixes no expected outcome. PLAN.md and
 RESULT.md are not changed by it. No proof work starts before independent acceptance of this plan.
@@ -179,9 +180,10 @@ theorem ring_memory_reuse (L q : ℕ) [NeZero L] (hL : Even L) (hL6 : 6 ≤ L) (
     (i : Fin 1 → ZMod L) (e : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
     ∃ (dec₁ : ZMod q × ZMod q → ZMod q) (y : ZMod q × ZMod q) (dec₃ : ZMod q × ZMod q → ZMod q),
       ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
-        (∀ m, m ≠ i → m ≠ i + (fun _ => 1) → m ≠ i + (fun _ => ((L / 2 + 1 : ℕ) : ZMod L)) →
-          x m = e m) →
-        (x i).1 = (e i).1 →
+        (x i).1 = (e i).1 → (x (i - fun _ => 1)).2 = (e (i - fun _ => 1)).2 →
+        x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) = e (i + fun _ => ((L / 2 : ℕ) : ZMod L)) →
+        (x (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) - fun _ => 1)).2 =
+          (e (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) - fun _ => 1)).2 →
         dec₁ (leap ⇑(waveHom 1 L q 1) x i) = (x (i + fun _ => 1)).2 ∧
           (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x i = y ∧
           dec₃ ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x i) =
@@ -216,9 +218,12 @@ Notes on hypotheses.
 - **5c (`ring_window_fwd`, `ring_window_bwd`).** Case A (L4), the two halves of the window
   `|s| < L/2`, registered separately so that each is labelled on its own. `L` even, `q` odd, every
   site other than `i` and `j = i + L/2` fixed at `e`; the decoder may depend on `s` and `e`.
-- **5d (`ring_memory_reuse`).** Case A (L5). `L` even and at least 6, `q` odd; `p_i` and every site
-  other than `i`, `i + 1` and `j + 1` fixed, `c_i` free. Measurement of `c_{i+1}` at `t = 1`, a
-  fixed holder pair at `qL/2`, measurement of `c_{j+1}` at `qL/2 + 1`.
+- **5d (`ring_memory_reuse`).** Case A (L5). `L` even and at least 6, `q` odd. Exactly `p_i`,
+  `c_{i−1}`, the pair `x_j` and `c_{j−1}` are fixed, at the values of `e`; every other value,
+  `c_i` included, is free. This is the record's resource set. Its minimality is computation only
+  and not registered. Measurement of `c_{i+1}` at `t = 1`, a fixed holder pair at `qL/2`,
+  measurement of `c_{j+1}` at `qL/2 + 1`. Route: `ring_half_turn`, then one `leap_apply` step and
+  `waveHom_one_apply`.
 - **5e (`torus_copy_three`).** `q ∣ 2d − 1` (with `d ≥ 1` from `k : Fin d`, so `q` is odd),
   `L ≥ 5`, every site other than `i` and `j = i + e_k` fixed at `e`. The full pair is copied.
 - **6 (characteristic-2 odd degree).** Not registered: no proof of §3 uses R3-6.
@@ -333,6 +338,20 @@ theorem countercontrol_copy_unfixed :
   revert n
   decide
 
+/-- CC-window: at `L = 4`, `q = 3`, with every site other than `0` and `2` at `0`, the holder `0`
+at `t = 8 = qL/2 + L/2` does not determine the pair at `2`: the bound `s < L/2` is used. -/
+theorem countercontrol_window_bound :
+    ∃ x x' : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3,
+      (∀ m, m ≠ 0 → m ≠ 2 → x m = 0 ∧ x' m = 0) ∧ x 2 ≠ x' 2 ∧
+        (leap ⇑(waveHom 1 4 3 1))^[8] x 0 = (leap ⇑(waveHom 1 4 3 1))^[8] x' 0 := by
+  refine ⟨fun i => if i 0 = 2 then (0, 2) else 0, fun i => if i 0 = 0 then (0, 1) else 0,
+    fun m h0 h2 => ?_, by decide, ?_⟩
+  · have a0 : m 0 ≠ 0 := fun h => h0 (funext fun k => by fin_cases k; exact h)
+    have a2 : m 0 ≠ 2 := fun h => h2 (funext fun k => by fin_cases k; exact h)
+    simp [a0, a2]
+  · rw [iterate_leap_wave_one, iterate_leap_wave_one]
+    decide
+
 /-- CC-odd: at `q = 3`, `L = 4`, the current slot of site `0` is prepared at `t = 5`, so
 `Even q` is used by `wave_noslice_even`. -/
 theorem countercontrol_noslice_odd :
@@ -440,6 +459,7 @@ theorem control_noslice_even_two (d L : ℕ) [NeZero L] (R : Finset (Fin d → Z
 | CC-even | 2, 4 | `q = 2` does not half-turn: `Odd q` cannot be dropped |
 | CC-shift | 2 | mutation: the shift is not 0 |
 | CC-odd | 3 | at `q = 3`, `L = 4`, site `0`'s slice is prepared at `t = 5`: `Even q` is used |
+| CC-window | 5c | the window bound: at `s = L/2` (`L = 4`, `q = 3`, `t = 8`) the holder does not determine `x_j` |
 | CC-copy | 5b | mutation of fidelity: without the fixed `p_{j+1}` the copy fails at `L = 4`, `q = 3` |
 | CC-div | 5e | `q ∤ 2d − 1` at `(2, 5, 5)`: the holder's own pair enters, so the divisibility hypothesis is used |
 | K-AX | all | `#print axioms` on every new declaration |
@@ -447,7 +467,7 @@ theorem control_noslice_even_two (d L : ℕ) [NeZero L] (R : Finset (Fin d → Z
 `control_noslice_even_two` is a statement-fidelity check, not a control: it shows that the
 `q = 2` instance of `wave_noslice_even` is Q1's `wave_noslice`, and it covers no label. Q1's
 `wave_noslice` is the kernel statement that `q = 2` never prepares; no further `q = 2` control is
-added. The witnesses of CC-even, CC-shift, CC-copy and CC-div are written into the proofs as
+added. The witnesses of CC-even, CC-shift, CC-window, CC-copy and CC-div are written into the proofs as
 explicit configurations. CC-copy is a single-instance control, not a minimality theorem.
 
 ## 6. Decision rule, labels and productivity
@@ -543,8 +563,8 @@ Expected: exit status 0; no `sorry`, `admit` or `native_decide` in the file; one
 line per declaration of §3 and §5, each a subset of `[propext, Classical.choice, Quot.sound]`.
 
 **Drafting check.** §3 with `sorry` bodies and §5 with its proofs were inserted into the file at
-`D` and checked this way: exit 0, no error, 16 `sorry` warnings, one for each statement of §3, 16 s,
-peak 7.1 GB. Every §5 declaration except `control_noslice_even_two` lists only `propext`,
+`D` and checked this way: exit 0, no error, 16 `sorry` warnings, one for each statement of §3, 18 s,
+peak 7.2 GB. Every §5 declaration except `control_noslice_even_two` lists only `propext`,
 `Classical.choice` and `Quot.sound`, or a subset; that check's axiom line contains `sorryAx`
 through `wave_noslice_even` until that theorem is proved. The registered statements elaborate as
 written; this is not evidence for any label.
@@ -557,7 +577,7 @@ written; this is not evidence for any label.
 | RESULT.md section 14 and `lean/ObsFoundRecord.lean` at `290e5a13` (branch) | statements, groundwork | support off `main`; closed by landing with the thread's record, no later than any claim that uses it |
 | `ObsFoundRecord.lean` and `OIBridge` at `a9aa5ae3` | groundwork lines | support on `main` |
 | #1800 comments 7455586933, 7456201846, 7456202100 and 7456202326 | acceptance of section 14 | provenance |
-| #1800 comment 7456468812 | plan review 1 | provenance |
+| #1800 comments 7456468812 and 7456591292 | plan review 1 and its delta review | provenance |
 | Mathlib at `db584cd6` | `Polynomial.Chebyshev.S` | pinned dependency |
 
 No off-`main` content supports a claim of this plan; it makes none.
