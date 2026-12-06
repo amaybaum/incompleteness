@@ -12,8 +12,10 @@ Label model.  `Λ` is the set of nonzero character labels, on which the law's te
 bijections `σ i` (for the binary cubic rule under product Haar: `w ↦ A^{±1} w` and
 `w ↦ z^{±e_k} w`).  A finite Walsh polynomial is a finitely supported coefficient function
 `f : Λ →₀ ℝ`.  With orthonormal characters, the record-correlated defect `δ_O(f) = ‖P L f‖`
-vanishes exactly when the coefficients of `L f` vanish on the record label set `G`
-(`recordDefect_zero_iff_coeff`, below), so the one-sided question is a statement about `f`.
+vanishes exactly when the coefficients of `L f` vanish on the record label set `G`, for the
+record subspace equal to the closed span of the record characters: `lawCoeff_eq_zero_of_perp`
+gives one direction (for any record subspace containing those characters) and
+`perp_of_lawCoeff_eq_zero` the converse.  So the one-sided question is a statement about `f`.
 -/
 
 open scoped InnerProductSpace
@@ -130,6 +132,24 @@ theorem lawCoeff_eq_zero_of_perp (χ : Λ → E) (hχ : Orthonormal ℝ χ) (σ 
   rw [← inner_law_walsh χ hχ σ a W hW f y]
   exact Submodule.inner_right_of_mem_orthogonal (hK y hy) hperp
 
+/-- **Converse: coefficient form ⇒ `δ_O = 0`.**  If the coefficients of `L F` vanish on the record
+labels, then `L F` is orthogonal to the closed span of the record characters, i.e. its projection
+onto the record subspace is zero. -/
+theorem perp_of_lawCoeff_eq_zero (χ : Λ → E) (hχ : Orthonormal ℝ χ) (σ : ι → Λ ≃ Λ)
+    (a : ι → ℝ) (W : ι → E →ₗ[ℝ] E) (hW : ∀ i w, W i (χ w) = χ (σ i w)) (G : Set Λ)
+    (f : Λ →₀ ℝ) (hcoef : ∀ y ∈ G, lawCoeff σ a f y = 0) :
+    ∑ i, a i • W i (walsh χ f) ∈ (Submodule.span ℝ (χ '' G)).topologicalClosureᗮ := by
+  rw [Submodule.orthogonal_closure, Submodule.mem_orthogonal]
+  intro u hu
+  induction hu using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨y, hy, rfl⟩ := hx
+    rw [inner_law_walsh χ hχ σ a W hW f y]
+    exact hcoef y hy
+  | zero => simp
+  | add x z _ _ hx hz => rw [inner_add_left, hx, hz, add_zero]
+  | smul c x _ hx => rw [real_inner_smul_left, hx, mul_zero]
+
 /-- **No escape for past-closed records, Hilbert form.**  Under the hypotheses of
 `eq_zero_of_pastClosed`, a finite Walsh polynomial `F` on the record labels whose law residual is
 orthogonal to the record subspace is zero; in particular it has no correlation with any target. -/
@@ -174,9 +194,10 @@ noncomputable def waveCoeff : Fin 8 → ℝ
 
 def waveσ (i : Fin 8) : Orb ≃ Orb := Equiv.addRight (waveShift i)
 
-/-- **Past-closed record sets on an orbit admit no finite escape.**  If the record labels of an
-orbit sector are closed under one step into the past, `(t,n) ↦ (t-1,n)`, no finite Walsh
-polynomial on them has `δ_O = 0` and a nonzero coefficient on any label. -/
+/-- **Past-closed record sets on an orbit admit no finite Walsh polynomial escape.**  If the record
+labels of an orbit sector are closed under one step into the past, `(t,n) ↦ (t-1,n)`, no finite
+Walsh polynomial on them has `δ_O = 0` (in coefficient form) and a nonzero coefficient on any
+label.  Infinite (`ℓ²`) fields are not covered. -/
 theorem wave_not_recordEscape (G : Set Orb) (hG : ∀ x ∈ G, x + (-1, 0) ∈ G) (β : Orb) :
     ¬ RecordEscape waveσ waveCoeff G β := by
   refine not_recordEscape_of_pastClosed waveσ waveCoeff Prod.fst (fun i => (waveShift i).1)
@@ -251,8 +272,9 @@ theorem spatial_ne (k : Fin 3) (s : ℤ) (hs : s ≠ 0) : (0 : Fin 3 → ℤ) - 
   exact hs this
 
 /-- **Finite-depth windows of even depth admit an exact escape** (counterexample to dropping
-past closure).  On the single-site window of depth `2M`, the alternating field has `δ_O = 0`
-and coefficient `1` on the current bit's label. -/
+past closure).  On the single-site window of depth `2M`, the coefficients of `L f` for the
+alternating field vanish on the window (so `δ_O = 0` by `perp_of_lawCoeff_eq_zero`, given the
+identification of the window on the orbit) and its coefficient on the current bit's label is `1`. -/
 theorem window_recordEscape (M : ℕ) : RecordEscape waveσ waveCoeff (window (2 * M)) (0, 0) := by
   refine ⟨altField M, ?_, ?_, ?_⟩
   · intro x hx
@@ -403,8 +425,10 @@ theorem f2_eq_zero_of_odd (x : Orb) (k : Fin 3) (hk : ¬ Even (x.2 k)) : f2 x = 
   · rintro rfl; exact hk (by simp)
   · rintro rfl; exact hk (by simp)
 
-/-- **Exact escape on a cocompact finite-depth window.**  On the depth-2 window over `2ℤ³`, the
-field `χ(u(0)₀) - χ(u(-2)₀)` has `δ_O = 0` and coefficient `1` on the target label. -/
+/-- **Exact escape on a cocompact finite-depth window (counterexample CE8).**  On the depth-2 window
+over `2ℤ³`, the coefficients of `L f` for `χ(u(0)₀) - χ(u(-2)₀)` vanish on the record set (so
+`δ_O = 0` by `perp_of_lawCoeff_eq_zero`) and its coefficient on the target label is `1`.  The
+window fails the testability condition, so this is a counterexample, not an admissible escape. -/
 theorem window2_recordEscape : RecordEscape waveσ waveCoeff window2 (0, 0) := by
   refine ⟨f2, ?_, ?_, ?_⟩
   · intro x hx
