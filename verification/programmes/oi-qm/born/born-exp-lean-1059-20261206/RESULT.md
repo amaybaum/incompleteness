@@ -774,3 +774,46 @@ The definitions `lemF`, `lemLOf` and `lemL` of AMENDMENT-1 §2 and the controls 
 **Resources (S4 as amended).** Baseline in this session, on this machine: the import-only file reached 6.48 GB in 4.5 s. The module with this section reached 7.13 GB in 43 s, 0.65 GB above the baseline. 35 axiom lines, all within K-axioms.
 
 **End of stage A1.** A1 runs from `1616c53e` (L-lit, 11:20:16 UTC) to this commit. It ends with a paper proof of L-coef written in RESULT at `eaaffa37` (§14.B), which is the first entry condition of session A2 (AMENDMENT-1 §5). No refutation was found, so no refutation stop applies. R-ratio, R-tay and R-dual were not pursued: the L-coef route, first in the registered order, gave a paper proof, so the R-dual stop does not apply. The P-stop does not apply.
+
+### D. Session A2 (kernel, Lemma L): partial
+
+**Entry.** A2 is entered at the commit after `203764fb`, on the condition that A1 ended with a paper proof of L-coef written in RESULT at `eaaffa37` (AMENDMENT-1 §5). No citation and no refutation was the basis of entry.
+
+**Proved in the kernel.** `lemL_pos_of_comp_coeff_nonneg`: for `r ≥ 2`, if every coefficient of `(lemL r).comp (X + 1)` is nonnegative, then `0 < (lemL r).eval c` for every real `c ≥ 1`. This is the implication from L-coef to L stated in AMENDMENT-1 §3, with C-L1 supplying `L_r(1) = 4r − 2`. It assumes L-coef as a hypothesis and proves neither L-coef nor L. Its axiom line is within K-axioms. The module with it reached 7.13 GB in 44 s, 0.65 GB above the baseline of §14.C; 36 axiom lines, all within K-axioms.
+
+**Not proved in the kernel.** `lemL_comp_coeff_nonneg`, and with it `lemL_pos`. The first step that is not formalized is Step 1 of §14.B, the closed form `L_r = D_P − (2(C − 1))^n Q` as an identity of polynomials for every `n`. What a kernel proof still needs, in order:
+1. Step 1, for indeterminate `n`: for instance through `T_real_cosh` and `U_real_cosh`, the hyperbolic identity of §14.B Step 1 for every real `z`, and equality of polynomials that agree on `[1, ∞)`.
+2. Step 2: the coefficients of `T_k(1 + t)`. Mathlib's `iterate_derivative_T_eval_one_eq_div` gives the derivatives of `T_k` at 1, from which `γ_k(i)` follows through Taylor's formula.
+3. Steps 3–5: the convexity bound for `i ≤ n − 1`, the induction for `G(n)`, and the monotonicity of `F` through the certificate `M(a, b)`.
+
+None of these was attempted in the kernel in this session. A2 pauses here with this partial state.
+
+### E. Labels (AMENDMENT-1 §6, over the green controls of §14.C)
+
+| Target | Status |
+|-|-|
+| L-lit | recorded (§14.A); no source states or implies L-coef, L, L-tay or G-row |
+| L-coef (`lemL_comp_coeff_nonneg`) | proved on paper (§14.B); kernel: OPEN, Step 1 not formalized |
+| L (`lemL_pos`) | proved on paper, from L-coef and C-L1; kernel: OPEN, it reduces to L-coef (`lemL_pos_of_comp_coeff_nonneg`) |
+| L-tay | not attempted |
+| `exists_lemL_neg`, `exists_lemL_lt_zero`, `exists_lemL_comp_coeff_neg` | not proved |
+| G-row, G-pairs, G4, G5, GT | OPEN, labelled by GENEXP-PLAN §4 unchanged |
+
+No label cites a computation outside the kernel. The guidance computations of §14.B are not evidence for any of them.
+
+**Productivity (§A.31).** L-coef proved on paper for every `r ≥ 2`, with L-lit finding no prior statement that implies it, meets the gem criterion of AMENDMENT-1 §6. The classification is provisional on two counts: the paper proof has not had an independent review, and the queries that L-lit could not complete (§14.A: Reznick's memoir and the Lyubich–Vaserstein paper read only in part) stay owed. The kernel reduction `lemL_pos_of_comp_coeff_nonneg` is ELABORATING. The controls of §14.C are CONFIRMING.
+
+**Skepticism applied to the favourable outcome.** The paper result is the favourable branch, so it is held to the doubts of §14.B: Step 1 for general `r`, the exact weights of Step 3, and the machine expansion of `M`. The kernel status records only what is kernel-checked: the controls and the reduction. Lemma L remains a paper result until `lemL_pos` is proved.
+
+### F. Stop and scope
+
+**Stop reached.** The coordinator's instruction for this continuation is to stop at the Lemma L verdict. The verdict reached is: proved on paper, OPEN in the kernel. Session A3 is not entered: its condition, `lemL_pos` proved in the kernel, is not met, and the owner has not been told that A3 is reached. No kernel work toward G-row, G-pairs, G4, G5 or GT was done. Of the budget of three sessions, A1 and A2 have been used. Continuing A2 in the remaining session, the kernel steps listed in §14.D, is a decision for the owner.
+
+**Commits.** A1: `1616c53e` (11:20:16 UTC), `eaaffa37` (11:25:47 UTC), `203764fb` (11:33:12 UTC). A2: this commit.
+
+**Scope.** The results of this section are polynomial statements and a conditional reduction. They are conditional, finite-model mathematics only:
+- H0–H3 and P6 stay open.
+- No growth-in-`r` claim is made beyond the registered polynomial statements.
+- Exclusion is kept distinct from derivation.
+- No physical derivation of the Born rule is claimed.
+- Physical applicability and physical selection (#914 comment 7456448380) are not addressed.

@@ -2206,12 +2206,13 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.pairWr_four
 #print axioms OIBorn.ExpThreshold.pairWr_cross_r1
 
-/-! ## Lemma L (AMENDMENT-1): definitions and controls
+/-! ## Lemma L (AMENDMENT-1): definitions, controls and the reduction of L to L-coef
 
 `f_r(C) = 2^r (C − 1)^r − 2 T_r(C)` and, with `n = r − 1`,
 `L_r = n f_r′ (C² − 1) U_{n−1} T_n + n² f_r − (f_r″ (C² − 1) + f_r′ C) T_n²`. The statements here
 are polynomial identities and inequalities; none of them assumes or concludes anything about
-amplitudes, linear maps or normalization. Lemma L itself is not proved here. -/
+amplitudes, linear maps or normalization. `lemL_pos_of_comp_coeff_nonneg` reduces Lemma L
+(`L_r(C) > 0` for `C ≥ 1`) to the coefficient pattern L-coef; neither is proved here. -/
 
 namespace OIBorn.ExpThreshold
 
@@ -2320,6 +2321,26 @@ example : (lemLOf 2 (-lemF 2)).eval 1 = -(4 * 2 - 2) := by
 example : (lemLOf 3 (-lemF 3)).eval 1 = -(4 * 3 - 2) := by
   rw [lemLOf_neg, eval_neg, ← lemL_eq, lemL_eval_one 3 (by norm_num)]; norm_num
 
+/-- L-coef implies L: if every coefficient of `t ↦ L_r(1 + t)` is nonnegative, then
+`L_r(C) ≥ L_r(1) = 4r − 2 > 0` for `C ≥ 1`. -/
+theorem lemL_pos_of_comp_coeff_nonneg (r : ℕ) (hr : 2 ≤ r)
+    (hco : ∀ j, 0 ≤ ((lemL r).comp (X + 1)).coeff j) (c : ℝ) (hc : 1 ≤ c) :
+    0 < (lemL r).eval c := by
+  set q := (lemL r).comp (X + 1)
+  have h1 : 0 < (lemL r).eval 1 := by
+    rw [lemL_eval_one r hr]
+    have : (2 : ℝ) ≤ r := by exact_mod_cast hr
+    linarith
+  have hq : (lemL r).eval c = q.eval (c - 1) := by simp [q, eval_comp]
+  have hq1 : q.coeff 0 = (lemL r).eval 1 := by
+    rw [coeff_zero_eq_eval_zero]; simp [q, eval_comp]
+  rw [hq, eval_eq_sum_range]
+  have ht : 0 ≤ c - 1 := by linarith
+  calc 0 < q.coeff 0 * (c - 1) ^ 0 := by rw [hq1]; simpa using h1
+    _ ≤ ∑ i ∈ Finset.range (q.natDegree + 1), q.coeff i * (c - 1) ^ i := by
+      apply Finset.single_le_sum (f := fun i => q.coeff i * (c - 1) ^ i)
+        (fun i _ => mul_nonneg (hco i) (pow_nonneg ht i)) (by simp)
+
 end LemmaL
 
 end OIBorn.ExpThreshold
@@ -2333,3 +2354,4 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.lemL_three_comp
 #print axioms OIBorn.ExpThreshold.lemL_three_eval_neg_one
 #print axioms OIBorn.ExpThreshold.lemLOf_neg
+#print axioms OIBorn.ExpThreshold.lemL_pos_of_comp_coeff_nonneg
