@@ -1,6 +1,6 @@
 # BORN-W6-SYMP: result
 
-**Standing.** Execution of the unit plan `PLAN.md` in this directory, the text posted at #1059 comment 7462392963 with its preamble and footer omitted; sources at `origin/main` `2f8544bb`. Paper proofs and exact computations; no Lean. Model-written. The one independent non-author review the approval provides for has not yet been made, so every statement below is a model-written derivation or computation that no reviewer has checked. Nothing here is established (§A.46 items 1 and 7), no premise is adopted, and no manuscript, posit-ledger entry, registry or record outside this directory is changed.
+**Standing.** Execution of the unit plan `PLAN.md` in this directory, the text posted at #1059 comment 7462392963 with its preamble and footer omitted; sources at `origin/main` `2f8544bb`. Paper proofs and exact computations; no Lean. Model-written. The one independent non-author review the approval provides for (verdict REVISE, text corrections only) is summarized on #1059 with this record's results; it re-ran every script with byte-identical outputs and recomputed ℓ_t, E·F·E = E/q, the (3,2) model and a T4 case with independent code, and its fixes are applied here. A model's review is evidence of review, not independent mathematical verification (§A.46 item 8). Nothing here is established (§A.46 items 1 and 7), no premise is adopted, and no manuscript, posit-ledger entry, registry or record outside this directory is changed.
 
 **Authorization.** Owner decision recorded at #1059 comment 7462605179 (`amaybaum`, 2026-12-06T18:34:35Z) and #914 comment 7462604823 (2026-12-06T18:34:34Z), quoted: "Run the plan as posted on #1059: paper proofs and small exact checks, Lean only for a non-trivial decisive proof, on a research branch, one independent review; no merge, no premise change."
 
@@ -8,7 +8,7 @@
 
 **Hypotheses carried.**
 - **HW** (Weil-covariant identification, plan §5): used by T1 and by the controls K-pos and K-comm only.
-- **HM** (mixture consistency, DQ (ii)): used by every statement about DQ. T3 uses only its weakest instance: for each site $i$, the fully free state is the average of the single-site states free at $i$.
+- **HM** (mixture consistency, DQ (ii)): used by every statement about DQ. T3 (a)–(d) use only its weakest instance: for each site $i$, the fully free state is the average of the single-site states free at $i$. T3 (e) also uses, for each preparation $c$ and each $i\in R$, the instance writing $\rho_c$ as the average of the $\rho_{i,v}$ whose fibres partition $F_c$, so that every support lies in $S$.
 
 Neither has physical support supplied here, and neither has empirical support.
 
@@ -74,13 +74,13 @@ This is an exact model satisfying DQ (i) and (ii) with a non-commuting pair on $
 - DQ (i) holds at $t=0,\dots,P-1$;
 - $[Q_0(y),Q_1(y')]\,U^{P-1}\lvert0,0\rangle\neq0$ (`dq.out`).
 
-The preregistered rule therefore assigns `noncommuting-model`, conditional on HM, at every $(q,n)$.
+The preregistered rule therefore assigns `noncommuting-model` at $(3,2)$ (§3), $(3,3)$ and $(3,4)$, where the models are checked exactly; T5 gives the same construction at every $(q,n)$. The models satisfy HM (DQ (ii)).
 
 ### 4.2 Adversarial pass (§A.31)
 
-T5's non-commutation sits on $U^mS$ with $m+t\ge P$. There it is the readout at a time outside the window of DQ (i), which the counting laws do not constrain. The witness exhibits no structure of the counting laws. The pass therefore tests two tightenings that do not widen the hypotheses:
-- **DQ+**: DQ (i) required at every $t\ge0$;
-- commutation on $S$ alone.
+T5's non-commutation sits on $U^mS$ with $m+t\ge P$. There it is the readout at a time outside the window of DQ (i), which the counting laws do not constrain. The witness exhibits no structure of the counting laws. The pass therefore tests two variants outside the preregistered question, neither adding a hypothesis to plan §5:
+- **DQ+**: DQ (i) required at every $t\ge0$, which narrows the model class;
+- commutation on $S$ alone, which weakens the conclusion.
 
 **T3 (paper).** Let $n\ge3$. Take a model satisfying (ii), and (i) at a set of times $\mathcal T\ni0,P-1$. Then:
 - (a) For each site $i$, $S=\bigoplus_v S_{i,v}$, an orthogonal sum, where $S_{i,v}=\operatorname{supp}\rho_{i,v}$.
@@ -94,13 +94,13 @@ T5's non-commutation sits on $U^mS$ with $m+t\ge P$. There it is the readout at 
 - (b) By (i), $\operatorname{tr}(\rho_{i,v}E)\in\{0,1\}$. For a projector $E$ and a state $\rho\ge0$, this makes $E$ act as $1$ or $0$ on $\operatorname{supp}\rho$. Then use (a).
 - (c) $c_k$ and $p_l$ are both constant on fibres free at any $i\notin\{k,l\}$, which exists because $n\ge3$. By (b), both act as scalars on each $S_{i,v}$, so they commute on $S$. Readouts at one time commute because they come from one projective measurement. Each $S_{i,v}$ lies in $\bigoplus_{x\in F_{i,v}}S_x$; summing over $v$ gives $S$ on both sides, so the inclusions are equalities.
 - (d) Let $G_i(a)=\sum_{y\in a}Q_t(y)$ for $a\in(\mathbb Z/q)^n/\mathrm{Im}_i^{(t)}$. It is constant on the fibres free at $i$, because $C_t(F_{i,v})$ is a coset of $\mathrm{Im}_i^{(t)}$. By (b) and (c), $G_i(a)$ acts on $S_x$ as $[C_tx\in a]$. Since $\ell_t=0$, the map $y\mapsto(y\bmod\mathrm{Im}_i^{(t)})_i$ is injective, so $Q_t(y)=\prod_iG_i(y\bmod\mathrm{Im}_i^{(t)})$ acts on $S_x$ as $[C_tx=y]$.
-- (e) $K=\operatorname{span}_{m\ge0}U^mS$ and $[Q_s,Q_t]\,U^m=U^m[Q_{s+m},Q_{t+m}]$. Under DQ+, the counting laws and $\ell_t$ are $P$-periodic. Apply (d) at $s+m$ and $t+m$. $\square$
+- (e) By (ii), each $\rho_c$ is the average of the $\rho_{i,v}$ whose fibres partition $F_c$ ($i\in R$), so every support lies in $S$ and $K=\operatorname{span}_{m\ge0}U^mS$; and $[Q_s,Q_t]\,U^m=U^m[Q_{s+m},Q_{t+m}]$. Under DQ+, the counting laws and $\ell_t$ are $P$-periodic. Apply (d) at $s+m$ and $t+m$. $\square$
 
 T3 uses neither HW nor any relation between $U$ and $M$. The $(3,2)$ candidate shows where $n\ge3$ is used: at $n=2$ no preparation fixes $c_0$ and $p_1$ together, and its non-commuting pair is exactly that one.
 
 **T4 (paper, any $(q,n)$).** If $\ell_{t_0}\neq0$ for some $t_0$, there is a model satisfying DQ+ and (ii) with $[Q_0,Q_{t_0}]$ nonzero on $S$.
 
-*Construction.* Use the clock model of T5 with period $P$, so that $U^P=I$, and its states, so that (ii) holds. Sector $j$ is classical where $\ell_j=0$. Where $\ell_j\neq0$, take Fourier blocks on the orbits $\{z_0+mw\}$ with $c(w)\in\ell_j$, labelled $y=c(z_0)+k\delta$ with $\ell_j=\langle\delta\rangle$. The diagonal law is then $q^{-1}[\,y-C_jx\in\ell_j\,]$. A fibre free at $i$ pushes forward to the uniform law on a coset of $\mathrm{Im}_i^{(j)}\supseteq\ell_j$, which is $\ell_j$-translation invariant, so (i) holds. Choose $w$ so that $M^{-j}w$ has a nonzero $c$-part; this is possible because $C_j^{-1}(\ell_j)$ has dimension $n+1>n$. Then $Q_j$ couples points with different currents while $Q_0$ reads currents, and the two do not commute.
+*Construction.* Use the clock model of T5 with period $P$, so that $U^P=I$, and its states, so that (ii) holds. Sector $j$ is classical where $\ell_j=0$. Where $\ell_j\neq0$, fix $\delta\neq0$ in $\ell_j$ and take Fourier blocks on the orbits $\{z_0+mw\}$ with $c(w)\in\langle\delta\rangle$, labelled $y=c(z_0)+k\delta$. The diagonal law is then $q^{-1}[\,y-C_jx\in\langle\delta\rangle\,]$. A fibre free at $i$ pushes forward to the uniform law on a coset of $\mathrm{Im}_i^{(j)}\supseteq\ell_j$, which is $\ell_j$-translation invariant, so (i) holds. Choose $w$ so that $M^{-j}w$ has a nonzero $c$-part; this is possible because $C_j^{-1}(\langle\delta\rangle)$ has dimension $n+1$, while the vectors with zero $c$-part form a subspace of dimension $n$. Then $Q_j$ couples points with different currents while $Q_0$ reads currents, and the two do not commute.
 
 **Exact computation of $\ell_t$** (`dq.out`):
 
@@ -123,11 +123,11 @@ For example, $\ell_1=\langle(1,1,1)\rangle$ at $(3,3)$.
 
 **What the pass finds.**
 - (1) The preregistered `noncommuting-model` is a window artefact. In the same model class, DQ's constraint linking $U$ to the dynamics is vacuous: a clock sector makes any family of single-time measurements realizable. The commutation question is therefore static. This is the quantum counterpart of the clock device that Main §4.5 records for ledger item (xvi) (the visible marginal of a map carrying a clock, §3.4).
-- (2) Under DQ+ and HM with $n\ge3$, commutation on $K$ is decided by $\ell_t$. Classical readouts are forced when $\ell_t=0$ for all $t$, which holds at $(3,4)$ and $(5,4)$. Otherwise non-commuting models exist.
+- (2) Under DQ+ and HM with $n\ge3$, commutation on $K$ is decided by $\ell_t$. Classical readouts are forced when $\ell_t=0$ for all $t$ (T3), which holds at $(3,4)$ and $(5,4)$. Otherwise non-commuting models exist (T4).
 - (3) In those models the non-commutation lies only along $\ell_t$. That is a direction of the slice which no preparation in $\mathcal P$ resolves: every preparation's law at $t$ is $\ell_t$-invariant, so the exact classical readout reproduces the same laws. The witnesses also use a clock-dependent readout. Non-commutation there is a freedom of the model that the counting laws leave open, not an interference effect they require.
 
 **Support bound at $(3,3)$.**
-- Forced orthogonality among single-site preparations coincides with disjointness of their fibres (checked on 7140 pairs).
+- Forced orthogonality among single-site preparations coincides with disjointness of their fibres (checked on the 7140 pairs among the first 120 of the 243 single-site preparations).
 - The 81 fibres free at one site give a maximal clique, so $\dim K\ge81$.
 - Under T3 (c), each $F_{i,v}$ needs at least $q$ points $x$ with $S_x\neq0$, since $c_i$ is uniform at $t=0$. So $\dim K\ge q^{2n-1}=243$ (paper).
 
@@ -141,15 +141,15 @@ For example, $\ell_1=\langle(1,1,1)\rangle$ at $(3,3)$.
 | DQ+ (adversarial pass, not preregistered) | readouts commute on $K$ in every model | paper (T3); exact $\ell_t$ | HM, DQ+, $n\ge3$ | (3,4), (5,4) |
 | DQ+ (adversarial pass, not preregistered) | non-commuting models exist, confined to $\ell_t$ | paper (T4); exact models | HM, DQ+ | (3,3), (5,3), (3,5); paper only at (5,5) |
 
-The preregistered label `classical-only` is not assigned: DQ as posed has non-commuting models at every $(q,n)$. The DQ+ result at $L=4$ has its own scope. Within that class, conditional on HM, it removes the additive fixed-rest fragment on those two rings as a mechanism by which amplitudes act on single-time counting laws.
+The preregistered label `classical-only` is not assigned: DQ as posed has non-commuting models at every $(q,n)$. The DQ+ result at $L=4$ is outside the preregistered labels and has its own scope: conditional on HM and DQ+, every model at $(3,4)$ and $(5,4)$ has readouts at all times jointly diagonal on $K$, so its single-time laws are those of a classical distribution on the joint eigenspaces.
 
-**Lane criterion.** Not met. No outcome derives H0's power form, W6, or the Born rule from counting and dynamics. T1 and T3 are eliminations. The $(3,2)$ model and the T4 models are candidates without physical support, and the T4 non-commutation is unconstrained by the data. No outcome reaches even $q$ or non-additive $F$, or decides OI's coherent theory (plan §6, §8).
+**Lane criterion.** Not met. No outcome derives H0's power form, W6, or the Born rule from counting and dynamics. T1 (under HW) and T3 (post hoc, under HM and DQ+) are eliminations for their classes. The $(3,2)$ model and the T4 models are candidates without physical support, and the T4 non-commutation is unconstrained by the data. No outcome reaches even $q$ or non-additive $F$, or decides OI's coherent theory (plan §6, §8).
 
 ## 6. Open items
 
 - **A readout tied to the dynamics.** DQ+ with the readout tied to the dynamics, without a hidden clock, at rings with some $\ell_t\neq0$ ($L=3,5$). One candidate is $U$ acting on a fixed basis as $M$ together with a fixed $P_y$. Whether commutation is then forced is undecided. Such a tie is an additional named hypothesis, outside this unit's model class.
 - **Other rings and the torus.** For $n\ge3$, T3 and T4 reduce DQ+ to computing $\ell_t$ over $\mathbb Z/q$. Only the six rings above were computed.
-- **Review.** The independent non-author review is not yet made.
+- **Review.** One independent non-author review, verdict REVISE, text corrections only, applied; summarized on #1059.
 - **The premise risk.** Plan §10: if fixed-rest preparations are not native (Lane 1), T1's premise lapses and $\mathcal P$ changes. T3 needs only the single-site preparations and the free one.
 
 ## 7. Method notes
@@ -158,7 +158,7 @@ The preregistered label `classical-only` is not assigned: DQ as posed has non-co
 
 **Lean.** Not used. The decisive preregistered label rests on exact models. T3 is a one-page argument about supports of states and spectral projectors, and its only computational input, $\ell_t$, is exact. Formalizing projective measurements and supports in Mathlib for it would cost more than the result it protects (§A.41, §A.47 item 5).
 
-**Reproduction.** Python 3 standard library only. Run from `comp/` at this record's commit:
+**Reproduction.** Python 3.8 or later, standard library only. Run from `comp/` at this record's commit:
 - `python3 step1.py` takes about 10 s and reproduces `step1.out`;
 - `python3 dq.py` takes about 3 min and reproduces `dq.out`;
 - `python3 dqneg.py` takes about 5 s and reproduces `dqneg.out`.
