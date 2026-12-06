@@ -11,7 +11,7 @@
 
 ## ABSTRACT
 
-An observer embedded in a finite deterministic system cannot access the complete state. This paper establishes an exact finite-horizon equivalence between three descriptions of what such an observer can record: finite stochastic laws ($S$), visible marginals of finite reversible deterministic systems ($D$), and finite-dimensional unitary systems read out by projective Born-rule measurement in one fixed basis at every step, from an initial state diagonal in that basis ($Q_{\mathrm{fb}}$). Thus
+An observer embedded in a deterministic system cannot access the complete state. This paper establishes an exact finite-horizon equivalence between three descriptions of what such an observer can record: finite stochastic laws ($S$), visible marginals of finite reversible deterministic systems ($D$), and finite-dimensional unitary systems read out by projective Born-rule measurement in one fixed basis at every step, from an initial state diagonal in that basis ($Q_{\mathrm{fb}}$). Thus
 $$
 S\iff D\iff Q_{\mathrm{fb}}
 $$
