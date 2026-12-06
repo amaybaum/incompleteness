@@ -1653,10 +1653,11 @@ hypotheses: `F` is alternating for the dot product (`u ⬝ᵥ F u = 0` for every
 
 Q2 is pending until Q1's implications are understood.
 
-## 13. Proposed next bounded question: readiness beyond unrestricted configurations (R3 authorized, paper only; R1 and R2 pending)
+## 13. Proposed next bounded question: readiness beyond unrestricted configurations (R3 authorized and carried out in section 14; R1 and R2 pending)
 
 Authorization: as drafted, not authorized; this section was a proposal and no work under it had
-started. R3 was later authorized as paper only and is carried out in section 14; R1 and R2 are
+started. R3 was later authorized, for paper derivations and then a kernel stage, and is carried out in
+section 14; R1 and R2 are
 pending.
 Goal link: H-prep and OF-4 (#1794). Q1 shows that, for unrestricted initial configurations, the
 native update `waveRule d L 2 1` supplies no ready site or current slice. The question is whether
@@ -1716,7 +1717,7 @@ exist, for other updates in the admissible class?
 Order proposed: R3 first (cheapest, and it tests whether Q1's hypotheses are load-bearing in the
 native class), then R1, then R2. As drafted, none was started; R3 is carried out in section 14.
 
-## 14. R3: preparation under alternative admissible dynamics (paper only)
+## 14. R3: preparation under alternative admissible dynamics (paper derivations; kernel statements in 14.10)
 
 Authorization. Owner decision (`amaybaum`, 2026-12-06T09:40Z; #914 comment 7455288469),
 verbatim: "I approve the proposed research order R3, R1, R2. Authorize the bounded paper-only R3
