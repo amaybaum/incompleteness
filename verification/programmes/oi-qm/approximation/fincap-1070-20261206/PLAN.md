@@ -1,4 +1,4 @@
-# FINCAP-1: finite observational capacity (plan, r0)
+# FINCAP-1: finite observational capacity (plan, r1)
 
 - **Accountable Issue:** #1070 (KINF-V4). Linked: #1037 (OI-CARD, sub-unit U1), #1500 (OIQM-UNBOUNDED,
   link O2). #872 is linked from #1500 as a pointer only; it gets no target of its own here.
@@ -12,6 +12,20 @@
   work. ... Prepare short bounded research plans, using existing Lean groundwork. I authorize
   Lean-driven discovery within those scopes following independent plan acceptance." Lean work
   starts only after this plan has been independently accepted, and only within §3 and §7.
+  - **`FinCapCone.lean` (#1070).** Covered by that decision once the plan is accepted.
+  - **`FinCapOrbit.lean` (#1500 O2, #1037 U1).** Lean work on this file awaits the owner's
+    confirmation that the 10:00Z decision covers it. #1500's planning block reads "No computation,
+    Lean, manuscript edit, merge or dispatch" and "no successor round authorized; PR-U1–U3 held",
+    and the same decision preserves "all existing premise statuses, deferrals, suspensions and
+    physical sourcing requirements". This plan does not decide between those readings.
+  - **Hosting.** The plan is hosted under #1070. It is not a successor round of #1500's record,
+    and it writes nothing in #1500's record or branches.
+  - **#1037.** #1037 orders U0 (definitions, quantifiers and source freeze, paper-only) before U1,
+    and U1 requires "independent mathematical review before proposing any Lean work". This plan
+    neither executes U1 nor discharges U0. Its §3.2 reading is offered to U1 as input. The
+    independent review of this plan is the mathematical review of the §3.2 statements; whether that
+    review, with U0's items not marked complete in #1037, suffices for Lean work touching U1 is
+    part of the owner's confirmation above.
 - **Goal link (§A.47).** This plan serves the OI-QM programme (#914, #1169) on three items, and
   for each one it would decide a question:
   - for #1070, whether any finite available family can meet K1's exact cone condition
@@ -46,39 +60,46 @@ Three kinds of result are kept apart throughout:
 - **Foundational derivation:** whether V4′, or an infinite carrier, follows from OI's premises.
   This plan derives neither. It states only what each of them must supply at minimum.
 
-**A correction to the input framing (recorded, not registered).** The reassessment's candidate for
-#1500 said that finite truncations "track only to horizon O(√size)". That has the direction
+**A correction to the input framing (recorded, not registered).** The portfolio reassessment's
+candidate for #1500 (#914 comment 7455560593) said that finite truncations "track only to horizon
+O(√size)". That has the direction
 reversed. FINPREC's law `N*(K, ε) = Θ(√K)` means a piece of size `n` tracks to horizon of order
 `n²` at fixed `ε ∈ (0, 1/4)`, for badly approximable gates, and to horizon at most `n - 1` exactly.
 
-The single-gate truncation statement is also not new. If a finite set `P` is `g`-invariant, the
-restriction of `g` to `P` is a finite step-local realization, so `card_ge_succ_of_exact_to_horizon`
-and `carrier_lower_rate` apply to it word for word. It is a one-line corollary of FINPREC,
-classified CONFIRMING, and it gets no kernel statement here.
+The single-gate truncation statement is also not new. If a finite set `P` is `g`-invariant and the
+law `μ` is supported on `P`, the restriction of `g` to `P` is a finite step-local realization, so
+`card_ge_succ_of_exact_to_horizon` and `carrier_lower_rate` apply to it word for word. It is a
+one-line corollary of FINPREC, classified CONFIRMING, and it gets no kernel statement here.
 
-The question that remains open is the one T-B1 and T-B2 below register: can the exact model
-itself be a union of such pieces?
+The qualitative all-time fact is also known. A uniform limit of periodic sequences has its Bohr
+spectrum in the roots of unity, while `cos²(kθ)` carries the frequency `2θ`; Main §3.4's
+consolidation remark states the finite-carrier case. The question T-B1 and T-B2 below register is
+quantitative: how much weight must an exact or `ε`-close model place on infinite orbits, and can
+it be a union of finite invariant pieces?
 
 ## 2. Groundwork reused (at `D`)
 
 | Use | Module | Identifiers |
 | --- | --- | --- |
 | Cones | `OIBridge/EffectSpace.lean` | `maxConeOf` (:411), `maxConeOf_anti`, `maxConeOf_fullEffects`, `maxConeOf_sharpFamily` (:549), `maxConeOf_avail_eq` (:572), `sharpEff`, `sharpEff_isEffectOn`, `sharpFamily`, `axisFamily` (:811), `EffectsOn` |
+| V4 witnesses | `OIBridge/EffectSpace.lean` | `fullAut` (:227), `preservesBody_fullAut` (:230), `boundaryTransitive_fullAut` (:337), `sharpEff_sharpSeed` (:118), `sharpFamily_subset_avail` (:374), `sharpFamily_subset_seedOrbit`, `not_fullEffects_of_orbit` (:762) |
 | Cone, state | `OIBridge/CompositeDimension.lean`, `OIBridge/TransitiveBody.lean` | `maxCone` (:186), `prodState`, `prodEffVal`, `ehom_dot`; `eball` (:518) |
 | Slice identity | `OIBridge/K2Guard.lean` | `prodEffVal_prodState` (:156), `prodState_mem_maxCone` |
 | Orbit, V4′ | `OIBridge/OrbitGeneration.lean`, `OIBridge/DenseOrbit.lean`, `OIBridge/OrbitNormalization.lean` | `SeedOrbitAvailable`, `seedOrbit`, `seedOrbitAvailable_self`, `isEffectOn_seedTransport`; `maxConeOf_avail_eq_of_dense` (:243), `countable_seedOrbit_cone` (:403); `seedOrbitAvailable_tr` |
 | Existing finite-family control | `OIBridge/K1Bridge.lean` | `cone_eq_fails_axis` (:157) |
 | Effects | `OIBridge/KInfFoundations.lean`, `OIBridge/CompositeInterface.lean` | `IsEffectOn`, `fullEffects`; `unitEff` |
 | Gate benchmark | `OIBridge/StateMixingCoupling.lean` | `rot` |
-| FINPREC | `verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206/FinPrecHorizon.lean` | `gateLaw`, `gateLaw_eq_half`, `zNode`, `circ_pow`, `periodic_cos_sum` (:950), `sin_ge_of_dist`, `sin_mul_ge_of_ba`, `counter_exact`, `exact_of_not_irrational`, `exact_to_horizon_table`, `horizon_gap`, `coin_le_half` |
+| FINPREC | `verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206/FinPrecHorizon.lean` | `gateLaw` (:21), `gateLaw_eq` (:29), `gateLaw_eq_half` (:36), `benchmark_near` (:158), `forward_dense`, `zNode`, `circ_pow`, `periodic_cos_sum` (:950), `sin_ge_of_dist`, `sin_mul_ge_of_ba`, `counter_exact`, `exact_of_not_irrational`, `exact_to_horizon_table`, `horizon_gap` (:180), `coin_le_half` |
 
 `FinPrecHorizon.lean` is a record file, not a library module, so it cannot be imported.
 
-- The #1500 file copies `gateLaw` and the lemmas it needs (`gateLaw_eq`, `gateLaw_eq_half`,
-  `zNode`, `circ_pow`, `periodic_cos_sum`, `sin_ge_of_dist`, `sin_mul_ge_of_ba`) with their proofs,
-  under their FINPREC names, and each copy cites its source line.
-- Checkpoint K-COPY (§8) compares the copied statements and definitions with FINPREC's text at
-  `D`.
+- The #1500 file copies, with their proofs and under their FINPREC names, `gateLaw`, `gateLaw_eq`,
+  `gateLaw_eq_half`, and `benchmark_near` with its dependencies (`exists_pos_return`,
+  `exists_nat_step`, `step_pos`, `forward_dense`). Only if the optional T-B3 is undertaken does it
+  also copy `zNode`, `circ_pow`, `periodic_cos_sum`, `sin_ge_of_dist` and `sin_mul_ge_of_ba`. Each
+  copy cites its source line.
+- Checkpoint K-COPY (§8) checks that the copied `gateLaw`, the definition that carries the claims'
+  meaning, is textually identical to FINPREC's at `D`. Copied lemmas are re-checked by the kernel.
 - The FINPREC record is not edited.
 
 **Paper precedent.** The AOP-INTERFACE-2 record on `main`
@@ -86,7 +107,9 @@ itself be a union of such pieces?
 S2 row I-12) already argues on paper that a finite family gives a polyhedral cone different from
 the ball's. That claim is model-reviewed, and its preservation note names "a reviewed kernel
 formalization of the exact statements" as the evidence that would resolve its verification gap.
-T-A1 is that formalization for `maxConeOf`, by a different route (§4).
+T-A1 formalizes the finite-family fact of S2 row I-12 for `maxConeOf`, by a different route (§4),
+which is one ingredient of that remediation row. It does not formalize S1(c)'s equivalence. T-A1
+needs no `EffectsOn` hypothesis.
 
 ## 3. Registered statements
 
@@ -124,7 +147,8 @@ theorem seedOrbit_infinite {d : ℕ} (hd : 2 ≤ d) {G : Set ((Fin d → ℝ) �
 
 -- C-A1 (CC): at d = 1 two tests suffice, so `2 ≤ d` is load-bearing in T-A1 and T-A1core.
 theorem bit_cone_finite :
-    maxConeOf ({sharpEff ![1], sharpEff ![-1]} : Set ((Fin 1 → ℝ) →ᵃ[ℝ] ℝ)) = maxCone (eball 1)
+    maxConeOf ({sharpEff (fun _ => 1), sharpEff (fun _ => -1)} : Set ((Fin 1 → ℝ) →ᵃ[ℝ] ℝ))
+      = maxCone (eball 1)
 theorem eball_one_halfspaces :
     ∃ F : Finset ((Fin 1 → ℝ) →ᵃ[ℝ] ℝ), {x : Fin 1 → ℝ | ∀ a ∈ F, 0 ≤ a x} = eball 1
 
@@ -132,29 +156,46 @@ theorem eball_one_halfspaces :
 --   `maxConeOf_sharpFamily` (EffectSpace:549), `countable_seedOrbit_cone` (DenseOrbit:403),
 --   re-checked by `#print axioms` in this file.
 
--- C-A3 (C): T-A1 reproduces the existing finite-family fact by its own route.
-theorem axis_instance : maxConeOf axisFamily ≠ maxCone (eball 3)   -- proved from T-A1 only
+-- C-A3 (C, non-vacuity of T-A1c): the hypotheses of `avail_infinite_of_V4` hold together at
+-- every d ≥ 2, with `fullAut d`, the seed `sharpEff (axisVec _)` and `sharpUnitFamily d`
+-- (from `not_fullEffects_of_orbit`, EffectSpace:762).
+theorem v4_hyps_jointly {d : ℕ} (hd : 2 ≤ d) :
+    ∃ (G : Set ((Fin d → ℝ) ≃ᵃ[ℝ] (Fin d → ℝ))) (r : (Fin d → ℝ) →ᵃ[ℝ] ℝ)
+      (avail : Set ((Fin d → ℝ) →ᵃ[ℝ] ℝ)),
+      PreservesBody (eball d) G ∧ SharpSeed (eball d) r ∧ BoundaryTransitive (eball d) G ∧
+        SeedOrbitAvailable G r avail ∧ EffectsOn (eball d) avail
+```
 
--- T-A2 (T, secondary, d = 2): a quantified margin. A finite family of n effects accepts a
--- product vector whose first factor lies outside the disk by a fixed amount.
+The axis family instance (`maxConeOf axisFamily ≠ maxCone (eball 3)`) is a corollary of T-A1 at
+`d = 3`, since `axisFamily` is finite, and is already the second conjunct of `cone_eq_fails_axis`
+(K1Bridge:157). It cannot fail unless T-A1 does, so it is not a control and is not registered.
+
+The two V4 forms of T-A1c, `avail_infinite_of_V4` and `seedOrbit_infinite`, follow from
+`sharpFamily_subset_avail` alone, since `sharpFamily d` is infinite for `d ≥ 2`. They do not need
+T-A1 or `maxConeOf_avail_eq`, and `hE` is not used by that route.
+
+**Deferred, not registered.** A quantified margin at `d = 2` is set aside: it is classical planar
+geometry (circumscribed polygons), it concerns one slice only, and #1070's question needs only
+T-A1. Registering it needs a reviewed amendment. For reference, the deferred statements are:
+
+```lean
+-- The regular n-gon family: `sharpEff` at the unit vectors with angles 2πk/n.
+noncomputable def polyFamily (n : ℕ) : Set ((Fin 2 → ℝ) →ᵃ[ℝ] ℝ) :=
+  Set.range fun k : Fin n => sharpEff (fun i : Fin 2 =>
+    if i = 0 then Real.cos (2 * Real.pi * k / n) else Real.sin (2 * Real.pi * k / n))
+
+-- A finite family of n effects accepts a product vector whose first factor lies outside the
+-- disk by a fixed amount.
 theorem finite_avail_margin {A : Set ((Fin 2 → ℝ) →ᵃ[ℝ] ℝ)} (hA : A.Finite)
     (hE : EffectsOn (eball 2) A) :
     ∃ x : Fin 2 → ℝ, prodState x 0 ∈ maxConeOf A ∧
       1 + (Real.pi / (A.ncard + 1)) ^ 2 ≤ ∑ j, x j ^ 2
 
--- C-A4 (C, secondary): the regular n-gon family has margin at most sec²(π/n), so T-A2's
--- exponent is attained.
+-- Sharpness companion: the regular n-gon family has margin at most sec²(π/n).
 theorem polygon_margin (n : ℕ) (hn : 3 ≤ n) (x : Fin 2 → ℝ)
     (hx : prodState x 0 ∈ maxConeOf (insert (unitEff 2) (polyFamily n))) :
     ∑ j, x j ^ 2 ≤ 1 / Real.cos (Real.pi / n) ^ 2
 ```
-
-`polyFamily n` is new: it is the set of `sharpEff` at the unit vectors with angles `2πk/n`. T-A2
-and C-A4 together are what would allow the statement "the margin is of order `n⁻²`". That
-sentence is printed only if both hold.
-
-T-A2 measures the margin on one slice only: product vectors whose second factor is the centre.
-Nothing is claimed for any other metric on cones.
 
 ### 3.2 #1500 and #1037: carriers that are unions of finite pieces (`FinCapOrbit.lean`)
 
@@ -171,29 +212,32 @@ type: there is no `Fintype` or `Countable` hypothesis, and `μ` has countable su
 summable.
 
 ```lean
--- T-B1 (T, main): uniform ε-tracking of an irrational gate puts weight ≥ 1/4 - ε on infinite orbits.
+-- T-B1 (T, main): uniform ε-tracking of an irrational gate puts weight ≥ 1 - 2ε on infinite
+-- orbits. Sharp: C-B4 attains equality. Vacuous for ε ≥ 1/2.
 theorem aperiodic_mass_bound {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ)
     (hμ : ∀ c, 0 ≤ μ c) (hs : Summable μ) (hμ1 : ∑' c, μ c = 1)
     (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ}
     (h : ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε) :
-    1 / 4 - ε ≤ ∑' c, {c | ¬ FiniteOrbit g c}.indicator μ c
+    1 - 2 * ε ≤ ∑' c, {c | ¬ FiniteOrbit g c}.indicator μ c
 
--- T-B1c (T, corollary): carriers whose weight lies on finite orbits, of any cardinality, fail.
+-- T-B1c (T, corollary): carriers whose weight lies on finite orbits, of any cardinality, fail at
+-- every ε < 1/2. The threshold is sharp: the fair coin (C-B4 at m = 0) has error 1/2.
 theorem locallyFinite_no_uniform {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ)
     (hμ : ∀ c, 0 ≤ μ c) (hs : Summable μ) (hμ1 : ∑' c, μ c = 1)
     (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) (hfin : ∀ c, 0 < μ c → FiniteOrbit g c)
-    {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ} (hε : ε < 1 / 4) :
+    {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ} (hε : ε < 1 / 2) :
     ¬ ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε
 
--- T-B2 (T, corollary for #1500): no exact or uniformly ε-close (ε < 1/4) model is an increasing
--- union of finite g-invariant pieces.
+-- T-B2 (T, corollary for #1500): no exact or uniformly ε-close (ε < 1/2) model lives on a
+-- carrier covered by finite g-invariant pieces, nested or not. The hypotheses hinv and hcov are
+-- equivalent to every orbit being finite, so T-B2 is a two-line corollary of T-B1c.
 theorem no_invariant_tower {C : Type*} (g : Equiv.Perm C) (P : ℕ → Finset C)
     (hinv : ∀ n, ∀ c ∈ P n, g c ∈ P n) (hcov : ∀ c, ∃ n, c ∈ P n) (μ ξ : C → ℝ)
     (hμ : ∀ c, 0 ≤ μ c) (hs : Summable μ) (hμ1 : ∑' c, μ c = 1)
     (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ}
-    (hε : ε < 1 / 4) : ¬ ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε
+    (hε : ε < 1 / 2) : ¬ ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε
 
--- T-B3 (T, secondary): FINPREC's rate with a mass term. For badly approximable θ, if the
+-- T-B3 (T, optional): FINPREC's rate with a mass term. For badly approximable θ, if the
 -- finite-orbit points have periods ≤ L, tracking within ε to horizon K forces
 --   2c((1/4 - ε - m)(K + 1) - E) ≤ L²,   m the weight on infinite orbits,
 -- with E = 1/(2|sin θ|) + 1/(4|sin 2θ|) as in `carrier_lower_rate`.
@@ -224,9 +268,20 @@ theorem realizedLawT_fintype {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ :
     realizedLawT g μ ξ k = ∑ c, μ c * ξ ((g ^ k) c)
 theorem finiteOrbit_of_finite {C : Type*} [Finite C] (g : Equiv.Perm C) (c : C) : FiniteOrbit g c
 
--- C-B4 (C): the 1/4 threshold is consistent with the fair coin, a finite realization with
--- uniform error 1/2 (FINPREC `coin_le_half`), which T-B1c does not exclude.
-theorem coin_consistent (θ : ℝ) : ∀ k, |(1 / 2 : ℝ) - gateLaw θ k| ≤ 1 / 2
+-- C-B4 (CC, sharpness of T-B1 and of T-B1c's threshold): the counter with weight m plus a
+-- fixed point with weight 1 - m and response 1/2. Its law is valid, its uniform error is exactly
+-- (1 - m)/2, attained at k = 0, and its weight on infinite orbits is m, so T-B1 holds with
+-- equality at ε = (1 - m)/2. At m = 0 it is FINPREC's fair coin (`coin_le_half`).
+def mixPerm : Equiv.Perm (Option ℤ) := Equiv.optionCongr (Equiv.addRight (1 : ℤ))
+noncomputable def mixLaw (m : ℝ) (c : Option ℤ) : ℝ := Option.elim c (1 - m) (Pi.single 0 m)
+noncomputable def mixResp (θ : ℝ) (c : Option ℤ) : ℝ :=
+  Option.elim c (1 / 2) (fun n : ℤ => Real.cos (n * θ) ^ 2)
+theorem mixture_sharp (θ : ℝ) {m : ℝ} (hm0 : 0 ≤ m) (hm1 : m ≤ 1) :
+    (∀ c, 0 ≤ mixLaw m c) ∧ Summable (mixLaw m) ∧ ∑' c, mixLaw m c = 1 ∧
+    (∀ c, 0 ≤ mixResp θ c ∧ mixResp θ c ≤ 1) ∧
+    (∀ k, |realizedLawT mixPerm (mixLaw m) (mixResp θ) k - gateLaw θ k| ≤ (1 - m) / 2) ∧
+    |realizedLawT mixPerm (mixLaw m) (mixResp θ) 0 - gateLaw θ 0| = (1 - m) / 2 ∧
+    ∑' c, {c | ¬ FiniteOrbit mixPerm c}.indicator (mixLaw m) c = m
 ```
 
 **#1037 (U1) reading, no extra kernel statement.** Three facts are combined, each with its own
@@ -235,10 +290,10 @@ support:
 1. Every finite-horizon prefix is realized exactly by a finite carrier
    (`exact_to_horizon_table`, FINPREC, cited).
 2. Finite data at horizon `K` exclude carriers of fewer than about `√K` states, for badly
-   approximable gates at `ε < 1/4` (`carrier_lower_rate`, cited). T-B3 extends this to weight on
-   orbits of period at most `L`.
+   approximable gates at `ε < 1/4` (`carrier_lower_rate`, cited). The optional T-B3 extends this
+   to weight on orbits of period at most `L`.
 3. The all-time law excludes every carrier, of any cardinality, whose weight lies on finite orbits
-   (T-B1c).
+   (T-B1c, at every `ε < 1/2`), and requires weight at least `1 - 2ε` on infinite orbits (T-B1).
 
 Read together, the observable discriminates the weight on periodic orbits, not the number of
 carrier states. The undecidability item of #1037 is not registered here (§6).
@@ -264,29 +319,42 @@ carrier states. The undecidability item of #1037 is not registered here (§6).
 
 This route avoids the bipolar argument of AOP-INTERFACE-2 S1(c).
 
-**T-A1c.** Combine T-A1 with `maxConeOf_avail_eq`, applied to `avail` and to `seedOrbit G r`
-through `seedOrbitAvailable_self` and `isEffectOn_seedTransport`.
+**T-A1c.** `avail_infinite_of_cone_eq` is T-A1 by contraposition. The V4 forms use
+`sharpFamily_subset_avail` (for `seedOrbit G r`, through `seedOrbitAvailable_self`, that is
+`sharpFamily_subset_seedOrbit`) and the infinitude of `sharpFamily d` for `d ≥ 2`, which holds
+because `b ↦ sharpEff b` is injective on the unit sphere and the sphere is infinite.
 
-**T-A2.** The `n` nonconstant constraints `a + v·x ≥ 0` have `|v| ≤ a`. Among `n + 1` equally
-spaced directions, one direction `u` is at angle at least `π/(n + 1)` from every `-v/|v|`. Then
-`x = sec(π/(n + 1)) u` satisfies all the constraints, and `sec² = 1 + tan² ≥ 1 + (π/(n + 1))²`.
-Small `n` is handled directly.
+**C-A3.** Instantiate `not_fullEffects_of_orbit` at `0 < d`.
 
-**T-B1.** Average `a_k cos(2kθ)` over `k < N`:
+**T-B1.** This is FINPREC's argument for `horizon_gap`, with a truncation. Let `m` be the weight
+on infinite orbits and fix `δ, η > 0`.
 
-1. On each finite orbit of period `l`, `periodic_cos_sum` bounds the partial sum by
-   `l / |sin(lθ)|`, which is finite since `θ/π` is irrational. Truncate `μ` to a finite set
-   carrying all but `η` of the periodic weight, so the periodic part of the average tends to `0`.
-2. The aperiodic part is at most `m` in absolute value.
-3. The benchmark average tends to `1/4`, using `gateLaw_eq_half` and FINPREC's step 2.
-4. Tracking moves the average by at most `ε`.
+1. Truncate the periodic weight to a finite set `S` of points on finite orbits carrying all but
+   `δ` of it. The partial law `k ↦ ∑_{c ∈ S} μ c ξ((g^k) c)` is `P`-periodic, with `P` a common
+   period of the points of `S`. Write `c₀` for its value at `k₀`.
+2. Along `k₀ + P j`, `benchmark_near` (with `gateLaw_eq_half`) gives a `j` with the gate within
+   `η` of `1` and another with the gate within `η` of `0`.
+3. The aperiodic part lies in `[0, m]` and the periodic tail in `[0, δ]`. Tracking then gives
+   `c₀ + δ + m ≥ 1 - η - ε` and `c₀ ≤ η + ε`, so `m ≥ 1 - 2ε - 2η - δ`. Let `δ, η → 0`.
 
-This is the elementary form of the fact that a limit-periodic sequence has its Bohr spectrum in
-the roots of unity.
+**T-B1c.** Under `hfin` the infinite-orbit weight is `0`, so T-B1 gives `1 - 2ε ≤ 0`.
 
-**T-B2.** Each point of a finite invariant set has a finite orbit, by pigeonhole on the iterates.
+**T-B2.** Each point of a finite invariant set has a finite orbit, by pigeonhole on the iterates,
+so T-B1c applies.
 
-**T-B3.** This is `carrier_lower_rate`'s route, using `tsum` and a mass split.
+**C-B4.** The counter part contributes `m · gateLaw θ k` (as in `counter_exact`) and the fixed
+point `(1 - m)/2`, so the error is `(1 - m) |1/2 - gateLaw θ k|`, which is at most `(1 - m)/2`
+and equals it at `k = 0`. Points `some n` lie on infinite orbits and `none` is fixed.
+
+**T-B3 (optional).** This is `carrier_lower_rate`'s averaging route, using `tsum` and a mass split.
+Average `a_k cos(2kθ)` over `k ≤ K`:
+
+1. On each finite orbit of period `l ≤ L`, `periodic_cos_sum` and `sin_mul_ge_of_ba` bound the
+   partial sum by `l / |sin(lθ)| ≤ L²/(2c₀)`.
+2. The aperiodic part is at most `m(K + 1)` in absolute value.
+3. The benchmark sum is about `(K + 1)/4`, with the error term `E` of `carrier_lower_rate`, using
+   `gateLaw_eq_half`.
+4. Tracking moves the sum by at most `ε(K + 1)`.
 
 ## 5. Decision rule and productivity
 
@@ -299,32 +367,38 @@ the roots of unity.
 
 **Order of checks.** A target's verdict is printed only after its controls are PROVED.
 
-- T-A1 needs C-A1 and C-A3, with C-A2 re-checked. If C-A1 or C-A3 fails, T-A1's verdict is void
-  and execution stops.
-- T-B1 needs C-B1, C-B2, C-B3 and C-B4.
-- T-A2's rate sentence needs C-A4.
+- T-A1 and T-A1core need C-A1, with C-A2 re-checked. If C-A1 fails, their verdicts are void and
+  execution stops.
+- T-A1c needs C-A3. If C-A3 fails, T-A1c's verdict is void.
+- T-B1, T-B1c and T-B2 need C-B1, C-B2, C-B3 and C-B4. The sentence that T-B1's constant and
+  T-B1c's threshold are sharp is printed only if C-B4 is PROVED.
+
+All controls must be PROVED in the final files; K-AX (§8) checks this.
 
 **Restatement.** A statement may be reformulated only by an amendment that is independently
 reviewed before any proof of the new form. A REFUTED statement stays registered as REFUTED.
 
 **Productivity (§A.31), fixed in advance.**
 
-- **The gem test.** The plan counts as a gem iff T-B1 is PROVED over green controls. T-B1 is
-  strictly stronger than the obvious restatement of FINPREC, which covers only finite carriers and
-  only shows by example (T1e) that an infinite carrier can succeed. T-B1 bounds from below the
-  weight that any carrier must put on infinite orbits. It also constrains #1500 through T-B2: an
-  exhausting tower of finite invariant pieces is excluded. And it exposes the hidden assumption of
-  the truncation framing, namely that such towers exist for exact models.
-- **CONFIRMING in advance:**
-  - T-A1, T-A1core and T-A1c: the kernel form of a paper result on `main`, from classical
-    non-polyhedrality of the ball;
-  - T-A2 with C-A4: classical planar geometry of circumscribed polygons.
-
-  These count toward #1070 and toward AOP-INTERFACE-2's remediation, not toward the gem test.
+- **The obvious restatement.** `horizon_gap` applied to a finite invariant truncation: a carrier
+  whose law is supported on one finite invariant set fails uniform tracking at every `ε < 1/2`.
+  The qualitative all-time fact (a limit-periodic sequence has its Bohr spectrum in the roots of
+  unity; Main §3.4 for finite carriers) is known.
+- **The gem test.** T-B1 is a candidate gem only in its sharp form: PROVED over green controls,
+  with C-B4 attaining equality. It would go beyond the restatement in two respects. It applies to
+  laws spread over infinitely many finite orbits of unbounded period, which no single finite
+  invariant piece carries, and to laws with weight on infinite orbits. And it fixes the exact
+  trade-off `m ≥ 1 - 2ε` between that weight and the uniform error, with no slack. It constrains
+  #1500 through T-B2 for exact models and for models within `ε < 1/2`, and only for those.
+  Whether this is strictly stronger than the restatement or a routine extension of it is decided
+  by the independent result review, not by this plan.
+- **CONFIRMING in advance:** T-A1, T-A1core and T-A1c, the kernel form of a paper result on `main`
+  from classical non-polyhedrality of the ball. They count toward #1070 and toward
+  AOP-INTERFACE-2's remediation, not toward the gem test.
 - **Classification by review.** T-B1 and T-B3 get their output class (NEW, ELABORATING,
   CONFIRMING) from the independent result review after §9's literature check, not from this plan.
-  The standard harmonic-analysis background makes ELABORATING the likely ceiling, and the plan
-  claims no novelty.
+  Since the qualitative content is known, ELABORATING is the ceiling, and the plan claims no
+  novelty.
 
 ## 6. Scope
 
@@ -351,7 +425,7 @@ hypothesis: T-A1c shows only that whatever sources it must supply infinitely man
 - No claim that observers are limited to finite families or finite pieces.
 - No claim that an infinite carrier, or a carrier with infinite orbits, exists in OI.
 - No claim about the A1 retirement.
-- No physical approximate-K1 statement beyond the slice margin of T-A2.
+- No physical approximate-K1 statement.
 
 **Dropped.** #1037 item (c), undecidability of PPer for the visible laws of reversible local rules,
 is dropped from this plan.
@@ -379,16 +453,15 @@ and the result note states how.
 
 | Work | Cap |
 | --- | --- |
-| T-A1core with T-A1 | 2 |
-| T-B1 with T-B1c and T-B2 | 2 |
-| T-A2 with C-A4 | 1 |
-| T-B3 | 1 |
+| T-A1core with T-A1 and T-A1c | 2 |
+| T-B1 with T-B1c and T-B2 | 1 |
+| T-B3 (optional) | 1 |
 | Controls | inside their target's cap |
-| Total | 5 |
+| Total | 4 (3 without T-B3) |
 
-**Order:** C-B3, C-A1, C-A3, then T-A1core, T-A1, T-A1c, then C-B1, C-B2, C-B4, then T-B1, T-B1c,
-T-B2, then T-A2 with C-A4, then T-B3. The secondary items start only once both main targets are
-labelled.
+**Order:** C-A1, C-A3, then T-A1core, T-A1, T-A1c, then C-B3, C-B1, C-B2, C-B4, then T-B1, T-B1c,
+T-B2, then, optionally, T-B3. T-B3 starts only once both main targets are labelled. Work on
+`FinCapOrbit.lean` starts only after the owner's confirmation in the header.
 
 **Stops.**
 
@@ -405,8 +478,7 @@ labelled.
 | Statements are frozen before proof | K-REG: the two `.lean` files are first committed with every §3 statement verbatim and `sorry` bodies, before any proof; a later diff of each statement line against this plan is empty |
 | No statement is weakened during proof | K-DIFF: at the result commit, the statements in the files are compared against §3, line by line |
 | Kernel validity | K-AX: the recipe of §10 exits with status 0, and every `#print axioms` line is a subset of the three allowed axioms; `grep` finds no `sorry`, `admit` or `native_decide` |
-| Controls precede verdicts | K-ORD: the result note lists the commit at which each control was first PROVED, before the commit of its target |
-| Copied FINPREC material is faithful | K-COPY: each copied definition and statement is textually identical to its counterpart in FINPREC's file at `D`, apart from the namespace, by a diff recorded in the result note |
+| Copied FINPREC material is faithful | K-COPY: the copied `gateLaw` line is textually identical to FINPREC's at `D`, by the diff command of §10; copied lemmas are re-checked by the kernel under K-AX |
 | No other thread's file changes | K-SCOPE: `git diff --stat D..HEAD` lists only files in this directory |
 | Budget is respected | K-BUD: the result note states the sessions used per cap of §7 |
 
@@ -425,8 +497,8 @@ before classifying outputs.
   periodicity is undecidable for reversible 1D cellular automata (MFCS 2008). That is the reason
   for the drop in §6.
 - **"Approximation of disk by circumscribed polygon, Fejes Tóth".** This confirmed that polytope
-  approximation of the ball is a classical line of work. T-A2 and C-A4 are therefore classified
-  CONFIRMING in advance.
+  approximation of the ball is a classical line of work. The deferred margin statements of §3.1
+  would therefore be CONFIRMING.
 - **Corpus.** `grep` at `D` found the AOP-INTERFACE-2 paper argument and the kernel control
   `cone_eq_fails_axis`. It found no kernel statement for general finite `A`, and no statement
   about carriers with infinite orbits beyond `counter_exact`.
@@ -453,3 +525,12 @@ lake env lean ../programmes/oi-qm/approximation/fincap-1070-20261206/FinCapOrbit
 - one `#print axioms` line for every registered statement and every re-checked existing control;
 - each of those lines lists a subset of `[propext, Classical.choice, Quot.sound]`;
 - no `sorry`, `admit` or `native_decide` in either file.
+
+K-COPY, from the repository root (`D` as in the header):
+
+```sh
+diff <(git show e91285aafa24ddecfa2e4f5f12196f55fd9e5fde:verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206/FinPrecHorizon.lean | grep '^noncomputable def gateLaw ') \
+     <(grep '^noncomputable def gateLaw ' verification/programmes/oi-qm/approximation/fincap-1070-20261206/FinCapOrbit.lean)
+```
+
+**Expected:** no output and exit status 0.
