@@ -34,8 +34,7 @@ totals.
   configuration with `|T|, |R| ≤ 2` is covered, so there NC-C holds for those `|T|, |R|` for every
   medium law, with the target uniform and independent of the medium.
 - **(U) for M-prod at `8 ≤ L ≤ 16`.** The configurations not covered, `T` an adjacent pair, `R` an
-  adjacent pair, `s` one more than their gap (4 at `L = 8`, 8 at 10, 12 at 12, 16 at 14, 20 at 16,
-  for each `q ∈ {3, 5, 7}`), are not decided for M-prod; they are checked numerically only, at
+  adjacent pair, `s` one more than the distance between them (`2(L − 6)` such configurations with `T` containing site 0: 4 at `L = 8`, 8 at 10, 12 at 12, 16 at 14, 20 at 16, for each `q ∈ {3, 5, 7}`; listed in `comp/hmt_cover.out`), are not decided for M-prod; they are checked numerically only, at
   `(8, 3)` for 10 site laws (maximum `Red − D_cone = −1.000`). M-prod at `(8, 5)` and at `L ≥ 10`
   is not run, and above `L = 16` the uncovered set is not computed. NC-C for M-prod generally is
   not proved.
