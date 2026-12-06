@@ -2,7 +2,7 @@
 
 **Standing.** Execution of the unit plan `PLAN.md` in this directory, the text posted at #1059 comment 7464482920 with its header and footer omitted (the one-sentence correction at #1059 comment 7464486121 concerns the header only). Branch `research/born-graph-1059-20261206`, from the BORN-PARITY-LEAN head `2df2c34aee6e1f04f545ae79ccdafebe348515dd`, whose directories are unchanged. Not merged. Kernel proofs in Lean 4 with Mathlib and exact finite scans. Model-written. The one independent non-author review the approval provides for is pending; until it is recorded, the results below are the writer's. Nothing here is established (§A.46 items 1 and 7). No premise is adopted, and no manuscript, posit-ledger entry, registry, `OIBridge` module or record outside this directory is changed.
 
-**Authorization.** Owner decision recorded at #1059 comment 7464825332 and #914 comment 7464824990 (`amaybaum`, 2026-12-06): answer "Execute (Recommended)", option text "Run the plan as posted on a research branch, Lean-first, one independent result review, no merge, no posit change." Owner direction 5 (#914 comment 7465078572), relayed during execution, asks for the most general Lean statement within the plan's scope; §2 follows it without changing the plan's targets, controls or decision rules.
+**Authorization.** Owner decision recorded at #1059 comment 7464825332 and #914 comment 7464824990 (`amaybaum`, 2026-12-06): answer "Execute (Recommended)", option text "Run the plan as posted on a research branch, Lean-first, one independent result review, no merge, no posit change." Owner direction (#914 comment 7465078572, `amaybaum`, 2026-12-06), relayed during execution, makes Lean-driven discovery the default and prioritizes "General theorems over individual examples", "Necessary and sufficient conditions" and "Removal of unnecessary hypotheses"; §2 follows it without changing the plan's targets, controls or decision rules.
 
 **Support off `main` (§A.42 item 8).**
 - BORN-PARITY-LEAN (`born-parity-lean-1059-20261206/`, at `2df2c34ae`): `lean/Parity.lean` is imported. Used: `stepR`, `Img`, `single`, `δ`, `par`, `two_ne_zero_of_three_le`, `ones_mem_Img_of_odd`, and the model class `T3.Model` with `PVM`, `heis`, `coordEv`, `comm_S`, `mapsTo_S`, `readouts_commute` and `commute_on_orbit`. Support off `main`: this record lands only with or after it (plan §9).
@@ -37,9 +37,9 @@ SHA-256:
 
 Every file compiles with no errors, warnings or output beyond the `#print axioms` lines, each `[propext, Classical.choice, Quot.sound]`. No `sorry`, `admit`, `native_decide` or added axiom. All preregistered controls are green (§3).
 
-- **A: `bipartite-forced`.** Stated class: finite graphs with a proper 2-colouring and no universal site. On it $\ell_t=0$ at every $t$ over every commutative ring (`ell_trivial_iff`). It contains every torus $(\mathbb Z/L_1)\times(\mathbb Z/L_2)$ and $(\mathbb Z/L_1)\times(\mathbb Z/L_2)\times(\mathbb Z/L_3)$ with all sides even (`torus2_common_image_trivial`, `torus3_common_image_trivial`). The `Model` instance gives commuting readouts on $S$ and on $\bigvee_mU^mS$ (`graph_readouts_commute`, `graph_readouts_commute_K`) for every graph with a proper 2-colouring whose classes have no singleton, at least three sites and a finite coefficient ring, which covers every even torus.
+- **A: `bipartite-forced`.** Stated class: finite graphs with a proper 2-colouring and no universal site. On it $\ell_t=0$ at every $t$ over every nontrivial commutative ring (`ell_trivial_iff`; over the zero ring it holds trivially). It contains every torus $(\mathbb Z/L_1)\times(\mathbb Z/L_2)$ and $(\mathbb Z/L_1)\times(\mathbb Z/L_2)\times(\mathbb Z/L_3)$ with all sides even (`torus2_common_image_trivial`, `torus3_common_image_trivial`). The `Model` instance gives commuting readouts on $S$ and on $\bigvee_mU^mS$ (`graph_readouts_commute`, `graph_readouts_commute_K`) for every graph with a proper 2-colouring whose classes have no singleton, at least three sites and a finite coefficient ring, which covers every even torus (its hypotheses follow from `box_colouring`, `box_partner` and `box_neighbour`; the torus instantiation is not stated as a separate kernel theorem).
 - **A, converse (data, not a label).** Non-bipartite graphs with $\ell_t\neq0$ at some $t$ (`scan.out`): torus 3×3 at $q=5,7$; 3×4 at $q=5$; 5×5 at $q=7$; Petersen at $q=3,7$. With $\ell_t=0$ at every $t$: 3×3 at $q=3$; 3×4 at $q=3,7$; 5×5 at $q=3,5$; Petersen at $q=5$; the 7-cycle with chord $\{0,3\}$ at $q=3,5,7$.
-- **B: `short-window`, for T3 (c).** On every graph in which each pair $k,l$ has a site $i\notin N[l]\cup\{k\}$, the coordinate readouts $c_k$ at $t=0$ and $(Ac-p)_l$ at $t=1$ commute on $S$, and $S$ is spanned by their joint eigenspaces, with DQ (i) at $\{0,1\}$ only (`coord_comm01`, `S_le_iSup_Spt01`). The condition holds on every even torus in the scan, and follows from $\deg l+2<|V|$ (`window_cond_of_card`). It fails on C4, where B is `undecided`: no C4 model was constructed, and the step that stalls is the commutation of $c_0$ at $t=0$ with $(Ac-p)_2$ at $t=1$, which have no common off-dependent site.
+- **B: `short-window`, for T3 (c).** On every graph in which each pair $k,l$ has a site $i\notin N[l]\cup\{k\}$, the coordinate readouts $c_k$ at $t=0$ and $(Ac-p)_l$ at $t=1$ commute on $S$, and $S$ is spanned by their joint eigenspaces, with `det` at $\{0,1\}$ only, that is DQ (i) at those times through the paper link (`coord_comm01`, `S_le_iSup_Spt01`). The condition holds on every even torus in the scan, and follows from $\deg l+2<|V|$ (`window_cond_of_card`), which every even torus other than 2×2 meets. It fails on C4, the 2×2 torus of A's class, where B is `undecided`: no C4 model was constructed, and the step that stalls is the commutation of $c_0$ at $t=0$ with $(Ac-p)_2$ at $t=1$, which have no common off-dependent site.
 
 **Scope of `short-window`.** The label is T3 (c). The plan's reach sentence combines it with `bipartite-forced` to conclude commuting readouts from the window $\{0,1,s,t\}$. That needs T3 (d) from the same window, which this unit does not establish (§4, discrepancy 2). The kernel's commuting theorems read $p$ at $t=P-1$; under DQ+ that time is in the window.
 
@@ -60,15 +60,15 @@ Layer: kernel-checked formal proof throughout (`lean/GraphParity.lean`, namespac
 | `torus2_common_image_trivial`, `torus3_common_image_trivial` | Mathlib's `cycleGraph` box products with all sides even, $d=2,3$: $\ell_t=0$ at every $t$, any commutative $R$. |
 | `img_cycle`, `cycle_even_from_graph`, `cycle_ones_mem_Img_of_odd` | K-ring (§3). |
 | `star_ell_ne_zero`, `star_no_partner` | K-star (§3), for every $m$. |
-| `graph_readouts_commute`, `graph_readouts_commute_K` | The `T3.Model` instance: for a graph with a proper 2-colouring without singleton classes, $|V|\ge3$, finite commutative $R$, the module over any commutative ring, the weakest HM instance and DQ (i) at every time: readouts at any two times commute on $S$; readouts $U^{-t}P_yU^t$ commute on $\bigvee_mU^mS$. |
+| `graph_readouts_commute`, `graph_readouts_commute_K` | The `T3.Model` instance: for a graph with a proper 2-colouring without singleton classes, $|V|\ge3$, finite commutative $R$, the module over any commutative ring, the field `hm` and `det` at every time (the weakest HM instance and DQ (i) at every time through the two paper links): readouts at any two times commute on $S$; readouts $U^{-t}P_yU^t$ commute on $\bigvee_mU^mS$. |
 | `window_cond_of_card`, `coord_comm01`, `S_le_iSup_Spt01` | B (§1). |
 | `step_eq_leap` (`lean/Match.lean`) | `step G = leap (fun c => A *ᵥ c)`, by `rfl`. |
 
 **Proof of A.** Let $g\in\ell_t$ and let $C$ be a colour class. For each $v$, exactly one of $U_{t+1}e_v$, $U_te_v$ is supported on $C$ (`U_parity`), so $g|_C=\lambda_vz_v$ with $z_v$ that column. Then $g_yz_v(x)=g_xz_v(y)$ for $x,y\in C$. Restricted to rows in $C$, Cassini reads $\sum_vz_v(x)c_v(x')=\delta_{xx'}$ for coefficients $c_v$ built from $U_{t+1}$ and $U_{t+2}$. Multiplying by $g_y$ gives $g_y\delta_{xx'}=g_x\delta_{yx'}$; at $x=x'\neq y$, $g_y=0$. No division, reducedness, field, odd $q$, side length, dimension or connectivity is used.
 
-**Proof of B (c).** Each $c_k$ at $t=0$ is off-dependent at every $i\neq k$; $(Ac-p)_l$ at $t=1$ is off-dependent at every $i\notin N[l]$. So both map $S$ to $S$ and pairs commute on $S$ (`comm_S`). The decomposition expands $w\in S$ as $\sum_{y_0,y_1}P_0(y_0)P_1(y_1)w$. Each term lies in $S$ and in the joint eigenspace of the configuration with $c=y_0$, $p=Ay_0-y_1$. Unlike BORN-PARITY-LEAN's `S_le_iSup_Spt`, this uses no DQ (i) on single-site supports, only invariance and commutation.
+**Proof of B (c).** Each $c_k$ at $t=0$ is off-dependent at every $i\neq k$; $(Ac-p)_l$ at $t=1$ is off-dependent at every $i\notin N[l]$. So both map $S$ to $S$ and pairs commute on $S$ (`comm_S`). The decomposition expands $w\in S$ as $\sum_{y_0,y_1}P_0(y_0)P_1(y_1)w$. Each term lies in $S$ and in the joint eigenspace of the configuration with $c=y_0$, $p=Ay_0-y_1$. Unlike BORN-PARITY-LEAN's `S_le_iSup_Spt`, this does not expand $S$ over the single-site supports by `hm`; it uses `det` only through invariance (`mapsTo_S`) and commutation (`comm_S`).
 
-**Where Lean is not used.** A characterization for non-bipartite graphs: $\ell_t$ depends on $q$ and on side lengths there (§1), with no uniform statement in the data to formalize.
+**Where Lean is not used.** A characterization for non-bipartite graphs: in the scanned cases $\ell_t$ depends on $q$ and on side lengths (§1), with no uniform statement in the data to formalize.
 
 ## 3. Controls
 
@@ -78,13 +78,13 @@ All green; preregistered before the verdicts (plan §6).
 |-|-|-|
 | K-ring | kernel: on `cycleGraph (n+3)` the update is `stepR` and the images are `BornParity.Img` (`img_cycle`); the graph theorem gives the even-ring theorem (`cycle_even_from_graph`). Scan: cycles $L=3..10$, $q=3,5,7$: $\ell_t=0$ for all $t$ iff $L$ even | green |
 | K-odd | kernel: on the cycle $2m+3$ the all-ones vector lies in every graph image at $t=m+1$ (`cycle_ones_mem_Img_of_odd`). Scan: $L=3,5,7,9,11$, $q=3,5,7$ | green |
-| K-pair | scan: on $C_4,\dots,C_{10}$, $q=3,5,7$, sites $0,2$ share a nonzero image at 8 to 24 times per period, sites $0,1$ at none | green |
+| K-pair | scan: on $C_4,C_6,C_8,C_{10}$, $q=3,5,7$, sites $0,2$ share a nonzero image at 8 to 24 times per period, sites $0,1$ at none | green |
 | K-star | kernel: $\ell_1\ni e_{\rm centre}$ on $K_{1,m}$ for every $m$ (`star_ell_ne_zero`); the centre has no colour partner, so the hypotheses of `common_image_trivial` and `graph_readouts_commute` exclude every star (`star_no_partner`); `ell_trivial_iff` excludes graphs with a universal site, stars among them. Scan: $m\le5$, $q=3,5,7$ | green |
 | Specialization (plan §4) | the graph theorems give the ring theorems on the cycle (K-ring, K-odd); no contradiction with BORN-W6-SYMP's exact outputs or BORN-PARITY-LEAN's theorems | green |
 
 The scan code is new and shares no code with earlier records.
 
-**Pressure test (§A.31).** `ell_trivial_iff` is stronger than the plan's conjecture, so it was tested exhaustively against exact computation: every 2-colourable graph on 2 to 5 sites, isolated sites included, at $q=3,5$: 852 cases agree, none disagrees. K-pair stays green: the theorem needs the images of all sites; two sites of one colour class do not suffice.
+**Pressure test (§A.31).** `ell_trivial_iff` is stronger than the plan's conjecture, so it was tested exhaustively against exact computation: every labelled 2-colourable graph on 2 to 5 sites (426 graphs), isolated sites included, at $q=3,5$: 852 cases agree, none disagrees. K-pair stays green: the theorem needs the images of all sites; two sites of one colour class do not suffice.
 
 ## 4. First cheap check, data, and discrepancies
 
@@ -102,7 +102,7 @@ The scan code is new and shares no code with earlier records.
 ## 5. Hidden assumption (§A.31)
 
 - **NEW (assumption-watch marker).** A readout window suffices for T3 only if its single-time events, off-dependent at a site $i$, pin the whole fibre free at $i$. Readouts at $t=0,1$ pin $c$ off $i$ and $p$ off $N[i]$ only. So the coordinate part of T3 holds from that window (B), while the step from DQ (i) to the action of a readout at a later time does not by that route. "Short window" in the plan conflated the two parts of T3.
-- **POSITIVE.** The even-ring result is a parity effect, not a one-dimensional one: what forces $\ell_t=0$ is a proper 2-colouring with no universal site, through Cassini's identity, over any commutative ring and for any time, size, dimension or connectivity. The nearest-neighbour cubic lattice with periodic even sides is in the class; with odd sides it is not bipartite, and $\ell_t$ then depends on $q$.
+- **POSITIVE.** The even-ring result is a parity effect, not a one-dimensional one: a proper 2-colouring with no universal site suffices for $\ell_t=0$, and among 2-colourable graphs is necessary, through Cassini's identity, over any commutative ring and for any time, size, dimension or connectivity. The nearest-neighbour cubic lattice with periodic even sides is in the class; with an odd side it is not bipartite, and in the scanned cases (3×3, 3×4, 5×5) whether $\ell_t\neq0$ depends on $q$.
 
 ## 6. Lane criterion and open items
 
@@ -117,7 +117,7 @@ Open:
 
 ## 7. Recipe
 
-From the repository root at this record's commit, with the toolchain `leanprover/lean4:v4.33.0` and the Mathlib packages of `verification/lean-mathlib` already built. No `lake` command is run. `OUT` is any empty directory.
+From the repository root at this record's commit, with the toolchain `leanprover/lean4:v4.33.0` and the Mathlib packages of `verification/lean-mathlib` already built. No `lake` command is run. `OUT` is any empty directory, given as an absolute path; `lean` is the v4.33.0 binary itself (for example `$(elan which lean)` run in `verification/lean-mathlib`), since the later steps run outside that directory.
 
 ```sh
 cd verification/lean-mathlib
