@@ -353,3 +353,81 @@ In either case a glider says nothing about failure on a set of positive Haar mea
 The counts of the outcomes "trigger", "periodic" and "none within 300" are reported as computed. Any record-free depth reached is reported as a finite stage only.
 
 **Result of the registered run** (`calc/glider_search.py`, independent checker `calc/glider_check.py`, output `calc/glider_search_out.txt`; finite computation). All four controls and the checker's control passed. All 20000 seeds ran within the cap. Every seed had outcome "trigger" within 300 ticks; there were no "periodic", no candidate and no "none" outcomes. The largest record-free depth reached was ticks 0 … −18; this is a finite stage only. Verdict under the frozen rule: **not found**. This gives no conclusion and is not evidence for a positive answer. `SublatticePastTwoSided maj (fun j => ∀ i, Even (j i))` remains open.
+
+### 8.5 Status of B2: parked (coordinator decision after the registered search)
+
+`SublatticePastTwoSided maj (fun j => ∀ i, Even (j i))` is **open**. The evidence covers finite depth only:
+- depth ≤ 12 by exact computation (B12);
+- a record-free depth of 18 in the registered search, which is a finite stage only;
+- no glider among the 20000 registered seeds.
+
+The remaining step is one of two:
+- a witness family of unbounded depth, whose past support is not periodic (§8.2, bounded-support obstruction);
+- a positive window argument, which must handle arbitrary comparator pairs.
+
+Any further search needs a new registration.
+
+## 9. Proposed next questions (not authorized)
+
+These follow the owner's direction: test whether the principal theorem's hypotheses are necessary, and generalize beyond A5. Nothing here is started.
+
+### Q1. Can H-FREE be weakened to integrality, and is finiteness needed?
+
+**Hypothesis tested.** H-FREE (`Module.Free`, `Module.Finite`; the [W] freeness instance) in `mem_of_symm_invariant` and `principal_oneSided`.
+
+**Paper sketch [W].**
+- If M is finitely generated over the commutative ring R, Cayley–Hamilton for finitely generated modules gives a monic q with q(φ) = 0. Write q(φ) = φⁿ + a_{n−1}φ^{n−1} + … + a₀ = 0 and multiply by φ^{−(n−1)}. This gives φ = −a_{n−1} − a_{n−2}φ⁻¹ − … − a₀φ^{−(n−1)}, so φ ∈ R[φ⁻¹].
+- Hence every R-submodule closed under φ⁻¹ is closed under φ. The argument needs neither freeness nor a unit determinant.
+- Without finite generation the statement fails. Take R a field, M = R[t^{±1}] and φ = multiplication by t. Then G = span{t^k : k ≤ 0} is closed under φ⁻¹ and not under φ. This is the single-site infinite past in label form.
+
+**Positive answer** (`Module.Finite` alone suffices, kernel-checked). The factor conclusion of the headline then holds for every reversible additive cellular automaton whose label module is finitely generated over 𝔽_q[Λ′]. This covers any finite field alphabet, any number of time layers, any finite range and any dimension, with no freeness instance to supply. The [W] freeness step drops out of the model reading, and H-LIN reduces to a finite-generation check.
+
+**Negative answer** (the weakening fails). Freeness, or the unit determinant, carries content beyond integrality, and the kernel would show where.
+
+The counterexample half shows that finite generation, i.e. cocompact equivariance, cannot be dropped.
+
+**Productivity test (fixed in advance).** It is a gem iff both hold:
+- the kernel proves `principal_oneSided` with `[Module.Free R M]` removed (only `[Module.Finite R M]` kept);
+- the kernel proves the counterexample showing that `Module.Finite` cannot be dropped.
+
+Otherwise it is a non-gem. If only the weakening is proved, it is ELABORATING.
+
+**Cheapest decisive first step.** A kernel lemma `mem_of_symm_invariant'` under `[Module.Finite R M]`, from Mathlib's Cayley–Hamilton for finitely generated modules (`LinearMap.exists_monic_and_aeval_eq_zero`), and the t-shift counterexample.
+
+**Budget.** About two hours of Lean, in a new file. No computation.
+
+**Limit.** It stays within additive rules (A5-type linearity). It removes the freeness posit, not A5.
+
+### Q2. Is H-RB ever satisfiable on a finite carrier?
+
+**Hypothesis tested.** H-RB, against B1's finite-volume reduction, which left b ⊥ ker L open.
+
+**Paper sketch [W].**
+- Let the rule fix a translation-invariant configuration x₀, for example the all-zero configuration. Every additive rule does, and so does majority.
+- Then 1_{x₀} is invariant under U and all translations, so L 1_{x₀} = (1 + 1 − ⅓·6) 1_{x₀} = 0.
+- If b(x₀) ≠ 0, b has a component in ker L. By the finite-dimensional two-direction statement (plan §4), RB(C) then fails for every C. This includes the A5 binary cubic rule on every finite torus.
+- For a factor record algebra 𝒜 with b ∈ 𝓡, as in B1: the conditional expectation commutes with U and the translations, so Z = E[1_{x₀} | 𝒜] lies in ker L ∩ 𝓡. Also ⟨b, Z⟩ = ⟨b, 1_{x₀}⟩ = ±2^{−2|T|} ≠ 0, where |T| is the number of torus sites and the carrier holds two ticks.
+- This is an exact record-correlated escape with δ_O = δ = 0. Its correlation is c = ⟨b,Z⟩/‖Z‖ ≥ 2^{−|T|}.
+
+So on finite carriers the one-sided route escapes exactly for every such rule, with correlation exponentially small in volume. The content of H-RB is then entirely its uniformity in volume. A grep of the corpus found no statement of this; the §A.19 search is not complete.
+
+**Positive answer** (RB satisfiable on some finite carrier, against the sketch). This would refute the sketch.
+
+**Negative answer** (as sketched). H-RB is unsatisfiable on every finite carrier with an invariant configuration and b(x₀) ≠ 0. B1's open remainder is then decided, negatively, for all such rules. The principal bound applies only in infinite volume. An observer-level statement that uses the bound at finite volume would need a volume-dependent replacement.
+
+**Productivity test (fixed in advance).** It is a gem iff the kernel proves both of the following on a finite carrier, for any bijection with a fixed point x₀ commuting with the translations and any b with b(x₀) ≠ 0:
+- RB(C) fails for every C;
+- an exact escape exists in every factor record algebra containing b.
+
+A fact strictly stronger than the plan's finite-dimensional equivalence would then be shown, and it constrains B1's remainder. Otherwise it is a non-gem.
+
+**Cheapest decisive first step.** A kernel lemma on a finite type X:
+- a bijection F, translations as a group action commuting with F, and a common fixed point x₀;
+- L = F + F⁻¹ − ⅓ Σ T as operators on functions X → ℝ with counting measure;
+- conclusion: L 1_{x₀} = 0, and ¬RB(C) for b with b(x₀) ≠ 0.
+
+The record-algebra half follows by conditional expectation on a finite σ-algebra.
+
+**Budget.** Two to three hours of Lean. No computation.
+
+**Limit.** It decides finite volume only. Volume-uniform RB beyond A5 stays open, and no 3D torus beyond (ℤ/2)³ is small enough for exact computation of the zero-defect correlation.
