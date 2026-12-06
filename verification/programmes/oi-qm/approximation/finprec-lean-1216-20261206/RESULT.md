@@ -7,8 +7,9 @@
   its statements and controls are proved, verbatim, at `d3323433`. T2c-rate is registered by
   `AMENDMENT-2.md` (accepted with nits; nits applied at `3d8f1b65`); its statements are proved,
   verbatim, at `20277f80`. Sequences of gates are registered by `AMENDMENT-3.md`, independently
-  reviewed and frozen at `f2e9c4fce4bbdb09d7c7e4f706bb28048c2313cb` (§8); its kernel-feasible
-  statements are proved, verbatim, after that freeze.
+  reviewed (ACCEPT WITH NITS on re-review of `f2e9c4fc`, recorded on #1798, comment 7454669517)
+  and frozen at `f2e9c4fce4bbdb09d7c7e4f706bb28048c2313cb` (§8); its kernel-feasible statements
+  are proved, verbatim, after that freeze.
 - **Kernel file:** `FinPrecHorizon.lean` in this directory. Imports: `OIBridge.DiscreteCompletion`,
   `Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber`,
   `Mathlib.NumberTheory.DiophantineApproximation.Basic`.
@@ -307,8 +308,7 @@ reviewed AMENDMENT-3 at `f2e9c4fce4bbdb09d7c7e4f706bb28048c2313cb`. Preserve the
 statements, productivity criteria, resource limits and decision rules. Prioritize discovering
 whether the algebraic structure of a gate set determines minimum carrier growth beyond the
 single-gate case. Respect the distinction between the kernel-authorized work and the bounded
-paper-only investigation of the dense pair." The decision was relayed to this thread while
-automated GitHub writes were stopped; it is not yet recorded on GitHub.
+paper-only investigation of the dense pair." The decision is recorded on #914, comment 7455080431.
 
 ### 8.2 Labels
 
@@ -366,13 +366,13 @@ the approach of C15 (comparing powers along large `K`) is the one that review sk
 The paper session found no route to S or W that could be registered. By `AMENDMENT-3.md` §4 both
 stay OPEN, with these gaps.
 
-- **The correlation method yields only `√K` (paper observation).** The lower bounds of §6.3 and
-  §8.2 correlate the realized law with a test sequence along a word family in which one exponent
-  varies. Along any
-  such family the realized sequence is periodic in that exponent, with a period at most `n` that
-  depends on the carrier state. Words with several varying exponents (`R^{k₂} P^{k₁} R^{k₀}`) give a
-  sum over each exponent bounded by `n²/c` separately, so the total bound is again `n² ≳ K`. A
-  faster rate needs a different mechanism.
+- **The correlation method, along the word families tried, yields only `√K` (paper
+  observation).** The lower bounds of §6.3 and §8.3 correlate the realized law with a test sequence
+  along a word family in which one exponent varies. Along any such family the realized sequence is
+  periodic in that exponent, with a period at most `n` that depends on the carrier state. Words
+  with several varying exponents (`R^{k₂} P^{k₁} R^{k₀}`) give a sum over each exponent bounded by
+  `n²/c` separately, so the total bound is again `n² ≳ K`. Along these families a faster rate needs
+  a different mechanism.
 - **Geometric carriers (heuristic, not established).** For a carrier whose states are points of
   the Bloch sphere and whose bijections approximate the two rotations within `δ`, a set that is
   nearly invariant under both generators is nearly invariant under all short words. If the
@@ -381,12 +381,19 @@ stay OPEN, with these gaps.
   would suggest `N` of order `K²/ε²` for such carriers. A spectral gap is known for algebraic
   entries, not for the transcendental entries of this pair, and nothing here bounds carriers that
   are not geometric. This is not a lower bound for the class of `AMENDMENT-3.md` §1.
-- **Where W would need structure.** The single-gate and dihedral constructions reach `√K` because a
-  finite group acts exactly and only the angle is approximated, with per-step error of order
-  `N^{-2}`. No finite group approximates a dense pair in this way, so W would need a carrier that
-  is not built on an exact finite group action.
+- **Where W would need structure (paper observation).** The single-gate and dihedral
+  constructions reach `√K` because a finite subgroup of the rotation group (cyclic or dihedral)
+  acts exactly and only the angle is approximated, with per-step error of order `N^{-2}`. The finite
+  subgroups of the rotation group are cyclic, dihedral or one of the three polyhedral groups, and
+  none contains elements arbitrarily close to both gates of `densePair (π√2) (π√2)`, so W cannot be
+  reached by this route. Every carrier's bijections do generate a finite permutation group acting
+  exactly, and finite quotients of the free group act exactly on all words of length at most `K`
+  (the tree bound of `AMENDMENT-3.md` §4); a W construction would have to come from such an action
+  that is not built on a finite subgroup of the rotation group.
 - **Status of S and W.** Mutually exclusive (C15) but not exhaustive. W, if proved, gives
-  single-gate scaling only up to factors below every power, not necessarily `Θ(√K)`. No further
+  single-gate scaling only up to factors below every power, not necessarily `Θ(√K)`, with the paper
+  lower bound of `AMENDMENT-3.md` §4; that matching lower bound of order `√K` for the dense pair is
+  paper only, and no kernel statement covers it. No further
   amendment is drafted.
 
 ### 8.5 Verdicts and productivity
@@ -405,7 +412,13 @@ Generated by the rules frozen in `AMENDMENT-3.md`:
 - **Productivity (`AMENDMENT-3.md` §5).** The investigation is a gem iff S or W, as committed, is
   PROVED in the kernel. Neither is, so the multi-gate extension is not a gem. The solvable-pair
   survival is the counterexample the owner named as a valuable outcome, recorded as such; it is not
-  the gem. Output classes are assigned by the independent result review.
+  the gem.
+
+An independent non-author result review of `01bb5d21` gave ACCEPT WITH NITS (PR #1799, comment
+7455133499). Its output classes: C12–C15 and the schedule results (`word_rep`,
+`schedule_unbounded`, `schedule_lower_rate`, `words_unbounded`) CONFIRMING; the solvable-pair
+`Θ(√K)` (`flipPair_lower`, `flipPair_tracks`) ELABORATING; the dense-pair session of §8.4
+BORDERLINE. Nothing is NEW; overall, the extension is not a gem.
 
 Every conclusion is conditional on the carrier model of §1 with one fixed bijection per
 gate, and is a mathematical result about that model; physical applicability and foundational

@@ -8,7 +8,7 @@ import Mathlib.NumberTheory.DiophantineApproximation.Basic
 The benchmark is the kernel's rotation `rot θ`: prepare `|0⟩`, apply the gate `k` times, read in
 the fixed basis. A finite step-local realization is a finite carrier with one bijection for the
 gate, applied once per gate step, an initial weight and a response. The statements are those
-registered in this directory's `PLAN.md`.
+registered in this directory's `PLAN.md` and its amendments.
 -/
 
 namespace OIBridge.FinPrecHorizon
