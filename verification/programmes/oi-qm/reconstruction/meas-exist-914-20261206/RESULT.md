@@ -232,19 +232,29 @@ Python 3.13 with numpy 2.x. From this directory's `comp/`:
 
 ## 11. Recheck under the owner's reading of a prepared recording mechanism
 
-**Decision.** #914 comment 7464995693 (`amaybaum`, 2026-12-06), answer "Admit with copy condition
-(Recommended)": "A blank holder supplied by the arranged configuration counts as a prepared
-recording mechanism; condition (i) is replaced by a copy condition (the rest of the configuration
-still determines the recorded value). Items 6 and 12 are rechecked under it; no status changes
-without your decision."
+**Decision.** #914 comment 7464995693 (`amaybaum`, 2026-12-06T21:09:38Z). Question: "MEAS-EXIST
+(results on #914): your criterion admits 'a prepared recording mechanism', but the approved plan's
+condition (b) required the recording holder to be unconstrained at time 0 and prepared by the
+update (Q-CON's condition (i)). That rejects a holder the arranged configuration supplies blank,
+which is close to the formation question you set aside. Dropping (i) outright would also let plain
+wires count as measurements. Under your criterion, does a holder supplied blank by the arranged
+configuration count as a prepared recording mechanism, with a copy (non-destructive) condition in
+place of (i) to exclude pure transfers? This decides items 6 and 12 (NATIVE-INT-SRC-2: β_c, and η
+with c = 0), which then pass every other computed condition. Items 4, 5 and 25 still fail, because
+the request is moved, not copied." Answer: "Admit with copy condition (Recommended)", whose option
+text reads: "A blank holder supplied by the arranged configuration counts as a prepared recording
+mechanism; condition (i) is replaced by a copy condition (the rest of the configuration still
+determines the recorded value). Items 6 and 12 are rechecked under it; no status changes without
+your decision."
 
-**Scope.** The condition evaluated here is a copy-based sufficient condition for measurement. By
-the owner's scope note (#914 comment 7465023033, `amaybaum`, 2026-12-06), copying is sufficient for
-measurement but not necessary, destructive measurements are legitimate, and repeated measurement
-and reusable apparatus are not required. The broader measurement-existence question (an
-identifiable record that persists until an accessible readback, with no requirement that the
-target survive) is not evaluated in this section and is left for a separately approved follow-on.
-A failure below is a failure of the copy-based condition only.
+**Scope.** The condition evaluated here is a copy-based sufficient condition for measurement. Owner
+direction, #914 comment 7465023033 (`amaybaum`, 2026-12-06T21:11:30Z): "Copying should be
+sufficient for measurement, but not necessary. Destructive measurements are also legitimate
+measurements." and "Keep the existing copy-based results intact, but distinguish them from the
+broader measurement-existence question." The broader question (an identifiable record that
+persists until an accessible readback, with no requirement that the target survive) is not
+evaluated in this section and is left for a separately approved follow-on. A failure below is a
+failure of the copy-based condition only.
 
 **Formalization (b'),** fixed in the header of `comp/meas_copy.py` before the run. For holder
 coordinates R, target coordinates T, statistic f, record time s and, where the item's named use is
@@ -302,6 +312,9 @@ s = 2.
 with literal enumeration up to 200000 elements; full enumeration of the binary-ring supports). A
 pass holds for that arrangement, rule and size only, under the copy-based sufficient condition; it
 does not establish formation, typicality, Born statistics or quantum coverage.
+Lean was not used (owner direction 5, #914 comment 7465078572, `amaybaum`, 2026-12-06T21:15:17Z,
+makes Lean-driven discovery the default where mathematically appropriate): this section re-evaluates
+fixed finite arrangements under a changed criterion and states no general theorem.
 
 **Status.** No recorded status changes with this section; any change to items 6 and 12, or to
 another item, is made only by the owner's decision on it.
