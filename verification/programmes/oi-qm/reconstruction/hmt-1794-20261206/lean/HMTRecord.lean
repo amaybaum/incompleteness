@@ -23,8 +23,8 @@ Laws are finite, sum-form functions `p : α → ℝ`; `entropy` and `marg` are t
 * `red_le_mutInf`: the redundant information is at most `I(R; T)` for any readouts.
 
 No premise is adopted or changed. Read about the substratum, the results are conditional on ledger
-items (viii) and (xiii); the hypothesis of `nc_c_balanced` is not a property of every bijection
-(see the record's section 4).
+items (viii), (x), (xi) and (xiii); the hypothesis of `nc_c_balanced` is not a property of every
+bijection (see the record's section 4).
 -/
 
 namespace HMT

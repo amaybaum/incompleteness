@@ -39,6 +39,12 @@ def g0():
         full = all(h.evolve(e, q * L, L, q) == e for e in basis)
         half = all(h.evolve(e, q * L // 2, L, q) == h.shift(e, L // 2, L) for e in basis)
         check(f"G0 (L={L}, q={q}) step = recurrence, M^(qL) = 1, M^(qL/2) = half-turn", ok and full and half)
+    # M^(qL) = 1 at every decided (L, q) and every size the coverage classification uses,
+    # so that 1 <= s <= qL runs over a full period of the rule
+    for L in range(2, 17, 2):
+        for q in (3, 5, 7):
+            basis = [h.unit(L, i, s) for i in range(L) for s in (0, 1)]
+            check(f"G0 (L={L}, q={q}) M^(qL) = 1", all(h.evolve(e, q * L, L, q) == e for e in basis))
 
 
 # ---------------- SUB: invariant submodules ----------------

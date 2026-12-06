@@ -4,45 +4,50 @@ Plan: `PLAN.md` in this directory, as posted on #1794 (comment 7463409750). Exec
 owner (`amaybaum`, 2026-12-06; #914 comment 7463427755, #1794 comment 7463428408): "Run HMT as posted
 on #1794: exact rank computations with the controls, Lean for NC-C if its paper proof closes, on a
 research branch, one independent review; no merge, no premise change." Narrowed during execution by
-owner decision (`amaybaum`, 2026-12-06, recorded on #914 and #1794): "HMT is narrowed to the cone
-bound. Keep running, but report only NC-C, as a limit on embedded observers. Drop the
-readiness-formation framing: no verdict on whether readiness forms from the dynamics."
+owner decision (`amaybaum`, 2026-12-06T19:49Z; #914 comment 7463729203, #1794 comment 7463729615):
+"Keep HMT running, but report only NC-C as a limit on embedded observers. Drop the
+readiness-formation framing; Q-CON case (B) is re-judged under existence in MEAS-EXIST."
 
-Status: research record on a branch, not reviewed. No premise is adopted or changed; the posit ledger
-is untouched. Information is in units of `log q`.
+Status: research record on a branch; one independent non-author review returned REVISE (minor),
+and its fixes are applied. No premise is adopted or changed; the posit ledger is untouched.
+Information is in units of `log q`.
 
 ## 1. Verdict
 
-All 56 controls pass (`comp/hmt_controls.out`), the M-prod numerical controls pass
+All 80 controls pass (`comp/hmt_controls.out`), the M-prod numerical controls pass
 (`comp/hmt_prod_8_3.out`), and the coverage check's cone-locality control passes at every size
 (`comp/hmt_cover.out`). The verdict lines below are read from those outputs and from the enumeration
 totals.
 
 - **(N) for M-lin at each decided `(L, q)`.** NC-C, `Red_s(R) ≤ D_cone(R, s)`, holds for every
   translation-invariant subgroup medium `K₀`, every target `T` and holder `R` with `|T|, |R| ≤ 2`, and
-  every `s`, at `(L, q) ∈ {(2,3), (2,5), (4,3), (4,5), (6,3), (6,5), (8,3), (8,5)}`. Violations
-  found: 0 of 216, 640, 62 208, 983 040, 4 678 560, 67 737 600 and 167 215 104 cases at the first
-  seven sizes (exhaustive exact rank enumeration); at `(8, 5)`, 0 of 6 422 528 cases at the
+  every `s` (`1 ≤ s ≤ qL`, with `M^{qL} = 1` by control G0), at
+  `(L, q) ∈ {(2,3), (2,5), (4,3), (4,5), (6,3), (6,5), (8,3), (8,5)}`. Violations found: 0 of
+  216, 640, 62 208, 983 040, 4 678 560, 67 737 600 and 167 215 104 cases at the first seven sizes
+  (exhaustive exact rank enumeration); at `(8, 5)`, 0 of 6 422 528 cases at the
   configurations not covered by the kernel theorems, the remaining configurations being covered by
   them (section 2).
 - **NC-C for every medium law at covered configurations.** For the selected rule, at every
   `(T, R, s)` with `|T|, |R| ≤ 2` that the coverage check classifies as saturated or balanced, NC-C
   holds for every law of the medium, M-prod included and translation invariance not required
   (kernel theorems applied to an exact rank classification). At `L ≤ 6`, `q ∈ {3, 5, 7}`, every
-  configuration is covered, so there NC-C holds for every medium law.
-- **(U) for M-prod at `L ≥ 8`.** The configurations not covered, `T` an adjacent pair, `R` an
+  configuration with `|T|, |R| ≤ 2` is covered, so there NC-C holds for those `|T|, |R|` for every
+  medium law, with the target uniform and independent of the medium.
+- **(U) for M-prod at `8 ≤ L ≤ 16`.** The configurations not covered, `T` an adjacent pair, `R` an
   adjacent pair, `s` one more than their gap (4 at `L = 8`, 8 at 10, 12 at 12, 16 at 14, 20 at 16,
-  for each `q ∈ {3, 5, 7}`), are decided for M-prod only numerically, at `(8, 3)` for 10 site laws
-  (maximum `Red − D_cone = −1.000`). M-prod at `(8, 5)` and at `L ≥ 10` is not run. NC-C for M-prod
-  generally is not proved.
+  for each `q ∈ {3, 5, 7}`), are not decided for M-prod; they are checked numerically only, at
+  `(8, 3)` for 10 site laws (maximum `Red − D_cone = −1.000`). M-prod at `(8, 5)` and at `L ≥ 10`
+  is not run, and above `L = 16` the uncovered set is not computed. NC-C for M-prod generally is
+  not proved.
 
 Decided `(L, q, |T|, |R|)`: M-lin, `L ∈ {2, 4, 6, 8}`, `q ∈ {3, 5}`, `|T|, |R| ≤ 2`; every medium
 law, `L ∈ {2, 4, 6}`, `q ∈ {3, 5, 7}`, `|T|, |R| ≤ 2`.
 
 Scope (from the plan's decision rule): under the additive selected rule on the ring, a medium of the
 decided classes and sizes gives an embedded target no redundant record beyond the departure the
-medium carries in the holder's backward cone. This limits what an embedded observer region can hold
-about a target redundantly; it does not exclude nonlinear rules (the rounded rule of SM §4.2),
+medium carries in the holder's backward cone. For a target uniform and independent of the medium,
+with `|T|, |R| ≤ 2`, this limits what an embedded observer region can hold about a target
+redundantly; it does not exclude nonlinear rules (the rounded rule of SM §4.2),
 correlated targets, infinite carriers or conditioning.
 
 ## 2. Statements and their layers
@@ -71,7 +76,7 @@ H-HMT, which is not adopted.
 
 | Control | Result |
 |---|---|
-| G0: simulator against the recurrence; `M^{qL} = 1`; `M^{qL/2}` is the half-turn, at (4,3), (6,3), (6,5), (8,3) | pass |
+| G0: simulator against the recurrence; `M^{qL} = 1`; `M^{qL/2}` is the half-turn, at (4,3), (6,3), (6,5), (8,3); `M^{qL} = 1` at every even `L ≤ 16`, `q ∈ {3, 5, 7}` | pass |
 | SUB-a: submodules distinct and invariant, semisimple counts `Q + 3`, at all enumerated sizes | pass |
 | SUB-b: brute force over all subspaces of each component of dimension at most 6, at (4,3), (4,5), (6,3), (8,3) | pass |
 | RED, RED-n: rank formulas equal exact support counting, invariant and non-invariant media | pass |
@@ -108,6 +113,11 @@ What the formalization exposed:
   readout is arbitrary. At the uncovered configurations that single-record bound fails (uniform
   medium: `I(R;T) = 1 > D_cone = 0`), so NC-C there depends on the subtraction of `H(T)` against
   the rest's information, and a proof for those configurations needs a different argument.
+- `nc_c_balanced` is the monotonicity of departure under a balanced map (`relEnt_marg_le`,
+  `cone_budget` of the readiness-budget record on `main`) applied to the pair (target, cone medium);
+  `entropy_marg_ge` re-proves that monotonicity in entropy form. At covered configurations NC-C is
+  therefore a data-processing bound on the exact light cone of the rule; the new content is the
+  coverage classification and the uncovered configurations.
 
 ## 5. Plan items dropped by the narrowing
 
@@ -118,8 +128,10 @@ What the formalization exposed:
   NC-H's status for M-prod.
 - The report of slice-ready cases and of the least medium departure per site among violations.
 
-The enumeration still prints its NC-H, readiness and copy counters, and REV, KW and C2 still compute
-`δ_loc` and readiness; they are measurements of the machinery, and no verdict is drawn from them.
+The enumeration still prints its NC-H, readiness and copy counters (in the exceptional-only mode
+`δ_loc` and the copy check are not computed, so the NC-H, ready and copy counts in
+`hmt_enum_exc_*.out` are not measurements), and REV, KW and C2 still compute `δ_loc` and
+readiness; they are measurements of the machinery, and no verdict is drawn from them.
 
 ## 6. Open items
 
@@ -129,7 +141,6 @@ The enumeration still prints its NC-H, readiness and copy counters, and REV, KW 
 - Coverage for general even `L`: the computation stops at `L = 16`; the pattern (adjacent pairs at
   gap + 1, `2(L − 6)` configurations for `L ≥ 8`) is not proved.
 - `|T|` or `|R|` above 2, and the torus.
-- Independent non-author review.
 
 ## 7. The hidden assumption most likely wrong
 
@@ -138,6 +149,10 @@ law `u_T ⊗ ρ`; an embedded system to be observed is in general correlated wit
 and `μ_T` discards the medium's correlations through `T` except as hidden keys. With a correlated
 target, `Red` is no longer measured against an independent `H(T)` and the bound is not covered by
 these results.
+
+With the target's law arbitrary and the hypotheses of `nc_c_balanced` otherwise unchanged, the same
+step gives `I(R;T) ≤ D(T, Z) − D(T) = D_cone + I(T; Z)` (paper, not kernel-checked): the assumption
+removes exactly the target–cone correlation term.
 
 ## 8. Recipe
 
