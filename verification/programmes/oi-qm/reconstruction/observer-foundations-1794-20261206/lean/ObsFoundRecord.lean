@@ -696,6 +696,217 @@ theorem lin_rec_dynamics {Q : Type*} (φ : AddMonoid.End (V × (A × E))) (t : �
 
 end LinRec
 
+section Persist
+
+variable {V A Q : Type*}
+
+/-- Every state of a bijection of a finite carrier is periodic. -/
+theorem perm_mem_periodicPts [Finite V] [Finite A] (φ : Equiv.Perm (V × A)) (x : V × A) :
+    x ∈ Function.periodicPts (⇑φ) := by
+  refine Function.mk_mem_periodicPts (orderOf_pos φ) ?_
+  show (⇑φ)^[orderOf φ] x = x
+  rw [← Equiv.Perm.coe_pow, pow_orderOf_eq_one]
+  rfl
+
+/-- **OF-2, upper bound.** A window `[1, W]` on which the holder separates two target values
+from the ready state `v₀` is shorter than the lcm of their periods. -/
+theorem persist_lt_lcm [Finite V] [Finite A] (φ : Equiv.Perm (V × A)) (v₀ : V) (q : A → Q)
+    (W : ℕ) (h : ∀ t, 1 ≤ t → t ≤ W →
+      HoldsRecord (⇑φ) Prod.fst {s | s.1 = v₀} t (q ∘ Prod.snd))
+    (a b : A) (hab : q a ≠ q b) :
+    W < Nat.lcm (Function.minimalPeriod (⇑φ) (v₀, a)) (Function.minimalPeriod (⇑φ) (v₀, b)) := by
+  have hL : 0 < Nat.lcm (Function.minimalPeriod (⇑φ) (v₀, a))
+      (Function.minimalPeriod (⇑φ) (v₀, b)) :=
+    Nat.lcm_pos (Function.minimalPeriod_pos_of_mem_periodicPts (perm_mem_periodicPts φ _))
+      (Function.minimalPeriod_pos_of_mem_periodicPts (perm_mem_periodicPts φ _))
+  by_contra hW
+  obtain ⟨d, hd⟩ := h _ hL (not_lt.1 hW)
+  have ha : (⇑φ)^[Nat.lcm (Function.minimalPeriod (⇑φ) (v₀, a))
+      (Function.minimalPeriod (⇑φ) (v₀, b))] (v₀, a) = (v₀, a) :=
+    Function.isPeriodicPt_iff_minimalPeriod_dvd.2 (Nat.dvd_lcm_left _ _)
+  have hb : (⇑φ)^[Nat.lcm (Function.minimalPeriod (⇑φ) (v₀, a))
+      (Function.minimalPeriod (⇑φ) (v₀, b))] (v₀, b) = (v₀, b) :=
+    Function.isPeriodicPt_iff_minimalPeriod_dvd.2 (Nat.dvd_lcm_right _ _)
+  have h1 := hd (v₀, a) rfl
+  have h2 := hd (v₀, b) rfl
+  rw [ha] at h1
+  rw [hb] at h2
+  exact hab (h1.symm.trans h2)
+
+/-- The orbit of `x` lists `minimalPeriod φ x` distinct states. -/
+theorem orbit_injective [Finite V] [Finite A] (φ : Equiv.Perm (V × A)) (x : V × A) :
+    Function.Injective (fun i : Fin (Function.minimalPeriod (⇑φ) x) => (⇑φ)^[i.1] x) := by
+  intro i j hij
+  exact Fin.ext (Function.iterate_injOn_Iio_minimalPeriod i.2 j.2 hij)
+
+/-- **OF-2, quadratic bound.** For every nonconstant `q`, a recording window `[1, W]` from a
+ready state satisfies `4 W < |V × A|²`. -/
+theorem persist_quadratic [Fintype V] [Fintype A] (φ : Equiv.Perm (V × A)) (v₀ : V)
+    (q : A → Q) (W : ℕ) (h : ∀ t, 1 ≤ t → t ≤ W →
+      HoldsRecord (⇑φ) Prod.fst {s | s.1 = v₀} t (q ∘ Prod.snd))
+    (hq : ∃ a b, q a ≠ q b) :
+    4 * W < (Fintype.card V * Fintype.card A) ^ 2 := by
+  obtain ⟨a, b, hab⟩ := hq
+  rw [← Fintype.card_prod]
+  have hpos : 0 < Fintype.card (V × A) := Fintype.card_pos_iff.2 ⟨(v₀, a)⟩
+  rcases Nat.eq_zero_or_pos W with hW0 | hWpos
+  · subst hW0
+    simpa using pow_pos hpos 2
+  -- a record at `t = 1` needs two holder states and two target values: `|V × A| ≥ 4`
+  have hN4 : 4 ≤ Fintype.card (V × A) := by
+    obtain ⟨d, hd⟩ := h 1 le_rfl hWpos
+    have h1 := hd (v₀, a) rfl
+    have h2 := hd (v₀, b) rfl
+    have hV : ((⇑φ)^[1] (v₀, a)).1 ≠ ((⇑φ)^[1] (v₀, b)).1 := by
+      intro he
+      rw [he] at h1
+      exact hab (h1.symm.trans h2)
+    have hab' : a ≠ b := fun e => hab (by rw [e])
+    have cV : 1 < Fintype.card V := Fintype.one_lt_card_iff.2 ⟨_, _, hV⟩
+    have cA : 1 < Fintype.card A := Fintype.one_lt_card_iff.2 ⟨_, _, hab'⟩
+    rw [Fintype.card_prod]
+    nlinarith
+  have hlt := persist_lt_lcm φ v₀ q W h a b hab
+  have hpa : Function.minimalPeriod (⇑φ) (v₀, a) ≤ Fintype.card (V × A) := by
+    simpa using Fintype.card_le_of_injective _ (orbit_injective φ (v₀, a))
+  by_cases hsame : ∃ n, (v₀, b) = (⇑φ)^[n] (v₀, a)
+  · -- one cycle: the lcm is its length
+    obtain ⟨n, hn⟩ := hsame
+    have hp : Function.minimalPeriod (⇑φ) (v₀, b) = Function.minimalPeriod (⇑φ) (v₀, a) := by
+      rw [hn]
+      exact Function.minimalPeriod_apply_iterate (perm_mem_periodicPts φ _) n
+    rw [hp, Nat.lcm_self] at hlt
+    nlinarith
+  · -- two disjoint cycles: their lengths sum to at most `|V × A|`
+    set pa := Function.minimalPeriod (⇑φ) (v₀, a)
+    set pb := Function.minimalPeriod (⇑φ) (v₀, b)
+    have hpb0 : 0 < pb :=
+      Function.minimalPeriod_pos_of_mem_periodicPts (perm_mem_periodicPts φ _)
+    have hpa0 : 0 < pa :=
+      Function.minimalPeriod_pos_of_mem_periodicPts (perm_mem_periodicPts φ _)
+    have hcross : ∀ (i : Fin pa) (j : Fin pb),
+        (⇑φ)^[i.1] (v₀, a) ≠ (⇑φ)^[j.1] (v₀, b) := by
+      intro i j hij
+      apply hsame
+      refine ⟨(pb - j.1) + i.1, ?_⟩
+      rw [Function.iterate_add_apply, hij, ← Function.iterate_add_apply,
+        Nat.sub_add_cancel j.2.le]
+      exact (Function.iterate_minimalPeriod).symm
+    have hinj : Function.Injective (Sum.elim (fun i : Fin pa => (⇑φ)^[i.1] (v₀, a))
+        (fun j : Fin pb => (⇑φ)^[j.1] (v₀, b))) := by
+      rintro (i | i) (j | j) hij
+      · exact congrArg Sum.inl (orbit_injective φ (v₀, a) hij)
+      · exact absurd hij (hcross i j)
+      · exact absurd hij.symm (hcross j i)
+      · exact congrArg Sum.inr (orbit_injective φ (v₀, b) hij)
+    have hsum : pa + pb ≤ Fintype.card (V × A) := by
+      simpa using Fintype.card_le_of_injective _ hinj
+    have hlcm : Nat.lcm pa pb ≤ pa * pb :=
+      Nat.le_of_dvd (Nat.mul_pos hpa0 hpb0) (Nat.lcm_dvd_mul pa pb)
+    have hamgm : 4 * (pa * pb) ≤ (pa + pb) ^ 2 := by
+      zify
+      nlinarith [sq_nonneg ((pa : ℤ) - pb)]
+    have hsq : (pa + pb) ^ 2 ≤ Fintype.card (V × A) ^ 2 := Nat.pow_le_pow_left hsum 2
+    linarith
+
+/-- `Fin (2h + 1) ≃ Option (Fin h × Bool)`, sending `0` to `none`. -/
+def oddEquiv (h : ℕ) : Fin (2 * h + 1) ≃ Option (Fin h × Bool) :=
+  (finSuccEquiv (2 * h)).trans (Equiv.optionCongr ((finCongr (Nat.mul_comm 2 h)).trans
+    (finProdFinEquiv.symm.trans (Equiv.prodCongr (Equiv.refl _) finTwoEquiv))))
+
+theorem oddEquiv_eq_none {h : ℕ} {i : Fin (2 * h + 1)} : oddEquiv h i = none ↔ i = 0 := by
+  have h0 : oddEquiv h 0 = none := by simp [oddEquiv, finSuccEquiv_zero]
+  rw [← h0]
+  exact (oddEquiv h).injective.eq_iff
+
+/-- Two cycles' labels glued onto the carrier: the two zero labels are the ready states
+`(none, false)` and `(none, true)`, and every other label has a holder state of its own side. -/
+def glueEquiv (h₀ h₁ : ℕ) :
+    Option (Fin h₀ × Bool) ⊕ Option (Fin h₁ × Bool) ≃ Option (Fin h₀ ⊕ Fin h₁) × Bool where
+  toFun
+    | .inl none => (none, false)
+    | .inl (some (i, b)) => (some (.inl i), b)
+    | .inr none => (none, true)
+    | .inr (some (j, b)) => (some (.inr j), b)
+  invFun
+    | (none, false) => .inl none
+    | (none, true) => .inr none
+    | (some (.inl i), b) => .inl (some (i, b))
+    | (some (.inr j), b) => .inr (some (j, b))
+  left_inv := by rintro ((_ | ⟨i, b⟩) | (_ | ⟨j, b⟩)) <;> rfl
+  right_inv := by rintro ⟨_ | (i | j), _ | _⟩ <;> rfl
+
+theorem glueEquiv_holder (h₀ h₁ : ℕ) (x : Option (Fin h₀ × Bool)) (y : Option (Fin h₁ × Bool)) :
+    (glueEquiv h₀ h₁ (.inl x)).1 = (glueEquiv h₀ h₁ (.inr y)).1 ↔ x = none ∧ y = none := by
+  rcases x with _ | ⟨i, b⟩ <;> rcases y with _ | ⟨j, c⟩ <;> simp [glueEquiv]
+
+open Fin.NatCast in
+theorem finRotate_iterate_zero (n t : ℕ) : (⇑(finRotate (n + 1)))^[t] 0 = (t : Fin (n + 1)) := by
+  induction t with
+  | zero => simp
+  | succ t ih => rw [Function.iterate_succ_apply', ih, finRotate_apply, Nat.cast_succ]
+
+theorem sumCongr_iterate_inl {α β : Type*} (f : Equiv.Perm α) (g : Equiv.Perm β) (t : ℕ) (x : α) :
+    (⇑(Equiv.sumCongr f g))^[t] (.inl x) = .inl ((⇑f)^[t] x) := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [Function.iterate_succ_apply', ih, Function.iterate_succ_apply']; rfl
+
+theorem sumCongr_iterate_inr {α β : Type*} (f : Equiv.Perm α) (g : Equiv.Perm β) (t : ℕ) (y : β) :
+    (⇑(Equiv.sumCongr f g))^[t] (.inr y) = .inr ((⇑g)^[t] y) := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [Function.iterate_succ_apply', ih, Function.iterate_succ_apply']; rfl
+
+theorem permCongr_iterate {α β : Type*} (e : α ≃ β) (p : Equiv.Perm α) (t : ℕ) (x : β) :
+    (⇑(e.permCongr p))^[t] x = e ((⇑p)^[t] (e.symm x)) := by
+  induction t with
+  | zero => simp
+  | succ t ih =>
+    rw [Function.iterate_succ_apply', ih, Equiv.permCongr_apply, Equiv.symm_apply_apply,
+      Function.iterate_succ_apply']
+
+/-- With a two-valued target, a record forms iff the two ready states' holders differ. -/
+theorem formsRecord_bool_iff {V : Type*} (φ : V × Bool → V × Bool) (v₀ : V) (t : ℕ) :
+    FormsRecord φ v₀ t ↔ (φ^[t] (v₀, false)).1 ≠ (φ^[t] (v₀, true)).1 := by
+  constructor
+  · rintro ⟨a, a', hne⟩
+    cases a <;> cases a'
+    · exact absurd rfl hne
+    · exact hne
+    · exact fun e => hne e.symm
+    · exact absurd rfl hne
+  · exact fun h => ⟨false, true, h⟩
+
+open Fin.NatCast in
+/-- **OF-2, construction.** On `Option (Fin h₀ ⊕ Fin h₁) × Bool` (size `2(h₀ + h₁ + 1)`), one
+bijection rotates two cycles of lengths `2h₀ + 1` and `2h₁ + 1` through the ready states
+`(none, false)` and `(none, true)`; the bit is recorded exactly at the times that are not common
+multiples of both lengths. -/
+theorem persist_construction (h₀ h₁ : ℕ) :
+    ∃ φ : Equiv.Perm (Option (Fin h₀ ⊕ Fin h₁) × Bool), ∀ t,
+      FormsRecord (⇑φ) none t ↔ ¬ (2 * h₀ + 1 ∣ t ∧ 2 * h₁ + 1 ∣ t) := by
+  let E := (Equiv.sumCongr (oddEquiv h₀) (oddEquiv h₁)).trans (glueEquiv h₀ h₁)
+  let ρ := Equiv.sumCongr (finRotate (2 * h₀ + 1)) (finRotate (2 * h₁ + 1))
+  refine ⟨E.permCongr ρ, fun t => ?_⟩
+  have hF : E.symm (none, false) = .inl 0 := by
+    rw [Equiv.symm_apply_eq]
+    show (none, false) = glueEquiv h₀ h₁ (.inl (oddEquiv h₀ 0))
+    rw [oddEquiv_eq_none.2 rfl]
+    rfl
+  have hT : E.symm (none, true) = .inr 0 := by
+    rw [Equiv.symm_apply_eq]
+    show (none, true) = glueEquiv h₀ h₁ (.inr (oddEquiv h₁ 0))
+    rw [oddEquiv_eq_none.2 rfl]
+    rfl
+  rw [formsRecord_bool_iff, permCongr_iterate, permCongr_iterate, hF, hT,
+    sumCongr_iterate_inl, sumCongr_iterate_inr, finRotate_iterate_zero, finRotate_iterate_zero]
+  show ¬ (glueEquiv h₀ h₁ (.inl (oddEquiv h₀ _))).1 = (glueEquiv h₀ h₁ (.inr (oddEquiv h₁ _))).1 ↔ _
+  rw [glueEquiv_holder, oddEquiv_eq_none, oddEquiv_eq_none, Fin.natCast_eq_zero,
+    Fin.natCast_eq_zero]
+
+end Persist
+
 section Controls
 
 /-- **Control (REC-CHAR bound binds).** No bijection of `Fin 3 × Bool` lets a three-state holder
@@ -811,3 +1022,6 @@ end ObsFound
 #print axioms ObsFound.control_env_prepared_bit
 #print axioms ObsFound.control_env_unprepared_bit
 #print axioms ObsFound.control_swapEnv_direct
+#print axioms ObsFound.persist_lt_lcm
+#print axioms ObsFound.persist_quadratic
+#print axioms ObsFound.persist_construction

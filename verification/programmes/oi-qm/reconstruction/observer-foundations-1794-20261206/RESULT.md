@@ -29,7 +29,8 @@ lists only `propext`, `Classical.choice` and `Quot.sound` (section 2).
 | LIN-REC controls | `control_lin_otp`, `control_lin_copy` (countercontrol) | PROVED |
 | OF-1.4, `waveRule` instance and its `L = 2` control | not built | OPEN |
 | OF-1.5 | not built | OPEN |
-| OF-2.2, OF-2 rung target | signatures registered in section 6, not built | OPEN |
+| OF-2 rung target | `persist_lt_lcm`, `persist_quadratic`, `persist_construction` (section 6) | PROVED |
+| OF-2.2 | not built | OPEN |
 | OF-3 to OF-6 (other than LIN-REC) | not built | OPEN |
 
 `delayedPerm` is built from an explicit function and its explicit inverse, as review 2 required,
@@ -37,7 +38,8 @@ in place of the plan's `Equiv.ofBijective` form. The `OIBridge.RegionTower` impo
 not yet present; it enters with OF-1.4.
 
 **Rung verdicts.** At scope OF-1.1 to OF-1.3 with REC-CHAR and REC-CHAR-E, the core propositions
-and every named control are PROVED. The OF-1 rung as registered also contains OF-1.4, whose
+and every named control are PROVED. The OF-2 rung target is PROVED as registered (section 6);
+OF-2.2 is OPEN. The OF-1 rung as registered also contains OF-1.4, whose
 `L = 2` control is OPEN, and OF-1.5, which is OPEN; the OF-1 rung reads NOT ESTABLISHED until they
 are PROVED. No other rung verdict is recorded.
 
@@ -49,6 +51,10 @@ showing that the conditions take both truth values at equal sizes. `control_swap
 nonconstant `f`.
 
 ## 2. Axiom output
+
+The file ends with one `#print axioms` line for each of the 38 propositions listed below. 36 print
+"depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
+"does not depend on any axioms".
 
     'ObsFound.rec_char' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.rec_char_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -85,6 +91,9 @@ nonconstant `f`.
     'ObsFound.control_env_prepared_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_env_unprepared_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_swapEnv_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.persist_lt_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.persist_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.persist_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -130,11 +139,13 @@ questions of #866 or the readiness records.
 - **LIN-REC: ELABORATING.** It is the standard unknown-input observability fact for linear
   channels; its use here is instrumental for §7(ii).
 - OF-1.1, OF-1.3 and OF-2.1: ELABORATING, as the plan expected.
+- OF-2 target (`persist_*`): its classification is left to the result review.
 
 ## 6. OF-2: registered signatures and evidence
 
-Plan §5 requires OF-2 signatures in a stage report before they are built. They are registered
-here, OPEN, before any proof attempt. `W` is the length of a recording window `[1, W]` from the
+Plan §5 requires OF-2 signatures in a stage report before they are built. They were registered
+here before any proof attempt, approved at the stage gate as registered, and then proved without
+change to the statements; all three are PROVED. `W` is the length of a recording window `[1, W]` from the
 ready state `v₀`.
 
 ```lean
@@ -156,15 +167,22 @@ theorem persist_construction (h₀ h₁ : ℕ) :
       FormsRecord (⇑φ) none t ↔ ¬ (2 * h₀ + 1 ∣ t ∧ 2 * h₁ + 1 ∣ t)
 ```
 
-The paper derivation, not yet kernel-checked: the holder states of the two ready states `(v₀, a)`
-and `(v₀, b)` coincide at every common multiple of their periods, which gives the first bound. On
-one cycle the lcm is the cycle length, at most `N = |V||A|`; on two disjoint cycles of lengths
-`ℓ_a + ℓ_b ≤ N` it is at most `N²/4`, which gives the second. The construction rotates two cycles
-of coprime odd lengths `ℓ_i = 2h_i + 1` through the two ready states, so that a bit is held on
-`[1, ℓ₀ℓ₁ − 1]` on a carrier of size `ℓ₀ + ℓ₁`. If all three hold, the longest window for a
-bit grows as `Θ(N²)` in the carrier size, with recurrence as the obstruction. The least carrier
-for a `k`-valued record with `k ≥ 3` is not addressed beyond the upper bound, which holds for
-every `k ≥ 2`.
+Proofs. The holder states of the ready states `(v₀, a)` and `(v₀, b)` coincide at every common
+multiple of their periods, which gives `persist_lt_lcm`. In `persist_quadratic` a window with
+`W ≥ 1` forces `|V| ≥ 2` and `|A| ≥ 2`, so `N = |V||A| ≥ 4`, and `W = 0` is immediate; the case
+`|V| = 1` therefore needs no separate hypothesis. If `(v₀, b)` lies on the cycle of `(v₀, a)`,
+the lcm is that cycle's length, at most `N`, and `4W < 4N ≤ N²`. Otherwise the two cycles are
+disjoint, their lengths satisfy `ℓ_a + ℓ_b ≤ N`, and `lcm ≤ ℓ_a ℓ_b ≤ N²/4`.
+`persist_construction` conjugates the rotation of two cycles of lengths `ℓ_i = 2h_i + 1` through
+the two ready states; it is stated with divisibility and needs no coprimality hypothesis.
+
+Reading, paper arithmetic on the kernel statements: for coprime `ℓ₀, ℓ₁` the construction holds a
+bit on `[1, ℓ₀ℓ₁ − 1]` on a carrier of size `N = ℓ₀ + ℓ₁`. For even `N = 2n ≥ 6`, the odd lengths
+`n ± 1` (`n` even) or `n ± 2` (`n` odd) are coprime and give a window of at least `N²/4 − 5`.
+With `persist_quadratic`, the longest window for a bit from a ready state is `Θ(N²)` in the
+carrier size, with recurrence as the obstruction. Only this reading uses coprimality. The upper
+bound holds for every `k ≥ 2`; the least carrier for a `k`-valued record with `k ≥ 3` is not
+addressed beyond it, and is OPEN.
 
 **Exhaustive finite computation (plan §7(i)).** `comp/persist.py` enumerates every bijection of
 `V × A` at the four registered sizes, every partition of `A` with `k ≥ 2` classes and the ready
