@@ -1932,6 +1932,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *What observational incompleteness says.* The framework's in..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Step 1.* Under the canonical measure of Lemma 3 of Chapter ..."
     },
     {
@@ -2052,7 +2056,15 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's central claim — that the finite observable l..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework developed in this book identifies a physical i..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework is not the first to suggest that observation c..."
     },
     {
       "ok": true,
@@ -2288,11 +2300,27 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The second route is the stochastic–quantum correspondence of..."
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The Born rule in the fixed-basis representation is therefore..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: A separate theorem asks what could single out the square amo..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The classification above also takes the tensor product as th..."
     },
     {
       "ok": true,
@@ -2488,6 +2516,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: This extension places the framework in a specific intellectu..."
     },
     {
@@ -2497,6 +2529,18 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: Two further comparisons deserve separation from unresolved h..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Preparing and recording inside a reversible memory.** An o..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Readiness also has a price in information. A law that depart..."
     },
     {
       "ok": true,
@@ -3149,6 +3193,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The methodological posture sketched in this chapter is devel..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Part I established that any observer embedded in a determini..."
     },
     {
       "ok": true,
@@ -3968,11 +4016,23 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Observational comparisons.** Three observations can be com..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The high-redshift test is Genzel et al., who report stacked ..."
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The third comparison is the baryonic Tully-Fisher relation i..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Radial interpolation.** The end limits are $g_D\\sim\\sqrt{g..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,
@@ -4432,7 +4492,15 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: | Baryonic Tully-Fisher zero-point evolution, $a_0(z)=cH(z)/..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: | Normal mass ordering (heuristic, SM §8.4) | Preference in ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The eight Tier 2 entries combine observed structural feature..."
     },
     {
       "ok": true,
@@ -4460,7 +4528,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The three tiers contain seventeen entries of unequal evident..."
+      "predicate": "chapter line mirrored in FULL: The three tiers contain eighteen entries of unequal evidenti..."
     },
     {
       "ok": true,
@@ -4493,6 +4561,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The two frameworks agree on an unusual number of conclusions..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The dark-matter sectors are mutually falsifiable in the same..."
     },
     {
       "ok": true,
@@ -7416,7 +7488,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: Section 19.3 develops six problems the framework does *not* ..."
+      "predicate": "chapter line mirrored in FULL: Section 19.3 develops seven problems the framework does *not..."
     },
     {
       "ok": true,
@@ -7612,6 +7684,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's content against the standard list of open pr..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: | Measurement problem | No interpretive consensus | Observer..."
     },
     {
@@ -7625,6 +7701,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: | Dark sector budget | $95\\%$ unexplained | Conditional (par..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | Born rule origin | Independent postulate | Split: represen..."
     },
     {
       "ok": true,
@@ -7676,6 +7756,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Born exponent.** The exponent $p$ of a readout whose recor..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Born rule.** The quantum-mechanical prescription that the ..."
     },
     {
@@ -7724,6 +7808,14 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Composition.** Item (xvi) of the *posit ledger*: the updat..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Cryptochrome.** A flavoprotein that can participate in pho..."
     },
     {
@@ -7732,11 +7824,23 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **Finite representative.** The minimal finite bijective repr..."
+      "predicate": "chapter line mirrored in FULL: **Finite capacity.** Item (xv) of the *posit ledger*: the ob..."
     },
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Finite precision.** The cost of reproducing a repeated gat..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Finite representative.** The minimal finite bijective repr..."
     },
     {
       "ok": true,
@@ -7745,6 +7849,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **Gap equation (for $\\hbar$).** The thermal self-consistency..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,
@@ -7765,6 +7873,14 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **JUNO (Jiangmen Underground Neutrino Observatory).** A reac..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Linearity (A5).** The assumption that the substratum's upd..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,
@@ -7800,11 +7916,43 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Posit ledger.** The audited inventory of the explicit prem..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Preparation.** A region is prepared at a time when, with e..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Read-write cycle.** In a causal realization of history rea..."
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Reader/writer/eraser pharmacology.** Categorizes molecular..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Readiness.** A region is ready at a time when its configur..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Record.** A holder holds a record of a quantity of a targe..."
     },
     {
       "ok": true,
