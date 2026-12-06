@@ -263,7 +263,8 @@ gates of different Diophantine type differ in `N*(K, ε)` over valid laws itself
 `ε ∈ (0, 1/4)`: at `θ = π√2` it is at least `c₀ √K` for all `K ≥ K₀`, while for a Liouville gate
 and each `s > 0` there is a sequence of horizons, depending on `s` and `ε`, along which it is at
 most `K^s`. Taking `s < 1/2`, the two differ at infinitely many horizons; a difference at every `K`
-is not shown.
+is not shown. The reading registered in `AMENDMENT-2.md` §5 holds on this range, `ε ∈ (0, 1/4)`.
+At `ε = 0` the upper side fails, since `N*(K, 0) = K + 1`.
 
 ### 6.4 Productivity (§A.31)
 
