@@ -856,3 +856,16 @@ There were five web searches and three fetches.
    - **Result:** none treats a polynomial of the form of `L_r`.
 
 **Outcome.** No source reached states, or evidently implies, L-coef, L, L-tay or G-row. The full texts of Reznick's memoir and of Lyubich–Vaserstein remain unreached, behind publisher access. Novelty therefore stays provisional on those two texts, as in §14.E.
+
+**Precedents for the threshold theorems (statement level).** Two classical results are precedents for G4, G5 and GT, not for Lemma L. Neither states or implies L-coef, L or G-row: those are sign statements about one polynomial in one variable, and neither source contains a polynomial of that form.
+1. *Banach; Lamperti (Pacific J. Math. 8, 1958).* Read at statement level, as restated by Cambern (Pacific J. Math. 55, 1974, full text).
+   - **What it proves:** on a finite measure space, for `1 ≤ p < ∞` with `p ≠ 2`, a linear isometry of `L^p` onto itself has the form `f ↦ h · Φ(f)`, with `Φ` induced by a regular set isomorphism. Such a map sends functions of disjoint support to functions of disjoint support. Lamperti also describes the isometries into `L^p`.
+   - **Hypotheses:** the norm is preserved on every vector of the space.
+   - **How G4, G5 and GT differ:** they assume normalization only on the finite counting-grid inputs (H2, H3) at even `p = 2r`. They conclude disjoint supports of the two columns from those finitely many conditions.
+2. *Aaronson, quant-ph/0401062, "Is quantum mechanics an island in theoryspace?"* Abstract read, and §2 read first-hand at plan stage (PLAN §2).
+   - **What it proves:** for `p ≠ 1, 2`, a linear map preserving the `p`-norm on all vectors is a generalized permutation (monomial) matrix. So `p`-norms with `p ≠ 2` admit no nontrivial norm-preserving linear maps in that setting.
+   - **Proof structure:** for even `p` the proof is a formal polynomial identity, and finitely many inputs determine it; T1 records this as known.
+   - **Hypotheses:** preservation on every vector.
+   - **How G4, G5 and GT differ:** as for item 1, they assume normalization only on the finite grid preparations at even `p = 2r`, with a stated bound on the grid size.
+
+Reznick's memoir and Lyubich–Vaserstein concern cubature formulas, designs and isometric embeddings `ℓ_2^m → ℓ_q^n`. Their full texts were not read. Their published statements, as restated by Nozaki–Sawa, do not state or imply L-coef, L or G-row. No novelty is claimed beyond what these searches support.
