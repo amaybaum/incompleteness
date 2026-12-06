@@ -194,10 +194,10 @@ status.
   (ii) (E) with `IsLaw μ`: if `marg μ r` is the point mass at `y₀`, then
   `∀ x, μ x ≠ 0 → ∀ t : ℤ, r ((φ ^ t) x) = y₀` (ready under an invariant law implies frozen on the
   support);
-  (iii) (A, R) corollary of (ii), with `IsLaw μ`: for any `q : S → Z` and `t : ℕ`,
-  `HoldsRecord ⇑φ r {x | μ x ≠ 0} t q → ∃ z, ∀ x, μ x ≠ 0 → q x = z`: a holder ready under an
-  invariant law records no quantity that varies on the support (no rung (L2) of R3, hence none
-  above it), and its readiness, being frozen, is never renewed after a use;
+  (iii) (A) corollary of (ii), with `IsLaw μ` and `marg μ r` the point mass at `y₀`: for any
+  `q : S → Z` and `t : ℕ`, `HoldsRecord ⇑φ r {x | μ x ≠ 0} t q → ∃ z, ∀ x, μ x ≠ 0 → q x = z`: a
+  holder ready under an invariant law records no quantity that varies on the support (no rung (L2)
+  of R3, hence none above it);
   (iv) (E) for nonempty `Ω* : Finset S` with `φ s ∈ Ω* ↔ s ∈ Ω*`: `condUnif Ω*` is a law, is
   `φ`-invariant, and has `relEnt (condUnif Ω*) (unif S) = Real.log (Fintype.card S / Ω*.card)`.
   So (S) does supply ready regions (any `r` constant on `Ω*`); it supplies none that records.
@@ -220,17 +220,18 @@ when the register points at a candidate in its ready value.
 - `RB-6a` (located): `[Fintype Y] [Nonempty Y]`, `IsLaw p`,
   `hloc : ∀ x, p x ≠ 0 → (g x).2 (g x).1 = y (g x).1` give
   `Real.log (Fintype.card Y) ≤ relEnt p (unif Ω)`, with equality for `condUnif` of the located set.
-- `RB-6b` (unlocated): for balanced `h : Ω → (Fin m → Y)`, `m > 0`, and
-  `E := univ.filter (fun x => ∃ j, h x j = y j)`, the law `condUnif E` has
-  `relEnt = −Real.log (1 − (1 − (Fintype.card Y)⁻¹) ^ m)` and is minimal among laws supported in
-  `E` (some candidate ready, none located).
+- `RB-6b` (unlocated, same carrier): for `h := Prod.snd ∘ g` (balanced, as a projection of a
+  balanced map), `m > 0`, and `E := univ.filter (fun x => ∃ j, h x j = y j)`, the law
+  `condUnif E` has `relEnt = −Real.log (1 − (1 − (Fintype.card Y)⁻¹) ^ m)` and is minimal among
+  laws supported in `E` (some candidate ready, none located).
 - `RB-6c` (the gap): for `0 < m ≤ n`,
   `log m + log(1 − (m − 1)/(2n)) ≤ log n + log(1 − (1 − 1/n)^m) ≤ log m`.
   With `n = |Y|`, the minimum located departure exceeds the minimum unlocated one by between
   `log m + log(1 − (m − 1)/(2|Y|))` and `log m`: locating which of `m` candidates is ready costs an
   extra `log m` as `|Y|` grows. With `RB-2a` applied to `g` composed with the cone map, the cost
-  sits in the joint backward cone of register and candidates. The register's content is a record (R3's (L2), or (L3) for a copy that leaves the
-  candidates intact).
+  sits in the joint backward cone of register and candidates. The register's content is a record
+  (R3's (L2), or (L3) for a copy that leaves the candidates intact). `RB-6` prices *locating* only;
+  *utilizing* a located ready region rests on `RB-3c`(iii) and R3's (L2)/(L3).
 
 **RB-7 (T, R), the cost of renewing readiness.**
 - `RB-7a` (retained copies): for `φ : Equiv.Perm (A × B)`, `IsLaw p₀`, `T : ℤ`,
@@ -240,15 +241,18 @@ when the register points at a candidate in its ready value.
   and `N = k·n`: `k` nondestructive recording cycles (R3's (L3)) whose `k` records of `n` bits are
   retained at `T` beside what they record need `k·n·log 2` of departure, whatever reuse of one
   holder produced them; for `|Q| = 2^b` and full records of `|H|` sites, `k·|H|·log|Q|`.
-- `RB-7b` (cone form): the same bound for the law on `ball G (A ∪ B) T`, from `RB-7a` at `T = 0`
-  on the region law and `RB-2a`.
-- `X-7` (X, destructive cycles with export): on `Bool⁴` with coordinates `(h, a, w, b)` (holder,
-  target 1, export site, target 2) and the law fixing `h = false`, uniform elsewhere (departure
+- `RB-7b` (cone form): for disjoint regions `A`, `B`, through the identification
+  `Conf (A ∪ B) Q ≃ Conf A Q × Conf B Q`, the same bound for the law on `ball G (A ∪ B) T`, from
+  `RB-7a` at `φ = id` on the time-`T` region law and `RB-2a`.
+- `X-7` (X, destructive cycles): on `Bool⁴` with coordinates `(h, a, w, b)` (holder,
+  target 1, parking site, target 2) and the law fixing `h = false`, uniform elsewhere (departure
   `log 2`, by `RB-1e`), the schedule swap `h↔a`, swap `h↔w`, swap `h↔a`, swap `h↔b` makes the
   holder ready at `t = 0` and `t = 3`, record target 1 at `t = 1` and target 2 at `t = 4`, with
-  target 1's record retained at `w` from `t = 2` on. Two ready-then-record cycles thus use one
-  supply of `log 2`: a destructive record exported to a free site, which then hands its free content
-  to the emptied target site, evades `RB-7a`'s `k`-fold cost.
+  target 1's record retained at `w` from `t = 2` on and both records retained at `t = 4`. Two
+  ready-then-record cycles thus use one supply of `log 2`: destructive records, even all retained,
+  evade `RB-7a`'s `k`-fold cost, which holds for copies retained beside their targets. The free site
+  `w` only parks record 1 while freeing the holder; its free content goes to the emptied target
+  site.
 - Not registered, OPEN: the renewal cost under `leap` when every site outside holder and targets
   starts fixed (R3's (L5) setting, where each reset consumes one supplied readiness); it depends on
   R3's dynamical results, which are under review.
@@ -261,10 +265,12 @@ carriers, `norm_num`, `Real.log` lemmas) are allowed, `native_decide` never.**
   the half-turn.
 - `X-2` (bijectivity): the reset `x ↦ 0` makes every region ready from `U`. Illustration: the reset
   is not a permutation.
-- `X-3` (local departure without local readiness): for `leap (waveF 1 6 2 1)` (sites
-  `Fin 1 → ZMod 6`), the law fixing site `3`'s pair at `(0, 0)` and uniform elsewhere has
-  departure `log 4`, and the pair law of site `0` at `t = 1` is uniform (its cone `{5, 0, 1}` misses
-  site `3`).
+- `X-3` (departure in the cone without readiness): for `leap (waveF 1 6 2 1)` (sites
+  `Fin 1 → ZMod 6`), the law fixing site `1`'s pair at `(0, 0)` and uniform elsewhere has departure
+  `log 4`, inside site `0`'s cone `{5, 0, 1}`. Site `0`'s pair at `t = 1` is `(c₀, c₅ − p₀)`
+  (`leap_apply`, `waveF`, `dir`, with `c₁ = 0`), a bijective image of the free `(p₀, c₀, c₅)`, so
+  its law is uniform. The departure equals CO-1's bound `|R|·log|Q| = log 4` for one pair, yet the
+  site is not ready: CO-1's bound is necessary, not sufficient, even at equality.
 - `X-8` (departure in correlations only): on `Fin 2 → Bool` with `φ = id` (or the swap of the two
   sites), the law `condUnif {x | x 0 = x 1}` has departure `log 2` (`RB-1e`) and, for every nonempty
   `R ⊆ {0, 1}`, `¬ ExactlyReady (condUnif {x | x 0 = x 1}) (glob R)` at every `t`: the singletons
@@ -294,7 +300,7 @@ asserted under any outcome.
 | Question | Statement | Decided by |
 | --- | --- | --- |
 | CO-1 | H-prep at `(R, t)` ⇒ initial departure `≥ |R|·log|Q|` in `ball G R t` | `RB-2a`/`RB-2b`, `RB-2c` |
-| CO-2 | initial departure ⇒ H-prep of some nonempty region at some time | `X-8` (refutes) |
+| CO-2 | for every bijection, initial departure ⇒ H-prep of some nonempty region at some time | `X-8` (refutes) |
 | CO-2ℓ | initial departure in the past cone of `(R, t)` ⇒ H-prep at `(R, t)` | `X-3` (refutes) |
 | CO-3 | (C) ⇒ (N), cost `log(1/U(E))`, cone-localized (existence) | `RB-3a` |
 | CO-4 | (N) ⇒ (C), cost `D_∞ ≥ D` | `RB-3b`, `RB-3b'`, `X-4` |
@@ -302,6 +308,10 @@ asserted under any outcome.
 | CO-5u | (S) ⇒ a ready holder that records (use) | `RB-3c`(ii), (iii) (refutes) |
 | CO-6 | visible arrow ⇒ departure, with magnitude bound | `RB-4c` |
 | CO-7 | departure ⇒ one-sided arrow | `RB-4b`, `X-6` (refutes) |
+
+CO-2 is refuted for its quantifier over bijections only: under a CNOT (`x 1 ↦ x 1 xor x 0`), `X-8`'s
+law makes site `1` ready at `t = 1`, so whether correlated departure yields readiness depends on
+the dynamics.
 
 Not registered: whether H-prep implies an arrow or the converse, and whether posit (iv)'s intended
 reading is (C) or (S); both are recorded as open.
@@ -312,15 +322,17 @@ reading is (C) or (S); both are recorded as open.
 | --- | --- | --- | --- |
 | `RB-2a`/`2b`/`2c`, CO-1 | cone cost of a ready `(R, t)` | — | — |
 | `RB-2` corollary | simultaneous readiness of disjoint regions | — | — |
-| `RB-3a`, CO-3 | (C) as a cone departure, in the description | `RB-6` | — |
+| `RB-3a`, CO-3 | (C) as a cone departure, in the description | open, not decided here | — |
 | `RB-3b`, CO-4 | cost of representing (N) by (C) | — | — |
 | `RB-3c`(i) | — | settings cannot change readout laws under an invariant law | — |
 | `RB-3c`(ii), (iv), CO-5e | ready regions exist under (S), frozen | — | — |
-| `RB-3c`(iii), CO-5u | — | no record by a ready holder | no renewal after a use |
+| `RB-3c`(iii), CO-5u | — | no record by a ready holder | — |
 | `RB-6` | — | extra `≈ log m` to locate one of `m` | — |
-| `RB-7`, `X-7` | — | — | `k` retained copies cost `k`-fold; exported destructive records do not |
-| CO-2, CO-2ℓ (`X-8`, `X-3`) | departure need not give readiness | — | — |
+| `RB-7`, `X-7` | — | — | `k` copies retained beside their targets cost `k`-fold; destructive records, even all retained, do not |
+| CO-2, CO-2ℓ (`X-8`, `X-3`) | departure, even in the cone at CO-1's bound, need not give readiness | — | — |
 | `RB-4`, CO-6, CO-7 | the arrow, not readiness | — | — |
+
+`RB-6` covers *locate* only; *utilize* rests on `RB-3c`(iii) and R3's (L2)/(L3).
 
 **R3's capability ladder** (R3 record at `79184fa0`, section 14.8, orientation only):
 - **(L1) transfer** ↔ `RB-2`, `RB-2b`: R3's D5 and G say the update moves readiness and never
@@ -331,8 +343,8 @@ reading is (C) or (S); both are recorded as open.
   (`no_copy_unready`), so each retained copy consumes cone departure.
 - **(L4) persistent memory** ↔ `RB-3c`(i), `RB-4`: a stationary law gives no window that begins.
 - **(L5) reuse** ↔ `RB-7`, `X-7` and the OPEN item there: R3 finds each reset consumes one supplied
-  readiness when the environment starts fixed; `X-7` shows a free export site removes that cost for
-  destructive records.
+  readiness when the environment starts fixed; for destructive records a free site to park the
+  record removes that cost (`X-7`).
 
 ## 5. Decision rules and productivity test
 
@@ -347,15 +359,16 @@ record then states the change and why, and the reformulated statement carries it
 CO-rows take the status of their deciding statements: PROVED or REFUTED as listed, OPEN if any
 deciding statement is OPEN or any control fails.
 
-**Productivity (§A.31), fixed now.** CONFIRMING (standard, expected): `RB-1`, `RB-3b` (rejection
-sampling), `RB-3c`(i) (stationarity), `RB-4a`, `RB-4b` (Loschmidt). ELABORATING by default (true,
-near the obvious restatement of conservation, data processing, conditioning or stationarity):
-`RB-2a`, `RB-2b`, `RB-2c`, `RB-3a`, `RB-3c`(ii)–(iv), `RB-4c`, `RB-7a`, and every countercontrol. A
+**Productivity (§A.31), fixed now.** Controls (C) and countercontrols (X) are not classified by
+productivity. CONFIRMING (standard, expected): `RB-4b` (Loschmidt). ELABORATING by default (true,
+near the obvious restatement of conservation, data processing, conditioning, stationarity or
+counting): `RB-2a`, `RB-2b`, `RB-2c`, `RB-3a`, `RB-3c`(ii)–(iv), `RB-4c`, `RB-6`, `RB-7`. A
 **gem** iff at least one of the following holds:
-- `RB-6` proved in full: an accessibility bound, the price of locating readiness;
-- `RB-7b` proved together with `X-7`: a renewability bound in the cone, with the retained/exported
-  boundary shown;
-- a registered target whose hypotheses were checked at plan acceptance is REFUTED.
+- a registered target whose hypotheses were checked at plan acceptance is REFUTED;
+- a result beyond counting and data processing, for example the OPEN (L5) renewal cost under `leap`
+  with a fixed environment, if it is later registered.
+
+The plan may yield no gem.
 
 A statement that is false only through a drafting defect (a missing hypothesis, an ill-typed term)
 is reformulated, not counted. "NEW" is claimed at corpus scope only.
@@ -417,7 +430,7 @@ is `RB-4b` in substance; final-boundary-condition ensembles in reversible automa
 and two-time ensembles (Aharonov, Bergmann and Lebowitz 1964), which treat `RB-3a`'s comparison
 qualitatively; "no records in equilibrium" (Reichenbach's branch systems; Wolpert 1992), which is
 `RB-3c`(iii) in substance. No source found states the cone-localized form of postselection
-(`RB-3a`), the location gap (`RB-6`) or the retained/exported renewal boundary (`RB-7`, `X-7`); the
+(`RB-3a`), the location gap (`RB-6`) or the copy/destructive renewal boundary (`RB-7`, `X-7`); the
 search was not exhaustive.
 
 ## 11. Recipe
