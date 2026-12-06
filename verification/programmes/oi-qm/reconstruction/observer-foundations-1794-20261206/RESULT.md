@@ -48,7 +48,7 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-4 native, weaker notions: criterion | `lin_prep_proj`, `curR`, `lin_prep_proj_native`, `lin_prep_proj_wave` | PROVED |
 | OF-4 native, the `t = 1` reason and the slot identity | `lin_prep_native_one`, `leap_prev_succ` | PROVED |
 | OF-4 native, kernel instances of the weaker-notion scan | `wave_noslice_site_L3` (auxiliaries `siteBoth`, `siteBoth_period`, `siteBoth_ne`), `wave_func_prep_L4` | PROVED |
-| Native recording into a free holder (section 10) | signatures registered, not built; scan not run | OPEN |
+| Native recording into a free holder (section 10) | signatures registered, not built; scan in section 10 | OPEN |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -869,8 +869,8 @@ or can take it from the environment. REC-CHAR-E allows either by counting
 (`control_env_only_prepared_bit`); this asks which the native update realizes. The statements are
 theorems about the kernel definitions; reading `waveRule` and `ruleDynamics` as the substratum's
 update is conditional on ledger items (xiii), (viii) and (x). They are registered before any
-proof attempt and type-check with `sorry` against the kernel file; none is built, and the scan
-below has not been run.
+proof attempt and type-check with `sorry` against the kernel file; none is built. The decision
+rule below was committed before the scan script existed; the scan and its result follow it.
 
 ```lean
 section FreeHolder
@@ -979,6 +979,33 @@ instance. The ledger notes under the OF-4 hypotheses table apply.
 - Free recording implies ready recording (`M_t a ∉ range B_t` implies `M_t a ≠ 0`); this is an
   identity, reported but not a control.
 - The `waveRule` reading of any verdict is conditional on ledger items (xiii), (viii) and (x).
+
+**Computation (exhaustive finite computation over the grid; `comp/freerec.py`, output
+`comp/freerec.out`).** P1, N1, N2 and B1 pass; P1 fires (`free(1) = 1` for the swap). Of 613
+cases, FREE is YES on 371, NO on 242 and UNDECIDED on none; READY is YES on 599 and NO on 14.
+- Every one of the 236 cases with a single-site holder is FREE NO (on a single site `B_t` is
+  invertible at every scanned time, section 9, so `range B_t` is everything). Six further cases,
+  with two- or three-site holders, are FREE NO. 228 cases are READY YES and FREE NO: on those cases
+  the native update records only into a ready holder.
+- FREE YES occurs for holders of two and three sites, at some times and never at `t = 1` (the
+  first YES time is between 2 and 7), recording a part of dimension 1 to 4 of the target (the
+  target has dimension 2 or 4); on 17 cases, all with three-site holders, the whole two-site
+  target is recorded (dimension 4).
+- Five cases have an empty environment (holder and target cover the torus). Two of them,
+  `d = 1`, `L = 4`, `H = {0,1}`, `T = {2,3}` and `d = 1`, `L = 5`, `H = {0,1,2}`, `T = {3,4}`,
+  are FREE YES: there nothing is ready, and the holder still records a part of dimension 2 of the
+  target at `t = 2`. This is permitted by counting (REC-CHAR's unprepared corollary: a ready state
+  is not needed for every record), and B1 covers both cases.
+- Free recording implies ready recording on every case, as it must.
+
+Verdict over the grid (a statement about the kernel map `waveRule d L 2 1`; read as a statement
+about OI's substratum it is conditional on ledger items (xiii), (viii) and (x)): the native update
+records into a free holder on some cases, never into a free single-site holder, and on two cases
+with no ready site at all. Readiness at the holder is therefore not required by the native update
+for a partial record from a holder of two or more sites; for a single-site holder on the grid it
+is. Whether the free-holder records are large enough for any later use, and the general torus, are
+not examined; the matrix's agreement with the kernel definitions is by the same reading as in
+section 9.
 
 ## 11. Next
 
