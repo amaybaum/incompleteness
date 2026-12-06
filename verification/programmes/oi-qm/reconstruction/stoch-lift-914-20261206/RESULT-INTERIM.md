@@ -491,3 +491,27 @@ theorem finiteness_needed :
     ∃ (φ : (ℤ →₀ ℚ) ≃ₗ[ℚ] (ℤ →₀ ℚ)) (G : Submodule ℚ (ℤ →₀ ℚ)),
       (∀ x ∈ G, φ.symm x ∈ G) ∧ ¬ ∀ x ∈ G, φ x ∈ G
 ```
+
+### 9.2 Results (kernel-checked)
+
+Every registered statement of §9.1 is proved exactly as registered. No `sorry` remains, and each theorem depends only on the standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+**Q2 (`lean/FiniteCarrier.lean`).**
+- `not_RB_of_kernel`: with Z = v and λ = ⟨b,v⟩²/(2(|C|‖v‖²+1)), the RB inequality would give ⟨b,v⟩² < ⟨b,v⟩².
+- `finite_not_RB`: v is the indicator of x₀. Each permutation operator fixes it, so a law with coefficient sum 0 annihilates it, and ⟨b, v⟩ = b(x₀).
+- `factor_exact_escape`: the projection onto a subspace invariant under a linear isometry and its inverse commutes with it (`starProjection_comm`). Hence Z = P v has zero law defect, the same correlation and no larger norm.
+
+Consequence: on every finite carrier, RB(C) fails for every C for any target with b(x₀) ≠ 0, whenever the law terms are bijections with a common fixed configuration x₀ and the coefficients sum to zero. The binary cubic rule satisfies these hypotheses (the all-zero configuration, coefficients 1 + 1 − 6·⅓ = 0), and so does the second-order majority rule. In every factor record subspace containing b there is then an exact escape with δ_O = δ = 0. For a ±1 target under the uniform measure on a carrier of two ticks over |T| sites, its correlation is at least 2^{−|T|} [W, arithmetic].
+
+This decides, negatively, B1's open remainder (b ⊥ ker L) for every such rule. The content of H-RB is its uniformity in volume, and the principal bound applies in infinite volume only. Volume-uniform RB beyond A5 is not addressed.
+
+Productivity test (§9, Q2): met, so this is a gem. Classification: NEW. It exposes that H-RB is unsatisfiable on any finite carrier of this kind, and it constrains B1's remainder.
+
+**Q1 (`lean/PastClosure.lean`, section FiniteGeneration).**
+- `mem_of_symm_invariant_finite`: Cayley–Hamilton for finitely generated modules (`LinearMap.exists_monic_and_aeval_eq_zero`). If the monic p has degree 0, the module is trivial. Otherwise, multiplying p(φ) = 0 by φ⁻¹^(n−1) writes φ as a polynomial in φ⁻¹.
+- `invariant_of_testable_finite` and `principal_oneSided_finite`: the assembly of §7.1 with `[Module.Free R M]` removed.
+- `finiteness_needed`: the shift on ℤ →₀ ℚ, with G the functions vanishing on the positive integers. G is closed under the inverse shift and not under the shift (the delta at 0 moves to 1).
+
+Consequence: H-FREE reduces to finite generation of the label module over the translation ring, and finite generation is necessary. Freeness is not used. For the binary cubic rule, finite generation of 𝔽₂[ℤ³]² over 𝔽₂[Λ′] for finite-index Λ′ is a paper derivation, not formalized; so is the extension of the factor conclusion to other reversible additive rules with finitely generated label modules. A5 is unchanged: the result stays within additive rules.
+
+Productivity test (§9, Q1): met, so this is a gem. Classification: ELABORATING. It removes the freeness posit and shows that finite generation is needed.

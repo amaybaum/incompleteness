@@ -187,4 +187,139 @@ theorem principal_oneSided
 
 end Principal
 
+section FiniteGeneration
+
+/-! ## Finite generation in place of freeness (Q1)
+
+`mem_of_symm_invariant` used freeness and the determinant.  Finite generation alone suffices:
+Cayley–Hamilton for finitely generated modules gives a monic `p` with `p(φ) = 0`, and multiplying
+by `φ⁻¹^(n−1)` writes `φ` as a polynomial in `φ⁻¹`.  Without finite generation the conclusion
+fails (`finiteness_needed`: the shift on `ℤ →₀ ℚ`, which is free of infinite rank over `ℚ`, with
+the label group of the nonpositive half-line).  The theorems of this section bind `R` and `M`
+themselves, so the section variables `[Module.Free R M] [Module.Finite R M]` above do not enter. -/
+
+open scoped InnerProductSpace
+
+/-- `mem_of_symm_invariant` with `Module.Free` removed. -/
+theorem mem_of_symm_invariant_finite {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    [Module.Finite R M] (φ : M ≃ₗ[R] M) (G : Submodule R M) (h : ∀ x ∈ G, φ.symm x ∈ G) :
+    ∀ x ∈ G, φ x ∈ G := by
+  classical
+  set f : Module.End R M := (φ : M →ₗ[R] M)
+  set g : Module.End R M := (φ.symm : M →ₗ[R] M)
+  obtain ⟨p, hmon, hp⟩ := LinearMap.exists_monic_and_aeval_eq_zero R f
+  have hgf : g * f = 1 := by ext y; simp [f, g]
+  have hfg : f * g = 1 := by ext y; simp [f, g]
+  have hc : Commute g f := by
+    show g * f = f * g
+    rw [hgf, hfg]
+  have hpow : ∀ m : ℕ, g ^ m * f ^ m = 1 := fun m => by rw [← hc.mul_pow, hgf, one_pow]
+  have hG : ∀ m : ℕ, ∀ y ∈ G, (g ^ m) y ∈ G := by
+    intro m
+    induction m with
+    | zero => intro y hy; simpa using hy
+    | succ m ih =>
+      intro y hy
+      rw [pow_succ', Module.End.mul_apply]
+      exact h _ (ih y hy)
+  set n := p.natDegree with hn
+  -- `g ^ (n-1) * p(f) = 0` gives `f = -∑ c_k g^(n-1-k)` once `n ≥ 1`
+  rcases Nat.eq_zero_or_pos n with h0 | hpos
+  · have hp1 : p = 1 := Polynomial.eq_one_of_monic_natDegree_zero hmon h0
+    rw [hp1, map_one] at hp
+    intro x _
+    have hx : x = 0 := by
+      have := congrArg (fun T : Module.End R M => T x) hp
+      simpa using this
+    rw [hx, map_zero]; exact G.zero_mem
+  · have hsum : aeval f p = f ^ n + ∑ k ∈ Finset.range n, p.coeff k • f ^ k := by
+      conv_lhs => rw [hmon.as_sum]
+      simp [map_add, map_sum, Algebra.smul_def]
+      rfl
+    have hkey : f = -∑ k ∈ Finset.range n, p.coeff k • g ^ (n - 1 - k) := by
+      have e := congrArg (fun T => g ^ (n - 1) * T) hp
+      simp only [hsum, mul_zero, mul_add, Finset.mul_sum, mul_smul_comm] at e
+      have e1 : g ^ (n - 1) * f ^ n = f := by
+        have hf : f ^ n = f ^ (n - 1) * f := by
+          rw [← pow_succ]; congr 1; omega
+        rw [hf, ← mul_assoc, hpow, one_mul]
+      have e2 : ∀ k ∈ Finset.range n, g ^ (n - 1) * f ^ k = g ^ (n - 1 - k) := by
+        intro k hk
+        have hk' : k ≤ n - 1 := by simp at hk; omega
+        conv_lhs => rw [show n - 1 = (n - 1 - k) + k by omega, pow_add, mul_assoc, hpow, mul_one]
+      rw [e1, Finset.sum_congr rfl (fun k hk => by rw [e2 k hk])] at e
+      exact eq_neg_of_add_eq_zero_left e
+    intro x hx
+    show f x ∈ G
+    rw [hkey]
+    rw [LinearMap.neg_apply, LinearMap.sum_apply]
+    refine G.neg_mem (G.sum_mem fun k _ => ?_)
+    rw [LinearMap.smul_apply]
+    exact G.smul_mem _ (hG _ x hx)
+
+/-- `invariant_of_testable` under finite generation alone. -/
+theorem invariant_of_testable_finite {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    [Module.Finite R M] {ι : Type*} (φ : ι → M ≃ₗ[R] M) (G : Submodule R M)
+    (htest : ∀ i, (∀ x ∈ G, φ i x ∈ G) ∨ (∀ x ∈ G, (φ i).symm x ∈ G)) :
+    ∀ i, (∀ x ∈ G, φ i x ∈ G) ∧ (∀ x ∈ G, (φ i).symm x ∈ G) := by
+  intro i
+  rcases htest i with h | h
+  · exact ⟨h, mem_of_symm_invariant_finite (φ i).symm G (by simpa using h)⟩
+  · exact ⟨mem_of_symm_invariant_finite (φ i) G h, h⟩
+
+/-- **Principal one-sided theorem under finite generation.**  `principal_oneSided` with
+`[Module.Free R M]` removed.  For the binary cubic rule the label module is finitely generated
+over `𝔽₂[Λ']` for any finite-index `Λ'` [paper derivation, not formalized]; the model reading is
+conditional on that and on the law terms acting `𝔽₂[Λ']`-linearly on labels.  The bound is
+conditional on RB. -/
+theorem principal_oneSided_finite
+    {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
+    {ι : Type*} [Fintype ι] (φ : ι → M ≃ₗ[R] M) (a : ι → ℝ) (G : Submodule R M)
+    (htest : ∀ i, (∀ x ∈ G, φ i x ∈ G) ∨ (∀ x ∈ G, (φ i).symm x ∈ G))
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    (χ : M → E) (W : ι → E →L[ℝ] E) (hW : ∀ i w, W i (χ w) = χ (φ i w))
+    (C : ℝ) (b : E)
+    (hRB : ∀ lam : ℝ, 0 < lam → ∀ Z : E,
+      ⟪b, Z⟫_ℝ ^ 2 ≤ C / lam * (‖∑ i, a i • W i Z‖ ^ 2 + lam ^ 2 * ‖Z‖ ^ 2)) :
+    let K := (Submodule.span ℝ (χ '' (G : Set M))).topologicalClosure
+    ∀ F ∈ K, K.starProjection (∑ i, a i • W i F) = ∑ i, a i • W i F ∧
+      ⟪b, F⟫_ℝ ^ 2 ≤ 2 * C * ‖F‖ * ‖K.starProjection (∑ i, a i • W i F)‖ := by
+  intro K F hF
+  have hinv := invariant_of_testable_finite φ G htest
+  have hmem : ∑ i, a i • W i F ∈ K :=
+    closure_span_law_mem χ (fun i => φ i) W hW (G : Set M) (fun i x hx => (hinv i).1 x hx) a F hF
+  have hP : K.starProjection (∑ i, a i • W i F) = ∑ i, a i • W i F :=
+    (Submodule.starProjection_eq_self_iff).mpr hmem
+  refine ⟨hP, ?_⟩
+  rw [hP]
+  have hL : ∀ Z : E, (∑ i, a i • W i) Z = ∑ i, a i • W i Z := by
+    intro Z; simp
+  have := rb_correlation_bound (∑ i, a i • W i) b C (by
+    intro lam hlam Z; rw [hL]; exact hRB lam hlam Z) F
+  rwa [hL] at this
+
+/-- Finite generation cannot be dropped: the shift on `ℤ →₀ ℚ` and the label group supported on
+the nonpositive integers. -/
+theorem finiteness_needed :
+    ∃ (φ : (ℤ →₀ ℚ) ≃ₗ[ℚ] (ℤ →₀ ℚ)) (G : Submodule ℚ (ℤ →₀ ℚ)),
+      (∀ x ∈ G, φ.symm x ∈ G) ∧ ¬ ∀ x ∈ G, φ x ∈ G := by
+  classical
+  let φ : (ℤ →₀ ℚ) ≃ₗ[ℚ] (ℤ →₀ ℚ) := Finsupp.domLCongr (Equiv.addRight (1 : ℤ))
+  let G : Submodule ℚ (ℤ →₀ ℚ) :=
+    { carrier := {f | ∀ k : ℤ, 0 < k → f k = 0}
+      add_mem' := by intro a b ha hb k hk; simp [ha k hk, hb k hk]
+      zero_mem' := by intro k _; simp
+      smul_mem' := by intro c a ha k hk; simp [ha k hk] }
+  refine ⟨φ, G, ?_, ?_⟩
+  · intro x hx k hk
+    have e : (φ.symm x) k = x (k + 1) := by simp [φ]
+    rw [e]; exact hx _ (by omega)
+  · intro hall
+    have h0 : Finsupp.single (0 : ℤ) (1 : ℚ) ∈ G := by
+      intro k hk; simp [Finsupp.single_apply]; omega
+    have := hall _ h0 1 one_pos
+    simp [φ, Finsupp.domLCongr_apply] at this
+
+end FiniteGeneration
+
 end StochLift
