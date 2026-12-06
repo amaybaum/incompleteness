@@ -547,7 +547,7 @@ The table summarizes the gravitational comparisons. Each formula uses the condit
 | Dark sector fraction | $1-\Omega_B$ if the proposed boundary source accounts for the nonbaryonic budget | $\Omega_{\rm CDM}+\Omega_\Lambda\approx0.95$ | uses the supplied baryon fraction |
 | MOND acceleration scale | $a_0 = cH/6 = 1.09$–$1.18 \times 10^{-10}$ m/s² ($H_0 = 67.4$–$73$) | $g_\dagger = (1.20 \pm 0.02 \pm 0.24) \times 10^{-10}$ m/s² | within systematic; factor imported |
 | Baryonic Tully-Fisher | $v_{\rm flat}^4=GM_B cH/6$ under the horizon and heat-input conditions | asymptotic velocities and baryonic masses | normalization comparison open |
-| Tully-Fisher evolution | $a_0(z)=cH(z)/6$: zero-point change $-0.31$ dex ($-0.20$ forward-modelled) from $z\approx0.9$ to $2.3$ | KMOS³D, $+0.185\pm0.117$ dex; one sample, inferred masses | excluded at 3.3–4.3σ; one sample, marginal (§7.3) |
+| Tully-Fisher evolution | $a_0(z)=cH(z)/6$: zero-point change $-0.31$ dex ($-0.20$ forward-modelled) from $z\approx0.9$ to $2.3$ | KMOS³D, $+0.185\pm0.117$ dex; one sample, inferred masses | excluded at 3.3–4.3σ under the stated error budget; one sample, not robust (§7.3) |
 | Rotation curve crossover | $r_M = \sqrt{6 G M_B/(cH)}$; nearly flat beyond | Milky Way: $9$–$16$ kpc depending on the baryon budget ($6\times10^{10}$–$2\times10^{11}\,M_\odot$); Jiao et al. 2023 Keplerian decline at $19$–$26.5$ kpc | in tension |
 | High-$z$ rotation curves | Less baryon-dominated, flatter with $z$ at a fixed baryon profile | Genzel et al. $z = 0.9$–$2.4$, declining at $> 3\sigma$ | in tension |
 
