@@ -147,12 +147,62 @@ theorem benchmark_near {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {P : ℕ} (h
       = (j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) - (t - 2 * (k₀ * θ)) := by ring
   rw [this]; exact hjm
 
-
 /-! ### Definitions (§3.2) -/
 
 noncomputable def realizedLawT {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ) (k : ℕ) : ℝ :=
   ∑' c, μ c * ξ ((g ^ k) c)
 def FiniteOrbit {C : Type*} (g : Equiv.Perm C) (c : C) : Prop := ∃ l : ℕ, 0 < l ∧ (g ^ l) c = c
+
+/-! ### Auxiliary lemmas (unregistered) -/
+
+/-- FinPrecHorizon.lean:40. -/
+theorem gateLaw_nonneg (θ : ℝ) (k : ℕ) : 0 ≤ gateLaw θ k := by
+  rw [gateLaw_eq]; positivity
+
+/-- FinPrecHorizon.lean:43. -/
+theorem gateLaw_le_one (θ : ℝ) (k : ℕ) : gateLaw θ k ≤ 1 := by
+  rw [gateLaw_eq]; exact Real.cos_sq_le_one _
+
+theorem addRight_one_pow_apply (k : ℕ) (n : ℤ) : ((Equiv.addRight (1 : ℤ)) ^ k) n = n + k := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply, ih]; simp; ring
+
+theorem optionCongr_pow_apply {α : Type*} (e : Equiv.Perm α) (k : ℕ) (x : Option α) :
+    ((Equiv.optionCongr e : Equiv.Perm (Option α)) ^ k) x = Option.map (e ^ k) x := by
+  induction k generalizing x with
+  | zero => cases x <;> simp
+  | succ k ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, ih, Equiv.optionCongr_apply, Option.map_map]
+    rw [pow_succ']
+    rfl
+
+/-- The points outside a finite set carry no weight, so the weight on the set's complement is
+small when the set is large. -/
+theorem exists_finset_near {C : Type*} {f : C → ℝ} (hf : Summable f) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ s : Finset C, |∑ c ∈ s, f c - ∑' c, f c| < δ := by
+  have h := hf.hasSum
+  unfold HasSum at h
+  obtain ⟨s, hs⟩ := (h.eventually (Metric.ball_mem_nhds _ hδ)).exists
+  exact ⟨s, by simpa [Real.dist_eq] using hs⟩
+
+/-- A finite set of points has a common period for those of its points that lie on finite
+orbits. -/
+theorem exists_common_period {C : Type*} (g : Equiv.Perm C) (s : Finset C) :
+    ∃ P : ℕ, 0 < P ∧ ∀ c ∈ s, FiniteOrbit g c → (g ^ P) c = c := by
+  classical
+  let per : C → ℕ := fun c => if h : FiniteOrbit g c then h.choose else 1
+  have hper : ∀ c, 0 < per c := by
+    intro c
+    by_cases h : FiniteOrbit g c
+    · simp only [per, dif_pos h]; exact h.choose_spec.1
+    · simp only [per, dif_neg h]; exact Nat.one_pos
+  refine ⟨∏ c ∈ s, per c, Finset.prod_pos (fun c _ => hper c), fun c hc h => ?_⟩
+  obtain ⟨q, hq⟩ := Finset.dvd_prod_of_mem per hc
+  have hfix : (g ^ per c) c = c := by
+    simp only [per, dif_pos h]; exact h.choose_spec.2
+  rw [hq, pow_mul]
+  exact Equiv.Perm.pow_apply_eq_self_of_apply_eq_self hfix q
 
 /-! ### Registered statements (§3.2) -/
 
@@ -203,23 +253,54 @@ theorem lower_rate_mass {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ)
 theorem counter_exactT (θ : ℝ) (k : ℕ) :
     realizedLawT (Equiv.addRight (1 : ℤ)) (Pi.single 0 1) (fun n : ℤ => Real.cos (n * θ) ^ 2) k
       = gateLaw θ k := by
-  sorry
+  unfold realizedLawT
+  rw [tsum_eq_single 0 (fun n hn => by simp [Pi.single_eq_of_ne hn]), gateLaw_eq,
+    addRight_one_pow_apply]
+  simp
 theorem counter_aperiodic : ∀ n : ℤ, ¬ FiniteOrbit (Equiv.addRight (1 : ℤ)) n := by
-  sorry
+  rintro n ⟨l, hl, h⟩
+  rw [addRight_one_pow_apply] at h
+  omega
 
 -- C-B2 (CC): irrationality is needed. At θ = π/2 a two-state cycle is exact, and every orbit
 -- is finite.
 theorem rational_exactT : ∃ (g : Equiv.Perm (Fin 2)) (μ ξ : Fin 2 → ℝ), (∀ i, 0 ≤ μ i) ∧
     ∑' i, μ i = 1 ∧ (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧ (∀ i, FiniteOrbit g i) ∧
     ∀ k, realizedLawT g μ ξ k = gateLaw (Real.pi / 2) k := by
-  sorry
+  classical
+  let g : Equiv.Perm (Fin 2) := Equiv.swap 0 1
+  let e : Fin 2 → ℝ := fun i => if i = 0 then 1 else 0
+  have hpow : ∀ k : ℕ, (g ^ k) 0 = if Even k then 0 else 1 := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ', Equiv.Perm.mul_apply, ih]
+      simp only [Nat.even_add_one]
+      by_cases hk : Even k
+      · simp [hk, g]
+      · simp [hk, g]
+  refine ⟨g, e, e, fun i => ?_, ?_, fun i => ?_, fun i => ⟨2, by norm_num, ?_⟩, fun k => ?_⟩
+  · simp only [e]; split_ifs <;> norm_num
+  · rw [tsum_fintype, Fin.sum_univ_two]; simp [e]
+  · simp only [e]; split_ifs <;> norm_num
+  · rw [pow_two, Equiv.swap_mul_self]; rfl
+  · unfold realizedLawT
+    rw [tsum_fintype, Fin.sum_univ_two, gateLaw_eq_half, hpow]
+    have hc : Real.cos (2 * (k * (Real.pi / 2))) = (-1) ^ k := by
+      rw [show 2 * ((k : ℝ) * (Real.pi / 2)) = k * Real.pi by ring, Real.cos_nat_mul_pi]
+    rw [hc]
+    rcases Nat.even_or_odd k with hk | hk
+    · simp [hk, hk.neg_one_pow, e]; norm_num
+    · simp [Nat.not_even_iff_odd.mpr hk, hk.neg_one_pow, e]; norm_num
 
 -- C-B3 (C): on a finite carrier, realizedLawT is FINPREC's sum, and every orbit is finite.
 theorem realizedLawT_fintype {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ : C → ℝ) (k : ℕ) :
     realizedLawT g μ ξ k = ∑ c, μ c * ξ ((g ^ k) c) := by
-  sorry
+  unfold realizedLawT
+  exact tsum_fintype _
 theorem finiteOrbit_of_finite {C : Type*} [Finite C] (g : Equiv.Perm C) (c : C) : FiniteOrbit g c := by
-  sorry
+  exact ⟨orderOf g, orderOf_pos g, by rw [pow_orderOf_eq_one]; rfl⟩
 
 -- C-B4 (CC, sharpness of T-B1 and of T-B1c's threshold): the counter with weight m plus a
 -- fixed point with weight 1 - m and response 1/2. Its law is valid, its uniform error is exactly
@@ -235,7 +316,61 @@ theorem mixture_sharp (θ : ℝ) {m : ℝ} (hm0 : 0 ≤ m) (hm1 : m ≤ 1) :
     (∀ k, |realizedLawT mixPerm (mixLaw m) (mixResp θ) k - gateLaw θ k| ≤ (1 - m) / 2) ∧
     |realizedLawT mixPerm (mixLaw m) (mixResp θ) 0 - gateLaw θ 0| = (1 - m) / 2 ∧
     ∑' c, {c | ¬ FiniteOrbit mixPerm c}.indicator (mixLaw m) c = m := by
-  sorry
+  classical
+  have hpow : ∀ (k : ℕ) (x : Option ℤ),
+      (mixPerm ^ k) x = Option.map ((Equiv.addRight (1 : ℤ)) ^ k) x := fun k x => by
+    unfold mixPerm; exact optionCongr_pow_apply _ k x
+  let s : Finset (Option ℤ) := {none, some 0}
+  have hns : (none : Option ℤ) ≠ some 0 := by simp
+  have hout : ∀ c ∉ s, mixLaw m c = 0 := by
+    intro c hc
+    cases c with
+    | none => simp [s] at hc
+    | some n =>
+      have hn : n ≠ 0 := by rintro rfl; simp [s] at hc
+      simp [mixLaw, Pi.single_eq_of_ne hn]
+  have hlaw : ∀ k, realizedLawT mixPerm (mixLaw m) (mixResp θ) k
+      = (1 - m) * (1 / 2) + m * gateLaw θ k := by
+    intro k
+    unfold realizedLawT
+    rw [tsum_eq_sum (s := s) (fun c hc => by rw [hout c hc, zero_mul]), Finset.sum_pair hns,
+      hpow, hpow, gateLaw_eq]
+    simp [mixLaw, mixResp]
+  have hfo_none : FiniteOrbit mixPerm none := ⟨1, Nat.one_pos, by rw [hpow]; rfl⟩
+  have hfo_some : ∀ n : ℤ, ¬ FiniteOrbit mixPerm (some n) := by
+    rintro n ⟨l, hl, h⟩
+    rw [hpow] at h
+    simp only [Option.map_some, Option.some.injEq, addRight_one_pow_apply] at h
+    omega
+  refine ⟨fun c => ?_, summable_of_ne_finset_zero hout, ?_, fun c => ?_, fun k => ?_, ?_, ?_⟩
+  · cases c with
+    | none => simp [mixLaw]; linarith
+    | some n =>
+      by_cases hn : n = 0
+      · subst hn; simp [mixLaw, hm0]
+      · simp [mixLaw, Pi.single_eq_of_ne hn]
+  · rw [tsum_eq_sum (s := s) hout, Finset.sum_pair hns]
+    simp [mixLaw]
+  · cases c with
+    | none => simp [mixResp]; norm_num
+    | some n =>
+      simp only [mixResp, Option.elim_some]
+      exact ⟨by positivity, Real.cos_sq_le_one _⟩
+  · rw [hlaw]
+    have h0 := gateLaw_nonneg θ k
+    have h1 := gateLaw_le_one θ k
+    rw [abs_le]
+    constructor <;> nlinarith
+  · rw [hlaw]
+    have hg : gateLaw θ 0 = 1 := by rw [gateLaw_eq]; simp
+    rw [hg, show (1 - m) * (1 / 2) + m * 1 - 1 = -((1 - m) / 2) by ring, abs_neg,
+      abs_of_nonneg (by linarith)]
+  · rw [tsum_eq_sum (s := s) (fun c hc => by
+        simp only [Set.indicator_apply]; split_ifs <;> simp [hout c hc]),
+      Finset.sum_pair hns]
+    rw [Set.indicator_of_notMem (by simpa using hfo_none),
+      Set.indicator_of_mem (by simpa using hfo_some 0)]
+    simp [mixLaw]
 
 end OIBridge.FinCapOrbit
 
