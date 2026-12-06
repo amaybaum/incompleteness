@@ -1,5 +1,6 @@
 import Mathlib
 import OIBridge.RecordFibreIdentification
+import OIBridge.SubstratumInterfaceAudit
 
 /-!
 # OI-OBS-FOUND: record formation by a subsystem of one reversible dynamics
@@ -907,6 +908,269 @@ theorem persist_construction (h₀ h₁ : ℕ) :
 
 end Persist
 
+section Lattice
+
+variable {ι Q : Type} [DecidableEq ι]
+
+/-- Site `i` reads site `j` (Main §3.3, the edge relation of `G_φ`): for some state, changing
+only the `j`th component changes the `i`th output component. -/
+def Reads (φ : (ι → Q) → (ι → Q)) (i j : ι) : Prop :=
+  ∃ s s' : ι → Q, (∀ k, k ≠ j → s k = s' k) ∧ φ s i ≠ φ s' i
+
+/-- The region `R`, started in the configuration `r` with its complement free, registers some
+function of the complement at time `t`. -/
+def RegionFormsRecord (φ : (ι → Q) → (ι → Q)) (R : Finset ι) (r : R → Q) (t : ℕ) : Prop :=
+  ∃ x x' : ι → Q, (∀ i (hi : i ∈ R), x i = r ⟨i, hi⟩) ∧ (∀ i (hi : i ∈ R), x' i = r ⟨i, hi⟩) ∧
+    ∃ i ∈ R, (φ^[t] x) i ≠ (φ^[t] x') i
+
+/-- **Path lemma.** On finitely many sites, an output component that reads no site of `D` is
+unchanged by any change confined to `D`. -/
+theorem eq_of_not_reads (φ : (ι → Q) → (ι → Q)) (i : ι) (D : Finset ι)
+    (hD : ∀ j ∈ D, ¬ Reads φ i j) :
+    ∀ s s' : ι → Q, (∀ k, k ∉ D → s k = s' k) → φ s i = φ s' i := by
+  induction D using Finset.induction_on with
+  | empty =>
+    intro s s' h
+    rw [funext fun k => h k (Finset.notMem_empty k)]
+  | insert j D hjD ih =>
+    intro s s' h
+    have h1 : φ s i = φ (Function.update s j (s' j)) i := by
+      by_contra hne
+      refine hD j (Finset.mem_insert_self j D) ⟨s, Function.update s j (s' j), ?_, hne⟩
+      intro k hk
+      rw [Function.update_of_ne hk]
+    rw [h1]
+    refine ih (fun j' hj' => hD j' (Finset.mem_insert_of_mem hj')) _ _ fun k hk => ?_
+    by_cases hkj : k = j
+    · subst hkj
+      simp
+    · rw [Function.update_of_ne hkj]
+      exact h k (by simp [hkj, hk])
+
+/-- The single-coordinate form: with no edge from `i` to a site outside `R`, the `i`th output
+depends only on `R`. -/
+theorem dependsOnlyOn_of_not_reads [Fintype ι] (φ : (ι → Q) → (ι → Q)) (i : ι) (R : Finset ι)
+    (h : ∀ j ∉ R, ¬ Reads φ i j) :
+    OIBridge.RegionTower.DependsOnlyOn (fun s => φ s i) R := by
+  intro s s' hs
+  refine eq_of_not_reads φ i (Finset.univ.filter (· ∉ R)) (fun j hj => h j (by simpa using hj))
+    s s' fun k hk => hs k (by simpa using hk)
+
+/-- **OF-1.4.** On finitely many sites, a region registers some function of its complement, for
+some initial configuration of the region and some time, iff one of its sites reads a site
+outside it. -/
+theorem region_formsRecord_iff [Fintype ι] (φ : (ι → Q) → (ι → Q)) (R : Finset ι) :
+    (∃ r t, RegionFormsRecord φ R r t) ↔ ∃ i ∈ R, ∃ j ∉ R, Reads φ i j := by
+  constructor
+  · rintro ⟨r, t, x, x', hx, hx', i, hi, hne⟩
+    by_contra hno
+    push Not at hno
+    have hdep : ∀ i ∈ R, OIBridge.RegionTower.DependsOnlyOn (fun s => φ s i) R :=
+      fun i hi => dependsOnlyOn_of_not_reads φ i R (hno i hi)
+    have key : ∀ t : ℕ, ∀ i ∈ R, (φ^[t] x) i = (φ^[t] x') i := by
+      intro t
+      induction t with
+      | zero => intro i hi; simp [hx i hi, hx' i hi]
+      | succ t ih =>
+        intro i hi
+        rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+        exact hdep i hi _ _ ih
+    exact hne (key t i hi)
+  · rintro ⟨i, hi, j, hj, s, s', hss', hne⟩
+    refine ⟨fun k => s k.1, 1, s, s', fun _ _ => rfl, fun k hk => ?_, i, hi, hne⟩
+    exact (hss' k fun e => hj (e ▸ hk)).symm
+
+end Lattice
+
+section Wave
+
+open OIBridge.SubstratumInterfaceAudit (dir waveF waveRule)
+open OIBridge.SecondOrderCircuit (leap curOf)
+
+/-- For `L ≥ 3` the unit step along axis `k` arises from exactly one direction. -/
+theorem dir_eq_single_iff {d L : ℕ} (hL : 3 ≤ L) (p : Fin d × Bool) (k : Fin d) :
+    dir d L p = Pi.single k 1 ↔ p = (k, true) := by
+  have : Fact (1 < L) := ⟨by omega⟩
+  rcases p with ⟨k', b⟩
+  cases b
+  · simp only [dir, Bool.false_eq_true, if_false, Prod.mk.injEq, Bool.false_eq_true, and_false,
+      iff_false]
+    intro h
+    have hk := congrFun h k
+    by_cases hkk : k' = k
+    · subst hkk
+      simp only [Pi.neg_apply, Pi.single_eq_same] at hk
+      have h2 : ((2 : ℕ) : ZMod L) = 0 := by
+        push_cast
+        linear_combination -hk
+      rw [ZMod.natCast_eq_zero_iff] at h2
+      have := Nat.le_of_dvd (by norm_num) h2
+      omega
+    · simp [Ne.symm hkk] at hk
+  · simp only [dir, if_true, Prod.mk.injEq, and_true]
+    constructor
+    · intro h
+      by_contra hne
+      have := congrFun h k'
+      simp [hne] at this
+    · rintro rfl
+      rfl
+
+/-- For `L ≥ 3`, under the wave rule with alphabet `ZMod 2` and `α = 1`, every site reads its
+forward neighbour along each axis. -/
+theorem wave_reads {d L : ℕ} [NeZero L] (hL : 3 ≤ L) (i : Fin d → ZMod L) (k : Fin d) :
+    Reads (leap (waveRule d L 2 1).F) i (i + Pi.single k 1) := by
+  set j := i + Pi.single k 1
+  let s : (Fin d → ZMod L) → ZMod 2 × ZMod 2 := fun _ => (0, 0)
+  refine ⟨s, Function.update s j (0, 1), fun m hm => (Function.update_of_ne hm _ _).symm, ?_⟩
+  intro h
+  have h2 := congrArg Prod.snd h
+  have hsum : ∀ c : (Fin d → ZMod L) → ZMod 2,
+      (waveRule d L 2 1).F c i = ∑ p : Fin d × Bool, c (i + dir d L p) := by
+    intro c
+    show (1 : ZMod 2) * _ = _
+    rw [one_mul]
+  simp only [OIBridge.SecondOrderCircuit.leap_apply] at h2
+  rw [hsum, hsum] at h2
+  have hc1 : ∀ p : Fin d × Bool,
+      curOf (Function.update s j (0, 1)) (i + dir d L p) = if p = (k, true) then 1 else 0 := by
+    intro p
+    rw [OIBridge.SecondOrderCircuit.curOf_apply, Function.update_apply]
+    have : (i + dir d L p = j) ↔ p = (k, true) := by
+      rw [add_right_inj]
+      exact dir_eq_single_iff hL p k
+    by_cases hp : p = (k, true)
+    · rw [if_pos (this.2 hp), if_pos hp]
+    · rw [if_neg (fun e => hp (this.1 e)), if_neg hp]
+  have hc0 : ∀ p : Fin d × Bool, curOf s (i + dir d L p) = 0 := fun _ => rfl
+  simp only [hc0, hc1, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h2
+  have hsi : (Function.update s j (0, 1) i).1 = 0 := by
+    rw [Function.update_apply]
+    split_ifs <;> rfl
+  rw [hsi] at h2
+  exact absurd h2 (by decide)
+
+/-- On the torus, a nonempty region closed under every forward axis step is everything. -/
+theorem torus_boundary {d L : ℕ} [NeZero L] (R : Finset (Fin d → ZMod L)) (hR : R.Nonempty)
+    (hRu : R ≠ Finset.univ) : ∃ i ∈ R, ∃ k : Fin d, i + Pi.single k 1 ∉ R := by
+  by_contra hno
+  push Not at hno
+  have hn : ∀ (n : ℕ) (k : Fin d) (i), i ∈ R → i + n • (Pi.single k 1 : Fin d → ZMod L) ∈ R := by
+    intro n k
+    induction n with
+    | zero => intro i hi; simpa using hi
+    | succ n ih =>
+      intro i hi
+      rw [succ_nsmul, ← add_assoc]
+      exact hno _ (ih i hi) k
+  have hsingle : ∀ (k : Fin d) (a : ZMod L) (i), i ∈ R → i + Pi.single k a ∈ R := by
+    intro k a i hi
+    have : (Pi.single k a : Fin d → ZMod L) = a.val • (Pi.single k 1 : Fin d → ZMod L) := by
+      funext m
+      by_cases hm : m = k
+      · subst hm; simp
+      · simp [hm]
+    rw [this]
+    exact hn _ k i hi
+  have hall : ∀ (v : Fin d → ZMod L) (i), i ∈ R → i + v ∈ R := by
+    intro v
+    have hs : ∀ S : Finset (Fin d), ∀ i ∈ R, i + ∑ k ∈ S, Pi.single k (v k) ∈ R := by
+      intro S
+      induction S using Finset.induction_on with
+      | empty => intro i hi; simpa using hi
+      | insert a S haS ih =>
+        intro i hi
+        rw [Finset.sum_insert haS]
+        have e : ∀ x y : Fin d → ZMod L, i + (x + y) = (i + y) + x := fun x y => by abel
+        rw [e]
+        exact hsingle a (v a) _ (ih i hi)
+    intro i hi
+    have := hs Finset.univ i hi
+    rwa [Finset.univ_sum_single] at this
+  obtain ⟨i₀, hi₀⟩ := hR
+  apply hRu
+  ext y
+  simp only [Finset.mem_univ, iff_true]
+  have := hall (y - i₀) i₀ hi₀
+  rwa [add_sub_cancel] at this
+
+/-- **OF-1.4, instance (conditional on ledger item (xiii)).** For `L ≥ 3`, under the wave rule
+with alphabet `ZMod 2` and `α = 1`, every proper nonempty region of the torus registers some
+function of its complement. -/
+theorem wave_region_registers {d L : ℕ} [NeZero L] (hL : 3 ≤ L) (R : Finset (Fin d → ZMod L))
+    (hR : R.Nonempty) (hRu : R ≠ Finset.univ) :
+    ∃ r t, RegionFormsRecord (leap (waveRule d L 2 1).F) R r t := by
+  obtain ⟨i, hi, k, hk⟩ := torus_boundary R hR hRu
+  exact (region_formsRecord_iff _ R).2 ⟨i, hi, _, hk, wave_reads hL i k⟩
+
+/-- At `L = 2` the wave rule with alphabet `ZMod 2` is identically zero. -/
+theorem waveF_L2_eq_zero (d : ℕ) (c : (Fin d → ZMod 2) → ZMod 2) (i : Fin d → ZMod 2) :
+    (waveRule d 2 2 1).F c i = 0 := by
+  show (1 : ZMod 2) * ∑ p : Fin d × Bool, c (i + dir d 2 p) = 0
+  rw [one_mul, Fintype.sum_prod_type]
+  refine Finset.sum_eq_zero fun k _ => ?_
+  rw [Fintype.sum_bool]
+  have : dir d 2 (k, false) = dir d 2 (k, true) := by
+    simp only [dir, Bool.false_eq_true, if_false, if_true]
+    funext m
+    exact CharTwo.neg_eq _
+  rw [this]
+  exact CharTwo.add_self_eq_zero _
+
+/-- **OF-1.4, control.** At `L = 2` the two neighbours along an axis coincide, the wave rule with
+alphabet `ZMod 2` vanishes, every site is decoupled, and no region registers. -/
+theorem wave_L2_no_register (d : ℕ) (R : Finset (Fin d → ZMod 2))
+    (r : R → ZMod 2 × ZMod 2) (t : ℕ) :
+    ¬ RegionFormsRecord (leap (waveRule d 2 2 1).F) R r t := by
+  intro h
+  obtain ⟨i, hi, j, hj, s, s', hss', hne⟩ := (region_formsRecord_iff _ R).1 ⟨r, t, h⟩
+  apply hne
+  simp only [OIBridge.SecondOrderCircuit.leap_apply, waveF_L2_eq_zero]
+  rw [hss' i fun e => hj (e ▸ hi)]
+
+end Wave
+
+section Autonomous
+
+variable {V A : Type*} [Finite V] [Finite A] [Nonempty A]
+
+omit [Finite A] in
+theorem autonomous_holder_bijective (φ : {φ : Equiv.Perm (V × A) // VAutonomous ⇑φ}) :
+    Function.Bijective fun v => (φ.1 (v, Classical.arbitrary A)).1 := by
+  refine ⟨Finite.injective_iff_surjective.2 ?_, ?_⟩ <;>
+  · intro w
+    obtain ⟨⟨v, a⟩, hva⟩ := φ.1.surjective (w, Classical.arbitrary A)
+    exact ⟨v, (φ.2 v _ a).trans (congrArg Prod.fst hva)⟩
+
+omit [Finite V] [Nonempty A] in
+theorem autonomous_fibre_bijective (φ : {φ : Equiv.Perm (V × A) // VAutonomous ⇑φ}) (v : V) :
+    Function.Bijective fun a => (φ.1 (v, a)).2 := by
+  have hinj : Function.Injective fun a => (φ.1 (v, a)).2 := by
+    intro a a' h
+    have := φ.1.injective (Prod.ext (φ.2 v a a') h)
+    exact (Prod.mk.inj this).2
+  exact ⟨hinj, Finite.injective_iff_surjective.1 hinj⟩
+
+/-- The holder-autonomous bijections of `V × A` are exactly the shears `(v, a) ↦ (g v, τ v a)`. -/
+noncomputable def autonomousEquiv :
+    {φ : Equiv.Perm (V × A) // VAutonomous ⇑φ} ≃ Equiv.Perm V × (V → Equiv.Perm A) where
+  toFun φ := (Equiv.ofBijective _ (autonomous_holder_bijective φ),
+    fun v => Equiv.ofBijective _ (autonomous_fibre_bijective φ v))
+  invFun p := ⟨Equiv.prodShear p.1 p.2, fun _ _ _ => rfl⟩
+  left_inv φ := by
+    refine Subtype.ext (Equiv.ext fun s => ?_)
+    obtain ⟨v, a⟩ := s
+    exact Prod.ext (φ.2 v _ a) rfl
+  right_inv p := Prod.ext (Equiv.ext fun _ => rfl) (funext fun _ => Equiv.ext fun _ => rfl)
+
+/-- **OF-1.5.** The holder-autonomous bijections of `V × A` number `|V|! (|A|!)^|V|`. -/
+theorem card_autonomous :
+    Nat.card {φ : Equiv.Perm (V × A) // VAutonomous ⇑φ} =
+      (Nat.card V).factorial * (Nat.card A).factorial ^ Nat.card V := by
+  rw [Nat.card_congr autonomousEquiv, Nat.card_prod, Nat.card_perm, Nat.card_fun, Nat.card_perm]
+
+end Autonomous
+
 section Controls
 
 /-- **Control (REC-CHAR bound binds).** No bijection of `Fin 3 × Bool` lets a three-state holder
@@ -1025,3 +1289,9 @@ end ObsFound
 #print axioms ObsFound.persist_lt_lcm
 #print axioms ObsFound.persist_quadratic
 #print axioms ObsFound.persist_construction
+#print axioms ObsFound.eq_of_not_reads
+#print axioms ObsFound.region_formsRecord_iff
+#print axioms ObsFound.wave_reads
+#print axioms ObsFound.wave_region_registers
+#print axioms ObsFound.wave_L2_no_register
+#print axioms ObsFound.card_autonomous

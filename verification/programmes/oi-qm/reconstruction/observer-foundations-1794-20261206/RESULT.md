@@ -27,21 +27,34 @@ lists only `propext`, `Classical.choice` and `Quot.sound` (section 2).
 | REC-CHAR-E controls | `control_swapEnv_direct` (independent), `control_env_prepared_bit`, `control_env_unprepared_bit` | PROVED |
 | LIN-REC (OF-6.3) | `lin_rec`, `lin_holder`, `lin_rec_dynamics` | PROVED |
 | LIN-REC controls | `control_lin_otp`, `control_lin_copy` (countercontrol) | PROVED |
-| OF-1.4, `waveRule` instance and its `L = 2` control | not built | OPEN |
-| OF-1.5 | not built | OPEN |
+| OF-1.4 and path lemma | `region_formsRecord_iff`, `eq_of_not_reads`, `dependsOnlyOn_of_not_reads` | PROVED |
+| OF-1.4 instance, conditional on ledger item (xiii) | `wave_reads`, `torus_boundary`, `wave_region_registers` | PROVED |
+| OF-1.4 control (`L = 2`) | `waveF_L2_eq_zero`, `wave_L2_no_register` | PROVED |
+| OF-1.5 | `card_autonomous`, via `autonomousEquiv` | PROVED |
 | OF-2 rung target | `persist_lt_lcm`, `persist_quadratic`, `persist_construction` (section 6) | PROVED |
 | OF-2.2 | not built | OPEN |
 | OF-3 to OF-6 (other than LIN-REC) | not built | OPEN |
 
 `delayedPerm` is built from an explicit function and its explicit inverse, as review 2 required,
-in place of the plan's `Equiv.ofBijective` form. The `OIBridge.RegionTower` import of plan §5 is
-not yet present; it enters with OF-1.4.
+in place of the plan's `Equiv.ofBijective` form. In place of the plan's direct
+`OIBridge.RegionTower` import, the file imports `OIBridge.SubstratumInterfaceAudit` (for `waveRule`,
+`dir` and, through it, `leap` and `RegionTower.DependsOnlyOn`). The (→) half of OF-1.4 is proved by
+direct induction on time from the path lemma, not through `iterate_dependsOnlyOn_ball`. Plan §5
+registers OF-1.4 by its definitions and content, not by an exact signature; the statements are
+recorded in the kernel file.
 
-**Rung verdicts.** At scope OF-1.1 to OF-1.3 with REC-CHAR and REC-CHAR-E, the core propositions
-and every named control are PROVED. The OF-2 rung target is PROVED as registered (section 6);
-OF-2.2 is OPEN. The OF-1 rung as registered also contains OF-1.4, whose
-`L = 2` control is OPEN, and OF-1.5, which is OPEN; the OF-1 rung reads NOT ESTABLISHED until they
-are PROVED. No other rung verdict is recorded.
+**Rung verdicts.**
+- OF-1: the core propositions (REC-CHAR with REC-CHAR-E, OF-1.1, OF-1.3, OF-1.4, OF-1.5) and every
+  named control (`delayed_record`, the one-time pad, the `L = 2` control) are PROVED. Verdict:
+  ESTABLISHED at the following scope. Finite holder and target; necessity for every fixed
+  bijection at every time; sufficiency by an arbitrary bijection of the carrier, not a local or
+  native update; OF-1.4 for finitely many sites and any update, its `waveRule` instance
+  conditional on ledger item (xiii) with alphabet `ZMod 2`, `α = 1` and `L ≥ 3`.
+- OF-2: the registered target statements and the named controls (`copy_eternal`,
+  `conveyor_eternal`) are PROVED. The target is settled for a bit (`k = 2`, `Θ(N²)`, section 6);
+  the least carrier for `k ≥ 3` beyond the upper bound, and OF-2.2, are OPEN. No rung verdict is
+  recorded for OF-2.
+- No other rung verdict is recorded.
 
 The controls `control_three_*`, `control_two_*`, `control_env_prepared_bit` and
 `control_env_unprepared_bit` are computed through the theorems; they are non-vacuity checks
@@ -52,7 +65,7 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 38 propositions listed below. 36 print
+The file ends with one `#print axioms` line for each of the 44 propositions listed below. 42 print
 "depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
 "does not depend on any axioms".
 
@@ -94,6 +107,12 @@ The file ends with one `#print axioms` line for each of the 38 propositions list
     'ObsFound.persist_lt_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.persist_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.persist_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.eq_of_not_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.region_formsRecord_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_region_registers' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_L2_no_register' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.card_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -103,7 +122,7 @@ commit and were OPEN. LIN-REC (`lin_rec`, `lin_holder`, `lin_rec_dynamics`), reg
 §5 as second wave, was proved before the first-wave report: a deviation from plan §9 stop 6,
 recorded here. The coordinator's later instruction to continue with the second wave authorizes the
 second wave only; it does not authorize the earlier construction of LIN-REC retroactively. The
-first-wave lemmas and controls are built in this push, before OF-1.4.
+first-wave lemmas and controls were built before OF-1.4.
 
 ## 4. Scope
 
@@ -112,6 +131,13 @@ and finiteness are not used. It is not yet applied to the native update: `ruleDy
 `Equiv` on `ι → V × V`, and applying LIN-REC needs (i) additivity of `leap` for additive `F`
 (true for `waveF`) and (ii) an `AddEquiv` splitting the sites into holder, target and
 environment regions. Both are second-wave work with §7(ii).
+
+OF-1.4's equivalence holds for any update on finitely many sites; `Reads` is Main §3.3's edge
+relation of `G_φ`, unsymmetrized. Its `waveRule` instance uses the second-order form of ledger
+item (xiii), a posit of the selected lattice model, and holds conditionally on it; it says that
+every proper nonempty region of the torus is coupled to its complement in one step, not that the
+region holds a record of any particular quantity. At `L = 2` with alphabet `ZMod 2` the wave rule
+vanishes, so that update is site-local.
 
 REC-CHAR's sufficiency witness is an arbitrary bijection of `V × A`; it shows which carriers
 admit recording, not that a local or native update realizes it. Its necessity half constrains
@@ -139,7 +165,8 @@ questions of #866 or the readiness records.
 - **LIN-REC: ELABORATING.** It is the standard unknown-input observability fact for linear
   channels; its use here is instrumental for §7(ii).
 - OF-1.1, OF-1.3 and OF-2.1: ELABORATING, as the plan expected.
-- OF-2 target (`persist_*`): its classification is left to the result review.
+- OF-2 target (`persist_*`), OF-1.4 and OF-1.5: their classification is left to the result
+  review.
 
 ## 6. OF-2: registered signatures and evidence
 
