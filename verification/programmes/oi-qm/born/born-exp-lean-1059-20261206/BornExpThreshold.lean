@@ -2359,3 +2359,713 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.lemL_three_eval_neg_one
 #print axioms OIBorn.ExpThreshold.lemLOf_neg
 #print axioms OIBorn.ExpThreshold.lemL_pos_of_comp_coeff_nonneg
+
+/-! ## Lemma L in the kernel (AMENDMENT-1, session 3)
+
+The paper proof of RESULT §14.B, formalized.
+* Step 1, the closed form `2 L_r = 2 D_P − (2(X − 1))^n · 2Q`: `lemL_closed`, from Mathlib's
+  Chebyshev product formula `T_mul_T`, the Chebyshev differential equation and the product
+  formula `sq_sub_one_mul_U_mul_U`.
+* Step 2, the coefficients: `coeff_T_comp` identifies the coefficient of `t^i` in `T_k(1 + t)`
+  with `pd (k²) i = ∏_{l<i} (k² − l²)/((2l + 1)(l + 1))`; `lemL_coeff` collects them.
+* Step 3, the convexity bound: `pd_conv`. Step 4: `pd_step4`. Step 5: the certificate
+  `lemM_nonneg`, which reduces to nonnegative coefficients in `a, b`, the step `lemK_step` and
+  the downward induction `lemK`. Step 6: the vanishing `pd_nat_eq_zero`.
+* L-coef: `lemL_comp_coeff_nonneg`. Lemma L: `lemL_pos`, through `lemL_pos_of_comp_coeff_nonneg`.
+
+These are statements about `ℝ[X]` and `ℝ` alone. -/
+
+namespace OIBorn.ExpThreshold
+
+section LemmaLKernel
+
+open Polynomial.Chebyshev
+
+
+lemma derivative_two_pow (r : ℕ) : derivative ((2 : ℝ[X]) ^ r) = 0 := by
+  rw [show (2 : ℝ[X]) ^ r = Polynomial.C (2 ^ r) by rw [Polynomial.C_pow]; rfl]
+  exact derivative_C
+
+lemma derivative_X_sub_one_pow (k : ℕ) :
+    derivative ((X - 1 : ℝ[X]) ^ (k + 1)) = ((k : ℝ[X]) + 1) * (X - 1) ^ k := by
+  rw [derivative_pow]; simp
+
+lemma lemF_derivative (m : ℕ) :
+    derivative (lemF (m + 2)) = 2 ^ (m + 2) * ((m : ℝ[X]) + 2) * (X - 1) ^ (m + 1)
+      - 2 * ((m : ℝ[X]) + 2) * U ℝ ((m : ℤ) + 1) := by
+  unfold lemF
+  rw [derivative_sub, derivative_mul, derivative_two_pow, derivative_mul,
+    show m + 2 = (m + 1) + 1 by ring, derivative_X_sub_one_pow, T_derivative_eq_U]
+  simp only [derivative_ofNat, zero_mul, zero_add]
+  push_cast
+  rw [show (m : ℤ) + 1 + 1 - 1 = m + 1 by ring]
+  ring
+
+lemma lemF_ode (m : ℕ) :
+    derivative (derivative (lemF (m + 2))) * (X ^ 2 - 1) + derivative (lemF (m + 2)) * X
+      = 2 ^ (m + 2) * ((m : ℝ[X]) + 2) * (X - 1) ^ (m + 1) * (((m : ℝ[X]) + 1) * (X + 1) + X)
+        - 2 * ((m : ℝ[X]) + 2) ^ 2 * T ℝ ((m : ℤ) + 2) := by
+  have hode := one_sub_X_sq_mul_derivative_derivative_T_eq_poly_in_T (R := ℝ) ((m : ℤ) + 2)
+  simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, id] at hode
+  have hA1 : derivative ((2 : ℝ[X]) ^ (m + 2) * (X - 1) ^ (m + 2))
+      = 2 ^ (m + 2) * (((m : ℝ[X]) + 1) + 1) * (X - 1) ^ (m + 1) := by
+    rw [derivative_mul, derivative_two_pow, show m + 2 = (m + 1) + 1 by ring,
+      derivative_X_sub_one_pow]
+    push_cast; ring
+  have hA2 : derivative (2 ^ (m + 2) * (((m : ℝ[X]) + 1) + 1) * (X - 1) ^ (m + 1))
+      = 2 ^ (m + 2) * (((m : ℝ[X]) + 1) + 1) * (((m : ℝ[X]) + 1) * (X - 1) ^ m) := by
+    rw [derivative_mul, derivative_X_sub_one_pow]
+    simp only [derivative_mul, derivative_two_pow, derivative_add, derivative_natCast,
+      derivative_one, zero_mul, zero_add, mul_zero, add_zero]
+  have hT2 : ∀ p : ℝ[X], derivative (2 * p) = 2 * derivative p := by
+    intro p; rw [derivative_mul]; simp
+  have hF : lemF (m + 2) = (2 : ℝ[X]) ^ (m + 2) * (X - 1) ^ (m + 2) - 2 * T ℝ ((m : ℤ) + 2) := by
+    unfold lemF; push_cast; ring
+  rw [hF, derivative_sub, hA1, hT2, derivative_sub, hA2, hT2]
+  push_cast at hode ⊢
+  linear_combination (2 : ℝ[X]) * hode
+
+
+
+lemma two_X_mul_T (k : ℤ) : 2 * X * T ℝ k = T ℝ (k + 1) + T ℝ (k - 1) := by
+  have := T_mul_T (R := ℝ) k 1
+  rw [T_one] at this; linear_combination this
+
+lemma UU_base0 (a : ℤ) : 2 * (X ^ 2 - 1) * U ℝ a = T ℝ (a + 2) - T ℝ a := by
+  have h1 := one_sub_X_sq_mul_U_eq_pol_in_T (R := ℝ) a
+  have h2 := two_X_mul_T (a + 1)
+  rw [show a + 1 + 1 = a + 2 by ring, show a + 1 - 1 = a by ring] at h2
+  linear_combination (-2) * h1 - h2
+
+lemma UU_base1 (a : ℤ) : 2 * (X ^ 2 - 1) * U ℝ a * (2 * X) = T ℝ (a + 3) - T ℝ (a - 1) := by
+  have h0 := UU_base0 a
+  have h3 := two_X_mul_T (a + 2)
+  have h4 := two_X_mul_T a
+  rw [show a + 2 + 1 = a + 3 by ring, show a + 2 - 1 = a + 1 by ring] at h3
+  linear_combination (2 * X) * h0 + h3 - h4
+
+lemma sq_sub_one_mul_U_mul_U_aux (a : ℤ) (b : ℕ) :
+    2 * (X ^ 2 - 1) * U ℝ a * U ℝ b = T ℝ (a + b + 2) - T ℝ (a - b) ∧
+    2 * (X ^ 2 - 1) * U ℝ a * U ℝ ((b : ℤ) + 1) = T ℝ (a + (b + 1) + 2) - T ℝ (a - (b + 1)) := by
+  induction b with
+  | zero =>
+    refine ⟨?_, ?_⟩
+    · have := UU_base0 a
+      simp only [Nat.cast_zero, U_zero, mul_one, add_zero, sub_zero]; exact this
+    · have := UU_base1 a
+      simp only [Nat.cast_zero, zero_add, U_one]
+      rw [show a + 1 + 2 = a + 3 by ring]; exact this
+  | succ b ih =>
+    obtain ⟨ih1, ih2⟩ := ih
+    refine ⟨by push_cast; exact ih2, ?_⟩
+    have hU := U_add_two (R := ℝ) (b : ℤ)
+    have hA := T_add_two (R := ℝ) (a + (b + 1) + 1)
+    have hB := T_add_two (R := ℝ) (a - (b + 2))
+    push_cast
+    rw [show (b : ℤ) + 1 + 1 = b + 2 by ring, hU]
+    rw [show a + (b + 2) + 2 = a + (b + 1) + 1 + 2 by ring, hA,
+      show a + (b + 1) + 1 + 1 = a + (b + 1) + 2 by ring]
+    rw [show a - (b + 2) + 2 = a - b by ring, show a - (b + 2) + 1 = a - (b + 1) by ring] at hB
+    have ih1' : 2 * (X ^ 2 - 1) * U ℝ a * U ℝ b = T ℝ (a + (b + 1) + 1) - T ℝ (a - b) := by
+      rw [show a + (b + 1) + 1 = a + b + 2 by ring]; exact ih1
+    linear_combination (2 * X) * ih2 - ih1' + hB
+
+lemma sq_sub_one_mul_U_mul_U (a : ℤ) (b : ℕ) :
+    2 * (X ^ 2 - 1) * U ℝ a * U ℝ b = T ℝ (a + b + 2) - T ℝ (a - b) :=
+  (sq_sub_one_mul_U_mul_U_aux a b).1
+
+
+
+/-- The `T`-part of the closed form, doubled: `2 D_P` with `n = m + 1`. -/
+noncomputable def lemDP (m : ℕ) : ℝ[X] :=
+  ((m : ℝ[X]) + 2) * T ℝ (3 * (m : ℤ) + 4)
+    + 2 * (1 + 2 * ((m : ℝ[X]) + 1) - ((m : ℝ[X]) + 1) ^ 2) * T ℝ ((m : ℤ) + 2)
+    + (2 * ((m : ℝ[X]) + 1) + 1) * ((m : ℝ[X]) + 2) * T ℝ (m : ℤ)
+
+/-- The cofactor of `(2(X − 1))^n` in the closed form, doubled: `2 Q` with `n = m + 1`. -/
+noncomputable def lemQ (m : ℕ) : ℝ[X] :=
+  ((m : ℝ[X]) + 2) * T ℝ (2 * (m : ℤ) + 3)
+    + 2 * ((m : ℝ[X]) + 1) * ((m : ℝ[X]) + 2) * T ℝ (2 * (m : ℤ) + 2)
+    + (2 * ((m : ℝ[X]) + 1) + 1) * ((m : ℝ[X]) + 2) * T ℝ (2 * (m : ℤ) + 1)
+    + 2 * (1 + 2 * ((m : ℝ[X]) + 1) - ((m : ℝ[X]) + 1) ^ 2) * T ℝ 1
+    + 2 * (3 * ((m : ℝ[X]) + 1) ^ 2 + ((m : ℝ[X]) + 1)) * T ℝ 0
+
+/-- Closed form (paper Step 1): `2 L_r = 2 D_P − (2(X − 1))^n · 2Q`, with `r = m + 2`,
+`n = m + 1`. -/
+lemma lemL_closed (m : ℕ) :
+    2 * lemL (m + 2) = lemDP m - 2 ^ (m + 1) * (X - 1) ^ (m + 1) * lemQ m := by
+  have hc1 : ((m + 2 - 1 : ℕ) : ℝ[X]) = (m : ℝ[X]) + 1 := by
+    rw [show m + 2 - 1 = m + 1 by omega]; push_cast; ring
+  have hi2 : ((m + 2 : ℕ) : ℤ) - 2 = (m : ℤ) := by push_cast; ring
+  have hi1 : ((m + 2 : ℕ) : ℤ) - 1 = (m : ℤ) + 1 := by push_cast; ring
+  unfold lemL lemLOf
+  rw [hc1, hi2, hi1, lemF_ode, lemF_derivative]
+  have hF : lemF (m + 2) = 2 ^ (m + 2) * (X - 1) ^ (m + 2) - 2 * T ℝ ((m : ℤ) + 2) := by
+    unfold lemF; push_cast; ring
+  rw [hF]
+  unfold lemDP lemQ
+  -- product identities, `n = m + 1`
+  have I1 := T_mul_T (R := ℝ) ((m : ℤ) + 1) ((m : ℤ) + 1)
+  rw [show (m : ℤ) + 1 + ((m : ℤ) + 1) = 2 * m + 2 by ring, show (m : ℤ) + 1 - ((m : ℤ) + 1) = 0 by ring,
+    T_zero] at I1
+  have I2 := T_mul_T (R := ℝ) (2 * (m : ℤ) + 3) ((m : ℤ) + 1)
+  rw [show 2 * (m : ℤ) + 3 + ((m : ℤ) + 1) = 3 * m + 4 by ring,
+    show 2 * (m : ℤ) + 3 - ((m : ℤ) + 1) = m + 2 by ring] at I2
+  have I3 := T_mul_T (R := ℝ) (2 * (m : ℤ) + 2) ((m : ℤ) + 2)
+  rw [show 2 * (m : ℤ) + 2 + ((m : ℤ) + 2) = 3 * m + 4 by ring,
+    show 2 * (m : ℤ) + 2 - ((m : ℤ) + 2) = m by ring] at I3
+  have I4 := two_X_mul_T ((m : ℤ) + 1)
+  rw [show (m : ℤ) + 1 + 1 = m + 2 by ring, show (m : ℤ) + 1 - 1 = m by ring] at I4
+  have I5 := sq_sub_one_mul_U_mul_U ((m : ℤ) + 1) m
+  rw [show (m : ℤ) + 1 + m + 2 = 2 * m + 3 by ring, show (m : ℤ) + 1 - m = 1 by ring, T_one] at I5
+  have I6 := UU_base0 (m : ℤ)
+  have I7 := T_mul_T (R := ℝ) ((m : ℤ) + 2) ((m : ℤ) + 1)
+  rw [show (m : ℤ) + 2 + ((m : ℤ) + 1) = 2 * m + 3 by ring,
+    show (m : ℤ) + 2 - ((m : ℤ) + 1) = 1 by ring, T_one] at I7
+  have I8 := T_mul_T (R := ℝ) (m : ℤ) ((m : ℤ) + 1)
+  rw [show (m : ℤ) + ((m : ℤ) + 1) = 2 * m + 1 by ring,
+    show (m : ℤ) - ((m : ℤ) + 1) = -1 by ring, T_neg_one] at I8
+  have I9 := two_X_mul_T (2 * (m : ℤ) + 2)
+  rw [show 2 * (m : ℤ) + 2 + 1 = 2 * m + 3 by ring, show 2 * (m : ℤ) + 2 - 1 = 2 * m + 1 by ring] at I9
+  rw [T_one, T_zero]
+  have hW : ∀ N W : ℝ[X], N = (m : ℝ[X]) + 1 → W = 2 ^ (m + 1) * (X - 1) ^ (m + 1) →
+      2 * (N * (2 ^ (m + 2) * ((m : ℝ[X]) + 2) * (X - 1) ^ (m + 1)
+        - 2 * ((m : ℝ[X]) + 2) * U ℝ ((m : ℤ) + 1)) * (X ^ 2 - 1) * U ℝ (m : ℤ) * T ℝ ((m : ℤ) + 1)
+        + N ^ 2 * (2 ^ (m + 2) * (X - 1) ^ (m + 2) - 2 * T ℝ ((m : ℤ) + 2))
+        - (2 ^ (m + 2) * ((m : ℝ[X]) + 2) * (X - 1) ^ (m + 1) * (((m : ℝ[X]) + 1) * (X + 1) + X)
+          - 2 * ((m : ℝ[X]) + 2) ^ 2 * T ℝ ((m : ℤ) + 2)) * T ℝ ((m : ℤ) + 1) ^ 2)
+      = ((m : ℝ[X]) + 2) * T ℝ (3 * (m : ℤ) + 4)
+        + 2 * (1 + 2 * N - N ^ 2) * T ℝ ((m : ℤ) + 2)
+        + (2 * N + 1) * ((m : ℝ[X]) + 2) * T ℝ (m : ℤ)
+        - W * (((m : ℝ[X]) + 2) * T ℝ (2 * (m : ℤ) + 3)
+          + 2 * N * ((m : ℝ[X]) + 2) * T ℝ (2 * (m : ℤ) + 2)
+          + (2 * N + 1) * ((m : ℝ[X]) + 2) * T ℝ (2 * (m : ℤ) + 1)
+          + 2 * (1 + 2 * N - N ^ 2) * X + 2 * (3 * N ^ 2 + N) * 1) := by
+    intro N W hN hW
+    subst hN hW
+    linear_combination
+      (2 * ((m : ℝ[X]) + 2) ^ 2 * T ℝ ((m : ℤ) + 2) - 2 * ((m : ℝ[X]) + 2)
+        * (2 ^ (m + 1) * (X - 1) ^ (m + 1)) * (((m : ℝ[X]) + 2) * X + ((m : ℝ[X]) + 1))) * I1
+      - ((m : ℝ[X]) + 1) * ((m : ℝ[X]) + 2) * I2 + ((m : ℝ[X]) + 2) ^ 2 * I3
+      + ((m : ℝ[X]) + 1) * ((m : ℝ[X]) + 2) * I4
+      - 2 * ((m : ℝ[X]) + 1) * ((m : ℝ[X]) + 2) * T ℝ ((m : ℤ) + 1) * I5
+      + 2 * ((m : ℝ[X]) + 1) * ((m : ℝ[X]) + 2) * (2 ^ (m + 1) * (X - 1) ^ (m + 1))
+        * T ℝ ((m : ℤ) + 1) * I6
+      + ((m : ℝ[X]) + 1) * ((m : ℝ[X]) + 2) * (2 ^ (m + 1) * (X - 1) ^ (m + 1)) * I7
+      - ((m : ℝ[X]) + 1) * ((m : ℝ[X]) + 2) * (2 ^ (m + 1) * (X - 1) ^ (m + 1)) * I8
+      - ((m : ℝ[X]) + 2) ^ 2 * (2 ^ (m + 1) * (X - 1) ^ (m + 1)) * I9
+  exact hW _ _ rfl rfl
+
+
+
+
+/-- `pd x i = ∏_{l<i} (x − l²)/((2l+1)(l+1))`; with `x = k²` it is the coefficient of `t^i`
+in `T_k(1 + t)`. -/
+noncomputable def pd (x : ℝ) (i : ℕ) : ℝ :=
+  ∏ l ∈ Finset.range i, ((x - (l : ℝ) ^ 2) / ((2 * l + 1) * (l + 1)))
+
+lemma pd_zero (x : ℝ) : pd x 0 = 1 := by simp [pd]
+
+/-- Recurrence of `pd` in `i`. -/
+lemma pd_succ (x : ℝ) (i : ℕ) :
+    pd x (i + 1) = pd x i * ((x - (i : ℝ) ^ 2) / ((2 * i + 1) * (i + 1))) := by
+  unfold pd; rw [Finset.prod_range_succ]
+
+lemma pd_succ' (x : ℝ) (i : ℕ) :
+    (2 * i + 1) * (i + 1) * pd x (i + 1) = (x - (i : ℝ) ^ 2) * pd x i := by
+  rw [pd_succ]; field_simp
+
+lemma pd_nat_eq_zero (k i : ℕ) (h : k < i) : pd ((k : ℝ) ^ 2) i = 0 := by
+  unfold pd
+  apply Finset.prod_eq_zero (Finset.mem_range.mpr h)
+  simp
+
+lemma coeff_T_comp (k : ℕ) (i : ℕ) :
+    ((T ℝ (k : ℤ)).comp (X + 1)).coeff i = pd ((k : ℝ) ^ 2) i := by
+  have h1 : (T ℝ (k : ℤ)).comp (X + 1) = taylor 1 (T ℝ (k : ℤ)) := by
+    rw [taylor_apply]; simp
+  rw [h1, taylor_coeff]
+  have h2 := iterate_derivative_T_eval_one_eq_div (𝔽 := ℝ) (k : ℤ) i
+  have h3 : (i.factorial : ℝ) * (hasseDeriv i (T ℝ (k : ℤ))).eval 1
+      = (derivative^[i] (T ℝ (k : ℤ))).eval 1 := by
+    rw [← factorial_smul_hasseDeriv]
+    simp [nsmul_eq_mul]
+  have hf : (i.factorial : ℝ) ≠ 0 := by positivity
+  have h4 : (hasseDeriv i (T ℝ (k : ℤ))).eval 1
+      = (derivative^[i] (T ℝ (k : ℤ))).eval 1 / (i.factorial : ℝ) := by
+    rw [eq_div_iff hf, mul_comm]; exact h3
+  rw [h4, h2]
+  unfold pd
+  rw [Finset.prod_div_distrib, Finset.prod_mul_distrib]
+  have hfac : (i.factorial : ℝ) = ∏ l ∈ Finset.range i, ((l : ℝ) + 1) := by
+    rw [← Finset.prod_range_add_one_eq_factorial]; push_cast; rfl
+  rw [hfac]
+  push_cast
+  rw [div_div]
+
+lemma pd_one (x : ℝ) : pd x 1 = x := by
+  rw [pd_succ, pd_zero]; simp
+
+lemma pd_self (k : ℕ) : pd ((k : ℝ) ^ 2) k = 2 ^ (k - 1) := by
+  rw [← coeff_T_comp]
+  have hX : (X + 1 : ℝ[X]) = X + Polynomial.C 1 := by simp
+  rw [hX]
+  have hdeg : ((T ℝ (k : ℤ)).comp (X + Polynomial.C 1)).natDegree = k := by
+    rw [natDegree_comp, natDegree_T, natDegree_X_add_C]; simp
+  have hlc := leadingCoeff_comp (p := T ℝ (k : ℤ)) (q := X + Polynomial.C 1)
+    (by rw [natDegree_X_add_C]; norm_num)
+  rw [leadingCoeff, hdeg] at hlc
+  rw [hlc, leadingCoeff_T, leadingCoeff_X_add_C]
+  simp
+
+lemma pd_self_pred (k : ℕ) (hk : 1 ≤ k) :
+    pd ((k : ℝ) ^ 2) (k - 1) = k * 2 ^ (k - 1) := by
+  have h := pd_succ' ((k : ℝ) ^ 2) (k - 1)
+  rw [Nat.sub_add_cancel hk, pd_self k] at h
+  have hc : ((k - 1 : ℕ) : ℝ) = k - 1 := by rw [Nat.cast_sub hk]; simp
+  rw [hc] at h
+  have h2 : (2 * ((k : ℝ) - 1) + 1) ≠ 0 := by
+    have : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    linarith
+  have h3 : ((k : ℝ) ^ 2 - ((k : ℝ) - 1) ^ 2) = 2 * ((k : ℝ) - 1) + 1 := by ring
+  rw [h3] at h
+  have := mul_left_cancel₀ h2
+    (show (2 * ((k : ℝ) - 1) + 1) * (k * 2 ^ (k - 1)) = (2 * ((k : ℝ) - 1) + 1) *
+      pd ((k : ℝ) ^ 2) (k - 1) by linear_combination h)
+  linear_combination -this
+
+lemma pd_nonneg (x : ℝ) (i : ℕ) (h : ∀ l < i, (l : ℝ) ^ 2 ≤ x) : 0 ≤ pd x i := by
+  unfold pd
+  apply Finset.prod_nonneg
+  intro l hl
+  have := h l (Finset.mem_range.mp hl)
+  apply div_nonneg (by linarith); positivity
+
+/-- Cross relation between `T_k` and `T_{k+1}` coefficients. -/
+lemma pd_cross (k : ℝ) (j : ℕ) (hj : 1 ≤ j) :
+    k * (k + 1 - j) * pd ((k + 1) ^ 2) j = (k + 1) * (k + j) * pd (k ^ 2) j := by
+  induction j, hj using Nat.le_induction with
+  | base => rw [pd_one, pd_one]; push_cast; ring
+  | succ j hj ih =>
+    have e1 := pd_succ' ((k + 1) ^ 2) j
+    have e2 := pd_succ' (k ^ 2) j
+    have hd : (2 * (j : ℝ) + 1) * (j + 1) ≠ 0 := by positivity
+    apply mul_left_cancel₀ hd
+    push_cast
+    linear_combination (k * (k - j)) * e1 - ((k + 1) * (k + j + 1)) * e2
+      + ((k - j) * (k + 1 + j)) * ih
+
+/-- Step 4 bound: `pd ((3n+1)²) n ≥ 2^(n+1) (n+1)²`. -/
+lemma pd_step4 (n : ℕ) (hn : 1 ≤ n) :
+    2 ^ (n + 1) * ((n : ℝ) + 1) ^ 2 ≤ pd ((3 * (n : ℝ) + 1) ^ 2) n := by
+  have key : ∀ i, 1 ≤ i → i ≤ n →
+      (3 * (n : ℝ) + 1) ^ 2 * 2 ^ (i - 1) ≤ pd ((3 * (n : ℝ) + 1) ^ 2) i := by
+    intro i hi
+    induction i, hi using Nat.le_induction with
+    | base => intro _; rw [pd_one]; simp
+    | succ i hi ih =>
+      intro hin
+      have ih' := ih (by omega)
+      rw [pd_succ]
+      have hiR : (i : ℝ) + 1 ≤ n := by exact_mod_cast hin
+      have hi1 : (1 : ℝ) ≤ i := by exact_mod_cast hi
+      have hfac : 2 ≤ ((3 * (n : ℝ) + 1) ^ 2 - (i : ℝ) ^ 2) / ((2 * i + 1) * (i + 1)) := by
+        rw [le_div_iff₀ (by positivity)]; nlinarith
+      have hp : (0 : ℝ) ≤ (3 * (n : ℝ) + 1) ^ 2 * 2 ^ (i - 1) := by positivity
+      calc (3 * (n : ℝ) + 1) ^ 2 * 2 ^ (i + 1 - 1)
+          = (3 * (n : ℝ) + 1) ^ 2 * 2 ^ (i - 1) * 2 := by
+            rw [show i + 1 - 1 = (i - 1) + 1 by omega, pow_succ]; ring
+        _ ≤ pd ((3 * (n : ℝ) + 1) ^ 2) i * (((3 * (n : ℝ) + 1) ^ 2 - (i : ℝ) ^ 2) /
+              ((2 * i + 1) * (i + 1))) := mul_le_mul ih' hfac (by norm_num) (le_trans hp ih')
+  have h := key n hn le_rfl
+  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have h2 : (2 : ℝ) ^ (n + 1) = 4 * 2 ^ (n - 1) := by
+    rw [show n + 1 = (n - 1) + 2 by omega, pow_add]; ring
+  rw [h2]
+  have hp : (0 : ℝ) < 2 ^ (n - 1) := by positivity
+  have hsq : 4 * ((n : ℝ) + 1) ^ 2 ≤ (3 * (n : ℝ) + 1) ^ 2 := by nlinarith
+  calc 4 * 2 ^ (n - 1) * ((n : ℝ) + 1) ^ 2 = 4 * ((n : ℝ) + 1) ^ 2 * 2 ^ (n - 1) := by ring
+    _ ≤ (3 * (n : ℝ) + 1) ^ 2 * 2 ^ (n - 1) := mul_le_mul_of_nonneg_right hsq hp.le
+    _ ≤ _ := h
+
+
+/-- Three-point convexity of `x ↦ pd x i` to the right of its roots, with monotonicity and
+nonnegativity there. -/
+lemma pd_conv (i : ℕ) (x1 x2 x3 : ℝ) (hroot : ∀ l < i, (l : ℝ) ^ 2 ≤ x1) (h12 : x1 ≤ x2)
+    (h23 : x2 ≤ x3) :
+    (x3 - x1) * pd x2 i ≤ (x2 - x1) * pd x3 i + (x3 - x2) * pd x1 i ∧
+      0 ≤ pd x1 i ∧ pd x1 i ≤ pd x2 i ∧ pd x2 i ≤ pd x3 i := by
+  induction i with
+  | zero => simp only [pd_zero]; refine ⟨by linarith, by norm_num, le_rfl, le_rfl⟩
+  | succ i ih =>
+    obtain ⟨C, h0, hm12, hm23⟩ := ih (fun l hl => hroot l (by omega))
+    have hi : (i : ℝ) ^ 2 ≤ x1 := hroot i (by omega)
+    set d : ℝ := (2 * i + 1) * (i + 1) with hd
+    have hdpos : 0 < d := by positivity
+    set u1 := (x1 - (i : ℝ) ^ 2) / d
+    set u2 := (x2 - (i : ℝ) ^ 2) / d
+    set u3 := (x3 - (i : ℝ) ^ 2) / d
+    have hu1 : 0 ≤ u1 := div_nonneg (by linarith) hdpos.le
+    have hu12 : u1 ≤ u2 := div_le_div_of_nonneg_right (by linarith) hdpos.le
+    have hu23 : u2 ≤ u3 := div_le_div_of_nonneg_right (by linarith) hdpos.le
+    rw [pd_succ, pd_succ, pd_succ]
+    set p1 := pd x1 i
+    set p2 := pd x2 i
+    set p3 := pd x3 i
+    set α := x2 - x1
+    set β := x3 - x2
+    have hα : 0 ≤ α := by simp only [α]; linarith
+    have hβ : 0 ≤ β := by simp only [β]; linarith
+    have hx31 : x3 - x1 = α + β := by simp only [α, β]; ring
+    rw [hx31] at C ⊢
+    have h2 : (α + β) * u2 = α * u3 + β * u1 := by
+      simp only [u1, u2, u3, α, β]; field_simp; ring
+    have hk1 : (α + β) * p2 * u2 ≤ (α * p3 + β * p1) * u2 :=
+      mul_le_mul_of_nonneg_right C (le_trans hu1 hu12)
+    have hk2 : (α * p3 + β * p1) * ((α + β) * u2) ≤ (α + β) * (α * (p3 * u3) + β * (p1 * u1)) := by
+      rw [h2]
+      have : 0 ≤ α * β * ((p3 - p1) * (u3 - u1)) :=
+        mul_nonneg (mul_nonneg hα hβ) (mul_nonneg (by linarith) (by linarith))
+      nlinarith
+    refine ⟨?_, mul_nonneg h0 hu1, mul_le_mul hm12 hu12 hu1 (le_trans h0 hm12),
+      mul_le_mul hm23 hu23 (le_trans hu1 hu12) (le_trans h0 (le_trans hm12 hm23))⟩
+    rcases (add_nonneg hα hβ).lt_or_eq with hpos | hzero
+    · have : (α + β) * ((α + β) * (p2 * u2)) ≤ (α + β) * (α * (p3 * u3) + β * (p1 * u1)) := by
+        nlinarith
+      exact le_of_mul_le_mul_left this hpos
+    · have ha0 : α = 0 := by linarith
+      have hb0 : β = 0 := by linarith
+      rw [ha0, hb0]; simp
+
+
+
+lemma comp_C_mul_T (a : ℝ) (k : ℕ) (i : ℕ) :
+    ((Polynomial.C a * T ℝ (k : ℤ)).comp (X + 1)).coeff i = a * pd ((k : ℝ) ^ 2) i := by
+  rw [mul_comp, C_comp, coeff_C_mul, coeff_T_comp]
+
+/-- Coefficients of `t ↦ 2 L_r(1 + t)`, `r = m + 2`, `n = m + 1`. -/
+lemma lemL_coeff (m i : ℕ) :
+    2 * ((lemL (m + 2)).comp (X + 1)).coeff i =
+      ((m : ℝ) + 2) * pd (((3 * m + 4 : ℕ) : ℝ) ^ 2) i
+      + 2 * (2 - (m : ℝ) ^ 2) * pd (((m + 2 : ℕ) : ℝ) ^ 2) i
+      + (2 * (m : ℝ) + 3) * ((m : ℝ) + 2) * pd (((m : ℕ) : ℝ) ^ 2) i
+      - (if m + 1 ≤ i then 2 ^ (m + 1) *
+          (((m : ℝ) + 2) * pd (((2 * m + 3 : ℕ) : ℝ) ^ 2) (i - (m + 1))
+          + 2 * ((m : ℝ) + 1) * ((m : ℝ) + 2) * pd (((2 * m + 2 : ℕ) : ℝ) ^ 2) (i - (m + 1))
+          + (2 * (m : ℝ) + 3) * ((m : ℝ) + 2) * pd (((2 * m + 1 : ℕ) : ℝ) ^ 2) (i - (m + 1))
+          + 2 * (2 - (m : ℝ) ^ 2) * pd (((1 : ℕ) : ℝ) ^ 2) (i - (m + 1))
+          + 2 * (3 * ((m : ℝ) + 1) ^ 2 + ((m : ℝ) + 1)) * pd (((0 : ℕ) : ℝ) ^ 2) (i - (m + 1)))
+        else 0) := by
+  have h2 : 2 * ((lemL (m + 2)).comp (X + 1)).coeff i = ((2 * lemL (m + 2)).comp (X + 1)).coeff i := by
+    rw [mul_comp, ofNat_comp]; simp
+  rw [h2, lemL_closed]
+  have hDP : lemDP m = Polynomial.C ((m : ℝ) + 2) * T ℝ ((3 * m + 4 : ℕ) : ℤ)
+      + Polynomial.C (2 * (2 - (m : ℝ) ^ 2)) * T ℝ ((m + 2 : ℕ) : ℤ)
+      + Polynomial.C ((2 * (m : ℝ) + 3) * ((m : ℝ) + 2)) * T ℝ ((m : ℕ) : ℤ) := by
+    unfold lemDP; simp only [map_add, map_mul, map_sub, map_pow, map_natCast, map_ofNat]
+    push_cast; ring
+  have hQ : lemQ m = Polynomial.C ((m : ℝ) + 2) * T ℝ ((2 * m + 3 : ℕ) : ℤ)
+      + Polynomial.C (2 * ((m : ℝ) + 1) * ((m : ℝ) + 2)) * T ℝ ((2 * m + 2 : ℕ) : ℤ)
+      + Polynomial.C ((2 * (m : ℝ) + 3) * ((m : ℝ) + 2)) * T ℝ ((2 * m + 1 : ℕ) : ℤ)
+      + Polynomial.C (2 * (2 - (m : ℝ) ^ 2)) * T ℝ ((1 : ℕ) : ℤ)
+      + Polynomial.C (2 * (3 * ((m : ℝ) + 1) ^ 2 + ((m : ℝ) + 1))) * T ℝ ((0 : ℕ) : ℤ) := by
+    unfold lemQ; simp only [map_add, map_mul, map_sub, map_pow, map_natCast, map_ofNat, map_one]
+    push_cast; ring
+  have hW : ((2 : ℝ[X]) ^ (m + 1) * (X - 1) ^ (m + 1) * lemQ m).comp (X + 1)
+      = Polynomial.C (2 ^ (m + 1)) * (X ^ (m + 1) * (lemQ m).comp (X + 1)) := by
+    rw [mul_comp, mul_comp, pow_comp, pow_comp, sub_comp, X_comp, one_comp]
+    simp only [map_pow, map_ofNat, ofNat_comp]; ring
+  rw [sub_comp, coeff_sub, hW, coeff_C_mul, coeff_X_pow_mul', hDP, hQ]
+  simp only [add_comp, coeff_add, comp_C_mul_T]
+  split_ifs <;> ring
+
+
+
+/-- `B(j)` of the paper proof (Step 5). -/
+def lemB (n j : ℝ) : ℝ :=
+  (2 * n + 1) * (2 * n + j) * (2 * n + j - 1) + 4 * n ^ 2 * (2 * n + j - 1) * (2 * n + 1 - j)
+    + (4 * n ^ 2 - 1) * (2 * n + 1 - j) * (2 * n - j)
+
+/-- The monotonicity certificate: with `j = 1 + a` and `2n = j + 1 + b`, `a, b ≥ 0`, the
+polynomial `M/2` has nonnegative coefficients in `a, b`. -/
+lemma lemM_nonneg (n j : ℝ) (a b : ℕ) (hj : j = a + 1) (hn : 2 * n = a + b + 2) :
+    0 ≤ (2 * n + j - 1) * (2 * n + 2 * j + 1) * (n + j + 1) * lemB n (j + 1)
+      - (2 * j + 1) * (j + 1) * (4 * n + j + 1) * lemB n j := by
+  have hn' : n = ((a : ℝ) + b + 2) / 2 := by linarith
+  subst hj hn'
+  simp only [lemB]
+  ring_nf
+  positivity
+
+lemma lemK_step (n j X Y X' Y' P : ℝ) (hj1 : 1 ≤ j) (hj2 : j + 1 ≤ 2 * n) (hY : 0 ≤ Y)
+    (hP : 0 < P)
+    (hYr : (2 * j + 1) * (j + 1) * Y' = ((2 * n) ^ 2 - j ^ 2) * Y)
+    (hXr : (2 * (n + j) + 1) * (n + j + 1) * X' = ((3 * n + 1) ^ 2 - (n + j) ^ 2) * X)
+    (hM : 0 ≤ (2 * n + j - 1) * (2 * n + 2 * j + 1) * (n + j + 1) * lemB n (j + 1)
+      - (2 * j + 1) * (j + 1) * (4 * n + j + 1) * lemB n j)
+    (h : P * lemB n (j + 1) * Y' ≤ 2 * n * (2 * n + 1 - (j + 1)) * (2 * n + (j + 1) - 1) * X') :
+    P * lemB n j * Y ≤ 2 * n * (2 * n + 1 - j) * (2 * n + j - 1) * X := by
+  have hn : 1 ≤ n := by linarith
+  have c1 : 0 < (2 * j + 1) * (j + 1) := by positivity
+  have c2 : 0 < (2 * (n + j) + 1) * (n + j + 1) := by positivity
+  -- multiply `h` by `c1 * c2` and substitute the recurrences
+  have h1 := mul_le_mul_of_nonneg_left h (mul_pos c1 c2).le
+  have hL : (2 * j + 1) * (j + 1) * ((2 * (n + j) + 1) * (n + j + 1)) *
+      (P * lemB n (j + 1) * Y') =
+      (2 * (n + j) + 1) * (n + j + 1) * P * lemB n (j + 1) * (((2 * n) ^ 2 - j ^ 2) * Y) := by
+    rw [← hYr]; ring
+  have hR : (2 * j + 1) * (j + 1) * ((2 * (n + j) + 1) * (n + j + 1)) *
+      (2 * n * (2 * n + 1 - (j + 1)) * (2 * n + (j + 1) - 1) * X') =
+      (2 * j + 1) * (j + 1) * (2 * n * (2 * n + 1 - (j + 1)) * (2 * n + (j + 1) - 1)) *
+        (((3 * n + 1) ^ 2 - (n + j) ^ 2) * X) := by
+    rw [← hXr]; ring
+  rw [hL, hR] at h1
+  -- cancel `(2n − j)(2n + j) > 0`
+  have he : 0 < (2 * n - j) * (2 * n + j) := by
+    apply mul_pos <;> linarith
+  have E : (2 * (n + j) + 1) * (n + j + 1) * P * lemB n (j + 1) * Y ≤
+      2 * n * (2 * j + 1) * (j + 1) * (2 * n + 1 - j) * (4 * n + 1 + j) * X := by
+    have h2 : (2 * n - j) * (2 * n + j) * ((2 * (n + j) + 1) * (n + j + 1) * P * lemB n (j + 1) * Y)
+        ≤ (2 * n - j) * (2 * n + j) *
+          (2 * n * (2 * j + 1) * (j + 1) * (2 * n + 1 - j) * (4 * n + 1 + j) * X) := by
+      have e1 : (2 * n - j) * (2 * n + j) * ((2 * (n + j) + 1) * (n + j + 1) * P * lemB n (j + 1) * Y)
+          = (2 * (n + j) + 1) * (n + j + 1) * P * lemB n (j + 1) * (((2 * n) ^ 2 - j ^ 2) * Y) := by
+        ring
+      have e2 : (2 * n - j) * (2 * n + j) *
+          (2 * n * (2 * j + 1) * (j + 1) * (2 * n + 1 - j) * (4 * n + 1 + j) * X)
+          = (2 * j + 1) * (j + 1) * (2 * n * (2 * n + 1 - (j + 1)) * (2 * n + (j + 1) - 1)) *
+            (((3 * n + 1) ^ 2 - (n + j) ^ 2) * X) := by ring
+      rw [e1, e2]; exact h1
+    exact le_of_mul_le_mul_left h2 he
+  -- the certificate
+  have hMY : 0 ≤ P * Y * ((2 * n + j - 1) * (2 * n + 2 * j + 1) * (n + j + 1) * lemB n (j + 1)
+      - (2 * j + 1) * (j + 1) * (4 * n + j + 1) * lemB n j) :=
+    mul_nonneg (mul_nonneg hP.le hY) hM
+  have c3 : 0 < (2 * j + 1) * (j + 1) * (4 * n + j + 1) := by positivity
+  have hfin : (2 * j + 1) * (j + 1) * (4 * n + j + 1) * (P * lemB n j * Y) ≤
+      (2 * j + 1) * (j + 1) * (4 * n + j + 1) * (2 * n * (2 * n + 1 - j) * (2 * n + j - 1) * X) := by
+    have hjj : 0 ≤ 2 * n + j - 1 := by linarith
+    have E' := mul_le_mul_of_nonneg_left E hjj
+    nlinarith
+  exact le_of_mul_le_mul_left hfin c3
+
+
+
+/-- Step 5 bound, by downward induction from `j = 2n` (`n = m + 1`). -/
+lemma lemK (m : ℕ) : ∀ d : ℕ, d ≤ 2 * m + 1 →
+    2 ^ (m + 1) * lemB ((m : ℝ) + 1) ((2 * m + 2 - d : ℕ) : ℝ) *
+        pd ((2 * (m : ℝ) + 2) ^ 2) (2 * m + 2 - d) ≤
+      2 * ((m : ℝ) + 1) * (2 * ((m : ℝ) + 1) + 1 - ((2 * m + 2 - d : ℕ) : ℝ)) *
+        (2 * ((m : ℝ) + 1) + ((2 * m + 2 - d : ℕ) : ℝ) - 1) *
+        pd ((3 * (m : ℝ) + 4) ^ 2) (m + 1 + (2 * m + 2 - d)) := by
+  intro d
+  induction d with
+  | zero =>
+    intro _
+    simp only [Nat.sub_zero]
+    have hY : pd ((2 * (m : ℝ) + 2) ^ 2) (2 * m + 2) = 2 ^ (2 * m + 1) := by
+      have := pd_self (2 * m + 2); push_cast at this; rw [this]
+    have hX : pd ((3 * (m : ℝ) + 4) ^ 2) (m + 1 + (2 * m + 2)) = (3 * (m : ℝ) + 4) * 2 ^ (3 * m + 3) := by
+      have := pd_self_pred (3 * m + 4) (by omega)
+      rw [show 3 * m + 4 - 1 = m + 1 + (2 * m + 2) by omega] at this
+      push_cast at this; rw [this, show m + 1 + (2 * m + 2) = 3 * m + 3 by ring]
+    rw [hY, hX]
+    unfold lemB
+    push_cast
+    apply le_of_eq
+    ring
+  | succ d ih =>
+    intro hd
+    have ih' := ih (by omega)
+    set j : ℕ := 2 * m + 2 - (d + 1) with hjdef
+    have hjd : 2 * m + 2 - d = j + 1 := by omega
+    rw [hjd] at ih'
+    have hj1 : 1 ≤ j := by omega
+    have hj2 : j + 1 ≤ 2 * m + 2 := by omega
+    have hYr := pd_succ' ((2 * (m : ℝ) + 2) ^ 2) j
+    have hXr := pd_succ' ((3 * (m : ℝ) + 4) ^ 2) (m + 1 + j)
+    rw [show m + 1 + j + 1 = m + 1 + (j + 1) by ring] at hXr
+    have hYnn : 0 ≤ pd ((2 * (m : ℝ) + 2) ^ 2) j := by
+      apply pd_nonneg; intro l hl
+      have : (l : ℝ) ≤ 2 * m + 2 := by exact_mod_cast (by omega : l ≤ 2 * m + 2)
+      have : (0 : ℝ) ≤ l := by positivity
+      nlinarith
+    have hM := lemM_nonneg ((m : ℝ) + 1) (j : ℝ) (j - 1) (2 * m + 1 - j)
+      (by rw [Nat.cast_sub hj1]; push_cast; ring)
+      (by rw [Nat.cast_sub (by omega : j ≤ 2 * m + 1), Nat.cast_sub hj1]; push_cast; ring)
+    push_cast at ih' hXr ⊢
+    exact lemK_step ((m : ℝ) + 1) (j : ℝ) _ _ _ _ _ (by exact_mod_cast hj1)
+      (by have : ((j : ℝ)) + 1 ≤ 2 * m + 2 := by exact_mod_cast hj2
+          linarith) hYnn (by positivity)
+      (by linear_combination hYr) (by linear_combination hXr) hM ih'
+
+
+lemma pd_natsq_eq_zero (k i : ℕ) (h : k < i) (x : ℝ) (hx : x = (k : ℝ)) : pd (x ^ 2) i = 0 := by
+  subst hx; exact pd_nat_eq_zero k i h
+
+/-- L-coef: every coefficient of `t ↦ L_r(1 + t)` is nonnegative, for every `r ≥ 2`. -/
+theorem lemL_comp_coeff_nonneg (r : ℕ) (hr : 2 ≤ r) (j : ℕ) :
+    0 ≤ ((lemL r).comp (X + 1)).coeff j := by
+  obtain ⟨m, rfl⟩ : ∃ m, r = m + 2 := ⟨r - 2, by omega⟩
+  suffices h : 0 ≤ 2 * ((lemL (m + 2)).comp (X + 1)).coeff j by linarith
+  rw [lemL_coeff]
+  push_cast
+  have hm0 : (0 : ℝ) ≤ m := by positivity
+  rcases Nat.lt_or_ge j (m + 1) with hj | hj
+  · -- Step 3: `j ≤ n − 1`
+    rw [if_neg (by omega)]
+    obtain ⟨C, h0, h12, h23⟩ := pd_conv j ((m : ℝ) ^ 2) (((m : ℝ) + 2) ^ 2) ((3 * (m : ℝ) + 4) ^ 2)
+      (by intro l hl
+          have : (l : ℝ) ≤ m := by exact_mod_cast (by omega : l ≤ m)
+          have : (0 : ℝ) ≤ l := by positivity
+          nlinarith) (by nlinarith) (by nlinarith)
+    set p1 := pd ((m : ℝ) ^ 2) j
+    set p2 := pd (((m : ℝ) + 2) ^ 2) j
+    set p3 := pd ((3 * (m : ℝ) + 4) ^ 2) j
+    have C' : 2 * ((m : ℝ) + 2) * p2 ≤ p3 + (2 * m + 3) * p1 := by
+      have e : 4 * ((m : ℝ) + 1) * (2 * ((m : ℝ) + 2) * p2) ≤ 4 * ((m : ℝ) + 1) * (p3 + (2 * m + 3) * p1) := by
+        nlinarith
+      exact le_of_mul_le_mul_left e (by positivity)
+    have hp3 : 0 ≤ p3 := le_trans h0 (le_trans h12 h23)
+    have hp2 : 0 ≤ p2 := le_trans h0 h12
+    rcases le_total ((m : ℝ) ^ 2) 2 with hs | hs
+    · have : 0 ≤ 2 * (2 - (m : ℝ) ^ 2) * p2 := mul_nonneg (by linarith) hp2
+      nlinarith
+    · have key : ((m : ℝ) + 2) * (((m : ℝ) + 2) * p3 + 2 * (2 - (m : ℝ) ^ 2) * p2
+          + (2 * (m : ℝ) + 3) * ((m : ℝ) + 2) * p1)
+          ≥ (((m : ℝ) + 2) ^ 2 - ((m : ℝ) ^ 2 - 2)) * (p3 + (2 * m + 3) * p1) := by
+        nlinarith [mul_le_mul_of_nonneg_left C' (by linarith : (0 : ℝ) ≤ (m : ℝ) ^ 2 - 2)]
+      have hpos : 0 ≤ (((m : ℝ) + 2) ^ 2 - ((m : ℝ) ^ 2 - 2)) * (p3 + (2 * m + 3) * p1) :=
+        mul_nonneg (by nlinarith) (by positivity)
+      have : 0 ≤ ((m : ℝ) + 2) * (((m : ℝ) + 2) * p3 + 2 * (2 - (m : ℝ) ^ 2) * p2
+          + (2 * (m : ℝ) + 3) * ((m : ℝ) + 2) * p1) := le_trans hpos key
+      rw [sub_zero]
+      exact (mul_nonneg_iff_of_pos_left (by positivity : (0 : ℝ) < (m : ℝ) + 2)).mp this
+  · obtain ⟨k, rfl⟩ : ∃ k, j = m + 1 + k := ⟨j - (m + 1), by omega⟩
+    rw [if_pos (by omega), show m + 1 + k - (m + 1) = k by omega]
+    have hp1 : pd ((m : ℝ) ^ 2) (m + 1 + k) = 0 := pd_natsq_eq_zero m _ (by omega) _ rfl
+    rw [hp1]
+    rcases Nat.eq_zero_or_pos k with hk | hk
+    · -- Step 4: `j = n`
+      subst hk
+      simp only [add_zero, pd_zero, mul_one, mul_zero]
+      have h4 := pd_step4 (m + 1) (by omega)
+      push_cast at h4
+      rw [show 3 * ((m : ℝ) + 1) + 1 = 3 * m + 4 by ring, pow_succ] at h4
+      have h5 := pd_self_pred (m + 2) (by omega)
+      rw [show m + 2 - 1 = m + 1 by omega] at h5
+      push_cast at h5
+      rw [h5]
+      have h6 := mul_le_mul_of_nonneg_left h4 (by positivity : (0 : ℝ) ≤ (m : ℝ) + 2)
+      nlinarith
+    · have hq0 : pd ((0 : ℝ) ^ 2) k = 0 := pd_natsq_eq_zero 0 k hk _ (by simp)
+      rw [hq0, mul_zero, add_zero]
+      -- the `T_{n+1}` and `T_1` terms cancel
+      have hcancel : 2 * (2 - (m : ℝ) ^ 2) * pd (((m : ℝ) + 2) ^ 2) (m + 1 + k)
+          - 2 ^ (m + 1) * (2 * (2 - (m : ℝ) ^ 2) * pd ((1 : ℝ) ^ 2) k) = 0 := by
+        rcases Nat.lt_or_ge k 2 with hk2 | hk2
+        · have hk1 : k = 1 := by omega
+          subst hk1
+          have := pd_self (m + 2)
+          push_cast at this
+          rw [show m + 1 + 1 = m + 2 by ring, this, one_pow, pd_one]
+          ring
+        · rw [pd_natsq_eq_zero (m + 2) _ (by omega) _ (by push_cast; ring),
+            pd_natsq_eq_zero 1 _ (by omega) _ (by simp)]
+          ring
+      rcases Nat.lt_or_ge k (2 * m + 3) with hk3 | hk3
+      · -- Step 5: `1 ≤ j ≤ 2n`
+        have K := lemK m (2 * m + 2 - k) (by omega)
+        rw [show 2 * m + 2 - (2 * m + 2 - k) = k by omega] at K
+        have c1 := pd_cross (2 * (m : ℝ) + 2) k hk
+        rw [show 2 * (m : ℝ) + 2 + 1 = 2 * m + 3 by ring] at c1
+        have c2 := pd_cross (2 * (m : ℝ) + 1) k hk
+        rw [show 2 * (m : ℝ) + 1 + 1 = 2 * m + 2 by ring] at c2
+        set Xv := pd ((3 * (m : ℝ) + 4) ^ 2) (m + 1 + k)
+        set Y := pd ((2 * (m : ℝ) + 2) ^ 2) k
+        set cp := pd ((2 * (m : ℝ) + 3) ^ 2) k
+        set cm := pd ((2 * (m : ℝ) + 1) ^ 2) k
+        have hkR : (k : ℝ) ≤ 2 * m + 2 := by exact_mod_cast (by omega : k ≤ 2 * m + 2)
+        have hk1R : (1 : ℝ) ≤ k := by exact_mod_cast hk
+        set D : ℝ := 2 * ((m : ℝ) + 1) * (2 * ((m : ℝ) + 1) + 1 - k) * (2 * ((m : ℝ) + 1) + k - 1)
+        have hD : 0 < D := by
+          simp only [D]
+          apply mul_pos; apply mul_pos <;> linarith
+          linarith
+        have key : D * (((m : ℝ) + 2) * Xv - 2 ^ (m + 1) * (((m : ℝ) + 2) * cp
+            + 2 * ((m : ℝ) + 1) * ((m : ℝ) + 2) * Y + (2 * (m : ℝ) + 3) * ((m : ℝ) + 2) * cm))
+            = ((m : ℝ) + 2) * (D * Xv - 2 ^ (m + 1) * lemB ((m : ℝ) + 1) k * Y) := by
+          simp only [D, lemB]
+          linear_combination (-(2 : ℝ) ^ (m + 1) * ((m : ℝ) + 2) * (2 * m + 1 + k)) * c1
+            + ((2 : ℝ) ^ (m + 1) * (2 * m + 3) * ((m : ℝ) + 2) * (2 * m + 3 - k)) * c2
+        have hK : 0 ≤ D * Xv - 2 ^ (m + 1) * lemB ((m : ℝ) + 1) k * Y := by
+          simp only [D]; linarith
+        have h7 : 0 ≤ D * (((m : ℝ) + 2) * Xv - 2 ^ (m + 1) * (((m : ℝ) + 2) * cp
+            + 2 * ((m : ℝ) + 1) * ((m : ℝ) + 2) * Y + (2 * (m : ℝ) + 3) * ((m : ℝ) + 2) * cm)) := by
+          rw [key]; positivity
+        have h8 := (mul_nonneg_iff_of_pos_left hD).mp h7
+        linarith [h8, hcancel]
+      · -- Steps 5 (`j = 2n + 1`) and 6: the remaining coefficients vanish
+        have hY0 : pd ((2 * (m : ℝ) + 2) ^ 2) k = 0 :=
+          pd_natsq_eq_zero (2 * m + 2) k (by omega) _ (by push_cast; ring)
+        have hm0' : pd ((2 * (m : ℝ) + 1) ^ 2) k = 0 :=
+          pd_natsq_eq_zero (2 * m + 1) k (by omega) _ (by push_cast; ring)
+        rw [hY0, hm0']
+        rcases Nat.lt_or_ge k (2 * m + 4) with hk4 | hk4
+        · have hk5 : k = 2 * m + 3 := by omega
+          subst hk5
+          have hX := pd_self (3 * m + 4)
+          push_cast at hX
+          rw [show m + 1 + (2 * m + 3) = 3 * m + 4 by ring, hX] at *
+          have hP := pd_self (2 * m + 3)
+          push_cast at hP
+          rw [hP]
+          have e : (2 : ℝ) ^ (3 * m + 3) = 2 ^ (m + 1) * 2 ^ (2 * m + 2) := by
+            rw [← pow_add]; congr 1; ring
+          nlinarith [hcancel, e]
+        · rw [pd_natsq_eq_zero (3 * m + 4) (m + 1 + k) (by omega) (3 * (m : ℝ) + 4) (by push_cast; ring),
+            pd_natsq_eq_zero (2 * m + 3) k (by omega) (2 * (m : ℝ) + 3) (by push_cast; ring)]
+          linarith [hcancel]
+
+/-- Lemma L: `L_r(C) > 0` for every `r ≥ 2` and every real `C ≥ 1`. -/
+theorem lemL_pos (r : ℕ) (hr : 2 ≤ r) (c : ℝ) (hc : 1 ≤ c) : 0 < (lemL r).eval c :=
+  lemL_pos_of_comp_coeff_nonneg r hr (lemL_comp_coeff_nonneg r hr) c hc
+
+end LemmaLKernel
+
+end OIBorn.ExpThreshold
+
+#print axioms OIBorn.ExpThreshold.derivative_two_pow
+#print axioms OIBorn.ExpThreshold.derivative_X_sub_one_pow
+#print axioms OIBorn.ExpThreshold.lemF_derivative
+#print axioms OIBorn.ExpThreshold.lemF_ode
+#print axioms OIBorn.ExpThreshold.two_X_mul_T
+#print axioms OIBorn.ExpThreshold.UU_base0
+#print axioms OIBorn.ExpThreshold.UU_base1
+#print axioms OIBorn.ExpThreshold.sq_sub_one_mul_U_mul_U_aux
+#print axioms OIBorn.ExpThreshold.sq_sub_one_mul_U_mul_U
+#print axioms OIBorn.ExpThreshold.lemDP
+#print axioms OIBorn.ExpThreshold.lemQ
+#print axioms OIBorn.ExpThreshold.lemL_closed
+#print axioms OIBorn.ExpThreshold.pd
+#print axioms OIBorn.ExpThreshold.pd_zero
+#print axioms OIBorn.ExpThreshold.pd_succ
+#print axioms OIBorn.ExpThreshold.pd_succ'
+#print axioms OIBorn.ExpThreshold.pd_nat_eq_zero
+#print axioms OIBorn.ExpThreshold.coeff_T_comp
+#print axioms OIBorn.ExpThreshold.pd_one
+#print axioms OIBorn.ExpThreshold.pd_self
+#print axioms OIBorn.ExpThreshold.pd_self_pred
+#print axioms OIBorn.ExpThreshold.pd_nonneg
+#print axioms OIBorn.ExpThreshold.pd_cross
+#print axioms OIBorn.ExpThreshold.pd_step4
+#print axioms OIBorn.ExpThreshold.pd_conv
+#print axioms OIBorn.ExpThreshold.comp_C_mul_T
+#print axioms OIBorn.ExpThreshold.lemL_coeff
+#print axioms OIBorn.ExpThreshold.lemB
+#print axioms OIBorn.ExpThreshold.lemM_nonneg
+#print axioms OIBorn.ExpThreshold.lemK_step
+#print axioms OIBorn.ExpThreshold.lemK
+#print axioms OIBorn.ExpThreshold.pd_natsq_eq_zero
+#print axioms OIBorn.ExpThreshold.lemL_comp_coeff_nonneg
+#print axioms OIBorn.ExpThreshold.lemL_pos

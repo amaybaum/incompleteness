@@ -869,3 +869,70 @@ There were five web searches and three fetches.
    - **How G4, G5 and GT differ:** as for item 1, they assume normalization only on the finite grid preparations at even `p = 2r`, with a stated bound on the grid size.
 
 Reznick's memoir and Lyubich–Vaserstein concern cubature formulas, designs and isometric embeddings `ℓ_2^m → ℓ_q^n`. Their full texts were not read. Their published statements, as restated by Nozaki–Sawa, do not state or imply L-coef, L or G-row. No novelty is claimed beyond what these searches support.
+
+### B. Kernel proof of L-coef and Lemma L
+
+A new section, `LemmaLKernel`, is added to `BornExpThreshold.lean` after every existing declaration; no existing line changes. It proves the two registered statements of AMENDMENT-1 §3, unchanged:
+- `lemL_comp_coeff_nonneg (r : ℕ) (hr : 2 ≤ r) (j : ℕ) : 0 ≤ ((lemL r).comp (X + 1)).coeff j`;
+- `lemL_pos (r : ℕ) (hr : 2 ≤ r) (c : ℝ) (hc : 1 ≤ c) : 0 < (lemL r).eval c`, from the first through `lemL_pos_of_comp_coeff_nonneg` (§14.D).
+
+**How each step of §14.B is carried.** Throughout, `r = m + 2` and `n = m + 1`.
+- *Step 1.* `lemL_closed` proves `2 L_r = 2 D_P − (2(X − 1))^n · 2Q` for every `m`, with `lemDP` and `lemQ` the doubled `D_P` and `Q`. Its inputs are:
+  - the derivatives of `f_r` (`lemF_derivative`), and Mathlib's Chebyshev differential equation `one_sub_X_sq_mul_derivative_derivative_T_eq_poly_in_T` (`lemF_ode`);
+  - Mathlib's `T_mul_T`;
+  - the product formula `sq_sub_one_mul_U_mul_U`, `2(X² − 1) U_a U_b = T_{a+b+2} − T_{a−b}`, proved here by induction on `b`.
+
+  The proof is one linear combination of nine product identities. It uses no hyperbolic functions.
+- *Step 2.* `coeff_T_comp` proves that the coefficient of `t^i` in `T_k(1 + t)` is `pd (k²) i = ∏_{l<i} (k² − l²)/((2l + 1)(l + 1))`. It uses Taylor's formula and Mathlib's `iterate_derivative_T_eval_one_eq_div`. `lemL_coeff` writes every coefficient of `2 L_r(1 + t)` in these terms.
+- *Step 3* (`i ≤ n − 1`).
+  - `pd_conv` proves, by induction on `i`, three-point convexity, monotonicity and nonnegativity of `x ↦ pd x i` to the right of its roots.
+  - This replaces the real-rootedness argument of §14.B by a direct induction. The bound it gives is the same, `2(n + 1) p_i((n+1)²) ≤ p_i((3n+1)²) + (2n + 1) p_i((n−1)²)`.
+- *Step 4* (`i = n`).
+  - `pd_step4` proves `pd ((3n+1)²) n ≥ 2^(n+1) (n + 1)²`. Each factor with `l ≥ 1` is at least 2, and the factor with `l = 0` is `(3n+1)² ≥ 4(n+1)²`.
+  - This is a shorter route than the ratio induction for `G(n)` in §14.B, to the same inequality.
+  - The value `pd ((n+1)²) n = (n + 1) 2^n` (`pd_self_pred`) comes from Mathlib's `leadingCoeff_T`.
+- *Step 5* (`i = n + j`).
+  - `pd_cross` relates the coefficients of `T_{k+1}` and `T_k`. It gives `c(2n+1, j)` and `c(2n−1, j)` in terms of `c(2n, j)`, which yields `B(j)`.
+  - `lemM_nonneg` proves the certificate. With `j = a + 1` and `2n = a + b + 2`, `M/2` expands (`ring_nf`) into a polynomial in `a, b ≥ 0` whose coefficients `positivity` certifies nonnegative. The computer-algebra step of §14.B is thus kernel-checked.
+  - `lemK_step` and `lemK` prove `2^n B(j) c(2n, j) ≤ 2n(2n + 1 − j)(2n + j − 1) c(3n+1, n+j)` for `1 ≤ j ≤ 2n`, by downward induction from the equality at `j = 2n`. This is the form `F(j) ≤ F(2n) = 1` of §14.B, without division.
+  - The endpoint values `c(k, k) = 2^(k−1)` and `c(k, k − 1) = k 2^(k−1)` come from `leadingCoeff_T`.
+- *Steps 5 (`j = 2n + 1`) and 6.* These are the exact vanishing `pd_nat_eq_zero` and the endpoint values.
+
+**Checks.** The recipe of GENEXP-PLAN §9 was run on the module.
+- Exit 0, with no error and no warning.
+- There is no `sorry`, `admit` or `native_decide` in the file.
+- There are 74 `#print axioms` lines, every one exactly `[propext, Classical.choice, Quot.sound]`. They include `lemL_closed`, `lemL_comp_coeff_nonneg` and `lemL_pos`.
+- Resources (S4 as amended), on the same machine in this session:
+  - the import-only baseline reached 6.43 GB in 4.9 s;
+  - the module reached 7.22 GB in 60 s, which is 0.78 GB above the baseline.
+- The controls of §14.C and §13.D are unchanged and green.
+
+### C. Labels (AMENDMENT-1 §6, over the green controls of §14.C)
+
+| Target | Status |
+|-|-|
+| L-coef (`lemL_comp_coeff_nonneg`) | PROVED (kernel), for every `r ≥ 2` |
+| L (`lemL_pos`) | PROVED (kernel), for every `r ≥ 2` and real `C ≥ 1` |
+| L-tay | not attempted |
+| `exists_lemL_neg`, `exists_lemL_lt_zero`, `exists_lemL_comp_coeff_neg` | not proved; each contradicts a kernel theorem above |
+| G-row, G-pairs, G4, G5, GT | OPEN, labelled by GENEXP-PLAN §4 unchanged |
+
+**Productivity (§A.31).** L-coef and L are proved in the kernel for every `r ≥ 2`, and no source reached states or implies them (§15.A). This meets the gem criterion of AMENDMENT-1 §6. Novelty stays provisional on the two texts not reached in full: Reznick's memoir and Lyubich–Vaserstein.
+
+**Skepticism applied to the favourable outcome.**
+- The kernel statements are the registered ones, verbatim.
+- `lemL` is the definition of AMENDMENT-1 §2, already pinned by C-L1, C-L2, C-L3 and CC-dom.
+- CC-sign shows that the conclusion depends on the sign of `f_r`, so it is not vacuous.
+- The closed form, the coefficient formula and the certificate, the three steps §14.B flagged, are now kernel-checked rather than checked by computer algebra.
+- What Lemma L does not give is unchanged: G-row, and with it G4, G5 and GT, needs the reduction of §13.B, which is not formalized.
+
+### D. Stop and scope
+
+**Stop reached.** `lemL_pos` is proved in the kernel with K-axioms green. As AMENDMENT-1 §5 and the coordinator's instruction require, the unit stops here. Session A3 is not entered, and the owner is to be told that its entry condition is met. No kernel work toward G-row, G-pairs, G4, G5 or GT was done. All three budgeted sessions are now used.
+
+**Scope.** These are polynomial statements about `ℝ[X]`. They are conditional, finite-model mathematics only:
+- H0–H3 and P6 stay open.
+- No growth-in-`r` claim is made beyond Lemma L itself.
+- Exclusion is kept distinct from derivation.
+- No physical derivation of the Born rule is claimed.
+- Physical applicability and physical selection (#914 comment 7456448380) are not addressed.
