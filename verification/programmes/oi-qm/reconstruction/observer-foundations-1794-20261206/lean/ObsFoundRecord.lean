@@ -1322,6 +1322,146 @@ theorem lin_rec_wave {R : Type*} (d L : ℕ) [NeZero L] (H T : Finset (Fin d →
 
 end LinRecNative
 
+section Readout
+
+variable {V A W Q : Type*}
+
+/-- OF-3.1 as first registered, without `[Nonempty V]`, is refuted at `V = Empty`, `W = Unit`:
+the cardinality condition holds and no decoder `Unit → Empty` exists. -/
+theorem ready_copy_iff_counterexample :
+    Fintype.card Empty ≤ Fintype.card Unit ∧
+      ¬ ∃ ψ : Equiv.Perm (Empty × Unit), (∀ v, (ψ (v, ())).1 = v) ∧
+        HoldsRecord (⇑ψ) Prod.snd {s | s.2 = ()} 1 Prod.fst := by
+  refine ⟨by simp, ?_⟩
+  rintro ⟨_, _, d, _⟩
+  exact (d ()).elim
+
+/-- **OF-3.1.** For a nonempty holder, a ready reader can copy the holder's state without
+changing it iff `|V| ≤ |W|`. -/
+theorem ready_copy_iff [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W] [Nonempty V]
+    (w₀ : W) :
+    (∃ ψ : Equiv.Perm (V × W), (∀ v, (ψ (v, w₀)).1 = v) ∧
+        HoldsRecord (⇑ψ) Prod.snd {s | s.2 = w₀} 1 Prod.fst) ↔
+      Fintype.card V ≤ Fintype.card W := by
+  constructor
+  · rintro ⟨ψ, -, d, hd⟩
+    refine Fintype.card_le_of_injective (fun v => (ψ (v, w₀)).2) fun v v' h => ?_
+    have h1 := hd (v, w₀) rfl
+    have h2 := hd (v', w₀) rfl
+    simp only [Function.iterate_one] at h1 h2
+    rw [← h1, ← h2]
+    exact congrArg d h
+  · intro h
+    obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le h
+    let g : {s : V × W // s.2 = w₀} → V × W := fun s => (s.1.1, e s.1.1)
+    have hg : Function.Injective g := by
+      rintro ⟨⟨v, w⟩, hw⟩ ⟨⟨v', w'⟩, hw'⟩ h
+      have hv : v = v' := congrArg Prod.fst h
+      change w = w₀ at hw
+      change w' = w₀ at hw'
+      subst hv hw hw'
+      rfl
+    let ψ := Equiv.extendSubtype (p := fun s : V × W => s.2 = w₀) (Equiv.ofInjective g hg)
+    have hψ : ∀ v, ψ (v, w₀) = (v, e v) := fun v => by
+      show (Equiv.extendSubtype (p := fun s : V × W => s.2 = w₀) (Equiv.ofInjective g hg)) _ = _
+      rw [Equiv.extendSubtype_apply_of_mem (p := fun s : V × W => s.2 = w₀)
+        (Equiv.ofInjective g hg) (v, w₀) rfl]
+      rfl
+    refine ⟨ψ, fun v => by rw [hψ], Function.invFun e, ?_⟩
+    rintro ⟨v, w⟩ hw
+    change w = w₀ at hw
+    subst hw
+    simp only [Function.iterate_one, hψ]
+    exact Function.leftInverse_invFun e.injective v
+
+/-- The holder evolves `t` steps under `φ`, then the reader reads it by one step of `ψ`. -/
+def readStage (φ : Equiv.Perm (V × A)) (t : ℕ) (ψ : Equiv.Perm (V × W)) :
+    (V × A) × W → (V × A) × W :=
+  fun s => (((ψ (((⇑φ)^[t] s.1).1, s.2)).1, ((⇑φ)^[t] s.1).2), (ψ (((⇑φ)^[t] s.1).1, s.2)).2)
+
+/-- **OF-3.1, composite.** The holder keeps its record and the reader acquires it. -/
+theorem copy_preserves_record (φ : Equiv.Perm (V × A)) (ψ : Equiv.Perm (V × W))
+    (P : Set (V × A)) (t : ℕ) (q : V × A → Q) (w₀ : W)
+    (hrec : HoldsRecord (⇑φ) Prod.fst P t q) (hkeep : ∀ v, (ψ (v, w₀)).1 = v)
+    (hread : HoldsRecord (⇑ψ) Prod.snd {s | s.2 = w₀} 1 Prod.fst) :
+    HoldsRecord (readStage φ t ψ) (fun s => s.1.1) {s | s.1 ∈ P ∧ s.2 = w₀} 1 (fun s => q s.1) ∧
+      HoldsRecord (readStage φ t ψ) Prod.snd {s | s.1 ∈ P ∧ s.2 = w₀} 1 (fun s => q s.1) := by
+  obtain ⟨d, hd⟩ := hrec
+  obtain ⟨dr, hdr⟩ := hread
+  refine ⟨⟨d, ?_⟩, ⟨d ∘ dr, ?_⟩⟩
+  · rintro ⟨x, w⟩ ⟨hP, hw⟩
+    change w = w₀ at hw
+    subst hw
+    simp only [Function.iterate_one, readStage, hkeep]
+    exact hd x hP
+  · rintro ⟨x, w⟩ ⟨hP, hw⟩
+    change w = w₀ at hw
+    subst hw
+    have h1 := hdr (((⇑φ)^[t] x).1, w) rfl
+    simp only [Function.iterate_one] at h1
+    simp only [Function.iterate_one, readStage, Function.comp_apply, h1]
+    exact hd x hP
+
+/-- **OF-3.2.** If the interaction leaves the holder unchanged for every reader state, a reader
+whose initial state is unconstrained records no nonconstant function of the holder. -/
+theorem unready_reader_no_record [Nonempty W] (ψ : Equiv.Perm (V × W))
+    (hV : ∀ v w, (ψ (v, w)).1 = v) (t : ℕ) (q : V → Q) (hq : ∃ v v', q v ≠ q v') :
+    ¬ HoldsRecord (⇑ψ) Prod.snd Set.univ t (q ∘ Prod.fst) := by
+  rintro ⟨d, hd⟩
+  obtain ⟨v, v', hne⟩ := hq
+  have hV' : ∀ x : V × W, (ψ x).1 = x.1 := fun x => hV x.1 x.2
+  have hkeep : ∀ n (s : V × W), ((⇑ψ)^[n] s).1 = s.1 := by
+    intro n
+    induction n with
+    | zero => intro s; rfl
+    | succ n ih => intro s; rw [Function.iterate_succ_apply', hV', ih]
+  have hval : ∀ u, d (Classical.arbitrary W) = q u := fun u => by
+    obtain ⟨s, hs⟩ := (ψ.surjective.iterate t) (u, Classical.arbitrary W)
+    have h1 : s.1 = u := by rw [← hkeep t s, hs]
+    have h2 := hd s trivial
+    rw [hs] at h2
+    rw [← h1]
+    exact h2
+  exact hne ((hval v).symm.trans (hval v'))
+
+/-- The controlled-not on two bits. -/
+def cnot : Equiv.Perm (Bool × Bool) :=
+  ⟨fun s => (s.1, xor s.1 s.2), fun s => (s.1, xor s.1 s.2),
+   by rintro ⟨v, w⟩; cases v <;> cases w <;> rfl, by rintro ⟨v, w⟩; cases v <;> cases w <;> rfl⟩
+
+/-- Control: the controlled-not copies a bit into a ready reader without disturbance. -/
+theorem control_cnot_copies :
+    (∀ v, (cnot (v, false)).1 = v) ∧ HoldsRecord (⇑cnot) Prod.snd {s | s.2 = false} 1 Prod.fst := by
+  refine ⟨fun v => rfl, id, ?_⟩
+  rintro ⟨v, w⟩ hw
+  change w = false at hw
+  subst hw
+  cases v <;> rfl
+
+/-- Control: a two-state reader cannot copy a three-state holder. -/
+theorem control_reader_too_small (w₀ : Bool) :
+    ¬ ∃ ψ : Equiv.Perm (Fin 3 × Bool), (∀ v, (ψ (v, w₀)).1 = v) ∧
+        HoldsRecord (⇑ψ) Prod.snd {s | s.2 = w₀} 1 Prod.fst := by
+  rw [ready_copy_iff]
+  simp
+
+/-- Control: with the reader unconstrained, the controlled-not records nothing. -/
+theorem control_cnot_unready : ¬ HoldsRecord (⇑cnot) Prod.snd Set.univ 1 Prod.fst := by
+  rintro ⟨d, hd⟩
+  have h1 := hd (false, false) trivial
+  have h2 := hd (true, true) trivial
+  change d false = false at h1
+  change d false = true at h2
+  rw [h1] at h2
+  exact Bool.false_ne_true h2
+
+/-- Control: the swap, which changes the holder, lets an unconstrained reader record it. -/
+theorem control_reader_swap :
+    HoldsRecord (⇑(Equiv.prodComm Bool Bool)) Prod.snd Set.univ 1 Prod.fst :=
+  ⟨id, fun _ _ => rfl⟩
+
+end Readout
+
 section Controls
 
 /-- **Control (REC-CHAR bound binds).** No bijection of `Fin 3 × Bool` lets a three-state holder
@@ -1475,3 +1615,11 @@ end ObsFound
 #print axioms ObsFound.waveF_L2_eq_zero
 #print axioms ObsFound.control_env_only_prepared_bit
 #print axioms ObsFound.control_card_autonomous_direct
+#print axioms ObsFound.ready_copy_iff_counterexample
+#print axioms ObsFound.ready_copy_iff
+#print axioms ObsFound.copy_preserves_record
+#print axioms ObsFound.unready_reader_no_record
+#print axioms ObsFound.control_cnot_copies
+#print axioms ObsFound.control_reader_too_small
+#print axioms ObsFound.control_cnot_unready
+#print axioms ObsFound.control_reader_swap

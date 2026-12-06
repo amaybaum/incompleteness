@@ -12,7 +12,8 @@ NITS; their findings are applied here.
 ## 1. Labels
 
 Every name below is PROVED in the sense of plan §7: checked, no `sorry`, and `#print axioms`
-lists only `propext`, `Classical.choice` and `Quot.sound` (section 2).
+lists only `propext`, `Classical.choice` and `Quot.sound` (section 2). The one exception is OF-3.1
+as registered, which is REFUTED and REFORMULATED (section 8).
 
 | Item | Names | Label |
 | --- | --- | --- |
@@ -36,7 +37,11 @@ lists only `propext`, `Classical.choice` and `Quot.sound` (section 2).
 | OF-2.2 | not built | OPEN |
 | LIN-REC native application | `leapHom`, `coe_leapHom`, `regionSplit`, `regionSplit_apply`, `splitDyn`, `splitDyn_iterate`, `lin_rec_native` | PROVED |
 | LIN-REC, `waveRule` instance (reading as the substratum's update conditional on ledger items (xiii), (viii) and (x)) | `waveHom`, `coe_waveHom`, `lin_rec_wave` | PROVED |
-| OF-3 | signatures registered in section 8, not built | OPEN |
+| OF-3.1, as registered (without `[Nonempty V]`) | refuted by `ready_copy_iff_counterexample` (PROVED) | REFUTED |
+| OF-3.1, replacement (with `[Nonempty V]`) | `ready_copy_iff` | REFORMULATED; the replacement is PROVED |
+| OF-3.1 composite | `readStage`, `copy_preserves_record` | PROVED |
+| OF-3.2 | `unready_reader_no_record` | PROVED |
+| OF-3 controls | `cnot`, `control_cnot_copies`, `control_reader_too_small`, `control_cnot_unready`, `control_reader_swap` | PROVED |
 | OF-4 to OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -70,7 +75,7 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 55 propositions listed below. 53 print
+The file ends with one `#print axioms` line for each of the 63 propositions listed below. 61 print
 "depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
 "does not depend on any axioms".
 
@@ -129,6 +134,14 @@ The file ends with one `#print axioms` line for each of the 55 propositions list
     'ObsFound.waveF_L2_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_env_only_prepared_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_card_autonomous_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.ready_copy_iff_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.ready_copy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.copy_preserves_record' depends on axioms: [Quot.sound]
+    'ObsFound.unready_reader_no_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_cnot_copies' depends on axioms: [Quot.sound]
+    'ObsFound.control_reader_too_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_cnot_unready' depends on axioms: [Quot.sound]
+    'ObsFound.control_reader_swap' depends on axioms: [Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -193,6 +206,9 @@ questions of #866 or the readiness records.
 - OF-1.5: CONFIRMING (a kernel check of Main §2.3's count; the order of a wreath product).
 - The native application of LIN-REC (`leapHom`, `regionSplit`, `splitDyn`, `lin_rec_native`,
   `lin_rec_wave`): ELABORATING.
+- OF-3 (`ready_copy_iff`, `copy_preserves_record`, `unready_reader_no_record`): CONFIRMING
+  (reversible classical copying; Bennett 1973, 1982). The refutation of OF-3.1 as registered is a
+  defect of the registered statement at an empty holder, not a finding about readout.
 
 ## 6. OF-2: registered signatures and evidence
 
@@ -393,10 +409,10 @@ kernel-checked.
 nothing reaches the holder. This is exact finite computation at the listed sizes only. No general
 statement about single-site holders is made.
 
-## 8. OF-3: registered signatures
+## 8. OF-3: registered signatures and evidence
 
 Plan §5 requires OF-3's signatures in a stage report before they are built. They are registered
-here, OPEN, before any proof attempt. The holder `V` carries the record, the reader `W` reads it
+here as registered before any proof attempt; their labels are in section 1. The holder `V` carries the record, the reader `W` reads it
 by one bijection `ψ` of `V × W`, and `w₀` is the reader's ready state. `HoldsRecord` is the kernel
 file's definition.
 
@@ -444,9 +460,40 @@ theorem control_reader_swap :
     HoldsRecord (⇑(Equiv.prodComm Bool Bool)) Prod.snd Set.univ 1 Prod.fst
 ```
 
+**Reformulation of OF-3.1 (plan §7, REFORMULATED).**
+- Original: `ready_copy_iff` as registered above, without `[Nonempty V]`. REFUTED by the kernel
+  counterexample `ready_copy_iff_counterexample` (PROVED):
+
+  ```lean
+  theorem ready_copy_iff_counterexample :
+      Fintype.card Empty ≤ Fintype.card Unit ∧
+        ¬ ∃ ψ : Equiv.Perm (Empty × Unit), (∀ v, (ψ (v, ())).1 = v) ∧
+          HoldsRecord (⇑ψ) Prod.snd {s | s.2 = ()} 1 Prod.fst
+  ```
+
+  At `V = Empty`, `W = Unit` the right side `0 ≤ 1` holds, and the left side fails because a
+  record needs a decoder `W → V` and no map `Unit → Empty` exists. The (→) direction holds for
+  every `V`; only (←) fails, and only at an empty holder.
+- Replacement: the registered statement with the one added instance argument `[Nonempty V]`,
+  PROVED under the name `ready_copy_iff`:
+
+  ```lean
+  theorem ready_copy_iff [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W] [Nonempty V]
+      (w₀ : W) :
+      (∃ ψ : Equiv.Perm (V × W), (∀ v, (ψ (v, w₀)).1 = v) ∧
+          HoldsRecord (⇑ψ) Prod.snd {s | s.2 = w₀} 1 Prod.fst) ↔
+        Fintype.card V ≤ Fintype.card W
+  ```
+
+- Reason: `W` contains `w₀`, so a decoder `W → V` exists only when `V` is nonempty. The defect
+  was found when the build of the registered statement failed, before any other OF-3 statement
+  was built. The coordinating session approved the replacement before it was built; its approval
+  of the registered signatures had also missed this case. Every other OF-3 statement is built
+  exactly as registered.
+
 **What each statement is (plan §4, OF-3).**
-- `ready_copy_iff` (OF-3.1): a ready reader can copy the holder's state without changing it
-  iff `|V| ≤ |W|`.
+- `ready_copy_iff` (OF-3.1, replacement): for a nonempty holder, a ready reader can copy the
+  holder's state without changing it iff `|V| ≤ |W|`.
 - `copy_preserves_record` (OF-3.1): if the holder records `q` after `t` steps of `φ` and a ready
   reader then copies it without disturbance, the holder still records `q` and the reader records
   it too. Applying it again with a second ready reader gives repeated readout.
@@ -471,7 +518,7 @@ theorem control_reader_swap :
 
 | Statement | Hypotheses | Plan source |
 | --- | --- | --- |
-| `ready_copy_iff` | H-prod (`V × W`), H-prep (ready reader `w₀`), H-bij (`ψ` a bijection), H-fin (`Fintype V`, `Fintype W`) | §4 OF-3.1; §6 |
+| `ready_copy_iff` | H-prod (`V × W`), H-prep (ready reader `w₀`), H-bij (`ψ` a bijection), H-fin (`Fintype V`, `Fintype W`), `Nonempty V` (added by the reformulation; it excludes the empty holder, for which no decoder `W → V` exists and the registered statement is false) | §4 OF-3.1; §6; §7 REFORMULATED |
 | `copy_preserves_record` | H-prod, H-prep (preparation `P` for the holder, ready reader), H-bij; no finiteness | §4 OF-3.1; §6 |
 | `unready_reader_no_record` | H-prod, H-bij (surjectivity of `ψ` makes each fibre map onto `W`), `Nonempty W`; no finiteness; `hV` is OF-3.2's "leaves `V` unchanged"; the unconstrained reader is the preparation `Set.univ` | §4 OF-3.2; §6 |
 
@@ -486,7 +533,26 @@ declared carrier, under plan §8's physical scope.
 
 **Computations.** Plan §7 names no finite computation for OF-3, and none was run.
 
-## 9. Provenance
+## 9. Next
+
+OF-4 to OF-6 are not started; they wait for the result review of OF-3. Measured against the
+priority of capabilities that follow from the native update (`ruleDynamics`, `waveRule`,
+`lin_rec_wave`) rather than from added observer hypotheses, OF-4 fits best: preparation is the
+dual of recording, and under an additive update a region is prepared from a ready environment at
+time `t` exactly when the region-to-region block of the `t`-step map vanishes (a paper
+argument by the linearity used in LIN-REC, not kernel-checked), a block that `splitDyn` already
+exposes, so OF-4.2 and OF-4.3 can be posed for the `waveRule` instance itself
+(conditional, as there, on ledger items (xiii), (viii) and (x)) rather than for an arbitrary
+bijection. OF-5 fits worst: OF-5.1 and OF-5.2 concern arbitrary families of permutations, which
+are added constructions, and only OF-5.3's cone bound is native, where `eq_of_not_reads` already
+supplies it. OF-6.1 and OF-6.2 are counting corollaries of REC-CHAR and are likely CONFIRMING, and
+OF-6.3 is done. The most likely NEW result is therefore OF-4 on the native update: whether the
+reversible `waveRule` on a finite torus can prepare a region at all, and at which times, is not
+fixed by counting or by any result on `main`. Posing it natively needs registered signatures and
+approval, since plan §4 states OF-4.3 for one fixed but arbitrary `φ`. This is an assessment, not
+a result.
+
+## 10. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
   superseded as evidence for REC-CHAR and REC-CHAR-E by the kernel proofs. They remain provenance
