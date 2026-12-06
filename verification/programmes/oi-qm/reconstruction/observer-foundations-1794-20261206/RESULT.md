@@ -1162,6 +1162,29 @@ environment suffices in the COPY-FREE YES cases; that some site must be ready is
 argument, not a grid result. The general torus is not examined.
 
 
+**Nothing-ready no-copy: registered signature (not built).** The paper argument above, stated for
+any surjective map of `V × (A × E)` and any function `f` of the target, with no additivity and no
+finiteness. Registered before any proof attempt; it type-checks with `sorry`.
+
+```lean
+section NoCopy
+
+theorem no_copy_unready {V A E R : Type*} [Nonempty V] [Nonempty E]
+    (φ : V × (A × E) → V × (A × E)) (hφ : Function.Surjective φ) (t : ℕ) (f : A → R)
+    (h : (∃ dec : V → R, ∀ v a e, dec (φ^[t] (v, (a, e))).1 = f a) ∧
+      (∃ dec' : A × E → R, ∀ v a e, dec' (φ^[t] (v, (a, e))).2 = f a)) (a a' : A) :
+    f a = f a'
+
+end NoCopy
+```
+
+- With holder, target and environment all free, if the holder and the outside both determine `f`
+  of the target after `t` steps of a surjective `φ`, then `f` is constant. `[Nonempty V]` and
+  `[Nonempty E]` exclude the empty carrier, on which the hypothesis holds vacuously (the defect of
+  OF-3.1 as registered, section 8). A bijection is surjective, so the statement covers every
+  bijective update, the native one included; its reading for `waveRule` is conditional on ledger
+  items (xiii), (viii) and (x).
+
 **Stage report: OF-3, OF-4 and the record-holder question.**
 
 - OF-3: ESTABLISHED (section 1) at the scope of finite holder and reader with an arbitrary readout
