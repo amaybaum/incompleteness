@@ -262,14 +262,40 @@ def SublatticePastTwoSided (f : (Fin 6 → Bool) → Bool) (sub : (Fin 3 → ℤ
 
 Target: decide `SublatticePastTwoSided f (fun j => ∀ i, Even (j i))` for a named non-additive symmetric f (for example majority of the six neighbours), proving it, or proving its negation. For additive f (f = parity) it holds by the A5 certificate of §2, with ρ = 2 and D = 3; this is the control. The definitions above typecheck.
 
-Deciding it for a fixed window is an exact finite computation that plan §10 does not name. Running it needs the owner's approval; the statement is registered only. A negative answer needs a proof for every window, which is a paper or Lean argument, not a computation.
+The exact computation for majority f was approved by the owner through the coordinating session. A negative answer needs a proof for every window, which is a paper or Lean argument, not a computation.
+
+**Scope of the question.** `FutureBitDetermined` quantifies over every configuration, not over Haar-almost every one. A negative answer is topological: it does not by itself give δ_O < δ under Haar measure, which needs the failure on a set of positive measure. By compactness of {0,1}^{ℤ³} and continuity of the rule, determinacy of u(1)₀ by the whole sublattice past is equivalent to `SublatticePastTwoSided` for some finite (ρ, D) [W].
+
+**Paper analysis (majority f, at least 4 of 6; records on 2ℤ³).** Write g_j(t) for the indicator that at least four neighbours of j are set at tick t. The records at an even site j give g_j(t) = u(t+1)_j xor u(t−1)_j for −D+1 ≤ t ≤ −1, and u(1)₀ = g_0(0) xor u(−1)₀ with u(−1)₀ recorded. So the question is whether the past values of g on the window fix g_0(0). The neighbours of an even site are face sites (one odd coordinate); a face site has two even and four edge neighbours, an edge site four face and two body neighbours, a body site six edge neighbours. While every even bit is 0, a face site is triggered only by all four of its edge neighbours. When no site is triggered at two consecutive ticks, the history has period 2 for all time; so an escape needs activity in the past, which may sit on the unrecorded sites inside the window.
+
+**Exact finite computation (`calc/b2_majority.py`).** Both witnesses below are compared with the all-zero history, whose records vanish and whose u(1)₀ is 0. Their records vanish on all of 2ℤ³, so each refutes `FutureBitDetermined` for every radius at its depth. Controls: the all-zero history gives u(1)₀ = 0, and the simulator reverses exactly over 20 ticks.
+
+| Witness | u(0), u(−1) | Records on 2ℤ³ zero at ticks | u(1)₀ |
+|-|-|-|-|
+| B4 | the six face sites ±e_k; the twelve edge sites ±e_a ± e_b | 0 … −4 (nonzero at −5) | 1 |
+| B12 | 15 and 12 sites in {−1,0,1}³ off 2ℤ³, listed in the script | 0 … −12 (nonzero at −13) | 1 |
+
+B4 was found by hand from the class structure above; B12 by a random search over odd-sublattice seeds. Since `FutureBitDetermined` at (ρ, D) implies it at every larger radius and depth, B12 gives the negation at every depth D ≤ 12 and every radius.
+
+A survey of 1500 random odd-sublattice seeds in boxes of radius at most 3 (`--survey 7 1500 120`) gave 1128 that set an even bit within 120 ticks, 369 whose pair of consecutive configurations repeats first, and 3 that did neither within 120 ticks; these three stay in {−2,…,2}³ with no even bit set over the 120 ticks, and one of them is periodic with period 120, so it never sets an even bit. Bounded odd-sublattice activity invisible to the records therefore exists. Flipping one odd bit of u(0) within radius 3 of that oscillator, at each of 30 of its phases, gave no case in which an even bit is set at tick 1 and the records vanish on more than ticks 0 … −10 (exploratory scripts, not committed). These are statements about the cases computed only.
+
+**Registered theorem (finite depth; not yet proved).** The statement typechecks with the definitions above.
+
+```lean
+/-- Majority of the six neighbours: at least four of them are set. -/
+def maj (v : Fin 6 → Bool) : Bool := decide (4 ≤ (Finset.univ.filter fun d => v d = true).card)
+theorem majority_not_determined_depth12 (ρ : ℕ) :
+    ¬ FutureBitDetermined maj (fun j => ∀ i, Even (j i)) ρ 12
+```
+
+The intended proof evaluates the B12 witness pair, whose evolution involves finitely many sites over 13 ticks. It settles finite depth only. It does show that the additive control's window (ρ = 2, D = 3) does not carry over to majority f, nor does any window of depth at most 12. `SublatticePastTwoSided maj (fun j => ∀ i, Even (j i))` is open: the computation leaves both answers possible, and no witness family for unbounded depth is known.
 
 ### 8.3 Which is most likely to give a new result
 
 **B2.**
 - For A5 the answer is fixed by Cayley–Hamilton over the label module.
 - For a non-additive f the labels do not form a module, and no corpus result decides the question either way.
-- Both outcomes are substantive. A positive answer removes A5 from the headline for sublattice records. A negative answer exhibits the first admissible one-sided record class.
+- Both outcomes are substantive. A positive answer removes A5 from the headline for sublattice records. A negative answer exhibits the first admissible one-sided record class. Since the question is posed for every configuration, a negative answer bears on δ_O < δ under Haar measure only if the failure holds on a set of positive measure.
 
 B1 is a cheap, sound, A5-free reduction but elementary. N1 is confirming.
 
