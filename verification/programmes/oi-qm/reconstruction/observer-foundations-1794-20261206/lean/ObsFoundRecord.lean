@@ -1976,6 +1976,31 @@ theorem control_copy_cnot_free (e : ZMod 2) :
 
 end CopyControls
 
+section NoCopy
+
+/-- **Nothing-ready no-copy.** With holder, target and environment all free, if the holder and the
+outside both determine `f` of the target after `t` steps of a surjective `φ`, then `f` is
+constant: surjectivity makes the holder decoder equal the outside decoder on every pair of states. -/
+theorem no_copy_unready {V A E R : Type*} [Nonempty V] [Nonempty E]
+    (φ : V × (A × E) → V × (A × E)) (hφ : Function.Surjective φ) (t : ℕ) (f : A → R)
+    (h : (∃ dec : V → R, ∀ v a e, dec (φ^[t] (v, (a, e))).1 = f a) ∧
+      (∃ dec' : A × E → R, ∀ v a e, dec' (φ^[t] (v, (a, e))).2 = f a)) (a a' : A) :
+    f a = f a' := by
+  obtain ⟨⟨dec, hd⟩, ⟨dec', hd'⟩⟩ := h
+  obtain ⟨v₀⟩ := ‹Nonempty V›
+  obtain ⟨e₀⟩ := ‹Nonempty E›
+  have key : ∀ x o, dec x = dec' o := by
+    intro x o
+    obtain ⟨s, hs⟩ := hφ.iterate t (x, o)
+    have h1 := hd s.1 s.2.1 s.2.2
+    have h2 := hd' s.1 s.2.1 s.2.2
+    simp only [Prod.mk.eta, hs] at h1 h2
+    rw [h1, h2]
+  rw [← hd v₀ a e₀, ← hd' v₀ a' e₀]
+  exact key _ _
+
+end NoCopy
+
 section Controls
 
 /-- **Control (REC-CHAR bound binds).** No bijection of `Fin 3 × Bool` lets a three-state holder
@@ -2166,3 +2191,4 @@ end ObsFound
 #print axioms ObsFound.control_copy_swap
 #print axioms ObsFound.control_copy_cnot
 #print axioms ObsFound.control_copy_cnot_free
+#print axioms ObsFound.no_copy_unready

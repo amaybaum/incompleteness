@@ -51,6 +51,7 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | Native recording into a free holder and its controls `control_free_swap`, `control_free_otp` (section 10) | signatures registered, not built; scan in section 10 | OPEN |
 | Copy into a free or ready holder, additive criterion (section 10) | `linX`, `linY`, `lin_copy_free_holder`, `lin_copy_ready_holder`; auxiliaries `lin_split`, `rec_iff_comap`, `rec_iff_ker`, `const_sup_iff` | PROVED |
 | Copy controls (section 10) | `freeAdd`, `control_copy_swap`, `control_copy_cnot`, `control_copy_cnot_free` | PROVED |
+| Nothing-ready no-copy (section 10) | `no_copy_unready` | PROVED |
 | Native and `waveRule` copy forms | not registered; scan in section 10 | OPEN |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
@@ -97,9 +98,9 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 92 propositions listed below. 90 print
-"depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
-"does not depend on any axioms".
+The file ends with one `#print axioms` line for each of the 93 propositions listed below. 90 print
+"depends on axioms"; the other three, `formsRecord_iff_exists_record`, `swap_formsRecord` and
+`no_copy_unready`, print "does not depend on any axioms".
 
     'ObsFound.rec_char' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.rec_char_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -193,6 +194,7 @@ The file ends with one `#print axioms` line for each of the 92 propositions list
     'ObsFound.control_copy_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_copy_cnot' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_copy_cnot_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.no_copy_unready' does not depend on any axioms
 
 ## 3. Deviation from the stage gate
 
@@ -269,7 +271,7 @@ questions of #866 or the readiness records.
 | Copy controls `control_copy_swap`, `control_copy_cnot`, `control_copy_cnot_free` | CONFIRMING | Non-vacuity checks |
 | Free-holder scan: FREE YES on 371 of 613 | BORDERLINE | Includes transfer; superseded as capability evidence by the copy scan |
 | Copy scan: COPY-FREE YES on 353, never for a single-site holder | ELABORATING at grid scope, BORDERLINE as to generality | Shows that the native map realizes environment-ancilla copying; the readiness conclusion is classical reversible copying (Bennett) |
-| Nothing-ready no-copy argument | CONFIRMING | Paper argument; classical reversible copying needs a known-state ancilla |
+| Nothing-ready no-copy argument, `no_copy_unready` | CONFIRMING | Classical reversible copying needs a known-state ancilla |
 | Kernel instances `wave_noprep_site_L3`, `wave_noslice_site_L3`, `wave_func_prep_L4` | CONFIRMING | Kernel spot checks of the scan |
 | Scan: SLICE NO on 783 cases, FUNC YES on 711 | NEW at grid scope (exhaustive finite computation), BORDERLINE as to generality | Passes the productivity test: stronger than a restatement, and it constrains a capability (resetting a region's field values) while showing a weaker one (fixing parities). It is not a theorem, and its general form is OPEN |
 - OF-3 (`ready_copy_iff`, `copy_preserves_record`, `unready_reader_no_record`): CONFIRMING
@@ -1152,19 +1154,21 @@ about OI's substratum it is conditional on ledger items (xiii), (viii) and (x)):
 copies a nonconstant function of the target into a free holder of two or three sites on some
 cases, always with a ready environment, and never into a free single-site holder; with no ready
 site (empty environment) it never copies into a free holder on the grid. With nothing ready, no
-surjective map copies a nonconstant function (paper argument): if
+surjective map copies a nonconstant function (`no_copy_unready`, kernel-checked for any surjective
+map of `V × (A × E)` and any `f`, with `V` and `E` nonempty): if
 `dec(Φ(s).1) = f(a) = dec'(Φ(s).2)` for every initial state `s = (v, (a, e))`, surjectivity of
 `Φ = φ^t` gives `dec(h) = dec'(o)` for every holder state `h` and outside state `o`, so `dec`
 is constant and so is `f`. The empty-environment result is therefore the expected one and serves
 as a check, not a finding; it was not a preregistered control. Every case with a nonempty
 environment has that environment fixed by the decision rule, so the grid shows only that a fixed
-environment suffices in the COPY-FREE YES cases; that some site must be ready is the paper
-argument, not a grid result. The general torus is not examined.
+environment suffices in the COPY-FREE YES cases; that some site must be ready is
+`no_copy_unready`, not a grid result. The general torus is not examined.
 
 
-**Nothing-ready no-copy: registered signature (not built).** The paper argument above, stated for
+**Nothing-ready no-copy: registered signature.** The argument above, stated for
 any surjective map of `V × (A × E)` and any function `f` of the target, with no additivity and no
-finiteness. Registered before any proof attempt; it type-checks with `sorry`.
+finiteness. Registered before any proof attempt, and proved in the kernel file exactly as
+registered (section 1).
 
 ```lean
 section NoCopy
@@ -1199,15 +1203,17 @@ end NoCopy
   783 cases, FUNC YES on 711. These scans are not part of the verdict.
 - Record-holder question: the additive copy criteria `lin_copy_free_holder` and
   `lin_copy_ready_holder` and their three controls are PROVED for additive maps of abelian groups;
-  they are not stated for `leap ⇑F` or `waveRule`. The free-holder recording statements are
+  they are not stated for `leap ⇑F` or `waveRule`. `no_copy_unready` is PROVED for any surjective
+  map. The free-holder recording statements are
   registered and not built. Over the grid (exhaustive finite computation): FREE YES on 371 of 613
   cases; this notion includes transfer. COPY-FREE YES on 353, only for holders of two or three
   sites with a nonempty environment; COPY-READY YES on 599; every single-site holder and every
   empty-environment case is COPY-FREE NO. No rung verdict is recorded for this question.
 - Readiness reading: with the holder free, some other site must be ready, since no surjective
-  map copies a nonconstant function with nothing ready (paper argument, section 10; not
-  kernel-checked). On the grid, where every nonempty environment is fixed, a fixed environment
-  suffices for copying into a free holder of two or three sites on 353 cases and never for a
+  map copies a nonconstant function with nothing ready (`no_copy_unready`, section 10,
+  kernel-checked at the abstract level for any surjective map; its reading for `waveRule` is
+  conditional on ledger items (xiii), (viii) and (x)). On the grid, where every nonempty
+  environment is fixed, a fixed environment suffices for copying into a free holder of two or three sites on 353 cases and never for a
   single-site holder. Readiness is in this sense moved from the holder to the environment, not
   removed; the "moved" part is a statement about the kernel map `waveRule d L 2 1` on the grid
   only, and read as a statement about OI's substratum it is conditional on ledger items (xiii),
@@ -1227,9 +1233,8 @@ structural route in hand. The next native question (assessment, from the OF-3/OF
 can `waveRule` record a target function into a holder whose own initial state is free, with the
 environment ready? It decides whether the native update needs readiness at the holder itself, and
 its criterion is `lin_rec` with the holder's own block as an input beside the environment.
-Section 10 answers it on the grid and closes with a stage report. A cheap remaining item is a
-kernel proof of the nothing-ready no-copy argument for any surjective map; the native and
-`waveRule` copy forms are not registered.
+Section 10 answers it on the grid, proves the nothing-ready no-copy lemma for any surjective map,
+and closes with a stage report. The native and `waveRule` copy forms are not registered.
 
 ## 12. Provenance
 
