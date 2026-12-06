@@ -118,6 +118,8 @@ No control failed, so the verdicts above may be printed.
 | T3(i) | ELABORATING. The same interpolation argument on a general point set |
 | T3(ii), well-chosen points | Carries T2(ii)'s classification (NEW, provisional); a restatement of `disjoint_of_admissible_face_p6_N4` as a point-set statement, not a separate finding |
 | A1 (`disjoint_of_admissible_five_points_p6`) | NEW, provisional pending the same S6 survey as T2(ii) (§8). It implies the T2(ii) cells, whose grids supply five or six such points, so T2(ii) and A1 are one finding at `p = 6`, counted once |
+| B cells (`disjoint_of_admissible_face_p8_N6`, `_N7`, via `disjoint_of_admissible_face_p8_of_six_le`) | NEW, provisional pending the same S6 survey (§8). It meets the productivity test: cells `N = 6, 7` with `4 ≤ N ≤ 2r − 1` are decided at `r = 4`. Its method is A1's, at index 3 |
+| `exists_nonforcing_four_points_p6` | CONFIRMING; `exists_nondisjoint_admissible_N3 3` as a point-set statement |
 | Controls | CONFIRMING |
 
 **Exposed assumption.** The result exposes one hidden assumption: that the interpolation count `2r` (T1, T3(i)) is the threshold. The T2(ii) proofs use two further ingredients, which degree counting ignores; A1 (§10, Outcome) shows that the first is not needed at `p = 6`:
@@ -212,7 +214,7 @@ The owner conditions are #1059 comment 7453643987. Each is met as follows:
 - No manuscript, ledger or status surface is changed. Any bearing on `papers/Main.md` goes to the coordinator for §A.25 handling.
 - A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS. The nits are applied here. Re-review of their application is limited to its nits N1–N5 and the H1-row wording; the `.lean` blob is unchanged. The application was confirmed at `be288f08` (CONFIRMED WITH NITS).
 - Remediation plan for each open item (§A.46 item 4), all under #1059:
-  - **T2(iii).** Evidence level: two exponents decided. Missing: a statement for all `r`. Would resolve it: a kernel theorem either way.
+  - **T2(iii).** Evidence level: two exponents decided, and at `p = 8` the threshold bounded to `{4, 5, 6}`. Missing: a statement for all `r`. Would resolve it: a kernel theorem either way.
   - **T3(ii) for arbitrary points.** Evidence level: `r = 3` decided for five points (A1), one non-forcing four-point grid at `r = 2` and at `r = 3`. Missing: other `r`, and the four-point sets. Would resolve it: a kernel theorem, or a witness for a specified set.
   - An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS.
   - **Review of B and of `exists_nonforcing_four_points_p6`.** An independent non-author review of the B section and of that lemma is owed.
@@ -239,7 +241,7 @@ No off-`main` content supports any theorem. Every theorem is re-established by c
 
 ***
 
-## 10. Registered statements (not yet proved)
+## 10. Registered statements and their outcomes
 
 These statements are fixed before any proof is attempted. A label is issued only by the decision rule below, over green controls (K-mono, K-face, K-axioms), and the module's existing theorems are not changed. Every statement carries H0 and H1, and its own normalization hypothesis `h`. The points in A1 may be signed.
 
@@ -310,7 +312,7 @@ theorem disjoint_of_admissible_face_p8_N4 {m : ℕ} (a b : Fin m → ℂ)
 `∃ m, ∃ a b : Fin m → ℂ, (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧ h`.
 
 **Computation.** The conic program gives maximum zero for each of `N = 4, 5, 6, 7`, with dual bounds that hold on the check grid, so the FORCED form is registered for each.
-- Reverse Newton does not hold row by row at `r = 4`: for `q = 1 + x²` the middle coefficient of `q⁴` is nonzero while its neighbours vanish (a paper computation, not kernel-checked).
+- Reverse Newton does not hold row by row at `r = 4`: for `q = 1 + x²` the middle coefficient of `q⁴` is nonzero while its neighbours vanish. So the A1 route does not carry over.
 - No proof route is fixed.
 
 **Decision rule for B.** Cells 1–3 at `r = 4` are WITNESS by T2(i) and the containment rule. Each cell `N = 4..7` is labelled FORCED, WITNESS or OPEN by the PLAN §7 labels. The verdict is generated as in PLAN §7, reporting the least FORCED cell:
@@ -360,7 +362,7 @@ The guidance computation of §10 is not cited as support for this label.
 
 **Cells `N = 6, 7`: FORCED.** `disjoint_of_admissible_face_p8_N6` and `disjoint_of_admissible_face_p8_N7` are proved with the registered statements unchanged. Both depend only on `propext`, `Classical.choice` and `Quot.sound`. They are instances of `disjoint_of_admissible_face_p8_of_six_le`, which holds for every `N ≥ 6`.
 
-**Proof, as checked by the kernel.** It is A1's route at index 3 instead of the middle index.
+**Proof, as checked by the kernel.** The registration's remark that the A1 route does not carry over holds at the middle index, where the row bound fails (a paper computation, not kernel-checked); at index 3 the route carries over. It is A1's route at index 3 instead of the middle index.
 1. *Row bound.* For PSD rows, `8 a₂ a₄ − 5 a₃² = c₀² (4c₀c₂ − c₁²)(32c₁⁴ + 48c₀²c₂²) ≥ 0` (`row_quadratic_nonneg_r4`). Summed over rows, this gives `5 p₃² ≤ 8 p₂ p₄` (`faceP4_cs`).
 2. *Disjoint case.* If `p₂ = 0`, the supports are disjoint (`disjoint_of_coeff2_r4`).
 3. *Real-rootedness.* Otherwise `P` has the `N ≥ 6` distinct grid roots and `deg P ≤ 7`, so it is real-rooted. By Rolle, so is `Q = P''`, which has `deg Q ≤ 5` and at least two distinct roots.
@@ -370,15 +372,15 @@ The guidance computation of §10 is not cited as support for this label.
 
 Numerical guidance, not evidence (floating point, not committed):
 - *Odd-index bounds alone.* The bounds at indices 1, 3, 5 and 7, with the even coefficients nonnegative, do not exclude a positive `x²` coefficient at `N = 4, 5`; they are too weak.
-- *Shifted and inverted bounds.* The same bounds applied to the shifted and inverted polynomials `s(x + c)` do exclude it at `N = 4, 5` on the tested grid of shifts, and do not at `N = 3`. The pointwise form of the index-3 bound is `5 (s‴)² ≤ 6 s″ s⁗`, where `s = Σ q⁴`.
+- *Shifted and inverted bounds.* The same bounds applied to the shifted and inverted polynomials `s(x + c)` do exclude it at `N = 4, 5` on the tested grid of shifts, and do not at `N = 3`. The pointwise form of the index-3 bound is `5 (s‴)² ≤ 6 s″ s⁗`, where `s = Σ q⁴` (a paper derivation, not kernel-checked).
 
-The remaining step is a certificate from finitely many such shifted bounds at the irrational grid points, or another proof. A kernel proof would need it; it is not attempted here.
+A proof of either form for these cells is not attempted here. One possible route to the FORCED form, suggested by the guidance, is a certificate from finitely many such shifted bounds at the irrational grid points.
 
 **Verdict for B (§10.B rule, least FORCED cell).**
 
 > p = 8: NOT-SHARP at N₀ = 6 (least FORCED cell among the decided cells; cells 1–3 WITNESS, cells 4–5 OPEN, cells 6–7 FORCED, N ≥ 8 FORCED by T1).
 
-The forcing threshold at `p = 8` therefore lies in `{4, 5, 6}`; which of these values it takes is OPEN. No statement about growth in `r` is made.
+The forcing threshold at `p = 8`, the least `N₀` such that every cell `N ≥ N₀` is FORCED, therefore lies in `{4, 5, 6}`; which of these values it takes is OPEN. No statement about growth in `r` is made.
 
 ### C. Seven arbitrary points at p = 8 (registered after the B outcome)
 
@@ -416,7 +418,7 @@ The steps not yet checked are the case with a point at `t = 0` and the count of 
 
 **Decision rule for A3.** A label is issued only over green controls (K-mono, K-face, K-axioms), and neither the registered statements nor the module's existing theorems are changed.
 - FORCED-UNIVERSAL if A3 is proved with the registered statement unchanged.
-- WITNESS if A3-alt is proved.
+- REFUTED if A3-alt is proved, and the configuration is reported.
 - Otherwise OPEN, with the remaining step named.
 
 **Consequence for `N₀(8)`.**
@@ -427,6 +429,6 @@ The steps not yet checked are the case with a point at `t = 0` and the count of 
 - What A3 would decide is the arbitrary-points threshold at `p = 8`, the least `n` such that every set of `n` pairwise non-proportional points on `s⁸ + t⁸ = 1` forces. Proved, A3 would put it in `{5, 6, 7}`.
   - The upper bound 7 is A3.
   - The lower bound 5 is from the four points of the `N = 3` grid, which do not force (`exists_nondisjoint_admissible_N3 4`). That these points lie on `s⁸ + t⁸ = 1` and are pairwise non-proportional is an elementary check, not kernel-checked at `r = 4`.
-- If cell 5 were WITNESS, the six points of the `N = 5` grid would not force, and that threshold would be 7. If cell 4 were WITNESS, it would be at least 6.
+- If A3 is proved and cell 5 is WITNESS, the six points of the `N = 5` grid do not force (given the elementary check that they lie on `s⁸ + t⁸ = 1` and are pairwise non-proportional), and that threshold is 7. If cell 4 were WITNESS, it would be at least 6.
 
 These are consequences, not results. No statement about growth in `r` is made.
