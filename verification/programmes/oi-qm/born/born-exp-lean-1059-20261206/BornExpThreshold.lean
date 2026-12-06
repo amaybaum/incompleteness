@@ -2062,10 +2062,9 @@ end OIBorn.ExpThreshold
 /-! ## General exponent `p = 2r`: row form and controls (GENEXP-PLAN.md)
 
 The registered targets of GENEXP-PLAN §3 (`pairWr_cross_pos`, `disjoint_of_admissible_face_of_pairs`,
-`disjoint_of_admissible_face_N4`, `_N5`, `disjoint_of_admissible_face_four_le` and their
-refutation forms) are not stated here: none is proved, and an unproved target carries no
-placeholder proof. This section holds the row form and the controls, which hold whether or not
-any target is proved. -/
+`disjoint_of_admissible_face_N4`, `_N5`, `disjoint_of_admissible_face_four_le`) are stated and
+proved in the final section of this file (stage A3; RESULT §16). This section holds the row form
+and the controls, which do not depend on those theorems. -/
 
 namespace OIBorn.ExpThreshold
 

@@ -165,7 +165,7 @@ The check is a search, not a survey. If the result is found in the literature, i
 
 ## 5. Open items
 
-- **T2(iii): OPEN.** Is the forcing threshold `2r` for every `r`, or bounded independently of `r`? No answer is conjectured. As data only, with no inference: the threshold is 4 at `p = 4`, at `p = 6` and at `p = 8` (§10, Outcome of B).
+- **T2(iii): answered for even `p` (§16.D); open for odd and non-integer `p`.** At every even `p = 2r ≥ 4` the grid forcing threshold is 4: GT forces disjoint supports for every `N ≥ 4`, and `exists_nondisjoint_admissible_N2`, `_N3` give non-disjoint admissible pairs at `N = 2, 3`. For odd and non-integer `p` no answer is conjectured.
 - **T3(ii), arbitrary points.** At `r = 3`: A1 is PROVED (§10, Outcome). Every set of five pairwise non-proportional points forces, and the four points of the `N = 3` grid do not. For other `r`, and for which four-point sets force at `r = 3`, it is OPEN.
   - At `r = 3` the `N = 4` grid's five points force (`fewer_points_force_r3`). The proof uses that grid's structure, including `x = 1`, so it says nothing about five arbitrary points; A1 covers that case.
   - At `r = 2` the four points of the `N = 3` grid do not force (`not_forced_p4_N3`). Whether some other four points force is not decided.
@@ -221,7 +221,7 @@ The owner conditions are #1059 comment 7453643987. Each is met as follows:
 - No manuscript, ledger or status surface is changed. Any bearing on `papers/Main.md` goes to the coordinator for §A.25 handling.
 - A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS. The nits are applied here. Re-review of their application is limited to its nits N1–N5 and the H1-row wording; the `.lean` blob is unchanged. The application was confirmed at `be288f08` (CONFIRMED WITH NITS).
 - Remediation plan for each open item (§A.46 item 4), all under #1059:
-  - **T2(iii).** Evidence level: three exponents decided. Missing: a statement for all `r`. Would resolve it: a kernel theorem either way.
+  - **T2(iii).** Evidence level: kernel theorems for every even `p ≥ 4` (§16.D). Missing: odd and non-integer `p`, which this model's even-exponent route does not reach. Would resolve it: a kernel theorem either way for those exponents.
   - **T3(ii) for arbitrary points.** Evidence level: `r = 3` decided for five points (A1), one non-forcing four-point grid at `r = 2` and at `r = 3`. Missing: other `r`, and the four-point sets. Would resolve it: a kernel theorem, or a witness for a specified set.
   - An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS.
   - An independent non-author review of `a4d3bd4a` and `78102b18` covered the cells `N = 6, 7`, `exists_nonforcing_four_points_p6` and the A3 registration: REVISE on one finding, with the mathematics accepted.
@@ -461,7 +461,7 @@ Within the finite model, under H0 and H1 and each statement's normalization hypo
 - **Arbitrary points at `p = 6`.** A1 and `exists_nonforcing_four_points_p6` give an arbitrary-points threshold of exactly 5 (§10, Outcome of A).
 - **`p = 8` on the grid.** It is classified exactly: non-disjoint admissible pairs exist for `N ≤ 3` and for no `N ≥ 4`. Whether five or six arbitrary points force at `p = 8` is not decided.
 - **A3.** It is registered (§10.C) and is not pursued, by owner decision (`amaybaum`, 2026-12-06, given in session; §12).
-- **Candidate next question.** Cells `N = 4, 5` for every `r ≥ 2`, by a reciprocal-pair functional, is a candidate. It is not started. Its feasibility proposal is §12; any proof work needs an owner decision and its own registration.
+- **Cells `N = 4, 5` for every `r ≥ 2`.** Proved in the kernel by a reciprocal-pair functional (G4, G5), together with every `N ≥ 4` (GT): §16. The feasibility proposal is §12, the registration GENEXP-PLAN.md.
 
 No statement about growth in `r` is made. H0–H3 and P6 stay open, obligation (a) is unchanged, and the deferrals and suspensions of PLAN §8 are preserved.
 
@@ -599,21 +599,21 @@ Appended to `BornExpThreshold.lean` as a new section after line 2060; the diff f
 | CC-row1 | `pairWr_cross_r1`: the cross combination is identically 0 at `r = 1` | green; axioms `[propext, Classical.choice, Quot.sound]` |
 | CC-one-pair | `exists_nondisjoint_admissible_N3` (existing, every `r ≥ 2`) | green; axioms `[propext, Classical.choice, Quot.sound]` |
 
-The registered targets of GENEXP-PLAN §3 are not stated in the module: none is proved, and an unproved target carries no placeholder proof.
+The registered targets of GENEXP-PLAN §3 are stated and proved in the final section of the module (§16).
 
 ### E. Labels (GENEXP-PLAN §4, over the green controls of §13.D)
 
 | Statement | Label | Step that failed |
 |-|-|-|
-| G-row `pairWr_cross_pos` | OPEN | Lemma L (§13.B step 5) for general `r`, a sufficient condition, not a necessary one |
+| G-row `pairWr_cross_pos` | PROVED (kernel), §16 | — |
 | G-row-alt `exists_pairWr_cross_violation` | not attempted | no violating row (§13.C); witness stop not triggered |
-| G-pairs `disjoint_of_admissible_face_of_pairs` | OPEN | depends on G-row; no kernel work (G-stop) |
-| G4 `disjoint_of_admissible_face_N4`, G5 `…_N5` | OPEN | G-row |
-| GT `disjoint_of_admissible_face_four_le` | OPEN | G-row |
+| G-pairs `disjoint_of_admissible_face_of_pairs` | PROVED (kernel), §16 | — |
+| G4 `disjoint_of_admissible_face_N4`, G5 `…_N5` | PROVED (kernel), §16 | — |
+| GT `disjoint_of_admissible_face_four_le` | PROVED (kernel), §16 | — |
 | G-alt, G-alt-T | not attempted | witness stop not triggered |
-| S-orb `disjoint_of_two_swap_orbits` | not attempted | GT not proved (GENEXP-PLAN §6) |
+| S-orb `disjoint_of_two_swap_orbits` | not attempted | outside the A3 scope (AMENDMENT-1 §5; §16.D) |
 
-The grid forcing threshold at even `p ≥ 10` is not decided. The data of GENEXP-PLAN §1 (threshold 4 at `p = 4, 6, 8`) are unchanged. No statement about growth in `r` is made.
+The grid forcing threshold is 4 for every even `p ≥ 4` (§16.D), in agreement with the data of GENEXP-PLAN §1 (threshold 4 at `p = 4, 6, 8`). No statement about growth in `r` is made.
 
 **Productivity test (§A.31, as fixed in GENEXP-PLAN §4).** Not a gem: neither G4 ∧ G5 nor GT, nor G-alt or G-alt-T, is proved. The controls are CONFIRMING.
 
@@ -782,7 +782,7 @@ The definitions `lemF`, `lemLOf` and `lemL` of AMENDMENT-1 §2 and the controls 
 
 **Proved in the kernel.** `lemL_pos_of_comp_coeff_nonneg`: for `r ≥ 2`, if every coefficient of `(lemL r).comp (X + 1)` is nonnegative, then `0 < (lemL r).eval c` for every real `c ≥ 1`. This is the implication from L-coef to L stated in AMENDMENT-1 §3, with C-L1 supplying `L_r(1) = 4r − 2`. It assumes L-coef as a hypothesis and proves neither L-coef nor L. Its axiom line is within K-axioms. The module with it reached 7.13 GB in 44 s, 0.65 GB above the baseline of §14.C; 36 axiom lines, all within K-axioms.
 
-**Not proved in the kernel.** `lemL_comp_coeff_nonneg`, and with it `lemL_pos`. The first step that is not formalized is Step 1 of §14.B, the closed form `L_r = D_P − (2(C − 1))^n Q` as an identity of polynomials for every `n`. What a kernel proof still needs, in order:
+**Not proved in the kernel in A2; proved in §15.B.** `lemL_comp_coeff_nonneg`, and with it `lemL_pos`. In A2, the first step that is not formalized is Step 1 of §14.B, the closed form `L_r = D_P − (2(C − 1))^n Q` as an identity of polynomials for every `n`. What a kernel proof still needs, in order:
 1. Step 1, for indeterminate `n`: for instance through `T_real_cosh` and `U_real_cosh`, the hyperbolic identity of §14.B Step 1 for every real `z`, and equality of polynomials that agree on `[1, ∞)`.
 2. Step 2: the coefficients of `T_k(1 + t)`. Mathlib's `iterate_derivative_T_eval_one_eq_div` gives the derivatives of `T_k` at 1, from which `γ_k(i)` follows through Taylor's formula.
 3. Steps 3–5: the convexity bound for `i ≤ n − 1`, the induction for `G(n)`, and the monotonicity of `F` through the certificate `M(a, b)`.
@@ -794,11 +794,11 @@ None of these was attempted in the kernel in this session. A2 pauses here with t
 | Target | Status |
 |-|-|
 | L-lit | recorded (§14.A); no source states or implies L-coef, L, L-tay or G-row |
-| L-coef (`lemL_comp_coeff_nonneg`) | proved on paper (§14.B); kernel: OPEN, Step 1 not formalized |
-| L (`lemL_pos`) | proved on paper, from L-coef and C-L1; kernel: OPEN, it reduces to L-coef (`lemL_pos_of_comp_coeff_nonneg`) |
+| L-coef (`lemL_comp_coeff_nonneg`) | proved on paper (§14.B); PROVED (kernel), §15 |
+| L (`lemL_pos`) | proved on paper, from L-coef and C-L1; PROVED (kernel), §15 |
 | L-tay | not attempted |
 | `exists_lemL_neg`, `exists_lemL_lt_zero`, `exists_lemL_comp_coeff_neg` | not proved |
-| G-row, G-pairs, G4, G5, GT | OPEN, labelled by GENEXP-PLAN §4 unchanged |
+| G-row, G-pairs, G4, G5, GT | PROVED (kernel), §16, labelled by GENEXP-PLAN §4 unchanged |
 
 No label cites a computation outside the kernel. The guidance computations of §14.B are not evidence for any of them.
 
@@ -915,7 +915,7 @@ A new section, `LemmaLKernel`, is added to `BornExpThreshold.lean` after every e
 | L (`lemL_pos`) | PROVED (kernel), for every `r ≥ 2` and real `C ≥ 1` |
 | L-tay | not attempted |
 | `exists_lemL_neg`, `exists_lemL_lt_zero`, `exists_lemL_comp_coeff_neg` | not proved; each contradicts a kernel theorem above |
-| G-row, G-pairs, G4, G5, GT | OPEN, labelled by GENEXP-PLAN §4 unchanged |
+| G-row, G-pairs, G4, G5, GT | PROVED (kernel), §16, labelled by GENEXP-PLAN §4 unchanged |
 
 **Productivity (§A.31).** L-coef and L are proved in the kernel for every `r ≥ 2`, and no source reached states or implies them (§15.A). This meets the gem criterion of AMENDMENT-1 §6. Novelty stays provisional on the two texts not reached in full: Reznick's memoir and Lyubich–Vaserstein.
 
@@ -924,7 +924,7 @@ A new section, `LemmaLKernel`, is added to `BornExpThreshold.lean` after every e
 - `lemL` is the definition of AMENDMENT-1 §2, already pinned by C-L1, C-L2, C-L3 and CC-dom.
 - CC-sign shows that the conclusion depends on the sign of `f_r`, so it is not vacuous.
 - The closed form, the coefficient formula and the certificate, the three steps §14.B flagged, are now kernel-checked rather than checked by computer algebra.
-- What Lemma L does not give is unchanged: G-row, and with it G4, G5 and GT, needs the reduction of §13.B, which is not formalized.
+- Lemma L alone does not give G-row, G4, G5 or GT: they need the reduction of §13.B, formalized in §16.A.
 
 ### D. Stop and scope
 
@@ -969,7 +969,7 @@ A new section is appended to `BornExpThreshold.lean` after every existing declar
 - **Statement fidelity.** The text of each of `pairWr_cross_pos`, `disjoint_of_admissible_face_of_pairs`, `disjoint_of_admissible_face_N4`, `_N5` and `disjoint_of_admissible_face_four_le` in the module, from `theorem` to `:=`, is byte-identical to its block in GENEXP-PLAN §3. For `_N5` the block is that of `_N4` with 5 in place of 4, as §3 states.
 - **Recipe.** The recipe of GENEXP-PLAN §9 was run on the module. It exits with no error and no warning. The only message is an existing information line from a `ring` in the T1 section, which this stage does not touch. There is no `sorry`, `admit` or `native_decide` in the file.
 - **Axioms.** There are 129 `#print axioms` lines: the 74 earlier ones and 55 for the new declarations. Every one is exactly `[propext, Classical.choice, Quot.sound]`.
-- **Diff.** The diff of `BornExpThreshold.lean` from `677275b4a` adds 946 lines and removes none.
+- **Diff.** The diff of `BornExpThreshold.lean` from `677275b4a` adds 946 lines and removes none. One later edit departs from the added-lines-only checkpoint of GENEXP-PLAN §7: the doc comment that opens the general-exponent section is corrected in place to give the current status, with no declaration changed. The departure is by owner decision, recorded on #914 by the coordinator.
 - **Resources** (S4 as amended), on the same machine in this session:
   - the import-only baseline reached 6.43 GB in 5.2 s;
   - the module reached 7.31 GB in 63 s, which is 0.88 GB above the baseline.
@@ -989,7 +989,7 @@ A new section is appended to `BornExpThreshold.lean` after every existing declar
 
 **Reported statement (GENEXP-PLAN §4).** Under H0–H3, at every even `p = 2r ≥ 4`, the face condition on the counting grid of any `N ≥ 4` forces disjoint column supports. This is GT. With `exists_nondisjoint_admissible_N2` and `_N3` (non-disjoint admissible pairs at `N = 2, 3` for every `r ≥ 2`), and `N = 1` by the containment rule, which is not a kernel theorem, the grid forcing threshold at even `p ≥ 4` is 4. Per §A.34 this is reported as two directions, the forcing direction (GT) and the existence direction (T2 (i)), not as one theorem. It answers T2 (iii) for even `p`. G4 and G5 settle the §12 target: for every `r ≥ 2` the cells `N = 4, 5`, and their multiples, are forced.
 
-**Productivity (§A.31).** GT and G4 ∧ G5 are proved for every `r ≥ 2`. This meets the gem criterion of GENEXP-PLAN §4 and AMENDMENT-1 §6. No novelty is claimed beyond §15.A: the searches recorded there found no statement of G-row or GT. Their precedents are the Banach–Lamperti and Aaronson theorems, which assume preservation on every vector. Novelty stays provisional on the two texts not reached in full, Reznick's memoir and Lyubich–Vaserstein.
+**Productivity (§A.31).** GT and G4 ∧ G5 are proved for every `r ≥ 2`. This meets the gem criterion of GENEXP-PLAN §4 and AMENDMENT-1 §6. No novelty is claimed beyond §13.A and §15.A: the searches recorded in §13.A found no statement of G-row or GT, those in §15.A found none of G-row, and §15.A compares GT with its precedents. Their precedents are the Banach–Lamperti and Aaronson theorems, which assume preservation on every vector. Novelty stays provisional on the two texts not reached in full, Reznick's memoir and Lyubich–Vaserstein.
 
 **Skepticism applied to the favourable outcome.**
 - The statements are the registered ones, verbatim (§16.C). C-fid ties G4, G5 and GT at `r = 2, 3, 4` to the reviewed cells, and these were proved there by separate routes.
