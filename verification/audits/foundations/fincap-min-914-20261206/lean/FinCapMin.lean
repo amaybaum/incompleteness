@@ -430,7 +430,7 @@ theorem finite_readout_support {Ω V : Type*} [Fintype Ω] [DecidableEq V] (w : 
   exact absurd ⟨ω, (Finset.mem_filter.1 hω).2⟩ h
 
 /-- **T4 countermodel under FC3e (S4 at `K = 0`).** No finite carrier with a readout into `ℕ`,
-which (D) and (Q_fb) both are at `K = 0`, reproduces the geometric law. -/
+which (Q_fb) is at `K = 0`, reproduces the geometric law. -/
 theorem t4_fails_fc3e {Ω : Type*} [Fintype Ω] (w : Ω → ℝ) (r : Ω → ℕ) :
     ¬ ∀ n, ∑ ω ∈ Finset.univ.filter (fun ω => r ω = n), w ω = geom n := by
   intro h
