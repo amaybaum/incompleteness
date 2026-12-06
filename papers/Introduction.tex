@@ -189,10 +189,14 @@ realization must retain hidden predictive memory, with a minimum
 capacity. Under a common independent preparation of the hidden part,
 finite recurrence also forces a failure of step-by-step forecasting
 whenever a visible transition is uncertain. These results constrain
-representations of observations. Reproducing the full range of quantum
-experiments additionally requires a physical account of preparations,
-measurement choices, state changes and combined systems. The Born rule
-and that operational construction remain open. Vacuum energy and
+representations of observations. Under four conditions on an
+observer-level readout, together with a fifth requiring some admissible
+map to mix outcomes, a finite-grid rigidity theorem excludes every even
+readout exponent \(p\ge4\); it does not derive the Born rule, and
+whether the substratum supplies its conditions is open. Reproducing the
+full range of quantum experiments additionally requires a physical
+account of preparations, measurement choices, state changes and combined
+systems. That operational construction remains open. Vacuum energy and
 black-hole information illustrate further questions about the relation
 between global dynamics and accessible observations.
 
@@ -559,10 +563,10 @@ amplitude columns; it is distinct from the linearity of the microscopic
 dynamics, whose steps permute configurations, from the conditional
 assumption A5 on the substratum update, and from the real lattice
 operator of the observer-level propagation in {[}SM §4.1{]}. Whether the
-substratum and the observer interface supply them is open {[}SM §4.1{]}.
-The continuum form of the result, forcing for \(N\ge p\) and the case
-\(p=4\) follow from classical results on sums of even powers {[}Main
-§3.1{]}; the novelty of the remaining parts is provisional.
+substratum and the observer interface supply them is open {[}SM
+§4.1.1{]}. The continuum form of the result, forcing for \(N\ge p\) and
+the case \(p=4\) follow from classical results on sums of even powers
+{[}Main §3.1{]}; the novelty of the remaining parts is provisional.
 
 It does not select the quantum evolution between two times. Two quantum
 descriptions can reproduce the same visible record at every time and
@@ -682,10 +686,11 @@ smallest candidate, the mixtures of independent preparations, and a
 largest, every normalized assignment on which each product of local
 tests is nonnegative. If one system is classical, its state set a
 simplex, the correlations of every joint state on products of local
-tests have a local hidden-variable model and \(|S_{\rm CHSH}|\le2\);
-when joint states are fixed by products of local tests, the joint
-description is the smallest candidate, and in the coordinate model the
-two candidates coincide, so the local data fix it. For two Euclidean
+tests have a local hidden-variable model and \(|S_{\rm CHSH}|\le2\),
+with no formal map relating these correlations to the Bell setting of
+section 4.4; when joint states are fixed by products of local tests, the
+joint description is the smallest candidate, and in the coordinate model
+the two candidates coincide, so the local data fix it. For two Euclidean
 balls of dimension at least 2 the two candidates of the coordinate model
 differ, and they differ for every pair of systems neither of which is
 classical {[}ALPP21{]}. Beyond the classical case the local data
@@ -721,24 +726,25 @@ the entire qubit family must address the finite-resource obstruction.
 Section 2's distinction between the observer's finite resolution and the
 size of the whole world leaves that broader construction open.
 
-For one repeated gate the cost of finite precision is exact
+For one repeated gate, theorems fix how the number of states of a finite
+model must grow with the number of steps and the precision
 {[}Computation §4.7{]}. A qubit is rotated by a fixed angle \(\theta\)
 at every step and read in a fixed basis. A finite model applies one
 fixed permutation of its states per step. Such a model can follow the
 probabilities within some error below \(1/2\) at every step if and only
 if \(\theta/\pi\) is rational. For irrational \(\theta/\pi\),
-reproducing the probabilities exactly for the first \(K\) steps needs at
-least \(K+1\) states, and \(K+1\) suffice; at \(\theta=\pi\sqrt2\) and
-every error \(\varepsilon\) between \(0\) and \(1/4\), following them
-within \(\varepsilon\) for \(K\) steps with valid probabilities needs of
-order \(\sqrt K\) states, and that many suffice. Following every
-sequence of at most \(K\) applications of that rotation and a bit flip,
-which do not commute, needs and admits the same order. These results
-concern one fixed permutation per gate and a read in a fixed basis; a
-model whose number of states grows with the number of steps, with the
-growth stated, is consistent with them, and for an irrational angle they
-fix the growth it must state. Whether the substratum realizes a gate in
-this way is not addressed.
+reproducing the probabilities exactly up to step \(K\) needs at least
+\(K+1\) states, and \(K+1\) suffice; at \(\theta=\pi\sqrt2\) and every
+error \(\varepsilon\) between \(0\) and \(1/4\), following them within
+\(\varepsilon\) for \(K\) steps with valid probabilities needs of order
+\(\sqrt K\) states, and that many suffice. Following every sequence of
+at most \(K\) applications of that rotation and a bit flip, which do not
+commute, needs and admits the same order. These results concern one
+fixed permutation per gate and a read in a fixed basis; a model whose
+number of states grows with the number of steps, with the growth stated,
+is consistent with them, and for an irrational angle they fix the growth
+it must state. Whether the substratum realizes a gate in this way is not
+addressed.
 
 \hypertarget{bell-correlations}{%
 \subsubsection{4.4 Bell correlations}\label{bell-correlations}}
@@ -887,21 +893,22 @@ The results connect in five steps. First, reversible dynamics can
 support observational capabilities: for the lattice update whose form
 {[}SM §4.1{]} fixes, with an odd alphabet on a sufficiently long ring of
 even length, a region is prepared and records of other sites are written
-and copied, using environment sites held fixed at the start; with the
-binary alphabet the update prepares nothing {[}SM §4.1.2{]}. Second,
-these capabilities depend on informational resources: a reversible
-update moves readiness supplied by the initial configuration of the
-environment and creates none, and a ready region of \(|R|\) sites, each
-with alphabet \(Q\), requires at least \(|R|\log|Q|\) of departure from
-the uniform law in the initial configurations of the sites that can
-influence it in the time available {[}SM §4.1.2, §4.1.3{]}. Read as
-statements about the substratum, both are conditional on the posits
-stated there {[}SM §4.1{]}. Third, finite observation restricts the
-descriptions available: a fixed finite world bounds its
-prepare-and-measure behaviour, a finite model of an irrational rotation
-must grow with the number of steps (section 4.3), and outside the
-classical case the local descriptions of two systems do not fix their
-joint description (section 4.2). Fourth, under stated mathematical
+and copied, all but one transfer using environment sites held fixed at
+the start; with the binary alphabet the update prepares nothing {[}SM
+§4.1.2{]}. Second, these capabilities depend on informational resources:
+a reversible update moves readiness supplied by the initial
+configuration of the environment and creates none, and a ready region of
+\(|R|\) sites, each with alphabet \(Q\), requires at least
+\(|R|\log|Q|\) of departure from the uniform law in the initial
+configurations of the sites that can influence it in the time available
+{[}SM §4.1.2, §4.1.3{]}. Read as statements about the substratum, both
+are conditional on the posits stated there {[}SM §4.1{]}. Third, finite
+observation restricts the descriptions available: a fixed finite world
+bounds its prepare-and-measure behaviour, a finite model that applies
+one fixed permutation per step must grow with the number of steps for an
+irrational rotation (section 4.3), and outside the classical case the
+local descriptions of two systems leave their joint description to
+further structure (section 4.2). Fourth, under stated mathematical
 conditions the squares of amplitudes are distinguished from every higher
 even power (section 4.1). Fifth, deriving those conditions from the
 substratum and the observer interface is open; it is part of item 2
@@ -1191,4 +1198,4 @@ arXiv:gr-qc/0604062v4.
 \endgroup
 
 \end{document}
-% source-sha256: 497df2de937ed6feeabf116c8f495b730a05fd4cf48dc5444730b5d9c7d0c4ef
+% source-sha256: 82772b39d7d16ed93861a171212fc241296eac16215a9614f11d7d6c73c5c787
