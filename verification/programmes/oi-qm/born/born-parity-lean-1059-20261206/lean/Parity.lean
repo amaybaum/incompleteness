@@ -12,6 +12,8 @@ Ring update `(p, c) ↦ (c, A c - p)` on `ZMod L` sites with coefficients in a c
   under the weakest HM instance and DQ (i) at the relevant times, with `n ≥ 3`, readouts at times
   with `ℓ_t = 0` commute on the support of the free preparation, and on its `U`-orbit.
   `ring_readouts_commute` instantiates it on even rings.
+* Target 4: translations in `ℓ_t` leave the counting law at `t` of every single-site
+  preparation unchanged.
 -/
 
 namespace BornParity
@@ -862,7 +864,7 @@ theorem commute_on_orbit {Y : Type*} (P : Y → Module.End R H) (U : (Module.End
 
 end BornParity.T3
 
-/-! ## The ring as an instance of T3 -/
+/-! ## The ring as an instance of T3, and T4 confinement -/
 
 namespace BornParity
 
@@ -989,6 +991,42 @@ theorem ring_readouts_commute_K [Fintype R] [DecidableEq R] [NeZero L] {H : Type
   have := ring_readouts_commute he hL3 M hf hT s t y y' w hw
   simpa only [hQ] using this
 
+/-- T4 confinement: for a translation `d` in the image of the site-`i` directions at time `t`,
+the counting law at `t` of each single-site preparation free at `i` is invariant under `+ d`. -/
+theorem law_invariant [Fintype R] [DecidableEq R] [NeZero L] (t : ℕ) (i : ZMod L)
+    (d : ZMod L → R) (hd : d ∈ Img i t) (x : ZMod L → R × R) (y : ZMod L → R) :
+    (Finset.univ.filter fun x' : ZMod L → R × R =>
+        (∀ k, k ≠ i → x' k = x k) ∧ slice t x' = y).card =
+      (Finset.univ.filter fun x' : ZMod L → R × R =>
+        (∀ k, k ≠ i → x' k = x k) ∧ slice t x' = y + d).card := by
+  obtain ⟨a, b, rfl⟩ := hd
+  have hs : ∀ x', slice t (x' + single i a b) =
+      slice t x' + fun j => ((stepR^[t] (single i a b)) j).2 := by
+    intro x'; funext j; simp only [slice, iterate_add, Pi.add_apply, Prod.snd_add]
+  have hsi : ∀ k, k ≠ i → single i a b k = (0 : R × R) := by
+    intro k hk; simp [single, δ, hk]
+  refine Finset.card_nbij' (fun x' => x' + single i a b) (fun x' => x' - single i a b)
+    ?_ ?_ (fun x' _ => by simp) (fun x' _ => by simp)
+  · intro x' hx'
+    simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hx' ⊢
+    refine ⟨fun k hk => by simp [hsi k hk, hx'.1 k hk], by rw [hs, hx'.2]⟩
+  · intro x' hx'
+    simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hx' ⊢
+    refine ⟨fun k hk => by simp [hsi k hk, hx'.1 k hk], ?_⟩
+    have := hs (x' - single i a b)
+    rw [sub_add_cancel, hx'.2] at this
+    exact (add_right_cancel this).symm
+
+/-- T4 for the common image: a translation in `ℓ_t` (the image of every site) leaves the counting
+law at `t` of every single-site preparation unchanged. -/
+theorem law_invariant_ell [Fintype R] [DecidableEq R] [NeZero L] (t : ℕ) (d : ZMod L → R)
+    (hd : ∀ i, d ∈ Img i t) (i : ZMod L) (x : ZMod L → R × R) (y : ZMod L → R) :
+    (Finset.univ.filter fun x' : ZMod L → R × R =>
+        (∀ k, k ≠ i → x' k = x k) ∧ slice t x' = y).card =
+      (Finset.univ.filter fun x' : ZMod L → R × R =>
+        (∀ k, k ≠ i → x' k = x k) ∧ slice t x' = y + d).card :=
+  law_invariant t i d (hd i) x y
+
 end BornParity
 
 #print axioms BornParity.common_image_trivial_of_even
@@ -1003,3 +1041,5 @@ end BornParity
 #print axioms BornParity.T3.commute_on_orbit
 #print axioms BornParity.ring_readouts_commute
 #print axioms BornParity.ring_readouts_commute_K
+#print axioms BornParity.law_invariant
+#print axioms BornParity.law_invariant_ell
