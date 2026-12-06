@@ -6,7 +6,7 @@
   §3.2, the file `FinCapOrbit.lean` (sections 5 to 9), under the owner's confirmation below.
   #1037's U0 is not discharged and its U1 is not executed.
 - **Owner confirmation for `FinCapOrbit.lean`.** Owner decision (`amaybaum`, coordinating session,
-  2026-12-06, about 10:42Z): "I explicitly authorize Lean-driven research under #1500 in
+  2026-12-06, about 10:42Z; recorded at #914 comment 7456204567): "I explicitly authorize Lean-driven research under #1500 in
   `FinCapOrbit.lean`, within the independently accepted FINCAP-1 plan on #1802. This includes the
   weighted aperiodicity bound, its registered controls and supporting mathematical lemmas. The
   earlier paper-only restriction is superseded for this bounded research unit only. Do not resume
@@ -257,14 +257,17 @@ The statement-line comparison is the one described under section 4, applied to �
 hypothesis of T-B3 makes it non-empty.
 
 **Memory.** The plan carries no memory limit. Measured with the recipe's environment, the import
-of `OIBridge.DiscreteCompletion` alone peaks at about 3.32 GB resident, and checking
-`FinCapOrbit.lean` peaks at about 3.49 GB, about 0.17 GB above that baseline, in about 14 s.
+of `OIBridge.DiscreteCompletion` alone peaks at about 3.17 GiB resident (3,317,228 KiB), and
+checking `FinCapOrbit.lean` peaks at about 3.33 GiB (3,486,832 KiB), about 0.16 GiB above that
+baseline, in about 14 s.
 
 ## 10. Open questions for the owner
 
 - **Library registration.** The plan places `FinCapCone.lean` in this directory and checks it with
   `lake env lean`, as for `FinPrecHorizon.lean`; it does not add it to the OIBridge library. It
   is therefore not an `OIBridge` module, and the Lean-manuscript census registry (§A.35) carries
-  no entry for it, as it carries none for `FinPrecHorizon.lean`. Whether the T-A1 group should
-  later move into the library, which would require a census disposition, is not decided here.
-  The same holds for `FinCapOrbit.lean`.
+  no entry for it, as it carries none for `FinPrecHorizon.lean`. The owner ruled (`amaybaum`,
+  2026-12-06, about 10:42Z, #914 comment 7456204567, item 4): "Do not move `FinCapCone.lean` into
+  the shared library yet. Reconsider integration when a substantive research dependency requires
+  it." Open: when that reconsideration falls due, and the placement of `FinCapOrbit.lean`, which
+  the ruling does not name.

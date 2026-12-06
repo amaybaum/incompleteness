@@ -15,19 +15,17 @@
   starts only after this plan has been independently accepted, and only within §3 and §7.
   - **`FinCapCone.lean` (#1070).** Covered by that decision once the plan is accepted.
   - **`FinCapOrbit.lean` (#1500 O2, #1037 U1).** Lean work on this file is authorized by the
-    owner's decision of 2026-12-06, about 10:42Z (`amaybaum`), quoted in this directory's
-    `RESULT.md`. #1500's planning block reads "No computation,
-    Lean, manuscript edit, merge or dispatch" and "no successor round authorized; PR-U1–U3 held",
-    and the same decision preserves "all existing premise statuses, deferrals, suspensions and
-    physical sourcing requirements". This plan does not decide between those readings.
+    owner's decision of 2026-12-06, about 10:42Z (`amaybaum`, #914 comment 7456204567, quoted in
+    this directory's `RESULT.md`), which supersedes #1500's paper-only restriction for this unit
+    only and keeps PR-U1–U3 held.
   - **Hosting.** The plan is hosted under #1070. It is not a successor round of #1500's record,
     and it writes nothing in #1500's record or branches.
   - **#1037.** #1037 orders U0 (definitions, quantifiers and source freeze, paper-only) before U1,
     and U1 requires "independent mathematical review before proposing any Lean work". This plan
     neither executes U1 nor discharges U0. Its §3.2 reading is offered to U1 as input. The
     independent review of this plan is the mathematical review of the §3.2 statements; whether that
-    review, with U0's items not marked complete in #1037, suffices for Lean work touching U1 is
-    part of the owner's confirmation above.
+    review, with U0's items not marked complete in #1037, suffices for Lean work touching U1
+    remains open; the 10:42Z decision does not address #1037.
 - **Goal link (§A.47).** This plan serves the OI-QM programme (#914, #1169) on three items, and
   for each one it would decide a question:
   - for #1070, whether any finite available family can meet K1's exact cone condition
