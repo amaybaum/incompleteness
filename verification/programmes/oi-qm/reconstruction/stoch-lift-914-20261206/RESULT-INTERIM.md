@@ -400,7 +400,7 @@ Otherwise it is a non-gem. If only the weakening is proved, it is ELABORATING.
 
 **Budget.** About two hours of Lean, in a new file. No computation.
 
-**Limit.** It stays within additive rules (A5-type linearity). It removes the freeness posit, not A5.
+**Limit.** It stays within additive rules (A5-type linearity). It removes the freeness hypothesis, not A5.
 
 ### Q2. Is H-RB ever satisfiable on a finite carrier?
 
