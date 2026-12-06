@@ -461,15 +461,15 @@ Within the finite model, under H0 and H1 and each statement's normalization hypo
 - **Arbitrary points at `p = 6`.** A1 and `exists_nonforcing_four_points_p6` give an arbitrary-points threshold of exactly 5 (§10, Outcome of A).
 - **`p = 8` on the grid.** It is classified exactly: non-disjoint admissible pairs exist for `N ≤ 3` and for no `N ≥ 4`. Whether five or six arbitrary points force at `p = 8` is not decided.
 - **A3.** It is registered (§10.C) and is not pursued, by owner decision (`amaybaum`, 2026-12-06, given in session; §12).
-- **Candidate next question.** T2(iii) for every `r ≥ 2` at `N = 4, 5`, by a reciprocal-pair functional, is a candidate. It is not started. Its feasibility proposal is §12; any proof work needs an owner decision and its own registration.
+- **Candidate next question.** Cells `N = 4, 5` for every `r ≥ 2`, by a reciprocal-pair functional, is a candidate. It is not started. Its feasibility proposal is §12; any proof work needs an owner decision and its own registration.
 
 No statement about growth in `r` is made. H0–H3 and P6 stay open, obligation (a) is unchanged, and the deferrals and suspensions of PLAN §8 are preserved.
 
 ## 12. Feasibility proposal: general exponent theorem at N = 4, 5 (not authorized)
 
-This is requested by owner decision (`amaybaum`, 2026-12-06, after 09:12Z, given in session and not yet recorded on GitHub): "Prepare a short mathematical feasibility proposal for a general exponent theorem at N = 4 and 5." The same decision says: "No new proof investigation is authorized yet." This section is a proposal only. The paper checks it cites are cheap checks, not results.
+This is requested by owner decision (`amaybaum`, 2026-12-06T09:19Z, recorded at #914 comment 7455080431): "Prepare a short mathematical feasibility proposal for a general exponent theorem at N = 4 and 5." The same decision says: "No new proof investigation is authorized yet." This section is a proposal only. The paper checks it cites are cheap checks, not results.
 
-**Target statement (proposed, not registered).** For every `r ≥ 2` and `N ∈ {4, 5}`, the face condition at `p = 2r` on the `N`-grid forces disjoint supports. This would answer T2(iii) at `N = 4`: the grid threshold would be 4 for every even `p ≥ 4`, since cells 1–3 are WITNESS for every `r ≥ 2` (T2(i)).
+**Target statement (proposed, not registered).** For every `r ≥ 2` and `N ∈ {4, 5}`, the face condition at `p = 2r` on the `N`-grid forces disjoint supports. With T1, this would decide cells 4 and 5, and their multiples, for every even `p ≥ 4`. It does not by itself answer T2(iii): cells `6 ≤ N < 2r` that are not multiples of 4 or 5 are not implied. The same pair route applies to every `N ≥ 4`, since each such grid has the reciprocal pairs `k = 1, 2` with `x₁ < x₂ ≤ 1`. Forcing at every `N ≥ 4`, with cells 1–3 WITNESS for every `r ≥ 2` (T2(i)), would make the grid threshold 4 for every even `p ≥ 4`.
 
 **Exponent domain.**
 - *In reach: `p = 2r`, `r ≥ 2`.* `r = 1` is excluded by K-quad.
@@ -521,12 +521,12 @@ Equal spacing of the grid is not used. A swap-symmetric configuration with disti
 So a general theorem would sharpen the exclusion, but it would not move any of these hypotheses. The foundations question turns on W6 and H0, not on the exponent analysis.
 
 **Scientific value.**
-- *If proved.* It would replace three data points with one theorem: finite-input exclusion of overlapping supports at every even `p ≥ 4` with a carrier size of 4, independent of `p`. That answers T2(iii) for even `p`.
-- *If it fails.* A counterexample at some `r` would show that the threshold grows. That is also a finding.
+- *If proved.* It would replace three data points with one theorem: finite-input exclusion of overlapping supports at every even `p ≥ 4` with a carrier size of 4, independent of `p`. Extended to every `N ≥ 4`, it answers T2(iii) for even `p`.
+- *If it fails.* A counterexample at some `r` would show that the threshold exceeds 4 at that `p`. That is also a finding.
 - *Either way.* The result is an exclusion for even exponents only, under H0–H3, not a derivation of the Born rule, and it says nothing about odd or non-integer `p` (§6).
 
 **Decision rule, fixed now for any later registration.**
-- PROVED (FORCED for every `r ≥ 2` at `N = 4, 5`): T2(iii) is answered at `N = 4`, threshold 4 for every even `p ≥ 4`.
+- PROVED (FORCED for every `r ≥ 2` at `N = 4, 5`): cells 4 and 5 are FORCED for every `r ≥ 2`; T2(iii) is answered (threshold 4 for every even `p ≥ 4`) only when every `N ≥ 4` is FORCED.
 - REFUTED: a kernel counterexample at some `r`, reported with `r` and the configuration.
 - Otherwise OPEN, with the remaining step named.
 - A proof for a further single `r` is not reported as a result of this target.
