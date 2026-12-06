@@ -38,9 +38,10 @@ The time clause (20 minutes per file check) and PLAN §9 S4's clause on days of 
 
 **Measurements already taken, recorded as measured:**
 - *Writer's environment (session 1).* The import-only file reached 6.31 GB and 6.32 GB in two runs. The module at `702d012e` reached 6.87 GB in 1 min 17 s. The module at `d94972e4` reached 6.97 GB in 49 s, which is 0.66 GB above the baseline.
-- *Reviewer's environment.* The import alone reached about 3.3 GB.
+- *Independent reviewer's environment, with the same Lean toolchain and pinned Mathlib* (review of this amendment, #1797). The import-only file (`import Mathlib`, `import OIBridge.C5Discovery`, one trivial `example`) reached 6.34 GB in 5.9 s. The module at `4f79cd14` reached 6.97 GB in 49 s.
+- *Another thread's record, with a different import set.* RESULT.md §9 of the finite-capacity thread, on branch `research/fincap-1070-20261206` at `6fb192ab`, reports about 3.17 GiB for a file importing only `OIBridge.DiscreteCompletion`. That import set differs from the Born module's (`Mathlib` and `OIBridge.C5Discovery`), so the figure is not a baseline for this module.
 
-The baseline depends on the environment; that is why the limit is stated relative to a baseline measured on the same machine.
+The baseline depends on the import set and may depend on the environment. That is why the limit is stated relative to a baseline measured for the module's own imports on the same machine.
 
 ## 2. Definitions
 
@@ -57,14 +58,17 @@ In Lean, within the namespace `OIBorn.ExpThreshold`, with `open Polynomial Polyn
 noncomputable def lemF (r : ℕ) : ℝ[X] :=
   (2 : ℝ[X]) ^ r * (X - 1) ^ r - 2 * T ℝ (r : ℤ)
 
-/-- `L_r`; here `n = r − 1`, so `U_{n−1} = U_{r−2}` and `T_n = T_{r−1}`. -/
-noncomputable def lemL (r : ℕ) : ℝ[X] :=
-  ((r - 1 : ℕ) : ℝ[X]) * derivative (lemF r) * (X ^ 2 - 1) * U ℝ ((r : ℤ) - 2) * T ℝ ((r : ℤ) - 1)
-    + ((r - 1 : ℕ) : ℝ[X]) ^ 2 * lemF r
-    - (derivative (derivative (lemF r)) * (X ^ 2 - 1) + derivative (lemF r) * X)
-      * T ℝ ((r : ℤ) - 1) ^ 2
+/-- The construction `L` applied to a polynomial `f`; here `n = r − 1`, so `U_{n−1} = U_{r−2}`
+and `T_n = T_{r−1}`. -/
+noncomputable def lemLOf (r : ℕ) (f : ℝ[X]) : ℝ[X] :=
+  ((r - 1 : ℕ) : ℝ[X]) * derivative f * (X ^ 2 - 1) * U ℝ ((r : ℤ) - 2) * T ℝ ((r : ℤ) - 1)
+    + ((r - 1 : ℕ) : ℝ[X]) ^ 2 * f
+    - (derivative (derivative f) * (X ^ 2 - 1) + derivative f * X) * T ℝ ((r : ℤ) - 1) ^ 2
+
+/-- `L_r`. -/
+noncomputable def lemL (r : ℕ) : ℝ[X] := lemLOf r (lemF r)
 ```
-The Lean text has not been elaborated; this amendment does no Lean work. At the start of execution, before any proof attempt, the definitions and statements are elaborated against the pinned Mathlib. A change needed only for them to elaborate (syntax, coercions, names) is made once, recorded in RESULT with the reason, and must leave the mathematical content of the paper statement unchanged. The paper statements of §§2–3 are authoritative. Any other change is a new registration, made before work on it.
+The definitions, the statements of §3 and the CC-sign examples of §4 elaborate against the pinned Mathlib, checked outside the module with placeholder proofs that are not committed; `lemL r = lemLOf r (lemF r)` holds by `rfl`. The independent review elaborated the other statements of §§3–4 in the same way. At the start of execution, before any proof attempt, the definitions and statements are elaborated against the pinned Mathlib. A change needed only for them to elaborate (syntax, coercions, names) is made once, recorded in RESULT with the reason, and must leave the mathematical content of the paper statement unchanged. The paper statements of §§2–3 are authoritative. Any other change is a new registration, made before work on it.
 
 ## 3. Registered targets
 
@@ -98,11 +102,15 @@ L-coef implies L. Write `C = 1 + t` with `t ≥ 0`; then `L_r(C) ≥ L_r(1) = 4r
 theorem exists_lemL_neg :
     ∃ (r : ℕ) (c : ℝ), 2 ≤ r ∧ 1 ≤ c ∧ (lemL r).eval c ≤ 0
 
+theorem exists_lemL_lt_zero :
+    ∃ (r : ℕ) (c : ℝ), 2 ≤ r ∧ 1 ≤ c ∧ (lemL r).eval c < 0
+
 theorem exists_lemL_comp_coeff_neg :
     ∃ (r j : ℕ), 2 ≤ r ∧ ((lemL r).comp (X + 1)).coeff j < 0
 ```
 A proof names `r`, and `c` or `j`, explicitly, with `c` rational, checked on exact values.
-- `exists_lemL_neg` refutes L and closes the route of RESULT §13.B. It does **not** refute G-row: Lemma L is sufficient for G-row, not necessary. G-row, G4, G5 and GT then stay OPEN unless the refutation forms of GENEXP-PLAN §3 are proved.
+- `exists_lemL_neg` refutes L as registered (the strict form). A witness with `L_r(c) = 0` only does not close the route: `L_r ≥ 0` on `C ≥ 1` with isolated zeros still makes `h` strictly increasing.
+- `exists_lemL_lt_zero` closes the route of RESULT §13.B in that form. It does **not** refute G-row: Lemma L is sufficient for G-row, not necessary. G-row, G4, G5 and GT then stay OPEN unless the refutation forms of GENEXP-PLAN §3 are proved.
 - `exists_lemL_comp_coeff_neg` refutes L-coef only; L may still hold.
 
 **Alternative routes (registered as routes, not as targets).** A route is a proof strategy. It earns a label only by proving one of the registered statements of this file or of GENEXP-PLAN §3, with that statement unchanged.
@@ -117,7 +125,7 @@ A proof names `r`, and `c` or `j`, explicitly, with `c` rational, checked on exa
   2. Step 2 reduces that to real rank-one rows.
   3. Step 3 settles rows with `st > 0`.
   4. Step 4 settles rows with `st < 0`, provided `h` is nondecreasing, strictly for the strict clause; this follows from L because `L_r(cosh z) = cosh²(nz) H_r′(z)` and `h(w) = 2H_r(2w)`.
-- `pairWr_cross_pos` then gives `disjoint_of_admissible_face_of_pairs` by the skeleton of `disjoint_of_admissible_face_p8_of_pairs`, with the general-`r` forms of `faceX_pow`, `faceX_mul_symm` and `pairW_cross`. That in turn gives G4, G5 and GT, because every grid with `N ≥ 4` has the two reciprocal pairs `k = 1, 2` with `x₁ < x₂ ≤ 1` (GENEXP-PLAN §1).
+- `pairWr_cross_pos` then gives `disjoint_of_admissible_face_of_pairs` by the skeleton of `disjoint_of_admissible_face_p8_of_pairs`. `faceX_pow` and `faceX_mul_symm` are already general in `r`. What G-pairs needs is the general-`r` form of that skeleton's row-sum step, `Σ_rows pairWr r (…) (faceX r N j) = 0`, built from `faceP_root`, `face_norm_left`, `face_norm_right` and `faceX_mul_symm`. `pairW_cross` is not needed for G-pairs, because `pairWr_cross_pos` is stated on the cross combination itself; its general-`r` analogue belongs to the formalization of the reduction below. That in turn gives G4, G5 and GT, because every grid with `N ≥ 4` has the two reciprocal pairs `k = 1, 2` with `x₁ < x₂ ≤ 1` (GENEXP-PLAN §1).
 
 **What the kernel would carry.**
 - *Within this amendment's budget:* the definitions, the controls of §4, and L-coef and L, together with whichever refutation form is proved.
@@ -138,7 +146,11 @@ Each control compiles whether or not any target is proved, and each is recorded 
 - **C-L3 (definition fidelity).** `(lemL 3).comp (X + 1) = C 120 * X ^ 5 + C 600 * X ^ 4 + C 960 * X ^ 3 + C 480 * X ^ 2 + C 90 * X + C 10`. This expansion is from an exact computation, made outside the kernel and stated here in advance.
 - **C-L1 (value at 1, every `r`).** `∀ r, 2 ≤ r → (lemL r).eval 1 = 4 * r - 2`. On paper, the `(C² − 1)` terms vanish at `C = 1`, `f_r(1) = −2`, `f_r′(1) = −2r²` and `T_n(1) = 1`. So `L_r(1) = −2n² + 2r² = 4r − 2`.
 - **CC-dom (the domain `C ≥ 1` cannot be dropped).** `(lemL 3).eval (-1) = -170`, so `L_3` is negative at `C = −1`. The value is exact and stated in advance.
-- **CC-sign (the claim depends on the sign of `f_r`).** `L_r` is linear in `f_r`, so the same construction applied to `−f_r` has constant coefficient `−(4r − 2) < 0`. This is checked at `r = 2, 3` as a kernel `example`.
+- **CC-sign (the claim depends on the sign of `f_r`).** `lemLOf r` is linear in its argument, so applied to `−f_r` it has value `−(4r − 2) < 0` at `C = 1`. Kernel form, at `r = 2, 3`:
+  ```lean
+  example : (lemLOf 2 (-lemF 2)).eval 1 = -(4 * 2 - 2)
+  example : (lemLOf 3 (-lemF 3)).eval 1 = -(4 * 3 - 2)
+  ```
 - **K-axioms.** `#print axioms` on every new declaration lists only `propext`, `Classical.choice` and `Quot.sound`, or a subset. There is no `sorry`, `admit` or `native_decide`.
 - **Inherited controls.** The controls of RESULT §13.D (C-fid, K-face, K-mono, CC-quad, CC-row1, CC-one-pair) stay in the module unchanged. They are the controls for any G-row, G4, G5 or GT label.
 
@@ -167,7 +179,8 @@ Each control compiles whether or not any target is proved, and each is recorded 
 
 **Stops.**
 - **P-stop (pause).** If session A1 ends with no paper proof or citation of L-coef, L or L-tay, no viable route under R-ratio, R-tay or R-dual, and no refutation, the unit stops and pauses. RESULT records the findings: what each route reached, the strongest uniform partial statement found, and the precise remaining gap. L, L-coef, G-row, G4, G5 and GT are reported OPEN. No further session follows without a new owner decision.
-- **Refutation stop.** If `exists_lemL_neg` is proved, the route of RESULT §13.B is closed and recorded with the same care (§A.29). G-row, G4, G5 and GT stay OPEN. R-dual may continue only within the remaining budget.
+- **R-dual stop.** If R-dual yields a paper proof of G-row, G-pairs, G4, G5 or GT that does not use Lemma L, it is recorded in RESULT, the unit pauses, and the owner decides. §5 gives no kernel path to those statements without `lemL_pos`.
+- **Refutation stop.** If `exists_lemL_lt_zero` is proved, the route of RESULT §13.B is closed and recorded with the same care (§A.29). G-row, G4, G5 and GT stay OPEN. R-dual may continue only within the remaining budget.
 - **Resource stops.** PLAN §9 S1–S7 apply, with S4 as amended in §1. A check above 20 minutes, or above 4 GB over the measured baseline, stops, and the partial state is reported.
 - **Write stops.** Stops of every automated text write, and suspended operations, stand as recorded (§A.49, §A.51 item 5).
 
@@ -176,7 +189,7 @@ Each control compiles whether or not any target is proved, and each is recorded 
 Labels are generated from kernel outcomes over green controls (§4), with the registered statements unchanged. Paper proofs carry the status "proved on paper" and no kernel label.
 - **L-coef PROVED** (kernel): the coefficient pattern holds for every `r ≥ 2`; L follows (C-L1).
 - **L PROVED** (kernel): Lemma L holds for every `r ≥ 2`.
-- **L REFUTED** (`exists_lemL_neg` proved): the route of RESULT §13.B is closed in that form, and G-row is not refuted.
+- **L REFUTED** (`exists_lemL_neg` proved): Lemma L fails as registered. The route of RESULT §13.B is closed in that form only if `exists_lemL_lt_zero` is proved, and G-row is not refuted either way.
 - **L-coef REFUTED** (`exists_lemL_comp_coeff_neg` proved): the coefficient pattern fails at the named `r`; L's label is decided separately.
 - **G-row, G-pairs, G4, G5, GT:** labelled by GENEXP-PLAN §4, unchanged.
 - **Otherwise OPEN,** with the step that failed named.
@@ -185,7 +198,7 @@ Labels are generated from kernel outcomes over green controls (§4), with the re
 **Productivity test (§A.31), fixed now.**
 - **Gem:**
   - L-coef or L proved for every `r ≥ 2`, in the kernel or on paper, when L-lit finds no prior statement that implies it;
-  - an exact refutation of L (it closes the route and constrains G-row's proof strategies);
+  - an exact refutation of L with a negative value, `exists_lemL_lt_zero` (it closes the route and constrains G-row's proof strategies);
   - any outcome that GENEXP-PLAN §4 already classes as a gem (G4 ∧ G5, GT, G-alt or G-alt-T proved).
 - **Not a gem (citation):** L-lit finds a known theorem that implies L-coef, L or L-tay. Lemma L is then a citation. Its kernel form and its application to G-row are ELABORATING; the application to G4, G5 and GT is classed by GENEXP-PLAN §4.
 - **ELABORATING:**
@@ -209,10 +222,10 @@ Novelty stays provisional under the S6 survey still owed (RESULT §8, §13.A), w
   - no target for (d);
   - (a) open and unchanged;
   - exclusion kept distinct from derivation (RESULT §6).
-- **Three separate obligations.** By `amaybaum`, 2026-12-06, about 11:15Z, given in the coordinating session (to be recorded on #914): even if the general exponent theorem succeeds, three obligations remain separate.
-  - Mathematical exclusion: "establish why alternative exponents prohibit nonmonomial transformations under the specified conditions."
-  - Physical applicability: "derive those conditions from OI foundations."
-  - Physical selection: "establish why the accessible dynamics must support nonmonomial transformations."
+- **Three separate obligations.** By `amaybaum`, 2026-12-06, about 11:15Z, given in the coordinating session and recorded at #914 comment 7456448380 (created 2026-12-06T11:14:19Z), quoted verbatim: "Even if the general exponent theorem succeeds, three separate obligations remain:
+  - Mathematical exclusion: establish why alternative exponents prohibit nonmonomial transformations under the specified conditions.
+  - Physical applicability: derive those conditions from OI foundations.
+  - Physical selection: establish why the accessible dynamics must support nonmonomial transformations."
 
   This amendment addresses only the first, and only for even exponents `p = 2r ≥ 4`, through Lemma L. It says nothing on physical applicability or physical selection, and no outcome under it bears on either.
 - The deferral and suspension table of PLAN §8 is preserved, and S7 of PLAN §9 applies to any sentence that would bear on (a) or (d).
@@ -240,9 +253,12 @@ Novelty stays provisional under the S6 survey still owed (RESULT §8, §13.A), w
 | Reference | Used by | Classification |
 |-|-|-|
 | #914 comment 7456405760 | authorization, S4 correction | provenance; quoted |
+| #914 comment 7456448380 | scope: the three separate obligations (§7) | provenance; quoted |
 | #914 comments 7455557074, 7455080431; #1059 comment 7453643987 | standing authorizations and conditions (via GENEXP-PLAN.md, PLAN.md) | provenance; quoted there |
 | RESULT.md §13 and `BornExpThreshold.lean` at `7dc372e8` (branch) | reduction, controls, session-1 record | branch content of this thread; lands with the thread's record, not before it |
-| Independent review of session 1 (posted on #1797) | rulings on S4 and the reduction | provenance; its findings are applied in RESULT §13 |
+| #1797 comment 7456200220, independent review of session 1 | rulings on S4 and the reduction | provenance; its findings are applied in RESULT §13 |
+| Independent review of this amendment (posted on #1797) | S4 measurements, elaboration of the statements | provenance; its findings are applied here |
+| RESULT.md §9 of the finite-capacity thread at `6fb192ab` (branch `research/fincap-1070-20261206`) | an import-only measurement for a different import set (§1) | provenance; not a baseline for this module |
 | Mathlib at `db584cd6` | Chebyshev polynomials, proof tools | pinned dependency |
 | The sources of L-lit | literature | external, independently checkable |
 
