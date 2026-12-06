@@ -936,3 +936,93 @@ A new section, `LemmaLKernel`, is added to `BornExpThreshold.lean` after every e
 - Exclusion is kept distinct from derivation.
 - No physical derivation of the Born rule is claimed.
 - Physical applicability and physical selection (#914 comment 7456448380) are not addressed.
+
+## 16. Stage A3: G-row, G-pairs, G4, G5 and GT (AMENDMENT-1 §5)
+
+The owner authorized stage A3 at #914 comment 7457117734, after its entry condition was met at `677275b4a` (`lemL_pos` proved in the kernel, K-axioms green). The scope is that of AMENDMENT-1 §5: the reduction of §13.B toward `pairWr_cross_pos`, then G-pairs, G4, G5 and GT, in that order, with the statements of GENEXP-PLAN §3 unchanged. This section records the first session of A3, one writer and no helper agent.
+
+### A. Kernel proof of G-row (`pairWr_cross_pos`)
+
+A new section is appended to `BornExpThreshold.lean` after every existing declaration; no existing line changes. Throughout, `r = m + 2` and `n = r − 1`. The steps of §13.B are carried as follows.
+1. *Real rank-one rows.* `pairWr_real` writes the row `(t², 2st, s²)` as `(sx + t)^{2r} + (tx + s)^{2r} − (1 + x^{2r})(t^{2r} + s^{2r})`.
+2. *Rows with `st ≥ 0`* (§13.B step 3). `realRow_expand` expands the row binomially, with coefficients `rowB`; the terms `x` and `x^{2r−1}` cancel in the cross combination. `realRow_cross` pairs the coefficient of `x^{i+1}` with that of `x^{2r−1−i}`, which is equal (`rowB_reflect`). The cross combination becomes `½ Σ_i rowB_i · xy · [(x^i − y^i)(1 − (xy)^{c}) + (x^c − y^c)(1 − (xy)^i)]`, with `c = 2r − 2 − i` (`pair_ident`). Every factor is nonnegative for `0 < y < x ≤ 1` and `s, t ≥ 0`, and the term `i = 1` is positive when `st > 0` and `r ≥ 2` (`realRow_cross_of_nonneg`). This is an algebraic identity in place of the ratio monotonicity of §13.B step 3; the two give the same conclusion.
+3. *Rows with `st < 0`* (§13.B step 4). The hyperbolic functions are those of §13.B:
+   - `hypF m w = f_r(cosh 2w)`, `hypD m w = T_n(cosh 2w) = cosh(2nw)`, `hypG = hypF / hypD`;
+   - `hypH m w = 2 sinh(2w) P_r(cosh 2w) / hypD m w`, with `lemP m = n f_r U_{n−1} − f_r′ T_n`.
+
+   `hasDerivAt_hypG` gives `hypG′ = −hypH / hypD`. `lemL_eq_P` proves the polynomial identity `L_r = X P_r T_n + (X² − 1)(P_r′ T_n − n P_r U_{n−1})`, from Mathlib's Chebyshev differential equation and the identity `T_n² − (X² − 1) U_{n−1}² = 1` (`T_pell`). With it, `hasDerivAt_hypH` gives `hypH′(w) = 4 L_r(cosh 2w) / cosh²(2nw)`. Since `cosh 2w ≥ 1`, `lemL_pos` makes `hypH` strictly increasing on all of ℝ (`hypH_strictMono`). `hypH` is odd and vanishes at 0, so `hypG` is even and nonincreasing on `w ≥ 0` (`hypG_antitoneOn`, `hypG_le_of_abs_le`).
+
+   `hypPsi m μ τ = (hypF m α + hypF m β) / cosh(nτ)`, with `α = (τ + μ)/2` and `β = (τ − μ)/2`. `hasDerivAt_hypPsi` computes its derivative in `τ` as `[n sinh(nμ)(hypG α − hypG β) − ½ cosh(nτ)(hypH α + hypH β)] / cosh²(nτ)`. For `τ > 0` the first term is at most 0 whatever the sign of `μ`, and the second is negative because `α > −β`. So `hypPsi` is strictly decreasing on `τ ≥ 0` (`hypPsi_strictAntiOn`). This differentiates `Φ` directly, in place of the weighted-mean form of §13.B step 4, and needs no reduction to `μ ≥ 0`.
+
+   `realRow_neg_phi` identifies the row with this function. For `s = ρp`, `t = −ρ/p` and `0 < x`, the row value equals `(ρ^{2r}/2) · hypPsi m (2 log p) (−log x) · (x + x^{2r−1})`. Its proof writes everything in `q = exp(−log x / 2)`, `p` and `ρ` (`hypF_exp`, `bridge_alg`). `realRow_cross_neg` concludes that the cross combination is positive for `s > 0 > t`, and `realRow_cross_pos` assembles all real rows: nonnegative always, positive when `st ≠ 0`.
+4. *Phase averaging* (§13.B step 2). `cubature` proves `Σ_{l ≤ 2r} (Re(w ζ^l))^{2r} = (2r + 1) C(2r, r) 4^{−r} |w|^{2r}` for every primitive `(2r + 1)`-th root of unity `ζ`. It is the known cubature on the circle (§13.A). `exists_amp` writes a row with `c₀, c₂ ≥ 0` and `c₁² ≤ 4c₀c₂` as `(|b|², 2 Re(a b̄), |a|²)`. `pairWr_phase_avg` then makes `pairWr` of that row a positive multiple of the sum of `pairWr` over the real rows `(t_l², 2 s_l t_l, s_l²)`, with `s_l = Re(a ζ^l)` and `t_l = Re(b ζ^l)`. For the strict clause, `re_zero_unique` shows that `Re(a ζ^l)` vanishes for at most one `l` when `a ≠ 0`, because `2r + 1` is odd. `exists_good_node` then finds an `l` with `s_l t_l ≠ 0` when `a, b ≠ 0`.
+5. `pairWr_cross_pos` combines steps 1–4.
+
+### B. G-pairs, GT, G4 and G5
+
+- `disjoint_of_admissible_face_of_pairs` (G-pairs) follows the proof of `disjoint_of_admissible_face_p8_of_pairs` with `2r` in place of 8. Each grid root and its reciprocal give `Σ_i pairWr r (c₀ᵢ, c₁ᵢ, c₂ᵢ) (x_j) = 0`, by `faceP_root`, `faceX_mul_symm`, `face_norm_left` and `face_norm_right`. The cross combination of two such roots is then a sum of terms that G-row makes nonnegative and that add to zero. The strict clause of G-row gives `c₀ᵢ c₂ᵢ = 0` on every row.
+- `disjoint_of_admissible_face_four_le` (GT) applies G-pairs to the grid points `k = ⌊N/2⌋` and `l = k − 1`. They are interior points for `N ≥ 4`, `faceX` increases along the grid (`faceX_lt_faceX`), and `faceX r N k ≤ 1` since `2k ≤ N` (`faceX_le_one`).
+- `disjoint_of_admissible_face_N4` and `_N5` (G4, G5) are GT at `N = 4` and `N = 5`.
+
+### C. Checks
+
+- **Statement fidelity.** The text of each of `pairWr_cross_pos`, `disjoint_of_admissible_face_of_pairs`, `disjoint_of_admissible_face_N4`, `_N5` and `disjoint_of_admissible_face_four_le` in the module, from `theorem` to `:=`, is byte-identical to its block in GENEXP-PLAN §3. For `_N5` the block is that of `_N4` with 5 in place of 4, as §3 states.
+- **Recipe.** The recipe of GENEXP-PLAN §9 was run on the module. It exits with no error and no warning. The only message is an existing information line from a `ring` in the T1 section, which this stage does not touch. There is no `sorry`, `admit` or `native_decide` in the file.
+- **Axioms.** There are 129 `#print axioms` lines: the 74 earlier ones and 55 for the new declarations. Every one is exactly `[propext, Classical.choice, Quot.sound]`.
+- **Diff.** The diff of `BornExpThreshold.lean` from `677275b4a` adds 946 lines and removes none.
+- **Resources** (S4 as amended), on the same machine in this session:
+  - the import-only baseline reached 6.43 GB in 5.2 s;
+  - the module reached 7.31 GB in 63 s, which is 0.88 GB above the baseline.
+- **Controls.** The controls and countercontrols of §13.D and §14.C are unchanged and green: C-fid, K-face, K-mono, K-axioms, CC-quad, CC-row1 and CC-one-pair.
+
+### D. Labels (GENEXP-PLAN §4, over the green controls of §13.D)
+
+| Statement | Label |
+|-|-|
+| G-row `pairWr_cross_pos` | PROVED (kernel), every `r ≥ 2` |
+| G-row-alt `exists_pairWr_cross_violation` | not proved; it contradicts G-row |
+| G-pairs `disjoint_of_admissible_face_of_pairs` | PROVED (kernel), every `r ≥ 2` |
+| G4 `disjoint_of_admissible_face_N4`, G5 `…_N5` | PROVED (kernel), every `r ≥ 2` |
+| GT `disjoint_of_admissible_face_four_le` | PROVED (kernel), every `r ≥ 2` and `N ≥ 4` |
+| G-alt, G-alt-T | not proved; each contradicts G4, G5 or GT |
+| S-orb `disjoint_of_two_swap_orbits` | not attempted; outside the A3 scope |
+
+**Reported statement (GENEXP-PLAN §4).** Under H0–H3, at every even `p = 2r ≥ 4`, the face condition on the counting grid of any `N ≥ 4` forces disjoint column supports. This is GT. With `exists_nondisjoint_admissible_N2` and `_N3` (non-disjoint admissible pairs at `N = 2, 3` for every `r ≥ 2`), and `N = 1` by the containment rule, which is not a kernel theorem, the grid forcing threshold at even `p ≥ 4` is 4. Per §A.34 this is reported as two directions, the forcing direction (GT) and the existence direction (T2 (i)), not as one theorem. It answers T2 (iii) for even `p`. G4 and G5 settle the §12 target: for every `r ≥ 2` the cells `N = 4, 5`, and their multiples, are forced.
+
+**Productivity (§A.31).** GT and G4 ∧ G5 are proved for every `r ≥ 2`. This meets the gem criterion of GENEXP-PLAN §4 and AMENDMENT-1 §6. No novelty is claimed beyond §15.A: the searches recorded there found no statement of G-row or GT. Their precedents are the Banach–Lamperti and Aaronson theorems, which assume preservation on every vector. Novelty stays provisional on the two texts not reached in full, Reznick's memoir and Lyubich–Vaserstein.
+
+**Skepticism applied to the favourable outcome.**
+- The statements are the registered ones, verbatim (§16.C). C-fid ties G4, G5 and GT at `r = 2, 3, 4` to the reviewed cells, and these were proved there by separate routes.
+- The hypotheses are used where the countercontrols say they must be:
+  - `r ≥ 2` enters through `lemL_pos` and the strict term `i = 1` of step 2 (CC-row1 and CC-quad show `r = 1` fails);
+  - GT uses `N ≥ 4` to place two interior grid points on the lower half of the grid (CC-one-pair shows `N = 3` fails).
+- The phase-averaging step uses only the even power readout and the complex amplitudes; it is exact, not an approximation.
+- The kernel check covers every step of §13.B, including those the paper route left as sketches: the hyperbolic identity of step 4 and the link between `h′` and `L_r`.
+
+### E. Assumptions of the proved statements
+
+The four conditions are: (1) an amplitude representation, (2) a linear action, (3) normalization, and (4) nonmonomial mixing.
+
+| Theorem | (1) | (2) | (3) | (4) |
+|-|-|-|-|-|
+| `pairWr_cross_pos` (G-row) | no: real numbers `c₀, c₁, c₂` with `c₁² ≤ 4c₀c₂`; its proof introduces complex `a, b` as a device (`exists_amp`) | no | no | no |
+| `disjoint_of_admissible_face_of_pairs` (G-pairs) | yes: columns `a b : Fin m → ℂ` | yes: the face form `encW r N k · aᵢ + encW r N (N − k) · bᵢ` | yes: `h` on the grid inputs, and two interior grid roots with their reciprocals | no: the conclusion excludes it |
+| `disjoint_of_admissible_face_four_le` (GT) | yes | yes | yes: `h` on every grid input, `N ≥ 4` | no: the conclusion excludes it |
+| `disjoint_of_admissible_face_N4`, `_N5` (G4, G5) | yes | yes | yes: `h` at `N = 4` or `5` | no: the conclusion excludes it |
+
+- **H0** (power readout) enters G-pairs, GT, G4 and G5 as `‖·‖ ^ (2 * r)` in `h`; G-row is the row form of that readout.
+- **H2 and H3** enter only through `h`: the phase-free counting inputs `encW r N k = (k/N)^{1/(2r)}`, and normalization to 1 on each of them.
+
+None of these hypotheses is adopted as a physical premise.
+
+### F. Stop and scope
+
+**Stop reached.** The order of AMENDMENT-1 §5 is complete within the first session of A3. The work fit, so no partial state is recorded. S-orb is outside the A3 scope and was not attempted. No further kernel work follows without a new owner decision.
+
+**Scope.**
+- The theorems are conditional, finite-model mathematics, at even `p = 2r ≥ 4` only.
+- H0–H3 and P6 stay open.
+- No growth-in-`r` claim is made: the threshold is the same, 4, at every even `p ≥ 4`.
+- Exclusion is kept distinct from derivation (§6). GT excludes overlapping column supports under H0–H3; it derives neither the Born rule nor `p = 2`.
+- The result addresses only the first of the three obligations of #914 comment 7456448380, mathematical exclusion, and only for even exponents. Physical applicability and physical selection are not addressed.
+- No manuscript, ledger or status surface is changed. A bearing on Main goes to the coordinator for §A.25 handling.

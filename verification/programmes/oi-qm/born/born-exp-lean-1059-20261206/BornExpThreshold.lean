@@ -3069,3 +3069,949 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.pd_natsq_eq_zero
 #print axioms OIBorn.ExpThreshold.lemL_comp_coeff_nonneg
 #print axioms OIBorn.ExpThreshold.lemL_pos
+
+/-! ## Stage A3 (AMENDMENT-1 §5): G-row, G-pairs, G4, G5 and GT
+
+G-row (`pairWr_cross_pos`) follows RESULT §13.B. The real rank-one rows `(t², 2st, s²)` with
+`st ≥ 0` are settled by pairing the binomial coefficients (`realRow_cross_of_nonneg`). The rows
+with `st < 0` are written in hyperbolic form; `hypH` is strictly increasing because its
+derivative is `4 L_r(cosh 2w) / cosh²(2nw)` (`hasDerivAt_hypH`, `lemL_eq_P`, `lemL_pos`), which
+makes `hypG` decrease on `w ≥ 0` and the ratio `hypPsi` decrease strictly in `τ`
+(`hypPsi_strictAntiOn`). A general row is a positive multiple of the mean of real rank-one rows
+over the `2r + 1` phases of a primitive root of unity (`cubature`, `pairWr_phase_avg`). G-pairs
+generalizes `disjoint_of_admissible_face_p8_of_pairs`; GT takes the grid points `⌊N/2⌋` and
+`⌊N/2⌋ − 1`, and G4, G5 are GT at `N = 4, 5`. All statements are conditional theorems of the
+finite model; none assumes or concludes anything physical. -/
+
+namespace OIBorn.ExpThreshold
+
+section GRowReal
+
+open Polynomial.Chebyshev Real
+
+/-- `P_r = n f_r U_{n−1} − f_r′ T_n`, `n = r − 1`, written with `r = m + 2`. -/
+noncomputable def lemP (m : ℕ) : ℝ[X] :=
+  ((m : ℝ[X]) + 1) * lemF (m + 2) * U ℝ (m : ℤ) - derivative (lemF (m + 2)) * T ℝ ((m : ℤ) + 1)
+
+lemma T_succ_derivative (m : ℕ) : derivative (T ℝ ((m : ℤ) + 1)) = ((m : ℝ[X]) + 1) * U ℝ (m : ℤ) := by
+  rw [T_derivative_eq_U]; push_cast; ring_nf
+
+lemma T_pell (m : ℕ) : T ℝ ((m : ℤ) + 1) ^ 2 - (X ^ 2 - 1) * U ℝ (m : ℤ) ^ 2 = 1 := by
+  have I1 := T_mul_T (R := ℝ) ((m : ℤ) + 1) ((m : ℤ) + 1)
+  rw [show (m : ℤ) + 1 + ((m : ℤ) + 1) = 2 * m + 2 by ring,
+    show (m : ℤ) + 1 - ((m : ℤ) + 1) = 0 by ring, T_zero] at I1
+  have I2 := sq_sub_one_mul_U_mul_U (m : ℤ) m
+  rw [show (m : ℤ) + m + 2 = 2 * m + 2 by ring, show (m : ℤ) - m = 0 by ring, T_zero] at I2
+  have h2 : (2 : ℝ[X]) * (T ℝ ((m : ℤ) + 1) ^ 2 - (X ^ 2 - 1) * U ℝ (m : ℤ) ^ 2) = 2 * 1 := by
+    linear_combination I1 - I2
+  exact mul_left_cancel₀ two_ne_zero h2
+
+lemma U_ode (m : ℕ) :
+    ((m : ℝ[X]) + 1) * ((X ^ 2 - 1) * derivative (U ℝ (m : ℤ)))
+      = ((m : ℝ[X]) + 1) ^ 2 * T ℝ ((m : ℤ) + 1) - ((m : ℝ[X]) + 1) * X * U ℝ (m : ℤ) := by
+  have h := one_sub_X_sq_mul_derivative_derivative_T_eq_poly_in_T (R := ℝ) ((m : ℤ) + 1)
+  simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, id] at h
+  rw [T_succ_derivative, derivative_mul] at h
+  simp only [derivative_add, derivative_natCast, derivative_one, zero_mul, zero_add] at h
+  push_cast at h
+  linear_combination -h
+
+lemma lemL_eq_P (m : ℕ) :
+    lemL (m + 2) = X * lemP m * T ℝ ((m : ℤ) + 1)
+      + (X ^ 2 - 1) * (derivative (lemP m) * T ℝ ((m : ℤ) + 1)
+        - ((m : ℝ[X]) + 1) * lemP m * U ℝ (m : ℤ)) := by
+  have hc1 : ((m + 2 - 1 : ℕ) : ℝ[X]) = (m : ℝ[X]) + 1 := by
+    rw [show m + 2 - 1 = m + 1 by omega]; push_cast; ring
+  have hi2 : ((m + 2 : ℕ) : ℤ) - 2 = (m : ℤ) := by push_cast; ring
+  have hi1 : ((m + 2 : ℕ) : ℤ) - 1 = (m : ℤ) + 1 := by push_cast; ring
+  have hPd : derivative (lemP m) = ((m : ℝ[X]) + 1) * lemF (m + 2) * derivative (U ℝ (m : ℤ))
+      - derivative (derivative (lemF (m + 2))) * T ℝ ((m : ℤ) + 1) := by
+    unfold lemP
+    rw [derivative_sub, derivative_mul, derivative_mul, derivative_mul, T_succ_derivative]
+    simp only [derivative_add, derivative_natCast, derivative_one, zero_mul, zero_add]
+    ring
+  unfold lemL lemLOf
+  rw [hc1, hi2, hi1, hPd]
+  unfold lemP
+  have hO := U_ode m
+  have hP := T_pell m
+  linear_combination (-(lemF (m + 2)) * T ℝ ((m : ℤ) + 1)) * hO
+    + (-((m : ℝ[X]) + 1) ^ 2 * lemF (m + 2)) * hP
+
+
+lemma hasDerivAt_eval_cosh2 (p : ℝ[X]) (w : ℝ) :
+    HasDerivAt (fun w => p.eval (cosh (2 * w))) ((derivative p).eval (cosh (2 * w)) * (sinh (2 * w) * 2)) w := by
+  have h1 : HasDerivAt (fun w : ℝ => 2 * w) 2 w := by simpa using (hasDerivAt_id w).const_mul 2
+  have h2 := (Real.hasDerivAt_cosh (2 * w)).comp w h1
+  exact (Polynomial.hasDerivAt p (cosh (2 * w))).comp w h2
+
+/-- `D(w) = cosh(2nw)`, `n = m + 1`. -/
+noncomputable def hypD (m : ℕ) (w : ℝ) : ℝ := (T ℝ ((m : ℤ) + 1)).eval (cosh (2 * w))
+/-- `F(w) = f_r(cosh 2w)`, `r = m + 2`. -/
+noncomputable def hypF (m : ℕ) (w : ℝ) : ℝ := (lemF (m + 2)).eval (cosh (2 * w))
+noncomputable def hypG (m : ℕ) (w : ℝ) : ℝ := hypF m w / hypD m w
+noncomputable def hypH (m : ℕ) (w : ℝ) : ℝ := 2 * sinh (2 * w) * (lemP m).eval (cosh (2 * w)) / hypD m w
+
+lemma hypD_eq (m : ℕ) (w : ℝ) : hypD m w = cosh (((m : ℝ) + 1) * (2 * w)) := by
+  unfold hypD; rw [T_real_cosh]; push_cast; ring_nf
+
+lemma hypD_pos (m : ℕ) (w : ℝ) : 0 < hypD m w := by rw [hypD_eq]; exact cosh_pos _
+
+lemma hypU (m : ℕ) (w : ℝ) :
+    (U ℝ (m : ℤ)).eval (cosh (2 * w)) * sinh (2 * w) = sinh (((m : ℝ) + 1) * (2 * w)) := by
+  rw [U_real_cosh]; push_cast; ring_nf
+
+lemma hasDerivAt_hypG (m : ℕ) (w : ℝ) : HasDerivAt (hypG m) (-hypH m w / hypD m w) w := by
+  have hF := hasDerivAt_eval_cosh2 (lemF (m + 2)) w
+  have hD := hasDerivAt_eval_cosh2 (T ℝ ((m : ℤ) + 1)) w
+  have hpos := hypD_pos m w
+  refine HasDerivAt.congr_deriv (hF.div hD hpos.ne') ?_
+  unfold hypH hypD lemP at *
+  rw [T_succ_derivative]
+  simp only [eval_sub, eval_mul, eval_add, eval_natCast, eval_one]
+  field_simp
+  ring
+
+lemma hasDerivAt_hypH (m : ℕ) (w : ℝ) :
+    HasDerivAt (hypH m) (4 * (lemL (m + 2)).eval (cosh (2 * w)) / hypD m w ^ 2) w := by
+  have h1 : HasDerivAt (fun w : ℝ => 2 * w) 2 w := by simpa using (hasDerivAt_id w).const_mul 2
+  have hs := ((Real.hasDerivAt_sinh (2 * w)).comp w h1).const_mul 2
+  have hP := hasDerivAt_eval_cosh2 (lemP m) w
+  have hD := hasDerivAt_eval_cosh2 (T ℝ ((m : ℤ) + 1)) w
+  have hpos := hypD_pos m w
+  refine HasDerivAt.congr_deriv ((hs.mul hP).div hD hpos.ne') ?_
+  unfold hypD at *
+  simp only [Function.comp_apply, Pi.mul_apply]
+  rw [lemL_eq_P, T_succ_derivative]
+  simp only [eval_sub, eval_mul, eval_add, eval_natCast, eval_one, eval_X, eval_pow]
+  have hsq : sinh (2 * w) ^ 2 = cosh (2 * w) ^ 2 - 1 := by rw [cosh_sq]; ring
+  field_simp
+  linear_combination (4 : ℝ) * (eval (cosh (2 * w)) (derivative (lemP m)) * eval (cosh (2 * w)) (T ℝ ((m : ℤ) + 1)) - ((m : ℝ) + 1) * eval (cosh (2 * w)) (lemP m) * eval (cosh (2 * w)) (U ℝ (m : ℤ))) * hsq
+
+
+lemma hypH_strictMono (m : ℕ) : StrictMono (hypH m) := by
+  apply strictMono_of_deriv_pos
+  intro w
+  rw [(hasDerivAt_hypH m w).deriv]
+  have hL := lemL_pos (m + 2) (by omega) (cosh (2 * w)) (one_le_cosh _)
+  have := hypD_pos m w
+  positivity
+
+lemma hypH_zero (m : ℕ) : hypH m 0 = 0 := by simp [hypH]
+
+lemma hypH_neg (m : ℕ) (w : ℝ) : hypH m (-w) = -hypH m w := by
+  unfold hypH hypD; rw [show 2 * -w = -(2 * w) by ring, sinh_neg, cosh_neg]; ring
+
+lemma hypG_neg (m : ℕ) (w : ℝ) : hypG m (-w) = hypG m w := by
+  unfold hypG hypF hypD; rw [show 2 * -w = -(2 * w) by ring, cosh_neg]
+
+lemma hypG_antitoneOn (m : ℕ) : AntitoneOn (hypG m) (Set.Ici 0) := by
+  have hd : ∀ w, HasDerivAt (hypG m) (-hypH m w / hypD m w) w := hasDerivAt_hypG m
+  apply antitoneOn_of_deriv_nonpos (convex_Ici 0)
+  · exact fun w _ => (hd w).continuousAt.continuousWithinAt
+  · exact fun w _ => (hd w).differentiableAt.differentiableWithinAt
+  · intro w hw
+    rw [interior_Ici] at hw
+    rw [(hd w).deriv]
+    have h0 : 0 ≤ hypH m w := by
+      rw [← hypH_zero m]; exact (hypH_strictMono m).monotone (le_of_lt hw)
+    have := hypD_pos m w
+    have : 0 ≤ hypH m w / hypD m w := by positivity
+    rw [neg_div]; linarith
+
+lemma hypG_le_of_abs_le (m : ℕ) {a b : ℝ} (h : |b| ≤ a) : hypG m a ≤ hypG m b := by
+  have ha : 0 ≤ a := (abs_nonneg b).trans h
+  rcases le_or_gt 0 b with hb | hb
+  · rw [abs_of_nonneg hb] at h
+    exact hypG_antitoneOn m (Set.mem_Ici.2 hb) (Set.mem_Ici.2 ha) h
+  · rw [abs_of_neg hb] at h
+    rw [← hypG_neg m b]
+    exact hypG_antitoneOn m (Set.mem_Ici.2 (by linarith)) (Set.mem_Ici.2 ha) h
+
+
+lemma hypF_eq (m : ℕ) (w : ℝ) : hypF m w = hypG m w * cosh (((m : ℝ) + 1) * (2 * w)) := by
+  unfold hypG; rw [← hypD_eq]; field_simp [(hypD_pos m w).ne']
+
+lemma hypdF_eq (m : ℕ) (w : ℝ) :
+    (derivative (lemF (m + 2))).eval (cosh (2 * w)) * (sinh (2 * w) * 2)
+      = 2 * ((m : ℝ) + 1) * hypG m w * sinh (((m : ℝ) + 1) * (2 * w)) - hypH m w := by
+  have hpos := hypD_pos m w
+  have hU := hypU m w
+  unfold hypG hypH hypF lemP
+  simp only [eval_sub, eval_mul, eval_add, eval_natCast, eval_one]
+  rw [← hU]
+  unfold hypD at hpos ⊢
+  field_simp
+  ring
+
+/-- `Ψ(τ) = (F(α) + F(β)) / cosh(nτ)`, `α = (τ + μ)/2`, `β = (τ − μ)/2`. -/
+noncomputable def hypPsi (m : ℕ) (μ τ : ℝ) : ℝ :=
+  (hypF m ((τ + μ) / 2) + hypF m ((τ - μ) / 2)) / cosh (((m : ℝ) + 1) * τ)
+
+lemma hasDerivAt_hypPsi (m : ℕ) (μ τ : ℝ) :
+    HasDerivAt (hypPsi m μ)
+      ((((m : ℝ) + 1) * sinh (((m : ℝ) + 1) * μ) * (hypG m ((τ + μ) / 2) - hypG m ((τ - μ) / 2))
+        - cosh (((m : ℝ) + 1) * τ) * (hypH m ((τ + μ) / 2) + hypH m ((τ - μ) / 2)) / 2)
+        / cosh (((m : ℝ) + 1) * τ) ^ 2) τ := by
+  have ha : HasDerivAt (fun τ : ℝ => (τ + μ) / 2) (1 / 2) τ := by
+    simpa using ((hasDerivAt_id τ).add_const μ).div_const 2
+  have hb : HasDerivAt (fun τ : ℝ => (τ - μ) / 2) (1 / 2) τ := by
+    simpa using ((hasDerivAt_id τ).sub_const μ).div_const 2
+  have hFa := (hasDerivAt_eval_cosh2 (lemF (m + 2)) ((τ + μ) / 2)).comp τ ha
+  have hFb := (hasDerivAt_eval_cosh2 (lemF (m + 2)) ((τ - μ) / 2)).comp τ hb
+  have hn : HasDerivAt (fun τ : ℝ => ((m : ℝ) + 1) * τ) ((m : ℝ) + 1) τ := by
+    simpa using (hasDerivAt_id τ).const_mul ((m : ℝ) + 1)
+  have hc := (Real.hasDerivAt_cosh (((m : ℝ) + 1) * τ)).comp τ hn
+  have hcpos := cosh_pos (((m : ℝ) + 1) * τ)
+  refine HasDerivAt.congr_deriv ((hFa.add hFb).div hc hcpos.ne') ?_
+  rw [hypdF_eq, hypdF_eq]
+  simp only [Pi.add_apply, Function.comp_apply]
+  rw [show eval (cosh (2 * ((τ + μ) / 2))) (lemF (m + 2)) = hypF m ((τ + μ) / 2) from rfl,
+    show eval (cosh (2 * ((τ - μ) / 2))) (lemF (m + 2)) = hypF m ((τ - μ) / 2) from rfl,
+    hypF_eq, hypF_eq]
+  rw [show ((m : ℝ) + 1) * (2 * ((τ + μ) / 2)) = ((m : ℝ) + 1) * τ + ((m : ℝ) + 1) * μ by ring,
+    show ((m : ℝ) + 1) * (2 * ((τ - μ) / 2)) = ((m : ℝ) + 1) * τ - ((m : ℝ) + 1) * μ by ring,
+    sinh_add, sinh_sub, cosh_add, cosh_sub]
+  have hcs := cosh_sq (((m : ℝ) + 1) * τ)
+  field_simp
+  linear_combination (2 * ((m : ℝ) + 1) * sinh (((m : ℝ) + 1) * μ)
+    * (hypG m ((τ + μ) / 2) - hypG m ((τ - μ) / 2))) * hcs
+
+
+lemma hypPsi_strictAntiOn (m : ℕ) (μ : ℝ) : StrictAntiOn (hypPsi m μ) (Set.Ici 0) := by
+  have hd := hasDerivAt_hypPsi m μ
+  apply strictAntiOn_of_deriv_neg (convex_Ici 0)
+  · exact fun τ _ => (hd τ).continuousAt.continuousWithinAt
+  · intro τ hτ
+    rw [interior_Ici] at hτ
+    have hτ0 : 0 < τ := hτ
+    rw [(hd τ).deriv]
+    have hn : 0 < (m : ℝ) + 1 := by positivity
+    have hc := cosh_pos (((m : ℝ) + 1) * τ)
+    have hH : 0 < hypH m ((τ + μ) / 2) + hypH m ((τ - μ) / 2) := by
+      have := hypH_strictMono m (show -((τ - μ) / 2) < (τ + μ) / 2 by linarith)
+      rw [hypH_neg] at this; linarith
+    have hG : sinh (((m : ℝ) + 1) * μ) * (hypG m ((τ + μ) / 2) - hypG m ((τ - μ) / 2)) ≤ 0 := by
+      rcases le_or_gt 0 μ with hμ | hμ
+      · have hs : 0 ≤ sinh (((m : ℝ) + 1) * μ) := Real.sinh_nonneg_iff.2 (by positivity)
+        have : hypG m ((τ + μ) / 2) ≤ hypG m ((τ - μ) / 2) :=
+          hypG_le_of_abs_le m (abs_le.2 ⟨by linarith, by linarith⟩)
+        nlinarith
+      · have hs : sinh (((m : ℝ) + 1) * μ) < 0 := Real.sinh_neg_iff.2 (by nlinarith)
+        have : hypG m ((τ - μ) / 2) ≤ hypG m ((τ + μ) / 2) :=
+          hypG_le_of_abs_le m (abs_le.2 ⟨by linarith, by linarith⟩)
+        nlinarith
+    apply div_neg_of_neg_of_pos _ (by positivity)
+    have : 0 < cosh (((m : ℝ) + 1) * τ) * (hypH m ((τ + μ) / 2) + hypH m ((τ - μ) / 2)) / 2 := by
+      positivity
+    nlinarith
+
+lemma bridge_alg (r : ℕ) (ρ p q : ℝ) (hp : p ≠ 0) (hq : q ≠ 0) :
+    (ρ * p * (q ^ 2)⁻¹ + -(ρ / p)) ^ (2 * r) + (-(ρ / p) * (q ^ 2)⁻¹ + ρ * p) ^ (2 * r)
+      - (1 + ((q ^ 2)⁻¹) ^ (2 * r)) * ((-(ρ / p)) ^ (2 * r) + (ρ * p) ^ (2 * r))
+      = ρ ^ (2 * r) * ((q ^ 2)⁻¹) ^ r *
+        (((q * p) - (q * p)⁻¹) ^ (2 * r) - ((q * p) ^ (2 * r) + ((q * p) ^ (2 * r))⁻¹)
+          + ((q * p⁻¹) - (q * p⁻¹)⁻¹) ^ (2 * r) - ((q * p⁻¹) ^ (2 * r) + ((q * p⁻¹) ^ (2 * r))⁻¹)) := by
+  have e1 : ρ * p * (q ^ 2)⁻¹ + -(ρ / p) = -((ρ * q⁻¹) * ((q * p⁻¹) - (q * p⁻¹)⁻¹)) := by
+    field_simp; ring
+  have e2 : -(ρ / p) * (q ^ 2)⁻¹ + ρ * p = (ρ * q⁻¹) * ((q * p) - (q * p)⁻¹) := by
+    field_simp; ring
+  have hev : Even (2 * r) := even_two_mul r
+  rw [e1, e2, hev.neg_pow, hev.neg_pow]
+  generalize ha : (q * p⁻¹ - (q * p⁻¹)⁻¹) = a
+  generalize hb : (q * p - (q * p)⁻¹) = b
+  simp only [mul_pow, inv_pow, div_pow, ← pow_mul]
+  field_simp
+  ring
+
+lemma hypF_exp (m : ℕ) (w : ℝ) :
+    hypF m w = (exp w - (exp w)⁻¹) ^ (2 * (m + 2))
+      - ((exp w) ^ (2 * (m + 2)) + ((exp w) ^ (2 * (m + 2)))⁻¹) := by
+  unfold hypF lemF
+  simp only [eval_sub, eval_mul, eval_pow, eval_ofNat, eval_X, eval_one]
+  rw [T_real_cosh]
+  have hE : exp w ≠ 0 := (exp_pos w).ne'
+  have e2 : exp (2 * w) = exp w ^ 2 := by rw [← exp_nat_mul]; norm_num
+  have eK : exp (((((m + 2 : ℕ) : ℤ) : ℝ)) * (2 * w)) = exp w ^ (2 * (m + 2)) := by
+    rw [← exp_nat_mul]; congr 1; push_cast; ring
+  have h1 : cosh (2 * w) = ((exp w) ^ 2 + ((exp w) ^ 2)⁻¹) / 2 := by
+    rw [cosh_eq, exp_neg, e2]
+  have h2 : cosh (((m + 2 : ℕ) : ℤ) * (2 * w)) = ((exp w) ^ (2 * (m + 2)) + ((exp w) ^ (2 * (m + 2)))⁻¹) / 2 := by
+    rw [cosh_eq, exp_neg, eK]
+  rw [h1, h2]
+  have h3 : ((exp w) ^ 2 + ((exp w) ^ 2)⁻¹) / 2 - 1 = (exp w - (exp w)⁻¹) ^ 2 / 2 := by
+    field_simp; ring
+  have h4 : (2 : ℝ) ^ (m + 2) * ((exp w - (exp w)⁻¹) ^ 2 / 2) ^ (m + 2)
+      = (exp w - (exp w)⁻¹) ^ (2 * (m + 2)) := by
+    rw [div_pow, ← pow_mul]; field_simp
+  rw [h3, h4]
+  ring
+
+
+lemma realRow_neg_phi (m : ℕ) (ρ p x : ℝ) (hp : 0 < p) (hx : 0 < x) :
+    (ρ * p * x + -(ρ / p)) ^ (2 * (m + 2)) + (-(ρ / p) * x + ρ * p) ^ (2 * (m + 2))
+      - (1 + x ^ (2 * (m + 2))) * ((-(ρ / p)) ^ (2 * (m + 2)) + (ρ * p) ^ (2 * (m + 2)))
+      = ρ ^ (2 * (m + 2)) / 2 * hypPsi m (2 * log p) (-log x) * (x + x ^ (2 * (m + 2) - 1)) := by
+  set q := exp (-log x / 2) with hqdef
+  have hq : 0 < q := exp_pos _
+  have hq0 : q ≠ 0 := hq.ne'
+  have hq2 : q ^ 2 = x⁻¹ := by
+    rw [hqdef, ← exp_nat_mul]; push_cast
+    rw [show (2 : ℝ) * (-log x / 2) = -log x by ring, exp_neg, exp_log hx]
+  have hxq : x = (q ^ 2)⁻¹ := by rw [hq2, inv_inv]
+  have ha : exp ((-log x + 2 * log p) / 2) = q * p := by
+    rw [show (-log x + 2 * log p) / 2 = -log x / 2 + log p by ring, exp_add, exp_log hp]
+  have hb : exp ((-log x - 2 * log p) / 2) = q * p⁻¹ := by
+    rw [show (-log x - 2 * log p) / 2 = -log x / 2 + -log p by ring, exp_add, exp_neg, exp_log hp]
+  have hc : cosh (((m : ℝ) + 1) * -log x) = (q ^ (2 * (m + 1)) + (q ^ (2 * (m + 1)))⁻¹) / 2 := by
+    have : exp (((m : ℝ) + 1) * -log x) = q ^ (2 * (m + 1)) := by
+      rw [hqdef, ← exp_nat_mul]; congr 1; push_cast; ring
+    rw [cosh_eq, exp_neg, this]
+  unfold hypPsi
+  rw [hypF_exp, hypF_exp, ha, hb, hc]
+  rw [hxq, bridge_alg (m + 2) ρ p q hp.ne' hq.ne', show 2 * (m + 2) - 1 = 2 * m + 3 by omega]
+  have hc0 : 0 < q ^ (2 * (m + 1)) + (q ^ (2 * (m + 1)))⁻¹ := by positivity
+  generalize (q * p - (q * p)⁻¹) = a
+  generalize (q * p⁻¹ - (q * p⁻¹)⁻¹) = b
+  have hden : (q ^ 2)⁻¹ + ((q ^ 2)⁻¹) ^ (2 * m + 3)
+      = ((q ^ 2)⁻¹) ^ (m + 2) * (q ^ (2 * (m + 1)) + (q ^ (2 * (m + 1)))⁻¹) := by
+    simp only [inv_pow, ← pow_mul]
+    field_simp
+    ring
+  rw [hden]
+  have hp0 : p ≠ 0 := hp.ne'
+  simp only [mul_pow, inv_pow, ← pow_mul]
+  field_simp
+  ring
+
+/-- The real rank-one row `(t², 2st, s²)`. -/
+lemma pairWr_real (r : ℕ) (s t x : ℝ) :
+    pairWr r (t ^ 2) (2 * s * t) (s ^ 2) x
+      = (s * x + t) ^ (2 * r) + (t * x + s) ^ (2 * r) - (1 + x ^ (2 * r)) * (t ^ (2 * r) + s ^ (2 * r)) := by
+  unfold pairWr
+  simp only [pow_mul]
+  ring
+
+/-- The pair identity behind the nonnegative-coefficient case. -/
+lemma pair_ident (a c : ℕ) (x y : ℝ) :
+    (x ^ a + x ^ c) * (1 + y ^ (a + c)) - (y ^ a + y ^ c) * (1 + x ^ (a + c))
+      = (x ^ a - y ^ a) * (1 - (x * y) ^ c) + (x ^ c - y ^ c) * (1 - (x * y) ^ a) := by
+  rw [mul_pow, mul_pow, pow_add, pow_add]; ring
+
+lemma pair_nonneg (a c : ℕ) {x y : ℝ} (hy : 0 < y) (hyx : y < x) (hx1 : x ≤ 1) :
+    0 ≤ (x ^ a - y ^ a) * (1 - (x * y) ^ c) + (x ^ c - y ^ c) * (1 - (x * y) ^ a) ∧
+    (1 ≤ a → 1 ≤ c →
+      0 < (x ^ a - y ^ a) * (1 - (x * y) ^ c) + (x ^ c - y ^ c) * (1 - (x * y) ^ a)) := by
+  have hx : 0 < x := hy.trans hyx
+  have hxy0 : 0 ≤ x * y := by positivity
+  have hxy1 : x * y < 1 := by nlinarith
+  have hp : ∀ k, 0 ≤ x ^ k - y ^ k := fun k => sub_nonneg.2 (pow_le_pow_left₀ hy.le hyx.le k)
+  have hq : ∀ k, 0 ≤ 1 - (x * y) ^ k := fun k => sub_nonneg.2 (pow_le_one₀ hxy0 hxy1.le)
+  refine ⟨add_nonneg (mul_nonneg (hp a) (hq c)) (mul_nonneg (hp c) (hq a)), fun ha hc => ?_⟩
+  have h1 : 0 < x ^ a - y ^ a := sub_pos.2 (pow_lt_pow_left₀ hyx hy.le (by omega))
+  have h2 : 0 < 1 - (x * y) ^ c := sub_pos.2 (pow_lt_one₀ hxy0 hxy1 (by omega))
+  exact add_pos_of_pos_of_nonneg (mul_pos h1 h2) (mul_nonneg (hp c) (hq a))
+
+
+/-- Coefficients of the real-row pair polynomial. -/
+noncomputable def rowB (n : ℕ) (s t : ℝ) (i : ℕ) : ℝ :=
+  (Nat.choose (n + 2) (i + 1) : ℝ) * (s ^ (i + 1) * t ^ (n + 1 - i) + t ^ (i + 1) * s ^ (n + 1 - i))
+
+lemma add_pow_mid (n : ℕ) (a b : ℝ) :
+    (a + b) ^ (n + 2) = b ^ (n + 2) + a ^ (n + 2)
+      + ∑ i ∈ Finset.range (n + 1), (Nat.choose (n + 2) (i + 1) : ℝ) * a ^ (i + 1) * b ^ (n + 1 - i) := by
+  rw [add_pow, Finset.sum_range_succ, Finset.sum_range_succ']
+  simp only [Nat.choose_self, Nat.sub_self, pow_zero, Nat.cast_one, mul_one, Nat.choose_zero_right,
+    Nat.sub_zero, one_mul]
+  have : ∑ i ∈ Finset.range (n + 1), a ^ (i + 1) * b ^ (n + 2 - (i + 1)) * ((n + 2).choose (i + 1) : ℝ)
+      = ∑ i ∈ Finset.range (n + 1), ((n + 2).choose (i + 1) : ℝ) * a ^ (i + 1) * b ^ (n + 1 - i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [show n + 2 - (i + 1) = n + 1 - i by omega]; ring
+  rw [this]; ring
+
+lemma realRow_expand (n : ℕ) (s t x : ℝ) :
+    (s * x + t) ^ (n + 2) + (t * x + s) ^ (n + 2) - (1 + x ^ (n + 2)) * (t ^ (n + 2) + s ^ (n + 2))
+      = ∑ i ∈ Finset.range (n + 1), rowB n s t i * x ^ (i + 1) := by
+  rw [add_pow_mid, add_pow_mid]
+  simp only [rowB, mul_pow]
+  rw [← sub_eq_zero]
+  rw [show ∑ i ∈ Finset.range (n + 1), ((n + 2).choose (i + 1) : ℝ) * (s ^ (i + 1) * t ^ (n + 1 - i)
+      + t ^ (i + 1) * s ^ (n + 1 - i)) * x ^ (i + 1)
+      = ∑ i ∈ Finset.range (n + 1), ((n + 2).choose (i + 1) : ℝ) * (s ^ (i + 1) * x ^ (i + 1)) * t ^ (n + 1 - i)
+        + ∑ i ∈ Finset.range (n + 1), ((n + 2).choose (i + 1) : ℝ) * (t ^ (i + 1) * x ^ (i + 1)) * s ^ (n + 1 - i) by
+    rw [← Finset.sum_add_distrib]; apply Finset.sum_congr rfl; intro i _; ring]
+  ring
+
+lemma rowB_reflect (n : ℕ) (s t : ℝ) (i : ℕ) (hi : i ≤ n) : rowB n s t (n - i) = rowB n s t i := by
+  unfold rowB
+  rw [show n - i + 1 = n + 1 - i by omega, show n + 1 - (n - i) = i + 1 by omega]
+  rw [show (n + 2).choose (n + 1 - i) = (n + 2).choose (i + 1) by
+    rw [Nat.choose_symm_of_eq_add]; omega]
+  ring
+
+/-- The cross combination of the real row, paired. -/
+lemma realRow_cross (n : ℕ) (s t x y : ℝ) :
+    2 * ((∑ i ∈ Finset.range (n + 1), rowB n s t i * x ^ (i + 1)) * (y + y ^ (n + 1))
+      - (∑ i ∈ Finset.range (n + 1), rowB n s t i * y ^ (i + 1)) * (x + x ^ (n + 1)))
+      = ∑ i ∈ Finset.range (n + 1), rowB n s t i * (x * y) *
+          ((x ^ i - y ^ i) * (1 - (x * y) ^ (n - i)) + (x ^ (n - i) - y ^ (n - i)) * (1 - (x * y) ^ i)) := by
+  set D : ℕ → ℝ := fun i => x ^ (i + 1) * (y + y ^ (n + 1)) - y ^ (i + 1) * (x + x ^ (n + 1)) with hD
+  have h1 : (∑ i ∈ Finset.range (n + 1), rowB n s t i * x ^ (i + 1)) * (y + y ^ (n + 1))
+      - (∑ i ∈ Finset.range (n + 1), rowB n s t i * y ^ (i + 1)) * (x + x ^ (n + 1))
+      = ∑ i ∈ Finset.range (n + 1), rowB n s t i * D i := by
+    rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl; intro i _; simp only [hD]; ring
+  have h2 : ∑ i ∈ Finset.range (n + 1), rowB n s t i * D i
+      = ∑ i ∈ Finset.range (n + 1), rowB n s t i * D (n - i) := by
+    rw [← Finset.sum_range_reflect]
+    apply Finset.sum_congr rfl
+    intro i hi
+    have hi' := Finset.mem_range.1 hi
+    rw [show n + 1 - 1 - i = n - i by omega, rowB_reflect n s t i (by omega)]
+  rw [h1, two_mul]
+  nth_rewrite 2 [h2]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hi' : i ≤ n := by have := Finset.mem_range.1 hi; omega
+  have hp := pair_ident i (n - i) x y
+  rw [show i + (n - i) = n by omega] at hp
+  simp only [hD]
+  rw [show n - i + 1 = n + 1 - i by omega]
+  have e1 : x ^ (n + 1 - i) = x * x ^ (n - i) := by rw [show n + 1 - i = (n - i) + 1 by omega, pow_succ]; ring
+  have e2 : y ^ (n + 1 - i) = y * y ^ (n - i) := by rw [show n + 1 - i = (n - i) + 1 by omega, pow_succ]; ring
+  rw [e1, e2]
+  linear_combination rowB n s t i * (x * y) * hp
+
+
+lemma realRow_cross_of_nonneg (n : ℕ) (hn : 2 ≤ n) (s t x y : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t)
+    (hy : 0 < y) (hyx : y < x) (hx1 : x ≤ 1) :
+    0 ≤ (∑ i ∈ Finset.range (n + 1), rowB n s t i * x ^ (i + 1)) * (y + y ^ (n + 1))
+      - (∑ i ∈ Finset.range (n + 1), rowB n s t i * y ^ (i + 1)) * (x + x ^ (n + 1)) ∧
+    (0 < s * t → 0 < (∑ i ∈ Finset.range (n + 1), rowB n s t i * x ^ (i + 1)) * (y + y ^ (n + 1))
+      - (∑ i ∈ Finset.range (n + 1), rowB n s t i * y ^ (i + 1)) * (x + x ^ (n + 1))) := by
+  have hx : 0 < x := hy.trans hyx
+  have key := realRow_cross n s t x y
+  have hB : ∀ i, 0 ≤ rowB n s t i := fun i => by unfold rowB; positivity
+  have hterm : ∀ i ∈ Finset.range (n + 1), 0 ≤ rowB n s t i * (x * y) *
+      ((x ^ i - y ^ i) * (1 - (x * y) ^ (n - i)) + (x ^ (n - i) - y ^ (n - i)) * (1 - (x * y) ^ i)) :=
+    fun i _ => mul_nonneg (mul_nonneg (hB i) (by positivity)) (pair_nonneg i (n - i) hy hyx hx1).1
+  refine ⟨by have := Finset.sum_nonneg hterm; linarith, fun hst => ?_⟩
+  have hs' : 0 < s := lt_of_le_of_ne hs (by rintro rfl; simp at hst)
+  have ht' : 0 < t := lt_of_le_of_ne ht (by rintro rfl; simp at hst)
+  have h1 : 0 < rowB n s t 1 * (x * y) *
+      ((x ^ 1 - y ^ 1) * (1 - (x * y) ^ (n - 1)) + (x ^ (n - 1) - y ^ (n - 1)) * (1 - (x * y) ^ 1)) := by
+    have hb : 0 < rowB n s t 1 := by
+      unfold rowB
+      have : (0 : ℝ) < ((n + 2).choose (1 + 1) : ℝ) := by
+        exact_mod_cast Nat.choose_pos (by omega)
+      positivity
+    exact mul_pos (mul_pos hb (by positivity)) ((pair_nonneg 1 (n - 1) hy hyx hx1).2 le_rfl (by omega))
+  have := Finset.sum_pos' hterm ⟨1, Finset.mem_range.2 (by omega), h1⟩
+  linarith
+
+
+lemma realRow_cross_neg (m : ℕ) (s t x y : ℝ) (hs : 0 < s) (ht : t < 0)
+    (hy : 0 < y) (hyx : y < x) (hx1 : x ≤ 1) :
+    0 < pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) x * (y + y ^ (2 * (m + 2) - 1))
+      - pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) y * (x + x ^ (2 * (m + 2) - 1)) := by
+  have hx : 0 < x := hy.trans hyx
+  set ρ := √s * √(-t) with hρ
+  set p := √s / √(-t) with hpdef
+  have hs' : 0 < √s := Real.sqrt_pos.2 hs
+  have ht' : 0 < √(-t) := Real.sqrt_pos.2 (by linarith)
+  have hp : 0 < p := div_pos hs' ht'
+  have hρ0 : 0 < ρ := mul_pos hs' ht'
+  have hss := Real.mul_self_sqrt hs.le
+  have htt := Real.mul_self_sqrt (show 0 ≤ -t by linarith)
+  have es : s = ρ * p := by
+    rw [hρ, hpdef]; field_simp; linarith
+  have et : t = -(ρ / p) := by
+    rw [hρ, hpdef]; field_simp; linarith
+  rw [pairWr_real, pairWr_real, es, et, realRow_neg_phi m ρ p x hp hx, realRow_neg_phi m ρ p y hp hy]
+  have hlog : -log x < -log y := neg_lt_neg (Real.log_lt_log hy hyx)
+  have hlx : 0 ≤ -log x := neg_nonneg.2 (Real.log_nonpos hx.le hx1)
+  have hΨ := hypPsi_strictAntiOn m (2 * log p) (Set.mem_Ici.2 hlx)
+    (Set.mem_Ici.2 (hlx.trans hlog.le)) hlog
+  have hDx : 0 < x + x ^ (2 * (m + 2) - 1) := by positivity
+  have hDy : 0 < y + y ^ (2 * (m + 2) - 1) := by positivity
+  have hK : 0 < ρ ^ (2 * (m + 2)) / 2 := by positivity
+  have : 0 < ρ ^ (2 * (m + 2)) / 2 * (x + x ^ (2 * (m + 2) - 1)) * (y + y ^ (2 * (m + 2) - 1))
+      * (hypPsi m (2 * log p) (-log x) - hypPsi m (2 * log p) (-log y)) := by
+    have := sub_pos.2 hΨ; positivity
+  linarith
+
+
+lemma realRow_cross_of_nonneg' (m : ℕ) (s t x y : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t)
+    (hy : 0 < y) (hyx : y < x) (hx1 : x ≤ 1) :
+    0 ≤ pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) x * (y + y ^ (2 * (m + 2) - 1))
+      - pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) y * (x + x ^ (2 * (m + 2) - 1)) ∧
+    (0 < s * t → 0 < pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) x * (y + y ^ (2 * (m + 2) - 1))
+      - pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) y * (x + x ^ (2 * (m + 2) - 1))) := by
+  have e1 : 2 * (m + 2) = (2 * m + 2) + 2 := by ring
+  have e2 : 2 * (m + 2) - 1 = (2 * m + 2) + 1 := by omega
+  rw [pairWr_real, pairWr_real, e2, e1, realRow_expand, realRow_expand]
+  exact realRow_cross_of_nonneg (2 * m + 2) (by omega) s t x y hs ht hy hyx hx1
+
+/-- G-row for the real rank-one rows `(t², 2st, s²)`. -/
+lemma realRow_cross_pos (m : ℕ) (s t x y : ℝ) (hy : 0 < y) (hyx : y < x) (hx1 : x ≤ 1) :
+    0 ≤ pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) x * (y + y ^ (2 * (m + 2) - 1))
+      - pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) y * (x + x ^ (2 * (m + 2) - 1)) ∧
+    (s * t ≠ 0 → 0 < pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) x * (y + y ^ (2 * (m + 2) - 1))
+      - pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) y * (x + x ^ (2 * (m + 2) - 1))) := by
+  have flip : ∀ z, pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) z
+      = pairWr (m + 2) ((-t) ^ 2) (2 * (-s) * (-t)) ((-s) ^ 2) z := by
+    intro z; rw [neg_sq, neg_sq, show 2 * -s * -t = 2 * s * t by ring]
+  rcases le_or_gt 0 (s * t) with hst | hst
+  · have key : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a * b = s * t →
+        pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) = pairWr (m + 2) (b ^ 2) (2 * a * b) (a ^ 2) →
+        0 ≤ pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) x * (y + y ^ (2 * (m + 2) - 1))
+          - pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) y * (x + x ^ (2 * (m + 2) - 1)) ∧
+        (s * t ≠ 0 → 0 < pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) x * (y + y ^ (2 * (m + 2) - 1))
+          - pairWr (m + 2) (t ^ 2) (2 * s * t) (s ^ 2) y * (x + x ^ (2 * (m + 2) - 1))) := by
+      intro a b ha hb hab he
+      rw [he]
+      obtain ⟨h1, h2⟩ := realRow_cross_of_nonneg' m a b x y ha hb hy hyx hx1
+      exact ⟨h1, fun hne => h2 (by rw [hab]; exact lt_of_le_of_ne hst (Ne.symm hne))⟩
+    rcases le_or_gt 0 s with hs | hs
+    · rcases le_or_gt 0 t with ht | ht
+      · exact key s t hs ht rfl rfl
+      · have : s = 0 := by nlinarith
+        subst this
+        exact key 0 (-t) le_rfl (by linarith) (by ring) (funext fun z => by rw [flip z]; simp)
+    · have ht : t ≤ 0 := by nlinarith
+      exact key (-s) (-t) (by linarith) (by linarith) (by ring) (funext flip)
+  · refine ⟨?_, fun _ => ?_⟩ <;>
+    · rcases lt_or_gt_of_ne (show s ≠ 0 by rintro rfl; simp at hst) with hs | hs
+      · have ht : 0 < t := by nlinarith
+        simp only [flip x, flip y]
+        first
+          | exact (realRow_cross_neg m (-s) (-t) x y (by linarith) (by linarith) hy hyx hx1).le
+          | exact realRow_cross_neg m (-s) (-t) x y (by linarith) (by linarith) hy hyx hx1
+      · have ht : t < 0 := by nlinarith
+        first
+          | exact (realRow_cross_neg m s t x y hs ht hy hyx hx1).le
+          | exact realRow_cross_neg m s t x y hs ht hy hyx hx1
+
+end GRowReal
+
+section GRowPhase
+
+open Complex
+
+lemma prim_conj {ζ : ℂ} {M : ℕ} (hζ : IsPrimitiveRoot ζ M) (hM : M ≠ 0) :
+    (starRingEnd ℂ) ζ = ζ⁻¹ := by
+  have h1 := hζ.norm'_eq_one hM
+  rw [inv_def, normSq_eq_norm_sq, h1]; simp
+
+lemma prim_geom (r : ℕ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (2 * r + 1)) (j : ℕ) (hj : j ≤ 2 * r) :
+    ∑ l ∈ Finset.range (2 * r + 1), (ζ ^ j * ζ⁻¹ ^ (2 * r - j)) ^ l
+      = if j = r then ((2 * r + 1 : ℕ) : ℂ) else 0 := by
+  have hz : ζ ≠ 0 := hζ.ne_zero (by omega)
+  split_ifs with hjr
+  · subst hjr
+    rw [show 2 * j - j = j by omega, inv_pow, mul_inv_cancel₀ (pow_ne_zero _ hz)]
+    simp
+  · have hg : ζ ^ j * ζ⁻¹ ^ (2 * r - j) ≠ 1 := by
+      intro h
+      rw [inv_pow, mul_inv_eq_one₀ (pow_ne_zero _ hz)] at h
+      have := hζ.pow_inj (by omega) (by omega) h
+      omega
+    have hM : (ζ ^ j * ζ⁻¹ ^ (2 * r - j)) ^ (2 * r + 1) = 1 := by
+      rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm j, mul_comm (2 * r - j), pow_mul, pow_mul,
+        inv_pow, hζ.pow_eq_one]
+      simp
+    rw [geom_sum_eq hg, hM, sub_self, zero_div]
+
+lemma cubature (r : ℕ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (2 * r + 1)) (w : ℂ) :
+    ∑ l ∈ Finset.range (2 * r + 1), ((w * ζ ^ l).re) ^ (2 * r)
+      = ((2 * r + 1 : ℕ) : ℝ) * (Nat.choose (2 * r) r : ℝ) / 4 ^ r * ‖w‖ ^ (2 * r) := by
+  apply Complex.ofReal_injective
+  push_cast
+  have hc := prim_conj hζ (by omega)
+  have step : ∀ l : ℕ, ((((w * ζ ^ l).re : ℝ)) : ℂ) ^ (2 * r)
+      = ((4 : ℂ) ^ r)⁻¹ * ∑ j ∈ Finset.range (2 * r + 1),
+          (Nat.choose (2 * r) j : ℂ) * (w ^ j * ((starRingEnd ℂ) w) ^ (2 * r - j))
+            * (ζ ^ j * ζ⁻¹ ^ (2 * r - j)) ^ l := by
+    intro l
+    rw [re_eq_add_conj, map_mul, map_pow, hc, div_pow, add_pow, Finset.mul_sum, div_eq_mul_inv,
+      Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [show (2 : ℂ) ^ (2 * r) = 4 ^ r by rw [pow_mul]; norm_num]
+    field_simp
+    ring
+  simp_rw [step]
+  rw [← Finset.mul_sum, Finset.sum_comm]
+  simp_rw [← Finset.mul_sum]
+  rw [Finset.sum_congr rfl (fun j hj => by
+    rw [prim_geom r hζ j (by have := Finset.mem_range.1 hj; omega)])]
+  simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_range, show r < 2 * r + 1 by omega,
+    if_true]
+  rw [show 2 * r - r = r by omega, ← mul_pow, mul_conj, normSq_eq_norm_sq]
+  push_cast
+  rw [← pow_mul]
+  field_simp
+
+lemma re_zero_unique (r : ℕ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (2 * r + 1)) {a : ℂ} (ha : a ≠ 0)
+    {i j : ℕ} (hi : i < 2 * r + 1) (hj : j < 2 * r + 1)
+    (h1 : (a * ζ ^ i).re = 0) (h2 : (a * ζ ^ j).re = 0) : i = j := by
+  have hz : ζ ≠ 0 := hζ.ne_zero (by omega)
+  have hc : (starRingEnd ℂ) ζ = ζ⁻¹ := by
+    have h1 := hζ.norm'_eq_one (by omega)
+    rw [inv_def, normSq_eq_norm_sq, h1]; simp
+  have key : ∀ k, (a * ζ ^ k).re = 0 → a * ζ ^ (2 * k) = -(starRingEnd ℂ) a := by
+    intro k hk
+    have := re_eq_add_conj (a * ζ ^ k)
+    rw [hk, map_mul, map_pow, hc] at this
+    push_cast at this
+    have h3 : a * ζ ^ k + (starRingEnd ℂ) a * ζ⁻¹ ^ k = 0 := by linear_combination -2 * this
+    have h4 : (a * ζ ^ k + (starRingEnd ℂ) a * ζ⁻¹ ^ k) * ζ ^ k = 0 := by rw [h3, zero_mul]
+    rw [add_mul, mul_assoc, ← pow_add, ← two_mul, mul_assoc, ← mul_pow, inv_mul_cancel₀ hz,
+      one_pow, mul_one] at h4
+    linear_combination h4
+  have e : ζ ^ (2 * i) = ζ ^ (2 * j) := by
+    have := (key i h1).trans (key j h2).symm
+    exact mul_left_cancel₀ ha this
+  have hcop : Nat.Coprime (2 * r + 1) 2 := by
+    rw [Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd Nat.prime_two]; omega
+  rcases le_total i j with hij | hij
+  · have : ζ ^ (2 * (j - i)) = 1 := by
+      have h5 : ζ ^ (2 * j) = ζ ^ (2 * i) * ζ ^ (2 * (j - i)) := by
+        rw [← pow_add]; congr 1; omega
+      rw [h5] at e
+      exact (mul_left_cancel₀ (pow_ne_zero _ hz) ((mul_one _).trans e)).symm
+    have hd := (hζ.pow_eq_one_iff_dvd _).1 this
+    have hd2 := hcop.dvd_of_dvd_mul_left hd
+    have := Nat.eq_zero_of_dvd_of_lt hd2 (by omega)
+    omega
+  · have : ζ ^ (2 * (i - j)) = 1 := by
+      have h5 : ζ ^ (2 * i) = ζ ^ (2 * j) * ζ ^ (2 * (i - j)) := by
+        rw [← pow_add]; congr 1; omega
+      rw [h5] at e
+      have := mul_left_cancel₀ (pow_ne_zero _ hz) (e.trans (mul_one _).symm)
+      exact this
+    have hd := (hζ.pow_eq_one_iff_dvd _).1 this
+    have hd2 := hcop.dvd_of_dvd_mul_left hd
+    have := Nat.eq_zero_of_dvd_of_lt hd2 (by omega)
+    omega
+
+/-- Some node is good for both nonzero amplitudes. -/
+lemma exists_good_node (r : ℕ) (hr : 1 ≤ r) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (2 * r + 1)) {a b : ℂ}
+    (ha : a ≠ 0) (hb : b ≠ 0) :
+    ∃ l < 2 * r + 1, (a * ζ ^ l).re ≠ 0 ∧ (b * ζ ^ l).re ≠ 0 := by
+  by_contra hcon
+  push Not at hcon
+  have h : ∀ l < 3, (a * ζ ^ l).re = 0 ∨ (b * ζ ^ l).re = 0 := by
+    intro l hl
+    by_cases h' : (a * ζ ^ l).re = 0
+    · exact Or.inl h'
+    · exact Or.inr (hcon l (by omega) h')
+  have u : ∀ i j, i < 3 → j < 3 → (a * ζ ^ i).re = 0 → (a * ζ ^ j).re = 0 → i = j :=
+    fun i j hi3 hj3 hi hj => re_zero_unique r hζ ha (by omega) (by omega) hi hj
+  have v : ∀ i j, i < 3 → j < 3 → (b * ζ ^ i).re = 0 → (b * ζ ^ j).re = 0 → i = j :=
+    fun i j hi3 hj3 hi hj => re_zero_unique r hζ hb (by omega) (by omega) hi hj
+  rcases h 0 (by norm_num) with h0 | h0 <;> rcases h 1 (by norm_num) with h1 | h1 <;>
+    rcases h 2 (by norm_num) with h2 | h2
+  all_goals first
+    | exact absurd (u 0 1 (by norm_num) (by norm_num) h0 h1) (by norm_num)
+    | exact absurd (u 0 2 (by norm_num) (by norm_num) h0 h2) (by norm_num)
+    | exact absurd (u 1 2 (by norm_num) (by norm_num) h1 h2) (by norm_num)
+    | exact absurd (v 0 1 (by norm_num) (by norm_num) h0 h1) (by norm_num)
+    | exact absurd (v 0 2 (by norm_num) (by norm_num) h0 h2) (by norm_num)
+    | exact absurd (v 1 2 (by norm_num) (by norm_num) h1 h2) (by norm_num)
+
+/-- Every positive-semidefinite row comes from a pair of complex amplitudes. -/
+lemma exists_amp (c0 c1 c2 : ℝ) (h0 : 0 ≤ c0) (h2 : 0 ≤ c2) (h1 : c1 ^ 2 ≤ 4 * c0 * c2) :
+    ∃ a b : ℂ, ‖b‖ ^ 2 = c0 ∧ ‖a‖ ^ 2 = c2 ∧ 2 * (a * (starRingEnd ℂ) b).re = c1 := by
+  rcases h2.lt_or_eq with h2' | h2'
+  · set u := √c2
+    have hu : 0 < u := Real.sqrt_pos.2 h2'
+    have hu2 : u ^ 2 = c2 := Real.sq_sqrt h2
+    have hv : 0 ≤ c0 - c1 ^ 2 / (4 * c2) := by
+      rw [sub_nonneg, div_le_iff₀ (by positivity)]; linarith
+    refine ⟨(u : ℂ), ⟨c1 / (2 * u), √(c0 - c1 ^ 2 / (4 * c2))⟩, ?_, ?_, ?_⟩
+    · rw [Complex.sq_norm, Complex.normSq_mk, ← sq, ← sq, Real.sq_sqrt hv]
+      field_simp; rw [hu2]; ring
+    · rw [Complex.norm_real, Real.norm_eq_abs, sq_abs, hu2]
+    · simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re,
+        Complex.conj_im, zero_mul, sub_zero]
+      field_simp
+  · subst h2'
+    have : c1 = 0 := by nlinarith [sq_nonneg c1]
+    subst this
+    refine ⟨0, (√c0 : ℂ), ?_, by simp, by simp⟩
+    rw [Complex.norm_real, Real.norm_eq_abs, sq_abs, Real.sq_sqrt h0]
+
+
+/-- Phase averaging: the row of `(a, b)` is a positive multiple of the mean of the real
+rank-one rows `(t_l², 2 s_l t_l, s_l²)`, `s_l = Re(a ζ^l)`, `t_l = Re(b ζ^l)`. -/
+lemma pairWr_phase_avg (r : ℕ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (2 * r + 1)) (a b : ℂ) (z : ℝ) :
+    ∑ l ∈ Finset.range (2 * r + 1),
+        pairWr r (((b * ζ ^ l).re) ^ 2) (2 * (a * ζ ^ l).re * (b * ζ ^ l).re) (((a * ζ ^ l).re) ^ 2) z
+      = ((2 * r + 1 : ℕ) : ℝ) * (Nat.choose (2 * r) r : ℝ) / 4 ^ r
+        * pairWr r (‖b‖ ^ 2) (2 * (a * (starRingEnd ℂ) b).re) (‖a‖ ^ 2) z := by
+  simp only [pairWr_real]
+  have e1 : ∀ l, (a * ζ ^ l).re * z + (b * ζ ^ l).re = (((z : ℂ) * a + (1 : ℝ) * b) * ζ ^ l).re := by
+    intro l
+    rw [add_mul, Complex.add_re, mul_assoc, Complex.re_ofReal_mul, mul_assoc, Complex.re_ofReal_mul]
+    ring
+  have e2 : ∀ l, (b * ζ ^ l).re * z + (a * ζ ^ l).re = (((z : ℂ) * b + (1 : ℝ) * a) * ζ ^ l).re := by
+    intro l
+    rw [add_mul, Complex.add_re, mul_assoc, Complex.re_ofReal_mul, mul_assoc, Complex.re_ofReal_mul]
+    ring
+  simp only [e1, e2]
+  rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_add_distrib,
+    cubature r hζ, cubature r hζ, cubature r hζ, cubature r hζ]
+  have hq : ‖(z : ℂ) * a + ((1 : ℝ) : ℂ) * b‖ ^ (2 * r)
+      = (‖b‖ ^ 2 + 2 * (a * (starRingEnd ℂ) b).re * z + ‖a‖ ^ 2 * z ^ 2) ^ r := by
+    rw [pow_mul, norm_sq_comb]; ring
+  have hq' : ‖(z : ℂ) * b + ((1 : ℝ) : ℂ) * a‖ ^ (2 * r)
+      = (‖a‖ ^ 2 + 2 * (a * (starRingEnd ℂ) b).re * z + ‖b‖ ^ 2 * z ^ 2) ^ r := by
+    rw [pow_mul, norm_sq_comb]
+    have : (b * (starRingEnd ℂ) a).re = (a * (starRingEnd ℂ) b).re := by
+      rw [← Complex.conj_re, map_mul, Complex.conj_conj, mul_comm]
+    rw [this]; ring
+  rw [hq, hq']
+  unfold pairWr
+  rw [pow_mul, pow_mul]
+  ring
+
+/-- G-row (GENEXP-PLAN §3). -/
+theorem pairWr_cross_pos (r : ℕ) (hr : 2 ≤ r) (c0 c1 c2 x y : ℝ)
+    (h0 : 0 ≤ c0) (h2 : 0 ≤ c2) (h1 : c1 ^ 2 ≤ 4 * c0 * c2)
+    (hy : 0 < y) (hyx : y < x) (hx1 : x ≤ 1) :
+    0 ≤ pairWr r c0 c1 c2 x * (y + y ^ (2 * r - 1)) - pairWr r c0 c1 c2 y * (x + x ^ (2 * r - 1)) ∧
+    (0 < c0 * c2 →
+      0 < pairWr r c0 c1 c2 x * (y + y ^ (2 * r - 1)) - pairWr r c0 c1 c2 y * (x + x ^ (2 * r - 1))) := by
+  obtain ⟨m, rfl⟩ : ∃ m, r = m + 2 := ⟨r - 2, by omega⟩
+  obtain ⟨a, b, hb, ha, hab⟩ := exists_amp c0 c1 c2 h0 h2 h1
+  set ζ := Complex.exp (2 * Real.pi * Complex.I / ((2 * (m + 2) + 1 : ℕ) : ℂ))
+  have hζ : IsPrimitiveRoot ζ (2 * (m + 2) + 1) := Complex.isPrimitiveRoot_exp _ (by omega)
+  set κ : ℝ := ((2 * (m + 2) + 1 : ℕ) : ℝ) * (Nat.choose (2 * (m + 2)) (m + 2) : ℝ) / 4 ^ (m + 2)
+  have hκ : 0 < κ := by
+    have : (0 : ℝ) < (Nat.choose (2 * (m + 2)) (m + 2) : ℝ) := by exact_mod_cast Nat.choose_pos (by omega)
+    positivity
+  set Cl : ℕ → ℝ := fun l =>
+    pairWr (m + 2) (((b * ζ ^ l).re) ^ 2) (2 * (a * ζ ^ l).re * (b * ζ ^ l).re) (((a * ζ ^ l).re) ^ 2) x
+        * (y + y ^ (2 * (m + 2) - 1))
+      - pairWr (m + 2) (((b * ζ ^ l).re) ^ 2) (2 * (a * ζ ^ l).re * (b * ζ ^ l).re) (((a * ζ ^ l).re) ^ 2) y
+        * (x + x ^ (2 * (m + 2) - 1)) with hCl
+  have hsum : ∑ l ∈ Finset.range (2 * (m + 2) + 1), Cl l
+      = κ * (pairWr (m + 2) c0 c1 c2 x * (y + y ^ (2 * (m + 2) - 1))
+        - pairWr (m + 2) c0 c1 c2 y * (x + x ^ (2 * (m + 2) - 1))) := by
+    simp only [hCl]
+    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.sum_mul, pairWr_phase_avg _ hζ,
+      pairWr_phase_avg _ hζ, hb, ha, hab]
+    ring
+  have hnn : ∀ l ∈ Finset.range (2 * (m + 2) + 1), 0 ≤ Cl l :=
+    fun l _ => (realRow_cross_pos m _ _ x y hy hyx hx1).1
+  refine ⟨?_, fun hpos => ?_⟩
+  · have := Finset.sum_nonneg hnn
+    rw [hsum] at this
+    exact (mul_nonneg_iff_of_pos_left hκ).1 this
+  · have ha0 : a ≠ 0 := by
+      intro h; rw [h, norm_zero] at ha; nlinarith
+    have hb0 : b ≠ 0 := by
+      intro h; rw [h, norm_zero] at hb; nlinarith
+    obtain ⟨l, hl, hsl, htl⟩ := exists_good_node (m + 2) (by omega) hζ ha0 hb0
+    have hpl : 0 < Cl l := (realRow_cross_pos m _ _ x y hy hyx hx1).2 (mul_ne_zero hsl htl)
+    have := Finset.sum_pos' hnn ⟨l, Finset.mem_range.2 hl, hpl⟩
+    rw [hsum] at this
+    exact (mul_pos_iff_of_pos_left hκ).1 this
+
+end GRowPhase
+
+/-- G-pairs (GENEXP-PLAN §3): two reciprocal pairs of grid roots force disjoint supports at every
+`p = 2r`, `r ≥ 2`. -/
+theorem disjoint_of_admissible_face_of_pairs {m : ℕ} (r : ℕ) (hr : 2 ≤ r) (N : ℕ) (hN : 0 < N)
+    (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1)
+    (k l : ℕ) (hk0 : 0 < k) (hkN : k < N) (hl0 : 0 < l) (hlN : l < N)
+    (hlk : faceX r N l < faceX r N k) (hk1 : faceX r N k ≤ 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  have hr0 : r ≠ 0 := by omega
+  set c0 : Fin m → ℝ := fun i => ‖b i‖ ^ 2
+  set c1 : Fin m → ℝ := fun i => 2 * (a i * (starRingEnd ℂ) (b i)).re
+  set c2 : Fin m → ℝ := fun i => ‖a i‖ ^ 2
+  have hA : ∑ i, c2 i ^ r = 1 := by
+    simpa [c2, ← pow_mul] using face_norm_left r N hr0 hN.ne' a b h
+  have hB : ∑ i, c0 i ^ r = 1 := by
+    simpa [c0, ← pow_mul] using face_norm_right r N hr0 hN.ne' a b h
+  have heval : ∀ z : ℝ, (faceP r a b).eval z
+      = ∑ i, (c0 i + c1 i * z + c2 i * z ^ 2) ^ r - z ^ (2 * r) - 1 := by
+    intro z
+    simp only [faceP, eval_sub, eval_finsetSum, eval_pow, quad_eval, eval_X, eval_one]
+    rfl
+  have hsumW : ∀ j, 0 < j → j < N → ∑ i, pairWr r (c0 i) (c1 i) (c2 i) (faceX r N j) = 0 := by
+    intro j hj0 hjN
+    set z := faceX r N j
+    have hz : 0 < z := faceX_pos r N hr0 j hj0 hjN
+    have hr1 := faceP_root r N a b hr0 hN h j hjN
+    have hr2 := faceP_root r N a b hr0 hN h (N - j) (by omega)
+    have hinv : faceX r N (N - j) = z⁻¹ := by
+      have := faceX_mul_symm r N hr0 j hj0 hjN
+      exact eq_inv_of_mul_eq_one_right this
+    rw [heval] at hr1
+    rw [hinv, heval] at hr2
+    have hrev : ∀ i, z ^ (2 * r) * (c0 i + c1 i * z⁻¹ + c2 i * z⁻¹ ^ 2) ^ r
+        = (c2 i + c1 i * z + c0 i * z ^ 2) ^ r := by
+      intro i
+      rw [pow_mul, ← mul_pow]
+      congr 1
+      field_simp
+      ring
+    have hzz : z ^ (2 * r) * z⁻¹ ^ (2 * r) = 1 := by
+      rw [← mul_pow, mul_inv_cancel₀ hz.ne', one_pow]
+    have h2' : ∑ i, (c2 i + c1 i * z + c0 i * z ^ 2) ^ r - 1 - z ^ (2 * r) = 0 := by
+      have : z ^ (2 * r) * (∑ i, (c0 i + c1 i * z⁻¹ + c2 i * z⁻¹ ^ 2) ^ r - z⁻¹ ^ (2 * r) - 1) = 0 := by
+        rw [hr2, mul_zero]
+      rw [mul_sub, mul_sub, Finset.mul_sum] at this
+      simp only [hrev] at this
+      linarith
+    unfold pairWr
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_add_distrib,
+      hA, hB]
+    linarith
+  set x := faceX r N k
+  set y := faceX r N l
+  have hy : 0 < y := faceX_pos r N hr0 l hl0 hlN
+  have hrow : ∀ i, 0 ≤ c0 i ∧ 0 ≤ c2 i ∧ c1 i ^ 2 ≤ 4 * c0 i * c2 i := by
+    intro i
+    refine ⟨by positivity, by positivity, ?_⟩
+    have := re_sq_le (a := a i) (b := b i)
+    simp only [c0, c1, c2]; nlinarith
+  have hcross : ∑ i, (pairWr r (c0 i) (c1 i) (c2 i) x * (y + y ^ (2 * r - 1))
+      - pairWr r (c0 i) (c1 i) (c2 i) y * (x + x ^ (2 * r - 1))) = 0 := by
+    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.sum_mul, hsumW k hk0 hkN,
+      hsumW l hl0 hlN]; ring
+  have hnn : ∀ i ∈ (Finset.univ : Finset (Fin m)), 0 ≤ pairWr r (c0 i) (c1 i) (c2 i) x
+      * (y + y ^ (2 * r - 1)) - pairWr r (c0 i) (c1 i) (c2 i) y * (x + x ^ (2 * r - 1)) := by
+    intro i _
+    obtain ⟨h0, h2, h1⟩ := hrow i
+    exact (pairWr_cross_pos r hr _ _ _ x y h0 h2 h1 hy hlk hk1).1
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 hcross
+  intro i
+  obtain ⟨h0, h2, h1⟩ := hrow i
+  have hprod : c0 i * c2 i = 0 := by
+    by_contra hne
+    have hpos : 0 < c0 i * c2 i := lt_of_le_of_ne (mul_nonneg h0 h2) (Ne.symm hne)
+    have := (pairWr_cross_pos r hr _ _ _ x y h0 h2 h1 hy hlk hk1).2 hpos
+    rw [hz i (Finset.mem_univ _)] at this; exact lt_irrefl _ this
+  rcases mul_eq_zero.1 hprod with h' | h'
+  · right; simpa [c0] using h'
+  · left; simpa [c2] using h'
+
+/-- `faceX` increases along the grid. -/
+lemma faceX_lt_faceX (r N : ℕ) (hr : r ≠ 0) {j k : ℕ} (hj0 : 0 < j) (hjk : j < k) (hkN : k < N) :
+    faceX r N j < faceX r N k := by
+  have hj := faceX_pos r N hr j hj0 (by omega)
+  have hk := faceX_pos r N hr k (by omega) hkN
+  have hp : faceX r N j ^ (2 * r) < faceX r N k ^ (2 * r) := by
+    rw [faceX_pow r N hr j (by omega), faceX_pow r N hr k hkN]
+    have h1 : (0 : ℝ) < ((N - j : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - j by omega)
+    have h2 : (0 : ℝ) < ((N - k : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - k by omega)
+    rw [div_lt_div_iff₀ h1 h2, Nat.cast_sub (by omega : j ≤ N), Nat.cast_sub hkN.le]
+    have : (j : ℝ) < k := by exact_mod_cast hjk
+    have hN : (k : ℝ) < N := by exact_mod_cast hkN
+    nlinarith
+  exact lt_of_pow_lt_pow_left₀ (2 * r) hk.le hp
+
+/-- `faceX ≤ 1` on the lower half of the grid. -/
+lemma faceX_le_one (r N : ℕ) (hr : r ≠ 0) {k : ℕ} (hk0 : 0 < k) (hk : 2 * k ≤ N) :
+    faceX r N k ≤ 1 := by
+  have hkpos := faceX_pos r N hr k hk0 (by omega)
+  have hp : faceX r N k ^ (2 * r) ≤ 1 ^ (2 * r) := by
+    rw [faceX_pow r N hr k (by omega), one_pow]
+    have h1 : (0 : ℝ) < ((N - k : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - k by omega)
+    rw [div_le_one h1, Nat.cast_sub (by omega : k ≤ N)]
+    have : (2 * k : ℝ) ≤ N := by exact_mod_cast hk
+    linarith
+  exact (pow_le_pow_iff_left₀ hkpos.le zero_le_one (by omega)).1 hp
+
+/-- GT (GENEXP-PLAN §3): at every `p = 2r`, `r ≥ 2`, the face condition on the grid of any
+`N ≥ 4` forces disjoint supports. -/
+theorem disjoint_of_admissible_face_four_le {m : ℕ} (r N : ℕ) (hr : 2 ≤ r) (hN : 4 ≤ N)
+    (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  have hr0 : r ≠ 0 := by omega
+  exact disjoint_of_admissible_face_of_pairs r hr N (by omega) a b h (N / 2) (N / 2 - 1)
+    (by omega) (by omega) (by omega) (by omega)
+    (faceX_lt_faceX r N hr0 (by omega) (by omega) (by omega))
+    (faceX_le_one r N hr0 (by omega) (by omega))
+
+/-- G4 (GENEXP-PLAN §3). -/
+theorem disjoint_of_admissible_face_N4 {m : ℕ} (r : ℕ) (hr : 2 ≤ r) (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 4 →
+      ∑ i, ‖((encW r 4 k : ℝ) : ℂ) * a i + ((encW r 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 :=
+  disjoint_of_admissible_face_four_le r 4 hr le_rfl a b h
+
+/-- G5 (GENEXP-PLAN §3). -/
+theorem disjoint_of_admissible_face_N5 {m : ℕ} (r : ℕ) (hr : 2 ≤ r) (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 5 →
+      ∑ i, ‖((encW r 5 k : ℝ) : ℂ) * a i + ((encW r 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 :=
+  disjoint_of_admissible_face_four_le r 5 hr (by norm_num) a b h
+
+end OIBorn.ExpThreshold
+
+#print axioms OIBorn.ExpThreshold.lemP
+#print axioms OIBorn.ExpThreshold.T_succ_derivative
+#print axioms OIBorn.ExpThreshold.T_pell
+#print axioms OIBorn.ExpThreshold.U_ode
+#print axioms OIBorn.ExpThreshold.lemL_eq_P
+#print axioms OIBorn.ExpThreshold.hasDerivAt_eval_cosh2
+#print axioms OIBorn.ExpThreshold.hypD
+#print axioms OIBorn.ExpThreshold.hypF
+#print axioms OIBorn.ExpThreshold.hypG
+#print axioms OIBorn.ExpThreshold.hypH
+#print axioms OIBorn.ExpThreshold.hypD_eq
+#print axioms OIBorn.ExpThreshold.hypD_pos
+#print axioms OIBorn.ExpThreshold.hypU
+#print axioms OIBorn.ExpThreshold.hasDerivAt_hypG
+#print axioms OIBorn.ExpThreshold.hasDerivAt_hypH
+#print axioms OIBorn.ExpThreshold.hypH_strictMono
+#print axioms OIBorn.ExpThreshold.hypH_zero
+#print axioms OIBorn.ExpThreshold.hypH_neg
+#print axioms OIBorn.ExpThreshold.hypG_neg
+#print axioms OIBorn.ExpThreshold.hypG_antitoneOn
+#print axioms OIBorn.ExpThreshold.hypG_le_of_abs_le
+#print axioms OIBorn.ExpThreshold.hypF_eq
+#print axioms OIBorn.ExpThreshold.hypdF_eq
+#print axioms OIBorn.ExpThreshold.hypPsi
+#print axioms OIBorn.ExpThreshold.hasDerivAt_hypPsi
+#print axioms OIBorn.ExpThreshold.hypPsi_strictAntiOn
+#print axioms OIBorn.ExpThreshold.bridge_alg
+#print axioms OIBorn.ExpThreshold.hypF_exp
+#print axioms OIBorn.ExpThreshold.realRow_neg_phi
+#print axioms OIBorn.ExpThreshold.pairWr_real
+#print axioms OIBorn.ExpThreshold.pair_ident
+#print axioms OIBorn.ExpThreshold.pair_nonneg
+#print axioms OIBorn.ExpThreshold.rowB
+#print axioms OIBorn.ExpThreshold.add_pow_mid
+#print axioms OIBorn.ExpThreshold.realRow_expand
+#print axioms OIBorn.ExpThreshold.rowB_reflect
+#print axioms OIBorn.ExpThreshold.realRow_cross
+#print axioms OIBorn.ExpThreshold.realRow_cross_of_nonneg
+#print axioms OIBorn.ExpThreshold.realRow_cross_neg
+#print axioms OIBorn.ExpThreshold.realRow_cross_of_nonneg'
+#print axioms OIBorn.ExpThreshold.realRow_cross_pos
+#print axioms OIBorn.ExpThreshold.prim_conj
+#print axioms OIBorn.ExpThreshold.prim_geom
+#print axioms OIBorn.ExpThreshold.cubature
+#print axioms OIBorn.ExpThreshold.re_zero_unique
+#print axioms OIBorn.ExpThreshold.exists_good_node
+#print axioms OIBorn.ExpThreshold.exists_amp
+#print axioms OIBorn.ExpThreshold.pairWr_phase_avg
+#print axioms OIBorn.ExpThreshold.pairWr_cross_pos
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_of_pairs
+#print axioms OIBorn.ExpThreshold.faceX_lt_faceX
+#print axioms OIBorn.ExpThreshold.faceX_le_one
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_four_le
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_N4
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_N5
