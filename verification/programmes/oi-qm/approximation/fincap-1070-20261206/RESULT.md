@@ -3,9 +3,16 @@
 - **Accountable Issue:** #1070 (KINF-V4). Plan: `PLAN.md` in this directory, r1a: r1 independently
   accepted at `db5dfae2` with two nits, which r1a applies at `da7c24cb`.
 - **Scope of this note:** §3.1 of the plan, the file `FinCapCone.lean`. The §3.2 group
-  (`FinCapOrbit.lean`: T-B1, T-B1c, T-B2, T-B3 and the controls C-B1 to C-B4) has not been started;
-  the plan's header holds it for the owner's confirmation. #1037's U0 is not discharged and its U1
-  is not executed.
+  (`FinCapOrbit.lean`: T-B1, T-B1c, T-B2, T-B3 and the controls C-B1 to C-B4) is covered by the
+  owner's confirmation below. #1037's U0 is not discharged and its U1 is not executed.
+- **Owner confirmation for `FinCapOrbit.lean`.** Owner decision (`amaybaum`, coordinating session,
+  2026-12-06, about 10:42Z): "I explicitly authorize Lean-driven research under #1500 in
+  `FinCapOrbit.lean`, within the independently accepted FINCAP-1 plan on #1802. This includes the
+  weighted aperiodicity bound, its registered controls and supporting mathematical lemmas. The
+  earlier paper-only restriction is superseded for this bounded research unit only. Do not resume
+  the held PR-U1–U3 work, reopen other completed rounds or adopt new premises. ... Preserve all
+  existing scientific classifications, resource limits and landing gates. Apply
+  minimum-sufficient verification."
 - **Kernel file:** `FinCapCone.lean` in this directory, namespace `OIBridge.FinCapCone`. Import:
   `OIBridge.DenseOrbit`. Checked against the OIBridge modules of `main` at `D` =
   `e91285aafa24ddecfa2e4f5f12196f55fd9e5fde` (toolchain `leanprover/lean4:v4.33.0`); its OIBridge
@@ -122,5 +129,3 @@ one-line change to a hypothesis makes it non-empty.
   is therefore not an `OIBridge` module, and the Lean-manuscript census registry (§A.35) carries
   no entry for it, as it carries none for `FinPrecHorizon.lean`. Whether the T-A1 group should
   later move into the library, which would require a census disposition, is not decided here.
-- **`FinCapOrbit.lean`.** Work on the §3.2 group awaits the owner's confirmation named in the
-  plan's header.
