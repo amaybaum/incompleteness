@@ -16,7 +16,8 @@
   content.
 - **Well-formedness:** the three statements below were elaborated with `sorry` bodies against
   `FinPrecHorizon.lean` at `bc9fcce8`, with its three imports; the only diagnostics were three
-  `declaration uses 'sorry'` warnings. That check file is not committed.
+  `declaration uses 'sorry'` warnings. That check file is not committed. The independent review
+  re-elaborated them at `b49e8005`; only `sorry` warnings resulted.
 
 ***
 
@@ -97,8 +98,7 @@ A real-valued form of `RESULT.md` §6.3, with the test sequence `cos(2kθ)` in p
    `k = r + t l` and applying step 1 with `x = 2lθ` gives
    `|∑_{k ≤ K} ξ((gᵏ) c) cos(2kθ)| ≤ l / |sin(lθ)|`, using `0 ≤ ξ ≤ 1`. No cycle decomposition is
    needed.
-5. *Diophantine input.* `|sin(πx)| ≥ 2 · dist(x, ℤ)` (Jordan's inequality, Mathlib name to
-   confirm), and the hypothesis at `q = l` gives `dist(lθ/π, ℤ) ≥ c/l`, so `|sin(lθ)| ≥ 2c/l` and
+5. *Diophantine input.* `|sin(πx)| ≥ 2 · dist(x, ℤ)` (Jordan's inequality, `Real.mul_le_sin`), and the hypothesis at `q = l` gives `dist(lθ/π, ℤ) ≥ c/l`, so `|sin(lθ)| ≥ 2c/l` and
    each state contributes at most `μ c · l²/(2c) ≤ μ c · n²/(2c)`. Summing with `∑ μ = 1`, the
    realized sum is at most `n²/(2c)` in absolute value.
 6. Steps 2–5 give `(K + 1)/4 − E − ε(K + 1) ≤ n²/(2c)`, which is the statement.
@@ -124,11 +124,13 @@ A real-valued form of `RESULT.md` §6.3, with the test sequence `cos(2kθ)` in p
 The scope is that of `RESULT.md` §5: one gate, one read in a fixed basis, a finite carrier with one
 bijection per gate step, and here a valid law.
 
-- **PROVED (`carrier_lower_rate` and `carrier_lower_sqrt_two`).** Together with T2c-unb this meets
-  the second leg of the productivity test of `AMENDMENT-1.md` §4. A Level-B class containing a
+- **PROVED (`carrier_lower_rate` and `carrier_lower_sqrt_two`).** `carrier_lower_sqrt_two` PROVED,
+  with C11 green, meets the second leg of the productivity test of `AMENDMENT-1.md` §4, together
+  with T2c-unb. A Level-B class containing a
   badly approximable gate, realized step-locally with valid laws at accuracy `ε < 1/4`, must
-  declare carrier growth of at least order `√K`. With T2c-ba, `N*(K, ε)` is of order `√K` for such
-  gates. With T2c-liou, gates of different Diophantine type differ in `N*(K, ε)` itself: at
+  declare carrier growth of at least order `√K`. With T2c-ba, `N*(K, ε)` over valid laws is of
+  order `√K` for such gates. With T2c-liou, gates of different Diophantine type differ in
+  `N*(K, ε)` over valid laws itself, at `ε < 1/4`: at
   `θ = π√2` it is at least `c₀ √K`, while for a Liouville gate, along a sequence of horizons, it is
   at most `K^s` for every `s > 0`. The output class is assigned by the independent result review.
 - **REFUTED.** A kernel-checked counterexample to a statement as written: the paper derivation in

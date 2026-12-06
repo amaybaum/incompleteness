@@ -192,7 +192,8 @@ reformulated.
   `Real.exists_int_int_abs_mul_sub_le` and `tracks_of_approx`.
 - **T2c-liou.** If `θ/π` is a Liouville number, then for every `ε > 0`, `s > 0` and `M` there is
   `K ≥ M` tracked within `ε` by a valid cycle of `n ≤ K^s` states. Route: the Liouville property
-  at exponent `⌈1/s⌉₊ + L`, with `2^L > (π/ε)(M + 2)`, and `tracks_of_approx`.
+  at exponent `⌈1/s⌉₊ + L`, with `2^L > (π/ε)(M + 2)`, and `tracks_of_approx`. This route differs
+  from the sketch in `AMENDMENT-1.md` §2; the statement is unchanged.
 - **C9:** `θ = π√2` satisfies T2c-ba's hypothesis with `c = 1/4`. **C10:** `θ = π · liouvilleNumber 2`
   satisfies T2c-liou's hypothesis.
 
@@ -207,7 +208,8 @@ alone does not suffice. The proven upper bounds on `N*(K, ε)` differ by the Dio
 
 Bounded to about one working session under `AMENDMENT-1.md` §2. Outcome: a paper derivation of a
 power lower bound with `s = 1/2` for `ε < 1/4`; for `1/4 ≤ ε < 1/2` the question stays open. No
-kernel attempt was made. The derivation has not been independently reviewed.
+kernel attempt was made. The derivation was checked on paper by an independent review; it is not
+kernel-checked.
 
 *Claim (paper).* Let `θ/π` satisfy `c/q² ≤ |θ/π - p/q|` for all `p` and `q > 0`, let `ε < 1/4`, and
 let `g : Equiv.Perm (Fin n)` with a valid law (`μ ≥ 0`, `∑ μ = 1`, `0 ≤ ξ ≤ 1`) satisfy
@@ -231,8 +233,8 @@ the benchmark, and set `S_x = (1/(K + 1)) ∑_{k ≤ K} x_k wᵏ`.
 5. Combining 1–4: `1/4 - ε - E/(K + 1) ≤ n²/(2c(K + 1))`.
 
 At `θ = π√2` (C9, `c = 1/4`) and any `ε < 1/4`, this gives `n ≥ c₀ √K` for all `K ≥ K₀`, with
-`c₀ = √((1/4 - ε)/4)` and `K₀ = 2E/(1/4 - ε)`. With T2c-ba, `N*(K, ε) = Θ(√K)` for badly
-approximable gates at `ε < 1/4`, at paper level for the lower side.
+`c₀ = √((1/4 - ε)/4)` and `K₀ = 2E/(1/4 - ε)`. With T2c-ba, `N*(K, ε) = Θ(√K)` over valid laws
+for badly approximable gates at `ε < 1/4`, at paper level for the lower side.
 
 *Where the method stops.* The Fourier average `S` detects only the `1/4` amplitude of the
 `e^{2ikθ}` component of the benchmark, so the bound is empty for `ε ≥ 1/4`. Whether a power lower
@@ -244,9 +246,12 @@ Under the rule fixed in `AMENDMENT-1.md` §4, T2c is a gem iff T2c-unb is PROVED
 rate of the fixed form is PROVED. T2c-unb is PROVED. The power lower rate has a paper derivation
 (§6.3) in the qualifying form: an explicit badly approximable `θ = π√2`, every permutation, a valid
 law, `s = 1/2`, any `ε ∈ (0, 1/4)`. It is not registered and not kernel-checked, so the second leg
-is not met as of this record. A kernel statement of §6.3's claim, registered by a further amendment
-reviewed for that change alone, would decide it. The output class is assigned by the independent
-result review.
+is not met as of this record. Under that rule, T2c is not a gem as of this record.
+A kernel statement of §6.3's claim, registered by a further amendment
+reviewed for that change alone, would decide it. Output class, from the independent result review:
+T2c-unb, T2c-ba and T2c-liou are CONFIRMING; the §6.3 lower rate, not kernel-checked, would be
+ELABORATING if proved. Nothing is NEW. The overall outcome stays BORDERLINE pending the rate
+registered in `AMENDMENT-2.md`.
 
 ## 7. Open items
 
