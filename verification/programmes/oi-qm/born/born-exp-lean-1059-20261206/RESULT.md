@@ -550,7 +550,7 @@ Recorded before any closure attempt. Six web searches; none is a survey, and eac
 - *Lyubich–Vaserstein.* Query: "Lyubich Vaserstein, isometric embeddings between classical Banach spaces, cubature formulas, spherical designs". Confirms the paper (Geom. Dedicata 47, 1993, 327–362) and its equivalence of embeddings `ℓ_2^m → ℓ_q^n` with cubature formulas of index `q`; this concerns embeddings of Euclidean spaces, not forcing of disjoint supports by finitely many normalizations.
 - *Monotone ratios of hyperbolic or Chebyshev polynomials.* Query: "monotonicity, ratio cosh(kt)/cosh(nt), Chebyshev polynomial ratio, decreasing sum with sign-changing coefficients". Returned Jameson's note on monotonic ratios (JIPAM), which proves that `Σ a_k f_k / f` is monotone when the `a_k` are nonnegative and each ratio `f_k/f` is monotone, and covers `cosh(px)/cosh(x)`. It does not treat sign-changing coefficients, which is the obstacle of GENEXP-PLAN §2 step 4.
 
-Outcome: neither the uniform bound G-row nor the threshold statement GT was found in the sources reached. The nonnegative-coefficient case of the ratio monotonicity is known (Jameson). The sources owed under §8 stay owed.
+Outcome: neither the uniform bound G-row nor the threshold statement GT was found in the sources reached. The nonnegative-coefficient case of the ratio monotonicity is known (Jameson). The phase-averaging identity used in §13.B step 2 is known: it is the cubature on the circle of index `2r` with `2r + 1` nodes (Reznick, Mem. AMS 463; Lyubich–Vaserstein). The sources owed under §8 stay owed. The first owed queries for Lemma L (§13.B step 5) are the monotone-ratio literature for quotients whose coefficients change sign: the monotone l'Hôpital rule and the Biernacki–Krzyż lemma (Anderson–Vamanamurthy–Vuorinen); criteria for quotients of power series whose coefficient ratio changes monotonicity (Z.-H. Yang and coauthors); and positivity of Chebyshev or Jacobi coefficient sums of Askey–Gasper type, for the coefficient signs of `L_r(1 + t)`.
 
 ### B. Paper route to G-row (GENEXP-PLAN §2, session 1)
 
@@ -560,11 +560,11 @@ This is a paper argument. It is not kernel-checked and is not a result. Notation
 2. *Phase averaging.* For real `x`, `q(x) = |aᵢx + bᵢ|²`. For complex `w` and `M = 2r + 1` equally spaced unit phases `ω_l`, `|w|^{2r} = (4^r / C(2r, r)) · (1/M) Σ_l (Re(w ω_l))^{2r}`. So `Φ` of a row is a positive multiple of the mean, over `l`, of `Φ` of the real rank-one rows `(t_l², 2s_l t_l, s_l²)`, with `s_l = Re(aᵢω_l)` and `t_l = Re(bᵢω_l)`. If `aᵢ, bᵢ ≠ 0`, then `s_l t_l ≠ 0` for some `l`, because each real part vanishes at no more than two of the `M ≥ 5` phases. It therefore suffices that, for real `s, t`, the real-row `Φ` is nonincreasing, and strictly decreasing when `st ≠ 0`. At `st = 0` it is identically 0.
 3. *Real rows with `st > 0`.* Write `s = ρe^{μ/2}` and `t = ρe^{−μ/2}`. The numerator of `Φ` is `ρ^{2r}[2C(2r, r) + 4 Σ_{k=1}^{r−1} C(2r, r−k) cosh(kμ) cosh(kτ)]`. Every coefficient is positive, and each `cosh(kτ)/cosh(nτ)` with `k < n` is strictly decreasing on `τ > 0`. So `Φ` is strictly decreasing. This is the nonnegative-coefficient case of Jameson's ratio lemma (§13.A).
 4. *Real rows with `st < 0`.* Write `s = ρe^{μ/2}` and `t = −ρe^{−μ/2}`, with `μ ≥ 0` by the swap symmetry. The numerator separates as `ρ^{2r}[f(α) + f(β)]`, with `f(w) = (2 sinh w)^{2r} − 2cosh(2rw)`, `α = (τ + μ)/2` and `β = (τ − μ)/2`. With `g = f/cosh(2nw)`, `Φ / (2ρ^{2r} cosh(nμ))` is the mean of `g(α)` and `g(|β|)` with weights `cosh(2nα)` and `cosh(2nβ)`. Differentiating in `τ` gives the following:
-   - where `τ ≥ μ`, `Φ` decreases provided `g` is nonincreasing on `w ≥ 0`;
+   - where `τ ≥ μ`, `Φ` decreases provided `g` is nonincreasing on `w ≥ 0` (not proved for general `r`; it follows from Lemma L);
    - where `τ < μ`, `|β|` decreases as `τ` grows, and `Φ` decreases provided `h(w) = −g′(w) cosh(2nw)` is nondecreasing on `w ≥ 0` (strictly increasing for the strict clause). Since `h(0) = 0`, this also gives the first condition.
 5. *The remaining step (Lemma L).* With `z = 2w`, `C = cosh z`, `f_r(C) = 2^r (C − 1)^r − 2T_r(C)` and Chebyshev polynomials `T`, `U`, the condition of step 4 is that, for every `r ≥ 2`,
    `L_r(C) = n f_r′(C)(C² − 1) U_{n−1}(C) T_n(C) + n² f_r(C) − (f_r″(C)(C² − 1) + f_r′(C) C) T_n(C)²`
-   is nonnegative on `C ≥ 1`, and positive on `C > 1`. Here `L_r(cosh z)` is `cosh²(nz)` times the derivative of `h` in `z`, up to a positive factor. Lemma L is not proved for general `r`.
+   is nonnegative on `C ≥ 1`, and positive on `C > 1`. Here `L_r(cosh z)` is `cosh²(nz)` times the derivative of `h` in `z`, up to a positive factor. Lemma L is not proved for general `r`. It is sufficient for G-row, not necessary: a failure of Lemma L at some `r` would close this route, not refute G-row.
 
 Partial uniform facts (paper):
 - `L_r(1) = 4r − 2`.
@@ -605,7 +605,7 @@ The registered targets of GENEXP-PLAN §3 are not stated in the module: none is 
 
 | Statement | Label | Step that failed |
 |-|-|-|
-| G-row `pairWr_cross_pos` | OPEN | Lemma L (§13.B step 5) for general `r` |
+| G-row `pairWr_cross_pos` | OPEN | Lemma L (§13.B step 5) for general `r`, a sufficient condition, not a necessary one |
 | G-row-alt `exists_pairWr_cross_violation` | not attempted | no violating row (§13.C); witness stop not triggered |
 | G-pairs `disjoint_of_admissible_face_of_pairs` | OPEN | depends on G-row; no kernel work (G-stop) |
 | G4 `disjoint_of_admissible_face_N4`, G5 `…_N5` | OPEN | G-row |
@@ -617,11 +617,13 @@ The grid forcing threshold at even `p ≥ 10` is not decided. The data of GENEXP
 
 **Productivity test (§A.31, as fixed in GENEXP-PLAN §4).** Not a gem: neither G4 ∧ G5 nor GT, nor G-alt or G-alt-T, is proved. The controls are CONFIRMING.
 
-The paper route of §13.B is not a kernel result, so it takes no label of the test. As an observation, it localizes the obstacle of GENEXP-PLAN §2 step 4 to one single-variable inequality in `r`, Lemma L. The `st > 0` rows and the region `τ ≥ μ` of the `st < 0` rows reduce to nonnegative-coefficient or weighted-mean arguments. The exact checks of Lemma L for `r ≤ 16` are finitely many cases, and favourable cases at small `r` were also the situation of §12 before this session. They are not taken as evidence for general `r`.
+The paper route of §13.B is not a kernel result, so it takes no label of the test. As an observation, it localizes the obstacle of GENEXP-PLAN §2 step 4 to one single-variable inequality in `r`, Lemma L. The `st > 0` rows are settled on paper by a nonnegative-coefficient argument. For the `st < 0` rows, both regions reduce to monotonicity of `g` or `h`, which follows from Lemma L and is not proved for general `r`. The exact checks of Lemma L for `r ≤ 16` are finitely many cases, and favourable cases at small `r` were also the situation of §12 before this session. They are not taken as evidence for general `r`.
 
 ### F. Stop, budget and checkpoints
 
-**G-stop reached.** No uniform paper bound was found in session 1. G4, G5 and GT are reported OPEN with the gap named (Lemma L), and no kernel work on G-row, G-pairs, G4, G5 or GT starts. Session 2 is not entered: its gating condition, a uniform paper bound, is not met. Session 1 ends at the commit that adds this subsection.
+**G-stop reached.** No uniform paper bound was found in session 1. G4, G5 and GT are reported OPEN with the gap named (Lemma L), and no kernel work on G-row, G-pairs, G4, G5 or GT starts. Session 2 is not entered: its gating condition, a uniform paper bound, is not met. Session 1 ends at the commit that adds this subsection. Its extent, by commit times, is 10:20:40 (the accepted plan's commit) to 10:37:50 on 2026-12-06. Reaching the G-stop is not evidence against G-row.
+
+**Departure.** The controls were built in session 1, not session 2 as GENEXP-PLAN §6 lists them, because session 1 issued labels (OPEN) and the decision rule requires green controls first; the G-stop bars kernel work toward the targets, not target-independent controls.
 
 | Property (GENEXP-PLAN §7) | Checkpoint result |
 |-|-|
@@ -630,7 +632,7 @@ The paper route of §13.B is not a kernel result, so it takes no label of the te
 | Kernel results sound | recipe: no error, no `sorry`, every axiom line `[propext, Classical.choice, Quot.sound]` |
 | Controls green before any label | §13.D precedes §13.E in this record and in the commit order |
 | Guidance computation not cited as evidence | no label of §13.E cites §13.C |
-| Budget respected | one session, ended at the G-stop (above) |
+| Budget respected | one session, 10:20:40 to 10:37:50 by commit times, ended at the G-stop (above) |
 | Literature queries before any closure attempt | §13.A committed at `a1d4352ad`, before the paper route and before the module commit `d94972e4f` |
 | At most one helper agent | no helper agent was used |
 | S4 per statement | see below |
@@ -642,6 +644,6 @@ The paper route of §13.B is not a kernel result, so it takes no label of the te
 - The module with the new section: 49 s, 6.97 GB.
 - A file containing only the module's two imports: 6 s, 6.31 GB.
 
-Every check is far below 20 minutes. Read as raw peak resident memory, every check exceeds the 4 GB threshold, including the import-only file and the accepted base module. The excess is the memory-mapped Mathlib import. The memory attributable to the file, above the import-only baseline, is 0.56 GB for the base module and 0.66 GB with the new section. This record does not treat the raw reading as an S4 stop, because the threshold cannot be met by any check of the recipe. That reading of S4 is put to review and to the owner. No result of this session depends on it beyond the control checks of §13.D.
+Every check is far below 20 minutes. Read as raw peak resident memory, every check exceeds the 4 GB threshold, including the import-only file and the accepted base module. The excess is the memory-mapped Mathlib import. The memory attributable to the file, above the import-only baseline, is 0.56 GB for the base module and 0.66 GB with the new section. A separate measurement in another environment found the Mathlib import alone at about 3.3 GB resident, so the import baseline depends on the environment. Both measurements are recorded as measured. Read literally, the 4 GB limit cannot be met by any check of the recipe, the accepted base module included; independent review classes it as a defect of the plan. Before any further Lean work under GENEXP-PLAN or PLAN, the limit needs an owner-approved amendment (§A.50 item 5), and until then S4 read literally stops any further Lean work. This record does not settle the reading. No result of this session turns on it: under either reading the unit stopped at the G-stop.
 
 H0–H3 and P6 stay open. Obligation (a) and its status are unchanged. Exclusion is kept distinct from derivation (§6), and no Born-rule or `p = 2` derivation is claimed. The deferrals and suspensions of PLAN §8 are preserved.
