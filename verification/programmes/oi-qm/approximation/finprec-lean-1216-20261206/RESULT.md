@@ -4,7 +4,9 @@
   whose registered statements were committed to the branch in `PLAN.md` at `e2a00f81` before any
   proof was attempted; `FinPrecHorizon.lean` (commit `1cdd491e`) states them verbatim. T2c is
   registered by `AMENDMENT-1.md` (accepted with nits at `11c63947`, nit applied at `a59bed52`);
-  its statements and controls are proved, verbatim, at `d3323433`.
+  its statements and controls are proved, verbatim, at `d3323433`. T2c-rate is registered by
+  `AMENDMENT-2.md` (accepted with nits; nits applied at `3d8f1b65`); its statements are proved,
+  verbatim, at `20277f80`.
 - **Kernel file:** `FinPrecHorizon.lean` in this directory. Imports: `OIBridge.DiscreteCompletion`,
   `Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber`,
   `Mathlib.NumberTheory.DiophantineApproximation.Basic`.
@@ -12,7 +14,7 @@
   (toolchain `leanprover/lean4:v4.33.0`).
 - **Recipe (§A.42 item 1).** From `verification/lean-mathlib/` at a commit containing this
   directory, with the OIBridge modules built: `lake env lean <this directory>/FinPrecHorizon.lean`.
-  Expected: exit status 0, no error or warning, and nineteen `#print axioms` lines, each
+  Expected: exit status 0, no error or warning, and twenty-two `#print axioms` lines, each
   `depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - **Status:** research record on the branch. Nothing here is adopted, promoted or proposed for the
   manuscripts, and no premise is introduced.
@@ -204,59 +206,77 @@ alone does not suffice. The proven upper bounds on `N*(K, ε)` differ by the Dio
 `θ/π`: `√(πK/(cε)) + 1` for badly approximable gates, below the exact law `K + 1` once
 `K > π/(cε)`, and below every power of `K` along a sequence of horizons for Liouville gates.
 
-### 6.3 T2c-rate: paper investigation (not registered, not kernel-checked)
+### 6.3 T2c-rate: a power lower rate over valid laws (amendment 2)
 
-Bounded to about one working session under `AMENDMENT-1.md` §2. Outcome: a paper derivation of a
-power lower bound with `s = 1/2` for `ε < 1/4`; for `1/4 ≤ ε < 1/2` the question stays open. No
-kernel attempt was made. The derivation was checked on paper by an independent review; it is not
-kernel-checked.
+The bounded paper investigation under `AMENDMENT-1.md` §2 produced the claim below. The independent
+review checked it on paper, `AMENDMENT-2.md` registered it, and it is now kernel-checked.
 
-*Claim (paper).* Let `θ/π` satisfy `c/q² ≤ |θ/π - p/q|` for all `p` and `q > 0`, let `ε < 1/4`, and
+| Item | Lean name | Label |
+| --- | --- | --- |
+| C11 | `sqrt_two_tracked` | PROVED |
+| T2c-rate | `carrier_lower_rate` | PROVED |
+| T2c-rate at `θ = π√2` | `carrier_lower_sqrt_two` | PROVED |
+
+C11 was proved first, so the verdict on `carrier_lower_sqrt_two` is printed over a green control.
+The three theorems, like the nineteen above, each print
+`depends on axioms: [propext, Classical.choice, Quot.sound]`. No statement was reformulated.
+
+*Statement.* Let `θ/π` satisfy `c/q² ≤ |θ/π - p/q|` for all `p` and `q > 0`, let `ε < 1/4`, and
 let `g : Equiv.Perm (Fin n)` with a valid law (`μ ≥ 0`, `∑ μ = 1`, `0 ≤ ξ ≤ 1`) satisfy
 `|realizedLaw g μ ξ k - gateLaw θ k| ≤ ε` for every `k ≤ K`. Then
 
 `n² ≥ 2c · ((1/4 - ε)(K + 1) - E)`, with `E = 1/(2|sin θ|) + 1/(4|sin 2θ|)`.
 
-*Derivation.* Write `w = e^{-2iθ}`, `a_k` for the realized law and `b_k = 1/2 + cos(2kθ)/2` for
-the benchmark, and set `S_x = (1/(K + 1)) ∑_{k ≤ K} x_k wᵏ`.
+At `θ = π√2` (C9, `c = 1/4`) and every `ε ∈ (0, 1/4)`, `n ≥ c₀ K^{1/2}` for all `K ≥ K₀`, with
+`c₀ = √((1/4 - ε)/4)` and `K₀ = ⌈2E/(1/4 - ε)⌉₊`. C11 gives a valid realization within `ε` on at
+most `√(4πK/ε) + 1` states at every `K`. Together with T2c-ba, `N*(K, ε) = Θ(√K)` over valid laws
+for badly approximable gates at `ε < 1/4`.
 
-1. *Benchmark.* `b_k wᵏ = wᵏ/2 + 1/4 + w^{2k}/4`, and `|∑_{k ≤ K} e^{ikx}| ≤ 1/|sin(x/2)|`, so
-   `|S_b - 1/4| ≤ E/(K + 1)`. Both sines are nonzero because `θ/π` is irrational.
-2. *Tracking.* `|S_a - S_b| ≤ (1/(K + 1)) ∑_{k ≤ K} |a_k - b_k| ≤ ε`.
-3. *Realization.* Group the states by the cycles of `g`. A cycle `j` of length `l_j` carrying
-   weight `W_j` (the sum of `μ` on it) contributes `f_j(k) = ∑_{c ∈ cycle j} μ_c ξ((gᵏ) c)`, which
-   is `l_j`-periodic with `0 ≤ f_j ≤ W_j`. Splitting `k = r + t l_j`,
-   `|∑_{k ≤ K} f_j(k) wᵏ| ≤ ∑_{r < l_j} f_j(r) · |∑_t w^{t l_j}| ≤ l_j W_j / |sin(l_j θ)|`.
-4. *Diophantine input.* `|sin(πx)| ≥ 2‖x‖` and `‖l θ/π‖ ≥ c/l`, so `|sin(l_j θ)| ≥ 2c/l_j`, and
-   cycle `j` contributes at most `W_j l_j² / (2c(K + 1)) ≤ W_j n² / (2c(K + 1))` to `|S_a|`.
-   Summing, `|S_a| ≤ n² / (2c(K + 1))`.
-5. Combining 1–4: `1/4 - ε - E/(K + 1) ≤ n²/(2c(K + 1))`.
+*Kernel route.* The route registered in `AMENDMENT-2.md` §3, test sequence `cos(2kθ)`:
 
-At `θ = π√2` (C9, `c = 1/4`) and any `ε < 1/4`, this gives `n ≥ c₀ √K` for all `K ≥ K₀`, with
-`c₀ = √((1/4 - ε)/4)` and `K₀ = 2E/(1/4 - ε)`. With T2c-ba, `N*(K, ε) = Θ(√K)` over valid laws
-for badly approximable gates at `ε < 1/4`, at paper level for the lower side.
+1. `periodic_cos_sum`: for a sequence `s` with `|s| ≤ 1` and `s(k + l) = s(k)`,
+   `|∑_{k < N} s_k cos(k·2θ)| · |sin(lθ)| ≤ l`. It is proved over `ℂ` with `z = e^{2iθ}` (the
+   file's `zNode`): `(1 - z^l) ∑_{k<N} s_k zᵏ` equals a difference of two sums of `l` terms each,
+   and `|1 - z^l| = 2|sin(lθ)|`.
+2. The benchmark: `gateLaw θ k · cos(2kθ) = cos(2kθ)/2 + 1/4 + cos(4kθ)/4`, and step 1 with
+   `s = 1`, `l = 1` at `θ` and at `2θ` bounds the oscillating sums by `E`.
+3. Tracking moves the sum by at most `ε(K + 1)`.
+4. Each state `c` has a return time `1 ≤ l ≤ n` (`exists_return`, by pigeonhole), so
+   `k ↦ ξ((gᵏ) c)` is `l`-periodic and step 1 applies.
+5. `sin_ge_of_dist` (Jordan's inequality, through `Real.mul_le_sin`) and the hypothesis give
+   `|sin(lθ)| ≥ 2c/l` (`sin_mul_ge_of_ba`), so each state contributes at most `n²/(2c)`, and
+   `∑ μ = 1` bounds the realized sum by `n²/(2c)`.
 
-*Where the method stops.* The Fourier average `S` detects only the `1/4` amplitude of the
-`e^{2ikθ}` component of the benchmark, so the bound is empty for `ε ≥ 1/4`. Whether a power lower
-rate holds for `1/4 ≤ ε < 1/2` is open; T2c-unb gives only unboundedness there.
+*Hypotheses not used.* The proof of `carrier_lower_rate` does not use `ε < 1/4`, and the proof of
+`sqrt_two_tracked` does not use it either. For `ε ≥ 1/4` the bound of `carrier_lower_rate` is
+nonpositive for large `K` and says nothing; the hypothesis marks the informative range. The
+statements are kept as registered.
+
+*Where the method stops.* The test sequence detects only the `1/4` amplitude of the `cos(2kθ)`
+component of the benchmark, so the bound is empty for `ε ≥ 1/4`. Whether a power lower rate holds
+for `1/4 ≤ ε < 1/2` is open; T2c-unb gives only unboundedness there.
+
+For Level B (`AMENDMENT-2.md` §5): a Level-B class containing a badly approximable gate, realized
+step-locally with valid laws at accuracy `ε < 1/4`, must declare carrier growth of at least order
+`√K`. With T2c-ba, `N*(K, ε)` over valid laws is of order `√K` for such gates. With T2c-liou, gates
+of different Diophantine type differ in `N*(K, ε)` over valid laws itself, at `ε < 1/4`: at
+`θ = π√2` it is at least `c₀ √K`, while for a Liouville gate, along a sequence of horizons, it is at
+most `K^s` for every `s > 0`.
 
 ### 6.4 Productivity (§A.31)
 
 Under the rule fixed in `AMENDMENT-1.md` §4, T2c is a gem iff T2c-unb is PROVED and a power lower
-rate of the fixed form is PROVED. T2c-unb is PROVED. The power lower rate has a paper derivation
-(§6.3) in the qualifying form: an explicit badly approximable `θ = π√2`, every permutation, a valid
-law, `s = 1/2`, any `ε ∈ (0, 1/4)`. It is not registered and not kernel-checked, so the second leg
-is not met as of this record. Under that rule, T2c is not a gem as of this record.
-A kernel statement of §6.3's claim, registered by a further amendment
-reviewed for that change alone, would decide it. Output class, from the independent result review:
-T2c-unb, T2c-ba and T2c-liou are CONFIRMING; the §6.3 lower rate, not kernel-checked, would be
-ELABORATING if proved. Nothing is NEW. The overall outcome stays BORDERLINE pending the rate
-registered in `AMENDMENT-2.md`.
+rate of the fixed form is PROVED; by `AMENDMENT-2.md` §5, the fixed form is
+`carrier_lower_sqrt_two`, PROVED with C11 green. T2c-unb is PROVED, and `carrier_lower_sqrt_two` is
+PROVED with C11 green. Under that rule, T2c is a gem.
+
+Output classes recorded so far, from the independent result review: T2c-unb, T2c-ba and T2c-liou
+are CONFIRMING. The output class of the lower rate and the overall outcome are assigned by the
+independent result review.
 
 ## 7. Open items
 
 | Item | State |
 | --- | --- |
-| T2c-rate, `ε < 1/4`: the power lower bound of §6.3 | Paper derivation, not reviewed. Kernel statement to be registered by a further amendment before any proof |
 | T2c-rate, `1/4 ≤ ε < 1/2`: any power lower bound | Open; §6.3's method gives nothing there |
 | Q3: the same statements for row-stochastic step maps | Open; not registered. The kernel lacks the peripheral-spectrum fact for finite stochastic matrices |
