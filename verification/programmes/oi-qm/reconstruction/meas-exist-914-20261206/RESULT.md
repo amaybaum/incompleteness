@@ -13,8 +13,7 @@ frees, controls first, one independent review of the result; no merge, no status
   physical systems perform measurements?).
 - **No status change.** No recorded status changes with this result. Statuses change only by
   owner decision on it. No frozen record, paper, book chapter or posit-ledger entry is edited.
-- **Review.** One independent non-author review of this result is required (owner approval) and
-  is outstanding, as is the blind re-classification of the Step 0 candidates (plan section 4).
+- **Review.** The one independent non-author review of this result (owner approval) returned REVISE: it reproduced every output, confirmed passing and failing items with its own code, found both pre-verdict calibrations legitimate, and labelled the verdicts that rest on the plan's condition (i); its fixes are applied here. The blind re-classification of the Step 0 candidates (plan section 4) is outstanding.
 
 ## 1. Verdict summary
 
@@ -24,22 +23,22 @@ Born statistics, quantum coverage or soundness, and no status change.
 
 | # | Item | Outcome | Evidence |
 | --- | --- | --- | --- |
-| 1 | Q-CON cases (B) at L = 6 (P = 2), L = 8 (P = 4) and (C) at L = 4, q = 3, 5 | passes existence (all six) | E1 |
-| 2 | SM §4.1.2 ring statements | the orbit-period statements are confirmed; as measurements, the half-turn, `copy_cur`, the window and `memory_reuse`'s first record fail (b) as transfers; `memory_reuse`'s reuse record passes existence (L = 6, 8; q = 3, 5); torus statements not checked | E1 |
+| 1 | Q-CON cases (B) at L = 6 (P = 2), L = 8 (P = 4) and (C) at L = 4, q = 3, 5 | passes existence (all six), with one record (Q-CON's criterion); the L = 6, P = 2 holders retain it at s and s + 1 only and would fail (b) under R2 | E1 |
+| 2 | SM §4.1.2 ring statements | the orbit-period statements are confirmed (preparation L = 4-10, records L = 4-8, q = 3, 5); as measurements, the half-turn, `copy_cur`, the window and `memory_reuse`'s first record fail (b) as transfers; `memory_reuse`'s reuse record passes existence (L = 6, 8; q = 3, 5); torus statements not checked | E1 |
 | 3 | L1 "without importing an external observer or controller" | stays, read as (a) | plan |
 | 4 | CP-PREP-1 | Fredkin-Toffoli candidate: fails (a) as recorded (another law); its F part (the E2 arrangements): fails (b) | E2, E5 |
-| 5 | NATIVE-PREP-SRC-1 | fails (b) for η and β_c, L = 9-11: the request c lies in the holder's own coordinates at time 0 | E2 |
-| 6 | NATIVE-INT-SRC-2 | fails (b): the declared holder (sites 0, 1) is fixed at time 0 by the arrangement; for η with c = 1 the record is also not retained over two opportunities | E3 |
+| 5 | NATIVE-PREP-SRC-1 | fails (b) as posted in the plan (Q-CON condition (i)) for η and β_c, L = 9-11: the request c lies in the declared holder's own coordinates at time 0; with the holder narrowed to the slot X_1, the only failing condition is that X_1 is fixed at time 0, and the copy diagnostic fails (the request is moved, not copied) | E2 |
+| 6 | NATIVE-INT-SRC-2 | fails (b) as posted in the plan (Q-CON condition (i)) for the E3 arrangements, L = 9-11: the declared holder (sites 0, 1) is fixed at time 0 by the arrangement, the only failing condition for β_c and for η with c = 0 (the record, (c1)-(c3) and the copy diagnostic pass); for η with c = 1 the record is also not retained over two opportunities. The β_c and η, c = 0 verdicts depend on the owner question of section 7 | E3 |
 | 7 | Common incoming law for both requests | stays | plan |
 | 8 | O-RDY N-8 origin rule (F part) | passes existence for the arranged configurations of E1 that pass; typicality not tested | E4 |
 | 9 | Decision 7, "until readiness is sourced" (F part) | passes existence for the arranged configurations of E1 that pass; the bar on inferring readiness from a record that requires it stays | E4 |
 | 10 | Decisions 4 and 5 | stay (decision 5 is used as reading R2) | plan |
 | 11 | D-07(a), K-16 tailoring bar; H-sel ceiling | the first two stay; the ceiling (T part) is undecided, not tested | E4 |
-| 12 | Gate 1 of #914 c.6777841157 (executability) | fails (b), as item 6 | E3 |
+| 12 | Gate 1 of #914 c.6777841157 (executability) | as item 6, for the E3 arrangements | E3 |
 | 13, 14 | Gates 2 and 3; E independently justified | stay | plan |
-| 15 | SC-04 | fails (b) as recorded | E5 |
+| 15 | SC-04 | the recorded apparatus design fails (b) as recorded | E5 |
 | 15 | SC-05, SC-06, SC-18, SC-19, SC-20b, SC-24 | undecided | E5 |
-| 16 | native-producer-capture-marker | fails (b) as recorded | E5 |
+| 16 | native-producer-capture-marker | the recorded preparation family fails (b) as recorded | E5 |
 | 16 | native-preparation-quantum-behaviour, two-path, organized-preparation, access-detection-erasure, hobs-* (11 records) | undecided | E5 |
 | 17 | SC-08 A1 source gaps | stays | plan |
 | 18 | #1059 (c) physical factory | undecided; μ selection stays | E5 |
@@ -48,7 +47,7 @@ Born statistics, quantum coverage or soundness, and no status change.
 | 21 | "Physical measurement sourcing NOT PASSED" (#866) | for the owner on this result | - |
 | 23 | HMT / NC-C | out of scope | plan |
 | 24 | SC-03 components (d), (e) | undecided | E5 |
-| 25 | #866 row "Native preparation/request source" | fails (b), as item 5 | E2 |
+| 25 | #866 row "Native preparation/request source" | as item 5 | E2 |
 
 The plan's inventory has no row 22. FORM (#1735, #1062, #1597/#1782) was not reassessed.
 
@@ -71,7 +70,7 @@ Operational readings, stated in the script header before the run:
 - **R4.** Settings (the request c of E3) are fixed before time 0: each value of c is its own
   stated configuration.
 
-Two calibrations were made while building the controls, before any item verdict was printed:
+Two calibrations were made before any verdict line was printed, the first in a control and the second at the (c1) precondition of an item:
 
 - **K-one-tick.** A first version built the control on the Q4 holder, which holds its record at
   times 2-6; it is not a one-tick case and the control failed. It was replaced by Q-CON's
@@ -79,7 +78,7 @@ Two calibrations were made while building the controls, before any item verdict 
   which holds the record at 16 and 17 only around s. The control checks both that it fails (b) on
   persistence alone under R2 and that the same arrangement passes with one opportunity.
 - **Π.** A first non-uniform law, weight proportional to 1 + Σ (k+1) v_k, gave a uniform law of
-  c_2 + c_6 at Q-CON's L = 8, P = 4 witness, which made (c1) vacuous there. It was replaced by
+  c_2 + c_6 at Q-CON's L = 8, P = 4 witness, so that the laws in Π did not differ on the statistic there and (c1) would have failed for a defect of Π, not of the arrangement. It was replaced by
   the product law P(a) ∝ 1 + a on each target coordinate, whose nontrivial Fourier coefficients
   are nonzero for prime q. Π for E1 is {uniform, this product law}; for E2-E3, c uniform and
   P(c = 1) = 1/4.
@@ -101,7 +100,7 @@ Two calibrations were made while building the controls, before any item verdict 
 ## 4. Step 0 census
 
 `comp/census.py` on `main` at `2f8544bb`: 205 record directories under `verification/` contain
-"unsourced", "producer" or "NOT PASSED" (1645 hit lines). 65 are reached by an inventory item; 100
+"unsourced", "producer" or "NOT PASSED" (1645 hit lines). 65 match an inventory item by a directory-name key in census.py (a mechanical match; for example every a1- directory is assigned to item 17); 100
 are not reached and use measurement-interface vocabulary (for example reversible-readiness,
 natprep-1, mechanical-latch-source, recform, sm-mixer-record-feasibility, native-operation-source,
 prep-min-exact-t2, autonomous-extension, detection-erasure-unification, selection-discriminator);
@@ -168,7 +167,7 @@ undecided; a pass needs a separate construction unit.
   `readiness-budget-1794-20261206`, on `main`), and `holder_two_step`, `region_prep_coset` (Q-CON
   record, off `main`).
 - E2, E3: exhaustive finite enumeration of the full state space at the stated sizes.
-- E4: exact finite computation for the (a) test; the readiness witness is E1's.
+- E4: the (a) test classifies three readiness routes against clause (a) by reading; it is not a computation. The readiness witness is E1's exact computation.
 - E5 and the census: record reading.
 - Lean was not used. E2 and E3 yield failures under the criterion, not new statements for the
   kernel; the E2 identity is preparation-loading's paper identity checked at three sizes.
@@ -182,8 +181,7 @@ this condition alone: its declared holder records the setting and Z, (c1)-(c3) p
 diagnostic holds. Simply admitting a supplied blank holder would admit pure wires as measurements
 (the half-turn into a blank region, K-wire), unless a copy or non-destructive condition is added in
 its place. Whether a supplied blank holder counts as an arranged recording mechanism is an owner
-question on the criterion, not a result of this unit; the verdicts above are reported under the
-condition as posted. Two related facts bear on that decision: the recorded η already contains
+question on the criterion, not a result of this unit; the verdicts above are reported under the condition as posted. Condition (i) asks where the holder's readiness comes from, which is close to the formation question the criterion sets aside. If (i) were replaced by a supplied blank holder plus a copy condition (the rest of the configuration still determines f at s), the E3 arrangements β_c and η with c = 0 would meet every other computed condition; η with c = 1 would still fail on persistence; the E2 slot-level holder would still fail (copy fails); and the half-turn into a blank holder would fail (it is a swap). Two related facts bear on that decision: the recorded η already contains
 holders that the update prepares (sites -1 and 3), one of which passes literally for E2's target;
 and Q4 holders retain their record for several ticks, Q2 holders for one tick only around s.
 
@@ -197,7 +195,7 @@ and Q4 holders retain their record for several ticks, Q2 holders for one tick on
   fail (b) on persistence.
 - The SM §4.1.2 torus statements.
 - Item 21 and the FORM group, for the owner.
-- The independent review of this result.
+
 
 ## 9. Off-`main` dependencies (§A.42 item 8)
 
@@ -211,7 +209,7 @@ and Q4 holders retain their record for several ticks, Q2 holders for one tick on
 The gap is closed only by one of the routes the plan names: this record lands after the Q-CON
 record is on `main` by a separate owner merge decision (§A.50 item 1), or with E1 narrowed to SM
 §4.1.2's kernel results on `main`, in which case item 1 and the K-valid and K-one-tick controls
-lose their support and the controls must be rebuilt without Q-CON.
+lose their identification with Q-CON's cases and theorems; the controls' computations are self-contained in comp/meas_exist.py and stand, but not their description as Q-CON's Q4 and Q2 constructions.
 
 ## 10. Recipe (`comp/`)
 
