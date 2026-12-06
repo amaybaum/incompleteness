@@ -7,7 +7,7 @@
   - it leaves every theorem reviewed at `96304937` unchanged.
 - `PLAN.md`, blob `92af655371577e4bbe839c0dcd86685952bc8474`, unchanged since the accepted plan `255a8336`.
 
-The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS. The nits are applied here. An independent non-author review of `a4d3bd4a` and `78102b18` covered the cells `N = 6, 7`, `exists_nonforcing_four_points_p6` and the A3 registration: REVISE on one finding, with the mathematics accepted. The finding and its nits are applied here. All four B cells registered in §10 are proved (§10, Outcome of B). An independent non-author review of `a9aaf2de` covered the cells `N = 4, 5`: ACCEPT WITH NITS. The nits are applied here. A3, seven arbitrary points at `p = 8`, is registered (§10.C) and not yet attempted.
+The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS. The nits are applied here. An independent non-author review of `a4d3bd4a` and `78102b18` covered the cells `N = 6, 7`, `exists_nonforcing_four_points_p6` and the A3 registration: REVISE on one finding, with the mathematics accepted. The finding and its nits are applied here. All four B cells registered in §10 are proved (§10, Outcome of B). An independent non-author review of `a9aaf2de` covered the cells `N = 4, 5`: ACCEPT WITH NITS. The nits are applied here. A3, seven arbitrary points at `p = 8`, is registered (§10.C) and is not pursued, by owner decision (§12).
 
 This record authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript, ledger or status surface. Landing is a separate owner decision (§A.46 item 8).
 
@@ -460,7 +460,79 @@ Within the finite model, under H0 and H1 and each statement's normalization hypo
 - **Grid thresholds.** At `p = 4`, `p = 6` and `p = 8` the grid forcing threshold, the least `N₀` such that every cell `N ≥ N₀` is FORCED, is 4 (§3; §10, Outcome of B). Each is a combination of kernel theorems, with cell 1 by the §7 containment rule.
 - **Arbitrary points at `p = 6`.** A1 and `exists_nonforcing_four_points_p6` give an arbitrary-points threshold of exactly 5 (§10, Outcome of A).
 - **`p = 8` on the grid.** It is classified exactly: non-disjoint admissible pairs exist for `N ≤ 3` and for no `N ≥ 4`. Whether five or six arbitrary points force at `p = 8` is not decided.
-- **A3.** It is registered (§10.C) and not attempted.
-- **Candidate next question.** T2(iii) for every `r ≥ 2` at `N = 4, 5`, by a reciprocal-pair functional, is a candidate. It is not started, and starting it needs an owner decision and its own registration.
+- **A3.** It is registered (§10.C) and is not pursued, by owner decision (`amaybaum`, 2026-12-06, given in session; §12).
+- **Candidate next question.** T2(iii) for every `r ≥ 2` at `N = 4, 5`, by a reciprocal-pair functional, is a candidate. It is not started. Its feasibility proposal is §12; any proof work needs an owner decision and its own registration.
 
 No statement about growth in `r` is made. H0–H3 and P6 stay open, obligation (a) is unchanged, and the deferrals and suspensions of PLAN §8 are preserved.
+
+## 12. Feasibility proposal: general exponent theorem at N = 4, 5 (not authorized)
+
+This is requested by owner decision (`amaybaum`, 2026-12-06, after 09:12Z, given in session and not yet recorded on GitHub): "Prepare a short mathematical feasibility proposal for a general exponent theorem at N = 4 and 5." The same decision says: "No new proof investigation is authorized yet." This section is a proposal only. The paper checks it cites are cheap checks, not results.
+
+**Target statement (proposed, not registered).** For every `r ≥ 2` and `N ∈ {4, 5}`, the face condition at `p = 2r` on the `N`-grid forces disjoint supports. This would answer T2(iii) at `N = 4`: the grid threshold would be 4 for every even `p ≥ 4`, since cells 1–3 are WITNESS for every `r ≥ 2` (T2(i)).
+
+**Exponent domain.**
+- *In reach: `p = 2r`, `r ≥ 2`.* `r = 1` is excluded by K-quad.
+- *Out of reach: odd integer and non-integer `p > 2`.* There the readout `Σ |q|^{p/2}` is not a polynomial in the input ratio, and every step of the route uses polynomial coefficients. T1's method does not extend to them either (§5). A different, analytic method would be needed, and none is proposed.
+
+**Necessary hypotheses.** These are the hypotheses of the cells, unchanged:
+- H0 at even `p`;
+- H1;
+- the normalization hypothesis `h`.
+
+H2 and H3 enter only through the grid. The grid supplies:
+- the two axis inputs, `k = 0, N`, which fix `Σ c₀^r = Σ c₂^r = 1`;
+- the swap symmetry `k ↔ N − k`, which gives reciprocal pairs of roots (`faceX_mul_symm`);
+- the count of distinct pairs: two at `N = 4, 5`, one at `N = 3`.
+
+**Route and obstacle.**
+- *What generalizes.* With `u = x + x⁻¹` and `T_k(u) = x^k + x^{−k}`, a reciprocal pair gives `Σ_rows Σ_{k=0}^{r−1} F_k T_k(u) = 0`, where `F_k = a_{r−k} + a_{r+k}`, with `F₀ = a_r` and `T₀ = 2`. Two pairs eliminate `F_{r−1}`. Forcing follows if, for every positive-semidefinite row with `c₀c₂ > 0`, the function `G(u) = Σ_{k<r−1} F_k T_k(u) / T_{r−1}(u)` is strictly decreasing on `u ≥ 2`. This is the structure of `pairV` at `r = 4`.
+- *Why it might hold.* Each ratio `T_k / T_{r−1} = cosh(kτ)/cosh((r−1)τ)`, `k < r − 1`, decreases in `τ > 0`. So `G` decreases whenever every `F_k ≥ 0`.
+- *The obstacle.* `F_k` with `r − k` odd collects odd-index coefficients, which change sign with `Re(a conj b)`. The kernel certificate at `r = 4` (`pairT_sq`) handles that sign for one `r` only. Neither it nor the index-3 bound, which holds at `r = 3, 4`, says anything about general `r`.
+- *What a general proof needs.* A uniform bound of the sign-changing `F_k` by the nonnegative ones, for every `r`.
+
+**Paper checks** (by hand, not kernel-checked):
+- *`r = 2`.* `G = 2a₂/u`, and `a₂ ≥ 0`.
+- *`r = 3`.* Here `F₀ = a₃` is sign-changing and `F₁ = a₂ + a₄`. The pair functional is `F₁(uv + 2) + 2F₀(u + v)`. Because `(u + v)/(uv + 2) ≤ 2/3` on `u, v ≥ 2`, it suffices that `3F₁ ≥ 4|F₀|`, that is `9σ(π + 4β²) ≥ 16|β|(2β² + 3π)`, with `σ ≥ 2√π ≥ 2|β|`. At the worst `σ` and `|β| = t√π` this reads `18 + 72t² − 48t − 32t³ ≥ 0` on `[0, 1]`, and the minimum is near 8 (hand evaluation at `t = 0.4, 0.5, 0.6, 0.75, 1`). This agrees with the kernel cells T2(ii).
+- So the route holds at `r = 2, 3` on paper and at `r = 4` in the kernel. That is three cases, not evidence for general `r`.
+
+**Potential counterexamples.**
+- *Within the route.* Nothing in the record excludes failure at large `r`. The sign-changing `F_k` grow in number with `r`, and the decrease of the ratios `T_k/T_{r−1}` that offsets them weakens near `u = 2`.
+- *The extremal rows.* The rows most likely to fail are rank-one rows at the worst sign (`c₁ = −2√(c₀c₂)`, so `q` has a positive double root). There `q^r` is a `2r`-th power with alternating coefficients. At `r = 4` the reviewer's exact spot checks found positive values there.
+- *Failure of the route is not a witness.* Up to scale, the functional is the only one supported on the grid that annihilates the coefficients `0, 1, 2r − 1, 2r` (at `N = 5`, the only swap-symmetric one), provided those four conditions are independent. If it fails, conic duality suggests a witness, but the witness would still have to be exhibited exactly.
+- *No small dimension count decides the question*, since the binding constraint is the cone of rows, not the number of free coefficients.
+
+**Weakest sufficient conditions the argument uses** (an observation on the `r = 4` proof, not a kernel statement):
+- normalization at the two axis inputs and at two swap orbits of real inputs with distinct `u`, one of which may be the diagonal point;
+- the readout's power form at even `p`;
+- linearity.
+
+Equal spacing of the grid is not used. A swap-symmetric configuration with distinct `u` would do as well. This replaces the counting grid by a weaker symmetric configuration. It does not remove the symmetry, which arbitrary points lack; arbitrary points are A1's setting and are not addressed.
+
+**Derivation from foundations, with the gap for each.** None of these is adopted:
+- *H0, the even power readout.* No OI result on `main` sources a modulus-only power readout (§5, T5). The gap is the whole hypothesis.
+- *H1, a linear action.* The native one-step maps are bijections, and on them the conclusion is trivial (K-mono). The gap is a non-permutation linear action on amplitudes.
+- *The axis normalizations and the swap symmetry.*
+  - The swap `k ↔ N − k` is the exchange of the two outcomes of a two-outcome count. It is the most plausible candidate for derivation from the counting structure itself.
+  - The axis normalizations say that the all-on-one-outcome inputs read out as normalized.
+  - Both inherit H2 and H3. The gap is W6 (BORN-MIX RESULT §5): that the readout of `Aψ` is the native counting pushforward. W6 is open.
+- *P6.* Candidates only (BORN-MIX RESULT §4).
+
+So a general theorem would sharpen the exclusion, but it would not move any of these hypotheses. The foundations question turns on W6 and H0, not on the exponent analysis.
+
+**Scientific value.**
+- *If proved.* It would replace three data points with one theorem: finite-input exclusion of overlapping supports at every even `p ≥ 4` with a carrier size of 4, independent of `p`. That answers T2(iii) for even `p`.
+- *If it fails.* A counterexample at some `r` would show that the threshold grows. That is also a finding.
+- *Either way.* The result is an exclusion for even exponents only, under H0–H3, not a derivation of the Born rule, and it says nothing about odd or non-integer `p` (§6).
+
+**Decision rule, fixed now for any later registration.**
+- PROVED (FORCED for every `r ≥ 2` at `N = 4, 5`): T2(iii) is answered at `N = 4`, threshold 4 for every even `p ≥ 4`.
+- REFUTED: a kernel counterexample at some `r`, reported with `r` and the configuration.
+- Otherwise OPEN, with the remaining step named.
+- A proof for a further single `r` is not reported as a result of this target.
+
+**Budget, if authorized.** About two sessions:
+- one for a paper route to a uniform bound of the sign-changing `F_k`;
+- one for its kernel proof, or for an exact counterexample search at bounded `r`, as controls only.
+
+If no uniform bound is found within the first session, stop and report OPEN with the gap.
