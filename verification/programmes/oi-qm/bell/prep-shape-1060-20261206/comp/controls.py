@@ -238,5 +238,6 @@ check("CC2 a PR weight other than sqrt2 - 1 does not reproduce the TSI box", not
 check("CC3 a single table whose second-wing outcome follows the remote setting is caught by is_ns as signalling",
       not is_ns(box([(Q2(1), (const(1), {s: (-1) ** s[0] for s in S}))])))
 
-print("RESULT", "ALL CONTROLS PASS" if not FAIL else "FAILED: " + ", ".join(FAIL))
-sys.exit(1 if FAIL else 0)
+if __name__ == "__main__":
+    print("RESULT", "ALL CONTROLS PASS" if not FAIL else "FAILED: " + ", ".join(FAIL))
+    sys.exit(1 if FAIL else 0)
