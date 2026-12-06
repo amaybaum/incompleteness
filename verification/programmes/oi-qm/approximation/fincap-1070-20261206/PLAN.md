@@ -14,8 +14,9 @@
   Lean-driven discovery within those scopes following independent plan acceptance." Lean work
   starts only after this plan has been independently accepted, and only within §3 and §7.
   - **`FinCapCone.lean` (#1070).** Covered by that decision once the plan is accepted.
-  - **`FinCapOrbit.lean` (#1500 O2, #1037 U1).** Lean work on this file awaits the owner's
-    confirmation that the 10:00Z decision covers it. #1500's planning block reads "No computation,
+  - **`FinCapOrbit.lean` (#1500 O2, #1037 U1).** Lean work on this file is authorized by the
+    owner's decision of 2026-12-06, about 10:42Z (`amaybaum`), quoted in this directory's
+    `RESULT.md`. #1500's planning block reads "No computation,
     Lean, manuscript edit, merge or dispatch" and "no successor round authorized; PR-U1–U3 held",
     and the same decision preserves "all existing premise statuses, deferrals, suspensions and
     physical sourcing requirements". This plan does not decide between those readings.
