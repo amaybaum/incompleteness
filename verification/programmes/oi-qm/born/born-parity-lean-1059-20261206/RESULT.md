@@ -1,8 +1,8 @@
 # BORN-PARITY-LEAN: result
 
-**Standing.** Execution of the unit `PLAN.md` in this directory, the text posted at #1059 comment 7463226752 with its preamble and footer omitted. Branched from the BORN-W6-SYMP record at `270b4d8d0eb0456ba77f4c7b29231fa663e7ae28`, whose directory is unchanged. Kernel proofs in Lean 4 with Mathlib, standalone files importing Mathlib only, and one finite scan. Model-written. The one independent review the approval provides for has not yet taken place. Nothing here is established (§A.46 items 1 and 7). No premise is adopted, and no manuscript, posit-ledger entry, registry or record outside this directory is changed.
+**Standing.** Execution of the unit `PLAN.md` in this directory, the text posted at #1059 comment 7463226752 with its preamble and footer omitted. Branched from the BORN-W6-SYMP record at `270b4d8d0eb0456ba77f4c7b29231fa663e7ae28`, whose directory is unchanged. Kernel proofs in Lean 4 with Mathlib, standalone files importing Mathlib only, and one finite scan. Model-written. The one independent non-author review the approval provides for returned REVISE (text corrections only); its fixes are applied here. Nothing here is established (§A.46 items 1 and 7). No premise is adopted, and no manuscript, posit-ledger entry, registry or record outside this directory is changed.
 
-**Authorization.** Owner approval (`amaybaum`, 2026-12-06), recorded on #1059 and #914, quoted: "Run the Lean unit as posted on #1059: targets 1-4 in order with the stated decision rule and stop conditions, on a research branch, one independent review; no merge, no premise change."
+**Authorization.** Owner decision recorded at #1059 comment 7463381262 (`amaybaum`, 2026-12-06T19:25:43Z) and #914 comment 7463380837 (2026-12-06T19:25:41Z), quoted: "Run the Lean unit as posted on #1059: targets 1-4 in order with the stated decision rule and stop conditions, on a research branch, one independent review; no merge, no premise change."
 
 **Goal link (§A.47).** As in the plan: #1059, whether H0 or W6 follows from physical counting and dynamics. The unit decides whether forced commutativity holds for every even ring, eliminating that class as an amplitude mechanism under HM and DQ (i) at all times, and which hypotheses it needs. The lane criterion is "Establish H0 or W6 through physical counting and dynamics, without presupposing the Born rule." It is not met (§5).
 
@@ -14,8 +14,8 @@
 
 `holds-family`.
 - Target 2 is kernel-checked for every even $L\ge4$ and every odd $L\ge3$, over every commutative coefficient ring (nontrivial for the odd case).
-- Target 3 is kernel-checked in operator form and instantiated on even rings. Under the weakest HM instance and DQ (i) at all times, the readouts at any two times commute on $K$ for every model on an even ring $L\ge4$ with a finite coefficient ring.
-- The characterization "commutativity forced iff $L$ even" has the forcing direction in the kernel. Its other direction is BORN-W6-SYMP's T4 at paper level: for odd $L$, $\ell_h\neq0$ (kernel, here), and a non-commuting model exists. That model's ingredient that the counting laws cannot see $\ell_t$ translations is target 4 (kernel, here); its construction is not formalized.
+- Target 3 is kernel-checked in operator form and instantiated on even rings. For every model of the Lean class on an even ring $L\ge4$ with a finite coefficient ring, with `det` at every time, the readouts at any two times commute on $S$, and readouts $U^{-t}P_yU^t$ commute on $\bigvee_mU^mS$. The class is reached from the weakest HM instance and DQ (i) at all times by the two paper links of §2. $\bigvee_mU^mS$ is $K$ when every preparation's support lies in $S$, BORN-W6-SYMP's second HM instance; that identification is paper.
+- The characterization "commutativity forced iff $L$ even" has the forcing direction in the kernel for the Lean model class; the two links from HM and DQ (i) to that class are paper (§2). Its other direction is BORN-W6-SYMP's T4 at paper level: for odd $L$, $\ell_h\neq0$ (kernel, here), and a non-commuting model exists. That model's ingredient that the counting laws cannot see $\ell_t$ translations is target 4 (kernel, here); its construction is not formalized.
 
 No instance of the `fails` outcome exists: Lemma E is proved for all even rings.
 
@@ -46,7 +46,7 @@ All files compile with no errors, warnings or other output beyond the `#print ax
 - `det` (DQ (i) at the times in $T$): an event that holds at every point of the fibre of $(i,x)$ acts as the identity on $\mathrm{Supp}(i,x)$.
 
 Two links from the physical hypotheses to these fields are paper steps, not composed in the kernel:
-- `det` follows from DQ (i) and `support_fixed_range`. DQ (i) gives $\operatorname{tr}(\rho_{i,x}E)=1=\operatorname{tr}\rho_{i,x}$, and the support is the range of $\rho_{i,x}$.
+- `det` follows from DQ (i) and `support_fixed_range`. DQ (i) gives $\operatorname{tr}(\rho_{i,x}E)=1=\operatorname{tr}\rho_{i,x}$, and the support is the range of $\rho_{i,x}$. Both links are stated for finite-dimensional $H$, where `support_fixed` holds.
 - `hm` follows from HM because the range of a sum of positive semidefinite matrices is the sum of their ranges.
 
 **Proof of Lemma E in the kernel.** The route differs from the plan's sketch. Let $g$ lie in the images of sites $0$ and $-1$.
@@ -69,10 +69,11 @@ No division and no reducedness is used.
   - DQ (i) is needed only at $t_0$, $t_1$ and the two readout times, with $\ell=0$ at the readout times.
   - $n\ge3$ enters only through the commutation of $c_k$ with $p_l$ on $S$ (`coord_comm`), and through the decomposition built on it.
 - **A hidden assumption made explicit in T3.** A single-site preparation exists for every site and every rest value. The decomposition of $S$ uses $\mathrm{Supp}(i_0,x)$ for all $x$ at a fixed site, and `hm` ranges over all rest values. This is plan §10's premise risk.
-- **T3 (e) and its time window.** The extension from $S$ to $K$ uses commutation on $S$ at every pair $(s+m,t+m)$. It therefore needs DQ (i) at all times, and $\ell_t=0$ at all times, which even rings supply. Periodicity is not needed.
+- **T3 (e) and its time window.** The extension from $S$ to $\bigvee_mU^mS$ (which is $K$ under BORN-W6-SYMP's second HM instance) uses commutation on $S$ at every pair $(s+m,t+m)$. It therefore needs DQ (i) at all times, and $\ell_t=0$ at all times, which even rings supply. Periodicity is not needed.
 - **The ring instance needs a finite coefficient ring.** It is used twice. The readout outcomes form a finite set, and the update is a permutation of a finite set, hence periodic, so $p$ is read at $t=P-1$ (`exists_period`).
 - **Two scalar rings.** The configuration values ($R$) and the scalars of the quantum model ($H$ over any commutative ring) are independent. This separation was missing in the first committed form of the ring instance, where $H$ was a module over $R$. The final form takes them as independent.
 - **Target 1.** `readable_pair` holds for any drive $F$ on any additive group, given a period; linearity of $F$ is not needed. `no_common_eigenvector` needs $\zeta\ne1$ over a field; "odd prime $q$" enters only through the existence of such a Weyl pair.
+- The ingredients are standard: a Weyl pair with $ZX=\zeta XZ$, $\zeta\neq1$, has no common eigenvector, and on an even cycle the columns $S_t(A)\delta_0$ lie on one parity class. The unit's content is their assembly into T3 on the ring.
 
 ## 4. Stop conditions
 
@@ -89,7 +90,7 @@ Open:
 - **Tori with every side even.** This second question of the plan was not attempted, and its label is undecided.
 - **The non-commuting direction for odd $L$.** It remains at paper level (BORN-W6-SYMP T4). Target 4 kernel-checks only its confinement ingredient.
 - **The two paper links to the physical hypotheses.** These are `det` from DQ (i) with the support lemma, and `hm` from HM.
-- **The independent review** provided for by the approval is pending.
+
 
 ## 6. Recipe
 
@@ -107,3 +108,5 @@ python3 pairscan.py | cmp - pairscan.out
 Expected output:
 - `T1.lean` prints 2 lines and `Parity.lean` prints 14 lines, each of the form `'<name>' depends on axioms: [propext, Classical.choice, Quot.sound]`, and nothing else.
 - `cmp` prints nothing.
+
+**References off `main`.** #1059 comments 7463226752 and 7463381262 and #914 comment 7463380837 are provenance for the plan text and the authorization. The odd-$L$ direction cites BORN-W6-SYMP T4 at `270b4d8d0`, which is not on `main`; it lands no later than this record (§A.42 item 8).
