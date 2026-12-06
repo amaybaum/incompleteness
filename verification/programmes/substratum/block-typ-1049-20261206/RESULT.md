@@ -2,10 +2,10 @@
 
 **Standing.** Execution of the plan in `PLAN.md` (posted on #1049, comment 7462160767; the file is the
 posted text without its preamble and footer, sha256 `976e6baf1503c581d61333fcbb17783a5531159f2fca5a56731c9a88659e70dd`).
-Paper analysis with exact control checks. Not yet reviewed: the plan's one independent non-author
-review follows this record. Nothing is adopted; no manuscript, ledger, registry or CI change.
+Paper analysis with exact control checks. The plan's one independent non-author review (verdict
+REVISE, wording only) is summarized on #1049 with this record's results; its fixes are applied here. Nothing is adopted; no manuscript, ledger, registry or CI change.
 
-- **Authority.** Owner `amaybaum`, recorded on #1049 (comment 7462265088) and on #914, quoted: "Run the
+- **Authority.** Owner `amaybaum`, recorded on #1049 (comment 7462265088, 2026-12-06T18:11:18Z) and on #914, quoted: "Run the
   plan as posted on #1049: paper analysis with both controls, Lean only for a closed lemma, on a research
   branch, one independent review; optional numerical step excluded; no merge, no premise change."
 - **Goal link (§A.47).** As in plan §1: #1049 (Foundational), comment 7306540086. The unit decides, for
@@ -33,7 +33,7 @@ review follows this record. Nothing is adopted; no manuscript, ledger, registry 
 | Corollary (W) | Residue-patterned microstates: block mean of D exactly 1/3 for every b | paper; exact for b = 2–5 | H-WIN, H-READ; R_q |
 | Lemma 1 | Exact site and block Duhamel decompositions | paper; exact instance | none (R_q in window) |
 | Lemma 2 | First-step mean defect under μ_w: E D_I(1) = (b−1)Δ_B n_I(1)/(3b⁵) + b^{−3}Σ_{i∈B_I} E r(S_i(1)) | paper; [num] instance | H-TYP_w |
-| Theorem 3 | Under μ_w, τ(T) ≥ κ/(2A) with probability → 1 for every T ≥ 2; κ > 0 for every w ≥ 1, A ∈ [1, A*], nonconstant profile | paper; w = 1 elementary, w ≥ 2 uses [EA] | H-WIN, H-READ, H-TYP_w; R_q, MS3 kept |
+| Theorem 3 | Under μ_w, τ(T) ≥ κ/(2A) with probability → 1 for every T ≥ 2; κ > 0 for every w ≥ 1, each fixed A ∈ [1, A*], nonconstant profile | paper; w = 1 elementary, w ≥ 2 uses [EA] | H-WIN, H-READ, H-TYP_w; R_q, MS3 kept |
 | Control (a) | Independent-residual surrogate: E RMS² of the block error ≥ c_a v T/b, probability ≥ 1/12 of half of it | paper; machinery exact | surrogate only |
 | Control (b) | G′(s) = ⌊s/3⌋ under μ_w: first-step mean residual strictly negative; τ does not tend to 0 | paper; exact | H-TYP_w |
 | (T), rule §6 | Positive branch refuted by Theorem 3. Negative branch in its stated form (RMS ≥ cA at the horizon, from non-cancellation over time) not proved. Outcome: **undecided, for R_q**, gap G1 | — | as above |
@@ -46,7 +46,7 @@ review follows this record. Nothing is adopted; no manuscript, ledger, registry 
 | Sampling without replacement against with replacement: variation distance at most n(n−1)/(2N) (Diaconis and Freedman 1980, finite exchangeable sequences) | standard bound, not re-read | Theorem 3 at w = 1 |
 | F. Vivaldi, "Periodicity and transport from round-off errors", Exp. Math. 3 (1994) 303–315 | abstract read: round-off in a linear symplectic planar map gives random-walk transport with quasi-periodically modulated step, below the period | context only: for a rounded linear map in that setting, round-off residuals accumulate diffusively rather than cancel; no statement here rests on it |
 | Dithered quantization (Schuchman 1964; Gray and Stockham 1993) | as cited in EL-RESULT §2 | the mod-3 uniformity condition of §5 is the dither condition for G |
-| UNIV-1 RESULT §(b) and EL-AUDIT F7 on `main` | read | the linear-wave energy is not conserved by RZ, and no local real conserved density was found for R_q at the windows tested; no local conservation law is available to force cancellation (§6.3) |
+| UNIV-1 RESULT (`verification/programmes/oi-qm/reconstruction/univ-1-20261119/RESULT.md`) §(b) and EL-AUDIT F7 on `main` | read | the linear-wave energy is not conserved by RZ, and no local real conserved density was found for R_q at the windows tested; no local conservation law is available to force cancellation (§6.3) |
 
 ## 3. Step 1: corollaries (Q) and (W)
 
@@ -141,7 +141,8 @@ n_I(1). As b → ∞ this marginal tends to the product of the tilted law p_v �
   (check C3e: identity at 98 points, hence exact), with zeros 0, 1/3, 1/2, 2/3, 1 and ∫₀¹β_1² df = 1/462
   (root mean square 0.0465). Finite-b hypergeometric values converge to it (C3b: −0.0147 at b = 3,
   −0.02925 at b = 16, limit −0.02930 at f = 1/4).
-- *w ≥ 2 [paper with EA].* Convergence of the marginal is the Diaconis–Freedman theorem, uniform for
+- *w ≥ 2 [paper with EA].* Convergence of the marginal is the Diaconis–Freedman theorem (equivalently, the local limit theorem
+for span-1 lattice sums), uniform for
   means in a compact subset of (−w + 1, w), which contains [0, 1]. β_w is real-analytic in the tilt λ on
   ℝ and not identically zero: as λ → −∞, h_w ≈ ω^{−w+1}(1 − δ + δω) with δ ≈ e^{λ}, so
   β_w ≈ −2δ ≠ 0 (C4 [num]: β ≈ −6.69 × 10⁻⁴ at λ = −8 for w = 1, …, 6, against −2e^{−8} = −6.71 × 10⁻⁴).
@@ -152,7 +153,7 @@ n_I(1). As b → ∞ this marginal tends to the product of the tilted law p_v �
   β_w(0) := 0.
 
 **Theorem 3 (first-step floor) [paper].** Let d = 3, w ≥ 1 an integer, g_1 a nonconstant C² profile
-of period Λ, the torus side L_n = Λℓ_n a multiple of b_n, and A ∈ [1, A*] with 3(A* + w) ≤ q/2 − 1
+of period Λ, the torus side L_n = Λℓ_n a multiple of b_n, and each fixed A ∈ [1, A*] with 3(A* + w) ≤ q/2 − 1
 (so the first update stays inside the window). Put
 
   κ² = Λ^{−3} ∫_U β_w(frac(A g_1(x)))² dx,  U = {x : ∇g_1(x) ≠ 0}.
@@ -175,9 +176,13 @@ Then κ > 0, and along every sequence b_n, ℓ_n → ∞ with b_n/ℓ_n → 0 (i
    a_I = E D_I(1)/RMS(E D(1)), RMS D(1) ≥ ⟨a D(1)⟩ (Cauchy–Schwarz, ⟨a²⟩ = 1), E⟨a D(1)⟩ = RMS(E D(1)) and
    Var⟨a D(1)⟩ ≤ 25 C_D²/M³ with M³ = (Λℓ/b)³ → ∞. Chebyshev gives the claim. □
 
+For A_n varying in [1, A*], pass to a convergent subsequence A_n → A; β_w(frac(A_n g_1)) →
+β_w(frac(A g_1)) almost everywhere on U, so the bound holds with min_{[1,A*]} κ > 0.
+
 *Size.* For w = 1 and A g_1 sweeping many integers on U, κ ≈ (|U|/Λ³)^{1/2} × 0.0465, so the floor is
 about 0.02/A; at A near q/6 with q = 2^16 that is of order 10⁻⁶. The floor is positive for every
-w ≥ 1 and falls rapidly with w (C4). It is an absolute block error of order β, independent of b and ℓ;
+w ≥ 1; it is far smaller for w ≥ 2 than for w = 1 and smallest for 3 ∣ w (C4; not monotone: β_4
+exceeds β_3). It is an absolute block error of order β, independent of b and ℓ;
 it gives τ ≥ c/A because A is bounded at fixed q.
 
 **What carries it.** Theorem 3 is carried by H-TYP_w: the deviation bound is centred on the block value,
@@ -213,7 +218,12 @@ at s ≡ 0. Under μ_w its first-step mean residual is −(1/3)(P(S ≡ 1) + 2P(
 −0.36 for w = 1 at f = 1/8 to 3/4), and the proof of Theorem 3 with G′ in place of G gives τ ≥ c′/A with
 probability → 1. G′ does not give τ → 0 under μ_w. Green.
 
-Both controls are green; the verdict lines in §8 print over them.
+Both controls are green; the verdict lines in §8 print over them. Neither control discriminates the
+source of Theorem 3's floor: control (b) guards a positive against a measure that carries it, and
+control (a) concerns accumulation at the horizon. The source is located by a preparation-side
+countercontrol: under H-DITHER(m, uniform) with 3 ∣ m the first-step mean residual vanishes exactly by
+Hermite's identity (EL-PLAN §3, H-DITHER row), so the floor is absent when the first-step neighbour sums
+are uniform mod 3; it is a property of μ_w's tilt, not of R_q beyond one update.
 
 ### 6.2 What a positive result would need
 
@@ -231,7 +241,7 @@ time, the propagator selects the spectral density of r on the dispersion shell, 
 
 - *Conservation.* Summing Lemma 1 over sites, n_tot(t+1) − 2n_tot(t) + n_tot(t−1) = Σ_i r(S_i(t)): the
   only exact identity found constrains the k = 0 mode alone. RZ does not conserve the linear-wave energy
-  (UNIV-1 RESULT), and no local real conserved density was found for R_q at the windows tested
+  (UNIV-1 RESULT, `verification/programmes/oi-qm/reconstruction/univ-1-20261119/RESULT.md` item (b)), and no local real conserved density was found for R_q at the windows tested
   (EL-AUDIT F7). No mechanism forcing low-k cancellation is available.
 - *Mod-3 structure.* The residue of G(σ) depends on σ mod 9 (G(0) = 0, G(3) = 1), so y mod 3 does not
   evolve autonomously, and the residues of S are not governed by a closed mod-3 dynamics. Corollary (W)
@@ -256,8 +266,10 @@ not apply. The negative was pressure-tested in the same way:
    with larger A are not covered.
 
 **Gem classification (§A.31).** NEW: the preregistered H-TYP_w has a structural property not
-characterized before, namely the parity of the allowed set and the tilt it forces, which makes the
-first-step residual biased. Assumption-watch marker for H-DITHER-type laws on block readouts: check
+characterized before, namely the parity of the allowed set and the tilt it forces, which makes the first-step residual biased. In particular μ_w is not an H-DITHER law in EL-PLAN's
+sense (independent uniform residuals given the coarse record): the block-sum constraint tilts and couples
+the site deviations, so its placement in that family in plan §5 does not carry H-DITHER's one-step
+mean-linearity. Assumption-watch marker for H-DITHER-type laws on block readouts: check
 uniformity of the neighbour sum mod 3 at the first step before any trajectory question; at fixed q any
 O(1) absolute block error gives τ ≥ c/A ≥ 2c/q.
 
@@ -273,21 +285,24 @@ negative is a different readout; P7 concerns smooth data; PC, KA and NC controls
 
 ## 8. Verdict (plan §6, for R_q)
 
-- **(T) positive, for R_q: not established; refuted under H-TYP_w.** Theorem 3: for every w ≥ 1, every
-  A ∈ [1, A*] with 3(A* + w) ≤ q/2 − 1 and every nonconstant C² profile, τ(⌈ℓ√3⌉) ≥ κ/(2A) > 0 with
+- **(T) positive, for R_q: not established; refuted under H-TYP_w.** Theorem 3: for every w ≥ 1, each fixed A ∈ [1, A*] with 3(A* + w) ≤ q/2 − 1 and every nonconstant C² profile, τ(⌈ℓ√3⌉) ≥ κ/(2A) > 0 with
   μ_w-probability → 1 along every family with b/ℓ → 0. Hypotheses: H-WIN, H-READ (R-BLOCK), H-TYP_w;
   MS3 kept.
 - **(T) negative, for R_q, in the form §6 states: not established.** The proved lower bound is attained
   at t = 2, from a measure-borne first-step bias; a lower bound at T = ⌈ℓ√3⌉ from a component that does
   not cancel over time is not proved.
-- **Outcome under the rule: undecided, for R_q,** with named gap G1. The question (T) as posed is
-  answered in the negative by Theorem 3. The rule did not anticipate an obstruction at t = 2; whether
-  Theorem 3 counts as the negative branch is left to the review and the owner, and the rule is not
-  reinterpreted here.
+- **Outcome under the rule: undecided, for R_q,** with named gap G1. Theorem 3 settles the question (T) as posed: τ(⌈ℓ√3⌉) does not tend to 0 in
+  μ_w-probability. That is not the rule's negative branch. The branch's form (RMS ≥ cA at T = ⌈ℓ√3⌉
+  from a component of the block defects that does not cancel over time) and its consequence (a growing
+  alphabet is necessary at trajectory level) are not established: the proved bound is attained at t = 2
+  and is carried by the preparation law (§5). The outcome is undecided, for R_q, with gap G1; the owner
+  may decide whether the rule should be amended for future units.
 - **Owner criterion.** Not met in either direction: R_q is MS3-flagged, so no outcome here derives
   amplitude mixing without microscopic linearity. The contribution is on the necessary-condition side:
-  per-step block laws need q_n → ∞ for every rule (Q), and under H-TYP_w the trajectory law fails at
-  fixed q for R_q (Theorem 3).
+  per-step block laws need q_n → ∞ for every rule under block-sum readouts (Q), and under H-TYP_w the
+  trajectory law for R_q fails at fixed q already at t = 2, from a residue bias of the preparation law
+  (Theorem 3); this says nothing about R_q's dynamics beyond one update or about preparation laws with
+  mod-3-uniform first-step neighbour sums.
 
 **Named gaps.**
 - G1: whether, for a preparation law with mod-3-uniform first-step neighbour sums, the residual field
