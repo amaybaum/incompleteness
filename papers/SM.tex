@@ -2028,22 +2028,24 @@ exclusion, not a derivation of the Born rule.
 Whether the substratum and the observer interface supply the conditions
 is open for each of them: whether the record weights an observer
 registers are a power of the modulus of an amplitude (power readout);
-whether the interface carries a complex-linear map on amplitude columns
-indexed by outcomes (amplitude linearity); whether a counting law enters
-as the nonnegative column \(\mu^{1/p}\) with no phase (phase-free
-encoding); whether normalization is required for every law on a counting
-grid with \(N\ge4\), the threshold below which the forcing fails (grid
+whether the interface carries a complex-linear map
+\(A:\mathbb C^n\to\mathbb C^m\) acting on the amplitude column \(\psi\)
+(amplitude linearity); whether a counting law enters as the nonnegative
+column \(\mu^{1/p}\) with no phase (phase-free encoding); whether
+normalization is required for every law on a counting grid with
+\(N\ge4\), the threshold below which the forcing fails (grid
 normalization); and whether some map the interface admits mixes outcomes
 (non-monomial action).
 
-Amplitude linearity concerns a complex-linear map on amplitude columns
-indexed by outcomes. The linearity used in this section is of a
-different object: the observer-level lattice lift of the Lemma above and
-of Theorem 1 is a real, nearest-neighbour operator on field values over
-lattice sites, and A5 is linearity of the substratum update over
-\(\mathbb Z/q\mathbb Z\), a named conditional assumption. Neither is
-amplitude linearity; no result here derives either of them from it or it
-from either of them, and the results of §4 do not use it.
+Amplitude linearity concerns a complex-linear map
+\(A:\mathbb C^n\to\mathbb C^m\) acting on the amplitude column \(\psi\).
+The linearity used in this section is of a different object: the
+observer-level lattice lift of the Lemma above and of Theorem 1 is a
+real, nearest-neighbour operator on field values over lattice sites, and
+A5 is linearity of the substratum update over \(\mathbb Z/q\mathbb Z\),
+a named conditional assumption. Neither is amplitude linearity; no
+result here derives either of them from it or it from either of them,
+and the Lemma and Theorem 1 do not use it.
 
 \hypertarget{preparation-recording-and-readiness-in-the-wave-rule-model}{%
 \paragraph{4.1.2 Preparation, recording and readiness in the wave-rule
@@ -2070,10 +2072,10 @@ is prepared when its current values do not.
 
 Three statements hold for finite carriers. (i) For a finite holder
 \(V\), a finite target \(A\) and a set \(P_V\) of admissible holder
-states, some bijection of \(V\times A\) records a quantity \(q\) of the
+states, some bijection of \(V\times A\) records a quantity \(f\) of the
 target from \(P_V\times A\) if and only if
 \(\sum_c\lceil|P_V|\,m_c/|A|\rceil\le|V|\), where \(m_c\) is the number
-of target states with \(q=c\); the necessity holds for every fixed
+of target states with \(f=c\); the necessity holds for every fixed
 bijection at every time, while the sufficiency witness is an arbitrary
 bijection, not a local update. (ii) A reader starting in a fixed state
 can copy a nonempty holder without changing it if and only if
@@ -2083,16 +2085,18 @@ unchanged. (iii) For an additive update with the rest fixed, a region is
 prepared at \(t\) if and only if the region-to-region block of the
 \(t\)-step map vanishes, whatever the fixed rest. (Lean, research record
 \texttt{verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/}:
-\texttt{rec\_char}, \texttt{ready\_copy\_iff},
-\texttt{unready\_reader\_no\_record}, \texttt{lin\_prep}.)
+\texttt{rec\_char}, \texttt{rec\_char\_necessary},
+\texttt{ready\_copy\_iff}, \texttt{unready\_reader\_no\_record},
+\texttt{lin\_prep}.)
 
 At the displayed instance \(q=2\) the rule prepares nothing. With every
 site other than \(i\) at zero, the pair of site \(i\) equals its initial
 pair at even \(t\) and the initial pair with its two slots exchanged at
 odd \(t\), in every dimension and on every torus. Hence no nonempty
 region's current slice is prepared from any fixed rest at any time, and
-a single free site with the rest fixed holds no record of any
-nonconstant quantity of a disjoint target (Lean, research record
+a single free site \(\{i\}\), with every site outside \(\{i\}\) and the
+target fixed, holds no record of any nonconstant quantity of a disjoint
+target (Lean, research record
 \texttt{verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/}:
 \texttt{wave\_site\_return}, \texttt{wave\_noslice},
 \texttt{wave\_site\_free\_no\_record}). At that instance a ready site is
@@ -2148,17 +2152,18 @@ Where preparation occurs, the selected rule also writes records. On the
 ring with \(L\) even and \(q\) odd, with \(j\) the site antipodal to the
 holder site \(i\): at \(qL/2\) a region holds the initial pairs of its
 half-turn image with every site free, a transfer that is a destructive
-measurement; at \(qL/2+1\) the holder \(\{i\}\) and the rest of the ring
-both determine the initial current value of \(j\), with one environment
-value fixed, a copy that leaves the value in the environment; at every
-time from \(qL/2-s\) to \(qL/2+s\) with \(s<L/2\), \(L-1\) consecutive
-times, the holder determines the full initial pair of \(j\), with every
-other site fixed; and with four values fixed, the holder records a
-neighbour's value at \(t=1\), holds a fixed pair at \(qL/2\) and records
-another site's value at \(qL/2+1\). On the torus with \(q\mid 2d-1\) and
-\(L\ge5\), with every site other than \(i\) and a neighbour fixed, the
-holder \(\{i\}\) and the rest both determine the neighbour's full
-initial pair at \(t=3\) (Lean, research record
+measurement; for \(L\ge4\), at \(qL/2+1\) the holder \(\{i\}\) and the
+rest of the ring both determine the initial current value of \(j\), with
+one environment value fixed, a copy that leaves the value in the
+environment; at every time from \(qL/2-s\) to \(qL/2+s\) with \(s<L/2\),
+\(L-1\) consecutive times, the holder determines the full initial pair
+of \(j\), with every other site fixed; and for \(L\ge6\), with four
+values fixed, the holder records a neighbour's value at \(t=1\), holds a
+fixed pair at \(qL/2\) and records another site's value at \(qL/2+1\).
+On the torus with \(q\mid 2d-1\) and \(L\ge5\), with every site other
+than \(i\) and a neighbour fixed, the holder \(\{i\}\) and the rest both
+determine the neighbour's full initial pair at \(t=3\) (Lean, research
+record
 \texttt{verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/}:
 \texttt{ring\_half\_turn\_swap}, \texttt{ring\_copy\_cur},
 \texttt{ring\_copy\_cur\_only}, \texttt{ring\_window\_fwd},
@@ -2211,10 +2216,10 @@ time \(t\) and law \(p\) of the initial configuration on the backward
 cone \(B_t(R)\), the sites within graph distance \(t\) of \(R\), the
 departure of \(R\)'s law at \(t\) is at most the departure of \(p\).
 Hence, if \(R\) is ready at \(t\), the departure of \(p\) is at least
-\(|R|\log|Q|\). The bound is attained: for every configuration \(r\) of
-\(R\), the uniform law on the cone configurations that lead to \(r\) has
-departure exactly \(|R|\log|Q|\) and makes \(R\) ready at \(r\).} (Lean,
-research record
+\(|R|\log|Q|\). For a finite site set the bound is attained: for every
+configuration \(r\) of \(R\), the uniform law on the cone configurations
+that lead to \(r\) has departure exactly \(|R|\log|Q|\) and makes \(R\)
+ready at \(r\).} (Lean, research record
 \texttt{verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206/}:
 \texttt{cone\_budget}, \texttt{cone\_budget\_leap},
 \texttt{cone\_ready\_cost}, \texttt{cone\_budget\_tight}.)
@@ -5768,20 +5773,21 @@ eigenvalue shifts as the square of the amplitude.
 The specific \(1/d\) amplitude scaling (vs.~alternatives like
 \(1/(2d)\)) is fixed from the cubic-lattice Yukawa structure by the
 computation below, conditional on the substrate criterion of the
-following subsection. It is important to be precise about what is forced
-and what is open here, because the distinction bears directly on whether
-the cluster of predictions sharing this normalization (Wolfenstein
-\(A\), the Koide angle \(\theta_0\), \(\sin^2\theta_{13}\), and
-\(m_u/m_d\)) is structurally derived or empirically fitted. Three things
-are forced by symmetry and counting, and one is fixed by computation.
-\emph{Forced:} (a) that the relevant invariant is the quadratic Casimir
-\(C_2(T_1) = 2\) --- this is representation theory of the cubic group on
-its vector representation, not a choice; (b) that the eigenvalue shift
-scales as the square of the amplitude --- this is the standard
-order-counting of second-order perturbation theory, not a choice; (c)
-that the bandwidth normalization is a power of \(d\) --- this is
-dimensional, fixed by the lattice geometry. \emph{Fixed by computation:}
-whether the amplitude normalization is \(1/d\) (giving
+following subsection. It is important to be precise about what is
+forced, what is fixed by computation and what remains open (a possible
+loop-level cubic-breaking contribution, below) here, because the
+distinction bears directly on whether the cluster of predictions sharing
+this normalization (Wolfenstein \(A\), the Koide angle \(\theta_0\),
+\(\sin^2\theta_{13}\), and \(m_u/m_d\)) is structurally derived or
+empirically fitted. Three things are forced, and one is fixed by
+computation. \emph{Forced:} (a) that the relevant invariant is the
+quadratic Casimir \(C_2(T_1) = 2\) --- this is representation theory of
+the cubic group on its vector representation, not a choice; (b) that the
+eigenvalue shift scales as the square of the amplitude --- this is the
+standard order-counting of second-order perturbation theory, not a
+choice; (c) that the bandwidth normalization is a power of \(d\) ---
+this is dimensional, fixed by the lattice geometry. \emph{Fixed by
+computation:} whether the amplitude normalization is \(1/d\) (giving
 \(C_2/d^2 = 2/9\)) or an alternative such as \(1/(2d)\) (giving
 \(C_2/(4d^2) = 1/18\)). That element is a single discrete choice among a
 short enumerable list of geometrically admissible normalizations, not a
@@ -5794,10 +5800,10 @@ factor of four and is excluded by data. The empirical match at
 \(0.001\%\) does not \emph{select} the normalization from a fit; it
 \emph{confirms} a structural commitment that was constrained, before any
 fit, to a discrete choice the framework resolves on geometric grounds.
-The geometric ground for \(1/d\) over \(1/(2d)\) is an argument, not a
-proof from the Yukawa structure; the proof is the Layer 2(a)-tractable
-computation referenced in §7.3. One structural component of that closure
-can be stated now. The per-axis weight that controls the
+The geometric ground for \(1/d\) over \(1/(2d)\) is argued rather than
+proved from the Yukawa structure; closing this is the Layer
+2(a)-tractable computation referenced in §7.3. One structural component
+of that closure can be stated now. The per-axis weight that controls the
 taste-off-diagonal normalization --- the Brillouin-zone average
 \(w = \langle \sin^2 q_1 / \sum_k \sin^2 q_k \rangle\) that appears in
 the second-order self-energy --- evaluates to exactly \(1/d\), and does
@@ -9357,4 +9363,4 @@ Compact Family Cycle,'' arXiv:2605.10245 (2026).
 \textbf{07}, 104 (2017); arXiv:1705.01853.
 
 \end{document}
-% source-sha256: bb1491e65533b639a86ed68711bf9746dcab297ca7d304bcd94c12987e7ecdda
+% source-sha256: f448e96ca1c419203d85dc6cd1e2423ef9b3c2ac9278eca1925462344f537f61
