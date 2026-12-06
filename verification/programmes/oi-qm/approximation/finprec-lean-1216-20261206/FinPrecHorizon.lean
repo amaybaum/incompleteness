@@ -1,4 +1,6 @@
 import OIBridge.DiscreteCompletion
+import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
+import Mathlib.NumberTheory.DiophantineApproximation.Basic
 
 /-!
 # FINPREC-LEAN-1 (#1216): finite step-local realizations of a repeated quantum gate
@@ -721,6 +723,211 @@ theorem control_C1 :
 theorem irrational_hyp_inhabited : Irrational ((1 : ℝ) / Real.pi) := by
   simp [irrational_pi.inv]
 
+/-! ### T2c (amendment 1): carrier growth at `ε > 0` -/
+
+/-- **T2c-unb.** At every accuracy below `1/2`, a bounded carrier fails at some horizon,
+whatever its weights and response. -/
+theorem carrier_unbounded {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ} (hε : ε < 1 / 2)
+    (N : ℕ) : ∃ K : ℕ, ∀ (n : ℕ), n ≤ N → ∀ (g : Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+      ∃ k ≤ K, ε < |realizedLaw g μ ξ k - gateLaw θ k| := by
+  have hη : 0 < 1 / 2 - ε := by linarith
+  have hP : 0 < N.factorial := Nat.factorial_pos N
+  obtain ⟨j₁, h₁⟩ := benchmark_near hθ hP 0 0 hη
+  obtain ⟨j₂, h₂⟩ := benchmark_near hθ hP 0 Real.pi hη
+  rw [Real.cos_zero] at h₁
+  rw [Real.cos_pi] at h₂
+  refine ⟨N.factorial * max j₁ j₂, fun n hn g μ ξ => ?_⟩
+  obtain ⟨t, ht⟩ : orderOf g ∣ N.factorial := by
+    have h1 := orderOf_dvd_card (x := g)
+    rw [Fintype.card_perm, Fintype.card_fin] at h1
+    exact h1.trans (Nat.factorial_dvd_factorial hn)
+  have e : ∀ j, realizedLaw g μ ξ (0 + N.factorial * j) = realizedLaw g μ ξ 0 := by
+    intro j
+    rw [ht, mul_assoc]
+    exact realizedLaw_add_mul_orderOf g μ ξ 0 (t * j)
+  have b₁ := gateLaw_eq_half θ (0 + N.factorial * j₁)
+  have b₂ := gateLaw_eq_half θ (0 + N.factorial * j₂)
+  by_cases hc : realizedLaw g μ ξ 0 ≤ 1 / 2
+  · refine ⟨0 + N.factorial * j₁, ?_, ?_⟩
+    · rw [zero_add]; exact Nat.mul_le_mul_left _ (le_max_left _ _)
+    rw [e, b₁, abs_sub_comm]
+    have := (abs_lt.mp h₁).1
+    refine lt_of_lt_of_le ?_ (le_abs_self _)
+    linarith
+  · refine ⟨0 + N.factorial * j₂, ?_, ?_⟩
+    · rw [zero_add]; exact Nat.mul_le_mul_left _ (le_max_right _ _)
+    rw [e, b₂]
+    have := (abs_lt.mp h₂).2
+    refine lt_of_lt_of_le ?_ (le_abs_self _)
+    linarith
+
+/-- **T2c-ba.** For `θ/π` badly approximable with constant `c`, a cycle of at most
+`√(πK/(cε)) + 1` states tracks within `ε` to horizon `K`, with a valid law. -/
+theorem tracks_badly_approximable {θ c ε : ℝ} (hc : 0 < c)
+    (hba : ∀ (p : ℤ) (q : ℕ), 0 < q → c / (q : ℝ) ^ 2 ≤ |θ / Real.pi - p / q|)
+    (hε : 0 < ε) (K : ℕ) :
+    ∃ (n : ℕ) (g : Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+      (n : ℝ) ≤ Real.sqrt (Real.pi * K / (c * ε)) + 1 ∧
+      (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧ (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧
+      ∀ k ≤ K, |realizedLaw g μ ξ k - gateLaw θ k| ≤ ε := by
+  have hπ := Real.pi_pos
+  set S := Real.sqrt (Real.pi * K / (c * ε)) with hSdef
+  have hS0 : 0 ≤ S := Real.sqrt_nonneg _
+  set Q : ℕ := max 1 ⌈S⌉₊ with hQdef
+  have hQpos : 0 < Q := lt_of_lt_of_le one_pos (le_max_left _ _)
+  obtain ⟨j, k, hk0, hkQ, hjk⟩ := Real.exists_int_int_abs_mul_sub_le (θ / Real.pi) hQpos
+  set q := k.toNat with hqdef
+  have hqk : (q : ℤ) = k := Int.toNat_of_nonneg hk0.le
+  have hqpos : 0 < q := by omega
+  have hqR : (q : ℝ) = (k : ℝ) := by exact_mod_cast hqk
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hqpos
+  have hQR : (0 : ℝ) < (Q : ℝ) + 1 := by positivity
+  obtain ⟨g, μ, ξ, h1, h2, h3, h4⟩ := tracks_of_approx θ K q hqpos j
+  refine ⟨q, g, μ, ξ, ?_, h1, h2, h3, fun t ht => (h4 t ht).trans ?_⟩
+  · have hqQ : (q : ℝ) ≤ Q := by rw [hqR]; exact_mod_cast hkQ
+    have hQ : (Q : ℝ) ≤ S + 1 := by
+      rw [hQdef, Nat.cast_max, Nat.cast_one]
+      exact max_le (by linarith) (Nat.ceil_lt_add_one hS0).le
+    linarith
+  · set d := |θ / Real.pi - j / q| with hddef
+    have hd0 : 0 ≤ d := abs_nonneg _
+    have e1 : |θ - j * Real.pi / q| = Real.pi * d := by
+      rw [show θ - j * Real.pi / q = Real.pi * (θ / Real.pi - j / q) by
+        field_simp, abs_mul, abs_of_pos hπ]
+    have e2 : |(k : ℝ) * (θ / Real.pi) - j| = q * d := by
+      rw [← hqR, show (q : ℝ) * (θ / Real.pi) - j = q * (θ / Real.pi - j / q) by
+        field_simp, abs_mul, abs_of_pos hq']
+    have hd1 : q * d * ((Q : ℝ) + 1) ≤ 1 := by
+      rw [← e2]; rw [le_div_iff₀ hQR] at hjk; exact hjk
+    have hd2 : c ≤ (q : ℝ) ^ 2 * d := by
+      have := hba j q hqpos
+      rwa [div_le_iff₀ (by positivity), mul_comm] at this
+    have hSQ : S ≤ Q := by
+      rw [hQdef, Nat.cast_max]; exact le_max_of_le_right (Nat.le_ceil S)
+    have hS2 : Real.pi * K / (c * ε) ≤ ((Q : ℝ) + 1) ^ 2 := by
+      rw [← Real.sq_sqrt (by positivity : 0 ≤ Real.pi * K / (c * ε)), ← hSdef]
+      nlinarith
+    have hS3 : Real.pi * K ≤ c * ε * ((Q : ℝ) + 1) ^ 2 := by
+      rw [div_le_iff₀ (by positivity)] at hS2; linarith
+    have hx0 : 0 ≤ q * d * ((Q : ℝ) + 1) := by positivity
+    have hsq : (q * d * ((Q : ℝ) + 1)) ^ 2 ≤ 1 := pow_le_one₀ hx0 hd1
+    have key : c * ((Q : ℝ) + 1) ^ 2 * d ≤ 1 := by
+      calc c * ((Q : ℝ) + 1) ^ 2 * d ≤ (q : ℝ) ^ 2 * d * ((Q : ℝ) + 1) ^ 2 * d := by
+            apply mul_le_mul_of_nonneg_right _ hd0
+            exact mul_le_mul_of_nonneg_right hd2 (by positivity)
+        _ = (q * d * ((Q : ℝ) + 1)) ^ 2 := by ring
+        _ ≤ 1 := hsq
+    rw [e1]
+    calc (K : ℝ) * (Real.pi * d) = (Real.pi * K) * d := by ring
+      _ ≤ (c * ε * ((Q : ℝ) + 1) ^ 2) * d := mul_le_mul_of_nonneg_right hS3 hd0
+      _ = ε * (c * ((Q : ℝ) + 1) ^ 2 * d) := by ring
+      _ ≤ ε * 1 := mul_le_mul_of_nonneg_left key hε.le
+      _ = ε := mul_one ε
+
+/-- **T2c-liou.** For `θ/π` a Liouville number, at every accuracy and every power `s > 0`,
+arbitrarily late horizons `K` are tracked by at most `K ^ s` states, with a valid law. -/
+theorem tracks_liouville {θ : ℝ} (hθ : Liouville (θ / Real.pi)) {ε s : ℝ} (hε : 0 < ε)
+    (hs : 0 < s) (M : ℕ) :
+    ∃ K : ℕ, M ≤ K ∧ ∃ (n : ℕ) (g : Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+      (n : ℝ) ≤ (K : ℝ) ^ s ∧
+      (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧ (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧
+      ∀ k ≤ K, |realizedLaw g μ ξ k - gateLaw θ k| ≤ ε := by
+  have hπ := Real.pi_pos
+  set r : ℕ := ⌈1 / s⌉₊ with hrdef
+  obtain ⟨L, hL⟩ := pow_unbounded_of_one_lt (Real.pi / ε * (M + 2)) (by norm_num : (1 : ℝ) < 2)
+  obtain ⟨a, b, hb, -, hab⟩ := hθ (r + L)
+  have hbR : (2 : ℝ) ≤ b := by exact_mod_cast hb
+  have hb1 : (1 : ℝ) ≤ b := by linarith
+  set x : ℝ := ε * (b : ℝ) ^ (r + L) / Real.pi with hxdef
+  set K : ℕ := ⌊x⌋₊ with hKdef
+  have hbr1 : (1 : ℝ) ≤ (b : ℝ) ^ r := one_le_pow₀ hb1
+  have hbL : (2 : ℝ) ^ L ≤ (b : ℝ) ^ L := pow_le_pow_left₀ (by norm_num) hbR L
+  have hx : (M + 2 : ℝ) * (b : ℝ) ^ r ≤ x := by
+    have h1 : Real.pi / ε * (M + 2) < (b : ℝ) ^ L := lt_of_lt_of_le hL hbL
+    have h2 : (M + 2 : ℝ) < ε * (b : ℝ) ^ L / Real.pi := by
+      rw [lt_div_iff₀ hπ]; rw [div_mul_eq_mul_div, div_lt_iff₀ hε] at h1; linarith
+    rw [hxdef, pow_add]
+    have : ε * ((b : ℝ) ^ r * (b : ℝ) ^ L) / Real.pi = (b : ℝ) ^ r * (ε * (b : ℝ) ^ L / Real.pi) := by
+      ring
+    rw [this]
+    nlinarith
+  have hx0 : 0 ≤ x := by positivity
+  have hKlow : x - 1 < K := by have := Nat.lt_floor_add_one x; linarith
+  have hKup : (K : ℝ) ≤ x := Nat.floor_le hx0
+  have hMK : M ≤ K := by
+    apply Nat.le_floor
+    have : (M : ℝ) + 2 ≤ (M + 2 : ℝ) * (b : ℝ) ^ r := by nlinarith
+    linarith
+  have hbrK : (b : ℝ) ^ r ≤ K := by nlinarith
+  set n := b.toNat with hndef
+  have hnb : (n : ℤ) = b := Int.toNat_of_nonneg (by omega)
+  have hnR : (n : ℝ) = (b : ℝ) := by exact_mod_cast hnb
+  have hnpos : 0 < n := by omega
+  obtain ⟨g, μ, ξ, h1, h2, h3, h4⟩ := tracks_of_approx θ K n hnpos a
+  refine ⟨K, hMK, n, g, μ, ξ, ?_, h1, h2, h3, fun t ht => (h4 t ht).trans ?_⟩
+  · have hrs : 1 ≤ (r : ℝ) * s := by
+      have := Nat.le_ceil (1 / s)
+      rw [← hrdef] at this
+      rw [div_le_iff₀ hs] at this; linarith
+    calc (n : ℝ) = (b : ℝ) ^ (1 : ℝ) := by rw [hnR, Real.rpow_one]
+      _ ≤ (b : ℝ) ^ ((r : ℝ) * s) := Real.rpow_le_rpow_of_exponent_le hb1 hrs
+      _ = ((b : ℝ) ^ r) ^ s := by rw [Real.rpow_mul (by linarith), Real.rpow_natCast]
+      _ ≤ (K : ℝ) ^ s := Real.rpow_le_rpow (by positivity) hbrK hs.le
+  · have e1 : |θ - a * Real.pi / n| = Real.pi * |θ / Real.pi - a / b| := by
+      rw [hnR, show θ - a * Real.pi / b = Real.pi * (θ / Real.pi - a / b) by
+        field_simp, abs_mul, abs_of_pos hπ]
+    rw [e1]
+    have hbm : (0 : ℝ) < (b : ℝ) ^ (r + L) := by positivity
+    have hab' : |θ / Real.pi - a / b| ≤ 1 / (b : ℝ) ^ (r + L) := hab.le
+    calc (K : ℝ) * (Real.pi * |θ / Real.pi - a / b|)
+        ≤ (K : ℝ) * (Real.pi * (1 / (b : ℝ) ^ (r + L))) := by gcongr
+      _ ≤ x * (Real.pi * (1 / (b : ℝ) ^ (r + L))) := by gcongr
+      _ = ε := by rw [hxdef]; field_simp
+
+/-- **C9.** `θ = π√2` satisfies T2c-ba's hypothesis with `c = 1/4`. -/
+theorem sqrt_two_badly_approximable :
+    ∀ (p : ℤ) (q : ℕ), 0 < q →
+      (1 / 4 : ℝ) / (q : ℝ) ^ 2 ≤ |Real.pi * Real.sqrt 2 / Real.pi - p / q| := by
+  intro p q hq
+  rw [mul_div_cancel_left₀ _ Real.pi_ne_zero]
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq
+  have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hs0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  set u := Real.sqrt 2 - p / q with hu
+  have hid : u * (2 * Real.sqrt 2 - u) * (q : ℝ) ^ 2 = 2 * (q : ℝ) ^ 2 - (p : ℝ) ^ 2 := by
+    rw [hu]; field_simp; linear_combination (q : ℝ) ^ 2 * hs
+  have hne : (2 * (q : ℤ) ^ 2 - p ^ 2) ≠ 0 := by
+    intro h
+    apply irrational_sqrt_two
+    refine ⟨(|p| : ℚ) / q, ?_⟩
+    have hpq : (p : ℝ) ^ 2 = 2 * (q : ℝ) ^ 2 := by
+      have : ((2 * (q : ℤ) ^ 2 - p ^ 2 : ℤ) : ℝ) = 0 := by exact_mod_cast h
+      push_cast at this; linarith
+    push_cast
+    rw [eq_comm, Real.sqrt_eq_iff_mul_self_eq (by norm_num) (by positivity)]
+    field_simp
+    rw [sq_abs]; linarith
+  have hint : (1 : ℝ) ≤ |2 * (q : ℝ) ^ 2 - (p : ℝ) ^ 2| := by
+    have := Int.one_le_abs hne
+    exact_mod_cast this
+  rw [← hid, abs_mul, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < (q : ℝ) ^ 2)] at hint
+  have hqq : (1 : ℝ) ≤ (q : ℝ) ^ 2 := one_le_pow₀ hq1
+  rw [div_le_iff₀ (by positivity)]
+  by_cases hu1 : 1 ≤ |u|
+  · nlinarith
+  · push Not at hu1
+    have hs15 : Real.sqrt 2 < 3 / 2 := by nlinarith
+    have h4 : |2 * Real.sqrt 2 - u| ≤ 4 := by
+      rw [abs_le]; constructor <;> nlinarith [abs_lt.mp hu1, abs_nonneg u, le_abs_self u, neg_abs_le u]
+    have h5 : |u| * |2 * Real.sqrt 2 - u| * (q : ℝ) ^ 2 ≤ |u| * 4 * (q : ℝ) ^ 2 := by gcongr
+    linarith
+
+/-- **C10.** `θ = π · liouvilleNumber 2` satisfies T2c-liou's hypothesis. -/
+theorem liouville_inhabited : Liouville (Real.pi * liouvilleNumber 2 / Real.pi) := by
+  rw [mul_div_cancel_left₀ _ Real.pi_ne_zero]
+  exact liouville_liouvilleNumber (le_refl 2)
+
 #print axioms gateLaw_eq
 #print axioms horizon_gap
 #print axioms coin_le_half
@@ -735,5 +942,10 @@ theorem irrational_hyp_inhabited : Irrational ((1 : ℝ) / Real.pi) := by
 #print axioms compiled_tracks
 #print axioms control_C1
 #print axioms irrational_hyp_inhabited
+#print axioms carrier_unbounded
+#print axioms tracks_badly_approximable
+#print axioms tracks_liouville
+#print axioms sqrt_two_badly_approximable
+#print axioms liouville_inhabited
 
 end OIBridge.FinPrecHorizon
