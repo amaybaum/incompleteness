@@ -48,6 +48,7 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-4 native, weaker notions: criterion | `lin_prep_proj`, `curR`, `lin_prep_proj_native`, `lin_prep_proj_wave` | PROVED |
 | OF-4 native, the `t = 1` reason and the slot identity | `lin_prep_native_one`, `leap_prev_succ` | PROVED |
 | OF-4 native, kernel instances of the weaker-notion scan | `wave_noslice_site_L3` (auxiliaries `siteBoth`, `siteBoth_period`, `siteBoth_ne`), `wave_func_prep_L4` | PROVED |
+| Native recording into a free holder (section 10) | signatures registered, not built; scan not run | OPEN |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -859,7 +860,127 @@ symmetric), together with locality; it is a candidate only: a map preserving suc
 move a region's content entirely into a large enough rest, so the form alone does not force the
 grid result.
 
-## 10. Next
+## 10. Native recording into a free holder: registered signatures and decision rule
+
+The question: can the update of `waveRule d L 2 1` record a function `f` of a target region's
+initial state into a holder region `H` whose own initial state is free, with every other site
+ready (fixed at `e`)? It decides whether the native update needs readiness at the holder itself
+or can take it from the environment. REC-CHAR-E allows either by counting
+(`control_env_only_prepared_bit`); this asks which the native update realizes. The statements are
+theorems about the kernel definitions; reading `waveRule` and `ruleDynamics` as the substratum's
+update is conditional on ledger items (xiii), (viii) and (x). They are registered before any
+proof attempt and type-check with `sorry` against the kernel file; none is built, and the scan
+below has not been run.
+
+```lean
+section FreeHolder
+
+variable {V A E : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E]
+
+theorem lin_rec_free_holder {R : Type*} (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (e : E)
+    (f : A → R) :
+    (∃ dec : V → R, ∀ v a, dec ((⇑φ)^[t] (v, (a, e))).1 = f a) ↔
+      ∀ a a', linM φ t (a - a') ∈ (linB φ t).range → f a = f a'
+
+end FreeHolder
+
+section FreeHolderNative
+
+open OIBridge.SecondOrderCircuit (leap)
+open OIBridge.SubstratumInterfaceAudit (waveRule)
+
+variable {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+
+theorem lin_rec_free_holder_native {R : Type*} (F : (ι → Q) →+ (ι → Q)) (H T : Finset ι)
+    (hHT : Disjoint H T) (t : ℕ) (e : ι → Q × Q) (f : (T → Q × Q) → R) :
+    (∃ dec : (H → Q × Q) → R, ∀ x : ι → Q × Q, (∀ i, i ∉ H → i ∉ T → x i = e i) →
+        dec (fun i : H => (leap ⇑F)^[t] x i) = f (fun i : T => x i)) ↔
+      ∀ a a' : T → Q × Q,
+        linM (splitDyn F H T hHT) t (a - a') ∈ (linB (splitDyn F H T hHT) t).range →
+          f a = f a'
+
+theorem lin_rec_free_holder_wave {R : Type*} (d L : ℕ) [NeZero L] (H T : Finset (Fin d → ZMod L))
+    (hHT : Disjoint H T) (t : ℕ) (e : (Fin d → ZMod L) → ZMod 2 × ZMod 2)
+    (f : (T → ZMod 2 × ZMod 2) → R) :
+    (∃ dec : (H → ZMod 2 × ZMod 2) → R, ∀ x : (Fin d → ZMod L) → ZMod 2 × ZMod 2,
+        (∀ i, i ∉ H → i ∉ T → x i = e i) →
+        dec (fun i : H =>
+          (⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ)^[t] x i) =
+          f (fun i : T => x i)) ↔
+      ∀ a a' : T → ZMod 2 × ZMod 2,
+        linM (splitDyn (waveHom d L 2 1) H T hHT) t (a - a') ∈
+          (linB (splitDyn (waveHom d L 2 1) H T hHT) t).range → f a = f a'
+
+end FreeHolderNative
+
+section FreeHolderControls
+
+def freeAdd : AddMonoid.End (ZMod 2 × (ZMod 2 × ZMod 2)) where
+  toFun s := (s.1 + s.2.1, s.2)
+  map_zero' := rfl
+  map_add' _ _ := Prod.ext (add_add_add_comm _ _ _ _) rfl
+
+theorem control_free_swap (e : ZMod 2) :
+    ∃ dec : ZMod 2 → ZMod 2, ∀ v a, dec ((⇑prepSwap)^[1] (v, (a, e))).1 = a
+
+theorem control_free_otp (e : ZMod 2) (f : ZMod 2 → Bool) (hf : f 0 ≠ f 1) :
+    ¬ ∃ dec : ZMod 2 → Bool, ∀ v a, dec ((⇑freeAdd)^[1] (v, (a, e))).1 = f a
+
+end FreeHolderControls
+```
+
+**What each statement is.**
+- `lin_rec_free_holder`: from a free holder state and a fixed environment `e`, the holder's state
+  at `t` records `f` of the target iff `f` is constant on the cosets of
+  `{a | M_t a ∈ range B_t}`, with `B_t = linB` the holder's own block. It is `lin_rec` with
+  `N := linB φ t` and `c := linN φ t e`, by the decomposition of `lin_region`. The criterion does
+  not depend on `e`.
+- `lin_rec_free_holder_native`, `lin_rec_free_holder_wave`: the same on `leap ⇑F` and on
+  `waveRule`, through `splitDyn` with holder `H`, target `T` and the rest as environment.
+- `control_free_swap` (positive): the swap `prepSwap` records the target into a free holder in one
+  step, checked from the definition.
+- `control_free_otp` (negative): `freeAdd`, which adds the target into the holder, records no
+  nonconstant function of the target into a free holder (the one-time pad), checked from the
+  definition.
+
+**Hypotheses.** As `lin_rec_native` and `lin_prep_wave`: additivity (proved for `waveRule`,
+`waveHom`); H-prod; H-prep at the environment only, the holder and the target free; no bijectivity
+and no finiteness in the general and native statements; the finite torus in the `waveRule`
+instance. The ledger notes under the OF-4 hypotheses table apply.
+
+**Decision rule (committed before the scan).**
+- Object. For holder `H` and disjoint target `T`, `B_t` is the `H`-to-`H` block and `M_t` the
+  `T`-to-`H` block of `M^t`, the one-step map on `GF(2)^(2n)` as in section 9. By
+  `lin_rec_free_holder` the recordable part of the target into a free holder at `t` has dimension
+  `free(t) = rank [B_t | M_t] − rank B_t`; into a ready holder (holder fixed, environment fixed) it
+  has dimension `ready(t) = rank M_t` (by `lin_rec_dynamics` with the environment fixed, which is
+  `lin_rec` with `N = 0`).
+- Grid. The tori of section 9: `d = 1`, `L = 3..16`; `d = 2`, `L = 3..6`. Cases: for `d = 1`,
+  `H = {0..h−1}` with `h ∈ {1, 2, 3}` and `T = {j..j+k−1}` with `k ∈ {1, 2}`, `h ≤ j`,
+  `j + k − 1 ≤ L − 1`; for `d = 2`, `H ∈ {{(0,0)}, {(0,0), (1,0)}}` and
+  `T ∈ {{(2,0)}, {(1,1)}, {(0,2)}}`, coordinates mod `L`, with `H` and `T` disjoint. Cases whose
+  environment is empty are kept and flagged. Times: `t = 1..ord(M)`, cap 200000, as in section 9;
+  `free(t)` and `ready(t)` have period `ord(M)`, so one period is exhaustive.
+- Outcome per case: FREE YES (some `t` has `free(t) > 0`; the times and the largest `free(t)`
+  reported) or FREE NO; READY YES or NO likewise; UNDECIDED if the cap is hit.
+- Verdict, over the grid only: "the native update records into a free holder" iff some case is
+  FREE YES; "it never does on the grid" iff every case is FREE NO; otherwise the UNDECIDED cases
+  are named. The number of cases with READY YES and FREE NO (readiness needed at the holder on
+  that case) is reported. No verdict beyond the grid, and no family added after the results.
+- Controls, each required, or every verdict is void:
+  - P1 (positive, must fire): the swap of `GF(2)^3`, holder `x₀`, target `x₁`, environment `x₂`,
+    `(x₀, x₁, x₂) ↦ (x₁, x₀, x₂)`: `free(1) = 1`.
+  - N1 (negative): `(x₀, x₁, x₂) ↦ (x₀ + x₁, x₁, x₂)`: `free(1) = 0` and `ready(1) = 1`.
+  - N2 (negative, locality): `F = 0` gives FREE NO and READY NO on every case.
+  - B1 (brute force): for `d = 1`, `L = 3..6`, every case and `t ≤ min(2 ord(M), 64)`, with the
+    environment at 0 and at one seeded random state: the number of distinct sets of holder states
+    at `t` over the target's initial states (holder free) equals `2^free(t)`, and the number of
+    distinct holder states over the target's initial states (holder at 0) equals `2^ready(t)`.
+- Free recording implies ready recording (`M_t a ∉ range B_t` implies `M_t a ≠ 0`); this is an
+  identity, reported but not a control.
+- The `waveRule` reading of any verdict is conditional on ledger items (xiii), (viii) and (x).
+
+## 11. Next
 
 OF-4's additive criterion is kernel-checked on the native update (`lin_prep`, `lin_prep_native`,
 `lin_prep_wave`, section 9); the grid scans show that the update never resets a region's current
@@ -870,8 +991,9 @@ structural route in hand. The next native question (assessment, from the OF-3/OF
 can `waveRule` record a target function into a holder whose own initial state is free, with the
 environment ready? It decides whether the native update needs readiness at the holder itself, and
 its criterion is `lin_rec` with the holder's own block as an input beside the environment.
+It is registered in section 10.
 
-## 11. Provenance
+## 12. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
   superseded as evidence for REC-CHAR and REC-CHAR-E by the kernel proofs. They remain provenance
