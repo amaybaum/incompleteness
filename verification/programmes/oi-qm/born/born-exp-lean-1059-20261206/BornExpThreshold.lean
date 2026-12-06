@@ -1,0 +1,919 @@
+/-
+Finite-input exponent threshold for linear readouts (#1059).
+
+Setting: a linear map acting on phase-free encoded counting laws `mu ^ (1 / p)`, with
+`N * mu` integral, and the power readout `sum_x |(A psi)_x| ^ p`. Every theorem here is a
+conditional mathematical statement within this finite model. Its hypotheses H0 (power
+readout), H1 (a linear map acts), H2 (phase-free encoding) and H3 (normalization on the
+counting inputs) appear as the admissibility hypothesis `h`, and none of them, nor P6 (some
+acting map is non-monomial), is adopted as a physical premise. Excluding non-monomial maps at
+an exponent is not a derivation of the Born rule or of `p = 2`.
+
+Contents.
+* T1, known mathematics (a finite-input form of the even-exponent argument of Aaronson,
+  quant-ph/0401062, section 2): `disjoint_of_admissible_face`, `disjointCols_of_admissible`.
+  At `p = 2r`, `r >= 2`, `N >= 2r`, admissible columns have disjoint supports.
+* T2 (i): `exists_nondisjoint_admissible_N2`, `exists_nondisjoint_admissible_N3`, a real
+  non-disjoint witness family at `N = 2, 3` for every `r >= 2`.
+* T2 (ii): `disjoint_of_admissible_face_p6_N4`, `disjoint_of_admissible_face_p6_N5`. At
+  `p = 6` disjointness is forced already at `N = 4`, so the bound `N >= 2r` of T1 is not sharp
+  at `r = 3`.
+* Controls: `face_norm_left`, `face_norm_right` (K-face), `identity_admissible`,
+  `permPhase_face_admissible` (K-mono), `hadamard_face_admissible` (K-quad, `p = 2`),
+  `stochastic_admissible_p1`, `half_admissible_p1_N4` (K-lin, `p = 1`), `not_forced_p4_N3`
+  (K-thresh).
+-/
+import Mathlib
+import OIBridge.C5Discovery
+
+open Polynomial
+
+namespace OIBorn.ExpThreshold
+
+/-- The quadratic `c0 + c1 X + c2 X²`. -/
+noncomputable def quad (c0 c1 c2 : ℝ) : ℝ[X] := C c0 + C c1 * X + C c2 * X ^ 2
+
+lemma quad_coeff0 (c0 c1 c2 : ℝ) : (quad c0 c1 c2).coeff 0 = c0 := by
+  simp [quad, coeff_X_pow]
+lemma quad_coeff1 (c0 c1 c2 : ℝ) : (quad c0 c1 c2).coeff 1 = c1 := by
+  simp [quad, coeff_X_pow, coeff_C]
+lemma quad_coeff2 (c0 c1 c2 : ℝ) : (quad c0 c1 c2).coeff 2 = c2 := by
+  simp [quad, coeff_X_pow]
+
+lemma coeff_mul_zero' (p q : ℝ[X]) : (p * q).coeff 0 = p.coeff 0 * q.coeff 0 := by
+  simp [coeff_mul]
+lemma coeff_mul_one' (p q : ℝ[X]) :
+    (p * q).coeff 1 = p.coeff 0 * q.coeff 1 + p.coeff 1 * q.coeff 0 := by
+  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => p.coeff i * q.coeff j)]
+  simp [Finset.sum_range_succ]
+lemma coeff_mul_two' (p q : ℝ[X]) :
+    (p * q).coeff 2 = p.coeff 0 * q.coeff 2 + p.coeff 1 * q.coeff 1 + p.coeff 2 * q.coeff 0 := by
+  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => p.coeff i * q.coeff j)]
+  simp [Finset.sum_range_succ]
+
+lemma quad_pow_coeffs (c0 c1 c2 : ℝ) (n : ℕ) :
+    ((quad c0 c1 c2) ^ n).coeff 0 = c0 ^ n ∧
+    ((quad c0 c1 c2) ^ (n + 1)).coeff 1 = (n + 1) * c0 ^ n * c1 ∧
+    2 * ((quad c0 c1 c2) ^ (n + 2)).coeff 2
+      = 2 * (n + 2) * c0 ^ (n + 1) * c2 + (n + 2) * (n + 1) * c0 ^ n * c1 ^ 2 := by
+  induction n with
+  | zero =>
+    refine ⟨by simp, by simp [quad_coeff1], ?_⟩
+    rw [pow_two, coeff_mul_two', quad_coeff0, quad_coeff1, quad_coeff2]; ring
+  | succ n ih =>
+    obtain ⟨h0, h1, h2⟩ := ih
+    have e0 : ((quad c0 c1 c2) ^ (n + 1)).coeff 0 = c0 ^ (n + 1) := by
+      rw [pow_succ, coeff_mul_zero', h0, quad_coeff0, pow_succ]
+    have e1 : ((quad c0 c1 c2) ^ (n + 2)).coeff 1 = (n + 2) * c0 ^ (n + 1) * c1 := by
+      rw [pow_succ (quad c0 c1 c2) (n + 1), coeff_mul_one', e0, h1, quad_coeff0, quad_coeff1]
+      ring
+    refine ⟨e0, ?_, ?_⟩
+    · push_cast; rw [e1]; ring
+    · rw [pow_succ (quad c0 c1 c2) (n + 2), coeff_mul_two', e1, quad_coeff0, quad_coeff1,
+        quad_coeff2]
+      have e2 : ((quad c0 c1 c2) ^ (n + 2)).coeff 0 = c0 ^ (n + 2) := by
+        rw [pow_succ, coeff_mul_zero', e0, quad_coeff0]; ring
+      rw [e2]; push_cast
+      linear_combination c0 * h2
+
+noncomputable def encW (r N k : ℕ) : ℝ := ((k : ℝ) / N) ^ ((1 : ℝ) / (2 * r))
+
+lemma encW_nonneg (r N k : ℕ) : 0 ≤ encW r N k := by
+  unfold encW; positivity
+
+lemma encW_pow (r N k : ℕ) (hr : r ≠ 0) : encW r N k ^ (2 * r) = (k : ℝ) / N := by
+  unfold encW
+  have h : (1 : ℝ) / (2 * r) = (((2 * r : ℕ) : ℝ))⁻¹ := by push_cast; ring
+  rw [h, Real.rpow_inv_natCast_pow (by positivity) (by omega)]
+
+lemma encW_pos (r N k : ℕ) (hr : r ≠ 0) (hk : 0 < k) (hN : 0 < N) : 0 < encW r N k := by
+  rcases (encW_nonneg r N k).lt_or_eq with h | h
+  · exact h
+  · have := encW_pow r N k hr
+    rw [← h, zero_pow (by omega)] at this
+    have : (0 : ℝ) < (k : ℝ) / N := by positivity
+    linarith
+
+lemma encW_zero (r N : ℕ) (hr : r ≠ 0) : encW r N 0 = 0 := by
+  unfold encW
+  rw [Nat.cast_zero, zero_div, Real.zero_rpow]
+  have : (0 : ℝ) < 2 * r := by have : (1 : ℝ) ≤ r := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hr
+                               linarith
+  positivity
+
+lemma encW_self (r N : ℕ) (hN : N ≠ 0) : encW r N N = 1 := by
+  unfold encW
+  rw [div_self (by exact_mod_cast hN), Real.one_rpow]
+
+/-- K-face: the `k = N` input is the normalization of the first column. -/
+lemma face_norm_left {m : ℕ} (r N : ℕ) (hr : r ≠ 0) (hN : N ≠ 0) (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) :
+    ∑ i, ‖a i‖ ^ (2 * r) = 1 := by
+  have h1 := h N le_rfl
+  rw [Nat.sub_self, encW_self r N hN, encW_zero r N hr] at h1
+  simpa using h1
+
+/-- K-face: the `k = 0` input is the normalization of the second column. -/
+lemma face_norm_right {m : ℕ} (r N : ℕ) (hr : r ≠ 0) (hN : N ≠ 0) (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) :
+    ∑ i, ‖b i‖ ^ (2 * r) = 1 := by
+  have h1 := h 0 (Nat.zero_le _)
+  rw [Nat.sub_zero, encW_self r N hN, encW_zero r N hr] at h1
+  simpa using h1
+
+
+lemma norm_sq_comb (s t : ℝ) (a b : ℂ) :
+    ‖(s : ℂ) * a + (t : ℂ) * b‖ ^ 2
+      = s ^ 2 * ‖a‖ ^ 2 + 2 * s * t * (a * (starRingEnd ℂ) b).re + t ^ 2 * ‖b‖ ^ 2 := by
+  rw [Complex.sq_norm, Complex.normSq_add, Complex.sq_norm, Complex.sq_norm,
+    Complex.normSq_mul, Complex.normSq_mul, Complex.normSq_ofReal, Complex.normSq_ofReal]
+  simp only [map_mul, Complex.conj_ofReal]
+  have : ((s : ℂ) * a * ((t : ℂ) * (starRingEnd ℂ) b)).re
+      = s * t * (a * (starRingEnd ℂ) b).re := by
+    rw [show (s : ℂ) * a * ((t : ℂ) * (starRingEnd ℂ) b)
+        = ((s * t : ℝ) : ℂ) * (a * (starRingEnd ℂ) b) by push_cast; ring, Complex.re_ofReal_mul]
+  rw [this]; ring
+
+lemma natDegree_quad_le (c0 c1 c2 : ℝ) : (quad c0 c1 c2).natDegree ≤ 2 := by
+  unfold quad; compute_degree!
+
+lemma quad_eval (c0 c1 c2 x : ℝ) : (quad c0 c1 c2).eval x = c0 + c1 * x + c2 * x ^ 2 := by
+  simp [quad]
+
+/-- T1, face form. -/
+theorem disjoint_of_admissible_face {m : ℕ} (r N : ℕ) (hr : 2 ≤ r) (hN : 2 * r ≤ N)
+    (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  have hr0 : r ≠ 0 := by omega
+  have hNpos : 0 < N := by omega
+  have hNR : (0 : ℝ) < N := by exact_mod_cast hNpos
+  set α : Fin m → ℝ := fun i => ‖a i‖ ^ 2
+  set β : Fin m → ℝ := fun i => (a i * (starRingEnd ℂ) (b i)).re
+  set γ : Fin m → ℝ := fun i => ‖b i‖ ^ 2
+  set P : ℝ[X] := (∑ i, (quad (γ i) (2 * β i) (α i)) ^ r) - X ^ (2 * r) - 1 with hP
+  -- the k = N input: column normalization of a
+  have hNorm : ∑ i, α i ^ r = 1 := by
+    simpa [α, pow_mul] using face_norm_left r N hr0 hNpos.ne' a b h
+  -- degree bound
+  have hdeg : P.natDegree ≤ 2 * r - 1 := by
+    rw [natDegree_le_iff_coeff_eq_zero]
+    intro M hM
+    have hq : ∀ i, ((quad (γ i) (2 * β i) (α i)) ^ r).natDegree ≤ 2 * r := fun i =>
+      (natDegree_pow_le).trans (by
+        have := natDegree_quad_le (γ i) (2 * β i) (α i); nlinarith)
+    rcases (show M = 2 * r ∨ 2 * r < M by omega) with hM' | hM'
+    · subst hM'
+      have hc : ∀ i, ((quad (γ i) (2 * β i) (α i)) ^ r).coeff (2 * r) = α i ^ r := by
+        intro i
+        rw [show 2 * r = r * 2 by ring, coeff_pow_of_natDegree_le (natDegree_quad_le _ _ _),
+          quad_coeff2]
+      simp only [hP, coeff_sub, finsetSum_coeff, hc, coeff_X_pow, if_true, coeff_one]
+      rw [hNorm]; simp; omega
+    · have hc : ∀ i, ((quad (γ i) (2 * β i) (α i)) ^ r).coeff M = 0 := fun i =>
+        coeff_eq_zero_of_natDegree_lt ((hq i).trans_lt hM')
+      simp only [hP, coeff_sub, finsetSum_coeff, hc, coeff_X_pow, coeff_one]
+      rw [if_neg (by omega), if_neg (by omega)]; simp
+  -- roots
+  let x : Fin N → ℝ := fun k => encW r N k / encW r N (N - k)
+  have htpos : ∀ k : Fin N, 0 < encW r N (N - k) := fun k =>
+    encW_pos r N _ hr0 (by omega) hNpos
+  have hxpow : ∀ k : Fin N, x k ^ (2 * r) = (k : ℝ) / ((N - k : ℕ) : ℝ) := by
+    intro k
+    simp only [x, div_pow, encW_pow r N _ hr0]
+    have : (0 : ℝ) < ((N - k : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - k by omega)
+    field_simp
+  have hinj : Function.Injective x := by
+    intro j k hjk
+    have h1 := hxpow j
+    rw [hjk, hxpow k] at h1
+    have hj : (0 : ℝ) < ((N - j : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - (j : ℕ) by omega)
+    have hk : (0 : ℝ) < ((N - k : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - (k : ℕ) by omega)
+    rw [div_eq_div_iff hk.ne' hj.ne'] at h1
+    rw [Nat.cast_sub (by omega : (j : ℕ) ≤ N), Nat.cast_sub (by omega : (k : ℕ) ≤ N)] at h1
+    have : ((k : ℕ) : ℝ) = (j : ℕ) := by nlinarith
+    exact Fin.ext (by exact_mod_cast this.symm)
+  have hroot : ∀ k : Fin N, P.eval (x k) = 0 := by
+    intro k
+    have hk := h k (by omega)
+    set s := encW r N k
+    set t := encW r N (N - k)
+    have ht : 0 < t := htpos k
+    have hsx : s = x k * t := by
+      show s = s / t * t
+      field_simp
+    have hterm : ∀ i, ‖(s : ℂ) * a i + (t : ℂ) * b i‖ ^ (2 * r)
+        = t ^ (2 * r) * (γ i + 2 * β i * x k + α i * x k ^ 2) ^ r := by
+      intro i
+      rw [pow_mul, norm_sq_comb, hsx]
+      rw [show t ^ (2 * r) * (γ i + 2 * β i * x k + α i * x k ^ 2) ^ r
+          = (t ^ 2 * (γ i + 2 * β i * x k + α i * x k ^ 2)) ^ r by rw [mul_pow, pow_mul]]
+      congr 1; simp only [α, β, γ]; ring
+    simp only [hterm] at hk
+    rw [← Finset.mul_sum] at hk
+    have hs2 : s ^ (2 * r) + t ^ (2 * r) = 1 := by
+      simp only [s, t, encW_pow r N _ hr0]
+      rw [Nat.cast_sub (by omega : (k : ℕ) ≤ N)]; field_simp; ring
+    have hxs : x k ^ (2 * r) * t ^ (2 * r) = s ^ (2 * r) := by rw [hsx, mul_pow]
+    have htp : 0 < t ^ (2 * r) := by positivity
+    simp only [hP, eval_sub, eval_finsetSum, eval_pow, quad_eval, eval_X, eval_one]
+    have : t ^ (2 * r) * ((∑ i, (γ i + 2 * β i * x k + α i * x k ^ 2) ^ r)
+        - x k ^ (2 * r) - 1) = 0 := by nlinarith
+    rcases mul_eq_zero.1 this with h0 | h0
+    · exact absurd h0 htp.ne'
+    · exact h0
+  have hP0 : P = 0 := eq_zero_of_natDegree_lt_card_of_eval_eq_zero P hinj hroot
+    (by simp; omega)
+  -- the t² coefficient
+  obtain ⟨n, rfl⟩ : ∃ n, r = n + 2 := ⟨r - 2, by omega⟩
+  have hc2 : ∀ i, 2 * ((quad (γ i) (2 * β i) (α i)) ^ (n + 2)).coeff 2
+      = 2 * (n + 2) * γ i ^ (n + 1) * α i + (n + 2) * (n + 1) * γ i ^ n * (2 * β i) ^ 2 :=
+    fun i => (quad_pow_coeffs _ _ _ n).2.2
+  have hsum : ∑ i, 2 * ((quad (γ i) (2 * β i) (α i)) ^ (n + 2)).coeff 2 = 0 := by
+    have := congrArg (fun p : ℝ[X] => 2 * p.coeff 2) hP0
+    simp only [hP, coeff_sub, finsetSum_coeff, coeff_X_pow, coeff_one, coeff_zero] at this
+    rw [← Finset.mul_sum]; simpa using this
+  have hnn : ∀ i ∈ (Finset.univ : Finset (Fin m)),
+      0 ≤ 2 * ((quad (γ i) (2 * β i) (α i)) ^ (n + 2)).coeff 2 := by
+    intro i _; rw [hc2]
+    have : 0 ≤ γ i := by positivity
+    have : 0 ≤ α i := by positivity
+    positivity
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 hsum
+  intro i
+  have hi := hz i (Finset.mem_univ _)
+  rw [hc2] at hi
+  have hg : 0 ≤ γ i := by positivity
+  have ha : 0 ≤ α i := by positivity
+  have h1 : 0 ≤ 2 * (n + 2 : ℝ) * γ i ^ (n + 1) * α i := by positivity
+  have h2 : 0 ≤ (n + 2 : ℝ) * (n + 1) * γ i ^ n * (2 * β i) ^ 2 := by positivity
+  have h3 : γ i ^ (n + 1) * α i = 0 := by
+    have : 2 * (n + 2 : ℝ) * γ i ^ (n + 1) * α i = 0 := by linarith
+    have hpos : (0 : ℝ) < 2 * (n + 2) := by positivity
+    nlinarith [mul_pos hpos hpos]
+  rcases mul_eq_zero.1 h3 with h4 | h4
+  · right; have := pow_eq_zero_iff (n := n + 1) (by omega) |>.1 h4
+    simpa [γ] using this
+  · left; simpa [α] using h4
+
+/-- T1, matrix form. -/
+theorem disjointCols_of_admissible {m n : ℕ} (r N : ℕ) (hr : 2 ≤ r) (hN : 2 * r ≤ N)
+    (A : Matrix (Fin m) (Fin n) ℂ)
+    (h : ∀ μ : Fin n → ℕ, ∑ j, μ j = N →
+      ∑ i, ‖∑ j, A i j * (((μ j : ℝ) / N) ^ ((1 : ℝ) / (2 * r)) : ℝ)‖ ^ (2 * r) = 1) :
+    ∀ i j j', j ≠ j' → A i j = 0 ∨ A i j' = 0 := by
+  intro i j j' hjj'
+  have hr0 : (1 : ℝ) / (2 * r) ≠ 0 := by
+    have : (2 : ℝ) ≤ r := by exact_mod_cast hr
+    have : (0 : ℝ) < 2 * r := by linarith
+    positivity
+  refine disjoint_of_admissible_face r N hr hN (fun i => A i j) (fun i => A i j') ?_ i
+  intro k hk
+  let μ : Fin n → ℕ := fun l => if l = j then k else if l = j' then N - k else 0
+  have hμ : ∑ l, μ l = N := by
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j),
+      ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hjj'.symm, Finset.mem_univ j'⟩)]
+    rw [Finset.sum_eq_zero (fun l hl => by
+      simp only [Finset.mem_erase] at hl
+      simp only [μ, if_neg hl.1, if_neg hl.2.1])]
+    simp [μ, hjj'.symm]; omega
+  have := h μ hμ
+  convert this using 2 with i' _
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j),
+    ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hjj'.symm, Finset.mem_univ j'⟩)]
+  rw [Finset.sum_eq_zero (fun l hl => by
+    simp only [Finset.mem_erase] at hl
+    simp only [μ, if_neg hl.1, if_neg hl.2.1, Nat.cast_zero, zero_div, Real.zero_rpow hr0,
+      Complex.ofReal_zero, mul_zero])]
+  simp only [μ, if_pos rfl, if_neg hjj'.symm, ite_true, add_zero, encW]
+  ring
+
+/-! ### T2 (i): the closed-form witness family `A_r`. -/
+
+/-- First column `(x, y)` of `A_r`, with `x ^ (2r) = Y`, `y ^ (2r) = 1 - Y`. -/
+noncomputable def wa (r : ℕ) (Y : ℝ) : Fin 2 → ℂ :=
+  ![((Y ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ), (((1 - Y) ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ)]
+
+/-- Second column `(x, -y)` of `A_r`. -/
+noncomputable def wb (r : ℕ) (Y : ℝ) : Fin 2 → ℂ :=
+  ![((Y ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ), -(((1 - Y) ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ)]
+
+lemma root_pow (r : ℕ) (hr : r ≠ 0) {Y : ℝ} (hX : 0 ≤ Y) :
+    (Y ^ ((1 : ℝ) / (2 * r))) ^ (2 * r) = Y := by
+  have h : (1 : ℝ) / (2 * r) = (((2 * r : ℕ) : ℝ))⁻¹ := by push_cast; ring
+  rw [h, Real.rpow_inv_natCast_pow hX (by omega)]
+
+lemma norm_real_evenpow (r : ℕ) (u : ℝ) : ‖(u : ℂ)‖ ^ (2 * r) = u ^ (2 * r) := by
+  rw [Complex.norm_real, Real.norm_eq_abs, pow_abs,
+    abs_of_nonneg (Even.pow_nonneg (even_two_mul r) u)]
+
+/-- The readout of `A_r` on the face input `(s, t)`. -/
+lemma witness_readout (r : ℕ) (hr : r ≠ 0) {Y : ℝ} (hX0 : 0 ≤ Y) (hX1 : Y ≤ 1) (s t : ℝ) :
+    ∑ i, ‖(s : ℂ) * wa r Y i + (t : ℂ) * wb r Y i‖ ^ (2 * r)
+      = (s + t) ^ (2 * r) * Y + (s - t) ^ (2 * r) * (1 - Y) := by
+  rw [Fin.sum_univ_two]
+  simp only [wa, wb, Matrix.cons_val_zero, Matrix.cons_val_one]
+  have e1 : (s : ℂ) * ((Y ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ) + (t : ℂ) * ((Y ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ)
+      = (((s + t) * Y ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ) := by push_cast; ring
+  have e2 : (s : ℂ) * (((1 - Y) ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ)
+        + (t : ℂ) * -(((1 - Y) ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ)
+      = (((s - t) * (1 - Y) ^ ((1 : ℝ) / (2 * r)) : ℝ) : ℂ) := by push_cast; ring
+  rw [e1, e2, norm_real_evenpow, norm_real_evenpow, mul_pow, mul_pow,
+    root_pow r hr hX0, root_pow r hr (by linarith)]
+
+lemma wa_wb_nondisjoint (r : ℕ) {Y : ℝ} (hX : 0 < Y) :
+    ∃ i, wa r Y i ≠ 0 ∧ wb r Y i ≠ 0 := by
+  refine ⟨0, ?_, ?_⟩ <;>
+  · simp only [wa, wb, Matrix.cons_val_zero, ne_eq, Complex.ofReal_eq_zero]
+    exact (Real.rpow_pos_of_pos hX _).ne'
+
+/-- T2 (i), N = 2: a non-disjoint `(2r, 2)`-admissible pair, every `r ≥ 2`. -/
+theorem exists_nondisjoint_admissible_N2 (r : ℕ) (hr : 2 ≤ r) :
+    ∃ a b : Fin 2 → ℂ, (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧
+      ∀ k : ℕ, k ≤ 2 →
+        ∑ i, ‖((encW r 2 k : ℝ) : ℂ) * a i + ((encW r 2 (2 - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1 := by
+  have hr0 : r ≠ 0 := by omega
+  have hp : (2 : ℝ) ≤ 2 ^ (2 * r) := by
+    have : (2 : ℝ) ^ 1 ≤ 2 ^ (2 * r) := pow_le_pow_right₀ (by norm_num) (by omega)
+    simpa using this
+  set Y : ℝ := 2 / 2 ^ (2 * r)
+  have hX0 : 0 < Y := by positivity
+  have hX1 : Y ≤ 1 := by rw [div_le_one (by positivity)]; exact hp
+  refine ⟨wa r Y, wb r Y, wa_wb_nondisjoint r hX0, ?_⟩
+  intro k hk
+  rw [witness_readout r hr0 hX0.le hX1]
+  interval_cases k
+  · rw [Nat.sub_zero, encW_zero r 2 hr0, encW_self r 2 (by norm_num), zero_add, zero_sub,
+      Even.neg_pow (even_two_mul r), one_pow]; ring
+  · have hs : encW r 2 1 ^ (2 * r) = 1 / 2 := by rw [encW_pow r 2 1 hr0]; norm_num
+    rw [show 2 - 1 = 1 by rfl, sub_self, zero_pow (by omega), zero_mul, add_zero,
+      show encW r 2 1 + encW r 2 1 = 2 * encW r 2 1 by ring, mul_pow, hs]
+    simp only [Y]; field_simp
+  · rw [Nat.sub_self, encW_zero r 2 hr0, encW_self r 2 (by norm_num), add_zero, sub_zero,
+      one_pow]; ring
+
+/-- T2 (i), N = 3: a non-disjoint `(2r, 3)`-admissible pair, every `r ≥ 2`. -/
+theorem exists_nondisjoint_admissible_N3 (r : ℕ) (hr : 2 ≤ r) :
+    ∃ a b : Fin 2 → ℂ, (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧
+      ∀ k : ℕ, k ≤ 3 →
+        ∑ i, ‖((encW r 3 k : ℝ) : ℂ) * a i + ((encW r 3 (3 - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1 := by
+  have hr0 : r ≠ 0 := by omega
+  set s := encW r 3 1
+  set t := encW r 3 2
+  have hs0 : 0 < s := encW_pos r 3 1 hr0 (by norm_num) (by norm_num)
+  have ht0 : 0 < t := encW_pos r 3 2 hr0 (by norm_num) (by norm_num)
+  have hs2 : s ^ (2 * r) = 1 / 3 := by rw [encW_pow r 3 1 hr0]; norm_num
+  have ht2 : t ^ (2 * r) = 2 / 3 := by rw [encW_pow r 3 2 hr0]; norm_num
+  have hn : 2 * r ≠ 0 := by omega
+  have hs1 : s < 1 := by
+    by_contra hc; push Not at hc
+    have := one_le_pow₀ (n := 2 * r) hc; rw [hs2] at this; norm_num at this
+  have ht1 : t < 1 := by
+    by_contra hc; push Not at hc
+    have := one_le_pow₀ (n := 2 * r) hc; rw [ht2] at this; norm_num at this
+  -- (s - t)^(2r) < 1 and (s + t)^(2r) ≥ 1
+  have hd : (s - t) ^ (2 * r) < 1 := by
+    rw [pow_mul]
+    apply pow_lt_one₀ (by positivity) _ (by omega)
+    nlinarith
+  have hsum : 1 ≤ (s + t) ^ (2 * r) := by
+    have := pow_add_pow_le hs0.le ht0.le hn
+    rw [hs2, ht2] at this; linarith
+  have hD : 0 < (s + t) ^ (2 * r) - (s - t) ^ (2 * r) := by linarith
+  set Y : ℝ := (1 - (s - t) ^ (2 * r)) / ((s + t) ^ (2 * r) - (s - t) ^ (2 * r))
+  have hX0 : 0 < Y := div_pos (by linarith) hD
+  have hX1 : Y ≤ 1 := by rw [div_le_one hD]; linarith
+  have key : (s + t) ^ (2 * r) * Y + (s - t) ^ (2 * r) * (1 - Y) = 1 := by
+    simp only [Y]; field_simp; ring
+  refine ⟨wa r Y, wb r Y, wa_wb_nondisjoint r hX0, ?_⟩
+  intro k hk
+  rw [witness_readout r hr0 hX0.le hX1]
+  have z : (1 : ℝ) / (2 * r) ≠ 0 := by positivity
+  interval_cases k
+  · rw [Nat.sub_zero, encW_zero r 3 hr0, encW_self r 3 (by norm_num), zero_add, zero_sub,
+      Even.neg_pow (even_two_mul r), one_pow]; ring
+  · exact key
+  · show (t + s) ^ (2 * r) * Y + (t - s) ^ (2 * r) * (1 - Y) = 1
+    rw [add_comm t s, show t - s = -(s - t) by ring, Even.neg_pow (even_two_mul r)]
+    exact key
+  · rw [Nat.sub_self, encW_zero r 3 hr0, encW_self r 3 (by norm_num), add_zero, sub_zero,
+      one_pow]; ring
+
+
+/-! ### Shared face machinery -/
+
+noncomputable def faceP {m : ℕ} (r : ℕ) (a b : Fin m → ℂ) : ℝ[X] :=
+  (∑ i, (quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r)
+    - X ^ (2 * r) - 1
+
+noncomputable def faceX (r N k : ℕ) : ℝ := encW r N k / encW r N (N - k)
+
+section face
+variable {m : ℕ} (r N : ℕ) (a b : Fin m → ℂ)
+
+lemma faceP_natDegree (hr : r ≠ 0) (hN : 0 < N)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) :
+    (faceP r a b).natDegree ≤ 2 * r - 1 := by
+  have hNorm : ∑ i, (‖a i‖ ^ 2) ^ r = 1 := by
+    simpa [pow_mul] using face_norm_left r N hr hN.ne' a b h
+  rw [natDegree_le_iff_coeff_eq_zero]
+  intro M hM
+  have hq : ∀ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r).natDegree
+      ≤ 2 * r := fun i => (natDegree_pow_le).trans (by
+        have := natDegree_quad_le (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)
+        nlinarith)
+  rcases (show M = 2 * r ∨ 2 * r < M by omega) with hM' | hM'
+  · subst hM'
+    have hc : ∀ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r).coeff
+        (2 * r) = (‖a i‖ ^ 2) ^ r := by
+      intro i
+      rw [show 2 * r = r * 2 by ring, coeff_pow_of_natDegree_le (natDegree_quad_le _ _ _),
+        quad_coeff2]
+    simp only [faceP, coeff_sub, finsetSum_coeff, hc, coeff_X_pow, if_true, coeff_one]
+    rw [hNorm]; simp; omega
+  · have hc : ∀ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re) (‖a i‖ ^ 2)) ^ r).coeff
+        M = 0 := fun i => coeff_eq_zero_of_natDegree_lt ((hq i).trans_lt hM')
+    simp only [faceP, coeff_sub, finsetSum_coeff, hc, coeff_X_pow, coeff_one]
+    rw [if_neg (by omega), if_neg (by omega)]; simp
+
+lemma faceP_root (hr : r ≠ 0) (hN : 0 < N)
+    (h : ∀ k : ℕ, k ≤ N →
+      ∑ i, ‖((encW r N k : ℝ) : ℂ) * a i + ((encW r N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1)
+    (k : ℕ) (hkN : k < N) : (faceP r a b).eval (faceX r N k) = 0 := by
+  have hk := h k hkN.le
+  set s := encW r N k
+  set t := encW r N (N - k)
+  have ht : 0 < t := encW_pos r N _ hr (by omega) hN
+  set x := faceX r N k
+  have hsx : s = x * t := by
+    show s = s / t * t
+    field_simp
+  have hterm : ∀ i, ‖(s : ℂ) * a i + (t : ℂ) * b i‖ ^ (2 * r)
+      = t ^ (2 * r) * (‖b i‖ ^ 2 + 2 * (a i * (starRingEnd ℂ) (b i)).re * x + ‖a i‖ ^ 2 * x ^ 2) ^ r := by
+    intro i
+    rw [pow_mul, norm_sq_comb, hsx]
+    rw [show t ^ (2 * r) * (‖b i‖ ^ 2 + 2 * (a i * (starRingEnd ℂ) (b i)).re * x + ‖a i‖ ^ 2 * x ^ 2) ^ r
+        = (t ^ 2 * (‖b i‖ ^ 2 + 2 * (a i * (starRingEnd ℂ) (b i)).re * x + ‖a i‖ ^ 2 * x ^ 2)) ^ r
+        by rw [mul_pow, pow_mul]]
+    congr 1; ring
+  simp only [hterm] at hk
+  rw [← Finset.mul_sum] at hk
+  have hs2 : s ^ (2 * r) + t ^ (2 * r) = 1 := by
+    simp only [s, t, encW_pow r N _ hr]
+    rw [Nat.cast_sub hkN.le]; field_simp; ring
+  have hxs : x ^ (2 * r) * t ^ (2 * r) = s ^ (2 * r) := by rw [hsx, mul_pow]
+  have htp : 0 < t ^ (2 * r) := by positivity
+  simp only [faceP, eval_sub, eval_finsetSum, eval_pow, quad_eval, eval_X, eval_one]
+  have : t ^ (2 * r) * ((∑ i, (‖b i‖ ^ 2 + 2 * (a i * (starRingEnd ℂ) (b i)).re * x
+      + ‖a i‖ ^ 2 * x ^ 2) ^ r) - x ^ (2 * r) - 1) = 0 := by nlinarith
+  rcases mul_eq_zero.1 this with h0 | h0
+  · exact absurd h0 htp.ne'
+  · exact h0
+
+lemma faceX_pow (hr : r ≠ 0) (k : ℕ) (hk : k < N) :
+    faceX r N k ^ (2 * r) = (k : ℝ) / ((N - k : ℕ) : ℝ) := by
+  unfold faceX
+  rw [div_pow, encW_pow r N _ hr, encW_pow r N _ hr]
+  have : (0 : ℝ) < ((N - k : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - k by omega)
+  have hN : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  field_simp
+
+lemma faceX_inj (hr : r ≠ 0) (j k : ℕ) (hj : j < N) (hk : k < N)
+    (hjk : faceX r N j = faceX r N k) : j = k := by
+  have h1 := faceX_pow r N hr j hj
+  rw [hjk, faceX_pow r N hr k hk] at h1
+  have hj' : (0 : ℝ) < ((N - j : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - j by omega)
+  have hk' : (0 : ℝ) < ((N - k : ℕ) : ℝ) := by exact_mod_cast (show 0 < N - k by omega)
+  rw [div_eq_div_iff hk'.ne' hj'.ne', Nat.cast_sub hj.le, Nat.cast_sub hk.le] at h1
+  have hN : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have : (k : ℝ) = j := by nlinarith
+  exact_mod_cast this.symm
+
+lemma faceX_zero (hr : r ≠ 0) : faceX r N 0 = 0 := by
+  simp [faceX, encW_zero r N hr]
+
+lemma faceX_pos (hr : r ≠ 0) (k : ℕ) (hk0 : 0 < k) (hk : k < N) : 0 < faceX r N k :=
+  div_pos (encW_pos r N k hr hk0 (by omega)) (encW_pos r N _ hr (by omega) (by omega))
+
+lemma faceX_mul_symm (hr : r ≠ 0) (k : ℕ) (hk0 : 0 < k) (hk : k < N) :
+    faceX r N k * faceX r N (N - k) = 1 := by
+  unfold faceX
+  rw [Nat.sub_sub_self hk.le]
+  have h1 := encW_pos r N k hr hk0 (by omega)
+  have h2 := encW_pos r N (N - k) hr (by omega) (by omega)
+  field_simp
+
+end face
+
+/-! ### The cube rows (p = 6) -/
+
+lemma quad_cube (c0 c1 c2 : ℝ) : quad c0 c1 c2 ^ 3
+    = C (c0 ^ 3) + C (3 * c0 ^ 2 * c1) * X + C (3 * c0 ^ 2 * c2 + 3 * c0 * c1 ^ 2) * X ^ 2
+      + C (c1 ^ 3 + 6 * c0 * c1 * c2) * X ^ 3 + C (3 * c0 * c2 ^ 2 + 3 * c1 ^ 2 * c2) * X ^ 4
+      + C (3 * c1 * c2 ^ 2) * X ^ 5 + C (c2 ^ 3) * X ^ 6 := by
+  unfold quad
+  simp only [C_add, C_mul, C_pow, map_ofNat]
+  ring
+
+lemma faceP3_coeff {m : ℕ} (a b : Fin m → ℂ) (j : ℕ) (hj2 : 2 ≤ j) (hj4 : j ≤ 4) :
+    (faceP 3 a b).coeff j = ∑ i, ((quad (‖b i‖ ^ 2) (2 * (a i * (starRingEnd ℂ) (b i)).re)
+      (‖a i‖ ^ 2)) ^ 3).coeff j := by
+  simp only [faceP, coeff_sub, finsetSum_coeff, coeff_X_pow, coeff_one]
+  rw [if_neg (by omega), if_neg (by omega)]; simp
+
+lemma cube_coeff2 (c0 c1 c2 : ℝ) : (quad c0 c1 c2 ^ 3).coeff 2 = 3 * c0 ^ 2 * c2 + 3 * c0 * c1 ^ 2 := by
+  rw [quad_cube]
+  simp only [coeff_add, coeff_C_mul_X_pow, coeff_C, coeff_C_mul_X]; norm_num
+lemma cube_coeff3 (c0 c1 c2 : ℝ) : (quad c0 c1 c2 ^ 3).coeff 3 = c1 ^ 3 + 6 * c0 * c1 * c2 := by
+  rw [quad_cube]
+  simp only [coeff_add, coeff_C_mul_X_pow, coeff_C, coeff_C_mul_X]; norm_num
+lemma cube_coeff4 (c0 c1 c2 : ℝ) : (quad c0 c1 c2 ^ 3).coeff 4 = 3 * c0 * c2 ^ 2 + 3 * c1 ^ 2 * c2 := by
+  rw [quad_cube]
+  simp only [coeff_add, coeff_C_mul_X_pow, coeff_C, coeff_C_mul_X]; norm_num
+
+/-- Per-row Cauchy–Schwarz: for `β² ≤ αγ`, the quadratic `16 X t² − 18 Y t + 9 Z` built from the
+middle coefficients of `(γ + 2βx + αx²)³` is nonnegative. -/
+lemma row_quadratic_nonneg (α β γ t : ℝ) (hα : 0 ≤ α) (hγ : 0 ≤ γ) (hβ : β ^ 2 ≤ α * γ) :
+    0 ≤ 16 * (3 * γ * α ^ 2 + 3 * (2 * β) ^ 2 * α) * t ^ 2
+      - 18 * ((2 * β) ^ 3 + 6 * γ * (2 * β) * α) * t
+      + 9 * (3 * γ ^ 2 * α + 3 * γ * (2 * β) ^ 2) := by
+  set Xr := 3 * γ * α ^ 2 + 3 * (2 * β) ^ 2 * α
+  set Yr := (2 * β) ^ 3 + 6 * γ * (2 * β) * α
+  set Zr := 3 * γ ^ 2 * α + 3 * γ * (2 * β) ^ 2
+  have hXZ : 16 * Xr * Zr - 9 * Yr ^ 2 = 144 * (α * γ - β ^ 2) * (α ^ 2 * γ ^ 2 + 4 * β ^ 4) := by
+    simp only [Xr, Yr, Zr]; ring
+  have hXZ0 : 0 ≤ 16 * Xr * Zr - 9 * Yr ^ 2 := by
+    rw [hXZ]; have : 0 ≤ α * γ - β ^ 2 := by linarith
+    positivity
+  have hZ : 0 ≤ Zr := by simp only [Zr]; positivity
+  have hX : 0 ≤ Xr := by simp only [Xr]; positivity
+  rcases hX.lt_or_eq with hXp | hX0
+  · have key : 16 * Xr * (16 * Xr * t ^ 2 - 18 * Yr * t + 9 * Zr)
+        = (16 * Xr * t - 9 * Yr) ^ 2 + 9 * (16 * Xr * Zr - 9 * Yr ^ 2) := by ring
+    have : 0 ≤ 16 * Xr * (16 * Xr * t ^ 2 - 18 * Yr * t + 9 * Zr) := by rw [key]; positivity
+    have h16 : 0 < 16 * Xr := by linarith
+    nlinarith [this, h16]
+  · have hY : Yr = 0 := by
+      have : 9 * Yr ^ 2 ≤ 0 := by nlinarith
+      nlinarith [sq_nonneg Yr]
+    rw [hY, ← hX0]; linarith
+
+lemma re_sq_le {a b : ℂ} : ((a * (starRingEnd ℂ) b).re) ^ 2 ≤ ‖a‖ ^ 2 * ‖b‖ ^ 2 := by
+  have h := Complex.abs_re_le_norm (a * (starRingEnd ℂ) b)
+  rw [norm_mul, Complex.norm_conj] at h
+  have h0 : 0 ≤ ‖a‖ * ‖b‖ := by positivity
+  calc ((a * (starRingEnd ℂ) b).re) ^ 2 = |(a * (starRingEnd ℂ) b).re| ^ 2 := (sq_abs _).symm
+    _ ≤ (‖a‖ * ‖b‖) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) h 2
+    _ = ‖a‖ ^ 2 * ‖b‖ ^ 2 := by ring
+
+/-- Summed form: `9 p₃² ≤ 16 p₄ p₂` for the middle coefficients of `faceP 3`, with `p₄, p₂ ≥ 0`. -/
+lemma faceP3_cs {m : ℕ} (a b : Fin m → ℂ) :
+    9 * ((faceP 3 a b).coeff 3) ^ 2 ≤ 16 * (faceP 3 a b).coeff 4 * (faceP 3 a b).coeff 2 ∧
+    0 ≤ (faceP 3 a b).coeff 4 ∧ 0 ≤ (faceP 3 a b).coeff 2 := by
+  rw [faceP3_coeff a b 2 le_rfl (by norm_num), faceP3_coeff a b 3 (by norm_num) (by norm_num),
+    faceP3_coeff a b 4 (by norm_num) le_rfl]
+  simp only [cube_coeff2, cube_coeff3, cube_coeff4]
+  set α : Fin m → ℝ := fun i => ‖a i‖ ^ 2
+  set β : Fin m → ℝ := fun i => (a i * (starRingEnd ℂ) (b i)).re
+  set γ : Fin m → ℝ := fun i => ‖b i‖ ^ 2
+  have hrow : ∀ i t, 0 ≤ 16 * (3 * γ i * α i ^ 2 + 3 * (2 * β i) ^ 2 * α i) * t ^ 2
+      - 18 * ((2 * β i) ^ 3 + 6 * γ i * (2 * β i) * α i) * t
+      + 9 * (3 * γ i ^ 2 * α i + 3 * γ i * (2 * β i) ^ 2) := fun i t =>
+    row_quadratic_nonneg _ _ _ t (by positivity) (by positivity) re_sq_le
+  set A := ∑ i, (3 * γ i * α i ^ 2 + 3 * (2 * β i) ^ 2 * α i)
+  set B := ∑ i, ((2 * β i) ^ 3 + 6 * γ i * (2 * β i) * α i)
+  set Cc := ∑ i, (3 * γ i ^ 2 * α i + 3 * γ i * (2 * β i) ^ 2)
+  have hsum : ∀ t, 0 ≤ (16 * A) * (t * t) + (-18 * B) * t + 9 * Cc := by
+    intro t
+    simp only [A, B, Cc, Finset.mul_sum, Finset.sum_mul]
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_nonneg (fun i _ => ?_)
+    have := hrow i t
+    ring_nf at this ⊢; linarith
+  have hd := discrim_le_zero hsum
+  unfold discrim at hd
+  have hA : 0 ≤ A := Finset.sum_nonneg (fun i _ => by positivity)
+  have hC : 0 ≤ Cc := Finset.sum_nonneg (fun i _ => by positivity)
+  refine ⟨?_, ?_, ?_⟩
+  · show 9 * (∑ i, ((2 * β i) ^ 3 + 6 * γ i * (2 * β i) * α i)) ^ 2
+      ≤ 16 * (∑ i, (3 * γ i * (α i) ^ 2 + 3 * (2 * β i) ^ 2 * α i))
+        * ∑ i, (3 * γ i ^ 2 * α i + 3 * γ i * (2 * β i) ^ 2)
+    nlinarith
+  · exact hA
+  · exact hC
+
+/-- From `coeff 4 = 0` of `faceP 3`, every row is disjoint. -/
+lemma disjoint_of_coeff4 {m : ℕ} (a b : Fin m → ℂ) (h4 : (faceP 3 a b).coeff 4 = 0) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  rw [faceP3_coeff a b 4 (by norm_num) le_rfl] at h4
+  simp only [cube_coeff4] at h4
+  have hnn : ∀ i ∈ (Finset.univ : Finset (Fin m)),
+      0 ≤ 3 * ‖b i‖ ^ 2 * (‖a i‖ ^ 2) ^ 2
+        + 3 * (2 * (a i * (starRingEnd ℂ) (b i)).re) ^ 2 * ‖a i‖ ^ 2 := fun i _ => by positivity
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 h4
+  intro i
+  have hi := hz i (Finset.mem_univ _)
+  have h1 : 0 ≤ 3 * ‖b i‖ ^ 2 * (‖a i‖ ^ 2) ^ 2 := by positivity
+  have h2 : 0 ≤ 3 * (2 * (a i * (starRingEnd ℂ) (b i)).re) ^ 2 * ‖a i‖ ^ 2 := by positivity
+  have h3 : ‖b i‖ ^ 2 * (‖a i‖ ^ 2) ^ 2 = 0 := by linarith
+  rcases mul_eq_zero.1 h3 with h | h
+  · right; simpa using h
+  · left; simpa using h
+
+lemma two_le_of_mul_eq_one {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : x * y = 1) : 2 ≤ x + y := by
+  nlinarith [sq_nonneg (x - y)]
+
+/-- T2 (ii), cell p = 6, N = 5: FORCED. -/
+theorem disjoint_of_admissible_face_p6_N5 {m : ℕ} (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 5 →
+      ∑ i, ‖((encW 3 5 k : ℝ) : ℂ) * a i + ((encW 3 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  set P := faceP 3 a b
+  have hdeg : P.natDegree ≤ 5 := faceP_natDegree 3 5 a b (by norm_num) (by norm_num) h
+  have hroot : ∀ k, k < 5 → P.eval (faceX 3 5 k) = 0 :=
+    faceP_root 3 5 a b (by norm_num) (by norm_num) h
+  set x1 := faceX 3 5 1
+  set x2 := faceX 3 5 2
+  set x3 := faceX 3 5 3
+  set x4 := faceX 3 5 4
+  have h14 : x1 * x4 = 1 := faceX_mul_symm 3 5 (by norm_num) 1 (by norm_num) (by norm_num)
+  have h23 : x2 * x3 = 1 := faceX_mul_symm 3 5 (by norm_num) 2 (by norm_num) (by norm_num)
+  have p1 : 0 < x1 := faceX_pos 3 5 (by norm_num) 1 (by norm_num) (by norm_num)
+  have p2 : 0 < x2 := faceX_pos 3 5 (by norm_num) 2 (by norm_num) (by norm_num)
+  have p3 : 0 < x3 := faceX_pos 3 5 (by norm_num) 3 (by norm_num) (by norm_num)
+  have p4 : 0 < x4 := faceX_pos 3 5 (by norm_num) 4 (by norm_num) (by norm_num)
+  set u := x1 + x4
+  set v := x2 + x3
+  have hu : 2 ≤ u := two_le_of_mul_eq_one p1 p4 h14
+  have hv : 2 ≤ v := two_le_of_mul_eq_one p2 p3 h23
+  set E : ℝ[X] := X ^ 5 - C (u + v) * X ^ 4 + C (2 + u * v) * X ^ 3 - C (u + v) * X ^ 2 + X
+  have hEe : ∀ y, E.eval y = y * (y ^ 2 - u * y + 1) * (y ^ 2 - v * y + 1) := by
+    intro y; simp only [E, eval_add, eval_sub, eval_pow, eval_X, eval_mul, eval_C]; ring
+  have hEroot : ∀ k, k < 5 → E.eval (faceX 3 5 k) = 0 := by
+    intro k hk
+    rw [hEe]
+    interval_cases k
+    · rw [faceX_zero 3 5 (by norm_num)]; ring
+    · show x1 * (x1 ^ 2 - u * x1 + 1) * _ = 0
+      have : x1 ^ 2 - u * x1 + 1 = 0 := by simp only [u]; nlinarith
+      rw [this]; ring
+    · show x2 * _ * (x2 ^ 2 - v * x2 + 1) = 0
+      have : x2 ^ 2 - v * x2 + 1 = 0 := by simp only [v]; nlinarith
+      rw [this]; ring
+    · show x3 * _ * (x3 ^ 2 - v * x3 + 1) = 0
+      have : x3 ^ 2 - v * x3 + 1 = 0 := by simp only [v]; nlinarith
+      rw [this]; ring
+    · show x4 * (x4 ^ 2 - u * x4 + 1) * _ = 0
+      have : x4 ^ 2 - u * x4 + 1 = 0 := by simp only [u]; nlinarith
+      rw [this]; ring
+  have hEdeg : E.natDegree ≤ 5 := by simp only [E]; compute_degree!
+  have hE5 : E.coeff 5 = 1 := by
+    simp only [E, coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul_X_pow, coeff_X]; norm_num
+  have hE4 : E.coeff 4 = -(u + v) := by
+    simp only [E, coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul_X_pow, coeff_X]; norm_num
+  have hE3 : E.coeff 3 = 2 + u * v := by
+    simp only [E, coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul_X_pow, coeff_X]; norm_num
+  have hE2 : E.coeff 2 = -(u + v) := by
+    simp only [E, coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul_X_pow, coeff_X]; norm_num
+  set Q := P - C (P.coeff 5) * E
+  have hQdeg : Q.natDegree ≤ 4 := by
+    rw [natDegree_le_iff_coeff_eq_zero]
+    intro M hM
+    simp only [Q, coeff_sub, coeff_C_mul]
+    rcases (show M = 5 ∨ 5 < M by omega) with rfl | hM'
+    · rw [hE5]; ring
+    · rw [coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hM'),
+        coeff_eq_zero_of_natDegree_lt (hEdeg.trans_lt hM')]; ring
+  have hQ0 : Q = 0 := by
+    apply eq_zero_of_natDegree_lt_card_of_eval_eq_zero Q (f := fun k : Fin 5 => faceX 3 5 k)
+    · intro j k hjk
+      exact Fin.ext (faceX_inj 3 5 (by norm_num) j k j.2 k.2 hjk)
+    · intro k
+      simp only [Q, eval_sub, eval_mul, eval_C, hroot k k.2, hEroot k k.2]; ring
+    · simp; omega
+  have hc : ∀ j, P.coeff j = P.coeff 5 * E.coeff j := by
+    intro j
+    have := congrArg (fun q : ℝ[X] => q.coeff j) hQ0
+    simp only [Q, coeff_sub, coeff_C_mul, coeff_zero] at this
+    linarith
+  obtain ⟨hcs, h4nn, _⟩ := faceP3_cs a b
+  rw [hc 3, hc 4, hc 2, hE3, hE4, hE2] at hcs
+  rw [hc 4, hE4] at h4nn
+  have hkey : 4 * (u + v) < 3 * (2 + u * v) := by nlinarith
+  have h5 : P.coeff 5 = 0 := by
+    by_contra hne
+    have hp : 0 < (P.coeff 5) ^ 2 := by positivity
+    have : (3 * (2 + u * v)) ^ 2 ≤ (4 * (u + v)) ^ 2 := by nlinarith
+    nlinarith [sq_nonneg (u + v)]
+  apply disjoint_of_coeff4 a b
+  show P.coeff 4 = 0
+  rw [hc 4, h5]; ring
+
+/-- T2 (ii), cell p = 6, N = 4: FORCED. -/
+theorem disjoint_of_admissible_face_p6_N4 {m : ℕ} (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 4 →
+      ∑ i, ‖((encW 3 4 k : ℝ) : ℂ) * a i + ((encW 3 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  set P := faceP 3 a b
+  have hdeg : P.natDegree ≤ 5 := faceP_natDegree 3 4 a b (by norm_num) (by norm_num) h
+  have hroot : ∀ k, k < 4 → P.eval (faceX 3 4 k) = 0 :=
+    faceP_root 3 4 a b (by norm_num) (by norm_num) h
+  set x1 := faceX 3 4 1
+  set x2 := faceX 3 4 2
+  set x3 := faceX 3 4 3
+  have h13 : x1 * x3 = 1 := faceX_mul_symm 3 4 (by norm_num) 1 (by norm_num) (by norm_num)
+  have h22 : x2 * x2 = 1 := faceX_mul_symm 3 4 (by norm_num) 2 (by norm_num) (by norm_num)
+  have p1 : 0 < x1 := faceX_pos 3 4 (by norm_num) 1 (by norm_num) (by norm_num)
+  have p2 : 0 < x2 := faceX_pos 3 4 (by norm_num) 2 (by norm_num) (by norm_num)
+  have p3 : 0 < x3 := faceX_pos 3 4 (by norm_num) 3 (by norm_num) (by norm_num)
+  have hx2 : x2 = 1 := by nlinarith
+  set w := x1 + x3
+  have hw : 2 ≤ w := two_le_of_mul_eq_one p1 p3 h13
+  set e := 1 + w
+  set F : ℝ[X] := X ^ 4 - C e * X ^ 3 + C e * X ^ 2 - X
+  have hFe : ∀ y, F.eval y = y * (y - 1) * (y ^ 2 - w * y + 1) := by
+    intro y; simp only [F, e, eval_add, eval_sub, eval_pow, eval_X, eval_mul, eval_C]; ring
+  have hFroot : ∀ k, k < 4 → F.eval (faceX 3 4 k) = 0 := by
+    intro k hk
+    rw [hFe]
+    interval_cases k
+    · rw [faceX_zero 3 4 (by norm_num)]; ring
+    · show x1 * (x1 - 1) * (x1 ^ 2 - w * x1 + 1) = 0
+      have : x1 ^ 2 - w * x1 + 1 = 0 := by simp only [w]; nlinarith
+      rw [this]; ring
+    · show x2 * (x2 - 1) * _ = 0
+      rw [hx2]; ring
+    · show x3 * (x3 - 1) * (x3 ^ 2 - w * x3 + 1) = 0
+      have : x3 ^ 2 - w * x3 + 1 = 0 := by simp only [w]; nlinarith
+      rw [this]; ring
+  set c1 := P.coeff 5
+  set c0 := P.coeff 4 + e * c1
+  set G : ℝ[X] := (C c0 + C c1 * X) * F
+  have hG : G = C c1 * X ^ 5 + C (c0 - c1 * e) * X ^ 4 + C (c1 * e - c0 * e) * X ^ 3
+      + C (c0 * e - c1) * X ^ 2 + C (-c0) * X := by
+    simp only [G, F, C_sub, C_mul, C_neg]; ring
+  have hGc : ∀ j, G.coeff j = (if j = 5 then c1 else 0) + (if j = 4 then c0 - c1 * e else 0)
+      + (if j = 3 then c1 * e - c0 * e else 0) + (if j = 2 then c0 * e - c1 else 0)
+      + (if j = 1 then -c0 else 0) := by
+    intro j; rw [hG]
+    simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X]
+  have hGdeg : G.natDegree ≤ 5 := by rw [hG]; compute_degree!
+  set Q := P - G
+  have hQdeg : Q.natDegree ≤ 3 := by
+    rw [natDegree_le_iff_coeff_eq_zero]
+    intro M hM
+    simp only [Q, coeff_sub]
+    rcases (show M = 4 ∨ M = 5 ∨ 5 < M by omega) with rfl | rfl | hM'
+    · rw [hGc]; norm_num; simp only [c0]; ring
+    · rw [hGc]; norm_num; simp only [c1]; ring
+    · rw [coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hM'),
+        coeff_eq_zero_of_natDegree_lt (hGdeg.trans_lt hM')]; ring
+  have hQ0 : Q = 0 := by
+    apply eq_zero_of_natDegree_lt_card_of_eval_eq_zero Q (f := fun k : Fin 4 => faceX 3 4 k)
+    · intro j k hjk
+      exact Fin.ext (faceX_inj 3 4 (by norm_num) j k j.2 k.2 hjk)
+    · intro k
+      simp only [Q, G, eval_sub, eval_mul, hroot k k.2, hFroot k k.2]; ring
+    · simp; omega
+  have hc : ∀ j, P.coeff j = G.coeff j := by
+    intro j
+    have := congrArg (fun q : ℝ[X] => q.coeff j) hQ0
+    simp only [Q, coeff_sub, coeff_zero] at this
+    linarith
+  obtain ⟨hcs, h4nn, h2nn⟩ := faceP3_cs a b
+  rw [hc 3, hc 4, hc 2, hGc, hGc, hGc] at hcs
+  rw [hc 4, hGc] at h4nn
+  rw [hc 2, hGc] at h2nn
+  norm_num at hcs h4nn h2nn
+  have he : 3 ≤ e := by simp only [e]; linarith
+  -- the quadratic form is positive definite for e ≥ 3
+  have hsplit : 9 * (c1 * e - c0 * e) ^ 2 - 16 * (c0 - c1 * e) * (c0 * e - c1)
+      = 4 * (e - 1) ^ 2 * (c0 + c1) ^ 2 + (5 * e ^ 2 - 8 * e - 4) * (c0 - c1) ^ 2 := by ring
+  have hpos : 0 < 5 * e ^ 2 - 8 * e - 4 := by nlinarith
+  have hA : (c0 + c1) ^ 2 = 0 ∧ (c0 - c1) ^ 2 = 0 := by
+    have h1 : 0 ≤ 4 * (e - 1) ^ 2 * (c0 + c1) ^ 2 := by positivity
+    have h2 : 0 ≤ (5 * e ^ 2 - 8 * e - 4) * (c0 - c1) ^ 2 := by positivity
+    have he1 : 0 < 4 * (e - 1) ^ 2 := by nlinarith
+    constructor
+    · nlinarith
+    · nlinarith
+  have h0 : c0 = 0 ∧ c1 = 0 := by
+    obtain ⟨ha, hb⟩ := hA
+    have := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 ha
+    have := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 hb
+    constructor <;> linarith
+  apply disjoint_of_coeff4 a b
+  show P.coeff 4 = 0
+  rw [hc 4, hGc]; norm_num; rw [h0.1, h0.2]; ring
+
+/-! ### Controls -/
+
+/-- K-mono: the identity is admissible in the matrix form of T1, at every `r ≥ 1`
+and every `N ≥ 1`, so T1's hypothesis is satisfiable. -/
+theorem identity_admissible {n : ℕ} (r N : ℕ) (hr : r ≠ 0) (hN : N ≠ 0) :
+    ∀ μ : Fin n → ℕ, ∑ j, μ j = N →
+      ∑ i, ‖∑ j, (1 : Matrix (Fin n) (Fin n) ℂ) i j
+        * (((μ j : ℝ) / N) ^ ((1 : ℝ) / (2 * r)) : ℝ)‖ ^ (2 * r) = 1 := by
+  intro μ hμ
+  have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+  have e : ∀ i, ‖∑ j, (1 : Matrix (Fin n) (Fin n) ℂ) i j
+        * (((μ j : ℝ) / N) ^ ((1 : ℝ) / (2 * r)) : ℝ)‖ ^ (2 * r) = (μ i : ℝ) / N := by
+    intro i
+    rw [Finset.sum_eq_single i (fun j _ hj => by simp [Matrix.one_apply_ne' hj])
+      (by simp), Matrix.one_apply_eq, one_mul, norm_real_evenpow]
+    exact root_pow r hr (by positivity)
+  rw [Finset.sum_congr rfl (fun i _ => e i), ← Finset.sum_div, ← Nat.cast_sum, hμ, div_self hNR]
+
+/-- K-mono: a permutation with a phase, columns `(0, 1)` and `(i, 0)`, is admissible
+on every face, at every `r ≥ 1` and `N ≥ 1`. -/
+theorem permPhase_face_admissible (r N : ℕ) (hr : r ≠ 0) (hN : N ≠ 0) (k : ℕ) (hk : k ≤ N) :
+    ∑ i : Fin 2, ‖((encW r N k : ℝ) : ℂ) * ![0, 1] i
+      + ((encW r N (N - k) : ℝ) : ℂ) * ![Complex.I, 0] i‖ ^ (2 * r) = 1 := by
+  have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+  rw [Fin.sum_univ_two]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, mul_zero, zero_add,
+    add_zero, mul_one, norm_mul, Complex.norm_I, norm_real_evenpow]
+  rw [encW_pow r N _ hr, encW_pow r N _ hr, Nat.cast_sub hk, ← add_div, sub_add_cancel,
+    div_self hNR]
+
+/-- K-quad and T4: at `p = 2` the non-monomial `hadamard` is admissible on every face,
+for every `N ≥ 1`; T1 fails at `r = 1`. -/
+theorem hadamard_face_admissible (N : ℕ) (hN : 1 ≤ N) (k : ℕ) (hk : k ≤ N) :
+    ∑ i : Fin 2, ‖((encW 1 N k : ℝ) : ℂ) * OIBridge.C5Discovery.hadamard i 0
+      + ((encW 1 N (N - k) : ℝ) : ℂ) * OIBridge.C5Discovery.hadamard i 1‖ ^ 2 = 1 := by
+  have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
+  set s := encW 1 N k
+  set t := encW 1 N (N - k)
+  have hs : s ^ 2 = k / N := by simpa using encW_pow 1 N k one_ne_zero
+  have ht : t ^ 2 = ((N - k : ℕ) : ℝ) / N := by simpa using encW_pow 1 N (N - k) one_ne_zero
+  have hst : s ^ 2 + t ^ 2 = 1 := by
+    rw [hs, ht, Nat.cast_sub hk, ← add_div, add_sub_cancel, div_self hNR]
+  have hh : ((Real.sqrt 2)⁻¹ : ℝ) ^ 2 = 1 / 2 := by
+    rw [inv_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  rw [Fin.sum_univ_two]
+  simp only [OIBridge.C5Discovery.hadamard_apply, OIBridge.C5Discovery.hc]
+  simp only [Fin.isValue, zero_ne_one, false_and, if_false, true_and, if_true, and_false]
+  have e1 : (s : ℂ) * (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) + (t : ℂ) * (((Real.sqrt 2)⁻¹ : ℝ) : ℂ)
+      = (((s + t) * (Real.sqrt 2)⁻¹ : ℝ) : ℂ) := by push_cast; ring
+  have e2 : (s : ℂ) * (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) + (t : ℂ) * -(((Real.sqrt 2)⁻¹ : ℝ) : ℂ)
+      = (((s - t) * (Real.sqrt 2)⁻¹ : ℝ) : ℂ) := by push_cast; ring
+  rw [e1, e2, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
+    sq_abs, sq_abs, mul_pow, mul_pow, hh]
+  nlinarith [hst]
+
+/-- K-lin and T4: at `p = 1` every column-stochastic real matrix keeps the readout
+normalized on every counting input, at every `N ≥ 1`. -/
+theorem stochastic_admissible_p1 {m n : ℕ} (N : ℕ) (hN : N ≠ 0) (A : Matrix (Fin m) (Fin n) ℝ)
+    (hA0 : ∀ i j, 0 ≤ A i j) (hA1 : ∀ j, ∑ i, A i j = 1) :
+    ∀ μ : Fin n → ℕ, ∑ j, μ j = N → ∑ i, |∑ j, A i j * ((μ j : ℝ) / N)| = 1 := by
+  intro μ hμ
+  have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+  rw [Finset.sum_congr rfl (fun i _ => abs_of_nonneg (Finset.sum_nonneg
+    (fun j _ => mul_nonneg (hA0 i j) (by positivity))))]
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.sum_mul, hA1, one_mul]
+  rw [← Finset.sum_div, div_eq_one_iff_eq hNR]; exact_mod_cast hμ
+
+/-- The non-monomial column-stochastic matrix with every entry `1/2`. -/
+noncomputable def halfMat : Matrix (Fin 2) (Fin 2) ℝ := fun _ _ => 1 / 2
+
+/-- K-lin: `halfMat` is not monomial and is `(1, 4)`-admissible. -/
+theorem half_admissible_p1_N4 :
+    (∃ i, halfMat i 0 ≠ 0 ∧ halfMat i 1 ≠ 0) ∧
+    ∀ μ : Fin 2 → ℕ, ∑ j, μ j = 4 → ∑ i, |∑ j, halfMat i j * ((μ j : ℝ) / 4)| = 1 := by
+  refine ⟨⟨0, by norm_num [halfMat], by norm_num [halfMat]⟩, ?_⟩
+  have := stochastic_admissible_p1 (m := 2) 4 (by norm_num) halfMat
+    (fun _ _ => by norm_num [halfMat]) (fun _ => by norm_num [halfMat, Fin.sum_univ_two])
+  exact_mod_cast this
+
+/-- K-thresh: at `p = 4` the bound `2r ≤ N` of T1 cannot be weakened to `N = 2r - 1`. -/
+theorem not_forced_p4_N3 :
+    ¬ ∀ a b : Fin 2 → ℂ, (∀ k : ℕ, k ≤ 3 →
+        ∑ i, ‖((encW 2 3 k : ℝ) : ℂ) * a i + ((encW 2 3 (3 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 2) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0 := by
+  intro hall
+  obtain ⟨a, b, ⟨i, ha, hb⟩, h⟩ := exists_nondisjoint_admissible_N3 2 le_rfl
+  rcases hall a b h i with h' | h'
+  · exact ha h'
+  · exact hb h'
+
+end OIBorn.ExpThreshold
+
+#print axioms OIBorn.ExpThreshold.face_norm_left
+#print axioms OIBorn.ExpThreshold.face_norm_right
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face
+#print axioms OIBorn.ExpThreshold.disjointCols_of_admissible
+#print axioms OIBorn.ExpThreshold.exists_nondisjoint_admissible_N2
+#print axioms OIBorn.ExpThreshold.exists_nondisjoint_admissible_N3
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p6_N4
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p6_N5
+#print axioms OIBorn.ExpThreshold.identity_admissible
+#print axioms OIBorn.ExpThreshold.permPhase_face_admissible
+#print axioms OIBorn.ExpThreshold.hadamard_face_admissible
+#print axioms OIBorn.ExpThreshold.stochastic_admissible_p1
+#print axioms OIBorn.ExpThreshold.half_admissible_p1_N4
+#print axioms OIBorn.ExpThreshold.not_forced_p4_N3
