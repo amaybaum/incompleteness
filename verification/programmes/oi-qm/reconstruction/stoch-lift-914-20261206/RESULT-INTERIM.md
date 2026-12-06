@@ -1,6 +1,6 @@
 # STOCH-LIFT interim result: the one-sided QO-4 closure check (#914)
 
-**Status.** Interim record of Stage 2 (Lean-driven discovery) under the accepted plan `PLAN.md` (r4). It is model-written by the designated writer. One independent non-author result review returned REVISE, with blocking findings F1–F4 and six nits; all are applied here, in the reviewer's wording where it gave one. Nothing here is established beyond the kernel-checked statements and the exact finite computations named below. Steps marked [W] are the writer's paper derivations. Every model-instance statement is A5-scoped: it concerns the binary cubic rule, which is additive over 𝔽₂, under product Haar measure. No premise is adopted.
+**Status.** Interim record of Stage 2 (Lean-driven discovery) under the accepted plan `PLAN.md` (r4). It is model-written by the designated writer. One independent non-author result review returned REVISE, with blocking findings F1–F4 and six nits; all are applied here, in the reviewer's wording where it gave one. Its confirmation review returned CONFIRMED WITH NITS, with two wording nits, applied here in its exact wording. Nothing here is established beyond the kernel-checked statements and the exact finite computations named below. Steps marked [W] are the writer's paper derivations. Every model-instance statement is A5-scoped: it concerns the binary cubic rule, which is additive over 𝔽₂, under product Haar measure. No premise is adopted.
 
 **Goal link (§A.47).** #914, row 12 (L3), as in `PLAN.md`. The record decides, for character record algebras of the A5 test model, whether past records escape the record-correlated linear-lift bound (plan §3, QO-4).
 
@@ -71,7 +71,7 @@ Two files check standalone with `lake env lean` against Mathlib v4.33.0, with no
   - Result (kernel): the coefficients of L f vanish on the window and the target coefficient is 1. With the record subspace equal to the closed span of the window's characters (`perp_of_lawCoeff_eq_zero`), and the [W] identification of the window on the orbit, this gives δ_O = 0. P U f ≠ 0, so the instance is not vacuous in plan §3's sense.
   - Role: counterexample CE7. Dropping past closure, so that the records have finite depth, admits an exact record-correlated escape.
 - `StochLift.path_kernel_zero` and `StochLift.window_odd_not_recordEscape M`: on the single-site window of odd depth 2M+1, every finite Walsh polynomial whose law coefficients vanish on the window (δ_O = 0) is zero, so no finite Walsh polynomial escape exists.
-- `StochLift.window2_recordEscape`. On the record set `window2` = {(t,n) : n ∈ 2ℤ³, t even or t = −1}, for the field `f2` = χ(u(0)₀) − χ(u(−2)₀), the coefficients of L f2 vanish on the record set and the target coefficient is 1; with `perp_of_lawCoeff_eq_zero` and the exact identification of the record set (§5), this gives δ_O = 0. Role: counterexample CE8 (§5).
+- `StochLift.window2_recordEscape`. On the record set `window2` = {(t,n) : n ∈ 2ℤ³, t even or t = −1}, for the field `f2` = χ(u(0)₀) − χ(u(−2)₀), the coefficients of L f2 vanish on the record set and the target coefficient is 1; with `perp_of_lawCoeff_eq_zero` and the identification of the record set (§5: [W], checked exactly on t ∈ [−200, 200]), this gives δ_O = 0. Role: counterexample CE8 (§5).
 
 **Not formalized [W].**
 - The identification of an orbit sector with ℓ²(ℤ × ℤ³). This uses label freeness from the LIFT report.
@@ -105,7 +105,7 @@ Spatial terms are invisible on the target's orbit, since G_K ⊆ S² and z^nS² 
 **Depth 2 [W, with exact check].** G₂ = R′ × S. A^t e₁ = (Q_t, Q_{t−1}), with Q_t ∈ 𝔽₂[p²] for even t and Q_t ∈ p𝔽₂[p²] for odd t, and Q_{−1} = 0. Hence T₂ = 2ℤ ∪ {−1} exactly. `calc/win2check.py` confirms this on [−200, 200].
 
 The field f = (−1)^{u(0)₀} − (−1)^{u(−2)₀} has:
-- δ_O = 0 (coefficient form kernel-checked in `window2_recordEscape`, read as δ_O = 0 through `perp_of_lawCoeff_eq_zero`; the record-set identification is exact, as above);
+- δ_O = 0 (coefficient form kernel-checked in `window2_recordEscape`, read as δ_O = 0 through `perp_of_lawCoeff_eq_zero`; the record-set identification is [W], with the exact check above);
 - c = 1 and ‖f‖² = 2;
 - P U f ≠ 0, so it is not vacuous in plan §3's sense;
 - equivariance under 2ℤ³.
@@ -128,7 +128,7 @@ The escape uses one law test only, at tick −1. The defect sits at (1,0) and (�
 ## 7. Recommendation (for the owner, with the independent result review)
 
 The writer recommends that the one-sided QO-4 result become the principal theorem target, with M1 kept as its abstract layer. It consists of:
-- **Headline (A5-scoped, character record algebras).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant (`mem_of_symm_invariant`, with freeness of R² over 𝔽₂[Λ′] still to be formalized or stated as a hypothesis). Hence δ_O = δ (Part II(c)), and the RB bound of Part I applies, with the Haar constant as a hypothesis.
+- **Headline (A5-scoped, character record algebras).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant (`mem_of_symm_invariant`, with freeness of R² over 𝔽₂[Λ′] still to be formalized or stated as a hypothesis). Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis.
 - **Supplement without cocompactness.** No finite Walsh polynomial escape for any past-closed record set (`wave_not_recordEscape`). ℓ² versions are [W].
 - **Necessity.** CE7 (finite depth, single site) and CE8 (depth-2 window on 2ℤ³, failing testability) show that past closure and testability are needed. The odd-depth no-escape result is a control.
 
