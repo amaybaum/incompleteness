@@ -1,10 +1,11 @@
 # READINESS BUDGET: bounded plan (#1794)
 
-**Status.** Draft, awaiting independent review. Planning only: no proof, Lean file or computation
-exists under this plan. Sources read at `be73d0a375e223d4f21f4d29d4775145e2614ca6` (main plus the
-observer-foundations Q1 record), and the R3 record at `e192c23a` on
-`research/obsfound-r3-1794-20261206` (under review; cited for orientation only, no statement here
-uses it as a premise).
+**Status.** Draft, awaiting independent review; independent review 1 of `2ba549bf` (REVISE) is
+applied. Planning only: no proof, Lean file or computation exists under this plan. Sources read at
+`be73d0a375e223d4f21f4d29d4775145e2614ca6` (main plus the observer-foundations Q1 record), and the
+R3 record at `79184fa0` on `research/obsfound-r3-1794-20261206`, section 14.8 and its
+readiness-budget paragraph (under review; cited for orientation only, no statement here uses it as
+a premise).
 
 **Accountable Issue.** #1794 (OI-OBS-FOUND). Related, read-only: #1147 (O-RDY), #1305 (GAMMA-1),
 #1112 (ARROW-1). #1147's existing block is not lifted; this plan executes no O-RDY obligation.
@@ -23,11 +24,18 @@ bounded research plans, using existing Lean groundwork. I authorize Lean-driven 
 those scopes following independent plan acceptance." Execution starts only after independent
 acceptance of this plan. No premise adoption, freeze, merge or `workflow_dispatch` is authorized.
 
+**Owner check** (`amaybaum`, about 2026-12-06T10:14Z, recorded at #914 comment 7455723609),
+verbatim: "Existence: Can ready configurations exist naturally within the underlying system?"
+"Accessibility: Can an embedded observer locate and utilize those configurations?" "Renewability:
+Can the observer repeatedly obtain readiness without exhausting its available resources?" "This
+distinction also connects naturally to R3's capability ladder." Section 4 applies it.
+
 **Goal link (§A.47).** #914 (OI–QM reconstruction), through #1794's H-prep and OF-4 questions. The
 work decides, at the stated scope, which logical relations hold between three requirements the
 corpus states separately (H-prep, a past hypothesis, and the record-conditioning clause of posit
-(iv)): which implications hold, with what cost, and which fail by counterexample. It decides this
-whichever way the directions come out.
+(iv)): which implications hold, with what cost, and which fail by counterexample; and, for
+readiness, what existence, accessibility and renewability each cost. It decides this whichever way
+the directions come out.
 
 ***
 
@@ -48,9 +56,13 @@ Three explanations of a departure are kept apart throughout:
   that the dynamics leaves invariant; no complement is sampled, so there is no selection
   probability.
 
-Posit (iv)'s clause reads as (C) or as (S) depending on whether "invariant" or "compatible with
-records" governs when the record event is not invariant. The plan treats that as an open reading
-question and proves what each reading supplies.
+As a law on `Ω`, (S) is an invariant (N) law with `D = log(|Ω|/|Ω*|)` (`RB-3c`(iv)). No finite
+kernel statement distinguishes (S) from an invariant (N) law: whether the complement is sampled is
+a matter of interpretation. The mathematical contrasts are two: invariant versus non-invariant laws
+(`RB-3c` against `RB-3a`, `RB-4`), and conditioning versus a global law, which differ in cost
+(`D_∞` against `D`, `RB-3b`). Posit (iv)'s clause reads as (C) or as (S) depending on whether
+"invariant" or "compatible with records" governs when the record event is not invariant; the plan
+treats that as an open reading question and proves what each reading supplies.
 
 Three kinds of result are kept distinct: **mathematical discovery** (a statement about finite
 bijections and the kernel's `leap`); **physical applicability** (whether OI's substratum satisfies
@@ -67,21 +79,20 @@ plan's subject, and is stated for every rule in the class.
 
 | Identifier | Module | Use |
 | --- | --- | --- |
-| `relEnt`, `unif`, `push`, `evolve` | `OIBridge/PrepRegressBudget.lean`, namespace `OIBridge.PrepRegressBudget` | sum-form `D(p‖μ)`, uniform law, pushforward |
-| `relEnt_evolve`, `relEnt_evolve_unif`, `relEnt_unif` | same | conservation; `D(p‖u) = log|S| − H(p)` |
-| `transfer_identity`, `transfer_identity_evolve`, `multi_record_bound` | same | exact transfer; record cost |
+| `relEnt`, `unif`, `push`, `evolve`, `relEnt_evolve_unif`, `relEnt_unif` | `OIBridge/PrepRegressBudget.lean`, `OIBridge.PrepRegressBudget` | sum-form `D(p‖μ)`; conservation; `D(p‖u) = log|S| − H(p)` |
+| `multi_record_bound`, `mismatch`, `comparison_bound` | same | record cost; the comparison-law pattern |
 | `marg`, `entropy`, `sum_mul_log_le`, `entropy_le_log_card` | `OIBridge/FiniteEntropy.lean`, `OIBridge.FiniteEntropy` | pushforward law; Gibbs |
-| `DependsOnlyOn`, `CouplingGraph`, `ball`, `iterate_dependsOnlyOn_ball` | `OIBridge/RegionTower.lean`, `OIBridge.RegionTower` | the causal cone (Main §3.3) |
-| `Conf`, `glob`, `patch` | `OIBridge/RegionTower.lean`, `OIBridge/QuasilocalAlgebra.lean` | region configurations |
+| `CouplingGraph`, `ball`, `iterate_dependsOnlyOn_ball`, `Conf`, `confRestrict` | `OIBridge/RegionTower.lean`, `OIBridge.RegionTower` | the causal cone (Main §3.3); region configurations |
+| `glob`, `patch` | `OIBridge/QuasilocalAlgebra.lean`, `OIBridge.QuasilocalAlgebra` | global ↔ region configurations |
 | `leap`, `swapLayer`, `leapEquiv`, `leapEquiv_symm_apply` | `OIBridge/SecondOrderCircuit.lean` | the update of (xiii), any `F` |
-| `Rule`, `gateRegion`, `leapFiniteRange` | `OIBridge/SecondOrderLayer.lean`, `OIBridge/SecondOrderDrive.lean` | finite-range data of `leap`; `gateRegion R i` contains `i` |
-| `reciprocal_flux` | `OIBridge/MeasuredReciprocity.lean` | reversal pattern `φ.symm x = Θ (φ (Θ x))` |
-| `waveS_time_reversal_invariant` | `verification/lean/OI_Time_Reversal.lean` | trajectory-level reversal (no law) |
-| `lin_prep`, `lin_prep_proj`, `wave_noslice`, `HoldsRecord` | Q1 record `lean/ObsFoundRecord.lean`, `ObsFound` | dynamical layer; not reused as premises |
-| `InformationTheory.klDiv_map_le` | Mathlib | data processing, measure form (a possible bridge; not required) |
+| `Rule`, `gateRegion`, `leapFiniteRange` | `OIBridge/SecondOrderLayer.lean`, `OIBridge/SecondOrderDrive.lean` | finite-range data of `leap`; `gateRegion ρ i` contains `i` |
+| `waveF` | `OIBridge/SubstratumInterfaceAudit.lean` | `X-6`'s instance (`waveF d L q α`) |
+| `HoldsRecord` | Q1 record `lean/ObsFoundRecord.lean`, `ObsFound` | the record notion; restated verbatim in the plan file (that file is not an importable module) |
 
-Not available: Pinsker's inequality (not in Mathlib at the pinned version); a law-level Loschmidt
-statement; a cone-localized departure bound.
+`RB-4b` follows the `reverse_pow` pattern of `OIBridge/MeasuredReciprocity.lean`. Mathlib's
+`InformationTheory.klDiv_map_le` (import `KullbackLeibler.DataProcessing`) may replace `RB-1c`
+through a bridge if that is shorter. Not available: Pinsker's inequality at the pinned Mathlib; a
+law-level Loschmidt statement; a cone-localized departure bound.
 
 ## 3. Registered statements
 
@@ -90,17 +101,26 @@ New definitions, in the plan's own file `lean/ReadinessBudget.lean`, namespace `
 
 ```lean
 open OIBridge.PrepRegressBudget OIBridge.FiniteEntropy OIBridge.RegionTower
+  OIBridge.QuasilocalAlgebra
 
 /-- `g` is balanced: it pushes the uniform law to the uniform law. -/
 def Balanced {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β] (g : α → β) : Prop :=
   marg (unif α) g = unif β
 
 /-- The uniform law on a nonempty finset `E`: `U(· | E)`. -/
-def condUnif {α : Type*} [DecidableEq α] (E : Finset α) (a : α) : ℝ :=
+noncomputable def condUnif {α : Type*} [DecidableEq α] (E : Finset α) (a : α) : ℝ :=
   if a ∈ E then (E.card : ℝ)⁻¹ else 0
 
 /-- A law: nonnegative, total mass one. -/
 def IsLaw {α : Type*} [Fintype α] (p : α → ℝ) : Prop := (∀ a, 0 ≤ p a) ∧ ∑ a, p a = 1
+
+/-- Readiness: the law of the readout `r` under `p` is a point mass. -/
+def ExactlyReady {α β : Type*} [Fintype α] [DecidableEq β] (p : α → ℝ) (r : α → β) : Prop :=
+  ∃ y, marg p r = fun z => if z = y then 1 else 0
+
+/-- Q1's record notion (`ObsFound.HoldsRecord`), restated verbatim. -/
+def HoldsRecord {S V Z : Type*} (φ : S → S) (o : S → V) (P : Set S) (t : ℕ) (q : S → Z) : Prop :=
+  ∃ d : V → Z, ∀ s ∈ P, d (o (φ^[t] s)) = q s
 
 /-- The cone map: `R`'s configuration at `t` as a function of the configuration on
 `ball G R t` at `0`, read through any completion `s₀` (independent of `s₀` by
@@ -110,95 +130,162 @@ def coneMap {ι Q : Type} [DecidableEq ι] (φ : (ι → Q) → (ι → Q)) (G :
   fun y => glob R (φ^[t] (patch (ball G R t) s₀ y))
 ```
 
-Tags: **T** target, **C** control, **X** countercontrol. Each of `RB-*` is a separate question with
-its own status.
+**Readiness.** A region `R` is *ready* at `t` under a law when `ExactlyReady` holds for its
+readout `glob R` at `t` (on `leap`'s carrier, for the pair `Q = V × V`: R3's "prepared"). Readiness
+of the current slice alone (R3's "slice prepared") is `ExactlyReady` for the slice readout; it
+costs `|R|·log|V|` by one more balanced projection (`RB-1d`). A *record* is `HoldsRecord`.
 
-**RB-1 (C), conservation and data processing.**
-- `RB-1a` (C): reuse `relEnt_evolve_unif`; no new statement.
-- `RB-1b` (C): `relEnt_nonneg : IsLaw p → 0 ≤ relEnt p (unif α)` (from `relEnt_unif`,
+Tags: **T** target, **C** control, **X** countercontrol; **E**, **A**, **R** mark existence,
+accessibility and renewability (section 4). Each of `RB-*` is a separate question with its own
+status.
+
+**RB-1 (C), tools.**
+- `RB-1a`: reuse `relEnt_evolve_unif`.
+- `RB-1b`: `relEnt_nonneg : IsLaw p → 0 ≤ relEnt p (unif α)` (from `relEnt_unif`,
   `entropy_le_log_card`).
-- `RB-1c` (C): `relEnt_marg_le (hp : IsLaw p) (hg : Balanced g) :
+- `RB-1c`: `relEnt_marg_le (hp : IsLaw p) (hg : Balanced g) :
   relEnt (marg p g) (unif β) ≤ relEnt p (unif α)`. Route: `sum_mul_log_le` against
   `q a = marg p g (g a) · unif α a / unif β (g a)`, a law by `hg` (the pattern of
   `comparison_bound`).
-- `RB-1d` (C): `balanced_comp`, `balanced_proj` (composition; restriction of coordinates
-  `glob A` from `Conf B` for `A ⊆ B`).
+- `RB-1d`: `balanced_comp`; `balanced_restrict (hAB : A ⊆ B) : Balanced (confRestrict hAB)`.
+- `RB-1e`: `relEnt_condUnif (hE : E.Nonempty) :
+  relEnt (condUnif E) (unif α) = Real.log (Fintype.card α / E.card)`.
 
-**RB-2 (T), light-cone readiness budget.**
-- `RB-2a` (T, finite carrier, any finite-range bijection):
-  `cone_budget [Fintype ι] [Fintype Q] (φ : Equiv.Perm (ι → Q)) (G : CouplingGraph ⇑φ)
-  (R : Finset ι) (t : ℕ) (s₀ : ι → Q) (p : Conf (ball G R t) Q → ℝ) (hp : IsLaw p) :
-  relEnt (marg p (coneMap ⇑φ G R t s₀)) (unif (Conf R Q)) ≤ relEnt p (unif (Conf (ball G R t) Q))`.
-  Balancedness of `coneMap` follows from `φ` preserving `U` and `RB-1d`.
-- `RB-2b` (T, any site set, the update of (xiii) with any `F`): the same conclusion for
-  `φ = leap R.F`, `G = (leapFiniteRange R).toCouplingGraph`, `R : Rule ι V`, `[Fintype V]`,
-  `[AddCommGroup V]`, with **no** `Fintype ι`. Route: prove `Balanced (coneMap …)` directly by
-  induction on `t`: one step from `ball G R (k+1)` to `ball G R k` is
-  `(p, c) ↦ (c, F c − p)` with `c` on the larger set, so every fibre has
-  `|V|^(2·|ball (k+1) \ ball k|)` points (uses `i ∈ gateRegion R i`).
-- `RB-2c` (T, tightness): for `RB-2a`'s data and every `r : Conf R Q`, the law
+**RB-2 (T, E), light-cone readiness budget.**
+- `RB-2a` (finite carrier, any finite-range bijection):
+  `cone_budget [Fintype ι] [Fintype Q] [DecidableEq Q] (φ : Equiv.Perm (ι → Q))
+  (G : CouplingGraph ⇑φ) (R : Finset ι) (t : ℕ) (s₀ : ι → Q) (p : Conf (ball G R t) Q → ℝ)
+  (hp : IsLaw p) : relEnt (marg p (coneMap ⇑φ G R t s₀)) (unif (Conf R Q)) ≤
+  relEnt p (unif (Conf (ball G R t) Q))`. Balancedness of `coneMap` follows from `φ` preserving
+  `U`, the cone lemma and `RB-1d`.
+- `RB-2b` (any site set, the update of (xiii) with any `F`): the same conclusion for
+  `ρ : Rule ι V`, `φ = leap ρ.F`, `G = (leapFiniteRange ρ).toCouplingGraph`, with `[Fintype V]`,
+  `[DecidableEq V]`, `[AddCommGroup V]` and **no** `Fintype ι`. Route: `Balanced (coneMap …)` by
+  induction on `t`: one step from `ball G R (k+1)` to `ball G R k` is `(p, c) ↦ (c, F c − p)` with
+  `c` on the larger set, so every fibre has `|V|^(2·|ball (k+1) \ ball k|)` points (uses
+  `i ∈ gateRegion ρ i`).
+- `RB-2c` (tightness): for `RB-2a`'s data and every `r : Conf R Q`, the law
   `condUnif (Finset.univ.filter (fun y => coneMap ⇑φ G R t s₀ y = r))` has relative entropy exactly
   `Real.log (Fintype.card (Conf R Q))` and pushes to the point mass at `r`.
-- Corollaries stated, not separate questions: exact readiness of `R` at `t` needs cone departure
-  `≥ |R|·log|Q|`; for disjoint `R₁`, `R₂` both exactly ready at `t`, `RB-2a` on `R₁ ∪ R₂` gives
-  `≥ (|R₁| + |R₂|)·log|Q|` in `ball G (R₁ ∪ R₂) t` (no reuse of one deficit for two ready regions).
+- Corollaries stated, not separate questions: readiness of `R` at `t` needs cone departure
+  `≥ |R|·log|Q|`; for disjoint `R₁`, `R₂` both ready at `t`, `RB-2a` on `R₁ ∪ R₂` gives
+  `≥ (|R₁| + |R₂|)·log|Q|` in `ball G (R₁ ∪ R₂) t` (no reuse of one deficit for two simultaneously
+  ready regions).
 
 **RB-3 (T), the three explanations.**
-- `RB-3a` (T, (C) ⇒ (N) in the cone): for `RB-2a`'s data and nonempty `E : Finset (Conf R Q)`,
+- `RB-3a` (E, (C) ⇒ (N) in the cone): for `RB-2a`'s data and nonempty `E : Finset (Conf R Q)`,
   with `P := condUnif (Finset.univ.filter (fun x => glob R (φ^[t] x) ∈ E))` on `ι → Q`:
   (i) `relEnt P (unif _) = Real.log (Fintype.card (Conf R Q) / E.card)`;
   (ii) `relEnt (marg P (glob (ball G R t))) (unif _) = relEnt P (unif _)`.
-  Conditioning a uniform law on a later record is an initial departure of exactly `log(1/U(E))`,
-  all of it in the record's backward cone.
+  The describer's conditioning on a later record is an initial departure of exactly `log(1/U(E))`,
+  all of it in the record's backward cone. Whether an embedded observer can hold `E` is an
+  accessibility question (`RB-6`), not decided here.
 - `RB-3b` (C, (N) ⇒ (C) and its cost): for `[Fintype Ω] [Fintype A]`, nonempty
   `E : Finset (Ω × A)`, `P := marg (condUnif E) Prod.fst`:
   `relEnt P (unif Ω) ≤ Real.log (Fintype.card Ω * ⨆ x, P x) ≤
   Real.log (Fintype.card Ω * Fintype.card A / E.card)`.
-  Attainment `RB-3b'` (C): for `n : Ω → ℕ` with `N = Σ n > 0` there are `A = Fin (sup n)` and `E`
-  with `P x = n x / N` and equality in the second inequality. The minimal conditioning cost is the
-  max-divergence `D_∞(P‖U)`, not `D(P‖U)`.
-- `RB-3c` (T, (S) supplies no usable readiness): for `[Fintype S]`, `φ : Equiv.Perm S`, a law `μ`
-  with `∀ s, μ (φ s) = μ s`, any `r : S → Y`:
-  (i) `marg (evolve φ t μ) r = marg μ r` for every `t : ℤ`; for a family `φ : σ → Equiv.Perm S`
-  sharing `μ`, the readout law is independent of the setting `σ` and of `t`;
-  (ii) if `marg μ r` is the point mass at `y₀`, then `∀ x, μ x ≠ 0 → ∀ t : ℤ, r ((φ ^ t) x) = y₀`:
-  a region ready under an invariant law is frozen on the support and holds no record;
-  (iii) `condUnif Ω*` is `φ`-invariant whenever `φ` maps `Ω*` onto itself.
+  Attainment `RB-3b'` (C): for `n : Ω → ℕ` with `Σ n > 0` there is `E` over
+  `A = Fin (Finset.univ.sup n)` with `P x = n x / Σ n` and equality in the second inequality. The
+  minimal conditioning cost is the max-divergence `D_∞(P‖U)`, not `D(P‖U)`.
+- `RB-3c` (T, invariant laws): for `[Fintype S]`, `φ : Equiv.Perm S`, `μ` with
+  `∀ s, μ (φ s) = μ s`, any `r : S → Y`:
+  (i) (C) `marg (evolve φ t μ) r = marg μ r` for every `t : ℤ`; for a family
+  `φ : σ → Equiv.Perm S` sharing `μ`, the readout law is independent of the setting `σ` and of `t`;
+  (ii) (E) with `IsLaw μ`: if `marg μ r` is the point mass at `y₀`, then
+  `∀ x, μ x ≠ 0 → ∀ t : ℤ, r ((φ ^ t) x) = y₀` (ready under an invariant law implies frozen on the
+  support);
+  (iii) (A, R) corollary of (ii), with `IsLaw μ`: for any `q : S → Z` and `t : ℕ`,
+  `HoldsRecord ⇑φ r {x | μ x ≠ 0} t q → ∃ z, ∀ x, μ x ≠ 0 → q x = z`: a holder ready under an
+  invariant law records no quantity that varies on the support (no rung (L2) of R3, hence none
+  above it), and its readiness, being frozen, is never renewed after a use;
+  (iv) (E) for nonempty `Ω* : Finset S` with `φ s ∈ Ω* ↔ s ∈ Ω*`: `condUnif Ω*` is a law, is
+  `φ`-invariant, and has `relEnt (condUnif Ω*) (unif S) = Real.log (Fintype.card S / Ω*.card)`.
+  So (S) does supply ready regions (any `r` constant on `Ω*`); it supplies none that records.
 
 **RB-4 (T), time reversal and the arrow.**
-- `RB-4a` (C): `leap_reversal : (leapEquiv F).symm x = swapLayer (leap F (swapLayer x))`.
-- `RB-4b` (T, Loschmidt, law level, any `F`): for `[Fintype ι] [Fintype V]`, a law `p` with
-  `p ∘ swapLayer = p`, `m : ℕ`, `τ : Fin m → ℤ`: the law of `k ↦ (leapEquiv F ^ τ k) x` under `p`
-  equals the law of `k ↦ swapLayer ((leapEquiv F ^ (-τ k)) x)`. Route: the `reverse_pow` pattern of
-  `MeasuredReciprocity`, restated without an invariant law.
-- `RB-4c` (T, arrow budget): for `[Fintype S]`, `φ : Equiv.Perm S`, `IsLaw p`, balanced
-  `r : S → Y`, all `s t : ℤ`:
+- `RB-4a` (C): reuse `leapEquiv_symm_apply` (`leap = swapLayer ∘ shear`).
+- `RB-4b` (Loschmidt, law level, any `F`): for `[Fintype ι] [Fintype V]`, a law `p` with
+  `∀ x, p (swapLayer x) = p x`, `m : ℕ`, `τ : Fin m → ℤ`: the law of `k ↦ (leapEquiv F ^ τ k) x`
+  under `p` equals the law of `k ↦ swapLayer ((leapEquiv F ^ (-τ k)) x)`.
+- `RB-4c` (arrow budget): for `[Fintype S] [Fintype Y] [Nonempty Y] [DecidableEq Y]`,
+  `φ : Equiv.Perm S`, `IsLaw p`, balanced `r : S → Y`, all `s t : ℤ`:
   `|entropy (marg (evolve φ t p) r) − entropy (marg (evolve φ s p) r)| ≤ relEnt p (unif S)`
   (from `RB-1c`, `RB-1b`, `relEnt_evolve_unif`). With `RB-2a`, the cone departure bounds the
   change for a region readout.
 
-**Countercontrols (X), each a kernel instance checked by `decide` or `norm_num`, never
-`native_decide`.**
-- `X-1` (the cone is the update's own): on `ι = ZMod 4`, `Q = ZMod 2`, the half-turn
-  `x ↦ x ∘ (· + 2)` is a bijection whose own coupling graph is `nbhd i = {i + 2}`. The law fixing
-  site `2` and uniform elsewhere makes site `0` ready at `t = 1`, while its marginal on the
-  nearest-neighbour ball `{3, 0, 1}` is uniform. So `RB-2a`'s inequality fails when `ball G R t` is
-  replaced by a cone of another graph; the coupling-graph hypothesis is load-bearing.
-- `X-2` (bijectivity is needed): the reset `x ↦ 0` on `ι = Fin 2`, `Q = ZMod 2` makes every
-  region ready from `U` (zero departure).
-- `X-3` (departure without readiness): for `leap (waveF 1 6 2 1)` (sites `Fin 1 → ZMod 6`), the
-  law fixing site `3`'s pair at `(0, 0)` and uniform elsewhere has departure `log 4`, and the pair
-  law of site `0` at `t = 1` is uniform (its cone `{5, 0, 1}` misses site `3`).
+**RB-6 (T, A), the cost of locating readiness.** An observer register and `m` candidate regions
+are read together by `g : Ω → Fin m × (Fin m → Y)`, balanced; `(g x).1` is the register,
+`(g x).2 j` the readout of candidate `j`, `y j` its ready value. The ready candidate is *located*
+when the register points at a candidate in its ready value.
+- `RB-6a` (located): `[Fintype Y] [Nonempty Y]`, `IsLaw p`,
+  `hloc : ∀ x, p x ≠ 0 → (g x).2 (g x).1 = y (g x).1` give
+  `Real.log (Fintype.card Y) ≤ relEnt p (unif Ω)`, with equality for `condUnif` of the located set.
+- `RB-6b` (unlocated): for balanced `h : Ω → (Fin m → Y)`, `m > 0`, and
+  `E := univ.filter (fun x => ∃ j, h x j = y j)`, the law `condUnif E` has
+  `relEnt = −Real.log (1 − (1 − (Fintype.card Y)⁻¹) ^ m)` and is minimal among laws supported in
+  `E` (some candidate ready, none located).
+- `RB-6c` (the gap): for `0 < m ≤ n`,
+  `log m + log(1 − (m − 1)/(2n)) ≤ log n + log(1 − (1 − 1/n)^m) ≤ log m`.
+  With `n = |Y|`, the minimum located departure exceeds the minimum unlocated one by between
+  `log m + log(1 − (m − 1)/(2|Y|))` and `log m`: locating which of `m` candidates is ready costs an
+  extra `log m` as `|Y|` grows. With `RB-2a` applied to `g` composed with the cone map, the cost
+  sits in the joint backward cone of register and candidates. The register's content is a record (R3's (L2), or (L3) for a copy that leaves the
+  candidates intact).
+
+**RB-7 (T, R), the cost of renewing readiness.**
+- `RB-7a` (retained copies): for `φ : Equiv.Perm (A × B)`, `IsLaw p₀`, `T : ℤ`,
+  `f : A → Fin N → Bool`, balanced `g : B → Fin N → Bool` and
+  `∀ s, evolve φ T p₀ s ≠ 0 → f s.1 = g s.2`: `N * Real.log 2 ≤ relEnt p₀ (unif (A × B))`.
+  Route: `multi_record_bound` with zero mismatch. Read with `A` the targets, `B` the record region
+  and `N = k·n`: `k` nondestructive recording cycles (R3's (L3)) whose `k` records of `n` bits are
+  retained at `T` beside what they record need `k·n·log 2` of departure, whatever reuse of one
+  holder produced them; for `|Q| = 2^b` and full records of `|H|` sites, `k·|H|·log|Q|`.
+- `RB-7b` (cone form): the same bound for the law on `ball G (A ∪ B) T`, from `RB-7a` at `T = 0`
+  on the region law and `RB-2a`.
+- `X-7` (X, destructive cycles with export): on `Bool⁴` with coordinates `(h, a, w, b)` (holder,
+  target 1, export site, target 2) and the law fixing `h = false`, uniform elsewhere (departure
+  `log 2`, by `RB-1e`), the schedule swap `h↔a`, swap `h↔w`, swap `h↔a`, swap `h↔b` makes the
+  holder ready at `t = 0` and `t = 3`, record target 1 at `t = 1` and target 2 at `t = 4`, with
+  target 1's record retained at `w` from `t = 2` on. Two ready-then-record cycles thus use one
+  supply of `log 2`: a destructive record exported to a free site, which then hands its free content
+  to the emptied target site, evades `RB-7a`'s `k`-fold cost.
+- Not registered, OPEN: the renewal cost under `leap` when every site outside holder and targets
+  starts fixed (R3's (L5) setting, where each reset consumes one supplied readiness); it depends on
+  R3's dynamical results, which are under review.
+
+**Countercontrols (X), each a kernel instance; short tactic proofs (`simp`, `decide` on small
+carriers, `norm_num`, `Real.log` lemmas) are allowed, `native_decide` never.**
+- `X-1` (the cone is the update's own): on `ZMod 4` sites, the half-turn `x ↦ x ∘ (· + 2)` and the
+  law fixing site `2` make site `0` ready at `t = 1` while its marginal on the nearest-neighbour
+  ball `{3, 0, 1}` is uniform. Illustration: the nearest-neighbour graph is not a coupling graph of
+  the half-turn.
+- `X-2` (bijectivity): the reset `x ↦ 0` makes every region ready from `U`. Illustration: the reset
+  is not a permutation.
+- `X-3` (local departure without local readiness): for `leap (waveF 1 6 2 1)` (sites
+  `Fin 1 → ZMod 6`), the law fixing site `3`'s pair at `(0, 0)` and uniform elsewhere has
+  departure `log 4`, and the pair law of site `0` at `t = 1` is uniform (its cone `{5, 0, 1}` misses
+  site `3`).
+- `X-8` (departure in correlations only): on `Fin 2 → Bool` with `φ = id` (or the swap of the two
+  sites), the law `condUnif {x | x 0 = x 1}` has departure `log 2` (`RB-1e`) and, for every nonempty
+  `R ⊆ {0, 1}`, `¬ ExactlyReady (condUnif {x | x 0 = x 1}) (glob R)` at every `t`: the singletons
+  are uniform and the pair is not a point mass.
 - `X-4` (no extension, no conditioning): the law `(2/3, 1/3)` on `Bool` is not `condUnif E` for any
-  `E : Finset Bool`; with `A = Fin 2` it is (cost `log(4/3) > D`).
-- `X-5` (setting dependence needs (N) or (C)): `S = Bool × Bool`, settings `id` and the swap; the
-  point mass at `(true, false)` gives different laws of `Prod.fst`; `U` conditioned on the
-  setting-dependent event `{fst = true}` under the swap setting does as well.
-- `X-6` (departure without one-sided arrow): `leap (waveF 1 4 2 1)` (`waveF` from
-  `OIBridge.SubstratumInterfaceAudit`, sites `Fin 1 → ZMod 4`) with the law uniform on
-  `{x | (∀ i, (x i).1 = (x i).2) ∧ (x 0).2 = 0}`, which is `swapLayer`-invariant with departure
-  `5 log 2`. The pair at site `0` takes one value at `t = 0` and two values at `t = 1` and at
-  `t = −1` (support counts as `Finset.card` of images). With `RB-4b` the profile is symmetric: the
+  `E : Finset Bool`; with `A = Fin 2` it is the marginal of `condUnif E` for
+  `E = {(true, 0), (true, 1), (false, 0)}`, cost `log(4/3)`. Proof plan for `log(4/3) > D`: expand
+  `relEnt` over `Bool` to `D = log(4/3) − (log 2)/3` (`Real.log_div`, `Real.log_mul`), then
+  `Real.log_pos` for `log 2 > 0`.
+- `X-5` (setting dependence needs (N) or (C)): `S = Bool × Bool`, settings `id` and `Prod.swap`,
+  readout `Prod.fst` after the setting. Under the point mass at `(true, false)` the readout is
+  `true` under `id` and `false` under the swap. Under `U(· | E)` with
+  `E = {x | (Prod.swap x).1 = true}` the readout law is uniform under `id` and the point mass at
+  `true` under the swap.
+- `X-6` (departure without one-sided arrow): `leap (waveF 1 4 2 1)` with the law uniform on the
+  8-point set `{x | (∀ i, (x i).1 = (x i).2) ∧ (x 0).2 = 0}`, `swapLayer`-invariant, departure
+  `log(256/8) = 5 log 2`. Route: parametrize the set by `c : ZMod 2 × ZMod 2 × ZMod 2`
+  (`emb c` puts `(0, 0)` at site `0` and `(cⱼ, cⱼ)` at site `j = 1, 2, 3`); `simp` with
+  `leap_apply`, `waveF`, `curOf`, `dir` gives site `0`'s pair as `(0, 0)` at `t = 0`,
+  `(0, c₁ + c₃)` at `t = 1` and `(c₁ + c₃, 0)` at `t = −1`; two
+  values of `c` then show two values at `t = ±1`. With `RB-4b` the profile is symmetric: the
   departure gives a two-sided arrow, not a one-sided one.
 
 **RB-5, hypothesis CO by direction (§A.34).** Each row is its own question; no equivalence is
@@ -207,17 +294,47 @@ asserted under any outcome.
 | Question | Statement | Decided by |
 | --- | --- | --- |
 | CO-1 | H-prep at `(R, t)` ⇒ initial departure `≥ |R|·log|Q|` in `ball G R t` | `RB-2a`/`RB-2b`, `RB-2c` |
-| CO-2 | initial departure ⇒ H-prep somewhere | `X-3` (refutes the local form) |
-| CO-3 | (C) ⇒ (N), cost `log(1/U(E))`, cone-localized | `RB-3a` |
+| CO-2 | initial departure ⇒ H-prep of some nonempty region at some time | `X-8` (refutes) |
+| CO-2ℓ | initial departure in the past cone of `(R, t)` ⇒ H-prep at `(R, t)` | `X-3` (refutes) |
+| CO-3 | (C) ⇒ (N), cost `log(1/U(E))`, cone-localized (existence) | `RB-3a` |
 | CO-4 | (N) ⇒ (C), cost `D_∞ ≥ D` | `RB-3b`, `RB-3b'`, `X-4` |
-| CO-5 | (S) ⇒ H-prep usable for recording | `RB-3c`(ii) (refutes) |
+| CO-5e | (S) ⇒ some ready region (existence) | `RB-3c`(iv) |
+| CO-5u | (S) ⇒ a ready holder that records (use) | `RB-3c`(ii), (iii) (refutes) |
 | CO-6 | visible arrow ⇒ departure, with magnitude bound | `RB-4c` |
 | CO-7 | departure ⇒ one-sided arrow | `RB-4b`, `X-6` (refutes) |
 
 Not registered: whether H-prep implies an arrow or the converse, and whether posit (iv)'s intended
 reading is (C) or (S); both are recorded as open.
 
-## 4. Decision rules and productivity test
+## 4. Existence, accessibility, renewability
+
+| Target | Existence | Accessibility | Renewability |
+| --- | --- | --- | --- |
+| `RB-2a`/`2b`/`2c`, CO-1 | cone cost of a ready `(R, t)` | — | — |
+| `RB-2` corollary | simultaneous readiness of disjoint regions | — | — |
+| `RB-3a`, CO-3 | (C) as a cone departure, in the description | `RB-6` | — |
+| `RB-3b`, CO-4 | cost of representing (N) by (C) | — | — |
+| `RB-3c`(i) | — | settings cannot change readout laws under an invariant law | — |
+| `RB-3c`(ii), (iv), CO-5e | ready regions exist under (S), frozen | — | — |
+| `RB-3c`(iii), CO-5u | — | no record by a ready holder | no renewal after a use |
+| `RB-6` | — | extra `≈ log m` to locate one of `m` | — |
+| `RB-7`, `X-7` | — | — | `k` retained copies cost `k`-fold; exported destructive records do not |
+| CO-2, CO-2ℓ (`X-8`, `X-3`) | departure need not give readiness | — | — |
+| `RB-4`, CO-6, CO-7 | the arrow, not readiness | — | — |
+
+**R3's capability ladder** (R3 record at `79184fa0`, section 14.8, orientation only):
+- **(L1) transfer** ↔ `RB-2`, `RB-2b`: R3's D5 and G say the update moves readiness and never
+  creates it; `RB-2` is that statement as a law-level inequality.
+- **(L2) destructive measurement** ↔ `RB-3c`(iii): a holder ready under an invariant law cannot
+  measure.
+- **(L3) nondestructive recording** ↔ the `RB-2` corollary and `RB-7a`: a copy needs a ready site
+  (`no_copy_unready`), so each retained copy consumes cone departure.
+- **(L4) persistent memory** ↔ `RB-3c`(i), `RB-4`: a stationary law gives no window that begins.
+- **(L5) reuse** ↔ `RB-7`, `X-7` and the OPEN item there: R3 finds each reset consumes one supplied
+  readiness when the environment starts fixed; `X-7` shows a free export site removes that cost for
+  destructive records.
+
+## 5. Decision rules and productivity test
 
 Per statement, generated from the kernel output alone:
 - **PROVED:** the file checks with `lake env lean`, no `sorry`, no `native_decide`, and
@@ -231,80 +348,79 @@ CO-rows take the status of their deciding statements: PROVED or REFUTED as liste
 deciding statement is OPEN or any control fails.
 
 **Productivity (§A.31), fixed now.** CONFIRMING (standard, expected): `RB-1`, `RB-3b` (rejection
-sampling), `RB-3c`(i) (stationarity under an invariant law), `RB-4a`, `RB-4b` (Loschmidt). A **gem**
-iff at least one of the following holds, each strictly stronger than restating conservation and
-each constraining H-prep, the past hypothesis or posit (iv):
-- `RB-2b` proved: a cone budget for (xiii) with any `F` and no finite carrier;
-- `RB-3a` and `RB-3b` both proved: (C) costs `D_∞` where (N) costs `D`, so the two explanations
-  are not resource-equivalent except for laws flat on their support, while conditioning on a later
-  record is exactly a cone-localized initial departure;
-- `RB-3c`(ii) proved: reading (S) of posit (iv) cannot supply a holder that ever records, so H-prep
-  for recording needs (N) or (C);
-- any registered target REFUTED.
-Everything else is ELABORATING or CONFIRMING. "NEW" is claimed at corpus scope only.
+sampling), `RB-3c`(i) (stationarity), `RB-4a`, `RB-4b` (Loschmidt). ELABORATING by default (true,
+near the obvious restatement of conservation, data processing, conditioning or stationarity):
+`RB-2a`, `RB-2b`, `RB-2c`, `RB-3a`, `RB-3c`(ii)–(iv), `RB-4c`, `RB-7a`, and every countercontrol. A
+**gem** iff at least one of the following holds:
+- `RB-6` proved in full: an accessibility bound, the price of locating readiness;
+- `RB-7b` proved together with `X-7`: a renewability bound in the cone, with the retained/exported
+  boundary shown;
+- a registered target whose hypotheses were checked at plan acceptance is REFUTED.
 
-## 5. Controls
+A statement that is false only through a drafting defect (a missing hypothesis, an ill-typed term)
+is reformulated, not counted. "NEW" is claimed at corpus scope only.
 
-`RB-1a`–`RB-1d` establish the two tools every target uses (conservation; data processing under a
-balanced map). `RB-4a` establishes the reversal symmetry `RB-4b` consumes. `RB-2c` shows `RB-2a` is
-not vacuous (the bound is attained). Countercontrols `X-1` and `X-2` show that `RB-2`'s locality
-and bijectivity hypotheses are each load-bearing; `X-3`, `X-4`, `X-6` show that the converses CO-2,
-CO-4 (without extension) and CO-7 fail; `X-5` shows setting independence fails once the law is not
-invariant. If any control fails, every verdict depending on it is void and the run stops.
+## 6. Controls
 
-## 6. Scope
+`RB-1` establishes the tools every target uses (conservation; data processing under a balanced map;
+the departure of a conditioned law). `RB-4a` establishes the reversal symmetry `RB-4b` consumes.
+`RB-2c` and `RB-6a`'s equality show the bounds are attained. `X-3`, `X-4`, `X-6`, `X-7` and `X-8`
+decide the converses as listed in RB-5 and section 4; `X-5` shows setting independence fails once
+the law is not invariant; `X-1` and `X-2` illustrate the locality and bijectivity hypotheses. If any
+control fails, every verdict depending on it is void and the run stops.
 
-- Model class: finite bijections of finite carriers (`RB-1`, `RB-2a`, `RB-3`, `RB-4c`); the update
-  `leap F` of (xiii) with any `F`, finite alphabet, any site set (`RB-2b`); finite site sets for
-  `RB-4b`. Read as statements about OI's substratum, they are conditional on (viii), (xiii), and for
-  the cone on a coupling graph as in §3.3; nothing uses (x) except `X-6`'s instance.
+## 7. Scope
+
+- Model class: finite bijections of finite carriers (`RB-1`, `RB-2a`, `RB-3`, `RB-4c`, `RB-6`,
+  `RB-7`); the update `leap F` of (xiii) with any `F`, finite alphabet, any site set (`RB-2b`);
+  finite site sets for `RB-4b`. Read as statements about OI's substratum, they are conditional on
+  (viii), (xiii), and for the cone on a coupling graph as in §3.3; nothing uses (x) except the
+  `waveF` instances.
 - Laws are finite, sum-form; `relEnt` equals `D` when `p ≪ μ`, which holds for `μ = U`.
 - Not claimed: any statement about where an initial departure comes from; physical selection of a
-  global law; quantum statistics; fringe visibility bounds (Pinsker is unavailable and not
-  registered); multi-time readiness reuse (a held ready state costs once; recording costs are
-  `multi_record_bound`'s); the dynamical layer (R1, R2 stay pending).
+  global law; quantum statistics; energy; fringe visibility bounds (Pinsker is unavailable and not
+  registered); the renewal cost in R3's (L5) setting (OPEN, `RB-7`); the dynamical layer (R1, R2
+  stay pending).
 - H-prep, posit (iv), (xiv) measurement independence and every other premise keep their statuses.
   No posit is adopted, weakened or proposed; a suggestion would go to the owner under §A.29.
 
-## 7. Resources and stops
+## 8. Resources and stops
 
 - One writer agent and one independent non-author reviewer; at most two writer sessions.
 - Local `lake env lean` on the single plan file only (§A.40); no CI dispatch, no `OIBridge` edits.
 - **Stop:** if `RB-2a` is not PROVED after one session (or three distinct failed proof routes,
-  whichever first), stop and record it OPEN with the gap; `RB-2b`, `RB-3a` and CO-1 are then OPEN.
-  `RB-2b` alone may be dropped to OPEN after one route fails without stopping the rest.
+  whichever first), stop and record it OPEN with the gap; `RB-2b`, `RB-3a`, `RB-7b` and CO-1 are
+  then OPEN. `RB-2b` alone may be dropped to OPEN after one route fails without stopping the rest.
 - Stop on any failed control, on a disk measurement below §A.40's thresholds, or on a provenance
   anomaly (§A.26).
 
-## 8. Invariant → checkpoint
+## 9. Invariant → checkpoint
 
 | Property asserted of the execution | Checkpoint |
 | --- | --- |
 | Registered statements unchanged, or each change recorded | diff of the Lean statements against §3 in the result review |
-| No `sorry`, no `native_decide` | `grep` of the file; `lake env lean` exit status 0 |
-| Axioms within the rule | `#print axioms` lines at the end of the file, read in the record |
-| Controls pass before any target verdict | file order: controls first; their `#print axioms` lines |
+| Verdicts as section 5 defines them | `lake env lean` exit status 0; `grep` for `sorry`, `native_decide`; `#print axioms` lines read in the record |
+| Controls pass before any target verdict | file order: controls first |
 | No edits outside the plan directory | `git diff --stat` against the base in the result review |
-| No premise status changed | result review checks the record's scope section against §6 |
-| Budget kept | session count stated in the record |
+| No premise status changed; budget kept | result review checks the record's scope section against §7 and its session count |
 
-## 9. Literature
+## 10. Literature
 
-Queries run (standard web search): "reversible cellular automaton relative entropy light cone
-bound data processing balanced local rule Hedlund uniform measure"; "rejection sampling acceptance
-probability max-divergence optimal conditioning cost postselection D_max". Known: conservation of
-`D(μ‖U)` under bijections and data processing (standard); surjective cellular automata preserve the
-uniform Bernoulli measure (Hedlund 1969), which is `RB-2b`'s balancedness in general form;
-entropy redistribution by surjective automata under noise (Taati, arXiv:2105.00725); rejection
-sampling's acceptance probability `1/max(P/Q)` (von Neumann 1951) and the max-relative entropy
-(Datta 2009), which is `RB-3b`; Loschmidt's reversibility objection and the past hypothesis
-(Albert 2000), which is `RB-4b` in substance. No source found states the cone-localized form of
-postselection (`RB-3a`) or the invariant-selection no-record statement (`RB-3c`(ii)); the search was
-not exhaustive. Known mathematics is formalized only where a target consumes it (`RB-1`, `RB-3b`,
-`RB-4a`) and is classified CONFIRMING; Mathlib's `klDiv_map_le` may replace `RB-1c` through a
-bridge if that is shorter.
+Short web search (queries on reversible cellular automata with relative entropy and light-cone
+bounds, and on rejection sampling with max-divergence). Known: conservation of `D(μ‖U)` under
+bijections and data processing (standard); surjective cellular automata preserve the uniform
+Bernoulli measure (Hedlund 1969), which is `RB-2b`'s balancedness in general form; entropy
+redistribution by surjective automata under noise (Taati, arXiv:2105.00725); rejection sampling's
+acceptance probability `1/max(P/Q)` (von Neumann 1951) and the max-relative entropy (Datta 2009),
+which is `RB-3b`; Loschmidt's objection and the past hypothesis (Albert 2000; Earman 2006), which
+is `RB-4b` in substance; final-boundary-condition ensembles in reversible automata (Schulman 1997)
+and two-time ensembles (Aharonov, Bergmann and Lebowitz 1964), which treat `RB-3a`'s comparison
+qualitatively; "no records in equilibrium" (Reichenbach's branch systems; Wolpert 1992), which is
+`RB-3c`(iii) in substance. No source found states the cone-localized form of postselection
+(`RB-3a`), the location gap (`RB-6`) or the retained/exported renewal boundary (`RB-7`, `X-7`); the
+search was not exhaustive.
 
-## 10. Recipe
+## 11. Recipe
 
 From `verification/lean-mathlib` at a checkout with the pinned packages:
 
