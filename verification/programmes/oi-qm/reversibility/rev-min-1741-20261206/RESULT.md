@@ -136,7 +136,7 @@ K7=pass
 X1 support restriction needed in C2: pass
 X2 non-diagonal mu_H breaks C1: pass
 X3 FI_1 without FI_2 found: pass
-X4 kernel permMatrix convention gives phi^-1 populations, differing from phi's: FAIL
+X4 kernel permMatrix convention gives phi^-1 populations, differing from phi's: FAIL (reported, not gated: replaced by X4b by owner decision, #1741 comment 7464460748)
 X4b the same under the prior delta_0: pass
 Phi~ != Phi^F at t=1, uniform prior, fibrewise injective non-injective F on |H|=3: [((0, 0), (0, 0)), ((0, 1), (0, 0)), ((0, 2), (0, 0)), ((1, 0), (0, 1)), ((1, 1), (0, 1)), ((1, 2), (1, 0))]
 VERDICT: every check holds on every enumerated member; controls green
