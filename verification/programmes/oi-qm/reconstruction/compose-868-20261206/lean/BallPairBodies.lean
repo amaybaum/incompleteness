@@ -1,6 +1,6 @@
 /-
-  BallPairBodies.lean — COMPOSE-868, targets T2a, T2b and T2b′: for two copies of the ball the
-  weak composite interface (COMP-1) does not determine the joint body.
+  BallPairBodies.lean — COMPOSE-868, targets T2a, T2b, T2b′ and T2c: for two copies of the ball
+  the weak composite interface (COMP-1) does not determine the joint body.
 
   On the coordinate model `Model.modelData 3 3` with factor bodies `ball3`, the diagonal tables
   `diagM s` (`s` a sign vector) are normalized and nonnegative on every product of effects, so
@@ -8,11 +8,24 @@
   by an explicit linear functional with value `-2`. Hence `ball3MinComposite.Ω` is a proper subset
   of `ball3MaxComposite.Ω`: two distinct locally tomographic composites over the same product data.
 
+  T2c. The tables whose image under the Pauli dictionary of `EqvK2Schema` is positive semidefinite
+  (`Q3`) contain the product states (`prodState_mem_Q3`, through `Matrix.PosSemidef.kronecker`) and
+  lie in the maximal cone (`Q3_subset_maxCone`). Their normalized part `ΩQ` is the body of a third
+  locally tomographic composite over the same product data (`quantumComposite`), strictly between
+  the minimal and the maximal body (`three_bodies`): the singlet table `diagM (fun _ => -1)` is in
+  `ΩQ` and not in the minimal body, and `diagM (fun _ => 1)` is in the maximal body and not in `Q3`.
+
+  CHSH countercontrol for T1d (`chsh_countercontrol`): with the tests `(1 + a · x) / 2` on `ball3`
+  and the correlation convention of `ClassicalComposition.lean`, the CHSH combination is `14/5` at
+  `diagM (fun _ => 1)` and `-14/5` at the singlet table, by exact arithmetic.
+
   Conditional mathematics on the interface; nothing here supplies the interface from an OI
   construction or selects a joint body.
 -/
 import OIBridge.CompositeInterface
 import OIBridge.CompositeDimension
+import OIBridge.EqvK2Converse
+import Mathlib.Analysis.Matrix.Order
 
 namespace OIBridge
 namespace Compose868
@@ -197,8 +210,280 @@ theorem diagM_not_mem_convexHull_products {s : Fin 3 → ℝ} (hs : ∀ j, s j ^
   rw [TransitiveBody.eball_three]
   exact diagM_not_mem_minBody hs
 
+/-! ### T2c: the quantum body between the minimal and maximal bodies -/
+
+section QuantumBody
+
+open Matrix EqvK2Schema MonoidalCompletion CompositeDimension
+open scoped ComplexOrder Kronecker
+
+theorem tokMat_isHermitian (v : HVec 3) : (tokMat v).IsHermitian := by
+  rw [EqvK2Converse.tokMat_eq]
+  ext i j
+  fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp
+
+theorem tensorOf_eq_kronecker (A B : Matrix (Fin 2) (Fin 2) ℂ) : tensorOf A B = A ⊗ₖ B := by
+  ext p q; rfl
+
+theorem tokMat_posSemidef {v : HVec 3} (h0 : 0 ≤ v 0)
+    (h : v 1 ^ 2 + v 2 ^ 2 + v 3 ^ 2 ≤ v 0 ^ 2) : (tokMat v).PosSemidef := by
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (tokMat_isHermitian v) fun u => ?_
+  rw [EqvK2Converse.tokMat_eq, Complex.nonneg_iff]
+  simp [dotProduct, mulVec, Fin.sum_univ_two, Complex.mul_re, Complex.mul_im]
+  constructor
+  · generalize (u 0).re = a1, (u 0).im = a2, (u 1).re = b1, (u 1).im = b2
+    have hv3 : v 3 ^ 2 ≤ v 0 ^ 2 := by nlinarith [sq_nonneg (v 1), sq_nonneg (v 2)]
+    have hP : 0 ≤ v 0 + v 3 := by nlinarith [sq_nonneg (v 0 + v 3), sq_nonneg (v 0 - v 3)]
+    have hQ : 0 ≤ v 0 - v 3 := by nlinarith [sq_nonneg (v 0 + v 3), sq_nonneg (v 0 - v 3)]
+    have hW : v 1 ^ 2 + v 2 ^ 2 ≤ (v 0 + v 3) * (v 0 - v 3) := by nlinarith
+    have key : (v 0 + v 3) * (2 * (a1 * ((v 0 + v 3) / 2 * a1 + (v 1 / 2 * b1 - -v 2 / 2 * b2)) +
+        a2 * ((v 0 + v 3) / 2 * a2 + (v 1 / 2 * b2 + -v 2 / 2 * b1)) +
+      (b1 * (v 1 / 2 * a1 - v 2 / 2 * a2 + (v 0 - v 3) / 2 * b1) +
+        b2 * (v 1 / 2 * a2 + v 2 / 2 * a1 + (v 0 - v 3) / 2 * b2)))) =
+        ((v 0 + v 3) * a1 + v 1 * b1 + v 2 * b2) ^ 2 +
+        ((v 0 + v 3) * a2 + v 1 * b2 - v 2 * b1) ^ 2 +
+        ((v 0 + v 3) * (v 0 - v 3) - v 1 ^ 2 - v 2 ^ 2) * (b1 ^ 2 + b2 ^ 2) := by ring
+    rcases eq_or_lt_of_le hP with hP0 | hPpos
+    · have h1 : v 1 = 0 := by nlinarith [sq_nonneg (v 1), sq_nonneg (v 2)]
+      have h2 : v 2 = 0 := by nlinarith [sq_nonneg (v 1), sq_nonneg (v 2)]
+      rw [← hP0, h1, h2]
+      nlinarith [mul_nonneg hQ (add_nonneg (sq_nonneg b1) (sq_nonneg b2))]
+    · have hpos : 0 ≤ (v 0 + v 3) * (2 * (a1 * ((v 0 + v 3) / 2 * a1 + (v 1 / 2 * b1 - -v 2 / 2 * b2)) +
+        a2 * ((v 0 + v 3) / 2 * a2 + (v 1 / 2 * b2 + -v 2 / 2 * b1)) +
+      (b1 * (v 1 / 2 * a1 - v 2 / 2 * a2 + (v 0 - v 3) / 2 * b1) +
+        b2 * (v 1 / 2 * a2 + v 2 / 2 * a1 + (v 0 - v 3) / 2 * b2)))) := by
+        rw [key]
+        have := mul_nonneg (sub_nonneg.mpr hW) (add_nonneg (sq_nonneg b1) (sq_nonneg b2))
+        nlinarith [sq_nonneg ((v 0 + v 3) * a1 + v 1 * b1 + v 2 * b2),
+          sq_nonneg ((v 0 + v 3) * a2 + v 1 * b2 - v 2 * b1)]
+      have := (mul_nonneg_iff_of_pos_left hPpos).mp hpos
+      linarith
+  · ring
+
+theorem tens_mem_Q3 {X Y : HVec 3} (hX0 : 0 ≤ X 0) (hX : X 1 ^ 2 + X 2 ^ 2 + X 3 ^ 2 ≤ X 0 ^ 2)
+    (hY0 : 0 ≤ Y 0) (hY : Y 1 ^ 2 + Y 2 ^ 2 + Y 3 ^ 2 ≤ Y 0 ^ 2) : tens X Y ∈ Q3 := by
+  show (dict (tens X Y)).PosSemidef
+  rw [dict_tens, tensorOf_eq_kronecker]
+  exact (tokMat_posSemidef hX0 hX).kronecker (tokMat_posSemidef hY0 hY)
+
+theorem hom_bound {x : Fin 3 → ℝ} (hx : x ∈ TransitiveBody.eball 3) :
+    0 ≤ CompositeDimension.hom x 0 ∧ CompositeDimension.hom x 1 ^ 2 + CompositeDimension.hom x 2 ^ 2 +
+      CompositeDimension.hom x 3 ^ 2 ≤ CompositeDimension.hom x 0 ^ 2 := by
+  have : ∑ j, x j ^ 2 ≤ 1 := hx
+  rw [Fin.sum_univ_three] at this
+  refine ⟨by simp [CompositeDimension.hom], ?_⟩
+  have h1 : CompositeDimension.hom x 1 = x 0 := CompositeDimension.hom_succ x 0
+  have h2 : CompositeDimension.hom x 2 = x 1 := CompositeDimension.hom_succ x 1
+  have h3 : CompositeDimension.hom x 3 = x 2 := CompositeDimension.hom_succ x 2
+  rw [h1, h2, h3, CompositeDimension.hom_zero]
+  linarith
+
+
+/-- **T2c (i).** Product states of two copies of `eball 3` have positive semidefinite dictionary
+image. -/
+theorem prodState_mem_Q3 {x y : Fin 3 → ℝ} (hx : x ∈ TransitiveBody.eball 3)
+    (hy : y ∈ TransitiveBody.eball 3) : CompositeDimension.prodState x y ∈ Q3 :=
+  tens_mem_Q3 (hom_bound hx).1 (hom_bound hx).2 (hom_bound hy).1 (hom_bound hy).2
+
+theorem ehom_bound {e : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ} (he : IsEffectOn (TransitiveBody.eball 3) e) :
+    0 ≤ ehom e 0 ∧ ehom e 1 ^ 2 + ehom e 2 ^ 2 + ehom e 3 ^ 2 ≤ ehom e 0 ^ 2 := by
+  rw [TransitiveBody.eball_three] at he
+  exact coeff_bound_of_effect he
+
+/-- **T2c (ii).** Every table with positive semidefinite dictionary image is nonnegative on every
+product of effects of `eball 3`. -/
+theorem Q3_subset_maxCone : Q3 ⊆ maxCone (TransitiveBody.eball 3) := by
+  intro ω hω e f he hf
+  have ht := tens_mem_Q3 (ehom_bound he).1 (ehom_bound he).2 (ehom_bound hf).1 (ehom_bound hf).2
+  have h := mem_dualW.mp (Q3_subset_dualW ht) ω hω
+  have heq : prodEffVal e f ω = ipW ω (tens (ehom e) (ehom f)) := by
+    simp only [prodEffVal, pairVal, ipW, tens_apply]
+    refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
+    ring
+  rw [heq]
+  exact h
+
+/-- The normalized quantum body of the ball pair. -/
+def ΩQ : Set (Carrier 3 3) := {ω | ω ∈ Q3 ∧ ω 0 0 = 1}
+
+/-- **T2c (iii).** The quantum body is convex. -/
+theorem convex_ΩQ : Convex ℝ ΩQ := by
+  intro ω hω ω' hω' a b ha hb hab
+  refine ⟨?_, ?_⟩
+  · show (dict (a • ω + b • ω')).PosSemidef
+    rw [dict_add, dict_smul, dict_smul]
+    exact (hω.1.smul ha).add (hω'.1.smul hb)
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hω.2, hω'.2, mul_one, hab]
+
+theorem pEff_unit_unit (ω : Carrier 3 3) : pEff (unitEff 3) (unitEff 3) ω = ω 0 0 := by
+  have h1 : ∀ i : Fin 3, coeff (unitEff 3) i.succ = 0 := fun i => by
+    rw [coeff_succ, unitEff_linear, LinearMap.zero_apply]
+  have h0 : coeff (unitEff 3) 0 = 1 := by rw [coeff_zero, unitEff_apply]
+  rw [pEff_apply]
+  simp [Fin.sum_univ_succ, h0, h1]
+
+theorem ΩQ_subset_maxBody : ΩQ ⊆ (modelData 3 3).maxBody ball3 ball3 := by
+  intro ω hω
+  refine ⟨by rw [modelData_prodEff, pEff_unit_unit]; exact hω.2, fun e f he hf => ?_⟩
+  rw [← TransitiveBody.eball_three] at he hf
+  rw [modelData_prodEff, ← prodEffVal_eq_pEff]
+  exact Q3_subset_maxCone hω.1 e f he hf
+
+/-- **T2c, the quantum composite.** The quantum body over the product data of the coordinate model
+is a locally tomographic composite of two copies of `ball3`; (iv) is its field `lt`. -/
+def quantumComposite : Composite ball3 ball3 (Carrier 3 3) where
+  toProductData := modelData 3 3
+  Ω := ΩQ
+  convex := convex_ΩQ
+  prod_mem x hx y hy := ⟨prodState_mem_Q3 (TransitiveBody.eball_three ▸ hx)
+    (TransitiveBody.eball_three ▸ hy), by
+      show Model.hom x 0 * Model.hom y 0 = 1
+      rw [Model.hom_zero, Model.hom_zero, one_mul]⟩
+  prodEff_effect e f he hf ω hω :=
+    (modelData 3 3).isEffectOn_maxBody ball3 ball3 he hf ω (ΩQ_subset_maxBody hω)
+  prodEff_unit ω hω := by rw [modelData_prodEff, pEff_unit_unit]; exact hω.2
+  lt _ _ _ _ H := modelData_ext fun e f =>
+    (modelData 3 3).prodEff_eq_of_eff_eq (boundedAffine_of_isCompact ball3_isCompact)
+      (boundedAffine_of_isCompact ball3_isCompact) H e f
+
+/-- The singlet table: `diagM` with all spatial signs `-1`. -/
+theorem diagM_neg_eq : diagM (fun _ => -1) =
+    fun μ ν : Fin 4 => if μ = ν then (if μ = 0 then (1 : ℝ) else -1) else 0 := by
+  funext μ ν
+  fin_cases μ <;> fin_cases ν <;> rfl
+
+/-- **T2c witness.** The singlet table lies in `Q3`. -/
+theorem singlet_mem_Q3 : diagM (fun _ => -1) ∈ Q3 := by
+  rw [diagM_neg_eq]
+  show (dict _).PosSemidef
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (dict_isHermitian _) fun u => ?_
+  rw [Complex.nonneg_iff]
+  simp [dict, dotProduct, mulVec, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_four,
+    pauli, Matrix.one_apply, Complex.mul_re, Complex.mul_im]
+  constructor
+  · nlinarith [sq_nonneg ((u (0, 1)).re - (u (1, 0)).re), sq_nonneg ((u (0, 1)).im - (u (1, 0)).im)]
+  · ring
+
+/-- **T2c witness.** The all-ones diagonal table is not in `Q3`: its table pairing with the singlet
+table is `-2`, while `Q3` is contained in its dual. -/
+theorem diagM_one_not_mem_Q3 : diagM (fun _ => 1) ∉ Q3 := by
+  intro h
+  have hpair := mem_dualW.mp (Q3_subset_dualW singlet_mem_Q3) _ h
+  have hval : ipW (diagM (fun _ => 1)) (diagM (fun _ => -1)) = -2 := by
+    rw [diagM_neg_eq]
+    simp [ipW, Fin.sum_univ_four, diagM, Model.hom_zero, hom3_1, hom3_2, hom3_3]
+    norm_num
+  linarith
+
+/-- **T2c.** Three distinct locally tomographic composites over the same product data:
+`ball3MinComposite.Ω ⊂ quantumComposite.Ω ⊂ ball3MaxComposite.Ω`. -/
+theorem three_bodies :
+    ball3MinComposite.Ω ⊂ quantumComposite.Ω ∧ quantumComposite.Ω ⊂ ball3MaxComposite.Ω := by
+  have hs : ∀ j : Fin 3, (fun _ => (-1 : ℝ)) j ^ 2 = 1 := fun _ => by norm_num
+  have hsing : diagM (fun _ => -1) ∈ quantumComposite.Ω :=
+    ⟨singlet_mem_Q3, by simp [diagM, Model.hom_zero]⟩
+  refine ⟨Set.ssubset_iff_subset_ne.mpr ⟨quantumComposite.toPreComposite.minBody_subset,
+    fun h => diagM_not_mem_minBody hs (show diagM (fun _ => -1) ∈ ball3MinComposite.Ω from h ▸ hsing)⟩,
+    Set.ssubset_iff_subset_ne.mpr ⟨quantumComposite.toPreComposite.subset_maxBody,
+    fun h => diagM_one_not_mem_Q3 (h ▸ diagM_one_separates.1).1⟩⟩
+
+end QuantumBody
+
+/-! ### CHSH countercontrol for T1d -/
+
+section CHSHControl
+
+/-- The linear functional `x ↦ a · x` of the chart. -/
+def obs (a : Fin 3 → ℝ) : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ := ∑ i, a i • coord i
+
+theorem obs_apply (a x : Fin 3 → ℝ) : obs a x = a 0 * x 0 + a 1 * x 1 + a 2 * x 2 := by
+  rw [obs, affine_sum_apply, Fin.sum_univ_three]
+  simp only [AffineMap.coe_smul, Pi.smul_apply, smul_eq_mul, coord_apply]
+
+theorem coeff_obs (a : Fin 3 → ℝ) : coeff (obs a) 0 = 0 ∧ coeff (obs a) 1 = a 0 ∧
+    coeff (obs a) 2 = a 1 ∧ coeff (obs a) 3 = a 2 := by
+  have h : ∀ x : Fin 3 → ℝ, coeff (obs a) 0 + coeff (obs a) 1 * x 0 + coeff (obs a) 2 * x 1 +
+      coeff (obs a) 3 * x 2 = a 0 * x 0 + a 1 * x 1 + a 2 * x 2 := fun x =>
+    (eval_coeff3 (obs a) x).symm.trans (obs_apply a x)
+  have h0 := h ![0, 0, 0]
+  have h1 := h ![1, 0, 0]
+  have h2 := h ![0, 1, 0]
+  have h3 := h ![0, 0, 1]
+  simp at h0 h1 h2 h3
+  refine ⟨h0, ?_, ?_, ?_⟩ <;> linarith
+
+/-- The two-outcome test `(1 + a · x) / 2`. -/
+def tEff (a : Fin 3 → ℝ) : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ := (1 / 2 : ℝ) • unitEff 3 + (1 / 2 : ℝ) • obs a
+
+theorem tEff_isEffectOn {a : Fin 3 → ℝ} (ha : a 0 ^ 2 + a 1 ^ 2 + a 2 ^ 2 = 1) :
+    IsEffectOn ball3 (tEff a) := by
+  intro x hx
+  have hx' : x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 ≤ 1 := hx
+  have hv : tEff a x = 1 / 2 + (a 0 * x 0 + a 1 * x 1 + a 2 * x 2) / 2 := by
+    simp only [tEff, AffineMap.coe_add, AffineMap.coe_smul, Pi.add_apply, Pi.smul_apply,
+      smul_eq_mul, unitEff_apply, obs_apply]
+    ring
+  have hcs : (a 0 * x 0 + a 1 * x 1 + a 2 * x 2) ^ 2 ≤ 1 := by
+    nlinarith [sq_nonneg (a 0 * x 1 - a 1 * x 0), sq_nonneg (a 0 * x 2 - a 2 * x 0),
+      sq_nonneg (a 1 * x 2 - a 2 * x 1)]
+  rw [hv]
+  constructor <;> nlinarith [sq_nonneg (a 0 * x 0 + a 1 * x 1 + a 2 * x 2 - 1),
+    sq_nonneg (a 0 * x 0 + a 1 * x 1 + a 2 * x 2 + 1)]
+
+theorem two_tEff_sub (a : Fin 3 → ℝ) : (2 : ℝ) • tEff a - unitEff 3 = obs a := by
+  refine AffineMap.ext fun x => ?_
+  simp only [tEff, AffineMap.coe_sub, AffineMap.coe_add, AffineMap.coe_smul, Pi.sub_apply,
+    Pi.add_apply, Pi.smul_apply, smul_eq_mul, unitEff_apply]
+  ring
+
+/-- The correlation of two two-outcome tests at a table of the coordinate model, with the same
+definition as `corr` of `ClassicalComposition.lean`: the pairing of their `±1` observables. -/
+def corrM (e f : (Fin 3 → ℝ) →ᵃ[ℝ] ℝ) (ω : Carrier 3 3) : ℝ :=
+  (modelData 3 3).prodEff ((2 : ℝ) • e - unitEff 3) ((2 : ℝ) • f - unitEff 3) ω
+
+theorem corrM_tEff_diagM (a b s : Fin 3 → ℝ) :
+    corrM (tEff a) (tEff b) (diagM s) = s 0 * (a 0 * b 0) + s 1 * (a 1 * b 1) + s 2 * (a 2 * b 2) := by
+  rw [corrM, two_tEff_sub, two_tEff_sub, modelData_prodEff, pEff_diagM]
+  obtain ⟨ha0, ha1, ha2, ha3⟩ := coeff_obs a
+  obtain ⟨hb0, hb1, hb2, hb3⟩ := coeff_obs b
+  rw [ha0, ha1, ha2, ha3, hb0, hb1, hb2, hb3]
+  ring
+
+/-- The test directions of the countercontrol. -/
+def aDir : Fin 2 → Fin 3 → ℝ := ![![1, 0, 0], ![0, 1, 0]]
+def bDir : Fin 2 → Fin 3 → ℝ := ![![3 / 5, 4 / 5, 0], ![4 / 5, -3 / 5, 0]]
+
+/-- The CHSH combination at a table of the coordinate model for the countercontrol's tests. -/
+def chshM (ω : Carrier 3 3) : ℝ :=
+  corrM (tEff (aDir 0)) (tEff (bDir 0)) ω + corrM (tEff (aDir 0)) (tEff (bDir 1)) ω +
+    corrM (tEff (aDir 1)) (tEff (bDir 0)) ω - corrM (tEff (aDir 1)) (tEff (bDir 1)) ω
+
+/-- **CHSH countercontrol for T1d.** The tests are effects on `ball3`; at the table
+`diagM (fun _ => 1)` of the maximal ball-pair body the CHSH combination is `14/5`, and at the
+singlet table of the quantum body it is `-14/5`. Both exceed `2` in absolute value, so the bound of
+T1d is not a property of every pre-composite. -/
+theorem chsh_countercontrol :
+    (∀ i, IsEffectOn ball3 (tEff (aDir i))) ∧ (∀ j, IsEffectOn ball3 (tEff (bDir j))) ∧
+    diagM (fun _ => 1) ∈ ball3MaxComposite.Ω ∧ chshM (diagM (fun _ => 1)) = 14 / 5 ∧
+    diagM (fun _ => -1) ∈ quantumComposite.Ω ∧ chshM (diagM (fun _ => -1)) = -(14 / 5) := by
+  refine ⟨fun i => tEff_isEffectOn ?_, fun j => tEff_isEffectOn ?_, diagM_one_separates.1, ?_,
+    ⟨singlet_mem_Q3, by simp [diagM, Model.hom_zero]⟩, ?_⟩
+  · fin_cases i <;> simp [aDir]
+  · fin_cases j <;> simp [bDir] <;> norm_num
+  · simp only [chshM, corrM_tEff_diagM]; simp [aDir, bDir]; norm_num
+  · simp only [chshM, corrM_tEff_diagM]; simp [aDir, bDir]; norm_num
+
+end CHSHControl
+
 end
 
+#print axioms chsh_countercontrol
+#print axioms prodState_mem_Q3
+#print axioms Q3_subset_maxCone
+#print axioms convex_ΩQ
+#print axioms singlet_mem_Q3
+#print axioms diagM_one_not_mem_Q3
+#print axioms three_bodies
 #print axioms diagM_mem_jointStates
 #print axioms diagM_not_mem_convexHull_products
 #print axioms diagM_mem_maxBody
