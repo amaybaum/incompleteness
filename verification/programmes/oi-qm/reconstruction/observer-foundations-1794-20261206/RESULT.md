@@ -49,6 +49,7 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-4 native, the `t = 1` reason and the slot identity | `lin_prep_native_one`, `leap_prev_succ` | PROVED |
 | OF-4 native, kernel instances of the weaker-notion scan | `wave_noslice_site_L3` (auxiliaries `siteBoth`, `siteBoth_period`, `siteBoth_ne`), `wave_func_prep_L4` | PROVED |
 | Native recording into a free holder (section 10) | signatures registered, not built; scan in section 10 | OPEN |
+| Native copying, free and ready holder (section 10) | signatures registered, not built; scan not run | OPEN |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -994,18 +995,113 @@ cases, FREE is YES on 371, NO on 242 and UNDECIDED on none; READY is YES on 599 
 - Five cases have an empty environment (holder and target cover the torus). Two of them,
   `d = 1`, `L = 4`, `H = {0,1}`, `T = {2,3}` and `d = 1`, `L = 5`, `H = {0,1,2}`, `T = {3,4}`,
   are FREE YES: there nothing is ready, and the holder still records a part of dimension 2 of the
-  target at `t = 2`. This is permitted by counting (REC-CHAR's unprepared corollary: a ready state
-  is not needed for every record), and B1 covers both cases.
+  target at `t = 2`; B1 covers both cases. REC-CHAR's counting allows this as well, since
+  `HoldsRecord` likewise does not require the target to keep the information. A reversible map
+  can move the target's content into the holder while it moves the holder's content out, so these
+  cases may be transfer (note below).
 - Free recording implies ready recording on every case, as it must.
 
 Verdict over the grid (a statement about the kernel map `waveRule d L 2 1`; read as a statement
-about OI's substratum it is conditional on ledger items (xiii), (viii) and (x)): the native update
-records into a free holder on some cases, never into a free single-site holder, and on two cases
-with no ready site at all. Readiness at the holder is therefore not required by the native update
-for a partial record from a holder of two or more sites; for a single-site holder on the grid it
-is. Whether the free-holder records are large enough for any later use, and the general torus, are
-not examined; the matrix's agreement with the kernel definitions is by the same reading as in
-section 9.
+about OI's substratum it is conditional on ledger items (xiii), (viii) and (x)): from a free
+holder, the holder's state at `t` determines a nonconstant function of the target's initial state
+on some cases, never for a single-site holder, and on two cases with no ready site at all. The
+general torus is not examined; the matrix's agreement with the kernel definitions is by the same
+reading as in section 9.
+
+**Note: the free-holder notion includes transfer.** `lin_rec_free_holder`, like `HoldsRecord`,
+requires only that the holder's final state determine `f` of the target's initial state. It does
+not require the target, or anything else, to keep that information. A swap meets it with no
+readiness at all, and the positive control P1 is a swap. FREE YES is therefore not evidence that
+an observer can form records without readiness: it may be transfer of the target's content into
+the holder rather than a copy. The copy notion below separates the two.
+
+**Copy: registered signatures (not built).** The holder records `f` of the target's initial state,
+and `f` of the target's initial state is still recoverable outside the holder (from the target and
+the environment at `t`). Registered before any proof attempt and before any computation for it;
+the statements type-check with `sorry` against the kernel file.
+
+```lean
+section Copy
+
+variable {V A E : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E]
+
+def linX (φ : AddMonoid.End (V × (A × E))) (t : ℕ) : V →+ A × E :=
+  (AddMonoidHom.snd V (A × E)).comp ((φ ^ t).comp (AddMonoidHom.inl V (A × E)))
+
+def linY (φ : AddMonoid.End (V × (A × E))) (t : ℕ) : A →+ A × E :=
+  (AddMonoidHom.snd V (A × E)).comp ((φ ^ t).comp
+    ((AddMonoidHom.inr V (A × E)).comp (AddMonoidHom.inl A E)))
+
+theorem lin_copy_free_holder {R : Type*} (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (e : E)
+    (f : A → R) :
+    ((∃ dec : V → R, ∀ v a, dec ((⇑φ)^[t] (v, (a, e))).1 = f a) ∧
+      (∃ dec' : A × E → R, ∀ v a, dec' ((⇑φ)^[t] (v, (a, e))).2 = f a)) ↔
+      ∀ a a', a - a' ∈ (linB φ t).range.comap (linM φ t) ⊔ (linX φ t).range.comap (linY φ t) →
+        f a = f a'
+
+theorem lin_copy_ready_holder {R : Type*} (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (r : V)
+    (e : E) (f : A → R) :
+    ((∃ dec : V → R, ∀ a, dec ((⇑φ)^[t] (r, (a, e))).1 = f a) ∧
+      (∃ dec' : A × E → R, ∀ a, dec' ((⇑φ)^[t] (r, (a, e))).2 = f a)) ↔
+      ∀ a a', a - a' ∈ (linM φ t).ker ⊔ (linY φ t).ker → f a = f a'
+
+end Copy
+
+section CopyControls
+
+theorem control_copy_swap (r e : ZMod 2) :
+    ¬ ((∃ dec : ZMod 2 → ZMod 2, ∀ a, dec ((⇑prepSwap)^[1] (r, (a, e))).1 = a) ∧
+      (∃ dec' : ZMod 2 × ZMod 2 → ZMod 2, ∀ a, dec' ((⇑prepSwap)^[1] (r, (a, e))).2 = a))
+
+theorem control_copy_cnot (e : ZMod 2) :
+    (∃ dec : ZMod 2 → ZMod 2, ∀ a, dec ((⇑freeAdd)^[1] (0, (a, e))).1 = a) ∧
+      (∃ dec' : ZMod 2 × ZMod 2 → ZMod 2, ∀ a, dec' ((⇑freeAdd)^[1] (0, (a, e))).2 = a)
+
+theorem control_copy_cnot_free (e : ZMod 2) :
+    ¬ ((∃ dec : ZMod 2 → ZMod 2, ∀ v a, dec ((⇑freeAdd)^[1] (v, (a, e))).1 = a) ∧
+      (∃ dec' : ZMod 2 × ZMod 2 → ZMod 2, ∀ v a, dec' ((⇑freeAdd)^[1] (v, (a, e))).2 = a))
+
+end CopyControls
+```
+
+- `linX`, `linY`: the holder-to-outside and target-to-outside blocks of the `t`-step map.
+- `lin_copy_free_holder`: with the holder free and the environment fixed at `e`, the holder and
+  the outside both determine `f` iff `f` is constant on the cosets of `K₁ + K₂`, where
+  `K₁ = {a | M_t a ∈ range B_t}` (what the holder cannot separate) and
+  `K₂ = {a | Y_t a ∈ range X_t}` (what the outside cannot separate).
+- `lin_copy_ready_holder`: the same with the holder fixed at `r`: `K₁ = ker M_t`,
+  `K₂ = ker Y_t`.
+- Controls, checked from the definitions: `control_copy_swap` (the swap does not copy, even into
+  a ready holder); `control_copy_cnot` (`freeAdd`, a controlled-not, copies into a ready holder);
+  `control_copy_cnot_free` (it does not copy into a free holder).
+- Native and `waveRule` forms, through `splitDyn` as for `lin_rec_free_holder_native` and
+  `lin_rec_free_holder_wave`, are registered before they are built, if approved.
+
+**Copy: decision rule (committed before the scan).**
+- Object, grid, cases and times as for the free-holder scan above. Rows of the outside are the
+  slots of `T` and of the environment. `copyfree(t) = dim T − dim(K₁ + K₂)` with the free-holder
+  `K₁`, `K₂`; `copyready(t) = dim T − dim(ker M_t + ker Y_t)`. As a secondary notion, the same
+  with the outside replaced by the target region alone (`copyfreeT`, `copyreadyT`).
+- Outcome per case and notion: YES (some `t` in one period with a positive dimension; times and
+  largest dimension reported), NO, or UNDECIDED (cap hit).
+- Verdict, over the grid only: for each notion, YES somewhere, NO everywhere, or the UNDECIDED
+  cases named. The number of cases with COPY-READY YES and COPY-FREE NO is reported. No verdict
+  beyond the grid, and no family added after the results.
+- Controls, each required, or every verdict is void:
+  - S (must be NO): the swap `(x₀, x₁, x₂) ↦ (x₁, x₀, x₂)` (holder `x₀`, target `x₁`,
+    environment `x₂`): `copyfree(1) = copyready(1) = 0`.
+  - C (must fire): the controlled-not `(x₀, x₁, x₂) ↦ (x₀ + x₁, x₁, x₂)`: `copyready(1) = 1`,
+    and `copyfree(1) = 0`.
+  - N2: `F = 0` gives NO for every notion on every case.
+  - B2 (brute force): for `d = 1`, `L = 3..6`, every case and `t ≤ min(2 ord(M), 64)`, with the
+    environment at 0 and at one seeded random state, the number of classes of target states under
+    the equivalence generated by "same set of holder states" and "same set of outside states"
+    (holder free) equals `2^copyfree(t)`, and likewise with single holder and outside states
+    (holder at 0) for `copyready(t)`, and for the target-only versions.
+- Copy implies record (`copyfree ≤ free`, `copyready ≤ ready`); an identity, reported, not a
+  control.
+- The `waveRule` reading of any verdict is conditional on ledger items (xiii), (viii) and (x).
+
 
 ## 11. Next
 
