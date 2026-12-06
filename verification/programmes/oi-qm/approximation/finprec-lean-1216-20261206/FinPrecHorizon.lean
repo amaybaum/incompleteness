@@ -1212,6 +1212,623 @@ theorem carrier_lower_sqrt_two {ε : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 4) :
   rw [← Real.sqrt_eq_rpow, ← Real.sqrt_mul (by positivity)]
   calc Real.sqrt ((1 / 4 - ε) / 4 * K) ≤ Real.sqrt ((n : ℝ) ^ 2) := Real.sqrt_le_sqrt hn2
     _ = n := Real.sqrt_sq (Nat.cast_nonneg n)
+/-! ### Amendment 3: sequences of gates -/
+
+section Words
+
+/-- The phase gate `diag(1, e^{iφ})`. -/
+noncomputable def phase2 (φ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Matrix.diagonal ![1, Complex.exp (φ * Complex.I)]
+
+/-- The bit-flip gate. -/
+def flip2 : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+/-- The matrix of a word of gates, first letter applied first. -/
+noncomputable def wordMat {A : Type*} (U : A → Matrix (Fin 2) (Fin 2) ℂ) (w : List A) :
+    Matrix (Fin 2) (Fin 2) ℂ :=
+  w.foldl (fun M a => U a * M) 1
+
+/-- The quantum benchmark of a word: prepare `|0⟩`, apply the word, read outcome `0`. -/
+noncomputable def wordLaw {A : Type*} (U : A → Matrix (Fin 2) (Fin 2) ℂ) (w : List A) : ℝ :=
+  ‖(wordMat U w) 0 0‖ ^ 2
+
+/-- The carrier bijection of a word: one fixed bijection per gate, first letter applied first. -/
+def wordPerm {A C : Type*} (g : A → Equiv.Perm C) (w : List A) : Equiv.Perm C :=
+  w.foldl (fun h a => g a * h) 1
+
+/-- The realized law of a word. -/
+noncomputable def wordRealized {A C : Type*} [Fintype C] (g : A → Equiv.Perm C) (μ ξ : C → ℝ)
+    (w : List A) : ℝ :=
+  ∑ c, μ c * ξ ((wordPerm g w) c)
+
+/-- The word `v` repeated `m` times. -/
+def repWord {A : Type*} (v : List A) (m : ℕ) : List A := (List.replicate m v).flatten
+
+/-- The solvable pair: `true ↦ rot θ`, `false ↦ flip2`. -/
+noncomputable def flipPair (θ : ℝ) : Bool → Matrix (Fin 2) (Fin 2) ℂ :=
+  fun b => if b then rot θ else flip2
+
+/-- The dense pair: `true ↦ rot θ`, `false ↦ phase2 φ`. -/
+noncomputable def densePair (θ φ : ℝ) : Bool → Matrix (Fin 2) (Fin 2) ℂ :=
+  fun b => if b then rot θ else phase2 φ
+
+/-! #### Ordered products of words -/
+
+/-- The ordered product `f aₙ * ⋯ * f a₁` of a word `[a₁, …, aₙ]`. -/
+def foldMul {M A : Type*} [Monoid M] (f : A → M) (w : List A) : M :=
+  w.foldl (fun y a => f a * y) 1
+
+theorem foldl_mul_right {M A : Type*} [Monoid M] (f : A → M) (w : List A) (x : M) :
+    w.foldl (fun y a => f a * y) x = foldMul f w * x := by
+  induction w generalizing x with
+  | nil => simp [foldMul]
+  | cons a w ih =>
+    unfold foldMul
+    rw [List.foldl_cons, List.foldl_cons, ih (f a * x), ih (f a * 1), mul_one, mul_assoc]
+
+theorem foldMul_append {M A : Type*} [Monoid M] (f : A → M) (v w : List A) :
+    foldMul f (v ++ w) = foldMul f w * foldMul f v := by
+  unfold foldMul
+  rw [List.foldl_append]
+  exact foldl_mul_right f w _
+
+theorem foldMul_concat {M A : Type*} [Monoid M] (f : A → M) (w : List A) (a : A) :
+    foldMul f (w ++ [a]) = f a * foldMul f w := by
+  rw [foldMul_append]
+  simp [foldMul]
+
+theorem foldMul_replicate {M A : Type*} [Monoid M] (f : A → M) (a : A) (k : ℕ) :
+    foldMul f (List.replicate k a) = f a ^ k := by
+  induction k with
+  | zero => simp [foldMul]
+  | succ k ih => rw [List.replicate_succ', foldMul_concat, ih, pow_succ']
+
+theorem repWord_succ {A : Type*} (v : List A) (m : ℕ) : repWord v (m + 1) = repWord v m ++ v := by
+  simp [repWord, List.replicate_succ', List.flatten_append]
+
+theorem repWord_length {A : Type*} (v : List A) (m : ℕ) : (repWord v m).length = m * v.length := by
+  induction m with
+  | zero => simp [repWord]
+  | succ m ih => rw [repWord_succ, List.length_append, ih]; ring
+
+theorem foldMul_repWord {M A : Type*} [Monoid M] (f : A → M) (v : List A) (m : ℕ) :
+    foldMul f (repWord v m) = foldMul f v ^ m := by
+  induction m with
+  | zero => simp [repWord, foldMul]
+  | succ m ih => rw [repWord_succ, foldMul_append, ih, pow_succ']
+
+theorem foldMul_map {M N A : Type*} [Monoid M] [Monoid N] (f : A → M) (φ : M →* N) (w : List A) :
+    foldMul (fun a => φ (f a)) w = φ (foldMul f w) := by
+  induction w using List.reverseRecOn with
+  | nil => simp [foldMul]
+  | append_singleton w a ih => rw [foldMul_concat, foldMul_concat, ih, map_mul]
+
+theorem wordMat_eq {A : Type*} (U : A → Matrix (Fin 2) (Fin 2) ℂ) (w : List A) :
+    wordMat U w = foldMul U w := rfl
+
+theorem wordPerm_eq {A C : Type*} (g : A → Equiv.Perm C) (w : List A) :
+    wordPerm g w = foldMul g w := rfl
+
+/-! #### Controls C12–C14 and the regime-(i) reduction -/
+
+/-- C12 (registered control): one-letter words are the single-gate model. -/
+theorem word_single {A : Type*} (U : A → Matrix (Fin 2) (Fin 2) ℂ) (a : A) {θ : ℝ}
+    (hU : U a = rot θ) {C : Type*} [Fintype C] (g : A → Equiv.Perm C) (μ ξ : C → ℝ) (k : ℕ) :
+    wordLaw U (List.replicate k a) = gateLaw θ k ∧
+      wordRealized g μ ξ (List.replicate k a) = realizedLaw (g a) μ ξ k := by
+  refine ⟨?_, ?_⟩
+  · unfold wordLaw gateLaw
+    rw [wordMat_eq, foldMul_replicate, hU]
+  · unfold wordRealized realizedLaw
+    rw [wordPerm_eq, foldMul_replicate]
+
+/-- C13 (registered control): the gates of `flipPair θ` do not commute when `sin θ ≠ 0`. -/
+theorem flipPair_noncomm {θ : ℝ} (hθ : Real.sin θ ≠ 0) : rot θ * flip2 ≠ flip2 * rot θ := by
+  intro h
+  have h00 := congrFun (congrFun h 0) 0
+  simp [rot, flip2, Matrix.mul_apply, Fin.sum_univ_two, -Complex.ofReal_sin,
+    -Complex.ofReal_cos] at h00
+  have h2 : (Real.sin θ : ℂ) = 0 := by linear_combination -h00 / 2
+  exact hθ (by exact_mod_cast h2)
+
+/-- T3-red (registered, regime (i)): a periodic schedule is a single bijection at multiples of
+its period. -/
+theorem word_rep {A C : Type*} [Fintype C] (U : A → Matrix (Fin 2) (Fin 2) ℂ)
+    (g : A → Equiv.Perm C) (μ ξ : C → ℝ) (v : List A) (m : ℕ) :
+    wordMat U (repWord v m) = wordMat U v ^ m ∧
+      wordRealized g μ ξ (repWord v m) = realizedLaw (wordPerm g v) μ ξ m := by
+  refine ⟨?_, ?_⟩
+  · simp only [wordMat_eq, foldMul_repWord]
+  · unfold wordRealized realizedLaw
+    simp only [wordPerm_eq, foldMul_repWord]
+
+/-- C14 (registered control): the hypothesis `hlaw` of the regime-(i) statements is inhabited,
+by the one-letter period `[true]` of `flipPair θ`, with `a = b = 1/2`. -/
+theorem flipPair_hlaw (θ : ℝ) (m : ℕ) :
+    wordLaw (flipPair θ) (repWord [true] m) = 1 / 2 + 1 / 2 * Real.cos (m * (2 * θ)) := by
+  have h1 : foldMul (flipPair θ) [true] = rot θ := by simp [foldMul, flipPair]
+  have h2 := gateLaw_eq_half θ m
+  unfold gateLaw at h2
+  unfold wordLaw
+  rw [wordMat_eq, foldMul_repWord, h1, h2, show 2 * ((m : ℝ) * θ) = (m : ℝ) * (2 * θ) by ring]
+  ring
+
+/-! #### Regime (i): unboundedness and the lower rate for a periodic schedule -/
+
+/-- T3i-unb (registered, regime (i)): a periodic schedule whose period law oscillates with
+amplitude `b` at an irrational angle forces an unbounded carrier at every `ε < b`. -/
+theorem schedule_unbounded {A : Type*} (U : A → Matrix (Fin 2) (Fin 2) ℂ) (v : List A)
+    {a b θ : ℝ} (hb : 0 < b) (hθ : Irrational (θ / Real.pi))
+    (hlaw : ∀ m : ℕ, wordLaw U (repWord v m) = a + b * Real.cos (m * (2 * θ)))
+    {ε : ℝ} (hε : ε < b) (N : ℕ) :
+    ∃ K : ℕ, ∀ (n : ℕ), n ≤ N → ∀ (g : A → Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+      ∃ m : ℕ, m * v.length ≤ K ∧
+        ε < |wordRealized g μ ξ (repWord v m) - wordLaw U (repWord v m)| := by
+  have hδ : 0 < (b - ε) / b := div_pos (by linarith) hb
+  have hbδ : b * ((b - ε) / b) = b - ε := by field_simp
+  have hP : 0 < N.factorial := Nat.factorial_pos N
+  obtain ⟨j₁, h₁⟩ := benchmark_near hθ hP 0 0 hδ
+  obtain ⟨j₂, h₂⟩ := benchmark_near hθ hP 0 Real.pi hδ
+  rw [Real.cos_zero] at h₁
+  rw [Real.cos_pi] at h₂
+  refine ⟨N.factorial * max j₁ j₂ * v.length, fun n hn g μ ξ => ?_⟩
+  obtain ⟨t, ht⟩ : orderOf (wordPerm g v) ∣ N.factorial := by
+    have h1 := orderOf_dvd_card (x := wordPerm g v)
+    rw [Fintype.card_perm, Fintype.card_fin] at h1
+    exact h1.trans (Nat.factorial_dvd_factorial hn)
+  have e : ∀ j, wordRealized g μ ξ (repWord v (0 + N.factorial * j))
+      = realizedLaw (wordPerm g v) μ ξ 0 := by
+    intro j
+    rw [(word_rep U g μ ξ v _).2, ht, mul_assoc]
+    exact realizedLaw_add_mul_orderOf (wordPerm g v) μ ξ 0 (t * j)
+  have b₁ := hlaw (0 + N.factorial * j₁)
+  have b₂ := hlaw (0 + N.factorial * j₂)
+  rw [show (((0 + N.factorial * j₁ : ℕ) : ℝ)) * (2 * θ)
+      = 2 * (((0 + N.factorial * j₁ : ℕ) : ℝ) * θ) by ring] at b₁
+  rw [show (((0 + N.factorial * j₂ : ℕ) : ℝ)) * (2 * θ)
+      = 2 * (((0 + N.factorial * j₂ : ℕ) : ℝ) * θ) by ring] at b₂
+  by_cases hc : realizedLaw (wordPerm g v) μ ξ 0 ≤ a
+  · refine ⟨0 + N.factorial * j₁, ?_, ?_⟩
+    · rw [zero_add]
+      exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (le_max_left _ _))
+    rw [e, b₁, abs_sub_comm]
+    have k1 := mul_lt_mul_of_pos_left (abs_lt.mp h₁).1 hb
+    rw [mul_neg, hbδ, mul_sub, mul_one] at k1
+    refine lt_of_lt_of_le ?_ (le_abs_self _)
+    linarith
+  · refine ⟨0 + N.factorial * j₂, ?_, ?_⟩
+    · rw [zero_add]
+      exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (le_max_right _ _))
+    rw [e, b₂]
+    have k2 := mul_lt_mul_of_pos_left (abs_lt.mp h₂).2 hb
+    rw [hbδ, sub_neg_eq_add, mul_add, mul_one] at k2
+    refine lt_of_lt_of_le ?_ (le_abs_self _)
+    linarith
+
+/-- T3i-rate (registered, regime (i)): the single-gate lower rate for a periodic schedule. -/
+theorem schedule_lower_rate {A : Type*} (U : A → Matrix (Fin 2) (Fin 2) ℂ) (v : List A)
+    {a b θ c ε : ℝ} (hb : 0 < b) (hc : 0 < c)
+    (hba : ∀ (p : ℤ) (q : ℕ), 0 < q → c / (q : ℝ) ^ 2 ≤ |θ / Real.pi - p / q|)
+    (hlaw : ∀ m : ℕ, wordLaw U (repWord v m) = a + b * Real.cos (m * (2 * θ)))
+    (M n : ℕ) (g : A → Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ)
+    (hμ : ∀ i, 0 ≤ μ i) (hμ1 : ∑ i, μ i = 1) (hξ : ∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1)
+    (h : ∀ m ≤ M, |wordRealized g μ ξ (repWord v m) - wordLaw U (repWord v m)| ≤ ε) :
+    2 * c * ((b / 2 - ε) * (M + 1)
+        - (|a| / |Real.sin θ| + b / (2 * |Real.sin (2 * θ)|))) ≤ (n : ℝ) ^ 2 := by
+  have hs1 : 0 < |Real.sin θ| := by
+    have := sin_mul_ge_of_ba hba (l := 1) one_pos
+    rw [Nat.cast_one, one_mul] at this
+    linarith [div_pos hc (show (0 : ℝ) < ((1 : ℕ) : ℝ) by norm_num)]
+  have hs2 : 0 < |Real.sin (2 * θ)| := by
+    have := sin_mul_ge_of_ba hba (l := 2) two_pos
+    have hp : 0 < 2 * (c / ((2 : ℕ) : ℝ)) := by positivity
+    push_cast at this hp
+    linarith
+  set G := wordPerm g v with hG
+  set C : ℕ → ℝ := fun k => Real.cos (k * (2 * θ)) with hC
+  have h' : ∀ k ≤ M, |realizedLaw G μ ξ k - (a + b * C k)| ≤ ε := by
+    intro k hk
+    have := h k hk
+    rwa [(word_rep U g μ ξ v k).2, hlaw k] at this
+  -- the realized sum
+  set R := ∑ k ∈ Finset.range (M + 1), realizedLaw G μ ξ k * C k with hR
+  have hRe : R = ∑ i, μ i * ∑ k ∈ Finset.range (M + 1), ξ ((G ^ k) i) * C k := by
+    rw [hR]
+    simp only [realizedLaw, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => ?_
+    ring
+  have hstate : ∀ i, |∑ k ∈ Finset.range (M + 1), ξ ((G ^ k) i) * C k| ≤ (n : ℝ) ^ 2 / (2 * c) := by
+    intro i
+    obtain ⟨l, hl0, hln, hret⟩ := exists_return G i
+    have hper := periodic_cos_sum θ (fun k => ξ ((G ^ k) i)) l (M + 1)
+      (fun k => by have := hξ ((G ^ k) i); rw [abs_le]; constructor <;> linarith)
+      (fun k => by
+        show ξ ((G ^ (k + l)) i) = ξ ((G ^ k) i)
+        rw [pow_add, Equiv.Perm.mul_apply, hret])
+    have hsin := sin_mul_ge_of_ba hba hl0
+    have hl' : (0 : ℝ) < l := by exact_mod_cast hl0
+    have hln' : (l : ℝ) ≤ n := by exact_mod_cast hln
+    set A := |∑ k ∈ Finset.range (M + 1), ξ ((G ^ k) i) * C k|
+    have hA0 : 0 ≤ A := abs_nonneg _
+    have h1 : A * (2 * (c / l)) ≤ l := (mul_le_mul_of_nonneg_left hsin hA0).trans hper
+    have h2 : A * (2 * c) ≤ (l : ℝ) ^ 2 := by
+      have : A * (2 * (c / l)) * l = A * (2 * c) := by field_simp
+      nlinarith
+    rw [le_div_iff₀ (by positivity)]
+    nlinarith
+  have hRle : R ≤ (n : ℝ) ^ 2 / (2 * c) := by
+    rw [hRe]
+    calc ∑ i, μ i * ∑ k ∈ Finset.range (M + 1), ξ ((G ^ k) i) * C k
+        ≤ ∑ i, μ i * ((n : ℝ) ^ 2 / (2 * c)) := by
+          refine Finset.sum_le_sum fun i _ => ?_
+          exact mul_le_mul_of_nonneg_left ((le_abs_self _).trans (hstate i)) (hμ i)
+      _ = (n : ℝ) ^ 2 / (2 * c) := by rw [← Finset.sum_mul, hμ1, one_mul]
+  -- the benchmark sum
+  set B := ∑ k ∈ Finset.range (M + 1), (a + b * C k) * C k with hB
+  have hB1 := periodic_cos_sum θ (fun _ => 1) 1 (M + 1) (fun _ => by simp) (fun _ => rfl)
+  have hB2 := periodic_cos_sum (2 * θ) (fun _ => 1) 1 (M + 1) (fun _ => by simp) (fun _ => rfl)
+  simp only [one_mul, Nat.cast_one] at hB1 hB2
+  set U' := ∑ k ∈ Finset.range (M + 1), Real.cos (k * (2 * θ))
+  set V := ∑ k ∈ Finset.range (M + 1), Real.cos (k * (2 * (2 * θ)))
+  have hBe : B = a * U' + b * ((M + 1) / 2 + V / 2) := by
+    rw [hB]
+    have : ∀ k : ℕ, (a + b * C k) * C k
+        = a * Real.cos (k * (2 * θ)) + b * (1 / 2 + Real.cos (k * (2 * (2 * θ))) / 2) := by
+      intro k
+      rw [hC]
+      simp only
+      have := Real.cos_sq ((k : ℝ) * (2 * θ))
+      rw [show 2 * ((k : ℝ) * (2 * θ)) = k * (2 * (2 * θ)) by ring] at this
+      linear_combination b * this
+    simp only [this, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_div,
+      Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    push_cast; ring
+  have hU : |U'| ≤ 1 / |Real.sin θ| := by rw [le_div_iff₀ hs1]; exact hB1
+  have hV : |V| ≤ 1 / |Real.sin (2 * θ)| := by rw [le_div_iff₀ hs2]; exact hB2
+  have hBge : b * (M + 1 : ℝ) / 2 - (|a| / |Real.sin θ| + b / (2 * |Real.sin (2 * θ)|)) ≤ B := by
+    rw [hBe]
+    have e1 : |a| / |Real.sin θ| = |a| * (1 / |Real.sin θ|) := by ring
+    have e2 : b / (2 * |Real.sin (2 * θ)|) = b * (1 / |Real.sin (2 * θ)|) / 2 := by
+      field_simp
+    have k1 : |a| * |U'| ≤ |a| * (1 / |Real.sin θ|) :=
+      mul_le_mul_of_nonneg_left hU (abs_nonneg a)
+    have k2 : b * |V| ≤ b * (1 / |Real.sin (2 * θ)|) := mul_le_mul_of_nonneg_left hV hb.le
+    have k3 : -(|a| * |U'|) ≤ a * U' := by rw [← abs_mul]; exact neg_abs_le _
+    have k4 : -(b * |V|) ≤ b * V := by
+      rw [← abs_of_pos hb, ← abs_mul, abs_of_pos hb]; exact neg_abs_le _
+    rw [e1, e2]
+    nlinarith
+  -- the tracking error
+  have hD : |R - B| ≤ ε * (M + 1) := by
+    rw [hR, hB, ← Finset.sum_sub_distrib]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    calc ∑ k ∈ Finset.range (M + 1), |realizedLaw G μ ξ k * C k - (a + b * C k) * C k|
+        ≤ ∑ _k ∈ Finset.range (M + 1), ε := by
+          refine Finset.sum_le_sum fun k hk => ?_
+          rw [← sub_mul, abs_mul]
+          have hk' : k ≤ M := by rw [Finset.mem_range] at hk; omega
+          have h1 := h' k hk'
+          have h2 : |C k| ≤ 1 := Real.abs_cos_le_one _
+          have h3 := abs_nonneg (realizedLaw G μ ξ k - (a + b * C k))
+          nlinarith [abs_nonneg (C k)]
+      _ = ε * (M + 1) := by simp; ring
+  have hfin : (b / 2 - ε) * (M + 1) - (|a| / |Real.sin θ| + b / (2 * |Real.sin (2 * θ)|))
+      ≤ (n : ℝ) ^ 2 / (2 * c) := by
+    have := (abs_le.mp hD).1
+    nlinarith
+  rw [le_div_iff₀ (by positivity)] at hfin
+  linarith
+
+/-! #### Regime (ii): every word -/
+
+/-- T3ii-unb (registered, regime (ii)): one fixed bijection per gate for every word; some word
+oscillating at an irrational angle forces an unbounded carrier at every `ε < b`. -/
+theorem words_unbounded {A : Type*} (U : A → Matrix (Fin 2) (Fin 2) ℂ) (v : List A)
+    {a b θ : ℝ} (hb : 0 < b) (hθ : Irrational (θ / Real.pi))
+    (hlaw : ∀ m : ℕ, wordLaw U (repWord v m) = a + b * Real.cos (m * (2 * θ)))
+    {ε : ℝ} (hε : ε < b) (N : ℕ) :
+    ∃ K : ℕ, ∀ (n : ℕ), n ≤ N → ∀ (g : A → Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+      ∃ w : List A, w.length ≤ K ∧ ε < |wordRealized g μ ξ w - wordLaw U w| := by
+  obtain ⟨K, hK⟩ := schedule_unbounded U v hb hθ hlaw hε N
+  refine ⟨K, fun n hn g μ ξ => ?_⟩
+  obtain ⟨m, hm, hgt⟩ := hK n hn g μ ξ
+  exact ⟨repWord v m, by rw [repWord_length]; exact hm, hgt⟩
+
+/-- T3ii-flip-low (registered, regime (ii)): the solvable pair at `θ = π√2` inherits the
+single-gate lower rate. -/
+theorem flipPair_lower {ε : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 4) :
+    ∃ (c₀ : ℝ) (K₀ : ℕ), 0 < c₀ ∧ ∀ K : ℕ, K₀ ≤ K →
+      ∀ (n : ℕ) (g : Bool → Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+        (∀ i, 0 ≤ μ i) → ∑ i, μ i = 1 → (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) →
+        (∀ w : List Bool, w.length ≤ K →
+          |wordRealized g μ ξ w - wordLaw (flipPair (Real.pi * Real.sqrt 2)) w| ≤ ε) →
+        c₀ * (K : ℝ) ^ ((1 : ℝ) / 2) ≤ n := by
+  obtain ⟨c₀, K₀, hc₀, hK⟩ := carrier_lower_sqrt_two hε0 hε
+  refine ⟨c₀, K₀, hc₀, fun K hK0 n g μ ξ hμ hμ1 hξ htr => ?_⟩
+  refine hK K hK0 n (g true) μ ξ hμ hμ1 hξ fun k hk => ?_
+  have h1 := htr (List.replicate k true) (by simpa using hk)
+  obtain ⟨e1, e2⟩ := word_single (flipPair (Real.pi * Real.sqrt 2)) true
+    (θ := Real.pi * Real.sqrt 2) (by simp [flipPair]) g μ ξ k
+  rwa [e1, e2] at h1
+
+/-! #### The solvable pair: a dihedral carrier -/
+
+/-- The rotation step of the dihedral carrier `ℤ/q × ℤ/2`. -/
+def dRot (q : ℕ) : Equiv.Perm (ZMod q × Bool) :=
+  Equiv.prodCongr (Equiv.addRight 1) (Equiv.refl Bool)
+
+/-- The flip step of the dihedral carrier. -/
+def dFlip (q : ℕ) : Equiv.Perm (ZMod q × Bool) :=
+  Function.Involutive.toPerm (fun x => (-x.1, !x.2)) (fun x => by simp)
+
+/-- One bijection per gate of the solvable pair. -/
+def dGate (q : ℕ) : Bool → Equiv.Perm (ZMod q × Bool) := fun b => if b then dRot q else dFlip q
+
+theorem flip2_mul_self : flip2 * flip2 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [flip2, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem rot_mul_flip2 (x : ℝ) : rot x * flip2 = flip2 * rot (-x) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [rot, flip2, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_neg, Real.sin_neg]
+
+/-- Normal form of a word of the solvable pair, and the carrier state it reaches. -/
+theorem flip_normal (θ : ℝ) (q : ℕ) (w : List Bool) :
+    ∃ (t : ℤ) (e : Bool), |t| ≤ w.length ∧
+      wordMat (flipPair θ) w = (if e then flip2 else 1) * rot (t * θ) ∧
+      wordPerm (dGate q) w (0, false) = (((if e then -t else t : ℤ) : ZMod q), e) := by
+  induction w using List.reverseRecOn with
+  | nil => exact ⟨0, false, by simp, by simp [wordMat, rot_zero], by simp [wordPerm]⟩
+  | append_singleton w a ih =>
+    obtain ⟨t, e, ht, hM, hP⟩ := ih
+    rw [wordMat_eq] at hM ⊢
+    rw [wordPerm_eq] at hP ⊢
+    rw [foldMul_concat, foldMul_concat, hM, Equiv.Perm.mul_apply, hP]
+    have hlen : (((w ++ [a]).length : ℕ) : ℤ) = (w.length : ℤ) + 1 := by simp
+    rw [hlen]
+    have hp1 : |t + 1| ≤ |t| + 1 := by simpa using abs_add_le t 1
+    have hm1 : |t - 1| ≤ |t| + 1 := by simpa using abs_sub_le t 0 1
+    cases a <;> cases e <;> simp only [Bool.false_eq_true, ↓reduceIte, one_mul]
+    · refine ⟨t, true, by linarith [abs_nonneg t], ?_, ?_⟩
+      · simp [flipPair]
+      · simp [dGate, dFlip, Function.Involutive.toPerm]
+    · refine ⟨t, false, by linarith [abs_nonneg t], ?_, ?_⟩
+      · simp [flipPair, ← mul_assoc, flip2_mul_self]
+      · simp [dGate, dFlip, Function.Involutive.toPerm]
+    · refine ⟨t + 1, false, by linarith, ?_, ?_⟩
+      · simp only [flipPair, Bool.false_eq_true, ↓reduceIte, one_mul]
+        rw [rot_mul]
+        congr 1
+        push_cast; ring
+      · simp [dGate, dRot]
+    · refine ⟨t - 1, true, by linarith, ?_, ?_⟩
+      · simp only [flipPair, ↓reduceIte]
+        rw [← mul_assoc, rot_mul_flip2, mul_assoc, rot_mul]
+        congr 2
+        push_cast; ring
+      · simp [dGate, dRot]
+        ring
+
+/-- `cos²` at a residue: the angle step `pπ/q` makes `cos²(j · pπ/q)` depend only on `j mod q`. -/
+theorem cos_sq_zmod (q : ℕ) [NeZero q] (p t : ℤ) :
+    Real.cos (((t : ZMod q).val : ℝ) * (p * Real.pi / q)) ^ 2
+      = Real.cos (t * (p * Real.pi / q)) ^ 2 := by
+  have hq : (q : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne q
+  have h1 : ((t : ZMod q).val : ℝ) = ((t % (q : ℤ) : ℤ) : ℝ) := by
+    have := ZMod.val_intCast (n := q) t
+    exact_mod_cast this
+  have h2 := Int.emod_add_mul_ediv t q
+  have h3 : ((t % (q : ℤ) : ℤ) : ℝ) = t - q * ((t / (q : ℤ) : ℤ) : ℝ) := by
+    rw [eq_sub_iff_add_eq]; exact_mod_cast h2
+  have e : ((t : ZMod q).val : ℝ) * (p * Real.pi / q)
+      = t * (p * Real.pi / q) + ((-(t / (q : ℤ)) * p : ℤ) : ℝ) * Real.pi := by
+    rw [h1, h3]; push_cast; field_simp; ring
+  rw [e, cos_sq_add_int_mul_pi]
+
+/-- The weight of the dihedral carrier: the state `(0, false)`. -/
+noncomputable def dMu (q : ℕ) : ZMod q × Bool → ℝ := fun x => if x = (0, false) then 1 else 0
+
+/-- The response of the dihedral carrier. -/
+noncomputable def dXi (q : ℕ) (φ : ℝ) : ZMod q × Bool → ℝ := fun x =>
+  if x.2 then 1 - Real.cos (x.1.val * φ) ^ 2 else Real.cos (x.1.val * φ) ^ 2
+
+/-- The dihedral carrier tracks every word of the solvable pair within `K · |θ - pπ/q|`. -/
+theorem dihedral_tracks (θ : ℝ) (q : ℕ) [NeZero q] (p : ℤ) (K : ℕ) (w : List Bool)
+    (hw : w.length ≤ K) :
+    |wordRealized (dGate q) (dMu q) (dXi q (p * Real.pi / q)) w - wordLaw (flipPair θ) w|
+      ≤ K * |θ - p * Real.pi / q| := by
+  set φ := p * Real.pi / q with hφ
+  obtain ⟨t, e, ht, hM, hP⟩ := flip_normal θ q w
+  have hR : wordRealized (dGate q) (dMu q) (dXi q φ) w
+      = dXi q φ (wordPerm (dGate q) w (0, false)) := by
+    unfold wordRealized dMu
+    simp [ite_mul]
+  have htK : |(t : ℝ)| ≤ K := by
+    have : |t| ≤ (K : ℤ) := ht.trans (by exact_mod_cast hw)
+    rw [← Int.cast_abs]; exact_mod_cast this
+  have hbase : |Real.cos (t * φ) ^ 2 - Real.cos (t * θ) ^ 2| ≤ K * |θ - φ| := by
+    calc |Real.cos (t * φ) ^ 2 - Real.cos (t * θ) ^ 2| ≤ |t * φ - t * θ| := cos_sq_sub_le _ _
+      _ = |(t : ℝ)| * |θ - φ| := by rw [← mul_sub, abs_mul, abs_sub_comm]
+      _ ≤ K * |θ - φ| := mul_le_mul_of_nonneg_right htK (abs_nonneg _)
+  rw [hR, hP]
+  unfold wordLaw
+  rw [hM]
+  cases e <;> simp only [Bool.false_eq_true, ↓reduceIte, one_mul]
+  · simp only [dXi, Bool.false_eq_true, ↓reduceIte]
+    rw [cos_sq_zmod q p t]
+    have : ‖(rot (t * θ)) 0 0‖ ^ 2 = Real.cos (t * θ) ^ 2 := by
+      simp only [rot, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+        Matrix.empty_val', Matrix.cons_val_fin_one]
+      rw [Complex.norm_real, Real.norm_eq_abs, sq_abs]
+    rw [this]; exact hbase
+  · simp only [dXi, ↓reduceIte]
+    rw [cos_sq_zmod q p (-t)]
+    have : ‖(flip2 * rot (t * θ)) 0 0‖ ^ 2 = 1 - Real.cos (t * θ) ^ 2 := by
+      simp [flip2, rot, Matrix.mul_apply, Fin.sum_univ_two, -Complex.ofReal_sin,
+        -Complex.ofReal_cos]
+      exact Real.sin_sq _
+    rw [this]
+    push_cast
+    rw [neg_mul, Real.cos_neg, abs_sub_comm]
+    calc |1 - Real.cos (t * θ) ^ 2 - (1 - Real.cos (t * φ) ^ 2)|
+        = |Real.cos (t * φ) ^ 2 - Real.cos (t * θ) ^ 2| := by ring_nf
+      _ ≤ K * |θ - φ| := hbase
+
+/-- A realization on any finite carrier transfers to `Fin n` along an equivalence. -/
+def permTransfer {C D : Type*} (e : C ≃ D) : Equiv.Perm C →* Equiv.Perm D where
+  toFun p := e.symm.trans (p.trans e)
+  map_one' := by ext x; simp
+  map_mul' p r := by ext x; simp
+
+theorem wordRealized_transfer {A C : Type*} [Fintype C] {n : ℕ} (e : C ≃ Fin n)
+    (g : A → Equiv.Perm C) (μ ξ : C → ℝ) (w : List A) :
+    wordRealized (fun a => permTransfer e (g a)) (μ ∘ e.symm) (ξ ∘ e.symm) w
+      = wordRealized g μ ξ w := by
+  unfold wordRealized
+  rw [wordPerm_eq, foldMul_map g (permTransfer e), ← wordPerm_eq]
+  simp only [permTransfer, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.trans_apply,
+    Function.comp_apply, Equiv.symm_apply_apply]
+  exact Equiv.sum_comp e.symm (fun c => μ c * ξ (wordPerm g w c))
+
+/-- The Dirichlet step of T2c-ba, as a rational approximation. -/
+theorem ba_approx {θ c ε : ℝ} (hc : 0 < c)
+    (hba : ∀ (p : ℤ) (q : ℕ), 0 < q → c / (q : ℝ) ^ 2 ≤ |θ / Real.pi - p / q|)
+    (hε : 0 < ε) (K : ℕ) :
+    ∃ (q : ℕ) (p : ℤ), 0 < q ∧ (q : ℝ) ≤ Real.sqrt (Real.pi * K / (c * ε)) + 1 ∧
+      K * |θ - p * Real.pi / q| ≤ ε := by
+  have hπ := Real.pi_pos
+  set S := Real.sqrt (Real.pi * K / (c * ε)) with hSdef
+  have hS0 : 0 ≤ S := Real.sqrt_nonneg _
+  set Q : ℕ := max 1 ⌈S⌉₊ with hQdef
+  have hQpos : 0 < Q := lt_of_lt_of_le one_pos (le_max_left _ _)
+  obtain ⟨j, k, hk0, hkQ, hjk⟩ := Real.exists_int_int_abs_mul_sub_le (θ / Real.pi) hQpos
+  set q := k.toNat with hqdef
+  have hqk : (q : ℤ) = k := Int.toNat_of_nonneg hk0.le
+  have hqpos : 0 < q := by omega
+  have hqR : (q : ℝ) = (k : ℝ) := by exact_mod_cast hqk
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hqpos
+  have hQR : (0 : ℝ) < (Q : ℝ) + 1 := by positivity
+  refine ⟨q, j, hqpos, ?_, ?_⟩
+  · have hqQ : (q : ℝ) ≤ Q := by rw [hqR]; exact_mod_cast hkQ
+    have hQ : (Q : ℝ) ≤ S + 1 := by
+      rw [hQdef, Nat.cast_max, Nat.cast_one]
+      exact max_le (by linarith) (Nat.ceil_lt_add_one hS0).le
+    linarith
+  · set d := |θ / Real.pi - j / q| with hddef
+    have hd0 : 0 ≤ d := abs_nonneg _
+    have e1 : |θ - j * Real.pi / q| = Real.pi * d := by
+      rw [show θ - j * Real.pi / q = Real.pi * (θ / Real.pi - j / q) by
+        field_simp, abs_mul, abs_of_pos hπ]
+    have e2 : |(k : ℝ) * (θ / Real.pi) - j| = q * d := by
+      rw [← hqR, show (q : ℝ) * (θ / Real.pi) - j = q * (θ / Real.pi - j / q) by
+        field_simp, abs_mul, abs_of_pos hq']
+    have hd1 : q * d * ((Q : ℝ) + 1) ≤ 1 := by
+      rw [← e2]; rw [le_div_iff₀ hQR] at hjk; exact hjk
+    have hd2 : c ≤ (q : ℝ) ^ 2 * d := by
+      have := hba j q hqpos
+      rwa [div_le_iff₀ (by positivity), mul_comm] at this
+    have hSQ : S ≤ Q := by
+      rw [hQdef, Nat.cast_max]; exact le_max_of_le_right (Nat.le_ceil S)
+    have hS2 : Real.pi * K / (c * ε) ≤ ((Q : ℝ) + 1) ^ 2 := by
+      rw [← Real.sq_sqrt (by positivity : 0 ≤ Real.pi * K / (c * ε)), ← hSdef]
+      nlinarith
+    have hS3 : Real.pi * K ≤ c * ε * ((Q : ℝ) + 1) ^ 2 := by
+      rw [div_le_iff₀ (by positivity)] at hS2; linarith
+    have hx0 : 0 ≤ q * d * ((Q : ℝ) + 1) := by positivity
+    have hsq : (q * d * ((Q : ℝ) + 1)) ^ 2 ≤ 1 := pow_le_one₀ hx0 hd1
+    have key : c * ((Q : ℝ) + 1) ^ 2 * d ≤ 1 := by
+      calc c * ((Q : ℝ) + 1) ^ 2 * d ≤ (q : ℝ) ^ 2 * d * ((Q : ℝ) + 1) ^ 2 * d := by
+            apply mul_le_mul_of_nonneg_right _ hd0
+            exact mul_le_mul_of_nonneg_right hd2 (by positivity)
+        _ = (q * d * ((Q : ℝ) + 1)) ^ 2 := by ring
+        _ ≤ 1 := hsq
+    rw [e1]
+    calc (K : ℝ) * (Real.pi * d) = (Real.pi * K) * d := by ring
+      _ ≤ (c * ε * ((Q : ℝ) + 1) ^ 2) * d := mul_le_mul_of_nonneg_right hS3 hd0
+      _ = ε * (c * ((Q : ℝ) + 1) ^ 2 * d) := by ring
+      _ ≤ ε * 1 := mul_le_mul_of_nonneg_left key hε.le
+      _ = ε := mul_one ε
+
+/-- T3ii-flip-up (registered, regime (ii)): for the solvable pair, a dihedral carrier of at most
+`2(√(πK/(cε)) + 1)` states tracks every word of length at most `K`, with a valid law. -/
+theorem flipPair_tracks {θ c ε : ℝ} (hc : 0 < c)
+    (hba : ∀ (p : ℤ) (q : ℕ), 0 < q → c / (q : ℝ) ^ 2 ≤ |θ / Real.pi - p / q|)
+    (hε : 0 < ε) (K : ℕ) :
+    ∃ (n : ℕ) (g : Bool → Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+      (n : ℝ) ≤ 2 * (Real.sqrt (Real.pi * K / (c * ε)) + 1) ∧
+      (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧ (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧
+      ∀ w : List Bool, w.length ≤ K → |wordRealized g μ ξ w - wordLaw (flipPair θ) w| ≤ ε := by
+  obtain ⟨q, p, hq, hqS, herr⟩ := ba_approx hc hba hε K
+  have : NeZero q := ⟨hq.ne'⟩
+  set φ := p * Real.pi / q with hφ
+  set e := Fintype.equivFin (ZMod q × Bool)
+  have hcard : (Fintype.card (ZMod q × Bool) : ℝ) = 2 * q := by
+    simp [Fintype.card_prod, ZMod.card]; ring
+  refine ⟨Fintype.card (ZMod q × Bool), fun b => permTransfer e (dGate q b), dMu q ∘ e.symm,
+    dXi q φ ∘ e.symm, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hcard]; linarith
+  · intro i; simp only [Function.comp_apply, dMu]; split_ifs <;> norm_num
+  · show ∑ i, dMu q (e.symm i) = 1
+    rw [Equiv.sum_comp e.symm (dMu q)]
+    simp [dMu]
+  · intro i
+    simp only [Function.comp_apply, dXi]
+    split_ifs
+    · exact ⟨by linarith [Real.cos_sq_le_one ((e.symm i).1.val * φ)], by
+        linarith [sq_nonneg (Real.cos ((e.symm i).1.val * φ))]⟩
+    · exact ⟨sq_nonneg _, Real.cos_sq_le_one _⟩
+  · intro w hw
+    rw [wordRealized_transfer e (dGate q) (dMu q) (dXi q φ) w]
+    exact (dihedral_tracks θ q p K w hw).trans herr
+
+/-! #### The dense pair: fixed forms S and W exclude each other -/
+
+/-- C15 (registered control): the fixed forms S and W exclude each other. -/
+theorem S_excl_W :
+    (∃ (ε₀ s c₀ : ℝ) (K₀ : ℕ), 0 < ε₀ ∧ 1 / 2 < s ∧ 0 < c₀ ∧ ∀ K : ℕ, K₀ ≤ K →
+      ∀ (n : ℕ) (g : Bool → Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+        (∀ i, 0 ≤ μ i) → ∑ i, μ i = 1 → (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) →
+        (∀ w : List Bool, w.length ≤ K → |wordRealized g μ ξ w
+            - wordLaw (densePair (Real.pi * Real.sqrt 2) (Real.pi * Real.sqrt 2)) w| ≤ ε₀) →
+        c₀ * (K : ℝ) ^ s ≤ n) →
+    (∀ (ε s : ℝ), 0 < ε → 1 / 2 < s → ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K →
+      ∃ (n : ℕ) (g : Bool → Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ),
+        (n : ℝ) ≤ (K : ℝ) ^ s ∧
+        (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧ (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧
+        ∀ w : List Bool, w.length ≤ K → |wordRealized g μ ξ w
+            - wordLaw (densePair (Real.pi * Real.sqrt 2) (Real.pi * Real.sqrt 2)) w| ≤ ε) →
+    False := by
+  rintro ⟨ε₀, s₀, c₀, K₀, hε₀, hs₀, hc₀, hS⟩ hW
+  set s := (1 / 2 + s₀) / 2 with hs
+  have hs1 : 1 / 2 < s := by rw [hs]; linarith
+  have hd : 0 < s₀ - s := by rw [hs]; linarith
+  obtain ⟨K₁, hW'⟩ := hW ε₀ s hε₀ hs1
+  have ht : Filter.Tendsto (fun K : ℕ => (K : ℝ) ^ (s₀ - s)) Filter.atTop Filter.atTop :=
+    (tendsto_rpow_atTop hd).comp tendsto_natCast_atTop_atTop
+  obtain ⟨K, hK1, hK2⟩ := ((ht.eventually_ge_atTop (2 / c₀)).and
+    (Filter.eventually_ge_atTop (max (max K₀ K₁) 1))).exists
+  have hKK₀ : K₀ ≤ K := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hK2
+  have hKK₁ : K₁ ≤ K := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hK2
+  have hK1' : 1 ≤ K := le_trans (le_max_right _ _) hK2
+  obtain ⟨n, g, μ, ξ, hn, hμ, hμ1, hξ, htr⟩ := hW' K hKK₁
+  have hlow := hS K hKK₀ n g μ ξ hμ hμ1 hξ htr
+  have hKpos : (0 : ℝ) < K := by exact_mod_cast hK1'
+  have hsplit : (K : ℝ) ^ s₀ = (K : ℝ) ^ s * (K : ℝ) ^ (s₀ - s) := by
+    rw [← Real.rpow_add hKpos]
+    congr 1
+    ring
+  have hKs : 0 < (K : ℝ) ^ s := Real.rpow_pos_of_pos hKpos s
+  have hK1'' : 2 / c₀ ≤ (K : ℝ) ^ (s₀ - s) := hK1
+  have key : 2 * (K : ℝ) ^ s ≤ c₀ * (K : ℝ) ^ s₀ := by
+    rw [hsplit]
+    have h1 := mul_le_mul_of_nonneg_left hK1'' (le_of_lt (mul_pos hc₀ hKs))
+    have h2 : c₀ * (K : ℝ) ^ s * (2 / c₀) = 2 * (K : ℝ) ^ s := by field_simp
+    nlinarith
+  linarith
+
+end Words
 
 #print axioms gateLaw_eq
 #print axioms horizon_gap
@@ -1235,5 +1852,15 @@ theorem carrier_lower_sqrt_two {ε : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 4) :
 #print axioms sqrt_two_tracked
 #print axioms carrier_lower_rate
 #print axioms carrier_lower_sqrt_two
+#print axioms word_single
+#print axioms flipPair_noncomm
+#print axioms flipPair_hlaw
+#print axioms S_excl_W
+#print axioms word_rep
+#print axioms schedule_unbounded
+#print axioms schedule_lower_rate
+#print axioms words_unbounded
+#print axioms flipPair_lower
+#print axioms flipPair_tracks
 
 end OIBridge.FinPrecHorizon

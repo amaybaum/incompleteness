@@ -6,7 +6,9 @@
   registered by `AMENDMENT-1.md` (accepted with nits at `11c63947`, nit applied at `a59bed52`);
   its statements and controls are proved, verbatim, at `d3323433`. T2c-rate is registered by
   `AMENDMENT-2.md` (accepted with nits; nits applied at `3d8f1b65`); its statements are proved,
-  verbatim, at `20277f80`.
+  verbatim, at `20277f80`. Sequences of gates are registered by `AMENDMENT-3.md`, independently
+  reviewed and frozen at `f2e9c4fce4bbdb09d7c7e4f706bb28048c2313cb` (§8); its kernel-feasible
+  statements are proved, verbatim, after that freeze.
 - **Kernel file:** `FinPrecHorizon.lean` in this directory. Imports: `OIBridge.DiscreteCompletion`,
   `Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber`,
   `Mathlib.NumberTheory.DiophantineApproximation.Basic`.
@@ -14,7 +16,7 @@
   (toolchain `leanprover/lean4:v4.33.0`).
 - **Recipe (§A.42 item 1).** From `verification/lean-mathlib/` at a commit containing this
   directory, with the OIBridge modules built: `lake env lean <this directory>/FinPrecHorizon.lean`.
-  Expected: exit status 0, no error or warning, and twenty-two `#print axioms` lines, each
+  Expected: exit status 0, no error or warning, and thirty-two `#print axioms` lines, each
   `depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - **Status:** research record on the branch. Nothing here is adopted, promoted or proposed for the
   manuscripts, and no premise is introduced.
@@ -292,3 +294,119 @@ approximable found nothing. The literature statement rests on that one search on
 | --- | --- |
 | T2c-rate, `1/4 ≤ ε < 1/2`: any power lower bound | Open; §6.3's method gives nothing there |
 | Q3: the same statements for row-stochastic step maps | Open; not registered. The kernel lacks the peripheral-spectrum fact for finite stochastic matrices |
+| Dense pair, `densePair (π√2) (π√2)`: fixed forms S and W | Open; §8.4 |
+| Regime (i): an upper construction for a general periodic schedule | Open; not registered |
+
+## 8. Sequences of gates (amendment 3)
+
+### 8.1 Freeze and authorization
+
+`AMENDMENT-3.md` was frozen at `f2e9c4fce4bbdb09d7c7e4f706bb28048c2313cb` by the owner's decision
+(`amaybaum`, given at 2026-12-06T09:12Z): "I authorize freezing and executing the independently
+reviewed AMENDMENT-3 at `f2e9c4fce4bbdb09d7c7e4f706bb28048c2313cb`. Preserve the registered theorem
+statements, productivity criteria, resource limits and decision rules. Prioritize discovering
+whether the algebraic structure of a gate set determines minimum carrier growth beyond the
+single-gate case. Respect the distinction between the kernel-authorized work and the bounded
+paper-only investigation of the dense pair." The decision was relayed to this thread while
+automated GitHub writes were stopped; it is not yet recorded on GitHub.
+
+### 8.2 Labels
+
+Decision rule of `PLAN.md` §5, as `AMENDMENT-3.md` §2.4, §3.4 and §4 apply it. Every statement is
+stated in `FinPrecHorizon.lean` exactly as registered in `AMENDMENT-3.md`, with the registered
+definitions; no statement was reformulated.
+
+| Item | Lean name | Label |
+| --- | --- | --- |
+| C12 | `word_single` | PROVED |
+| C13 | `flipPair_noncomm` | PROVED |
+| C14 | `flipPair_hlaw` | PROVED |
+| C15 | `S_excl_W` | PROVED |
+| T3-red | `word_rep` | PROVED |
+| T3i-unb | `schedule_unbounded` | PROVED |
+| T3i-rate | `schedule_lower_rate` | PROVED |
+| T3ii-unb | `words_unbounded` | PROVED |
+| T3ii-flip-low | `flipPair_lower` | PROVED |
+| T3ii-flip-up | `flipPair_tracks` | PROVED |
+| S | `dense_faster` | OPEN (paper only; not attempted in the kernel, §8.4) |
+| W | `dense_survives` | OPEN (paper only; not attempted in the kernel, §8.4) |
+
+All four controls are green. The ten new theorems, like the twenty-two above, each print
+`depends on axioms: [propext, Classical.choice, Quot.sound]`.
+
+### 8.3 Kernel routes
+
+- **Ordered products.** `foldMul f w`, the product `f aₙ * ⋯ * f a₁`, is `wordMat` and `wordPerm`
+  by definition. In any monoid it satisfies `foldMul f (v ++ w) = foldMul f w * foldMul f v`,
+  `foldMul f (List.replicate k a) = f a ^ k`, `foldMul f (repWord v m) = foldMul f v ^ m`, and it
+  commutes with monoid homomorphisms. C12, `word_rep` and C14 follow; C14 uses `gateLaw_eq_half`.
+- **C13.** The `(0, 0)` entries of the two products are `-sin θ` and `sin θ`.
+- **`schedule_unbounded`.** The proof of T2c-unb applied to the bijection `wordPerm g v`, with
+  `benchmark_near` at the period `N!`, at targets `cos = 1` and `cos = -1` within `(b - ε)/b`.
+- **`schedule_lower_rate`.** The proof of `carrier_lower_rate` for `wordPerm g v`, with the
+  benchmark sum `a ∑ cos(2mθ) + b((M + 1)/2 + ∑ cos(4mθ)/2)`, whose oscillating sums
+  `periodic_cos_sum` bounds by `1/|sin θ|` and `1/|sin 2θ|`.
+- **`words_unbounded`.** `schedule_unbounded` with `w = repWord v m`, of length `m · |v|`.
+- **`flipPair_lower`.** `carrier_lower_sqrt_two` applied to the bijection of `true`, through C12.
+- **`flipPair_tracks`.** The dihedral construction of `AMENDMENT-3.md` §3.2 on `ZMod q × Bool`:
+  `flip_normal` puts every word in the form `flip2^e · rot(tθ)` with `|t| ≤ |w|` and the carrier
+  state `(±t mod q, e)`; `cos_sq_zmod` makes the response depend only on `t mod q`; the error is at
+  most `K · |θ - pπ/q|`. The Dirichlet step of T2c-ba (`ba_approx`, the arithmetic of
+  `tracks_badly_approximable`) bounds it by `ε` with `q ≤ √(πK/(cε)) + 1`, and the realization is
+  carried to `Fin (2q)` along `Fintype.equivFin` (`wordRealized_transfer`).
+- **C15.** With `s = (1/2 + s₀)/2`, `K^{s₀ - s} → ∞`, so for large `K` S gives
+  `c₀ K^{s₀} ≥ 2 K^s`, while W gives a realization on at most `K^s` states.
+
+The independent review of `AMENDMENT-3.md` proved C12, C13, C14, `word_rep` and C15 in a scratch
+copy. Those files were not used; the proofs here were written on this thread's own trail, and
+the approach of C15 (comparing powers along large `K`) is the one that review sketched.
+
+### 8.4 The dense pair: the bounded paper session
+
+The paper session found no route to S or W that could be registered. By `AMENDMENT-3.md` §4 both
+stay OPEN, with these gaps.
+
+- **The correlation method yields only `√K` (paper observation).** The lower bounds of §6.3 and
+  §8.2 correlate the realized law with a test sequence along a word family in which one exponent
+  varies. Along any
+  such family the realized sequence is periodic in that exponent, with a period at most `n` that
+  depends on the carrier state. Words with several varying exponents (`R^{k₂} P^{k₁} R^{k₀}`) give a
+  sum over each exponent bounded by `n²/c` separately, so the total bound is again `n² ≳ K`. A
+  faster rate needs a different mechanism.
+- **Geometric carriers (heuristic, not established).** For a carrier whose states are points of
+  the Bloch sphere and whose bijections approximate the two rotations within `δ`, a set that is
+  nearly invariant under both generators is nearly invariant under all short words. If the
+  generators were efficiently universal (a spectral gap), the set would be nearly invariant under
+  every rotation, so `δ` could not be much below `N^{-1/2}`, and errors that add over `K` steps
+  would suggest `N` of order `K²/ε²` for such carriers. A spectral gap is known for algebraic
+  entries, not for the transcendental entries of this pair, and nothing here bounds carriers that
+  are not geometric. This is not a lower bound for the class of `AMENDMENT-3.md` §1.
+- **Where W would need structure.** The single-gate and dihedral constructions reach `√K` because a
+  finite group acts exactly and only the angle is approximated, with per-step error of order
+  `N^{-2}`. No finite group approximates a dense pair in this way, so W would need a carrier that
+  is not built on an exact finite group action.
+- **Status of S and W.** Mutually exclusive (C15) but not exhaustive. W, if proved, gives
+  single-gate scaling only up to factors below every power, not necessarily `Θ(√K)`. No further
+  amendment is drafted.
+
+### 8.5 Verdicts and productivity
+
+Generated by the rules frozen in `AMENDMENT-3.md`:
+
+- **Regime (i).** `word_rep`, `schedule_unbounded` and `schedule_lower_rate` are PROVED with C12 and
+  C14 green. Periodic schedules of any gate set whose period law satisfies `hlaw` inherit the
+  single-gate laws at period multiples, with `ε < b` for unboundedness and `ε < b/2` for the rate.
+- **Regime (ii), solvable pair.** `flipPair_lower` and `flipPair_tracks` are PROVED with C13
+  green. Single-gate scaling `Θ(√K)` survives for a noncommuting but virtually abelian gate pair,
+  over valid laws, at `ε ∈ (0, 1/4)`, `θ = π√2`: noncommutativity of the gates is not sufficient for
+  faster growth. `words_unbounded` is PROVED: regime (ii) is unbounded for any gate set containing
+  an irrationally oscillating word.
+- **Dense pair.** S and W are OPEN.
+- **Productivity (`AMENDMENT-3.md` §5).** The investigation is a gem iff S or W, as committed, is
+  PROVED in the kernel. Neither is, so the multi-gate extension is not a gem. The solvable-pair
+  survival is the counterexample the owner named as a valuable outcome, recorded as such; it is not
+  the gem. Output classes are assigned by the independent result review.
+
+Every conclusion is conditional on the carrier model of §1 with one fixed bijection per
+gate, and is a mathematical result about that model; physical applicability and foundational
+derivation are not addressed (`AMENDMENT-3.md` §7).
