@@ -49,9 +49,18 @@ Autonomy count (OF-1.5): the holder-autonomous bijections number `|V|! (|A|!)^|V
 (`card_autonomous`). Persistence (OF-2): `persist_lt_lcm`, `persist_quadratic`,
 `persist_construction`.
 
+Site return (Q1). Over a commutative ring of characteristic 2, an alternating linear `F` with
+`F 1 = 0` has `u ⬝ᵥ F^k u = 0` for `k ≥ 1`, and under `leap F` a site whose rest starts at `0`
+returns to its pair at even times and to the swapped pair at odd times (`dot_pow_self_char2`,
+`site_return_lin`; matrix forms `diag_pow_char2`, `site_return_char2`). For `waveRule d L 2 1` on
+every torus: `wave_site_return`; no nonempty region's current slice is prepared from a ready rest
+(`wave_noslice`); a free single-site holder records nothing (`wave_site_free_no_record`). These
+concern unrestricted initial configurations of the region, not restricted or correlated
+preparation ensembles, and bear on OI's substratum only under ledger items (viii), (x) and (xiii).
+
 Not claimed: any physical preparation or measurement sourcing; any statement about the native
-update beyond the additive form and the `waveRule` instance above; any literature novelty of the
-counting.
+update beyond the additive form, the `waveRule` instance and the site-return corollaries above;
+any literature novelty of the counting.
 -/
 
 namespace ObsFound
@@ -2097,6 +2106,309 @@ theorem control_card_autonomous_direct :
 
 end Controls
 
+section SiteReturn
+
+/-!
+### Q1: site return over characteristic 2
+
+The abstract theorem is stated for an `R`-linear operator `F` on `ι → R`, `R` a commutative ring
+of characteristic 2 and `ι` any finite type, under two hypotheses: `F` is alternating for the
+dot product (`u ⬝ᵥ F u = 0`; in characteristic 2 this is a symmetric matrix with zero diagonal)
+and `F 1 = 0` (zero row sums). Then `u ⬝ᵥ F^k u = 0` for `k ≥ 1` (`dot_pow_self_char2`), and a
+site whose rest starts at `0` returns to its pair at even times and to the swapped pair at odd
+times under `leap F` (`site_return_lin`). The matrix statements over `ZMod 2` as registered,
+`diag_pow_char2` and `site_return_char2`, are instances (general forms `diag_pow_char2_ring`,
+`site_return_char2_ring`); `wave_site_return`, `wave_noslice` and `wave_site_free_no_record` are
+the native corollaries for `waveRule d L 2 1`. These hold for unrestricted initial
+configurations of the region (every initial state of the site or region, with the rest fixed);
+they say nothing about restricted or correlated preparation ensembles. They are theorems about
+the kernel definitions; their reading as statements about OI's substratum is conditional on
+ledger items (xiii), (viii) and (x).
+-/
+
+open OIBridge.SecondOrderCircuit (leap curOf prevOf)
+open OIBridge.SubstratumInterfaceAudit (waveF dir dir_flip)
+
+section Abstract
+
+variable {ι R : Type} [Fintype ι] [DecidableEq ι] [CommRing R] [CharP R 2]
+
+
+
+omit [DecidableEq ι] in
+/-- In characteristic 2 an alternating operator is symmetric for the dot product. -/
+theorem alt_symm (F : (ι → R) →ₗ[R] (ι → R)) (ha : ∀ u, u ⬝ᵥ F u = 0) (u v : ι → R) :
+    u ⬝ᵥ F v = F u ⬝ᵥ v := by
+  have h := ha (u + v)
+  rw [map_add, add_dotProduct, dotProduct_add, dotProduct_add, ha u, ha v, zero_add,
+    add_zero] at h
+  rw [eq_neg_of_add_eq_zero_left h, CharTwo.neg_eq, dotProduct_comm]
+
+omit [DecidableEq ι] in
+theorem alt_symm_pow (F : (ι → R) →ₗ[R] (ι → R)) (ha : ∀ u, u ⬝ᵥ F u = 0) (m : ℕ)
+    (u v : ι → R) : u ⬝ᵥ (F ^ m) v = (F ^ m) u ⬝ᵥ v := by
+  induction m generalizing v with
+  | zero => simp
+  | succ m ih =>
+    have h : (F ^ (m + 1)) u = F ((F ^ m) u) := by rw [pow_succ', Module.End.mul_apply]
+    rw [h, ← alt_symm F ha, ← ih, pow_succ, Module.End.mul_apply]
+
+omit [DecidableEq ι] in
+/-- **Lemma 1, operator form.** For an alternating `R`-linear `F` with `F 1 = 0` over a
+commutative ring of characteristic 2, `u ⬝ᵥ F^k u = 0` for every `u` and every `k ≥ 1`. -/
+theorem dot_pow_self_char2 (F : (ι → R) →ₗ[R] (ι → R)) (ha : ∀ u, u ⬝ᵥ F u = 0)
+    (h1 : F 1 = 0) (u : ι → R) (k : ℕ) (hk : 0 < k) : u ⬝ᵥ (F ^ k) u = 0 := by
+  obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' k
+  · obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := Nat.exists_eq_succ_of_ne_zero (by omega)
+    rw [two_mul, pow_add, Module.End.mul_apply, alt_symm_pow F ha]
+    have hw : ∑ j, (F ^ (n + 1)) u j = 0 := by
+      rw [← one_dotProduct, pow_succ', Module.End.mul_apply, alt_symm F ha, h1,
+        zero_dotProduct]
+    simp only [dotProduct, ← CharTwo.sum_mul_self, hw, mul_zero]
+  · rw [two_mul, add_assoc, pow_add, Module.End.mul_apply, alt_symm_pow F ha, pow_succ',
+      Module.End.mul_apply]
+    exact ha _
+
+/-- **Site return, operator form.** Over a commutative ring of characteristic 2, for an
+alternating `R`-linear `F` with `F 1 = 0`, a site whose rest starts at `0` returns to its
+initial pair at even times and to the swapped pair at odd times under `leap F`. -/
+theorem site_return_lin (F : (ι → R) →ₗ[R] (ι → R)) (ha : ∀ u, u ⬝ᵥ F u = 0) (h1 : F 1 = 0)
+    (i : ι) (t : ℕ) (x : ι → R × R) (hx : ∀ j, j ≠ i → x j = 0) :
+    (leap ⇑F)^[t] x i = if Even t then x i else ((x i).2, (x i).1) := by
+  set e : ι → R := Pi.single i 1
+  set K : Submodule R (ι → R) := Submodule.span R (Set.range fun k : ℕ => (F ^ (k + 1)) e)
+  have hKi : ∀ v ∈ K, v i = 0 := by
+    intro v hv
+    have hle : K ≤ LinearMap.ker (LinearMap.proj i : (ι → R) →ₗ[R] R) := by
+      rw [Submodule.span_le]
+      rintro _ ⟨k, rfl⟩
+      have := dot_pow_self_char2 F ha h1 e (k + 1) (Nat.succ_pos k)
+      rw [single_dotProduct, one_mul] at this
+      exact this
+    exact hle hv
+  have hKF : ∀ v ∈ K, F v ∈ K := by
+    intro v hv
+    have hle : K ≤ K.comap F := by
+      rw [Submodule.span_le]
+      rintro _ ⟨k, rfl⟩
+      show F ((F ^ (k + 1)) e) ∈ K
+      rw [← Module.End.mul_apply, ← pow_succ']
+      exact Submodule.subset_span ⟨k + 1, rfl⟩
+    exact hle hv
+  have hFe : F e ∈ K := by
+    have : (F ^ (0 + 1)) e ∈ K := Submodule.subset_span ⟨0, rfl⟩
+    simpa using this
+  -- the pair at parity `t`
+  let pr : ℕ → R × R := fun t => if Even t then x i else ((x i).2, (x i).1)
+  have hpr : ∀ t, pr (t + 1) = ((pr t).2, (pr t).1) := by
+    intro t
+    by_cases h : Even t
+    · have h' : ¬ Even (t + 1) := by simpa [Nat.even_add_one] using h
+      simp [pr, h, h']
+    · have h' : Even (t + 1) := by simpa [Nat.even_add_one] using h
+      simp [pr, h, h']
+  have inv : ∀ t, prevOf ((leap ⇑F)^[t] x) - (pr t).1 • e ∈ K ∧
+      curOf ((leap ⇑F)^[t] x) - (pr t).2 • e ∈ K := by
+    intro t
+    induction t with
+    | zero =>
+      have hp : prevOf x - (x i).1 • e = 0 := by
+        funext j
+        by_cases hj : j = i
+        · subst hj; simp [e]
+        · simp [e, hj, hx j hj]
+      have hc : curOf x - (x i).2 • e = 0 := by
+        funext j
+        by_cases hj : j = i
+        · subst hj; simp [e]
+        · simp [e, hj, hx j hj]
+      simp only [Function.iterate_zero, id, pr, Even.zero, if_true]
+      rw [hp, hc]
+      exact ⟨K.zero_mem, K.zero_mem⟩
+    | succ t ih =>
+      obtain ⟨hp, hc⟩ := ih
+      set y := (leap ⇑F)^[t] x
+      have hy : (leap ⇑F)^[t + 1] x = leap ⇑F y := Function.iterate_succ_apply' _ _ _
+      have hprev : prevOf (leap ⇑F y) = curOf y := rfl
+      have hcur : curOf (leap ⇑F y) = F (curOf y) - prevOf y := rfl
+      rw [hy, hprev, hcur, hpr]
+      refine ⟨hc, ?_⟩
+      have hsplit : F (curOf y) - prevOf y - (pr t).1 • e =
+          F (curOf y - (pr t).2 • e) + (pr t).2 • F e - (prevOf y - (pr t).1 • e) -
+            (2 : R) • ((pr t).1 • e) := by
+        rw [map_sub, map_smul, two_smul]
+        abel
+      rw [hsplit, CharTwo.two_eq_zero, zero_smul, sub_zero]
+      exact K.sub_mem (K.add_mem (hKF _ hc) (K.smul_mem _ hFe)) hp
+  obtain ⟨hp, hc⟩ := inv t
+  have h1' := hKi _ hp
+  have h2' := hKi _ hc
+  simp only [Pi.sub_apply, Pi.smul_apply, e, Pi.single_eq_same, smul_eq_mul, mul_one,
+    sub_eq_zero] at h1' h2'
+  exact Prod.ext h1' h2'
+
+
+
+omit [DecidableEq ι] in
+theorem matrix_alt_char2 (A : Matrix ι ι R) (hs : A.IsSymm) (hd : ∀ i, A i i = 0)
+    (u : ι → R) : u ⬝ᵥ A.mulVec u = 0 := by
+  have h : u ⬝ᵥ A.mulVec u = ∑ p : ι × ι, u p.1 * (A p.1 p.2 * u p.2) := by
+    simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
+    exact (Fintype.sum_prod_type' (fun j l => u j * (A j l * u l))).symm
+  rw [h]
+  refine Finset.sum_ninvolution Prod.swap (fun p => ?_) (fun p hp => ?_)
+    (fun p => Finset.mem_univ _) (fun p => Prod.swap_swap p)
+  · simp only [Prod.fst_swap, Prod.snd_swap]
+    rw [hs.apply p.1 p.2]
+    have h2 : u p.2 * (A p.1 p.2 * u p.1) = u p.1 * (A p.1 p.2 * u p.2) := by ring
+    rw [h2, CharTwo.add_self_eq_zero]
+  · intro h
+    obtain ⟨j, l⟩ := p
+    simp only [Prod.swap_prod_mk, Prod.mk.injEq] at h
+    obtain ⟨rfl, -⟩ := h
+    simp [hd] at hp
+
+omit [CharP R 2] in
+theorem matrix_one_char2 (A : Matrix ι ι R) (hr : ∀ i, ∑ j, A i j = 0) :
+    Matrix.toLin' A 1 = 0 := by
+  funext i
+  simp [Matrix.mulVec, dotProduct, hr i]
+
+theorem diag_pow_char2_ring (A : Matrix ι ι R) (hs : A.IsSymm) (hd : ∀ i, A i i = 0)
+    (hr : ∀ i, ∑ j, A i j = 0) (k : ℕ) (hk : 0 < k) (i : ι) : (A ^ k) i i = 0 := by
+  have h := dot_pow_self_char2 (Matrix.toLin' A)
+    (fun u => by simpa using matrix_alt_char2 A hs hd u) (matrix_one_char2 A hr) (Pi.single i 1) k hk
+  rw [single_dotProduct, one_mul, ← Matrix.toLin'_pow, Matrix.toLin'_apply,
+    Matrix.mulVec_single_one] at h
+  simpa using h
+
+theorem site_return_char2_ring (A : Matrix ι ι R) (hs : A.IsSymm) (hd : ∀ i, A i i = 0)
+    (hr : ∀ i, ∑ j, A i j = 0) (i : ι) (t : ℕ) (x : ι → R × R) (hx : ∀ j, j ≠ i → x j = 0) :
+    (leap (fun c => A.mulVec c))^[t] x i = if Even t then x i else ((x i).2, (x i).1) := by
+  have hF : (fun c => A.mulVec c) = ⇑(Matrix.toLin' A) := funext fun c => (Matrix.toLin'_apply A c).symm
+  rw [hF]
+  exact site_return_lin (Matrix.toLin' A) (fun u => by simpa using matrix_alt_char2 A hs hd u)
+    (matrix_one_char2 A hr) i t x hx
+
+end Abstract
+
+theorem diag_pow_char2 {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι (ZMod 2))
+    (hs : A.IsSymm) (hd : ∀ i, A i i = 0) (hr : ∀ i, ∑ j, A i j = 0) (k : ℕ) (hk : 0 < k)
+    (i : ι) :
+    (A ^ k) i i = 0 :=
+  diag_pow_char2_ring A hs hd hr k hk i
+
+theorem site_return_char2 {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι (ZMod 2))
+    (hs : A.IsSymm) (hd : ∀ i, A i i = 0) (hr : ∀ i, ∑ j, A i j = 0) (i : ι) (t : ℕ)
+    (x : ι → ZMod 2 × ZMod 2) (hx : ∀ j, j ≠ i → x j = 0) :
+    (leap (fun c => A.mulVec c))^[t] x i = if Even t then x i else ((x i).2, (x i).1) :=
+  site_return_char2_ring A hs hd hr i t x hx
+
+/-- The wave rule over `ZMod 2` with `α = 1` is alternating for the dot product. -/
+theorem wave_alt (d L : ℕ) [NeZero L] (u : (Fin d → ZMod L) → ZMod 2) :
+    u ⬝ᵥ waveF d L 2 1 u = 0 := by
+  have h : u ⬝ᵥ waveF d L 2 1 u =
+      ∑ s : (Fin d → ZMod L) × (Fin d × Bool), u s.1 * u (s.1 + dir d L s.2) := by
+    simp only [dotProduct, waveF, one_mul, Finset.mul_sum]
+    exact (Fintype.sum_prod_type' (fun i p => u i * u (i + dir d L p))).symm
+  rw [h]
+  refine Finset.sum_ninvolution (fun s => (s.1 + dir d L s.2, (s.2.1, !s.2.2))) (fun s => ?_)
+    (fun s _ => ?_) (fun s => Finset.mem_univ _) (fun s => ?_)
+  · simp only
+    rw [dir_flip, add_neg_cancel_right, mul_comm (u (s.1 + dir d L s.2)), CharTwo.add_self_eq_zero]
+  · intro h
+    have := congrArg (fun s => s.2.2) h
+    simp at this
+  · obtain ⟨i, k, b⟩ := s
+    have hf := dir_flip d L (k, b)
+    simp only at hf ⊢
+    rw [hf, add_neg_cancel_right, Bool.not_not]
+
+/-- Every row of the wave rule's coupling has even size `2d`. -/
+theorem wave_one (d L : ℕ) [NeZero L] : waveF d L 2 1 (1 : (Fin d → ZMod L) → ZMod 2) = 0 := by
+  funext i
+  simp only [waveF, Pi.one_apply, Finset.sum_const, Finset.card_univ, Fintype.card_prod,
+    Fintype.card_fin, Fintype.card_bool, nsmul_eq_mul, mul_one, one_mul, Nat.cast_mul,
+    Pi.zero_apply]
+  have h2 : ((2 : ℕ) : ZMod 2) = 0 := rfl
+  rw [h2, mul_zero]
+
+/-- **Site return on the native update** (`waveRule`, alphabet `ZMod 2`, `α = 1`), every `d` and
+every `L`. -/
+theorem wave_site_return (d L : ℕ) [NeZero L] (i : Fin d → ZMod L) (t : ℕ)
+    (x : (Fin d → ZMod L) → ZMod 2 × ZMod 2) (hx : ∀ j, j ≠ i → x j = 0) :
+    (leap ⇑(waveHom d L 2 1))^[t] x i = if Even t then x i else ((x i).2, (x i).1) :=
+  site_return_lin ((waveHom d L 2 1).toZModLinearMap 2) (wave_alt d L) (wave_one d L) i t x hx
+
+/-- **SLICE NO on every torus.** No nonempty region's current slice is prepared at any time. -/
+theorem wave_noslice (d L : ℕ) [NeZero L] (R : Finset (Fin d → ZMod L)) (hR : R.Nonempty)
+    (t : ℕ) :
+    (curR R (Q := ZMod 2)).comp
+      (linB (splitDyn (waveHom d L 2 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0 := by
+  intro h
+  obtain ⟨i, hi⟩ := hR
+  obtain ⟨w, hy⟩ := (lin_prep_proj_native (waveHom d L 2 1) R t 0 (curR R)).2 h
+  have h0 := hy 0 fun _ _ => rfl
+  let x : (Fin d → ZMod L) → ZMod 2 × ZMod 2 := fun j => if j = i then (1, 1) else 0
+  have hxo : ∀ j, j ∉ R → x j = (0 : (Fin d → ZMod L) → ZMod 2 × ZMod 2) j := by
+    intro j hj
+    have hji : j ≠ i := fun hji => hj (hji ▸ hi)
+    simp [x, hji]
+  have h2 := congrFun ((hy x hxo).trans h0.symm) ⟨i, hi⟩
+  change ((leap ⇑(waveHom d L 2 1))^[t] x i).2 =
+    ((leap ⇑(waveHom d L 2 1))^[t] (0 : (Fin d → ZMod L) → ZMod 2 × ZMod 2) i).2 at h2
+  have hz : (leap ⇑(waveHom d L 2 1))^[t] (0 : (Fin d → ZMod L) → ZMod 2 × ZMod 2) = 0 :=
+    Function.iterate_fixed (f := leap ⇑(waveHom d L 2 1)) (map_zero (leapHom _)) t
+  have hxi : x i = (1, 1) := by simp [x]
+  rw [hz, wave_site_return d L i t x (fun j hj => by simp [x, hj]), hxi] at h2
+  split_ifs at h2 <;> simp at h2
+
+/-- **A free single-site holder records nothing**: with the environment fixed at `e`, a free
+holder `{i}` decodes no nonconstant function of a disjoint target. -/
+theorem wave_site_free_no_record {R : Type*} (d L : ℕ) [NeZero L] (i : Fin d → ZMod L)
+    (T : Finset (Fin d → ZMod L)) (hiT : Disjoint {i} T) (t : ℕ)
+    (e : {j : Fin d → ZMod L // j ∉ ({i} : Finset (Fin d → ZMod L)) ∧ j ∉ T} → ZMod 2 × ZMod 2)
+    (f : (T → ZMod 2 × ZMod 2) → R)
+    (h : ∃ dec : (({i} : Finset (Fin d → ZMod L)) → ZMod 2 × ZMod 2) → R,
+      ∀ v a, dec ((⇑(splitDyn (waveHom d L 2 1) {i} T hiT))^[t] (v, (a, e))).1 = f a)
+    (a a' : T → ZMod 2 × ZMod 2) :
+    f a = f a' := by
+  set φ := splitDyn (waveHom d L 2 1) {i} T hiT
+  have hi : i ∈ ({i} : Finset (Fin d → ZMod L)) := Finset.mem_singleton_self i
+  have hsurj : Function.Surjective (linB φ t) := by
+    intro w
+    let p : ZMod 2 × ZMod 2 := if Even t then w ⟨i, hi⟩ else ((w ⟨i, hi⟩).2, (w ⟨i, hi⟩).1)
+    refine ⟨fun _ => p, funext fun j => ?_⟩
+    obtain ⟨j, hj⟩ := j
+    rw [Finset.mem_singleton] at hj
+    subst hj
+    have hl := lin_region φ t (fun _ => p) 0
+    rw [map_zero, add_zero] at hl
+    rw [← hl, splitDyn_iterate, regionSplit_apply]
+    set xv := (regionSplit {j} T hiT).symm ((fun _ => p), 0)
+    have hxv : ∀ k, xv k = if hk : k ∈ ({j} : Finset (Fin d → ZMod L)) then p
+        else if hkT : k ∈ T then (0 : T → ZMod 2 × ZMod 2) ⟨k, hkT⟩ else
+          (0 : {k : Fin d → ZMod L // k ∉ ({j} : Finset (Fin d → ZMod L)) ∧ k ∉ T} →
+            ZMod 2 × ZMod 2) ⟨k, hk, hkT⟩ := fun _ => rfl
+    have hsupp : ∀ k, k ≠ j → xv k = 0 := by
+      intro k hk
+      have hk' : k ∉ ({j} : Finset (Fin d → ZMod L)) := by simpa using hk
+      rw [hxv]
+      split_ifs <;> rfl
+    have hxj : xv j = p := by rw [hxv, dif_pos hi]
+    show (leap ⇑(waveHom d L 2 1))^[t] xv j = w ⟨j, hi⟩
+    rw [wave_site_return d L j t xv hsupp, hxj]
+    by_cases ht : Even t <;> simp [p, ht]
+  obtain ⟨dec, hdec⟩ := h
+  obtain ⟨v', hv'⟩ := hsurj (linC φ t (a, e) - linC φ t (a', e))
+  have e1 := hdec 0 a
+  have e2 := hdec v' a'
+  rw [lin_region, map_zero, zero_add] at e1
+  rw [lin_region, hv', sub_add_cancel] at e2
+  rw [← e1, ← e2]
+
+end SiteReturn
+
 end ObsFound
 
 #print axioms ObsFound.rec_char
@@ -2192,3 +2504,18 @@ end ObsFound
 #print axioms ObsFound.control_copy_cnot
 #print axioms ObsFound.control_copy_cnot_free
 #print axioms ObsFound.no_copy_unready
+#print axioms ObsFound.alt_symm
+#print axioms ObsFound.alt_symm_pow
+#print axioms ObsFound.dot_pow_self_char2
+#print axioms ObsFound.site_return_lin
+#print axioms ObsFound.matrix_alt_char2
+#print axioms ObsFound.matrix_one_char2
+#print axioms ObsFound.diag_pow_char2_ring
+#print axioms ObsFound.site_return_char2_ring
+#print axioms ObsFound.diag_pow_char2
+#print axioms ObsFound.site_return_char2
+#print axioms ObsFound.wave_alt
+#print axioms ObsFound.wave_one
+#print axioms ObsFound.wave_site_return
+#print axioms ObsFound.wave_noslice
+#print axioms ObsFound.wave_site_free_no_record

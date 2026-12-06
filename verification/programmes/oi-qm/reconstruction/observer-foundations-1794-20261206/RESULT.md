@@ -53,8 +53,8 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | Copy controls (section 10) | `freeAdd`, `control_copy_swap`, `control_copy_cnot`, `control_copy_cnot_free` | PROVED |
 | Nothing-ready no-copy (section 10) | `no_copy_unready` | PROVED |
 | Native and `waveRule` copy forms | not registered; scan in section 10 | OPEN |
-| Site return and SLICE on every torus (section 12) | `diag_pow_char2`, `site_return_char2`, `wave_site_return`, `wave_noslice`: signatures registered, not built; paper proof reviewed | OPEN |
-| Free single-site holder records nothing (section 12) | `wave_site_free_no_record`: signature registered, not built; paper proof reviewed | OPEN |
+| Q1 site return, abstract (section 12) | `diag_pow_char2`, `site_return_char2`; operator forms `dot_pow_self_char2`, `site_return_lin`; general-ring matrix forms `diag_pow_char2_ring`, `site_return_char2_ring`; auxiliaries `alt_symm`, `alt_symm_pow`, `matrix_alt_char2`, `matrix_one_char2` | PROVED |
+| Q1 native corollaries, unrestricted initial configurations (section 12; read as the substratum only under ledger items (xiii), (viii) and (x)) | `wave_site_return`, `wave_noslice` (SLICE NO on every torus), `wave_site_free_no_record`; auxiliaries `wave_alt`, `wave_one` | PROVED |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -100,8 +100,8 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 93 propositions listed below. 90 print
-"depends on axioms"; the other three, `formsRecord_iff_exists_record`, `swap_formsRecord` and
+The file ends with one `#print axioms` line for each of the 108 propositions listed below. 105
+print "depends on axioms"; the other three, `formsRecord_iff_exists_record`, `swap_formsRecord` and
 `no_copy_unready`, print "does not depend on any axioms".
 
     'ObsFound.rec_char' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -197,6 +197,21 @@ The file ends with one `#print axioms` line for each of the 93 propositions list
     'ObsFound.control_copy_cnot' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_copy_cnot_free' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.no_copy_unready' does not depend on any axioms
+    'ObsFound.alt_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.alt_symm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.dot_pow_self_char2' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.site_return_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.matrix_alt_char2' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.matrix_one_char2' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.diag_pow_char2_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.site_return_char2_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.diag_pow_char2' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.site_return_char2' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_site_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_noslice' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_site_free_no_record' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -275,7 +290,11 @@ questions of #866 or the readiness records.
 | Copy scan: COPY-FREE YES on 353, never for a single-site holder | ELABORATING at grid scope, BORDERLINE as to generality | Shows that the native map realizes environment-ancilla copying; the readiness conclusion is classical reversible copying (Bennett) |
 | Nothing-ready no-copy argument, `no_copy_unready` | CONFIRMING | Classical reversible copying needs a known-state ancilla |
 | Kernel instances `wave_noprep_site_L3`, `wave_noslice_site_L3`, `wave_func_prep_L4` | CONFIRMING | Kernel spot checks of the scan |
-| Scan: SLICE NO on 783 cases, FUNC YES on 711 | NEW at grid scope (exhaustive finite computation), BORDERLINE as to generality | Passes the productivity test: stronger than a restatement, and it constrains a capability (resetting a region's field values) while showing a weaker one (fixing parities). SLICE's general form is proved on paper for every torus (section 12); FUNC's general form is OPEN |
+| Lemma 1 (`diag_pow_char2`, `dot_pow_self_char2`) | CONFIRMING | Known characteristic-2 technique (section 12, literature) |
+| Site return (`site_return_char2`, `site_return_lin`, `wave_site_return`) | ELABORATING | A short corollary of the known Chebyshev-mod-2 structure of second-order mod-2 automata; not found stated |
+| `wave_noslice` | NEW at corpus scope | SLICE NO on every torus for `waveRule d L 2 1`, for unrestricted initial configurations; closes the generality question of section 9 for the current slice and the full region |
+| `wave_site_free_no_record` | CONFIRMING | Consequence (ii): `lin_rec` with an invertible holder block |
+| Scan: SLICE NO on 783 cases, FUNC YES on 711 | NEW at grid scope (exhaustive finite computation), BORDERLINE as to generality | Passes the productivity test: stronger than a restatement, and it constrains a capability (resetting a region's field values) while showing a weaker one (fixing parities). SLICE's general form is proved for every torus (section 12, kernel-checked as `wave_noslice`); FUNC's general form is OPEN |
 - OF-3 (`ready_copy_iff`, `copy_preserves_record`, `unready_reader_no_record`): CONFIRMING
   (reversible classical copying; Bennett 1973, 1982). The refutation of OF-3.1 as registered is a
   defect of the registered statement at an empty holder, not a finding about readout.
@@ -875,8 +894,8 @@ the same matrix; the matrix's agreement with the kernel definitions is by readin
 the kernel instance `wave_noprep_site_L3` agrees with the scan at `L = 3`. The positive cases use every site outside the region as a ready resource (by Main §3.3's cone only the radius-`t` ball around `R` enters, which on these tori is the whole torus at the scanned times). Whether a prepared parity is enough preparation for a later record by the same update is not examined. Because the region's reachable states at `t` form a coset of `range B_t`, FUNC is equivalent to the preparation of some nonconstant function of the region's state, additive or not.
 
 **Scope and open questions.** The computations cover `ZMod 2`, `α = 1` and the grid only. On every
-torus the update prepares no full region and no full current slice (section 12, a paper proof;
-kernel statements registered, not built). The cause is the site-return theorem of section 12:
+torus the update prepares no full region and no full current slice, for unrestricted initial
+configurations of the region (section 12, kernel-checked as `wave_noslice`). The cause is the site-return theorem of section 12:
 each site's own block of the `t`-step map is the identity or the swap, so its current-slot row is
 never zero. Whether nonzero linear functions of a region are prepared beyond the grid is OPEN.
 
@@ -1229,8 +1248,8 @@ OF-4's additive criterion is kernel-checked on the native update (`lin_prep`, `l
 `lin_prep_wave`, section 9); the grid scans show that the update never resets a region's current
 slice and does fix some parities. OF-5 and OF-6 are not started: OF-5.1 and OF-5.2 concern
 arbitrary families of permutations, which are added constructions, and OF-6.1 and OF-6.2 are
-counting corollaries of REC-CHAR, expected CONFIRMING. SLICE NO on every torus is proved on
-paper in section 12. The next native question (assessment, from the OF-3/OF-4 result review):
+counting corollaries of REC-CHAR, expected CONFIRMING. SLICE NO on every torus is proved in
+section 12 and kernel-checked (`wave_noslice`). The next native question (assessment, from the OF-3/OF-4 result review):
 can `waveRule` record a target function into a holder whose own initial state is free, with the
 environment ready? It decides whether the native update needs readiness at the holder itself, and
 its criterion is `lin_rec` with the holder's own block as an input beside the environment.
@@ -1414,7 +1433,8 @@ definition. For each torus it computes:
   `d = 3`, `L ≤ 8`. The run takes about a second.
 
 **Q1: paper proof.** Independent non-author review of `4c85a4dd` (#1796 comment 7455105449):
-REVISE (wording), mathematics accepted; applied here. No kernel proof exists.
+REVISE (wording), mathematics accepted; applied here. The kernel proofs follow the registered
+statements below.
 
 *Hypotheses.* `ι` is a finite set, and `A` is an `ι × ι` matrix over `GF(2)` (characteristic 2)
 with:
@@ -1474,9 +1494,15 @@ steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
 *Scope and bearing.*
 - **For `waveRule`.** These are statements about the kernel map `waveRule d L 2 1`. Read as
   statements about OI's substratum, they are conditional on ledger items (xiii), (viii) and (x).
-- **On H-prep.** The native update does not supply readiness at a site, or at a region's current
-  slice, from any ready rest, on any torus. A ready site or slice is therefore not produced by
-  this update. Where it is needed, it is a premise (H-prep) or a datum the native update does not
+- **Unrestricted initial configurations.** Every statement here quantifies over all initial
+  states of the site or region, with the rest fixed: it concerns unrestricted initial
+  configurations. It says nothing about restricted or correlated preparation ensembles, in which
+  the initial states of the region are drawn from a subset, or are correlated with the rest; there
+  the relevant block is the restriction of `B_t` to the ensemble's span, and a restricted
+  ensemble can have a constant image.
+- **On H-prep.** For unrestricted initial configurations, the native update does not supply
+  readiness at a site, or at a region's current slice, from any ready rest, on any torus. A ready
+  site or slice is therefore not produced by this update from an unrestricted start. Where it is needed, it is a premise (H-prep) or a datum the native update does not
   source. Weaker readiness, the preparation of parities (FUNC, section 9), is supplied on some
   tori. No posit is adopted, retired or changed by this result.
 - **The hypotheses do work.** The countercontrols violate (E), (Z), (S) or the characteristic,
@@ -1493,7 +1519,9 @@ steps is the initial pair for even `t` and the initial pair swapped for odd `t`.
 - That a single free site's block is invertible does not establish that prepared subsystems
   cannot store records.
 - Nor does it establish that observers can recover their initial states without knowing the
-  environment.
+  environment: the site's own block is invertible, but its pair at `t` also carries a term fixed
+  by the rest.
+- Nor does it establish anything for restricted or correlated preparation ensembles.
 - The distinction between an unrestricted holder and a prepared holder is essential.
   Consequence (ii) concerns a free holder. With a ready holder the criterion is `ker M_t`, and the
   grid shows recording and copying there (section 10). Consequence (iii) holds with the rest
@@ -1506,9 +1534,19 @@ technique); the site-return theorem ELABORATING; consequence (i), SLICE NO on ev
 `waveRule d L 2 1`, NEW at corpus scope, closing the generality question of section 9 for the
 current slice and the full region; consequence (ii) CONFIRMING.
 
-**Q1: registered kernel statements (not built).** They are registered before any proof attempt and
-type-check with `sorry` against the kernel file. Whether to build them is decided after an
-independent review of the paper proof.
+**Q1: registered kernel statements, built as registered.** They were registered before any proof
+attempt and type-checked with `sorry` against the kernel file. Owner decision (`amaybaum`,
+2026-12-06T09:22Z, #914 comment 7455080431), verbatim: "Following independent acceptance of the
+paper proof, I authorize Lean formalization of the abstract matrix theorem, local-block
+invertibility, the torus corollary and the substantive preparation and recording consequences.
+Use the most general mathematical formulation supported by the existing proof. Explicitly
+distinguish unrestricted initial configurations from restricted or correlated preparation
+ensembles. Keep every native physical conclusion conditional on the applicable posit-ledger
+hypotheses. H-prep and all other premises retain their existing statuses. After completing Q1,
+prioritize whether readiness can emerge through restricted ensembles, physical correlations or
+alternative admissible dynamics. Prepare the next bounded research proposal before extending the
+investigation." All five statements are PROVED exactly as registered (section 1; `#print axioms`
+in section 2), with no `sorry` and no `native_decide`.
 
 ```lean
 section SiteReturn
@@ -1571,6 +1609,29 @@ end SiteReturn
 
 These are theorems about the kernel definitions. Their reading as statements about OI's
 substratum is conditional on ledger items (xiii), (viii) and (x).
+
+**How the kernel proof is organized (most general form the proof supports).** The review
+suggested a matrix-free form; it is used. The core is stated for an `R`-linear operator `F` on
+`ι → R`, with `R` any commutative ring of characteristic 2 and `ι` any finite type, under two
+hypotheses: `F` is alternating for the dot product (`u ⬝ᵥ F u = 0` for every `u`), and `F 1 = 0`.
+- `alt_symm`, `alt_symm_pow`: in characteristic 2 an alternating `F` is symmetric for the dot
+  product (polarization), and so is every power.
+- `dot_pow_self_char2` (Lemma 1, operator form): `u ⬝ᵥ F^k u = 0` for every `u` and `k ≥ 1`.
+  The odd case uses alternation only; the even case uses symmetry, `F 1 = 0` and
+  `(Σ_j w_j)² = Σ_j w_j²` in characteristic 2, which replaces `z² = z` of `GF(2)`.
+- `site_return_lin` (the site-return theorem, operator form). In place of the polynomials `U_n`
+  it uses the submodule `K` spanned by `F^k e_i`, `k ≥ 1`: `F` maps `K` into itself, `F e_i ∈ K`,
+  and every vector of `K` vanishes at `i` (Lemma 1). By induction, each slot at `t` is the
+  parity-indexed initial value times `e_i` plus a vector of `K`.
+- `matrix_alt_char2`: (S) and (Z) make `A` alternating; `matrix_one_char2`: (E) gives `A 1 = 0`.
+  Hence `diag_pow_char2_ring` and `site_return_char2_ring` for matrices over any commutative ring
+  of characteristic 2; the registered `diag_pow_char2` and `site_return_char2` are their `ZMod 2`
+  instances.
+- `wave_alt` (the pairing `(i, p) ↦ (i + dir p, flip p)`, fixed-point free by `dir_flip`) and
+  `wave_one` (row size `2d`) place `waveHom d L 2 1` in the class for every `d` and `L`; then
+  `wave_site_return` is `site_return_lin`, `wave_noslice` follows through `lin_prep_proj_native`
+  with the initial state `(1, 1)` at one site of `R`, and `wave_site_free_no_record` follows from
+  `lin_region`, since the holder block is surjective.
 
 **Candidate next questions from Q1 (recorded, not started, not authorized).**
 - The weakest sufficient conditions for the site-return theorem, and whether (S), (Z) and (E) can
