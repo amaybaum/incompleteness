@@ -3042,6 +3042,34 @@
       "kernel": "GAP",
       "delta": "Complete written finite record-fibre/partition-refinement proof; not formalized in Lean. Bounded exact controls are not a universal kernel certificate.",
       "note": "A quantity is identified iff constant on its compatible record fibre. Full future classes are resolved by max(1,N-1) readings of the whole carrier, then restricted to A; A need not be invariant. C4 predictive memory does not force residual posterior opacity. Known-model state identification is distinct from unknown-model P24.4 quotient reconstruction and from physical record retention/actions. Exact control source: verification/audits/manuscript/hidden-state-identifiability-20261028/independent_controls.py SHA256 c674bca3a1b3dbba0cddee1bb3fcd5fab79b4e3098ed623194840766990b41a4; original result SHA256 fa5019a86231e515c86aa75ccc41c62eda827c983791a1fee7e90ea2ca4e8190. GAP/checks=[] retained."
+    },
+    {
+      "id": "MAIN:T-finite-grid-exponent-rigidity-conditional",
+      "paper": "papers/Main.md",
+      "line": 232,
+      "kind": "Theorem",
+      "label": "(finite-grid exponent rigidity, conditional)",
+      "fingerprint": "20f458d8f8f858d9",
+      "area": "oi-foundations",
+      "assumptions": "power readout, amplitude linearity, phase-free encoding, grid normalization (N>=4); non-monomial action for the exclusion reading; hypotheses of the theorem, not posits",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "not formalized in the CI-gated bridge library; parts (i)-(ii) and (iv) for column pairs are proved in Lean in the research record verification/programmes/oi-qm/born/born-exp-lean-1059-20261206/, compiled by that record's recipe and not built by CI; the matrix form, the monomial corollary and (iii) are paper steps",
+      "note": ""
+    },
+    {
+      "id": "SM:T-readiness-budget",
+      "paper": "papers/SM.md",
+      "line": 312,
+      "kind": "Theorem",
+      "label": "(readiness budget)",
+      "fingerprint": "9df2e18b3112e6a9",
+      "area": "sm",
+      "assumptions": "finite bijection with coupling graph G, or the item (xiii) update; conditional on ledger items (viii) and (xiii) when read as statements about the substratum",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "not formalized in the CI-gated bridge library; proved in Lean in the research record verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206/ (cone_budget, cone_budget_leap, cone_ready_cost, cone_budget_tight), compiled by that record's recipe and not built by CI",
+      "note": ""
     }
   ],
   "unattached": [
