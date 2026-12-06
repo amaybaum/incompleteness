@@ -2573,6 +2573,7 @@ The empirical record at Tier 2 summarizes as follows.
 | $a_0 = cH/6$ | $0.91$ of the observed scale at the Planck $H_0$, inside the systematic; factor $1/6$ imported | Ch 7 §7.9 |
 | Baryonic Tully-Fisher $v^4 = G M_B \cdot cH/6$ | normalization comparison open | Ch 7 §7.9 |
 | $r_M(z)$ shrinkage with redshift | in tension (Genzel et al., high-$z$) | Ch 7 §7.9 |
+| Baryonic Tully-Fisher zero-point evolution, $a_0(z)=cH(z)/6$ | excluded under the test's stated error budget (KMOS³D, $z\approx0.9$ to $2.3$); one sample, inferred masses, selection not modelled; short of a robust exclusion | Ch 7 §7.9 |
 | Normal mass ordering (heuristic, SM §8.4) | Preference in the stated fit using oscillation information | Ch 8 §8.9 |
 
 The seven Tier 2 entries combine observed structural features, conditional gravitational formulas and consistency with bounds. The acceleration formula carries the imported factor and the quoted systematic uncertainty; the redshift and mass-ordering comparisons retain their model dependence. Their evidential roles are assessed individually, rather than as seven independent confirmations.
@@ -2596,7 +2597,7 @@ The empirical record at Tier 3 summarizes as follows.
 
 The eight Tier 3 entries comprise six numerical flavor comparisons, one fitted coupling entry and one conditional interpolation comparison. The flavor comparisons test the stated cubic-lattice relations at the precisions listed. The fitted couplings supply no independent confirmation, and the interpolation comparison retains the open transition-kernel obligation.
 
-**Why the tier stratification matters.** The stratification separates the objects tested at each level. Tier 1 has two entries: the area theorem is measured, and the remaining entry has the conditions and empirical standing listed above. Tier 2 has seven entries concerning the substratum's properties, including conditional gravitational formulas and observational consistency checks. Tier 3 has eight entries concerning the specific-bijection account, with the numerical, fitted and conditional comparisons distinguished above.
+**Why the tier stratification matters.** The stratification separates the objects tested at each level. Tier 1 has two entries: the area theorem is measured, and the remaining entry has the conditions and empirical standing listed above. Tier 2 has eight entries concerning the substratum's properties, including conditional gravitational formulas and observational consistency checks. Tier 3 has eight entries concerning the specific-bijection account, with the numerical, fitted and conditional comparisons distinguished above.
 
 The three tiers contain seventeen entries of unequal evidential weight. Numerical retrodictions, fitted quantities, conditional formulas and untested results remain distinct; a count of entries is not a count of independent confirmations. The tier assignment identifies the level at which each statement is made, while its conditions and empirical standing determine what its comparison tests.
 
