@@ -28,7 +28,7 @@ Born statistics, quantum coverage or soundness, and no status change.
 | 3 | L1 "without importing an external observer or controller" | stays, read as (a) | plan |
 | 4 | CP-PREP-1 | Fredkin-Toffoli candidate: fails (a) as recorded (another law); its F part (the E2 arrangements): fails (b) | E2, E5 |
 | 5 | NATIVE-PREP-SRC-1 | fails (b) as posted in the plan (Q-CON condition (i)) for η and β_c, L = 9-11: the request c lies in the declared holder's own coordinates at time 0; with the holder narrowed to the slot X_1, the only failing condition is that X_1 is fixed at time 0, and the copy diagnostic fails (the request is moved, not copied) | E2 |
-| 6 | NATIVE-INT-SRC-2 | fails (b) as posted in the plan (Q-CON condition (i)) for the E3 arrangements, L = 9-11: the declared holder (sites 0, 1) is fixed at time 0 by the arrangement, the only failing condition for β_c and for η with c = 0 (the record, (c1)-(c3) and the copy diagnostic pass); for η with c = 1 the record is also not retained over two opportunities. The β_c and η, c = 0 verdicts depend on the owner question of section 7 | E3 |
+| 6 | NATIVE-INT-SRC-2 | fails (b) as posted in the plan (Q-CON condition (i)) for the E3 arrangements, L = 9-11: the declared holder (sites 0, 1) is fixed at time 0 by the arrangement, the only failing condition for β_c and for η with c = 0 (the record, (c1)-(c3) and the copy diagnostic pass); for η with c = 1 the record is also not retained over two opportunities. The β_c and η, c = 0 verdicts depend on the owner question of section 7, answered at #914 comment 7464995693 and rechecked in section 11 | E3 |
 | 7 | Common incoming law for both requests | stays | plan |
 | 8 | O-RDY N-8 origin rule (F part) | passes existence for the arranged configurations of E1 that pass; typicality not tested | E4 |
 | 9 | Decision 7, "until readiness is sourced" (F part) | passes existence for the arranged configurations of E1 that pass; the bar on inferring readiness from a record that requires it stays | E4 |
@@ -254,7 +254,8 @@ measurements." and "Keep the existing copy-based results intact, but distinguish
 broader measurement-existence question." The broader question (an identifiable record that
 persists until an accessible readback, with no requirement that the target survive) is not
 evaluated in this section and is left for a separately approved follow-on. A failure below is a
-failure of the copy-based condition only.
+failure of (b') as formalized here, including R2's two-opportunity persistence where the item's
+named use is two opportunities; it is not a failure of the broader question.
 
 **Formalization (b'),** fixed in the header of `comp/meas_copy.py` before the run. For holder
 coordinates R, target coordinates T, statistic f, record time s and, where the item's named use is
@@ -263,7 +264,7 @@ two opportunities (R2), last time s2, (b') holds iff:
 - R and T are disjoint as coordinate sets, and every value of T occurs (unchanged);
 - *ready:* R's state is constant over the support at some time t with 0 ≤ t < s, either supplied
   blank by the arrangement at time 0 (t = 0) or prepared by the update at 0 < t < s from an
-  unconstrained state;
+  unconstrained state. *Ready* is this record's reading of the criterion's "prepared recording mechanism", with "blank" read as constant over the support; the owner's answer admits a supplied blank holder as one. Item 2's failures on readiness alone (`copy_cur`, `memory_reuse`'s first record) turn on this reading;
 - R's state at s determines a nonconstant f of T's initial value (unchanged);
 - *copy:* at s, the state of the coordinates outside R determines the same f;
 - R's state determines f at every time from s to s2 (R2, unchanged).
@@ -285,11 +286,10 @@ only.
 | K-wire | half-turn into an unconstrained holder; R = T at s = 0 | both fail (b') |
 | K-copy+ | SM §4.1.2's `copy_cur` into a holder supplied blank at time 0 (L = 6, q = 3; R = site 0, p_4 fixed, T = c_3, s = qL/2 + 1) | passes (b') and the criterion |
 
-K-wire' and K-copy+ use supplied blank holders that differ only in whether the record is a copy; the
-copy condition decides between them and is not implied by the other conditions.
+K-wire' and K-copy+ use the same supplied blank holder (site 0) and target coordinate (c_3), with different arrangements (p_4 fixed in K-copy+) and record times (9 and 10). K-wire' meets every other (b') condition and fails copy, and K-copy+ meets all of them, so copy is not implied by the other conditions and can be met by a supplied holder.
 
 **Verdict lines** (from `comp/meas_copy.out`, generated from the check booleans over "controls:
-all pass"):
+all pass"; in that file a (b') failure is printed as "fails (b)"):
 
 - Items 6, 12 (E3, two opportunities, s = 2-4): β_c, c = 0 and c = 1, L = 9-11: passes existence
   under (b'). η, c = 0, L = 9-11: passes existence under (b'). η, c = 1, L = 9-11: fails (b') on
@@ -312,7 +312,7 @@ s = 2.
 with literal enumeration up to 200000 elements; full enumeration of the binary-ring supports). A
 pass holds for that arrangement, rule and size only, under the copy-based sufficient condition; it
 does not establish formation, typicality, Born statistics or quantum coverage.
-Lean was not used (owner direction 5, #914 comment 7465078572, `amaybaum`, 2026-12-06T21:15:17Z,
+Lean was not used (§A.47 item 5; owner direction, #914 comment 7465078572, `amaybaum`, 2026-12-06T21:15:17Z,
 makes Lean-driven discovery the default where mathematically appropriate): this section re-evaluates
 fixed finite arrangements under a changed criterion and states no general theorem.
 
