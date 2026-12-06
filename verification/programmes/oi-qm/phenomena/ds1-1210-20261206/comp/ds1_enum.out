@@ -50,8 +50,11 @@ F3 half-turn/copy: arms L/2-1, L/2, L/2+1; times qL/2, qL/2+1 q=5 L=10: geometri
 F4 R={0} 4 site-arms 1 time q=5 L=10: geometries=6300 N=5040 P(all arms reach R)=0 P(some arm imprint zero)=1260
 F5 R={0,1} 3 site-arms 1 time q=5 L=10: geometries=2800 N=1424 P(all arms reach R)=800 P(some arm imprint zero)=576
 F6 R={0} 3 two-site block arms 1 time q=5 L=10: geometries=1000 N=780 P(all arms reach R)=0 P(some arm imprint zero)=220
-[control] theorem-instance: PASS  exact Q-rank: on every N signature with Gamma the common subspace, only constant laws have all distinct-arm I3 = 0 (88 signatures solved)
+[control] theorem-instance: PASS  exact Q-rank: on every N signature with Gamma the common subspace, only constant laws have all distinct-arm I3 = 0 (88 signatures solved, 2 of them N signatures whose family spans Gamma)
 N geometries with three arms whose SPAN family is a common line at q = 3 (labelled SPAN holds, the unlabelled set form of SPAN does not): 3040
+N geometries whose family is every arm with its full imprint subgroup: 16832 {'F1': 5400, 'F2': 1352, 'F4': 7880, 'F5': 1040, 'F6': 1160}; with a smaller family: 9136 {'F1': 1040, 'F2': 4776, 'F4': 1576, 'F5': 1552, 'F6': 192}
+smaller-family N geometries at q = 3, one record site, one record time, first 400 in enumeration order, exact Q-solution of the laws with every realizable distinct-arm I3 = 0: non-constant law at 388; a law with I2 != 0 at 285
+N geometries at q = 3 where the set form of SPAN (S = nonzero elements of the family) fails: 3200 {'F1': 520, 'F2': 1456, 'F4': 664, 'F5': 464, 'F6': 96}
 P geometries with every arm reaching R, q = 3, exact Q-solution of the I3-null laws (family, q, L, arms, times, imprint ranks, |Gamma|, dim of I3-null laws, some law has I2 != 0):
   F2 q=3 L=4 arms=[[1], [2], [3]] times=[5, 6] ranks=[1, 2, 1] |Gamma|=27 dim=11 I2!=0:True
   F2 q=3 L=4 arms=[[1], [2], [3]] times=[6, 7] ranks=[1, 2, 1] |Gamma|=27 dim=11 I2!=0:True
@@ -105,3 +108,4 @@ half-turn/copy geometry F3: N at (q,L) in []; P at (q,L) in [(3, 4), (3, 6), (3,
   F5: N=2592 P(every arm reaches R)=1888 P(an arm does not reach R)=1472
   F6: N=1352 P(every arm reaches R)=0 P(an arm does not reach R)=504
 VERDICT: N at 25968 of 39320 examined geometries (each has a labelled SPAN family); P at 13352 (2728 with every arm reaching R, 10624 with an arm whose imprint is zero), including the half-turn/copy geometry F3 at every (q, L) examined; U at none.
+under the set form of SPAN (failures counted at q = 3; at q = 5 two of 2b, 3b, 4b remain in S minus {a, b}): N at 22768, P at 16552, U at none.

@@ -17,6 +17,10 @@ from linmod import (rref, span_sum, intersect, subset, contains, powers, imprint
 
 random.seed(20261206)
 CONTROLS = {}
+# family coverage (full: every arm with its whole imprint subgroup), the exact solve of the I3-null
+# laws on the first 400 smaller-family geometries at q = 3 with one record site and one record time
+# (enumeration order), and the geometries at q = 3 where the set form of SPAN fails
+COVER = {'full': {}, 'partial': {}, 'setfail': {}, 'sampled': 0, 'nonconst': 0, 'i2': 0}
 
 
 def control(name, ok, detail):
@@ -320,6 +324,7 @@ theorem_instance_ok = True
 escape_examples = []
 escape_seen = {}
 unlabelled_diff = [0]
+span_sigs = set()
 nat_example = None
 
 def run_family(name, q, L, R, armsets, timesets):
@@ -350,6 +355,36 @@ def run_family(name, q, L, R, armsets, timesets):
             if fam is not None:
                 nN += 1
                 T, C = fam
+                full = len(T) == len(Bs) and all(C[j] == Bs[j] for j in T)
+                kk = 'full' if full else 'partial'
+                COVER[kk][name[:2]] = COVER[kk].get(name[:2], 0) + 1
+                if not full and len(R) == 1 and len(times) == 1 and q == 3 and COVER['sampled'] < 400:
+                    COVER['sampled'] += 1
+                    n_, dim_, i2_ = escape_system(Bs, q, m)
+                    if dim_ > 1:
+                        COVER['nonconst'] += 1
+                    if i2_:
+                        COVER['i2'] += 1
+                if q == 3:
+                    # set form of SPAN: S = nonzero elements of the family; every b in S lies in the
+                    # span of S minus {a, b} for every a != b in S
+                    els_ = set()
+                    for j in T:
+                        els_ |= set(elements(C[j], q, m))
+                    els_.discard(tuple([0] * m))
+                    els_ = sorted(els_)
+                    okset = True
+                    for a_ in els_:
+                        for b_ in els_:
+                            if a_ == b_:
+                                continue
+                            rest = [e for e in els_ if e not in (a_, b_)]
+                            if not contains(rref(rest, q, m), b_, q, m):
+                                okset = False; break
+                        if not okset:
+                            break
+                    if not okset:
+                        COVER['setfail'][name[:2]] = COVER['setfail'].get(name[:2], 0) + 1
                 gdim = len(span_sum((), C[T[0]], q, m)) if len(T) == 3 else None
             else:
                 if any(len(B) == 0 for B in Bs):
@@ -371,6 +406,8 @@ def run_family(name, q, L, R, armsets, timesets):
                         # with three arms the family is the common subspace; DS-T3 forces constants
                         # on the coset of that common subspace; record if Gamma is larger
                         pass
+                    if all(fam[1][j] == G_ for j in fam[0]):
+                        span_sigs.add(sig)
                     if all(fam[1][j] == G_ for j in fam[0]) and dim != 1:
                         theorem_instance_ok = False
                     if nat_example is None and q == 3 and L == 6:
@@ -404,10 +441,19 @@ for q in (3, 5):
             run_family("F6 R={0} 3 two-site block arms 1 time", q, L, [0], arms6, T1)
 
 control("theorem-instance", theorem_instance_ok,
-        f"exact Q-rank: on every N signature with Gamma the common subspace, only constant laws have all distinct-arm I3 = 0 ({sum(1 for v in sig_cache.values())} signatures solved)")
+        f"exact Q-rank: on every N signature with Gamma the common subspace, only constant laws have all distinct-arm I3 = 0 ({sum(1 for v in sig_cache.values())} signatures solved, {len(span_sigs)} of them N signatures whose family spans Gamma)")
 
 print("N geometries with three arms whose SPAN family is a common line at q = 3 "
       f"(labelled SPAN holds, the unlabelled set form of SPAN does not): {unlabelled_diff[0]}")
+nfull = sum(COVER['full'].values()); npart = sum(COVER['partial'].values())
+print(f"N geometries whose family is every arm with its full imprint subgroup: {nfull} "
+      f"{dict(sorted(COVER['full'].items()))}; with a smaller family: {npart} {dict(sorted(COVER['partial'].items()))}")
+print(f"smaller-family N geometries at q = 3, one record site, one record time, first {COVER['sampled']} in "
+      f"enumeration order, exact Q-solution of the laws with every realizable distinct-arm I3 = 0: "
+      f"non-constant law at {COVER['nonconst']}; a law with I2 != 0 at {COVER['i2']}")
+nset = sum(COVER['setfail'].values())
+print(f"N geometries at q = 3 where the set form of SPAN (S = nonzero elements of the family) fails: "
+      f"{nset} {dict(sorted(COVER['setfail'].items()))}")
 print("P geometries with every arm reaching R, q = 3, exact Q-solution of the I3-null laws "
       "(family, q, L, arms, times, imprint ranks, |Gamma|, dim of I3-null laws, some law has I2 != 0):")
 for e in escape_examples:
@@ -544,3 +590,5 @@ else:
     print(f"VERDICT: N at {totN} of {totN + totP + totP0} examined geometries (each has a labelled SPAN "
           f"family); P at {totP + totP0} ({totP} with every arm reaching R, {totP0} with an arm whose "
           f"imprint is zero), including the half-turn/copy geometry F3 {f3txt}; U at none.")
+    print(f"under the set form of SPAN (failures counted at q = 3; at q = 5 two of 2b, 3b, 4b remain in S minus {{a, b}}): "
+          f"N at {totN - nset}, P at {totP + totP0 + nset}, U at none.")
