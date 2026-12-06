@@ -2058,3 +2058,150 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N7
 #print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N4
 #print axioms OIBorn.ExpThreshold.disjoint_of_admissible_face_p8_N5
+
+/-! ## General exponent `p = 2r`: row form and controls (GENEXP-PLAN.md)
+
+The registered targets of GENEXP-PLAN §3 (`pairWr_cross_pos`, `disjoint_of_admissible_face_of_pairs`,
+`disjoint_of_admissible_face_N4`, `_N5`, `disjoint_of_admissible_face_four_le` and their
+refutation forms) are not stated here: none is proved, and an unproved target carries no
+placeholder proof. This section holds the row form and the controls, which hold whether or not
+any target is proved. -/
+
+namespace OIBorn.ExpThreshold
+
+/-- Row form at exponent 2r; at r = 4 it is `pairW`. -/
+noncomputable def pairWr (r : ℕ) (c0 c1 c2 x : ℝ) : ℝ :=
+  (c0 + c1 * x + c2 * x ^ 2) ^ r + (c2 + c1 * x + c0 * x ^ 2) ^ r
+    - (1 + x ^ (2 * r)) * (c0 ^ r + c2 ^ r)
+
+/-- C-fid: at `r = 4` the general row form is `pairW`. -/
+lemma pairWr_four (c0 c1 c2 x : ℝ) : pairWr 4 c0 c1 c2 x = pairW c0 c1 c2 x := by
+  unfold pairWr pairW
+  norm_num
+
+/-- CC-row1: at `r = 1` the cross combination vanishes identically, so the strict clause of
+`pairWr_cross_pos` fails there (for example at the row `(1, 0, 1)`). -/
+lemma pairWr_cross_r1 : ∀ c0 c1 c2 x y : ℝ,
+    pairWr 1 c0 c1 c2 x * (y + y ^ (2 * 1 - 1)) - pairWr 1 c0 c1 c2 y * (x + x ^ (2 * 1 - 1))
+      = 0 := by
+  intro c0 c1 c2 x y
+  norm_num [pairWr]
+  ring
+
+/-! C-fid: the G4 statement at `r = 2, 3, 4` against the reviewed cells. Each side is written
+out; the proof is numeral normalization, and invokes neither side's theorem. -/
+
+example :
+    (∀ {m : ℕ}, 2 ≤ 2 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 4 →
+        ∑ i, ‖((encW 2 4 k : ℝ) : ℂ) * a i + ((encW 2 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 2) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) ↔
+    (∀ {m : ℕ}, 2 ≤ 2 → 2 * 2 ≤ 4 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 4 →
+        ∑ i, ‖((encW 2 4 k : ℝ) : ℂ) * a i + ((encW 2 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 2) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) := by
+  norm_num
+
+example :
+    (∀ {m : ℕ}, 2 ≤ 2 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 5 →
+        ∑ i, ‖((encW 2 5 k : ℝ) : ℂ) * a i + ((encW 2 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 2) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) ↔
+    (∀ {m : ℕ}, 2 ≤ 2 → 2 * 2 ≤ 5 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 5 →
+        ∑ i, ‖((encW 2 5 k : ℝ) : ℂ) * a i + ((encW 2 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 2) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) := by
+  norm_num
+
+example :
+    (∀ {m : ℕ}, 2 ≤ 3 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 4 →
+        ∑ i, ‖((encW 3 4 k : ℝ) : ℂ) * a i + ((encW 3 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) ↔
+    (∀ {m : ℕ} (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 4 →
+        ∑ i, ‖((encW 3 4 k : ℝ) : ℂ) * a i + ((encW 3 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) := by
+  norm_num
+
+example :
+    (∀ {m : ℕ}, 2 ≤ 3 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 5 →
+        ∑ i, ‖((encW 3 5 k : ℝ) : ℂ) * a i + ((encW 3 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) ↔
+    (∀ {m : ℕ} (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 5 →
+        ∑ i, ‖((encW 3 5 k : ℝ) : ℂ) * a i + ((encW 3 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) := by
+  norm_num
+
+example :
+    (∀ {m : ℕ}, 2 ≤ 4 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 4 →
+        ∑ i, ‖((encW 4 4 k : ℝ) : ℂ) * a i + ((encW 4 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) ↔
+    (∀ {m : ℕ} (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 4 →
+        ∑ i, ‖((encW 4 4 k : ℝ) : ℂ) * a i + ((encW 4 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) := by
+  norm_num
+
+example :
+    (∀ {m : ℕ}, 2 ≤ 4 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 5 →
+        ∑ i, ‖((encW 4 5 k : ℝ) : ℂ) * a i + ((encW 4 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) ↔
+    (∀ {m : ℕ} (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 5 →
+        ∑ i, ‖((encW 4 5 k : ℝ) : ℂ) * a i + ((encW 4 5 (5 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) := by
+  norm_num
+
+/-! C-fid: the GT statement at `N = 4` against the G4 statement, for every `r`. -/
+
+example (r : ℕ) :
+    (∀ {m : ℕ}, 2 ≤ r → 4 ≤ 4 → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 4 →
+        ∑ i, ‖((encW r 4 k : ℝ) : ℂ) * a i + ((encW r 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) ↔
+    (∀ {m : ℕ}, 2 ≤ r → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ 4 →
+        ∑ i, ‖((encW r 4 k : ℝ) : ℂ) * a i + ((encW r 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * r) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) := by
+  norm_num
+
+/-! C-fid: the GT statement at `r = 4` against `disjoint_of_admissible_face_p8_of_six_le`, for
+every `N ≥ 6`. -/
+
+example (N : ℕ) (hN6 : 6 ≤ N) :
+    (∀ {m : ℕ}, 2 ≤ 4 → 4 ≤ N → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ N →
+        ∑ i, ‖((encW 4 N k : ℝ) : ℂ) * a i + ((encW 4 N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) ↔
+    (∀ {m : ℕ}, 6 ≤ N → ∀ (a b : Fin m → ℂ),
+      (∀ k : ℕ, k ≤ N →
+        ∑ i, ‖((encW 4 N k : ℝ) : ℂ) * a i + ((encW 4 N (N - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) →
+      ∀ i, a i = 0 ∨ b i = 0) := by
+  have h4 : 4 ≤ N := by omega
+  simp only [h4, hN6, Nat.reduceLeDiff, forall_const]
+
+/-- CC-quad: the G4 statement at `r = 1` is false: at `p = 2` the `N = 4` face is normalized by
+the overlapping pair of `hadamard` columns, so `2 ≤ r` cannot be dropped from G4, G5 or GT. -/
+example : ¬ (∀ (m : ℕ) (a b : Fin m → ℂ),
+    (∀ k : ℕ, k ≤ 4 →
+      ∑ i, ‖((encW 1 4 k : ℝ) : ℂ) * a i + ((encW 1 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 1) = 1) →
+    ∀ i, a i = 0 ∨ b i = 0) := by
+  intro H
+  have hd := H 2 (fun i => OIBridge.C5Discovery.hadamard i 0)
+    (fun i => OIBridge.C5Discovery.hadamard i 1)
+    (fun k hk => by simpa using hadamard_face_admissible 4 (by norm_num) k hk)
+  obtain ⟨i, h0, h1⟩ := hadamard_columns_overlap
+  rcases hd i with h | h
+  · exact h0 h
+  · exact h1 h
+
+end OIBorn.ExpThreshold
+
+#print axioms OIBorn.ExpThreshold.pairWr
+#print axioms OIBorn.ExpThreshold.pairWr_four
+#print axioms OIBorn.ExpThreshold.pairWr_cross_r1
