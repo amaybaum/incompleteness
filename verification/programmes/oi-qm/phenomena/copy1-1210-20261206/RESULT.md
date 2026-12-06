@@ -4,7 +4,7 @@ Execution of the plan in `PLAN.md` (posted on #1210, comment 7463095599), under 
 
 Goal link (§A.47): #1210 (QPHEN), QX-4 and Q4-O9; decides, for the additive fragment, which readiness class makes non-commuting families uncopyable while native copying survives.
 
-Review status: no independent non-author review has been made. The review the owner's decision requires is outstanding, and nothing here is established until it is recorded.
+Review status: the independent non-author review the owner's decision requires returned REVISE, with the kernel results, computation, controls and verdict generation confirmed; its wording fixes are applied here.
 
 ## 1. Verdict lines
 
@@ -19,7 +19,7 @@ C4: under H-ISO-loc the native (a_f, a_g) pairs at ring L=4, q in {3, 5} are (0,
 
 Reading under the preregistered rule (plan §6):
 - `arm-A-broadcasts`: with SM's fixed rest, the full pair of a site and of every two-site region is broadcast at the decided sizes, so the substratum alone does not explain no-cloning.
-- C1 with `bound-attained`: conditional on H-ISO, the additive fragment copies records (every Lagrangian line of a site is broadcast natively) and copies no non-commuting family. This is the copying structure of the epistemically restricted toy model (K-SPEK), so no QPHEN ladder level is awarded. The converse, that readiness which is not isotropic copies some non-commuting family, is not established; arm A shows only that SM's pair-ready rest does.
+- C1 with `bound-attained`: conditional on H-ISO, the additive fragment copies records (the lines c and p of a site are broadcast natively on any graph, kernel; every mixed line p + λc at the decided sizes, exact witnesses) and, at one time, copies no non-commuting family (C1 is a one-time statement, §5). This is the copying structure of the epistemically restricted toy model (K-SPEK), so no QPHEN ladder level is awarded. The converse, that readiness which is not isotropic copies some non-commuting family, is not established; arm A shows only that SM's pair-ready rest does.
 
 ## 2. Results and their support
 
@@ -29,17 +29,17 @@ Layers: K kernel-checked (Lean 4.33.0 with Mathlib, the axioms of §6); E exact 
 |---|---|---|---|
 | C1 core | `OICopy1.pairing_of_mem_sup`: for any bilinear β over a commutative ring, if f ∈ S₁ ⊔ J, g ∈ S₂ ⊔ J, β(S₁, S₂) = 0, β(f, J) = 0 and β(J, g) = 0, then β(f, g) = −β(j₁, j₂) for some j₁, j₂ ∈ J | K | none beyond the statement |
 | C1 | `OICopy1.c1`: for the additive update (c, Ac − p) with A symmetric, over any field, if f is determined by P₁ and g by a disjoint P₂ at the same time t on a coset law whose fixed functionals J are supported off R, and f, g are supported on R, then {f, g} ∈ {J, J} | K | A symmetric; same time t; J off R |
-| C1, isotropic | `OICopy1.c1_isotropic`, `OICopy1.c1_no_partner`: under an isotropic J, disjoint parts at one time determine only commuting pairs; a part that determines f leaves every g with {f, g} ≠ 0 undetermined by any disjoint part | K | as C1, J isotropic |
+| C1, isotropic | `OICopy1.c1_isotropic`, `OICopy1.c1_no_partner`: under an isotropic J, disjoint parts at one time determine only commuting pairs; a part that determines f leaves every g with {f, g} ≠ 0 undetermined by any disjoint part at the same time | K | as C1, J isotropic |
 | H-ISO-loc ⇒ isotropic | `OICopy1.isotropic_of_loc`: a law fixing at most one line per site is isotropic | K | none |
 | Decoder to span | `OICopy1.mem_of_determined`: a functional determined by P at t (any decoder, on the whole coset) lies in P's pulled-back span plus J | K | field |
 | Pull-back preserves the bracket | `OICopy1.br_pull_pow` | K | A symmetric |
-| Line reduction | `OICopy1.line_isotropic_reduction`: a single line broadcast under J off R is broadcast under an isotropic law of dimension at most two contained in J (for single lines, H-ISO-glob loses nothing) | K | alternating β; single line only |
+| Line reduction | `OICopy1.line_isotropic_reduction`: if a single line ℓ lies in S₁ ⊔ J and S₂ ⊔ J for J off R, it lies in S₁ ⊔ J′ and S₂ ⊔ J′ for an isotropic J′ ≤ J (the proof takes J′ spanned by two vectors; the step from span membership to a decoder is checked exactly, K-DEC, not in the kernel) | K | alternating β; single line only |
 | C3, current-value line | `OICopy1.c_line_broadcast`: on any graph with symmetric or non-symmetric A, over any field, with only p_k fixed and A_kj ≠ 0, the site {j} and the part (row support of k plus k, less j) each determine c_j at t = 1 | K | one fixed functional, off j |
 | C3, position line | `OICopy1.p_line_broadcast`: with the current values of j's row neighbours fixed and A_kj, A_jk ≠ 0, the same two parts each determine p_j at t = 2 (j is free only when A_jj = 0, as on the ring and torus) | K | as stated |
 | Converse of C1 (abstract) | `OICopy1.bmap_symplectic`, `OICopy1.bmap_broadcast`: for an isotropic family f_a = ω(v_a, ·), the map (x, p, c) ↦ (x + Σ c_a v_a, p + f(x), c) preserves the extended form and writes every f_a into the ancilla while leaving it readable on the system | K | ω antisymmetric, v isotropic; abstract symplectic map, not the native update |
 | K-QM | `OICopy1.KQM.no_clone_zero_plus`, `cnot_unitary`, `cnot_clones` | K | quantum control only |
 | C1 cross-check | ring q = 3, L = 4, all 64 H-ISO-loc laws, all times, all disjoint part pairs, all pairs of distinct lines of site 0: 746 496 cases, none with both lines determined | E, exhaustive | H-ISO-loc |
-| C2 | ring q ∈ {3, 5}, L = 4..8, rest fixed: R's full pair broadcast for R = {0} and every two-site R, by a part and its complement; torus q = 3, d = 2, L = 5: `torus_copy_three`'s reading confirmed at t = 3 | E (witnesses, every R at those sizes) | arm A |
+| C2 | ring q ∈ {3, 5}, L = 4..8, rest fixed: R's full pair broadcast for R = {0} and every two-site R up to ring symmetry ({0, k}, k ≤ L/2), by a part and its complement; torus q = 3, d = 2, L = 5: `torus_copy_three`'s reading confirmed at t = 3 | E (witnesses, every R at those sizes) | arm A |
 | C3 under H-ISO-loc | every one of the q + 1 lines of site 0 broadcast, with an explicit law, time and part pair, re-certified by the span criterion and checked to determine no non-commuting line: ring q = 3 and q = 5 at L = 4, 6, 8; torus q = 3, d = 2, L = 5 (single-site holders) | E (witnesses) | H-ISO-loc |
 | C3 under H-ISO-glob | every line broadcast on rings q ∈ {3, 5}, L ∈ {4, 6} with a two-vector isotropic law | E (witnesses) | H-ISO-glob |
 | C4 | ring L = 4, q ∈ {3, 5}, f = c₀ on copy 1, g = p₀ on copy 2: achievable overlap-ratio pairs (a_f, a_g) are (0, 1), (1, 0), (1, 1) under H-ISO-loc laws and additionally (0, 0) under the fixed rest | E (enumeration of laws; parts sampled for the a = 0 cross-check) | as stated |
@@ -47,7 +47,7 @@ Layers: K kernel-checked (Lean 4.33.0 with Mathlib, the axioms of §6); E exact 
 
 The C1 statement in Lean is stronger than the plan's: it needs no alternation, no nondegeneracy and no lattice structure, only bilinearity of the bracket, symmetry of A (for the pull-back) and the support condition (f, g on R; J off R). The support condition is used: it supplies β(f, J) = 0 and β(J, g) = 0 in `pairing_of_mem_sup`.
 
-**C4 against the quantum comparator.** The universal symmetric cloner (a supplied quantum object) gives equal-prior Helstrom error 1/6 per copy for {|0⟩, |1⟩} on one copy and {|+⟩, |−⟩} on the other. The native equal-prior errors e = a/2 under H-ISO-loc have corners (0, 1/2), (1/2, 0), (1/2, 1/2): the cloner pair has e_f + e_g = 1/3 < 1/2, outside the native region at the decided sizes. By D0 (DIST-1) the native region has corners in {0} ∪ q^(−k) in this class, so the continuous quantum trade-off is not reached.
+**C4 against the quantum comparator.** The universal symmetric cloner (a supplied quantum object) gives equal-prior Helstrom error 1/6 per copy for {|0⟩, |1⟩} on one copy and {|+⟩, |−⟩} on the other. The native equal-prior errors e = a/2 under H-ISO-loc have corners (0, 1/2), (1/2, 0), (1/2, 1/2): the cloner pair has e_f + e_g = 1/3 < 1/2, outside the native region at the decided sizes; the comparison is illustrative (a qubit comparator against q ∈ {3, 5}). For this pair of preparations, which share J, the ratios are 0 or 1 by construction. DIST-1's D0 (a paper assembly of kernel lemmas, under separate review) would extend the conclusion to the additive coset class: corners in {0} ∪ q^(−k), so the continuous quantum trade-off is not reached.
 
 ## 3. Controls
 
@@ -58,15 +58,15 @@ All exact; all green before any verdict line printed.
 | K-SYMP | the t-step map preserves the site-local form; ring q ∈ {3, 5}, L = 4..8; torus q = 3, d = 2, L = 5 | green; ring order qL, torus order 120 |
 | K-DEC | span criterion against direct decoder search, ring q = 3, L = 4, all 64 H-ISO-loc laws, all 12 times, all 16 parts, 4 lines | green; 49 152 agreements, 0 disagreements |
 | K-CLASS | x ↦ (x, x) broadcasts a classical law; p ↦ p ⊗ p is not its linear image | green |
-| K-SPEK | Sp(4, F₃) (51 840 elements, closure from generators), one system and one ancilla site, all 12 Lagrangian ready lines, direct decoder search: broadcast families equal the isotropic families (the empty family and each single line); no map broadcasts two lines; translations change nothing | green |
-| K-QM | no unitary on ℂ² ⊗ ℂ² clones both \|0⟩ and \|+⟩; the controlled-not clones the computational basis (Lean, Mathlib) | green (kernel) |
+| K-SPEK | Sp(4, F₃) (51 840 elements, closure from generators), one system and one ancilla site, all 12 Lagrangian ready lines, direct decoder search: broadcast families equal the isotropic families (the empty family and each single line); no map broadcasts two lines; translations change no determination (a translation relabels each part's configurations; checked directly on 50 maps × 81 translations) | green |
+| K-QM | no unitary on ℂ² ⊗ ℂ² clones both \|0⟩ and \|+⟩; the controlled-not clones the computational basis (Lean, Mathlib) | green (kernel; checked by the Lean recipe of §8, not by the script's gate, which also does not read the kernel status behind "C1: proved") |
 | K-NONSYMP | the countermap (c, Ac − Bp), B = diag(1, 2), q = 3, n = 2: 3 352 cases of a non-commuting pair determined by disjoint sites under an isotropic J; 0 with B = identity | green |
 
 ## 4. Hypotheses
 
 No premise is added or weakened; the posit ledger is untouched.
 
-**H-ISO (isotropic readiness).** Physical property: the environment that supplies readiness is known on at most half of its conjugate data. Form H-ISO-loc: the fixed functionals J are a direct sum over sites off R of subspaces of dimension at most one of each site's pair. This contains the frozen wording of SA-1(c) ("Every supplied ready cell has exactly one known linear functional. Its other slot is unknown and uniformly distributed, independently of everything else. No cell with both slots known is supplied."), which is its maximal case. Variant H-ISO-glob: J isotropic and supported off R. Support levels:
+**H-ISO (isotropic readiness).** Physical property: the environment that supplies readiness is known on at most half of its conjugate data. Form H-ISO-loc: the fixed functionals J are a direct sum over sites off R of subspaces of dimension at most one of each site's pair. This contains the wording of SA-1(c) (apparatus-1 DESIGN.md §4.3, on main: "Every supplied ready cell has exactly one known linear functional. Its other slot is unknown and uniformly distributed, independently of everything else. No cell with both slots known is supplied."), which is its maximal case. Variant H-ISO-glob: J isotropic and supported off R. Support levels:
 - mathematical: consistent (a nonempty class of laws on every carrier) and productive (C1, C3);
 - physical: motivated only by the one-time reading (a configuration known at one time leaves its predecessor unknown); not derived; SM's own preparations, which fix full pairs, violate it;
 - empirical: none. Agreement of its consequences with quantum no-broadcasting is a consistency check, not support.
@@ -74,10 +74,11 @@ No premise is added or weakened; the posit ledger is untouched.
 ## 5. What formalization exposed
 
 - C1 holds for any symmetric coupling graph over any field: neither the lattice, nor q odd, nor nondegeneracy of the bracket is used. The field enters only in the decoder-to-span step.
-- Same time is essential. The one-time scope example shows conjugate lines (p₀ and c₀) of one site determined by disjoint parts at different times under an isotropic law. C1 therefore says nothing about records retained from different times; a native broadcast that keeps an earlier record would escape it.
+- Same time is essential. The one-time scope example shows conjugate lines (p₀ and c₀) of one site determined by disjoint parts at different times under an isotropic law. C1 therefore says nothing about records combined across times by a memory outside the carrier. A record retained inside the carrier, including by a ready holder under the native update whose readiness satisfies H-ISO, is a record at the later time, and C1 applies there (at t = 3 in the example, no part disjoint from {1, 3} determines p₀). This agrees with MR-star S-L7 on main (retaining the earlier of two consecutive reads is not isotropic).
 - The reduction of H-ISO-glob to a two-dimensional isotropic law holds for single lines only (it uses alternation through β(ℓ, ℓ) = 0); for families of two or more lines it is not available.
 - The c-line and p-line broadcasts are general (any graph, any field, q = 2 included, one fixed functional for c). The mixed lines p + λc have exact witnesses at the decided sizes; their witnesses on the ring fix one site on a mixed line and the rest on c, but no closed general statement was found, so C3 is kernel-checked for c and p and exact (witness) for the mixed lines.
 - The converse of C1 in Lean is abstract: an isotropically ready ancilla and a symplectic map that broadcasts any isotropic family. It is not a statement about the native update.
+- C1's mechanism is the no-broadcasting of epistemically restricted linear-symplectic theories (Spekkens 2007, 2016; Catani and Browne 2017) and extends apparatus-1 Lemma 3 (F₂, one copy) and S-L7; what is new here is its kernel statement for the native update with the support condition, not the mechanism.
 
 ## 6. Kernel axioms
 
@@ -103,7 +104,7 @@ No premise is added or weakened; the posit ledger is untouched.
 
 Additive update over ℤ/q, coset laws, finite carriers, record-level broadcasting at one time with arbitrary decoders, no intervention after time 0 and no postselection. Decided sizes: as in §2; C3 on the torus searched single-site holders only (a witness was found for every line). C4 is computed at L = 4 only. Not established: non-additive rules or non-coset laws, cloning fidelities, a source for H-ISO (Q4-O9 stays open), any Hilbert-space model, quantitative quantum structure. A negative excludes only the stated class.
 
-**Hidden assumption most likely wrong.** That broadcasting at one time is the relevant notion. C1 is a one-time statement, and the one-time scope example shows that a holder who keeps a record across times could hold conjugate lines of one site under an isotropic law. Whether native dynamics with ready holders can retain such records is the question that decides whether the H-ISO obstruction survives; it is not settled here. Second: arbitrary decoders, which may be stronger than what native tests realize.
+**Hidden assumption most likely wrong.** That broadcasting at one time is the relevant notion. C1 is a one-time statement, and the one-time scope example shows that a holder who keeps a record across times could hold conjugate lines of one site under an isotropic law. Retention inside the carrier under the native update is itself covered by C1 at the later time; what is not settled is whether a native holder can combine records across times without being part of the carrier under an H-ISO law, that is, whether any native memory lies outside C1's hypotheses. Second: arbitrary decoders, which may be stronger than what native tests realize.
 
 ## 8. Recipe
 
