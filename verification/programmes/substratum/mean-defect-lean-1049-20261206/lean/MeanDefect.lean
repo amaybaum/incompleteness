@@ -32,6 +32,10 @@ raised independently with probability `f j`; `mom s F f` is the first moment of 
   for any linear block map fixing constants and block update doubling them
   (`meanBlockError_persist`) at every step; `R_q` meets the hypothesis on every graph of degree
   six (`roundG_refl`, `meanResidual_persist_Rq`). The mechanism is `mean_antisymm_iterate`.
+* Target 5 (step 2): for independent initial slices, `E ω^{S_i(2)} = Φ_i · conj H_i` with
+  `Φ_i = E ω^{∑_{N i} G(S_j(1))}` and `H_i = E ω^{S_i(0)}` (`step2_char`); the step-2 mean
+  residual is `-(2/(3√3)) Im (Φ_i conj H_i)` (`step2_meanResidual`), which splits as
+  `-Re Φ · ρ₁ - (2/(3√3)) Im Φ · Re H` with `ρ₁` the step-1 mean residual (`step2_decomp`).
 -/
 
 open Finset
@@ -770,6 +774,61 @@ theorem meanResidual_persist_Rq (N : V → Finset V) (h6 : ∀ i, (N i).card = 6
 
 end Reflection
 
+/-! ## Target 5: the step-2 identity for independent slices -/
+
+section Step2
+
+set_option linter.unusedSectionVars false
+
+variable {V : Type*} [Fintype V]
+
+lemma conj_ω : (starRingEnd ℂ) ω = ω⁻¹ := by
+  have h : ω * (starRingEnd ℂ) ω = 1 := by
+    apply Complex.ext <;> simp [ω] <;> nlinarith [sqrt3_sq]
+  exact (eq_inv_of_mul_eq_one_right h)
+
+lemma conj_ω_zpow (n : ℤ) : (starRingEnd ℂ) (ω ^ n) = ω ^ (-n) := by
+  rw [map_zpow₀, conj_ω, inv_zpow']
+
+/-- Target 5, step-2 identity: for independent slices `y(0) ~ a`, `y(1) ~ b` (finite supports,
+real weights), `E ω^{S_i(2)} = Φ_i · conj (E ω^{S_i(0)})` with
+`Φ_i = E ω^{∑_{j ∈ N i} G(S_j(1))}`. -/
+theorem step2_char (N : V → Finset V) (G : ℤ → ℤ) (s0 s1 : Finset (V → ℤ))
+    (a b : (V → ℤ) → ℝ) (i : V) :
+    ∑ u ∈ s0, ∑ v ∈ s1, ((a u * b v : ℝ) : ℂ) * ω ^ (∑ j ∈ N i, (step N G (u, v)).2 j) =
+      (∑ v ∈ s1, (b v : ℂ) * ω ^ (∑ j ∈ N i, G (∑ k ∈ N j, v k))) *
+        (starRingEnd ℂ) (∑ u ∈ s0, (a u : ℂ) * ω ^ (∑ j ∈ N i, u j)) := by
+  rw [map_sum, sum_mul_sum, sum_comm]
+  refine sum_congr rfl fun u _ => sum_congr rfl fun v _ => ?_
+  simp only [step, sum_sub_distrib, map_mul, Complex.conj_ofReal, conj_ω_zpow]
+  rw [sub_eq_add_neg, zpow_add₀ ω_ne_zero]
+  push_cast; ring
+
+/-- Step-2 mean residual for independent slices: `-(2/(3√3)) Im (Φ_i · conj H_i)`, with
+`H_i = E ω^{S_i(0)}`. -/
+theorem step2_meanResidual (N : V → Finset V) (s0 s1 : Finset (V → ℤ))
+    (a b : (V → ℤ) → ℝ) (i : V) :
+    ∑ u ∈ s0, ∑ v ∈ s1, (a u * b v) *
+        ((roundG (∑ j ∈ N i, (step N roundG (u, v)).2 j) : ℝ) -
+          ((∑ j ∈ N i, (step N roundG (u, v)).2 j : ℤ) : ℝ) / 3) =
+      -(2 / (3 * Real.sqrt 3)) *
+        ((∑ v ∈ s1, (b v : ℂ) * ω ^ (∑ j ∈ N i, roundG (∑ k ∈ N j, v k))) *
+          (starRingEnd ℂ) (∑ u ∈ s0, (a u : ℂ) * ω ^ (∑ j ∈ N i, u j))).im := by
+  rw [← step2_char, Complex.im_sum, mul_sum]
+  refine sum_congr rfl fun u _ => ?_
+  rw [Complex.im_sum, mul_sum]
+  refine sum_congr rfl fun v _ => ?_
+  rw [residual_eq, Complex.im_ofReal_mul]; ring
+
+/-- Decomposition behind the step-2 sign change: with `ρ₁ = -(2/(3√3)) Im H` the step-1 mean
+residual, `-(2/(3√3)) Im (Φ conj H) = -Re Φ · ρ₁ - (2/(3√3)) Im Φ · Re H`. -/
+theorem step2_decomp (Φ H : ℂ) :
+    -(2 / (3 * Real.sqrt 3)) * (Φ * (starRingEnd ℂ) H).im =
+      -Φ.re * (-(2 / (3 * Real.sqrt 3)) * H.im) - (2 / (3 * Real.sqrt 3)) * Φ.im * H.re := by
+  simp [Complex.mul_im]; ring
+
+end Step2
+
 end MeanDefect
 
 #print axioms MeanDefect.aeval_momPoly
@@ -796,3 +855,6 @@ end MeanDefect
 #print axioms MeanDefect.meanResidual_persist
 #print axioms MeanDefect.meanBlockError_persist
 #print axioms MeanDefect.meanResidual_persist_Rq
+#print axioms MeanDefect.step2_char
+#print axioms MeanDefect.step2_meanResidual
+#print axioms MeanDefect.step2_decomp
