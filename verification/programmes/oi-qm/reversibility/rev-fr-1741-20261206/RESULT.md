@@ -1,6 +1,6 @@
 # REV-FR: forward rooted return and the R29 class (#1741)
 
-**Standing.** A research record on branch `research/rev-fr-1741-20261206`, not merged. It executes the unit plan `PLAN.md` (the text of #1741 comment 7461641276 without its preface and attribution footer) under the owner's approval at #914 comment 7461857781 and #1741 comment 7461858109: "Run the plan as posted: one Lean module plus the R29 follow-on, on a research branch, results posted on #1741 with one independent review. No merge, no premise change." No manuscript, posit-ledger entry, `OIBridge` file, census registry or `AGENTS.md` text is changed. Independent non-author review is pending; until it is recorded, the results below are the writer's.
+**Standing.** A research record on branch `research/rev-fr-1741-20261206`, not merged. It executes the unit plan `PLAN.md` (the text of #1741 comment 7461641276 without its preface and attribution footer) under the owner's approval at #914 comment 7461857781 and #1741 comment 7461858109 (owner `amaybaum`, 2026-12-06T17:43:52Z and 17:43:54Z): "Run the plan as posted: one Lean module plus the R29 follow-on, on a research branch, results posted on #1741 with one independent review. No merge, no premise change." No manuscript, posit-ledger entry, `OIBridge` file, census registry or `AGENTS.md` text is changed. Independent non-author review is pending; until it is recorded, the results below are the writer's.
 
 **Goal link (§A.47).** Serves #1741 (foundational, provisional tier) and §A.29's rule that a substratum posit is kept only where observation forces it or a stated result needs it. The unit decides, at kernel level, the weakest condition from the audit's menu that the rooted periodicity row R15→ needs, and decides a class for the (d2) row R29. It does not decide whether reversibility is kept.
 
@@ -23,6 +23,8 @@ Lean, from `verification/lean-mathlib`, with the pinned Mathlib (`v4.33.0`, `db5
 lake env lean ../programmes/oi-qm/reversibility/rev-fr-1741-20261206/ForwardRootedReturn.lean
 ```
 
+Prerequisite: `lake build OIBridge.CausalReadback OIBridge.RecurrenceHorizon OIBridge.RootedRecurrenceBridge OIBridge.RootedClassification OIBridge.RootedClassificationAllTime`. The module lies outside the Lake project, so CI does not build it.
+
 Expected: exit status 0; no error and no warning; no `sorry`, `admit` or `native_decide` in the file; every `#print axioms` line lists only `propext`, `Classical.choice` and `Quot.sound`, or a subset.
 
 R29 enumeration, from this directory:
@@ -35,7 +37,7 @@ Expected: exit status 0 and the last line `VERDICT: every check holds on every e
 
 ## 2. Lean results
 
-**Outcome of the recipe.** Exit status 0, no error, no warning. The file contains no `sorry`, `admit` or `native_decide`. There are 22 `#print axioms` lines: 19 read `[propext, Classical.choice, Quot.sound]`, and `c2Step_iterate_fst`, `c2Step_iterate_succ`, `c4Step_iterate_three` read `[propext, Quot.sound]`. Every line is within the permitted set.
+**Outcome.** Run as the toolchain's `lean` on this file with `LEAN_PATH` set to the pinned Mathlib package builds and to the imported `OIBridge` modules compiled from the base, which is what `lake env lean` supplies: exit status 0, no error, no warning. The file contains no `sorry`, `admit` or `native_decide`. There are 22 `#print axioms` lines: 19 read `[propext, Classical.choice, Quot.sound]`, and `c2Step_iterate_fst`, `c2Step_iterate_succ`, `c4Step_iterate_three` read `[propext, Quot.sound]`. Every line is within the permitted set.
 
 **Setting.** `ForwardRootedRealization V H`: a function `step : V × H → V × H`, a nonnegative normalized prior on `H` common to every root. `forwardRootedMap R t a j = ∑ h, [ (step^[t] (a, h)).1 = j ] prior h`. `RootedRealization.toForward` reads a bijective realization as a forward one, and `forwardRootedMap_toForward : forwardRootedMap R.toForward = rootedMap R` holds by `rfl`. W2 on the prepared support is `ReturnsOnSupport R : ∀ a h, 0 < prior h → ∃ n, 0 < n ∧ step^[n] (a, h) = (a, h)`.
 
@@ -66,7 +68,7 @@ Decision rule (`PLAN.md` §6): the outcome is read from the recipe's exit status
 
 > W2 on the prepared support suffices for R15→; W4 does not (C4); W2 on the support is not necessary (C2); with full-support prior W2 on the support is bijectivity (FR-3).
 
-P-indivisibility for H12-2 and R28b stays at W4; only H12-2's bound `s ≤ L−1` needs periodicity. Nothing is established about the six full-carrier rows, infinite carriers, or nature's dynamics. Layer: kernel-checked, for finite carriers and rooted preparations. R15→ moves from "paper derivation (weakening), kernel (bijective form)" to kernel-checked under W2 on the prepared support. A kernel theorem certifies the implication, not the physical standing of W2 or W4 (`PLAN.md` §5).
+The positive text also carries, unchanged and not re-examined here, the audit's paper classification: P-indivisibility for H12-2 and R28b stays at W4, and only H12-2's bound `s ≤ L−1` needs periodicity. Nothing is established about the six full-carrier rows, infinite carriers, or nature's dynamics. Layer: kernel-checked, for finite carriers and rooted preparations. R15→ moves from "paper derivation (weakening), kernel (bijective form)" to kernel-checked under W2 on the prepared support (this record; the audit's row text is not changed). A kernel theorem certifies the implication, not the physical standing of W2 or W4 (`PLAN.md` §5).
 
 ## 5. R29 follow-on
 
@@ -106,7 +108,24 @@ VERDICT: every check holds on every enumerated member; controls green
 
 In all, 25,582 members, of which 14,821 have `M` singular.
 
-**Checker defect found and corrected.** The first run of the script reported `P4=FAIL` at `s = 2, 3`. A breakdown of P4's four sub-checks over the `s = 2, r = 1` members showed commutation, order and `w ≤ κ` holding on all 120 and only the fourth failing, on 12. That sub-check compared the translation index set `im(A⁻¹B)` with the phase index set `im Cᵀ` as subsets of one `F₂^s`; but `X^α` and `Z^β` are different operators whenever `(α, β) ≠ 0`, so the comparison tested nothing about `G`, and at `s ≥ 2` the two subspaces can share a nonzero vector. The sub-check was replaced by a direct one, that the Weyl operators indexed by `S` are pairwise distinct modulo sign, and the script was rerun in full; the output above is the rerun. Apart from that sub-check and its line in the module docstring, the script is unchanged.
+**Checker defect found and corrected.** The first run of the script reported `P4=FAIL` at `s = 2, 3`. A breakdown of P4's four sub-checks over the `s = 2, r = 1` members showed commutation, order and `w ≤ κ` holding on all 120 and only the fourth failing, on 12. That sub-check compared the translation index set `im(A⁻¹B)` with the phase index set `im Cᵀ` as subsets of one `F₂^s`; but `X^α` and `Z^β` are different operators whenever `(α, β) ≠ 0`, so the comparison tested nothing about `G`, and at `s ≥ 2` the two subspaces can share a nonzero vector. The sub-check was replaced by a direct one, that the Weyl operators indexed by `S` are pairwise distinct modulo sign, and the script was rerun in full; the output above is the rerun. Apart from that sub-check and its line in the module docstring, the script is unchanged. The replaced sub-check was not part of the preregistered decision rule, which fixes Lemma 2(iv) and not its implementation; the property it tested, disjointness of the index sets `im(A⁻¹B)` and `im Cᵀ` in `F₂^s`, is not asserted by Lemma 2(iv), whose count uses only that distinct `(α, β)` give Weyl operators distinct modulo phases. Main's sentence 'The translation and phase families intersect only in the identity' holds for the operator families on every member; the index sets are disjoint for Main's displayed update (X4) but meet nontrivially on 12 of the 120 members at `(s, r) = (2, 1)`. The first run's output was:
+
+```
+R29 class enumeration: A invertible, C A^-1 B = 0, D arbitrary, uniform hidden input
+s=1 r=1 members=6 singular_M=3 EB=4 notEB=2 K0=pass P0=pass P2=pass P3=pass PN=pass P4=pass E1=pass DI=pass
+s=1 r=2 members=112 singular_M=70 EB=96 notEB=16 K0=pass P0=pass P2=pass P3=pass PN=pass P4=pass E1=pass DI=pass
+s=2 r=1 members=120 singular_M=60 EB=36 notEB=84 K0=pass P0=pass P2=pass P3=pass PN=pass P4=FAIL E1=pass DI=pass
+s=2 r=2 members=5568 singular_M=3480 EB=3744 notEB=1824 K0=pass P0=pass P2=pass P3=pass PN=pass P4=FAIL E1=pass DI=pass
+s=1 r=3 members=7680 singular_M=5160 EB=7168 notEB=512 K0=pass P0=pass P2=pass P3=pass PN=pass P4=pass E1=pass DI=pass
+s=3 r=1 members=12096 singular_M=6048 EB=0 notEB=12096 K0=pass P0=pass P2=pass P3=pass PN=pass P4=FAIL E1=pass DI=pass
+X1 non-commuting G detected outside the class: pass
+X2 mutated rule detected: pass
+X3 trace-preservation failure detected (ker A meets ker C): pass
+X4 Main's displayed update, two-site path, R one site: pass (kappa=1, w=1, EB=True)
+VERDICT: a check failed on an enumerated member; controls green
+```
+
+Owner approval of the replacement (§A.41): approved by the owner `amaybaum` on 2026-12-06 (option 'Approve replacement (Recommended)'), recorded in #1741 comment 7462387907 and #914 comment 7462387544.
 
 ## 6. R29 verdict (generated from §5)
 
