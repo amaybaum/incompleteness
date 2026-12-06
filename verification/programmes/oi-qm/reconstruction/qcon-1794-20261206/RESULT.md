@@ -17,8 +17,10 @@ of linear-constraint boundary laws under which the selected rule prepares a regi
 records an initially unconstrained target, for each decided `(L, q)`.
 
 Status: paper derivation (sections 3–4), exhaustive exact enumeration with controls (section 5),
-kernel statements (section 6). The independent non-author review of plan section 9 has not yet
-taken place; nothing here is reviewed. No posit, premise or manuscript is changed.
+kernel statements (section 6). The independent non-author review of plan section 9 (verdict REVISE, minor) is summarized on
+#1794 with this record's results; it covered the reruns of both comp scripts (byte-identical
+outputs), the Lean check and independent re-derivations of the `P = 3` negative and the Q2 and Q4
+constructions, and its wording fixes are applied here. No posit, premise or manuscript is changed.
 
 ***
 
@@ -123,7 +125,8 @@ slot laws is bounded by the product of slot maxima (`prod_law_le`), and the read
 least `H(α)` (`departure_bound`, via `entropy_prod`), so with at most `|A|` readout values its
 departure is at most `D(α)`. The additivity `D(α) = Σ_j D(α_j)` over independent slots is the
 standard entropy identity and is not restated in the kernel. Control C1 and countercontrols K1–K3
-are in section 5.
+are in section 5. The existence of such a slot set for prime `q`, by basis extension, is used only
+in control C1, by computation, and is not formalized.
 
 **Lemma N (normal form).** Let a `P`-periodic `K` satisfy (i)–(iii) with `R`, `T`, `t`, `s`, and
 put `O_R = R + PZ`, `O_T = T + PZ`.
@@ -135,7 +138,7 @@ put `O_R = R + PZ`, `O_T = T + PZ`.
   `K' = X_{O_T} ⊕ span{τ_P^k v : 0 ≤ k < n}` for some `v ∈ K ∩ X_{Λ∖O_T}` with
   `π_{O_R} v ≠ 0`, and the environment `E = Λ ∖ (O_R ∪ O_T)` is nonempty.
   *Proof.* `K = X_{O_T} ⊕ J` with `J = K ∩ X_{Λ∖O_T}`. Since `π_R(X_{O_T}) = 0` and
-  `π_R(K) ≠ 0`, some `v ∈ J` has `π_R v ≠ 0`. For `K ⊇ X_T`, (iii) at `s` is
+  `π_R(K) ≠ 0`, some `v ∈ J` has `π_R v ≠ 0`. For `K ⊇ X_T`, (iii) at `s` implies
   `M_{s,R}(X_T) ⊄ M_{s,R}(J)`. Enlarging `R` and `T` to `O_R` and `O_T`, and shrinking `J` to the
   orbit span of `v`, preserve (i)–(iii). `M_{t,O_R}` is onto, so its kernel has dimension
   `2(L − |O_R|)`; it contains `X_{O_T} ⊕ span(v)`, so `|O_R| + |O_T| < L`.
@@ -305,10 +308,10 @@ The least departure per period over all admitting laws was not computed.
 
 ## 6. Kernel statements
 
-`lean/QConRecord.lean`, namespace `QCon`, 388 lines. Checked with `lake env lean` from
-`verification/lean-mathlib`, Lean v4.33.0, against `OIBridge` modules built from `main`
-`4a2c1d9bbffd72e13936fa194c1f607e90854a0e`, whose `OIBridge` sources, manifest and toolchain are
-identical to those at the base commit. No errors, no warnings, no `sorry`, no `native_decide`.
+`lean/QConRecord.lean`, namespace `QCon`, 388 lines. Checked with `lean` v4.33.0 run from
+`verification/lean-mathlib`, with `LEAN_PATH` set to the `OIBridge` and package builds of that
+directory at `main` `4a2c1d9bbffd72e13936fa194c1f607e90854a0e`, whose `verification/lean-mathlib`
+tree is identical to the base's. No errors, no warnings, no `sorry`, no `native_decide`.
 Axioms:
 
 ```
@@ -333,7 +336,7 @@ Axioms:
 | --- | --- | --- |
 | L1 and the recording criterion | `coset_const_iff`, `coset_factor_iff`, `leapHom`, `leapEnd`, `regionAt`, `region_prep_coset` | kernel |
 | L2 (pair form), its slice limit, full symmetry with a free target | `invariant_prepared_subsingleton`, `invariant_law_prepared_point`, `leap_commute_shift`, `waveF_shift`, `wave_invariant_law_point`, `slice_witness`, `slice_witness_invariant`, `invariant_free_site_top`, `invariant_free_site_no_slice` | kernel |
-| S1 (mode and departure, two blocks) | `mode_bound`, `prod_law_le`, `entropy_prod`, `marg_snd_prod`, `departure_bound` | kernel |
+| S1 (mode and departure, two blocks) | `mode_bound`, `prod_law_le`, `entropy_prod`, `marg_snd_prod`, `departure_bound` | kernel (entropy form); departure step on paper |
 | Q4's dynamics (`t = 1`, `s = 2`) | `ring_leap_apply`, `holder_two_step` | kernel |
 | Lemma N, Q2, Q4's law-level wrap-up, Q4T, 4.5 | — | paper |
 | `P = 3` at `L = 6`; all `L ≤ 8` rows | — | exact enumeration |
@@ -364,6 +367,10 @@ Not established, per the plan's decision rule:
     sublattice at `P = 2`; fixed environment coordinates and the correlation `p_r = c_{r−1}` at
     `P ≥ 4`. The update moves it into the holder (statements T and D5 of the observer-foundations
     record) and creates none.
+  - At `P = 2` this holds for every admitting law: preparation occurs only at `t ≡ qh (mod qL)`,
+    where `M^t = τ_h` (section 4.2), so `R` is prepared at `t` because `R + h` is fixed at time `0`,
+    and its record at `s` is the record that `R + h` forms in `s − qh` steps, carried across by the
+    half-turn.
   - C2 confirms that each law has at least the departure `cone_budget` requires in the holder's
     cone.
   - The `P ≥ 4` holder is unprepared at `0` only through a coordinate that the environment's
