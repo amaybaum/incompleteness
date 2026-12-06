@@ -48,7 +48,7 @@ For a single site (no spatial shifts), no certificate exists up to depth 12. Thi
 
 ## 3. Lean statements (kernel-checked)
 
-Three files (`lean/PastClosure.lean`, `lean/OneSided.lean`, `lean/FiniteVolume.lean`) check standalone with `lake env lean` against Mathlib v4.33.0, with no `sorry`. Their axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Four files (`lean/PastClosure.lean`, `lean/OneSided.lean`, `lean/FiniteVolume.lean`, `lean/FiniteCarrier.lean`) check standalone with `lake env lean` against Mathlib v4.33.0, with no `sorry`. Their axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 **`lean/PastClosure.lean`**
 - `StochLift.invariant_of_testable`: if, for each term, G is closed under φ_i or under φ_i⁻¹, then it is closed under both, for every term.
@@ -57,6 +57,10 @@ Three files (`lean/PastClosure.lean`, `lean/OneSided.lean`, `lean/FiniteVolume.l
 - `StochLift.principal_oneSided`: the principal theorem in abstract form (§7.1). P3 is its first step (the projection fixes L F, by P2 and `Submodule.starProjection_eq_self_iff`).
 - `StochLift.aeval_mem_of_invariant`: a submodule closed under an endomorphism g is closed under every polynomial in g.
 - `StochLift.mem_of_symm_invariant`: let M be a free module of finite rank over a commutative ring, φ a linear automorphism of M, and G a submodule. If φ⁻¹G ⊆ G, then φG ⊆ G.
+- `StochLift.mem_of_symm_invariant_finite`, `StochLift.invariant_of_testable_finite`, `StochLift.principal_oneSided_finite` and `StochLift.finiteness_needed` (§9.2).
+
+**`lean/FiniteCarrier.lean`**
+- `StochLift.not_RB_of_kernel`, `StochLift.finite_not_RB`, `StochLift.starProjection_comm` and `StochLift.factor_exact_escape` (§9.2).
 
 **`lean/FiniteVolume.lean`**
 - `StochLift.finite_forwardClosed_invariant` (B1): on a finite carrier, a σ-algebra closed under images by a bijection F is closed under preimages (§8.2).
@@ -83,7 +87,7 @@ Three files (`lean/PastClosure.lean`, `lean/OneSided.lean`, `lean/FiniteVolume.l
 **Not formalized [W].**
 - The identification of an orbit sector with ℓ²(ℤ × ℤ³). This uses label freeness from the LIFT report.
 - The record sets on the orbit: the single-site set E = {t ≤ 0} × {0}, by a symmetry and degree argument.
-- The freeness of R² over 𝔽₂[Λ′]. It enters `mem_of_symm_invariant` as the hypotheses `Module.Free` and `Module.Finite`; no instance is formalized.
+- The freeness of R² over 𝔽₂[Λ′]. It enters `mem_of_symm_invariant` as the hypotheses `Module.Free` and `Module.Finite`; no instance is formalized. Finite generation of 𝔽₂[ℤ³]² over 𝔽₂[Λ′], which `principal_oneSided_finite` needs in place of freeness, is likewise not formalized.
 - The approximate statements of §4.
 
 ## 4. Paper steps beyond finite support [W]
@@ -137,7 +141,7 @@ The escape uses one law test only, at tick −1. The defect sits at (1,0) and (�
 **Adoption.** Owner `amaybaum`, given to the coordinating session at 2026-12-06T08:20Z and recorded verbatim at #914 comment 7454308805: "My previous conditional approval stands. Adopt the past-record theorem as the principal research target once the revised result passes independent review. Retain the elementary core as its abstract layer. Continue investigating the necessity of the hypotheses and possible generalizations beyond A5." The condition (passage of independent review) was met at `ffff6b9f`.
 
 The target consists of:
-- **Headline (A5-scoped, character record algebras; abstract form kernel-checked as `principal_oneSided`, model reading conditional on the [W] instance of §7.1).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant. Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis. The stronger form `principal_oneSided_finite` needs only finite generation of the label module, which is necessary (`finiteness_needed`); for the binary cubic rule, finite generation is a paper derivation, not formalized. RB has content only uniformly in volume: on every finite carrier whose law terms share a fixed configuration x₀ with b(x₀) ≠ 0, RB(C) fails for every C (`finite_not_RB`, §9.2). The bound is therefore an infinite-volume statement.
+- **Headline (A5-scoped, character record algebras; abstract form kernel-checked as `principal_oneSided`, model reading conditional on the [W] instance of §7.1).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant. Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis. The stronger form `principal_oneSided_finite` needs only finite generation of the label module. Finite generation cannot be dropped from its closure step (`finiteness_needed`, over ℚ; the same example violates the headline's conclusion on ℓ²(ℤ) [W]). For the binary cubic rule, finite generation is a paper derivation, not formalized. On every finite carrier whose law terms share a fixed configuration x₀, RB(C) fails for every C and every target with b(x₀) ≠ 0 (`finite_not_RB`, §9.2). As an exact hypothesis, H-RB therefore has no instance on such carriers. A finite-volume use of the bound would need a volume-dependent replacement, which is not stated here.
 - **Supplement without cocompactness.** No finite Walsh polynomial escape for any past-closed record set (`wave_not_recordEscape`). ℓ² versions are [W].
 - **Necessity.** CE7 (finite depth, single site) and CE8 (depth-2 window on 2ℤ³, failing testability) show that past closure and testability are needed. The odd-depth no-escape result is a control.
 
@@ -166,7 +170,7 @@ theorem principal_oneSided
 
 | Hypothesis | Content | Status in the model |
 |-|-|-|
-| H-FREE | finite generation, `Module.Finite R M`, with M the label module 𝔽₂[ℤ³]² and R = 𝔽₂[Λ′] for a finite-index Λ′ (`principal_oneSided_finite`; `principal_oneSided` also assumes `Module.Free R M`). Necessary: `finiteness_needed` | true, standard (coset basis); a paper derivation, not formalized [W]; enters as typeclass hypotheses |
+| H-FREE | finite generation, `Module.Finite R M`, with M the label module 𝔽₂[ℤ³]² and R = 𝔽₂[Λ′] for a finite-index Λ′ (`principal_oneSided_finite`; `principal_oneSided` also assumes `Module.Free R M`). Cannot be dropped from the closure step: `finiteness_needed` (abstract, over ℚ); within the model class, necessity is cocompactness (§8.1 N1, [W]) | true, standard (coset basis); a paper derivation, not formalized [W]; enters as typeclass hypotheses |
 | H-LIN (A5) | each law term acts on labels by an R-linear automorphism φ_i (A, z^{±e_k}) | true for the binary cubic rule [W]; this is where A5 enters |
 | H-REC | G is an R-submodule: the record algebra is spanned by characters and equivariant under Λ′ | definition of the class |
 | H-TEST | each term closes G in at least one direction (plan §3 testability, in label form) | the class condition; CE8 shows it is needed |
@@ -202,7 +206,7 @@ theorem rb_correlation_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
 
 ### 8.1 Necessity of hypotheses not covered by CE7 and CE8
 
-CE7 covers past closure (finite depth) and CE8 covers testability. H-RB is covered by the plan's CE2. H-REC's character restriction and H-LIN are the subject of §8.2. The one uncovered hypothesis is H-FREE: the finite index of Λ′, or cocompactness.
+CE7 covers past closure (finite depth) and CE8 covers testability. H-RB is covered by the plan's CE2. H-REC's character restriction and H-LIN are the subject of §8.2. The one uncovered hypothesis is H-FREE: the finite index of Λ′, or cocompactness. Its abstract form is covered by `finiteness_needed` (§9.2); the model form is N1.
 
 **N1 (cocompactness is needed for two-sidedness).** Single-site past records: labels in 𝔽₂[p]², with p ↦ X. G is the 𝔽₂-span of the labels A^{−k}e₁; this is a ZMod 2-submodule, not a module over a ring over which the labels are free of finite rank. G is closed under A⁻¹, and the claim is that A e₁ = (X, 1) ∉ G, by a degree argument [W].
 
@@ -230,7 +234,7 @@ theorem finite_forwardClosed_invariant {X : Type*} [Finite X] (F : X ≃ X) (m :
     ∀ A : Set X, m.MeasurableSet' A → m.MeasurableSet' (F ⁻¹' A)
 ```
 
-Proved (`lean/FiniteVolume.lean`): A ↦ F '' A is an injection of the finite family of record sets into itself, hence a bijection. The lemma proves images ⇒ preimages; the converse is the same lemma applied to `F.symm`. The result is elementary and confirming. Its consequence holds for finite volume only. On a finite carrier, for any reversible rule, any record σ-algebra meeting plan §3's testability is invariant under every law term, hence a factor, and δ_O = δ. Whether an escape exists is then the question b ⊥ ker L, the finite-dimensional form of RB (plan §4). It is decided negatively for every rule whose law terms share a fixed configuration x₀ with b(x₀) ≠ 0, as the binary cubic and majority rules do with the all-zero configuration (`finite_not_RB`, `factor_exact_escape`, §9.2). Nothing follows for infinite volume, where §8.2 B2 is the open case.
+Proved (`lean/FiniteVolume.lean`): A ↦ F '' A is an injection of the finite family of record sets into itself, hence a bijection. The lemma proves images ⇒ preimages; the converse is the same lemma applied to `F.symm`. The result is elementary and confirming. Its consequence holds for finite volume only. On a finite carrier, for any reversible rule, any record σ-algebra meeting plan §3's testability is invariant under every law term, hence a factor, and δ_O = δ. Whether an escape exists is then the question b ⊥ ker L, the finite-dimensional form of RB (plan §4). For every rule whose law terms share a fixed configuration x₀ and every target with b(x₀) ≠ 0, b is not orthogonal to ker L, and every factor record subspace containing b holds an exact escape (`finite_not_RB`, `factor_exact_escape`, §9.2). The binary cubic and majority rules share the all-zero configuration. Nothing follows for infinite volume, where §8.2 B2 is the open case.
 
 **B2 (infinite volume beyond A5; open).** Let F be a reversible nonlinear rule over 𝔽₂ in the second-order form u(t+1) = f(u(t) on neighbours) + u(t−1), with f non-additive, on ℤ³. Let the record algebra be generated by the bits on a finite-index sublattice Λ′ at all ticks ≤ 0. Question: is it closed under U (two-sided), as in the A5 case?
 - **Positive (closed).** This would carry the headline beyond A5 for sublattice bit records.
@@ -367,9 +371,9 @@ The remaining step is one of two:
 
 Any further search needs a new registration.
 
-## 9. Proposed next questions (not authorized)
+## 9. Necessity questions Q1 and Q2
 
-These follow the owner's direction: test whether the principal theorem's hypotheses are necessary, and generalize beyond A5. Nothing here is started.
+These follow the owner's direction quoted in §7: test whether the principal theorem's hypotheses are necessary, and generalize beyond A5. Q1 and Q2 are registered in §9.1 and reported in §9.2.
 
 ### Q1. Can H-FREE be weakened to integrality, and is finiteness needed?
 
@@ -432,7 +436,9 @@ The record-algebra half follows by conditional expectation on a finite σ-algebr
 
 **Limit.** It decides finite volume only. Volume-uniform RB beyond A5 stays open, and no 3D torus beyond (ℤ/2)³ is small enough for exact computation of the zero-defect correlation.
 
-### 9.1 Registered kernel statements (Q2 first, then Q1; approved by the coordinator)
+### 9.1 Registered kernel statements (Q2 first, then Q1; under the owner's direction of §7)
+
+Authorization relied on: the owner's direction recorded at #914 comment 7454308805 (owner `amaybaum`, given 2026-12-06T08:20Z): "Continue investigating the necessity of the hypotheses and possible generalizations beyond A5." The coordinator approved Q1 and Q2 under it.
 
 Both questions proceed under the productivity tests and limits of §9. The statements below typecheck with `sorry` and are fixed before any proof. A statement that fails is reported with a counterexample and a proposed replacement, and it is not edited. Neither result adopts or retires A5.
 
@@ -501,17 +507,30 @@ Every registered statement of §9.1 is proved exactly as registered. No `sorry` 
 - `finite_not_RB`: v is the indicator of x₀. Each permutation operator fixes it, so a law with coefficient sum 0 annihilates it, and ⟨b, v⟩ = b(x₀).
 - `factor_exact_escape`: the projection onto a subspace invariant under a linear isometry and its inverse commutes with it (`starProjection_comm`). Hence Z = P v has zero law defect, the same correlation and no larger norm.
 
-Consequence: on every finite carrier, RB(C) fails for every C for any target with b(x₀) ≠ 0, whenever the law terms are bijections with a common fixed configuration x₀ and the coefficients sum to zero. The binary cubic rule satisfies these hypotheses (the all-zero configuration, coefficients 1 + 1 − 6·⅓ = 0), and so does the second-order majority rule. In every factor record subspace containing b there is then an exact escape with δ_O = δ = 0. For a ±1 target under the uniform measure on a carrier of two ticks over |T| sites, its correlation is at least 2^{−|T|} [W, arithmetic].
+Consequence: on every finite carrier, RB(C) fails for every C for any target with b(x₀) ≠ 0, whenever the law terms are bijections with a common fixed configuration x₀ and the coefficients sum to zero. The binary cubic rule satisfies these hypotheses (the all-zero configuration, coefficients 1 + 1 − 6·⅓ = 0), and so does the second-order majority rule. In every factor record subspace containing b there is then an exact escape with δ_O = δ = 0. For a ±1 target under the uniform probability measure on a carrier of two ticks over |T| sites, ⟨b, Z⟩ = ±2^{−2|T|} and |⟨b, Z⟩|/‖Z‖ ≥ 2^{−|T|} [W, arithmetic].
 
-This decides, negatively, B1's open remainder (b ⊥ ker L) for every such rule. The content of H-RB is its uniformity in volume, and the principal bound applies in infinite volume only. Volume-uniform RB beyond A5 is not addressed.
+For every such rule and target, b is not orthogonal to ker L, so B1's remainder is decided: an exact escape exists. As an exact hypothesis, H-RB has no instance on these carriers. A finite-volume form of the bound would need a volume-dependent replacement (for example, RB for b with its ker L component removed, uniformly in volume), which is not addressed. Volume-uniform RB beyond A5 is not addressed.
 
-Productivity test (§9, Q2): met, so this is a gem. Classification pending review. It exposes that H-RB is unsatisfiable on any finite carrier of this kind, and it constrains B1's remainder.
+Productivity test (§9, Q2): met, so this is a gem. Classification: ELABORATING. PLAN §4 already reduces finite-dimensional RB to b ⊥ ker L and places its volume uniformity in C, and LAW's A2 analysis already uses ker L on torus orbits. The result adds an explicit kernel vector for every rule with a common fixed configuration and an exact escape in every factor, and it closes B1's finite-volume remainder for these rules, including on the cubic-torus counting law.
 
 **Q1 (`lean/PastClosure.lean`, section FiniteGeneration).**
 - `mem_of_symm_invariant_finite`: Cayley–Hamilton for finitely generated modules (`LinearMap.exists_monic_and_aeval_eq_zero`). If the monic p has degree 0, the module is trivial. Otherwise, multiplying p(φ) = 0 by φ⁻¹^(n−1) writes φ as a polynomial in φ⁻¹.
 - `invariant_of_testable_finite` and `principal_oneSided_finite`: the assembly of §7.1 with `[Module.Free R M]` removed.
 - `finiteness_needed`: the shift on ℤ →₀ ℚ, with G the functions vanishing on the positive integers. G is closed under the inverse shift and not under the shift (the delta at 0 moves to 1).
 
-Consequence: H-FREE reduces to finite generation of the label module over the translation ring, and finite generation is necessary. Freeness is not used. For the binary cubic rule, finite generation of 𝔽₂[ℤ³]² over 𝔽₂[Λ′] for finite-index Λ′ is a paper derivation, not formalized; so is the extension of the factor conclusion to other reversible additive rules with finitely generated label modules. A5 is unchanged: the result stays within additive rules.
+Consequence: H-FREE reduces to finite generation of the label module over the translation ring. Freeness is not used. Finite generation cannot be dropped from the closure step (`finiteness_needed`, an abstract counterexample over ℚ; its lift to the headline's conclusion on ℓ²(ℤ) is [W]). Within the model class it is automatic for finite-index Λ′, and the model-level necessity is cocompactness (§8.1 N1, deferred). For the binary cubic rule, finite generation of 𝔽₂[ℤ³]² over 𝔽₂[Λ′] for finite-index Λ′ is a paper derivation, not formalized; so is the extension of the factor conclusion to other reversible additive rules with finitely generated label modules. A5 is unchanged: the result stays within additive rules.
 
-Productivity test (§9, Q1): met, so this is a gem. Classification: ELABORATING. It removes the freeness posit and shows that finite generation is needed.
+Productivity test (§9, Q1): met, so this is a gem. Classification: ELABORATING. It removes the freeness hypothesis from the kernel statement and shows that finite generation cannot be dropped from the closure step. In the model, freeness and finite generation follow from the same coset basis, so the model reading gains no scope.
+
+## 10. Stage report (thread paused)
+
+1. **Principal one-sided theorem (A5-scoped).** A record label group that is equivariant under a finite-index sublattice and closed in one direction under each law term is invariant under every law term. Hence δ_O = δ, and Part I's bound applies under RB. It is kernel-checked in abstract form, in its finite-generation form `principal_oneSided_finite`. The model reading is conditional on finite generation of 𝔽₂[ℤ³]² over 𝔽₂[Λ′] and on the linear label action, both paper derivations not formalized (§7, §9.2).
+2. **Necessity.**
+   - CE7 (finite depth) shows that past closure is needed.
+   - CE8 (the depth-2 window on 2ℤ³) shows that testability is needed.
+   - `finiteness_needed` shows, at lemma level, that finite generation cannot be dropped from the closure step.
+   - The model-level form, cocompactness (N1), is deferred.
+3. **Finite volume.** B1 makes every testable record σ-algebra a factor on a finite carrier. Q2 then gives, for every rule whose law terms share a fixed configuration (zero-fixing rules, such as the binary cubic and majority rules), an exact escape and no instance of RB(C). The finite-volume route therefore gives no bound for these rules. Any A5-free result needs infinite volume or a volume-dependent replacement.
+4. **B2.** It is open (§8.5).
+
+**Candidate next question (not started).** On the A5 cubic torus of side N, does b − P_{ker L_N} b satisfy RB(C) with C independent of N, and does ‖P_{ker L_N} b‖ → 0? This would decide whether the principal bound has a finite-volume form on the framework's finite representative. It is to be opened as an Issue once GitHub writes resume.
