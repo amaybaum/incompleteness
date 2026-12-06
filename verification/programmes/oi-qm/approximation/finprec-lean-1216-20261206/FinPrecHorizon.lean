@@ -716,6 +716,11 @@ theorem control_C1 :
     push_cast; field_simp [Real.pi_ne_zero]]
   exact fun h => h.ne_rat _ rfl
 
+/-- Non-vacuity of the irrational hypothesis of T1a and T2 (unregistered control): it holds at
+`θ = 1`. -/
+theorem irrational_hyp_inhabited : Irrational ((1 : ℝ) / Real.pi) := by
+  simp [irrational_pi.inv]
+
 #print axioms gateLaw_eq
 #print axioms horizon_gap
 #print axioms coin_le_half
@@ -729,5 +734,6 @@ theorem control_C1 :
 #print axioms counter_exact
 #print axioms compiled_tracks
 #print axioms control_C1
+#print axioms irrational_hyp_inhabited
 
 end OIBridge.FinPrecHorizon
