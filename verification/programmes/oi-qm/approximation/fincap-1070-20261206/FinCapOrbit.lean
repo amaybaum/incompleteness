@@ -213,7 +213,84 @@ theorem aperiodic_mass_bound {C : Type*} (g : Equiv.Perm C) (μ ξ : C → ℝ)
     (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ}
     (h : ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε) :
     1 - 2 * ε ≤ ∑' c, {c | ¬ FiniteOrbit g c}.indicator μ c := by
-  sorry
+  classical
+  set A : Set C := {c | ¬ FiniteOrbit g c} with hA
+  set f : C → ℝ := Aᶜ.indicator μ with hf
+  set m := ∑' c, A.indicator μ c with hm
+  have hAs : Summable (A.indicator μ) := hs.indicator _
+  have hfs : Summable f := hs.indicator _
+  have hsplit : ∀ c, A.indicator μ c + f c = μ c := fun c => Set.indicator_self_add_compl_apply A μ c
+  have hf0 : ∀ c, 0 ≤ f c := fun c => Set.indicator_nonneg (fun c _ => hμ c) c
+  have hfle : ∀ c, f c ≤ μ c := fun c => Set.indicator_le_self' (fun c _ => hμ c) c
+  have hA0 : ∀ c, 0 ≤ A.indicator μ c := fun c => Set.indicator_nonneg (fun c _ => hμ c) c
+  have htot : m + ∑' c, f c = 1 := by
+    rw [hm, ← hAs.tsum_add hfs]; simp_rw [hsplit]; exact hμ1
+  have hsumm : ∀ k, Summable (fun c => μ c * ξ ((g ^ k) c)) := fun k =>
+    hs.of_nonneg_of_le (fun c => mul_nonneg (hμ c) (hξ _).1)
+      (fun c => mul_le_of_le_one_right (hμ c) (hξ _).2)
+  refine le_of_forall_pos_lt_add (fun δ hδ => ?_)
+  obtain ⟨s, hs0⟩ := exists_finset_near hfs (show 0 < δ / 4 by positivity)
+  obtain ⟨P, hP, hper⟩ := exists_common_period g s
+  let p : ℕ → ℝ := fun k => ∑ c ∈ s, f c * ξ ((g ^ k) c)
+  have hp : ∀ j, p (0 + P * j) = p 0 := by
+    intro j
+    refine Finset.sum_congr rfl (fun c hc => ?_)
+    by_cases h : FiniteOrbit g c
+    · rw [zero_add, pow_mul, Equiv.Perm.pow_apply_eq_self_of_apply_eq_self (hper c hc h) j,
+        pow_zero, Equiv.Perm.one_apply]
+    · have : f c = 0 := Set.indicator_of_notMem (by simpa [hA] using h) μ
+      rw [this, zero_mul, zero_mul]
+  have lower : ∀ k, p k ≤ realizedLawT g μ ξ k := by
+    intro k
+    refine le_trans (Finset.sum_le_sum (fun c _ => mul_le_mul_of_nonneg_right (hfle c) (hξ _).1))
+      ((hsumm k).sum_le_tsum s (fun c _ => mul_nonneg (hμ c) (hξ _).1))
+  have upper : ∀ k, realizedLawT g μ ξ k ≤ m + p k + δ / 4 := by
+    intro k
+    let h : C → ℝ := fun c => f c * (1 - ξ ((g ^ k) c))
+    let G : C → ℝ := fun c => f c - (↑s : Set C).indicator h c
+    have hhs : Summable ((↑s : Set C).indicator h) :=
+      summable_of_ne_finset_zero (s := s) (fun c hc => Set.indicator_of_notMem (by simpa using hc) h)
+    have hGs : Summable G := hfs.sub hhs
+    have hpt : ∀ c, μ c * ξ ((g ^ k) c) ≤ A.indicator μ c + G c := by
+      intro c
+      have hx := hξ ((g ^ k) c)
+      by_cases hcA : c ∈ A
+      · have hfc : f c = 0 := Set.indicator_of_notMem (by simpa using hcA) μ
+        have hAc : A.indicator μ c = μ c := Set.indicator_of_mem hcA μ
+        have hhc : (↑s : Set C).indicator h c = 0 := by
+          simp only [Set.indicator_apply, h, hfc]; split_ifs <;> simp
+        simp only [G, hfc, hAc, hhc]
+        nlinarith [hμ c]
+      · have hfc : f c = μ c := Set.indicator_of_mem (by simpa using hcA) μ
+        have hAc : A.indicator μ c = 0 := Set.indicator_of_notMem hcA μ
+        simp only [G, hfc, hAc, Set.indicator_apply, h]
+        split_ifs <;> nlinarith [hμ c]
+    have hGsum : ∑' c, G c = ∑' c, f c - ∑ c ∈ s, f c + p k := by
+      simp only [G]
+      rw [hfs.tsum_sub hhs, tsum_eq_sum (s := s)
+        (fun c hc => Set.indicator_of_notMem (by simpa using hc) h)]
+      rw [Finset.sum_congr rfl (fun c hc => Set.indicator_of_mem (by simpa using hc) h)]
+      simp only [h, p, mul_sub, mul_one, Finset.sum_sub_distrib]
+      ring
+    have hle := (hsumm k).tsum_le_tsum hpt (hAs.add hGs)
+    rw [hAs.tsum_add hGs, hGsum, ← hm] at hle
+    have := (abs_lt.mp hs0).1
+    unfold realizedLawT
+    linarith
+  obtain ⟨j₁, h₁⟩ := benchmark_near hθ hP 0 0 (show 0 < δ / 4 by positivity)
+  obtain ⟨j₂, h₂⟩ := benchmark_near hθ hP 0 Real.pi (show 0 < δ / 4 by positivity)
+  rw [Real.cos_zero] at h₁
+  rw [Real.cos_pi] at h₂
+  have b₁ := gateLaw_eq_half θ (0 + P * j₁)
+  have b₂ := gateLaw_eq_half θ (0 + P * j₂)
+  have t₁ := abs_le.mp (h (0 + P * j₁))
+  have t₂ := abs_le.mp (h (0 + P * j₂))
+  have u₁ := upper (0 + P * j₁)
+  have l₂ := lower (0 + P * j₂)
+  rw [hp] at u₁ l₂
+  have c₁ := (abs_lt.mp h₁).1
+  have c₂ := (abs_lt.mp h₂).2
+  linarith
 
 -- T-B1c (T, corollary): carriers whose weight lies on finite orbits, of any cardinality, fail at
 -- every ε < 1/2. The threshold is sharp: the fair coin (C-B4 at m = 0) has error 1/2.
@@ -222,7 +299,18 @@ theorem locallyFinite_no_uniform {C : Type*} (g : Equiv.Perm C) (μ ξ : C → �
     (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) (hfin : ∀ c, 0 < μ c → FiniteOrbit g c)
     {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ} (hε : ε < 1 / 2) :
     ¬ ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε := by
-  sorry
+  intro h
+  have hb := aperiodic_mass_bound g μ ξ hμ hs hμ1 hξ hθ h
+  have h0 : ∑' c, {c | ¬ FiniteOrbit g c}.indicator μ c = 0 := by
+    have hz : {c | ¬ FiniteOrbit g c}.indicator μ = 0 := by
+      funext c
+      by_cases hc : c ∈ {c | ¬ FiniteOrbit g c}
+      · rw [Set.indicator_of_mem hc]
+        by_contra hne
+        exact hc (hfin c (lt_of_le_of_ne (hμ c) (Ne.symm hne)))
+      · exact Set.indicator_of_notMem hc μ
+    rw [hz]; simp
+  linarith
 
 -- T-B2 (T, corollary for #1500): no exact or uniformly ε-close (ε < 1/2) model lives on a
 -- carrier covered by finite g-invariant pieces, nested or not. The hypotheses hinv and hcov are
@@ -232,7 +320,24 @@ theorem no_invariant_tower {C : Type*} (g : Equiv.Perm C) (P : ℕ → Finset C)
     (hμ : ∀ c, 0 ≤ μ c) (hs : Summable μ) (hμ1 : ∑' c, μ c = 1)
     (hξ : ∀ c, 0 ≤ ξ c ∧ ξ c ≤ 1) {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {ε : ℝ}
     (hε : ε < 1 / 2) : ¬ ∀ k, |realizedLawT g μ ξ k - gateLaw θ k| ≤ ε := by
-  sorry
+  classical
+  refine locallyFinite_no_uniform g μ ξ hμ hs hμ1 hξ (fun c _ => ?_) hθ hε
+  obtain ⟨n, hn⟩ := hcov c
+  have hmap : ∀ k : ℕ, (g ^ k) c ∈ P n := by
+    intro k
+    induction k with
+    | zero => simpa using hn
+    | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply]; exact hinv n _ ih
+  have key : ∀ a b : ℕ, a < b → (g ^ a) c = (g ^ b) c → FiniteOrbit g c := by
+    intro a b hab he
+    refine ⟨b - a, by omega, (g ^ a).injective ?_⟩
+    rw [← Equiv.Perm.mul_apply, ← pow_add, Nat.add_sub_cancel' hab.le, he]
+  obtain ⟨a, -, b, -, hab, he⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to
+    (s := Finset.range ((P n).card + 1)) (t := P n) (f := fun k => (g ^ k) c)
+    (by simp) (fun k _ => hmap k)
+  rcases lt_or_gt_of_ne hab with hlt | hlt
+  · exact key a b hlt he
+  · exact key b a hlt he.symm
 
 -- T-B3 (T, optional): FINPREC's rate with a mass term. For badly approximable θ, if the
 -- finite-orbit points have periods ≤ L, tracking within ε to horizon K forces
