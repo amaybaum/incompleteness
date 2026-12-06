@@ -821,9 +821,9 @@ at every horizon if and only if \(\theta/\pi\) is rational. If
 \(\theta/\pi\) is rational, a finite step-local realization with a valid
 law reproduces the law exactly at every \(k\). If \(\theta/\pi\) is
 irrational, every finite step-local realization has error above
-\(1/2 - \eta\) at arbitrarily late \(k\), for every \(\eta > 0\); the
-constant \(1/2\) is attained at every \(k\) by a one-state realization
-with response \(1/2\) (Lean, research record
+\(1/2 - \eta\) at arbitrarily late \(k\), for every \(\eta > 0\); a
+one-state realization with response \(1/2\) has error at most \(1/2\) at
+every \(k\) (Lean, research record
 \texttt{verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206/}:
 \texttt{uniform\_iff}, its ``only if'' direction from
 \texttt{horizon\_gap} and its ``if'' direction from
@@ -832,8 +832,8 @@ with response \(1/2\) (Lean, research record
 \textbf{Exact tracking to a finite horizon.} For irrational
 \(\theta/\pi\), a finite step-local realization that reproduces the law
 exactly for every \(k \leq K\), with real \(\mu\) and \(\xi\), has at
-least \(K + 1\) states, and a \((K + 1)\)-state cycle with a valid law
-attains this. The least exact carrier to horizon \(K\) is \(K + 1\)
+least \(K + 1\) states, and a \((K + 1)\)-state realization with a valid
+law attains this. The least exact carrier to horizon \(K\) is \(K + 1\)
 states, \(\log_2(K + 1)\) bits (Lean, research record
 \texttt{verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206/}:
 \texttt{card\_ge\_succ\_of\_exact\_to\_horizon},
@@ -850,18 +850,19 @@ states that tracks the gate within \(\varepsilon < 1/4\) to horizon
 
 \[n^2 \;\geq\; 2c\left[\left(\tfrac14 - \varepsilon\right)(K + 1) - E\right], \qquad E = \frac{1}{2|\sin\theta|} + \frac{1}{4|\sin 2\theta|},\]
 
-and for every \(\varepsilon > 0\) a cycle of at most
+and for every \(\varepsilon > 0\) a realization on at most
 \(\sqrt{\pi K/(c\varepsilon)} + 1\) states with a valid law tracks the
 gate within \(\varepsilon\) to horizon \(K\). For fixed
 \(\varepsilon \in (0, 1/4)\) the least carrier over valid laws is
 therefore of order \(\sqrt{K}\). At \(\theta = \pi\sqrt2\) (\(c = 1/4\))
-and every \(\varepsilon \in (0, 1/4)\), tracking to horizon \(K\) needs
-at least \(c_0\sqrt{K}\) states for all \(K \geq K_0\), with \(c_0 > 0\)
-and \(K_0\) depending on \(\varepsilon\), and
-\(\sqrt{4\pi K/\varepsilon} + 1\) states suffice. The upper rate depends
-on the Diophantine type of \(\theta/\pi\): if \(\theta/\pi\) is a
-Liouville number, then for every \(\varepsilon > 0\) and \(s > 0\),
-valid cycles of at most \(K^s\) states track the gate within
+and every \(\varepsilon \in (0, 1/4)\), tracking to horizon \(K\) with a
+valid law needs at least \(c_0\sqrt{K}\) states for all \(K \geq K_0\),
+with \(c_0 > 0\) and \(K_0\) depending on \(\varepsilon\), and
+\(\sqrt{4\pi K/\varepsilon} + 1\) states suffice. The proved upper
+bounds depend on the Diophantine type of \(\theta/\pi\) at
+\(\varepsilon \in (0, 1/4)\): if \(\theta/\pi\) is a Liouville number,
+then for every \(\varepsilon > 0\) and \(s > 0\), realizations with a
+valid law on at most \(K^s\) states track the gate within
 \(\varepsilon\) to horizon \(K\) along an unbounded sequence of horizons
 (Lean, research record
 \texttt{verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206/}:
@@ -883,39 +884,40 @@ at least \(c_0\sqrt{K}\) states for all \(K \geq K_0\), and for badly
 approximable \(\theta/\pi\) the pair of \(R(\theta)\) and \(X\) is
 tracked within any \(\varepsilon > 0\) by
 \(2(\sqrt{\pi K/(c\varepsilon)} + 1)\) states with a valid law.
-Noncommutativity of the gates does not by itself force growth faster
-than order \(\sqrt{K}\) (Lean, research record
+Noncommutativity of the gates does not by itself (the pair of
+\(R(\theta)\) and \(X\)) force growth faster than order \(\sqrt{K}\)
+(Lean, research record
 \texttt{verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206/}:
 \texttt{words\_unbounded}, \texttt{flipPair\_lower},
 \texttt{flipPair\_tracks}).
 
 \textbf{Scope.} These are mathematical results about finite carriers
 with one fixed bijection per gate, applied once per step, and one read
-in a fixed basis. Both restrictions are used: an unbounded counter on
-\(\mathbb{Z}\) with response \(\cos^2(n\theta)\) reproduces the law
-exactly at every \(k\), and a finite realization with a valid law, read
-at a scheduled step \(s(k)\) in place of step \(k\), tracks the gate
-within any \(\varepsilon > 0\) at every \(k\) (Lean, research record
+in a fixed basis. Finiteness and step-locality are both used: an
+unbounded counter on \(\mathbb{Z}\) with response \(\cos^2(n\theta)\)
+reproduces the law exactly at every \(k\), and a finite realization with
+a valid law, read at a scheduled step \(s(k)\) in place of step \(k\),
+tracks the gate within any \(\varepsilon > 0\) at every \(k\) (Lean,
+research record
 \texttt{verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206/}:
 \texttt{counter\_exact}, \texttt{compiled\_tracks}). A class of finite
 realizations whose carrier may grow with the horizon, with the growth
 declared, is consistent with these theorems; for an irrational gate
 realized in this way they fix the growth it must declare: carrier growth
 unbounded in \(K\) at every accuracy below \(1/2\), which
-horizon-dependent weights or responses alone do not supply, and of order
-\(\sqrt{K}\) at \(\varepsilon \in (0, 1/4)\) for a badly approximable
-gate. The theorems concern step-local tracking of single gates and gate
-words; the capacity bounds of the finite operational realization of
-{[}Main §3.4{]} are unchanged by them, the exact bound of
-\(\log_2(K + 1)\) bits lying below the \(\Omega(K)\)-bit floor stated
-there for memory-chain families. Open: a power lower bound for
-\(1/4 \leq \varepsilon < 1/2\), where only unboundedness is proved; the
-growth for the pair of \(R(\pi\sqrt2)\) and the phase gate
-\(\mathrm{diag}(1, e^{i\pi\sqrt2})\); finite stochastic and
-non-invertible step maps; adaptive choices, intermediate reads and
-composition with other instruments; and an upper construction for
-general periodic schedules of a gate set. Whether OI's substratum
-realizes a gate in this way is not addressed.
+horizon-dependent weights or responses alone do not supply, and, with
+valid laws, at least of order \(\sqrt{K}\) at
+\(\varepsilon \in (0, 1/4)\) for a badly approximable gate. The theorems
+concern step-local tracking of single gates and gate words; the capacity
+bounds of the finite operational realization of {[}Main §3.4{]} are
+unchanged by them, the exact bound of \(\log_2(K + 1)\) bits lying below
+the \(\Omega(K)\)-bit floor stated there for memory-chain families.
+Open: a power lower bound for \(1/4 \leq \varepsilon < 1/2\), where only
+unboundedness is proved; the growth for the pair of \(R(\pi\sqrt2)\) and
+the phase gate \(\mathrm{diag}(1, e^{i\pi\sqrt2})\); finite stochastic
+and non-invertible step maps; and adaptive choices, intermediate reads
+and composition with other instruments. Whether OI's substratum realizes
+a gate in this way is not addressed.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1493,4 +1495,4 @@ self-measurements,'' \emph{Philosophy of Science} \textbf{62}, 197--214
 (1995).
 
 \end{document}
-% source-sha256: 068e3cb2e8af4490902d12930d2165c9a688e34dddb74ac9de7a50ca357310b6
+% source-sha256: 5333431b043b0e81e4247ad052704871ca388171a4eb793fa71a7bbc772aaf4d
