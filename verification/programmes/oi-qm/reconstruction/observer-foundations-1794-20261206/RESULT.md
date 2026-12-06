@@ -1333,6 +1333,67 @@ Q1 is proposed first: its route is short, its answer either way bears directly o
 its hypotheses (even degree, characteristic 2) give Q2 a check, since a site that keeps its own
 state for ever is a lower bound on the record lifetime of its own content.
 
+**Q1: authorization and decision rule (committed before the check).** Q1 is authorized by the
+coordinator under the owner's direction of 2026-12-06 (owner `amaybaum`, 2026-12-06T09:12Z,
+relayed by the coordinating session); Q2 is not authorized.
+
+*Kernel definitions checked before relying on the sketch.*
+- **The update.** `leap F x i = ((x i).2, F (curOf x) i − (x i).1)` and
+  `waveF d L q α c i = α · Σ_{p : Fin d × Bool} c (i + dir p)`. With `q = 2` and `α = 1`, the
+  current slot obeys `x_{n+1} = A x_n − x_{n−1} = A x_n + x_{n−1}`. Here
+  `A_{ij} = #{p | i + dir p = j} mod 2`.
+- **No self-coupling term.** `waveF` has no on-site term. A diagonal entry of `A` comes only from
+  some `p` with `dir p = 0`.
+- **Small L.** `dir p = 0` iff `L = 1` (`Pi.single k 1 = 0` in `ZMod 1`). Then all `2d` values of
+  `p` give `A_{ii} = 2d ≡ 0`. At `L = 2`, `dir (k, true) = dir (k, false)`, so every off-diagonal
+  count is even and `A = 0` mod 2.
+- **The class holds for every L and d.** `dir_flip` pairs `p` with `(p.1, !p.2)`, and this pairing
+  gives:
+  - `A` is symmetric (`i + dir p = j` iff `j + dir (flip p) = i`);
+  - its diagonal counts are even;
+  - its row sums are `2d`, hence `0` mod 2.
+
+  So `A` is symmetric with zero diagonal and even row sums over `GF(2)` on every torus. This holds
+  for every `L ≥ 1` (the kernel's `NeZero L`) and every `d`.
+
+*Identities checked.* The scan builds `A` from `dir` directly and simulates `leap` from the
+definition. For each torus it computes:
+- I2: `(A^k)_{00} = 0` for `k = 1..K`;
+- I1: the site-0 block `B_t` is invertible over `GF(2)` for `t = 1..K`. `B_t` maps the site's
+  `(previous, current)` pair at `0` to its pair at `t`, with every other site at `0`; it is read
+  from the two unit initial states at site 0;
+- I3: `B_t = [[u_{t−2}, u_{t−1}], [u_{t−1}, u_t]]`, with `u_n = 1` for even `n ≥ 0`, `u_n = 0` for
+  odd `n` and `u_{−1} = 0`. Rows are the previous and current slots at `t`, columns the previous
+  and current slots at `0`; `t = 1` uses `u_{−1}`.
+
+`K = min(2048, the period of the two unit orbits)`; the coverage is reported. Tori:
+- `d = 1`, `L = 1..128`;
+- `d = 2`, `L = 1..16`;
+- `d = 3`, `L = 1..8`.
+
+*Controls, each required, or the verdict is void.*
+- **P (positive; the identities must hold).** The complete graph `K5` (symmetric, zero diagonal,
+  degree 4) as the coupling of the same second-order update over `GF(2)`: I1, I2 and I3 hold for
+  every `t, k ≤ 2048`.
+- **X1 (countercontrol; must fail I2).** The complete graph `K4` (3-regular) over `GF(2)`: I2 fails
+  (`(A²)_{00} = 3 ≡ 1`). I1 and I3 are reported.
+- **X2 (countercontrol; must fail I2).** `waveRule 1 5 3 1` (alphabet `ZMod 3`), with
+  `x_{n+1} = A x_n − x_{n−1}` over `GF(3)`: I2 fails (`(A²)_{00} = 2` in `GF(3)`). Invertibility of
+  the `GF(3)` block is reported.
+- **T (translation).** For `d = 1`, `L ≤ 16`, and `d = 2`, `L ≤ 6`, the block at every site equals
+  the block at site 0 for every `t ≤ K`.
+- **B (brute force, no linearity used).** For `d = 1`, `L = 1..5`, over every initial state of the
+  whole torus, the site-0 pair at `t` is a bijective function of the site-0 initial pair when the
+  rest is fixed. This is checked with the rest at `0` and at one seeded random state, for
+  `t ≤ min(K, 64)`.
+
+*Verdict rule.*
+- If I1, I2 and I3 hold on every torus within its coverage, the result is "consistent with the
+  paper proof on the tori and times checked". That is exact finite computation and not a proof.
+- A failure on any torus is a counterexample inside the coupling class: work stops and it is
+  reported, with the torus, `t` or `k`, and the block.
+- No verdict is drawn beyond the tori and times checked.
+
 ## 13. Provenance
 
 - The reviewer's enumerations `probe/rec.py` and `probe/recE.py` (plan review 1, off `main`) are
