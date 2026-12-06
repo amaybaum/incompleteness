@@ -1,0 +1,733 @@
+import OIBridge.DiscreteCompletion
+
+/-!
+# FINPREC-LEAN-1 (#1216): finite step-local realizations of a repeated quantum gate
+
+The benchmark is the kernel's rotation `rot θ`: prepare `|0⟩`, apply the gate `k` times, read in
+the fixed basis. A finite step-local realization is a finite carrier with one bijection for the
+gate, applied once per gate step, an initial weight and a response. The statements are those
+registered in this directory's `PLAN.md`.
+-/
+
+namespace OIBridge.FinPrecHorizon
+
+open OIBridge.StateMixingCoupling OIBridge.DiscreteCompletion
+
+/-! ### Definitions and the benchmark control (C3) -/
+
+/-- The quantum benchmark: the Born weight of outcome `0` after `k` applications of `rot θ`. -/
+noncomputable def gateLaw (θ : ℝ) (k : ℕ) : ℝ := ‖((rot θ) ^ k) 0 0‖ ^ 2
+
+/-- The law of a finite step-local realization after `k` gate steps. -/
+noncomputable def realizedLaw {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    (k : ℕ) : ℝ :=
+  ∑ c, μ c * ξ ((g ^ k) c)
+
+/-- **C3**: the benchmark is `cos² (k θ)`. -/
+theorem gateLaw_eq (θ : ℝ) (k : ℕ) : gateLaw θ k = Real.cos (k * θ) ^ 2 := by
+  unfold gateLaw
+  rw [rot_pow]
+  simp only [rot, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.empty_val', Matrix.cons_val_fin_one]
+  rw [Complex.norm_real, Real.norm_eq_abs, sq_abs]
+
+theorem gateLaw_eq_half (θ : ℝ) (k : ℕ) :
+    gateLaw θ k = 1 / 2 + Real.cos (2 * (k * θ)) / 2 := by
+  rw [gateLaw_eq, Real.cos_sq]
+
+theorem gateLaw_nonneg (θ : ℝ) (k : ℕ) : 0 ≤ gateLaw θ k := by
+  rw [gateLaw_eq]; positivity
+
+theorem gateLaw_le_one (θ : ℝ) (k : ℕ) : gateLaw θ k ≤ 1 := by
+  rw [gateLaw_eq]; exact Real.cos_sq_le_one _
+
+/-! ### Periodicity of a finite step-local realization -/
+
+theorem realizedLaw_add_orderOf {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    (k : ℕ) : realizedLaw g μ ξ (k + orderOf g) = realizedLaw g μ ξ k := by
+  unfold realizedLaw
+  rw [pow_add, pow_orderOf_eq_one, mul_one]
+
+theorem realizedLaw_add_mul_orderOf {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    (k j : ℕ) : realizedLaw g μ ξ (k + orderOf g * j) = realizedLaw g μ ξ k := by
+  induction j with
+  | zero => simp
+  | succ j ih => rw [mul_add, mul_one, ← add_assoc, realizedLaw_add_orderOf, ih]
+
+/-! ### Forward density of an irrational rotation -/
+
+/-- A positive multiple of `β` returns within `δ` of `2πℤ`, without landing on it. -/
+theorem exists_pos_return {β : ℝ} (hβ : Irrational (β / Real.pi)) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (n : ℕ) (m : ℤ), 0 < n ∧ 0 < |(n : ℝ) * β + m * (2 * Real.pi)| ∧
+      |(n : ℝ) * β + m * (2 * Real.pi)| < δ := by
+  set δ' := min δ Real.pi with hδ'
+  have hδ'pos : 0 < δ' := lt_min hδ Real.pi_pos
+  obtain ⟨k, m, hkm⟩ := dense_angles hβ (δ' / 2) (δ' / 2) (by positivity)
+  set v := (k : ℝ) * β + m * (2 * Real.pi) with hv
+  have hv0 : 0 < v := by
+    have := (abs_lt.mp hkm).1; linarith
+  have hv1 : v < δ' := by
+    have := (abs_lt.mp hkm).2; linarith
+  have hk : k ≠ 0 := by
+    rintro rfl
+    have hv' : v = m * (2 * Real.pi) := by rw [hv]; simp
+    rw [hv'] at hv0 hv1
+    have hpi := Real.pi_pos
+    have hm : (0 : ℝ) < m := by
+      by_contra h; push Not at h; nlinarith
+    have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast (Int.cast_pos.mp hm)
+    have : δ' ≤ Real.pi := min_le_right _ _
+    nlinarith
+  rcases lt_or_gt_of_ne hk with hneg | hpos
+  · refine ⟨(-k).toNat, -m, by omega, ?_, ?_⟩
+    · have : ((-k).toNat : ℝ) = -(k : ℝ) := by
+        rw [show (((-k).toNat : ℕ) : ℝ) = (((-k).toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg (by omega)]; push_cast; ring
+      rw [this]; push_cast
+      rw [show -(k : ℝ) * β + -(m : ℝ) * (2 * Real.pi) = -v by rw [hv]; ring, abs_neg]
+      exact abs_pos.mpr hv0.ne'
+    · have : ((-k).toNat : ℝ) = -(k : ℝ) := by
+        rw [show (((-k).toNat : ℕ) : ℝ) = (((-k).toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg (by omega)]; push_cast; ring
+      rw [this]; push_cast
+      rw [show -(k : ℝ) * β + -(m : ℝ) * (2 * Real.pi) = -v by rw [hv]; ring, abs_neg,
+        abs_of_pos hv0]
+      exact lt_of_lt_of_le hv1 (min_le_left _ _)
+  · refine ⟨k.toNat, m, by omega, ?_, ?_⟩
+    · have : (k.toNat : ℝ) = (k : ℝ) := by
+        rw [show ((k.toNat : ℕ) : ℝ) = ((k.toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg (by omega)]
+      rw [this, ← hv]; exact abs_pos.mpr hv0.ne'
+    · have : (k.toNat : ℝ) = (k : ℝ) := by
+        rw [show ((k.toNat : ℕ) : ℝ) = ((k.toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg (by omega)]
+      rw [this, ← hv, abs_of_pos hv0]
+      exact lt_of_lt_of_le hv1 (min_le_left _ _)
+
+/-- Stepping by a small positive quantity `v` from `0` reaches within `v` of any real
+`T ≥ 0`. -/
+theorem exists_nat_step {v T : ℝ} (hv : 0 < v) (hT : 0 ≤ T) :
+    ∃ ℓ : ℕ, |(ℓ : ℝ) * v - T| < v := by
+  refine ⟨⌊T / v⌋₊, ?_⟩
+  have h1 : (⌊T / v⌋₊ : ℝ) ≤ T / v := Nat.floor_le (div_nonneg hT hv.le)
+  have h2 : T / v < ⌊T / v⌋₊ + 1 := Nat.lt_floor_add_one _
+  have a : (⌊T / v⌋₊ : ℝ) * v ≤ T := by rwa [le_div_iff₀ hv] at h1
+  have b : T < ((⌊T / v⌋₊ : ℝ) + 1) * v := by rwa [div_lt_iff₀ hv] at h2
+  rw [abs_lt]; constructor <;> nlinarith
+
+/-- Stepping by `v > 0` reaches within `v` of any target modulo `2π`. -/
+theorem step_pos {v : ℝ} (hv : 0 < v) (t : ℝ) :
+    ∃ (ℓ : ℕ) (M : ℤ), |(ℓ : ℝ) * v + M * (2 * Real.pi) - t| < v := by
+  have hpi := Real.pi_pos
+  have hT : 0 ≤ t - ⌊t / (2 * Real.pi)⌋ * (2 * Real.pi) := by
+    have := Int.floor_le (t / (2 * Real.pi))
+    rw [le_div_iff₀ (by positivity)] at this; linarith
+  obtain ⟨ℓ, hℓ⟩ := exists_nat_step hv hT
+  refine ⟨ℓ, ⌊t / (2 * Real.pi)⌋, ?_⟩
+  have : (ℓ : ℝ) * v + (⌊t / (2 * Real.pi)⌋ : ℝ) * (2 * Real.pi) - t
+      = (ℓ : ℝ) * v - (t - ⌊t / (2 * Real.pi)⌋ * (2 * Real.pi)) := by ring
+  rw [this]; exact hℓ
+
+/-- **Forward density.** The nonnegative multiples of `β` come within any `δ` of any target
+modulo `2π`. -/
+theorem forward_dense {β : ℝ} (hβ : Irrational (β / Real.pi)) (t : ℝ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (j : ℕ) (m : ℤ), |(j : ℝ) * β + m * (2 * Real.pi) - t| < δ := by
+  obtain ⟨n, m₀, hn, hv0, hvδ⟩ := exists_pos_return hβ hδ
+  set v := (n : ℝ) * β + m₀ * (2 * Real.pi) with hv
+  rcases lt_or_gt_of_ne (abs_pos.mp hv0) with hneg | hpos
+  · obtain ⟨ℓ, M, hℓ⟩ := step_pos (neg_pos.mpr hneg) (-t)
+    refine ⟨ℓ * n, ℓ * m₀ - M, ?_⟩
+    rw [abs_of_neg hneg] at hvδ
+    have : (((ℓ * n : ℕ) : ℝ) * β + ((ℓ * m₀ - M : ℤ) : ℝ) * (2 * Real.pi) - t)
+        = -((ℓ : ℝ) * (-v) + M * (2 * Real.pi) - -t) := by
+      rw [hv]; push_cast; ring
+    rw [this, abs_neg]; linarith
+  · obtain ⟨ℓ, M, hℓ⟩ := step_pos hpos t
+    refine ⟨ℓ * n, ℓ * m₀ + M, ?_⟩
+    rw [abs_of_pos hpos] at hvδ
+    have : (((ℓ * n : ℕ) : ℝ) * β + ((ℓ * m₀ + M : ℤ) : ℝ) * (2 * Real.pi) - t)
+        = (ℓ : ℝ) * v + M * (2 * Real.pi) - t := by
+      rw [hv]; push_cast; ring
+    rw [this]; linarith
+
+/-! ### T1a: the horizon-uniform gap -/
+
+/-- Along the class `k₀ + P j`, the benchmark comes within `δ` of any value `cos`-target. -/
+theorem benchmark_near {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {P : ℕ} (hP : 0 < P) (k₀ : ℕ)
+    (t : ℝ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ j : ℕ, |Real.cos (2 * (((k₀ + P * j : ℕ) : ℝ) * θ)) - Real.cos t| < δ := by
+  have hβ : Irrational ((2 * P * θ) / Real.pi) := by
+    have h := hθ.natCast_mul (m := 2 * P) (by omega)
+    rw [show ((2 * P : ℕ) : ℝ) * (θ / Real.pi) = (2 * P * θ) / Real.pi by push_cast; ring] at h
+    exact h
+  obtain ⟨j, m, hjm⟩ := forward_dense hβ (t - 2 * (k₀ * θ)) hδ
+  refine ⟨j, ?_⟩
+  have hcos : Real.cos (2 * (((k₀ + P * j : ℕ) : ℝ) * θ))
+      = Real.cos ((j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) + 2 * (k₀ * θ)) := by
+    rw [show (j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) + 2 * (k₀ * θ)
+        = 2 * (((k₀ + P * j : ℕ) : ℝ) * θ) + m * (2 * Real.pi) by push_cast; ring,
+      Real.cos_add_int_mul_two_pi]
+  rw [hcos]
+  refine lt_of_le_of_lt (Real.abs_cos_sub_cos_le _ _) ?_
+  have : (j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) + 2 * (k₀ * θ) - t
+      = (j : ℝ) * (2 * P * θ) + m * (2 * Real.pi) - (t - 2 * (k₀ * θ)) := by ring
+  rw [this]; exact hjm
+
+/-- **T1a.** No finite step-local realization tracks an irrational gate within less than `1/2`
+at all horizons. -/
+theorem horizon_gap {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {η : ℝ} (hη : 0 < η) (k₀ : ℕ) :
+    ∃ k : ℕ, k₀ ≤ k ∧ 1 / 2 - η < |realizedLaw g μ ξ k - gateLaw θ k| := by
+  have hP : 0 < orderOf g := orderOf_pos g
+  set c := realizedLaw g μ ξ k₀
+  obtain ⟨j₁, h₁⟩ := benchmark_near hθ hP k₀ 0 hη
+  obtain ⟨j₂, h₂⟩ := benchmark_near hθ hP k₀ Real.pi hη
+  rw [Real.cos_zero] at h₁
+  rw [Real.cos_pi] at h₂
+  have e₁ := realizedLaw_add_mul_orderOf g μ ξ k₀ j₁
+  have e₂ := realizedLaw_add_mul_orderOf g μ ξ k₀ j₂
+  have b₁ := gateLaw_eq_half θ (k₀ + orderOf g * j₁)
+  have b₂ := gateLaw_eq_half θ (k₀ + orderOf g * j₂)
+  by_cases hc : c ≤ 1 / 2
+  · refine ⟨k₀ + orderOf g * j₁, by omega, ?_⟩
+    rw [e₁, b₁, abs_sub_comm]
+    have := (abs_lt.mp h₁).1
+    refine lt_of_lt_of_le ?_ (le_abs_self _)
+    linarith
+  · refine ⟨k₀ + orderOf g * j₂, by omega, ?_⟩
+    rw [e₂, b₂]
+    have := (abs_lt.mp h₂).2
+    refine lt_of_lt_of_le ?_ (le_abs_self _)
+    linarith
+
+/-! ### T1b: the coin -/
+
+/-- **T1b.** The fair coin attains error at most `1/2` at every horizon. -/
+theorem coin_le_half (θ : ℝ) (k : ℕ) :
+    |realizedLaw (1 : Equiv.Perm (Fin 1)) (fun _ => 1) (fun _ => 1 / 2) k - gateLaw θ k|
+      ≤ 1 / 2 := by
+  have h0 := gateLaw_nonneg θ k
+  have h1 := gateLaw_le_one θ k
+  simp only [realizedLaw, Finset.univ_unique, Finset.sum_singleton, one_mul]
+  rw [abs_le]; constructor <;> linarith
+
+/-! ### Cycles with a table response -/
+
+theorem finRotate_pow_zero (n k : ℕ) :
+    (((finRotate (n + 1)) ^ k) 0).val = k % (n + 1) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, finRotate_apply, Fin.val_add, ih]
+    simp [Nat.add_mod]
+
+/-- A cycle of length `n + 1`, started at `0`, with the response `f` on its states. -/
+theorem cycle_law (n : ℕ) (f : ℕ → ℝ) (k : ℕ) :
+    realizedLaw (finRotate (n + 1)) (fun i => if i = 0 then 1 else 0) (fun i => f i.val) k
+      = f (k % (n + 1)) := by
+  unfold realizedLaw
+  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  rw [finRotate_pow_zero]
+
+theorem delta_valid (n : ℕ) :
+    (∀ i : Fin (n + 1), 0 ≤ (if i = 0 then (1 : ℝ) else 0)) ∧
+      ∑ i : Fin (n + 1), (if i = 0 then (1 : ℝ) else 0) = 1 := by
+  refine ⟨fun i => by split_ifs <;> norm_num, ?_⟩
+  simp
+
+/-- The benchmark is periodic when `q θ` is an integer multiple of `π`. -/
+theorem gateLaw_periodic {θ : ℝ} {q : ℕ} {a : ℤ} (h : (q : ℝ) * θ = a * Real.pi) (k : ℕ) :
+    gateLaw θ (k % q) = gateLaw θ k := by
+  have key : ∀ r d : ℕ, gateLaw θ r = gateLaw θ (r + q * d) := by
+    intro r d
+    rw [gateLaw_eq_half, gateLaw_eq_half]
+    have : 2 * (((r + q * d : ℕ) : ℝ) * θ)
+        = 2 * ((r : ℝ) * θ) + (((d : ℤ) * a : ℤ) : ℝ) * (2 * Real.pi) := by
+      push_cast; linear_combination (2 * (d : ℝ)) * h
+    rw [this, Real.cos_add_int_mul_two_pi]
+  conv_rhs => rw [← Nat.mod_add_div k q]
+  exact key _ _
+
+/-! ### T1c, T1d -/
+
+/-- **T1c.** Rational angles are realized exactly by a cycle with a table response. -/
+theorem exact_of_not_irrational {θ : ℝ} (hθ : ¬ Irrational (θ / Real.pi)) :
+    ∃ (n : ℕ) (g : Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ), (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧
+      (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧ ∀ k, realizedLaw g μ ξ k = gateLaw θ k := by
+  unfold Irrational at hθ
+  push Not at hθ
+  obtain ⟨r, hr⟩ := hθ
+  obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero r.den_nz
+  have hq : ((n + 1 : ℕ) : ℝ) * θ = r.num * Real.pi := by
+    have hπ := Real.pi_ne_zero
+    have hθr : θ = (r : ℝ) * Real.pi := by rw [hr]; field_simp
+    have hn' : (n + 1 : ℕ) = r.den := hn.symm
+    rw [hθr, hn', Rat.cast_def]
+    have hd : (r.den : ℝ) ≠ 0 := by exact_mod_cast r.den_nz
+    field_simp
+  obtain ⟨hμ0, hμ1⟩ := delta_valid n
+  refine ⟨n + 1, finRotate (n + 1), fun i => if i = 0 then 1 else 0,
+    fun i => gateLaw θ i.val, hμ0, hμ1,
+    fun i => ⟨gateLaw_nonneg _ _, gateLaw_le_one _ _⟩, fun k => ?_⟩
+  rw [cycle_law, gateLaw_periodic hq]
+
+/-- **T1d.** `→` from `horizon_gap`; `←` from `exact_of_not_irrational`. -/
+theorem uniform_iff (θ : ℝ) :
+    (∃ (n : ℕ) (g : Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ) (ε : ℝ), ε < 1 / 2 ∧
+        ∀ k, |realizedLaw g μ ξ k - gateLaw θ k| ≤ ε) ↔ ¬ Irrational (θ / Real.pi) := by
+  constructor
+  · rintro ⟨n, g, μ, ξ, ε, hε, hk⟩ hθ
+    obtain ⟨k, -, hgap⟩ := horizon_gap g μ ξ hθ (η := 1 / 2 - ε) (by linarith) 0
+    have := hk k
+    linarith
+  · intro hθ
+    obtain ⟨n, g, μ, ξ, -, -, -, h⟩ := exact_of_not_irrational hθ
+    exact ⟨n, g, μ, ξ, 0, by norm_num, fun k => by rw [h k]; simp⟩
+
+/-! ### T2: the finite-horizon carrier law -/
+
+section Carrier
+
+open Complex Matrix Polynomial
+
+variable {C : Type*} [Fintype C] [DecidableEq C]
+
+/-- The complex matrix of the gate's step on responses: `(permMat g *ᵥ v) c = v (g c)`. -/
+def permMat (g : Equiv.Perm C) : Matrix C C ℂ := fun c d => if g c = d then 1 else 0
+
+theorem permMat_mulVec (g : Equiv.Perm C) (v : C → ℂ) (c : C) :
+    (permMat g *ᵥ v) c = v (g c) := by
+  simp [permMat, Matrix.mulVec, dotProduct]
+
+theorem permMat_pow_mulVec (g : Equiv.Perm C) (v : C → ℂ) (k : ℕ) (c : C) :
+    (permMat g ^ k *ᵥ v) c = v ((g ^ k) c) := by
+  induction k generalizing c with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', ← Matrix.mulVec_mulVec, permMat_mulVec, ih, pow_succ, Equiv.Perm.mul_apply]
+
+/-- The realized law as a complex bilinear expression in the gate's matrix. -/
+theorem realizedLaw_complex (g : Equiv.Perm C) (μ ξ : C → ℝ) (k : ℕ) :
+    ((realizedLaw g μ ξ k : ℝ) : ℂ)
+      = ∑ c, (μ c : ℂ) * (permMat g ^ k *ᵥ fun d => (ξ d : ℂ)) c := by
+  simp [realizedLaw, permMat_pow_mulVec]
+
+/-- **Cayley–Hamilton recurrence.** The realized law obeys the linear recurrence of the
+characteristic polynomial of the gate's matrix. -/
+theorem realizedLaw_recurrence (g : Equiv.Perm C) (μ ξ : C → ℝ) (k : ℕ) :
+    ∑ i ∈ Finset.range ((permMat g).charpoly.natDegree + 1),
+      (permMat g).charpoly.coeff i * ((realizedLaw g μ ξ (k + i) : ℝ) : ℂ) = 0 := by
+  have hCH := Matrix.aeval_self_charpoly (permMat g)
+  rw [Polynomial.aeval_eq_sum_range] at hCH
+  set w : C → ℂ := fun d => (ξ d : ℂ)
+  have h0 : ∑ c, (μ c : ℂ) * (((∑ i ∈ Finset.range ((permMat g).charpoly.natDegree + 1),
+      (permMat g).charpoly.coeff i • permMat g ^ i) * permMat g ^ k) *ᵥ w) c = 0 := by
+    rw [hCH]; simp
+  rw [← h0]
+  simp only [realizedLaw_complex, Matrix.sum_mul, Matrix.sum_mulVec, Finset.sum_apply,
+    Matrix.smul_mul, Matrix.smul_mulVec, Pi.smul_apply, smul_eq_mul, ← pow_add,
+    Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun i _ => ?_
+  rw [show k + i = i + k from add_comm k i]; ring
+
+/-- De Moivre on the real unit circle, as complex numbers. -/
+theorem circ_pow (x : ℝ) (k : ℕ) :
+    ((Real.cos x : ℂ) + Real.sin x * I) ^ k = Real.cos (k * x) + Real.sin (k * x) * I := by
+  rw [Complex.ofReal_cos, Complex.ofReal_sin, Complex.cos_add_sin_mul_I_pow,
+    Complex.ofReal_cos, Complex.ofReal_sin]
+  push_cast; ring_nf
+
+/-- The two benchmark nodes `z = e^{2iθ}` and `w = e^{-2iθ}`. -/
+noncomputable def zNode (θ : ℝ) : ℂ := (Real.cos (2 * θ) : ℂ) + Real.sin (2 * θ) * I
+noncomputable def wNode (θ : ℝ) : ℂ := (Real.cos (-(2 * θ)) : ℂ) + Real.sin (-(2 * θ)) * I
+
+theorem gateLaw_complex (θ : ℝ) (k : ℕ) :
+    ((gateLaw θ k : ℝ) : ℂ) = 1 / 2 + (zNode θ ^ k + wNode θ ^ k) / 4 := by
+  rw [zNode, wNode, circ_pow, circ_pow, gateLaw_eq_half]
+  rw [show (k : ℝ) * -(2 * θ) = -(2 * ((k : ℝ) * θ)) by ring,
+    show (k : ℝ) * (2 * θ) = 2 * ((k : ℝ) * θ) by ring, Real.cos_neg, Real.sin_neg]
+  push_cast; ring
+
+/-- An irrational angle has no nonzero multiple of `2θ` in `πℤ`. -/
+theorem sin_ne_zero_of_irrational {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {n : ℕ}
+    (hn : 0 < n) : Real.sin (n * (2 * θ)) ≠ 0 := by
+  intro h
+  obtain ⟨m, hm⟩ := Real.sin_eq_zero_iff.mp h
+  apply hθ
+  refine ⟨(m : ℚ) / (2 * n), ?_⟩
+  have hπ := Real.pi_ne_zero
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  push_cast
+  field_simp
+  linarith
+
+theorem zNode_sub_wNode_ne {θ : ℝ} (hθ : Irrational (θ / Real.pi)) : zNode θ - wNode θ ≠ 0 := by
+  have hs := sin_ne_zero_of_irrational hθ (n := 1) one_pos
+  rw [Nat.cast_one, one_mul] at hs
+  intro h
+  have := congrArg Complex.im h
+  simp only [zNode, wNode, Complex.sub_im, Complex.add_im, Complex.ofReal_im, Complex.mul_im,
+    Complex.ofReal_re, Complex.I_im, Complex.I_re, mul_zero, mul_one, zero_add,
+    Complex.zero_im, Real.sin_neg] at this
+  exact hs (by linarith)
+
+theorem zNode_sub_one_ne {θ : ℝ} (hθ : Irrational (θ / Real.pi)) : zNode θ - 1 ≠ 0 := by
+  have hs := sin_ne_zero_of_irrational hθ (n := 1) one_pos
+  rw [Nat.cast_one, one_mul] at hs
+  intro h
+  have := congrArg Complex.im h
+  simp only [zNode, Complex.sub_im, Complex.add_im, Complex.ofReal_im, Complex.mul_im,
+    Complex.ofReal_re, Complex.I_im, Complex.I_re, Complex.one_im, mul_zero, mul_one, zero_add,
+    Complex.zero_im] at this
+  exact hs (by linarith)
+
+/-- The recurrence applied to the benchmark: three exponential modes. -/
+theorem benchmark_recurrence (θ : ℝ) (p : Polynomial ℂ) (k : ℕ) :
+    ∑ i ∈ Finset.range (p.natDegree + 1), p.coeff i * ((gateLaw θ (k + i) : ℝ) : ℂ)
+      = p.eval 1 / 2 + zNode θ ^ k * p.eval (zNode θ) / 4
+        + wNode θ ^ k * p.eval (wNode θ) / 4 := by
+  simp only [Polynomial.eval_eq_sum_range, Finset.mul_sum, Finset.sum_div,
+    ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [gateLaw_complex, pow_add, pow_add, one_pow]; ring
+
+/-- The common core: an exact realization on `0..K` gives the three-mode identity at every
+`k` with `k + card C ≤ K`. -/
+theorem modes_of_exact (g : Equiv.Perm C) (μ ξ : C → ℝ) {θ : ℝ} {K : ℕ}
+    (h : ∀ k ≤ K, realizedLaw g μ ξ k = gateLaw θ k) {k : ℕ} (hk : k + Fintype.card C ≤ K) :
+    (permMat g).charpoly.eval 1 / 2 + zNode θ ^ k * (permMat g).charpoly.eval (zNode θ) / 4
+      + wNode θ ^ k * (permMat g).charpoly.eval (wNode θ) / 4 = 0 := by
+  rw [← benchmark_recurrence, ← realizedLaw_recurrence g μ ξ k]
+  have hdeg : (permMat g).charpoly.natDegree = Fintype.card C :=
+    Matrix.charpoly_natDegree_eq_dim _
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [Finset.mem_range, hdeg] at hi
+  rw [h (k + i) (by omega)]
+
+/-- A root of the characteristic polynomial of the gate's matrix is a root of unity of the
+gate's order. -/
+theorem pow_orderOf_eq_one_of_eval (g : Equiv.Perm C) {z : ℂ}
+    (hz : (permMat g).charpoly.eval z = 0) : z ^ orderOf g = 1 := by
+  rw [Matrix.eval_charpoly] at hz
+  obtain ⟨v, hv0, hv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hz
+  have hMv : permMat g *ᵥ v = z • v := by
+    rw [Matrix.sub_mulVec, sub_eq_zero] at hv
+    rw [← hv]; ext c; simp [Matrix.scalar_apply]
+  have hpow : ∀ n : ℕ, permMat g ^ n *ᵥ v = z ^ n • v := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [pow_succ', ← Matrix.mulVec_mulVec, ih, Matrix.mulVec_smul, hMv, smul_smul, pow_succ, mul_comm]
+  have hret : permMat g ^ orderOf g *ᵥ v = v := by
+    ext c; rw [permMat_pow_mulVec, pow_orderOf_eq_one]; rfl
+  rw [hpow] at hret
+  obtain ⟨c, hc⟩ : ∃ c, v c ≠ 0 := by
+    by_contra hall; push Not at hall; exact hv0 (funext hall)
+  have := congrFun hret c
+  simp only [Pi.smul_apply, smul_eq_mul] at this
+  have h2 : (z ^ orderOf g - 1) * v c = 0 := by rw [sub_mul, this]; ring
+  rcases mul_eq_zero.mp h2 with h3 | h3
+  · exact sub_eq_zero.mp h3
+  · exact absurd h3 hc
+
+/-- An irrational node is not a root of unity. -/
+theorem zNode_pow_ne_one {θ : ℝ} (hθ : Irrational (θ / Real.pi)) {n : ℕ} (hn : 0 < n) :
+    zNode θ ^ n ≠ 1 := by
+  intro h
+  rw [zNode, circ_pow] at h
+  have := congrArg Complex.im h
+  simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im,
+    Complex.I_re, Complex.one_im, mul_zero, mul_one, zero_add] at this
+  exact sin_ne_zero_of_irrational hθ hn (by linarith)
+
+/-- **T2-exact.** An exact finite step-local realization to horizon `K` of an irrational gate
+needs at least `K - 1` carrier states. -/
+theorem card_ge_of_exact_to_horizon {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    {θ : ℝ} (hθ : Irrational (θ / Real.pi)) (K : ℕ)
+    (h : ∀ k ≤ K, realizedLaw g μ ξ k = gateLaw θ k) : K ≤ Fintype.card C + 1 := by
+  classical
+  by_contra hlt
+  push Not at hlt
+  have E0 := modes_of_exact g μ ξ h (k := 0) (by omega)
+  have E1 := modes_of_exact g μ ξ h (k := 1) (by omega)
+  have E2 := modes_of_exact g μ ξ h (k := 2) (by omega)
+  set X := (permMat g).charpoly.eval 1
+  set Y := (permMat g).charpoly.eval (zNode θ)
+  set Z := (permMat g).charpoly.eval (wNode θ)
+  set z := zNode θ
+  set w := wNode θ
+  have hY : (z - w) * (z - 1) * Y = 0 := by
+    linear_combination (4 : ℂ) * ((E2 - E1) - w * (E1 - E0))
+  have hY0 : Y = 0 := by
+    rcases mul_eq_zero.mp hY with h1 | h1
+    · rcases mul_eq_zero.mp h1 with h2 | h2
+      · exact absurd h2 (zNode_sub_wNode_ne hθ)
+      · exact absurd h2 (zNode_sub_one_ne hθ)
+    · exact h1
+  exact zNode_pow_ne_one hθ (orderOf_pos g) (pow_orderOf_eq_one_of_eval g hY0)
+
+/-- The all-ones response is fixed by the gate, so `1` is a root of the characteristic
+polynomial on a nonempty carrier. -/
+theorem charpoly_eval_one [Nonempty C] (g : Equiv.Perm C) : (permMat g).charpoly.eval 1 = 0 := by
+  rw [Matrix.eval_charpoly]
+  refine Matrix.exists_mulVec_eq_zero_iff.mp ⟨fun _ => 1, ?_, ?_⟩
+  · intro h0
+    have := congrFun h0 (Classical.arbitrary C)
+    simp at this
+  · ext c; simp [Matrix.sub_mulVec, permMat_mulVec, Matrix.scalar_apply]
+
+/-- **T2-sharp.** The lower bound improves to `K`. -/
+theorem card_ge_of_exact_to_horizon' {C : Type*} [Fintype C] (g : Equiv.Perm C) (μ ξ : C → ℝ)
+    {θ : ℝ} (hθ : Irrational (θ / Real.pi)) (K : ℕ)
+    (h : ∀ k ≤ K, realizedLaw g μ ξ k = gateLaw θ k) : K ≤ Fintype.card C := by
+  classical
+  have hne : Nonempty C := by
+    by_contra hC
+    rw [not_nonempty_iff] at hC
+    have := h 0 (Nat.zero_le _)
+    simp [realizedLaw, gateLaw_eq] at this
+  by_contra hlt
+  push Not at hlt
+  have E0 := modes_of_exact g μ ξ h (k := 0) (by omega)
+  have E1 := modes_of_exact g μ ξ h (k := 1) (by omega)
+  have hX := charpoly_eval_one g
+  set X := (permMat g).charpoly.eval 1
+  set Y := (permMat g).charpoly.eval (zNode θ)
+  set Z := (permMat g).charpoly.eval (wNode θ)
+  set z := zNode θ
+  set w := wNode θ
+  have hY : (z - w) * Y = 0 := by
+    linear_combination (4 : ℂ) * (E1 - w * E0) + (2 * w - 2) * hX
+  have hY0 : Y = 0 := by
+    rcases mul_eq_zero.mp hY with h1 | h1
+    · exact absurd h1 (zNode_sub_wNode_ne hθ)
+    · exact h1
+  exact zNode_pow_ne_one hθ (orderOf_pos g) (pow_orderOf_eq_one_of_eval g hY0)
+
+theorem permMat_mul_transpose (g : Equiv.Perm C) : permMat g * (permMat g)ᵀ = 1 := by
+  ext c d
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, permMat, Matrix.one_apply, mul_ite,
+    mul_one, mul_zero]
+  rw [Finset.sum_eq_single (g c)]
+  · by_cases hcd : c = d
+    · subst hcd; simp
+    · simp [hcd, Ne.symm hcd]
+  · intro e _ he; simp [Ne.symm he]
+  · simp
+
+theorem zNode_mul_wNode (θ : ℝ) : zNode θ * wNode θ = 1 := by
+  apply Complex.ext <;>
+  simp only [zNode, wNode, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re,
+    Complex.I_im, Complex.one_re, Complex.one_im, Real.cos_neg, Real.sin_neg] <;>
+  nlinarith [Real.sin_sq_add_cos_sq (2 * θ)]
+
+/-- The reflection identity of the gate's characteristic polynomial on the unit circle:
+`χ(z) = (-z)^N det P · χ(w)` for `z w = 1`. -/
+theorem charpoly_reflect (g : Equiv.Perm C) {z w : ℂ} (hzw : z * w = 1) :
+    (permMat g).charpoly.eval z
+      = (-z) ^ Fintype.card C * (permMat g).det * (permMat g).charpoly.eval w := by
+  rw [Matrix.eval_charpoly, Matrix.eval_charpoly]
+  have key : Matrix.scalar C z - permMat g
+      = (-z) • (permMat g * (Matrix.scalar C w - (permMat g)ᵀ)) := by
+    rw [Matrix.mul_sub, permMat_mul_transpose, smul_sub]
+    ext c d
+    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply, Matrix.scalar_apply,
+      Matrix.diagonal_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_zero]
+    rw [Finset.sum_ite_eq']
+    simp only [Finset.mem_univ, if_true]
+    split_ifs with h
+    · subst h; linear_combination (permMat g c c) * hzw
+    · linear_combination (permMat g c d) * hzw
+  rw [key, Matrix.det_smul, Matrix.det_mul]
+  have ht : Matrix.scalar C w - (permMat g)ᵀ = (Matrix.scalar C w - permMat g)ᵀ := by
+    rw [Matrix.transpose_sub]
+    congr 1
+    ext c d
+    simp only [Matrix.transpose_apply, Matrix.scalar_apply, Matrix.diagonal_apply]
+    by_cases hcd : c = d
+    · subst hcd; simp
+    · simp [hcd, Ne.symm hcd]
+  rw [ht, Matrix.det_transpose]; ring
+
+theorem det_permMat_sq (g : Equiv.Perm C) : (permMat g).det ^ 2 = 1 := by
+  have := congrArg Matrix.det (permMat_mul_transpose g)
+  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at this
+  rw [sq]; exact this
+
+/-- **T2-exact+.** The lower bound improves to `K + 1`, which the cycle of `T2-table`
+attains. -/
+theorem card_ge_succ_of_exact_to_horizon {C : Type*} [Fintype C] (g : Equiv.Perm C)
+    (μ ξ : C → ℝ) {θ : ℝ} (hθ : Irrational (θ / Real.pi)) (K : ℕ)
+    (h : ∀ k ≤ K, realizedLaw g μ ξ k = gateLaw θ k) : K + 1 ≤ Fintype.card C := by
+  classical
+  have hne : Nonempty C := by
+    by_contra hC
+    rw [not_nonempty_iff] at hC
+    have := h 0 (Nat.zero_le _)
+    simp [realizedLaw, gateLaw_eq] at this
+  have hN : 0 < Fintype.card C := Fintype.card_pos
+  by_contra hlt
+  push Not at hlt
+  have E0 := modes_of_exact g μ ξ h (k := 0) (by omega)
+  have hX := charpoly_eval_one g
+  have hR := charpoly_reflect g (zNode_mul_wNode θ)
+  have hd := det_permMat_sq g
+  set X := (permMat g).charpoly.eval 1
+  set Y := (permMat g).charpoly.eval (zNode θ)
+  set Z := (permMat g).charpoly.eval (wNode θ)
+  set d := (permMat g).det
+  set z := zNode θ
+  set N := Fintype.card C
+  simp only [pow_zero, one_mul] at E0
+  have hYZ : Y + Z = 0 := by linear_combination (4 : ℂ) * E0 - 2 * hX
+  by_cases hZ : Z = 0
+  · have hY0 : Y = 0 := by rw [hR, hZ, mul_zero]
+    exact zNode_pow_ne_one hθ (orderOf_pos g) (pow_orderOf_eq_one_of_eval g hY0)
+  · have h1 : (-z) ^ N * d = -1 := by
+      apply mul_right_cancel₀ hZ
+      linear_combination hYZ - hR
+    have h2 : z ^ (2 * N) = 1 := by
+      have : ((-z) ^ N * d) ^ 2 = 1 := by rw [h1]; ring
+      rw [mul_pow, hd, mul_one, ← pow_mul, neg_pow] at this
+      rw [mul_comm 2 N]
+      have hm : ((-1 : ℂ) ^ (N * 2)) = 1 := by rw [mul_comm]; exact (even_two_mul N).neg_one_pow
+      rw [hm, one_mul] at this
+      exact this
+    exact zNode_pow_ne_one hθ (by omega) h2
+
+end Carrier
+
+/-! ### T2-table, T2a and the countercontrols T1e, T1f -/
+
+/-- **T2-table.** A `(K+1)`-cycle with a table response realizes any gate exactly to horizon
+`K`. -/
+theorem exact_to_horizon_table (θ : ℝ) (K : ℕ) :
+    ∃ (g : Equiv.Perm (Fin (K + 1))) (μ ξ : Fin (K + 1) → ℝ), (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧
+      (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧ ∀ k ≤ K, realizedLaw g μ ξ k = gateLaw θ k := by
+  obtain ⟨hμ0, hμ1⟩ := delta_valid K
+  refine ⟨finRotate (K + 1), fun i => if i = 0 then 1 else 0, fun i => gateLaw θ i.val, hμ0, hμ1,
+    fun i => ⟨gateLaw_nonneg _ _, gateLaw_le_one _ _⟩, fun k hk => ?_⟩
+  rw [cycle_law, Nat.mod_eq_of_lt (by omega)]
+
+/-- `cos²` is `1`-Lipschitz. -/
+theorem cos_sq_sub_le (a b : ℝ) : |Real.cos a ^ 2 - Real.cos b ^ 2| ≤ |a - b| := by
+  rw [Real.cos_sq a, Real.cos_sq b]
+  have h := Real.abs_cos_sub_cos_le (2 * a) (2 * b)
+  have e1 : 1 / 2 + Real.cos (2 * a) / 2 - (1 / 2 + Real.cos (2 * b) / 2)
+      = (Real.cos (2 * a) - Real.cos (2 * b)) / 2 := by ring
+  have e2 : 2 * a - 2 * b = 2 * (a - b) := by ring
+  have h2 : |2 * a - 2 * b| = 2 * |a - b| := by rw [e2, abs_mul, abs_two]
+  rw [e1, abs_div, abs_two]
+  linarith
+
+/-- `cos²` has period `π`. -/
+theorem cos_sq_add_int_mul_pi (y : ℝ) (j : ℤ) :
+    Real.cos (y + j * Real.pi) ^ 2 = Real.cos y ^ 2 := by
+  rw [Real.cos_sq, Real.cos_sq]
+  rw [show 2 * (y + j * Real.pi) = 2 * y + (j : ℝ) * (2 * Real.pi) by ring,
+    Real.cos_add_int_mul_two_pi]
+
+/-- **T2a.** A `q`-cycle tracks to horizon `K` within the rational-approximation error. -/
+theorem tracks_of_approx (θ : ℝ) (K q : ℕ) (hq : 0 < q) (p : ℤ) :
+    ∃ (g : Equiv.Perm (Fin q)) (μ ξ : Fin q → ℝ), (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧
+      (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧
+      ∀ k ≤ K, |realizedLaw g μ ξ k - gateLaw θ k| ≤ K * |θ - p * Real.pi / q| := by
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_lt hq
+  rw [zero_add]
+  set φ : ℝ := p * Real.pi / ((n + 1 : ℕ) : ℝ)
+  have hφ : ((n + 1 : ℕ) : ℝ) * φ = p * Real.pi := by
+    have : ((n + 1 : ℕ) : ℝ) ≠ 0 := by positivity
+    simp only [φ]; field_simp
+  obtain ⟨hμ0, hμ1⟩ := delta_valid n
+  refine ⟨finRotate (n + 1), fun i => if i = 0 then 1 else 0, fun i => gateLaw φ i.val, hμ0, hμ1,
+    fun i => ⟨gateLaw_nonneg _ _, gateLaw_le_one _ _⟩, fun k hk => ?_⟩
+  rw [cycle_law, gateLaw_periodic hφ, gateLaw_eq, gateLaw_eq]
+  calc |Real.cos (k * φ) ^ 2 - Real.cos (k * θ) ^ 2| ≤ |k * φ - k * θ| := cos_sq_sub_le _ _
+    _ = k * |θ - φ| := by
+        rw [← mul_sub, abs_mul, Nat.abs_cast, abs_sub_comm]
+    _ ≤ K * |θ - φ| := by
+        gcongr
+
+/-- **T1e (C4).** An unbounded step counter tracks every gate exactly. -/
+theorem counter_exact (θ : ℝ) :
+    ∀ k : ℕ, (fun n : ℤ => Real.cos (n * θ) ^ 2) (((Equiv.addRight (1 : ℤ)) ^ k) 0)
+      = gateLaw θ k := by
+  intro k
+  have : ((Equiv.addRight (1 : ℤ)) ^ k) 0 = k := by
+    induction k with
+    | zero => rfl
+    | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply, ih]; simp
+  simp only [this, gateLaw_eq, Int.cast_natCast]
+
+/-- **T1f (C5).** With a schedule, a finite carrier tracks within any `ε` at every horizon. -/
+theorem compiled_tracks (θ : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (n : ℕ) (g : Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ) (s : ℕ → ℕ),
+      (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧ (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧
+      ∀ k, |realizedLaw g μ ξ (s k) - gateLaw θ k| ≤ ε := by
+  set n : ℕ := ⌈Real.pi / ε⌉₊
+  set Q : ℝ := ((n + 1 : ℕ) : ℝ)
+  have hQ : 0 < Q := by positivity
+  have hπ := Real.pi_pos
+  have hQε : Real.pi / Q ≤ ε := by
+    rw [div_le_iff₀ hQ]
+    have h1 : Real.pi / ε ≤ n := Nat.le_ceil _
+    have h2 : (n : ℝ) ≤ Q := by simp only [Q]; push_cast; linarith
+    rw [div_le_iff₀ hε] at h1
+    nlinarith
+  let m : ℕ → ℤ := fun k => ⌊(k : ℝ) * θ / (Real.pi / Q)⌋
+  let r : ℕ → ℤ := fun k => m k % ((n + 1 : ℕ) : ℤ)
+  have hr0 : ∀ k, 0 ≤ r k := fun k => Int.emod_nonneg _ (by omega)
+  have hrl : ∀ k, r k < ((n + 1 : ℕ) : ℤ) := fun k => Int.emod_lt_of_pos _ (by omega)
+  obtain ⟨hμ0, hμ1⟩ := delta_valid n
+  refine ⟨n + 1, finRotate (n + 1), fun i => if i = 0 then 1 else 0,
+    fun i => Real.cos (i.val * (Real.pi / Q)) ^ 2, fun k => (r k).toNat, hμ0, hμ1,
+    fun i => ⟨by positivity, Real.cos_sq_le_one _⟩, fun k => ?_⟩
+  rw [cycle_law (f := fun i => Real.cos (i * (Real.pi / Q)) ^ 2),
+    Nat.mod_eq_of_lt (show (r k).toNat < n + 1 by have := hrl k; omega), gateLaw_eq]
+  have hcast : (((r k).toNat : ℕ) : ℝ) = (r k : ℝ) := by
+    rw [← Int.cast_natCast, Int.toNat_of_nonneg (hr0 k)]
+  rw [hcast]
+  have hdecomp : (r k : ℝ) * (Real.pi / Q)
+      = (m k : ℝ) * (Real.pi / Q) + (-(m k / ((n + 1 : ℕ) : ℤ)) : ℤ) * Real.pi := by
+    have := Int.emod_add_mul_ediv (m k) ((n + 1 : ℕ) : ℤ)
+    have e : (r k : ℝ) = (m k : ℝ) - ((n + 1 : ℕ) : ℤ) * (m k / ((n + 1 : ℕ) : ℤ) : ℤ) := by
+      rw [eq_sub_iff_add_eq]; exact_mod_cast this
+    rw [e]; simp only [Q]; push_cast; field_simp; ring
+  rw [hdecomp, cos_sq_add_int_mul_pi]
+  have hpos : 0 < Real.pi / Q := by positivity
+  have hfl1 : (m k : ℝ) ≤ (k : ℝ) * θ / (Real.pi / Q) := Int.floor_le _
+  have hfl2 : (k : ℝ) * θ / (Real.pi / Q) < m k + 1 := Int.lt_floor_add_one _
+  rw [le_div_iff₀ hpos] at hfl1
+  rw [div_lt_iff₀ hpos] at hfl2
+  calc |Real.cos (m k * (Real.pi / Q)) ^ 2 - Real.cos (k * θ) ^ 2|
+      ≤ |m k * (Real.pi / Q) - k * θ| := cos_sq_sub_le _ _
+    _ ≤ Real.pi / Q := by rw [abs_le]; constructor <;> nlinarith
+    _ ≤ ε := hQε
+
+/-- **C1.** T1c at `θ = π/2`: a rational angle is realized exactly. -/
+theorem control_C1 :
+    ∃ (n : ℕ) (g : Equiv.Perm (Fin n)) (μ ξ : Fin n → ℝ), (∀ i, 0 ≤ μ i) ∧ ∑ i, μ i = 1 ∧
+      (∀ i, 0 ≤ ξ i ∧ ξ i ≤ 1) ∧ ∀ k, realizedLaw g μ ξ k = gateLaw (Real.pi / 2) k := by
+  apply exact_of_not_irrational
+  rw [show Real.pi / 2 / Real.pi = ((1 / 2 : ℚ) : ℝ) by
+    push_cast; field_simp [Real.pi_ne_zero]]
+  exact fun h => h.ne_rat _ rfl
+
+#print axioms gateLaw_eq
+#print axioms horizon_gap
+#print axioms coin_le_half
+#print axioms exact_of_not_irrational
+#print axioms uniform_iff
+#print axioms card_ge_of_exact_to_horizon
+#print axioms card_ge_of_exact_to_horizon'
+#print axioms card_ge_succ_of_exact_to_horizon
+#print axioms exact_to_horizon_table
+#print axioms tracks_of_approx
+#print axioms counter_exact
+#print axioms compiled_tracks
+#print axioms control_C1
+
+end OIBridge.FinPrecHorizon
