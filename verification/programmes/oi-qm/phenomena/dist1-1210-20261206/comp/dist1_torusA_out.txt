@@ -1,0 +1,3 @@
+torus q=3 d=2 L=5 |E|=1 arm A: sufficient|4|4|True: 24 positions
+torus q=3 d=2 L=5 |E|=2 arm A: sufficient|6|6|True: 276 positions
+wrote dist1_torusA.json
