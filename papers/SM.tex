@@ -2001,6 +2001,283 @@ Hence
 The calibrated frequency \(\Omega=\sqrt d\,\omega_{\mathrm{lat}}/a\) has
 unit leading speed.}
 
+\hypertarget{the-born-exponent-and-its-physical-sourcing}{%
+\paragraph{4.1.1 The Born exponent and its physical
+sourcing}\label{the-born-exponent-and-its-physical-sourcing}}
+
+{[}Main §3.1{]} states and proves a conditional finite-grid rigidity
+theorem for the exponent of an observer-level readout. For a counting
+law \(\mu\) on the counting grid of size \(N\) (\(N\mu\) integral) and
+an exponent \(p>0\), its conditions are \emph{power readout} (the record
+weight of outcome \(x\) is \(|(A\psi)_x|^p\)), \emph{amplitude
+linearity} (a complex-linear map \(A:\mathbb C^n\to\mathbb C^m\) acts on
+the amplitude column \(\psi\)), \emph{phase-free encoding}
+(\(\psi=\mu^{1/p}\) componentwise), \emph{grid normalization}
+(\(\sum_x|(A\mu^{1/p})_x|^p=1\) for every \(\mu\) on the grid) and, for
+its exclusion reading, \emph{non-monomial action} (some map acting under
+amplitude linearity has two columns with overlapping supports). Under
+the first four with \(N\ge4\), every even exponent \(p\ge4\) forces
+pairwise disjoint column supports, and the forcing fails at \(N=2,3\);
+at \(p=2\) and \(p=1\) mixing maps satisfy grid normalization at every
+\(N\). With non-monomial action the theorem therefore excludes every
+even \(p\ge4\). It does not select \(p=2\), odd and non-integer
+exponents are not treated, and the five conditions are hypotheses of the
+theorem, not premises of the framework {[}Main §3.1{]}. The result is an
+exclusion, not a derivation of the Born rule.
+
+Whether the substratum and the observer interface supply the conditions
+is open for each of them: whether the record weights an observer
+registers are a power of the modulus of an amplitude (power readout);
+whether the interface carries a complex-linear map
+\(A:\mathbb C^n\to\mathbb C^m\) acting on the amplitude column \(\psi\)
+(amplitude linearity); whether a counting law enters as the nonnegative
+column \(\mu^{1/p}\) with no phase (phase-free encoding); whether
+normalization is required for every law on a counting grid with
+\(N\ge4\), the threshold below which the forcing fails (grid
+normalization); and whether some map the interface admits mixes outcomes
+(non-monomial action).
+
+Amplitude linearity concerns a complex-linear map
+\(A:\mathbb C^n\to\mathbb C^m\) acting on the amplitude column \(\psi\).
+The linearity used in this section is of a different object: the
+observer-level lattice lift of the Lemma above and of Theorem 1 is a
+real, nearest-neighbour operator on field values over lattice sites, and
+A5 is linearity of the substratum update over \(\mathbb Z/q\mathbb Z\),
+a named conditional assumption. Neither is amplitude linearity; no
+result here derives either of them from it or it from either of them,
+and the Lemma and Theorem 1 do not use it.
+
+\hypertarget{preparation-recording-and-readiness-in-the-wave-rule-model}{%
+\paragraph{4.1.2 Preparation, recording and readiness in the wave-rule
+model}\label{preparation-recording-and-readiness-in-the-wave-rule-model}}
+
+An observer needs a holder whose state is fixed before it interacts, and
+a dynamics that writes a record into it. This subsection states what the
+rule whose form this section fixes supplies. The update is that of item
+(xiii) of the posit ledger {[}Main §4.5{]}: each site carries a previous
+and a current value in a finite abelian group, and one step is
+\((p,c)\mapsto(c,F(c)-p)\). The selected rule takes \(F\) to be the sum
+over the \(2d\) axis neighbours, \(\alpha=1\), with alphabet
+\(\mathbb Z/q\mathbb Z\) on the torus \((\mathbb Z/L\mathbb Z)^d\);
+{[}Main §3.2{]} displays its instance \(q=2\). The statements below are
+theorems about that map; read as statements about the substratum they
+are conditional on items (viii), (x) and (xiii). A holder holds a
+\emph{record} of a quantity of a target at time \(t\) when some decoder
+of the holder's state at \(t\) returns that quantity for every
+admissible initial state. With every site outside a region \(R\) held at
+a fixed initial configuration, the \emph{fixed rest}, and \(R\)'s
+initial pairs unrestricted, \(R\) is \emph{prepared} at \(t\) when its
+pairs at \(t\) do not depend on its initial pairs, and its \emph{slice}
+is prepared when its current values do not.
+
+Three statements hold for finite carriers. (i) For a finite holder
+\(V\), a finite target \(A\) and a set \(P_V\) of admissible holder
+states, some bijection of \(V\times A\) records a quantity \(f\) of the
+target from \(P_V\times A\) if and only if
+\(\sum_c\lceil|P_V|\,m_c/|A|\rceil\le|V|\), where \(m_c\) is the number
+of target states with \(f=c\); the necessity holds for every fixed
+bijection at every time, while the sufficiency witness is an arbitrary
+bijection, not a local update. (ii) A reader starting in a fixed state
+can copy a nonempty holder without changing it if and only if
+\(|V|\le|W|\), and a reader whose initial state is unconstrained records
+no nonconstant function of a holder that the interaction leaves
+unchanged. (iii) For an additive update with the rest fixed, a region is
+prepared at \(t\) if and only if the region-to-region block of the
+\(t\)-step map vanishes, whatever the fixed rest. (Lean, research record
+\texttt{verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/}:
+\texttt{rec\_char}, \texttt{rec\_char\_necessary},
+\texttt{ready\_copy\_iff}, \texttt{unready\_reader\_no\_record},
+\texttt{lin\_prep}.)
+
+At the displayed instance \(q=2\) the rule prepares nothing. With every
+site other than \(i\) at zero, the pair of site \(i\) equals its initial
+pair at even \(t\) and the initial pair with its two slots exchanged at
+odd \(t\), in every dimension and on every torus. Hence no nonempty
+region's current slice is prepared from any fixed rest at any time, and
+a single free site \(\{i\}\), with every site outside \(\{i\}\) and the
+target fixed, holds no record of any nonconstant quantity of a disjoint
+target (Lean, research record
+\texttt{verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/}:
+\texttt{wave\_site\_return}, \texttt{wave\_noslice},
+\texttt{wave\_site\_free\_no\_record}). At that instance a ready site is
+not produced by the update from any ready rest.
+
+The obstruction belongs to the alphabet and the coupling, not to the
+second-order form. For additive \(F=A\) over a commutative ring, the
+state after \(t\) steps is given by the Chebyshev polynomials
+\(U_{-1}=0\), \(U_0=1\), \(U_{n+1}=AU_n-U_{n-1}\): \(R\)'s slice is
+prepared at \(t\ge1\) if and only if the \(R\times R\) blocks of
+\(U_t(A)\) and \(U_{t-1}(A)\) vanish, and \(R\) is prepared if and only
+if that of \(U_{t-2}(A)\) vanishes as well. For the selected rule, no
+slice is ever prepared for any even \(q\), in every dimension and on
+every torus. On the ring (\(d=1\)), some nonempty region's slice is
+prepared at some time if and only if \(L\) is even and \(q\) is odd;
+then \(qL/2\) steps translate the whole configuration by \(L/2\), so
+every region \(R\) with \(R\cap(R+L/2)=\emptyset\) is prepared at
+\(qL/2\), its initial pairs reappearing at \(R+L/2\) (Lean, research
+record
+\texttt{verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/}:
+\texttt{leap\_cheb}, \texttt{slice\_prep\_iff\_cheb},
+\texttt{region\_prep\_iff\_cheb}, \texttt{cheb\_add\_inv},
+\texttt{wave\_noslice\_even}, \texttt{ring\_slice\_iff},
+\texttt{ring\_half\_turn}, \texttt{ring\_region\_prep},
+\texttt{ring\_site\_prep}). In dimension \(d\ge2\) with \(L\ge3\), a
+site's slice is prepared at \(t=2\) if and only if \(q\mid 2d-1\), and
+then for \(L\ge4\) every site is prepared at \(t=3\); for \(L\ge5\) a
+site's slice is prepared at \(t=4\) if and only if
+\(q\mid 12d^2-12d+1\). For the other odd \(q\) with \(d\ge2\), whether
+any slice is prepared is open.
+
+Two statements hold for every reversible update. If a function of the
+state is constant after \(t\) steps of a surjection, it is constant at
+the start, so no local variable is prepared over all global initial
+configurations. If an injection prepares a region \(V\) from a fixed
+environment \(E\), the initial state of \(V\) is recoverable from \(E\)
+at that time, so \(|V|\le|E|\). Preparation from a fixed rest is
+therefore a transfer of the region's state into the environment: it
+moves readiness supplied by the environment's initial configuration and
+creates none. Outside the selected rule, a symmetric coupling with no
+self-coupling and every row sum \(1\) over a commutative ring of
+characteristic \(2\), which for a \(0/1\) coupling means every degree
+odd and which item (x) excludes since the cubic coordination \(2d\) is
+even, prepares every site at the times \(t\equiv3\pmod 6\); and a
+nonlinear nearest-neighbour rule with no on-site term,
+\(F_i(c)=c_{i-1}c_{i+1}\) over \(\mathbb Z/2\mathbb Z\) on a ring with
+\(L\ge5\), prepares a site's slice at \(t=2\) for \(6\) of the \(16\)
+values of the four environment slots it reads. These are mathematical
+counterexamples to the generality of the \(q=2\) obstruction, not
+results about the selected rule.
+
+Where preparation occurs, the selected rule also writes records. On the
+ring with \(L\) even and \(q\) odd, with \(j\) the site antipodal to the
+holder site \(i\): at \(qL/2\) a region holds the initial pairs of its
+half-turn image with every site free, a transfer that is a destructive
+measurement; for \(L\ge4\), at \(qL/2+1\) the holder \(\{i\}\) and the
+rest of the ring both determine the initial current value of \(j\), with
+one environment value fixed, a copy that leaves the value in the
+environment; at every time from \(qL/2-s\) to \(qL/2+s\) with \(s<L/2\),
+\(L-1\) consecutive times, the holder determines the full initial pair
+of \(j\), with every other site fixed; and for \(L\ge6\), with four
+values fixed, the holder records a neighbour's value at \(t=1\), holds a
+fixed pair at \(qL/2\) and records another site's value at \(qL/2+1\).
+On the torus with \(q\mid 2d-1\) and \(L\ge5\), with every site other
+than \(i\) and a neighbour fixed, the holder \(\{i\}\) and the rest both
+determine the neighbour's full initial pair at \(t=3\) (Lean, research
+record
+\texttt{verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/}:
+\texttt{ring\_half\_turn\_swap}, \texttt{ring\_copy\_cur},
+\texttt{ring\_copy\_cur\_only}, \texttt{ring\_window\_fwd},
+\texttt{ring\_window\_bwd}, \texttt{ring\_memory\_reuse},
+\texttt{torus\_copy\_three}). A copy needs a ready site: with holder,
+target and environment all free, no nonconstant quantity of the target
+is determined after \(t\) steps of a surjective update by both the
+holder and the rest (Lean, research record
+\texttt{verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/}:
+\texttt{no\_copy\_unready}). Every positive construction except the
+transfer at \(qL/2\) uses readiness supplied by environment sites fixed
+at time \(0\).
+
+\emph{Scope.} Every statement concerns unrestricted initial
+configurations of the free regions with a fixed environment; restricted
+and correlated ensembles are not treated. What is shown is that
+preparation and recording are dynamically possible from a supplied ready
+environment, with the resources stated; readiness produced without
+initially supplied resources is excluded by the two statements for every
+reversible update. The physical sourcing of preparation and of
+measurement, whether the substratum and the observer interface supply
+the fixed environments these constructions use, is not established. The
+statements with a Lean citation are compiled by the record's recipe,
+\texttt{lake\ env\ lean} on its module from
+\texttt{verification/lean-mathlib}, not built by CI, and every
+\texttt{\#print\ axioms} line lists no axiom beyond \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The other statements
+of this subsection, namely the two statements for every reversible
+update, the criteria in dimension \(d\ge2\) and the odd-degree and
+nonlinear examples, rest on paper proofs alone; the exact computation
+over one orbit period that would confirm each positive preparation
+statement has not been performed.
+
+\hypertarget{the-readiness-budget-for-finite-bijections}{%
+\paragraph{4.1.3 The readiness budget for finite
+bijections}\label{the-readiness-budget-for-finite-bijections}}
+
+The preparation results of §4.1.2 move readiness; this subsection prices
+it. For a law \(\mu\) on a finite configuration set \(\Omega\), its
+\emph{departure} from the uniform law is \(D(\mu)=\log|\Omega|-H(\mu)\);
+a bijection preserves the uniform law and the departure of the global
+law. A region \(R\) with alphabet \(Q\) per site is \emph{ready} at
+\(t\) when its configuration at \(t\) has a point-mass law.
+
+\textbf{Theorem (readiness budget).} \emph{Let \(\varphi\) be a
+bijection of \(Q^\iota\), for a finite site set \(\iota\), with coupling
+graph \(G\) {[}Main §3.3{]}, or the update of item (xiii) with any \(F\)
+on any site set, with \(Q\) the pair alphabet. For every region \(R\),
+time \(t\) and law \(p\) of the initial configuration on the backward
+cone \(B_t(R)\), the sites within graph distance \(t\) of \(R\), the
+departure of \(R\)'s law at \(t\) is at most the departure of \(p\).
+Hence, if \(R\) is ready at \(t\), the departure of \(p\) is at least
+\(|R|\log|Q|\). For a finite site set the bound is attained: for every
+configuration \(r\) of \(R\), the uniform law on the cone configurations
+that lead to \(r\) has departure exactly \(|R|\log|Q|\) and makes \(R\)
+ready at \(r\).} (Lean, research record
+\texttt{verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206/}:
+\texttt{cone\_budget}, \texttt{cone\_budget\_leap},
+\texttt{cone\_ready\_cost}, \texttt{cone\_budget\_tight}.)
+
+Three further statements hold for finite bijections. (i) Under a law
+invariant under \(\varphi\), a holder that is ready records no quantity
+that varies on the support of the law, at any time. (ii) For a readout
+that maps the uniform law to the uniform law, the change of its entropy
+between any two times is at most the departure of the initial law. (iii)
+\(N\) bits held at one time as copies beside the bits they copy, on a
+record region whose readout maps the uniform law to the uniform law,
+need a departure of at least \(N\log2\), so \(k\) retained copies of
+\(n\) bits need \(kn\log2\). (Lean, research record
+\texttt{verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206/}:
+\texttt{invariant\_ready\_no\_record}, \texttt{arrow\_budget},
+\texttt{retained\_copies\_cost}.)
+
+The converses fail. Departure in \(R\)'s backward cone, even at the
+bound \(|R|\log|Q|\), does not make \(R\) ready: under the selected rule
+with \(d=1\), \(L=6\) and \(q=2\), the law that fixes one neighbour's
+pair has departure \(\log4\) inside a site's cone, and that site is not
+ready at \(t=1\). Departure does not make some region ready under every
+bijection: a law with departure \(\log2\) carried only by the
+correlation of two sites leaves each site and the pair unready at every
+time under every bijection that preserves its support, while a
+controlled-not makes a site ready from the same law. Selection of
+configurations by an invariant set supplies ready regions, but by (i) no
+ready holder that records. Departure does not fix a one-sided arrow:
+under the update of item (xiii) with any \(F\), a law invariant under
+exchange of the previous and current slots gives the configurations at
+any times \(-t_1,\dots,-t_m\) the joint law of those at
+\(t_1,\dots,t_m\) with the slots exchanged, and such a law with
+departure \(5\log2\) exists under the selected rule. (Lean, research
+record
+\texttt{verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206/}:
+\texttt{x3\_departure}, \texttt{x3\_in\_cone}, \texttt{x3\_not\_ready},
+\texttt{relEnt\_condUnif}, \texttt{corr\_no\_ready\_evolve},
+\texttt{x8\_cnot\_ready}, \texttt{selection\_is\_invariant\_law},
+\texttt{leap\_loschmidt}, \texttt{x6\_law}.) These are compiled by the
+record's recipe, \texttt{lake\ env\ lean} on its module from
+\texttt{verification/lean-mathlib}, not built by CI, and every
+\texttt{\#print\ axioms} line lists no axiom beyond \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The statements are for finite carriers and finite backward cones; read
+as statements about the substratum they are conditional on items (viii)
+and (xiii), and the instances that use the selected rule also on item
+(x). They bound how much departure readiness, retained records and a
+visible entropy change consume and where it must lie; they do not say
+where it comes from. Departure necessary for readiness and for a visible
+entropy change, and sufficient neither for readiness nor for a one-sided
+arrow, agrees with {[}Substratum §2, §5.4{]}, where the direction of
+coarse-grained entropy increase rests on a low-entropy or product
+boundary condition, and with the observer-selection theorem of {[}Main
+§4.6{]}, which selects regions and fixes no direction. Whether a past
+hypothesis supplies the departure, or on an infinite carrier an incoming
+low-entropy stream, is not decided by these results.
+
 \hypertarget{factorization-into-dirac-operators}{%
 \subsubsection{4.2 Factorization into Dirac
 operators}\label{factorization-into-dirac-operators}}
@@ -4886,8 +5163,8 @@ conjunction of the amplitude closure with this bridge; any successor run
 order accordingly carries plaquette \(\langle P \rangle\) and
 chiral-condensate measurements as first-class observables, so that a
 wrong-ensemble failure is empirically separable from a wrong-amplitude
-failure. The 2026-07-14 reconnaissance halt makes this concrete: the
-\(\beta=0\) induced-measure ensembles proved near-identity-leaning
+failure. A reconnaissance run makes this concrete: the \(\beta=0\)
+induced-measure ensembles proved near-identity-leaning
 (\(\langle P \rangle \approx 0.62\)--\(0.65\), ordering as \(m\) falls)
 but chirally symmetric (anti-GMOR trend, cutoff-null vector channel) ---
 empirical support for the concentration half of this bridge and an
@@ -5493,28 +5770,31 @@ representations. The bandwidth-squared normalization (\(1/d^2\))
 reflects this PT scaling: amplitudes scale as \(\sqrt{C_2}/d\),
 eigenvalue shifts as the square of the amplitude.
 
-A first-principles derivation of the specific \(1/d\) amplitude scaling
-(vs.~alternatives like \(1/(2d)\)) from the cubic-lattice Yukawa
-structure remains an open task. It is important to be precise about what
-is forced and what is open here, because the distinction bears directly
-on whether the cluster of predictions sharing this normalization
-(Wolfenstein \(A\), the Koide angle \(\theta_0\), \(\sin^2\theta_{13}\),
-and \(m_u/m_d\)) is structurally derived or empirically fitted. Three
-things are forced and one is open. \emph{Forced:} (a) that the relevant
-invariant is the quadratic Casimir \(C_2(T_1) = 2\) --- this is
-representation theory of the cubic group on its vector representation,
-not a choice; (b) that the eigenvalue shift scales as the square of the
-amplitude --- this is the standard order-counting of second-order
-perturbation theory, not a choice; (c) that the bandwidth normalization
-is a power of \(d\) --- this is dimensional, fixed by the lattice
-geometry. \emph{Open:} whether the amplitude normalization is \(1/d\)
-(giving \(C_2/d^2 = 2/9\)) or an alternative such as \(1/(2d)\) (giving
-\(C_2/(4d^2) = 1/18\)). The open element is therefore a single discrete
-choice among a short enumerable list of geometrically admissible
-normalizations, not a continuous fit parameter. The framework commits to
-\(1/d\) on the structural ground that the amplitude is the Casimir
-scaled by the single-axis bandwidth \(d\) (not \(2d\)), and this
-commitment is falsifiable: the \(1/(2d)\) alternative predicts
+The specific \(1/d\) amplitude scaling (vs.~alternatives like
+\(1/(2d)\)) is fixed from the cubic-lattice Yukawa structure by the
+computation below, conditional on the substrate criterion of the
+following subsection. It is important to be precise about what is
+forced, what is fixed by computation and what remains open (a possible
+loop-level cubic-breaking contribution, below) here, because the
+distinction bears directly on whether the cluster of predictions sharing
+this normalization (Wolfenstein \(A\), the Koide angle \(\theta_0\),
+\(\sin^2\theta_{13}\), and \(m_u/m_d\)) is structurally derived or
+empirically fitted. Three things are forced, and one is fixed by
+computation. \emph{Forced:} (a) that the relevant invariant is the
+quadratic Casimir \(C_2(T_1) = 2\) --- this is representation theory of
+the cubic group on its vector representation, not a choice; (b) that the
+eigenvalue shift scales as the square of the amplitude --- this is the
+standard order-counting of second-order perturbation theory, not a
+choice; (c) that the bandwidth normalization is a power of \(d\) ---
+this is dimensional, fixed by the lattice geometry. \emph{Fixed by
+computation:} whether the amplitude normalization is \(1/d\) (giving
+\(C_2/d^2 = 2/9\)) or an alternative such as \(1/(2d)\) (giving
+\(C_2/(4d^2) = 1/18\)). That element is a single discrete choice among a
+short enumerable list of geometrically admissible normalizations, not a
+continuous fit parameter. The framework commits to \(1/d\) on the
+structural ground that the amplitude is the Casimir scaled by the
+single-axis bandwidth \(d\) (not \(2d\)), and this commitment is
+falsifiable: the \(1/(2d)\) alternative predicts
 \(\theta_0 = 1/18 = 0.0556\), which misses the observed \(0.2222\) by a
 factor of four and is excluded by data. The empirical match at
 \(0.001\%\) does not \emph{select} the normalization from a fit; it
@@ -5540,7 +5820,7 @@ no factor of two available from the axis decomposition. The overall
 coefficient relating this per-axis weight to the full
 perturbation-theory amplitude --- the \(m \to 0\) limit of
 \(\mathcal{N}\) below and its prefactor, which the symmetry argument
-does not fix --- has now been computed (driver
+does not fix --- is computed (driver
 \texttt{oi\_lattice\_code/fermion/n\_ratio\_pt.py}, anchored end-to-end:
 the \(8\times 8\) corner operator is derived numerically from the
 position-space staggered operator rather than assumed, the derived
@@ -5565,14 +5845,14 @@ construction (it transforms under substratum state-relabeling and is not
 fixed by any substrate-only computation), so closure sharpens the
 magnitude rather than promoting the cluster as a whole.
 
-\emph{Specification of the resolving computation.} So that the open task
-is precise rather than gestured, the calculation that would settle
-\(1/d\) vs \(1/(2d)\) is the following, statable as a self-contained
-lattice perturbation-theory problem independent of the rest of the
-framework. Take the staggered fermion action on the \(d=3\) simple-cubic
-lattice with the OI taste structure (the \(T_1\) vector representation
-on the three Cartesian link directions), and introduce the
-flavor-breaking perturbation as the second-order taste-mixing vertex
+\emph{Specification of the resolving computation.} So that the
+computation is precise rather than gestured, the calculation that
+settles \(1/d\) vs \(1/(2d)\) is the following, statable as a
+self-contained lattice perturbation-theory problem independent of the
+rest of the framework. Take the staggered fermion action on the \(d=3\)
+simple-cubic lattice with the OI taste structure (the \(T_1\) vector
+representation on the three Cartesian link directions), and introduce
+the flavor-breaking perturbation as the second-order taste-mixing vertex
 induced by the cubic-group-symmetric Yukawa coupling. The quantity to
 compute is the ratio of the off-diagonal second-order self-energy on the
 \(T_1\) representation to the perturbation amplitude squared:
@@ -5601,8 +5881,8 @@ machinery already validated in §6.1. The framework predicts
 confirms it --- promoting the \emph{magnitude} normalization
 \(C_2/d^2 = 2/9\) from argued to derived --- or refutes it (falsifying
 the \(1/d\) normalization and with it the \(\theta_0 = 2/9\) magnitude).
-This computation has now been run to closure (same driver as above):
-under the construction the specification's own refinement selects,
+This computation has been run to closure (same driver as above): under
+the construction the specification's own refinement selects,
 \(\mathcal{N} = w^2 = 1/d^2 = 1/9\) exactly at \(m \to 0\), with the
 finite-mass plateau approaching from below as the sum-rule identity
 requires (\(w^2 = 0.10906\) at \(m = 0.1\), \(0.11056\) at \(m = 0.05\))
@@ -9083,4 +9363,4 @@ Compact Family Cycle,'' arXiv:2605.10245 (2026).
 \textbf{07}, 104 (2017); arXiv:1705.01853.
 
 \end{document}
-% source-sha256: 743682bb101605722c0cb6a2f3a8b3c3a573803343e9d8e7eac8f354d8caecc7
+% source-sha256: f448e96ca1c419203d85dc6cd1e2423ef9b3c2ac9278eca1925462344f537f61
