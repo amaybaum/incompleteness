@@ -7,7 +7,7 @@
   - it leaves every theorem reviewed at `96304937` unchanged.
 - `PLAN.md`, blob `92af655371577e4bbe839c0dcd86685952bc8474`, unchanged since the accepted plan `255a8336`.
 
-The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS. The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS. The nits are applied here.
+The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. The statements registered in §10 are not yet proved or reviewed.
 
 This record authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript, ledger or status surface. Landing is a separate owner decision (§A.46 item 8).
 
@@ -29,7 +29,7 @@ It does not decide (a), which stays open with its status unchanged.
 
 ## 1. How every result is stated
 
-Every result is a conditional mathematical theorem within the finite model of PLAN §3: "H0 ∧ H1 ∧ H2 ∧ H3 ⇒ …".
+Every result is a conditional mathematical theorem within the finite model of PLAN §3: "H0 ∧ H1 ∧ H2 ∧ H3 ⇒ …", except T3(i), whose hypotheses are stated in §2.
 - H0 (power readout), H1 (a linear map acts) and H2 (phase-free encoding) fix the form of the admissibility hypothesis `h`.
 - H3 (normalization on the counting inputs) is `h` itself.
 - The exclusion reading also carries P6.
@@ -152,7 +152,7 @@ The check is a search, not a survey. If the result is found in the literature, i
 ## 5. Open items
 
 - **T2(iii): OPEN.** Is the forcing threshold `2r` for every `r`, or bounded independently of `r`? No answer is conjectured. As data only, with no inference: the threshold is 4 at `p = 4` and at `p = 6`.
-- **T3(ii), arbitrary points: OPEN.** Whether every set of fewer than `2r + 1` admissible points forces, or which sets do, is not decided.
+- **T3(ii), arbitrary points: OPEN.** Whether every set of fewer than `2r + 1` admissible points forces, or which sets do, is not decided. The case `r = 3` with five points is registered in §10.
   - At `r = 3` the `N = 4` grid's five points force (`fewer_points_force_r3`). The proof uses that grid's structure, including `x = 1`, so it says nothing about five arbitrary points.
   - At `r = 2` the four points of the `N = 3` grid do not force (`not_forced_p4_N3`). Whether some other four points force is not decided.
 - **Odd and non-integer `p`:** open and not targeted. T1's method does not extend to them.
@@ -203,7 +203,7 @@ The owner conditions are #1059 comment 7453643987. Each is met as follows:
 ## 8. Remaining obligations
 
 - No manuscript, ledger or status surface is changed. Any bearing on `papers/Main.md` goes to the coordinator for §A.25 handling.
-- A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS. The nits are applied here. Re-review of their application is limited to its nits N1–N5 and the H1-row wording; the `.lean` blob is unchanged.
+- A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS. The nits are applied here. Re-review of their application is limited to its nits N1–N5 and the H1-row wording; the `.lean` blob is unchanged. The application was confirmed at `be288f08` (CONFIRMED WITH NITS).
 - Remediation plan for each open item (§A.46 item 4), all under #1059:
   - **T2(iii).** Evidence level: two exponents decided. Missing: a statement for all `r`. Would resolve it: a kernel theorem either way.
   - **T3(ii) for arbitrary points.** Evidence level: one forcing grid (r = 3) and one non-forcing grid (r = 2). Missing: a characterization of the forcing point sets. Would resolve it: a kernel theorem, or a witness for a specified set.
@@ -216,6 +216,7 @@ The owner conditions are #1059 comment 7453643987. Each is met as follows:
 
 | Reference | Used by | Classification |
 |-|-|-|
+| PR #1797, comments 7454275117 and 7454275418; #1059 comment 7454277101 | review record, PR link | provenance |
 | `9630493739d6d1b0ba92c69d0ddd48892fada28c` (branch) | review provenance | provenance; the reviewed theorems are unchanged in this commit's module |
 | `255a8336` (branch) | plan provenance | provenance; PLAN.md blob unchanged |
 | #914 comments 7453478218, 7453648060, 7447093116; #1059 comment 7453643987 | authorization, conditions | provenance; quoted in PLAN.md |
@@ -225,3 +226,88 @@ The owner conditions are #1059 comment 7453643987. Each is met as follows:
 | Aaronson quant-ph/0401062; Banach; Lamperti; Li–So; arXiv:2407.19276; Lyubich–Vaserstein 1993; Reznick | §4, S6 | external literature, independently checkable |
 
 No off-`main` content supports any theorem. Every theorem is re-established by checking `BornExpThreshold.lean` at this commit.
+
+***
+
+## 10. Registered statements (not yet proved)
+
+These statements are fixed before any proof is attempted. A label is issued only by the decision rule below, over green controls (K-mono, K-face, K-axioms), and the module's existing theorems are not changed. Every statement carries H0 and H1, and its own normalization hypothesis `h`. The points in A1 may be signed.
+
+**Guidance computation.** The forms below were chosen with a numerical computation. It is guidance only, not evidence for any label, and it is not committed. The computation:
+- treats the readout coefficients as a conic linear program over the cone generated by `q^r`, for positive semidefinite real quadratics `q`;
+- maximizes the `x²` coefficient subject to the root constraints;
+- uses floating point with column generation, with the dual bound checked on a fine grid.
+
+It is not an exact computation.
+
+Its controls reproduce every kernel cell at `r = 2` and `r = 3`: `N = 3` positive, `N ≥ 4` zero.
+
+### A. Arbitrary points at p = 6 (first priority)
+
+**A1. Five arbitrary points (FORCED form).**
+```lean
+theorem disjoint_of_admissible_five_points_p6 {m : ℕ} (a b : Fin m → ℂ)
+    (pt : Fin 5 → ℝ × ℝ)
+    (hon : ∀ j, (pt j).1 ^ (2 * 3) + (pt j).2 ^ (2 * 3) = 1)
+    (hnp : ∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2)
+    (h : ∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0
+```
+Six or more points follow at once by restriction to five of them, and are not registered separately.
+
+**A1-alt. The alternative form (WITNESS), if A1 fails.**
+```lean
+theorem exists_nonforcing_five_points_p6 :
+    ∃ pt : Fin 5 → ℝ × ℝ,
+      (∀ j, (pt j).1 ^ (2 * 3) + (pt j).2 ^ (2 * 3) = 1) ∧
+      (∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2) ∧
+      ∃ (m : ℕ) (a b : Fin m → ℂ), (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧
+        ∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1
+```
+
+**Why A1 is registered.**
+- *Computation.* 2000 random five-point configurations were tested, a third containing the points at `x = 0` and `∞`, a third with `∞` only and a third with neither. In every one, the single inequality `9 p₃² ≤ 16 p₂ p₄` with `p₂, p₄ ≥ 0` (the lemma `faceP3_cs` of the module) already excludes every nonzero admissible `P`. A further 300 configurations were tested in the conic program, and all gave maximum zero.
+- *Proof route.* This is the intended route, not a result:
+  - The face sextic `P` (as a binary form) vanishes at five distinct real projective points, so all six of its roots are real.
+  - Newton's inequality at the middle coefficient of a real-rooted sextic is `9 p₃² ≥ 16 p₂ p₄`. It is obtained as the discriminant of `∂_s² ∂_t² G`, and the real roots are carried through the derivatives by Rolle's theorem.
+  - It is the reverse of `faceP3_cs`, so equality is forced.
+  - The equality case is then to be excluded, or shown to give `p₂ = 0` or `p₄ = 0`.
+- The interior-of-cone route does not apply, since `1 + x^6` lies on the boundary of the cone of sums of 6th powers. The Newton route does not use it.
+- The equality case of Newton's inequality, with a root at infinity, is the step not yet checked.
+
+**A2. Four points (data, no new statement).** A1 would not extend to four arbitrary points. The four points of the `N = 3` grid are a WITNESS configuration (`exists_nondisjoint_admissible_N3 3`). Which four-point sets force is not registered.
+
+**Decision rule for A.**
+- A1 proved: A1 is FORCED-UNIVERSAL. Then at `r = 3`:
+  - every set of five pairwise non-proportional points forces;
+  - some four-point set does not force (the `N = 3` grid);
+  - the reported statement is: "at p = 6 the arbitrary-points threshold is 5", the least `n` such that every `n`-point set forces.
+- A1-alt proved: A1 is REFUTED, and the configuration is reported.
+- Neither proved: A1 is OPEN.
+
+### B. The cells at r = 4, p = 8 (second priority)
+
+For `N ∈ {4, 5, 6, 7}`, in the form of T2(ii):
+```lean
+theorem disjoint_of_admissible_face_p8_N4 {m : ℕ} (a b : Fin m → ℂ)
+    (h : ∀ k : ℕ, k ≤ 4 →
+      ∑ i, ‖((encW 4 4 k : ℝ) : ℂ) * a i + ((encW 4 4 (4 - k) : ℝ) : ℂ) * b i‖ ^ (2 * 4) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0
+```
+`…_p8_N5`, `…_p8_N6` and `…_p8_N7` are the same, with `N = 5, 6, 7` in place of 4.
+
+**Alternative form, per cell.** The WITNESS existence statement in the form of `exists_nondisjoint_admissible_N3`, at `r = 4`:
+`∃ m, ∃ a b : Fin m → ℂ, (∃ i, a i ≠ 0 ∧ b i ≠ 0) ∧ h`.
+
+**Computation.** The conic program gives maximum zero for each of `N = 4, 5, 6, 7`, with dual bounds that hold on the check grid, so the FORCED form is registered for each.
+- Reverse Newton does not hold row by row at `r = 4`: for `q = 1 + x²` the middle coefficient of `q⁴` is nonzero while its neighbours vanish. So the A1 route does not carry over.
+- No proof route is fixed.
+
+**Decision rule for B.** Cells 1–3 at `r = 4` are WITNESS by T2(i) and the containment rule. Each cell `N = 4..7` is labelled FORCED, WITNESS or OPEN by the PLAN §7 labels. The verdict is generated as in PLAN §7, reporting the least FORCED cell:
+- "p = 8: NOT-SHARP at N₀" if some cell `N₀ ≤ 7` is FORCED;
+- SHARP if every cell `N ≤ 7` is WITNESS;
+- otherwise OPEN.
+
+No statement about growth in `r` is made, whatever the outcome.
+
+**Stops.** S1–S7 of PLAN §9 apply. S4's bound is per statement. If A1 is not closed within that bound, A1 is reported OPEN, with the remaining step named.
