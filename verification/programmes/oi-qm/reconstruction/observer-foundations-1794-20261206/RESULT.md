@@ -2117,7 +2117,8 @@ destructive measurement and is counted as one.
   names the initial slot values its proof uses, with any specific values they must take; these are
   the supplied environmental resources, and every other site may then be free. A set is called
   *minimal* when the exact computation on the stated instances (14.9) shows that freeing any one of
-  its values breaks the rung; minimality is shown by that computation only, not proved. A set not
+  its values breaks the stated construction at its stated times (or, where that is the claim, the
+  full-pair measurement); minimality is shown by that computation only, not proved. A set not
   called minimal is only shown to be enough.
 - *Holder state.* For the linear rules the holder's pairs at `t` are `B_t v + M_t a + const`
   (`lin_region`, proved).
@@ -2182,9 +2183,12 @@ on both slots and `M^{−1} = J M J` with `J(p, c) = (c, p)`. By R3-2, `M^{t_0 +
   - *Resources at `t_0 + 1`*, every other site free, confirmed by exact computation on the
     instances:
     - (L2) of the full pair: the current values `c_{j−1}` and `c_{j+1}`. Minimal.
-    - (L3), for `L ≥ 6`: in addition `c_{j+2}` and `p_{j+1}` (or the mirror pair `c_{j−2}`,
-      `p_{j−1}`). Enough, not minimal: `c_{j+2}` may be free, since site `i + 2` holds
-      `(Mx)(j + 2) = (c_{j+2}, …)`; `c_{j±1}` with `p_{j+1}` (or with `p_{j−1}`) is minimal.
+    - (L3), the copy of `c_j`: `p_{j+1}` alone (or `p_{j−1}` alone). Minimal, at `L = 4` as
+      well. The holder measures `c_j` from its first slot with nothing fixed, and site `i + 1`
+      holds `(c_{j+1}, c_j + c_{j+2} − p_{j+1})`, with `c_{j+2}` read from site `i + 2`, which
+      holds `(Mx)(j + 2) = (c_{j+2}, …)`.
+    - The full-pair measurement together with that copy: `c_{j−1}`, `c_{j+1}` and `p_{j+1}` (or
+      `p_{j−1}`). Minimal for that combination.
     - Decoding uses the initial values at `j ± 1` and `j ± 2`, which the translation carries to
       `i ± 1` and `i ± 2`.
 - **(L4), a window of `L − 1` times.** Same `H` and `T`. For `|s| < L/2` the holder measures `T`'s
@@ -2199,17 +2203,19 @@ on both slots and `M^{−1} = J M J` with `J(p, c) = (c, p)`. By R3-2, `M^{t_0 +
     measurement at some time of it.
   - The window grows with `L`. Whether this bears on Q2 is for Q2, which is not authorized; no Q2
     conclusion is drawn.
-- **(L5), memory reuse.** Let `L ≥ 6`, holder `{i}` starting ready, `T_1 = {i + 1}` and
-  `T_2 = {j + 1}` with `j = i + L/2`. Every other site is fixed, among them `i − 1`, `j` and `j − 1`.
+- **(L5), memory reuse.** Let `L ≥ 6`, holder `{i}` with `p_i` fixed and `c_i` free,
+  `T_1 = {i + 1}` and `T_2 = {j + 1}` with `j = i + L/2`. Every other site is fixed, among them
+  `i − 1`, `j` and `j − 1`.
   - At `t = 1` the holder's pair is `(c_i, c_{i−1} + c_{i+1} − p_i)`, so it measures `c_{T_1}`.
   - At `t_0` it holds `j`'s fixed initial pair, so it is prepared again.
   - At `t_0 + 1` it holds `(c_j, c_{j−1} + c_{j+1} − p_j)`, so it measures `c_{T_2}`.
   - The holder is reset and reused by the same update.
   - *Resources:* `x_i`, `c_{i−1}`, `x_j` and `c_{j−1}`; every other site may be free. Confirmed by
     exact computation on the instances. Enough, not minimal: the holder's current value `c_i` may
-    be free, and `p_i`, `c_{i−1}`, `x_j`, `c_{j−1}` is minimal. The first readiness is the holder's
-    own initial value, the second is `j`'s initial pair, carried to the holder by the half-turn.
-    Each is supplied at time 0, and the reset consumes `j`'s.
+    be free, so the holder starts only partly ready, and `p_i`, `c_{i−1}`, `x_j`, `c_{j−1}` is
+    minimal. The first readiness is the holder's own `p_i`, the second is `j`'s initial pair,
+    carried to the holder by the half-turn. Each is supplied at time 0, and the reset consumes
+    `j`'s.
   - More generally: if `T` is disjoint from `R ∪ R′`, with `R′ = R + L/2` fixed, then for
     `0 ≤ s < dist(R, R′)` the region `R` at `t_0 + s` measures exactly what the ready region `R′`
     measures at `s`. Beyond that bound it is OPEN.
@@ -2302,7 +2308,7 @@ or three sites with a fixed environment.
   - the rung claims of 14.8 at small sizes (record and copy dimensions, the (L4) window at
     `L = 6, 8, 10`, the (L5) construction, and the AND record at `L = 7`);
   - the resource sets of 14.8, with every other site free, and their minimality: Case A at
-    `q ∈ {3, 5, 7}`, `L ∈ {4, 6, 8, 10}` ((L3) and (L5) at `L ∈ {6, 8, 10}`); Case B at the
+    `q ∈ {3, 5, 7}`, `L ∈ {4, 6, 8, 10}` ((L5) at `L ∈ {6, 8, 10}`); Case B at the
     instances stated there; Case C for `K4` and the cube; Case D over every configuration at
     `L = 5, 6, 7, 8`.
 - The independent review ran its own exact checks (independent non-author review of `e192c23a`,
@@ -2350,11 +2356,12 @@ following:
 - (L1) and (L2) as a swap need no ready site (Case A at `qL/2`, for every `R` with
   `R ∩ (R + L/2) = ∅`, with every other site free);
 - (L3) needs a ready site (`no_copy_unready`). In Cases A, B and C the retained value is stored in
-  environment sites whose initial values were fixed, and decoding uses those values;
+  environment sites whose initial values were fixed, and decoding uses those values; in Case A
+  the single fixed value `p_{j+1}` (or `p_{j−1}`) suffices;
 - (L4) in Case A uses every site other than holder and target, fixed, and each is needed (minimal
   on the instances);
-- (L5) in Case A consumes one supplied readiness per reset: the holder's own initial value, then a
-  fixed environment site's value moved to the holder by the half-turn;
+- (L5) in Case A consumes one supplied readiness per reset: the holder's own `p_i`, then a fixed
+  environment site's pair moved to the holder by the half-turn;
 - for the AND rule the needed resource is three specific slot values, not mere fixedness, and
   nothing else need be fixed.
 
