@@ -14,6 +14,19 @@ exists iff `∑_c ⌈|PV| m_c / |A|⌉ ≤ |V|`; the bound is necessary at every
 fixed bijection (`rec_char`, `rec_char_necessary`). Corollary: a holder records the whole
 target whatever its own initial state iff `|A|` divides `|V|` (`unprepared_full_record_iff`).
 
+Environment form (REC-CHAR-E). With holder and environment `E` jointly prepared in any
+`P ⊆ V × E` and the target free, a recording bijection of `V × (A × E)` exists iff
+`∑_c ⌈|P| m_c / (|A| |E|)⌉ ≤ |V|`, necessary at every time (`rec_char_env`,
+`rec_char_env_necessary`); both follow from the general form for any preparation `T ⊆ V × B`
+and any quantity of the initial state (`rec_char_gen`, `rec_char_gen_necessary`).
+
+Supporting lemmas: the fibre form of a record and its bridge to the retained-word layer
+(`holdsRecord_iff_fibre`, `holdsRecord_record_iff`); some ready state and time give a record iff
+the dynamics is not holder-autonomous, and then already at `t = 1`
+(`exists_formsRecord_iff_not_autonomous`, `exists_formsRecord_iff_step_one`); no record lasts
+for ever under a bijection of a finite carrier (`not_formsRecord_at_period`,
+`no_eternal_record`).
+
 Second theorem (LIN-REC). A holder whose state is `M a + N e + c`, with `M`, `N` additive and the
 environment `e` unconstrained, records `f a` iff `f` is constant on the cosets of
 `{a | M a ∈ range N}` (`lin_rec`); for an additive dynamics this is the holder's state after `t`
@@ -40,6 +53,259 @@ def HoldsRecord (φ : S → S) (o : S → V) (P : Set S) (t : ℕ) (q : S → Q)
 
 end Basic
 
+section FirstWave
+
+open OIBridge.RecordFibreIdentification (Determined record recordFibre)
+
+variable {S : Type u} {V : Type v} {Q : Type w}
+
+/-- **OF-1.3.** A record exists iff the quantity is determined on every fibre of the holder's
+state at time `t`. -/
+theorem holdsRecord_iff_fibre [Nonempty Q] (φ : S → S) (o : S → V) (P : Set S) (t : ℕ)
+    (q : S → Q) :
+    HoldsRecord φ o P t q ↔ ∀ x : V, Determined {s | s ∈ P ∧ o (φ^[t] s) = x} q := by
+  constructor
+  · rintro ⟨d, hd⟩ x
+    exact ⟨d x, fun s ⟨hs, hx⟩ => by rw [← hx]; exact (hd s hs).symm⟩
+  · intro h
+    refine ⟨fun x => Classical.choose (h x), fun s hs => ?_⟩
+    exact (Classical.choose_spec (h (o (φ^[t] s))) s ⟨hs, rfl⟩).symm
+
+/-- **Bridge to the retained-word layer.** A retained word of passive readouts, read as the
+holder state at time `0`, holds a record of `q` iff `q` is determined on every record fibre of
+`RecordFibreIdentification`. -/
+theorem holdsRecord_record_iff [Nonempty Q] (φ : Equiv.Perm S) (r : S → V) (P : Set S) (k : ℕ)
+    (q : S → Q) :
+    HoldsRecord id (record φ r k) P 0 q ↔ ∀ w, Determined (recordFibre φ r P k w) q :=
+  holdsRecord_iff_fibre id (record φ r k) P 0 q
+
+variable {A : Type*}
+
+/-- The holder, started ready at `v₀`, registers some function of the target at time `t`. -/
+def FormsRecord (φ : V × A → V × A) (v₀ : V) (t : ℕ) : Prop :=
+  ∃ a a' : A, (φ^[t] (v₀, a)).1 ≠ (φ^[t] (v₀, a')).1
+
+/-- The holder's next state never depends on the target. -/
+def VAutonomous (φ : V × A → V × A) : Prop :=
+  ∀ (v : V) (a a' : A), (φ (v, a)).1 = (φ (v, a')).1
+
+/-- `V` is the universal record codomain: registering is recording some nonconstant `q : A → V`. -/
+theorem formsRecord_iff_exists_record (φ : V × A → V × A) (v₀ : V) (t : ℕ) :
+    FormsRecord φ v₀ t ↔ ∃ q : A → V,
+      HoldsRecord φ Prod.fst {s | s.1 = v₀} t (q ∘ Prod.snd) ∧ ∃ a a', q a ≠ q a' := by
+  constructor
+  · rintro ⟨a, a', h⟩
+    refine ⟨fun a => (φ^[t] (v₀, a)).1, ⟨id, ?_⟩, a, a', h⟩
+    rintro ⟨v, b⟩ hv
+    change v = v₀ at hv
+    subst hv
+    rfl
+  · rintro ⟨q, ⟨d, hd⟩, a, a', hne⟩
+    refine ⟨a, a', fun h => hne ?_⟩
+    have h1 := hd (v₀, a) rfl
+    have h2 := hd (v₀, a') rfl
+    simp only [Function.comp] at h1 h2
+    rw [← h1, ← h2, h]
+
+theorem autonomous_iterate {φ : V × A → V × A} (h : VAutonomous φ) (t : ℕ) (v : V) (a a' : A) :
+    (φ^[t] (v, a)).1 = (φ^[t] (v, a')).1 := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+    set x := φ^[t] (v, a)
+    set y := φ^[t] (v, a')
+    have hx : x = (y.1, x.2) := Prod.ext ih rfl
+    rw [hx, h y.1 x.2 y.2]
+
+/-- **OF-1.1.** Some ready state and time give a record iff the dynamics is not
+`V`-autonomous. Neither finiteness nor bijectivity is used. -/
+theorem exists_formsRecord_iff_not_autonomous (φ : V × A → V × A) :
+    (∃ v₀ t, FormsRecord φ v₀ t) ↔ ¬ VAutonomous φ := by
+  constructor
+  · rintro ⟨v₀, t, a, a', hne⟩ h
+    exact hne (autonomous_iterate h t v₀ a a')
+  · intro h
+    simp only [VAutonomous, not_forall] at h
+    obtain ⟨v, a, a', hne⟩ := h
+    exact ⟨v, 1, a, a', hne⟩
+
+/-- **OF-1.1, step one.** With the ready state ranging over all of `V`, a record forms at some
+time iff it forms at `t = 1`. For a fixed ready state this fails (`delayed_record`). -/
+theorem exists_formsRecord_iff_step_one (φ : V × A → V × A) :
+    (∃ v₀ t, FormsRecord φ v₀ t) ↔ ∃ v₀, FormsRecord φ v₀ 1 := by
+  constructor
+  · intro h
+    rw [exists_formsRecord_iff_not_autonomous] at h
+    simp only [VAutonomous, not_forall] at h
+    obtain ⟨v, a, a', hne⟩ := h
+    exact ⟨v, a, a', hne⟩
+  · rintro ⟨v₀, h⟩
+    exact ⟨v₀, 1, h⟩
+
+/-- **OF-2.1.** At every multiple of the order of a bijection the holder is back in its ready
+state, so no record is held. No finiteness is used. -/
+theorem not_formsRecord_at_period (φ : Equiv.Perm (V × A)) (v₀ : V) (k : ℕ) :
+    ¬ FormsRecord (⇑φ) v₀ (orderOf φ * k) := by
+  rintro ⟨a, a', hne⟩
+  apply hne
+  rw [← Equiv.Perm.coe_pow, pow_mul, pow_orderOf_eq_one, one_pow]
+  rfl
+
+/-- **OF-2.1.** Under a bijection of a finite carrier no record lasts for ever. -/
+theorem no_eternal_record [Finite V] [Finite A] (φ : Equiv.Perm (V × A)) (v₀ : V) :
+    ¬ ∃ t₀, ∀ t ≥ t₀, FormsRecord (⇑φ) v₀ t := by
+  rintro ⟨t₀, h⟩
+  exact not_formsRecord_at_period φ v₀ t₀
+    (h _ (Nat.le_mul_of_pos_left t₀ (orderOf_pos φ)))
+
+/-- **Control.** Without bijectivity a record can last for ever: the copy map. -/
+theorem copy_eternal (t : ℕ) (ht : 1 ≤ t) :
+    FormsRecord (fun s : Bool × Bool => (s.2, s.2)) false t := by
+  have key : ∀ (n : ℕ) (a : Bool),
+      (fun s : Bool × Bool => (s.2, s.2))^[n + 1] (false, a) = (a, a) := by
+    intro n a
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [Function.iterate_succ_apply', ih]
+  obtain ⟨n, rfl⟩ : ∃ n, t = n + 1 := ⟨t - 1, by omega⟩
+  exact ⟨false, true, by rw [key, key]; decide⟩
+
+/-- **Control.** The swap registers the target in one step. -/
+theorem swap_formsRecord : FormsRecord (fun s : Bool × Bool => (s.2, s.1)) false 1 :=
+  ⟨false, true, by decide⟩
+
+/-- **Control.** A dynamics in which the holder evolves on its own registers nothing; with
+`f = id` and `σ = fun _ => id` this is the identity control. -/
+theorem decoupled_no_record (f : V → V) (σ : V → A → A) (v₀ : V) (t : ℕ) :
+    ¬ FormsRecord (fun s : V × A => (f s.1, σ s.1 s.2)) v₀ t := by
+  rintro ⟨a, a', hne⟩
+  exact hne (autonomous_iterate (fun _ _ _ => rfl) t v₀ a a')
+
+/-- The fixed-ready-state counterexample to the step-one clause:
+`(0,a)↦(1,a), (1,F)↦(0,F), (1,T)↦(2,T), (2,F)↦(2,F), (2,T)↦(0,T)`. -/
+def delayedFun (s : Fin 3 × Bool) : Fin 3 × Bool :=
+  if s.1 = 0 then (1, s.2)
+  else if s.1 = 1 then (if s.2 then (2, true) else (0, false))
+  else (if s.2 then (0, true) else (2, false))
+
+/-- The inverse of `delayedFun`. -/
+def delayedInv (s : Fin 3 × Bool) : Fin 3 × Bool :=
+  if s.1 = 1 then (0, s.2)
+  else if s.1 = 0 then (if s.2 then (2, true) else (1, false))
+  else (if s.2 then (1, true) else (2, false))
+
+/-- `delayedFun` as a bijection. -/
+def delayedPerm : Equiv.Perm (Fin 3 × Bool) :=
+  ⟨delayedFun, delayedInv, by decide, by decide⟩
+
+/-- **Control (B2).** From the fixed ready state `0` there is no record at `t = 1` and a record
+at `t = 2`: Main's delayed-revival case at the record level. -/
+theorem delayed_record :
+    ¬ FormsRecord (⇑delayedPerm) 0 1 ∧ FormsRecord (⇑delayedPerm) 0 2 := by
+  unfold FormsRecord
+  decide
+
+/-- The one-time pad on holder × (target × environment). -/
+def otp : Equiv.Perm (Bool × (Bool × Bool)) :=
+  ⟨fun s => (xor s.1 (xor s.2.1 s.2.2), s.2), fun s => (xor s.1 (xor s.2.1 s.2.2), s.2),
+   by rintro ⟨v, a, e⟩; cases v <;> cases a <;> cases e <;> rfl,
+   by rintro ⟨v, a, e⟩; cases v <;> cases a <;> cases e <;> rfl⟩
+
+theorem otp_iterate (t : ℕ) (s : Bool × (Bool × Bool)) :
+    (⇑otp)^[t] s = if t % 2 = 0 then s else otp s := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    rw [Function.iterate_succ_apply', ih]
+    rcases Nat.mod_two_eq_zero_or_one t with h | h
+    · have h' : (t + 1) % 2 = 1 := by omega
+      simp [h, h']
+    · have h' : (t + 1) % 2 = 0 := by omega
+      simp only [h, h', one_ne_zero, if_false, if_true]
+      exact otp.left_inv s
+
+/-- **Control (OF-1.2).** The one-time pad is coupled. -/
+theorem otp_not_autonomous : ¬ VAutonomous (⇑otp) := by
+  intro h
+  exact absurd (h false (false, false) (true, false)) (by decide)
+
+/-- **Control (OF-1.2).** At every odd time the one-time pad registers `a ⊕ e`, a joint function
+of target and environment. -/
+theorem otp_registers_odd (v₀ : Bool) (t : ℕ) (ht : t % 2 = 1) :
+    HoldsRecord (⇑otp) Prod.fst {s | s.1 = v₀} t (fun s => xor s.2.1 s.2.2) := by
+  refine ⟨fun w => xor w v₀, ?_⟩
+  rintro ⟨v, a, e⟩ hv
+  change v = v₀ at hv
+  subst hv
+  rw [otp_iterate, if_neg (by omega)]
+  cases v <;> cases a <;> cases e <;> rfl
+
+/-- **Control (OF-1.2).** The one-time pad records no nonconstant function of the target at any
+time: coupling does not suffice for recording when the environment is unconstrained. -/
+theorem otp_no_record (v₀ : Bool) (t : ℕ) (q : Bool → Bool) (hq : q true ≠ q false) :
+    ¬ HoldsRecord (⇑otp) Prod.fst {s | s.1 = v₀} t (fun s => q s.2.1) := by
+  rintro ⟨d, hd⟩
+  have h1 := hd (v₀, (true, true)) rfl
+  have h2 := hd (v₀, (false, false)) rfl
+  have heq : ((⇑otp)^[t] (v₀, (true, true))).1 = ((⇑otp)^[t] (v₀, (false, false))).1 := by
+    rw [otp_iterate, otp_iterate]
+    split_ifs <;> cases v₀ <;> rfl
+  exact hq (h1.symm.trans ((congrArg d heq).trans h2))
+
+/-- A bijective conveyor on an infinite carrier: the holder adds the head cell and the tape
+shifts. -/
+def conveyor : Equiv.Perm (Bool × (ℤ → Bool)) where
+  toFun s := (xor s.1 (s.2 0), fun i => s.2 (i + 1))
+  invFun s := (xor s.1 (s.2 (-1)), fun i => s.2 (i - 1))
+  left_inv s := by
+    obtain ⟨v, τ⟩ := s
+    refine Prod.ext ?_ (funext fun i => by simp)
+    simp only [neg_add_cancel]
+    cases v <;> cases τ 0 <;> rfl
+  right_inv s := by
+    obtain ⟨v, τ⟩ := s
+    refine Prod.ext ?_ (funext fun i => by simp)
+    simp only [zero_sub]
+    cases v <;> cases τ (-1) <;> rfl
+
+/-- **Control (finiteness is needed in OF-2.1).** On the infinite carrier, with blank incoming
+cells, the conveyor's holder records the head cell at every `t ≥ 1`. -/
+theorem conveyor_eternal (t : ℕ) (ht : 1 ≤ t) :
+    HoldsRecord (⇑conveyor) Prod.fst {s | s.1 = false ∧ ∀ i ≥ 1, s.2 i = false} t
+      (fun s => s.2 0) := by
+  refine ⟨id, ?_⟩
+  rintro ⟨v, τ⟩ ⟨hv, hτ⟩
+  change v = false at hv
+  subst hv
+  have hτ' : ∀ i : ℤ, i ≥ 1 → τ i = false := hτ
+  have key : ∀ n : ℕ, (⇑conveyor)^[n + 1] (false, τ) = (τ 0, fun i => τ (i + ((n : ℤ) + 1))) := by
+    intro n
+    induction n with
+    | zero =>
+      show (xor false (τ 0), fun i => τ (i + 1)) = _
+      simp
+    | succ n ih =>
+      rw [Function.iterate_succ_apply', ih]
+      show (xor (τ 0) (τ (0 + ((n : ℤ) + 1))), fun i => τ (i + 1 + ((n : ℤ) + 1))) = _
+      rw [zero_add, hτ' ((n : ℤ) + 1) (by omega)]
+      refine Prod.ext (by simp) (funext fun i => ?_)
+      simp only
+      congr 1
+      push_cast
+      ring
+  obtain ⟨n, rfl⟩ : ∃ n, t = n + 1 := ⟨t - 1, by omega⟩
+  rw [key]
+  rfl
+
+/-- **Independent control (REC-CHAR).** The swap records the whole target from every holder
+state, checked from the definition alone. -/
+theorem control_swap_direct :
+    HoldsRecord (⇑(Equiv.prodComm Bool Bool)) Prod.fst Set.univ 1 Prod.snd :=
+  ⟨id, fun _ _ => rfl⟩
+
+end FirstWave
+
 /-- Natural-number ceiling division `⌈x / n⌉`. -/
 def cdiv (x n : ℕ) : ℕ := (x + n - 1) / n
 
@@ -57,6 +323,7 @@ variable {V A Q : Type*} [Fintype V] [DecidableEq V] [Fintype A] [DecidableEq A]
 def demand (PV : Finset V) (q : A → Q) (c : Q) : ℕ :=
   cdiv (PV.card * (univ.filter (q · = c)).card) (Fintype.card A)
 
+omit [DecidableEq V] [DecidableEq A] in
 /-- **REC-CHAR, necessity at every time for every fixed bijection.** -/
 theorem rec_char_necessary [Nonempty A] (φ : Equiv.Perm (V × A)) (t : ℕ)
     (PV : Finset V) (q : A → Q)
@@ -77,7 +344,7 @@ theorem rec_char_necessary [Nonempty A] (φ : Equiv.Perm (V × A)) (t : ℕ)
       have hq : q s.2 = c := by simpa using hs.2
       have := hd s hs.1
       simp only [Function.comp] at this
-      simp [Finset.mem_product, this, hq]
+      simp [this, hq]
     simpa [Finset.card_product] using hsub
   calc ∑ c : Q, demand PV q c ≤ ∑ c : Q, (univ.filter (d · = c)).card :=
         Finset.sum_le_sum fun c _ => hclass c
@@ -187,6 +454,176 @@ theorem unprepared_full_record_iff [Nonempty A] :
 
 end RecChar
 
+section RecCharGen
+
+variable {V B Q : Type*} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B]
+  [Fintype Q] [DecidableEq Q]
+
+/-- The demand of class `c` for a general preparation `T ⊆ V × B`: `⌈|T_c| / |B|⌉`. -/
+def demandG (T : Finset (V × B)) (g : V × B → Q) (c : Q) : ℕ :=
+  cdiv (T.filter (g · = c)).card (Fintype.card B)
+
+omit [DecidableEq V] [DecidableEq B] in
+/-- **REC-CHAR, general preparation, necessity at every time for every fixed bijection.** -/
+theorem rec_char_gen_necessary [Nonempty B] (φ : Equiv.Perm (V × B)) (t : ℕ)
+    (T : Finset (V × B)) (g : V × B → Q)
+    (h : HoldsRecord (⇑φ) Prod.fst {s | s ∈ T} t g) :
+    ∑ c : Q, demandG T g c ≤ Fintype.card V := by
+  obtain ⟨d, hd⟩ := h
+  have hB : 0 < Fintype.card B := Fintype.card_pos
+  have hinj : Function.Injective ((⇑φ)^[t]) := φ.injective.iterate t
+  have hclass : ∀ c : Q, demandG T g c ≤ (univ.filter (d · = c)).card := by
+    intro c
+    unfold demandG
+    rw [cdiv_le_iff hB]
+    have hsub : (T.filter (g · = c)).card ≤
+        ((univ.filter (d · = c)) ×ˢ (univ : Finset B)).card := by
+      refine Finset.card_le_card_of_injOn ((⇑φ)^[t]) ?_ (hinj.injOn)
+      intro s hs
+      rw [Finset.mem_coe, Finset.mem_filter] at hs
+      have := hd s hs.1
+      simp [this, hs.2]
+    simpa [Finset.card_product] using hsub
+  calc ∑ c : Q, demandG T g c ≤ ∑ c : Q, (univ.filter (d · = c)).card :=
+        Finset.sum_le_sum fun c _ => hclass c
+    _ = Fintype.card V := by
+        rw [← Finset.card_univ (α := V)]
+        exact (Finset.card_eq_sum_card_fiberwise (fun x _ => Finset.mem_univ (d x))).symm
+
+/-- **REC-CHAR, general preparation, sufficiency.** -/
+theorem rec_char_gen_sufficient [Nonempty B] [Nonempty Q] (T : Finset (V × B)) (g : V × B → Q)
+    (hsum : ∑ c : Q, demandG T g c ≤ Fintype.card V) :
+    ∃ φ : Equiv.Perm (V × B), HoldsRecord (⇑φ) Prod.fst {s | s ∈ T} 1 g := by
+  classical
+  have hB : 0 < Fintype.card B := Fintype.card_pos
+  let c0 : Q := Classical.arbitrary Q
+  obtain ⟨emb⟩ : Nonempty ((Σ c : Q, Fin (demandG T g c)) ↪ V) :=
+    Function.Embedding.nonempty_of_card_le (by simpa [Fintype.card_sigma] using hsum)
+  let d : V → Q := fun v => if h : ∃ x, emb x = v then (Classical.choose h).1 else c0
+  have hd_emb : ∀ x, d (emb x) = x.1 := by
+    intro x
+    have h : ∃ y, emb y = emb x := ⟨x, rfl⟩
+    simp only [d, dif_pos h]
+    rw [emb.injective (Classical.choose_spec h)]
+  have hcount : ∀ c : Q, Fintype.card {s : V × B // s ∈ T ∧ g s = c} ≤
+      Fintype.card {s : V × B // d s.1 = c} := by
+    intro c
+    let f : Fin (demandG T g c) → {v : V // d v = c} := fun i => ⟨emb ⟨c, i⟩, hd_emb ⟨c, i⟩⟩
+    have hf : Function.Injective f := by
+      intro i j hij
+      have h := emb.injective (congrArg Subtype.val hij)
+      simpa using h
+    have h1 : demandG T g c ≤ Fintype.card {v : V // d v = c} := by
+      simpa using Fintype.card_le_of_injective f hf
+    have h2 := (cdiv_le_iff hB).1 h1
+    have hl : Fintype.card {s : V × B // s ∈ T ∧ g s = c} = (T.filter (g · = c)).card := by
+      rw [Fintype.card_subtype]
+      congr 1
+      ext s
+      simp
+    rw [hl, Fintype.card_congr (Equiv.prodSubtypeFstEquivSubtypeProd (β := B)
+        (p := fun v : V => d v = c)), Fintype.card_prod]
+    exact h2
+  have e : ∀ c : Q, {s : V × B // s ∈ T ∧ g s = c} ↪ {s : V × B // d s.1 = c} :=
+    fun c => Classical.choice (Function.Embedding.nonempty_of_card_le (hcount c))
+  let gg : {s : V × B // s ∈ T} → V × B := fun s => (e (g s.1) ⟨s.1, s.2, rfl⟩).1
+  have hg_dec : ∀ s, d (gg s).1 = g s.1 := fun s => (e (g s.1) ⟨s.1, s.2, rfl⟩).2
+  have key : ∀ (c c' : Q), c = c' → ∀ (s s' : V × B) (hs : s ∈ T ∧ g s = c)
+      (hs' : s' ∈ T ∧ g s' = c'),
+      ((e c ⟨s, hs⟩ : {s : V × B // d s.1 = c}) : V × B) = (e c' ⟨s', hs'⟩ : _) → s = s' := by
+    rintro c _ rfl s s' hs hs' h
+    exact congrArg Subtype.val ((e c).injective (Subtype.ext h))
+  have hg : Function.Injective gg := by
+    intro x y hxy
+    have hq : g x.1 = g y.1 := by rw [← hg_dec x, ← hg_dec y, hxy]
+    exact Subtype.ext (key _ _ hq x.1 y.1 _ _ hxy)
+  let φ : Equiv.Perm (V × B) := Equiv.extendSubtype (p := fun s : V × B => s ∈ T)
+    (Equiv.ofInjective gg hg)
+  refine ⟨φ, d, fun s hs => ?_⟩
+  have hs' : s ∈ T := hs
+  have : φ s = gg ⟨s, hs'⟩ := by
+    show (Equiv.extendSubtype (p := fun s : V × B => s ∈ T) (Equiv.ofInjective gg hg)) s = _
+    rw [Equiv.extendSubtype_apply_of_mem (p := fun s : V × B => s ∈ T)
+      (Equiv.ofInjective gg hg) s hs']
+    rfl
+  simp only [Function.iterate_one, this]
+  exact hg_dec ⟨s, hs'⟩
+
+/-- **REC-CHAR, general preparation.** For any preparation `T ⊆ V × B` and any quantity `g`, some
+bijection of `V × B` records `g` from `T` iff `∑_c ⌈|T_c| / |B|⌉ ≤ |V|`. -/
+theorem rec_char_gen [Nonempty B] [Nonempty Q] (T : Finset (V × B)) (g : V × B → Q) :
+    (∃ φ : Equiv.Perm (V × B), HoldsRecord (⇑φ) Prod.fst {s | s ∈ T} 1 g) ↔
+      ∑ c : Q, demandG T g c ≤ Fintype.card V :=
+  ⟨fun ⟨φ, h⟩ => rec_char_gen_necessary φ 1 T g h, rec_char_gen_sufficient T g⟩
+
+end RecCharGen
+
+section RecCharEnv
+
+variable {V A E Q : Type*} [Fintype V] [DecidableEq V] [Fintype A] [DecidableEq A]
+  [Fintype E] [DecidableEq E] [Fintype Q] [DecidableEq Q]
+
+/-- The preparation `{(v,(a,e)) | (v,e) ∈ P}` as a finset: target free, holder and environment
+jointly prepared in `P ⊆ V × E`. -/
+def envPrep (P : Finset (V × E)) : Finset (V × (A × E)) :=
+  univ.filter fun s => (s.1, s.2.2) ∈ P
+
+/-- The demand of class `c` under an environment preparation: `⌈|P| m_c / (|A| |E|)⌉`. -/
+def demandE (P : Finset (V × E)) (q : A → Q) (c : Q) : ℕ :=
+  cdiv (P.card * (univ.filter (q · = c)).card) (Fintype.card A * Fintype.card E)
+
+omit [DecidableEq A] [Fintype Q] in
+theorem demandG_envPrep (P : Finset (V × E)) (q : A → Q) (c : Q) :
+    demandG (envPrep (A := A) P) (fun s => q s.2.1) c = demandE P q c := by
+  unfold demandG demandE
+  rw [Fintype.card_prod]
+  congr 1
+  rw [← Finset.card_product]
+  symm
+  refine Finset.card_nbij' (fun x => (x.1.1, (x.2, x.1.2))) (fun s => ((s.1, s.2.2), s.2.1))
+    ?_ ?_ ?_ ?_
+  · rintro ⟨⟨v, e⟩, a⟩ h
+    simp only [Finset.coe_product, Set.mem_prod, Finset.mem_coe, Finset.mem_filter,
+      Finset.mem_univ, true_and] at h
+    simp [envPrep, h.1, h.2]
+  · rintro ⟨v, a, e⟩ h
+    simp only [Finset.coe_filter, envPrep, Finset.mem_filter, Finset.mem_univ, true_and] at h
+    simp [h.1, h.2]
+  · rintro ⟨⟨v, e⟩, a⟩ _
+    rfl
+  · rintro ⟨v, a, e⟩ _
+    rfl
+
+omit [DecidableEq A] [Fintype Q] [DecidableEq Q] in
+theorem envPrep_set (P : Finset (V × E)) :
+    ({s | s ∈ envPrep (A := A) P} : Set (V × (A × E))) = {s | (s.1, s.2.2) ∈ P} := by
+  ext s
+  simp [envPrep]
+
+omit [DecidableEq A] in
+/-- **REC-CHAR-E, necessity at every time for every fixed bijection.** With holder and
+environment jointly prepared in `P ⊆ V × E` and the target free, recording `q` forces
+`∑_c ⌈|P| m_c / (|A| |E|)⌉ ≤ |V|`. -/
+theorem rec_char_env_necessary [Nonempty A] [Nonempty E] (φ : Equiv.Perm (V × (A × E))) (t : ℕ)
+    (P : Finset (V × E)) (q : A → Q)
+    (h : HoldsRecord (⇑φ) Prod.fst {s | (s.1, s.2.2) ∈ P} t (fun s => q s.2.1)) :
+    ∑ c : Q, demandE P q c ≤ Fintype.card V := by
+  rw [← envPrep_set (A := A)] at h
+  have := rec_char_gen_necessary φ t (envPrep (A := A) P) (fun s => q s.2.1) h
+  simpa only [demandG_envPrep] using this
+
+/-- **REC-CHAR-E.** For any joint holder-environment preparation `P ⊆ V × E` and any quantity `q`
+of the free target, some bijection of `V × (A × E)` records `q` from `P` iff
+`∑_c ⌈|P| m_c / (|A| |E|)⌉ ≤ |V|`. -/
+theorem rec_char_env [Nonempty A] [Nonempty E] [Nonempty Q] (P : Finset (V × E)) (q : A → Q) :
+    (∃ φ : Equiv.Perm (V × (A × E)),
+        HoldsRecord (⇑φ) Prod.fst {s | (s.1, s.2.2) ∈ P} 1 (fun s => q s.2.1)) ↔
+      ∑ c : Q, demandE P q c ≤ Fintype.card V := by
+  rw [← envPrep_set (A := A), rec_char_gen]
+  simp only [demandG_envPrep]
+
+end RecCharEnv
+
 section LinRec
 
 /-- **LIN-REC.** A holder whose state is `M a + N e + c`, with `M`, `N` additive, `a` the target
@@ -293,6 +730,84 @@ theorem control_lin_otp (c : ZMod 2) (f : ZMod 2 → Bool) (hf : f 0 ≠ f 1) :
   intro h
   exact hf (h 0 1 ⟨1, by decide⟩)
 
+/-- **Countercontrol (LIN-REC, no environment input).** With `N = 0` the holder `a + c` records
+the nonconstant `f = id`; with `control_lin_otp` this shows the criterion discriminates. -/
+theorem control_lin_copy (c : ZMod 2) :
+    ∃ d : ZMod 2 → ZMod 2, ∀ a e : ZMod 2,
+      d (AddMonoidHom.id (ZMod 2) a + (0 : ZMod 2 →+ ZMod 2) e + c) = id a := by
+  rw [lin_rec]
+  rintro a a' ⟨e, he⟩
+  simp at he
+  have : a - a' = 0 := by simpa using he.symm
+  simpa [sub_eq_zero] using this
+
+/-- **Control (REC-CHAR-E, prepared environment and holder).** Holder `Fin 3`, target and
+environment bits, joint preparation `{0} × E`: the bit is recordable. -/
+theorem control_env_prepared_bit :
+    ∃ φ : Equiv.Perm (Fin 3 × (Bool × Bool)),
+      HoldsRecord (⇑φ) Prod.fst {s | (s.1, s.2.2) ∈ ({0} ×ˢ univ : Finset (Fin 3 × Bool))} 1
+        (fun s => id s.2.1) := by
+  rw [rec_char_env]
+  decide
+
+/-- **Control (REC-CHAR-E, unprepared, same sizes).** With `P = V × E` the bit is not
+recordable by any bijection at any time. -/
+theorem control_env_unprepared_bit (φ : Equiv.Perm (Fin 3 × (Bool × Bool))) (t : ℕ) :
+    ¬ HoldsRecord (⇑φ) Prod.fst {s | (s.1, s.2.2) ∈ (univ : Finset (Fin 3 × Bool))} t
+        (fun s => id s.2.1) := by
+  intro h
+  have := rec_char_env_necessary φ t _ _ h
+  revert this
+  decide
+
+/-- The holder-target swap with a spectator environment. -/
+def swapEnv : Equiv.Perm (Bool × (Bool × Bool)) :=
+  ⟨fun s => (s.2.1, (s.1, s.2.2)), fun s => (s.2.1, (s.1, s.2.2)), fun _ => rfl, fun _ => rfl⟩
+
+/-- **Independent control (REC-CHAR-E).** Checked from the definition alone: with holder,
+target and environment bits and nothing prepared, the swap records the target; this agrees with
+`rec_char_env` (`∑_c ⌈4 · 1 / 4⌉ = 2 = |V|`). -/
+theorem control_swapEnv_direct :
+    HoldsRecord (⇑swapEnv) Prod.fst {s | (s.1, s.2.2) ∈ (univ : Finset (Bool × Bool))} 1
+      (fun s => s.2.1) :=
+  ⟨id, fun _ _ => rfl⟩
+
 end Controls
 
 end ObsFound
+
+#print axioms ObsFound.rec_char
+#print axioms ObsFound.rec_char_necessary
+#print axioms ObsFound.rec_char_sufficient
+#print axioms ObsFound.unprepared_full_record_iff
+#print axioms ObsFound.rec_char_gen
+#print axioms ObsFound.rec_char_gen_necessary
+#print axioms ObsFound.rec_char_env
+#print axioms ObsFound.rec_char_env_necessary
+#print axioms ObsFound.lin_rec
+#print axioms ObsFound.lin_holder
+#print axioms ObsFound.lin_rec_dynamics
+#print axioms ObsFound.holdsRecord_iff_fibre
+#print axioms ObsFound.holdsRecord_record_iff
+#print axioms ObsFound.formsRecord_iff_exists_record
+#print axioms ObsFound.exists_formsRecord_iff_not_autonomous
+#print axioms ObsFound.exists_formsRecord_iff_step_one
+#print axioms ObsFound.not_formsRecord_at_period
+#print axioms ObsFound.no_eternal_record
+#print axioms ObsFound.delayed_record
+#print axioms ObsFound.otp_not_autonomous
+#print axioms ObsFound.otp_registers_odd
+#print axioms ObsFound.otp_no_record
+#print axioms ObsFound.copy_eternal
+#print axioms ObsFound.conveyor_eternal
+#print axioms ObsFound.swap_formsRecord
+#print axioms ObsFound.decoupled_no_record
+#print axioms ObsFound.control_swap_direct
+#print axioms ObsFound.control_three_no_unprepared_bit
+#print axioms ObsFound.control_two_unprepared_bit
+#print axioms ObsFound.control_three_prepared_bit
+#print axioms ObsFound.control_lin_otp
+#print axioms ObsFound.control_lin_copy
+#print axioms ObsFound.control_env_prepared_bit
+#print axioms ObsFound.control_env_unprepared_bit
+#print axioms ObsFound.control_swapEnv_direct

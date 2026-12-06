@@ -1,0 +1,4 @@
+2 2 from t=1: {2: 2} any window: {2: 2}
+3 2 from t=1: {2: 5} any window: {2: 5}
+2 3 from t=1: {2: 3, 3: 0} any window: {2: 3, 3: 0}
+3 3 from t=1: {2: 8, 3: 3} any window: {2: 11, 3: 5}
