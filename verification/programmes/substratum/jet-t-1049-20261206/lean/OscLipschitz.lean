@@ -10,7 +10,8 @@ oscillation `max δ - min δ` of their difference `δ`. For the cubic lattice (`
 `k = 2`) this is `|3 (F x - F y) - Σ δ| ≤ 5 (max δ - min δ)`. Only monotonicity and
 covariance are used; oddness and the symmetry group are not. A uniform shift of all
 neighbour values (oscillation zero) leaves the defect unchanged. The constant is attained
-(`osc_lipschitz_sharp`).
+(`osc_lipschitz_sharp`). `sym_bound` is the symbol inequality used for the
+trajectory condition R2.
 -/
 
 namespace JetT
@@ -91,8 +92,15 @@ theorem twoMax_monotone : Monotone (fun z : Fin 6 → ℤ => 2 * univ.sup' univ_
     sup'_le _ _ (fun i _ => (hab i).trans (le_sup' b (mem_univ i)))
   linarith
 
+/-- The symbol bound of Prop. 5: for `x, y, z ∈ [-1, 1]` (the cosines `cos k_m`) and
+`c = (x + y + z)/3`, `|e^{i k_1} - c|² = 1 - 2 c x + c² ≤ 6 (1 - c²)`. -/
+theorem sym_bound (x y z : ℝ) (hx : -1 ≤ x) (hx' : x ≤ 1) (hy : -1 ≤ y) (hy' : y ≤ 1) (hz : -1 ≤ z) (hz' : z ≤ 1) :
+    1 - 2 * ((x + y + z) / 3) * x + ((x + y + z) / 3) ^ 2 ≤ 6 * (1 - ((x + y + z) / 3) ^ 2) := by
+  nlinarith [mul_nonneg (sub_nonneg.2 hy') (sub_nonneg.2 hz'), mul_nonneg (sub_nonneg.2 hx') (sub_nonneg.2 hy'), mul_nonneg (sub_nonneg.2 hx') (sub_nonneg.2 hz'), mul_nonneg (neg_le_iff_add_nonneg.1 hy) (neg_le_iff_add_nonneg.1 hz), mul_nonneg (neg_le_iff_add_nonneg.1 hx) (neg_le_iff_add_nonneg.1 hy), mul_nonneg (neg_le_iff_add_nonneg.1 hx) (neg_le_iff_add_nonneg.1 hz), sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (y - z)]
+
 end JetT
 
 #print axioms JetT.osc_lipschitz
 #print axioms JetT.osc_lipschitz_sharp
 #print axioms JetT.twoMax_monotone
+#print axioms JetT.sym_bound
