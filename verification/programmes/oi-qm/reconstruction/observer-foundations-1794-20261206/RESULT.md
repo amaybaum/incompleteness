@@ -1749,7 +1749,8 @@ the selected rule `waveRule d L 2 1` or of reversible second-order updates in ge
 whether site readiness can be produced by an admissible update from a ready environment. R1 and
 R2 stay pending.
 
-Status of everything in this section: paper derivations. The first version had an independent
+Status of this section: paper derivations, except the statements listed in 14.10, which are
+proved in the kernel. The first version had an independent
 non-author review of `e192c23a` (#1800 comment 7455586933): REVISE; mathematics accepted; applied
 here. The revision was reviewed at #1800 comments 7456201846 (REVISE) and 7456202100 (two
 defects), and accepted at `290e5a13` (#1800 comment 7456202326). No computation is committed.
