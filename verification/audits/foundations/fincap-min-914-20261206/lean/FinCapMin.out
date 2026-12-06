@@ -1,0 +1,82 @@
+@OIBridge.Equivalence.finite_horizon_equivalence : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {K : ℕ}
+  (P : OIBridge.Equivalence.Traj V K → ℝ),
+  (OIBridge.Equivalence.Stochastic P ↔ OIBridge.Equivalence.RevRealizable P) ∧
+    (OIBridge.Equivalence.RevRealizable P ↔ OIBridge.Equivalence.QfbRealizable P) ∧
+      (OIBridge.Equivalence.QfbRealizable P ↔ OIBridge.Equivalence.Stochastic P)
+@OIBridge.EquivalenceChain.isPermMatrix_of_stochastic_inverse : ∀ {n : Type u_1} [inst : Fintype n]
+  [inst_1 : DecidableEq n] {A B : Matrix n n ℝ},
+  A ∈ Matrix.rowStochastic ℝ n →
+    B ∈ Matrix.rowStochastic ℝ n → A * B = 1 ∨ B * A = 1 → ∃ σ, A = Equiv.Perm.permMatrix ℝ σ
+@OIBridge.HiddenMemory.capacity_floor : ∀ {Hist : Type u_1} {V : Type u_2} {H : Type u_3} [inst : Fintype Hist]
+  [inst_1 : Fintype V] [inst_2 : Fintype H] [inst_3 : DecidableEq Hist] [inst_4 : DecidableEq V]
+  [inst_5 : DecidableEq H] (R : OIBridge.HiddenMemory.Realization Hist V H) [Nonempty H],
+  OIBridge.HiddenMemory.memory R ≤
+      OIBridge.HiddenMemory.cmiBits R.w OIBridge.HiddenMemory.varHist OIBridge.HiddenMemory.varNow
+        OIBridge.HiddenMemory.varHid ∧
+    OIBridge.HiddenMemory.cmiBits R.w OIBridge.HiddenMemory.varHist OIBridge.HiddenMemory.varNow
+        OIBridge.HiddenMemory.varHid ≤
+      logb 2 ↑(Fintype.card H)
+@OIBridge.C3.c3_necessity : ∀ {Hist : Type u_1} {V : Type u_2} {H : Type u_3} [inst : Fintype Hist] [inst_1 : Fintype V]
+  [inst_2 : Fintype H] [inst_3 : DecidableEq Hist] [inst_4 : DecidableEq V] [inst_5 : DecidableEq H] [Nonempty H]
+  (R : OIBridge.HiddenMemory.Realization Hist V H) (L : ℕ),
+  OIBridge.HiddenMemory.cmiBits R.w OIBridge.HiddenMemory.varHist OIBridge.HiddenMemory.varNow
+      (OIBridge.C3.varFuture R L) ≤
+    logb 2 ↑(Fintype.card H)
+@OIBridge.RootedClassification.rootedMap_periodic : ∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] {H : Type u_2}
+  [inst_1 : Fintype H] (R : OIBridge.CausalReadback.RootedRealization V H),
+  OIBridge.RootedClassification.PeriodicFamily fun t => OIBridge.CausalReadback.rootedMap R t
+@OIBridge.RootedClassification.finiteRootedRealizable_iff_pper : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (Γ : ℕ → Matrix V V ℝ),
+  OIBridge.RootedClassification.FiniteRootedRealizable Γ ↔ OIBridge.RootedClassification.PPer Γ
+@OIBridge.RootedClassification.pper_of_finiteRootedRealizable : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {Γ : ℕ → Matrix V V ℝ},
+  OIBridge.RootedClassification.FiniteRootedRealizable Γ → OIBridge.RootedClassification.PPer Γ
+'OIBridge.Equivalence.finite_horizon_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.EquivalenceChain.isPermMatrix_of_stochastic_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.HiddenMemory.capacity_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.C3.c3_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RootedClassification.rootedMap_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RootedClassification.finiteRootedRealizable_iff_pper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.RootedClassification.pper_of_finiteRootedRealizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FinCapMin.xv_fc3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.fc3_fc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.fc2_fc1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.ent_le_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.fc3_fc3e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.l0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.l1_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.l1_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.pt_ent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.pts_fc1_fc3e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.s1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.s2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.s3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.geom_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.geom_ent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.s4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t1_one_sided_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.shiftRooted_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.point_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.mix_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t1_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t1_two_sided_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t4_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.finite_readout_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t4_fails_fc3e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t6a_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.rootedMap_row_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.tg_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.tg_ent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t6a_fails_fc1_fc3e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.ctr_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t6b_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.ctr_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.ctr_root_fc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t1_kernel_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCapMin.t4_restrict_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
