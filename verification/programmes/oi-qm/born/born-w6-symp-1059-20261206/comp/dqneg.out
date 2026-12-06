@@ -1,0 +1,5 @@
+blur at t=0 (l_0 = 0): DQ (i) holds: False (countercontrol green iff False)
+l_1 = [[1, 1, 1]]
+blur at t=1 along e_0 (in l_1: False ): DQ (i) holds: False (countercontrol green iff False)
+blur at sector P-1 inside the window: DQ (i) holds: False (countercontrol green iff False)
+q=3 L=4, blur at t=3 (l_3 = 0): DQ (i) holds: False (countercontrol green iff False)
