@@ -5,7 +5,9 @@ Plan: `PLAN.md` in this directory (accepted after independent review). Kernel fi
 v4.33.0, Mathlib and `OIBridge` at `main` `4a2c1d9bbffd72e13936fa194c1f607e90854a0e`. No
 `sorry`, no `native_decide`. Result review 1 (independent, non-author; #1796 comment 7454259089) of the first push and result
 review 2 (independent, non-author; #1796 comment 7454259367) of the later pushes: both ACCEPT WITH
-NITS; their findings are applied here.
+NITS; their findings are applied here. The confirming review of the Q1 revision and kernel build
+(independent, non-author; #1796 comment 7455296944) of `acb2ff7c`: ACCEPT WITH NITS; its findings
+are applied here.
 
 ***
 
@@ -1238,9 +1240,10 @@ end NoCopy
   removed; the "moved" part is a statement about the kernel map `waveRule d L 2 1` on the grid
   only, and read as a statement about OI's substratum it is conditional on ledger items (xiii),
   (viii) and (x).
-- OPEN: the copy results beyond the grid (SLICE on every torus: section 12), OF-4.2 for general
+- OPEN: the copy results beyond the grid, OF-4.2 for general
   bijections, OF-4.3, OF-5 and OF-6 (other than LIN-REC). No result of this stage is physical
-  measurement or preparation sourcing (section 4).
+  measurement or preparation sourcing (section 4). SLICE NO on every torus is proved in section 12
+  (`wave_noslice`).
 
 ## 11. Next
 
@@ -1256,9 +1259,10 @@ its criterion is `lin_rec` with the holder's own block as an input beside the en
 Section 10 answers it on the grid, proves the nothing-ready no-copy lemma for any surjective map,
 and closes with a stage report. The native and `waveRule` copy forms are not registered.
 
-## 12. Proposed next questions (not authorized)
+## 12. Proposed next questions (Q2 not authorized; Q1 authorized and built)
 
-Authorization: not authorized; this section is a proposal and no work under it has started.
+Authorization: as drafted, not authorized; this section was a proposal and no work under it had
+started. Q1 was later authorized and built (below, from "Q1: authorization"); Q2 is not authorized.
 Goal link: OF-4 and H-prep (#1794). Each question decides whether a capability that an observer
 needs (resetting a site; keeping a record) is supplied by the native update or must enter as a
 posit. Every reading for `waveRule` is conditional on ledger items (xiii), (viii) and (x).
@@ -1693,8 +1697,9 @@ exist, for other updates in the admissible class?
 - Nonlinear reversible rules: `leap F` with `F` not additive, which is still bijective.
 - *What it decides.* Which hypotheses of Q1 do the work in the native setting, and so whether
   the no-go is a property of the selected model or of second-order reversible updates in general.
-- *Likely counterexample.* For odd `q` the block is singular at some `t`, so the slice may be
-  prepared; a candidate preparing torus would then be a NEW finding against the generality of Q1.
+- *Likely counterexample.* At `q = 3` the block is singular at some `t` (control X2); other odd
+  `q` are unchecked. Where the block is singular the slice may be prepared; since Q1 assumes
+  characteristic 2, a preparing torus would show that characteristic 2 is load-bearing.
 - *Decision rule.* A case is PREP or SLICE YES only by exact computation over one period with the
   section 9 controls; any posit change that it would suggest is put to the owner under §A.29 and
   is not adopted.

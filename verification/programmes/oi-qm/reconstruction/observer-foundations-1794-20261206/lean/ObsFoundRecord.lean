@@ -2113,7 +2113,7 @@ section SiteReturn
 
 The abstract theorem is stated for an `R`-linear operator `F` on `ι → R`, `R` a commutative ring
 of characteristic 2 and `ι` any finite type, under two hypotheses: `F` is alternating for the
-dot product (`u ⬝ᵥ F u = 0`; in characteristic 2 this is a symmetric matrix with zero diagonal)
+dot product (`u ⬝ᵥ F u = 0`; implied, in characteristic 2, by a symmetric matrix with zero diagonal)
 and `F 1 = 0` (zero row sums). Then `u ⬝ᵥ F^k u = 0` for `k ≥ 1` (`dot_pow_self_char2`), and a
 site whose rest starts at `0` returns to its pair at even times and to the swapped pair at odd
 times under `leap F` (`site_return_lin`). The matrix statements over `ZMod 2` as registered,
