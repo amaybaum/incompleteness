@@ -77,8 +77,8 @@ Controls:
 - **C-A1.** At `d = 1` the two sharp effects `sharpEff (fun _ => 1)` and `sharpEff (fun _ => -1)`
   give the ball's product-test cone, and two half-spaces cut out `eball 1`. The hypothesis
   `2 ≤ d` of T-A1 and T-A1core cannot be dropped.
-- **C-A2.** The infinite sharp family, and the countable seed orbit of the identity and the reflections orthogonal to rational vectors at
-  `d = 3`, attain the cone equality.
+- **C-A2.** The infinite sharp family, and the countable seed orbit of the identity and the
+  reflections orthogonal to rational vectors at `d = 3`, attain the cone equality.
 - **C-A3.** At every `d ≥ 2` the hypotheses of `avail_infinite_of_V4` hold together, with
   `EffectsOn (eball d) avail` as well, witnessed by `fullAut d`, `sharpEff (axisVec _)` and
   `sharpUnitFamily d`. T-A1c is not vacuous.
