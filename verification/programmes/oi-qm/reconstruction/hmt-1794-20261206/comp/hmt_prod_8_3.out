@@ -1,0 +1,54 @@
+control nu=point T=[0, 1] R=[2, 3] s=2: numerical Red=1.000000000000 exact=1 pass
+control nu=uniform T=[0, 1] R=[2, 3] s=2: numerical Red=-1.000000000000 exact=-1 pass
+control nu=point T=[0, 1] R=[6, 7] s=2: numerical Red=1.000000000000 exact=1 pass
+control nu=uniform T=[0, 1] R=[6, 7] s=2: numerical Red=-1.000000000000 exact=-1 pass
+control nu=point T=[0, 7] R=[1, 2] s=2: numerical Red=1.000000000000 exact=1 pass
+control nu=uniform T=[0, 7] R=[1, 2] s=2: numerical Red=-1.000000000000 exact=-1 pass
+control nu=point T=[0, 7] R=[5, 6] s=2: numerical Red=1.000000000000 exact=1 pass
+control nu=uniform T=[0, 7] R=[5, 6] s=2: numerical Red=-1.000000000000 exact=-1 pass
+control nu=point T=[0] R=[1] s=1: numerical Red=1.000000000000 exact=1 pass
+control nu=uniform T=[0] R=[1] s=1: numerical Red=-1.000000000000 exact=-1 pass
+control nu=point T=[0, 1] R=[3] s=2: numerical Red=1.000000000000 exact=1 pass
+control nu=uniform T=[0, 1] R=[3] s=2: numerical Red=-1.000000000000 exact=-1 pass
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=point: Red=1.000000000000 D_cone=8.000000000000 Red-D_cone=-7.000e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=uniform: Red=-1.000000000000 D_cone=0.000000000000 Red-D_cone=-1.000e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=random0: Red=-0.895541639249 D_cone=0.554913643378 Red-D_cone=-1.450e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=random1: Red=-0.488733477462 D_cone=2.632638128390 Red-D_cone=-3.121e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=random2: Red=-0.034697540287 D_cone=3.885948373601 Red-D_cone=-3.921e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=random3: Red=0.442973933245 D_cone=5.214499007550 Red-D_cone=-4.772e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=random4: Red=0.799282895642 D_cone=7.115472245142 Red-D_cone=-6.316e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=random5: Red=0.034770375193 D_cone=4.175813830405 Red-D_cone=-4.141e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=two-point: Red=0.953912554544 D_cone=6.816386902842 Red-D_cone=-5.862e+00
+(L=8, q=3) T=[0, 1] R=[2, 3] s=2 nu=p=0: Red=-0.000000000000 D_cone=4.000000000000 Red-D_cone=-4.000e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=point: Red=1.000000000000 D_cone=8.000000000000 Red-D_cone=-7.000e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=uniform: Red=-1.000000000000 D_cone=0.000000000000 Red-D_cone=-1.000e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=random0: Red=-0.895541639249 D_cone=0.554913643378 Red-D_cone=-1.450e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=random1: Red=-0.488733477462 D_cone=2.632638128390 Red-D_cone=-3.121e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=random2: Red=-0.034697540287 D_cone=3.885948373601 Red-D_cone=-3.921e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=random3: Red=0.442973933245 D_cone=5.214499007550 Red-D_cone=-4.772e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=random4: Red=0.799282895642 D_cone=7.115472245142 Red-D_cone=-6.316e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=random5: Red=0.034770375193 D_cone=4.175813830405 Red-D_cone=-4.141e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=two-point: Red=0.953912554544 D_cone=6.816386902842 Red-D_cone=-5.862e+00
+(L=8, q=3) T=[0, 1] R=[6, 7] s=2 nu=p=0: Red=-0.000000000000 D_cone=4.000000000000 Red-D_cone=-4.000e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=point: Red=1.000000000000 D_cone=8.000000000000 Red-D_cone=-7.000e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=uniform: Red=-1.000000000000 D_cone=0.000000000000 Red-D_cone=-1.000e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=random0: Red=-0.895541639249 D_cone=0.554913643378 Red-D_cone=-1.450e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=random1: Red=-0.488733477462 D_cone=2.632638128390 Red-D_cone=-3.121e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=random2: Red=-0.034697540287 D_cone=3.885948373601 Red-D_cone=-3.921e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=random3: Red=0.442973933245 D_cone=5.214499007550 Red-D_cone=-4.772e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=random4: Red=0.799282895642 D_cone=7.115472245142 Red-D_cone=-6.316e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=random5: Red=0.034770375193 D_cone=4.175813830405 Red-D_cone=-4.141e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=two-point: Red=0.953912554544 D_cone=6.816386902842 Red-D_cone=-5.862e+00
+(L=8, q=3) T=[0, 7] R=[1, 2] s=2 nu=p=0: Red=-0.000000000000 D_cone=4.000000000000 Red-D_cone=-4.000e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=point: Red=1.000000000000 D_cone=8.000000000000 Red-D_cone=-7.000e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=uniform: Red=-1.000000000000 D_cone=0.000000000000 Red-D_cone=-1.000e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=random0: Red=-0.895541639249 D_cone=0.554913643378 Red-D_cone=-1.450e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=random1: Red=-0.488733477462 D_cone=2.632638128390 Red-D_cone=-3.121e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=random2: Red=-0.034697540287 D_cone=3.885948373601 Red-D_cone=-3.921e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=random3: Red=0.442973933245 D_cone=5.214499007550 Red-D_cone=-4.772e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=random4: Red=0.799282895642 D_cone=7.115472245142 Red-D_cone=-6.316e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=random5: Red=0.034770375193 D_cone=4.175813830405 Red-D_cone=-4.141e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=two-point: Red=0.953912554544 D_cone=6.816386902842 Red-D_cone=-5.862e+00
+(L=8, q=3) T=[0, 7] R=[5, 6] s=2 nu=p=0: Red=-0.000000000000 D_cone=4.000000000000 Red-D_cone=-4.000e+00
+controls: all pass
+max Red - D_cone at the exceptional configurations over 10 site laws: -1.000e+00 (tolerance 1e-09)

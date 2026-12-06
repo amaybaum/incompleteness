@@ -1,0 +1,2 @@
+factors of y^8-1 over F_3: [1, 1] ^1: 6 submodules; [2, 1] ^1: 6 submodules; [1, 0, 1] ^1: 12 submodules; [2, 1, 1] ^1: 12 submodules; [2, 2, 1] ^1: 12 submodules
+TOTAL L=8 q=3 media=62208 cases=167215104 NCC=0 NCC_ready=0 NCC_copy=0 NCC_ready_copy=0 NCH=137090 NCH_ready=612 NCH_copy=136639 NCH_ready_copy=608 C3fail=0 L2xfail=0 redpos=2741258 redpos_copy=2740626 copy_redle0=6093191 maxexcess=-99 minDK_NCC=-1 minDK_NCC_ready_copy=-1 minDK_NCH_ready_copy=9

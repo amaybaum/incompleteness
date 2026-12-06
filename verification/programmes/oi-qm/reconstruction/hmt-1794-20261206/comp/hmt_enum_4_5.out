@@ -1,0 +1,2 @@
+factors of y^4-1 over F_5: [1, 1] ^1: 8 submodules; [2, 1] ^1: 8 submodules; [3, 1] ^1: 8 submodules; [4, 1] ^1: 8 submodules
+TOTAL L=4 q=5 media=4096 cases=983040 NCC=0 NCC_ready=0 NCC_copy=0 NCC_ready_copy=0 NCH=1022 NCH_ready=3 NCH_copy=1022 NCH_ready_copy=3 C3fail=0 L2xfail=0 redpos=24512 redpos_copy=24512 copy_redle0=78652 maxexcess=-99 minDK_NCC=-1 minDK_NCC_ready_copy=-1 minDK_NCH_ready_copy=6

@@ -1,0 +1,2 @@
+factors of y^6-1 over F_3: [1, 1] ^3: 76 submodules; [2, 1] ^3: 76 submodules
+TOTAL L=6 q=3 media=5776 cases=4678560 NCC=0 NCC_ready=0 NCC_copy=0 NCC_ready_copy=0 NCH=8552 NCH_ready=24 NCH_copy=8552 NCH_ready_copy=24 C3fail=0 L2xfail=0 redpos=174838 redpos_copy=174838 copy_redle0=294598 maxexcess=-99 minDK_NCC=-1 minDK_NCC_ready_copy=-1 minDK_NCH_ready_copy=7

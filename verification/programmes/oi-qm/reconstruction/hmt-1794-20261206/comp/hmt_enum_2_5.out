@@ -1,0 +1,2 @@
+factors of y^2-1 over F_5: [1, 1] ^1: 8 submodules; [4, 1] ^1: 8 submodules
+TOTAL L=2 q=5 media=64 cases=640 NCC=0 NCC_ready=0 NCC_copy=0 NCC_ready_copy=0 NCH=0 NCH_ready=0 NCH_copy=0 NCH_ready_copy=0 C3fail=0 L2xfail=0 redpos=8 redpos_copy=8 copy_redle0=132 maxexcess=-99 minDK_NCC=-1 minDK_NCC_ready_copy=-1 minDK_NCH_ready_copy=-1
