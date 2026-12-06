@@ -2,7 +2,7 @@
 
 Research record of the first unit of the OI-DS double-slit family of QPHEN (#1210), executed on a research branch under the owner's approval (`amaybaum`, 2026-12-06, #914 comment 7462929069 and #1210 comment 7462929386): "Run DS-1 as posted on #1210: paper proofs, exact enumeration with the four controls, Lean for closed lemmas, on a research branch, one independent review; no merge, no premise change." Owner direction on Lean for this unit, recorded at #914 comment 7463135846: "substantive mathematical results should preferentially be developed in Lean wherever practical", and "Minimizing verification overhead should not mean minimizing the use of Lean as a scientific discovery tool."
 
-The plan is `PLAN.md`, the text of #1210 comment 7462717415 without its transport attribution footer. The prior-art map the plan cites as PA, `DS-PRIOR-ART.md`, is held outside the repository; not used as support. Its decision rule, controls and verdict labels were applied as written; the interpretation choices this execution had to make are listed in §6. Status: not independently reviewed; the one independent review the approval names is outstanding. No premise is added, weakened or adopted; the posit ledger is untouched.
+The plan is `PLAN.md`, the text of #1210 comment 7462717415 without its transport attribution footer. The prior-art map the plan cites as PA, `DS-PRIOR-ART.md`, is held outside the repository; not used as support. Its decision rule, controls and verdict labels were applied as written; the interpretation choices this execution had to make are listed in §6. Status: one independent non-author review returned REVISE; its fixes are applied in this record. No premise is added, weakened or adopted; the posit ledger is untouched.
 
 ## 1. Verdict
 
