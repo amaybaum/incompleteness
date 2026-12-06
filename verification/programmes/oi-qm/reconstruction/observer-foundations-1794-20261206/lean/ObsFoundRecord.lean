@@ -1833,6 +1833,149 @@ theorem control_prep_identity (t : ℕ) :
 
 end PrepControls
 
+section Copy
+
+variable {V A E : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E]
+
+/-- The holder-to-outside block of an additive dynamics after `t` steps. -/
+def linX (φ : AddMonoid.End (V × (A × E))) (t : ℕ) : V →+ A × E :=
+  (AddMonoidHom.snd V (A × E)).comp ((φ ^ t).comp (AddMonoidHom.inl V (A × E)))
+
+/-- The target-to-outside block of an additive dynamics after `t` steps. -/
+def linY (φ : AddMonoid.End (V × (A × E))) (t : ℕ) : A →+ A × E :=
+  (AddMonoidHom.snd V (A × E)).comp ((φ ^ t).comp
+    ((AddMonoidHom.inr V (A × E)).comp (AddMonoidHom.inl A E)))
+
+/-- The state after `t` steps splits into holder, target and environment contributions. -/
+theorem lin_split (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (v : V) (a : A) (e : E) :
+    (⇑φ)^[t] (v, (a, e)) = (φ ^ t) (v, 0) + (φ ^ t) (0, (a, 0)) + (φ ^ t) (0, (0, e)) := by
+  rw [← AddMonoid.End.coe_pow, ← map_add, ← map_add]
+  congr 1
+  ext <;> simp
+
+/-- `lin_rec` with the free input's map first and the target's map second. -/
+theorem rec_iff_comap {W R : Type*} [AddCommGroup W] (N : V →+ W) (M : A →+ W) (c : W)
+    (f : A → R) :
+    (∃ dec : W → R, ∀ v a, dec (N v + M a + c) = f a) ↔
+      ∀ a a', a - a' ∈ N.range.comap M → f a = f a' := by
+  have h : (∃ dec : W → R, ∀ v a, dec (N v + M a + c) = f a) ↔
+      (∃ d : W → R, ∀ a v, d (M a + N v + c) = f a) :=
+    ⟨fun ⟨d, h⟩ => ⟨d, fun a v => by rw [add_comm (M a)]; exact h v a⟩,
+     fun ⟨d, h⟩ => ⟨d, fun v a => by rw [add_comm (N v)]; exact h a v⟩⟩
+  rw [h]
+  exact lin_rec M N c f
+
+/-- With no free input, `M a + c` records `f a` iff `f` is constant on the cosets of `ker M`. -/
+theorem rec_iff_ker {W R : Type*} [AddCommGroup W] (M : A →+ W) (c : W) (f : A → R) :
+    (∃ dec : W → R, ∀ a, dec (M a + c) = f a) ↔ ∀ a a', a - a' ∈ M.ker → f a = f a' := by
+  classical
+  constructor
+  · rintro ⟨d, h⟩ a a' ha
+    rw [AddMonoidHom.mem_ker, map_sub, sub_eq_zero] at ha
+    rw [← h a, ← h a', ha]
+  · intro h
+    refine ⟨fun w => if hw : ∃ a, M a + c = w then f hw.choose else f 0, fun a => ?_⟩
+    have hw : ∃ a', M a' + c = M a + c := ⟨a, rfl⟩
+    simp only [dif_pos hw]
+    refine h _ _ ?_
+    rw [AddMonoidHom.mem_ker, map_sub, sub_eq_zero]
+    exact add_right_cancel hw.choose_spec
+
+/-- Constancy on the cosets of two subgroups is constancy on the cosets of their join. -/
+theorem const_sup_iff {R : Type*} (K₁ K₂ : AddSubgroup A) (f : A → R) :
+    ((∀ a a', a - a' ∈ K₁ → f a = f a') ∧ (∀ a a', a - a' ∈ K₂ → f a = f a')) ↔
+      ∀ a a', a - a' ∈ K₁ ⊔ K₂ → f a = f a' := by
+  constructor
+  · rintro ⟨h₁, h₂⟩ a a' ha
+    obtain ⟨y, hy, z, hz, hyz⟩ := AddSubgroup.mem_sup.1 ha
+    have e₁ : f a = f (a - y) := h₁ _ _ (by simpa using hy)
+    have e₂ : f (a - y) = f a' := h₂ _ _ (by
+      have : a - y - a' = z := by rw [sub_right_comm, ← hyz, add_sub_cancel_left]
+      rw [this]; exact hz)
+    rw [e₁, e₂]
+  · intro h
+    exact ⟨fun a a' ha => h a a' (AddSubgroup.mem_sup_left ha),
+      fun a a' ha => h a a' (AddSubgroup.mem_sup_right ha)⟩
+
+/-- **Copy into a free holder.** The holder and the outside both record `f a`, whatever the
+holder's initial state, iff `f` is constant on the cosets of the join of the two free-holder
+record kernels. -/
+theorem lin_copy_free_holder {R : Type*} (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (e : E)
+    (f : A → R) :
+    ((∃ dec : V → R, ∀ v a, dec ((⇑φ)^[t] (v, (a, e))).1 = f a) ∧
+      (∃ dec' : A × E → R, ∀ v a, dec' ((⇑φ)^[t] (v, (a, e))).2 = f a)) ↔
+      ∀ a a', a - a' ∈ (linB φ t).range.comap (linM φ t) ⊔ (linX φ t).range.comap (linY φ t) →
+        f a = f a' := by
+  have hH : ∀ v a, ((⇑φ)^[t] (v, (a, e))).1 =
+      linB φ t v + linM φ t a + ((φ ^ t) (0, (0, e))).1 := by
+    intro v a; rw [lin_split]; rfl
+  have hO : ∀ v a, ((⇑φ)^[t] (v, (a, e))).2 =
+      linX φ t v + linY φ t a + ((φ ^ t) (0, (0, e))).2 := by
+    intro v a; rw [lin_split]; rfl
+  simp only [hH, hO]
+  rw [rec_iff_comap, rec_iff_comap, const_sup_iff]
+
+/-- **Copy into a ready holder.** From a fixed holder state `r`, the holder and the outside both
+record `f a` iff `f` is constant on the cosets of `ker (linM φ t) ⊔ ker (linY φ t)`. -/
+theorem lin_copy_ready_holder {R : Type*} (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (r : V)
+    (e : E) (f : A → R) :
+    ((∃ dec : V → R, ∀ a, dec ((⇑φ)^[t] (r, (a, e))).1 = f a) ∧
+      (∃ dec' : A × E → R, ∀ a, dec' ((⇑φ)^[t] (r, (a, e))).2 = f a)) ↔
+      ∀ a a', a - a' ∈ (linM φ t).ker ⊔ (linY φ t).ker → f a = f a' := by
+  have hH : ∀ a, ((⇑φ)^[t] (r, (a, e))).1 =
+      linM φ t a + (((φ ^ t) (r, 0)).1 + ((φ ^ t) (0, (0, e))).1) := by
+    intro a
+    rw [lin_split, Prod.fst_add, Prod.fst_add]
+    change _ = ((φ ^ t) (0, (a, 0))).1 + _
+    abel
+  have hO : ∀ a, ((⇑φ)^[t] (r, (a, e))).2 =
+      linY φ t a + (((φ ^ t) (r, 0)).2 + ((φ ^ t) (0, (0, e))).2) := by
+    intro a
+    rw [lin_split, Prod.snd_add, Prod.snd_add]
+    change _ = ((φ ^ t) (0, (a, 0))).2 + _
+    abel
+  simp only [hH, hO]
+  rw [rec_iff_ker, rec_iff_ker, const_sup_iff]
+
+end Copy
+
+section CopyControls
+
+/-- The CNOT-type step: the target bit is added into the holder. -/
+def freeAdd : AddMonoid.End (ZMod 2 × (ZMod 2 × ZMod 2)) where
+  toFun s := (s.1 + s.2.1, s.2)
+  map_zero' := rfl
+  map_add' _ _ := Prod.ext (add_add_add_comm _ _ _ _) rfl
+
+/-- Control (negative): the swap transfers the target bit and leaves no copy outside. -/
+theorem control_copy_swap (r e : ZMod 2) :
+    ¬ ((∃ dec : ZMod 2 → ZMod 2, ∀ a, dec ((⇑prepSwap)^[1] (r, (a, e))).1 = a) ∧
+      (∃ dec' : ZMod 2 × ZMod 2 → ZMod 2, ∀ a, dec' ((⇑prepSwap)^[1] (r, (a, e))).2 = a)) := by
+  rintro ⟨-, dec', h⟩
+  have h0 : dec' (r, e) = 0 := h 0
+  have h1 : dec' (r, e) = 1 := h 1
+  rw [h0] at h1
+  exact absurd h1 (by decide)
+
+/-- Control (positive): a CNOT-type step copies the target bit into a holder prepared at `0`. -/
+theorem control_copy_cnot (e : ZMod 2) :
+    (∃ dec : ZMod 2 → ZMod 2, ∀ a, dec ((⇑freeAdd)^[1] (0, (a, e))).1 = a) ∧
+      (∃ dec' : ZMod 2 × ZMod 2 → ZMod 2, ∀ a, dec' ((⇑freeAdd)^[1] (0, (a, e))).2 = a) :=
+  ⟨⟨id, fun a => by change 0 + a = a; simp⟩, ⟨Prod.fst, fun _ => rfl⟩⟩
+
+/-- Control (negative): the same step copies nothing into a free holder. -/
+theorem control_copy_cnot_free (e : ZMod 2) :
+    ¬ ((∃ dec : ZMod 2 → ZMod 2, ∀ v a, dec ((⇑freeAdd)^[1] (v, (a, e))).1 = a) ∧
+      (∃ dec' : ZMod 2 × ZMod 2 → ZMod 2, ∀ v a, dec' ((⇑freeAdd)^[1] (v, (a, e))).2 = a)) := by
+  rintro ⟨⟨dec, h⟩, -⟩
+  have h0 : dec (0 + 0) = 0 := h 0 0
+  have h1 : dec (1 + 1) = 1 := h 1 1
+  have hs : (1 : ZMod 2) + 1 = 0 + 0 := by decide
+  rw [hs, h0] at h1
+  exact absurd h1 (by decide)
+
+end CopyControls
+
 section Controls
 
 /-- **Control (REC-CHAR bound binds).** No bijection of `Fin 3 × Bool` lets a three-state holder
@@ -2014,3 +2157,12 @@ end ObsFound
 #print axioms ObsFound.wave_noslice_site_L3
 #print axioms ObsFound.wave_func_prep_L4
 #print axioms ObsFound.leap_prev_succ
+#print axioms ObsFound.lin_split
+#print axioms ObsFound.rec_iff_comap
+#print axioms ObsFound.rec_iff_ker
+#print axioms ObsFound.const_sup_iff
+#print axioms ObsFound.lin_copy_free_holder
+#print axioms ObsFound.lin_copy_ready_holder
+#print axioms ObsFound.control_copy_swap
+#print axioms ObsFound.control_copy_cnot
+#print axioms ObsFound.control_copy_cnot_free

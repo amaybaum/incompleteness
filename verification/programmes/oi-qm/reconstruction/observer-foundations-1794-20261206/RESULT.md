@@ -49,7 +49,9 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-4 native, the `t = 1` reason and the slot identity | `lin_prep_native_one`, `leap_prev_succ` | PROVED |
 | OF-4 native, kernel instances of the weaker-notion scan | `wave_noslice_site_L3` (auxiliaries `siteBoth`, `siteBoth_period`, `siteBoth_ne`), `wave_func_prep_L4` | PROVED |
 | Native recording into a free holder (section 10) | signatures registered, not built; scan in section 10 | OPEN |
-| Native copying, free and ready holder (section 10) | signatures registered, not built; scan in section 10 | OPEN |
+| Copy into a free or ready holder, additive criterion (section 10) | `linX`, `linY`, `lin_copy_free_holder`, `lin_copy_ready_holder`; auxiliaries `lin_split`, `rec_iff_comap`, `rec_iff_ker`, `const_sup_iff` | PROVED |
+| Copy controls (section 10) | `freeAdd`, `control_copy_swap`, `control_copy_cnot`, `control_copy_cnot_free` | PROVED |
+| Native and `waveRule` copy forms | not registered; scan in section 10 | OPEN |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -95,7 +97,7 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 83 propositions listed below. 81 print
+The file ends with one `#print axioms` line for each of the 92 propositions listed below. 90 print
 "depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
 "does not depend on any axioms".
 
@@ -182,6 +184,15 @@ The file ends with one `#print axioms` line for each of the 83 propositions list
     'ObsFound.wave_noslice_site_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.wave_func_prep_L4' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.leap_prev_succ' depends on axioms: [propext, Quot.sound]
+    'ObsFound.lin_split' depends on axioms: [propext, Quot.sound]
+    'ObsFound.rec_iff_comap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.rec_iff_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.const_sup_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_copy_free_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_copy_ready_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_copy_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_copy_cnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_copy_cnot_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -254,6 +265,7 @@ questions of #866 or the readiness records.
 | `lin_prep`, `lin_prep_proj` and their native and wave transfers | ELABORATING | Standard linear fact: constant output iff the block vanishes |
 | `lin_prep_surjective`, `lin_prep_never` | CONFIRMING | Bijectivity counting; the dual of A-THEOREM-RESULT |
 | `lin_prep_native_one` | ELABORATING | Exposes that full-state preparation of a second-order update asks for two slices; a modest hidden-assumption exposure |
+| `lin_copy_free_holder`, `lin_copy_ready_holder` | ELABORATING | Standard linear fact: two observability criteria joined; it separates copy from transfer |
 | Kernel instances `wave_noprep_site_L3`, `wave_noslice_site_L3`, `wave_func_prep_L4` | CONFIRMING | Kernel spot checks of the scan |
 | Scan: SLICE NO on 783 cases, FUNC YES on 711 | NEW at grid scope (exhaustive finite computation), BORDERLINE as to generality | Passes the productivity test: stronger than a restatement, and it constrains a capability (resetting a region's field values) while showing a weaker one (fixing parities). It is not a theorem, and its general form is OPEN |
 - OF-3 (`ready_copy_iff`, `copy_preserves_record`, `unready_reader_no_record`): CONFIRMING
@@ -1015,10 +1027,12 @@ readiness at all, and the positive control P1 is a swap. FREE YES is therefore n
 an observer can form records without readiness: it may be transfer of the target's content into
 the holder rather than a copy. The copy notion below separates the two.
 
-**Copy: registered signatures (not built).** The holder records `f` of the target's initial state,
+**Copy: registered signatures.** The holder records `f` of the target's initial state,
 and `f` of the target's initial state is still recoverable outside the holder (from the target and
-the environment at `t`). Registered before any proof attempt and before any computation for it;
-the statements type-check with `sorry` against the kernel file.
+the environment at `t`). Registered before any proof attempt and before any computation for it,
+and proved in the kernel file exactly as registered, with the auxiliary lemmas `lin_split`,
+`rec_iff_comap`, `rec_iff_ker` and `const_sup_iff` (section 1); `freeAdd` is the definition
+registered above.
 
 ```lean
 section Copy
@@ -1074,8 +1088,8 @@ end CopyControls
 - Controls, checked from the definitions: `control_copy_swap` (the swap does not copy, even into
   a ready holder); `control_copy_cnot` (`freeAdd`, a controlled-not, copies into a ready holder);
   `control_copy_cnot_free` (it does not copy into a free holder).
-- Native and `waveRule` forms, through `splitDyn` as for `lin_rec_free_holder_native` and
-  `lin_rec_free_holder_wave`, are registered before they are built, if approved.
+- Native and `waveRule` forms, through `splitDyn`, are not registered; for the native update the
+  evidence is the grid scan below.
 
 **Copy: decision rule (committed before the scan).**
 - Object, grid, cases and times as for the free-holder scan above. Rows of the outside are the
@@ -1134,6 +1148,35 @@ readiness for copying into a free holder is therefore supplied by the environmen
 holder in the COPY-FREE YES cases; it is not removed. The general torus is not examined.
 
 
+**Stage report: OF-3, OF-4 and the record-holder question.**
+
+- OF-3: ESTABLISHED (section 1) at the scope of finite holder and reader with an arbitrary readout
+  bijection `ψ`, not a native update. OF-3.1 as registered is REFUTED at an empty holder and
+  REFORMULATED with `[Nonempty V]`; the replacement, OF-3.2, the composite and the controls are
+  PROVED. Class: CONFIRMING (reversible classical copying).
+- OF-4: ESTABLISHED (section 1) for the additive preparation criterion only: a region is prepared
+  at `t` iff its own block `linB` vanishes (`lin_prep`), on additive updates with the rest fixed,
+  on `leap ⇑F` for additive `F` (`lin_prep_native`) and on the `waveRule` instance
+  (`lin_prep_wave`), with the weaker projection notions (`lin_prep_proj` and its transfers) also
+  PROVED. Over the grid of section 9 (exhaustive finite computation): NOPREP and SLICE NO on all
+  783 cases, FUNC YES on 711. These scans are not part of the verdict.
+- Record-holder question: the additive copy criteria `lin_copy_free_holder` and
+  `lin_copy_ready_holder` and their three controls are PROVED for additive maps of abelian groups;
+  they are not stated for `leap ⇑F` or `waveRule`. The free-holder recording statements are
+  registered and not built. Over the grid (exhaustive finite computation): FREE YES on 371 of 613
+  cases; this notion includes transfer. COPY-FREE YES on 353, only for holders of two or three
+  sites with a nonempty environment; COPY-READY YES on 599; every single-site holder and every
+  empty-environment case is COPY-FREE NO. No rung verdict is recorded for this question.
+- Readiness reading: on the grid, copying into a free holder occurs only with a ready
+  environment, so readiness is supplied by the environment rather than the holder; it is moved,
+  not removed. This is a statement about the kernel map `waveRule d L 2 1` on the grid only, not a
+  theorem; read as a statement about OI's substratum it is conditional on ledger items (xiii),
+  (viii) and (x). That nothing-ready copying of a balanced function is impossible for a
+  reversible map is a paper counting argument, consistent with the empty-environment cases.
+- OPEN: the general torus (the SLICE and copy results beyond the grid), OF-4.2 for general
+  bijections, OF-4.3, OF-5 and OF-6 (other than LIN-REC). No result of this stage is physical
+  measurement or preparation sourcing (section 4).
+
 ## 11. Next
 
 OF-4's additive criterion is kernel-checked on the native update (`lin_prep`, `lin_prep_native`,
@@ -1145,7 +1188,8 @@ structural route in hand. The next native question (assessment, from the OF-3/OF
 can `waveRule` record a target function into a holder whose own initial state is free, with the
 environment ready? It decides whether the native update needs readiness at the holder itself, and
 its criterion is `lin_rec` with the holder's own block as an input beside the environment.
-It is registered in section 10.
+It is registered in section 10, scanned on the grid there, and its additive copy criterion is
+proved; the stage report closes section 10.
 
 ## 12. Provenance
 
