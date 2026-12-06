@@ -8,7 +8,7 @@ where the herald classification gives a finite statement, one independent review
 no merge." Measurement criterion: owner decision on #914, comment 7463632907 (`amaybaum`,
 2026-12-06), criteria (a)–(c) as quoted in the plan. Base `main` at
 `2f8544bbd283031068d58b85402967915ad7ea9e`; branch `research/nprep-1060-20261206`. No premise,
-posit-ledger entry or manuscript is changed.
+posit-ledger entry or manuscript is changed. Review status: the one independent non-author review returned REVISE, with the mathematics, computations and controls confirmed and its wording fixes applied here.
 
 Goal link (§A.47): #1060 (BELL-SEL, BELL-QSET) and #868. The unit decides whether, in the additive
 (A5) class with kick settings, a native herald can select a law that is not a mixture of coset laws
@@ -21,7 +21,7 @@ additive update from a stated initial configuration is affine, and a herald that
 of a complete record selects an equal-weight mixture of coset laws whose components are reached by
 that complete record. Every native law is therefore a mixture of coset laws reached by native
 records, and |S_CHSH| ≤ 2 unless some component signals in a wing's complete readout state
-(T-NB). The rule of plan §6 is applied over green controls (§2): the classification of §4 meets
+(T-NB); this is kernel statements composed on paper, conditional on A5, H-KICK, H-REC, (iv), the canonical uniform measure on a coset arrangement and, for heralds that are arbitrary functions of a record, refinement closure (H-NPREP). The rule of plan §6 is applied over green controls (§2): the classification of §4 meets
 the CLOSED clause in both branches of H-READ; the CANDIDATE clause requires a native herald whose
 finer components no native record reaches, which N-PREP's refinement closure excludes by
 definition; no stalled step remains.
@@ -29,7 +29,7 @@ definition; no stalled step remains.
 Missing condition, named as the rule requires: |S| > 2 without record-level signalling needs at
 least one of (1) a non-additive update; (2) a physically restricted record class, in which the
 complete state of the herald region is not available as a preparation while a non-affine function
-of it is (failure of refinement closure); (3) measurement dependence (failure of (iv)). Not
+of it is (failure of refinement closure); (3) measurement dependence (failure of (iv)); (4) settings that are not kicks; (5) an initial law that is not uniform on a coset (a non-coset arrangement, such as C3's law arranged directly on the wings, or a non-canonical measure). Not
 established: absence of a mechanism outside the class (non-additive updates, general local
 bijection settings, measurement-dependent completions, the SM/GR state-dependent graph).
 
@@ -59,7 +59,7 @@ Paper. Under A5 the update φ is additive (Main §3.3, line 380); a located reco
 state of region P at time t' ≤ t, is π_P ∘ φ^{t'} applied to the initial state, an additive map ρ.
 Conditioning the uniform law on an initial coset c + K (the arranged configuration) on ρ = r
 leaves the uniform law on a coset of K ⊓ ker ρ; pushed to the pre-setting state by the additive
-φ^t it stays a coset law. A herald that is any function f of the record selects the union of the
+φ^t it stays a coset law; since the update is invertible ((p, c) ↦ (c, F(c) − p) has inverse (c, n) ↦ (F(c) − n, c)), the record is also an additive function of the pre-setting state, the form `herald_chsh_le_two` uses (paper). A herald that is any function f of the record selects the union of the
 fibres in f^{−1}(true); all nonempty fibres have the same size, so the selected law is the
 equal-weight mixture of the N-PREP laws of the complete record, and each component is reached by
 that complete record (refinement closure holds trivially: the refining record is the same region's
@@ -95,9 +95,9 @@ that hypothesis with complete-record no-signalling of the components: the margin
 wing's complete state on a coset x₀ + K′ at two base points agree iff their difference maps into
 Y(K′). The condition depends only on K ⊓ ker ρ and the kicks, not on the component, so either
 every component of a herald law signals or none does. With a single coset law this is
-`coset_chsh_le_two` (the plan's §3 observation, the structure of Fine's theorem), proved through
+`coset_chsh_le_two` (the plan's §3 observation, the remote kick is absorbed by a translation in the coset's subgroup), proved through
 the explicit local model `weighted_local_model`. Mixtures of such laws with setting-independent
-weights stay within |S| ≤ 2 (convexity; paper).
+weights stay within |S| ≤ 2 (convexity; paper). These statements are elementary and not new in substance: the same mechanism gives the local models of epistricted toy theories (Spekkens 2007; Bartlett, Rudolph and Spekkens 2012; Catani and Browne 2017) and is close to the nonnegative discrete Wigner representation of odd-dimensional stabilizer theory (Gross 2006); the explicit local model makes Fine's (1982) equivalence unnecessary here.
 
 H-READ is not used by these statements: the bound holds for arbitrary outcome functions of the
 complete readout states and arbitrary heralds of a complete record. The read rule decides only
@@ -109,7 +109,7 @@ whether refinement closure is needed (affine branch: no; arbitrary branch: yes).
 | `coset_chsh_le_two` | kernel | — |
 | `herald_chsh_le_two` | kernel | — |
 | `ns_iff` (the hypothesis is complete-record no-signalling of the components) | kernel | — |
-| T-NB for the additive class: every native law satisfies T-NB | kernel statements plus paper composition (§3, §4) | A5, H-KICK, H-NPREP with refinement closure (arbitrary branch only), H-REC as the no-signalling standard, (iv) on the herald and device states |
+| T-NB for the additive class: every native law satisfies T-NB | kernel statements plus paper composition (§3, §4) | A5, H-KICK, H-NPREP with refinement closure (arbitrary branch only), H-REC as the no-signalling standard, (iv) on the herald and device states, the canonical uniform measure on a coset arrangement, invertibility of the update (§3) |
 | on the native ring (configurations below), 242112 herald-selected laws inside the cone: all 216396 with non-signalling components have max \|S\| = 2; 25716 have a signalling component (max \|S\| = 4, T-NB's first alternative) | exhaustive finite computation (`comp/steps.py`, S2) | the enumerated instances |
 | plan §3 enumeration re-derived: coset laws on Z_n × Z_n with joint kick shifts, n = 2, 3, 4 (5, 6, 15 subgroups), max \|S\| = 2 under complete-record no-signalling | exhaustive finite computation (S0) | fixed outcome functions |
 
@@ -122,9 +122,9 @@ Two observations recorded with their layer and not used by the verdict. (i) Plan
 "4 without" no-signalling for n = 2, 3, 4; with outcome functions fixed and settings entering only
 through the kicks, S0 gives 2 for n = 2 (on Z_2 every kick-shifted readout and every outcome
 function is affine, so q ⊕ r cannot equal ab) and 4 for n = 3, 4. The discrepancy concerns a
-countercontrol figure of the plan's reviewer observation, not the bound. (ii) Restricted-record
+countercontrol figure of the plan's reviewer observation, not the bound: the plan's 4 at n = 2 is reproduced when outcome functions may depend on the local setting (q_{A,a}, q_{B,b}), and with complete-record no-signalling the maximum stays 2 (independent review, exhaustive finite computation, n = 2, 3; the local model extends directly, not kernel-checked). (ii) Restricted-record
 case on the ring: 1364 laws whose mixture is no-signalling in complete records while each
-component signals; none exceeds |S| = 2 in the enumerated configurations. These laws lie outside
+component signals; none exceeds |S| = 2 in the enumerated configurations; 572 of them have the full herald set and are plain coset laws, already bounded by `coset_chsh_le_two`, and the 792 with a proper herald set all lie on Z_2. These laws lie outside
 N-PREP's refinement closure; the abstract C3 law shows the case can reach 3. Exhaustive finite
 computation, enumerated instances only.
 
@@ -174,7 +174,7 @@ since `ns_iff`'s condition depends only on K ⊓ ker ρ and the kicks (CONFIRMIN
   the state-dependent graph: outside this unit's scope.
 - Heralds recorded after the settings but outside both setting cones: not treated (N-PREP fixes
   t' ≤ t).
-- The plan §3 figure "4 without" for n = 2 (§4, observation (i)).
+
 
 ## 8. Reproduction
 
