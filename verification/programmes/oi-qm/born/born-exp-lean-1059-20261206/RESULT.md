@@ -7,7 +7,7 @@
   - it leaves every theorem reviewed at `96304937` unchanged.
 - `PLAN.md`, blob `92af655371577e4bbe839c0dcd86685952bc8474`, unchanged since the accepted plan `255a8336`.
 
-The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS. The nits are applied here. An independent non-author review of `a4d3bd4a` and `78102b18` covered the cells `N = 6, 7`, `exists_nonforcing_four_points_p6` and the A3 registration: REVISE on one finding, with the mathematics accepted. The finding and its nits are applied here. All four B cells registered in §10 are proved (§10, Outcome of B); the proofs of the cells `N = 4, 5` are not yet reviewed. A3, seven arbitrary points at `p = 8`, is registered (§10.C) and not yet attempted.
+The result has had one independent non-author review, of the Lean results at `96304937`: ACCEPT WITH NITS (reproduced on PR #1797, comment 7454275117). The nits are applied here. A second independent non-author review, of `0ebece20`, covered the T3 section, the S6 record and the T5 table: ACCEPT WITH NITS (PR #1797, comment 7454275418). The nits are applied here. A third review confirmed their application at `be288f08` (CONFIRMED WITH NITS). The guiding draft pull request is #1797, linked from #1059 comment 7454277101. An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS. The nits are applied here. An independent non-author review of `a4d3bd4a` and `78102b18` covered the cells `N = 6, 7`, `exists_nonforcing_four_points_p6` and the A3 registration: REVISE on one finding, with the mathematics accepted. The finding and its nits are applied here. All four B cells registered in §10 are proved (§10, Outcome of B). An independent non-author review of `a9aaf2de` covered the cells `N = 4, 5`: ACCEPT WITH NITS. The nits are applied here. A3, seven arbitrary points at `p = 8`, is registered (§10.C) and not yet attempted.
 
 This record authorizes nothing (§A.45 rule 3), adopts no premise and changes no manuscript, ledger or status surface. Landing is a separate owner decision (§A.46 item 8).
 
@@ -123,13 +123,15 @@ No control failed, so the verdicts above may be printed.
 | T3(ii), well-chosen points | Carries T2(ii)'s classification (NEW, provisional); a restatement of `disjoint_of_admissible_face_p6_N4` as a point-set statement, not a separate finding |
 | A1 (`disjoint_of_admissible_five_points_p6`) | NEW, provisional pending the same S6 survey as T2(ii) (§8). It implies the T2(ii) cells, whose grids supply five or six such points, so T2(ii) and A1 are one finding at `p = 6`, counted once |
 | B cells (`disjoint_of_admissible_face_p8_N6`, `_N7`, via `disjoint_of_admissible_face_p8_of_six_le`) | NEW, provisional pending the same S6 survey (§8). It meets the productivity test: cells `N = 6, 7` with `4 ≤ N ≤ 2r − 1` are decided at `r = 4`. Its method is A1's, at index 3 |
-| B cells `N = 4, 5` (`disjoint_of_admissible_face_p8_N4`, `_N5`, via `disjoint_of_admissible_face_p8_of_pairs`) | NEW, provisional pending the same S6 survey (§8). Its method differs from A1's: a linear functional on two reciprocal pairs of grid roots, nonnegative on every row, with no real-rootedness |
+| B cells `N = 4, 5` (`disjoint_of_admissible_face_p8_N4`, `_N5`, via `disjoint_of_admissible_face_p8_of_pairs`) | NEW, provisional pending the same S6 survey (§8). It uses T2(ii)'s reciprocal pairs, with a new row-positivity certificate (`pairV_nonneg`, `pairT_sq`) in place of interpolation and `faceP3_cs`, and no real-rootedness. It differs from A1's method, and says nothing about arbitrary points. `disjoint_of_admissible_face_p8_of_pairs` with `k = 2`, `l = 1` also applies at `N = 6, 7` (an elementary check, not kernel-checked for general `N`), so the B cells `N = 4..7` are one finding at `p = 8`, counted once. |
 | `exists_nonforcing_four_points_p6` | CONFIRMING; `exists_nondisjoint_admissible_N3 3` as a point-set statement |
 | Controls | CONFIRMING |
 
 **Exposed assumption.** The result exposes one hidden assumption: that the interpolation count `2r` (T1, T3(i)) is the threshold. The T2(ii) proofs use two further ingredients, which degree counting ignores; A1 (§10, Outcome) shows that the first is not needed at `p = 6`:
 - *Reciprocal pairs on every counting grid.* `faceX_mul_symm` gives `x_k · x_{N−k} = 1`, and at even `N` the midpoint gives `x = 1`.
 - *The `r = 3` coefficient inequality.* `faceP3_cs` gives `9 p₃² ≤ 16 p₄ p₂`. It is proved row by row, from `β² ≤ αγ` and the identity `16XZ − 9Y² = 144(αγ − β²)(α²γ² + 4β⁴)`, and summed by a discriminant argument.
+
+At `p = 8` the cells `N = 4, 5` are proved with the reciprocal pairs; whether five or six arbitrary points force at `p = 8` is not decided by them.
 
 **S6 record.** The check looked for a finite-sample, nonnegative-input or carrier-size version of the isometry theorems. Who searched what:
 - **Reviewer.** One web search, on finite-set and nonnegative-input p-norm preservers. It returned whole-space p-isometry results (Li–So and its summaries) and parallel-pair preservers (arXiv:2407.19276).
@@ -223,7 +225,7 @@ The owner conditions are #1059 comment 7453643987. Each is met as follows:
   - **T3(ii) for arbitrary points.** Evidence level: `r = 3` decided for five points (A1), one non-forcing four-point grid at `r = 2` and at `r = 3`. Missing: other `r`, and the four-point sets. Would resolve it: a kernel theorem, or a witness for a specified set.
   - An independent non-author review of `1307312b` covered A1, its lemmas and the reported statement: ACCEPT WITH NITS.
   - An independent non-author review of `a4d3bd4a` and `78102b18` covered the cells `N = 6, 7`, `exists_nonforcing_four_points_p6` and the A3 registration: REVISE on one finding, with the mathematics accepted.
-  - **Review of the cells `N = 4, 5`.** An independent non-author review of `disjoint_of_admissible_face_p8_of_pairs` and its lemmas is owed.
+  - An independent non-author review of `a9aaf2de` covered the cells `N = 4, 5`: ACCEPT WITH NITS.
   - **The novelty of T2(ii).** Evidence level: one reviewer web search, four author web searches, Aaronson §2 first-hand and one abstract first-hand (§4). Missing: first-hand checks of the sources listed in §4 as still owed. Those are the full text of Lyubich–Vaserstein, Reznick, the projective-cubature papers, the Pietsch literature, Li–So and the full text of arXiv:2407.19276, together with a survey of the design and cubature literature and of the literature on real-rooted polynomials and Newton's inequalities that A1 uses. Would resolve it: that check, or a located prior statement.
   - **H0–H3 and P6.** Missing: OI sources. Would resolve it: a sourced derivation on `main`.
   - Each of these may remain open.
@@ -389,15 +391,17 @@ The route needs two grid points in `(0, 1]` with distinct `u`, that is two disti
 
 **How the functional was found.** This was an exploratory floating-point computation. It is guidance, not evidence, and it is not committed. No label rests on it.
 - *Dual search.* It searched for weights on the grid points that annihilate the coefficients 0, 1, 7 and 8 and are nonnegative on every row `q⁴`. At `N = 4` and `N = 5` the search found a symmetric choice with a positive margin on a sample of rows. At `N = 3` there is no such choice: the annihilation conditions leave only the zero weights.
-- *Monotonicity.* For random rows it also showed that `(Σ_{j=2}^{6} a_j (y^j + y^{8−j}))/(y + y⁷)` decreases on `y ≥ 1`. The kernel proof uses this as the functional `V`.
+- *Monotonicity.* For random rows it also showed that `(Σ_{j=2}^{6} a_j (y^j + y^{8−j}))/(y + y⁷)` decreases on `y ≥ 1`. The kernel proof's functional `V` is, up to a positive factor, minus the divided difference of this function in `u = y + y⁻¹`.
 
-Because this computation found certificates and no counterexample, no witness search beyond it was run. The kernel proof decides both cells, so the WITNESS forms are refuted for them.
+Because this computation found certificates and no counterexample, no witness search beyond it was run. The kernel proof decides both cells, so the WITNESS forms are false for them.
 
 **Verdict for B (§10.B rule, least FORCED cell).**
 
 > p = 8: NOT-SHARP at N₀ = 4 (least FORCED cell; cells 1–3 WITNESS, cells 4–7 FORCED, N ≥ 8 FORCED by T1).
 
-The forcing threshold at `p = 8`, the least `N₀` such that every cell `N ≥ N₀` is FORCED, is therefore 4. Within the model, non-disjoint admissible pairs at `p = 8` exist exactly for `N ≤ 3`. That classification combines kernel theorems; it is not itself a single kernel theorem. No statement about growth in `r` is made.
+The forcing threshold at `p = 8`, the least `N₀` such that every cell `N ≥ N₀` is FORCED, is therefore 4. Within the model, non-disjoint admissible pairs at `p = 8` exist exactly for `N ≤ 3`. That classification combines kernel theorems, with cell 1 by the §7 containment rule; it is not itself a single kernel theorem. No statement about growth in `r` is made.
+
+Cells 4 and 5 are FORCED, so the §10.C consequences conditioned on their being OPEN or WITNESS do not arise: `N₀(8) = 4`, and the grids of cells 4 and 5 give no witness bearing on A3.
 
 ### C. Seven arbitrary points at p = 8 (registered after the B outcome)
 
@@ -449,3 +453,14 @@ The steps not yet checked are the case with a point at `t = 0` and the count of 
 - If A3 is proved and cell 5 is WITNESS, the six points of the `N = 5` grid do not force (given the elementary check that they lie on `s⁸ + t⁸ = 1` and are pairwise non-proportional), and that threshold is 7. If cell 4 were WITNESS, it would be at least 6.
 
 These are consequences, not results. No statement about growth in `r` is made.
+
+## 11. Stage report
+
+Within the finite model, under H0 and H1 and each statement's normalization hypothesis, and with every hypothesis status unchanged (§5, §7):
+- **Grid thresholds.** At `p = 4`, `p = 6` and `p = 8` the grid forcing threshold, the least `N₀` such that every cell `N ≥ N₀` is FORCED, is 4 (§3; §10, Outcome of B). Each is a combination of kernel theorems, with cell 1 by the §7 containment rule.
+- **Arbitrary points at `p = 6`.** A1 and `exists_nonforcing_four_points_p6` give an arbitrary-points threshold of exactly 5 (§10, Outcome of A).
+- **`p = 8` on the grid.** It is classified exactly: non-disjoint admissible pairs exist for `N ≤ 3` and for no `N ≥ 4`. Whether five or six arbitrary points force at `p = 8` is not decided.
+- **A3.** It is registered (§10.C) and not attempted.
+- **Candidate next question.** T2(iii) for every `r ≥ 2` at `N = 4, 5`, by a reciprocal-pair functional, is a candidate. It is not started, and starting it needs an owner decision and its own registration.
+
+No statement about growth in `r` is made. H0–H3 and P6 stay open, obligation (a) is unchanged, and the deferrals and suspensions of PLAN §8 are preserved.
