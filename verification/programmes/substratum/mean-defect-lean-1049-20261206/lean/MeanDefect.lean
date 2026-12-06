@@ -26,6 +26,12 @@ raised independently with probability `f j`; `mom s F f` is the first moment of 
   residual is `-(2/(3√3)) Im ∏ j, ν̂ j ω` (`meanResidual_eq`), so it vanishes iff that product is
   real (`meanResidual_eq_zero_iff`). Control: direct enumeration (`enumResidual_quarter`,
   `enumResidual_half`) against the formula (`residueFormula_quarter`, `residueFormula_half`).
+* Target 4: on any finite graph with neighbourhoods `N i`, for the two-time rule
+  `y(t+1) = G(∑_{N i} y(t)) - y(t-1)` with `G(n_i k - S) = 2k - G(S)`, an initial law invariant
+  under `y ↦ k - y` gives zero mean residual (`meanResidual_persist`) and zero mean block error
+  for any linear block map fixing constants and block update doubling them
+  (`meanBlockError_persist`) at every step; `R_q` meets the hypothesis on every graph of degree
+  six (`roundG_refl`, `meanResidual_persist_Rq`). The mechanism is `mean_antisymm_iterate`.
 -/
 
 open Finset
@@ -631,6 +637,139 @@ theorem residueFormula_half :
 
 end Residue
 
+/-! ## Target 4: reflection persistence of the mean residual and mean block error -/
+
+section Reflection
+
+set_option linter.unusedSectionVars false
+
+/-- Antisymmetric observables have zero mean under an involution-invariant finite law. -/
+theorem mean_antisymm_eq_zero {σ K M : Type*} [Field K] [CharZero K] [AddCommGroup M]
+    [Module K M] (R : σ → σ) (hR : Function.Involutive R) (s : Finset σ)
+    (hs : ∀ x ∈ s, R x ∈ s) (w : σ → K) (hw : ∀ x ∈ s, w (R x) = w x) (Ψ : σ → M)
+    (hΨ : ∀ x, Ψ (R x) = -Ψ x) :
+    ∑ x ∈ s, w x • Ψ x = 0 := by
+  have h : ∑ x ∈ s, w x • Ψ x = ∑ x ∈ s, w (R x) • Ψ (R x) :=
+    (sum_nbij' R R (fun x hx => hs x hx) (fun x hx => hs x hx) (fun x _ => hR x)
+      (fun x _ => hR x) (fun x _ => rfl)).symm
+  have h2 : ∑ x ∈ s, w (R x) • Ψ (R x) = -∑ x ∈ s, w x • Ψ x := by
+    rw [← sum_neg_distrib]
+    exact sum_congr rfl fun x hx => by rw [hw x hx, hΨ x, smul_neg]
+  rw [h2] at h
+  have h3 : (2 : K) • ∑ x ∈ s, w x • Ψ x = 0 := by
+    rw [two_smul]; nth_rewrite 1 [h]; exact neg_add_cancel _
+  exact (smul_eq_zero.mp h3).resolve_left two_ne_zero
+
+/-- Persistence: if the dynamics commutes with the involution and the observable is
+antisymmetric, its mean vanishes at every step from an invariant initial law. -/
+theorem mean_antisymm_iterate {σ K M : Type*} [Field K] [CharZero K] [AddCommGroup M]
+    [Module K M] (R : σ → σ) (hR : Function.Involutive R) (step : σ → σ)
+    (hcomm : ∀ x, step (R x) = R (step x)) (s : Finset σ)
+    (hs : ∀ x ∈ s, R x ∈ s) (w : σ → K) (hw : ∀ x ∈ s, w (R x) = w x) (Ψ : σ → M)
+    (hΨ : ∀ x, Ψ (R x) = -Ψ x) (t : ℕ) :
+    ∑ x ∈ s, w x • Ψ (step^[t] x) = 0 := by
+  have hc : Function.Commute step R := fun x => hcomm x
+  refine mean_antisymm_eq_zero R hR s hs w hw (fun x => Ψ (step^[t] x)) fun x => ?_
+  rw [(hc.iterate_left t) x, hΨ]
+
+variable {V : Type*} [Fintype V]
+
+/-- One step of the two-time rule `y(t+1) = G(∑_{j ∈ N i} y_j(t)) - y_i(t-1)` on the state
+`(y(t-1), y(t))`. -/
+def step (N : V → Finset V) (G : ℤ → ℤ) (x : (V → ℤ) × (V → ℤ)) : (V → ℤ) × (V → ℤ) :=
+  (x.2, fun i => G (∑ j ∈ N i, x.2 j) - x.1 i)
+
+/-- Reflection `y ↦ k - y` at both times. -/
+def refl (k : ℤ) (x : (V → ℤ) × (V → ℤ)) : (V → ℤ) × (V → ℤ) :=
+  (fun i => k - x.1 i, fun i => k - x.2 i)
+
+lemma refl_involutive (k : ℤ) : Function.Involutive (refl (V := V) k) := by
+  intro x; simp [refl]
+
+lemma step_refl (N : V → Finset V) (G : ℤ → ℤ) (k : ℤ)
+    (hG : ∀ i (S : ℤ), G ((N i).card * k - S) = 2 * k - G S) (x : (V → ℤ) × (V → ℤ)) :
+    step N G (refl k x) = refl k (step N G x) := by
+  simp only [step, refl, Prod.mk.injEq, true_and]
+  funext i
+  rw [sum_sub_distrib, sum_const, nsmul_eq_mul, hG]; ring
+
+/-- Mean residual at site `i`: `G(S_i) - α_i S_i`, with `S_i` the current neighbour sum. -/
+def residual (N : V → Finset V) (G : ℤ → ℤ) (α : V → ℝ) (x : (V → ℤ) × (V → ℤ)) :
+    V → ℝ :=
+  fun i => (G (∑ j ∈ N i, x.2 j) : ℝ) - α i * (∑ j ∈ N i, x.2 j : ℤ)
+
+lemma residual_refl (N : V → Finset V) (G : ℤ → ℤ) (k : ℤ)
+    (hG : ∀ i (S : ℤ), G ((N i).card * k - S) = 2 * k - G S) (α : V → ℝ)
+    (hα : ∀ i, ((N i).card : ℝ) * α i = 2) (x : (V → ℤ) × (V → ℤ)) :
+    residual N G α (refl k x) = -residual N G α x := by
+  funext i
+  simp only [residual, refl, Pi.neg_apply]
+  rw [sum_sub_distrib, sum_const, nsmul_eq_mul, hG]
+  push_cast
+  linear_combination (-(k : ℝ)) * hα i
+
+/-- Target 4, mean residual: zero at every step and every site from a reflection-invariant
+initial law, for any rule with `G(n_i k - S) = 2k - G(S)` and weights with `n_i α_i = 2`. -/
+theorem meanResidual_persist (N : V → Finset V) (G : ℤ → ℤ) (k : ℤ)
+    (hG : ∀ i (S : ℤ), G ((N i).card * k - S) = 2 * k - G S) (α : V → ℝ)
+    (hα : ∀ i, ((N i).card : ℝ) * α i = 2) (s : Finset ((V → ℤ) × (V → ℤ)))
+    (hs : ∀ x ∈ s, refl k x ∈ s) (w : (V → ℤ) × (V → ℤ) → ℝ) (hw : ∀ x ∈ s, w (refl k x) = w x)
+    (t : ℕ) :
+    ∑ x ∈ s, w x • residual N G α ((step N G)^[t] x) = 0 :=
+  mean_antisymm_iterate (refl k) (refl_involutive k) (step N G) (step_refl N G k hG) s hs w hw
+    _ (residual_refl N G k hG α hα) t
+
+/-- Block error of the linear surrogate: `P y(t+1) - (L (P y(t)) - P y(t-1))`, for a linear
+block map `P` fixing constants and a linear block update `L` doubling them. -/
+def blockError {B : Type*} (N : V → Finset V) (G : ℤ → ℤ) (P : (V → ℝ) →ₗ[ℝ] (B → ℝ))
+    (L : (B → ℝ) →ₗ[ℝ] (B → ℝ)) (x : (V → ℤ) × (V → ℤ)) : B → ℝ :=
+  P (fun i => ((step N G x).2 i : ℝ)) - (L (P (fun i => (x.2 i : ℝ))) - P (fun i => (x.1 i : ℝ)))
+
+lemma blockError_refl {B : Type*} (N : V → Finset V) (G : ℤ → ℤ) (k : ℤ)
+    (hG : ∀ i (S : ℤ), G ((N i).card * k - S) = 2 * k - G S) (P : (V → ℝ) →ₗ[ℝ] (B → ℝ))
+    (L : (B → ℝ) →ₗ[ℝ] (B → ℝ)) (hP : P (fun _ => 1) = fun _ => 1)
+    (hL : L (fun _ => 1) = fun _ => 2) (x : (V → ℤ) × (V → ℤ)) :
+    blockError N G P L (refl k x) = -blockError N G P L x := by
+  have hc : ∀ y : V → ℤ, (fun i => ((k - y i : ℤ) : ℝ)) =
+      (k : ℝ) • (fun _ => (1 : ℝ)) - fun i => (y i : ℝ) := by
+    intro y; funext i; simp
+  have hstep := step_refl N G k hG x
+  unfold blockError
+  rw [hstep]
+  simp only [refl]
+  rw [hc, hc, hc, map_sub, map_sub, map_sub, map_smul, map_smul, hP, map_sub, map_smul, hL]
+  funext b
+  have hPb : P (fun _ => 1) b = 1 := by rw [hP]
+  simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul]
+  rw [hPb]
+  ring
+
+/-- Target 4, mean block error: zero at every step from a reflection-invariant initial law. -/
+theorem meanBlockError_persist {B : Type*} (N : V → Finset V) (G : ℤ → ℤ) (k : ℤ)
+    (hG : ∀ i (S : ℤ), G ((N i).card * k - S) = 2 * k - G S) (P : (V → ℝ) →ₗ[ℝ] (B → ℝ))
+    (L : (B → ℝ) →ₗ[ℝ] (B → ℝ)) (hP : P (fun _ => 1) = fun _ => 1)
+    (hL : L (fun _ => 1) = fun _ => 2) (s : Finset ((V → ℤ) × (V → ℤ)))
+    (hs : ∀ x ∈ s, refl k x ∈ s) (w : (V → ℤ) × (V → ℤ) → ℝ) (hw : ∀ x ∈ s, w (refl k x) = w x)
+    (t : ℕ) :
+    ∑ x ∈ s, w x • blockError N G P L ((step N G)^[t] x) = 0 :=
+  mean_antisymm_iterate (refl k) (refl_involutive k) (step N G) (step_refl N G k hG) s hs w hw
+    _ (blockError_refl N G k hG P L hP hL) t
+
+/-- `R_q` satisfies the reflection hypothesis on every graph of degree six, for every `k`. -/
+theorem roundG_refl (k S : ℤ) : roundG (6 * k - S) = 2 * k - roundG S := by
+  unfold roundG; omega
+
+/-- Target 4 for `R_q` on any graph of degree six: the mean residual `G(S_i) - S_i/3`
+vanishes at every step and site from a law invariant under `y ↦ k - y`. -/
+theorem meanResidual_persist_Rq (N : V → Finset V) (h6 : ∀ i, (N i).card = 6) (k : ℤ)
+    (s : Finset ((V → ℤ) × (V → ℤ))) (hs : ∀ x ∈ s, refl k x ∈ s)
+    (w : (V → ℤ) × (V → ℤ) → ℝ) (hw : ∀ x ∈ s, w (refl k x) = w x) (t : ℕ) :
+    ∑ x ∈ s, w x • residual N roundG (fun _ => 1 / 3) ((step N roundG)^[t] x) = 0 :=
+  meanResidual_persist N roundG k (fun i S => by rw [h6 i]; exact roundG_refl k S)
+    (fun _ => 1 / 3) (fun i => by rw [h6 i]; norm_num) s hs w hw t
+
+end Reflection
+
 end MeanDefect
 
 #print axioms MeanDefect.aeval_momPoly
@@ -653,3 +792,7 @@ end MeanDefect
 #print axioms MeanDefect.residueFormula_quarter
 #print axioms MeanDefect.enumResidual_half
 #print axioms MeanDefect.residueFormula_half
+#print axioms MeanDefect.mean_antisymm_iterate
+#print axioms MeanDefect.meanResidual_persist
+#print axioms MeanDefect.meanBlockError_persist
+#print axioms MeanDefect.meanResidual_persist_Rq
