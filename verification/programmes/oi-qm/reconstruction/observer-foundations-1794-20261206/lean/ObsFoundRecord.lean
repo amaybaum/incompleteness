@@ -1613,6 +1613,194 @@ theorem wave_noprep_site_L3 (t : ℕ) :
 
 end WaveNoPrep
 
+section LinPrepWeak
+
+variable {V A E W : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E] [AddCommGroup W]
+
+/-- **OF-4, a quantity of the region.** From a ready rest `b`, an additive quantity `p` of the
+region is prepared at time `t` iff `p ∘ linB φ t = 0`. -/
+theorem lin_prep_proj (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (b : A × E) (p : V →+ W) :
+    (∃ w₀ : W, ∀ v : V, p ((⇑φ)^[t] (v, b)).1 = w₀) ↔ p.comp (linB φ t) = 0 := by
+  constructor
+  · rintro ⟨w₀, h⟩
+    ext v
+    have h1 := h v
+    have h0 := h 0
+    rw [lin_region, map_add] at h1 h0
+    rw [map_zero, map_zero, zero_add] at h0
+    rw [← h0] at h1
+    simpa using h1
+  · intro h
+    refine ⟨p (linC φ t b), fun v => ?_⟩
+    have hv := DFunLike.congr_fun h v
+    simp only [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply] at hv
+    rw [lin_region, map_add, hv, zero_add]
+
+end LinPrepWeak
+
+section LinPrepWeakNative
+
+open OIBridge.SecondOrderCircuit (leap)
+open OIBridge.SubstratumInterfaceAudit (waveRule)
+
+variable {ι Q W : Type} [DecidableEq ι] [AddCommGroup Q] [AddCommGroup W]
+
+/-- The current slot of a region's state. -/
+def curR (R : Finset ι) : (R → Q × Q) →+ (R → Q) :=
+  AddMonoidHom.compLeft (AddMonoidHom.snd Q Q) R
+
+/-- `lin_prep_proj` on the native second-order update. -/
+theorem lin_prep_proj_native (F : (ι → Q) →+ (ι → Q)) (R : Finset ι) (t : ℕ) (e : ι → Q × Q)
+    (p : (R → Q × Q) →+ W) :
+    (∃ w₀ : W, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
+        p (fun i : R => (leap ⇑F)^[t] x i) = w₀) ↔
+      p.comp (linB (splitDyn F R ∅ (Finset.disjoint_empty_right R)) t) = 0 := by
+  set hd := Finset.disjoint_empty_right R
+  rw [← lin_prep_proj (splitDyn F R ∅ hd) t (regionSplit R ∅ hd e).2 p]
+  constructor
+  · rintro ⟨w₀, hy⟩
+    refine ⟨w₀, fun v => ?_⟩
+    set s : (R → Q × Q) × (((∅ : Finset ι) → Q × Q) × ({i : ι // i ∉ R ∧ i ∉ (∅ : Finset ι)} → Q × Q)) :=
+      (v, (regionSplit R ∅ hd e).2)
+    set x := (regionSplit R ∅ hd).symm s
+    have hx : regionSplit R ∅ hd x = s := AddEquiv.apply_symm_apply _ s
+    have hxe : ∀ i, i ∉ R → x i = e i := by
+      intro i hi
+      have := congrFun (congrArg (fun s => s.2.2) hx) ⟨i, hi, by simp⟩
+      exact this
+    rw [splitDyn_iterate]
+    exact hy x hxe
+  · rintro ⟨w₀, h⟩
+    refine ⟨w₀, fun x hx => ?_⟩
+    have hs : (regionSplit R ∅ hd x).2 = (regionSplit R ∅ hd e).2 := by
+      exact Prod.ext (funext fun i => (Finset.notMem_empty _ i.2).elim) (funext fun i => hx i i.2.1)
+    have := h (regionSplit R ∅ hd x).1
+    have hp : (((regionSplit R ∅ hd x).1, (regionSplit R ∅ hd e).2) :
+        (R → Q × Q) × (((∅ : Finset ι) → Q × Q) × ({i : ι // i ∉ R ∧ i ∉ (∅ : Finset ι)} → Q × Q))) =
+        regionSplit R ∅ hd x := Prod.ext rfl hs.symm
+    rw [hp, splitDyn_iterate, AddEquiv.symm_apply_apply] at this
+    exact this
+
+/-- **The `t = 1` reason.** In the leap form one step copies the region's current slot into its
+previous slot, and writes minus the previous slot into the current slot: neither the region nor
+its current slice is prepared at `t = 1`. -/
+theorem lin_prep_native_one [Nontrivial Q] (F : (ι → Q) →+ (ι → Q)) (R : Finset ι)
+    (hR : R.Nonempty) :
+    linB (splitDyn F R ∅ (Finset.disjoint_empty_right R)) 1 ≠ 0 ∧
+      (curR R).comp (linB (splitDyn F R ∅ (Finset.disjoint_empty_right R)) 1) ≠ 0 := by
+  obtain ⟨i, hi⟩ := hR
+  obtain ⟨q, hq⟩ := exists_ne (0 : Q)
+  have hz : leap ⇑F (0 : ι → Q × Q) = 0 := map_zero (leapHom F)
+  have hout : ∀ (a : Q × Q), ∀ j, j ∉ R →
+      (fun k => if k ∈ R then a else 0 : ι → Q × Q) j = (0 : ι → Q × Q) j := by
+    intro a j hj
+    simp [hj]
+  constructor
+  · intro h
+    obtain ⟨y, hy⟩ := (lin_prep_native F R 1 0).2 h
+    have h0 := congrFun (hy 0 fun _ _ => rfl) ⟨i, hi⟩
+    have h1 := congrFun (hy _ (hout (0, q))) ⟨i, hi⟩
+    simp only [Function.iterate_one, hz] at h0 h1
+    have := congrArg Prod.fst (h1.trans h0.symm)
+    simp [OIBridge.SecondOrderCircuit.leap_apply, hi] at this
+    exact hq this
+  · intro h
+    obtain ⟨w, hy⟩ := (lin_prep_proj_native F R 1 0 (curR R)).2 h
+    have h0 := congrFun (hy 0 fun _ _ => rfl) ⟨i, hi⟩
+    have h1 := congrFun (hy _ (hout (q, 0))) ⟨i, hi⟩
+    simp only [Function.iterate_one, hz] at h0 h1
+    have := h1.trans h0.symm
+    change (leap ⇑F (fun k => if k ∈ R then (q, 0) else 0) i).2 = ((0 : ι → Q × Q) i).2 at this
+    have hc : OIBridge.SecondOrderCircuit.curOf (fun k => if k ∈ R then ((q, 0) : Q × Q) else 0) =
+        0 := by
+      funext k
+      by_cases hk : k ∈ R <;> simp [hk]
+    simp only [OIBridge.SecondOrderCircuit.leap_apply, hc, map_zero, hi, if_true] at this
+    simp at this
+    exact hq this
+
+/-- `lin_prep_proj` on the selected model's update (`waveRule`, `ZMod 2`, `α = 1`); its reading as
+the substratum's own update is conditional on ledger items (xiii), (viii) and (x). -/
+theorem lin_prep_proj_wave (d L : ℕ) [NeZero L]
+    (R : Finset (Fin d → ZMod L)) (t : ℕ) (e : (Fin d → ZMod L) → ZMod 2 × ZMod 2)
+    (p : (R → ZMod 2 × ZMod 2) →+ W) :
+    (∃ w₀ : W, ∀ x : (Fin d → ZMod L) → ZMod 2 × ZMod 2, (∀ i, i ∉ R → x i = e i) →
+        p (fun i : R =>
+          (⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ)^[t] x i) = w₀) ↔
+      p.comp (linB (splitDyn (waveHom d L 2 1) R ∅ (Finset.disjoint_empty_right R)) t) = 0 := by
+  have hφ : ⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ =
+      leap ⇑(waveHom d L 2 1) := rfl
+  rw [hφ]
+  exact lin_prep_proj_native (waveHom d L 2 1) R t e p
+
+/-- A one-site initial state on the ring `L = 3`: `(1, 1)` at site `0`, zero elsewhere. -/
+def siteBoth : (Fin 1 → ZMod 3) → ZMod 2 × ZMod 2 := fun i => if i = 0 then (1, 1) else 0
+
+theorem siteBoth_period : (leap ⇑(waveHom 1 3 2 1))^[3] siteBoth = siteBoth := by
+  decide
+
+theorem siteBoth_ne (r : ℕ) (hr : r < 3) : ((leap ⇑(waveHom 1 3 2 1))^[r] siteBoth 0).2 ≠ 0 := by
+  interval_cases r <;> decide
+
+/-- The current slot of the single site `{0}` of the ring `L = 3` is never prepared. -/
+theorem wave_noslice_site_L3 (t : ℕ) :
+    (curR ({0} : Finset (Fin 1 → ZMod 3)) (Q := ZMod 2)).comp
+      (linB (splitDyn (waveHom 1 3 2 1) {0} ∅ (Finset.disjoint_empty_right _)) t) ≠ 0 := by
+  intro h
+  obtain ⟨w, hy⟩ := (lin_prep_proj_native (waveHom 1 3 2 1) {0} t 0 (curR _)).2 h
+  have h0 := hy 0 fun _ _ => rfl
+  have h1 := hy siteBoth fun i hi => by
+    simp only [Finset.mem_singleton] at hi
+    simp [siteBoth, hi]
+  have h2 := congrFun (h1.trans h0.symm) ⟨0, Finset.mem_singleton_self _⟩
+  change ((leap ⇑(waveHom 1 3 2 1))^[t] siteBoth 0).2 =
+    ((leap ⇑(waveHom 1 3 2 1))^[t] (0 : (Fin 1 → ZMod 3) → ZMod 2 × ZMod 2) 0).2 at h2
+  have hz : (leap ⇑(waveHom 1 3 2 1))^[t] (0 : (Fin 1 → ZMod 3) → ZMod 2 × ZMod 2) = 0 :=
+    Function.iterate_fixed (f := leap ⇑(waveHom 1 3 2 1)) (map_zero (leapHom _)) t
+  have hq : ∀ q, (leap ⇑(waveHom 1 3 2 1))^[3 * q] siteBoth = siteBoth := by
+    intro q
+    induction q with
+    | zero => rfl
+    | succ q ih => rw [Nat.mul_succ, Function.iterate_add_apply, siteBoth_period, ih]
+  rw [hz, ← Nat.mod_add_div t 3, Function.iterate_add_apply, hq] at h2
+  exact siteBoth_ne (t % 3) (Nat.mod_lt _ (by norm_num)) h2
+
+/-- On the ring `L = 4`, the parity `π₀ + c₁` of the pair `{0, 1}` is prepared at `t = 2`. -/
+theorem wave_func_prep_L4 :
+    ∃ p : (({0, 1} : Finset (Fin 1 → ZMod 4)) → ZMod 2 × ZMod 2) →+ ZMod 2, p ≠ 0 ∧
+      p.comp (linB (splitDyn (waveHom 1 4 2 1) {0, 1} ∅ (Finset.disjoint_empty_right _)) 2) = 0 := by
+  have m0 : (0 : Fin 1 → ZMod 4) ∈ ({0, 1} : Finset (Fin 1 → ZMod 4)) := by simp
+  have m1 : (1 : Fin 1 → ZMod 4) ∈ ({0, 1} : Finset (Fin 1 → ZMod 4)) := by simp
+  let p : (({0, 1} : Finset (Fin 1 → ZMod 4)) → ZMod 2 × ZMod 2) →+ ZMod 2 :=
+    { toFun := fun y => (y ⟨0, m0⟩).2 + (y ⟨1, m1⟩).1
+      map_zero' := by simp
+      map_add' := fun y y' => by simp only [Pi.add_apply, Prod.snd_add, Prod.fst_add]; abel }
+  refine ⟨p, fun hp => ?_, ?_⟩
+  · have := DFunLike.congr_fun hp (fun _ => ((0 : ZMod 2), (1 : ZMod 2)))
+    change (1 : ZMod 2) + 0 = 0 at this
+    exact absurd this (by decide)
+  · rw [← lin_prep_proj_native (waveHom 1 4 2 1) {0, 1} 2 0 p]
+    refine ⟨0, fun x hx => ?_⟩
+    have hx' : x = fun j => if j = 0 then x 0 else if j = 1 then x 1 else 0 := by
+      funext j
+      by_cases h0 : j = 0
+      · simp [h0]
+      by_cases h1 : j = 1
+      · subst h1
+        rw [if_neg h0, if_pos rfl]
+      have : j ∉ ({0, 1} : Finset (Fin 1 → ZMod 4)) := by simp [h0, h1]
+      simp [h0, h1, hx j this]
+    have key : ∀ a b : ZMod 2 × ZMod 2,
+        ((leap ⇑(waveHom 1 4 2 1))^[2]
+            (fun j => if j = 0 then a else if j = 1 then b else 0) 0).2 +
+          ((leap ⇑(waveHom 1 4 2 1))^[2]
+            (fun j => if j = 0 then a else if j = 1 then b else 0) 1).1 = 0 := by
+      decide
+    rw [hx']
+    exact key (x 0) (x 1)
+
+end LinPrepWeakNative
+
 section PrepControls
 
 /-- The swap of the region with one rest coordinate. -/
@@ -1812,3 +2000,11 @@ end ObsFound
 #print axioms ObsFound.wave_noprep_site_L3
 #print axioms ObsFound.control_prep_swap
 #print axioms ObsFound.control_prep_identity
+#print axioms ObsFound.lin_prep_proj
+#print axioms ObsFound.lin_prep_proj_native
+#print axioms ObsFound.lin_prep_native_one
+#print axioms ObsFound.lin_prep_proj_wave
+#print axioms ObsFound.siteBoth_period
+#print axioms ObsFound.siteBoth_ne
+#print axioms ObsFound.wave_noslice_site_L3
+#print axioms ObsFound.wave_func_prep_L4

@@ -45,7 +45,9 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-4 native: criterion and instance | `linB`, `linC`, `lin_prep`, `lin_prep_surjective`, `lin_prep_never`, `lin_prep_native`, `lin_prep_wave`; auxiliary `lin_region` | PROVED |
 | OF-4 native: kernel instance of the scan | `wave_noprep_site_L3`; auxiliaries `siteOne`, `siteOne_period`, `siteOne_ne` | PROVED |
 | OF-4 controls | `prepSwap`, `control_prep_swap`, `control_prep_identity`; `lin_prep_never` | PROVED |
-| OF-4 native, weaker notions | signatures registered in section 9, not built | OPEN |
+| OF-4 native, weaker notions: criterion | `lin_prep_proj`, `curR`, `lin_prep_proj_native`, `lin_prep_proj_wave` | PROVED |
+| OF-4 native, the `t = 1` reason | `lin_prep_native_one` | PROVED |
+| OF-4 native, kernel instances of the weaker-notion scan | `wave_noslice_site_L3` (auxiliaries `siteBoth`, `siteBoth_period`, `siteBoth_ne`), `wave_func_prep_L4` | PROVED |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -79,7 +81,7 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 74 propositions listed below. 72 print
+The file ends with one `#print axioms` line for each of the 82 propositions listed below. 80 print
 "depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
 "does not depend on any axioms".
 
@@ -157,6 +159,14 @@ The file ends with one `#print axioms` line for each of the 74 propositions list
     'ObsFound.wave_noprep_site_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_prep_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_prep_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_prep_proj' depends on axioms: [propext, Quot.sound]
+    'ObsFound.lin_prep_proj_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_prep_native_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_prep_proj_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.siteBoth_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.siteBoth_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_noslice_site_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_func_prep_L4' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -701,11 +711,15 @@ matrix's agreement with `waveF` and `leap` (sum over the `2d` signed axis neighb
 multiplicity; `(c, π) ↦ (π, F(π) − c)`) is by reading the script against the kernel definitions,
 as for `comp/linrec.py`.
 
-**Weaker notions: registered signatures (not built).** A quantity `p` of the region's state
+**Weaker notions: registered signatures, built as registered.** A quantity `p` of the region's state
 (`p` additive) is prepared at `t` when `p` of the region's state is the same for every initial
 state of the region, with the rest fixed. The current slice alone is `p = curR R`; a nonzero
 linear function of the region's state is a nonzero `p` into `ZMod 2`. Registered before any proof
-attempt; they type-check with `sorry` against the kernel file.
+attempt, and built exactly as registered (labels in section 1). The proof of
+`wave_noslice_site_L3` adds the state `siteBoth` (`(1, 1)` at site `0`, zero elsewhere) with
+`siteBoth_period` (period 3) and `siteBoth_ne` (current slot of site `0` nonzero at `t = 0..2`),
+by `decide`; `wave_func_prep_L4` takes `p = π₀ + c₁` and checks the 16 initial states of the pair
+by `decide`. No `native_decide` is used.
 
 ```lean
 section LinPrepWeak
