@@ -23,6 +23,10 @@ Contents.
   on `s^(2r) + t^(2r) = 1` force disjoint supports, `r >= 2`.
 * T3 (ii), well-chosen points: `fewer_points_force_r3`. At `r = 3` five points of the `N = 4`
   grid, fewer than `2r + 1`, force disjoint supports.
+* A1: `disjoint_of_admissible_five_points_p6`. At `p = 6` any five pairwise non-proportional
+  real points on `s^6 + t^6 = 1` force disjoint supports. The proof combines `faceP3_cs` with
+  Newton's inequality for the second derivative of the face polynomial, which has only real
+  roots, and Rolle's theorem (`newton_bottom_strict`).
 * Controls: `face_norm_left`, `face_norm_right` (K-face), `identity_admissible`,
   `permPhase_face_admissible` (K-mono), `hadamard_face_admissible`, `hadamard_columns_overlap` (K-quad, `p = 2`),
   `stochastic_admissible_p1`, `half_admissible_p1_N4` (K-lin, `p = 1`), `not_forced_p4_N3`
@@ -995,6 +999,279 @@ theorem fewer_points_force_r3 :
     intro k hk
     exact h ⟨k, by omega⟩
 
+/-! ### A1: five arbitrary points at p = 6 -/
+
+/-- The `x²` coefficient of the face polynomial at `p = 6` vanishes only for disjoint pairs. -/
+lemma disjoint_of_coeff2 {m : ℕ} (a b : Fin m → ℂ) (h2 : (faceP 3 a b).coeff 2 = 0) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  rw [faceP3_coeff a b 2 le_rfl (by norm_num)] at h2
+  simp only [cube_coeff2] at h2
+  have hnn : ∀ i ∈ (Finset.univ : Finset (Fin m)),
+      0 ≤ 3 * (‖b i‖ ^ 2) ^ 2 * ‖a i‖ ^ 2
+        + 3 * ‖b i‖ ^ 2 * (2 * (a i * (starRingEnd ℂ) (b i)).re) ^ 2 := fun i _ => by positivity
+  have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 h2
+  intro i
+  have hi := hz i (Finset.mem_univ _)
+  have h1 : 0 ≤ 3 * (‖b i‖ ^ 2) ^ 2 * ‖a i‖ ^ 2 := by positivity
+  have h2' : 0 ≤ 3 * ‖b i‖ ^ 2 * (2 * (a i * (starRingEnd ℂ) (b i)).re) ^ 2 := by positivity
+  have h3 : (‖b i‖ ^ 2) ^ 2 * ‖a i‖ ^ 2 = 0 := by linarith
+  rcases mul_eq_zero.1 h3 with h | h
+  · right; simpa using h
+  · left; simpa using h
+
+/-- A real polynomial whose roots fill its degree keeps that property under differentiation
+(Rolle). -/
+lemma card_roots_derivative_eq (p : ℝ[X]) (h : Multiset.card p.roots = p.natDegree) :
+    Multiset.card (derivative p).roots = (derivative p).natDegree := by
+  have h1 := card_roots_le_derivative p
+  have h2 := card_roots' (derivative p)
+  rw [natDegree_derivative] at h2 ⊢
+  omega
+
+/-- A nonzero real polynomial with a set `S` of distinct roots and degree at most `|S| + 1`
+has all its roots real. -/
+lemma card_roots_eq_of_roots (p : ℝ[X]) (hp : p ≠ 0) (S : Finset ℝ)
+    (hS : ∀ x ∈ S, p.eval x = 0) (hdeg : p.natDegree ≤ S.card + 1) :
+    Multiset.card p.roots = p.natDegree := by
+  have hle : S.val ≤ p.roots := by
+    rw [Multiset.le_iff_subset S.nodup]
+    intro x hx
+    exact (mem_roots hp).2 (hS x hx)
+  obtain ⟨L, hL⟩ := (Multiset.prod_X_sub_C_dvd_iff_le_roots hp S.val).2 hle
+  have hL0 : L ≠ 0 := by rintro rfl; simp at hL; exact hp hL
+  have hR0 : (S.val.map fun a => X - C a).prod ≠ 0 := by
+    intro h; rw [h, zero_mul] at hL; exact hp hL
+  have hdegR : (S.val.map fun a => X - C a).prod.natDegree = S.card :=
+    natDegree_multiset_prod_X_sub_C_eq_card _
+  have hdegP : p.natDegree = S.card + L.natDegree := by
+    rw [hL, natDegree_mul hR0 hL0, hdegR]
+  have hroots : p.roots = S.val + L.roots := by
+    rw [hL, roots_mul (by rw [← hL]; exact hp), roots_multiset_prod_X_sub_C]
+  have hLc : Multiset.card L.roots = L.natDegree := by
+    have hL1 : L.natDegree ≤ 1 := by omega
+    rcases Nat.lt_or_ge L.natDegree 1 with h | h
+    · have := card_roots' L; omega
+    · have hd : L.natDegree = 1 := by omega
+      have hc1 : L.coeff 1 ≠ 0 := by
+        have := leadingCoeff_ne_zero.2 hL0; rwa [leadingCoeff, hd] at this
+      have hform : L = C (L.coeff 1) * X + C (L.coeff 0) :=
+        eq_X_add_C_of_natDegree_le_one (by omega)
+      have hev : ∀ z, L.eval z = L.coeff 1 * z + L.coeff 0 := fun z => by
+        conv_lhs => rw [hform]
+        simp only [eval_add, eval_mul, eval_C, eval_X]
+      have hroot : -(L.coeff 0) / L.coeff 1 ∈ L.roots := by
+        rw [mem_roots hL0, IsRoot.def, hev]
+        field_simp; ring
+      have h1 : 1 ≤ Multiset.card L.roots :=
+        Multiset.card_pos_iff_exists_mem.2 ⟨_, hroot⟩
+      have := card_roots' L; omega
+  rw [hroots, Multiset.card_add, hLc, hdegP]; simp
+
+/-- Coefficient invariants of `∏ (X - r)`: with `w = r⁻¹`, `c₁ = -c₀ Σ w` and
+`c₁² - 2 c₀ c₂ = c₀² Σ w²`. -/
+lemma prod_coeff_invariants (s : Multiset ℝ) (h0 : ∀ r ∈ s, r ≠ 0) :
+    ((s.map fun r => X - C r).prod).coeff 1
+        = -((s.map fun r => X - C r).prod).coeff 0 * (s.map fun r => r⁻¹).sum ∧
+      ((s.map fun r => X - C r).prod).coeff 1 ^ 2
+          - 2 * ((s.map fun r => X - C r).prod).coeff 0 * ((s.map fun r => X - C r).prod).coeff 2
+        = ((s.map fun r => X - C r).prod).coeff 0 ^ 2 * (s.map fun r => (r⁻¹) ^ 2).sum ∧
+      ((s.map fun r => X - C r).prod).coeff 0 ≠ 0 := by
+  induction s using Multiset.induction_on with
+  | empty => simp [coeff_one]
+  | cons r s ih =>
+    have hr : r ≠ 0 := h0 r (Multiset.mem_cons_self r s)
+    obtain ⟨i1, i2, i3⟩ := ih (fun x hx => h0 x (Multiset.mem_cons_of_mem hx))
+    set F := (s.map fun r => X - C r).prod
+    have e0 : (X - C r : ℝ[X]).coeff 0 = -r := by simp
+    have e1 : (X - C r : ℝ[X]).coeff 1 = 1 := by simp [coeff_X]
+    have e2 : (X - C r : ℝ[X]).coeff 2 = 0 := by simp [coeff_X]
+    simp only [Multiset.map_cons, Multiset.prod_cons, Multiset.sum_cons]
+    rw [coeff_mul_zero', coeff_mul_one', coeff_mul_two', e0, e1, e2]
+    have hr1 : r * r⁻¹ = 1 := mul_inv_cancel₀ hr
+    have hr2 : r ^ 2 * (r⁻¹) ^ 2 = 1 := by rw [← mul_pow, hr1, one_pow]
+    refine ⟨?_, ?_, ?_⟩
+    · linear_combination (-r) * i1 - F.coeff 0 * hr1
+    · linear_combination r ^ 2 * i2 - F.coeff 0 ^ 2 * hr2
+    · exact mul_ne_zero (neg_ne_zero.2 hr) i3
+
+/-- The sum of squares identity `k (k Σ w² - (Σ w)²) = Σ (k w - Σ w)²`. -/
+lemma card_mul_sum_sq_sub (s : Multiset ℝ) :
+    (Multiset.card s : ℝ) * ((Multiset.card s : ℝ) * (s.map fun w => w ^ 2).sum - s.sum ^ 2)
+      = (s.map fun w => ((Multiset.card s : ℝ) * w - s.sum) ^ 2).sum := by
+  have : (s.map fun w => ((Multiset.card s : ℝ) * w - s.sum) ^ 2)
+      = s.map fun w => (Multiset.card s : ℝ) ^ 2 * w ^ 2 - 2 * ((Multiset.card s : ℝ) * s.sum) * w
+          + s.sum ^ 2 := by
+    apply Multiset.map_congr rfl; intro w _; ring
+  rw [this, Multiset.sum_map_add, Multiset.sum_map_sub, Multiset.sum_map_mul_left,
+    Multiset.sum_map_mul_left, Multiset.map_id', Multiset.map_const', Multiset.sum_replicate,
+    nsmul_eq_mul]
+  ring
+
+/-- Newton's inequality at the bottom coefficients of a real-rooted polynomial of degree at
+most four with nonzero constant term, strict when two roots differ. -/
+lemma newton_bottom_strict (Q : ℝ[X]) (hQ : Multiset.card Q.roots = Q.natDegree)
+    (hdeg : Q.natDegree ≤ 4) (h0 : Q.coeff 0 ≠ 0) {x y : ℝ} (hx : x ∈ Q.roots)
+    (hy : y ∈ Q.roots) (hxy : x ≠ y) :
+    8 * Q.coeff 0 * Q.coeff 2 < 3 * Q.coeff 1 ^ 2 := by
+  have hQ0 : Q ≠ 0 := by rintro rfl; simp at h0
+  set s := Q.roots
+  have hs0 : ∀ r ∈ s, r ≠ 0 := by
+    intro r hr hr0; rw [hr0] at hr
+    have := (mem_roots hQ0).1 hr
+    rw [IsRoot.def, ← coeff_zero_eq_eval_zero] at this; exact h0 this
+  obtain ⟨i1, i2, i3⟩ := prod_coeff_invariants s hs0
+  set F := (s.map fun r => X - C r).prod
+  have hQF : Q = C Q.leadingCoeff * F := (C_leadingCoeff_mul_prod_multiset_X_sub_C hQ).symm
+  set c := Q.leadingCoeff
+  have hc : c ≠ 0 := leadingCoeff_ne_zero.2 hQ0
+  have q0 : Q.coeff 0 = c * F.coeff 0 := by rw [hQF, coeff_C_mul]
+  have q1 : Q.coeff 1 = c * F.coeff 1 := by rw [hQF, coeff_C_mul]
+  have q2 : Q.coeff 2 = c * F.coeff 2 := by rw [hQF, coeff_C_mul]
+  set w := s.map fun r => r⁻¹
+  set k : ℝ := ((Multiset.card w : ℕ) : ℝ)
+  have hk : k = Multiset.card s := by simp [k, w]
+  have hk4 : k ≤ 4 := by rw [hk, hQ]; exact_mod_cast hdeg
+  have hS2 : (s.map fun r => (r⁻¹) ^ 2).sum = (w.map fun v => v ^ 2).sum := by
+    simp [w, Multiset.map_map]
+  have hid : k * (k * (w.map fun v => v ^ 2).sum - w.sum ^ 2)
+      = (w.map fun v => (k * v - w.sum) ^ 2).sum := card_mul_sum_sq_sub w
+  have hkpos : 0 < k := by
+    rw [hk]; exact_mod_cast Multiset.card_pos_iff_exists_mem.2 ⟨x, hx⟩
+  have hnn : ∀ u ∈ w.map (fun v => (k * v - w.sum) ^ 2), 0 ≤ u := by
+    intro u hu; obtain ⟨v', _, rfl⟩ := Multiset.mem_map.1 hu; positivity
+  have hxw : (k * x⁻¹ - w.sum) ^ 2 ≤ (w.map fun v => (k * v - w.sum) ^ 2).sum :=
+    Multiset.single_le_sum hnn _ (Multiset.mem_map_of_mem _ (Multiset.mem_map_of_mem _ hx))
+  have hyw : (k * y⁻¹ - w.sum) ^ 2 ≤ (w.map fun v => (k * v - w.sum) ^ 2).sum :=
+    Multiset.single_le_sum hnn _ (Multiset.mem_map_of_mem _ (Multiset.mem_map_of_mem _ hy))
+  have hinv : x⁻¹ ≠ y⁻¹ := fun e => hxy (inv_injective e)
+  have hpos : 0 < (w.map fun v => (k * v - w.sum) ^ 2).sum := by
+    by_contra hle
+    push Not at hle
+    have a1 : k * x⁻¹ - w.sum = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.1
+      (le_antisymm (hxw.trans hle) (by positivity))
+    have a2 : k * y⁻¹ - w.sum = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.1
+      (le_antisymm (hyw.trans hle) (by positivity))
+    have : k * (x⁻¹ - y⁻¹) = 0 := by linarith
+    rcases mul_eq_zero.1 this with h | h
+    · exact absurd h hkpos.ne'
+    · exact hinv (by linarith)
+  have hspread : 0 < k * (w.map fun v => v ^ 2).sum - w.sum ^ 2 := by
+    rw [← hid] at hpos
+    by_contra hneg; push Not at hneg
+    nlinarith
+  have hS2nn : 0 ≤ (w.map fun v => v ^ 2).sum :=
+    Multiset.sum_nonneg (fun u hu => by obtain ⟨v, _, rfl⟩ := Multiset.mem_map.1 hu; positivity)
+  have h4 : 0 < 4 * (w.map fun v => v ^ 2).sum - w.sum ^ 2 := by nlinarith
+  have hF0 : 0 < F.coeff 0 ^ 2 := by positivity
+  have key : 3 * F.coeff 1 ^ 2 - 8 * F.coeff 0 * F.coeff 2
+      = F.coeff 0 ^ 2 * (4 * (w.map fun v => v ^ 2).sum - w.sum ^ 2) := by
+    have hw : (s.map fun r => r⁻¹).sum = w.sum := rfl
+    rw [← hS2]
+    have : F.coeff 0 * F.coeff 2 = (F.coeff 1 ^ 2 - F.coeff 0 ^ 2 * (s.map fun r => (r⁻¹) ^ 2).sum) / 2 := by
+      linarith
+    rw [mul_assoc 8, this, i1, hw]; ring
+  have hFpos : 0 < 3 * F.coeff 1 ^ 2 - 8 * F.coeff 0 * F.coeff 2 := by
+    rw [key]; exact mul_pos hF0 h4
+  rw [q0, q1, q2]
+  have hc2 : 0 < c ^ 2 := by positivity
+  nlinarith [mul_pos hc2 hFpos]
+
+/-- A1: at `p = 6`, any five pairwise non-proportional real points on `s^6 + t^6 = 1` at
+which the readout is normalized force disjoint supports. -/
+theorem disjoint_of_admissible_five_points_p6 {m : ℕ} (a b : Fin m → ℂ)
+    (pt : Fin 5 → ℝ × ℝ)
+    (hon : ∀ j, (pt j).1 ^ (2 * 3) + (pt j).2 ^ (2 * 3) = 1)
+    (hnp : ∀ j k, j ≠ k → (pt j).1 * (pt k).2 ≠ (pt k).1 * (pt j).2)
+    (h : ∀ j, ∑ i, ‖(((pt j).1 : ℝ) : ℂ) * a i + (((pt j).2 : ℝ) : ℂ) * b i‖ ^ (2 * 3) = 1) :
+    ∀ i, a i = 0 ∨ b i = 0 := by
+  set P := faceP 3 a b with hPdef
+  have hinj : ∀ j k, (pt j).2 ≠ 0 → (pt k).2 ≠ 0 → (pt j).1 / (pt j).2 = (pt k).1 / (pt k).2 →
+      j = k := by
+    intro j k hj hk hjk
+    by_contra hne
+    apply hnp j k hne
+    rw [div_eq_div_iff hj hk] at hjk; exact hjk
+  -- a finset of distinct real roots of `P`, with degree at most its size plus one
+  obtain ⟨S, hSroot, hScard, hdeg⟩ : ∃ S : Finset ℝ, (∀ x ∈ S, P.eval x = 0) ∧ 4 ≤ S.card ∧
+      P.natDegree ≤ S.card + 1 := by
+    by_cases h0 : ∃ j0, (pt j0).2 = 0
+    · obtain ⟨j0, hj0⟩ := h0
+      have hs0 : (pt j0).1 ^ (2 * 3) = 1 := by
+        have := hon j0; rw [hj0, zero_pow (by norm_num), add_zero] at this; exact this
+      have hnorm : ∑ i, ‖a i‖ ^ (2 * 3) = 1 := by
+        have := h j0
+        simp only [hj0, Complex.ofReal_zero, zero_mul, add_zero, norm_mul, mul_pow,
+          Complex.norm_real, Real.norm_eq_abs, pow_abs, hs0, abs_one, one_mul] at this
+        exact this
+      have htne : ∀ j, j ≠ j0 → (pt j).2 ≠ 0 := by
+        intro j hj hz
+        apply hnp j j0 hj
+        rw [hz, hj0]; ring
+      let x : Fin 5 → ℝ := fun j => (pt j).1 / (pt j).2
+      refine ⟨(Finset.univ.erase j0).image x, ?_, ?_, ?_⟩
+      · intro y hy
+        obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hy
+        have hj' := (Finset.mem_erase.1 hj).1
+        exact faceP_eval_point 3 a b _ _ (htne j hj') (hon j) (h j)
+      · rw [Finset.card_image_of_injOn]
+        · simp
+        · intro j hj k hk hjk
+          exact hinj j k (htne j (Finset.mem_erase.1 hj).1) (htne k (Finset.mem_erase.1 hk).1) hjk
+      · have := faceP_natDegree_le 3 a b hnorm
+        rw [Finset.card_image_of_injOn]
+        · simp; omega
+        · intro j hj k hk hjk
+          exact hinj j k (htne j (Finset.mem_erase.1 hj).1) (htne k (Finset.mem_erase.1 hk).1) hjk
+    · push Not at h0
+      let x : Fin 5 → ℝ := fun j => (pt j).1 / (pt j).2
+      have hxinj : Set.InjOn x (Finset.univ : Finset (Fin 5)) :=
+        fun j _ k _ hjk => hinj j k (h0 j) (h0 k) hjk
+      refine ⟨Finset.univ.image x, ?_, ?_, ?_⟩
+      · intro y hy
+        obtain ⟨j, _, rfl⟩ := Finset.mem_image.1 hy
+        exact faceP_eval_point 3 a b _ _ (h0 j) (hon j) (h j)
+      · rw [Finset.card_image_of_injOn hxinj]; simp
+      · have := faceP_natDegree_le' 3 a b
+        rw [Finset.card_image_of_injOn hxinj]; simp; omega
+  obtain ⟨hcs, hp4, hp2⟩ := faceP3_cs a b
+  rcases eq_or_lt_of_le hp2 with h2 | h2
+  · exact disjoint_of_coeff2 a b h2.symm
+  rcases eq_or_lt_of_le hp4 with h4 | h4
+  · exact disjoint_of_coeff4 a b h4.symm
+  exfalso
+  have hP0 : P ≠ 0 := by
+    intro hz
+    have : (faceP 3 a b).coeff 2 = 0 := by rw [← hPdef, hz, coeff_zero]
+    rw [this] at h2; exact lt_irrefl _ h2
+  have hPr := card_roots_eq_of_roots P hP0 S hSroot hdeg
+  set Q := derivative (derivative P)
+  have hQr : Multiset.card Q.roots = Q.natDegree :=
+    card_roots_derivative_eq _ (card_roots_derivative_eq _ hPr)
+  have hPdeg : P.natDegree ≤ 6 := faceP_natDegree_le' 3 a b
+  have hQdeg : Q.natDegree ≤ 4 := by
+    simp only [Q, natDegree_derivative]; omega
+  have hq0 : Q.coeff 0 = 2 * P.coeff 2 := by
+    simp only [Q, coeff_derivative]; norm_num; ring
+  have hq1 : Q.coeff 1 = 6 * P.coeff 3 := by
+    simp only [Q, coeff_derivative]; norm_num; ring
+  have hq2 : Q.coeff 2 = 12 * P.coeff 4 := by
+    simp only [Q, coeff_derivative]; norm_num; ring
+  have hQ0 : Q.coeff 0 ≠ 0 := by rw [hq0]; positivity
+  -- two distinct roots of `Q`, by Rolle
+  have hdist : 2 ≤ Q.roots.toFinset.card := by
+    show 2 ≤ (derivative (derivative P)).roots.toFinset.card
+    have r1 := card_roots_toFinset_le_derivative P
+    have r2 := card_roots_toFinset_le_derivative (derivative P)
+    have hsub : S ⊆ P.roots.toFinset := by
+      intro y hy; rw [Multiset.mem_toFinset, mem_roots hP0]; exact hSroot y hy
+    have := Finset.card_le_card hsub
+    omega
+  obtain ⟨x, hx, y, hy, hxy⟩ := Finset.one_lt_card.1 hdist
+  have hlt := newton_bottom_strict Q hQr hQdeg hQ0 (Multiset.mem_toFinset.1 hx)
+    (Multiset.mem_toFinset.1 hy) hxy
+  rw [hq0, hq1, hq2] at hlt
+  nlinarith [hcs]
+
 /-! ### Controls -/
 
 /-- K-mono: the identity is admissible in the matrix form of T1, at every `r ≥ 1`
@@ -1111,3 +1388,4 @@ end OIBorn.ExpThreshold
 #print axioms OIBorn.ExpThreshold.disjoint_of_admissible_points
 #print axioms OIBorn.ExpThreshold.fewer_points_force_r3
 #print axioms OIBorn.ExpThreshold.hadamard_columns_overlap
+#print axioms OIBorn.ExpThreshold.disjoint_of_admissible_five_points_p6
