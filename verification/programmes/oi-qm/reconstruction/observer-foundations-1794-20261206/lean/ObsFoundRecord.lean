@@ -2409,6 +2409,389 @@ theorem wave_site_free_no_record {R : Type*} (d L : ℕ) [NeZero L] (i : Fin d �
 
 end SiteReturn
 
+section R3
+
+open OIBridge.SecondOrderCircuit (leap curOf prevOf)
+open Polynomial (aeval)
+open Polynomial.Chebyshev (S)
+
+/-! ### 1. The general preparation criterion (Lemma C, criterion P, Lemma D) -/
+
+/-- Lemma C. From `(previous, current) = (x₀, x₁)`, the state after `t` steps of the
+second-order update with additive `F` is `(U_{t−1} x₁ − U_{t−2} x₀, U_t x₁ − U_{t−1} x₀)`, with
+`U_n = S ℤ n` evaluated at `F` (`U_{−1} = 0`, `U_{−2} = −1`). -/
+theorem leap_cheb {ι Q : Type} [DecidableEq ι] [AddCommGroup Q] (F : AddMonoid.End (ι → Q))
+    (t : ℕ) (x : ι → Q × Q) (i : ι) :
+    (leap ⇑F)^[t] x i =
+      (aeval F (S ℤ ((t : ℤ) - 1)) (curOf x) i - aeval F (S ℤ ((t : ℤ) - 2)) (prevOf x) i,
+       aeval F (S ℤ (t : ℤ)) (curOf x) i - aeval F (S ℤ ((t : ℤ) - 1)) (prevOf x) i) := by
+  sorry
+
+/-- Criterion P, slice form. With every site outside `R` fixed at `e`, the current slice of `R`
+after `t` steps does not depend on `R`'s initial pairs iff the `R × R` blocks of `U_t` and
+`U_{t−1}` vanish. -/
+theorem slice_prep_iff_cheb {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+    (F : AddMonoid.End (ι → Q)) (R : Finset ι) (t : ℕ) (e : ι → Q × Q) :
+    (∃ y : R → Q, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
+        (fun i : R => ((leap ⇑F)^[t] x i).2) = y) ↔
+      ∀ i ∈ R, ∀ j ∈ R, ∀ a : Q,
+        aeval F (S ℤ (t : ℤ)) (Pi.single j a) i = 0 ∧
+          aeval F (S ℤ ((t : ℤ) - 1)) (Pi.single j a) i = 0 := by
+  sorry
+
+/-- Criterion P, region form: in addition the `R × R` block of `U_{t−2}` vanishes. -/
+theorem region_prep_iff_cheb {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+    (F : AddMonoid.End (ι → Q)) (R : Finset ι) (t : ℕ) (e : ι → Q × Q) :
+    (∃ y : R → Q × Q, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
+        (fun i : R => (leap ⇑F)^[t] x i) = y) ↔
+      ∀ i ∈ R, ∀ j ∈ R, ∀ a : Q,
+        aeval F (S ℤ (t : ℤ)) (Pi.single j a) i = 0 ∧
+          aeval F (S ℤ ((t : ℤ) - 1)) (Pi.single j a) i = 0 ∧
+          aeval F (S ℤ ((t : ℤ) - 2)) (Pi.single j a) i = 0 := by
+  sorry
+
+/-- Lemma D. For a unit `s` of any ring, `U_n(s + s⁻¹) = Σ_{k=0}^{n} s^{n−2k}`. -/
+theorem cheb_add_inv {K : Type*} [Ring K] (s : Kˣ) (n : ℕ) :
+    aeval ((s : K) + ((s⁻¹ : Kˣ) : K)) (S ℤ (n : ℤ)) =
+      ∑ k ∈ Finset.range (n + 1), ((s ^ ((n : ℤ) - 2 * (k : ℤ)) : Kˣ) : K) := by
+  sorry
+
+/-! ### 2. The ring half-turn -/
+
+/-- R3-2. On the ring with even `L` and alphabet `ZMod q`, `q` odd, `qL/2` steps translate the
+whole configuration, both slots, by half the ring. -/
+theorem ring_half_turn (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i : Fin 1 → ZMod L) :
+    (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x i = x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) := by
+  sorry
+
+/-- R3-3. Under R3-2, every region disjoint from its half-turn translate is prepared at `qL/2`. -/
+theorem ring_region_prep (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (R : Finset (Fin 1 → ZMod L))
+    (hR : Disjoint R (R.image (· + fun _ => ((L / 2 : ℕ) : ZMod L)))) :
+    linB (splitDyn (waveHom 1 L q 1) R ∅ (Finset.disjoint_empty_right R)) (q * L / 2) = 0 := by
+  sorry
+
+/-- R3-1 (b). Every single site is prepared, both slots, at `qL/2`. -/
+theorem ring_site_prep (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q) (i : Fin 1 → ZMod L) :
+    linB (splitDyn (waveHom 1 L q 1) {i} ∅ (Finset.disjoint_empty_right _)) (q * L / 2) = 0 := by
+  sorry
+
+/-! ### 3. Even alphabets -/
+
+/-- R3-4. For even `q`, in every dimension and on every torus, no nonempty region's current
+slice is prepared at any time. At `q = 2` this is `wave_noslice`. -/
+theorem wave_noslice_even (d L q : ℕ) [NeZero L] (hq : Even q)
+    (R : Finset (Fin d → ZMod L)) (hR : R.Nonempty) (t : ℕ) :
+    (curR R (Q := ZMod q)).comp
+      (linB (splitDyn (waveHom d L q 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0 := by
+  sorry
+
+/-! ### 4. The ring characterization -/
+
+/-- R3-1, (a) ↔ (c). On the ring, some nonempty region's current slice is prepared at some time
+iff `L` is even and `q` is odd. -/
+theorem ring_slice_iff (L q : ℕ) [NeZero L] (hq : 2 ≤ q) :
+    (∃ (R : Finset (Fin 1 → ZMod L)) (_ : R.Nonempty) (t : ℕ),
+        (curR R (Q := ZMod q)).comp
+          (linB (splitDyn (waveHom 1 L q 1) R ∅ (Finset.disjoint_empty_right R)) t) = 0) ↔
+      Even L ∧ Odd q := by
+  sorry
+
+/-! ### 5. Recording -/
+
+/-- Case A, (L1) and (L2). At `qL/2` the region `R` holds the initial pairs of `R + L/2`, with
+every site free, and no site outside `R` depends on them. -/
+theorem ring_half_turn_swap (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (R : Finset (Fin 1 → ZMod L)) :
+    HoldsRecord (leap ⇑(waveHom 1 L q 1))
+        (fun (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i : R) => x i) Set.univ (q * L / 2)
+        (fun (x : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i : R) =>
+          x ((i : Fin 1 → ZMod L) + fun _ => ((L / 2 : ℕ) : ZMod L))) ∧
+      ∀ x x' : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+        (∀ k, k ∉ R.image (· + fun _ => ((L / 2 : ℕ) : ZMod L)) → x k = x' k) →
+        ∀ k, k ∉ R →
+          (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x k = (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x' k := by
+  sorry
+
+/-- Case A, (L3). At `qL/2 + 1` the holder `{i}` and the sites other than `i` both determine the
+current value `c_j` of `j = i + L/2`, with only the previous value `p_{j+1}` fixed. -/
+theorem ring_copy_cur (L q : ℕ) [NeZero L] (hL : Even L) (hL4 : 4 ≤ L) (hq : Odd q)
+    (i : Fin 1 → ZMod L) (p : ZMod q) :
+    (∃ dec : ZMod q × ZMod q → ZMod q, ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+        dec ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x i) =
+          (x (i + fun _ => ((L / 2 : ℕ) : ZMod L))).2) ∧
+      (∃ dec' : ({k : Fin 1 → ZMod L // k ≠ i} → ZMod q × ZMod q) → ZMod q,
+        ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+          (x (i + fun _ => ((L / 2 + 1 : ℕ) : ZMod L))).1 = p →
+          dec' (fun k => (leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x k) =
+            (x (i + fun _ => ((L / 2 : ℕ) : ZMod L))).2) := by
+  sorry
+
+/-- Case A, (L3), the bound. At `qL/2 + 1` the state of the sites other than `i` does not depend
+on the previous value `p_j` of `j = i + L/2`, whatever every other value is. -/
+theorem ring_copy_cur_only (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q)
+    (i : Fin 1 → ZMod L) (x x' : (Fin 1 → ZMod L) → ZMod q × ZMod q)
+    (hx : ∀ k, k ≠ i + (fun _ => ((L / 2 : ℕ) : ZMod L)) → x k = x' k)
+    (hc : (x (i + fun _ => ((L / 2 : ℕ) : ZMod L))).2 = (x' (i + fun _ => ((L / 2 : ℕ) : ZMod L))).2)
+    (k : Fin 1 → ZMod L) (hk : k ≠ i) :
+    (leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x k =
+      (leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x' k := by
+  sorry
+
+/-- Case A, (L4), forward window. For `0 ≤ s < L/2`, the holder `{i}` determines the full initial
+pair of `j = i + L/2` at `qL/2 + s`, with every site other than `i` and `j` fixed at `e`. -/
+theorem ring_window_fwd (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q) (s : ℕ) (hs : s < L / 2)
+    (i : Fin 1 → ZMod L) (e : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
+    ∃ dec : ZMod q × ZMod q → ZMod q × ZMod q, ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+      (∀ m, m ≠ i → m ≠ i + (fun _ => ((L / 2 : ℕ) : ZMod L)) → x m = e m) →
+      dec ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 + s] x i) =
+        x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) := by
+  sorry
+
+/-- Case A, (L4), backward window: the same at `qL/2 − s` for `0 < s < L/2`. -/
+theorem ring_window_bwd (L q : ℕ) [NeZero L] (hL : Even L) (hq : Odd q) (s : ℕ) (hs0 : 0 < s)
+    (hs : s < L / 2) (i : Fin 1 → ZMod L) (e : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
+    ∃ dec : ZMod q × ZMod q → ZMod q × ZMod q, ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+      (∀ m, m ≠ i → m ≠ i + (fun _ => ((L / 2 : ℕ) : ZMod L)) → x m = e m) →
+      dec ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 - s] x i) =
+        x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) := by
+  sorry
+
+/-- Case A, (L5). With exactly `p_i`, `c_{i−1}`, the pair `x_j` and `c_{j−1}` fixed
+(`j = i + L/2`), the holder `{i}` determines `c_{i+1}` at `t = 1`, holds a fixed pair at `qL/2`,
+and determines `c_{j+1}` at `qL/2 + 1`. -/
+theorem ring_memory_reuse (L q : ℕ) [NeZero L] (hL : Even L) (hL6 : 6 ≤ L) (hq : Odd q)
+    (i : Fin 1 → ZMod L) (e : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
+    ∃ (dec₁ : ZMod q × ZMod q → ZMod q) (y : ZMod q × ZMod q) (dec₃ : ZMod q × ZMod q → ZMod q),
+      ∀ x : (Fin 1 → ZMod L) → ZMod q × ZMod q,
+        (x i).1 = (e i).1 → (x (i - fun _ => 1)).2 = (e (i - fun _ => 1)).2 →
+        x (i + fun _ => ((L / 2 : ℕ) : ZMod L)) = e (i + fun _ => ((L / 2 : ℕ) : ZMod L)) →
+        (x (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) - fun _ => 1)).2 =
+          (e (i + (fun _ => ((L / 2 : ℕ) : ZMod L)) - fun _ => 1)).2 →
+        dec₁ (leap ⇑(waveHom 1 L q 1) x i) = (x (i + fun _ => 1)).2 ∧
+          (leap ⇑(waveHom 1 L q 1))^[q * L / 2] x i = y ∧
+          dec₃ ((leap ⇑(waveHom 1 L q 1))^[q * L / 2 + 1] x i) =
+            (x (i + fun _ => ((L / 2 + 1 : ℕ) : ZMod L))).2 := by
+  sorry
+
+/-- Case B, (L2) and (L3). For `q ∣ 2d − 1` and `L ≥ 5`, with every site other than `i` and
+`j = i + e_k` fixed at `e`, the holder `{i}` and the sites other than `i` both determine `j`'s
+full initial pair at `t = 3`. -/
+theorem torus_copy_three (d L q : ℕ) [NeZero L] (hL : 5 ≤ L) (hq : q ∣ 2 * d - 1)
+    (i : Fin d → ZMod L) (k : Fin d) (e : (Fin d → ZMod L) → ZMod q × ZMod q) :
+    (∃ dec : ZMod q × ZMod q → ZMod q × ZMod q, ∀ x : (Fin d → ZMod L) → ZMod q × ZMod q,
+        (∀ m, m ≠ i → m ≠ i + Pi.single k 1 → x m = e m) →
+        dec ((leap ⇑(waveHom d L q 1))^[3] x i) = x (i + Pi.single k 1)) ∧
+      (∃ dec' : ({m : Fin d → ZMod L // m ≠ i} → ZMod q × ZMod q) → ZMod q × ZMod q,
+        ∀ x : (Fin d → ZMod L) → ZMod q × ZMod q,
+          (∀ m, m ≠ i → m ≠ i + Pi.single k 1 → x m = e m) →
+          dec' (fun m => (leap ⇑(waveHom d L q 1))^[3] x m) = x (i + Pi.single k 1)) := by
+  sorry
+
+/-! ### Controls and countercontrols (proved before freeze) -/
+
+open OIBridge.SubstratumInterfaceAudit (waveF dir)
+
+/-- C-idx: the indexing of `U_n` against the paper's `U_1 = A`, `U_2 = A² − 1`, `U_3 = A³ − 2A`. -/
+theorem control_cheb_index {K : Type*} [Ring K] (a : K) :
+    aeval a (S ℤ (-1)) = 0 ∧ aeval a (S ℤ 0) = 1 ∧ aeval a (S ℤ 1) = a ∧
+      aeval a (S ℤ 2) = a ^ 2 - 1 ∧ aeval a (S ℤ 3) = a ^ 3 - 2 * a := by
+  have h3 : S ℤ 3 = Polynomial.X ^ 3 - 2 * Polynomial.X := by
+    have := Polynomial.Chebyshev.S_add_two ℤ 1
+    norm_num at this
+    rw [this, Polynomial.Chebyshev.S_two]; ring
+  refine ⟨by simp, by simp, by simp, by simp [Polynomial.Chebyshev.S_two], ?_⟩
+  simp [h3, map_ofNat]
+
+/-- The ring update in `ZMod L` coordinates (`d = 1`, `α = 1`). -/
+def ringStep (L q : ℕ) (y : ZMod L → ZMod q × ZMod q) : ZMod L → ZMod q × ZMod q :=
+  fun n => ((y n).2, (y (n + 1)).2 + (y (n - 1)).2 - (y n).1)
+
+/-- The ring rule (`d = 1`) as the sum of the two neighbours. -/
+theorem waveHom_one_apply (L q : ℕ) (c : (Fin 1 → ZMod L) → ZMod q) (i : Fin 1 → ZMod L) :
+    waveHom 1 L q 1 c i = c (fun _ => i 0 + 1) + c (fun _ => i 0 - 1) := by
+  show waveF 1 L q 1 c i = _
+  simp only [waveF, one_mul, Fintype.sum_prod_type, Fin.sum_univ_one, Fintype.sum_bool, dir]
+  simp only [if_true, Bool.false_eq_true, if_false]
+  congr 2 <;> funext k <;> fin_cases k <;> simp [sub_eq_add_neg]
+
+/-- The ring update read in `ZMod L` coordinates. -/
+theorem iterate_leap_wave_one (L q : ℕ) (t : ℕ) (x : (Fin 1 → ZMod L) → ZMod q × ZMod q)
+    (i : Fin 1 → ZMod L) :
+    (leap ⇑(waveHom 1 L q 1))^[t] x i = (ringStep L q)^[t] (fun n => x (fun _ => n)) (i 0) := by
+  induction t generalizing x with
+  | zero =>
+    have : (fun _ : Fin 1 => i 0) = i := funext fun k => by fin_cases k; rfl
+    simp [this]
+  | succ t ih =>
+    have hs : (fun n => leap ⇑(waveHom 1 L q 1) x (fun _ => n)) =
+        ringStep L q (fun n => x (fun _ => n)) := by
+      funext n
+      rw [OIBridge.SecondOrderCircuit.leap_apply, waveHom_one_apply]
+      rfl
+    rw [Function.iterate_succ_apply, ih, Function.iterate_succ_apply, hs]
+
+/-- K-inst: the half-turn at `L = 4`, `q = 3`, on every single-site configuration. -/
+theorem control_half_turn_L4_q3 (j : ZMod 4) (a b : ZMod 3) :
+    (leap ⇑(waveHom 1 4 3 1))^[6] (fun i => if i 0 = j then (a, b) else 0) =
+      fun i => if i 0 + 2 = j then (a, b) else 0 := by
+  funext i
+  rw [iterate_leap_wave_one]
+  generalize i 0 = n
+  revert n j a b
+  decide
+
+/-- CC-even: the half-turn fails at `q = 2` (`L = 4`), from an explicit witness. -/
+theorem countercontrol_half_turn_q2 :
+    ¬ ∀ (x : (Fin 1 → ZMod 4) → ZMod 2 × ZMod 2) (i : Fin 1 → ZMod 4),
+      (leap ⇑(waveHom 1 4 2 1))^[4] x i = x (i + fun _ => 2) := by
+  intro h
+  have h1 := h (fun i => if i 0 = 0 then (0, 1) else 0) 0
+  rw [iterate_leap_wave_one] at h1
+  revert h1
+  decide
+
+/-- CC-shift (mutation): `qL/2` steps are not the identity at `L = 4`, `q = 3`. -/
+theorem countercontrol_half_turn_shift :
+    ¬ ∀ (x : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3) (i : Fin 1 → ZMod 4),
+      (leap ⇑(waveHom 1 4 3 1))^[6] x i = x i := by
+  intro h
+  have h1 := h (fun i => if i 0 = 0 then (0, 1) else 0) 0
+  rw [iterate_leap_wave_one] at h1
+  revert h1
+  decide
+
+/-- CC-copy (mutation of fidelity): at `L = 4`, `q = 3`, with nothing fixed, the sites other
+than `0` at `t = 7` do not determine `c_2`. -/
+theorem countercontrol_copy_unfixed :
+    ∃ x x' : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3, (x 2).2 ≠ (x' 2).2 ∧
+      ∀ k, k ≠ 0 → (leap ⇑(waveHom 1 4 3 1))^[7] x k = (leap ⇑(waveHom 1 4 3 1))^[7] x' k := by
+  refine ⟨fun i => if i 0 = 0 then (2, 0) else if i 0 = 1 then (1, 1) else
+      if i 0 = 2 then (1, 2) else (0, 2),
+    fun i => if i 0 = 0 then (2, 0) else if i 0 = 1 then (0, 1) else
+      if i 0 = 2 then (2, 1) else (2, 2), by decide, fun k hk => ?_⟩
+  have hk' : k 0 ≠ 0 := fun h0 => hk (funext fun m => by fin_cases m; exact h0)
+  rw [iterate_leap_wave_one, iterate_leap_wave_one]
+  generalize k 0 = n at hk'
+  revert n
+  decide
+
+/-- CC-window: at `L = 4`, `q = 3`, with every site other than `0` and `2` at `0`, the holder `0`
+at `t = 8 = qL/2 + L/2` does not determine the pair at `2`: the bound `s < L/2` is used. -/
+theorem countercontrol_window_bound :
+    ∃ x x' : (Fin 1 → ZMod 4) → ZMod 3 × ZMod 3,
+      (∀ m, m ≠ 0 → m ≠ 2 → x m = 0 ∧ x' m = 0) ∧ x 2 ≠ x' 2 ∧
+        (leap ⇑(waveHom 1 4 3 1))^[8] x 0 = (leap ⇑(waveHom 1 4 3 1))^[8] x' 0 := by
+  refine ⟨fun i => if i 0 = 2 then (0, 2) else 0, fun i => if i 0 = 0 then (0, 1) else 0,
+    fun m h0 h2 => ?_, by decide, ?_⟩
+  · have a0 : m 0 ≠ 0 := fun h => h0 (funext fun k => by fin_cases k; exact h)
+    have a2 : m 0 ≠ 2 := fun h => h2 (funext fun k => by fin_cases k; exact h)
+    simp [a0, a2]
+  · rw [iterate_leap_wave_one, iterate_leap_wave_one]
+    decide
+
+/-- CC-odd: at `q = 3`, `L = 4`, the current slot of site `0` is prepared at `t = 5`, so
+`Even q` is used by `wave_noslice_even`. -/
+theorem countercontrol_noslice_odd :
+    (curR ({0} : Finset (Fin 1 → ZMod 4)) (Q := ZMod 3)).comp
+      (linB (splitDyn (waveHom 1 4 3 1) {0} ∅ (Finset.disjoint_empty_right _)) 5) = 0 := by
+  refine (lin_prep_proj_native (waveHom 1 4 3 1) {0} 5 0 (curR _)).1 ⟨0, fun x hx => ?_⟩
+  have hx' : x = fun i => if i 0 = 0 then x 0 else 0 := by
+    funext i
+    by_cases h : i 0 = 0
+    · have : i = 0 := funext fun m => by fin_cases m; exact h
+      simp [this]
+    · have hi : i ∉ ({0} : Finset (Fin 1 → ZMod 4)) := by
+        simp only [Finset.mem_singleton]
+        exact fun h' => h (by rw [h']; rfl)
+      rw [if_neg h, hx i hi]
+      rfl
+  funext k
+  obtain ⟨k, hk⟩ := k
+  rw [Finset.mem_singleton] at hk
+  subst hk
+  change ((leap ⇑(waveHom 1 4 3 1))^[5] x 0).2 = 0
+  rw [hx', iterate_leap_wave_one]
+  generalize x 0 = v
+  obtain ⟨a, b⟩ := v
+  revert a b
+  decide
+
+/-- The torus update for `d = 2` in `ZMod L × ZMod L` coordinates. -/
+def torusStep2 (L q : ℕ) (y : ZMod L × ZMod L → ZMod q × ZMod q) :
+    ZMod L × ZMod L → ZMod q × ZMod q :=
+  fun n => ((y n).2, (y (n.1 + 1, n.2)).2 + (y (n.1 - 1, n.2)).2 + (y (n.1, n.2 + 1)).2 +
+    (y (n.1, n.2 - 1)).2 - (y n).1)
+
+/-- A site of the `d = 2` torus from its two coordinates. -/
+def pt2 {L : ℕ} (n : ZMod L × ZMod L) : Fin 2 → ZMod L := fun k => if k = 0 then n.1 else n.2
+
+theorem pt2_eta {L : ℕ} (i : Fin 2 → ZMod L) : pt2 (i 0, i 1) = i :=
+  funext fun k => by fin_cases k <;> rfl
+
+/-- The rule for `d = 2` as the sum of the four axis neighbours. -/
+theorem waveHom_two_apply (L q : ℕ) (c : (Fin 2 → ZMod L) → ZMod q) (i : Fin 2 → ZMod L) :
+    waveHom 2 L q 1 c i = c (pt2 (i 0 + 1, i 1)) + c (pt2 (i 0 - 1, i 1)) +
+      c (pt2 (i 0, i 1 + 1)) + c (pt2 (i 0, i 1 - 1)) := by
+  show waveF 2 L q 1 c i = _
+  simp only [waveF, one_mul, Fintype.sum_prod_type, Fin.sum_univ_two, Fintype.sum_bool, dir]
+  simp only [if_true, Bool.false_eq_true, if_false]
+  have h1 : i + Pi.single 0 1 = pt2 (i 0 + 1, i 1) := by
+    funext k; fin_cases k <;> simp [pt2]
+  have h2 : i + -Pi.single 0 1 = pt2 (i 0 - 1, i 1) := by
+    funext k; fin_cases k <;> simp [pt2, sub_eq_add_neg]
+  have h3 : i + Pi.single 1 1 = pt2 (i 0, i 1 + 1) := by
+    funext k; fin_cases k <;> simp [pt2]
+  have h4 : i + -Pi.single 1 1 = pt2 (i 0, i 1 - 1) := by
+    funext k; fin_cases k <;> simp [pt2, sub_eq_add_neg]
+  rw [h1, h2, h3, h4]
+  abel
+
+/-- The `d = 2` update read in `ZMod L × ZMod L` coordinates. -/
+theorem iterate_leap_wave_two (L q : ℕ) (t : ℕ) (x : (Fin 2 → ZMod L) → ZMod q × ZMod q)
+    (i : Fin 2 → ZMod L) :
+    (leap ⇑(waveHom 2 L q 1))^[t] x i = (torusStep2 L q)^[t] (fun n => x (pt2 n)) (i 0, i 1) := by
+  induction t generalizing x with
+  | zero => simp [pt2_eta]
+  | succ t ih =>
+    have hs : (fun n => leap ⇑(waveHom 2 L q 1) x (pt2 n)) =
+        torusStep2 L q (fun n => x (pt2 n)) := by
+      funext n
+      rw [OIBridge.SecondOrderCircuit.leap_apply, waveHom_two_apply]
+      rfl
+    rw [Function.iterate_succ_apply, ih, Function.iterate_succ_apply, hs]
+
+/-- CC-div: at `(d, q, L) = (2, 5, 5)`, where `5 ∤ 3`, the holder's pair at `t = 3` depends on
+its own initial pair. -/
+theorem countercontrol_torus_div :
+    ∃ x x' : (Fin 2 → ZMod 5) → ZMod 5 × ZMod 5, (∀ m, m ≠ 0 → x m = 0 ∧ x' m = 0) ∧
+      (leap ⇑(waveHom 2 5 5 1))^[3] x 0 ≠ (leap ⇑(waveHom 2 5 5 1))^[3] x' 0 := by
+  refine ⟨fun m => if m = 0 then (0, 1) else 0, 0, fun m hm => ⟨by simp [hm], rfl⟩, ?_⟩
+  rw [iterate_leap_wave_two, iterate_leap_wave_two]
+  have h0 : ∀ n : ZMod 5 × ZMod 5, (pt2 n = 0) ↔ n = 0 := by
+    intro n
+    constructor
+    · intro h
+      have h1 := congrFun h 0
+      have h2 := congrFun h 1
+      simp [pt2] at h1 h2
+      exact Prod.ext h1 h2
+    · rintro rfl
+      funext k; fin_cases k <;> rfl
+  simp only [h0]
+  decide
+
+/-- C-fid-even (fidelity check, not a control): the `q = 2` instance of `wave_noslice_even` has
+the type of `wave_noslice`. -/
+theorem control_noslice_even_two (d L : ℕ) [NeZero L] (R : Finset (Fin d → ZMod L))
+    (hR : R.Nonempty) (t : ℕ) :
+    (curR R (Q := ZMod 2)).comp
+      (linB (splitDyn (waveHom d L 2 1) R ∅ (Finset.disjoint_empty_right R)) t) ≠ 0 :=
+  wave_noslice_even d L 2 even_two R hR t
+
+end R3
+
 end ObsFound
 
 #print axioms ObsFound.rec_char
@@ -2519,3 +2902,36 @@ end ObsFound
 #print axioms ObsFound.wave_site_return
 #print axioms ObsFound.wave_noslice
 #print axioms ObsFound.wave_site_free_no_record
+#print axioms ObsFound.leap_cheb
+#print axioms ObsFound.slice_prep_iff_cheb
+#print axioms ObsFound.region_prep_iff_cheb
+#print axioms ObsFound.cheb_add_inv
+#print axioms ObsFound.ring_half_turn
+#print axioms ObsFound.ring_region_prep
+#print axioms ObsFound.ring_site_prep
+#print axioms ObsFound.wave_noslice_even
+#print axioms ObsFound.ring_slice_iff
+#print axioms ObsFound.ring_half_turn_swap
+#print axioms ObsFound.ring_copy_cur
+#print axioms ObsFound.ring_copy_cur_only
+#print axioms ObsFound.ring_window_fwd
+#print axioms ObsFound.ring_window_bwd
+#print axioms ObsFound.ring_memory_reuse
+#print axioms ObsFound.torus_copy_three
+#print axioms ObsFound.control_cheb_index
+#print axioms ObsFound.ringStep
+#print axioms ObsFound.waveHom_one_apply
+#print axioms ObsFound.iterate_leap_wave_one
+#print axioms ObsFound.control_half_turn_L4_q3
+#print axioms ObsFound.countercontrol_half_turn_q2
+#print axioms ObsFound.countercontrol_half_turn_shift
+#print axioms ObsFound.countercontrol_copy_unfixed
+#print axioms ObsFound.countercontrol_window_bound
+#print axioms ObsFound.countercontrol_noslice_odd
+#print axioms ObsFound.torusStep2
+#print axioms ObsFound.pt2
+#print axioms ObsFound.pt2_eta
+#print axioms ObsFound.waveHom_two_apply
+#print axioms ObsFound.iterate_leap_wave_two
+#print axioms ObsFound.countercontrol_torus_div
+#print axioms ObsFound.control_noslice_even_two
