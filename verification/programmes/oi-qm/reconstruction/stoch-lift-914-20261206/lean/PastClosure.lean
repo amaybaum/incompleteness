@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import Mathlib.LinearAlgebra.Determinant
+import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
 /-!
 # Past closure implies two-sided closure (finite free modules)
@@ -75,5 +76,114 @@ theorem invariant_of_testable {ι : Type*} (φ : ι → M ≃ₗ[R] M) (G : Subm
   rcases htest i with h | h
   · exact ⟨h, mem_of_symm_invariant (φ i).symm G (by simpa using h)⟩
   · exact ⟨mem_of_symm_invariant (φ i) G h, h⟩
+
+section Principal
+
+/-! ## The principal one-sided theorem (abstract form)
+
+Model reading (A5-scoped, character record algebras): `M = 𝔽₂[ℤ³]²` is the label module,
+`R = 𝔽₂[Λ′]` for a finite-index sublattice `Λ′`, `φ i` the label action of the law's terms,
+`G` the record label group, `χ` the characters and `W i` the Koopman operators.  That
+`𝔽₂[ℤ³]²` is free of finite rank over `𝔽₂[Λ′]` and that the label actions are `𝔽₂[Λ′]`-linear
+is a paper derivation, not formalized; the model reading of the theorem is conditional on it. -/
+
+open scoped InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **P2.** If the label set is closed under every term's label action, the law maps the closed
+record subspace into itself. -/
+theorem closure_span_law_mem {Λ ι : Type*} [Fintype ι] (χ : Λ → E) (σ : ι → Λ → Λ)
+    (W : ι → E →L[ℝ] E) (hW : ∀ i w, W i (χ w) = χ (σ i w)) (G : Set Λ)
+    (hG : ∀ i, ∀ x ∈ G, σ i x ∈ G) (a : ι → ℝ) :
+    ∀ F ∈ (Submodule.span ℝ (χ '' G)).topologicalClosure,
+      ∑ i, a i • W i F ∈ (Submodule.span ℝ (χ '' G)).topologicalClosure := by
+  set S := Submodule.span ℝ (χ '' G)
+  set K := S.topologicalClosure
+  have hWi : ∀ i, ∀ F ∈ K, W i F ∈ K := by
+    intro i
+    have hle : S ≤ K.comap (W i : E →ₗ[ℝ] E) := by
+      rw [Submodule.span_le]
+      rintro _ ⟨w, hw, rfl⟩
+      show W i (χ w) ∈ K
+      rw [hW]
+      exact S.le_topologicalClosure (Submodule.subset_span ⟨σ i w, hG i w hw, rfl⟩)
+    have hcl : IsClosed ((K.comap (W i : E →ₗ[ℝ] E) : Submodule ℝ E) : Set E) :=
+      S.isClosed_topologicalClosure.preimage (W i).continuous
+    exact fun F hF => Submodule.topologicalClosure_minimal S hle hcl hF
+  intro F hF
+  exact K.sum_mem fun i _ => K.smul_mem (a i) (hWi i F hF)
+
+/-- **P4 (M1 core, Part I(b)).**  RB(C) in dual form gives the correlation–defect bound. -/
+theorem rb_correlation_bound (L : E →L[ℝ] E) (b : E) (C : ℝ)
+    (hRB : ∀ lam : ℝ, 0 < lam → ∀ Z : E,
+      ⟪b, Z⟫_ℝ ^ 2 ≤ C / lam * (‖L Z‖ ^ 2 + lam ^ 2 * ‖Z‖ ^ 2)) :
+    ∀ Z : E, ⟪b, Z⟫_ℝ ^ 2 ≤ 2 * C * ‖Z‖ * ‖L Z‖ := by
+  intro Z
+  by_cases hZ : Z = 0
+  · simp [hZ]
+  have hZpos : 0 < ‖Z‖ := norm_pos_iff.mpr hZ
+  by_cases hLZ : ‖L Z‖ = 0
+  · -- exact case: the correlation vanishes
+    rw [hLZ, mul_zero]
+    by_contra hpos
+    push Not at hpos
+    set x := ⟪b, Z⟫_ℝ ^ 2
+    set lam := x / (2 * (|C| * ‖Z‖ ^ 2 + 1))
+    have hden : 0 < 2 * (|C| * ‖Z‖ ^ 2 + 1) := by positivity
+    have hlam : 0 < lam := div_pos hpos hden
+    have h := hRB lam hlam Z
+    rw [hLZ] at h
+    have h2 : C / lam * (0 ^ 2 + lam ^ 2 * ‖Z‖ ^ 2) = C * lam * ‖Z‖ ^ 2 := by
+      field_simp
+      ring
+    rw [h2] at h
+    have h3 : C * lam * ‖Z‖ ^ 2 ≤ |C| * ‖Z‖ ^ 2 * lam := by
+      have := mul_nonneg (mul_nonneg (sub_nonneg.2 (le_abs_self C)) hlam.le) (sq_nonneg ‖Z‖)
+      nlinarith [this]
+    have h4 : |C| * ‖Z‖ ^ 2 * lam < x := by
+      have : lam * (2 * (|C| * ‖Z‖ ^ 2 + 1)) = x := div_mul_cancel₀ x hden.ne'
+      nlinarith [abs_nonneg C, sq_nonneg ‖Z‖]
+    linarith
+  · have hLpos : 0 < ‖L Z‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hLZ)
+    have h := hRB (‖L Z‖ / ‖Z‖) (div_pos hLpos hZpos) Z
+    have h2 : C / (‖L Z‖ / ‖Z‖) * (‖L Z‖ ^ 2 + (‖L Z‖ / ‖Z‖) ^ 2 * ‖Z‖ ^ 2)
+        = 2 * C * ‖Z‖ * ‖L Z‖ := by
+      field_simp
+      ring
+    linarith [h, h2.le, h2.ge]
+
+/-- **Principal one-sided theorem (abstract form).**  For a record label group closed in at least
+one direction under each law term, inside a label module free of finite rank, the closed record
+subspace is invariant under the law, so `δ_O = δ` on it; and under RB(C) every record field
+obeys the correlation–defect bound with the record-correlated defect. -/
+theorem principal_oneSided
+    {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
+    {ι : Type*} [Fintype ι] (φ : ι → M ≃ₗ[R] M) (a : ι → ℝ) (G : Submodule R M)
+    (htest : ∀ i, (∀ x ∈ G, φ i x ∈ G) ∨ (∀ x ∈ G, (φ i).symm x ∈ G))
+    [CompleteSpace E]
+    (χ : M → E) (W : ι → E →L[ℝ] E) (hW : ∀ i w, W i (χ w) = χ (φ i w))
+    (C : ℝ) (b : E)
+    (hRB : ∀ lam : ℝ, 0 < lam → ∀ Z : E,
+      ⟪b, Z⟫_ℝ ^ 2 ≤ C / lam * (‖∑ i, a i • W i Z‖ ^ 2 + lam ^ 2 * ‖Z‖ ^ 2)) :
+    let K := (Submodule.span ℝ (χ '' (G : Set M))).topologicalClosure
+    ∀ F ∈ K, K.starProjection (∑ i, a i • W i F) = ∑ i, a i • W i F ∧
+      ⟪b, F⟫_ℝ ^ 2 ≤ 2 * C * ‖F‖ * ‖K.starProjection (∑ i, a i • W i F)‖ := by
+  intro K F hF
+  have hinv := invariant_of_testable φ G htest
+  -- P3: the law maps K into K, so the projection fixes `L F`
+  have hmem : ∑ i, a i • W i F ∈ K :=
+    closure_span_law_mem χ (fun i => φ i) W hW (G : Set M) (fun i x hx => (hinv i).1 x hx) a F hF
+  have hP : K.starProjection (∑ i, a i • W i F) = ∑ i, a i • W i F :=
+    (Submodule.starProjection_eq_self_iff).mpr hmem
+  refine ⟨hP, ?_⟩
+  rw [hP]
+  have hL : ∀ Z : E, (∑ i, a i • W i) Z = ∑ i, a i • W i Z := by
+    intro Z; simp
+  have := rb_correlation_bound (∑ i, a i • W i) b C (by
+    intro lam hlam Z; rw [hL]; exact hRB lam hlam Z) F
+  rwa [hL] at this
+
+end Principal
 
 end StochLift

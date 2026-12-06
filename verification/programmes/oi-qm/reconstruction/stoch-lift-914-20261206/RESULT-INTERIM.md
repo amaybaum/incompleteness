@@ -48,12 +48,18 @@ For a single site (no spatial shifts), no certificate exists up to depth 12. Thi
 
 ## 3. Lean statements (kernel-checked)
 
-Two files check standalone with `lake env lean` against Mathlib v4.33.0, with no `sorry`. Their axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Three files (`lean/PastClosure.lean`, `lean/OneSided.lean`, `lean/FiniteVolume.lean`) check standalone with `lake env lean` against Mathlib v4.33.0, with no `sorry`. Their axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 **`lean/PastClosure.lean`**
 - `StochLift.invariant_of_testable`: if, for each term, G is closed under φ_i or under φ_i⁻¹, then it is closed under both, for every term.
+- `StochLift.closure_span_law_mem` (P2): if the label set is closed under every term's label action, the law maps the closed record subspace (closed span of the record characters) into itself.
+- `StochLift.rb_correlation_bound` (P4, M1 core, Part I(b)): RB(C) in dual form gives ⟪b,Z⟫² ≤ 2C‖Z‖‖LZ‖ for every Z, including ⟪b,Z⟫ = 0 when LZ = 0.
+- `StochLift.principal_oneSided`: the principal theorem in abstract form (§7.1). P3 is its first step (the projection fixes L F, by P2 and `Submodule.starProjection_eq_self_iff`).
 - `StochLift.aeval_mem_of_invariant`: a submodule closed under an endomorphism g is closed under every polynomial in g.
 - `StochLift.mem_of_symm_invariant`: let M be a free module of finite rank over a commutative ring, φ a linear automorphism of M, and G a submodule. If φ⁻¹G ⊆ G, then φG ⊆ G.
+
+**`lean/FiniteVolume.lean`**
+- `StochLift.finite_forwardClosed_invariant` (B1): on a finite carrier, a σ-algebra closed under images by a bijection F is closed under preimages (§8.2).
 
 **`lean/OneSided.lean`**
 - `StochLift.lawCoeff σ a f y := ∑ i, a i * f ((σ i).symm y)`: the label coefficients of L f.
@@ -131,7 +137,7 @@ The escape uses one law test only, at tick −1. The defect sits at (1,0) and (�
 **Adoption.** Owner `amaybaum`, given to the coordinating session at 2026-12-06T08:20Z and recorded verbatim at #914 comment 7454308805: "My previous conditional approval stands. Adopt the past-record theorem as the principal research target once the revised result passes independent review. Retain the elementary core as its abstract layer. Continue investigating the necessity of the hypotheses and possible generalizations beyond A5." The condition (passage of independent review) was met at `ffff6b9f`.
 
 The target consists of:
-- **Headline (A5-scoped, character record algebras).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant. Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis.
+- **Headline (A5-scoped, character record algebras; abstract form kernel-checked as `principal_oneSided`, model reading conditional on the [W] instance of §7.1).** A record label group equivariant under a finite-index sublattice and closed in one direction under each law term is Γ-invariant. Hence δ_O = δ (Part II(c)), and Part I's bound applies, conditional on RB as in M1, with the Haar constant as a hypothesis.
 - **Supplement without cocompactness.** No finite Walsh polynomial escape for any past-closed record set (`wave_not_recordEscape`). ℓ² versions are [W].
 - **Necessity.** CE7 (finite depth, single site) and CE8 (depth-2 window on 2ℤ³, failing testability) show that past closure and testability are needed. The odd-depth no-escape result is a control.
 
@@ -139,7 +145,7 @@ Its limit: it is A5-scoped at the headline and covers character record algebras 
 
 ### 7.1 Registered statement of the headline
 
-The statement below typechecks against Mathlib v4.33.0 with its proof left open. It is registered, not proved.
+The statement below is proved in `lean/PastClosure.lean` (`StochLift.principal_oneSided`; the inner-product space E is declared as a section variable, otherwise the statement is as registered). Its model reading is conditional on the [W] instance: that 𝔽₂[ℤ³]² is free of finite rank over 𝔽₂[Λ′] and that the law terms act 𝔽₂[Λ′]-linearly on labels. The bound is conditional on RB.
 
 ```lean
 theorem principal_oneSided
@@ -174,9 +180,9 @@ No orthonormality hypothesis appears. The factor conclusion (δ_O = δ) uses onl
 | Piece | Supplies | Status |
 |-|-|-|
 | P1 `invariant_of_testable` (`lean/PastClosure.lean`) | H-TEST ⇒ G closed under every φ_i and φ_i⁻¹ | proved (direct assembly of `mem_of_symm_invariant`) |
-| P2 `closure_span_law_mem` | G invariant ⇒ L maps the closed record subspace K into itself | missing; registered below |
-| P3 (first conjunct) | L F ∈ K ⇒ P(LF) = LF, so δ_O = δ (Part II(c)) | missing; one line from P2 and `Submodule.starProjection_eq_self_iff` |
-| P4 `rb_correlation_bound` (M1 core, Part I(b)) | RB(C) ⇒ ⟪b,Z⟫² ≤ 2C‖Z‖‖LZ‖ | missing; registered below |
+| P2 `closure_span_law_mem` | G invariant ⇒ L maps the closed record subspace K into itself | proved |
+| P3 (first conjunct) | L F ∈ K ⇒ P(LF) = LF, so δ_O = δ (Part II(c)) | proved, inside `principal_oneSided` |
+| P4 `rb_correlation_bound` (M1 core, Part I(b)) | RB(C) ⇒ ⟪b,Z⟫² ≤ 2C‖Z‖‖LZ‖ | proved |
 | instance of H-FREE and H-LIN for 𝔽₂[ℤ³]² | the model | [W]; not formalized |
 
 ```lean
@@ -192,7 +198,7 @@ theorem rb_correlation_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
     ∀ Z : E, ⟪b, Z⟫_ℝ ^ 2 ≤ 2 * C * ‖Z‖ * ‖L Z‖
 ```
 
-## 8. Registered next targets (not started; awaiting approval)
+## 8. Next targets (registered; approved in the proposed order; N1 deferred)
 
 ### 8.1 Necessity of hypotheses not covered by CE7 and CE8
 
@@ -224,7 +230,7 @@ theorem finite_forwardClosed_invariant {X : Type*} [Finite X] (F : X ≃ X) (m :
     ∀ A : Set X, m.MeasurableSet' A → m.MeasurableSet' (F ⁻¹' A)
 ```
 
-Proof idea: A ↦ F '' A is an injection of the finite family of record sets into itself, hence a bijection. Lean cost is low. The result is elementary. Its value is the reduction: in finite volume, one-sided closure is never a route to escape, for any rule. The remaining finite-volume question is then b ⊥ ker L, the finite-dimensional form of RB (plan §4).
+Proved (`lean/FiniteVolume.lean`): A ↦ F '' A is an injection of the finite family of record sets into itself, hence a bijection. The result is elementary and confirming. Its consequence holds for finite volume only. On a finite carrier, for any reversible rule, any record σ-algebra meeting plan §3's testability is invariant under every law term, hence a factor, and δ_O = δ. Whether an escape exists is then the open question b ⊥ ker L, the finite-dimensional form of RB (plan §4). It is not decided here for any rule. Nothing follows for infinite volume, where §8.2 B2 is the open case.
 
 **B2 (infinite volume beyond A5; open).** Let F be a reversible nonlinear rule over 𝔽₂ in the second-order form u(t+1) = f(u(t) on neighbours) + u(t−1), with f non-additive, on ℤ³. Let the record algebra be generated by the bits on a finite-index sublattice Λ′ at all ticks ≤ 0. Question: is it closed under U (two-sided), as in the A5 case?
 - **Positive (closed).** This would carry the headline beyond A5 for sublattice bit records.
