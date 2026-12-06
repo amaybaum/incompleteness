@@ -129,9 +129,10 @@ realization is uniform in the horizon at any accuracy below `1/2`, so its resour
 the horizon. Level B permits this dependence when it is declared, and T1a does not refute Level B.
 T2-exact+ applies to exact (`ε = 0`) step-local realizations to horizon `K`: they need `K + 1`
 carrier states (`log₂(K + 1)` bits). Level B asks only for approximation, so T2-exact+ fixes no
-growth that a Level-B class must declare. That growth at `ε > 0` is T2c, which is open. The restriction loses the adaptive,
-intermediate-read and composition content of Level B, and the results say nothing about infinite
-carriers (T1e), scheduled protocols (T1f) or stochastic step maps or non-invertible step maps.
+growth that a Level-B class must declare. That growth at `ε > 0` is T2c, which is open. The
+restriction loses the adaptive, intermediate-read and composition content of Level B, and the
+results say nothing about infinite carriers (T1e), scheduled protocols (T1f), stochastic step maps
+or non-invertible step maps.
 
 Comparison with Main:588 (clause (5), capacity, at `D`): clause (5) bounds the label count of the
 general construction above by `(K+1)·log₂|V_reach| + K·log₂ G` bits at accuracy set by the grid

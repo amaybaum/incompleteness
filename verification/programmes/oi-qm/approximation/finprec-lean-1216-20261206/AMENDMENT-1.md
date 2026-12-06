@@ -13,8 +13,10 @@
   `FinPrecHorizon.lean` at `1cdd491e`. New statements go in the same file. Mathlib names confirmed
   in the thread's environment: `Real.exists_int_int_abs_mul_sub_le`, `Liouville` (definition:
   `∀ n : ℕ, ∃ a b : ℤ, 1 < b ∧ x ≠ a / b ∧ |x - a / b| < 1 / (b : ℝ) ^ n`), `Liouville.irrational`,
-  `liouville_liouvilleNumber`. The file gains one import,
-  `Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber`. With that import, the five
+  `liouville_liouvilleNumber`. The file gains two imports,
+  `Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber` and
+  `Mathlib.NumberTheory.DiophantineApproximation.Basic` (for
+  `Real.exists_int_int_abs_mul_sub_le`). With the first import, the five
   statements below (three registered, two controls) were elaborated with `sorry` bodies against
   the file at `1cdd491e`, to check that they are well-formed; no proof was attempted.
 
@@ -65,12 +67,12 @@ theorem tracks_liouville {θ : ℝ} (hθ : Liouville (θ / Real.pi)) {ε s : ℝ
 
 Routes, fixed now and not binding on the statements:
 
-- T2c-unb. For `n ≤ N`, `orderOf g` divides `n!`, so it lies in `[1, N!]`. For each period `P` in
-  that range, `forward_dense` applied to `2Pθ` gives `j₁, j₂` with `gateLaw θ (j₁P) > 1 - δ` and
-  `gateLaw θ (j₂P) < δ`, where `δ = (1/2 - ε)`. Take `K` the maximum of `P·max(j₁, j₂)` over the
-  finitely many `P`. By `realizedLaw_add_mul_orderOf` the realized law takes one value on
-  `{0, j₁P, j₂P}` when `P = orderOf g`, and no value lies within `ε` of both a number above
-  `1 - δ` and a number below `δ`.
+- T2c-unb. For `n ≤ N`, `orderOf g` divides `n!`, which divides `N!`; take the single period
+  `P = N!`. `forward_dense` applied to `2Pθ` gives `j₁, j₂` with `gateLaw θ (j₁P) > 1 - δ` and
+  `gateLaw θ (j₂P) < δ`, where `δ = (1/2 - ε)`. Take `K = P·max(j₁, j₂)`. Since `orderOf g`
+  divides `P`, `realizedLaw_add_mul_orderOf` makes the realized law take one value on
+  `{0, j₁P, j₂P}`, and no value lies within `ε` of both a number above `1 - δ` and a number
+  below `δ`.
 - T2c-ba. `Real.exists_int_int_abs_mul_sub_le` with `n = Q` gives `0 < q ≤ Q` and
   `|q·θ/π - p| ≤ 1/(Q + 1)`; the hypothesis gives `|q·θ/π - p| ≥ c/q`, so `q ≥ c(Q + 1)`.
   `tracks_of_approx` then gives error at most `πK/(c(Q + 1)²)`. Take
@@ -84,6 +86,8 @@ badly approximable and some `ε` in `(0, 1/2)`, an explicit unbounded `f` with
 `N*(K, ε) ≥ f(K)`, over valid laws or over all real `μ`, `ξ`; in particular a power `K^s`? This
 is investigated on paper only. Any statement it finds is committed as a new proposition by a
 further amendment, reviewed for that change alone, before it is labelled (`PLAN.md` §5).
+The paper investigation is bounded to about one working session; it then reports OPEN with the
+gap stated, and no kernel attempt is made before a further amendment registers a statement.
 
 ## 3. Controls
 
@@ -118,10 +122,15 @@ C9's route: `2q² - p² ≠ 0` (irrationality of `√2`), so `|√2 - p/q| · |�
 - Stops as in `PLAN.md` §6. Bounded effort: about two working sessions per registered statement,
   then OPEN with the gap stated. A literature or `main` source already stating a registered
   statement is recorded, the novelty is re-scoped, and the kernel proof continues.
-- **Productivity (§A.31).** T2c is a gem iff T2c-unb is PROVED and, in addition, a lower rate
-  (T2c-rate) is PROVED in a form registered by a further amendment. T2c-unb alone shows that
-  growth is forced but gives no rate a Level-B class could declare, and it follows the periodicity
-  route of T1a; with T2c-ba and T2c-liou and without a rate, the outcome is reported as not a gem.
+- **Productivity (§A.31).** T2c is a gem iff T2c-unb is PROVED and, in addition, a power lower
+  rate is PROVED: for some explicit `θ` with `θ/π` badly approximable, some `ε ∈ (0, 1/2)` and
+  some `s > 0` and `c₀ > 0`, every finite step-local realization (`g` any permutation of `Fin n`,
+  not only a cycle) with a valid law that is within `ε` of `gateLaw θ` at every `k ≤ K` has
+  `n ≥ c₀ K^s` for all sufficiently large `K`. Its exact statement is registered by a further
+  amendment before any proof. A rate slower than every power, or one proved only for single
+  cycles, does not qualify. T2c-unb alone shows that growth is forced but gives no rate a Level-B
+  class could declare, and it follows the periodicity route of T1a; with T2c-ba and T2c-liou and
+  without a rate, the outcome is reported as not a gem.
   The output class (NEW, POSITIVE, ELABORATING, CONFIRMING, BORDERLINE) is assigned by the
   independent result review.
 
@@ -137,14 +146,15 @@ a finite carrier with one bijection per gate step.
   `ε < 1/2`, with horizon-dependent weights and response, and a Level-B class need declare no
   carrier growth at that accuracy.
 - **T2c-ba PROVED.** For badly approximable gates the declared growth need be no faster than
-  `√(πK/(cε)) + 1`, well below the exact law `K + 1`: at `ε > 0` exactness is not the cost
-  driver.
+  `√(πK/(cε)) + 1`, below the exact law `K + 1` once `K > π/(cε)`; at `ε > 0` and large `K`,
+  exactness is not the cost driver.
 - **T2c-liou PROVED.** For Liouville gates, along a sequence of horizons, carriers below every
-  power of `K` suffice. With T2c-ba, the upper side of the declared growth depends on the
-  Diophantine type of `θ/π`.
+  power of `K` suffice. With T2c-ba, the proven upper bounds on `N*(K, ε)` differ by the
+  Diophantine type of `θ/π`; whether `N*(K, ε)` itself does is T2c-rate.
 - **Upper bounds are not a separation.** A Diophantine separation of the forced growth needs a
   lower rate for some gate above the Liouville upper bound along the same horizons, which is
-  T2c-rate. Without it, only the upper side is shown to depend on the gate angle.
+  T2c-rate. Without it, only the proven upper bounds are shown to depend on the gate angle, not
+  the growth a Level-B class must declare.
 - **OPEN outcomes** decide nothing for Level B.
 
 ## 6. Goal link (§A.47)
