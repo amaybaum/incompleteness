@@ -820,3 +820,39 @@ No label cites a computation outside the kernel. The guidance computations of §
 - Physical applicability and physical selection (#914 comment 7456448380) are not addressed.
 
 **Assumptions of the statements.** The Lemma L statements of this section (`lemF`, `lemLOf`, `lemL`, the controls and `lemL_pos_of_comp_coeff_nonneg`) are statements about `ℝ[X]` alone: they assume no amplitude representation, no linear action, no normalization and no nonmonomial mixing. The registered statements G4, G5 and GT assume complex amplitude columns `a b : Fin m → ℂ`, a linear action through the face form `encW r N k * a i + encW r N (N - k) * b i`, and the normalization hypothesis `h`. They also assume the even power readout `‖·‖ ^ (2 * r)` (H0) and the counting-grid inputs `encW r N k` (H2 and H3, through the grid). They do not assume nonmonomial mixing; their conclusion excludes it. The bridge from Lemma L to G-row (§13.B) uses the positive-semidefinite row structure that amplitudes give.
+
+## 15. Lemma L, session 3 (A2 continued)
+
+This section records the third and last budgeted session of AMENDMENT-1. The owner approved it after the independent review of §14 (#1797 comment 7456769805) accepted the paper proof of L-coef for every `r ≥ 2`. Its object is to prove `lemL_comp_coeff_nonneg`, and with it `lemL_pos`, in the kernel. The scope and stops of AMENDMENT-1 apply unchanged:
+- session A3 is not entered;
+- no kernel work toward G-row, G-pairs, G4, G5 or GT is done.
+
+### A. Owed literature (recorded before any novelty claim)
+
+There were five web searches and three fetches.
+1. *Reznick's memoir* (Mem. AMS 96, no. 463, 1992).
+   - **Full text:** not reached. The search found only the bibliographic record (doi 10.1090/memo/0463) and library records.
+   - **Read in full:** Reznick's 2011 lecture "Some non-minimal canonical representations of forms as a sum of powers". It concerns canonical representations of forms as sums of powers of linear forms, and states nothing about Chebyshev coefficient signs.
+2. *Lyubich–Vaserstein* (Geom. Dedicata 47, 1993, 327–362).
+   - **Full text:** not reached. The publisher page requires authentication.
+   - **Read in full:** Nozaki–Sawa, arXiv:1204.1779. It restates the equivalence of isometric embeddings `ℓ_2^m → ℓ_q^n`, Hilbert identities and cubature (its Theorem 2.1), with the Sobolev theorem, Bajnok's theorem and constructions of index-4 and index-6 cubature.
+   - **Result:** neither source states a finite-sample forcing theorem, or a sign property of a Chebyshev combination.
+3. *S6 survey* (PLAN §9 S6): finite-sample and design-type versions of the Banach–Lamperti and Aaronson arguments.
+   - **Queries:**
+     - "linear map preserving p-norm of finitely many vectors implies isometry, even p, disjoint supports, finite set, Lamperti theorem finite version";
+     - "Aaronson 'Is quantum mechanics an island in theoryspace' p-norm generalization, finite number of states".
+   - **Sources reached:**
+     - Aaronson, quant-ph/0401062 (already cited);
+     - arXiv:2610.32615 (restricted isometries for `p ≠ 2`, on all vectors; abstract, as in §14.A);
+     - Li–Tsai–Wang–Wong, arXiv:2407.19276 (preservers of parallel pairs; abstract);
+     - surveys of Lamperti-type theorems (abstracts).
+   - **Result:** none states that norm preservation on a finite set of nonnegative inputs forces disjoint supports.
+4. *Chebyshev Taylor positivity.*
+   - **Query:** "Taylor coefficients of polynomial in Chebyshev polynomials `T_n(1+t)` nonnegative".
+   - **Sources reached:**
+     - Guyker, JIPAM (nonnegative Chebyshev connection coefficients; abstract);
+     - Rivin, math/9911076 and math/0301241 (nonnegative coefficients of symmetrized Chebyshev Laurent polynomials; abstracts);
+     - Taylor positivity of Ehrhart polynomials, arXiv:2609.03327 (abstract).
+   - **Result:** none treats a polynomial of the form of `L_r`.
+
+**Outcome.** No source reached states, or evidently implies, L-coef, L, L-tay or G-row. The full texts of Reznick's memoir and of Lyubich–Vaserstein remain unreached, behind publisher access. Novelty therefore stays provisional on those two texts, as in §14.E.
