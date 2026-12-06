@@ -42,7 +42,10 @@ as registered, which is REFUTED and REFORMULATED (section 8).
 | OF-3.1 composite | `readStage`, `copy_preserves_record` | PROVED |
 | OF-3.2 | `unready_reader_no_record` | PROVED |
 | OF-3 controls | `cnot`, `control_cnot_copies`, `control_reader_too_small`, `control_cnot_unready`, `control_reader_swap` | PROVED |
-| OF-4 on the native update | signatures registered in section 9, not built; computation in section 9 | OPEN |
+| OF-4 native: criterion and instance | `linB`, `linC`, `lin_prep`, `lin_prep_surjective`, `lin_prep_never`, `lin_prep_native`, `lin_prep_wave`; auxiliary `lin_region` | PROVED |
+| OF-4 native: kernel instance of the scan | `wave_noprep_site_L3`; auxiliaries `siteOne`, `siteOne_period`, `siteOne_ne` | PROVED |
+| OF-4 controls | `prepSwap`, `control_prep_swap`, `control_prep_identity`; `lin_prep_never` | PROVED |
+| OF-4 native, weaker notions | signatures registered in section 9, not built | OPEN |
 | OF-4 (other than its native statements), OF-5, OF-6 (other than LIN-REC) | not built | OPEN |
 
 The ready corollary and the balanced-bit corollary of plan §4 follow from `rec_char` by paper
@@ -76,7 +79,7 @@ nonconstant `f`.
 
 ## 2. Axiom output
 
-The file ends with one `#print axioms` line for each of the 63 propositions listed below. 61 print
+The file ends with one `#print axioms` line for each of the 74 propositions listed below. 72 print
 "depends on axioms"; the other two, `formsRecord_iff_exists_record` and `swap_formsRecord`, print
 "does not depend on any axioms".
 
@@ -143,6 +146,17 @@ The file ends with one `#print axioms` line for each of the 63 propositions list
     'ObsFound.control_reader_too_small' depends on axioms: [propext, Classical.choice, Quot.sound]
     'ObsFound.control_cnot_unready' depends on axioms: [Quot.sound]
     'ObsFound.control_reader_swap' depends on axioms: [Quot.sound]
+    'ObsFound.lin_region' depends on axioms: [propext, Quot.sound]
+    'ObsFound.lin_prep' depends on axioms: [propext, Quot.sound]
+    'ObsFound.lin_prep_surjective' depends on axioms: [propext, Quot.sound]
+    'ObsFound.lin_prep_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_prep_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.lin_prep_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.siteOne_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.siteOne_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.wave_noprep_site_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_prep_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ObsFound.control_prep_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## 3. Deviation from the stage gate
 
@@ -541,8 +555,14 @@ the finite torus `(ZMod L)^d` prepare a region `R` from a ready rest, and at whi
 `R` is prepared at time `t` when its state after `t` steps is the same for every initial state of
 `R`, with every site outside `R` started in a fixed state `e`. The statements below are theorems
 about the kernel definitions; reading `waveRule` and `ruleDynamics` as the substratum's update is
-conditional on ledger items (xiii), (viii) and (x). They are registered here before any proof
-attempt and type-check with `sorry` against the kernel file; none is built.
+conditional on ledger items (xiii), (viii) and (x). The block below was registered before any
+proof attempt and is built exactly as registered (labels in section 1). The proofs add the
+auxiliary lemma `lin_region` (the region's state is `linB φ t v + linC φ t b`) and, for
+`wave_noprep_site_L3`, the state `siteOne` (`(1, 0)` at site `0`, zero elsewhere) with
+`siteOne_period` (period 6 under the update) and `siteOne_ne` (site `0` nonzero at `t = 0..5`),
+both by `decide`, without `native_decide`. The decision rule's route for this instance named
+`M^6 = 1`; the proof uses the period of this one state instead, which suffices because
+`lin_prep_native` reduces the claim to one state supported in the region.
 
 ```lean
 section LinPrep
@@ -663,6 +683,15 @@ end PrepControls
   state with the rest fixed at 0 and at one seeded random state agrees with `B_t = 0`; C4, the
   cyclic shift of `GF(2)^5` with region `{0}` has `B_1 = 0`.
 
+**Why `t = 1` always fails.** In the leap form a site holds two slots, the previous and the
+current value of the field. One step writes the region's current slot into its previous slot, so
+`B_1` contains the identity on the region's current slot and is never zero (registered below as
+`lin_prep_native_one`). More generally the previous slot at `t` is the current slot at `t − 1`, so
+full preparation at `t` holds iff the current slice is prepared at both `t` and `t − 1` (checked on
+every case of the weaker-notion scan below). Part of the full-region result is therefore a
+consequence of asking for both time slices, and it is not read as a constraint on a capability;
+the weaker notions below are the version that bears on capability.
+
 **Computation (exhaustive finite computation over the grid; `comp/prep.py`, output
 `comp/prep.out`).** Controls C1–C4 pass. All 783 cases are NOPREP; none is PREP or UNDECIDED.
 Verdict over the grid: no region in the grid is prepared by `waveRule d L 2 1` from a ready rest at
@@ -672,12 +701,119 @@ matrix's agreement with `waveF` and `leap` (sum over the `2d` signed axis neighb
 multiplicity; `(c, π) ↦ (π, F(π) − c)`) is by reading the script against the kernel definitions,
 as for `comp/linrec.py`.
 
-**Scope and open questions.** The computation decides full-region preparation only, on the grid
-only, for `ZMod 2` and `α = 1`. Whether the update ever prepares a proper region on any torus, and
-whether it prepares a nonzero linear function of a region (a weaker capability, decided by the
-same blocks), are OPEN; neither is registered. Whether the grid result follows from structure the
-update has (by a paper check it preserves the form `c·π′ − π·c′`, since `waveF` is symmetric, and
-it is local) is OPEN.
+**Weaker notions: registered signatures (not built).** A quantity `p` of the region's state
+(`p` additive) is prepared at `t` when `p` of the region's state is the same for every initial
+state of the region, with the rest fixed. The current slice alone is `p = curR R`; a nonzero
+linear function of the region's state is a nonzero `p` into `ZMod 2`. Registered before any proof
+attempt; they type-check with `sorry` against the kernel file.
+
+```lean
+section LinPrepWeak
+
+variable {V A E W : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E] [AddCommGroup W]
+
+theorem lin_prep_proj (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (b : A × E) (p : V →+ W) :
+    (∃ w₀ : W, ∀ v : V, p ((⇑φ)^[t] (v, b)).1 = w₀) ↔ p.comp (linB φ t) = 0
+
+end LinPrepWeak
+
+section LinPrepWeakNative
+
+open OIBridge.SecondOrderCircuit (leap)
+open OIBridge.SubstratumInterfaceAudit (waveRule)
+
+variable {ι Q W : Type} [DecidableEq ι] [AddCommGroup Q] [AddCommGroup W]
+
+def curR (R : Finset ι) : (R → Q × Q) →+ (R → Q) :=
+  AddMonoidHom.compLeft (AddMonoidHom.snd Q Q) R
+
+theorem lin_prep_proj_native (F : (ι → Q) →+ (ι → Q)) (R : Finset ι) (t : ℕ) (e : ι → Q × Q)
+    (p : (R → Q × Q) →+ W) :
+    (∃ w₀ : W, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
+        p (fun i : R => (leap ⇑F)^[t] x i) = w₀) ↔
+      p.comp (linB (splitDyn F R ∅ (Finset.disjoint_empty_right R)) t) = 0
+
+theorem lin_prep_native_one [Nontrivial Q] (F : (ι → Q) →+ (ι → Q)) (R : Finset ι)
+    (hR : R.Nonempty) :
+    linB (splitDyn F R ∅ (Finset.disjoint_empty_right R)) 1 ≠ 0 ∧
+      (curR R).comp (linB (splitDyn F R ∅ (Finset.disjoint_empty_right R)) 1) ≠ 0
+
+theorem lin_prep_proj_wave (d L : ℕ) [NeZero L]
+    (R : Finset (Fin d → ZMod L)) (t : ℕ) (e : (Fin d → ZMod L) → ZMod 2 × ZMod 2)
+    (p : (R → ZMod 2 × ZMod 2) →+ W) :
+    (∃ w₀ : W, ∀ x : (Fin d → ZMod L) → ZMod 2 × ZMod 2, (∀ i, i ∉ R → x i = e i) →
+        p (fun i : R =>
+          (⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ)^[t] x i) = w₀) ↔
+      p.comp (linB (splitDyn (waveHom d L 2 1) R ∅ (Finset.disjoint_empty_right R)) t) = 0
+
+theorem wave_noslice_site_L3 (t : ℕ) :
+    (curR ({0} : Finset (Fin 1 → ZMod 3)) (Q := ZMod 2)).comp
+      (linB (splitDyn (waveHom 1 3 2 1) {0} ∅ (Finset.disjoint_empty_right _)) t) ≠ 0
+
+theorem wave_func_prep_L4 :
+    ∃ p : (({0, 1} : Finset (Fin 1 → ZMod 4)) → ZMod 2 × ZMod 2) →+ ZMod 2, p ≠ 0 ∧
+      p.comp (linB (splitDyn (waveHom 1 4 2 1) {0, 1} ∅ (Finset.disjoint_empty_right _)) 2) = 0
+
+end LinPrepWeakNative
+```
+
+- `lin_prep_proj`: the additive criterion for a quantity `p`: prepared iff `p ∘ linB φ t = 0`.
+- `lin_prep_proj_native`, `lin_prep_proj_wave`: the same on `leap ⇑F` and on `waveRule`, as for
+  `lin_prep_native` and `lin_prep_wave`.
+- `lin_prep_native_one`: the `t = 1` reason above: for a nonempty region and nontrivial alphabet,
+  neither the region nor its current slice is prepared at `t = 1`, for any additive `F`.
+- `wave_noslice_site_L3`: kernel instance of the slice scan: on the ring `L = 3`, the current slot
+  of site `0` is never prepared.
+- `wave_func_prep_L4`: kernel instance of the function scan: on the ring `L = 4`, a nonzero
+  linear function of the pair `{0, 1}` is prepared at `t = 2`. The scan's witnesses are
+  `π₀ + c₁` and `c₀ + π₁` (and their sum), with `c` the previous and `π` the current slot.
+
+Hypotheses as for the corresponding statements above. Decision rule for the kernel: labels as plan
+§7; the two instances are proved by evaluation without `native_decide`, or are OPEN with the
+computation as their only evidence.
+
+**Weaker notions: decision rule, written before the scan.** Same object, grid, regions and times
+as the full-region rule. `G_t` is the rows of `B_t` for the current slot at the sites of `R`.
+- SLICE: some `t` in one period has `G_t = 0` (the current slice on `R` is prepared).
+- FUNC: some `t` has rank `B_t < 2|R|` (some nonzero linear function of the region's state is
+  prepared); times and least rank reported.
+- SFUNC: some `t` has rank `G_t < |R|` (some nonzero linear function of the current slice is
+  prepared).
+
+Each is YES (with times), NO, or UNDECIDED (cap hit) per case; the verdict per notion over the grid
+is YES somewhere, NO everywhere, or the UNDECIDED cases named; no verdict beyond the grid, and no
+family added after the results. Controls, each required: W1, the whole torus gives NO for all
+three; W2, `F = 0` gives NO for all three on every region; W3, for `d = 1`, `L = 3..6`, every
+region and `t ≤ min(2 ord(M), 64)`, with the rest at 0 and at one seeded random state, the number
+of distinct region states equals `2^rank B_t` and the number of distinct current slices equals
+`2^rank G_t`; W4, the cyclic shift of `GF(2)^5` with region `{0}` has FUNC at `t = 1`; W5, the
+map `(x₀, x₁, x₂) ↦ (x₂, x₁, x₀)` with region `{x₀, x₁}` has rank `B_1 = 1` with `B_1 ≠ 0`
+(FUNC without full preparation); and the consistency check that full preparation at `t` holds iff
+`G_t = 0` and `G_{t−1} = 0`.
+
+**Weaker notions: computation (exhaustive finite computation over the grid;
+`comp/prepweak.py`, output `comp/prepweak.out`).** W1–W5 and the consistency check pass.
+- SLICE: NO on all 783 cases. No region's current slice is prepared at any time.
+- FUNC: YES on 711 cases, NO on 72, UNDECIDED on none. Every single-site region is NO (on a single
+  site `B_t` is invertible at every scanned time); the smallest YES cases are the pairs `{0, 1}` and
+  `{0, 3}` on the ring `L = 4`, at `t = 2` only. In `d = 2` only the horizontal pair is YES (`L = 4, 5, 6`); the single site and
+  the `2 × 2` square are NO on every torus scanned.
+- SFUNC: YES on 554 cases, NO on 229.
+
+Verdict over the grid: the update prepares no full region and no full current slice, and it does
+prepare nonzero linear functions of regions of two or more sites, of the current slice included,
+at specific times. The full-region no-go is therefore not a no-go for preparation as a capability:
+what the native update cannot do on the grid is fix a whole region or a whole time slice of one;
+what it can do is fix some parities of a region. W3 checks the counts against the definition on
+the same matrix; the matrix's agreement with the kernel definitions is by reading, as above, and
+the kernel instance `wave_noprep_site_L3` agrees with the scan at `L = 3`.
+
+**Scope and open questions.** The computations cover `ZMod 2`, `α = 1` and the grid only. Whether
+the update prepares a full region or a full current slice on any torus is OPEN. A candidate
+structural cause is the form `c·π′ − π·c′`, which the update preserves (a paper check: `waveF` is
+symmetric), together with locality; it is a candidate only: a map preserving such a form can still
+move a region's content entirely into a large enough rest, so the form alone does not force the
+grid result.
 
 ## 10. Next
 

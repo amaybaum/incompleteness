@@ -1462,6 +1462,184 @@ theorem control_reader_swap :
 
 end Readout
 
+section LinPrep
+
+variable {V A E : Type*} [AddCommGroup V] [AddCommGroup A] [AddCommGroup E]
+
+/-- The region-to-region block of an additive dynamics after `t` steps. -/
+def linB (φ : AddMonoid.End (V × (A × E))) (t : ℕ) : V →+ V :=
+  (AddMonoidHom.fst V (A × E)).comp ((φ ^ t).comp (AddMonoidHom.inl V (A × E)))
+
+/-- The rest-to-region block of an additive dynamics after `t` steps. -/
+def linC (φ : AddMonoid.End (V × (A × E))) (t : ℕ) : A × E →+ V :=
+  (AddMonoidHom.fst V (A × E)).comp ((φ ^ t).comp (AddMonoidHom.inr V (A × E)))
+
+theorem lin_region (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (v : V) (b : A × E) :
+    ((⇑φ)^[t] (v, b)).1 = linB φ t v + linC φ t b := by
+  rw [← AddMonoid.End.coe_pow]
+  have hs : ((v, b) : V × (A × E)) = (v, 0) + (0, b) := by ext <;> simp
+  rw [hs, map_add, Prod.fst_add]
+  rfl
+
+/-- **OF-4, additive criterion.** From a ready rest `b`, the region is prepared at time `t` iff
+the region-to-region block vanishes; the criterion does not depend on `b`. -/
+theorem lin_prep (φ : AddMonoid.End (V × (A × E))) (t : ℕ) (b : A × E) :
+    (∃ v₀ : V, ∀ v : V, ((⇑φ)^[t] (v, b)).1 = v₀) ↔ linB φ t = 0 := by
+  constructor
+  · rintro ⟨v₀, h⟩
+    ext v
+    have h1 := h v
+    have h0 := h 0
+    rw [lin_region] at h1 h0
+    rw [map_zero, zero_add] at h0
+    rw [← h0] at h1
+    simpa using h1
+  · intro h
+    exact ⟨linC φ t b, fun v => by rw [lin_region, h]; simp⟩
+
+/-- **OF-4.2, additive form.** For a bijective additive update, a prepared region is reached from
+the rest onto. -/
+theorem lin_prep_surjective (φ : AddMonoid.End (V × (A × E))) (hφ : Function.Bijective ⇑φ)
+    (t : ℕ) (h : linB φ t = 0) : Function.Surjective (linC φ t) := by
+  intro v
+  obtain ⟨⟨v', b'⟩, hs⟩ := (hφ.surjective.iterate t) (v, 0)
+  refine ⟨b', ?_⟩
+  have := lin_region φ t v' b'
+  rw [hs, h] at this
+  simpa using this.symm
+
+/-- With a trivial rest, a bijective additive update never prepares a nontrivial region. -/
+theorem lin_prep_never [Subsingleton A] [Subsingleton E] [Nontrivial V]
+    (φ : AddMonoid.End (V × (A × E))) (hφ : Function.Bijective ⇑φ) (t : ℕ) :
+    linB φ t ≠ 0 := by
+  intro h
+  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  obtain ⟨c, hc⟩ := lin_prep_surjective φ hφ t h v
+  rw [Subsingleton.elim c 0, map_zero] at hc
+  exact hv hc.symm
+
+end LinPrep
+
+section LinPrepNative
+
+open OIBridge.SecondOrderCircuit (leap)
+open OIBridge.SubstratumInterfaceAudit (waveRule)
+
+variable {ι Q : Type} [DecidableEq ι] [AddCommGroup Q]
+
+/-- **OF-4 on the native second-order update.** With every site outside `R` fixed at `e`, the
+region's state after `t` steps of `leap ⇑F` is the same for every initial state of `R` iff the
+region-to-region block of the split dynamics vanishes. -/
+theorem lin_prep_native (F : (ι → Q) →+ (ι → Q)) (R : Finset ι) (t : ℕ) (e : ι → Q × Q) :
+    (∃ y : R → Q × Q, ∀ x : ι → Q × Q, (∀ i, i ∉ R → x i = e i) →
+        (fun i : R => (leap ⇑F)^[t] x i) = y) ↔
+      linB (splitDyn F R ∅ (Finset.disjoint_empty_right R)) t = 0 := by
+  set hd := Finset.disjoint_empty_right R
+  rw [← lin_prep (splitDyn F R ∅ hd) t (regionSplit R ∅ hd e).2]
+  constructor
+  · rintro ⟨y, hy⟩
+    refine ⟨y, fun v => ?_⟩
+    set s : (R → Q × Q) × (((∅ : Finset ι) → Q × Q) × ({i : ι // i ∉ R ∧ i ∉ (∅ : Finset ι)} → Q × Q)) :=
+      (v, (regionSplit R ∅ hd e).2)
+    set x := (regionSplit R ∅ hd).symm s
+    have hx : regionSplit R ∅ hd x = s := AddEquiv.apply_symm_apply _ s
+    have hxe : ∀ i, i ∉ R → x i = e i := by
+      intro i hi
+      have := congrFun (congrArg (fun s => s.2.2) hx) ⟨i, hi, by simp⟩
+      exact this
+    rw [splitDyn_iterate]
+    exact hy x hxe
+  · rintro ⟨v₀, h⟩
+    refine ⟨v₀, fun x hx => ?_⟩
+    have hs : (regionSplit R ∅ hd x).2 = (regionSplit R ∅ hd e).2 := by
+      exact Prod.ext (funext fun i => (Finset.notMem_empty _ i.2).elim) (funext fun i => hx i i.2.1)
+    have := h (regionSplit R ∅ hd x).1
+    have hp : (((regionSplit R ∅ hd x).1, (regionSplit R ∅ hd e).2) :
+        (R → Q × Q) × (((∅ : Finset ι) → Q × Q) × ({i : ι // i ∉ R ∧ i ∉ (∅ : Finset ι)} → Q × Q))) =
+        regionSplit R ∅ hd x := Prod.ext rfl hs.symm
+    rw [hp, splitDyn_iterate, AddEquiv.symm_apply_apply] at this
+    exact this
+
+/-- **OF-4 on the selected model's update** (`waveRule`, alphabet `ZMod 2`, `α = 1`): a theorem
+about the kernel definition; its reading as the substratum's own update is conditional on ledger
+items (xiii), (viii) and (x). -/
+theorem lin_prep_wave (d L : ℕ) [NeZero L] (R : Finset (Fin d → ZMod L)) (t : ℕ)
+    (e : (Fin d → ZMod L) → ZMod 2 × ZMod 2) :
+    (∃ y : R → ZMod 2 × ZMod 2, ∀ x : (Fin d → ZMod L) → ZMod 2 × ZMod 2,
+        (∀ i, i ∉ R → x i = e i) →
+        (fun i : R =>
+          (⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ)^[t] x i) = y) ↔
+      linB (splitDyn (waveHom d L 2 1) R ∅ (Finset.disjoint_empty_right R)) t = 0 := by
+  have hφ : ⇑(OIBridge.SecondOrderDrive.ruleDynamics (waveRule d L 2 1)).φ =
+      leap ⇑(waveHom d L 2 1) := rfl
+  rw [hφ]
+  exact lin_prep_native (waveHom d L 2 1) R t e
+
+end LinPrepNative
+
+section WaveNoPrep
+
+open OIBridge.SecondOrderCircuit (leap)
+
+/-- A one-site initial state on the ring `L = 3`: `(1, 0)` at site `0`, zero elsewhere. -/
+def siteOne : (Fin 1 → ZMod 3) → ZMod 2 × ZMod 2 := fun i => if i = 0 then (1, 0) else 0
+
+theorem siteOne_period : (leap ⇑(waveHom 1 3 2 1))^[6] siteOne = siteOne := by
+  decide
+
+theorem siteOne_ne (r : ℕ) (hr : r < 6) : (leap ⇑(waveHom 1 3 2 1))^[r] siteOne 0 ≠ 0 := by
+  interval_cases r <;> decide
+
+/-- The single site `{0}` of the ring `L = 3` (`d = 1`, `waveRule`, `ZMod 2`, `α = 1`) is never
+prepared from a ready rest. -/
+theorem wave_noprep_site_L3 (t : ℕ) :
+    linB (splitDyn (waveHom 1 3 2 1) {0} ∅ (Finset.disjoint_empty_right _)) t ≠ 0 := by
+  intro h
+  obtain ⟨y, hy⟩ := (lin_prep_native (waveHom 1 3 2 1) {0} t 0).2 h
+  have h0 := congrFun (hy 0 fun _ _ => rfl) ⟨0, Finset.mem_singleton_self _⟩
+  have h1 := congrFun (hy siteOne fun i hi => by
+    simp only [Finset.mem_singleton] at hi
+    simp [siteOne, hi]) ⟨0, Finset.mem_singleton_self _⟩
+  have hz : ∀ n, (leap ⇑(waveHom 1 3 2 1))^[n] (0 : (Fin 1 → ZMod 3) → ZMod 2 × ZMod 2) = 0 := by
+    exact Function.iterate_fixed (f := leap ⇑(waveHom 1 3 2 1)) (map_zero (leapHom _))
+  have hq : ∀ q, (leap ⇑(waveHom 1 3 2 1))^[6 * q] siteOne = siteOne := by
+    intro q
+    induction q with
+    | zero => rfl
+    | succ q ih => rw [Nat.mul_succ, Function.iterate_add_apply, siteOne_period, ih]
+  simp only [hz] at h0
+  rw [← h0, ← Nat.mod_add_div t 6, Function.iterate_add_apply, hq] at h1
+  exact siteOne_ne (t % 6) (Nat.mod_lt _ (by norm_num)) h1
+
+end WaveNoPrep
+
+section PrepControls
+
+/-- The swap of the region with one rest coordinate. -/
+def prepSwap : AddMonoid.End (ZMod 2 × (ZMod 2 × ZMod 2)) where
+  toFun s := (s.2.1, (s.1, s.2.2))
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+/-- Control (positive): the swap prepares the region in one step. -/
+theorem control_prep_swap :
+    linB prepSwap 1 = 0 ∧ ∀ b, ∃ v₀ : ZMod 2, ∀ v, (prepSwap (v, b)).1 = v₀ := by
+  refine ⟨?_, fun b => ⟨b.1, fun _ => rfl⟩⟩
+  ext v
+  simp [linB, pow_one]
+  rfl
+
+/-- Control (negative): the identity never prepares. -/
+theorem control_prep_identity (t : ℕ) :
+    linB (1 : AddMonoid.End (ZMod 2 × (ZMod 2 × ZMod 2))) t ≠ 0 := by
+  intro h
+  have := DFunLike.congr_fun h 1
+  simp only [linB, one_pow, AddMonoidHom.comp_apply, AddMonoidHom.zero_apply] at this
+  change (1 : ZMod 2) = 0 at this
+  exact absurd this (by decide)
+
+end PrepControls
+
 section Controls
 
 /-- **Control (REC-CHAR bound binds).** No bijection of `Fin 3 × Bool` lets a three-state holder
@@ -1623,3 +1801,14 @@ end ObsFound
 #print axioms ObsFound.control_reader_too_small
 #print axioms ObsFound.control_cnot_unready
 #print axioms ObsFound.control_reader_swap
+#print axioms ObsFound.lin_region
+#print axioms ObsFound.lin_prep
+#print axioms ObsFound.lin_prep_surjective
+#print axioms ObsFound.lin_prep_never
+#print axioms ObsFound.lin_prep_native
+#print axioms ObsFound.lin_prep_wave
+#print axioms ObsFound.siteOne_period
+#print axioms ObsFound.siteOne_ne
+#print axioms ObsFound.wave_noprep_site_L3
+#print axioms ObsFound.control_prep_swap
+#print axioms ObsFound.control_prep_identity
