@@ -1,7 +1,9 @@
 # READINESS BUDGET: bounded plan (#1794)
 
-**Status.** Draft, awaiting independent review; independent review 1 of `2ba549bf` (REVISE) is
-applied. Planning only: no proof, Lean file or computation exists under this plan. Sources read at
+**Status.** Independently reviewed: review 1 of `2ba549bf` (REVISE), review 2 of `f5266822`
+(REVISE) and review 3 of `73067fab` (ACCEPT), each applied; review 3's optional nits are applied at
+`59c28158`. Executed: the kernel file and `RESULT.md` in this directory record the outcome, whose
+independent result review is ACCEPT (PR #1803 comment 7456363187). Sources read at
 `be73d0a375e223d4f21f4d29d4775145e2614ca6` (main plus the observer-foundations Q1 record), and the
 R3 record at `79184fa0` on `research/obsfound-r3-1794-20261206`, section 14.8 and its
 readiness-budget paragraph (under review; cited for orientation only, no statement here uses it as
