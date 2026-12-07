@@ -1,7 +1,9 @@
 """CTRL-COH-3 (#865) primary computation (plan §4, controls KB1-KB3).
 
 Usage: python3 cc3.py OUTDIR
-Writes OUTDIR/primary.json.
+Writes OUTDIR/primary.json, rewritten after every case. Each case runs under a CPU-time limit of
+CASE_CPU_SECONDS (plan §8: 10 minutes per case; owner decision, #914 comment 7491298943, option
+(a)); a case that reaches it is recorded with status "undecided" and the stage it reached.
 
 Exact values on finite light-cone segments. A case is (rule, q, Lambda, seed). The carrier is a
 ring of W cells chosen so that every readout at Lambda within r_max native steps depends on a
@@ -29,6 +31,8 @@ by B0.
 """
 import itertools
 import json
+import os
+import signal
 import sys
 import time
 from fractions import Fraction as Fr
@@ -36,6 +40,15 @@ from fractions import Fraction as Fr
 import numpy as np
 
 RS = (1, 2, 3)
+CASE_CPU_SECONDS = 600
+
+
+class CaseTimeout(Exception):
+    pass
+
+
+def _on_timer(signum, frame):
+    raise CaseTimeout()
 
 
 # ---------------------------------------------------------------- cases
@@ -489,43 +502,75 @@ PR_SPEC = {"carrier": "F_q^Z, q in {2, 3}", "seed": "uniform product law",
 
 # ---------------------------------------------------------------- main
 
+def write_result(out, result):
+    tmp = f"{out}/primary.json.tmp"
+    with open(tmp, "w") as fh:
+        json.dump(result, fh, indent=0, sort_keys=True)
+    os.replace(tmp, f"{out}/primary.json")
+
+
 def main():
     out = sys.argv[1]
     t0 = time.time()
-    result = {"cases": [], "plan": "CTRL-COH-3 #865"}
+    result = {"cases": [], "plan": "CTRL-COH-3 #865", "case_cpu_seconds": CASE_CPU_SECONDS,
+              "complete": False}
     H_by_case = {}
+    signal.signal(signal.SIGPROF, _on_timer)
     for c in cases():
         tc = time.time()
-        geo = Geometry(c)
-        geo.seed = c["seed"]
-        G, gm = group(c["q"], len(c["lam"]))
-        sw = site_weights(c["q"], c["seed"])
-        H, total = build_tables(geo, G, sw)
-        rows = evaluate(c, geo, G, gm, H, total)
-        tests1 = [(0,)] + [(h, 0) for h in range(len(G))]
-        pm = pm_differs(geo, G, gm, rows, c["N1"], tests1) if c["seed"] == "uniform" else {}
-        for r in rows:
-            g = tuple(int(x) for x in r["word"].split("."))
-            if g in pm:
-                r["dpt1"] = pm[g]
-        kt = k_t0(c, geo, H, total) if c["seed"] == "uniform" else None
+        cpu0 = time.process_time()
+        stage = "setup"
+        signal.setitimer(signal.ITIMER_PROF, CASE_CPU_SECONDS)
+        try:
+            geo = Geometry(c)
+            geo.seed = c["seed"]
+            G, gm = group(c["q"], len(c["lam"]))
+            sw = site_weights(c["q"], c["seed"])
+            stage = "build_tables"
+            H, total = build_tables(geo, G, sw)
+            stage = "evaluate"
+            rows = evaluate(c, geo, G, gm, H, total)
+            tests1 = [(0,)] + [(h, 0) for h in range(len(G))]
+            stage = "pm_differs"
+            pm = pm_differs(geo, G, gm, rows, c["N1"], tests1) if c["seed"] == "uniform" else {}
+            for r in rows:
+                g = tuple(int(x) for x in r["word"].split("."))
+                if g in pm:
+                    r["dpt1"] = pm[g]
+            stage = "k_t0"
+            kt = k_t0(c, geo, H, total) if c["seed"] == "uniform" else None
+            signal.setitimer(signal.ITIMER_PROF, 0)
+        except CaseTimeout:
+            signal.setitimer(signal.ITIMER_PROF, 0)
+            H = None
+            result["cases"].append({"id": case_id(c), **{k: (list(v) if isinstance(v, tuple)
+                                                             else v) for k, v in c.items()},
+                                    "status": "undecided", "stage": stage,
+                                    "cpu_seconds": round(time.process_time() - cpu0, 1),
+                                    "seconds": round(time.time() - tc, 1)})
+            write_result(out, result)
+            print(case_id(c), "undecided at", stage, round(time.time() - tc, 1), "s", flush=True)
+            continue
         if c["seed"] == "uniform":
             H_by_case[case_id(c)] = (geo, H, total)
         ser = [{k: (str(v) if isinstance(v, Fr) else v) for k, v in r.items()} for r in rows]
         result["cases"].append({"id": case_id(c), **{k: (list(v) if isinstance(v, tuple) else v)
                                                       for k, v in c.items()},
+                                "status": "decided",
                                 "W": geo.W, "free_cells": geo.nfree, "states": total
                                 if c["seed"] == "uniform" else geo.q ** geo.nfree,
                                 "total_weight": total, "group_order": len(G),
                                 "rows": ser, "K_T0": kt,
+                                "cpu_seconds": round(time.process_time() - cpu0, 1),
                                 "seconds": round(time.time() - tc, 1)})
+        write_result(out, result)
         print(case_id(c), len(rows), "words", round(time.time() - tc, 1), "s", flush=True)
     result["KB1_planted"] = planted()
     result["KB3"] = kb3(H_by_case)
     result["PR_SPEC"] = PR_SPEC
     result["seconds"] = round(time.time() - t0, 1)
-    with open(f"{out}/primary.json", "w") as fh:
-        json.dump(result, fh, indent=0, sort_keys=True)
+    result["complete"] = True
+    write_result(out, result)
     print("done", result["seconds"], "s")
 
 
