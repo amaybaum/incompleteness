@@ -2,16 +2,19 @@
 
 Unit plan: `PLAN.md` in this directory, executed under the owner's approval of #914 comment
 7488341164 (`amaybaum`): "FINCAP-5: Parallel — general characterization for infinitely many
-starts." The result review has not yet taken place. Posit (xv) and `papers/Main.md` are
-unchanged.
+starts." The independent non-author result review (PLAN.md §8), of the record at
+`12a2ddb0e746432b133c8ad11769090a2ec3545b`, accepted it with fixes; its seven fixes are wording in
+this file and change no verdict. Posit (xv) and `papers/Main.md` are unchanged.
 
 ## STATUS (WIP / UNVERIFIED checkpoint)
 
 Done: `lean/FinCap5.lean` builds. `comp/verdicts.py` ran once, with all controls green, and its
 output is recorded below. `lean/FinCap5.out` is the record file's kernel output from that run.
 
-Next step: the independent non-author result review (PLAN.md §8), and the owner's answer to the
-question in §6 on the line caps.
+Review: the independent non-author result review accepted the record with fixes, and its fixes 1
+to 7 are applied here. The kernel file, the controls and the verdict lines are unchanged.
+
+Next step: the owner's decision on the question in §6.
 
 ## 1. Verdicts
 
@@ -40,6 +43,9 @@ PRODUCTIVITY  productive
 
 Each printed axiom set is `[propext, Classical.choice, Quot.sound]` (`lean/FinCap5.out`).
 
+§A.31 classification: NEW, F5-suf and F5-iff (a characterization on any visible carrier with
+infinitely many starts); POSITIVE, `cc3`; CONFIRMING, F5-nec (a corollary of `d5`).
+
 ## 2. What is established
 
 Kernel-checked, mathematical support only; no physical or empirical support is claimed, and BF
@@ -55,11 +61,9 @@ and VF are theorem conditions, not posits.
   `f5_suf`; each is a separate kernel theorem (§A.34).
 - **RB ∧ BF is insufficient** (`cc3`): the comb with `V = ℕ`, `P_0 = geom`, `K = 1`, and
   `T(x) = Bern(1/(x+2))` on `{2x, 2x+1}` satisfies RB with `N = 2` and BF with `N = 1`, fails VF,
-  and has no realization with finite `H`. This settles FINCAP-4's open item on RB ∧ BF.
-- **Controls.** `c3a`: FS ∧ FHs ⇒ BF ∧ VF. `c3b`: VF ⇒ RB. `c3c`: VF ⇒ FHs. `c3c` carries the
-  plan's FS hypothesis without using it, so VF ⇒ FHs holds for every law `P_0`. `cc1a`, `cc1b`:
-  BF ∧ VF hold beyond FS, and `f5_suf` applies there. `cc2_bf`: VF without BF has no
-  realization.
+  and has no realization with finite `H`. This decides, negatively, whether RB ∧ BF suffices, the first branch of FINCAP-4's open item on the characterization with infinitely many starts.
+- **Controls.** `c3a`: FS ∧ FHs ⇒ BF ∧ VF. `c3b`: VF ⇒ RB. `c3c`: FS ∧ VF ⇒ FHs. Its proof does not use the FS hypothesis, so for every law `P_0` with lawful conditionals VF ⇒ FHs follows from `c3b` by the same three lines; no kernel theorem states it without FS. `cc1a`, `cc1b`:
+  BF ∧ VF hold beyond FS, and `f5_suf` applies there. `cc2_bf`: the `δ_0` family of `d4_ins` satisfies VF, fails BF for every `N`, and has no realization.
 
 Construction of F5-suf. For finite `V`, `d1` applies. For infinite `V` there are two layers.
 
@@ -103,8 +107,8 @@ strengthens D4's insufficiency of RB to RB ∧ BF. `cc2_bf` restates `d4_ins` wi
 1. **Line caps.** F5-suf (566 lines) exceeds its cap of 450, and the file (747) exceeds the total
    cap of 655. It stays below the 750-line hard stop. The verdict rule (PLAN.md §5) reads exit
    statuses and axiom lines only and does not refer to the caps. The plan's fallback order
-   (§4) names form (i) first, and form (i) is the form proved. No line of the proof was joined or
-   compressed to meet a cap. See owner question 1.
+   (§4) names form (i) first, and form (i) is the form proved. The fallback clause's trigger ("if F5-suf exceeds its cap") was met; its first form is (i), so applying it as written selects the form proved. No line of the proof was joined or
+   compressed to meet a cap. See the owner question in §6.
 2. **Method order.** PLAN.md §8 sets the first check as F5-nec and C3(b), then F5-suf at `K = 1`
    on `ℕ` before general `K`. The execution drafted the general-`K` proof directly and checked the
    whole file at once. No `K = 1` theorem (`f5_suf_k1`) exists.
@@ -117,13 +121,24 @@ strengthens D4's insufficiency of RB to RB ∧ BF. `cc2_bf` restates `d4_ins` wi
    are noise outsourcing; the outline was stated as a hypothesis to be tested.
 5. **Statement details.** `cc3` also states that its conditionals are laws. `f5_suf`, like `d1`,
    carries `[DecidableEq A]`; `f5_iff` carries only `[Fintype A]`, as the plan fixes it. `c3c`
-   leaves its FS hypothesis unused. The CC2 identifier `cc2_bf` was not named in the plan.
+   leaves its FS hypothesis unused. The CC2 identifier `cc2_bf` was not named in the plan. `f5_suf` takes `N` as an explicit argument and BF ∧ VF as one conjunction; its hypotheses are otherwise the plan's.
 
 ## 6. Owner question
 
-1. Does F5-suf at form (i), kernel-checked at 566 lines against a cap of 450 (total 747 against
-   655, below the 750 hard stop), stand as PROVED? Or does the cap overrun bring in the plan's
-   fallback order, so that F5-iff is reported only after an amendment?
+Does F5-suf stand as PROVED, or does the cap overrun invoke the fallback order and need an
+amendment? F5-suf at form (i) is kernel-checked at 566 lines against a cap of 450 (the file is
+747 lines against 655, below the 750-line hard stop).
+
+- PLAN.md §4 ties the cap to the fallback order: "Fallback order, fixed now, if F5-suf exceeds its
+  cap: (i) any `V`, all `K`; (ii) any `V`, `K = 1`. F5-iff is decided only at (i)."
+- PLAN.md §5 makes PROVED depend only on F5-nec and F5-suf at (i) being kernel-checked, read from
+  exit statuses and axiom lines.
+- PLAN.md §7's only line-based hard stop is the record's Lean file above 750 lines; the caps
+  appear in §8.
+
+The review's assessment: F5-suf stands as PROVED under PLAN.md §5. The fallback order, triggered
+by the overrun, begins with form (i), the form proved, and no amendment is needed. The decision is
+the owner's.
 
 ## 7. §A.42 item 8 trace
 
@@ -144,6 +159,8 @@ strengthens D4's insufficiency of RB to RB ∧ BF. `cc2_bf` restates `d4_ins` wi
 - Peak resident memory: 3.49 GB.
 - Free disk before each build: at least 1.6 GB.
 - Wall time: within the first working day.
+- The result review re-ran `comp/verdicts.py` once (six Lean invocations, 55.5 s, peak 3.48 GB),
+  reproducing §1 and `lean/FinCap5.out` byte for byte.
 
 ## 9. Digests (SHA-256)
 
