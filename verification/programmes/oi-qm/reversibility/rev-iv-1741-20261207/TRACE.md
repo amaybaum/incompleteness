@@ -1,6 +1,6 @@
 # REV-IV trace (#1741): corpus-wide trace of posit (iii), plan section 7
 
-**Standing.** Part of the REV-IV research record (`PLAN.md`, `RESULT.md`). Work in progress, not reviewed. The assignments below are the writer's; the result reviewer re-checks every tenth N assignment (T5) and the W0 assignments outside the five fixed members (plan §5).
+**Standing.** Part of the REV-IV research record (`PLAN.md`, `RESULT.md`). Work in progress, unverified. The assignments below are the writer's, corrected after the first T5 sample failed (`RESULT.md` §12); the result reviewer draws a fresh T5 sample, re-checks every N assignment in the files the failure sent to re-check, and confirms or rejects the W0 assignments outside the five fixed members (plan §5).
 
 ## 1. Method
 
@@ -34,16 +34,16 @@ Effective assignments (`comp/trace_assign.tsv`):
 
 | Assignment | Paragraphs |
 |-|-|
-| Mi | 556 |
-| S | 163 |
-| N-mention | 352 |
-| N-obj | 270 |
-| N-lit | 92 |
+| Mi | 590 |
+| S | 164 |
+| N-mention | 334 |
+| N-obj | 264 |
+| N-lit | 77 |
 | N-ham | 10 |
-| W0 | 13 |
+| W0 | 17 |
 | total | 1,456 |
 
-The 163 S paragraphs define 23 new rows (plan §6.4, Group IV): MX1, MX2, MX5, MX5b (Main), SB-arrow, SB-branch, SB-24.4, SB-24.5 (Substratum), SM-1a, SM-d3, SM-rec, SM-prep, SM-ready (SM, with two `verification/lean/` paragraphs for SM-1a), GR-R17, GR-BD, GR-scr, GR-GSL, GR-A, GR-R25 (GR), MT-rung6 (Methodology), IN-bh (Introduction), CO-gate (Computation), BK-rec (book). Their classes are in `comp/rows.tsv` and `RESULT.md` §4.
+The 164 S paragraphs define 24 new rows (plan §6.4, Group IV): MX1, MX2, MX5, MX5b, MX-sel (Main), SB-arrow, SB-branch, SB-24.4, SB-24.5 (Substratum), SM-1a, SM-d3, SM-rec, SM-prep, SM-ready (SM, with two `verification/lean/` paragraphs for SM-1a), GR-R17, GR-BD, GR-scr, GR-GSL, GR-A, GR-R25 (GR), MT-rung6 (Methodology), IN-bh (Introduction), CO-gate (Computation), BK-rec (book). Their classes are in `comp/rows.tsv` and `RESULT.md` §4.
 
 ## 3. W0
 
@@ -54,9 +54,12 @@ The 163 S paragraphs define 23 new rows (plan §6.4, Group IV): MX1, MX2, MX5, M
 | `papers/Substratum.md#45@L94` | 4, Substratum (A2) |
 | `book/ch02-substratum.md#8@L18`, `#40@L82` and their FULL mirrors `#303@L654`, `#335@L718` | 4, book (A2) |
 | `papers/Methodology.md#64@L140`, `#68@L148` | 5, Methodology §4.4 |
-| `papers/Structure.md#63@L136`, `#120@L260`, `#127@L274`, `#128@L276` | 4, by the writer's reading (each restates (A2) as the bijectivity of the update) |
+| `papers/Structure.md#63@L136`, `#127@L274`, `#128@L276` | 4, confirmed by the result reviewer |
+| `papers/Introduction.md#14@L32` | 1, confirmed by the result reviewer |
+| `book/ch02-substratum.md#18@L38` and its FULL mirror `#313@L674` | 4, confirmed by the result reviewer |
+| `book/ch02-substratum.md#106@L216` and its FULL mirror `#401@L852` | 4, candidate from the writer's re-check ("The fundamental object is (S, φ) — a set with a deterministic bijection on it"), not yet confirmed |
 
-The four Structure paragraphs are not among the five fixed members; under plan §5 they enter W0 only if the reviewer confirms that each restates one of the five. Until then they are listed here as W0 candidates. The motivating Remark after Lemma 3 (W0 member 3) has no paragraph of its own in the trace: its hit paragraph also states the support it offers for (iii) and is assigned to M15, as plan §5 item 3 provides.
+Reviewer decision on the W0 candidates: `papers/Structure.md#63@L136`, `#127@L274` and `#128@L276` confirmed as restatements of (A2) (member 4); `#120@L260` rejected (it states the class restriction of Substratum Theorem 23 and offers E1–E4 as empirical motivation) and assigned `Mi:M15`. `papers/Introduction.md#14@L32` and `book/ch02-substratum.md#18@L38` confirmed as restatements of members 1 and 4. Under plan §5 a passage outside the five fixed members enters W0 only on the reviewer's confirmation, so `book/ch02-substratum.md#106@L216` is a candidate until the reviewer decides it. The motivating Remark after Lemma 3 (W0 member 3) has no paragraph of its own in the trace: its hit paragraph also states the support it offers for (iii) and is assigned to M15, as plan §5 item 3 provides.
 
 ## 4. Completeness criteria
 
@@ -66,8 +69,10 @@ The four Structure paragraphs are not among the five fixed members; under plan �
 - **T2** holds: the 195 identifiers of the REV-III census whose line is `TYPED … cited=true` or `CITED-USES` map to rows (`comp/census_map.tsv`).
 - **T3** holds: the 54 rows of REV-DEP §2 map to REV-IV rows or are marked as superseded by a kernel row (`comp/revdep_map.tsv`). Fifteen REV-DEP rows with no other REV-IV row are entered as rows `DEP-*`, unclassified until the premise review.
 - **T4** holds: every effective assignment is N, W0, or `Mi`/`S` of a row present in `comp/rows.tsv`.
-- **T5** is pending: the reviewer re-checks the 72 sampled N assignments that `comp/rev4_decide.out` lists.
+- **T5** failed at the first sample (four of 72 N assignments misassigned; eight more found by the reviewer's file re-checks). The corrective procedure of plan §7 has been applied by the writer (`RESULT.md` §12). T5 is pending again: the result reviewer draws a fresh sample and re-checks every N assignment in the files sent to re-check, recorded in `comp/review_T5.tsv`, which `comp/rev4_decide.py` reads.
 
-## 5. Parallel sources
+## 5. Parallel sources and cross-document findings
 
 Every FULL hit paragraph has a chapter hit paragraph with the same normalized text, so no FULL paragraph differs in claim from its chapter mirror. No finding under plan §7.4.
+
+Cross-document findings (§A.25), reported to the owner and not edited here: `papers/Introduction.md#14@L32` asserts reversibility of nature in the statement of the OI hypothesis, citing Main §1.2, while Main §1.2 at `3bc7a926` states that reversibility of nature's dynamics is not adopted as a postulate. `book/ch02-substratum.md#17@L36` attributes reversibility of the whole carrier to Lemma 3, which gives bijectivity on the eventual image only (stronger mirror of R3-L3).

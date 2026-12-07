@@ -1,0 +1,20 @@
+pass  void: a failed control: OUTCOME: void (a control failed); no verdict rendered
+pass  pending: a control pending: OUTCOME: not rendered; controls pending (see blocking items). No verdict text is generated.
+pass  KEEP: an A row: OUTCOME: RECOMMEND-KEEP
+pass  KEEP: an O row forces G: OUTCOME: RECOMMEND-KEEP
+pass  KEEP with U rows present: OUTCOME: RECOMMEND-KEEP
+pass  INCOMPLETE: a U row: OUTCOME: INCOMPLETE (U row u)
+pass  INCOMPLETE: Layer-0 not passed: OUTCOME: INCOMPLETE (Layer-0 b not passed; Layer-0 c not passed)
+pass  RETIRE: no A, A_X, U; O forces G0 only: OUTCOME: RECOMMEND-RETIRE
+pass  WEAKEN strict: O forces FI-inf + W4: OUTCOME: RECOMMEND-WEAKEN-TO-X with X = FI-inf + W4 (strict logical weakening of (iii), G => X by the stated witnesses; Layer-0 (b) is the empirical-content accounting)
+pass  WEAKEN strict: strongest of W2s and W4 is W2s: OUTCOME: RECOMMEND-WEAKEN-TO-X with X = W2s (strict logical weakening of (iii), G => X by the stated witnesses; Layer-0 (b) is the empirical-content accounting)
+pass  INCOMPLETE: incomparable FI-inf and W4: OUTCOME: INCOMPLETE (no condition among FI-inf; W4 is established to imply the others)
+pass  INCOMPLETE: X not implied by G, no P2: OUTCOME: INCOMPLETE (X = W5 is not shown implied by G and no qualifying P2 candidate)
+pass  WEAKEN independent: X not implied by G, P2 accepted: OUTCOME: RECOMMEND-WEAKEN-TO-X with X = W5 (independent condition; qualifying P2 recorded)
+pass  T5 absent: pending: pending
+pass  T5 a misassignment: failed: failed
+pass  T5 no offset: pending: pending
+pass  T5 sample checked, triggered files checked: green: green
+pass  T5 recheck file incompletely checked: pending: pending
+pass  T5 FULL paragraph covered by its chapter mirror: green: green
+19 of 19 cases pass

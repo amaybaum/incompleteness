@@ -10,10 +10,19 @@ items and no verdict.
 Usage (from anywhere inside the repository checkout):
     python3 -I rev4_decide.py [--rev COMMIT]
 The record's own files are read from the commit `--rev` (default HEAD), so a sparse checkout
-suffices. Optional reviewer inputs, read when present at that commit:
-    comp/review_premise.tsv   premise<TAB>ACCEPT|REJECT<TAB>class<TAB>need
-    comp/review_T5.tsv        paragraph<TAB>OK|MISASSIGNED
-    comp/review_result.tsv    item<TAB>ACCEPT|REJECT   (items: P, classes, layer0-a, layer0-b, layer0-c, scope:<row>=<forced condition>)
+suffices. Inputs from the reviews, read when present at that commit:
+    comp/review_premise.tsv   premise<TAB>VALIDATED|VALIDATED-NARROWER|NOT-VALIDATED<TAB>scope
+                              (a witness `premise:<id>` holds iff the verdict is VALIDATED or VALIDATED-NARROWER)
+    comp/review_T5.tsv        offset<TAB>k          the reviewer's sample: every tenth N assignment from position k
+                              recheck<TAB>file      a file sent to re-check by a misassignment
+                              paragraph<TAB>OK|MISASSIGNED
+    comp/review_result.tsv    item<TAB>ACCEPT|REJECT   (items: P, classes, layer0-a, layer0-b, layer0-c, weaken-P2,
+                              implies:<X>=><Y> for an implication between menu conditions the reviewer accepts)
+
+T5's file-wide re-check (plan section 7): every N assignment in a file sent to re-check needs its own OK line.
+The files sent by the first T5 sample (TRIGGERED below) stay in that set; a FULL paragraph is covered by an
+OK line on itself or on its chapter mirror. The decision rule of plan section 8 is the function `decide`;
+`rev4_decide_test.py` exercises each of its branches.
 """
 import re
 import subprocess
@@ -38,6 +47,20 @@ CENSUS = PRE + '/rev-iii-1741-20261207/lean/Census.out'
 PERMITTED = {'propext', 'Classical.choice', 'Quot.sound'}
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide|unsafe|implemented_by|extern)\b|^\s*axiom\b', re.M)
 LINE_CAP = 800
+FULL = 'book/The-Incompleteness-of-Observation-FULL.md'
+# files sent to re-check by the first T5 sample (result review of 728e5eba, RESULT section 11)
+TRIGGERED = ['papers/Main.md', 'papers/Introduction.md', 'papers/Structure.md', 'book/ch02-substratum.md',
+             'book/ch18-beyond.md', FULL]
+# implications between menu conditions with their kernel witnesses (plan section 3); reflexive and
+# transitive closure is taken; an implication the reviewer accepts is added from review_result.tsv
+IMPLIES = [
+    ('G', 'W2s', 'REV-MIN:returnsOnSupport_of_bijective'),
+    ('W2s', 'FI-inf', 'REV-MIN:fiInfty_of_returnsOnSupport'),
+    ('W2s', 'W4', 'REV-MIN:w4_of_returnsOnSupport'),
+    ('G', 'NR', 'REV-OBS:nr_of_bijective'),
+    ('NR', 'FI-inf', 'REV-OBS:fiInfty_w4_of_nr'),
+    ('NR', 'W4', 'REV-OBS:fiInfty_w4_of_nr'),
+]
 CLASSES = {'A', 'A_X', 'B', 'C', 'D', 'U', 'O'}
 
 
@@ -70,6 +93,98 @@ def axiom_lines(text):
 def norm_dep(s):
     return (s.replace('′', "'").replace('″', '"').replace('→', '->')
             .replace('←', '<-').strip())
+
+
+def atoms(cond):
+    """A condition as a set of menu atoms: 'FI-inf + W4' -> {'FI-inf', 'W4'}."""
+    return frozenset(a.strip() for a in re.split(r'\+|∧|\band\b', cond) if a.strip())
+
+
+def closure(edges):
+    imp = set(edges)
+    while True:
+        new = {(a, d) for (a, b) in imp for (c, d) in imp if b == c} - imp
+        if not new:
+            return imp
+        imp |= new
+
+
+def implies(x, y, imp):
+    """x implies y (conjunctions of atoms): every atom of y is implied by some atom of x."""
+    return all(any(a == b or (a, b) in imp for a in x) for b in y)
+
+
+def decide(rows, failed, pending, revres, edges):
+    """Plan section 8. rows: dicts with class, need; O rows carry their forced condition in need.
+    failed / pending: lists of control items. revres: review items. edges: (X, Y) implications with a
+    checked witness. Returns the outcome line."""
+    if failed:
+        return 'OUTCOME: void (a control failed); no verdict rendered'
+    if pending:
+        return 'OUTCOME: not rendered; controls pending (see blocking items). No verdict text is generated.'
+    cls = [r['class'] for r in rows]
+    forced = [atoms(r['need']) for r in rows if r['class'] == 'O']
+    if 'A' in cls or any('G' in f for f in forced):
+        return 'OUTCOME: RECOMMEND-KEEP'
+    urows = [r for r in rows if r['class'] == 'U']
+    lay = [k for k in ('layer0-a', 'layer0-b', 'layer0-c') if revres.get(k) != 'ACCEPT']
+    if urows or lay:
+        why = [f"U row {r['id']}" for r in urows] + [f'Layer-0 {k[-1]} not passed' for k in lay]
+        return 'OUTCOME: INCOMPLETE (' + '; '.join(why) + ')'
+    xs = sorted({atoms(r['need']) for r in rows if r['class'] == 'A_X'} |
+                {f for f in forced if f - {'G0', 'none'}}, key=lambda c: sorted(c))
+    if not xs:
+        return 'OUTCOME: RECOMMEND-RETIRE'
+    imp = closure(edges)
+    name = lambda c: ' + '.join(sorted(c))
+    top = [x for x in xs if all(implies(x, y, imp) for y in xs)]
+    if not top:
+        return ('OUTCOME: INCOMPLETE (no condition among ' + '; '.join(name(x) for x in xs)
+                + ' is established to imply the others)')
+    x = top[0]
+    if implies(frozenset({'G'}), x, imp):
+        return (f'OUTCOME: RECOMMEND-WEAKEN-TO-X with X = {name(x)} (strict logical weakening of (iii), '
+                'G => X by the stated witnesses; Layer-0 (b) is the empirical-content accounting)')
+    if revres.get('weaken-P2') == 'ACCEPT':
+        return f'OUTCOME: RECOMMEND-WEAKEN-TO-X with X = {name(x)} (independent condition; qualifying P2 recorded)'
+    return f'OUTCOME: INCOMPLETE (X = {name(x)} is not shown implied by G and no qualifying P2 candidate)'
+
+
+def t5_status(t5, nlist, mirror):
+    """T5 from review_T5.tsv. nlist: N paragraphs in file order. mirror: paragraph -> chapter mirror.
+    Returns (state, lines) with state 'green', 'failed' or 'pending'."""
+    if t5 is None:
+        return 'pending', ['T5: pending (reviewer input absent; the reviewer draws the sample)']
+    ok, bad, files, offset = set(), [], set(TRIGGERED), None
+    for l in t5.split('\n'):
+        if not l or l.startswith('#'):
+            continue
+        f = l.split('\t')
+        if f[0] == 'offset':
+            offset = int(f[1])
+        elif f[0] == 'recheck':
+            files.add(f[1])
+        elif f[1] == 'OK':
+            ok.add(f[0])
+        else:
+            bad.append(f[0])
+    if FULL in files:
+        files |= {mirror[p].split('#')[0] for p in nlist if p.startswith(FULL + '#') and p in mirror}
+    covered = lambda p: p in ok or mirror.get(p) in ok
+    lines = []
+    if bad:
+        return 'failed', [f'T5: FAILED; misassigned {bad}']
+    if offset is None:
+        return 'pending', ['T5: pending (no sample offset recorded by the reviewer)']
+    sample = nlist[offset::10]
+    miss_s = [p for p in sample if not covered(p)]
+    miss_f = [p for p in nlist if p.split('#')[0] in files and not covered(p)]
+    lines.append(f'T5 sample: offset {offset}, {len(sample)} of {len(nlist)}; {len(sample) - len(miss_s)} checked')
+    lines.append(f'T5 file re-check: {len(files)} files, {len([p for p in nlist if p.split("#")[0] in files])} '
+                 f'N assignments, {len([p for p in nlist if p.split("#")[0] in files]) - len(miss_f)} checked')
+    if miss_s or miss_f:
+        return 'pending', lines + [f'T5: pending ({len(miss_s)} sample and {len(miss_f)} re-check paragraphs unchecked)']
+    return 'green', lines + ['T5: green']
 
 
 def main():
@@ -149,6 +264,12 @@ def main():
     census = git_show(rev, CENSUS) or ''
     census_names = set(re.findall(r'^(?:TYPED|CITED-USES) (\S+)', census, re.M))
 
+    prem = {}
+    for l in (rec('comp/review_premise.tsv') or '').split('\n'):
+        f = l.split('\t')
+        if len(f) >= 2 and not l.startswith('#'):
+            prem[f[0]] = f[1]
+
     def check_witness(w):
         key, _, name = w.partition(':')
         if key in OUTS:
@@ -163,6 +284,9 @@ def main():
             if not re.search(r'^(theorem|lemma) ' + re.escape(name) + r'\b', fr_src, re.M):
                 return f'{w}: not a theorem of the REV-FR module'
             return None if fr_ok_axioms else f'{w}: REV-FR axiom statement not found'
+        if key == 'premise':
+            v = prem.get(name)
+            return None if v in ('VALIDATED', 'VALIDATED-NARROWER') else f'{w}: premise verdict {v}'
         if key == 'main':
             return None if ('OIBridge.' + name) in census_names else f'{w}: not in the REV-III census'
         return f'{w}: unknown witness source'
@@ -185,22 +309,15 @@ def main():
             fails.append(f"row {r['id']}: class C without a sufficiency witness and a model with X and not G")
         if r['class'] == 'B' and r['need'] != 'G':
             fails.append(f"row {r['id']}: class B without need = G")
-    say(f'Witnesses: {wcount} references checked; REV-FR read from its module and its stated axiom result')
-    # ---- premise review
-    prem = {}
-    t = rec('comp/review_premise.tsv')
-    if t:
-        for l in t.split('\n'):
-            f = l.split('\t')
-            if len(f) >= 4 and not l.startswith('#'):
-                prem[f[0]] = (f[1], f[2], f[3])
-    for r in rows:
-        p = r['pending']
-        if p.startswith('premise:'):
-            key = p.split(':', 1)[1]
-            if key in prem and prem[key][0] == 'ACCEPT':
-                r['class'], r['need'] = prem[key][1], prem[key][2]
-                r['pending'] = '-'
+    say(f'Witnesses: {wcount} references checked; REV-FR read from its module and its stated axiom result; '
+        f'premise witnesses against comp/review_premise.tsv ({len(prem)} verdicts)')
+    edges = []
+    for a, b, w in IMPLIES:
+        e = check_witness(w)
+        if e:
+            fails.append(f'implication {a} => {b}: {e}')
+        else:
+            edges.append((a, b))
     # ---- trace controls
     hits = rec('comp/trace_hits.out')
     asg = rec('comp/trace_assign.tsv')
@@ -276,19 +393,14 @@ def main():
     if not t3:
         fails.append('T3')
     nlist = [p for p in para if amap[p][2].startswith('N-')]
-    sample = nlist[9::10]
-    say(f'T5 sample: every tenth N assignment in file order, {len(sample)} of {len(nlist)}:')
-    for p in sample:
-        say(f'  {p}\t{amap[p][2]}')
-    t5 = rec('comp/review_T5.tsv')
-    if t5 is None:
-        pending.append('T5: reviewer re-check of every tenth N assignment (no review_T5.tsv)')
-        say('T5: pending (reviewer input absent)')
-    else:
-        bad5 = [l for l in t5.split('\n') if l and not l.startswith('#') and not l.endswith('\tOK')]
-        say(f"T5: {'green' if not bad5 else 'FAILED'}")
-        if bad5:
-            fails.append('T5')
+    mirror = {p: f[3] for p, f in amap.items() if len(f) > 3 and f[3] != '-'}
+    st5, l5 = t5_status(rec('comp/review_T5.tsv'), nlist, mirror)
+    for l in l5:
+        say(l)
+    if st5 == 'failed':
+        fails.append('T5')
+    elif st5 == 'pending':
+        pending.append('T5: fresh sample and file-wide re-check by the result reviewer')
     revres = {}
     t = rec('comp/review_result.tsv')
     if t:
@@ -296,13 +408,17 @@ def main():
             if l and not l.startswith('#'):
                 a, b = l.split('\t')[:2]
                 revres[a] = b
+    for k, v in revres.items():
+        if k.startswith('implies:') and v == 'ACCEPT':
+            x, y = k[len('implies:'):].split('=>')
+            edges.append((x.strip(), y.strip()))
     if revres.get('P') == 'ACCEPT':
         say('P: green')
     else:
         pending.append('P: no predecessor verdict or Main statement contradicted (writer found none; reviewer confirmation absent)')
         say('P: pending (writer found no contradiction; reviewer input absent)')
     if revres.get('classes') != 'ACCEPT':
-        pending.append('result review of the classes, witnesses and Group V/VI readings (no review_result.tsv)')
+        pending.append('result review of the classes, witnesses and Group V/VI readings (not accepted in review_result.tsv)')
     # ---- tallies
     def cnt(c):
         return len([r for r in rows if r['class'] == c])
@@ -322,34 +438,16 @@ def main():
     for r in urows:
         say(f"  U  {r['id']} [{r['dir']}] pending {r['pending']}: {r['note']}")
     for r in orows:
-        sc = revres.get('scope:' + r['id'])
-        if sc is None:
-            pending.append(f"O row {r['id']}: scope of the observational claim undetermined")
-        say(f"  O  {r['id']} forcing {'undetermined' if sc is None else sc}: {r['need']}")
+        say(f"  O  {r['id']} forces {r['need']}: {r['note']}")
     for p in pending:
         say(f'  pending: {p}')
     for f in fails:
         say(f'  FAILED: {f}')
     say('')
-    if fails:
-        say('OUTCOME: void (a control failed); no verdict rendered')
-        code = 2
-    elif pending:
-        say('OUTCOME: not rendered; controls pending (see blocking items). No verdict text is generated.')
-        code = 0
-    else:
-        anyA = cnt('A') > 0
-        forced = {r['id']: revres['scope:' + r['id']] for r in orows}
-        if anyA or any(v == 'G' for v in forced.values()):
-            say('OUTCOME: RECOMMEND-KEEP')
-        elif urows or not all(revres.get(k) == 'ACCEPT' for k in ('layer0-a', 'layer0-b', 'layer0-c')):
-            say('OUTCOME: INCOMPLETE')
-        elif cnt('A_X') or any(v not in ('G0', 'none') for v in forced.values()):
-            say('OUTCOME: RECOMMEND-WEAKEN-TO-X with X = ' + ', '.join(sorted(set(forced.values()))))
-        else:
-            say('OUTCOME: RECOMMEND-RETIRE')
+    say(decide(rows, fails, pending, revres, edges))
+    if not fails and not pending:
         say(f'B rows with source (xiii): {xiii}')
-        code = 0
+    code = 2 if fails else 0
     print('\n'.join(out))
     return code
 

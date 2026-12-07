@@ -2,132 +2,32 @@ REV-IV decide at HEAD
 K: green; 22 axiom lines, all within ['Classical.choice', 'Quot.sound', 'propext']; Lean lines 805 total, 6 in the W-T block, 799 counted
 S: green (fwdRouted_toForward, fwdRoutedAtStorage_toForward, spec_I1, spec_I2)
 X: green (kc4_countermodel, kw_swap_countermodel, kw_collapse_countermodel, keq_countermodel, p1_six_fiInfty_w4)
-Witnesses: 103 references checked; REV-FR read from its module and its stated axiom result
+Witnesses: 151 references checked; REV-FR read from its module and its stated axiom result; premise witnesses against comp/review_premise.tsv (32 verdicts)
 T1: green; 1456 hit paragraphs in 45 files, 1456 assigned, 0 duplicates
 T4: green; every effective assignment is N, W0, or Mi/S of an existing row
 T2: green; 195 census identifiers (TYPED cited, CITED-USES), 195 mapped to rows
 T3: green; 54 REV-DEP section 2 rows, 54 mapped
-T5 sample: every tenth N assignment in file order, 72 of 724:
-  book/The-Incompleteness-of-Observation-FULL.md#284@L610	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#365@L780	N-obj
-  book/The-Incompleteness-of-Observation-FULL.md#433@L917	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#545@L1142	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#643@L1340	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#706@L1487	N-obj
-  book/The-Incompleteness-of-Observation-FULL.md#841@L1844	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#1042@L2339	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#1108@L2490	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#1152@L2604	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#1193@L2686	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#1664@L3667	N-obj
-  book/The-Incompleteness-of-Observation-FULL.md#2035@L4448	N-obj
-  book/The-Incompleteness-of-Observation-FULL.md#2272@L4934	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#2433@L5265	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#2472@L5350	N-mention
-  book/The-Incompleteness-of-Observation-FULL.md#2724@L6038	N-obj
-  book/The-Incompleteness-of-Observation-FULL.md#2768@L6135	N-obj
-  book/The-Incompleteness-of-Observation-FULL.md#2860@L6328	N-lit
-  book/The-Incompleteness-of-Observation-FULL.md#3024@L6659	N-mention
-  book/appendix-b-derivations.md#121@L289	N-mention
-  book/appendix-b-derivations.md#185@L431	N-obj
-  book/appendix-c-objections.md#68@L138	N-mention
-  book/ch01-observation.md#29@L65	N-mention
-  book/ch02-substratum.md#17@L36	N-mention
-  book/ch02-substratum.md#83@L170	N-obj
-  book/ch03-structural-realism.md#39@L80	N-obj
-  book/ch04-methodology.md#46@L94	N-mention
-  book/ch05-gauge-structure.md#35@L77	N-mention
-  book/ch06-matter-content.md#52@L116	N-obj
-  book/ch07-gravity.md#51@L114	N-lit
-  book/ch09-universality.md#8@L18	N-mention
-  book/ch09-universality.md#45@L100	N-mention
-  book/ch09-universality.md#83@L197	N-lit
-  book/ch10-chemistry.md#42@L88	N-mention
-  book/ch14-quantum-computing.md#55@L116	N-mention
-  book/ch18-beyond.md#32@L72	N-mention
-  book/ch19-open-problems.md#63@L130	N-mention
-  book/ch19-open-problems.md#101@L212	N-mention
-  book/glossary.md#9@L19	N-obj
-  papers/Complexity.md#139@L314	N-mention
-  papers/GR.md#59@L130	N-mention
-  papers/GR.md#90@L192	N-obj
-  papers/GR.md#141@L296	N-obj
-  papers/Introduction.md#14@L32	N-mention
-  papers/Juno.md#45@L99	N-obj
-  papers/Main.md#93@L202	N-lit
-  papers/Main.md#200@L473	N-ham
-  papers/Methodology.md#13@L31	N-mention
-  papers/Methodology.md#262@L539	N-mention
-  papers/SM.md#31@L66	N-mention
-  papers/SM.md#116@L240	N-mention
-  papers/SM.md#185@L378	N-obj
-  papers/SM.md#332@L689	N-obj
-  papers/SM.md#452@L947	N-obj
-  papers/SM.md#589@L1281	N-obj
-  papers/SM.md#656@L1452	N-mention
-  papers/Structure.md#23@L51	N-obj
-  papers/Structure.md#129@L278	N-lit
-  papers/Structure.md#167@L360	N-mention
-  papers/Structure.md#284@L616	N-obj
-  papers/Structure.md#306@L666	N-obj
-  papers/Structure.md#449@L991	N-lit
-  papers/Structure.md#499@L1091	N-obj
-  papers/Structure.md#547@L1192	N-lit
-  papers/Structure.md#582@L1268	N-lit
-  papers/Substratum.md#72@L163	N-obj
-  papers/Substratum.md#124@L280	N-obj
-  papers/Substratum.md#192@L441	N-mention
-  papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md#36@L126	N-obj
-  verification/lean/OI_Regulator_Symmetry.lean#24@L100	N-obj
-  verification/lean/OI_Structural_Chain.lean#33@L146	N-obj
-T5: pending (reviewer input absent)
-P: pending (writer found no contradiction; reviewer input absent)
+T5: pending (reviewer input absent; the reviewer draws the sample)
+P: green
 
-Rows: 258 (row-directions); A 0, A_X 0, B 38, C 15, D 176, O 2, U 27
-B rows with source (xiii): 13
+Rows: 264 (row-directions); A 0, A_X 0, B 41, C 26, D 192, O 2, U 3
+B rows with source (xiii): 14
   group REV-III: B 4, C 4, D 7
   group I: B 3, C 2, D 3
   group II: B 1, C 1, D 16
-  group III: B 2, C 4, D 3, O 1, U 10
-  group III-DEP: U 15
-  group IV-S: B 12, D 8, O 1, U 2
+  group III: B 4, C 10, D 10, O 1
+  group III-DEP: B 1, C 5, D 8, U 1
+  group IV-S: B 12, D 9, O 1, U 2
   group V: B 13, D 111
   group VI: B 3, C 4, D 28
 
 Blocking items:
-  U  M3 [-] pending premise:R22: provisional D: read sets and propagation use no inverse
-  U  M4 [no-gap clause] pending premise:R19a: provisional D: f^(n+L) = f^n for every finite map
-  U  M6 [-] pending premise:H5: provisional D: proof uses the forward map only
-  U  M7 [-] pending premise:R14: provisional C at W1 (W2s), sharpness open; wording is conditional ("in every bijective realization"), so K-C2 was not triggered
-  U  M8 [-] pending premise:H12-6m: provisional C: Main states fibrewise injectivity and (NR) as hypotheses on the measurable carrier
-  U  M9 [-] pending premise:R26: provisional D: operational reversibility of the carrier, not bijectivity of the update
-  U  M10 [-] pending premise:R29: provisional B with source (xiii)
-  U  M11 [past recoverable (H9)] pending premise:H9: provisional C at W1
-  U  M11 [global information preservation (H10)] pending premise:H10: provisional B
-  U  M12 [all integer times] pending premise:H13p-at: provisional C at W2s
+  U  MX-sel [-] pending witness: Main 3.3 Remark (selection of the identification): the proof uses beta∘phi as an identification, which needs phi bijective; G sufficient (paper); need = G not established (no countermodel at a weaker condition); provisional B; consumer: ledger item (viii)
   U  GR-BD [-] pending witness: boundary-only lemma using injectivity: C at W1 by reading, with no sufficiency witness
-  U  GR-R25 [-] pending premise:R25: provisional B: under full support W1 and W2 coincide with G
-  U  DEP-H1 [-] pending premise:H1: provisional D (REV-DEP section 2)
-  U  DEP-H8 [-] pending premise:H8: provisional C (REV-DEP section 2)
-  U  DEP-H11 [-] pending premise:H11: provisional B (REV-DEP section 2)
-  U  DEP-H11p [-] pending premise:H11p: provisional C (REV-DEP section 2)
-  U  DEP-H11pp [-] pending premise:H11pp: provisional D (REV-DEP section 2)
-  U  DEP-H12-4 [-] pending premise:H12-4: provisional C (REV-DEP section 2)
-  U  DEP-R20a [-] pending premise:R20a: provisional C (REV-DEP section 2)
-  U  DEP-R21 [-] pending premise:R21: provisional D (REV-DEP section 2)
-  U  DEP-R23 [-] pending premise:R23: provisional D (REV-DEP section 2)
-  U  DEP-R24-RIGID [-] pending premise:R24-RIGID: provisional B (REV-DEP section 2)
-  U  DEP-R24-HIST [-] pending premise:R24-HIST: provisional C (REV-DEP section 2)
-  U  DEP-R24-GLUE [-] pending premise:R24-GLUE: provisional D (REV-DEP section 2)
-  U  DEP-R30 [-] pending premise:R30: provisional D (REV-DEP section 2)
-  U  DEP-R31 [-] pending premise:R31: provisional D (REV-DEP section 2)
-  U  DEP-R32 [-] pending premise:R32: provisional D (REV-DEP section 2)
-  O  M15 forcing undetermined: scope-dependent: FI-inf and W4 (agreement at every horizon with a uniform-prior reversible description, fixed instruments); G0 (E1 form; comb scope with own prior and instruments)
-  O  MT-rung6 forcing undetermined: as M15
-  pending: T5: reviewer re-check of every tenth N assignment (no review_T5.tsv)
-  pending: P: no predecessor verdict or Main statement contradicted (writer found none; reviewer confirmation absent)
-  pending: result review of the classes, witnesses and Group V/VI readings (no review_result.tsv)
-  pending: O row M15: scope of the observational claim undetermined
-  pending: O row MT-rung6: scope of the observational claim undetermined
+  U  DEP-R24-RIGID [-] pending witness: sufficiency of G only (kernel); no countermodel shows need = G, and the reading indicates that a measure-preserving map with compact orbit closure suffices, pending a kernel generalization beyond the Lean line cap; provisional B not supported
+  O  M15 forces G0: reading (b), owner ruling (#914 comment 7487438236): finite accessible observational evidence is the empirical input and forces no menu condition; reading (a), exact agreement with a reversible description at every horizon, is an additional mathematical hypothesis under which FI-inf and W4 follow (conditional theorem, witnesses in column other), not a commitment
+  O  MT-rung6 forces G0: Methodology injectivity/bijectivity rung offered as support; forcing as M15 under reading (b); under reading (a) its conditional consequence is that of M15
+  pending: T5: fresh sample and file-wide re-check by the result reviewer
+  pending: result review of the classes, witnesses and Group V/VI readings (not accepted in review_result.tsv)
 
 OUTCOME: not rendered; controls pending (see blocking items). No verdict text is generated.
