@@ -134,6 +134,26 @@ def z9(name, A, m=9):
     return all(r[3] for r in res)
 
 
+def ns_coverage():
+    print('# NS coverage: over one period, t with ell^K_t != 0, and t with C_t (bigcap_i N_i^{01}) != 0')
+    print('# (where NS constructs a full-HM model with Q_t not diagonal on S)')
+    for name, A in SEC2 + EXTRA:
+        for q in (3, 5, 7):
+            P = period(A, q)
+            n, U, N, K, D = kdata(A, q, P)
+            capN = inter(N, q, 2 * n)
+            eK, eN = [], []
+            for t in range(P):
+                if rank(common_image(K, U, t, q, n), q):
+                    eK.append(t)
+                if len(capN) and ((capN @ slice_mat(U, t, q).T) % q).any():
+                    eN.append(t)
+            if eK:
+                print('%-9s q=%d P=%d ellK!=0 at %s; C_t capN != 0 at %s; equal: %s'
+                      % (name, q, P, eK, eN, eK == eN))
+    print()
+
+
 def main():
     print('# BORN-HM: scans of the one-round refined module K (exact).')
     print()
@@ -147,6 +167,7 @@ def main():
     print('Z/9: all agree: %s' % allok)
     print()
     q_class()
+    ns_coverage()
 
 
 if __name__ == '__main__':
