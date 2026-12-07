@@ -1,23 +1,13 @@
-/-
-  FinCap4.lean -- record-local kernel file of unit FINCAP-4 (#914).
-
-  The action-labelled comb on an arbitrary visible carrier: D1 (intervention dilation at horizon
-  `K` under WF-comb), D2, D-iff, D3, D4, D5 and N2f, with the controls of the unit plan.
-
-  Check: `lake env lean` (v4.33.0) with the built OIBridge and Mathlib library directories and
-  oleans of FINCAP-MIN's `FinCapMin.lean`, FINCAP-2's `FinCap2.lean` and FINCAP-3's
-  `FinCap3.lean` on `LEAN_PATH` (`comp/verdicts.py` builds them).
--/
+/- FinCap4.lean -- record-local kernel file of unit FINCAP-4 (#914): the action-labelled comb on
+an arbitrary visible carrier (D1, D2, D-iff, D3, D4, D5, N2f) with the plan's controls. Checked
+with `lake env lean` (v4.33.0), OIBridge, Mathlib and oleans of `FinCapMin.lean`, `FinCap2.lean`
+and `FinCap3.lean` on `LEAN_PATH` (`comp/verdicts.py` builds them). -/
 import FinCap3
 import Mathlib.Data.Set.Finite.List
-
 open Finset
-
 set_option linter.unusedSectionVars false
-
 namespace FinCap4
-
-open FinCapMin FinCap2 FinCap3 OIBridge.Equivalence
+open FinCapMin FinCap2 FinCap3 OIBridge.Equivalence OIBridge.FiniteEntropy
 
 /-! ## 1. D1: the comb, its realization predicate, and the dilation -/
 
@@ -255,7 +245,8 @@ theorem d1 [Fintype A] [DecidableEq A] (P0 : V → ℝ) (T : List (V × A) → V
         by rw [hpush _ _ _ (by omega)]; simp; omega⟩
   have fwd : ∀ (σ' : Traj W K) u n (hn : n ≤ K),
       (∀ k (hk : k < n), u (hl σ' (k + 1)) = σ' ⟨k + 1, by omega⟩) →
-      cst (transport e σ) I a n (e (σ' 0, u, nil, none)) = e (σ' ⟨n, by omega⟩, u, hl σ' n, none) := by
+      cst (transport e σ) I a n (e (σ' 0, u, nil, none)) =
+        e (σ' ⟨n, by omega⟩, u, hl σ' n, none) := by
     intro σ' u n; induction n with
     | zero => exact fun _ _ => rfl
     | succ n ih =>
@@ -315,8 +306,10 @@ theorem d1 [Fintype A] [DecidableEq A] (P0 : V → ℝ) (T : List (V × A) → V
       rw [fwd σ' u k (by have := k.2; omega) fun j hj => h ⟨j, by have := k.2; omega⟩]; rfl
   simp only [hiff]
   rw [sum_congr rfl fun u _ => show _ = P0 (τ 0) * ((if ∀ c ∈ S, u c = yv c then 1 else 0) *
-      ∏ c, f c (u c)) by split_ifs <;> ring, ← mul_sum, prod_marg_set f hf1 S yv, prod_image fun k _ j _ h => Fin.ext
-      (by have := congrArg (fun c : L => c.1.length) h; simp only [hll σ' _ k.2, hll σ' _ j.2] at this; omega),
+      ∏ c, f c (u c)) by split_ifs <;> ring, ← mul_sum, prod_marg_set f hf1 S yv,
+    prod_image fun k _ j _ h => Fin.ext (by
+      have := congrArg (fun c : L => c.1.length) h
+      simp only [hll σ' _ k.2, hll σ' _ j.2] at this; omega),
     combLaw_pre, pre]
   rw [show ∏ k : Fin K, f (hl σ' (k + 1)) (yv (hl σ' (k + 1))) = ∏ n ∈ range K,
     (if h : n < K then f (hl σ' (n + 1)) (σ' ⟨n + 1, by omega⟩) else 1) by
@@ -371,26 +364,13 @@ end D2
 
 /-! ## 3. D3: finitely many response forms does not suffice -/
 
-section D3
-
 /-- **FD**: finitely many conditionals at positive-probability contexts. -/
 def FD (K : ℕ) (P0 : V → ℝ) (T : List (V × A) → V → ℝ) : Prop :=
   {F : V → ℝ | ∃ (a : Fin K → A) (τ : Traj V K) (n : ℕ), n < K ∧ pre P0 T a τ n ≠ 0 ∧
     F = T (hist τ a (n + 1))}.Finite
 
-/-- WF-comb gives FD: a positive context extends to a trajectory in a finite support. -/
-theorem wfc_fd [Finite A] (hT : ∀ c, IsLaw (T c))
-    (hW : ∀ a : Fin K → A, (Function.support (combLaw P0 T a)).Finite) : FD K P0 T := by
-  refine (Set.finite_iUnion fun a => ((hW a).prod (Set.finite_lt_nat K)).image fun p =>
-    T (hist p.1 a (p.2 + 1))).subset ?_
-  rintro F ⟨a, τ, n, hn, hp, rfl⟩
-  obtain ⟨τ', h1, h2⟩ := wfc_window hT a (K - n) n (by omega) τ hp
-  exact Set.mem_iUnion.2 ⟨a, (τ', n), ⟨h2, hn⟩,
-    congrArg T (hist_agree a fun i hi => h1 i (by omega))⟩
-
 /-- **D3.** FD does not suffice: `δ_0`, one action, the geometric conditional has FD and no
-finite-`H` realization (D2: it would be WF-comb). Within finitely supported `P_0`, FD is necessary
-(`d2`, `wfc_fd`). -/
+finite-`H` realization (by D2 it would be WF-comb). -/
 theorem d3 : FD 1 (pt 0) (fun _ : List (ℕ × Unit) => geom) ∧
     ¬ CombRealizable 1 (pt 0) (fun _ : List (ℕ × Unit) => geom) := by
   refine ⟨(Set.finite_singleton geom).subset fun F ⟨_, _, _, _, _, hF⟩ => hF, ?_⟩
@@ -399,7 +379,215 @@ theorem d3 : FD 1 (pt 0) (fun _ : List (ℕ × Unit) => geom) ∧
     fun τ => τ 1).subset fun n _ => ⟨Fin.cons 0 fun _ => n, ?_, rfl⟩)
   simp [combLaw, pt, geom]
 
-end D3
+/-! ## 4. D5: bounded fan-in across starts -/
+
+section D5
+
+theorem cst_inj {H : Type} (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+    (a : Fin K → A) : ∀ n, Function.Injective (cst φ I a n)
+  | 0 => fun _ _ h => h
+  | n + 1 => fun s t h => by
+    simp only [cst] at h; split_ifs at h
+    · exact cst_inj φ I a n ((I _).injective (φ.injective h))
+    · exact cst_inj φ I a n h
+
+/-- **D5 (bounded fan-in).** In a finite-`H` realization, at most `|H|` starts reach `x_k = y`
+with positive probability, and every root-conditional probability is a subset sum of `μ`. -/
+theorem d5 (H : Type) [Fintype H] (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+    (μ : H → ℝ) (a : Fin K → A) (k : Fin (K + 1)) (y : V) (X : Finset V)
+    (hX : ∀ x ∈ X, ∃ τ : Traj V K, τ 0 = x ∧ τ k = y ∧ combReal φ I μ P0 a τ ≠ 0) :
+    X.card ≤ Fintype.card H ∧
+      ∀ τ, ∃ S : Finset H, combReal φ I μ P0 a τ = P0 (τ 0) * ∑ h ∈ S, μ h := by
+  classical
+  refine ⟨?_, fun τ => ⟨univ.filter fun h => ctraj φ I a (τ 0, h) = τ, by
+    rw [combReal_root, mul_sum, sum_filter]⟩⟩
+  have : ∀ x : X, ∃ h : H, (cst φ I a k (x.1, h)).1 = y := fun ⟨x, hx⟩ => by
+    obtain ⟨τ, rfl, hk, hτ⟩ := hX x hx
+    rw [combReal_root] at hτ
+    obtain ⟨h, -, hh⟩ := exists_ne_zero_of_sum_ne_zero hτ
+    have hc : ctraj φ I a (τ 0, h) = τ := by by_contra c; exact hh (if_neg c)
+    exact ⟨h, (congrFun hc k).trans hk⟩
+  choose g hg using this
+  rw [← Fintype.card_coe X]
+  refine Fintype.card_le_of_injective (fun x => (cst φ I a k (x.1, g x)).2) fun x x' he => ?_
+  exact Subtype.ext (congrArg Prod.fst (cst_inj φ I a k (Prod.ext ((hg x).trans (hg x').symm) he)))
+
+end D5
+
+/-! ## 5. D4: with infinitely many starts, the condition is per root, and not that alone -/
+
+section D4
+
+/-- **RB**: some `N` bounds the support of every root-conditional comb law. -/
+def RB (K : ℕ) (P0 : V → ℝ) (T : List (V × A) → V → ℝ) (N : ℕ) : Prop :=
+  ∀ x (a : Fin K → A), ∃ S : Finset (Traj V K), S.card ≤ N ∧
+    ∀ τ, τ 0 = x → combLaw P0 T a τ ≠ 0 → τ ∈ S
+
+/-- **D4, necessity.** Any finite-`H` realization, any `P_0`: RB with `N = |H|`. -/
+theorem d4_nec (H : Type) [Fintype H] (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+    (μ : H → ℝ) (h : ∀ (a : Fin K → A) τ, combReal φ I μ P0 a τ = combLaw P0 T a τ) :
+    RB K P0 T (Fintype.card H) := fun x a => by
+  classical
+  refine ⟨univ.image fun h => ctraj φ I a (x, h), card_image_le.trans card_univ.le,
+    fun τ h0 hτ => ?_⟩
+  rw [← h, combReal_root] at hτ
+  obtain ⟨y, -, hy⟩ := exists_ne_zero_of_sum_ne_zero hτ
+  exact mem_image.2 ⟨y, mem_univ _, by rw [← h0]; by_contra c; exact hy (if_neg c)⟩
+
+/-- **D4, insufficiency.** `P_0 = geom` (full support on `ℕ`), every conditional `δ_0`, `K = 1`:
+RB holds with `N = 1`, and no finite-`H` realization exists (all starts reach `0`: D5). -/
+theorem d4_ins : RB 1 geom (fun _ : List (ℕ × Unit) => pt 0) 1 ∧
+    ¬ CombRealizable 1 geom (fun _ : List (ℕ × Unit) => pt 0) := by
+  refine ⟨fun x a => ⟨{Fin.cons x fun _ => 0}, le_rfl, fun τ h0 hτ => ?_⟩, ?_⟩
+  · have h1 : τ 1 = 0 := by by_contra c; apply hτ; simp [combLaw, pt, c]
+    rw [mem_singleton]; funext i; fin_cases i
+    exacts [h0, h1]
+  · rintro ⟨H, _, φ, I, μ, -, -, h⟩
+    have := (d5 (P0 := geom) H φ I μ (fun _ => ()) 1 0 (range (Fintype.card H + 1)) fun x _ =>
+      ⟨Fin.cons x fun _ => 0, rfl, rfl, by rw [h]; simp [combLaw, pt, geom]⟩).1
+    simp at this
+
+end D4
+
+/-! ## 6. Controls: C3 specializations, CC0, CC2, CC4 (CC1 is `d3`, CC3 is `d4_ins`) -/
+-- C3(0): D1's statement as fixed in the plan.
+example [Fintype A] [DecidableEq A] (hP0 : IsLaw P0) (hT : ∀ c, IsLaw (T c))
+    (hW : ∀ a : Fin K → A, (Function.support (combLaw P0 T a)).Finite) :
+    ∃ (H : Type) (_ : Fintype H) (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+      (μ : H → ℝ), (∀ h, 0 ≤ μ h) ∧ ∑ h, μ h = 1 ∧
+        ∀ (a : Fin K → A) (τ : Traj V K), combReal φ I μ P0 a τ = combLaw P0 T a τ :=
+  d1 P0 T hP0 hT hW
+/-- C3(i): at `Fintype V`, D1 is §3.4's theorem on the finite state space `V × H`. -/
+theorem c3_i [Fintype V] [Fintype A] [DecidableEq A] (hP0 : IsLaw P0) (hT : ∀ c, IsLaw (T c)) :
+    ∃ (H : Type) (_ : Fintype H) (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+      (μ : H → ℝ), (∀ h, 0 ≤ μ h) ∧ ∑ h, μ h = 1 ∧ ∀ (a : Fin K → A) τ,
+        ∑ s : V × H, (if ctraj φ I a s = τ then P0 s.1 * μ s.2 else 0) = combLaw P0 T a τ := by
+  obtain ⟨H, _, φ, I, μ, h0, h1, h⟩ := d1 P0 T hP0 hT fun _ => Set.toFinite _
+  exact ⟨H, _, φ, I, μ, h0, h1, fun a τ => by rw [← h, combReal, tsum_fintype]⟩
+/-- The projection lemma: at `K = 1` the realized law is `P_0 x · step1`. -/
+theorem combReal_one {H : Type} [Fintype H] (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+    (μ : H → ℝ) (P0 : V → ℝ) (b : A) (x y : V) :
+    combReal φ I μ P0 (fun _ : Fin 1 => b) (Fin.cons x fun _ => y : Traj V 1) =
+      P0 x * step1 φ (I b) μ x y := by
+  rw [combReal_root, step1, mul_sum]; refine sum_congr rfl fun h _ => ?_
+  have : ctraj φ I (fun _ : Fin 1 => b) (x, h) = (Fin.cons x fun _ => y : Traj V 1) ↔
+      (φ (I b (x, h))).1 = y := by rw [funext_iff, Fin.forall_fin_two]; simp [ctraj, cst]
+  simp only [Fin.cons_zero, this]; split_ifs <;> simp
+/-- C3(ii): D1 at `K = 1` gives N4a's conclusion. -/
+theorem c3_ii [Fintype A] [DecidableEq A] (hP0 : IsLaw P0) (hT : ∀ c, IsLaw (T c))
+    (hW : ∀ a : Fin 1 → A, (Function.support (combLaw P0 T a)).Finite) :
+    ∃ (H : Type) (_ : Fintype H) (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+      (μ : H → ℝ), (∀ h, 0 ≤ μ h) ∧ ∑ h, μ h = 1 ∧
+        ∀ b x y, P0 x * step1 φ (I b) μ x y = P0 x * T [(x, b)] y := by
+  obtain ⟨H, _, φ, I, μ, h0, h1, h⟩ := d1 P0 T hP0 hT hW
+  exact ⟨H, _, φ, I, μ, h0, h1, fun b x y => by rw [← combReal_one, h]; simp [combLaw, hist]⟩
+/-- C3(iii): one action, `Fintype V`: `RevRealizable`, initial law `P_0 ⊗ μ`. -/
+theorem c3_iii [Fintype V] {T : List (V × Unit) → V → ℝ} (hP0 : IsLaw P0) (hT : ∀ c, IsLaw (T c)) :
+    RevRealizable (combLaw (K := K) P0 T fun _ => ()) := by
+  classical
+  obtain ⟨H, _, φ, I, μ, h0, h1, h⟩ := c3_i (K := K) hP0 hT
+  have hc : ∀ n ≤ K, ∀ s, cst φ I (fun _ : Fin K => ()) n s = ((I ()).trans φ)^[n] s := by
+    intro n; induction n with
+    | zero => exact fun _ _ => rfl
+    | succ n ih => intro hn s; rw [cst, dif_pos (by omega), ih (by omega),
+        Function.iterate_succ_apply']; rfl
+  refine ⟨⟨H, inferInstance, inferInstance, (I ()).trans φ, fun s => P0 s.1 * μ s.2⟩,
+    ⟨fun s => mul_nonneg (hP0.1 _) (h0 _), ?_⟩, funext fun τ => ?_⟩
+  · rw [Fintype.sum_prod_type]; simp only [← mul_sum, h1, mul_one]
+    exact (tsum_fintype P0).symm.trans hP0.2.tsum_eq
+  · rw [← h _ τ, RevReal.law, marg, sum_filter]; exact sum_congr rfl fun s _ => by
+      rw [show RevReal.traj _ s = ctraj φ I (fun _ => ()) s from funext fun k => by
+        simp only [RevReal.traj, RevReal.states, ctraj, hc k (Nat.lt_succ_iff.1 k.2)]]
+noncomputable def fm (F : Traj V K → ℝ) : ℕ → Traj V K → ℝ
+  | 0 => F
+  | m + 1 => fun τ => ∑' y, fm F m (Function.update τ ⟨K - m, by omega⟩ y)
+theorem fm_law (hT : ∀ c, IsLaw (T c)) (a : Fin K → A) :
+    ∀ m ≤ K, ∀ τ, fm (combLaw P0 T a) m τ = pre P0 T a τ (K - m)
+  | 0, _, τ => combLaw_pre τ a
+  | m + 1, hm, τ => by
+    obtain ⟨n, hn⟩ : ∃ n, K - m = n + 1 := ⟨K - m - 1, by omega⟩
+    simp only [fm, fm_law hT a m (by omega)]
+    rw [tsum_congr fun y => (congrArg (pre P0 T a _) hn).trans
+      (pre_update τ a (n := n) (by omega) _ (by simp [hn]) y), tsum_mul_left, (hT _).2.tsum_eq,
+      mul_one, show K - (m + 1) = n by omega]
+/-- C3(iv): realized conditional of `X_{k+1}` = `T_k(context)`, for every extending `a`. -/
+theorem c3_iv [Fintype A] [DecidableEq A] (hP0 : IsLaw P0) (hT : ∀ c, IsLaw (T c))
+    (hW : ∀ a : Fin K → A, (Function.support (combLaw P0 T a)).Finite) :
+    ∃ (H : Type) (_ : Fintype H) (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+      (μ : H → ℝ), (∀ h, 0 ≤ μ h) ∧ ∑ h, μ h = 1 ∧ ∀ (a : Fin K → A) τ k (hk : k < K),
+        fm (combReal φ I μ P0 a) (K - (k + 1)) τ =
+          fm (combReal φ I μ P0 a) (K - k) τ * T (hist τ a (k + 1)) (τ ⟨k + 1, by omega⟩) := by
+  obtain ⟨H, _, φ, I, μ, h0, h1, h⟩ := d1 P0 T hP0 hT hW
+  refine ⟨H, _, φ, I, μ, h0, h1, fun a τ k hk => ?_⟩
+  rw [show combReal φ I μ P0 a = combLaw P0 T a from funext (h a), fm_law hT a _ (by omega),
+    fm_law hT a _ (by omega), show K - (K - (k + 1)) = k + 1 by omega,
+    show K - (K - k) = k by omega, pre_succ τ a hk]
+noncomputable def bern (r : ℝ) : ℕ → ℝ := fun y => if y = 0 then r else if y = 1 then 1 - r else 0
+theorem bern_law {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : IsLaw (bern r) := by
+  refine ⟨fun y => by unfold bern; split_ifs <;> linarith, ?_⟩
+  convert (hasSum_ite_eq 0 r).add (hasSum_ite_eq 1 (1 - r)) using 1 <;> [funext y; ring]
+  unfold bern; split_ifs <;> simp_all
+noncomputable def r0 (c : List (ℕ × Bool)) : ℝ :=
+  1 / (((c.map fun p => p.1 + if p.2 then 1 else 0).sum : ℕ) + 2)
+/-- CC0(a): `V = ℕ`, `A = Bool`, `K = 2`, `T` reads past states and actions (not Markov);
+D1's realization gives `P_a(1, 0, 1) = 3/32` for `a = (true, false)`. -/
+theorem cc0a : r0 [(0, false), (0, false)] ≠ r0 [(0, false), (1, true)] ∧
+    ∃ (H : Type) (_ : Fintype H) (φ : Equiv.Perm (ℕ × H)) (I : Bool → Equiv.Perm (ℕ × H))
+      (μ : H → ℝ), (∀ h, 0 ≤ μ h) ∧ ∑ h, μ h = 1 ∧ combReal φ I μ (bern (1 / 2))
+        (fun k : Fin 2 => k = 0) (fun i : Fin 3 => if i = 1 then 0 else 1) = 3 / 32 := by
+  have hb : ∀ r y, bern r y ≠ 0 → y < 2 := fun r y h => by
+    by_contra c; exact h (by unfold bern; rw [if_neg (by omega), if_neg (by omega)])
+  obtain ⟨H, _, φ, I, μ, h0, h1, h⟩ := d1 (K := 2) (bern (1 / 2)) (fun c => bern (r0 c))
+    (bern_law (by norm_num) (by norm_num)) (fun c => bern_law (by unfold r0; positivity)
+      (by unfold r0; rw [div_le_one (by positivity)]; linarith)) fun a =>
+    (Set.Finite.pi fun _ => Set.finite_Iio 2).subset fun τ hτ i _ => by
+      simp only [Function.mem_support, combLaw, Fin.prod_univ_two, mul_ne_zero_iff] at hτ
+      fin_cases i; exacts [hb _ _ hτ.1, hb _ _ hτ.2.1, hb _ _ hτ.2.2]
+  refine ⟨by norm_num [r0], H, _, φ, I, μ, h0, h1, ?_⟩
+  rw [h]; simp [combLaw, hist, bern, r0, Fin.prod_univ_two]; norm_num
+-- The `ℤ` translation: full-support initial law, conditional `δ_{x+1}`.
+noncomputable def zP0 : ℤ → ℝ := fun z => geom (Equiv.intEquivNat z)
+def zT : List (ℤ × Unit) → ℤ → ℝ := fun c => pt ((c.headD (0, ())).1 + 1)
+/-- CC0(b): the data of CC1-CC3 and D4 are laws. -/
+theorem cc0b : IsLaw (pt (0 : ℕ)) ∧ IsLaw geom ∧ IsLaw zP0 ∧ ∀ c, IsLaw (zT c) :=
+  ⟨⟨fun x => by unfold pt; split_ifs <;> norm_num, hasSum_ite_eq _ 1⟩, geom_law,
+    ⟨fun z => geom_law.1 _, Equiv.intEquivNat.hasSum_iff.2 geom_law.2⟩,
+    fun c => ⟨fun x => by unfold zT pt; split_ifs <;> norm_num, hasSum_ite_eq _ 1⟩⟩
+/-- CC2: the `ℤ` translation is realizable (`H` a point) and fails WF-comb and FD. -/
+theorem cc2 : CombRealizable 1 zP0 zT ∧
+    ¬ (∀ a : Fin 1 → Unit, (Function.support (combLaw zP0 zT a)).Finite) ∧ ¬ FD 1 zP0 zT := by
+  have hl : ∀ x, zP0 x ≠ 0 := fun x => by simp [zP0, geom]
+  refine ⟨⟨Unit, inferInstance, (Equiv.addRight 1).prodCongr (Equiv.refl _), fun _ => Equiv.refl _,
+    fun _ => 1, fun _ => zero_le_one, by simp, fun a τ => ?_⟩, fun h => ?_, fun h => ?_⟩
+  · rw [show τ = Fin.cons (τ 0) fun _ => τ 1 from funext fun i => by fin_cases i <;> rfl,
+      show a = fun _ => () from Subsingleton.elim _ _, combReal_one]
+    simp [step1, combLaw, hist, zT, pt, eq_comm]
+  · exact Set.infinite_univ (α := ℤ) (((h fun _ => ()).image fun τ => τ 0).subset fun x _ =>
+      ⟨Fin.cons x fun _ => x + 1, by simp [combLaw, hist, zT, pt, hl], rfl⟩)
+  · refine Set.infinite_of_injective_forall_mem (f := fun x : ℤ => pt (x + 1))
+      (fun x x' e => (by simpa [pt] using congrFun e (x' + 1) : x' = x).symm) (fun x => ?_) h
+    exact ⟨fun _ => (), fun _ => x, 0, zero_lt_one, by simp [pre, hl], by simp [zT, hist]⟩
+/-- CC4: `A = ℕ`, distinct laws on `Bool`: D1's conclusion fails (`n4c_ctr`, `combReal_one`). -/
+theorem cc4 {H : Type} [Fintype H] [DecidableEq H] (φ : Equiv.Perm (Bool × H)) (μ : H → ℝ)
+    (I : ℕ → Equiv.Perm (Bool × H)) : ¬ ∀ (a : Fin 1 → ℕ) τ, combReal φ I μ (pt false) a τ =
+      combLaw (pt false) (fun c => L (c.headD (false, 0)).2) a τ := fun h =>
+  n4c_ctr φ μ I fun n y => by
+    simpa [combReal_one, combLaw, hist, pt] using h (fun _ => n) (Fin.cons false fun _ => y)
 
 end FinCap4
 
+#print axioms FinCap4.d1
+#print axioms FinCap4.d2
+#print axioms FinCap4.d_iff
+#print axioms FinCap4.d3
+#print axioms FinCap4.d5
+#print axioms FinCap4.d4_nec
+#print axioms FinCap4.d4_ins
+#print axioms FinCap4.c3_i
+#print axioms FinCap4.c3_ii
+#print axioms FinCap4.c3_iii
+#print axioms FinCap4.c3_iv
+#print axioms FinCap4.cc0a
+#print axioms FinCap4.cc0b
+#print axioms FinCap4.cc2
+#print axioms FinCap4.cc4
