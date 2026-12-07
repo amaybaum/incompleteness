@@ -307,6 +307,217 @@ theorem n4c_ctrl (P0 : V → ℝ) (T : V → V → ℝ) (W : Finset V) (hP0 : �
 
 end N4
 
+/-! ## 3. N2: the readback lemma on arbitrary alphabets -/
+
+section N2
+
+/-- The pointwise Pinsker step in `t = x/y`: `3(t-1)^2 ≤ 2(t+2)(t log t - t + 1)` for `t > 0`.
+With `m t = (t+1) log t - 2(t-1)`, the difference `k` has `k' = 4m`, and
+`m' = log t + 1/t - 1 ≥ 0`. -/
+theorem pin_t {t : ℝ} (ht : 0 < t) : 3 * (t - 1) ^ 2 ≤ 2 * (t + 2) * (t * log t - t + 1) := by
+  let m : ℝ → ℝ := fun t => (t + 1) * log t - 2 * (t - 1)
+  let k : ℝ → ℝ := fun t => 2 * (t + 2) * (t * log t - t + 1) - 3 * (t - 1) ^ 2
+  have dm : ∀ x, 0 < x → HasDerivAt m (log x + (x + 1) / x - 2) x := fun x hx => by
+    exact ((((hasDerivAt_id x).add_const 1).mul (hasDerivAt_log hx.ne')).sub
+      (((hasDerivAt_id x).sub_const 1).const_mul 2)).congr_deriv (by simp; field_simp)
+  have dk : ∀ x, 0 < x → HasDerivAt k (4 * m x) x := fun x hx => by
+    have h1 : HasDerivAt (fun t => t * log t - t + 1) (log x) x := by
+      exact ((((hasDerivAt_id x).mul (hasDerivAt_log hx.ne')).sub (hasDerivAt_id x)).add_const
+        1).congr_deriv (by simp [hx.ne'])
+    exact (((((hasDerivAt_id x).add_const 2).const_mul 2).mul h1).sub
+      ((((hasDerivAt_id x).sub_const 1).pow 2).const_mul 3)).congr_deriv (by simp [m]; ring)
+  have hm : MonotoneOn m (Set.Ioi 0) := monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioi 0)
+    (fun x hx => (dm x hx).continuousAt.continuousWithinAt)
+    (fun x hx => (dm x (by simpa using hx)).hasDerivWithinAt) fun x hx => by
+      have hx : 0 < x := by simpa using hx
+      have := one_sub_inv_le_log_of_pos hx
+      rw [add_div, div_self hx.ne', one_div]; linarith
+  have hm1 : m 1 = 0 := by simp [m]
+  have hk1 : k 1 = 0 := by simp [k]
+  rcases le_total 1 t with h | h
+  · have := monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 1) (fun x hx =>
+      (dk x (by simp at hx; linarith)).continuousAt.continuousWithinAt)
+      (fun x hx => (dk x (by simp at hx; linarith)).hasDerivWithinAt) (fun x hx => by
+        simp at hx; nlinarith [hm (by simp : (1 : ℝ) ∈ Set.Ioi 0) (by simp; linarith : x ∈ _)
+          hx.le]) (Set.self_mem_Ici) h h
+    simp only [k, hk1] at this ⊢; simp at this; linarith
+  · have := antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ioc 0 1) (fun x hx =>
+      (dk x hx.1).continuousAt.continuousWithinAt)
+      (fun x hx => (dk x (by simp at hx; exact hx.1)).hasDerivWithinAt) (fun x hx => by
+        simp at hx; nlinarith [hm (by simp; exact hx.1 : x ∈ Set.Ioi 0)
+          (by simp : (1 : ℝ) ∈ Set.Ioi 0) hx.2.le]) ⟨ht, h⟩ ⟨one_pos, le_rfl⟩ h
+    simp only [k] at this; simp at this; linarith
+
+/-- **Pointwise Pinsker bound.** `3(x-y)^2 / (2(x+2y)) ≤ x log(x/y) - x + y` for `x, y ≥ 0` with
+`y > 0` wherever `x > 0`. -/
+theorem pin_pt {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : 0 < x → 0 < y) :
+    3 * (x - y) ^ 2 / (2 * (x + 2 * y)) ≤ x * log (x / y) - x + y := by
+  rcases hy.eq_or_lt with rfl | hy
+  · obtain rfl : x = 0 := by by_contra h; exact lt_irrefl _ (hxy (lt_of_le_of_ne hx (Ne.symm h)))
+    simp
+  rcases hx.eq_or_lt with rfl | hx
+  · rw [div_le_iff₀ (by positivity)]; simp; nlinarith
+  have h := pin_t (div_pos hx hy)
+  rw [div_le_iff₀ (by positivity)]
+  have e : x * log (x / y) - x + y = y * (x / y * log (x / y) - x / y + 1) := by field_simp
+  have e2 : x - y = y * (x / y - 1) := by field_simp
+  have e3 : x + 2 * y = y * (x / y + 2) := by field_simp
+  rw [e, e2, e3]; nlinarith [mul_pos hy hy]
+
+variable {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ] [DecidableEq α] [DecidableEq β]
+  [DecidableEq γ]
+
+/-- The conditionally independent law `q(a,b,c) = p(a,b) p(c,b) / p(b)`. -/
+noncomputable def qci (J : α × β × γ → ℝ) (s : α × β × γ) : ℝ :=
+  mAB J (s.1, s.2.1) * mCB J (s.2.2, s.2.1) / mB J s.2.1
+
+theorem marg_pos {J : α × β × γ → ℝ} (h0 : ∀ s, 0 ≤ J s) {s : α × β × γ} (h : 0 < J s) :
+    0 < mAB J (s.1, s.2.1) ∧ 0 < mCB J (s.2.2, s.2.1) ∧ 0 < mB J s.2.1 := by
+  rw [mAB_apply, mCB_apply, mB_apply]
+  exact ⟨h.trans_le (single_le_sum (fun c _ => h0 (s.1, s.2.1, c)) (mem_univ s.2.2)),
+    h.trans_le (single_le_sum (fun a _ => h0 (a, s.2.1, s.2.2)) (mem_univ s.1)),
+    h.trans_le ((single_le_sum (fun c _ => h0 (s.1, s.2.1, c)) (mem_univ s.2.2)).trans
+      (single_le_sum (fun a _ => sum_nonneg fun c _ => h0 (a, s.2.1, c)) (mem_univ s.1)))⟩
+
+/-- **The mixture-divergence identity.** `I(A; C | B) = Σ_s [p log(p/q) - p + q]`, a sum of
+nonnegative terms. -/
+theorem cmi3_eq (J : α × β × γ → ℝ) (h0 : ∀ s, 0 ≤ J s) (h1 : ∑ s, J s = 1) :
+    cmi3 J = ∑ s, (J s * log (J s / qci J s) - J s + qci J s) := by
+  have hq : ∑ s, qci J s = 1 := by
+    rw [← h1, ← sum_marg J (fun s => s.2.1)]
+    simp only [Fintype.sum_prod_type, qci]
+    rw [sum_comm]; refine sum_congr rfl fun b _ => ?_
+    simp_rw [← sum_div, ← mul_sum, sum_mCB, ← sum_mul, sum_mAB, mul_self_div_self]
+  have hlog : ∀ s, J s * log (J s / qci J s) = J s * log (J s) - J s * log (mAB J (s.1, s.2.1))
+      - J s * log (mCB J (s.2.2, s.2.1)) + J s * log (mB J s.2.1) := fun s => by
+    rcases (h0 s).eq_or_lt with h | h
+    · simp [← h]
+    obtain ⟨ha, hc, hb⟩ := marg_pos h0 h
+    rw [qci, log_div h.ne' (by positivity), log_div (by positivity) hb.ne',
+      log_mul ha.ne' hc.ne']; ring
+  simp only [sum_add_distrib, sum_sub_distrib, hlog, hq, h1]
+  rw [sum_mul_comp J (fun s => (s.1, s.2.1)) (fun x => log (mAB J x)),
+    sum_mul_comp J (fun s => (s.2.2, s.2.1)) (fun x => log (mCB J x)),
+    sum_mul_comp J (fun s => s.2.1) (fun x => log (mB J x)), sum_mul_log_eq_neg_entropy,
+    sum_mul_log_eq_neg_entropy, sum_mul_log_eq_neg_entropy, sum_mul_log_eq_neg_entropy, cmi3]
+  ring
+
+/-- **N2 on finite alphabets (the readback lemma, in nats).** Two histories `a₁ ≠ a₂` with a
+common present `b`, each of weight at least `p₀`, whose next-step laws are at total-variation
+distance at least `δ` (L1 distance at least `2δ`), give `I(A; C | B) ≥ p₀ δ^2`. -/
+theorem n2_cmi3 (J : α × β × γ → ℝ) (h0 : ∀ s, 0 ≤ J s) (h1 : ∑ s, J s = 1) {a₁ a₂ : α}
+    (hne : a₁ ≠ a₂) (b : β) {p₀ δ : ℝ} (hp : 0 < p₀) (hδ : 0 ≤ δ) (hw₁ : p₀ ≤ mAB J (a₁, b))
+    (hw₂ : p₀ ≤ mAB J (a₂, b))
+    (htv : 2 * δ ≤ ∑ c, |J (a₁, b, c) / mAB J (a₁, b) - J (a₂, b, c) / mAB J (a₂, b)|) :
+    p₀ * δ ^ 2 ≤ cmi3 J := by
+  have hqn : ∀ s, 0 ≤ qci J s := fun s => div_nonneg (mul_nonneg (marg_nonneg h0 _ _)
+    (marg_nonneg h0 _ _)) (marg_nonneg h0 _ _)
+  let T := fun s => J s * log (J s / qci J s) - J s + qci J s
+  have hT : ∀ s, 3 * (J s - qci J s) ^ 2 / (2 * (J s + 2 * qci J s)) ≤ T s := fun s =>
+    pin_pt (h0 s) (hqn s) fun h => by
+      obtain ⟨ha, hc, hb⟩ := marg_pos h0 h; exact div_pos (mul_pos ha hc) hb
+  have hTn : ∀ s, 0 ≤ T s := fun s => le_trans (div_nonneg (by positivity)
+    (by linarith [h0 s, hqn s])) (hT s)
+  let X := fun a => ∑ c, |J (a, b, c) / mAB J (a, b) - mCB J (c, b) / mB J b|
+  have blk : ∀ a, 0 < mAB J (a, b) → mAB J (a, b) * X a ^ 2 / 2 ≤ ∑ c, T (a, b, c) := by
+    intro a hw
+    have hb : mAB J (a, b) ≤ mB J b := by
+      rw [← sum_mAB J b]
+      exact single_le_sum (f := fun a' => mAB J (a', b)) (fun _ _ => marg_nonneg h0 _ _)
+        (mem_univ a)
+    have hbp : 0 < mB J b := hw.trans_le hb
+    have hd : ∀ c, J (a, b, c) - qci J (a, b, c) =
+        mAB J (a, b) * (J (a, b, c) / mAB J (a, b) - mCB J (c, b) / mB J b) := fun c => by
+      simp only [qci]; field_simp
+    have hS : ∑ c, |J (a, b, c) - qci J (a, b, c)| = mAB J (a, b) * X a := by
+      simp only [X, hd, abs_mul, abs_of_pos hw, mul_sum]
+    have h3 : ∑ c, (J (a, b, c) + 2 * qci J (a, b, c)) = 3 * mAB J (a, b) := by
+      simp only [sum_add_distrib, ← mul_sum, qci, ← sum_div, sum_mCB, ← mAB_apply]
+      field_simp; ring
+    let F := univ.filter fun c => 0 < J (a, b, c) + 2 * qci J (a, b, c)
+    have hz : ∀ c ∉ F, J (a, b, c) = 0 ∧ qci J (a, b, c) = 0 := fun c hc => by
+      simp only [F, mem_filter, mem_univ, true_and, not_lt] at hc
+      constructor <;> linarith [h0 (a, b, c), hqn (a, b, c)]
+    have hsed := sq_sum_div_le_sum_sq_div F (fun c => |J (a, b, c) - qci J (a, b, c)|)
+      (g := fun c => J (a, b, c) + 2 * qci J (a, b, c)) fun c hc => (mem_filter.1 hc).2
+    rw [sum_subset (subset_univ F) fun c _ hc => by simp [(hz c hc).1, (hz c hc).2], hS,
+      sum_subset (subset_univ F) fun c _ hc => by simp [(hz c hc).1, (hz c hc).2], h3] at hsed
+    calc mAB J (a, b) * X a ^ 2 / 2 = 3 / 2 * ((mAB J (a, b) * X a) ^ 2 / (3 * mAB J (a, b))) := by
+          field_simp
+      _ ≤ 3 / 2 * ∑ c ∈ F, |J (a, b, c) - qci J (a, b, c)| ^ 2 / (J (a, b, c) +
+          2 * qci J (a, b, c)) := by gcongr
+      _ ≤ ∑ c, T (a, b, c) := by
+          rw [mul_sum]; refine (sum_le_sum_of_subset_of_nonneg (subset_univ F)
+            fun c _ _ => mul_nonneg (by norm_num) (div_nonneg (sq_nonneg _)
+              (by linarith [h0 (a, b, c), hqn (a, b, c)]))).trans
+              (sum_le_sum fun c _ => le_trans (le_of_eq ?_) (hT _))
+          rw [sq_abs, mul_comm 2, ← div_div]; ring
+  have htri : 2 * δ ≤ X a₁ + X a₂ := htv.trans (by
+    rw [← sum_add_distrib]; exact sum_le_sum fun c _ => by
+      rw [abs_sub_comm (J (a₂, b, c) / _)]; exact abs_sub_le _ _ _)
+  have hX : ∀ a, 0 ≤ X a := fun a => sum_nonneg fun c _ => abs_nonneg _
+  have hsum : ∑ c, T (a₁, b, c) + ∑ c, T (a₂, b, c) ≤ ∑ s, T s := by
+    rw [Fintype.sum_prod_type]
+    refine le_trans (add_le_add ?_ ?_) (add_le_sum (f := fun a => ∑ x : β × γ, T (a, x))
+      (fun a _ => sum_nonneg fun x _ => hTn _) (mem_univ a₁) (mem_univ a₂) hne) <;>
+    · rw [Fintype.sum_prod_type]
+      exact single_le_sum (f := fun b' => ∑ c, T (_, b', c)) (fun b' _ => sum_nonneg fun c _ =>
+        hTn _) (mem_univ b)
+  have e1 := blk a₁ (hp.trans_le hw₁)
+  have e2 := blk a₂ (hp.trans_le hw₂)
+  rw [cmi3_eq J h0 h1]
+  nlinarith [mul_le_mul_of_nonneg_right hw₁ (sq_nonneg (X a₁)), mul_le_mul_of_nonneg_right hw₂
+    (sq_nonneg (X a₂)), sq_nonneg (X a₁ - X a₂), mul_nonneg hp.le (sq_nonneg (X a₁ - X a₂)),
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by linarith) htri 2) hp.le]
+
+/-- Recoding a variable injectively leaves its law unchanged. -/
+theorem marg_inj {σ τ τ' : Type*} [Fintype σ] [DecidableEq τ] [DecidableEq τ'] (w : σ → ℝ)
+    (e : σ → τ) {f : τ → τ'} (hf : Function.Injective f) (x : τ) :
+    marg w (fun s => f (e s)) (f x) = marg w e x := by
+  simp only [marg, hf.eq_iff]
+
+variable {Ω : Type*} [Fintype Ω] [DecidableEq Ω] {α' β' γ' : Type*} [DecidableEq α']
+  [DecidableEq β'] [DecidableEq γ']
+
+/-- **N2 (the readback lemma, in nats), arbitrary alphabets.** On a finite sample space with
+variables `a, b, c` valued in arbitrary types: two histories `x₁ ≠ x₂` with a common present
+`y`, each of weight at least `p₀`, whose next-step laws are at total-variation distance at least
+`δ`, give `cmiG ≥ p₀ δ^2`. No finiteness of the alphabets is assumed. -/
+theorem n2 (w : Ω → ℝ) (hw0 : ∀ ω, 0 ≤ w ω) (hw1 : ∑ ω, w ω = 1) (a : Ω → α') (b : Ω → β')
+    (c : Ω → γ') {x₁ x₂ : α'} (hne : x₁ ≠ x₂) (y : β') {p₀ δ : ℝ} (hp : 0 < p₀) (hδ : 0 ≤ δ)
+    (hw₁ : p₀ ≤ marg w (fun ω => (a ω, b ω)) (x₁, y))
+    (hw₂ : p₀ ≤ marg w (fun ω => (a ω, b ω)) (x₂, y))
+    (htv : 2 * δ ≤ ∑ z ∈ univ.image c, |marg w (fun ω => (a ω, b ω, c ω)) (x₁, y, z) /
+      marg w (fun ω => (a ω, b ω)) (x₁, y) - marg w (fun ω => (a ω, b ω, c ω)) (x₂, y, z) /
+        marg w (fun ω => (a ω, b ω)) (x₂, y)|) :
+    p₀ * δ ^ 2 ≤ cmiG w a b c := by
+  have mem : ∀ {x}, 0 < marg w (fun ω => (a ω, b ω)) (x, y) →
+      x ∈ univ.image a ∧ y ∈ univ.image b := fun h => by
+    obtain ⟨ω, hω, -⟩ := exists_ne_zero_of_sum_ne_zero h.ne'
+    obtain ⟨h1, h2⟩ := Prod.mk.inj (mem_filter.1 hω).2
+    exact ⟨mem_image.2 ⟨ω, mem_univ _, h1⟩, mem_image.2 ⟨ω, mem_univ _, h2⟩⟩
+  obtain ⟨hx₁, hy⟩ := mem (hp.trans_le hw₁)
+  obtain ⟨hx₂, -⟩ := mem (hp.trans_le hw₂)
+  let J := marg w (fun ω => (cod a ω, cod b ω, cod c ω))
+  have eAB : ∀ x (hx : x ∈ univ.image a), mAB J (⟨x, hx⟩, ⟨y, hy⟩) =
+      marg w (fun ω => (a ω, b ω)) (x, y) := fun x hx => by
+    rw [mAB, marg_marg]
+    exact (marg_inj w (fun ω => (cod a ω, cod b ω))
+      (Subtype.val_injective.prodMap Subtype.val_injective) (⟨x, hx⟩, ⟨y, hy⟩)).symm
+  have eJ : ∀ x (hx : x ∈ univ.image a) (z : Img c), J (⟨x, hx⟩, ⟨y, hy⟩, z) =
+      marg w (fun ω => (a ω, b ω, c ω)) (x, y, z.1) := fun x hx z =>
+    (marg_inj w (fun ω => (cod a ω, cod b ω, cod c ω))
+      (Subtype.val_injective.prodMap (Subtype.val_injective.prodMap Subtype.val_injective))
+      (⟨x, hx⟩, ⟨y, hy⟩, z)).symm
+  show p₀ * δ ^ 2 ≤ cmi3 J
+  refine n2_cmi3 J (marg_nonneg hw0 _) (by rw [sum_marg]; exact hw1) (a₁ := ⟨x₁, hx₁⟩)
+    (a₂ := ⟨x₂, hx₂⟩) (fun h => hne (congrArg Subtype.val h)) ⟨y, hy⟩ hp hδ
+    (by rw [eAB]; exact hw₁) (by rw [eAB]; exact hw₂) ?_
+  simp only [eAB, eJ]
+  exact htv.trans_eq (sum_coe_sort (univ.image c) _).symm
+
+end N2
+
 end FinCap3
 
 #print axioms FinCap3.r1
@@ -319,3 +530,7 @@ end FinCap3
 #print axioms FinCap3.n4c
 #print axioms FinCap3.n4c_ctr
 #print axioms FinCap3.n4c_ctrl
+#print axioms FinCap3.pin_pt
+#print axioms FinCap3.cmi3_eq
+#print axioms FinCap3.n2_cmi3
+#print axioms FinCap3.n2
