@@ -27,7 +27,28 @@ Done:
 - Computation `comp/cc2.py`, `comp/groups.py` (§3 groups, δ, controls K1, K2, K5, K7) written and
   smoke-tested on small windows; full run pending.
 
-Next: full `cc2.py` run; independent
-replay (K3); verdict script with K6; RESULT text (verdicts, paper proofs of T-D, finding that for
-R1/R2 on even rings the group preserves the two-sublattice product decomposition, so T-C's
-3-cycle hypothesis fails there); R3 and O₀ remain to be attempted.
+- Full window run `comp/cc2.py` (52 cases, 25.4 CPU-minutes): output `comp/primary.json`
+  (SHA-256 `aaa2b105…7455556`). Controls computed there: K1, K2 (with the planted AGL(3,2)), K5,
+  K7 green. K4 green; T-D exact check green; R3 provenance green.
+- Two-sublattice check `comp/sublattice_check.py` (exhaustive, R1 and R2 at `N ∈ {4, 6, 8}`,
+  with R3 as countercontrol): green (`comp/sublattice_check.json`). For `N` even, `φ` exchanges
+  the classes `{p_i : i odd} ∪ {c_i : i even}` and its complement, so for R1 and R2
+  `G_n(O₁) ≤ Sym(2^N) ≀ S₂` in product action, which contains no 3-cycle (finding; exact finite
+  check plus a paper argument).
+
+**Stopped: computation budget.** K3, the independent replay (`comp/replay.py`, SymPy), reproduced
+the cases R1 and R2 at degree ≤ 1024, R3 at window (2, 1) under O₀ and O₁, and R3 at window
+(2, 2) under O₀, without reporting a mismatch while running (the summary is written only at the
+end, so these are not recorded as matches). It then ran
+for about 25 CPU-minutes on R3 window (2, 2) under O₁ (degree 256, a group the primary run
+identifies as containing Alt) without finishing; SymPy's order computation for that group is the
+step that did not complete. The plan's limit is 2 CPU-hours for all computation, and the total had
+reached about 1.7 CPU-hours (estimate; the exploratory construction searches were not separately
+timed). The replay was stopped. K3 is therefore incomplete, K6 and the verdict script were not
+run, and no verdict is stated. The T-D proofs (paper induction over kernel lemmas, checked exactly
+for `k ≤ 8`; witnesses use `φ⁻¹`, recurrence flag set) are unchanged and not yet labelled.
+
+Next, after an owner or coordinator decision on the budget: complete K3, for example with the
+Alt-identified cases decided by an order-free certificate in the replay, a control change that
+needs approval because it is made after the outcome of the primary run is known; then
+`comp/verdict.py` with K6, and the full RESULT text.
