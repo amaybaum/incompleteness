@@ -1,0 +1,10 @@
+P3 Z_2 ring of 6, wings 0 and 3, t = 1: R-pair at every state for rules []; rules injective in a neighbour's value [3, 5, 6, 9, 10, 12]; equal False
+P3 Z_2 ring of 6, wings 0 and 3, t = 2: R-pair at every state for rules [3, 5, 6, 9, 10, 12]; rules injective in a neighbour's value [3, 5, 6, 9, 10, 12]; equal True
+P3 Z_2 ring of 6, wings 0 and 3, t = 3: R-pair at every state for rules [3, 5, 6, 9, 10, 12]; rules injective in a neighbour's value [3, 5, 6, 9, 10, 12]; equal True
+P4 Z_3 ring of 5, rule l + r: R-pair at t = 1, 2, 3: [False, True, True]; ordered criterion: True
+P4 Z_3 ring of 5, rule l + r^2: R-pair at t = 1, 2, 3: [False, True, True]; ordered criterion: True
+P4 Z_3 ring of 5, rule l r: R-pair at t = 1, 2, 3: [False, False, False]; ordered criterion: False
+P4 Z_3 ring of 5, rule r^2 - l^2: R-pair at t = 1, 2, 3: [False, False, False]; ordered criterion: False
+P4 Z_3 ring of 5, rule l + r l: R-pair at t = 1, 2, 3: [False, False, False]; ordered criterion: False
+P1 product cells: 65536 models, 1296 no-signalling, 0 of these with |S| > 2
+P2 two-state cells: 128 no-signalling laws with |S| > 2, 128 of them with R-tab false and remote dependence; 752 no-signalling laws with both features and |S| <= 2
