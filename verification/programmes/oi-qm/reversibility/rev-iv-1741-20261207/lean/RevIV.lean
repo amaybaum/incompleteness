@@ -715,7 +715,6 @@ theorem keq_indivisible_of_gap_return (hν : ∀ a, 0 ≤ ν a) {k n : ℕ} (hg 
   exact fwd_pIndivisible_of_return_nonperm R (lt_of_le_of_lt hsk hkn) hret hnp
 
 end KEQ
-
 /-- **K-EQ sharpness**: `rr` has a gap at order 2, W4, and no P-indivisibility. -/
 theorem keq_rr_gap : Gap rr (fun _ => (1 / 2 : ℝ)) 2 := by
   have hsum : ∀ φ : Fin 2 × (Fin 2 × Fin 8) → ℝ, (∀ a c g, g ≠ 0 → φ (a, (c, g)) = 0) →
@@ -748,7 +747,6 @@ theorem keq_countermodel :
   ⟨keq_rr_gap, rr_w4, rr_not_indivisible⟩
 
 /-! ## P1: the six-state map satisfies FI∞ and W4 -/
-
 theorem six_inj : ∀ (g : Fin 3) (x y : Fin 2) (t : Fin 3), 1 ≤ t.val →
     six^[t.val] (x, g) = six^[t.val] (y, g) → x = y := by decide
 theorem six_period : ∀ z : Fin 2 × Fin 3, six^[3] z = six^[1] z := by decide
@@ -783,6 +781,7 @@ theorem wt_bijective {X : Type*} [Finite X] (f T : X → X) (_hT : Function.Invo
 end RevIV
 end OIBridge
 
+#print axioms OIBridge.RevIV.fwd_overlap_forces_return_indivisibility
 #print axioms OIBridge.RevIV.fwdRouted_toForward
 #print axioms OIBridge.RevIV.fwdRoutedAtStorage_toForward
 #print axioms OIBridge.RevIV.fwd_routed_forces_return_indivisibility
