@@ -904,4 +904,451 @@ theorem sym_cap (τ : Finset κ) [DecidableEq ({j // j ∉ τ} → Q)]
 
 end SymCap
 
+/-! ### Walk counts of the selected rule -/
+
+section Counts
+
+variable {ι Q : Type*} [AddCommGroup ι] [DecidableEq ι] [CommRing Q] (e p : ι)
+
+/-- The indicator of `j = p + z e`. -/
+def ind (j : ι) (z : ℤ) : Q := if j = p + z • e then 1 else 0
+
+/-- `cnt n j = Σ_{k ≤ n} [j = p + (n − 2k) e]`: the current slot at `j` after `n` steps of the
+selected rule from a unit current-slot value at `p`. -/
+def cnt (n : ℕ) (j : ι) : Q := ∑ k ∈ Finset.range (n + 1), ind (Q := Q) e p j ((n : ℤ) - 2 * k)
+
+theorem ind_add (j : ι) (z : ℤ) : ind (Q := Q) e p (j + e) z = ind e p j (z - 1) := by
+  have key : p + (z - 1) • e = (p + z • e) - e := by rw [sub_smul, one_smul]; abel
+  unfold ind
+  by_cases hj : j + e = p + z • e
+  · rw [if_pos hj, if_pos]; rw [key, ← hj]; abel
+  · rw [if_neg hj, if_neg]; intro h'; apply hj; rw [h', key]; abel
+
+theorem ind_sub (j : ι) (z : ℤ) : ind (Q := Q) e p (j - e) z = ind e p j (z + 1) := by
+  have key : p + (z + 1) • e = (p + z • e) + e := by rw [add_smul, one_smul]; abel
+  unfold ind
+  by_cases hj : j - e = p + z • e
+  · rw [if_pos hj, if_pos]; rw [key, ← hj]; abel
+  · rw [if_neg hj, if_neg]; intro h'; apply hj; rw [h', key]; abel
+
+/-- Two-step peeling: `cnt (n + 2) = cnt n + [end + (n + 2)] + [end − (n + 2)]`. -/
+theorem cnt_two (n : ℕ) (j : ι) :
+    cnt (Q := Q) e p (n + 2) j = cnt e p n j + ind e p j ((n + 2 : ℕ) : ℤ) + ind e p j (-((n + 2 : ℕ) : ℤ)) := by
+  simp only [cnt]
+  rw [Finset.sum_range_succ, Finset.sum_range_succ']
+  have h1 : ∀ k : ℕ, ((n + 2 : ℕ) : ℤ) - 2 * ((k + 1 : ℕ) : ℤ) = (n : ℤ) - 2 * k := by
+    intro k; push_cast; ring
+  have h3 : (n : ℤ) - 2 * ((n + 1 : ℕ) : ℤ) = -((n + 2 : ℕ) : ℤ) := by push_cast; ring
+  simp only [h1, Nat.cast_zero, mul_zero, sub_zero]
+  rw [h3]
+
+theorem cnt_rec (n : ℕ) (j : ι) :
+    cnt (Q := Q) e p (n + 2) j = cnt e p (n + 1) (j + e) + cnt e p (n + 1) (j - e) - cnt e p n j := by
+  have a : cnt (Q := Q) e p (n + 1) (j + e) = cnt e p n j + ind e p j (-((n + 2 : ℕ) : ℤ)) := by
+    simp only [cnt, ind_add]
+    rw [Finset.sum_range_succ (n := n + 1)]
+    congr 1
+    · refine Finset.sum_congr rfl fun k _ => ?_
+      congr 1; push_cast; ring
+    · congr 1; push_cast; ring
+  have b : cnt (Q := Q) e p (n + 1) (j - e) + ind e p j (-((n + 2 : ℕ) : ℤ)) = cnt e p (n + 2) j := by
+    simp only [cnt, ind_sub]
+    rw [Finset.sum_range_succ (n := n + 2)]
+    congr 1
+    · refine Finset.sum_congr rfl fun k _ => ?_
+      congr 1; push_cast; ring
+    · congr 1; push_cast; ring
+  rw [a, ← b]; ring
+
+theorem cnt_one (j : ι) : cnt (Q := Q) e p 1 j = cnt e p 0 (j + e) + cnt e p 0 (j - e) := by
+  simp only [cnt, ind_add, ind_sub, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+  norm_num
+  ring
+
+theorem spike_cnt (v : Q) (j : ι) : spike p v j = (0, v * cnt (Q := Q) e p 0 j) := by
+  simp only [spike, cnt, ind, Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.cast_zero,
+    mul_zero, sub_zero, zero_smul, add_zero]
+  by_cases hj : j = p <;> simp [hj] <;> rfl
+
+/-- The selected rule from a unit current-slot value at `p`: walk counts. -/
+theorem spike_evol (v : Q) (t : ℕ) : ∀ j : ι,
+    (gstep e (1 : Q) 1 0)^[t + 1] (spike p v) j = (v * cnt e p t j, v * cnt e p (t + 1) j) := by
+  induction t with
+  | zero =>
+    intro j
+    rw [Function.iterate_one]
+    simp only [gstep, spike_cnt e p v, cnt_one e p]
+    ext <;> simp; ring
+  | succ t ih =>
+    intro j
+    rw [Function.iterate_succ_apply']
+    simp only [gstep, ih, cnt_rec e p t j]
+    ext <;> simp; ring
+
+end Counts
+
+/-! ### RR2: feasibility on the ring -/
+
+section RingFeas
+
+variable {Q : Type*} [CommRing Q]
+
+/-- The ring of `2h` sites, holder at `0`, antipodal target at `h`; the target block `A_t`. -/
+def RAt (h : ℕ) (t : ℕ) : Q × Q →+ Q × Q where
+  toFun w := (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t]
+    (fun j => if j = ((h : ℕ) : ZMod (2 * h)) then w else 0) 0
+  map_zero' := by
+    have : (fun j : ZMod (2 * h) => if j = ((h : ℕ) : ZMod (2 * h)) then (0 : Q × Q) else 0) = 0 := by
+      funext j; split_ifs <;> rfl
+    rw [this, giter_zero]; rfl
+  map_add' x y := by
+    have : (fun j : ZMod (2 * h) => if j = ((h : ℕ) : ZMod (2 * h)) then x + y else 0) =
+        (fun j => if j = ((h : ℕ) : ZMod (2 * h)) then x else 0) +
+          (fun j => if j = ((h : ℕ) : ZMod (2 * h)) then y else 0) := by
+      funext j; simp only [Pi.add_apply]; split_ifs <;> simp
+    rw [this, giter_add]; rfl
+
+/-- `u_n`: the holder's current-slot coefficient of the target's current slot after `n` steps. -/
+def ucnt (h : ℕ) (n : ℕ) : Q := cnt (Q := Q) (1 : ZMod (2 * h)) ((h : ℕ) : ZMod (2 * h)) n 0
+
+theorem RAt_two (h : ℕ) (t : ℕ) (w : Q × Q) :
+    RAt h (t + 2) w = (ucnt h (t + 1) * w.2 - ucnt h t * w.1, ucnt h (t + 2) * w.2 - ucnt h (t + 1) * w.1) := by
+  show (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t + 1 + 1] _ 0 = _
+  rw [pair_eq, giter_add, Pi.add_apply, Function.iterate_succ_apply (n := t + 1) (x := pspike _ _), gstep_pspike,
+    spike_evol, spike_evol]
+  simp only [ucnt, Prod.mk_add_mk]
+  ext <;> simp <;> ring
+
+theorem zmod_cond (h : ℕ) (z : ℤ) :
+    ((0 : ZMod (2 * h)) = ((h : ℕ) : ZMod (2 * h)) + z • (1 : ZMod (2 * h))) ↔ (2 * (h : ℤ)) ∣ (h + z) := by
+  rw [zsmul_one, eq_comm, ← Int.cast_natCast, ← Int.cast_add, ZMod.intCast_zmod_eq_zero_iff_dvd]
+  push_cast; rfl
+
+theorem ucnt_zero (h : ℕ) (hh : 0 < h) : ucnt (Q := Q) h 0 = 0 := by
+  simp only [ucnt, cnt, ind, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+  rw [if_neg]
+  rw [zmod_cond]; intro hd
+  have := Int.le_of_dvd (by omega) hd
+  omega
+
+/-- The closed form of the walk count: `m_n = ⌊(n + h)/2h⌋` when `n ≡ h (mod 2)`, else `0`. -/
+def mN (h n : ℕ) : ℕ := if n % 2 = h % 2 then (n + h) / (2 * h) else 0
+
+theorem divstep (x D : ℕ) (hD : 0 < D) (hDe : 2 ∣ D) (hx : 2 ∣ x) :
+    (x + 2) / D = x / D + if D ∣ x + 2 then 1 else 0 := by
+  have h1 := Nat.div_add_mod x D
+  have h2 := Nat.mod_lt x hD
+  have h3 : (x % D) % 2 = x % 2 := Nat.mod_mod_of_dvd x hDe
+  obtain ⟨a, ha⟩ := hDe
+  obtain ⟨b, hb⟩ := hx
+  have hx2 : x + 2 = (x % D + 2) + D * (x / D) := by omega
+  by_cases hr : x % D + 2 = D
+  · have hd : D ∣ x + 2 := ⟨x / D + 1, by rw [mul_add, mul_one]; omega⟩
+    rw [if_pos hd, hx2, Nat.add_mul_div_left _ _ hD, hr, Nat.div_self hD]; ring
+  · have hlt : x % D + 2 < D := by omega
+    have hd : ¬ D ∣ x + 2 := by
+      intro hd; rw [hx2] at hd
+      have := Nat.le_of_dvd (by omega) ((Nat.dvd_add_left (dvd_mul_right D _)).1 hd)
+      omega
+    rw [if_neg hd, hx2, Nat.add_mul_div_left _ _ hD, Nat.div_eq_of_lt hlt]; simp
+
+theorem ind0 (h : ℕ) (z : ℤ) :
+    ind (Q := Q) (1 : ZMod (2 * h)) ((h : ℕ) : ZMod (2 * h)) 0 z = if 2 * (h : ℤ) ∣ h + z then 1 else 0 := by
+  unfold ind
+  by_cases hc : 2 * (h : ℤ) ∣ h + z
+  · rw [if_pos ((zmod_cond h z).2 hc), if_pos hc]
+  · rw [if_neg (fun h' => hc ((zmod_cond h z).1 h')), if_neg hc]
+
+theorem cond_neg (h : ℕ) (z : ℤ) : 2 * (h : ℤ) ∣ h + -z ↔ 2 * (h : ℤ) ∣ h + z := by
+  rw [show (h : ℤ) + z = 2 * h - (h + -z) by ring, dvd_sub_right (dvd_refl _)]
+
+theorem cond_nat (h n : ℕ) : 2 * (h : ℤ) ∣ h + ((n : ℕ) : ℤ) ↔ 2 * h ∣ n + h := by
+  rw [show (h : ℤ) + n = ((n + h : ℕ) : ℤ) by push_cast; ring,
+    show 2 * (h : ℤ) = ((2 * h : ℕ) : ℤ) by push_cast; ring]
+  exact Int.natCast_dvd_natCast
+
+theorem ucnt_two (h n : ℕ) :
+    ucnt (Q := Q) h (n + 2) = ucnt h n + 2 * (if 2 * h ∣ n + 2 + h then 1 else 0) := by
+  simp only [ucnt]
+  rw [cnt_two, ind0, ind0]
+  simp only [cond_neg, cond_nat]
+  split_ifs <;> ring
+
+theorem ucnt_one (h : ℕ) : ucnt (Q := Q) h 1 = 2 * (if 2 * h ∣ 1 + h then 1 else 0) := by
+  have e : ucnt (Q := Q) h 1 = ind (Q := Q) (1 : ZMod (2 * h)) ((h : ℕ) : ZMod (2 * h)) 0 ((1 : ℕ) : ℤ) +
+      ind (Q := Q) (1 : ZMod (2 * h)) ((h : ℕ) : ZMod (2 * h)) 0 (-((1 : ℕ) : ℤ)) := by
+    simp only [ucnt, cnt, Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num
+  rw [e, ind0, ind0]
+  simp only [cond_neg, cond_nat]
+  split_ifs <;> ring
+
+theorem mN_zero (h : ℕ) (hh : 0 < h) : mN h 0 = 0 := by
+  unfold mN; split_ifs
+  · exact Nat.div_eq_of_lt (by omega)
+  · rfl
+
+theorem mN_one (h : ℕ) (hh : 0 < h) : mN h 1 = if 2 * h ∣ 1 + h then 1 else 0 := by
+  unfold mN
+  rcases Nat.lt_or_ge h 2 with h1 | h2
+  · have : h = 1 := by omega
+    subst this; decide
+  · have hnd : ¬ 2 * h ∣ 1 + h := fun hd => by have := Nat.le_of_dvd (by omega) hd; omega
+    rw [if_neg hnd]
+    split_ifs
+    · exact Nat.div_eq_of_lt (by omega)
+    · rfl
+
+theorem mN_two (h : ℕ) (hh : 0 < h) (n : ℕ) :
+    mN h (n + 2) = mN h n + if 2 * h ∣ n + 2 + h then 1 else 0 := by
+  unfold mN
+  by_cases hp : n % 2 = h % 2
+  · rw [if_pos (by omega), if_pos hp, show n + 2 + h = (n + h) + 2 by ring,
+      divstep _ _ (by omega) (dvd_mul_right 2 h) (by omega)]
+  · rw [if_neg (by omega), if_neg hp, if_neg]
+    intro hd; have := dvd_trans (dvd_mul_right 2 h) hd; omega
+
+/-- **RR2, the counts are even:** `u_n = 2 m_n`, `m_n = ⌊(n + h)/2h⌋` when `n ≡ h (mod 2)`, else
+`0`, over any commutative ring. -/
+theorem counts_even (h : ℕ) (hh : 0 < h) (n : ℕ) : ucnt (Q := Q) h n = ((2 * mN h n : ℕ) : Q) := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n, ih with
+    | 0, _ => rw [ucnt_zero h hh, mN_zero h hh]; simp
+    | 1, _ => rw [ucnt_one, mN_one h hh]; split_ifs <;> simp
+    | n + 2, ih => rw [ucnt_two, ih n (by omega), mN_two h hh]; push_cast; split_ifs <;> ring
+
+theorem ucnt_par (h : ℕ) (hh : 0 < h) (n : ℕ) (hn : n % 2 ≠ h % 2) : ucnt (Q := Q) h n = 0 := by
+  rw [counts_even h hh, mN, if_neg hn]; simp
+
+/-- **RR2, general ring, both directions.** For `t + 2 ≥ 2`, `A_{t+2}` is invertible iff
+`u_{t+1}` is a unit when `t + 1 ≡ h (mod 2)`, and iff `u_t` and `u_{t+2}` are units otherwise. -/
+theorem feas_iff (h : ℕ) (hh : 0 < h) (t : ℕ) :
+    Function.Bijective (RAt (Q := Q) h (t + 2)) ↔
+      if (t + 1) % 2 = h % 2 then IsUnit (ucnt (Q := Q) h (t + 1))
+      else IsUnit (ucnt (Q := Q) h t) ∧ IsUnit (ucnt (Q := Q) h (t + 2)) := by
+  split_ifs with hp
+  · have h0 : ucnt (Q := Q) h t = 0 := ucnt_par h hh t (by omega)
+    have h2 : ucnt (Q := Q) h (t + 2) = 0 := ucnt_par h hh (t + 2) (by omega)
+    constructor
+    · intro hb
+      obtain ⟨w, hw⟩ := hb.2 (1, 0)
+      rw [RAt_two, h0, h2, Prod.mk.injEq] at hw
+      exact IsUnit.of_mul_eq_one w.2 (by simpa using hw.1)
+    · rintro ⟨u, hu⟩
+      refine Function.bijective_iff_has_inverse.2 ⟨fun y => (-(↑u⁻¹ * y.2), ↑u⁻¹ * y.1), ?_, ?_⟩
+      · intro w; rw [RAt_two, h0, h2, ← hu]; ext <;> simp
+      · intro y; rw [RAt_two, h0, h2, ← hu]; ext <;> simp
+  · have h1 : ucnt (Q := Q) h (t + 1) = 0 := ucnt_par h hh (t + 1) hp
+    constructor
+    · intro hb
+      obtain ⟨w, hw⟩ := hb.2 (1, 1)
+      rw [RAt_two, h1, Prod.mk.injEq] at hw
+      exact ⟨IsUnit.of_mul_eq_one (-w.1) (by simpa using hw.1),
+        IsUnit.of_mul_eq_one w.2 (by simpa using hw.2)⟩
+    · rintro ⟨⟨a, ha⟩, ⟨b, hb⟩⟩
+      refine Function.bijective_iff_has_inverse.2 ⟨fun y => (-(↑a⁻¹ * y.1), ↑b⁻¹ * y.2), ?_, ?_⟩
+      · intro w; rw [RAt_two, h1, ← ha, ← hb]; ext <;> simp
+      · intro y; rw [RAt_two, h1, ← ha, ← hb]; ext <;> simp
+
+/-- **RR2 (⇐).** -/
+theorem feasible_of_units (h : ℕ) (hh : 0 < h) (t : ℕ)
+    (hu : if (t + 1) % 2 = h % 2 then IsUnit (ucnt (Q := Q) h (t + 1))
+      else IsUnit (ucnt (Q := Q) h t) ∧ IsUnit (ucnt (Q := Q) h (t + 2))) :
+    Function.Bijective (RAt (Q := Q) h (t + 2)) := (feas_iff h hh t).2 hu
+
+/-- **RR2 (⇒).** -/
+theorem units_of_feasible (h : ℕ) (hh : 0 < h) (t : ℕ) (hb : Function.Bijective (RAt (Q := Q) h (t + 2))) :
+    if (t + 1) % 2 = h % 2 then IsUnit (ucnt (Q := Q) h (t + 1))
+      else IsUnit (ucnt (Q := Q) h t) ∧ IsUnit (ucnt (Q := Q) h (t + 2)) := (feas_iff h hh t).1 hb
+
+/-- Times `0` and `1` are infeasible over a nontrivial ring. -/
+theorem ring_small (h : ℕ) (hh : 0 < h) [Nontrivial Q] (t : ℕ) (ht : t < 2) :
+    ¬ Function.Bijective (RAt (Q := Q) h t) := by
+  have hne : (0 : ZMod (2 * h)) ≠ ((h : ℕ) : ZMod (2 * h)) := by
+    intro h0; rw [eq_comm, ZMod.natCast_eq_zero_iff] at h0
+    have := Nat.le_of_dvd hh h0; omega
+  intro hb
+  have hz : RAt (Q := Q) h t (1, 0) = 0 := by
+    interval_cases t
+    · simp [RAt, hne]
+    · simp only [RAt, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Function.iterate_one, gstep, if_neg hne]
+      ext <;> simp <;> split_ifs <;> simp
+  have := hb.1 (hz.trans (map_zero _).symm)
+  simp at this
+
+end RingFeas
+
+/-! ### RR2 over `ZMod q` -/
+
+section RingPrime
+
+theorem q_dvd_div (h q n : ℕ) (hh : 0 < h) (hq : 0 < q) :
+    q ∣ (n + h) / (2 * h) ↔ n % (2 * h * q) < h ∨ 2 * h * q - h ≤ n % (2 * h * q) := by
+  have hN : 0 < 2 * h * q := by positivity
+  have e1 := Nat.div_add_mod n (2 * h * q)
+  have e2 := Nat.mod_lt n hN
+  have e3 : 2 * h * q * (n / (2 * h * q)) = 2 * h * (q * (n / (2 * h * q))) := by ring
+  have e4 : 2 * h * q = 2 * (h * q) := by ring
+  have hx : n + h = (n % (2 * h * q) + h) + 2 * h * (q * (n / (2 * h * q))) := by omega
+  rw [hx, Nat.add_mul_div_left _ _ (by omega), Nat.dvd_add_left (Dvd.intro _ rfl)]
+  have hy0 : (n % (2 * h * q) + h) / (2 * h) = 0 ↔ n % (2 * h * q) < h := by
+    rw [Nat.div_eq_zero_iff]; omega
+  have hyq : q ≤ (n % (2 * h * q) + h) / (2 * h) ↔ 2 * h * q - h ≤ n % (2 * h * q) := by
+    rw [Nat.le_div_iff_mul_le (by omega), show q * (2 * h) = 2 * (h * q) by ring]; omega
+  have hyle : (n % (2 * h * q) + h) / (2 * h) ≤ q := by
+    have := (Nat.div_lt_iff_lt_mul (k := 2 * h) (x := n % (2 * h * q) + h) (y := q + 1) (by omega)).2
+      (by rw [show (q + 1) * (2 * h) = 2 * (h * q) + 2 * h by ring]; omega)
+    omega
+  constructor
+  · intro hd
+    by_cases hy : (n % (2 * h * q) + h) / (2 * h) = 0
+    · exact Or.inl (hy0.1 hy)
+    · exact Or.inr (hyq.1 (Nat.le_of_dvd (Nat.pos_of_ne_zero hy) hd))
+  · rintro (hr | hr)
+    · rw [hy0.2 hr]; exact dvd_zero q
+    · rw [le_antisymm hyle (hyq.2 hr)]
+
+theorem mod_pred (T N : ℕ) (hN : 0 < N) (hT : 1 ≤ T) :
+    (T - 1) % N = if T % N = 0 then N - 1 else T % N - 1 := by
+  have h1 := Nat.div_add_mod T N
+  have h2 := Nat.mod_lt T hN
+  split_ifs with hr
+  · rcases Nat.eq_zero_or_pos (T / N) with h0 | h0
+    · rw [h0, mul_zero] at h1; omega
+    · obtain ⟨s, hs⟩ : ∃ s, T / N = s + 1 := ⟨T / N - 1, by omega⟩
+      rw [hs, Nat.mul_succ] at h1
+      rw [show T - 1 = (N - 1) + N * s by omega, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
+  · rw [show T - 1 = (T % N - 1) + N * (T / N) by omega, Nat.add_mul_mod_self_left,
+      Nat.mod_eq_of_lt (by omega)]
+
+theorem unit_two_mul_iff (q : ℕ) [hq : Fact q.Prime] (hq2 : q ≠ 2) (m : ℕ) :
+    IsUnit (((2 * m : ℕ) : ZMod q)) ↔ ¬ q ∣ m := by
+  rw [ZMod.isUnit_iff_coprime, Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd hq.out,
+    Nat.Prime.dvd_mul hq.out]
+  have : ¬ q ∣ 2 := fun hd => hq2 ((Nat.prime_dvd_prime_iff_eq hq.out Nat.prime_two).1 hd)
+  tauto
+
+theorem ucnt_unit_prime (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) (hh : 0 < h) (n : ℕ) :
+    IsUnit (ucnt (Q := ZMod q) h n) ↔ n % 2 = h % 2 ∧ ¬ q ∣ (n + h) / (2 * h) := by
+  rw [counts_even h hh, unit_two_mul_iff q hq2, mN]
+  split_ifs with hp
+  · simp [hp]
+  · simp [hp]
+
+/-- **RR2, odd prime `q`.** On the ring of `L = 2h` sites over `ZMod q`, `A_T` is invertible iff
+`T mod qL ∈ [L/2 + 1, qL − L/2 − 1]`. -/
+theorem run_iff (q : ℕ) [hq : Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) (hh : 0 < h) (T : ℕ) :
+    Function.Bijective (RAt (Q := ZMod q) h T) ↔
+      h + 1 ≤ T % (2 * h * q) ∧ T % (2 * h * q) ≤ 2 * h * q - h - 1 := by
+  have hq3 : 3 ≤ q := by have := hq.out.two_le; omega
+  haveI : Fact (1 < q) := ⟨by omega⟩
+  have hNpos : 0 < 2 * h * q := by positivity
+  have hdvd : 2 ∣ 2 * h * q := ⟨h * q, by ring⟩
+  have hN2 : (2 * h * q) % 2 = 0 := Nat.mod_eq_zero_of_dvd hdvd
+  have hN6 : 6 ≤ 2 * h * q := by nlinarith
+  have hr2 : ∀ x, (x % (2 * h * q)) % 2 = x % 2 := fun x => Nat.mod_mod_of_dvd x hdvd
+  have hlt := Nat.mod_lt T hNpos
+  rcases Nat.lt_or_ge T 2 with hT | hT
+  · rw [Nat.mod_eq_of_lt (show T < 2 * h * q by omega)]
+    constructor
+    · intro hb; exact absurd hb (ring_small h hh T hT)
+    · intro hc; omega
+  obtain ⟨t, rfl⟩ : ∃ t, T = t + 2 := ⟨T - 2, by omega⟩
+  have hp1 := mod_pred (t + 2) _ hNpos (by omega)
+  have hp2 := mod_pred (t + 1) _ hNpos (by omega)
+  rw [show t + 2 - 1 = t + 1 by omega] at hp1
+  rw [show t + 1 - 1 = t by omega] at hp2
+  have hd0 := q_dvd_div h q t hh (by omega)
+  have hd1 := q_dvd_div h q (t + 1) hh (by omega)
+  have hd2 := q_dvd_div h q (t + 2) hh (by omega)
+  have r0 := hr2 t
+  have r1 := hr2 (t + 1)
+  have r2 := hr2 (t + 2)
+  have m0 := Nat.mod_lt t hNpos
+  have m1 := Nat.mod_lt (t + 1) hNpos
+  rw [feas_iff h hh t]
+  split_ifs with hp
+  · rw [ucnt_unit_prime q hq2 h hh, hd1]
+    split_ifs at hp1 <;> constructor <;> intro hc <;> omega
+  · rw [ucnt_unit_prime q hq2 h hh, ucnt_unit_prime q hq2 h hh, hd0, hd2]
+    split_ifs at hp1 hp2 <;> constructor <;> intro hc <;> omega
+
+/-- **RR2 prime (⇐).** -/
+theorem run_of_mem (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) (hh : 0 < h) (T : ℕ)
+    (hT : T % (2 * h * q) ∈ Set.Icc (h + 1) (2 * h * q - h - 1)) :
+    Function.Bijective (RAt (Q := ZMod q) h T) := (run_iff q hq2 h hh T).2 hT
+
+/-- **RR2 prime (⇒).** -/
+theorem mem_of_run (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) (hh : 0 < h) (T : ℕ)
+    (hb : Function.Bijective (RAt (Q := ZMod q) h T)) :
+    T % (2 * h * q) ∈ Set.Icc (h + 1) (2 * h * q - h - 1) := (run_iff q hq2 h hh T).1 hb
+
+/-- **RR2, interval for prime `q`.** Within one period `[0, qL)` the feasible times form one
+interval. -/
+theorem run_interval_of_prime (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) (hh : 0 < h) :
+    ∃ a b : ℕ, ∀ T < 2 * h * q, Function.Bijective (RAt (Q := ZMod q) h T) ↔ a ≤ T ∧ T ≤ b :=
+  ⟨h + 1, 2 * h * q - h - 1, fun T hT => by rw [run_iff q hq2 h hh T, Nat.mod_eq_of_lt hT]⟩
+
+theorem ucnt_unit_coprime (q : ℕ) (h : ℕ) (hh : 0 < h) (n : ℕ) :
+    IsUnit (ucnt (Q := ZMod q) h n) ↔ Nat.Coprime (2 * mN h n) q := by
+  rw [counts_even h hh, ZMod.isUnit_iff_coprime]
+
+/-- **RR2, gap for composite `q`.** For every odd composite `q`, the feasible times in one period
+are not an interval: `T₁ < T₂ < T₃ < qL` with `T₁`, `T₃` feasible and `T₂` not (`T₁ = L/2 + 1`,
+`T₂ = pL − L/2 + 1` for the least prime factor `p`, `T₃ = qL − L/2 − 1`). -/
+theorem run_gap_of_composite (q : ℕ) (hq1 : 1 < q) (hodd : q % 2 = 1) (hnp : ¬ q.Prime) (h : ℕ)
+    (hh : 0 < h) :
+    ∃ T₁ T₂ T₃ : ℕ, T₁ < T₂ ∧ T₂ < T₃ ∧ T₃ < 2 * h * q ∧
+      Function.Bijective (RAt (Q := ZMod q) h T₁) ∧ ¬ Function.Bijective (RAt (Q := ZMod q) h T₂) ∧
+      Function.Bijective (RAt (Q := ZMod q) h T₃) := by
+  set p := q.minFac
+  have hpp : p.Prime := Nat.minFac_prime (by omega)
+  have hpq : p ∣ q := Nat.minFac_dvd q
+  have hplt : p < q := (Nat.not_prime_iff_minFac_lt (by omega)).1 hnp
+  have hp2 := hpp.two_le
+  have hpodd : p % 2 = 1 := by
+    by_contra hc
+    have : 2 ∣ q := dvd_trans (Nat.dvd_of_mod_eq_zero (by omega)) hpq
+    omega
+  have hq3 : p + 2 ≤ q := by omega
+  have hA : 2 * h ≤ h * p := by nlinarith
+  have hB : h * p + 2 * h ≤ h * q := by nlinarith
+  have hC : 3 * h ≤ h * q := by nlinarith
+  have hN : 2 * h * q = 2 * (h * q) := by ring
+  have c2 : Nat.Coprime 2 q := (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega)
+  refine ⟨(h - 1) + 2, (2 * (h * p) - h - 1) + 2, (2 * (h * q) - h - 3) + 2, by omega, by omega,
+    by omega, ?_, ?_, ?_⟩
+  · rw [feas_iff h hh, if_pos (by omega), ucnt_unit_coprime q h hh]
+    have : mN h (h - 1 + 1) = 1 := by
+      unfold mN
+      rw [if_pos (by omega), show h - 1 + 1 + h = 2 * h * 1 by omega, Nat.mul_div_cancel_left _ (by omega)]
+    rw [this, mul_one]; exact c2
+  · rw [feas_iff h hh, if_pos (by omega), ucnt_unit_coprime q h hh]
+    have : mN h (2 * (h * p) - h - 1 + 1) = p := by
+      unfold mN
+      rw [if_pos (by omega), show 2 * (h * p) - h - 1 + 1 + h = 2 * h * p by rw [mul_assoc]; omega,
+        Nat.mul_div_cancel_left _ (by omega)]
+    rw [this]
+    intro hc
+    have := Nat.eq_one_of_dvd_coprimes hc (dvd_mul_left p 2) hpq
+    omega
+  · rw [feas_iff h hh, if_pos (by omega), ucnt_unit_coprime q h hh]
+    have hq1' : (q - 1) * (2 * h) + 2 * h = 2 * (h * q) := by
+      obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by omega⟩
+      simp only [Nat.add_sub_cancel]; ring
+    have : mN h (2 * (h * q) - h - 3 + 1) = q - 1 := by
+      unfold mN
+      rw [if_pos (by omega)]
+      apply Nat.div_eq_of_lt_le
+      · omega
+      · rw [Nat.sub_add_cancel (by omega), show q * (2 * h) = 2 * (h * q) by ring]; omega
+    rw [this]
+    have cq : Nat.Coprime (q - 1) q := by
+      have := (Nat.coprime_add_self_right (m := q - 1) (n := 1)).2 (Nat.coprime_one_right _)
+      rwa [show 1 + (q - 1) = q by omega] at this
+    exact Nat.Coprime.mul c2 cq
+
+end RingPrime
+
 end RetRing
