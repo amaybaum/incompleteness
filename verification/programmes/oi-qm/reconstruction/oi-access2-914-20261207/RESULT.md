@@ -1,6 +1,6 @@
 # OI-ACCESS-2: result
 
-**Standing.** Execution of the unit plan `PLAN.md` in this directory, the text posted at #914 comment 7485121829. Branch `research/oi-access2-914-20261207`, from commit `c564df924d321c956e8006b7b76ee88201ec544e`, cut from OI-ACCESS's head `f79a5d400ea795491b5aa9a6eafa350b7b0db0dc`. Not merged. Model-written; the independent result review the plan requires has not been made. Nothing here is established (§A.46 items 1 and 7). No premise is adopted, and no manuscript, posit-ledger entry, registry, `OIBridge` module or record outside this directory is changed.
+**Standing.** Execution of the unit plan `PLAN.md` in this directory, the text posted at #914 comment 7485121829. Branch `research/oi-access2-914-20261207`, from commit `c564df924d321c956e8006b7b76ee88201ec544e`, cut from OI-ACCESS's head `f79a5d400ea795491b5aa9a6eafa350b7b0db0dc`. Not merged. Model-written; the independent non-author result review the plan requires has been made (verdict ACCEPT WITH FIXES: seven fixes, all wording or scope in this file, none changing a verdict or a label), and its fixes are applied here. Nothing here is established (§A.46 items 1 and 7). No premise is adopted, and no manuscript, posit-ledger entry, registry, `OIBridge` module or record outside this directory is changed.
 
 **Authorization.** Owner decision recorded verbatim at #914 comment 7485154990 (`amaybaum`, 2026-12-07T14:28:37Z, coordinating session):
 
@@ -25,13 +25,15 @@ The plan's own owner records are #914 comments 7484392683, 7484828933 (2026-12-0
 | T1a | proved: an ontic model whose preparations and responses satisfy every linear relation of its table (`PrepDesc`, `EffDesc`; for `T = D Eᵀ` these are rank D = rank T and rank E = rank T) gives a simplex embedding into the ontic carrier (`T1a`, with `factor`, `lin_of_desc`) | kernel | propext, Classical.choice, Quot.sound |
 | T1b | proved: neither condition is necessary on its own. (i) `T1b_i`: preparation-side descent fails and the table embeds; (ii) `T1b_ii`: the square bit, preparation-side descent fails and no embedding into any finite carrier exists (via `sq_ineq`) | kernel | same |
 | T1c | refuted | exhaustive finite computation (search) and kernel (`T1c_refuted`) | same |
-| T1d | proved: class U, every bijection, at the capacity of `A1_extend`: the record readout effects are point indicators, and every fragment with all point preparations and all point effects embeds (`T1d`, `points_descent`) | kernel | same |
+| T1d | proved in two parts: (a) class U, every bijection, at the capacity of `A1_extend`: the record readout effects are the point indicators of the system state, and the rest map is injective for every ready state; (b) every fragment with all point preparations and all point effects embeds (`T1d`, `points_descent`, `T1a`). That the class U form (b) fragment at that capacity contains every point preparation and every point effect is a paper step (the injective rest map decodes to x, so it is one bijection for every ready state and the record-conditioned preparation is a point); it is not kernel-checked | kernel for (a) and (b); paper for the identification | same |
 | T1e | no `nonclassical` label in the stated family with generated preparations; qualified below | exhaustive finite computation, exact arithmetic | none (no kernel statement) |
 | T1f | not pursued (optional; no general persistence theorem emerged within the line budget) | none | none |
 | T2 | proved, both directions of each equivalence separately | kernel | propext, Classical.choice, Quot.sound |
 | T3 | B2 fails (Farkas certificate, dimension 7); label `restricted-artifact` | exact computation | none |
 
 Every axiom line of `lean/OIAccess2.out` reads `[propext, Classical.choice, Quot.sound]` (24 lines); the build exit status is 0.
+
+**T1a under §A.31's productivity test:** CONFIRMING. T1a states, for a finite carrier, that an ontic model whose preparation and response maps factor linearly through the operational quotient is a simplex embedding, which is one direction of the known correspondence between simplex embeddability and noncontextual ontological models (Schmid et al. 2021); it yields no fact stronger than that restatement. Its role here is as the kernel basis of every `ontic` B2 certificate and of the class S rank argument.
 
 ### T1c
 
@@ -47,11 +49,11 @@ The family of plan §4 has 5319 instances (81 at |Λ| = 3, 5238 at |Λ| = 4), pr
 | S | 33 | 4 | 0 | 17 | 0 |
 | C | 52 | 0 | 32 | 8 | 0 |
 
-Every undecided instance is excluded from the nonclassical label: the 17 class S instances have a certified embedding (T1a's ranks; dimensions 11 to 1849, above the cap of 9), and the 8 class C instances (M = 4, k = 2, dimension 11) fail N2 (rank 11 against capped rank 16). The 32 `restricted-artifact` instances are exactly the class C instances with k < M within the cap: B2 fails with a Farkas certificate, and operational closure fails at the accessible size (the capped readouts reach every system cell, so the capped rank is rank D, above the accessible rank). Class C with k ≥ M is classical throughout. The effect-set size of every instance, the K-HIDDEN outcome, R3 and the extension data are in `comp/oi_access2.out`.
+Every undecided instance is excluded from the nonclassical label: the 17 class S instances meet T1a's rank hypotheses (rank D = rank E = rank T; dimensions 11 to 1849, above the cap of 9), so B2 holds by T1a; the ranks are counted on characters (section 3, item 4), an exact derivation stated in the script's docstring, cross-checked against explicit exact ranks of the native model for the 3 instances at q = 2 and not for the 14 at q = 3 and 5; and the 8 class C instances (M = 4, k = 2, dimension 11) fail N2 (rank 11 against capped rank 16). The 32 `restricted-artifact` instances are exactly the class C instances with k < M within the cap: B2 fails with a Farkas certificate, and operational closure fails at the accessible size (the capped readouts reach every system cell, so the capped rank is rank D, above the accessible rank). Class C with k ≥ M is classical throughout. The effect-set size of every instance, the K-HIDDEN outcome, R3 and the extension data are in `comp/oi_access2.out`.
 
-**T1 verdict**, as generated from the measurements: No admitted readiness law in the stated family, with generated preparations, yields a nonclassical accessible fragment; supplied preparations were not searched. The verdict is confined to the family and the caps, and to the class S representatives listed in the script; it asserts operational classicality or restriction only, nothing about quantum structure. No `quantum-like` label is issued. No native-descent diagnostic arises, since no instance is `nonclassical`.
+**T1 verdict**, as generated from the measurements (`comp/oi_access2.out`, verdicts block): "No admitted readiness law in the stated family, with generated preparations, yields a nonclassical accessible fragment; supplied preparations were not searched. Every undecided instance (dimension above the cap) is excluded from the nonclassical label by a certified embedding or a failing N2. The verdict is confined to the family and the caps; it asserts nothing about quantum structure." For class S it is further confined to the representatives listed in the script (plan §5). No `quantum-like` label is issued. No native-descent diagnostic arises, since no instance is `nonclassical`.
 
-**Support levels**, per law (plan §3.1): mathematical, well defined and consistent with the family; physical, symmetry only (base laws admitted by R1), with form (b) preparations produced by R2 (conditioning on an actual record outcome, propagated by the native family); empirical, none. R3 per law is printed per instance: for U, log2(|O|/|R|) bits; for S, (2c − dim W) log2 q bits; for C, k bits (count zero), k − log2 C(k, c) bits (count c), 0 (uniform).
+**Support levels**, per law (plan §3.1): mathematical, well defined and consistent with the family; physical, symmetry only (base laws admitted by R1), with form (b) preparations produced by R2 (conditioning on an actual record outcome, propagated by the native family); empirical, none. No law in the family has physical support beyond symmetry and R2, or any empirical support, so every T1e label carries the provisional status of plan §3.1 (`comp/oi_access2.out`: "Labels carry the provisional status of laws supported at the mathematical level only"). R3 per law is printed per instance: for U, log2(|O|/|R|) bits; for S, (2c − dim W) log2 q bits; for C, k bits (count zero), k − log2 C(k, c) bits (count c), 0 (uniform).
 
 ### T2
 
@@ -75,15 +77,15 @@ All 14 controls are green (`comp/oi_access2.out`, first block).
 
 - Reused from OI-ACCESS, unchanged code on the predecessor's functions: K-SPEK, K-BOX, K-SPECKER, K-CLASS, K-CAP, K-IMPORT-SEMANTIC (4088/4088 class S readout maps equal to words in the native step and the declared gate).
 - K-IMPORT-STATIC: 33 roots (14 new, 19 predecessor), walk through types and proof bodies with `Complex`, `InnerProductSpace`, `Matrix.unitaryGroup` and the `BornNat` namespace forbidden: zero hits at every root; countercontrol `Complex.I_mul_I`: 17 hits.
-- K-REBIT: every probability in {0, 1/4, 3/4, 1}; the three antipodal-pair mixtures equal, and the two trine mixtures equal; the fair mixture of the three measurements trivial; B2 fails (Farkas, dimension 3, 6 × 6 facets); A = 1 > 5/6; label `nonclassical`.
-- K-REBIT-NATIVE: table equal to K-REBIT's; rank D = 6, rank T = 3, native descent fails; label `nonclassical`.
+- K-REBIT: every probability in {0, 1/4, 3/4, 1}; the three antipodal-pair mixtures equal, and the two trine mixtures equal; the fair mixture of the three measurements trivial; B2 fails (Farkas, dimension 3, 6 × 6 facets); A = 1 > 5/6; label `nonclassical`. As the plan states, N2 and N3 are taken relative to the fragment's fixed effect set: its capped fragment and its extension are the fragment itself, so these two conditions hold by construction and the label checks the decision rule's path, not robustness.
+- K-REBIT-NATIVE: table equal to K-REBIT's; rank D = 6, rank T = 3, native descent fails; label `nonclassical`. B2 is the same facet linear program on the same table as K-REBIT; the control establishes that a native model with failing descent neither triggers the ontic certificate nor changes the label.
 - K-REBIT-STAB: B2 holds (explicit embedding, carrier 4); Z and X incompatible; label `noncontextual-incompatible`.
 - K-ARTIFACT: B2 fails at k = 1, holds at k = 2; label `restricted-artifact`.
 - K-HIDDEN: closed-form count 4; (i) the full set is accepted and reads `classical`; (ii) with the two-cell readout removed the checker rejects the label, while the battery alone returns B2 failing; (iii) the enumerator variant has count 3 and is rejected. For U and S the count is the one produced by closing the readiness set under the generated family, which the enumerator shares; for these classes the check guards dropping after the enumeration only.
 - K-HIDIM: three bits (dimension 8) hold by an explicit embedding (carrier 8); square bit ⊗ trit (dimension 9) fails (Farkas, 12 × 12 facets).
 - K-TABLES: the T2 predicates reproduce all twelve predecessor tables exactly (consistency, not support for T2).
 
-**BORN-NAT comparison.** K-REBIT is a shared control. At `4ddfe80f` BORN-NAT halted at its K-reach control and records no K-REBIT output, so no comparison is available.
+**BORN-NAT comparison.** K-REBIT is a shared control. No BORN-NAT K-REBIT output is used by this record, so no comparison is made.
 
 ## 3. Readings, deviations and discrepancies
 
@@ -97,7 +99,13 @@ All 14 controls are green (`comp/oi_access2.out`, first block).
 
 ## 4. Verification status and remediation (§A.46 item 4)
 
-Status: unverified. The kernel statements are checked by the build recorded in `lean/OIAccess2.out`; the computational labels are exact and reproduce from the recipe below. Missing: the independent non-author result review the plan requires. Accountable Issue: #914. What would resolve it: that review of this record at its pushed head; until then no verdict here is used as a premise.
+Status: independently reviewed (one non-author result review, ACCEPT WITH FIXES; fixes applied). The reviewer's full replay of `comp/oi_access2.py`, run as `python3 -E -s` (`-I` blocks the import of the sibling module `oi_access.py`), reproduced `comp/oi_access2.out` line for line, timing fields excepted; the reviewer also rebuilt the Lean module (exit 0, axiom and import lines identical to `lean/OIAccess2.out`) and checked the T1c counterexample independently in exact arithmetic. A model's review is evidence of review, not independent mathematical verification (§A.46 item 8). Remaining gaps: the class U identification step of T1d is paper-level, and the class S character-count ranks are cross-checked exactly only at q = 2. Accountable Issue: #914.
+
+**Next step: owner decisions.** Questions as they stand:
+- whether to integrate this record, which lands only with or after OI-ACCESS (section 5), each landing with its own owner decision;
+- whether any successor is wanted (for example the T1d identification in the kernel, or the class S ranks at q = 3 and 5 checked explicitly), noting that new research expansion is paused (#914 comment 7489301109).
+
+No premise is adopted and no manuscript change is proposed.
 
 ## 5. §A.42 item 8
 
