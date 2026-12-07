@@ -13,6 +13,8 @@ On top of `OIAccess`:
 * T1b (`T1b_i`, `T1b_ii`): the preparation-side condition is not necessary (two ontic states
   with equal responses); without it embeddability can fail (the square bit as class C, M = 2,
   k = 1), by a linear inequality valid for every simplex embedding (`sq_ineq`).
+* T1c (`T1c_refuted`): native preparation descent (every row relation of `T` holds among the
+  rows of `D`) alone does not give a simplex embedding: a four-state counterexample.
 * T1d (`points_descent`, `T1d`): a fragment containing every point preparation and every point
   effect meets both hypotheses of T1a; in class U at the capacity of `A1_extend` the record
   readout effects are the point indicators and the record-conditioned rest states are distinct
@@ -223,6 +225,71 @@ theorem T1d {O X C : Type*} [Fintype O] [DecidableEq O] [Fintype X] [DecidableEq
       rw [← h1, ← h2, hxy]
   · obtain ⟨hP, hM⟩ := points_descent D E hD hE'
     exact T1a D E h0 h1 hE hP hM
+
+/-! ### T1c: native preparation descent alone does not give embeddability -/
+
+/-- The counterexample found first by the exhaustive search of `comp/oi_access2.py`:
+`Λ = Fin 4`, preparations uniform on `{0,1}, {0,2}, {1,3}, {2,3}`, measurements
+`{0} | {1,2,3}`, `{0,1,2} | {3}`, `{0,1,3} | {2}`. -/
+noncomputable def cxD : Fin 4 → Fin 4 → ℝ :=
+  ![![1/2, 1/2, 0, 0], ![1/2, 0, 1/2, 0], ![0, 1/2, 0, 1/2], ![0, 0, 1/2, 1/2]]
+
+noncomputable def cxE : Fin 6 → Fin 4 → ℝ :=
+  ![![1, 0, 0, 0], ![0, 1, 1, 1], ![1, 1, 1, 0], ![0, 0, 0, 1], ![1, 1, 0, 1], ![0, 0, 1, 0]]
+
+/-- **T1c (refuted).** Native preparation descent holds for the counterexample, and its table has
+no simplex embedding into any finite carrier: every embedding satisfies
+`p(5|1) ≤ p(5|0) + 2 p(0|3) + 2 p(3|1)`, which the table violates (`1/2 ≤ 0`). -/
+theorem T1c_refuted : PrepDesc cxD (tab cxD cxE) ∧
+    ∀ (Λ : Type) [Fintype Λ], ¬ SimplexEmb (tab cxD cxE) Λ := by
+  constructor
+  · intro c hc
+    have q : ∀ e, ∑ s, c s * tab cxD cxE s e = 0 := fun e => by
+      simpa [Finset.sum_apply] using congrFun hc e
+    have q0 := q 0; have q3 := q 3; have q5 := q 5
+    simp only [tab, Fin.sum_univ_four, cxD, cxE, Matrix.cons_val] at q0 q3 q5
+    norm_num at q0 q3 q5
+    funext l
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, Fin.sum_univ_four]
+    fin_cases l <;> simp [cxD] <;> linarith
+  · intro Λ _ ⟨ι, κ, h0, h1, hk, hp⟩
+    have heq : tab cxD cxE 0 + tab cxD cxE 3 = tab cxD cxE 1 + tab cxD cxE 2 := by
+      funext e; fin_cases e <;> (simp [tab, Fin.sum_univ_four, cxD, cxE]; try norm_num)
+    have hc1 : colT (tab cxD cxE) 5 + colT (tab cxD cxE) 4 =
+        colT (tab cxD cxE) 0 + colT (tab cxD cxE) 1 := by
+      funext s; fin_cases s <;> simp [colT, tab, Fin.sum_univ_four, cxD, cxE]
+    have hc2 : (2 : ℝ) • (colT (tab cxD cxE) 0 + colT (tab cxD cxE) 3) =
+        colT (tab cxD cxE) 0 + colT (tab cxD cxE) 1 := by
+      funext s; fin_cases s <;> simp [colT, tab, Fin.sum_univ_four, cxD, cxE] <;> norm_num
+    set μ := fun s => ι (tab cxD cxE s)
+    set e := fun f => κ (colT (tab cxD cxE) f)
+    have hμ : ∀ l, μ 0 l + μ 3 l = μ 1 l + μ 2 l := fun l => by
+      simpa [μ, map_add] using congrFun (congrArg ι heq) l
+    have he : ∀ l, e 5 l ≤ 2 * (e 0 l + e 3 l) := fun l => by
+      have a1 := congrFun (congrArg κ hc1) l
+      have a2 := congrFun (congrArg κ hc2) l
+      simp only [map_add, map_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at a1 a2
+      have := (hk 4 l).1
+      simp only [e]; linarith
+    have key : ∀ l, e 5 l * μ 1 l ≤ e 5 l * μ 0 l + 2 * (e 0 l * μ 3 l) +
+        2 * (e 3 l * μ 1 l) := fun l => by
+      have ha := h0 0 l; have hb := h0 1 l; have hc := h0 2 l; have hd := h0 3 l
+      have he0 := (hk 0 l).1; have he3 := (hk 3 l).1; have he5 := (hk 5 l).1
+      have hm := hμ l; have hl := he l
+      simp only [μ, e] at *
+      rcases le_total (ι (tab cxD cxE 1) l) (ι (tab cxD cxE 0) l) with hab | hab
+      · nlinarith [mul_le_mul_of_nonneg_left hab he5, mul_nonneg he0 hd, mul_nonneg he3 hb]
+      · nlinarith [mul_le_mul_of_nonneg_right hl (sub_nonneg.2 hab), mul_nonneg he0 hc,
+          mul_nonneg he3 ha]
+    have hs := Finset.sum_le_sum fun l (_ : l ∈ (univ : Finset Λ)) => key l
+    simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hs
+    have p1 : ∑ l, e 5 l * μ 1 l = _ := hp 1 5
+    have p2 : ∑ l, e 5 l * μ 0 l = _ := hp 0 5
+    have p3 : ∑ l, e 0 l * μ 3 l = _ := hp 3 0
+    have p4 : ∑ l, e 3 l * μ 1 l = _ := hp 1 3
+    simp only [tab, Fin.sum_univ_four, cxD, cxE, Matrix.cons_val] at p1 p2 p3 p4
+    norm_num at p1 p2 p3 p4
+    linarith
 
 end Embedding
 
@@ -551,6 +618,7 @@ elab "#oiaccess2_import_check" : command => do
     ``OIAccess2.points_descent, ``OIAccess2.T1d, ``OIAccess2.C_joint_mp,
     ``OIAccess2.C_joint_mpr, ``OIAccess2.C_excl_mp, ``OIAccess2.C_excl_mpr,
     ``OIAccess2.C_excl_vacuous, ``OIAccess2.ring_closure, ``OIAccess2.star_closure,
+    ``OIAccess2.T1c_refuted,
     ``OIAccess.A0_refines_of_access, ``OIAccess.A0_access_of_refines,
     ``OIAccess.A1_joint_iff, ``OIAccess.A1_extend, ``OIAccess.A1_no_excl, ``OIAccess.A3_mp,
     ``OIAccess.A3_mpr, ``OIAccess.no_broadcast, ``OIAccess.A2_fwd, ``OIAccess.A2_excl_mpr,
@@ -583,6 +651,7 @@ elab "#oiaccess2_import_check" : command => do
 #print axioms OIAccess2.T1b_ii
 #print axioms OIAccess2.points_descent
 #print axioms OIAccess2.T1d
+#print axioms OIAccess2.T1c_refuted
 #print axioms OIAccess2.depOn_supp
 #print axioms OIAccess2.depOn_iff
 #print axioms OIAccess2.rec_iff
