@@ -165,7 +165,8 @@ def canonical_sets(geo, nmax):
 def boxes(X, YA, YB, free, geo, kA, kB, q):
     """For the kick pair (kA, kB) and every herald choice: yields (P, classes) with P a free
     non-wing site (or None: no free herald, a single class) and classes a list of
-    (multiplicity m_g, sorted unique response codes, their counts). A response code packs the eight
+    (multiplicity m_g, sorted unique response codes, their counts, the herald values v in the
+    class). A response code packs the eight
     readouts (yA(a, b), yB(a, b)) in base q^2, in the order a, b = 00, 01, 10, 11, A then B."""
     q2 = q * q
     cfg = [(0, 0), (0, kB), (kA, 0), (kA, kB)]
@@ -181,7 +182,7 @@ def boxes(X, YA, YB, free, geo, kA, kB, q):
     out = []
     if not herald_sites:
         u, cnt = np.unique(code, return_counts=True)
-        out.append((None, [(1, u, cnt)]))
+        out.append((None, [(1, u, cnt, [None])]))
     for j in herald_sites:
         v = X[:, j, 0] * q + X[:, j, 1]
         key = v * (q2 ** 8) + code
@@ -192,8 +193,9 @@ def boxes(X, YA, YB, free, geo, kA, kB, q):
             sel = vv == val
             sig = (cc[sel].tobytes(), cnt[sel].tobytes())
             if sig not in groups:
-                groups[sig] = [0, cc[sel], cnt[sel]]
+                groups[sig] = [0, cc[sel], cnt[sel], []]
             groups[sig][0] += 1
+            groups[sig][3].append(val)
         out.append((free[j], [tuple(g) for g in groups.values()]))
     return out
 
@@ -212,7 +214,7 @@ def ns_equations(classes, q):
     value, the marginal at remote setting 0 minus that at remote setting 1."""
     q2 = q * q
     rows = {}
-    for gi, (_, u, cnt) in enumerate(classes):
+    for gi, (_, u, cnt, _v) in enumerate(classes):
         Y = np.array([decode(int(c), q) for c in u], dtype=np.int64).reshape(-1, 8)
         for a in (0, 1):
             for y in range(q2):
@@ -235,7 +237,7 @@ def ns_equations(classes, q):
 def law_of_ray(ray, classes):
     """Integer weights over response codes: sum_g ray_g * (class g's code counts)."""
     law = {}
-    for r, (_, u, cnt) in zip(ray, classes):
+    for r, (_, u, cnt, _v) in zip(ray, classes):
         if r:
             for c, n in zip(u.tolist(), cnt.tolist()):
                 law[c] = law.get(c, 0) + r * n
