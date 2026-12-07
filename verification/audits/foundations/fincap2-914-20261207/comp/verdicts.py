@@ -107,9 +107,8 @@ def main():
         v["N1d"] = ("Necessary", "The uniform hidden prior is necessary for N1b within bijections "
                     "of V x H with finite H.")
     if clean([P + "g0", P + "g0_alph"]):
-        v["G0"] = ("Free", "Conditional mutual information of a finitely supported law, read on its "
-                   "support with value-set alphabets, does not read finiteness of the alphabets; "
-                   "on finite alphabets it equals the kernel's.")
+        v["G0"] = ("Undecided", "The statement on arbitrary types is not kernel-checked; g0 and "
+                   "g0_alph assume finite alphabets and a finite sample space.")
     if clean([P + "n3_V", P + "n3_H"]):
         v["N3-bounds"] = ("Free", "M <= log2|V| does not read finiteness of H or of the "
                           "histories, and M <= log2|H| does not read (xv), for any deterministic "
@@ -129,7 +128,7 @@ def main():
 
     interp = {"N1": "hidden-side (uniform prior, finite H, bijection)",
               "N1b": "hidden-side (uniform prior, finite H, bijection)",
-              "N1c": "observer-side ((xv))", "N1d": "prior-dependent",
+              "N1c": "observer-side ((xv) or FC1)", "N1d": "prior-dependent",
               "N3-bounds": "either capacity", "N3-sharp": "either capacity",
               "N3-necessary": "either capacity", "N5": "total-substratum", "N2": "none",
               "N4": "observer-side ((xv) or FC1)"}
