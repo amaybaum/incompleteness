@@ -725,4 +725,602 @@ theorem M1_not_relabelInvariant :
 
 end MM7
 
+section MM6General
+
+open OIBridge.SecondOrderCircuit (leap)
+
+variable {ι Q : Type} [Fintype ι] [DecidableEq ι] [AddCommGroup Q]
+
+/-- The update as an element of the endomorphism monoid. -/
+def leapEnd (F : (ι → Q) →+ (ι → Q)) : AddMonoid.End (ι → Q × Q) := leapHom F
+
+omit [Fintype ι] [DecidableEq ι] in
+theorem iter_eq_hom (F : (ι → Q) →+ (ι → Q)) (t : ℕ) :
+    (leap ⇑F)^[t] = ⇑(leapEnd F ^ t) := by
+  rw [AddMonoid.End.coe_pow]; rfl
+
+/-- The region projection of a finite set of sites. -/
+def regionOf (R : Finset ι) : (ι → Q × Q) → (R → Q × Q) := fun x j => x j
+
+/-- **MM6, support characterization.** For any additive second-order update `leap F` on a finite
+site set, with every state free, a region `R` holds the initial pair of site `i` at time `t` iff
+every single-site impulse outside `R` leaves site `i`'s pair at `0` after `t` steps. -/
+theorem region_holds_iff (F : (ι → Q) →+ (ι → Q)) (R : Finset ι) (i : ι) (t : ℕ) :
+    HoldsRecord (leap ⇑F) (regionOf R) Set.univ t (fun x => x i) ↔
+      ∀ m ∉ R, ∀ v : Q × Q, (leap ⇑F)^[t] (Pi.single m v) i = 0 := by
+  rw [holdsRecord_iff_pairs]
+  have h0 : (leap ⇑F)^[t] (0 : ι → Q × Q) = 0 := by rw [iter_eq_hom, map_zero]
+  constructor
+  · intro h m hm u
+    set x : ι → Q × Q := fun k => ((leap ⇑F)^[t] (Pi.single m u) k).swap
+    have hx : (leap ⇑F)^[t] x = fun k => Prod.swap ((Pi.single m u : ι → Q × Q) k) :=
+      ObsFound.iterate_leap_swap (⇑F) t (Pi.single m u)
+    have := h x trivial 0 trivial (by
+      funext j
+      simp only [regionOf, hx, h0, Pi.zero_apply]
+      rw [Pi.single_eq_of_ne (fun hj => hm (by rw [← hj]; exact j.2))]; rfl)
+    have hs : ((leap ⇑F)^[t] (Pi.single m u) i).swap = 0 := this
+    rw [← Prod.swap_swap ((leap ⇑F)^[t] (Pi.single m u) i), hs]; rfl
+  · intro h x _ y _ hxy
+    set z := x - y
+    have hz : (fun k => ((leap ⇑F)^[t] (fun m => ((leap ⇑F)^[t] z m).swap) k).swap) = z := by
+      rw [ObsFound.iterate_leap_swap]; funext k; exact Prod.swap_swap _
+    have he : ∀ m ∈ R, (leap ⇑F)^[t] z m = 0 := by
+      intro m hm
+      have := congrFun hxy ⟨m, hm⟩
+      simp only [regionOf] at this
+      rw [show z = x - y from rfl, iter_eq_hom, map_sub, Pi.sub_apply, ← iter_eq_hom, this,
+        sub_self]
+    set e : ι → Q × Q := fun m => ((leap ⇑F)^[t] z m).swap
+    have hdec : e = ∑ m, Pi.single m (e m) := (Finset.univ_sum_single e).symm
+    have hzero : (leap ⇑F)^[t] e i = 0 := by
+      rw [hdec, iter_eq_hom, map_sum, Finset.sum_apply]
+      refine Finset.sum_eq_zero fun m _ => ?_
+      rw [← iter_eq_hom]
+      by_cases hm : m ∈ R
+      · have : e m = 0 := by simp only [e, he m hm]; rfl
+        rw [this, Pi.single_zero, h0]; rfl
+      · exact h m hm (e m)
+    have : z i = 0 := by
+      rw [← hz]; simp only; rw [hzero]; rfl
+    have := congrArg (· + y i) this
+    simpa [z] using this
+
+/-- The support of the propagator to site `i` at time `t`. -/
+def supp [Fintype Q] [DecidableEq Q] (F : (ι → Q) →+ (ι → Q)) (t : ℕ) (i : ι) : Finset ι :=
+  Finset.univ.filter fun m => ∃ v : Q × Q, (leap ⇑F)^[t] (Pi.single m v) i ≠ 0
+
+/-- **MM6, least region (sharp classification).** A region holds the initial pair of `i` at `t`
+iff it contains the support; so the support is the unique least region, and the least region size
+is its cardinality. -/
+theorem least_region [Fintype Q] [DecidableEq Q] (F : (ι → Q) →+ (ι → Q)) (t : ℕ) (i : ι) :
+    (∀ R : Finset ι, HoldsRecord (leap ⇑F) (regionOf R) Set.univ t (fun x => x i) ↔
+      supp F t i ⊆ R) ∧
+      HoldsRecord (leap ⇑F) (regionOf (supp F t i)) Set.univ t (fun x => x i) ∧
+      ∀ R : Finset ι, HoldsRecord (leap ⇑F) (regionOf R) Set.univ t (fun x => x i) →
+        (supp F t i).card ≤ R.card := by
+  have key : ∀ R : Finset ι, HoldsRecord (leap ⇑F) (regionOf R) Set.univ t (fun x => x i) ↔
+      supp F t i ⊆ R := by
+    intro R
+    rw [region_holds_iff]
+    constructor
+    · intro h m hm
+      by_contra hR
+      obtain ⟨v, hv⟩ := (Finset.mem_filter.1 hm).2
+      exact hv (h m hR v)
+    · intro h m hm v
+      by_contra hv
+      exact hm (h (Finset.mem_filter.2 ⟨Finset.mem_univ _, v, hv⟩))
+  exact ⟨key, (key _).2 subset_rfl, fun R hR => Finset.card_le_card ((key R).1 hR)⟩
+
+end MM6General
+
+
+section MM6Ring
+
+open OIBridge.SecondOrderCircuit (leap curOf prevOf)
+open Polynomial (aeval)
+open Polynomial.Chebyshev (S)
+
+variable {L q : ℕ} [NeZero L]
+
+/-- The number of `k < N` with `N - 1 - 2k ≡ d (mod L)`: the entry of `U_{N-1}(s + s⁻¹)` at
+displacement `d`. -/
+def cnt (L N : ℕ) (d : ZMod L) : ℕ :=
+  ((Finset.range N).filter fun k : ℕ => ((((N : ℤ) - 1 - 2 * (k : ℤ)) : ℤ) : ZMod L) = d).card
+
+omit [NeZero L] in
+theorem entry_cnt (N : ℕ) (m j : Fin 1 → ZMod L) (a : ZMod q) :
+    aeval (ringG L q) (S ℤ ((N : ℤ) - 1)) (Pi.single m a) j = (cnt L N (m 0 - j 0) : ZMod q) * a := by
+  rcases N with _ | n
+  · simp [cnt, Polynomial.Chebyshev.S_neg_one]
+  · have e : ((n + 1 : ℕ) : ℤ) - 1 = (n : ℤ) := by push_cast; ring
+    rw [e, ring_cheb_entry]
+    have hc : ∀ k : ℕ, ((j + fun _ => (((n : ℤ) - 2 * (k : ℤ) : ℤ) : ZMod L)) = m) ↔
+        ((((n + 1 : ℕ) : ℤ) - 1 - 2 * (k : ℤ) : ℤ) : ZMod L) = m 0 - j 0 := by
+      intro k
+      rw [e]
+      constructor
+      · intro h
+        have := congrFun h 0
+        simp only [Pi.add_apply] at this
+        rw [← this]; ring
+      · intro h
+        funext z
+        fin_cases z
+        simp only [Pi.add_apply, Fin.zero_eta, Fin.isValue]
+        rw [h]; ring
+    simp_rw [hc]
+    rw [cnt, Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul]
+
+theorem ring_coe (L q : ℕ) : ⇑(waveHom 1 L q 1) = ⇑(ringG L q) := waveHom_one_eq L q
+
+omit [NeZero L] in
+/-- The block of the propagator from site `m` to site `j` after `t ≥ 1` steps vanishes iff the
+three entries `U_t`, `U_{t-1}`, `U_{t-2}` at the displacement vanish. -/
+theorem block_zero_iff (t : ℕ) (ht : 1 ≤ t) (m j : Fin 1 → ZMod L) :
+    (∀ v : ZMod q × ZMod q, (ringφ L q)^[t] (Pi.single m v) j = 0) ↔
+      ((cnt L (t + 1) (m 0 - j 0) : ZMod q) = 0 ∧ (cnt L t (m 0 - j 0) : ZMod q) = 0 ∧
+        (cnt L (t - 1) (m 0 - j 0) : ZMod q) = 0) := by
+  have key : ∀ v : ZMod q × ZMod q, (ringφ L q)^[t] (Pi.single m v) j =
+      ((cnt L t (m 0 - j 0) : ZMod q) * v.2 - (cnt L (t - 1) (m 0 - j 0) : ZMod q) * v.1,
+        (cnt L (t + 1) (m 0 - j 0) : ZMod q) * v.2 - (cnt L t (m 0 - j 0) : ZMod q) * v.1) := by
+    intro v
+    simp only [ringφ]
+    rw [ring_coe, leap_cheb, curOf_single, prevOf_single]
+    have e1 : ((t : ℕ) : ℤ) - 2 = (((t - 1 : ℕ) : ℕ) : ℤ) - 1 := by push_cast [Nat.cast_sub ht]; ring
+    have e2 : ((t : ℕ) : ℤ) = (((t + 1 : ℕ) : ℕ) : ℤ) - 1 := by push_cast; ring
+    rw [e1]; simp only [entry_cnt]; rw [e2]; simp only [entry_cnt]
+  simp only [key]
+  constructor
+  · intro h
+    have h1 := h (0, 1)
+    have h2 := h (1, 0)
+    simp only [mul_one, mul_zero, sub_zero, zero_sub, Prod.mk_eq_zero, neg_eq_zero] at h1 h2
+    exact ⟨h1.2, h1.1, h2.1⟩
+  · rintro ⟨h1, h2, h3⟩ v
+    rw [h1, h2, h3]; simp
+
+omit [NeZero L] in
+theorem mem_cnt (N : ℕ) (z : ℤ) (k : ℕ) :
+    k ∈ (Finset.range N).filter (fun k : ℕ => ((((N : ℤ) - 1 - 2 * (k : ℤ)) : ℤ) : ZMod L) = (z : ZMod L)) ↔
+      k < N ∧ (L : ℤ) ∣ z - ((N : ℤ) - 1 - 2 * (k : ℤ)) := by
+  rw [Finset.mem_filter, Finset.mem_range, ZMod.intCast_eq_intCast_iff_dvd_sub]
+
+omit [NeZero L] in
+/-- No wrap-around: for `N ≤ L/2` and `|z| ≤ N - 1` of the parity of `N - 1`, exactly one `k`
+contributes. -/
+theorem cnt_eq_one (H N : ℕ) (hLH : L = H + H) (hNH : N ≤ H) (z : ℤ)
+    (hz : |z| ≤ (N : ℤ) - 1) (hpar : Even ((N : ℤ) - 1 - z)) : cnt L N (z : ZMod L) = 1 := by
+  obtain ⟨y, hy⟩ := hpar
+  rw [abs_le] at hz
+  have hy0 : 0 ≤ y := by omega
+  rw [cnt, Finset.card_eq_one]
+  refine ⟨y.toNat, Finset.ext fun k => ?_⟩
+  rw [mem_cnt, Finset.mem_singleton]
+  constructor
+  · rintro ⟨hk, hd⟩
+    have hX : z - ((N : ℤ) - 1 - 2 * (k : ℤ)) = 0 := by
+      refine Int.eq_zero_of_abs_lt_dvd hd ?_
+      rw [abs_lt]; constructor <;> push_cast [hLH] <;> omega
+    omega
+  · rintro rfl
+    refine ⟨by omega, ⟨0, by rw [Int.toNat_of_nonneg hy0]; omega⟩⟩
+
+omit [NeZero L] in
+theorem cnt_ne_zero (N : ℕ) (d : ZMod L) (h : cnt L N d ≠ 0) :
+    ∃ k : ℕ, k < N ∧ d = ((((N : ℤ) - 1 - 2 * (k : ℤ)) : ℤ) : ZMod L) := by
+  obtain ⟨k, hk⟩ := Finset.card_ne_zero.1 h
+  rw [Finset.mem_filter, Finset.mem_range] at hk
+  exact ⟨k, hk.1, hk.2.symm⟩
+
+/-- The light-cone set `{z mod L : |z| ≤ τ}`. -/
+noncomputable def cone (L τ : ℕ) : Finset (ZMod L) := (Finset.Icc (-(τ : ℤ)) τ).image fun z : ℤ => (z : ZMod L)
+
+/-- A nonzero block at `τ` from displacement `d`. -/
+def blockNZ (L q t : ℕ) (d : ZMod L) : Prop :=
+  (cnt L (t + 1) d : ZMod q) ≠ 0 ∨ (cnt L t d : ZMod q) ≠ 0 ∨ (cnt L (t - 1) d : ZMod q) ≠ 0
+
+omit [NeZero L] in
+/-- **Regime 1.** For `1 ≤ τ < L/2` the nonzero blocks are exactly the light cone. -/
+theorem blockNZ_cone (H τ : ℕ) (hLH : L = H + H) (hq1 : 1 < q) (hτ1 : 1 ≤ τ) (hτH : τ + 1 ≤ H)
+    (d : ZMod L) : blockNZ L q τ d ↔ d ∈ cone L τ := by
+  have : Fact (1 < q) := ⟨hq1⟩
+  constructor
+  · intro h
+    have hex : ∃ N, N ≤ τ + 1 ∧ cnt L N d ≠ 0 := by
+      rcases h with h | h | h
+      · exact ⟨τ + 1, le_rfl, fun h' => h (by rw [h']; simp)⟩
+      · exact ⟨τ, by omega, fun h' => h (by rw [h']; simp)⟩
+      · exact ⟨τ - 1, by omega, fun h' => h (by rw [h']; simp)⟩
+    obtain ⟨N, hN, hc⟩ := hex
+    obtain ⟨k, hk, rfl⟩ := cnt_ne_zero N d hc
+    exact Finset.mem_image.2 ⟨_, Finset.mem_Icc.2 ⟨by omega, by omega⟩, rfl⟩
+  · intro h
+    obtain ⟨z, hz, rfl⟩ := Finset.mem_image.1 h
+    rw [Finset.mem_Icc] at hz
+    by_cases hp : Even ((τ : ℤ) - z)
+    · left
+      rw [cnt_eq_one H (τ + 1) hLH hτH z (by rw [abs_le]; push_cast; omega)
+        (by push_cast; simpa using hp)]
+      simp
+    · right; left
+      have hp' : Even (((τ : ℕ) : ℤ) - 1 - z) := by
+        rw [Int.not_even_iff_odd] at hp
+        obtain ⟨r, hr⟩ := hp
+        exact ⟨r, by omega⟩
+      have hz' : |z| ≤ (τ : ℤ) - 1 := by
+        rw [abs_le]
+        rw [Int.not_even_iff_odd] at hp
+        obtain ⟨r, hr⟩ := hp
+        constructor <;> omega
+      rw [cnt_eq_one H τ hLH (by omega) z hz' hp']
+      simp
+
+omit [NeZero L] in
+theorem card_cone (τ : ℕ) (hτ : 2 * τ < L) : (cone L τ).card = 2 * τ + 1 := by
+  rw [cone, Finset.card_image_of_injOn, Int.card_Icc]
+  · omega
+  · intro a ha b hb hab
+    simp only [Finset.coe_Icc, Set.mem_Icc] at ha hb
+    have hd := (ZMod.intCast_eq_intCast_iff_dvd_sub a b L).1 hab
+    have := Int.eq_zero_of_abs_lt_dvd hd (by rw [abs_lt]; constructor <;> omega)
+    omega
+
+/-- **Middle regime, one entry.** For `L/2 ≤ N` and `N + L/2 ≤ qL/2`, and `d` of the parity of
+`N - 1`, the entry count lies in `[1, q - 1]`, so it is nonzero mod `q`. -/
+theorem cnt_mid (H N : ℕ) (hLH : L = H + H) (hHN : H ≤ N) (hNq : N + H ≤ q * H) (d : ZMod L)
+    (hpar : Even ((N : ℤ) - 1 - (d.val : ℤ))) : (cnt L N d : ZMod q) ≠ 0 := by
+  have hH : 0 < H := by have := NeZero.ne L; omega
+  have hd : d = (((d.val : ℤ)) : ZMod L) := by simp
+  set z : ℤ := (d.val : ℤ)
+  obtain ⟨y, hy⟩ := hpar
+  have hlow : 1 ≤ cnt L N d := by
+    rw [hd, cnt, Nat.one_le_iff_ne_zero, Finset.card_ne_zero]
+    have h0 : 0 ≤ y % (H : ℤ) := Int.emod_nonneg _ (by omega)
+    have h1 : y % (H : ℤ) < H := Int.emod_lt_of_pos _ (by omega)
+    refine ⟨(y % (H : ℤ)).toNat, (mem_cnt N z _).2 ⟨by omega, ⟨-(y / (H : ℤ)), ?_⟩⟩⟩
+    rw [Int.toNat_of_nonneg h0, Int.emod_def]
+    push_cast [hLH]
+    linarith
+  have hup : cnt L N d ≤ (N - 1) / H + 1 := by
+    rw [cnt, ← Finset.card_range ((N - 1) / H + 1)]
+    refine Finset.card_le_card_of_injOn (fun k => k / H) (fun k hk => ?_) (fun k hk k' hk' hkk => ?_)
+    · rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_range] at hk
+      rw [Finset.mem_coe, Finset.mem_range, Nat.lt_succ_iff]
+      exact Nat.div_le_div_right (by omega)
+    · rw [Finset.mem_coe, hd, mem_cnt] at hk hk'
+      have hdiv : (L : ℤ) ∣ 2 * ((k : ℤ) - k') := by
+        have := dvd_sub hk.2 hk'.2
+        rw [show z - ((N : ℤ) - 1 - 2 * (k : ℤ)) - (z - ((N : ℤ) - 1 - 2 * (k' : ℤ))) =
+          2 * ((k : ℤ) - k') by ring] at this
+        exact this
+      have hdivH : (H : ℤ) ∣ (k : ℤ) - k' := by
+        rw [hLH, Nat.cast_add, ← two_mul] at hdiv
+        exact (mul_dvd_mul_iff_left (by norm_num : (2 : ℤ) ≠ 0)).1 hdiv
+      have hk1 := Nat.div_add_mod k H
+      have hk2 := Nat.div_add_mod k' H
+      have hr1 := Nat.mod_lt k hH
+      have hr2 := Nat.mod_lt k' hH
+      simp only at hkk
+      have habs : |(k : ℤ) - k'| < H := by
+        rw [abs_lt]
+        have e1 : (k : ℤ) = H * (k / H : ℕ) + (k % H : ℕ) := by exact_mod_cast hk1.symm
+        have e2 : (k' : ℤ) = H * (k' / H : ℕ) + (k' % H : ℕ) := by exact_mod_cast hk2.symm
+        rw [hkk] at e1
+        have r1 : ((k % H : ℕ) : ℤ) < H := by exact_mod_cast hr1
+        have r2 : ((k' % H : ℕ) : ℤ) < H := by exact_mod_cast hr2
+        have r3 : (0 : ℤ) ≤ ((k % H : ℕ) : ℤ) := by positivity
+        have r4 : (0 : ℤ) ≤ ((k' % H : ℕ) : ℤ) := by positivity
+        constructor <;> linarith
+      have := Int.eq_zero_of_abs_lt_dvd hdivH habs
+      omega
+  have hqH : (N - 1) / H + 1 < q := by
+    have : (N - 1) / H < q - 1 := by
+      rw [Nat.div_lt_iff_lt_mul hH, Nat.sub_one_mul]
+      omega
+    omega
+  intro h0
+  rw [ZMod.natCast_eq_zero_iff] at h0
+  have := Nat.le_of_dvd (by omega) h0
+  omega
+
+instance (L q t : ℕ) : DecidablePred (blockNZ L q t) := fun d => by
+  unfold blockNZ; infer_instance
+
+omit [NeZero L] in
+theorem card_translate (A B : Finset (Fin 1 → ZMod L)) (c : Fin 1 → ZMod L)
+    (h : ∀ m, m ∈ A ↔ m - c ∈ B) : A.card = B.card :=
+  Finset.card_nbij' (fun m => m - c) (fun m => m + c) (fun m hm => (h m).1 hm)
+    (fun m hm => (h _).2 (by simpa using hm)) (fun m _ => by simp) (fun m _ => by simp)
+
+theorem card_filter_disp (P : ZMod L → Prop) [DecidablePred P] (c : ZMod L) :
+    (Finset.univ.filter fun m : Fin 1 → ZMod L => P (m 0 - c)).card =
+      (Finset.univ.filter P).card :=
+  Finset.card_nbij' (fun m => m 0 - c) (fun d => fun _ => d + c)
+    (fun m hm => by simpa using hm) (fun d hd => by simpa using hd)
+    (fun m _ => by funext z; fin_cases z; simp) (fun d _ => by simp)
+
+/-- The support of the ring propagator after `t ≥ 1` steps is the set of sites whose displacement
+gives a nonzero block. -/
+theorem supp_char [NeZero q] (t : ℕ) (ht : 1 ≤ t) (j : Fin 1 → ZMod L) :
+    supp (waveHom 1 L q 1) t j = Finset.univ.filter fun m => blockNZ L q t (m 0 - j 0) := by
+  ext m
+  simp only [supp, Finset.mem_filter, Finset.mem_univ, true_and]
+  have := block_zero_iff (q := q) t ht m j
+  simp only [ringφ] at this
+  unfold blockNZ
+  constructor
+  · rintro ⟨v, hv⟩
+    by_contra hc
+    push Not at hc
+    exact hv (this.2 hc v)
+  · intro h
+    by_contra hc
+    push Not at hc
+    have := this.1 hc
+    tauto
+
+theorem card_univ_sites : (Finset.univ : Finset (Fin 1 → ZMod L)).card = L := by
+  simp [Finset.card_univ, ZMod.card]
+
+/-- The half-turn read backwards: `τ` steps forward equal `τ'` steps backward followed by the
+half-ring translation, when `τ + τ' = qL/2`. -/
+theorem half_turn_back (hL : Even L) (hq : Odd q) (τ τ' : ℕ) (h : τ + τ' = q * L / 2)
+    (z : (Fin 1 → ZMod L) → ZMod q × ZMod q) (j : Fin 1 → ZMod L) :
+    (ringφ L q)^[τ] z j = ((ringφ L q)^[τ'] (fun k => (z k).swap) (j + half L)).swap := by
+  set y : (Fin 1 → ZMod L) → ZMod q × ZMod q :=
+    fun k => ((ringφ L q)^[τ'] (fun k => (z k).swap) k).swap
+  have hy : (ringφ L q)^[τ'] y = z := by
+    have := ObsFound.iterate_leap_swap (⇑(waveHom 1 L q 1)) τ' (fun k => (z k).swap)
+    rw [this]; funext k; exact Prod.swap_swap _
+  have := ring_half_turn L q hL hq y j
+  rw [← h, Function.iterate_add_apply] at this
+  change (ringφ L q)^[τ] ((ringφ L q)^[τ'] y) j = _ at this
+  rw [hy] at this
+  rw [this]; rfl
+
+omit [NeZero L] in
+theorem swap_single (m : Fin 1 → ZMod L) (v : ZMod q × ZMod q) :
+    (fun k => ((Pi.single m v : (Fin 1 → ZMod L) → ZMod q × ZMod q) k).swap) = Pi.single m v.swap := by
+  funext k; by_cases hk : k = m
+  · subst hk; simp
+  · simp [Pi.single_eq_of_ne hk]
+
+theorem supp_back [NeZero q] (hL : Even L) (hq : Odd q) (τ τ' : ℕ) (h : τ + τ' = q * L / 2)
+    (j : Fin 1 → ZMod L) : supp (waveHom 1 L q 1) τ j = supp (waveHom 1 L q 1) τ' (j + half L) := by
+  ext m
+  simp only [supp, Finset.mem_filter, Finset.mem_univ, true_and]
+  have key : ∀ v : ZMod q × ZMod q, (ringφ L q)^[τ] (Pi.single m v) j =
+      ((ringφ L q)^[τ'] (Pi.single m v.swap) (j + half L)).swap := by
+    intro v; rw [half_turn_back hL hq τ τ' h, swap_single]
+  simp only [ringφ] at key
+  constructor
+  · rintro ⟨v, hv⟩
+    refine ⟨v.swap, fun h0 => hv ?_⟩
+    rw [key, h0]; rfl
+  · rintro ⟨v, hv⟩
+    refine ⟨v.swap, fun h0 => hv ?_⟩
+    rw [key, Prod.swap_swap] at h0
+    rw [← Prod.swap_swap ((leap ⇑(waveHom 1 L q 1))^[τ'] (Pi.single m v) (j + half L)), h0]; rfl
+
+/-- The shift by `a` half-turns. -/
+def shiftBy (L a : ℕ) : Fin 1 → ZMod L := fun _ => ((a * (L / 2) : ℕ) : ZMod L)
+
+theorem iter_half_turns (hL : Even L) (hq : Odd q) (a : ℕ)
+    (z : (Fin 1 → ZMod L) → ZMod q × ZMod q) :
+    (ringφ L q)^[q * L / 2 * a] z = fun i => z (i + shiftBy L a) := by
+  induction a generalizing z with
+  | zero =>
+    have h0 : shiftBy L 0 = 0 := by funext k; simp [shiftBy]
+    funext i; rw [h0, add_zero]; rfl
+  | succ a ih =>
+    rw [Nat.mul_succ, Function.iterate_add_apply, ih]
+    funext i
+    rw [ring_half_turn L q hL hq z]
+    congr 1
+    funext k
+    simp only [shiftBy, Pi.add_apply]
+    push_cast; ring
+
+theorem supp_period [NeZero q] (hL : Even L) (hq : Odd q) (t : ℕ) (j : Fin 1 → ZMod L) :
+    (supp (waveHom 1 L q 1) t j).card =
+      (supp (waveHom 1 L q 1) (t % (q * L / 2)) j).card := by
+  set P := q * L / 2
+  refine card_translate _ _ (shiftBy L (t / P)) fun m => ?_
+  simp only [supp, Finset.mem_filter, Finset.mem_univ, true_and]
+  have e : t = t % P + P * (t / P) := (Nat.mod_add_div t P).symm
+  have key : ∀ v : ZMod q × ZMod q, (ringφ L q)^[t] (Pi.single m v) j =
+      (ringφ L q)^[t % P] (Pi.single (m - shiftBy L (t / P)) v) j := by
+    intro v
+    have hs : (fun i => (Pi.single m v : (Fin 1 → ZMod L) → ZMod q × ZMod q) (i + shiftBy L (t / P))) =
+        Pi.single (m - shiftBy L (t / P)) v := by
+      funext i
+      by_cases hi : i = m - shiftBy L (t / P)
+      · subst hi; simp
+      · rw [Pi.single_eq_of_ne hi, Pi.single_eq_of_ne (fun h => hi (by rw [← h]; simp))]
+    conv_lhs => rw [e, Function.iterate_add_apply, iter_half_turns hL hq, hs]
+  simp only [ringφ] at key
+  simp only [key]
+
+theorem supp_zero [NeZero q] (hq1 : 1 < q) (j : Fin 1 → ZMod L) :
+    supp (waveHom 1 L q 1) 0 j = {j} := by
+  have : Fact (1 < q) := ⟨hq1⟩
+  ext m
+  simp only [supp, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+  simp only [Function.iterate_zero, id_eq]
+  constructor
+  · rintro ⟨v, hv⟩
+    by_contra hm
+    exact hv (by rw [Pi.single_eq_of_ne (Ne.symm hm)])
+  · rintro rfl
+    exact ⟨(1, 0), by simp⟩
+
+/-- **MM6 (ring holder size).** On `leap (waveHom 1 L q 1)` with `L` even, `q` odd and `q > 1`,
+every state free, the least region holding a site's initial pair at time `t` has size
+`min(2τ + 1, 2(qL/2 - τ) + 1, L)` with `τ = t mod qL/2`; it is the support of the propagator
+(`least_region`): the light-cone interval of radius `τ` about the site, all sites, or the interval
+of radius `qL/2 - τ` about the antipodal site. -/
+theorem MM6_ring [NeZero q] (hL : Even L) (hq : Odd q) (hq1 : 1 < q) (t : ℕ)
+    (j : Fin 1 → ZMod L) :
+    (supp (waveHom 1 L q 1) t j).card =
+      min (min (2 * (t % (q * L / 2)) + 1) (2 * (q * L / 2 - t % (q * L / 2)) + 1)) L := by
+  obtain ⟨H, hLH⟩ := id hL
+  have hH : 0 < H := by have := NeZero.ne L; omega
+  have hP : q * L / 2 = q * H := by
+    rw [hLH, show q * (H + H) = 2 * (q * H) by ring, Nat.mul_div_cancel_left _ two_pos]
+  have hq3 : 3 ≤ q := by obtain ⟨r, hr⟩ := hq; omega
+  have hP3 : 3 * H ≤ q * H := Nat.mul_le_mul_right H hq3
+  rw [supp_period hL hq, hP]
+  have hτP : t % (q * H) < q * H := Nat.mod_lt _ (by omega)
+  set τ := t % (q * H)
+  rcases Nat.eq_zero_or_pos τ with h0 | h0
+  · rw [h0, supp_zero hq1, Finset.card_singleton]; omega
+  by_cases h1 : τ + 1 ≤ H
+  · rw [supp_char τ h0, card_filter_disp,
+      show (Finset.univ.filter (blockNZ L q τ)) = cone L τ from
+        Finset.ext fun d => by rw [Finset.mem_filter]; simp [blockNZ_cone H τ hLH hq1 h0 h1 d],
+      card_cone τ (by omega)]
+    omega
+  by_cases h2 : τ + H ≤ q * H
+  · have hall : supp (waveHom 1 L q 1) τ j = Finset.univ := by
+      rw [supp_char τ h0]
+      refine Finset.filter_true_of_mem fun m _ => ?_
+      set d := m 0 - j 0
+      by_cases hp : Even ((τ : ℤ) - (d.val : ℤ))
+      · by_cases h3 : τ + 1 + H ≤ q * H
+        · exact Or.inl (cnt_mid H (τ + 1) hLH (by omega) h3 d (by push_cast; simpa using hp))
+        · right; right
+          refine cnt_mid H (τ - 1) hLH (by omega) (by omega) d ?_
+          obtain ⟨r, hr⟩ := hp
+          exact ⟨r - 1, by push_cast [Nat.cast_sub (by omega : 1 ≤ τ)]; omega⟩
+      · right; left
+        refine cnt_mid H τ hLH (by omega) h2 d ?_
+        rw [Int.not_even_iff_odd] at hp
+        obtain ⟨r, hr⟩ := hp
+        exact ⟨r, by omega⟩
+    rw [hall, card_univ_sites]
+    omega
+  · set τ' := q * H - τ
+    rw [supp_back hL hq τ τ' (by rw [hP]; omega), supp_char τ' (by omega), card_filter_disp,
+      show (Finset.univ.filter (blockNZ L q τ')) = cone L τ' from
+        Finset.ext fun d => by
+          rw [Finset.mem_filter]; simp [blockNZ_cone H τ' hLH hq1 (by omega) (by omega) d],
+      card_cone τ' (by omega)]
+    omega
+
+/-- **MM6 with `least_region`.** The least size of a region holding site `j`'s initial pair at `t`
+is `min(2τ + 1, 2(qL/2 - τ) + 1, L)`, `τ = t mod qL/2`: some region of that size holds it, and
+every region holding it is at least that large. -/
+theorem MM6_least [NeZero q] (hL : Even L) (hq : Odd q) (hq1 : 1 < q) (t : ℕ)
+    (j : Fin 1 → ZMod L) :
+    (∃ R : Finset (Fin 1 → ZMod L),
+        R.card = min (min (2 * (t % (q * L / 2)) + 1) (2 * (q * L / 2 - t % (q * L / 2)) + 1)) L ∧
+          HoldsRecord (ringφ L q) (regionOf R) Set.univ t (fun x => x j)) ∧
+      ∀ R : Finset (Fin 1 → ZMod L), HoldsRecord (ringφ L q) (regionOf R) Set.univ t (fun x => x j) →
+        min (min (2 * (t % (q * L / 2)) + 1) (2 * (q * L / 2 - t % (q * L / 2)) + 1)) L ≤ R.card := by
+  obtain ⟨-, hs, hmin⟩ := least_region (waveHom 1 L q 1) t j
+  rw [MM6_ring hL hq hq1 t j] at hmin
+  exact ⟨⟨_, MM6_ring hL hq hq1 t j, hs⟩, hmin⟩
+
+/-- **MM6, no bounded moving holder.** Between `L/2` and `qL/2 - L/2` steps (mod `qL/2`) only the
+whole ring holds a site's initial pair. -/
+theorem MM6_whole_ring [NeZero q] (hL : Even L) (hq : Odd q) (hq1 : 1 < q) (t : ℕ)
+    (h1 : L / 2 ≤ t % (q * L / 2)) (h2 : t % (q * L / 2) + L / 2 ≤ q * L / 2)
+    (j : Fin 1 → ZMod L) (R : Finset (Fin 1 → ZMod L))
+    (hR : HoldsRecord (ringφ L q) (regionOf R) Set.univ t (fun x => x j)) :
+    R = Finset.univ := by
+  have hle := (MM6_least hL hq hq1 t j).2 R hR
+  have hcard : R.card ≤ L := by
+    have := Finset.card_le_univ R
+    simpa [ZMod.card] using this
+  obtain ⟨H, hLH⟩ := id hL
+  have : R.card = (Finset.univ : Finset (Fin 1 → ZMod L)).card := by
+    rw [card_univ_sites]; omega
+  exact Finset.eq_univ_of_card R (by rw [this, Finset.card_univ])
+
+/-- **MM6 at `L = 4`, `q = 3`**, as an instance of `MM6_ring`. -/
+theorem MM6_L4_q3 (t : ℕ) :
+    (supp (waveHom 1 4 3 1) t (fun _ => 0)).card =
+      min (min (2 * (t % 6) + 1) (2 * (6 - t % 6) + 1)) 4 :=
+  MM6_ring (by decide) (by decide) (by norm_num) t _
+
+end MM6Ring
+
 end MeasMove
+
+#print axioms MeasMove.MM1_joint
+#print axioms MeasMove.MM1_const
+#print axioms MeasMove.commute_symm
+#print axioms MeasMove.orbit_relabel
+#print axioms MeasMove.MM2_relabel
+#print axioms MeasMove.relabel_self_not_M1
+#print axioms MeasMove.MM3_orbit
+#print axioms MeasMove.hop_access
+#print axioms MeasMove.D2_of_hop
+#print axioms MeasMove.MM5_D2_D0
+#print axioms MeasMove.cell_bw
+#print axioms MeasMove.cell_bwInv
+#print axioms MeasMove.cell_iter
+#print axioms MeasMove.cell_iter_zero
+#print axioms MeasMove.cell_invIter
+#print axioms MeasMove.cell_det
+#print axioms MeasMove.bw_D0
+#print axioms MeasMove.bw_orbit
+#print axioms MeasMove.bw_D1
+#print axioms MeasMove.bw_D2
+#print axioms MeasMove.MM1_joint_not_M1
+#print axioms MeasMove.MM2_bw_not_M1
+#print axioms MeasMove.dl0_iter
+#print axioms MeasMove.dlT_iter_fst
+#print axioms MeasMove.dlT_iter_snd
+#print axioms MeasMove.dl0_D0
+#print axioms MeasMove.dlT_D0
+#print axioms MeasMove.dl0_symm_iter
+#print axioms MeasMove.dl0_D1
+#print axioms MeasMove.tap_not_dl0
+#print axioms MeasMove.control_dl0
+#print axioms MeasMove.cell_three_sub
+#print axioms MeasMove.three_sub_eq_zero
+#print axioms MeasMove.dlT_tap_holds
+#print axioms MeasMove.dlT_tap_completion
+#print axioms MeasMove.control_dlT
+#print axioms MeasMove.isoLatch_iter
+#print axioms MeasMove.control_iso_latch
+#print axioms MeasMove.control_wire_latch_D2
+#print axioms MeasMove.control_plate_D2
+#print axioms MeasMove.control_clock_add_D2
+#print axioms MeasMove.control_precorrelated_T2
+#print axioms MeasMove.copyPair_iter_r
+#print axioms MeasMove.control_screening
+#print axioms MeasMove.M2T_relabelInvariant
+#print axioms MeasMove.MM7_no_go
+#print axioms MeasMove.D2_congr
+#print axioms MeasMove.D2_not_relabelInvariant
+#print axioms MeasMove.M1_not_relabelInvariant
+#print axioms MeasMove.iter_eq_hom
+#print axioms MeasMove.region_holds_iff
+#print axioms MeasMove.least_region
+#print axioms MeasMove.entry_cnt
+#print axioms MeasMove.ring_coe
+#print axioms MeasMove.block_zero_iff
+#print axioms MeasMove.mem_cnt
+#print axioms MeasMove.cnt_eq_one
+#print axioms MeasMove.cnt_ne_zero
+#print axioms MeasMove.blockNZ_cone
+#print axioms MeasMove.card_cone
+#print axioms MeasMove.cnt_mid
+#print axioms MeasMove.card_translate
+#print axioms MeasMove.card_filter_disp
+#print axioms MeasMove.supp_char
+#print axioms MeasMove.card_univ_sites
+#print axioms MeasMove.half_turn_back
+#print axioms MeasMove.swap_single
+#print axioms MeasMove.supp_back
+#print axioms MeasMove.iter_half_turns
+#print axioms MeasMove.supp_period
+#print axioms MeasMove.supp_zero
+#print axioms MeasMove.MM6_ring
+#print axioms MeasMove.MM6_least
+#print axioms MeasMove.MM6_whole_ring
+#print axioms MeasMove.MM6_L4_q3
