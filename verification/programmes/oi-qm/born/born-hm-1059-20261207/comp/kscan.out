@@ -1,0 +1,115 @@
+# BORN-HM: scans of the one-round refined module K (exact).
+
+# K-twin: K_i = D_i (one round, T = {0,1}) against the twin predicate
+C4        q=3 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+C4        q=5 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+C4        q=7 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+C5        q=3 dimK=[2, 2, 2, 2, 2] predicate=TTTTT agree=True
+C5        q=5 dimK=[2, 2, 2, 2, 2] predicate=TTTTT agree=True
+C5        q=7 dimK=[2, 2, 2, 2, 2] predicate=TTTTT agree=True
+C6        q=3 dimK=[2, 2, 2, 2, 2, 2] predicate=TTTTTT agree=True
+C6        q=5 dimK=[2, 2, 2, 2, 2, 2] predicate=TTTTTT agree=True
+C6        q=7 dimK=[2, 2, 2, 2, 2, 2] predicate=TTTTTT agree=True
+C8        q=3 dimK=[2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTT agree=True
+C8        q=5 dimK=[2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTT agree=True
+C8        q=7 dimK=[2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTT agree=True
+K3,3      q=3 dimK=[2, 2, 2, 2, 2, 2] predicate=TTTTTT agree=True
+K3,3      q=5 dimK=[2, 2, 2, 2, 2, 2] predicate=TTTTTT agree=True
+K3,3      q=7 dimK=[2, 2, 2, 2, 2, 2] predicate=TTTTTT agree=True
+cube      q=3 dimK=[2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTT agree=True
+cube      q=5 dimK=[2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTT agree=True
+cube      q=7 dimK=[2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTT agree=True
+K5,5-M    q=3 dimK=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTTTT agree=True
+K5,5-M    q=5 dimK=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTTTT agree=True
+K5,5-M    q=7 dimK=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTTTT agree=True
+T4x4      q=3 dimK=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTTTTTTTTTT agree=True
+T4x4      q=5 dimK=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTTTTTTTTTT agree=True
+T4x4      q=7 dimK=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] predicate=TTTTTTTTTTTTTTTT agree=True
+star3     q=3 dimK=[2, 3, 3, 3] predicate=TFFF agree=True
+star3     q=5 dimK=[2, 3, 3, 3] predicate=TFFF agree=True
+star3     q=7 dimK=[2, 3, 3, 3] predicate=TFFF agree=True
+K2        q=3 dimK=[3, 3] predicate=FF agree=True
+K2        q=5 dimK=[3, 3] predicate=FF agree=True
+K2        q=7 dimK=[3, 3] predicate=FF agree=True
+P3        q=3 dimK=[3, 2, 3] predicate=FTF agree=True
+P3        q=5 dimK=[3, 2, 3] predicate=FTF agree=True
+P3        q=7 dimK=[3, 2, 3] predicate=FTF agree=True
+K3        q=3 dimK=[3, 3, 3] predicate=FFF agree=True
+K3        q=5 dimK=[3, 3, 3] predicate=FFF agree=True
+K3        q=7 dimK=[3, 3, 3] predicate=FFF agree=True
+K4        q=3 dimK=[3, 3, 3, 3] predicate=FFFF agree=True
+K4        q=5 dimK=[3, 3, 3, 3] predicate=FFFF agree=True
+K4        q=7 dimK=[3, 3, 3, 3] predicate=FFFF agree=True
+K5        q=3 dimK=[3, 3, 3, 3, 3] predicate=FFFFF agree=True
+K5        q=5 dimK=[3, 3, 3, 3, 3] predicate=FFFFF agree=True
+K5        q=7 dimK=[3, 3, 3, 3, 3] predicate=FFFFF agree=True
+star2     q=3 dimK=[2, 3, 3] predicate=TFF agree=True
+star2     q=5 dimK=[2, 3, 3] predicate=TFF agree=True
+star2     q=7 dimK=[2, 3, 3] predicate=TFF agree=True
+star4     q=3 dimK=[2, 3, 3, 3, 3] predicate=TFFFF agree=True
+star4     q=5 dimK=[2, 3, 3, 3, 3] predicate=TFFFF agree=True
+star4     q=7 dimK=[2, 3, 3, 3, 3] predicate=TFFFF agree=True
+P4        q=3 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+P4        q=5 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+P4        q=7 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+P5        q=3 dimK=[2, 2, 2, 2, 2] predicate=TTTTT agree=True
+P5        q=5 dimK=[2, 2, 2, 2, 2] predicate=TTTTT agree=True
+P5        q=7 dimK=[2, 2, 2, 2, 2] predicate=TTTTT agree=True
+K2+iso    q=3 dimK=[2, 2, 2] predicate=TTT agree=True
+K2+iso    q=5 dimK=[2, 2, 2] predicate=TTT agree=True
+K2+iso    q=7 dimK=[2, 2, 2] predicate=TTT agree=True
+K1,2+iso  q=3 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+K1,2+iso  q=5 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+K1,2+iso  q=7 dimK=[2, 2, 2, 2] predicate=TTTT agree=True
+K-twin: 324 site checks, 0 disagreements
+
+# K-prior (common images): C4, q=3, t=2
+  dim ell^{01}_2 = 2, dim ell^K_2 = 0, dim ell_2 = 0
+
+# Z/9 enumeration (sets): K_i = D_i against the twin predicate
+K2        Z/9: |N01|=[729] |K|=[729, 729] K=D_i per site=FF agrees with predicate: True
+P3        Z/9: |N01|=[729] |K|=[729, 81, 729] K=D_i per site=FTF agrees with predicate: True
+C4        Z/9: |N01|=[729] |K|=[81, 81, 81, 81] K=D_i per site=TTTT agrees with predicate: True
+star3     Z/9: |N01|=[729] |K|=[81, 729, 729, 729] K=D_i per site=TFFF agrees with predicate: True
+P4        Z/9: |N01|=[729] |K|=[81, 81, 81, 81] K=D_i per site=TTTT agrees with predicate: True
+K4        Z/9: |N01|=[729] |K|=[729, 729, 729, 729] K=D_i per site=FFFF agrees with predicate: True
+C5        Z/9: |N01|=[729] |K|=[81, 81, 81, 81, 81] K=D_i per site=TTTTT agrees with predicate: True
+K2+iso    Z/9: |N01|=[81, 729] |K|=[81, 81, 81] K=D_i per site=TTT agrees with predicate: True
+Z/9: all agree: True
+
+# Q-class data: over one period, number of t with ell^{01}_t, ell^K_t, ell_t nonzero;
+# whether dim ell^K_t = dim ell_t at every t; rounds of the refinement to its fixed point
+C4      q=3 P=12 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=4 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+C4      q=5 P=20 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=8 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+C4      q=7 P=28 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=12 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+C5      q=3 P=15 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=10 #ellK!=0=6 #ell!=0=6 ellK=ell:True ellK*=ellK:True
+C5      q=5 P=25 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=20 #ellK!=0=12 #ell!=0=12 ellK=ell:True ellK*=ellK:True
+C5      q=7 P=35 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=30 #ellK!=0=18 #ell!=0=18 ellK=ell:True ellK*=ellK:True
+C6      q=3 P=18 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=4 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+C6      q=5 P=30 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=8 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+C6      q=7 P=42 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=12 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+C8      q=3 P=24 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=4 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+C8      q=5 P=40 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=8 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+C8      q=7 P=56 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=12 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+K3,3    q=3 P=12 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=0 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+K3,3    q=5 P=20 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=8 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+K3,3    q=7 P=8 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=2 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+cube    q=3 P=12 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=0 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+cube    q=5 P=30 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=8 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+cube    q=7 P=24 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=6 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+K5,5-M  q=3 P=6 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=0 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+K5,5-M  q=5 P=30 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=8 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+K5,5-M  q=7 P=24 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=6 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+T4x4    q=3 P=12 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=0 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+T4x4    q=5 P=60 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=4 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+T4x4    q=7 P=56 dimK=[2] fixed point after 1 round(s) dimK*=[2] | #ell01!=0=2 #ellK!=0=0 #ell!=0=0 ellK=ell:True ellK*=ellK:True
+star3   q=3 P=12 dimK=[2, 3] fixed point after 1 round(s) dimK*=[2, 3] | #ell01!=0=10 #ellK!=0=10 #ell!=0=8 ellK=ell:False ellK*=ellK:True
+star3   q=5 P=12 dimK=[2, 3] fixed point after 1 round(s) dimK*=[2, 3] | #ell01!=0=10 #ellK!=0=10 #ell!=0=8 ellK=ell:False ellK*=ellK:True
+star3   q=7 P=12 dimK=[2, 3] fixed point after 1 round(s) dimK*=[2, 3] | #ell01!=0=10 #ellK!=0=10 #ell!=0=8 ellK=ell:False ellK*=ellK:True
+K2      q=3 P=6 dimK=[3] fixed point after 1 round(s) dimK*=[3] | #ell01!=0=4 #ellK!=0=4 #ell!=0=2 ellK=ell:False ellK*=ellK:True
+K2      q=5 P=6 dimK=[3] fixed point after 1 round(s) dimK*=[3] | #ell01!=0=4 #ellK!=0=4 #ell!=0=2 ellK=ell:False ellK*=ellK:True
+K2      q=7 P=6 dimK=[3] fixed point after 1 round(s) dimK*=[3] | #ell01!=0=4 #ellK!=0=4 #ell!=0=2 ellK=ell:False ellK*=ellK:True
+P3      q=3 P=8 dimK=[2, 3] fixed point after 1 round(s) dimK*=[2, 3] | #ell01!=0=6 #ellK!=0=6 #ell!=0=4 ellK=ell:False ellK*=ellK:True
+P3      q=5 P=8 dimK=[2, 3] fixed point after 1 round(s) dimK*=[2, 3] | #ell01!=0=6 #ellK!=0=6 #ell!=0=4 ellK=ell:False ellK*=ellK:True
+P3      q=7 P=8 dimK=[2, 3] fixed point after 1 round(s) dimK*=[2, 3] | #ell01!=0=6 #ellK!=0=6 #ell!=0=4 ellK=ell:False ellK*=ellK:True
+
