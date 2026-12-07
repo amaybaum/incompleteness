@@ -53,7 +53,7 @@
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The l1 averaging step over the boundary values that completes part (b) is a paper derivation."
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:C-deep-sector-cardinality-gauge",
@@ -67,7 +67,7 @@
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The l1 averaging step over the boundary values that completes part (b) is a paper derivation."
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:T-unnamed-b09a495a",
@@ -2583,7 +2583,7 @@
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The l1 averaging step over the boundary values that completes part (b) is a paper derivation."
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:T-bohr-frequency-completeness",
