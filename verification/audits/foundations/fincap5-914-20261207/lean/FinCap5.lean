@@ -76,7 +76,7 @@ theorem perm_ext {X H : Type} [Infinite X] [Finite H] (D : Set (X × H)) (g : X 
     ∃ σ : Equiv.Perm (X × H), ∀ s ∈ D, σ s = g s := by
   have key : ∀ S : Set (X × H), (∀ v, (v, h0) ∉ S) → Cardinal.mk ↥Sᶜ = Cardinal.mk (X × H) :=
     fun S hS => le_antisymm (Cardinal.mk_set_le _) (by
-      haveI : Nonempty H := ⟨h0⟩
+      have : Nonempty H := ⟨h0⟩
       rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, Cardinal.mul_eq_left
         (Cardinal.aleph0_le_mk X) ((Cardinal.lt_aleph0_of_finite H).le.trans
         (Cardinal.aleph0_le_mk X)) (Cardinal.mk_ne_zero H)]
@@ -156,10 +156,16 @@ theorem real_of_run [Infinite V] [Fintype A] {N : ℕ} (hBF : BF K P0 T N) {U : 
     intro k k' x x' a a' u u' p p' hx hx' hu
     constructor
     · intro e
-      simp only [Rs, Prod.mk.injEq] at e
-      obtain ⟨e1, e2, e3, e4, e5, e6⟩ := e
+      have e2 : u = u' := congrArg (fun s : V × H => s.2.1) e
+      have e3 : k = k' := congrArg (fun s : V × H => s.2.2.1) e
+      have e5 : p = p' := congrArg (fun s : V × H => s.2.2.2.2.1) e
       subst e2 e3 e5
-      rw [← e4] at e6
+      have e1 : F x a u k = F x' a' u k := congrArg Prod.fst e
+      have e4 : apf k a = apf k a' := congrArg (fun s : V × H => s.2.2.2.1) e
+      have e6 : lab k (apf k a) u x = lab k (apf k a) u x' := by
+        have h6 : lab k (apf k a) u x = lab k (apf k a') u x' :=
+          congrArg (fun s : V × H => s.2.2.2.2.2) e
+        rwa [← e4] at h6
       exact ⟨rfl, (hlab _ _ _).2 x x' a rfl hx hx' hu
         (e1.trans (hFc x' a' a _ _ fun i hi => (apf_agree e4 i hi).symm)) e6, rfl, e4, rfl⟩
     · rintro ⟨rfl, rfl, rfl, e, rfl⟩
@@ -207,12 +213,12 @@ theorem real_of_run [Infinite V] [Fintype A] {N : ℕ} (hBF : BF K P0 T N) {U : 
     ((Equiv.refl _).prodCongr ((Equiv.refl _).prodCongr
       ((Equiv.swap none (some b)).prodCongr (Equiv.refl _)))))
   have hI : ∀ b k x a u, I b (Rs k x a u none) = Rs k x a u (some b) := fun b k x a u => by
-    first | rfl | simp [I, Rs, Prod.map_apply, Equiv.swap_apply_left]
+    rfl
   let μ : H → ℝ := fun h => ∑ u, if h = init u then ν u else 0
   refine ⟨H, inferInstance, σ, I, μ, fun h => sum_nonneg fun u _ => by
     split_ifs; exacts [hν0 u, le_rfl], ?_, fun a τ => ?_⟩
   · rw [sum_comm]; refine (sum_congr rfl fun u _ => ?_).trans hν1
-    rw [sum_eq_single_of_mem (init u) (mem_univ _) fun h _ hne => if_neg hne, if_pos rfl]
+    exact Eq.trans (sum_eq_single_of_mem (init u) (mem_univ _) fun h _ hne => by simp [hne]) (by simp)
   have fwd : ∀ x u, P0 x ≠ 0 → ν u ≠ 0 → ∀ n (hn : n ≤ K),
       cst σ I a n (x, init u) = Rs ⟨n, by omega⟩ x a u none := by
     intro x u hx hu n
@@ -232,7 +238,7 @@ theorem real_of_run [Infinite V] [Fintype A] {N : ℕ} (hBF : BF K P0 T N) {U : 
       exact (hσ _ ⟨(⟨n, hn⟩, x, a, u), ⟨hx, hu⟩, rfl⟩).trans (gdom (⟨n, hn⟩, x, a, u) ⟨hx, hu⟩)
   rw [combReal_root]
   by_cases hx : P0 (τ 0) = 0
-  · rw [combLaw, hx, zero_mul]; exact sum_eq_zero fun h _ => by simp [hx]
+  · rw [combLaw, hx, zero_mul]; exact sum_eq_zero fun h _ => by simp
   rw [← hFl (τ 0) a τ hx rfl, sum_mul]
   have hs : ∀ h : H, (if ctraj σ I a (τ 0, h) = τ then P0 (τ 0) * μ h else 0) =
       ∑ u, if h = init u then (if ctraj σ I a (τ 0, init u) = τ then ν u * P0 (τ 0) else 0)
@@ -251,12 +257,13 @@ theorem real_of_run [Infinite V] [Fintype A] {N : ℕ} (hBF : BF K P0 T N) {U : 
       · simp [e]
   rw [sum_congr rfl fun h _ => hs h, sum_comm]
   refine sum_congr rfl fun u _ => ?_
-  rw [sum_eq_single_of_mem (init u) (mem_univ _) fun h _ hne => if_neg hne, if_pos rfl]
+  refine Eq.trans (sum_eq_single_of_mem (init u) (mem_univ _) fun h _ hne => by simp [hne]) ?_
+  simp only [if_true]
   by_cases hu : ν u = 0
   · simp [hu]
   have hc : ctraj σ I a (τ 0, init u) = F (τ 0) a u := funext fun k => by
     show (cst σ I a k _).1 = _
-    rw [fwd _ _ hx hu k (by have := k.2; omega)]; rfl
+    rw [fwd _ _ hx hu k (by have := k.2; omega)]
   rw [hc]; split_ifs <;> ring
 
 section Run
@@ -505,10 +512,10 @@ theorem noise_of_vf (hP0 : IsLaw P0) (hT : ∀ c, IsLaw (T c)) (hVF : VF K P0 T)
       exact ⟨hS.toFinset, hbd _ fun y hy => hS.mem_toFinset.1 hy,
         fun y hy => Classical.byContradiction fun h => hy (hS.mem_toFinset.2 h)⟩
   let Sg := {p : Fin (M + 1) → ℝ // (∀ i, p i ∈ Q) ∧ (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1}
-  haveI : Finite Sg := Finite.of_injective (β := Fin (M + 1) → hQ.toFinset)
+  have : Finite Sg := Finite.of_injective (β := Fin (M + 1) → hQ.toFinset)
     (fun p i => ⟨p.1 i, hQ.mem_toFinset.2 (p.2.1 i)⟩)
     fun p q e => Subtype.ext (funext fun i => congrArg Subtype.val (congrFun e i))
-  letI : Fintype Sg := Fintype.ofFinite Sg
+  let : Fintype Sg := Fintype.ofFinite Sg
   have hshape : ∀ (a : Fin K → A) (τ : Traj V K) (n : ℕ) (hn : n < K), pre P0 T a τ n ≠ 0 →
       ∃ (p : Sg) (e : Fin (M + 1) → V), ∀ y,
         ∑ i, (if e i = y then p.1 i else 0) = T (hist τ a (n + 1)) y := by
@@ -591,7 +598,7 @@ theorem f5_suf [Fintype A] [DecidableEq A] (P0 : V → ℝ) (T : List (V × A) �
       (μ : H → ℝ), (∀ h, 0 ≤ μ h) ∧ ∑ h, μ h = 1 ∧
         ∀ (a : Fin K → A) (τ : Traj V K), combReal φ I μ P0 a τ = combLaw P0 T a τ := by
   rcases finite_or_infinite V with hV | hV
-  · haveI := Fintype.ofFinite V
+  · have := Fintype.ofFinite V
     exact d1 P0 T hP0 hT fun _ => Set.toFinite _
   obtain ⟨W, _, ρ, G, hρ0, hρ1, hG⟩ := noise_of_vf hP0 hT hBV.2
   exact real_of_run hBV.1 (fun u : Fin K → W => ∏ i, ρ (u i))
@@ -606,9 +613,9 @@ end Suf
 
 /-- **F5-iff.** A finite-`H` realization of the comb exists exactly when BF and VF hold, on any
 visible carrier, any `P_0`, finite `A`, any `K`. Directions: `f5_nec` (⇒), `f5_suf` (⇐). -/
-theorem f5_iff [Fintype A] [DecidableEq A] (hP0 : IsLaw P0) (hT : ∀ c, IsLaw (T c)) :
-    CombRealizable K P0 T ↔ (∃ N, BF K P0 T N) ∧ VF K P0 T :=
-  ⟨fun ⟨H, _, φ, I, μ, _, _, h⟩ => ⟨⟨_, (f5_nec H φ I μ h).1⟩, (f5_nec H φ I μ h).2.1⟩,
+theorem f5_iff [Fintype A] (hP0 : IsLaw P0) (hT : ∀ c, IsLaw (T c)) :
+    CombRealizable K P0 T ↔ (∃ N, BF K P0 T N) ∧ VF K P0 T := by
+  classical exact ⟨fun ⟨H, _, φ, I, μ, _, _, h⟩ => ⟨⟨_, (f5_nec H φ I μ h).1⟩, (f5_nec H φ I μ h).2.1⟩,
     fun ⟨⟨N, hB⟩, hV⟩ => f5_suf P0 T N hP0 hT ⟨hB, hV⟩⟩
 
 /-! ## 4. Controls: C3(a)-(c), CC1-CC3 -/
