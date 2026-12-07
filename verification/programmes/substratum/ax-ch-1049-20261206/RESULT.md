@@ -35,7 +35,7 @@ recorded, the results below are the writer's.
 |-|-|-|
 | K1a | the (xiii) step maps transverse-constant configurations to transverse-constant ones, computed by the axis map F(axisCfg a y b); no property of F is used | [K] `step_axis`, `step_transverse` |
 | K1b | weighted order statistic with symmetric weights summing to 2: on every axial configuration with y weakly between a and b (ties included), Σ_r w_r x_(r) = 2y + w₁Δ₁y; F_{2/5} = 2y + (3/5)Δ₁y + r, \|r\| ≤ 2/5 | [K] `wos_chamber`, `F25_chamber`; [exact] C-EX |
-| K2 | exact deviation at axial extrema: −(w₂ − w₁)·min at a maximum, +(w₂ − w₁)·min at a minimum, plus the rounding residual; for every monotone, covariant axis map with chamber deviation ≤ C and 0 ≤ κ ≤ 2, deviation ≤ C + 2·min everywhere | [K] `wos_axis_max`, `wos_axis_min`, `extremum_bound`, `axis_mono`, `axis_cov`; [exact] C-EX |
+| K2 | exact deviation at axial extrema: −(w₂ − w₁)·min at a maximum, +(w₂ − w₁)·min at a minimum, plus the rounding residual; for every monotone, covariant axis map with chamber deviation ≤ C and 0 ≤ κ ≤ 2, deviation ≤ C + 2·min everywhere | [K] `wos_axis_max`, `wos_axis_min` (stated for a ≤ b; b < a follows by the a↔b symmetry of the sorted values and is checked by C-EX), `extremum_bound`, `axis_mono`, `axis_cov`; [exact] C-EX |
 | Step 2 | finite propagation speed of the one-dimensional (xiii) dynamics, for every axis map | [K] `traj_cone` |
 | Step 3 (algebra) | for every κ on a torus: Σ_j U_m(j) = m; the error of a κ-scheme with forcing r is the Duhamel sum; with U ≥ 0 and \|r\| ≤ C its sup is ≤ C Σ_{1≤s<t}(t − s) = C t(t − 1)/2; its spatial difference is ≤ C Σ_s ‖∇U_{t−s}‖₁ without positivity | [K] `U_mass`, `D_rec`, `duhamel`, `duhamel_sup`, `duhamel_grad` |
 | K3 | U_m ≥ 0 for 0 ≤ κ ≤ 1, hence ‖U_m‖₁ = m | [EA] Gegenbauer addition theorem (§3); [exact] κ ∈ {3/5, 1/3}, m ≤ 1130, and κ ∈ {0, 1/5, 1/2, 4/5, 1}, m ≤ 60 |
@@ -81,7 +81,7 @@ below does not depend on K3 asymptotically: without it, ‖U_m‖₂² ≤ m/√
 accumulated sup bound below stays O(ℓ²). K3 sharpens the constants used by the finite-instance checks.
 
 **Theorem N-AX(5/2) [paper, on K1 and the Step 2 and Step 3 kernel statements; K2 is not needed].** Let F ∈ T with
-axis map in T_ax(κ), κ ∈ (0, 1), κ ≠ 1/3, chamber residual ≤ C_F. Assume H-ARCH and R-SITE. Fix
+axis map in T_ax(κ), κ ∈ (0, 1), κ ≠ 1/3, chamber residual ≤ C_F. Assume H-ARCH and R-SITE; H-WIN and H-READ are carried for its reading as an observer-level statement. Fix
 s₁ ∈ (0, π/6). Along every family with ℓ → ∞, 2πℓ ∈ ℤ and A/ℓ^{5/2} → ∞,
 τ(⌈ℓ√3⌉) ≥ c(κ, s₁) − o(1), with c(κ, s₁) = |cos(√κ s₁) − cos(s₁/√3)|·((1/π)∫_{3s₁}^{π−3s₁}cos²x dx)^{1/2} > 0.
 No trajectory condition is used; the only property of the rounding residuals used is |r| ≤ C_F.
@@ -91,7 +91,8 @@ No trajectory condition is used; the only property of the rounding residuals use
    2y_n − κΔ₁y_n and e(0) = e(1) = 0, so e is the Duhamel sum (`duhamel`).
 2. *Cone.* Let t* = ⌊s₁ℓ⌋, n₀ = ⌈2s₁ℓ⌉, n₁ = ⌊πℓ − 2s₁ℓ⌋ and R_t = [n₀ + t, n₁ − t]. Since
    supp U_m ⊂ [−(m − 1), m − 1], the values e_n(t) and e_{n±1}(t) − e_n(t), n ∈ R_t, depend only on
-   r(s) on R_s, 1 ≤ s < t (the same support fact that gives `traj_cone`). Replacing r(s) by zero off
+   r(s) on R_s, 1 ≤ s < t (paper: the support of U_m; `traj_cone` is the corresponding kernel statement for
+   the member's trajectory and is not used here). Replacing r(s) by zero off
    R_s therefore leaves e unchanged on the cone, and the globally stated bounds of `duhamel_sup` and
    `duhamel_grad` apply to the modified forcing.
 3. *Bootstrap.* Suppose every site of R_s is a chamber site for s < t. Then |r(s)| ≤ C_F on R_s, and on
@@ -110,19 +111,21 @@ No trajectory condition is used; the only property of the rounding residuals use
 G(t*) + √(t*/(1 − κ)) < (A/ℓ)cos(s₁)sin(2s₁)(1 − o(1)); for F_{2/5} at s₁ = π/12, K ≈ 0.22 as ℓ → ∞.
 (b) For κ ∈ {0, 1} with C_F > 0, ‖∇U_m‖₁ ≤ 2m gives G(t) ≤ C_F t(t − 1) and the route needs
 A/ℓ³ → ∞. (c) The route is residual-agnostic, and over all residual fields with |r| ≤ C_F the bound
-C_F Σ_m ‖∇U_m‖₁ on |∇e| is attained (sign-matched residuals); with ‖∇U_m‖₁ of order √m (measured ratio
-near 0.69 of the Lemma G bound, not proved as a lower bound), no residual-agnostic bootstrap reaches
-p < 5/2.
+C_F Σ_m ‖∇U_m‖₁ on |∇e| is attained (sign-matched residuals); if ‖∇U_m‖₁ ≥ c√m (not proved; the exact ratio to
+the Lemma G bound lies between 0.407 and 0.463 for 100 ≤ m ≤ 1130 at κ = 3/5 and 1/3, its maximum 0.69
+being at m = 1; `comp/checks_output.txt`), no bootstrap that uses only |r| ≤ C_F reaches p < 5/2 by this
+estimate.
 
 **Corollary TOS [paper].** For TOS1–3, C_F = 0, so e = 0 on the cone and no bootstrap is needed; the
 chamber condition requires only that z be monotone on R_t. For κ = 0, V_t ∗ ρ = ρ; for κ = 1,
 |∇(V_t ∗ ρ)| ≤ 2t − 1. Both are o(A/ℓ) along A/ℓ² → ∞, and step 4 applies with κ ∈ {0, 1}. So
 τ(⌈ℓ√3⌉) ≥ c(κ, s₁) − o(1) along A/ℓ² → ∞ for each T_os member, without R2. This reaches KA-TOS at
-the horizon unconditionally, which JET-T recorded as not reached (JET-T §5, KA-TOS).
+the horizon without R2 (under H-ARCH and R-SITE), which JET-T recorded as not reached (JET-T §5, KA-TOS).
 
 **Proposition R-AX (conditional) [paper].** Trajectory condition **R-AX**: for the member's own
-trajectory, sup_{t ≤ s₁ℓ, n ∈ R_t}|e_{n+1}(t) − e_n(t)| = o(A/ℓ), e = y − z. Status: open; a property of
-the member's dynamics, not of its residual bound. Under R-AX, step 3 closes along A/ℓ² → ∞ (the margin
+trajectory, sup_{t ≤ s₁ℓ, n ∈ R_t}|e_{n+1}(t) − e_n(t)| = o(A/ℓ), e = y − z. Status: open; a property of the
+member's dynamics, not of its residual bound. Support: mathematical condition on one member's dynamics;
+finite-instance data only (N ≤ 4096). Under R-AX, step 3 closes along A/ℓ² → ∞ (the margin
 is of order A/ℓ, and |e| ≤ C_F t(t − 1)/2 = o(A)), and N-AX holds for F ∈ T_ax(κ), κ ∈ (0, 1) \ {1/3},
 along A/ℓ² → ∞. R-AX is a hypothesis carried into this statement, and the statement is not N-AX(2).
 Instance data (Step 2, cone, F_{2/5}): max|∇e| at t* is 2.4, 4.4, 6.0, 11.0, 16.1 for
@@ -160,10 +163,10 @@ Site updates: 26 869 558 (members, comparison and target schemes), within the pl
 
 | Control | Required | Result |
 |-|-|-|
-| KA-RZ | the route gives no lower bound | c(1/3, s₁) = 0; simulated τ(T) ≤ T(T − 1)/(6A) (EL Theorem 6) on all 10 instances. Green |
+| KA-RZ | the route gives no lower bound | c(1/3, s₁) = 0; simulated τ(T) ≤ T(T − 1)/(6A) + E(T)/A (EL Theorem 6, with the target's floating-point bound) on all 10 instances. Green |
 | KA-TOS1 | chamber dynamics exact d'Alembert; window values equal step 4's mismatch with zero residual | N = 256, both A, exact: TOS1 equals the exact κ = 1 scheme on the cone, all window sites are chamber sites for t ≤ t*, and at t* the window values decompose as step 4 states with ρ-parts ≤ 2.2 against the bound 9.5; in the simulation, no cone violation at any N. Green |
 | KA-RZ-E | RZ error and its spatial difference within step 3's bounds | \|e\| ≤ t(t − 1)/6 + E(t) and \|∇e\| ≤ (1/3)Σ_{m<t}min(2m, 3√m) + 2E(t) at every site and t ≤ T, all 10 instances. Green |
-| CC-G13 | a bound that fires on G₁₃ voids the method | G₁₃ ∈ T exhaustively on [−3, 3]⁶ (C-EX script); axial κ = 1/3 with residual ≤ 1/3; deviation −1/3 at an axial extremum; differs from RZ off the axis at (−3, −3, −3, −3, −2, 0). The step-4 bound is 0 for κ = 1/3 on all 6 simulated instances (N ≤ 1024). Does not fire. Green |
+| CC-G13 | a bound that fires on G₁₃ voids the method | G₁₃ ∈ T exhaustively on [−3, 3]⁶ (C-EX script); axial κ = 1/3 with residual ≤ 1/3; deviation −1/3 at an axial extremum; differs from RZ off the axis at (−3, −3, −3, −3, −2, 0). The step-4 bound is 0 for κ = 1/3 on all 6 simulated instances (N ≤ 1024). Does not fire. The step-4 bound depends on a member only through (κ, C_F), so its value 0 at κ = 1/3 is structural; the control's independent content is G₁₃'s membership, axial κ and extremum deviation, and its small simulated τ (at most 0.0017). Green |
 | C-EX | K1's chamber identity for F_{2/5} on [−6, 6]³ axial triples, ties included | 897 chamber triples (325 with ties), identity exact, max \|r\| = 2/5; also RZ, TOS1–3, G₁₃; K2 exact form on 1300 extremum triples; K2 bound on all triples. Green |
 
 Further controls, green: the step-4 explicit lower bound τ_LB ≤ τ(t*) for F_{2/5} and TOS1 on all
@@ -180,9 +183,10 @@ only on `propext`, `Classical.choice`, `Quot.sound` (subsets for `traj_cone` and
 `sorry`, `admit` or `native_decide`.
 
 - **N-AX(2): not established** for T_ax(κ ≠ 1/3) or for F_{2/5}.
-- **N-AX(p > 2): established with p = 5/2** for F ∈ T ∩ T_ax(κ), κ ∈ (0, 1) \ {1/3}, F_{2/5}
+- **N-AX(p > 2): established with p = 5/2** [paper; its algebraic steps kernel-checked, Lemma G, the
+  cone localization and the limits on paper, K3 cited] for F ∈ T ∩ T_ax(κ), κ ∈ (0, 1) \ {1/3}, F_{2/5}
   included: τ(⌈ℓ√3⌉) ≥ c(κ, s₁) − o(1) along A/ℓ^{5/2} → ∞, without R2 and using no property of the
-  rounding residuals beyond |r| ≤ C_F; with p = 3 for κ ∈ {0, 1} and C_F > 0. Hypotheses: H-ARCH,
+  rounding residuals beyond |r| ≤ C_F; with p = 3 for κ ∈ {0, 1} and C_F > 0 (Remark (b): the same proof with ‖∇U_m‖₁ ≤ 2m). Hypotheses: H-ARCH,
   R-SITE, H-WIN, H-READ; K3 enters only the constants. **Remaining gap: the window
   ℓ² ≪ A ≲ ℓ^{5/2}** for F_{2/5} and T_ax(κ), κ ∈ (0, 1) \ {1/3}.
 - **For TOS1–3** (zero chamber residual): the same lower bound along A/ℓ² → ∞, without R2.
@@ -193,7 +197,7 @@ only on `propext`, `Classical.choice`, `Quot.sound` (subsets for `traj_cone` and
   0.2213 for N = 256 … 4096: not decreasing, and τ(4096) is not below half of τ(256). Finite-instance
   evidence only.
 - **Owner criterion.** Not met: N-AX is a negative for these members. Gap G-R closes negatively for
-  F_{2/5} outside the window ℓ² ≪ A ≲ ℓ^{5/2}. Nothing is established for members of T outside
+  F_{2/5} along A/ℓ^{5/2} → ∞ and stays open in the window ℓ² ≪ A ≲ ℓ^{5/2}. Nothing is established for members of T outside
   T_ax(κ ≠ 1/3) (F_cpw, which equals RZ on axis configurations, and members whose axis response is
   not chamber-linear with bounded deviation), for non-axis profiles, or for rules outside T.
 
@@ -206,11 +210,12 @@ vacuous at the simulated sizes: its sufficient condition holds on every instance
 are met with large slack; (3) whether step 4 could fire on κ = 1/3: it gives zero (CC-G13).
 
 **Hidden assumption found.** The plan's horizon route uses a supremum over all residual fields with
-|r| ≤ C_F. That worst case is attained by sign-matched residuals, so residual-agnostic arguments stop at
-p = 5/2 (Remark (c)). The simulated residuals of F_{2/5} produce |∇e| far below the worst case (16 against
-1698 at t* = 170), so the remaining window is a question about the member's own trajectory, of the same
-kind as R2 but weaker: R-AX asks for o(A/ℓ) on the gradient of the error against the κ-scheme, where R2
-asks for o(A/ℓ²) on the oscillation of the error against the target. Assumption-watch marker: a
+|r| ≤ C_F. That worst case is attained by sign-matched residuals, so the residual-agnostic estimate stops at
+p = 5/2, provided ‖∇U_m‖₁ ≥ c√m, which is measured but not proved (Remark (c)). The simulated residuals of F_{2/5} produce |∇e| far below the worst case (16 against
+1698 at t* = 170), so the remaining window is a question about the member's own trajectory, of the same kind as R2 (a condition on the member's own trajectory) but not weaker: R-AX asks for
+o(A/ℓ) on the gradient of the error against the κ-scheme, where R2 asks for o(A/ℓ²) on the oscillation
+of the error against the target. For κ ≠ 1/3 the two exclude each other along A/ℓ² → ∞: on the window
+∇(z − φ) is of order (A/ℓ)|θ_κ(t*) − θ_{1/3}(t*)|, so R2 forces |∇e| of that order at t*. Assumption-watch marker: a
 horizon negative for a rounded rule that needs p = 2 must name the trajectory property of its rounding
 residuals that it uses.
 
@@ -235,8 +240,8 @@ Not kernel-checked, with reason:
 
 ## 8. Open items
 
-- G-R for F_{2/5} and T_ax(κ), κ ∈ (0, 1) \ {1/3}, in the window ℓ² ≪ A ≲ ℓ^{5/2}; equivalently R-AX or
-  a counter-trajectory.
+- G-R for F_{2/5} and T_ax(κ), κ ∈ (0, 1) \ {1/3}, in the window ℓ² ≪ A ≲ ℓ^{5/2}: a proof of R-AX
+  (sufficient for the negative there), another argument, or a family on which τ(⌈ℓ√3⌉) → 0.
 - Members of T outside T_ax(κ ≠ 1/3), F_cpw first (plan §10, third risk).
 - A lower bound ‖∇U_m‖₁ ≥ c√m, which would make Remark (c) a theorem.
 - Kernel formalization of K3 and Lemma G, if the infrastructure becomes available.
@@ -255,6 +260,8 @@ Not kernel-checked, with reason:
 4. G₁₃ was also simulated at N ≤ 1024, as a countercontrol instance; no verdict uses it.
 5. The simulation uses the half ring by exact reflection symmetry; the full ring would have exceeded the
    plan's site-update bound.
+6. Plan Step 3 names K3 as a Lean target; K3 is cited [EA] with exact instances, not kernel-checked (§3, §7).
+7. The literature step of plan §7 was not carried out; no statement rests on it (§8).
 
 ## 10. Files and recipe
 
@@ -263,8 +270,8 @@ Not kernel-checked, with reason:
 | `PLAN.md` | plan as posted | `7ad707a94feb5916b498951df109d661bc46567152385e2fbf1f527ceb558f23` |
 | `lean/AxisChamber.lean` | K1, K2, Step 2 and Step 3 kernel statements | `58da46a6396cb386eaac6903ae5b669ea12e903a4359f8867499f5565cbba151` |
 | `lean/lean_output.txt` | compiler output with `#print axioms` | `52bf2060bb841a5bdda1f1e0fe215b59d41788ef44b27dd22a0a564065fbecba` |
-| `comp/checks.py` | C-EX, CC-G13 membership, K3 and Lemma G instances, KA-TOS1 | `4245695e46b74f726c1433c6bda755a7b803affaeb7ca189803748920b4f7dd7` |
-| `comp/checks_output.txt` | its output | `7110d45a8887eb2c62986af9ccd7ab417901df74a27c1716ab73c0af0fe71e69` |
+| `comp/checks.py` | C-EX, CC-G13 membership, K3 and Lemma G instances, KA-TOS1 | `948e9d9f0e91f0af03de3191cf21b4adeafeb3972d514ea939e2da953c42a212` |
+| `comp/checks_output.txt` | its output | `3bbf05bbdb7d57047c3a844b3acc15031b20b4244a9b14022d6870dcbd1cac2b` |
 | `comp/sim.py` | Step 2 simulation and controls | `57198d2c2a86919774b5fb53fa6cdc9d014b81129d82c73f31c79a526831f1e6` |
 | `comp/sim_output.txt` | its output | `0a356948720fd2f6d887818a03b11ede1ffa8c82df853cf6fae0f9919b36087c` |
 

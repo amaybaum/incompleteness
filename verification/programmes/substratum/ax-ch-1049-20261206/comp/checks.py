@@ -1,4 +1,5 @@
-"""AX-CH (#1049) exact checks: C-EX, CC-G13 membership, K3 instances, KA-TOS1.
+"""AX-CH (#1049) exact checks: C-EX, CC-G13 membership, K3 and Lemma G instances
+(with the exact range of the Lemma G ratio), KA-TOS1.
 
 Standard library only; exact integer / rational arithmetic; deterministic.
 Run: python3 -I checks.py > checks_output.txt
@@ -140,11 +141,21 @@ def propagator_scaled(p, q, M):
     return out
 
 
+def sqrt_bracket(r2, d=6):
+    """Exact bracket of sqrt(r2) for a nonnegative Fraction r2: the interval
+    [a, a + 10^-d] with a = floor(sqrt(r2) * 10^d) / 10^d (integer arithmetic)."""
+    a = math.isqrt((r2 * 10 ** (2 * d)).numerator // (r2 * 10 ** (2 * d)).denominator)
+    return f"[{a / 10 ** d:.{d}f}, {(a + 1) / 10 ** d:.{d}f}]"
+
+
 def k3_check(p, q, M, label):
     kap = Fr(p, q)
     props = propagator_scaled(p, q, M)
     ok_pos = ok_l1 = ok_grad = ok_v = ok_supp = True
     worst = 0.0
+    # exact squared ratio ||grad U_m||_1^2 k(1-k) / (2m), extremes over all m
+    # and over 100 <= m <= M, as (value, m)
+    r2_all_max = r2_tail_min = r2_tail_max = None
     for m, Ut in enumerate(props, start=1):
         scale = q ** (m - 1)
         if min(Ut) < 0:
@@ -160,6 +171,14 @@ def k3_check(p, q, M, label):
             if Fr(g1 * g1) * kap * (1 - kap) > 2 * m * scale * scale:
                 ok_grad = False
             worst = max(worst, (g1 / scale) / math.sqrt(2 * m / float(kap * (1 - kap))))
+            r2 = Fr(g1 * g1) * kap * (1 - kap) / (2 * m * scale * scale)
+            if r2_all_max is None or r2 > r2_all_max[0]:
+                r2_all_max = (r2, m)
+            if m >= 100:
+                if r2_tail_min is None or r2 < r2_tail_min[0]:
+                    r2_tail_min = (r2, m)
+                if r2_tail_max is None or r2 > r2_tail_max[0]:
+                    r2_tail_max = (r2, m)
             # V_m = U_m - U_{m-1}: ||grad V_m||_1 <= 2 sqrt(m/(1-k))
             if m >= 2:
                 Vt = [Ut[j] - q * props[m - 2][j] for j in range(len(Ut))]
@@ -178,6 +197,11 @@ def k3_check(p, q, M, label):
         check(f"grad {label} kappa={kap}: ||grad U_m||_1 <= sqrt(2m/(k(1-k)))", ok_grad,
               f"max ratio {worst:.4f}")
         check(f"gradV {label} kappa={kap}: ||grad V_m||_1 <= 2 sqrt(m/(1-k))", ok_v)
+        if M >= 100:
+            print(f"INFO ratio ||grad U_m||_1 / sqrt(2m/(k(1-k))), kappa={kap} (exact):"
+                  f" max over 1 <= m <= {M} {sqrt_bracket(r2_all_max[0])} at m={r2_all_max[1]};"
+                  f" over 100 <= m <= {M}: min {sqrt_bracket(r2_tail_min[0])} at m={r2_tail_min[1]},"
+                  f" max {sqrt_bracket(r2_tail_max[0])} at m={r2_tail_max[1]}")
     else:
         check(f"grad {label} kappa={kap}: ||grad U_m||_1 <= 2m", ok_grad)
 
