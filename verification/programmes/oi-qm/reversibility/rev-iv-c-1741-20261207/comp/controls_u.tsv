@@ -1,6 +1,6 @@
 # row	control	state	source and note
 MX-sel	E+	green	comp/mx_enum.py: 85056 bijective coupling instances, no exception; 3145056 non-injective countermodel instances
 MX-sel	E-x	green	comp/mx_cross.py: brute force over all identifications; for each reported countermodel the equal-data criterion selects only identifications equivalent to beta
-MX-sel	W	pending	recorded by the reviewer (plan section 3.1)
-GR-BD	W	pending	recorded by the reviewer (plan section 3.2); kernel evidence: bd1_countermodel and bd2_countermodel each prove not FVB
-DEP-R24-RIGID	W	pending	recorded by the reviewer (plan section 3.3); screen evidence: comp/rigid_screen.py, output comp/rigid_screen.out
+MX-sel	W	green	reviewer: independent brute force on shape (2, 2) over every map, every identification and invariant laws with cycle weights 0-3 (63072 coupling instances; 9216 bijective, no exception; 44640 of 53856 non-injective fail the conclusion); mx_countermodel recomputed (Z trivial, equal-data selection {id}); consumer test applied independently: G reaches the clause through the representation choice and, for the selected update, through (xiii); B
+GR-BD	W	green	reviewer: bd1 and bd2 violate FVB (kernel, and recomputed: H-BD k = 1, sums 3/2 and 2 against 1, FVB false); bdX satisfies FVB and H-BD; no countermodel satisfies FVB, so precedence (i) does not fire
+DEP-R24-RIGID	W	green	reviewer: comp/rigid_screen.py re-run at 4678b93c, output identical to comp/rigid_screen.out (unmodified file 0 hits, mutated copy 2 hits); sections Rigid and RigidModels name no declaration of the MX-sel or GR-BD sections; the three fwd_exists_* statements quantify over T : S -> S with MeasurePreserving only

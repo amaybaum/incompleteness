@@ -26,7 +26,7 @@ diff ../rev-iv-1741-20261207/comp/rows.tsv comp/rows.tsv
 diff -u ../rev-iv-1741-20261207/comp/rev4_decide.py comp/rev4c_decide.py
 ```
 
-Expected: exit status 0 for the first five; output equal to `lean/RevIVC.out` (deprecation and linter warnings, 29 `#print axioms` lines; the directory prefix of the source path is removed from the warning lines), `comp/mx_enum.out`, `comp/mx_cross.out`, `comp/rigid_screen.out` and `comp/rev4c_decide.out`. `mx_enum.py` and `mx_cross.py` rewrite their own lines of `comp/controls_u.tsv`. The first `diff` reports exactly three changed lines, 72, 89 and 101 (MX-sel, GR-BD, DEP-R24-RIGID, each `U` before); the second reproduces `comp/rev4c_decide.diff` up to its labels. The decision script reads this record's `comp/rows.tsv` and `comp/review_result.tsv` at `HEAD`, the review files `comp/review_premise.tsv` and `comp/review_T5.tsv` from this record when present and otherwise from REV-IV's record at `c9db9687`, every other REV-IV record file from REV-IV's record at `c9db9687`, the predecessor outputs at `HEAD`, and REV-DEP's result at `6555041d15499d4b73f5cf20cab097211e95c652`.
+Expected: exit status 0 for the first five; output equal to `lean/RevIVC.out` (deprecation and linter warnings, 29 `#print axioms` lines; the directory prefix of the source path is removed from the warning lines, and the file's last two lines, the local wrapper's watchdog line and exit status, are not produced by the command), `comp/mx_enum.out`, `comp/mx_cross.out`, `comp/rigid_screen.out` and `comp/rev4c_decide.out`. `mx_enum.py` and `mx_cross.py` rewrite their own lines of `comp/controls_u.tsv`. The first `diff` reports exactly three changed lines, 72, 89 and 101 (MX-sel, GR-BD, DEP-R24-RIGID, each `U` before); the second reproduces `comp/rev4c_decide.diff` up to its labels. The decision script reads this record's `comp/rows.tsv` and `comp/review_result.tsv` at `HEAD`, the review files `comp/review_premise.tsv` and `comp/review_T5.tsv` from this record when present and otherwise from REV-IV's record at `c9db9687`, every other REV-IV record file from REV-IV's record at `c9db9687`, the predecessor outputs at `HEAD`, and REV-DEP's result at `6555041d15499d4b73f5cf20cab097211e95c652`.
 
 SHA-256 of the record files other than this one:
 
@@ -39,9 +39,9 @@ b30d9623dbacfc1eb3a30c113ab69514f8ec870837a3cd5c22b093dcc7468ab0  comp/mx_cross.
 1adc39eaa3856a23fef575a44f027aa6ab9f6017815c851cfdd0c10c72f278d8  comp/mx_cross.out
 a818b73bc9e72bac0150128f95d76c1cd485d59ae82142829dcebde901f94aca  comp/rigid_screen.py
 8a48828cd5e451288796fbda79986cb5fa61ec0e0d990bc77089172cbd996bf6  comp/rigid_screen.out
-d61a877e68318a785e31a928e94021fa9e90f376efc0665cfbc2e756d57b004d  comp/controls_u.tsv
-4dd6dd9314aee090fcc32ee76059ec39aa1e58138c0e2c9802d765e7899693e3  comp/rows.tsv
-1198b96b4fc9eacd0f90b908922a35447effb7fac1464415c30db135c779b0f8  comp/review_result.tsv
+ba8bb102152827335c22039205791dbfb97bf10de28e0df69ab8f14591fe0d17  comp/controls_u.tsv
+80deb26655c619ced0714e9f62301efd40736571d1a349029e538c6ee49f4640  comp/rows.tsv
+bd2e62d2e9392b573e5d8cfa4910870fed1f3d3dd3dfd12a99da347899724566  comp/review_result.tsv
 a718cc461282068ec00570a1451a203136689002e36d901bd7ceace977479755  comp/rev4c_decide.py
 beb19691952762caa28524269d15368912258189d05a5f00241eb87dcef1a845  comp/rev4c_decide.diff
 927b96e784b57254defabe12c8c3a04afdedc5e53e60c2809d636fa4562526fb  comp/rev4c_decide.out
@@ -128,7 +128,7 @@ This control is a paper derivation and is not kernel-checked.
 |-|-|-|-|-|-|-|-|
 | MX-sel | B | G | `mx_spec_bijective`, `mx_noSelect_of_not_subset` | none | `mx_countermodel` | `mx1_mp`, `mx1_mpr`, `mx_subset_of_noSelect`, `mx2_support` | kernel; exact enumeration |
 | GR-BD | C | FVB (off-menu) | `bd_count_of_fvb` | `bd_fvb_model` | `bd1_countermodel`, `bd2_countermodel` | `fvb_of_injective` | kernel (counting form); paper (the ℓ¹ averaging, unchanged from GR) |
-| DEP-R24-RIGID | C | IL | the three `fwd_exists_*` | `rigid_model` | `rigid_g0_countermodel` | `spec_*`, `fwdFamily_equiv`, `premise:R24-RIGID` | kernel |
+| DEP-R24-RIGID | C | IL | the three `fwd_exists_*` | `rigid_model` | `rigid_g0_countermodel` | `spec_*`, `fwdFamily_equiv`, `premise:R24-RIGID` | kernel; paper (the compactness hypothesis for rigid_g0_countermodel) |
 
 **MX-sel: B, need G (precedence (iii)).** Decision rule of plan §3.1, first branch.
 
@@ -144,14 +144,14 @@ This control is a paper derivation and is not kernel-checked.
   - `bd1` satisfies FI∞ and E1 but not W4;
   - `bd2` satisfies FI∞, E1 and W4.
   Both violate bound (b) and both fail FVB, so precedence (i) does not fire.
-- *Remaining menu conditions.* W1 and W2s coincide with G under the lemma's preparation, because the prepared support is the whole finite carrier. Since FVB is not shown to imply W4>s, NR, IP or IL, and none of those was tested by a countermodel, the reading rests on the plan's named tests (FI∞, W4).
+- *Remaining menu conditions.* W1 and W2s coincide with G under the lemma's preparation, because the prepared support is the whole finite carrier. `bd2` also satisfies W4>s and NR, since `Γ_{n+4} = Γ_n` for `n ≥ 1` and `Γ_4` is the identity, so every non-permutation `Γ_s` is followed by `Γ_{4k} = I` (paper, from the kernel facts). Both maps carry invariant laws of product form `ν ⊗ ρ` with `ν` uniform, on `B × {0}` and on `B × {0, 1}`, so IL and IP hold for some law. For the lemma's uniform prior, IL and IP coincide with G, as W1 and W2s do.
 
 **DEP-R24-RIGID: C at IL (precedence (ii)).** Decision rule of plan §3.3, first branch, with plan §2's application (the row's only information-preservation hypothesis is the invariant law, which the theorem already carries as `hT`).
 
 - *Generalization.* The three theorems hold for a measure-preserving `T : S → S`, and the specialization to `e : S ≃ᵐ S` recovers the originals.
 - *Model.* `rT` is not injective and satisfies every hypothesis.
 - *Sharpness at G0.* The G0 countermodel keeps positive masses and `|V| = 2` on a finite carrier, drops measure preservation, and loses the near-returns.
-- *How the compactness hypothesis enters.* In this formalization the compactness hypothesis is stated through `fwdOrbit`, which takes measure preservation as an argument, so it cannot be stated for `gT`. It holds for every measure-preserving map on a finite carrier (`fwd_compact_of_finite`). Whether the countermodel meets "every other hypothesis" in the sense of plan §3.3 is for the reviewer (§9); if it does not, the row reads "C, IL sufficient, sharpness open", with the same class.
+- *How the compactness hypothesis enters.* In this formalization the compactness hypothesis is stated through `fwdOrbit`, which takes measure preservation as an argument, so it cannot be stated for `gT`. It holds for every measure-preserving map on a finite carrier (`fwd_compact_of_finite`). The countermodel meets that hypothesis on paper: the uniform law has full support on `Fin 2`, so composition with `gT` is defined on L² classes, and for `n ≥ 1` the indicators become `1_{X=0} ∘ gT^[n] = 1` and `1_{X=1} ∘ gT^[n] = 0`, so the orbit is finite and its closure compact. The sharpness at G0 is kernel-checked for positivity, `|V| = 2`, the failure of measure preservation and the failure of bounded-gap near-returns, and paper for the compactness hypothesis.
 
 **Mathematical, physical and empirical support.** All three classes are mathematical results about the stated conditions: kernel-checked except for GR-BD's averaging step and the RIGID paper control. None adds physical justification or empirical support for any condition. FVB and IL enter as mathematical hypotheses of the rows. The owner's reading (b) of MX-sel fixes how the consumer test reads the clause, not the clause's physical content.
 
@@ -199,6 +199,7 @@ This control is a paper derivation and is not kernel-checked.
   - Under the commitment reading, retiring (iii) removes:
     - the exclusion of the P1 signature;
     - the exclusion of eventually periodic, non-periodic all-time families;
+    - the exclusion of one-step visible matrices that are not doubly stochastic under the uniform hidden prior (row R3-DS, C at E1). Under (iii) every one-step marginal under that prior is doubly stochastic (Main §3.2), and Main §1.2's first injectivity prong uses this exclusion; an update that fails E1, such as a merge whose successor configurations differ visibly, produces such a matrix. Like P1, the exclusion holds only given the uniform prior;
     - the unconditional form of ledger item (viii)'s non-selection clause. For non-injective updates the clause fails on the countermodels above and holds only on some, so under a commitment reading the clause holds for bijective updates only. This is a genuine loss of content, disclosed here and not concealed by reading (b);
     - the GR boundary-only bound (b) for updates failing FVB, which becomes conditional on FVB.
 - *(v)* Not applicable to a pure removal. P2a and P2b remain candidates only (REV-IV §7(b)).
@@ -268,6 +269,7 @@ Retirement, weakening, a replacement condition and every manuscript change remai
 | REV-FR `6944afc7…`, REV-MIN `98fe7c7e…`, REV-OBS `cc82efdc…` | `ForwardRootedRealization`, `forwardRootedMap`, `FIInfty`, `W4`, `E1`, imported by `RevIVC.lean`; REV-IV's classes | support off `main` (gap) |
 | REV-RED `2ac7986f…`, REV-III `fe4e53e9…` | REV-IV's classes and controls | support off `main` (gap) |
 | REV-IV's premise and result review texts | `P` and `classes` carried in `comp/review_result.tsv`; `premise:R24-RIGID` | support off `main` (gap); not in REV-IV's record |
+| This unit's result review text | `classes-U`, `layer0-a`, `layer0-b`, `layer0-c` in `comp/review_result.tsv`; the (W) rows of `comp/controls_u.tsv`; the reading of `rigid_g0_countermodel` | support off `main` (gap); not in this record |
 | #914 comment 7491298943; #1741 comment 7491371557 | freeze, execution, option (b), script copy, reviewer; quoted in Standing | provenance |
 | #914 comments 7489559802, 7489646124, 7484157532, 7484392683 | the plan's authority and Layer-0 rulings, quoted in `PLAN.md` | provenance |
 
