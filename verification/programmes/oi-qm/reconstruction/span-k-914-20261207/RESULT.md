@@ -12,7 +12,7 @@ This is the result of the unit plan in `PLAN.md`, which was posted on #914 as co
 
 **No status change.** This unit edits no frozen record, paper, book chapter or posit-ledger entry. Statuses change only by owner decision on this result.
 
-**Review.** The plan requires one independent non-author result review. It has not yet been made; nothing below is reviewed.
+**Review.** The plan requires one independent non-author result review. One was made at `15f5ff2eea98bebccb217745cead29f998ccf922`, with verdict ACCEPT WITH FIXES; its fixes are applied in this revision.
 
 ## 1. Setting and definitions
 
@@ -31,15 +31,15 @@ With every state free, `HoldsRecord` at t is constancy on the cosets of K_t (`ho
 Generated from kernel status and the booleans of `comp/spank.out` over the controls of section 3, all of which pass. **K** is a kernel-checked proof; **X** is exact finite computation, within the sizes stated.
 
 - SK1 proved (K): over a finite abelian group with every state free, a bijective additive update and an additive holder, (M1) at s and (M2(w)) give w + 1 ≤ ν for every ν with G_(ν+1) = G_ν, so σ ≤ ν − 1; hypotheses: finite state group, additive bijective update, additive holder, every state free; names `G_stab`, `holds_forever`, `SK1`.
-- SK2 proved (K): under SK1's hypotheses with a finite alphabet V, ν ≤ Ω(|V|), the number of prime factors of |V| with multiplicity, and σ ≤ Ω(|V|) − 1. For `leap F` on finitely many sites, a k-site holder has σ ≤ 2k·Ω(|Q|) − 1, and over ZMod p, σ ≤ 2k − 1. When the coupling from the rest onto H is jointly surjective, σ ≤ 1 for every k; when the rest does not couple into H, σ = −1; hypotheses: as SK1, plus finite sites and alphabet; names `nu_le_Omega`, `span_le_Omega`, `leap_span_le`, `leap_span_le_zmod`, `holder_three_core`, `holder_span_le_one`, `holder_decoupled_not_M1`.
-- SK3 open (strongest proved weakening stated): for k = 1, 2, 3 and every prime p, the path on k + 1 sites with the holder at its last k sites has σ = 2k − 1 over ZMod p; the lower bound holds over every nontrivial abelian group (record of the previous slot of site 0, held on [2, 2k + 1]); names `SK3_path_k1`, `SK3_path_k2`, `SK3_path_k3`, `SK3_exact_k1`, `SK3_exact_k2`, `SK3_exact_k3`. Computed (X): σ = 2k − 1 in all 32 cases with n = k + 1, k + 2 sites, k ≤ 6 (q = 2, 3) and k ≤ 5 (q = 5).
+- SK2 proved (K): under SK1's hypotheses with the holder valued in a finite group V, ν ≤ Ω(|V|), the number of prime factors of |V| with multiplicity, and σ ≤ Ω(|V|) − 1; for a k-site holder of `leap F`, V = (Q × Q)^H and Ω(|V|) = 2k·Ω(|Q|). For `leap F` on finitely many sites, a k-site holder has σ ≤ 2k·Ω(|Q|) − 1, and over ZMod p, σ ≤ 2k − 1. When the coupling from the rest onto H is jointly surjective, σ ≤ 1 for every k; when the rest does not couple into H, σ = −1; hypotheses: as SK1, plus finite sites and alphabet; names `nu_le_Omega`, `span_le_Omega`, `leap_span_le`, `leap_span_le_zmod`, `holder_three_core`, `holder_span_le_one`, `holder_decoupled_not_M1`.
+- SK3 open (strongest proved weakening stated): for k = 1, 2, 3 and every prime p, the path on k + 1 sites with the holder at its last k sites has σ = 2k − 1 over ZMod p; the lower bound holds over every nontrivial abelian group (record of the previous slot of site 0, held on [2, 2k + 1]); hypotheses: `leap F` with F the path adjacency, holder the last k sites, every state free, ZMod p (p prime) for the upper bound; names `SK3_path_k1`, `SK3_path_k2`, `SK3_path_k3`, `SK3_exact_k1`, `SK3_exact_k2`, `SK3_exact_k3`. Computed (X): σ = 2k − 1 in all 32 cases with n = k + 1, k + 2 sites, n ≤ 7, k ≤ 6 (q = 2, 3) and k ≤ 5 (q = 5).
 - SK4(a) open: computed (X), for ring intervals with k ≤ L − 2, ν − 1 = 2⌈k/2⌉ − 1 for L ≤ 12 (q = 2, 3) and L ≤ 10 (q = 5); the strongest proved ring bound is σ ≤ 2k − 1 (SK2), with σ ≤ 1 at k = 1 (MEAS-REC).
 - SK4(b) open: computed (X), the maximum span over ring shapes is k for L even and k odd, at q = 3 (L ≤ 12), q = 5 and q = 7 (L ≤ 10); no kernel witness for k > 1.
 - SK4(c), SK4(d) open (stretch): computed only, as in the ring line below.
 - SK5(a) proved (K): over ZMod p the onto-coupling hypothesis of the single-site bound is removable; a single-site holder meeting (M1)-(M3) has σ ≤ 1, and a site that no other site couples onto meets (M1) at no time; hypotheses: `leap F` over ZMod p, p prime, finitely many sites, every state free; names `zmod_not_surj_zero`, `decoupled_not_M1`, `site_span_le_one_zmod`.
 - SK5(b) proved (K): over a general alphabet the hypothesis is necessary. On two sites over Q × Q (Q nontrivial; the path 0 − 1 − 2 − 3 grouped in pairs) the coupling of site 0 onto site 1 is not onto, and site 1 holds a nonconstant record of site 0 at t = 3, ..., 6, so σ ≥ 3; over (ZMod 3)², σ = 3 exactly; names `SK5b`, `SK5b_exact`.
 - SK5(c) open: over ZMod 4, 40 sampled single-site systems with non-onto coupling all have σ = −1 (X, brute force alone).
-- General σ ≤ k (any additive coupling F, boundaries included): refuted (K, `SK3_path_k2`: σ = 3 for k = 2, over every nontrivial alphabet); strongest bound proved: σ ≤ 2k − 1 over ZMod p, σ ≤ 2k·Ω(|Q|) − 1 over a finite abelian Q.
+- General σ ≤ k (any additive coupling F, boundaries included): refuted (K, `SK3_path_k2`: σ ≥ 3 for k = 2, over every nontrivial alphabet; σ = 3 over ZMod p by `SK3_exact_k2`); strongest bound proved: σ ≤ 2k − 1 over ZMod p, σ ≤ 2k·Ω(|Q|) − 1 over a finite abelian Q.
 - Ring, all shapes, σ ≤ k: open; computed L ≤ 12 for q ∈ {2, 3} and L ≤ 10 for q ∈ {5, 7}, every span at most k.
 
 ## 3. Controls (plan section 5)
@@ -69,7 +69,7 @@ The script is deterministic: a second run matched `comp/spank.out` byte for byte
 ## 5. What Lean exposed
 
 1. **Stabilization needs only surjectivity; the return to time 0 needs finiteness and the time-0 clause.** `G_stab` uses G_(w+1) = K_0 + φ⁻¹(G_w), which needs φ onto. A record held over [s, s + ν] is then held at every later time (`holds_forever`), and at a multiple of the period it is held at time 0 (`holds_mod`), which (M1) excludes. Without the time-0 clause the bound fails (CC-M1).
-2. **The size bound is a count of prime factors, not a dimension argument.** Each strict step of the window kernel multiplies its order by a nontrivial factor, so ν ≤ Ω(|V|) for any finite abelian alphabet. The plan's route through dim W_1 = k + dim N_H is not needed for σ ≤ 2k − 1; the identity and the sharper chain bound are computed only.
+2. **The size bound is a count of prime factors, not a dimension argument.** Each strict step of the window kernel multiplies its order by a nontrivial factor, so ν ≤ Ω(|V|) for any holder valued in a finite abelian group V. The plan's route through dim W_1 = k + dim N_H is not needed for σ ≤ 2k − 1; the identity and the sharper chain bound are computed only.
 3. **Onto coupling is a holder property, not a single-site one.** The three-time core of MEAS-REC holds for any holder onto which the rest couples jointly surjectively (`holder_three_core`), so such a holder has σ ≤ 1 whatever its size.
 4. **The path saturates the count.** On the path with the holder at its last k sites, every step of the window kernel grows by one prime factor (dim W_w = 2k, 2k − 1, ..., 0), so ν = 2k and σ = 2k − 1 (computed for k ≤ 6; ν = 4 kernel-checked at k = 2, q = 3). The kernel witnesses are a chain of functionals a_t with a_(t+1) ∘ leap = a_t, read from the holder for t ≥ 2. Over (ZMod 3)², the grouped path attains the general bound 2k·Ω(|Q|) − 1 = 3 at k = 1.
 5. **The plan's flagged assumption.** On ring intervals the chain index alone gives σ ≤ k (X). For holders whose complement is two sites at even separation it gives only k + 1 at L = 6 and 10. There the bound σ ≤ k observed for every shape is carried by the time-0 clause, which no kernel statement yet uses beyond SK1.
@@ -79,7 +79,7 @@ The script is deterministic: a second run matched `comp/spank.out` byte for byte
 | Finding | Output |
 | --- | --- |
 | σ ≤ k fails for general additive couplings; σ ≤ 2k − 1 over ZMod p, sharp for k ≤ 3 | NEW |
-| Counting bound ν ≤ Ω(|V|) for any finite abelian alphabet | NEW |
+| Counting bound ν ≤ Ω(|V|) for any holder valued in a finite abelian group | ELABORATING |
 | Onto-coupled holders of any size have σ ≤ 1; decoupled holders record nothing | ELABORATING |
 | Onto coupling removable over ZMod p, necessary over (ZMod 3)² | NEW |
 | Ring parity pattern and σ ≤ k for every shape, at the sizes computed | CONFIRMING |
@@ -91,12 +91,11 @@ The script is deterministic: a second run matched `comp/spank.out` byte for byte
 - SK4(a)-(d) in the kernel: the ring interval index ν − 1 = 2⌈k/2⌉ − 1, the parity sharpness for k > 1, the odd-L bound and σ ≤ k for every shape, which needs an argument that uses the time-0 clause.
 - SK5(c): the single-site bound over ZMod 4 or ZMod p², with no countermodel found in the sample.
 - The refinement ν − 1 ≤ k + dim N_H − dim W_∞ and the identity dim W_1 = k + dim N_H, computed only.
-- The independent non-author result review required by the plan.
 - The owner's decision on statuses.
 
 ## 8. Discrepancies
 
-- **D1. SK2's route.** The plan derives σ ≤ 2k − 1 from dim W_1 = k + dim N_H and strict drops. The kernel proves the bound by the prime-factor count of section 5, item 2, which does not use N_H. The plan's intermediate identity and its sharper bound are computed (394 of 394), not kernel-checked. The target statement is proved as stated.
+- **D1. SK2's route.** The plan derives σ ≤ 2k − 1 from dim W_1 = k + dim N_H and strict drops. The kernel proves the bound by the prime-factor count of section 5, item 2, which does not use N_H. The plan's intermediate identity and its sharper bound are computed (394 of 394), not kernel-checked. The target statement is proved as stated, together with the plan's stretch form over a finite abelian Q (2k·Ω(|Q|) is the composition length of Q^(2k)), the onto clause for jointly surjective coupling over any Q, and the decoupled clause over any finite Q; only the sharper intermediate bound is not kernel-checked.
 - **D2. SK3 for every k.** Proved for k = 1, 2, 3 only, as the plan's instance clause provides; the general-k statement is open.
 - **D3. SK4 fallback.** The plan's risk line names a fallback of `decide` instances plus X for SK4(a). No kernel instance was produced for SK4(a) or SK4(b); the evidence for both is X only.
 - **D4. Sample sizes.** The ZMod 4 sample has 40 systems and the random battery 394; the plan's exploratory probe used 104 and 1,000. Its reported ring sizes (q = 3, 5: L ≤ 12) are reproduced at L ≤ 12 for q = 3 and L ≤ 10 for q = 5. The verdict lines state the sizes computed.
@@ -136,7 +135,7 @@ No plan stop (section 8 of the plan) was reached: no control failed, no definiti
 
 | Reference | Used by | Classification |
 | --- | --- | --- |
-| MEAS-REC `lean/MeasRec.lean` (branch `research/meas-rec-914-20261206`, `26ca2ee1`; in this branch's tree) | every kernel statement (definitions, `holds_mod`, `holdsRecord_iff_pairs`, `site_not_M2_two`, `ring_coupling_onto`) | support off `main`: a gap, closed by landing with or after MEAS-REC |
+| MEAS-REC `lean/MeasRec.lean` (branch `research/meas-rec-914-20261206`, `26ca2ee1`; in this branch's tree) | every kernel statement (definitions `M1`–`M3`, `Measures`, `stab`; `holds_mod`, `holdsRecord_iff_pairs`, `const_cosets_iff_le_stab`, `site_not_M2_two`, `ring_coupling_onto`, `ring_neighbour_ne`) | support off `main`: a gap, closed by landing with or after MEAS-REC |
 | MEAS-REC `comp/sigma.out` (same branch) | C-REPLAY | support off `main`: a gap, closed as above |
 | `ObsFoundRecord.lean` (record `observer-foundations-1794-20261206`) | `HoldsRecord`, `leapHom`, `waveHom` | support on `main` |
 | `OIBridge.SecondOrderCircuit` (`leap`, `leapEquiv`) | every `leap` statement | support on `main` |
