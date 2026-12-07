@@ -15,7 +15,7 @@ This is the result of the unit plan in `PLAN.md`, which was posted on #914 as co
 
 **No status change.** Statuses change only by owner decision on this result. This unit edits no frozen record, paper, book chapter or posit-ledger entry.
 
-**Review.** One independent non-author result review is outstanding.
+**Review.** One independent non-author result review returned ACCEPT WITH FIXES; its fixes are applied.
 
 ## 1. Owner direction on retention (w = 1)
 
@@ -195,7 +195,6 @@ Discrepancies:
 - Spans under restricted preparations in general. Only the window arrangement is kernel-checked.
 - The follow-on for records that move between components while preserved (section 1). It needs its own approval.
 - The owner's decision on item statuses, on the w = 1 verdict lines and on D3.
-- The independent non-author result review.
 
 ## 11. Layers
 
