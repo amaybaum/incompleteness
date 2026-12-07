@@ -38,6 +38,8 @@ class Ring:
         if s.F=='and': return pmul(l,r)
         if s.F=='or': return l^r^pmul(l,r)
         if s.F=='xor': return l^r
+        if s.F=='r3':
+            c=var(layer(i)); return pmul(c, l^r^pmul(l,r))
         raise
     def phi(s):
         N=s.N; out=[None]*s.n

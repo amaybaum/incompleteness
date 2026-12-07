@@ -175,12 +175,14 @@ theorem tcount_mul_swap (σ : Perm X) {x x' : X} (h : cg x = cg x') :
   unfold tcount
   apply Finset.card_nbij' (fun z => swap x x' z) (fun z => swap x x' z)
   · intro z hz
-    simp only [fibre, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq,
-      Perm.coe_mul, Function.comp_apply] at hz ⊢
+    rw [Finset.mem_coe, Finset.mem_filter] at hz ⊢
+    simp only [fibre, Finset.mem_filter, Finset.mem_univ, true_and, Perm.coe_mul,
+      Function.comp_apply] at hz ⊢
     exact ⟨by rw [swap_fibre h]; exact hz.1, hz.2⟩
   · intro z hz
-    simp only [fibre, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq,
-      Perm.coe_mul, Function.comp_apply, swap_apply_self] at hz ⊢
+    rw [Finset.mem_coe, Finset.mem_filter] at hz ⊢
+    simp only [fibre, Finset.mem_filter, Finset.mem_univ, true_and, Perm.coe_mul,
+      Function.comp_apply, swap_apply_self] at hz ⊢
     exact ⟨by rw [swap_fibre h]; exact hz.1, hz.2⟩
   · intro z _; simp
   · intro z _; simp
@@ -316,7 +318,8 @@ theorem cosets_isBlock (G : Subgroup (Perm V)) (U : AddSubgroup V)
     · intro hz
       have hgi : g⁻¹ ∈ G := G.inv_mem hg
       have h2 := hP g⁻¹ hgi (g 0) (z - g 0) (U.sub_mem hz h)
-      simp only [add_sub_cancel, Perm.inv_apply_self, sub_zero] at h2
+      simp only [add_sub_cancel] at h2
+      rw [show g⁻¹ (g 0) = 0 by simp, sub_zero] at h2
       exact ⟨g⁻¹ z, h2, by simp⟩
   · right
     rw [Set.disjoint_left]
@@ -348,18 +351,25 @@ theorem tflip_comm (i j : ι) (hij : i ≠ j) (g h : (ι → ZMod 2) → ZMod 2)
     (hgi : Indep g i) (hgj : Indep g j) (hhi : Indep h i) (hhj : Indep h j) :
     tflip i (fun x => x j * g x) ∘ tflip j h ∘ tflip i (fun x => x j * g x) ∘ tflip j h =
       tflip i (fun x => h x * g x) := by
-  have two : (2 : ZMod 2) = 0 := rfl
-  funext x k
-  simp only [Function.comp_apply, tflip, Function.update_apply, hgi, hgj, hhi, hhj,
-    if_neg hij, if_neg (Ne.symm hij)]
+  have hg1 : ∀ y a, g (Function.update y i a) = g y := hgi
+  have hg2 : ∀ y a, g (Function.update y j a) = g y := hgj
+  have hh1 : ∀ y a, h (Function.update y i a) = h y := hhi
+  have hh2 : ∀ y a, h (Function.update y j a) = h y := hhj
+  funext x
+  simp only [Function.comp_apply, tflip, Function.update_self, Function.update_of_ne hij,
+    Function.update_of_ne (Ne.symm hij), hg1, hg2, hh1, hh2]
+  funext k
+  simp only [Function.update_apply]
   by_cases hk : k = i
   · subst hk
     simp only [if_true, if_neg hij]
-    linear_combination (x j * g x) * two
+    generalize x k = a; generalize x j = b; generalize h x = c; generalize g x = d
+    revert a b c d; decide
   · by_cases hkj : k = j
     · subst hkj
       simp only [if_neg hk, if_true]
-      linear_combination (h x) * two
+      generalize x i = a; generalize x k = b; generalize h x = c; generalize g x = d
+      revert a b c d; decide
     · simp [hk, hkj]
 
 end ControlledFlip

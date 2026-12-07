@@ -28,6 +28,17 @@ for rule in ("and", "or"):
                 R = Ring(N, rule); R.ph = R.phi(); R.pi = R.phiinv()
                 cnt += 1; bad += eval_anf(n, R) != target(R, 0, M)
     out["small_sets"][rule] = {"checked": cnt, "failures": bad}
+from build3 import TD3, family3
+td3 = TD3()
+for k in range(1, kmax + 1):
+    M = family3(k); n = td3.Q(0, M)
+    pos = positions(n); span = max(pos) - min(pos)
+    res = {}
+    for N in sorted({k + 12, span + 6, span + 7}):
+        R = Ring(N, "r3"); R.ph = R.phi(); R.pi = R.phiinv()
+        res[N] = eval_anf(n, R) == target(R, 0, M)
+    out["family"].append({"rule": "r3", "k": k, "length": length(n), "phi_letters": phis(n),
+                          "rings": res})
 out["green"] = all(all(v for v in f["rings"].values()) for f in out["family"]) and \
     all(v["failures"] == 0 for v in out["small_sets"].values())
 print(json.dumps(out, indent=1, default=str))

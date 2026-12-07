@@ -20,13 +20,14 @@ Done:
   Such a flip moves a fraction `2^{-k}` (H-res) or `w^k` (product prior, `P(1) = w`) of every
   fibre out of it under block sum and block occupation, and its coarse operation is not the
   identity. The witnesses use `φ⁻¹`: recurrence flag set.
-- Lean: `lean/CtrlCoh2.lean` drafted (support lemma, E0, T-B (i), T-B (ii) parity step,
-  translation and conjugation identities, primitivity sub-lemma both directions,
-  controlled-flip commutator); compile pending (shared lock), not yet checked.
+- T-D for R3 (`so2-43`, `F = c(l ∨ r)`), O₁: family `c_0 ↦ c_0 + p_{-3} ⋯ p_{-2-k}` on rings
+  with `N ≥ k + 12` (`comp/td/build3.py`), exactly verified for `k ≤ 8` (`comp/td_check.json`).
+- Lean: `lean/CtrlCoh2.lean` (391 lines) compiles; K4 (C0-C3) green (`comp/lean_controls.json`);
+  every audited theorem uses only `propext`, `Classical.choice`, `Quot.sound`.
 - Computation `comp/cc2.py`, `comp/groups.py` (§3 groups, δ, controls K1, K2, K5, K7) written and
   smoke-tested on small windows; full run pending.
 
-Next: compile and fix the Lean file and run its controls (K4); full `cc2.py` run; independent
+Next: full `cc2.py` run; independent
 replay (K3); verdict script with K6; RESULT text (verdicts, paper proofs of T-D, finding that for
 R1/R2 on even rings the group preserves the two-sublattice product decomposition, so T-C's
 3-cycle hypothesis fails there); R3 and O₀ remain to be attempted.
