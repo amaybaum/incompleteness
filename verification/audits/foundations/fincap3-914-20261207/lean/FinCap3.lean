@@ -170,6 +170,143 @@ theorem r1n_ctrl (τ : Traj ℕ 1) : Pg τ =
 
 end R1
 
+/-! ## 2. N4: one-step intervention dilation on an arbitrary visible carrier -/
+
+section N4
+
+variable {V : Type} [DecidableEq V]
+
+/-- The law of `X_1` from `X_0 = x`: intervention `I`, then the bijection `φ`, hidden prior `μ`.
+Under the initial law `P_0 ⊗ μ`, `P(X_0 = x, X_1 = y) = P_0 x * step1 φ I μ x y`. -/
+noncomputable def step1 {H : Type} [Fintype H] (φ I : Equiv.Perm (V × H)) (μ : H → ℝ) (x y : V) :
+    ℝ := ∑ h, if (φ (I (x, h))).1 = y then μ h else 0
+
+/-- The marginal of one coordinate of a product law on a finite product. -/
+theorem prod_marg {C U : Type} [Fintype C] [DecidableEq C] [Fintype U] [DecidableEq U]
+    (f : C → U → ℝ) (hf : ∀ c, ∑ w, f c w = 1) (c₀ : C) (g : U → ℝ) :
+    ∑ u : C → U, g (u c₀) * ∏ c, f c (u c) = ∑ w, g w * f c₀ w := by
+  have h1 : ∀ u : C → U, g (u c₀) * ∏ c, f c (u c) =
+      ∏ c, (if c = c₀ then g (u c) else 1) * f c (u c) := fun u => by
+    rw [prod_mul_distrib, prod_ite_eq' univ c₀, if_pos (mem_univ _)]
+  rw [sum_congr rfl fun u _ => h1 u,
+    ← Fintype.prod_sum (fun c w => (if c = c₀ then g w else 1) * f c w), prod_congr rfl fun c _ =>
+    show ∑ w, (if c = c₀ then g w else 1) * f c w = if c = c₀ then ∑ w, g w * f c w else 1 by
+      split_ifs <;> simp [hf c], prod_ite_eq' univ c₀, if_pos (mem_univ _)]
+
+/-- **N4a (intervention dilation, one step, Main's form).** On any visible carrier, a finite
+action alphabet, an initial law `P_0` and one-step conditionals `T a x` supported in one finite
+window `W` (equivalently: `P_0` and the finitely many conditionals are WF) have one realization
+by a bijection `φ` and bijections `I a` of `V × H`, `H` finite, with initial law `P_0 ⊗ μ` for one
+fixed prior `μ`. -/
+theorem n4a {A : Type} [Fintype A] [DecidableEq A] (P0 : V → ℝ) (T : A → V → V → ℝ)
+    (W : Finset V) (hP0 : ∀ x ∉ W, P0 x = 0) (hT : ∀ a x, P0 x ≠ 0 →
+      (∀ y, 0 ≤ T a x y) ∧ (∀ y ∉ W, T a x y = 0) ∧ ∑ y ∈ W, T a x y = 1) :
+    ∃ (H : Type) (_ : Fintype H) (φ : Equiv.Perm (V × H)) (I : A → Equiv.Perm (V × H))
+      (μ : H → ℝ), (∀ h, 0 ≤ μ h) ∧ ∑ h, μ h = 1 ∧
+        ∀ a x y, P0 x * step1 φ (I a) μ x y = P0 x * T a x y := by
+  classical
+  let W0 := W.filter (P0 · ≠ 0)
+  have hW : ∀ x ∈ W0, x ∈ W := fun x hx => (mem_filter.1 hx).1
+  let C := W0 × A
+  let H := (C → W) × Option A × Option W
+  let f : C → W → ℝ := fun c w => T c.2 c.1 w
+  have hf : ∀ c, ∑ w, f c w = 1 := fun c => by
+    rw [sum_coe_sort W (T c.2 c.1)]; exact (hT _ _ (mem_filter.1 c.1.2).2).2.2
+  let μ : H → ℝ := fun h => if h.2 = (none, none) then ∏ c, f c (h.1 c) else 0
+  let inp : C × (C → W) → W × H := fun q => (⟨q.1.1, hW _ q.1.1.2⟩, q.2, some q.1.2, none)
+  let out : C × (C → W) → W × H := fun q => (q.2 q.1, q.2, some q.1.2, some ⟨q.1.1, hW _ q.1.1.2⟩)
+  have hin : Function.Injective inp := fun p q h => Prod.ext (Prod.ext (Subtype.ext
+    (congrArg (fun z : W × H => (z.1 : V)) h)) (Option.some.inj (congrArg (·.2.2.1) h)))
+    (congrArg (·.2.1) h)
+  have hout : Set.InjOn (Function.extend inp out id) ↑(univ.image inp) := by
+    simp only [coe_image, coe_univ, Set.image_univ]
+    rintro _ ⟨p, rfl⟩ _ ⟨q, rfl⟩ h
+    simp only [hin.extend_apply] at h
+    have hx := congrArg (fun z => z.2.2.2.map Subtype.val) h; simp only [out, Option.map_some] at hx
+    rw [show p = q from Prod.ext (Prod.ext (Subtype.ext (Option.some.inj hx))
+      (Option.some.inj (congrArg (·.2.2.1) h))) (congrArg (·.2.1) h)]
+  obtain ⟨σ, hσ⟩ := exists_perm_extending _ _ hout
+  let e : W × H ↪ V × H := (Function.Embedding.subtype _).prodMap (.refl _)
+  let I : A → Equiv.Perm (V × H) := fun a =>
+    (Equiv.refl V).prodCongr ((Equiv.refl _).prodCongr
+      ((Equiv.swap none (some a)).prodCongr (.refl _)))
+  refine ⟨H, inferInstance, transport e σ, I, μ, fun h => ?_, ?_, fun a x y => ?_⟩
+  · simp only [μ]; split_ifs
+    exacts [prod_nonneg fun c _ => (hT _ _ (mem_filter.1 c.1.2).2).1 _, le_rfl]
+  · rw [Fintype.sum_prod_type, ← show ∏ c, ∑ w, f c w = 1 from prod_eq_one fun c _ => hf c,
+      Fintype.prod_sum f]
+    exact sum_congr rfl fun u _ => by
+      rw [Fintype.sum_eq_single (none, none) fun m hm => by simp [μ, hm]]; simp [μ]
+  by_cases hx : P0 x = 0
+  · simp [hx]
+  congr 1
+  have hx0 : x ∈ W0 := mem_filter.2 ⟨by by_contra h; exact hx (hP0 x h), hx⟩
+  have hφ : ∀ u, (transport e σ (I a (x, u, none, none))).1 = (u (⟨x, hx0⟩, a) : V) := fun u => by
+    have : I a (x, u, none, none) = e (inp ((⟨x, hx0⟩, a), u)) := by
+      simp only [I, Equiv.prodCongr_apply, Prod.map, Equiv.refl_apply]; rfl
+    rw [this, transport_apply, hσ _ (mem_image_of_mem _ (mem_univ _)), hin.extend_apply]; rfl
+  rw [step1, Fintype.sum_prod_type, sum_congr rfl fun u _ => Fintype.sum_eq_single (none, none)
+    fun m hm => by simp [μ, hm]]
+  simp only [μ, if_true, hφ]
+  rw [show (∑ u : C → W, if ((u (⟨x, hx0⟩, a) : W) : V) = y then ∏ c, f c (u c) else 0) =
+    ∑ u : C → W, (fun w : W => if (w : V) = y then (1 : ℝ) else 0) (u (⟨x, hx0⟩, a)) *
+      ∏ c, f c (u c) by simp [ite_mul],
+    prod_marg f hf _ (fun w : W => if (w : V) = y then 1 else 0)]
+  by_cases hy : y ∈ W
+  · rw [sum_eq_single ⟨y, hy⟩ (fun w _ hw => by simp [Subtype.ext_iff.not.1 hw]) (by simp)]
+    simp [f]
+  · rw [(hT a x hx).2.1 y hy]; exact sum_eq_zero fun w _ => by simp [show (w : V) ≠ y from
+      fun h => hy (h ▸ w.2)]
+
+/-- **N4b.** WF is necessary within finite-`H` realizations: with one action, `P_0 = δ_0` and the
+geometric conditional, any finite-`H` realization would give `Pg` (R1n, `r1n_k1`, reused). -/
+theorem n4b (H : Type) [Fintype H] (φ I : Equiv.Perm (ℕ × H)) (μ : H → ℝ) :
+    ¬ ∀ y, step1 φ I μ 0 y = geom y := by
+  classical
+  intro h
+  refine r1n_k1 H (I.trans φ) (fun s => if s.1 = 0 then μ s.2 else 0) fun τ => ?_
+  have hv : ∀ x, vtraj (K := 1) (I.trans φ) ((0 : ℕ), x) = τ ↔ τ 0 = 0 ∧ (φ (I (0, x))).1 = τ 1 :=
+    fun x => by rw [funext_iff, Fin.forall_fin_two]; simp [vtraj, eq_comm]
+  rw [tsum_eq_sum (s := univ.image fun x => ((0 : ℕ), x)) fun s hs => by
+    rcases s with ⟨v, x⟩; by_cases hv0 : v = 0
+    · subst hv0; exact absurd (mem_image_of_mem _ (mem_univ x)) hs
+    · simp [hv0], sum_image fun x _ y _ hxy => (Prod.mk.inj hxy).2]
+  by_cases h0 : τ 0 = 0
+  · rw [Pg, if_pos h0, ← h, step1]; simp [hv, h0]
+  · simp [Pg, h0, hv]
+
+/-- **N4c.** On a finite carrier, with one prior and one bijection `φ`, an arbitrary action family
+realizes only finitely many distinct one-step laws. -/
+theorem n4c [Fintype V] {H α : Type} [Fintype H] [DecidableEq H] (φ : Equiv.Perm (V × H))
+    (μ : H → ℝ) (I : α → Equiv.Perm (V × H)) : (Set.range fun a => step1 φ (I a) μ).Finite :=
+  (Set.finite_range fun ψ : Equiv.Perm (V × H) => step1 φ ψ μ).subset
+    (Set.range_comp_subset_range I fun ψ => step1 φ ψ μ)
+
+/-- The laws `L n` on `Bool`: `true` with probability `1/(n+2)`. -/
+noncomputable def L (n : ℕ) : Bool → ℝ := fun y => if y then 1 / (n + 2) else 1 - 1 / (n + 2)
+
+/-- **N4c countermodel.** The action alphabet `ℕ` with the pairwise distinct laws `L n` from
+`X_0 = false` has no realization on a finite carrier. -/
+theorem n4c_ctr {H : Type} [Fintype H] [DecidableEq H] (φ : Equiv.Perm (Bool × H)) (μ : H → ℝ)
+    (I : ℕ → Equiv.Perm (Bool × H)) : ¬ ∀ n y, step1 φ (I n) μ false y = L n y := by
+  intro h
+  refine Set.infinite_range_of_injective (f := L) (fun m n hmn => ?_) (((n4c φ μ I).image
+    fun F => F false).subset ?_)
+  · have := congrFun hmn true; simp only [L, if_true] at this; field_simp at this
+    exact_mod_cast (by linarith : (m : ℝ) = n)
+  · rintro _ ⟨n, rfl⟩; exact ⟨_, ⟨n, rfl⟩, funext (h n)⟩
+
+/-- **N4c control.** With all action-indexed laws equal, any action alphabet, `ℕ` included, is
+served by one finite realization with `I a = I_0` for every `a` (N4a with one action). -/
+theorem n4c_ctrl (P0 : V → ℝ) (T : V → V → ℝ) (W : Finset V) (hP0 : ∀ x ∉ W, P0 x = 0)
+    (hT : ∀ x, P0 x ≠ 0 → (∀ y, 0 ≤ T x y) ∧ (∀ y ∉ W, T x y = 0) ∧ ∑ y ∈ W, T x y = 1) :
+    ∃ (H : Type) (_ : Fintype H) (φ I₀ : Equiv.Perm (V × H)) (μ : H → ℝ), (∀ h, 0 ≤ μ h) ∧
+      ∑ h, μ h = 1 ∧ ∀ (a : ℕ) x y, P0 x * step1 φ ((fun _ => I₀) a) μ x y = P0 x * T x y := by
+  obtain ⟨H, _, φ, I, μ, h0, h1, h⟩ := n4a (A := Unit) P0 (fun _ => T) W hP0 fun _ => hT
+  exact ⟨H, inferInstance, φ, I (), μ, h0, h1, fun _ => h ()⟩
+
+end N4
+
 end FinCap3
 
 #print axioms FinCap3.r1
@@ -177,3 +314,8 @@ end FinCap3
 #print axioms FinCap3.pg_law
 #print axioms FinCap3.r1n_k1
 #print axioms FinCap3.r1n_ctrl
+#print axioms FinCap3.n4a
+#print axioms FinCap3.n4b
+#print axioms FinCap3.n4c
+#print axioms FinCap3.n4c_ctr
+#print axioms FinCap3.n4c_ctrl
