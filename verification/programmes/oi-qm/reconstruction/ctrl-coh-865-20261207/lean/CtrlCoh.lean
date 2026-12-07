@@ -15,6 +15,7 @@ import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Algebra.Order.Archimedean
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 import Mathlib.Data.ZMod.QuotientGroup
+import Mathlib.NumberTheory.Real.Irrational
 import OIBridge.EquivalenceChain
 
 namespace OIBridge.CtrlCoh
@@ -102,6 +103,17 @@ theorem coarseOp_column (σ : Equiv.Perm X) (y : Y) (hy : (fibre c y).Nonempty) 
   rw [← sum_div, ← Nat.cast_sum, tcount_colsum]
   have : ((#(fibre c y) : ℕ) : ℚ) ≠ 0 := by exact_mod_cast hy.card_pos.ne'
   exact div_self this
+
+/-- **E1, mixtures.** For a mixture of fibre-uniform preparations with weights `w`, the
+difference of test probabilities is the `w`-average of the fibre differences, so its size is at
+most the largest fibre difference: the maximum defining `d₀` is attained on single fibres. -/
+theorem hres_mixture_le {ι : Type*} (s : Finset ι) (w D : ι → ℚ) (hw : ∀ i ∈ s, 0 ≤ w i)
+    (h1 : ∑ i ∈ s, w i = 1) (B : ℚ) (hB : ∀ i ∈ s, |D i| ≤ B) :
+    |∑ i ∈ s, w i * D i| ≤ B := by
+  calc |∑ i ∈ s, w i * D i| ≤ ∑ i ∈ s, |w i * D i| := abs_sum_le_sum_abs _ _
+    _ = ∑ i ∈ s, w i * |D i| := sum_congr rfl fun i hi => by rw [abs_mul, abs_of_nonneg (hw i hi)]
+    _ ≤ ∑ i ∈ s, w i * B := sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hB i hi) (hw i hi)
+    _ = B := by rw [← sum_mul, h1, one_mul]
 
 /-! ### E1, separation: point-mass preparations -/
 
@@ -453,11 +465,27 @@ theorem angle_subgroup_dense (H : AddSubgroup Real.Angle) (hinf : (H : Set Real.
     obtain ⟨n, rfl⟩ := hx
     exact ⟨n, (Real.Angle.coe_zsmul n a).symm⟩
 
+/-- **Countermodel (d) and control D2(i): the planted rotation has infinite order.** Rotation of
+the circle by `α` with `α / π` irrational: no nonzero multiple of `α` is a multiple of `2π`. -/
+theorem rotation_infinite_order {α : ℝ} (hα : Irrational (α / Real.pi)) (n : ℤ) (hn : n ≠ 0) :
+    n • (α : Real.Angle) ≠ 0 := by
+  rw [← Real.Angle.coe_zsmul]
+  intro h0
+  obtain ⟨k, hk⟩ := Real.Angle.coe_eq_zero_iff.1 h0
+  apply hα
+  refine ⟨(2 * k / n : ℚ), ?_⟩
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn
+  simp only [zsmul_eq_mul] at hk
+  push_cast
+  rw [div_eq_div_iff hn' Real.pi_ne_zero]
+  linarith
+
 /-! ## Axiom audit -/
 
 #print axioms coarseOp_transport
 #print axioms coarseProb_eq_sum
 #print axioms coarseOp_column
+#print axioms hres_mixture_le
 #print axioms dpt_id
 #print axioms dfine_id
 #print axioms pointwise_obstruction
@@ -469,5 +497,6 @@ theorem angle_subgroup_dense (H : AddSubgroup Real.Angle) (hinf : (H : Set Real.
 #print axioms shiftFamily_not_semigroup
 #print axioms isolated_iff_finite
 #print axioms angle_subgroup_dense
+#print axioms rotation_infinite_order
 
 end OIBridge.CtrlCoh
