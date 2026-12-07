@@ -23,7 +23,8 @@ REV3_CITED=lean/cited.txt lake env sh -c "LEAN_PATH=\$LEAN_PATH:$OUT lean lean/C
 Outcome: exit status 0; output `lean/Census.out`, with the local worktree path prefix stripped from
 two compiler-warning lines. SHA-256 before the redaction is
 `fc62adeb971f2c3daec60df200313c25dcf27cfe0ee08610328fcb4954cee989`; after it,
-`f89b761f7a986e0f7f62b54fbf6ac75ed7cbcfff6bb95145f80228e7e7edf19d`. `lean/cited.txt` is the output of
+`f89b761f7a986e0f7f62b54fbf6ac75ed7cbcfff6bb95145f80228e7e7edf19d`. Its last line is a time and memory
+measurement, not compiler output, and is not part of the expected output. `lean/cited.txt` is the output of
 `comp/cited_list.py` (669 identifiers).
 
 ## 2. C1 totals
@@ -37,7 +38,7 @@ two compiler-warning lines. SHA-256 before the redaction is
 | Carriers (structures and predicates with a bijective-type field or body) | 58 |
 | Typed declarations | 2,181 (2,086 in `OIBridge`) |
 | Typed, hits in hypotheses only | 724 |
-| Typed, a hit in the conclusion (*constructs*) | 1,457 |
+| Typed, a hit in the conclusion (1,457, of which rows with hits in both positions were treated as hypothesis rows in §4) | 1,457 |
 | Typed hypothesis-only rows whose proof uses an inverse-dependent constant (transitively) | 357 |
 | Cited declarations whose proof uses one | 161 |
 
@@ -67,6 +68,10 @@ Hand adjudication was done only for the 35 cited declarations that are typed in 
 position and use an inverse-dependent constant. It was made from each row's hit kinds and module,
 not from a full reading of each proof. The other 2,146 typed rows keep the mechanical C1
 classification: *constructs* (a conclusion hit), *eliminable* (no use), or *uses, not adjudicated*.
+Fifteen further cited rows that use an inverse-dependent constant have conclusion-position hits only
+and are classed *constructs* without adjudication; several are equivalences whose one direction
+consumes a bijective carrier (`RootedClassification.finiteRootedRealizable_iff_pper`,
+`Equivalence.finite_horizon_equivalence`).
 
 | Rows | Hit | Adjudication | Class |
 |-|-|-|-|

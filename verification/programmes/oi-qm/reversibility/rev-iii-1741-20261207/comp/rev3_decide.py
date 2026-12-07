@@ -55,7 +55,7 @@ NEED = [
      "control", "none",
      [("RevIII", "k1_eventual_image")],
      []),
-    ("control Lemma 3 literal clause: counting measure on the whole carrier invariant",
+    ("control Lemma 3 literal clause: counting measure on the whole carrier invariant (full support; W2s = G there by REV-FR FR-3)",
      "control", "G",
      [("RevIII", "k1_specialization")],
      [("RevIII", "k0_lemma3_literal_countermodel")]),
@@ -74,7 +74,7 @@ NEED = [
     ("control C5: the permutation matrix of the update is unitary",
      "control", "G",
      [("ForwardChannel", "pushMat_mem_unitaryGroup_iff")],
-     []),  # REV-FR C3 (W2s, not bijective) with the iff; REV-MIN verdict
+     [("RevIII", "k0_nat1_w2s_not_sufficient")]),  # with the iff: c3 satisfies W2s and its matrix is not unitary
 ]
 
 

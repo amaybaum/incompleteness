@@ -35,8 +35,8 @@ SHA-256:
 f89b761f7a986e0f7f62b54fbf6ac75ed7cbcfff6bb95145f80228e7e7edf19d  lean/Census.out
 61ec28f105bad733b0fd8b49bac1db96d3e9e9196e85dc811d4ee735772970ba  comp/rev3_enum.py
 d52ad40be138fdc17b8940cd0e260ec2863afaddbd3d08b246aa0ec11d821207  comp/rev3_enum.out
-9d74dc85e44e4e17bdbf1e268128ea18d32a875526178ec5f9529f4fa4aaa037  comp/rev3_decide.py
-54e09734a4854ded7bcbd63da82b83adcd79ddfc3ee0ac0850a6eca10de1a201  comp/rev3_decide.out
+4e4c7ec77388f50c9e5de6ee283a92ac25fef7c3848430aabc8b8d1719b16fc2  comp/rev3_decide.py
+f6bfebf90b80d5500e8464826cb4007e8edd0346283014d8aabca50b73ff27bf  comp/rev3_decide.out
 ```
 
 **Outcome.** `RevIII.lean`, 552 lines: exit status 0, no error. Three warnings, all of them `push_neg`
@@ -92,20 +92,23 @@ NEED Nat     none  Nat-2 physical identification of §3.4's characterization the
 NEED Nat     none  Nat-3 item (iv) applied to nature: max-entropy invariant law on the finite representative
 NEED control none  control S <=> D <=> Q_fb and the characterization theorem (forward realizations)
 NEED control none  control Lemma 3 measure selection, eventual-image representative
-NEED control G     control Lemma 3 literal clause: counting measure on the whole carrier invariant
+NEED control G     control Lemma 3 literal clause: counting measure on the whole carrier invariant (full support; W2s = G there by REV-FR FR-3)
 NEED control G     control doubly stochastic marginal of §3.2 (uniform prior; W2s = G there by REV-FR FR-3)
 NEED control FIW4  control CP-indivisibility of §3.2 as a channel family, with P-indivisible input
 NEED control FIW4  control recurrence-scale P-indivisibility of §2.3 (return within the horizon)
 NEED control G     control C5: the permutation matrix of the update is unitary
 OBS forces at most: FIW4
 OUTCOME: keep (need(r) = G for Nat-1 Main §4.5 falsifiability statement: the hidden sector is a deterministic bijection)
-GLOB (keep G as a local hypothesis): control Lemma 3 literal clause: counting measure on the whole carrier invariant | control doubly stochastic marginal of §3.2 (uniform prior; W2s = G there by REV-FR FR-3) | control C5: the permutation matrix of the update is unitary
+GLOB (keep G as a local hypothesis): control Lemma 3 literal clause: counting measure on the whole carrier invariant (full support; W2s = G there by REV-FR FR-3) | control doubly stochastic marginal of §3.2 (uniform prior; W2s = G there by REV-FR FR-3) | control C5: the permutation matrix of the update is unitary
 LAYER-0 TEST: not applicable (it governs non-keep outcomes only)
 ```
 
 **Verdict.** The preregistered rule returns **keep**. The only row with `need = G` is Nat-1, whose
 content, "a deterministic bijection on a set", is item (iii)'s own assertion about nature. Nat-2
-and Nat-3 need no condition from the chain. Observation forces at most FI∞ ∧ W4 (REV-OBS, REV-RED),
+needs no condition at law level; Nat-3 needs none on the eventual-image representative,
+whose counting law Main §1.2 states has neither equal-size visible fibres nor the uniform-prior
+statistics of the original description. `k1_eventual_image` proves that the uniform law on E attains
+the maximal entropy, not that it is the unique maximizer. Observation forces at most FI∞ ∧ W4 (REV-OBS, REV-RED),
 and no new proof here shows that it forces G. The rule therefore returns keep through Nat-1 for any
 values of the other rows: within §6 as frozen, keep is fixed by the choice of `Nat`, not by the
 mathematics of the other rows. That is a property of the plan, recorded for the owner, and the
@@ -114,16 +117,48 @@ outcomes and was not evaluated.
 
 **Results that keep G as a local hypothesis** (on the chain, finite carriers): Lemma 3's clause that
 the counting measure on the whole carrier is invariant; the doubly stochastic marginal of §3.2 under
-the uniform full-support prior, where W2s equals G; and C5, unitarity of the update's permutation
+the uniform full-support prior, where W2s equals G (on the chain; off it, E1 is necessary
+and sufficient and strictly weaker than G: `k3`, `unif_iff_E1`, `k3_sharpness`); and C5, unitarity of the update's permutation
 matrix. Each has a weaker local route: K1, the eventual-image representative, with no condition; K3,
 a uniform marginal at every step, or (IP); and C5 has none on the menu.
 
 **Results that do not need G** (finite carriers): the law-level equivalence S ⇔ D ⇔ Q_fb with
 forward realizations (none); the measure selection on the eventual-image representative (none);
-CP-indivisibility as a channel family and recurrence-scale P-indivisibility (FI∞ ∧ W4).
+CP-indivisibility as a channel family and recurrence-scale P-indivisibility (FI∞ ∧ W4 on the chain; the indivisibility conclusions need only
+W4 at the return with a non-permutation rooted map, and FI∞ only makes the family trace
+preserving).
 
 A kernel theorem certifies the stated implication, not the physical standing of FI∞, W4, W2s or
 (IP).
+
+### 4.1 The owner's question
+
+**The owner's question (#914 comment 7483140555, `amaybaum`).** "The decisive question is whether any substantive established result requires reversibility as a general foundational commitment, rather than as a local theorem hypothesis." Among the results this record examines, none does. The only row that needs G as a statement about nature is Nat-1, whose content is item (iii) itself; on a finite representative restricted to the eventual image it needs nothing (`evImg_bijOn`), and it needs G only for whole-carrier uniform-prior statistics or an infinite carrier. Lemma 3's whole-carrier counting clause and C5 need G as a local hypothesis, necessary and sufficient (`k0_lemma3_literal_countermodel`, `pushMat_mem_unitaryGroup_iff`). The §3.2 doubly stochastic marginal needs exactly E1, which is strictly weaker than G (`k3`, `unif_iff_E1`, `k3_sharpness`). CP- and recurrence-scale P-indivisibility need W4 (`fwd_pIndivisible_of_return_nonperm`, `PhiF_cpIndivisible`). The answer is not corpus-wide. Unclassified: the eight unadjudicated cited rows of `CENSUS.md` §4, two of them cited by Main (`routed_forces_indivisible_somewhere`, `routedAtStorage_forces_indivisible_somewhere`); the fifteen cited inverse-using rows with a conclusion hit, classed *constructs* without reading; Main's Liouville continuum limit (§1.2), the C1-witness of §3.4, the cone of §3.3, §4.6 and the readback and stochastic-inverse lemmas of §2.3; and every match outside Main.
+
+Classes: (A) needs G globally, independently of the posit's wording; (B) needs G only as a local hypothesis; (C) a weaker condition suffices; (D) needs nothing. The frozen verdict (keep) is unchanged by this section. Classes and witnesses as given by the independent review of this record; the rows marked unclassified carry the reviewer's reading, which is not kernel-backed.
+
+| Result | Class | Kernel witness |
+|-|-|-|
+| Nat-1, §4.5 "a deterministic bijection on a set" | (A) only by the posit's own wording. Independently of the wording: (D) on the finite representative restricted to E; G needed for whole-carrier uniform-prior statistics or an infinite set | `k0_nat1_w2s_not_sufficient`; `evImg_bijOn` |
+| Nat-2, physical identification (law level) | (D) | `k0_fwd_equivalence` |
+| Nat-3, item (iv) on nature | (D) on E; the whole-carrier counting form is row L3 below | `k1_eventual_image` |
+| S⇔D⇔Q_fb, characterization theorem | (D) | `k0_fwd_equivalence`, `k0_fwd_specialization` |
+| L3: Lemma 3 counting measure on the whole carrier | (B), G necessary and sufficient | `k1_specialization` + `k1_unif_invariant` (or `counting_invariant`); `k0_lemma3_literal_countermodel` |
+| §3.2 DS marginal, uniform prior | (C): E1 necessary and sufficient. As Main states it ("the marginal of a bijection"), G enters as a local hypothesis (B) | `k3`, `unif_iff_E1`, `k3_sharpness`, `k3_specialization`, `k0_ds_countermodel` |
+| §3.2 CP-indivisibility (channel family) | (C): W4 (+FI∞ for trace preservation) | `k0_cp_indivisible`, `PhiF_cpIndivisible`, `k0_cp_countermodel` |
+| §2.3 recurrence-scale P-indivisibility | (C): W4 | `fwd_pIndivisible_of_return_nonperm`, `m3_facts` |
+| C5, unitarity of the update's permutation matrix | (B), G necessary and sufficient | `pushMat_mem_unitaryGroup_iff` |
+| Census: `invariance_does_not_select` | (D) on E | `k1_eventual_image` |
+| Census: `D_imp_Qfb` | (D) | `k0_fwd_equivalence` |
+| Census: `EquivalenceChain.isDiag_Phi` | (D) | REV-MIN `PhiF_isDiag` |
+| Census: `EquivalenceChain/DilationChoice.permMatrix_mem_unitaryGroup` | (B) | `pushMat_mem_unitaryGroup_iff` |
+| Census: `rootedMap_periodic`, `pper_of_finiteRootedRealizable` | (C): W2s | REV-FR FR-1 (off `main`) |
+| Census: 7 Quasilocal/SecondOrderDrive rows | (B) within item (xiii): bijective by construction. Retiring (iii) moves the commitment to (xiii) | `a2_every_substratum`, `ruleDynamics` (cited) |
+| Census: 13 LiftAudit/LiftSource/DerivedQ3/ExecSource rows | outside (iii): operator-basis or layer permutations | none needed |
+| Census, unadjudicated (8): `PhysicalC4Discharge.routed_forces_indivisible_somewhere`, `PhysicalC4StorageReadback.routedAtStorage_forces_indivisible_somewhere` (both cited in Main) | unclassified in the record. Reviewer's reading, not kernel-backed: G enters through `rootedMap_periodic` of a `RootedRealization`. W2s or an explicit return (W4) probably suffices, as for REV-MIN's forward forms. Not proved here | none |
+| `Reciprocity.theorem_19` (SM Thm 19) | unclassified in the record. Reviewer's reading: (B). The hypothesis φ⁻¹ = TφT (T-invariance, SM Thm 17, of the (xiii) second-order update) already entails bijectivity | none |
+| `StructuralClosure.bijectiveOperator_conjTranspose`, `LiftSource.correlationExtension_preservesDiag` (GR) | unclassified in the record. Reviewer's reading: (B), a permutation operator taken as hypothesis | none |
+| `ThermalOrientation.transported_gibbs`, `PairIdentification.twoBranch_of_signed_spectral_classification`, `MinimalRepertoire.phaseFree_of_cyclic` (GR) | unclassified in the record. Reviewer's reading: outside (iii). The permutation relabels levels or the operator repertoire | none |
 
 ## 5. Classification (§A.31)
 
@@ -154,6 +189,8 @@ or add a hypothesis on the law (K3, IP). They do not leave the uniform-prior sta
 7. The census and `RevIII.lean` were built against a Lean environment whose `OIBridge` sources come
    from `4a2c1d9b`. They are byte-identical to the base's (`CENSUS.md` §1).
 8. The plan's 1,500-line stop was not reached (808 new lines).
+9. Nat-1 is read by its wording and Nat-2 by its mathematics. Read by its wording, Nat-2 ("the physical identification of nature with its deterministic ontology") would also need G; the outcome is unchanged. Nat-1 restates item (iii), so under §6 as frozen the outcome keep was settled when the plan placed it in `Nat`. With Nat-1 outside `Nat`, every remaining Nat row needs none, and a non-keep outcome would still require the Layer-0 test, which was not evaluated.
+10. `lean/Census.out` ends with the line `296.17 s 4050288 KB`, a time and memory measurement printed by the run's wrapper, not compiler output. It is kept as generated and is not part of the expected output (`CENSUS.md` §1).
 
 ## 7. §A.42 item 8 trace
 
@@ -161,8 +198,9 @@ or add a hypothesis on the law (K3, IP). They do not leave the uniform-prior sta
 |-|-|-|
 | REV-FR `c3_support_return_not_bijective`, `fr3_full_support` (branch `research/rev-fr-1741-20261206`) | Nat-1 countermodel; W2s = G at full support | support off `main` (gap) |
 | REV-MIN `ForwardChannel`, `ForwardOrder` (`research/rev-min-1741-20261206`) | CP-indivisibility and P-indivisibility rows, `m2`, `m3_facts`, C5 | support off `main` (gap) |
-| REV-OBS `InterventionNecessity` (`research/rev-obs-1741-20261206`) | `E1`, `six`, `hidMerge`, `uniformReal`; observation forces at most FI∞ ∧ W4 | support off `main` (gap) |
+| REV-OBS `InterventionNecessity` (`research/rev-obs-1741-20261206`) | `E1`, `six`, `hidMerge`, `uniformReal`; the 642/1,482/104 tally replayed in §3; observation forces at most FI∞ ∧ W4 | support off `main` (gap) |
+| `4a2c1d9b` (Lean environment's `OIBridge` source) | kernel read for the census and `RevIII.lean`; byte-identical to the base | support on `main` |
 | REV-RED (`research/rev-red-1741-20261207`) | observation forces at most FI∞ ∧ W4 under Red | support off `main` (gap) |
-| #914 comment 7482199278, #1741 comment 7479986709 | resumption authority; the plan | provenance |
+| #914 comments 7482199278 and 7483140555, #1741 comment 7479986709 | resumption authority; the owner's decisive question; the plan | provenance |
 
 This record lands no earlier than the four predecessor records (plan §8).
