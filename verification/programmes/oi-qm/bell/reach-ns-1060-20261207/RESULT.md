@@ -11,7 +11,9 @@ NLREACH-1060 at `bc9caaa4f9e8f164067e95f591ce6077dfad646d` (branch
 `research/nlreach-1060-20261206`, on NPREP-1060 at `6dbe6c5b`, on `main` at `2f8544bbd`); branch
 `research/reach-ns-1060-20261207`. No premise, posit-ledger entry, manuscript, registry or CI file
 is changed. Record reach enters only as the named hypothesis H-REACH. Review status: the one
-independent non-author result review the authorization requires is pending.
+independent non-author result review the authorization requires was made at `084cd8b1`, verdict
+ACCEPT WITH FIXES; fixes F1–F6 are applied in this commit; the post-stop deviation (F2, §6) awaits
+the owner's decision.
 
 Goal link (§A.47): lane 5 (#1060, BELL-SEL and BELL-QSET, under #868); the owner's Q2 and Q3 (#914
 comment 7463668990). The unit decides whether a stated lattice condition on native record reach
@@ -38,9 +40,14 @@ value, and a non-wing site `jB` whose rule, for fixed non-wing inputs and A's va
 B's; then R-pair at every `t = n + 2` for every pair of states), `injA_of_reads`, `injB_of_reads`
 (the syntactic form: `jA` does not read B and its rule is injective in A's value; `jB`'s rule is
 injective in B's value), `lreach_sum` (the sum rule on any finite graph with `A ∈ N jA`,
-`B ∉ N jA`, `B ∈ N jB`) and `trp_sum` (the bound, every initial law, every common readout delay).
-The kernel statement is stronger than the preregistered sentence: the own-value and non-adjacency
-hypotheses are not used (§3).
+`B ∉ N jA`, `B ∈ N jB`) and `trp_sum` (the bound on such graphs, every initial law, every common
+readout delay). For L-REACH the kernel statement is stronger than the preregistered sentence: the
+own-value and non-adjacency hypotheses are not used (§3). For the sum-rule clause the kernel needs
+the ordered criterion in graph form (lreach_sum's hypotheses on jA, jB); the clause is established
+only on graphs meeting it. Where it fails it is not established: on the Z_2 ring of 4 with wings 0
+and 2, R-pair fails for the sum rule at t = 2, 3, 4 (exchanging the two wings commutes with the
+update and leaves every non-wing history unchanged, while it changes the wing pair at t whenever
+the two pairs differ). The preregistered sentence is printed with "below" changed to "above".
 
 **PROVED (corollary), T-RP.** For every finite V, finite abelian site group G and rule F of ledger
 form (xiii), every initial law (arranged sets and pre-setting heralds included), every kick pair and
@@ -51,7 +58,7 @@ deterministic functions of the state at t and the settings), via `hreach_rdet` (
 R-det) and `rdet_chsh_le_two` (R-det with cell no-signalling gives |S| ≤ 2, through NLREACH's
 `lrc_chsh_le_two`). T-RS, the abstract form (cell no-signalling and R-tab give |S| ≤ 2):
 `trs_chsh_le_two`; `rdet_rtab` (R-det implies R-tab). Sharpness, one witness per dropped
-hypothesis:
+hypothesis (proved after the Lean stop, pending the owner's decision, §6):
 
 - drop H-REACH: W (NLREACH, Z_4 triangle): `w_history_constant` (C's complete history over
   t'' ≤ 1 is constant on the support), `w_history_ns`, `w_rpair_fails`, `w_rtab_fails`; |S| = 3
@@ -60,7 +67,7 @@ hypothesis:
   support), `r4_history_signals` (a history cell signals); |S| = 3 (NLREACH's `r4_chsh`);
 - drop (xiv): `md_witness` (setting-dependent weights, CHSH 8/2 = 4; abstract, not a lattice
   instance);
-- drop complete detection: `detection_witness` (CHSH 8/2 = 4; abstract);
+- drop complete detection: `detection_witness` (CHSH 8/2 = 4; abstract, not a lattice instance);
 - history form weakened to single-time cells: `pad_witness` (y_A = r₁ + r₂, y_B = r₁ + r₂ + ab over
   two records: every single-time cell no-signalling, R-det in the history cells, a history cell
   signals, CHSH 16/4 = 4; abstract, lattice realization open).
@@ -74,16 +81,16 @@ about the physical lattice is made; Main is not edited.
 (§2, §4).
 
 **N-NEC.** Direction 1 proved (`nnec_dir1`: under (xiv) and cell no-signalling, |S| > 2 implies a
-record cell in which R-tab fails and a positive-weight state of it whose response tables are not
-local, that is, depend on the remote setting). Direction 2 refuted (`nnec_dir2_fails`: y_A = u + b, y_B = u, u
-uniform on Z_2, one record cell: no-signalling, R-tab false, a response depending on the remote
-setting, and |S| ≤ 2 for every pair of outcome functions into [−1, 1]). R-tab with cell
-no-signalling is sufficient and not necessary for the bound; the exact condition for two-outcome
+record cell in which R-tab fails and a positive-weight state of it at which some response table
+depends on the remote setting). Direction 2 refuted, by post-stop work pending the owner's decision
+(§6) (`nnec_dir2_fails`: y_A = u + b, y_B = u, u uniform on Z_2, one record cell: no-signalling,
+R-tab false, a response depending on the remote setting, and |S| ≤ 2 for every pair of outcome
+functions into [−1, 1]). R-tab with cell no-signalling is sufficient and not necessary for the bound; the exact condition for two-outcome
 boxes is locality of the law's box (Fine 1982, Main ref. [25]), cited and not formalized here.
 
 **L-COLLAPSE: paper, not formalized.** The screening equivalence of plan §4 is left at the paper
-argument the plan states; the Lean stop of §6 was passed before it was reached. Its status is open
-at kernel level.
+argument the plan states; the Lean stop of plan §8 (see §6) was passed before it was reached. Its
+status is open at kernel level.
 
 **Z_2 census** (`comp/census.py`, exhaustive exact, over green controls; counts, not a control).
 Generated line: "890359 of 1443031 laws admitted under history-form H-REC-R with D >= 2, t = 2 fail
@@ -92,8 +99,9 @@ ring bound stays open by this route. Of the admitted laws, 252380 fail R-tab (ru
 11, 13, 14])." Every admitted law of the six rules injective in a neighbour's value (3, 5, 6, 9, 10,
 12) satisfies R-pair at D ≥ 2, t = 2, in agreement with L-REACH. Every law admitted under the
 history form is admitted under NLREACH's single-time standard (checked law by law), so E-6's
-exhaustive maximum (S* = 2, NLREACH `comp/e6.out`) holds for all of them: on this grid the bound of
-2 holds for 252380 admitted laws for which neither T-RP nor T-RS applies. Totals:
+exhaustive maximum (S* = 2, NLREACH `comp/e6.out`; exhaustive exact computation, not kernel, off
+`main`) holds for all of them: on this grid the bound of 2 holds for 252380 admitted laws for which
+neither T-RP nor T-RS with the history record applies. Totals:
 
 | group | laws | admitted (history form) | admitted (single-time) | R-pair | R-det | R-tab |
 |---|---|---|---|---|---|---|
@@ -160,8 +168,9 @@ R-pair; 1068 of 1068 seeded sampled laws are classified identically by the indep
 
 ## 5. Hidden assumption (§A.31)
 
-Classification: NEW. The plan named as most likely wrong that record reach is the separating axis.
-Two measurements confirm it. In the kernel, N-NEC direction 2 fails: R-tab, and with it record
+Classification: NEW for the census measurement; CONFIRMING for N-NEC direction 2, whose failure the
+plan expected. The plan named as most likely wrong that record reach is the separating axis. Two
+measurements confirm it. In the kernel, N-NEC direction 2 fails: R-tab, and with it record
 reach, is sufficient and not necessary for |S| ≤ 2. On the Z_2 ring of 6, 890359 of the 1443031
 laws admitted under history-form H-REC-R with D ≥ 2, t = 2 fail R-pair and 252380 fail R-tab, yet
 E-6 bounds all of them at 2. Record reach accounts for the bound on the injective rules (L-REACH)
@@ -176,16 +185,19 @@ correlations by native records. POSITIVE: for the reference sum rule the marker 
 ## 6. Discrepancies
 
 - The plan's Lean stop (beyond 600 lines: keep the strongest proved statement, name the gap) was
-  crossed at 631 lines when T-RP compiled. Work continued through the sharpness witnesses and
-  N-NEC; the file is 762 lines. Everything in it compiles without `sorry`, and nothing proved after
-  the stop changes a target, control or decision rule; L-COLLAPSE (plan step 2) was not formalized.
+  crossed at 631 lines when T-RP compiled. Work continued past the stop through the sharpness
+  witnesses and N-NEC direction 2; the file is 762 lines and compiles without sorry. The sharpness
+  lines of T-RP, the refutation of N-NEC direction 2 and the kernel part of §5 rest on that
+  post-stop work; acceptance of the deviation is put to the owner. L-COLLAPSE (plan step 2) was not
+  formalized.
 - K3 measures more than the plan states: wings at D = 1, 2, 3 and t = 2, 3, plus a t = 1
   countercontrol.
 - The census groups D = 1 laws at t = 1 and t = 2 together; the plan's "D = 1, t = 1 apart" is read
   as reporting both apart from D ≥ 2, t = 2.
 - The census took 8 min 22 s (plan: about 7 minutes), within the one-hour stop; most of it is the controls.
-- The primary verdict's kernel statement is stronger than the preregistered sentence (§1, §3); the
-  preregistered sentence is printed as written.
+- The primary verdict's kernel statement is stronger than the preregistered sentence for L-REACH
+  and carries a graph condition (lreach_sum) that the sentence's sum-rule clause does not state
+  (§1); the sentence is printed with "below" changed to "above".
 
 ## 7. Open items
 
@@ -248,5 +260,5 @@ c02dea05fda88e8d8d81aa700ef46bfe54f6c3870d702714ee29f4db0341f482  ../nlreach-106
 | NLREACH-1060 (`bc9caaa4`): `NLReach.lean` (`upd`, `cur`, `NbrReading`, `lrc_chsh_le_two`, W, R4) | every kernel statement here imports it; T-RP's bound uses `lrc_chsh_le_two` | support off `main`; this branch descends from it, and it lands no later than this record |
 | NLREACH-1060: `comp/nl.py`, `comp/controls.py`, `comp/e6.py`, `comp/e6.out` | K3, the census grid, its cross-checks, and the carried-over E-6 maximum | support off `main`, as above |
 | NPREP-1060 (`6dbe6c5b`): S2 totals | K3's expected totals, reproduced by this unit's run of NLREACH's evaluator | support off `main`; NLREACH descends from it |
-| `chsh_pointwise` (`ClassicalComposition.lean`), Main §3.3 | cited context; not used by any statement here | on `main` |
+| `chsh_pointwise` (`ClassicalComposition.lean`), Main §3.3 | the restatement in `NLReach.lean` is used by `nnec_dir2_fails` and by T-RS's lemmas `abs_chshTerm_local` and `cell_bound_rtab`; Main §3.3 is cited context | statement on `main`; the restatement used is support off `main`, as NLREACH above |
 | Issue comments named above | plan, authorization and directions | provenance, quoted with author and time |
