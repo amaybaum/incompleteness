@@ -518,6 +518,56 @@ theorem n2 (w : Ω → ℝ) (hw0 : ∀ ω, 0 ≤ w ω) (hw1 : ∑ ω, w ω = 1) 
 
 end N2
 
+/-! ## 4. W: the stochastic-inverse step under finite forward closure -/
+
+section W
+
+variable {ι : Type*} [DecidableEq ι]
+
+/-- FCR: every state lies in a finite set closed under the support of `A`. -/
+def FCR (A : ι → ι → ℝ) : Prop := ∀ i, ∃ S : Finset ι, i ∈ S ∧ ∀ k ∈ S, ∀ j, A k j ≠ 0 → j ∈ S
+
+/-- **W.** On any carrier, stochastic `A`, `B` with `AB = I` and FCR for `A` make `A` a
+permutation matrix. -/
+theorem w_perm {A B : ι → ι → ℝ} (hA : RowStoch A) (hB : RowStoch B) (hAB : RInv A B)
+    (hF : FCR A) : IsPerm A := by
+  choose κ hκ using fun i => hasSum_one_ne_zero (hA i).2
+  have hinj : Function.Injective κ := fun i i' h => disjoint_rows hA hB hAB (hκ i) (h ▸ hκ i')
+  have hsurj : Function.Surjective κ := fun i => by
+    obtain ⟨S, hi, hS⟩ := hF i
+    have hS' : S.image κ = S := eq_of_subset_of_card_le (fun j hj => by
+      obtain ⟨k, hk, rfl⟩ := mem_image.1 hj; exact hS k hk _ (hκ k))
+      (card_image_of_injective _ hinj).ge
+    obtain ⟨k, -, hk⟩ := mem_image.1 (hS'.symm ▸ hi); exact ⟨k, hk⟩
+  have honly : ∀ i k, A i k ≠ 0 → k = κ i := fun i k hk => by
+    obtain ⟨i'', rfl⟩ := hsurj k; rw [disjoint_rows hA hB hAB (hκ i'') hk]
+  have hone : ∀ i, A i (κ i) = 1 := fun i =>
+    (hasSum_single (κ i) (fun k hk => by by_contra h; exact hk (honly i k h))).unique (hA i).2
+  exact ⟨Equiv.ofBijective κ ⟨hinj, hsurj⟩, fun i => point_of_one (hA i).1 (hA i).2 (hone i)⟩
+
+/-- FCR is strictly weaker than a finite carrier: the identity on `ℕ` has it. -/
+theorem w_id_fcr : FCR (fun i j : ℕ => if i = j then (1 : ℝ) else 0) := fun i =>
+  ⟨{i}, mem_singleton_self i, fun k hk j h => by
+    simp only [mem_singleton] at hk ⊢; subst hk; by_contra hj; exact h (if_neg fun e => hj e.symm)⟩
+
+/-- FCR is not necessary: the translation on `ℤ` is a permutation matrix failing FCR. -/
+theorem w_zshift : IsPerm (fun i j : ℤ => if i + 1 = j then (1 : ℝ) else 0) ∧
+    ¬ FCR (fun i j : ℤ => if i + 1 = j then (1 : ℝ) else 0) := by
+  refine ⟨⟨Equiv.addRight 1, fun i j => rfl⟩, fun h => ?_⟩
+  obtain ⟨S, h0, hS⟩ := h 0
+  have : ∀ n : ℕ, (n : ℤ) ∈ S := fun n => Nat.rec (motive := fun n : ℕ => (n : ℤ) ∈ S) h0
+    (fun n ih => hS _ ih ((n + 1 : ℕ) : ℤ) (by push_cast; simp)) n
+  exact Set.infinite_of_injective_forall_mem Nat.cast_injective this S.finite_toSet
+
+/-- **W countercontrol.** The shift on `ℕ` has `AB = I` and one-point row supports, and fails
+FCR (it is not a permutation, `t1_one_sided_fails`). -/
+theorem w_shift : (∀ i, {j | shiftP i j ≠ 0}.Finite) ∧ ¬ FCR shiftP := by
+  obtain ⟨hP, hQ, hPQ, hn⟩ := t1_one_sided_fails
+  exact ⟨fun i => (Set.finite_singleton (i + 1)).subset fun j hj => by
+    by_contra h; exact hj (if_neg h), fun h => hn (w_perm hP hQ hPQ h)⟩
+
+end W
+
 end FinCap3
 
 #print axioms FinCap3.r1
@@ -534,3 +584,7 @@ end FinCap3
 #print axioms FinCap3.cmi3_eq
 #print axioms FinCap3.n2_cmi3
 #print axioms FinCap3.n2
+#print axioms FinCap3.w_perm
+#print axioms FinCap3.w_id_fcr
+#print axioms FinCap3.w_zshift
+#print axioms FinCap3.w_shift
