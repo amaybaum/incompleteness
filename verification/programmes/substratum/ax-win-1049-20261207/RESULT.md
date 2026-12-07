@@ -3,10 +3,11 @@
 **Standing.** Execution of the plan in `PLAN.md` (posted on #1049, comment 7474057074; the file is the
 posted plan text, sha256 `78010b29f35b679bfeb2f527b3349b91e883cedd83071ba6123b4252f28f6e7c`), on branch
 `research/ax-win-1049-20261207`, based on AX-CH's head `b2ac5bf8511766d646e7e11716baee7872bda35b`
-(which contains JET-T's head `d6ef72c8d8851b6b08d595d1773432f6c143f8cc`, itself on `main` at
+(which contains JET-T's head `d6ef72c8d8851b6b08d595d1773432f6c143f8cc`, itself based on `main` at
 `2f8544bbd283031068d58b85402967915ad7ea9e`). Not merged. Written by the designated writer. The one
-independent non-author result review the authorization provides for is pending; until it is recorded,
-the results below are the writer's.
+independent non-author result review the authorization provides for was made at
+`8960c29f12571b29c11de3656139b2b457520994`, verdict ACCEPT WITH FIXES; its fixes F1–F9 are applied
+in the commit that follows that head.
 
 - **Authority.** Owner `amaybaum`, 2026-12-07, recorded at #1049 comment 7474464474 and #914 comment
   7474463908: answer "Execute (Recommended)", option text "Run as posted on a research branch from
@@ -31,23 +32,25 @@ every control is green. Kernel verdicts are read from the compiler exit status (
 (`lean/lean_output.txt`): each of the 20 printed theorems depends only on `propext`,
 `Classical.choice` and `Quot.sound`; the module contains no `sorry`, `admit` or `native_decide`.
 
-- **P-AX(NC): established**, lower bound under NC₁ and two-sided under NC₂ [paper on K; the
-  diagonalization of circulant operators cited for the upper half; τ_ax only for the upper half].
-  For an axis map f in T_ax(κ), 0 ≤ κ ≤ 1, along every family with A/ℓ² → ∞: under NC₁,
-  τ(T) ≥ τ_ax(T) ≥ c_P(κ) − o(1); under NC₂, τ_ax(T) ≤ c_P(κ) + o(1). c_P(κ) > 0 iff κ ≠ 1/3 [K].
-  κ ∈ {0, 1} with C_F > 0 is included. Monotonicity and covariance of f are not used.
-- **P-SHARP: established** [paper on K; CC-SHARP]. The residual-agnostic threshold is of order ℓ²;
+- **P-AX(NC): established**, lower bound under NC₁ and two-sided under NC₂ [paper on K; the upper half also on [EA]
+  (DFT diagonalization of circulant operators and Parseval on ZMod N, not kernel-checked); τ_ax only for the upper half].
+  Under H-ARCH and R-SITE, for an axis map f in T_ax(κ), 0 ≤ κ ≤ 1, along every family with
+  A/ℓ² → ∞: under NC₁, τ_ax(T) ≥ c_P(κ) − o(1), and τ(T) ≥ τ_ax(T) when f is the axis map of a rule
+  F ∈ T; under NC₂, τ_ax(T) ≤ c_P(κ) + o(1). c_P(κ) > 0 iff κ ≠ 1/3 [K]. κ ∈ {0, 1} with C_F > 0 is
+  included. The bounds on τ_ax use no monotonicity or covariance of f; the step τ ≥ τ_ax needs F ∈ T,
+  whose axis maps are monotone and covariant (AX-CH `axis_mono`, `axis_cov`).
+- **P-SHARP: established** [paper on K; (ii) also on the [EA] norm bound of the upper half; CC-SHARP]. The residual-agnostic threshold is of order ℓ²;
   the forcing is not a member of T. Along A ≤ (C_F/|κ − 1/3|)ℓ²(1 − δ), no lower bound on τ derived
   from the κ-scheme comparison and |r| ≤ C_F alone holds; along A/ℓ² → ∞ the P-AX bound with
   |r| ≤ C_F at every site holds. The constant between is not decided.
 - **N-AX(2) for the class: not established.** No proof of NC (Stage 2(a)) along A/ℓ^p → ∞ for any
-  p < 5/2 was obtained. §5 proves NC₁ from a gradient condition, R-AX(3/2), not from the class axioms.
+  p < 5/2 was obtained. §5 proves NC₁ [paper] from a gradient condition, R-AX(3/2), for monotone, covariant members with 0 < κ < π²/12 (F_{2/5} included), not from the class axioms.
 - **Class insufficient: not established.** No Stage 2(b) map was constructed.
 - **Route refuted: no.** KW-EXACT holds, and on every simulated instance (54 member runs) the simulated
   RMS mismatch lies at or above P-AX's explicit finite-ℓ bound from the measured ⟨r(s), c⟩ at every
   t ≤ T.
 - **Undecided** for the window ℓ² ≪ A ≲ ℓ^{5/2}: P-AX is conditional and NC is open. Gap G-R for
-  F_{2/5} and T_ax(κ), κ ∈ (0, 1) \ {1/3}, stays open in the window, now reduced to the averaged
+  F_{2/5} and T_ax(κ), κ ∈ (0, 1) \ {1/3}, stays open in the window, reduced to the averaged
   trajectory condition NC₁ (or its projected form, §7). Nothing is established for members outside
   T_ax(κ ≠ 1/3), for non-axis profiles or for rules outside T. **Owner criterion:** not met.
 
@@ -82,12 +85,12 @@ t ≤ T. ‖c‖₂² = N/2 for N ≥ 3 [paper; checked on every instance].
 The two directions of W5 have separate witnesses; `cP_eq_zero_iff` combines them. No statement above
 uses monotonicity, covariance or any other property of f.
 
-## 4. P-AX and P-SHARP [paper on K]
+## 4. P-AX and P-SHARP [paper on K; P-AX upper half and P-SHARP (ii) also on EA]
 
 **Theorem P-AX.** Let f be an axis map in T_ax(κ), 0 ≤ κ ≤ 1, with chamber residual ≤ C_F. Assume
 H-ARCH and R-SITE (H-WIN and H-READ carried for the reading as an observer-level statement). Along
 every family ℓ → ∞, 2πℓ ∈ ℤ, A/ℓ² → ∞, T = ⌈ℓ√3⌉:
-(lower) if NC₁ = o(A/ℓ²), then τ(T) ≥ τ_ax(T) ≥ c_P(κ) − o(1);
+(lower) if NC₁ = o(A/ℓ²), then τ_ax(T) ≥ c_P(κ) − o(1), and τ(T) ≥ τ_ax(T) when f is the axis map of a rule F ∈ T;
 (upper) if NC₂ = o(A/ℓ²), then τ_ax(T) ≤ c_P(κ) + o(1).
 
 *Proof of the lower half.*
@@ -101,7 +104,7 @@ every family ℓ → ∞, 2πℓ ∈ ℤ, A/ℓ² → ∞, T = ⌈ℓ√3⌉:
    NC₁ = o(A/ℓ²); the factor (A − 1)/A → 1. With ω_κℓ → √κ and cos(ω_κ/2) → 1,
    θ_κ(t) = cos(√κ t/ℓ) + O(1/ℓ) uniformly in t ≤ T; the grid {t/ℓ : t ≤ T} has spacing 1/ℓ and covers
    [0, √3], and u ↦ |cos(√κu) − cos(u/√3)| is 2-Lipschitz, so max_{t≤T}|θ_κ(t) − θ_{1/3}(t)| ≥
-   √2·c_P(κ) − O(1/ℓ). Hence τ_ax(T) ≥ c_P(κ) − o(1). The torus RMS of the axis profile equals its
+   √2·c_P(κ) − O(1/ℓ). Hence τ_ax(T) ≥ c_P(κ) − o(1). For f the axis map of F ∈ T, the torus RMS of the axis profile equals its
    ring RMS (AX-CH K1), and τ ≥ τ_ax because the axis profile lies in 𝒫_smooth (EL-PLAN §2.6). □
 
 *Proof of the upper half.* RMS(y − φ) ≤ RMS(z − φ) + RMS(e), z the unforced κ-scheme from Y,
@@ -111,10 +114,10 @@ matrices and Parseval on ZMod N, not kernel-checked here]; by `Uc_bound` their �
 and that of V_t = U_t − U_{t−1} at most 2t − 1. Then z − φ = A(θ_κ − θ_{1/3})c + (V^κ_t − V^{1/3}_t)ρ
 has RMS ≤ A|θ_κ(t) − θ_{1/3}(t)|/√2 + (2t − 1) (RMS(ρ) ≤ 1/2), and by AX-CH `duhamel`,
 RMS(e(t)) ≤ Σ_{s<t}(t − s)RMS(r(s)) ≤ (C_F + NC₂)t²/2. Dividing by A, for t ≤ T the last two terms
-are O(ℓ/A + (C_F + NC₂)ℓ²/A) → 0, and max_{t≤T}|θ_κ(t) − θ_{1/3}(t)| ≤ √2·max_{0≤u≤T/ℓ}|…| + O(1/ℓ)
-→ √2·c_P(κ) since T/ℓ → √3. □
+are O(ℓ/A + (C_F + NC₂)ℓ²/A) → 0, and max_{t≤T}|θ_κ(t) − θ_{1/3}(t)| ≤ max_{0≤u≤T/ℓ}|cos(√κu) − cos(u/√3)| + O(1/ℓ)
+→ √2·c_P(κ) since T/ℓ → √3 and the function is 2-Lipschitz; dividing by √2, τ_ax(T) ≤ c_P(κ) + o(1). □
 
-*Remarks.* (a) Monotonicity and covariance are not used; the lower half uses of f only its chamber
+*Remarks.* (a) Monotonicity and covariance are not used in the bounds on τ_ax; they hold for the axis map of every F ∈ T, which the step τ ≥ τ_ax needs. The lower half uses of f only its chamber
 bound and NC₁. (b) NC₁ is automatic when |r| ≤ C_F at every site; then P-AX gives the negative along
 A/ℓ² → ∞ with no trajectory condition. (c) The finite bound of step 1 needs only the measured
 projections ⟨r(s), c⟩; NC₁ enters only through step 2.
@@ -141,7 +144,7 @@ from Y. Condition **R-AX(3/2)**: ε := sup_{t≤T, n}|e_{n+1}(t) − e_n(t)| = o
 A/ℓ² → ∞, R-AX(3/2) implies NC₁ = o(A/ℓ²).
 *Proof.* At a non-chamber site the two adjacent bond differences of y have opposite signs. Away from
 the two crest sites, the bond differences of Aθ_κ(t)c have equal signs on both bonds, so on one of
-them |Aθ_κ(t)(c_{b+1} − c_b)| ≤ ε + β, β := sup|∇(V_t ∗ ρ)| ≤ ‖∇V_t‖₁/2 ≤ √(t/(1 − κ)) (Lemma G).
+them |Aθ_κ(t)(c_{b+1} − c_b)| ≤ ε + β, β := sup|∇(V_t ∗ ρ)| ≤ (‖∇U_t‖₁ + ‖∇U_{t−1}‖₁)/2 ≤ √(2t/(κ(1 − κ))) (Lemma G, V_t = U_t − U_{t−1}).
 For κ < π²/12, √(3κ) < π/2 and |θ_κ(t)| ≥ cos(√(3κ)) − o(1) > 0 on t ≤ T, so such a bond has
 |sin(x_b)| ≤ η := ℓ(ε + β)/(A cos(√(3κ)))(1 + o(1)) = o(1); O(ℓη + 1) sites qualify, the crest
 sites included, a fraction O(η + 1/ℓ) of the ring. By K2 and `nc_gap`, |r_n| ≤ C_F + |Δ₁y_n| ≤
@@ -170,7 +173,7 @@ meets o(A/ℓ^{3/2}) only along A/ℓ³ → ∞.
 | TOS1 | 5/2 | 0.00433, 0.00214, 0.00103, 0.00084 | passes | 0.0692, 0.0485, 0.0329, 0.0234 | passes |
 
 Finite-instance evidence only; it neither proves nor refutes NC. For F_{2/5} the check fails inside
-the window (p = 9/4: NC₁ falls at two of three doublings, NC₂ does not decrease) and at p = 2
+the window (p = 9/4: NC₁ falls at two of three doublings, NC₂ rises at two of three) and at p = 2
 (NC₁/(A/ℓ²) rises at each doubling), and passes at p = 5/2, where AX-CH already gives the negative.
 TOS1 needs no NC (AX-CH Corollary TOS).
 
@@ -202,7 +205,7 @@ byte-identical output.
 **Lean (§A.47 item 5).**
 - The projection argument uses no property of the axis map: `member_form` writes every step in W2's
   form, and `proj_lower` needs only |x_κ| ≤ 1. Monotonicity and covariance, assumed in the plan's
-  statement of P-AX, enter only Stage 2 (through K2).
+  statement of P-AX, enter only Stage 2 (through K2) and, through F ∈ T, the step τ ≥ τ_ax.
 - The finite lower bound is kernel-checked as a single statement in terms of the measured projections
   ⟨r(s), c⟩; only ‖c‖² = N/2, the closed form θ and the limits are paper. The plan had placed the
   whole lower half on paper.
@@ -214,8 +217,7 @@ Not kernel-checked, with reason: ‖c‖² = N/2 and the DFT diagonalization wit
 Mathlib lacks a usable shift-diagonalization on ZMod N; within §A.41 the cited standard result
 suffices); the limits in ℓ; Lemma G and K3 (AX-CH, unchanged).
 
-**Favourable branch pressure-tested.** The route survives the refutation test, which is favourable to
-the projection method. Tested: (1) whether the test is vacuous: LB_meas lies between 0.0002 and 0.103 below τ
+**Favourable branch pressure-tested.** The route survives the refutation test. Since `proj_lower` guarantees RMS ≥ LB_meas, the test can fail only through a defect in the code or the floating-point bounds; it checks the implementation and is no evidence for NC. Tested: (1) whether the test is vacuous: LB_meas lies between 0.0002 and 0.103 below τ
 on every F_{2/5} and TOS1 run, including p = 7/4; (2) whether float error could hide a violation: the
 target carries the a priori bound E(t) and the W2 identity holds on the trajectory to 10⁻⁹; (3)
 whether KW-EXACT could pass by construction: the mutated μ fails on most configurations.
@@ -270,7 +272,7 @@ finite-instance.
    below 10⁻¹²), and was replaced by a 10⁻¹² threshold. No statement changed.
 8. The descriptive projected-residual table in `sim_output.txt` (PC₁ and the Duhamel terms) was added
    after the first full run; no check or verdict reads it.
-9. Plan §2 states P-AX for monotone, covariant maps; the proof uses neither (§4 Remark (a)).
+9. Plan §2 states P-AX for monotone, covariant maps; the bounds on τ_ax use neither (§4 Remark (a)); the step τ ≥ τ_ax needs f to be the axis map of a rule F ∈ T.
 
 ## 10. Files, recipe, §A.42 item 8
 
@@ -294,7 +296,7 @@ Replay:
 
 | Reference | Claim it is attached to | Classification |
 |-|-|-|
-| AX-CH record, branch `research/ax-ch-1049-20261206`, head `b2ac5bf8` (in this branch's history) | K1 (axis reduction), `extremum_bound` (K2), T_ax(κ), `duhamel`, Lemma G, N-AX(5/2) and R-AX, used in §4, §5 | support off `main`: this record lands only with or after AX-CH's |
+| AX-CH record, branch `research/ax-ch-1049-20261206`, head `b2ac5bf8` (in this branch's history) | K1 (axis reduction), `extremum_bound` (K2), `axis_mono`, `axis_cov`, T_ax(κ), `duhamel`, Lemma G, N-AX(5/2) and R-AX, used in §4, §5 | support off `main`: this record lands only with or after AX-CH's |
 | JET-T record, branch `research/jet-t-1049-20261206`, head `d6ef72c8` (in AX-CH's history) | F_{2/5}, R2 and G-R definitions | support off `main`: lands only with or after JET-T's |
 | EL-PLAN, EL-RESULT (`verification/programmes/substratum/emergent-lin-1049-20261201/`, on `main`) | class T, 𝒫_smooth and τ (EL-PLAN §2.6), RZ, T_os, EL Theorem 6 (KW-RZ) | support on `main` |
 | Planning probes (`ax-win-probe/`, session scratch) | plan §7 figures only | provenance; no statement here uses them |
