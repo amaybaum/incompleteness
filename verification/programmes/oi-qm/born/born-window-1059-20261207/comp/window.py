@@ -258,15 +258,16 @@ def main():
     print()
 
     print('# K-33, K-deg1 (L2): predicted dim N_i^{012} (2 iff A^2e_i notin span{e_i,Ae_i},')
-    print('# or deg i = 1 in Z/q, or i isolated; else 3) against the computed dimension')
-    for name in ('K3,3', 'K5,5-I', 'K2', 'C4', 'C6', 'cube', 'star3', 'torus4x4'):
+    print('# or deg i = 1 in Z/q, or i isolated; else 3) against the computed dimension, all sites')
+    extra['K2+K1'] = lambda: adj(3, [(0, 1)])
+    for name in ('K3,3', 'K5,5-I', 'K2', 'K2+K1', 'C4', 'C6', 'cube', 'star3', 'torus4x4'):
         A = extra[name]()
         n = len(A)
         for q in (3, 5, 7):
             U = chebyshev(A, q, 4)
             A2 = (A @ A) % q
             agree = True
-            preds = set()
+            preds, spans = set(), set()
             for i in range(n):
                 e = np.zeros(n, dtype=np.int64)
                 e[i] = 1
@@ -275,8 +276,10 @@ def main():
                 iso = not A[:, i].any()
                 pred = 2 if (not insp or deg1 or iso) else 3
                 preds.add(pred)
+                spans.add(insp)
                 agree = agree and (pred == len(pinned(U, (0, 1, 2), i, q, n)))
-            print('%-9s q=%d predicted=%s agrees=%s' % (name, q, sorted(preds), agree))
+            print('%-9s q=%d A^2e_i in span{e_i,Ae_i}: %s predicted=%s agrees=%s'
+                  % (name, q, sorted(spans), sorted(preds), agree))
     print()
 
     print('# K-C4: ell^{01}_2 (dimension)')

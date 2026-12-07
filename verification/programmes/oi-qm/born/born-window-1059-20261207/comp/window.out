@@ -76,31 +76,34 @@ C6        q=5 P=30 L1 holds at all (i, t): True
 C6        q=7 P=42 L1 holds at all (i, t): True
 
 # K-33, K-deg1 (L2): predicted dim N_i^{012} (2 iff A^2e_i notin span{e_i,Ae_i},
-# or deg i = 1 in Z/q, or i isolated; else 3) against the computed dimension
-K3,3      q=3 predicted=[3] agrees=True
-K3,3      q=5 predicted=[2] agrees=True
-K3,3      q=7 predicted=[2] agrees=True
-K5,5-I    q=3 predicted=[2] agrees=True
-K5,5-I    q=5 predicted=[2] agrees=True
-K5,5-I    q=7 predicted=[2] agrees=True
-K2        q=3 predicted=[2] agrees=True
-K2        q=5 predicted=[2] agrees=True
-K2        q=7 predicted=[2] agrees=True
-C4        q=3 predicted=[2] agrees=True
-C4        q=5 predicted=[2] agrees=True
-C4        q=7 predicted=[2] agrees=True
-C6        q=3 predicted=[2] agrees=True
-C6        q=5 predicted=[2] agrees=True
-C6        q=7 predicted=[2] agrees=True
-cube      q=3 predicted=[2] agrees=True
-cube      q=5 predicted=[2] agrees=True
-cube      q=7 predicted=[2] agrees=True
-star3     q=3 predicted=[2, 3] agrees=True
-star3     q=5 predicted=[2, 3] agrees=True
-star3     q=7 predicted=[2, 3] agrees=True
-torus4x4  q=3 predicted=[2] agrees=True
-torus4x4  q=5 predicted=[2] agrees=True
-torus4x4  q=7 predicted=[2] agrees=True
+# or deg i = 1 in Z/q, or i isolated; else 3) against the computed dimension, all sites
+K3,3      q=3 A^2e_i in span{e_i,Ae_i}: [True] predicted=[3] agrees=True
+K3,3      q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+K3,3      q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+K5,5-I    q=3 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K5,5-I    q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+K5,5-I    q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+K2        q=3 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2        q=5 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2        q=7 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2+K1     q=3 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2+K1     q=5 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2+K1     q=7 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+C4        q=3 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C4        q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C4        q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C6        q=3 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C6        q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C6        q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+cube      q=3 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+cube      q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+cube      q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+star3     q=3 A^2e_i in span{e_i,Ae_i}: [False, True] predicted=[2, 3] agrees=True
+star3     q=5 A^2e_i in span{e_i,Ae_i}: [False, True] predicted=[2, 3] agrees=True
+star3     q=7 A^2e_i in span{e_i,Ae_i}: [False, True] predicted=[2, 3] agrees=True
+torus4x4  q=3 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+torus4x4  q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+torus4x4  q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
 
 # K-C4: ell^{01}_2 (dimension)
 C4          q=3 dim ell^{01}_2=2
