@@ -1,0 +1,6 @@
+# Result review items for REV-IV-C (plan section 6), in REV-IV's format: item<TAB>ACCEPT|REJECT.
+# P and classes are carried unchanged from REV-IV's comp/review_result.tsv at c9db9687c1398a37bf44222075cdf6e8b1502bf3
+# (the result review of REV-IV, record head ab1b1393c45092902163d7d266e7a449de2409bd), transcribed by the writer.
+# Items for this unit's reviewer, absent until recorded: classes-U, layer0-a, layer0-b, layer0-c.
+P	ACCEPT
+classes	ACCEPT

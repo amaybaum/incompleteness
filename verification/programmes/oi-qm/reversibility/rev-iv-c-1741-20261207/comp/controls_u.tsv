@@ -1,0 +1,6 @@
+# row	control	state	source and note
+MX-sel	E+	green	comp/mx_enum.py: 85056 bijective coupling instances, no exception; 3145056 non-injective countermodel instances
+MX-sel	E-x	green	comp/mx_cross.py: brute force over all identifications; for each reported countermodel the equal-data criterion selects only identifications equivalent to beta
+MX-sel	W	pending	recorded by the reviewer (plan section 3.1)
+GR-BD	W	pending	recorded by the reviewer (plan section 3.2); kernel evidence: bd1_countermodel and bd2_countermodel each prove not FVB
+DEP-R24-RIGID	W	pending	recorded by the reviewer (plan section 3.3); screen evidence: comp/rigid_screen.py, output comp/rigid_screen.out

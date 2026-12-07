@@ -1,0 +1,66 @@
+RevIVC.lean:85:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+RevIVC.lean:106:28: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+RevIVC.lean:381:5: warning: Variable name `hpos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hpos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RevIVC.lean:557:0: warning: automatically included section variable(s) unused in theorem `OIBridge.RevIVC.fwd_compact_of_finite`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RevIVC.lean:581:0: warning: automatically included section variable(s) unused in theorem `OIBridge.RevIVC.fwdFamily_equiv`:
+  [MeasurableSpace V]
+  [MeasurableSingletonClass V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace V] [MeasurableSingletonClass V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'OIBridge.RevIVC.mxData_eq_iff' depends on axioms: [propext, Quot.sound]
+'OIBridge.RevIVC.mx1_mp' depends on axioms: [propext, Quot.sound]
+'OIBridge.RevIVC.mx1_mpr' depends on axioms: [propext, Quot.sound]
+'OIBridge.RevIVC.mx_noSelect_of_not_subset' depends on axioms: [propext, Quot.sound]
+'OIBridge.RevIVC.mx_subset_of_noSelect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.mx_spec_bijective' depends on axioms: [propext, Quot.sound]
+'OIBridge.RevIVC.mx2_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.mxZ_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.mx_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.fvb_of_injective' depends on axioms: [propext]
+'OIBridge.RevIVC.bd_count_of_fvb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.bd_fvb_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.bd1_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.bd2_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.fwdFamily_isRowStochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.fwd_sq_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.fwd_exists_bounded_gap_nearReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.fwd_exists_reviving_return_of_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.fwd_exists_pIndivisibleWithin_of_nonPermutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.RevIVC.fwd_compact_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.fwdFamily_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.fwdOrbit_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.spec_bounded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.spec_reviving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.spec_pIndivisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.rigid_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIVC.rigid_g0_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.ObservableRigidity.rotation_matrix_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.ObservableRigidity.bernoulli_matrix_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+[wd] FULL-2 rc=0 7s peakMB=4186 
+exit 0
