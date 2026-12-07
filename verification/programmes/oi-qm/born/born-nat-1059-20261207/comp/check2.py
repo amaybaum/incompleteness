@@ -596,3 +596,29 @@ def check_closed_form(rays, A, effs, p, cert):
                 tot[k] += beta * comb(p, k) * Fr(b[0]) ** (p - k) * Fr(b[1]) ** k
         assert [sum(tot[i] * phi[i][j] for i in range(d)) for j in range(d)] == [Fr(x) for x in e]
     return True
+
+
+def check_s3(cert, rays, effs, unit, d):
+    """AMEND-3 S3 certificate, checked directly against the hypotheses of the kernel theorem
+    `BornNatStruct.s3_lp_infeasible`: the rays (the instance's certified extreme points) are
+    distinct and more than d; the unit is positive on every ray; for each ray a covector negative on
+    it and non-negative on every other ray; the generator list of the effect-dual cone equals an
+    independent re-enumeration; each generator is a non-negative combination of the rays."""
+    rays = [[Fr(t) for t in r] for r in rays]
+    assert len({tuple(r) for r in rays}) == len(rays), 'S3: rays distinct'
+    assert len(rays) > d, 'S3: more rays than the dimension'
+    assert all(_dot([Fr(t) for t in unit], r) > 0 for r in rays), 'S3: positive covector'
+    sep = [[Fr(t) for t in y] for y in cert['sep']]
+    assert len(sep) == len(rays), 'S3: separating covectors'
+    for i, y in enumerate(sep):
+        assert _dot(y, rays[i]) < 0, 'S3: separation'
+        assert all(_dot(y, r) >= 0 for j, r in enumerate(rays) if j != i), 'S3: separation'
+    X = [[Fr(t) for t in x] for x in cert['X']]
+    norm = lambda v_: tuple(a / abs(next(t for t in v_ if t != 0)) for a in v_)
+    assert {norm(x) for x in X} == _gens_by_enumeration(effs, d), 'S3: effect-dual generators'
+    assert len(cert['dec']) == len(X), 'S3: decompositions'
+    for x, lam in zip(X, cert['dec']):
+        lam = [Fr(t) for t in lam]
+        assert len(lam) == len(rays) and all(t >= 0 for t in lam), 'S3: decomposition sign'
+        assert [sum(l_ * r[c] for l_, r in zip(lam, rays)) for c in range(d)] == x, 'S3: decomposition'
+    return True

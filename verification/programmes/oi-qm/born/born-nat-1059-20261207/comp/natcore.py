@@ -163,7 +163,101 @@ def _expose(P, unit_cov, rng, tries):
     return found
 
 
-def classify(inst, cert=False, seed=0):
+def _ext_lp(P, i, E, d):
+    """AMEND-2 per-point test of P[i]: a convex decomposition by the known extreme points E,
+    else by all other points; else an exact Farkas vector (y.P[i] < 0 <= y.q for every other q)."""
+    cand = [j for j in E if j != i]
+    if cand:
+        Amat = [[P[j][c] for j in cand] for c in range(d)]
+        st, w = lp_feasible(Amat, list(P[i]))
+        if st == 'feasible':
+            return ('feasible', {j: x for j, x in zip(cand, w) if x != 0})
+    others = [j for j in range(len(P)) if j != i]
+    Amat = [[P[j][c] for j in others] for c in range(d)]
+    st, w = lp_feasible(Amat, list(P[i]))
+    if st == 'feasible':
+        return ('feasible', {j: x for j, x in zip(others, w) if x != 0})
+    return ('infeasible', w)
+
+
+def s1_cycles(P, A):
+    """AMEND-3 S1: whether A maps the point list P onto itself (checked exactly), with the
+    permutation and its cycles; None in place of the permutation when it does not."""
+    idx = {tuple(p): i for i, p in enumerate(P)}
+    img = []
+    for p in P:
+        q = tuple(sum(a * b for a, b in zip(row, p)) for row in A)
+        j = idx.get(q)
+        if j is None:
+            return {'n_points': len(P), 'perm': None, 'n_cycles': None}
+        img.append(j)
+    if len(set(img)) != len(P):
+        return {'n_points': len(P), 'perm': None, 'n_cycles': None}
+    seen, cycles = set(), []
+    for i in range(len(P)):
+        if i not in seen:
+            cyc, j = [], i
+            while j not in seen:
+                seen.add(j)
+                cyc.append(j)
+                j = img[j]
+            cycles.append(cyc)
+    return {'n_points': len(P), 'perm': img, 'cycles': cycles, 'n_cycles': len(cycles)}
+
+
+def extreme_status(P, A, unit, d, rng, s1=False):
+    """Extremality of every point of P with its exact certificate. Without S1: the AMEND-2 routine
+    (random exposure, then the per-point exact test). With S1 (AMEND-3 C4): if A permutes P (checked
+    exactly), the routine decides one representative per A-cycle and transports its certificate
+    along the cycle (a Farkas vector y of p becomes y A^-k for A^k p; a decomposition of p is mapped
+    by A^k); otherwise it falls back to the AMEND-2 routine. Every certificate is checked by the
+    unchanged checker on every point."""
+    info = {'used': False}
+    found = _expose(P, unit, rng, 40 * d)
+    status = {}
+    if s1:
+        cyc = s1_cycles(P, A)
+        info['n_cycles'] = cyc['n_cycles']
+        if cyc['perm'] is None:
+            info['fallback'] = 'A(P) != P'
+        else:
+            info['used'] = True
+            img = cyc['perm']
+            Ainv = FG.inverse([list(r) for r in A])
+            E = sorted(found)
+            info['reps'] = []
+            for c in cyc['cycles']:
+                rep = next((j for j in c if j in found), c[0])
+                info['reps'].append(rep)
+                st = ('infeasible', found[rep]) if rep in found else _ext_lp(P, rep, E, d)
+                if st[0] == 'infeasible':
+                    E.append(rep)
+                k = c.index(rep)
+                order = c[k:] + c[:k]
+                cur = st
+                for j in order:
+                    status[j] = cur
+                    if cur[0] == 'infeasible':
+                        y = cur[1]
+                        cur = ('infeasible', [sum(y[r] * Ainv[r][col] for r in range(d))
+                                              for col in range(d)])
+                    else:
+                        cur = ('feasible', {img[a]: x for a, x in cur[1].items()})
+            return status, info
+    for i in found:
+        status[i] = ('infeasible', found[i])
+    E = sorted(found)
+    for i in range(len(P)):
+        if i in status:
+            continue
+        st = _ext_lp(P, i, E, d)
+        status[i] = st
+        if st[0] == 'infeasible':
+            E.append(i)
+    return status, info
+
+
+def classify(inst, cert=False, seed=0, s1=False, probe=False):
     I = inst
     out = {'X': len(I.f), 'L': I.L, 'D': I.D, 'n_kry': len(I.kry)}
     gphi = [I.phi(g) for g in I.kry]
@@ -262,32 +356,12 @@ def classify(inst, cert=False, seed=0):
     Binv = FG.inverse(Bm)
     At = FG.matmul(Binv, Aimg)
     A = FG.transpose(At)
-    # extreme points
+    # extreme points (AMEND-3 S1: one point per A-cycle when A permutes P)
+    if probe:
+        out['s1_probe'] = s1_cycles(P, A)
+        return out
     rng = random.Random(seed)
-    found = _expose(P, unit, rng, 40 * d)
-    status = {}
-    for i in found:
-        status[i] = ('infeasible', found[i])
-    E = sorted(found)
-    for i in range(len(P)):
-        if i in status:
-            continue
-        cand = [j for j in E if j != i]
-        if cand:
-            Amat = [[P[j][c] for j in cand] for c in range(d)]
-            st, w = lp_feasible(Amat, list(P[i]))
-            if st == 'feasible':
-                lam = {j: x for j, x in zip(cand, w) if x != 0}
-                status[i] = ('feasible', lam)
-                continue
-        others = [j for j in range(len(P)) if j != i]
-        Amat = [[P[j][c] for j in others] for c in range(d)]
-        st, w = lp_feasible(Amat, list(P[i]))
-        if st == 'feasible':
-            status[i] = ('feasible', {j: x for j, x in zip(others, w) if x != 0})
-        else:
-            status[i] = ('infeasible', w)
-            E.append(i)
+    status, out['s1'] = extreme_status(P, A, unit, d, rng, s1)
     ext = sorted(i for i in range(len(P)) if status[i][0] == 'infeasible')
     out['n_points'] = len(P)
     out['n_rays'] = len(ext)
