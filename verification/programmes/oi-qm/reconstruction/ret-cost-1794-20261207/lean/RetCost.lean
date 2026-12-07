@@ -1,4 +1,5 @@
 import ReadinessBudget
+import ObsFoundRecord
 
 /-!
 # RET-COST (#1794, #1147): the departure needed to keep a record over a window
@@ -12,7 +13,8 @@ decoder recovers `a` from the holder for every `a` and every `z` in the support 
 `relEnt ρ (unif Z) = log |Z| − H(ρ)` (ReadinessBudget, on `main`).
 
 Laws, `relEnt`, `condUnif`, `relEnt_ge_of_support` and `relEnt_condUnif` are imported from
-`ReadinessBudget.lean` (`main`, record `readiness-budget-1794-20261206`).
+`ReadinessBudget.lean` (`main`, record `readiness-budget-1794-20261206`); `ring_half_turn` and
+`waveHom` from `ObsFoundRecord.lean` (`main`, record `observer-foundations-1794-20261206`).
 
 Read as statements about OI's substratum, the line and ring instances are conditional on ledger
 items (viii), (x) and (xiii). No premise is adopted or changed here.
@@ -1089,4 +1091,146 @@ theorem line_pair_exact [Finite Q] (Ts : Finset ℤ) (k : ℤ) (u₀ w : ℕ) (h
 
 end Line
 
+/-! ### Countercontrols for the additive no-go: each hypothesis is needed -/
+
+section NoGoCounter
+
+/-- Without disjointness (the holder is the target), retention is free for ever:
+`K_∞ = ⊤` and every target block is injective. -/
+theorem cc_nogo_holder_is_target :
+    (Kinf (AddEquiv.refl (ZMod 2 × ZMod 2)) (AddMonoidHom.fst (ZMod 2) (ZMod 2)) 0).index = 1 ∧
+      ∀ t, Function.Injective fun a : ZMod 2 =>
+        AddMonoidHom.fst (ZMod 2) (ZMod 2) ((⇑(AddEquiv.refl (ZMod 2 × ZMod 2)))^[t] (a, 0)) := by
+  have hit : ∀ t (x : ZMod 2 × ZMod 2), (⇑(AddEquiv.refl (ZMod 2 × ZMod 2)))^[t] x = x := by
+    intro t x
+    induction t with
+    | zero => rfl
+    | succ t ih => rw [Function.iterate_succ_apply', ih]; rfl
+  refine ⟨?_, fun t a b he => by simpa [hit] using he⟩
+  rw [AddSubgroup.index_eq_one, eq_top_iff]
+  intro z _ t _
+  rw [hit]; rfl
+
+/-- Without bijectivity, the copy map `(a, z) ↦ (a, a)` read at `z` keeps an exact record of the
+target from `t = 1` on, the holder disjoint from the target and nothing of the medium seen. -/
+theorem cc_nogo_copy :
+    let c : ZMod 2 × ZMod 2 → ZMod 2 × ZMod 2 := fun p => (p.1, p.1)
+    (∀ a : ZMod 2, (a, (0 : ZMod 2)).2 = 0) ∧
+      ∀ t, 1 ≤ t → ∀ a z : ZMod 2, (c^[t] (a, z)).2 = a := by
+  intro c
+  refine ⟨fun _ => rfl, fun t ht a z => ?_⟩
+  obtain ⟨n, rfl⟩ : ∃ n, t = n + 1 := ⟨t - 1, by omega⟩
+  have : ∀ n, c^[n + 1] (a, z) = (a, a) := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [Function.iterate_succ_apply', ih]
+  rw [this]
+
+end NoGoCounter
+
+/-! ### Control K-HT in kernel form: the half-turn makes a single access free -/
+
+section RingHalfTurn
+
+open ObsFound OIBridge.SecondOrderCircuit
+
+/-- A holder from which a fixed decoder reads the target over `W` makes every medium compatible. -/
+theorem alphaW_eq_card_of_reads {ι T Z R : Type*} [Fintype Z] [DecidableEq Z] (g : ι → T × Z → R)
+    (W : Set ι) (e : R → T) (h : ∀ t ∈ W, ∀ a z, e (g t (a, z)) = a) :
+    alphaW g W = Fintype.card Z := by
+  apply le_antisymm
+  · obtain ⟨S, -, he⟩ := exists_card_eq_alphaW g W
+    rw [← he]; exact Finset.card_le_univ S
+  · have := card_le_alphaW g W Finset.univ (fun t ht a b z _ z' _ hg => by
+      rw [← h t ht a z, ← h t ht b z', hg])
+    simpa using this
+
+/-- K-HT, first half, for every even `L` and odd `q`: one-site holder `i`, target `i + L/2`
+(the target's slot in the medium is a dummy the update overwrites), single access at `qL/2`:
+`α = |Z|`, departure `0`. -/
+theorem ring_half_turn_free (L q : ℕ) [NeZero L] [NeZero q] (hL : Even L) (hq : Odd q)
+    (i : Fin 1 → ZMod L) :
+    alphaW (fun (t : ℕ) (p : (ZMod q × ZMod q) × ((Fin 1 → ZMod L) → ZMod q × ZMod q)) =>
+      (leap ⇑(waveHom 1 L q 1))^[t] (Function.update p.2 (i + fun _ => ((L / 2 : ℕ) : ZMod L)) p.1) i)
+      {q * L / 2} = Fintype.card ((Fin 1 → ZMod L) → ZMod q × ZMod q) := by
+  apply alphaW_eq_card_of_reads _ _ id
+  intro t ht a z
+  rw [Set.mem_singleton_iff.1 ht, ring_half_turn L q hL hq]
+  simp
+
+end RingHalfTurn
+
 end RetCost
+
+/-! ### Axiom audit -/
+
+#print axioms RetCost.retains_iff_compat
+#print axioms RetCost.retains_iff_holdsRecord
+#print axioms RetCost.compat_mono
+#print axioms RetCost.compat_singleton
+#print axioms RetCost.card_le_alphaW
+#print axioms RetCost.exists_card_eq_alphaW
+#print axioms RetCost.alphaW_anti
+#print axioms RetCost.alphaW_pos_iff
+#print axioms RetCost.mem_supp
+#print axioms RetCost.supp_nonempty
+#print axioms RetCost.cost_lower
+#print axioms RetCost.cost_attained
+#print axioms RetCost.no_law_of_not_feasible
+#print axioms RetCost.cost_le_cone
+#print axioms RetCost.mem_classOf
+#print axioms RetCost.compat_noslack
+#print axioms RetCost.alphaW_noslack
+#print axioms RetCost.mem_KW
+#print axioms RetCost.lin_inj_iff
+#print axioms RetCost.lin_class_iff
+#print axioms RetCost.card_classOf_lin
+#print axioms RetCost.lin_alphaW
+#print axioms RetCost.lin_alphaW_zero
+#print axioms RetCost.lin_rank
+#print axioms RetCost.KW_eq_ker
+#print axioms RetCost.control_K_ID
+#print axioms RetCost.permCage_iterate
+#print axioms RetCost.permCage_return
+#print axioms RetCost.permCage_no_record
+#print axioms RetCost.identity_cage_no_record
+#print axioms RetCost.iterate_map_add
+#print axioms RetCost.iterate_map_zero
+#print axioms RetCost.iterate_map_neg
+#print axioms RetCost.Kinf_le_Kwin
+#print axioms RetCost.Kwin_anti
+#print axioms RetCost.bounded_index_iff
+#print axioms RetCost.Nstat_map_le
+#print axioms RetCost.Nstat_cage
+#print axioms RetCost.add_no_bounded_eternal
+#print axioms RetCost.Kinf_finite_iff_cage
+#print axioms RetCost.slS_card
+#print axioms RetCost.slS_compat_dec
+#print axioms RetCost.slS_compat
+#print axioms RetCost.slD_confuse
+#print axioms RetCost.slD_sum
+#print axioms RetCost.slCoset_avoids
+#print axioms RetCost.slack_not_affine
+#print axioms RetCost.lineHom_iterate
+#print axioms RetCost.line_cone_right
+#print axioms RetCost.line_cone_left
+#print axioms RetCost.line_edge_right
+#print axioms RetCost.line_edge_left
+#print axioms RetCost.mask_spike
+#print axioms RetCost.line_iterate_add
+#print axioms RetCost.line_iterate_zero
+#print axioms RetCost.row_apply
+#print axioms RetCost.tri_surj
+#print axioms RetCost.line_rows_surj
+#print axioms RetCost.line_box
+#print axioms RetCost.index_ker_of_surj
+#print axioms RetCost.rows_surj_of
+#print axioms RetCost.line_run
+#print axioms RetCost.line_prev
+#print axioms RetCost.Kpair_eq_ker
+#print axioms RetCost.line_pair_exact
+#print axioms RetCost.cc_nogo_holder_is_target
+#print axioms RetCost.cc_nogo_copy
+#print axioms RetCost.alphaW_eq_card_of_reads
+#print axioms RetCost.ring_half_turn_free
