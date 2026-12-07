@@ -113,7 +113,7 @@ theorem exists_card_eq_alphaW (g : ι → T × Z → R) (W : Set ι) :
   unfold alphaW
   convert he.symm
 
-/-- RC1, monotonicity: a longer window admits no larger compatible set. -/
+/-- RC1, monotonicity: a longer window allows no larger compatible set. -/
 theorem alphaW_anti (g : ι → T × Z → R) {W W' : Set ι} (hW : W ⊆ W') :
     alphaW g W' ≤ alphaW g W := by
   obtain ⟨S, hS, he⟩ := exists_card_eq_alphaW g W'
@@ -812,5 +812,281 @@ theorem slack_not_affine :
     exact hav _ m5 this
 
 end Slack
+
+/-! ### RC4, the line: the selected update's local formula on `ℤ` -/
+
+section Line
+
+variable {Q : Type*} [AddCommGroup Q]
+
+/-- The second-order update on the line, slot convention `(previous, current)`; the same local
+formula as `ring_leap_apply` (ObsFoundRecord, on `main`) with `ℤ` in place of `ZMod L`. -/
+def lineStep (x : ℤ → Q × Q) : ℤ → Q × Q :=
+  fun k => ((x k).2, (x (k + 1)).2 + (x (k - 1)).2 - (x k).1)
+
+/-- The line update as an additive map. -/
+def lineHom : (ℤ → Q × Q) →+ (ℤ → Q × Q) where
+  toFun := lineStep
+  map_zero' := by funext k; simp [lineStep]
+  map_add' := by
+    intro x y; funext k
+    simp only [lineStep, Pi.add_apply, Prod.fst_add, Prod.snd_add, Prod.mk_add_mk]
+    congr 1; abel
+
+theorem lineHom_iterate (t : ℕ) (x : ℤ → Q × Q) : (⇑(lineHom (Q := Q)))^[t] x = lineStep^[t] x := rfl
+
+/-- Right cone: a configuration vanishing below site `m` is still invisible at `k` after `t`
+steps when `k + t < m`. -/
+theorem line_cone_right (m : ℤ) (y : ℤ → Q × Q) (hy : ∀ j, j < m → y j = 0) :
+    ∀ t : ℕ, ∀ k : ℤ, k + t < m → lineStep^[t] y k = 0 := by
+  intro t
+  induction t with
+  | zero => intro k hk; simpa using hy k (by simpa using hk)
+  | succ t ih =>
+    intro k hk
+    rw [Function.iterate_succ_apply']
+    have h0 := ih k (by push_cast at hk; omega)
+    have h1 := ih (k + 1) (by push_cast at hk; omega)
+    have h2 := ih (k - 1) (by push_cast at hk; omega)
+    simp [lineStep, h0, h1, h2]
+
+/-- Left cone, the mirror statement. -/
+theorem line_cone_left (m : ℤ) (y : ℤ → Q × Q) (hy : ∀ j, m < j → y j = 0) :
+    ∀ t : ℕ, ∀ k : ℤ, m < k - t → lineStep^[t] y k = 0 := by
+  intro t
+  induction t with
+  | zero => intro k hk; simpa using hy k (by simpa using hk)
+  | succ t ih =>
+    intro k hk
+    rw [Function.iterate_succ_apply']
+    have h0 := ih k (by push_cast at hk; omega)
+    have h1 := ih (k + 1) (by push_cast at hk; omega)
+    have h2 := ih (k - 1) (by push_cast at hk; omega)
+    simp [lineStep, h0, h1, h2]
+
+/-- A single current-slot value `v` at site `m`. -/
+def spike (m : ℤ) (v : Q) : ℤ → Q × Q := fun j => if j = m then (0, v) else 0
+
+/-- Right edge: the spike at `m` reaches site `m - t` at time `t` with coefficient one. -/
+theorem line_edge_right (m : ℤ) (v : Q) (t : ℕ) : (lineStep^[t] (spike m v) (m - t)).2 = v := by
+  have hz : ∀ j, j < m → spike m v j = 0 := fun j hj => by simp [spike, show j ≠ m by omega]
+  induction t with
+  | zero => simp [spike]
+  | succ t ih =>
+    rw [Function.iterate_succ_apply']
+    have e1 : (m - ((t + 1 : ℕ) : ℤ)) + 1 = m - t := by push_cast; ring
+    have h2 := line_cone_right m (spike m v) hz t (m - ((t + 1 : ℕ) : ℤ) - 1) (by push_cast; omega)
+    have h0 := line_cone_right m (spike m v) hz t (m - ((t + 1 : ℕ) : ℤ)) (by push_cast; omega)
+    simp only [lineStep]
+    rw [e1, ih, h2, h0]
+    simp
+
+/-- Left edge, the mirror statement. -/
+theorem line_edge_left (m : ℤ) (v : Q) (t : ℕ) : (lineStep^[t] (spike m v) (m + t)).2 = v := by
+  have hz : ∀ j, m < j → spike m v j = 0 := fun j hj => by simp [spike, show j ≠ m by omega]
+  induction t with
+  | zero => simp [spike]
+  | succ t ih =>
+    rw [Function.iterate_succ_apply']
+    have e1 : (m + ((t + 1 : ℕ) : ℤ)) - 1 = m + t := by push_cast; ring
+    have h2 := line_cone_left m (spike m v) hz t (m + ((t + 1 : ℕ) : ℤ) + 1) (by push_cast; omega)
+    have h0 := line_cone_left m (spike m v) hz t (m + ((t + 1 : ℕ) : ℤ)) (by push_cast; omega)
+    simp only [lineStep]
+    rw [e1, ih, h2, h0]
+    simp
+
+/-- Medium coordinates: the configuration with the target sites `Ts` cleared. -/
+def mask (Ts : Finset ℤ) : (ℤ → Q × Q) →+ (ℤ → Q × Q) where
+  toFun z := fun j => if j ∈ Ts then 0 else z j
+  map_zero' := by funext j; simp
+  map_add' := by intro x y; funext j; by_cases h : j ∈ Ts <;> simp [h]
+
+theorem mask_spike (Ts : Finset ℤ) (m : ℤ) (hm : m ∉ Ts) (v : Q) : mask Ts (spike m v) = spike m v := by
+  funext j
+  show (if j ∈ Ts then 0 else spike m v j) = spike m v j
+  by_cases h : j ∈ Ts
+  · rw [if_pos h]; simp [spike, show j ≠ m by rintro rfl; exact hm h]
+  · rw [if_neg h]
+
+theorem line_iterate_add (u : ℕ) (x y : ℤ → Q × Q) :
+    lineStep^[u] (x + y) = lineStep^[u] x + lineStep^[u] y := by
+  induction u generalizing x y with
+  | zero => rfl
+  | succ u ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', Function.iterate_succ_apply', ih]
+    exact lineHom.map_add _ _
+
+theorem line_iterate_zero (u : ℕ) : lineStep^[u] (0 : ℤ → Q × Q) = 0 := by
+  induction u with
+  | zero => rfl
+  | succ u ih => rw [Function.iterate_succ_apply', ih]; exact lineHom.map_zero
+
+/-- The medium row: the current slot at site `k` after `u` steps, as a function of the medium. -/
+def row (Ts : Finset ℤ) (k : ℤ) (u : ℕ) : (ℤ → Q × Q) →+ Q where
+  toFun z := (lineStep^[u] (mask Ts z) k).2
+  map_zero' := by simp [line_iterate_zero]
+  map_add' := by intro x y; simp [line_iterate_add]
+
+theorem row_apply (Ts : Finset ℤ) (k : ℤ) (u : ℕ) (z : ℤ → Q × Q) :
+    row Ts k u z = (lineStep^[u] (mask Ts z) k).2 := rfl
+
+/-- Triangular surjectivity: rows each with a private direction invisible to all earlier rows. -/
+theorem tri_surj {M : Type*} [AddCommGroup M] (n : ℕ) (f : ℕ → M →+ Q) (ε : ℕ → Q → M)
+    (hself : ∀ i < n, ∀ v, f i (ε i v) = v) (hearly : ∀ i < n, ∀ j < i, ∀ v, f j (ε i v) = 0) :
+    ∀ c : ℕ → Q, ∃ z : M, ∀ i < n, f i z = c i := by
+  intro c
+  induction n with
+  | zero => exact ⟨0, fun i hi => absurd hi (Nat.not_lt_zero _)⟩
+  | succ n ih =>
+    obtain ⟨z, hz⟩ := ih (fun i hi v => hself i (by omega) v)
+      (fun i hi j hj v => hearly i (by omega) j hj v)
+    refine ⟨z + ε n (c n - f n z), fun i hi => ?_⟩
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h | rfl
+    · rw [map_add, hz i h, hearly n (by omega) i h _, add_zero]
+    · rw [map_add, hself i (by omega)]; abel
+
+/-- **RC4, line, rows.** On the line, the current-slot rows of the holder site `k` at the times
+`u₀, …, u₀ + n − 1` are jointly surjective on the medium when every site `k + u` reached by their
+right edges is a medium site. -/
+theorem line_rows_surj (Ts : Finset ℤ) (k : ℤ) (u₀ n : ℕ)
+    (hfresh : ∀ i < n, k + ((u₀ + i : ℕ) : ℤ) ∉ Ts) :
+    ∀ c : ℕ → Q, ∃ z : ℤ → Q × Q, ∀ i < n, row Ts k (u₀ + i) z = c i := by
+  refine tri_surj (Q := Q) (M := ℤ → Q × Q) n (fun i => row Ts k (u₀ + i)) (fun i v => spike (k + ((u₀ + i : ℕ) : ℤ)) v)
+    (fun i hi v => ?_) (fun i hi j hj v => ?_)
+  · show row Ts k (u₀ + i) (spike _ v) = v
+    rw [row_apply, mask_spike Ts _ (hfresh i hi)]
+    have := line_edge_right (Q := Q) (k + ((u₀ + i : ℕ) : ℤ)) v (u₀ + i)
+    rwa [show k + ((u₀ + i : ℕ) : ℤ) - ((u₀ + i : ℕ) : ℤ) = k by ring] at this
+  · show row Ts k (u₀ + j) (spike _ v) = 0
+    rw [row_apply, mask_spike Ts _ (hfresh i hi)]
+    have hz : ∀ x, x < k + ((u₀ + i : ℕ) : ℤ) → spike (k + ((u₀ + i : ℕ) : ℤ)) v x = 0 := by
+      intro x hx; simp only [spike]; rw [if_neg (by omega)]
+    rw [line_cone_right _ _ hz (u₀ + j) k (by push_cast; omega)]
+    rfl
+
+
+/-- Two-sided cone: the reading at `k` after `t` steps depends only on the sites of
+`[k − t, k + t]`. -/
+theorem line_box (t : ℕ) (k : ℤ) (z z' : ℤ → Q × Q)
+    (h : ∀ j, k - t ≤ j → j ≤ k + t → z j = z' j) : lineStep^[t] z k = lineStep^[t] z' k := by
+  classical
+  set dr : ℤ → Q × Q := fun j => if k + t < j then z j - z' j else 0
+  set dl : ℤ → Q × Q := fun j => if k + t < j then 0 else z j - z' j
+  have hsplit : z = z' + dr + dl := by
+    funext j; simp only [dr, dl, Pi.add_apply]; split_ifs <;> abel
+  have hr : lineStep^[t] dr k = 0 :=
+    line_cone_right (k + t + 1) dr (fun j hj => by simp only [dr]; rw [if_neg (by omega)]) t k
+      (by omega)
+  have hl : lineStep^[t] dl k = 0 :=
+    line_cone_left (k - t - 1) dl (fun j hj => by
+      simp only [dl]; split_ifs with h1
+      · rfl
+      · rw [h j (by omega) (by omega), sub_self]) t k (by omega)
+  rw [hsplit, line_iterate_add, line_iterate_add, Pi.add_apply, Pi.add_apply, hr, hl, add_zero,
+    add_zero]
+
+/-- The stacked medium map of the current-slot rows at times `u₀, …, u₀ + n − 1`. -/
+def rows (Ts : Finset ℤ) (k : ℤ) (u₀ n : ℕ) : (ℤ → Q × Q) →+ (Fin n → Q) :=
+  AddMonoidHom.pi fun i : Fin n => row Ts k (u₀ + i)
+
+theorem index_ker_of_surj {M : Type*} [AddCommGroup M] [Finite Q] {n : ℕ} (ρ : M →+ (Fin n → Q))
+    (hρ : Function.Surjective ρ) : ρ.ker.index = Nat.card Q ^ n := by
+  rw [AddSubgroup.index_ker, AddMonoidHom.range_eq_top.2 hρ]
+  rw [Nat.card_congr (AddSubgroup.topEquiv.toEquiv), Nat.card_fun, Nat.card_fin]
+
+theorem rows_surj_of (Ts : Finset ℤ) (k : ℤ) (u₀ n : ℕ)
+    (h : ∀ c : ℕ → Q, ∃ z : ℤ → Q × Q, ∀ i < n, row Ts k (u₀ + i) z = c i) :
+    Function.Surjective (rows (Q := Q) Ts k u₀ n) := by
+  intro c
+  obtain ⟨z, hz⟩ := h (fun i => if hi : i < n then c ⟨i, hi⟩ else 0)
+  refine ⟨z, funext fun i => ?_⟩
+  have := hz i i.2
+  simpa [rows] using this
+
+/-- **RC4, line, RUN (lower bound).** Any holder whose readings over the window determine the
+current slot of one site `k` at `n` consecutive times `u₀, …` (each right-edge site `k + u` a
+medium site) leaves invisible a subgroup `K` of the medium of index at least `|Q| ^ n`: with no
+slack, by RC2 and the cone (`line_box`), the departure over a window of `n` times is at least
+`n log |Q|`. -/
+theorem line_run [Finite Q] (Ts : Finset ℤ) (k : ℤ) (u₀ n : ℕ)
+    (hfresh : ∀ i < n, k + ((u₀ + i : ℕ) : ℤ) ∉ Ts) (K : AddSubgroup (ℤ → Q × Q))
+    (hK : K ≤ (rows (Q := Q) Ts k u₀ n).ker) (hfin : K.index ≠ 0) :
+    Nat.card Q ^ n ≤ K.index := by
+  have hs := rows_surj_of (Q := Q) Ts k u₀ n (line_rows_surj Ts k u₀ n hfresh)
+  rw [← index_ker_of_surj _ hs]
+  exact Nat.le_of_dvd (Nat.pos_of_ne_zero hfin) (AddSubgroup.index_dvd_of_le hK)
+
+/-- The previous slot after `t + 1` steps is the current slot after `t`. -/
+theorem line_prev (t : ℕ) (x : ℤ → Q × Q) (k : ℤ) :
+    (lineStep^[t + 1] x k).1 = (lineStep^[t] x k).2 := by
+  rw [Function.iterate_succ_apply']; rfl
+
+/-- `K_W` of a one-site holder (both slots of site `k`) over the window `[u₀ + 1, u₀ + 1 + w]`. -/
+def Kpair (Ts : Finset ℤ) (k : ℤ) (u₀ w : ℕ) : AddSubgroup (ℤ → Q × Q) where
+  carrier := {z | ∀ t : ℕ, u₀ + 1 ≤ t → t ≤ u₀ + 1 + w → lineStep^[t] (mask Ts z) k = 0}
+  add_mem' := by
+    intro x y hx hy t h1 h2
+    rw [map_add, line_iterate_add, Pi.add_apply, hx t h1 h2, hy t h1 h2, add_zero]
+  zero_mem' := by intro t _ _; rw [map_zero, line_iterate_zero]; rfl
+  neg_mem' := by
+    intro x hx t h1 h2
+    have := line_iterate_add (Q := Q) t (mask Ts x) (mask Ts (-x))
+    rw [← map_add, add_neg_cancel, map_zero, line_iterate_zero] at this
+    have h3 := congrFun this k
+    rw [Pi.add_apply, Pi.zero_apply, hx t h1 h2, zero_add] at h3
+    exact h3.symm
+
+theorem Kpair_eq_ker (Ts : Finset ℤ) (k : ℤ) (u₀ w : ℕ) :
+    Kpair (Q := Q) Ts k u₀ w = (rows (Q := Q) Ts k u₀ (w + 2)).ker := by
+  ext z
+  simp only [Kpair, AddSubgroup.mem_mk, AddMonoidHom.mem_ker]
+  constructor
+  · intro h
+    funext i
+    show row Ts k (u₀ + i) z = 0
+    rw [row_apply]
+    rcases Nat.eq_zero_or_pos (i : ℕ) with hi | hi
+    · rw [hi, add_zero, ← line_prev, h (u₀ + 1) le_rfl (by omega)]; rfl
+    · rw [h (u₀ + i) (by omega) (by have := i.2; omega)]; rfl
+  · intro h t h1 h2
+    have hr : ∀ i : Fin (w + 2), (lineStep^[u₀ + i] (mask Ts z) k).2 = 0 := fun i => by
+      have := congrFun h i
+      simpa [rows, row_apply] using this
+    obtain ⟨t', rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, by omega⟩
+    refine Prod.ext ?_ ?_
+    · rw [line_prev]
+      have := hr ⟨t' - u₀, by omega⟩
+      simpa [show u₀ + (t' - u₀) = t' by omega] using this
+    · have := hr ⟨t' + 1 - u₀, by omega⟩
+      simpa [show u₀ + (t' + 1 - u₀) = t' + 1 by omega] using this
+
+/-- **RC4, line, exact.** One-site holder `k` (both slots), target sites `Ts`, window
+`[u₀ + 1, u₀ + 1 + w]`: when the left-edge site `k − u₀` and the right-edge sites `k + u`,
+`u ∈ [u₀ + 1, u₀ + 1 + w]`, are medium sites, `K_W` has index exactly `|Q| ^ (|W| + 1)`. -/
+theorem line_pair_exact [Finite Q] (Ts : Finset ℤ) (k : ℤ) (u₀ w : ℕ) (hleft : k - u₀ ∉ Ts)
+    (hright : ∀ i, 1 ≤ i → i < w + 2 → k + ((u₀ + i : ℕ) : ℤ) ∉ Ts) :
+    (Kpair (Q := Q) Ts k u₀ w).index = Nat.card Q ^ (w + 2) := by
+  rw [Kpair_eq_ker]
+  apply index_ker_of_surj
+  apply rows_surj_of
+  refine tri_surj (Q := Q) (M := ℤ → Q × Q) (w + 2) (fun i => row Ts k (u₀ + i))
+    (fun i v => if i = 0 then spike (k - u₀) v else spike (k + ((u₀ + i : ℕ) : ℤ)) v)
+    (fun i hi v => ?_) (fun i hi j hj v => ?_)
+  · show row Ts k (u₀ + i) (if i = 0 then _ else _) = v
+    rcases Nat.eq_zero_or_pos i with rfl | hi0
+    · rw [if_pos rfl, row_apply, mask_spike Ts _ hleft, add_zero]
+      have := line_edge_left (Q := Q) (k - u₀) v u₀
+      rwa [show k - (u₀ : ℤ) + u₀ = k by ring] at this
+    · rw [if_neg (by omega), row_apply, mask_spike Ts _ (hright i hi0 hi)]
+      have := line_edge_right (Q := Q) (k + ((u₀ + i : ℕ) : ℤ)) v (u₀ + i)
+      rwa [show k + ((u₀ + i : ℕ) : ℤ) - ((u₀ + i : ℕ) : ℤ) = k by ring] at this
+  · show row Ts k (u₀ + j) (if i = 0 then _ else _) = 0
+    rw [if_neg (by omega), row_apply, mask_spike Ts _ (hright i (by omega) hi)]
+    have hz : ∀ x, x < k + ((u₀ + i : ℕ) : ℤ) → spike (k + ((u₀ + i : ℕ) : ℤ)) v x = 0 := by
+      intro x hx; simp only [spike]; rw [if_neg (by omega)]
+    rw [line_cone_right _ _ hz (u₀ + j) k (by push_cast; omega)]
+    rfl
+
+end Line
 
 end RetCost
