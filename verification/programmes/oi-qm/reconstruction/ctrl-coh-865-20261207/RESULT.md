@@ -1,7 +1,7 @@
 # CTRL-COH: physically available coherent transformations (result)
 
 **Standing.** Execution record of the plan in `PLAN.md` (the text posted at #865 comment
-7484027201). Not reviewed: the plan's independent non-author result review (§9) is outstanding.
+7484027201). Reviewed: the plan's independent non-author result review (§9) returned accept with fixes, no verdict change; fixes 1-13 are applied here.
 Not merged. It adopts, withdraws or changes no premise of the framework and edits no manuscript,
 kernel module under `verification/lean-mathlib/`, census registry or `AGENTS.md`.
 
@@ -24,7 +24,7 @@ resource is necessary. It does not decide whether quantum mechanics emerges.
 | Label | Meaning |
 |---|---|
 | [K] | kernel-checked in `lean/CtrlCoh.lean` (axioms `propext`, `Classical.choice`, `Quot.sound`) |
-| [W] | derivation on paper in this record; not independently reviewed; not kernel-checked |
+| [W] | derivation on paper in this record; not kernel-checked; independently reviewed for Theorem A (§4) only |
 | [X] | exhaustive exact computation over the stated finite space (`comp/`); evidence about that space only |
 
 ***
@@ -42,9 +42,11 @@ H-res challenge: no change of approximate verdict between H-res and the fibre-co
 
 - **Exact axis: OBSTRUCTION.** No exactly continuous group of coherent transformations arises on
   a fixed operational quotient `K` that is a polytope, whatever the carrier (T2' [K]); and a
-  pointwise-induced action of a carrier with finitely many single-microstate responses is finite
-  whatever the size of the hidden carrier (T2 [K]). The necessary resource, stated as T2''s
-  preparation-class condition: `K` must have infinitely many extreme points. A finitely generated
+  pointwise-induced action of a carrier with finitely many single-microstate responses, with
+  single-microstate preparations admitted (`K = conv E`), is finite whatever the size of the hidden
+  carrier (T2 [K]). The necessary resource, stated as T2''s preparation-class condition: `K` must
+  not be a polytope, that is (compact `K`, Krein–Milman; paper step) `K` must have infinitely many
+  extreme points. A finitely generated
   preparation class, a finite carrier or a bound on word length each makes `K` a polytope and the
   group finite. Countermodel (d) shows the condition can be met classically (§3).
 - **Approximate axis: APPROX-OBSTRUCTED, under H-res,** for the named native rule BP-swap and
@@ -72,7 +74,7 @@ commit) and Mathlib.
 | E2(ii) | fibre-uniform preparations give `K₀ = Δ(Y₀)` for every window | `coarsePush_hresLaw`, `coarseStates_eq_simplex` [K] |
 | E2(ii) witness | `T_s` (`0<s<1`) has no stochastic inverse on either side (reuses `isPermMatrix_of_stochastic_inverse`); `(T_s T_t)[i, σi] = s+t−2st`, so `T_s T_t ≠ T_{s+t}` for `st ≠ 0` | `shiftFamily_not_invertible`, `shiftFamily_mul_apply`, `shiftFamily_not_semigroup` [K] |
 | T2 | single-microstate responses `e : H → V`, `H` arbitrary, finitely many responses, maps affine and induced pointwise: finitely many maps on `K = conv E` | `pointwise_obstruction` [K] |
-| T1 | compact Hausdorff group: identity isolated in the closure of `H` ⟺ `H` finite; forward through the discrete compact closure, converse through the open complement of `H \ {1}` | `isolated_iff_finite` [K] (both directions) |
+| T1 | compact Hausdorff group: identity isolated in the closure of `H` ⟺ `H` finite; forward through the discrete compact closure, converse through the open complement of `H \ {1}` | `isolated_iff_finite.mp` (forward), `isolated_iff_finite.mpr` (converse) [K] |
 | T3, rotation part | every infinite subgroup of `ℝ/2πℤ` is dense | `angle_subgroup_dense` [K] |
 | T3, O(2) step | a compact group of affine maps of a 2-dimensional `K` is conjugate into O(2); an infinite subgroup of O(2) has an infinite rotation subgroup | paper [W] |
 | D2(i), countermodel (d) | rotation by `α`, `α/π` irrational, has infinite order | `rotation_infinite_order` [K] |
@@ -115,8 +117,9 @@ direction (§A.34): T1 is the only `iff`, with a witness for each direction insi
   polynomial `x² − (6/5)x + 1` is not cyclotomic (exact order test [X]). (b) the square: `Aff = D₄`,
   finite and non-classical. (c) finitely many rotations by angles in `πℚ` lie in `(π/N)ℤ` for a
   common denominator `N`, a finite group; the group of all of them is infinite and dense
-  [K, `angle_subgroup_dense`]. (d) [K, `rotation_infinite_order`]; `K` is a disc, the map is not
-  induced pointwise from finitely many responses, the model is classical. (e) the separation
+  [K, `angle_subgroup_dense`]. (d) the angle fact is [K, `rotation_infinite_order`]; that the induced map on the
+  preparation disc `K` is rotation by `α` is a paper step [W]. Point masses are not admitted
+  (`E ⊄ K`), and the affine map does not permute `E`; the model is classical. (e) the separation
   witness of E1.
 - **L-rot** (cited, not a target): rotations by multiples of `2π/m` are `(π/m)`-dense in SO(2).
 
@@ -138,7 +141,7 @@ layer: block occupation, or block sum mod `q`. Every available operation is an a
 | block sum mod `q` | `(q−1)/q` | `(q−1)/(ρ² + q − 1)` |
 | block occupation | `(q−1)/q` | `(q−1)/(ρ + q − 1)` |
 
-Hence `δ_n ≥ κ` for every window `n`, over all words of any length.
+Hence `δ_n ≥ κ` for every window `n`, over all words of any length. Since `φ` permutes a finite set, some power of it is the identity, so `id` is a coarse operation of every window; under §1.2 an approximately continuous family `C` then contains `id`, and being connected of positive dimension it forces non-identity coarse operations arbitrarily close to `id`. So `δ_n ≥ κ` excludes approximate continuity, stochastic or reversible, for these operations.
 
 **Proof, block sum.** `c` is linear and onto; fibres are cosets `x_y + ker c`; `W = cM(ker c)`
 does not depend on `y`. If `W = 0`, `c(gx)` is constant on each fibre, so `M_w` is a map of
@@ -170,7 +173,7 @@ on even then odd pairs) is a permutation of sites, hence linear. Theorem A says 
 non-affine rules or non-affine interventions.
 
 **Finite check [X].** In every §3.2 window, every affine rule satisfies `δ ≥ κ` in every
-preparation class: 0 rows below the bound among the affine rows of 15 496 (C5-replayed); the named rule BP-swap has 88 rows (`q = 2, 3`; both coarse-grainings; four classes), all at or above `κ`. Under H-res the smallest affine `δ` is `1/2` (`q = 2`) and `2/3` (`q = 3`), equal to `(q−1)/q`.
+preparation class: 0 rows below the bound among the affine rows of 15 496 (δ values C5-replayed; the affine classification is computed by the primary implementation only); the named rule BP-swap has 88 rows (`q = 2, 3`; both coarse-grainings; four classes), all at or above `κ`. Under H-res the smallest affine `δ` is `1/2` (`q = 2`) and `2/3` (`q = 3`), equal to `(q−1)/q`.
 
 ***
 
@@ -216,13 +219,15 @@ Labelled as finite evidence over the stated spaces. No sequence below is extrapo
 | `q=3` block perm., line | 3 888 | 16 942 | 16 006 | 5 298 | 5 496 | 3 460 | 1 320 / 2 568 / 0 | 6 |
 | `q=3` second order, rings | 1 989 | 21 352 | 11 947 | 2 602 | 2 652 | 3 736 | 867 / 1 122 / 0 | 18 |
 
-Every coherent group is finite (largest order 81), as T2' requires. Finite non-permutation groups
+Every coherent group is finite (largest order 81); this holds by construction, since a coherent map permutes the finite set of generator points (§7 item 7), and is not evidence for T2'. Finite non-permutation groups
 occur in 448 cases (`q = 2` second-order rules on the line, apparatus tests, priors `1/3` and
 `2/3`): coherent maps that
-are not permutations of the record basis, a non-classical finite structure of the kind the plan
-lists as a finding. "Record permutations" counts maps whose outcome rows are permuted; some of them
-do not preserve `K`. D3 order-tested 33 864 coherent maps, D4 checked 164 441 invertible maps on
-simplex `K`; no failure.
+are not permutations of the record basis, a finite non-permutation structure of the kind the plan
+lists as a finding, realized by a classical model. "Record permutations" counts maps whose outcome rows are permuted; some of them
+do not preserve `K`. D3 order-tested the 33 864 coherent maps with `dim K ≤ 11` (§7 item 8), D4 checked 164 441
+invertible maps on simplex `K`; no failure. Since coherent maps have finite order by construction,
+D3 checks the exact order test's implementation; its countercontrols (the 3-4-5 rotation and a Jordan
+block reported infinite, a 3-cycle finite) pass in `summary.json` and are not gated by `verdict.py`.
 
 **§3.2 refining windows.** 15 496 rows (rule × coarse-graining × window `(L₀, m)` × preparation class), each with 126
 words over `{φ, ι}`. Smallest `δ` under H-res, by window, block occupation / block sum:
@@ -248,8 +253,8 @@ rests on it.
 
 Composition defects are positive in most windows (up to `6399/6400`); a coarse operation is counted
 invertible on `K₀ = Δ(Y₀)` exactly when it is a permutation of `Y₀` (E2(ii)). For BP-swap the number of words with an
-invertible coarse operation is 126 at `m = 1` and between 4 and 126 at larger `m`; its block-sum `δ` stays
-at `1/2` (`q = 2`) and `2/3` (`q = 3`) and its occupation `δ` at `4/5` or more (H-res). `d_fine`
+invertible coarse operation is 126 at `m = 1` and between 4 and 126 at larger `m`; its block-sum `δ` is never below `(q−1)/q`: between `1/2` and `1` (`q = 2`) and between
+`2/3` and `1` (`q = 3`); its occupation `δ` is `4/5` or more (H-res). `d_fine`
 of every word whose fine permutation is not the identity is `1`.
 
 ***
@@ -317,13 +322,12 @@ fractions):
 ```
 nice -n 10 python3 comp/ctrlcoh.py OUT          # primary: OUT/primary.json, primary-s31.tsv, primary-s32.tsv
 nice -n 10 python3 comp/replay.py OUT           # C5 replay: OUT/replay-s31.tsv, replay-s32.tsv
-python3 comp/lean_controls.py lean/CtrlCoh.lean ENV LOCK OUT/lean_controls.json
-python3 comp/verdict.py OUT comp/summary.json   # controls, verdict lines, summary
+python3 comp/lean_controls.py "$PWD/lean/CtrlCoh.lean" ENV LOCK OUT/lean_controls.json
+python3 comp/verdict.py OUT OUT/summary.json    # then compare with comp/summary.json
 ```
 
 `ENV` is a Lake project providing Mathlib at the version pinned in
-`verification/lean-mathlib/` and the `OIBridge` library; `LOCK` is a lock file serializing
-compiles. Expected: every control green; the verdict lines of §1; the digests in
+`verification/lean-mathlib/` and the `OIBridge` library; `LOCK` is a lock file serializing compiles. The Lean file path must be absolute (compiles run with ENV as working directory), and `lake` must be on `PATH`. Expected: every control green; the verdict lines of §1; the digests in
 `comp/summary.json` (`digests.s31`, `digests.s32`, sha256 of the per-case tables). The per-case
 tables are not committed (§A.42 item 4); they regenerate from the command above.
 Measured cost: primary 1 926 s, replay 1 081 s, Lean controls a few minutes, single process each, within the plan's 2 CPU-hour budget.
@@ -335,13 +339,17 @@ Measured cost: primary 1 926 s, replay 1 081 s, Lean controls a few minutes, sin
 Owner direction (#914 comment 7483809737) frames the reading: "whether continuity and coherence
 are properties of reality itself or properties of its accessible observational description."
 This is a question, not a premise. The outcomes bear on it as follows. On a fixed `K`, exact
-continuity needs `K` to have infinitely many extreme points; finite native resources do not
-supply that (OBSTRUCTION), while a classical model with a continuum of preparations does
+continuity needs `K` to have infinitely many extreme points; a finitely generated preparation class, a finite carrier, bounded word length, or pointwise maps with
+point-mass preparations admitted and finitely many responses do not supply that (OBSTRUCTION); a native,
+operation-closed preparation class on an infinite carrier without point masses is not covered; a classical model with a continuum of preparations does supply it
 (countermodel (d)). At finite coarse resolution, under H-res, reversibility does not survive
 coarse-graining (E2), and for the affine native rules even stochastic continuity fails at every
 resolution (Theorem A), whatever the preparation class among those tested. E1 shows that the
 answer depends on the operational metric: under point-mass preparations no permutation family
-is approximately continuous; under coarse-resolution preparations a shift family can be. Whether
+is approximately continuous; under coarse-resolution preparations the shift family of the one-excitation sector is (E1
+convergence witness, paper), while the configuration-level shift is not (E1 configuration
+counterpart). E1's density statement concerns all fine permutations, a mathematical approximation;
+whether native dynamics realizes it is E3, answered negatively for affine rules (Theorem A). Whether
 a non-affine native rule yields stochastic continuity at coarse resolution is open. Quantum,
 classical and other operational structures remain equally legitimate outcomes.
 
@@ -352,7 +360,7 @@ classical and other operational structures remain equally legitimate outcomes.
 | Result | Layer | Conditions |
 |---|---|---|
 | T2, T2' (sufficient), E1 forward and separation, E2(i)-(ii) and witnesses, T1, T3 rotation part, `rotation_infinite_order` | kernel-checked | as stated; E1 coarse image and E2(ii) concern fibre-uniform (H-res) preparations |
-| Exact verdict OBSTRUCTION | kernel-checked theorems + decision rule | unconditional within the plan's definitions |
+| Exact verdict OBSTRUCTION | kernel-checked theorems + decision rule | for `K` a polytope (T2'), or for pointwise-induced maps with single-microstate preparations admitted and finitely many responses (T2); no hypothesis beyond these |
 | Theorem A, approximate verdict APPROX-OBSTRUCTED | mathematical derivation on paper | under H-res; also under fibre-conditioned product priors; affine operations only |
 | E1 converse, density, convergence witness, configuration counterpart, T3 O(2) step | mathematical derivation on paper | as stated in §3 |
 | §3.1 counts, §3.2 values | exhaustive exact computation | over the stated finite spaces only |
@@ -373,7 +381,7 @@ operational interface; it confronts no measurement.
 - The `q = 3` rule classes beyond the fixed subsets, second-order rings beyond the configuration
   bound, and the `q = 3` second-order line (§7, items 1-3).
 - The converse direction of T2' (whether a finite `G` forces a polytope) is not stated.
-- Independent non-author result review (plan §9).
+- The compactness of the affine automorphism group of a compact spanning `K` (plan T1) is not stated; no verdict uses it.
 
 ***
 
@@ -382,7 +390,7 @@ operational interface; it confronts no measurement.
 | Reference | Claim it is attached to | Class |
 |---|---|---|
 | #914 comments 7483760600, 7483809737, 7483830948, 7483140555, 7483395021 | authorization and directions | provenance |
-| #865 comment 7484027201 | the plan text, reproduced verbatim as `PLAN.md` | support on `main` once landed (`PLAN.md`) |
+| #865 comment 7484027201 | the plan text, reproduced as `PLAN.md` without the comment's preamble and attribution footer | support on `main` once landed (`PLAN.md`) |
 | #865, #1236, #1509 | accountable and related Issues | provenance |
 | BORN-NAT plan (#1059, off `main`) | plan §1.3 only | provenance; not used |
 | `OIBridge.EquivalenceChain.isPermMatrix_of_stochastic_inverse` (`main`) | `shiftFamily_not_invertible` | support on `main` |
