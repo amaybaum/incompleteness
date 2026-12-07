@@ -1576,7 +1576,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **Lemma B.4.3 (Causal cone).** *Let the bijective update act..."
+      "predicate": "chapter line mirrored in FULL: **Lemma B.4.3 (Causal cone).** *Let the update act on a fini..."
     },
     {
       "ok": true,
@@ -1588,7 +1588,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: Under H-BD the correction in Lemma B.4.2 is at most $2t/\\tau..."
+      "predicate": "chapter line mirrored in FULL: Under H-BD and (FVB) the correction in Lemma B.4.2 is at mos..."
     },
     {
       "ok": true,
@@ -3216,7 +3216,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The framework's content rests on a minimal mathematical stru..."
+      "predicate": "chapter line mirrored in FULL: The content of this chapter rests on a minimal mathematical ..."
     },
     {
       "ok": true,
@@ -4549,6 +4549,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *Finiteness.* The framework's finite-only results use a repr..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *A2 (determinism / bijection).* The reconstruction's model c..."
     },
     {
       "ok": true,

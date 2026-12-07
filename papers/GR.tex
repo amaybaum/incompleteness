@@ -811,12 +811,12 @@ from the measured \(\hbar\), not the value of \(\hbar\) (§4).
 
 \textbf{Step 2: The transition data are structural, not volumetric.}
 
-\textbf{Lemma (Boundary-only dependence).} \emph{Let the bijective
-update \(\varphi\), with update step \(\Delta t\), act on a finite
-product of site configuration spaces with coupling graph \(G_\varphi\)
-({[}Main §3.3{]}, coupling-graph causal cone), and let the hidden-sector
-prior be uniform. (a) For \(n \geq 1\) and \(t = n\,\Delta t\),
-decompose the hidden sector as
+\textbf{Lemma (Boundary-only dependence).} \emph{Let the update
+\(\varphi\), with update step \(\Delta t\), act on a finite product of
+site configuration spaces with coupling graph \(G_\varphi\) ({[}Main
+§3.3{]}, coupling-graph causal cone), and let the hidden-sector prior be
+uniform. (a) For \(n \geq 1\) and \(t = n\,\Delta t\), decompose the
+hidden sector as
 \(\mathcal{C}_H = \mathcal{C}_{B_n} \times \mathcal{C}_{D_n}\), where
 \(B_n = B_{G_\varphi}(V, n) \setminus V\), the visible sector's causal
 cone over the elapsed time, is the set of hidden sites within graph
@@ -827,7 +827,10 @@ distance \(n\) of \(V\), and \(D_n\) is the remainder. Then, for every
 
 \emph{(b) Let \(\mathcal{C}_B\) denote the boundary modes, within the
 interaction range of \(H_{\text{int}}\), and \(\mathcal{C}_D\) the
-remainder of the hidden sector. Under H-BD, for \(t = n\,\Delta t\),}
+remainder of the hidden sector. Assume (FVB): for every
+\((v, b) \in \mathcal{C}_V \times \mathcal{C}_B\), the map
+\(d \mapsto \varphi(v, b, d)\) is injective on \(\mathcal{C}_D\). Under
+H-BD and (FVB), for \(t = n\,\Delta t\),}
 
 \[\sum_j \big|T_{ij}(t) - T^{(B)}_{ij}(t)\big| \leq \frac{2t}{\tau_{BD}}, \qquad T^{(B)}_{ij}(t) = \frac{1}{|\mathcal{C}_B|} \sum_{b \in \mathcal{C}_B} \delta_{x_j}[\pi_V((\varphi^{VB})^n(x_i, b))],\]
 
@@ -860,16 +863,26 @@ components in \(B_{G_\varphi}(V, n)\), so
   \(S_s \subseteq \mathcal{C}_D\) be the set of initial \(d\) whose
   trajectory under \(\varphi\) has \(V \times B\) component
   \((v_{s'}, b_{s'})\) at every step \(s' \leq s\). Elements of \(S_s\)
-  share their \(V \times B\) components through step \(s\), so
-  injectivity of \(\varphi\) makes their \(D\) components at step \(s\)
-  distinct, and by H-BD at most a fraction \(\Delta t/\tau_{BD}\) of
-  \(\mathcal{C}_D\) leaves \(S_s\) at step \(s+1\). Hence
+  share their \(V \times B\) components through step \(s\), so (FVB),
+  applied at \((v_{s'}, b_{s'})\) for each \(s' < s\), makes their \(D\)
+  components at step \(s\) distinct, and by H-BD at most a fraction
+  \(\Delta t/\tau_{BD}\) of \(\mathcal{C}_D\) leaves \(S_s\) at step
+  \(s+1\). Hence
   \(|\mathcal{C}_D \setminus S_n| \leq (t/\tau_{BD})\,|\mathcal{C}_D|\),
   and on \(S_n\),
   \(\pi_V(\varphi^n(x_i, b, d)) = \pi_V((\varphi^{VB})^n(x_i, b))\). The
   average over \(d\) therefore lies within \(\ell_1\) distance
   \(2t/\tau_{BD}\) of \(\delta_{x_j}[\pi_V((\varphi^{VB})^n(x_i, b))]\),
-  and the average over \(b\) keeps the bound. \(\square\)
+  and the average over \(b\) keeps the bound. \(\square\) Part (b) can
+  fail without (FVB): with \(\varphi^{VB}\) the identity, one bit each
+  for \(V\) and \(B\) and \(|\mathcal{C}_D| = 4\), the update that sends
+  \(d = 0\) to \(d = 1\) with a flip of the visible bit and every other
+  \(d\) to \(0\) satisfies H-BD with \(\Delta t/\tau_{BD} = 1/4\) and
+  gives \(\sum_j |T_{ij}(2\Delta t) - T^{(B)}_{ij}(2\Delta t)| = 2 > 1\)
+  (Lean, research record
+  \texttt{verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/}:
+  \texttt{bd2\_countermodel}; sufficiency in counting form
+  \texttt{bd\_count\_of\_fvb}).
 \end{enumerate}
 
 Spatial locality of the classical Hamiltonian gives the coupling chain
@@ -895,30 +908,30 @@ in {[}Main §3.2{]} has \(L \neq 0\) at every cut where a boundary site
 has a deep neighbour, since each such site reads that neighbour's \(u\)
 with coefficient \(1\).
 
-Under H-BD the correction is at most \(2t/\tau_{BD}\), which is of order
-\(10^{-32}\) for laboratory processes when \(\tau_{BD} \gtrsim 1/H\), a
-value S1--S4 do not fix. Since \(T_{ij}(t)\) determines the emergent
-quantum description up to its action scale (Prerequisites; Barandes
-correspondence {[}35, 36{]}), and the transition data on
-\([0, n\,\Delta t]\) depend only on the update of \(V\) and of the
-hidden sites within \(n\) update steps of \(V\) and on the prior there,
-the emergent generator \(\Omega_{\rm eff}\), as far as those data fix
-it, depends only on that local update and its causal cone; under H-BD
-those data agree with the one-layer law \(T^{(B)}_{ij}(t)\) to within
-\(2t/\tau_{BD}\). That the local update is itself fixed by the boundary
-geometry (\(A\), \(\epsilon\), \(\kappa\)) and the constants \(c\),
-\(G\) of the classical Hamiltonian is a further condition: two local
-bijective updates on the same geometry can give different transition
-probabilities. The action scale is not fixed by these data: every
-\(a_*\) in \(H_{\rm phys}=a_*\Omega_{\rm eff}\) (§2.3) gives the same
-\(T_{ij}(t)\), so the lemma does not bear on \(\hbar\), which the
-calibration \(a_*=\tau_K/\beta_E\) of §2.3 and Step 4 fixes. Steps 2 and
-3 are consistency checks, Step 2 under the lemma's hypotheses, and no
-result of §8.5(b) uses them. If the traced-out hidden state moves at a
-rate of order \(1/\tau_B\), the slow-bath regime of {[}Main §3.2{]}, the
-departure of the reduced visible dynamics from its frozen-bath form
-enters at first order as a Hermitian drift of the emergent effective
-Hamiltonian \(\hat{H}_{\text{eff}}\) of order
+Under H-BD and (FVB) the correction is at most \(2t/\tau_{BD}\), which
+is of order \(10^{-32}\) for laboratory processes when
+\(\tau_{BD} \gtrsim 1/H\), a value S1--S4 do not fix. Since
+\(T_{ij}(t)\) determines the emergent quantum description up to its
+action scale (Prerequisites; Barandes correspondence {[}35, 36{]}), and
+the transition data on \([0, n\,\Delta t]\) depend only on the update of
+\(V\) and of the hidden sites within \(n\) update steps of \(V\) and on
+the prior there, the emergent generator \(\Omega_{\rm eff}\), as far as
+those data fix it, depends only on that local update and its causal
+cone; under H-BD and (FVB) those data agree with the one-layer law
+\(T^{(B)}_{ij}(t)\) to within \(2t/\tau_{BD}\). That the local update is
+itself fixed by the boundary geometry (\(A\), \(\epsilon\), \(\kappa\))
+and the constants \(c\), \(G\) of the classical Hamiltonian is a further
+condition: two local bijective updates on the same geometry can give
+different transition probabilities. The action scale is not fixed by
+these data: every \(a_*\) in \(H_{\rm phys}=a_*\Omega_{\rm eff}\) (§2.3)
+gives the same \(T_{ij}(t)\), so the lemma does not bear on \(\hbar\),
+which the calibration \(a_*=\tau_K/\beta_E\) of §2.3 and Step 4 fixes.
+Steps 2 and 3 are consistency checks, Step 2 under the lemma's
+hypotheses, and no result of §8.5(b) uses them. If the traced-out hidden
+state moves at a rate of order \(1/\tau_B\), the slow-bath regime of
+{[}Main §3.2{]}, the departure of the reduced visible dynamics from its
+frozen-bath form enters at first order as a Hermitian drift of the
+emergent effective Hamiltonian \(\hat{H}_{\text{eff}}\) of order
 \((\tau_S/\tau_B)\,\|V_{\text{int}}\|\) ({[}Main §3.2{]}), with
 \(\tau_S/\tau_B \sim 10^{-32}\) when \(\tau_B \sim 1/H\); this mechanism
 is separate from the deep-sector influence that H-BD bounds. Whether
@@ -934,11 +947,11 @@ depends on the cardinality \(|\mathcal{C}_{D_n}|\) of the hidden sector
 beyond the causal cone \(B_n\): neither those transition probabilities,
 nor the set of emergent Hamiltonians compatible with them, nor any
 quantity that takes the same value on every member of that set. Under
-H-BD the transition probabilities \(T_{ij}(t)\) do not depend on the
-cardinality \(|\mathcal{C}_D|\) of the deep hidden sector to within
-\(\mathcal{O}(t/\tau_{BD})\); the same accuracy for quantities fitted to
-them, such as emergent Hamiltonians or their spectra, requires a
-stability bound not derived here. Systems with the same update on the
+H-BD and (FVB) the transition probabilities \(T_{ij}(t)\) do not depend
+on the cardinality \(|\mathcal{C}_D|\) of the deep hidden sector to
+within \(\mathcal{O}(t/\tau_{BD})\); the same accuracy for quantities
+fitted to them, such as emergent Hamiltonians or their spectra, requires
+a stability bound not derived here. Systems with the same update on the
 sites of \(V \cup B_{n-1}\) produce the same visible transition data on
 \([0, n\,\Delta t]\), for every finite deep sector. A second system has
 the same update on the sites of \(V \cup B_{n-1}\) when those sites and
@@ -957,11 +970,11 @@ on \(\mathcal{C}_{B_n}\) and a normalized prior on
 \(\mathcal{C}_{D_n}\).}
 
 \emph{Proof.} \(T^{(B)}_{ij}(t)\) is defined by a sum over
-\(\mathcal{C}_B\) alone, and under H-BD \(\mathcal{C}_D\) enters
-\(T_{ij}(t)\) only through a correction of at most \(2t/\tau_{BD}\)
-(part (b) of the lemma). The statements that do not use H-BD are proved
-in Appendix B under (D1)--(D5), which a finite system with the uniform
-hidden prior satisfies, the uniform distribution on
+\(\mathcal{C}_B\) alone, and under H-BD and (FVB) \(\mathcal{C}_D\)
+enters \(T_{ij}(t)\) only through a correction of at most
+\(2t/\tau_{BD}\) (part (b) of the lemma). The statements that do not use
+H-BD are proved in Appendix B under (D1)--(D5), which a finite system
+with the uniform hidden prior satisfies, the uniform distribution on
 \(\mathcal{C}_{B_n} \times \mathcal{C}_{D_n}\) being the product of the
 uniform distributions: for \(m \leq n\),
 \(T_{ij}(m\,\Delta t) = T^{(B_n)}_{ij}(m\,\Delta t)\) is a count over
@@ -1049,7 +1062,7 @@ classical substratum alone (no QM), \(T_Q\) from the emergent QFT alone
 (no classical substratum details) --- but they refer to the \textbf{same
 physical degrees of freedom}: the boundary modes \(V \times B\) across
 which \(H_{\text{int}}\) couples the visible and hidden sectors. Under
-H-BD, Step 2's boundary-only dependence shows that the visible
+H-BD and (FVB), Step 2's boundary-only dependence shows that the visible
 transition data from which the emergent QFT is reconstructed are fixed,
 up to \(\mathcal{O}(t/\tau_{BD})\), by these same \(V \times B\)
 dynamics; the matching does not use it, the identification of the two
@@ -3440,8 +3453,8 @@ timescales, the deep-sector cardinality corollary (§3.2) establishes
 that on \([0, n\,\Delta t]\) only \(\mathcal{C}_V\) and the causal-cone
 sector \(\mathcal{C}_{B_n}\), a finite set of sites, need be finite,
 while the deep sector may be infinite given the normalized prior and
-dynamics stated there, and that at leading order under H-BD, for a
-finite deep sector of any size, only \(\mathcal{C}_V\) and
+dynamics stated there, and that at leading order under H-BD and (FVB),
+for a finite deep sector of any size, only \(\mathcal{C}_V\) and
 \(\mathcal{C}_B\) enter, \(\mathcal{C}_V\) finite by Lemma 1 and
 \(\mathcal{C}_B\) finite under the one-mode-per-area count at a positive
 counting scale (§2.3) with a finite alphabet per mode, a counting
@@ -3890,9 +3903,9 @@ that each step a part uses depends only on S1--S4 and the named
 conditions, not on OI's specific structural conditions A2--A4 or on
 linearity. Part (b) uses the calibration \(a_*=\tau_K/\beta_E\) (§2.3)
 with the thermal matching of §3.2, Step 4, and §4--§5; Steps 2--3 of
-§3.2, whose lemma assumes a site-factorized bijective update and, for
-the one-layer boundary, H-BD, are a consistency check that part (b) does
-not use. A formal proof at the level of explicit theorem-style
+§3.2, whose lemma assumes a site-factorized update and, for the
+one-layer boundary, H-BD and (FVB), are a consistency check that part
+(b) does not use. A formal proof at the level of explicit theorem-style
 presentation has not been written out in this paper; the present section
 identifies the structural conditions required at each step, and the
 claim is established at that level.
@@ -5225,4 +5238,4 @@ entanglement,'' \emph{Commun. Math. Phys.} \textbf{265}, 95--117 (2006);
 arXiv:quant-ph/0407049.
 
 \end{document}
-% source-sha256: 4cc2aa56f5792193430da59b3d04ff8ca4f1934bcb2590cac5ee826336f2fd40
+% source-sha256: 523352eb853ca220630b19f18cd395fb9d8df7cbc07d91e4fdb90ec0461cd46b

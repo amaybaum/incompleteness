@@ -47,13 +47,13 @@
       "line": 112,
       "kind": "Lemma",
       "label": "(Boundary-only dependence)",
-      "fingerprint": "783f3b5d9cb538d9",
+      "fingerprint": "430a895836b4a0ab",
       "area": "gr",
-      "assumptions": "see the statement",
+      "assumptions": "H-BD and (FVB): for every (v, b), the map d -> phi(v, b, d) is injective on C_D; see the statement",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": ""
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:C-deep-sector-cardinality-gauge",
@@ -61,13 +61,13 @@
       "line": 136,
       "kind": "Corollary",
       "label": "(deep-sector cardinality is gauge)",
-      "fingerprint": "a1a5ba71749e4527",
+      "fingerprint": "dd1ed6359a7e09e8",
       "area": "gr",
-      "assumptions": "see the statement",
+      "assumptions": "H-BD and (FVB): for every (v, b), the map d -> phi(v, b, d) is injective on C_D, through GR's boundary-only lemma; see the statement",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": ""
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:T-unnamed-b09a495a",
@@ -2577,13 +2577,13 @@
       "line": 263,
       "kind": "Corollary",
       "label": "(effective finiteness and gauge-class transfer)",
-      "fingerprint": "8bbff67aa65a3b94",
+      "fingerprint": "648be83aacf4d16b",
       "area": "reconstruction",
-      "assumptions": "see the statement",
+      "assumptions": "part (ii) uses H-BD and (FVB): for every (v, b), the map d -> phi(v, b, d) is injective on C_D, through GR's boundary-only lemma; see the statement",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": ""
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:T-bohr-frequency-completeness",
