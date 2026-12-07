@@ -14,6 +14,8 @@ statements about OI's substratum, the line and ring instances of the selected ru
 conditional on ledger items (viii), (x) and (xiii). No premise is adopted or changed here.
 -/
 
+set_option linter.unnecessarySeqFocus false
+
 namespace RetRing
 
 open RetCost
@@ -1242,7 +1244,7 @@ theorem run_iff (q : ℕ) [hq : Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) (hh : 0 
     Function.Bijective (RAt (Q := ZMod q) h T) ↔
       h + 1 ≤ T % (2 * h * q) ∧ T % (2 * h * q) ≤ 2 * h * q - h - 1 := by
   have hq3 : 3 ≤ q := by have := hq.out.two_le; omega
-  haveI : Fact (1 < q) := ⟨by omega⟩
+  have : Fact (1 < q) := ⟨by omega⟩
   have hNpos : 0 < 2 * h * q := by positivity
   have hdvd : 2 ∣ 2 * h * q := ⟨h * q, by ring⟩
   have hN2 : (2 * h * q) % 2 = 0 := Nat.mod_eq_zero_of_dvd hdvd
@@ -1347,7 +1349,7 @@ theorem run_gap_of_composite (q : ℕ) (hq1 : 1 < q) (hodd : q % 2 = 1) (hnp : �
     have cq : Nat.Coprime (q - 1) q := by
       have := (Nat.coprime_add_self_right (m := q - 1) (n := 1)).2 (Nat.coprime_one_right _)
       rwa [show 1 + (q - 1) = q by omega] at this
-    exact Nat.Coprime.mul c2 cq
+    exact Nat.Coprime.mul_left c2 cq
 
 end RingPrime
 
@@ -1444,7 +1446,7 @@ holds the antipodal site's initial pair (from `ObsFound.ring_half_turn`). -/
 theorem gstep_half_turn (h q : ℕ) (hh : 0 < h) (hq : Odd q) (x : ZMod (2 * h) → ZMod q × ZMod q)
     (j : ZMod (2 * h)) :
     (gstep (1 : ZMod (2 * h)) (1 : ZMod q) 1 0)^[q * h] x j = x (j + ((h : ℕ) : ZMod (2 * h))) := by
-  haveI : NeZero (2 * h) := ⟨by omega⟩
+  have : NeZero (2 * h) := ⟨by omega⟩
   have := ObsFound.ring_half_turn (2 * h) q ⟨h, by ring⟩ hq (fun i => x (i 0)) (fun _ => j)
   have e1 : q * (2 * h) / 2 = q * h := by
     rw [show q * (2 * h) = 2 * (q * h) by ring]; exact Nat.mul_div_cancel_left _ two_pos
@@ -1537,7 +1539,7 @@ theorem symR_inv (h : ℕ) (z : Med h → Q × Q) (j : Med h) : symR h z (negMed
 `|Q|^{2h} = |Q|^L` of them. -/
 theorem card_range_symR [Fintype Q] (h : ℕ) (hh : 0 < h) :
     Nat.card (symR (Q := Q) h).range ≤ Fintype.card Q ^ (2 * h) := by
-  haveI : NeZero (2 * h) := ⟨by omega⟩
+  have : NeZero (2 * h) := ⟨by omega⟩
   have hval : ∀ k : ℕ, k < 2 * h → ((k : ℕ) : ZMod (2 * h)).val = k := fun k hk => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hk]
   have hrep : ∀ i : Fin h, ((i : ℕ) : ZMod (2 * h)) ≠ ((h : ℕ) : ZMod (2 * h)) := by
@@ -1575,7 +1577,7 @@ theorem card_range_symR [Fintype Q] (h : ℕ) (hh : 0 < h) :
 /-- **The reflection cap:** over `ZMod q`, `q` odd, at most `q^L` row vectors. -/
 theorem card_range_rhoR_le_L (h q : ℕ) (hh : 0 < h) (hq : Odd q) [NeZero q] (m M : ℕ) :
     Nat.card (rhoR (Q := ZMod q) h m M).range ≤ Fintype.card (ZMod q) ^ (2 * h) := by
-  haveI : NeZero (2 * h) := ⟨by omega⟩
+  have : NeZero (2 * h) := ⟨by omega⟩
   have h2 : IsUnit (2 : ZMod q) := by
     have := (ZMod.isUnit_iff_coprime 2 q).2 ((Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2
       (by obtain ⟨r, hr⟩ := hq; omega))
@@ -1775,7 +1777,7 @@ theorem ring_cost_ge_cert (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) [Ne
       Real.log (Fintype.card (Med h → ZMod q × ZMod q) /
         alphaW (linG (AtR (Q := ZMod q) h) (BtR h)) (Set.Icc m M)) := by
   classical
-  haveI : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
+  have : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
   rw [cost_eq_log_index rfl _ _ _ (run_feasible q hq2 h hh m M hm hM), KW_eq_rhoR h m M (by omega) hmM,
     AddSubgroup.index_ker, ← Real.log_pow]
   have hr : ∀ w (i : Fin k), rhoR (Q := ZMod q) h m M w (s i) = rowF h (m - 2 + s i) w :=
@@ -1879,6 +1881,81 @@ theorem ring_cost_ge_of_table (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ)
     (fun i => ⟨c.2.2.1.get i, hs i⟩) (mkZ h q c.2.2.1.length c.2.2.2) hd' hl'
   rw [hlen] at key
   exact key
+
+/-! ### RR1 route (a): the edge identity; the formula in RET-COST's form -/
+
+theorem ind_zero_iff (h : ℕ) (j : ZMod (2 * h)) (z : ℤ) :
+    ind (Q := Q) (1 : ZMod (2 * h)) j 0 z = if j = -((z : ℤ) : ZMod (2 * h)) then 1 else 0 := by
+  unfold ind
+  simp only [zsmul_one]
+  by_cases hj : j = -((z : ℤ) : ZMod (2 * h))
+  · rw [if_pos hj, if_pos]; rw [hj]; ring
+  · rw [if_neg hj, if_neg]; intro h'; apply hj
+    first | linear_combination h' | linear_combination -h'
+
+theorem sum_ind (h : ℕ) [NeZero (2 * h)] (f : ZMod (2 * h) → Q) (z : ℤ) :
+    ∑ j : ZMod (2 * h), f j * ind (Q := Q) (1 : ZMod (2 * h)) j 0 z = f (-((z : ℤ) : ZMod (2 * h))) := by
+  simp only [ind_zero_iff, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+
+/-- **RR1 (a), edge identity.** For the selected rule on the ring and every configuration,
+`y_t − y_{t−2} = x₁(t) + x₁(−t) − x₀(t − 1) − x₀(1 − t)` for `t ≥ 3`. -/
+theorem edge_identity (h : ℕ) [NeZero (2 * h)] (x : ZMod (2 * h) → Q × Q) (n : ℕ) :
+    ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[n + 3] x 0).2 -
+        ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[n + 1] x 0).2 =
+      (x ((n + 3 : ℕ) : ZMod (2 * h))).2 + (x (-((n + 3 : ℕ) : ZMod (2 * h)))).2 -
+        (x ((n + 2 : ℕ) : ZMod (2 * h))).1 - (x (-((n + 2 : ℕ) : ZMod (2 * h)))).1 := by
+  have hx : x = ∑ j : ZMod (2 * h), (pspike j (x j).1 + spike j (x j).2) := by
+    funext k
+    rw [Finset.sum_apply, Finset.sum_eq_single k]
+    · simp [pspike, spike]
+    · intro j _ hj; simp [pspike, spike, Ne.symm hj]
+    · intro hc; exact absurd (Finset.mem_univ _) hc
+  have hr : ∀ t, ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t + 1] x 0).2 =
+      ∑ j : ZMod (2 * h), ((x j).2 * cnt (1 : ZMod (2 * h)) j (t + 1) 0 -
+        (x j).1 * cnt (1 : ZMod (2 * h)) j t 0) := by
+    intro t
+    have := map_sum (readR (Q := Q) h (t + 1)) (fun j => pspike j (x j).1 + spike j (x j).2) Finset.univ
+    rw [← hx] at this
+    show (readR h (t + 1) x).2 = _
+    rw [this, Prod.snd_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [map_add, Prod.snd_add]
+    show ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t + 1] (pspike j (x j).1) 0).2 +
+      ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t + 1] (spike j (x j).2) 0).2 = _
+    rw [cur_pspike, cur_spike]; ring
+  rw [hr (n + 2), hr n, ← Finset.sum_sub_distrib]
+  have e : ∀ j : ZMod (2 * h), ((x j).2 * cnt (1 : ZMod (2 * h)) j (n + 2 + 1) 0 -
+        (x j).1 * cnt (1 : ZMod (2 * h)) j (n + 2) 0) -
+      ((x j).2 * cnt (1 : ZMod (2 * h)) j (n + 1) 0 - (x j).1 * cnt (1 : ZMod (2 * h)) j n 0) =
+      (x j).2 * ind (Q := Q) (1 : ZMod (2 * h)) j 0 ((n + 3 : ℕ) : ℤ) +
+        (x j).2 * ind (Q := Q) (1 : ZMod (2 * h)) j 0 (-((n + 3 : ℕ) : ℤ)) -
+        (x j).1 * ind (Q := Q) (1 : ZMod (2 * h)) j 0 ((n + 2 : ℕ) : ℤ) -
+        (x j).1 * ind (Q := Q) (1 : ZMod (2 * h)) j 0 (-((n + 2 : ℕ) : ℤ)) := by
+    intro j
+    rw [show n + 2 + 1 = (n + 1) + 2 by ring, cnt_two, cnt_two]; ring
+  rw [Finset.sum_congr rfl fun j _ => e j]
+  simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, sum_ind h (fun j => (x j).2),
+    sum_ind h (fun j => (x j).1), Int.cast_neg, neg_neg, Int.cast_natCast]
+  ring
+
+/-- `|R(W) ∩ {T* − 1, T*}|` explicitly. -/
+theorem eW_eq (h q m M : ℕ) (hqh : 1 ≤ q * h) : eW h q m M =
+    (if m - 1 ≤ q * h - 1 ∧ q * h - 1 ≤ M then 1 else 0) + (if m - 1 ≤ q * h ∧ q * h ≤ M then 1 else 0) := by
+  unfold eW
+  rw [Finset.filter_or, Finset.card_union_of_disjoint (Finset.disjoint_filter.2 fun n _ h1 h2 => by omega),
+    Finset.filter_eq', Finset.filter_eq']
+  simp only [Finset.mem_Icc]
+  split_ifs <;> simp
+
+/-- **`formula_equiv`.** For every window `[m, M]` (`m ≥ 1`), `min(L, |R(W)| − |R(W) ∩ {T* − 1, T*}|)`
+equals RET-COST's form: `min(L, |W| − 1)` when `T* ∈ W`, else `min(L, |W| + 1, max_{t ∈ W} |t − T*|)`. -/
+theorem formula_equiv (h q m M : ℕ) (hqh : 1 ≤ q * h) (hm : 1 ≤ m) (hmM : m ≤ M) :
+    min (2 * h) (M + 2 - m - eW h q m M) =
+      if m ≤ q * h ∧ q * h ≤ M then min (2 * h) (M + 1 - m - 1)
+      else min (2 * h) (min (M + 1 - m + 1)
+        (max ((m - q * h) + (q * h - m)) ((M - q * h) + (q * h - M)))) := by
+  rw [eW_eq h q m M hqh]
+  split_ifs <;> omega
 
 end RingCost
 
@@ -2557,3 +2634,40 @@ end RingInstances
 
 
 end RetRing
+
+#print axioms RetRing.line_cost_le
+#print axioms RetRing.line_cost_ge
+#print axioms RetRing.line_feasible_ge
+#print axioms RetRing.line_feasible_of_ge
+#print axioms RetRing.line_ge_of_feasible
+#print axioms RetRing.control_K_LINE
+#print axioms RetRing.one_slot_infeasible
+#print axioms RetRing.one_slot_line
+#print axioms RetRing.one_slot_ring
+#print axioms RetRing.sym_cap
+#print axioms RetRing.counts_even
+#print axioms RetRing.feas_iff
+#print axioms RetRing.feasible_of_units
+#print axioms RetRing.units_of_feasible
+#print axioms RetRing.ring_small
+#print axioms RetRing.run_iff
+#print axioms RetRing.run_of_mem
+#print axioms RetRing.mem_of_run
+#print axioms RetRing.run_interval_of_prime
+#print axioms RetRing.run_gap_of_composite
+#print axioms RetRing.ring_cost_le_gen
+#print axioms RetRing.ring_cost_le
+#print axioms RetRing.control_K_HT
+#print axioms RetRing.of_ring_full
+#print axioms RetRing.ring_cost_ge_of_table
+#print axioms RetRing.edge_identity
+#print axioms RetRing.eW_eq
+#print axioms RetRing.formula_equiv
+#print axioms RetRing.ring_cost_ge_4_3
+#print axioms RetRing.ring_cost_4_3
+#print axioms RetRing.ring_cost_ge_4_5
+#print axioms RetRing.ring_cost_4_5
+#print axioms RetRing.ring_cost_ge_6_3
+#print axioms RetRing.ring_cost_6_3
+#print axioms RetRing.ring_cost_ge_6_5
+#print axioms RetRing.ring_cost_6_5

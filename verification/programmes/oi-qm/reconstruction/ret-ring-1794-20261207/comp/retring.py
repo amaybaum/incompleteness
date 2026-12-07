@@ -147,14 +147,14 @@ status("C-BRUTE", okb and nb == 28,
 
 # ---------------------------------------------------------------- RR1 computation, K-HT, CC-MUT
 rr1_tot = rr1_bad = rc_bad = 0; run_ok = True; mut_bad = 0; mut_all_meet = True; ht_ok = True
-rr1_sizes = []
+rr1_sizes = {}
 for q, Ls in [(3, [2, 4, 6, 8, 10, 12]), (5, [2, 4, 6, 8, 10]), (7, [2, 4, 6, 8])]:
     for L in Ls:
         Y, tg, med = ring_rows(L, q); h = L // 2; Ts = q * h
         feas = [t for t in range(q * L) if math.gcd(det2(Y, t, tg) % q, q) == 1]
         run_ok &= feas == list(range(h + 1, q * L - h))
         ht_ok &= rank([[Y[t][i] for i in med] for t in (Ts - 1, Ts)], q) == 0
-        rr1_sizes.append(f"q={q} L<={L}")
+        rr1_sizes[q] = L
         for s0 in range(h + 1, q * L - h):
             rows = [[Y[s0 - 1][i] for i in med]]
             for e0 in range(s0, q * L - h):
@@ -271,7 +271,7 @@ green = all(ctrl.values())
 emit("ALL CONTROLS " + ("GREEN" if green else "RED: " + ",".join(k for k, v in ctrl.items() if not v)))
 if not green: sys.exit(0)
 
-emit(f"COMPUTED RR1: {rr1_tot} windows of the feasible run ({', '.join(rr1_sizes)}), rank = min(L, |R(W)| - "
+emit(f"COMPUTED RR1: {rr1_tot} windows of the feasible run ({', '.join(f'q = {k}: L <= {v}' for k, v in rr1_sizes.items())}), rank = min(L, |R(W)| - "
      f"|R(W) and {{T*-1, T*}}|) on all: {rr1_bad == 0}; RET-COST's form agrees (L >= 4): {rc_bad == 0}; "
      f"feasible set in a period exactly [L/2+1, qL-L/2-1]: {run_ok}")
 emit(f"COMPUTED RR2: q in 3,5,7,9,15,21,25,27,4,6, L in 2..8, t < 2qL: A_t's entries are the counts u_t, -u_(t-1) "
@@ -297,16 +297,51 @@ def K(*names): return all(ax_ok.get(n, False) for n in names)
 emit(f"KERNEL: {sum(ax_ok.values())} theorems with axioms among propext, Classical.choice, Quot.sound; "
      f"other axioms: {sorted(n for n, v in ax_ok.items() if not v)}")
 lab = lambda b: "proved (K)" if b else "open"
-emit(f"VERDICT RL1 {lab(K('line_cost_le', 'line_cost_ge', 'line_feasible_ge'))}")
-emit(f"VERDICT RL2 {lab(K('line_feasible_of_ge', 'line_ge_of_feasible'))}")
-emit(f"VERDICT RL3 {lab(K('one_slot_infeasible'))}")
-emit(f"VERDICT RR2-general {lab(K('feasible_of_units', 'units_of_feasible', 'counts_even'))}")
-emit(f"VERDICT RR2-prime {lab(K('run_of_mem', 'mem_of_run'))}")
-emit(f"VERDICT RR2-interval {lab(K('run_interval_of_prime', 'run_gap_of_composite'))}")
-emit(f"VERDICT RR3 {lab(K('sym_cap'))}")
-emit(f"VERDICT RR1 {lab(K('ring_cost_le', 'ring_cost_ge'))}")
-line_rr = K('line_cost_le', 'line_cost_ge', 'line_feasible_ge', 'line_feasible_of_ge', 'line_ge_of_feasible',
-            'one_slot_infeasible')
-ring_rr = K('ring_cost_le', 'ring_cost_ge', 'run_of_mem', 'mem_of_run')
-emit(f"VERDICT Line {'RUN' if line_rr else 'OPEN'}")
-emit(f"VERDICT Ring {'proved' if ring_rr else 'open'}")
+def V(tag, names, stmt, hyps, weak=None):
+    ok = K(*names)
+    st = stmt if ok else f"strongest proved weakening: {weak}"
+    emit(f"{tag} {lab(ok)}: {st}; hypotheses {hyps}; names {', '.join(names)}.")
+    return ok
+rl1 = V("RL1", ["line_cost_le", "line_cost_ge", "line_feasible_ge"],
+        "for F = a s + b s^-1 + c, holder k, target k + d (d != 0), every window on which every A_t is injective, "
+        "c*(W) = (|W| + 1) log|Q|; feasibility forces W in [|d| + 1, oo)",
+        "finite commutative ring Q, no unit hypothesis; <= for every medium; >= for every medium containing "
+        "[k - M, k + M] less the target; injectivity of A_t forces |d| + 1 <= t for nontrivial Q")
+rl2 = V("RL2", ["line_feasible_of_ge", "line_ge_of_feasible"],
+        "for the selected rule A_t is bijective iff t >= |d| + 1",
+        "any commutative ring Q (=>: Q nontrivial), d of either sign")
+rl3 = V("RL3", ["one_slot_infeasible", "one_slot_line", "one_slot_ring"],
+        "with c = 0 and one-coordinate holder and target, alpha_W = 0 (c* = oo) on every window containing two "
+        "consecutive times", "commutative ring Q, nontrivial; a site group with a parity map onto ZMod 2 sending the step to 1 "
+        "(the line; rings of even length)")
+rr2g = V("RR2", ["feasible_of_units", "units_of_feasible", "counts_even", "ring_small"],
+         "on the ring of length L = 2h, A_(t+2) is bijective iff u_(t+1), or u_t and u_(t+2), by parity, are units; "
+         "u_n = 2 m_n with m_n a natural number; A_0, A_1 are not bijective",
+         "any commutative ring Q (ring_small: Q nontrivial), h > 0")
+rr2p = V("RR2", ["run_of_mem", "mem_of_run", "run_iff"],
+         "A_T is bijective iff T mod qL lies in [L/2 + 1, qL - L/2 - 1]", "odd prime q, h > 0")
+rr2i = V("RR2", ["run_interval_of_prime", "run_gap_of_composite"],
+         "for odd q the feasible set in one period is an interval when q is prime, and is not an interval "
+         "when q is composite", "odd q > 1, h > 0")
+rr3 = V("RR3", ["sym_cap"],
+        "for an additive update commuting with an action of a group G on the coordinates and a G-invariant "
+        "additive holder reading, c*(W) <= (number of G-orbits meeting the medium) log|Q| on every feasible W",
+        "finite additive group Q, finite coordinate set, any group G; no condition on q")
+rr1 = V("RR1", ["ring_cost_le", "ring_cost_ge"],
+        "c*(W) = min(L, |R(W)| - |R(W) and {T*-1, T*}|) log q on every window of the feasible run",
+        "even L >= 2, odd prime q",
+        weak="c*(W) <= min(L, |R(W)| - |R(W) and {T*-1, T*}|) log q for every even L >= 2, odd prime q, every window "
+             "of the feasible run (ring_cost_le); equality for L in {4, 6}, q in {3, 5}, every window of the run "
+             "(ring_cost_4_3, ring_cost_4_5, ring_cost_6_3, ring_cost_6_5); c*({T*}) = 0 (control_K_HT); "
+             "cost (|W| + 1) log q forces |W| + 1 <= L and R(W) disjoint from {T*-1, T*} (of_ring_full); "
+             "the edge identity y_t - y_(t-2) = x1(t) + x1(-t) - x0(t-1) - x0(1-t) (edge_identity); "
+             "the formula equals RET-COST's form (formula_equiv)")
+inst = K("ring_cost_4_3", "ring_cost_4_5", "ring_cost_6_3", "ring_cost_6_5", "ring_cost_le", "control_K_HT",
+         "of_ring_full", "edge_identity", "formula_equiv")
+emit(f"KERNEL WEAKENING RR1 {'proved (K)' if inst else 'open'}")
+emit(f"Line: {'RUN' if rl1 and rl2 and rl3 else 'open'}; kernel for every finite commutative ring and every rule "
+     f"a s + b s^-1 + c (RL1), the selected rule (RL2); computed rules over GF(3), GF(5), Z/9.")
+Lmax = max(rr1_sizes.values())
+emit(f"Ring: {'proved' if rr1 and rr2p else 'open'}; kernel for "
+     f"{'every even L, odd prime q' if rr1 else 'the upper bound at every even L, odd prime q; equality at L in {4, 6}, q in {3, 5}'}; "
+     f"computed L <= {Lmax}.")
