@@ -10,9 +10,9 @@ NLREACH's `NLReach` (`pointMass_ns_iff`, `lrc_chsh_le_two`, `upd_bijective`) and
 
 * T1 (robust no-signalling is locality): `rob_imp_local` (⇒), `local_imp_ns_all` (⇐),
   `rob_iff_local`, `rob_chsh_le_two`; sharp companion `admixture_sig`; instance `t1_instance`.
-* T2 (pad transfer, readout level): `pad_ns_imp_local` (⇒), `pad_local_imp_ns` (⇐),
+* T2 (pad transfer, readout level): `pad_local_model` (⇒, with `pad_witness`), `pad_local_imp_ns` (⇐),
   `pad_transfer_iff`, `pad_chsh_le_two`.
-* T2, A5 composition: `a5_cell_bound` (any herald set, no-signalling in one fired cell of a
+* T2, A5 composition: `a5_cell_bound` (any herald set, no-signalling in one cell of a
   record that refines the herald), `a5_single_herald_bound` (single-value herald under NS-obs),
   `herald_factors` (a non-wing herald at `t' ≤ t` factors through the non-wing history).
 * T2-H certificate: `stab_local_chsh` (a law invariant under translations carrying the remote
@@ -380,6 +380,37 @@ end A5
 
 end
 
+
+/-! ## T2-H certificate: translation-invariant readout laws -/
+
+section Stab
+
+variable {YA YB : Type*} [AddCommGroup YA] [AddCommGroup YB] [Fintype YA] [Fintype YB]
+
+/-- A readout law `ν` with remote shifts `p b` (on `A`) and `q a` (on `B`), invariant under the
+translations `(p b + tA a, tB b + q a)`, is local: |S| ≤ 2 for outcome functions into [-1, 1] that
+may depend on the local setting (local shifts are absorbed by them). -/
+theorem stab_local_chsh (ν : YA × YB → ℝ) (h0 : ∀ y, 0 ≤ ν y) (h1 : ∑ y, ν y = 1)
+    (p tA : Fin 2 → YA) (q tB : Fin 2 → YB) (hst : ∀ a b y, ν (y + (p b + tA a, tB b + q a)) = ν y)
+    (qA : Fin 2 → YA → ℝ) (qB : Fin 2 → YB → ℝ) (hqA : ∀ a y, |qA a y| ≤ 1)
+    (hqB : ∀ b y, |qB b y| ≤ 1) :
+    let E := fun a b => ∑ y, ν y * (qA a (y.1 + p b) * qB b (y.2 + q a))
+    |E 0 0 + E 0 1 + E 1 0 - E 1 1| ≤ 2 := by
+  intro E
+  have hE : ∀ a b, E a b = ∑ y, ν y * (qA a (y.1 - tA a) * qB b (y.2 - tB b)) := by
+    intro a b
+    refine (Fintype.sum_equiv (Equiv.subRight (p b + tA a, tB b + q a)) _ _ fun y => ?_).symm
+    simp only [Equiv.subRight_apply, Prod.fst_sub, Prod.snd_sub]
+    have := hst a b (y - (p b + tA a, tB b + q a))
+    rw [sub_add_cancel] at this
+    rw [← this, show y.1 - (p b + tA a) + p b = y.1 - tA a by abel,
+      show y.2 - (tB b + q a) + q a = y.2 - tB b by abel]
+  simp only [hE]
+  exact lrc_chsh_le_two ν h0 h1 (fun l a _ => l.1 - tA a) (fun l _ b => l.2 - tB b)
+    (fun _ _ => rfl) (fun _ _ => rfl) qA qB hqA hqB
+
+end Stab
+
 end PostQM1060
 
 #print axioms PostQM1060.admixture_sig
@@ -395,3 +426,4 @@ end PostQM1060
 #print axioms PostQM1060.herald_factors
 #print axioms PostQM1060.a5_cell_bound
 #print axioms PostQM1060.a5_single_herald_bound
+#print axioms PostQM1060.stab_local_chsh
