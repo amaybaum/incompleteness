@@ -33,7 +33,7 @@ A closer analog than physical substance is the abstract structure of a computati
 
 First, a Turing machine's tape is potentially unbounded while the exact OI model here has finite $S$. Finiteness of the total carrier gives the exact return used by Chapter 1's recurrence argument. The holographic bound instead concerns the observed sector under its stated interpretation; it does not establish total-carrier finiteness. An infinite extension requires its own normalized state or measure and well-defined dynamics.
 
-Second, a Turing machine is generally irreversible — it can erase, overwrite, and halt. The substratum bijection $\varphi$ is reversible by Lemma 3 of Chapter 1: nothing is erased, nothing is created, there is no halting state. Reversible Turing machines (Bennett, Fredkin–Toffoli) are a well-studied subclass; the substratum sits in this class.
+Second, a Turing machine is generally irreversible — it can erase, overwrite, and halt. By Lemma 3 of Chapter 1, $\varphi$ is a bijection on a finite representative, which for a finite system is the dynamics restricted to its eventual image, the states lying on its cycles: there nothing is erased, nothing is created, there is no halting state. Reversibility of the whole substratum is the representation choice (A2) of §2.4, not a consequence of Lemma 3. Reversible Turing machines (Bennett, Fredkin–Toffoli) are a well-studied subclass; the substratum sits in this class.
 
 Third, a Turing machine computes an *extrinsic* function — input from an external user, output to an external observer. The substratum computes no extrinsic function. It is a closed permutation that cycles through its states; no input, no output, no halting condition. The appearance of dynamics, probability, particles, and forces is entirely the observer's perspective — what the permutation looks like through the partial window $V$.
 
@@ -79,7 +79,7 @@ The convergence has an external echo. A literature independent of this framework
 
 **Structural assumptions.** The reconstruction restricts attention to finite candidate substrates satisfying five properties:
 
-*(A2) Determinism.* The dynamics $\varphi: S \to S$ is a bijection — deterministic and reversible. Its status is two-part (Chapter 1, Lemma 3): the bijective substratum is a representation choice — the minimal recurrent bijective representative of the hidden dynamics, which for a finite system is the dynamics restricted to its eventual image, the states lying on its cycles — and injectivity is anchored by a dilemma argument with one structural prong (finiteness, for registered states in the eventual image) and one empirical prong (the observed statistics).
+*(A2) Determinism.* The dynamics $\varphi: S \to S$ is a bijection — deterministic and reversible. Its status is two-part (Chapter 1, Lemma 3): the bijective substratum is a representation choice — the minimal recurrent bijective representative of the hidden dynamics, which for a finite system is the dynamics restricted to its eventual image, the states lying on its cycles — and injectivity holds, for registered states in the eventual image, by finiteness; the observed statistics exclude some hidden-sector merges and do not establish injectivity.
 
 *(A3) Bounded coupling degree.* Each site of the substratum is coupled to a bounded number of neighbors through $\varphi$. This is required for the emergence of a coupling graph with well-defined dimensional structure and underlies locality in the emergent description.
 

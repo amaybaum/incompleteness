@@ -565,28 +565,49 @@ graph containing their links. Injectivity (no merging of distinct
 states) holds, in the scope stated for each prong, by a two-pronged
 argument. Under the requirement that the dynamics preserve the
 observer's records, states carrying distinct registered records cannot
-share a successor. For states differing only in the hidden sector, a
-merge is either statistically observable or removable: a merge whose
-successor configurations differ visibly breaks the double stochasticity
-of the marginalized process at some step order (the marginal of a
-bijection under the uniform prior is doubly stochastic, since each set
+share a successor. For states differing only in the hidden sector,
+observed statistics exclude some merges and not others, and every merge
+is removable for registered histories whose states lie in the
+\emph{eventual image} \(E\). Under the uniform prior the visible
+marginal of a bijection is doubly stochastic at every step order,
+including orders in which steps are interleaved with permutations of the
+visible value, since the composite is again a bijection of
+\(\mathcal{C}_V \times \mathcal{C}_H\) and each set
 \(\{x_j\} \times \mathcal{C}_H\) has exactly \(|\mathcal{C}_H|\)
-preimages, §3.2, and unitary emergent statistics are unistochastic), so
-it is excluded wherever the observed statistics are of that doubly
-stochastic class under the uniform prior; a merge that leaves no
-statistical trace is removable for registered histories whose states lie
-in the \emph{eventual image} \(E\): any map on a finite set restricts to
-a bijection on \(E\), at most one of two merged states lies in \(E\),
-and on registered histories in \(E\) the non-injective description
-coincides with its restriction to \(E\). That representative is a
-restriction, not a factor, and the measure Lemma 3 assigns it is the
-counting measure on \(E\), which conditioned on the visible value is
-uniform on the fibre of \(E\) rather than on \(\mathcal{C}_H\) and need
-not reproduce the uniform-prior statistics of the original description:
-on \(\{0,1\} \times \{a,b,c\}\) with \(f(0,a) = f(0,c) = (0,a)\),
-\(f(0,b) = (1,a)\), \(f(1,a) = (0,b)\) and \((1,b)\), \((1,c)\) fixed,
-\(f\) has the visible process of the bijection that differs from it only
-in sending \((0,c)\) to itself, whose uniform-prior one-step matrix is
+preimages (§3.2); unitary emergent statistics are unistochastic. A
+description whose marginal at some such order is not doubly stochastic
+is therefore excluded wherever the observed statistics at that order
+are, under the uniform prior, of that class. Passive orders do not
+suffice: on \(\{0,1\} \times \{0,1,2\}\) the map \(g\) with
+\(g(0,0) = g(0,1) = (0,0)\), \(g(0,2) = (1,0)\), \(g(1,0) = (0,2)\),
+\(g(1,1) = g(1,2) = (1,1)\) has marginals alternating between
+\(\left(\begin{smallmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{smallmatrix}\right)\)
+and the identity, while step, visible flip, step gives
+\(\left(\begin{smallmatrix} 1 & 0 \\ 2/3 & 1/3 \end{smallmatrix}\right)\).
+Nor do all orders together exclude every merge whose states respond
+differently to a visible intervention: on \(\{0,1\} \times \{0,1,2,3\}\)
+the map \(k\) with \(k(0,0) = k(0,3) = (0,2)\),
+\(k(0,1) = k(0,2) = (1,2)\), \(k(1,0) = k(1,1) = (1,0)\),
+\(k(1,2) = k(1,3) = (0,0)\) sends \((0,0)\) and \((0,3)\), each preceded
+by a visible flip, to \((1,0)\) and \((0,0)\). From each visible value
+its one-step law under the uniform prior on \(\{0,1,2,3\}\) equals that
+under the uniform prior on \(\{0,2\}\), and \(k\) is a bijection of its
+image \(\{0,1\} \times \{0,2\}\). Every record law of \(k\), at every
+order, therefore equals that of this bijection, and every marginal is
+doubly stochastic. Agreement of the observed statistics with a bijective
+description does not establish injectivity. Removability: any map on a
+finite set restricts to a bijection on \(E\), at most one of two merged
+states lies in \(E\), and on registered histories in \(E\) the
+non-injective description coincides with its restriction to \(E\). That
+representative is a restriction, not a factor, and the measure Lemma 3
+assigns it is the counting measure on \(E\), which conditioned on the
+visible value is uniform on the fibre of \(E\) rather than on
+\(\mathcal{C}_H\) and need not reproduce the uniform-prior statistics of
+the original description: on \(\{0,1\} \times \{a,b,c\}\) with
+\(f(0,a) = f(0,c) = (0,a)\), \(f(0,b) = (1,a)\), \(f(1,a) = (0,b)\) and
+\((1,b)\), \((1,c)\) fixed, \(f\) has the visible process of the
+bijection that differs from it only in sending \((0,c)\) to itself,
+whose uniform-prior one-step matrix is
 \(\left(\begin{smallmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{smallmatrix}\right)\),
 while \(E\) omits \((0,c)\) and the counting measure on \(E\) gives
 \(\left(\begin{smallmatrix} 1/2 & 1/2 \\ 1/3 & 2/3 \end{smallmatrix}\right)\),
@@ -595,24 +616,22 @@ carrier, used by Lemma 3, the baseline transition matrices and the §3.2
 setup, and the counting probability on \(E\) belong to different
 representative choices, and agreement of visible statistics under one
 does not transfer to the other without a separately verified
-measure-preserving correspondence. Either horn delivers a bijective
-substratum for the dynamics governing registered history in its scope,
-the second for registered states in \(E\); the two prongs use different
-inputs --- the first empirical (the observed statistics, in the
-uniform-prior doubly stochastic scope), the second structural
-(finiteness, for registered states in the eventual image). On a finite
-set, injectivity implies surjectivity, so on a finite representative
-\(\varphi\) is a bijection. As for the measure on a finite
-representative: on the orbit of the actual microstate, the uniform
-measure is the unique \(\varphi\)-invariant measure; the selection among
-orbits is fixed by maximal entropy compatible with the observer's
-records --- and an orbit of period \(p\) makes at most \(p\) states
-dynamically accessible. With preparation supported on that orbit, a
-proposed realization requiring more than \(\log_2 p\) bits of predictive
-memory exceeds its capacity. The finite-law representation applies to
-laws with smaller memory requirements, including memoryless laws. The
-invariant counting measure, in the continuum limit, becomes the
-Liouville measure on \(\Gamma\):
+measure-preserving correspondence. The restriction delivers a bijective
+substratum for registered states in \(E\), from finiteness alone; the
+observed statistics, an empirical input, exclude the descriptions whose
+merges leave a trace at an order the observer can realize, and do not
+establish injectivity. On a finite set, injectivity implies
+surjectivity, so on a finite representative \(\varphi\) is a bijection.
+As for the measure on a finite representative: on the orbit of the
+actual microstate, the uniform measure is the unique
+\(\varphi\)-invariant measure; the selection among orbits is fixed by
+maximal entropy compatible with the observer's records --- and an orbit
+of period \(p\) makes at most \(p\) states dynamically accessible. With
+preparation supported on that orbit, a proposed realization requiring
+more than \(\log_2 p\) bits of predictive memory exceeds its capacity.
+The finite-law representation applies to laws with smaller memory
+requirements, including memoryless laws. The invariant counting measure,
+in the continuum limit, becomes the Liouville measure on \(\Gamma\):
 
 \[\frac{\partial \rho}{\partial t} = \{H_{\text{tot}}, \rho\} \equiv \mathcal{L}\rho\]
 
@@ -5736,17 +5755,17 @@ beyond Axiom 1 (tokened differentiation, indubitable), are: (i) Axiom 2
 --- recurrence --- owned as a posit with a non-derivability
 countermodel; (iii) the record-preservation and eventual-image arguments
 that ground injectivity (Lemma 3) close the hidden-sector margin on a
-finite representative using one \emph{empirical} input --- the observed
-statistics, in the uniform-prior doubly stochastic scope --- and one
-structural principle, the restriction of a finite map to its eventual
-image, which covers registered histories whose states lie in that image,
-so bijectivity is part-empirical rather than a pure lemma (a reader who
-declines the recovery may instead adopt reversibility (REV), \(\varphi\)
-a bimeasurable bijection of a measurable carrier, as the standard
-information-conservation postulate of unitary quantum mechanics and
-classical Hamiltonian flow {[}42, 43{]}, at no cost to the downstream
-results --- see the remark following Lemma 3); (iv) the measure
-selection for constructed realizations (§1.2 Remark) is a
+finite representative by one structural principle, the restriction of a
+finite map to its eventual image, which covers registered histories
+whose states lie in that image; the observed statistics exclude some
+hidden-sector merges and do not establish injectivity, so bijectivity
+outside that scope is a representation choice rather than a lemma (a
+reader who declines the recovery may instead adopt reversibility (REV),
+\(\varphi\) a bimeasurable bijection of a measurable carrier, as the
+standard information-conservation postulate of unitary quantum mechanics
+and classical Hamiltonian flow {[}42, 43{]}, at no cost to the
+downstream results --- see the remark following Lemma 3); (iv) the
+measure selection for constructed realizations (§1.2 Remark) is a
 maximal-entropy principle (``the maximal-entropy invariant measure
 compatible with the observer's records'') on a finite representative ---
 a standard but substantive epistemic postulate, not derived; (v) the
@@ -5843,11 +5862,12 @@ further axiom; items (iv)--(xiv) lie outside the layer it treats. The
 two accounts describe one structure --- the rung analysis counts what is
 \emph{recovered}, this ledger counts what is \emph{assumed} --- and
 agree on the substance, including that the injectivity recovery closes
-its hidden-sector margin on a finite representative with an empirical
-input and that visible finiteness is stipulated per moment rather than
-derived. The two-axiom statement remains correct about what is
-\emph{primitive}; this ledger states what is \emph{assumed}, and the
-framework's claims are conditional on the full list.
+its hidden-sector margin on a finite representative by the
+eventual-image restriction and that visible finiteness is stipulated per
+moment rather than derived. The two-axiom statement remains correct
+about what is \emph{primitive}; this ledger states what is
+\emph{assumed}, and the framework's claims are conditional on the full
+list.
 
 \textbf{Status ledger (theorems and conditions).} The table transcribes
 the standing status of each load-bearing claim of this paper's
@@ -6537,4 +6557,4 @@ quantum chaos and eigenstate thermalization to statistical mechanics and
 thermodynamics,'' \emph{Adv. Phys.} \textbf{65}, 239--362 (2016).
 
 \end{document}
-% source-sha256: 3f1b4cf0a222222c57caa63a44cdc4a614613576dce81012305b40ff31be79a3
+% source-sha256: ed6c3aed42fc9dbba2a2d08ed7eae66c72c0722492ac1077f929749071107cd0
