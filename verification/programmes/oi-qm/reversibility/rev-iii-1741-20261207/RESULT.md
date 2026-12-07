@@ -1,12 +1,18 @@
 # REV-III: formal reassessment of posit-ledger item (iii) (#1741)
 
-**Standing.** A research record on branch `research/rev-iii-1741-20261207`, not merged; WIP /
-UNVERIFIED. It executes `PLAN.md` (#1741 comment 7479986709). The execution stopped at a disk-space
-stop and resumed under the owner decision at #914 comment 7482199278 (`amaybaum`,
+**Standing.** A research record on branch `research/rev-iii-1741-20261207`, landed on `main` with its
+predecessor and successor records by the REV-INTEG integration (#1741); WIP / UNVERIFIED.
+It executes `PLAN.md` (#1741 comment 7479986709). The execution stopped at a disk-space stop and resumed under the owner decision at #914 comment 7482199278 (`amaybaum`,
 2026-12-07T12:35:32Z): "Each unit first commits and pushes its preserved work, then continues under
 its plan." It produces a recommendation only. No manuscript, posit-ledger entry, `OIBridge` file,
-census registry or `AGENTS.md` text is changed. The independent non-author review that the plan
-requires is pending; until it is recorded, the results below are the writer's.
+census registry or `AGENTS.md` text is changed. The independent non-author result review that the plan
+requires was made at `412ff4a26216abf4ab9ecb5eae1934510ff96af3`, verdict ACCEPT WITH FIXES (`REVIEW.md`,
+provenance in `REVIEW-PROVENANCE.md`); its fixes 1–9 are applied at
+`e8d72a113b2a59069f63e83478bceb7804e66131`, and the label WIP / UNVERIFIED stays until a verification
+that this commit implements the review's fixes is recorded. The frozen verdict `keep` (§4) stays as
+generated, resting only on Nat-1, which restates item (iii), so its support is circular; the eight
+census rows left unadjudicated in §4.1 are listed with a remediation plan in `PRESERVATION.md`,
+and REV-IV and REV-IV-C classify the rows without Nat-1.
 
 **Goal link (§A.47).** Serves #1741 and §A.29's rule that a posit is kept only where observation
 forces it or a stated result needs it. It decides which recommendation §6's rule returns for item
