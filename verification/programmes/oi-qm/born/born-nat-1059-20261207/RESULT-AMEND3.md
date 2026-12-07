@@ -2,14 +2,14 @@
 
 **Standing.** This is the execution of `PLAN.md` in this directory, as amended by `amendments/AMEND-1.md`, `amendments/AMEND-2.md` and `amendments/AMEND-3.md`. `RESULT.md` and `RESULT-AMEND2.md` are unchanged; AMEND-2's incomplete outcome stands as recorded there (AMEND-3 C10).
 - Branch `research/born-nat-1059-20261207`. AMEND-3 frozen at `6e6ac0806645fb989a5c785d20af14252ff27dde`; Lean (stage 3) at `0ae75321414381d43399f29563822dadd07b1391`; code frozen at `93c89fa26f9f55e64586ba7b6f2a5c07351c9f9b` before any control or grid instance ran. The controls and the run used that code; no code change was made after it.
-- Not merged. Model-written; no independent result review has been made. Nothing here is established (§A.46 items 1 and 7).
+- Not merged. Model-written. An independent non-author review of this record at `bd1692c7` (#1059 comment 7499812002) returned "accept with fixes". It independently verified the 14 `nonclassical` and the 144 feasible stage-4 certificates; its findings are addressed in this revision. Nothing here is established (§A.46 items 1 and 7).
 - No premise is adopted. No manuscript, posit-ledger entry, registry, `OIBridge` module or record outside this directory is changed.
 
-**Authorization.** The owner's approval of AMEND-3 for freeze and execution, #914 comment 7497446915 (`amaybaum`, 2026-12-07T21:59:20Z), and the confirmation at #914 comment 7497560782.
+**Authorization.** The owner's approval of AMEND-3 for freeze and execution, #914 comment 7497446915 (`amaybaum`, 2026-12-07T21:59:20Z), and the confirmation at #914 comment 7497560782 (`amaybaum`, 2026-12-07T22:04:05Z): "Confirmed. Proceed under the approved AMEND-3 and reversibility retirement plans."
 
-**Stop.** In stage 4, the worker process running the preserved candidate `R1b 103 C3 q=2 X k=2` was killed by the operating system for lack of memory (5.4 GB resident). The frozen code records a task that ends without a result as a K-exact control failure, which is a stop (C8, C9). The run stopped at 7,822 s of the 39,600 s total. At that point:
+**Stop.** In stage 4, the worker process running the preserved candidate `R1b 103 C3 q=2 X k=2` was killed by the operating system for lack of memory (5.4 GB resident). The frozen code records a task that ends without a result as a K-exact control failure, which is a stop (C8, C9). The run stopped at 7,822 s of the 39,600 s total as the scheduler counted it, or 7,882 s with the killed task charged 60 s (§7). At that point:
 - stages 1, 2 and 1D had finished;
-- stage 4 had decided or reached the limit on 202 of its 548 candidates;
+- stage 4 had decided or reached the limit on 201 of its 548 candidates;
 - stage 5 had not started.
 
 Because the run ended on a plan stop, the frozen code generates no verdict text (C10: "only when every control is green"), and none is stated here. The measurements below are partial and are reported descriptively. Continuing needs a recorded owner decision (§6).
@@ -72,6 +72,14 @@ Two paper links of the drafting are not load-bearing:
 
 No S3 reading was counted in this run (§3).
 
+Support chain of the LP readings:
+- **`simplex-embeddable` (158 new, plus the 18 of AMEND-2):** an exact decomposition accepted by `check2._check_lp`, with "LP feasible implies a simplex embedding" kernel-checked as `simplexEmb_of_lp`.
+- **`nonclassical` (14):**
+  - an exact Farkas vector accepted by `check2._check_lp`, with the generator lists of both $C_{m eff}^*$ and $C_{m state}^*$ independently re-enumerated by `check2._gens_by_enumeration`;
+  - the converse direction "a simplex embedding implies the generator LP is feasible", which expands each $x_i$ and $w_i$ in the generators of its cone. That expansion is the cited Minkowski–Weyl theorem for both cones, a paper-level step that is not kernel-checked.
+
+  The 14 readings therefore show that the generator LP is infeasible (exact and checked) and, through that cited step, that no simplex embedding exists.
+
 ## 3. Measurements (partial; no verdict)
 
 **Coverage.** All 13,136 grid instances reached stage 1: 3,485 preserved and 9,651 new. Stage 1 ran within its caps, using 937 s of 14,400 s. Twenty R2 instances remain undecided at stage 1:
@@ -92,18 +100,19 @@ No instance was stopped or not run at stage 1.
 
 All 35 preserved label-undecided instances met the admission rule of C3.2 and completed in stage 1D as `mixing`; their AMEND-2 reading `undecided` stands beside the new one (C2 item 2). Every `classical-noisy` instance (R4/E, 57) carries `simplex_by_theorem` (S2). It is a separate field, outside the sub-label and B6.
 
-**Stage 4.** There were 548 candidates: 211 new, plus 302 preserved LP-undecided and 35 preserved now labelled `mixing`. Of these, 202 were decided or reached the limit, 3 were stopped, 1 ended at the stop, and 343 were not run (C6 order: round-robin over strata, by (`n_rays`, `dimQ`)).
+**Stage 4.** There were 548 candidates: 211 new, plus 302 preserved LP-undecided and 35 preserved now labelled `mixing`. Of these, 201 were decided (158) or reached the 60 s limit (43), 1 was the task killed at the stop, 3 were stopped, and 343 were not run; 158 + 43 + 1 + 3 + 343 = 548 (C6 order: round-robin over strata, by (`n_rays`, `dimQ`)).
 
 | Family | `mixing` | simplex-embeddable | nonclassical | undecided at 60 s | not reached |
 |-|-|-|-|-|-|
-| R1 | 382 | 18 (AMEND-2) + 53 (LP) | 0 | 32 | 3 stopped, 1 at the stop; 275 preserved not reached keep their AMEND-2 `undecided` |
+| R1 | 382 | 18 (AMEND-2) + 53 (LP) | 0 | 32 | 1 killed at the stop (no reading); 3 stopped; 275 preserved not reached, which keep their AMEND-2 `undecided` |
 | R3 | 8 | 8 (LP) | 0 | 0 | 0 |
 | R4/X | 20 | 9 (LP) | 0 | 11 | 0 |
 | R4/E | 156 | 74 (LP) | 14 (LP) | 0 | 68 not run |
 
 - Of the 53 R1 readings, 52 are preserved instances undecided at the LP under AMEND-2, now completed under I1; the AMEND-2 reading stands beside each (C2 item 2).
-- The 14 `nonclassical` readings are R4 rules 2, 24, 34, 56, 74, 130 and 152 on $C_4$, carrier $E$, preparation sets 3 and 5. Each rests on an exact Farkas vector found from the I1 proposal and accepted by `check2._check_lp`.
+- The 14 `nonclassical` readings are R4 rules 2, 24, 34, 56, 74, 130 and 152 on $C_4$, carrier $E$, preparation sets 3 and 5. Each rests on an exact Farkas vector found from the I1 proposal and accepted by `check2._check_lp`. They are 7 rules, each with 2 preparation sets that mirror each other about site 0. The 14 stored fragments comprise 6 distinct (rays, effects) pairs, so they are not 14 independent fragments.
 - S3 did not apply to any of the 164 candidates that reached it: in each, a generator of $C_{\rm eff}^*$ lies outside the ray cone. There are no `nonclassical_by_S3` readings.
+- `summary.out` is the frozen code's output and is left as generated. Its R1 stage-4 cell "71/308/3/0" counts as undecided three groups: the 32 instances at the AMEND-3 limit, the 275 preserved candidates not reached, and the killed task (status `error`, which the frozen summary maps to undecided). The killed task did not reach a limit and does not count as such toward C10's complete search.
 - `amend3.py replay` accepts all 158 stored LP certificates and rejects none (`replay.out`).
 
 These are classicality sub-labels only. Stage 5 (exponent and K-generic) did not run, so this run makes no representability reading and no statement on physical Born-rule selection (C7, Q4).
@@ -124,7 +133,7 @@ Totals of (label; signed, pt, prep):
 | `stochastic` | FFF | 308 |
 | `classical-noisy` | FFF | 57 |
 
-- 1,941 instances have `RecMono⁺pt` true and `RecMono⁺prep` false, all of them `monomial`, and all are listed in `summary.out`. They separate the two non-negative record classes on the grid, which the kernel examples of `RESULT-AMEND2.md` §4 did not do.
+- 1,941 instances have `RecMono⁺pt` true and `RecMono⁺prep` false, all of them `monomial`, and all are listed in `summary.out`. In the computed columns they separate the two non-negative record classes on the grid, which the kernel examples of `RESULT-AMEND2.md` §4 did not do. The stage-2 columns are computed exactly by `natcore.recmono_plus`, but no certificate is stored and `check2` has no stage-2 check, so they are not independently checked.
 - No instance has `RecMono⁺prep` true and `RecMono⁺pt` false.
 - (P1) has no violation.
 
@@ -134,16 +143,22 @@ Totals of (label; signed, pt, prep):
 
 The killed task is the 201st candidate of `order4.json`, the preserved instance `R1b 103 C3 q=2 X k=2` ($\dim Q=11$). The kernel's out-of-memory record names the worker process, at 5.4 GB anonymous resident memory.
 
-A code-level defect is identified, though not confirmed as this task's cause:
-- `lp_i1` guards the floating-point matrix on the number of *reduced* (orbit) columns, `nO·d² ≤ 4·10^7`.
-- It first materializes the *unreduced* matrix, of $d^2\cdot n_Xn_W$ entries, and then sums it into orbit columns.
-- Under S4 the unreduced matrix is up to the group order larger than the guarded one.
+The cause is probable, not confirmed. The task's memory use grows with $n_Xn_W$, the number of generator pairs, along four unguarded paths, and the task could have exhausted memory in any of them:
+1. `lp_i1`'s floating-point matrix. The guard is on the number of *reduced* (orbit) columns, `nO·d² ≤ 4·10^7`, but the *unreduced* matrix of $d^2\cdot n_Xn_W$ entries is materialized first, together with a reindexed copy, before the orbit sums. Under S4 it is up to the group order larger than the guarded one.
+2. The S4 orbit bookkeeping (`s4_setup`): a dictionary and orbit lists with $O(n_Xn_W)$ Python objects.
+3. Certificate expansion (`expand_vec` and the stringified vector), $O(n_Xn_W)$.
+4. The in-budget checker `check2._check_lp`, which builds the exact column list: $n_Xn_W\cdot d^2$ Fraction objects.
+
+The record shows path 3 or 4 at scale. Six R1 candidates with $\dim Q=9$ (R1b rules 38, 44, 52, 100, 183, 237; 1,679,616 columns, 140,082 orbits) found an exact feasible certificate by the I1 route, with float solves of 14–17 s. They then reached the 60 s limit during expansion or checking, at 61–65 s of task CPU, and read undecided.
 
 The instance was not rerun to confirm, since a rerun would be a step outside the plan. The frozen code treats a worker that ends without a result as a K-exact failure, so the run stopped there. No reading was made for the instance.
 
 ## 5. Deviations and implementation choices
 
-1. **Aborted first launch.** The first launch of the run was started under a two-hour host limit on background jobs, which would have ended it partway. It was stopped after about 5 s, before any record was read. Its 8 stage-1 records (3.6 s of task CPU) were set aside outside the record with a SHA-256 manifest, and the run was relaunched from an empty output directory. 60 s was charged for the aborted launch (`CPU_BEFORE` 559.4 s = controls 499.4 s + 60 s).
+1. **Aborted first launch.** The first launch of the run was started under a two-hour host limit on background jobs, which would have ended it partway. It was stopped after about 5 s, before any record was read. Its 8 stage-1 records (3.6 s of task CPU) were set aside outside the record, in the session's temporary work area off the branch, with a SHA-256 manifest (manifest SHA-256 `5dd1db74d3d1d1f84d86a9f45c8fded18745489f569b442ec9cccc0a2d2f7d81`). The run was then relaunched from an empty output directory.
+   - The 8 records are R1b rule 251 on $C_3$, preparation sets 0, 1, 3, 4, 5, 7, 8 and 9.
+   - Each equals the relaunch's record for the same instance in every field except CPU, which is a replay check of the deterministic label stage.
+   - No claim uses them. 60 s was charged for the aborted launch (`CPU_BEFORE` 559.4 s = controls 499.4 s + 60 s).
 2. **Implementation choices fixed at the freeze.**
    - S3 takes each ray's separating covector from the label stage's certified extremality certificate, re-checked exactly against the other rays (with an exact LP otherwise).
    - The effect-dual generators are enumerated once and shared by S3 and the LP.
@@ -155,23 +170,24 @@ The instance was not rerun to confirm, since a rerun would be a step outside the
 
 ## 6. Owner questions
 
-1. **Continuation.** The stop is a defect in the I1 implementation, which the K-controls did not exercise at this size, not a scientific outcome. Which is chosen?
-   - (a) A corrected implementation under a new amendment: a guard on the unreduced size, or orbit columns built without the unreduced matrix. It would be frozen and controlled anew. Stage 4 would resume at the stopped candidate in the frozen order, then stage 5, within the remaining 31,778 s of the 11 h total.
+1. **Continuation.** The probable cause (§4, unconfirmed) is unbounded memory in the implementation at sizes the K-controls did not exercise, not a scientific outcome. Which is chosen?
+   - (a) A corrected implementation under a new amendment. Memory would be bounded on every $O(n_Xn_W)$ and $O(n_Xn_Wd^2)$ path of §4, the checker included, and a per-worker memory limit would make exhaustion a recorded outcome. Whether that outcome reads `undecided` or remains a stop is itself to be decided. The implementation would be frozen and controlled anew. Stage 4 would resume at the stopped candidate in the frozen order, then stage 5, within the remaining 31,718 s of the 11 h total (39,600 s less 7,882 s, §7).
    - (b) Stopping the unit at this partial record.
-2. **The 14 R4/E `nonclassical` instances.** These are the first certified `nonclassical` readings on the grid. Should a continuation give stage 5 to them first, keeping the representability classification separate from the sub-label (C7)?
+2. **Stage-5 order.** The default is the frozen order of C6, (`n_rays`, `dimQ`) round-robin, as C7 states. Running stage 5 first on the 14 R4/E `nonclassical` instances would select them by a reading, contrary to C3.1 and C6 ("No instance is chosen or reordered by any outcome"). If that were adopted, the 14 would be reported as an outcome-selected subset and excluded from any coverage-based conclusion.
 
 ## 7. Resources
 
 | Item | CPU |
 |-|-|
-| Controls | 499 s (wall 8 min 20 s) |
+| Controls | 499.4 s user and system CPU of the controls process, which is the figure charged to the run; `controls.out` reports 493.1 s measured inside the process (wall 8 min 20 s) |
 | Aborted launch (charged) | 60 s |
 | Stage 1 (9,651 tasks, 4 workers) | 937 s: R1 65, R2 676, R3 16, R4/X 100, R4/E 80 |
 | Stage 2 (13,061 tasks) | 406 s: R1-preserved 35, new 371 |
 | Stage 1D (95 tasks) | 2,864 s: R1 878, R2 1,986 |
 | Stage 4 (205 tasks recorded) | 3,025 s: R1 2,352, R3 5, R4/X 663, R4/E 5 |
 | Stage 5 | not reached |
-| Run total as the scheduler counts it | 7,822 s of 39,600 s (process user and system CPU 7,305 s, wall 31 min) |
+| Killed task | charged 0 s by the scheduler (its process record was gone when CPU was read); charged here at the 60 s per-instance limit |
+| Run total | 7,822 s as the scheduler counted it; 7,882 s with the killed task charged 60 s; of 39,600 s (process user and system CPU 7,305 s, wall 31 min) |
 | Summary, replay | 3 s, 262 s |
 | Development tests before the freeze (off-grid models only; not counted) | about 1,270 s |
 
@@ -184,7 +200,7 @@ Free disk on the work filesystem stayed above 1.0 GB. One worker exceeded the me
 | BORN-NAT record on this branch (`PLAN.md`, AMEND-1 to AMEND-3, `RESULT.md`, `RESULT-AMEND2.md`, `amend2/`, `comp/`, `lean/`) | preserved results, code, controls, kernel results | support off `main`: in this record's history, lands with it |
 | BORN-PHYS `644b914f` and its ancestors | as in the plan and `RESULT-AMEND2.md` §8 | as there |
 | Mathlib `image_extremePoints` and its convex-hull lemmas (pinned Mathlib of `verification/lean-mathlib`) | T-orb | support on `main` (the pinned dependency) |
-| Minkowski–Weyl theorem | the enumerated generators generate $C_{\rm eff}^*$ (S3; no S3 reading counted) | external mathematics, cited |
+| Minkowski–Weyl theorem | the 14 LP `nonclassical` readings: a simplex embedding implies the generator LP is feasible, by expansion in the generators of $C_{\rm eff}^*$ and $C_{\rm state}^*$ (§2); also S3's hypothesis (no S3 reading counted) | external mathematics, cited; a paper-level step that supports counted readings |
 | Schmid et al. 2021; Mazurek et al. 2016 | the LP criterion; B4 expectations | external literature |
 | SciPy 1.18.1 (`linprog`, HiGHS dual simplex), numpy 2.5.3 | floating-point proposals only, never a reading | external software |
 | #914 comments 7497206022, 7497446915, 7497560782 | rulings, approval for freeze and execution, confirmation | provenance |
