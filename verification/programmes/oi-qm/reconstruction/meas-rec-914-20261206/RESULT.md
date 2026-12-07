@@ -1,8 +1,8 @@
 # MEAS-REC (#914): recorded measurement as the capabilities (M1)-(M3)
 
-This is the result of the unit plan in `PLAN.md`, which was posted on #914 as comment 7465371293 and is reproduced in that file verbatim.
+This is the result of the unit plan in `PLAN.md`, which was posted on #914 as comment 7465371293 and whose plan text is reproduced in that file verbatim (the comment's introductory paragraph and attribution footer omitted).
 
-**Owner approval.** #914 comment 7465377681 (`amaybaum`, 2026-12-06), mirrored at #1147 comment 7465378049 and #1794 comment 7465378375. The answer chosen was "Execute (Recommended)". Its option text reads:
+**Owner approval.** #914 comment 7465377681 (`amaybaum`, 2026-12-06T21:35:21Z), mirrored at #1147 comment 7465378049 and #1794 comment 7465378375. The answer chosen was "Execute (Recommended)". Its option text reads:
 
 > "Run as posted on a research branch, Lean-first; verdicts at w = 1 with w = 0 as diagnostic; the w = 1 question and span table come back to the owner; one independent result review."
 
@@ -19,7 +19,7 @@ This is the result of the unit plan in `PLAN.md`, which was posted on #914 as co
 
 ## 1. Owner direction on retention (w = 1)
 
-The direction is #914 comment 7465392532 (`amaybaum`, 2026-12-06). It answers the question in plan section 13 of whether one step of retention suffices. Quoted in part:
+The direction is #914 comment 7465392532 (`amaybaum`, 2026-12-06T21:36:19Z). It answers the question in plan section 13 of whether one step of retention suffices. Quoted in part:
 
 > "My decision is that is sufficient, provided the record is physically accessible during that interval."
 
@@ -33,7 +33,7 @@ The direction is #914 comment 7465392532 (`amaybaum`, 2026-12-06). It answers th
 - The plan's definitions are unchanged. M2(w) asks that the same holder hold the record over [s, s + w], and verdicts are stated at w = 1 with w = 0 as a diagnostic.
 - Retention in the same holder is a sufficient criterion for this bounded investigation, not a universal requirement.
 - A record that moves between components while it is preserved is outside this unit's definitions. It is a candidate follow-on and needs its own approval.
-- The w = 1 verdict lines below are computed lines under that direction. They change no item's status.
+- The w = 1 verdict lines below are computed at the plan's w = 1; the direction does not change them, and they change no item's status. The direction's proviso that the record be physically accessible during the interval is carried only by H-acc's definitional reading of M2(1) (plan section 4); no check evaluates it.
 
 ## 2. Definitions (plan section 3, as kernel definitions)
 
@@ -57,12 +57,12 @@ Layers are kept distinct: **K** is a kernel-checked proof, **X** is exhaustive e
 
 | Target | Statement established | Names | Layer | Label |
 | --- | --- | --- | --- | --- |
-| T1 | Setting: additive φ on V × (A × E), target A free, holder in r + VH, environment in e₀ + EH. Then (M1)-(M3) with window w hold for f of the target iff f is nonconstant and constant on the cosets of the join over t in [s, s + w] of the record kernels recKer_t = {a : M_t a ∈ B_t(VH) + N_t(EH)}. Some f meets them iff that join is proper. Special cases: VH = ⊥ is a ready holder, and EH = ⊥ is an arranged environment. | `holds_iff_recKer`, `window_iff`, `T1_measures_iff`, `T1_exists_iff` | K | proved |
-| T2 | Copying is sufficient, not necessary. The clock-triggered `freeAdd` meets (M1)-(M3) with w = 1 and is a copy. The plate meets them with w = 1, and the rest records nothing over the window. | `T2_copy_sufficient_not_necessary` | K | proved |
+| T1 | Setting: additive φ on V × (A × E), target A free, holder in r + VH, environment in e₀ + EH. Then (M1)-(M3) with window w hold for f of the target iff f is nonconstant and constant on the cosets of the join over t in [s, s + w] of the record kernels recKer_t = {a : M_t a ∈ B_t(VH) + N_t(EH)}. Some f meets them iff that join is proper. Special cases: VH = ⊥ is a ready holder, and EH = ⊥ is an arranged environment. | `holds_iff_recKer`, `window_iff`, `T1_measures_iff` (→: `.mp`, ←: `.mpr`), `T1_exists_iff` (→: `.mp`, ←: `.mpr`) | K | proved |
+| T2 | Copying is not necessary, and a copy can measure. The clock-triggered `freeAdd` meets (M1)-(M3) with w = 1 and is a copy; in general a copy retained over the window meets M2(w), and meets M1 only when M1's time-0 clauses hold (the pre-correlated control is a retained record that fails them). The plate meets them with w = 1, and the rest records nothing over the window. | `T2_copy_sufficient_not_necessary` | K | proved |
 | T3 | For surjective φ with holder, target and environment all free, every (M1)-(M3) measurement of a function of the target is destructive: the rest does not record it at s. | `T3_destructive` (from `no_copy_unready`) | K | proved |
-| T4 | Setting: `leap (waveHom 1 L q 1)`, L even, q odd, every site free, and a region T disjoint from T + L/2. Pairs: R = T + L/2 meets (M1)-(M3) at s = qL/2 with w = 0, and no site outside R records f. Current slots: w = 1 on [qL/2, qL/2 + 1]. Previous slots: w = 1 on [qL/2 - 1, qL/2]. | `T4_pairs`, `T4_cur`, `T4_prev` | K | proved |
+| T4 | Setting: `leap (waveHom 1 L q 1)`, L even, q odd, every site free, and a region T disjoint from T + L/2. Pairs: R = T + L/2 meets (M1)-(M3) at s = qL/2 with w = 0, and no site outside R records f. Current slots: w = 1 on [qL/2, qL/2 + 1]. Previous slots: w = 1 on [qL/2 - 1, qL/2]. As a substratum measurement this reading is conditional on posits (viii), (x), (xiii) and (xvi) of the posit ledger of `papers/Main.md`, with an odd alphabet q; the half-turn fails at q = 2 (`countercontrol_half_turn_q2`). | `T4_pairs`, `T4_cur`, `T4_prev` | K | proved |
 | T5, k = 1 | Setting: an additive second-order update `leap F` with every state free, and a single-site holder at h that another site j couples onto (u ↦ F(single j u) h surjective). Then no nonconstant record is held at three consecutive times, so σ ≤ 1. On the native ring with L ≥ 3, the coupling is onto. | `site_three_core`, `site_span_le_one`, `site_not_M2_two`, `ring_coupling_onto`, `ring_site_span_le_one` | K | proved |
-| T5, k = 1, sharpness | The bound is attained: the half-turn's current and previous slots have σ = 1 (T4). At L = 4, q = 3 the current slot is held at 6 and 7 but not at 5 or 8; the previous slot at 5 and 6 but not at 4 or 7; and the pair at 6 alone. | `T4_cur`, `T4_prev`, `control_kwire_L4_q3` | K | proved |
+| T5, k = 1, sharpness | The bound is attained: the half-turn's current and previous slots have σ = 1 (T4). At L = 4, q = 3 the current slot is held at 6 and 7 but not at 5 or 8; the previous slot at 5 and 6 but not at 4 or 7; and the pair at 6 but not at 5 or 7 (kernel); over the full period 12 the pair is held at 6 only (X, `comp/meas_rec.out`). | `T4_cur`, `T4_prev`, `control_kwire_L4_q3` | K | proved |
 | T5, free-state hypothesis | The hypothesis is necessary. With every site other than i and i + L/2 arranged at e, the single site i holds the pair of i + L/2 at every time of [qL/2 - (L/2 - 1), qL/2 + (L/2 - 1)] (L even, q odd, q > 1). Its span is therefore at least L - 2, which exceeds 1 for L ≥ 4. | `window_span_arranged` | K | proved |
 | T5, general k | Every span is at most k for L = 3..8 and q ∈ {2, 3, 5}. For q = 3, 5 the maximum is k for L even with k odd, and k - 1 otherwise. The general bound is open. Its strongest proved weakenings are the k = 1 theorem and `no_eternal_record`. | `comp/sigma.out` | X; C beyond the sizes computed | open |
 
@@ -94,7 +94,7 @@ Checks generated from the entries:
 
 At q = 2 the table is irregular. A single site records nothing at any time, and the largest regions record nothing either. This matches the half-turn's failure at q = 2 (`countercontrol_half_turn_q2`). The full table, with minima and the `both` class, is in `comp/sigma.out`.
 
-## 5. Controls (run first; all pass)
+## 5. Controls (run first; every evaluated outcome passes; "single use" not evaluated, D3)
 
 Kernel controls are in `lean/MeasRec.lean`, decided by `decide` on explicit systems. Computed controls are in `comp/meas_rec.out`, under "controls: all pass".
 
@@ -141,17 +141,17 @@ The lines are generated from the check booleans over "controls: all pass", using
 
 The span-summary lines in `comp/meas_rec.out` give, for each arrangement, whether the holder was prepared by the update before s and whether the rest determines f at s (copy).
 - Item 1 and E3: prepared and copied.
-- The half-turn and the window: neither prepared nor copied. These are destructive measurements, as T3 requires on free states.
+- The half-turn and the window: neither prepared nor copied, so both are destructive. For the half-turn, on free states, T3 requires this; the window's preparation is arranged, so T3 does not cover it.
 
 ## 7. What Lean exposed
 
 1. **Retention on free states is bounded at one step for a single site, and the bound is sharp** (T5, k = 1).
-   - Every additive second-order update with an onto-coupled neighbour satisfies σ ≤ 1. On the native ring this covers every L ≥ 3 and every q.
+   - Every additive second-order update with an onto-coupled neighbour satisfies σ ≤ 1. On the native ring this covers every L ≥ 3 and every q; as a statement about the substratum it is conditional on posits (viii), (x), (xiii) and (xvi).
    - The native half-turn reaches σ = 1.
    - Within this unit's definitions, therefore, w = 1 is the largest window a single free-state holder on the native ring can meet. Any w ≥ 2 excludes every such record.
    - This is the quantitative content behind plan section 13's question, which the owner's direction (section 1) answers.
 2. **The free-state hypothesis cannot be dropped.** An arranged environment lets a single site hold a record over at least L - 2 steps (`window_span_arranged`). Item 1's case C shows spans of 3 and 7 for a single-site holder. The bound is a property of free preparations, not of the update alone.
-3. **The onto-coupling hypothesis is used by the proof. Whether it is necessary is not decided.** An exploratory probe at Z/4 and Z/6 with non-unit couplings found no single-site span of 2 or more. That probe is not part of this record.
+3. **The onto-coupling hypothesis is used by the proof. Whether it is necessary is not decided.** It is not tested in this record.
 4. **T1 needs only additivity.** Readiness (VH = ⊥) and arrangement (EH = ⊥) enter only as subgroups in the record kernel. No blankness or copy clause appears in the characterization.
 5. **Plate recurrence.** The plate's record recurs (`control_plate_recurs`: its update has period 8, and the holder records the target again at t = 9). More generally, a record of a bijective update on a finite state space recurs with the update's period (`holds_mod`). A record held once and never again is therefore unavailable to such systems, and "single use" can mean only one record per period.
 
@@ -173,7 +173,7 @@ Discrepancies:
   - Under the reading "one record per clock period" it holds.
   - Under the reading "one record ever" no bijective finite update meets it (section 7, item 5).
   - The verdicts are printed over the outcomes that were checked: M1-M3, σ = n - 1 and destructive.
-  - Whether "single use" is a required outcome under which they stand is for the reviewer and the owner.
+  - No (M1)-(M3) clause or item check reads reuse, so the verdicts do not depend on this outcome. Under the reading "one record ever" the required outcome is unattainable for any bijective finite update, so it is ill-posed rather than failed. Under "one record per period" the kernel shows records at t = 1-4, none at 5, and period 8; absence at 6 and 7 is computed only. Which reading the plan's control intends, or whether the control is amended, is for the owner.
 - **D4.** MEAS-EXIST item 1 rests on Q-CON's witness arrangements, which are off `main` (section 10).
 
 ## 9. Classification (§A.31)
@@ -223,15 +223,15 @@ The item verdicts use MEAS-EXIST's arrangements as computed objects. They are no
 - Expected result: exit status 0 and stdout equal to `lean/MeasRec.out`.
 
 **Python.** Python 3.13 with numpy 2.x. From `comp/`:
-- `python3 sigma.py` writes `sigma.out` (about 20 s).
-- `python3 meas_rec.py` writes `meas_rec.out` (about 19 s). It imports `../../meas-exist-914-20261206/comp` unchanged.
+- `python3 sigma.py > sigma.out` (about 20 s).
+- `python3 meas_rec.py > meas_rec.out` (about 19 s). It imports `../../meas-exist-914-20261206/comp` unchanged.
 
 Both scripts are deterministic, and a rerun matched the committed outputs byte for byte.
 
 | File | SHA-256 |
 | --- | --- |
 | `PLAN.md` | `5c57f70ebde6026534a356c9cb6ca2244836ffa25afc41fe8b5155a2313d648b` |
-| `lean/MeasRec.lean` | `7b674f03d1daa3ebc1078b3d66269edda55d74c460a8b56f749047977b943aff` |
+| `lean/MeasRec.lean` | `70c5e0f595aca05978c5c3fb83ba15c5ad15b8688e3ff0f884f22653a17a2d82` |
 | `lean/MeasRec.out` | `9feeecfe7aaeb8ebebb43e227d2899f925cdd4ef6c16792c1b3fcb3a6595a6f2` |
 | `comp/sigma.py` | `23160139bc2fcfdce4c25175b2605fb9b08422c61c400c2258f01ba272df2ec4` |
 | `comp/sigma.out` | `58ea66f0113ad2389480ffdb19c795034b43a87aea862af3d3372dd587365532` |

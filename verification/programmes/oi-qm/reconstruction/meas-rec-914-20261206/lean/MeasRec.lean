@@ -674,7 +674,7 @@ def wireLatch (x : Fin 3 × (Bool × Bool × Bool) × Bool) : Fin 3 × (Bool × 
 
 abbrev wireLatchP : Set (Fin 3 × (Bool × Bool × Bool) × Bool) := {x | x.1 = 0 ∧ x.2.2 = false}
 
-/-- Control: the wire with a latch meets (M1)-(M3) at `s = 2` with window `1`; its span is `2`. -/
+/-- Control: the wire with a latch meets (M1)-(M3) at `s = 2` with window `2`; its span is `2`. -/
 theorem control_wire_latch :
     Measures wireLatch (fun x => x.2.2) wireLatchP (fun x => x.2.1.1)
         (fun x => (x.1, x.2.1.2, x.2.2)) 2 2 (fun x => x.2.1.1) ∧
