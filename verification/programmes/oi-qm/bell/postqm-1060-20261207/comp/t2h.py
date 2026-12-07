@@ -84,7 +84,7 @@ def coset_labels(G0, q):
 
 
 # ---------- exact extreme rays of {w >= 0 : M w = 0} (double description) ----------
-def extreme_rays(n, eqs):
+def extreme_rays_dd(n, eqs):
     rays = [tuple(1 if j == i else 0 for j in range(n)) for i in range(n)]
     for m in eqs:
         val = [sum(a * b for a, b in zip(m, r)) for r in rays]
@@ -107,6 +107,60 @@ def extreme_rays(n, eqs):
                 new.append(tuple(x // g for x in t))
         rays = sorted(set(new))
     return rays
+
+
+def extreme_rays(n, eqs):
+    """Extreme rays of {w >= 0 : M w = 0} as sorted primitive integer vectors, by exact reductions
+    before double description: a one-signed row forces its variables to 0; a row w_u - w_v (up to a
+    factor) merges u and v, a cone isomorphism w = E x with E a 0/1 expansion; the reduced system
+    splits into blocks with disjoint variables, and a product cone's rays are its factors' rays."""
+    groups = [[j] for j in range(n)]
+    E = [list(e) for e in eqs if any(e)]
+    changed = True
+    while changed:
+        changed = False
+        E = [e for e in E if any(e)]
+        for e in E:
+            nz = [j for j, c in enumerate(e) if c]
+            if all(e[j] > 0 for j in nz) or all(e[j] < 0 for j in nz):
+                keep = [j for j in range(len(groups)) if j not in nz]
+                groups = [groups[j] for j in keep]
+                E = [[f[j] for j in keep] for f in E]
+                changed = True
+                break
+            if len(nz) == 2 and e[nz[0]] == -e[nz[1]]:
+                u, v = nz
+                groups[u] = groups[u] + groups[v]
+                keep = [j for j in range(len(groups)) if j != v]
+                E = [[(f[j] + f[v]) if j == u else f[j] for j in keep] for f in E]
+                groups = [groups[j] for j in keep]
+                changed = True
+                break
+    m = len(groups)
+    par = list(range(m))
+
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    for e in E:
+        nz = [j for j, c in enumerate(e) if c]
+        for j in nz[1:]:
+            par[find(j)] = find(nz[0])
+    blocks = collections.defaultdict(list)
+    for j in range(m):
+        blocks[find(j)].append(j)
+    out = []
+    for blk in blocks.values():
+        sub = [[e[j] for j in blk] for e in E if any(e[j] for j in blk)]
+        for r in extreme_rays_dd(len(blk), sub):
+            w = [0] * n
+            for j, x in zip(blk, r):
+                for i in groups[j]:
+                    w[i] = x
+            out.append(tuple(w))
+    return sorted(set(out))
 
 
 def rank_q(rows):
@@ -171,18 +225,51 @@ def fixed_chsh_max(rows):
 
 
 def is_coset(supp, qq):
+    """True iff the difference set D = supp - supp[0] is closed under addition. D contains 0 and is
+    finite, so this holds iff D equals the subgroup it generates, built here from generators."""
+    s0 = supp[0]
+    D = {tuple((a - b) % qq for a, b in zip(y, s0)) for y in supp}
+    gens, S = [], {tuple([0] * len(s0))}
+    for x in sorted(D):
+        if x not in S:
+            gens.append(x)
+            S = span(gens, qq, len(s0))
+            if len(S) > len(D):
+                return False
+    return S == D
+
+
+def is_coset_ref(supp, qq):
+    """Reference form of is_coset (pairwise closure), used by control C8."""
     s0 = supp[0]
     D = {tuple((a - b) % qq for a, b in zip(y, s0)) for y in supp}
     return all(add(x, y, qq) in D for x in D for y in D)
 
 
-def stab_cert(nu, p, q, qq):
+def stab_cert_ref(nu, p, q, qq):
+    """Reference form of stab_cert (pointwise check on the support), used by control C8."""
     supp = list(nu)
     y0 = supp[0]
     st = []
     for y in supp:
         t = tuple((a - b) % qq for a, b in zip(y, y0))
         if all(nu.get(add(z, t, qq), 0) == w for z, w in nu.items()):
+            st.append(t)
+    return any(t[:2] == p for t in st) and any(t[2:] == q for t in st)
+
+
+def stab_cert(nu, p, q, qq):
+    """Translations t = y - y0 (y in the support) with nu(z + t) = nu(z) at every support point z;
+    as t maps the support injectively into it, this is invariance of the dense array under +t."""
+    supp = list(nu)
+    y0 = supp[0]
+    A = np.zeros((qq,) * 4, dtype=np.int64)
+    for y, w in nu.items():
+        A[y] = w
+    st = []
+    for y in supp:
+        t = tuple((a - b) % qq for a, b in zip(y, y0))
+        if np.array_equal(np.roll(A, shift=tuple(-c for c in t), axis=(0, 1, 2, 3)), A):
             st.append(t)
     return any(t[:2] == p for t in st) and any(t[2:] == q for t in st)
 
@@ -277,9 +364,9 @@ def main():
     st = collections.Counter()
     best = {4: Fraction(0), 5: Fraction(0)}
     witnesses = []
-    stab_ok, coset_ok, reparam_ok, brute_ok = True, True, True, True
-    vcache = {}
-    for key, (comb, nc, clsmap) in types.items():
+    stab_ok, coset_ok, reparam_ok, brute_ok, fast_ok = True, True, True, True, True
+    vcache, ecache = {}, {}
+    for ti, (key, (comb, nc, clsmap)) in enumerate(types.items()):
         qq, classes, G0, pg, qg = key
         NA = frozenset(g[:2] for g in G0)
         NB = frozenset(g[2:] for g in G0)
@@ -302,21 +389,28 @@ def main():
                 st['vertices', qq] += len(rays) * nc
                 top = None
                 for r in rays:
-                    nu = law_of(r, classes, G0, qq)
-                    rows = law_rows(nu, pe, qe, qq)
-                    s = plib.chsh_box(rows)
-                    if s is None:
+                    # the evaluation depends only on (classes, G0, r, pe, qe): memoized, not changed
+                    ek = (classes, G0, r, pe, qe)
+                    if ek not in ecache:
+                        nu = law_of(r, classes, G0, qq)
+                        s = plib.chsh_box(law_rows(nu, pe, qe, qq))
+                        if s is None:
+                            ecache[ek] = (None, None, None, None)
+                        else:
+                            ecache[ek] = (Fraction(s, sum(nu.values())), stab_cert(nu, pe, qe, qq),
+                                          is_coset(sorted(nu), qq), len(set(nu.values())) == 1)
+                            if st['fastref'] < 3000:  # countercontrol C8 for the fast forms
+                                st['fastref'] += 1
+                                fast_ok &= (ecache[ek][1] == stab_cert_ref(nu, pe, qe, qq)
+                                            and ecache[ek][2] == is_coset_ref(sorted(nu), qq))
+                    val, sc, coset, uniform = ecache[ek]
+                    if val is None:
                         st['undecided_eval', qq] += nc
                         continue
-                    N = sum(nu.values())
-                    val = Fraction(s, N)
-                    sc = stab_cert(nu, pe, qe, qq)
                     if sc:
                         st['stab_certified_vertices', qq] += nc
                         stab_ok &= val <= 2
-                    supp = sorted(nu)
-                    coset = is_coset(supp, qq)
-                    if coset and len(set(nu.values())) == 1:
+                    if coset and uniform:
                         coset_ok &= val <= 2
                     if val > 2:
                         herald = all(c <= m for c, (_, m) in zip(r, classes))
@@ -327,7 +421,7 @@ def main():
                             st['coset_support_above2', qq] += nc
                             continue
                         if top is None or val > top[0]:
-                            top = (val, r, nu)
+                            top = (val, r, law_of(r, classes, G0, qq))
                 if top is not None:
                     st['realized_instances', qq] += nc
                     val, r, nu = top
@@ -362,8 +456,14 @@ def main():
                                 for v, r in zip(vals, rays) if v is not None] + [Fraction(0)])
                     brute_ok &= bmax <= max(vmax, 2) and (top is None or bmax >= top[0])
         if time.time() - T0 > 840:
-            print("ABORT: time limit")
+            print(f"ABORT: time limit; {ti + 1} of {len(types)} types done, instances Z_4 {st['instances', 4]}, "
+                  f"Z_5 {st['instances', 5]}, distinct vertex evaluations {len(ecache)}, realized so far "
+                  f"{st['realized_instances', 4] + st['realized_instances', 5]}, undecided so far "
+                  f"{sum(st[k_, q_] for k_ in ('undecided_nonherald', 'undecided_eval') for q_ in (4, 5))}")
+            print("T2-H VERDICT: UNDECIDED (the exhaustive search exceeds the 15-minute limit)")
             return 1
+    check(f"C8 the fast stabilizer and coset tests agree with their pairwise reference forms at "
+          f"{st['fastref']} vertex laws", fast_ok and st['fastref'] > 0)
     check("C3 stab_local_chsh instances: every vertex law whose stabilizer meets the remote shifts has |S| <= 2", stab_ok)
     check("C4 pad_chsh_le_two consistency: every vertex law uniform on a coset has |S| <= 2", coset_ok)
     check(f"C5 reparametrization identity S(nu, p, q) = S(nu, 0, q) for p in N_A (and symmetrically) at "
