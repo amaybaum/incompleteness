@@ -35,7 +35,6 @@ This plan authorizes no work (§A.46 item 4); each obligation stays open until i
 | P2a and P2b (§7(b)) | candidates only, with no datum matched | a derivation that they follow from the revised premises and not under (iii), and a matched datum | #1741 | a reviewed derivation and an empirical comparison; nothing is presented as a prediction |
 | DEP-H8, DEP-H11p, DEP-H12-4, DEP-R20a, DEP-R24-HIST | classed; no corpus statement | none | #1741 | nothing to propagate |
 | T5 failed twice before the corrections of §12 | corrected trace, T5 green at cycle 3 | none | #1741 | recorded as the provenance of the trace used as the site list |
-| Cross-document findings of §8 (`papers/Introduction.md`, `book/ch02-substratum.md` and their FULL mirrors) | findings | a manuscript correction | #1741 | a manuscript correction under its own authorization |
 | `lean/RevIV.lean` is not built by CI | kernel, compiled by the record's recipe | a CI build | #1741 | moving the module into `OIBridge` with §A.35's registry update when a manuscript cites it, or a CI step that compiles the record |
 
 ## 4. Off-`main` reference trace (§A.42 item 8)
@@ -51,11 +50,12 @@ Every commit below is an ancestor of the integration head and becomes reachable 
 | `3bc7a92607d793196d4be94d2a38f09d34bff0d4`, `4a2c1d9bbffd72e13936fa194c1f607e90854a0e`, REV-DEP at `6555041d15499d4b73f5cf20cab097211e95c652` | the text traced; the `OIBridge` declarations; the REV-DEP premises | support on `main` |
 | branch `research/rev-iv-1741-20261207` | execution location | provenance |
 | #914 comments 7483443612, 7484157532, 7484392683, 7484828933; #1741 comment 7484850186 | owner direction, rulings, execution authority, freeze (`PLAN.md` carries the plan's text) | provenance |
-| #914 comment 7487438236 (`amaybaum`, 2026-12-07) | the M15 reading (b), quoted in `RESULT.md` §5 | provenance (authority) |
+| #914 comment 7487438236 (`amaybaum`, 2026-12-07T15:44:44Z) | the M15 reading (b), quoted in `RESULT.md` §5 | provenance (authority) |
 | #1741 comments 7486922361, 7488436113 | stop report; results post | provenance |
+| `7c63e668b77f4af374f3391d4d4f95fdd1a56162` (REV-CORR) | the correction on `main` of the cross-document findings of `RESULT.md` §8 at `papers/Introduction.md`, `book/ch02-substratum.md` and FULL | support on `main` |
 
 No reference is support off `main` once the integration merge lands. The rows of `RESULT.md` §10 that class the predecessors and the review texts as off `main` describe the state before that merge.
 
 ## 5. Rationale for preservation
 
-The record is a substantive, nonredundant scoped result: the trace and row table that the manuscript propagation uses as its site list, the new kernel results for I1, I2 and M13, and the historical INCOMPLETE outcome. REV-IV-C reuses 261 lines of its row table, its decision script, review files, trace outputs and Lean module. Preparation follows the owner's approval of the integration plan at #914 comment 7495103686 (`amaybaum`, 2026-12-07): "Preserve historical verdicts, including REV-III's circular KEEP and REV-IV's INCOMPLETE. REV-IV-C supplies the final retirement recommendation without rewriting those historical outcomes." The merge needs a separate owner approval naming this record (§A.46 item 8, §A.50 item 1).
+The record is a substantive, nonredundant scoped result: the trace and row table that the manuscript propagation uses as its site list, the new kernel results for I1, I2 and M13, and the historical INCOMPLETE outcome. REV-IV-C reuses 261 lines of its row table, its decision script, review files, trace outputs and Lean module. Preparation follows the owner's approval of the integration plan at #914 comment 7495103686 (`amaybaum`, 2026-12-07T20:26:01Z): "Preserve historical verdicts, including REV-III's circular KEEP and REV-IV's INCOMPLETE. REV-IV-C supplies the final retirement recommendation without rewriting those historical outcomes." The merge needs a separate owner approval naming this record (§A.46 item 8, §A.50 item 1).

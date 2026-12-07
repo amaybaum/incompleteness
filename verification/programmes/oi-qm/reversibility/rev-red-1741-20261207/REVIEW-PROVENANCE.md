@@ -11,10 +11,10 @@
 | Redactions | 1, under the rule below |
 | SHA-256 of `REVIEW.md` | `5cc87210ec3caa5b431d4f76f8948ca66c0d9b938594d8b03ae7babf0df26746` |
 
-**Redaction rule.** The file is a byte copy of the hand-back. The only change is that each local file-system path is replaced by the string `[local path redacted]`. A path is a maximal run of characters that begins with `/tmp/`, or with the name of the reviewer's working folder followed by `/`, and contains no space, backtick, colon or closing parenthesis. Names that follow a redacted path and do not themselves begin a path are kept.
+**Redaction rule.** The file is a byte copy of the hand-back. The only change is that each local file-system path is replaced by the string `[local path redacted]`. A path is a maximal run of characters that begins with a path separator, the three letters "tmp" and a second path separator (the root of the session's temporary directory), or with the name of the reviewer's working folder followed by `/`, and contains no space, backtick, colon or closing parenthesis. Names that follow a redacted path and do not themselves begin a path are kept.
 
 No other sensitive data was found in the text: no token, key, signed URL, IP or e-mail address. It contains no carriage return and no invisible character.
 
 **Fix application.** The new texts of fixes 1–6 all occur in `RESULT.md` at `2ac7986f` and none at `3a989f73`; the open item the review names is resolved in `RESULT.md` §8.
 
-Handling of this recovered text: owner approval of the integration plan, #914 comment 7495103686 (`amaybaum`, 2026-12-07): "Approve the recovered review-text handling for REV-MIN and REV-RED, including the documented path redactions, digests and Standing corrections."
+Handling of this recovered text: owner approval of the integration plan, #914 comment 7495103686 (`amaybaum`, 2026-12-07T20:26:01Z): "Approve the recovered review-text handling for REV-MIN and REV-RED, including the documented path redactions, digests and Standing corrections."

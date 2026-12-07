@@ -11,7 +11,7 @@
 | Redactions | 0, under the rule below |
 | SHA-256 of `REVIEW.md` | `686cb05179b3810f7a653bc66546436d378e3f9231da96d347b77d279e201235`, the same as the original |
 
-**Redaction rule.** The file is a byte copy of the hand-back. The only change permitted is that each local file-system path is replaced by the string `[local path redacted]`. A path is a maximal run of characters that begins with `/tmp/`, or with the name of the reviewer's working folder followed by `/`, and contains no space, backtick, colon or closing parenthesis. Names that follow a redacted path and do not themselves begin a path are kept. This text contains no such path.
+**Redaction rule.** The file is a byte copy of the hand-back. The only change permitted is that each local file-system path is replaced by the string `[local path redacted]`. A path is a maximal run of characters that begins with a path separator, the three letters "tmp" and a second path separator (the root of the session's temporary directory), or with the name of the reviewer's working folder followed by `/`, and contains no space, backtick, colon or closing parenthesis. Names that follow a redacted path and do not themselves begin a path are kept. This text contains no such path.
 
 No other sensitive data was found in the text: no token, key, signed URL, IP or e-mail address. It contains no carriage return and no invisible character.
 

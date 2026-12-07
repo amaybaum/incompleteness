@@ -50,4 +50,4 @@ No reference is support off `main`.
 
 ## 5. Rationale for preservation
 
-The record is a substantive, nonredundant scoped result. REV-MIN, REV-OBS, REV-RED, REV-III, REV-IV and REV-IV-C import its module or cite FR-1, FR-3 and controls C2–C4 as witnesses, and through REV-IV and REV-IV-C it supports the manuscript statements that follow the retirement of ledger item (iii). Preparation follows the owner's approval of the integration plan at #914 comment 7495103686 (`amaybaum`, 2026-12-07). The merge needs a separate owner approval naming this record (§A.46 item 8, §A.50 item 1).
+The record is a substantive, nonredundant scoped result. REV-MIN, REV-OBS, REV-RED, REV-III, REV-IV and REV-IV-C import its module or cite FR-1, FR-3 and controls C2–C4 as witnesses, and through REV-IV and REV-IV-C it supports the manuscript statements that follow the retirement of ledger item (iii). Preparation follows the owner's approval of the integration plan at #914 comment 7495103686 (`amaybaum`, 2026-12-07T20:26:01Z). The merge needs a separate owner approval naming this record (§A.46 item 8, §A.50 item 1).

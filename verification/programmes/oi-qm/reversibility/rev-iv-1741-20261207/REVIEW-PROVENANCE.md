@@ -11,7 +11,7 @@ Two review texts are landed, each as the reviewer handed it back: `REVIEW-PREMIS
 | Redactions | 0 | 6 |
 | SHA-256 of the landed file | `58cefe682bfdf42b210267fcbefd979a2af377ed92414081c6e45604900ef03f`, the same as the original | `0cb9ffa8db789831d8a36540a2e4deb43b4c7558f96519be0c896a52ce68818b` |
 
-**Redaction rule.** Each file is a byte copy of the hand-back. The only change is that each local file-system path is replaced by the string `[local path redacted]`. A path is a maximal run of characters that begins with `/tmp/`, or with the name of the reviewer's working folder followed by `/`, and contains no space, backtick, colon or closing parenthesis. Names that follow a redacted path and do not themselves begin a path are kept.
+**Redaction rule.** Each file is a byte copy of the hand-back. The only change is that each local file-system path is replaced by the string `[local path redacted]`. A path is a maximal run of characters that begins with a path separator, the three letters "tmp" and a second path separator (the root of the session's temporary directory), or with the name of the reviewer's working folder followed by `/`, and contains no space, backtick, colon or closing parenthesis. Names that follow a redacted path and do not themselves begin a path are kept.
 
 No other sensitive data was found in either text: no token, key, signed URL, IP or e-mail address. Neither contains a carriage return or an invisible character.
 

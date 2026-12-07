@@ -1,8 +1,8 @@
 # REV-III census (plan §4)
 
 **Standing.** Part of the research record of REV-III (#1741) on branch
-`research/rev-iii-1741-20261207`, not merged; WIP / UNVERIFIED until the independent non-author
-review that the plan requires is recorded. The census reads the kernel at `origin/main`
+`research/rev-iii-1741-20261207`, landed on `main` with the record; the independent non-author
+review that the plan requires is `REVIEW.md`. The census reads the kernel at `origin/main`
 `2f8544bbd283031068d58b85402967915ad7ea9e`.
 
 ## 1. Recipe and search path
