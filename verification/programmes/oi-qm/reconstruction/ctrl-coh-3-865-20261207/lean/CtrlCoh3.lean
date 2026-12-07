@@ -14,7 +14,7 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Module.Pi
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.FieldTheory.Finite.Basic
 
@@ -78,17 +78,22 @@ theorem law_sum_one (v : ι → ℝ) (g : ι → Equiv.Perm X) (B : ι → Finse
   rw [← Finset.sum_div, sum_keptAt]
   exact div_self hZ.ne'
 
+theorem card_pos_of_keptMass (v : ι → ℝ) (B : ι → Finset X) (hZ : 0 < keptMass v B) :
+    (0 : ℝ) < Fintype.card X := by
+  rcases Nat.eq_zero_or_pos (Fintype.card X) with h | h
+  · exfalso
+    have he : IsEmpty X := Fintype.card_eq_zero_iff.1 h
+    have hB : ∀ i, #(B i) = 0 := fun i => by
+      rw [Finset.card_eq_zero]; exact Finset.eq_empty_of_isEmpty _
+    simp [keptMass, hB] at hZ
+  · exact_mod_cast h
+
 /-- **B0 (finite form).** Under the selection budget every prepared law gives each
 configuration mass at most `Q / #X`; with `#X = q ^ N` and `Q = q ^ R` this is `q ^ (R - N)`. -/
 theorem budget_mass_le (Q : ℝ) (v : ι → ℝ) (hv : ∀ i, 0 ≤ v i) (g : ι → Equiv.Perm X)
     (B : ι → Finset X) (hZ : 0 < keptMass v B) (hb : budgetOK Q v B) (x : X) :
     law v g B x ≤ Q / Fintype.card X := by
-  have hX : (0 : ℝ) < Fintype.card X := by
-    have : Nonempty X := by
-      by_contra h
-      rw [not_nonempty_iff] at h
-      simp [keptMass] at hZ
-    exact_mod_cast Fintype.card_pos
+  have hX : (0 : ℝ) < Fintype.card X := card_pos_of_keptMass v B hZ
   unfold law
   rw [div_le_div_iff₀ hZ hX]
   calc keptAt v g B x * Fintype.card X ≤ (∑ i, v i) * Fintype.card X :=
@@ -99,12 +104,7 @@ theorem budget_mass_le (Q : ℝ) (v : ι → ℝ) (hv : ∀ i, 0 ≤ v i) (g : �
 theorem budget_no_point_mass (Q : ℝ) (hQ : Q < Fintype.card X) (v : ι → ℝ) (hv : ∀ i, 0 ≤ v i)
     (g : ι → Equiv.Perm X) (B : ι → Finset X) (hZ : 0 < keptMass v B) (hb : budgetOK Q v B)
     (x : X) : law v g B x < 1 := by
-  have hX : (0 : ℝ) < Fintype.card X := by
-    have : Nonempty X := by
-      by_contra h
-      rw [not_nonempty_iff] at h
-      simp [keptMass] at hZ
-    exact_mod_cast Fintype.card_pos
+  have hX : (0 : ℝ) < Fintype.card X := card_pos_of_keptMass v B hZ
   calc law v g B x ≤ Q / Fintype.card X := budget_mass_le Q v hv g B hZ hb x
     _ < 1 := (div_lt_one hX).2 hQ
 
@@ -112,7 +112,7 @@ theorem budget_no_point_mass (Q : ℝ) (hQ : Q < Fintype.card X) (v : ι → ℝ
 the procedure with words `h * g i`; selection sets and budget are unchanged. -/
 theorem law_push (v : ι → ℝ) (g : ι → Equiv.Perm X) (B : ι → Finset X) (h : Equiv.Perm X)
     (x : X) : law v (fun i => h * g i) B x = law v g B (h.symm x) := by
-  simp [law, keptAt, Equiv.Perm.mul_def, Equiv.symm_trans_apply]
+  simp only [law, keptAt, Equiv.Perm.mul_def, Equiv.symm_trans_apply]
 
 /-- Selection sets after conditioning the prepared state on `A`. -/
 def condSets (g : ι → Equiv.Perm X) (B : ι → Finset X) (A : Finset X) : ι → Finset X :=
@@ -127,15 +127,17 @@ theorem keptMass_cond (v : ι → ℝ) (g : ι → Equiv.Perm X) (B : ι → Fin
   congr 1
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul, mul_one]
   norm_cast
-  refine Finset.card_bij (fun x _ => (g i).symm x) ?_ ?_ ?_
+  refine Finset.card_bij (fun x _ => g i x) ?_ ?_ ?_
   · intro x hx
     simp only [Finset.mem_filter] at hx ⊢
     exact ⟨hx.2, by simpa using hx.1⟩
   · intro a _ b _ h
-    exact (g i).symm.injective h
+    exact (g i).injective h
   · intro y hy
     simp only [Finset.mem_filter] at hy
-    exact ⟨g i y, by simp [hy.1, hy.2], by simp⟩
+    refine ⟨(g i).symm y, ?_, by simp⟩
+    simp only [Finset.mem_filter, Equiv.apply_symm_apply]
+    exact ⟨hy.2, hy.1⟩
 
 /-- Operation closure, conditioning: conditioning the prepared law on `A` is the procedure with
 selection sets `condSets g B A`, whose kept mass is the prepared mass of `A`. -/
@@ -156,6 +158,15 @@ theorem law_cond (v : ι → ℝ) (g : ι → Equiv.Perm X) (B : ι → Finset X
   · rw [div_div_div_cancel_right₀ hZ.ne']
   · simp
 
+theorem sum_scaled (v : ι → ℝ) (B : ι → Finset X) (lam : ℝ) (hZ : 0 < keptMass v B) :
+    ∑ i, lam * v i / keptMass v B * (#(B i) : ℝ) = lam := by
+  have e : ∑ i, lam * v i / keptMass v B * (#(B i) : ℝ) =
+      lam / keptMass v B * keptMass v B := by
+    unfold keptMass
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  rw [e, div_mul_cancel₀ _ hZ.ne']
+
 /-- Operation closure, mixtures: a finite mixture of two prepared laws is a prepared law of the
 combined procedure, and the budget holds for it when it holds for both. -/
 theorem law_mix {κ : Type*} [Fintype κ] (v : ι → ℝ) (g : ι → Equiv.Perm X)
@@ -164,35 +175,25 @@ theorem law_mix {κ : Type*} [Fintype κ] (v : ι → ℝ) (g : ι → Equiv.Per
     law (Sum.elim (fun i => lam * v i / keptMass v B)
           (fun j => (1 - lam) * v' j / keptMass v' B')) (Sum.elim g g') (Sum.elim B B') x =
       lam * law v g B x + (1 - lam) * law v' g' B' x := by
+  have e1 : keptMass (Sum.elim (fun i => lam * v i / keptMass v B)
+      (fun j => (1 - lam) * v' j / keptMass v' B')) (Sum.elim B B') =
+      (∑ i, lam * v i / keptMass v B * (#(B i) : ℝ)) +
+        ∑ j, (1 - lam) * v' j / keptMass v' B' * (#(B' j) : ℝ) :=
+    Fintype.sum_sum_type _
+  have e2 : keptAt (Sum.elim (fun i => lam * v i / keptMass v B)
+      (fun j => (1 - lam) * v' j / keptMass v' B')) (Sum.elim g g') (Sum.elim B B') x =
+      (∑ i, lam * v i / keptMass v B * (if (g i).symm x ∈ B i then (1 : ℝ) else 0)) +
+        ∑ j, (1 - lam) * v' j / keptMass v' B' * (if (g' j).symm x ∈ B' j then (1 : ℝ) else 0) :=
+    Fintype.sum_sum_type _
   have hm : keptMass (Sum.elim (fun i => lam * v i / keptMass v B)
       (fun j => (1 - lam) * v' j / keptMass v' B')) (Sum.elim B B') = 1 := by
-    unfold keptMass
-    rw [Fintype.sum_sum_type]
-    simp only [Sum.elim_inl, Sum.elim_inr]
-    have h1 : ∑ i, lam * v i / keptMass v B * (#(B i) : ℝ) = lam := by
-      rw [show (fun i => lam * v i / keptMass v B * (#(B i) : ℝ)) =
-          fun i => lam / keptMass v B * (v i * #(B i)) by ext i; ring, ← Finset.mul_sum]
-      unfold keptMass at hZ ⊢
-      field_simp
-    have h2 : ∑ j, (1 - lam) * v' j / keptMass v' B' * (#(B' j) : ℝ) = 1 - lam := by
-      rw [show (fun j => (1 - lam) * v' j / keptMass v' B' * (#(B' j) : ℝ)) =
-          fun j => (1 - lam) / keptMass v' B' * (v' j * #(B' j)) by ext j; ring,
-          ← Finset.mul_sum]
-      unfold keptMass at hZ' ⊢
-      field_simp
-    rw [h1, h2]; ring
-  unfold law
-  rw [hm, div_one]
+    rw [e1, sum_scaled v B lam hZ, sum_scaled v' B' (1 - lam) hZ']; ring
+  show keptAt _ _ _ x / keptMass _ _ = lam * (keptAt v g B x / keptMass v B) +
+    (1 - lam) * (keptAt v' g' B' x / keptMass v' B')
+  rw [hm, div_one, e2]
   unfold keptAt
-  rw [Fintype.sum_sum_type]
-  simp only [Sum.elim_inl, Sum.elim_inr]
-  rw [show (fun i => lam * v i / keptMass v B * (if (g i).symm x ∈ B i then (1 : ℝ) else 0)) =
-      fun i => lam / keptMass v B * (v i * if (g i).symm x ∈ B i then 1 else 0) by ext i; ring,
-      show (fun j => (1 - lam) * v' j / keptMass v' B' *
-        (if (g' j).symm x ∈ B' j then (1 : ℝ) else 0)) =
-      fun j => (1 - lam) / keptMass v' B' * (v' j * if (g' j).symm x ∈ B' j then 1 else 0) by
-        ext j; ring, ← Finset.mul_sum, ← Finset.mul_sum]
-  ring
+  rw [Finset.sum_div, Finset.sum_div, Finset.mul_sum, Finset.mul_sum]
+  congr 1 <;> exact Finset.sum_congr rfl fun i _ => by ring
 
 theorem budget_mix {κ : Type*} [Fintype κ] (Q : ℝ) (v : ι → ℝ) (B : ι → Finset X)
     (v' : κ → ℝ) (B' : κ → Finset X) (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
@@ -200,31 +201,30 @@ theorem budget_mix {κ : Type*} [Fintype κ] (Q : ℝ) (v : ι → ℝ) (B : ι 
     (hb' : budgetOK Q v' B') :
     budgetOK Q (Sum.elim (fun i => lam * v i / keptMass v B)
       (fun j => (1 - lam) * v' j / keptMass v' B')) (Sum.elim B B') := by
+  have e1 : keptMass (Sum.elim (fun i => lam * v i / keptMass v B)
+      (fun j => (1 - lam) * v' j / keptMass v' B')) (Sum.elim B B') =
+      (∑ i, lam * v i / keptMass v B * (#(B i) : ℝ)) +
+        ∑ j, (1 - lam) * v' j / keptMass v' B' * (#(B' j) : ℝ) :=
+    Fintype.sum_sum_type _
+  have e3 : ∑ x, (Sum.elim (fun i => lam * v i / keptMass v B)
+      (fun j => (1 - lam) * v' j / keptMass v' B')) x =
+      (∑ i, lam * v i / keptMass v B) + ∑ j, (1 - lam) * v' j / keptMass v' B' :=
+    Fintype.sum_sum_type _
+  have s1 : ∑ i, lam * v i / keptMass v B = lam * (∑ i, v i) / keptMass v B := by
+    rw [Finset.mul_sum, Finset.sum_div]
+  have s2 : ∑ j, (1 - lam) * v' j / keptMass v' B' = (1 - lam) * (∑ j, v' j) / keptMass v' B' := by
+    rw [Finset.mul_sum, Finset.sum_div]
   unfold budgetOK at *
-  have hm : keptMass (Sum.elim (fun i => lam * v i / keptMass v B)
-      (fun j => (1 - lam) * v' j / keptMass v' B')) (Sum.elim B B') = 1 := by
-    unfold keptMass
-    rw [Fintype.sum_sum_type]
-    simp only [Sum.elim_inl, Sum.elim_inr]
-    rw [show (fun i => lam * v i / keptMass v B * (#(B i) : ℝ)) =
-          fun i => lam / keptMass v B * (v i * #(B i)) by ext i; ring, ← Finset.mul_sum,
-        show (fun j => (1 - lam) * v' j / keptMass v' B' * (#(B' j) : ℝ)) =
-          fun j => (1 - lam) / keptMass v' B' * (v' j * #(B' j)) by ext j; ring,
-        ← Finset.mul_sum]
-    unfold keptMass at hZ hZ' ⊢
-    field_simp
-    ring
-  rw [hm, mul_one, Fintype.sum_sum_type]
-  simp only [Sum.elim_inl, Sum.elim_inr]
-  rw [← Finset.sum_div, ← Finset.sum_div, ← Finset.mul_sum, ← Finset.mul_sum, add_mul,
-    div_mul_eq_mul_div, div_mul_eq_mul_div]
-  have e1 : lam * (∑ i, v i) * Fintype.card X / keptMass v B ≤ lam * Q := by
-    rw [div_le_iff₀ hZ, mul_assoc, mul_assoc]
-    exact mul_le_mul_of_nonneg_left hb h0
-  have e2 : (1 - lam) * (∑ j, v' j) * Fintype.card X / keptMass v' B' ≤ (1 - lam) * Q := by
-    rw [div_le_iff₀ hZ', mul_assoc, mul_assoc]
-    exact mul_le_mul_of_nonneg_left hb' (by linarith)
-  linarith
+  rw [e1, sum_scaled v B lam hZ, sum_scaled v' B' (1 - lam) hZ', e3, s1, s2]
+  have a1 : (∑ i, v i) * Fintype.card X / keptMass v B ≤ Q := by
+    rw [div_le_iff₀ hZ]; linarith
+  have a2 : (∑ j, v' j) * Fintype.card X / keptMass v' B' ≤ Q := by
+    rw [div_le_iff₀ hZ']; linarith
+  have key : (lam * (∑ i, v i) / keptMass v B + (1 - lam) * (∑ j, v' j) / keptMass v' B') *
+      (Fintype.card X : ℝ) = lam * ((∑ i, v i) * Fintype.card X / keptMass v B) +
+      (1 - lam) * ((∑ j, v' j) * Fintype.card X / keptMass v' B') := by ring
+  rw [key]
+  nlinarith [mul_le_mul_of_nonneg_left a1 h0, mul_le_mul_of_nonneg_left a2 (sub_nonneg.2 h1)]
 
 end Budget
 
@@ -387,12 +387,8 @@ theorem gk_distinct [Fact (1 < q)] :
     simp
   have := h h0
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at this
-  have hz : ∀ i : Fin (k + 1), i ≠ 0 → (0 : Fin (k + 1) → ZMod q) i = 0 := fun _ _ => rfl
-  have h1 : (1 : ZMod q) ≠ 0 := by
-    have : Fact (1 < q) := inferInstance
-    exact ZMod.one_ne_zero_of_one_lt this.out  -- uses 1 < q
-  simp [gk, if_pos hz] at this
-  exact h1 this
+  have h1 : (1 : ZMod q) ≠ 0 := one_ne_zero
+  simp [gk, h1] at this
 
 end RareFlip
 
@@ -408,7 +404,7 @@ theorem translation_count {K V : Type*} [Field K] [Fintype K] [DecidableEq K] [A
     (hD : ∀ x (t : K), D (x + t • u) = D x + t * c) :
     Fintype.card K * #(F.filter fun x => D x = 0) ≤ #F := by
   set S := F.filter fun x => D x = 0
-  have hdisj : (univ : Finset K).toSet.PairwiseDisjoint fun t => S.image (· + t • u) := by
+  have hdisj : ((univ : Finset K) : Set K).PairwiseDisjoint fun t => S.image (· + t • u) := by
     intro t₁ _ t₂ _ hne
     refine Finset.disjoint_left.2 fun y hy₁ hy₂ => hne ?_
     obtain ⟨x₁, hx₁, rfl⟩ := Finset.mem_image.1 hy₁

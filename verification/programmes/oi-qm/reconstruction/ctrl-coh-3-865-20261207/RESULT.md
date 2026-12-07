@@ -7,11 +7,24 @@ verdict is stated in this checkpoint.
 
 ## STATUS
 
-- Done: kernel file `lean/CtrlCoh3.lean` drafted (B0 finite form with operation closure, B2
-  forward bound, B3 for any carrier and tests, B4 X1 finite form, B5a counting step, B5b(i));
-  first compile pending. Primary computation `comp/cc3.py` and independent replay
-  `comp/replay.py` written; full primary run in progress.
-- Next: compile and repair the Lean file and run the controls KB5; finish the primary run, run
-  the replay (KB6); write `comp/verdict.py` (controls KB1-KB7, labels, interpretation table);
-  write the paper steps (B0 on the infinite carrier, B2 converse, B4 X2, B5a, B5b) and the
-  result record.
+Halted at the plan's budget stop (section 7, "a budget limit is reached"). No verdict or label is
+stated; the controls KB1-KB7 have not been run to completion.
+
+- Lean: `lean/CtrlCoh3.lean` (504 lines) compiles except one theorem, `law_push` (pushforward
+  of a budgeted procedure), whose goal fails to close by a decidability-instance mismatch; a
+  repair is drafted and not yet compiled. Controls KB5 (`comp/lean_controls.py`) not yet run.
+- Primary computation (`comp/cc3.py`): cases shift q=2 with one and two observed cells and
+  shift q=3 with one observed cell completed (0.9 s, 111.5 s, 347.7 s). The fourth case, shift
+  q=3 with two observed cells (r_max 2, N0 2, N1 0), exceeded the plan's 10-minute per-case
+  limit (21 min wall, 15 min CPU) without finishing and was stopped. No output file was written,
+  since the run writes its results at the end.
+- Replay cross-check on small cases (`comp/replay.py` against `comp/cc3.py`): five cases
+  (shift q=2, BP-swap q=2, l+r q=2, R2 q=2, BP-swap q=3 with seed 2/3) agree row for row; this
+  is a development check, not KB6.
+- `comp/verdict.py` (controls KB1-KB7, labels, interpretation-table placement) written, not run.
+- Paper steps (B0 on the infinite carrier, B2 converse and its failure for unread cells, B4 X2,
+  B5a, B5b, seed challenge, B0') drafted outside the record; not yet entered here.
+- Next, if the owner or coordinator authorizes resumption: enforce the per-case limit in code
+  and reduce the q=3 two-cell cases (smaller word or subclass caps), recording the reduction as
+  a deviation; compile the `law_push` repair and run KB5; run the primary, replay and verdict;
+  write the result record.
