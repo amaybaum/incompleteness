@@ -1,6 +1,9 @@
 /-
 CTRL-COH-3 (#865): an infinite carrier without point-mass preparations.
 
+Unreviewed draft. The `law_push` proof is an unreviewed repair; the kernel results stand only as
+reported by the controls KB5 in the result record.
+
 Kernel statements for the plan's targets B0, B2 (forward direction), B3, B4 (X1, finite form),
 B5a (the counting step) and B5b(i). Finite forms work on a finite carrier with the uniform law;
 the passage to the infinite carrier is stated on paper in RESULT.md. B3 is stated for an
@@ -112,7 +115,10 @@ theorem budget_no_point_mass (Q : ℝ) (hQ : Q < Fintype.card X) (v : ι → ℝ
 the procedure with words `h * g i`; selection sets and budget are unchanged. -/
 theorem law_push (v : ι → ℝ) (g : ι → Equiv.Perm X) (B : ι → Finset X) (h : Equiv.Perm X)
     (x : X) : law v (fun i => h * g i) B x = law v g B (h.symm x) := by
-  simp only [law, keptAt, Equiv.Perm.mul_def, Equiv.symm_trans_apply]
+  unfold law keptAt
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rfl
 
 /-- Selection sets after conditioning the prepared state on `A`. -/
 def condSets (g : ι → Equiv.Perm X) (B : ι → Finset X) (A : Finset X) : ι → Finset X :=
