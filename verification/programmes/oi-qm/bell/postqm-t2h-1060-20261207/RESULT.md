@@ -7,7 +7,8 @@ several-value heralds. Execution approved by the owner (`amaybaum`, #914 comment
 computation. Retain H6, the stage-1 class, as the main scope. Record the intermediate
 translation-invariant class as a potential successor, not an additional execution target."
 Verification status: kernel file compiled locally, fixture controls and pre-search controls green;
-independent non-author result review pending; accountable Issue #1060.
+independent non-author result review: accept with fixes, the fixes applied in this text; next step:
+owner decisions on the questions below; accountable Issue #1060.
 
 ## Verdicts (§5)
 
@@ -17,7 +18,7 @@ independent non-author result review pending; accountable Issue #1060.
   H1–H6, that is, the step from NS-obs of a several-value herald law (equivalently, by T2H-N,
   invariance of its class counts under the remote shifts) to a translation symmetry carrying the
   remote shifts (T2H-S ⇒) or to the coset condition of P1, in the stage-1 class. No proved step uses
-  H6. T2H-R was not formalized in its `J`, `G₀` form; T2H-N is stated for the native law directly.
+  H6. T2H-R was not formalized in its `J`, `G₀` form; T2H-N is stated for an abstract additive readout `YA` and record `ρ`, of which the native law is the instance `YA = (regionRec F RA d).comp (leapIter F t)` with the shifts of stage 1's `ro_split` (an instantiation not stated as a theorem in the file).
 - **T2-H/2: UNDECIDED.** The corrected search stops at the time limit with 712 of 909 types done,
   no realization and 1718912 undecided vertex evaluations (weighted by combinations), all of kind
   `undecided_eval` (measurement below). Whether a several-value herald under A5 with NS-obs alone
@@ -44,7 +45,7 @@ theorems, each depending only on `[propext, Classical.choice, Quot.sound]`; no `
   perturbation in `K₀ ∩ ρ⁻¹ H₀`. Then |S| ≤ 2 for the herald-selected law (outcome functions fixed
   per wing, as `a5_cell_bound`). Composition of NPREP's `weighted_chsh_le_two`; stage 1's
   `a5_cell_bound` is the case `H₀ = 0` with `hist = ρ`.
-- `hCount_inv`: the herald-weighted readout law is invariant under `N_A`; T2H-N follows from it.
+- `hCount_inv`: the herald-weighted readout law is invariant under `N_A`; T2H-N follows from it. `classCount` sums the herald-weighted count over `K₀ ⊓ ker ρ` and equals `|K₀ ⊓ ker ρ|` times the point count (`classCount_eq`), so it is the class count modulo `N_A` up to a constant factor, and the content of T2H-N beyond the definition of NS-obs is `hCount_inv`.
 - `t2h_general_ce`: Z_4, four sites, `F(c) = M c` with
   `M = [[0,2,1,1],[2,0,3,0],[1,2,0,1],[0,1,1,0]]` (zero diagonal; `M 0 1 ≠ M 1 2`, so not
   translation invariant), kicks `(0, 1)` on the pairs of sites 0 and 1 at `t = 0`, complete readouts
@@ -55,12 +56,15 @@ theorems, each depending only on `[propext, Classical.choice, Quot.sound]`; no `
 - `t2h_hyp_instance`: Z_4 ring of four sites, `F_i = c_(i−1) + c_(i+1)` (H6), wings 0 and 2, two
   steps, herald site 1 with herald set `{(0,0), (2,0)}`, the other sites arranged at 0, kicks `(0, 1)`
   on both wings: NS-obs holds and B's kick moves A's complete readout (remote shift `(0, 2)`). The
-  hypotheses H1–H6 with NS-obs are not vacuous at a several-value herald.
+  hypotheses H1–H6 with NS-obs are not vacuous at a several-value herald. The herald set is a
+  subgroup of Z_4 × Z_4, so the instance is a coset herald; it does not show that a non-coset
+  herald set with NS-obs exists in the stage-1 class.
 
 Lean resources: 9 invocations (cap 30): three rebuilt the imported files from `D` (`PostQM`'s
 axioms output identical to `PostQM.out` at `D`), six compiled `PostQMT2H.lean`. Measured wall
-time 512 s; one invocation's wall time was not recorded (its output pipe closed early) and is at
-most 900 s by the per-invocation timeout. Total at most 23 minutes (cap 3 hours).
+time 512 s; one invocation's wall time was not recorded (its output pipe closed early): its Lean
+process ran at most 900 s by the per-invocation timeout, and its wait for the lock was not measured
+(at most 20 minutes in all by the session log). Total at most 29 minutes (cap 3 hours).
 
 ## Search corrections (§4) and controls
 
@@ -75,9 +79,11 @@ Expected output of `python3 comp/t2h2_fixtures.py` (about 30 s, exit 0), every l
   `coset_support_above2` and NOT REALIZED. Amended C6 on a constructed instance (the fixture's
   vertex record over the count space of the four readout points of `t2h_general_ce`, where a
   non-coset NS-obs herald law has |S| = 3, `b = 3`): passes under the corrected classification and
-  fails under the stage-1 classification. No instance in which a vertex itself has coset support
-  and |S| > 2 was found in a short random exploration of abstract instances (17849 instances over
-  Z_4), so the constructed instance pairs the fixture record with that count space.
+  fails under the stage-1 classification. The vertex records are the fixture's, not vertices of
+  that instance, so this is a test of the C6 predicate, not an end-to-end test of the search on an
+  instance with the defect. In this search a vertex with coset support is uniform on the coset and
+  so stab-certified (the C3 and C4 note below), so no instance of the search has a coset-support
+  vertex above 2.
 - X2 control: the review instance (Z_4, ring (6, 3, 3), α = 0, β = 1, herald site 2, arranged sites
   0, 3, 4, remote shifts (0, 1) and (0, 0)), built through the stage-1 pipeline: 256 states, 16
   readout values per wing, one ray (1, 1), `chsh_box` None, `stab_cert` True; `undecided_eval` in
@@ -105,7 +111,14 @@ search covers 8704 (Z_4) and 13600 (Z_5) combinations in 909 types. It stops at 
 Vertex counts are weighted by the type's number of combinations; 82310 distinct vertex evaluations.
 C3 (5022 distinct stab-certified vertices evaluated, each |S| ≤ 2), C4 (5022 distinct vertices
 uniform on a coset, each |S| ≤ 2), C5 (600 laws) and amended C6 (294 brute-forced instances) pass
-over the types done; C7 had no witness to re-simulate. The verdict printed is
+over the types done; C7 had no witness to re-simulate. C3 and C4 examine the same vertices: in
+the NS-obs cones of this search a vertex is stab-certified exactly when it is uniform on a coset
+(an extreme ray invariant under a translation group carrying the remote shifts is uniform on one
+coset of it, and a uniform coset law with NS-obs has such a stabilizer), so their equal counts are
+one check, not two. The independent result review's scan without CHSH evaluation, over the first
+713 types in build order (94810 distinct vertices), found the two sets equal (6154 vertices each)
+and no vertex with coset support and non-uniform weights; 5022 is the subset that `chsh_box` could
+evaluate. The verdict printed is
 `T2-H/2 VERDICT: UNDECIDED (the search exceeds the 15-minute limit; ...)`.
 
 Compared with stage 1 (713 types, 1960832 undecided), the X2 order certifies vertices that stage 1
@@ -120,16 +133,18 @@ automata or finite-field linear dynamics under no-signalling of the readouts alo
 Hooft's cellular-automaton discussion of Bell's argument (arXiv:0908.3408) and the post-selection
 literature (Branciard, arXiv:1010.1178: post-selected local correlations form a polytope larger than
 the local one when the selection depends on the settings). The herald here is a pre-setting record
-and does not depend on the settings; the value 3 in `t2h_general_ce` comes from the response of
-each wing's readout to the remote kick, which NS-obs of the selected law conceals, not from
-setting-dependent selection.
+and does not depend on the settings. In `t2h_general_ce` the remote kick changes a wing's complete
+readout for individual herald values, while the herald-selected marginals do not change (NS-obs);
+the selection does not depend on the settings.
 
 ## Discrepancies and deviations
 
-1. The plan names T2H-R as an expected identity; it was not formalized. T2H-N is proved for the
-   native law in the form `hCount`/`classCount`, which does not need it.
-2. The amended C6's defect instance is constructed by pairing the X1 vertex record with a count
-   space, as stated above, since no natural instance with a coset-support vertex above 2 was found.
+1. The plan names T2H-R as an expected identity; it was not formalized. T2H-N is proved for an
+   abstract additive readout and record in the form `hCount`/`classCount`, which does not need it;
+   its instantiation to the native law is by stage 1's `ro_split` and is not a theorem of the file.
+2. The amended C6's defect instance is constructed by pairing the X1 vertex records with a count
+   space, as stated above; it tests the C6 predicate only, since no instance of the search has a
+   coset-support vertex above 2.
 3. On a time-limit stop, C3–C6 are reported over the types completed; stage 1 did not reach them.
 4. The plan's Lean command (`lake env lean` in the shared environment under its lock) was run with
    the environment's `LEAN_PATH` extended by a local directory holding the three imported files
@@ -139,16 +154,31 @@ setting-dependent selection.
 
 The intermediate class between H1–H5 and H6, translation invariance without the ring restriction,
 is recorded as a potential successor target. The available facts bearing on the owner's question
-of which additional physical property makes the difference: the countermodel at CHSH 3 is outside
-translation invariance (H6 fails at `M 0 1 ≠ M 1 2`); in the stage-1 class, no evaluated vertex in
-712 of 909 types exceeds 2. Neither establishes translation invariance as the deciding property.
+of which additional physical property makes the difference: the countermodel at CHSH 3 departs
+from H6 both in translation invariance (`M 0 1 ≠ M 1 2`) and in coupling range (`M 0 2`, `M 2 0`
+and `M 3 1` couple sites that are not neighbours on the four-site ring); in the stage-1 class, no
+evaluated vertex in 712 of 909 types exceeds 2, and 1718912 vertex evaluations in those types were
+not completed. Neither establishes translation invariance, or any other single property, as the
+deciding one.
+
+## Owner questions
+
+Research expansion is paused; each item needs its own authorization.
+
+1. Change of method for T2-H in the stage-1 class: whether to authorize an exact evaluator for
+   readout alphabets above 12 values on both wings, or a quotient of the vertex sets by symmetry,
+   to evaluate the vertices the time-limited search left undecided.
+2. Successor class: whether to authorize a unit on the class between H1–H5 and H6 (translation
+   invariance without the restriction to the stage-1 rings and rules), recorded above as a
+   potential successor.
 
 ## Reproduction
 
 From the commit that adds this file: `python3 comp/t2h2_fixtures.py` (expected `FIXTURES GREEN`,
 exit 0); `python3 comp/t2h2.py` (expected: every pre-search control passes, then on a machine no
 faster than the one used, the time-limit stop and UNDECIDED; where it stops depends on the
-machine). Lean: `lake env lean lean/PostQMT2H.lean` with stage 1's `PostQM`, NLREACH's `NLReach` and
+machine, and the counts of the measurement table are reproduced only by a run that completes the
+same 712 types). Lean: `lake env lean lean/PostQMT2H.lean` with stage 1's `PostQM`, NLREACH's `NLReach` and
 NPREP's `NPrep` on the search path (Lean v4.33.0, Mathlib revision `db584cd6`); expected output
 `lean/PostQMT2H.out`.
 
@@ -161,6 +191,7 @@ NPREP's `NPrep` on the search path (Lean v4.33.0, Mathlib revision `db584cd6`); 
 | NLREACH `bc9caaa4`: `upd_bijective` (through `leap_bijective`) | `t2h_p1_bound` | support off `main`, ancestor of `D`, as above |
 | stage-1 `RESULT.md` at `D` | stage-1 verdict cited; X1–X3 defect statements | support off `main`, as above |
 | plan reviewer's countermodel computation | none: `t2h_general_ce` re-derives it in the kernel | provenance |
+| result review's scan of the C3 and C4 vertex sets | the stated equality of the two sets; the argument in the text carries the claim | provenance |
 | #914 comment 7488341164, #914 comment 7487438236 | authorization and direction | provenance; quoted with author |
 | Main §3.3, ledger (xi), (xiii), Lemma 3 | the class H1–H6 | support on `main` |
 
