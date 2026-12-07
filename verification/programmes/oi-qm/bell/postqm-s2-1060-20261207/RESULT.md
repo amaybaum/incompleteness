@@ -9,14 +9,17 @@ mathematical investigations", studied "without claiming that embedded observers 
 realize the required operations"; the discovery sub-space is selected "using computational cost,
 not observed CHSH values" and frozen before the scientific search; "Claims about physical Bell
 experiments: Not authorized while O-K2 remains unresolved." Verification status: kernel file
-compiled locally, controls green; independent non-author result review pending; accountable Issue
+compiled locally, controls green except G9 at q = 2 (0 cases; no verdict uses that run); independent non-author result review: accept with fixes, the fixes applied in this text; accountable Issue
 #1060.
 
 ## Outcome, in the owner's three categories
 
 - **Correlations exceeding the quantum bound:** established as a mathematical statement about the
   native class `P_cub` (verdict (a) below): a kernel-certified native law with NS-obs and |S| = 4.
-  Its binarized box is the PR box.
+  Its binarized box is the PR box. The two wings are not causally separated in the substratum
+  (CONE fails); the quantum bound 2√2 and the quantum correlator set refer to parties without
+  communication, so the comparison is between the box's statistics and that set, not between
+  two causally separated native observers and quantum mechanics.
 - **A physical condition selecting the quantum bound:** not established. Each of the three
   candidates of N1 is violated by that law (box level for (i) and (ii), process level for (iii)).
 - **Neither result established:** not the case for `P_cub`; the departure is mathematical only.
@@ -31,14 +34,23 @@ experiments is made (O-K2 unresolved).
   conditioning, NS-obs, CONE dropped), the native law B1 — `Q = Z_3`, `h = (0, 0, 2)` (that is
   h(s) = 2 if s = 2, else 0), wing B at (1, 1, 0) (graph distance r = 2), readout d = 2 steps after
   the kicks, one free site at (−1, 0, 0) with its t = 0 pair as herald and herald set
-  {(1, 0), (1, 2)}, kicks k_A = 1, k_B = 2, on the torus of side 9 — reaches |S| = 4 > 2√2
+  {(1, 0), (1, 2)}, kicks k_A = 1, k_B = 2, on the torus of side 9 — (the herald site is the free site itself, so herald conditioning
+  prepares the uniform law on the herald set; NS-obs holds for observers who do not hold the
+  herald's value: with that value and B's readout at setting 1, A's setting is determined; the
+  herald precedes the kicks and does not depend on the settings, so no outcome is postselected) reaches |S| = 4 > 2√2
   (kernel: `b1_table`, `b1_ns`, `b1_corr`, `b1_witness`); ROB fails (`b1_not_rob`), with
   signalling ε under admixture ε (`admixture_sig`, `b1_signature`); its signature for an observer
-  with preparation precision ε is a change of exactly ε, with A's setting, in the probability of
+  with preparation precision ε under admixture of weight ε of the point mass at the herald-selected state (1, 0) is a change of
+  exactly ε, with A's setting, in the probability of
   B's readout (0, 1) at B's setting 1. Levels (§A.29): mathematical — kernel-certified;
-  physical — the departure is permitted by dropping CONE (the readout time d = 2 reaches the graph
-  distance r = 2, so A's kick reaches B's wing within the run) together with a herald-selected
-  two-state law that is no-signalling only at that law (ROB fails); whether embedded preparations
+  physical — the departure is permitted by dropping CONE: the readout time d = 2 reaches the graph
+  distance r = 2, so A's kick reaches B's wing within the run, and in each of the two
+  herald-selected states B's readout at setting 1 depends on A's setting. The herald-selected
+  two-state law is uniform on two states in which that dependence is exchanged, so the dependence
+  cancels in B's marginal. The law is no-signalling only at that law (ROB fails), and the
+  unconditioned arranged-set law (uniform on all nine values of the free site) does not meet
+  NS-obs. This is one bit of one-way communication within the run masked by a uniform two-valued
+  key, which simulates the PR box; whether embedded preparations
   realize such a law is not established, and no physical support is claimed; empirical — none.
 - **(a′) DEPART-IN:** not assessed. The runs printed the six highest candidates per q (all at
   S = 4) and did not record the values of the others, so whether native herald laws with
@@ -72,20 +84,23 @@ No stop condition of §5 is met: (a) holds for `P_cub`, and neither (b) nor (b0)
 - **(iii) causal locality of the reduced process** (Barandes, Hasan and Kagan 2025). Direction
   used: a causally local indivisible stochastic process gives |S| ≤ 2√2; this bound is reached
   through the Barandes stochastic–quantum correspondence, and N1(iii) rests on that
-  representation. Since B1 has |S| = 4, its reduced observer-level process is not causally local
-  in their sense. This violation is stated for the native process only and does not by itself
+  representation. B1 violates causal locality directly: in each herald-selected state B's readout depends on A's
+  setting within the run (`b1_table`). The contrapositive of BHK's bound (|S| = 4 > 2√2) gives the
+  same conclusion only if B1's reduced process is a bipartite indivisible stochastic process in
+  their sense, which is not checked here. This violation is stated for the native process only and does not by itself
   place the box outside the quantum set; (i) and (ii) do.
 
 No candidate is proved for all of `P_cub`; no new premise is proposed.
 
 ## Kernel
 
-`lean/PostQMS2.lean` (343 lines; stop at 600), importing stage 1's `PostQM`;
+`lean/PostQMS2.lean` (348 lines; stop at 600), importing stage 1's `PostQM`;
 `lean/PostQMS2.out` is its `#print axioms` output: 19 theorems, each depending only on
 `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit` or `native_decide` (the readout
 table uses `decide +kernel`, kernel reduction). Statements: Q1 `vec_chsh_le` (unit vectors ⇒
 |S| ≤ 2√2), Q2 `uffink_chsh_le`, D1 `dual_cert_no_vec` (certificate ⇒ no unit vectors; one
-direction only, as the plan uses it), B1 as listed above, `updT_translate` ((xi)'s translation
+direction only, as the plan uses it), B1 as listed above (the kernel states the herald-conditioned law directly, weight 1/2 on each
+herald value; conditioning the uniform law on Z_3² at the free site on the herald set gives it), `updT_translate` ((xi)'s translation
 clause for the update used). Named instances of the hypotheses: Q1 `g4_vectors`, `g4_q1`; Q2
 `g4_q2`; D1 `g5_no_vec`, `g6_no_vec`. Where a verdict says "quantum", the external input is
 Tsirelson (1980), quantum correlators ⇒ unit vectors; its converse and the Landau /
@@ -93,8 +108,8 @@ Tsirelson–Landau–Masanes form are not used.
 
 ## Controls (`PLAN.md` §6)
 
-Each search run first runs G3–G8 and C1, then the search, then G1, CERT, G2, G9; all green in all
-three runs (`comp/s2search-q{2,3,4}.out`):
+Each search run first runs G3–G8 and C1, then the search, then G1, CERT, G2, G9; green in all three runs (`comp/s2search-q{2,3,4}.out`), except that G9 checked 0 cases at
+q = 2 (no candidate), which fails G9 there under §6's count rule; no verdict uses q = 2's run:
 
 | control | q = 2 | q = 3 | q = 4 |
 |---|---|---|---|
@@ -108,9 +123,8 @@ NS-obs, and the class test rejects it (a 3-cycle in its read graph; a rule that 
 of the neighbour sum) while accepting the four native Z_2 rules on a simple-cubic star. G4: the
 quantum box has explicit planar unit vectors and D1 finds no certificate. G5: certificate with
 pairing −3/5 at S = 14/5. G6: certificate, and Q2's left side 8 > 4. G7: signalling 1/50 detected.
-G8: four exact decisions. C1: Birkhoff cones of order 3 and 4. The B1 law was also re-derived by
-an independent dictionary-based evolution on the full torus during execution (not committed),
-with the same table.
+G8: four exact decisions. C1: Birkhoff cones of order 3 and 4. An uncommitted re-derivation of the B1 table during execution is provenance only; the table
+rests on `b1_table`.
 
 ## Discovery search: measurement
 
@@ -120,10 +134,12 @@ only: no CHSH value and nothing derived from correlators computed) and committed
 the cumulative estimate stays at most 900 s. Selected: q = 2 all 72 blocks (131670 arranged sets
 up to the wing pair's symmetries), q = 3 54 blocks (2258 sets), q = 4 37 blocks (217 sets).
 
-Runs (code at `82817c6b`, one per q, concurrent, 30-minute limit): each reached the limit — q = 2
+Runs (code at `82817c6b`, committed before the runs and first pushed with their outputs at
+`447b4f63`, one per q, concurrent, 30-minute limit): each reached the limit — q = 2
 in block 71 of 72, q = 3 in block 49 of 54, q = 4 in block 27 of 37. The machine was shared with
 other units' processes (load near 8 on 4 cores, three concurrent runs), and the pilot's estimate
-did not bound the runs under that load.
+did not bound the runs under that load. Each run ended at §7's 30-minute hard stop; no further run
+was made and the space was not widened.
 
 | q | instances | herald choices | rays | certified | herald rays with |S| > 2 | undecided (non-herald ray > 2) | undecided (evaluation) | max |S| |
 |---|---|---|---|---|---|---|---|---|
@@ -150,7 +166,9 @@ law that enters a verdict.
    pair per candidate.
 5. The T2-H follow-up's X1–X3 fixtures were not available to this unit; the classification order
    is implemented as the plan states it (certificate, coset test, exact CHSH; coset-support and
-   unevaluable rays above 2 undecided) and is not separately fixture-tested.
+   unevaluable rays above 2 undecided) and is not separately fixture-tested. `PLAN.md` §9 required
+   the fixtures to land with this record; they do not. The search's classification, and so (b0)
+   and (a′), is affected; (a) is not, since B1 is kernel-certified directly.
 6. G2 is capped at 1500 NS-hist instances per run; the complete non-wing history is taken over the
    backward cone at t = 0 and t = 1 (the kick time), unkicked.
 7. The search evaluates the dynamics on the readouts' backward cone, which equals the evolution on
@@ -161,7 +179,7 @@ law that enters a verdict.
 ## Resources
 
 Lean: 16 invocations (3 refused at once for a root-path error, 3 builds of the imported modules,
-10 of `PostQMS2.lean`), about 25 minutes of Lean wall time, 343 lines. Search: 3 runs of about
+10 of `PostQMS2.lean`), about 25 minutes of Lean wall time, 348 lines. Search: 3 runs of about
 29 minutes each, outputs 32 kB. Pilot: two passes, 17 s and 68 s. Disk use under 300 kB in the
 record.
 
@@ -190,8 +208,6 @@ on the search path (Lean v4.33.0, Mathlib revision `db584cd6`); expected output
 
 ## Remediation
 
-(b0) and (a′) remain open for the frozen sub-space: completing the search needs runs on an
-unloaded machine or a cheaper method, and recording every candidate's value would decide whether
+(b0) and (a′) remain open for the frozen sub-space: completing the search needs a new unit (this one has used its three runs), on an unloaded machine or with a cheaper method, and recording every candidate's value would decide whether
 in-interval departures occur. Whether a physical condition selects the quantum bound within OI is
-open; within `P_cub` none of the three candidates does. The kernel results need a CI build and an
-independent result review.
+open; within `P_cub` none of the three candidates does. The kernel results need a CI build.
