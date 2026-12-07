@@ -11,7 +11,8 @@ Base: NPREP-1060 at `6dbe6c5b1869607e30879d4db2f13aaba4910912` (branch
 `research/nprep-1060-20261206`, itself on `main` at `2f8544bbd`); branch
 `research/nlreach-1060-20261206`. No premise, posit-ledger entry, manuscript, registry or CI file is
 changed; adopting a non-additive `F` would need §A.50 items 2 and 6 and is not proposed. Review
-status: the one independent non-author result review has not yet been made.
+status: one independent non-author result review returned ACCEPT WITH FIXES, and its fixes are
+applied here.
 
 Goal link (§A.47): #1060 (BELL-SEL, BELL-QSET), #868; the owner's Q2 and Q3 (#914 comment
 7463668990). The unit decides whether a general theorem bounds |S_CHSH| at 2 for every
@@ -33,6 +34,11 @@ with the setting at `t = 1` and readout one step later (inside the graph cone):
   no-signalling in the complete readout states, and CHSH = 12/4 = 3 > 2√2;
 - kicks `(0, 1)` on `A` and `(0, 2)` on `B`: the same no-signalling statement, and CHSH = 16/4 = 4,
   the algebraic maximum, with outcome functions of the complete readout pairs.
+
+With outcome functions of the wing site's current value alone (O-site), the maximum over admitted
+kick pairs is 3 (`comp/witness.py`). Against the benchmarks, 3 > 2√2 (9 > 8) and 4 is the algebraic
+maximum: in the class of plan §4, native-record no-signalling does not select the quantum bound, and
+the class then owes an account of why physically accessible correlations obey 2√2.
 
 The hypotheses of T-NL (plan §6) hold in this instance: (xiv) (the kicks are constants), kick
 settings reading and writing only the wing pairs at `t`, complete detection records (every run
@@ -98,7 +104,12 @@ different response tables).
 (2, 3), (3, 3)}, t ∈ {1, 2}, arranged sets every subset of the non-wing sites, herald regions of one
 or two non-wing sites at every t' ≤ t (all nonempty herald sets of one site's values; every
 component of a two-site region), all kick pairs. Admission: every cell of the complete non-wing
-state at every t'' ≤ t no-signalling in the complete readout states.
+state at every t'' ≤ t, within each herald component, no-signalling in the complete readout states
+(for a herald set of several values of one site this also conditions on the herald record, so the
+admitted class is contained in that of single-time H-REC-R on the herald-selected law). The
+independent result review re-tested every such law with unfiltered |S| > 2 under single-time
+H-REC-R on the herald-selected law and found no additional admission (2943 laws at size 6, 2021 at
+size 8).
 
 | Standard | max \|S\| over the enumerated laws |
 |---|---|
@@ -123,7 +134,11 @@ separates the counterexample from the bounded class.
 no native record disjoint from the wing, makes every surviving response dependence local) holds in
 the opposite direction. In W the unreached variable is the wing's own initial value `u = x_A(0)`:
 `C` records only `v − g(u)`, which the herald fixes, so `u` stays uniform in every native cell and
-acts as a one-time pad. The non-additive rule `F_C` correlates the wings' values on the graph of
+acts as a one-time pad. On the selected law A's readout pair is `(κ_c, λ_c − u − κ_p)`, with `κ`
+and `λ` the kicks applied to A and B, so a refinement by A's own pre-setting pair `(u, 0)` signals (paper). W hides a
+remote-setting dependence that a record of the wing's own state would expose, the fine-tuning of
+Wood and Spekkens (2015) and Valentini (2002) (plan §3); H-REC-R as posed admits only regions
+disjoint from both wings. The non-additive rule `F_C` correlates the wings' values on the graph of
 the non-affine bijection `g`; at the setting time the wings' current values are zero, and on the
 selected law the response is the sum rule (`F_A`, `F_B` read the other wing when `c_C = 1`), so
 each wing's kick shifts the other wing's readout by a fixed amount, masked by the pad. This is
@@ -182,6 +197,8 @@ rule, t, k ∈ {1, 2}, every site-level arrangement, herald and kick pair: max |
   launch.
 - The CHSH-4 kick pair of W was found by the evaluator's scan of all kick pairs of the witness law
   (`comp/witness.py`), after the CHSH-3 pair had been designed by hand; both are kernel-checked.
+- The EXCEEDS verdict branches of `comp/e6.py` and `comp/e8.py`, which no run reached, print a
+  shortened form of the plan §8 templates; no output is affected.
 
 ## 7. Hidden assumption (§A.31)
 
@@ -261,10 +278,10 @@ af93e871fbcdce47fc1810dccde7ab8dfad5fbb4a30bf2e32fb832c0a125d381  lean/NLReach.o
 
 - NPREP-1060 (branch `research/nprep-1060-20261206`, `6dbe6c5b`): this branch descends from it.
   S2's totals are reproduced as control K2 by this unit's own code; C3 is re-derived as K4 and its
-  law reproduced natively in W; `fibre_coset` is cited in L-A (paper) and not used by any kernel
+  law reproduced natively in W; `fibre_coset` is cited in L-A (paper; NPREP's record lands on `main` with this one, which descends from it) and not used by any kernel
   statement here. Support on this branch.
 - PREP-SHAPE P-3: re-derived (K6).
 - H-SDC branch: provenance only.
-- `chsh_pointwise` (COMPOSE-868) and `leap` (`OIBridge.SecondOrderCircuit`) are on `main`; the
-  former is restated with its proof.
+- `chsh_pointwise` (COMPOSE-868) is on `main`; it is
+  restated with its proof.
 - Issue comments named above: provenance; the plan text and the authorization are quoted here.
