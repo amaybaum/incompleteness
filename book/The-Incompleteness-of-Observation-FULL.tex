@@ -3037,10 +3037,14 @@ infinite extension requires its own normalized state or measure and
 well-defined dynamics.
 
 Second, a Turing machine is generally irreversible --- it can erase,
-overwrite, and halt. The substratum bijection \(\varphi\) is reversible
-by Lemma 3 of Chapter 1: nothing is erased, nothing is created, there is
-no halting state. Reversible Turing machines (Bennett, Fredkin--Toffoli)
-are a well-studied subclass; the substratum sits in this class.
+overwrite, and halt. By Lemma 3 of Chapter 1, \(\varphi\) is a bijection
+on a finite representative, which for a finite system is the dynamics
+restricted to its eventual image, the states lying on its cycles: there
+nothing is erased, nothing is created, there is no halting state.
+Reversibility of the whole substratum is the representation choice (A2)
+of §2.4, not a consequence of Lemma 3. Reversible Turing machines
+(Bennett, Fredkin--Toffoli) are a well-studied subclass; the substratum
+sits in this class.
 
 Third, a Turing machine computes an \emph{extrinsic} function --- input
 from an external user, output to an external observer. The substratum
@@ -27478,4 +27482,4 @@ convergence in proteins. In: V. Bryson \& H. J. Vogel (eds.),
 {[}Origin of the molecular clock hypothesis.{]}
 
 \end{document}
-% source-sha256: 86cd7fd74e0b4a29b400b2b50a5617a348386d1f16cc1c5ccce2fef57394c9b9
+% source-sha256: a32d38fc9cf874e274747d938da9734f62e32f05b7a166622e53dac031c355b8
