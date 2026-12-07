@@ -429,3 +429,217 @@ end Certificate
 #print axioms psd_eq_zero_of_span
 
 end BornNat
+
+/-!
+# Appendix (resumed run, AMEND-1 A9)
+
+* `recMono_iff` (A9.1, the realized-history form of the label reduction): `V` is record-monomial
+  iff the readout signature of every `v ∈ V` is a combination of the signatures of realized
+  histories `l` whose class `Q_l` is nonzero (some `w ∈ V ⊓ Conc l` has mass 1).
+* `g2_bij_counter` (A9.2): G2 fails for a bijection with probability preparations and an
+  invariant span: on `Fin 4`, `e` = the swap of 2 and 3, readout `(1,0,0,1)`, preparations
+  `δ₀` and `(δ₂+δ₃)/2`.
+-/
+
+namespace BornNat
+
+open Submodule
+open scoped Classical
+
+section HistoryForm
+
+variable {k : Type*} [Field k] {X R τ : Type*} [Fintype X] [Fintype R]
+
+/-- **A9.1.** Record-monomiality in realized-history form. -/
+theorem recMono_iff (ρ : τ → X → R) (V : Submodule k (X → k)) :
+    RecMono ρ V ↔ ∀ v ∈ V, ∃ c : (τ → R) → k, ∀ t y,
+      rd ρ t y v = ∑ l ∈ (Ls ρ).filter
+        (fun l => l t = y ∧ ∃ w ∈ V, w ∈ Conc ρ l ∧ mass w = 1), c l := by
+  constructor
+  · intro hR v hv
+    obtain ⟨u, hu, n, hn, hun⟩ := Submodule.mem_sup.1 (hR hv)
+    obtain ⟨μ, hμ⟩ := (Submodule.mem_iSup_finset_iff_exists_sum _ u).1 hu
+    refine ⟨fun l => mass (μ l : X → k), fun t y => ?_⟩
+    have h1 : rd ρ t y v = ∑ l ∈ Ls ρ, rd ρ t y (μ l : X → k) := by
+      rw [← hun, ← hμ, map_add, map_sum, (mem_NX.1 hn) t y, add_zero]
+    rw [h1, Finset.sum_filter]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [rd_conc (μ l).2.2]
+    by_cases hy : l t = y
+    · by_cases hm : mass (μ l : X → k) = 0
+      · simp [hm]
+      · have hg : ∃ w ∈ V, w ∈ Conc ρ l ∧ mass w = 1 := by
+          refine ⟨(mass (μ l : X → k))⁻¹ • (μ l : X → k), V.smul_mem _ (μ l).2.1,
+            (Conc ρ l).smul_mem _ (μ l).2.2, ?_⟩
+          rw [map_smul, smul_eq_mul, inv_mul_cancel₀ hm]
+        simp [hy, hg]
+    · have : ¬ y = l t := fun e => hy e.symm
+      simp [hy, this]
+  · intro h v hv
+    obtain ⟨c, hc⟩ := h v hv
+    have hG : ∀ l ∈ (Ls ρ).filter (fun l => ∃ w ∈ V, w ∈ Conc ρ l ∧ mass w = 1),
+        ∃ w ∈ V, w ∈ Conc ρ l ∧ mass w = 1 := fun l hl => (Finset.mem_filter.1 hl).2
+    choose! w hwV hwC hw1 using hG
+    set u : X → k := ∑ l ∈ (Ls ρ).filter (fun l => ∃ w ∈ V, w ∈ Conc ρ l ∧ mass w = 1), c l • w l
+    have hu : u ∈ ⨆ l ∈ Ls ρ, V ⊓ Conc ρ l := by
+      refine Submodule.sum_mem _ fun l hl => ?_
+      have hl' : l ∈ Ls ρ := (Finset.mem_filter.1 hl).1
+      exact (le_iSup₂_of_le l hl' le_rfl : V ⊓ Conc ρ l ≤ ⨆ l ∈ Ls ρ, V ⊓ Conc ρ l)
+        ⟨V.smul_mem _ (hwV l hl), (Conc ρ l).smul_mem _ (hwC l hl)⟩
+    have hN : v - u ∈ NX ρ := by
+      rw [mem_NX]
+      intro t y
+      rw [map_sub, hc t y, sub_eq_zero, map_sum, Finset.sum_filter, Finset.sum_filter]
+      refine Finset.sum_congr rfl fun l hl => ?_
+      by_cases hg : ∃ w ∈ V, w ∈ Conc ρ l ∧ mass w = 1
+      · have hlG : l ∈ (Ls ρ).filter (fun l => ∃ w ∈ V, w ∈ Conc ρ l ∧ mass w = 1) :=
+          Finset.mem_filter.2 ⟨hl, hg⟩
+        rw [if_pos hg, map_smul, rd_conc (hwC l hlG), hw1 l hlG]
+        by_cases hy : l t = y
+        · simp [hy, hg]
+        · have : ¬ y = l t := fun e => hy e.symm
+          simp [hy, this]
+      · simp [hg]
+    have : v = u + (v - u) := by abel
+    rw [this]
+    exact add_mem (mem_sup_left hu) (mem_sup_right hN)
+
+end HistoryForm
+
+section BijectiveCounter
+
+/-- The bijection of A9.2: it fixes 0 and 1 and exchanges 2 and 3. -/
+def eSw : Equiv.Perm (Fin 4) := Equiv.swap 2 3
+
+/-- The readout `r = (1, 0, 0, 1)`. -/
+def rSw : Fin 4 → Bool := fun x => decide (x = 0 ∨ x = 3)
+
+/-- The dynamical readouts `ρ t x = r (e^t x)`. -/
+def ρSw : ℕ → Fin 4 → Bool := fun t x => rSw ((eSw ^ t) x)
+
+/-- A vector on `Fin 4` by its four entries. -/
+def v4 (a b c d : ℚ) : Fin 4 → ℚ := fun x => if x = 0 then a else if x = 1 then b else if x = 2 then c else d
+
+/-- The preparation `(δ₂ + δ₃)/2`. -/
+def hSw : Fin 4 → ℚ := v4 0 0 (1 / 2) (1 / 2)
+
+/-- The span of the preparations `δ₀` and `(δ₂ + δ₃)/2`. -/
+noncomputable def VSw : Submodule ℚ (Fin 4 → ℚ) := span ℚ {Pi.single 0 1, hSw}
+
+theorem eSw_pow (t : ℕ) : eSw ^ t = if Even t then 1 else eSw := by
+  induction t with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, ih]
+    by_cases h : Even n
+    · simp [h, Nat.even_add_one]
+    · simp [h, Nat.even_add_one, eSw, Equiv.swap_mul_self]
+
+theorem ρSw_apply (t : ℕ) (x : Fin 4) :
+    ρSw t x = if Even t then rSw x else rSw (eSw x) := by
+  unfold ρSw; rw [eSw_pow]; split_ifs <;> rfl
+
+theorem rd_four (t : ℕ) (y : Bool) (v : Fin 4 → ℚ) :
+    rd ρSw t y v = (if ρSw t 0 = y then v 0 else 0) + (if ρSw t 1 = y then v 1 else 0) +
+      (if ρSw t 2 = y then v 2 else 0) + (if ρSw t 3 = y then v 3 else 0) := by
+  rw [rd_apply, Finset.sum_filter, Fin.sum_univ_four]
+  congr
+
+theorem single_mem_Conc {k : Type*} [Field k] {X R τ : Type*} [Fintype X] [DecidableEq X]
+    (ρ : τ → X → R) (x : X) : (Pi.single x (1 : k) : X → k) ∈ Conc ρ (lab ρ x) := by
+  rw [mem_Conc]
+  intro t y hy
+  rw [rd_apply]
+  refine Finset.sum_eq_zero fun z hz => ?_
+  have hz' : ρ t z = y := (Finset.mem_filter.1 hz).2
+  have : z ≠ x := by rintro rfl; exact hy hz'.symm
+  simp [this]
+
+theorem mem_VSw {v : Fin 4 → ℚ} :
+    v ∈ VSw ↔ ∃ a b : ℚ, a • (Pi.single 0 1 : Fin 4 → ℚ) + b • hSw = v :=
+  Submodule.mem_span_pair
+
+theorem vSw_eq (a b : ℚ) : a • (Pi.single 0 1 : Fin 4 → ℚ) + b • hSw = v4 a 0 (b / 2) (b / 2) := by
+  funext x; fin_cases x <;> simp [hSw, v4] <;> ring
+
+theorem lab_mem_Ls (x : Fin 4) : lab ρSw x ∈ Ls ρSw :=
+  Finset.mem_image.2 ⟨x, Finset.mem_univ _, rfl⟩
+
+theorem push_single0 : push (k := ℚ) eSw (Pi.single 0 1) = Pi.single 0 1 := by
+  funext x; fin_cases x <;> simp [push, LinearMap.funLeft_apply, eSw, Equiv.swap_apply_def]
+
+theorem push_hSw : push (k := ℚ) eSw hSw = hSw := by
+  funext x; fin_cases x <;> simp [push, LinearMap.funLeft_apply, eSw, Equiv.swap_apply_def, hSw, v4]
+
+/-- **A9.2.** G2 fails for a bijection with probability preparations and an invariant span. -/
+theorem g2_bij_counter :
+    VSw.map (push (k := ℚ) eSw) ≤ VSw ∧ VSw ⊓ NX ρSw = ⊥ ∧ RecMono ρSw VSw ∧ ¬ Cond ρSw VSw := by
+  have hd : (Pi.single 0 1 : Fin 4 → ℚ) ∈ VSw := subset_span (by simp)
+  have hh : hSw ∈ VSw := subset_span (by simp)
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [Submodule.map_le_iff_le_comap]
+    refine Submodule.span_le.2 ?_
+    rintro v (rfl | rfl)
+    · show push eSw (Pi.single 0 1) ∈ VSw
+      rw [push_single0]; exact hd
+    · show push eSw hSw ∈ VSw
+      rw [push_hSw]; exact hh
+  · rw [eq_bot_iff]
+    rintro v ⟨hv, hn⟩
+    obtain ⟨a, b, rfl⟩ := mem_VSw.1 hv
+    have h1 := (mem_NX.1 hn) 0 true
+    have h2 := (mem_NX.1 hn) 0 false
+    rw [vSw_eq] at h1 h2 ⊢
+    simp [rd_four, ρSw_apply, rSw, v4] at h1 h2
+    rw [Submodule.mem_bot]
+    have hb : b = 0 := by linarith
+    have ha : a = 0 := by linarith
+    funext x; fin_cases x <;> simp [ha, hb, v4]
+  · intro v hv
+    obtain ⟨a, b, rfl⟩ := mem_VSw.1 hv
+    set w : Fin 4 → ℚ := hSw - (1 / 2 : ℚ) • Pi.single 0 1 with hw
+    have hwV : w ∈ VSw := sub_mem hh (VSw.smul_mem _ hd)
+    have hwe : w = v4 (-1 / 2) 0 (1 / 2) (1 / 2) := by
+      rw [hw]; funext x; fin_cases x <;> norm_num [hSw, v4]
+    have hwC : w ∈ Conc ρSw (lab ρSw 1) := by
+      rw [mem_Conc]
+      intro t y hy
+      have h1 : lab ρSw 1 t = false := by
+        simp only [lab, ρSw_apply]; split_ifs <;> rfl
+      rw [h1] at hy
+      have hy' : y = true := by simpa using hy
+      subst hy'
+      rw [rd_four, hwe]
+      by_cases ht : Even t <;> simp [ρSw_apply, ht, rSw, eSw, Equiv.swap_apply_def, v4] <;> norm_num
+    have hdC := single_mem_Conc (k := ℚ) ρSw (0 : Fin 4)
+    have key : a • (Pi.single 0 1 : Fin 4 → ℚ) + b • hSw =
+        (a + b / 2) • (Pi.single 0 1 : Fin 4 → ℚ) + b • w := by
+      rw [vSw_eq, hwe]; funext x; fin_cases x <;> simp [v4] <;> ring
+    rw [key]
+    refine mem_sup_left (add_mem ?_ ?_)
+    · exact (le_iSup₂_of_le (lab ρSw 0) (lab_mem_Ls 0) le_rfl :
+        VSw ⊓ Conc ρSw (lab ρSw 0) ≤ ⨆ l ∈ Ls ρSw, VSw ⊓ Conc ρSw l)
+        ⟨VSw.smul_mem _ hd, (Conc ρSw _).smul_mem _ hdC⟩
+    · exact (le_iSup₂_of_le (lab ρSw 1) (lab_mem_Ls 1) le_rfl :
+        VSw ⊓ Conc ρSw (lab ρSw 1) ≤ ⨆ l ∈ Ls ρSw, VSw ⊓ Conc ρSw l)
+        ⟨VSw.smul_mem _ hwV, (Conc ρSw _).smul_mem _ hwC⟩
+  · intro hC
+    obtain ⟨u, hu, n, hn, hun⟩ := Submodule.mem_sup.1 (hC (lab ρSw 2) (lab_mem_Ls 2) hSw hh)
+    obtain ⟨a, b, rfl⟩ := mem_VSw.1 hu
+    have h1 := (mem_NX.1 hn) 0 false
+    have h2 := (mem_NX.1 hn) 1 false
+    simp [rd_four, ρSw_apply, rSw, eSw, Equiv.swap_apply_def] at h1 h2
+    have e2 := congrFun hun 2
+    have e3 := congrFun hun 3
+    have l32 : lab ρSw 3 ≠ lab ρSw 2 := by
+      intro h; have := congrFun h 0; simp [lab, ρSw_apply, rSw] at this
+    rw [vSw_eq] at e2 e3
+    simp [ind_apply, l32, hSw, v4] at e2 e3
+    linarith
+
+end BijectiveCounter
+
+#print axioms recMono_iff
+#print axioms g2_bij_counter
+
+end BornNat

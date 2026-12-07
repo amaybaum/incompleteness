@@ -1,0 +1,44 @@
+K-reach square (fitted 4-cycle; A2.1 negative control): dimQ=3 rank_mod=[3, 3] dimM=3 rays=4 label=mixing embed=simplex-embeddable (G5) check=True
+  R p=2: no (L-eff); R p=3: no (L-ind); R p=4: no (L-d3); C p=2: no (L-eff); C p=4: no (L-d3)
+  exponent sets R=[] C=[] head=non-Born rule
+  expected: mixing, simplex-embeddable, sets {} over R and C, head non-Born rule -> green
+K-reach native monomial (R3, C4, beta=id, cylinders on all sites, both phases): dimQ=2 label=monomial G1cond=True check=True -> green
+K-red N1 (C4, q=3, site-0 readout, all point laws): dimQ=25 label=monomial G1cond=True check=True -> green
+K-red N2 (C4, free site 0): V = point laws on the orbit of the supports (6561 points): label=monomial check=True -> green
+  instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=25 label=monomial G1cond=True check=True
+K-red N2 (C4, free site 1): V = point laws on the orbit of the supports (6561 points): label=monomial check=True -> green
+  instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=25 label=monomial G1cond=True check=True
+K-red N2 (C4, free site 2): V = point laws on the orbit of the supports (6561 points): label=monomial check=True -> green
+  instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=25 label=monomial G1cond=True check=True
+K-red N2 (C4, free site 3): V = point laws on the orbit of the supports (6561 points): label=monomial check=True -> green
+  instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=25 label=monomial G1cond=True check=True
+K-red N1 (K1,3, q=3, site-0 readout, all point laws): dimQ=13 label=monomial G1cond=True check=True -> green
+K-red N2 (K1,3, free site 0): V = point laws on the orbit of the supports (6561 points): label=monomial check=True -> green
+  instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=1 label=uninformative G1cond=False check=True
+K-red N2 (K1,3, free site 1): V = point laws on the orbit of the supports (6561 points): label=monomial check=True -> green
+  instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=13 label=monomial G1cond=True check=True
+K-red N2 (K1,3, free site 2): V = point laws on the orbit of the supports (6561 points): label=monomial check=True -> green
+  instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=13 label=monomial G1cond=True check=True
+K-red N2 (K1,3, free site 3): V = point laws on the orbit of the supports (6561 points): label=monomial check=True -> green
+  instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=13 label=monomial G1cond=True check=True
+K-hand (i)/(ii) routes: fine-graining embedding=represents B-b1=kinematic-2 (3,2) Weil model=kinematic-2
+  expected: represents, kinematic-2, kinematic-2 -> green
+K-hand (iii) rebit fragment (plain coordinates): R p=2: yes (closed-form); R p=3: no (L-ind); R p=4: no (L-ind); C p=2: yes (closed-form); C p=4: no (L-d3)
+  routine=yes (independent check True); closed-form certificate independent check=True; sets R=[2] C=[2] -> green
+K-hand (iii) rebit fragment (scrambled coordinates): R p=2: yes (closed-form); R p=3: no (L-ind); R p=4: no (L-ind); C p=2: yes (closed-form); C p=4: no (L-d3)
+  routine=yes (independent check True); closed-form certificate independent check=True; sets R=[2] C=[2] -> green
+K-hand (iii) square: sets R=[] C=[] (K-reach line above) -> green
+K-hand (iii) (3,2) Weil model, record laws at the site-0 readout (reported, not expected): P=6, 19 preparations, 55 signature points, dim Q=13, deterministic history signatures in Q=729, record-monomial=True, extreme points=54
+K-hand (iv) calibration r=2: exclusion of r: None; certificate (both checkers): True; routine=yes R p=2: yes (closed-form); R p=3: no (L-ind); R p=4: no (L-ind); C p=2: yes (routine); C p=4: no (L-d3); sets R=[2] C=[2] -> green
+K-hand (iv) calibration r=3: exclusion of r: None; certificate (both checkers): True; R p=2: undecided; R p=3: yes (closed-form); R p=4: no (L-ind); C p=2: undecided; C p=4: undecided; sets R=[3] C=[] -> green
+K-hand (iv) calibration r=4: exclusion of r: None; certificate (both checkers): True; R p=2: undecided; R p=3: undecided; R p=4: yes (closed-form); C p=2: undecided; C p=4: undecided; sets R=[4] C=[] -> green
+Routine control K5-int: yes (independent recomputation yes) -> green
+Routine control K5-facet: effect values on the rays ['0', '0', '24/25', '24/25', '1']; routine no at step d (independent ('no', 'd')) -> green
+Routine control K5-sharp: effect values on the rays ['1/10', '1/10', '53/50', '53/50', '11/10']; routine no at step d (independent ('no', 'd')) -> green
+K-generic non-vacuity, square draws: {'R2': 'non-generic', 'R3': 'non-generic', 'R4': 'non-generic', 'C2': 'non-generic', 'C4': 'non-generic'}; rejections per draw [324, 423, 306, 46, 225, 42, 36, 137, 178, 0, 49, 118, 29, 287, 798, 543, 335, 190, 86, 122] -> green
+K-generic non-vacuity, K5-int: routine yes; draws reading yes R2=13 C2=13 of 20 (certificates independently verified: True); per-draw R2 ['yes', 'no', 'undecided', 'yes', 'yes', 'yes', 'no', 'yes', 'undecided', 'undecided', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes']; rejections [133, 1364, 2000, 1350, 1038, 1167, 1823, 744, 2000, 2000, 904, 174, 1136, 22, 105, 42, 1173, 634, 1629, 1491] -> green
+K-generic K5 (reported): {'R2': 'generic', 'C2': 'generic'}; per-draw R2 ['yes', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no']; rejections [77, 870, 332, 304, 262, 69, 109, 195, 82, 489, 172, 139, 713, 640, 315, 215, 68, 443, 50, 255]
+K-generic rebit (reported): {'R2': 'non-generic', 'C2': 'non-generic'}; per-draw R2 ['no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no']; rejections [238, 365, 98, 378, 284, 529, 455, 72, 468, 203, 356, 225, 134, 503, 54, 34, 5, 23, 817, 238]
+K-generic: non-vacuous
+failed controls: none
+controls green: True
