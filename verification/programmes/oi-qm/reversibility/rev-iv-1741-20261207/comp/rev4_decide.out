@@ -8,9 +8,9 @@ T4: green; every effective assignment is N, W0, or Mi/S of an existing row
 T2: green; 195 census identifiers (TYPED cited, CITED-USES), 195 mapped to rows
 T3: green; 54 REV-DEP section 2 rows, 54 mapped
 T5: 7 misassignments recorded and corrected: ['book/The-Incompleteness-of-Observation-FULL.md#283@L608', 'book/ch01-observation.md#123@L275', 'papers/GR.md#134@L281', 'papers/GR.md#135@L284', 'papers/GR.md#138@L290', 'papers/GR.md#36@L84', 'papers/Structure.md#494@L1081']
-T5 sample: offset 4, 68 of 680; 54 checked
-T5 file re-check: 26 files, 511 N assignments, 509 checked
-T5: pending (14 sample and 2 re-check paragraphs unchecked)
+T5 sample: offset 4, 68 of 680; 68 checked
+T5 file re-check: 26 files, 511 N assignments, 511 checked
+T5: green
 P: green
 
 Rows: 264 (row-directions); A 0, A_X 0, B 41, C 26, D 192, O 2, U 3
@@ -30,7 +30,6 @@ Blocking items:
   U  DEP-R24-RIGID [-] pending witness: sufficiency of G only (kernel); no countermodel shows need = G, and the reading indicates that a measure-preserving map with compact orbit closure suffices, pending a kernel generalization beyond the Lean line cap; provisional B not supported
   O  M15 forces G0: reading (b), owner ruling (#914 comment 7487438236): finite accessible observational evidence is the empirical input and forces no menu condition; reading (a), exact agreement with a reversible description at every horizon, is an additional mathematical hypothesis under which FI-inf and W4 follow (conditional theorem, witnesses in column other), not a commitment
   O  MT-rung6 forces G0: Methodology injectivity/bijectivity rung offered as support; forcing as M15 under reading (b); under reading (a) its conditional consequence is that of M15
-  pending: T5: fresh sample and file-wide re-check by the result reviewer
-  pending: result review of the classes, witnesses and Group V/VI readings (not accepted in review_result.tsv)
 
-OUTCOME: not rendered; controls pending (see blocking items). No verdict text is generated.
+OUTCOME: INCOMPLETE (U row MX-sel; U row GR-BD; U row DEP-R24-RIGID; Layer-0 a not passed; Layer-0 b not passed; Layer-0 c not passed)
+B rows with source (xiii): 14

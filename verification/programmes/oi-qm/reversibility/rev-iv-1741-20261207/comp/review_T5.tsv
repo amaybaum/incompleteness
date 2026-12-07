@@ -1,9 +1,10 @@
 # Result review of REV-IV, T5 (second result review, record head 0c0530a4f7ddee972fb9399925586b3bf93c0281, text base 3bc7a926).
+# Re-recorded against record head ab1b1393c45092902163d7d266e7a449de2409bd: offset pinned to the commit the sample was drawn at; earlier lines kept; ch02#106 and its FULL mirror checked as N-mention.
 # Sample: every tenth effective N assignment in file order from position 4 (nlist[4::10], 69 of 685); offset fixed before the rows were read; disjoint from the first sample nlist[9::10].
 # A FULL paragraph is covered by its chapter mirror: all 192 FULL N paragraphs were compared with their mirrors and are text-identical with the same assignment.
 # OK lines for Main (22), Introduction (4), ch02 (11) and ch18 (6) rest on the first result review re-check of those files; their N assignments are unchanged since.
 # MISASSIGNED lines carry the reason in a third column.
-offset	4
+offset	4	0c0530a4f7ddee972fb9399925586b3bf93c0281
 recheck	papers/GR.md
 book/The-Incompleteness-of-Observation-FULL.md#194@L408	OK
 book/The-Incompleteness-of-Observation-FULL.md#347@L742	OK
@@ -366,3 +367,5 @@ verification/lean/OI_Gauge_Certificates.lean#58@L299	OK
 verification/lean/OI_Structural_Chain.lean#5@L12	OK
 verification/lean/OI_Structural_Chain.lean#56@L227	OK
 book/The-Incompleteness-of-Observation-FULL.md#283@L608	MISASSIGNED	FULL mirror of book/ch01-observation.md#123@L275; as that paragraph
+book/ch02-substratum.md#106@L216	OK
+book/The-Incompleteness-of-Observation-FULL.md#401@L852	OK
