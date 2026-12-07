@@ -159,14 +159,14 @@ def main():
             continue
         p = v["path"]
         pm_cache.setdefault(p, dict((a, b[1]) for a, b in para_map(base, p)))
-        for g in re.findall(r"\(kernel:([^)]*)\)", pm_cache[p][pid]):
+        for g in [pm_cache[p][pid]]:
             for ident in re.findall(r"`([A-Za-z_][\w'.]*)`", g):
-                if ident.endswith(".lean") or "/" in ident:
+                if ident.endswith(".lean") or "/" in ident or ident.endswith(".py") or "_probes" in ident:
                     continue
                 cited.add(ident)
                 if ident.split(".")[-1] not in kn:
                     t2.append(f"{pid}: {ident} maps to no row")
-    ctl["T2"] = (not t2, t2 or [f"{len(cited)} kernel identifiers cited by S paragraphs, each mapped to a row"])
+    ctl["T2"] = (not t2, t2 or [f"{len(cited)} backticked identifiers cited by S paragraphs, each mapped to a row"])
     # T3
     t3 = [f"seed {s} unmapped" for s in SEEDS if not any(s in r["seed"] for r in rows)]
     for a in A1_R:

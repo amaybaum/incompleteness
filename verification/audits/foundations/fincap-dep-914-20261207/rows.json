@@ -272,7 +272,7 @@
     "WF"
    ],
    "kernel": [],
-   "paper": "Fannes-Audenaert applied to P(.|x_<=k) and P(.|x_k), both supported in the support S of the next-step law, at total variation at most 2 epsilon; the bound holds with n_V replaced by s, the largest support size of a realized next-step law, and the n_V form follows when C_V is finite (s <= n_V)",
+   "paper": "Main's route (l.495, Fannes–Audenaert against the reference K̄) needs a finite carrier for K̄. Route used here: Fannes–Audenaert between P(·|x_≤k) and P(·|x_k), both supported in supp P(X_{k+1} | X_k = x_k), of size s, at total variation ≤ 2ε. This gives 2ε log(s−1) + h(2ε) ≤ 2[ε log(s−1) + h(ε)] for 2ε ≤ 1 − 1/s, since h is concave with h(0) = 0. For ε ≥ (s−1)/(2s), the right-hand side is at least log s ≥ M_k. s is the largest support size of P(X_{k+1} | X_k = x_k) over positive-probability x_k, and the n_V form follows when C_V is finite (s ≤ n_V).",
    "models_failing_xv": [
     "paper: a process on N whose law at horizon K is finitely supported"
    ],
@@ -391,7 +391,7 @@
    ],
    "paper": "r1: the kernel equivalence on the finite support window, extended by the identity",
    "models_failing_xv": [
-    "FinCap3.r1"
+    "paper: a point mass on ℕ (WF, fails XV); realizable by r1"
    ],
    "countermodels": [],
    "untested": [],
@@ -426,7 +426,7 @@
     "OIBridge.Equivalence.D_imp_Qfb",
     "OIBridge.Equivalence.Qfb_imp_S"
    ],
-   "paper": "grev_wf, gqfb_wf (inside r1): a realization with finite H and a finitely supported initial law yields a finitely supported law; the finiteness comes from finite H",
+   "paper": "Main's (D) is the class of visible marginals of finite reversible systems (l.573). On any V, GRev (inside r1) requires finite H and a finitely supported initial law on V × H, and grev_wf gives a finitely supported law. The finiteness is that of the realization, not of (xv). Finite H alone does not suffice: a geometric initial law on ℕ gives a law that is not WF.",
    "models_failing_xv": [],
    "countermodels": [],
    "untested": [],
@@ -454,11 +454,12 @@
    ],
    "kernel": [
     "FinCap4.d1",
-    "OIBridge.Equivalence.S_imp_D"
+    "OIBridge.Equivalence.S_imp_D",
+    "OIBridge.Equivalence.exists_perm_extending"
    ],
    "paper": "d1 at a one-letter action alphabet",
    "models_failing_xv": [
-    "FinCap3.r1"
+    "paper: a point mass on ℕ (WF, fails XV); realizable by r1"
    ],
    "countermodels": [],
    "untested": [],
@@ -515,7 +516,7 @@
    ],
    "paper": "d1; WF-comb is equivalent to FHs within FS (d_iff); beyond FS open (d4_nec, d4_ins, d5)",
    "models_failing_xv": [
-    "FinCap4.d1"
+    "paper: a comb with point-mass kernels on ℕ (WF-comb, fails XV); realizable by d1"
    ],
    "countermodels": [],
    "untested": [],
@@ -550,7 +551,7 @@
    "untested": [],
    "sharpness": null,
    "layer": "paper",
-   "scope": "",
+   "scope": "the proposition; its quantitative forms at l.518 and l.580, d ~ (n_V|A|)^{K/4}, are stated in n_V and need finite n_V as stated, as R-I10a does",
    "root_restricted": null,
    "inherited_from": null,
    "seed": [
@@ -573,12 +574,12 @@
    ],
    "paper": "r1 with the process dilation on the support window",
    "models_failing_xv": [
-    "FinCap3.r1"
+    "paper: a point mass on ℕ (WF, fails XV); realizable by r1"
    ],
    "countermodels": [],
    "untested": [],
    "sharpness": "W, sharpness open",
-   "layer": "kernel",
+   "layer": "kernel (WF ↔ realization, r1); paper (C1, C3, C4 of the extension by the identity)",
    "scope": "",
    "root_restricted": null,
    "inherited_from": null,
@@ -977,7 +978,7 @@
    "sharpness": null,
    "layer": "paper",
    "scope": "",
-   "root_restricted": "holds",
+   "root_restricted": "fails (the column-sum identity sums over all roots; the identity on ℕ restricted to roots {0} has column sum 0 at b = 1)",
    "inherited_from": null,
    "seed": [
     "I18"
@@ -1018,7 +1019,7 @@
    "cls": "U",
    "conditions": [],
    "kernel": [],
-   "paper": "(b) and (c) extend on paper to countable C_V; on uncountable C_V the diagonal form can fail when A_t(x, .) is not countably valued; countability is not a menu condition, and no menu condition is shown sufficient here",
+   "paper": "(b) and (c) extend on paper to countable C_V; on uncountable C_V the diagonal form can fail when A_t(x, .) is not countably valued; countability is not a menu condition, and no menu condition is shown sufficient here. FC1 appears sufficient for (b) and (c) by restriction to finite row supports; not established here.",
    "models_failing_xv": [],
    "countermodels": [],
    "untested": [],
@@ -1034,16 +1035,44 @@
    "pred": []
   },
   {
-   "id": "R-I18op",
-   "object": "Operational-completion characterization for every nonempty finite visible system",
+   "id": "R-I18op-nec",
+   "object": "Operational-completion characterization, necessity (exact instruments ⇒ conditions)",
    "locator": "Main §3.2 l.374",
-   "direction": null,
+   "direction": "exactAll ⇒ physical",
    "cls": "U",
    "conditions": [],
    "kernel": [
-    "OIBridge.GeneralCarrier.exactAll_iff_physical_general",
+    "OIBridge.PhysicalCharacterization.physical_of_exactAll",
+    "OIBridge.GeneralCarrier.exactAll_iff_physical_general"
+   ],
+   "paper": "a theorem about finite matrix kinematics; its infinite-carrier form is neither proved nor refuted here",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "kernel (finite case)",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [
+    "26"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I18op-suf",
+   "object": "Operational-completion characterization, sufficiency (conditions ⇒ exact instruments)",
+   "locator": "Main §3.2 l.374",
+   "direction": "physical ⇒ exactAll",
+   "cls": "U",
+   "conditions": [],
+   "kernel": [
     "OIBridge.GeneralCarrier.exactAll_of_physical_general",
-    "OIBridge.GeneralCarrier.main_result"
+    "OIBridge.GeneralCarrier.main_result",
+    "OIBridge.GeneralCarrier.exactAll_iff_physical_general"
    ],
    "paper": "a theorem about finite matrix kinematics; its infinite-carrier form is neither proved nor refuted here",
    "models_failing_xv": [],
@@ -1199,31 +1228,17 @@
    "object": "GR: the theorem requires Lemma 1 and the stochastic-quantum bridge",
    "locator": "GR l.592",
    "direction": null,
-   "cls": "X_g",
-   "conditions": [
-    "XV"
-   ],
+   "cls": "U",
+   "conditions": [],
    "kernel": [],
-   "paper": "inherited: the bridge is the Barandes route of R-FD applied to the observer",
+   "paper": "GR l.592's theorem cites the Barandes route of R-FD and assumes (G1)–(G4). R-FD's countermodel (the identity family) violates (G1) and (G2), so it is not a countermodel on this row's object. Under (G1) and (G2), FC1, WF, FCR and FSS may entail XV, because each T_ij(t) is not identically zero; this is not shown here, and FC3e is untested.",
    "models_failing_xv": [],
-   "countermodels": [
-    [
-     "FC1",
-     "FC3e",
-     "WF",
-     "WF-comb",
-     "FS",
-     "FHs",
-     "FCR",
-     "FSS"
-    ],
-    "as R-FD"
-   ],
+   "countermodels": [],
    "untested": [],
    "sharpness": null,
    "layer": "paper",
    "scope": "",
-   "root_restricted": "holds",
+   "root_restricted": null,
    "inherited_from": "R-FD",
    "seed": [],
    "a1": [],
@@ -1695,7 +1710,7 @@
   "book/The-Incompleteness-of-Observation-FULL.md#a82d9a5c56b100a4": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "mirror_of": "book/ch15-quantum-engineering.md#a82d9a5c56b100a4",
    "path": "book/The-Incompleteness-of-Observation-FULL.md",
    "line": 4033
@@ -1703,7 +1718,7 @@
   "book/The-Incompleteness-of-Observation-FULL.md#9c355d232d0b8d38": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "mirror_of": "book/ch15-quantum-engineering.md#9c355d232d0b8d38",
    "path": "book/The-Incompleteness-of-Observation-FULL.md",
    "line": 4041
@@ -1711,7 +1726,7 @@
   "book/The-Incompleteness-of-Observation-FULL.md#c7fe16afeda4d4c5": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "mirror_of": "book/ch15-quantum-engineering.md#c7fe16afeda4d4c5",
    "path": "book/The-Incompleteness-of-Observation-FULL.md",
    "line": 4049
@@ -1743,7 +1758,7 @@
   "book/The-Incompleteness-of-Observation-FULL.md#9bafdcd840a4a7d6": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "mirror_of": "book/ch15-quantum-engineering.md#9bafdcd840a4a7d6",
    "path": "book/The-Incompleteness-of-Observation-FULL.md",
    "line": 4135
@@ -2048,7 +2063,7 @@
   "book/The-Incompleteness-of-Observation-FULL.md#c26aeecb3360291f": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "mirror_of": "book/glossary.md#c26aeecb3360291f",
    "path": "book/The-Incompleteness-of-Observation-FULL.md",
    "line": 6647
@@ -2548,21 +2563,21 @@
   "book/ch15-quantum-engineering.md#a82d9a5c56b100a4": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "path": "book/ch15-quantum-engineering.md",
    "line": 143
   },
   "book/ch15-quantum-engineering.md#9c355d232d0b8d38": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "path": "book/ch15-quantum-engineering.md",
    "line": 151
   },
   "book/ch15-quantum-engineering.md#c7fe16afeda4d4c5": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "path": "book/ch15-quantum-engineering.md",
    "line": 159
   },
@@ -2590,7 +2605,7 @@
   "book/ch15-quantum-engineering.md#9bafdcd840a4a7d6": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "path": "book/ch15-quantum-engineering.md",
    "line": 245
   },
@@ -2688,7 +2703,7 @@
   "book/glossary.md#c26aeecb3360291f": {
    "kind": "N-use",
    "rows": null,
-   "reason": "homonym (N_V of the BEC model)",
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
    "path": "book/glossary.md",
    "line": 143
   },
@@ -2767,7 +2782,8 @@
   "papers/GR.md#d17a4353d86a8d99": {
    "kind": "Mi",
    "rows": [
-    "R-I18op"
+    "R-I18op-nec",
+    "R-I18op-suf"
    ],
    "reason": null,
    "path": "papers/GR.md",
@@ -2776,7 +2792,8 @@
   "papers/GR.md#0445128b42863e15": {
    "kind": "Mi",
    "rows": [
-    "R-I18op"
+    "R-I18op-nec",
+    "R-I18op-suf"
    ],
    "reason": null,
    "path": "papers/GR.md",
@@ -2785,7 +2802,8 @@
   "papers/GR.md#c3a2c4753a552fc8": {
    "kind": "Mi",
    "rows": [
-    "R-I18op"
+    "R-I18op-nec",
+    "R-I18op-suf"
    ],
    "reason": null,
    "path": "papers/GR.md",
@@ -3243,7 +3261,8 @@
   "papers/Main.md#c4869df613326b4c": {
    "kind": "S",
    "rows": [
-    "R-I18op"
+    "R-I18op-nec",
+    "R-I18op-suf"
    ],
    "reason": null,
    "path": "papers/Main.md",
@@ -3516,9 +3535,13 @@
    "line": 726
   },
   "papers/Main.md#76b7014074ef917a": {
-   "kind": "N-use",
-   "rows": null,
-   "reason": "mention without consequence",
+   "kind": "Mi",
+   "rows": [
+    "R-I18st",
+    "R-I13",
+    "R-I5f"
+   ],
+   "reason": null,
    "path": "papers/Main.md",
    "line": 736
   },
@@ -3551,7 +3574,7 @@
   "papers/Main.md#49001c69ae3af86c": {
    "kind": "N-use",
    "rows": null,
-   "reason": "mention without consequence",
+   "reason": "homonym",
    "path": "papers/Main.md",
    "line": 805
   },

@@ -30,7 +30,7 @@ Base: `origin/main` at `3bc7a92607d793196d4be94d2a38f09d34bff0d4`. Script: `comp
 | `papers/Computation.md` | 1 | 0 | 1 | 0 | 0 |
 | `papers/GR.md` | 21 | 11 | 5 | 2 | 3 |
 | `papers/Introduction.md` | 3 | 0 | 1 | 1 | 1 |
-| `papers/Main.md` | 71 | 44 | 11 | 7 | 9 |
+| `papers/Main.md` | 71 | 44 | 12 | 7 | 8 |
 | `papers/Medicine.md` | 1 | 0 | 0 | 0 | 1 |
 | `papers/Methodology.md` | 10 | 0 | 1 | 9 | 0 |
 | `papers/SM.md` | 7 | 0 | 3 | 0 | 4 |
@@ -40,9 +40,9 @@ Base: `origin/main` at `3bc7a92607d793196d4be94d2a38f09d34bff0d4`. Script: `comp
 | `verification/lean-mathlib/OIBridge/BoundaryRank.lean` | 2 | 0 | 0 | 0 | 2 |
 | `verification/lean-mathlib/OIBridge/Finiteness.lean` | 8 | 0 | 0 | 8 | 0 |
 | `verification/lean-mathlib/OIBridge/OIRealization.lean` | 1 | 0 | 0 | 1 | 0 |
-| total | 292 | 56 | 118 | 41 | 77 |
+| total | 292 | 56 | 119 | 41 | 76 |
 
-The 56 S paragraphs are the proof or statement sites of the rows. The 118 Mi paragraphs restate a row with the same scope; none is found stronger than its row (§6.3). The 41 W0 paragraphs restate the Definition, Lemma 1 or ledger item (xv), and are compared below.
+The 56 S paragraphs are the proof or statement sites of the rows. The 119 Mi paragraphs restate a row with the same scope; none is found stronger than its row (§6.3). The 41 W0 paragraphs restate the Definition, Lemma 1 or ledger item (xv), and are compared below.
 
 ## HOM: listed lines resolved to paragraph identifiers
 
@@ -101,18 +101,18 @@ The other W0 passages agree with Main: `book/ch01-observation.md` l.26, 28, 32; 
 | I14 | R-I14 |
 | I15 | R-I3a, R-I3c, R-I15a, R-I15b |
 | I16 | R-I16 |
-| I18 | R-I18st, R-I18pu, R-I18bvn, R-I18ip, R-I18dp, R-I18mc, R-I18op |
+| I18 | R-I18st, R-I18pu, R-I18bvn, R-I18ip, R-I18dp, R-I18mc, R-I18op-nec, R-I18op-suf |
 | I19 | R-FD |
 | I20 | R-I20 |
 | Main l.62: stochastic-inverse lemma; readback lemma; §3.4 equivalence with process and intervention dilations | R-I1a; R-I2a; R-I5f, R-I5r, R-I5pa, R-I9 |
 | Ledger item (xv): "consumed throughout §2–§3" | every row above with a Main §2–§3 locator |
 | A1-FCLASS 01 | W0 (Lemma 1) |
 | A1-FCLASS 02; 03; 04; 07; 08; 09; 10 | R-I5f/R-I5r/R-I5pa; R-I7a/b/c; R-DF; R-I3a; R-I3c; R-I2a; R-I15a |
-| A1-FCLASS 19; 22; 23, 24; 25; 26 | C-GR-count; C-SUB-T23; R-I14; R-BELL; R-I18op |
+| A1-FCLASS 19; 22; 23, 24; 25; 26 | C-GR-count; C-SUB-T23; R-I14; R-BELL; R-I18op-nec, R-I18op-suf |
 | A1-FCLASS 06, 11-18 | record-only: NR-1.md, REC-1.md, P6-RECIPROCITY.md and P7-BOUNDARY-COUNT.md of the A1 audit records (locators in `dep_decide.py`, `RECORD_ONLY`) |
 
 A1-FCLASS rows 05, 20, 21 and 27 have F3 other than R and are outside T3.
 
 ## N-use assignments
 
-There are 77 N-use paragraphs: 46 homonyms, 27 mentions without consequence, and 4 comparisons, each with its reason in `rows.json`. T5 (plan §6) is the reviewer's check of every tenth N-use paragraph in file order. `dep_decide.py` prints the sample and reads the reviewer's verdicts from `T5-review.json` when that file exists.
+There are 76 N-use paragraphs: 37 homonyms, 35 mentions without consequence, and 4 comparisons, each with its reason in `rows.json`. T5 (plan §6) is the reviewer's check of every tenth N-use paragraph in file order. `dep_decide.py` reads the reviewer's verdicts from `T5-review.json`. The first sample found one misassignment: Main l.736 restates R-I18st, R-I13 and R-I5f and is Mi, not N-use. Under the plan's corrective rule, all nine N-use assignments in `papers/Main.md` were re-checked. l.736 was the only misassignment, and l.805's reason was changed to "homonym". The reassignment shifts the sample by one paragraph, and the reviewer confirmed the two new sampled paragraphs (Main l.805, Substratum l.56). Reason labels of five §15.7 and glossary paragraphs, and their FULL mirrors, were corrected from "homonym" to "mention without consequence", with no change of kind.

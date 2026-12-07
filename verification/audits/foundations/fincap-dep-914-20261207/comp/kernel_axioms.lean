@@ -7,6 +7,7 @@ import OIBridge.RecurrenceHorizon
 import OIBridge.RootedClassification
 import OIBridge.RootedClassificationAllTime
 import OIBridge.GeneralCarrier
+import OIBridge.PhysicalCharacterization
 import OIBridge.HiddenMemory
 import OIBridge.C3Necessity
 import OIBridge.BoundaryRank
@@ -17,6 +18,7 @@ import OIBridge.Finiteness
 #print axioms OIBridge.EquivalenceChain.isDiag_Phi
 #print axioms OIBridge.DilationChoice.permMatrix_mem_unitaryGroup
 #print axioms OIBridge.Equivalence.S_imp_D
+#print axioms OIBridge.Equivalence.exists_perm_extending
 #print axioms OIBridge.Equivalence.D_imp_Qfb
 #print axioms OIBridge.Equivalence.Qfb_imp_S
 #print axioms OIBridge.Equivalence.finite_horizon_equivalence
@@ -28,6 +30,7 @@ import OIBridge.Finiteness
 #print axioms OIBridge.RootedClassification.finiteRootedRealizable_iff_pper
 #print axioms OIBridge.GeneralCarrier.exactAll_iff_physical_general
 #print axioms OIBridge.GeneralCarrier.exactAll_of_physical_general
+#print axioms OIBridge.PhysicalCharacterization.physical_of_exactAll
 #print axioms OIBridge.GeneralCarrier.main_result
 #print axioms OIBridge.HiddenMemory.capacity_floor
 #print axioms OIBridge.HiddenMemory.distinguishability_floor
