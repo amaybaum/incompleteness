@@ -417,3 +417,400 @@ theorem control_K_ID {ι T Z : Type*} [Fintype Z] [DecidableEq Z] [Nonempty T] [
   rw [h, div_self (by exact_mod_cast Fintype.card_pos.ne'), Real.log_one]
 
 end RetCost
+
+namespace RetCost
+
+open ReadinessBudget
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+
+/-! ### RC3 (D1): a permutation cage returns the holder to its initial reading -/
+
+section Cage
+
+variable {X C R : Type*}
+
+/-- D1 in abstract form: on the class `P`, the cage coordinate `π` evolves by the permutation `F`
+whatever the rest does, and `P` is invariant. -/
+def PermCage (φ : X → X) (P : Set X) (π : X → C) (F : Equiv.Perm C) : Prop :=
+  ∀ x ∈ P, φ x ∈ P ∧ π (φ x) = F (π x)
+
+theorem permCage_iterate {φ : X → X} {P : Set X} {π : X → C} {F : Equiv.Perm C}
+    (h : PermCage φ P π F) (t : ℕ) (x : X) (hx : x ∈ P) :
+    φ^[t] x ∈ P ∧ π (φ^[t] x) = (F ^ t) (π x) := by
+  induction t with
+  | zero => exact ⟨hx, rfl⟩
+  | succ t ih =>
+    rw [Function.iterate_succ_apply']
+    refine ⟨(h _ ih.1).1, ?_⟩
+    rw [(h _ ih.1).2, ih.2, pow_succ', Equiv.Perm.mul_apply]
+
+/-- **RC3, D1.** A holder inside a finite permutation cage reads at every multiple of the
+cage's period exactly what it read at time `0`. -/
+theorem permCage_return [Finite C] {φ : X → X} {P : Set X} {π : X → C} {F : Equiv.Perm C}
+    (h : PermCage φ P π F) (o : C → R) (k : ℕ) (x : X) (hx : x ∈ P) :
+    o (π (φ^[k * orderOf F] x)) = o (π x) := by
+  rw [(permCage_iterate h _ x hx).2, pow_mul', pow_orderOf_eq_one, one_pow, Equiv.Perm.one_apply]
+
+/-- Hence, with the holder disjoint from the target (its time-`0` reading ignores the target), no
+medium in the cage class keeps the holder injective in the target at a positive multiple of the
+period, and every window containing such a time is infeasible on the class. -/
+theorem permCage_no_record [Finite C] {T Z : Type*} [Nontrivial T] {φ : X → X} {P : Set X}
+    {π : X → C} {F : Equiv.Perm C} (h : PermCage φ P π F) (o : C → R) (e : T × Z → X)
+    (hdisj : ∀ a b z, o (π (e (a, z))) = o (π (e (b, z)))) (k : ℕ) (z : Z)
+    (hz : ∀ a, e (a, z) ∈ P) :
+    ¬ Function.Injective fun a => o (π (φ^[k * orderOf F] (e (a, z)))) := by
+  intro hinj
+  obtain ⟨a, b, hab⟩ := exists_pair_ne T
+  apply hab
+  apply hinj
+  simp only
+  rw [permCage_return h o k _ (hz a), permCage_return h o k _ (hz b), hdisj a b z]
+
+/-- **RC3 countercontrol to H-CAGE's "if" direction.** Under the identity update every region is
+a permutation cage (`F = 1`), and a holder disjoint from the target never records: `α_W = 0` for
+every nonempty window. -/
+theorem identity_cage_no_record {ι T Z : Type*} [Nontrivial T] [Fintype Z] [DecidableEq Z]
+    (o : Z → R) (W : Set ι) (hW : W.Nonempty) :
+    PermCage (id : T × Z → T × Z) Set.univ id 1 ∧
+      alphaW (fun (_ : ι) (p : T × Z) => o p.2) W = 0 := by
+  refine ⟨fun x _ => ⟨trivial, rfl⟩, ?_⟩
+  by_contra h
+  obtain ⟨z, hz⟩ := (alphaW_pos_iff _ W).1 (Nat.pos_of_ne_zero h)
+  obtain ⟨t, ht⟩ := hW
+  obtain ⟨a, b, hab⟩ := exists_pair_ne T
+  exact hab (hz t ht rfl)
+
+end Cage
+
+/-! ### RC3 (D2): additive dynamics on any carrier -/
+
+section AddNoGo
+
+variable {T Z R : Type*} [AddCommGroup T] [AddCommGroup Z] [AddCommGroup R]
+
+theorem iterate_map_add (φ : (T × Z) ≃+ (T × Z)) (t : ℕ) (x y : T × Z) :
+    (⇑φ)^[t] (x + y) = (⇑φ)^[t] x + (⇑φ)^[t] y := by
+  induction t generalizing x y with
+  | zero => rfl
+  | succ t ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
+      Function.iterate_succ_apply', ih, map_add]
+
+theorem iterate_map_zero (φ : (T × Z) ≃+ (T × Z)) (t : ℕ) : (⇑φ)^[t] 0 = 0 := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [Function.iterate_succ_apply', ih, map_zero]
+
+theorem iterate_map_neg (φ : (T × Z) ≃+ (T × Z)) (t : ℕ) (x : T × Z) :
+    (⇑φ)^[t] (-x) = -(⇑φ)^[t] x := by
+  have := iterate_map_add φ t x (-x)
+  rw [add_neg_cancel, iterate_map_zero] at this
+  exact (neg_eq_of_add_eq_zero_right this.symm).symm
+
+/-- The carrier configurations the holder `h` never sees from time `s` on. -/
+def Nstat (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s : ℕ) : AddSubgroup (T × Z) where
+  carrier := {x | ∀ t, s ≤ t → h ((⇑φ)^[t] x) = 0}
+  add_mem' := by
+    intro x y hx hy t ht
+    rw [iterate_map_add, map_add, hx t ht, hy t ht, add_zero]
+  zero_mem' := by
+    intro t _; rw [iterate_map_zero, map_zero]
+  neg_mem' := by
+    intro x hx t ht
+    rw [iterate_map_neg, map_neg, hx t ht, neg_zero]
+
+/-- `K_∞`: the media the holder never sees from time `s` on. -/
+def Kinf (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s : ℕ) : AddSubgroup Z :=
+  (Nstat φ h s).comap (AddMonoidHom.inr T Z)
+
+/-- `K_W` for the window `[s, s + w]`. -/
+def Kwin (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s w : ℕ) : AddSubgroup Z where
+  carrier := {z | ∀ t, s ≤ t → t ≤ s + w → h ((⇑φ)^[t] (0, z)) = 0}
+  add_mem' := by
+    intro x y hx hy t h1 h2
+    rw [show ((0 : T), x + y) = (0, x) + (0, y) by simp, iterate_map_add, map_add, hx t h1 h2,
+      hy t h1 h2, add_zero]
+  zero_mem' := by
+    intro t _ _; rw [show ((0 : T), (0 : Z)) = 0 from rfl, iterate_map_zero, map_zero]
+  neg_mem' := by
+    intro x hx t h1 h2
+    rw [show ((0 : T), -x) = -(0, x) by simp, iterate_map_neg, map_neg, hx t h1 h2, neg_zero]
+
+theorem Kinf_le_Kwin (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s w : ℕ) :
+    Kinf φ h s ≤ Kwin φ h s w := fun z hz t h1 _ => hz t h1
+
+theorem Kwin_anti (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s : ℕ) {w w' : ℕ} (hw : w ≤ w') :
+    Kwin φ h s w' ≤ Kwin φ h s w := fun z hz t h1 h2 => hz t h1 (by omega)
+
+/-- Bounded window index is the same as finite index of `K_∞` (each `K_W` of finite index). -/
+theorem bounded_index_iff (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s : ℕ)
+    (hfin : ∀ w, (Kwin φ h s w).index ≠ 0) :
+    (∃ c, ∀ w, (Kwin φ h s w).index ≤ c) ↔ (Kinf φ h s).index ≠ 0 := by
+  constructor
+  · rintro ⟨c, hc⟩
+    have hbdd : BddAbove (Set.range fun w => (Kwin φ h s w).index) :=
+      ⟨c, by rintro _ ⟨w, rfl⟩; exact hc w⟩
+    obtain ⟨w₀, hw₀'⟩ := Nat.sSup_mem (Set.range_nonempty fun w => (Kwin φ h s w).index) hbdd
+    have hw₀ : (Kwin φ h s w₀).index = sSup (Set.range fun w => (Kwin φ h s w).index) := hw₀'
+    have hmono : ∀ w, w₀ ≤ w → Kwin φ h s w = Kwin φ h s w₀ := by
+      intro w hw
+      have hle := Kwin_anti φ h s hw
+      have hdvd := AddSubgroup.index_dvd_of_le hle
+      have hge : (Kwin φ h s w).index ≤ (Kwin φ h s w₀).index := by
+        rw [hw₀]; exact le_csSup hbdd ⟨w, rfl⟩
+      have heq : (Kwin φ h s w).index = (Kwin φ h s w₀).index :=
+        le_antisymm hge (Nat.le_of_dvd (Nat.pos_of_ne_zero (hfin w)) hdvd)
+      have hrel := AddSubgroup.relIndex_mul_index hle
+      rw [heq] at hrel
+      have h1 : (Kwin φ h s w).relIndex (Kwin φ h s w₀) = 1 := by
+        have hp := Nat.pos_of_ne_zero (hfin w₀)
+        have : (Kwin φ h s w).relIndex (Kwin φ h s w₀) * (Kwin φ h s w₀).index =
+            1 * (Kwin φ h s w₀).index := by rw [hrel, one_mul]
+        exact Nat.eq_of_mul_eq_mul_right hp this
+      exact le_antisymm hle (AddSubgroup.relIndex_eq_one.1 h1)
+    have : Kinf φ h s = Kwin φ h s w₀ := by
+      apply le_antisymm (Kinf_le_Kwin φ h s w₀)
+      intro z hz t ht
+      have := hmono (t - s + w₀) (by omega)
+      rw [← this] at hz
+      exact hz t ht (by omega)
+    rw [this]; exact hfin w₀
+  · intro hK
+    exact ⟨(Kinf φ h s).index, fun w =>
+      Nat.le_of_dvd (Nat.pos_of_ne_zero hK) (AddSubgroup.index_dvd_of_le (Kinf_le_Kwin φ h s w))⟩
+
+theorem Nstat_map_le (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s : ℕ) :
+    Nstat φ h s ≤ (Nstat φ h s).comap φ.toAddMonoidHom := by
+  intro x hx t ht
+  show h ((⇑φ)^[t] (φ x)) = 0
+  rw [← Function.iterate_succ_apply]
+  exact hx (t + 1) (by omega)
+
+/-- With `K_∞` of finite index and a finite target, the unseen configurations form a finite-index
+subgroup that `φ` maps onto itself (a D2 cage). -/
+theorem Nstat_cage [Finite T] (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s : ℕ)
+    (hK : (Kinf φ h s).index ≠ 0) :
+    (Nstat φ h s).index ≠ 0 ∧ (Nstat φ h s).comap φ.toAddMonoidHom = Nstat φ h s := by
+  set N := Nstat φ h s
+  have hle : (⊥ : AddSubgroup T).prod (Kinf φ h s) ≤ N := by
+    rintro ⟨a, z⟩ ⟨ha, hz⟩
+    have ha' : a = 0 := ha
+    subst ha'
+    exact hz
+  have hN : N.index ≠ 0 := by
+    intro h0
+    have hd := AddSubgroup.index_dvd_of_le hle
+    rw [h0, zero_dvd_iff, AddSubgroup.index_prod, AddSubgroup.index_bot] at hd
+    rcases Nat.mul_eq_zero.1 hd with h1 | h1
+    · exact (Nat.card_pos (α := T)).ne' h1
+    · exact hK h1
+  refine ⟨hN, ?_⟩
+  have hl := Nstat_map_le φ h s
+  have hidx : (N.comap φ.toAddMonoidHom).index = N.index :=
+    AddSubgroup.index_comap_of_surjective N φ.surjective
+  have hrel := AddSubgroup.relIndex_mul_index hl
+  rw [hidx] at hrel
+  have h1 : N.relIndex (N.comap φ.toAddMonoidHom) = 1 := by
+    have hp := Nat.pos_of_ne_zero hN
+    exact Nat.eq_of_mul_eq_mul_right hp (by rw [hrel, one_mul])
+  exact le_antisymm (AddSubgroup.relIndex_eq_one.1 h1) hl
+
+/-- **RC3, additive no-go.** For an additive bijection of any carrier `T × Z` (finite or
+infinite), a holder disjoint from a finite nontrivial target (`h (a, 0) = 0`) cannot have both
+`K_∞` of finite index (bounded window index, `bounded_index_iff`) and an injective target block
+`a ↦ h (φ^t (a, 0))` at every `t ≥ s`. -/
+theorem add_no_bounded_eternal [Finite T] [Nontrivial T] (φ : (T × Z) ≃+ (T × Z))
+    (h : T × Z →+ R) (s : ℕ) (hdisj : ∀ a : T, h (a, 0) = 0)
+    (hK : (Kinf φ h s).index ≠ 0)
+    (hA : ∀ t, s ≤ t → Function.Injective fun a : T => h ((⇑φ)^[t] (a, 0))) : False := by
+  classical
+  set N := Nstat φ h s
+  obtain ⟨hN, hinv⟩ := Nstat_cage φ h s hK
+  have : N.FiniteIndex := ⟨hN⟩
+  -- the induced map on the finite quotient
+  set Φ : (T × Z) ⧸ N →+ (T × Z) ⧸ N :=
+    QuotientAddGroup.map N N φ.toAddMonoidHom (Nstat_map_le φ h s)
+  have hΦ : ∀ x, Φ (QuotientAddGroup.mk x) = QuotientAddGroup.mk (φ x) := fun x => rfl
+  have hinj : Function.Injective Φ := by
+    rw [injective_iff_map_eq_zero]
+    intro q hq
+    induction q using QuotientAddGroup.induction_on with
+    | H x =>
+      rw [hΦ, QuotientAddGroup.eq_zero_iff] at hq
+      rw [QuotientAddGroup.eq_zero_iff]
+      have : x ∈ N.comap φ.toAddMonoidHom := hq
+      rwa [hinv] at this
+  have hbij : Function.Bijective Φ := Finite.injective_iff_bijective.1 hinj
+  set σ : Equiv.Perm ((T × Z) ⧸ N) := Equiv.ofBijective Φ hbij
+  set P := orderOf σ
+  have hP : 0 < P := orderOf_pos σ
+  have hσ : ∀ k x, (σ ^ k) (QuotientAddGroup.mk x) = QuotientAddGroup.mk ((⇑φ)^[k] x) := by
+    intro k
+    induction k with
+    | zero => intro x; rfl
+    | succ k ih =>
+      intro x
+      rw [pow_succ', Equiv.Perm.mul_apply, ih, Function.iterate_succ_apply']
+      rfl
+  -- unseen configurations are unseen at time 0 too
+  have hN0 : ∀ x ∈ N, h x = 0 := by
+    intro x hx
+    have hy : ∀ k, ∃ y ∈ N, (⇑φ)^[k] y = x := by
+      intro k
+      induction k with
+      | zero => exact ⟨x, hx, rfl⟩
+      | succ k ih =>
+        obtain ⟨y, hy, hyx⟩ := ih
+        refine ⟨φ.symm y, ?_, ?_⟩
+        · have : φ.symm y ∈ N.comap φ.toAddMonoidHom := by
+            show φ (φ.symm y) ∈ N; simpa using hy
+          rwa [hinv] at this
+        · rw [Function.iterate_succ_apply, φ.apply_symm_apply, hyx]
+    obtain ⟨y, hy, hyx⟩ := hy s
+    rw [← hyx]; exact hy s le_rfl
+  -- at the time (s + 1) * P the holder reads what it read at time 0
+  obtain ⟨a, b, hab⟩ := exists_pair_ne T
+  apply hab
+  apply hA ((s + 1) * P) (by nlinarith)
+  have hret : ∀ c : T, h ((⇑φ)^[(s + 1) * P] (c, 0)) = 0 := by
+    intro c
+    have hq : (σ ^ ((s + 1) * P)) (QuotientAddGroup.mk (c, (0 : Z))) =
+        QuotientAddGroup.mk (c, (0 : Z)) := by
+      rw [mul_comm, pow_mul, pow_orderOf_eq_one, one_pow, Equiv.Perm.one_apply]
+    rw [hσ, QuotientAddGroup.eq] at hq
+    have h2 := hN0 _ hq
+    rw [map_add, map_neg, hdisj c, add_zero, neg_eq_zero] at h2
+    exact h2
+  simp only
+  rw [hret a, hret b]
+
+/-- **RC3, D2 equivalence.** With a finite target, `K_∞` has finite index iff some finite-index
+subgroup that `φ` maps onto itself is unseen by the holder from `s` on. -/
+theorem Kinf_finite_iff_cage [Finite T] (φ : (T × Z) ≃+ (T × Z)) (h : T × Z →+ R) (s : ℕ) :
+    (Kinf φ h s).index ≠ 0 ↔
+      ∃ N : AddSubgroup (T × Z), N.index ≠ 0 ∧ N.comap φ.toAddMonoidHom = N ∧
+        ∀ x ∈ N, ∀ t, s ≤ t → h ((⇑φ)^[t] x) = 0 := by
+  constructor
+  · intro hK
+    obtain ⟨hN, hinv⟩ := Nstat_cage φ h s hK
+    exact ⟨Nstat φ h s, hN, hinv, fun x hx => hx⟩
+  · rintro ⟨N, hN, -, hvan⟩
+    have hle : N.comap (AddMonoidHom.inr T Z) ≤ Kinf φ h s := fun z hz t ht => hvan _ hz t ht
+    have hc : (N.comap (AddMonoidHom.inr T Z)).index ≠ 0 := by
+      rw [AddSubgroup.index_comap]
+      have : N.FiniteIndex := ⟨hN⟩
+      have := AddSubgroup.isFiniteRelIndex_of_finiteIndex (H := N) (K := (AddMonoidHom.inr T Z).range)
+      exact AddSubgroup.relIndex_ne_zero
+    intro h0
+    have := AddSubgroup.index_dvd_of_le hle
+    rw [h0, zero_dvd_iff] at this
+    exact hc this
+
+end AddNoGo
+
+/-! ### RC2 with slack: a largest compatible set need not be affine -/
+
+section Slack
+
+/-- A vector of `(ZMod 2)^3`. -/
+def v3 (a b c : ZMod 2) : Fin 3 → ZMod 2 := fun r => if r = 0 then a else if r = 1 then b else c
+
+/-- A vector of `(ZMod 2)^4`. -/
+def v4 (a b c d : ZMod 2) : Fin 4 → ZMod 2 :=
+  fun i => if i = 0 then a else if i = 1 then b else if i = 2 then c else d
+
+/-- Target block `A t` (a column of `R = (ZMod 2)^3`). -/
+def slA (t : Fin 3) : Fin 3 → ZMod 2 :=
+  if t = 0 then v3 1 1 0 else if t = 1 then v3 1 0 1 else v3 0 1 0
+
+/-- Medium block `B t`: `slB t r` is row `r`. -/
+def slB (t : Fin 3) (r : Fin 3) : Fin 4 → ZMod 2 :=
+  if t = 0 then (if r = 0 then v4 0 0 0 1 else if r = 1 then v4 1 1 1 1 else v4 1 0 1 1)
+  else if t = 1 then (if r = 0 then v4 0 1 1 1 else if r = 1 then v4 1 1 1 1 else v4 1 0 1 1)
+  else (if r = 0 then v4 1 0 0 1 else if r = 1 then v4 0 0 1 1 else v4 1 0 1 1)
+
+/-- The additive holder `A t a + B t z`, with one target bit, four medium bits and three holder
+bits (two bits of slack). -/
+def slG (t : Fin 3) (p : ZMod 2 × (Fin 4 → ZMod 2)) : Fin 3 → ZMod 2 :=
+  fun r => p.1 * slA t r + ∑ i, slB t r i * p.2 i
+
+/-- Five media, pairwise compatible over the three times. -/
+def slS : Finset (Fin 4 → ZMod 2) :=
+  {v4 0 0 0 0, v4 1 0 0 0, v4 0 0 1 0, v4 0 1 1 0, v4 0 0 1 1}
+
+theorem slS_card : slS.card = 5 := by decide
+
+theorem slS_compat_dec : ∀ t : Fin 3, ∀ a b : ZMod 2, ∀ z ∈ slS, ∀ z' ∈ slS,
+    slG t (a, z) = slG t (b, z') → a = b := by decide
+
+theorem slS_compat : Compat slG Set.univ (slS : Set (Fin 4 → ZMod 2)) :=
+  fun t _ a b z hz z' hz' he => slS_compat_dec t a b z hz z' hz' he
+
+/-- The confusable differences `D`; four of them sum to the fifth. -/
+def slD : Finset (Fin 4 → ZMod 2) :=
+  {v4 1 1 0 0, v4 1 0 0 1, v4 1 1 0 1, v4 0 1 1 1, v4 1 1 1 1}
+
+theorem slD_confuse : ∀ z₀ : Fin 4 → ZMod 2, ∀ d ∈ slD, ∃ t : Fin 3,
+    slG t (1, z₀ + d) = slG t (0, z₀) := by decide
+
+theorem slD_sum : v4 1 1 0 0 + v4 1 0 0 1 + (v4 1 1 0 1 + v4 0 1 1 1) = v4 1 1 1 1 := by decide
+
+/-- A compatible coset of a subgroup avoids `D`. -/
+theorem slCoset_avoids (H : AddSubgroup (Fin 4 → ZMod 2)) (z₀ : Fin 4 → ZMod 2)
+    (hc : Compat slG Set.univ {z | z - z₀ ∈ H}) : ∀ d ∈ slD, d ∉ H := by
+  intro d hd hdH
+  obtain ⟨t, ht⟩ := slD_confuse z₀ d hd
+  have := hc t trivial 1 0 (z₀ + d) (by simpa using hdH) z₀ (by simp) ht
+  exact absurd this (by decide)
+
+/-- **RC2, slack.** Every compatible coset of a subgroup (an affine set over `ZMod 2`) has at most
+four elements, while `α_W ≥ 5`: no affine set attains `α_W`. -/
+theorem slack_not_affine :
+    (∀ (H : AddSubgroup (Fin 4 → ZMod 2)) (z₀ : Fin 4 → ZMod 2),
+      Compat slG Set.univ {z | z - z₀ ∈ H} → Nat.card H ≤ 4) ∧
+      5 ≤ alphaW slG Set.univ := by
+  refine ⟨fun H z₀ hc => ?_, slS_card ▸ card_le_alphaW slG Set.univ slS slS_compat⟩
+  have hav := slCoset_avoids H z₀ hc
+  have hdvd : Nat.card H ∣ 16 := by
+    have := AddSubgroup.card_addSubgroup_dvd_card H
+    simpa using this
+  by_contra hlt
+  have hlt' : 4 < Nat.card H := not_le.1 hlt
+  have h8 : 8 ≤ Nat.card H := by
+    have h16 : Nat.card H ≤ 16 := Nat.le_of_dvd (by norm_num) hdvd
+    interval_cases hc : Nat.card H <;> simp_all
+  have hidx := AddSubgroup.card_mul_index H
+  have hG : Nat.card (Fin 4 → ZMod 2) = 16 := by simp
+  rw [hG] at hidx
+  have hpos : 0 < H.index := by
+    rcases Nat.eq_zero_or_pos H.index with h0 | h0
+    · rw [h0] at hidx; omega
+    · exact h0
+  have hle2 : H.index ≤ 2 := by
+    by_contra h3
+    have h3 : 3 ≤ H.index := by omega
+    have : Nat.card H * 3 ≤ 16 := by
+      calc Nat.card H * 3 ≤ Nat.card H * H.index := Nat.mul_le_mul_left _ h3
+        _ = 16 := hidx
+    omega
+  have m1 : v4 1 1 0 0 ∈ slD := by decide
+  have m2 : v4 1 0 0 1 ∈ slD := by decide
+  have m3 : v4 1 1 0 1 ∈ slD := by decide
+  have m4 : v4 0 1 1 1 ∈ slD := by decide
+  have m5 : v4 1 1 1 1 ∈ slD := by decide
+  rcases (show H.index = 1 ∨ H.index = 2 by omega) with h1 | h2
+  · rw [AddSubgroup.index_eq_one] at h1
+    exact hav _ m1 (h1 ▸ AddSubgroup.mem_top _)
+  · have s12 := (AddSubgroup.add_mem_iff_of_index_two h2).2
+      (iff_of_false (hav _ m1) (hav _ m2))
+    have s34 := (AddSubgroup.add_mem_iff_of_index_two h2).2
+      (iff_of_false (hav _ m3) (hav _ m4))
+    have := H.add_mem s12 s34
+    rw [slD_sum] at this
+    exact hav _ m5 this
+
+end Slack
+
+end RetCost
