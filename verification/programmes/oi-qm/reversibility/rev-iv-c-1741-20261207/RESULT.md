@@ -1,16 +1,16 @@
 # REV-IV-C (#1741): result of the completion of REV-IV for posit (iii)
 
-**Standing.** A research record on branch `research/rev-iv-c-1741-20261207`, cut from REV-IV's head `c9db9687c1398a37bf44222075cdf6e8b1502bf3` and not merged. It executes the frozen unit plan `PLAN.md`. Owner decision (#914 comment 7491298943, quoted in the freeze record #1741 comment 7491371557): freeze and execution approved; MX-sel read under option (b) of plan §9 question 2; the decision-script copy limited to the five changes of plan §6; REV-IV's independent result reviewer reused; the reading of MX-sel "must not be used to conceal any genuine loss of scientific content". No manuscript, posit-ledger entry, `OIBridge` file, census registry or `AGENTS.md` text is changed, and no REV-IV or predecessor file is edited. **Work in progress, unverified.** The writer's part is complete; the reviewer's items of plan §6 (`classes-U`, `layer0-a`, `layer0-b`, `layer0-c`, and (W) for each row) are not yet recorded.
+**Standing.** A research record on branch `research/rev-iv-c-1741-20261207`, cut from REV-IV's head `c9db9687c1398a37bf44222075cdf6e8b1502bf3` and not merged. It executes the frozen unit plan `PLAN.md`. Owner decision (#914 comment 7491298943, quoted in the freeze record #1741 comment 7491371557): freeze and execution approved; MX-sel read under option (b) of plan §9 question 2; the decision-script copy limited to the five changes of plan §6; REV-IV's independent result reviewer reused; the reading of MX-sel "must not be used to conceal any genuine loss of scientific content". No manuscript, posit-ledger entry, `OIBridge` file, census registry or `AGENTS.md` text is changed, and no REV-IV or predecessor file is edited. **Work in progress, unverified as a whole:** the record is not on `main`, and the review texts on which its classes rest are not in it (§10). The independent result reviewer (REV-IV's, reused) recorded ACCEPT WITH FIXES on head `4678b93c`; fixes 1–5 were applied in its exact text, and on head `77e653ff` the reviewer recorded `layer0-b` ACCEPT. The reviewer's records are `comp/review_result.tsv` (`classes-U`, `layer0-a`, `layer0-b`, `layer0-c`) and the (W) rows of `comp/controls_u.tsv`.
 
-**STATUS: PARTIAL.** Every control the writer computes is green: REV-IV's K, S, X, T1–T5, P and witnesses as the script re-checks them, this unit's (K), (S), (X), (E+) and (E×). Pending, for the reviewer: (W) for MX-sel, GR-BD and DEP-R24-RIGID (`comp/controls_u.tsv`); `classes-U`; `layer0-a`, `layer0-b`, `layer0-c`. No row is U in the rendered table. The decision script prints:
+**STATUS: COMPLETE.** Every control is green: REV-IV's K, S, X, T1–T5, P and witnesses as the script re-checks them; this unit's (K), (S), (X), (E+), (E×) and the reviewer's (W) for each row. The reviewer accepts a class other than U for each of MX-sel (B, need G), GR-BD (C at FVB, off-menu) and DEP-R24-RIGID (C at IL), and each of `layer0-a`, `layer0-b` and `layer0-c` carries the verdict ACCEPT. The decision script prints the REV-IV §8 outcome line:
 
 ```
-OUTCOME: not rendered; controls pending (see blocking items). No verdict text is generated.
+OUTCOME: RECOMMEND-RETIRE
 ```
 
-with the single pending item "result review of the three REV-IV-C classes (classes-U not accepted in review_result.tsv)". Plan §6 defines PARTIAL over green controls; with the reviewer's (W) still pending, PARTIAL here means that no control has failed and the reviewer's items remain. The classes below are the writer's, rendered into `comp/rows.tsv`; they carry no verdict until the reviewer accepts them.
+This is a recommendation to the owner. It retires no posit: retirement of item (iii), and every manuscript change that would follow from it, is a separate owner decision under §A.50 items 2 and 6. The recommendation rests on a pure removal with the empirical-content accounting of §5(b) in place of an independent prediction (owner clarification, plan §4), with every lost falsifier under the commitment reading disclosed there.
 
-**Goal link (§A.47).** Serves #1741 and §A.29's rule that a substratum posit is kept only where observation forces it or a stated result needs it. The unit decides, for the three U rows of REV-IV, whether each needs bijectivity of the update (G) and, once the reviewer has recorded its items, whether REV-IV's Layer-0 parts pass. It does not decide whether item (iii) is retired.
+**Goal link (§A.47).** Serves #1741 and §A.29's rule that a substratum posit is kept only where observation forces it or a stated result needs it. The unit decides, for the three U rows of REV-IV, whether each needs bijectivity of the update (G), and whether REV-IV's Layer-0 parts pass. It does not decide whether item (iii) is retired.
 
 ## 1. Recipe
 
@@ -41,10 +41,10 @@ a818b73bc9e72bac0150128f95d76c1cd485d59ae82142829dcebde901f94aca  comp/rigid_scr
 8a48828cd5e451288796fbda79986cb5fa61ec0e0d990bc77089172cbd996bf6  comp/rigid_screen.out
 ba8bb102152827335c22039205791dbfb97bf10de28e0df69ab8f14591fe0d17  comp/controls_u.tsv
 80deb26655c619ced0714e9f62301efd40736571d1a349029e538c6ee49f4640  comp/rows.tsv
-bd2e62d2e9392b573e5d8cfa4910870fed1f3d3dd3dfd12a99da347899724566  comp/review_result.tsv
+acd08c41fcf67d878f85868909b7a43c07e1cccd97611b1a1fb36b1a62d9843b  comp/review_result.tsv
 a718cc461282068ec00570a1451a203136689002e36d901bd7ceace977479755  comp/rev4c_decide.py
 beb19691952762caa28524269d15368912258189d05a5f00241eb87dcef1a845  comp/rev4c_decide.diff
-927b96e784b57254defabe12c8c3a04afdedc5e53e60c2809d636fa4562526fb  comp/rev4c_decide.out
+336308b01ade3b0c2a540b5d09d98bff8e52570a6fa18a026057005003b1971e  comp/rev4c_decide.out
 ```
 
 **Base check at execution start.** `papers/Main.md`, `papers/GR.md`, `book/appendix-b-derivations.md`, `OIBridge/ObservableRigidity.lean` and `OIBridge/MeasuredReciprocity.lean` are identical at the text base `3bc7a92607d793196d4be94d2a38f09d34bff0d4` and at `origin/main` `71d084bbc1d8443720f2d7053e5b380eecebf364` (empty `git diff`); the two `OIBridge` modules are unchanged since `4a2c1d9b`. The GR-BD mirror in `book/The-Incompleteness-of-Observation-FULL.md` (near L1921) is identical; that file differs from the text base in one hunk, near L669, a Turing-machine paragraph that is not a site of any of the three rows (§9).
@@ -95,13 +95,13 @@ One file of 738 lines: header 20, MX-sel 149, GR-BD 195, DEP-R24-RIGID 343 (sect
 | MX-sel | (X) `mx_countermodel` | green | script (X) list |
 | MX-sel | (E+) no bijective exception | green | `comp/mx_enum.py` → `comp/controls_u.tsv` |
 | MX-sel | (E×) independent brute force | green | `comp/mx_cross.py` → `comp/controls_u.tsv` |
-| MX-sel | (W) | pending | the reviewer |
+| MX-sel | (W) | green | the reviewer (`comp/controls_u.tsv`) |
 | GR-BD | (S) `fvb_of_injective` | green | script (S) list |
 | GR-BD | (X) `bd_fvb_model`, `bd1_countermodel`, `bd2_countermodel` | green | script (X) list |
-| GR-BD | (W) | pending | the reviewer; kernel evidence: both countermodels prove `¬ FVB` |
+| GR-BD | (W) | green | the reviewer (`comp/controls_u.tsv`); kernel evidence: both countermodels prove `¬ FVB` |
 | DEP-R24-RIGID | (S) `fwdFamily_equiv`, `fwdOrbit_equiv`, `spec_*` | green | script (S) list |
 | DEP-R24-RIGID | (X) `rigid_model`, `rigid_g0_countermodel` | green | script (X) list |
-| DEP-R24-RIGID | (W) | pending | the reviewer; screen evidence `comp/rigid_screen.out` |
+| DEP-R24-RIGID | (W) | green | the reviewer (`comp/controls_u.tsv`); screen evidence `comp/rigid_screen.out` |
 | REV-IV | K, S, X, witnesses, T1–T5, P | green | `comp/rev4c_decide.out`, identical to REV-IV's `comp/rev4_decide.out` on every REV-IV control line |
 
 **(E+), (E×).** `comp/mx_enum.out`, in integer arithmetic over shapes `(2, 2)` (256 maps, 232 non-injective, `|G_rel| = 8`, 3 classes) and `(2, 3)` (46 656 maps, 45 936 non-injective, `|G_rel| = 12`, 60 classes), with the generic and the uniform invariant laws:
@@ -114,7 +114,7 @@ One file of 738 lines: header 20, MX-sel 149, GR-BD 195, DEP-R24-RIGID 343 (sect
 
 **(W) evidence for DEP-R24-RIGID.** `comp/rigid_screen.py` screens sections `Rigid` and `RigidModels` (comments removed) and the statements, at `4a2c1d9b`, of the nine `OIBridge` declarations they name: `C4r`, `IsRowStochastic`, `PIndivisibleWithin`, `c4r_implies_pIndivisible`, `overlap_of_nonPermutation`, `rootMass`, `tv`, `tv_revives_of_nearReturn` and `visibleIndicator`. It finds no equivalence type, no `Equiv.Perm` other than over `V`, no injectivity, surjectivity or bijectivity, and no `.symm` or `⁻¹` applied to a map or its iterates. On a copy with `def fwdBack (T : S ≃ S) : S → S := T.symm` inserted in section `Rigid` it reports two hits: pass.
 
-**Paper control for DEP-R24-RIGID, for the reviewer.** Let `S = ℤ_m × {0, 1}^ℕ` with `m ≥ 2` and `μ` = uniform × Bernoulli(1/2), and let `T(k, ω) = (k + 1 mod m, σω)`, with `σ` the one-sided shift.
+**Paper control for DEP-R24-RIGID, checked by the reviewer.** Let `S = ℤ_m × {0, 1}^ℕ` with `m ≥ 2` and `μ` = uniform × Bernoulli(1/2), and let `T(k, ω) = (k + 1 mod m, σω)`, with `σ` the one-sided shift.
 
 - `T` preserves `μ`. It is not invertible modulo null sets: `T⁻¹` of the Borel sets is the sub-σ-algebra that does not resolve `ω_0`.
 - With readout `X(k, ω) = k`, the cell masses are `1/m`, and `1_{X = a} ∘ T^n = 1_{X = a − n}`. The joint indicator orbit is periodic of period `m`, so its closure is finite and compact.
@@ -139,7 +139,7 @@ This control is a paper derivation and is not kernel-checked.
 **GR-BD: C at FVB, off-menu (precedence (ii)).** Decision rule of plan §3.2, first branch.
 
 - *Off-menu entry.* FVB enters under REV-IV §3: it has its own sufficiency witness (`bd_count_of_fvb`, counting form), and it is strictly weaker than G (`fvb_of_injective`; `bdX` satisfies FVB and is not injective).
-- *Paper step for the reviewer.* The ℓ¹ bound (b) follows from the counting bound by the paper's averaging over the uniform hidden prior, which the reviewer checks unchanged.
+- *Paper step, checked by the reviewer.* The ℓ¹ bound (b) follows from the counting bound by the paper's averaging over the uniform hidden prior, unchanged from GR.
 - *Sharpness, "C at X".* There are kernel countermodels at G0 and at each menu condition tested that does not imply FVB:
   - `bd1` satisfies FI∞ and E1 but not W4;
   - `bd2` satisfies FI∞, E1 and W4.
@@ -155,15 +155,15 @@ This control is a paper derivation and is not kernel-checked.
 
 **Mathematical, physical and empirical support.** All three classes are mathematical results about the stated conditions: kernel-checked except for GR-BD's averaging step and the RIGID paper control. None adds physical justification or empirical support for any condition. FVB and IL enter as mathematical hypotheses of the rows. The owner's reading (b) of MX-sel fixes how the consumer test reads the clause, not the clause's physical content.
 
-## 5. Part L: the Layer-0 assessment, for the reviewer
+## 5. Part L: the Layer-0 assessment
 
-**Candidate.** On the completed table (A 0, A_X 0, B 42, C 28, D 192, O 2, U 0), the class O rows M15 and MT-rung6 force G0. Under REV-IV §8 the branches left open are therefore INCOMPLETE (a Layer-0 part not passed) and RECOMMEND-RETIRE. The candidate assessed is a pure removal of (iii), for which the accounting of (b) replaces the independent-prediction requirement (owner clarification, plan §4). The script renders no outcome until `classes-U` is accepted.
+**Candidate.** On the completed table (A 0, A_X 0, B 42, C 28, D 192, O 2, U 0), the class O rows M15 and MT-rung6 force G0. The candidate assessed is a pure removal of (iii), for which the accounting of (b) replaces the independent-prediction requirement (owner clarification, plan §4). With all three Layer-0 parts accepted, the script renders RECOMMEND-RETIRE (STATUS above).
 
 | Item | Writer's assessment | Reviewer's record |
 |-|-|-|
-| (a) | REV-IV `RESULT.md` §7(a) stands unchanged. No control of the frozen list is one of the three rows. The three classes change no control's row: MX-sel's consumer is ledger item (viii), and GR-BD and DEP-R24-RIGID are not on the list. Every control is preserved with at most its row's need added, and the M14 content change is reported (without W2s the consolidation no-go excludes only targets that are not eventually periodic) | `layer0-a` pending |
-| (b) | The accounting below, with the three rows included | `layer0-b` pending |
-| (c) | (c1)–(c6) below | `layer0-c` pending |
+| (a) | REV-IV `RESULT.md` §7(a) stands unchanged. No control of the frozen list is one of the three rows. The three classes change no control's row: MX-sel's consumer is ledger item (viii), and GR-BD and DEP-R24-RIGID are not on the list. Every control is preserved with at most its row's need added, and the M14 content change is reported (without W2s the consolidation no-go excludes only targets that are not eventually periodic) | `layer0-a` ACCEPT |
+| (b) | The accounting below, with the three rows included | `layer0-b` ACCEPT (after fix 1) |
+| (c) | (c1)–(c6) below | `layer0-c` ACCEPT |
 
 **(b) Empirical content.**
 
@@ -245,7 +245,7 @@ Retirement, weakening, a replacement condition and every manuscript change remai
 
 1. **MX-sel content, for a later manuscript decision.** If (iii) is retired, ledger item (viii)'s non-selection clause holds for bijective updates (and for some non-injective ones), not unconditionally. Should the clause then be stated as conditional on the update's bijectivity (or on (xiii)) wherever it is asserted? This unit edits no manuscript.
 2. **GR-BD.** Should FVB, rather than injectivity of `φ`, become the boundary-only lemma's stated hypothesis in a later correction? This would be a manuscript decision outside this unit.
-3. **Review.** The coordinator arranges REV-IV's result reviewer for `classes-U`, the three (W) records, `layer0-a`, `layer0-b` and `layer0-c`, and the paper items: the GR-BD averaging step, the RIGID paper control, and the reading of `rigid_g0_countermodel`.
+3. **Retirement.** The outcome RECOMMEND-RETIRE is a recommendation. Whether item (iii) is retired, and the manuscript changes that would follow (including questions 1 and 2), are owner decisions under §A.50 items 2 and 6; integration of this record follows plan §5 and is a separate decision.
 
 ## 9. Deviations and interpretations
 
@@ -256,7 +256,8 @@ Retirement, weakening, a replacement condition and every manuscript change remai
 - **Review files read by the script copy.** "The review files from this unit's record" is implemented as `review_result.tsv` from this record, and `review_premise.tsv` and `review_T5.tsv` from this record when present and otherwise from REV-IV's record at `c9db9687`. This unit makes no premise or T5 review of its own.
 - **Path redaction.** The absolute directory of the compiled source is removed from `lean/RevIVC.out`. The watchdog line and the exit status appended by the local wrapper are kept.
 - **Environment controls.** Two `#print axioms` lines for the `ObservableRigidity` environment controls were added to the file. They are counted in the 738 lines.
-- **PARTIAL.** The status PARTIAL is stated with reviewer controls pending (STATUS above).
+- **Review fixes.** The reviewer's fixes 1–5 were applied in its exact text (fix 1: the R3-DS lost falsifier in §5(b)(iv); fix 2: the RIGID sharpness support, §4 and the layer field of `comp/rows.tsv` line 101; fix 3: the review-text row of §10; fix 4: the recipe note of §1; fix 5: the GR-BD menu coverage in §4, recorded text only).
+- **Script runs.** The decision script reads the record's files with `git show` at `HEAD`. An earlier run made before the commit recording `layer0-b` read the previous `comp/review_result.tsv` and printed `OUTCOME: INCOMPLETE (Layer-0 b not passed)`; it is void as a rendering and is not recorded. The recorded output `comp/rev4c_decide.out` is the run at commit `2fbec1153bda74ac66d2540e8b464c424b2d6411`, which carries `layer0-b`.
 
 ## 10. §A.42 item 8 trace
 
