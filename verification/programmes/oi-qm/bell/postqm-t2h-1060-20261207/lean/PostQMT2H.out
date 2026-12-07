@@ -1,0 +1,6 @@
+'PostQMT2H1060.t2h_p1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostQMT2H1060.t2h_stab_imp_ns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostQMT2H1060.t2h_ns_imp_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostQMT2H1060.t2h_inv_imp_ns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostQMT2H1060.t2h_general_ce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostQMT2H1060.t2h_hyp_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
