@@ -1,0 +1,15 @@
+CONTROLS green
+NEED Nat     G     Nat-1 Main §4.5 falsifiability statement: the hidden sector is a deterministic bijection
+NEED Nat     none  Nat-2 physical identification of §3.4's characterization theorem (law level)
+NEED Nat     none  Nat-3 item (iv) applied to nature: max-entropy invariant law on the finite representative
+NEED control none  control S <=> D <=> Q_fb and the characterization theorem (forward realizations)
+NEED control none  control Lemma 3 measure selection, eventual-image representative
+NEED control G     control Lemma 3 literal clause: counting measure on the whole carrier invariant
+NEED control G     control doubly stochastic marginal of §3.2 (uniform prior; W2s = G there by REV-FR FR-3)
+NEED control FIW4  control CP-indivisibility of §3.2 as a channel family, with P-indivisible input
+NEED control FIW4  control recurrence-scale P-indivisibility of §2.3 (return within the horizon)
+NEED control G     control C5: the permutation matrix of the update is unitary
+OBS forces at most: FIW4
+OUTCOME: keep (need(r) = G for Nat-1 Main §4.5 falsifiability statement: the hidden sector is a deterministic bijection)
+GLOB (keep G as a local hypothesis): control Lemma 3 literal clause: counting measure on the whole carrier invariant | control doubly stochastic marginal of §3.2 (uniform prior; W2s = G there by REV-FR FR-3) | control C5: the permutation matrix of the update is unitary
+LAYER-0 TEST: not applicable (it governs non-keep outcomes only)
