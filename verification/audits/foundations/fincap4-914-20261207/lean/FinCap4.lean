@@ -1,5 +1,5 @@
 /- FinCap4.lean -- record-local kernel file of unit FINCAP-4 (#914): the action-labelled comb on
-an arbitrary visible carrier (D1, D2, D-iff, D3, D4, D5, N2f) with the plan's controls. Checked
+an arbitrary visible carrier (D1, D2, D-iff, D3, D4, D5) with the plan's controls. Checked
 with `lake env lean` (v4.33.0), OIBridge, Mathlib and oleans of `FinCapMin.lean`, `FinCap2.lean`
 and `FinCap3.lean` on `LEAN_PATH` (`comp/verdicts.py` builds them). -/
 import FinCap3
@@ -584,6 +584,7 @@ end FinCap4
 #print axioms FinCap4.d4_nec
 #print axioms FinCap4.d4_ins
 #print axioms FinCap4.c3_i
+#print axioms FinCap4.combReal_one
 #print axioms FinCap4.c3_ii
 #print axioms FinCap4.c3_iii
 #print axioms FinCap4.c3_iv
