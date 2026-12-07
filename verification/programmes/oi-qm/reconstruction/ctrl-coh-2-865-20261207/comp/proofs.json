@@ -2,7 +2,7 @@
  "VANISH": [
   {"rule": "R1", "O": ["O1"], "cg": ["occ", "sum"], "classes": ["hres", "1/3", "2/3"],
    "sublabel": "mathematical approximation",
-   "basis": "T-D, RESULT.md section 3: paper induction over kernel lemmas tflip_comm, conj_cmap, conj_smap; witnesses use phi^-1 (recurrence flag)"},
+   "basis": "T-D, RESULT.md section 3: paper induction; kernel lemmas tflip_comm, conj_cmap, conj_smap; (L3), base gates and induction written; exact check k <= 8; witnesses use phi^-1 (recurrence flag)"},
   {"rule": "R2", "O": ["O1"], "cg": ["occ", "sum"], "classes": ["hres", "1/3", "2/3"],
    "sublabel": "mathematical approximation",
    "basis": "T-D, RESULT.md section 3"},

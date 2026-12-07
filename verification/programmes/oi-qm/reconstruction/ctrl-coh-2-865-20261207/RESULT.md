@@ -9,7 +9,12 @@ calculation with an independently established Jordan certificate for the applica
 certificate must establish the same required conclusion without relying on the primary
 computation's classification. Record that this implementation change was made after the primary
 results became known. Approve up to one additional CPU-hour for completing the existing
-controls." The change is recorded in §8.
+controls." The change is recorded in §8. Owner qualifications for this result (`amaybaum`,
+#914 comment 7494485128, 2026-12-07): "VANISH does not establish a continuous transformation
+group. It establishes that the minimum nontrivial displacement tends to zero under the stated
+conditions." "The general induction remains a paper-level derivation supported by Lean lemmas,
+not a fully kernel-certified theorem." Independent non-author result review of head `7bbd2cd3`:
+verdict ACCEPT WITH FIXES; fixes 1–6 applied in this commit.
 
 **Goal link (§A.47).** #914 → #865: decides whether the CTRL-COH approximate obstruction
 (Theorem A) is a property of affine rules only or of native dynamics generally.
@@ -31,10 +36,14 @@ R3 O1: VANISH (mathematical approximation) (both coarse-grainings; H-res and pro
 
 - **R1 (`F = l ∨ r`), R2 (`F = l·r`), R3 (`F = c·(l ∨ r)`), operation class O₁, block sum and
   block occupation, H-res and both product priors: VANISH (mathematical approximation).** Proved
-  by the T-D construction of §3, a paper-level induction over kernel-checked lemmas, checked
-  exactly for `k ≤ 8`: for each rule a word family `w_k` and a ring bound `N(k)` with
+  by the T-D construction of §3, a paper-level induction whose step lemmas (L1) and (L2) are
+  kernel-checked and whose derivative identities (L3), base gates and induction are written
+  derivations, checked exactly for `k ≤ 8`; the general induction is not a kernel-certified
+  theorem: for each rule a word family `w_k` and a ring bound `N(k)` with
   `M_n(w_k) ≠ id` and `d₀(M_n(w_k), id) = w^k` (`2^{-k}` under H-res) on every window with
-  `N ≥ N(k)`. Hence `δ_n → 0`. Theorem A's obstruction does not extend to these non-affine rules
+  `N ≥ N(k)`. Hence `δ_n → 0`: the minimum nontrivial displacement tends to zero under the
+  stated conditions (operation class O₁, the window relation and `d₀` of CTRL-COH §1.2, the
+  stated priors). VANISH does not establish a continuous transformation group. Theorem A's obstruction does not extend to these non-affine rules
   under O₁.
 - The sub-label is *mathematical approximation*, not *physical emergence*: every witness uses
   `φ⁻¹`, which O₁ realizes only as `φ^{ord(φ)−1}` (plan §1 recurrence flag). A forward replacement
@@ -109,11 +118,21 @@ R3: any, distance 0 allowed), by (L1), (L3) and (L2). Larger sets:
 the inner commutator is `T_{p_b, ∏M₁}` by (L2) (`∏M₁` reads neither `p_b` nor `c_s`), and the
 outer one is `Q(t, M)` by (L2) (`∏M₁`, `∏M₂` read neither `c_t` nor `p_b`). With `|M₁| ≥ 2`
 both sets on the right are smaller than `M` when `|M| ≥ 3`; size two is the base above
-(after one renaming step where needed). The split used (`comp/td/build2.py`, `build3.py`) is
-fixed by a deterministic rule; every word uses cells in an interval of length below
-`N(k) = 4k + 12` (R1, R2, `M_k = {−5, −9, …, −1−4k}`) or `N(k) = k + 12` (R3,
-`M_k = {−3, …, −2−k}`), so every distinctness condition holds on every ring with
-`N ≥ N(k)`.
+(after one renaming step where needed). A valid split exists at every level for the named families
+(`M_k = {−5, −9, …, −1−4k}` for R1, R2; `M_k = {−3, …, −2−k}` for R3; `t = 0`). R1, R2: for
+`M = {a_1 < … < a_m}`, `m ≥ 3`, with consecutive gaps 4 and `t − a_m` odd, take `M₂ = {a_m}`,
+`b = a_m − 2`, `s = a_m − 3`, `M₁ = M ∖ {a_m}`; then `Q(t, {b, a_m})` is a size-two base
+(`b ≤ t − 3`) and `Q(s, M₁)` has the same shape (gaps 4, `s − a_{m−1} = 1`), so induction on `|M|`
+applies. R3: for consecutive `M`, `m ≥ 3`, with `a_m ≤ t − 2`, take `M₂ = {a_m}`, `b = s = a_m + 1`,
+`M₁ = M ∖ {a_m}`; `{a_m, b}` is a consecutive pair with `a_m + 2 ≤ t` (base) and `Q(s, M₁)` has the
+same shape (`a_{m−1} = s − 2`). Every target and control of every subword lies in
+`[min M_k, 0]` and every base gate uses cells within a fixed distance of its own target and
+controls, so the cells used lie in an interval of length `(1 + 4k)` (R1, R2) or `(2 + k)` (R3)
+plus a constant independent of `k`; measured for `k ≤ 8` the flip positions span `4k + 4` (R2),
+`4k + 6` (R1) and `k + 6` (R3), and `N(k) = 4k + 12` or `k + 12` leaves the margin the
+distinctness conditions need on every ring with `N ≥ N(k)`. This rule was checked exactly for
+`k ≤ 8` in the independent result review; the committed words (`comp/td/build2.py`,
+`build3.py`) choose the split by a search and are the ones `td_check.py` evaluates.
 
 **Exact check [X].** `comp/td/td_check.py` evaluates every word of the families for `k ≤ 8`
 as an exact algebraic-normal-form map on rings of sizes `N(k)` and `span + 6`, `span + 7`, and
@@ -235,7 +254,7 @@ windows agree: R1, R2 on `N ∈ {4, 6}` have no Alt certificate (`N = 4` imprimi
 witnesses act within one class (`c_0` controlled by `p_{−5}, p_{−9}, …`).
 
 **5.2 Finding 3: R3 under O₁.** Support: finite window evidence [N]. Alt is identified at every
-computed window for O₁ (`N ∈ {3, 4, 6}`); at degree ≤ 1024 (windows (2, 2) and (3, 1)) K3's
+computed window for O₁ with `N ≥ 3` (`N ∈ {3, 4, 6}`; not at `N = 2`); at degree ≤ 1024 (windows (2, 2) and (3, 1)) K3's
 independent Jordan certificate confirms it, and at degree 4096 the value is the primary
 computation's only. The sublattice structure is absent ([X], countercontrol of §5.1). T-C is not
 proved for R3.
@@ -286,7 +305,10 @@ contrapositive: each has `d₀ = w^k < 1/2`.
   transfer VANISH from O₁ to O₀.
 - **Window limits.** For degree 4096: O₀ primitivity not computed; Schreier–Sims orders not
   completed within 60 s for the large groups; δ from BFS is an upper bound (caps 200000 or 12000
-  elements, length 12, 60 s). `φ⁻¹` is a BFS letter (it is a word of O, plan §1).
+  elements, length 12, 60 s). `φ⁻¹` is a BFS letter (it is a word of O, plan §1). These caps depart from plan §3, which set exact enumeration for
+  `|G_n| ≤ 10⁶` and a word search to length 12: the enumeration cap was `2·10⁵`, so R3 (2, 1) O₁
+  (`|G| = 663552`) is reported as an upper bound rather than an exact value, and the BFS caps can
+  end the search before length 12. Window values reach no label.
 - **K3 scope.** The replay covers degree ≤ 1024; degree-4096 values are quoted from the primary
   computation only and support no label.
 - **K3 implementation change, made after the primary results were known.** The first K3 run
@@ -297,7 +319,7 @@ contrapositive: each has `d₀ = w^k < 1/2`.
   primitivity by an independent minimal-block test (Atkinson), and a deterministic word search
   for an element having a power that is a `p`-cycle, `p` prime, `p ≤ n − 3`, the power checked
   directly. The rule for applicability is fixed in the code and reads only the case's
-  generators, never the primary's labels or outputs. By Jordan's theorem a certified case has
+  generators, never the primary's labels or outputs. By Jordan's theorem (C. Jordan 1873; H. Wielandt, *Finite Permutation Groups*, 1964, Thm. 13.9) a certified case has
   `Alt(n) ≤ G`, which is the conclusion the former test `|G| ∈ {n!, n!/2}` established, so the
   Alt flag K3 compares is the same proposition. For a certified case the order is not computed;
   a certified case whose order the primary quotes would count as a K3 mismatch (none occurred).
@@ -322,11 +344,11 @@ From this directory, with Python 3 and SymPy:
 
 ```
 cd comp
-python3 td/td_check.py td_check.json      # T-D exact check (about 30 s)
+python3 td/td_check.py 8 > td_check.json   # T-D exact check (about 30 s)
 python3 sublattice_check.py sublattice_check.json
 python3 cc2.py OUT                         # windows, K1 K2 K5 K7 (about 26 min); OUT/primary.json
 python3 replay.py OUT/primary.json OUT/replay.json 3300   # K3, CPU cap in seconds
-python3 lean_controls.py lean_controls.json          # K4, in the pinned Lean environment
+python3 lean_controls.py ../lean/CtrlCoh2.lean ENVDIR LOCKFILE lean_controls.json   # K4; ENVDIR a Lake project providing the pinned Mathlib
 python3 verdict.py OUT/primary.json OUT/replay.json lean_controls.json td_check.json proofs.json
 ```
 
@@ -341,6 +363,7 @@ the verdict lines of §1. Timing fields in `primary.json` are not expected to re
 | #914 c.7488341164, c.7487438236, c.7483395021, c.7483809737 | authority; definitions' constraints | provenance |
 | #865 (incl. comments 7490814038, 7494282737) | accountable Issue; budget stop and resumption pointer | provenance |
 | #914 c.7494279551 | authority for the K3 implementation change and the added CPU-hour | provenance |
+| #914 c.7494485128 | qualifications of the VANISH verdict | provenance |
 | CTRL-COH record at `4361bbee` (off `main`): §1.2 definitions (window relation, d₀, H-res, δ_n) | the definitions every label uses | support off `main`: a gap, closed by landing CTRL-COH no later than this record |
 | CTRL-COH `comp/` pipeline and `comp/summary.json` at `4361bbee` (off `main`) | R3's identity (provenance control) | support off `main`: a gap, closed by the same landing |
 | CTRL-COH Theorem A (off `main`) | comparison only; T-A′ not executed | provenance |
