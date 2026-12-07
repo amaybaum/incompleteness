@@ -142,8 +142,8 @@ theorem cells_need_positive_floor (V : ℝ) (hV : 0 < V) (N : ℕ) (hN : 0 < N) 
 
 /-! ### The combined statement
 
-Both clauses in one conditional statement, with the imported premise in the hypotheses where a
-reader can see and refuse it. -/
+The boundary-mode and cell-count implications in one conditional statement, with the imported
+premises in the hypotheses. -/
 
 /-- **Boundary-mode and cell-count finiteness, as a conditional.** Its hypotheses are not those
 of [Main] Lemma 1 (§1.2), which derives finiteness of C_V from the finite-capacity clause of the
