@@ -404,6 +404,30 @@ def controls():
     out, per, rej, yc = FG.k_generic(rebit(), SEED, 'rebit', lp_feasible, [('R', 2), ('C', 2)])
     say('K-generic rebit (reported): %s; per-draw R2 %s; rejections %s'
         % ({'%s%d' % k: v for k, v in out.items()}, per[('R', 2)], rej))
+    # --- simplex-embeddability LP (cone-separability) controls ---
+    def lp_ctl(name, rays, effs, d, expected):
+        st, data = NC.embed_lp(rays, effs, d)
+        try:
+            CK._check_lp(st, data, rays, effs, d)
+            ok = True
+        except AssertionError:
+            ok = False
+        g = st == expected and ok
+        say('LP control %s: %s (independent check %s); expected %s -> %s'
+            % (name, st, ok, expected, 'green' if g else 'FAILED'))
+        green['LP ' + name] = g
+    lp_ctl('square (G5 applies)', sq_frag['rays'], sq_frag['effects'], 3, 'simplex-embeddable')
+    hexv = [(1, 0), (1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1)]
+    hex_rays = [[Fr(1), Fr(a), Fr(b)] for a, b in hexv]
+    hex_w = []                # w_k: w_k.v_k = 1/2 and w_k.v_(k+1) = 1/4 (Cramer's rule)
+    for k in range(6):
+        (a1, b1), (a2, b2) = hexv[k], hexv[(k + 1) % 6]
+        det = Fr(a1 * b2 - a2 * b1)
+        hex_w.append(((Fr(1, 2) * b2 - Fr(1, 4) * b1) / det, (a1 * Fr(1, 4) - a2 * Fr(1, 2)) / det))
+    hex_e = [[Fr(1, 2), a, b] for a, b in hex_w] + [[Fr(1), Fr(0), Fr(0)]]
+    assert all(FG.dot(e, r) == ({0: 1, 1: Fr(3, 4), 2: Fr(1, 4), 3: 0, 4: Fr(1, 4), 5: Fr(3, 4)}[(j - k) % 6])
+               for k, e in enumerate(hex_e[:6]) for j, r in enumerate(hex_rays))
+    lp_ctl('hexagon (Mazurek et al. 2016 fragment)', hex_rays, hex_e, 3, 'nonclassical')
     allg = all(green.values())
     kgen_ok = green['K-generic non-generic'] and green['K-generic generic']
     say('K-generic: %s' % ('non-vacuous' if kgen_ok else 'reach-undetermined'))

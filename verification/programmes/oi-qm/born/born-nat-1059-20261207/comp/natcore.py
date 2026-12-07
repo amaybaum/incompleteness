@@ -13,6 +13,7 @@ for 'mixing' the fragment (rays, A, unit, time-0 measurement, effects) for the e
 """
 
 from fractions import Fraction as Fr
+from math import gcd
 import random
 
 from natalg import Basis, rank_q, rank_mod, lp_feasible, label_system, PRIMES
@@ -339,65 +340,147 @@ def classify(inst, cert=False, seed=0):
 
 # ---------------------------------------------------------------- simplex-embeddability LP
 
+def _primitive(v):
+    """A rational vector as the primitive integer vector on the same ray (zero stays zero)."""
+    den = 1
+    for x in v:
+        den = den * Fr(x).denominator // gcd(den, Fr(x).denominator)
+    iv = [int(Fr(x) * den) for x in v]
+    g = 0
+    for x in iv:
+        g = gcd(g, abs(x))
+    return tuple(x // g for x in iv) if g else tuple(iv)
+
+
 def cone_generators(cons, d):
-    """Extreme rays of {x in Q^d : c.x >= 0 for every c in cons} (pointed; double description)."""
-    # start from a full-rank subset of constraints: the cone they define is simplicial
-    sel = []
+    """Extreme rays of {x in Q^d : c.x >= 0 for every c in cons} (pointed), as primitive integer
+    vectors: exact double description in integer arithmetic, with the combinatorial adjacency test
+    (two rays are adjacent iff no third ray is tight on every processed constraint tight at both)."""
+    C, seen = [], set()
     for c in cons:
-        if FG.rank(sel + [c]) > len(sel):
-            sel.append(c)
+        ic = _primitive(c)
+        if any(ic) and ic not in seen:
+            seen.add(ic)
+            C.append(ic)
+    sel = []
+    for i, c in enumerate(C):
+        if FG.rank([list(C[j]) for j in sel] + [list(c)]) > len(sel):
+            sel.append(i)
         if len(sel) == d:
             break
     if len(sel) < d:
         return None
-    Minv = FG.inverse(sel)                    # columns of Minv are the rays of the initial cone
-    R = [[Minv[i][j] for i in range(d)] for j in range(d)]
-    for c in cons:
-        if c in sel:
+    Minv = FG.inverse([list(C[j]) for j in sel])
+    rays, tight = [], []
+    for j in range(d):
+        rays.append(_primitive([Minv[i][j] for i in range(d)]))
+        tight.append(sum(1 << sel[k] for k in range(d) if k != j))
+    done = set(sel)
+    for ci, c in enumerate(C):
+        if ci in done:
             continue
-        vals = [FG.dot(c, r) for r in R]
-        pos = [r for r, v in zip(R, vals) if v > 0]
-        zer = [r for r, v in zip(R, vals) if v == 0]
-        neg = [(r, v) for r, v in zip(R, vals) if v < 0]
-        if not neg:
+        vals = [sum(a * b for a, b in zip(c, r)) for r in rays]
+        bit = 1 << ci
+        if all(v >= 0 for v in vals):
+            tight = [t | bit if v == 0 else t for t, v in zip(tight, vals)]
             continue
-        posv = [(r, v) for r, v in zip(R, vals) if v > 0]
-        new = []
-        for rp, vp in posv:
-            for rn, vn in neg:
-                # adjacency: the processed constraints tight at both have rank d - 2
-                tight = [cc for cc in sel if FG.dot(cc, rp) == 0 and FG.dot(cc, rn) == 0]
-                if FG.rank(tight) < d - 2:
+        P = [i for i, v in enumerate(vals) if v > 0]
+        Z = [i for i, v in enumerate(vals) if v == 0]
+        N = [i for i, v in enumerate(vals) if v < 0]
+        newr, newt = [], []
+        for p in P:
+            for n in N:
+                com = tight[p] & tight[n]
+                if bin(com).count('1') < d - 2:
                     continue
-                w = [vp * a - vn * b for a, b in zip(rn, rp)]
-                g = max(abs(x) for x in w)
-                new.append([x / g for x in w])
-        R = pos + zer + new
-        sel.append(c)
-    # remove duplicates
-    uniq = {}
-    for r in R:
-        k = next(x for x in r if x != 0)
-        key = tuple(x / abs(k) for x in r)
-        uniq[key] = list(key)
-    return list(uniq.values())
+                if any(k != p and k != n and tight[k] & com == com for k in range(len(rays))):
+                    continue
+                vp, vn = vals[p], vals[n]
+                newr.append(_primitive([vp * a - vn * b for a, b in zip(rays[n], rays[p])]))
+                newt.append(com | bit)
+        rays = [rays[i] for i in P] + [rays[i] for i in Z] + newr
+        tight = [tight[i] for i in P] + [tight[i] | bit for i in Z] + newt
+        done.add(ci)
+    return [list(r) for r in sorted(set(rays))]
+
+
+def _lp_float_hint(X, W, d):
+    """Optional floating-point hint (scipy HiGHS) for the column-generation start; never a decision."""
+    try:
+        import numpy as np
+        from scipy.optimize import linprog
+    except Exception:
+        return None
+    Xa = np.array(X, dtype=float)
+    Wa = np.array(W, dtype=float)
+    Xa /= np.abs(Xa).max(axis=1, keepdims=True)
+    Wa /= np.abs(Wa).max(axis=1, keepdims=True)
+    cols = np.einsum('ai,bj->abij', Xa, Wa).reshape(len(X) * len(W), d * d).T
+    b = np.eye(d).reshape(d * d)
+    try:
+        res = linprog(np.zeros(cols.shape[1]), A_eq=cols, b_eq=b, bounds=(0, None), method='highs')
+    except Exception:
+        return None
+    if res.status == 0:
+        return ('feasible', [j for j in np.argsort(-res.x)[:4 * d * d] if res.x[j] > 1e-11])
+    if res.status == 2:
+        try:
+            r2 = linprog(b, A_ub=-cols.T, b_ub=np.zeros(cols.shape[1]), bounds=(-1, 1), method='highs')
+        except Exception:
+            return None
+        if r2.status == 0:
+            s = cols.T @ r2.x
+            return ('infeasible', [j for j in np.argsort(s)[:4 * d * d]])
+    return None
 
 
 def embed_lp(rays, effects, d):
     """Cone-separability of the identity (Schmid et al. 2021; Selby et al. 2024):
     Id = sum_ab s_ab x_a w_b^T with s_ab >= 0, x_a generating {v : e.v >= 0 for every effect e},
-    w_b generating {w : w.rho >= 0 for every ray rho}. Exact LP."""
+    w_b generating {w : w.rho >= 0 for every ray rho}. Decided exactly by column generation over
+    the exact phase-I simplex: a column subset is solved exactly; a feasible subset decides
+    feasibility, and an exact Farkas vector of a subset decides infeasibility once it is checked
+    against every column exactly; otherwise the violated columns are added. A floating-point
+    solution only chooses the starting subset."""
     W = cone_generators([list(r) for r in rays], d)
     Xg = cone_generators([list(e) for e in effects], d)
     if W is None or Xg is None:
         return 'undecided', {'reason': 'cone not full-dimensional'}
-    cols = []
-    for x in Xg:
-        for w in W:
-            cols.append([x[i] * w[j] for i in range(d) for j in range(d)])
-    A = [[c[k] for c in cols] for k in range(d * d)]
+    nW = len(W)
+    ncol = len(Xg) * nW
+
+    def col(j):
+        x, w = Xg[j // nW], W[j % nW]
+        return [x[i] * w[k] for i in range(d) for k in range(d)]
+
     b = [Fr(int(i == j)) for i in range(d) for j in range(d)]
-    st, v = lp_feasible(A, b)
+    hint = _lp_float_hint(Xg, W, d)
+    J = list(hint[1]) if hint else []
+    if len(J) < d * d:
+        extra = [j for j in range(ncol) if j not in set(J)]
+        J += extra[:d * d - len(J)]
+    J = sorted(set(int(j) for j in J))
+    while True:
+        A = [[Fr(c[k]) for c in [col(j) for j in J]] for k in range(d * d)]
+        st, v = lp_feasible(A, b)
+        if st == 'feasible':
+            vec = [Fr(0)] * ncol
+            for j, t in zip(J, v):
+                vec[j] = t
+            break
+        # Farkas vector of the subset: check every column exactly, via Y w then x.(Y w)
+        Y = [[v[i * d + k] for k in range(d)] for i in range(d)]
+        Yw = [[sum(Y[i][k] * w[k] for k in range(d)) for i in range(d)] for w in W]
+        viol = []
+        for a, x in enumerate(Xg):
+            for bb in range(nW):
+                if sum(x[i] * Yw[bb][i] for i in range(d)) < 0:
+                    viol.append(a * nW + bb)
+        if not viol:
+            vec = v
+            break
+        Jset = set(J)
+        J = sorted(Jset | set(viol[:max(d * d, 1)]))
     data = {'X': [[str(t) for t in x] for x in Xg], 'W': [[str(t) for t in w] for w in W],
-            'status': st, 'vec': [str(t) for t in v]}
+            'status': st, 'vec': [str(t) for t in vec]}
     return ('simplex-embeddable' if st == 'feasible' else 'nonclassical'), data

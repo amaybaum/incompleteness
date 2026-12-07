@@ -39,6 +39,8 @@ K-generic non-vacuity, square draws: {'R2': 'non-generic', 'R3': 'non-generic', 
 K-generic non-vacuity, K5-int: routine yes; draws reading yes R2=13 C2=13 of 20 (certificates independently verified: True); per-draw R2 ['yes', 'no', 'undecided', 'yes', 'yes', 'yes', 'no', 'yes', 'undecided', 'undecided', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes']; rejections [133, 1364, 2000, 1350, 1038, 1167, 1823, 744, 2000, 2000, 904, 174, 1136, 22, 105, 42, 1173, 634, 1629, 1491] -> green
 K-generic K5 (reported): {'R2': 'generic', 'C2': 'generic'}; per-draw R2 ['yes', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no']; rejections [77, 870, 332, 304, 262, 69, 109, 195, 82, 489, 172, 139, 713, 640, 315, 215, 68, 443, 50, 255]
 K-generic rebit (reported): {'R2': 'non-generic', 'C2': 'non-generic'}; per-draw R2 ['no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no']; rejections [238, 365, 98, 378, 284, 529, 455, 72, 468, 203, 356, 225, 134, 503, 54, 34, 5, 23, 817, 238]
+LP control square (G5 applies): nonclassical (independent check True); expected simplex-embeddable -> FAILED
+LP control hexagon (Mazurek et al. 2016 fragment): nonclassical (independent check True); expected nonclassical -> green
 K-generic: non-vacuous
-failed controls: none
-controls green: True
+failed controls: ['LP square (G5 applies)']
+controls green: False

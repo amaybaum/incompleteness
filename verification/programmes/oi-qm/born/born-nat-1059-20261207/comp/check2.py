@@ -398,16 +398,21 @@ def _kernel_vector(rows, d):
 def _check_lp(label, cert, rays, effs, d):
     X = [[Fr(t) for t in x] for x in cert['X']]
     W = [[Fr(t) for t in w] for w in cert['W']]
-    assert {tuple(x) for x in X} == _gens_by_enumeration(effs, d), 'effect-dual generators'
-    assert {tuple(w) for w in W} == _gens_by_enumeration(rays, d), 'state-dual generators'
+    # every listed generator lies in its cone (enough for a feasible decomposition)
+    assert all(_dot(e, x) >= 0 for x in X for e in effs) and all(any(x) for x in X), 'effect-dual membership'
+    assert all(_dot(w, r) >= 0 for w in W for r in rays) and all(any(w) for w in W), 'state-dual membership'
     cols = [[x[i] * w[j] for i in range(d) for j in range(d)] for x in X for w in W]
     b = [Fr(int(i == j)) for i in range(d) for j in range(d)]
     v = [Fr(t) for t in cert['vec']]
     if label == 'simplex-embeddable':
         assert all(t >= 0 for t in v) and len(v) == len(cols)
-        assert [sum(t * c[k] for t, c in zip(v, cols)) for k in range(d * d)] == b, 'LP feasible'
+        assert [sum(t * c[k] for t, c in zip(v, cols) if t) for k in range(d * d)] == b, 'LP feasible'
     else:
         assert label == 'nonclassical'
+        # a Farkas vector needs the complete generator lists: re-enumerate them independently
+        norm = lambda v_: tuple(a / abs(next(t for t in v_ if t != 0)) for a in v_)
+        assert {norm(x) for x in X} == _gens_by_enumeration(effs, d), 'effect-dual generators'
+        assert {norm(w) for w in W} == _gens_by_enumeration(rays, d), 'state-dual generators'
         assert all(_dot(v, c) >= 0 for c in cols) and _dot(v, b) < 0, 'LP Farkas'
 
 
