@@ -11,6 +11,7 @@
   (`comp/verdicts.py` builds them).
 -/
 import FinCap2
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 open Finset Real
 
@@ -568,6 +569,100 @@ theorem w_shift : (∀ i, {j | shiftP i j ≠ 0}.Finite) ∧ ¬ FCR shiftP := by
 
 end W
 
+/-! ## 5. E1: a finite visible carrier does not give eventual periodicity -/
+
+section E1
+
+open Classical in
+/-- `sq h`: `h` is a perfect square. -/
+noncomputable def sq (h : ℤ) : Bool := decide (∃ m : ℕ, (m : ℤ) * m = h)
+
+theorem sq_iff (h : ℤ) : sq h = true ↔ ∃ m : ℕ, (m : ℤ) * m = h := by
+  unfold sq; simp only [decide_eq_true_eq]
+
+/-- `φ(x, h) = (x ⊕ b(h), h + 1)` on `Bool × ℤ`, with `b(h) = sq(h+1) ⊕ sq(h)`. -/
+noncomputable def eφ : Equiv.Perm (Bool × ℤ) :=
+  ⟨fun p => (xor p.1 (xor (sq (p.2 + 1)) (sq p.2)), p.2 + 1),
+    fun p => (xor p.1 (xor (sq p.2) (sq (p.2 - 1))), p.2 - 1), fun p => by simp,
+    fun p => by simp⟩
+
+theorem eφ_pow (t : ℕ) (x : Bool) (h : ℤ) :
+    (eφ ^ t) (x, h) = (xor x (xor (sq (h + t)) (sq h)), h + t) := by
+  induction t with
+  | zero => simp
+  | succ t ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, ih]
+    simp only [eφ, Equiv.coe_fn_mk, Nat.cast_succ, ← add_assoc, Prod.mk.injEq, and_true]
+    cases x <;> cases sq h <;> cases sq (h + t) <;> cases sq (h + t + 1) <;> rfl
+
+/-- The rooted system: step `eφ`, hidden prior `δ_0`. -/
+noncomputable def eR : GRoot Bool ℤ := ⟨eφ, {0}, fun _ => 1, fun _ => zero_le_one, by simp⟩
+
+/-- **E1.** On the finite visible carrier `Bool`, the rooted maps of `eR` are not eventually
+periodic: the visible bit started at `false` is `true` at time `t` exactly when `t` is not a
+perfect square, and the gaps between squares grow. -/
+theorem e1 : ¬ ∃ T M : ℕ, 0 < M ∧ ∀ t, T ≤ t → gMap eR (t + M) = gMap eR t := by
+  rintro ⟨T, M, hM, hp⟩
+  have hg : ∀ t : ℕ, gMap eR t false true = if sq t = true then 0 else 1 := fun t => by
+    have : sq 0 = true := (sq_iff 0).2 ⟨0, by simp⟩
+    simp [gMap, eR, eφ_pow, this]
+  let n := T + M
+  have := congrFun (congrFun (hp (n * n) (show T ≤ (T + M) * (T + M) by nlinarith)) false) true
+  have hsq : sq ((n * n : ℕ) : ℤ) = true := (sq_iff _).2 ⟨n, by push_cast; ring⟩
+  rw [hg, hg, hsq, if_pos rfl] at this
+  obtain ⟨m, hm⟩ := (sq_iff ((n * n + M : ℕ) : ℤ)).1
+    (by by_contra h; rw [if_neg h] at this; exact one_ne_zero this)
+  push_cast at hm
+  have h1 : (n : ℤ) + 1 ≤ m := by nlinarith
+  have hn : (M : ℤ) ≤ n := by simp [n]
+  nlinarith [mul_self_le_mul_self (by positivity : (0 : ℤ) ≤ n + 1) h1]
+
+end E1
+
+/-! ## 6. Controls: specializations to the kernel's finite settings (C3), and a countercontrol -/
+
+/-- R1 at `Fintype V`: WF is the kernel's class (S), and R1's classes are its (D) and (Q_fb). -/
+theorem c3_r1 {V : Type} [Fintype V] [DecidableEq V] {K : ℕ} (P : Traj V K → ℝ) :
+    (WF P ↔ Stochastic P) ∧ (GRev P ↔ RevRealizable P) ∧ (GQfb P ↔ QfbRealizable P) := by
+  have h : WF P ↔ Stochastic P := ⟨fun h => ⟨h.1, (tsum_fintype P).symm.trans h.2.1.tsum_eq⟩,
+    fun h => ⟨h.1, h.2 ▸ hasSum_fintype P, Set.toFinite _⟩⟩
+  have e := finite_horizon_equivalence P
+  exact ⟨h, (r1 P).1.symm.trans (h.trans e.1), (r1 P).2.2.trans (h.trans e.2.2.symm)⟩
+
+/-- N2 on finite alphabets is a bound on the kernel's `cmi` (`g0_alph`). -/
+theorem c3_n2 {Ω α β γ : Type*} [Fintype Ω] [DecidableEq Ω] [Fintype α] [DecidableEq α]
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ] (w : Ω → ℝ) (a : Ω → α) (b : Ω → β)
+    (c : Ω → γ) {r : ℝ} (h : r ≤ cmiG w a b c) : r ≤ cmi w a b c := g0_alph w a b c ▸ h
+
+/-- W at a finite carrier: FCR holds, so W gives `n1c_fin`'s conclusion. -/
+theorem c3_w {ι : Type*} [Fintype ι] [DecidableEq ι] {A B : ι → ι → ℝ} (hA : RowStoch A)
+    (hB : RowStoch B) (hAB : RInv A B) : IsPerm A :=
+  w_perm hA hB hAB fun i => ⟨univ, mem_univ i, fun _ _ _ _ => mem_univ _⟩
+
+/-- E1 against N5: `eR` is not periodic, and N5's condition fails for `Bool × ℤ`. -/
+theorem c3_e1 : ¬ GPer (gMap eR) ∧ ¬ (Finite Bool ∧ (Finite ℤ ∨ Subsingleton Bool)) :=
+  ⟨fun ⟨M, hM, h⟩ => e1 ⟨0, M, hM, fun t _ => h t⟩, fun ⟨_, h⟩ => h.elim
+    (fun _ => not_finite ℤ) fun _ => Bool.false_ne_true (Subsingleton.elim _ _)⟩
+
+
+/-- **N2 countercontrol (units).** Two histories of weight `1/2`, a common present, next-step laws
+Bern(0.6) and Bern(0.4) (`δ = 1/5`): `cmiG < p₀ δ^2 / log 2`. The bound in bits fails in nats. -/
+theorem n2_ctr : cmiG (fun s : Bool × Bool => if s.1 = s.2 then (3 / 10 : ℝ) else 1 / 5) Prod.fst
+    (fun _ => ()) Prod.snd < 1 / 2 * (1 / 5) ^ 2 / log 2 := by
+  rw [g0_alph, cmi_eq]
+  simp [entropy, marg, Fintype.sum_prod_type, Finset.sum_filter, negMulLog]; norm_num
+  have e1 : log (3 / 10) = log (6 / 5) - 2 * log 2 := by
+    rw [show (3 / 10 : ℝ) = 6 / 5 / 2 ^ 2 by norm_num,
+      log_div (x := 6 / 5) (by norm_num) (by norm_num), log_pow]; push_cast; ring_nf
+  have e2 : log 5 = 2 * log 2 - log (24 / 25) + log (6 / 5) := by
+    rw [show (5 : ℝ) = 2 ^ 2 / (24 / 25) * (6 / 5) by norm_num,
+      log_mul (x := 2 ^ 2 / (24 / 25)) (by norm_num) (by norm_num),
+      log_div (x := 2 ^ 2) (by norm_num) (by norm_num), log_pow]; push_cast; ring_nf
+  have b1 := log_le_sub_one_of_pos (show (0 : ℝ) < 6 / 5 by norm_num)
+  have b2 := log_le_sub_one_of_pos (show (0 : ℝ) < 24 / 25 by norm_num)
+  rw [e1, e2, one_div, log_inv, lt_div_iff₀ (log_pos one_lt_two)]
+  nlinarith [mul_le_mul_of_nonneg_right b1 (log_pos one_lt_two).le, log_two_lt_d9,
+    mul_le_mul_of_nonneg_right b2 (log_pos one_lt_two).le]
 end FinCap3
 
 #print axioms FinCap3.r1
@@ -588,3 +683,9 @@ end FinCap3
 #print axioms FinCap3.w_id_fcr
 #print axioms FinCap3.w_zshift
 #print axioms FinCap3.w_shift
+#print axioms FinCap3.e1
+#print axioms FinCap3.c3_r1
+#print axioms FinCap3.c3_n2
+#print axioms FinCap3.c3_w
+#print axioms FinCap3.c3_e1
+#print axioms FinCap3.n2_ctr
