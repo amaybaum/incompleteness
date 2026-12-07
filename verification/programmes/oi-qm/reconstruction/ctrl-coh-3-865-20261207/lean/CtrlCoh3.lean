@@ -117,8 +117,6 @@ theorem law_push (v : ι → ℝ) (g : ι → Equiv.Perm X) (B : ι → Finset X
     (x : X) : law v (fun i => h * g i) B x = law v g B (h.symm x) := by
   unfold law keptAt
   congr 1
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rfl
 
 /-- Selection sets after conditioning the prepared state on `A`. -/
 def condSets (g : ι → Equiv.Perm X) (B : ι → Finset X) (A : Finset X) : ι → Finset X :=
