@@ -164,6 +164,7 @@ def main():
     green = all(ctl[k] for k in keys) and ctl["runs_complete"]
 
     # ---- consistency of the declared paper bounds with the finite evidence
+    below = []
     cons = {"affine_rows": 0, "affine_below": 0, "odd_rows": 0, "odd_below": 0,
             "seed_rows": 0, "seed_below": 0}
     for c in cases:
@@ -176,18 +177,27 @@ def main():
                 for R in RS:
                     cons["affine_rows"] += 1
                     cons["affine_below"] += F(r[f"d0_R{R}"]) < Fr(q - 1, q)
+                    if F(r[f"d0_R{R}"]) < Fr(q - 1, q):
+                        below.append((c["id"], r["word"], f"d0_R{R}", r[f"d0_R{R}"], "B5a"))
                     cons["affine_rows"] += 1
                     cons["affine_below"] += F(r["d0_seq"]) < Fr(q - 1, q)
+                    if F(r["d0_seq"]) < Fr(q - 1, q):
+                        below.append((c["id"], r["word"], "d0_seq", r["d0_seq"], "B5a"))
             if c["seed"] == "uniform" and key in PARITY_ODD and r["n"] % 2 == 1:
                 for R in RS:
                     cons["odd_rows"] += 1
                     cons["odd_below"] += F(r[f"d0_R{R}"]) < Fr(q - 1, q)
+                    if F(r[f"d0_R{R}"]) < Fr(q - 1, q):
+                        below.append((c["id"], r["word"], f"d0_R{R}", r[f"d0_R{R}"], "parity"))
             if c["seed"] != "uniform":
                 # seed challenge bound (paper, RESULT.md §6): 1 - (largest site probability)
                 cap = Fr(2, 3)
                 for R in RS:
                     cons["seed_rows"] += 1
                     cons["seed_below"] += F(r[f"d0_R{R}"]) < 1 - cap
+                    if F(r[f"d0_R{R}"]) < 1 - cap:
+                        below.append((c["id"], r["word"], f"d0_R{R}", r[f"d0_R{R}"],
+                                      "seed challenge"))
     consistent = cons["affine_below"] == 0 and cons["odd_below"] == 0 and cons["seed_below"] == 0
 
     # ---- per-case summaries
@@ -221,60 +231,101 @@ def main():
                          "K_T0": c.get("K_T0"), "states": c["states"], "W": c["W"],
                          "r_max": c["r"], "N0": c["N0"], "N1": c["N1"], "seconds": c["seconds"]}
 
-    # ---- labels
+    # ---- labels. Owner decision (#914 comment 7494279551): no label that relies on an
+    # unreviewed paper step (drafts/paper-steps.md) is issued; it is recorded as withheld, with
+    # what the computation alone supports. Kernel-checked steps may support labels.
+    def evidence(rule, q, seeded):
+        """smallest nonzero computed lower bound over the decided cases of (rule, q)"""
+        mins = {}
+        for c in cases:
+            if c["rule"] != rule or c["q"] != q or (c["seed"] != "uniform") != seeded:
+                continue
+            for r in c["rows"]:
+                for R in RS:
+                    d = dR(r, R)
+                    if d is not None and d > 0:
+                        mins[f"d_R{R}"] = min(mins.get(f"d_R{R}", d), d)
+                s = F(r.get("d1_seq")) if r.get("d1_seq") is not None else F(r["d0_seq"])
+                if s is not None and s > 0:
+                    mins["d_seq"] = min(mins.get("d_seq", s), s)
+        ids = sorted(c["id"] for c in cases if c["rule"] == rule and c["q"] == q
+                     and (c["seed"] != "uniform") == seeded)
+        if not ids:
+            return "no decided case"
+        return ("smallest nonzero computed lower bound over the enumerated subclass, "
+                + ", ".join(f"{k} = {v}" for k, v in sorted(mins.items()))
+                + f" (decided cases: {', '.join(ids)}; finite evidence, not a limit)")
+
     lines = ["controls: " + " ".join(f"{k}={'green' if ctl[k] else 'RED'}" for k in keys)
              + f"; runs complete: {ctl['runs_complete']}"]
     lines.append("undecided cases (10-minute per-case limit reached): "
                  + (", ".join(f"{i} ({w})" for i, w in sorted(undecided.items())) or "none"))
     labels = {}
+    withheld = []
     table = []
-    if not green or not consistent:
-        lines.append("verdict: VOID (a control is red, or the finite evidence contradicts a "
-                     "declared bound)")
+    # The declared bounds come from unreviewed paper steps whose labels are withheld (owner
+    # decision, #914 comment 7494279551), so a computed value below one does not void the
+    # verdict; it is reported against the step. A computed value is a lower bound over the
+    # enumerated subclass and does not by itself refute a lower bound on d_{R,T0}.
+    lines.append(f"draft-bound check: {len(below)} computed lower bounds (operationally distinct "
+                 "words) fall below a bound stated in drafts/paper-steps.md"
+                 + "".join(f"; {i} word {w} {k} = {v} ({st})" for i, w, k, v, st in below[:20])
+                 + ("; ..." if len(below) > 20 else ""))
+    if not green:
+        lines.append("verdict: VOID (a control is red)")
     else:
         for rule, qs in (("shift", (2, 3)), ("bpswap", (2, 3)), ("lr", (2,)), ("R1", (2,)),
                          ("R2", (2,))):
             for q in qs:
+                ev = evidence(rule, q, False)
                 for cls in ("P_R (under H-SEL)", "P_R^seq"):
-                    fl = {}
+                    ex0, ap0 = exact_label({}, True), approx_label({}, True)
                     if (rule, q) in AFFINE_ISOLATION:
                         fl = {"x1_refuted": True, "identity_isolated_T0": True}
-                    ex, ap = exact_label(fl, True), approx_label(fl, True)
-                    note = ""
-                    if (rule, q) in PARITY_ODD:
-                        note = ("; odd phi-count words isolated at T0, >= (q-1)/q (paper); "
-                                "even phi-count open")
-                    labels[f"{rule} q={q} {cls}"] = (ex, ap)
-                    basis = (" [refutation of X1: paper derivation (RESULT.md section 4), "
-                             "counting step kernel-checked; finite evidence consistent]"
-                             if fl else "")
-                    lines.append(f"native {rule} q={q}, R in {{1,2,3}} (every R >= 1), {cls}: "
-                                 f"exact {ex}; approximate {ap}{note}{basis}")
-                lab_r = labels[f"{rule} q={q} P_R (under H-SEL)"]
-                lab_s = labels[f"{rule} q={q} P_R^seq"]
-                if lab_r[0] == lab_s[0] == "NATIVE-OBSTRUCTED":
-                    row = "Obstruction in both classes"
-                elif lab_r[0] in ("NATIVE-X1", "NATIVE-CONTINUOUS") and lab_s[0] == "OPEN":
-                    row = "not placed (continuity with H-SEL; without H-SEL open)"
-                else:
-                    row = "not placed (open in both classes)"
-                table.append((f"native realized maps, {rule} q={q}", row))
+                        w = (f"{rule} q={q} {cls}: {exact_label(fl, True)} / "
+                             f"{approx_label(fl, True)} withheld pending independent review "
+                             "of B5a (drafts/paper-steps.md section 4)")
+                        withheld.append(w)
+                        lines.append(f"native {rule} q={q}, {cls}: label withheld pending "
+                                     "independent review of B5a; without it the rule gives "
+                                     f"exact {ex0}; approximate {ap0}")
+                    else:
+                        if (rule, q) in PARITY_ODD:
+                            withheld.append(f"{rule} q={q} {cls}: isolation of odd phi-count "
+                                            "words withheld pending independent review of "
+                                            "B5b parity (drafts/paper-steps.md section 5)")
+                        lines.append(f"native {rule} q={q}, {cls}: exact {ex0}; "
+                                     f"approximate {ap0}")
+                    labels[f"{rule} q={q} {cls}"] = (ex0, ap0)
+                lines.append(f"computation alone, {rule} q={q}: {ev}")
+                table.append((f"native realized maps, {rule} q={q}",
+                              "not placed (OPEN in both classes; labels relying on unreviewed "
+                              "paper steps withheld)"))
         for rule in ("shift", "bpswap", "lr", "R1", "R2"):
-            a, b = ENVELOPE["P_R"][rule], ENVELOPE["P_R^seq"][rule]
-            lines.append(f"envelope (finitary maps; mathematical, not shown native), {rule} "
-                         f"observer: P_R (under H-SEL) {a}; P_R^seq {b}")
-            if a == b == "X1+X2":
-                row = "Continuity with and without H-SEL"
-            elif a == "X1+X2" and b == "open":
-                row = "not placed (continuity with H-SEL; without H-SEL open)"
-            else:
-                row = "not placed"
-            table.append((f"envelope, finitary maps, {rule} observer (not shown native)", row))
-        lines.append("seed challenge (Bernoulli 1/3, 2/3; shift, BP-swap): identity isolation "
-                     "persists with constant 1 - 2/3 = 1/3 (paper); finite evidence consistent")
+            withheld.append(f"envelope, {rule} observer: X1+X2 (P_R), "
+                            f"{ENVELOPE['P_R^seq'][rule]} (P_R^seq) withheld pending "
+                            "independent review of B4 X2, the passage to the infinite carrier "
+                            "and section 3.6 (drafts/paper-steps.md section 3)")
+            table.append((f"envelope, finitary maps, {rule} observer (not shown native)",
+                          "not placed (withheld pending independent review)"))
+        lines.append("envelope (finitary maps; mathematical, not shown native): kernel-checked "
+                     "finite form only (gk_mov_card, gk_distance_le, gk_distinct; P_R under "
+                     "H-SEL): on a finite carrier, d_R(g_k, id) <= q^(R-k) and g_k is "
+                     "operationally distinct; planted g_k computed: "
+                     + ("bound holds for k = 1..%d" % len(pl) if ctl["KB1"] else "see KB1"))
+        withheld.append("seed challenge: isolation with constant 1/3 withheld pending "
+                        "independent review of drafts/paper-steps.md section 6")
+        for rule in ("shift", "bpswap"):
+            for q in (2, 3):
+                lines.append(f"computation alone, seed challenge, {rule} q={q}: "
+                             f"{evidence(rule, q, True)}")
+        for w in withheld:
+            lines.append("withheld: " + w)
+
     summary = {"controls": ctl, "green": green, "consistency": cons, "consistent": consistent,
                "lines": lines, "labels": {k: list(v) for k, v in labels.items()},
-               "table": table, "cases": summ, "undecided": undecided, "KB1_planted": pl,
+               "table": table, "cases": summ, "undecided": undecided, "withheld": withheld,
+               "draft_bound_below": below, "KB1_planted": pl,
                "primary_seconds": prim["seconds"], "replay_seconds": rep["seconds"],
                "lean": {k: lean[k] for k in ("C0", "C1", "C2", "C3", "lines")}}
     with open(sj, "w") as fh:

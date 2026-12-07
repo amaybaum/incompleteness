@@ -5,6 +5,8 @@ Writes OUTDIR/replay.json: per case and word, every d value of the primary (d0_R
 env0_R*, dpt0, d1_R*, d1_seq, dpt1). The file is rewritten after every case. Each case runs under
 the plan's CPU-time limit of 10 minutes (plan §8); a case that reaches it is listed under
 "undecided". Cases the primary recorded as undecided (OUTDIR/primary.json) are not replayed.
+An existing OUTDIR/replay.json is resumed: cases it records as replayed or undecided are kept and
+not run again (owner decision, #914 comment 7494279551).
 
 Differences from the primary, by construction: the carrier is a zero-padded segment of the line
 (not a ring) whose free cells are derived from the light cone of Lambda; readouts are evaluated
@@ -332,11 +334,16 @@ def main():
     with open(f"{out}/primary.json") as fh:
         skip = {c["id"] for c in json.load(fh)["cases"] if c.get("status") == "undecided"}
     obj = {"cases": {}, "undecided": {}, "not_replayed": sorted(skip), "complete": False}
+    if os.path.exists(f"{out}/replay.json"):
+        with open(f"{out}/replay.json") as fh:
+            prev = json.load(fh)
+        obj["cases"], obj["undecided"] = prev["cases"], prev["undecided"]
+        obj["resumed_from"] = sorted(prev["cases"]) + sorted(prev["undecided"])
     signal.signal(signal.SIGPROF, _on_timer)
     for (rule, q, lam, r, N0, N1, seed) in all_cases():
         t = time.time()
         cid = f"{rule}:q={q}:L={''.join(map(str, lam))}:seed={seed}"
-        if cid in skip:
+        if cid in skip or cid in obj["cases"] or cid in obj["undecided"]:
             continue
         signal.setitimer(signal.ITIMER_PROF, CASE_CPU_SECONDS)
         try:
