@@ -286,13 +286,17 @@ outp = os.path.join(HERE, "..", "lean", "RetRing.out")
 ax_ok = {}
 if os.path.exists(outp):
     allowed = {"propext", "Classical.choice", "Quot.sound"}
-    for ln in open(outp).read().splitlines():
+    klines = open(outp).read().splitlines()
+    for ln in klines:
         if ln.startswith("'RetRing.") and "depends on axioms" in ln:
             nm = ln.split("'")[1].split(".", 1)[1]
             axs = set(x.strip() for x in ln.split("[", 1)[1].rstrip("]").split(",")) if "[" in ln else set()
             ax_ok[nm] = axs <= allowed
         elif ln.startswith("'RetRing.") and "does not depend on any axioms" in ln:
             ax_ok[ln.split("'")[1].split(".", 1)[1]] = True
+    if not all(ln.startswith("'RetRing.") and ("depends on axioms" in ln or "does not depend on any axioms" in ln)
+               for ln in klines):
+        ax_ok = {k: False for k in ax_ok}  # a kernel log with any other line is refused
 def K(*names): return all(ax_ok.get(n, False) for n in names)
 emit(f"KERNEL: {sum(ax_ok.values())} theorems with axioms among propext, Classical.choice, Quot.sound; "
      f"other axioms: {sorted(n for n, v in ax_ok.items() if not v)}")
@@ -300,7 +304,8 @@ lab = lambda b: "proved (K)" if b else "open"
 def V(tag, names, stmt, hyps, weak=None):
     ok = K(*names)
     st = stmt if ok else f"strongest proved weakening: {weak}"
-    emit(f"{tag} {lab(ok)}: {st}; hypotheses {hyps}; names {', '.join(names)}.")
+    nm = ", ".join(names) if ok else ", ".join(names) + " (targets; " + ", ".join(n for n in names if not K(n)) + " not proved)"
+    emit(f"{tag} {lab(ok)}: {st}; {'hypotheses' if ok else 'target hypotheses'} {hyps}; names {nm}.")
     return ok
 rl1 = V("RL1", ["line_cost_le", "line_cost_ge", "line_feasible_ge"],
         "for F = a s + b s^-1 + c, holder k, target k + d (d != 0), every window on which every A_t is injective, "
@@ -330,18 +335,19 @@ rr3 = V("RR3", ["sym_cap"],
 rr1 = V("RR1", ["ring_cost_le", "ring_cost_ge"],
         "c*(W) = min(L, |R(W)| - |R(W) and {T*-1, T*}|) log q on every window of the feasible run",
         "even L >= 2, odd prime q",
-        weak="c*(W) <= min(L, |R(W)| - |R(W) and {T*-1, T*}|) log q for every even L >= 2, odd prime q, every window "
-             "of the feasible run (ring_cost_le); equality for L in {4, 6}, q in {3, 5}, every window of the run "
+        weak="c*(W) <= min(L, |R(W)| - |R(W) and {T*-1, T*}|) log q for every even L >= 2, odd q, every window [m, M], "
+             "m >= 1, on which every A_t is injective (ring_cost_le_gen), in particular every window of the feasible run "
+             "for odd prime q (ring_cost_le); equality for L in {4, 6}, q in {3, 5}, every window of the run "
              "(ring_cost_4_3, ring_cost_4_5, ring_cost_6_3, ring_cost_6_5); c*({T*}) = 0 (control_K_HT); "
              "cost (|W| + 1) log q forces |W| + 1 <= L and R(W) disjoint from {T*-1, T*} (of_ring_full); "
-             "the edge identity y_t - y_(t-2) = x1(t) + x1(-t) - x0(t-1) - x0(1-t) (edge_identity); "
+             "the edge identity y_t - y_(t-2) = x1(t) + x1(-t) - x0(t-1) - x0(1-t) for t >= 3 (edge_identity); "
              "the formula equals RET-COST's form (formula_equiv)")
-inst = K("ring_cost_4_3", "ring_cost_4_5", "ring_cost_6_3", "ring_cost_6_5", "ring_cost_le", "control_K_HT",
+inst = K("ring_cost_le_gen", "ring_cost_4_3", "ring_cost_4_5", "ring_cost_6_3", "ring_cost_6_5", "ring_cost_le", "control_K_HT",
          "of_ring_full", "edge_identity", "formula_equiv")
 emit(f"KERNEL WEAKENING RR1 {'proved (K)' if inst else 'open'}")
 emit(f"Line: {'RUN' if rl1 and rl2 and rl3 else 'open'}; kernel for every finite commutative ring and every rule "
      f"a s + b s^-1 + c (RL1), the selected rule (RL2); computed rules over GF(3), GF(5), Z/9.")
 Lmax = max(rr1_sizes.values())
 emit(f"Ring: {'proved' if rr1 and rr2p else 'open'}; kernel for "
-     f"{'every even L, odd prime q' if rr1 else 'the upper bound at every even L, odd prime q; equality at L in {4, 6}, q in {3, 5}'}; "
+     f"{'every even L, odd prime q' if rr1 else 'the upper bound at every even L, odd q; equality at L in {4, 6}, q in {3, 5}'}; "
      f"computed L <= {Lmax}.")
