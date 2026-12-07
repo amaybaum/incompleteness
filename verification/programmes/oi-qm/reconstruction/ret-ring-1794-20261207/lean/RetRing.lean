@@ -1351,4 +1351,367 @@ theorem run_gap_of_composite (q : ℕ) (hq1 : 1 < q) (hodd : q % 2 = 1) (hnp : �
 
 end RingPrime
 
+/-! ### RR1: the ring cost -/
+
+section RingCost
+
+variable {Q : Type} [CommRing Q]
+
+/-- The medium sites of the ring: every site but the target `h`. -/
+abbrev Med (h : ℕ) := {j : ZMod (2 * h) // j ≠ ((h : ℕ) : ZMod (2 * h))}
+
+/-- Target pair `w` at `h`, medium `z` elsewhere. -/
+def embR (h : ℕ) (w : Q × Q) (z : Med h → Q × Q) : ZMod (2 * h) → Q × Q :=
+  fun j => if hj : j = ((h : ℕ) : ZMod (2 * h)) then w else z ⟨j, hj⟩
+
+def embRHom (h : ℕ) : (Q × Q) × (Med h → Q × Q) →+ (ZMod (2 * h) → Q × Q) where
+  toFun wz := embR h wz.1 wz.2
+  map_zero' := by funext j; simp only [embR]; split_ifs <;> rfl
+  map_add' x y := by
+    funext j; simp only [embR, Prod.fst_add, Prod.snd_add, Pi.add_apply]; split_ifs <;> rfl
+
+/-- The holder's reading (both slots of site `0`) after `t` steps of the selected rule. -/
+def readR (h : ℕ) (t : ℕ) : (ZMod (2 * h) → Q × Q) →+ Q × Q where
+  toFun x := (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t] x 0
+  map_zero' := by rw [giter_zero]; rfl
+  map_add' x y := by rw [giter_add]; rfl
+
+/-- The target block on the ring. -/
+def AtR (h : ℕ) (t : ℕ) : Q × Q →+ Q × Q := (readR h t).comp ((embRHom h).comp (AddMonoidHom.inl _ _))
+
+/-- The medium block on the ring. -/
+def BtR (h : ℕ) (t : ℕ) : (Med h → Q × Q) →+ Q × Q :=
+  (readR h t).comp ((embRHom h).comp (AddMonoidHom.inr _ _))
+
+theorem BtR_apply (h t : ℕ) (z : Med h → Q × Q) :
+    BtR h t z = (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t] (embR h 0 z) 0 := rfl
+
+theorem AtR_eq (h t : ℕ) : AtR (Q := Q) h t = RAt h t := by
+  refine AddMonoidHom.ext fun w => ?_
+  show (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t] (embR h w 0) 0 = _
+  congr 2
+
+/-- The current-slot rows of the holder at the times `m − 1, …, M`. -/
+def rhoR (h : ℕ) (m M : ℕ) : (Med h → Q × Q) →+ (Fin (M + 2 - m) → Q) :=
+  AddMonoidHom.pi fun i => (AddMonoidHom.snd Q Q).comp (BtR h (m - 1 + i))
+
+theorem KW_eq_rhoR (h : ℕ) (m M : ℕ) (hm : 1 ≤ m) (hmM : m ≤ M) :
+    KW (BtR (Q := Q) h) (Set.Icc m M) = (rhoR h m M).ker := by
+  ext z
+  rw [mem_KW, AddMonoidHom.mem_ker]
+  constructor
+  · intro hz
+    funext i
+    show ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[m - 1 + i] (embR h 0 z) 0).2 = 0
+    rcases Nat.eq_zero_or_pos (i : ℕ) with hi | hi
+    · have := congrArg Prod.fst (hz m ⟨le_rfl, hmM⟩)
+      rw [BtR_apply, show m = (m - 1) + 1 by omega, giter_prev] at this
+      rw [hi, add_zero]; simpa using this
+    · have := congrArg Prod.snd (hz (m - 1 + i) ⟨by omega, by have := i.2; omega⟩)
+      simpa [BtR_apply] using this
+  · intro hz t ht
+    have hr : ∀ i : Fin (M + 2 - m),
+        ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[m - 1 + i] (embR h 0 z) 0).2 = 0 :=
+      fun i => by have := congrFun hz i; simpa [rhoR, BtR_apply] using this
+    obtain ⟨t', rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, by have := ht.1; omega⟩
+    rw [BtR_apply]
+    refine Prod.ext ?_ ?_
+    · rw [giter_prev]
+      have := hr ⟨t' - (m - 1), by have := ht.1; have := ht.2; omega⟩
+      simpa [show m - 1 + (t' - (m - 1)) = t' by have := ht.1; omega] using this
+    · have := hr ⟨t' + 1 - (m - 1), by have := ht.1; have := ht.2; omega⟩
+      simpa [show m - 1 + (t' + 1 - (m - 1)) = t' + 1 by have := ht.1; omega] using this
+
+/-- The selected rule on `ZMod (2h)` is the substratum's ring update `leap (waveHom 1 (2h) q 1)`. -/
+theorem giter_leap (h q : ℕ) (x : ZMod (2 * h) → ZMod q × ZMod q) (t : ℕ) :
+    ∀ i : Fin 1 → ZMod (2 * h),
+      (OIBridge.SecondOrderCircuit.leap ⇑(ObsFound.waveHom 1 (2 * h) q 1))^[t] (fun i => x (i 0)) i =
+        (gstep (1 : ZMod (2 * h)) (1 : ZMod q) 1 0)^[t] x (i 0) := by
+  have hw : ∀ (c : (Fin 1 → ZMod (2 * h)) → ZMod q) (i : Fin 1 → ZMod (2 * h)),
+      ObsFound.waveHom 1 (2 * h) q 1 c i = c (i + fun _ => 1) + c (i + fun _ => -1) := by
+    intro c i; rw [ObsFound.waveHom_one_eq]; rfl
+  induction t with
+  | zero => intro i; rfl
+  | succ t ih =>
+    intro i
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', OIBridge.SecondOrderCircuit.leap_apply,
+      hw]
+    simp only [OIBridge.SecondOrderCircuit.curOf_apply, ih, gstep]
+    simp only [Pi.add_apply, one_mul, zero_mul, add_zero, ← sub_eq_add_neg]
+
+/-- The half-turn for the selected rule over `ZMod q`, `q` odd: after `qh` steps every site
+holds the antipodal site's initial pair (from `ObsFound.ring_half_turn`). -/
+theorem gstep_half_turn (h q : ℕ) (hh : 0 < h) (hq : Odd q) (x : ZMod (2 * h) → ZMod q × ZMod q)
+    (j : ZMod (2 * h)) :
+    (gstep (1 : ZMod (2 * h)) (1 : ZMod q) 1 0)^[q * h] x j = x (j + ((h : ℕ) : ZMod (2 * h))) := by
+  haveI : NeZero (2 * h) := ⟨by omega⟩
+  have := ObsFound.ring_half_turn (2 * h) q ⟨h, by ring⟩ hq (fun i => x (i 0)) (fun _ => j)
+  have e1 : q * (2 * h) / 2 = q * h := by
+    rw [show q * (2 * h) = 2 * (q * h) by ring]; exact Nat.mul_div_cancel_left _ two_pos
+  rw [e1, show 2 * h / 2 = h by omega, giter_leap] at this
+  exact this
+
+/-- The readings at `T* − 1` and `T*` see no medium. -/
+theorem rhoR_half (h q : ℕ) (hh : 0 < h) (hq : Odd q) (m M : ℕ) (z : Med h → ZMod q × ZMod q)
+    (s : Fin (M + 2 - m)) (hs : m - 1 + s = q * h - 1 ∨ m - 1 + s = q * h) : rhoR h m M z s = 0 := by
+  have hqh : 1 ≤ q * h := Nat.mul_pos (by obtain ⟨r, hr⟩ := hq; omega) hh
+  have ht : (embR h 0 z) (0 + ((h : ℕ) : ZMod (2 * h))) = 0 := by simp [embR]
+  show ((gstep (1 : ZMod (2 * h)) (1 : ZMod q) 1 0)^[m - 1 + s] (embR h 0 z) 0).2 = 0
+  rcases hs with hs | hs
+  · rw [hs, ← giter_prev, show q * h - 1 + 1 = q * h by omega, gstep_half_turn h q hh hq, ht]; rfl
+  · rw [hs, gstep_half_turn h q hh hq, ht]; rfl
+
+theorem card_range_le_of_zero {n : ℕ} {M : Type*} [AddCommGroup M] [Fintype Q] (ρ : M →+ (Fin n → Q))
+    (S : Finset (Fin n)) (hS : ∀ z, ∀ s ∈ S, ρ z s = 0) :
+    Nat.card ρ.range ≤ Fintype.card Q ^ (n - S.card) := by
+  classical
+  have key : ∀ v ∈ ρ.range, ∀ s ∈ S, v s = 0 := by rintro v ⟨z, rfl⟩ s hs; exact hS z s hs
+  let f : ρ.range → ((Sᶜ : Finset (Fin n)) → Q) := fun v s => v.1 s
+  have hf : Function.Injective f := by
+    intro v w hvw; apply Subtype.ext; funext s
+    by_cases hs : s ∈ S
+    · rw [key _ v.2 s hs, key _ w.2 s hs]
+    · exact congrFun hvw ⟨s, Finset.mem_compl.2 hs⟩
+  calc Nat.card ρ.range ≤ Nat.card ((Sᶜ : Finset (Fin n)) → Q) := Nat.card_le_card_of_injective f hf
+    _ = _ := by
+      rw [Nat.card_fun, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_coe,
+        Finset.card_compl, Fintype.card_fin]
+
+theorem neg_h (h : ℕ) : -((h : ℕ) : ZMod (2 * h)) = ((h : ℕ) : ZMod (2 * h)) := by
+  have : ((h : ℕ) : ZMod (2 * h)) + ((h : ℕ) : ZMod (2 * h)) = 0 := by
+    rw [← Nat.cast_add, show h + h = 2 * h by ring, ZMod.natCast_self]
+  exact neg_eq_of_add_eq_zero_right this
+
+/-- The reflection `j ↦ −j`, which fixes the holder `0` and the target `h`. -/
+def negMed (h : ℕ) (j : Med h) : Med h :=
+  ⟨-j.1, fun hj => j.2 (by rw [← neg_neg j.1, hj, neg_h])⟩
+
+theorem negMed_negMed (h : ℕ) (j : Med h) : negMed h (negMed h j) = j := Subtype.ext (neg_neg _)
+
+theorem gstep_neg_site (h : ℕ) (y : ZMod (2 * h) → Q × Q) (j : ZMod (2 * h)) :
+    gstep (1 : ZMod (2 * h)) (1 : Q) 1 0 (fun i => y (-i)) j = gstep (1 : ZMod (2 * h)) (1 : Q) 1 0 y (-j) := by
+  simp only [gstep]
+  rw [show -(j + 1) = -j - 1 by abel, show -(j - 1) = -j + 1 by abel]
+  congr 1; ring
+
+theorem giter_neg_site (h : ℕ) (t : ℕ) : ∀ (x : ZMod (2 * h) → Q × Q) (j : ZMod (2 * h)),
+    (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t] (fun i => x (-i)) j =
+      (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t] x (-j) := by
+  induction t with
+  | zero => intro x j; rfl
+  | succ t ih =>
+    intro x j
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+    have : (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t] (fun i => x (-i)) =
+        fun i => (gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[t] x (-i) := funext (ih x)
+    rw [this, gstep_neg_site]
+
+theorem embR_neg (h : ℕ) (z : Med h → Q × Q) :
+    embR h 0 (fun j => z (negMed h j)) = fun j => embR h 0 z (-j) := by
+  funext j
+  unfold embR
+  by_cases hj : j = ((h : ℕ) : ZMod (2 * h))
+  · have : -j = ((h : ℕ) : ZMod (2 * h)) := by rw [hj, neg_h]
+    rw [dif_pos hj, dif_pos this]
+  · have : -j ≠ ((h : ℕ) : ZMod (2 * h)) := fun h' => hj (by rw [← neg_neg j, h', neg_h])
+    rw [dif_neg hj, dif_neg this]; rfl
+
+theorem rhoR_neg (h m M : ℕ) (z : Med h → Q × Q) :
+    rhoR h m M (fun j => z (negMed h j)) = rhoR h m M z := by
+  funext s
+  show ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[m - 1 + s] (embR h 0 (fun j => z (negMed h j))) 0).2 =
+    ((gstep (1 : ZMod (2 * h)) (1 : Q) 1 0)^[m - 1 + s] (embR h 0 z) 0).2
+  rw [embR_neg, giter_neg_site, neg_zero]
+
+/-- Symmetrization of the medium under the reflection. -/
+def symR (h : ℕ) : (Med h → Q × Q) →+ (Med h → Q × Q) where
+  toFun z := z + fun j => z (negMed h j)
+  map_zero' := by funext j; simp
+  map_add' x y := by funext j; simp only [Pi.add_apply]; abel
+
+theorem symR_inv (h : ℕ) (z : Med h → Q × Q) (j : Med h) : symR h z (negMed h j) = symR h z j := by
+  show z (negMed h j) + z (negMed h (negMed h j)) = z j + z (negMed h j)
+  rw [negMed_negMed, add_comm]
+
+/-- Reflection-invariant media are fixed by their values on the sites `0, …, h − 1`: at most
+`|Q|^{2h} = |Q|^L` of them. -/
+theorem card_range_symR [Fintype Q] (h : ℕ) (hh : 0 < h) :
+    Nat.card (symR (Q := Q) h).range ≤ Fintype.card Q ^ (2 * h) := by
+  haveI : NeZero (2 * h) := ⟨by omega⟩
+  have hval : ∀ k : ℕ, k < 2 * h → ((k : ℕ) : ZMod (2 * h)).val = k := fun k hk => by
+    rw [ZMod.val_natCast, Nat.mod_eq_of_lt hk]
+  have hrep : ∀ i : Fin h, ((i : ℕ) : ZMod (2 * h)) ≠ ((h : ℕ) : ZMod (2 * h)) := by
+    intro i hi
+    have := congrArg ZMod.val hi
+    rw [hval _ (by omega), hval _ (by omega)] at this; omega
+  let f : (symR (Q := Q) h).range → (Fin h → Q × Q) := fun v i => v.1 ⟨(i : ℕ), hrep i⟩
+  have hsmall : ∀ v w : (symR (Q := Q) h).range, f v = f w → ∀ j : Med h, j.1.val < h → v.1 j = w.1 j := by
+    intro v w hvw j hj
+    have := congrFun hvw ⟨j.1.val, hj⟩
+    simp only [f] at this
+    have e : (⟨((j.1.val : ℕ) : ZMod (2 * h)), hrep ⟨j.1.val, hj⟩⟩ : Med h) = j :=
+      Subtype.ext (ZMod.natCast_zmod_val _)
+    rw [e] at this; exact this
+  have hf : Function.Injective f := by
+    intro v w hvw
+    apply Subtype.ext; funext j
+    rcases lt_trichotomy j.1.val h with hj | hj | hj
+    · exact hsmall v w hvw j hj
+    · exfalso; apply j.2
+      rw [← ZMod.natCast_zmod_val j.1, hj]
+    · have hne : j.1 ≠ 0 := by intro h0; rw [h0, ZMod.val_zero] at hj; omega
+      have hv : (negMed h j).1.val < h := by
+        show (-j.1).val < h
+        rw [ZMod.neg_val, if_neg hne]; have := ZMod.val_lt j.1; omega
+      obtain ⟨zv, hzv⟩ := v.2
+      obtain ⟨zw, hzw⟩ := w.2
+      have := hsmall v w hvw (negMed h j) hv
+      rw [← hzv, ← hzw, symR_inv, symR_inv] at this
+      rw [← hzv, ← hzw]; exact this
+  calc Nat.card (symR (Q := Q) h).range ≤ Nat.card (Fin h → Q × Q) := Nat.card_le_card_of_injective f hf
+    _ = _ := by
+      rw [Nat.card_fun, Nat.card_eq_fintype_card, Nat.card_fin, Fintype.card_prod, ← sq, ← pow_mul]
+
+/-- **The reflection cap:** over `ZMod q`, `q` odd, at most `q^L` row vectors. -/
+theorem card_range_rhoR_le_L (h q : ℕ) (hh : 0 < h) (hq : Odd q) [NeZero q] (m M : ℕ) :
+    Nat.card (rhoR (Q := ZMod q) h m M).range ≤ Fintype.card (ZMod q) ^ (2 * h) := by
+  haveI : NeZero (2 * h) := ⟨by omega⟩
+  have h2 : IsUnit (2 : ZMod q) := by
+    have := (ZMod.isUnit_iff_coprime 2 q).2 ((Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2
+      (by obtain ⟨r, hr⟩ := hq; omega))
+    simpa using this
+  obtain ⟨u, hu⟩ := h2
+  have hsym : ∀ z, rhoR (Q := ZMod q) h m M (symR h z) = fun s => 2 * rhoR h m M z s := by
+    intro z; funext s
+    show rhoR h m M (z + fun j => z (negMed h j)) s = _
+    rw [map_add, rhoR_neg]; simp only [Pi.add_apply]; ring
+  let g : (symR (Q := ZMod q) h).range → (rhoR (Q := ZMod q) h m M).range := fun v =>
+    ⟨fun s => ↑u⁻¹ * rhoR h m M v.1 s, by
+      obtain ⟨z, hz⟩ := v.2
+      refine ⟨z, ?_⟩
+      funext s
+      rw [← hz, hsym, ← hu, ← mul_assoc, Units.inv_mul, one_mul]⟩
+  have hg : Function.Surjective g := by
+    rintro ⟨y, z, rfl⟩
+    refine ⟨⟨symR h z, z, rfl⟩, Subtype.ext ?_⟩
+    funext s
+    show ↑u⁻¹ * rhoR h m M (symR h z) s = rhoR h m M z s
+    rw [hsym, ← hu, ← mul_assoc, Units.inv_mul, one_mul]
+  exact (Nat.card_le_card_of_surjective g hg).trans (card_range_symR h hh)
+
+/-- `|R(W) ∩ {T* − 1, T*}|` for `W = [m, M]`, `R(W) = [m − 1, M]`, `T* = qh = qL/2`. -/
+def eW (h q m M : ℕ) : ℕ := ((Finset.Icc (m - 1) M).filter (fun n => n = q * h - 1 ∨ n = q * h)).card
+
+theorem card_S (h q m M : ℕ) (hm : 1 ≤ m) :
+    ((Finset.univ : Finset (Fin (M + 2 - m))).filter
+      (fun s : Fin (M + 2 - m) => m - 1 + (s : ℕ) = q * h - 1 ∨ m - 1 + (s : ℕ) = q * h)).card = eW h q m M := by
+  rw [eW]
+  apply Finset.card_bij (fun (s : Fin (M + 2 - m)) _ => m - 1 + (s : ℕ))
+  · intro s hs
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hs
+    simp only [Finset.mem_filter, Finset.mem_Icc]
+    exact ⟨⟨by omega, by have := s.2; omega⟩, hs⟩
+  · intro a _ b _ hab
+    apply Fin.ext
+    have : m - 1 + (a : ℕ) = m - 1 + (b : ℕ) := hab
+    omega
+  · intro n hn
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hn
+    have e : m - 1 + (n - (m - 1)) = n := by omega
+    refine ⟨⟨n - (m - 1), by omega⟩, ?_, e⟩
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [e]; exact hn.2
+
+/-- **RR1, upper bound (general odd `q`).** On the ring of `L = 2h` sites over `ZMod q`, `q` odd,
+for every window `W = [m, M]` (`m ≥ 1`) on which every `A_t` is injective:
+`c*(W) ≤ min(L, |R(W)| − |R(W) ∩ {T* − 1, T*}|) · log q`. -/
+theorem ring_cost_le_gen (h q : ℕ) [NeZero (2 * h)] [NeZero q] (hh : 0 < h) (hq : Odd q) (m M : ℕ)
+    (hm : 1 ≤ m) (hmM : m ≤ M) (hA : ∀ t ∈ Set.Icc m M, Function.Injective (AtR (Q := ZMod q) h t)) :
+    Real.log (Fintype.card (Med h → ZMod q × ZMod q) /
+        alphaW (linG (AtR (Q := ZMod q) h) (BtR h)) (Set.Icc m M)) ≤
+      (min (2 * h) (M + 2 - m - eW h q m M) : ℕ) * Real.log (Fintype.card (ZMod q)) := by
+  classical
+  rw [cost_eq_log_index rfl _ _ _ hA, KW_eq_rhoR h m M hm hmM, AddSubgroup.index_ker, ← Real.log_pow]
+  have h1 := card_range_rhoR_le_L h q hh hq m M
+  have h2 := card_range_le_of_zero (rhoR (Q := ZMod q) h m M)
+    ((Finset.univ : Finset (Fin (M + 2 - m))).filter
+      (fun s : Fin (M + 2 - m) => m - 1 + (s : ℕ) = q * h - 1 ∨ m - 1 + (s : ℕ) = q * h))
+    (fun z s hs => rhoR_half h q hh hq m M z s (Finset.mem_filter.1 hs).2)
+  rw [card_S h q m M hm] at h2
+  have hb : Nat.card (rhoR (Q := ZMod q) h m M).range ≤
+      Fintype.card (ZMod q) ^ (min (2 * h) (M + 2 - m - eW h q m M)) := by
+    rcases min_cases (2 * h) (M + 2 - m - eW h q m M) with ⟨hmin, _⟩ | ⟨hmin, _⟩ <;> rw [hmin]
+    · exact h1
+    · exact h2
+  have hpos : 0 < Nat.card (rhoR (Q := ZMod q) h m M).range := Nat.card_pos
+  apply Real.log_le_log (by exact_mod_cast hpos)
+  exact_mod_cast hb
+
+/-- Windows inside the run are feasible. -/
+theorem run_feasible (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) (hh : 0 < h) (m M : ℕ)
+    (hm : h + 1 ≤ m) (hM : M ≤ 2 * h * q - h - 1) :
+    ∀ t ∈ Set.Icc m M, Function.Injective (AtR (Q := ZMod q) h t) := by
+  intro t ht
+  have hq3 : 3 ≤ q := by have := (Fact.out : q.Prime).two_le; omega
+  have hN : 2 * h * 3 ≤ 2 * h * q := Nat.mul_le_mul_left _ hq3
+  rw [AtR_eq]
+  apply (run_of_mem q hq2 h hh t _).1
+  rw [Nat.mod_eq_of_lt (by have := ht.1; have := ht.2; omega)]
+  exact ⟨by have := ht.1; omega, by have := ht.2; omega⟩
+
+/-- **RR1, upper bound.** For even `L = 2h ≥ 2`, odd prime `q` and every window `W = [m, M]` inside
+the feasible run `[L/2 + 1, qL − L/2 − 1]`:
+`c*(W) ≤ min(L, |R(W)| − |R(W) ∩ {T* − 1, T*}|) · log q`. -/
+theorem ring_cost_le (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) [NeZero (2 * h)] (hh : 0 < h)
+    (m M : ℕ) (hm : h + 1 ≤ m) (hmM : m ≤ M) (hM : M ≤ 2 * h * q - h - 1) :
+    Real.log (Fintype.card (Med h → ZMod q × ZMod q) /
+        alphaW (linG (AtR (Q := ZMod q) h) (BtR h)) (Set.Icc m M)) ≤
+      (min (2 * h) (M + 2 - m - eW h q m M) : ℕ) * Real.log (Fintype.card (ZMod q)) :=
+  ring_cost_le_gen h q hh ((Fact.out : q.Prime).odd_of_ne_two hq2) m M (by omega) hmM
+    (run_feasible q hq2 h hh m M hm hM)
+
+/-- **Control K-HT.** At `W = {T*}` the cost is `0`: the medium is unseen at the half-turn
+(`RetCost.ring_half_turn_free`, recovered on the selected rule). -/
+theorem control_K_HT (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) [NeZero (2 * h)] (hh : 0 < h) :
+    Real.log (Fintype.card (Med h → ZMod q × ZMod q) /
+        alphaW (linG (AtR (Q := ZMod q) h) (BtR h)) (Set.Icc (q * h) (q * h))) = 0 := by
+  have hq3 : 3 ≤ q := by have := (Fact.out : q.Prime).two_le; omega
+  have hle := ring_cost_le q hq2 h hh (q * h) (q * h) (by nlinarith) le_rfl
+    (by have : 2 * h * q = 2 * (q * h) := by ring
+        have : 3 * h ≤ q * h := Nat.mul_le_mul_right h hq3
+        omega)
+  have he : eW h q (q * h) (q * h) = 2 := by
+    have hqh : 1 ≤ q * h := by nlinarith
+    rw [eW, show Finset.Icc (q * h - 1) (q * h) = {q * h - 1, q * h} by
+      ext n; simp only [Finset.mem_Icc, Finset.mem_insert, Finset.mem_singleton]; omega]
+    rw [Finset.filter_true_of_mem (by intro n hn; simpa using hn)]
+    exact Finset.card_pair (by omega)
+  rw [he, show q * h + 2 - q * h - 2 = 0 by omega, min_eq_right (Nat.zero_le _), Nat.cast_zero,
+    zero_mul] at hle
+  refine le_antisymm hle ?_
+  rw [cost_eq_log_index rfl _ _ _ (run_feasible q hq2 h hh _ _ (by nlinarith) (by
+    have : 2 * h * q = 2 * (q * h) := by ring
+    have : 3 * h ≤ q * h := Nat.mul_le_mul_right h hq3
+    omega))]
+  exact Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 AddSubgroup.index_ne_zero_of_finite)
+
+/-- **RR1 corollary (⇐ direction of `ring_full`):** a window at full cost `(|W| + 1) log q` has
+`|W| + 1 ≤ L` and `R(W)` disjoint from `{T* − 1, T*}`. -/
+theorem of_ring_full (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (h : ℕ) [NeZero (2 * h)] (hh : 0 < h)
+    (m M : ℕ) (hm : h + 1 ≤ m) (hmM : m ≤ M) (hM : M ≤ 2 * h * q - h - 1)
+    (hfull : Real.log (Fintype.card (Med h → ZMod q × ZMod q) /
+        alphaW (linG (AtR (Q := ZMod q) h) (BtR h)) (Set.Icc m M)) =
+      (M + 2 - m : ℕ) * Real.log (Fintype.card (ZMod q))) :
+    M + 2 - m ≤ 2 * h ∧ eW h q m M = 0 := by
+  have hle := ring_cost_le q hq2 h hh m M hm hmM hM
+  rw [hfull] at hle
+  have hlog : 0 < Real.log (Fintype.card (ZMod q)) := by
+    rw [ZMod.card]; exact Real.log_pos (by exact_mod_cast (Fact.out : q.Prime).one_lt)
+  have := le_of_mul_le_mul_right hle hlog
+  have hn : M + 2 - m ≤ min (2 * h) (M + 2 - m - eW h q m M) := by exact_mod_cast this
+  rw [le_min_iff] at hn
+  exact ⟨hn.1, by omega⟩
+
+end RingCost
+
 end RetRing
