@@ -13,9 +13,10 @@ The record's own files are read from the commit `--rev` (default HEAD), so a spa
 suffices. Inputs from the reviews, read when present at that commit:
     comp/review_premise.tsv   premise<TAB>VALIDATED|VALIDATED-NARROWER|NOT-VALIDATED<TAB>scope
                               (a witness `premise:<id>` holds iff the verdict is VALIDATED or VALIDATED-NARROWER)
-    comp/review_T5.tsv        offset<TAB>k          the reviewer's sample: every tenth N assignment from position k
+    comp/review_T5.tsv        offset<TAB>k<TAB>commit   the reviewer's sample: every tenth N assignment from position k in the trace at commit (default: the commit checked)
                               recheck<TAB>file      a file sent to re-check by a misassignment
                               paragraph<TAB>OK|MISASSIGNED
+                              a MISASSIGNED paragraph that is no longer N at the commit checked counts as corrected; its file goes to re-check
     comp/review_result.tsv    item<TAB>ACCEPT|REJECT   (items: P, classes, layer0-a, layer0-b, layer0-c, weaken-P2,
                               implies:<X>=><Y> for an implication between menu conditions the reviewer accepts)
 
@@ -111,7 +112,8 @@ def closure(edges):
 
 def implies(x, y, imp):
     """x implies y (conjunctions of atoms): every atom of y is implied by some atom of x."""
-    return all(any(a == b or (a, b) in imp for a in x) for b in y)
+    key = ' + '.join(sorted(x))
+    return all(any(a == b or (a, b) in imp for a in x) or (key, b) in imp for b in y)
 
 
 def decide(rows, failed, pending, revres, edges):
@@ -150,7 +152,7 @@ def decide(rows, failed, pending, revres, edges):
     return f'OUTCOME: INCOMPLETE (X = {name(x)} is not shown implied by G and no qualifying P2 candidate)'
 
 
-def t5_status(t5, nlist, mirror):
+def t5_status(t5, nlist, mirror, sample_nlist=None):
     """T5 from review_T5.tsv. nlist: N paragraphs in file order. mirror: paragraph -> chapter mirror.
     Returns (state, lines) with state 'green', 'failed' or 'pending'."""
     if t5 is None:
@@ -161,22 +163,28 @@ def t5_status(t5, nlist, mirror):
             continue
         f = l.split('\t')
         if f[0] == 'offset':
-            offset = int(f[1])
+            offset = int(f[1])  # optional third field: the commit the sample was drawn at (read in main)
         elif f[0] == 'recheck':
             files.add(f[1])
         elif f[1] == 'OK':
             ok.add(f[0])
         else:
             bad.append(f[0])
+    nset = set(nlist)
+    open_bad = [p for p in bad if p in nset]          # misassigned and still N at this commit
+    fixed = set(bad) - set(open_bad)                  # misassigned and since reassigned
+    files |= {p.split('#')[0] for p in bad}           # plan section 7: the file goes to re-check
     if FULL in files:
         files |= {mirror[p].split('#')[0] for p in nlist if p.startswith(FULL + '#') and p in mirror}
-    covered = lambda p: p in ok or mirror.get(p) in ok
+    covered = lambda p: p in ok or mirror.get(p) in ok or p in fixed
     lines = []
-    if bad:
-        return 'failed', [f'T5: FAILED; misassigned {bad}']
+    if open_bad:
+        return 'failed', [f'T5: FAILED; misassigned and not corrected {open_bad}']
     if offset is None:
         return 'pending', ['T5: pending (no sample offset recorded by the reviewer)']
-    sample = nlist[offset::10]
+    sample = [p for p in (sample_nlist or nlist)[offset::10] if p in nset]
+    if fixed:
+        lines.append(f'T5: {len(fixed)} misassignments recorded and corrected: {sorted(fixed)}')
     miss_s = [p for p in sample if not covered(p)]
     miss_f = [p for p in nlist if p.split('#')[0] in files and not covered(p)]
     lines.append(f'T5 sample: offset {offset}, {len(sample)} of {len(nlist)}; {len(sample) - len(miss_s)} checked')
@@ -185,6 +193,20 @@ def t5_status(t5, nlist, mirror):
     if miss_s or miss_f:
         return 'pending', lines + [f'T5: pending ({len(miss_s)} sample and {len(miss_f)} re-check paragraphs unchecked)']
     return 'green', lines + ['T5: green']
+
+
+def p_status(revres):
+    """Control (P) from review_result.tsv: ACCEPT green, REJECT failed (a plan section 10 stop), else pending."""
+    return {'ACCEPT': 'green', 'REJECT': 'failed'}.get(revres.get('P'), 'pending')
+
+
+def nlist_at(rev):
+    """The effective N assignments in file order in the record at commit `rev`."""
+    hits = git_show(rev, REC + '/comp/trace_hits.out') or ''
+    asg = git_show(rev, REC + '/comp/trace_assign.tsv') or ''
+    para = re.findall(r'^PARA (\S+)\t', hits, re.M)
+    amap = {l.split('\t')[0]: l.split('\t') for l in asg.split('\n') if l and not l.startswith('#')}
+    return [p for p in para if p in amap and amap[p][2].startswith('N-')]
 
 
 def main():
@@ -394,7 +416,13 @@ def main():
         fails.append('T3')
     nlist = [p for p in para if amap[p][2].startswith('N-')]
     mirror = {p: f[3] for p, f in amap.items() if len(f) > 3 and f[3] != '-'}
-    st5, l5 = t5_status(rec('comp/review_T5.tsv'), nlist, mirror)
+    t5txt = rec('comp/review_T5.tsv')
+    sbase = None
+    for l in (t5txt or '').split('\n'):
+        f = l.split('\t')
+        if f[0] == 'offset' and len(f) > 2 and f[2]:
+            sbase = f[2]
+    st5, l5 = t5_status(t5txt, nlist, mirror, nlist_at(sbase) if sbase else None)
     for l in l5:
         say(l)
     if st5 == 'failed':
@@ -412,8 +440,12 @@ def main():
         if k.startswith('implies:') and v == 'ACCEPT':
             x, y = k[len('implies:'):].split('=>')
             edges.append((x.strip(), y.strip()))
-    if revres.get('P') == 'ACCEPT':
+    sp = p_status(revres)
+    if sp == 'green':
         say('P: green')
+    elif sp == 'failed':
+        fails.append('P: a predecessor verdict or Main statement is contradicted (plan section 10 stop)')
+        say('P: FAILED')
     else:
         pending.append('P: no predecessor verdict or Main statement contradicted (writer found none; reviewer confirmation absent)')
         say('P: pending (writer found no contradiction; reviewer input absent)')

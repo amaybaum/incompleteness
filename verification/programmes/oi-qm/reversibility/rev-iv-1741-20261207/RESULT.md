@@ -1,6 +1,6 @@
 # REV-IV (#1741): result of the reassessment of posit (iii), corrected after review
 
-**Standing.** A research record on branch `research/rev-iv-1741-20261207`, cut from REV-III's head `fe4e53e90633245e411da68fa297e9e3676cbf92` and not merged. It executes the frozen unit plan `PLAN.md` (freeze record #1741 comment 7484850186; execution authorized at #914 comment 7484828933). No manuscript, posit-ledger entry, `OIBridge` file, census registry or `AGENTS.md` text is changed. **Work in progress, unverified.** The premise review and the result review of plan §12 have been made. The result review found that T5 failed at its first sample (§12) and asked for corrections, which this revision applies together with the premise verdicts and the owner's rulings of #914 comment 7487438236. Under plan §8 no outcome is rendered until every control is green; T5 now waits for the result reviewer's fresh sample and file-wide re-check, and the corrected classes wait for the result review. `comp/rev4_decide.out` renders no outcome, and §6 below states what blocks it.
+**Standing.** A research record on branch `research/rev-iv-1741-20261207`, cut from REV-III's head `fe4e53e90633245e411da68fa297e9e3676cbf92` and not merged. It executes the frozen unit plan `PLAN.md` (freeze record #1741 comment 7484850186; execution authorized at #914 comment 7484828933). No manuscript, posit-ledger entry, `OIBridge` file, census registry or `AGENTS.md` text is changed. **Work in progress, unverified.** The premise review and the result review of plan §12 have been made. T5 failed at its first sample and again at the result reviewer's second sample (§12). This revision applies the corrections of both reviews, the premise verdicts and the owner's rulings of #914 comment 7487438236. Under plan §8 no outcome is rendered until every control is green; T5 waits for the result reviewer's check of the corrected trace, and the corrected classes wait for the result review to be recorded. `comp/rev4_decide.out` renders no outcome, and §6 below states what blocks it.
 
 **Goal link (§A.47).** Serves #1741 and §A.29's rule that a substratum posit is kept only where observation forces it or a stated result needs it. The unit decides whether any non-circular result of the corpus needs bijectivity of the update (G) as a global commitment. It does not decide whether item (iii) is retired; that is an owner decision (§A.50 items 2 and 6).
 
@@ -21,22 +21,23 @@ SHA-256 of the record files:
 
 ```
 11fefd3185fc21bca25a132ef7b618e410326cdd0183ebd817676e9195491a3e  PLAN.md
-2edd45ecd20f8673024097ee63d58b8c509d45960a069d17ad8d1c882e6bfe29  TRACE.md
-cc0ba27147c8f54efb73a22465f451e8719cf1fdfe87285afa8225e2fc35daf8  RECOMMENDATION.md
+6389483e13e303e040f4095245dfa1918862b4b262faed8ea124a833e43fb891  TRACE.md
+4873c97995be2ccc2313e1fb79cc6833b4ecddc60baccaa90e6f48f251a3ec8f  RECOMMENDATION.md
 654905bf8a17bd25450a88d30bc002efa2ccbcdbd834b4fd887d4201989219f1  lean/RevIV.lean
 3e76d771501cbe3756f00e5cb1c8758c52d7f0c254cc11f1ece4c4d7d3923c95  lean/RevIV.out
 9c0a20d3aa4702ca7d07105e6eae33eccffd72824a804601a23e87ef79a48c84  comp/trace_hits.py
 46575f8792d11df24ba89594d8de8a79a379ac4dfce667281a3425d89ab0676e  comp/trace_hits.out
-67e3b593ee32e58f09b811ab4a4e9772365f0e80730ebc18ae599563e623215a  comp/trace_assign.tsv
-815ca23b58297d0b82f7d5ea45f595f2d8836d8794abac198439c591d76b7c7e  comp/rows.tsv
+70b97e61167a26c840164613037057f32d2a6aa9169137bc757f621dd3cf6c13  comp/trace_assign.tsv
+e4c99c0fd373c017d94e34ee936b817fa5d6ed22948a0792942754a33b0212fa  comp/rows.tsv
 8587055d028833c568c286afdea7fe6764bb108435f91cfa295df8d1c131e4b0  comp/census_map.tsv
 b37d5ab23790bb254d7763c88d2def5f7e76556ea5d15e7f94df6d503d3c9cd7  comp/revdep_map.tsv
 5bf9c11e9460268b131e2bb7a6239e147058fd32a658674e225eae6675971db1  comp/review_premise.tsv
 9363011b8c1c37229627d74abb471b13faa647ccc3830970e654ba83ae405de2  comp/review_result.tsv
-4984b9c42e280de0a08841b642f06189d0b3b9db0cc9e0e7355871664974ac51  comp/rev4_decide.py
-93147806fe94b3bc67ebc1f39092c0b11813ae5ef353150e3f0480b796110660  comp/rev4_decide.out
-ace418b36b2b9f100e38d69518b32482685e94d220ee57f1914d5ce46bb2132d  comp/rev4_decide_test.py
-a619ea9c50c1c5b17c471e531239c06f4964180a5dc7f725659b443d9ee488da  comp/rev4_decide_test.out
+5c1b306c1c04c165a98a9a59171cacd463abeba764d029f3f6320f2bca4c8aed  comp/review_T5.tsv
+0ce3e4bd03dbbd67fe9e4c36ccdfc0e3c8d91acf8fda26ca38e6a0e5b8a9bef8  comp/rev4_decide.py
+04cf55e5ec19b584a8e9abbced1e1c9f780e3dc8da80a6e9203a6d406ebdaf8c  comp/rev4_decide.out
+8d9d73f9771fc0cfd42e89e86a567280930f2a3cf212d7b95ac8ce4c75ca898b  comp/rev4_decide_test.py
+6e366d5e597d674c425bce7c2aa14a17e983ac14d91edd7375d3b04f45aa2a54  comp/rev4_decide_test.out
 ```
 
 **Cited set.** REV-III's `comp/cited_list.py`, run on the text base `3bc7a92607d793196d4be94d2a38f09d34bff0d4`, reproduces REV-III's `lean/cited.txt` byte for byte: 669 identifiers, SHA-256 `1187854d0e1a93c7a3778df43218c3e0e760877cdbb6ef4203b54cc4e0b21b16`. The cited set is unchanged by MAIN12-CORR, and REV-III's census output is reused without a re-run (plan §2).
@@ -80,7 +81,7 @@ From `comp/rev4_decide.out`:
 | T2 | green: 195 of 195 census identifiers mapped |
 | T3 | green: 54 of 54 REV-DEP §2 rows mapped |
 | T4 | green |
-| T5 | failed at the first sample (4 of 72 misassigned); re-run after fixes 1–2 (§12): the writer's re-check is done, and the result reviewer's fresh sample and file-wide re-check are pending |
+| T5 | failed at the first sample (4 of 72 misassigned) and at the second (1 of 69, and 6 more in the file re-checks); the misassignments are corrected (§12); the reviewer's check of the corrected trace is pending |
 | P | green: no predecessor verdict and no Main statement contradicted (result review) |
 
 ## 4. Rows
@@ -155,7 +156,7 @@ The rows record reading (b): M15 and MT-rung6 force G0. Neither the hypothesis o
 
 Not rendered. `comp/rev4_decide.out` ends "controls pending". What blocks it:
 
-1. T5: the result reviewer's fresh sample and the file-wide re-check of every N assignment in the files the first sample sent to re-check (§12), recorded in `comp/review_T5.tsv`.
+1. T5: the result reviewer's check of the corrected trace (§12), recorded in `comp/review_T5.tsv`.
 2. The result review of the corrected classes, witnesses and Group V and VI readings, recorded in `comp/review_result.tsv`.
 3. Three U rows: MX-sel and GR-BD (no witness for the need or for a weaker sufficient condition) and DEP-R24-RIGID (sufficiency of G only; a kernel generalization would exceed the Lean line cap).
 4. Layer-0 (a)–(c), assessed once the rows are reviewed (§7).
@@ -170,9 +171,10 @@ The decision script was corrected to implement plan §8 exactly (owner approval 
 - **INCOMPLETE** if no KEEP condition holds and some row is U or some Layer-0 part has not passed; each U row and failed part is named.
 - **RETIRE** iff, beyond that, no row is A_X and no class O row forces a condition other than G0.
 - **WEAKEN-TO-X**: X is taken from the needs of the A_X rows and the conditions forced by O rows. X is selected as the strongest only if it is established to imply each of the others, through the kernel-witnessed implications G ⇒ W2s ⇒ FI∞, W4 and G ⇒ NR ⇒ FI∞, W4 (REV-MIN `returnsOnSupport_of_bijective`, `fiInfty_of_returnsOnSupport`, `w4_of_returnsOnSupport`; REV-OBS `nr_of_bijective`, `fiInfty_w4_of_nr`) or an implication the result reviewer accepts. If no candidate implies the others, the outcome is INCOMPLETE and the incomparable conditions are named; no ordering is manufactured. If G ⇒ X follows from those implications, X is a strict logical weakening and Layer-0 (b) is the empirical-content accounting of §9(b). If X is not shown implied by G, the outcome is WEAKEN only with a qualifying P2 candidate accepted by the reviewer, and INCOMPLETE otherwise.
-- **T5**: the reviewer's sample (every tenth N assignment from an offset the reviewer records) and, for every file sent to re-check, every N assignment in it need an OK line; a FULL paragraph is covered by its chapter mirror; any misassignment fails T5.
+- **T5**: the reviewer's sample (every tenth N assignment from an offset the reviewer records, in the trace at the commit the reviewer names, or at the commit checked when none is named) and, for every file sent to re-check, every N assignment in it need an OK line; a FULL paragraph is covered by its chapter mirror; a misassignment still N at the commit checked fails T5, and one since reassigned counts as corrected, with its file in the re-check set.
+- **P**: ACCEPT green; REJECT fails the control (a contradicted Main statement is a stop under plan §10); otherwise pending.
 
-`comp/rev4_decide_test.py` holds a case for each branch (19 cases: void, pending, three KEEP cases, two INCOMPLETE cases for U rows and Layer-0, RETIRE, two strict WEAKEN cases, INCOMPLETE for incomparable conditions, INCOMPLETE for an independent X without P2, WEAKEN for an independent X with P2, and six T5 cases). All 19 pass (`comp/rev4_decide_test.out`).
+`comp/rev4_decide_test.py` holds a case for each branch (29 cases: void, pending, three KEEP cases, two INCOMPLETE cases for U rows and Layer-0, RETIRE, two strict WEAKEN cases, INCOMPLETE for incomparable conditions, INCOMPLETE for an independent X without P2, WEAKEN for an independent X with P2, INCOMPLETE and WEAKEN for a pair separated only by an accepted conjunctive implication, eleven T5 cases including a corrected misassignment and a pinned sample, and three P cases). All 29 pass (`comp/rev4_decide_test.out`).
 
 ## 7. Layer-0 accounting as measured (plan §9)
 
@@ -197,7 +199,7 @@ Under the commitment reading, or with (REV) adopted, OI excludes the P1 signatur
 - **NEW (cross-document, §A.25).** `papers/Introduction.md` states the OI hypothesis as a larger world "that evolves deterministically and reversibly [Main §1.2]", while Main §1.2 states that reversibility of nature's dynamics is not adopted as a postulate; `book/ch02-substratum.md` attributes reversibility of the whole carrier to Lemma 3, which gives bijectivity on the eventual image only. Both, with their FULL mirrors, go to a separate correction plan; this record edits no manuscript.
 - **NEW.** Main §3.3's Remark on the selection of the identification uses `βφ` as an identification, which needs φ bijective; the non-selection conclusion that ledger item (viii) cites consumes G at least on paper (row MX-sel, U).
 - **ELABORATING (premise review).** The M4 no-gap clause holds for every finite map only on the eventual image or under an invariant law; GR App. A.8/A.9 as stated hold for every deterministic map; R24-RIGID's need for G is unsupported.
-- **ELABORATING (trace).** The first T5 sample showed that N assignments understated statements of classified rows, chiefly restatements of recurrence-scale P-indivisibility, of OI's own unitary realization and of the reversible construction; §12 records the corrections.
+- **ELABORATING (trace).** Both T5 samples showed that N assignments understated statements of classified rows, chiefly restatements of recurrence-scale P-indivisibility, of OI's own unitary realization, of the reversible construction and of the (xiii) update's automorphism (GR); §12 records the corrections. Two are stronger mirrors: `papers/Structure.md#494@L1081` attributes the exact fixed-basis representation to a reversible substratum (R3-SDQ is D), and `book/ch01-observation.md#123@L275` lists bijective dynamics among the conditions that produce the revival (R3-PI is C at W4).
 - **CONFIRMING.** Every mention of reversibility in the book's FULL file has a chapter mirror with the same text.
 
 ## 9. Deviations from the plan
@@ -206,7 +208,7 @@ Under the commitment reading, or with (REV) adopted, OI excludes the P1 signatur
 - Two blank lines and one `#print axioms` line were changed after the first compile, to bring the counted lines within 800 and to record the axioms of `fwd_overlap_forces_return_indivisibility`, the witness of MX2. Recompiled; 14 Lean invocations in all.
 - The Group VI value screen reads the declaration's source text in the `OIBridge` tree at `4a2c1d9b`, not the elaborated constants; a constant reached only through elaboration (for example an instance) is not seen. Every flagged and unflagged row was read, so the screen only orders the reading.
 - REV-DEP rows with no other REV-IV row are entered as U rows (`DEP-*`), so that T3 maps them to rows rather than leaving them unmapped.
-- After the reviews: `comp/rev4_decide.py` was corrected to implement plan §8 (§6), with the owner's approval of an implementation correction; the premise verdicts and the accepted result-review items are transcribed by the writer into `comp/review_premise.tsv` and `comp/review_result.tsv`, each stating its source; a row resting on a premise names it as a witness `premise:<id>`; M7 is split into its two contents and M13 carries four further directions; the H6 kernel check of the premise review is not reproduced (Lean line cap).
+- After the reviews: `comp/rev4_decide.py` was corrected to implement plan §8 (§6), with the owner's approval of an implementation correction; the premise verdicts and the accepted result-review items are transcribed by the writer into `comp/review_premise.tsv` and `comp/review_result.tsv`, each stating its source; a row resting on a premise names it as a witness `premise:<id>`; M7 is split into its two contents and M13 carries four further directions; the H6 kernel check of the premise review is not reproduced (Lean line cap). After the second result review: the T5 check reads a sample pinned to a named commit and counts corrected misassignments as corrected (§12), and P REJECT fails the control; both are implementation corrections under the owner's item 2. DEP-H8 and DEP-R20a keep class C, read as "X sufficient, independent of G", since W5 is not weaker than G; neither has a G consumer.
 
 ## 10. §A.42 item 8 trace
 
@@ -223,7 +225,7 @@ Under the commitment reading, or with (REV) adopted, OI excludes the P1 signatur
 | #914 comments 7483443612, 7484157532, 7484392683, 7484828933; #1741 comment 7484850186 | owner direction, rulings, execution authority, freeze | provenance |
 | #914 comment 7487438236 (`amaybaum`, 2026-12-07) | the M15 reading (b) and the resumption; quoted in §5 | provenance (the ruling's text used is quoted here) |
 | #1741 comment 7486922361 | the stop report of the first run | provenance |
-| the premise review and the result review of the record at `728e5eba` | the classes from premise verdicts (`comp/review_premise.tsv`) and P (`comp/review_result.tsv`) | support off `main` (gap): the review texts are not in this record; the gap closes by landing them, or the classes resting on them stay unreviewed |
+| the premise review and the result reviews of the record at `728e5eba` and `0c0530a4` (the second review's T5 record is `comp/review_T5.tsv`) | the classes from premise verdicts (`comp/review_premise.tsv`) and P (`comp/review_result.tsv`) | support off `main` (gap): the review texts are not in this record; the gap closes by landing them, or the classes resting on them stay unreviewed |
 
 The gaps close only by landing: this record lands no earlier than the five predecessor records.
 
@@ -242,7 +244,7 @@ Lean: 14 invocations (6 for the predecessor modules, 8 for `RevIV.lean`), the lo
 | File | N assignments re-read | Reassigned by the writer |
 |-|-|-|
 | `papers/Structure.md` | 84 | 10: `#131@L282`, `#273@L589`, `#290@L629` → `Mi:R3-C5` (the permutation unitary of φ, as Substratum Theorem 24(iii) is assigned); `#334@L725`, `#571@L1246` → `Mi:M4` (OI's own unitary realization, as `#284`); `#445@L983`, `#520@L1138`, `#525@L1148`, `#555@L1214` → `Mi:R3-PI`; `#564@L1232` → `Mi:M12` |
-| `book/ch02-substratum.md` | 14 | 1: `#106@L216` → `W0:4` candidate |
+| `book/ch02-substratum.md` | 14 | 1: `#106@L216` → `W0:4` candidate, rejected by the reviewer (N-mention) |
 | `book/ch07-gravity.md` | 6 | 1: `#49@L110` → `Mi:IN-bh` ("information is never lost … because φ is bijective") |
 | `book/ch14-quantum-computing.md` | 11 | 1: `#44@L90` → `Mi:CO-gate` (the finite-imitation bound of Computation §4.7) |
 | `book/ch18-beyond.md` | 9 | 1: `#16@L34` → `Mi:R3-SDQ` (states S ⇔ D ⇔ Q_fb) |
@@ -262,4 +264,10 @@ Lean: 14 invocations (6 for the predecessor modules, 8 for `RevIV.lean`), the lo
 
 In all, 287 N assignments re-read (84 in Structure, 203 in the FULL-mirrored book files, which equals FULL's effective N count); with the reviewer's corrections, 29 paragraphs change assignment, and 11 FULL paragraphs follow through their mirrors. Every file in which the writer found a misassignment is a FULL-mirrored book file or Structure, so already re-read in full; no further file is triggered. Effective N assignments: 685 (724 before).
 
-**What remains.** Plan §7 assigns the T5 check to the result reviewer. The reviewer draws a fresh sample, re-checks every N assignment in the files sent to re-check, and records each check in `comp/review_T5.tsv` (format in `comp/rev4_decide.py`). Until then T5 is pending.
+**Second sample.** At `0c0530a4` the result reviewer drew `nlist[4::10]` (69 of 685 effective N assignments; offset fixed before reading; disjoint from the first sample). 68 were correct; `papers/GR.md#134@L281` (N-obj) should be `Mi:R3-xiii`. T5 therefore failed again and `papers/GR.md` went to re-check. The reviewer read every N assignment in GR (33), Structure (73) and the FULL-mirrored book files (175), relying on the first review's re-check for Main, Introduction, ch02 and ch18. The checks found six more: GR `#135@L284` and `#138@L290` (`Mi:R3-xiii`) and `#36@L84` (`Mi:M12`); `papers/Structure.md#494@L1081` (`Mi:R3-SDQ`, stronger mirror); `book/ch01-observation.md#123@L275` and its FULL mirror `#283@L608` (`Mi:R3-PI`, stronger mirror). The reviewer rejected the W0 candidate `book/ch02-substratum.md#106@L216`, which with its FULL mirror is N-mention. The record is `comp/review_T5.tsv`.
+
+**Corrections after the second sample.** The seven misassignments are reassigned as the reviewer found, and `book/ch02-substratum.md#106@L216` with its FULL mirror is N-mention. Effective N assignments: 680 (685 before). `comp/review_T5.tsv` is committed as the reviewer wrote it. Its MISASSIGNED lines stay in it as the record of the second failure, and its offset line names no commit.
+
+**An implementation correction of the T5 check.** As first corrected, `comp/rev4_decide.py` recomputed the sample from the trace at the commit checked, so a corrected assignment shifted the sample, and it treated a recorded misassignment as a permanent failure. Plan §7's T5 procedure sends a misassigned file to re-check; it does not make a corrected misassignment a permanent failure. The script now reads the sample from the trace at the commit the reviewer's offset line names, when it names one, and counts a MISASSIGNED paragraph that is no longer N at the commit checked as corrected, with its file in the re-check set; a misassignment still N fails T5. This implements plan §7 as preregistered, under the owner's approval of implementation corrections (#914 comment 7487438236, item 2); the criterion, every tenth N assignment checked and every N assignment of a misassigned file re-checked, is unchanged. With the review file as written (no commit named), the sample is recomputed from the corrected trace and some sampled paragraphs carry no OK line, so T5 is pending until the reviewer re-records the check against the corrected head.
+
+**What remains.** Plan §7 assigns the T5 check to the result reviewer: the reviewer re-records `comp/review_T5.tsv` against the corrected trace (format in `comp/rev4_decide.py`). Until then T5 is pending.

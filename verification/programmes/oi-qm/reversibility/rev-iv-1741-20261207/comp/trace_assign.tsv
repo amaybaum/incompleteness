@@ -55,7 +55,7 @@ book/The-Incompleteness-of-Observation-FULL.md#259@L556	Mi:FULL	N-obj	book/ch01-
 book/The-Incompleteness-of-Observation-FULL.md#262@L562	Mi:FULL	Mi:M12	book/ch01-observation.md#102@L229
 book/The-Incompleteness-of-Observation-FULL.md#266@L570	Mi:FULL	N-mention	book/ch01-observation.md#106@L237
 book/The-Incompleteness-of-Observation-FULL.md#270@L578	Mi:FULL	S:SB-24.5	book/ch01-observation.md#110@L245
-book/The-Incompleteness-of-Observation-FULL.md#283@L608	Mi:FULL	N-mention	book/ch01-observation.md#123@L275
+book/The-Incompleteness-of-Observation-FULL.md#283@L608	Mi:FULL	Mi:R3-PI	book/ch01-observation.md#123@L275
 book/The-Incompleteness-of-Observation-FULL.md#284@L610	Mi:FULL	N-mention	book/ch01-observation.md#124@L277
 book/The-Incompleteness-of-Observation-FULL.md#288@L623	Mi:FULL	N-mention	book/ch01-observation.md#128@L290
 book/The-Incompleteness-of-Observation-FULL.md#289@L625	Mi:FULL	N-mention	book/ch01-observation.md#129@L292
@@ -90,7 +90,7 @@ book/The-Incompleteness-of-Observation-FULL.md#388@L826	Mi:FULL	Mi:R3-SDQ	book/c
 book/The-Incompleteness-of-Observation-FULL.md#391@L832	Mi:FULL	S:SB-arrow	book/ch02-substratum.md#96@L196
 book/The-Incompleteness-of-Observation-FULL.md#393@L836	Mi:FULL	S:SB-arrow	book/ch02-substratum.md#98@L200
 book/The-Incompleteness-of-Observation-FULL.md#400@L850	Mi:FULL	N-mention	book/ch02-substratum.md#105@L214
-book/The-Incompleteness-of-Observation-FULL.md#401@L852	Mi:FULL	W0:4	book/ch02-substratum.md#106@L216
+book/The-Incompleteness-of-Observation-FULL.md#401@L852	Mi:FULL	N-mention	book/ch02-substratum.md#106@L216
 book/The-Incompleteness-of-Observation-FULL.md#414@L879	Mi:FULL	N-mention	book/ch03-structural-realism.md#3@L8
 book/The-Incompleteness-of-Observation-FULL.md#421@L893	Mi:FULL	N-mention	book/ch03-structural-realism.md#10@L22
 book/The-Incompleteness-of-Observation-FULL.md#428@L907	Mi:FULL	Mi:R3-PI	book/ch03-structural-realism.md#17@L36
@@ -525,7 +525,7 @@ book/ch01-observation.md#99@L223	N-obj	N-obj	-
 book/ch01-observation.md#102@L229	Mi:M12	Mi:M12	-
 book/ch01-observation.md#106@L237	N-mention	N-mention	-
 book/ch01-observation.md#110@L245	S:SB-24.5	S:SB-24.5	-
-book/ch01-observation.md#123@L275	N-mention	N-mention	-
+book/ch01-observation.md#123@L275	Mi:R3-PI	Mi:R3-PI	-
 book/ch01-observation.md#124@L277	N-mention	N-mention	-
 book/ch01-observation.md#128@L290	N-mention	N-mention	-
 book/ch01-observation.md#129@L292	N-mention	N-mention	-
@@ -560,7 +560,7 @@ book/ch02-substratum.md#93@L190	Mi:R3-SDQ	Mi:R3-SDQ	-
 book/ch02-substratum.md#96@L196	S:SB-arrow	S:SB-arrow	-
 book/ch02-substratum.md#98@L200	S:SB-arrow	S:SB-arrow	-
 book/ch02-substratum.md#105@L214	N-mention	N-mention	-
-book/ch02-substratum.md#106@L216	W0:4	W0:4	-
+book/ch02-substratum.md#106@L216	N-mention	N-mention	-
 book/ch03-structural-realism.md#3@L8	N-mention	N-mention	-
 book/ch03-structural-realism.md#10@L22	N-mention	N-mention	-
 book/ch03-structural-realism.md#17@L36	Mi:R3-PI	Mi:R3-PI	-
@@ -820,7 +820,7 @@ papers/GR.md#13@L30	N-mention	N-mention	-
 papers/GR.md#30@L68	S:GR-R17	S:GR-R17	-
 papers/GR.md#31@L70	S:GR-R17	S:GR-R17	-
 papers/GR.md#34@L76	Mi:MX5	Mi:MX5	-
-papers/GR.md#36@L84	N-mention	N-mention	-
+papers/GR.md#36@L84	Mi:M12	Mi:M12	-
 papers/GR.md#39@L90	Mi:R3-PI	Mi:R3-PI	-
 papers/GR.md#50@L112	S:GR-BD	S:GR-BD	-
 papers/GR.md#57@L126	S:GR-BD	S:GR-BD	-
@@ -853,9 +853,9 @@ papers/GR.md#122@L257	Mi:M9	Mi:M9	-
 papers/GR.md#123@L259	Mi:M9	Mi:M9	-
 papers/GR.md#128@L269	Mi:M9	Mi:M9	-
 papers/GR.md#131@L275	N-obj	N-obj	-
-papers/GR.md#134@L281	N-obj	N-obj	-
-papers/GR.md#135@L284	N-obj	N-obj	-
-papers/GR.md#138@L290	N-obj	N-obj	-
+papers/GR.md#134@L281	Mi:R3-xiii	Mi:R3-xiii	-
+papers/GR.md#135@L284	Mi:R3-xiii	Mi:R3-xiii	-
+papers/GR.md#138@L290	Mi:R3-xiii	Mi:R3-xiii	-
 papers/GR.md#139@L292	Mi:R3-xiii	Mi:R3-xiii	-
 papers/GR.md#141@L296	N-obj	N-obj	-
 papers/GR.md#142@L298	N-obj	N-obj	-
@@ -1324,7 +1324,7 @@ papers/Structure.md#472@L1037	N-mention	N-mention	-
 papers/Structure.md#474@L1041	Mi:I3	Mi:I3	-
 papers/Structure.md#489@L1071	N-lit	N-lit	-
 papers/Structure.md#492@L1077	Mi:R3-C5	Mi:R3-C5	-
-papers/Structure.md#494@L1081	N-mention	N-mention	-
+papers/Structure.md#494@L1081	Mi:R3-SDQ	Mi:R3-SDQ	-
 papers/Structure.md#496@L1085	N-lit	N-lit	-
 papers/Structure.md#497@L1087	Mi:R3-C5	Mi:R3-C5	-
 papers/Structure.md#498@L1089	N-lit	N-lit	-

@@ -34,13 +34,13 @@ Effective assignments (`comp/trace_assign.tsv`):
 
 | Assignment | Paragraphs |
 |-|-|
-| Mi | 590 |
+| Mi | 597 |
 | S | 164 |
-| N-mention | 334 |
-| N-obj | 264 |
+| N-mention | 332 |
+| N-obj | 261 |
 | N-lit | 77 |
 | N-ham | 10 |
-| W0 | 17 |
+| W0 | 15 |
 | total | 1,456 |
 
 The 164 S paragraphs define 24 new rows (plan §6.4, Group IV): MX1, MX2, MX5, MX5b, MX-sel (Main), SB-arrow, SB-branch, SB-24.4, SB-24.5 (Substratum), SM-1a, SM-d3, SM-rec, SM-prep, SM-ready (SM, with two `verification/lean/` paragraphs for SM-1a), GR-R17, GR-BD, GR-scr, GR-GSL, GR-A, GR-R25 (GR), MT-rung6 (Methodology), IN-bh (Introduction), CO-gate (Computation), BK-rec (book). Their classes are in `comp/rows.tsv` and `RESULT.md` §4.
@@ -57,9 +57,8 @@ The 164 S paragraphs define 24 new rows (plan §6.4, Group IV): MX1, MX2, MX5, M
 | `papers/Structure.md#63@L136`, `#127@L274`, `#128@L276` | 4, confirmed by the result reviewer |
 | `papers/Introduction.md#14@L32` | 1, confirmed by the result reviewer |
 | `book/ch02-substratum.md#18@L38` and its FULL mirror `#313@L674` | 4, confirmed by the result reviewer |
-| `book/ch02-substratum.md#106@L216` and its FULL mirror `#401@L852` | 4, candidate from the writer's re-check ("The fundamental object is (S, φ) — a set with a deterministic bijection on it"), not yet confirmed |
 
-Reviewer decision on the W0 candidates: `papers/Structure.md#63@L136`, `#127@L274` and `#128@L276` confirmed as restatements of (A2) (member 4); `#120@L260` rejected (it states the class restriction of Substratum Theorem 23 and offers E1–E4 as empirical motivation) and assigned `Mi:M15`. `papers/Introduction.md#14@L32` and `book/ch02-substratum.md#18@L38` confirmed as restatements of members 1 and 4. Under plan §5 a passage outside the five fixed members enters W0 only on the reviewer's confirmation, so `book/ch02-substratum.md#106@L216` is a candidate until the reviewer decides it. The motivating Remark after Lemma 3 (W0 member 3) has no paragraph of its own in the trace: its hit paragraph also states the support it offers for (iii) and is assigned to M15, as plan §5 item 3 provides.
+Reviewer decision on the W0 candidates: `papers/Structure.md#63@L136`, `#127@L274` and `#128@L276` confirmed as restatements of (A2) (member 4); `#120@L260` rejected (it states the class restriction of Substratum Theorem 23 and offers E1–E4 as empirical motivation) and assigned `Mi:M15`. `papers/Introduction.md#14@L32` and `book/ch02-substratum.md#18@L38` confirmed as restatements of members 1 and 4. Under plan §5 a passage outside the five fixed members enters W0 only on the reviewer's confirmation, `book/ch02-substratum.md#106@L216` was rejected by the reviewer (its content is the emergence of QM and GR; the bijection clause is an aside and restates no member) and is assigned N-mention with its FULL mirror. The motivating Remark after Lemma 3 (W0 member 3) has no paragraph of its own in the trace: its hit paragraph also states the support it offers for (iii) and is assigned to M15, as plan §5 item 3 provides.
 
 ## 4. Completeness criteria
 
@@ -69,10 +68,10 @@ Reviewer decision on the W0 candidates: `papers/Structure.md#63@L136`, `#127@L27
 - **T2** holds: the 195 identifiers of the REV-III census whose line is `TYPED … cited=true` or `CITED-USES` map to rows (`comp/census_map.tsv`).
 - **T3** holds: the 54 rows of REV-DEP §2 map to REV-IV rows or are marked as superseded by a kernel row (`comp/revdep_map.tsv`). Fifteen REV-DEP rows with no other REV-IV row are entered as rows `DEP-*`, unclassified until the premise review.
 - **T4** holds: every effective assignment is N, W0, or `Mi`/`S` of a row present in `comp/rows.tsv`.
-- **T5** failed at the first sample (four of 72 N assignments misassigned; eight more found by the reviewer's file re-checks). The corrective procedure of plan §7 has been applied by the writer (`RESULT.md` §12). T5 is pending again: the result reviewer draws a fresh sample and re-checks every N assignment in the files sent to re-check, recorded in `comp/review_T5.tsv`, which `comp/rev4_decide.py` reads.
+- **T5** failed at the first sample (four of 72 N assignments misassigned; eight more found by the reviewer's file re-checks) and again at the second (one of 69; six more found by the file re-checks, `papers/GR.md` added to the re-check set). Both results are preserved in `RESULT.md` §12 and the second in `comp/review_T5.tsv`; the corrections of the plan §7 procedure have been applied. `comp/rev4_decide.py` reads `comp/review_T5.tsv`.
 
 ## 5. Parallel sources and cross-document findings
 
 Every FULL hit paragraph has a chapter hit paragraph with the same normalized text, so no FULL paragraph differs in claim from its chapter mirror. No finding under plan §7.4.
 
-Cross-document findings (§A.25), reported to the owner and not edited here: `papers/Introduction.md#14@L32` asserts reversibility of nature in the statement of the OI hypothesis, citing Main §1.2, while Main §1.2 at `3bc7a926` states that reversibility of nature's dynamics is not adopted as a postulate. `book/ch02-substratum.md#17@L36` attributes reversibility of the whole carrier to Lemma 3, which gives bijectivity on the eventual image only (stronger mirror of R3-L3).
+Cross-document findings (§A.25), reported to the owner and not edited here: `papers/Introduction.md#14@L32` asserts reversibility of nature in the statement of the OI hypothesis, citing Main §1.2, while Main §1.2 at `3bc7a926` states that reversibility of nature's dynamics is not adopted as a postulate. `book/ch02-substratum.md#17@L36` attributes reversibility of the whole carrier to Lemma 3, which gives bijectivity on the eventual image only (stronger mirror of R3-L3). `papers/Structure.md#494@L1081` attributes OI's exact fixed-basis quantum representation to "a classical reversible substratum" (stronger mirror of R3-SDQ, class D). `book/ch01-observation.md#123@L275` and its FULL mirror list "bijective dynamics on the full state" among the modifications that produce the revival (stronger mirror of R3-PI, class C at W4).
