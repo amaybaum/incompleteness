@@ -6,10 +6,16 @@ from natalg.classify, for speed only: readouts are applied sparsely; extreme poi
 exposing directions (each certified by an exact separating functional) before the exact LP; the
 extreme rays are computed only when the label depends on them (non-monomial, A invertible).
 
-Outputs, per instance: dim Q, ranks modulo two primes, dim M, the monomial flag (and whether the
-sum is direct), G1's condition, invertibility of A, the label, the extreme rays, the
-simplex-embeddability sub-label (G5 when dim M = dim Q, else the exact cone-separability LP), and
-for 'mixing' the fragment (rays, A, unit, time-0 measurement, effects) for the exponent analysis.
+Outputs, per instance (classify): dim Q, ranks modulo two primes, dim M, the monomial flag (and
+whether the sum is direct), G1's condition, invertibility of A, the label, the extreme rays, and for
+'mixing' the fragment (rays, A, unit, time-0 measurement, effects).
+
+AMEND-2: no label is assigned from G5 (B2). The 'mixing' sub-label is decided by the exact LP alone,
+run only for 'mixing' (embed_stage), after the exact preconditions of B3 (lp_preconditions); no
+floating-point computation enters, and the starting column set is the first d*d columns (B3).
+classification_control gives the hypothesis of B13 item 5 (N = 0 in k^X and the readout span
+restricting injectively to V); recmono_plus gives the RecMono+pt and RecMono+prep columns (B7, B13
+item 4).
 """
 
 from fractions import Fraction as Fr
@@ -295,6 +301,16 @@ def classify(inst, cert=False, seed=0):
     rays = [list(P[i]) for i in ext]
     out['rays'] = rays
     out['ray_src'] = [list(src[P[i]]) for i in ext]
+    out['A'] = A
+    out['unit'] = unit
+    if cert:
+        out['points'] = [{'src': list(src[p]), 'status': status[i][0],
+                          'cert': ([str(x) for x in status[i][1]] if status[i][0] == 'infeasible'
+                                   else {str(j): str(x) for j, x in status[i][1].items()})}
+                         for i, p in enumerate(P)]
+    if lab != 'mixing':
+        out['effects'] = None
+        return out
     # effect covectors on Q: every distinct readout (t, y) of the label system, and the unit
     effs = []
     t0 = []
@@ -313,26 +329,7 @@ def classify(inst, cert=False, seed=0):
     else:
         direct = {tuple(e) for _, e in effs if any(e)} | {tuple(unit)}
         out['effects_consistent'] = direct <= {tuple(e) for e in fr['effects']}
-    out['A'] = A
-    out['unit'] = unit
-    if cert:
-        out['points'] = [{'src': list(src[p]), 'status': status[i][0],
-                          'cert': ([str(x) for x in status[i][1]] if status[i][0] == 'infeasible'
-                                   else {str(j): str(x) for j, x in status[i][1].items()})}
-                         for i, p in enumerate(P)]
     out['effects'] = fr['effects']
-    # embeddability
-    if fr['effects'] is None:
-        out['embed'] = 'undecided'
-        out['embed_by'] = 'effect cap'
-    elif out['dimM'] == d:
-        out['embed'] = 'simplex-embeddable'
-        out['embed_by'] = 'G5'
-    else:
-        st, data = embed_lp(rays, fr['effects'], d)
-        out['embed'] = st
-        out['embed_by'] = 'LP'
-        out['embed_cert'] = data
     if lab == 'mixing':
         out['fragment'] = fr
     return out
@@ -404,44 +401,14 @@ def cone_generators(cons, d):
     return [list(r) for r in sorted(set(rays))]
 
 
-def _lp_float_hint(X, W, d):
-    """Optional floating-point hint (scipy HiGHS) for the column-generation start; never a decision."""
-    try:
-        import numpy as np
-        from scipy.optimize import linprog
-    except Exception:
-        return None
-    Xa = np.array(X, dtype=float)
-    Wa = np.array(W, dtype=float)
-    Xa /= np.abs(Xa).max(axis=1, keepdims=True)
-    Wa /= np.abs(Wa).max(axis=1, keepdims=True)
-    cols = np.einsum('ai,bj->abij', Xa, Wa).reshape(len(X) * len(W), d * d).T
-    b = np.eye(d).reshape(d * d)
-    try:
-        res = linprog(np.zeros(cols.shape[1]), A_eq=cols, b_eq=b, bounds=(0, None), method='highs')
-    except Exception:
-        return None
-    if res.status == 0:
-        return ('feasible', [j for j in np.argsort(-res.x)[:4 * d * d] if res.x[j] > 1e-11])
-    if res.status == 2:
-        try:
-            r2 = linprog(b, A_ub=-cols.T, b_ub=np.zeros(cols.shape[1]), bounds=(-1, 1), method='highs')
-        except Exception:
-            return None
-        if r2.status == 0:
-            s = cols.T @ r2.x
-            return ('infeasible', [j for j in np.argsort(s)[:4 * d * d]])
-    return None
-
-
 def embed_lp(rays, effects, d):
     """Cone-separability of the identity (Schmid et al. 2021; Selby et al. 2024):
     Id = sum_ab s_ab x_a w_b^T with s_ab >= 0, x_a generating {v : e.v >= 0 for every effect e},
     w_b generating {w : w.rho >= 0 for every ray rho}. Decided exactly by column generation over
     the exact phase-I simplex: a column subset is solved exactly; a feasible subset decides
     feasibility, and an exact Farkas vector of a subset decides infeasibility once it is checked
-    against every column exactly; otherwise the violated columns are added. A floating-point
-    solution only chooses the starting subset."""
+    against every column exactly; otherwise the violated columns are added. The starting subset
+    is the first d*d columns; no floating-point computation is used (AMEND-2 B3)."""
     W = cone_generators([list(r) for r in rays], d)
     Xg = cone_generators([list(e) for e in effects], d)
     if W is None or Xg is None:
@@ -454,12 +421,8 @@ def embed_lp(rays, effects, d):
         return [x[i] * w[k] for i in range(d) for k in range(d)]
 
     b = [Fr(int(i == j)) for i in range(d) for j in range(d)]
-    hint = _lp_float_hint(Xg, W, d)
-    J = list(hint[1]) if hint else []
-    if len(J) < d * d:
-        extra = [j for j in range(ncol) if j not in set(J)]
-        J += extra[:d * d - len(J)]
-    J = sorted(set(int(j) for j in J))
+    # starting column set: a fixed function of the exact input (the first d*d columns)
+    J = list(range(min(ncol, d * d)))
     while True:
         A = [[Fr(c[k]) for c in [col(j) for j in J]] for k in range(d * d)]
         st, v = lp_feasible(A, b)
@@ -484,3 +447,371 @@ def embed_lp(rays, effects, d):
     data = {'X': [[str(t) for t in x] for x in Xg], 'W': [[str(t) for t in w] for w in W],
             'status': st, 'vec': [str(t) for t in vec]}
     return ('simplex-embeddable' if st == 'feasible' else 'nonclassical'), data
+
+
+# ---------------------------------------------------------------- AMEND-2 B3: LP preconditions
+
+def lp_preconditions(rays, effects, unit, d):
+    """The exact preconditions of AMEND-2 B3, in this order: the effects span Q* ('non-spanning'),
+    u - e lies in the effect cone for every effect e ('not complement-closed'), the rays span Q
+    ('rays not spanning'). Returns (None, cert) when all hold, cert = {'comp': [lambda per effect]}
+    with u - e = sum_j lambda_j effects[j], lambda >= 0; else (name of the first failure, info), info
+    a Farkas vector y (y.e_j >= 0 for every effect, y.(u - e) < 0) for 'not complement-closed'."""
+    if FG.rank([list(e) for e in effects]) != d:
+        return 'non-spanning', None
+    cols = [[Fr(e[c]) for e in effects] for c in range(d)]
+    comp = []
+    for e in effects:
+        target = [Fr(unit[c]) - Fr(e[c]) for c in range(d)]
+        if not any(target):
+            comp.append([Fr(0)] * len(effects))
+            continue
+        st, lam = lp_feasible(cols, target)
+        if st != 'feasible':
+            return 'not complement-closed', {'effect': len(comp), 'farkas': [str(x) for x in lam]}
+        comp.append(lam)
+    if FG.rank([list(r) for r in rays]) != d:
+        return 'rays not spanning', None
+    return None, {'comp': [[str(x) for x in lam] for lam in comp]}
+
+
+def embed_stage(rays, effects, unit, d):
+    """AMEND-2 B3: the preconditions, then the exact LP. Returns (status, precondition cert, LP data);
+    status 'precondition: <name>' on a failed precondition (no LP run; the cert slot then holds the
+    failure's certificate, if any)."""
+    pre, pcert = lp_preconditions(rays, effects, unit, d)
+    if pre is not None:
+        return 'precondition: ' + pre, pcert, None
+    st, data = embed_lp(rays, effects, d)
+    return st, pcert, data
+
+
+# ---------------------------------------------------------------- AMEND-2 B13 item 5
+
+def classification_control(I, res):
+    """Hypothesis of B13 item 5, decided exactly in k^X: N = V cap NX = 0 (dim V in k^X equals
+    dim Q) and the readout span R restricts injectively to V (dim Q equals dim R = D, since the
+    restriction of R to V has the dimension of Phi(V) = Q). Returns (applies, dim V in k^X or None)."""
+    d = res['dimQ']
+    if d != I.D:
+        return False, None
+    n = len(I.f)
+    B = Basis(n)
+    for p in I.preps:
+        v = [0] * n
+        for x, a in (p.items() if isinstance(p, dict) else enumerate(p)):
+            if a:
+                v[x] += a
+        while B.add(v):
+            if B.rank() > d:
+                return False, B.rank()
+            w = [0] * n
+            for x, a in enumerate(v):
+                if a:
+                    w[I.f[x]] += a
+            v = w
+    return B.rank() == d, B.rank()
+
+
+# ---------------------------------------------------------------- AMEND-2 B7 / B13 item 4: RecMono+
+
+def _sparse(p):
+    return {x: Fr(a) for x, a in (p.items() if isinstance(p, dict) else enumerate(p)) if a}
+
+
+def _kernel(rows, ncols):
+    """Basis of {c : row . c = 0 for every row} (exact; rows are dicts or lists over ncols)."""
+    M = []
+    for r in rows:
+        M.append([Fr(r.get(j, 0)) if isinstance(r, dict) else Fr(r[j]) for j in range(ncols)])
+    R, piv = FG.rref(M) if M else ([], [])
+    free = [j for j in range(ncols) if j not in piv]
+    out = []
+    for fcol in free:
+        v = [Fr(0)] * ncols
+        v[fcol] = Fr(1)
+        for row, pc in zip(R, piv):
+            v[pc] = -row[fcol]
+        out.append(v)
+    return out
+
+
+MODP = 2147483647
+
+
+def _rref_mod(A):
+    """Reduced row echelon form modulo MODP of an int64 array (rows); returns (R, pivots)."""
+    import numpy as np
+    A = A % MODP
+    m, n = A.shape
+    piv = []
+    row = 0
+    for c in range(n):
+        if row == m:
+            break
+        nz = np.nonzero(A[row:, c])[0]
+        if not len(nz):
+            continue
+        i = row + int(nz[0])
+        if i != row:
+            A[[row, i]] = A[[i, row]]
+        inv = pow(int(A[row, c]), MODP - 2, MODP)
+        A[row] = (A[row] * inv) % MODP
+        colv = A[:, c].copy()
+        colv[row] = 0
+        nzr = np.nonzero(colv)[0]
+        if len(nzr):
+            A[nzr] = (A[nzr] - (colv[nzr, None] * A[row][None, :]) % MODP) % MODP
+        piv.append(c)
+        row += 1
+    return A[:row], piv
+
+
+def _ratrec(a):
+    """Rational reconstruction of a residue modulo MODP (|num|, den <= sqrt(MODP/2)); None if none."""
+    a = int(a) % MODP
+    bound = 32767
+    r0, r1, s0, s1 = MODP, a, 0, 1
+    while r1 > bound:
+        q = r0 // r1
+        r0, r1 = r1, r0 - q * r1
+        s0, s1 = s1, s0 - q * s1
+    if s1 == 0 or abs(s1) > bound:
+        return None
+    return Fr(r1, s1)
+
+
+def _pt_witnesses_modular(I, gens, B, cand, E):
+    """For each candidate atom: True/False with an exactly verified certificate, or None when the
+    modular search does not yield one. gens: the integer Krylov vectors of V in k^X (rank len(gens)
+    over Q, from the exact basis B). Over F_p a reduced basis of W_l = V cap k^{E_l} is computed and
+    lifted; each lifted vector is verified to lie in V (exact membership in B). If rank_p(gens) =
+    rank_Q(gens), then dim_p W_l >= dim_Q W_l, so verified independent lifts spanning dim_p W_l
+    vectors span W_l over Q; the exact LP on that basis then decides, and its outcome is exact."""
+    import numpy as np
+    n = len(I.f)
+    G = np.array(gens, dtype=np.int64)
+    R, piv = _rref_mod(G)
+    if len(piv) != len(gens):
+        return {}
+    pivset = {}
+    for i, pc in enumerate(piv):
+        pivset.setdefault(I.cls[pc], []).append(i)
+    out = {}
+    for l in cand:
+        rows_l = pivset.get(l, [])
+        if not rows_l:
+            out[l] = False
+            continue
+        El = sorted(E[l])
+        mask = np.ones(n, dtype=bool)
+        mask[El] = False
+        Rl = R[rows_l]
+        outc = np.nonzero(Rl[:, mask].any(axis=0))[0]
+        outcols = np.nonzero(mask)[0][outc]
+        if len(outcols):
+            Kt, kp = _rref_mod(Rl[:, outcols].T.copy())
+            free = [j for j in range(len(rows_l)) if j not in kp]
+            K = []
+            for fcol in free:
+                v = np.zeros(len(rows_l), dtype=np.int64)
+                v[fcol] = 1
+                for rr, pc in zip(Kt, kp):
+                    v[pc] = (-int(rr[fcol])) % MODP
+                K.append(v)
+        else:
+            K = [np.eye(len(rows_l), dtype=np.int64)[j] for j in range(len(rows_l))]
+        if not K:
+            out[l] = False
+            continue
+        Wm = np.array([(np.array(kv, dtype=object).dot(Rl.astype(object))) % MODP for kv in K],
+                      dtype=np.int64)[:, El]
+        Wr, wp = _rref_mod(Wm)
+        basis = []
+        for row in Wr:
+            vec = [_ratrec(a) for a in row]
+            if any(v is None for v in vec):
+                return None
+            den = 1
+            for v in vec:
+                den = den * v.denominator // gcd(den, v.denominator)
+            full = [0] * n
+            for x, v in zip(El, vec):
+                full[x] = int(v * den)
+            if not B.contains(full):
+                return None
+            basis.append([Fr(v) for v in vec])
+        # exact LP on W_l: s = M z >= 0, sum s = 1, s in the column span of M (M = basis^T)
+        M = [[basis[j][i] for j in range(len(basis))] for i in range(len(El))]
+        Nl = _kernel([[M[i][j] for i in range(len(El))] for j in range(len(basis))], len(El))
+        st, _ = lp_feasible([list(row) for row in Nl] + [[Fr(1)] * len(El)],
+                            [Fr(0)] * len(Nl) + [Fr(1)])
+        out[l] = st == 'feasible'
+    return out
+
+
+def recmono_plus(I, signed=None):
+    """The two non-negative record classes of B13 item 4, pointwise first, then preparation mixtures.
+
+    pt:   atom l is witnessed iff V (in k^X) contains a nonzero v >= 0 supported on the atom E_l; by
+          (P2) such v are exactly the non-negative vectors of V cap Conc(l). Every such v has
+          Phi(v) = mass(v) Phi(1_l) in Q, so only atoms with Phi(1_l) in Q are candidates, and a
+          signed RecMono that fails makes RecMono+pt fail (P1, kernel-checked); `signed` is the
+          certified signed reading when known. A candidate atom is witnessed when some orbit vector
+          is supported on E_l; otherwise it is decided by an exact LP on V cap k^{E_l}, whose basis
+          is found modulo a prime and verified exactly (_pt_witnesses_modular), or else computed
+          from an exact reduced echelon basis of V in k^X.
+    prep: atom l is witnessed iff some orbit vector f_#^t mu (mu a preparation) is supported on E_l;
+          cone(P-orbit) cap Conc(l) is generated by those (non-negative generators, no cancellation).
+          The atoms met by supp f_#^t mu are sigma^t of the atoms met by supp mu.
+    Each column reads True iff the label columns Phi(1_l) of the witnessed atoms span Q. Yields
+    ('pt', result) then ('prep', result) so that a limit reached during prep keeps pt."""
+    QB = Basis(I.D)
+    for v in (I.phi(g) for g in I.kry):
+        QB.add(v)
+    d = QB.rank()
+    n = len(I.f)
+    atom_of = I.cls
+    E = {}
+    for x in range(n):
+        E.setdefault(atom_of[x], set()).add(x)
+
+    def span_info(atoms):
+        B_ = Basis(I.D)
+        inQ = True
+        for l in sorted(atoms):
+            col = I.label_col(l)
+            inQ = inQ and QB.contains(col)
+            B_.add(col)
+        return B_.rank() == d, B_.rank(), inQ
+
+    # atoms met by the orbit supports: iterate sigma on the atom sets of the preparations
+    # (once every atom of the set lies on a sigma-cycle, sigma is injective on it and the size is fixed)
+    # the atoms on sigma-cycles are the image of sigma^m for any m >= L (repeated squaring)
+    g, m = list(I.sigma), 1
+    while m < I.L:
+        g = [g[g[l]] for l in range(I.L)]
+        m *= 2
+    on_cycle = set(g)
+    orbit_atoms = set()
+    for p in I.preps:
+        S = frozenset(atom_of[x] for x in _sparse(p))
+        while len(S) > 1 and not S <= on_cycle:
+            S = frozenset(I.sigma[l] for l in S)
+        if len(S) == 1:
+            l = next(iter(S))
+            while l not in orbit_atoms:
+                orbit_atoms.add(l)
+                l = I.sigma[l]
+    inQ_atoms = {l for l in range(I.L) if QB.contains(I.label_col(l))}
+    info = {'dimQ': d, 'route': None}
+    if signed is False:
+        pt_atoms = orbit_atoms & inQ_atoms
+        info['route'] = 'P1 (signed RecMono fails)'
+        value = False
+    else:
+        ok0, _, _ = span_info(orbit_atoms)
+        pt_atoms = set(orbit_atoms)
+        if ok0:
+            info['route'] = 'orbit witnesses span Q'
+            value = True
+        else:
+            # exact Krylov basis of V in k^X (integer echelon)
+            B = Basis(n)
+            gens = []
+            for p in I.preps:
+                v = [0] * n
+                for x, a in _sparse(p).items():
+                    v[x] += int(a)
+                while B.add(v):
+                    gens.append(v)
+                    w = [0] * n
+                    for x, a in enumerate(v):
+                        if a:
+                            w[I.f[x]] += a
+                    v = w
+            info['dimVX'] = len(gens)
+            cand = sorted(inQ_atoms - orbit_atoms)
+            res = _pt_witnesses_modular(I, gens, B, cand, E)
+            if res is None or len(res) != len(cand):
+                info['route'] = 'exact echelon'
+                res = _pt_exact(I, cand, E)
+            else:
+                info['route'] = 'modular search, exact verification'
+            pt_atoms |= {l for l, w in res.items() if w}
+            value = span_info(pt_atoms)[0]
+    ok, rk, inQ = span_info(pt_atoms)
+    if signed is not False:
+        assert ok == value
+    info.update({'value': value, 'rank': rk, 'n_atoms': len(pt_atoms), 'in_Q': inQ})
+    yield 'pt', info
+    ok2, rk2, inQ2 = span_info(orbit_atoms)
+    yield 'prep', {'value': ok2, 'rank': rk2, 'dimQ': d, 'n_atoms': len(orbit_atoms), 'in_Q': inQ2,
+                   'subset_of_pt': orbit_atoms <= pt_atoms}
+
+
+def _pt_exact(I, cand, E):
+    """Exact fallback: reduced echelon basis of V in k^X over the rationals; for each candidate atom
+    an exact LP for a non-negative vector of V cap k^{E_l} of mass 1."""
+    rows = {}
+
+    def reduce(v):
+        for c in [c for c in v if c in rows]:
+            a = v.get(c)
+            if a:
+                for k2, b in rows[c].items():
+                    w = v.get(k2, 0) - a * b
+                    if w:
+                        v[k2] = w
+                    else:
+                        v.pop(k2, None)
+        return v
+
+    def add(v):
+        v = reduce(dict(v))
+        if not v:
+            return False
+        p = min(v)
+        a = v[p]
+        v = {k2: b / a for k2, b in v.items()}
+        for q, row in rows.items():
+            c = row.get(p)
+            if c:
+                for k2, b in v.items():
+                    w = row.get(k2, 0) - c * b
+                    if w:
+                        row[k2] = w
+                    else:
+                        row.pop(k2, None)
+        rows[p] = v
+        return True
+    for p in I.preps:
+        v = _sparse(p)
+        while add(v):
+            w = {}
+            for x, a in v.items():
+                w[I.f[x]] = w.get(I.f[x], 0) + a
+            v = w
+    piv_by_atom = {}
+    for pc in rows:
+        piv_by_atom.setdefault(I.cls[pc], []).append(pc)
+    out = {}
+    for l in cand:
+        pcs = piv_by_atom.get(l, [])
+        if not pcs:
+            out[l] = False
+            continue
+        El = E[l]
+        R_ = [rows[pc] for pc in sorted(pcs)]
+        outside = sorted({x for r in R_ for x in r if x not in El})
+        K = _kernel([[r.get(x, 0) for r in R_] for x in outside], len(R_))
+        if not K:
+            out[l] = False
+            continue
+        inside = sorted({x for r in R_ for x in r if x in El})
+        M = [[sum(c * r.get(x, 0) for c, r in zip(kv, R_)) for kv in K] for x in inside]
+        Nl = _kernel([[M[i][j] for i in range(len(inside))] for j in range(len(K))], len(inside))
+        st, _ = lp_feasible([list(row) for row in Nl] + [[Fr(1)] * len(inside)],
+                            [Fr(0)] * len(Nl) + [Fr(1)])
+        out[l] = st == 'feasible'
+    return out

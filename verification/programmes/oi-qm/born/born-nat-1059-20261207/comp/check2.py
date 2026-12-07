@@ -7,8 +7,12 @@ every time, and the readout signatures of every orbit law, and re-verifies:
   them), the monomial flag and G1's condition, invertibility of A, the uninformative flag, every
   extreme-point and non-extreme-point certificate, the rays, the map A, the unit and the effect
   covectors of a mixing fragment, every exponent-analysis certificate (L-ind, L-d3, L-eff; the A2.3
-  routine: its 'yes' certificate is verified, its 'no' is recomputed), and the embeddability
-  certificate (G5 by dim M = dim Q; or the LP, its cone generators recomputed by enumeration).
+  routine: its 'yes' certificate is verified, its 'no' is recomputed), the LP preconditions of
+  AMEND-2 B3 (check_preconditions) and the LP certificate (_check_lp: a feasible decomposition by
+  cone membership; a Farkas matrix against both generator lists, re-enumerated here).
+AMEND-2: check() covers the label stage only; the LP and exponent stages are checked by their own
+functions, so that each stage is certified when it completes (B5, B13 item 2). G5 assigns no label
+(B2). check_decomposition verifies the stated decompositions of the L4 and L6 controls (B4).
 """
 
 from fractions import Fraction as Fr
@@ -312,8 +316,8 @@ def check(f, r, preps, res):
         assert _dot(unit, p) == 1, 'unit'
         q = [Fr(x, tot) for x in M.coord(M.push(g), psi)]
         assert [_dot(row, p) for row in A] == q, 'A'
-    if res['effects'] is None:
-        assert res['embed'] == 'undecided' and all(v[0] == 'undecided' for v in res.get('exponent', {}).values())
+    if res['label'] != 'mixing' or res['effects'] is None:
+        # effects are formed for 'mixing' only (AMEND-2 B3); None: the effect cap (B8)
         return summary
     # effects: the unit and every time-0 readout composed with A^t, recomputed here
     basis = []
@@ -337,21 +341,69 @@ def check(f, r, preps, res):
             e = [sum(e[i] * A[i][j] for i in range(d)) for j in range(d)]
     assert {tuple(e) for e in effs} == want and len(effs) == len(want), 'effects'
     summary['n_rays'] = n_ext
-    # embeddability
-    if res['embed_by'] == 'G5':
-        # dim M = d: every orbit vector (on the labels) is the combination of the d basis orbit
-        # vectors that its coordinates on Q give (rank >= d holds since M maps onto Q)
-        assert res['dimM'] == d, 'dim M'
-        Bt2 = [list(x) for x in zip(*[M.coord(gens[i], psi) for i in basis])]
-        for g in gens + [M.push(g) for g in gens]:
-            lam = _solve_square(Bt2, M.coord(g, psi))
-            assert [sum(l * gens[i][k] for l, i in zip(lam, basis)) for k in range(M.L)] == g, 'dim M'
-    else:
-        _check_lp(res['embed'], res['embed_cert'], rays, effs, d)
-    if res['label'] == 'mixing':
-        for key, dec in res['exponent'].items():
-            _check_exponent(key, dec, rays, A, effs, d)
+    summary['ctx'] = (rays, A, unit, effs, d)
     return summary
+
+
+def check_preconditions(pcert, rays, effs, unit, d):
+    """AMEND-2 B3: the effects span Q*, u - e = sum lambda_j e_j with lambda >= 0 for every
+    effect e (certificate verified), and the rays span Q."""
+    assert _rank(effs) == d, 'non-spanning'
+    comp = [[Fr(x) for x in lam] for lam in pcert['comp']]
+    assert len(comp) == len(effs), 'complement certificate count'
+    for e, lam in zip(effs, comp):
+        assert all(x >= 0 for x in lam) and len(lam) == len(effs), 'complement certificate sign'
+        assert [sum(l_ * f[c] for l_, f in zip(lam, effs)) for c in range(d)] == \
+            [Fr(unit[c]) - Fr(e[c]) for c in range(d)], 'not complement-closed'
+    assert _rank(rays) == d, 'rays not spanning'
+    return True
+
+
+def check_precondition_failure(name, info, rays, effs, unit, d):
+    """Independent confirmation of a failed B3 precondition: a rank below d for 'non-spanning' and
+    'rays not spanning'; a verified Farkas vector for 'not complement-closed'."""
+    if name == 'non-spanning':
+        return _rank(effs) < d
+    if name == 'rays not spanning':
+        return _rank(effs) == d and _rank(rays) < d
+    assert name == 'not complement-closed'
+    if _rank(effs) != d:
+        return False
+    e = effs[info['effect']]
+    y = [Fr(t) for t in info['farkas']]
+    return (all(_dot(y, f) >= 0 for f in effs)
+            and _dot(y, [Fr(unit[c]) - Fr(e[c]) for c in range(d)]) < 0)
+
+
+def check_decomposition(pairs, rays, effs, d):
+    """AMEND-2 B4 (L4, L6): Id = sum s x w^T with s >= 0, every x in the effect-dual cone
+    (e.x >= 0 for every effect) and every w in the state-dual cone (w.rho >= 0 for every ray)."""
+    tot = [[Fr(0)] * d for _ in range(d)]
+    for s, x, w in pairs:
+        s = Fr(s)
+        x = [Fr(t) for t in x]
+        w = [Fr(t) for t in w]
+        assert s >= 0, 'coefficient'
+        assert all(_dot(e, x) >= 0 for e in effs), 'effect-dual membership'
+        assert all(_dot(w, r) >= 0 for r in rays), 'state-dual membership'
+        for i in range(d):
+            for j in range(d):
+                tot[i][j] += s * x[i] * w[j]
+    assert tot == [[Fr(int(i == j)) for j in range(d)] for i in range(d)], 'identity'
+    return True
+
+
+def check_farkas_matrix(Y, rays, effs, d):
+    """A given Farkas matrix (B3's preregistered square certificate): both generator lists
+    re-enumerated here, x^T Y w >= 0 on every generator pair and tr Y < 0."""
+    Y = [[Fr(t) for t in row] for row in Y]
+    X = _gens_by_enumeration(effs, d)
+    W = _gens_by_enumeration(rays, d)
+    for x in X:
+        for w in W:
+            assert sum(x[i] * Y[i][k] * w[k] for i in range(d) for k in range(d)) >= 0, 'Farkas pair'
+    assert sum(Y[i][i] for i in range(d)) < 0, 'Farkas trace'
+    return True
 
 
 def _gens_by_enumeration(cons, d):
