@@ -2,7 +2,7 @@
 
 ## Standing
 
-Branch `research/fincap3-914-20261207`, from FINCAP-2's head `cbd4a0232cd090bac6bbfe9292bcc37ec294ed31` (branch `research/fincap2-914-20261207`, which contains FINCAP-MIN at `c3181af1cf145ac374a03f1ac131d28785b0b46d` and `main` at `2f8544bbd283031068d58b85402967915ad7ea9e`). Executed under the owner's approval recorded at #914 comment 7480887173 (`amaybaum`, 2026-12-07), and resumed past a disk-space stop under the owner's approval at #914 comment 7482199278 (see Discrepancies). The plan is #914 comment 7480676008, reproduced in `PLAN.md` without its posting preface. Not merged. No posit-ledger change is made or proposed. The one independent non-author result review the plan provides for has not yet been made.
+Branch `research/fincap3-914-20261207`, from FINCAP-2's head `cbd4a0232cd090bac6bbfe9292bcc37ec294ed31` (branch `research/fincap2-914-20261207`, which contains FINCAP-MIN at `c3181af1cf145ac374a03f1ac131d28785b0b46d` and `main` at `2f8544bbd283031068d58b85402967915ad7ea9e`). Executed under the owner's approval recorded at #914 comment 7480887173 (`amaybaum`, 2026-12-07), and resumed past a disk-space stop under the owner's approval at #914 comment 7482199278 (see Discrepancies). The plan is #914 comment 7480676008, reproduced in `PLAN.md` without its posting preface. Not merged. No premise change is made or proposed (§A.50 item 6); posit (xv) stays unchanged in the posit ledger of `papers/Main.md`, and no hidden-sector finiteness is put in its place: finite `H` appears only in realizations exhibited or as the class of a necessity result. The one independent non-author result review the plan provides for has not yet been made.
 
 ## Goal link (§A.47)
 
@@ -31,10 +31,12 @@ GREEN  CC1 S4 fails WF and both realizability classes; FC3e holds (r1n_k0)
 GREEN  CC2 shift: AB = I, finite row supports, fails FCR, not a permutation (w_shift)
 GREEN  CC3 Z translation: a permutation failing FCR (w_zshift)
 GREEN  CC4 Bern(0.6)/Bern(0.4), weights 1/2: cmiG < p0 delta^2 / log 2 (n2_ctr)
-GREEN  CC5 one proof replaced by sorry: C1 and C2 turn red, so every verdict is void
+GREEN  CC5 one proof replaced by sorry: the copy builds and n4c_ctrl alone gains sorryAx, so C1 and C2 turn red and every verdict is void
 ```
 
 C3 in detail. `c3_r1`: on a finite `V`, WF is the kernel's class (S) (`Stochastic`), and R1's classes `GRev` and `GQfb` coincide with the kernel's `RevRealizable` and `QfbRealizable`, through `finite_horizon_equivalence`. `c3_n2`: on finite alphabets a lower bound on `cmiG` is a lower bound on the kernel's `cmi` (`g0_alph`). `c3_w`: on a finite carrier FCR holds, so `w_perm` gives the conclusion of `n1c_fin`. `c3_e1`: the system of E1 is not periodic, and N5's condition (finite `V` and (finite `H` or `|V| ≤ 1`)) fails for `Bool × ℤ`, as `n5` requires.
+
+CC1's "fails WF" is proved inside `r1n_k0`, whose statement carries its consequences ¬GQfb and ¬GRev; CC2's `AB = I` and non-permutation are FINCAP-MIN's `t1_one_sided_fails`, from which `w_shift` derives ¬FCR.
 
 ## Verdicts
 
@@ -82,7 +84,7 @@ Kernel witnesses (§A.34, one per direction where the verdict is NS):
 ## What the kernel work exposed
 
 1. **The representation equivalence reads a window, not the carrier.** On any visible carrier the three classes coincide exactly on the WF laws (R1). WF is not weakened to the entropic condition FC3e within finite-`H` realizations: at `K = 1` the visible root `X_0 = 0` admits at most `|H|` trajectories, while the geometric law needs infinitely many (R1n); with `H = ℕ` the same law is realized, so this necessity is relative to finite `H`.
-2. **Main's intervention dilation holds in Main's form on any visible carrier.** One prior `μ` on a finite `H`, one bijection `φ` and one `I_a` per action realize every action's one-step law under the initial law `P_0 ⊗ μ` (N4a), with WF of `P_0` and of the finitely many conditionals as the only finiteness read. The response table stores one outcome per context (state of the window, action), and `I_a` writes the action into a hidden slot.
+2. **Main's intervention dilation, in its one-step case, holds in Main's form on any visible carrier.** One prior `μ` on a finite `H`, one bijection `φ` and one `I_a` per action realize every action's one-step law under the initial law `P_0 ⊗ μ` (N4a), with WF of `P_0` and of the finitely many conditionals as the only finiteness read. The response table stores one outcome per context (state of the window, action), and `I_a` writes the action into a hidden slot.
 3. **The finite-carrier obstruction counts laws, not actions.** On a finite carrier one bijection and one prior realize only finitely many distinct one-step laws (`n4c`), so the alphabet `ℕ` with pairwise distinct laws has no realization; the alphabet `ℕ` with equal laws is served by one `I_0`.
 4. **The readback lemma off finite alphabets.** With the sharp Pinsker constant (in the form `3(x-y)²/(2(x+2y))` summed by Sedrakyan's inequality), two histories of weight at least `p₀` with a common present and next-step laws at total-variation distance at least `δ` give `cmiG ≥ p₀δ²` in nats, on a finite sample space with variables in arbitrary types (N2). In bits this is `p₀δ²/ln 2`, Main's figure; the countercontrol shows that the same figure is not a lower bound in nats (CC4: `cmiG ≈ 0.0201 < 0.02/ln 2 ≈ 0.0289`).
 5. **A per-root condition weaker than (xv) gives the stochastic-inverse step.** Finite forward closure per root suffices on any carrier (`w_perm`); it holds for the identity on `ℕ`, is not necessary (`ℤ` translation), and finite row supports do not give it (the shift).
@@ -97,11 +99,12 @@ Productive by the plan's rule: N4a in Main's form and N2 in its quantitative for
 - ELABORATING: R1 (it lifts `t4_restrict` by an identity extension); N4c (the condition is the number of distinct laws).
 - CONFIRMING: R1n and N4b (WF necessary relative to finite-`H` realizations, by the pigeonhole on one visible root).
 
-Assumption-watch marker: within this unit's results, where a statement of the corpus uses the finiteness of the visible carrier for the representation equivalence, the intervention dilation or the readback lemma, the kernel statements here use only finiteness of the observed window (WF) or of the sample space, with finite `H` appearing only in the realization exhibited.
+Assumption-watch marker: within this unit's results, where a statement of the corpus uses the finiteness of the visible carrier for the representation equivalence, the one-step intervention dilation or the readback lemma, the kernel statements here use only finiteness of the observed window (WF) or of the sample space, with finite `H` appearing only in the realization exhibited.
 
 ## Open items
 
 - W's corollary for rooted maps under an arbitrary hidden prior: not kernel-checked within W's cap (see Discrepancies).
+- The intervention dilation at horizons K > 1 (Main §3.4's action-labelled comb, with its history ledger) on an arbitrary visible carrier: not kernel-checked; N4a is its one-step case.
 - N2 on a finitely supported law over an infinite sample space: not kernel-checked; N2 assumes a finite sample space, as FINCAP-2's G0 does.
 - Whether FCR is implied by any observer-side condition stated in Main is not decided here.
 - Owner question (not answered here, §A.50 item 6, subject to §A.29's Layer-0 test): whether (xv) should be restated as an observer-side window condition (WF) in view of R1, N4a and N2.
@@ -112,16 +115,17 @@ Assumption-watch marker: within this unit's results, where a statement of the co
 2. **N4a's window.** N4a's hypotheses place `P_0` and every conditional at a state of positive `P_0` in one finite window `W`; this is equivalent to WF of `P_0` and of the finitely many conditionals (the window is the union of their supports). The conclusion is stated as the joint law `P_0(x) · P(X_1 = y | x, a)`.
 3. **`GQfb`.** R1's third class is the Born law of a kernel `QfbReal W K` on a finite alphabet `W`, pushed into `V` by a readout `ι : W → V`.
 4. **R1n's FC3e at `K = 1`.** FC3e for the `K = 1` law is shown through its marginal process: `X_0 = δ_0` holds by definition and `X_1` is geometric (`pg_law`), S4's law, which satisfies FC3e (`FinCapMin.s4`).
-5. **W's rooted-map corollary.** The plan lists a corollary for rooted maps under any hidden prior "if lines allow"; it did not fit W's 50-line cap. W is recorded at its strongest proved form, the matrix statement.
+5. **W's rooted-map corollary.** The plan lists a corollary for rooted maps under any hidden prior; it did not fit W's 50-line cap, and W is recorded at its strongest proved form, the matrix statement, as plan §7 provides for a capped target.
 6. **N2's form.** The kernel statement is in nats, the kernel's unit; the bits form is the same bound divided by `log 2` and is not stated separately. Weights are joint probabilities `P(a = x_i, b = y)`, and the gap is an L1 distance `≥ 2δ` over the value set of `c`. The fallback N2q was not needed.
-7. **Imports and controls.** The record file imports `Mathlib.Analysis.Complex.ExponentialBounds` for the bound `log 2 < 0.6931471808` used by CC4. C4 builds FINCAP-2's file as well as FINCAP-MIN's, since the record file imports both. CC5 is a script check: a copy with one proof replaced by `sorry` is built and C1 and C2 must turn red on it. The script exits nonzero if any CC line is red; verdicts are gated on C0–C4.
+7. **Imports and controls.** The record file imports `Mathlib.Analysis.Complex.ExponentialBounds` for the bound `log 2 < 0.6931471808` used by CC4. C4 builds FINCAP-2's file as well as FINCAP-MIN's, since the record file imports both. CC5 is a script check: a copy with one proof replaced by `sorry` is built and C1 and C2 must turn red on it. Verdicts are printed only when C0–C4 and CC1–CC5 are all green.
+8. **CC5 tightened after review.** As first committed, CC5 also passed when the mutated copy failed to build; the independent result review found this, and CC5 now requires the copy to build and `n4c_ctrl` alone to gain `sorryAx`. Verdict printing is gated on the countercontrols as well. The verdicts are unchanged.
 
 ## Support off `main` (§A.42 item 8)
 
 | Reference | Used by | Classification |
 |---|---|---|
-| FINCAP-2, branch `research/fincap2-914-20261207` at `cbd4a0232cd090bac6bbfe9292bcc37ec294ed31`, `lean/FinCap2.lean` | C4; R1 (`transport`), N2 (`cmiG`, `cod`, `Img`, `g0_alph`), W (`RInv`, `IsPerm`, `disjoint_rows`, `hasSum_one_ne_zero`, `n1c_fin` in C3), E1 (`GRoot`, `gMap`, `GPer`, `n5` in C3) | Support off `main`: a gap, closed only by landing with or after FINCAP-2. This branch contains `cbd4a023` as an ancestor. |
-| FINCAP-MIN, branch `research/fincap-min-914-20261206` at `c3181af1cf145ac374a03f1ac131d28785b0b46d`, `lean/FinCapMin.lean` | C4; R1 (`t4_restrict`), R1n (`geom`, `geom_law`, `s4`, `t4_fails_fc3e`), W (`RowStoch`, `point_of_one`, `shiftP`, `t1_one_sided_fails`) | Support off `main`: a gap, closed only by landing with or after FINCAP-MIN. This branch contains `c3181af1` as an ancestor. |
+| FINCAP-2, branch `research/fincap2-914-20261207` at `cbd4a0232cd090bac6bbfe9292bcc37ec294ed31`, `lean/FinCap2.lean` | C4; R1 (`transport`), N2 and CC4 (`cmiG`, `cod`, `Img`, `g0_alph`), W (`RInv`, `IsPerm`, `disjoint_rows`, `hasSum_one_ne_zero`, `n1c_fin` in C3), E1 (`GRoot`, `gMap`, `GPer`, `n5` in C3) | Support off `main`: a gap, closed only by landing with or after FINCAP-2. This branch contains `cbd4a023` as an ancestor. |
+| FINCAP-MIN, branch `research/fincap-min-914-20261206` at `c3181af1cf145ac374a03f1ac131d28785b0b46d`, `lean/FinCapMin.lean` | C4; R1 (`t4_restrict`), R1n (`geom`, `geom_law`, `s4`, `S4`, `FC3e`, `Proc`, `pt`, `pt_ent`, `geom_ent`, `ent`, `t4_fails_fc3e`), W (`RowStoch`, `point_of_one`, `shiftP`, `t1_one_sided_fails`) | Support off `main`: a gap, closed only by landing with or after FINCAP-MIN. This branch contains `c3181af1` as an ancestor. |
 | #914 comments 7480676008 (plan), 7480887173 (approval), 7482199278 (resumption), 7479733543 (owner direction) | Plan text, authorization and goal link | Provenance |
 
 Everything else used is on `main` at the base: the OIBridge library (`Equivalence`, `FiniteEntropy`) and Mathlib. The OIBridge library used for checking was built from `4a2c1d9bbffd72e13936fa194c1f607e90854a0e`, whose `verification/lean-mathlib/` tree is identical to this branch's (`01399f470f2c1c04a6eb35a7ee5eef01c8914029`).
@@ -142,7 +146,7 @@ SHA-256:
 48709b3b76b28354f827abf3a21b38ad3bcc9286fc8d4631371b8cf7fee001ce  PLAN.md
 66378d17b69dff8c7ecaa97cba1358c32746fe56de8ba4b4515dfd1f78fef868  lean/FinCap3.lean
 92a1ba2b4ad27e22f2df49edf32246ea77ce02bb56c14348c67b83a3cf2bbd1d  lean/FinCap3.out
-5a8158f08c7afa90d9a1ccc9f5e9483dca266f4767faf93fe0f176562d74be4b  comp/verdicts.py
+7650f6dd2bab0e006e8f87243ec5be653e557681bfea29d01e27a52f0a49405d  comp/verdicts.py
 4a6c90263144b6ac35456f3e8024b62eb8b8d5ccacb650558012a55ba7f7872d  ../fincap2-914-20261207/lean/FinCap2.lean
 af9b599868c9104003159133924cf3a8c8dc7d8a40f295776f8073aca5b952df  ../fincap-min-914-20261206/lean/FinCapMin.lean
 ```

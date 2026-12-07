@@ -101,14 +101,17 @@ def main():
         ("CC3 Z translation: a permutation failing FCR (w_zshift)", clean([P + "w_zshift"])),
         ("CC4 Bern(0.6)/Bern(0.4), weights 1/2: cmiG < p0 delta^2 / log 2 (n2_ctr)",
          clean([P + "n2_ctr"])),
-        ("CC5 one proof replaced by sorry: C1 and C2 turn red, so every verdict is void",
-         src_bad != src and not c1(src_bad) and not c2(bax)),
+        ("CC5 one proof replaced by sorry: the copy builds and n4c_ctrl alone gains sorryAx, "
+         "so C1 and C2 turn red and every verdict is void",
+         src_bad != src and brc == 0 and not c1(src_bad) and not c2(bax)
+         and len(bax) == N_PRINTED and "sorryAx" in bax.get(P + "n4c_ctrl", set())
+         and all(bax.get(n) == ax[n] for n in ax if n != P + "n4c_ctrl")),
     ]
     green = True
     for name, ok in controls + counter:
         print(("GREEN  " if ok else "RED    ") + name)
         green = green and ok
-    if not all(ok for _, ok in controls):
+    if not all(ok for _, ok in controls + counter):
         print("VOID: a control failed; no verdict is printed.")
         return 1
 
