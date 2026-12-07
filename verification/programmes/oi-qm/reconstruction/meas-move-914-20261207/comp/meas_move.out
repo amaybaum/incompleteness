@@ -75,3 +75,18 @@ MOVE-REDUCES: A moving record satisfies M2 for the joint holder over its window,
 ACCESS-NEEDS-INTERFACE: D2 separates the delay line from the decoupled carrier for a reader family fixed before evaluation, and does not with unrestricted region readers on the bare wire.
 RING-CONE: the formula k(t) = min(2 tau + 1, 2(qL/2 - tau) + 1, L) is kernel-proved for all even L and odd q > 1; the computed table (L <= 10, q in {3, 5}) agrees.
 FRAME-NEEDED: No criterion in MM7's class separates the bare wire from same-holder retention under the identity dynamics.
+
+## D2 separation by (s, w): delay line, {tap} vs decoupled carrier, {tap}
+  Y: D2 holds on the tapped delay line and fails on the decoupled carrier; n: otherwise
+  s:      0  1  2  3  4  5  6  7  8  9 10 11 12
+  w = 0:  Y  Y  Y  Y  n  Y  Y  Y  n  Y  Y  Y  n
+  w = 1:  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y
+  w = 2:  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y
+  w = 3:  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y
+  no separation at (s, w; D2 tapped, D2 decoupled): (4, 0; False, False), (8, 0; False, False), (12, 0; False, False)
+
+## Joint holder over [1, 1 + w] on the bare wire: (M1) at s = 1
+  w = 0: cells [1]: M1 holds
+  w = 1: cells [1, 2]: M1 holds
+  w = 2: cells [1, 2, 3]: M1 holds
+  w = 3: cells [1, 2, 3, 0]: M1 fails

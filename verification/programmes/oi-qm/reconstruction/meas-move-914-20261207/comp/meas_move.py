@@ -487,4 +487,31 @@ else:
         out("FRAME-NEEDED: No criterion in MM7's class separates the bare wire from same-holder "
             "retention under the identity dynamics.")
 
+# ---- appended output (result review F1, F2); the lines above are unchanged ----
+out()
+out("## D2 separation by (s, w): delay line, {tap} vs decoupled carrier, {tap}")
+out("  Y: D2 holds on the tapped delay line and fails on the decoupled carrier; n: otherwise")
+out("  s:     " + " ".join(f"{s:2d}" for s in range(0, 13)))
+nosep = []
+for w in range(0, 4):
+    row = []
+    for s in range(0, 13):
+        t_ok = d2(dlT, [("tap", tap)], dl_hold, s, w, f_dl)[0]
+        c_ok = d2(dl0, [("tap", tap)], dl_hold, s, w, f_dl)[0]
+        sep = t_ok and not c_ok
+        row.append(" Y" if sep else " n")
+        if not sep:
+            nosep.append((s, w, t_ok, c_ok))
+    out(f"  w = {w}: " + " ".join(row))
+out("  no separation at (s, w; D2 tapped, D2 decoupled): "
+    + (", ".join(f"({s}, {w}; {t}, {c})" for s, w, t, c in nosep) if nosep else "none"))
+
+out()
+out("## Joint holder over [1, 1 + w] on the bare wire: (M1) at s = 1")
+for w in range(0, 4):
+    cells = [(1 + i) % 4 for i in range(w + 1)]
+    oj = (lambda cs: (lambda x: tuple(x[j] for j in cs)))(cells)
+    r = m1(bare, oj, lambda x: x[0], lambda x: x[1:], 1, f_bw)
+    out(f"  w = {w}: cells {cells}: M1 {'holds' if r else 'fails'}")
+
 print("\n".join(lines))

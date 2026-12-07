@@ -16,7 +16,7 @@ This is the result of the unit plan in `PLAN.md`. The plan was posted on #914 as
 
 **No status change.** This unit edits no frozen record, paper, book chapter, posit-ledger entry or MEAS-REC file. Statuses change only by owner decision on this result.
 
-**Review.** The independent non-author result review is owed. Nothing below has been reviewed.
+**Review.** One independent non-author result review was made at `3da78b2f`, with verdict ACCEPT WITH FIXES. Its fixes F1–F9 are applied in this commit.
 
 ## 1. Definitions (plan section 2, as kernel definitions)
 
@@ -46,7 +46,7 @@ Layers: K is kernel-checked (Lean v4.33.0, with only `propext`, `Classical.choic
 | MM2, (M1) | With `τ = φ`, the relabelled holder fails (M1) whenever the original holds `f` at `s`. | `relabel_self_not_M1`, `MM2_bw_not_M1` | K |
 | MM3 | For bijective `φ`, a record held at `s` is retained, in the sense of D0, for every `w` along the orbit of `φ`. On the bare wire, D1 holds for every `s` and `w`. | `MM3_orbit`, `bw_D1` | K |
 | MM4 (general) | A fresh, screened successor hop is an access event by the next holder. With the next holder in `𝔇`, such a hop turns D0 into D2. | `hop_access`, `D2_of_hop` | K |
-| MM4 (bare wire) | With all cells as readers, D2 holds for every `s` and `w`, and the reader cell differs from the holder at `a`. | `bw_D2` | K |
+| MM4 (bare wire) | With all cells as readers, D2 holds for every `s` and `w`. The proof's access event is by cell `s + 1` at `a = s`; the statement records only `(s + 1) mod 4 ≠ s mod 4`. | `bw_D2` | K |
 | MM4 (isolated latch) | D0 holds for every `s` and `w`, and D2 fails with every region disjoint from the latch. | `control_iso_latch` | K |
 | MM5 (→) | D2 implies D0, for every reader family. | `MM5_D2_D0` | K |
 | MM5 (D0 does not imply D2) | Decoupled carrier with the tap as reader: D0 and D1 hold for every `s` and `w`, and D2 fails for every `s` and `w`. | `control_dl0` | K |
@@ -71,7 +71,7 @@ Each row is evaluated twice: by a kernel proof and by an exhaustive computation 
 | Control | Must show | Kernel | Computed |
 | --- | --- | --- | --- |
 | Delay line, tap decoupled | D0 and D1 pass for every `w`; D2 fails. | `control_dl0` (every `s` and `w`) | pass |
-| Delay line, `𝔇 = {tap}` | D2 passes exactly at tap-phase times (W1). | `dlT_tap_completion`: the completion times are `t ≡ 0 (mod 4)` with `t ≥ 4`. `control_dlT` gives `MeasT2` at `s = 1`, `w ≤ 1`. | pass; completion times `[4, 8, 12, 16]` |
+| Delay line, `𝔇 = {tap}` | D2 passes exactly at tap-phase times (W1). | `dlT_tap_completion`: the completion times are `t ≡ 0 (mod 4)` with `t ≥ 4`. `control_dlT` gives `MeasT2` at `s = 1`, `w ≤ 1`. | pass; completion times `[4, 8, 12, 16]`; access start times every `a ≤ 12` except `4, 8, 12` (any `k`), and `3, 7, 11` with `k = 1` |
 | `wireLatch`, `𝔇 = {latch}` | D2 passes at the latch time, and (A3) holds. | `control_wire_latch_D2`: `a = 1`, `k = 1`; the latch already holds at `2..4`. | pass; start times `[0, 1]` |
 | Isolated latch, readers disjoint from it (W4) | D0 passes for every `w`; D2 fails. | `control_iso_latch` | pass |
 | `plate`, `𝔇 = {plate cell}` | D2 passes at the trigger time. | `control_plate_D2` (`a = 0`) | pass |
@@ -111,7 +111,7 @@ RING-CONE: the formula k(t) = min(2 tau + 1, 2(qL/2 - tau) + 1, L) is kernel-pro
 FRAME-NEEDED: No criterion in MM7's class separates the bare wire from same-holder retention under the identity dynamics.
 ```
 
-NO-SEPARATION is not printed: at both `w = 1` and `w = 0`, D2 with the designated tap separates the delay line from the decoupled carrier. RING-CONE-FAILS is not printed.
+NO-SEPARATION is not printed: at `s = 1` (W2), at both `w = 1` and `w = 0`, D2 with the designated tap separates the delay line from the decoupled carrier. At `w = 0` the separation depends on `s`: it fails at `s = 4, 8, 12` (computed for `s ≤ 12`), where (A2) fails because the tap holds the record at `a = s`. RING-CONE-FAILS is not printed.
 
 ## 5. What Lean exposed
 
@@ -119,23 +119,23 @@ NO-SEPARATION is not printed: at both `w = 1` and `w = 0`, D2 with the designate
    - The joint holder over a window carries every D0 record as an M2 record.
    - An orbit of a commuting symmetry is same-holder retention for the relabelled dynamics.
 
-   Both reductions lose (M1). The joint holder and the relabelled holder already contain the target's state at time `0` (`MM1_joint_not_M1`, `relabel_self_not_M1`). The moving description is therefore not redundant once (M1) is required.
+   The relabelling with `τ = φ` loses (M1) whenever the original holder holds `f` at `s` (`relabel_self_not_M1`). The joint holder can lose it: on the bare wire over `[1, 4]` it contains cell `0`, which holds the target's state at time `0` (`MM1_joint_not_M1`); over `[1, 1 + w]` with `w ≤ 2` it meets (M1) (computed). The moving description is therefore not redundant in general once (M1) is required.
 2. **D0 and D1 alone admit every transmission.** For bijective `φ`, every record held once is held for every window along the orbit of `φ` itself (`MM3_orbit`). This holds even where `no_eternal_record` bars every fixed holder. D1's restriction to a declared group and region class is what separates it from D0, and that restriction carries no access content.
-3. **Accessibility is relative to an interface.** With an unrestricted region reader family, every fresh, screened hop of a lossless wire is an access event (`hop_access`, `D2_of_hop`, `bw_D2`). D2 then separates nothing on the bare wire. With a reader family fixed per system before evaluation, D2 separates the delay line from the decoupled carrier at every `s` and `w` (`control_dl0`, `control_dlT`). The distinction the owner draws is thus captured relative to a declared reader family, not from the dynamics alone. This is the outcome named in plan section 10.
-4. **A frame-free criterion cannot draw it.** Every criterion invariant under MM2's relabelling treats the bare wire's moving cell as it treats a fixed cell under the identity dynamics (`MM7_no_go`). (M1) and a lab-frame reader family break that invariance (`M1_not_relabelInvariant`, `D2_not_relabelInvariant`). Any criterion that separates a moving record from same-holder retention therefore depends on a frame: a fixed target/environment split or a lab-fixed reader family.
+3. **Accessibility is relative to an interface.** With an unrestricted region reader family, every fresh, screened hop of a lossless wire is an access event (`hop_access`, `D2_of_hop`, `bw_D2`). D2 then separates nothing on the bare wire. With a reader family fixed per system before evaluation, D2 separates the delay line from the decoupled carrier at `s = 1`, `w ≤ 1` (`control_dl0`, `control_dlT`). By computation over `s ≤ 12` and `w ≤ 3`, it separates them at every `w` from `1` to `3`; at `w = 0` it does not at `s = 4, 8, 12`, where the tap already holds the record at `a = s` and D2 fails on both systems. The distinction the owner draws is thus captured relative to a declared reader family, not from the dynamics alone. This is the outcome named in plan section 10.
+4. **A frame-free criterion cannot draw it.** Every criterion invariant under MM2's relabelling that holds for a fixed cell under the identity dynamics holds for the bare wire's moving cell (`MM7_no_go`); the converse is the class's defining equivalence and is not stated as a separate theorem. (M1) and a lab-frame reader family break that invariance (`M1_not_relabelInvariant`, `D2_not_relabelInvariant`). Any criterion that separates a moving record from same-holder retention is therefore not invariant under MM2's relabelling; (M1), through its fixed target/environment split, and a lab-fixed reader family are two such criteria.
 5. **On the native ring, the record does not move in a bounded holder.** For every additive second-order update, the least region holding a site's initial pair is the support of the propagator, and it is unique (`least_region`). On the ring this support is the light-cone interval of radius `τ`, then the whole ring, then the interval of radius `qL/2 − τ` about the antipodal site (`MM6_ring`). Between `L/2` and `qL/2 − L/2` steps, only the whole ring holds the pair (`MM6_whole_ring`). The record spreads and refocuses rather than travelling as a bounded moving holder.
 6. **A readout coupling breaks D1's declared symmetry.** This is computed, not kernel-checked. For the tapped delay line and for `wireLatch`, `MeasT1` fails at `w = 1` and passes at `w = 0`.
    - The tap reads one fixed cell, so no nontrivial wire translation commutes with the tapped dynamics.
    - For `wireLatch` the declared group is trivial (W3).
    - The identity alone retains no moving record for a step.
 
-   D1 holds only where the dynamics has the declared symmetry, so it fails on the systems whose records are read.
+   On these two systems D1 fails at `w = 1` because the declared group contains no nontrivial translation commuting with the dynamics.
 
 ## 6. Classification (§A.31)
 
 The productivity test is met: the unit yields facts stronger than restating the definitions, and they constrain the definition of accessible records.
 
-- **NEW.** Item 3 and item 4: accessibility relative to a declared interface, and the relabelling no-go. This is a structural blind spot in any frame-free definition of a moving record.
+- **ELABORATING.** Item 3 and item 4: accessibility relative to a declared interface, and the relabelling no-go. Plan section 10 named this outcome in advance; the unit establishes it in the kernel for the stated systems and class.
 - **NEW.** Item 5: the least holding region is the propagator support for any additive second-order update, and the ring has no bounded moving holder.
 - **POSITIVE.** Item 1: moving records reduce to M2 for the joint holder, with the (M1) caveat.
 - **CONFIRMING.** Item 2: MM3, as the plan expected.
@@ -145,7 +145,6 @@ Assumption-watch marker, carried from plan section 7: D0's time-indexed trajecto
 
 ## 7. Open items
 
-- The independent non-author result review is owed.
 - Whether a reader family can be defined from `φ` alone without a minimum-duration exclusion (plan section 10). Any candidate is a new question, to be separately preregistered.
 - MM6 for `q = 2`, for odd `L` and for other lattices. `region_holds_iff` and `least_region` apply to any additive update. The closed form is proved only for the ring with even `L` and odd `q > 1`.
 - Item 6 of section 5 at kernel level (`MeasT1` at `w = 1` for the tapped delay line and `wireLatch`).
@@ -174,6 +173,7 @@ Assumption-watch marker, carried from plan section 7: D0's time-indexed trajecto
    - W4: "all regions disjoint from" the isolated latch are the empty region and `{c}`, as masked readers.
    - W5: the `wireLatch` holder trajectory is wire cell `0` at `t = 0`, wire cell `1` at `t = 1`, and the latch from `t = 2`.
    - W6: on the bare wire the reader family is every single cell, and the access found must use a cell other than the holder at `a`.
+7. **RING-CONE scope (plan section 5).** The plan states the formula for every even `L` and odd `q`. At `q = 1` every site value is `0`, the propagator support and the least holding region are empty, and the formula, which is at least `1`, fails at `(L, q, t) = (2, 1, 0)`; no record exists there ((M3) fails). The kernel theorem and the printed label are stated for odd `q > 1`, and the label differs from the plan's template only by that bound.
 
 ## 9. Off-`main` references (§A.42 item 8)
 
@@ -189,9 +189,9 @@ Assumption-watch marker, carried from plan section 7: D0's time-indexed trajecto
 ## 10. Recipe and digests
 
 **Lean.**
-- Toolchain: Lean v4.33.0 and Mathlib `db584cd6d46c92f209a44c0f1c829460d327499d`. `OIBridge` is built from `main` (`verification/lean-mathlib`).
+- Toolchain: Lean v4.33.0 and Mathlib `db584cd6d46c92f209a44c0f1c829460d327499d`. `OIBridge` is built from `main` at `2f8544bbd283031068d58b85402967915ad7ea9e` (`verification/lean-mathlib`).
 - Step 1. Build `ObsFoundRecord.olean` into a directory `D`, as in MEAS-REC's recipe.
-- Step 2. Compile `MeasRec.olean` into a directory `D2`:
+- Step 2. With `LEAN_PATH` set to `D` followed by the project's `LEAN_PATH`, compile `MeasRec.olean` into a directory `D2`:
 
   ```
   lean --root=<MEAS-REC lean dir> -o D2/MeasRec.olean MeasRec.lean
@@ -207,7 +207,7 @@ Assumption-watch marker, carried from plan section 7: D0's time-indexed trajecto
 python3 -I meas_move.py > meas_move.out
 ```
 
-It takes about 11 s and reads `../lean/MeasMove.out`.
+It takes about 15 s and reads `../lean/MeasMove.out`. After the label lines it prints the `(s, w)` D2-separation table for `s ≤ 12`, `w ≤ 3` and the joint-holder (M1) check over `[1, 1 + w]`, `w ≤ 3`, which sections 4 and 5 cite.
 
 Both runs are deterministic. A rerun of each matched the committed output byte for byte.
 
@@ -216,5 +216,5 @@ Both runs are deterministic. A rerun of each matched the committed output byte f
 | `PLAN.md` | `1256fb946c1a788c3af4802a36ade4c6353de4417eec92b550d69a5debc2dbf3` |
 | `lean/MeasMove.lean` | `41734e7ccc6253688b214237bbb610bd3bd2893fc9e8922d08cae572fc5f622b` |
 | `lean/MeasMove.out` | `7c41eee57d1ef47d660c6f43ce3e0b1ea54b007164ff90505d641b8660f40e4b` |
-| `comp/meas_move.py` | `e64906a745f4ee0eb316e35d5a106c07dd2312deb7ddf04d09c31eee21d91505` |
-| `comp/meas_move.out` | `9a6148bbad9331dd9bc3055ddc9441f7e767e3c616171a60f9a42ca96ce9cd68` |
+| `comp/meas_move.py` | `18f116bbe43b64e67678bfd91cea4ae7e50ca33334e2020893298a87a1cc418e` |
+| `comp/meas_move.out` | `6f33ce09edd9a116577ae0ba62678a30f3fd78d938a1864cd22d14c2046bfdff` |
