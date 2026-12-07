@@ -14,6 +14,8 @@ Kernel lemmas behind the structural shortcuts of AMEND-3 §C4–§C5.
 * T-sym (`t_sym`): an equivariant non-negative system `∑ s_j c_j = b` with `b` fixed has a
   solution iff it has a `G`-invariant one.
 * T-orb (`t_orb`): a linear equivalence permuting `P` permutes the extreme points of its hull.
+* `s3_lp_infeasible`: S3 in the coordinates of the run, from exact certificates (a positive
+  covector, one separating covector per ray, the effect-dual cone inside the ray cone).
 -/
 
 open Finset
@@ -147,6 +149,114 @@ theorem s3_not_simplexEmb [FiniteDimensional k Q] (S : Finset Q) (E : Set (Modul
   rw [Fintype.card_coe] at this
   omega
 
+/-- **S3 certificate, ray part.** A covector positive on every ray, and for each ray a covector
+negative on it and non-negative on the other rays, give T-full's hypotheses on the rays:
+non-zero, pairwise non-proportional, and extreme in their cone. -/
+theorem ray_hyps_of_sep (S : Finset Q) (u : Module.Dual k Q) (hu : ∀ σ ∈ S, 0 < u σ)
+    (hy : ∀ ρ ∈ S, ∃ y : Module.Dual k Q, y ρ < 0 ∧ ∀ σ ∈ S, σ ≠ ρ → 0 ≤ y σ) :
+    (∀ ρ ∈ S, ρ ≠ 0) ∧ (∀ ρ ∈ S, ∀ σ ∈ S, ∀ c : k, 0 < c → σ = c • ρ → σ = ρ) ∧
+    (∀ ρ ∈ S, ∀ y z : Q, InCone (k := k) S y → InCone (k := k) S z → y + z = ρ →
+      ∃ c : k, 0 ≤ c ∧ y = c • ρ) := by
+  classical
+  refine ⟨fun ρ hρ h0 => by simpa [h0] using hu ρ hρ, ?_, ?_⟩
+  · intro ρ hρ σ hσ c hc hσρ
+    by_contra hne
+    obtain ⟨y, hyρ, hyσ⟩ := hy ρ hρ
+    have := hyσ σ hσ hne
+    rw [hσρ, map_smul, smul_eq_mul] at this
+    nlinarith
+  · intro ρ hρ y z ⟨a, ha, hya⟩ ⟨b, hb, hzb⟩ hyz
+    set c := a + b with hcdef
+    have hc : ∀ q ∈ S, 0 ≤ c q := fun q hq => add_nonneg (ha q hq) (hb q hq)
+    have hsum : ρ = ∑ q ∈ S, c q • q := by
+      rw [← hyz, hya, hzb, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun q _ => by simp [hcdef, add_smul]
+    have split : ∀ f : Module.Dual k Q, f ρ = c ρ * f ρ + ∑ q ∈ S.erase ρ, c q * f q := by
+      intro f
+      conv_lhs => rw [hsum]
+      rw [map_sum, ← Finset.add_sum_erase _ _ hρ]
+      simp [smul_eq_mul]
+    obtain ⟨w, hwρ, hwσ⟩ := hy ρ hρ
+    have h1 : 0 ≤ ∑ q ∈ S.erase ρ, c q * w q := Finset.sum_nonneg fun q hq =>
+      mul_nonneg (hc q (Finset.mem_of_mem_erase hq)) (hwσ q (Finset.mem_of_mem_erase hq)
+        (Finset.ne_of_mem_erase hq))
+    have h2 : 0 ≤ ∑ q ∈ S.erase ρ, c q * u q := Finset.sum_nonneg fun q hq =>
+      mul_nonneg (hc q (Finset.mem_of_mem_erase hq)) (hu q (Finset.mem_of_mem_erase hq)).le
+    have sw := split w
+    have su := split u
+    have huρ := hu ρ hρ
+    have hcρ : c ρ = 1 := by nlinarith
+    have hz : ∑ q ∈ S.erase ρ, c q * u q = 0 := by rw [hcρ] at su; linarith
+    have hzero : ∀ q ∈ S.erase ρ, a q = 0 := by
+      intro q hq
+      have hqS := Finset.mem_of_mem_erase hq
+      have := (Finset.sum_eq_zero_iff_of_nonneg fun q hq => mul_nonneg
+        (hc q (Finset.mem_of_mem_erase hq)) (hu q (Finset.mem_of_mem_erase hq)).le).1 hz q hq
+      have hcq : c q = 0 := (mul_eq_zero.1 this).resolve_right (hu q hqS).ne'
+      have : a q + b q = 0 := by simpa [hcdef] using hcq
+      linarith [ha q hqS, hb q hqS]
+    refine ⟨a ρ, ha ρ hρ, ?_⟩
+    rw [hya, ← Finset.add_sum_erase _ _ hρ, Finset.sum_eq_zero fun q hq => by rw [hzero q hq,
+      zero_smul], add_zero]
+
+/-- **S3, certified form.** Rays with the separation certificates above, the effect-dual cone
+inside their cone, and more rays than the dimension: no simplex embedding. -/
+theorem s3_certified [FiniteDimensional k Q] (S : Finset Q) (E : Set (Module.Dual k Q))
+    (u : Module.Dual k Q) (hu : ∀ σ ∈ S, 0 < u σ)
+    (hy : ∀ ρ ∈ S, ∃ y : Module.Dual k Q, y ρ < 0 ∧ ∀ σ ∈ S, σ ≠ ρ → 0 ≤ y σ)
+    (hfull : ∀ x : Q, (∀ e ∈ E, 0 ≤ e x) → InCone (k := k) S x)
+    (hcard : Module.finrank k Q < S.card) : ¬ SimplexEmb (S : Set Q) E := by
+  obtain ⟨h1, h2, h3⟩ := ray_hyps_of_sep S u hu hy
+  exact s3_not_simplexEmb S E h1 h2 h3 hfull hcard
+
+/-- The dot-product functional of a coordinate vector. -/
+def dotL {d : ℕ} (a : Fin d → k) : Module.Dual k (Fin d → k) where
+  toFun v := a ⬝ᵥ v
+  map_add' v w := dotProduct_add a v w
+  map_smul' c v := dotProduct_smul c a v
+
+/-- **LP to embedding.** A feasible point of the B3 linear program in coordinates (columns
+`x_i w_iᵀ` with weights `s_i ≥ 0` summing to the identity, `x_i` non-negative on the effects,
+`w_i` non-negative on the rays) is a simplex embedding. -/
+theorem simplexEmb_of_lp {d : ℕ} {ι : Type} [Fintype ι] (S : Set (Fin d → k))
+    (E : Set (Fin d → k)) (s : ι → k) (x w : ι → Fin d → k) (hs : ∀ i, 0 ≤ s i)
+    (hx : ∀ e ∈ E, ∀ i, 0 ≤ e ⬝ᵥ x i) (hw : ∀ ρ ∈ S, ∀ i, 0 ≤ w i ⬝ᵥ ρ)
+    (hid : ∀ r c, ∑ i, s i * x i r * w i c = if r = c then 1 else 0) :
+    SimplexEmb S (dotL '' E) := by
+  refine ⟨ι, inferInstance, fun i => s i • x i, fun i => dotL (w i), ?_, ?_, ?_⟩
+  · rintro _ ⟨e, he, rfl⟩ i
+    simp only [dotL, LinearMap.coe_mk, AddHom.coe_mk, dotProduct_smul, smul_eq_mul]
+    exact mul_nonneg (hs i) (hx e he i)
+  · intro ρ hρ i
+    exact hw ρ hρ i
+  · intro v
+    funext r
+    simp only [dotL, LinearMap.coe_mk, AddHom.coe_mk, Finset.sum_apply, Pi.smul_apply,
+      smul_eq_mul, dotProduct]
+    have : ∀ i, (∑ c, w i c * v c) * (s i * x i r) = ∑ c, s i * x i r * w i c * v c := by
+      intro i; rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun c _ => by ring
+    simp_rw [this]
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.sum_mul, hid]
+    simp
+
+/-- **S3 in the coordinates of the run.** Under the certificates of `s3_certified`, the B3 linear
+program has no feasible point. -/
+theorem s3_lp_infeasible {d : ℕ} (S : Finset (Fin d → k)) (E : Set (Fin d → k))
+    (u : Fin d → k) (hu : ∀ σ ∈ S, 0 < u ⬝ᵥ σ)
+    (hy : ∀ ρ ∈ S, ∃ y : Fin d → k, y ⬝ᵥ ρ < 0 ∧ ∀ σ ∈ S, σ ≠ ρ → 0 ≤ y ⬝ᵥ σ)
+    (hfull : ∀ x : Fin d → k, (∀ e ∈ E, 0 ≤ e ⬝ᵥ x) → InCone (k := k) S x)
+    (hcard : d < S.card) :
+    ¬ ∃ (ι : Type) (_ : Fintype ι) (s : ι → k) (x w : ι → Fin d → k), (∀ i, 0 ≤ s i) ∧
+      (∀ e ∈ E, ∀ i, 0 ≤ e ⬝ᵥ x i) ∧ (∀ ρ ∈ (S : Set (Fin d → k)), ∀ i, 0 ≤ w i ⬝ᵥ ρ) ∧
+      ∀ r c, ∑ i, s i * x i r * w i c = if r = c then 1 else 0 := by
+  rintro ⟨ι, _, s, x, w, hs, hx, hw, hid⟩
+  refine s3_certified S (dotL '' E) (dotL u) hu (fun ρ hρ => ?_) (fun v hv => hfull v
+    fun e he => hv (dotL e) ⟨e, he, rfl⟩) (by simpa using hcard)
+    (simplexEmb_of_lp _ E s x w hs hx hw hid)
+  obtain ⟨y, h1, h2⟩ := hy ρ hρ
+  exact ⟨dotL y, h1, h2⟩
+
 end Emb
 
 section Sym
@@ -208,6 +318,10 @@ end Orb
 #print axioms t_full
 #print axioms t_simp
 #print axioms s3_not_simplexEmb
+#print axioms ray_hyps_of_sep
+#print axioms s3_certified
+#print axioms simplexEmb_of_lp
+#print axioms s3_lp_infeasible
 #print axioms t_sym
 #print axioms t_orb
 
