@@ -7,6 +7,9 @@ Reads every `.md` file under `papers/` (subdirectories included), `book/*.md` an
 (maximal runs of non-blank lines), and lists each paragraph that matches a term of plan section 7.1.
 Identifier: `<path>#<paragraph index>@L<first line>`. With `--text DIR` it also writes each file's
 hit paragraphs in full to DIR, for reading; that output is not part of the record.
+It also matches each hit paragraph of the consolidated book file to the chapter hit paragraph
+with the same text (whitespace normalized): `MIRROR <FULL id> <chapter id>`, `MIRROR-NONE` for a
+FULL paragraph with no such chapter paragraph, and `NOFULL` for a chapter paragraph with none.
 """
 import hashlib
 import re
@@ -72,6 +75,7 @@ def main():
     total_p = 0
     per_file = []
     rows = []
+    bodies = {}
     line_hits_rev3 = {}
     for f in files(repo):
         raw = git(repo, "show", f"{BASE}:{f}").decode("utf-8")
@@ -89,6 +93,7 @@ def main():
             total_p += len(hits)
             for pid, dig, ts, body in hits:
                 rows.append(f"{pid}\t{dig}\t{','.join(ts)}")
+                bodies[pid] = " ".join(body.split())
             if textdir:
                 with open(f"{textdir}/{f.replace('/', '__')}.txt", "w", encoding="utf-8") as fh:
                     for pid, dig, ts, body in hits:
@@ -104,6 +109,28 @@ def main():
         print(f"FILE {f} {n}")
     for r in rows:
         print(f"PARA {r}")
+    full = "book/The-Incompleteness-of-Observation-FULL.md"
+    chap = {}
+    for pid, b in bodies.items():
+        f = pid.split("#")[0]
+        if f.startswith("book/") and f != full:
+            chap.setdefault(b, []).append(pid)
+    fulltexts = set()
+    nm = nn = 0
+    for pid, b in bodies.items():
+        if pid.split("#")[0] != full:
+            continue
+        fulltexts.add(b)
+        if b in chap:
+            nm += 1
+            print(f"MIRROR {pid} {chap[b][0]}")
+        else:
+            nn += 1
+            print(f"MIRROR-NONE {pid}")
+    nofull = sorted(p for b, ps in chap.items() if b not in fulltexts for p in ps)
+    for p in nofull:
+        print(f"NOFULL {p}")
+    print(f"MIRROR-COUNTS matched {nm} unmatched {nn} chapter-without-FULL {len(nofull)}")
 
 
 if __name__ == "__main__":
