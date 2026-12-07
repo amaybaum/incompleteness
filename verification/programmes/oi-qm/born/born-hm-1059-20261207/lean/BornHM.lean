@@ -740,6 +740,23 @@ theorem cube_fw (M : Model 𝕜 H (Fin 8) R) {s t : ℕ}
     M hf h0 h1 hs ht hm2 (common_image_trivial cube κ hκ hpart s)
     (common_image_trivial cube κ hκ hpart t) y y'
 
+/-- FW on C6, over any finite commutative ring, for every pair of times. -/
+theorem C6_fw [DecidableRel (SimpleGraph.cycleGraph 6).Adj] (M : Model 𝕜 H (Fin 6) R) {s t : ℕ}
+    (hf : ∀ r, (r = 0 ∨ r = 1 ∨ r = s ∨ r = t) → M.f r = slice (SimpleGraph.cycleGraph 6) r)
+    (h0 : 0 ∈ M.T) (h1 : 1 ∈ M.T) (hs : s ∈ M.T) (ht : t ∈ M.T) (hm2 : HM2 M)
+    (y y' : Fin 6 → R) :
+    ∀ w ∈ M.S, (M.Q s).P y ((M.Q t).P y' w) = (M.Q t).P y' ((M.Q s).P y w) := by
+  let κ : Fin 6 → ZMod 2 := fun a => if a.val % 2 = 0 then 0 else 1
+  have hκ : ∀ a b, (SimpleGraph.cycleGraph 6).Adj a b → κ a ≠ κ b := by
+    simp only [SimpleGraph.cycleGraph_adj]; decide
+  have hpart : ∀ y, ∃ x, x ≠ y ∧ κ x = κ y := by decide
+  have hcond : ∀ k l, ∃ i, i ≠ k ∧ i ≠ l ∧ ¬ (SimpleGraph.cycleGraph 6).Adj l i := by
+    simp only [SimpleGraph.cycleGraph_adj]; decide
+  have htw : ∀ i, TwinCond (SimpleGraph.cycleGraph 6) i := fun i => twinCond_of_D _ i (by
+    revert i; simp only [TwinCondD, SimpleGraph.cycleGraph_adj]; decide)
+  exact fw_readouts_commute _ hcond htw M hf h0 h1 hs ht hm2
+    (common_image_trivial _ κ hκ hpart s) (common_image_trivial _ κ hκ hpart t) y y'
+
 /-- C4, given a `{0, 1}`-diagonal decomposition (B's window condition fails on C4): under `HM2`
 and `det` at `{0, 1, t}`, the readout at `t` is diagonal on each `S_x`, at every `t`; and
 `ℓ^K_t = 0` at every `t`, over any commutative ring. -/
@@ -908,6 +925,7 @@ end BornHM
 #print axioms BornHM.torus3_fw
 #print axioms BornHM.K33_fw
 #print axioms BornHM.cube_fw
+#print axioms BornHM.C6_fw
 #print axioms BornHM.C4_fh
 #print axioms BornHM.C4_ellK
 #print axioms BornHM.classical_meets

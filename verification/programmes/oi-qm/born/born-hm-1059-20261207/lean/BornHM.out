@@ -19,6 +19,7 @@
 'BornHM.torus3_fw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BornHM.K33_fw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BornHM.cube_fw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornHM.C6_fw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BornHM.C4_fh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BornHM.C4_ellK' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BornHM.classical_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
