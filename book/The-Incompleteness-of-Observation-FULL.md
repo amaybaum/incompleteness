@@ -715,7 +715,7 @@ The convergence has an external echo. A literature independent of this framework
 
 **Structural assumptions.** The reconstruction restricts attention to finite candidate substrates satisfying five properties:
 
-*(A2) Determinism.* The dynamics $\varphi: S \to S$ is a bijection — deterministic and reversible. Its status is two-part (Chapter 1, Lemma 3): the bijective substratum is a representation choice — the minimal recurrent bijective representative of the hidden dynamics, which for a finite system is the dynamics restricted to its eventual image, the states lying on its cycles — and injectivity is anchored by a dilemma argument with one structural prong (finiteness, for registered states in the eventual image) and one empirical prong (the observed statistics).
+*(A2) Determinism.* The dynamics $\varphi: S \to S$ is a bijection — deterministic and reversible. Its status is two-part (Chapter 1, Lemma 3): the bijective substratum is a representation choice — the minimal recurrent bijective representative of the hidden dynamics, which for a finite system is the dynamics restricted to its eventual image, the states lying on its cycles — and injectivity holds, for registered states in the eventual image, by finiteness; the observed statistics exclude some hidden-sector merges and do not establish injectivity.
 
 *(A3) Bounded coupling degree.* Each site of the substratum is coupled to a bounded number of neighbors through $\varphi$. This is required for the emergence of a coupling graph with well-defined dimensional structure and underlies locality in the emergent description.
 
