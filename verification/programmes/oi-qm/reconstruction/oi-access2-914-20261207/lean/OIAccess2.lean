@@ -231,11 +231,13 @@ theorem T1d {O X C : Type*} [Fintype O] [DecidableEq O] [Fintype X] [DecidableEq
 /-- The counterexample found first by the exhaustive search of `comp/oi_access2.py`:
 `Λ = Fin 4`, preparations uniform on `{0,1}, {0,2}, {1,3}, {2,3}`, measurements
 `{0} | {1,2,3}`, `{0,1,2} | {3}`, `{0,1,3} | {2}`. -/
-noncomputable def cxD : Fin 4 → Fin 4 → ℝ :=
-  ![![1/2, 1/2, 0, 0], ![1/2, 0, 1/2, 0], ![0, 1/2, 0, 1/2], ![0, 0, 1/2, 1/2]]
+noncomputable def cxD (s l : Fin 4) : ℝ :=
+  if (s = 0 ∧ (l = 0 ∨ l = 1)) ∨ (s = 1 ∧ (l = 0 ∨ l = 2)) ∨ (s = 2 ∧ (l = 1 ∨ l = 3)) ∨
+    (s = 3 ∧ (l = 2 ∨ l = 3)) then 1 / 2 else 0
 
-noncomputable def cxE : Fin 6 → Fin 4 → ℝ :=
-  ![![1, 0, 0, 0], ![0, 1, 1, 1], ![1, 1, 1, 0], ![0, 0, 0, 1], ![1, 1, 0, 1], ![0, 0, 1, 0]]
+noncomputable def cxE (e : Fin 6) (l : Fin 4) : ℝ :=
+  if (e = 0 ∧ l = 0) ∨ (e = 1 ∧ l ≠ 0) ∨ (e = 2 ∧ l ≠ 3) ∨ (e = 3 ∧ l = 3) ∨ (e = 4 ∧ l ≠ 2) ∨
+    (e = 5 ∧ l = 2) then 1 else 0
 
 /-- **T1c (refuted).** Native preparation descent holds for the counterexample, and its table has
 no simplex embedding into any finite carrier: every embedding satisfies
@@ -247,7 +249,7 @@ theorem T1c_refuted : PrepDesc cxD (tab cxD cxE) ∧
     have q : ∀ e, ∑ s, c s * tab cxD cxE s e = 0 := fun e => by
       simpa [Finset.sum_apply] using congrFun hc e
     have q0 := q 0; have q3 := q 3; have q5 := q 5
-    simp only [tab, Fin.sum_univ_four, cxD, cxE, Matrix.cons_val] at q0 q3 q5
+    simp [tab, Fin.sum_univ_four, cxD, cxE] at q0 q3 q5
     norm_num at q0 q3 q5
     funext l
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, Fin.sum_univ_four]
@@ -287,7 +289,7 @@ theorem T1c_refuted : PrepDesc cxD (tab cxD cxE) ∧
     have p2 : ∑ l, e 5 l * μ 0 l = _ := hp 0 5
     have p3 : ∑ l, e 0 l * μ 3 l = _ := hp 3 0
     have p4 : ∑ l, e 3 l * μ 1 l = _ := hp 1 3
-    simp only [tab, Fin.sum_univ_four, cxD, cxE, Matrix.cons_val] at p1 p2 p3 p4
+    simp [tab, cxD, cxE] at p1 p2 p3 p4
     norm_num at p1 p2 p3 p4
     linarith
 
