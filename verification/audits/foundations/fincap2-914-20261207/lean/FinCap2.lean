@@ -15,6 +15,8 @@ import OIBridge.HiddenMemory
 
 open Finset Real
 
+set_option linter.unusedSectionVars false
+
 namespace FinCap2
 
 open FinCapMin
@@ -481,7 +483,7 @@ theorem n5_ctr_flip [Infinite H] {v₀ v₁ : V} (hne : v₀ ≠ v₁) :
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
   have := congrFun (congrFun (hper 0) v₀) v₁
   simp only [gMap, R, Finset.sum_singleton, zero_add, flip_pow, pow_zero,
-    Equiv.Perm.one_apply, Equiv.swap_apply_left, if_pos rfl, if_neg hne] at this
+    Equiv.Perm.one_apply, Equiv.swap_apply_left, if_neg hne] at this
   exact one_ne_zero this
 
 /-- **N5.** Every realization on `V × H` with a finitely supported hidden prior has a periodic
@@ -513,5 +515,242 @@ theorem n5_flip_ctrl : Finite Bool ∧ ∃ R : GRoot Bool ℤ, ¬ GPer (gMap R) 
   ⟨inferInstance, n5_ctr_flip (V := Bool) (H := ℤ) Bool.false_ne_true⟩
 
 end N5
+
+/-! ## 4. G0 and N3: information off finite alphabets, and the memory capacity -/
+
+section N3
+
+open OIBridge.FiniteEntropy
+
+variable {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
+
+/-- The value set of a variable, as a finite alphabet. -/
+abbrev Img {α : Type*} [DecidableEq α] (a : Ω → α) := {x // x ∈ univ.image a}
+
+def cod {α : Type*} [DecidableEq α] (a : Ω → α) (ω : Ω) : Img a :=
+  ⟨a ω, mem_image_of_mem a (mem_univ ω)⟩
+
+/-- `I(A; C | B)` of variables valued in arbitrary types, read on their value sets. -/
+noncomputable def cmiG {α β γ : Type*} [DecidableEq α] [DecidableEq β] [DecidableEq γ]
+    (w : Ω → ℝ) (a : Ω → α) (b : Ω → β) (c : Ω → γ) : ℝ := cmi w (cod a) (cod b) (cod c)
+
+theorem g0_alph {α β γ : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    [Fintype γ] [DecidableEq γ] (w : Ω → ℝ) (a : Ω → α) (b : Ω → β) (c : Ω → γ) :
+    cmiG w a b c = cmi w a b c := by
+  rw [cmiG, cmi_eq, cmi_eq,
+    ← entropy_marg_recode w (fun s => (cod a s, cod b s)) (Prod.map Subtype.val Subtype.val)
+      (Subtype.val_injective.prodMap Subtype.val_injective),
+    ← entropy_marg_recode w (fun s => (cod c s, cod b s)) (Prod.map Subtype.val Subtype.val)
+      (Subtype.val_injective.prodMap Subtype.val_injective),
+    ← entropy_marg_recode w (fun s => (cod a s, cod b s, cod c s))
+      (Prod.map Subtype.val (Prod.map Subtype.val Subtype.val)) (Subtype.val_injective.prodMap (Subtype.val_injective.prodMap Subtype.val_injective)),
+    ← entropy_marg_recode w (cod b) Subtype.val Subtype.val_injective]
+  rfl
+
+theorem marg_restrict {τ : Type*} (S : Finset Ω) {w : Ω → ℝ} (hS : ∀ s ∉ S, w s = 0)
+    (e : Ω → τ) [DecidableEq τ] : marg (fun s : S => w s) (fun s => e s) = marg w e := by
+  funext x
+  simp only [marg, Finset.sum_filter]
+  rw [Finset.sum_coe_sort S (fun s => if e s = x then w s else 0)]
+  exact Finset.sum_subset (subset_univ S) fun s _ hs => by simp [hS s hs]
+
+/-- **G0.** For a joint law with finite support `S`, the kernel's conditional mutual information
+equals the one read on the support subtype with the value sets as alphabets. -/
+theorem g0 {α β γ : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    [Fintype γ] [DecidableEq γ] (S : Finset Ω) {w : Ω → ℝ} (hS : ∀ s ∉ S, w s = 0)
+    (a : Ω → α) (b : Ω → β) (c : Ω → γ) :
+    cmi w a b c = cmiG (fun s : S => w s) (fun s => a s) (fun s => b s) (fun s => c s) := by
+  rw [g0_alph, cmi_eq, cmi_eq, marg_restrict S hS (fun s => (a s, b s)),
+    marg_restrict S hS (fun s => (c s, b s)), marg_restrict S hS (fun s => (a s, b s, c s)),
+    marg_restrict S hS b]
+
+/-- `M = I(X_<t ; X_{t+1} | X_t)` in bits, for a deterministic step on arbitrary `V × H`, arbitrary
+histories, and a law on a finite sample space. -/
+noncomputable def memG {Hist V H : Type*} [DecidableEq Hist] [DecidableEq V] (w : Ω → ℝ)
+    (hist : Ω → Hist) (now : Ω → V) (hid : Ω → H) (step : V × H → V × H) : ℝ :=
+  cmiG w hist now (fun ω => (step (now ω, hid ω)).1) / Real.log 2
+
+theorem nonempty_of_law {w : Ω → ℝ} (htot : ∑ ω, w ω = 1) : Nonempty Ω := by
+  by_contra h
+  rw [not_nonempty_iff] at h
+  simp at htot
+
+theorem log_card_img {α : Type*} [Fintype α] [DecidableEq α] [Nonempty Ω] (a : Ω → α) :
+    Real.log (Fintype.card (Img a)) ≤ Real.log (Fintype.card α) := by
+  obtain ⟨ω⟩ := ‹Nonempty Ω›
+  have : Nonempty (Img a) := ⟨cod a ω⟩
+  exact Real.log_le_log (by exact_mod_cast Fintype.card_pos)
+    (by rw [Fintype.card_coe]; exact_mod_cast Finset.card_le_univ _)
+
+variable {Hist V H : Type*} [DecidableEq Hist] [DecidableEq V] [DecidableEq H]
+
+/-- **N3, visible capacity.** `M ≤ log₂ |V|` for any deterministic step, with no condition on `H`
+or on the histories. -/
+theorem n3_V [Fintype V] {w : Ω → ℝ} (hw : ∀ ω, 0 ≤ w ω) (htot : ∑ ω, w ω = 1)
+    (hist : Ω → Hist) (now : Ω → V) (hid : Ω → H) (step : V × H → V × H) :
+    memG w hist now hid step ≤ Real.logb 2 (Fintype.card V) := by
+  obtain ⟨ω⟩ := nonempty_of_law htot
+  have : Nonempty Ω := ⟨ω⟩
+  have : Nonempty (Img fun ω => (step (now ω, hid ω)).1) := ⟨cod _ ω⟩
+  rw [memG, Real.logb, div_le_div_iff_of_pos_right (Real.log_pos one_lt_two)]
+  exact (cmi_le_log_card w hw htot _ _ _).trans (log_card_img _)
+
+/-- **N3, hidden capacity.** `M ≤ log₂ |H|` for any deterministic step, with no condition on `V`
+or on the histories: data processing through the hidden value. -/
+theorem n3_H [Fintype H] {w : Ω → ℝ} (hw : ∀ ω, 0 ≤ w ω) (htot : ∑ ω, w ω = 1)
+    (hist : Ω → Hist) (now : Ω → V) (hid : Ω → H) (step : V × H → V × H) :
+    memG w hist now hid step ≤ Real.logb 2 (Fintype.card H) := by
+  obtain ⟨ω₀⟩ := nonempty_of_law htot
+  have : Nonempty Ω := ⟨ω₀⟩
+  let nx : Ω → V := fun ω => (step (now ω, hid ω)).1
+  let g : Img now × Img hid → Img nx := fun p =>
+    if h : (step (p.1.1, p.2.1)).1 ∈ univ.image nx then ⟨_, h⟩ else cod nx ω₀
+  have hg : (fun ω => g (cod now ω, cod hid ω)) = cod nx := funext fun ω => by
+    dsimp only [g, cod]
+    rw [dif_pos (mem_image_of_mem nx (mem_univ ω))]
+  have h1 := cmi_le_of_deterministic w hw htot (cod hist) (cod now) (cod hid) g
+  rw [hg] at h1
+  have : Nonempty (Img hid) := ⟨cod hid ω₀⟩
+  rw [memG, Real.logb, div_le_div_iff_of_pos_right (Real.log_pos one_lt_two)]
+  exact h1.trans ((cmi_le_log_card w hw htot _ _ _).trans (log_card_img hid))
+
+/-- **N3, attainment (the partial swap).** For any `k ≥ 1` points embedded in both `V` and `H`,
+the bijection `(v_i, h_j) ↦ (v_j, h_i)` on the block, the identity elsewhere, with uniform
+histories `i`, present `v_0` and hidden value `h_i`, has `M = log₂ k`. -/
+theorem n3_attain {k : ℕ} (hk : 0 < k) (eV : Fin k ↪ V) (eH : Fin k ↪ H) :
+    ∃ (w : Fin k → ℝ) (now : Fin k → V) (hid : Fin k → H) (step : Equiv.Perm (V × H)),
+      (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 ∧ memG w id now hid step = Real.logb 2 k := by
+  have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk.ne'
+  let w : Fin k → ℝ := fun _ => 1 / k
+  let v0 := eV ⟨0, hk⟩
+  let step := transport (eV.prodMap eH) (Equiv.prodComm (Fin k) (Fin k))
+  have hnx : (fun i => (step (v0, eH i)).1) = eV := funext fun i => by
+    show (transport (eV.prodMap eH) _ ((eV.prodMap eH) (⟨0, hk⟩, i))).1 = eV i
+    rw [transport_apply]; rfl
+  refine ⟨w, fun _ => v0, eH, step, fun _ => by positivity, by simp [w, hk'], ?_⟩
+  have hent : entropy w = Real.log k := by
+    simp only [entropy, w, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      Real.negMulLog, one_div, Real.log_inv]
+    field_simp
+  have hc : entropy (marg w (cod fun _ : Fin k => v0)) = 0 := by
+    have : marg w (cod fun _ : Fin k => v0) = fun _ => 1 := funext fun x => by
+      have hx : ∀ i, cod (fun _ : Fin k => v0) i = x := fun i => Subtype.ext (by
+        obtain ⟨y, hy⟩ := x; simp only [mem_image] at hy; obtain ⟨_, _, rfl⟩ := hy; rfl)
+      simp [marg, hx, w, hk']
+    simp [this, entropy]
+  rw [memG, hnx, cmiG, cmi_eq, hc,
+    entropy_marg_of_injective (e := fun s => (cod id s, cod (fun _ : Fin k => v0) s))
+      (fun i j h => by simpa [cod] using congrArg (fun p => p.1.1) h),
+    entropy_marg_of_injective (e := fun s => (cod eV s, cod (fun _ : Fin k => v0) s))
+      (fun i j h => eV.injective (by simpa [cod] using congrArg (fun p => p.1.1) h)),
+    entropy_marg_of_injective (e := fun s => (cod id s, cod (fun _ : Fin k => v0) s, cod eV s))
+      (fun i j h => by simpa [cod] using congrArg (fun p => p.1.1) h), hent]
+  simp [Real.logb]
+
+/-- **N3, the bound attained at the smaller capacity, visible side.** -/
+theorem n3_sharp_V [Fintype V] [Nonempty V] (e : V ↪ H) :
+    ∃ (w : Fin (Fintype.card V) → ℝ) (now : Fin (Fintype.card V) → V)
+      (hid : Fin (Fintype.card V) → H) (step : Equiv.Perm (V × H)),
+      (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 ∧ memG w id now hid step = Real.logb 2 (Fintype.card V) :=
+  n3_attain Fintype.card_pos (Fintype.equivFin V).symm.toEmbedding
+    ((Fintype.equivFin V).symm.toEmbedding.trans e)
+
+/-- **N3, the bound attained at the smaller capacity, hidden side.** -/
+theorem n3_sharp_H [Fintype H] [Nonempty H] (e : H ↪ V) :
+    ∃ (w : Fin (Fintype.card H) → ℝ) (now : Fin (Fintype.card H) → V)
+      (hid : Fin (Fintype.card H) → H) (step : Equiv.Perm (V × H)),
+      (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 ∧ memG w id now hid step = Real.logb 2 (Fintype.card H) :=
+  n3_attain Fintype.card_pos ((Fintype.equivFin H).symm.toEmbedding.trans e)
+    (Fintype.equivFin H).symm.toEmbedding
+
+/-- **N3, both carriers infinite.** The memory exceeds every bound. -/
+theorem n3_unbounded [Infinite V] [Infinite H] (b : ℝ) :
+    ∃ (k : ℕ) (w : Fin k → ℝ) (now : Fin k → V) (hid : Fin k → H) (step : Equiv.Perm (V × H)),
+      (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 ∧ b < memG w id now hid step := by
+  obtain ⟨n, hn⟩ := exists_nat_gt b
+  obtain ⟨w, now, hid, step, h0, h1, h2⟩ := n3_attain (k := 2 ^ n) (pow_pos (by norm_num) n)
+    (Fin.valEmbedding.trans (Infinite.natEmbedding V))
+    (Fin.valEmbedding.trans (Infinite.natEmbedding H))
+  refine ⟨2 ^ n, w, now, hid, step, h0, h1, ?_⟩
+  rw [h2]; push_cast; rw [Real.logb_pow, Real.logb_self_eq_one one_lt_two, mul_one]; exact hn
+
+end N3
+
+/-! ## 5. Specialization controls (C3) -/
+
+section C3
+
+open OIBridge.HiddenMemory OIBridge.CausalReadback OIBridge.RootedClassification
+
+/-- **C3, N1.** On a finite carrier N1c's finite direction gives the kernel lemma's conclusion. -/
+theorem c3_n1 {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℝ}
+    (hA : A ∈ Matrix.rowStochastic ℝ n) (hB : B ∈ Matrix.rowStochastic ℝ n) (hAB : A * B = 1) :
+    ∃ σ : Equiv.Perm n, A = σ.permMatrix ℝ := by
+  have rs : ∀ {M : Matrix n n ℝ}, M ∈ Matrix.rowStochastic ℝ n → RowStoch (fun i j => M i j) :=
+    fun hM i => ⟨fun j => (Matrix.mem_rowStochastic_iff_sum.1 hM).1 i j,
+      (Matrix.mem_rowStochastic_iff_sum.1 hM).2 i ▸ hasSum_fintype _⟩
+  obtain ⟨σ, hσ⟩ := n1c_fin (rs hA) (rs hB)
+    (fun i j => by rw [tsum_fintype, ← Matrix.mul_apply, hAB, Matrix.one_apply])
+  refine ⟨σ, ?_⟩
+  ext i j
+  have := hσ i j
+  dsimp only at this
+  rw [this]
+  change _ = (σ.toPEquiv.toMatrix : Matrix n n ℝ) i j
+  rw [PEquiv.toMatrix_apply]; simp
+
+/-- **C3, N3.** For a finite realization with a bijective step, N3's hidden bound is the composite
+of `capacity_floor`'s two inequalities. -/
+theorem c3_n3 {Hist V H : Type*} [Fintype Hist] [Fintype V] [Fintype H] [DecidableEq Hist]
+    [DecidableEq V] [DecidableEq H] [Nonempty H] (R : Realization Hist V H) :
+    memory R ≤ Real.logb 2 (Fintype.card H) ∧ memory R ≤ Real.logb 2 (Fintype.card H) := by
+  have hm : memory R = memG R.w varHist varNow varHid R.step := by
+    rw [memG, g0_alph]; rfl
+  exact ⟨hm ▸ n3_H R.nonneg R.total _ _ _ _, (capacity_floor R).1.trans (capacity_floor R).2⟩
+
+/-- **C3, N5.** At finite `V` and `H`, N5's finite direction gives `rootedMap_periodic`'s
+conclusion. -/
+theorem c3_n5 {V H : Type*} [Fintype V] [DecidableEq V] [Fintype H] (R : RootedRealization V H) :
+    PeriodicFamily (fun t => rootedMap R t) := by
+  obtain ⟨M, hM, h⟩ := n5_of_finite (⟨R.step, univ, R.prior, R.prior_nonneg, R.prior_sum⟩ :
+    GRoot V H)
+  exact ⟨M, hM, fun t => by
+    have := h t
+    ext a j
+    show rootedMap R (t + M) a j = rootedMap R t a j
+    rw [rootedMap_pow, rootedMap_pow]
+    exact congrFun (congrFun this a) j⟩
+
+end C3
+
+/-! ## 6. Axioms -/
+
+#print axioms n1
+#print axioms n1_perm_of_col
+#print axioms n1_col_of_perm
+#print axioms n1_BA_of_perm
+#print axioms n1b
+#print axioms n1b_col
+#print axioms n1c
+#print axioms n1d
+#print axioms g0
+#print axioms g0_alph
+#print axioms n3_V
+#print axioms n3_H
+#print axioms n3_attain
+#print axioms n3_sharp_V
+#print axioms n3_sharp_H
+#print axioms n3_unbounded
+#print axioms n5
+#print axioms n5_of_finite
+#print axioms n5_of_subsingleton
+#print axioms n5_ctr_counter
+#print axioms n5_ctr_flip
+#print axioms n5_flip_ctrl
+#print axioms c3_n1
+#print axioms c3_n3
+#print axioms c3_n5
+#print axioms t1_one_sided_fails
+#print axioms t1_two_sided
 
 end FinCap2
