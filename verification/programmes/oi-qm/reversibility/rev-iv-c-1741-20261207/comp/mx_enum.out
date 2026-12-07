@@ -1,0 +1,14 @@
+shape (2, 2): |S| = 4, maps 256, non-injective 232, |G_rel| 8, classes 3; every law invariant: True
+  law generic: instances 768, coupling 660; bijective coupling 48 (exceptions 0); non-injective coupling 612: conclusion fails 540, holds 72
+  law uniform: instances 768, coupling 660; bijective coupling 48 (exceptions 0); non-injective coupling 612: conclusion fails 516, holds 96
+  countermodel: phi [0, 0, 0, 1], law uniform [1, 0, 0, 0], beta [0, 1, 2, 3], |Z| 1
+  countermodel: phi [0, 0, 0, 1], law uniform [1, 0, 0, 0], beta [0, 1, 3, 2], |Z| 1
+  countermodel: phi [0, 0, 0, 1], law uniform [1, 0, 0, 0], beta [0, 3, 1, 2], |Z| 1
+shape (2, 3): |S| = 6, maps 46656, non-injective 45936, |G_rel| 12, classes 60; every law invariant: True
+  law generic: instances 2799360, coupling 2779560; bijective coupling 42480 (exceptions 0); non-injective coupling 2737080: conclusion fails 1648080, holds 1089000
+  law uniform: instances 2799360, coupling 2779560; bijective coupling 42480 (exceptions 0); non-injective coupling 2737080: conclusion fails 1495920, holds 1241160
+  countermodel: phi [0, 0, 0, 0, 1, 2], law uniform [1, 0, 0, 0, 0, 0], beta [0, 1, 2, 3, 4, 5], |Z| 2
+  countermodel: phi [0, 0, 0, 0, 1, 2], law uniform [1, 0, 0, 0, 0, 0], beta [0, 1, 2, 3, 5, 4], |Z| 2
+  countermodel: phi [0, 0, 0, 0, 1, 2], law uniform [1, 0, 0, 0, 0, 0], beta [0, 4, 5, 3, 1, 2], |Z| 2
+kernel countermodel phi [0, 0, 1, 3] (S = Fin 2 x Fin 2 indexed 2x+y, beta the identity), uniform law on periodic points [1, 0, 0, 1]: |Z| 1, couples and Z inside G_rel: True
+E+: green

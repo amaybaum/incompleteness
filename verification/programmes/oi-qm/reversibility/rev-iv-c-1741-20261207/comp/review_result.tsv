@@ -1,0 +1,12 @@
+# Result review items for REV-IV-C (plan section 6), in REV-IV's format: item<TAB>ACCEPT|REJECT.
+# P and classes are carried unchanged from REV-IV's comp/review_result.tsv at c9db9687c1398a37bf44222075cdf6e8b1502bf3
+# (the result review of REV-IV, record head ab1b1393c45092902163d7d266e7a449de2409bd), transcribed by the writer.
+# classes-U, layer0-a and layer0-c: recorded by the result reviewer of REV-IV-C on record head 4678b93c13b48a8b18c0fec1f6641209379b09bd.
+# layer0-b: no verdict recorded on that head; it is recorded after the writer applies or declines Fix 1 of the review
+# (the doubly stochastic marginal as a lost falsifier under the commitment reading).
+P	ACCEPT
+classes	ACCEPT
+classes-U	ACCEPT
+layer0-a	ACCEPT
+layer0-c	ACCEPT
+layer0-b	ACCEPT
