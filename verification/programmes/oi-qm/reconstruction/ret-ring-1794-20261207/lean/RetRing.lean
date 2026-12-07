@@ -516,4 +516,392 @@ theorem line_cost_ge [Fintype Q] [DecidableEq Q] (a b c : Q) (B : Finset ℤ) (k
 
 end LineCost
 
+/-! ### RL2: feasibility on the line for the selected rule -/
+
+section LineSelected
+
+variable {Q : Type*} [CommRing Q]
+
+/-- The selected rule's spike on the line: after `t` steps the current slot at `j` is `v` iff
+`|j − p| ≤ t` and `t − (j − p)` is even, and `0` otherwise. -/
+theorem sel_spike (p : ℤ) (v : Q) (t : ℕ) : ∀ j : ℤ,
+    ((gstep (1 : ℤ) (1 : Q) 1 0)^[t] (spike p v) j).2 =
+      if p - t ≤ j ∧ j ≤ p + t ∧ ((t : ℤ) - (j - p)) % 2 = 0 then v else 0 := by
+  induction t using Nat.strong_induction_on with
+  | _ t ih =>
+    intro j
+    rcases t with _ | _ | t
+    · simp only [Function.iterate_zero, id_eq, spike]
+      by_cases hj : j = p
+      · subst hj; simp
+      · rw [if_neg hj, if_neg (by push_cast; omega)]; rfl
+    · rw [giter_cur]
+      simp only [Function.iterate_zero, id_eq, spike]
+      by_cases h1 : j + 1 = p <;> by_cases h2 : j - 1 = p <;> by_cases h3 : j = p <;>
+        simp only [h1, h2, h3, if_true, if_false] <;> first | (exfalso; omega) | skip
+      all_goals (split_ifs with h <;> first | (exfalso; push_cast at h; omega) | simp)
+    · rw [giter_cur, giter_prev, ih (t + 1) (by omega), ih (t + 1) (by omega), ih t (by omega),
+        ih (t + 1) (by omega)]
+      simp only [one_mul, zero_mul, add_zero]
+      split_ifs <;> first | (exfalso; push_cast at *; omega) | abel
+
+/-- The selected rule's target block, read through the explicit spike. -/
+theorem sel_Atgt (B : Finset ℤ) (k d : ℤ) (hp : k + d ∉ B) (s : ℕ) (w : Q × Q) :
+    Atgt (1 : Q) 1 0 B (k + d) k (s + 2) w =
+      ((if -((s : ℤ) + 1) ≤ d ∧ d ≤ s + 1 ∧ ((s : ℤ) + 1 + d) % 2 = 0 then w.2 else 0) +
+        (if -(s : ℤ) ≤ d ∧ d ≤ s ∧ ((s : ℤ) + d) % 2 = 0 then -w.1 else 0),
+       (if -((s : ℤ) + 2) ≤ d ∧ d ≤ s + 2 ∧ ((s : ℤ) + 2 + d) % 2 = 0 then w.2 else 0) +
+        (if -((s : ℤ) + 1) ≤ d ∧ d ≤ s + 1 ∧ ((s : ℤ) + 1 + d) % 2 = 0 then -w.1 else 0)) := by
+  show (gstep (1 : ℤ) (1 : Q) 1 0)^[s + 2] (embed B (k + d) w 0) k = _
+  rw [embed_tgt B _ hp, giter_add]
+  refine Prod.ext ?_ ?_
+  · rw [Pi.add_apply, Prod.fst_add, giter_prev, giter_prev, Function.iterate_succ_apply, gstep_pspike, sel_spike,
+      sel_spike]
+    simp only [Nat.cast_add, Nat.cast_one, add_comm (if _ then w.2 else 0)]
+    congr 1 <;> congr 1 <;> apply propext <;> omega
+  · rw [Pi.add_apply, Prod.snd_add, Function.iterate_succ_apply, gstep_pspike, sel_spike, sel_spike]
+    simp only [Nat.cast_add, Nat.cast_ofNat, Nat.cast_one, add_comm (if _ then w.2 else 0)]
+    congr 1 <;> congr 1 <;> apply propext <;> omega
+
+/-- **RL2, ⇐.** Selected rule, any commutative ring: for `t ≥ |d| + 1` the target block is
+bijective (it is `(x₀, x₁) ↦ (x₁, −x₀)` or `(−x₀, x₁)`, determinant `±1`). -/
+theorem line_feasible_of_ge (B : Finset ℤ) (k d : ℤ) (hd : d ≠ 0) (hp : k + d ∉ B) (t : ℕ)
+    (ht : |d| + 1 ≤ t) : Function.Bijective (Atgt (1 : Q) 1 0 B (k + d) k t) := by
+  have had : 0 < |d| := abs_pos.mpr hd
+  obtain ⟨s, rfl⟩ : ∃ s, t = s + 2 := ⟨t - 2, by omega⟩
+  have hab : -(s : ℤ) - 1 ≤ d ∧ d ≤ s + 1 := by
+    rcases abs_cases d with ⟨h1, _⟩ | ⟨h1, _⟩ <;> push_cast at ht <;> omega
+  rcases Int.emod_two_eq_zero_or_one ((s : ℤ) + 1 + d) with h | h
+  · have hf : ∀ w : Q × Q, Atgt (1 : Q) 1 0 B (k + d) k (s + 2) w = (w.2, -w.1) := by
+      intro w; rw [sel_Atgt B k d hp s w]
+      rw [if_pos ⟨by omega, by omega, h⟩, if_neg (by omega), if_neg (by omega),
+        if_pos ⟨by omega, by omega, h⟩]; simp
+    refine ⟨fun w w' hw => ?_, fun y => ⟨(-y.2, y.1), ?_⟩⟩
+    · rw [hf, hf] at hw
+      simp only [Prod.mk.injEq, neg_inj] at hw
+      exact Prod.ext hw.2 hw.1
+    · rw [hf]; simp
+  · have hs : -(s : ℤ) ≤ d ∧ d ≤ s := by
+      rcases abs_cases d with ⟨h1, _⟩ | ⟨h1, _⟩ <;> push_cast at ht <;> omega
+    have hf : ∀ w : Q × Q, Atgt (1 : Q) 1 0 B (k + d) k (s + 2) w = (-w.1, w.2) := by
+      intro w; rw [sel_Atgt B k d hp s w]
+      rw [if_neg (by omega), if_pos ⟨hs.1, hs.2, by omega⟩, if_pos ⟨by omega, by omega, by omega⟩,
+        if_neg (by omega)]; simp
+    refine ⟨fun w w' hw => ?_, fun y => ⟨(-y.1, y.2), ?_⟩⟩
+    · rw [hf, hf] at hw
+      simp only [Prod.mk.injEq, neg_inj] at hw
+      exact Prod.ext hw.1 hw.2
+    · rw [hf]; simp
+
+/-- **RL2, ⇒.** For any rule (in particular the selected one) over a nontrivial commutative ring,
+an injective target block forces `t ≥ |d| + 1`. -/
+theorem line_ge_of_feasible [Nontrivial Q] (a b c : Q) (B : Finset ℤ) (k d : ℤ) (hd : d ≠ 0)
+    (hp : k + d ∉ B) (t : ℕ) (hA : Function.Injective (Atgt a b c B (k + d) k t)) : |d| + 1 ≤ t :=
+  line_feasible_ge a b c B k d hd hp t hA
+
+/-- Control K-LINE, rule: the selected rule is RET-COST's line update. -/
+theorem sel_eq_lineStep {Q : Type*} [CommRing Q] :
+    gstep (1 : ℤ) (1 : Q) 1 0 = RetCost.lineStep := by
+  funext x k
+  simp [gstep, RetCost.lineStep]
+
+/-- Control K-LINE, value: at the selected rule, for a target to the right, the index RL1
+computes equals the index of RET-COST's `line_pair_exact` for the same window. -/
+theorem control_K_LINE [Fintype Q] [DecidableEq Q] [Nontrivial Q] (B : Finset ℤ) (k d : ℤ)
+    (hd : 0 < d) (hp : k + d ∉ B) (m M : ℕ) (hmM : m ≤ M) (hdm : |d| + 1 ≤ m)
+    (hB : ∀ j, k - M ≤ j → j ≤ k + M → j ≠ k + d → j ∈ B) :
+    (KW (Bmed (1 : Q) 1 0 B (k + d) k) (Set.Icc m M)).index =
+      (RetCost.Kpair (Q := Q) {k + d} k (m - 1) (M - m)).index := by
+  have hdm' := hdm
+  rw [abs_of_pos hd] at hdm'
+  rw [RetCost.line_pair_exact {k + d} k (m - 1) (M - m) (by simp; omega)
+      (fun i h1 h2 => by simp; omega),
+    KW_eq_rho _ _ _ B (k + d) k m M (by omega) hmM,
+    index_ker_of_surj _ (rho_surj 1 1 0 B k d hd.ne' m M hdm hmM (by simp) hB)]
+  congr 1; omega
+
+end LineSelected
+
+/-! ### RL3: one-coordinate holder and target -/
+
+section OneSlot
+
+variable {ι Q : Type*} [AddCommGroup ι] [CommRing Q] [DecidableEq ι] (e : ι) (π : ι →+ ZMod 2)
+
+/-- Parity support: current-slot values sit on sites of parity `ε`, previous-slot values on
+parity `ε + 1`. -/
+def ParAt (ε : ZMod 2) (x : ι → Q × Q) : Prop :=
+  ∀ j, ((x j).2 ≠ 0 → π j = ε) ∧ ((x j).1 ≠ 0 → π j = ε + 1)
+
+theorem par_step (hπ : π e = 1) (a b : Q) (ε : ZMod 2) (x : ι → Q × Q) (hx : ParAt π ε x) :
+    ParAt π (ε + 1) (gstep e a b 0 x) := by
+  intro j
+  have z2 : ∀ z w : ZMod 2, z ≠ w + 1 → z = w := by decide
+  have z3 : ∀ z : ZMod 2, z + 1 + 1 = z := by decide
+  have z5 : ∀ z : ZMod 2, z + 1 ≠ z := by decide
+  have z6 : ∀ z : ZMod 2, z - 1 ≠ z := by decide
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · by_contra hne
+    have hj := z2 _ _ hne
+    have h1 : (x (j + e)).2 = 0 := by
+      by_contra h1; have := (hx (j + e)).1 h1; rw [map_add, hπ, hj] at this; exact z5 _ this
+    have h2 : (x (j - e)).2 = 0 := by
+      by_contra h2; have := (hx (j - e)).1 h2; rw [map_sub, hπ, hj] at this; exact z6 _ this
+    have h3 : (x j).1 = 0 := by
+      by_contra h3; exact hne ((hx j).2 h3)
+    apply h
+    simp [gstep, h1, h2, h3]
+  · simp only [gstep] at h
+    rw [(hx j).1 h, z3]
+
+theorem par_iter (hπ : π e = 1) (a b : Q) (ε : ZMod 2) (x : ι → Q × Q) (hx : ParAt π ε x) (t : ℕ) :
+    ParAt π (ε + t) ((gstep e a b 0)^[t] x) := by
+  induction t with
+  | zero => simpa using hx
+  | succ t ih =>
+    rw [Function.iterate_succ_apply']
+    have := par_step e π hπ a b _ _ ih
+    simpa [add_assoc] using this
+
+theorem par_spike (p : ι) (v : Q) : ParAt π (π p) (spike p v) := by
+  intro j
+  by_cases hj : j = p
+  · subst hj; simp [spike]
+  · simp [spike, hj]
+
+theorem par_pspike (p : ι) (v : Q) : ParAt π (π p + 1) (pspike p v) := by
+  intro j
+  have z : ∀ z : ZMod 2, z = z + 1 + 1 := by decide
+  by_cases hj : j = p
+  · subst hj; simp only [pspike, if_true]
+    exact ⟨fun h => absurd rfl h, fun _ => z _⟩
+  · simp [pspike, hj]
+
+/-- One coordinate of a pair: the current slot (`true`) or the previous slot (`false`). -/
+def slot (s : Bool) (u : Q × Q) : Q := if s then u.2 else u.1
+
+/-- A one-coordinate target value. -/
+def cspike (p : ι) (s : Bool) (v : Q) : ι → Q × Q := if s then spike p v else pspike p v
+
+/-- The one-coordinate target block: holder coordinate `sh` of site `k` after `t` steps, as a
+function of the target coordinate `st` of site `p`. -/
+def Aone (a b : Q) (p k : ι) (st sh : Bool) (t : ℕ) : Q →+ Q where
+  toFun v := slot sh ((gstep e a b 0)^[t] (cspike p st v) k)
+  map_zero' := by
+    have : cspike p st (0 : Q) = 0 := by
+      funext j; cases st <;> by_cases hj : j = p <;> simp [cspike, spike, pspike, hj]
+    rw [this, giter_zero]; cases sh <;> rfl
+  map_add' v w := by
+    have : cspike p st (v + w) = cspike p st v + cspike p st w := by
+      funext j; cases st <;> by_cases hj : j = p <;> simp [cspike, spike, pspike, hj]
+    rw [this, giter_add]; cases sh <;> rfl
+
+/-- **RL3, alternation.** For a rule with `c = 0` on sites with a parity (`π e = 1`), the
+one-coordinate target block vanishes at one of any two consecutive times. -/
+theorem one_slot_alt (hπ : π e = 1) (a b : Q) (p k : ι) (st sh : Bool) (t : ℕ) :
+    Aone e a b p k st sh t = 0 ∨ Aone e a b p k st sh (t + 1) = 0 := by
+  have z5 : ∀ z : ZMod 2, z + 1 ≠ z := by decide
+  set ε : ZMod 2 := if st then π p else π p + 1
+  have hpar : ∀ v : Q, ∀ n : ℕ, ParAt π (ε + n) ((gstep e a b 0)^[n] (cspike p st v)) := by
+    intro v n
+    apply par_iter e π hπ
+    cases st
+    · exact par_pspike π p v
+    · exact par_spike π p v
+  -- the holder coordinate at time `n` can be nonzero only if `π k = ε + n (+ 1)`
+  have key : ∀ n : ℕ, (∃ v, Aone e a b p k st sh n v ≠ 0) →
+      π k = ε + n + (if sh then 0 else 1) := by
+    rintro n ⟨v, hv⟩
+    have := hpar v n k
+    cases sh
+    · simpa using this.2 hv
+    · simpa using this.1 hv
+  by_contra h
+  push Not at h
+  obtain ⟨h1, h2⟩ := h
+  have e1 := key t (by by_contra hc; push Not at hc; exact h1 (AddMonoidHom.ext hc))
+  have e2 := key (t + 1) (by by_contra hc; push Not at hc; exact h2 (AddMonoidHom.ext hc))
+  rw [e1] at e2
+  push_cast at e2
+  apply z5 (ε + t + (if sh then 0 else 1))
+  calc _ = ε + ((t : ZMod 2) + 1) + (if sh then 0 else 1) := by ring
+    _ = _ := e2.symm
+
+/-- **RL3.** With one-coordinate holder and target and `c = 0` (on the line, or on a ring of
+even length), every window containing two consecutive times is infeasible: `α_W = 0`, so
+`c*(W) = ∞`, for every finite medium and medium block. -/
+theorem one_slot_infeasible [Nontrivial Q] (hπ : π e = 1) (a b : Q) (p k : ι) (st sh : Bool)
+    {Z : Type*} [AddCommGroup Z] [Fintype Z] [DecidableEq Z] (Bm : ℕ → Z →+ Q) (W : Set ℕ)
+    (t : ℕ) (ht : t ∈ W) (ht1 : t + 1 ∈ W) :
+    alphaW (linG (Aone e a b p k st sh) Bm) W = 0 := by
+  have hz : ∀ f : Q →+ Q, f = 0 → ¬ Function.Injective f := by
+    rintro f rfl hf
+    exact one_ne_zero (hf ((AddMonoidHom.zero_apply (1 : Q)).trans (AddMonoidHom.zero_apply 0).symm))
+  rcases one_slot_alt e π hπ a b p k st sh t with h | h
+  · exact lin_alphaW_zero _ Bm W t ht (hz _ h)
+  · exact lin_alphaW_zero _ Bm W (t + 1) ht1 (hz _ h)
+
+/-- RL3 on the line. -/
+theorem one_slot_line [Nontrivial Q] (a b : Q) (p k : ℤ) (st sh : Bool) {Z : Type*} [AddCommGroup Z]
+    [Fintype Z] [DecidableEq Z] (Bm : ℕ → Z →+ Q) (W : Set ℕ) (t : ℕ) (ht : t ∈ W) (ht1 : t + 1 ∈ W) :
+    alphaW (linG (Aone (1 : ℤ) a b p k st sh) Bm) W = 0 :=
+  one_slot_infeasible (1 : ℤ) (Int.castAddHom (ZMod 2)) (by simp) a b p k st sh Bm W t ht ht1
+
+/-- RL3 on a ring of even length. -/
+theorem one_slot_ring [Nontrivial Q] (L : ℕ) (hL : 2 ∣ L) (a b : Q) (p k : ZMod L) (st sh : Bool)
+    {Z : Type*} [AddCommGroup Z] [Fintype Z] [DecidableEq Z] (Bm : ℕ → Z →+ Q) (W : Set ℕ) (t : ℕ)
+    (ht : t ∈ W) (ht1 : t + 1 ∈ W) :
+    alphaW (linG (Aone (1 : ZMod L) a b p k st sh) Bm) W = 0 :=
+  one_slot_infeasible (1 : ZMod L) (ZMod.castHom hL (ZMod 2)).toAddMonoidHom
+    (map_one (ZMod.castHom hL (ZMod 2))) a b p k st sh
+    Bm W t ht ht1
+
+end OneSlot
+
+/-! ### RR3: a symmetry caps the cost by the number of medium orbits -/
+
+section SymCap
+
+variable {κ Q R Γ : Type*} [Fintype κ] [DecidableEq κ] [AddCommGroup Q] [Fintype Q] [AddCommGroup R]
+  [Group Γ] [MulAction Γ κ]
+
+/-- The carrier `κ → Q` split as target coordinates `τ` and medium coordinates. -/
+def joinHom (τ : Finset κ) : ((τ → Q) × ({j // j ∉ τ} → Q)) →+ (κ → Q) where
+  toFun w := fun j => if h : j ∈ τ then w.1 ⟨j, h⟩ else w.2 ⟨j, h⟩
+  map_zero' := by funext j; split_ifs <;> rfl
+  map_add' x y := by funext j; simp only [Pi.add_apply, Prod.fst_add, Prod.snd_add]; split_ifs <;> rfl
+
+/-- The target block of the holder reading `o ∘ φ^t`. -/
+def symA (τ : Finset κ) (φ : AddMonoid.End (κ → Q)) (o : (κ → Q) →+ R) (t : ℕ) : (τ → Q) →+ R :=
+  (o.comp (φ ^ t)).comp ((joinHom τ).comp (AddMonoidHom.inl _ _))
+
+/-- The medium block of the holder reading `o ∘ φ^t`. -/
+def symB (τ : Finset κ) (φ : AddMonoid.End (κ → Q)) (o : (κ → Q) →+ R) (t : ℕ) :
+    ({j // j ∉ τ} → Q) →+ R :=
+  (o.comp (φ ^ t)).comp ((joinHom τ).comp (AddMonoidHom.inr _ _))
+
+open Classical in
+/-- The orbits of `Γ` that meet the medium. -/
+noncomputable def medOrbits (Γ : Type*) [Group Γ] [MulAction Γ κ] (τ : Finset κ) :
+    Finset (MulAction.orbitRel.Quotient Γ κ) :=
+  (Finset.univ.filter (· ∉ τ)).image (fun j => Quotient.mk'' j)
+
+/-- **RR3.** For any additive update `φ` commuting with an action of a group `Γ` on the
+coordinates and any additive holder reading `o` invariant under it (a holder whose coordinates
+`Γ` fixes), every feasible window (`α_W > 0`) costs at most the number of `Γ`-orbits meeting the
+medium times `log |Q|`. No condition on `Q`; slack allowed. -/
+theorem sym_cap (τ : Finset κ) [DecidableEq ({j // j ∉ τ} → Q)]
+    (φ : AddMonoid.End (κ → Q)) (hφ : ∀ γ : Γ, ∀ x : κ → Q, φ (fun j => x (γ • j)) = fun j => φ x (γ • j))
+    (o : (κ → Q) →+ R) (ho : ∀ γ : Γ, ∀ x : κ → Q, o (fun j => x (γ • j)) = o x) (W : Set ℕ)
+    (hpos : 0 < alphaW (linG (symA τ φ o) (symB τ φ o)) W) :
+    Real.log (Fintype.card ({j // j ∉ τ} → Q) / alphaW (linG (symA τ φ o) (symB τ φ o)) W) ≤
+      (medOrbits Γ τ).card * Real.log (Fintype.card Q) := by
+  classical
+  set Ω := medOrbits Γ τ
+  -- iterates commute with the action
+  have hφt : ∀ t : ℕ, ∀ γ : Γ, ∀ x : κ → Q,
+      (φ ^ t) (fun j => x (γ • j)) = fun j => (φ ^ t) x (γ • j) := by
+    intro t; induction t with
+    | zero => intro γ x; rfl
+    | succ t ih =>
+      intro γ x; rw [pow_succ']
+      show φ ((φ ^ t) _) = fun j => φ ((φ ^ t) x) (γ • j)
+      rw [ih, hφ]
+  -- the reading of one coordinate at time `t`
+  let Sr : ℕ → κ → Q →+ R := fun t r => (o.comp (φ ^ t)).comp (AddMonoidHom.single (fun _ => Q) r)
+  -- a reading does not distinguish coordinates in one orbit
+  have horb : ∀ t : ℕ, ∀ j : κ, ∀ v : Q,
+      Sr t j v = Sr t (Quotient.out (Quotient.mk'' j : MulAction.orbitRel.Quotient Γ κ)) v := by
+    intro t j v
+    set r := Quotient.out (Quotient.mk'' j : MulAction.orbitRel.Quotient Γ κ)
+    have hr : r ∈ MulAction.orbit Γ j :=
+      (MulAction.orbitRel_apply).1 (Quotient.exact' (Quotient.out_eq' _))
+    obtain ⟨γ, hγ⟩ := hr
+    have hs : (fun i => Pi.single (M := fun _ => Q) r v (γ • i)) = Pi.single j v := by
+      funext i
+      by_cases hi : i = j
+      · subst hi; simp [hγ]
+      · have : γ • i ≠ r := by rw [← hγ]; exact fun h => hi (smul_left_cancel γ h)
+        simp [hi, this]
+    show o ((φ ^ t) (Pi.single j v)) = o ((φ ^ t) (Pi.single r v))
+    rw [← hs, hφt, ho]
+  -- the orbit of a medium coordinate
+  let gq : {j // j ∉ τ} → Ω := fun j =>
+    ⟨Quotient.mk'' (j : κ), Finset.mem_image.2 ⟨j, by simp [j.2], rfl⟩⟩
+  -- the orbit sums of the medium
+  let πm : ({j // j ∉ τ} → Q) →+ (Ω → Q) :=
+    { toFun := fun z ω => ∑ j ∈ Finset.univ.filter (fun j => gq j = ω), z j
+      map_zero' := by funext ω; simp
+      map_add' := by intro x y; funext ω; simp [Finset.sum_add_distrib] }
+  -- readings depend on the medium only through the orbit sums
+  have hdep : ∀ t : ℕ, ∀ z : {j // j ∉ τ} → Q,
+      symB τ φ o t z = ∑ ω : Ω, Sr t (Quotient.out (ω : MulAction.orbitRel.Quotient Γ κ)) (πm z ω) := by
+    intro t z
+    have hz : (joinHom τ) (0, z) = ∑ j : {j // j ∉ τ}, Pi.single (j : κ) (z j) := by
+      funext i
+      simp only [joinHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Finset.sum_apply]
+      split_ifs with hi
+      · symm; apply Finset.sum_eq_zero; intro j _
+        rw [Pi.single_apply, if_neg]; rintro rfl; exact j.2 hi
+      · rw [Finset.sum_eq_single ⟨i, hi⟩]
+        · exact (Pi.single_eq_same (M := fun _ => Q) i _).symm
+        · intro j _ hj; rw [Pi.single_apply, if_neg]; intro h; exact hj (Subtype.ext h.symm)
+        · intro h; exact absurd (Finset.mem_univ _) h
+    have h1 : symB τ φ o t z = ∑ j : {j // j ∉ τ}, Sr t (j : κ) (z j) := by
+      show o ((φ ^ t) ((joinHom τ) (0, z))) = _
+      rw [hz, map_sum, map_sum]; rfl
+    rw [h1, Finset.sum_congr rfl (fun (j : {j // j ∉ τ}) _ => horb t (j : κ) (z j))]
+    rw [← Finset.sum_fiberwise_of_maps_to (s := Finset.univ) (t := (Finset.univ : Finset Ω)) (g := gq)
+      (fun _ _ => Finset.mem_univ _)]
+    refine Finset.sum_congr rfl fun ω _ => ?_
+    show _ = Sr t _ (∑ j ∈ Finset.univ.filter (fun j => gq j = ω), z j)
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    obtain rfl := (Finset.mem_filter.1 hj).2
+    rfl
+  have hdep' : ∀ t : ℕ, ∀ z z' : {j // j ∉ τ} → Q, πm z = πm z' → symB τ φ o t z = symB τ φ o t z' := by
+    intro t z z' h; rw [hdep, hdep, h]
+  -- a coset of the kernel of the orbit sums is compatible
+  obtain ⟨z₀, hz₀⟩ := (alphaW_pos_iff _ W).1 hpos
+  set S : Finset ({j // j ∉ τ} → Q) := Finset.univ.filter fun z => πm z = πm z₀
+  have hS : Compat (linG (symA τ φ o) (symB τ φ o)) W (S : Set _) := by
+    intro t ht a b z hz z' hz' he
+    simp only [S, Finset.coe_filter, Finset.mem_univ, true_and] at hz hz'
+    apply hz₀ t ht
+    have e1 := hdep' t z z₀ hz
+    have e2 := hdep' t z' z₀ hz'
+    calc symA τ φ o t a + symB τ φ o t z₀ = symA τ φ o t a + symB τ φ o t z := by rw [e1]
+      _ = symA τ φ o t b + symB τ φ o t z' := he
+      _ = symA τ φ o t b + symB τ φ o t z₀ := by rw [e2]
+  have hcard : S.card = Nat.card πm.ker := by
+    rw [← Nat.card_eq_finsetCard]
+    refine Nat.card_congr
+      { toFun := fun y => ⟨y.1 - z₀, by
+          have := (Finset.mem_filter.1 y.2).2
+          rw [AddMonoidHom.mem_ker, map_sub, this, sub_self]⟩
+        invFun := fun k => ⟨k.1 + z₀, Finset.mem_filter.2 ⟨Finset.mem_univ _, by
+          rw [map_add, AddMonoidHom.mem_ker.1 k.2, zero_add]⟩⟩
+        left_inv := fun y => by ext; simp
+        right_inv := fun k => by ext; simp }
+  have hle : Nat.card πm.ker ≤ alphaW (linG (symA τ φ o) (symB τ φ o)) W :=
+    hcard ▸ card_le_alphaW _ W S hS
+  have hrange : Nat.card πm.range ≤ Fintype.card Q ^ Ω.card := by
+    calc Nat.card πm.range ≤ Nat.card (Ω → Q) := Nat.card_le_card_of_injective _ Subtype.val_injective
+      _ = _ := by rw [Nat.card_fun, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
+          Fintype.card_coe]
+  have hZ : Nat.card πm.ker * Nat.card πm.range = Fintype.card ({j // j ∉ τ} → Q) := by
+    rw [← AddSubgroup.index_ker, AddSubgroup.card_mul_index, Nat.card_eq_fintype_card]
+  have hk : (0 : ℝ) < Nat.card πm.ker := by exact_mod_cast Nat.card_pos
+  have hA : (0 : ℝ) < alphaW (linG (symA τ φ o) (symB τ φ o)) W := by exact_mod_cast hpos
+  rw [← Real.log_pow]
+  apply Real.log_le_log (div_pos (by exact_mod_cast Fintype.card_pos) hA)
+  rw [div_le_iff₀ hA, ← hZ]
+  push_cast
+  calc (Nat.card πm.ker : ℝ) * Nat.card πm.range ≤
+        (alphaW (linG (symA τ φ o) (symB τ φ o)) W : ℝ) * Fintype.card Q ^ Ω.card := by
+        apply mul_le_mul (by exact_mod_cast hle) (by exact_mod_cast hrange) (by positivity) (by positivity)
+    _ = _ := by ring
+
+end SymCap
+
 end RetRing
