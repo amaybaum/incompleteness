@@ -59,9 +59,9 @@ set_option linter.unusedSectionVars false
 distinguishable settings of mode `m`, and `read` says the observer's internal state is determined by
 what crosses the boundary. `[Finite Mode]` is the imported physical premise. -/
 
-/-- **Finiteness of the visible configuration space, from the boundary premise.** If the observer couples to
-finitely many modes, each with finitely many distinguishable settings, and its internal state is
-determined by those settings, then the visible configuration space is finite.
+/-- **Finiteness of the visible configuration space, from the boundary premise.** If the
+observer couples to finitely many modes, each with finitely many distinguishable settings, and its
+internal state is determined by those settings, then the visible configuration space is finite.
 
 The premise is not argued for here — it is the finite-area/holographic input, imported. -/
 theorem finite_of_boundary_modes {CV : Type*} {Mode : Type*} {Setting : Mode → Type*}
