@@ -1,4 +1,4 @@
-# BORN-PHYS (#1059): exact arithmetic shared by cp6.py and controls.py.
+# BORN-PHYS (#1059): exact arithmetic used by cp6.py.
 #
 # GF(q) linear algebra on lists of Python integers; the graph dynamics (p, c) -> (c, A c - p) on
 # V = (Z/q)^{2n}, p first; the slice C_t = (0 | I) M^t; pinned modules and one round of the
