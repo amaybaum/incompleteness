@@ -280,7 +280,7 @@ def partIdx : Core ≃ (Bool × Bool) × Bool where
 theorem partIdx_fst (p : Core) : (partIdx p).1 = vis p := rfl
 
 /-- **THE FINITE-OI INGREDIENTS OF THE SEALED CORE**, each as the manuscript states it: a
-finite total system (Lemma 1); a proper finite visible subsystem with a hidden complement
+finite total system (a finite representative, §1.2 Remark); a proper finite visible subsystem with a hidden complement
 of more than one state (Lemma 2); the explicit product partition visible × hidden
 (Lemma 2); the dynamics deterministic and injective, hence a bijection with a predecessor
 map (Lemma 3); the counting measure invariant under the passive step and the control
