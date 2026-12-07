@@ -1,0 +1,7 @@
+'BornPhys.JE_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornPhys.JE_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornPhys.blockMonomial_of_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornPhys.diag_on_K_of_diag_on_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornPhys.blockMonomial_of_diag_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornPhys.weilForm_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornPhys.nonvac' depends on axioms: [propext, Classical.choice, Quot.sound]
