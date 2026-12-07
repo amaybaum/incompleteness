@@ -121,20 +121,26 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [NeZero n] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-K-IMPORT-STATIC OIAccess.A0_refines_of_access deps=39 hits=0
-K-IMPORT-STATIC OIAccess.A0_access_of_refines deps=40 hits=0
-K-IMPORT-STATIC OIAccess.A1_joint_iff deps=373 hits=0
-K-IMPORT-STATIC OIAccess.A1_extend deps=126 hits=0
-K-IMPORT-STATIC OIAccess.A1_no_excl deps=131 hits=0
-K-IMPORT-STATIC OIAccess.A3_mp deps=40 hits=0
-K-IMPORT-STATIC OIAccess.A3_mpr deps=41 hits=0
-K-IMPORT-STATIC OIAccess.no_broadcast deps=825 hits=0
-K-IMPORT-STATIC OIAccess.A2_fwd deps=915 hits=0
-K-IMPORT-STATIC OIAccess.A2_excl_mpr deps=1097 hits=0
-K-IMPORT-STATIC OIAccess.A2_excl_mp deps=1097 hits=0
-K-IMPORT-STATIC OIAccess.A2_family_mp deps=1093 hits=0
-K-IMPORT-STATIC OIAccess.A2_family_mpr deps=1094 hits=0
-K-IMPORT-STATIC-COUNTERCONTROL Complex.I_mul_I hits=11
+K-IMPORT-STATIC OIAccess.A0_refines_of_access deps=74 hits=0
+K-IMPORT-STATIC OIAccess.A0_access_of_refines deps=159 hits=0
+K-IMPORT-STATIC OIAccess.A1_joint_iff deps=5776 hits=0
+K-IMPORT-STATIC OIAccess.A1_extend deps=8668 hits=0
+K-IMPORT-STATIC OIAccess.A1_no_excl deps=8674 hits=0
+K-IMPORT-STATIC OIAccess.A3_mp deps=69 hits=0
+K-IMPORT-STATIC OIAccess.A3_mpr deps=165 hits=0
+K-IMPORT-STATIC OIAccess.no_broadcast deps=5444 hits=0
+K-IMPORT-STATIC OIAccess.A2_fwd deps=5542 hits=0
+K-IMPORT-STATIC OIAccess.A2_excl_mpr deps=7095 hits=0
+K-IMPORT-STATIC OIAccess.A2_excl_mp deps=3822 hits=0
+K-IMPORT-STATIC OIAccess.A2_family_mp deps=7077 hits=0
+K-IMPORT-STATIC OIAccess.A2_family_mpr deps=3786 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_nonproduct deps=3682 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_capacity deps=5789 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_all_ready deps=6325 hits=0
+K-IMPORT-STATIC OIAccess.A2_sharp_zero_divisor deps=7134 hits=0
+K-IMPORT-STATIC OIAccess.A2_armA_broadcast deps=2472 hits=0
+K-IMPORT-STATIC OIAccess.A2_swap_joint deps=2168 hits=0
+K-IMPORT-STATIC-COUNTERCONTROL Complex.I_mul_I hits=17
 'OIAccess.A0_refines_of_access' depends on axioms: [Quot.sound]
 'OIAccess.A0_access_of_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OIAccess.A3_mp' depends on axioms: [Quot.sound]

@@ -165,14 +165,14 @@ def theory_from_ontic(name, dist, readouts_resp):
     return Theory(name, T, readouts, dist, resp)
 
 
-def b2(th):
+def b2(th, force_lp=False):
     """Simplex embeddability. Certificate: the given ontic model, after replacing each
     preparation (effect) operationally equivalent to the uniform one (constant one) by it, is
     linear on both sides (rank D = rank E = rank T). Otherwise the facet linear program
     (Selby et al. 2024) when the GPT dimension is at most 6."""
     T = th.T
     rT = rank_q(T)
-    if th.dist is not None:
+    if th.dist is not None and not force_lp:
         nl = len(th.dist[0])
         unif = [Fr(1, nl)] * nl
         rowU = [sum(unif[l] * e[l] for l in range(nl)) for e in th.resp]
@@ -335,16 +335,19 @@ def compatible(th, idxs):
 
 
 def binaries(th, ro):
-    """Binary coarse-grainings of readout ro of the form one outcome against the rest, as
-    two-column lists (all binary coarse-grainings when ro has at most three outcomes)."""
-    out = []
+    """Every binary coarse-graining of readout ro (each nonempty proper outcome subset up to
+    complement), as two-column lists."""
+    out, seen = [], []
     n = len(ro)
     u = th.unit()
-    for size in (1,):
+    for size in range(1, n // 2 + 1):
         for sub in combinations(range(n), size):
             col = [sum(th.col(ro[o])[i] for o in sub) for i in range(th.r)]
-            if col not in [b[0] for b in out]:
-                out.append([col, [x - y for x, y in zip(u, col)]])
+            comp = [x - y for x, y in zip(u, col)]
+            if col in seen or comp in seen:
+                continue
+            seen.append(col)
+            out.append([col, comp])
     return out
 
 
@@ -562,6 +565,8 @@ def class_S(L, q, arm, tmax):
         dist.append([Fr(1, len(pts)) if l in pts else Fr(0) for l in lam])
     # readouts: target y placed in a fresh ready ring, gates on cur_0 at times s1 (< s2)
     # into register cells (H-ISO: u = 0, p free; arm A: u = p = 0); kick prev_0 += p
+    maps = []
+
     def readout_K(times):
         k = len(times)
         # columns of the linear map (y, z, p) -> u
@@ -582,6 +587,7 @@ def class_S(L, q, arm, tmax):
                 if kind == 'p' and idx == j:
                     x[0] = (x[0] + 1) % q
             (cols_T if kind == 'y' else cols_N).append(tuple(us))
+        maps.append((tuple(times), tuple(cols_T), tuple(cols_N)))
         Nb = span_mod(cols_N, q)
         Kv = [y for y in lam if in_span(tuple((y[0] * a + y[1] * b) % q
                                                for a, b in zip(cols_T[0], cols_T[1])), Nb, q)]
@@ -608,7 +614,8 @@ def class_S(L, q, arm, tmax):
     th = theory_from_ontic('S(L=%d,q=%d,%s)' % (L, q, arm), dist, ros)
     th.meta = dict(sym_ok=sym_ok, period=period, nP=len(dist), nK=len(Ks),
                    Ksizes=sorted(len(K) for K in Ks),
-                   Wdirs=sorted(set(len(p) for p in preps)))
+                   Wdirs=sorted(set(len(p) for p in preps)), maps=maps, A=A, q=q, n=n,
+                   rest_free=rest_free, arm=arm)
     return th
 
 # ---------------------------------------------------------------- class C (conserved count)
@@ -710,10 +717,62 @@ def k_import_semantic():
                 nf.append(c)
         fr = nf
     menu = [(idm[0], tuple(1 if i == j else 0 for i in range(4))) for j in range(4)]
+    # planted linear map: the on-site Fourier map (prev_0, cur_0) -> (cur_0, -prev_0)
+    F0 = (((0, 1, 0, 0), (2, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)), (0, 0, 0, 0))
+    F0m = [list(r) for r in F0[0]]
+    E4 = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+    f0_symp = all(omega(matvec(F0m, E4[i], q), matvec(F0m, E4[j], q), q) == omega(E4[i], E4[j], q)
+                  for i in range(4) for j in range(4))
     family = [gen, comp(gen, gen)]
     menu_out = sum(1 for m in menu if m not in G)
     fam_in = sum(1 for f in family if f in G)
-    return dict(order=len(G), menu_out=menu_out, menu_n=len(menu), fam_in=fam_in, fam_n=len(family))
+    return dict(order=len(G), menu_out=menu_out, menu_n=len(menu), fam_in=fam_in,
+                fam_n=len(family), f0_out=F0 not in G, f0_symp=f0_symp)
+
+
+def word_check(th):
+    """Every class S readout map, rebuilt as a word in the declared generators (the native step
+    on the ring, identity on the register cells, and the gate u_j += cur_0 then
+    prev_0 += p_j) on the (2L + 2k)-dimensional space, must give the same u-columns as the
+    readout construction. Returns (maps checked, maps that agree)."""
+    A, q, n, rest_free, arm = th.meta['A'], th.meta['q'], th.meta['n'], th.meta['rest_free'], \
+        th.meta['arm']
+    cache = {}
+
+    def stepk(k, d):
+        key = (k, d)
+        if key not in cache:
+            N = n + 2 * k
+            B = [[(A[i][j] if i < n and j < n else (1 if i == j else 0)) for j in range(N)]
+                 for i in range(N)]
+            M = [[1 if i == j else 0 for j in range(N)] for i in range(N)]
+            for _ in range(d):
+                M = matmul(B, M, q)
+            cache[key] = M
+        return cache[key]
+    ok = 0
+    for times, cT, cN in th.meta['maps']:
+        k = len(times)
+        N = n + 2 * k
+        W = [[1 if i == j else 0 for j in range(N)] for i in range(N)]
+        t_prev = 0
+        for j, s in enumerate(times):
+            W = matmul(stepk(k, s - t_prev), W, q)
+            t_prev = s
+            G1 = [[1 if i == jj else 0 for jj in range(N)] for i in range(N)]
+            G1[n + 2 * j][1] = 1                     # u_j += cur_0
+            G2 = [[1 if i == jj else 0 for jj in range(N)] for i in range(N)]
+            G2[0][n + 2 * j + 1] = 1                 # prev_0 += p_j
+            W = matmul(G2, matmul(G1, W, q), q)
+        inputs = [[1 if i == 0 else 0 for i in range(N)], [1 if i == 1 else 0 for i in range(N)]]
+        noise = [list(f) + [0] * (2 * k) for f in rest_free]
+        if arm == 'H-ISO':
+            noise += [[1 if i == n + 2 * j + 1 else 0 for i in range(N)] for j in range(k)]
+        uT = [tuple(matvec(W, v, q)[n + 2 * j] for j in range(k)) for v in inputs]
+        uN = [tuple(matvec(W, v, q)[n + 2 * j] for j in range(k)) for v in noise]
+        if uT == list(cT) and uN == list(cN):
+            ok += 1
+    return len(th.meta['maps']), ok
 
 # ---------------------------------------------------------------- kernel output
 
@@ -766,17 +825,40 @@ def main():
     bx = square_bit()
     r = battery(bx)
     smp = battery(simplex_trit())
-    ctl['K-BOX'] = (r['eta'] == Fr(1, 2) and r['B2'][0] == 'fails' and smp['eta'] == Fr(1) and
-                    smp['B2'][0] == 'holds')
-    p('K-BOX %s :: square %s :: simplex %s' % ('green' if ctl['K-BOX'] else 'RED', fmt(r), fmt(smp)))
-    # K-SPECKER: the violation finder run on a synthetic hypergraph (pairs compatible, triple
-    # not) must flag it, and on the same hypergraph with a compatible triple must not
-    hyp = {(0, 1): True, (0, 2): True, (1, 2): True}
-    v1 = specker_violations([0, 1, 2], hyp, lambda t: False)
-    v0 = specker_violations([0, 1, 2], hyp, lambda t: True)
-    ctl['K-SPECKER'] = v1 == [(0, 1, 2)] and v0 == []
-    p('K-SPECKER %s :: synthetic Specker triangle flagged=%s ; compatible triple flagged=%s' % (
-        'green' if ctl['K-SPECKER'] else 'RED', bool(v1), bool(v0)))
+    # the facet linear program alone (no ontic certificate) on the positive cases
+    lp_smp = b2(simplex_trit(), force_lp=True)
+    lp_spek = b2(spekkens_bit(), force_lp=True)
+    ctl['K-BOX'] = (r['eta'] == Fr(1, 2) and r['B2'] == ('fails', 'facet-LP') and
+                    smp['eta'] == Fr(1) and smp['B2'][0] == 'holds' and
+                    lp_smp == ('holds', 'facet-LP') and lp_spek == ('holds', 'facet-LP'))
+    p('K-BOX %s :: square %s :: simplex %s :: facet LP alone: simplex %s, Spekkens bit %s' % (
+        'green' if ctl['K-BOX'] else 'RED', fmt(r), fmt(smp), lp_smp[0], lp_spek[0]))
+    # K-SPECKER: three classical bits, readouts the three cell pairs and the three single cells.
+    # The single-cell readouts are pairwise compatible (each pair is read by a pair readout) and
+    # the triple linear program must find them not triply compatible: flagged. Adding the
+    # readout of all three cells must remove the flag.
+    def specker_theory(full):
+        X3 = list(product((0, 1), repeat=3))
+        dist = [[Fr(1) if l == i else Fr(0) for l in range(8)] for i in range(8)]
+        cellsets = [(0, 1), (0, 2), (1, 2), (0,), (1,), (2,)] + ([(0, 1, 2)] if full else [])
+        ros = [[[Fr(1) if tuple(X3[l][c] for c in T) == v else Fr(0) for l in range(8)]
+                for v in product((0, 1), repeat=len(T))] for T in cellsets]
+        return theory_from_ontic('specker-%s' % full, dist, ros)
+    sk = []
+    for full in (False, True):
+        ths = specker_theory(full)
+        tg = [3, 4, 5]
+        comp = {(i, j): compatible(ths, [i, j]) for i, j in combinations(tg, 2)}
+        trip = joint_lp(ths, [cols_of(ths, ths.readouts[i]) for i in tg])
+        sk.append((all(comp.values()), trip,
+                   specker_violations(tg, comp, lambda t: joint_lp(
+                       ths, [cols_of(ths, ths.readouts[i]) for i in t]))))
+    ctl['K-SPECKER'] = (sk[0][0] and not sk[0][1] and sk[0][2] == [(3, 4, 5)] and
+                        sk[1][0] and sk[1][1] and sk[1][2] == [])
+    p('K-SPECKER %s :: three bits, pair readouts: singles pairwise compatible=%s, triple LP '
+      'feasible=%s, flagged=%s ; with the full readout: triple LP feasible=%s, flagged=%s' % (
+          'green' if ctl['K-SPECKER'] else 'RED', sk[0][0], sk[0][1], bool(sk[0][2]), sk[1][1],
+          bool(sk[1][2])))
     # K-CLASS: class U with sharp readiness and enough register capacity (|O| = |X| = 4):
     # the quantities x1, x2, x1 xor x2 must come out classical
     quantsX = [lambda x: x[0], lambda x: x[1], lambda x: x[0] ^ x[1]]
@@ -795,23 +877,36 @@ def main():
         'green' if ctl['K-CAP'] else 'RED', c1, c2))
     # K-IMPORT semantic
     ki = k_import_semantic()
-    ctl['K-IMPORT-SEMANTIC'] = ki['menu_out'] == ki['menu_n'] and ki['fam_in'] == ki['fam_n']
-    p('K-IMPORT-SEMANTIC %s :: generated order %d ; planted displacement menu %d/%d outside '
-      '(imported-menu) ; generated family %d/%d inside' % (
+    S_inst = {}
+    nmaps = nok = 0
+    for q in (3, 5):
+        for L in (4, 6, 8):
+            for arm in ('H-ISO', 'arm-A'):
+                th = class_S(L, q, arm, tmax=400)
+                S_inst[(q, L, arm)] = th
+                a, b = word_check(th)
+                nmaps += a
+                nok += b
+    ctl['K-IMPORT-SEMANTIC'] = (ki['menu_out'] == ki['menu_n'] and ki['fam_in'] == ki['fam_n']
+                                and ki['f0_out'] and ki['f0_symp'] and nok == nmaps > 0)
+    p('K-IMPORT-SEMANTIC %s :: L=2 ring over Z/3: generated order %d ; planted displacement menu '
+      '%d/%d outside (imported-menu) ; planted on-site Fourier map symplectic=%s outside=%s ; '
+      'generated family %d/%d inside ; class S readout maps equal to words in the native step '
+      'and the declared gate: %d/%d' % (
           'green' if ctl['K-IMPORT-SEMANTIC'] else 'RED', ki['order'], ki['menu_out'],
-          ki['menu_n'], ki['fam_in'], ki['fam_n']))
+          ki['menu_n'], ki['f0_symp'], ki['f0_out'], ki['fam_in'], ki['fam_n'], nok, nmaps))
     # K-IMPORT static: read from the Lean output
     try:
         lo = open('../lean/OIAccess.out').read().splitlines()
         st = [l for l in lo if 'K-IMPORT-STATIC ' in l]
         cc = [l for l in lo if 'K-IMPORT-STATIC-COUNTERCONTROL' in l]
-        ok = (len(st) == 13 and all(l.rstrip().endswith('hits=0') for l in st) and
+        ok = (len(st) == 19 and all(l.rstrip().endswith('hits=0') for l in st) and
               len(cc) == 1 and not cc[0].rstrip().endswith('hits=0'))
     except OSError:
         ok = False
     ctl['K-IMPORT-STATIC'] = ok
-    p('K-IMPORT-STATIC %s :: 13 targets with zero hits, countercontrol nonzero' % (
-        'green' if ok else 'RED'))
+    p('K-IMPORT-STATIC %s :: 19 roots, walk through types and proof bodies, zero hits ; '
+      'countercontrol nonzero' % ('green' if ok else 'RED'))
     green = all(ctl.values())
     p('CONTROLS %s (%d/%d green)' % ('GREEN' if green else 'RED', sum(ctl.values()), len(ctl)))
     if not green:
@@ -832,7 +927,7 @@ def main():
     for q in (3, 5):
         for L in (4, 6, 8):
             for arm in ('H-ISO', 'arm-A'):
-                th = class_S(L, q, arm, tmax=400)
+                th = S_inst[(q, L, arm)]
                 m = th.meta
                 if not m['sym_ok']:
                     p('S L=%d q=%d %s: native step not form-preserving; VOID' % (L, q, arm))
@@ -880,16 +975,17 @@ def main():
           'the prepared set refine the joint partition of (f, g); both directions kernel-checked.')
     if kok.get('A1'):
         p('A1: With every bijection available and a product preparation, joint access is '
-          'rec_char\'s counting condition and no necessary exclusion survives register extension '
+          'rec_char\'s counting condition (rec_char_necessary, rec_char_sufficient) and no necessary exclusion survives register extension '
           '(fresh cell with more states than ready states); both directions and the three '
           'sharpness countermodels kernel-checked.')
     if kok.get('A2'):
-        p('A2: Over ZMod n (every n >= 1, so every Z/q^k), with H-ISO readiness and a perfect '
-          'alternating form, every form-preserving record of beta(a, -) by a one-cell register '
-          'leaves beta(b, -) undetermined by the rest iff beta(a, b) != 0; a family is recordable '
-          'in pairwise disjoint cells iff pairwise beta-orthogonal; the forward direction holds for '
-          'any register with isotropic readiness. Sharpness at n = 4 and for sharp readiness '
-          'kernel-checked.')
+        p('A2: Over ZMod n (every n >= 1, so every Z/q^k), with a perfect alternating form, every '
+          'form-preserving linear record of beta(a, -) by one register cell prepared with u = 0 '
+          '(the H-ISO form) leaves beta(b, -) undetermined by the rest iff beta(a, b) != 0; a '
+          'family is recordable by form-preserving linear maps in pairwise disjoint such cells, '
+          'one per member, iff pairwise beta-orthogonal; the exclusion direction holds for any '
+          'register with a perfect alternating form and isotropic readiness (A2_fwd). Sharpness '
+          'at n = 4 and for sharp readiness kernel-checked.')
     if kok.get('A3'):
         p('A3: a bijective record leaves g determined by the rest iff g is constant on the '
           'classes of the equivalence generated by Link; both directions kernel-checked.')

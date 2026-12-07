@@ -780,7 +780,8 @@ end OIAccess
 /-! ### Static import control and axioms -/
 
 open Lean in
-/-- Every constant a declaration depends on, transitively. -/
+/-- Every constant a declaration depends on, transitively, through types and through every
+body, theorem proofs included. -/
 partial def oiaccessDeps (env : Environment) (root : Name) : NameSet := Id.run do
   let mut seen : NameSet := {}
   let mut stack : List Name := [root]
@@ -792,7 +793,8 @@ partial def oiaccessDeps (env : Environment) (root : Name) : NameSet := Id.run d
       if seen.contains c then continue
       seen := seen.insert c
       if let some ci := env.find? c then
-        let used := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants)).getD #[]
+        let used := ci.type.getUsedConstants ++
+          ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[]
         for u in used do
           if !seen.contains u then stack := u :: stack
   return seen
@@ -803,7 +805,9 @@ elab "#oiaccess_import_check" : command => do
   let roots := [``OIAccess.A0_refines_of_access, ``OIAccess.A0_access_of_refines,
     ``OIAccess.A1_joint_iff, ``OIAccess.A1_extend, ``OIAccess.A1_no_excl, ``OIAccess.A3_mp,
     ``OIAccess.A3_mpr, ``OIAccess.no_broadcast, ``OIAccess.A2_fwd, ``OIAccess.A2_excl_mpr,
-    ``OIAccess.A2_excl_mp, ``OIAccess.A2_family_mp, ``OIAccess.A2_family_mpr]
+    ``OIAccess.A2_excl_mp, ``OIAccess.A2_family_mp, ``OIAccess.A2_family_mpr,
+    ``OIAccess.A1_sharp_nonproduct, ``OIAccess.A1_sharp_capacity, ``OIAccess.A1_sharp_all_ready,
+    ``OIAccess.A2_sharp_zero_divisor, ``OIAccess.A2_armA_broadcast, ``OIAccess.A2_swap_joint]
   let bad := [`Complex, `InnerProductSpace, `Matrix.unitaryGroup]
   for r in roots do
     let deps := oiaccessDeps env r
