@@ -2,10 +2,12 @@
 # -*- coding: utf-8 -*-
 """Numerical companion checks for OIBridge/Finiteness.lean.
 
-[Main] Lemma 1 is the one lemma in the framework whose justification is physics, and it is
-kernel-proved as a CONDITIONAL with that physics carried as a named premise: finitely many boundary
-modes, finitely many distinguishable settings each, and an observer whose internal state is
-determined by them. Lean proves the finite-cardinality consequence and nothing more.
+[Main] Lemma 1 derives finiteness of the visible configuration space from the finite-capacity
+clause of the observer definition and takes no boundary-mode or cell-volume premise. The Lean file
+proves conditional implications under separate hypotheses ([Main] §4.3), with the physical input
+carried as a named premise: finitely many boundary modes, finitely many distinguishable settings
+each, and an observer whose internal state is determined by them. Lean proves the
+finite-cardinality consequence and nothing more.
 
   THE FAILURE MODE is smuggling. A formalization that took "finite area A < infinity" as a real
   number and emerged with `Finite C_V` would have hidden the holographic input inside an axiom with
@@ -185,7 +187,7 @@ check("F6", ok6,
       f"and argued for nowhere in the file")
 
 print()
-print('     [scope] Settled: [Main] Lemma 1 is kernel-proved AS A CONDITIONAL. Finitely many')
+print('     [scope] Settled, as conditionals separate from [Main] Lemma 1: finitely many')
 print('     boundary modes, finitely many settings each, and an observer whose internal state is')
 print('     determined by them give a finite visible configuration space with the explicit bound')
 print('     |C_V| <= prod of the per-mode counts, and in uniform form d^N. A positive discreteness')
