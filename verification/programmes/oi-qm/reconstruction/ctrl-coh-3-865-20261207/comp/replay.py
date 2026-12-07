@@ -2,7 +2,9 @@
 
 Usage: python3 replay.py OUTDIR
 Writes OUTDIR/replay.json: per case and word, every d value of the primary (d0_R*, d0_seq,
-env0_R*, dpt0, d1_R*, d1_seq, dpt1).
+env0_R*, dpt0, d1_R*, d1_seq, dpt1). The file is rewritten after every case. Each case runs under
+the plan's CPU-time limit of 10 minutes (plan §8); a case that reaches it is listed under
+"undecided". Cases the primary recorded as undecided (OUTDIR/primary.json) are not replayed.
 
 Differences from the primary, by construction: the carrier is a zero-padded segment of the line
 (not a ring) whose free cells are derived from the light cone of Lambda; readouts are evaluated
@@ -11,6 +13,8 @@ events, tests and envelope are evaluated by separate code.
 """
 import itertools
 import json
+import os
+import signal
 import sys
 import time
 from fractions import Fraction
@@ -18,6 +22,15 @@ from fractions import Fraction
 import numpy as np
 
 RVALS = [1, 2, 3]
+CASE_CPU_SECONDS = 600
+
+
+class CaseTimeout(Exception):
+    pass
+
+
+def _on_timer(signum, frame):
+    raise CaseTimeout()
 
 
 def all_cases():
@@ -307,19 +320,39 @@ def replay_case(rule, q, lam, r, N0, N1, seed, chunk=1 << 20):
     return rows
 
 
+def write(out, obj):
+    with open(f"{out}/replay.json.tmp", "w") as fh:
+        json.dump(obj, fh, indent=0, sort_keys=True)
+    os.replace(f"{out}/replay.json.tmp", f"{out}/replay.json")
+
+
 def main():
     out = sys.argv[1]
     t0 = time.time()
-    res = {}
+    with open(f"{out}/primary.json") as fh:
+        skip = {c["id"] for c in json.load(fh)["cases"] if c.get("status") == "undecided"}
+    obj = {"cases": {}, "undecided": {}, "not_replayed": sorted(skip), "complete": False}
+    signal.signal(signal.SIGPROF, _on_timer)
     for (rule, q, lam, r, N0, N1, seed) in all_cases():
         t = time.time()
         cid = f"{rule}:q={q}:L={''.join(map(str, lam))}:seed={seed}"
-        res[cid] = replay_case(rule, q, lam, r, N0, N1, seed)
-        print(cid, len(res[cid]), round(time.time() - t, 1), "s", flush=True)
-    with open(f"{out}/replay.json", "w") as fh:
-        json.dump({"cases": res, "seconds": round(time.time() - t0, 1)}, fh, indent=0,
-                  sort_keys=True)
-    print("done", round(time.time() - t0, 1))
+        if cid in skip:
+            continue
+        signal.setitimer(signal.ITIMER_PROF, CASE_CPU_SECONDS)
+        try:
+            obj["cases"][cid] = replay_case(rule, q, lam, r, N0, N1, seed)
+            signal.setitimer(signal.ITIMER_PROF, 0)
+            print(cid, len(obj["cases"][cid]), round(time.time() - t, 1), "s", flush=True)
+        except CaseTimeout:
+            signal.setitimer(signal.ITIMER_PROF, 0)
+            obj["undecided"][cid] = round(time.time() - t, 1)
+            print(cid, "undecided", round(time.time() - t, 1), "s", flush=True)
+        obj["seconds"] = round(time.time() - t0, 1)
+        write(out, obj)
+    obj["complete"] = True
+    obj["seconds"] = round(time.time() - t0, 1)
+    write(out, obj)
+    print("done", obj["seconds"])
 
 
 if __name__ == "__main__":

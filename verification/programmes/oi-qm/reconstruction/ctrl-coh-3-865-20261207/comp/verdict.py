@@ -84,6 +84,13 @@ def main():
     rep = json.load(open(f"{out}/replay.json"))
     lean = json.load(open(f"{out}/lean_controls.json"))
     ctl = {}
+    # cases that reached the 10-minute per-case limit in the primary or in the replay are
+    # undecided (owner decision, #914 comment 7491298943) and enter no control or summary
+    und_p = [c["id"] for c in prim["cases"] if c.get("status") == "undecided"]
+    und_r = sorted(rep.get("undecided", {}))
+    undecided = {**{i: "primary" for i in und_p}, **{i: "replay" for i in und_r}}
+    cases = [c for c in prim["cases"] if c["id"] not in undecided]
+    ctl["runs_complete"] = bool(prim.get("complete")) and bool(rep.get("complete"))
 
     # KB1
     kb1a = exact_label(COUNTERMODEL_D, True) == "X1 and X2, closure SO(2)"
@@ -94,7 +101,7 @@ def main():
     kb2a = all(p["dpt"] == 1 for p in pl)
     bad2 = 0
     n2 = 0
-    for c in prim["cases"]:
+    for c in cases:
         if c["seed"] != "uniform" or c["rule"] not in ("shift", "bpswap"):
             continue
         q = c["q"]
@@ -111,7 +118,7 @@ def main():
     k3 = prim["KB3"]
     env_viol = 0
     kt_ok = True
-    for c in prim["cases"]:
+    for c in cases:
         if c["seed"] != "uniform":
             continue
         for r in c["rows"]:
@@ -135,7 +142,7 @@ def main():
     # KB6
     mism = 0
     rows_cmp = 0
-    for c in prim["cases"]:
+    for c in cases:
         rr = rep["cases"].get(c["id"])
         if rr is None or len(rr) != len(c["rows"]):
             mism += 1
@@ -154,12 +161,12 @@ def main():
     kb7b = exact_label({"x1_refuted": True}, False) == "VOID"
     ctl["KB7"] = kb7a and kb7b
     keys = ("KB1", "KB2", "KB3", "KB4", "KB5", "KB6", "KB7")
-    green = all(ctl[k] for k in keys)
+    green = all(ctl[k] for k in keys) and ctl["runs_complete"]
 
     # ---- consistency of the declared paper bounds with the finite evidence
     cons = {"affine_rows": 0, "affine_below": 0, "odd_rows": 0, "odd_below": 0,
             "seed_rows": 0, "seed_below": 0}
-    for c in prim["cases"]:
+    for c in cases:
         key = (c["rule"], c["q"])
         q = c["q"]
         for r in c["rows"]:
@@ -185,7 +192,7 @@ def main():
 
     # ---- per-case summaries
     summ = {}
-    for c in prim["cases"]:
+    for c in cases:
         by_n = defaultdict(dict)
         for r in c["rows"]:
             n = r["n"]
@@ -215,7 +222,10 @@ def main():
                          "r_max": c["r"], "N0": c["N0"], "N1": c["N1"], "seconds": c["seconds"]}
 
     # ---- labels
-    lines = ["controls: " + " ".join(f"{k}={'green' if ctl[k] else 'RED'}" for k in keys)]
+    lines = ["controls: " + " ".join(f"{k}={'green' if ctl[k] else 'RED'}" for k in keys)
+             + f"; runs complete: {ctl['runs_complete']}"]
+    lines.append("undecided cases (10-minute per-case limit reached): "
+                 + (", ".join(f"{i} ({w})" for i, w in sorted(undecided.items())) or "none"))
     labels = {}
     table = []
     if not green or not consistent:
@@ -235,8 +245,11 @@ def main():
                         note = ("; odd phi-count words isolated at T0, >= (q-1)/q (paper); "
                                 "even phi-count open")
                     labels[f"{rule} q={q} {cls}"] = (ex, ap)
+                    basis = (" [refutation of X1: paper derivation (RESULT.md section 4), "
+                             "counting step kernel-checked; finite evidence consistent]"
+                             if fl else "")
                     lines.append(f"native {rule} q={q}, R in {{1,2,3}} (every R >= 1), {cls}: "
-                                 f"exact {ex}; approximate {ap}{note}")
+                                 f"exact {ex}; approximate {ap}{note}{basis}")
                 lab_r = labels[f"{rule} q={q} P_R (under H-SEL)"]
                 lab_s = labels[f"{rule} q={q} P_R^seq"]
                 if lab_r[0] == lab_s[0] == "NATIVE-OBSTRUCTED":
@@ -261,7 +274,7 @@ def main():
                      "persists with constant 1 - 2/3 = 1/3 (paper); finite evidence consistent")
     summary = {"controls": ctl, "green": green, "consistency": cons, "consistent": consistent,
                "lines": lines, "labels": {k: list(v) for k, v in labels.items()},
-               "table": table, "cases": summ, "KB1_planted": pl,
+               "table": table, "cases": summ, "undecided": undecided, "KB1_planted": pl,
                "primary_seconds": prim["seconds"], "replay_seconds": rep["seconds"],
                "lean": {k: lean[k] for k in ("C0", "C1", "C2", "C3", "lines")}}
     with open(sj, "w") as fh:
