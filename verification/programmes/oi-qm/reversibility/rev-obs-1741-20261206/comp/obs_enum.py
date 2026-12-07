@@ -50,6 +50,9 @@ Controls (a failure exits 1):
       coupling countermodel fc on V x {0..3} (N(2), not Coup, no match within |H'| <= 4 at
       horizon 2 in E_perm, matched at horizon 1)
 Reported (not a control): N(K) and the least matching |H'| for fc in each family, K <= 3.
+Reported (not a control): in E_perm and E_reset, the members with S = H that satisfy N(K) for every
+K <= 3, tallied by Red and G (discovery datum for the open question whether intervened agreement
+together with Red forces G).
 Sample (not a control): SAMPLE maps of V x {0..3}, seed 1, S = H, tallied by (N(2) and Coup,
 match within |H'| <= 4) in E_perm at horizon 2.
 """
@@ -294,6 +297,8 @@ def main():
                                 cnt[(fam, K, 'N and not T', 'match' if m is not None else 'nomatch')] += 1
                                 ex.setdefault((fam, K, 'NnotT', m is not None), (F, S))
                         cnt[(fam, 'first N failure', first_N_fail, 'first no-match', first_nomatch)] += 1
+                        if fam != 'passive' and full and first_N_fail is None:
+                            cnt[(fam, 'S=H and N(K) for K<=3', 'Red', d['Red'], 'G', d['G'])] += 1
                     # passive verdict tallies
                     for E in ('E1', 'E2', 'NR'):
                         if d[E]:

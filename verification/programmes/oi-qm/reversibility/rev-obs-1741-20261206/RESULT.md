@@ -1,6 +1,6 @@
 # REV-OBS: what the cited observational input forces on the information-preservation menu (#1741)
 
-**Standing.** A research record on branch `research/rev-obs-1741-20261206`, started at REV-MIN's head `98fe7c7e23a5039eed3ba75a4d790828d3f19c2f` and not merged. It executes the unit plan `PLAN.md` (the text of #1741 comment 7465277643, posted 2026-12-06T21:28:34Z) under the owner's approval, recorded at #1741 comment 7465349404 (`amaybaum`, 2026-12-06T21:33:27Z) and #914 comment 7465349038 (`amaybaum`, 2026-12-06T21:33:26Z), answer "Execute (Recommended)": "Run as posted: Lean necessity lemma first, then P1 characterization, P2, P3; enumeration only as discovery aid; one independent result review." No manuscript, posit-ledger entry, `OIBridge` file, census registry or `AGENTS.md` text is changed. The independent result review the approval provides for has not yet been made (§10).
+**Standing.** A research record on branch `research/rev-obs-1741-20261206`, started at REV-MIN's head `98fe7c7e23a5039eed3ba75a4d790828d3f19c2f` and not merged. It executes the unit plan `PLAN.md` (the plan text of #1741 comment 7465277643, posted 2026-12-06T21:28:34Z, without that comment's opening summary paragraph and attribution footer) under the owner's approval, recorded at #1741 comment 7465349404 (`amaybaum`, 2026-12-06T21:33:27Z) and #914 comment 7465349038 (`amaybaum`, 2026-12-06T21:33:26Z), answer "Execute (Recommended)": "Run as posted: Lean necessity lemma first, then P1 characterization, P2, P3; enumeration only as discovery aid; one independent result review." No manuscript, posit-ledger entry, `OIBridge` file, census registry or `AGENTS.md` text is changed. The independent result review the approval provides for has not yet been made (§10).
 
 **Support off `main` (§A.42 item 8).** This record imports REV-MIN's `ForwardOrder.lean` and `ForwardChannel.lean` (`FIAt`, `FIInfty`, `W4`, `fiAt_of_w4`, the `chain` countermodel) and REV-FR's `ForwardRootedReturn.lean` (`ForwardRootedRealization`, `forwardRootedMap`, `ReturnsOnSupport`, FR-1, FR-3, `toForward`). Both rest on unmerged records: REV-FR on `research/rev-fr-1741-20261206` at `6944afc7d96158f105254bc2f5eb9b2617385b59`, REV-MIN on `research/rev-min-1741-20261206` at `98fe7c7e23a5039eed3ba75a4d790828d3f19c2f`. That support is off `main`: this record lands only with or after both, each needing its own owner integration decision.
 
@@ -45,7 +45,7 @@ python3 -I obs_enum.py
 
 Expected: exit status 0 and output equal to `comp/obs_enum.out`, whose last line reads `VERDICT: every control holds; controls green`.
 
-**Outcome.** Both files: exit status 0, no error, no warning. `InterventionNecessity.lean` 1040 lines (68 `#print axioms` lines), `InterventionRealization.lean` 559 lines (33). Of the 101 axiom lines, 86 read `[propext, Classical.choice, Quot.sound]`, 6 `[propext, Quot.sound]`, 3 `[propext]`, 1 (`run_bijective`) `[Classical.choice, Quot.sound]`, and 5 report no axioms. `decide` is used only on finite statements about the named models and on `Fin 2` equalities. The enumeration took 136 s.
+**Outcome.** Both files: exit status 0, no error, no warning. `InterventionNecessity.lean` 1040 lines (68 `#print axioms` lines), `InterventionRealization.lean` 559 lines (33). Of the 101 axiom lines, 86 read `[propext, Classical.choice, Quot.sound]`, 6 `[propext, Quot.sound]`, 3 `[propext]`, 1 (`run_bijective`) `[Classical.choice, Quot.sound]`, and 5 report no axioms. `decide` is used only on finite statements about the named models and on `Fin 2` equalities. The enumeration took 151 s.
 
 SHA-256:
 
@@ -55,8 +55,8 @@ SHA-256:
 a8554a4bcd936dba849031181bebf46f8385b44a087b59d7cd7bbad8a2bc474d  lean/InterventionRealization.lean
 00ef8a52ad4acbf9cfe822e5271fa99c242e9ff9bdc36136c3e4fbac5e574650  lean/InterventionNecessity.out
 f0170517361b0ed9530b6711141ec793742236da018a46848f2a893638fcb12e  lean/InterventionRealization.out
-4d4de9a0d75e25079f0a2ed695dc8f6aa07d2cce5a0f6b526f46ee72756e57bf  comp/obs_enum.py
-e0fac3e6b1071116fad032f90a66a82493a07ff2352c8beaa01fe621a419d5d6  comp/obs_enum.out
+6b412278b1216c9063aaf2e4926f3cc8ea2f6b81a264aafb7122c91d67f7575e  comp/obs_enum.py
+30405cb0b0a79f38071c50691682b4ad747bb7deb08b1ba17e09d0778ce7add2  comp/obs_enum.out
 ```
 
 ## 2. Setting
@@ -80,7 +80,7 @@ Layer: kernel-checked for every row (finite carriers).
 | Necessity lemma: every intervened visible marginal of a uniform-prior bijection is doubly stochastic | `φ` a bijection of any finite `V × H'`; every letter of the word bijective | `intervened_marginal_doublyStochastic` |
 | Stationarity holds for every bijection | `φ` a bijection; any `τ`, `K` | `statCond_of_bijective` (`sum_cnt_cons_bijective`) |
 | Necessity of stationarity | `F` matched at horizon `K` by some bijection of any finite nonempty `V × H'` | `statCond_of_matches` |
-| Exact separation | `¬ StatCond F τ K` ⇒ no bijection of any finite nonempty `V × H'` matches `F` at `K` | `not_matches_of_not_statCond` |
+| Exact separation | `¬ StatCond F τ K` (`H` nonempty) ⇒ no bijection of any finite nonempty `V × H'` matches `F` at `K` | `not_matches_of_not_statCond` |
 | Sufficiency through response trees | the depth-`d` response trees of `F z` and of `z` are equidistributed over `V × H` ⇒ a bijection of the same `V × H` has `F`'s records pointwise for every word of length at most `d + 1`, any `τ` (permutations or writes) | `exists_perm_of_tree` (`exists_perm_records_eq`) |
 | Passive characterization | `K ≥ 1`: matched passively at `K` by a bijection of some finite carrier ⟺ `StatCond F idτ K` ⟺ a bijection of the same `V × H` has `F`'s passive records pointwise up to `K` | `passive_iff` |
 | Passive, all horizons | `StatCond F idτ K` for every `K` ⇒ one bijection of `V × H` has `F`'s visible trajectory from every state at every time | `passive_all_horizons` |
@@ -104,7 +104,7 @@ Layer: kernel-checked for every row (finite carriers).
 | Probe `F(x,h) = g(h)`: E1 with full support, ¬FI_1, ¬FI∞, ¬W2s, ¬G, ¬W4, ¬E2 | `probe_e1_facts` |
 | Hidden merge `(x,h) ↦ (x,a)`: E2, NR, FI∞, W4, Rec, full support; ¬G, ¬W2s, ¬Red | `hidMerge_facts` |
 | Six-state map: E2, Red, Rec, full support; ¬G, ¬W2s | `six_e2_red_rec` |
-| REV-MIN's `chain K`: E2_K, `Γ_1 = 1`, ¬FI_{K+1}, ¬FI∞ | `chain_e2K` |
+| REV-MIN's `chain K` (prior `δ_0`, `S ≠ H`), `K ≥ 1`: E2_K, `Γ_1 = 1`, ¬FI_{K+1}, ¬FI∞ | `chain_e2K` |
 
 E2 for the swap and the six-state map uses the reflection `[[s, r], [r, −s]]` with `s = r = √(1/2)` and `s = √(1/3)`, `r = √(2/3)` respectively (`refl_mem_unitary`, `e2_of_involution`).
 
@@ -142,6 +142,9 @@ count ('passive', 'first N failure', 1, 'first no-match', 1) 189958
 count ('passive', 'first N failure', 2, 'first no-match', 2) 86020
 count ('passive', 'first N failure', 3, 'first no-match', 3) 11120
 count ('passive', 'first N failure', None, 'first no-match', None) 40266
+count ('perm', 'S=H and N(K) for K<=3', 'Red', False, 'G', False) 1482
+count ('perm', 'S=H and N(K) for K<=3', 'Red', False, 'G', True) 104
+count ('perm', 'S=H and N(K) for K<=3', 'Red', True, 'G', True) 642
 count ('perm', 'first N failure', 1, 'first no-match', 1) 189958
 count ('perm', 'first N failure', 2, 'first no-match', 2) 102792
 count ('perm', 'first N failure', 3, 'first no-match', 3) 7416
@@ -164,7 +167,7 @@ C6 coupling_fc=pass
 VERDICT: every control holds; controls green
 ```
 
-The `𝔈_reset` counts equal the `𝔈_perm` counts line for line. No member has `N(K)` without a match within `|H'| ≤ 4`, and none has `N(K)` without `T(K)` (no such count line is printed). Every enumerated verdict agrees with the kernel statements it shadows (C3, C4, C5, C6, C7). Layer: exhaustive exact finite computation for `|H| ≤ 3`; the `|H| = 4` line is a seeded sample of 20,000 maps, exact per map, and is not a control.
+The `𝔈_reset` counts equal the `𝔈_perm` counts line for line. No member has `N(K)` without a match within `|H'| ≤ 4`, and no full-support member has `N(K)` without `T(K)` (`T(K)` is computed for `S = H` only; no such count line is printed). Every enumerated verdict agrees with the kernel statements it shadows (C3, C4, C5, C6, C7). Layer: exhaustive exact finite computation for `|H| ≤ 3`; the `|H| = 4` line is a seeded sample of 20,000 maps, exact per map, and is not a control.
 
 ## 5. Verdicts (generated from §3 and §4)
 
@@ -174,7 +177,7 @@ Decision rule (`PLAN.md` §7). Measured: exit status 0 for all five files; every
 
 - **E1:** E1 forces G0 and no stronger menu condition (the probe satisfies E1 with full support and falsifies FI_1, hence every FI_t, FI∞, W2s and G, and W4).
 - **E2:** label A (plan §5, paper: `Γ_t` takes finitely many values and is eventually periodic, so NR holds and `Γ_n = 1` for some `n ≥ 1`, then O5) gives E2 ⇒ FI∞ ∧ W4; it is cited, not rendered as a verdict. Kernel sharpness: the hidden merge satisfies E2 with full support and falsifies W2s and G.
-- **E2_K with return:** E2_K with return forces W4 and no stronger menu condition (the hidden merge falsifies W2s and G). It also gives FI_s for `s` up to the return time; it does not force FI∞ (`chain K`).
+- **E2_K with return:** E2_K with return forces W4 and no stronger menu condition (the hidden merge falsifies W2s and G). It also gives FI_s for `s` up to the return time (`w4_fi_of_e2K_return` uses the return alone); it does not force FI∞ (`chain K`, whose prior is the point mass at one hidden value, so `S ≠ H`; under the uniform prior with full support this sharpness is not decided here).
 - **NR:** NR forces FI∞ ∧ W4 and no stronger menu condition (the hidden merge falsifies W2s and G).
 - **E2 ∧ Red ∧ Rec:** the forcing of FI∞ ∧ W4 is label A, cited. Kernel sharpness: the six-state map satisfies E2, Red and Rec with full support and falsifies W2s and G.
 
@@ -185,14 +188,14 @@ No passive condition reaches "forces bijectivity".
 | Update | `𝔈_perm` | `𝔈_reset` | passive |
 |-|-|-|-|
 | probe | separated exactly at `K = 2`; matched at `K = 1` | separated exactly at `K = 2`; matched at `K = 1` | separated exactly at `K = 2`; matched at `K = 1` |
-| six-state map | separated exactly at `K = 2` by (step, flip, step); matched at `K = 1` | separated exactly at `K = 2` by (step, reset to `0`, step); matched at `K = 1` | indistinguishable at every horizon |
+| six-state map | separated exactly at `K = 2` by (step, flip, step) with (flip, step); matched at `K = 1` | separated exactly at `K = 2` by (step, reset to `0`, step) with (reset to `0`, step); matched at `K = 1` | indistinguishable at every horizon |
 | hidden merge | indistinguishable at every horizon | indistinguishable at every horizon | indistinguishable at every horizon |
 | `fc` | separated exactly at `K = 2` by the pair (step, step), (step, flip, step); matched at `K = 1` | no match within `|H'| ≤ 4` at `K = 2` (`N(2)` holds); matched at `K = 1` | matched at `K ≤ 3` within `|H'| = 2` (enumeration) |
 
 Verdict text, per row:
 
 - The `𝔈_perm`, `𝔈_reset` and passive experiment (step, step) at horizon 2 separates the probe from every reversible description (`probe_not_statCond`, any alphabet with a bijective letter; `probe_matches_one`). Minimal: horizon 2, no intervention.
-- The `𝔈_perm` experiment (step, flip, step) at horizon 2 separates the six-state map from every reversible description (`six_not_statCond_perm`). The `𝔈_reset` experiment (step, reset to `0`, step) at horizon 2 separates the six-state map from every reversible description (`six_not_statCond_reset`). Minimal: horizon 2 (`six_matches_one`), one intervention (the passive word does not separate, `six_passive_matches`).
+- The `𝔈_perm` experiments (step, flip, step) and (flip, step) at horizon 2 together separate the six-state map from every reversible description (`six_not_statCond_perm`, `not_matches_of_not_statCond`). The marginal of (step, flip, step) alone is not doubly stochastic (`six_marginal_not_doublyStochastic`), against the necessity lemma; that this word alone separates needs the paper step that matched records have equal marginals. The `𝔈_reset` experiments (step, reset to `0`, step) and (reset to `0`, step) at horizon 2 together separate the six-state map from every reversible description (`six_not_statCond_reset`, `not_matches_of_not_statCond`). Minimal: horizon 2 (`six_matches_one`), one intervention (the passive word does not separate, `six_passive_matches`).
 - No experiment in `𝔈_perm`, `𝔈_reset` or the passive family of finite horizon separates the hidden merge from a reversible description (`hidMerge_indistinguishable`).
 - The `𝔈_perm` experiments (step, step) and (step, flip, step) at horizon 2 together separate `fc` from every reversible description (`statCond_not_sufficient`), although `fc` satisfies the stationarity condition at horizon 2. Minimal: horizon 2 (`fc_matches_one`).
 - No reversible description with `|H'| ≤ 4` matches `fc` in `𝔈_reset` at horizon 2; whether a larger one does is open.
@@ -206,10 +209,10 @@ P3 for the enumerated population: in each family the first horizon at which stat
 
 ### 5.3 P2
 
-- **Finite carriers, passive.** One bijection of `V × H` reproduces `F`'s passive statistics at every horizon iff `F` satisfies the stationarity condition at every horizon (`passive_all_horizons`; the converse by `statCond_of_bijective`). Layer: kernel.
+- **Finite carriers, passive.** One bijection of `V × H` reproduces `F`'s passive statistics at every horizon iff `F` satisfies the stationarity condition at every horizon (`passive_all_horizons` with `record_passive_eq` and `matches_of_records_eq`; the converse by `statCond_of_matches`). Layer: kernel.
 - **Finite carriers, interventions.** The response-tree condition at every depth gives one bijection for every word (`tree_all_horizons`); visible-factor updates, the hidden merge among them, are indistinguishable at every horizon in every family (`visible_factor_indistinguishable`). Whether stationarity at every horizon with the coupling-type invariants gives one bijection for every horizon is open. Layer: kernel for the stated implications.
 - **Measurable carriers (paper).** The stationarity identity uses only that `z ↦ φ(τ_a z.1, z.2)` preserves the product of counting measure on `V` and the prior on `H'`. It therefore holds for every measure-preserving invertible `φ` of `V × H'` with a probability prior on `H'` common to all roots, so the probe and the six-state map are separated from those descriptions as well, by the same experiments. The Bernoulli shift matches the probe's rooted populations `Γ_t = J/2` at every `t`, but not its joint records.
-- **Consequence for the menu (paper, from kernel parts).** If a bijection matches `F` passively at every horizon, then `Γ^F_t = Γ^φ_t` for every `t` (the record laws determine their last-step marginals); `φ` satisfies NR (`nr_of_bijective`), so `F` satisfies NR, hence FI∞ ∧ W4 (`fiInfty_w4_of_nr`). The hidden merge is matched in every family at every horizon and falsifies W2s and G. So agreement with a reversible description in `𝔈_perm`, `𝔈_reset` or the passive family at every horizon forces FI∞ ∧ W4 and no stronger menu condition. The first step is paper; the other two are kernel.
+- **Consequence for the menu (paper, from kernel parts).** If a bijection matches `F` passively at every horizon, then `Γ^F_t = Γ^φ_t` for every `t` (the record laws determine their last-step marginals); `φ` satisfies NR (`nr_of_bijective`), so `F` satisfies NR, hence FI∞ ∧ W4 (`fiInfty_w4_of_nr`). The hidden merge is matched in every family at every horizon and falsifies W2s and G. So agreement with a reversible description in `𝔈_perm`, `𝔈_reset` or the passive family at every horizon forces FI∞ ∧ W4 and no stronger menu condition. The countermodel fails Red; whether agreement in `𝔈_perm` or `𝔈_reset` together with Red forces G is open (§8). The first step is paper; the other two are kernel.
 
 ### 5.4 Unit verdict
 
@@ -225,7 +228,7 @@ The stationarity condition is a test an experimenter can run with the uniform en
 
 **NEW.** The plan treated marginal double stochasticity as the necessity side of P1 and the probe as a live test case. The operative invariant is the stationarity of the uniform measure under the joint record, which is strictly stronger, separates the probe passively at horizon 2, and is itself insufficient once interventions enter, because a bijection constrains how one hidden state responds to different interventions (the coupling invariant), which no single word's statistics show. Hidden assumption exposed: that "statistics" means rooted populations `Γ_t`. The plan's matching claims for the probe (the rotation bijection for `t < 2n`, the Bernoulli shift for every `t`) hold for `Γ_t` only; the experiments of plan §5 record the full trajectory, and the joint law separates the probe.
 
-Pressure test of the favourable reading (that intervened statistics constrain reversibility). The separations need the reversible description to carry the uniform prior and to apply the same visible map; with its own prior and instruments (`𝔈_comb`) every separation disappears, and with the same maps the hidden merge is never separated. What the families force on the menu is FI∞ ∧ W4, the same as NR.
+Pressure test of the favourable reading (that intervened statistics constrain reversibility). The separations need the reversible description to carry the uniform prior and to apply the same visible map; with its own prior and instruments (`𝔈_comb`) every separation disappears, and with the same maps the hidden merge is never separated. What the families force on the menu is FI∞ ∧ W4, the same as NR. This rests on the hidden merge, which fails Red. With Red the bound is not established: passively the six-state map holds it at FI∞ ∧ W4, but one intervention separates that map, and whether intervened agreement with Red forces G is open (§8).
 
 Assumption-watch marker: a statement that a reversible description "matches" an irreversible update states whether it matches the rooted populations `Γ_t`, the passive trajectory law, or the intervened comb, and under which prior. The reversibility-consequences brief's one-step counting argument concerns `Γ_1`; Main §3.4 concerns the comb with a realization-chosen prior.
 
@@ -237,7 +240,8 @@ Assumption-watch marker: a statement that a reversible description "matches" an 
 4. P2 with interventions: whether stationarity at every horizon with coupling-type invariants gives one bijection for every horizon.
 5. A kernel form of E2 ⇒ NR (label A), and of the step "passive matching at every horizon ⇒ equal `Γ_t`" of §5.3.
 6. The measurable-carrier part of P2 is paper.
-7. Landing depends on REV-FR's and REV-MIN's integration (Standing). Any change to ledger item (iii) is a separate owner decision under §A.50 items 2 and 6; this record proposes none.
+7. Landing depends on REV-FR's and REV-MIN's integration (Standing). Any change to ledger item (iii) is a separate owner decision under §A.50 items 2 and 6; this record proposes none. Question for the owner: Main §1.2's empirical prong states that a hidden-sector merge whose successor configurations differ visibly breaks the double stochasticity of the marginalized process "at some step order". The six-state map (E2, Red, Rec, full support) keeps every passive marginal doubly stochastic (`six_map_eq`, `e1_of_e2`) and breaks double stochasticity only under the intervened order (step, flip, step) (`six_marginal_not_doublyStochastic`), so the sentence holds when its step orders include visible interventions, not for passive orders alone.
+8. Whether agreement in `𝔈_perm` or `𝔈_reset` at every horizon, together with Red, forces G. The hidden merge, the countermodel of §5.3, fails Red. Discovery datum (exhaustive finite enumeration, not a theorem; matching is tested only through stationarity): among the full-support members with `|H| ≤ 3` that satisfy the stationarity condition for every `K ≤ 3`, in `𝔈_perm` and likewise in `𝔈_reset`, the 642 that satisfy Red are all bijective, and the 1,482 non-bijective ones all fail Red (a further 104 bijective members fail Red).
 
 ## 9. Deviations from the plan
 
@@ -247,7 +251,7 @@ Assumption-watch marker: a statement that a reversible description "matches" an 
 - *Two modules.* `InterventionNecessity.lean` (1040 lines) and `InterventionRealization.lean` (559 lines), in this record's `lean/` directory, importing REV-MIN's and REV-FR's modules by file.
 - *Added results.* The stationarity condition, the response-tree sufficiency, the passive characterization, the all-horizon forms, the visible-factor theorem, the coupling invariant and `fc` go beyond the plan's named targets; they answer its characterization question.
 - *Specialization controls.* The intervened statistics have no existing kernel statement; restriction to bijections is checked as `statCond_of_bijective` and enumeration control C1, and the passive conditions through `toForward` (`rootedMap_uniform_doublyStochastic`, `nr_of_bijective`).
-- *Enumeration.* Columns N(K), T(K) and Coup, control C7, the `fc` lines and the `|H| = 4` sample are added to the plan's columns. `fc` was found with the reviewer's discovery scripts and then checked here; those scripts are not part of this record.
+- *Enumeration.* Columns N(K), T(K) and Coup, control C7, the `fc` lines, the `|H| = 4` sample and the tally by Red and G of full-support members stationary to `K = 3` (§8 item 8) are added to the plan's columns. `fc` was found with the reviewer's discovery scripts and then checked here; those scripts are not part of this record.
 - *Stop rule.* P1's general characterization is undecided after this writer session; the stop rule's two-session limit is not reached. The strongest proved necessary conditions and the resolved test case are recorded (§5.2).
 
 ## 10. §A.42 item 8 trace
@@ -260,5 +264,5 @@ Assumption-watch marker: a statement that a reversible description "matches" an 
 | REV-FR record, `research/rev-fr-1741-20261206` at `6944afc7d96158f105254bc2f5eb9b2617385b59`: `ForwardRootedRealization`, `forwardRootedMap` and `_toForward`, `_zero`, `ReturnsOnSupport`, `returnsOnSupport_toForward`, `fr1_support_return`, `supportReturnTime`, FR-3 | passive layer, specializations, `nr_of_bijective`, imported module | support off `main`: a gap until REV-FR lands; this record lands only with or after it |
 | REV-MIN record, `research/rev-min-1741-20261206` at `98fe7c7e23a5039eed3ba75a4d790828d3f19c2f`: `FIAt`, `FIInfty`, `W4`, `fiAt_of_w4`, `chain`, menu order | passive verdicts, `chain_e2K`, imported modules | support off `main`: a gap until REV-MIN lands; this record lands only with or after it |
 | `OIBridge` modules imported through REV-FR and REV-MIN (`CausalReadback` and the rooted modules) | kernel dependencies | support on `main` |
-| `papers/Main.md` §1.2, §3.4; the reversibility-consequences brief | comparison statements (§6, §7) | support on `main` |
+| `papers/Main.md` §1.2, §3.4; the reversibility-consequences brief (`verification/programmes/oi-qm/reconstruction/three-plan-reviews-914-20261203/03-REVERSIBILITY-CONSEQUENCES-RESULT.md`, row R20b) | comparison statements (§6, §7) | support on `main` |
 | Mathlib `v4.33.0` (`Mathlib.Analysis.Convex.DoublyStochasticMatrix`) | proof tools | pinned dependency |

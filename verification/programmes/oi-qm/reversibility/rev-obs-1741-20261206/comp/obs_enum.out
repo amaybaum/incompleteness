@@ -31,12 +31,18 @@ count ('passive', 'first N failure', 1, 'first no-match', 1) 189958
 count ('passive', 'first N failure', 2, 'first no-match', 2) 86020
 count ('passive', 'first N failure', 3, 'first no-match', 3) 11120
 count ('passive', 'first N failure', None, 'first no-match', None) 40266
+count ('perm', 'S=H and N(K) for K<=3', 'Red', False, 'G', False) 1482
+count ('perm', 'S=H and N(K) for K<=3', 'Red', False, 'G', True) 104
+count ('perm', 'S=H and N(K) for K<=3', 'Red', True, 'G', True) 642
 count ('perm', 'first N failure', 1, 'first no-match', 1) 189958
 count ('perm', 'first N failure', 2, 'first no-match', 2) 102792
 count ('perm', 'first N failure', 3, 'first no-match', 3) 7416
 count ('perm', 'first N failure', None, 'first no-match', None) 27198
 count ('perm', 2, 'N and Coup', False, 'match', False) 44112
 count ('perm', 2, 'N and Coup', True, 'match', True) 2804
+count ('reset', 'S=H and N(K) for K<=3', 'Red', False, 'G', False) 1482
+count ('reset', 'S=H and N(K) for K<=3', 'Red', False, 'G', True) 104
+count ('reset', 'S=H and N(K) for K<=3', 'Red', True, 'G', True) 642
 count ('reset', 'first N failure', 1, 'first no-match', 1) 189958
 count ('reset', 'first N failure', 2, 'first no-match', 2) 102792
 count ('reset', 'first N failure', 3, 'first no-match', 3) 7416
