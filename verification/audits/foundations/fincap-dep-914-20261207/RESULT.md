@@ -7,12 +7,13 @@ Recommendation only. Posit (xv), the manuscripts, the posit ledger, the kernel a
 WIP / UNVERIFIED. No verdict is printed: the controls of plan §8 have not been run.
 
 Done:
-- `comp/trace_hits.py` (plan §6) at base `3bc7a92607d793196d4be94d2a38f09d34bff0d4`: 292 hit paragraphs in 55 files in scope. All 76 hits in `book/The-Incompleteness-of-Observation-FULL.md` equal chapter or appendix hit paragraphs byte for byte.
-- `comp/kernel_axioms.lean`: an axiom report for the Main kernel identifiers the rows cite. It proves no new statement.
-- Draft classification of the rows (not yet in `rows.json`). None of the Lean targets L1–L3 of plan §9 is admitted, because each affected row is decided without it: I2 on paper by restriction to the finite support; I10 on paper; I6/I7 by FINCAP-MIN countermodels.
+- `comp/trace_hits.py`: 292 hit paragraphs in 55 files at base `3bc7a92607d793196d4be94d2a38f09d34bff0d4`; the 76 FULL hits equal chapter hit paragraphs.
+- `rows.json`: 48 rows and the assignment of all 292 hit paragraphs (S 56, Mi 118, W0 41, N-use 77).
+- `TRACE.md`: per-file assignment, HOM identifiers, §A.14 check, W0 comparison findings, T3 mapping.
+- `comp/dep_decide.py`: controls K, T1-T5, HOM, MUT, DEC and P, and the §7 rule. At this checkpoint T1, T3, T4, HOM, MUT, DEC and P are green. K waits for `comp/kernel_axioms.out`. T2 has not yet been re-run after a fix to `rows.json`. T5 waits for the reviewer.
 
 Next:
-1. Write `rows.json` (rows and the assignment of every hit paragraph) and `TRACE.md`.
-2. Write `comp/dep_decide.py` with controls K, T1–T5 (T5 pending the reviewer), HOM, MUT, DEC and P.
-3. Run the controls, then print the plan §7 outcome over green controls only.
-4. Complete this file.
+1. Run `comp/kernel_axioms.lean` and commit its output.
+2. Re-run `dep_decide.py`.
+3. Complete this file: outcome over green controls only, rows summary, owner inputs and questions, digests.
+4. Independent review: T5 sample, classes, pressure tests.
