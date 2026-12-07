@@ -1,11 +1,14 @@
-# CTRL-COH-3: paper steps (unreviewed draft)
+# CTRL-COH-3: paper steps (draft)
 
-Unreviewed draft, preserved as a checkpoint by owner decision (`amaybaum`, #914 comment
-7491298943). It is not reviewed and states no verdict. Section numbers anticipate the result
-record. H-SEL is a unit-local hypothesis, not a premise of the framework. Tags: [W] paper
+Draft, preserved as a checkpoint by owner decision (`amaybaum`, #914 comment 7491298943). It
+states no verdict. Each section states its review status: an independent non-author review of
+head `88072e51` reviewed sections 3, 4, 5 and 6, and the fixes it gave for sections 5 and 6 are
+applied; section 7 is an unreviewed draft. Section numbers anticipate the result record. H-SEL is a unit-local hypothesis, not a premise of the framework. Tags: [W] paper
 derivation, [K] kernel-checked step.
 
 ## 3. Paper steps [W]
+
+Independently reviewed: not established (review finding D3).
 
 Notation: `X = F_q^ℤ` (for the second-order rules, `X = (F_q^ℤ)²`, previous and current
 layer; readouts and interventions act on the current layer), `π` the uniform product law, `Λ`
@@ -95,6 +98,8 @@ uniform and independent of everything read.
 
 ## 4. B5a: the affine obstruction [W; counting step K]
 
+Independently reviewed: valid.
+
 **Statement.** Let `φ` be one of the affine named rules: the shift or BP-swap (`q = 2, 3`, every
 single-cell permutation of `F_q` is affine), or the second-order rule `F = l + r` over `F_2`
 (Main's displayed rule; the interventions are translations of `F_2`). Let `Λ ⊆ {0, 1}`. Every
@@ -131,6 +136,8 @@ to it). Both conclusions hold for every `R ≥ 1` and in both classes.
 
 ## 5. B5b: non-affine rules R1 (`F = l ∨ r`) and R2 (`F = l ∧ r`), q = 2 [W; (i) K]
 
+Independently reviewed: valid with fixes, applied.
+
 - **(i)** `wordsAt_finite`: with the finite intervention group, each φ-count carries finitely
   many realized maps. Each operationally distinct map is distinguished by one test, so for a
   finite set `S` of them a finite `𝒯` bounds all of `S` away from the identity; a sequence
@@ -143,18 +150,22 @@ to it). Both conclusions hold for every `R ≥ 1` and in both classes.
   label.
 - **Parity (new).** For a second-order rule whose `F` reads `l` and `r` only (R1, R2, `l + r`),
   the value at space-time point `(t, i)` depends only on `(t−1, i±1)` and `(t−2, i)`, all with the
-  parity of `t + i`. The state splits into two factors `E` (cells with `t + i` even) and `O`
-  (odd), `π = π_E ⊗ π_O`, `φ = φ_E × φ_O`, and each intervention acts on one factor, so every
-  realized `g = g_E × g_O` with `g_O` preserving `π_O`. Prepared on `y_{cur,j} = a` (a cell of
-  one factor), after a word of odd φ-count the current cell `j` lies in the other factor, whose
-  law is `π` restricted to it and untouched by the conditioning, so it is uniform:
-  `Pr((gy)_j = a) = 1/q`. Hence `d_{R,T0}(g, id) ≥ (q−1)/q` for every realized word of odd
+  parity of `t + i`. In state coordinates let `A = {c_i : i even} ∪ {p_i : i odd}` and `B` the complementary
+  coordinates; `π = π_A ⊗ π_B`. One step maps `(a, b)` to `(f(b), f'(a))`, and each intervention
+  acts on the one coordinate `c_j` of `Λ`, inside `A` or `B`. So a realized word `g` of odd
+  φ-count has the form `g(a, b) = (G_1(b), G_2(a))`. Since `g` preserves `π`,
+  `(G_1)_*π_B = π_A` and `(G_2)_*π_A = π_B`. Prepared on `π|{c_j = a}` with `c_j ∈ A` (the case
+  `c_j ∈ B` is symmetric), `(gy)_{c_j}` is a coordinate of `G_1(y_B)`, which is uniform and
+  independent of the conditioning on `y_A`: `Pr((gy)_j = a) = 1/q`. Hence `d_{R,T0}(g, id) ≥ (q−1)/q` for every realized word of odd
   φ-count, in both classes. X1 for R1 or R2 needs words of even φ-count tending to infinity;
   for them neither label is established. Finite evidence: §8.
 - **(iii)** Neither mixing nor rigidity of R1, R2 along words of even φ-count is established;
   the labels stay OPEN.
 
 ## 6. Seed challenge (preregistered, plan §1)
+
+Independently reviewed: valid with fixes, applied (the B5a re-derivation; the B0 and B2
+re-derivation in this section was not reviewed).
 
 Rerun with the Bernoulli seeds of weights `{1/3, 2/3}` (`q = 2`) and `(2/3, 1/6, 1/6)`
 (`q = 3`; the weight `1/3` is the uniform law for `q = 3`), for the rules that preserve them
@@ -166,13 +177,18 @@ Rerun with the Bernoulli seeds of weights `{1/3, 2/3}` (`q = 2`) and `(2/3, 1/6,
   most `q^R (2/3)^N`, so there are still no atoms; and
   `d_R(g, id) ≤ q^R sup_w (w_*ν)(Mov g)`, which for `g_k` is at most `q^R (2/3)^k → 0` (B4 X1
   persists, with a seed-dependent constant).
-- **B5a, re-derived.** Under any product law the content at `s ≠ j` is independent of `y_j`
-  and takes the value needed with probability at most `2/3`, so
-  `d_{R,T0}(g, id) ≥ 1 − 2/3 = 1/3` for every operationally distinct realized map: the identity
-  stays isolated, with the seed-dependent constant `1/3` in place of `(q−1)/q`. The labels do
-  not change. Finite evidence (§8): no computed row falls below `1/3`.
+- **B5a, re-derived.** Let `h` be the symbol of weight 2/3; `π|{y_j = h}` has selection
+  probability `2/3 ≥ q^{−R}` for `R ≥ 1`. For φ-count `n ≥ 1`, `(gy)_j = σ(y_s)` with `σ` a fixed
+  permutation and `s ≠ j`; under `π|{y_j = h}` the content `y_s` has the seed law and is
+  independent of `y_j`, so `Pr((gy)_j = h) ≤ 2/3` and the test `y_j = h` changes by at least
+  `1/3`. For φ-count 0, if `g` moves a symbol `a` at `j`, prepare `π|{y_j = h}` followed by the
+  intervention exchanging `h` and `a` (pushforward by an available word), and test `y_j = a`: the
+  change is 1. Hence `d_{R,T0}(g, id) ≥ 1/3` for every operationally distinct realized map, in
+  `P_R` (`R ≥ 1`) and `P_R^seq`.
 
 ## 7. B0′: the sequential class `P_R^seq`, without H-SEL
+
+Unreviewed draft.
 
 `P_R^seq` admits at most `R` record cells per readout and unboundedly many readouts. Since a
 readout of `|Λ|` cells is `|Λ|` consecutive one-cell readouts, `P_R^seq` does not depend on

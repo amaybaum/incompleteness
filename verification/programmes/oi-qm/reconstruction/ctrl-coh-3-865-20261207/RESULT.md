@@ -3,14 +3,17 @@
 **Standing.** Execution record of the plan in `PLAN.md`, frozen and approved for execution by the
 owner (`amaybaum`, #914 comment 7488341164): "Approve freeze and execution. H-SEL is not adopted
 into OI." H-SEL is a unit-local hypothesis, not a premise of the framework. The record is final:
-the owner's last decision admits no further extension. It awaits its independent non-author
-result review (plan section 11).
+the owner's last decision admits no further extension. Independent non-author review of head
+`88072e51`: result REVISE; drafts B5a valid, B5b parity valid with fixes, section 3 (B4 X2, the
+passage to the infinite carrier, section 3.6) not established, seed-challenge constant 1/3 valid
+with fixes. All its fixes are applied in this revision, under the owner's direction (`amaybaum`,
+#914 comment 7495330137, 2026-12-07): "Preserve the original decision criteria and disclose the
+implementation departure."; changing "the preregistered criteria to permit a verdict that would
+otherwise be void" "requires a separate decision"; "If a paper argument is not established,
+retain the corresponding OPEN label rather than commissioning further repairs."; "No additional
+computation is necessary."
 
-**Outcome.** All controls KB1-KB7 are green over the decided cases. No native or envelope label
-is issued: every label the decision rule would produce beyond OPEN relies on a paper step that is
-an unreviewed draft, and is withheld pending its independent review (section 4). Without those
-steps the rule gives OPEN on both axes for every named rule, in both classes. Five cases are
-undecided. No case is placed in the owner's interpretation table.
+**Outcome.** Under the decision criteria fixed in `comp/verdict.py` before execution (commit `52dfc6f4`), the verdict is VOID: every control KB1-KB7 is green over the decided cases, but the generator's consistency check failed, since two computed seed-challenge values (`d0_R1 = 1/5`, shift and BP-swap, q = 3, `Λ = {0}`, the one-intervention word) lie below the bound `1/3` stated in the unreviewed draft section 6 (`out/summary.json`: `consistent` false, `seed_below` 2). No label is issued. The generator was changed after the primary output existed (commit `48abd97d`) so that this check reports instead of voiding; that change departs from the original criteria and has no owner decision, and the label lines it printed (OPEN on both axes for every named rule) are not the verdict of this record. Five cases are undecided. No case is placed in the owner's interpretation table.
 
 ## 1. Authority and scope
 
@@ -63,8 +66,7 @@ draft in `drafts/paper-steps.md` and support no label in this record.
 Primary `comp/cc3.py` and independent replay `comp/replay.py` (imports nothing from the primary),
 both exact, each case under a 10-minute CPU limit enforced in code, results written per case. The
 grid is the plan's, unchanged: 24 cases (shift and BP-swap at q = 2, 3 with `Λ = {0}`, `{0, 1}`;
-`l + r`, R1, R2 at q = 2 with `Λ = {0}`, `{0, 1}`; the seed challenge with Bernoulli weights 1/3
-and 2/3 for the shift and BP-swap). The primary ran once over the grid; the replay ran in two
+`l + r`, R1, R2 at q = 2 with `Λ = {0}`, `{0, 1}`; the seed challenge with Bernoulli weights (1/3, 2/3) at q = 2 and (2/3, 1/6, 1/6) at q = 3 (a design choice: the plan's weights define no q = 3 law other than the uniform one) for the shift and BP-swap). The primary ran once over the grid; the replay ran in two
 parts, the second resuming the first without repeating a case. Computed `d` values are suprema
 over the enumerated subclass of preparations and tests, and so lower bounds on `d_R` and `d_pt`
 (plan section 4).
@@ -76,14 +78,15 @@ cases are decided in both runs.
 
 ## 4. Controls and verdicts
 
-`comp/verdict.py` printed the lines in `out/verdict.txt`, from which this section is taken;
-`out/summary.json` holds the control details and per-case summaries.
+`out/verdict.txt` holds the lines printed by `comp/verdict.py` as changed at commit `48abd97d`
+(section 5), from which the label lines below are taken; `out/summary.json` holds the control
+details and per-case summaries. KB1's flag check and KB7 exercise the label function only.
 
 | Control | State | Detail |
 |---|---|---|
 | KB1 positive | green | the countermodel-(d) flags give "X1 and X2, closure SO(2)"; planted `g_k`, k = 1..6: `d_R(g_k, id)` nonzero and at most `q^{R−k}` |
-| KB2 negative | green | planted `g_k` give `d_pt = 1`; shift and BP-swap: 2,148,102 checks of `d_R ≥ (q−1)/q` on operationally distinct words, no violation |
-| KB3 membership | green | 39,872 membership checks, no violation; planted point mass rejected; computed `d_{R,T0}` never above the envelope bound; every `K_T0` marginal inside the box, all box vertices reached |
+| KB2 negative | green | planted `g_k` give `d_pt = 1`; uniform seed only (as fixed in the generator before execution; plan §1 re-derives the seed-challenge constants): shift and BP-swap, 2,148,102 checks of `d_R ≥ (q−1)/q` on operationally distinct words, no violation |
+| KB3 membership | green | (uniform seed only) 39,872 membership checks, no violation; planted point mass rejected; computed `d_{R,T0}` never above the envelope bound; every `K_T0` marginal inside the box, all box vertices reached |
 | KB4 import detector | green | CTRL-COH D1 flags the planted (d) specification and passes the specification of `P_R` |
 | KB5 Lean | green | section 2 |
 | KB6 replay | green | 1,480,368 rows compared, no mismatch |
@@ -91,12 +94,14 @@ cases are decided in both runs.
 
 **Labels (decision rule of plan section 6, over green controls).**
 
+The table below is the output of the changed generator and is reported for information only; under the original criteria (Outcome) no label is issued.
+
 | Named rule | `P_R` (under H-SEL) | `P_R^seq` (without H-SEL) | Withheld |
 |---|---|---|---|
-| shift q = 2, 3; BP-swap q = 2, 3; `l + r` q = 2 | exact OPEN; approximate OPEN | exact OPEN; approximate OPEN | NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED in both classes, pending independent review of B5a (`drafts/paper-steps.md` section 4) |
-| R1 q = 2, R2 q = 2 | exact OPEN; approximate OPEN | exact OPEN; approximate OPEN | isolation of words of odd φ-count, pending independent review of the B5b parity step (section 5) |
-| envelope, finitary maps (mathematical, not shown native) | finite form of X1 only (kernel) | none | X1 and X2 in `P_R` for every observer, and in `P_R^seq` for the shift and BP-swap observers, pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 |
-| seed challenge | none | none | isolation with constant 1/3, pending independent review of section 6 |
+| shift q = 2, 3; BP-swap q = 2, 3; `l + r` q = 2 | exact OPEN; approximate OPEN | exact OPEN; approximate OPEN | NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED in both classes would follow from B5a (independently reviewed: valid) only if the owner accepts the plan's own rule in place of the generator's original criteria (owner question Q1, section 10) |
+| R1 q = 2, R2 q = 2 | exact OPEN; approximate OPEN | exact OPEN; approximate OPEN | none; the parity step (independently reviewed, valid with fixes) bounds words of odd φ-count only, so both axes stay OPEN |
+| envelope, finitary maps (mathematical, not shown native) | finite form of X1 only (kernel) | none | X1 and X2 not established: the draft's passage to the infinite carrier fails for the plan's test-topology closure (independent review); OPEN |
+| seed challenge | none | none | none; the constant 1/3 (section 6, independently reviewed: valid with fixes, applied) carries no plan label |
 
 The kernel supports, for the envelope under H-SEL, the finite form only: on a finite carrier with
 the uniform law, `d_R(g_k, id) ≤ q^{R−k}` and each `g_k` is operationally distinct (`gk_mov_card`,
@@ -124,15 +129,13 @@ For the shift, BP-swap and `l + r`, every computed operationally distinct word h
 `d_{R,T0}` and `d^seq_{T0}` at least `(q−1)/q` (4,304,382 checks, none below), as B5a states; for
 R1 and R2, every computed word of odd φ-count has `d_{R,T0}` at least `(q−1)/q` (1,632 checks), as
 the parity step states. This is finite evidence on bounded words; it does
-not establish X1 refuted, which the withheld B5a and parity steps would.
+not establish X1 refuted. B5a (independently reviewed: valid) refutes X1 for the affine rules on
+paper; its label needs a verdict that is not VOID (owner question Q1).
 
 **Check of the drafts against the computation.** Two computed values fall below a bound the draft
 states. In the seed challenge at q = 3 (weights 2/3, 1/6, 1/6), for the shift and for BP-swap with
 `Λ = {0}`, the word consisting of one intervention (φ-count 0) has computed `d_{1,T0} ≥ 1/5`,
-below the draft's `1/3`. A lower bound below a claimed lower bound does not refute it; but the
-draft's argument for φ-count 0 prepares on `y_j = a`, whose selection probability can be 1/6,
-below the budget `3^{−1}` at R = 1, so that step does not cover this case. Its review must
-address it.
+below the draft's `1/3`. A lower bound below a claimed lower bound does not refute it. The value comes from the C0 subclass, which applies no intervention between conditioning and `g`; preparing `y_0 = 0` (selection probability 2/3) and then applying the intervention `(0 1)` lies in `P_1` and gives distance 1 for this word, but that preparation is not in the C0 subclass on which the check is run. The draft's own argument prepares on `y_j = a` with selection probability 1/6 below the budget `3^{−1}`, and so does not cover this case as written.
 
 **Interpretation table (owner).**
 
@@ -140,7 +143,7 @@ address it.
 |---|---|---|
 | Continuity with and without H-SEL | The budget is unnecessary for that result. | none |
 | Continuity only with H-SEL | Candidate dependence on bounded selection. | none |
-| Obstruction in both classes | Excluding point-mass preparations is insufficient. | none; the shift, BP-swap and `l + r` would be placed here if the B5a step passes review |
+| Obstruction in both classes | Excluding point-mass preparations is insufficient. | none; the shift, BP-swap and `l + r` would be placed here only if the owner accepts the plan's own rule (owner question Q1) |
 
 ## 5. Deviations from the plan
 
@@ -148,10 +151,10 @@ address it.
   was stopped. Enforced from commit `f3914949`, by owner decision (option (a)).
 - The replay applies the same per-case limit, skips the cases the primary left undecided, and
   resumes a partial run without repeating a case; the verdict generator treats a case undecided
-  in either run as undecided and excludes it from every control. A computed value below a bound
-  stated in an unreviewed draft is reported against that draft instead of voiding the verdict,
-  since the labels resting on those drafts are withheld. These changes follow the owner decisions
-  and were committed before the runs they govern.
+  in either run as undecided and excludes it from every control. These changes follow the owner
+  decisions and were committed before the runs they govern.
+- A computed value below a bound stated in an unreviewed draft was, under the generator committed before execution (`52dfc6f4`), a VOID condition. Commit `48abd97d`, made after `primary.json` (which contains the two values) had been written and not stated in its commit message, changed it to a reported discrepancy. This changes the original decision criteria; it is disclosed here, the original criteria are kept (Outcome), and admitting the changed criterion needs a separate owner decision.
+- The seed challenge with Bernoulli weights (1/3, 2/3) at q = 2 and (2/3, 1/6, 1/6) at q = 3 (a design choice: the plan's weights define no q = 3 law other than the uniform one) for the shift and BP-swap.
 - Undecided cases leave gaps in the grid: the q = 3 cases with two observed cells, and the
   second-order cases with one observed cell.
 - Recorded design choices: the record outcome is read as an event of the record and mixtures are
@@ -165,9 +168,10 @@ address it.
 
 ## 6. Open items
 
-- Independent review of the paper steps in `drafts/paper-steps.md`: B5a, the parity step, B4 X2
-  and the passage to the infinite carrier, section 3.6, the B2 converse, the seed challenge
-  (including the φ-count 0 case of section 4 above) and B0′. Labels withheld here depend on it.
+- Owner question Q1 (section 10).
+- Section 3 of `drafts/paper-steps.md` (B4 X2, the passage to the infinite carrier, section 3.6)
+  is not established; the envelope stays OPEN, under the owner's direction not to commission
+  further repairs. Section 7 (B0′) and the B0 and B2 re-derivation of section 6 are unreviewed.
 - The five undecided cases.
 - B0′ for R1 and R2, and whether the closure of `P_R^seq` for `l + r` contains laws singular to `π`.
 
@@ -178,7 +182,7 @@ From this directory at the record's commit: `python3 comp/cc3.py OUT` (writes `O
 OUT/lean_controls.json` (ENV a Lake project providing Mathlib and `OIBridge`), then
 `python3 comp/verdict.py OUT SUMMARY.json` (needs the CTRL-COH record beside this one);
 `comp/budget_run.sh LEDGER CAP CMD...` applies the CPU cap. The undecided set depends on machine
-speed. The large run outputs are not committed: `primary.json` 204,006,590 bytes, SHA-256
+speed. The expected result is stated for the undecided set recorded in §3; on another machine the decided set, and so the control counts, may differ. The large run outputs are not committed: `primary.json` 204,006,590 bytes, SHA-256
 `00f4d1653dcbc511ab69978d3ef5a71a6dc0b99dc8b532a654ab333874ddf9e3`; `replay.json` SHA-256
 `e7e08c62cf70f41169615fc9680bc8e3bee3ae0eaaf8ad43efbca2bbea9cabbf`. Committed: `out/lean_controls.json`,
 `out/summary.json`, `out/verdict.txt`.
@@ -187,7 +191,8 @@ speed. The large run outputs are not committed: `primary.json` 204,006,590 bytes
 
 | Reference | Claim it is attached to | Class |
 |---|---|---|
-| #914 comments 7488341164, 7491298943, 7494279551; #865 comments 7491303179, 7494282737 | authority, H-SEL standing, resumption and completion terms | provenance |
+| #914 comments 7488341164, 7491298943, 7494279551, 7495330137; #865 comments 7491303179, 7494282737 | authority, H-SEL standing, resumption and completion terms, review direction | provenance |
+| Independent non-author review of head `88072e51` (not committed; its fixes are applied in the record's text) | draft statuses, the Outcome and section 4 corrections | provenance |
 | #865 | accountable Issue | provenance |
 | CTRL-COH record at `4361bbee` (off `main`): D1 detector, countermodel (d) | KB1, KB4 | support off `main`: a gap, closed by landing CTRL-COH no later than this record |
 | CTRL-COH `polytope_group_finite`, `dpt_id` (same record) | B1, B3 in the draft only | support off `main`: same gap |
@@ -204,3 +209,14 @@ speed. The large run outputs are not committed: `primary.json` 204,006,590 bytes
   111 s. The primary was not repeated. Peak memory 2.5 GB.
 - Lean, against 3 hours of wall time: about 20 minutes. Largest invocation under 20 minutes.
 - Disk: free space stayed above 1.1 GB.
+
+## 10. Owner questions
+
+- **Q1.** Accept, for this record, the plan's own VOID rule (plan section 6: "any red control, or
+  contradictory proved labels for one case") in place of the consistency criterion fixed in the
+  generator before execution (`52dfc6f4`)? Under the plan's rule the verdict is not VOID: the
+  label lines read OPEN on both axes for every named rule, and the labels resting on B5a
+  (independently reviewed: valid), NATIVE-OBSTRUCTED and NATIVE-APPROX-OBSTRUCTED for the shift
+  (q = 2, 3), BP-swap (q = 2, 3) and `l + r` (q = 2) in `P_R` (under H-SEL) and in `P_R^seq`,
+  would follow, placing those rules in the row "Obstruction in both classes". Without that
+  decision the verdict is VOID and no label is issued.
