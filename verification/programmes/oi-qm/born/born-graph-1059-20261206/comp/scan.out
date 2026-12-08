@@ -1,0 +1,138 @@
+# first cheap check: dim ell_t over one period
+torus4x4     q=3 n= 16 bip=(8, 8) diam=4 P=12 #t(ell!=0)=0 first=None dims=[]
+torus4x4     q=5 n= 16 bip=(8, 8) diam=4 P=60 #t(ell!=0)=0 first=None dims=[]
+torus4x4     q=7 n= 16 bip=(8, 8) diam=4 P=56 #t(ell!=0)=0 first=None dims=[]
+torus4x6     q=3 n= 24 bip=(12, 12) diam=5 P=36 #t(ell!=0)=0 first=None dims=[]
+torus4x6     q=5 n= 24 bip=(12, 12) diam=5 P=60 #t(ell!=0)=0 first=None dims=[]
+torus4x6     q=7 n= 24 bip=(12, 12) diam=5 P=168 #t(ell!=0)=0 first=None dims=[]
+torus6x6     q=3 n= 36 bip=(18, 18) diam=6 P=36 #t(ell!=0)=0 first=None dims=[]
+torus6x6     q=5 n= 36 bip=(18, 18) diam=6 P=60 #t(ell!=0)=0 first=None dims=[]
+torus6x6     q=7 n= 36 bip=(18, 18) diam=6 P=168 #t(ell!=0)=0 first=None dims=[]
+torus4x4x4   q=3 n= 64 bip=(32, 32) diam=6 P=12 #t(ell!=0)=0 first=None dims=[]
+torus4x4x4   q=5 n= 64 bip=(32, 32) diam=6 P=60 #t(ell!=0)=0 first=None dims=[]
+torus4x4x4   q=7 n= 64 bip=(32, 32) diam=6 P=168 #t(ell!=0)=0 first=None dims=[]
+torus3x3     q=3 n=  9 bip=None diam=2 P=18 #t(ell!=0)=0 first=None dims=[]
+torus3x3     q=5 n=  9 bip=None diam=2 P=30 #t(ell!=0)=2 first=7 dims=[1]
+torus3x3     q=7 n=  9 bip=None diam=2 P=168 #t(ell!=0)=20 first=10 dims=[1]
+torus3x4     q=3 n= 12 bip=None diam=3 P=36 #t(ell!=0)=0 first=None dims=[]
+torus3x4     q=5 n= 12 bip=None diam=3 P=60 #t(ell!=0)=4 first=14 dims=[1]
+torus3x4     q=7 n= 12 bip=None diam=3 P=168 #t(ell!=0)=0 first=None dims=[]
+torus5x5     q=3 n= 25 bip=None diam=4 P=120 #t(ell!=0)=0 first=None dims=[]
+torus5x5     q=5 n= 25 bip=None diam=4 P=15 #t(ell!=0)=0 first=None dims=[]
+torus5x5     q=7 n= 25 bip=None diam=4 P=600 #t(ell!=0)=12 first=74 dims=[1]
+cube         q=3 n=  8 bip=(4, 4) diam=3 P=12 #t(ell!=0)=0 first=None dims=[]
+cube         q=5 n=  8 bip=(4, 4) diam=3 P=30 #t(ell!=0)=0 first=None dims=[]
+cube         q=7 n=  8 bip=(4, 4) diam=3 P=24 #t(ell!=0)=0 first=None dims=[]
+K3,3         q=3 n=  6 bip=(3, 3) diam=2 P=12 #t(ell!=0)=0 first=None dims=[]
+K3,3         q=5 n=  6 bip=(3, 3) diam=2 P=20 #t(ell!=0)=0 first=None dims=[]
+K3,3         q=7 n=  6 bip=(3, 3) diam=2 P=8 #t(ell!=0)=0 first=None dims=[]
+Petersen     q=3 n= 10 bip=None diam=2 P=36 #t(ell!=0)=8 first=4 dims=[1]
+Petersen     q=5 n= 10 bip=None diam=2 P=30 #t(ell!=0)=0 first=None dims=[]
+Petersen     q=7 n= 10 bip=None diam=2 P=168 #t(ell!=0)=20 first=10 dims=[1]
+C7+chord03   q=3 n=  7 bip=None diam=3 P=364 #t(ell!=0)=0 first=None dims=[]
+C7+chord03   q=5 n=  7 bip=None diam=3 P=1260 #t(ell!=0)=0 first=None dims=[]
+C7+chord03   q=7 n=  7 bip=None diam=3 P=2408 #t(ell!=0)=0 first=None dims=[]
+# K-odd: ell_h != 0 on odd cycles L = 2h+1 (all-ones vector in ell_h)
+C3 q=3 h=1 dim ell_h=1 ones_in_ell_h=True
+C3 q=5 h=1 dim ell_h=1 ones_in_ell_h=True
+C3 q=7 h=1 dim ell_h=1 ones_in_ell_h=True
+C5 q=3 h=2 dim ell_h=1 ones_in_ell_h=True
+C5 q=5 h=2 dim ell_h=1 ones_in_ell_h=True
+C5 q=7 h=2 dim ell_h=1 ones_in_ell_h=True
+C7 q=3 h=3 dim ell_h=1 ones_in_ell_h=True
+C7 q=5 h=3 dim ell_h=1 ones_in_ell_h=True
+C7 q=7 h=3 dim ell_h=1 ones_in_ell_h=True
+C9 q=3 h=4 dim ell_h=1 ones_in_ell_h=True
+C9 q=5 h=4 dim ell_h=1 ones_in_ell_h=True
+C9 q=7 h=4 dim ell_h=1 ones_in_ell_h=True
+C11 q=3 h=5 dim ell_h=1 ones_in_ell_h=True
+C11 q=5 h=5 dim ell_h=1 ones_in_ell_h=True
+C11 q=7 h=5 dim ell_h=1 ones_in_ell_h=True
+K-odd GREEN
+# K-ring (scan level): ell_t = 0 for all t iff L even, cycles L=3..10
+C3 q=3 P=9 ell_t=0_all_t=False
+C3 q=5 P=15 ell_t=0_all_t=False
+C3 q=7 P=21 ell_t=0_all_t=False
+C4 q=3 P=12 ell_t=0_all_t=True
+C4 q=5 P=20 ell_t=0_all_t=True
+C4 q=7 P=28 ell_t=0_all_t=True
+C5 q=3 P=15 ell_t=0_all_t=False
+C5 q=5 P=25 ell_t=0_all_t=False
+C5 q=7 P=35 ell_t=0_all_t=False
+C6 q=3 P=18 ell_t=0_all_t=True
+C6 q=5 P=30 ell_t=0_all_t=True
+C6 q=7 P=42 ell_t=0_all_t=True
+C7 q=3 P=21 ell_t=0_all_t=False
+C7 q=5 P=35 ell_t=0_all_t=False
+C7 q=7 P=49 ell_t=0_all_t=False
+C8 q=3 P=24 ell_t=0_all_t=True
+C8 q=5 P=40 ell_t=0_all_t=True
+C8 q=7 P=56 ell_t=0_all_t=True
+C9 q=3 P=27 ell_t=0_all_t=False
+C9 q=5 P=45 ell_t=0_all_t=False
+C9 q=7 P=63 ell_t=0_all_t=False
+C10 q=3 P=30 ell_t=0_all_t=True
+C10 q=5 P=50 ell_t=0_all_t=True
+C10 q=7 P=70 ell_t=0_all_t=True
+K-ring(scan) GREEN
+# K-pair: sites 0 and 2 of an even cycle share a nonzero image at some t
+C4 q=3 P=12 #t(0,2 share)=8 first=1 #t(0,1 share)=0
+C4 q=5 P=20 #t(0,2 share)=16 first=1 #t(0,1 share)=0
+C4 q=7 P=28 #t(0,2 share)=24 first=1 #t(0,1 share)=0
+C6 q=3 P=18 #t(0,2 share)=8 first=2 #t(0,1 share)=0
+C6 q=5 P=30 #t(0,2 share)=16 first=2 #t(0,1 share)=0
+C6 q=7 P=42 #t(0,2 share)=24 first=2 #t(0,1 share)=0
+C8 q=3 P=24 #t(0,2 share)=8 first=3 #t(0,1 share)=0
+C8 q=5 P=40 #t(0,2 share)=16 first=3 #t(0,1 share)=0
+C8 q=7 P=56 #t(0,2 share)=24 first=3 #t(0,1 share)=0
+C10 q=3 P=30 #t(0,2 share)=8 first=4 #t(0,1 share)=0
+C10 q=5 P=50 #t(0,2 share)=16 first=4 #t(0,1 share)=0
+C10 q=7 P=70 #t(0,2 share)=24 first=4 #t(0,1 share)=0
+K-pair GREEN
+# K-star: ell_1 != 0 on K_{1,m}, m <= 5, with e_centre in ell_1
+K1,1 q=3 dim ell_1=2 e_centre_in_ell_1=True
+K1,1 q=5 dim ell_1=2 e_centre_in_ell_1=True
+K1,1 q=7 dim ell_1=2 e_centre_in_ell_1=True
+K1,2 q=3 dim ell_1=1 e_centre_in_ell_1=True
+K1,2 q=5 dim ell_1=1 e_centre_in_ell_1=True
+K1,2 q=7 dim ell_1=1 e_centre_in_ell_1=True
+K1,3 q=3 dim ell_1=1 e_centre_in_ell_1=True
+K1,3 q=5 dim ell_1=1 e_centre_in_ell_1=True
+K1,3 q=7 dim ell_1=1 e_centre_in_ell_1=True
+K1,4 q=3 dim ell_1=1 e_centre_in_ell_1=True
+K1,4 q=5 dim ell_1=1 e_centre_in_ell_1=True
+K1,4 q=7 dim ell_1=1 e_centre_in_ell_1=True
+K1,5 q=3 dim ell_1=1 e_centre_in_ell_1=True
+K1,5 q=5 dim ell_1=1 e_centre_in_ell_1=True
+K1,5 q=7 dim ell_1=1 e_centre_in_ell_1=True
+K-star GREEN
+# Pressure test (A.31): every bipartite graph on 2..5 sites, q = 3, 5:
+# ell_t = 0 for all t  vs  no site adjacent to all others (exact characterization)
+bipartite graphs x q checked: agree=852 disagree=0
+# Window condition (every k, l has a site off N[l] and k) and the enlarged
+# common image ell'_t = cap_i span{u_{t+1}e_i, u_t e_i, u_t e_k : k ~ i} (data, not
+# preregistered): the route of T3 (d) from readouts at times 0 and 1 needs ell'_t = 0
+C4          q=3 window_cond=False P=12 #t(ell'!=0)=6 t=[2, 3, 4, 8, 9, 10]
+C4          q=5 window_cond=False P=20 #t(ell'!=0)=10 t=[2, 4, 5, 6, 8, 12, 14, 15]
+C4          q=7 window_cond=False P=28 #t(ell'!=0)=14 t=[2, 4, 6, 7, 8, 10, 12, 16]
+C6          q=3 window_cond=True P=18 #t(ell'!=0)=4 t=[3, 6, 12, 15]
+C6          q=5 window_cond=True P=30 #t(ell'!=0)=8 t=[3, 6, 9, 12, 18, 21, 24, 27]
+C6          q=7 window_cond=True P=42 #t(ell'!=0)=12 t=[3, 6, 9, 12, 15, 18, 24, 27]
+cube        q=3 window_cond=True P=12 #t(ell'!=0)=2 t=[3, 9]
+cube        q=5 window_cond=True P=30 #t(ell'!=0)=8 t=[3, 6, 9, 12, 18, 21, 24, 27]
+cube        q=7 window_cond=True P=24 #t(ell'!=0)=6 t=[3, 6, 9, 15, 18, 21]
+K3,3        q=3 window_cond=True P=12 #t(ell'!=0)=4 t=[2, 4, 8, 10]
+K3,3        q=5 window_cond=True P=20 #t(ell'!=0)=8 t=[2, 4, 6, 8, 12, 14, 16, 18]
+K3,3        q=7 window_cond=True P=8 #t(ell'!=0)=2 t=[2, 6]
+torus4x4    q=3 window_cond=True P=12 #t(ell'!=0)=0 t=[]
+torus4x4    q=5 window_cond=True P=60 #t(ell'!=0)=4 t=[10, 20, 40, 50]
+torus4x4    q=7 window_cond=True P=56 #t(ell'!=0)=2 t=[14, 42]
+torus4x6    q=3 window_cond=True P=36 #t(ell'!=0)=0 t=[]
+torus4x6    q=5 window_cond=True P=60 #t(ell'!=0)=2 t=[15, 45]
+torus4x6    q=7 window_cond=True P=168 #t(ell'!=0)=0 t=[]
+torus6x6    q=3 window_cond=True P=36 #t(ell'!=0)=0 t=[]
+torus6x6    q=5 window_cond=True P=60 #t(ell'!=0)=0 t=[]
+torus6x6    q=7 window_cond=True P=168 #t(ell'!=0)=0 t=[]
+torus4x4x4  q=3 window_cond=True P=12 #t(ell'!=0)=0 t=[]
+torus4x4x4  q=5 window_cond=True P=60 #t(ell'!=0)=0 t=[]
+torus4x4x4  q=7 window_cond=True P=168 #t(ell'!=0)=4 t=[28, 56, 112, 140]

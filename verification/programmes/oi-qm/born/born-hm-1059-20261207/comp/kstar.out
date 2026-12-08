@@ -1,0 +1,26 @@
+# BORN-HM: K-star and K-prior models (exact, Z[zeta_q] and Z/q).
+
+# K-star: the star K_{1,3} (site 0 the centre), q=3, T={0,1}, t=5
+  times in one period (P=12) with ell_t = 0 and ell^K_t != 0: [5, 11]
+  dim ell_5 = 0, dim ell^{01}_5 = 1, dim ell^K_5 = 1
+  w = (e_centre, 0): in K_i at every site: [True, True, True, True]; in D_i: [True, False, False, False]; C_t w = [2, 0, 0, 0]; C_t w in ell^K_t: True
+  lines partition V into q-point orbits: True; labels at t distinct on lines: True
+  W line-block-diagonal: True; Gram q I on every line: True; sum v v^dagger = q I on every line: True
+  every centre fibre a union of lines: True (729 fibres)
+  identity q|F| rho_model = sum_{z in F} v_z v_z^dagger fails on (fibres per site): [0, 0, 0, 0]
+  free preparation: union of lines: True; formula = I/|V|: True
+  DQ (i), every preparation free at a nonempty site set (preparations, Born != counting, det fails) per time: {0: (3439, 0, 0), 1: (3439, 0, 0), 5: (3439, 0, 0)}
+  decomposition S_x = C|x>: labels (C_0 x, C_1 x) injective: True; Q_0, Q_1 classical
+  <0|Q_5(C_5 0)|0> = 1/3
+  full HM at two-site preparations (fibres where the two averages differ): {(0, 1): 0, (0, 2): 0, (0, 3): 0, (1, 2): 0, (1, 3): 0, (2, 3): 0}
+
+# K-star countercontrols
+  (a) leaf 1 classical: identity fails on (fibres per site): [0, 729, 0, 0]; two-site full HM failures: {(0, 1): 0, (0, 2): 0, (0, 3): 0, (1, 2): 81, (1, 3): 81, (2, 3): 0}
+  (b) w = (0, e_centre): in K_i at the leaves: [False, False, False]
+      DQ (i) on the leaf fibres (preparations, Born != counting, det fails) per time: {0: (2187, 2187, 2187), 1: (2187, 2187, 2187)}
+
+# K-prior: BORN-WINDOW C4 model (q=3, T={0,1}, t=2, w=(A e_1, 0), kinds ['classical', 'rotated', 'classical', 'rotated'])
+  structure: lines True, distinct labels True, block-diagonal True, Gram q I True
+  hm2 (ordered pair: failing fibres of 729): {(0, 1): 729, (0, 2): 0, (0, 3): 729, (1, 0): 729, (1, 2): 729, (1, 3): 0, (2, 0): 0, (2, 1): 729, (2, 3): 729, (3, 0): 729, (3, 1): 0, (3, 2): 729}
+  hm2 holds: False
+

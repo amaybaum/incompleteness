@@ -1,0 +1,787 @@
+grid instances written: 3485 of 13136
+grid CPU (worker task CPU, model construction included): pass 1 20618 s, pass 2 (columns) 0 s, total 20618 s; max per instance (stages) 60.1 s, (columns) 0.0 s; column records written 0
+control failures over the instances: 0
+K-G: G1 condition true and non-monomial: 0; G2 counterexamples (monomial, G1 condition false): 300
+  first G2 counterexample: R1b 100 C3 q=2 X | both arc=[0] g=sum (dimQ=12)
+K-exhaust failures: 0; K-exact rank mismatches: 0; effect-closure mismatches: 0
+classification control (B13 item 5): instances with N = 0 in k^X and injective restriction: 268; labels among them {'monomial': 268}; failures 0
+instance controls green: True (grid incomplete: no verdict)
+
+labels per family (all instances), with undecided counts per stage:
+  R1    n= 3485  uninformative 632, monomial 2498, mixing 320, undecided 35 | undecided per stage: label 35, LP 302, exponent 0, kgeneric 0
+  R2    n=    0   | undecided per stage: none
+  R3    n=    0   | undecided per stage: none
+  R4/X  n=    0   | undecided per stage: none
+  R4/E  n=    0   | undecided per stage: none
+  all   n= 3485  uninformative 632, monomial 2498, mixing 320, undecided 35 | undecided per stage: label 35, LP 302, exponent 0, kgeneric 0
+labels per family, fixed-rest cylinders (one site free):
+  R1    n=  569  monomial 569 | undecided per stage: none
+  R2    n=    0   | undecided per stage: none
+  R3    n=    0   | undecided per stage: none
+  R4/X  n=    0   | undecided per stage: none
+  R4/E  n=    0   | undecided per stage: none
+labels per family, without single-site restriction (|A| <= n-2 sites or non-cylinder g):
+  R1    n= 2836  uninformative 632, monomial 1849, mixing 320, undecided 35 | undecided per stage: label 35, LP 302, exponent 0, kgeneric 0
+  R2    n=    0   | undecided per stage: none
+  R3    n=    0   | undecided per stage: none
+  R4/X  n=    0   | undecided per stage: none
+  R4/E  n=    0   | undecided per stage: none
+
+mixing: LP sub-labels and exponent heads per family (undecided counted per stage):
+  R1    mixing=320  sub-label {'undecided': 302, 'simplex-embeddable': 18}  heads {'undecided': 320}
+  R2    mixing=0  sub-label {}  heads {}
+  R3    mixing=0  sub-label {}  heads {}
+  R4/X  mixing=0  sub-label {}  heads {}
+  R4/E  mixing=0  sub-label {}  heads {}
+
+non-monomial instances (classical-noisy, mixing, stochastic):
+  R1a 1 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 1 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 1 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 11 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=19 G1=False rays=96 points=96 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 11 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=19 G1=False rays=96 points=96 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 11 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=19 G1=False rays=96 points=96 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 11 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=19 G1=False rays=96 points=96 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 13 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=19 G1=False rays=96 points=96 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 13 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=19 G1=False rays=96 points=96 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 13 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=19 G1=False rays=96 points=96 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 13 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=19 G1=False rays=96 points=96 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 2 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=60 points=60 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 2 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=60 points=60 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 4 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=60 points=60 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 4 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=60 points=60 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 8 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 8 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1a 8 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 1 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=24 points=24 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 10 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=60 points=60 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 10 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=60 points=60 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 100 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=9 G1=False rays=24 points=24 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 100 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=11 G1=False rays=24 points=24 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 100 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=11 G1=False rays=24 points=24 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 103 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=11 G1=False rays=30 points=30 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 104 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=24 points=24 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 108 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=120 points=120 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 108 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=14 G1=False rays=120 points=120 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 108 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=120 points=120 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 108 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=14 G1=False rays=120 points=120 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 11 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=14 G1=False rays=96 points=96 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 110 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=14 G1=False rays=88 points=88 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 111 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=13 G1=False rays=30 points=30 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 112 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=20 points=20 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 114 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=60 points=60 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 114 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=10 G1=False rays=20 points=20 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 117 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=16 G1=False rays=132 points=132 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 117 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=16 G1=False rays=132 points=132 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 117 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=16 G1=False rays=132 points=132 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 118 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=14 G1=False rays=88 points=88 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 12 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=144 points=144 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 12 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=15 G1=False rays=144 points=144 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 12 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=11 G1=False rays=144 points=144 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 122 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=90 points=90 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 122 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=12 G1=False rays=90 points=90 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 122 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=90 points=90 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 122 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=12 G1=False rays=90 points=90 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 124 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=14 G1=False rays=88 points=88 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 125 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=13 G1=False rays=30 points=30 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 127 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=48 points=48 dimM=9 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 128 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=24 points=24 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 13 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=48 points=48 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 13 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=16 G1=False rays=48 points=48 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 13 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=48 points=48 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 130 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 131 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 131 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=48 points=48 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 131 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=48 points=48 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 132 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 133 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=60 points=60 dimM=11 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 135 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=84 points=84 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 135 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=168 points=168 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 135 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=168 points=168 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 136 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 136 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 136 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 137 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 137 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=48 points=48 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 137 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=48 points=48 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 138 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=14 G1=False rays=96 points=96 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 139 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=7 G1=False rays=16 points=16 dimM=9 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 139 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=7 G1=False rays=16 points=16 dimM=9 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 14 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=20 points=20 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 140 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=18 G1=False rays=72 points=72 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 140 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=17 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 140 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=18 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 140 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=17 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 140 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=18 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 141 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=24 points=24 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 143 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=13 G1=False rays=40 points=40 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 144 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 145 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 145 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=48 points=48 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 145 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=48 points=48 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 146 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=120 points=120 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 147 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 147 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 147 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 149 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=84 points=84 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 149 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=168 points=168 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 149 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=168 points=168 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 151 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=48 points=48 dimM=9 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 156 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 156 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 156 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 159 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 16 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 16 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 16 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 160 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 160 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 160 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 161 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=60 points=60 dimM=11 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 162 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=48 points=48 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 162 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=48 points=48 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 162 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=16 G1=False rays=48 points=48 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 163 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=24 points=24 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 168 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=12 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 168 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 168 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 169 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=84 points=84 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 169 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=168 points=168 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 169 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=168 points=168 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 17 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 17 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 17 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 171 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=13 G1=False rays=40 points=40 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 174 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=16 G1=False rays=132 points=132 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 174 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=16 G1=False rays=132 points=132 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 174 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=16 G1=False rays=132 points=132 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 175 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=19 G1=False rays=96 points=96 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 175 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=19 G1=False rays=96 points=96 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 175 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=19 G1=False rays=96 points=96 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 175 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=19 G1=False rays=96 points=96 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 176 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=48 points=48 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 176 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=16 G1=False rays=48 points=48 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 176 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=48 points=48 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 177 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=24 points=24 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 18 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=24 points=24 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 183 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=9 G1=False rays=24 points=24 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 188 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=11 G1=False rays=30 points=30 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 19 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 19 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 19 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 190 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=13 G1=False rays=30 points=30 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 191 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 191 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 191 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 191 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 191 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 192 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 192 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 192 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 193 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 193 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=48 points=48 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 193 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=48 points=48 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 196 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=18 G1=False rays=72 points=72 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 196 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=17 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 196 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=18 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 196 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=17 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 196 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=18 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 197 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=24 points=24 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 198 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 198 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 198 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 2 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 2 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 2 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 200 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 200 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 200 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 201 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 201 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 201 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 208 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=14 G1=False rays=96 points=96 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 209 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=7 G1=False rays=16 points=16 dimM=9 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 209 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=7 G1=False rays=16 points=16 dimM=9 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 21 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=12 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 21 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 21 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 213 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=13 G1=False rays=40 points=40 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 215 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 22 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=24 points=24 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 223 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=72 points=72 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 223 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 223 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 223 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 223 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 224 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=12 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 224 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 224 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 225 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=84 points=84 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 225 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=168 points=168 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 225 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=168 points=168 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 230 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=11 G1=False rays=30 points=30 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 233 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=48 points=48 dimM=9 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 235 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 236 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=72 points=72 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 236 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 236 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 236 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 236 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 237 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=9 G1=False rays=24 points=24 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 239 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 239 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 239 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 239 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 239 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=17 G1=False rays=40 points=40 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 26 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=10 G1=False rays=56 points=56 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 26 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=12 G1=False rays=112 points=112 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 26 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=112 points=112 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 26 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=13 G1=False rays=112 points=112 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 28 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=36 points=36 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 28 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=16 G1=False rays=180 points=180 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 28 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=36 points=36 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 3 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 3 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 3 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=10 G1=False rays=48 points=48 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 32 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 32 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 32 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 33 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 34 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=144 points=144 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 34 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=11 G1=False rays=144 points=144 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 34 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=15 G1=False rays=144 points=144 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 35 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=18 G1=False rays=72 points=72 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 35 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=17 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 35 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=18 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 35 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=17 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 35 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=18 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 38 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=9 G1=False rays=24 points=24 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 38 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=11 G1=False rays=24 points=24 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 38 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=11 G1=False rays=24 points=24 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 4 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 4 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 4 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 42 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=20 points=20 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 44 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=11 G1=False rays=24 points=24 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 44 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=9 G1=False rays=24 points=24 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 44 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=11 G1=False rays=24 points=24 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 47 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=16 G1=False rays=132 points=132 dimM=21 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 47 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=16 G1=False rays=132 points=132 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 47 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=16 G1=False rays=132 points=132 dimM=20 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 48 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=144 points=144 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 48 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=15 G1=False rays=144 points=144 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 48 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=11 G1=False rays=144 points=144 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 49 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=18 G1=False rays=72 points=72 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 49 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=17 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 49 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=18 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 49 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=17 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 49 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=18 G1=False rays=72 points=72 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 5 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 5 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 5 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 50 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 52 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=11 G1=False rays=24 points=24 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 52 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=9 G1=False rays=24 points=24 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 52 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=11 G1=False rays=24 points=24 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 54 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=120 points=120 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 54 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=14 G1=False rays=120 points=120 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 54 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=120 points=120 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 54 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=14 G1=False rays=120 points=120 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 55 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=72 points=72 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 55 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 55 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 55 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 55 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=15 G1=False rays=72 points=72 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 56 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=36 points=36 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 56 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=16 G1=False rays=180 points=180 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 56 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=36 points=36 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 57 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 57 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 57 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 58 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=60 points=60 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 58 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=10 G1=False rays=20 points=20 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 61 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=11 G1=False rays=30 points=30 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 62 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=14 G1=False rays=88 points=88 dimM=18 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 64 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 64 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 64 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 65 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 68 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=144 points=144 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 68 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=11 G1=False rays=144 points=144 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 68 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=15 G1=False rays=144 points=144 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 69 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=16 G1=False rays=48 points=48 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 69 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=48 points=48 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 69 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=16 G1=False rays=48 points=48 dimM=17 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 7 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=12 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 7 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 7 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=120 points=120 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 70 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=36 points=36 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 70 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=36 points=36 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 70 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=16 G1=False rays=180 points=180 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 72 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=24 points=24 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 73 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=120 points=120 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 74 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=112 points=112 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 74 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=13 G1=False rays=112 points=112 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 74 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=10 G1=False rays=56 points=56 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 74 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=12 G1=False rays=112 points=112 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 76 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 78 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=60 points=60 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 78 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=10 G1=False rays=20 points=20 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 8 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 8 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 8 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=8 G1=False rays=24 points=24 dimM=8 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 80 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=60 points=60 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 80 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=60 points=60 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 81 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=14 G1=False rays=96 points=96 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 82 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=14 G1=False rays=112 points=112 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 82 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=13 G1=False rays=112 points=112 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 82 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=10 G1=False rays=56 points=56 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 82 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=12 G1=False rays=112 points=112 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 84 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=10 G1=False rays=20 points=20 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 88 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=10 G1=False rays=56 points=56 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 88 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=12 G1=False rays=112 points=112 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 88 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=14 G1=False rays=112 points=112 dimM=14 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 88 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=13 G1=False rays=112 points=112 dimM=15 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 9 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=6 G1=False rays=12 points=12 dimM=6 embed=simplex-embeddable exp={'C2': 'undecided', 'C4': 'undecided', 'R2': 'undecided', 'R3': 'no', 'R4': 'no'} head=undecided
+  R1b 92 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=60 points=60 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 92 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=10 G1=False rays=20 points=20 dimM=10 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 94 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=90 points=90 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 94 C3 q=2 X | both arc=[2, 0] g=eq: mixing dimQ=12 G1=False rays=90 points=90 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 94 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=12 G1=False rays=90 points=90 dimM=12 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 94 C3 q=2 X | both arc=[0, 1] g=eq: mixing dimQ=12 G1=False rays=90 points=90 dimM=13 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 98 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=12 G1=False rays=36 points=36 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 98 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=12 G1=False rays=36 points=36 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 98 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=16 G1=False rays=180 points=180 dimM=16 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 99 C3 q=2 X | both arc=[0] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 99 C3 q=2 X | both arc=[2, 0] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+  R1b 99 C3 q=2 X | both arc=[0, 1] g=sum: mixing dimQ=18 G1=False rays=84 points=84 dimM=19 embed=undecided exp=None head=undecided undecided from stage LP
+
+undecided instances (stage, reason):
+  R1a 1 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1a 1 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1a 1 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1a 11 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1a 11 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1a 11 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1a 11 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1a 13 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1a 13 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1a 13 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1a 13 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1a 2 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1a 2 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1a 4 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1a 4 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1a 8 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1a 8 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1a 8 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 10 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 10 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 100 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 100 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 100 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 103 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 106 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 108 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 108 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 108 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 108 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 109 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 109 C3 q=2 X | both arc=[2, 0] g=sum: label (cpu limit)
+  R1b 109 C3 q=2 X | both arc=[2, 0] g=eq: label (cpu limit)
+  R1b 109 C3 q=2 X | both arc=[0, 1] g=sum: label (cpu limit)
+  R1b 109 C3 q=2 X | both arc=[0, 1] g=eq: label (cpu limit)
+  R1b 11 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 110 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 111 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 112 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 114 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 114 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 117 C3 q=2 X | both arc=[2, 0] g=sum: label (cpu limit)
+  R1b 117 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 117 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 117 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 118 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 12 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 12 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 12 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 120 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 122 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 122 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 122 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 122 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 122 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 124 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 125 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 127 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 13 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 13 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 13 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 131 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 131 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 131 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 133 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 135 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 135 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 135 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 136 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 136 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 136 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 137 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 137 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 137 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 138 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 139 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 139 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 14 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 140 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 140 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 140 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 140 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 140 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 141 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 143 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 145 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 145 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 145 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 146 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 147 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 147 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 147 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 149 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 149 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 149 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 151 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 156 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 156 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 156 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 157 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 157 C3 q=2 X | both arc=[2, 0] g=sum: label (cpu limit)
+  R1b 157 C3 q=2 X | both arc=[0, 1] g=sum: label (cpu limit)
+  R1b 159 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 16 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 16 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 16 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 160 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 160 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 160 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 161 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 162 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 162 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 162 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 163 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 168 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 168 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 169 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 169 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 169 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 17 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 17 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 17 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 171 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 174 C3 q=2 X | both arc=[2, 0] g=sum: label (cpu limit)
+  R1b 174 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 174 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 174 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 175 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 175 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 175 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 175 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 176 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 176 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 176 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 177 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 182 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 182 C3 q=2 X | both arc=[2, 0] g=sum: label (cpu limit)
+  R1b 182 C3 q=2 X | both arc=[2, 0] g=eq: label (cpu limit)
+  R1b 182 C3 q=2 X | both arc=[0, 1] g=sum: label (cpu limit)
+  R1b 182 C3 q=2 X | both arc=[0, 1] g=eq: label (cpu limit)
+  R1b 183 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 185 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 185 C3 q=2 X | both arc=[2, 0] g=sum: label (cpu limit)
+  R1b 185 C3 q=2 X | both arc=[0, 1] g=sum: label (cpu limit)
+  R1b 188 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 19 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 19 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 19 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 190 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 191 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 191 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 191 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 191 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 191 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 192 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 192 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 192 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 193 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 193 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 193 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 196 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 196 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 196 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 196 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 196 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 197 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 198 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 198 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 198 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 199 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 199 C3 q=2 X | both arc=[2, 0] g=sum: label (cpu limit)
+  R1b 199 C3 q=2 X | both arc=[0, 1] g=sum: label (cpu limit)
+  R1b 2 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 2 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 2 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 200 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 200 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 200 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 201 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 201 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 201 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 208 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 209 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 209 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 21 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 21 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 213 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 215 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 223 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 223 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 223 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 223 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 223 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 224 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 224 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 225 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 225 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 225 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 227 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 227 C3 q=2 X | both arc=[2, 0] g=sum: label (cpu limit)
+  R1b 227 C3 q=2 X | both arc=[0, 1] g=sum: label (cpu limit)
+  R1b 230 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 233 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 235 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 236 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 236 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 236 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 236 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 236 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 237 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 239 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 239 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 239 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 239 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 239 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 26 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 26 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 26 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 26 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 26 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 28 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 28 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 28 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 3 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 3 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 3 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 30 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 32 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 32 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 32 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 34 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 34 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 34 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 35 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 35 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 35 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 35 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 35 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 38 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 38 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 38 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 4 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 4 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 4 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 42 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 44 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 44 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 44 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 47 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 47 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 47 C3 q=2 X | both arc=[0, 1] g=sum: label (cpu limit)
+  R1b 47 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 48 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 48 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 48 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 49 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 49 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 49 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 49 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 49 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 5 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 5 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 5 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 52 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 52 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 52 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 54 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 54 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 54 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 54 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 55 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 55 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 55 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 55 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 55 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 56 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 56 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 56 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 57 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 57 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 57 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 58 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 58 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 61 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 62 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 64 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 64 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 64 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 68 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 68 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 68 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 69 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 69 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 69 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 7 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 7 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 70 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 70 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 70 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 73 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 74 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 74 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 74 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 74 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 74 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 78 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 78 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 8 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 8 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 8 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 80 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 80 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 81 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 82 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 82 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 82 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 82 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 82 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 84 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 86 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 88 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 88 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 88 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 88 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 88 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 92 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 92 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 94 C3 q=2 X | both arc=[0] g=sum: label (cpu limit)
+  R1b 94 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 94 C3 q=2 X | both arc=[2, 0] g=eq: LP (cpu limit)
+  R1b 94 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 94 C3 q=2 X | both arc=[0, 1] g=eq: LP (cpu limit)
+  R1b 98 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 98 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 98 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+  R1b 99 C3 q=2 X | both arc=[0] g=sum: LP (cpu limit)
+  R1b 99 C3 q=2 X | both arc=[2, 0] g=sum: LP (cpu limit)
+  R1b 99 C3 q=2 X | both arc=[0, 1] g=sum: LP (cpu limit)
+
+record classes per family: signed RecMono, pointwise non-negative RecMono+pt, preparation-mixture RecMono+prep (T true, F false, u undecided):
+  R1    RecMono T=2498 F=952 u=35 | RecMono+pt T=0 F=0 u=3485 | RecMono+prep T=0 F=0 u=3485
+  R2    RecMono T=0 F=0 u=0 | RecMono+pt T=0 F=0 u=0 | RecMono+prep T=0 F=0 u=0
+  R3    RecMono T=0 F=0 u=0 | RecMono+pt T=0 F=0 u=0 | RecMono+prep T=0 F=0 u=0
+  R4/X  RecMono T=0 F=0 u=0 | RecMono+pt T=0 F=0 u=0 | RecMono+prep T=0 F=0 u=0
+  R4/E  RecMono T=0 F=0 u=0 | RecMono+pt T=0 F=0 u=0 | RecMono+prep T=0 F=0 u=0
+  all   RecMono T=2498 F=952 u=35 | RecMono+pt T=0 F=0 u=3485 | RecMono+prep T=0 F=0 u=3485
+joint readings (RecMono, RecMono+pt, RecMono+prep) per family, rows where the three differ marked *:
+  R1    Fuu 952, Tuu 2498, uuu 35
+  R2    
+  R3    
+  R4/X  
+  R4/E  
+  all   Fuu 952, Tuu 2498, uuu 35
+instances where the classes differ, by label (decided columns only):
+  R1    0 of 0: {}
+  R2    0 of 0: {}
+  R3    0 of 0: {}
+  R4/X  0 of 0: {}
+  R4/E  0 of 0: {}
+columns undecided (60 s limit of B7, or pass 2 not reached): pt 3485, prep 3485; column CPU total 0 s
+RecMono+pt: decided on 0 label-certified instances; (P1) violations (RecMono+pt and not RecMono): 0; witness columns outside Q: 0; (P3) refuting instances (bijective family, RecMono+pt, not Cond): 0; (P4) refuting instances (Cond, not RecMono+pt): 0
+RecMono+prep: decided on 0 label-certified instances; (P1) violations (RecMono+prep and not RecMono): 0; witness columns outside Q: 0; (P3) refuting instances (bijective family, RecMono+prep, not Cond): 0; (P4) refuting instances (Cond, not RecMono+prep): 0
+RecMono+prep implies RecMono+pt on every instance where both are decided: True; prep atoms within pt atoms: True
+
+K-reach records (a: witness instance; b: proved unreachability; c: reach-undetermined); sub-labels by LP decisions only:
+  R1    uninformative        a (R1a 0 C3 q=2 X | both arc=[0] g=sum)
+  R1    monomial             a (R1a 0 C3 q=2 X | both arc=[0] g=cyl)
+  R1    classical-noisy      c
+  R1    mixing               a (R1a 1 C3 q=2 X | both arc=[0] g=sum)
+  R1    stochastic           b (G4: the rule is a bijection)
+  R1    simplex-embeddable   a (R1b 1 C3 q=2 X | both arc=[0] g=sum)
+  R1    nonclassical         c
+  R1    Born-type candidate  c
+  R1    exponent-other       c
+  R1    non-Born rule        c
+  R1    represents           c
+  R1    undecided            a (R1b 1 C3 q=2 X | both arc=[0] g=sum)
+  R2    uninformative        c
+  R2    monomial             c
+  R2    classical-noisy      c
+  R2    mixing               c
+  R2    stochastic           b (G4: the rule is a bijection)
+  R2    simplex-embeddable   c
+  R2    nonclassical         c
+  R2    Born-type candidate  c
+  R2    exponent-other       c
+  R2    non-Born rule        c
+  R2    represents           c
+  R2    undecided            c
+  R3    uninformative        c
+  R3    monomial             c
+  R3    classical-noisy      c
+  R3    mixing               c
+  R3    stochastic           b (G4: the rule is a bijection)
+  R3    simplex-embeddable   c
+  R3    nonclassical         c
+  R3    Born-type candidate  c
+  R3    exponent-other       c
+  R3    non-Born rule        c
+  R3    represents           c
+  R3    undecided            c
+  R4/X  uninformative        c
+  R4/X  monomial             c
+  R4/X  classical-noisy      c
+  R4/X  mixing               c
+  R4/X  stochastic           c
+  R4/X  simplex-embeddable   c
+  R4/X  nonclassical         c
+  R4/X  Born-type candidate  c
+  R4/X  exponent-other       c
+  R4/X  non-Born rule        c
+  R4/X  represents           c
+  R4/X  undecided            c
+  R4/E  uninformative        c
+  R4/E  monomial             c
+  R4/E  classical-noisy      c
+  R4/E  mixing               c
+  R4/E  stochastic           b (G4: the rule is a bijection)
+  R4/E  simplex-embeddable   c
+  R4/E  nonclassical         c
+  R4/E  Born-type candidate  c
+  R4/E  exponent-other       c
+  R4/E  non-Born rule        c
+  R4/E  represents           c
+  R4/E  undecided            c
+
+non-native instances other than the controls (K-red, reported): 8, labels {'monomial': 7, 'uninformative': 1}
+controls green (instances): False
+no verdict line: an instance control failed or the grid is incomplete

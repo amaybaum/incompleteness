@@ -1,0 +1,11 @@
+{
+ "controls_out_present": true,
+ "cpu": 588.6239,
+ "exit": 0,
+ "note": null,
+ "record": {
+  "cpu": 581.961388155,
+  "green": true,
+  "status": "done"
+ }
+}
