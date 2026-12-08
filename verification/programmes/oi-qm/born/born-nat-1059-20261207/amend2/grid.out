@@ -1,0 +1,18 @@
+instances (A6 selection, coinciding preparation sets run once): 13136
+CPU before the grid 115 s; grid share of the 6 h limit 20585 s
+pass 1: done 250/13136, grid CPU 956 s, wall 361 s
+pass 1: done 500/13136, grid CPU 958 s, wall 362 s
+pass 1: done 750/13136, grid CPU 959 s, wall 364 s
+pass 1: done 1000/13136, grid CPU 2926 s, wall 1067 s
+pass 1: done 1250/13136, grid CPU 4677 s, wall 1631 s
+pass 1: done 1500/13136, grid CPU 6997 s, wall 2447 s
+pass 1: done 1750/13136, grid CPU 8865 s, wall 3086 s
+pass 1: done 2000/13136, grid CPU 10558 s, wall 3518 s
+pass 1: done 2250/13136, grid CPU 12139 s, wall 4004 s
+pass 1: done 2500/13136, grid CPU 14045 s, wall 4734 s
+pass 1: done 2750/13136, grid CPU 16059 s, wall 5415 s
+pass 1: done 3000/13136, grid CPU 18168 s, wall 6011 s
+pass 1: done 3250/13136, grid CPU 18843 s, wall 6187 s
+pass 1: 3485 of 13136 instances written, wall 6634 s, grid CPU so far 20618 s
+workers CPU (user+system, all children): 20716 s; reported task CPU 20618 s
+HARD STOP: total CPU limit reached (grid share 20585 s)

@@ -1,0 +1,5 @@
+# Result review of REV-IV (plan section 8), by the independent result reviewer (author of neither REV-DEP nor REV-IV).
+# Record head checked: ab1b1393c45092902163d7d266e7a449de2409bd. Review text: the third result review (classes after fixes 1S-7S).
+# Only items the reviewer accepts are listed; Layer-0 (a)-(c), weaken-P2 and implications between menu conditions are not reviewed here.
+P	ACCEPT
+classes	ACCEPT

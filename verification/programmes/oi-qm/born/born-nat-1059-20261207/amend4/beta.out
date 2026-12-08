@@ -1,0 +1,11 @@
+L1              d=3 nX=4 nW=4 nonclassical: orbit 346.5 B/col, expansion n/a B/col, checker 118.0 B/(d^2 col)
+L2              d=3 nX=6 nW=6 nonclassical: orbit 292.2 B/col, expansion n/a B/col, checker 94.6 B/(d^2 col)
+L3              d=3 nX=6 nW=6 nonclassical: orbit 241.1 B/col, expansion n/a B/col, checker 121.2 B/(d^2 col)
+L4              d=3 nX=6 nW=6 simplex-embeddable: orbit 225.3 B/col, expansion 62.4 B/col, checker 83.6 B/(d^2 col)
+L5              d=3 nX=3 nW=3 simplex-embeddable: orbit 514.7 B/col, expansion 74.9 B/col, checker 112.4 B/(d^2 col)
+L6              d=3 nX=4 nW=4 simplex-embeddable: orbit 346.5 B/col, expansion 70.8 B/col, checker 96.0 B/(d^2 col)
+synthetic d=4   d=4 nX=12 nW=8 simplex-embeddable: orbit 221.1 B/col, expansion 60.8 B/col, checker 66.4 B/(d^2 col)
+synthetic d=6   d=6 nX=72 nW=14 simplex-embeddable: orbit 181.0 B/col, expansion 58.9 B/col, checker 61.3 B/(d^2 col)
+synthetic d=8   d=8 nX=432 nW=20 simplex-embeddable: orbit 193.4 B/col, expansion 58.9 B/col, checker 60.2 B/(d^2 col)
+rule (D3): beta = 1.5 x the largest of the three synthetic ratios: beta_orb 331.6, beta_exp 91.2, beta_chk 99.7
+largest ratio over L1-L6: orbit 514.7, expansion 74.9, checker 121.2

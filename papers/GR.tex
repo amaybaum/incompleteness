@@ -214,6 +214,12 @@ displacement gives the conditional scale \(a_0=cH/6\) and the deep-MOND
 Tully-Fisher relation. The outer declines reported by Jiao et al.~and
 Genzel et al.~are in tension with this law, with a quantitative
 comparison requiring the systems' baryon profiles and kinematics (§7.3).
+A test of the baryonic Tully-Fisher relation between \(z\approx0.9\) and
+\(z\approx2.3\), on one sample with inferred masses, excludes the
+redshift evolution \(a_0(z)=cH(z)/6\) at \(3.3\)--\(4.3\sigma\) under
+its stated error budget, marginally for the forward-modelled prediction;
+the selection difference between the epochs is not modelled, and the
+exclusion is not robust (§7.3).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -805,12 +811,12 @@ from the measured \(\hbar\), not the value of \(\hbar\) (§4).
 
 \textbf{Step 2: The transition data are structural, not volumetric.}
 
-\textbf{Lemma (Boundary-only dependence).} \emph{Let the bijective
-update \(\varphi\), with update step \(\Delta t\), act on a finite
-product of site configuration spaces with coupling graph \(G_\varphi\)
-({[}Main §3.3{]}, coupling-graph causal cone), and let the hidden-sector
-prior be uniform. (a) For \(n \geq 1\) and \(t = n\,\Delta t\),
-decompose the hidden sector as
+\textbf{Lemma (Boundary-only dependence).} \emph{Let the update
+\(\varphi\), with update step \(\Delta t\), act on a finite product of
+site configuration spaces with coupling graph \(G_\varphi\) ({[}Main
+§3.3{]}, coupling-graph causal cone), and let the hidden-sector prior be
+uniform. (a) For \(n \geq 1\) and \(t = n\,\Delta t\), decompose the
+hidden sector as
 \(\mathcal{C}_H = \mathcal{C}_{B_n} \times \mathcal{C}_{D_n}\), where
 \(B_n = B_{G_\varphi}(V, n) \setminus V\), the visible sector's causal
 cone over the elapsed time, is the set of hidden sites within graph
@@ -821,7 +827,10 @@ distance \(n\) of \(V\), and \(D_n\) is the remainder. Then, for every
 
 \emph{(b) Let \(\mathcal{C}_B\) denote the boundary modes, within the
 interaction range of \(H_{\text{int}}\), and \(\mathcal{C}_D\) the
-remainder of the hidden sector. Under H-BD, for \(t = n\,\Delta t\),}
+remainder of the hidden sector. Assume (FVB): for every
+\((v, b) \in \mathcal{C}_V \times \mathcal{C}_B\), the map
+\(d \mapsto \varphi(v, b, d)\) is injective on \(\mathcal{C}_D\). Under
+H-BD and (FVB), for \(t = n\,\Delta t\),}
 
 \[\sum_j \big|T_{ij}(t) - T^{(B)}_{ij}(t)\big| \leq \frac{2t}{\tau_{BD}}, \qquad T^{(B)}_{ij}(t) = \frac{1}{|\mathcal{C}_B|} \sum_{b \in \mathcal{C}_B} \delta_{x_j}[\pi_V((\varphi^{VB})^n(x_i, b))],\]
 
@@ -854,16 +863,26 @@ components in \(B_{G_\varphi}(V, n)\), so
   \(S_s \subseteq \mathcal{C}_D\) be the set of initial \(d\) whose
   trajectory under \(\varphi\) has \(V \times B\) component
   \((v_{s'}, b_{s'})\) at every step \(s' \leq s\). Elements of \(S_s\)
-  share their \(V \times B\) components through step \(s\), so
-  injectivity of \(\varphi\) makes their \(D\) components at step \(s\)
-  distinct, and by H-BD at most a fraction \(\Delta t/\tau_{BD}\) of
-  \(\mathcal{C}_D\) leaves \(S_s\) at step \(s+1\). Hence
+  share their \(V \times B\) components through step \(s\), so (FVB),
+  applied at \((v_{s'}, b_{s'})\) for each \(s' < s\), makes their \(D\)
+  components at step \(s\) distinct, and by H-BD at most a fraction
+  \(\Delta t/\tau_{BD}\) of \(\mathcal{C}_D\) leaves \(S_s\) at step
+  \(s+1\). Hence
   \(|\mathcal{C}_D \setminus S_n| \leq (t/\tau_{BD})\,|\mathcal{C}_D|\),
   and on \(S_n\),
   \(\pi_V(\varphi^n(x_i, b, d)) = \pi_V((\varphi^{VB})^n(x_i, b))\). The
   average over \(d\) therefore lies within \(\ell_1\) distance
   \(2t/\tau_{BD}\) of \(\delta_{x_j}[\pi_V((\varphi^{VB})^n(x_i, b))]\),
-  and the average over \(b\) keeps the bound. \(\square\)
+  and the average over \(b\) keeps the bound. \(\square\) Part (b) can
+  fail without (FVB): with \(\varphi^{VB}\) the identity, one bit each
+  for \(V\) and \(B\) and \(|\mathcal{C}_D| = 4\), the update that sends
+  \(d = 0\) to \(d = 1\) with a flip of the visible bit and every other
+  \(d\) to \(0\) satisfies H-BD with \(\Delta t/\tau_{BD} = 1/4\) and
+  gives \(\sum_j |T_{ij}(2\Delta t) - T^{(B)}_{ij}(2\Delta t)| = 2 > 1\)
+  (Lean, research record
+  \texttt{verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/}:
+  \texttt{bd2\_countermodel}; sufficiency in counting form
+  \texttt{bd\_count\_of\_fvb}).
 \end{enumerate}
 
 Spatial locality of the classical Hamiltonian gives the coupling chain
@@ -889,30 +908,30 @@ in {[}Main §3.2{]} has \(L \neq 0\) at every cut where a boundary site
 has a deep neighbour, since each such site reads that neighbour's \(u\)
 with coefficient \(1\).
 
-Under H-BD the correction is at most \(2t/\tau_{BD}\), which is of order
-\(10^{-32}\) for laboratory processes when \(\tau_{BD} \gtrsim 1/H\), a
-value S1--S4 do not fix. Since \(T_{ij}(t)\) determines the emergent
-quantum description up to its action scale (Prerequisites; Barandes
-correspondence {[}35, 36{]}), and the transition data on
-\([0, n\,\Delta t]\) depend only on the update of \(V\) and of the
-hidden sites within \(n\) update steps of \(V\) and on the prior there,
-the emergent generator \(\Omega_{\rm eff}\), as far as those data fix
-it, depends only on that local update and its causal cone; under H-BD
-those data agree with the one-layer law \(T^{(B)}_{ij}(t)\) to within
-\(2t/\tau_{BD}\). That the local update is itself fixed by the boundary
-geometry (\(A\), \(\epsilon\), \(\kappa\)) and the constants \(c\),
-\(G\) of the classical Hamiltonian is a further condition: two local
-bijective updates on the same geometry can give different transition
-probabilities. The action scale is not fixed by these data: every
-\(a_*\) in \(H_{\rm phys}=a_*\Omega_{\rm eff}\) (§2.3) gives the same
-\(T_{ij}(t)\), so the lemma does not bear on \(\hbar\), which the
-calibration \(a_*=\tau_K/\beta_E\) of §2.3 and Step 4 fixes. Steps 2 and
-3 are consistency checks, Step 2 under the lemma's hypotheses, and no
-result of §8.5(b) uses them. If the traced-out hidden state moves at a
-rate of order \(1/\tau_B\), the slow-bath regime of {[}Main §3.2{]}, the
-departure of the reduced visible dynamics from its frozen-bath form
-enters at first order as a Hermitian drift of the emergent effective
-Hamiltonian \(\hat{H}_{\text{eff}}\) of order
+Under H-BD and (FVB) the correction is at most \(2t/\tau_{BD}\), which
+is of order \(10^{-32}\) for laboratory processes when
+\(\tau_{BD} \gtrsim 1/H\), a value S1--S4 do not fix. Since
+\(T_{ij}(t)\) determines the emergent quantum description up to its
+action scale (Prerequisites; Barandes correspondence {[}35, 36{]}), and
+the transition data on \([0, n\,\Delta t]\) depend only on the update of
+\(V\) and of the hidden sites within \(n\) update steps of \(V\) and on
+the prior there, the emergent generator \(\Omega_{\rm eff}\), as far as
+those data fix it, depends only on that local update and its causal
+cone; under H-BD and (FVB) those data agree with the one-layer law
+\(T^{(B)}_{ij}(t)\) to within \(2t/\tau_{BD}\). That the local update is
+itself fixed by the boundary geometry (\(A\), \(\epsilon\), \(\kappa\))
+and the constants \(c\), \(G\) of the classical Hamiltonian is a further
+condition: two local bijective updates on the same geometry can give
+different transition probabilities. The action scale is not fixed by
+these data: every \(a_*\) in \(H_{\rm phys}=a_*\Omega_{\rm eff}\) (§2.3)
+gives the same \(T_{ij}(t)\), so the lemma does not bear on \(\hbar\),
+which the calibration \(a_*=\tau_K/\beta_E\) of §2.3 and Step 4 fixes.
+Steps 2 and 3 are consistency checks, Step 2 under the lemma's
+hypotheses, and no result of §8.5(b) uses them. If the traced-out hidden
+state moves at a rate of order \(1/\tau_B\), the slow-bath regime of
+{[}Main §3.2{]}, the departure of the reduced visible dynamics from its
+frozen-bath form enters at first order as a Hermitian drift of the
+emergent effective Hamiltonian \(\hat{H}_{\text{eff}}\) of order
 \((\tau_S/\tau_B)\,\|V_{\text{int}}\|\) ({[}Main §3.2{]}), with
 \(\tau_S/\tau_B \sim 10^{-32}\) when \(\tau_B \sim 1/H\); this mechanism
 is separate from the deep-sector influence that H-BD bounds. Whether
@@ -928,11 +947,11 @@ depends on the cardinality \(|\mathcal{C}_{D_n}|\) of the hidden sector
 beyond the causal cone \(B_n\): neither those transition probabilities,
 nor the set of emergent Hamiltonians compatible with them, nor any
 quantity that takes the same value on every member of that set. Under
-H-BD the transition probabilities \(T_{ij}(t)\) do not depend on the
-cardinality \(|\mathcal{C}_D|\) of the deep hidden sector to within
-\(\mathcal{O}(t/\tau_{BD})\); the same accuracy for quantities fitted to
-them, such as emergent Hamiltonians or their spectra, requires a
-stability bound not derived here. Systems with the same update on the
+H-BD and (FVB) the transition probabilities \(T_{ij}(t)\) do not depend
+on the cardinality \(|\mathcal{C}_D|\) of the deep hidden sector to
+within \(\mathcal{O}(t/\tau_{BD})\); the same accuracy for quantities
+fitted to them, such as emergent Hamiltonians or their spectra, requires
+a stability bound not derived here. Systems with the same update on the
 sites of \(V \cup B_{n-1}\) produce the same visible transition data on
 \([0, n\,\Delta t]\), for every finite deep sector. A second system has
 the same update on the sites of \(V \cup B_{n-1}\) when those sites and
@@ -951,11 +970,11 @@ on \(\mathcal{C}_{B_n}\) and a normalized prior on
 \(\mathcal{C}_{D_n}\).}
 
 \emph{Proof.} \(T^{(B)}_{ij}(t)\) is defined by a sum over
-\(\mathcal{C}_B\) alone, and under H-BD \(\mathcal{C}_D\) enters
-\(T_{ij}(t)\) only through a correction of at most \(2t/\tau_{BD}\)
-(part (b) of the lemma). The statements that do not use H-BD are proved
-in Appendix B under (D1)--(D5), which a finite system with the uniform
-hidden prior satisfies, the uniform distribution on
+\(\mathcal{C}_B\) alone, and under H-BD and (FVB) \(\mathcal{C}_D\)
+enters \(T_{ij}(t)\) only through a correction of at most
+\(2t/\tau_{BD}\) (part (b) of the lemma). The statements that do not use
+H-BD are proved in Appendix B under (D1)--(D5), which a finite system
+with the uniform hidden prior satisfies, the uniform distribution on
 \(\mathcal{C}_{B_n} \times \mathcal{C}_{D_n}\) being the product of the
 uniform distributions: for \(m \leq n\),
 \(T_{ij}(m\,\Delta t) = T^{(B_n)}_{ij}(m\,\Delta t)\) is a count over
@@ -1043,7 +1062,7 @@ classical substratum alone (no QM), \(T_Q\) from the emergent QFT alone
 (no classical substratum details) --- but they refer to the \textbf{same
 physical degrees of freedom}: the boundary modes \(V \times B\) across
 which \(H_{\text{int}}\) couples the visible and hidden sectors. Under
-H-BD, Step 2's boundary-only dependence shows that the visible
+H-BD and (FVB), Step 2's boundary-only dependence shows that the visible
 transition data from which the emergent QFT is reconstructed are fixed,
 up to \(\mathcal{O}(t/\tau_{BD})\), by these same \(V \times B\)
 dynamics; the matching does not use it, the identification of the two
@@ -1602,6 +1621,53 @@ action-scale calibration uses the fixed-basis representation with
 H-count and H-slope on the identified operational transitions. Any
 realization requiring arbitrary detector couplings inherits the open
 sourcing of the operational completion (§2.3).
+
+\textbf{Joint systems from local data.} The characterization takes the
+tensor-product composite as part of its kinematics. Whether the local
+structure of two systems fixes their joint system is a separate
+question, posed for factors whose state spaces are compact convex bodies
+\(\Omega_A\) and \(\Omega_B\). A joint system carries product states and
+products of tests, and its body of joint states lies between the minimal
+body, the convex hull of the product states, and the maximal body, the
+normalized points on which every product of tests is nonnegative; it is
+locally tomographic when joint states are determined by their values on
+products of tests. If one factor is a simplex, the state space of a
+classical system, then on every such joint system each joint state
+admits a local-hidden-variable decomposition over products of tests and
+every CHSH combination of its correlations is at most \(2\), without
+local tomography; with local tomography the joint body is the minimal
+body, and in the coordinate model, whose joint states are the real
+\((d_A+1)\times(d_B+1)\) arrays spanned by the product states, the
+minimal and maximal bodies coincide, so the local data fix the joint
+system (Lean, research record
+\texttt{verification/programmes/oi-qm/reconstruction/compose-868-20261206/}:
+\texttt{exists\_lhv\_of\_simplex},
+\texttt{chsh\_le\_two\_of\_simplexBody},
+\texttt{body\_eq\_minBody\_of\_simplexBody},
+\texttt{minBody\_eq\_maxBody\_of\_simplexBody}, and, for a simplex first
+factor, \texttt{exists\_lhv\_of\_simplexBody\_left},
+\texttt{chsh\_le\_two\_of\_simplexBody\_left},
+\texttt{body\_eq\_minBody\_of\_simplexBody\_left},
+\texttt{minBody\_eq\_maxBody\_of\_simplexBody\_left}). For two Euclidean
+balls of dimensions \(d, d' \geq 2\) the minimal and maximal bodies of
+the coordinate model differ (same record:
+\texttt{eball\_minBody\_ne\_maxBody}), so the local data do not fix the
+joint system; a joint test is valid on every locally tomographic joint
+system with the coordinate model's product data exactly when it is a
+test on the maximal body, both directions in one theorem (same record:
+\texttt{robustlyValid\_iff}). These modules are compiled by the record's
+recipe, not built by CI, and depend only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. For every pair of
+nonempty compact convex factors neither of which is a simplex, the
+minimal and maximal bodies in the coordinate model differ; this is the
+theorem of Aubrun, Lami, Palazuelos and Plávala (\emph{Geom. Funct.
+Anal.} 31 (2021) 181--205), an external result not reproduced in Lean.
+Beyond the classical case, local data therefore leave the joint system
+to further structure. The simplex and ball conditions are mathematical
+case hypotheses: no result identifies the state space of an OI wing with
+either, and no formal map relates these correlations to the Bell setting
+of {[}Main §3.3{]}. Whether OI supplies the structure that makes the
+tensor product the composite of OI wings is open.
 
 \textbf{Quantum-complete OI (OI⁺).} The characterization suggests a
 layered extension rather than a redefinition of observation
@@ -3013,14 +3079,51 @@ relation is the direct test of
 \(v_{\text{flat}}^4 = GM_B \cdot cH(z)/6\): at fixed \(v_{\text{flat}}\)
 the law predicts a normalization shift
 \(\Delta\log M_B = \log(H_0/H(z)) = -0.48\) dex at \(z = 2\). The
-reported absence of evolution is therefore in tension with the law. The
-tension is not yet statistically quantified: that needs baryonic masses
-with reliable ALMA gas masses, and velocities measured as the law's
-\(v_{\text{flat}}\). Where only stellar mass is available, the stellar
-relation shifts at least as far as the baryonic one, since
-\(M_* = (1-f_{\text{gas}})\,M_B \leq M_B\); the large gas fractions at
-high redshift (\(f_{\text{gas}} \sim 50\text{–}70\%\) at \(z \sim 2\);
-Tacconi et al.~2018) enlarge the offset in \(M_*\), to
+reported absence of evolution is therefore in tension with the law. A
+test quantifies the tension for one sample: the KMOS³D galaxies of Übler
+et al.~(2017, ApJ 842, 121), 65 at \(z\approx0.9\) and 46 at
+\(z\approx2.3\), fitted at the slope of the accurate-distance local
+relation of Lelli et al.~(2016, ApJ 816, L14) (record
+\texttt{verification/programmes/gravity/btfr-z-20261119/}). The test's
+stated evolution statistic is the change in the relation's zero-point
+between the two epochs, in which the systematics common to the local
+calibration cancel; it was chosen with the published zero-points known.
+It measures \(+0.185\pm0.117\) dex, opposite in sign to the law's
+prediction of \(-0.311\) dex for the asymptotic relation and \(-0.200\)
+dex when the measured peak circular velocities of exponential disks are
+forward-modelled under the law. The law is excluded under the test's
+stated error budget (4.25σ asymptotic / 3.29σ forward-modelled). The
+forward-modelled exclusion is marginal to the gas-mass allowance: a
+coherent change of \(-0.06\) dex in the \(z\approx2.3\) gas masses
+brings it to \(3\sigma\), and gas allowances of \(0.15\)--\(0.20\) dex
+give \(2.6\)--\(2.9\sigma\). Against the local relation, each epoch's
+zero-point offset is consistent with the law, at \(1.4\sigma\) in each
+bin at the test's fixed slope and at \(1.9\sigma\) and \(0.9\sigma\) for
+a planning statistic at slope 4 that the test did not adopt and under
+which constant \(a_0\) is excluded at \(z\approx0.9\); at the fixed
+slope the \(z\approx0.9\) comparison does not discriminate the law from
+constant \(a_0\). Those offsets carry the local calibration's
+velocity-definition and mass-scale uncertainties, and they are not
+independent of the evolution statistic, which is their difference. The
+selection difference between the bins is not modelled: the
+\(z\approx0.9\) galaxies lie about \(1.6\times\) above the star-forming
+main sequence, the \(z\approx2.3\) galaxies on it. The test's power at
+the full error budget is low: with constant \(a_0\) as the truth, it
+excludes the asymptotic law with probability \(27\%\) and the
+forward-modelled law with probability \(1\%\), in mocks that do not
+model selection. The evidence is one sample with inferred masses: the
+high-redshift baryonic masses combine SED stellar masses with a
+molecular-gas scaling relation rather than per-galaxy gas measurements,
+the velocities are model peak circular velocities with a
+pressure-support correction rather than the law's \(v_{\text{flat}}\),
+and every comparison is made at the level of these inferred quantities.
+The test has not been repeated on an independent high-redshift sample,
+and the result falls short of a robust exclusion. Where only stellar
+mass is available, the stellar relation shifts at least as far as the
+baryonic one, since \(M_* = (1-f_{\text{gas}})\,M_B \leq M_B\); the
+large gas fractions at high redshift
+(\(f_{\text{gas}} \sim 50\text{–}70\%\) at \(z \sim 2\); Tacconi et
+al.~2018) enlarge the offset in \(M_*\), to
 \(\Delta\log M_* = \log[(1-f_{\text{gas}})\,H_0/H(z)] = -0.78\) dex at
 \(z = 2\) for \(f_{\text{gas}} = 0.5\) against a gas-poor local
 relation.
@@ -3053,7 +3156,8 @@ radial law and its inputs.
   so the mass discrepancy \(M_{\text{dyn}}/M_B\) is \(3.0\times\) the
   local value --- galaxies appear to need more dark matter at high
   \(z\). Testable with JWST and ALMA kinematics combined with
-  photometric baryonic mass estimates.
+  photometric baryonic mass estimates; a first test on one sample with
+  inferred masses is in tension with the law (§7.3).
 \item
   \emph{Radial acceleration comparison.} At fixed redshift the specified
   radial function gives a single \(g_{\rm total}\) for a given \(g_B\).
@@ -3120,11 +3224,11 @@ leaving a possible response to a supplied growing component.
 Establishing this mechanism requires the coupled matter, metric and
 radiation evolution near recombination.
 
-A reported CLASS comparison from April 2026 used standard cold dark
-matter in both runs and encoded the dark-energy variation with its CLP
-fluid module at \(\nu=10^{-4}\). The reported shifts in the first four
-temperature peak amplitudes were \(\lesssim0.02\%\), with a median
-\(0.006\%\) and maximum \(0.08\%\) residual in \(D_\ell^{TT}\) over
+A reported CLASS comparison used standard cold dark matter in both runs
+and encoded the dark-energy variation with its CLP fluid module at
+\(\nu=10^{-4}\). The reported shifts in the first four temperature peak
+amplitudes were \(\lesssim0.02\%\), with a median \(0.006\%\) and
+maximum \(0.08\%\) residual in \(D_\ell^{TT}\) over
 \(2\leq\ell\leq2500\). The calculation concerns a dark-energy proxy with
 the matter content supplied. Deriving a spectrum from the proposed
 displacement would require the native source and its scale dependence.
@@ -3186,6 +3290,11 @@ systematic; factor imported \\
 Baryonic Tully-Fisher & \(v_{\rm flat}^4=GM_B cH/6\) under the horizon
 and heat-input conditions & asymptotic velocities and baryonic masses &
 normalization comparison open \\
+Tully-Fisher evolution & \(a_0(z)=cH(z)/6\): zero-point change \(-0.31\)
+dex (\(-0.20\) forward-modelled) from \(z\approx0.9\) to \(2.3\) &
+KMOS³D, \(+0.185\pm0.117\) dex; one sample, inferred masses & excluded
+at 3.3--4.3σ under the stated error budget; one sample, not robust
+(§7.3) \\
 Rotation curve crossover & \(r_M = \sqrt{6 G M_B/(cH)}\); nearly flat
 beyond & Milky Way: \(9\)--\(16\) kpc depending on the baryon budget
 (\(6\times10^{10}\)--\(2\times10^{11}\,M_\odot\)); Jiao et al.~2023
@@ -3344,8 +3453,8 @@ timescales, the deep-sector cardinality corollary (§3.2) establishes
 that on \([0, n\,\Delta t]\) only \(\mathcal{C}_V\) and the causal-cone
 sector \(\mathcal{C}_{B_n}\), a finite set of sites, need be finite,
 while the deep sector may be infinite given the normalized prior and
-dynamics stated there, and that at leading order under H-BD, for a
-finite deep sector of any size, only \(\mathcal{C}_V\) and
+dynamics stated there, and that at leading order under H-BD and (FVB),
+for a finite deep sector of any size, only \(\mathcal{C}_V\) and
 \(\mathcal{C}_B\) enter, \(\mathcal{C}_V\) finite by Lemma 1 and
 \(\mathcal{C}_B\) finite under the one-mode-per-area count at a positive
 counting scale (§2.3) with a finite alphabet per mode, a counting
@@ -3794,9 +3903,9 @@ that each step a part uses depends only on S1--S4 and the named
 conditions, not on OI's specific structural conditions A2--A4 or on
 linearity. Part (b) uses the calibration \(a_*=\tau_K/\beta_E\) (§2.3)
 with the thermal matching of §3.2, Step 4, and §4--§5; Steps 2--3 of
-§3.2, whose lemma assumes a site-factorized bijective update and, for
-the one-layer boundary, H-BD, are a consistency check that part (b) does
-not use. A formal proof at the level of explicit theorem-style
+§3.2, whose lemma assumes a site-factorized update and, for the
+one-layer boundary, H-BD and (FVB), are a consistency check that part
+(b) does not use. A formal proof at the level of explicit theorem-style
 presentation has not been written out in this paper; the present section
 identifies the structural conditions required at each step, and the
 claim is established at that level.
@@ -3970,8 +4079,12 @@ Under the stated de Sitter and heat-transfer inputs, with the factor
 \(1/6\) imported from Verlinde, the displacement model gives
 \(a_0=cH/6\) and the deep-MOND Tully-Fisher relation. The outer declines
 reported for the Milky Way and high-redshift galaxies remain in tension
-with the radial law. Quantitative comparisons require the respective
-baryonic profiles and kinematics (§7.3).
+with the radial law. A test of the baryonic Tully-Fisher evolution on
+one high-redshift sample with inferred masses excludes
+\(a_0(z)=cH(z)/6\) under its stated error budget, marginally for the
+forward-modelled prediction; the selection between the epochs is not
+modelled and the exclusion is not robust. Quantitative comparisons
+require the respective baryonic profiles and kinematics (§7.3).
 
 The foundational framework developed in {[}Main{]} and the cubic-lattice
 realization developed in {[}SM{]} are complementary to the present work:
@@ -5125,4 +5238,4 @@ entanglement,'' \emph{Commun. Math. Phys.} \textbf{265}, 95--117 (2006);
 arXiv:quant-ph/0407049.
 
 \end{document}
-% source-sha256: ec6b3406790494c2b7807d599f6bff8643f406cefd5305a63a75f71322205fa9
+% source-sha256: 523352eb853ca220630b19f18cd395fb9d8df7cbc07d91e4fdb90ec0461cd46b

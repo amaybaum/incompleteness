@@ -718,43 +718,35 @@ one successor at each state by definition.
 \emph{The hidden-sector margin, closed.} The record argument as just
 stated covers merges of configurations carrying distinct registered
 records. A merge of configurations differing \emph{only in the hidden
-sector} erases no record, and needs a separate argument; there is one,
-and it is a dichotomy. If the merged configurations' successors differ
-visibly, the merge leaves a statistical trace: the marginal of a
-bijection under the uniform prior is doubly stochastic (by counting:
-each visible value has exactly as many preimages as there are hidden
-states; the framework's Main paper, §3.2), unitary emergent statistics
-are unistochastic, and a visibly-asymmetric merge breaks double
-stochasticity of the marginalized process at some step order --- so such
-merges are excluded where the observed statistics are of that doubly
-stochastic class under the uniform prior, an evidential input rather
-than a further axiom. If instead the merge leaves no statistical trace,
-it is removable, on a finite representative, for registered histories
-whose states lie in the eventual image: any map on a finite set
-restricts to a bijection on its eventual image, and on registered
-histories in that image the non-injective description coincides with
-that restriction --- the merge, at least one of whose states lies
-outside the image, has no observational content there (this is Part IV's
+sector} erases no record, and needs a separate argument; there is one.
+The observed statistics, an evidential input rather than a further
+axiom, exclude some such merges ({[}Main §1.2{]}); some leave a trace
+only at interleaved orders and some at none, so agreement with a
+bijective description does not establish injectivity. Every such merge
+is removable, on a finite representative, for registered histories whose
+states lie in the eventual image: any map on a finite set restricts to a
+bijection on its eventual image, and on registered histories in that
+image the non-injective description coincides with that restriction ---
+the merge, at least one of whose states lies outside the image, has no
+observational content there (this is Part IV's
 surplus-as-inaccessibility, applied to the dynamics itself); the
 restriction, carrying the counting measure on the image, need not
 reproduce the uniform-prior statistics of the original description (the
-framework's Main paper, §1.2). Either horn delivers the bijective
-substratum for the dynamics governing registered history in its scope,
-the second, on a finite representative, for registered states in the
-eventual image. The honest accounting, which the derivation's purity
-label should carry: injectivity on record-distinct configurations is a
-lemma of rung 1; injectivity on the hidden-sector margin is delivered by
-observed unitarity or, for registered states in the eventual image of a
-finite representative, by the eventual-image restriction --- a
-disciplined mixture of the evidential floor with one empirical input,
-not analysis of the evidential floor alone.
+framework's Main paper, §1.2). The eventual-image restriction delivers
+the bijective substratum for registered states in the eventual image.
+The honest accounting, which the derivation's purity label should carry:
+injectivity on record-distinct configurations is a lemma of rung 1;
+injectivity on the hidden-sector margin is delivered, for registered
+states in the eventual image, by the eventual-image restriction; the
+observed statistics do not establish it.
 
 \emph{Reversibility (surjectivity).} Injectivity yields bijectivity only
 on a finite set; on an infinite set an injective map need not be
 surjective. Reversibility therefore is not established here: on a finite
 total space it follows from injectivity (Section 4.5); otherwise it is
-posited as reversibility (REV), \(\varphi\) a bimeasurable bijection of
-a measurable carrier ({[}Main §4.5{]}).
+not established, and is the hypothesis (REV), \(\varphi\) a bimeasurable
+bijection of a measurable carrier, of the results that assume it
+({[}Main §1.2{]}).
 
 \hypertarget{rung-7-finiteness}{%
 \subsubsection{4.5 Rung 7 --- finiteness}\label{rung-7-finiteness}}
@@ -818,10 +810,11 @@ depend on the hidden state ({[}Main{]} §2.3), the decoupled class in
 which C1 fails. Bijectivity of \(\varphi\) holds on the finite total
 representative, from injectivity (Section 4.4) together with finiteness
 of the representative; on a carrier of unspecified cardinality
-bijectivity rests on the posit (REV) ({[}Main §4.5{]}, item (iii)). The
-record half of rung 6 uses record preservation. The further steps use
-the empirical input of Section 4.4 and finiteness of the representative
-within their respective scopes.
+bijectivity is not established, and is the hypothesis (REV) of the
+results that assume it ({[}Main §1.2{]}). The record half of rung 6 uses
+record preservation. The further steps use the empirical input of
+Section 4.4 and finiteness of the representative within their respective
+scopes.
 
 \hypertarget{rung-8-the-hidden-sector-conditions}{%
 \subsubsection{4.6 Rung 8 --- the hidden-sector
@@ -844,10 +837,10 @@ Rung 2 and the proper-part locus of rung 3 follow from the perspectival
 reading of Axiom 1. Rung 4 is Axiom 2. The successor relation of rung 5
 requires successive moments and a persisting locus, with iteration of
 one map following under composition. The record half of rung 6 requires
-record preservation. The remaining steps use the separate empirical and
-finite-carrier inputs in §4.4. Rung 7 is the finite-capacity clause of
-the Definition, and rung 8 collects the history-memory diagnostics and
-physical persistence condition.
+record preservation. The remaining steps use the finite-carrier input in
+§4.4. Rung 7 is the finite-capacity clause of the Definition, and rung 8
+collects the history-memory diagnostics and physical persistence
+condition.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1230,9 +1223,8 @@ relationality, the locus and the proper-part structure
 and a persistent locus. Injectivity on states carrying distinct
 registered records requires their preservation. Per-moment visible
 finiteness follows from the finite-capacity definition, and the
-remainder of the bijectivity argument uses the empirical and
-finite-carrier inputs in §§4.4--4.5. The hidden-sector conditions have
-the scopes of §4.6.
+remainder of the bijectivity argument uses the finite-carrier input in
+§§4.4--4.5. The hidden-sector conditions have the scopes of §4.6.
 
 \hypertarget{what-the-two-axiom-form-buys}{%
 \subsubsection{6.2 What the two-axiom form
@@ -2641,12 +2633,12 @@ ratios, mixing angles, coupling thresholds) takes Lagrangian form at the
 have been marginalized over the unobserved hidden sector, the
 visible-sector dynamics admit a description as a quantum field theory
 with an action functional. The substrate-level dynamics, by contrast,
-are \emph{not} given by an action functional. The substrate is the
-deterministic bijection \(\varphi: S \to S\) of the foundational
-definition; its dynamics is the iteration of \(\varphi\), not the
-extremization of an action. A ``substrate-level Lagrangian'' is
-therefore not a thing the framework's substratum-level structure offers;
-the construction has no place to attach.
+are \emph{not} given by an action functional. The substrate is the map
+\(\varphi: S \to S\) of the foundational definition, a deterministic
+bijection in the selected lattice model; its dynamics is the iteration
+of \(\varphi\), not the extremization of an action. A ``substrate-level
+Lagrangian'' is therefore not a thing the framework's substratum-level
+structure offers; the construction has no place to attach.
 
 The mismatch is type-level rather than calculational. It is not that a
 substrate-level Lagrangian is hard to compute or that the relevant
@@ -3115,4 +3107,4 @@ deriving temporal succession.'' PhilSci-Archive preprint 20893.
 Time}, 2nd edn. Clarendon Press, Oxford.
 
 \end{document}
-% source-sha256: 5b220668a1092ebdd065ebd3ee535bc01277c0f3645a7c715c04e68582275f0d
+% source-sha256: 050f9fe318723e45493ed5fe3cc6fba5a3e43a44866b459d9151894ca483451d

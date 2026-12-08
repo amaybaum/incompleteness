@@ -47,13 +47,13 @@
       "line": 112,
       "kind": "Lemma",
       "label": "(Boundary-only dependence)",
-      "fingerprint": "783f3b5d9cb538d9",
+      "fingerprint": "430a895836b4a0ab",
       "area": "gr",
-      "assumptions": "see the statement",
+      "assumptions": "H-BD and (FVB): for every (v, b), the map d -> phi(v, b, d) is injective on C_D; see the statement",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": ""
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:C-deep-sector-cardinality-gauge",
@@ -61,13 +61,13 @@
       "line": 136,
       "kind": "Corollary",
       "label": "(deep-sector cardinality is gauge)",
-      "fingerprint": "a1a5ba71749e4527",
+      "fingerprint": "dd1ed6359a7e09e8",
       "area": "gr",
-      "assumptions": "see the statement",
+      "assumptions": "H-BD and (FVB): for every (v, b), the map d -> phi(v, b, d) is injective on C_D, through GR's boundary-only lemma; see the statement",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": ""
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:T-unnamed-b09a495a",
@@ -286,24 +286,11 @@
       "label": "1",
       "fingerprint": "2f0552ed7e727e5a",
       "area": "oi-foundations",
-      "assumptions": "Finite capacity is a clause of the observer definition. The mode-count specialization takes finitely many modes with finitely many settings per mode and internal states determined by those settings. A positive minimum cell volume is a separate physical counting hypothesis.",
-      "checks": [
-        {
-          "kind": "lean",
-          "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
-          "basis": "named",
-          "evidence": "finiteness"
-        },
-        {
-          "kind": "probe",
-          "path": "verification/lean/finiteness_probe.py",
-          "basis": "named",
-          "evidence": "modes_must_be_finite"
-        }
-      ],
-      "kernel": "K3",
-      "delta": "",
-      "note": "Kernel-proved AS A CONDITIONAL, with the physical input carried as a named premise in every signature and argued for nowhere: finitely many boundary modes, finitely many distinguishable settings each, and an observer whose internal state is determined by them give Finite C_V with the explicit bound Nat.card C_V <= prod of the per-mode counts, and d^N in uniform form. Finitely many boundary modes enter as a separate [Finite Mode] input; the file deliberately does not encode finite area as a bare real number, which would smuggle the physics into an axiom with a reassuring name. Both halves of the premise are shown load-bearing rather than assumed to be: modes_must_be_finite exhibits an observer with infinitely many two-setting modes and an infinite configuration space, and cells_need_positive_floor shows a bounded region with no positive floor admits any number of cells. The discreteness-scale clause is card_cells_le, at most V/eps cells."
+      "assumptions": "The finite-capacity clause of the observer definition (posit ledger item (xv)), stipulated, not derived from Axioms 1-2. A physical cell volume or a finite boundary-mode count is a separate cutoff or counting hypothesis (§4.3), not a premise of the lemma.",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "not formalized",
+      "note": "Lemma 1 derives finiteness of the visible configuration space C_V from the finite-capacity clause of the Definition and takes no boundary-mode or cell-volume premise. No kernel theorem states it. OIBridge.Finiteness proves conditional finiteness under additional boundary-mode and cell-count hypotheses; those hypotheses are not Lemma 1's, so the module and its probe are listed under `unattached` and not as evidence for this row."
     },
     {
       "id": "MAIN:L-2",
@@ -2590,13 +2577,13 @@
       "line": 263,
       "kind": "Corollary",
       "label": "(effective finiteness and gauge-class transfer)",
-      "fingerprint": "8bbff67aa65a3b94",
+      "fingerprint": "648be83aacf4d16b",
       "area": "reconstruction",
-      "assumptions": "see the statement",
+      "assumptions": "part (ii) uses H-BD and (FVB): for every (v, b), the map d -> phi(v, b, d) is injective on C_D, through GR's boundary-only lemma; see the statement",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
-      "note": ""
+      "note": "The sufficiency of H-BD and (FVB) for part (b) of GR's boundary-only lemma is kernel-checked in counting form in a research record (verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/: bd_count_of_fvb), not in OIBridge; a countermodel there (bd2_countermodel) shows part (b) can fail without (FVB). The step from that count to the l1 bound of part (b), averaging over the deep values and then over the boundary values, is a paper derivation."
     },
     {
       "id": "GR:T-bohr-frequency-completeness",
@@ -3042,6 +3029,34 @@
       "kernel": "GAP",
       "delta": "Complete written finite record-fibre/partition-refinement proof; not formalized in Lean. Bounded exact controls are not a universal kernel certificate.",
       "note": "A quantity is identified iff constant on its compatible record fibre. Full future classes are resolved by max(1,N-1) readings of the whole carrier, then restricted to A; A need not be invariant. C4 predictive memory does not force residual posterior opacity. Known-model state identification is distinct from unknown-model P24.4 quotient reconstruction and from physical record retention/actions. Exact control source: verification/audits/manuscript/hidden-state-identifiability-20261028/independent_controls.py SHA256 c674bca3a1b3dbba0cddee1bb3fcd5fab79b4e3098ed623194840766990b41a4; original result SHA256 fa5019a86231e515c86aa75ccc41c62eda827c983791a1fee7e90ea2ca4e8190. GAP/checks=[] retained."
+    },
+    {
+      "id": "MAIN:T-finite-grid-exponent-rigidity-conditional",
+      "paper": "papers/Main.md",
+      "line": 232,
+      "kind": "Theorem",
+      "label": "(finite-grid exponent rigidity, conditional)",
+      "fingerprint": "20f458d8f8f858d9",
+      "area": "oi-foundations",
+      "assumptions": "power readout, amplitude linearity, phase-free encoding, grid normalization (N>=4); non-monomial action for the exclusion reading; hypotheses of the theorem, not posits",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "not formalized in the CI-gated bridge library; parts (i)-(ii) and (iv) for column pairs are proved in Lean in the research record verification/programmes/oi-qm/born/born-exp-lean-1059-20261206/, compiled by that record's recipe and not built by CI; the matrix form, the monomial corollary and (iii) are paper steps",
+      "note": ""
+    },
+    {
+      "id": "SM:T-readiness-budget",
+      "paper": "papers/SM.md",
+      "line": 312,
+      "kind": "Theorem",
+      "label": "(readiness budget)",
+      "fingerprint": "9df2e18b3112e6a9",
+      "area": "sm",
+      "assumptions": "finite bijection with coupling graph G, or the item (xiii) update; conditional on ledger items (viii) and (xiii) when read as statements about the substratum",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "not formalized in the CI-gated bridge library; proved in Lean in the research record verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206/ (cone_budget, cone_budget_leap, cone_ready_cost, cone_budget_tight), compiled by that record's recipe and not built by CI",
+      "note": ""
     }
   ],
   "unattached": [
@@ -3219,6 +3234,28 @@
       ],
       "certifies": "pushforward_identity: for a joint law of history, present and hidden state, the next-step law is the pushforward of the hidden posterior through the readout. Main §1.5 and Main §3.4, Remark (what this strengthens) combine it with S_imp_D (OIBridge/Equivalence.lean), which supplies a faithful realization of every finite-horizon law, into a written result: M_t > 0 holds exactly when every faithful realization carries readout-relevant hidden predictive memory at t. Reading a realization's time-t law as that joint law, and the vanishing criterion for conditional mutual information, are proved on paper.",
       "note": "Stated in Main as prose (§1.5) and as a remark after the unavoidable-hidden-predictive-memory theorem (§3.4), not as a bold-headed statement, so the census assigns it no row, and no ledger entry names it. Recorded here so that the result keeps an accountable ledger entry beside its written proof in Main; the Introduction explains it in plain words and cites Main for it."
+    },
+    {
+      "kind": "lean",
+      "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+      "names": [
+        "finite_of_boundary_modes",
+        "card_le_prod_boundary",
+        "card_le_pow",
+        "modes_must_be_finite",
+        "card_cells_le",
+        "cells_need_positive_floor",
+        "finiteness"
+      ],
+      "certifies": "Conditional finiteness under boundary-mode and cell-count hypotheses (Main §4.3): finitely many boundary modes, finitely many distinguishable settings each, and an observer whose internal state is determined by them give Finite C_V with the explicit bound Nat.card C_V <= prod of the per-mode counts, and d^N in uniform form; a positive minimal cell volume gives at most V/eps cells in a bounded region (card_cells_le). Both halves of the premise are shown load-bearing: modes_must_be_finite exhibits infinitely many two-setting modes with an infinite configuration space, and cells_need_positive_floor shows a bounded region with no positive floor admits any number of cells. The file does not encode finite area as a bare real number.",
+      "note": "Not evidence for Main Lemma 1, which derives finiteness of C_V from the finite-capacity clause of the Definition; the boundary-mode and cell-count hypotheses are separate (Main §4.3) and carry no bold-headed statement, so the census assigns them no row."
+    },
+    {
+      "kind": "probe",
+      "path": "verification/lean/finiteness_probe.py",
+      "names": [],
+      "certifies": "The same conditional implications, exactly on small cases: the cardinality bound by exhaustive enumeration (F1), the d^N form (F3) and the V/eps cell bound with attainment (F4); countercontrols for unbounded mode count (F2) and a zero cell floor (F5); and a lint (F6) that the Lean file is gated, carries no sorry or axiom, and states the physical input as hypotheses.",
+      "note": "Companion of OIBridge/Finiteness.lean; not evidence for Main Lemma 1."
     }
   ],
   "backlog_policy": "LEAN-FIRST. Every established canonical mathematical result is a kernel-formalization target by default. GAP IS A BACKLOG STATE AND NOT AN ACCEPTABLE TERMINAL VERIFICATION STATE. An exception requires a RECORDED REASON -- empirical input, an external literature premise, a physical assumption, or a formal library result that does not yet exist -- and even then Lean should prove the implication FROM that premise wherever possible: A_1 and ... and A_n implies the framework conclusion, which is exactly where the framework's own deduction ends and an external assumption begins. Formalization order: central OI/equivalence chain, foundational OI lemmas, existing ROADMAP gaps, reconstruction/representation, comb/locality, GR/SM deductions, then secondary corollaries and controls. WITHIN each tier take the easy K3 conversions first so coverage rises quickly, but NEVER let that displace a central theorem merely because it is harder. And the probes are preserved after Lean catches up: the standard is Lean theorem PLUS independent executable probe PLUS countercontrols, never Lean instead of probes.",
