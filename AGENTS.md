@@ -1529,6 +1529,30 @@ has ranked highest under §A.45; a provisional tier is not such a ranking.
    §A.50, §A.51). Existing frozen plans remain unchanged (§A.39). Verification remains
    proportionate under §A.41.
 
+6. **Integrated AoP–Lean research method.** Seek the minimal physically sufficient foundations
+   of observed physics. Use the reverse-physics approach of Assumptions of Physics (AoP) to work
+   back from a specified empirical or operational target to candidate physical conditions.
+   Use Lean as in item 5 to discover theorems, expose missing hypotheses and test which weaker
+   hypotheses suffice. Construct countermodels to test claimed implications and necessity
+   within the stated scope. Justify candidate conditions independently on physical grounds
+   (§A.29) and test whether the native dynamics and observer interface can realize the
+   conditions and operations the reconstruction needs.
+
+   Record the scoped outcome for each missing condition.
+
+   - **Derived.** It follows from the existing OI foundations.
+   - **Additional premise.** The chosen reconstruction needs it as an extra hypothesis, with
+     independent physical justification under §A.29.
+   - **Unresolved.** Its origin remains uncertain on the available evidence.
+   - **Incompatible.** Satisfying it requires revising the existing OI foundations.
+
+   A demonstrated incompatibility has the same scientific value as a derivation. Keep
+   mathematical implications, physical justification and empirical support distinct (item 5).
+   Reuse existing AoP investigations, Lean results, negative findings and premise ledgers within
+   their established scope. Apply the method to authorized work in all OI research directions
+   with proportionate verification (§A.41) and under the standing authorization and frozen-plan
+   rules (§A.39, §A.45 rule 3, §A.50, §A.51).
+
 Adopted 2026-11-15 by owner decision (owner `amaybaum`, 2026-11-15). Item 5 added 2026-12-06 by
 owner decision (`amaybaum`, coordinating session), for all OI research directions.
 
