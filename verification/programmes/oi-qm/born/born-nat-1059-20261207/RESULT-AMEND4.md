@@ -85,13 +85,14 @@ The killed AMEND-3 candidate `R1b 103 C3 q=2 X k=2` reads `resource-limited (gua
 | Stage 4 | 11,000 s of 11,000 s: R1 8,817, R4/E 2,181, worker start 2 |
 | Stage 5 | 4,181 s of 18,618 s: R1 3,832, R3 2, R4/X 128, R4/E 218, worker start 2 |
 | Summary, replay | 3.4 s, 322.8 s |
+| Scheduler (parent) | 10 s |
 | Run total | 24,707 s of 39,600 s |
 
 Stage 5 received no carry from stage 4, which ended at its cap (§D6).
 
 ## 3. Is $p=2$ distinguished from the other tested exponents?
 
-On the evaluated instances, no. No instance shows $p=2$ distinguished, and the record does not show it compatible on any instance.
+Not shown on any evaluated instance. On 6, $p=2$ is excluded together with every other tested exponent; on 546, $p=2$ is undecided while $(\mathbb R,3)$ and $(\mathbb R,4)$ are excluded; on 14 there is no exponent reading. The record shows $p=2$ compatible on no instance.
 
 **The exponent readings** (the five tested pairs $(\mathbb F,p)$ are $(\mathbb R,2)$, $(\mathbb R,3)$, $(\mathbb R,4)$, $(\mathbb C,2)$, $(\mathbb C,4)$; 552 instances with a completed test):
 
@@ -112,7 +113,7 @@ No pair reads `yes` on any instance, so K-generic did not run on any instance.
 
 **Physical derivation:** no output of this unit bears on it (§D8).
 
-$(\mathbb R,3)$ and $(\mathbb R,4)$ are excluded on all 552 completed tests, and $(\mathbb C,4)$ on 28. These exclusions are by the frozen rules L-ind, L-d3 and L-eff; the stage-5 record stores the verdict per pair, not which rule applied. Exclusion of the alternatives with $p=2$ undecided is not a selection of $p=2$: selection requires a certified $p=2$ representation and a K-generic reading `non-generic`, and neither exists on any instance.
+$(\mathbb R,3)$ and $(\mathbb R,4)$ are excluded on all 552 completed tests, and $(\mathbb C,4)$ on 28. On the 534 stage-5 certificates (`certs.jsonl.gz`, which names the rule for each pair): $(\mathbb R,3)$ is excluded by L-ind, on 28 instances by the dimension count at $\dim Q=3$ and on 506 by an exhibited set of 4 rays of rank 3; $(\mathbb R,4)$ by L-d3 on the 28 with $\dim Q=3$ and by L-ind on 506 (20 by the dimension count at $\dim Q=4$, 486 by an exhibited set of 5 rays of rank 4); $(\mathbb C,4)$ by L-d3 on the 28 with $\dim Q=3$. The other 18 are AMEND-2 readings, certified there. L-eff excludes only $p=2$, on 6 instances. These exclusions concern PLAN §6's representation class at the named $(\mathbb F,p)$ (for $p=3$, with AMEND-1 A3's convention), and use only the extreme rays: they show that no linear isomorphism of $Q$ carries the extreme rays to $p$-th power images, whatever $B$ and the effects. They do not concern the dynamics or the measurements. The corresponding test cannot fire at $p=2$, or at $(\mathbb C,4)$ when $\dim Q\ge4$, since three extreme rays of a pointed cone are always linearly independent. The contrast between excluded $p\in\{3,4\}$ and undecided $p=2$ therefore reflects how far the rules reach, not evidence for $p=2$. Exclusion of the alternatives with $p=2$ undecided is not a selection of $p=2$: selection requires a certified $p=2$ representation and a K-generic reading `non-generic`, and neither exists on any instance.
 
 ## 4. Nonclassicality among the candidates, and what distinguishes the nonclassical ones
 
@@ -126,14 +127,14 @@ $(\mathbb R,3)$ and $(\mathbb R,4)$ are excluded on all 552 completed tests, and
 | R4/E | 119 | 14 | 105 | 37 |
 | Total | 280 | 14 | 266 | 286 |
 
-All 14 `nonclassical` readings are from AMEND-3; this run's 104 new LP readings are all `simplex-embeddable`. The 14 comprise 6 distinct (rays, effects) fragments (AMEND-3 §3). Proportions are descriptive over the decided instances only. The undecided instances are concentrated at larger sizes: R1 with $\dim Q$ from 9 to 20, R4 with $\dim Q$ from 10 to 28. Every decided instance with $\dim Q\ge5$ is simplex-embeddable, and this says nothing about the undecided ones.
+All 14 `nonclassical` readings are from AMEND-3; this run's 104 new LP readings are all `simplex-embeddable`. The 14 comprise 6 distinct (rays, effects) fragments (`RESULT-AMEND3.md` §3). Proportions are descriptive over the decided instances only. The undecided instances are concentrated at larger sizes: R1 with $\dim Q$ from 9 to 20, R4 with $\dim Q$ from 10 to 28. Every decided instance with $\dim Q\ge5$ is simplex-embeddable, and this says nothing about the undecided ones.
 
 **Features shared by all 14 `nonclassical` instances.**
 - Family R4 (elementary rules), graph $C_4$, carrier $E$ (the eventual image).
 - ECA rules 2, 24, 34, 56, 74, 130 and 152, each at exactly two preparation sets.
 - Preparation: the site coordinates of two adjacent sites containing site 0, $(3,0)$ or $(0,1)$ (mirror images about site 0), with record function `sum`.
 - $\dim Q=4$, 8 extreme rays, $\dim M=4$, 2 preparation signatures.
-- Record classes (signed, pt, prep) = (F, F, F); $A$ invertible on $Q$; direct; G1 condition false. Every decided `mixing` instance shares these four.
+- Record classes (signed, pt, prep) = (F, F, F); $A$ invertible on $Q$; direct; G1 condition false. Every decided `mixing` instance shares the record classes, invertibility and G1 false; the sum is direct on all decided R3 and R4 instances and on 10 of the 144 decided R1 instances.
 
 **What separates them from the simplex-embeddable instances, on the decided instances.**
 - No nonclassical reading occurs in R1, R3 or R4/X, on carrier $X$, or on $C_5$ (R4/E on $C_5$: 50 decided, all simplex-embeddable).
@@ -141,7 +142,7 @@ All 14 `nonclassical` readings are from AMEND-3; this run's 104 new LP readings 
 - Size narrows it further: of those 34, the 16 with $\dim Q=4$ and 8 rays are the 14 nonclassical instances and rule 172 at its two preparation sets of that kind, which are simplex-embeddable.
 - Rules 2, 24, 74, 130 and 152 are simplex-embeddable at their three-site `eq` preparation sets ($\dim Q=3$, 4 rays). Rules 34 and 56 have no other `mixing` instance on $C_4$, carrier $E$.
 
-So, on the decided instances, no conjunction of the recorded features (family, graph, carrier, preparation set, record function, $\dim Q$, number of rays, record classes, invertibility) separates the nonclassical instances from the simplex-embeddable ones: rule 172 shares all of them and is simplex-embeddable. Nonclassicality depends jointly on the rule and on the preparation set, and the property of the rule that decides it is not among the recorded features. The 14 R4/E instances on $C_5$ with the analogous two-adjacent-site `sum` preparation are LP-undecided at the CPU limit, and no reading is assigned to them. Identifying a separating mathematical condition would not by itself explain its physical origin, and none is identified here.
+So, on the decided instances, no conjunction of the recorded features other than the rule's identity (family, graph, carrier, preparation set, record function, $\dim Q$, number of rays, record classes, invertibility, directness) separates the nonclassical instances from the simplex-embeddable ones: rule 172 shares all of them, and also the number of effects and the generator counts of both dual cones, and is simplex-embeddable. On these instances neither the rule nor the preparation set alone determines the reading: rule 172 is simplex-embeddable at the same preparations, and rules 2, 24, 74, 130 and 152 are simplex-embeddable at their three-site `eq` preparations. The separating property is one of the fragment's geometry and is not among the recorded features. The 14 R4/E instances on $C_5$ with the analogous two-adjacent-site `sum` preparation are LP-undecided at the CPU limit, and no reading is assigned to them. Identifying a separating mathematical condition would not by itself explain its physical origin, and none is identified here.
 
 ## 5. Classicality against the exponent stage
 
@@ -169,21 +170,22 @@ The negative is a negative of decidability on 546 instances, and of exclusion on
 - What is missing first is mathematical: a decided $p=2$ reading on the 546 instances outside the A2.3 domain, by a decision procedure or certificate for $\dim Q\ge4$ or for $\dim Q=3$ with 4 rays, which the frozen plan does not contain.
 - If such a reading were `yes`, selection within the grid would further need exclusion of $(\mathbb C,4)$ where it is undecided and a K-generic reading `non-generic`.
 - A Born-type reading would bear on H0 or W6 only conditionally on Main §3.1's open conditions (PLAN §6 Reach). Those are the physical conditions any positive reading would still depend on. This run reaches none of them, and it identifies no physical condition whose absence explains the negative.
-- For the 6 instances where $p=2$ is excluded, the exclusion is a property of that fragment's rays and effects under the frozen rules ($\dim Q=3$, 4 rays). It is a finding about OI's effective rule for that fragment (PLAN §6 Reach) and closes the Born route only for those 6.
+- For the 6 instances where $p=2$ is excluded, the exclusion is a property of that fragment's rays and effects under the frozen rules ($\dim Q=3$, 4 rays). In PLAN §6 Reach's sense it is a finding about the effective rule of those R4 fragments (a rule family that departs from posits (xi) and (xiii), PLAN §3), and it closes $p=2$ representability, within PLAN §6's class, for those 6 fragments only. The exclusion holds for every fragment with $\dim Q=3$, at least 4 rays, and an effect vanishing on two rays and not on all.
 
 ## 7. Established, negative and undecided
 
 None of these is established in the §A.46 sense; this classifies the readings by their certificate status.
 
 - **Certified readings.**
-  - Stage 4: 266 `simplex-embeddable` (LP decomposition accepted by the checker; "LP feasible implies a simplex embedding" kernel-checked as `simplexEmb_of_lp`) and 14 `nonclassical` (Farkas vector accepted; the converse direction rests on the cited Minkowski–Weyl step, AMEND-3 §2).
-  - Stage 5: 534 exponent certificates accepted on replay. They certify the exclusions in the §3 table.
-- **Negative readings, on the stated instances only.** $p=2$ excluded over $\mathbb R$ and $\mathbb C$ on 6 instances (`non-Born rule`). $(\mathbb R,3)$ and $(\mathbb R,4)$ excluded on 552. $(\mathbb C,4)$ excluded on 28. No `Born-type candidate` on any instance with a completed test; this is the absence of a positive reading, not an exclusion, on the 546 undecided ones.
+  - Stage 4: 266 `simplex-embeddable` (LP decomposition accepted by the checker; "LP feasible implies a simplex embedding" kernel-checked as `simplexEmb_of_lp`) and 14 `nonclassical` (Farkas vector for the generator LP accepted, with both generator lists independently re-enumerated; the step "a simplex embedding implies the generator LP is feasible" expands each factor in the generators of its pointed cone, by the cited Minkowski–Weyl theorem, and is paper-level, `RESULT-AMEND3.md` §2, AMEND-4 §D2 item 3).
+  - Stage 5: 534 exponent certificates accepted on replay, and 18 preserved AMEND-2 readings. The certificates verify, exactly, the hypotheses of the exclusion rules: an exhibited linearly dependent set of rays, $\dim Q=3$ with at least 4 rays, or an effect vanishing on two rays. The step from those hypotheses to non-representability is the paper-level lemmas L-ind, L-d3 and L-eff (`RESULT.md` §3), which are not kernel-checked except for L-eff's core, `psd_eq_zero_of_span`.
+- **Negative readings, on the stated instances only.** $p=2$ excluded over $\mathbb R$ and $\mathbb C$ on 6 instances (`non-Born rule`). $(\mathbb R,3)$ and $(\mathbb R,4)$ excluded on 552, by the ray configuration alone (§3). $(\mathbb C,4)$ excluded on 28. No `Born-type candidate` on any instance with a completed test; this is the absence of a positive reading, not an exclusion, on the 546 undecided ones.
 - **Undecided, kept as undecided.**
   - Stage 4: 282 (250 CPU limit, 32 resource-limited) and 4 stopped.
   - Stage 5: 546 by the routine's scope and 14 at the CPU limit.
   - Stage 1: 20 R2 instances.
   - None of these is assigned a reading or extrapolated to.
+- **Not re-checked by the independent review of this record.** The 18 preserved AMEND-2 exponent readings rest on AMEND-2's certificates alone. Closure of the effect lists under $A$, and the permutation of the rays by $A$, were re-checked on the fragments with $\dim Q\le4$ only, not on those with $\dim Q\ge5$.
 
 ## 8. Verdict (generated over green controls; coverage-qualified)
 
@@ -207,6 +209,7 @@ The 306 are the 20 stage-1 undecided, the 282 stage-4 undecided and the 4 stoppe
 | Reference | Used for | Classification |
 |-|-|-|
 | BORN-NAT record on this branch (`PLAN.md`, AMEND-1 to AMEND-4, `RESULT*.md`, `amend2/`, `amend3/`, `comp/`, `lean/`) at `17ef6668` and this record's commit | preserved readings, frozen order, code, controls, merged state | support off `main`: in this record's history, lands with it |
+| L-ind, L-d3, L-eff (`RESULT.md` §3; first-run text at `43452c9b`) | every stage-5 exclusion | paper-level links in this record's history; lands with it |
 | Minkowski–Weyl theorem | the 14 `nonclassical` readings (§7) | external mathematics, cited; paper-level |
 | SciPy 1.18.1, numpy 2.5.3 | floating-point proposals only, never a reading | external software |
 | Python `resource`, Linux `/proc` and cgroup files | caps, death accounting, host figures | external software and operating-system interfaces |
