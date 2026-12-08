@@ -1,0 +1,70 @@
+== C-EX: chamber identity on axial triples [-6,6]^3 (exact), all members ==
+PASS C-EX F25: chamber identity, |r| <= 2/5  chamber triples 897 (with ties 325), max |r| = 2/5
+PASS K2 F25: extremum deviation = -+(w2-w1)*min + residual (max/min)  extremum triples 1300
+PASS K2 F25: |dev| <= C_F + 2*min on all triples
+PASS C-EX RZ: chamber identity, |r| <= 1/3  chamber triples 897 (with ties 325), max |r| = 1/3
+PASS K2 RZ: extremum deviation = -+(w2-w1)*min + residual (max/min)  extremum triples 1300
+PASS K2 RZ: |dev| <= C_F + 2*min on all triples
+PASS C-EX TOS1: chamber identity, |r| <= 0  chamber triples 897 (with ties 325), max |r| = 0
+PASS K2 TOS1: extremum deviation = -+(w2-w1)*min + residual (max/min)  extremum triples 1300
+PASS K2 TOS1: |dev| <= C_F + 2*min on all triples
+PASS C-EX TOS2: chamber identity, |r| <= 0  chamber triples 897 (with ties 325), max |r| = 0
+PASS K2 TOS2: extremum deviation = -+(w2-w1)*min + residual (max/min)  extremum triples 1300
+PASS K2 TOS2: |dev| <= C_F + 2*min on all triples
+PASS C-EX TOS3: chamber identity, |r| <= 0  chamber triples 897 (with ties 325), max |r| = 0
+PASS K2 TOS3: extremum deviation = -+(w2-w1)*min + residual (max/min)  extremum triples 1300
+PASS K2 TOS3: |dev| <= C_F + 2*min on all triples
+PASS C-EX G13: chamber identity, |r| <= 1/3  chamber triples 897 (with ties 325), max |r| = 1/3
+PASS K2 G13: extremum deviation = -+(w2-w1)*min + residual (max/min)  extremum triples 1300
+PASS K2 G13: |dev| <= C_F + 2*min on all triples
+== CC-G13: G13 in class T, exhaustive on [-3,3]^6 ==
+PASS G13 (i) covariance
+PASS G13 (ii) monotone
+PASS G13 (iii) odd
+PASS G13 (iv) O_h symmetric  depends on the sorted multiset only
+PASS G13 nonzero deviation at an axial extremum  dev = -1/3
+PASS G13 differs from RZ off the axis  x = [-3, -3, -3, -3, -2, 0]: G13 -4, RZ -5
+== K3: one-dimensional kappa-propagator (exact, integer-scaled) ==
+PASS K3 small kappa=0: U_m >= 0, m <= 60
+PASS K3 small kappa=0: ||U_m||_1 = m, m <= 60
+PASS K3 small kappa=0: supp U_m in |j| <= m-1
+PASS grad small kappa=0: ||grad U_m||_1 <= 2m
+PASS K3 small kappa=1/5: U_m >= 0, m <= 60
+PASS K3 small kappa=1/5: ||U_m||_1 = m, m <= 60
+PASS K3 small kappa=1/5: supp U_m in |j| <= m-1
+PASS grad small kappa=1/5: ||grad U_m||_1 <= sqrt(2m/(k(1-k)))  max ratio 0.6400
+PASS gradV small kappa=1/5: ||grad V_m||_1 <= 2 sqrt(m/(1-k))
+PASS K3 small kappa=1/2: U_m >= 0, m <= 60
+PASS K3 small kappa=1/2: ||U_m||_1 = m, m <= 60
+PASS K3 small kappa=1/2: supp U_m in |j| <= m-1
+PASS grad small kappa=1/2: ||grad U_m||_1 <= sqrt(2m/(k(1-k)))  max ratio 0.7071
+PASS gradV small kappa=1/2: ||grad V_m||_1 <= 2 sqrt(m/(1-k))
+PASS K3 small kappa=4/5: U_m >= 0, m <= 60
+PASS K3 small kappa=4/5: ||U_m||_1 = m, m <= 60
+PASS K3 small kappa=4/5: supp U_m in |j| <= m-1
+PASS grad small kappa=4/5: ||grad U_m||_1 <= sqrt(2m/(k(1-k)))  max ratio 0.5657
+PASS gradV small kappa=4/5: ||grad V_m||_1 <= 2 sqrt(m/(1-k))
+PASS K3 small kappa=1: U_m >= 0, m <= 60
+PASS K3 small kappa=1: ||U_m||_1 = m, m <= 60
+PASS K3 small kappa=1: supp U_m in |j| <= m-1
+PASS grad small kappa=1: ||grad U_m||_1 <= 2m
+PASS K3 horizon kappa=3/5: U_m >= 0, m <= 1130
+PASS K3 horizon kappa=3/5: ||U_m||_1 = m, m <= 1130
+PASS K3 horizon kappa=3/5: supp U_m in |j| <= m-1
+PASS grad horizon kappa=3/5: ||grad U_m||_1 <= sqrt(2m/(k(1-k)))  max ratio 0.6928
+PASS gradV horizon kappa=3/5: ||grad V_m||_1 <= 2 sqrt(m/(1-k))
+INFO ratio ||grad U_m||_1 / sqrt(2m/(k(1-k))), kappa=3/5 (exact): max over 1 <= m <= 1130 [0.692820, 0.692821] at m=1; over 100 <= m <= 1130: min [0.414822, 0.414823] at m=119, max [0.462068, 0.462069] at m=125
+PASS K3 horizon kappa=1/3: U_m >= 0, m <= 1130
+PASS K3 horizon kappa=1/3: ||U_m||_1 = m, m <= 1130
+PASS K3 horizon kappa=1/3: supp U_m in |j| <= m-1
+PASS grad horizon kappa=1/3: ||grad U_m||_1 <= sqrt(2m/(k(1-k)))  max ratio 0.6667
+PASS gradV horizon kappa=1/3: ||grad V_m||_1 <= 2 sqrt(m/(1-k))
+INFO ratio ||grad U_m||_1 / sqrt(2m/(k(1-k))), kappa=1/3 (exact): max over 1 <= m <= 1130 [0.666666, 0.666667] at m=1; over 100 <= m <= 1130: min [0.407033, 0.407034] at m=123, max [0.458525, 0.458526] at m=111
+== KA-TOS1: exact window values at N = 256 ==
+PASS KA-TOS1 N=256 A=10597: window sites chamber for t <= t*=10
+PASS KA-TOS1 N=256 A=10597: TOS1 = exact d'Alembert on the cone
+PASS KA-TOS1 N=256 A=10597: step-4 decomposition at t*, zero residual  max |rho-part| 1.459 <= 9.5
+PASS KA-TOS1 N=256 A=67637: window sites chamber for t <= t*=10
+PASS KA-TOS1 N=256 A=67637: TOS1 = exact d'Alembert on the cone
+PASS KA-TOS1 N=256 A=67637: step-4 decomposition at t*, zero residual  max |rho-part| 2.181 <= 9.5
+ALL CONTROLS GREEN
