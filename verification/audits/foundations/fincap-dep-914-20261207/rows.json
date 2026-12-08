@@ -1,0 +1,3913 @@
+{
+ "base": "3bc7a92607d793196d4be94d2a38f09d34bff0d4",
+ "rows": [
+  {
+   "id": "R-I1a",
+   "object": "Stochastic-inverse lemma",
+   "locator": "Main §2.3 l.135",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "FCR"
+   ],
+   "kernel": [
+    "FinCap3.w_perm",
+    "OIBridge.EquivalenceChain.isPermMatrix_of_stochastic_inverse"
+   ],
+   "paper": "w_perm: on any carrier, stochastic A with stochastic right inverse and FCR for A is a permutation; the left-inverse case is w_perm applied to the inverse, with FCR for the inverse",
+   "models_failing_xv": [
+    "FinCap3.w_id_fcr"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open (FCR is not necessary: FinCap3.w_zshift; the one-sided statement fails on the shift, FinCap2.n1c, which fails FCR)",
+   "layer": "kernel",
+   "scope": "right inverse with FCR of the matrix; left inverse with FCR of the inverse",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I1"
+   ],
+   "a1": [],
+   "pred": [
+    {
+     "unit": "FinCap3",
+     "verdict": "W",
+     "cond": "FCR"
+    },
+    {
+     "unit": "FinCap2",
+     "verdict": "N1c one-sided needs finiteness without FCR",
+     "cond": ""
+    }
+   ]
+  },
+  {
+   "id": "R-I1b",
+   "object": "Application of the stochastic-inverse step in the recurrence proof",
+   "locator": "Main §2.3 l.141-143",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite order of a permutation of a finite representative; finiteness from the finite representative",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I1",
+    "I3"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I2a",
+   "object": "Readback lemma (accessible conditional memory)",
+   "locator": "Main §2.3 l.175",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "FSS",
+    "WF"
+   ],
+   "kernel": [
+    "FinCap3.n2",
+    "FinCap3.pin_pt"
+   ],
+   "paper": "FSS: n2 (finite sample space, values in arbitrary types). WF: a finitely supported law is the pushforward of a law on its finite support, which leaves every marginal and conditional unchanged; n2 then applies (paper, exact)",
+   "models_failing_xv": [
+    "paper: a law on histories in N realized on a finite sample space"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open; FSS and WF have no witnessed order, recorded as a disjunction",
+   "layer": "kernel (FSS); paper (WF)",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I2"
+   ],
+   "a1": [
+    "09"
+   ],
+   "pred": [
+    {
+     "unit": "FinCap3",
+     "verdict": "W",
+     "cond": "FSS"
+    }
+   ]
+  },
+  {
+   "id": "R-I3a",
+   "object": "P-indivisibility theorem and its application",
+   "locator": "Main §2.3 l.113-131",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite total set of a finite representative (§1.2 Remark); C_V is finite as a factor of it",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I3",
+    "I15"
+   ],
+   "a1": [
+    "07"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I3b",
+   "object": "History readback plus finite recurrence implies indivisibility",
+   "locator": "Main §2.3 l.139-143",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite representative",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I3"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I3c",
+   "object": "Overlap and return",
+   "locator": "Main §2.3 l.145-147",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [
+    "OIBridge.RecurrenceHorizon.pIndivisible_of_identity_return_of_overlap",
+    "OIBridge.RecurrenceHorizon.pIndivisible_of_rooted_identity_return_of_overlap",
+    "OIBridge.RecurrenceHorizon.c4r_of_rooted_identity_return_of_overlap"
+   ],
+   "paper": "the proof uses only that right multiplication by a stochastic matrix does not increase the total-variation distance of two rows, which holds on any carrier (paper; the kernel statement is on a Fintype carrier)",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I15"
+   ],
+   "a1": [
+    "08"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I15a",
+   "object": "Near-return corollary",
+   "locator": "Main §2.3 l.133",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "FCR"
+   ],
+   "kernel": [],
+   "paper": "if the rows of Gamma_s have pairwise disjoint supports and Gamma_s has FCR, Gamma_s maps each finite closure into itself with disjoint nonempty row supports, so it permutes each closure and is a permutation matrix; the rest of the proof is unchanged",
+   "models_failing_xv": [
+    "FinCap3.w_id_fcr"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open",
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I15"
+   ],
+   "a1": [
+    "10"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I15b",
+   "object": "Application of the near-return corollary to the observer",
+   "locator": "Main §2.3 l.131",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "FCR"
+   ],
+   "kernel": [],
+   "paper": "as R-I15a",
+   "models_failing_xv": [
+    "FinCap3.w_id_fcr"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open",
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": "R-I15a",
+   "seed": [
+    "I15"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I16",
+   "object": "Genericity count P_perm(n_V, n_H)",
+   "locator": "Main §2.3 l.151-155",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "a count over bijections of a finite representative",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I16"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I10a",
+   "object": "Physical-memory theorem",
+   "locator": "Main §3.4 l.491",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "WF"
+   ],
+   "kernel": [],
+   "paper": "Main's route (l.495, Fannes–Audenaert against the reference K̄) needs a finite carrier for K̄. Route used here: Fannes–Audenaert between P(·|x_≤k) and P(·|x_k), both supported in supp P(X_{k+1} | X_k = x_k), of size s, at total variation ≤ 2ε. This gives 2ε log(s−1) + h(2ε) ≤ 2[ε log(s−1) + h(ε)] for 2ε ≤ 1 − 1/s, since h is concave with h(0) = 0. For ε ≥ (s−1)/(2s), the right-hand side is at least log s ≥ M_k. s is the largest support size of P(X_{k+1} | X_k = x_k) over positive-probability x_k, and the n_V form follows when C_V is finite (s ≤ n_V).",
+   "models_failing_xv": [
+    "paper: a process on N whose law at horizon K is finitely supported"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open",
+   "layer": "paper",
+   "scope": "conclusion with s in place of n_V",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I10",
+    "I17"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I10b",
+   "object": "Application of the physical-memory bound epsilon_min(M_k, n_V) to the observer",
+   "locator": "Main §1.3 l.76; §3.4 l.499; §4.5 l.754",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "WF"
+   ],
+   "kernel": [],
+   "paper": "as R-I10a",
+   "models_failing_xv": [
+    "paper, as R-I10a"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open",
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": "R-I10a",
+   "seed": [
+    "I10",
+    "I17"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-C2Q",
+   "object": "C2 necessity, quantitative mixing form",
+   "locator": "Main §3.4 l.477-481",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "a one-step total-variation estimate on a measurable hidden space; no observer-side finiteness enters",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I8",
+   "object": "Capacity floor; C3 necessity; unavoidable hidden predictive memory",
+   "locator": "Main §1.3 l.78; §3.4 l.628-640",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [
+    "FinCap2.n3_H",
+    "OIBridge.HiddenMemory.capacity_floor",
+    "OIBridge.HiddenMemory.distinguishability_floor",
+    "OIBridge.HiddenMemory.pushforward_identity",
+    "OIBridge.C3.c3_necessity",
+    "OIBridge.C3.c3_necessity_via_hidden"
+   ],
+   "paper": "the bound is log2|C_H|; finite H suffices (n3_H)",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "kernel",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I8"
+   ],
+   "a1": [],
+   "pred": [
+    {
+     "unit": "FinCap2",
+     "verdict": "N",
+     "cond": "finite H"
+    }
+   ]
+  },
+  {
+   "id": "R-I5f",
+   "object": "S => D and S => Q_fb, finite-horizon equivalence (forward)",
+   "locator": "Main §3.4 l.570-576",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "WF"
+   ],
+   "kernel": [
+    "FinCap3.r1",
+    "OIBridge.Equivalence.S_imp_D",
+    "OIBridge.Equivalence.finite_horizon_equivalence"
+   ],
+   "paper": "r1: the kernel equivalence on the finite support window, extended by the identity",
+   "models_failing_xv": [
+    "paper: a point mass on ℕ (WF, fails XV); realizable by r1"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open; FC3e is not sufficient (FinCap3.r1n_k0)",
+   "layer": "kernel",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I5"
+   ],
+   "a1": [
+    "02"
+   ],
+   "pred": [
+    {
+     "unit": "FinCap3",
+     "verdict": "W",
+     "cond": "WF"
+    }
+   ]
+  },
+  {
+   "id": "R-I5r",
+   "object": "D => S and Q_fb => S (converse)",
+   "locator": "Main §3.4 l.570-576",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [
+    "FinCap3.r1",
+    "OIBridge.Equivalence.D_imp_Qfb",
+    "OIBridge.Equivalence.Qfb_imp_S"
+   ],
+   "paper": "Main's (D) is the class of visible marginals of finite reversible systems (l.573). On any V, GRev (inside r1) requires finite H and a finitely supported initial law on V × H, and grev_wf gives a finitely supported law. The finiteness is that of the realization, not of (xv). Finite H alone does not suffice: a geometric initial law on ℕ gives a law that is not WF.",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "kernel",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I5"
+   ],
+   "a1": [
+    "02"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I5pa",
+   "object": "Finite-horizon process dilation",
+   "locator": "Main §3.4 l.540-544",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "WF"
+   ],
+   "kernel": [
+    "FinCap4.d1",
+    "OIBridge.Equivalence.S_imp_D",
+    "OIBridge.Equivalence.exists_perm_extending"
+   ],
+   "paper": "d1 at a one-letter action alphabet",
+   "models_failing_xv": [
+    "paper: a point mass on ℕ (WF, fails XV); realizable by r1"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open",
+   "layer": "kernel",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I5"
+   ],
+   "a1": [
+    "02"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I5pb",
+   "object": "Uniform-prior form of the dilation exactly for rational entries",
+   "locator": "Main §3.4 l.544",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [
+    "FinCap4.d5"
+   ],
+   "paper": "subset sums of a finite table; no observer-side finiteness",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "kernel",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I5"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I9",
+   "object": "Intervention dilation",
+   "locator": "Main §3.4 l.506",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "WF-comb"
+   ],
+   "kernel": [
+    "FinCap4.d1",
+    "FinCap4.d_iff"
+   ],
+   "paper": "d1; WF-comb is equivalent to FHs within FS (d_iff); beyond FS open (d4_nec, d4_ins, d5)",
+   "models_failing_xv": [
+    "paper: a comb with point-mass kernels on ℕ (WF-comb, fails XV); realizable by d1"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open beyond FS",
+   "layer": "kernel",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I9"
+   ],
+   "a1": [],
+   "pred": [
+    {
+     "unit": "FinCap4",
+     "verdict": "W",
+     "cond": "WF-comb"
+    }
+   ]
+  },
+  {
+   "id": "R-I20",
+   "object": "No horizon-independent intervened representation (comb-dimension threshold)",
+   "locator": "Main §3.4 l.516-518",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "the count holds for any two-point window of visible values and actions; no observer-side finiteness beyond the window",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "the proposition; its quantitative forms at l.518 and l.580, d ~ (n_V|A|)^{K/4}, are stated in n_V and need finite n_V as stated, as R-I10a does",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I20"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I6a",
+   "object": "Characterization theorem (ii) => (iii)",
+   "locator": "Main §3.4 l.560-566",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "WF"
+   ],
+   "kernel": [
+    "FinCap3.r1"
+   ],
+   "paper": "r1 with the process dilation on the support window",
+   "models_failing_xv": [
+    "paper: a point mass on ℕ (WF, fails XV); realizable by r1"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open",
+   "layer": "kernel (WF ↔ realization, r1); paper (C1, C3, C4 of the extension by the identity)",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I6"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I6b",
+   "object": "Characterization theorem (iii) => (ii)",
+   "locator": "Main §3.4 l.560-566",
+   "direction": null,
+   "cls": "W",
+   "conditions": [
+    "FSS",
+    "WF"
+   ],
+   "kernel": [
+    "FinCap3.n2"
+   ],
+   "paper": "as R-I2a",
+   "models_failing_xv": [
+    "paper, as R-I2a"
+   ],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": "W, sharpness open",
+   "layer": "kernel (FSS); paper (WF)",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I6"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I6c",
+   "object": "Characterization (i) under (T): finite-dimensional quantum representation",
+   "locator": "Main §3.4 l.548, l.560",
+   "direction": null,
+   "cls": "X_l",
+   "conditions": [],
+   "kernel": [],
+   "paper": "the dimension bound n^3 is finite only for finite n",
+   "models_failing_xv": [],
+   "countermodels": [
+    [
+     "FC1",
+     "FC3e",
+     "WF",
+     "WF-comb",
+     "FS",
+     "FHs",
+     "FCR",
+     "FSS"
+    ],
+    "paper: the identity rooted family on N satisfies FC1, FC3e, WF, WF-comb, FS, FHs, FSS and FCR (FinCap3.w_id_fcr); a representation Tr[P_j U rho_i U*] = delta_ij needs infinitely many pairwise orthogonal nonzero projections, impossible in finite dimension"
+   ],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": "holds",
+   "inherited_from": null,
+   "seed": [
+    "I6"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-FD",
+   "object": "Barandes route applied to the observer: finite-dimensional representation of the per-horizon transition family over all of C_V",
+   "locator": "Main §3.1 l.212, 218, 226; §3.4 l.552",
+   "direction": null,
+   "cls": "X_g",
+   "conditions": [
+    "XV"
+   ],
+   "kernel": [
+    "FinCapMin.l1_rooted",
+    "FinCap3.w_id_fcr"
+   ],
+   "paper": "sufficiency imported [11, 12] (dimension <= n^3); Main l.218: \"The proof requires a finite-dimensional configuration space (Lemma 1)\"; FC2 and FC3 collapse to XV on the rooted class (FinCapMin.l1_rooted); an infinite-dimensional representation exists without XV (Calvo [13], imported, not checked here), so what is lost is finite dimension",
+   "models_failing_xv": [],
+   "countermodels": [
+    [
+     "FC1",
+     "FC3e",
+     "WF",
+     "WF-comb",
+     "FS",
+     "FHs",
+     "FCR",
+     "FSS"
+    ],
+    "paper: the identity rooted family on N satisfies FC1, FC3e, WF, WF-comb, FS, FHs, FSS and FCR (FinCap3.w_id_fcr); a representation Tr[P_j U rho_i U*] = delta_ij needs infinitely many pairwise orthogonal nonzero projections, impossible in finite dimension"
+   ],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper; imported sufficiency",
+   "scope": "",
+   "root_restricted": "holds (finitely many roots give a finite matrix family; FinCapMin.l0 window)",
+   "inherited_from": null,
+   "seed": [
+    "I4",
+    "I19"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I7a",
+   "object": "Rooted all-time classification, realizable => periodic",
+   "locator": "Main §3.4 l.664",
+   "direction": null,
+   "cls": "X_l",
+   "conditions": [],
+   "kernel": [
+    "OIBridge.RootedClassification.pper_of_finiteRootedRealizable",
+    "FinCapMin.t6b_fails"
+   ],
+   "paper": "countermodels: t6b_fails (FC1, FC3e); a family on N of disjoint finite cycles of unbounded lengths (FCR, WF; paper)",
+   "models_failing_xv": [],
+   "countermodels": [
+    [
+     "FC1",
+     "FC3e",
+     "FCR",
+     "WF"
+    ],
+    "FinCapMin.t6b_fails; paper cycle family"
+   ],
+   "untested": [
+    "FSS",
+    "WF-comb"
+   ],
+   "sharpness": null,
+   "layer": "kernel; paper",
+   "scope": "",
+   "root_restricted": "fails (FinCapMin.t6b_fails, one root)",
+   "inherited_from": null,
+   "seed": [
+    "I7"
+   ],
+   "a1": [
+    "03"
+   ],
+   "pred": [
+    {
+     "unit": "FinCapMin",
+     "verdict": "T6b",
+     "cond": ""
+    }
+   ]
+  },
+  {
+   "id": "R-I7b",
+   "object": "Rooted all-time classification, periodic => realizable",
+   "locator": "Main §3.4 l.664",
+   "direction": null,
+   "cls": "X_l",
+   "conditions": [],
+   "kernel": [
+    "OIBridge.RootedClassification.pper_has_responseRealization",
+    "OIBridge.RootedClassification.finiteRootedRealizable_iff_pper",
+    "FinCapMin.t6a_fails_fc1_fc3e",
+    "FinCapMin.rootedMap_row_support"
+   ],
+   "paper": "countermodel: the periodic family (I, tg, I, tg, ...) is not realizable with finite H (rootedMap_row_support), and satisfies FC1, FC3e and FCR",
+   "models_failing_xv": [],
+   "countermodels": [
+    [
+     "FC1",
+     "FC3e",
+     "FCR"
+    ],
+    "FinCapMin.t6a_fails_fc1_fc3e; FinCapMin.rootedMap_row_support"
+   ],
+   "untested": [
+    "WF",
+    "FSS",
+    "WF-comb"
+   ],
+   "sharpness": null,
+   "layer": "kernel",
+   "scope": "",
+   "root_restricted": "holds (paper: finitely many roots, the response-table construction)",
+   "inherited_from": null,
+   "seed": [
+    "I7"
+   ],
+   "a1": [
+    "03"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I7c",
+   "object": "All-time periodicity of one fixed finite realization",
+   "locator": "Main §3.4 l.664",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite order of a bijection of a finite substratum",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I7"
+   ],
+   "a1": [
+    "03"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I12",
+   "object": "Horizon-scale count ln|C_V| ~ 10^183",
+   "locator": "Main §3.1 l.226",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "the count follows from an assumed discreteness scale epsilon and the horizon radius, not from (xv)",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I12"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I13",
+   "object": "Infinite-region completion",
+   "locator": "Main §3.2, §3.4 (kernel QuasilocalAlgebra)",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite regions with finite site alphabets (item (xiii)); per-region finiteness is not observer capacity",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I13"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I14",
+   "object": "Observer selection and effective-channel decay",
+   "locator": "Main §4.6",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite representative (§1.2 Remark)",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I14"
+   ],
+   "a1": [
+    "23",
+    "24"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I18st",
+   "object": "Stinespring setup and channel marginals",
+   "locator": "Main §3.2 l.280",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [
+    "OIBridge.EquivalenceChain.isDiag_Phi"
+   ],
+   "paper": "finite hidden space of the §3.2 setup, a finite representative (§1.2 Remark), which also makes C_V finite",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I18pu",
+   "object": "Permutation unitarity",
+   "locator": "Main §3.2 l.282",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [
+    "OIBridge.EquivalenceChain.permMatrix_mem_unitaryGroup",
+    "OIBridge.DilationChoice.permMatrix_mem_unitaryGroup"
+   ],
+   "paper": "a bijection of any set permutes the basis of l^2 of that set (paper)",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I18bvn",
+   "object": "Reverse direction, scoped (Birkhoff realization with finite C_H)",
+   "locator": "Main §3.2 l.288-290",
+   "direction": null,
+   "cls": "X_l",
+   "conditions": [],
+   "kernel": [],
+   "paper": "countermodel: the direct sum of 2x2 blocks [[1-p_k, p_k],[p_k, 1-p_k]] with p_k = 1/(k+2) is doubly stochastic, satisfies FC1, FC3e, FCR and WF, and has entries of unbounded denominator, so no finite uniform hidden space realizes it exactly",
+   "models_failing_xv": [],
+   "countermodels": [
+    [
+     "FC1",
+     "FC3e",
+     "FCR",
+     "WF"
+    ],
+    "paper pair-block family"
+   ],
+   "untested": [
+    "FSS",
+    "WF-comb"
+   ],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": "open",
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I18ip",
+   "object": "(IP) remark: doubly stochastic marginal under an invariant product law",
+   "locator": "Main §3.2 l.292",
+   "direction": null,
+   "cls": "X_l",
+   "conditions": [],
+   "kernel": [],
+   "paper": "(IP) requires a uniform probability nu on C_V, which exists only for finite C_V: the hypotheses entail XV",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": "fails (the column-sum identity sums over all roots; the identity on ℕ restricted to roots {0} has column sum 0 at b = 1)",
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I18dp",
+   "object": "Diagonal preservation; CP-indivisibility theorem",
+   "locator": "Main §3.2 l.340-346",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [
+    "OIBridge.EquivalenceChain.isDiag_Phi"
+   ],
+   "paper": "finite representative; the P-indivisibility input through R-I3a",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I18mc",
+   "object": "Measurable-carrier corollary",
+   "locator": "Main §3.2 l.348",
+   "direction": null,
+   "cls": "U",
+   "conditions": [],
+   "kernel": [],
+   "paper": "(b) and (c) extend on paper to countable C_V; on uncountable C_V the diagonal form can fail when A_t(x, .) is not countably valued; countability is not a menu condition, and no menu condition is shown sufficient here. FC1 appears sufficient for (b) and (c) by restriction to finite row supports; not established here.",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-I18op-nec",
+   "object": "Operational-completion characterization, necessity (exact instruments ⇒ conditions)",
+   "locator": "Main §3.2 l.374",
+   "direction": "exactAll ⇒ physical",
+   "cls": "U",
+   "conditions": [],
+   "kernel": [
+    "OIBridge.PhysicalCharacterization.physical_of_exactAll",
+    "OIBridge.GeneralCarrier.exactAll_iff_physical_general"
+   ],
+   "paper": "a theorem about finite matrix kinematics; its infinite-carrier form is neither proved nor refuted here",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "kernel (finite case)",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [
+    "26"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I18op-suf",
+   "object": "Operational-completion characterization, sufficiency (conditions ⇒ exact instruments)",
+   "locator": "Main §3.2 l.374",
+   "direction": "physical ⇒ exactAll",
+   "cls": "U",
+   "conditions": [],
+   "kernel": [
+    "OIBridge.GeneralCarrier.exactAll_of_physical_general",
+    "OIBridge.GeneralCarrier.main_result",
+    "OIBridge.GeneralCarrier.exactAll_iff_physical_general"
+   ],
+   "paper": "a theorem about finite matrix kinematics; its infinite-carrier form is neither proved nor refuted here",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "kernel (finite case)",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I18"
+   ],
+   "a1": [
+    "26"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-I11",
+   "object": "Uniform continuum realization; finite operational realization",
+   "locator": "Main §3.4 l.588, l.620",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "the experiment is supplied finite; no observer-side finiteness is consumed",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [
+    "I11"
+   ],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-LEM3",
+   "object": "Counting measure of Lemma 3",
+   "locator": "Main §1.2 l.60",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite representative",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-EI",
+   "object": "Eventual-image restriction and surjectivity",
+   "locator": "Main §1.2 l.62",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite representative",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "R-DF",
+   "object": "Independent deep-factor extension",
+   "locator": "Main §1.2 l.62",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "product dynamics and total mass one; no finiteness",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [
+    "04"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-BELL",
+   "object": "Bell ceiling of local deterministic response",
+   "locator": "Main §3.3 l.436",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite site sets and finite site alphabets (item (xiii)), not observer capacity",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [
+    "25"
+   ],
+   "pred": []
+  },
+  {
+   "id": "R-Q2",
+   "object": "Fixed-H lemma for realized processes",
+   "locator": "Main §3.4 l.554",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite realization supplied by the process dilation",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "C-GR-bridge",
+   "object": "GR: the theorem requires Lemma 1 and the stochastic-quantum bridge",
+   "locator": "GR l.592",
+   "direction": null,
+   "cls": "U",
+   "conditions": [],
+   "kernel": [],
+   "paper": "GR l.592's theorem cites the Barandes route of R-FD and assumes (G1)–(G4). R-FD's countermodel (the identity family) violates (G1) and (G2), so it is not a countermodel on this row's object. Under (G1) and (G2), FC1, WF, FCR and FSS may entail XV, because each T_ij(t) is not identically zero; this is not shown here, and FC3e is untested.",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": "R-FD",
+   "seed": [],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "C-GR-count",
+   "object": "GR: horizon mode count",
+   "locator": "GR l.90",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "a positive counting scale epsilon is a hypothesis of the count",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [
+    "19"
+   ],
+   "pred": []
+  },
+  {
+   "id": "C-GR-deep",
+   "object": "GR: deep-sector corollary and its lemmas",
+   "locator": "GR l.132-138, l.896-904",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "(D1) \"V is a finite set of sites\", a site-level hypothesis",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "C-GR-app",
+   "object": "GR appendix theorems on finite C_V x C_B x C_D",
+   "locator": "GR l.722-798",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite total carrier stated as a hypothesis",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [],
+   "pred": []
+  },
+  {
+   "id": "C-SUB-T23",
+   "object": "Substratum Theorem 23",
+   "locator": "Substratum §4 (Theorem 23)",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "finite substratum hypothesis",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [
+    "22"
+   ],
+   "pred": []
+  },
+  {
+   "id": "C-SUB-E3",
+   "object": "Substratum effective-finiteness corollary",
+   "locator": "Substratum l.268",
+   "direction": null,
+   "cls": "N",
+   "conditions": [],
+   "kernel": [],
+   "paper": "E3 read as a Hilbert-space dimension cutoff, a separate finiteness source",
+   "models_failing_xv": [],
+   "countermodels": [],
+   "untested": [],
+   "sharpness": null,
+   "layer": "paper",
+   "scope": "",
+   "root_restricted": null,
+   "inherited_from": null,
+   "seed": [],
+   "a1": [],
+   "pred": []
+  }
+ ],
+ "assignments": {
+  "book/The-Incompleteness-of-Observation-FULL.md#c63b17a210033062": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/preface.md#c63b17a210033062",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 62
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#4acecc67b1cac539": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch00-introduction.md#4acecc67b1cac539",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 248
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#9b56830b0e4ac757": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch00-introduction.md#9b56830b0e4ac757",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 292
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#5a371aacb194f1bf": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch00-introduction.md#5a371aacb194f1bf",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 320
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#2883898db7d086c5": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#2883898db7d086c5",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 359
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#37580710e19bed08": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#37580710e19bed08",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 361
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#720812f6d2ab7fa6": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#720812f6d2ab7fa6",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 365
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#c1384def95cbe3f7": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "mirror_of": "book/ch01-observation.md#c1384def95cbe3f7",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 384
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#5c97faf75c18b85c": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#5c97faf75c18b85c",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 386
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#18b12bfe4986472c": {
+   "kind": "Mi",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#18b12bfe4986472c",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 430
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#a52d88f380d3a85b": {
+   "kind": "Mi",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#a52d88f380d3a85b",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 446
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#1ea8d0229344d00f": {
+   "kind": "Mi",
+   "rows": [
+    "R-I15a"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#1ea8d0229344d00f",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 456
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#e0f13d1736379180": {
+   "kind": "Mi",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#e0f13d1736379180",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 458
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#2215ab7d1c7e9b0f": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "mirror_of": "book/ch01-observation.md#2215ab7d1c7e9b0f",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 468
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#56f034f85d86ba47": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#56f034f85d86ba47",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 494
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#73ca084d5576c7f0": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#73ca084d5576c7f0",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 538
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#3f8ed37393d0d791": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "mirror_of": "book/ch01-observation.md#3f8ed37393d0d791",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 542
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#b34762752dc84a9b": {
+   "kind": "Mi",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch01-observation.md#b34762752dc84a9b",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 568
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#6ff9dd4688fa4338": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch02-substratum.md#6ff9dd4688fa4338",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 658
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#9d0d18d0187f91ec": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch02-substratum.md#9d0d18d0187f91ec",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 826
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#cabca21c56e1a7cd": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "mirror_of": "book/ch02-substratum.md#cabca21c56e1a7cd",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 870
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#4d46574adf7613ce": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch03-structural-realism.md#4d46574adf7613ce",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 973
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#e90b673a8acad10f": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "mirror_of": "book/ch04-methodology.md#e90b673a8acad10f",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1124
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#45503f55d21fef33": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch04-methodology.md#45503f55d21fef33",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1136
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#59f21b55111b1878": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch04-methodology.md#59f21b55111b1878",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1240
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#a23c1945dbb7f487": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5pa"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch04-methodology.md#a23c1945dbb7f487",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1260
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#f0ec4b9cffb0c8b8": {
+   "kind": "Mi",
+   "rows": [
+    "C-GR-app"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch07-gravity.md#f0ec4b9cffb0c8b8",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 1995
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#eeca8737cd3f700a": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (the finite-capacity BEC model of Chapter 15)",
+   "mirror_of": "book/ch09-universality.md#eeca8737cd3f700a",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2447
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#3c2fe4b2e6744736": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch09-universality.md#3c2fe4b2e6744736",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2469
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#fb324d7171839f9f": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch09-universality.md#fb324d7171839f9f",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2537
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#01592294ee007563": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (the finite-capacity BEC model of Chapter 15)",
+   "mirror_of": "book/ch09-universality.md#01592294ee007563",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2708
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#7e8c1246ad5a9278": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (the finite-capacity BEC model of Chapter 15)",
+   "mirror_of": "book/ch09-universality.md#7e8c1246ad5a9278",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2710
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#8adf40d0732728f0": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (the finite-capacity BEC model of Chapter 15)",
+   "mirror_of": "book/ch09-universality.md#8adf40d0732728f0",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 2716
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#a6860b3d90ee1a19": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch12-evolution-intelligence.md#a6860b3d90ee1a19",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 3394
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#afaba8e85bce37a1": {
+   "kind": "Mi",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch13-quantum-biology.md#afaba8e85bce37a1",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 3572
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#82be49b19206ee0d": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch14-quantum-computing.md#82be49b19206ee0d",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 3663
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#a82d9a5c56b100a4": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "mirror_of": "book/ch15-quantum-engineering.md#a82d9a5c56b100a4",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4033
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#9c355d232d0b8d38": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "mirror_of": "book/ch15-quantum-engineering.md#9c355d232d0b8d38",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4041
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#c7fe16afeda4d4c5": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "mirror_of": "book/ch15-quantum-engineering.md#c7fe16afeda4d4c5",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4049
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#824316df6dc6db57": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (N_V of the BEC model)",
+   "mirror_of": "book/ch15-quantum-engineering.md#824316df6dc6db57",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4071
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#2c62409dcfccab32": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (N_V of the BEC model)",
+   "mirror_of": "book/ch15-quantum-engineering.md#2c62409dcfccab32",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4075
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#b4cb9056b16b6999": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (N_V of the BEC model)",
+   "mirror_of": "book/ch15-quantum-engineering.md#b4cb9056b16b6999",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4079
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#9bafdcd840a4a7d6": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "mirror_of": "book/ch15-quantum-engineering.md#9bafdcd840a4a7d6",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4135
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#21ca417b8a93ef7c": {
+   "kind": "Mi",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch18-beyond.md#21ca417b8a93ef7c",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4810
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#ece6600dd684082b": {
+   "kind": "Mi",
+   "rows": [
+    "C-SUB-E3"
+   ],
+   "reason": null,
+   "mirror_of": "book/ch18-beyond.md#ece6600dd684082b",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 4922
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#b014ae6f195f1fbc": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "comparison",
+   "mirror_of": "book/ch18-beyond.md#b014ae6f195f1fbc",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5038
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#e0004b17110fc877": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18st"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#e0004b17110fc877",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5722
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#1c7e77854ddb7922": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18st"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#1c7e77854ddb7922",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5724
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#f8ab4d57d6215d3d": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18pu"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#f8ab4d57d6215d3d",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5726
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#6d0da99f3c7986dc": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18bvn"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#6d0da99f3c7986dc",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5732
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#bf485ed9e3b8a9c4": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18bvn"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#bf485ed9e3b8a9c4",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5734
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#23e3b63d25acea8b": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18ip"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#23e3b63d25acea8b",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5736
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#5e1730e9b1223ffb": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18pu"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#5e1730e9b1223ffb",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5744
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#f483bbbc56bff0dc": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "mirror_of": "book/appendix-b-derivations.md#f483bbbc56bff0dc",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5754
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#0c63d8861e7a75b7": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "mirror_of": "book/appendix-b-derivations.md#0c63d8861e7a75b7",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5776
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#15b8c825d7e8753d": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "mirror_of": "book/appendix-b-derivations.md#15b8c825d7e8753d",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5780
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#dc7ae2b9d7c7e988": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "mirror_of": "book/appendix-b-derivations.md#dc7ae2b9d7c7e988",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5788
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#7d5e43bb6de0ab33": {
+   "kind": "Mi",
+   "rows": [
+    "C-GR-deep"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#7d5e43bb6de0ab33",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 5867
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#c0ad0b22521e4932": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "mirror_of": "book/appendix-b-derivations.md#c0ad0b22521e4932",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6099
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#561b0774b64d0c9e": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18st"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#561b0774b64d0c9e",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6103
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#e44e8cb4607ab4c2": {
+   "kind": "Mi",
+   "rows": [
+    "R-I6a",
+    "R-I6b"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#e44e8cb4607ab4c2",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6143
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#798fffb9eb6e27c6": {
+   "kind": "Mi",
+   "rows": [
+    "R-I6a",
+    "R-I6b"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-b-derivations.md#798fffb9eb6e27c6",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6146
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#07168469ee694809": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-c-objections.md#07168469ee694809",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6244
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#da2b88a9ca125a4e": {
+   "kind": "Mi",
+   "rows": [
+    "R-I2a"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-c-objections.md#da2b88a9ca125a4e",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6258
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#a05fec613f5cb745": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-c-objections.md#a05fec613f5cb745",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6262
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#3da9a7cf0c69f412": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/appendix-c-objections.md#3da9a7cf0c69f412",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6272
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#0a2d6ce9165b6e70": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/glossary.md#0a2d6ce9165b6e70",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6517
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#ae3e704538ea78d6": {
+   "kind": "Mi",
+   "rows": [
+    "R-I10b"
+   ],
+   "reason": null,
+   "mirror_of": "book/glossary.md#ae3e704538ea78d6",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6531
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#ad2372a8717d49e2": {
+   "kind": "Mi",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "mirror_of": "book/glossary.md#ad2372a8717d49e2",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6533
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#ba66ba3009b6d010": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "mirror_of": "book/glossary.md#ba66ba3009b6d010",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6555
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#739f8c07af46b551": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "mirror_of": "book/glossary.md#739f8c07af46b551",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6577
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#2d15a9d70b4a8d8a": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "mirror_of": "book/glossary.md#2d15a9d70b4a8d8a",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6581
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#0fc5bf5e4ae9ba46": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/glossary.md#0fc5bf5e4ae9ba46",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6613
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#43086d89cf4aef7e": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "mirror_of": "book/glossary.md#43086d89cf4aef7e",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6635
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#c26aeecb3360291f": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "mirror_of": "book/glossary.md#c26aeecb3360291f",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6647
+  },
+  "book/The-Incompleteness-of-Observation-FULL.md#ac7b987bde6257c3": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "mirror_of": "book/glossary.md#ac7b987bde6257c3",
+   "path": "book/The-Incompleteness-of-Observation-FULL.md",
+   "line": 6659
+  },
+  "book/appendix-b-derivations.md#e0004b17110fc877": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18st"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 32
+  },
+  "book/appendix-b-derivations.md#1c7e77854ddb7922": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18st"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 34
+  },
+  "book/appendix-b-derivations.md#f8ab4d57d6215d3d": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18pu"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 36
+  },
+  "book/appendix-b-derivations.md#6d0da99f3c7986dc": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18bvn"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 42
+  },
+  "book/appendix-b-derivations.md#bf485ed9e3b8a9c4": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18bvn"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 44
+  },
+  "book/appendix-b-derivations.md#23e3b63d25acea8b": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18ip"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 46
+  },
+  "book/appendix-b-derivations.md#5e1730e9b1223ffb": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18pu"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 54
+  },
+  "book/appendix-b-derivations.md#f483bbbc56bff0dc": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "book/appendix-b-derivations.md",
+   "line": 64
+  },
+  "book/appendix-b-derivations.md#0c63d8861e7a75b7": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "book/appendix-b-derivations.md",
+   "line": 86
+  },
+  "book/appendix-b-derivations.md#15b8c825d7e8753d": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "book/appendix-b-derivations.md",
+   "line": 90
+  },
+  "book/appendix-b-derivations.md#dc7ae2b9d7c7e988": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "book/appendix-b-derivations.md",
+   "line": 98
+  },
+  "book/appendix-b-derivations.md#7d5e43bb6de0ab33": {
+   "kind": "Mi",
+   "rows": [
+    "C-GR-deep"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 177
+  },
+  "book/appendix-b-derivations.md#c0ad0b22521e4932": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "book/appendix-b-derivations.md",
+   "line": 409
+  },
+  "book/appendix-b-derivations.md#561b0774b64d0c9e": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18st"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 413
+  },
+  "book/appendix-b-derivations.md#e44e8cb4607ab4c2": {
+   "kind": "Mi",
+   "rows": [
+    "R-I6a",
+    "R-I6b"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 453
+  },
+  "book/appendix-b-derivations.md#798fffb9eb6e27c6": {
+   "kind": "Mi",
+   "rows": [
+    "R-I6a",
+    "R-I6b"
+   ],
+   "reason": null,
+   "path": "book/appendix-b-derivations.md",
+   "line": 456
+  },
+  "book/appendix-c-objections.md#07168469ee694809": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/appendix-c-objections.md",
+   "line": 76
+  },
+  "book/appendix-c-objections.md#da2b88a9ca125a4e": {
+   "kind": "Mi",
+   "rows": [
+    "R-I2a"
+   ],
+   "reason": null,
+   "path": "book/appendix-c-objections.md",
+   "line": 90
+  },
+  "book/appendix-c-objections.md#a05fec613f5cb745": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/appendix-c-objections.md",
+   "line": 94
+  },
+  "book/appendix-c-objections.md#3da9a7cf0c69f412": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/appendix-c-objections.md",
+   "line": 104
+  },
+  "book/ch00-introduction.md#4acecc67b1cac539": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch00-introduction.md",
+   "line": 23
+  },
+  "book/ch00-introduction.md#9b56830b0e4ac757": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch00-introduction.md",
+   "line": 67
+  },
+  "book/ch00-introduction.md#5a371aacb194f1bf": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch00-introduction.md",
+   "line": 95
+  },
+  "book/ch01-observation.md#2883898db7d086c5": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 26
+  },
+  "book/ch01-observation.md#37580710e19bed08": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 28
+  },
+  "book/ch01-observation.md#720812f6d2ab7fa6": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 32
+  },
+  "book/ch01-observation.md#c1384def95cbe3f7": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "book/ch01-observation.md",
+   "line": 51
+  },
+  "book/ch01-observation.md#5c97faf75c18b85c": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 53
+  },
+  "book/ch01-observation.md#18b12bfe4986472c": {
+   "kind": "Mi",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 97
+  },
+  "book/ch01-observation.md#a52d88f380d3a85b": {
+   "kind": "Mi",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 113
+  },
+  "book/ch01-observation.md#1ea8d0229344d00f": {
+   "kind": "Mi",
+   "rows": [
+    "R-I15a"
+   ],
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 123
+  },
+  "book/ch01-observation.md#e0f13d1736379180": {
+   "kind": "Mi",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 125
+  },
+  "book/ch01-observation.md#2215ab7d1c7e9b0f": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "book/ch01-observation.md",
+   "line": 135
+  },
+  "book/ch01-observation.md#56f034f85d86ba47": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 161
+  },
+  "book/ch01-observation.md#73ca084d5576c7f0": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 205
+  },
+  "book/ch01-observation.md#3f8ed37393d0d791": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "book/ch01-observation.md",
+   "line": 209
+  },
+  "book/ch01-observation.md#b34762752dc84a9b": {
+   "kind": "Mi",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "path": "book/ch01-observation.md",
+   "line": 235
+  },
+  "book/ch02-substratum.md#6ff9dd4688fa4338": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch02-substratum.md",
+   "line": 22
+  },
+  "book/ch02-substratum.md#9d0d18d0187f91ec": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch02-substratum.md",
+   "line": 190
+  },
+  "book/ch02-substratum.md#cabca21c56e1a7cd": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "book/ch02-substratum.md",
+   "line": 234
+  },
+  "book/ch03-structural-realism.md#4d46574adf7613ce": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch03-structural-realism.md",
+   "line": 102
+  },
+  "book/ch04-methodology.md#e90b673a8acad10f": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "book/ch04-methodology.md",
+   "line": 10
+  },
+  "book/ch04-methodology.md#45503f55d21fef33": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch04-methodology.md",
+   "line": 22
+  },
+  "book/ch04-methodology.md#59f21b55111b1878": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch04-methodology.md",
+   "line": 126
+  },
+  "book/ch04-methodology.md#a23c1945dbb7f487": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5pa"
+   ],
+   "reason": null,
+   "path": "book/ch04-methodology.md",
+   "line": 146
+  },
+  "book/ch07-gravity.md#f0ec4b9cffb0c8b8": {
+   "kind": "Mi",
+   "rows": [
+    "C-GR-app"
+   ],
+   "reason": null,
+   "path": "book/ch07-gravity.md",
+   "line": 120
+  },
+  "book/ch09-universality.md#eeca8737cd3f700a": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (the finite-capacity BEC model of Chapter 15)",
+   "path": "book/ch09-universality.md",
+   "line": 20
+  },
+  "book/ch09-universality.md#3c2fe4b2e6744736": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch09-universality.md",
+   "line": 42
+  },
+  "book/ch09-universality.md#fb324d7171839f9f": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch09-universality.md",
+   "line": 110
+  },
+  "book/ch09-universality.md#01592294ee007563": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (the finite-capacity BEC model of Chapter 15)",
+   "path": "book/ch09-universality.md",
+   "line": 281
+  },
+  "book/ch09-universality.md#7e8c1246ad5a9278": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (the finite-capacity BEC model of Chapter 15)",
+   "path": "book/ch09-universality.md",
+   "line": 283
+  },
+  "book/ch09-universality.md#8adf40d0732728f0": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (the finite-capacity BEC model of Chapter 15)",
+   "path": "book/ch09-universality.md",
+   "line": 289
+  },
+  "book/ch12-evolution-intelligence.md#a6860b3d90ee1a19": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch12-evolution-intelligence.md",
+   "line": 195
+  },
+  "book/ch13-quantum-biology.md#afaba8e85bce37a1": {
+   "kind": "Mi",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "path": "book/ch13-quantum-biology.md",
+   "line": 138
+  },
+  "book/ch14-quantum-computing.md#82be49b19206ee0d": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/ch14-quantum-computing.md",
+   "line": 50
+  },
+  "book/ch15-quantum-engineering.md#a82d9a5c56b100a4": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "path": "book/ch15-quantum-engineering.md",
+   "line": 143
+  },
+  "book/ch15-quantum-engineering.md#9c355d232d0b8d38": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "path": "book/ch15-quantum-engineering.md",
+   "line": 151
+  },
+  "book/ch15-quantum-engineering.md#c7fe16afeda4d4c5": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "path": "book/ch15-quantum-engineering.md",
+   "line": 159
+  },
+  "book/ch15-quantum-engineering.md#824316df6dc6db57": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (N_V of the BEC model)",
+   "path": "book/ch15-quantum-engineering.md",
+   "line": 181
+  },
+  "book/ch15-quantum-engineering.md#2c62409dcfccab32": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (N_V of the BEC model)",
+   "path": "book/ch15-quantum-engineering.md",
+   "line": 185
+  },
+  "book/ch15-quantum-engineering.md#b4cb9056b16b6999": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym (N_V of the BEC model)",
+   "path": "book/ch15-quantum-engineering.md",
+   "line": 189
+  },
+  "book/ch15-quantum-engineering.md#9bafdcd840a4a7d6": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "path": "book/ch15-quantum-engineering.md",
+   "line": 245
+  },
+  "book/ch18-beyond.md#21ca417b8a93ef7c": {
+   "kind": "Mi",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "path": "book/ch18-beyond.md",
+   "line": 66
+  },
+  "book/ch18-beyond.md#ece6600dd684082b": {
+   "kind": "Mi",
+   "rows": [
+    "C-SUB-E3"
+   ],
+   "reason": null,
+   "path": "book/ch18-beyond.md",
+   "line": 178
+  },
+  "book/ch18-beyond.md#b014ae6f195f1fbc": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "comparison",
+   "path": "book/ch18-beyond.md",
+   "line": 294
+  },
+  "book/glossary.md#0a2d6ce9165b6e70": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/glossary.md",
+   "line": 13
+  },
+  "book/glossary.md#ae3e704538ea78d6": {
+   "kind": "Mi",
+   "rows": [
+    "R-I10b"
+   ],
+   "reason": null,
+   "path": "book/glossary.md",
+   "line": 27
+  },
+  "book/glossary.md#ad2372a8717d49e2": {
+   "kind": "Mi",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "path": "book/glossary.md",
+   "line": 29
+  },
+  "book/glossary.md#ba66ba3009b6d010": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "book/glossary.md",
+   "line": 51
+  },
+  "book/glossary.md#739f8c07af46b551": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "book/glossary.md",
+   "line": 73
+  },
+  "book/glossary.md#2d15a9d70b4a8d8a": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "book/glossary.md",
+   "line": 77
+  },
+  "book/glossary.md#0fc5bf5e4ae9ba46": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/glossary.md",
+   "line": 109
+  },
+  "book/glossary.md#43086d89cf4aef7e": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "book/glossary.md",
+   "line": 131
+  },
+  "book/glossary.md#c26aeecb3360291f": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence (mechanism proposal in terms of a visible capacity N_V; no derived conclusion)",
+   "path": "book/glossary.md",
+   "line": 143
+  },
+  "book/glossary.md#ac7b987bde6257c3": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/glossary.md",
+   "line": 155
+  },
+  "book/preface.md#c63b17a210033062": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "book/preface.md",
+   "line": 3
+  },
+  "papers/Computation.md#a55a6a4685118cbe": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Computation.md",
+   "line": 70
+  },
+  "papers/GR.md#6697348f0215d494": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 20
+  },
+  "papers/GR.md#956a093e85f2014a": {
+   "kind": "S",
+   "rows": [
+    "C-GR-count"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 90
+  },
+  "papers/GR.md#7f2f627f185d0e8c": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/GR.md",
+   "line": 122
+  },
+  "papers/GR.md#9cc4ca261bd10f86": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/GR.md",
+   "line": 128
+  },
+  "papers/GR.md#57e563315996edd9": {
+   "kind": "S",
+   "rows": [
+    "C-GR-deep"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 138
+  },
+  "papers/GR.md#d17a4353d86a8d99": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18op-nec",
+    "R-I18op-suf"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 194
+  },
+  "papers/GR.md#0445128b42863e15": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18op-nec",
+    "R-I18op-suf"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 213
+  },
+  "papers/GR.md#c3a2c4753a552fc8": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18op-nec",
+    "R-I18op-suf"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 215
+  },
+  "papers/GR.md#b6a9849965e99d42": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 330
+  },
+  "papers/GR.md#739b69c8f6ee4c91": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 572
+  },
+  "papers/GR.md#fc9430f57d9bb372": {
+   "kind": "S",
+   "rows": [
+    "C-GR-bridge"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 592
+  },
+  "papers/GR.md#d4123c22b2a59a71": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/GR.md",
+   "line": 620
+  },
+  "papers/GR.md#9efea82649b4ecf9": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 672
+  },
+  "papers/GR.md#85814aead6fa930e": {
+   "kind": "S",
+   "rows": [
+    "C-GR-app"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 722
+  },
+  "papers/GR.md#6194ab9e0237ac5d": {
+   "kind": "S",
+   "rows": [
+    "C-GR-app"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 732
+  },
+  "papers/GR.md#22ff06f35cc31646": {
+   "kind": "S",
+   "rows": [
+    "C-GR-app"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 762
+  },
+  "papers/GR.md#6a8a50eb1b46dfd3": {
+   "kind": "S",
+   "rows": [
+    "C-GR-app"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 764
+  },
+  "papers/GR.md#5ef3852ca8466052": {
+   "kind": "S",
+   "rows": [
+    "C-GR-app"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 798
+  },
+  "papers/GR.md#12edf51115fb4eaa": {
+   "kind": "S",
+   "rows": [
+    "C-GR-deep"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 896
+  },
+  "papers/GR.md#6359275cd006092a": {
+   "kind": "S",
+   "rows": [
+    "C-GR-deep"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 900
+  },
+  "papers/GR.md#560a8e494da2d4c0": {
+   "kind": "S",
+   "rows": [
+    "C-GR-deep"
+   ],
+   "reason": null,
+   "path": "papers/GR.md",
+   "line": 904
+  },
+  "papers/Introduction.md#06936fef949cdad5": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Introduction.md",
+   "line": 12
+  },
+  "papers/Introduction.md#1c9ea6e1b03a101d": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Introduction.md",
+   "line": 32
+  },
+  "papers/Introduction.md#00c48f76c5707982": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/Introduction.md",
+   "line": 141
+  },
+  "papers/Main.md#d2c78f1c041945c2": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 36
+  },
+  "papers/Main.md#7c0166f8f003a402": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 42
+  },
+  "papers/Main.md#03a4e35b08fffb81": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 44
+  },
+  "papers/Main.md#2f0552ed7e727e5a": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 48
+  },
+  "papers/Main.md#a436459f251d50a5": {
+   "kind": "S",
+   "rows": [
+    "R-LEM3"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 60
+  },
+  "papers/Main.md#18cc46e6d0a555c5": {
+   "kind": "S",
+   "rows": [
+    "R-EI",
+    "R-DF"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 62
+  },
+  "papers/Main.md#df8f011738ab54fe": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/Main.md",
+   "line": 74
+  },
+  "papers/Main.md#fabf1882103811ba": {
+   "kind": "S",
+   "rows": [
+    "R-I10b"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 76
+  },
+  "papers/Main.md#001c6b3da18d4d44": {
+   "kind": "S",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 78
+  },
+  "papers/Main.md#776010278d495694": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 92
+  },
+  "papers/Main.md#9ed3aade75d55c5f": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 97
+  },
+  "papers/Main.md#dd6d71dc945598e8": {
+   "kind": "S",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 113
+  },
+  "papers/Main.md#182a69752a829d2e": {
+   "kind": "S",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 115
+  },
+  "papers/Main.md#26dd530883dfb34b": {
+   "kind": "S",
+   "rows": [
+    "R-I3a",
+    "R-I15b"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 131
+  },
+  "papers/Main.md#1c1f7134c89e0fef": {
+   "kind": "S",
+   "rows": [
+    "R-I15a"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 133
+  },
+  "papers/Main.md#88428cc80fcebe48": {
+   "kind": "S",
+   "rows": [
+    "R-I3b",
+    "R-I1b"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 139
+  },
+  "papers/Main.md#ab039975db4bdd77": {
+   "kind": "S",
+   "rows": [
+    "R-I3c"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 145
+  },
+  "papers/Main.md#a0c3d7080fa43120": {
+   "kind": "S",
+   "rows": [
+    "R-I16"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 151
+  },
+  "papers/Main.md#0c40bcf131afd6f2": {
+   "kind": "S",
+   "rows": [
+    "R-I16"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 153
+  },
+  "papers/Main.md#726d2400147eb29d": {
+   "kind": "S",
+   "rows": [
+    "R-I16"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 155
+  },
+  "papers/Main.md#7a375bb9d3cdeb7f": {
+   "kind": "Mi",
+   "rows": [
+    "R-I10b"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 184
+  },
+  "papers/Main.md#17ab0e1e5430d1ec": {
+   "kind": "S",
+   "rows": [
+    "R-FD"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 212
+  },
+  "papers/Main.md#aa27d152cb532cc6": {
+   "kind": "S",
+   "rows": [
+    "R-FD"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 218
+  },
+  "papers/Main.md#ac4970af2a965dcb": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/Main.md",
+   "line": 224
+  },
+  "papers/Main.md#c3f296c211e3a4a6": {
+   "kind": "S",
+   "rows": [
+    "R-FD",
+    "R-I12"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 226
+  },
+  "papers/Main.md#299c66233303e3fe": {
+   "kind": "S",
+   "rows": [
+    "R-I18st"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 280
+  },
+  "papers/Main.md#d9fa15aa060513b9": {
+   "kind": "S",
+   "rows": [
+    "R-I18pu"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 282
+  },
+  "papers/Main.md#fea0497e8ec4dd9c": {
+   "kind": "S",
+   "rows": [
+    "R-I18bvn"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 288
+  },
+  "papers/Main.md#fd128b2233366f9c": {
+   "kind": "S",
+   "rows": [
+    "R-I18bvn"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 290
+  },
+  "papers/Main.md#e1689e5c4a076088": {
+   "kind": "S",
+   "rows": [
+    "R-I18ip"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 292
+  },
+  "papers/Main.md#f483bbbc56bff0dc": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Main.md",
+   "line": 312
+  },
+  "papers/Main.md#0c63d8861e7a75b7": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Main.md",
+   "line": 334
+  },
+  "papers/Main.md#c130d807ea9613ce": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Main.md",
+   "line": 338
+  },
+  "papers/Main.md#4eb5b96945a3cae9": {
+   "kind": "S",
+   "rows": [
+    "R-I18dp"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 342
+  },
+  "papers/Main.md#e01135b28e89e68b": {
+   "kind": "S",
+   "rows": [
+    "R-I18mc"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 348
+  },
+  "papers/Main.md#9391bd834648c8c8": {
+   "kind": "Mi",
+   "rows": [
+    "R-FD",
+    "R-I18st"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 362
+  },
+  "papers/Main.md#c4869df613326b4c": {
+   "kind": "S",
+   "rows": [
+    "R-I18op-nec",
+    "R-I18op-suf"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 374
+  },
+  "papers/Main.md#0b6d6fb7610f728f": {
+   "kind": "S",
+   "rows": [
+    "R-BELL"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 436
+  },
+  "papers/Main.md#de5b055d95bfcf13": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 455
+  },
+  "papers/Main.md#8ffa704bff8f05ed": {
+   "kind": "Mi",
+   "rows": [
+    "R-C2Q"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 467
+  },
+  "papers/Main.md#1f167567abfe42c2": {
+   "kind": "S",
+   "rows": [
+    "R-C2Q"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 477
+  },
+  "papers/Main.md#86844361527e4052": {
+   "kind": "S",
+   "rows": [
+    "R-C2Q"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 481
+  },
+  "papers/Main.md#093c9c6326a32f83": {
+   "kind": "S",
+   "rows": [
+    "R-I10a"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 491
+  },
+  "papers/Main.md#64ef67d7ec7a6ff1": {
+   "kind": "Mi",
+   "rows": [
+    "R-I10b"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 499
+  },
+  "papers/Main.md#b41c3754e1ca0c62": {
+   "kind": "S",
+   "rows": [
+    "R-I9"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 506
+  },
+  "papers/Main.md#546efbc4c09ea030": {
+   "kind": "S",
+   "rows": [
+    "R-I20"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 516
+  },
+  "papers/Main.md#296aff3313104f47": {
+   "kind": "S",
+   "rows": [
+    "R-I20"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 518
+  },
+  "papers/Main.md#c34457f74c1bb3f2": {
+   "kind": "Mi",
+   "rows": [
+    "R-I10b",
+    "R-I20"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 520
+  },
+  "papers/Main.md#14ba7415d84378ee": {
+   "kind": "S",
+   "rows": [
+    "R-I5pa"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 540
+  },
+  "papers/Main.md#87d0675f15cedda5": {
+   "kind": "S",
+   "rows": [
+    "R-I5pa",
+    "R-I5pb"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 544
+  },
+  "papers/Main.md#af4bd6ab0aee86ab": {
+   "kind": "S",
+   "rows": [
+    "R-I6c"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 548
+  },
+  "papers/Main.md#6eb11cf2132ffb58": {
+   "kind": "S",
+   "rows": [
+    "R-FD"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 552
+  },
+  "papers/Main.md#073a270ea5497b99": {
+   "kind": "S",
+   "rows": [
+    "R-Q2"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 554
+  },
+  "papers/Main.md#6b3b0f1e55e4347c": {
+   "kind": "S",
+   "rows": [
+    "R-I6a",
+    "R-I6b",
+    "R-I6c"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 560
+  },
+  "papers/Main.md#4d229e254a4365b9": {
+   "kind": "S",
+   "rows": [
+    "R-I6a"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 566
+  },
+  "papers/Main.md#eb7422303f7624ea": {
+   "kind": "S",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 570
+  },
+  "papers/Main.md#4069d39b9ced2c43": {
+   "kind": "S",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 576
+  },
+  "papers/Main.md#032c68448c0267aa": {
+   "kind": "Mi",
+   "rows": [
+    "R-I20",
+    "R-I9"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 580
+  },
+  "papers/Main.md#699b41247cfb4d89": {
+   "kind": "S",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 628
+  },
+  "papers/Main.md#d39d04c9f366a82e": {
+   "kind": "S",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 636
+  },
+  "papers/Main.md#0434c890ab9e6cdc": {
+   "kind": "S",
+   "rows": [
+    "R-I8"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 640
+  },
+  "papers/Main.md#e643f300f277fa28": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/Main.md",
+   "line": 642
+  },
+  "papers/Main.md#9f4f8626d7c3bc87": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/Main.md",
+   "line": 646
+  },
+  "papers/Main.md#2c11912854481283": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 662
+  },
+  "papers/Main.md#02f39e8c1bdff25c": {
+   "kind": "S",
+   "rows": [
+    "R-I7a",
+    "R-I7b",
+    "R-I7c"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 664
+  },
+  "papers/Main.md#bd9eb0132fb92e00": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 726
+  },
+  "papers/Main.md#76b7014074ef917a": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18st",
+    "R-I13",
+    "R-I5f"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 736
+  },
+  "papers/Main.md#41f06246dd34d2cd": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 738
+  },
+  "papers/Main.md#ef246f62e173294d": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 750
+  },
+  "papers/Main.md#0c4db0ed0e129d83": {
+   "kind": "Mi",
+   "rows": [
+    "R-FD",
+    "R-I10b",
+    "R-I6a",
+    "R-I6b"
+   ],
+   "reason": null,
+   "path": "papers/Main.md",
+   "line": 754
+  },
+  "papers/Main.md#49001c69ae3af86c": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Main.md",
+   "line": 805
+  },
+  "papers/Medicine.md#71ddbb7acc43f7a6": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Medicine.md",
+   "line": 96
+  },
+  "papers/Methodology.md#6f50d3639ebe17e3": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 31
+  },
+  "papers/Methodology.md#b82c26c4b059e5b2": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 99
+  },
+  "papers/Methodology.md#20e23b15ceb373ad": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 101
+  },
+  "papers/Methodology.md#2e5bb1d901c6d9e0": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 110
+  },
+  "papers/Methodology.md#de027147d558cbac": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 152
+  },
+  "papers/Methodology.md#5d9742218cf4df80": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 154
+  },
+  "papers/Methodology.md#42d72e935727be85": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 156
+  },
+  "papers/Methodology.md#f486aa125c27fa28": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 166
+  },
+  "papers/Methodology.md#5640e8dd1c6a1389": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 253
+  },
+  "papers/Methodology.md#1f3b05a5b578add1": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Methodology.md",
+   "line": 261
+  },
+  "papers/SM.md#0b7d26f1f73d7887": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/SM.md",
+   "line": 14
+  },
+  "papers/SM.md#3b9cb5b3f819f1ce": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/SM.md",
+   "line": 60
+  },
+  "papers/SM.md#c2dd22b27bcce8bd": {
+   "kind": "Mi",
+   "rows": [
+    "R-I3a"
+   ],
+   "reason": null,
+   "path": "papers/SM.md",
+   "line": 90
+  },
+  "papers/SM.md#6e1a73c67dfa61dd": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/SM.md",
+   "line": 130
+  },
+  "papers/SM.md#710232f3cf3eb471": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/SM.md",
+   "line": 252
+  },
+  "papers/SM.md#f5e0bdcf0e49e0d3": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/SM.md",
+   "line": 264
+  },
+  "papers/SM.md#675a3929a29295e0": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/SM.md",
+   "line": 1430
+  },
+  "papers/Structure.md#468f5357cf9342e4": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Structure.md",
+   "line": 236
+  },
+  "papers/Structure.md#6d41aaa5121e6d23": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "papers/Structure.md",
+   "line": 568
+  },
+  "papers/Structure.md#9114f737f4b635d9": {
+   "kind": "Mi",
+   "rows": [
+    "R-I18st"
+   ],
+   "reason": null,
+   "path": "papers/Structure.md",
+   "line": 771
+  },
+  "papers/Structure.md#598dcb580b2a359a": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "comparison",
+   "path": "papers/Structure.md",
+   "line": 1214
+  },
+  "papers/Substratum.md#9f4cfe633ac86359": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Substratum.md",
+   "line": 28
+  },
+  "papers/Substratum.md#f90f1bf882d2f069": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Substratum.md",
+   "line": 46
+  },
+  "papers/Substratum.md#e9210a805366f974": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "comparison",
+   "path": "papers/Substratum.md",
+   "line": 56
+  },
+  "papers/Substratum.md#c92c340c28ea7887": {
+   "kind": "Mi",
+   "rows": [
+    "R-I10b"
+   ],
+   "reason": null,
+   "path": "papers/Substratum.md",
+   "line": 129
+  },
+  "papers/Substratum.md#0aef89677185c308": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Substratum.md",
+   "line": 137
+  },
+  "papers/Substratum.md#0d127cb4f4069234": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Substratum.md",
+   "line": 216
+  },
+  "papers/Substratum.md#8bbff67aa65a3b94": {
+   "kind": "S",
+   "rows": [
+    "C-SUB-E3"
+   ],
+   "reason": null,
+   "path": "papers/Substratum.md",
+   "line": 268
+  },
+  "papers/Substratum.md#8737d2fb12a8b31b": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/Substratum.md",
+   "line": 306
+  },
+  "papers/Substratum.md#0bab27ebe3d6d475": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "mention without consequence",
+   "path": "papers/Substratum.md",
+   "line": 348
+  },
+  "papers/Substratum.md#d0f697a303f424d5": {
+   "kind": "Mi",
+   "rows": [
+    "R-I5f",
+    "R-I5r"
+   ],
+   "reason": null,
+   "path": "papers/Substratum.md",
+   "line": 373
+  },
+  "papers/oi_lattice_code/gauge/AB_derivation/README.md#79abc8799de46ebb": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "papers/oi_lattice_code/gauge/AB_derivation/README.md",
+   "line": 290
+  },
+  "verification/lean-mathlib/OIBridge/Finiteness.lean#87a432ada10a26a8": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+   "line": 1
+  },
+  "verification/lean-mathlib/OIBridge/Finiteness.lean#e89f97019ab59845": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+   "line": 4
+  },
+  "verification/lean-mathlib/OIBridge/Finiteness.lean#f1b3988f3e577533": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+   "line": 14
+  },
+  "verification/lean-mathlib/OIBridge/Finiteness.lean#bd91b4a3fb23ec9e": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+   "line": 61
+  },
+  "verification/lean-mathlib/OIBridge/Finiteness.lean#0145f14fb7f1ccad": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+   "line": 116
+  },
+  "verification/lean-mathlib/OIBridge/Finiteness.lean#02ff34f92efb2578": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+   "line": 119
+  },
+  "verification/lean-mathlib/OIBridge/Finiteness.lean#38aa8f377f3d0cb7": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+   "line": 146
+  },
+  "verification/lean-mathlib/OIBridge/Finiteness.lean#665b5230255b025d": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/Finiteness.lean",
+   "line": 148
+  },
+  "verification/lean-mathlib/OIBridge/OIRealization.lean#8d0a067a523f1e19": {
+   "kind": "W0",
+   "rows": null,
+   "reason": null,
+   "path": "verification/lean-mathlib/OIBridge/OIRealization.lean",
+   "line": 282
+  },
+  "verification/lean-mathlib/OIBridge/BoundaryRank.lean#5f68df2b5f678123": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "verification/lean-mathlib/OIBridge/BoundaryRank.lean",
+   "line": 1
+  },
+  "verification/lean-mathlib/OIBridge/BoundaryRank.lean#b624e4efcff13995": {
+   "kind": "N-use",
+   "rows": null,
+   "reason": "homonym",
+   "path": "verification/lean-mathlib/OIBridge/BoundaryRank.lean",
+   "line": 359
+  }
+ }
+}
