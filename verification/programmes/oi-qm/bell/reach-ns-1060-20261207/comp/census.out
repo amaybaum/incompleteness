@@ -1,0 +1,98 @@
+PASS K4 countercontrol, one-time-pad PR law: no-signalling True, R-tab False, |S| = 4
+PASS K4 recording lambda: R-det True, no-signalling False
+PASS K5 P-3: the point mass of a response table is no-signalling iff local (256 tables, 16 local)
+PASS K1 W kicks (3, 1), (3, 1): 4 states, 1 history cell(s), no-signalling True, R-pair False, R-tab False, |S| = 3
+PASS K1 W kicks (0, 1), (0, 2): 4 states, 1 history cell(s), no-signalling True, R-pair False, R-tab False, |S| = 4
+PASS K2 R4: R-pair True, law no-signalling True, history cells 16, history-form no-signalling False, |S| = 3
+PASS K3 sum rule, ring of 6, wings (0, D) for D = 1, 2, 3, t = 2, 3: R-pair at every one of the 4096 states (L-REACH)
+PASS K3 countercontrol: at t = 1 the same test finds R-pair false for D = 1, 2, 3 (rpair_fails_t1)
+PASS K3 NPREP S2 totals through NLREACH's evaluator: 242112 laws, 216396 with no-signalling herald components, max |S| = 2 (expected 242112; max 2)
+CONTROLS GREEN
+PASS census rule  0: 355840 laws, 355840 admitted by NLREACH's filter (e6.out: 355840, 355840)
+CENSUS rule  0 (0) [D>=2,t=2]: 160128 laws, 160128 admitted under history-form H-REC-R (NLREACH's single-time filter 160128); of the admitted: R-pair 0, R-det 0, R-tab 160128
+CENSUS rule  0 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  0 (0) [D=1]: 88960 laws, 88960 admitted under history-form H-REC-R (NLREACH's single-time filter 88960); of the admitted: R-pair 0, R-det 0, R-tab 88960
+CENSUS rule  0 (0) [D>=2,t=1]: 106752 laws, 106752 admitted under history-form H-REC-R (NLREACH's single-time filter 106752); of the admitted: R-pair 0, R-det 0, R-tab 106752
+PASS census rule  1: 452672 laws, 211504 admitted by NLREACH's filter (e6.out: 452672, 211504)
+CENSUS rule  1 (l nor r) [D>=2,t=2]: 224032 laws, 53288 admitted under history-form H-REC-R (NLREACH's single-time filter 53540); of the admitted: R-pair 9825, R-det 19473, R-tab 31549
+CENSUS rule  1 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  1 [D>=2,t=2] first admitted law failing rtab: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  1 (l nor r) [D=1]: 108768 laws, 64728 admitted under history-form H-REC-R (NLREACH's single-time filter 65548); of the admitted: R-pair 588, R-det 588, R-tab 10580
+CENSUS rule  1 (l nor r) [D>=2,t=1]: 119872 laws, 92416 admitted under history-form H-REC-R (NLREACH's single-time filter 92416); of the admitted: R-pair 0, R-det 732, R-tab 43972
+PASS census rule  2: 437072 laws, 253166 admitted by NLREACH's filter (e6.out: 437072, 253166)
+CENSUS rule  2 (not l and r) [D>=2,t=2]: 214416 laws, 78527 admitted under history-form H-REC-R (NLREACH's single-time filter 79310); of the admitted: R-pair 6181, R-det 8789, R-tab 50770
+CENSUS rule  2 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  2 [D>=2,t=2] first admitted law failing rtab: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  2 (not l and r) [D=1]: 105776 laws, 76848 admitted under history-form H-REC-R (NLREACH's single-time filter 78224); of the admitted: R-pair 544, R-det 544, R-tab 9728
+CENSUS rule  2 (not l and r) [D>=2,t=1]: 116880 laws, 95424 admitted under history-form H-REC-R (NLREACH's single-time filter 95632); of the admitted: R-pair 0, R-det 64, R-tab 10776
+PASS census rule  3: 442576 laws, 362776 admitted by NLREACH's filter (e6.out: 442576, 362776)
+CENSUS rule  3 (not l) [D>=2,t=2]: 218384 laws, 72780 admitted under history-form H-REC-R (NLREACH's single-time filter 145464); of the admitted: R-pair 72780, R-det 72780, R-tab 72780
+CENSUS rule  3 (not l) [D=1]: 106992 laws, 106992 admitted under history-form H-REC-R (NLREACH's single-time filter 106992); of the admitted: R-pair 0, R-det 0, R-tab 0
+CENSUS rule  3 (not l) [D>=2,t=1]: 117200 laws, 97664 admitted under history-form H-REC-R (NLREACH's single-time filter 110320); of the admitted: R-pair 0, R-det 0, R-tab 58608
+PASS census rule  4: 437072 laws, 253166 admitted by NLREACH's filter (e6.out: 437072, 253166)
+PASS census R4 law: history filter admits False, R-pair True, NLREACH filter admits False (a filter admitting R4 is defective)
+CENSUS rule  4 (l and not r) [D>=2,t=2]: 214416 laws, 78527 admitted under history-form H-REC-R (NLREACH's single-time filter 79310); of the admitted: R-pair 6181, R-det 8789, R-tab 50770
+CENSUS rule  4 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  4 [D>=2,t=2] first admitted law failing rtab: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  4 (l and not r) [D=1]: 105776 laws, 76848 admitted under history-form H-REC-R (NLREACH's single-time filter 78224); of the admitted: R-pair 544, R-det 544, R-tab 9728
+CENSUS rule  4 (l and not r) [D>=2,t=1]: 116880 laws, 95424 admitted under history-form H-REC-R (NLREACH's single-time filter 95632); of the admitted: R-pair 0, R-det 64, R-tab 10776
+PASS census rule  5: 442576 laws, 362776 admitted by NLREACH's filter (e6.out: 442576, 362776)
+CENSUS rule  5 (not r) [D>=2,t=2]: 218384 laws, 72780 admitted under history-form H-REC-R (NLREACH's single-time filter 145464); of the admitted: R-pair 72780, R-det 72780, R-tab 72780
+CENSUS rule  5 (not r) [D=1]: 106992 laws, 106992 admitted under history-form H-REC-R (NLREACH's single-time filter 106992); of the admitted: R-pair 0, R-det 0, R-tab 0
+CENSUS rule  5 (not r) [D>=2,t=1]: 117200 laws, 97664 admitted under history-form H-REC-R (NLREACH's single-time filter 110320); of the admitted: R-pair 0, R-det 0, R-tab 58608
+PASS census rule  6: 475232 laws, 292916 admitted by NLREACH's filter (e6.out: 475232, 292916)
+CENSUS rule  6 (l xor r) [D>=2,t=2]: 237568 laws, 104242 admitted under history-form H-REC-R (NLREACH's single-time filter 119532); of the admitted: R-pair 104242, R-det 104242, R-tab 104242
+CENSUS rule  6 (l xor r) [D=1]: 116320 laws, 58900 admitted under history-form H-REC-R (NLREACH's single-time filter 76744); of the admitted: R-pair 19140, R-det 19140, R-tab 19140
+CENSUS rule  6 (l xor r) [D>=2,t=1]: 121344 laws, 91128 admitted under history-form H-REC-R (NLREACH's single-time filter 96640); of the admitted: R-pair 0, R-det 0, R-tab 40768
+PASS census rule  7: 420784 laws, 255128 admitted by NLREACH's filter (e6.out: 420784, 255128)
+CENSUS rule  7 (l nand r) [D>=2,t=2]: 204928 laws, 82326 admitted under history-form H-REC-R (NLREACH's single-time filter 82460); of the admitted: R-pair 6958, R-det 7144, R-tab 28242
+CENSUS rule  7 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  7 [D>=2,t=2] first admitted law failing rtab: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  7 (l nand r) [D=1]: 101232 laws, 75236 admitted under history-form H-REC-R (NLREACH's single-time filter 77904); of the admitted: R-pair 56, R-det 56, R-tab 14608
+CENSUS rule  7 (l nand r) [D>=2,t=1]: 114624 laws, 94732 admitted under history-form H-REC-R (NLREACH's single-time filter 94764); of the admitted: R-pair 0, R-det 884, R-tab 15584
+PASS census rule  8: 415696 laws, 265548 admitted by NLREACH's filter (e6.out: 415696, 265548)
+CENSUS rule  8 (l and r) [D>=2,t=2]: 201152 laws, 89756 admitted under history-form H-REC-R (NLREACH's single-time filter 89956); of the admitted: R-pair 5503, R-det 5721, R-tab 44009
+CENSUS rule  8 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  8 [D>=2,t=2] first admitted law failing rtab: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule  8 (l and r) [D=1]: 99920 laws, 79368 admitted under history-form H-REC-R (NLREACH's single-time filter 81052); of the admitted: R-pair 36, R-det 36, R-tab 22928
+CENSUS rule  8 (l and r) [D>=2,t=1]: 114624 laws, 94540 admitted under history-form H-REC-R (NLREACH's single-time filter 94540); of the admitted: R-pair 0, R-det 0, R-tab 39296
+PASS census rule  9: 475232 laws, 292916 admitted by NLREACH's filter (e6.out: 475232, 292916)
+CENSUS rule  9 (l xnor r) [D>=2,t=2]: 237568 laws, 104242 admitted under history-form H-REC-R (NLREACH's single-time filter 119532); of the admitted: R-pair 104242, R-det 104242, R-tab 104242
+CENSUS rule  9 (l xnor r) [D=1]: 116320 laws, 58900 admitted under history-form H-REC-R (NLREACH's single-time filter 76744); of the admitted: R-pair 19140, R-det 19140, R-tab 19140
+CENSUS rule  9 (l xnor r) [D>=2,t=1]: 121344 laws, 91128 admitted under history-form H-REC-R (NLREACH's single-time filter 96640); of the admitted: R-pair 0, R-det 0, R-tab 40768
+PASS census rule 10: 442576 laws, 362776 admitted by NLREACH's filter (e6.out: 442576, 362776)
+CENSUS rule 10 (r) [D>=2,t=2]: 218384 laws, 72780 admitted under history-form H-REC-R (NLREACH's single-time filter 145464); of the admitted: R-pair 72780, R-det 72780, R-tab 72780
+CENSUS rule 10 (r) [D=1]: 106992 laws, 106992 admitted under history-form H-REC-R (NLREACH's single-time filter 106992); of the admitted: R-pair 0, R-det 0, R-tab 0
+CENSUS rule 10 (r) [D>=2,t=1]: 117200 laws, 97664 admitted under history-form H-REC-R (NLREACH's single-time filter 110320); of the admitted: R-pair 0, R-det 0, R-tab 58608
+PASS census rule 11: 425952 laws, 267259 admitted by NLREACH's filter (e6.out: 425952, 267259)
+CENSUS rule 11 (not l or r) [D>=2,t=2]: 206448 laws, 89843 admitted under history-form H-REC-R (NLREACH's single-time filter 94079); of the admitted: R-pair 3559, R-det 11461, R-tab 63411
+CENSUS rule 11 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule 11 [D>=2,t=2] first admitted law failing rtab: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule 11 (not l or r) [D=1]: 102624 laws, 71000 admitted under history-form H-REC-R (NLREACH's single-time filter 72144); of the admitted: R-pair 80, R-det 80, R-tab 12444
+CENSUS rule 11 (not l or r) [D>=2,t=1]: 116880 laws, 99708 admitted under history-form H-REC-R (NLREACH's single-time filter 101036); of the admitted: R-pair 0, R-det 16, R-tab 19340
+PASS census rule 12: 442576 laws, 362776 admitted by NLREACH's filter (e6.out: 442576, 362776)
+CENSUS rule 12 (l) [D>=2,t=2]: 218384 laws, 72780 admitted under history-form H-REC-R (NLREACH's single-time filter 145464); of the admitted: R-pair 72780, R-det 72780, R-tab 72780
+CENSUS rule 12 (l) [D=1]: 106992 laws, 106992 admitted under history-form H-REC-R (NLREACH's single-time filter 106992); of the admitted: R-pair 0, R-det 0, R-tab 0
+CENSUS rule 12 (l) [D>=2,t=1]: 117200 laws, 97664 admitted under history-form H-REC-R (NLREACH's single-time filter 110320); of the admitted: R-pair 0, R-det 0, R-tab 58608
+PASS census rule 13: 425952 laws, 267259 admitted by NLREACH's filter (e6.out: 425952, 267259)
+CENSUS rule 13 (l or not r) [D>=2,t=2]: 206448 laws, 89843 admitted under history-form H-REC-R (NLREACH's single-time filter 94079); of the admitted: R-pair 3559, R-det 11461, R-tab 63411
+CENSUS rule 13 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule 13 [D>=2,t=2] first admitted law failing rtab: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule 13 (l or not r) [D=1]: 102624 laws, 71000 admitted under history-form H-REC-R (NLREACH's single-time filter 72144); of the admitted: R-pair 80, R-det 80, R-tab 12444
+CENSUS rule 13 (l or not r) [D>=2,t=1]: 116880 laws, 99708 admitted under history-form H-REC-R (NLREACH's single-time filter 101036); of the admitted: R-pair 0, R-det 16, R-tab 19340
+PASS census rule 14: 462352 laws, 223683 admitted by NLREACH's filter (e6.out: 462352, 223683)
+CENSUS rule 14 (l or r) [D>=2,t=2]: 229536 laws, 61061 admitted under history-form H-REC-R (NLREACH's single-time filter 63015); of the admitted: R-pair 11302, R-det 18347, R-tab 38629
+CENSUS rule 14 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule 14 [D>=2,t=2] first admitted law failing rtab: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule 14 (l or r) [D=1]: 112944 laws, 67592 admitted under history-form H-REC-R (NLREACH's single-time filter 67924); of the admitted: R-pair 2748, R-det 2748, R-tab 13232
+CENSUS rule 14 (l or r) [D>=2,t=1]: 119872 laws, 92288 admitted under history-form H-REC-R (NLREACH's single-time filter 92744); of the admitted: R-pair 0, R-det 32, R-tab 6228
+PASS census rule 15: 355840 laws, 355840 admitted by NLREACH's filter (e6.out: 355840, 355840)
+CENSUS rule 15 (1) [D>=2,t=2]: 160128 laws, 160128 admitted under history-form H-REC-R (NLREACH's single-time filter 160128); of the admitted: R-pair 0, R-det 0, R-tab 160128
+CENSUS rule 15 [D>=2,t=2] first admitted law failing rpair: {'D': 2, 'k': 2, 't': 2, 'W': (), 'P': (1,), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0))}
+CENSUS rule 15 (1) [D=1]: 88960 laws, 88960 admitted under history-form H-REC-R (NLREACH's single-time filter 88960); of the admitted: R-pair 0, R-det 0, R-tab 88960
+CENSUS rule 15 (1) [D>=2,t=1]: 106752 laws, 106752 admitted under history-form H-REC-R (NLREACH's single-time filter 106752); of the admitted: R-pair 0, R-det 0, R-tab 106752
+PASS census sample: 1068 of 1068 sampled laws classified identically by rn.py
+CENSUS total [D>=2,t=2]: 3370304 laws, 1443031 admitted under history-form H-REC-R (NLREACH's single-time filter 1776925); of the admitted: R-pair 552672, R-det 590789, R-tab 1190651
+CENSUS total [D=1]: 1678192 laws, 1306308 admitted under history-form H-REC-R (NLREACH's single-time filter 1352540); of the admitted: R-pair 42956, R-det 42956, R-tab 321892
+CENSUS total [D>=2,t=1]: 1861504 laws, 1550656 admitted under history-form H-REC-R (NLREACH's single-time filter 1615864); of the admitted: R-pair 0, R-det 1808, R-tab 694784
+CENSUS LINE: 890359 of 1443031 laws admitted under history-form H-REC-R with D >= 2, t = 2 fail R-pair on their support (rules [0, 1, 2, 4, 7, 8, 11, 13, 14, 15]); T-RP does not cover them and the ring bound stays open by this route. Of the admitted laws, 252380 fail R-tab (rules [1, 2, 4, 7, 8, 11, 13, 14]).
