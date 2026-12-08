@@ -1,0 +1,9 @@
+launch: MemTotal 16087 MiB, MemAvailable 15633 MiB, swap 0 MiB, cgroup {'cgroup v2 memory.max': 'absent', 'cgroup v1 memory.limit_in_bytes of this process': '14338433024'}, disk free 1016 MiB
+aggregate cap of the run (4 C_W + C_P): 13824 MiB
+stage-4 queue: 347 candidates from order4 index 198; stage-5 queue: 548
+stage 4: 281 of 347 tasks done, 4 stopped, 62 not run; CPU 11000 s of cap 11000 s; total so far 20197 s
+stage 5: 548 of 548 tasks done, 0 stopped, 0 not run; CPU 4181 s of cap 18618 s; total so far 24381 s
+stages ended: all stages finished or reached their caps; total CPU 24381 s
+summary: done; CPU 3.4 s
+replay: all accepted True; CPU 322.8 s
+run ended; amend3/ unchanged: True; total CPU 24707 s of 39600 s
