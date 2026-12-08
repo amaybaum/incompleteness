@@ -1,0 +1,12 @@
+{
+ "R1/N=4": true,
+ "R1/N=6": true,
+ "R1/N=8": true,
+ "R2/N=4": true,
+ "R2/N=6": true,
+ "R2/N=8": true,
+ "R3/N=4": false,
+ "R3/N=6": false,
+ "R3/N=8": false,
+ "green": true
+}
