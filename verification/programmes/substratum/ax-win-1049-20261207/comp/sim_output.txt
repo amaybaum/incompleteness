@@ -1,0 +1,649 @@
+== self-test: closed-form axis maps equal the sorted-six definitions on [-6,6]^3 ==
+PASS axis map F25
+PASS axis map TOS1
+PASS axis map RZ
+PASS axis map G13
+== CC-NC (ii): synthetic residual field, NC1 = A / l~^2 on the two crest sites ==
+N=512 A=19951 synthetic NC1/(A/l^2) = 1.0000002  NC2/(A/l^2) = 1.0000002
+N=1024 A=94901 synthetic NC1/(A/l^2) = 1.0000002  NC2/(A/l^2) = 1.0000002
+N=2048 A=451428 synthetic NC1/(A/l^2) = 1.0000002  NC2/(A/l^2) = 1.0000002
+N=4096 A=2147362 synthetic NC1/(A/l^2) = 1.0000002  NC2/(A/l^2) = 1.0000002
+PASS CC-NC (ii): the NC1 check fails on the synthetic field
+PASS CC-NC (ii): the NC2 check fails on the synthetic field
+== runs ==
+N=512 p=7/4 done, site updates so far 181185
+N=512 p=2 done, site updates so far 398607
+N=512 p=9/4 done, site updates so far 579792
+N=512 p=5/2 done, site updates so far 760977
+N=1024 p=7/4 done, site updates so far 1484307
+N=1024 p=2 done, site updates so far 2352303
+N=1024 p=9/4 done, site updates so far 3075633
+N=1024 p=5/2 done, site updates so far 3798963
+N=2048 p=7/4 done, site updates so far 6111363
+N=2048 p=2 done, site updates so far 9001863
+N=2048 p=9/4 done, site updates so far 11314263
+N=2048 p=5/2 done, site updates so far 13626663
+N=4096 p=7/4 done, site updates so far 20566626
+N=4096 p=2 done, site updates so far 32133231
+N=4096 p=9/4 done, site updates so far 39073194
+N=4096 p=5/2 done, site updates so far 48326478
+
+member  N     p    A          T    tau(T)    LB_meas   LB_NC     NC1/(A/l^2)  NC2/(A/l^2)  max#nc
+F25     512 7/4        2211   142  0.227276  +0.12445  +0.00000     1.177837     2.815797  158
+TOS1    512 7/4        2211   142  0.487839  +0.48349  +0.42042     1.126219     2.073249  170
+RZ      512 7/4        2211   142  0.326551  +0.00000  +0.00000     0.000000     0.000000  0
+G13     512 7/4        2211   142  0.326551  +0.00000  +0.00000     0.000000     0.000000  0
+F25     512 2          6641   142  0.232640  +0.18077  +0.00000     0.071085     0.322548  46
+TOS1    512 2          6641   142  0.491900  +0.48986  +0.48311     0.222629     0.602654  86
+RZ      512 2          6641   142  0.058041  +0.00000  +0.00000     0.009113     0.055113  22
+G13     512 2          6641   142  0.054854  +0.00000  +0.00000     0.044265     0.233825  28
+F25     512 9/4       19951   142  0.219167  +0.20973  +0.00000     0.011961     0.084137  18
+TOS1    512 9/4       19951   142  0.492435  +0.49071  +0.49045     0.016901     0.085767  26
+RZ      512 9/4       19951   142  0.008061  +0.00000  +0.00000     0.002167     0.015505  10
+G13     512 9/4       19951   142  0.008044  +0.00000  +0.00000     0.002600     0.027735  10
+F25     512 5/2       59942   142  0.219371  +0.21749  +0.12568     0.002423     0.029079  10
+TOS1    512 5/2       59942   142  0.492434  +0.49074  +0.49074     0.004327     0.069236  2
+RZ      512 5/2       59942   142  0.000634  +0.00000  +0.00000     0.000433     0.003997  6
+G13     512 5/2       59942   142  0.000783  +0.00000  +0.00000     0.001587     0.018463  6
+F25    1024 7/4        7434   283  0.217730  +0.13874  +0.00000     1.225384     3.209999  234
+TOS1   1024 7/4        7434   283  0.489602  +0.48645  +0.43752     1.256088     2.384241  344
+RZ     1024 7/4        7434   283  0.325520  +0.00000  +0.00000     0.000000     0.000000  0
+G13    1024 7/4        7434   283  0.325520  +0.00000  +0.00000     0.000000     0.000000  0
+F25    1024 2         26561   283  0.227900  +0.19416  +0.00000     0.073827     0.427287  66
+TOS1   1024 2         26561   283  0.493530  +0.49253  +0.49084     0.124999     0.385272  116
+RZ     1024 2         26561   283  0.028183  +0.00000  +0.00000     0.012370     0.064212  58
+G13    1024 2         26561   283  0.025815  +0.00000  +0.00000     0.072916     0.377304  54
+F25    1024 9/4       94901   283  0.216820  +0.21261  +0.00778     0.012245     0.092495  30
+TOS1   1024 9/4       94901   283  0.493703  +0.49284  +0.49282     0.003280     0.061845  12
+RZ     1024 9/4       94901   283  0.004407  +0.00000  +0.00000     0.000911     0.009219  18
+G13    1024 9/4       94901   283  0.003505  +0.00000  +0.00000     0.004009     0.052961  18
+F25    1024 5/2      339079   283  0.221200  +0.21987  +0.15403     0.001193     0.027002  10
+TOS1   1024 5/2      339079   283  0.493701  +0.49286  +0.49285     0.002142     0.048465  8
+RZ     1024 5/2      339079   283  0.001351  +0.00000  +0.00000     0.000153     0.001999  10
+G13    1024 5/2      339079   283  0.000344  +0.00000  +0.00000     0.000561     0.010385  6
+F25    2048 7/4       25005   565  0.213956  +0.13985  +0.00000     2.123604     6.112769  398
+TOS1   2048 7/4       25005   565  0.491983  +0.48990  +0.44128     1.867179     3.480180  724
+RZ     2048 7/4       25005   565  0.324991  +0.00000  +0.00000     0.000000     0.000000  0
+F25    2048 2        106243   565  0.221733  +0.20280  +0.00000     0.105469     0.568372  106
+TOS1   2048 2        106243   565  0.494283  +0.49381  +0.49304     0.096680     0.368432  158
+RZ     2048 2        106243   565  0.018472  +0.00000  +0.00000     0.009766     0.057054  78
+F25    2048 9/4      451428   565  0.219572  +0.21702  +0.02677     0.005700     0.078139  26
+TOS1   2048 9/4      451428   565  0.494336  +0.49391  +0.49388     0.007814     0.044128  68
+RZ     2048 9/4      451428   565  0.000616  +0.00000  +0.00000     0.000689     0.007355  22
+F25    2048 5/2     1918118   565  0.220918  +0.22043  +0.17386     0.000703     0.017309  10
+TOS1   2048 5/2     1918118   565  0.494337  +0.49391  +0.49391     0.001028     0.032887  22
+RZ     2048 5/2     1918118   565  0.000217  +0.00000  +0.00000     0.000090     0.001290  10
+F25    4096 7/4       84104  1130  0.210994  +0.14505  +0.00000     5.170374    15.619298  746
+TOS1   4096 7/4       84104  1130  0.493800  +0.49232  +0.45686     2.161313     4.201556  1316
+F25    4096 2        424972  1130  0.221559  +0.20868  +0.00000     0.130859     0.962895  138
+TOS1   4096 2        424972  1130  0.495172  +0.49491  +0.49430     0.093750     0.339462  340
+RZ     4096 2        424972  1130  0.013613  +0.00000  +0.00000     0.007324     0.049411  114
+F25    4096 9/4     2147362  1130  0.220878  +0.21918  +0.05272     0.004600     0.097739  26
+TOS1   4096 9/4     2147362  1130  0.495197  +0.49498  +0.49497     0.004445     0.034434  84
+F25    4096 5/2    10850512  1130  0.221330  +0.22108  +0.18801     0.000490     0.014020  10
+TOS1   4096 5/2    10850512  1130  0.495198  +0.49499  +0.49498     0.000841     0.023367  64
+RZ     4096 5/2    10850512  1130  0.000025  +0.00000  +0.00000     0.000032     0.000645  10
+
+site updates (members, target and forced schemes, half ring): 48326478
+PASS resource bound: site updates <= 5e7  48326478
+== controls ==
+PASS chamber residual <= C_F on chamber sites, F25 N=512 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=512 p=7/4  rel. dev. 5.96e-13
+PASS scalar recursion S equals theta, F25 N=512 p=7/4  4.32e-14
+PASS ||c||^2 = N/2, F25 N=512 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=512 p=7/4
+PASS route: tau(T) >= max LB_meas, F25 N=512 p=7/4  0.227276 >= 0.124451
+PASS W4: LB_NC <= LB_meas, F25 N=512 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=512 p=7/4
+PASS chamber residual <= C_F on chamber sites, TOS1 N=512 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=512 p=7/4  rel. dev. 4.42e-13
+PASS scalar recursion S equals theta, TOS1 N=512 p=7/4  4.32e-14
+PASS ||c||^2 = N/2, TOS1 N=512 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=512 p=7/4
+PASS route: tau(T) >= max LB_meas, TOS1 N=512 p=7/4  0.487839 >= 0.483488
+PASS W4: LB_NC <= LB_meas, TOS1 N=512 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=512 p=7/4
+PASS chamber residual <= C_F on chamber sites, RZ N=512 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=512 p=7/4  rel. dev. 6.76e-13
+PASS scalar recursion S equals theta, RZ N=512 p=7/4  4.32e-14
+PASS ||c||^2 = N/2, RZ N=512 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=512 p=7/4
+PASS route: tau(T) >= max LB_meas, RZ N=512 p=7/4  0.326551 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=512 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=512 p=7/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=512 p=7/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=512 p=7/4  0.326551 <= 1.509272
+PASS chamber residual <= C_F on chamber sites, G13 N=512 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, G13 N=512 p=7/4  rel. dev. 6.76e-13
+PASS scalar recursion S equals theta, G13 N=512 p=7/4  4.32e-14
+PASS ||c||^2 = N/2, G13 N=512 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, G13 N=512 p=7/4
+PASS route: tau(T) >= max LB_meas, G13 N=512 p=7/4  0.326551 >= 0.000000
+PASS W4: LB_NC <= LB_meas, G13 N=512 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, G13 N=512 p=7/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), G13 N=512 p=7/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), G13 N=512 p=7/4  0.326551 <= 1.509272
+PASS chamber residual <= C_F on chamber sites, F25 N=512 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=512 p=2  rel. dev. 6.38e-13
+PASS scalar recursion S equals theta, F25 N=512 p=2  4.32e-14
+PASS ||c||^2 = N/2, F25 N=512 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=512 p=2
+PASS route: tau(T) >= max LB_meas, F25 N=512 p=2  0.232640 >= 0.180772
+PASS W4: LB_NC <= LB_meas, F25 N=512 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=512 p=2
+PASS chamber residual <= C_F on chamber sites, TOS1 N=512 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=512 p=2  rel. dev. 4.23e-13
+PASS scalar recursion S equals theta, TOS1 N=512 p=2  4.32e-14
+PASS ||c||^2 = N/2, TOS1 N=512 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=512 p=2
+PASS route: tau(T) >= max LB_meas, TOS1 N=512 p=2  0.491900 >= 0.489856
+PASS W4: LB_NC <= LB_meas, TOS1 N=512 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=512 p=2
+PASS chamber residual <= C_F on chamber sites, RZ N=512 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=512 p=2  rel. dev. 3.35e-13
+PASS scalar recursion S equals theta, RZ N=512 p=2  4.32e-14
+PASS ||c||^2 = N/2, RZ N=512 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=512 p=2
+PASS route: tau(T) >= max LB_meas, RZ N=512 p=2  0.058041 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=512 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=512 p=2
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=512 p=2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=512 p=2  0.058041 <= 0.502485
+PASS chamber residual <= C_F on chamber sites, G13 N=512 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, G13 N=512 p=2  rel. dev. 3.14e-13
+PASS scalar recursion S equals theta, G13 N=512 p=2  4.32e-14
+PASS ||c||^2 = N/2, G13 N=512 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, G13 N=512 p=2
+PASS route: tau(T) >= max LB_meas, G13 N=512 p=2  0.054854 >= 0.000000
+PASS W4: LB_NC <= LB_meas, G13 N=512 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, G13 N=512 p=2
+PASS KW-RZ: no lower bound (LB_meas <= 0), G13 N=512 p=2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), G13 N=512 p=2  0.054854 <= 0.502485
+PASS chamber residual <= C_F on chamber sites, F25 N=512 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=512 p=9/4  rel. dev. 5.58e-13
+PASS scalar recursion S equals theta, F25 N=512 p=9/4  4.32e-14
+PASS ||c||^2 = N/2, F25 N=512 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=512 p=9/4
+PASS route: tau(T) >= max LB_meas, F25 N=512 p=9/4  0.219167 >= 0.209727
+PASS W4: LB_NC <= LB_meas, F25 N=512 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=512 p=9/4
+PASS chamber residual <= C_F on chamber sites, TOS1 N=512 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=512 p=9/4  rel. dev. 4.74e-13
+PASS scalar recursion S equals theta, TOS1 N=512 p=9/4  4.32e-14
+PASS ||c||^2 = N/2, TOS1 N=512 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=512 p=9/4
+PASS route: tau(T) >= max LB_meas, TOS1 N=512 p=9/4  0.492435 >= 0.490710
+PASS W4: LB_NC <= LB_meas, TOS1 N=512 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=512 p=9/4
+PASS chamber residual <= C_F on chamber sites, RZ N=512 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=512 p=9/4  rel. dev. 3.70e-13
+PASS scalar recursion S equals theta, RZ N=512 p=9/4  4.32e-14
+PASS ||c||^2 = N/2, RZ N=512 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=512 p=9/4
+PASS route: tau(T) >= max LB_meas, RZ N=512 p=9/4  0.008061 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=512 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=512 p=9/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=512 p=9/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=512 p=9/4  0.008061 <= 0.167260
+PASS chamber residual <= C_F on chamber sites, G13 N=512 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, G13 N=512 p=9/4  rel. dev. 2.86e-13
+PASS scalar recursion S equals theta, G13 N=512 p=9/4  4.32e-14
+PASS ||c||^2 = N/2, G13 N=512 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, G13 N=512 p=9/4
+PASS route: tau(T) >= max LB_meas, G13 N=512 p=9/4  0.008044 >= 0.000000
+PASS W4: LB_NC <= LB_meas, G13 N=512 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, G13 N=512 p=9/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), G13 N=512 p=9/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), G13 N=512 p=9/4  0.008044 <= 0.167260
+PASS chamber residual <= C_F on chamber sites, F25 N=512 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=512 p=5/2  rel. dev. 5.86e-13
+PASS scalar recursion S equals theta, F25 N=512 p=5/2  4.32e-14
+PASS ||c||^2 = N/2, F25 N=512 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=512 p=5/2
+PASS route: tau(T) >= max LB_meas, F25 N=512 p=5/2  0.219371 >= 0.217489
+PASS W4: LB_NC <= LB_meas, F25 N=512 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=512 p=5/2
+PASS KW-AXCH: P-AX explicit bound LB_NC <= tau(T), F25 N=512 p=5/2  0.125684 <= 0.219371
+PASS chamber residual <= C_F on chamber sites, TOS1 N=512 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=512 p=5/2  rel. dev. 4.42e-13
+PASS scalar recursion S equals theta, TOS1 N=512 p=5/2  4.32e-14
+PASS ||c||^2 = N/2, TOS1 N=512 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=512 p=5/2
+PASS route: tau(T) >= max LB_meas, TOS1 N=512 p=5/2  0.492434 >= 0.490742
+PASS W4: LB_NC <= LB_meas, TOS1 N=512 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=512 p=5/2
+PASS KW-AXCH: P-AX explicit bound LB_NC <= tau(T), TOS1 N=512 p=5/2  0.490742 <= 0.492434
+PASS chamber residual <= C_F on chamber sites, RZ N=512 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=512 p=5/2  rel. dev. 2.38e-13
+PASS scalar recursion S equals theta, RZ N=512 p=5/2  4.32e-14
+PASS ||c||^2 = N/2, RZ N=512 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=512 p=5/2
+PASS route: tau(T) >= max LB_meas, RZ N=512 p=5/2  0.000634 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=512 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=512 p=5/2
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=512 p=5/2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=512 p=5/2  0.000634 <= 0.055670
+PASS chamber residual <= C_F on chamber sites, G13 N=512 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, G13 N=512 p=5/2  rel. dev. 2.22e-13
+PASS scalar recursion S equals theta, G13 N=512 p=5/2  4.32e-14
+PASS ||c||^2 = N/2, G13 N=512 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, G13 N=512 p=5/2
+PASS route: tau(T) >= max LB_meas, G13 N=512 p=5/2  0.000783 >= 0.000000
+PASS W4: LB_NC <= LB_meas, G13 N=512 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, G13 N=512 p=5/2
+PASS KW-RZ: no lower bound (LB_meas <= 0), G13 N=512 p=5/2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), G13 N=512 p=5/2  0.000783 <= 0.055670
+PASS chamber residual <= C_F on chamber sites, F25 N=1024 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=1024 p=7/4  rel. dev. 2.50e-12
+PASS scalar recursion S equals theta, F25 N=1024 p=7/4  1.51e-13
+PASS ||c||^2 = N/2, F25 N=1024 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=1024 p=7/4
+PASS route: tau(T) >= max LB_meas, F25 N=1024 p=7/4  0.217730 >= 0.138738
+PASS W4: LB_NC <= LB_meas, F25 N=1024 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=1024 p=7/4
+PASS chamber residual <= C_F on chamber sites, TOS1 N=1024 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=1024 p=7/4  rel. dev. 1.57e-12
+PASS scalar recursion S equals theta, TOS1 N=1024 p=7/4  2.15e-13
+PASS ||c||^2 = N/2, TOS1 N=1024 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=1024 p=7/4
+PASS route: tau(T) >= max LB_meas, TOS1 N=1024 p=7/4  0.489602 >= 0.486453
+PASS W4: LB_NC <= LB_meas, TOS1 N=1024 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=1024 p=7/4
+PASS chamber residual <= C_F on chamber sites, RZ N=1024 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=1024 p=7/4  rel. dev. 1.63e-12
+PASS scalar recursion S equals theta, RZ N=1024 p=7/4  4.72e-14
+PASS ||c||^2 = N/2, RZ N=1024 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=1024 p=7/4
+PASS route: tau(T) >= max LB_meas, RZ N=1024 p=7/4  0.325520 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=1024 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=1024 p=7/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=1024 p=7/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=1024 p=7/4  0.325520 <= 1.789212
+PASS chamber residual <= C_F on chamber sites, G13 N=1024 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, G13 N=1024 p=7/4  rel. dev. 1.63e-12
+PASS scalar recursion S equals theta, G13 N=1024 p=7/4  4.72e-14
+PASS ||c||^2 = N/2, G13 N=1024 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, G13 N=1024 p=7/4
+PASS route: tau(T) >= max LB_meas, G13 N=1024 p=7/4  0.325520 >= 0.000000
+PASS W4: LB_NC <= LB_meas, G13 N=1024 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, G13 N=1024 p=7/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), G13 N=1024 p=7/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), G13 N=1024 p=7/4  0.325520 <= 1.789212
+PASS chamber residual <= C_F on chamber sites, F25 N=1024 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=1024 p=2  rel. dev. 2.70e-12
+PASS scalar recursion S equals theta, F25 N=1024 p=2  1.51e-13
+PASS ||c||^2 = N/2, F25 N=1024 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=1024 p=2
+PASS route: tau(T) >= max LB_meas, F25 N=1024 p=2  0.227900 >= 0.194157
+PASS W4: LB_NC <= LB_meas, F25 N=1024 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=1024 p=2
+PASS chamber residual <= C_F on chamber sites, TOS1 N=1024 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=1024 p=2  rel. dev. 1.68e-12
+PASS scalar recursion S equals theta, TOS1 N=1024 p=2  2.15e-13
+PASS ||c||^2 = N/2, TOS1 N=1024 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=1024 p=2
+PASS route: tau(T) >= max LB_meas, TOS1 N=1024 p=2  0.493530 >= 0.492529
+PASS W4: LB_NC <= LB_meas, TOS1 N=1024 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=1024 p=2
+PASS chamber residual <= C_F on chamber sites, RZ N=1024 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=1024 p=2  rel. dev. 8.35e-13
+PASS scalar recursion S equals theta, RZ N=1024 p=2  4.72e-14
+PASS ||c||^2 = N/2, RZ N=1024 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=1024 p=2
+PASS route: tau(T) >= max LB_meas, RZ N=1024 p=2  0.028183 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=1024 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=1024 p=2
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=1024 p=2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=1024 p=2  0.028183 <= 0.500772
+PASS chamber residual <= C_F on chamber sites, G13 N=1024 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, G13 N=1024 p=2  rel. dev. 9.86e-13
+PASS scalar recursion S equals theta, G13 N=1024 p=2  4.72e-14
+PASS ||c||^2 = N/2, G13 N=1024 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, G13 N=1024 p=2
+PASS route: tau(T) >= max LB_meas, G13 N=1024 p=2  0.025815 >= 0.000000
+PASS W4: LB_NC <= LB_meas, G13 N=1024 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, G13 N=1024 p=2
+PASS KW-RZ: no lower bound (LB_meas <= 0), G13 N=1024 p=2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), G13 N=1024 p=2  0.025815 <= 0.500772
+PASS chamber residual <= C_F on chamber sites, F25 N=1024 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=1024 p=9/4  rel. dev. 2.54e-12
+PASS scalar recursion S equals theta, F25 N=1024 p=9/4  1.51e-13
+PASS ||c||^2 = N/2, F25 N=1024 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=1024 p=9/4
+PASS route: tau(T) >= max LB_meas, F25 N=1024 p=9/4  0.216820 >= 0.212610
+PASS W4: LB_NC <= LB_meas, F25 N=1024 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=1024 p=9/4
+PASS chamber residual <= C_F on chamber sites, TOS1 N=1024 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=1024 p=9/4  rel. dev. 1.27e-12
+PASS scalar recursion S equals theta, TOS1 N=1024 p=9/4  2.15e-13
+PASS ||c||^2 = N/2, TOS1 N=1024 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=1024 p=9/4
+PASS route: tau(T) >= max LB_meas, TOS1 N=1024 p=9/4  0.493703 >= 0.492839
+PASS W4: LB_NC <= LB_meas, TOS1 N=1024 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=1024 p=9/4
+PASS chamber residual <= C_F on chamber sites, RZ N=1024 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=1024 p=9/4  rel. dev. 7.55e-13
+PASS scalar recursion S equals theta, RZ N=1024 p=9/4  4.72e-14
+PASS ||c||^2 = N/2, RZ N=1024 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=1024 p=9/4
+PASS route: tau(T) >= max LB_meas, RZ N=1024 p=9/4  0.004407 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=1024 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=1024 p=9/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=1024 p=9/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=1024 p=9/4  0.004407 <= 0.140157
+PASS chamber residual <= C_F on chamber sites, G13 N=1024 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, G13 N=1024 p=9/4  rel. dev. 1.10e-12
+PASS scalar recursion S equals theta, G13 N=1024 p=9/4  4.72e-14
+PASS ||c||^2 = N/2, G13 N=1024 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, G13 N=1024 p=9/4
+PASS route: tau(T) >= max LB_meas, G13 N=1024 p=9/4  0.003505 >= 0.000000
+PASS W4: LB_NC <= LB_meas, G13 N=1024 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, G13 N=1024 p=9/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), G13 N=1024 p=9/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), G13 N=1024 p=9/4  0.003505 <= 0.140157
+PASS chamber residual <= C_F on chamber sites, F25 N=1024 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=1024 p=5/2  rel. dev. 2.24e-12
+PASS scalar recursion S equals theta, F25 N=1024 p=5/2  1.51e-13
+PASS ||c||^2 = N/2, F25 N=1024 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=1024 p=5/2
+PASS route: tau(T) >= max LB_meas, F25 N=1024 p=5/2  0.221200 >= 0.219868
+PASS W4: LB_NC <= LB_meas, F25 N=1024 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=1024 p=5/2
+PASS KW-AXCH: P-AX explicit bound LB_NC <= tau(T), F25 N=1024 p=5/2  0.154033 <= 0.221200
+PASS chamber residual <= C_F on chamber sites, TOS1 N=1024 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=1024 p=5/2  rel. dev. 1.35e-12
+PASS scalar recursion S equals theta, TOS1 N=1024 p=5/2  2.15e-13
+PASS ||c||^2 = N/2, TOS1 N=1024 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=1024 p=5/2
+PASS route: tau(T) >= max LB_meas, TOS1 N=1024 p=5/2  0.493701 >= 0.492856
+PASS W4: LB_NC <= LB_meas, TOS1 N=1024 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=1024 p=5/2
+PASS KW-AXCH: P-AX explicit bound LB_NC <= tau(T), TOS1 N=1024 p=5/2  0.492854 <= 0.493701
+PASS chamber residual <= C_F on chamber sites, RZ N=1024 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=1024 p=5/2  rel. dev. 1.96e-13
+PASS scalar recursion S equals theta, RZ N=1024 p=5/2  4.72e-14
+PASS ||c||^2 = N/2, RZ N=1024 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=1024 p=5/2
+PASS route: tau(T) >= max LB_meas, RZ N=1024 p=5/2  0.001351 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=1024 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=1024 p=5/2
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=1024 p=5/2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=1024 p=5/2  0.001351 <= 0.039227
+PASS chamber residual <= C_F on chamber sites, G13 N=1024 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, G13 N=1024 p=5/2  rel. dev. 5.90e-13
+PASS scalar recursion S equals theta, G13 N=1024 p=5/2  4.72e-14
+PASS ||c||^2 = N/2, G13 N=1024 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, G13 N=1024 p=5/2
+PASS route: tau(T) >= max LB_meas, G13 N=1024 p=5/2  0.000344 >= 0.000000
+PASS W4: LB_NC <= LB_meas, G13 N=1024 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, G13 N=1024 p=5/2
+PASS KW-RZ: no lower bound (LB_meas <= 0), G13 N=1024 p=5/2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), G13 N=1024 p=5/2  0.000344 <= 0.039227
+PASS chamber residual <= C_F on chamber sites, F25 N=2048 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=2048 p=7/4  rel. dev. 3.49e-12
+PASS scalar recursion S equals theta, F25 N=2048 p=7/4  7.24e-13
+PASS ||c||^2 = N/2, F25 N=2048 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=2048 p=7/4
+PASS route: tau(T) >= max LB_meas, F25 N=2048 p=7/4  0.213956 >= 0.139854
+PASS W4: LB_NC <= LB_meas, F25 N=2048 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=2048 p=7/4
+PASS chamber residual <= C_F on chamber sites, TOS1 N=2048 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=2048 p=7/4  rel. dev. 3.88e-12
+PASS scalar recursion S equals theta, TOS1 N=2048 p=7/4  7.24e-13
+PASS ||c||^2 = N/2, TOS1 N=2048 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=2048 p=7/4
+PASS route: tau(T) >= max LB_meas, TOS1 N=2048 p=7/4  0.491983 >= 0.489896
+PASS W4: LB_NC <= LB_meas, TOS1 N=2048 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=2048 p=7/4
+PASS chamber residual <= C_F on chamber sites, RZ N=2048 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=2048 p=7/4  rel. dev. 2.32e-11
+PASS scalar recursion S equals theta, RZ N=2048 p=7/4  7.24e-13
+PASS ||c||^2 = N/2, RZ N=2048 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=2048 p=7/4
+PASS route: tau(T) >= max LB_meas, RZ N=2048 p=7/4  0.324991 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=2048 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=2048 p=7/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=2048 p=7/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=2048 p=7/4  0.324991 <= 2.123975
+PASS chamber residual <= C_F on chamber sites, F25 N=2048 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=2048 p=2  rel. dev. 3.31e-12
+PASS scalar recursion S equals theta, F25 N=2048 p=2  7.24e-13
+PASS ||c||^2 = N/2, F25 N=2048 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=2048 p=2
+PASS route: tau(T) >= max LB_meas, F25 N=2048 p=2  0.221733 >= 0.202798
+PASS W4: LB_NC <= LB_meas, F25 N=2048 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=2048 p=2
+PASS chamber residual <= C_F on chamber sites, TOS1 N=2048 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=2048 p=2  rel. dev. 2.73e-12
+PASS scalar recursion S equals theta, TOS1 N=2048 p=2  7.24e-13
+PASS ||c||^2 = N/2, TOS1 N=2048 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=2048 p=2
+PASS route: tau(T) >= max LB_meas, TOS1 N=2048 p=2  0.494283 >= 0.493812
+PASS W4: LB_NC <= LB_meas, TOS1 N=2048 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=2048 p=2
+PASS chamber residual <= C_F on chamber sites, RZ N=2048 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=2048 p=2  rel. dev. 1.16e-11
+PASS scalar recursion S equals theta, RZ N=2048 p=2  7.24e-13
+PASS ||c||^2 = N/2, RZ N=2048 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=2048 p=2
+PASS route: tau(T) >= max LB_meas, RZ N=2048 p=2  0.018472 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=2048 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=2048 p=2
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=2048 p=2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=2048 p=2  0.018472 <= 0.499892
+PASS chamber residual <= C_F on chamber sites, F25 N=2048 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=2048 p=9/4  rel. dev. 2.22e-12
+PASS scalar recursion S equals theta, F25 N=2048 p=9/4  7.24e-13
+PASS ||c||^2 = N/2, F25 N=2048 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=2048 p=9/4
+PASS route: tau(T) >= max LB_meas, F25 N=2048 p=9/4  0.219572 >= 0.217025
+PASS W4: LB_NC <= LB_meas, F25 N=2048 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=2048 p=9/4
+PASS chamber residual <= C_F on chamber sites, TOS1 N=2048 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=2048 p=9/4  rel. dev. 3.18e-12
+PASS scalar recursion S equals theta, TOS1 N=2048 p=9/4  7.24e-13
+PASS ||c||^2 = N/2, TOS1 N=2048 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=2048 p=9/4
+PASS route: tau(T) >= max LB_meas, TOS1 N=2048 p=9/4  0.494336 >= 0.493908
+PASS W4: LB_NC <= LB_meas, TOS1 N=2048 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=2048 p=9/4
+PASS chamber residual <= C_F on chamber sites, RZ N=2048 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=2048 p=9/4  rel. dev. 1.16e-11
+PASS scalar recursion S equals theta, RZ N=2048 p=9/4  7.24e-13
+PASS ||c||^2 = N/2, RZ N=2048 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=2048 p=9/4
+PASS route: tau(T) >= max LB_meas, RZ N=2048 p=9/4  0.000616 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=2048 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=2048 p=9/4
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=2048 p=9/4  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=2048 p=9/4  0.000616 <= 0.117649
+PASS chamber residual <= C_F on chamber sites, F25 N=2048 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=2048 p=5/2  rel. dev. 2.68e-12
+PASS scalar recursion S equals theta, F25 N=2048 p=5/2  7.24e-13
+PASS ||c||^2 = N/2, F25 N=2048 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=2048 p=5/2
+PASS route: tau(T) >= max LB_meas, F25 N=2048 p=5/2  0.220918 >= 0.220433
+PASS W4: LB_NC <= LB_meas, F25 N=2048 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=2048 p=5/2
+PASS KW-AXCH: P-AX explicit bound LB_NC <= tau(T), F25 N=2048 p=5/2  0.173861 <= 0.220918
+PASS chamber residual <= C_F on chamber sites, TOS1 N=2048 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=2048 p=5/2  rel. dev. 3.86e-12
+PASS scalar recursion S equals theta, TOS1 N=2048 p=5/2  7.24e-13
+PASS ||c||^2 = N/2, TOS1 N=2048 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=2048 p=5/2
+PASS route: tau(T) >= max LB_meas, TOS1 N=2048 p=5/2  0.494337 >= 0.493914
+PASS W4: LB_NC <= LB_meas, TOS1 N=2048 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=2048 p=5/2
+PASS KW-AXCH: P-AX explicit bound LB_NC <= tau(T), TOS1 N=2048 p=5/2  0.493912 <= 0.494337
+PASS chamber residual <= C_F on chamber sites, RZ N=2048 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=2048 p=5/2  rel. dev. 1.22e-11
+PASS scalar recursion S equals theta, RZ N=2048 p=5/2  7.24e-13
+PASS ||c||^2 = N/2, RZ N=2048 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=2048 p=5/2
+PASS route: tau(T) >= max LB_meas, RZ N=2048 p=5/2  0.000217 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=2048 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=2048 p=5/2
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=2048 p=5/2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=2048 p=5/2  0.000217 <= 0.027689
+PASS chamber residual <= C_F on chamber sites, F25 N=4096 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=4096 p=7/4  rel. dev. 2.40e-11
+PASS scalar recursion S equals theta, F25 N=4096 p=7/4  1.16e-12
+PASS ||c||^2 = N/2, F25 N=4096 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=4096 p=7/4
+PASS route: tau(T) >= max LB_meas, F25 N=4096 p=7/4  0.210994 >= 0.145047
+PASS W4: LB_NC <= LB_meas, F25 N=4096 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=4096 p=7/4
+PASS chamber residual <= C_F on chamber sites, TOS1 N=4096 p=7/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=4096 p=7/4  rel. dev. 2.32e-11
+PASS scalar recursion S equals theta, TOS1 N=4096 p=7/4  1.16e-12
+PASS ||c||^2 = N/2, TOS1 N=4096 p=7/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=4096 p=7/4
+PASS route: tau(T) >= max LB_meas, TOS1 N=4096 p=7/4  0.493800 >= 0.492324
+PASS W4: LB_NC <= LB_meas, TOS1 N=4096 p=7/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=4096 p=7/4
+PASS chamber residual <= C_F on chamber sites, F25 N=4096 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=4096 p=2  rel. dev. 2.25e-11
+PASS scalar recursion S equals theta, F25 N=4096 p=2  1.16e-12
+PASS ||c||^2 = N/2, F25 N=4096 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=4096 p=2
+PASS route: tau(T) >= max LB_meas, F25 N=4096 p=2  0.221559 >= 0.208681
+PASS W4: LB_NC <= LB_meas, F25 N=4096 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=4096 p=2
+PASS chamber residual <= C_F on chamber sites, TOS1 N=4096 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=4096 p=2  rel. dev. 2.08e-11
+PASS scalar recursion S equals theta, TOS1 N=4096 p=2  1.16e-12
+PASS ||c||^2 = N/2, TOS1 N=4096 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=4096 p=2
+PASS route: tau(T) >= max LB_meas, TOS1 N=4096 p=2  0.495172 >= 0.494915
+PASS W4: LB_NC <= LB_meas, TOS1 N=4096 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=4096 p=2
+PASS chamber residual <= C_F on chamber sites, RZ N=4096 p=2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=4096 p=2  rel. dev. 1.53e-11
+PASS scalar recursion S equals theta, RZ N=4096 p=2  1.16e-12
+PASS ||c||^2 = N/2, RZ N=4096 p=2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=4096 p=2
+PASS route: tau(T) >= max LB_meas, RZ N=4096 p=2  0.013613 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=4096 p=2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=4096 p=2
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=4096 p=2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=4096 p=2  0.013613 <= 0.500335
+PASS chamber residual <= C_F on chamber sites, F25 N=4096 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=4096 p=9/4  rel. dev. 2.51e-11
+PASS scalar recursion S equals theta, F25 N=4096 p=9/4  1.16e-12
+PASS ||c||^2 = N/2, F25 N=4096 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=4096 p=9/4
+PASS route: tau(T) >= max LB_meas, F25 N=4096 p=9/4  0.220878 >= 0.219183
+PASS W4: LB_NC <= LB_meas, F25 N=4096 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=4096 p=9/4
+PASS chamber residual <= C_F on chamber sites, TOS1 N=4096 p=9/4
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=4096 p=9/4  rel. dev. 2.22e-11
+PASS scalar recursion S equals theta, TOS1 N=4096 p=9/4  1.16e-12
+PASS ||c||^2 = N/2, TOS1 N=4096 p=9/4
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=4096 p=9/4
+PASS route: tau(T) >= max LB_meas, TOS1 N=4096 p=9/4  0.495197 >= 0.494983
+PASS W4: LB_NC <= LB_meas, TOS1 N=4096 p=9/4
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=4096 p=9/4
+PASS chamber residual <= C_F on chamber sites, F25 N=4096 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, F25 N=4096 p=5/2  rel. dev. 2.29e-11
+PASS scalar recursion S equals theta, F25 N=4096 p=5/2  1.16e-12
+PASS ||c||^2 = N/2, F25 N=4096 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, F25 N=4096 p=5/2
+PASS route: tau(T) >= max LB_meas, F25 N=4096 p=5/2  0.221330 >= 0.221079
+PASS W4: LB_NC <= LB_meas, F25 N=4096 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, F25 N=4096 p=5/2
+PASS KW-AXCH: P-AX explicit bound LB_NC <= tau(T), F25 N=4096 p=5/2  0.188009 <= 0.221330
+PASS chamber residual <= C_F on chamber sites, TOS1 N=4096 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, TOS1 N=4096 p=5/2  rel. dev. 2.10e-11
+PASS scalar recursion S equals theta, TOS1 N=4096 p=5/2  1.16e-12
+PASS ||c||^2 = N/2, TOS1 N=4096 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, TOS1 N=4096 p=5/2
+PASS route: tau(T) >= max LB_meas, TOS1 N=4096 p=5/2  0.495198 >= 0.494985
+PASS W4: LB_NC <= LB_meas, TOS1 N=4096 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, TOS1 N=4096 p=5/2
+PASS KW-AXCH: P-AX explicit bound LB_NC <= tau(T), TOS1 N=4096 p=5/2  0.494984 <= 0.495198
+PASS chamber residual <= C_F on chamber sites, RZ N=4096 p=5/2
+PASS W2 on the trajectory: projection equals the forced scalar recursion, RZ N=4096 p=5/2  rel. dev. 1.15e-11
+PASS scalar recursion S equals theta, RZ N=4096 p=5/2  1.16e-12
+PASS ||c||^2 = N/2, RZ N=4096 p=5/2
+PASS route: RMS(t) >= LB_meas(t) at every t <= T, RZ N=4096 p=5/2
+PASS route: tau(T) >= max LB_meas, RZ N=4096 p=5/2  0.000025 >= 0.000000
+PASS W4: LB_NC <= LB_meas, RZ N=4096 p=5/2
+PASS upper half: RMS(t) <= UB(t) at every t <= T, RZ N=4096 p=5/2
+PASS KW-RZ: no lower bound (LB_meas <= 0), RZ N=4096 p=5/2  0.000e+00
+PASS KW-RZ: tau(T) <= T(T-1)/(6A) + E(T)/A (EL Theorem 6), RZ N=4096 p=5/2  0.000025 <= 0.019596
+PASS KW-TOS1 p=2: |tau - c_P(1)| at N=4096 <= half its value at N=512, and <= 0.005  0.00368 -> 0.00041
+PASS KW-TOS1 p=9/4: |tau - c_P(1)| at N=4096 <= half its value at N=512, and <= 0.005  0.00315 -> 0.00038
+PASS KW-TOS1 p=5/2: |tau - c_P(1)| at N=4096 <= half its value at N=512, and <= 0.005  0.00315 -> 0.00038
+PASS CC-SHARP: forcing |r| <= 2/5, N=512 A=6641  0.2667
+PASS CC-SHARP: tau(T) of the forced 3/5-scheme <= 1e-3, N=512 A=6641  7.96e-05 (+ float bound 2.9e-10)
+PASS CC-SHARP: W6 projection carried (|<z - phi, c>| / |a0| < 1e-9), N=512 A=6641  1.23e-14
+PASS CC-SHARP: the residual-agnostic bound (|r| <= 2/5 only) does not fire, N=512 A=6641  0.0000
+PASS CC-SHARP: forcing |r| <= 2/5, N=1024 A=26561  0.2667
+PASS CC-SHARP: tau(T) of the forced 3/5-scheme <= 1e-3, N=1024 A=26561  1.81e-05 (+ float bound 1.2e-09)
+PASS CC-SHARP: W6 projection carried (|<z - phi, c>| / |a0| < 1e-9), N=1024 A=26561  3.78e-14
+PASS CC-SHARP: the residual-agnostic bound (|r| <= 2/5 only) does not fire, N=1024 A=26561  0.0000
+PASS CC-SHARP: forcing |r| <= 2/5, N=2048 A=106243  0.2667
+PASS CC-SHARP: tau(T) of the forced 3/5-scheme <= 1e-3, N=2048 A=106243  4.26e-06 (+ float bound 4.7e-09)
+PASS CC-SHARP: W6 projection carried (|<z - phi, c>| / |a0| < 1e-9), N=2048 A=106243  2.46e-14
+PASS CC-SHARP: the residual-agnostic bound (|r| <= 2/5 only) does not fire, N=2048 A=106243  0.0000
+PASS CC-SHARP: forcing |r| <= 2/5, N=4096 A=424972  0.2667
+PASS CC-SHARP: tau(T) of the forced 3/5-scheme <= 1e-3, N=4096 A=424972  1.06e-06 (+ float bound 1.9e-08)
+PASS CC-SHARP: W6 projection carried (|<z - phi, c>| / |a0| < 1e-9), N=4096 A=424972  4.90e-15
+PASS CC-SHARP: the residual-agnostic bound (|r| <= 2/5 only) does not fire, N=4096 A=424972  0.0000
+== the finite NC check (exact) ==
+F25   p=7/4  NC1/(A/l^2): 1.17784, 1.22538, 2.12360, 5.17037  decreasing: False;  NC2/(A/l^2): 2.81580, 3.21000, 6.11277, 15.61930  decreasing: False
+F25   p=2    NC1/(A/l^2): 0.07109, 0.07383, 0.10547, 0.13086  decreasing: False;  NC2/(A/l^2): 0.32255, 0.42729, 0.56837, 0.96290  decreasing: False
+F25   p=9/4  NC1/(A/l^2): 0.01196, 0.01224, 0.00570, 0.00460  decreasing: False;  NC2/(A/l^2): 0.08414, 0.09249, 0.07814, 0.09774  decreasing: False
+F25   p=5/2  NC1/(A/l^2): 0.00242, 0.00119, 0.00070, 0.00049  decreasing: True;  NC2/(A/l^2): 0.02908, 0.02700, 0.01731, 0.01402  decreasing: True
+TOS1  p=7/4  NC1/(A/l^2): 1.12622, 1.25609, 1.86718, 2.16131  decreasing: False;  NC2/(A/l^2): 2.07325, 2.38424, 3.48018, 4.20156  decreasing: False
+TOS1  p=2    NC1/(A/l^2): 0.22263, 0.12500, 0.09668, 0.09375  decreasing: True;  NC2/(A/l^2): 0.60265, 0.38527, 0.36843, 0.33946  decreasing: True
+TOS1  p=9/4  NC1/(A/l^2): 0.01690, 0.00328, 0.00781, 0.00445  decreasing: False;  NC2/(A/l^2): 0.08577, 0.06184, 0.04413, 0.03443  decreasing: True
+TOS1  p=5/2  NC1/(A/l^2): 0.00433, 0.00214, 0.00103, 0.00084  decreasing: True;  NC2/(A/l^2): 0.06924, 0.04847, 0.03289, 0.02337  decreasing: True
+PASS CC-NC (i): the NC1 check fails at p = 7/4, F25
+PASS CC-NC (i): the NC2 check fails at p = 7/4, F25
+PASS CC-NC (i): the NC1 check fails at p = 7/4, TOS1
+PASS CC-NC (i): the NC2 check fails at p = 7/4, TOS1
+== descriptive, added after the first run (no check or verdict reads it) ==
+PC1 = max_s |<r(s), c>| / N / (A/l^2); Duhamel terms max_t sum_{s<t} (t-s)|<r(s),c>| / |a0| (measured)
+and max_t sum_{s<t} (t-s)(N C_F + sum_nc |r(s)|) / |a0| (W4 bound)
+F25   N=  512 p=7/4  PC1 0.191845  Duhamel measured 0.13833  W4 bound 3.80494
+TOS1  N=  512 p=7/4  PC1 0.172673  Duhamel measured 0.01933  W4 bound 0.10852
+F25   N=  512 p=2    PC1 0.077249  Duhamel measured 0.05869  W4 bound 1.23848
+TOS1  N=  512 p=2    PC1 0.068739  Duhamel measured 0.01032  W4 bound 0.01987
+F25   N=  512 p=9/4  PC1 0.017327  Duhamel measured 0.01773  W4 bound 0.40540
+TOS1  N=  512 p=9/4  PC1 0.005200  Duhamel measured 0.00911  W4 bound 0.00947
+F25   N=  512 p=5/2  PC1 0.007223  Duhamel measured 0.00676  W4 bound 0.13659
+TOS1  N=  512 p=5/2  PC1 0.004327  Duhamel measured 0.00907  W4 bound 0.00907
+F25   N= 1024 p=7/4  PC1 0.176817  Duhamel measured 0.11731  W4 bound 4.64237
+TOS1  N= 1024 p=7/4  PC1 0.065496  Duhamel measured 0.01359  W4 bound 0.08279
+F25   N= 1024 p=2    PC1 0.076627  Duhamel measured 0.03893  W4 bound 1.21998
+TOS1  N= 1024 p=2    PC1 0.021949  Duhamel measured 0.00500  W4 bound 0.00738
+F25   N= 1024 p=9/4  PC1 0.012612  Duhamel measured 0.01283  W4 bound 0.33798
+TOS1  N= 1024 p=9/4  PC1 0.002733  Duhamel measured 0.00456  W4 bound 0.00458
+F25   N= 1024 p=5/2  PC1 0.003193  Duhamel measured 0.00257  W4 bound 0.09567
+TOS1  N= 1024 p=5/2  PC1 0.002142  Duhamel measured 0.00453  W4 bound 0.00454
+F25   N= 2048 p=7/4  PC1 0.328221  Duhamel measured 0.11531  W4 bound 5.70557
+TOS1  N= 2048 p=7/4  PC1 0.102556  Duhamel measured 0.00795  W4 bound 0.07670
+F25   N= 2048 p=2    PC1 0.082895  Duhamel measured 0.02630  W4 bound 1.22335
+TOS1  N= 2048 p=2    PC1 0.009643  Duhamel measured 0.00241  W4 bound 0.00350
+F25   N= 2048 p=9/4  PC1 0.012402  Duhamel measured 0.00618  W4 bound 0.28407
+TOS1  N= 2048 p=9/4  PC1 0.001379  Duhamel measured 0.00227  W4 bound 0.00232
+F25   N= 2048 p=5/2  PC1 0.001967  Duhamel measured 0.00136  W4 bound 0.06722
+TOS1  N= 2048 p=5/2  PC1 0.001028  Duhamel measured 0.00227  W4 bound 0.00227
+F25   N= 4096 p=7/4  PC1 0.413533  Duhamel measured 0.10818  W4 bound 6.99305
+TOS1  N= 4096 p=7/4  PC1 0.068268  Duhamel measured 0.00490  W4 bound 0.05505
+F25   N= 4096 p=2    PC1 0.084430  Duhamel measured 0.01818  W4 bound 1.22373
+TOS1  N= 4096 p=2    PC1 0.007612  Duhamel measured 0.00123  W4 bound 0.00210
+F25   N= 4096 p=9/4  PC1 0.005300  Duhamel measured 0.00333  W4 bound 0.23891
+TOS1  N= 4096 p=9/4  PC1 0.000580  Duhamel measured 0.00114  W4 bound 0.00116
+F25   N= 4096 p=5/2  PC1 0.000857  Duhamel measured 0.00065  W4 bound 0.04742
+TOS1  N= 4096 p=5/2  PC1 0.000516  Duhamel measured 0.00113  W4 bound 0.00114
+== generated lines ==
+Route refuted (simulated tau below the explicit finite bound from measured <r, c>): no
+Finite NC check, F25, p = 2: NC1 fails, NC2 fails
+Finite NC check, F25, p = 9/4: NC1 fails, NC2 fails
+Finite NC check, F25, p = 5/2: NC1 passes, NC2 passes
+Finite NC check, TOS1, p = 2: NC1 passes, NC2 passes
+Finite NC check, TOS1, p = 9/4: NC1 fails, NC2 passes
+Finite NC check, TOS1, p = 5/2: NC1 passes, NC2 passes
+ALL CONTROLS GREEN

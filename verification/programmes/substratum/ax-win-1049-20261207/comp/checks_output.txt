@@ -1,0 +1,41 @@
+== KW-EXACT: W1 and W2 on N = 4 and N = 6, exact ==
+PASS N=4: c is an eigenvector of the ring Laplacian with mu = -2
+PASS KW-EXACT W1, N=4: <lap y, c> = mu <y, c> on all 2401 slices
+PASS KW-EXACT W1 mutated (mu + 1/2), N=4: fails on at least one slice  2058 failing slices
+PASS KW-EXACT W2 F25, N=4: projected recursion exact on 21609 (y(t), y(t-1)) pairs
+PASS KW-EXACT W2 F25 mutated (mu + 1/2), N=4: fails on at least one pair  18522 failing pairs
+PASS KW-EXACT W2 RZ, N=4: projected recursion exact on 21609 (y(t), y(t-1)) pairs
+PASS KW-EXACT W2 RZ mutated (mu + 1/2), N=4: fails on at least one pair  18522 failing pairs
+PASS KW-EXACT W2 TOS1, N=4: projected recursion exact on 21609 (y(t), y(t-1)) pairs
+PASS KW-EXACT W2 TOS1 mutated (mu + 1/2), N=4: fails on at least one pair  18522 failing pairs
+PASS N=6: c is an eigenvector of the ring Laplacian with mu = -1
+PASS KW-EXACT W1, N=6: <lap y, c> = mu <y, c> on all 117649 slices
+PASS KW-EXACT W1 mutated (mu + 1/2), N=6: fails on at least one slice  111146 failing slices
+PASS KW-EXACT W2 F25, N=6: projected recursion exact on 1529437 (y(t), y(t-1)) pairs
+PASS KW-EXACT W2 F25 mutated (mu + 1/2), N=6: fails on at least one pair  1444898 failing pairs
+PASS KW-EXACT W2 RZ, N=6: projected recursion exact on 1529437 (y(t), y(t-1)) pairs
+PASS KW-EXACT W2 RZ mutated (mu + 1/2), N=6: fails on at least one pair  1444898 failing pairs
+PASS KW-EXACT W2 TOS1, N=6: projected recursion exact on 1529437 (y(t), y(t-1)) pairs
+PASS KW-EXACT W2 TOS1 mutated (mu + 1/2), N=6: fails on at least one pair  1444898 failing pairs
+KW-EXACT configurations checked (map x y(t) x y(t-1)): 4653138
+== W4-EX: residual bounds on [-6, 6]^3 axial triples, exact ==
+PASS W4-EX F25: |r| <= C_F = 2/5 on 897 chamber triples
+PASS W4-EX F25: |r| <= C_F + 2 min-gap on 1300 non-chamber triples (K2)  max (|r| - C_F)/min-gap = 2/5
+PASS W4-EX F25: 2 min-gap <= |Delta| on 1300 non-chamber triples (nc_gap)
+PASS W4-EX RZ: |r| <= C_F = 1/3 on 897 chamber triples
+PASS W4-EX RZ: |r| <= C_F + 2 min-gap on 1300 non-chamber triples (K2)  max (|r| - C_F)/min-gap = 0
+PASS W4-EX RZ: 2 min-gap <= |Delta| on 1300 non-chamber triples (nc_gap)
+PASS W4-EX TOS1: |r| <= C_F = 0 on 897 chamber triples
+PASS W4-EX TOS1: |r| <= C_F + 2 min-gap on 1300 non-chamber triples (K2)  max (|r| - C_F)/min-gap = 1
+PASS W4-EX TOS1: 2 min-gap <= |Delta| on 1300 non-chamber triples (nc_gap)
+PASS W4-EX G13: |r| <= C_F = 1/3 on 897 chamber triples
+PASS W4-EX G13: |r| <= C_F + 2 min-gap on 1300 non-chamber triples (K2)  max (|r| - C_F)/min-gap = 1/3
+PASS W4-EX G13: 2 min-gap <= |Delta| on 1300 non-chamber triples (nc_gap)
+== c_P(kappa), floating point grid, M = 10^5 ==
+c_P(0) = 0.325055
+c_P(1/3) = 0.000000
+c_P(3/5) = 0.221428
+c_P(1) = 0.495582
+PASS c_P(1/3) = 0 on the grid up to rounding, < 1e-12 (W5, cP_zero)
+PASS c_P > 0 at kappa in {0, 3/5, 1} (W5, cP_pos)
+ALL CONTROLS GREEN

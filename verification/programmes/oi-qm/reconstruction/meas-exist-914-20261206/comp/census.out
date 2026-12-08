@@ -1,0 +1,476 @@
+census commit 2f8544bbd283031068d58b85402967915ad7ea9e
+record directories with a hit: 205; hit lines: 1645
+  reached by an inventory item: 65
+  not reached, measurement-interface vocabulary present: 100
+  not reached, no measurement-interface vocabulary: 40
+
+[-] verification (4 lines) tags=F
+    ROADMAP.md:78: | **P1** | K — pre-quantum kinematics: from field-neutral operational premises to the complex matrix kinematics the finite characterization assumes | OI→QM / Reconstruction | **OPEN** — K3 **CONDITIONAL** on reaching ...
+[-] verification/audits/foundations (1 lines) tags=F
+    coherent-continuum-source-audit.md:306: image proved finite, the canonical path proved to have the continuum and proved unsourced, the
+[17] verification/audits/foundations/a1-05-p8-observer-selection (2 lines) tags=FTab
+    SOURCE-MATRIX.md:39: | Local equilibrium/typicality | A finite reservoir gives a setting for the imported static typicality argument. Its conclusion concerns typical reduced states of the declared ensemble. | Normalized equilibrium state ...
+[17] verification/audits/foundations/a1-06-observer-kernel-20261116 (1 lines) tags=Fb
+    SOURCE-CHECK.md:28: **Disposition.** Source identification is complete at the first gap. The predeclared one-step test remains blocked on a source-specified scalar field for the same model, readout and law. A1-01 remains the dependency t...
+[17] verification/audits/foundations/a1-07-p7-energy-state (1 lines) tags=F
+    DECISION.md:3: **SOURCE GAP at the energy check.** The existing four-site A4 cut has active boundary–deep coupling and a conserved modular quadratic. The traced sources leave open a conserved real energy for that same finite update ...
+[17] verification/audits/foundations/a1-08-observer-field (1 lines) tags=F
+    FIELD-SOURCE.md:53: **Disposition.** SOURCE GAP for the pinned corpus. A1-06's one-step kernel test and correlated-hidden-swap control remain blocked at this input. The paper audit stops at field sourcing. Physical source remains **NOT P...
+[17] verification/audits/foundations/a1-09-dependency-census (6 lines) tags=Fab
+    CENSUS.md:1453: | 64–67 | Geiger–Müller `DECISION.md:24–45`, two TUNE-1 sourcing support copies at :139–148, producer-2 `SOURCE-SCREEN.md:69–115,140–142` | The laboratory tube report supplies an external benchmark; the native trace s...
+[17] verification/audits/foundations/a1-10-recurrence-premises (1 lines) tags=Fb
+    PREMISE-LADDER.md:164: **Final scientific status:** the finite-carrier theorems stand unchanged. Conditional matrix-level and support-period recoveries are available under **named unsourced premises**; almost-sure recurrence as a replacemen...
+[17] verification/audits/foundations/a1-11-local-gauge-forward (1 lines) tags=F
+    FORWARD-ALGEBRA.md:132: **Stop-rule outcome:** A1-C04 reaches **EXISTING CONDITIONAL ALGEBRA** for the specified local representation/stabilizer and for the *separately chosen* group/charged action/charge classifications. It reaches **PROOF ...
+[17] verification/audits/foundations/a1-ds-20261117 (1 lines) tags=Fb
+    A1-DS.md:5: **Paper-only research record; scientific content independently reviewed and ACCEPTED by a non-author reviewer at `8889f80b42c748eca7558df39c5fd741e3a942e8`.** The reviewed paper-level result contains a source assessme...
+[17] verification/audits/foundations/a1-finiteness-classes-20261117 (10 lines) tags=F
+    CLASSIFICATION.md:3: **Issue:** #1348; coordination #1169. **Source pin / branch parent:** 411c838889ce79e78f9061b396b9af3d02c695e1. **Authorized path:** verification/audits/foundations/a1-finiteness-classes-20261117/CLASSIFICATION.md. **...
+[17] verification/audits/foundations/a1-free-p12b-observer (1 lines) tags=Fb
+    TRACE.md:30: **Stop verdict.** Stage 1 existence leaves the identification with Stage 2's lattice and observation open. With that lattice supplied, stop at the derivation of the actual scalar observer kernel, including observer ce...
+[17] verification/audits/foundations/a1-free-p6-lean (1 lines) tags=F
+    STATUS.md:46: **Physical source.** NOT PASSED. The kernel statements are conditional on
+[17] verification/audits/foundations/a1-free-p7-coupled (1 lines) tags=F
+    DECISION.md:3: **SOURCE GAP.** The first missing physical ingredient is a state source for one specified horizon cut with genuine boundary–deep coupling. It must supply a conserved real energy for the coupled dynamics and a normaliz...
+[17] verification/audits/foundations/a1-main-roots-20261118 (3 lines) tags=FTb
+    AUDIT.md:3: **Disposition: INCOMPLETE for the full bounded target.** Main's exact finite-horizon law equivalence has no premise about the cardinality of nature. Its recurrence proof does use the finiteness of a *particular closed...
+[17] verification/audits/foundations/a1-necessity-20261117 (3 lines) tags=F
+    ASSESSMENT.md:3: **Status:** PAPER-ONLY ASSESSMENT / INDEPENDENT NON-AUTHOR REVIEW: ACCEPT WITH SCOPE LIMITS at `9f55451b57621ced3b4ad00adfd85c574bcc20f5` ([review](REVIEW-r1.md)). Paper-only reconciliation of five existing source cha...
+[17] verification/audits/foundations/a1-p12-common-carrier-20261119 (1 lines) tags=FT
+    A1-P12-GLUE-1.md:229: and unadopted, and physical measurement sourcing remains NOT PASSED.
+[17] verification/audits/foundations/a1-p8-history-bridge-20261119 (1 lines) tags=FTb
+    RESULT.md:167: The first unsupported physical step is identifying a normalized invariant $\mu$ and a matching native write/store/read operation with the stated input independence and positivity for an actual candidate observer. A1-0...
+[17] verification/audits/foundations/a1-recovery-matrix-20261116 (3 lines) tags=Fb
+    RECOVERY-MATRIX.md:3: **Status.** Paper-only source audit and proposed tests, submitted for independent review on draft PR #1317. The verdicts describe the scope of the traced results and the readiness of their proposed extensions. Physica...
+[17] verification/audits/foundations/a1-remainder-20261119 (1 lines) tags=FT
+    REMAINDER.md:5: unadopted; physical measurement sourcing remains not passed.
+[17] verification/audits/foundations/a1-rigid-visible-recurrence-20261119 (1 lines) tags=FT
+    A1-RIGID-1.md:275: unadopted, and physical measurement sourcing remains **NOT PASSED**.
+[17] verification/audits/foundations/a1-scope-phase0-20261120 (1 lines) tags=FT
+    PREREG.md:11: Physical measurement sourcing remains not passed.
+[17] verification/audits/foundations/a1-scope-phase2-20261120 (1 lines) tags=-
+    PREREG.md:11: remains not passed. No splice adopts a premise; each new label use is "assumed … not adopted".
+[-] verification/audits/foundations/a1exit-deletion-20261121 (2 lines) tags=F
+    PREREG.md:5647: > - state the corrected D026 distinction between an available mathematical return formulation and the still-unsourced return hypothesis X-21;
+[-] verification/audits/foundations/a1exit-design-r6-20261125 (1 lines) tags=-
+    DESIGN-r6.md:4525: A premise line in a path-wide-explained file is not passed. Each line of sec. 14's item-11 review load
+[-] verification/audits/foundations/a1exit-evidence-20261130/prefreeze-f0fc684e/pfg2 (1 lines) tags=-
+    result.md:61: ## Undecided locally (not passed)
+[-] verification/audits/foundations/a1exit-q1-20261120 (1 lines) tags=F
+    RESULT.md:485: | 5 ((α)/(β) neutrality) | The unsourced sentence is removed |
+[NOT IN INVENTORY] verification/audits/foundations/a1exit-regression-20261121 (1 lines) tags=FTb
+    snapshot.json:2444: {"categories":["C-LEDGER","C-PROSE"],"file":"papers/SM.md","id":"SM:294","kind":"prose","labels":{"class_marks":[],"negations":["not","not","not","no","not","not","no","nor","no","not","not"],"scope_terms":["\\mathbb{...
+[NOT IN INVENTORY] verification/audits/foundations/aop-count-1641-20261129 (6 lines) tags=Fb
+    PLAN.md:46: Write one report with a premise matrix giving each exact source, domain, OI counterpart, evidential status, and calculation or reason. If a physical requirement for the candidate remains unsourced, name the first such...
+[NOT IN INVENTORY] verification/audits/foundations/aop-qdist-1641-20261130 (3 lines) tags=F
+    EVIDENCE.md:61: - **Physical source.** The first unsourced physical input of the selected OI source (Substratum Proposition 24.5) is "a physically selectable loader for the stipulated $(v,s)$ configurations under one apparatus and re...
+[NOT IN INVENTORY] verification/audits/foundations/gr-projection-1602-20261202 (2 lines) tags=FT
+    RESULT.md:51: The first unsupported GR link in this comparison is a calibrated assignment from the native state to the lapse on matched physical cuts. Physical measurement sourcing remains NOT PASSED.
+[NOT IN INVENTORY] verification/audits/foundations/ic2-native-20261116 (5 lines) tags=F
+    ASSESSMENT.md:3: **Status: writer complete / independent exact-head review pending. Outcome: STOPPED — an independently assumed protocol ingredient has not been derived natively.** One bounded paper-only source check; no new proof, co...
+[NOT IN INVENTORY] verification/audits/foundations/infinite-lattice-stage2-1479-20261205 (2 lines) tags=FTb
+    PLAN.md:17: Scope is one paper statement and dependency table. Reuse the prior reviews and proofs by reference. This version goes to one independent non-author plan reviewer. Scientific execution and any later manuscript edits re...
+[NOT IN INVENTORY] verification/audits/foundations/km1-orientation-factor-20261116 (1 lines) tags=Fb
+    KM-1.md:5: **Authority.** Owner `amaybaum`, recorded in [#1169 comment 6925594215](https://github.com/amaybaum/incompleteness/issues/1169#issuecomment-6925594215) (posted 2026-11-16 18:40 UTC by `amaybaum`): "Owner `amaybaum`, 2...
+[NOT IN INVENTORY] verification/audits/foundations/local-observer-infinite-lattice-1478-20261205 (3 lines) tags=FTb
+    PLAN.md:21: The case supplies a specified mathematical observation interface. The general OI class, Proposition 9.5 beyond its current hypotheses, a proof of physical C1–C4 observer admission, native sourcing of the product law o...
+[NOT IN INVENTORY] verification/audits/foundations/novelty-ledger-20261121 (2 lines) tags=FT
+    POST-RETIREMENT-UPDATE.md:26: - The separate SM bibliography correction remains tracked in #1530. The two retirement decisions and this comparison leave the physical reconstruction obligations open. Physical measurement sourcing remains **NOT PASS...
+[-] verification/audits/foundations/nr1-near-return-20261116 (1 lines) tags=F
+    NR-1.md:803: 7. A1 remains open and unadopted; A4 is unchanged; physical source NOT PASSED. No manuscript, Lean or
+[NOT IN INVENTORY] verification/audits/foundations/p1-application-20261116 (1 lines) tags=FT
+    P1-APPLICATION-r1.md:94: - No native preparation, physical hidden-prior principle, quantum operation availability, Born-exponent selection, infinite-carrier extension, finite-bit accuracy theorem or full OI–QM equivalence follows. A1 remains ...
+[-] verification/audits/foundations/p6-reciprocity-20261116 (2 lines) tags=F
+    P6-RECIPROCITY.md:3: **Credit.** Conditional paper proof. The outcome is reciprocal probability flux under one invariant reference law, with equality of conditional transitions under the stated equal-weight condition. The conditional tran...
+[-] verification/audits/foundations/p7-boundary-count-20261116 (1 lines) tags=Fb
+    P7-BOUNDARY-COUNT.md:3: **Status.** Paper-only check. Independent review ACCEPT WITH CHANGES at `32ab6f82c49ae50652f75524b84c64a8838085f0`; delta review CONFIRMED WITH NITS at `c3dda33f708d0e8b029791a098f6de5f4894210b`; nits applied in this ...
+[-] verification/audits/foundations/p7-shell-calibration-20261116 (1 lines) tags=F
+    P7-SHELL-CALIBRATION.md:86: **Disposition.** The decoupled example proves the fibre-weight and reciprocal-flux steps without total finiteness. It does not supply the target counting slope. The temperature and calibration chain survives as a cond...
+[-] verification/audits/foundations/p8-p12-bridge-20261119 (1 lines) tags=-
+    RESULT.md:286: remains NOT PASSED. The construction provides fixed-protocol laws; the
+[-] verification/audits/foundations/p8-p12-neighbor-response-20261119 (1 lines) tags=-
+    PRESERVATION.md:29: **NOT PASSED**.
+[NOT IN INVENTORY] verification/audits/foundations/p8-p12-rounded-cubic-20261119 (1 lines) tags=F
+    RESULT.md:165: controls proved above. A physical request producer, preparation
+[NOT IN INVENTORY] verification/audits/foundations/posit-min-20261120 (1 lines) tags=FT
+    AUDIT.md:13: physical measurement sourcing remains NOT PASSED.
+[NOT IN INVENTORY] verification/audits/foundations/qa-selection-20261116 (3 lines) tags=F
+    INVENTORY-r1.md:39: | P | [oi-qm-ext-1/prepared-pair-source.md](32322301e4b8:verification/programmes/oi-qm/reconstruction/oi-qm-ext-1/prepared-pair-source.md), §§4–5 | Existing complete-history balance and preparation-span paper argument...
+[NOT IN INVENTORY] verification/audits/infrastructure/axiom-checker-integrity-20261106 (10 lines) tags=F
+    CANONICAL-IDENTITY-CONTRACT.md:48: are not signatures and do not make an untrusted producer trustworthy. A future implementation
+[NOT IN INVENTORY] verification/audits/manuscript (1 lines) tags=Fb
+    lean-manuscript-census.md:74: | coherent-continuum source: the strengthened necessary condition and the unsourced path | 1 | kernel-only | no manuscript occurrence: whether any stated realization-level mechanism sources an uncountable family of pa...
+[NOT IN INVENTORY] verification/audits/manuscript/batch-a-integration-20261114 (2 lines) tags=F
+    README.md:107: Physical source remains **NOT PASSED**. No OI-derived information-causality principle,
+[-] verification/audits/manuscript/bh-consistency-20261026 (1 lines) tags=F
+    CHANGE-NOTE.md:139: - **Toolchain.** Pandoc 3.1.3 with xelatex from TeX Live 2023. The producer is xdvipdfmx 20220710, the same as
+[NOT IN INVENTORY] verification/audits/manuscript/intro-corpus-audit-20261026/tracks/SC34-cycle-ergodicity (16 lines) tags=Fb
+    README.md:101: | SM :294, diagnostics list | (b) | "Four diagnostics … and orbit non-fragmentation in direct three-dimensional sampling (no recurrences or trajectory merges)" | "Three diagnostics": spectral continuity, thermalizatio...
+[-] verification/audits/manuscript/intro-corpus-audit-20261026/tracks/SC45-generator-soundness (1 lines) tags=F
+    README.md:5: ## Reproducer
+[-] verification/audits/manuscript/prov-corr-20261120 (2 lines) tags=F
+    LEDGER.md:661: | N1, N2 (F-6): ch05:59 comparison wording; ch05:61 "(deficit, requiring an unsourced gravitational contribution)" | F-6.5, F-6.6 |
+[NOT IN INVENTORY] verification/audits/manuscript/sampler-corr-1-20261118 (2 lines) tags=FT
+    SITE-LEDGER.md:27: The scientific question is an arithmetic qualification of one mathematical construction. Physical measurement sourcing remains **NOT PASSED**.
+[NOT IN INVENTORY] verification/audits/manuscript/sm-source-reconciliation-20261029 (3 lines) tags=Fb
+    README.md:38: | SC34 README, reproducer/docstring/README row | The claimed code propagation did not hold at ce03041c. This follow-up changes `lyapunov_v3.py`'s documentation, output and exit-status criterion to finite separation to...
+[-] verification/audits/manuscript/theorem-recovery-20261028/checks (1 lines) tags=F
+    lean_census.log:27: kernel-only         coherent-continuum source: the strengthened necessary condition and the unsourced path 1 module(s), 0 anchor(s)
+[NOT IN INVENTORY] verification/audits/operational/f72-wording-scope-20261118 (1 lines) tags=FT
+    F72-CORRECTION-PROPOSAL.md:20: The bridge to a physical impossibility would require a sourcing argument showing that the physical interfaces being excluded satisfy the composite-availability hypothesis. The two direct intervention shapes alone give...
+[-] verification/audits/operational/rooted-observer-family-sourcing (1 lines) tags=F
+    preregistration.md:75: without a verdict-driven choice? State the strongest earned form: canonical baseline, realization-relative family, uniquely forced family, or still-unsourced family.
+[-] verification/audits/physical-realization/joint-gaps-914-20261206 (1 lines) tags=F
+    JOINT-REASSESS.md:100: - All five nodes are "selection" problems with an unsourced posit. That is shared vocabulary; no row rests on it.
+[NOT IN INVENTORY] verification/lean (4 lines) tags=F
+    edge_rigidity_probe.py:5322: # path with the continuum and unsourced; the coupling traced and outside the current axioms; outcome 2; no C5 ----
+[-] verification/programmes/black-hole-information/bh01_access_v1 (1 lines) tags=-
+    mutants.py:40: "caught": baseline and not passed}
+[NOT IN INVENTORY] verification/programmes/gravity/g3-abc-873-20261205 (4 lines) tags=FTab
+    Q2R-STRUCT-PLAN.md:128: - *Scope.* This tests whether a finite external record contains P_int. It is not physical reading: there is no embedded record and no co-located reference clock, and the duration of one update is not derived. Whether ...
+[-] verification/programmes/oi-qm/approximation/delta-sourcing-o5-20261130 (1 lines) tags=F
+    EVIDENCE.md:424: Native source: "UNSOURCED / NOT PASSED".
+[NOT IN INVENTORY] verification/programmes/oi-qm/approximation/finite-precision-equivalence-914-20261202 (14 lines) tags=FT
+    02-REPAIR-PLAN.md:366: - Physical measurement sourcing remains NOT PASSED. No resolution value is sourced, and no premise is
+[-] verification/programmes/oi-qm/approximation/unit1 (1 lines) tags=F
+    STATUS.md:3: Accountable Issue: #1216 (OI-QM-APPROX-1). Parent programme: #1169. Physical source: **NOT PASSED**.
+[NOT IN INVENTORY] verification/programmes/oi-qm/bell/bell-phys-1060-20261130 (2 lines) tags=Fb
+    CK3.md:20: | `oi-qm/reconstruction/selection-discriminator-20261113/` (SEL-DISC-1; ASSESSMENT.md, STATUS.md) | accepted at a bounded paper-review scope; "Physical source: **NOT PASSED**. IC₂: conditional"; preserved under §A.46(...
+[NOT IN INVENTORY] verification/programmes/oi-qm/born/born-exp-lean-1059-20261206 (1 lines) tags=Fb
+    PLAN.md:254: | O1 | The setting (a modulus-only power readout normalized on a finite, unsourced input set) is a mathematical object chosen for this question. It is not proposed as, ranked against, or offered as evidence for any O1...
+[-] verification/programmes/oi-qm/born/born-mix-1059-20261205 (2 lines) tags=F
+    PLAN.md:125: - GAP: an unsourced parameter is needed;
+[NOT IN INVENTORY] verification/programmes/oi-qm/born/bs-nl-1059-20261201 (3 lines) tags=Fb
+    BS-PAPER-RESULT.md:21: | M6, sub-resolution effects on the readout | CP | N | N | I | Coupling across digit levels is a mathematical candidate mechanism. Its native preparation and observable record are unsourced. |
+[18] verification/programmes/oi-qm/born/physical-law-selection-1059-20261201 (1 lines) tags=FTa
+    RESULT.md:3: **Verdict. STOPPED at the native preload source.** The laboratory experiment motivates a finite compression donor. The inspected evidence supplies no independently justified identification of its physical preload and ...
+[NOT IN INVENTORY] verification/programmes/oi-qm/qm-ext-e-914-20261205 (2 lines) tags=FTb
+    PLAN.md:72: - **Measurement sourcing.** O-INS, O-ACC and O-REC stand as recorded. Physical measurement sourcing remains NOT PASSED.
+[16] verification/programmes/oi-qm/reconstruction/access-detection-erasure-914-20261202 (15 lines) tags=FTb
+    01-TIMED-TAP-ACCESS.md:31: Deliver the first unsupported physical link or a sourced access chain through the fixed window, the original-menu recovery decision and the conditional failure-inclusive contrasts. Physical measurement sourcing remain...
+[15/11] verification/programmes/oi-qm/reconstruction/accrec-914-20261201 (12 lines) tags=Fb
+    QM-ACCREC-AUDIT.md:50: | O-ACC (#1357, `o-acc-native-record-20261117/O-ACC.md`) | U1 previous-slice selection under a product law: field values add nothing beyond the address; exact recovery from (J,U) iff from J; infinite-carrier form | [P...
+[15/11] verification/programmes/oi-qm/reconstruction/accrec-native-screen-914-20261201 (11 lines) tags=Fab
+    ACCREC-NATIVE-SCREEN.md:28: The stopped #1032 work used the same distinction. Its O5 check could name a stencil but could not source the read and its retained laws were covered by PAD or NP. The separately screened bead and camera supply an exte...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/aop-interface-2-914-20261130 (7 lines) tags=F
+    EVIDENCE.md:41: | `native-preparation-source-1-20261110/STATUS.md` | quiescent-bank preparation: STOPPED / UNSOURCED |
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/aop-kin-914-20261130 (5 lines) tags=F
+    EVIDENCE.md:30: | O-9 | K chain, every premise unsourced (#914 row 4, status C); details below | result notes under `verification/programmes/oi-qm/reconstruction/round-*/result.md` | kernel, conditional |
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/apparatus-1-20261107 (1 lines) tags=FT
+    DESIGN.md:224: | Detector-controlled exchange with supplied references | Conditional match; the interaction itself is unsourced | [B3 §9](62502618074d:verification/programmes/oi-qm/reconstruction/oi-qm-ext-1/measurement-exchange.md#...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/autonomous-extension-914-20261202 (10 lines) tags=FTb
+    02-PREPARATION-LAW.md:21: Deliver one paper report with the candidate joint source law or the first unsupported link, the occupied-prefix parity test and one two-attempt comparison against both references. If matched oscillator, trigger, carri...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/bridge2-1211-20261130 (3 lines) tags=Fb
+    EVIDENCE.md:59: | #1380, #1392 | draft PRs, heads `6575b15b` and `adb6c831` | Balanced-mixer source assessment and mixer-readout continuation under #1211. Physical sourcing UNSOURCED / NOT PASSED (#1211 planning block). | accepted as...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/c-menu-and-native-mechanism-914-20261204 (6 lines) tags=FTb
+    01-C-MENU-PLAN.md:83: No premise adopted; no manuscript, posit-ledger, gate, hold or deferral change. A positive result covers only its model and access class. Physical measurement sourcing remains **NOT PASSED**.
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/carrier-exchange-and-native-pulse-914-20261204 (4 lines) tags=FTb
+    01-CARRIER-REPLACEMENT-RESULT.md:3: In the specified centered menu, replacing the outgoing carrier by a fixed state $\sigma$ between the first $X$ read and the terminal read sets the determinant witness, and the flag-summed terminal gap, exactly to zero...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/coherence-access-and-reservoir-preparation-914-20261204 (2 lines) tags=FTb
+    01-COHERENCE-ACCESS-RESULT.md:69: The independent positive control for the **complete** original $W_1$ is the composing menu at $U=0.6885398769\ldots$. There each branch preserves the plane and its invisible direction, so the two-state encoding reprod...
+[-] verification/programmes/oi-qm/reconstruction/complex-phys-1217-20261130 (2 lines) tags=F
+    EVIDENCE.md:36: **HZM-ENERGY-SOURCING, unit C** (`verification/programmes/substratum/hzm-energy-sourcing-20261126/`; REPORT-r3.md authoritative, with PRESERVATION.md). For both static modes, H-ZM is unsourced within the searched scop...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/composition-and-dot-plan-reviews-914-20261203 (4 lines) tags=FTb
+    01-COMMON-INTERFACE-THRESHOLD-RESULT.md:122: The lower proof uses two inputs, the invariant plane and a direction invisible to later reads. Closing the interval requires a class-wide lower bound and a complete-record witness at the same radius. The full composin...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/contextuality-and-observational-quotient-914-20261204 (5 lines) tags=FT
+    01-NATIVE-CONTEXTUALITY-PLAN.md:3: Bounded paper plan under #914. Goal link: the research target of §A.29. The plan decides whether an embedded observer's statistics on one native menu admit a preparation-noncontextual model, or which physical conditio...
+[4] verification/programmes/oi-qm/reconstruction/controller-preparation-1-20261108 (6 lines) tags=Fb
+    SELECTION.md:89: | [Bridge audit checker](../bridge-compatibility-audit/independent_check.py), circuit definition; [channel audit](../round-oi-channel-1-audit/result.md), "Finite stopped protocols" | Context: supplied quantum comparat...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/correlation-recombination-20261107 (3 lines) tags=F
+    DESIGN.md:241: **Stop: conditional recombination, physical preparation/access unsourced
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/deliver-1-20261119 (11 lines) tags=F
+    RESULT.md:91: | `native-producer-2-20261117/SOURCE-SCREEN.md:81–93` [R] | Native A pool (fair triples F8, F10, F9) and prepared phase: "begins with those resource distributions"; unsourced | "conditional native propagation results"...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/detection-erasure-unification-914-20261202 (31 lines) tags=FTb
+    01-DETECTION-ERASURE-UNIFICATION.md:19: | R1 | Counter, first-crossing contact order and tie priority | [CAP L7–L22](../native-producer-capture-marker-914-20261202/2-ENERGY-SENSITIVE-CAPTURE-RESULT.md#L7-L22), [plan L13–L23](../native-producer-capture-marke...
+[15] verification/programmes/oi-qm/reconstruction/diffusion-readiness-20261118 (7 lines) tags=F
+    PROTOCOL.md:69: **Stop rule.** The first missing physical link gives **UNSOURCED** at that
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/drafts/bell-ladder-20261113 (1 lines) tags=FT
+    OWNER-EXCEPTION.md:32: The same comment closes: "A1 OPEN/UNADOPTED; physical measurement sourcing NOT PASSED; Bell/Tsirelson
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/drafts/bell-scope-868-20261111 (6 lines) tags=Fb
+    BELL-SCOPE-UNIT1.md:66: (§3.3) and is unsourced for an observer's actual record conditioning.
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/drafts/tune-1-20261111 (43 lines) tags=F
+    TUNE-1-STEP1.md:253: unsourced additions* (`two-mode-drive.md`, B1): an isolated pair (E-pair, "no physical
+[-] verification/programmes/oi-qm/reconstruction/drafts/unified-ledger-20261114 (8 lines) tags=F
+    QUEUE-PROPOSAL-r2.md:403: - "Physical source remains NOT PASSED; G3 remains (C)" (#873 comment 6872277416).
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/e27-shell-symmetry-20261118 (3 lines) tags=F
+    PROOF.md:34: At $2\delta$ the proposition replaces E27 by an equivalent symmetry within the stationary class. The finite weights still require one unsourced preparation premise, and the independent deep law is a separate input. E2...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/entangled-input-and-charge-calibration-914-20261204 (3 lines) tags=FTb
+    01-ENTANGLED-INPUT-RESULT.md:151: Composition imposes a cost even after allowing the four preparations to move by trace distance $1/4$. Separate representations of complete protocols at this preparation radius first become possible at instrument radiu...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/future-record-and-sign-symmetry-914-20261204 (2 lines) tags=FTb
+    01-COMPOSITION-RESULT.md:98: These are paper arguments about one qubit menu and a fixed two-state classical interface. Applying the threshold to a device requires calibrating its four preparations, both flagged instruments and its Hadamard on tha...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/g4-source-1052-20261201 (3 lines) tags=Fb
+    G4-OBSERVER-DOMAIN-PROPOSAL.md:35: - **Missing source.** Name the first unsourced operation or record. Retain any conditional comparison with its assumptions and stop the physical branch at that link. A result about (G1), (G2) or (G4) alone leaves the ...
+[15 (applies SC-04)] verification/programmes/oi-qm/reconstruction/geiger-muller-recovery-20261119 (12 lines) tags=F
+    DECISION.md:30: | Local charge and electric field | **UNSOURCED on \(F\).** This is the first stop. |
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/hidden-direction-914-20261202 (10 lines) tags=FTb
+    01-COUPLING-AUDIT.md:26: Deliver one matrix with rows for the pinned constructions and columns for the access class by degree, admitted controls, each directional witness, joint preparation, independent hidden manipulation and the first missi...
+[16] verification/programmes/oi-qm/reconstruction/hobs-accessibility-wave-914-20261201 (14 lines) tags=FTab
+    B-NATIVE.md:46: The readiness blank and choice of \(b\) are externally specified. A native physical producer for the common ready state and two available inputs is the first missing physical obligation. The ticks specify model timing...
+[16] verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202 (9 lines) tags=FTb
+    1-NATIVE.md:97: The witness depends on the supplied common ready fields, placements and time indices. The first physical sourcing obligation remains matched production of that ready state with both source alternatives and both mask c...
+[16] verification/programmes/oi-qm/reconstruction/hobs-late-read-914-20261201 (1 lines) tags=FTb
+    REPORT.md:37: Assessment used the Daraio et al. author preprint with figure captions, methods and experimental discussion, and the Raney et al. author-hosted full paper with its appended Supporting Information and movie description...
+[16] verification/programmes/oi-qm/reconstruction/hobs-native-access-memory-914-20261202 (10 lines) tags=Fb
+    1-NATIVE.md:71: The first physical source obligation is the matched joint production of the ready apparatus state, the two available source alternatives, and the two mask choices. The four tuples specify what a producer would have to...
+[16] verification/programmes/oi-qm/reconstruction/hobs-operational-purification-914-20261202 (11 lines) tags=FT
+    01-operational-geometry.md:22: Return the two menu quotients, admitted marginal, exact assumptions and one scoped feasibility verdict. If physical mixing is unsupported, keep the admitted preparation set and identify any convex hull as a mathematic...
+[16] verification/programmes/oi-qm/reconstruction/hobs-operational-sufficiency-914-20261202 (10 lines) tags=FT
+    2-NATIVE.md:49: The paper implication and two controls complete this test. Operational attribution remains **INCONCLUSIVE** at the first physical gate. H-OBS remains a research question. Physical measurement sourcing remains **NOT PA...
+[16] verification/programmes/oi-qm/reconstruction/hobs-pneumatic-latch-914-20261201 (3 lines) tags=FTb
+    REPORT.md:3: **Disposition: INCONCLUSIVE for the integrated observation cycle. Physical measurement sourcing: NOT PASSED.** Decker et al. establish a mechanical record in a classical set–reset valve. The first unresolved link for ...
+[16] verification/programmes/oi-qm/reconstruction/hobs-preservation-914-20261201 (4 lines) tags=FTb
+    PRESERVATION.md:54: > Lane 3 independent exact-head verdict **ACCEPT** for #1715 at `7f610e3819358a6fad71eab41f54fce0bb1b2f1c`; verified REPORT.md SHA-256 `906fe91c16700fd814a1ac3cc3f40b6ac72f2974b37353c933a3b1a3c2260f20`, sole report ad...
+[16] verification/programmes/oi-qm/reconstruction/hobs-quantum-structure-914-20261202 (9 lines) tags=FTb
+    PLAN.md:37: Stop after the one fixed-menu comparison and its one added schedule, or at the first unresolved premise. Physical sourcing starts with repeatable matched ready preparations, including the biased bits, fresh inputs and...
+[16] verification/programmes/oi-qm/reconstruction/hobs-readiness-self-reference-914-20261202 (11 lines) tags=FTb
+    03-OPERATIONAL-GEOMETRY.md:21: The restricted target is the untagged equal mixture of the two endpoint preparations and one fixed partner. Its viability requires a reachable joint preparation, an idle-partner marginal reproducing the full local rec...
+[16] verification/programmes/oi-qm/reconstruction/hobs-reset-914-20261201 (1 lines) tags=FT
+    REPORT.md:3: **INCONCLUSIVE at source admission.** The Fig. 4A–C pneumatic circuit of Picella, van Riet and Overvelde demonstrates an internally triggered coarse reset and recurrent operation under a continuing constant inlet flow...
+[-] verification/programmes/oi-qm/reconstruction/i3-source-20261121 (2 lines) tags=-
+    NOTE.md:8: remains NOT PASSED. D5 stays open (#1169 c.7065620072).
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/law-lift-914-20261130 (2 lines) tags=FTb
+    PLAN.md:239: - **No outcome** shows that F-B holds programme-wide, or impossibility beyond the class decided. No outcome changes a kernel status or the frozen-sourcing verdict. Physical measurement sourcing remains NOT PASSED.
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/lift-914-20261128 (1 lines) tags=FTb
+    REPORT.md:89: - Approximation, other invariant laws, other target dynamics or sampling, stochastic representations, and lifts outside the finite-variance class remain open under this test. L3's operational interface and the indepen...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/meas-q-20261120 (2 lines) tags=FT
+    PREREG.md:31: outcome in advance. Unchanged: A1 OPEN/UNADOPTED; physical measurement sourcing NOT PASSED.
+[18] verification/programmes/oi-qm/reconstruction/measurement-record-formation (1 lines) tags=F
+    preregistration.md:381: Bell-violating laws included, has an A-realization. What is unsourced is a fixed native interface
+[18] verification/programmes/oi-qm/reconstruction/measurement-record-formation/amendments (19 lines) tags=FTb
+    MR-star.md:99: | (e4), the post-readout ontic state | none. Bell gives no measurement dynamics ("we enter upon it no more than is strictly necessary"); Mermin treats disturbance conceptually only (p. 3) | unsourced (LIT-4-C1, LIT-5-...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/mechanical-latch-source-20261119 (2 lines) tags=FTb
+    ASSESSMENT.md:5: **Decision — STOP: no qualifying native source in this screen.** A passive mechanical shock sensor provides an experimental benchmark for writing and holding a record. The source trace on the rounded OI lattice stops ...
+[15] verification/programmes/oi-qm/reconstruction/native-apparatus-source-20261113 (33 lines) tags=Fb
+    ASSESSMENT.md:12: **Verdict: precise first missing ingredient.** For the unchanged binary SM ring and its declared two-site, two-slice observer, the inspected evidence does not identify an executing native producer of a ready input res...
+[15] verification/programmes/oi-qm/reconstruction/native-apparatus-source-20261113/review-trail (19 lines) tags=FTb
+    TUNE-1-SOURCING-r1.md:134: | **(b) Preparation** | The ready configuration `r_{O,n}`, the designated content of every program block, the heralded preparation prefixes credited at conditional error `ε`, and run repetition | **First stop: the rea...
+[15] verification/programmes/oi-qm/reconstruction/native-apparatus-source-20261113/reviews (6 lines) tags=FTab
+    RECEIPTS.json:14: "body": "**Independent model-authored paper review — ACCEPT WITH CHANGES, as a stopped screen only.**\n\nReviewed exact head `e636d1d051bf775d26ab86fd2530c23da095d90b`, against main/base `f49b768709d262a05471895cec703...
+[15] verification/programmes/oi-qm/reconstruction/native-apparatus-source-20261113/support/tune-confirmed (20 lines) tags=FTb
+    TUNE-1-SOURCING-r2.md:140: | **(b) Preparation** | The ready configuration `r_{O,n}`, the designated content of every program block, the heralded preparation prefixes credited at conditional error `ε`, and run repetition | **First stop: the rea...
+[15] verification/programmes/oi-qm/reconstruction/native-apparatus-source-20261113/support/tune-published (32 lines) tags=Fb
+    REVIEW-r1.md:200: | (b) | first stop, unsourced | Correct location. Narrow the "do not supply" sentences (R2). "The observer cannot condition on their content" should read "before use": by layout, prefix records do not depend on later ...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/native-c4r-backflow-20261118 (6 lines) tags=Fb
+    DECISION.md:3: **STOP UNSOURCED. No physical candidate was admitted.** The preparations proposed for the prime linear rule lack a source for their joint input law. The rounded rule supplies propagating disturbances, but the proposed...
+[6] verification/programmes/oi-qm/reconstruction/native-interaction-source-2-20261110 (39 lines) tags=F
+    REVIEW-5840000380.md:20: **Verdict: ACCEPT WITH NITS, for the scoped STOPPED / UNSOURCED report only. The native physical-source gate remains NOT PASSED. Stage B is not reached.**
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/native-interface-914-20261201 (3 lines) tags=FT
+    RESULT.md:3: **Disposition.** STOPPED / UNSOURCED at the joint entry source. The examined physical precedents motivate elastic flight and collision routing. They supply no qualifying source for the four selectable, jointly prepare...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/native-operation-source-20261118 (10 lines) tags=Fb
+    ASSESSMENT.md:3: **Verdict — UNSOURCED.** The conditional real wave equation has an exact two-mode amplitude mixer. A single tick divides the squared amplitude equally between the checkerboard alternatives, and the second tick swaps t...
+[16] verification/programmes/oi-qm/reconstruction/native-preparation-quantum-behaviour-914-20261202 (23 lines) tags=Fb
+    01-NATIVE-PREPARATION.md:30: This is a paired source-and-actuator check at one ingress, distinct from the earlier search for a general native ready/request producer and from the stopped thermal replenishment proposal. Use their source criteria an...
+[5] verification/programmes/oi-qm/reconstruction/native-preparation-source-1-20261110 (31 lines) tags=F
+    PREPARATION-SCREEN.md:3: **Author disposition: STOPPED / UNSOURCED. Physical-source gate: NOT PASSED.**
+[24/25] verification/programmes/oi-qm/reconstruction/native-producer-2-20261117 (16 lines) tags=F
+    SOURCE-SCREEN.md:61: section 2. No embedding into that ring is proposed. Its stopped producer test
+[16] verification/programmes/oi-qm/reconstruction/native-producer-capture-marker-914-20261202 (17 lines) tags=FTb
+    01-NATIVE-PRODUCER.md:39: The deliverable is one bounded forward paper verdict and its first physical source requirement. Use only documentary inspection and exact local hand reasoning for the specified release. Physical measurement sourcing r...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/natprep-1-20261119 (3 lines) tags=FT
+    RESULT.md:23: OPEN/UNADOPTED; physical measurement sourcing NOT PASSED".
+[15] verification/programmes/oi-qm/reconstruction/o-acc-native-record-20261117 (10 lines) tags=Fb
+    O-ACC.md:354: | Prepare/request two alternatives of M | Same observer can prepare or herald M and retain the request | H1 at `SM:296,298`; H2 is an explicitly selected law (`Main:54,58`). The inspected source packet separates a spe...
+[15] verification/programmes/oi-qm/reconstruction/o-acc2-914-20261130 (4 lines) tags=FTb
+    EVIDENCE.md:34: The independent review returned ACCEPT WITH CHANGES. The result is graded ELABORATING, and the physical verdict is **UNSOURCED / NOT PASSED**. The record's §5 says: "No result is claimed for the other U-classes or a p...
+[-] verification/programmes/oi-qm/reconstruction/o-kt-914-20261130 (3 lines) tags=F
+    PLAN.md:45: **Establishes / does not.** At most the outcome above, at paper level, for the kernel's predicates on `𝒦_d`. It sources nothing physically (Drive stays unsourced, O-DRV), and does not touch Kₙ, K2 or the geometric bra...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/o-ret-routes-20261103/classical-retention-20261107 (1 lines) tags=Fb
+    LEAD.md:112: | Unsourced in this screen | The native trap/write map, complete joint starting law/preparer, and native later read/output process. |
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/o-ret-routes-20261103/phase-b-o5-20261106 (2 lines) tags=Fb
+    DESIGN.md:62: a retention result. The ready supply remains physically unsourced.
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/o-ret-routes-20261103/phaseB-negative (2 lines) tags=Fb
+    THEOREM-N.md:531: no independent prediction (§A.29). For O1, without a source for the law (the unsourced ready region
+[-] verification/programmes/oi-qm/reconstruction/oa-2-20261112 (2 lines) tags=-
+    OA-2-REPORT.md:300: - **G2:** not passed. The reversible operations are the dihedral group of order 8 (Theorem C).
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/observer-domain-preservation-914-20261201 (4 lines) tags=FTb
+    PRESERVATION.md:11: The basis is the substantive scoped results and source stops. The accepted original reviews and limitations apply to the retained versions. The five later units stop at the first unsupported link for their individual ...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/observer-domain-preservation-914-20261201/review-evidence (8 lines) tags=Fab
+    7320268850.md:5: The first unsupported requirement is joint selectable two-slice H-B launch. The landed graph-sector inverse and conserved totals support a conditional mathematical model. FHP's primary article supplies equal-weight he...
+[2] verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206 (2 lines) tags=FT
+    PLAN.md:328: sourcing. Physical measurement sourcing remains NOT PASSED, OBS-EMPIRICAL remains INCONCLUSIVE,
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/observer-interface-obsmu-20261104 (6 lines) tags=Fb
+    ANALYSIS.md:276: the record-formation gap at the unsourced ready region. C-4 (:1373–1380) records the trace
+[4-6 (sources)] verification/programmes/oi-qm/reconstruction/oi-qm-ext-1 (41 lines) tags=F
+    preparation-loading.md:376: The **first physical stop** is an accounted native producer of the complete
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/oiqmsel-m2-cpers-20261105 (6 lines) tags=F
+    PREREG.md:425: - **Unchanged in every case.** SPEC's present verdict, UNSOURCED, for every declared interface (Appendix A.3). A
+[-] verification/programmes/oi-qm/reconstruction/opres-20261121 (2 lines) tags=F
+    NOTE.md:8: Physical source remains NOT PASSED.
+[16] verification/programmes/oi-qm/reconstruction/organized-preparation-914-20261202 (11 lines) tags=FTb
+    01-LOCAL-PREPARATION.md:19: If approved for execution, deliver one paper report with the source ledger, matched comparison and a conditional common-map realization, scoped obstruction or first unsupported condition. Physical admission requires m...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/phase-complex-amplitudes-914-20261202 (10 lines) tags=FTb
+    PLAN-REVIEWS.md:17: The unit is paper-only. It asks whether anything native, among the closed candidate list NS-0 to NS-5, forces the vacuum member c·g_J⁻¹ (c > 0) of the stationary background on the observer-level real lift. It is condi...
+[17] verification/programmes/oi-qm/reconstruction/phase1-post-a1-obstructions-20261127 (1 lines) tags=F
+    REPORT.md:158: ("unsourced, not passed"); the QPHEN acceptance matrix (#1210; no experiment run); Proposition U,
+[4 (context)] verification/programmes/oi-qm/reconstruction/physical-controller-20261107 (6 lines) tags=F
+    LEAD.md:14: The **first missing ingredient** for this lead is an accounted native producer
+[18] verification/programmes/oi-qm/reconstruction/physical-coupling-pc1/stage2 (3 lines) tags=F
+    controls.py:442: def c14(count_unsourced_orders=False):
+[18] verification/programmes/oi-qm/reconstruction/physical-coupling-pc1/stage2/run-2 (3 lines) tags=F
+    controls.py:442: def c14(count_unsourced_orders=False):
+[15] verification/programmes/oi-qm/reconstruction/physical-source-hypotheses-20261118 (25 lines) tags=F
+    LEDGER.md:26: | N, #1358 / draft #1360 | [SOURCE-SCREEN](cae346fb0074:verification/programmes/oi-qm/reconstruction/native-producer-2-20261117/SOURCE-SCREEN.md) and [review](cae346fb0074:verification/programmes/oi-qm/reconstruction/...
+[-] verification/programmes/oi-qm/reconstruction/physical-state-operation-compatibility (1 lines) tags=F
+    spectrality.md:36: pair is a new, still unsourced bridge premise. Strong symmetry, homogeneity,
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/portfolio-followups-914-20261203 (9 lines) tags=FTb
+    01-INDEPENDENT-READBACK-PLAN.md:19: This bounded study is at independent plan review. One non-author checks the scope, controls, discriminating outcomes and feasibility of the validity conditions. Execution requires the owner's separate decision. Physic...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/portfolio-plan-review-914-20261203 (2 lines) tags=Fb
+    03-CANTILEVER-RESULT.md:30: | Complete statistical preparation | Conditional for reduced position and velocity of the specified initially thermal oscillator. The full native joint law with residual bath, drive and recorder states is unsourced. |
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/prep-min-exact-t2-20261110 (6 lines) tags=F
+    PROOF.md:59: not a physical producer. Loading gives A_1=c, A_2=z=Y_2+X_4,
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/prep-min-robustness-1pct-20261110 (7 lines) tags=Fb
+    PROOF.md:391: | Class B | Uniform source conditioning is allowed, with any common hidden event. The explicit prefix event is target-fitted mathematics, not a readable physical herald or source producer. |
+[20/24] verification/programmes/oi-qm/reconstruction/prep-regress-1-20261119 (10 lines) tags=FTb
+    RESULT.md:122: | `native-apparatus-source-20261113/ASSESSMENT.md:12, :90–94, :153–159` | first missing ingredient: "producer/request interface for the common incoming ready resource, with its lawful boundary/initial supply"; the ele...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/purification-914-20261205 (4 lines) tags=FTb
+    PLAN.md:3: **Authority.** Owner `amaybaum`, #914 comment 7432580598: "Approve the five proposed paper-only checks as one focused investigation. Prioritize purification, reversible operational transformations and physically avail...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/recform-914-20261130 (14 lines) tags=Fb
+    EVIDENCE.md:37: | Detector readiness, `.../diffusion-readiness-20261118/` (ASSESSMENT, PROTOCOL, REVIEW) | Paper assessment with independent review | UNSOURCED for the rounded cubic update: the first unsupported link is a physically ...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/recform2-914-20261130 (3 lines) tags=F
+    PLAN.md:42: - **Levels.** Mathematical possibility and admission by rule are decided here; operational realization is not. O-ACC stays UNSOURCED / NOT PASSED.
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/regime-selection-914-20261205 (4 lines) tags=FTb
+    01-R-SEL-PLAN.md:3: Bounded paper plan under #914, prepared for independent review and separate execution approval. Owner `amaybaum`, 2026-12-05, recorded at #914 comment 7428315943: "Investigate which observational restrictions are phys...
+[15] verification/programmes/oi-qm/reconstruction/repeatable-measurement-feasibility-20261118 (8 lines) tags=FTb
+    DECISION.md:3: **SOURCE GAP. Physical measurement sourcing is NOT PASSED.** The first missing operation is a native producer of the joint ready precursor and selectable recorded request. There is a second, independent constraint on ...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/reversible-readiness-914-20261202 (10 lines) tags=FTb
+    A-THEOREM-RESULT.md:43: Bennett's forward computation, copying and backward retracing restores the working registers while preserving the input and the copied output. The theorem here specializes ordinary injectivity and reversible storage t...
+[-] verification/programmes/oi-qm/reconstruction/round-bg-1-integer-classification (3 lines) tags=-
+    preregistration.md:804: > premise. The premise-removal gate is not passed and the note says which condition is not met.
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/round-eff-1-effect-space (5 lines) tags=F
+    preregistration.md:52: unsourced premises. The named mixing closure is `unitEff d ∈ avail` together with `MixingClosed avail` (closure under
+[-] verification/programmes/oi-qm/reconstruction/round-k1-bridge-1-effect-availability (5 lines) tags=F
+    preregistration.md:57: `EffectsOn (eball d) avail`: every available functional is an effect on the ball. All five are named, unsourced
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/round-kernel-vac-1 (4 lines) tags=Fb
+    REVIEW-r1.md:28: **Checkpoint 3 — scope and citations: PASS as the bounded closeout.** The surviving statement is conditional: if a theory's available composite conjugations are monomial, it has no composite unitary control **on `Fin ...
+[-] verification/programmes/oi-qm/reconstruction/round-kinf-2-foundations (5 lines) tags=F
+    preregistration.md:170: producer of it: given (SEC), (SF) for a family implies `RelStrictConvex Ω` (L4), and `RelStrictConvex Ω` implies (SF)
+[-] verification/programmes/oi-qm/reconstruction/round-kt4-prem-1-premise-audit (1 lines) tags=-
+    controls.py:626: indep_mut = indep.replace("('M_cl', 'H (KT4Core)', passed(", "('M_cl', 'H (KT4Core)', not passed(", 1)
+[-] verification/programmes/oi-qm/reconstruction/round-ktoken-maxcone-1 (1 lines) tags=-
+    controls.py:753: if passed({}) or passed({c: 1 for c in REQUIRED}) or not passed({c: True for c in REQUIRED}):
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/round-nb-1-native-gate-ball (2 lines) tags=F
+    preregistration.md:94: So the round states the premise explicitly and leaves it unsourced. **No outcome licenses "OI selects `d = 3`" or
+[-] verification/programmes/oi-qm/reconstruction/round-preserve-induct-1 (3 lines) tags=-
+    controls.py:2548: not passed({}) and not passed({c: 1 for c in REQUIRED['E']}) and passed({c: True for c in REQUIRED['E']})
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/selection-discriminator-20261113 (6 lines) tags=Fb
+    SOURCES.md:27: | [`native-preparation-source-1-20261110/PREPARATION-SCREEN.md`](c3b5f37a354b:verification/programmes/oi-qm/reconstruction/native-preparation-source-1-20261110/PREPARATION-SCREEN.md) | `8f1edce39bec7069608d9dc2e34f281...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/selection-discriminator-20261113/review-trail (37 lines) tags=FTb
+    RESPONSE-r2.md:72: -| 2 | MM-1 | Ready resource: a native producer of known-value cells, renewed per run | shown necessary in TUNE-1's schema (1a) and for writing a selected value under R-lin and μ-G (1b′); producer: proposed route | TU...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/selection-discriminator-20261113/reviews (8 lines) tags=FTab
+    RECEIPTS.json:71: "body": "This independent non-author **agent** review was prepared by Codex `review_sel_access_1` and is relayed verbatim by the coordinating Codex writer. The draft's designated author remains ChatGPT. This COMMENT r...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/selection-discriminator-20261113/support/sel-access (3 lines) tags=FT
+    SELECTION-ACCESS-1.md:13: **Scientific stop:** The stronger claim that OI itself selects the full quantum operational class remains **OPEN / PHYSICAL SOURCE NOT PASSED**. This paper does not source any coherent native operation, Born probabili...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/selection-discriminator-20261113/support/sel-excl (10 lines) tags=F
+    SEL-EXCL-1-documentary.md:129: | Proper local embedded partial access | **CONSTRUCTED BY ASSUMED INTERFACE** | No instantaneous full-state access; interface itself UNSOURCED |
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/selection-discriminator-20261113/support/synthesis (15 lines) tags=FTb
+    SYNTHESIS-r3.md:110: | 2 | MM-1 | Ready resource: a native producer of known-value cells, renewed per run | shown necessary in TUNE-1's schema (1a) and for writing a selected value under R-lin and μ-G with C5 (held = a function of the pre...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/sm-mixer-record-feasibility-20261119 (8 lines) tags=Fb
+    FEASIBILITY.md:3: **STOP UNSOURCED.** The documented binary site signs are defined diagnostic functions. The first missing physical link is a scalar-field identification on the same microscopic update, observer cut and law. There is al...
+[-] verification/programmes/oi-qm/reconstruction/smd-clustering-20261127 (2 lines) tags=F
+    PRESERVATION.md:50: physically unsourced. Theorem P provides a conditional mathematical result, but the required
+[audit] verification/programmes/oi-qm/reconstruction/sourcing-criteria-audit-914-20261203 (411 lines) tags=F
+    PRESERVATION.md:79: > **Outcome: POSITIVE, scoped.** Classed *relocation* under #1147 Q8. First unsupported link: **L6**, the physical source of the seed and the quiet region (UNSOURCED).
+[-] verification/programmes/oi-qm/reconstruction/states-dynamics-audit-20261024/stopping-source-v2 (1 lines) tags=F
+    REPORT.md:95: unsourced operation; the calculation is an abstract candidate diagnostic,
+[-] verification/programmes/oi-qm/reconstruction/states-dynamics-audit-20261024/stopping-source-v2/review (1 lines) tags=Fb
+    REVIEW.md:37: digit-computation cost, and unsourced native execution remain explicit.
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/temporal-access-914-20261201 (3 lines) tags=FTb
+    RESULT.md:3: **Disposition: STOPPED at the joint preparation and ready-reader source.** The checked evidence supplies the algebraic lag term in N3 and a physically implemented delayed-feedback precedent. It leaves open how the two...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/three-plan-reviews-914-20261203 (5 lines) tags=FTb
+    01-QUANTUM-DOT-PLAN.md:11: **Decision and stop.** Report separately the evidence for physical preparation, individual port probabilities, successive joint probabilities and quantum selection. Where the accessible data supply only moments, ident...
+[16] verification/programmes/oi-qm/reconstruction/two-path-interference-914-20261202 (15 lines) tags=FTb
+    02-DECOHERENCE.md:29: **Deliverable and stop.** Produce one paper comparison of contrast and discrimination across the three settings and their matched controls. The first physical admission test is a matched incident and single-arm prepar...
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/univ-1-20261119 (3 lines) tags=FT
+    RESULT.md:25: "Physical measurement sourcing remains NOT PASSED; A1 remains OPEN/UNADOPTED."
+[NOT IN INVENTORY] verification/programmes/oi-qm/reconstruction/univ-2-20261120 (2 lines) tags=FT
+    PREREG.md:22: A1 OPEN/UNADOPTED; physical measurement sourcing NOT PASSED.
+[NOT IN INVENTORY] verification/programmes/substratum/a5-linear-affine-20261104/linaff-sel-20261130 (1 lines) tags=Fb
+    REPORT.md:94: | M2 | SM:292, SM:811 (quoted in §4) | **U** between N and RH(H) | sector reading: SM:292's law is "on a sector where the inverse exists". Read as a marginal or quotient law on that sector, this is V-zm-null, where P-...
+[NOT IN INVENTORY] verification/programmes/substratum/continuous-substates (2 lines) tags=F
+    native-causal-interface.md:13: its physically selectable preparation and access remain unsourced.
+[NOT IN INVENTORY] verification/programmes/substratum/continuous-substates/substate1-20261130 (1 lines) tags=FT
+    EVIDENCE.md:41: | #866 / #914 physical instruments | Issues open; physical measurement sourcing NOT PASSED (#1055 assessment) | open |
+[NOT IN INVENTORY] verification/programmes/substratum/emergent-lin-1049-20261201 (5 lines) tags=Fb
+    EL-AUDIT.md:243: | I12 | A1-08 (`verification/audits/foundations/a1-08-observer-field/FIELD-SOURCE.md`): SOURCE GAP for "a source-backed assignment of a particular real scalar site family to the actual observed phase registers"; dispo...
+[-] verification/programmes/substratum/f-slice-hzm-20261126 (11 lines) tags=F
+    PRESERVATION.md:88: SMD remain carried and unsourced.
+[NOT IN INVENTORY] verification/programmes/substratum/fslice-premise-sourcing-20261127 (3 lines) tags=Fb
+    REPORT.md:43: read with its own positive-frequency clause. H-PF itself remains unsourced.
+[NOT IN INVENTORY] verification/programmes/substratum/hzm-energy-sourcing-20261126 (43 lines) tags=F
+    CHANGES-r2.md:10: | 1 (blocker) | T1a and T2a restated at two levels: contradicted at the substratum interface for the partitions Main specifies; for the SM §4.1 observer, contradicted conditional on the register transferring through t...
+[NOT IN INVENTORY] verification/programmes/substratum/localized-standard-launch-1597-20261205 (1 lines) tags=FTb
+    RESULT.md:35: **Launch, sustained motion and material identity are unreached.** The accepted tracking rule starts only after a complete prelaunch cycle. No post-release velocity or internal period was measured. The reference period...
+[NOT IN INVENTORY] verification/programmes/substratum/maintained-linearity-1049-20261201 (3 lines) tags=Fb
+    RESULT.md:7: **STOPPED — physical coupling unsourced.** The screened sources supply reversible transport and scattering examples. The missing link is a native coupling for the two proposed label carriers that implements the exact ...
+[NOT IN INVENTORY] verification/programmes/substratum/nl-depth-1010-20261201 (4 lines) tags=F
+    ND-AUDIT.md:173: | D7 | Stop: arbitrary scale-to-scale couplings or observer gates → REVISE/UNSOURCED | — | adopted as a label (plan §5) |
+[NOT IN INVENTORY] verification/programmes/substratum/nl-energy-1049-20261201 (3 lines) tags=F
+    NE-AUDIT.md:179: | Unit C REPORT-r3 | T3: linear-lift E positive definite only on constraint slices; T1a, T2a (constant and staggered static shift invariance) contradicted at the substratum interface, unsourced or conditionally source...
+[NOT IN INVENTORY] verification/programmes/substratum/q2r-energy-transfer-1049-20261201 (1 lines) tags=FTb
+    RESULT.md:29: The exact Q2R conservation and local-balance results stand at their reviewed mathematical scope. Physical energy identification and physical measurement sourcing remain open, with the programme sourcing gate **NOT PAS...
+[NOT IN INVENTORY] verification/programmes/substratum/recursive-substates/f2-1-coherence-sourcing/amendments (1 lines) tags=Fb
+    A-star.md:83: | N8, linear-field (wave-operator) lift: the α-rule acting linearly on the field-amplitude vector, register carrier = sites or modes | fails 2: no classical readout process computes site or mode projectors with intens...
+[-] verification/programmes/substratum/recursive-substates/fixed-scale-skew (1 lines) tags=F
+    PREREGISTRATION.md:114: a **classical** mechanism and remains an unsourced OI
+[NOT IN INVENTORY] verification/programmes/substratum/structures-1597-1461-20261205 (2 lines) tags=FT
+    PLAN.md:141: Every negative is stated for the catalogue, placements, wires and phases tested. Physical measurement sourcing remains **NOT PASSED**.
+
+open Issues matching a term (snapshot 2026-12-06): 58
+  #865 [-] tags=F terms=unsourced: Physical source of the operational drive
+  #866 [21] tags=- terms=unsourced,producer,NOT PASSED: P0: physical observable carrier and evolution selection
+  #873 [-] tags=- terms=NOT PASSED: Mannheim gravity comparison and the OI G3 coupling gap
+  #896 [-] tags=- terms=unsourced: KINF-SEED-1: the ball's sharp seed from a sharp stage test (migrated from #821)
+  #913 [-] tags=- terms=unsourced: OI reconstruction: remaining foundations, generalization and A2 gates
+  #914 [9-14] tags=- terms=unsourced,producer,NOT PASSED: OI ↔ QM equivalence: proof gate (dependency index; carries #885)
+  #945 [-] tags=- terms=NOT PASSED: ε-realization at finite precision: the negativity-ledger step fails (Main.md:556); repair or narrow the theorem
+  #983 [-] tags=- terms=unsourced: R23 recovery: derive or refute local-branch selection and gauge uniqueness
+  #1007 [NOT IN INVENTORY] tags=- terms=unsourced: SUBSTATE-1: observer-relative finiteness without a finite-total-carrier requirement
+  #1010 [-] tags=- terms=unsourced: SUBSTATE-2: recursive inverse-limit substructure, depth feedback and gauge/quantum controls
+  #1028 [-] tags=- terms=unsourced,NOT PASSED: Correction planning: scientific overclaims and status corrections (from the 2026-11-01 disposition)
+  #1031 [8/9] tags=b terms=unsourced,NOT PASSED: K1-RDY: paper-only readiness investigation under fixed selection rule
+  #1032 [10] tags=b terms=unsourced,NOT PASSED: O-RET: physical one-step retention and carrier-sensitive native readout (F2 planning)
+  #1049 [-] tags=- terms=NOT PASSED: Linear vs affine microscopic dynamics: what selects A5?
+  #1055 [-] tags=- terms=unsourced,producer,NOT PASSED: A1-NECESSITY: can OI's results that use total finiteness be recovered without the posit A1?
+  #1059 [18] tags=T terms=unsourced,NOT PASSED: BORN-SEL: does OI select the quadratic Born exponent and the probability measure?
+  #1060 [-] tags=- terms=unsourced,NOT PASSED: BELL-SEL: H-Bell composite closure and Tsirelson selection
+  #1070 [-] tags=- terms=unsourced: KINF-V4: seed-orbit availability (V4′)
+  #1112 [-] tags=- terms=NOT PASSED: ARROW-1: is the arrow of time derived, or inherited from time-asymmetric initial conditions? (cross-document disagreement)
+  #1143 [-] tags=- terms=unsourced,producer,NOT PASSED: OI-QM-SEL: finite-dimensional operational selection and native distinguishability
+  #1147 [8] tags=b terms=unsourced,producer,NOT PASSED: O-RDY: native ready-state preparation (general obligation)
+  #1162 [-] tags=- terms=NOT PASSED: Axiom-checker integrity: short-name matching and non-ASCII identifiers in tools/lean_axiom_check.py
+  #1169 [-] tags=F terms=unsourced,producer,NOT PASSED: OI-QM-EXT-1: establish conditional equivalence with explicit added conditions, then minimize and source them
+  #1188 [NOT IN INVENTORY] tags=Fb terms=NOT PASSED: KERNEL-VAC-1: `ReadWriteSourced` is vacuous; repair or retire `readWriteSourced_not_qm`/`_not_control` and repoint their citations
+  #1210 [-] tags=- terms=unsourced,NOT PASSED: QPHEN: one OI mechanism for seven quantum phenomena (planning)
+  #1211 [-] tags=- terms=unsourced,NOT PASSED: OI-SM-QM-BRIDGE: trace quantum prerequisites through the Substratum-to-Standard-Model chain
+  #1216 [-] tags=- terms=unsourced,producer,NOT PASSED: OI-QM-APPROX-1: operational equivalence at arbitrary finite precision
+  #1220 [-] tags=- terms=NOT PASSED: OI-COMP-1: Can deterministic OI efficiently classically simulate quantum computation?
+  #1236 [15 (SC-18)] tags=- terms=unsourced,NOT PASSED: TUNE-1: can continuously tunable mixing arise from OI's existing principles?
+  #1245 [-] tags=F terms=NOT PASSED: H-BD: origin and derivation of the deep-to-boundary influence bound
+  #1305 [-] tags=- terms=NOT PASSED: GAMMA-1: substratum-to-detection correspondence (γ, Main:682)
+  #1309 [-] tags=- terms=NOT PASSED: KAPPA-M-CURVED: crossing components per boundary cell (κ_m) on curved horizons, and the sphere-average value 3/2
+  #1324 [17] tags=- terms=NOT PASSED: A1-06: Test native one-step observer kernel on an existing finite A4 model
+  #1325 [17] tags=F terms=unsourced,NOT PASSED: A1-07: Source real energy and invariant state law for one coupled P7 shell (queued; not authorized)
+  #1329 [17] tags=b terms=NOT PASSED: A1-08: Identify the scalar observer field on the existing A4 readout
+  #1330 [17] tags=F terms=unsourced,NOT PASSED: A1-04: finite-resource discrimination of finite and infinite total carriers
+  #1334 [17] tags=- terms=NOT PASSED: A1-09: Exhaustive A1 dependency census and closure matrix (planning only)
+  #1342 [17] tags=- terms=NOT PASSED: A1-CORR-RESIDUAL: BFSS, total-finiteness wording, S1 dependency, and Medicine C1–C4 (planning only)
+  #1363 [15] tags=b terms=unsourced,NOT PASSED: Native detector readiness from a temperature gradient
+  #1385 [NOT IN INVENTORY] tags=b terms=unsourced,NOT PASSED: REL-CONSIST-1: 3.1.7 full README/papers/book scientific consistency and mirror audit
+  #1401 [-] tags=- terms=NOT PASSED: OPS-ISSUES-1: Codex Issues — reconcile open Issues and live OI Project board
+  #1405 [NOT IN INVENTORY] tags=- terms=NOT PASSED: SM observer genericity: require hidden-to-visible coupling in Theorem 22 and corollary
+  #1422 [NOT IN INVENTORY] tags=b terms=NOT PASSED: A1-free five-unit roster (A1-01 … A1-05): planning record retired from draft #1320
+  #1423 [NOT IN INVENTORY] tags=b terms=NOT PASSED: S0–S7 master coordination map: planning record retired from draft #1323
+  #1428 [-] tags=- terms=NOT PASSED: OI-QM-EXT-1 inactive drafts: open work retired from #1203–#1205, #1222, #1270, #1279 and #1289
+  #1461 [-] tags=- terms=NOT PASSED: NATIVE-UNIV: can OI's native substratum rule support universal computation?
+  #1478 [-] tags=- terms=NOT PASSED: Cardinality-neutral OI class for the Structure paper (follow-up to A1-EXIT)
+  #1479 [-] tags=- terms=NOT PASSED: State the reconstruction's Stage 2 on Z^d (deferred from the A1 deletion)
+  #1480 [-] tags=- terms=NOT PASSED: Classify A2-A6: foundational posit, model-class restriction, or model choice
+  #1502 [-] tags=- terms=NOT PASSED: GATE-A r5: consolidated inclusion target QM ⊆ OI + E (proposal, needs owner adoption)
+  #1558 [NOT IN INVENTORY] tags=Tb terms=unsourced,NOT PASSED: Witten-Everett embedded observers: comparison with OI measurement, records and observer algebras
+  #1597 [FORM] tags=- terms=unsourced,producer,NOT PASSED: Michelson–Morley null result: operational derivation (OI-MM)
+  #1602 [-] tags=- terms=NOT PASSED: OI-UNIFY-1: Unification through ontological-operational separation of GR and QM
+  #1641 [-] tags=- terms=producer: OI-AOP-1: Assumptions of Physics and Observational Incompleteness - physical foundations of quantum mathematical structures
+  #1723 [-] tags=F terms=unsourced,NOT PASSED: OI-SELFREF-1 (H-SR): Physical self-reference as a source of quantum operational structure
+  #1739 [NOT IN INVENTORY] tags=F terms=NOT PASSED: VAC-FLOOR: native or physical sourcing of the vacuum floor (H-FLOOR, H-SAT) and qualified phase access
+  #1741 [-] tags=- terms=NOT PASSED: Reversibility dependency audit (#914)
+  #1794 [1/23] tags=- terms=unsourced,NOT PASSED: OI-OBS-FOUND: embedded observer foundations from native dynamics

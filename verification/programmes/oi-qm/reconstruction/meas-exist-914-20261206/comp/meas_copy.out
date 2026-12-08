@@ -1,0 +1,174 @@
+== C0: the original control battery (meas_exist.controls), rerun unchanged
+== Controls (run first; any failure voids every verdict)
+  [PASS] G0 L=4 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=4 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=6 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=6 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=8 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=8 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=10 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=10 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=12 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=12 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0b binary ring L=9: F^-1 F = id on all 2^18 states
+  K-valid Q4 (L=12, P=4, q=3, |K|=19683): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+  [PASS] K-valid accepted: passes existence
+  K-hard (L=8, q=3): a=T disj=T free0=F XT=T prep=F rec=F persist=T b=F c1=F c2=T c3=F | diag: copy=T prepared-at-some-time<s=T
+  [PASS] K-hard fails (c1) and (c3): c2=T (the record law matches the target law, as built)
+  K-tuned (L=12, P=6, q=3): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=F c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+  [PASS] K-tuned fails (c1) on provenance, passes (c2) and (c3)
+  [PASS] K-inject fails (a): fails (a)
+  [PASS] K-one-tick fails (b) on persistence alone: record held at times [12, 13, 16, 17] of 0..30
+  [PASS] K-one-tick, same arrangement with one opportunity, passes: passes existence
+  [PASS] K-wire (half-turn) fails (b): fails (b) [transfer: record without a holder prepared by the update]
+  [PASS] K-wire (R = T at s = 0) fails (b): fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+  [PASS] K-nocopy (no_copy_unready, L=4 q=3, every t <= qL)
+
+== Controls under (b')
+  K-valid' Q4 (L=12, P=4, q=3): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=1
+  [PASS] K-valid' accepted under (b'): passes existence
+  K-one-tick' (L=10, q=3, s=16, s2=18): a=T disj=T XT=T ready=T rec=T copy=T persist=F b'=F c1=T c2=T c3=T | holder ready: update t=15
+  [PASS] K-one-tick' fails (b') on persistence alone: record held at times [12, 13, 16, 17] of 0..30
+  K-one-tick' (L=10, q=3, s=16, s2=None): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=15
+  [PASS] K-one-tick', same arrangement with one opportunity, passes: passes existence
+  K-wire' half-turn into a blank holder (L=6, q=3, s=9): a=T disj=T XT=T ready=T rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+  [PASS] K-wire' fails (b') on copy alone (swap, not copy): fails (b) [not a copy: the rest of the configuration does not determine f at s]
+  K-wire half-turn into an unconstrained holder (L=6, q=3, s=9): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  [PASS] K-wire half-turn into an unconstrained holder fails (b'): fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+  K-wire R = T at s = 0 (L=6, q=3, s=0): a=T disj=F XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  [PASS] K-wire R = T at s = 0 fails (b'): fails (b) [R meets T: the target lies in the holder's own coordinates at time 0] [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+  K-copy+ copy_cur into a blank holder (L=6, q=3, s=10): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+  [PASS] K-copy+ passes (b') and the criterion (copy satisfiable by a supplied holder): passes existence
+controls: all pass
+
+== Items 6, 12 (E3 arrangements as in meas_exist.e3; two opportunities, s = 2 .. 4)
+  E3 eta L=9 c=0 (|supp|=64): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4]; diag copy at times [2, 3, 4] of 2..4
+  E3 eta L=9 c=1 (|supp|=64): a=T disj=T XT=T ready=T rec=T copy=T persist=F b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3]; diag copy at times [2, 3, 4] of 2..4
+  E3 eta L=10 c=0 (|supp|=256): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4]; diag copy at times [2, 3, 4] of 2..4
+  E3 eta L=10 c=1 (|supp|=256): a=T disj=T XT=T ready=T rec=T copy=T persist=F b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3]; diag copy at times [2, 3, 4] of 2..4
+  E3 eta L=11 c=0 (|supp|=1024): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4]; diag copy at times [2, 3, 4] of 2..4
+  E3 eta L=11 c=1 (|supp|=1024): a=T disj=T XT=T ready=T rec=T copy=T persist=F b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3]; diag copy at times [2, 3, 4] of 2..4
+  E3 beta L=9 c=0 (|supp|=2): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12]; diag copy at times [2, 3, 4] of 2..4
+  E3 beta L=9 c=1 (|supp|=2): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4, 5, 8, 9, 10, 11, 12]; diag copy at times [2, 3, 4] of 2..4
+  E3 beta L=10 c=0 (|supp|=2): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; diag copy at times [2, 3, 4] of 2..4
+  E3 beta L=10 c=1 (|supp|=2): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; diag copy at times [2, 3, 4] of 2..4
+  E3 beta L=11 c=0 (|supp|=2): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; diag copy at times [2, 3, 4] of 2..4
+  E3 beta L=11 c=1 (|supp|=2): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+     record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; diag copy at times [2, 3, 4] of 2..4
+
+== Items 4 (F part), 5, 25 (E2 arrangements as in meas_exist.e2)
+  E2 eta L=9 declared holder (site 1) : a=T disj=F XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  E2 eta L=9 slot-level holder X_1 : a=T disj=T XT=T ready=T rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+  E2 eta L=9 diag undeclared holder site -1, s=2 : a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=1
+  E2 eta L=10 declared holder (site 1) : a=T disj=F XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  E2 eta L=10 slot-level holder X_1 : a=T disj=T XT=T ready=T rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+  E2 eta L=10 diag undeclared holder site -1, s=2 : a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=1
+  E2 eta L=11 declared holder (site 1) : a=T disj=F XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  E2 eta L=11 slot-level holder X_1 : a=T disj=T XT=T ready=T rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+  E2 eta L=11 diag undeclared holder site -1, s=2 : a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=1
+  E2 beta L=9 declared holder (site 1) : a=T disj=F XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  E2 beta L=9 slot-level holder X_1 : a=T disj=T XT=T ready=T rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+  E2 beta L=9 diag undeclared holder site -1, s=2 : a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+  E2 beta L=10 declared holder (site 1) : a=T disj=F XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  E2 beta L=10 slot-level holder X_1 : a=T disj=T XT=T ready=T rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+  E2 beta L=10 diag undeclared holder site -1, s=2 : a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+  E2 beta L=11 declared holder (site 1) : a=T disj=F XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  E2 beta L=11 slot-level holder X_1 : a=T disj=T XT=T ready=T rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: supplied at 0
+  E2 beta L=11 diag undeclared holder site -1, s=2 : a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: supplied at 0
+
+== Items 1, 2 (E1 arrangements of meas_exist.e1, recomputed; its printout suppressed)
+  Q-CON L=6 P=2 (case B) (q=3): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=9
+  Q-CON L=8 P=4 (case B) (q=3): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=1
+  Q-CON L=4 P=4 (case C) (q=3): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=6
+  Q-CON L=6 P=2 (case B) (q=5): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=15
+  Q-CON L=8 P=4 (case B) (q=5): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=1
+  Q-CON L=4 P=4 (case C) (q=5): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=10
+  SM half-turn transfer (L=4, q=3): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM copy_cur (L=4, q=3): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM window (fwd, s=0) (L=4, q=3): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM half-turn transfer (L=4, q=5): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM copy_cur (L=4, q=5): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM window (fwd, s=0) (L=4, q=5): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM half-turn transfer (L=6, q=3): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM copy_cur (L=6, q=3): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM window (fwd, s=0) (L=6, q=3): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM memory_reuse first record (L=6, q=3): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM memory_reuse reuse record (L=6, q=3): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=9
+  SM half-turn transfer (L=6, q=5): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM copy_cur (L=6, q=5): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM window (fwd, s=0) (L=6, q=5): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM memory_reuse first record (L=6, q=5): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM memory_reuse reuse record (L=6, q=5): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=15
+  SM half-turn transfer (L=8, q=3): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM copy_cur (L=8, q=3): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM window (fwd, s=0) (L=8, q=3): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM memory_reuse first record (L=8, q=3): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM memory_reuse reuse record (L=8, q=3): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=12
+  SM half-turn transfer (L=8, q=5): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM copy_cur (L=8, q=5): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM window (fwd, s=0) (L=8, q=5): a=T disj=T XT=T ready=F rec=T copy=F persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM memory_reuse first record (L=8, q=5): a=T disj=T XT=T ready=F rec=T copy=T persist=T b'=F c1=T c2=T c3=T | holder ready: none
+  SM memory_reuse reuse record (L=8, q=5): a=T disj=T XT=T ready=T rec=T copy=T persist=T b'=T c1=T c2=T c3=T | holder ready: update t=20
+
+verdict under (b') (generated from the check booleans above; valid only over 'controls: all pass'; no recorded status changes without the owner's decision)
+items 6, 12  E3 eta L=9 c=0: passes existence
+items 6, 12  E3 eta L=9 c=1: fails (b) [record not retained over two opportunities]
+items 6, 12  E3 eta L=10 c=0: passes existence
+items 6, 12  E3 eta L=10 c=1: fails (b) [record not retained over two opportunities]
+items 6, 12  E3 eta L=11 c=0: passes existence
+items 6, 12  E3 eta L=11 c=1: fails (b) [record not retained over two opportunities]
+items 6, 12  E3 beta L=9 c=0: passes existence
+items 6, 12  E3 beta L=9 c=1: passes existence
+items 6, 12  E3 beta L=10 c=0: passes existence
+items 6, 12  E3 beta L=10 c=1: passes existence
+items 6, 12  E3 beta L=11 c=0: passes existence
+items 6, 12  E3 beta L=11 c=1: passes existence
+items 4, 5, 25  E2 eta L=9: declared holder: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0] [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]; slot-level holder X_1: fails (b) [not a copy: the rest of the configuration does not determine f at s]
+items 4, 5, 25  E2 eta L=10: declared holder: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0] [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]; slot-level holder X_1: fails (b) [not a copy: the rest of the configuration does not determine f at s]
+items 4, 5, 25  E2 eta L=11: declared holder: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0] [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]; slot-level holder X_1: fails (b) [not a copy: the rest of the configuration does not determine f at s]
+items 4, 5, 25  E2 beta L=9: declared holder: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0] [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]; slot-level holder X_1: fails (b) [not a copy: the rest of the configuration does not determine f at s]
+items 4, 5, 25  E2 beta L=10: declared holder: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0] [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]; slot-level holder X_1: fails (b) [not a copy: the rest of the configuration does not determine f at s]
+items 4, 5, 25  E2 beta L=11: declared holder: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0] [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]; slot-level holder X_1: fails (b) [not a copy: the rest of the configuration does not determine f at s]
+item 1  Q-CON L=6 P=2 (case B) q=3: passes existence
+item 1  Q-CON L=8 P=4 (case B) q=3: passes existence
+item 1  Q-CON L=4 P=4 (case C) q=3: passes existence
+item 1  Q-CON L=6 P=2 (case B) q=5: passes existence
+item 1  Q-CON L=8 P=4 (case B) q=5: passes existence
+item 1  Q-CON L=4 P=4 (case C) q=5: passes existence
+item 2  SM half-turn transfer L=4 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM copy_cur L=4 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM window (fwd, s=0) L=4 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM half-turn transfer L=4 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM copy_cur L=4 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM window (fwd, s=0) L=4 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM half-turn transfer L=6 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM copy_cur L=6 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM window (fwd, s=0) L=6 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM memory_reuse first record L=6 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM memory_reuse reuse record L=6 q=3: passes existence
+item 2  SM half-turn transfer L=6 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM copy_cur L=6 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM window (fwd, s=0) L=6 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM memory_reuse first record L=6 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM memory_reuse reuse record L=6 q=5: passes existence
+item 2  SM half-turn transfer L=8 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM copy_cur L=8 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM window (fwd, s=0) L=8 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM memory_reuse first record L=8 q=3: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM memory_reuse reuse record L=8 q=3: passes existence
+item 2  SM half-turn transfer L=8 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM copy_cur L=8 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM window (fwd, s=0) L=8 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s] [not a copy: the rest of the configuration does not determine f at s]
+item 2  SM memory_reuse first record L=8 q=5: fails (b) [holder neither supplied blank at time 0 nor prepared by the update before s]
+item 2  SM memory_reuse reuse record L=8 q=5: passes existence

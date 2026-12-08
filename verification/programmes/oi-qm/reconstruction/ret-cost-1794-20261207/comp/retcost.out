@@ -1,0 +1,14 @@
+CONTROL K-PER (M^(qL) = 1, q in 3,5,7, L in 4..12) GREEN
+CONTROL K-HT (c*({qL/2}) = 0; c*([qL/2, qL/2+n-1]) = (n-1) log q, n <= L) GREEN
+CONTROL K-SM (ring_window_fwd: holder pair determines target pair at qL/2+s, s < L/2) GREEN
+CONTROL K-SHIFT (pure shift: target block rank 0 after |R| steps) GREEN
+CONTROL K-ID (uncoupled site read as its own holder: cost 0 on every window) GREEN
+CONTROL K-BRUTE (L = 4, q = 3: alpha_W by grouping all media equals q^dim ker B_W on 28 windows; slack instance alpha = 36 of 729 media by exact search, witness re-checked by direct simulation) GREEN
+CONTROL K-CONE (cost never exceeds the medium in the cone) GREEN
+CONTROL GEN (embedded cage: cost bounded by the cage medium, max 4 <= 6 coordinates, independent of the outer ring) GREEN
+ALL CONTROLS GREEN
+RC4 ring formula: 11758 windows (q in 3,5,7; L in 4..14, q = 7 to L = 12), mismatches 0; feasible run exactly [L/2+1, qL-L/2-1] per period: True
+RC2 slack on the selected rule (L = 4, q = 3, holder sites 0-1, target site 2, W = [3, 5]): alpha_W = 36; largest compatible coset 27 = 3^3; an affine set attains alpha_W: False
+RC4 line (proxy ring L = 48 before wrap, q in 3,5, target distance 1..3 both sides): cost = (|W|+1) log q on 1852 windows from t = |d|+1, target block singular for t <= |d|: True
+RC5 exploration (q = 3, line proxy, holder sites 0-1, target site 3, from t = 5): greedy affine upper bound by |W| = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; no-slack site-0 holder = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+RC5 exploration (q = 3, line proxy, holder sites 0-1, target site 3, from t = 8): greedy affine upper bound by |W| = [2, 3, 4, 5, 6, 7, 8, 9]; no-slack site-0 holder = [2, 3, 4, 5, 6, 7, 8, 9]
