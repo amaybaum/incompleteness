@@ -1,0 +1,52 @@
+L=2 q=3 P=1 ord(M)=6 status=neg witness=None stats={'configs': 1, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in []; at each such t M^t is a translation by a multiple of P: True
+L=2 q=3 P=2 ord(M)=6 status=neg witness=None stats={'configs': 49, 'prep_ok': 2, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in [3, 6]; at each such t M^t is a translation by a multiple of P: False
+L=2 q=5 P=1 ord(M)=10 status=neg witness=None stats={'configs': 1, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in []; at each such t M^t is a translation by a multiple of P: True
+L=2 q=5 P=2 ord(M)=10 status=neg witness=None stats={'configs': 81, 'prep_ok': 2, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in [5, 10]; at each such t M^t is a translation by a multiple of P: False
+L=4 q=3 P=1 ord(M)=12 status=neg witness=None stats={'configs': 1, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in []; at each such t M^t is a translation by a multiple of P: True
+L=4 q=3 P=2 ord(M)=12 status=neg witness=None stats={'configs': 97, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in [6, 12]; at each such t M^t is a translation by a multiple of P: True
+L=4 q=3 P=4 ord(M)=12 status=pos witness={'case': 'I', 'OR': (0,), 'OT': (1,), 'R': [0], 'T': [1], 'E': [2, 3], 't': 6, 's': 8, 'K': 'X_T + Orb(v), any admissible v', 'rankB': 2, 'n': 1} stats={'configs': 18, 'prep_ok': 4, 'caseI_venum': 0, 'v_checked': 0}
+L=4 q=5 P=1 ord(M)=20 status=neg witness=None stats={'configs': 1, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in []; at each such t M^t is a translation by a multiple of P: True
+L=4 q=5 P=2 ord(M)=20 status=neg witness=None stats={'configs': 161, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in [10, 20]; at each such t M^t is a translation by a multiple of P: True
+L=4 q=5 P=4 ord(M)=20 status=pos witness={'case': 'I', 'OR': (0,), 'OT': (1,), 'R': [0], 'T': [1], 'E': [2, 3], 't': 10, 's': 12, 'K': 'X_T + Orb(v), any admissible v', 'rankB': 2, 'n': 1} stats={'configs': 30, 'prep_ok': 4, 'caseI_venum': 0, 'v_checked': 0}
+L=6 q=3 P=1 ord(M)=18 status=neg witness=None stats={'configs': 1, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in []; at each such t M^t is a translation by a multiple of P: True
+L=6 q=3 P=2 ord(M)=18 status=pos witness={'case': 'II', 'OR': (0,), 'OT': (0,), 'R': [0, 2], 'T': [4], 't': 9, 's': 12, 'K': 'X_{O_T}', 'n': 3} stats={'configs': 9, 'prep_ok': 1, 'caseI_venum': 0, 'v_checked': 0}
+L=6 q=3 P=3 ord(M)=18 status=neg witness=None stats={'configs': 865, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in [9, 18]; at each such t M^t is a translation by a multiple of P: True
+L=6 q=3 P=6 ord(M)=18 status=pos witness={'case': 'I', 'OR': (0,), 'OT': (1,), 'R': [0], 'T': [1], 'E': [2, 3, 4, 5], 't': 8, 's': 12, 'K': 'X_T + Orb(v), any admissible v', 'rankB': 2, 'n': 1} stats={'configs': 26, 'prep_ok': 6, 'caseI_venum': 0, 'v_checked': 0}
+L=6 q=5 P=1 ord(M)=30 status=neg witness=None stats={'configs': 1, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in []; at each such t M^t is a translation by a multiple of P: True
+L=6 q=5 P=2 ord(M)=30 status=pos witness={'case': 'II', 'OR': (0,), 'OT': (0,), 'R': [0, 2], 'T': [4], 't': 15, 's': 22, 'K': 'X_{O_T}', 'n': 3} stats={'configs': 15, 'prep_ok': 1, 'caseI_venum': 0, 'v_checked': 0}
+L=6 q=5 P=3 ord(M)=30 status=neg witness=None stats={'configs': 1441, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in [15, 30]; at each such t M^t is a translation by a multiple of P: True
+L=6 q=5 P=6 ord(M)=30 status=pos witness={'case': 'I', 'OR': (0,), 'OT': (1,), 'R': [0], 'T': [1], 'E': [2, 3, 4, 5], 't': 14, 's': 18, 'K': 'X_T + Orb(v), any admissible v', 'rankB': 2, 'n': 1} stats={'configs': 44, 'prep_ok': 6, 'caseI_venum': 0, 'v_checked': 0}
+L=8 q=3 P=1 ord(M)=24 status=neg witness=None stats={'configs': 1, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in []; at each such t M^t is a translation by a multiple of P: True
+L=8 q=3 P=2 ord(M)=24 status=neg witness=None stats={'configs': 193, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in [12, 24]; at each such t M^t is a translation by a multiple of P: True
+L=8 q=3 P=4 ord(M)=24 status=pos witness={'case': 'I', 'OR': (0,), 'OT': (2,), 'R': [0, 4], 'T': [2, 6], 'E': [1, 3, 5, 7], 't': 1, 's': 2, 'v': [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], 'n': 2} stats={'configs': 49, 'prep_ok': 1, 'caseI_venum': 1, 'v_checked': 1}
+L=8 q=3 P=8 ord(M)=24 status=pos witness={'case': 'I', 'OR': (0,), 'OT': (1,), 'R': [0], 'T': [1], 'E': [2, 3, 4, 5, 6, 7], 't': 10, 's': 16, 'K': 'X_T + Orb(v), any admissible v', 'rankB': 2, 'n': 1} stats={'configs': 34, 'prep_ok': 8, 'caseI_venum': 0, 'v_checked': 0}
+L=8 q=5 P=1 ord(M)=40 status=neg witness=None stats={'configs': 1, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in []; at each such t M^t is a translation by a multiple of P: True
+L=8 q=5 P=2 ord(M)=40 status=neg witness=None stats={'configs': 321, 'prep_ok': 0, 'caseI_venum': 0, 'v_checked': 0}
+  diagnostic: (a) holds at t in [20, 40]; at each such t M^t is a translation by a multiple of P: True
+L=8 q=5 P=4 ord(M)=40 status=pos witness={'case': 'I', 'OR': (0,), 'OT': (2,), 'R': [0, 4], 'T': [2, 6], 'E': [1, 3, 5, 7], 't': 1, 's': 2, 'v': [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], 'n': 2} stats={'configs': 81, 'prep_ok': 1, 'caseI_venum': 1, 'v_checked': 1}
+L=8 q=5 P=8 ord(M)=40 status=pos witness={'case': 'I', 'OR': (0,), 'OT': (1,), 'R': [0], 'T': [1], 'E': [2, 3, 4, 5, 6, 7], 't': 18, 's': 24, 'K': 'X_T + Orb(v), any admissible v', 'rankB': 2, 'n': 1} stats={'configs': 58, 'prep_ok': 8, 'caseI_venum': 0, 'v_checked': 0}
+
+verdict (generated from the rows above; valid only over a run of qcon_controls.py ending in 'controls: all pass')
+(L=2, q=3): P=1 fails; admitting P = []; P* = []; case (D)
+(L=2, q=5): P=1 fails; admitting P = []; P* = []; case (D)
+(L=4, q=3): P=1 fails; admitting P = [4]; P* = [4]; case (C)
+(L=4, q=5): P=1 fails; admitting P = [4]; P* = [4]; case (C)
+(L=6, q=3): P=1 fails; admitting P = [2, 6]; P* = [2]; case (B)
+(L=6, q=5): P=1 fails; admitting P = [2, 6]; P* = [2]; case (B)
+(L=8, q=3): P=1 fails; admitting P = [4, 8]; P* = [4]; case (B)
+(L=8, q=5): P=1 fails; admitting P = [4, 8]; P* = [4]; case (B)
