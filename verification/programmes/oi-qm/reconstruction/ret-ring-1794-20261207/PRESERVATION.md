@@ -41,3 +41,7 @@ The two supported orders are **Q-CON → MEAS-EXIST → MEAS-REC → MEAS-MOVE a
 | Exact retention cost | RR1 general lower bound is missing. The composite-ring and slack-cost extensions and the nonadditive fixed-holder question remain open at the limits specified in RET-RING and RET-COST. | #1794 and #1147. A checked bound for all even rings, odd prime alphabets and feasible intervals, or a qualifying counterexample, would resolve RR1. Other scopes need separate approval. |
 
 Preservation retains all evidence layers and supplies no new premise or research authorization.
+
+## Approved provenance wording correction
+
+The MEAS-MOVE provenance table uses “session notes” at line 185. This single approved wording correction is the exception to byte identity among the 52 reviewed source files. It changes no claim, result, evidence or review. The original blob cc560619b89b59b7e0073e8f85b831450318f809 remains in the reviewed source commit and the preservation branch ancestry. The other 51 reviewed source blobs are byte-identical. Ordinary CI applies the existing checker to the corrected head. The review is reused. [Original source line](https://github.com/amaybaum/incompleteness/blob/b461ae4ecd5242e01c06a76f8568ee234d6af6fc/verification/programmes/oi-qm/reconstruction/meas-move-914-20261207/RESULT.md#L185) · [Owner decision](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7514336547)

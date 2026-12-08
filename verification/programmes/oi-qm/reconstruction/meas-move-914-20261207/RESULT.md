@@ -182,7 +182,7 @@ Assumption-watch marker, carried from plan section 7: D0's time-indexed trajecto
 | `MeasRec.lean` (MEAS-REC record, branch `research/meas-rec-914-20261206` at `26ca2ee1`; same blob at `579035518`) | every kernel statement (`M1`, `M2`, `M3`, the reused systems, `holdsRecord_iff_pairs`, `control_bare_wire`, `control_wire_latch`, `ringφ`) | support off `main`: a gap, closed by landing no earlier than MEAS-REC |
 | `ObsFoundRecord.lean` (record `observer-foundations-1794-20261206`) | every kernel statement | support on `main`: identical to `main` at `2f8544bb` (SHA-256 `0589b060…ec187fe9`) |
 | `OIBridge` modules (`verification/lean-mathlib`) | `leap`, `waveHom`, through `ObsFoundRecord` and `MeasRec` | support on `main`: all 82 sources built are identical to `main` at `2f8544bb` |
-| First computed run (session scratchpad) | no claim | provenance |
+| First computed run (session notes) | no claim | provenance |
 | #914 comments 7473624212 and 7473985921 | plan text, authority | provenance |
 | O-RET `DESIGN-PULSE.md` (plan section 7) | no claim | provenance |
 
