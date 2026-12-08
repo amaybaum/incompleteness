@@ -897,7 +897,7 @@ def run_controls3(outdir, mem_reader=mem_available):
     import multiprocessing as mp
     ctx = mp.get_context('spawn')
     conn, child = ctx.Pipe()
-    p = ctx.Process(target=controls3_entry, args=(child, outdir), daemon=True)
+    p = ctx.Process(target=controls3_entry, args=(child, outdir), daemon=False)
     p.start()
     child.close()
     rec, note = None, None
