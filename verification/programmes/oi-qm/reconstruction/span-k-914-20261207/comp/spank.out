@@ -1,0 +1,187 @@
+== C-REPLAY: ring any-class minima and maxima against MEAS-REC sigma.out (L = 3..8, q = 3, 5)
+  [PASS] C-REPLAY: 54/54 entries identical
+== C-BRUTE: linear span against partition brute force
+  [PASS] ring L=3 q=3 H=(0,): linear 0, brute 0
+  [PASS] ring L=3 q=3 H=(0, 1): linear 1, brute 1
+  [PASS] ring L=3 q=3 H=(0, 2): linear 1, brute 1
+  [PASS] ring L=4 q=3 H=(0,): linear 1, brute 1
+  [PASS] ring L=4 q=3 H=(0, 1): linear 1, brute 1
+  [PASS] ring L=4 q=3 H=(0, 2): linear 1, brute 1
+  [PASS] ring L=4 q=3 H=(0, 3): linear 1, brute 1
+  [PASS] ring L=4 q=3 H=(0, 1, 2): linear 3, brute 3
+  [PASS] ring L=4 q=3 H=(0, 1, 3): linear 3, brute 3
+  [PASS] ring L=4 q=3 H=(0, 2, 3): linear 3, brute 3
+  [PASS] ring L=5 q=2 H=(0,): linear -1, brute -1
+  [PASS] ring L=5 q=2 H=(0, 1): linear 0, brute 0
+  [PASS] ring L=5 q=2 H=(0, 2): linear 1, brute 1
+  [PASS] ring L=5 q=2 H=(0, 3): linear 1, brute 1
+  [PASS] ring L=5 q=2 H=(0, 4): linear 0, brute 0
+  [PASS] ring L=5 q=2 H=(0, 1, 2): linear 1, brute 1
+  [PASS] ring L=5 q=2 H=(0, 1, 3): linear 0, brute 0
+  [PASS] ring L=5 q=2 H=(0, 1, 4): linear 1, brute 1
+  [PASS] ring L=5 q=2 H=(0, 2, 3): linear 0, brute 0
+  [PASS] ring L=5 q=2 H=(0, 2, 4): linear 0, brute 0
+  [PASS] ring L=5 q=2 H=(0, 3, 4): linear 1, brute 1
+  [PASS] ring L=5 q=2 H=(0, 1, 2, 3): linear -1, brute -1
+  [PASS] ring L=5 q=2 H=(0, 1, 2, 4): linear -1, brute -1
+  [PASS] ring L=5 q=2 H=(0, 1, 3, 4): linear -1, brute -1
+  [PASS] ring L=5 q=2 H=(0, 2, 3, 4): linear -1, brute -1
+  [PASS] path n=3 q=2 H=(1, 2): linear 3, brute 3
+  [PASS] path n=4 q=2 H=(1, 2, 3): linear 5, brute 5
+  [PASS] path n=4 q=2 H=(2, 3): linear 3, brute 3
+  [PASS] path n=3 q=3 H=(1, 2): linear 3, brute 3
+  [PASS] path n=4 q=3 H=(1, 2, 3): linear 5, brute 5
+  [PASS] path n=4 q=3 H=(2, 3): linear 3, brute 3
+== K-PATH2 (computed side): path 0-1-2, q = 3, holder (1, 2)
+  [PASS] K-PATH2 computed: nu = 4, sigma = 3, span from s = 2: 3, dim W_w = [4, 3, 2, 1, 0]
+== CC-M1: ring, k = L - 1; dropping M1's time-0 clause
+  L=4 q=3: dim W_inf = 2 > 0; nu = 4; with the clause, sigma = 3
+  L=5 q=3: dim W_inf = 4 > 0; nu = 4; with the clause, sigma = 3
+  L=6 q=3: dim W_inf = 4 > 0; nu = 6; with the clause, sigma = 5
+  L=7 q=3: dim W_inf = 6 > 0; nu = 6; with the clause, sigma = 5
+  L=8 q=3: dim W_inf = 6 > 0; nu = 8; with the clause, sigma = 7
+  L=4 q=5: dim W_inf = 2 > 0; nu = 4; with the clause, sigma = 3
+  L=5 q=5: dim W_inf = 4 > 0; nu = 4; with the clause, sigma = 3
+  L=6 q=5: dim W_inf = 4 > 0; nu = 6; with the clause, sigma = 5
+  L=7 q=5: dim W_inf = 6 > 0; nu = 6; with the clause, sigma = 5
+  L=8 q=5: dim W_inf = 6 > 0; nu = 8; with the clause, sigma = 7
+  [PASS] CC-M1 (some ring k = L - 1 case has dim W_inf > 0: a record held at every t)
+== CC-MUT: SK1 with nu - 2 in place of nu - 1, on the path family (holder = last k sites, n = k + 1)
+  q=2 k=1: nu = 2, sigma = 1, 2k - 1 = 1
+  q=2 k=2: nu = 4, sigma = 3, 2k - 1 = 3
+  q=2 k=3: nu = 6, sigma = 5, 2k - 1 = 5
+  q=2 k=4: nu = 8, sigma = 7, 2k - 1 = 7
+  q=2 k=5: nu = 10, sigma = 9, 2k - 1 = 9
+  q=2 k=6: nu = 12, sigma = 11, 2k - 1 = 11
+  q=3 k=1: nu = 2, sigma = 1, 2k - 1 = 1
+  q=3 k=2: nu = 4, sigma = 3, 2k - 1 = 3
+  q=3 k=3: nu = 6, sigma = 5, 2k - 1 = 5
+  q=3 k=4: nu = 8, sigma = 7, 2k - 1 = 7
+  q=3 k=5: nu = 10, sigma = 9, 2k - 1 = 9
+  q=3 k=6: nu = 12, sigma = 11, 2k - 1 = 11
+  q=5 k=1: nu = 2, sigma = 1, 2k - 1 = 1
+  q=5 k=2: nu = 4, sigma = 3, 2k - 1 = 3
+  q=5 k=3: nu = 6, sigma = 5, 2k - 1 = 5
+  q=5 k=4: nu = 8, sigma = 7, 2k - 1 = 7
+  q=5 k=5: nu = 10, sigma = 9, 2k - 1 = 9
+  [PASS] CC-MUT (sigma > nu - 2 on every path case: the mutated bound fails)
+== ZMod 4 sample (brute force alone): single-site holder, coupling into it not onto
+  40 systems (n = 2, 3; seed 4); sigma counts {-1: 40}
+controls: all pass
+== SK3: path of n sites, holder = last k sites
+  q=2 k=1 n=2: sigma = 1
+  q=2 k=1 n=3: sigma = 1
+  q=2 k=2 n=3: sigma = 3
+  q=2 k=2 n=4: sigma = 3
+  q=2 k=3 n=4: sigma = 5
+  q=2 k=3 n=5: sigma = 5
+  q=2 k=4 n=5: sigma = 7
+  q=2 k=4 n=6: sigma = 7
+  q=2 k=5 n=6: sigma = 9
+  q=2 k=5 n=7: sigma = 9
+  q=2 k=6 n=7: sigma = 11
+  q=3 k=1 n=2: sigma = 1
+  q=3 k=1 n=3: sigma = 1
+  q=3 k=2 n=3: sigma = 3
+  q=3 k=2 n=4: sigma = 3
+  q=3 k=3 n=4: sigma = 5
+  q=3 k=3 n=5: sigma = 5
+  q=3 k=4 n=5: sigma = 7
+  q=3 k=4 n=6: sigma = 7
+  q=3 k=5 n=6: sigma = 9
+  q=3 k=5 n=7: sigma = 9
+  q=3 k=6 n=7: sigma = 11
+  q=5 k=1 n=2: sigma = 1
+  q=5 k=1 n=3: sigma = 1
+  q=5 k=2 n=3: sigma = 3
+  q=5 k=2 n=4: sigma = 3
+  q=5 k=3 n=4: sigma = 5
+  q=5 k=3 n=5: sigma = 5
+  q=5 k=4 n=5: sigma = 7
+  q=5 k=4 n=6: sigma = 7
+  q=5 k=5 n=6: sigma = 9
+  q=5 k=5 n=7: sigma = 9
+  sigma = 2k - 1 in 32 of 32 cases
+== Random systems: sigma <= nu - 1 <= 2k - 1; dim W_1 = k + dim N_H; N_H = 0 => sigma <= 1
+  evaluated 394, skipped (period > 4000) 6; seed 1147
+  [PASS] sigma <= nu - 1 (SK1): 394/394
+  [PASS] nu - 1 <= 2k - 1 (SK2): 394/394
+  dim W_1 = k + dim N_H (where nu >= 1): 394/394
+  nu - 1 <= k + dim N_H - dim W_inf (nu >= 1): 394/394
+  [PASS] N_H = 0 => sigma <= 1: 162/162
+  sigma = nu - 1 in 169/394; sigma > k in 6/394
+== SK4: ring, every shape (regions up to rotation); max sigma by k
+  q=3 L=3: k1:0..0 k2:1..1  [max <= k: True]
+  q=3 L=4: k1:1..1 k2:1..1 k3:3..3  [max <= k: True]
+  q=3 L=5: k1:0..0 k2:1..1 k3:0..2 k4:3..3  [max <= k: True]
+  q=3 L=6: k1:1..1 k2:0..1 k3:1..3 k4:1..3 k5:5..5  [max <= k: True]
+  q=3 L=7: k1:0..0 k2:1..1 k3:0..2 k4:1..3 k5:1..4 k6:5..5  [max <= k: True]
+  q=3 L=8: k1:1..1 k2:1..1 k3:1..3 k4:1..3 k5:1..5 k6:1..5 k7:7..7  [max <= k: True]
+  q=3 L=9: k1:0..0 k2:1..1 k3:0..2 k4:1..3 k5:0..4 k6:1..5 k7:2..6 k8:7..7  [max <= k: True]
+  q=3 L=10: k1:1..1 k2:0..1 k3:1..3 k4:1..3 k5:1..5 k6:0..5 k7:3..7 k8:3..7 k9:9..9  [max <= k: True]
+  q=3 L=11: k1:0..0 k2:1..1 k3:0..2 k4:1..3 k5:0..4 k6:1..5 k7:0..6 k8:1..7 k9:2..8 k10:9..9  [max <= k: True]
+  q=3 L=12: k1:1..1 k2:1..1 k3:1..3 k4:0..3 k5:1..5 k6:1..5 k7:1..7 k8:1..7 k9:3..9 k10:3..9 k11:11..11  [max <= k: True]
+  q=5 L=3: k1:0..0 k2:1..1  [max <= k: True]
+  q=5 L=4: k1:1..1 k2:1..1 k3:3..3  [max <= k: True]
+  q=5 L=5: k1:0..0 k2:1..1 k3:0..2 k4:3..3  [max <= k: True]
+  q=5 L=6: k1:1..1 k2:0..1 k3:1..3 k4:1..3 k5:5..5  [max <= k: True]
+  q=5 L=7: k1:0..0 k2:1..1 k3:0..2 k4:1..3 k5:1..4 k6:5..5  [max <= k: True]
+  q=5 L=8: k1:1..1 k2:1..1 k3:1..3 k4:1..3 k5:1..5 k6:1..5 k7:7..7  [max <= k: True]
+  q=5 L=9: k1:0..0 k2:1..1 k3:0..2 k4:1..3 k5:0..4 k6:1..5 k7:2..6 k8:7..7  [max <= k: True]
+  q=5 L=10: k1:1..1 k2:0..1 k3:1..3 k4:1..3 k5:1..5 k6:0..5 k7:3..7 k8:3..7 k9:9..9  [max <= k: True]
+  q=7 L=3: k1:0..0 k2:1..1  [max <= k: True]
+  q=7 L=4: k1:1..1 k2:1..1 k3:3..3  [max <= k: True]
+  q=7 L=5: k1:0..0 k2:1..1 k3:0..2 k4:3..3  [max <= k: True]
+  q=7 L=6: k1:1..1 k2:0..1 k3:1..3 k4:1..3 k5:5..5  [max <= k: True]
+  q=7 L=7: k1:0..0 k2:1..1 k3:0..2 k4:1..3 k5:1..4 k6:5..5  [max <= k: True]
+  q=7 L=8: k1:1..1 k2:1..1 k3:1..3 k4:1..3 k5:1..5 k6:1..5 k7:7..7  [max <= k: True]
+  q=7 L=9: k1:0..0 k2:1..1 k3:0..2 k4:1..3 k5:0..4 k6:1..5 k7:2..6 k8:7..7  [max <= k: True]
+  q=7 L=10: k1:1..1 k2:0..1 k3:1..3 k4:1..3 k5:1..5 k6:0..5 k7:3..7 k8:3..7 k9:9..9  [max <= k: True]
+  q=2 L=3: k1:-1..-1 k2:-1..-1  [max <= k: True]
+  q=2 L=4: k1:-1..-1 k2:-1..0 k3:-1..-1  [max <= k: True]
+  q=2 L=5: k1:-1..-1 k2:0..1 k3:0..1 k4:-1..-1  [max <= k: True]
+  q=2 L=6: k1:-1..-1 k2:-1..1 k3:0..1 k4:-1..2 k5:-1..-1  [max <= k: True]
+  q=2 L=7: k1:-1..-1 k2:-1..1 k3:-1..1 k4:-1..3 k5:-1..3 k6:-1..-1  [max <= k: True]
+  q=2 L=8: k1:-1..-1 k2:-1..1 k3:-1..1 k4:-1..3 k5:-1..3 k6:-1..4 k7:-1..-1  [max <= k: True]
+  q=2 L=9: k1:-1..-1 k2:0..1 k3:0..1 k4:0..3 k5:0..3 k6:0..5 k7:0..5 k8:-1..-1  [max <= k: True]
+  q=2 L=10: k1:-1..-1 k2:-1..1 k3:0..1 k4:0..3 k5:0..3 k6:0..5 k7:0..5 k8:-1..6 k9:-1..-1  [max <= k: True]
+  q=2 L=11: k1:-1..-1 k2:-1..1 k3:-1..1 k4:0..3 k5:0..3 k6:0..5 k7:0..5 k8:-1..7 k9:-1..7 k10:-1..-1  [max <= k: True]
+  q=2 L=12: k1:-1..-1 k2:-1..1 k3:-1..1 k4:-1..3 k5:0..3 k6:0..5 k7:0..5 k8:-1..7 k9:-1..7 k10:-1..8 k11:-1..-1  [max <= k: True]
+== SK4(a): ring intervals, nu - 1 against 2*ceil(k/2) - 1
+  q=2 L=4: nu-1 by k = [1, 1, 1]
+  q=2 L=5: nu-1 by k = [1, 1, 3, 3]
+  q=2 L=6: nu-1 by k = [1, 1, 3, 3, 3]
+  q=2 L=7: nu-1 by k = [1, 1, 3, 3, 5, 5]
+  q=2 L=8: nu-1 by k = [1, 1, 3, 3, 5, 5, 5]
+  q=2 L=9: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7]
+  q=2 L=10: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7, 7]
+  q=2 L=11: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7, 9, 9]
+  q=2 L=12: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7, 9, 9, 9]
+  q=3 L=4: nu-1 by k = [1, 1, 3]
+  q=3 L=5: nu-1 by k = [1, 1, 3, 3]
+  q=3 L=6: nu-1 by k = [1, 1, 3, 3, 5]
+  q=3 L=7: nu-1 by k = [1, 1, 3, 3, 5, 5]
+  q=3 L=8: nu-1 by k = [1, 1, 3, 3, 5, 5, 7]
+  q=3 L=9: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7]
+  q=3 L=10: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7, 9]
+  q=3 L=11: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7, 9, 9]
+  q=3 L=12: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7, 9, 9, 11]
+  q=5 L=4: nu-1 by k = [1, 1, 3]
+  q=5 L=5: nu-1 by k = [1, 1, 3, 3]
+  q=5 L=6: nu-1 by k = [1, 1, 3, 3, 5]
+  q=5 L=7: nu-1 by k = [1, 1, 3, 3, 5, 5]
+  q=5 L=8: nu-1 by k = [1, 1, 3, 3, 5, 5, 7]
+  q=5 L=9: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7]
+  q=5 L=10: nu-1 by k = [1, 1, 3, 3, 5, 5, 7, 7, 9]
+== SK4(d): holders whose complement is two sites at even separation (nu - 1 against k)
+  q=3 L=6 complement (0, 2): nu - 1 = 5, k = 4, sigma = 1
+  q=3 L=8 complement (0, 2): nu - 1 = 5, k = 6, sigma = 3
+  q=3 L=8 complement (0, 4): nu - 1 = 3, k = 6, sigma = 3
+  q=3 L=10 complement (0, 2): nu - 1 = 9, k = 8, sigma = 5
+  q=3 L=10 complement (0, 4): nu - 1 = 9, k = 8, sigma = 3
+== Verdict booleans (X, within the sizes printed)
+  path: sigma = 2k - 1 in every case computed: True
+  ring q = 3, 5, 7: max over shapes is k for L even and k odd, k - 1 otherwise (k <= L - 2), and every span <= k (all q): True
+  ring intervals: nu - 1 = 2*ceil(k/2) - 1 for k <= L - 2: True
+  ZMod 4 sample sigma counts: {-1: 40}
+failed checks after controls: none
