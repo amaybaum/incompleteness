@@ -1,0 +1,113 @@
+PASS K1 all 16 Z_2 rules on the 6-ring: the update is a bijection of the 4096 states (uniform law preserved)
+PASS K4 countercontrol: C3's law passes the evaluator as no-signalling (ns = True) with |S| = 3
+PASS K5 countercontrol: one-time-pad PR law, |S| = 4, no-signalling = True
+PASS K5 refining by lambda as a native pre-setting record flags signalling
+PASS K6 P-3: the point mass of a response table is no-signalling iff local (256 tables, 16 local)
+PASS K3 outside the cone ((D, k) = (2, 1), (3, 1), (3, 2)), every rule: the remote kick leaves each readout unchanged state by state
+PASS K3 outside the cone, every rule, t in {1, 2}: 5235936 native laws, no filter, max |S| = 2 <= 2
+K2 sum rule, S2 mode: 242112 laws; 216396 with every component no-signalling, max 2; 25716 with a signalling component, max 4; 1364 restricted-record laws, max 2
+PASS K2 sum rule reproduces NPREP S2 (242112; 216396 max 2; 25716 max 4; 1364 max 2)
+PASS K2 the other seven affine Z_2 rules, S2 mode: 795060 laws with non-signalling components, max |S| = 2
+CONTROLS GREEN
+E8 rule  0 (0): 621840 laws, 621840 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 2, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  0 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  0 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  0 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  0 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  0 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  1 (l nor r): 715040 laws, 333637 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 4, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  1 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  1 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 6), 'tp': 2, 'vals': [13], 'kick': ((0, 1), (0, 1)), 'N': 2}
+E8 rule  1 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  1 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  1 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  2 (not l and r): 709280 laws, 387397 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 4, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  2 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  2 witness (unf, largest value, smallest support): {'D': 2, 'k': 2, 't': 2, 'W': (1, 3, 7), 'P': (3, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 1), (0, 1)), 'N': 4}
+E8 rule  2 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  2 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  2 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  3 (not l): 712352 laws, 621888 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 2, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  3 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  3 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  3 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  3 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  3 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  4 (l and not r): 709280 laws, 387397 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 4, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  4 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  4 witness (unf, largest value, smallest support): {'D': 2, 'k': 2, 't': 2, 'W': (1, 3, 7), 'P': (3, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 1), (0, 1)), 'N': 4}
+E8 rule  4 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  4 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  4 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  5 (not r): 712352 laws, 621888 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 2, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  5 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  5 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  5 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  5 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  5 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  6 (l xor r): 723872 laws, 405493 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 2, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  6 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  6 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  6 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  6 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  6 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  7 (l nand r): 705120 laws, 368496 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 4, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  7 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  7 witness (unf, largest value, smallest support): {'D': 2, 'k': 2, 't': 2, 'W': (1, 3, 7), 'P': (3, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 1), (1, 1)), 'N': 4}
+E8 rule  7 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  7 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  7 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  8 (l and r): 704864 laws, 402937 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 4, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  8 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  8 witness (unf, largest value, smallest support): {'D': 1, 'k': 1, 't': 2, 'W': (2, 7), 'P': (2, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 1), (0, 1)), 'N': 16}
+E8 rule  8 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  8 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  8 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [15], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule  9 (l xnor r): 723872 laws, 405493 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 2, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule  9 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  9 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  9 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  9 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule  9 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 10 (r): 712352 laws, 621888 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 2, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule 10 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 10 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 10 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 10 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 10 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 11 (not l or r): 706496 laws, 401979 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 4, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule 11 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 11 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 1), (0, 1)), 'N': 1}
+E8 rule 11 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 11 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 11 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 12 (l): 712352 laws, 621888 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 2, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule 12 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 12 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 12 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 12 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 12 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 13 (l or not r): 706496 laws, 401979 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 4, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule 13 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 13 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 1), (0, 1)), 'N': 1}
+E8 rule 13 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 13 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 13 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 14 (l or r): 717408 laws, 361158 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 4, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule 14 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 14 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [1], 'kick': ((0, 1), (0, 1)), 'N': 3}
+E8 rule 14 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 14 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 14 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 2, 'W': (1, 2, 4, 7), 'P': (4, 7), 'tp': 2, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 1}
+E8 rule 15 (1): 621840 laws, 621840 admitted; S* (O-all) = 2, S* (O-site) = 2; dropped filters: none 2, law only 2, herald components only 2, refinement at t'' = t only 2
+E8 rule 15 witness (adm, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 15 witness (unf, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 15 witness (lawns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 15 witness (compns, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 rule 15 witness (reft, largest value, smallest support): {'D': 3, 'k': 3, 't': 1, 'W': (1, 2, 4, 7), 'P': (5, 6), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}
+E8 S* = 2 (O-all), 2 (O-site); reflection-symmetric non-affine rules 2
+E8 with H-REC-R replaced by no filter: max |S| = 4
+E8 with H-REC-R replaced by no-signalling of the law alone: max |S| = 2
+E8 with H-REC-R replaced by herald components alone: max |S| = 2
+E8 with H-REC-R replaced by refinement at t'' = t alone: max |S| = 2
+VERDICT BOUNDED-2 (for the enumerated Z_2 neighbour-reading rules, ring size 8, arranged sets near the wings, kick settings and N-PREP, under (xiv) measurement independence, kick settings as the admissible settings and complete detection records): No native law in the enumerated class exceeds 2 under H-REC-R; the class gives no route past 2.
