@@ -67,6 +67,8 @@ CAP4 = 11000.0
 CAP5 = 18618.0
 MARGIN = 300.0
 DEAD_CHARGE = 75.0
+FAILED_CONTROLS_CHARGE = 600.0      # the failed first controls attempt at d875d4e4, charged to the reserve
+                                    # (owner, #914 comment 7507079897): 1,200 s of the reserve remain
 LIMIT = 60
 
 # ---------------------------------------------------------------- the record at 1d13006a (K-frozen)
@@ -864,6 +866,62 @@ def wait_conns(conns, timeout):
     return wait(conns, timeout=timeout)
 
 
+def controls3_entry(conn, outdir):
+    """The AMEND-3 controls under their original memory conditions: no address-space cap on this
+    process (the soft limit inherited from the parent is lifted to the hard limit), so their own
+    K-cap workers are uncapped as in AMEND-3. stderr goes to amend4/controls3.stderr."""
+    import traceback
+    hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+    resource.setrlimit(resource.RLIMIT_AS, (hard, hard))
+    fd = os.open(os.path.join(outdir, 'controls3.stderr'), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+    os.dup2(fd, 2)
+    os.close(fd)
+    try:
+        _load()
+        ok, cpu = A3.controls(outdir)
+        rec = {'status': 'done', 'green': ok, 'cpu': cpu}
+    except BaseException as e:
+        traceback.print_exc()
+        sys.stderr.flush()
+        rec = {'status': 'exception', 'exception': repr(e)}
+    try:
+        conn.send(rec)
+    except BaseException:
+        traceback.print_exc()
+        sys.stderr.flush()
+
+
+def run_controls3(outdir, mem_reader=mem_available):
+    """Runs controls3_entry in its own process while the parent watches MemAvailable (stop below
+    1.0 GiB: the process is terminated). Returns (record or None, exit code, lifetime CPU, note)."""
+    import multiprocessing as mp
+    ctx = mp.get_context('spawn')
+    conn, child = ctx.Pipe()
+    p = ctx.Process(target=controls3_entry, args=(child, outdir), daemon=True)
+    p.start()
+    child.close()
+    rec, note = None, None
+    while True:
+        if conn.poll(POLL):
+            try:
+                rec = conn.recv()
+            except (EOFError, OSError):
+                note = 'process ended without a record'
+            break
+        ma = mem_reader()
+        if ma is None or ma < MEM_RUN:
+            note = 'MemAvailable %s below 1.0 GiB: process terminated by the parent' % ma
+            p.terminate()
+            break
+        if not p.is_alive() and not conn.poll(0):
+            note = 'process ended without a record'
+            break
+    r0 = children_cpu()
+    p.join(timeout=60)
+    r1 = children_cpu()
+    return rec, p.exitcode, r1 - r0, note
+
+
 def run_single(kind, args, env=True):
     """One computation in one capped worker; returns (record, lifetime CPU of the worker)."""
     w = start_worker(env=env)
@@ -976,8 +1034,26 @@ def controls(outdir):
         green[name] = bool(ok)
         say('%s: %s -> %s' % (name, text, 'green' if ok else 'FAILED'))
     _load()
-    # --- every AMEND-3 control, at this code, in a worker under C_W with the AMEND-3 environment
-    rec, cpu3 = run_single('controls3', outdir, env=False)
+    # --- every AMEND-3 control, at this code, in its own process under AMEND-3's memory conditions
+    rec, code3, cpu3, note3 = run_controls3(outdir)
+    diag = {'exit': code3, 'record': rec, 'note': note3, 'cpu': cpu3,
+            'controls_out_present': os.path.exists(os.path.join(outdir, 'controls.out'))}
+    with open(os.path.join(outdir, 'controls3.json'), 'w') as fh:
+        json.dump(diag, fh, indent=1, sort_keys=True)
+    say('AMEND-3 controls process: exit %s; record %s; note %s; CPU %.1f s; stderr in controls3.stderr (%d bytes)'
+        % (code3, rec, note3, cpu3, os.path.getsize(os.path.join(outdir, 'controls3.stderr'))
+           if os.path.exists(os.path.join(outdir, 'controls3.stderr')) else -1))
+    if not (code3 == 0 and rec is not None and rec.get('status') == 'done' and rec.get('green') is True
+            and diag['controls_out_present']):
+        mark('AMEND-3 controls rerun', False, 'the AMEND-3 controls did not complete green; no further control '
+             'is run (diagnostics in controls3.json and controls3.stderr)')
+        cpu = self_cpu() + children_cpu()
+        say('failed controls: %s' % [k for k, v in green.items() if not v])
+        say('AMEND-4 controls CPU %.1f s (controls process and its reaped children, AMEND-3 controls included)' % cpu)
+        say('AMEND-4 controls green: False')
+        with open(os.path.join(outdir, 'controls-amend4.out'), 'w') as fh:
+            fh.write('\n'.join(lines) + '\n')
+        return False, cpu
     a3 = open(os.path.join(outdir, 'controls.out')).read().splitlines()
     ref = open(os.path.join(A3DIR, 'controls.out')).read().splitlines()
     cpu_line = lambda l: l.startswith('controls CPU ')
@@ -1098,7 +1174,8 @@ def run(outdir, controls_cpu):
         return
     sched = {'cpu_before': CPU_BEFORE, 'controls_cpu': controls_cpu, 'machine': machine(), 'stages': {},
              'budget': {'TOTAL': TOTAL, 'reserve': RESERVE, 'cap4': CAP4, 'cap5': CAP5, 'margin': MARGIN}}
-    ledger = Ledger(CPU_BEFORE + controls_cpu)
+    ledger = Ledger(CPU_BEFORE + FAILED_CONTROLS_CHARGE + controls_cpu)
+    sched['failed_controls_charge'] = FAILED_CONTROLS_CHARGE
 
     def save():
         sched['total_cpu'] = ledger.total()
@@ -1126,7 +1203,7 @@ def run(outdir, controls_cpu):
         q4, q5, first = queues()
         log('stage-4 queue: %d candidates from order4 index %d; stage-5 queue: %d' % (len(q4), first, len(q5)))
         sched['queue4'] = {'n': len(q4), 'first_index': first}
-        cap4 = CAP4 - max(controls_cpu - RESERVE, 0.0)
+        cap4 = CAP4 - max(controls_cpu - (RESERVE - FAILED_CONTROLS_CHARGE), 0.0)
         rep = run_stage('4', q4, cap4, ledger, os.path.join(outdir, 'stage4.jsonl'), certs, log=log,
                         total_limit=TOTAL - MARGIN)
         sched['stages']['4'] = rep
