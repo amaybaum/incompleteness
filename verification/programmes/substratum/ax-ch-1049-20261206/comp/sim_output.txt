@@ -1,0 +1,154 @@
+== self-test: closed-form axis maps equal the sorted-six definitions on [-6,6]^3 ==
+PASS axis map F25
+PASS axis map TOS1
+PASS axis map RZ
+PASS axis map G13
+== Step 2 runs ==
+PASS target float bound N=256 A=10597: exact replay within E(t)  max dev 1.601e-10, E(T) 3.874e-07
+PASS target float bound N=256 A=67637: exact replay within E(t)  max dev 5.457e-10, E(T) 2.472e-06
+PASS target float bound N=512 A=59942: exact replay within E(t)  max dev 1.877e-09, E(T) 8.819e-06
+PASS target float bound N=512 A=541091: exact replay within E(t)  max dev 1.659e-08, E(T) 7.961e-05
+
+member  N     A          T     t*   tau(T)    tau(t*)   tau_LB    RMSosc/mu  win_left  cone_viol
+F25     256      10597    71   10  0.218124  0.005074  0.000424  17.781835  0.0000    0
+TOS1    256      10597    71   10  0.485612  0.012447  0.004448  39.568535  0.0000    0
+RZ      256      10597    71   10  0.003487  0.000392  0.000000  0.666545  0.0000    0
+G13     256      10597    71   10  0.001078  0.000369  0.000000  0.616044  0.0000    0
+F25     256      67637    71   10  0.217710  0.005015  0.001883  17.740118  0.0000    0
+TOS1    256      67637    71   10  0.485612  0.012447  0.005356  39.568364  0.0000    0
+RZ      256      67637    71   10  0.000077  0.000023  0.000000  0.114390  0.0000    0
+G13     256      67637    71   10  0.001647  0.000108  0.000000  0.232118  0.0000    0
+F25     512      59942   142   21  0.219371  0.005786  0.001369  35.756440  0.0000    0
+TOS1    512      59942   142   21  0.492434  0.014643  0.005958  80.252835  0.0000    0
+RZ      512      59942   142   21  0.000634  0.000213  0.000000  0.796994  0.0000    0
+G13     512      59942   142   21  0.000783  0.000216  0.000000  0.809447  0.0000    0
+F25     512     541091   142   21  0.220486  0.005886  0.002414  35.933258  0.0000    0
+TOS1    512     541091   142   21  0.492433  0.014643  0.006331  80.252716  0.0000    0
+RZ      512     541091   142   21  0.000069  0.000011  0.000000  0.077440  0.0000    0
+G13     512     541091   142   21  0.000829  0.000052  0.000000  0.242973  0.0000    0
+F25    1024     339079   283   42  0.221200  0.006095  0.001862  72.101993  0.0000    0
+TOS1   1024     339079   283   42  0.493701  0.015086  0.006350  160.920921  0.0000    0
+RZ     1024     339079   283   42  0.001351  0.000158  0.000000  1.167900  0.0000    0
+G13    1024     339079   283   42  0.000344  0.000143  0.000000  0.812758  0.0000    0
+F25    1024    4328728   283   42  0.220775  0.006055  0.002545  71.961332  0.0000    0
+TOS1   1024    4328728   283   42  0.493702  0.015086  0.006490  160.921073  0.0000    0
+RZ     1024    4328728   283   42  0.000021  0.000005  0.000000  0.063973  0.0000    0
+G13    1024    4328728   283   42  0.000402  0.000026  0.000000  0.228126  0.0000    0
+F25    2048    1918118   565   85  0.220918  0.006287  0.002194  144.017285  0.0000    0
+TOS1   2048    1918118   565   85  0.494337  0.015677  0.006665  322.257080  0.0000    0
+RZ     2048    1918118   565   85  0.000217  0.000049  0.000000  0.831980  0.0000    0
+F25    2048   34629822   565   85  0.220939  0.006289  0.002665  144.029913  0.0000    0
+TOS1   2048   34629822   565   85  0.494337  0.015677  0.006717  322.257084  0.0000    0
+RZ     2048   34629822   565   85  0.000003  0.000000  0.000000  0.043040  0.0000    0
+F25    4096   10850512  1130  170  0.221330  0.006332  0.002366  288.569685  0.0000    0
+TOS1   4096   10850512  1130  170  0.495198  0.015792  0.006731  645.637251  0.0000    0
+RZ     4096   10850512  1130  170  0.000025  0.000017  0.000000  0.829092  0.0000    0
+F25    4096  277038572  1130  170  0.221313  0.006333  0.002693  288.546850  0.0000    0
+TOS1   4096  277038572  1130  170  0.495198  0.015792  0.006750  645.637151  0.0000    0
+RZ     4096  277038572  1130  170  0.000000  0.000000  0.000000  0.029789  0.0000    0
+
+bootstrap at t* on the cone (F25): max|e|, bound C t(t-1)/2, max|grad e|, bound G(t*)
+F25 N=  256 A=     10597 t*=  10  max|e|     9.512 /      18.000   max|grad e|   2.446 /    21.905
+F25 N=  256 A=     67637 t*=  10  max|e|     2.175 /      18.000   max|grad e|   2.049 /    21.905
+F25 N=  512 A=     59942 t*=  21  max|e|    18.485 /      84.000   max|grad e|   4.428 /    70.818
+F25 N=  512 A=    541091 t*=  21  max|e|     4.964 /      84.000   max|grad e|   4.271 /    70.818
+F25 N= 1024 A=    339079 t*=  42  max|e|    19.888 /     344.400   max|grad e|   6.010 /   205.171
+F25 N= 1024 A=   4328728 t*=  42  max|e|    16.074 /     344.400   max|grad e|   4.561 /   205.171
+F25 N= 2048 A=   1918118 t*=  85  max|e|    54.317 /    1428.000   max|grad e|  10.979 /   597.318
+F25 N= 2048 A=  34629822 t*=  85  max|e|    36.291 /    1428.002   max|grad e|   8.264 /   597.321
+F25 N= 4096 A=  10850512 t*= 170  max|e|   142.865 /    5746.002   max|grad e|  16.053 /  1698.138
+F25 N= 4096 A= 277038572 t*= 170  max|e|    56.835 /    5746.063   max|grad e|  14.326 /  1698.260
+
+site updates (members, comparison and target schemes, half ring): 26869558
+PASS resource bound: site updates <= 4e7  26869558
+== controls ==
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=256 A=10597  0.00507 >= 0.00042
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=256 A=10597
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=256 A=10597  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=256 A=10597
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=256 A=10597  0.01245 >= 0.00445
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=256 A=10597
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=256 A=10597  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=256 A=10597  0.003487 <= 0.078167
+PASS CC-G13: step-4 lower bound does not fire (kappa = 1/3), G13 N=256 A=10597
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=256 A=67637  0.00501 >= 0.00188
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=256 A=67637
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=256 A=67637  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=256 A=67637
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=256 A=67637  0.01245 >= 0.00536
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=256 A=67637
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=256 A=67637  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=256 A=67637  0.000077 <= 0.012247
+PASS CC-G13: step-4 lower bound does not fire (kappa = 1/3), G13 N=256 A=67637
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=512 A=59942  0.00579 >= 0.00137
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=512 A=59942
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=512 A=59942  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=512 A=59942
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=512 A=59942  0.01464 >= 0.00596
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=512 A=59942
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=512 A=59942  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=512 A=59942  0.000634 <= 0.055670
+PASS CC-G13: step-4 lower bound does not fire (kappa = 1/3), G13 N=512 A=59942
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=512 A=541091  0.00589 >= 0.00241
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=512 A=541091
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=512 A=541091  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=512 A=541091
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=512 A=541091  0.01464 >= 0.00633
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=512 A=541091
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=512 A=541091  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=512 A=541091  0.000069 <= 0.006167
+PASS CC-G13: step-4 lower bound does not fire (kappa = 1/3), G13 N=512 A=541091
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=1024 A=339079  0.00610 >= 0.00186
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=1024 A=339079
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=1024 A=339079  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=1024 A=339079
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=1024 A=339079  0.01509 >= 0.00635
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=1024 A=339079
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=1024 A=339079  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=1024 A=339079  0.001351 <= 0.039227
+PASS CC-G13: step-4 lower bound does not fire (kappa = 1/3), G13 N=1024 A=339079
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=1024 A=4328728  0.00606 >= 0.00255
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=1024 A=4328728
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=1024 A=4328728  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=1024 A=4328728
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=1024 A=4328728  0.01509 >= 0.00649
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=1024 A=4328728
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=1024 A=4328728  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=1024 A=4328728  0.000021 <= 0.003073
+PASS CC-G13: step-4 lower bound does not fire (kappa = 1/3), G13 N=1024 A=4328728
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=2048 A=1918118  0.00629 >= 0.00219
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=2048 A=1918118
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=2048 A=1918118  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=2048 A=1918118
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=2048 A=1918118  0.01568 >= 0.00667
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=2048 A=1918118
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=2048 A=1918118  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=2048 A=1918118  0.000217 <= 0.027689
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=2048 A=34629822  0.00629 >= 0.00267
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=2048 A=34629822
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=2048 A=34629822  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=2048 A=34629822
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=2048 A=34629822  0.01568 >= 0.00672
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=2048 A=34629822
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=2048 A=34629822  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=2048 A=34629822  0.000003 <= 0.001534
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=4096 A=10850512  0.00633 >= 0.00237
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=4096 A=10850512
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=4096 A=10850512  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=4096 A=10850512
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=4096 A=10850512  0.01579 >= 0.00673
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=4096 A=10850512
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=4096 A=10850512  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=4096 A=10850512  0.000025 <= 0.019596
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, F25 N=4096 A=277038572  0.00633 >= 0.00269
+PASS bootstrap: sufficient condition (S) holds on the cone, F25 N=4096 A=277038572
+PASS bootstrap: |e|, |grad e| within step-3 bounds on the cone, F25 N=4096 A=277038572  max ratio 1.0000
+PASS bootstrap: no chamber exit on the cone, F25 N=4096 A=277038572
+PASS step-4 lower bound holds: tau(t*) >= tau_LB, TOS1 N=4096 A=277038572  0.01579 >= 0.00675
+PASS KA-TOS1: no chamber exit on the cone, TOS1 N=4096 A=277038572
+PASS KA-RZ-E: |e|, |grad e| within step-3 bounds globally, RZ N=4096 A=277038572  max ratio 1.0000
+PASS KA-RZ: tau(T) <= T(T-1)/(6A) (EL Theorem 6), RZ N=4096 A=277038572  0.000000 <= 0.000768
+== generated verdict lines (Step 2 is a control on the bootstrap, not a verdict) ==
+P-EM indication (F25, A = ceil(l^3)): tau decreasing at every step: False; tau(4096) < tau(256)/2: False; indication NOT MET
+Bootstrap vs exact simulation: no contradiction on any instance where its sufficient condition holds
+ALL CONTROLS GREEN
