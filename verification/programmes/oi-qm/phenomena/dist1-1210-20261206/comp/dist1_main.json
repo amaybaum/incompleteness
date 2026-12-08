@@ -1,0 +1,2044 @@
+{
+ "controls": {
+  "K-BB": true,
+  "K-CONT": true,
+  "K-HEL": true,
+  "K-NONLIN": true,
+  "K-SITE": true,
+  "K-SPEK": true
+ },
+ "d0": [
+  {
+   "L": 4,
+   "bad_hulls": 0,
+   "bad_protocols": 0,
+   "pairs": 462,
+   "protocols": 16632
+  },
+  {
+   "L": 5,
+   "bad_hulls": 0,
+   "bad_protocols": 0,
+   "pairs": 462,
+   "protocols": 48510
+  },
+  {
+   "L": 6,
+   "bad_hulls": 0,
+   "bad_protocols": 0,
+   "pairs": 462,
+   "protocols": 124740
+  }
+ ],
+ "d1": [
+  {
+   "E": [
+    1
+   ],
+   "L": 4,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 4,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 16,
+    "stats": {
+     "sufficient|4|4|True": 16
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2
+   ],
+   "L": 4,
+   "armA": {
+    "best": 2,
+    "dimA": 2,
+    "holder_slots": 4,
+    "label": "sufficient",
+    "transparent": false
+   },
+   "armB": {
+    "identity": true,
+    "laws": 16,
+    "stats": {
+     "sufficient|2|2|False": 16
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3
+   ],
+   "L": 4,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 4,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 16,
+    "stats": {
+     "sufficient|4|4|True": 16
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "L": 4,
+   "armA": {
+    "best": 2,
+    "dimA": 4,
+    "holder_slots": 2,
+    "label": "incompatible-capacity",
+    "transparent": false
+   },
+   "armB": {
+    "identity": true,
+    "laws": 4,
+    "stats": {
+     "incompatible-capacity|4|2|False": 4
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    3
+   ],
+   "L": 4,
+   "armA": {
+    "best": 2,
+    "dimA": 4,
+    "holder_slots": 2,
+    "label": "incompatible-capacity",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 4,
+    "stats": {
+     "incompatible-capacity|4|2|True": 4
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    3
+   ],
+   "L": 4,
+   "armA": {
+    "best": 2,
+    "dimA": 4,
+    "holder_slots": 2,
+    "label": "incompatible-capacity",
+    "transparent": false
+   },
+   "armB": {
+    "identity": true,
+    "laws": 4,
+    "stats": {
+     "incompatible-capacity|4|2|False": 4
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 256,
+    "stats": {
+     "sufficient|4|4|True": 256
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 256,
+    "stats": {
+     "sufficient|4|4|True": 256
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 256,
+    "stats": {
+     "incompatible-pairing|4|2|True": 4,
+     "incompatible-pairing|4|3|True": 56,
+     "sufficient|3|3|False": 2,
+     "sufficient|4|4|True": 194
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    4
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 256,
+    "stats": {
+     "sufficient|4|4|True": 256
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 256,
+    "stats": {
+     "sufficient|4|4|True": 256
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "sufficient|6|6|True": 64
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    3
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "incompatible-pairing|6|3|True": 28,
+     "incompatible-pairing|6|4|True": 34,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    4
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "incompatible-pairing|6|3|True": 28,
+     "incompatible-pairing|6|4|True": 34,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "sufficient|6|6|True": 64
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    3
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "incompatible-pairing|6|3|True": 28,
+     "incompatible-pairing|6|4|True": 34,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    4
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "sufficient|6|6|True": 64
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "incompatible-pairing|6|3|True": 28,
+     "incompatible-pairing|6|4|True": 34,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3,
+    4
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "incompatible-pairing|6|3|True": 28,
+     "incompatible-pairing|6|4|True": 34,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3,
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "incompatible-pairing|6|3|True": 28,
+     "incompatible-pairing|6|4|True": 34,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    4,
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 64,
+    "stats": {
+     "sufficient|6|6|True": 64
+    }
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1
+   ],
+   "L": 4,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 4,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 36,
+    "stats": {
+     "sufficient|4|4|True": 36
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2
+   ],
+   "L": 4,
+   "armA": {
+    "best": 2,
+    "dimA": 2,
+    "holder_slots": 4,
+    "label": "sufficient",
+    "transparent": false
+   },
+   "armB": {
+    "identity": true,
+    "laws": 36,
+    "stats": {
+     "sufficient|2|2|False": 36
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3
+   ],
+   "L": 4,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 4,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 36,
+    "stats": {
+     "sufficient|4|4|True": 36
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "L": 4,
+   "armA": {
+    "best": 2,
+    "dimA": 4,
+    "holder_slots": 2,
+    "label": "incompatible-capacity",
+    "transparent": false
+   },
+   "armB": {
+    "identity": true,
+    "laws": 6,
+    "stats": {
+     "incompatible-capacity|4|2|False": 6
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    3
+   ],
+   "L": 4,
+   "armA": {
+    "best": 2,
+    "dimA": 4,
+    "holder_slots": 2,
+    "label": "incompatible-capacity",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 6,
+    "stats": {
+     "incompatible-capacity|4|2|True": 6
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    3
+   ],
+   "L": 4,
+   "armA": {
+    "best": 2,
+    "dimA": 4,
+    "holder_slots": 2,
+    "label": "incompatible-capacity",
+    "transparent": false
+   },
+   "armB": {
+    "identity": true,
+    "laws": 6,
+    "stats": {
+     "incompatible-capacity|4|2|False": 6
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 1296,
+    "stats": {
+     "sufficient|4|4|True": 1296
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 1296,
+    "stats": {
+     "sufficient|4|4|True": 1296
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 1296,
+    "stats": {
+     "incompatible-pairing|4|2|True": 16,
+     "incompatible-pairing|4|3|True": 256,
+     "sufficient|3|3|False": 2,
+     "sufficient|4|4|True": 1022
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    4
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 1296,
+    "stats": {
+     "sufficient|4|4|True": 1296
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 8,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 1296,
+    "stats": {
+     "sufficient|4|4|True": 1296
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "sufficient|6|6|True": 216
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    3
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "incompatible-pairing|6|3|True": 136,
+     "incompatible-pairing|6|4|True": 78,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    4
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "incompatible-pairing|6|3|True": 136,
+     "incompatible-pairing|6|4|True": 78,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "sufficient|6|6|True": 216
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    3
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "incompatible-pairing|6|3|True": 136,
+     "incompatible-pairing|6|4|True": 78,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    4
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "sufficient|6|6|True": 216
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "incompatible-pairing|6|3|True": 136,
+     "incompatible-pairing|6|4|True": 78,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3,
+    4
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "incompatible-pairing|6|3|True": 136,
+     "incompatible-pairing|6|4|True": 78,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3,
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "incompatible-pairing|6|3|True": 136,
+     "incompatible-pairing|6|4|True": 78,
+     "incompatible-pairing|6|5|True": 2
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    4,
+    5
+   ],
+   "L": 6,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 6,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 216,
+    "stats": {
+     "sufficient|6|6|True": 216
+    }
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    4
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    3
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    4
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    3
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    4
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    2,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3,
+    4
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3,
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    3,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    4,
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    4,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    4,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    5,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    5,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    6,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 3
+  },
+  {
+   "E": [
+    1
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    4
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 12,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    3
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    4
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    1,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    3
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    4
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    2,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3,
+    4
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3,
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    3,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    4,
+    5
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    4,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    4,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    5,
+    6
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    5,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    6,
+    7
+   ],
+   "L": 8,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 10,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "geometry": "ring",
+   "q": 5
+  },
+  {
+   "E": [
+    [
+     0,
+     1
+    ]
+   ],
+   "L": 5,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 46,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 12,
+    "stats": {
+     "sufficient|4|4|True": 12
+    }
+   },
+   "armB_exhaustive": false,
+   "d": 2,
+   "geometry": "torus",
+   "q": 3
+  },
+  {
+   "E": [
+    [
+     2,
+     2
+    ]
+   ],
+   "L": 5,
+   "armA": {
+    "best": 4,
+    "dimA": 4,
+    "holder_slots": 46,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 12,
+    "stats": {
+     "sufficient|4|4|True": 12
+    }
+   },
+   "armB_exhaustive": false,
+   "d": 2,
+   "geometry": "torus",
+   "q": 3
+  },
+  {
+   "E": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "L": 5,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 44,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 12,
+    "stats": {
+     "sufficient|6|6|True": 12
+    }
+   },
+   "armB_exhaustive": false,
+   "d": 2,
+   "geometry": "torus",
+   "q": 3
+  },
+  {
+   "E": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "L": 5,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 44,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 12,
+    "stats": {
+     "sufficient|6|6|True": 12
+    }
+   },
+   "armB_exhaustive": false,
+   "d": 2,
+   "geometry": "torus",
+   "q": 3
+  },
+  {
+   "E": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "L": 5,
+   "armA": {
+    "best": 6,
+    "dimA": 6,
+    "holder_slots": 44,
+    "label": "sufficient",
+    "transparent": true
+   },
+   "armB": {
+    "identity": true,
+    "laws": 12,
+    "stats": {
+     "sufficient|6|6|True": 12
+    }
+   },
+   "armB_exhaustive": false,
+   "d": 2,
+   "geometry": "torus",
+   "q": 3
+  }
+ ]
+}
