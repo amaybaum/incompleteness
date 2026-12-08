@@ -1,0 +1,9 @@
+# Independent plan review for limits of repeatable native control
+
+**ACCEPT** at local SHA-256 `205c8a6ae54e9ffe985ca3088860d6bb5983a54e625b2b235d1f62bcc0fa8407`. One independent nonauthor reviewer assessed the revised scope and confirmed the applied changes within that review. The baseline remains at its previous accepted digest. [Reviewed revision](REPEATABLE-OBSERVATION-LIMITS-PLAN.md) · [Baseline review](REPEATABLE-OBSERVATION-PLAN-REVIEW.md)
+
+The first draft at `94d665c9b10de2e7de5f560576cae0dce5540567e2cb782ebf62e3d98f27a36e` received **REVISE** on two conditions. It needed to distinguish the error bound on an equally weighted conflicting pair from that pair’s contribution to total error, and to specify how the unconditional bound would cover every admissible adaptive policy. The accepted revision states the fixed-decision attainment conditions and scopes weighted coverage to one accessible class. It also requires accounting for the initial pair’s mass, or justified branch or family mass, without double counting. A quantum uncertainty comparison requires that the two scored operations act on the same preparation.
+
+## Final reviewer verdict
+
+> Final independent nonauthor plan verdict **ACCEPT** for revised limits plan SHA-256 `205c8a6ae54e9ffe985ca3088860d6bb5983a54e625b2b235d1f62bcc0fa8407`. The focused delta makes the 50% example conditional on pair mass, gives the fixed-decision attainment condition and confines weighted coverage to one accessible class. A bound across adaptive policies now requires a fixed weighted pair at the starting cut or a justified branch/family mass bound, with both marginal randomization laws, real controller memory and terminal failures accounted for. The quantum screen keeps the same-preparation requirement and genuine classical control. The scope remains one conditional theorem or counterexample plus one applicability check, pending separate execution authorization.
