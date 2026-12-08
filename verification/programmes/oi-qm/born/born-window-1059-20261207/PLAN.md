@@ -14,7 +14,7 @@ Notation as in BORN-GRAPH `RESULT.md`: $C_sx=U_{s+1}c-U_sp$, $D_i$ the configura
 
 **Why this one.** BORN-GRAPH's plan named DQ+ as the assumption most likely wrong, and its own NEW marker locates the gap: coordinate events at $\{0,1\}$ pin too little. Removing DQ+ on $S$ is the owner's "removal of unnecessary hypotheses", and an exact criterion with a countermodel is a "necessary and sufficient condition". The alternative, characterizing $\ell_t=0$ on non-bipartite graphs, concerns odd-sided tori, which matter only under a modelling choice (HG); the data show $q$- and side-dependence with no uniform statement, and it does not touch DQ+. B on C4 is a corner case and stays open. BORN-W6-SYMP's open item, a readout tied to the dynamics, is closer to a constructive mechanism but adds a named hypothesis; this unit comes first because that item's elimination side would rest on the window theorem settled here.
 
-**Exploratory probe (stated as such; scratchpad `cyc33/l2d/probe.py`, `probe2.py`, 6 s; not a record).** Exact mod-$q$ linear algebra:
+**Exploratory probe (stated as such; local probes `probe.py`, `probe2.py`, 6 s; not a record).** Exact mod-$q$ linear algebra:
 - It reproduces BORN-GRAPH's coordinate $\ell'_t$ exactly (4×4 at $q=5$: $t=10,20,40,50$; 4×6 at $q=5$: $t=15$; 6×6: none).
 - $\dim N_i^{\{0,1\}}=3$ everywhere; $C_tN_i^{\{0,1\}}=\mathrm{span}\{U_{t-1},U_t,U_{t+1}\}e_i$ (checked on 4×4, 4×6). Full events at $\{0,1\}$ beat coordinate events (4×6 at $q=5$, $t=15$: $\ell^{01}_t=0$, $\ell'_t\neq0$) but not on 4×4 ($\ell^{01}_{10}$ has dimension 2).
 - $\dim N_i^{\{0,1,2\}}=2$, so $\ell^{012}_t=\ell_t=0$, on 4×4, 4×6, 6×6, 4×4×4, C4, C6, Q3 and $K_{3,3}$ at $q=5,7$. At $q=3$, $K_{3,3}$ has dimension 3 (every distance-2 pair has 3 common neighbours), yet $\ell^{012}_t=0$.
@@ -78,7 +78,7 @@ Lean-first (§A.47 item 5). Lean is used to discover the hypotheses G1 actually 
 - BORN-PARITY-LEAN (`2df2c34ae`): imports `Parity.lean` (`T3.Model`, `P_on_Spt`).
 - BORN-W6-SYMP (`270b4d8d0`): definitions of HM, DQ, T3–T5.
 
-All three are support off `main`, so this record lands only with or after them. The scratchpad probes are provenance; the unit regenerates every number.
+All three are support off `main`, so this record lands only with or after them. The local probes are provenance; the unit regenerates every number.
 
 **Resources.** One writer, one independent non-author reviewer, one to two sessions, one Lean file of about 600–1200 lines, ordinary CI, no dispatch.
 

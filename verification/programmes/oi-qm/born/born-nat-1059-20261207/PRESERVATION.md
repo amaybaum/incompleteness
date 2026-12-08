@@ -91,7 +91,7 @@ The merge needs a separate owner approval naming this record (§A.46 item 8, §A
 
 ## 6. Support status of the five supporting units
 
-BORN-HM, BORN-W6-SYMP, BORN-WINDOW, BORN-GRAPH and BORN-PARITY-LEAN land only as supporting material (§A.46 item 2), each unchanged at its own head and at the status its own `RESULT.md` states. Owner decision, #914 comment 7510142842 (`amaybaum`, 2026-12-08): "Preserve each supporting unit at its actual verification status. Inclusion on `main` does not independently establish its scientific claims, adopt new premises or resolve outstanding research obligations."
+BORN-HM, BORN-W6-SYMP, BORN-WINDOW, BORN-GRAPH and BORN-PARITY-LEAN land only as supporting material (§A.46 item 2), each unchanged at its own head, except for the three wording corrections below, and at the status its own `RESULT.md` states. Owner decision, #914 comment 7510142842 (`amaybaum`, 2026-12-08): "Preserve each supporting unit at its actual verification status. Inclusion on `main` does not independently establish its scientific claims, adopt new premises or resolve outstanding research obligations."
 
 | Unit (head) | Role | What depends on it | Evidence layer and review status (own `RESULT.md`) | Open gaps (own `RESULT.md`) |
 |-|-|-|-|-|
@@ -107,3 +107,15 @@ For all five:
 - its Lean files are not built by CI;
 - kernel theorems certify the stated implications, not the physical standing of their hypotheses;
 - no unit derives H0, W6 or the Born rule.
+
+**Wording corrections to BORN-WINDOW.** The preservation changes three lines of BORN-WINDOW's record. Their administrative purpose is to remove a working-directory term, and one local directory path, that the repository's added-text check rejects. Owner decision, #914 comment 7510748442 (`amaybaum`, 2026-12-08): "Apply the three specified wording corrections to the BORN-WINDOW records on PR #1811."
+
+| File | Line | Change from the text at `0ac00a90` | Here |
+|-|-|-|-|
+| `born-window-1059-20261207/PLAN.md` | 17 | the working-directory term and the local directory path before `probe.py` replaced | local probes `probe.py`, `probe2.py` |
+| `born-window-1059-20261207/PLAN.md` | 81 | the working-directory term replaced by "local" | The local probes are provenance; |
+| `born-window-1059-20261207/RESULT.md` | 17 | the working-directory term replaced by "local" | the plan's local probes |
+
+The exact earlier text is at `0ac00a90` and `b10657a9`, both reachable from this branch.
+
+No scientific content, mathematical condition or result changes. Apart from these three lines and the preservation files and Standing line this preparation adds, every file of the seven directories is byte-identical to its tree at `b10657a9`. The research branch and its commits keep the original text.
