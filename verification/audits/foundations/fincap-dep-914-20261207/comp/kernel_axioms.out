@@ -1,0 +1,38 @@
+'OIBridge.EquivalenceChain.isPermMatrix_of_stochastic_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.EquivalenceChain.permMatrix_mem_unitaryGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.EquivalenceChain.isDiag_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.DilationChoice.permMatrix_mem_unitaryGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.Equivalence.S_imp_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.Equivalence.exists_perm_extending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.Equivalence.D_imp_Qfb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.Equivalence.Qfb_imp_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.Equivalence.finite_horizon_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RecurrenceHorizon.pIndivisible_of_identity_return_of_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.RecurrenceHorizon.pIndivisible_of_rooted_identity_return_of_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.RecurrenceHorizon.c4r_of_rooted_identity_return_of_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.RootedClassification.pper_of_finiteRootedRealizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.RootedClassification.pper_has_responseRealization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RootedClassification.finiteRootedRealizable_iff_pper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.GeneralCarrier.exactAll_iff_physical_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.GeneralCarrier.exactAll_of_physical_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.PhysicalCharacterization.physical_of_exactAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.GeneralCarrier.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.HiddenMemory.capacity_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.HiddenMemory.distinguishability_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.HiddenMemory.pushforward_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.C3.c3_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.C3.c3_necessity_via_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.BoundaryRank.lemma_1_boundary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.Finiteness.finiteness' depends on axioms: [propext, Classical.choice, Quot.sound]
