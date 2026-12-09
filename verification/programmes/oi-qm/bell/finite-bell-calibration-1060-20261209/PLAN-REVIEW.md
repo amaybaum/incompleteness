@@ -1,6 +1,6 @@
 # Independent Bell-set soundness plan review
 
-**ACCEPT WITH ONE EXACT CLARIFICATION.** The reviewed draft has SHA-256 `6a2b967fd19b3494a7579ffbbe2f35e6e34c906a4f0a01b863d0fdb435cc75fe`. This review accepts the plan with precisely the substitution below, yielding SHA-256 `2a96b5bd27aaf5d56a0118447351306c50113186b7bd5b1332d5d920dd32a110`. Reviewer `/root/bell_soundness_plan_review` is a nonauthor. Scientific execution requires separate approval.
+**ACCEPT WITH ONE EXACT CLARIFICATION.** The reviewed draft has SHA-256 `6a2b967fd19b3494a7579ffbbe2f35e6e34c906a4f0a01b863d0fdb435cc75fe`. This review accepts the plan with precisely the substitution below, yielding SHA-256 `2a96b5bd27aaf5d56a0118447351306c50113186b7bd5b1332d5d920dd32a110`. Reviewer `bell_soundness_plan_review` is a nonauthor. Scientific execution requires separate approval.
 
 ## Exact calibration clarification
 
