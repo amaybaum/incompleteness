@@ -1,0 +1,5 @@
+# Independent #868 COMP-1 T3 plan review
+
+**ACCEPT** for plan SHA-256 `60a3ace7b65ee78daf3346566e3103a8b0730b912a5c19a75d692cd44c49b2aa`. No revisions required.
+
+I checked the archived theorem statement and pinned COMP-1 definitions. The plan covers lower-dimensional factors by using their homogeneous spans. It identifies the necessary checks for positive normalization, membership in `maxBody` and exclusion from `minBody`. The simplex and Euclidean-ball controls match #1795, and the bounded Lean target correctly treats the published witness theorem as an external dependency. The conclusion concerns conditional composition mathematics. Physical preparation and selection of a specifically quantum composite require separate evidence. [Archived theorem statement](https://github.com/amaybaum/incompleteness/blob/9251a2289483bf7e9323359f062df96343fa0756/verification/programmes/oi-qm/reconstruction/compose-868-20261206/PLAN.md#L59) · [COMP-1 definitions](https://github.com/amaybaum/incompleteness/blob/9251a2289483bf7e9323359f062df96343fa0756/verification/lean-mathlib/OIBridge/CompositeInterface.lean#L267)
