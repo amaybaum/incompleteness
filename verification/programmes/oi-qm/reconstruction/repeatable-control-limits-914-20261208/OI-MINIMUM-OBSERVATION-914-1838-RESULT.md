@@ -1,0 +1,54 @@
+# The timing distinction needed by a retained record
+
+The same raw holder pair at ticks 6 and 7 can represent two different initial target pairs. In the stated uniform-target control, the minimum error from hiding an equally likely tick is \(4/9\) for the whole pair and \(1/3\) for any one nonzero linear target readout. A relative tag distinguishing the two interpretations suffices for exact decoding in this reference model. The source check stops at physically obtaining that distinction, or a verified insensitive readout, while preserving preparation, readiness and the retained record. The quantitative margin for the fixed quantum benchmark can be stated without adopting an exact absolute clock. [Accepted plan and review](https://github.com/amaybaum/incompleteness/issues/1838#issuecomment-7534950388) · [Execution decision](https://github.com/amaybaum/incompleteness/issues/1838#issuecomment-7539162930)
+
+## One two-tick retention comparison
+
+Use the fixed antipodal holder of the archived \(L=4,\ q=3\) ring. The zero-offset medium kernel for \(W=\{6,7\}\) makes the contribution of the medium vanish at both holder reads. Both times are in the proved feasible run \([3,9]\). Write the target pair \(x=(a,b)\) and holder pair \(r=(r_{\rm past},r_{\rm current})\) in past/current order. The archived half-turn at \(T_*=qL/2=6\) exchanges the holder and target locations, including both slices. The holder thus contains \((a,b)\) at tick 6. In the one subsequent native update, the new past slot is \(b\) and the new current slot is the sum of the neighbor currents minus \(a\). Those neighbor currents are from the medium after the half-turn and their net contribution vanishes under the chosen kernel. The target blocks are
+
+\[
+A_6(a,b)=(a,b),\qquad A_7(a,b)=(b,-a).
+\]
+
+This uses the inherited half-turn and one update. It makes no assumption of a native clock or independently prepared medium at the holder. [Archived feasible run and half-turn control](https://github.com/amaybaum/incompleteness/blob/aed7d403de84bb57cf535a896921d65a93acdb3c/verification/programmes/oi-qm/reconstruction/ret-ring-1794-20261207/RESULT.md#L34) · [Checked half-turn and medium rows](https://github.com/amaybaum/incompleteness/blob/aed7d403de84bb57cf535a896921d65a93acdb3c/verification/programmes/oi-qm/reconstruction/ret-ring-1794-20261207/lean/RetRing.lean#L1444)
+
+Both blocks are invertible, and their images on the full target space are the same. For a target function \(d(x)\), an exact decoder of \(r\) alone exists precisely when \(d(A_6^{-1}r)=d(A_7^{-1}r)\) on every common raw record. Necessity follows from the two required outputs at a single record. For sufficiency that common value defines the decoder on the record support. Here \(A_6^{-1}r=r\) and \(A_7^{-1}(r_{\rm past},r_{\rm current})=(-r_{\rm current},r_{\rm past})\). The difference \(A_6^{-1}-A_7^{-1}\) has determinant \(2\) in \(\mathbb F_3\), so it has rank two. The whole-pair interpretations agree only at \(r=0\). For any nonzero linear \(d\), composing with this invertible difference gives a nonzero linear functional. The interpretations agree on its three-element kernel. No exact clock-blind decoder exists for either of those retrieval tasks over the full target support.
+
+A tag resolving tick 6 versus 7 on the conflicting records supplies an exact decoder using the appropriate inverse. It suffices to identify relative read position within this two-tick window. There is no need for more precise time information for that decoder. On records where the two desired outputs agree, there is no timing distinction to resolve for the specified task. An observer could also use a different readout of the same target if it were proved insensitive to this timing ambiguity and met the declared task. These are statements about available information at the decoder. Reading such a tag, realizing the decoder natively and retaining its input at the deadline are physical requirements of the implementation.
+
+## Exact calibration control without a tick tag
+
+For this control, supply a uniform target \(x\in\mathbb F_3^2\) and tick weights \(w,1-w\) independent of \(x\), with only the ideal raw pair available to the decoder. Either block sends uniform \(x\) to uniform \(r\). The conditional tick weights thus remain \(w,1-w\) at every raw record. At a record whose interpretations disagree, the best answer chooses the more probable tick's value and incurs error \(\min(w,1-w)\). Randomization cannot improve this conditional success probability. At an agreeing record the error is zero. The exact minima on this comparison are
+
+\[
+\begin{aligned}
+e_{\rm pair}&=\tfrac89\min(w,1-w),\\
+e_{\rm linear}&=\tfrac23\min(w,1-w).
+\end{aligned}
+\]
+
+The factors count respectively the eight disagreeing raw pairs and the six disagreeing pairs for the nonzero functional. For equal weights the errors are \(4/9\) and \(1/3\). These are loss probabilities for the declared decoding tasks. Correlated choices of read time or extra accessible fields can change the conditional weights and the collision classes. Such an interface requires its actual joint law, as in the earlier control comparison for indistinguishable histories. [Paired-history control](https://github.com/amaybaum/incompleteness/blob/3e68dfcc950e7f18312b70f50360a2b8520d9926/verification/programmes/oi-qm/reconstruction/repeatable-control-limits-914-20261208/REPEATABLE-OBSERVATION-LIMITS-RESULT.md#L19)
+
+## Error budget for the fixed paired quantum comparison
+
+Use the previously specified \(Z\)-then-\(X\) task with its four preparation classes and fixed scores taking values in \([-1,1]\). A lost first record and a failed late read remain in the complete record. Physical readiness must cover the actual interaction and continuation on each required branch. This test keeps the original paired-read witness. The ring analysis above concerns one retained value and supplies no independently calibrated \(Z\)-then-\(X\) response. [Reviewed scores and comparison](OI-SCALE-1-INCOMPATIBILITY-RESULT.md)
+
+For each class \(p\), suppose there is a certified coupling between a scheduled native trial and a relative-time trial on the same complete record alphabet. Let \(b_p\) bound initial mismatch in the relevant preparation, ready inputs and any setup failure. At each subsequent stage \(i\), let \(\epsilon_{p,i}\) bound first loss of the matched comparison conditional on any reached matched prefix. The matched condition must account for the remaining causal inputs, so equality of earlier displayed records alone is insufficient. The mismatches include missing the timing window, choosing a different interaction, a stock or access failure, different subsequent environmental influence, and losing or corrupting a record. Reordered or shifted physical actions must have a verified matched continuation. Any observable clocks, ready labels and failure flags are included. Couple the actual random or hidden inputs with the correct marginals.
+
+Partition loss of a match by its first stage. The probability of a different complete record is at most \(b_p+\sum_i\epsilon_{p,i}\), capped at one, without an independence assumption. The coupling bounds the total variation between the two complete record laws by the same quantity. If \(d_p\) separately bounds the scheduled native law's TV distance from the calibrated external reference on that alphabet, the triangle inequality supplies the total error budget \(e_p=\min(1,d_p+b_p+\sum_i\epsilon_{p,i})\). This step requires independent evidence for both the calibrated response and the physical coupling. No stages are conditioned away in the final score.
+
+For an expectation of a bounded score in \([-1,1]\), replacing a law within TV \(e_p\) changes the expectation by at most \(2e_p\). Each gain is half the difference of two class expectations. Consequently the change in \(g_Z+g_X^Z\) is at most \(\sum_p e_p\). With reference gain sum \(\sqrt2\), the exact binary-route bound of one is still excluded if
+
+\[
+\sum_p e_p < \sqrt2-1 .
+\]
+
+For the earlier approximate binary-route class, with mean full-input TV \(\bar\delta\) from its reference route, a sufficient strict margin is \(\sum_p e_p+2\bar\delta<\sqrt2-1\), using its bound \(\min(2,1+2\bar\delta)\). The output-law budgets and the route-input allowance have distinct physical meanings. The passive ring loss probabilities neither certify an instrument error budget nor determine any of these native reference laws. [Sharp route and robustness bounds](OI-SCALE-1-INCOMPATIBILITY-RESULT.md)
+
+## Physical requirement and source stop
+
+The archived ring establishes the algebraic retention window with a supplied common medium restriction. It indexes its blocks by the read time. The archive supplies neither a physically readable relative tag at the holder nor the associated native readiness and control, and the collision test excludes a clock-insensitive decoder of the sole raw pair for these targets. The new source check stops at a physically timed readout with matched preparation and readiness. Even granting the mathematical medium restriction, it needs the relative distinction on conflicting records or another verified way to preserve the required readout alongside the retained record. A clock signal that also carries preparation information has to be included in the complete causal comparison.
+
+For a basic physical observation the relevant requirements are an executable interaction and an accessible result for the declared duration. For this paired comparison the additional requirements are physical preparation of the relevant input laws, adequately timed and selectable interactions, readiness across the required histories and retention through the later read. Full microscopic matching may be replaced by verified agreement or a measured error bound on the relevant continuation. Absolute time may be replaced by a sourced relative class or verified invariance of the response. Those substitutes are sufficient under the proved conditions. The present comparison leaves physical sourcing of the substitutes and the independently calibrated measurement response unresolved. The complete instrument prerequisites under #914 remain open. [Native instrument obligations](https://github.com/amaybaum/incompleteness/issues/914) · [Prior scoped physical source stop](OI-SCALE-1-SELECTIVE-COUPLING-RESULT.md)
+
+This is a paper proof within the approved two-tick and finite-benchmark scope. No usable Lean executable was available. Physically calibrated timing and relational accessibility retain their connection to #1602. Physical measurement sourcing remains **NOT PASSED**. Horizon PC stays open, posit (xv) stays in force, R-SEL remains conditional on D1 and NONCLASS-ORIGIN remains unauthorized. [#1602](https://github.com/amaybaum/incompleteness/issues/1602)
