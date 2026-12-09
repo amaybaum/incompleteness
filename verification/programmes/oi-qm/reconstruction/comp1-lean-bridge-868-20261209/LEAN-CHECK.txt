@@ -1,0 +1,13 @@
+'Comp1LeanBridge.factorCone_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.factorCone_salient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.factorCone_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.isSimplexBody_of_factorCone_isSimplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.embed_mem_maxBody' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.embed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.coordinate_witness_of_tensor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.strict_of_nonSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.minBody_eq_maxBody_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.embeddedDisk_span_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comp1LeanBridge.strict_of_embeddedDisk_tensor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMP-1 Lean-check CPU user 7.272 sys 1.368 elapsed 4.679
