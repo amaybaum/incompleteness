@@ -151,7 +151,7 @@
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
-\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
@@ -163,10 +163,9 @@
 
 \begin{document}
 
-\hypertarget{observational-incompleteness-from-deterministic-dynamics-to-quantum-observations}{%
 \section{Observational Incompleteness: From Deterministic Dynamics to
 Quantum
-Observations}\label{observational-incompleteness-from-deterministic-dynamics-to-quantum-observations}}
+Observations}\label{observational-incompleteness-from-deterministic-dynamics-to-quantum-observations}
 
 \textbf{Author:} Alex Maybaum\\
 \textbf{Date:} November 2026\\
@@ -175,8 +174,7 @@ Observations}\label{observational-incompleteness-from-deterministic-dynamics-to-
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{abstract}{%
-\subsection{Abstract}\label{abstract}}
+\subsection{Abstract}\label{abstract}
 
 Could quantum randomness arise because an observer sees only part of a
 deterministic world? Observational incompleteness (OI) investigates this
@@ -200,9 +198,8 @@ systems. That operational construction remains open. Vacuum energy and
 black-hole information illustrate further questions about the relation
 between global dynamics and accessible observations.
 
-\hypertarget{could-quantum-randomness-reflect-incomplete-observation}{%
 \subsection{1. Could quantum randomness reflect incomplete
-observation?}\label{could-quantum-randomness-reflect-incomplete-observation}}
+observation?}\label{could-quantum-randomness-reflect-incomplete-observation}
 
 Quantum theory predicts the results of measurements only as
 probabilities. Whether that randomness belongs to nature, or shows that
@@ -247,15 +244,14 @@ distinction between global dynamics and accessible observations to
 vacuum energy and black-hole information. Section 6 identifies the
 remaining physical constructions.
 
-\hypertarget{the-simple-idea-a-hidden-deterministic-world-can-look-random}{%
 \subsection{2. The simple idea: a hidden deterministic world can look
-random}\label{the-simple-idea-a-hidden-deterministic-world-can-look-random}}
+random}\label{the-simple-idea-a-hidden-deterministic-world-can-look-random}
 
-Start with a world whose rule is \emph{reversible}: each complete
-configuration has exactly one successor and exactly one predecessor.
-Such a rule loses no information, so the whole present determines the
-whole past. In the formal papers this rule is a \emph{bijection} of the
-world's configurations.
+A \emph{deterministic} rule gives each complete configuration one
+successor. The finite model used here has a \emph{reversible} rule, so
+each configuration also has exactly one predecessor. The present state
+then determines the past within this model. In the formal papers the
+rule is a \emph{bijection} of the model's configurations.
 
 Now put an observer inside that world. The observer registers only part
 of each configuration, the \emph{visible} part; the rest is
@@ -267,26 +263,19 @@ the observer sees depends on three things: the rule, the division into
 visible and hidden parts, and how the hidden part is prepared at the
 start {[}Main §1.2{]}.
 
-\emph{Observational incompleteness} (OI) is the physical hypothesis that
-every physical observer is in this situation: only a part, never the
-whole, of a larger world that evolves deterministically, with a
-specified way of reading and preparing its surroundings {[}Main §1.2{]}.
-The finiteness in the hypothesis belongs to the observer: having
-finitely many distinguishable internal states, an observer can tell
-apart only finitely many visible configurations {[}Main §1.2, Lemma
-1{]}. The hypothesis does not require the whole world to be finite
-{[}Main §1.2, Remark (status of the early commitments){]}.
+\emph{Observational incompleteness} (OI) is the hypothesis that every
+physical observer can access only part of the deterministic world it
+inhabits through a finite-capacity interface. The interface specifies
+what it can read and prepare. An observer with finitely many
+distinguishable internal states can distinguish only finitely many
+visible configurations {[}Main §1.2, Lemma 1{]}.
 
-The results about hidden worlds in sections 3 and 4 are proved for
-\emph{finite models}, called \emph{substrata}. In a finite model the
-whole world has finitely many configurations, each a pair of a visible
-part and a hidden part, and the rule is a reversible map of those pairs.
-Finiteness of the whole is an assumption of these models, not a
-consequence of the observer being embedded in the world. The reversible
-rule is the models' representative of the hidden dynamics, a choice
-motivated by the observed near-unitarity of physical evolution (unitary
-evolution, in quantum theory, loses no information) {[}Main §1.2, Remark
-(status of the early commitments){]}.
+The finite-horizon construction below supplies a finite reversible
+representative. It builds finitely many configurations, each with a
+visible and a hidden part, and a reversible rule for updating them. The
+size of the full substratum and the reversibility of nature's hidden
+dynamics are open physical questions {[}Main §1.2, Remark (status of the
+early commitments){]}.
 
 What does the substratum itself run on? The old story of a world resting
 on turtles all the way down asks that question. A finite deeper layer
@@ -320,17 +309,15 @@ of visible observations over those steps. A hidden world \emph{realizes}
 a pattern if, with its rule and its preparation of the hidden part, the
 observer's sequence of observations has exactly those probabilities.
 
-\hypertarget{what-the-mathematics-proves}{%
 \subsection{3. What the mathematics
-proves}\label{what-the-mathematics-proves}}
+proves}\label{what-the-mathematics-proves}
 
 For finite models, the three questions of section 1 have the following
 answers.
 
-\hypertarget{every-finite-pattern-can-be-reproduced-by-a-hidden-deterministic-world}{%
 \subsubsection{3.1 Every finite pattern can be reproduced by a hidden
 deterministic
-world}\label{every-finite-pattern-can-be-reproduced-by-a-hidden-deterministic-world}}
+world}\label{every-finite-pattern-can-be-reproduced-by-a-hidden-deterministic-world}
 
 Fix a finite set of possible visible observations and a finite number of
 steps. Three collections of patterns can be compared {[}Main §3.4{]}:
@@ -405,9 +392,8 @@ so its record is periodic: the correspondence holds for any chosen
 finite stretch of time, but a non-periodic pattern has no exact
 realization for all times by one fixed finite world {[}Main §3.4{]}.
 
-\hypertarget{memory-must-be-stored-out-of-sight}{%
 \subsubsection{3.2 Memory must be stored out of
-sight}\label{memory-must-be-stored-out-of-sight}}
+sight}\label{memory-must-be-stored-out-of-sight}
 
 A record has \emph{memory} at a given step when the observed past says
 something about the next observation beyond what the present observation
@@ -468,9 +454,8 @@ by hidden worlds that influence, keep and have ample room, yet never
 read anything back, and its record has no memory {[}Main §2.3, Remark
 (why (C4) is a separate condition){]}.
 
-\hypertarget{recurrence-and-the-limits-of-step-by-step-forecasting}{%
 \subsubsection{3.3 Recurrence and the limits of step-by-step
-forecasting}\label{recurrence-and-the-limits-of-step-by-step-forecasting}}
+forecasting}\label{recurrence-and-the-limits-of-step-by-step-forecasting}
 
 In the card game, the forecast after one shuffle is the same coin toss
 whether the first visible card was red or black. After two shuffles,
@@ -517,16 +502,14 @@ proof and the window distinction are given in {[}Main §2.3, Scope{]},
 with the parity example in {[}RHP14, Eq. (15){]} up to flipping the last
 bit, and concurrently in {[}Dou26, App. A{]}.
 
-\hypertarget{what-the-mathematics-does-not-prove}{%
 \subsection{4. What the mathematics does not
-prove}\label{what-the-mathematics-does-not-prove}}
+prove}\label{what-the-mathematics-does-not-prove}
 
 The correspondence of section 3.1 represents fixed-measurement
 statistics in hidden deterministic form. Several things lie outside it.
 
-\hypertarget{representation-is-not-derivation}{%
 \subsubsection{4.1 Representation is not
-derivation}\label{representation-is-not-derivation}}
+derivation}\label{representation-is-not-derivation}
 
 The correspondence does not select the Born rule. In the quantum
 collection the rule that probabilities are squared magnitudes of
@@ -596,9 +579,8 @@ step must be a valid quantum operation {[}Main §3.2, Theorem
 {[}Main §3.2, Remark (scope: P-indivisibility is not quantum
 non-Markovianity){]}.
 
-\hypertarget{what-full-quantum-theory-would-need}{%
 \subsubsection{4.2 What full quantum theory would
-need}\label{what-full-quantum-theory-would-need}}
+need}\label{what-full-quantum-theory-would-need}
 
 Quantum mechanics specifies the probabilities of experiments with
 different measurement choices, their effects on later measurements, and
@@ -679,29 +661,56 @@ between two states, together in some formulations with a selectable
 relative phase {[}GR §3.3{]}, and why its operations should be complex
 matrices in the first place, are open.
 
-Whether the local descriptions of two systems fix their joint
-description is a separate question {[}GR §3.3{]}. When each system's
-states form a compact convex set, every joint description lies between a
-smallest candidate, the mixtures of independent preparations, and a
-largest, every normalized assignment on which each product of local
-tests is nonnegative. If one system is classical, its state set a
-simplex, the correlations of every joint state on products of local
-tests have a local hidden-variable model and \(|S_{\rm CHSH}|\le2\),
-with no formal map relating these correlations to the Bell setting of
-section 4.4; when joint states are fixed by products of local tests, the
-joint description is the smallest candidate, and in the coordinate model
-the two candidates coincide, so the local data fix it. For two Euclidean
-balls of dimension at least 2 the two candidates of the coordinate model
-differ, and they differ for every pair of systems neither of which is
-classical {[}ALPP21{]}. Beyond the classical case the local data
-therefore leave the joint description to further structure. No result
-identifies the state space of an OI system with a simplex or a ball, and
-whether OI supplies the structure that makes the tensor product the
-joint description is open {[}GR §3.3{]}.
+Probability representation and physical readout pose a separate test. In
+six examined nonclassical examples, complex amplitudes describe the
+state rays and their evolution. In each example, an accessible effect
+rules out representing states, evolution and effects together in the
+tested quadratic class. Physical selection of a preparation law and
+measurement structure remains open.
+\href{../verification/programmes/oi-qm/born/born-geom-1059-20261208/RESULT.md}{Amplitude
+and effect comparison}
 
-\hypertarget{finite-experiments-and-the-full-range-of-qubit-experiments}{%
+Suppose one fixed finite apparatus is described by linear maps for each
+possible record branch. A paper criterion for its two successive uses
+asks whether those maps respect the same linear accessible description
+on the span of the allowed initial and continuing states. Inputs with
+the same description must give the same branch probabilities and, on
+branches that continue, the same accessible next state. The criterion
+includes failures. The studied physical proposal stopped at the source
+of the pair preparation.
+\href{../verification/programmes/oi-qm/reconstruction/native-two-use-868-20261208/RESULT.md\#conditional-paper-criterion}{Two-use
+criterion}
+
+Whether the local descriptions of two systems fix their joint
+description is a separate question {[}GR §3.3{]}. For nonempty
+finite-dimensional compact convex state spaces in the stated coordinate
+model, the smallest joint body consists of mixtures of independent
+preparations. The largest consists of normalized tables that assign
+nonnegative weights to products of local tests. They coincide exactly
+when at least one state space is a simplex, where each state has a
+unique mixture of the basic states. With a simplex factor, product-test
+correlations in this model have a local hidden-variable description. The
+Lean check uses the published cone theorem {[}ALPP21{]} to transfer the
+general mathematical result into these coordinates. Physical preparation
+of entangled joint states remains open.
+\href{../verification/programmes/oi-qm/reconstruction/comp1-lean-bridge-868-20261209/RESULT.md}{Formal
+composition bridge}
+
+For the two-qubit case there is a further conditional result. The
+candidate must contain the product preparations, be closed under
+addition and nonnegative scaling, satisfy the product tests and be
+preserved under forward application of two specified finite-order
+operations, a controlled phase and a cycle of the target axes. Its
+closure is then the quantum pair cone. A proof on paper shows that
+sequences of the two operations approximate the required rotations. Lean
+checks the cone conclusion from that density. Whether an OI pair
+physically supplies these state spaces, preparations, tests and
+operations remains open.
+\href{../verification/programmes/oi-qm/reconstruction/two-operation-k2-868-20261209/RESULT.md}{Two-operation
+selection}
+
 \subsubsection{4.3 Finite experiments and the full range of qubit
-experiments}\label{finite-experiments-and-the-full-range-of-qubit-experiments}}
+experiments}\label{finite-experiments-and-the-full-range-of-qubit-experiments}
 
 The correspondence in section 3.1 chooses a hidden world for each finite
 pattern. A qubit admits an indefinitely growing family of preparation
@@ -746,8 +755,7 @@ is consistent with them, and for an irrational angle they fix the growth
 it must state. Whether the substratum realizes a gate in this way is not
 addressed.
 
-\hypertarget{bell-correlations}{%
-\subsubsection{4.4 Bell correlations}\label{bell-correlations}}
+\subsubsection{4.4 Bell correlations}\label{bell-correlations}
 
 Two laboratories far apart share a prepared pair of systems. Each
 chooses a measurement setting and records an outcome \(+1\) or \(-1\).
@@ -791,11 +799,30 @@ large-scale continuum limit on which the framework's account of gravity
 rests, is an open hypothesis, called H-Bell {[}Main §3.3; Substratum
 §3.2{]}.
 
-\hypertarget{why-it-matters}{%
-\subsection{5. Why it matters}\label{why-it-matters}}
+A finite calibration result uses qubit effect coordinates on both sides.
+Fix the local effects, calibration directions and allowed records
+independently of the Bell outcomes. Suppose the calibration tests and
+all declared setting pairs share a preparation law and a normalized
+bilinear probability table, with nonnegative probabilities on products
+of the calibrated tests. For each setting, the local outcome effects
+form a complete list that sums to the unit effect, so their
+probabilities sum to one. For each side, take mixtures of the actual
+two-outcome calibration tests and the same tests with their outcomes
+swapped. Let \(r_A\) and \(r_B\) be the radii of the balls these
+mixtures cover in local contrast coordinates, where the full ball has
+radius one. Then the complete law for every setting pair, including
+failure and stop outcomes, is within \(1-r_A r_B\) in total variation of
+one quantum model for the entire menu. Total variation is the largest
+difference in probability assigned to the same event. Lean verifies the
+bound conditional on a published bipartite representation theorem.
+Sourcing the common table and calibration from native dynamics remains
+open.
+\href{../verification/programmes/oi-qm/bell/finite-bell-calibration-1060-20261209/RESULT.md}{Bell
+calibration result}
 
-\hypertarget{quantum-foundations}{%
-\subsubsection{5.1 Quantum foundations}\label{quantum-foundations}}
+\subsection{5. Why it matters}\label{why-it-matters}
+
+\subsubsection{5.1 Quantum foundations}\label{quantum-foundations}
 
 Because every fixed-measurement pattern can be reproduced by a hidden
 deterministic world, no record of one repeated measurement can by itself
@@ -813,9 +840,8 @@ retain. Selecting the quantum family of experiments requires the
 operational construction of section 4, including its measurement choices
 and composite systems.
 
-\hypertarget{the-energy-of-empty-space}{%
 \subsubsection{5.2 The energy of empty
-space}\label{the-energy-of-empty-space}}
+space}\label{the-energy-of-empty-space}
 
 Quantum fields have zero-point energy even in their lowest states.
 Summing it down to a microscopic cutoff gives a density that can exceed
@@ -844,9 +870,8 @@ between them {[}GR §6.2, §8.5{]}. Related approaches include trace-free
 Einstein equations {[}EvEMU11{]}, vacuum-energy sequestering {[}KP14{]}
 and Volovik's account of vacuum energy {[}Vol06{]}.
 
-\hypertarget{black-hole-information-keeping-versus-showing}{%
 \subsubsection{5.3 Black-hole information: keeping versus
-showing}\label{black-hole-information-keeping-versus-showing}}
+showing}\label{black-hole-information-keeping-versus-showing}
 
 The black-hole information problem asks whether the radiation of an
 evaporating black hole carries the information of what formed it
@@ -886,8 +911,7 @@ supports the required observable coherence, an attainable scrambling
 condition and an appropriate entropy statement. H-decouple and the
 smaller energy shell of an evaporating black hole also remain open.
 
-\hypertarget{what-remains-open}{%
-\subsection{6. What remains open}\label{what-remains-open}}
+\subsection{6. What remains open}\label{what-remains-open}
 
 The results connect in five steps. First, reversible dynamics can
 support observational capabilities: for the lattice update whose form
@@ -971,8 +995,7 @@ needs the following, none of which is established:
   Book §7.6{]}.
 \end{enumerate}
 
-\hypertarget{where-the-details-are}{%
-\subsection{Where the details are}\label{where-the-details-are}}
+\subsection{Where the details are}\label{where-the-details-are}
 
 This paper explains results proved elsewhere and claims no new theorem;
 earlier work is credited where it is used. Proofs of the results it
@@ -1006,14 +1029,12 @@ MIT License. The novelty of the operational characterization of section
 4.2 and of the result on the evolution relating two times in section 4.1
 has also not been assessed.
 
-\hypertarget{acknowledgments}{%
-\subsection{Acknowledgments}\label{acknowledgments}}
+\subsection{Acknowledgments}\label{acknowledgments}
 
 AI assistance in preparing this work is disclosed at\\
 \url{https://github.com/amaybaum/incompleteness\#ai-assistance}.
 
-\hypertarget{references}{%
-\subsection{References}\label{references}}
+\subsection{References}\label{references}
 
 \begingroup\footnotesize\raggedright\setlength{\parskip}{1pt}\setlength{\leftskip}{1.5em}\setlength{\parindent}{-1.5em}
 
@@ -1198,4 +1219,4 @@ arXiv:gr-qc/0604062v4.
 \endgroup
 
 \end{document}
-% source-sha256: 8519705f1c0d8d41733670f7a4bd8a03ca7f054aea8d736a7057750953fd6c41
+% source-sha256: a886c0276d8bb9184e02e22f338dfe48eae94dda896b256f964c34d22d34ea5e
