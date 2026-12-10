@@ -1,6 +1,6 @@
 # Preserve the reviewed gravity, flavour and blinded neutrino paper results
 
-The owner accepted these three independently reviewed paper results within their established scopes on 2026-12-10. Each study retains the exact accepted plan, independent plan review, paper result and independent result review.
+The owner accepted these three independently reviewed paper results retrospectively, within their established scopes, on 2026-12-10 (`amaybaum`, decision A3, recorded at #914 comment 7576789758): "accept the gravity, Standard Model and neutrino results retrospectively, within their scopes" and preserve them under §A.46 item 8. A prior owner authorization of their execution could not be established from any record on GitHub; the plan and result texts that describe their plans as owner-approved or their studies as owner-authorized cite no such record. Each study retains its plan, independent plan review, paper result and independent result review.
 
 - The gravity calculation establishes signed transport of a characteristic occupation count in the reference ring. One additional ideal adjacent record separates the flux on the prepared support. Native common loading and physical energy correspondence remain open. [Paper scope](GRAVITY-EXCHANGE-NEXT-RESULT.md#physical-stop-and-gravity-scope) · [Independent review](GRAVITY-EXCHANGE-NEXT-RESULT-REVIEW.md)
 - The flavour calculation gives an exact counterexample to the proposed normalization of the declared finite free composite response. It retains signed mixed-axis terms and the independent normalization of the source. [Paper scope](SM-COMPOSITE-NORMALIZATION-NEXT-RESULT.md#signed-hessian) · [Independent review](SM-COMPOSITE-NORMALIZATION-NEXT-RESULT-REVIEW.md)
@@ -25,6 +25,6 @@ The owner accepted these three independently reviewed paper results within their
 
 ## Custody and publication
 
-The local archive base is `69bd6a11ae19a523f5ee2671aeaaa01dd5601a2d`. The shared-ring and common-loading dependencies already occupy the retained relative paths. The owner approved this preparation under repository §§A.50–A.51. Publication remains a separate decision. [Shared-ring source](COMMON-F3-INTERFACE-NEXT-RESULT.md) · [Loading source](NATIVE-COMMON-LOADING-NEXT-RESULT.md)
+The local archive base is `69bd6a11ae19a523f5ee2671aeaaa01dd5601a2d`. The shared-ring and common-loading dependencies already occupy the retained relative paths. Preparation and publication of this preservation follow the same decision record (decision B4). Its merge is a separate owner decision. [Shared-ring source](COMMON-F3-INTERFACE-NEXT-RESULT.md) · [Loading source](NATIVE-COMMON-LOADING-NEXT-RESULT.md)
 
 **Physical measurement sourcing remains NOT PASSED.**
