@@ -1,6 +1,6 @@
 # Preserve the joint-record and native-write paper results
 
-The owner accepted both independently reviewed paper results within their stated scopes on 2026-12-09 and authorized preparation of their preservation. The archive holds both accepted plans, both result papers, their four independent reviews and this custody note.
+Preservation was directed by the owner on 2026-12-10 (`amaybaum`, decision B4, recorded at #914 comment 7576789758). The earlier writer's records cite an owner acceptance of both independently reviewed paper results on 2026-12-09; no record on GitHub establishes it, and acceptance is part of the separate merge decision. The archive holds both plans, both result papers, their four independent reviews and this custody note.
 
 The joint-record proof uses one complete attempt and its branch delivery mass. Its embedded classical comparison restores the local carrier through live feedback while yielding a different same-attempt product moment from the independently calibrated third contrast. Common native loading remains the first source requirement in the shared ring comparison. [Composite result](COMPOSITE-JOINT-RECORD-NEXT-RESULT.md#shared-ring-candidate-and-physical-stop) · [Independent review](COMPOSITE-JOINT-RECORD-NEXT-RESULT-REVIEW.md#independent-result-review-of-the-embedded-joint-record-sourcing-test)
 
