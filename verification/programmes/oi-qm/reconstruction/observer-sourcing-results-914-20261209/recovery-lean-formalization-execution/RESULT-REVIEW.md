@@ -29,8 +29,8 @@
 I confirmed Lean v4.33.0 at compiler commit `d8b18978322de05a8f3dba51ef03cf5461676c17`, OI checkout `825b9ccd7e92eabe661eb695d17f444b2a12687e` and Mathlib checkout `db584cd6d46c92f209a44c0f1c829460d327499d`. The resolved `lake-manifest.json` SHA-256 was `acec4a1429929bed7c968ff5bd83ebfbe7bcc65d4d155bc84c56f923d3e1bd53`.
 
 ```bash
-cd /tmp/comp1-lean-868.w3iREE/repo/verification/lean-mathlib
-PATH="/tmp/comp1-lean-868.w3iREE/lean-4.33.0-linux/bin:$PATH" \
+cd $COMP1_SCRATCH/repo/verification/lean-mathlib
+PATH="$COMP1_SCRATCH/lean-4.33.0-linux/bin:$PATH" \
   lake env lean -DwarningAsError=true \
   /workspace/oi-research-cycle-20261208/consolidation/quantum-selection-successor-plans/recovery-lean-formalization-execution/RecoveryBounds.lean
 ```
