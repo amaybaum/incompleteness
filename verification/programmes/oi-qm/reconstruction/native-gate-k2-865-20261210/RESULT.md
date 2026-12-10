@@ -1,8 +1,13 @@
 # NGK2 result: the DIM-1 native gates of two copies of `eball 3` and their K2 labels
 
-Plan: `PLAN.md` in this directory, preregistered with `PLAN-REVIEW.md` at commit
-`abfc2cb427856bfcf782fb76d0436b97f169c5f6`; the commit message records the approval as owner decision
-#914 comment 7578003806, item A. SHA-256 of `PLAN.md`, measured before node 0 and again by the
+The plan and its independent review were preregistered at commit
+`abfc2cb427856bfcf782fb76d0436b97f169c5f6`. Owner `amaybaum` adopted decision A on 2026-12-10.
+The public decision record, posted at 06:57:24 UTC, quotes “Approve execution of all nine independently accepted plans within their
+exact reviewed digests, hypotheses, resource limits and acceptance criteria, subject to the
+specific conditions below.” It names “Native controlled operations.” and requires “Require
+one independent result review per investigation.” [Owner decision](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7578003806)
+
+SHA-256 of `PLAN.md`, measured before node 0 and again by the
 checker: `47779ee7e01cadb26c7c6f85a005f461a9e863b97f5b02d040eba392bc4bf011`. Base of all cited
 paths: `origin/main` at `38e8460358ac91c4408cd7b5dde82321aad001bb`
 (R = `verification/programmes/oi-qm/reconstruction`). Accountable Issue: #865 (O-K2 row).
@@ -17,13 +22,13 @@ VERDICT Axis A: CLASSIFIED — |G| = 32, G = G0' : True
 VERDICT rigidity flag: not set
 VERDICT Axis B: SPLIT-WITH-CONDITION — labels (i) 16, (ii+) 8, (ii-) 8
 VERDICT condition (relative to G): label (ii) holds iff G∘G maps every product state of eball 3 into maxCone (eball 3)
+VERDICT equivalent exact form within G: label (ii) iff the product of the determinants of the four V4 factors of a two-sided decomposition is +1
 READING NOTE: if label (ii) is certified only by node 4's semigroup route, 8 members are undecided and Axis B reads INCOMPLETE
-VERDICT conditional on result review of paper steps: L1_positivity_of_two_sided_family, ii_block_route, ii_semigroup_route, inversion_closure_of_clauses, node1a_M0_isometry, node2_linear_transfer_of_kernel_identities, node5_condition_necessity
 ```
 
-Every §7 control is green (table below), so the verdict prints. It is conditional on the
-independent result review of the paper steps named in its last line; none of them has been
-reviewed yet. Physical measurement sourcing remains **NOT PASSED**.
+Every §7 control is green (table below). The independent review accepted the flagged paper steps
+and the use of the block route under the plan's label rule. Physical measurement sourcing remains
+**NOT PASSED**. [Independent result review](RESULT-REVIEW.md)
 
 ## Controls
 
@@ -59,8 +64,8 @@ the two differ). The comparison was corrected to the stated input before any ver
   requires only products → `maxCone`, not that `maxCone` be preserved; `cnot` does not preserve
   `maxCone`. Not transported.
 - de la Torre, Masanes, Short and Müller, PRL 109, 090403 (2012): for locally qubit systems, any
-  theory with at least one *continuous* reversible interaction is quantum theory; the discrete case
-  is stated there as a conjecture. Not transported (one discrete gate here).
+  theory with at least one *continuous* reversible interaction is quantum theory. The present unit
+  classifies a single discrete gate and does not use that theorem.
 - Müller–Masanes, NJP 15, 053040 (2013) and Krumm–Müller, npj Quantum Inf. 5, 7 (2019) assume a
   continuous (connected) reversible group; stated from their published abstracts, not re-read in
   this unit.
@@ -105,10 +110,16 @@ corner slices as `cnot` does and on the tangent slices acts by
 `e₂⊗e₀ ↦ a₂e₂⊗e₁`, `e₂⊗e₁ ↦ a₂e₂⊗e₀`, `e₂⊗e₂ ↦ −b₂e₁⊗e₃`, `e₂⊗e₃ ↦ b₂e₁⊗e₂`
 (containment checked symbolically, affine rank 4 measured). `cnot = F(1, −1, 1, 1)`.
 
-*(d) Positivity, exact plus paper.* By L1, G ∘ (I⊗M₀⁻¹) ∈ 𝒢, so it suffices to treat F.
+*(d) Positivity, exact plus paper.* The general form of L1 (flag `L1_general_closure_of_G`)
+states that L∘G∘L′ belongs to 𝒢 whenever G ∈ 𝒢 and L, L′ ∈ V4⊗V4. The local factors fix the frame
+products and commute with the involutions in `relT` and `relC`. They and their inverses preserve
+product states and `maxCone`, which transfers both positivity clauses. In particular,
+G ∘ (I⊗M₀⁻¹) ∈ 𝒢, so it suffices to treat F.
 - Eight axis witnesses (product of axis points, axis sharp effects) have values ½(1 ± a₁),
   ¼(1 ± b₁), ½(1 ± a₂), ¼(1 ± b₂) (exact, listed in the JSON), so `posFwd` gives |aᵢ|, |bᵢ| ≤ 1.
-- F(a₁,b₁,a₂,b₂)⁻¹ = F(1/a₁, −1/b₂, 1/a₂, −1/b₁) (two-sided Laurent identity, exact). By inversion
+- Invertibility of F requires all aᵢ, bᵢ to be nonzero because each is the sole scalar in one or
+  more tangent columns. F(a₁,b₁,a₂,b₂)⁻¹ = F(1/a₁, −1/b₂, 1/a₂, −1/b₁) (two-sided Laurent
+  identity, exact). By inversion
   closure (paper, flag `inversion_closure_of_clauses`: `frame` and `relT` transfer directly, and
   `relC` with `relT` gives `(N⊗I)G⁻¹(N⊗I) = (I⊗N)G⁻¹`; `posFwd`/`posInv` exchange), F⁻¹ ∈ 𝒢, and the
   same witnesses give |1/aᵢ|, |1/bᵢ| ≤ 1. Hence aᵢ, bᵢ ∈ {±1}; no continuous residual remains.
@@ -124,9 +135,10 @@ local ball isometries map ball products to ball products, `cnot` maps them into 
 (`nativeGate_cnot`), left local ball isometries preserve `maxCone` because they pull effects back to
 effects; for the inverse, `cnot⁻¹ = cnot` and the local factors are inverted). Therefore
 **𝒢 = 𝒢₀′, |𝒢| = 32**, every member a signed permutation of the 16 table entries (#1509).
-Every member is `Entangling` (paper by-product: with x = A′⁻¹xplus, y = B′⁻¹z3, extreme points, the
+Every member is `Entangling` (reviewed paper step, flag `entangling_byproduct`). With
+x = A′⁻¹xplus and y = B′⁻¹z3, both extreme points, the
 image is (A⊗B)`phiW`; a local isometry preserves `jointStates`, its extreme points and the product
-set, so `entangling_cnot` transfers). NONRIGID is not set.
+set, so `entangling_cnot` transfers. NONRIGID is not set.
 
 ## Node 4: labels (Axis B)
 
@@ -201,11 +213,9 @@ by blockMat(diag(e^{−is}, e^{is}), I) up to phase. Conjugating with the idle m
 unitary (`conjInv_idle`) gives blockMat(V, I) for every V ∈ SU(2), and blockMat(U₀, U₁) =
 blockMat(U₀U₁⁻¹, I)·blockMat(U₁, U₁). So K′ is `BlockInvariant`, and `pairCone_eq_Q3_of_block_maxCone`
 gives K′ = Q3. Existence as in the semigroup route, adding that J preserves Q3 (dict(Jω) is the
-transpose of dict ω; transposition preserves positive semidefiniteness). No finite word or limit in
-the conjugated menu equals `cnot` for these members, for any A ∈ O(3): even words are conjugations
-by block-diagonal special-unitary pairs, `cnot` has blocks (1, X) with determinant ratio −1, and odd
-words contain the transpose. Node 4's listed (ii) certificate therefore does not exist for them;
-their (ii) label rests on this second paper route.
+transpose of dict ω; transposition preserves positive semidefiniteness). Node 4's listed
+semigroup certificate does not apply to these eight members. Their (ii) labels use the
+block route proved here.
 
 ## Node 5: separating condition and sourcing reading
 
@@ -300,10 +310,10 @@ first run it prints only the digest); both JSON files have SHA-256
 controls `True`, the verdict block above, and `RESULT.md verdict diff: identical`. Python 3 standard
 library and `git` (the checker and replay read Lean sources at the base commit with `git show`).
 
-## Review required
+## Independent result review
 
-One independent non-author result review (plan §9) of: the node-1(a) and node-2 transfer arguments,
-L1 and inversion closure, the semigroup and block routes for the 16 (ii) members (including the
-dictionary computation of blockMat(D², e^{is}I)), the node-5 necessity argument, and the reading of
-ambiguity 1. The verdict's last line lists these flags; it becomes unconditional only when the
-review accepts them.
+ACCEPT WITH CHANGES. The review accepted the seven paper steps and the block-route reading and
+reviewed the general closure lemma and entangling by-product in finding 3. The required changes
+are applied. The checker gates block certificates on the exact identities and displays the
+determinant characterization only when both supporting structured checks pass. The classification
+and labels retain the premises listed above. [Independent result review](RESULT-REVIEW.md)
