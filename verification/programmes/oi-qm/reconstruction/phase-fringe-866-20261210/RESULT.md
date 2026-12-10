@@ -28,7 +28,7 @@ independent result review per investigation."), recorded at amaybaum/incompleten
 **Verification status.** Classes A and B1 and the Class C statements were accepted by the independent
 result review (`RESULT-REVIEW.md`). The independent follow-up review accepted the B2 proof of §6
 under the literal P3 event count. It requested two wording clarifications, both applied in §6.
-The Class C label wording remains an owner decision. [Follow-up review](RESULT-REVIEW-DELTA.md)
+Owner `amaybaum` approved the descriptive Class C wording on 2026-12-10. [Follow-up review](RESULT-REVIEW-DELTA.md) · [Owner decision](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7580994911)
 
 `R/` stands for `verification/programmes/oi-qm/reconstruction/`.
 
@@ -46,7 +46,7 @@ The Class C label wording remains an owner decision. [Follow-up review](RESULT-R
 
 **Generated headline** (§5 of the plan, first match). Rule 2 applies after the accepted B2
 repair. Classes A, B1 and B2 are EXCLUDED, and B3 remains OPEN. The string below carries the
-existing Class C wording provisionally, pending the owner's confirmation.
+owner-confirmed Class C wording.
 
 > On F1, conditional on LIN, LIFT and S-L7, under H-G (omitted for the Class C attainment statement, by
 > N8), for read classes A, B1, B2 and C; not a physically qualified phase comparison: no pair of
@@ -422,10 +422,10 @@ So ATTAINED-LAW-ROBUST holds iff there are measurable a, b ⊂ T with
 1_a ⋆ 1_b(−·) = α + β cos(φ − φ₀), β ≠ 0.
 
 *Partial results on the circle problem.* No such pair exists among finite unions of arcs: the
-correlation (1/2π)|a ∩ (b + φ)| is then piecewise linear. None exists if a (or b) is antipodally
-symmetric (only even harmonics) or antipodally complementary, a + π = a^c (then the other set needs
-b̂_k = 0 for odd |k| ≥ 3, so 1_b(α) − 1_b(α + π) is a first harmonic with values in {−1, 0, 1}, hence 0,
-hence b̂_1 = 0). The general measurable case is OPEN.
+correlation (1/2π)|a ∩ (b + φ)| is then piecewise linear. None exists if either set is antipodally
+symmetric because its first harmonic vanishes. For an antipodally complementary set the nonconstant
+even coefficients vanish. Complementarity alone does not give the higher odd coefficient support
+needed to force the partner's higher odd coefficients to vanish. The general measurable case is OPEN.
 
 **Class C label.** Attainment is established for every s (by the s-tuned pair of 8.1) and for every
 F-stationary law with continuous radial distribution (8.2). ATTAINED-LAW-ROBUST is not established, and
