@@ -308,7 +308,8 @@ section Original
 variable {E : Type} [AddCommGroup E] [Module K E] [Fintype E] [DecidableEq E]
   [FiniteDimensional K E]
 
-/-- `ω_S` on `V_S = K × K`, with bracket `κ`. -/
+/-- `ω_S` on `V_S = K × K` with coefficient `κ`: `ω_S s t = κ (s₁ t₂ − s₂ t₁)`. The transported
+bracket of the coordinates is `−κ⁻¹` (`bracket_ZX`). -/
 def omegaS (κ : K) : LinearMap.BilinForm K (K × K) :=
   LinearMap.mk₂ K (fun s t => κ * (s.1 * t.2 - s.2 * t.1))
     (by intros; simp only [Prod.fst_add, Prod.snd_add]; ring)
@@ -401,12 +402,15 @@ theorem supp_extD (D : Finset (Dual K E)) (c : Dual K E → K) (y : (K × K) × 
   simp [supp, extD, extc, extE, h]
 
 /-- **Theorem G in the source's setting.** `V = V_S × V_E` with `V_S = K²`, `ω = ω_S + ω_E` where
-`ω_S` has bracket `κ ≠ 0` and `ω_E` is nondegenerate and alternating; `Z`, `X` are the coordinates
+`ω_S` has coefficient `κ ≠ 0`, so that `ω(Z, X) = −κ⁻¹` ranges over every nonzero value, and `ω_E` is
+nondegenerate and alternating; `Z`, `X` are the coordinates
 of `V_S`; `D` is a set of functionals on `V_E` that pairwise commute under `ω_E`; the prior is
 uniform on `V_S × {e | d e = c d, d ∈ D}`, assumed nonempty; every leaf map is affine with linear
 part preserving `ω`, and the recorded functionals pairwise commute; the branch clause holds.
-Then the prior law of `(Z, X)` is uniform, the optimal gains are `p_Z` and `p_X`, `p_Z + p_X ≤ 1`,
-and `g_Z + g_X ≤ 1` for every pair of decoders. -/
+Then the prior law of `(Z, X)` is uniform; in every cell the posterior of `(Z, X)` is uniform on
+the plane or on a line `ζ Z + ξ X = k` with `ζ Z + ξ X` in the leaf span plus `span D`; the optimal
+gains are `p_Z` and `p_X`, and no decoder exceeds them; `p_Z + p_X ≤ 1`; and `g_Z + g_X ≤ 1` for
+every pair of decoders. -/
 theorem theorem_G_original (haE : ∀ e, ωE e e = 0) (D : Finset (Dual K E))
     (hD : (D : Set (Dual K E)).Pairwise (fun d d' => trans ωE hωE d d' = 0))
     (c : Dual K E → K) (hN : ∃ e : E, ∀ d ∈ D, d e = c d)
@@ -415,8 +419,23 @@ theorem theorem_G_original (haE : ∀ e, ωE e e = 0) (D : Finset (Dual K E))
     (∀ z : K × K, ((supp (extD D) (extc c)).filter
         (fun y => LinearMap.prod ZS XS y = z)).card * Fintype.card K ^ 2 =
         (supp (extD D) (extc c)).card) ∧
+    (∀ x ∈ supp (extD D) (extc c),
+      ((((cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS)).card = Fintype.card K ∨
+        ((cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS)).card = Fintype.card K ^ 2) ∧
+      ∀ z ∈ (cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS),
+        ((cell (extD D) (extc c) P x).filter (fun y => LinearMap.prod ZS XS y = z)).card *
+          ((cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS)).card =
+          (cell (extD D) (extc c) P x).card) ∧
+      ((cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS) = univ ∨
+        ∃ ζ ξ k : K, (ζ, ξ) ≠ (0, 0) ∧
+          ζ • ZS + ξ • XS ∈ leafOf P x ⊔
+            Submodule.span K ((extD D : Finset _) : Set (Dual K ((K × K) × E))) ∧
+          (cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS) =
+            univ.filter (fun z : K × K => ζ * z.1 + ξ * z.2 = k))) ∧
     (∃ g, gain (K := K) (succ (extD D) (extc c) P ZS g) = pFix (extD D) (extc c) P ZS) ∧
+    (∀ g, gain (K := K) (succ (extD D) (extc c) P ZS g) ≤ pFix (extD D) (extc c) P ZS) ∧
     (∃ g, gain (K := K) (succ (extD D) (extc c) P XS g) = pFix (extD D) (extc c) P XS) ∧
+    (∀ g, gain (K := K) (succ (extD D) (extc c) P XS g) ≤ pFix (extD D) (extc c) P XS) ∧
     pFix (extD D) (extc c) P ZS + pFix (extD D) (extc c) P XS ≤ 1 ∧
     ∀ g g' : List K → K, gain (K := K) (succ (extD D) (extc c) P ZS g) +
       gain (K := K) (succ (extD D) (extc c) P XS g') ≤ 1 := by
@@ -445,7 +464,10 @@ theorem theorem_G_original (haE : ∀ e, ωE e e = 0) (D : Finset (Dual K E))
     obtain ⟨e, he⟩ := hN
     exact ⟨((0, 0), e), (supp_extD D c _).2 he⟩
   exact ⟨prior_uniform β hβ ZS XS hZX _ _ hN' hDD hDZX,
-    gain_opt _ _ P hN' hBC ZS, gain_opt _ _ P hN' hBC XS,
+    fun x hx => ⟨posterior_form β ZS XS hZX _ _ hDD hDZX P hR hBC hx,
+      posterior_line β ZS XS hZX _ _ hDD hDZX P hR hBC hx⟩,
+    gain_opt _ _ P hN' hBC ZS, gain_le _ _ P hN' hBC ZS,
+    gain_opt _ _ P hN' hBC XS, gain_le _ _ P hN' hBC XS,
     pFix_add_le β ZS XS hZX _ _ hDD hDZX P hR hBC,
     theorem_G β ZS XS hZX _ _ hN' hDD hDZX P hR hBC⟩
 

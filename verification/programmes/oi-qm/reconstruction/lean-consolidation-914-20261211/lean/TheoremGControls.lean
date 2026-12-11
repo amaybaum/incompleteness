@@ -5,7 +5,9 @@ import TheoremGBridge
 
 Concrete witnesses over `K = ZMod 2`, `V = K⁴` with coordinates `(u0, v0, u1, v1)`,
 `Z = v0`, `X = u0`, and `β` the form `u0 ∧ v0 + u1 ∧ v1` on functionals. Each control drops one
-hypothesis, proves that the others hold, and exhibits optimal gains `(1, 1)`:
+hypothesis and proves that the others hold. `h2_needed`, `h3_needed`, `reciprocity_needed` and
+`commuting_record_needed` exhibit `p_Z = p_X = 1`, hence optimal gains `(1, 1)` by `gain_opt`;
+`branch_witness` exhibits success 1 for decoders of the record alone:
 
 * `h2_needed` drops (H2), `D` commuting;
 * `h3_needed` drops (H3), `D` commuting with `Z` and `X`;
@@ -14,8 +16,8 @@ hypothesis, proves that the others hold, and exhibits optimal gains `(1, 1)`:
   and the record determines the branch;
 * `commuting_record_needed` drops (H4); trivial by construction;
 * `diagonal_needed`: with a non-alternating form, recorded functionals that commute at distinct
-  positions but not with themselves give gains `(1, 1)`;
-* `bound_attained`: all hypotheses hold and `g_Z + g_X = 1`.
+  positions but not with themselves give `p_Z = p_X = 1`;
+* `bound_attained`: all hypotheses hold, `p_Z = 1` and `p_X = 0`, so the optimal gains are `(1, 0)`.
 -/
 
 namespace TheoremG.Controls
@@ -265,17 +267,24 @@ theorem branch_witness :
   · rw [hZ, hX]; simp [gain]; norm_num
 
 open Classical in
-/-- (H4) is needed; trivial by construction (the record contains `Z` and `X`). -/
+/-- (H4) is needed; trivial by construction (the record contains `Z` and `X`). Every other
+hypothesis holds. -/
 theorem commuting_record_needed :
     let D : Finset (Dual K2 V4) := ∅
     let P : Proto K2 V4 := leaf LinearMap.id 0 [pr 1, pr 0]
     (∀ f, βc f f = 0) ∧ βc (pr 1) (pr 0) ≠ 0 ∧
     (∀ f g : Dual K2 V4, βc (f.comp LinearMap.id) (g.comp LinearMap.id) = βc f g) ∧
-    ¬ Reciprocal βc P ∧ (supp D (fun _ => 0)).Nonempty ∧
+    ¬ Reciprocal βc P ∧
+    BranchClause (Submodule.span K2 (D : Set (Dual K2 V4))) P ∧
+    (∀ d ∈ D, ∀ d' ∈ D, βc d d' = 0) ∧
+    (∀ d ∈ D, βc (pr 1) d = 0 ∧ βc d (pr 1) = 0 ∧ βc (pr 0) d = 0 ∧ βc d (pr 0) = 0) ∧
+    (supp D (fun _ => 0)).Nonempty ∧
     pFix D (fun _ => 0) P (pr 1) = 1 ∧ pFix D (fun _ => 0) P (pr 0) = 1 := by
   intro D P
   have hN : (supp D (fun _ => 0)).Nonempty := ⟨0, zero_mem_supp D⟩
-  refine ⟨βc_alt, by simp [βc_apply, pr_e], id_preserves, ?_, hN, ?_, ?_⟩
+  refine ⟨βc_alt, by simp [βc_apply, pr_e], id_preserves, ?_, trivial,
+    fun d hd => (Finset.notMem_empty d hd).elim, fun d hd => (Finset.notMem_empty d hd).elim,
+    hN, ?_, ?_⟩
   · intro h
     have := h.2 (pr 1) (by simp) (pr 0) (by simp)
     simp [βc_apply, pr_e] at this
@@ -294,18 +303,24 @@ def βbad : Dual K2 V4 →ₗ[K2] Dual K2 V4 →ₗ[K2] K2 :=
 
 open Classical in
 /-- With a non-alternating form, the record `[Z]` with `Z = X` commutes at distinct positions
-(`List.Pairwise`) but not with itself, and the gains are `(1, 1)`: the diagonal condition in
-`Reciprocal` (automatic for an alternating form) is needed. -/
+(`List.Pairwise`) but not with itself, and `p_Z = p_X = 1`: the diagonal condition in
+`Reciprocal` (automatic for an alternating form) is needed. The branch clause, (H2) and (H3) hold;
+`β'` is not alternating. -/
 theorem diagonal_needed :
     let D : Finset (Dual K2 V4) := ∅
     let P : Proto K2 V4 := leaf LinearMap.id 0 [pr 0]
     βbad (pr 0) (pr 0) ≠ 0 ∧
     (∀ f g : Dual K2 V4, βbad (f.comp LinearMap.id) (g.comp LinearMap.id) = βbad f g) ∧
     [pr 0].Pairwise (fun r r' => βbad r r' = 0) ∧ ¬ Reciprocal βbad P ∧
+    BranchClause (Submodule.span K2 (D : Set (Dual K2 V4))) P ∧
+    (∀ d ∈ D, ∀ d' ∈ D, βbad d d' = 0) ∧
+    (∀ d ∈ D, βbad (pr 0) d = 0 ∧ βbad d (pr 0) = 0 ∧ βbad (pr 0) d = 0 ∧ βbad d (pr 0) = 0) ∧
     (supp D (fun _ => 0)).Nonempty ∧ pFix D (fun _ => 0) P (pr 0) = 1 := by
   intro D P
   have hN : (supp D (fun _ => 0)).Nonempty := ⟨0, zero_mem_supp D⟩
-  refine ⟨by simp [βbad, pr_e], fun f g => by simp, by simp, ?_, hN, ?_⟩
+  refine ⟨by simp [βbad, pr_e], fun f g => by simp, by simp, ?_, trivial,
+    fun d hd => (Finset.notMem_empty d hd).elim, fun d hd => (Finset.notMem_empty d hd).elim,
+    hN, ?_⟩
   · intro h
     have := h.2 (pr 0) (by simp) (pr 0) (by simp)
     simp [βbad, pr_e] at this
@@ -319,11 +334,15 @@ theorem bound_attained :
     let P : Proto K2 V4 := leaf LinearMap.id 0 [pr 1]
     (∀ f, βc f f = 0) ∧ βc (pr 1) (pr 0) ≠ 0 ∧ Reciprocal βc P ∧
     BranchClause (Submodule.span K2 (D : Set (Dual K2 V4))) P ∧
+    (∀ d ∈ D, ∀ d' ∈ D, βc d d' = 0) ∧
+    (∀ d ∈ D, βc (pr 1) d = 0 ∧ βc d (pr 1) = 0 ∧ βc (pr 0) d = 0 ∧ βc d (pr 0) = 0) ∧
     (supp D (fun _ => 0)).Nonempty ∧
     pFix D (fun _ => 0) P (pr 1) = 1 ∧ pFix D (fun _ => 0) P (pr 0) = 0 := by
   intro D P
   have hN : (supp D (fun _ => 0)).Nonempty := ⟨0, zero_mem_supp D⟩
-  refine ⟨βc_alt, by simp [βc_apply, pr_e], ⟨id_preserves, ?_⟩, trivial, hN, ?_, ?_⟩
+  refine ⟨βc_alt, by simp [βc_apply, pr_e], ⟨id_preserves, ?_⟩, trivial,
+    fun d hd => (Finset.notMem_empty d hd).elim, fun d hd => (Finset.notMem_empty d hd).elim,
+    hN, ?_, ?_⟩
   · intro r hr r' hr'
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hr hr'
     subst hr hr'; exact βc_alt _

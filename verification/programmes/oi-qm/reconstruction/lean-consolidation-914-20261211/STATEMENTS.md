@@ -1,10 +1,12 @@
-# LEAN-CONSOLIDATION (#914): theorem statements and physical scope, revision 1
+# LEAN-CONSOLIDATION (#914): theorem statements and physical scope, revision 2
 
 Revision 0 had one independent non-author statement review: REVISE AND RE-REVIEW for L4, ACCEPT
-WITH REQUIRED CHANGES for L1–L3. This revision applies every required change. The statements are
-now the compiled Lean statements in `lean/`, and each theorem's full signature is its Lean text.
-This document gives each theorem's name, its content and its label, and maps every review item to
-its resolution. L4 needs a statement re-review.
+WITH REQUIRED CHANGES for L1–L3. Revision 1 applied every required change. Its L4 statement
+re-review and the result review, by a second independent non-author reviewer, returned ACCEPT WITH
+REQUIRED CHANGES (`reviews/REVIEW-RESULT-r1.md`). This revision applies the required changes A-1 to
+A-4, B-6 and the optional O-2. The statements are the compiled Lean statements in `lean/`, and each
+theorem's full signature is its Lean text. This document gives each theorem's name, its content and
+its label, and maps every review item to its resolution.
 
 No premise is adopted and none is changed. Physical measurement sourcing remains NOT PASSED. A
 kernel theorem certifies the stated mathematical implication only, not the physical validity of
@@ -93,7 +95,7 @@ update on (ZMod L)^d is `Equivariant`.
 | `b1_record_readout_decodes` | `∃ d, ∀ ω a, d (rec810 ω) (yB ω a 1) = a`: the record together with B's readout at b = 1 determines a | core |
 | `b1_readout_alone_blind` | `yB 0 0 1 = yB 1 1 1`: B's readout alone does not determine a on the pooled support | control |
 | `b1_wing_record_blind` | B's own site holds `(0, 0)` at t = 1 for both ω | control |
-| `b1_wing_cell_no_signal` | its cell is the whole law, which carries no signal (`b1_ns`) | control |
+| `b1_wing_cell_no_signal` | `b1_ns` for `μB1`. By `b1_wing_record_blind` the record at B's site takes one value on the support, so its cell law is `μB1` itself (a one-line inference, not a separate theorem) | control |
 | `b1_A_local` | A's readout does not depend on b; a supporting fact from the source (§2, "A: local"), not a control (R2.2) | core |
 
 **Physical hypotheses not certified.** That a cell of a pre-setting record at a non-wing site is a
@@ -197,8 +199,8 @@ The file and Lean text give each hypothesis list in full (R4.2). `λ` is not use
 | `h1_bridge` | a linear map preserving a nondegenerate `ω` preserves `trans ω` on functionals | bridge |
 | `trans_alt` | `trans ω` is alternating when `ω` is | bridge |
 | `Symplectic`, `reciprocal_of_symplectic` | leaf maps preserving `ω` and records pairwise commuting at distinct list positions (`List.Pairwise`) give `Reciprocal (trans ω)` when `ω` is alternating | bridge |
-| `omegaS`, `omegaV`, `omegaS_nondeg`, `omegaV_nondeg`, `omegaV_alt` | ω_S on K² with bracket κ ≠ 0, ω = ω_S + ω_E on (K × K) × E | bridge |
-| `sharp_extE`, `sharp_ZS`, `sharp_XS`, `h3_bridge`, `bracket_ZX`, `supp_extD` | functionals on V_E commute with Z, X and among themselves as under ω_E; `β Z X = −κ⁻¹`; the prior set is V_S × N_E | bridge |
+| `omegaS`, `omegaV`, `omegaS_nondeg`, `omegaV_nondeg`, `omegaV_alt` | `ω_S(s, t) = κ (s₁t₂ − s₂t₁)` on K² with κ ≠ 0; ω = ω_S + ω_E on (K × K) × E | bridge |
+| `sharp_extE`, `sharp_ZS`, `sharp_XS`, `h3_bridge`, `bracket_ZX`, `supp_extD` | functionals on V_E commute with Z, X and among themselves as under ω_E; `β Z X = −κ⁻¹`, which takes every nonzero value as κ does, so every source value of ω_S(Z, X) is covered; the prior set is V_S × N_E | bridge |
 | `theorem_G_original` | the source's setting (R4.4), below | core |
 
 `theorem_G_original` (in `TheoremGBridge.lean`):
@@ -212,15 +214,31 @@ theorem theorem_G_original (haE : ∀ e, ωE e e = 0) (D : Finset (Dual K E))
     (∀ z : K × K, ((supp (extD D) (extc c)).filter
         (fun y => LinearMap.prod ZS XS y = z)).card * Fintype.card K ^ 2 =
         (supp (extD D) (extc c)).card) ∧
+    (∀ x ∈ supp (extD D) (extc c),
+      ((((cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS)).card = Fintype.card K ∨
+        ((cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS)).card = Fintype.card K ^ 2) ∧
+      ∀ z ∈ (cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS),
+        ((cell (extD D) (extc c) P x).filter (fun y => LinearMap.prod ZS XS y = z)).card *
+          ((cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS)).card =
+          (cell (extD D) (extc c) P x).card) ∧
+      ((cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS) = univ ∨
+        ∃ ζ ξ k : K, (ζ, ξ) ≠ (0, 0) ∧
+          ζ • ZS + ξ • XS ∈ leafOf P x ⊔
+            Submodule.span K ((extD D : Finset _) : Set (Dual K ((K × K) × E))) ∧
+          (cell (extD D) (extc c) P x).image (LinearMap.prod ZS XS) =
+            univ.filter (fun z : K × K => ζ * z.1 + ξ * z.2 = k))) ∧
     (∃ g, gain (K := K) (succ (extD D) (extc c) P ZS g) = pFix (extD D) (extc c) P ZS) ∧
+    (∀ g, gain (K := K) (succ (extD D) (extc c) P ZS g) ≤ pFix (extD D) (extc c) P ZS) ∧
     (∃ g, gain (K := K) (succ (extD D) (extc c) P XS g) = pFix (extD D) (extc c) P XS) ∧
+    (∀ g, gain (K := K) (succ (extD D) (extc c) P XS g) ≤ pFix (extD D) (extc c) P XS) ∧
     pFix (extD D) (extc c) P ZS + pFix (extD D) (extc c) P XS ≤ 1 ∧
     ∀ g g' : List K → K, gain (K := K) (succ (extD D) (extc c) P ZS g) +
       gain (K := K) (succ (extD D) (extc c) P XS g') ≤ 1
 ```
 
 The section variables are as follows:
-- `κ : K` with `hκ : κ ≠ 0`;
+- `κ : K` with `hκ : κ ≠ 0`, the coefficient of the vector form `ω_S`; the functional bracket of
+  (Z, X) is `−κ⁻¹` (`bracket_ZX`);
 - `ωE : LinearMap.BilinForm K E`, nondegenerate (`hωE`), on a finite `K`-space `E`;
 - `ZS`, `XS` are the coordinates of `V_S = K × K`, extended by zero;
 - `extD D` and `extc c` extend `D` and `c` by zero through the projection to, and the inclusion of,
@@ -231,8 +249,11 @@ The section variables are as follows:
 The common setting is `K = ZMod 2` and `V = K⁴` with coordinates `(u0, v0, u1, v1)`, `Z = v0` and
 `X = u0`. `β` is the form `u0 ∧ v0 + u1 ∧ v1` on functionals,
 `β f g = f e0 g e1 − f e1 g e0 + f e2 g e3 − f e3 g e2`. Each control proves, as conjuncts, that
-`β` is alternating and that every other hypothesis holds; the controls in the first four rows also
-prove `p_Z = p_X = 1`.
+every hypothesis other than the one it drops holds: `BranchClause`, `hDD` and `hDZX` (vacuous for
+`D = ∅`) and `hN`. Every control except `diagonal_needed` also proves that `β` is alternating;
+`diagonal_needed`'s form is non-alternating by design. `h2_needed`, `h3_needed`,
+`reciprocity_needed` and `commuting_record_needed` prove `p_Z = p_X = 1`, hence optimal gains (1, 1)
+by `gain_opt`. `branch_witness` proves success 1 for record-only decoders, not `p = 1`.
 
 | Name | Dropped hypothesis | Witness | Label |
 |-|-|-|-|
@@ -254,7 +275,10 @@ prove `p_Z = p_X = 1`.
    of (branch, record). For record-only decoders only the bound transfers; `branch_witness` shows
    the difference when the clause fails.
 4. **(H3)** enters as `hDZX` with the abstract `N`. `h3_bridge` derives `hDZX` and the prior set
-   `V_S × N_E` from the direct sum, and `theorem_G_original` states the result in the source's terms.
+   `V_S × N_E` from the direct sum. `theorem_G_original` states, in the source's terms, prior
+   uniformity, the posterior form in every cell (uniform on the plane or on a line
+   `ζ Z + ξ X = k`), attainment and optimality of `p_Z` and `p_X`, `p_Z + p_X ≤ 1` and the bound for
+   every decoder pair (A-1).
 5. **Finite field** in place of the prime field: a generalization.
 6. **Gains.** The gain formula assumes (Z, X) uniform under the prior, which `prior_uniform` proves
    under alternation.
@@ -269,11 +293,22 @@ prove `p_Z = p_X = 1`.
    hDZX. `theorem_G_original` recovers the source's case.
 9. **Structural branch clause.** `BranchClause` quantifies over every structurally reachable leaf,
    including value combinations not realized on N. A reading over realized branches reduces to this
-   one by pruning unrealized subtrees, which leaves `run` unchanged on N.
+   one by pruning unrealized subtrees, which leaves `run` unchanged on N; this reduction is a paper
+   remark, not formalized (O-2).
 10. **"Pairwise".** `Reciprocal` and `hDD` use all pairs, the diagonal included (point 7). `Symplectic`
     and `theorem_G_original`'s `hD` use distinct positions (`List.Pairwise`, `Set.Pairwise`), and
     alternation supplies the diagonal.
-11. As point 3.
+11. As point 3; see also the paragraph below (R4.7(11)).
+
+**What the kernel certifies.** For any bilinear form β on functionals of a finite vector space over
+a finite field, any Z, X with `β Z X ≠ 0`, any D and c with `hDD`, `hDZX` and a nonempty prior set,
+and any protocol with `Reciprocal` and the branch clause: in every cell the posterior of (Z, X) is
+uniform on the plane or on a line; the optimal gains are `p_Z` and `p_X`; `p_Z + p_X ≤ 1`; and
+`g_Z + g_X ≤ 1` for every pair of decoders, also for mixtures. `theorem_G_original` reaches these
+conclusions, with prior uniformity, under the source's hypotheses (H1)–(H4) and the branch clause,
+through `h1_bridge`, `reciprocal_of_symplectic` and `h3_bridge`. The equalities g = p hold for
+decoders of (branch, record); for record-only decoders only the bound transfers, and
+`branch_witness` shows the difference when the branch clause fails.
 
 **Physical hypotheses not certified (R4.8).**
 - (H2) is COPY-1's H-ISO-glob, not adopted (it is violated by the SM paper's fixed-rest
