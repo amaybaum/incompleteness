@@ -1,9 +1,10 @@
 # Source excerpts for LEAN-CONSOLIDATION (#914)
 
 This directory holds the passages of four comments on Issue #914 that the result's comparisons with
-its sources use (`RESULT.md`, Findings 1, 4 and 5 and the P column of §1). Each `.txt` file is a
+its sources use (`RESULT.md`, Findings 1, 4 and 5 and the P column of §1, and the source attributions of
+`STATEMENTS.md`). Each `.txt` file is a
 run of consecutive lines of the comment body, copied byte for byte, with one final newline. Only
-these passages are preserved; the rest of each comment is not used by any claim of this record.
+these passages are preserved; no comparison of this record with the sources uses the rest of each comment.
 The comments were read through the REST API on 2026-12-11. None had been edited after posting
 (`updated_at` equals `created_at`).
 
@@ -23,7 +24,10 @@ level its own excerpted status lines state.
 | File | Lines | SHA-256 | Used for |
 |-|-|-|-|
 | `sources/7630079255-L10-27.txt` | 10–27 | `768898a9956c337c41a1a255adb98db97988aa593bf4e384755f0675dd0cd60e` | the source's review status and evidence layers (RESULT §1, L1 P column) |
+| `sources/7630079255-L70-72.txt` | 70–72 | `6221136fb94aad39c34d350cb8a2183e0c292102deb9596eee60741a5d2d1d35` | §0, translation equivariance exact for the selected update (STATEMENTS L1, physical hypotheses) |
+| `sources/7630079255-L86-91.txt` | 86–91 | `54def65f6fb67089f91c81364802341fd88784c2fd53ef08318f42087d917c58` | §1, the open choices: weighting, reference class, seed (STATEMENTS L1, physical hypotheses) |
 | `sources/7630079255-L130-190.txt` | 130–190 | `c2f387490b37f0063f95ea7d280bea9e14ef9c08f181da70ae9949ea4969ba9d` | §3, the spatial-sampling statements L1 formalizes (Finding 1) |
+| `sources/7630079255-L194-209.txt` | 194–209 | `fac1ea0aff4dd60bf477a6c76bde77fe861402828fb82f1b309ef9cc49b7c4e4` | §4, what symmetry fixes and does not fix (STATEMENTS L1, physical hypotheses) |
 
 ## #914 comment 7621876442: RC-REC
 

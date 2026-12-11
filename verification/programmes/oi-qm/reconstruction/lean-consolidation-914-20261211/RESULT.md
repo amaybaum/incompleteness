@@ -42,18 +42,25 @@ extend any of them.
 (OBS-SAMPLE), 7621876442 (RC-REC), 7628750296 (ASSESS-REC r3) and 7600653718 (Theorem G). Every
 imported Lean module is on `main` (Recipe). Classified per claim:
 - the kernel theorems and their stated scope: provenance; no proof uses the comments' content;
-- Findings 1, 4 and 5, and the P column of §1: these compare the Lean with the sources, so each
-  uses the source passages it names. Those passages are in `sources/`, copied byte for byte with
-  their SHA-256 and the full comments' digests (`sources/SOURCES.md`). On landing, this is support
-  on `main`; no claim of this record uses a part of a comment that is not excerpted there.
+- Findings 1, 4 and 5, the P column of §1, and the Source paragraphs and source attributions of
+  `STATEMENTS.md`: these compare the Lean or its scope with the sources, so each uses the source
+  passages it names. Those passages are in `sources/`, copied byte for byte with their SHA-256 and
+  the full comments' digests (`sources/SOURCES.md`). On landing, this is support on `main`; no such
+  comparison uses a part of these comments that is not excerpted there.
+- The not-formalized lists name parts of the sources (Proposition B, A4–A8, Part B, Part C) by
+  identifier only, to mark them as outside the record's claims: provenance.
+- `PLAN.md`'s inventory cites #914 comments 7596688569, 7600653718 and 7617459502. It is the
+  planning inventory as drafted, and no claim of `RESULT.md` or `STATEMENTS.md` rests on it:
+  provenance.
 
 **Preservation (§A.46 item 8).** The record holds a substantive, nonredundant result: kernel proofs
 of four results the reconstruction programme cites, with their stated hypotheses. Its scope and
 evidence limits are stated in `STATEMENTS.md` and below. It has had independent non-author review
-(`reviews/`). Its accountable Issue is #914.
+(`reviews/`). The reviews are evidence of review, not independent mathematical verification
+(§A.46 item 8); the mathematical verification is the kernel check. Its accountable Issue is #914.
 - Verification status: kernel-checked by a recorded local build with recipe and pins; CI does not
-  compile these files. Remediation: none is open for the stated statements; anyone can re-establish
-  them from `main` by the Recipe.
+  compile these files. Remediation: none is open for the stated statements; once the record has
+  landed, anyone can re-establish them from `main` by the Recipe.
 - The items listed as not formalized are outside the record's claims; they are not verification
   gaps of it.
 - Merging needs a separate recorded owner decision (§A.45 rule 7, §A.50 item 1).
@@ -68,6 +75,7 @@ evidence limits are stated in `STATEMENTS.md` and below. It has had independent 
 | `reviews/REVIEW-RESULT-r1.md` | the L4 statement re-review and the result review of revision 1 (a record note added after its first line) |
 | `reviews/REVIEW-RESULT-r1-check.md` | the same reviewer's check that the required changes are applied |
 | `sources/SOURCES.md`, `sources/*.txt` | the source passages the comparisons with the sources use, with digests and a check recipe |
+| `reviews/REVIEW-SOURCES.md` | the same reviewer's check of the source excerpts and their tracing (a record note added after its first paragraph) |
 | `lean/SpatialSampling.lean`, `.out` | L1; 11 `#print axioms` lines |
 | `lean/RCRec.lean`, `.out` | L2; 15 lines |
 | `lean/ParitySeed.lean`, `.out` | L3; 17 lines |
@@ -217,3 +225,10 @@ From `reviews/REVIEW-RESULT-r1.md`:
 
 The Lean changes are confined to `TheoremGBridge.lean` and `TheoremGControls.lean`, which still
 print 11 and 7 axiom lines, each `[propext, Classical.choice, Quot.sound]`.
+
+From `reviews/REVIEW-SOURCES.md`, the check of the source excerpts:
+- **S-1.** Three further OBS-SAMPLE passages that `STATEMENTS.md` L1 uses are excerpted.
+- **S-2.** `STATEMENTS.md` L4 states the theorem's scope without citing A4 and A8.
+- **S-3.** The references off `main` are classified as the check words them, and `sources/SOURCES.md`
+  is edited to match.
+- **S-4.** The Preservation paragraph is edited as the check words it.

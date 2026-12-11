@@ -321,7 +321,7 @@ decoders of (branch, record); for record-only decoders only the bound transfers,
 - That the gain is identified with OI-SCALE-1's operational quantity.
 
 The theorem concerns the additive class only; it says nothing about non-additive rules, non-coset
-ready laws or partial violations (A4, A8). Certification moves the mathematical layer only: the
+ready laws or partial violations of its hypotheses. Certification moves the mathematical layer only: the
 source stays an advisory analysis with one review ("revise") and corrections not re-reviewed, and
 the additive investigation stays concluded.
 
