@@ -43,9 +43,20 @@ extend any of them.
 imported Lean module is on `main` (Recipe). Classified per claim:
 - the kernel theorems and their stated scope: provenance; no proof uses the comments' content;
 - Findings 1, 4 and 5, and the P column of §1: these compare the Lean with the sources, so each
-  uses the source comment it names. Each is support off `main`, a gap. It is to be closed before
-  any landing, by landing the cited source passages with their digests or by narrowing these
-  findings to the statements quoted in `STATEMENTS.md`. No landing is authorized.
+  uses the source passages it names. Those passages are in `sources/`, copied byte for byte with
+  their SHA-256 and the full comments' digests (`sources/SOURCES.md`). On landing, this is support
+  on `main`; no claim of this record uses a part of a comment that is not excerpted there.
+
+**Preservation (§A.46 item 8).** The record holds a substantive, nonredundant result: kernel proofs
+of four results the reconstruction programme cites, with their stated hypotheses. Its scope and
+evidence limits are stated in `STATEMENTS.md` and below. It has had independent non-author review
+(`reviews/`). Its accountable Issue is #914.
+- Verification status: kernel-checked by a recorded local build with recipe and pins; CI does not
+  compile these files. Remediation: none is open for the stated statements; anyone can re-establish
+  them from `main` by the Recipe.
+- The items listed as not formalized are outside the record's claims; they are not verification
+  gaps of it.
+- Merging needs a separate recorded owner decision (§A.45 rule 7, §A.50 item 1).
 
 ## Files
 
@@ -56,6 +67,7 @@ imported Lean module is on `main` (Recipe). Classified per claim:
 | `reviews/STATEMENTS-r0.md`, `reviews/REVIEW-STATEMENTS-r0.md` | revision 0 and its independent statement review (one redaction, and its third-level headings prefixed with their target so that none repeats; both stated in the file) |
 | `reviews/REVIEW-RESULT-r1.md` | the L4 statement re-review and the result review of revision 1 (a record note added after its first line) |
 | `reviews/REVIEW-RESULT-r1-check.md` | the same reviewer's check that the required changes are applied |
+| `sources/SOURCES.md`, `sources/*.txt` | the source passages the comparisons with the sources use, with digests and a check recipe |
 | `lean/SpatialSampling.lean`, `.out` | L1; 11 `#print axioms` lines |
 | `lean/RCRec.lean`, `.out` | L2; 15 lines |
 | `lean/ParitySeed.lean`, `.out` | L3; 17 lines |
@@ -197,7 +209,8 @@ From `reviews/REVIEW-RESULT-r1.md`:
 - **B-4.** The `PLAN.md` row states that its content lines are superseded; `PLAN.md` is unchanged.
 - **B-5.** The L1 P column states the source's review level.
 - **B-6.** The STATEMENTS row of `b1_wing_cell_no_signal` is reworded.
-- **B-7.** The references off `main` are classified per claim (above); the gap is open.
+- **B-7.** The references off `main` are classified per claim (above). The source passages the
+  comparisons use are preserved in `sources/` with their digests.
 - **O-2** (optional) is applied. **O-1**, the fractional adaptive control, is not formalized. The
   reviewer's probe found the node case of `theorem_G` satisfiable, but that probe is not recorded
   as a theorem.

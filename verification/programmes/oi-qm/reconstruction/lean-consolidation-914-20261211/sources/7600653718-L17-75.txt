@@ -1,0 +1,59 @@
+## Part A. Gain mapping
+
+### A1. Setting
+
+- Phase space V = V_S + V_E (direct sum) over F_q, q prime, with symplectic form omega = omega_S + omega_E. V_S has dimension 2, with linear functionals Z and X, omega_S(Z, X) = kappa != 0. V_E is everything else (apparatus, memory, environment), of any finite dimension.
+- In the wave-rule family x(t+1) = A x(t) - x(t-1) with symmetric A (any dimension, range and self-coupling), the phase point is (u, v) = (x(t-1), x(t)), omega = sum_j u_j ^ v_j, the update is linear and preserves omega, and for one cell s the pair Z = v_s, X = u_s is conjugate. Configuration values x_j(T) at one deadline T commute pairwise.
+- Gains. The pair (Z, X) is uniform on F_q^2. For R in {Z, X}, g_R = (q * P(optimal guess of R from the complete record is correct) - 1) / (q - 1). For q = 2 this is the maximum over scores s_R in [-1, 1] of E[A_R s_R], A_R = (-1)^R, the quantity of the OI-SCALE-1 incompatibility result (`verification/programmes/oi-qm/reconstruction/repeatable-control-limits-914-20261208/OI-SCALE-1-INCOMPATIBILITY-RESULT.md`).
+
+### A2. Hypotheses and statement
+
+- (H1) Additive reciprocal dynamics: in every branch the map from the initial phase point to the phase point at the deadline is an affine bijection whose linear part preserves omega.
+- (H2) Commuting sharp set: the law of the V_E part is uniform on {e : d(e) = c_d for all d in D}, where D is a set of pairwise commuting linear functionals on V_E. This is the hypothesis H-ISO-glob of COPY-1 (`verification/programmes/oi-qm/phenomena/copy1-1210-20261206/PLAN.md`, section 5), whose recorded support is: mathematically consistent; physically motivated only by the one-time reading, not derived, and violated by the fixed-rest preparations of the SM paper; empirically none. It is used here as a hypothesis and not adopted.
+- (H3) Independence: (Z, X) is uniform and independent of the V_E part.
+- (H4) Commuting retained record: in every branch beta the complete record at the deadline is the list of values of a family of pairwise commuting linear functionals of the phase point at the deadline (for instance the configuration x(T)); W_beta denotes the span of their pull-backs to the initial phase point. Branch clause: each branch decision is a function of the values of linear functionals of the phase point at the decision time, and each of these, pulled back to the initial phase point, lies in W_beta + span D for every branch beta that passes through that decision. In words: whatever a decision depends on is a retained record or a ready value.
+
+A record that is only a function of commuting functionals (for instance a coarse function of x(T)) is covered for the bound g_Z + g_X <= 1 alone, since a decoder holding the functionals themselves guesses at least as well; the form of the posterior below needs the functionals themselves.
+
+The branch clause cannot be weakened to "the record determines the branch". With one apparatus cell, v_1 = 0 sharp, a translation of v_1 by 1 applied when Z = 1, and the record (v_1, u_0), every branch map is affine with symplectic linear part, the record commutes and determines the branch, and the gains are (1, 1) (`adaptive.py`, part 1; found by the reviewer). The decision there depends on Z, which is neither retained nor ready. This is a feedforward conditioned on an unrecorded variable; `verification/programmes/oi-qm/reconstruction/quarter-phase-native-20261107/DESIGN.md` notes after its Lemma G1 that classical feedforward is not covered by that lemma either.
+
+Theorem G. Under (H1)-(H4), in every branch the posterior law of (Z, X) given the complete record is uniform on the set where one linear combination zeta Z + xi X has a fixed value, or uniform on F_q^2. Consequently, with p_Z (p_X) the probability of the branches and records in which that combination is proportional to Z (to X), g_Z = p_Z, g_X = p_X and g_Z + g_X <= 1.
+
+Remarks.
+- Mixtures of laws of type (H2), and randomized protocols, satisfy g_Z + g_X <= 1 (step 5 of the proof); the gain pairs then fill the triangle with corners (0,0), (1,0), (0,1).
+- Non-adaptive protocols are the case of one branch. Then (g_Z, g_X) is (1,0), (0,1) or (0,0).
+- The number of contacts, ticks and apparatus cells is unrestricted.
+- A record that fixes a mixed combination zeta Z + xi X with both coefficients nonzero gives both gains 0.
+
+### A3. Proof
+
+Write W_beta for the span of the linear parts of the record functionals of branch beta, pulled back to the initial phase point by the branch map. By (H1) and (H4), W_beta is a set of pairwise commuting functionals on V.
+
+1. Posterior. By (H2), (H3), before the record the phase point is uniform on the affine set N = {d = c_d, d in D} (D acting on the V_E part). The set of initial points that take branch beta and give a stated record is N intersected with {w = c_w, w in W_beta}. This is by induction over the decisions: up to the first decision all points follow the same affine map; by the branch clause the functionals the decision reads are, on N, fixed by the values c_w, so every point of the intersection takes the same first branch as beta; and so on. So the posterior is uniform on an affine subspace, cut out by the functionals D + W_beta.
+2. What the record fixes. A linear functional is constant on a nonempty affine subspace {f_i = c_i} exactly when it lies in the span of the f_i. Hence the combinations of Z and X fixed by the record are L_beta = span{Z, X} intersected with (D + W_beta), and the posterior of (Z, X), the image of a uniform law on an affine subspace under a linear map, is uniform on the affine subset of F_q^2 where the members of L_beta take their fixed values.
+3. L_beta has dimension at most 1. Let l_1 = w_1 + d_1 and l_2 = w_2 + d_2 be in L_beta, w_i in W_beta, d_i in span D. Then omega(l_1, l_2) = omega(w_1, w_2) + omega(w_1, d_2) + omega(d_1, w_2) + omega(d_1, d_2). The first term is 0 by (H4), the last by (H2). Also omega(w_1, d_2) = omega(l_1 - d_1, d_2) = omega(l_1, d_2) - omega(d_1, d_2) = 0, because l_1 acts on V_S and d_2 on V_E, and likewise omega(d_1, w_2) = 0. So omega vanishes on L_beta. Since omega(Z, X) != 0, L_beta is not all of span{Z, X}.
+4. Gains. If L_beta = span{Z}, Z is known and X is uniform given the record. If L_beta = span{X}, the reverse. If L_beta is spanned by a mixed combination or is 0, each of Z and X is uniform given the record. Averaging over branches and records gives the statement.
+5. Mixtures of laws of type (H2), and randomized protocols, do not help: a decoder that is told which component occurred guesses at least as well, and for each component the sum of gains is at most 1.
+
+Relation to kernel results on main. Step 3 is an instance of `OICopy1.pairing_of_mem_sup` (`verification/programmes/oi-qm/phenomena/copy1-1210-20261206/lean/Copy1.lean`), an abstract bilinear statement, with S_1 = S_2 = W_beta and J = span D; that record reports it as kernel-checked, and it was not re-checked in the kernel here. Step 2 is the same elementary argument as `OICopy1.mem_of_determined` but not an instance of it: that lemma is stated for decoders of the full pairs of a set of sites under the native step. Steps 1, 2, 4 and 5 are paper arguments. For q = 2 under the SA-1 conditions, steps 1 to 4 correspond to Lemma 3 of the apparatus-1 design and its proof (A9).
+
+Exact checks (X). Non-adaptive: `gain_flat.py` and the additive run of `gain_nl.py`. Adaptive, with the branch clause: `adaptive.py`, part 2, 3000 random two-branch protocols at q = 2 and 300 at q = 3, maximum sum 1, with fractional pairs such as (1/2, 1/2) as the theorem predicts.
+
+### A4. Each hypothesis is necessary
+
+Each line drops one hypothesis and keeps the others. All are for q = 2 and are computed exactly by `witness.py` (output in Part C). "Reference" is a symmetric coupling with ready law v_1 = 0 sharp. The witnesses for (H4) and for conjugacy, and the "noncommuting-records" mode of `gain_flat.py`, record the answer by construction: they are valid but trivial, and are not computational evidence. The informative controls are the reciprocity, additivity, (H2) and (H3) witnesses, the control of the additivity witness, the "nonisotropic" mode of `gain_flat.py`, and the additive against the non-additive search. The apparatus-1 design on main has the corresponding row for its model: access without its clauses (a), (b) or (c) reaches (1, 1) (its section 5.1, controls C3, C9, C4).
+
+| Dropped | Witness | Gains |
+|---|---|---|
+| none (reference) | symmetric coupling, isotropic ready law | (0, 1) |
+| reciprocity in (H1) | additive one-way copy: the apparatus cell receives v_0, the system cell receives nothing | (1, 1) |
+| additivity in (H1) | one tick of the gradient rule with potential V = v_0 v_1 + v_0 v_1 v_2, ready law u_1 + u_2 = 0, v_1 + v_2 = 0 | (1, 1) |
+| (H2) commuting sharp set | ready law with u_1 and v_1 both sharp | (1, 1) |
+| (H3) independence | joint sharp set {Z + u_1, X + v_1}, which is isotropic on the joint space | (1, 1) |
+| (H4) commuting record | record of both slices (u_0, v_0) of one cell | (1, 1) |
+| (H4) branch clause | translation conditioned on the unrecorded Z (`adaptive.py`, part 1) | (1, 1) |
+| conjugacy of the pair | two commuting data values read directly | (1, 1) |
+
+The non-additive witness in words. With u_1 = u_2 = p and v_1 = v_2 = w, the kick on the system cell is v_1 (1 + v_2) = w (1 + w), which is 0 for both values of w, so v_0 after the tick is X. The two apparatus cells receive Z (1 + w) + p and Z w + p, whose sum is Z. The rule is of gradient form, so it is reciprocal in the formal sense, and the ready law is a commuting sharp set. With product ready laws (each sharp functional on one apparatus cell) the exhaustive search finds (1, 1) at two ticks (`gain_nl.py cubic-product`).
+
+Controls for the searches: the same search code restricted to degree-2 potentials (the additive reciprocal rule, three cells) finds only (0,0), (1,0), (0,1) over every uniform law on a coset of a Lagrangian subspace of the two apparatus cells and all 21,296 distinct maps reachable in up to 6 ticks; random additive cases at q = 2, 3, 5 (`gain_flat.py`) find only those three pairs, while its two countercontrols reach (1, 1).

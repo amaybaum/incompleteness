@@ -1,0 +1,8 @@
+### 6. Classification
+
+- **Derived (paper, from the kernel table and `admixture_sig`, plus a one-step hand evaluation of the update at P and its six neighbours).** Within its own arrangement and update, and with no resource beyond those B1 uses, B1's masking bit is recorded at t = 1, before the settings, at five non-wing sites. The minimum information is that one bit, and any correlation with it exposes the dependence (sig = 2P(ω = 0 | r) − 1).
+- **Incompatible.** As Bell violation with complete-record no-signalling, B1 is incompatible, conditional on (xiv), owner criterion (a)–(c) with formation open, and H-REC-R or the owner's complete-record criterion (section 4). B1 already drops CONE.
+- **Unresolved, not needed:**
+  - reliable on-demand preparation of a chosen ω (arrangement-relative);
+  - the H-PREP reading of sorted cells as preparations.
+- **Scope (refinement 4).** Everything here is relative to B1's fixed arrangement, its supplied zeros and the admitted procedures. Nothing is concluded about other arrangements, about B1's class in general, or about any physical restriction. No physical Bell claim is made (O-K2).
