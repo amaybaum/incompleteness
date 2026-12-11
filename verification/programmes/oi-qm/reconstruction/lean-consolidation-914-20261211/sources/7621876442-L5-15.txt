@@ -1,0 +1,11 @@
+**Review status.** One independent non-author reviewer, the reviewer of the plan, not the author of this result, returned ACCEPT WITH REQUIRED CHANGES.
+
+- The five required changes and two citation fixes were applied as written, and the two optional suggestions were applied.
+- The reviewer did not re-read the final text.
+- **Checked by the reviewer:**
+  - the definitions and kernel table in `PostQMS2.lean:180–326`;
+  - `mix` and `admixture_sig`;
+  - the one-step update by hand at every site, and one full-run table entry by hand;
+  - the N-PREP and REACH-NS conditions, and Theorem R3-5 and the t = 4 criterion of observer-foundations;
+  - SM §4.1.2, and the owner quotes.
+- **Not checked by the reviewer:** Lean builds, the remaining table entries beyond one, and the #1147 attribution.
