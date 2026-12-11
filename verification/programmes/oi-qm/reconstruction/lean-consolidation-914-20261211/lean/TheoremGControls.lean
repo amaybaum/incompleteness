@@ -4,8 +4,8 @@ import TheoremGBridge
 # Theorem G (L4): controls
 
 Concrete witnesses over `K = ZMod 2`, `V = K⁴` with coordinates `(u0, v0, u1, v1)`,
-`Z = v0`, `X = u0`, and `β` the form `u0 ∧ v0 + u1 ∧ v1` on functionals. Each control drops one
-hypothesis and proves that the others hold. `h2_needed`, `h3_needed`, `reciprocity_needed` and
+`Z = v0`, `X = u0`, and `β` the form `u0 ∧ v0 + u1 ∧ v1` on functionals. Each control except
+`bound_attained` drops one hypothesis and proves that the others hold. `h2_needed`, `h3_needed`, `reciprocity_needed` and
 `commuting_record_needed` exhibit `p_Z = p_X = 1`, hence optimal gains `(1, 1)` by `gain_opt`;
 `branch_witness` exhibits success 1 for decoders of the record alone:
 

@@ -10,8 +10,8 @@ with the statements of `STATEMENTS.md` (revision 1). It is on a research branch 
   `ae7449e6c10d52bb7b5f958468c107f63ca2edbd`, returned ACCEPT WITH REQUIRED CHANGES for both, per
   target ACCEPT for L3 and ACCEPT WITH REQUIRED CHANGES for L1, L2 and L4. No statement was found
   false or vacuous. The reviewer rebuilt all six files and found the outputs byte-identical.
-- The required changes are applied in this revision (§4). Like the first review, the verdict
-  asked for no further review once they are applied as worded.
+- The required changes are applied in this revision (§4). Their application was checked against
+  the diff by the same reviewer (`reviews/REVIEW-RESULT-r1-check.md`).
 - Scope of this record: nothing here is established (§A.46 items 1 and 7). No premise is adopted,
   and no manuscript, posit-ledger entry, registry, census, CI workflow, `OIBridge` module or record
   outside this directory is changed.
@@ -55,6 +55,7 @@ imported Lean module is on `main` (Recipe). Classified per claim:
 | `STATEMENTS.md` | the theorem statements and physical scope, revision 2 |
 | `reviews/STATEMENTS-r0.md`, `reviews/REVIEW-STATEMENTS-r0.md` | revision 0 and its independent statement review (one redaction, and its third-level headings prefixed with their target so that none repeats; both stated in the file) |
 | `reviews/REVIEW-RESULT-r1.md` | the L4 statement re-review and the result review of revision 1 (a record note added after its first line) |
+| `reviews/REVIEW-RESULT-r1-check.md` | the same reviewer's check that the required changes are applied |
 | `lean/SpatialSampling.lean`, `.out` | L1; 11 `#print axioms` lines |
 | `lean/RCRec.lean`, `.out` | L2; 15 lines |
 | `lean/ParitySeed.lean`, `.out` | L3; 17 lines |
@@ -73,7 +74,7 @@ SHA-256:
 - `lean/TheoremG.out` `c871c835e48601ecf8155cafd7baaa88955bad903a3898c67ed9b5b435c472d0`
 - `lean/TheoremGBridge.lean` `6bce586aa0ed987acea3865329048ee0fff6872a4a090b73a1ce1c861bbaedaa`
 - `lean/TheoremGBridge.out` `ed18846f4482c6a723e0cb4552777d0dcdca98d32578db28591247cb12eed6bf`
-- `lean/TheoremGControls.lean` `7c737560a4e9d02ffa2805cb72b4c1e832212536d35385d509fbb0e96ef729cf`
+- `lean/TheoremGControls.lean` `b68db7f0f8e0915f433bdcd2c53534f1db1ea774eb58a206ebfe65e23f8908d7`
 - `lean/TheoremGControls.out` `6a4698980ef4f2a9069ddafd517026655c29f004236298db4b997480ca8759fe`
 
 ## Recipe
