@@ -1,5 +1,5 @@
 {
-  "checker_sha256": "8a1407ce77c8b0410ad33dedc660070c1eed5c6ac795768ede98e99b9f9d3f63",
+  "checker_sha256": "f78a4fbefafaaa66b764e78d0da7185efda6b587ccb09e7bb372ef01f36daf37",
   "controls": [
     {
       "control": "unchanged_source",
@@ -117,6 +117,15 @@
     },
     {
       "control": "exempt_name_other_path",
+      "exit_code": 1,
+      "expected_failed_predicate": "added-text scan: 1 hit(s)",
+      "failed_predicates": [
+        "added-text scan: 1 hit(s)"
+      ],
+      "passed": true
+    },
+    {
+      "control": "archived_agent_other_path",
       "exit_code": 1,
       "expected_failed_predicate": "added-text scan: 1 hit(s)",
       "failed_predicates": [
