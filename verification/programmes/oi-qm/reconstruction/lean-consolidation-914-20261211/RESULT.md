@@ -53,7 +53,7 @@ imported Lean module is on `main` (Recipe). Classified per claim:
 |-|-|
 | `PLAN.md` | the inventory and formalization plan, as drafted; the independent review was of its intended statements (`reviews/`). Its intended statements and content lines are superseded by `STATEMENTS.md`; its L1 content line ("obeys every conservation and concentration bound … creates no departure") overstates what is formalized |
 | `STATEMENTS.md` | the theorem statements and physical scope, revision 2 |
-| `reviews/STATEMENTS-r0.md`, `reviews/REVIEW-STATEMENTS-r0.md` | revision 0 and its independent statement review (one redaction, stated in the file) |
+| `reviews/STATEMENTS-r0.md`, `reviews/REVIEW-STATEMENTS-r0.md` | revision 0 and its independent statement review (one redaction, and its third-level headings prefixed with their target so that none repeats; both stated in the file) |
 | `reviews/REVIEW-RESULT-r1.md` | the L4 statement re-review and the result review of revision 1 (a record note added after its first line) |
 | `lean/SpatialSampling.lean`, `.out` | L1; 11 `#print axioms` lines |
 | `lean/RCRec.lean`, `.out` | L2; 15 lines |

@@ -1,6 +1,6 @@
 # Review of STATEMENTS.md (LEAN-CONSOLIDATION, revision 0): intended Lean statements L1–L4
 
-Redaction: one phrase naming the reviewer's local working directory is replaced by "local copies". Line numbers refer to `STATEMENTS-r0.md` in this directory.
+Redaction: one phrase naming the reviewer's local working directory is replaced by "local copies". Line numbers refer to `STATEMENTS-r0.md` in this directory. Record edit: each third-level heading is prefixed with its target (for example "L1: required changes"), so that no heading repeats within the file; the text is otherwise as written.
 
 **Verdict: REVISE AND RE-REVIEW.** The re-review is needed for L4 only. L1, L2 and L3 are ACCEPT
 WITH REQUIRED CHANGES: once the changes below are applied as worded, they may go to proving without
@@ -33,7 +33,7 @@ Insert:
 
 ## L1. Spatial sampling (`SpatialSampling.lean`)
 
-### Required changes
+### L1: required changes
 
 - **R1.1 (Source paragraph, lines 20–22: source attribution).** The text says the source states that
   "windows obey the backward-cone bound". OBS-SAMPLE §3 does not say this. Item 1 says only that
@@ -88,7 +88,7 @@ Insert:
 
   Then `emp w x (tr 1 x) = 0 ≠ 1 = emp w x x`.
 
-### Optional
+### L1: optional
 
 - Line 79: "uniform `w` is ledger (iv)'s invariance clause read as a sampling rule" can be read as
   support for uniform w. Reword it as "reading ledger (iv)'s invariance clause as a sampling rule
@@ -96,7 +96,7 @@ Insert:
 - A [bridge] stating that the selected update on (ZMod L)^d is `Equivariant`, in the manner of
   `updT_translate`, would tie `hΦ` to the selected rule.
 
-### Checked
+### L1: checked
 
 - `marg`, `relEnt`, `push`, `evolve`, `unif`, `IsLaw`, `coneMap`, `coneMap_glob`, `cone_budget`,
   `cone_budget_leap`, `CouplingGraph`, `ball`, `glob` and `leap` on main.
@@ -110,7 +110,7 @@ Insert:
 - The `emp_step_fails` values: left side ½ on (1,0) and (0,1); right side the point mass at (1,0).
   Correct.
 
-### Not checked
+### L1: not checked
 
 - Compilation and the instance arguments.
 - The review "R2 of the observer-counting addendum", which I did not read.
@@ -119,7 +119,7 @@ Insert:
 
 ## L2. RC-REC (`RCRec.lean`)
 
-### Required changes
+### L2: required changes
 
 - **R2.1 ("Physical hypotheses not certified", lines 138–143).** Add two items:
   - the access standard of RC-REC §4. The cell test counts the t = 1 value at (8,1,0), which
@@ -133,7 +133,7 @@ Insert:
   supporting fact from the source and tests none of the core statements, so it is not a
   fail-capable control. Relabel it **[core]** (source §2), or drop it.
 
-### Optional
+### L2: optional
 
 - **`b1_cell_exposure`, third conjunct.** `yB ω · 1` is injective in `a` for *both* ω (table:
   (0,1)/(0,0) and (0,0)/(0,1)). The cell restriction is therefore idle, and the content lies only
@@ -150,7 +150,7 @@ Insert:
   source's P(β = 1 | r, a) = P(ω = a | r).
 - Write `b1_wing_record_blind` as a Lean statement.
 
-### Checked (by hand against `PostQMS2.lean` on main)
+### L2: checked (by hand against `PostQMS2.lean` on main)
 
 - The neighbour set of P = (8,0,0): (7,0,0), (0,0,0), (8,1,0), (8,8,0), (8,0,1), (8,0,8).
 - `b1_step_one` at every site class:
@@ -168,7 +168,7 @@ Insert:
 - `b1_A_local`, from the table.
 - That siteB is not a neighbour of P.
 
-### Not checked
+### L2: not checked
 
 - The 16 `b1_table` entries; I relied on the existing kernel table.
 - Compilation.
@@ -177,7 +177,7 @@ Insert:
 
 ## L3. Parity window obstruction (`ParitySeed.lean`)
 
-### Required changes
+### L3: required changes
 
 - **R3.1 (lines 170–176 and 196: narrowing).** The source applies the bound to "the complete stored
   pair at site resolution, and every window containing it or two adjacent sites". The statements
@@ -208,7 +208,7 @@ Insert:
   that the observation map, the complete stored pair at site resolution, is a choice; the source
   leaves coarser maps **Unresolved**.
 
-### Checked
+### L3: checked
 
 - `BornGraph.step` is `((x i).2, (G.adjMatrix R *ᵥ cur) i − (x i).1)`.
 - `sep_step`: new previous = old current, on class a + 1; new current = S(old current) − old
@@ -227,7 +227,7 @@ Insert:
   `Fin`-based and the colouring only. Only the ring case has `step_cycle` linking it to the rule,
   so the d = 3 identification is indeed absent.
 
-### Not checked
+### L3: not checked
 
 - Compilation.
 - Whether a d = 3 adjacency identification exists elsewhere on main.
@@ -236,7 +236,7 @@ Insert:
 
 ## L4. Theorem G (`TheoremG.lean`)
 
-### Required changes
+### L4: required changes
 
 - **R4.1 (truth: β must be alternating; Encoding, lines 213–222, and every theorem).** The encoding
   takes β to be an arbitrary bilinear form on functionals. Under the natural reading of "rec
@@ -361,7 +361,7 @@ Insert:
     one review "revise", corrections not re-reviewed, and the additive investigation stays
     concluded.
 
-### Points 1–6 of the draft
+### L4: points 1–6 of the draft
 
 - **Point 1** (affine maps, bijectivity unused): acceptable. With a nondegenerate form, ω-preservation
   already implies injectivity.
@@ -373,7 +373,7 @@ Insert:
 - **Point 6:** acceptable. The gain formula needs the uniformity of Z and X, which `prior_uniform`
   gives under R4.1.
 
-### Optional
+### L4: optional
 
 - An adaptive control with fractional gains, as the source's `adaptive.py` part 2 has:
   - D = {v1}, c = 0;
@@ -384,7 +384,7 @@ Insert:
 - A countercontrol for R4.1: the non-alternating counterexample, with gains (1,1).
 - `hq` in `theorem_G` is redundant, since a finite field has card ≥ 2.
 
-### Checked
+### L4: checked
 
 - The source's A1–A4, against the encoding.
 - `OICopy1.pairing_of_mem_sup` and `span_pairing_zero` (signatures fit step 3 with
@@ -401,7 +401,7 @@ Insert:
   - The four witnesses of R4.5, by direct evaluation over F₂.
   - `bound_attained`: PX = ½ for every decoder.
 
-### Not checked
+### L4: not checked
 
 - Compilation of the nested inductive `Proto`.
 - The exact Mathlib names in the bridges.
