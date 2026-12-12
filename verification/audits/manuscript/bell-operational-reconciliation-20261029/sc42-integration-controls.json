@@ -1,5 +1,5 @@
 {
-  "checker_sha256": "8a1407ce77c8b0410ad33dedc660070c1eed5c6ac795768ede98e99b9f9d3f63",
+  "checker_sha256": "c3bd6678a02c9b16f04c82e752bd4c5e7201fc9e518b05f1a5936376d900148b",
   "controls": [
     {
       "control": "unchanged_source",
@@ -48,7 +48,7 @@
       "exit_code": 1,
       "expected_failed_predicate": "kinematics mention counts match the site table",
       "failed_predicates": [
-        "kinematics mention counts match the site table (61)"
+        "kinematics mention counts match the site table (63)"
       ],
       "passed": true
     },
@@ -123,9 +123,18 @@
         "added-text scan: 1 hit(s)"
       ],
       "passed": true
+    },
+    {
+      "control": "archived_agent_other_path",
+      "exit_code": 1,
+      "expected_failed_predicate": "added-text scan: 1 hit(s)",
+      "failed_predicates": [
+        "added-text scan: 1 hit(s)"
+      ],
+      "passed": true
     }
   ],
   "schema": "sc42-integration-controls-v1",
-  "site_table_sha256": "095d87f487a049fd82ae24ffa3d523b9880ea75dd95d299529be0bbc59470f05",
+  "site_table_sha256": "cd48635052165b121deb047607b13a7a0f0cc609798cf6a502b9e7582e9c10c4",
   "verdict": "PASS"
 }

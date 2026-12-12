@@ -1,0 +1,6 @@
+plan: new instances per stratum {'R1': 125, 'R2': 104, 'R3': 1644, 'R4/X': 4532, 'R4/E': 3246}; models {'R1': 13, 'R2': 12, 'R3': 48, 'R4/X': 176, 'R4/E': 176}; preserved 3485 in 277 models
+stage 1: 9651 of 9651 tasks done, 0 stopped, 0 not run; CPU {'R1': 65, 'R2': 676, 'R3': 16, 'R4/X': 100, 'R4/E': 80}; total so far 1511 s
+stage 2: 13061 of 13061 tasks done, 0 stopped, 0 not run; CPU {'R1-preserved': 35, 'new': 371}; total so far 1928 s
+stage 1D: 95 of 95 tasks done, 0 stopped, 0 not run; CPU {'all': 2864}; total so far 4795 s
+stage 4: 202 of 548 tasks done, 3 stopped, 343 not run; CPU {'all': 3025}; total so far 7822 s; CONTROL STOP: 4 at R1b 103 C3 q=2 X k=2: worker process ended without a result
+run ended: STOP: 4 at R1b 103 C3 q=2 X k=2: worker process ended without a result; total CPU 7822 s

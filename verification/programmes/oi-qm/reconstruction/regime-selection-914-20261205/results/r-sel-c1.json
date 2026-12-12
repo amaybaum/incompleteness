@@ -1,0 +1,166 @@
+{
+ "K7": {
+  "blob_at_commit": "14e96f2dceb1a431b4340d780c87249442dd4e89",
+  "blob_computed": "14e96f2dceb1a431b4340d780c87249442dd4e89",
+  "blob_expected": "14e96f2dceb1a431b4340d780c87249442dd4e89",
+  "commit": "982cba202",
+  "functions_sha256": {
+   "canon": "34443599ccaff17dbf01e4a9e616e03599deb944644ed795f1294eb44a7bb32f",
+   "classA_records_N": "f371ab3724093d46b97f2436c94934cb6ee3544f2e1eb515e085c8ce29dbea0d",
+   "cone_sites": "7d78cd39b71c8600ba2dd01bd2e10a3737165c1048a934ca76fe3dc3a84687db",
+   "dist_to": "97b39189463ae27591745bf30a406af7f2bf47b07e8445cd7823bd950416564d",
+   "env_records_N": "84374449fadc48cbf20ee752855d409a77321e90019aa6e07baa7ecfa0c7fe17",
+   "init_N": "563e106566a8fe54db91c651c1c35448ed459f133e5b651b11e50be24a15766c",
+   "join_and_rows": "aca89adc138dcbe3b5d7eeb156c1a0aa48673420fbf4ebe6da88ec31199b7e91",
+   "ringd": "3131f7ccf8f7aca211bbdd937bad4e7651e1e0e9d4dfc55bbdab903ad3543709",
+   "rnd_native": "af09c3b0a36d8f3bc2d2dec12b257d1c8f69ebe1a38a958931e02d64ed063d3f",
+   "rows_matrix": "2c47edc07f72447bcd6ea8f1e80a1ffb0dd3839cbe43e9d55ae1ccdfb1d92cfa",
+   "rref_mod": "ee6ff43a901dd491be0e58b3f74bbea77360e496d6c2445f91d0e7931e8a6036",
+   "stepN": "4a32742dac889534b0fc40c82abe0d0348e6658ac0308b6a992090b0a0fe06a2"
+  },
+  "match": true,
+  "path": "verification/programmes/oi-qm/reconstruction/c-menu-and-native-mechanism-914-20261204/check_native_mechanism.py"
+ },
+ "classes": {
+  "envelope (class B)": {
+   "J_atoms": 1024,
+   "X_size": 65536,
+   "certificate": {
+    "X_representatives": [
+     18436,
+     18440,
+     19460,
+     19464
+    ],
+    "atoms_j00_j01_j10_j11": [
+     453,
+     455,
+     468,
+     470
+    ],
+    "lemma_D": {
+     "reads_x0": [
+      [
+       0,
+       1
+      ]
+     ],
+     "reads_x1": [
+      [
+       4,
+       0
+      ]
+     ]
+    }
+   },
+   "dimV_mod_p_rank": 361,
+   "fingerprint_candidates": 768,
+   "pairs": 523776,
+   "partitions": 64,
+   "procedures": 256,
+   "reflected_squares": 768,
+   "reflection_records_equal": true,
+   "rows": 1225,
+   "squares": 768
+  },
+  "parent class A": {
+   "J_atoms": 1024,
+   "X_size": 65536,
+   "certificate": {
+    "X_representatives": [
+     25611,
+     41995,
+     25675,
+     42059
+    ],
+    "atoms_j00_j01_j10_j11": [
+     573,
+     575,
+     604,
+     606
+    ],
+    "lemma_D": {
+     "reads_x0": [
+      [
+       0
+      ]
+     ],
+     "reads_x1": [
+      [
+       64
+      ]
+     ]
+    }
+   },
+   "dimV_mod_p_rank": 361,
+   "fingerprint_candidates": 768,
+   "pairs": 523776,
+   "partitions": 256,
+   "procedures": 256,
+   "reflected_squares": 768,
+   "reflection_records_equal": true,
+   "rows": 1225,
+   "squares": 768
+  }
+ },
+ "controls": {
+  "K6 negative control (six-point carrier: |J|=6, dim V=5, no square)": {
+   "J_atoms": 6,
+   "dimV": 5,
+   "fingerprint_candidates": 0,
+   "pairs": 15,
+   "partitions": 2,
+   "rows": 6,
+   "squares": 0,
+   "status": "green"
+  },
+  "K6 positive control (four-point carrier: exactly one square)": {
+   "J_atoms": 4,
+   "fingerprint_candidates": 1,
+   "pairs": 6,
+   "partitions": 2,
+   "rows": 4,
+   "squares": 1,
+   "status": "green"
+  },
+  "K6 symmetry (reflection s -> 1-s: records equal, same square count)": {
+   "envelope (class B)": [
+    768,
+    768
+   ],
+   "parent class A": [
+    768,
+    768
+   ],
+   "status": "green"
+  },
+  "K7 imported blob unchanged": {
+   "blob": "14e96f2dceb1a431b4340d780c87249442dd4e89",
+   "status": "green"
+  }
+ },
+ "exit_status": 4,
+ "fingerprint_primes": [
+  2147483629,
+  2147483587
+ ],
+ "internal_failures": [],
+ "layout": {
+  "R": [
+   0,
+   1
+  ],
+  "Sigma": 4,
+  "arm": "N",
+  "n": 7,
+  "rule": "rounded, q=4",
+  "t_R": 2
+ },
+ "plan": {
+  "file": "01-R-SEL-PLAN.md",
+  "frozen_commit": "2c3699bc"
+ },
+ "red_controls": [],
+ "schema": "r-sel-c1/1",
+ "verdict": "square found: R-B certificate under point-mass preparations; C2 required"
+}

@@ -1,0 +1,61 @@
+#### 3. Spatial sampling of one configuration: what follows from the rule
+
+These items are paper arguments of this record unless cited, and are unreviewed.
+
+1. **Spatial sampling gives a law, and the rule moves it.**
+   - Suppose a configuration x has window frequencies along a stated averaging sequence (growing
+     boxes). They define a translation-invariant law μ_x.
+   - The rule is local and commutes with translations, so the windows of F(x) are functions of
+     windows of x one step larger, and μ_{F(x)} = F_*μ_x.
+   - The frequencies of F(x) exist whenever those of x do, because cylinder preimages under F are
+     finite unions of cylinders.
+   - So spatial self-location turns one deterministic history into the evolution of a
+     translation-invariant law. This is the setting PR1, RB and R1-INF already analyse, not a new
+     kind of object.
+2. **Departure at density level is conserved.**
+   - Under spatial sampling the departure is the entropy-density deficit of μ_x from Haar.
+   - An invertible cellular automaton intertwines the shift with itself, so it preserves the
+     entropy density of invariant laws (F and F⁻¹ are sliding block codes; on `main` as C-ENV,
+     `R/cenv-screen-20261127/REPORT.md`:243, a model-reviewed paper argument).
+   - The fine-grained deficit is therefore conserved exactly, the density form of PR1:58. Window
+     marginals, the coarse level, are not bound by this.
+3. **Finitely supported seeds sample as vacuum at each fixed time.**
+   - On ℤ^d, for a rule with F(0) = 0 (the selected linear rule) and nearest-neighbour range
+     (ledger (x)), a finitely supported seed stays finitely supported. At time t its support lies
+     within ℓ¹-distance |t| of the seed's support.
+   - At every fixed t, unweighted spatial sampling of a single-seed universe on ℤ^d sees vacuum, and
+     its structure has spatial density zero (**Derived**, exact).
+   - Under space-time weighting the answer depends on the averaging sequence. Over boxes of spatial
+     side R and duration T, the light cone occupies a positive fraction of the box when T/R is
+     bounded below. Whether structure then has positive space-time density turns on that ratio and on
+     the density of non-zero sites inside the cone. That density is positive at d = 1 for single-site
+     seeds, and tends to zero for q = 2, d = 3 along t = 2^k (#914 comment 7628750296, §3).
+   - Structure is therefore seen only under a restricted reference class or a stated space-time
+     averaging sequence, both choices of §4.
+4. **Asymptotic randomization under the selected rule is an open obligation on `main`.**
+   - Pivato–Yassawi II, Theorem 3 (quoted in `R/recform-914-20261130/A3-READ.md` §2): for a
+     diffusive linear cellular automaton and a harmonically mixing initial law, the iterates converge
+     to Haar along a set of times of density one and in Cesàro mean. Throughout, the entropy density
+     is conserved (item 2). The corpus attributes asymptotic randomization to Lind and to
+     Pivato–Yassawi, and Host–Maass–Martínez to measure rigidity
+     (`R/born-sel-measure-1059-20261130/EVIDENCE.md`:138–140).
+   - At T = (2, 1, 3), a Bernoulli start meets the linearity and harmonic-mixing hypotheses.
+     Diffusivity is met by no cited sufficient condition (A3-READ §3–§4). The literal condition of
+     Proposition 8 is refuted for F and every power. The one-sided condition P8⁺, which suffices for
+     diffusivity, is undecided (`R/p8-914-20261130/REPORT.md` §0, §8). The question is obligation D1
+     of C-ENV (`R/cenv-screen-20261127/PRESERVATION.md`:110), open under #914.
+   - At d = 1, q = 2, α = 1, the mover character has expectation (1 − 2p)² at every step from a
+     Bernoulli(p) start, so no Cesàro limit point is Haar for p ≠ 1/2 (A3-READ, S3, exact algebra on
+     the movers of R1-INF Prop. 6(b)). At d ≥ 2 the linear rule has no real conserved density of
+     finite range beyond constants and coboundaries
+     (`verification/programmes/gravity/energy-inv-873-20261130/VERDICT-S5.md`:42–46), so this
+     obstruction does not extend to d = 3.
+   - If F were diffusive at T, a computable seed whose frequency law is Bernoulli with p ≠ 1/2 would
+     have windows approaching uniform along a set of times of density one. Its entropy-density
+     deficit would stay conserved (items 1, 2). That would combine statistical disorder in windows
+     with a conserved fine-grained deficit, the combination raised in #914 comment 7628750296
+     ("Equilibrium is not the only target").
+   - The records cited are model-written with model review, not independently verified.
+   - **Unresolved** at T, with the step named: diffusivity of F at T (P8⁺). **Incompatible** at
+     d = 1, q = 2, α = 1, for Bernoulli starts with p ≠ 1/2.
+   - The P8/diffusivity question is not reopened here (§0, standing instruction).

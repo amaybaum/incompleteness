@@ -46,6 +46,32 @@ MUTATIONS = {
 EXEMPT_PATH = 'verification/programmes/oi-qm/reconstruction/drafts/recovered-1169-20261113/eoi-package/eoi-audit/PACKAGE.md'
 EXEMPT_BLOB = '8e5808e559cf03fd22b1beb5293902741ba148e4'
 EXEMPT_README = 'verification/programmes/oi-qm/reconstruction/drafts/recovered-1169-20261113/eoi-package/README.md'
+
+# These quoted Codex agent identifiers are attributions in exact archived
+# blobs. Other paths and blobs, and other text in the pinned blobs, stay in scope.
+# Owner decision: #914 comment 7607567562 (2026-12-11).
+ARCHIVED_AGENT_ATTRIBUTIONS = {
+    'verification/programmes/oi-qm/reconstruction/finite-word-composite-positivity-868-20261210/SOURCE-CONTROL.md': (
+        '93da5bb5d4eb094e8c204e072d16b8f4e022e84b', '`/root/quantum_gain_corpus`'),
+    'verification/programmes/oi-qm/reconstruction/classical-two-use-premise-sufficiency-914-20261210/SOURCE-CONTROL.md': (
+        '525f78602625b31c96a49488649f01dbeb50ba84', '`/root/premise_sufficiency_planning`'),
+    'verification/programmes/oi-qm/reconstruction/q2r-post-capture-source-admission-914-20261210/SOURCE-CONTROL.md': (
+        '44a017db8a1055067a4a8fff45abc2d002383e25', '`/root/preparation_geometry_plan`'),
+    'verification/programmes/oi-qm/reconstruction/stationary-probability-selection-914-20261210/SOURCE-CONTROL.md': (
+        '3e3ac14b8d8b987cf6b7136fdac4de334c2961ab', '`/root/observer_relative_prediction`'),
+    'verification/programmes/oi-qm/reconstruction/stationary-probability-selection-914-20261210/RESULT-REVIEW.md': (
+        '0b6ef80c7d4ac396a51ece87ab8b3055b878675b', '`/root/preparation_geometry_plan`'),
+    'verification/programmes/oi-qm/reconstruction/matched-local-records-concentration-1838-20261210/SOURCE-CONTROL.md': (
+        'f36ad5e7cd10e7be8dfe31ccf3223661e7b73d93', '`/root/review_preservation_dependencies`'),
+    # Owner decision for these three signed reviews, #914 comment 7643564507 (2026-12-12).
+    'verification/programmes/oi-qm/reconstruction/boost-vac-1739-20261212/PLAN-REVIEW.md': (
+        '9af1049b9ebaa7eaa96837168725410d0989a972', '`/root/boost_plan_review`'),
+    'verification/programmes/oi-qm/reconstruction/boost-vac-1739-20261212/RESULT-REVIEW.md': (
+        'e81762f12babb92b2f2a6658f808b241c1b18421', '`/root/boost_result_review`'),
+    'verification/programmes/substratum/propagating-hidden-clock-1597-20261210/RESULT-REVIEW.md': (
+        'b1a0bd5626234ad0d1913fc0426ceb20c158dbfc', '`/root/review_propagating_clock_result`'),
+}
+
 MUTATIONS.update({
     # Must-fail: a local path in an unrelated file, the exempted file's sibling, still fails.
     'unrelated_local_path': (EXEMPT_README, None, '\nkept in a scratch' + 'pad directory\n', 'added-text scan: 1 hit(s)'),
@@ -58,7 +84,10 @@ SCAN_INJECTIONS = {'exempt_blob_secret': (EXEMPT_PATH, 'token ghp_' + 'x' * 24, 
     # Must-fail, with the exception in force: no directory-level exemption (another file in the
     # exempted file's directory) and no name-level exemption (a PACKAGE.md copy at another path).
     'exempt_dir_other_file': (os.path.dirname(EXEMPT_PATH) + '/NOTES.md', '| S1B draft r5 (scratch' + 'pad, pre-`F`) |', 'added-text scan: 1 hit(s)'),
-    'exempt_name_other_path': (os.path.dirname(EXEMPT_README) + '/PACKAGE.md', '| S1B draft r5 (scratch' + 'pad, pre-`F`) |', 'added-text scan: 1 hit(s)')}
+    'exempt_name_other_path': (os.path.dirname(EXEMPT_README) + '/PACKAGE.md', '| S1B draft r5 (scratch' + 'pad, pre-`F`) |', 'added-text scan: 1 hit(s)'),
+    # The same quoted identifier elsewhere remains a local-path hit.
+    'archived_agent_other_path': (EXEMPT_README, 'Codex agent `/root/quantum_gain_corpus`', 'added-text scan: 1 hit(s)'),
+}
 
 def read(p, rev=None):
     text = original_read(p, rev)
@@ -323,10 +352,19 @@ if MUTANT:
     if MUTANT in SCAN_INJECTIONS:
         extra.extend(['+++ b/' + SCAN_INJECTIONS[MUTANT][0], '+' + SCAN_INJECTIONS[MUTANT][1]])
     diff += '\n' + '\n'.join(extra)
-# Git blob id of the exempted file as scanned (the mutated text under a mutation), or None if absent.
-exempt_data = (MUTATED_READS[EXEMPT_PATH][1].encode('utf-8') if EXEMPT_PATH in MUTATED_READS
-               else Path(ROOT, EXEMPT_PATH).read_bytes() if Path(ROOT, EXEMPT_PATH).is_file() else None)
-exempt_live = exempt_data is not None and hashlib.sha1(b'blob %d\0' % len(exempt_data) + exempt_data).hexdigest() == EXEMPT_BLOB
+def scanned_blob(path):
+    """Git blob of the file as scanned, including mutations, or None if absent."""
+    file = Path(ROOT, path)
+    data = (MUTATED_READS[path][1].encode('utf-8') if path in MUTATED_READS
+            else file.read_bytes() if file.is_file() else None)
+    if data is None:
+        return None
+    return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
+
+
+exempt_live = scanned_blob(EXEMPT_PATH) == EXEMPT_BLOB
+archived_agents = {path: token for path, (blob, token) in ARCHIVED_AGENT_ATTRIBUTIONS.items()
+                   if scanned_blob(path) == blob}
 diagnostic(f'        local-path exception for {EXEMPT_PATH} at blob {EXEMPT_BLOB}: {"applies" if exempt_live else "does not apply"}')
 cur = None; hits = []; scanned = 0
 REGISTER = re.compile(r'should not be read|the reader should|reader should note|discipline|honest|'
@@ -354,8 +392,11 @@ for l in diff.splitlines():
             hits.append((cur, 'caps', c))
     if SECRET.search(t):
         hits.append((cur, 'secret', SECRET.search(t).group(0)))
-    if LOCAL.search(t) and not (exempt_live and cur == EXEMPT_PATH):
-        hits.append((cur, 'local-path', LOCAL.search(t).group(0)))
+    agent_token = archived_agents.get(cur)
+    local_text = t.replace(agent_token, ' ', 1) if agent_token else t
+    local_match = LOCAL.search(local_text)
+    if local_match and not (exempt_live and cur == EXEMPT_PATH):
+        hits.append((cur, 'local-path', local_match.group(0)))
 diagnostic(f'        scanned {scanned} added text chunk(s)')
 for h in hits:
     diagnostic('        hit', h)

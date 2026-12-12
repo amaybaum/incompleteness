@@ -191,7 +191,7 @@ Reconstruction}\label{finite-observer-representations-and-quantum-reconstruction
 \hypertarget{abstract}{%
 \subsection{ABSTRACT}\label{abstract}}
 
-An observer embedded in a finite deterministic system cannot access the
+An observer embedded in a deterministic system cannot access the
 complete state. This paper establishes an exact finite-horizon
 equivalence between three descriptions of what such an observer can
 record: finite stochastic laws (\(S\)), visible marginals of finite
@@ -204,10 +204,11 @@ S\iff D\iff Q_{\mathrm{fb}}
 exact, not merely approximate; it is also universal, so representability
 alone does not distinguish the memory-bearing sector from an ordinary
 Markov process. The Born dictionary \(p=|U|^2\) is part of the
-definition of \(Q_{\mathrm{fb}}\): the equivalence exhibits the Born
-form and does not select the quadratic exponent, which is named as a
-frontier item (§3.1). The discriminating content is history readback:
-(C4) holds exactly when the visible law has positive conditional memory
+definition of \(Q_{\mathrm{fb}}\): the equivalence itself exhibits the
+Born form and does not select the quadratic exponent, which is named as
+a frontier item; §3.1 gives a conditional exclusion of the higher even
+exponents. The discriminating content is history readback: (C4) holds
+exactly when the visible law has positive conditional memory
 \(M_t=I(X_{<t};X_{t+1}\mid X_t)\) at some accessible time, and then
 every faithful deterministic completion contains readout-relevant hidden
 predictive memory. On one fixed finite reversible representative the
@@ -359,23 +360,21 @@ records, states differing in those records have distinct successors.
 Per-moment finiteness of the visible configuration space (Lemma 1)
 follows from the finite-capacity clause of the Definition below. The
 bijective representative is a reconstruction choice motivated by
-observed near-unitarity. Total finiteness remains an open physical
-posit, not adopted, and one sufficient condition among those each result
-names (status Remark, §1.2 and ledger §4.5, item (ii)). One thing does
-not follow: that the differentiation \emph{recurs} --- that there is
-more than one moment for the dynamics to act across. This is
-\textbf{Axiom 2}: differentiation recurs, the temporal domain being the
-minimal such recurrence. Axiom 2 presupposes Axiom 1 (there is no
-recurrence of differentiation without differentiation) but is not
-derivable from it: a structure containing a single tokened
-differentiation and nothing further satisfies Axiom 1 while containing
-no recurrence, so no analysis of Axiom 1 alone can yield Axiom 2 ---
-non-derivability by countermodel. The framework's foundation is
-therefore described not as a single axiom but as a \emph{two-axiom
-observation base}: one indubitable claim, and one substantive posit that
-the first does not yield. The two invoke a single principle --- tokened
-differentiation --- and are thematically one; they are numerically two.
-The Definition and Lemmas below unpack this structure.
+observed near-unitarity. One thing does not follow: that the
+differentiation \emph{recurs} --- that there is more than one moment for
+the dynamics to act across. This is \textbf{Axiom 2}: differentiation
+recurs, the temporal domain being the minimal such recurrence. Axiom 2
+presupposes Axiom 1 (there is no recurrence of differentiation without
+differentiation) but is not derivable from it: a structure containing a
+single tokened differentiation and nothing further satisfies Axiom 1
+while containing no recurrence, so no analysis of Axiom 1 alone can
+yield Axiom 2 --- non-derivability by countermodel. The framework's
+foundation is therefore described not as a single axiom but as a
+\emph{two-axiom observation base}: one indubitable claim, and one
+substantive posit that the first does not yield. The two invoke a single
+principle --- tokened differentiation --- and are thematically one; they
+are numerically two. The Definition and Lemmas below unpack this
+structure.
 
 The perspectival reading of the primitive is a commitment, and it is
 worth stating what the alternative would cost. One could instead read
@@ -391,15 +390,15 @@ an \emph{internal} consequence of the primitive, not an external import:
 an embedded representation cannot close over the whole that contains it,
 since a complete self-inclusive representation would have to represent
 its own representing without remainder, collapsing the locus into the
-whole. This is the same form of diagonal that limits formal systems
-(Gödel {[}49{]}) and embedded inference devices (Wolpert {[}50{]});
-those results corroborate the internal statement rather than supply it.
-The choice between the perspectival primitive and the
-thin-plus-third-axiom formulation is presentational --- it bears only on
-how the foundation's commitments are counted and changes no result
-downstream of the structure \((S, \varphi, V)\) --- but the perspectival
-statement is the more faithful to the indubitable floor the cogito
-secures, which is why it is adopted here.
+whole. This parallels the diagonal limits on formal systems (Gödel
+{[}49{]}) and embedded inference devices (Wolpert {[}50{]}); those
+results corroborate the internal statement rather than supply it. The
+choice between the perspectival primitive and the thin-plus-third-axiom
+formulation is presentational --- it bears only on how the foundation's
+commitments are counted and changes no result downstream of the
+structure \((S, \varphi, V)\) --- but the perspectival statement is the
+more faithful to the indubitable floor the cogito secures, which is why
+it is adopted here.
 
 We ask: what is the minimal mathematical structure consistent with this
 fact?
@@ -421,10 +420,13 @@ for \(t+s\). This semigroup law yields iteration of the one-tick map,
 example of compositional dynamics {[}44{]}. What distinguishes the
 present setting is not the existence of such a map but finiteness: the
 observer distinguishes finitely many visible configurations (Lemma 1),
-and on the bijective representative of the total-finiteness posit (§1.2
-Remark, §4.5 ledger) the map acts on a finite \(S\); finiteness of the
-visible sector (Lemma 1), not the dynamics, is the load-bearing
-commitment.
+and on a finite representative (§1.2 Remark) the map acts on a finite
+\(S\); finiteness of the visible sector (Lemma 1), not the dynamics, is
+the load-bearing commitment.
+
+\textbf{Configuration space.} The substratum has a configuration space
+\(S\). No restriction is imposed on its cardinality; \(S\) may be finite
+or infinite.
 
 \textbf{Lemma 1} (Finiteness). \emph{The finite-capacity clause of the
 observer definition makes the visible configuration space
@@ -451,10 +453,10 @@ conditional hidden law, together with the dynamics and partition (§1.4).
 (determinism) and, as the reversible representative of §1.2, a
 bijection, so each state also has exactly one predecessor
 (reversibility). On each finite cycle of the reversible representative,
-the invariant probability measure is unique and uniform; globally, the
-counting measure is selected among invariant measures as the
-maximal-entropy one --- a selection principle, not uniqueness from
-invariance alone.}
+the invariant probability measure is unique and uniform; globally, on a
+finite representative, the counting measure is selected among invariant
+measures as the maximal-entropy one --- a selection principle, not
+uniqueness from invariance alone.}
 
 \emph{Remark (the continuum analogue).} The same distinction appears in
 the continuum: Liouville measure is invariant but is not, in general,
@@ -463,20 +465,21 @@ the unique absolutely continuous invariant measure.
 \emph{Remark (the measure as a realization datum).} Lemma 3 fixes the
 canonical measure --- invariant, maximal-entropy --- and the framework's
 baseline transition matrices (§2.3) use it. On the selected bijective
-carrier \(\mathcal{C}_V \times \mathcal{C}_H\) (Lemma 2) it is the
-uniform probability, with the uniform conditional law on
-\(\mathcal{C}_H\) in each visible fibre; the counting probability on the
-eventual image of a non-bijective description (status Remark below)
-belongs to a different representative choice and in general has neither
-equal-size visible fibres nor a product form. It does not preclude
-structured preparations: a realization in the sense of §3.4 carries its
-own fixed hidden prior \(\mu_H\) as part of the realization datum, and
-the emergent law is a function of \((\varphi, \text{partition}, \mu_H)\)
---- the same bijection and partition under different priors generally
-yield different visible laws (trivially: the two-state swap under
-uniform versus point-mass hidden priors). Partition-relativity
-statements are therefore relative to the declared measure; the counting
-measure is the default, not a constraint on representations.
+carrier \(\mathcal{C}_V \times \mathcal{C}_H\) of a finite
+representative (Lemma 2) it is the uniform probability, with the uniform
+conditional law on \(\mathcal{C}_H\) in each visible fibre; the counting
+probability on the eventual image of a non-bijective description (status
+Remark below) belongs to a different representative choice and in
+general has neither equal-size visible fibres nor a product form. It
+does not preclude structured preparations: a realization in the sense of
+§3.4 carries its own fixed hidden prior \(\mu_H\) as part of the
+realization datum, and the emergent law is a function of
+\((\varphi, \text{partition}, \mu_H)\) --- the same bijection and
+partition under different priors generally yield different visible laws
+(trivially: the two-state swap under uniform versus point-mass hidden
+priors). Partition-relativity statements are therefore relative to the
+declared measure; the counting measure is the default, not a constraint
+on representations.
 
 \emph{Remark (status of the early commitments).} Of the structure above,
 only finite visible resolution is a theorem (Lemma 1, from the
@@ -489,77 +492,123 @@ the restriction of \(f\) to its eventual image
 \(E = \bigcap_{n \ge 0} f^n(X)\), the set of states lying on cycles of
 \(f\), on which \(f\) is a bijection of finite order,
 \(f^L = \text{id}\) on \(E\) for some \(L \ge 1\); no construction is
-given for an infinite \(S\). Total finiteness of that representative is
-one sufficient condition for the results that use it, carried as item
-(ii) of the posit ledger (§4.5), the total-finiteness posit, an open
-hypothesis, not adopted; each such result names the hypotheses it
-consumes, and a weaker sufficient condition, where its sufficiency is
-proved, is stated with the result (§2.3, §3.2, §4.6); observed
-near-unitarity is the empirical input motivating the choice. The exact
-return \(\varphi^L = \text{id}\) is a property of the finite
-representative; Axiom 2 asserts that differentiation recurs, not that
-every microstate returns. The physical reading of the characterization
-theorem --- the identification of nature with a finite reversible
-substratum --- is accordingly conditional on that representation choice,
-an empirically motivated reconstruction rather than a pure derivation;
-the law-level equivalence of §3.4 itself holds for every finite-horizon
-law. A factor of any cardinality adjoined to the hidden sector, prepared
-independently in a normalized state or law and evolved by its own
-dynamics --- a Hilbert space of any dimension with a normal state and a
-unitary or isometry, or a measurable space with a probability and a
-measurable map --- with product dynamics, leaves every visible
-transition probability unchanged, because the product dynamics
-factorizes and the added state or law keeps total mass one; the
-cardinality of such a deep sector is unobservable at the fixed
-visible/hidden interface. A deep sector that the dynamics couples to the
-remaining degrees of freedom is outside that statement, and this Remark
-makes no claim about the observability of its cardinality. Of the two
-finiteness statements, the following results use only that of Lemma 1:
-the stochastic-inverse lemma and the readback lemma (accessible
-conditional memory) of §2.3, and the equivalence of §3.4 with its
-process and intervention dilations, in which a finite hidden space is
-constructed, not assumed. The finite representative is used by the
-recurrence step of §2.3 (for whose P-indivisibility conclusion the
-near-return condition (NR) of §2.3 is a weaker sufficient condition; the
-exact return and its index \(L\) are statements about the finite
-representative) and the results resting on it (recurrence-scale
-P-indivisibility; the CP-indivisibility theorem of §3.2, only through
-that P-indivisibility, which its measurable-carrier corollary takes from
-(NR); the all-time periodicity of a fixed realization in §3.4), by the
-eventual-image and surjectivity steps of the bijectivity argument below,
-by the counting measure of Lemma 3 and the uniform hidden prior that
-defines the baseline transition matrices, by the finite hidden space of
-the §3.2 setup, by the corner-occupancy claim of §3.1, by the
-finite-site presentation of the coupling-graph causal cone of §3.3, and
-by §4.6. The local-rule version of the cone in §3.3 applies on an
-arbitrary site set when each updated component reads a specified finite
-set of sites. The finite read sets give the cone in a graph containing
-their links. Injectivity (no merging of distinct states) holds, in the
-scope stated for each prong, by a two-pronged argument. Under the
-requirement that the dynamics preserve the observer's records, states
-carrying distinct registered records cannot share a successor. For
-states differing only in the hidden sector, a merge is either
-statistically observable or removable: a merge whose successor
-configurations differ visibly breaks the double stochasticity of the
-marginalized process at some step order (the marginal of a bijection
-under the uniform prior is doubly stochastic, since each set
+given for an infinite \(S\). The results that use that representative
+are statements about finite representatives; each such result names the
+hypotheses it consumes, and a weaker sufficient condition, where its
+sufficiency is proved, is stated with the result --- the near-return
+condition (NR) for the P-indivisibility conclusion of §2.3 and for the
+P-indivisibility input of the CP-indivisibility theorem of §3.2 on a
+measurable hidden carrier, the invariant-product condition (IP) for the
+doubly stochastic marginal of §3.2 and the invariant-law condition (IL)
+for the decay estimate of §4.6, each assumed as a hypothesis of that
+result and not adopted ((NR) concerns a time that need not be accessible
+and then has no finite-window test; for the selected update of §3.2 on
+\(\mathbb{Z}^d\) no law that is not supported on periodic configurations
+is known to satisfy it; (IP) and (IL) are conditions on a law on the
+whole carrier; finite-window data can test some of their consequences
+but cannot establish them, and do not distinguish them from a finite
+carrier's counting law), and reversibility (REV), \(\varphi\) a
+bimeasurable bijection of a measurable carrier, an alternative
+sufficient condition for bijectivity, assumed as a hypothesis by the
+results that use it and not adopted; observed near-unitarity is the
+empirical input motivating the choice. The exact return
+\(\varphi^L = \text{id}\) is a property of the finite representative;
+Axiom 2 asserts that differentiation recurs, not that every microstate
+returns. The characterization theorem is a statement about
+finite-horizon laws and their finite representatives; it does not
+identify nature with a finite reversible substratum, and the law-level
+equivalence of §3.4 holds for every finite-horizon law. A factor of any
+cardinality adjoined to the hidden sector, prepared independently in a
+normalized state or law and evolved by its own dynamics --- a Hilbert
+space of any dimension with a normal state and a unitary or isometry, or
+a measurable space with a probability and a measurable map --- with
+product dynamics, leaves every visible transition probability unchanged,
+because the product dynamics factorizes and the added state or law keeps
+total mass one; the cardinality of such a deep sector is unobservable at
+the fixed visible/hidden interface. A deep sector that the dynamics
+couples to the remaining degrees of freedom is outside that statement,
+and this Remark makes no claim about the observability of its
+cardinality. The transfer of the conclusions of the recurrence step of
+§2.3 and of §4.6, where expressible through the transition
+probabilities, from a finite representative to every representative, or
+channel-preserving extension, reached from it by relabelling the hidden
+states, by a decoupled enlargement of the kind just stated or, under the
+alphabet-size hypothesis that systems with the same coupling structure
+and dynamics class differing only in alphabet size have the same
+emergent transition probabilities, by a change of alphabet that keeps
+the coupling structure and dynamics class is stated and proved in the
+companion substratum construction; the recurrence-scale conclusion of
+§2.3 is a statement about finite representatives. Of the two finiteness
+statements, the following results use only that of Lemma 1: the
+stochastic-inverse lemma and the readback lemma (accessible conditional
+memory) of §2.3, and the equivalence of §3.4 with its process and
+intervention dilations, in which a finite hidden space is constructed,
+not assumed. The finite representative is used by the recurrence step of
+§2.3 (for whose P-indivisibility conclusion the near-return condition
+(NR) of §2.3, assumed as a hypothesis and not adopted, is a weaker
+sufficient condition (it concerns a time that need not be accessible and
+then has no finite-window test; for the selected update of §3.2 on
+\(\mathbb{Z}^d\) no law that is not supported on periodic configurations
+is known to satisfy it); the exact return and its index \(L\) are
+statements about the finite representative) and the results resting on
+it (recurrence-scale P-indivisibility; the CP-indivisibility theorem of
+§3.2, only through that P-indivisibility, which its measurable-carrier
+corollary takes from (NR); the all-time periodicity of a fixed
+realization in §3.4), by the eventual-image and surjectivity steps of
+the bijectivity argument below, by the counting measure of Lemma 3 and
+the uniform hidden prior that defines the baseline transition matrices,
+by the finite hidden space of the §3.2 setup, by the corner-occupancy
+claim of §3.1, by the finite-site presentation of the coupling-graph
+causal cone of §3.3, and by §4.6. The local-rule version of the cone in
+§3.3 applies on an arbitrary site set when each updated component reads
+a specified finite set of sites. The finite read sets give the cone in a
+graph containing their links. Injectivity (no merging of distinct
+states) holds, in the scope stated for each prong, by a two-pronged
+argument. Under the requirement that the dynamics preserve the
+observer's records, states carrying distinct registered records cannot
+share a successor. For states differing only in the hidden sector,
+observed statistics exclude some merges and not others, and every merge
+is removable for registered histories whose states lie in the
+\emph{eventual image} \(E\). Under the uniform prior the visible
+marginal of a bijection is doubly stochastic at every step order,
+including orders in which steps are interleaved with permutations of the
+visible value, since the composite is again a bijection of
+\(\mathcal{C}_V \times \mathcal{C}_H\) and each set
 \(\{x_j\} \times \mathcal{C}_H\) has exactly \(|\mathcal{C}_H|\)
-preimages, §3.2, and unitary emergent statistics are unistochastic), so
-it is excluded wherever the observed statistics are of that doubly
-stochastic class under the uniform prior; a merge that leaves no
-statistical trace is removable for registered histories whose states lie
-in the \emph{eventual image} \(E\): any map on a finite set restricts to
-a bijection on \(E\), at most one of two merged states lies in \(E\),
-and on registered histories in \(E\) the non-injective description
-coincides with its restriction to \(E\). That representative is a
-restriction, not a factor, and the measure Lemma 3 assigns it is the
-counting measure on \(E\), which conditioned on the visible value is
-uniform on the fibre of \(E\) rather than on \(\mathcal{C}_H\) and need
-not reproduce the uniform-prior statistics of the original description:
-on \(\{0,1\} \times \{a,b,c\}\) with \(f(0,a) = f(0,c) = (0,a)\),
-\(f(0,b) = (1,a)\), \(f(1,a) = (0,b)\) and \((1,b)\), \((1,c)\) fixed,
-\(f\) has the visible process of the bijection that differs from it only
-in sending \((0,c)\) to itself, whose uniform-prior one-step matrix is
+preimages (§3.2); unitary emergent statistics are unistochastic. A
+description whose marginal at some such order is not doubly stochastic
+is therefore excluded wherever the observed statistics at that order
+are, under the uniform prior, of that class. Passive orders do not
+suffice: on \(\{0,1\} \times \{0,1,2\}\) the map \(g\) with
+\(g(0,0) = g(0,1) = (0,0)\), \(g(0,2) = (1,0)\), \(g(1,0) = (0,2)\),
+\(g(1,1) = g(1,2) = (1,1)\) has marginals alternating between
+\(\left(\begin{smallmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{smallmatrix}\right)\)
+and the identity, while step, visible flip, step gives
+\(\left(\begin{smallmatrix} 1 & 0 \\ 2/3 & 1/3 \end{smallmatrix}\right)\).
+Nor do all orders together exclude every merge whose states respond
+differently to a visible intervention: on \(\{0,1\} \times \{0,1,2,3\}\)
+the map \(k\) with \(k(0,0) = k(0,3) = (0,2)\),
+\(k(0,1) = k(0,2) = (1,2)\), \(k(1,0) = k(1,1) = (1,0)\),
+\(k(1,2) = k(1,3) = (0,0)\) sends \((0,0)\) and \((0,3)\), each preceded
+by a visible flip, to \((1,0)\) and \((0,0)\). From each visible value
+its one-step law under the uniform prior on \(\{0,1,2,3\}\) equals that
+under the uniform prior on \(\{0,2\}\), and \(k\) is a bijection of its
+image \(\{0,1\} \times \{0,2\}\). Every record law of \(k\), at every
+order, therefore equals that of this bijection, and every marginal is
+doubly stochastic. Agreement of the observed statistics with a bijective
+description does not establish injectivity. Removability: any map on a
+finite set restricts to a bijection on \(E\), at most one of two merged
+states lies in \(E\), and on registered histories in \(E\) the
+non-injective description coincides with its restriction to \(E\). That
+representative is a restriction, not a factor, and the measure Lemma 3
+assigns it is the counting measure on \(E\), which conditioned on the
+visible value is uniform on the fibre of \(E\) rather than on
+\(\mathcal{C}_H\) and need not reproduce the uniform-prior statistics of
+the original description: on \(\{0,1\} \times \{a,b,c\}\) with
+\(f(0,a) = f(0,c) = (0,a)\), \(f(0,b) = (1,a)\), \(f(1,a) = (0,b)\) and
+\((1,b)\), \((1,c)\) fixed, \(f\) has the visible process of the
+bijection that differs from it only in sending \((0,c)\) to itself,
+whose uniform-prior one-step matrix is
 \(\left(\begin{smallmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{smallmatrix}\right)\),
 while \(E\) omits \((0,c)\) and the counting measure on \(E\) gives
 \(\left(\begin{smallmatrix} 1/2 & 1/2 \\ 1/3 & 2/3 \end{smallmatrix}\right)\),
@@ -568,24 +617,22 @@ carrier, used by Lemma 3, the baseline transition matrices and the §3.2
 setup, and the counting probability on \(E\) belong to different
 representative choices, and agreement of visible statistics under one
 does not transfer to the other without a separately verified
-measure-preserving correspondence. Either horn delivers a bijective
-substratum for the dynamics governing registered history in its scope,
-the second for registered states in \(E\); the two prongs use different
-inputs --- the first empirical (the observed statistics, in the
-uniform-prior doubly stochastic scope), the second structural
-(finiteness, for registered states in the eventual image). On a finite
-set, injectivity implies surjectivity, so on a finite representative
-\(\varphi\) is a bijection. As for the measure on a finite
-representative: on the orbit of the actual microstate, the uniform
-measure is the unique \(\varphi\)-invariant measure; the selection among
-orbits is fixed by maximal entropy compatible with the observer's
-records --- and an orbit of period \(p\) makes at most \(p\) states
-dynamically accessible. With preparation supported on that orbit, a
-proposed realization requiring more than \(\log_2 p\) bits of predictive
-memory exceeds its capacity. The finite-law representation applies to
-laws with smaller memory requirements, including memoryless laws. The
-invariant counting measure, in the continuum limit, becomes the
-Liouville measure on \(\Gamma\):
+measure-preserving correspondence. The restriction delivers a bijective
+substratum for registered states in \(E\), from finiteness alone; the
+observed statistics, an empirical input, exclude the descriptions whose
+merges leave a trace at an order the observer can realize, and do not
+establish injectivity. On a finite set, injectivity implies
+surjectivity, so on a finite representative \(\varphi\) is a bijection.
+As for the measure on a finite representative: on the orbit of the
+actual microstate, the uniform measure is the unique
+\(\varphi\)-invariant measure; the selection among orbits is fixed by
+maximal entropy compatible with the observer's records --- and an orbit
+of period \(p\) makes at most \(p\) states dynamically accessible. With
+preparation supported on that orbit, a proposed realization requiring
+more than \(\log_2 p\) bits of predictive memory exceeds its capacity.
+The finite-law representation applies to laws with smaller memory
+requirements, including memoryless laws. The invariant counting measure,
+in the continuum limit, becomes the Liouville measure on \(\Gamma\):
 
 \[\frac{\partial \rho}{\partial t} = \{H_{\text{tot}}, \rho\} \equiv \mathcal{L}\rho\]
 
@@ -937,11 +984,10 @@ non-Markovian regime {[}3{]}.
 \hypertarget{p-indivisibility}{%
 \subsubsection{2.3 P-Indivisibility}\label{p-indivisibility}}
 
-By Lemma 1 the visible sector is finite; under the total-finiteness
-posit (§1.2 Remark, §4.5 ledger) the hidden sector is also finite ---
-configuration spaces \(\mathcal{C}_V\) and \(\mathcal{C}_H\) (the
-discrete counterparts of \(\Gamma_V\) and \(\Gamma_H\)). On these finite
-sets:
+By Lemma 1 the visible sector is finite; on a finite representative
+(§1.2 Remark) the hidden sector is also finite --- configuration spaces
+\(\mathcal{C}_V\) and \(\mathcal{C}_H\) (the discrete counterparts of
+\(\Gamma_V\) and \(\Gamma_H\)). On these finite sets:
 
 \textbf{Theorem.} \emph{Let \(\mathcal{C}_V\) and \(\mathcal{C}_H\) be
 finite sets with \(|\mathcal{C}_V| \geq 2\), and let
@@ -985,12 +1031,13 @@ Then:
 \(d(\delta_i T^{(1)}, \delta_j T^{(1)}) < 1 = d(\delta_i T^{(N)}, \delta_j T^{(N)})\):
 non-monotonic, hence P-indivisible. \(\square\)
 
-The theorem requires only bijective dynamics (Lemma 3) and a
-non-permutation one-step matrix \(T\), under the uniform hidden prior
-that defines \(T\); (C1) acting at the first step supplies one, and (C1)
-acting only at later steps does not (§1.3). Lemma 1 gives the finite
-visible space; the hidden space is finite under the total-finiteness
-posit (§1.2, §4.5).
+The theorem uses bijective dynamics (Lemma 3) and a non-permutation
+one-step matrix \(T\), under the uniform hidden prior that defines
+\(T\); (C1) acting at the first step supplies one, and (C1) acting only
+at later steps does not (§1.3). Lemma 1 gives the finite visible space;
+the theorem takes the hidden space finite, as on a finite representative
+(§1.2 Remark), and the corollary below takes the near-return condition
+(NR) in its place.
 
 \emph{Corollary (near-return).} \emph{Let \(\mathcal{C}_V\) be finite
 with \(|\mathcal{C}_V| \geq 2\), let \(\rho\) be a probability on a
@@ -1090,9 +1137,21 @@ the conclusion coincide on the representative: a readback gap at some
 order below \(L\) --- two positive-probability histories with a common
 endpoint and different next-step laws, equivalently \(M_k > 0\) for some
 \(k < L\) --- a non-permutation \(\Gamma_s\) for some \(0 < s < L\), and
-failure of P-divisibility on \(\{0, \ldots, L\}\) are equivalent.
-Without a gap below \(L\) the law on \(\{0, \ldots, L\}\) is Markov with
-kernels \(Q_k\), \(\Gamma_t = Q_0 \cdots Q_{t-1}\), and
+failure of P-divisibility on \(\{0, \ldots, L\}\) are equivalent. For a
+map of \(\mathcal{C}_V \times \mathcal{C}_H\) that is not a bijection, a
+readback gap at order \(k\) makes some \(\Gamma_s\) with
+\(1 \leq s \leq k\) a non-permutation, and makes the rooted family not
+P-divisible on \(\{0, \ldots, n\}\) when \(\Gamma_n = I\) for some
+\(n > k\), though not when the rooted map returns only at or before
+\(k\); with a full-support visible prior, failure of P-divisibility on
+\(\{0, \ldots, n\}\) forces a readback gap at an order below \(n\)
+(Lean, research record
+\texttt{verification/programmes/oi-qm/reversibility/rev-iv-1741-20261207/}:
+\texttt{keq\_nonperm\_of\_gap},
+\texttt{keq\_indivisible\_of\_gap\_return}, \texttt{keq\_countermodel},
+\texttt{keq\_gap\_of\_indivisible}). Without a gap below \(L\) the law
+on \(\{0, \ldots, L\}\) is Markov with kernels \(Q_k\),
+\(\Gamma_t = Q_0 \cdots Q_{t-1}\), and
 \(I = \Gamma_L = \Gamma_s (Q_s \cdots Q_{L-1})\) makes each \(\Gamma_s\)
 a permutation by the lemma; if every \(\Gamma_s\) is a permutation,
 \(\Gamma_s^{-1}\Gamma_t\) is a stochastic divisor. Full support enters
@@ -1190,9 +1249,17 @@ reading; the period and the root identity are
 \texttt{OIBridge/RootedClassification.lean}). Both proofs use only the
 two positivity conditions of the store clause, so both conclusions are
 instances of the overlap-and-return theorem, and the horizon reached is
-a return of the rooted map, not an accessible window. Neither reading
-implies the other: each holds at \(K = 2\) on an exhibited finite
-reversible realization on which the other fails at \(K = 2\) (kernel:
+a return of the rooted map, not an accessible window. Under either
+reading the conclusion at every \(n > s\) with \(\Gamma_n = I\) holds
+for a map of \(\mathcal{C}_V \times \mathcal{C}_H\) that is not a
+bijection, and a return of the rooted map only at or before \(s\) does
+not give it (Lean, research record
+\texttt{verification/programmes/oi-qm/reversibility/rev-iv-1741-20261207/}:
+\texttt{fwd\_routed\_forces\_return\_indivisibility},
+\texttt{fwd\_routedAtStorage\_forces\_return\_indivisibility},
+\texttt{kc4\_countermodel}). Neither reading implies the other: each
+holds at \(K = 2\) on an exhibited finite reversible realization on
+which the other fails at \(K = 2\) (kernel:
 \texttt{storageReadback\_not\_implies\_routedReadback},
 \texttt{routedReadback\_not\_implies\_storageReadback}). Whether the
 clause holds at a physical cut, in either reading, is not established
@@ -1658,12 +1725,12 @@ hidden-sector degrees of freedom absorbed into the Liouville
 marginalization. The resulting process lives on the discrete
 configuration space of Lemma 1.
 
-\textbf{Continuous spectra and the finite-substratum commitment.} Lemma
-1 fixes the visible configuration space as finite, and the Barandes
-correspondence as applied here produces an emergent Hilbert space of
-finite dimension. Standard quantum mechanics makes heavy use of
-continuous-spectrum observables --- position on \(\mathbb{R}^3\),
-momentum, continuous-spectrum scattering --- which strictly require
+\textbf{Continuous spectra and finite substrata.} Lemma 1 fixes the
+visible configuration space as finite, and the Barandes correspondence
+as applied here produces an emergent Hilbert space of finite dimension.
+Standard quantum mechanics makes heavy use of continuous-spectrum
+observables --- position on \(\mathbb{R}^3\), momentum,
+continuous-spectrum scattering --- which strictly require
 infinite-dimensional Hilbert spaces and unbounded self-adjoint
 operators. The framework's position on this is that continuous spectra
 are the infrared limit of the discrete spectrum produced by Lemma 1, not
@@ -1671,24 +1738,24 @@ a deeper reality that the framework fails to capture. The quantitative
 separation is extreme: for a visible sector bounded by the cosmological
 horizon, of radius \(L_H\), and an assumed discreteness scale
 \(\epsilon\) of the order of the Planck length \(l_p\), the number of
-distinguishable positions is
-\(|\mathcal{C}_V| \sim (L_H/\epsilon)^3 \sim 10^{183}\), and no
-independent continuous-spectrum prediction is needed or claimed. Calvo
-{[}13{]} extends the Barandes correspondence to countable-infinite
-dimensions for completeness, but the finite-dim correspondence is the
-load-bearing one for the framework --- every result in §2--§3 other than
-the infinite-region completion (§3.2, §3.4), which is assembled from
+distinguishable positions is \((L_H/\epsilon)^3 \sim 10^{183}\), so that
+\(\ln|\mathcal{C}_V| \sim 10^{183}\), and no independent
+continuous-spectrum prediction is needed or claimed. Calvo {[}13{]}
+extends the Barandes correspondence to countable-infinite dimensions for
+completeness, but the finite-dim correspondence is the load-bearing one
+for the framework --- every result in §2--§3 other than the
+infinite-region completion (§3.2, §3.4), which is assembled from
 finite-region stages, runs on finite configuration spaces: Lemma 1 for
-the visible sector, with the total-finiteness posit (§1.2 Remark, §4.5)
-where a result also needs the hidden sector finite; the near-return
-corollary of §2.3, the index-free form of §2.3 under (FS) and (NR),
-assumed as hypotheses and not adopted (the condition (NR) concerns a
-time that need not be accessible and then has no finite-window test; for
-the selected update of §3.2 on \(\mathbb{Z}^d\) no law that is not
-supported on periodic configurations is known to satisfy it), the remark
-of §3.2 under the condition (IP), the measurable-carrier corollary of
-§3.2 and the two coupling-step theorems of §3.4 (the quantitative C2
-theorem and the physical-memory theorem) take a measurable hidden space.
+the visible sector, with a finite representative (§1.2 Remark) where a
+result also needs the hidden sector finite; the near-return corollary of
+§2.3, the index-free form of §2.3 under (FS) and (NR), assumed as
+hypotheses and not adopted (the condition (NR) concerns a time that need
+not be accessible and then has no finite-window test; for the selected
+update of §3.2 on \(\mathbb{Z}^d\) no law that is not supported on
+periodic configurations is known to satisfy it), the remark of §3.2
+under the condition (IP), the measurable-carrier corollary of §3.2 and
+the two coupling-step theorems of §3.4 (the quantitative C2 theorem and
+the physical-memory theorem) take a measurable hidden space.
 
 Three features are fixed at the representation level. When a continuous
 interpolation \(U(t) = e^{-i\hat{H}t}\) is chosen (§3.2), it is
@@ -1698,6 +1765,124 @@ frontier item. The action scale \(\hbar\) enters when defining
 \(\hat{H}(t) \equiv i\hbar \, \partial_t U \cdot U^\dagger\), converting
 dimensionless rates to energy units; its value requires additional
 physical input from the partition.
+
+\textbf{Born exponent: finite-grid rigidity.} The theorem below is
+stated under conditions on an observer-level readout of a counting law
+\(\mu\in\Delta_n\) on the \emph{counting grid} of size \(N\),
+\(N\mu\in\mathbb{Z}_{\ge0}^n\), at an exponent \(p>0\): \emph{power
+readout}, the record weight of outcome \(x\) is \(|(A\psi)_x|^p\);
+\emph{amplitude linearity}, a complex-linear map
+\(A:\mathbb{C}^n\to\mathbb{C}^m\) acts on the amplitude column \(\psi\);
+\emph{phase-free encoding}, \(\psi=\mu^{1/p}\) componentwise; \emph{grid
+normalization}, \(\sum_x|(A\mu^{1/p})_x|^p=1\) for every \(\mu\) on the
+counting grid. Its exclusion reading uses a fifth condition,
+\emph{non-monomial action}: some map acting under amplitude linearity
+has two columns with overlapping supports (for a square map with nonzero
+columns, it is not monomial).
+
+\textbf{Theorem (finite-grid exponent rigidity, conditional).} \emph{Let
+\(m,n\ge1\), and in (i), (ii) and (iv) let \(p=2r\) with \(r\ge2\) an
+integer. (i) Under power readout, amplitude linearity, phase-free
+encoding and grid normalization with \(N\ge4\), the columns of \(A\)
+have pairwise disjoint supports; for two columns only the \(N+1\) grid
+inputs supported on their two labels enter, five at \(N=4\). For a
+square \(A\) with nonzero columns, \(A\) is then monomial. (ii) For
+every \(r\ge2\) and \(N=2,3\) there are columns \(a,b\in\mathbb{C}^2\)
+with \(a_1b_1\neq0\) satisfying grid normalization; at \(N=2\),
+\(a=(x,y)\) and \(b=(x,-y)\) with \(x^{2r}=2^{1-2r}\) and
+\(y^{2r}=1-2^{1-2r}\). (iii) For \(p=2\) and \(p=1\): at \(p=2\) the
+matrix
+\(H=\tfrac{1}{\sqrt2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\)
+satisfies grid normalization at every \(N\) and has overlapping columns;
+at \(p=1\) every entrywise nonnegative column-stochastic real matrix,
+such as the \(2\times2\) matrix with every entry \(\tfrac12\), satisfies
+it at every \(N\). (iv) At \(p=6\), under power readout and amplitude
+linearity, normalization \(\sum_i|s_ja_i+t_jb_i|^6=1\) at any five
+pairwise non-proportional real points \((s_j,t_j)\) with
+\(s_j^6+t_j^6=1\) forces \(a_ib_i=0\) for every \(i\); the four inputs
+of the \(N=3\) grid do not force it.}
+
+By (i) and (ii) the grid threshold is \(N=4\) at every even \(p\ge4\):
+forcing holds for every \(N\ge4\), and fails at \(N=2,3\). Part (iii)
+follows from \(\tfrac12|s+t|^2+\tfrac12|s-t|^2=s^2+t^2=1\) and, at
+\(p=1\), from \(\sum_x(A\mu)_x=\sum_j\mu_j=1\).
+
+\emph{Proof outline.} For columns \(a,b\), the grid inputs on their two
+labels are \(\psi=s_ke_j+t_ke_{j'}\) with \(s_k=(k/N)^{1/2r}\),
+\(t_k=((N-k)/N)^{1/2r}\), \(k=0,\dots,N\), so that
+\(s_k^{2r}+t_k^{2r}=1\). For real \(x\) write
+\(q_i(x)=|xa_i+b_i|^2=c_{0i}+c_{1i}x+c_{2i}x^2\), with
+\(c_{0i},c_{2i}\ge0\) and \(c_{1i}^2\le4c_{0i}c_{2i}\). The inputs
+\(k=0,N\) give \(\sum_ic_{0i}^r=\sum_ic_{2i}^r=1\); an interior input
+gives \(\sum_iq_i(x)^r=1+x^{2r}\) at \(x=s_k/t_k\), and the input
+\(N-k\) gives the same at \(1/x\). Hence
+\(W_i(x)=q_i(x)^r+x^{2r}q_i(1/x)^r-(1+x^{2r})(c_{0i}^r+c_{2i}^r)\)
+satisfies \(\sum_iW_i(x_k)=0\) at every interior ratio \(x_k\). The core
+is a row inequality: for \(r\ge2\), \(0<y<x\le1\) and every such row,
+\(W(x)(y+y^{2r-1})-W(y)(x+x^{2r-1})\ge0\), strictly when \(c_0c_2>0\).
+The circle cubature
+\(\sum_{l=0}^{2r}(\mathrm{Re}\,w\zeta^l)^{2r}=(2r+1)\binom{2r}{r}4^{-r}|w|^{2r}\),
+for \(\zeta\) a primitive \((2r+1)\)-th root of unity, reduces it to
+real rank-one rows \((t^2,2st,s^2)\). For \(st>0\) a binomial expansion
+writes the combination as a sum of nonnegative terms. For \(st<0\) it
+reduces to the monotonicity of a hyperbolic function whose derivative is
+a positive multiple of \(L_r(\cosh 2w)\), for an explicit polynomial
+\(L_r\) in Chebyshev polynomials; \(L_r(C)>0\) for \(C\ge1\), since
+\(L_r(1)=4r-2\) and every Taylor coefficient of \(L_r\) at \(C=1\) is
+nonnegative. For \(N\ge4\) the ratios at \(k=\lfloor N/2\rfloor\) and
+\(l=k-1\) satisfy \(0<x_l<x_k\le1\). Summing the row inequality over
+\(i\) gives zero, so every term vanishes and
+\(c_{0i}c_{2i}=|a_i|^2|b_i|^2=0\). Applying this to every pair of
+columns gives (i) for \(A\), and for a square \(A\) with nonzero columns
+the monomial form follows, since \(n\) pairwise disjoint nonempty
+supports in \(n\) rows are singletons. Part (ii) is a direct check at
+\(N=2\) and a closed form at \(N=3\). In part (iv) the five points give
+enough real zeros for the face polynomial \(\sum_iq_i(x)^3-x^6-1\) to
+split over \(\mathbb{R}\); by Rolle's theorem its second derivative does
+too; Newton's inequality bounds its low coefficients from below, and the
+row condition \(c_1^2\le4c_0c_2\) bounds them from above; the two bounds
+are incompatible unless the supports are disjoint. The argument uses
+standard mathematics and no input of the framework. \(\square\) (Lean,
+for (i)--(ii) and (iv) for column pairs, research record
+\texttt{verification/programmes/oi-qm/born/born-exp-lean-1059-20261206/}:
+\texttt{disjoint\_of\_admissible\_face\_four\_le},
+\texttt{disjoint\_of\_admissible\_face\_of\_pairs},
+\texttt{pairWr\_cross\_pos}, \texttt{lemL\_comp\_coeff\_nonneg},
+\texttt{lemL\_pos}, \texttt{exists\_nondisjoint\_admissible\_N2},
+\texttt{exists\_nondisjoint\_admissible\_N3},
+\texttt{disjoint\_of\_admissible\_five\_points\_p6},
+\texttt{exists\_nonforcing\_four\_points\_p6}; compiled by the record's
+recipe, \texttt{lake\ env\ lean} on its module from
+\texttt{verification/lean-mathlib}, not built by CI; every
+\texttt{\#print\ axioms} line lists only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The matrix form of
+(i), the square-matrix monomial corollary and (iii) are paper steps.)
+
+The five conditions are hypotheses of this theorem, not premises of the
+framework, and do not enter the posit ledger (§4.5). Amplitude linearity
+is a complex-linear map on amplitude columns; it is distinct from
+linearity of the microscopic dynamics, whose native step maps are
+permutations of configurations (§3.4), from A5, linearity of the update
+map, a named conditional assumption (§3.3), and from the real,
+nearest-neighbour observer-level lattice lift of the companion
+construction {[}SM §4.1{]}. Under the four conditions with \(N\ge4\) and
+non-monomial action the theorem excludes every even exponent \(p\ge4\);
+it does not derive the Born rule, since \(p=2\) and \(p=1\) admit mixing
+maps by (iii) and odd and non-integer exponents are not treated, and the
+physical derivation of its conditions is open. The continuum form of
+(i), with normalization on the whole curve \(s^{2r}+t^{2r}=1\), and
+forcing for \(N\ge2r\) follow from classical results: the continuum form
+from Reznick's theorem on sums of even powers of binary forms {[}65,
+Thm. 5.1(i) and (8.29){]} with the Hilbert identity on the circle, the
+binary even-exponent case of the Banach--Lamperti disjointness theorem
+{[}66{]}. Forcing for \(N\ge2r\) follows because a binary form of degree
+\(2r\) vanishing in \(N+1\ge2r+1\) pairwise non-proportional directions
+vanishes identically, a finite-input form of Aaronson's even-exponent
+argument {[}67, §2{]}. In particular forcing for every \(N\ge4\) at
+\(p=4\) is classical. Forcing at \(4\le N<2r\) for \(r\ge3\), the row
+inequality and the coefficient positivity of \(L_r\), and the
+non-forcing pairs at \(N=2,3\) are not stated in the sources checked,
+which cover those works in part; their novelty is provisional.
 
 \textbf{Phase uniqueness from continuous-time data.} The relation
 \(T_{ij}(t) = |U_{ij}(t)|^2\) discards phase information at any single
@@ -1929,33 +2114,46 @@ of \(\hat{H}_{\text{eff}}\), because the uniform-bath partial trace is
 invariant under any unitary on the hidden factor; such
 factorization-preserving symmetries are not lifted, and the
 visible-internal ones among them --- those acting entirely within the
-visible sector and commuting with the trace-out --- are precisely the
-gauge symmetries of the emergent description. Gauge degeneracies
-correspond to physically equivalent states and do not affect the
-phase-locking argument, which operates on gauge-inequivalent transition
-data.) Because the spatial symmetries of an observer-centered partition
-are factorization-breaking, \(\hat{H}_{\text{eff}}\) satisfies G1
-(non-degenerate spectrum) not by typicality in an abstract ensemble but
-because the partition acts as a symmetry-breaking mechanism. Condition
-G2 (non-degenerate energy gaps) is not symmetry-protected --- gap
-coincidences are a codimension-one condition rather than a
-group-theoretic one --- so it is not delivered by the partition
-mechanism and rests on genericity directly. G2 holds for generic
-\(\hat{H}_{\text{eff}}\); it can fail only on a measure-zero set, and we
-are not aware of a structural feature of the substratum that forces such
-failure systematically. (In particular, single-cycle hidden dynamics
-does not: although the unitary cycle operator has equally-spaced phases
-on the unit circle, the Hermitian effective generator
-\(\hat{H}_{\text{eff}}\) has real eigenvalues that are not equally
-spaced, and retains non-degenerate gaps after the trace-out.) Condition
-(G4) has the standing of G2. The triangle identities are the only
-relations \(\omega_1 + \omega_2 = \omega_3\) among frequencies of three
-different pairs of levels that hold for every spectrum, so (G4) excludes
-only relations that are not forced, each a non-trivial linear equation
-on the levels; relations with four or more terms, including forced ones
-such as \(\omega_{kl} + \omega_{mn} = \omega_{kn} - \omega_{lm}\), are
-not restricted. (G4) therefore fails only on finitely many hyperplanes
-of the spectrum, is not delivered by the partition mechanism, and is not
+visible sector and commuting with the trace-out --- act as symmetries of
+\(\hat H_{\text{eff}}\). The partition does not lift the degeneracies
+they protect, and for those degeneracies (G1) remains a hypothesis of
+the phase-locking lemma.) Because the spatial symmetries of an
+observer-centered partition are factorization-breaking,
+\(\hat{H}_{\text{eff}}\) satisfies G1 (non-degenerate spectrum) with
+respect to the degeneracies those symmetries would protect, not by
+typicality in an abstract ensemble but because the partition acts as a
+symmetry-breaking mechanism. Condition G2 (non-degenerate energy gaps)
+is not symmetry-protected --- gap coincidences are a codimension-one
+condition rather than a group-theoretic one --- so it is not delivered
+by the partition mechanism and rests on genericity directly. G2 holds
+for generic \(\hat{H}_{\text{eff}}\), but whether it holds for the
+generator of a given substratum depends on the branch chosen for the
+continuous interpolation of \(U_\varphi\), which is additional structure
+(§3.2). A generator from a real logarithm forces failure: \(U_\varphi\)
+is a real permutation matrix, and such a generator \(\hat{H} = iA\) with
+\(A\) real antisymmetric, which exists exactly when \(\varphi\) is an
+even permutation and is the principal branch when \(\varphi\) has no
+cycle of even length, has a spectrum symmetric about zero; the symmetry
+passes to the dilated generator and to \(\hat{H}_{\text{eff}}\) under
+any real hidden prior, so G2 fails whenever \(\hat{H}_{\text{eff}}\) has
+three or more levels. Single-cycle hidden dynamics gives an instance: a
+cycle of length 9, read as three visible and three hidden values with
+the uniform hidden prior and the principal (here real) branch, gives
+\(\hat{H}_{\text{eff}}\) the equally spaced spectrum
+\(\{-\lambda, 0, \lambda\}\) with \(\lambda > 0\). A non-real branch can
+avoid this symmetry; no branch is derived here, so the lemma is a
+conditional result, applying to a substratum under an interpolation for
+which its conditions hold. Condition (G4) has the standing of G2; a
+generator from a real logarithm violates it when
+\(\hat{H}_{\text{eff}}\) has four or more levels. The triangle
+identities are the only relations \(\omega_1 + \omega_2 = \omega_3\)
+among frequencies of three different pairs of levels that hold for every
+spectrum, so (G4) excludes only relations that are not forced, each a
+non-trivial linear equation on the levels; relations with four or more
+terms, including forced ones such as
+\(\omega_{kl} + \omega_{mn} = \omega_{kn} - \omega_{lm}\), are not
+restricted. (G4) therefore fails only on finitely many hyperplanes of
+the spectrum, is not delivered by the partition mechanism, and is not
 derived from the substratum: it is a posited genericity hypothesis, and
 the lemma is conditional on it. It enters only the identification of
 level pairs.
@@ -1975,8 +2173,8 @@ Stinespring's 1955 theorem); either alone suffices.
 \textbf{Setup.} The finite configuration spaces
 \(\mathcal{C}_V = \{x_1, \ldots, x_n\}\) and
 \(\mathcal{C}_H = \{h_1, \ldots, h_m\}\) (Lemma 1 for \(\mathcal{C}_V\);
-\(\mathcal{C}_H\) under the total-finiteness posit, §1.2, §4.5) embed
-into Hilbert spaces \(\mathcal{H}_V = \mathbb{C}^n\) and
+\(\mathcal{C}_H\) on a finite representative, §1.2) embed into Hilbert
+spaces \(\mathcal{H}_V = \mathbb{C}^n\) and
 \(\mathcal{H}_H = \mathbb{C}^m\) via \(|i\rangle \leftrightarrow x_i\)
 and \(|k\rangle \leftrightarrow h_k\). This introduces no quantum
 postulates: it is the canonical identification of probability
@@ -2606,13 +2804,14 @@ corresponding hypothesis for an \textbf{exact operational completion}.
 The classical-dimension obstruction below forces any literal
 continuum-QM endpoint beyond one fixed finite carrier into a compatible
 closure/limit, and stagewise finiteness does not prove that this
-completion retains finite predictive rank. The purification,
-continuous-transitivity, and tomographic-locality axioms of the cited
-reconstructions are hypotheses of their continuum endpoint, which the
-classical-dimension obstruction places beyond any fixed finite carrier;
-they are not what the finite characterization uses. On a fixed finite
-carrier and its composites the intervention side is settled as a
-characterization rather than a derivation (§3.4; kernel:
+completion retains finite predictive rank. The purification (Chiribella
+et al.), continuous reversibility (Hardy), transitivity (Masanes and
+Müller) and tomographic-locality axioms of the cited reconstructions are
+hypotheses of their continuum endpoint, which the classical-dimension
+obstruction places beyond any fixed finite carrier; they are not what
+the finite characterization uses. On a fixed finite carrier and its
+composites the intervention side is settled as a characterization rather
+than a derivation (§3.4; kernel:
 \texttt{exactAll\_iff\_physical\_general}, with necessity
 \texttt{physical\_of\_exactAll} and sufficiency
 \texttt{exactAll\_of\_physical\_general}; \texttt{main\_result}; no
@@ -2685,14 +2884,15 @@ dispersion relation. For a class of states \(K\subseteq S\), write
 from \(s\) only in the \(j\)th component have
 \((\varphi(s))_i\neq(\varphi(s'))_i\) (symmetrized as above); then
 \(G_\varphi=G_\varphi^S\), and \(G_\varphi^{\rm ref}\) denotes this
-graph for the reference vacuum/uniform state class. For a linear update
-(ledger item (vii), §4.5) the difference
+graph for the reference vacuum/uniform state class. Under A5, linearity
+of the update map (a named conditional assumption, stated as a
+hypothesis by the results that use it), the difference
 \((\varphi(s'))_i-(\varphi(s))_i\) depends only on \(s'-s\), so
 \(G_\varphi^K=G_\varphi\) for every non-empty \(K\); a graph that
-differs between state classes requires an update outside (vii). On a
-site set \(V\) of any cardinality the same induction holds when each
-output component is given as a function of the components in a finite
-reading set \(N_i\subseteq V\): with \(N^0(R)=R\) and
+differs between state classes requires a non-linear update. On a site
+set \(V\) of any cardinality the same induction holds when each output
+component is given as a function of the components in a finite reading
+set \(N_i\subseteq V\): with \(N^0(R)=R\) and
 \(N^{k+1}(R)=\bigcup_{x\in N^k(R)}N_x\), finite when \(R\) is, two
 states that agree on \(N^k(R)\) have \(k\)-step images that agree on
 \(R\) (induction on \(k\): \(N^{k+1}(R)=N^k(N^1(R))\), so agreement
@@ -2701,6 +2901,50 @@ there gives agreement of the \(k\)-step images on \(N^1(R)\), and the
 \(N^1(R)\)); and if every \(j\in N_i\) other than \(i\) is adjacent to
 \(i\) in a graph \(\Gamma\), every site of \(N^k(R)\) lies within
 \(\Gamma\)-distance \(k\) of \(R\), by the same induction.
+
+\emph{Remark (selection of the identification).} The product form above
+is an identification: a bijection \(\beta: S\to\prod_{i\in V}S_i\) of a
+given shape (the family \((S_i)_{i\in V}\), \(|V|\ge2\)), in whose
+coordinates the dynamics is \(\beta\varphi\beta^{-1}\) and from which
+\(G_\varphi\) is read. Let \(G_{\rm rel}\) be the group of bijections of
+\(\prod_{i\in V}S_i\) that apply a bijection within each factor and
+permute factors of equal size, and call \(\beta\) and \(\gamma\)
+equivalent when \(\gamma=g\beta\) with \(g\in G_{\rm rel}\); every
+\(g\in G_{\rm rel}\) makes each output component a function of exactly
+one input component. Let \(\varphi\) be a bijection, as the update of
+item (xiii) of §4.5 is, and let \(\mu\) be a law on \(S\) with
+\(\varphi_*\mu=\mu\), and let \(\mathcal C\) be a criterion on
+identifications whose value at \(\beta\) depends only on the shape, on
+\(\beta\varphi\beta^{-1}\) and on \(\beta_*\mu\). Then
+\(\mathcal C(\beta\varphi)=\mathcal C(\beta)\), since
+\((\beta\varphi)\varphi(\beta\varphi)^{-1}=\beta\varphi\beta^{-1}\) and
+\((\beta\varphi)_*\mu=\beta_*\varphi_*\mu=\beta_*\mu\). Since
+\(\beta\varphi=(\beta\varphi\beta^{-1})\beta\), \(\beta\varphi\) is
+equivalent to \(\beta\) exactly when
+\(\beta\varphi\beta^{-1}\in G_{\rm rel}\), which fails whenever
+\(\varphi\) couples two sites in \(\beta\), that is, whenever some
+component of \(\beta\varphi\beta^{-1}\) depends on two distinct
+components. Any selection made from the values of \(\mathcal C\) (its
+minimizers, or the identifications meeting a threshold) therefore
+contains, with each identification in which \(\varphi\) couples two
+sites, an inequivalent one, and no such criterion singles out, up to
+this equivalence, an identification in which \(\varphi\) couples sites.
+The statement is confined to this class of criteria and this
+equivalence: equivalence up to \(G_{\rm rel}\) and powers of
+\(\varphi\), laws that \(\varphi\) does not leave invariant, a partition
+given by an observer, a class of identifications not closed under
+composition with \(\varphi\), and other selection data lie outside it,
+and whether any of them selects the identification is open. For a map
+that is not injective the conclusion can fail: on two binary sites,
+\(\varphi(x, y) = (\min(x, y), x)\) with the uniform law on its periodic
+points \((0, 0)\) and \((1, 1)\) has only the identity as a
+law-preserving permutation commuting with \(\varphi\), so the criterion
+of equal data to \(\beta\) singles out, up to this equivalence, the
+identity identification, in which \(\varphi\) couples the two sites
+(Lean, research record
+\texttt{verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207/}:
+\texttt{mx\_countermodel}, \texttt{mx\_noSelect\_of\_not\_subset},
+\texttt{mx\_subset\_of\_noSelect}).
 
 The causal-cone statement is pointwise in the pre-setting microstate. It
 must be distinguished from \textbf{operational setting screening}. In a
@@ -2853,11 +3097,10 @@ its mod-\(q\) area-law proof is explicitly for uniform initial
 conditions. A measurement-independent Bell completion may therefore use
 preparation-indexed nonlocal edges while leaving the reference
 uniform/vacuum graph local; such edges are dependences present at some
-states and absent at others, so the update of this branch lies outside
-ledger item (vii) (§4.5). What remains to be proved for this branch is
-the part of H-Bell that this analysis bears on: that the prepared graph
-family supplies the required response dependence while preserving
-operational no-signaling.
+states and absent at others, so the update of this branch is not linear.
+What remains to be proved for this branch is the part of H-Bell that
+this analysis bears on: that the prepared graph family supplies the
+required response dependence while preserving operational no-signaling.
 
 \textbf{(b) Ontic measurement dependence --- recorded, not adopted.} If
 instead the pre-setting ensemble is allowed to depend on the settings,
@@ -2931,7 +3174,17 @@ step (C1). The rooted family fails P-divisibility by the return.}
 a non-permutation \(T\) has a nondegenerate row and hence
 hidden-to-visible influence. Section 2.3's finite-recurrence argument
 rules out a stochastic divisor from the first step to the return.
-\(\square\)
+\(\square\) For a map of \(\mathcal{C}_V \times \mathcal{C}_H\) that is
+not a bijection, a non-permutation \(\Gamma_1\) witnesses first-step
+influence when the hidden prior has full support and \(\Gamma_n = I\)
+for some \(n \geq 1\), or when \(\Gamma_1\) is doubly stochastic; a
+return without a full-support prior does not suffice, nor does a
+full-support prior without a return or one-step double stochasticity
+(Lean, research record
+\texttt{verification/programmes/oi-qm/reversibility/rev-iv-1741-20261207/}:
+\texttt{kw\_influence\_of\_full\_support\_w4},
+\texttt{kw\_influence\_of\_ds}, \texttt{kw\_swap\_countermodel},
+\texttt{kw\_collapse\_countermodel}).
 
 \emph{Remark (witness, not equivalence).} The converse fails: the
 delayed-revival family \(X_1 = X_0\), \(X_2\) uniform and independent,
@@ -2959,7 +3212,7 @@ of the physical realization (the bidirectional horizon coupling of
 
 \textbf{Physical motivation (ETH dephasing).} Assume the hidden-sector
 Hamiltonian \(H_H\) satisfies the eigenstate thermalization hypothesis
-(ETH) {[}17, 18{]}. Then in the fast-bath regime
+(ETH) {[}68, 69, 70{]}. Then in the fast-bath regime
 (\(\tau_B \ll \tau_S\)), the hidden sector dephases to its diagonal
 ensemble between coupling events, so the marginal dynamics on
 \(\mathcal{C}_V\) approaches the homogeneous Markov benchmark \(T^k\) on
@@ -3314,8 +3567,8 @@ violations; all three controls green).}
 hypothesis is a well-supported conjecture, not a theorem, for generic
 chaotic many-body Hamiltonians. It is proved for specific models (random
 matrix ensembles, certain integrable-chaotic transitions) and supported
-by extensive numerical evidence across many systems {[}17, 18{]}. For
-the OI framework's hidden sector --- the cosmological-horizon
+by extensive numerical evidence across many systems {[}68, 69, 70{]}.
+For the OI framework's hidden sector --- the cosmological-horizon
 complement, a generic chaotic many-body system --- ETH is the standard
 assumption. The timescale (slow-bath) form of the C2 necessity direction
 is conditional on the quantitative mixing hypothesis (the theorem
@@ -4093,12 +4346,12 @@ map, two protocols including an adaptive one, all steps injective, laws
 exact). Quantum mechanics enters as the instrument data and as the state
 held in the hidden register, so this shows that finite-accuracy quantum
 statistics are compatible with one fixed reversible law; the
-construction uses no property of the substratum beyond finiteness and
-reversibility.} \emph{Resource accounting: the capacity clause counts
-branch register, stack, and seeds --- the controlled model, intervention
-labels arriving as visible inputs. Here the read-only program register
-is additional state: an arbitrary adaptive policy over \(\mathcal{F}\)
-through \(K\) costs up to
+construction uses no property of the constructed finite realization
+beyond its finiteness and reversibility.} \emph{Resource accounting: the
+capacity clause counts branch register, stack, and seeds --- the
+controlled model, intervention labels arriving as visible inputs. Here
+the read-only program register is additional state: an arbitrary
+adaptive policy over \(\mathcal{F}\) through \(K\) costs up to
 \(\Theta(|\mathcal{O}_{\max}|^{K} \log_2|\mathcal{F}|)\) bits of table
 --- exponential in \(K\), charged separately and deliberately outside
 the linear-in-\(K\) estimate. One dynamics; the program is paid for as
@@ -4184,22 +4437,22 @@ accessibility following on any well-formed theory (kernel:
 \texttt{inverseAccessibility\_of\_lieRank} in
 \texttt{OIBridge/MicroscopicReversibility.lean}). A substratum-source
 form completes that refinement: the concrete OI substratum, in its
-finite model (ledger item (ii)), supplies the structural architecture
---- closure under composition and coarse-graining, stability under an
-uncoupled spectator, relabelling invariance, reversibility, the
-exchanges of distinguishable states, and, as a stated intervention
-principle rather than a consequence of its finite states and bijective
-dynamics, the phases --- but, under finite bijective read-write
-dynamics, as represented by the specified monomial implementation class,
-elementary drivability fails, and the generated theory on the two-state
-carrier lacks composite unitary control. A structurally closed extension
-of this class that supplies elementary drivability, including
-continuously tunable state mixing, generates exact finite endomorphic
-operational quantum mechanics on every nonempty finite carrier.
-Conversely, that quantum theory is generated by a structurally closed
-extension supplying elementary drivability. In the memory-swap example,
-a nontrivial exchange of the selected states has a monomial operator
-(kernel: \texttt{substratum\_plus\_control\_qm}, with the converse
+finite model, supplies the structural architecture --- closure under
+composition and coarse-graining, stability under an uncoupled spectator,
+relabelling invariance, reversibility, the exchanges of distinguishable
+states, and, as a stated intervention principle rather than a
+consequence of its finite states and bijective dynamics, the phases ---
+but, under finite bijective read-write dynamics, as represented by the
+specified monomial implementation class, elementary drivability fails,
+and the generated theory on the two-state carrier lacks composite
+unitary control. A structurally closed extension of this class that
+supplies elementary drivability, including continuously tunable state
+mixing, generates exact finite endomorphic operational quantum mechanics
+on every nonempty finite carrier. Conversely, that quantum theory is
+generated by a structurally closed extension supplying elementary
+drivability. In the memory-swap example, a nontrivial exchange of the
+selected states has a monomial operator (kernel:
+\texttt{substratum\_plus\_control\_qm}, with the converse
 \texttt{qm\_generated\_by\_substratum\_extension}, and
 \texttt{readWriteOperator\_supplied} and, on the two-state carrier,
 \texttt{substratumGen\_not\_control}, in
@@ -4724,8 +4977,8 @@ supplies the necessity direction --- observed conditional memory bounds
 the mixing residual below with no mixing hypothesis (persistence form),
 and, conditional on the conditional-mixing-curve hypothesis with finite
 \(\tau_B(\varepsilon_0)\), bounds the bath's mixing time (timescale
-form) (Remark, §3.4; ETH {[}17, 18{]} the motivation; no smallness of
-\(\varepsilon\) at the coupling time is assumed); (C3) from the
+form) (Remark, §3.4; ETH {[}68, 69, 70{]} the motivation; no smallness
+of \(\varepsilon\) at the coupling time is assumed); (C3) from the
 data-processing bound in per-process form (\(m \geq 2^{I^*}\)). Both
 directions are proved here in prose and neither is formalized in the
 kernel; since (C4) coincides with (ii) in every faithful realization
@@ -4808,12 +5061,18 @@ and all \(t\) (kernel: \texttt{pper\_of\_finiteRootedRealizable} in
 from finiteness and bijectivity; \texttt{pper\_has\_responseRealization}
 in \texttt{OIBridge/RootedClassificationAllTime.lean} for the converse,
 by a response-table construction; the two directions assembled in
-\texttt{finiteRootedRealizable\_iff\_pper}). The open questions are (a)
-exact all-time gluing for recurrent families of multi-time laws ---
-which compatibility conditions on the per-horizon realizations suffice
---- and (b) the physically operative form under A1: quantitative
-approximation of the target on windows \(t \ll t_R\) by one fixed
-substratum before its recurrence.
+\texttt{finiteRootedRealizable\_iff\_pper}). For a finite map that is
+not a bijection, the forward direction holds when the map returns to the
+identity on the support of the preparation, and a return of the rooted
+maps alone does not give it (Lean, research record
+\texttt{verification/programmes/oi-qm/reversibility/rev-fr-1741-20261206/}:
+\texttt{forwardReturnRealizable\_iff\_pper},
+\texttt{c4\_return\_not\_periodic}). The open questions are (a) exact
+all-time gluing for recurrent families of multi-time laws --- which
+compatibility conditions on the per-horizon realizations suffice --- and
+(b) the form for a finite substratum: quantitative approximation of the
+target on windows \(t \ll t_R\) by one fixed substratum before its
+recurrence.
 
 \emph{Remark (scope: integer ticks and continuous time).} A finite fixed
 generator gives an almost-periodic ancillary marginal on the full
@@ -5304,17 +5563,15 @@ actual occurrence, not the set of possible states distinguishable at the
 locus, whose finiteness requires a uniform capacity bound; invoking
 holographic bounds at the foundational layer to supply that bound would
 be circular, those being downstream physical results. Finiteness of the
-hidden sector is, in the forward construction, item (ii) of the posit
-ledger (§4.5), an open hypothesis, not adopted, and one sufficient
-condition among those stated at each use, with the deep-sector scope
-stated there; it is not derived from Lemma 1, whose argument concerns
-what is distinguishable at the locus per moment, and a boundary-entropy
-bound on the boundary layer \(\mathcal{C}_B\) would rest on the
-holographic input that this layer excludes. In the reconstruction
-direction it is \emph{constructed} rather than assumed (§3.2's dilation
-supplies a finite hidden space). Holographic entropy bounds {[}2{]} are
-compatible with the finiteness hypothesized here and are not premises of
-it.
+hidden sector is not assumed in the forward construction: results that
+use a finite hidden sector are statements about finite representatives,
+each naming the hypotheses it consumes; it is not derived from Lemma 1,
+whose argument concerns what is distinguishable at the locus per moment,
+and a boundary-entropy bound on the boundary layer \(\mathcal{C}_B\)
+would rest on the holographic input that this layer excludes. In the
+reconstruction direction it is \emph{constructed} rather than assumed
+(§3.2's dilation supplies a finite hidden space). Holographic entropy
+bounds {[}2{]} are not premises of finite representatives.
 
 \hypertarget{relation-to-prior-work}{%
 \subsubsection{4.4 Relation to Prior
@@ -5396,10 +5653,10 @@ clean dS thermodynamic interpretation. \textbf{Harlow, Usatyuk, and Zhao
 {[}38{]}} argue that the closed-universe Hilbert-space dimension is
 determined by the observer's degrees of freedom rather than being a free
 parameter; the \textbf{AAIL construction {[}39{]}} provides a
-complementary calculation in which the relevant dimension scales as
-\(d_{Ob} \cdot e^{2S_0}\), refining HUZ's heuristic bound. \textbf{DEHK
-partition-relativity {[}40{]}} establishes that the algebra of
-observables is partition-dependent and that physical predictions are
+complementary calculation in two-dimensional Jackiw-Teitelboim gravity
+in which the relevant dimension scales as \(d_{Ob} \cdot e^{2S_0}\).
+\textbf{DEHK partition-relativity {[}40{]}} establishes that the algebra
+of observables is partition-dependent and that physical predictions are
 encoded in equivalence classes under partition refinement, paralleling
 the present framework's commitment to partition-defined observation.
 \textbf{Slagle and Preskill {[}41{]}} constructed an explicit
@@ -5470,51 +5727,51 @@ bound on conditional memory (§2.3).
 
 \textbf{Falsifiability.} The framework's structural claim is that
 \emph{the hidden sector is a classical substratum} --- a deterministic
-bijection on a set, finite under the total-finiteness posit (§1.2
-Remark, §4.5 ledger item (ii)), an open hypothesis, not adopted, and one
-sufficient condition among those stated at each use. Bäcker, Beyer, and
-Strunz {[}28{]} classify the memory of a two-step open-system process as
-classical when the second step can be written as a quantum instrument
-realizing the first step, followed by channels conditioned on the
-instrument's classical outcome. The classification is a property of the
-process maps on all density matrices; applying it to the substratum
-therefore requires the coherent-preparation and instrument bridge of
-§3.4, which is open. The substratum alone does not fix the
-classification. Restricted to inputs diagonal in a fixed basis, every
-two-step process admits a classical-memory decomposition. On coherent
-inputs the permutation unitary of §3.4 carries visible coherence into
-the hidden register, and the classification depends on the realization
-rather than on the visible law: the law \(X_1 = 0\), \(X_2 = X_0\) has a
-ledger realization (§3.4) with classical memory and a swap realization,
-\(\varphi(x,h) = (h,x)\) with an initialized hidden slot (§1.2), whose
-two-step maps are \(\rho \mapsto |0\rangle\langle 0|\) and
-\(\rho \mapsto \rho\). Every Kraus operator of the first map has
-one-dimensional range, so every processing conditioned on its outcome is
-entanglement-breaking, and the identity map is not; this swap
-realization admits no classical-memory decomposition. With supplied
-conditional probabilities, the finite response table of §3.4 reproduces
-the statistics of a specified finite quantum-memory experiment. The
-uniform-continuum theorem extends coverage to finite accuracy at fixed
-initial state with supplied data for the instrument net. A
-memory-witness experiment {[}28, 29, 30{]} is interpretable as a test of
-the ontology only given two inputs not supplied here: the
-coherent-preparation and instrument bridge, and an outcome-independent
-rule identifying the fundamental open-system processes --- those arising
-from embedded observation --- as distinct from engineered quantum
-environments. It is a falsifier only given a third: a constraint,
-derived from the completed model, on what eligible processes must show
---- every eligible realization classical-memory in the sense of
-{[}28{]}, or another explicit witness bound. The swap realization shows
-that the bridge alone does not supply such a constraint, and none is
-established here; no memory-witness outcome therefore falsifies the
-ontology at present. Were such a constraint established, the test would
-be sharpest in the \emph{C2-marginal regime} (\(\tau_S \sim \tau_B\)
-rather than \(\tau_S \ll \tau_B\)), where non-Markovianity is
-\(\mathcal{O}(1)\) rather than suppressed; candidate systems are
-strongly-driven superconducting qubits with two-level-system baths,
-biological electron transport with vibrational coupling, and spin-boson
-dynamics at strong coupling, with the classical-vs-quantum memory
-distinction surveyed in {[}30{]}.
+map, reversible or irreversible, on a set whose cardinality is left
+open; results that need a finite set are stated for a finite
+representative, and results that need a bijection take bijectivity as a
+hypothesis (§1.2 Remark). Bäcker, Beyer, and Strunz {[}28{]} classify
+the memory of a two-step open-system process as classical when the
+second step can be written as a quantum instrument realizing the first
+step, followed by channels conditioned on the instrument's classical
+outcome. The classification is a property of the process maps on all
+density matrices; applying it to the substratum therefore requires the
+coherent-preparation and instrument bridge of §3.4, which is open. The
+substratum alone does not fix the classification. Restricted to inputs
+diagonal in a fixed basis, every two-step process admits a
+classical-memory decomposition. On coherent inputs the permutation
+unitary of §3.4 carries visible coherence into the hidden register, and
+the classification depends on the realization rather than on the visible
+law: the law \(X_1 = 0\), \(X_2 = X_0\) has a ledger realization (§3.4)
+with classical memory and a swap realization, \(\varphi(x,h) = (h,x)\)
+with an initialized hidden slot (§1.2), whose two-step maps are
+\(\rho \mapsto |0\rangle\langle 0|\) and \(\rho \mapsto \rho\). Every
+Kraus operator of the first map has one-dimensional range, so every
+processing conditioned on its outcome is entanglement-breaking, and the
+identity map is not; this swap realization admits no classical-memory
+decomposition. With supplied conditional probabilities, the finite
+response table of §3.4 reproduces the statistics of a specified finite
+quantum-memory experiment. The uniform-continuum theorem extends
+coverage to finite accuracy at fixed initial state with supplied data
+for the instrument net. A memory-witness experiment {[}28, 29, 30{]} is
+interpretable as a test of the ontology only given two inputs not
+supplied here: the coherent-preparation and instrument bridge, and an
+outcome-independent rule identifying the fundamental open-system
+processes --- those arising from embedded observation --- as distinct
+from engineered quantum environments. It is a falsifier only given a
+third: a constraint, derived from the completed model, on what eligible
+processes must show --- every eligible realization classical-memory in
+the sense of {[}28{]}, or another explicit witness bound. The swap
+realization shows that the bridge alone does not supply such a
+constraint, and none is established here; no memory-witness outcome
+therefore falsifies the ontology at present. Were such a constraint
+established, the test would be sharpest in the \emph{C2-marginal regime}
+(\(\tau_S \sim \tau_B\) rather than \(\tau_S \ll \tau_B\)), where
+non-Markovianity is \(\mathcal{O}(1)\) rather than suppressed; candidate
+systems are strongly-driven superconducting qubits with two-level-system
+baths, biological electron transport with vibrational coupling, and
+spin-boson dynamics at strong coupling, with the classical-vs-quantum
+memory distinction surveyed in {[}30{]}.
 
 \emph{Theorem-level falsifiability.} The characterization theorem is
 mathematical --- the fixed-basis representation and the hidden-memory
@@ -5535,69 +5792,23 @@ two, and they are collected here so they are countable in one place. The
 list is complete in one specified sense: it is the audited inventory of
 the explicit premises that the derivations of this paper consume,
 including those it takes from the companion substratum construction, as
-these texts stand in the same revision of the repository. It does not
-enumerate every physical assumption one might make; the named hypotheses
-of the matter, gauge and gravity sectors are carried where they enter;
-and the empirical motivation recorded for an item does not make that
-item logically necessary. The framework's substantive posits, beyond
-Axiom 1 (tokened differentiation, indubitable), are: (i) Axiom 2 ---
-recurrence --- owned as a posit with a non-derivability countermodel;
-(ii) total finiteness of the bijective representative of the status
-Remark of §1.2 (an open hypothesis, not adopted), carried as one
-sufficient condition and not as a premise of the framework: each result
-that uses it names the hypotheses it consumes, and a weaker sufficient
-condition, where its sufficiency is proved, is stated with the result
---- the near-return condition (NR) for the P-indivisibility conclusion
-of §2.3 and for the P-indivisibility input of the CP-indivisibility
-theorem of §3.2 on a measurable hidden carrier, the invariant-product
-condition (IP) for the doubly stochastic marginal of §3.2 and the
-invariant-law condition (IL) for the decay estimate of §4.6, each
-assumed as a hypothesis of that result and not adopted, and
-reversibility (REV), item (iii), an alternative sufficient condition for
-bijectivity --- while the counting-measure selection of Lemma 3, the
-exact return and its index \(L\), the orbit capacity and the
-canonical-typicality step of §4.6 are statements about finite
-representatives --- Lemma 1 delivers finiteness of the observer's
-distinguishable states from the finite-capacity clause of the
-Definition, and the extension to the whole representative is A1 of the
-companion substratum construction --- there scoped as the gauge choice
-of the minimal finite representative, the cardinality of a deep sector
-being unobservable at the fixed visible/hidden interface when that
-sector is a factor of any cardinality prepared independently in a
-normalized state or law and evolved by its own dynamics (a unitary or
-isometry, or a measurable map), with product dynamics, which leaves
-every reduced visible channel, and hence every transition probability,
-unchanged (deep-sector enlargement, developed there) --- consumed here
-by the recurrence step of §2.3 and by §4.6, whose conclusions hold on
-the finite representative; their transfer, where expressible through the
-transition probabilities, to every representative reached from it by
-relabelling the hidden states, by such a decoupled enlargement or, under
-the alphabet-size hypothesis that systems with the same coupling
-structure and dynamics class differing only in alphabet size have the
-same emergent transition probabilities, by a change of alphabet that
-keeps the coupling structure and dynamics class is stated and proved in
-the companion substratum construction, while the recurrence-scale
-conclusion of §2.3 is a statement about finite representatives, the
-remaining uses of the posit being listed in the status Remark of §1.2;
-(iii) the record-preservation and eventual-image arguments that ground
-injectivity (Lemma 3) close the hidden-sector margin on a finite
-representative (item (ii)) using one \emph{empirical} input --- the
-observed statistics, in the uniform-prior doubly stochastic scope ---
-and one structural principle, the restriction of a finite map to its
-eventual image, which covers registered histories whose states lie in
-that image, so bijectivity is part-empirical rather than a pure lemma (a
-reader who declines the recovery may instead adopt reversibility (REV),
-\(\varphi\) a bimeasurable bijection of a measurable carrier, as the
-standard information-conservation postulate of unitary quantum mechanics
-and classical Hamiltonian flow {[}42, 43{]}, at no cost to the
-downstream results --- see the remark following Lemma 3); (iv) the
-measure selection for constructed realizations (§1.2 Remark) is a
-maximal-entropy principle (``the maximal-entropy invariant measure
-compatible with the observer's records'') on a finite representative ---
-a standard but substantive epistemic postulate, not derived; (v) the
-hidden-sector mixing hypothesis (ETH-motivated) conditioning the
-slow-bath form of the C2-necessity direction, for a system class
-(emergent descriptions of linear-mod-\(q\) automata) on which the
+these texts stand in the same revision of the repository; the results
+that use a finite representative (the recurrence step of §2.3, the
+counting measure of Lemma 3 and §4.6 among them) carry that finite scope
+where they are stated (§1.2 Remark) rather than as a listed premise. It
+does not enumerate every physical assumption one might make; the named
+hypotheses of the matter, gauge and gravity sectors are carried where
+they enter; and the empirical motivation recorded for an item does not
+make that item logically necessary. The framework's substantive posits,
+beyond Axiom 1 (tokened differentiation, indubitable), are: (i) Axiom 2
+--- recurrence --- owned as a posit with a non-derivability
+countermodel; (iv) the measure selection for constructed realizations
+(§1.2 Remark) is a maximal-entropy principle (``the maximal-entropy
+invariant measure compatible with the observer's records'') on a finite
+representative --- a standard but substantive epistemic postulate, not
+derived; (v) the hidden-sector mixing hypothesis (ETH-motivated)
+conditioning the slow-bath form of the C2-necessity direction, for a
+system class (emergent descriptions of mod-\(q\) automata) on which the
 standard ETH evidence base is silent, and whose exact linear rule
 conserves a quadratic invariant for every symmetric
 translation-invariant coupling and, at prime \(q\) not dividing the
@@ -5605,27 +5816,28 @@ lattice size, for \(d\ge2\) splits its largest energy shell into
 exponentially many cycles {[}SM §4.2{]}, so that numerical motivation
 comes from the rounded candidate of {[}SM §4.2{]}, which behaves
 chaotically at the sizes measured, while whether the realized hidden
-sector satisfies the mixing hypothesis remains open --- this is the same
-open dynamical question as the typicality selection in (iv), one
-conditional wearing two hats; (vi) spatial isotropy, entering as
-empirical input E4 of the reconstruction; (vii) linearity of the
-substratum update (A5), a further restriction beyond the affine
-condition. The affine step uses base-point-independent first
-differences, which telescope to a constant plus an additive map; and,
-for the spatial results --- the causal cone and Bell ceiling of §3.3,
-the observer selection of §4.6 and the companion reconstruction --- the
+sector satisfies the mixing hypothesis remains open; (vi) spatial
+isotropy, entering as empirical input E4 of the reconstruction; and, for
+the spatial results --- the causal cone and Bell ceiling of §3.3, the
+observer selection of §4.6 and the companion reconstruction --- the
 spatial constitution, which the characterization theorem of §3.4 does
 not use: (viii) site factorization --- the configuration space is
 identified with a product of local configuration spaces over a set of
 sites; given that identification the dynamics determines its coupling
-graph, the dynamics alone has not been shown to select the
-identification, and the coupling graph, its causal cone and the regions
-of §3.3 and §4.6 are read relative to it; (ix) bounded coupling degree
-(A3), as one degree bound across the family of finite representatives
---- at a single finite lattice the bound holds automatically, so the
-item has content only in family form, where it gives the cone of §3.3
-bounded growth and is used by §4.6; (x) the nearest-neighbour range ---
-on the reference vacuum/uniform state class the coupling graph
+graph, and the coupling graph, its causal cone and the regions of §3.3
+and §4.6 are read relative to it, while, for a bijective update, as the
+update of (xiii) is, no criterion depending only on the identification's
+shape, the coordinate form of the dynamics and the pushforward of a
+\(\varphi\)-invariant law singles out, up to relabelling within factors
+and permutation of factors, an identification in which the dynamics
+couples two sites (§3.3, Remark (selection of the identification)), and
+selection by other data, within a restricted class of identifications or
+up to a coarser equivalence, is open; (ix) bounded coupling degree (A3),
+as one degree bound across the family of finite representatives --- at a
+single finite lattice the bound holds automatically, so the item has
+content only in family form, where it gives the cone of §3.3 bounded
+growth and is used by §4.6; (x) the nearest-neighbour range --- on the
+reference vacuum/uniform state class the coupling graph
 \(G_\varphi^{\rm ref}\) of §3.3 is the simple-cubic graph --- on which
 the form of the wave rule, its dispersion and the six-link carrier of
 the companion construction rest, and which the cone of §3.3 does not
@@ -5634,48 +5846,72 @@ commutes with lattice translations up to gauge, and the update at a site
 contains no explicit copy of that site's present value; (xii) background
 independence (A6), covariance of the dynamics under site-dependent
 internal-index transformations with the link coupling transformed
-alongside, which in the form formalized imposes no restriction on the
-rule and fixes the interface through which the gauge symmetry is read
-locally; and, for the continuous path of \(*\)-automorphisms from the
-identity to the update in §3.2 and §3.4, (xiii) the second-order form of
-the update, a posit of the selected lattice model, not derived and not
-an axiom of OI: each site of (viii) carries a previous and a current
-value in a finite abelian group, and one step is
-\(x(t+1) = F(x(t)) - x(t-1)\), in phase-space form
+alongside, which, in the form formalized (additive link couplings),
+imposes no restriction on such a rule and fixes the interface through
+which the gauge symmetry is read locally; and, for the continuous path
+of \(*\)-automorphisms from the identity to the update in §3.2 and §3.4,
+(xiii) the second-order form of the update, a posit of the selected
+lattice model, not derived and not an axiom of OI: each site of (viii)
+carries a previous and a current value in a finite abelian group, and
+one step is \(x(t+1) = F(x(t)) - x(t-1)\), in phase-space form
 \((x(t-1), x(t)) \mapsto (x(t), F(x(t)) - x(t-1))\), with each \(F_i\)
 reading the current values at finitely many sites and each site read by
 finitely many \(F_i\) (kernel: \texttt{ruleDynamics} in
 \texttt{OIBridge/SecondOrderDrive.lean}), the update displayed in §3.2
 being its instance with \(q = 2\) and \(F\) the nearest-neighbour sum;
-and, for the Bell analysis of §3.3, (xiv) measurement independence,
-\(p(\Omega\mid a,b)=p(\Omega)\) --- the response-relevant pre-setting
-variable \(\Omega\) is uncorrelated with the setting generators' outputs
---- a posit about the initial condition, not derived. Fourteen items, of
-unequal weight, and not fourteen independent physical assumptions:
-(viii) is foundational and (ix)--(xi) and (xiii) are stated relative to
-it; (x) implies the bound of (ix) for \(G_\varphi^{\rm ref}\), and with
-(vii) for \(G_\varphi\); the second clause of (xi) depends on the
+every update of this form is a bijection, with inverse
+\((x(t), x(t+1)) \mapsto (F(x(t)) - x(t+1), x(t))\) (kernel:
+\texttt{ruleDynamics}, whose map is a permutation), so the selected
+lattice model is reversible by construction; and, for the Bell analysis
+of §3.3, (xiv) measurement independence, \(p(\Omega\mid a,b)=p(\Omega)\)
+--- the response-relevant pre-setting variable \(\Omega\) is
+uncorrelated with the setting generators' outputs --- a posit about the
+initial condition, not derived; and, as foundational inputs beside the
+two axioms, (xv) the finite-capacity clause of the Definition (§1.2),
+the observer having finitely many distinguishable internal states ---
+stipulated, not derived from Axioms 1--2 (§4.3); its physical motivation
+is the finite resolution of physical observers, which bounds each
+occurrence but does not by itself give the uniform bound used; it is the
+input from which Lemma 1 gives a finite visible configuration space, and
+through Lemma 1 it is consumed throughout §2--§3 --- and (xvi)
+composition, the update over \(t\) ticks followed by \(s\) ticks being
+the update over \(t+s\), so that the evolution is the iterate
+\(\varphi^t\) of one map (§1.2) --- not implied by Axiom 2, which leaves
+the law at successive moments open; its physical motivation is the
+time-translation invariance of the law; it excludes no finite-horizon
+law on a finite visible alphabet, each being the visible marginal of one
+fixed map carrying a clock and a trajectory record in the hidden sector
+(§3.4), and it is consumed by results stated for a given carrier's map,
+among them the recurrence theorems (§2.3), Lemma 3's invariant measure,
+the channel family and its CP-indivisibility (§3.2), the causal cone
+(§3.3), class (D) of §3.4, and §4.6. Thirteen items, of unequal weight,
+and not thirteen independent physical assumptions: (viii) is
+foundational and (ix)--(xi) and (xiii) are stated relative to it; (x)
+implies the bound of (ix) for \(G_\varphi^{\rm ref}\), and, under A5,
+for \(G_\varphi\); the second clause of (xi) depends on the
 identification of (viii) as well as on the rule; (xii) restricts no
-rule; and (xiv) enters only the Bell analysis of §3.3. Part I of the
-companion methodology paper gives the complementary view: an eight-rung
-analysis of observational structure. The perspectival reading gives the
-proper-part locus. A successor map uses successive moments and a
-persisting locus, and preservation of registered distinctions implies
-injectivity on states with different registered content. The analysis
-takes per-moment finiteness of the visible configuration space from the
-finite-capacity clause of the Definition, and isolates recurrence (Axiom
-2) as the one rung requiring a further axiom; the total finiteness of
-item (ii) and items (iv)--(xiv) lie outside the layer it treats. The two
-accounts describe one structure --- the rung analysis counts what is
+rule; and (xiv) enters only the Bell analysis of §3.3. Apart from
+(xiii), which makes the selected lattice model reversible, no item
+requires the dynamics to be reversible or irreversible; the Definition
+of §1.2 admits both. Part I of the companion methodology paper gives the
+complementary view: an eight-rung analysis of observational structure.
+The perspectival reading gives the proper-part locus. A successor map
+uses successive moments and a persisting locus, and preservation of
+registered distinctions implies injectivity on states with different
+registered content. The analysis takes per-moment finiteness of the
+visible configuration space from the finite-capacity clause of the
+Definition, item (xv), and iteration of one map from composition, item
+(xvi), and isolates recurrence (Axiom 2) as the one rung requiring a
+further axiom; items (iv)--(xiv) lie outside the layer it treats. The
+two accounts describe one structure --- the rung analysis counts what is
 \emph{recovered}, this ledger counts what is \emph{assumed} --- and
 agree on the substance, including that the injectivity recovery closes
-its hidden-sector margin on a finite representative with an empirical
-input and that visible finiteness is stipulated per moment rather than
-derived. The two-axiom statement remains correct about what is
-\emph{primitive}; this ledger states what is \emph{assumed} or, for item
-(ii), hypothesized, and the framework's claims are conditional on the
-full list, item (ii) entering only as one of the sufficient conditions
-named at each use.
+its hidden-sector margin on a finite representative by the
+eventual-image restriction and that visible finiteness is stipulated per
+moment rather than derived. The two-axiom statement remains correct
+about what is \emph{primitive}; this ledger states what is
+\emph{assumed}, and the framework's claims are conditional on the full
+list.
 
 \textbf{Status ledger (theorems and conditions).} The table transcribes
 the standing status of each load-bearing claim of this paper's
@@ -5759,6 +5995,16 @@ C4 necessity & Immediate given observed non-Markovianity (any
 realization of a non-Markov process reads differing past-conditionals);
 separation certified --- (C1)--(C3) alone admit zero-memory realizations
 (the coin) & §1.3, §2.3 \\
+Born-exponent rigidity: at even \(p=2r\ge4\), grid normalization with
+\(N\ge4\) forces disjoint column supports (five grid inputs at \(N=4\));
+non-disjoint pairs at \(N=2,3\); mixing maps at \(p=2\) and \(p=1\)
+(paper, §3.1); at \(p=6\) any five pairwise non-proportional points
+force & Proved (Lean, research record; compiled by the record's recipe,
+not built by CI), conditional on power readout, amplitude linearity,
+phase-free encoding and grid normalization; the exclusion of \(p\ge4\)
+also on non-monomial action; these are hypotheses of the theorem, not
+posits, and their physical derivation is open; exclusion, not a
+derivation of the Born rule & §3.1 \\
 \end{longtable}
 
 \hypertarget{structural-exclusion-of-observers-from-fast-mixing-regions}{%
@@ -6227,8 +6473,9 @@ arXiv:2412.14014 (2024).
 observers for gravity in a closed universe,'' \emph{JHEP} \textbf{02}
 (2026) 108; arXiv:2501.02359.
 
-{[}39{]} T. Akers, R. Akhmedov, R. M. T. Iyer, M. Loyola, ``Closed
-universes and the entropy bound,'' arXiv:2501.04305 (2025).
+{[}39{]} A. I. Abdalla, S. Antonini, L. V. Iliesiu, A. Levine, ``The
+gravitational path integral from an observer's point of view,''
+\emph{JHEP} \textbf{05} (2025) 059; arXiv:2501.02632.
 
 {[}40{]} L. Donnelly, L. Eccles, S. Hollands, T. Kibe, ``Partition
 relativity in algebraic quantum field theory,'' arXiv:2405.21010 (2024).
@@ -6334,5 +6581,24 @@ degree of non-Markovian behavior of quantum processes in open systems,''
 of probabilities, probability on trajectories, and the
 stochastic-quantum correspondence,'' arXiv:2602.23491v1 (2026).
 
+{[}65{]} B. Reznick, ``Sums of even powers of real linear forms,''
+\emph{Mem. Amer. Math. Soc.} \textbf{96}, no. 463 (1992).
+
+{[}66{]} J. Lamperti, ``On the isometries of certain function-spaces,''
+\emph{Pacific J. Math.} \textbf{8}, 459--466 (1958).
+
+{[}67{]} S. Aaronson, ``Is quantum mechanics an island in
+theoryspace?'', arXiv:quant-ph/0401062 (2004).
+
+{[}68{]} J. M. Deutsch, ``Quantum statistical mechanics in a closed
+system,'' \emph{Phys. Rev.~A} \textbf{43}, 2046--2049 (1991).
+
+{[}69{]} M. Srednicki, ``Chaos and quantum thermalization,'' \emph{Phys.
+Rev.~E} \textbf{50}, 888--901 (1994).
+
+{[}70{]} L. D'Alessio, Y. Kafri, A. Polkovnikov, and M. Rigol, ``From
+quantum chaos and eigenstate thermalization to statistical mechanics and
+thermodynamics,'' \emph{Adv. Phys.} \textbf{65}, 239--362 (2016).
+
 \end{document}
-% source-sha256: f8045502808baf952299de01a427d5378e780890a522d6642214ffce1dbc1ed0
+% source-sha256: 354cb4363f0baa789ff56e29bb2c4a57ad415b73dfa22ace8ec8cdfc33597b3f

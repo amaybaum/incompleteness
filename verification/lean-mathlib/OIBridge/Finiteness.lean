@@ -1,15 +1,16 @@
 /-
-  OIBridge/Finiteness.lean — [Main] Lemma 1, as a conditional with its physical premise exposed.
+  OIBridge/Finiteness.lean — finiteness under a boundary-mode counting hypothesis and a
+  discreteness-scale hypothesis.
 
-      **Lemma 1** (Finiteness). The observer has finitely many distinguishable internal states, so
-      the visible configuration space C_V is finite, with a discreteness scale ε providing a finite
-      minimal cell volume. Any observer bounded by a finite-area surface can couple to only finitely
-      many modes across that boundary; independent support comes from holographic entropy bounds.
+      [Main] **Lemma 1** (Finiteness). The finite-capacity clause of the observer definition makes
+      the visible configuration space C_V finite.
 
-  THIS IS THE ONE LEMMA WHOSE JUSTIFICATION IS PHYSICS, and the formalization is shaped around
-  saying so rather than around hiding it. Lean is not asked to prove holography, and it is not asked
-  to conjure `Finite C_V` out of a bare real number "finite area". What is proved is the
-  IMPLICATION, with the physical input carried as a named, honest premise:
+  Lemma 1 takes no boundary-mode or cell-volume premise. A physical cell volume or a finite
+  boundary-mode count requires a separate physical cutoff or counting hypothesis ([Main] §4.3),
+  which holographic entropy bounds motivate; they are not premises of Lemma 1. This file states
+  such hypotheses and proves what they imply. Lean is not asked to prove holography, or to derive
+  `Finite C_V` from a bare real number "finite area". What is proved is the implication, with the
+  physical input carried as a named premise:
 
       FINITELY MANY BOUNDARY MODES, each with finitely many distinguishable settings, and the
       observer's internal state determined by those settings
@@ -58,9 +59,9 @@ set_option linter.unusedSectionVars false
 distinguishable settings of mode `m`, and `read` says the observer's internal state is determined by
 what crosses the boundary. `[Finite Mode]` is the imported physical premise. -/
 
-/-- **Lemma 1's finiteness conclusion, from the boundary premise.** If the observer couples to
-finitely many modes, each with finitely many distinguishable settings, and its internal state is
-determined by those settings, then the visible configuration space is finite.
+/-- **Finiteness of the visible configuration space, from the boundary premise.** If the
+observer couples to finitely many modes, each with finitely many distinguishable settings, and its
+internal state is determined by those settings, then the visible configuration space is finite.
 
 The premise is not argued for here — it is the finite-area/holographic input, imported. -/
 theorem finite_of_boundary_modes {CV : Type*} {Mode : Type*} {Setting : Mode → Type*}
@@ -113,11 +114,12 @@ theorem modes_must_be_finite :
 
 /-! ### The discreteness scale
 
-"A finite minimal cell volume" is the second half of Lemma 1, and it is a counting statement: a
-bounded region cannot hold more cells than its volume divided by the smallest one. -/
+A finite minimal cell volume is a physical cutoff hypothesis ([Main] §4.3), not part of Lemma 1,
+and it is a counting statement: a bounded region cannot hold more cells than its volume divided by
+the smallest one. -/
 
 /-- **A positive minimal cell volume makes a bounded region carry finitely many cells**, at most
-`V / ε` of them. This is the discreteness-scale clause of Lemma 1. -/
+`V / ε` of them. -/
 theorem card_cells_le {ι : Type*} (cells : Finset ι) (vol : ι → ℝ) (ε V : ℝ) (hε : 0 < ε)
     (hlb : ∀ i ∈ cells, ε ≤ vol i) (htot : ∑ i ∈ cells, vol i ≤ V) :
     (cells.card : ℝ) ≤ V / ε := by
@@ -138,12 +140,14 @@ theorem cells_need_positive_floor (V : ℝ) (hV : 0 < V) (N : ℕ) (hN : 0 < N) 
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [mul_div_cancel₀ _ (ne_of_gt hNr)]
 
-/-! ### The lemma
+/-! ### The combined statement
 
-Both clauses in one conditional statement, with the imported premise in the hypotheses where a
-reader can see and refuse it. -/
+The boundary-mode and cell-count implications in one conditional statement, with the imported
+premises in the hypotheses. -/
 
-/-- **Lemma 1 (Finiteness), [Main] §1.2, as a conditional.**
+/-- **Boundary-mode and cell-count finiteness, as a conditional.** Its hypotheses are not those
+of [Main] Lemma 1 (§1.2), which derives finiteness of C_V from the finite-capacity clause of the
+Definition.
 
 Given the boundary premise — finitely many modes, finitely many settings each, and an observer whose
 internal state is determined by them — the visible configuration space is finite with an explicit

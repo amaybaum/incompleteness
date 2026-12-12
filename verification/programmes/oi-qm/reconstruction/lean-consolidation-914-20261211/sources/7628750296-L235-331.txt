@@ -1,0 +1,97 @@
+#### 3. Candidate K7: a simple seed under simple recursive dynamics
+
+**What it is.** The global state at one slice is a single configuration chosen by a simplicity
+criterion. All later structure follows from the selected rule.
+
+**Assessment.**
+
+- **Not an alternative to a low-entropy start.** A seed taken as the law is a singleton law, with
+  departure log₂|S| (§1). K7 is the singleton member of K2 (B₀ = {s}). It relocates the organization
+  into the seed and does not reduce the departure assumption. This is forced on finite carriers by
+  exact conservation (PR1:58).
+- **What it may reduce: the specification burden.** This is assessed in §3a.
+- **What the selected rule makes of a simple seed.** The selected rule is
+  x(t + 1) = S x(t) − x(t − 1), with S the sum over the 2d axis neighbours (α = 1), over ℤ/q. It is
+  linear (A5 holds for it) and has no self-term.
+  - *Parity lemma (paper, this record; independent review pending).*
+    - S maps functions supported on one parity class {n : |n|₁ ≡ r (mod 2)} of ℤ^d to the other.
+    - Take a single-site seed on one layer, for example x(0) = 0 and x(1) = aδ₀. By induction, x(t)
+      vanishes off the class |n|₁ ≡ t − 1 (mod 2).
+    - For every seed whose two layers lie on opposite parity classes, x(t) likewise vanishes off one
+      parity class, which alternates with t. The same holds on a torus of even side L.
+    - So at every site and every time, one entry of the two-layer value (x(t − 1), x(t)) is zero.
+    - Any empirical window law, over any set of sites and times, therefore gives zero weight to the
+      (q − 1)² pairs with both entries nonzero. Its total-variation distance from the uniform law
+      on (ℤ/q)² is at least (q − 1)²/q², which is 1/4 for q = 2.
+    - This holds for every d and q.
+    - The rule splits into two space-time sublattice systems that never interact, and the seed
+      excites one of them. The bound therefore records that the other system stays at zero; it does
+      not decide whether the excited system's window statistics look like equilibrium.
+    - The bound concerns the complete stored pair at site resolution, and every window containing it
+      or two adjacent sites. It does not decide equilibrium-like statistics under a coarser
+      finite-resolution observation map, such as block sums or a readout of one layer at coarse
+      resolution. Such a map would have to be independently justified and fixed in advance, not
+      chosen for its outcome. No record decides this case: **Unresolved**.
+  - *Excited sector, exact cases (paper, unreviewed), for the seed x(0) = 0, x(1) = aδ₀ on ℤ^d,
+    a ≠ 0.* Then x(t) = a·E_{t−1}(S)δ₀, with E_n the Dickson polynomial of the second kind
+    (E_n = yE_{n−1} − E_{n−2}, E_0 = 1, E_{−1} = 0; REPORT-r3:295–296).
+    - At d = 1, E_n(z + z⁻¹) = Σ_{k=0}^{n} z^{n−2k}, so x(t) = a·Σ_{k<t} δ_{t−1−2k}: the excited
+      sector equals a at every active site inside the cone. The pattern is a plain checkerboard.
+    - At q = 2, d = 3, x(2^k) = Π_{i<k} S_{(2^i)}δ (REPORT-r3:302–303) has at most 6^k nonzero sites
+      against about (2/3)·8^k active sites (the excited class within |n|₁ ≤ t − 1), so the excited
+      sector's density tends to 0 along t = 2^k. The pattern is self-similar. For the seed
+      x(0) = aδ₀, x(1) = 0, x(t) = −a·E_{t−2}(S)δ₀: the d = 1 statement holds with −a, and the
+      q = 2, d = 3 statement holds along t = 2^k + 1.
+    - Every other case, including d = 2, d = 3 at general t and q, and d ≥ 4, is **Unresolved**.
+  - *Revivals (paper, unreviewed).* For the same seed over F_p, the value at a fixed site at every
+    t = p^k is a fixed invertible multiple of a (`R/phase1-post-a1-obstructions-20261127/REPORT-r3.md`:292–317,
+    by the Dickson-polynomial identity and Frobenius): exactly a at e₁ for q = 2 (:307–308), and
+    a·c^k at the origin for odd p with c = [P]₀ ≠ 0 (:304–306), which equals a only when c^k = 1
+    (c = 1 at p = 3, d = 1; at p = 3, d = 3, α = 1, c ≡ −1 and the value alternates between a and −a).
+    The seed's value is therefore recoverable at a fixed site at every t = p^k. Under a fixed
+    seed this is the recurrence of a determined value; whether it counts as a resource depends on
+    the reference measure of "Resources under a single seed" below, which is open.
+  - *Other finitely supported seeds.* Their space-time patterns are expected to be automatic, with
+    window statistics far from uniform in windows above some size (the caveat of §4 applies). This
+    rests on Christol-type theorems for rational generating
+    functions over finite fields and prime-power rings, and on the polynomial window complexity of
+    automatic sequences. Those standard results have not been checked first-hand for this record,
+    so this case is **Unresolved** pending that check.
+  - *Odd-L tori.* After wrap-around the parity lemma no longer applies, and L enters as a parameter.
+    **Unresolved.** For prime q = p with p ∤ L every orbit is periodic with period dividing p(p^{2m} − 1),
+    m ≤ L − 1 (`papers/SM.md`:332); for d ≥ 2 this is a vanishing fraction of the p^{2L^d}
+    configurations.
+  - The selected rule, like every additive rule, has an evolution computable in closed form
+    (REPORT-r3:292–317). Computational universality and pseudo-random behaviour are known for
+    *nonlinear* rules. Rule 30's pseudo-random centre column is observed, not proved.
+- **Resources under a single seed.** Under δ_s every region is determined at every time, so
+  readiness, which is a property of laws, must be read relative to a measure fixed in advance: the
+  embedded holder's records-conditioned measure (reading (C)) or the configuration's own window
+  frequencies (§3a). Which reference is physically relevant is the open question of #914 comment
+  7279708462. K7 sharpens that question but does not answer it.
+- **Universality and observers.** Neither computational universality nor the existence of suitable
+  configurations is taken to imply that observers, readiness or quantum behaviour arise from a simple
+  seed. Existence is not typical emergence.
+
+**Classification.**
+
+- K7 relocates the departure into the seed. It needs a seed-selection criterion and an orientation:
+  **Additional premise required**.
+- K7 with the selected rule, as a source of equilibrium-looking windows at site resolution (paper,
+  this record; checked by hand in a model review, not independent mathematical verification):
+  - **Incompatible** on the full two-layer window for parity-separated seeds, on ℤ^d and even-L tori
+    (trivially, from the zero sector);
+  - **Incompatible** within the excited sector for single-site seeds on one layer on ℤ^d: at d = 1 at
+    every t, and for q = 2, d = 3 along t = 2^k (t = 2^k + 1 for a seed on layer 0);
+  - **Unresolved** otherwise, including other dimensions and times, other finitely supported seeds,
+    odd-L tori and coarser finite-resolution observation maps.
+- Nonlinear dynamics are not shown to be necessary. The linear alternatives that remain unexcluded
+  are the cases left **Unresolved** above, other linear rules within A5, and coarser observation
+  maps. A nonlinear F is one further alternative, and would not suffice by itself. A nonlinear nearest-neighbour F can
+  satisfy ledger items (x) and (xiii) (`papers/Main.md`:750), but it lies outside A5, a named
+  conditional assumption (Main:238, :380), and outside the selected instance. Adopting one would
+  replace the selected update, a premise change under §A.29 and §A.50 item 6. The nonlinear
+  comparative model C-Q2R is "a comparative model, not OI's selected update", and its "physical
+  realization stopped at source admission"
+  (`verification/programmes/gravity/g3-abc-873-20261205/Q2R-STRUCT-RESULT.md`:10, :13). Q2R remains
+  suspended under the owner's standing instruction quoted in §0.

@@ -3,7 +3,7 @@
 **Author:** Alex Maybaum  
 **Field:** Theoretical physics / foundations
 
-This repository develops the **Observational Incompleteness (OI)** framework: a programme for investigating what physical laws are accessible to an observer embedded in a dynamical system, given partial access and a specified finite-capacity observation interface. Finite reversible systems provide exact representatives of finite-horizon observable laws under their stated conditions; finiteness of the total substratum is a separate model premise, not a consequence of embedded observation.
+This repository develops the **Observational Incompleteness (OI)** framework, a programme for investigating what laws an embedded observer can recover from a deterministic system through a specified finite-capacity interface. Finite reversible systems give exact representatives of finite-horizon observable laws. The framework leaves the size of the full substratum and the reversibility of nature's hidden dynamics open. Results that require a finite carrier or a bijective update state those hypotheses.
 
 The framework is inspired by the same broad kind of self-reference constraint that appears in Gödel and Turing: an embedded system cannot, in general, obtain complete access to itself. OI studies the physical consequences of that limitation.
 
@@ -131,6 +131,8 @@ The backlog tracks, among other areas, operational/composite refinements; the **
 pre-quantum kinematics programme**; physical-carrier identification; Standard-Model bridge
 conditions; Bell-compatible completion; gravity/running obligations; and continuum emergence.
 `verification/ROADMAP.md` records the queue as it stood at `9613b21c` and is not maintained.
+
+A finite-grid theorem constrains the powers used in probability readout under stated encoding, linearity, normalization and mixing hypotheses. A paper criterion describes which operations can share an accessible state description over two consecutive uses on a specified domain. Under the K2 hypotheses, two specified finite-order operations select the quantum pair cone as the closure of the candidate. Under shared-table and calibration hypotheses, a separate theorem bounds the distance of complete Bell records from one quantum model. Native preparations, interventions and measurements remain open. [Born exponent](papers/Main.md) · [Two-use criterion](verification/programmes/oi-qm/reconstruction/native-two-use-868-20261208/RESULT.md#conditional-paper-criterion) · [Composite selection](verification/programmes/oi-qm/reconstruction/two-operation-k2-868-20261209/RESULT.md) · [Bell-set soundness](verification/programmes/oi-qm/bell/finite-bell-calibration-1060-20261209/RESULT.md)
 
 ## Book
 

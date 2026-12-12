@@ -1,0 +1,35 @@
+|H|=1 members=4
+|H|=2 members=768
+|H|=3 members=326592
+members=327364
+K3 countermodel (v,h)->(h,0): DS(P_0)=True vm_0..2=[[2, 2], [2, 2], [4, 0]] unif=False
+hidden merge: unif=True G=False; six-state: unif=True G=False
+count ('DS(P_0) without DS(P_k) for every k', 'full') 10624
+count ('DS(P_0) without DS(P_k) for every k', 'partial') 79516
+count ('full', 'G', False, 'W2s', False, 'FIinf&W4', False, 'unif', False) 40434
+count ('full', 'G', False, 'W2s', False, 'FIinf&W4', False, 'unif', True) 1466
+count ('full', 'G', False, 'W2s', False, 'FIinf&W4', True, 'unif', False) 2428
+count ('full', 'G', False, 'W2s', False, 'FIinf&W4', True, 'unif', True) 1842
+count ('full', 'G', True, 'W2s', True, 'FIinf&W4', True, 'unif', True) 746
+count ('partial', 'G', False, 'W2s', False, 'FIinf&W4', False, 'unif', False) 177952
+count ('partial', 'G', False, 'W2s', False, 'FIinf&W4', False, 'unif', True) 4121
+count ('partial', 'G', False, 'W2s', False, 'FIinf&W4', True, 'unif', False) 38800
+count ('partial', 'G', False, 'W2s', False, 'FIinf&W4', True, 'unif', True) 21839
+count ('partial', 'G', False, 'W2s', True, 'FIinf&W4', True, 'unif', False) 17244
+count ('partial', 'G', False, 'W2s', True, 'FIinf&W4', True, 'unif', True) 16124
+count ('partial', 'G', True, 'W2s', True, 'FIinf&W4', True, 'unif', False) 3240
+count ('partial', 'G', True, 'W2s', True, 'FIinf&W4', True, 'unif', True) 1128
+replay REV-OBS (perm, S=H, StatCond K<=3) ('Red', False, 'G', False) 1482
+replay REV-OBS (perm, S=H, StatCond K<=3) ('Red', False, 'G', True) 104
+replay REV-OBS (perm, S=H, StatCond K<=3) ('Red', True, 'G', True) 642
+first member with FIinf&W4 and a non-uniform marginal (full support): |H|=2 F=(0, 2, 1, 1) S=(0, 1) vm_0..3=[[2, 2], [3, 1], [2, 2], [3, 1]]
+first member with FIinf&W4 and a non-uniform marginal (partial support): |H|=2 F=(0, 1, 0, 2) S=(1,) vm_0..3=[[1, 1], [1, 1], [2, 0], [2, 0]]
+first member with W2s and a non-uniform marginal (partial support): |H|=2 F=(0, 2, 1, 0) S=(0,) vm_0..3=[[1, 1], [2, 0], [1, 1], [2, 0]]
+E-C1=pass
+E-C2=pass
+E-C3=pass
+E-C4=pass
+E-C5=pass
+E-C6=pass
+E-C7=pass
+VERDICT: every control holds; controls green

@@ -1,0 +1,6 @@
+n=2 D3 witnesses S1 True S2 True S4 True; D5 S1 all levels True
+n=3 D3 witnesses S1 True S2 True S4 True; D5 S1 all levels True
+n=4 D3 witnesses S1 True S2 True S4 True; D5 S1 all levels True
+n=16 D3 witnesses S1 True S2 True S4 True; D5 S1 all levels True
+n=4 D7 at c=0, all neighbour deviations |y|<=q/8 (exhaustive): {'S1': True, 'S2': True, 'S3': True}
+n=5 D7 at c=0, all neighbour deviations |y|<=q/8 (exhaustive): {'S1': True, 'S2': True, 'S3': True}

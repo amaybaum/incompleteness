@@ -1,0 +1,443 @@
+{
+ "fetched": "2026-12-06",
+ "query": "repo:amaybaum/incompleteness is:issue is:open <term>, REST search API",
+ "issues": [
+  {
+   "number": 865,
+   "title": "Physical source of the operational drive",
+   "terms": [
+    "unsourced"
+   ]
+  },
+  {
+   "number": 866,
+   "title": "P0: physical observable carrier and evolution selection",
+   "terms": [
+    "unsourced",
+    "producer",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 873,
+   "title": "Mannheim gravity comparison and the OI G3 coupling gap",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 896,
+   "title": "KINF-SEED-1: the ball's sharp seed from a sharp stage test (migrated from #821)",
+   "terms": [
+    "unsourced"
+   ]
+  },
+  {
+   "number": 913,
+   "title": "OI reconstruction: remaining foundations, generalization and A2 gates",
+   "terms": [
+    "unsourced"
+   ]
+  },
+  {
+   "number": 914,
+   "title": "OI ↔ QM equivalence: proof gate (dependency index; carries #885)",
+   "terms": [
+    "unsourced",
+    "producer",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 945,
+   "title": "ε-realization at finite precision: the negativity-ledger step fails (Main.md:556); repair or narrow the theorem",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 983,
+   "title": "R23 recovery: derive or refute local-branch selection and gauge uniqueness",
+   "terms": [
+    "unsourced"
+   ]
+  },
+  {
+   "number": 1007,
+   "title": "SUBSTATE-1: observer-relative finiteness without a finite-total-carrier requirement",
+   "terms": [
+    "unsourced"
+   ]
+  },
+  {
+   "number": 1010,
+   "title": "SUBSTATE-2: recursive inverse-limit substructure, depth feedback and gauge/quantum controls",
+   "terms": [
+    "unsourced"
+   ]
+  },
+  {
+   "number": 1028,
+   "title": "Correction planning: scientific overclaims and status corrections (from the 2026-11-01 disposition)",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1031,
+   "title": "K1-RDY: paper-only readiness investigation under fixed selection rule",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1032,
+   "title": "O-RET: physical one-step retention and carrier-sensitive native readout (F2 planning)",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1049,
+   "title": "Linear vs affine microscopic dynamics: what selects A5?",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1055,
+   "title": "A1-NECESSITY: can OI's results that use total finiteness be recovered without the posit A1?",
+   "terms": [
+    "unsourced",
+    "producer",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1059,
+   "title": "BORN-SEL: does OI select the quadratic Born exponent and the probability measure?",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1060,
+   "title": "BELL-SEL: H-Bell composite closure and Tsirelson selection",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1070,
+   "title": "KINF-V4: seed-orbit availability (V4′)",
+   "terms": [
+    "unsourced"
+   ]
+  },
+  {
+   "number": 1112,
+   "title": "ARROW-1: is the arrow of time derived, or inherited from time-asymmetric initial conditions? (cross-document disagreement)",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1143,
+   "title": "OI-QM-SEL: finite-dimensional operational selection and native distinguishability",
+   "terms": [
+    "unsourced",
+    "producer",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1147,
+   "title": "O-RDY: native ready-state preparation (general obligation)",
+   "terms": [
+    "unsourced",
+    "producer",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1162,
+   "title": "Axiom-checker integrity: short-name matching and non-ASCII identifiers in tools/lean_axiom_check.py",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1169,
+   "title": "OI-QM-EXT-1: establish conditional equivalence with explicit added conditions, then minimize and source them",
+   "terms": [
+    "unsourced",
+    "producer",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1188,
+   "title": "KERNEL-VAC-1: `ReadWriteSourced` is vacuous; repair or retire `readWriteSourced_not_qm`/`_not_control` and repoint their citations",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1210,
+   "title": "QPHEN: one OI mechanism for seven quantum phenomena (planning)",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1211,
+   "title": "OI-SM-QM-BRIDGE: trace quantum prerequisites through the Substratum-to-Standard-Model chain",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1216,
+   "title": "OI-QM-APPROX-1: operational equivalence at arbitrary finite precision",
+   "terms": [
+    "unsourced",
+    "producer",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1220,
+   "title": "OI-COMP-1: Can deterministic OI efficiently classically simulate quantum computation?",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1236,
+   "title": "TUNE-1: can continuously tunable mixing arise from OI's existing principles?",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1245,
+   "title": "H-BD: origin and derivation of the deep-to-boundary influence bound",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1305,
+   "title": "GAMMA-1: substratum-to-detection correspondence (γ, Main:682)",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1309,
+   "title": "KAPPA-M-CURVED: crossing components per boundary cell (κ_m) on curved horizons, and the sphere-average value 3/2",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1324,
+   "title": "A1-06: Test native one-step observer kernel on an existing finite A4 model",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1325,
+   "title": "A1-07: Source real energy and invariant state law for one coupled P7 shell (queued; not authorized)",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1329,
+   "title": "A1-08: Identify the scalar observer field on the existing A4 readout",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1330,
+   "title": "A1-04: finite-resource discrimination of finite and infinite total carriers",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1334,
+   "title": "A1-09: Exhaustive A1 dependency census and closure matrix (planning only)",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1342,
+   "title": "A1-CORR-RESIDUAL: BFSS, total-finiteness wording, S1 dependency, and Medicine C1–C4 (planning only)",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1363,
+   "title": "Native detector readiness from a temperature gradient",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1385,
+   "title": "REL-CONSIST-1: 3.1.7 full README/papers/book scientific consistency and mirror audit",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1401,
+   "title": "OPS-ISSUES-1: Codex Issues — reconcile open Issues and live OI Project board",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1405,
+   "title": "SM observer genericity: require hidden-to-visible coupling in Theorem 22 and corollary",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1422,
+   "title": "A1-free five-unit roster (A1-01 … A1-05): planning record retired from draft #1320",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1423,
+   "title": "S0–S7 master coordination map: planning record retired from draft #1323",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1428,
+   "title": "OI-QM-EXT-1 inactive drafts: open work retired from #1203–#1205, #1222, #1270, #1279 and #1289",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1461,
+   "title": "NATIVE-UNIV: can OI's native substratum rule support universal computation?",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1478,
+   "title": "Cardinality-neutral OI class for the Structure paper (follow-up to A1-EXIT)",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1479,
+   "title": "State the reconstruction's Stage 2 on Z^d (deferred from the A1 deletion)",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1480,
+   "title": "Classify A2-A6: foundational posit, model-class restriction, or model choice",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1502,
+   "title": "GATE-A r5: consolidated inclusion target QM ⊆ OI + E (proposal, needs owner adoption)",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1558,
+   "title": "Witten-Everett embedded observers: comparison with OI measurement, records and observer algebras",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1597,
+   "title": "Michelson–Morley null result: operational derivation (OI-MM)",
+   "terms": [
+    "unsourced",
+    "producer",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1602,
+   "title": "OI-UNIFY-1: Unification through ontological-operational separation of GR and QM",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1641,
+   "title": "OI-AOP-1: Assumptions of Physics and Observational Incompleteness - physical foundations of quantum mathematical structures",
+   "terms": [
+    "producer"
+   ]
+  },
+  {
+   "number": 1723,
+   "title": "OI-SELFREF-1 (H-SR): Physical self-reference as a source of quantum operational structure",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1739,
+   "title": "VAC-FLOOR: native or physical sourcing of the vacuum floor (H-FLOOR, H-SAT) and qualified phase access",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1741,
+   "title": "Reversibility dependency audit (#914)",
+   "terms": [
+    "NOT PASSED"
+   ]
+  },
+  {
+   "number": 1794,
+   "title": "OI-OBS-FOUND: embedded observer foundations from native dynamics",
+   "terms": [
+    "unsourced",
+    "NOT PASSED"
+   ]
+  }
+ ]
+}
