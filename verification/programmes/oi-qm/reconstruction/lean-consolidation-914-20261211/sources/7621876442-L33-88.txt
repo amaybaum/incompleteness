@@ -1,0 +1,56 @@
+### 1. B1, as recorded
+
+| Element | Definition |
+| --- | --- |
+| Torus | (Z/9)³, simple-cubic neighbours |
+| Alphabet | Z/3 |
+| Update | (p, c) ↦ (c, h(Σ_{j~i} c_j) − p), with h(s) = 2 if s = 2, else 0 |
+| Wings | A = (0,0,0), B = (1,1,0) |
+| Free site | P = (8,0,0); every other site starts at (0,0) (`x0`) |
+| Support | P's pair is (1,0) (ω = 0) or (1,2) (ω = 1), each with weight 1/2 (`hv`, `μB1`) |
+| Run | `runB1`: one step; then, at t = 1, a kick of 1 on A's current value when a = 1 and of 2 on B's when b = 1 (0 otherwise); then two steps. Readouts are A's and B's pairs at t = 3 |
+
+The state after the first step, before the kicks, is the pre-setting state at t = 1.
+
+### 2. Minimum response-relevant information (refinement 1)
+
+The table gives the response tables:
+
+- **A:** local for both ω. A's readout does not depend on b.
+- **B at b = 0:** local, with yB = (0,0) for ω = 0 and (0,2) for ω = 1.
+- **B at b = 1:** yB ∈ {(0,0), (0,1)}. With β = 1 when yB = (0,1): ω = 0 gives β = 1 at a = 0 and β = 0 at a = 1; ω = 1 gives β = 0 at a = 0 and β = 1 at a = 1. So **β = 1 exactly when ω = a.**
+
+On a two-state support, ω is trivially the only variable. The content is that ω alone suffices: P's previous value is 1 on both support states, so complete reconstruction of P's pair is not needed.
+
+For any pre-setting record r whose weights do not depend on the settings ((xiv)): P(β = 1 | r, a) = P(ω = a | r). B's readout at b = 1 therefore moves with A's setting by exactly
+
+**sig(r) = 2·P(ω = 0 | r) − 1.**
+
+Any record correlated with ω, however weakly, exposes the remote-setting dependence in its cell. The same formula holds for a pooled family of partial records r = (r₁, …, r_n), even when no single r_k is correlated with ω (refinement 3). At sig = ±1, the record together with B's readout determines a.
+
+### 3. Record acquisition within the fixed arrangement (refinement 2, first part)
+
+One step of the update from `x0(hv ω)`, evaluated by hand:
+
+- **The six neighbours of P:** (7,0,0); A = (0,0,0); (8,1,0); (8,8,0); (8,0,1); (8,0,8). Each has pair (0,0), and its neighbour sum is c_P, the only nonzero current value. So each goes to (0, h(c_P)): (0,0) when ω = 0 (c_P = 0, h(0) = 0) and (0,2) when ω = 1 (c_P = 2, h(2) = 2).
+- **P:** its neighbour sum is 0, so it goes to (c_P, h(0) − 1) = (c_P, 2). Its previous slot then holds c_P.
+- **Every other site:** stays at (0,0).
+
+So at t = 1, before the kicks, each of the five non-wing neighbours of P holds a record of ω in the sense of SM §4.1.2: the decoder "current value 0 ↦ ω = 0, 2 ↦ ω = 1" is exact on the support. One of these sites, (8,1,0), is at graph distance 2 from B.
+
+These records use no site, apparatus or resource beyond B1's own arrangement. The ready zeros that record ω are the same zeros through which ω reaches A, which is P's sixth neighbour and receives the identical value. The update applies the same h to the neighbour sum at every site. So in this step it cannot write h(c_P) into A without writing it into the other five neighbours of P. This is an observation about this step from B1's arrangement, not a statement about every arrangement in B1's class. P's own state already carries ω (its pair at t = 0 is the herald, and its previous slot at t = 1 holds c_P), so B1's failure of H-REC-R through the herald is already recorded (`bell/postqm-s2-1060-20261207/RESULT.md:37–40`). What this step adds is that the update copies ω into five further non-wing sites before the settings.
+
+**Item (ii), A's own pair.** A's pair at t = 0 is fixed at (0,0) by the arrangement. At t = 1 it is (0, h(c_P)), recorded at equal time by the five non-wing neighbours. A's own initial value is not B1's mask (unlike NLREACH's W), so item (ii) does not bear on B1.
+
+### 4. Exposure under the complete-record criterion
+
+Partition the runs by the pre-setting state of (8,1,0) at t = 1. In each cell, r determines ω (sig = ±1), so B's readout at b = 1 determines a (section 2).
+
+This fails:
+
+- no-signalling in every cell of the complete non-wing history over t″ ≤ t (H-REC-R, as REACH-NS states it);
+- the owner's complete-record criterion, which includes cooperating-observer records.
+
+It fails with the record of one site at one pre-setting time, without pooling.
+
+**Access standard.** The exposure is conditional on H-REC-R (no-signalling in every cell of the complete non-wing history), or on the owner's complete-record criterion. The cell test compares the record at (8,1,0) at t = 1 with B's readout at t = 3. Within the fixed arrangement nothing retains the t = 1 value, so including it is a standard, not a consequence of the update. What the update does decide is that the information is not confined to the herald site: it is copied into five further non-wing sites before the settings. An access standard that keeps B1 no-signalling must therefore exclude the herald site and all five copies while counting the wing readouts. That exclusion would be declared for this purpose, not derived.
