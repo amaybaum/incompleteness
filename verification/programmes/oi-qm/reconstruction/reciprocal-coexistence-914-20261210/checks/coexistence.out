@@ -1,0 +1,47 @@
+{
+  "phase_points": 6561,
+  "original_prepared_transports": 972,
+  "distinct_original_signatures": 54,
+  "stocks": {
+    "control": {
+      "unfiltered_laws_by_cut": [
+        3,
+        3,
+        3
+      ],
+      "positive_first_histories": 9,
+      "positive_complete_histories": 81,
+      "surviving_alternatives_per_history": 3,
+      "first_cut_ready_stock_and_blank_probe_counts_by_input": [
+        3,
+        3,
+        3
+      ],
+      "second_cut_ready_stock_and_blank_probe_counts_by_input": [
+        9,
+        9,
+        9
+      ]
+    },
+    "comparison": {
+      "unfiltered_laws_by_cut": [
+        3,
+        3,
+        3
+      ],
+      "positive_first_histories": 27,
+      "positive_complete_histories": 243,
+      "surviving_alternatives_per_history": 1,
+      "first_cut_ready_stock_and_blank_probe_counts_by_input": [
+        3,
+        3,
+        3
+      ],
+      "second_cut_ready_stock_and_blank_probe_counts_by_input": [
+        81,
+        0,
+        0
+      ]
+    }
+  }
+}
