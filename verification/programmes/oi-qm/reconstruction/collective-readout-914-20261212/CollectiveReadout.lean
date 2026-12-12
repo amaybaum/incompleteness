@@ -31,6 +31,8 @@ variable {U V : Type*} (F : U → V → ℝ)
 
 def SignTable : Prop := ∀ u v, IsSign (F u v)
 
+section Scores
+
 variable [Fintype U] [Fintype V]
 
 def Centered : Prop := (𝔼 u, 𝔼 v, F u v) = 0
@@ -173,6 +175,111 @@ theorem quadratic_bound (hc : Centered F) (hF : SignTable F) :
   rw [reread_eq]
   linarith only [he, hw, gain_sq_le F]
 
+end Scores
+
+/-! ## Conditioning on the actual holdings -/
+
+section Conditioning
+
+variable {A B : Type*} [Fintype A] [Fintype B]
+
+open Classical in
+def atom (a : A) : ℝ := 𝔼 r, if r = a then (1 : ℝ) else 0
+
+open Classical in
+/-- The first factor is held. The second contains all unobserved inputs. -/
+def conditional (a : A) (Y : A → B → ℝ) : ℝ :=
+  (𝔼 r, 𝔼 b, if r = a then Y r b else 0) / atom a
+
+theorem atom_eq (a : A) : atom a = 1 / (Fintype.card A : ℝ) := by
+  classical
+  rw [atom, Fintype.expect_eq_sum_div_card]
+  simp
+
+theorem conditional_eq (a : A) (Y : A → B → ℝ) : conditional a Y = 𝔼 b, Y a b := by
+  classical
+  let : Nonempty A := ⟨a⟩
+  have h (b : B) : (𝔼 r, if r = a then Y r b else 0) = Y a b / (Fintype.card A : ℝ) := by
+    rw [Fintype.expect_eq_sum_div_card]
+    simp
+  rw [conditional, atom_eq, expect_comm]
+  simp only [h, ← expect_div]
+  field_simp
+
+end Conditioning
+
+/-- A disturbance may use both complete inputs and the hidden kick.
+It replaces the touched part of the conjugate input, leaving the rest fixed. -/
+abbrev Disturbance (U V : Type*) := U → V → (U × V) → U → U
+
+def after (L : Disturbance U V) (u : U) (v : V) (z : U × V) (k : U) : ℝ :=
+  F (L u v z k) z.2
+
+def FixedColumn (h : V) : Prop := ∀ s t, F s h = F t h
+
+/-- Constancy characterizes retention on every completion for all confined changes. -/
+theorem retention_iff (u : U) (z : U × V) :
+    FixedColumn F z.2 ↔ ∀ L v k, after F L u v z k = F z.1 z.2 := by
+  constructor
+  · exact fun h L v k => h (L u v z k) z.1
+  · intro h s t
+    have hs := h (fun _ _ _ _ => s) z.2 u
+    have ht := h (fun _ _ _ _ => t) z.2 u
+    exact hs.trans ht.symm
+
+section Records
+
+variable [Fintype U] [Fintype V]
+
+/-- Receiver holds only the corrected pointer. Unobserved inputs are v, z, k. -/
+def receiverGain (u : U) : ℝ :=
+  |conditional u (fun r (p : V × (U × V) × U) => F r p.1)|
+
+/-- With the prior z also held, the unobserved inputs are v and k. -/
+def heldMean (Y : U → V → (U × V) → U → ℝ) (u : U) (z : U × V) : ℝ :=
+  conditional (u, z) (fun r (p : V × U) => Y r.1 p.1 r.2 p.2)
+
+def jointGain (u : U) (z : U × V) : ℝ := |heldMean (fun r v _ _ => F r v) u z|
+def heldLoss (L : Disturbance U V) (u : U) (z : U × V) : ℝ :=
+  1 - |heldMean (after F L) u z|
+def keep (L : Disturbance U V) (u : U) (z : U × V) : ℝ :=
+  heldMean (fun r v w k => if after F L r v w k = F w.1 w.2 then 1 else 0) u z
+
+theorem heldMean_eq (Y : U → V → (U × V) → U → ℝ) (u : U) (z : U × V) :
+    heldMean Y u z = 𝔼 v, 𝔼 k, Y u v z k := by
+  rw [heldMean, conditional_eq]
+  exact expect_product univ univ _
+
+theorem record_mass (u : U) (z : U × V) :
+    atom (u, z) = 1 / ((Fintype.card U : ℝ) ^ 2 * Fintype.card V) ∧ 0 < atom (u, z) := by
+  let : Nonempty U := ⟨u⟩
+  let : Nonempty V := ⟨z.2⟩
+  rw [atom_eq, Fintype.card_prod, Fintype.card_prod, Nat.cast_mul, Nat.cast_mul,
+    ← mul_assoc, ← sq]
+  exact ⟨rfl, by positivity⟩
+
+theorem gains_eq (u : U) (z : U × V) :
+    receiverGain F u = |row F u| ∧ jointGain F u z = |row F u| := by
+  let : Nonempty U := ⟨u⟩
+  let : Nonempty V := ⟨z.2⟩
+  constructor
+  · rw [receiverGain, conditional_eq, ← univ_product_univ, expect_product]
+    simp only [Fintype.expect_const, row]
+  · simp only [jointGain, heldMean_eq, Fintype.expect_const, row]
+
+theorem protected_record (hF : SignTable F) (L : Disturbance U V) (u : U) (z : U × V)
+    (h : FixedColumn F z.2) :
+    heldMean (after F L) u z = F z.1 z.2 ∧ keep F L u z = 1 ∧ heldLoss F L u z = 0 := by
+  let : Nonempty U := ⟨u⟩
+  let : Nonempty V := ⟨z.2⟩
+  have hk := (retention_iff F u z).mp h L
+  have ha : |F z.1 z.2| = 1 := by
+    rcases hF z.1 z.2 with e | e <;> rw [e] <;> norm_num
+  simp only [keep, heldLoss, heldMean_eq, hk, Fintype.expect_const, ha, if_true, sub_self,
+    and_self]
+
+end Records
+
 end CollectiveReadout
 
 #print axioms CollectiveReadout.score_le_gain
@@ -186,3 +293,10 @@ end CollectiveReadout
 #print axioms CollectiveReadout.projection_identity
 #print axioms CollectiveReadout.gain_sq_le
 #print axioms CollectiveReadout.quadratic_bound
+#print axioms CollectiveReadout.atom_eq
+#print axioms CollectiveReadout.conditional_eq
+#print axioms CollectiveReadout.retention_iff
+#print axioms CollectiveReadout.heldMean_eq
+#print axioms CollectiveReadout.record_mass
+#print axioms CollectiveReadout.gains_eq
+#print axioms CollectiveReadout.protected_record
