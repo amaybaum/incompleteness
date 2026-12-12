@@ -280,6 +280,261 @@ theorem protected_record (hF : SignTable F) (L : Disturbance U V) (u : U) (z : U
 
 end Records
 
+/-! ## Majority and positive support -/
+
+namespace Majority
+
+/-- A word is the set of its positive coordinates. -/
+abbrev W (j : ℕ) := Finset (Fin j)
+
+variable {j m ℓ : ℕ}
+
+def margin (w : W j) : ℤ := 2 * (w.card : ℤ) - j
+
+/-- Majority is used on odd total sizes. -/
+def label (u : W m) (v : W ℓ) : ℝ := if 0 < margin u + margin v then 1 else -1
+
+/-- Smallest positive signed sum for a nonempty touched block. -/
+def target (m : ℕ) : ℤ := if m % 2 = 1 then 1 else 2
+
+private theorem margin_bounds (w : W j) : -(j : ℤ) ≤ margin w ∧ margin w ≤ j := by
+  have := card_finset_fin_le w
+  unfold margin
+  omega
+
+private theorem margin_compl (w : W j) : margin wᶜ = -margin w := by
+  have := card_finset_fin_le w
+  rw [margin, card_compl, Fintype.card_fin, margin]
+  omega
+
+private theorem average_compl (f : W j → ℝ) : (𝔼 w, f wᶜ) = 𝔼 w, f w := by
+  let e : Equiv.Perm (W j) := ⟨compl, compl, compl_compl, compl_compl⟩
+  exact Fintype.expect_equiv e _ _ fun _ => rfl
+
+private theorem no_tie (hn : Odd (m + ℓ)) (u : W m) (v : W ℓ) : margin u + margin v ≠ 0 := by
+  obtain ⟨i, hi⟩ := hn
+  unfold margin
+  omega
+
+private theorem row_compl (hn : Odd (m + ℓ)) (u : W m) :
+    row (@label m ℓ) uᶜ = -row (@label m ℓ) u := by
+  rw [row, ← average_compl, row, ← expect_neg_distrib]
+  refine expect_congr rfl fun v _ => ?_
+  have := no_tie hn u v
+  rw [label, label, margin_compl, margin_compl]
+  by_cases h : 0 < margin u + margin v
+  · rw [if_pos h, if_neg (by omega)]
+  · rw [if_neg h, if_pos (by omega), neg_neg]
+
+theorem signs (m ℓ : ℕ) : SignTable (@label m ℓ) := by
+  intro u v
+  unfold IsSign label
+  split <;> simp
+
+theorem balanced (hn : Odd (m + ℓ)) : Centered (@label m ℓ) := by
+  have h := average_compl (row (@label m ℓ))
+  simp only [row_compl hn, expect_neg_distrib] at h
+  change (𝔼 u, row (@label m ℓ) u) = 0
+  linarith only [h]
+
+theorem outside_fixed (h : W ℓ) (hm : (m : ℤ) < |margin h|) :
+    FixedColumn (@label m ℓ) h := by
+  intro s t
+  have hs := margin_bounds s
+  have ht := margin_bounds t
+  unfold label
+  rcases lt_abs.mp hm with hp | hp
+  · rw [if_pos (by omega), if_pos (by omega)]
+  · rw [if_neg (by omega), if_neg (by omega)]
+
+/-- Probability under the full held pair, before the later reread. -/
+def eventMass (m ℓ : ℕ) : ℝ :=
+  𝔼 u : W m, 𝔼 z : W m × W ℓ,
+    if |margin u| = target m ∧ (m : ℤ) < |margin z.2| then (1 : ℝ) else 0
+
+private theorem target_exists (hm : 1 ≤ m) : ∃ u : W m, |margin u| = target m := by
+  have hn : (powersetCard (m / 2 + 1) (univ : W m)).Nonempty :=
+    powersetCard_nonempty.mpr (by
+      rw [Finset.card_fin]
+      omega)
+  obtain ⟨u, hu⟩ := hn
+  have hu' := mem_powersetCard_univ.mp hu
+  have he : margin u = target m := by
+    unfold margin target
+    split <;> omega
+  refine ⟨u, ?_⟩
+  rw [he, abs_of_nonneg]
+  unfold target
+  split <;> norm_num
+
+theorem event_mass (hm : 1 ≤ m) (hl : m < ℓ) :
+    eventMass m ℓ =
+      (𝔼 u : W m, if |margin u| = target m then (1 : ℝ) else 0) *
+      (𝔼 h : W ℓ, if (m : ℤ) < |margin h| then (1 : ℝ) else 0) ∧
+    0 < eventMass m ℓ := by
+  constructor
+  · rw [eventMass, Fintype.expect_mul_expect]
+    refine expect_congr rfl fun u _ => ?_
+    let e (h : W ℓ) := if |margin u| = target m ∧ (m : ℤ) < |margin h| then (1 : ℝ) else 0
+    have hh : (𝔼 z : W m × W ℓ, e z.2) = 𝔼 h, e h :=
+      (expect_product' univ univ (fun (_ : W m) h => e h)).trans (Fintype.expect_const _)
+    refine hh.trans (expect_congr rfl fun h _ => ?_)
+    unfold e
+    by_cases hu : |margin u| = target m <;> simp [hu]
+  · obtain ⟨u, hu⟩ := target_exists hm
+    have hh : (m : ℤ) < |margin (univ : W ℓ)| := by
+      apply lt_of_lt_of_le _ (le_abs_self _)
+      rw [margin, Finset.card_fin]
+      omega
+    refine expect_pos' (fun _ _ => expect_nonneg fun _ _ => ?_) ⟨u, mem_univ _, ?_⟩
+    · split <;> norm_num
+    · refine expect_pos' (fun _ _ => ?_) ⟨(∅, univ), mem_univ _, ?_⟩
+      · split <;> norm_num
+      · rw [if_pos ⟨hu, hh⟩]
+        exact zero_lt_one
+
+/-! ### Gain at the stipulated holdings -/
+
+/-- Probability that a fresh outside sum lies strictly between the margins. -/
+def band (ℓ : ℕ) (q : ℤ) : ℝ :=
+  𝔼 v : W ℓ, if |margin v| < q then (1 : ℝ) else 0
+
+private theorem band_nonneg (ℓ : ℕ) (q : ℤ) : 0 ≤ band ℓ q := by
+  refine expect_nonneg fun _ _ => ?_
+  split <;> norm_num
+
+private theorem paired (hn : Odd (m + ℓ)) (u : W m) (hu : 0 ≤ margin u) (v : W ℓ) :
+    label u v + label u vᶜ = 2 * (if |margin v| < margin u then (1 : ℝ) else 0) := by
+  have hp := no_tie hn u v
+  have hm := no_tie hn u vᶜ
+  rw [margin_compl] at hm
+  rw [label, label, margin_compl]
+  by_cases h : |margin v| < margin u
+  · rw [if_pos h]
+    have := abs_lt.mp h
+    rw [if_pos (by omega), if_pos (by omega)]
+    norm_num
+  · rw [if_neg h]
+    rw [abs_lt] at h
+    by_cases hs : 0 < margin u + margin v
+    · rw [if_pos hs, if_neg (by omega)]
+      norm_num
+    · rw [if_neg hs, if_pos (by omega)]
+      norm_num
+
+private theorem row_nonneg_margin (hn : Odd (m + ℓ)) (u : W m) (hu : 0 ≤ margin u) :
+    row (@label m ℓ) u = band ℓ (margin u) := by
+  have h : (𝔼 v : W ℓ, (label u v + label u vᶜ)) = 2 * band ℓ (margin u) := by
+    simp only [paired hn u hu, ← mul_expect, band]
+  rw [expect_add_distrib, average_compl (label u)] at h
+  unfold row
+  linarith only [h]
+
+theorem abs_row (hn : Odd (m + ℓ)) (u : W m) :
+    |row (@label m ℓ) u| = band ℓ |margin u| := by
+  by_cases h : 0 ≤ margin u
+  · rw [row_nonneg_margin hn u h, abs_of_nonneg h, abs_of_nonneg (band_nonneg _ _)]
+  · have hp : 0 ≤ margin uᶜ := by
+      rw [margin_compl]
+      omega
+    rw [← abs_neg, ← row_compl hn, row_nonneg_margin hn uᶜ hp, abs_of_nonneg (band_nonneg _ _),
+      margin_compl, abs_of_neg (lt_of_not_ge h)]
+
+/-- The central layer of 2j votes, under independent fair signs. -/
+def central (j : ℕ) : ℝ := (Nat.centralBinom j : ℝ) / 4 ^ j
+
+private theorem layer (n r : ℕ) :
+    (𝔼 w : W n, if w.card = r then (1 : ℝ) else 0) = (Nat.choose n r : ℝ) / 2 ^ n := by
+  simp only [Fintype.expect_eq_sum_div_card, sum_boole, univ_filter_card_eq,
+    card_powersetCard, Finset.card_fin, Fintype.card_finset, Fintype.card_fin, Nat.cast_pow,
+    Nat.cast_ofNat]
+
+theorem band_even (j : ℕ) : band (2 * j) 1 = central j := by
+  have h (v : W (2 * j)) : |margin v| < 1 ↔ v.card = j := by
+    rw [abs_lt, margin]
+    omega
+  simp only [band, h, layer, central, Nat.centralBinom_eq_two_mul_choose, pow_mul]
+  norm_num
+
+theorem band_odd (j : ℕ) : band (2 * j + 1) 2 = 2 * central (j + 1) := by
+  have h (v : W (2 * j + 1)) : (if |margin v| < 2 then (1 : ℝ) else 0) =
+      (if v.card = j then 1 else 0) + (if v.card = j + 1 then 1 else 0) := by
+    simp only [abs_lt, margin]
+    by_cases hj : v.card = j
+    · rw [if_pos (by omega), if_pos hj, if_neg (by omega), add_zero]
+    · rw [if_neg hj, zero_add]
+      by_cases hs : v.card = j + 1
+      · rw [if_pos (by omega), if_pos hs]
+      · rw [if_neg (by omega), if_neg hs]
+  simp only [band, h, expect_add_distrib, layer, Nat.choose_symm_half]
+  rw [central, Nat.centralBinom_eq_two_mul_choose, show 2 * (j + 1) = 2 * j + 1 + 1 by omega,
+    Nat.choose_succ_succ', Nat.choose_symm_half, Nat.cast_add, pow_succ, pow_mul,
+    show (2 : ℝ) ^ 2 = 4 by norm_num, pow_succ]
+  ring
+
+private theorem central_pos (j : ℕ) : 0 < central j := by
+  exact div_pos (by exact_mod_cast Nat.centralBinom_pos j) (by positivity)
+
+private theorem central_step (j : ℕ) :
+    (2 * (j : ℝ) + 2) * central (j + 1) = (2 * (j : ℝ) + 1) * central j := by
+  have h : ((j : ℝ) + 1) * Nat.centralBinom (j + 1) =
+      2 * (2 * (j : ℝ) + 1) * Nat.centralBinom j := by
+    exact_mod_cast Nat.succ_mul_centralBinom_succ j
+  unfold central
+  rw [pow_succ]
+  field_simp
+  linarith only [h]
+
+theorem central_bound (j : ℕ) : (2 * (j : ℝ) + 1) * central j ^ 2 ≤ 1 := by
+  induction j with
+  | zero => norm_num [central]
+  | succ j ih =>
+    rw [Nat.cast_succ]
+    apply le_of_mul_le_mul_left _ (show 0 < (2 * (j : ℝ) + 2) ^ 2 by positivity)
+    calc
+      _ = (2 * (j : ℝ) + 3) * ((2 * j + 2) * central (j + 1)) ^ 2 := by ring
+      _ = (2 * (j : ℝ) + 3) * (2 * j + 1) * ((2 * j + 1) * central j ^ 2) := by
+        rw [central_step]
+        ring
+      _ ≤ (2 * (j : ℝ) + 3) * (2 * j + 1) * 1 := mul_le_mul_of_nonneg_left ih (by positivity)
+      _ ≤ _ := by linarith only
+
+/-- Both parity cases give positive gain with a bound uniform in the touched size. -/
+theorem target_bound (hn : Odd (m + ℓ)) :
+    0 < band ℓ (target m) ∧ ((ℓ : ℝ) + 1) * band ℓ (target m) ^ 2 ≤ 4 := by
+  obtain ⟨k, hk⟩ := hn
+  by_cases hm : m % 2 = 1
+  · obtain ⟨j, rfl⟩ : ∃ j, ℓ = 2 * j := ⟨ℓ / 2, by omega⟩
+    rw [target, if_pos hm, band_even]
+    refine ⟨central_pos _, ?_⟩
+    rw [Nat.cast_mul, Nat.cast_ofNat]
+    exact (central_bound j).trans (by norm_num)
+  · obtain ⟨j, rfl⟩ : ∃ j, ℓ = 2 * j + 1 := ⟨ℓ / 2, by omega⟩
+    rw [target, if_neg hm, band_odd]
+    refine ⟨mul_pos (by norm_num) (central_pos _), ?_⟩
+    have hb := central_bound (j + 1)
+    rw [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+    rw [Nat.cast_add, Nat.cast_one] at hb
+    linarith only [hb, sq_nonneg (central (j + 1))]
+
+/-- On a positive-mass event the full prior and raw read protect the sign against
+every confined disturbance. Both gain conventions give the same finite bound. -/
+theorem protected_majority (hm : 1 ≤ m) (hl : m < ℓ) (hn : Odd (m + ℓ)) :
+    0 < eventMass m ℓ ∧
+    ∀ (L : Disturbance (W m) (W ℓ)) (u : W m) (z : W m × W ℓ),
+      |margin u| = target m → (m : ℤ) < |margin z.2| →
+      keep label L u z = 1 ∧ heldLoss label L u z = 0 ∧
+      0 < receiverGain (@label m ℓ) u ∧ receiverGain (@label m ℓ) u = jointGain label u z ∧
+      jointGain label u z = band ℓ (target m) ∧
+      ((ℓ : ℝ) + 1) * receiverGain (@label m ℓ) u ^ 2 ≤ 4 := by
+  refine ⟨(event_mass hm hl).2, fun L u z hu hh => ?_⟩
+  obtain ⟨_, hk, hd⟩ := protected_record label (signs m ℓ) L u z (outside_fixed z.2 hh)
+  obtain ⟨hg, hg'⟩ := gains_eq label u z
+  rw [hg, hg', abs_row hn, hu]
+  exact ⟨hk, hd, (target_bound hn).1, rfl, rfl, (target_bound hn).2⟩
+
+end Majority
+
 end CollectiveReadout
 
 #print axioms CollectiveReadout.score_le_gain
@@ -300,3 +555,13 @@ end CollectiveReadout
 #print axioms CollectiveReadout.record_mass
 #print axioms CollectiveReadout.gains_eq
 #print axioms CollectiveReadout.protected_record
+#print axioms CollectiveReadout.Majority.signs
+#print axioms CollectiveReadout.Majority.balanced
+#print axioms CollectiveReadout.Majority.outside_fixed
+#print axioms CollectiveReadout.Majority.event_mass
+#print axioms CollectiveReadout.Majority.abs_row
+#print axioms CollectiveReadout.Majority.band_even
+#print axioms CollectiveReadout.Majority.band_odd
+#print axioms CollectiveReadout.Majority.central_bound
+#print axioms CollectiveReadout.Majority.target_bound
+#print axioms CollectiveReadout.Majority.protected_majority
