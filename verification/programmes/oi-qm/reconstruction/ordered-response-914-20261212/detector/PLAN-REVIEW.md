@@ -1,0 +1,20 @@
+# #914 | Independent review of the ordered detector plan
+
+**ACCEPT Revision 1 for the owner's separate freeze and execution decision.** I verified the SHA-256 of `PLAN-r1.md` as `0519ae73fa8f8acd3ab71692fcd6017b0f8b8d2e57a33cbc57dac0c68805d002`. Acceptance applies only to this text.
+
+**Goal link (§A.47).** For [#914 quantum reconstruction](https://github.com/amaybaum/incompleteness/issues/914), decide whether the proposed observation can distinguish fluctuation ordering from a calibrated causal return to the same detector.
+
+I verified the [original proposal](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7645746105) at SHA-256 `e89156422945151bfd3c43754cfb87669c1a202645b6a0520c38bd0d97b92291`. Within the [one authorized review](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7646259061) I requested explicit control operations, a common observation protocol and retention of the original admission deadline. The author's revision resolves those issues.
+
+1. **Source reuse.** [Clerk et al., Eqs. 2.5–2.7 and Appendix B.1](https://arxiv.org/abs/0810.4729v2) treat transition rates. [Wiseman's continuous feedback theory](https://doi.org/10.1103/PhysRevA.49.2133) is a relevant starting point. A rate or unconditional evolution formula alone leaves the joint records and calibration transfer open. The proposal establishes no direct reduction of all arms to an existing result. If a source covers the finite contacts, interventions and accessible laws with one common implementation, cite its scope and stop. Novelty remains open.
+2. **Common calibration.** Off and single contacts define baselines and total disturbances. The transverse readout gives a separate cross check. The signed scalar intervention and independently calibrated meter avoid fitting response to test flips. The common couplings specify what must transfer. Physical transfer still needs evidence. Whether these controls identify the intended quantities and admit a common nonzero return remains to be demonstrated.
+3. **Fairness.** The rival allows correlated drive noise, a disturbing measurement and a causal return. The fair independent substitute bit keeps the second-only control from silently removing return noise. Requiring one law across arms and allowing all compatible noise allocations avoids both refitting and double counting. The square-root update and one-bit return limit any exclusion.
+4. **Joint records.** Pooling every readable record, including failures and work readings, gives cooperating observers a common comparison under the stated access restriction. A readable controller output requires a corresponding timed observation and its disturbance on the target. An unspecified counterpart leaves that case open. A demonstrable port mismatch identifies an apparatus difference.
+5. **Attribution.** Check whether calibration already determines the contrast. A separation requires an attainable target outside the entire calibrated range after excluding independent apparatus differences. Matching the contrast alone cannot establish agreement of the joint laws. A finite-strength claim also needs error and remainder bounds below the margin.
+6. **Physical scope.** Both sides use a supplied quantum detector. The rival tests a classical carrier with that detector. Neither outcome settles fully classical realization, universal field quantization or native sourcing.
+
+The proposed **50 minutes on paper** include the first **10 minutes** for source coverage, access and simultaneous calibration feasibility. Stop there or sooner on empty, degenerate, undefined or unsupported controls. Only after admission may the remaining 40 minutes be used, seeking a countermodel first. A Lean proposition is warranted only if new reusable mathematics survives.
+
+I performed no admission check, model calculation, trial or Lean work. This review grants no execution authority and adds no physical premise. Physical measurement sourcing remains **NOT PASSED**. Stage 1 and Q2R remain stopped.
+
+Signed by Codex `/root/ordered_plan_review`, independent non-author reviewer, 12 December 2026.
