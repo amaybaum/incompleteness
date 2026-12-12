@@ -47,7 +47,7 @@ EXEMPT_PATH = 'verification/programmes/oi-qm/reconstruction/drafts/recovered-116
 EXEMPT_BLOB = '8e5808e559cf03fd22b1beb5293902741ba148e4'
 EXEMPT_README = 'verification/programmes/oi-qm/reconstruction/drafts/recovered-1169-20261113/eoi-package/README.md'
 
-# These quoted Codex agent identifiers are attributions in six exact archived
+# These quoted Codex agent identifiers are attributions in exact archived
 # blobs. Other paths and blobs, and other text in the pinned blobs, stay in scope.
 # Owner decision: #914 comment 7607567562 (2026-12-11).
 ARCHIVED_AGENT_ATTRIBUTIONS = {
@@ -63,6 +63,13 @@ ARCHIVED_AGENT_ATTRIBUTIONS = {
         '0b6ef80c7d4ac396a51ece87ab8b3055b878675b', '`/root/preparation_geometry_plan`'),
     'verification/programmes/oi-qm/reconstruction/matched-local-records-concentration-1838-20261210/SOURCE-CONTROL.md': (
         'f36ad5e7cd10e7be8dfe31ccf3223661e7b73d93', '`/root/review_preservation_dependencies`'),
+    # Owner decision for these three signed reviews, #914 comment 7643564507 (2026-12-12).
+    'verification/programmes/oi-qm/reconstruction/boost-vac-1739-20261212/PLAN-REVIEW.md': (
+        '9af1049b9ebaa7eaa96837168725410d0989a972', '`/root/boost_plan_review`'),
+    'verification/programmes/oi-qm/reconstruction/boost-vac-1739-20261212/RESULT-REVIEW.md': (
+        'e81762f12babb92b2f2a6658f808b241c1b18421', '`/root/boost_result_review`'),
+    'verification/programmes/substratum/propagating-hidden-clock-1597-20261210/RESULT-REVIEW.md': (
+        'b1a0bd5626234ad0d1913fc0426ceb20c158dbfc', '`/root/review_propagating_clock_result`'),
 }
 
 MUTATIONS.update({
