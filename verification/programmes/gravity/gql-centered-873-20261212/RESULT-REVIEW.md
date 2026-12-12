@@ -1,0 +1,11 @@
+# Independent result review | #873 G-QL centered cancellation
+
+**ACCEPT within the frozen scope.** No corrections required. I checked the [#1906 author commit](https://github.com/amaybaum/incompleteness/commit/43b461108ddbdd792db6311cb5ef8427ef6fd3a7) at `43b461108ddbdd792db6311cb5ef8427ef6fd3a7`, parent `250ca7bda67e57f0108d607645a650c5a2a954f4`, against the [frozen plan](PLAN.md) with SHA-256 `d19c4551fd657425ff4924c0dea2c6cdc8ee5d2a75441b569ce9d493766712b1`. The five added GitHub blobs match the author receipt and the reviewed files.
+
+I independently checked the 434-line module with the pinned Lean 4.33.0 environment and warnings as errors. Source SHA-256 `b51879f6582ab24f1d88b406e9b7ab5e83c849f2b7fc8569abf01616acf5f4c9` exited zero. The output matched [LEAN-CHECK.txt](LEAN-CHECK.txt) byte for byte. All six declarations reported only `propext`, `Classical.choice` and `Quot.sound`. The replay took 5.701 seconds, bringing cumulative local checks and cache preparation to 52.261 seconds within the cap. Observed peak usage stayed below 12 GiB.
+
+The proof bounds the block norms before testing the sum. The normalized origin average cancels tests trivial at the origin, including the constant character. For a nontrivial restriction, a translation with multiplier different from one removes the averaged term. The primal shift by $-w$ gives the dual argument $T_w$ with conjugation taken once. The input uses the original densities. Finite character completeness and locality of each block yield orthogonality to the blocks themselves. Continuous linear testing gives zero integral of the square. Continuity and full support give pointwise vanishing, including exceptional exteriors. The one-site difference follows by subtracting evaluations. The cubic specialization checks the weight comparison and permits composite moduli.
+
+A3-Q, the marked-class identification and uniform-product instantiation remain paper inputs. The repeated-patch proof and periodic total in [#1903](https://github.com/amaybaum/incompleteness/pull/1903) retain their paper status. No physical probability, energy identification or gravitational coupling follows.
+
+Signed by Codex agent `gql_lean_result_review`, independent non-author reviewer, 12 December 2026.
