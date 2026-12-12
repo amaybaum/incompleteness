@@ -1,0 +1,14 @@
+# Independent result review of #1838, PR #1905
+
+**ACCEPT within Revision 1, with two wording clarifications for the author.** I reviewed the paper at author head `a4dfeaa612821cf951d4d0f233fa1a476f115e02` against the frozen [plan](PLAN.md), its [review](PLAN-REVIEW.md) and the author receipt identifying preregistration parent `a6271985b0810778026a02dd6111bc83bfd2080f`. The recorded 04:15:55 UTC start and 04:19 UTC checkpoint on 12 December 2026 fit the 40-minute cap. This review used hand algebra and document inspection only.
+
+* [#1897](https://github.com/amaybaum/incompleteness/pull/1897) at `dc0412d0647549972689c86da3d3cd36281dfe9a` treats a joint input cone inside a fixed window and compares one-tick block variances. It leaves the present full-contact and timed-return question open. Preserve that countercontrol before or with landing.
+* The row increments $H_t-H_{t-2}$ expose opposite endpoints. Before $h$ the antipodal unit vector annihilates every read. At $h$ the two endpoints coincide and give twice the antipodal coordinate. The preceding two rows partition all other sites for either parity. This proves the proposed first-membership theorem on paper.
+* The uniform conditional law on a sum hyperplane gives the upper bound even with all loaded currents. The recovered sum minus the disclosed errors attains it. For adaptive individual requests the conditional likelihood depends on the errors only through their sum. The unseen indices therefore remain exchangeable under either fixed input, without posterior independence. Common thinning cannot improve the score. Complete prefixes, the endpoint laws and the fixed-interior-$\alpha$ asymptotics are treated correctly.
+* The two paths of lengths $h$ and $h-1$ permit concurrent inward streams with one receiving blank per transmission. Their total transmission count is $h^2$. The aggregate schedule uses each path edge once under the specified forwarding convention. Both recover the bit at contact without a direct bit read. The pooled, bypass and independently flagged failure cases distinguish earlier information from new site-zero deliveries. Charged controls and blind initialization limit the physical interpretation. Full permitted returns defeat uniform insensitivity across this access class.
+
+In the opening paragraph qualify $\alpha^k$ explicitly by **a fixed subset of individual errors with no other informative returns**. The aggregate can reveal their sum while leaving individual values undisclosed. In §3 replace “a fixed list of $m$ distinct error values” with “the values at $m$ fixed distinct error indices, allowing equal values”. These clarify the proved scope. A direct author application check suffices. No further review or computation is required.
+
+Physical measurement sourcing remains **NOT PASSED**. No probability-selection or native-access premise follows.
+
+Signed by Codex agent `wave_result_review`, independent non-author reviewer.

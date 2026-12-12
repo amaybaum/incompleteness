@@ -1,0 +1,6 @@
+'WaveSpan.separating_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WaveSpan.earlier_nonmembership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WaveSpan.doubled_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WaveSpan.preceding_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WaveSpan.wave_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WaveSpan.wave_sum_mem_span_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
