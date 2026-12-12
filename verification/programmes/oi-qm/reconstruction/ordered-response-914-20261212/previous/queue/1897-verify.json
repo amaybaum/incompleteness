@@ -1,0 +1,21 @@
+{
+  "pr": 1897,
+  "head": "245812e7e94ed8c5fa768618b9106114e696a510",
+  "base": "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2",
+  "draft": true,
+  "merge_state": "clean",
+  "mergeable": true,
+  "run_id": 48937886484,
+  "ci_url": "https://github.com/amaybaum/incompleteness/actions/runs/48937886484",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "checked_sha": "245812e7e94ed8c5fa768618b9106114e696a510",
+  "updated_at": "2026-12-12T05:52:45Z",
+  "job_counts": {
+    "success": 26,
+    "skipped": 1
+  },
+  "unresolved": [],
+  "all_required_pass": true
+}

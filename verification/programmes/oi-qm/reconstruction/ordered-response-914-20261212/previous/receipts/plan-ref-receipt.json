@@ -1,0 +1,10 @@
+{
+  "branch": "research/wave-span-1838-20261212",
+  "head": "215c02738848507d4e0cad89c95bef776ee7b0a1",
+  "base": "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2",
+  "old": null,
+  "files": {
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/PLAN.md": "a8a546878f1733cf6c712e6e265e5ac5a065bff2",
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/PLAN-REVIEW.md": "e45751d14c8cdab589dfcf975d567b8c0ef94951"
+  }
+}

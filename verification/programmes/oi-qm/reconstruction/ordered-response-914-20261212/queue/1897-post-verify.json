@@ -1,0 +1,17 @@
+{
+  "pr": 1897,
+  "head": "88fbc0286486ae289896dbd8a7211d6e7ceeff17",
+  "run_id": 48941342820,
+  "ci_url": "https://github.com/amaybaum/incompleteness/actions/runs/48941342820",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "checked_sha": "88fbc0286486ae289896dbd8a7211d6e7ceeff17",
+  "updated_at": "2026-12-12T06:32:35Z",
+  "job_counts": {
+    "success": 26,
+    "skipped": 1
+  },
+  "unresolved": [],
+  "all_required_pass": true
+}

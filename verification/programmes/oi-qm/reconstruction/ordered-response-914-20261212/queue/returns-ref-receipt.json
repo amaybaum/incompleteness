@@ -1,0 +1,13 @@
+{
+  "branch": "research/wave-returns-1838-20261212",
+  "head": "02c0a007936b84ea8b01144498e230e22ecf3fc0",
+  "base": "88fbc0286486ae289896dbd8a7211d6e7ceeff17",
+  "old": "7cd32d980f4cd7ac41c345c52654e6e2551f7d31",
+  "files": {
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/PLAN-REVIEW.md": "53bc02d844b75f3b2b9d2e2e8d56e54c9a283ebd",
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/PLAN-r0.md": "9c249309d8374102c53f1dd37241169f848d3fbf",
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/PLAN.md": "7c6ce902f74beb1a7de0bfe98da6978464949cf9",
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/RESULT.md": "1aec29b234ca9b4f961180d640b3fca516230093",
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/RESULT-REVIEW.md": "5318edb2670ee591af484e08a373247e2e9f5013"
+  }
+}

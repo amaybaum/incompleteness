@@ -1,0 +1,15 @@
+{
+  "pr": "https://github.com/amaybaum/incompleteness/pull/1889",
+  "head": "3452f8afae6a79d531bafc767351a1f2ca581c04",
+  "merge": "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2",
+  "parents": [
+    "b95bd3fc815cd824cfe589cd5a2babd6e3e66442",
+    "3452f8afae6a79d531bafc767351a1f2ca581c04"
+  ],
+  "tree": "d5c81b1240e53687bd3a19e82db9accac6766afe",
+  "merged": "2026-12-12T05:34:52Z",
+  "commit_message": "Merge pull request #1889 from amaybaum/research/reciprocal-coexistence-914-20261210\n\nPreserve the reciprocal coexistence result and its seven archived files. Owner amaybaum approved the normal merge at 3452f8afae6a79d531bafc767351a1f2ca581c04 on 2026-12-12. Decision on #1889, comment 7645490354.",
+  "exact_message": true,
+  "exact_files": true,
+  "main": "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2"
+}

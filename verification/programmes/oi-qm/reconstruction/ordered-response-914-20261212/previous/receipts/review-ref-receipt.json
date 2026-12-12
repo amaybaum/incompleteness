@@ -1,0 +1,16 @@
+{
+  "branch": "research/wave-span-1838-20261212",
+  "head": "a827aaf715347e043de8c6f04a20a10f4e9ae277",
+  "base": "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2",
+  "old": "b9114ccae00a136cd21c78fbb8246c85176fe0a9",
+  "files": {
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/BUILD.md": "5e45e6b4aeec0acd8933a381ea603f180d7c638a",
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/LEAN-CHECK.txt": "90425c3ad64b17ee0804c65becedb3d0fb112801",
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/PLAN-REVIEW.md": "e45751d14c8cdab589dfcf975d567b8c0ef94951",
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/PLAN.md": "a8a546878f1733cf6c712e6e265e5ac5a065bff2",
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/RESULT.md": "5b4926f696b044cbfa607d9c1fc888211c7042ec",
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/WaveSpan.lean": "c28b0d9aeeb49d313c7b0f5950ea8ba211d5268c",
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/lake-manifest.snapshot.json": "9ca69c0c9ae1693751eeebc8689313c42e5d638d",
+    "verification/programmes/oi-qm/reconstruction/wave-span-1838-20261212/RESULT-REVIEW.md": "237dbda7ab96b707dba7a441bf4fcc5518b41871"
+  }
+}

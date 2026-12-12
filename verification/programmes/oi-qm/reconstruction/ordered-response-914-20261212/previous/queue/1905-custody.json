@@ -1,0 +1,16 @@
+{
+  "pr": 1905,
+  "head": "7cd32d980f4cd7ac41c345c52654e6e2551f7d31",
+  "branch": "research/wave-returns-1838-20261212",
+  "against": "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2",
+  "behind": 11,
+  "files": {
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/PLAN-REVIEW.md": "53bc02d844b75f3b2b9d2e2e8d56e54c9a283ebd",
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/PLAN-r0.md": "9c249309d8374102c53f1dd37241169f848d3fbf",
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/PLAN.md": "7c6ce902f74beb1a7de0bfe98da6978464949cf9",
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/RESULT.md": "1aec29b234ca9b4f961180d640b3fca516230093",
+    "verification/programmes/oi-qm/reconstruction/wave-returns-1838-20261212/RESULT-REVIEW.md": "5318edb2670ee591af484e08a373247e2e9f5013"
+  },
+  "matches_previous": true,
+  "merge_approval": false
+}

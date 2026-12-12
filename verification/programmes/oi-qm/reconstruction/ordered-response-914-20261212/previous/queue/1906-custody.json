@@ -1,0 +1,19 @@
+{
+  "pr": 1906,
+  "head": "207c799aaa7d859789f55cea004aef58d08fcfcb",
+  "branch": "research/gql-centered-873-20261212",
+  "against": "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2",
+  "behind": 6,
+  "files": {
+    "verification/programmes/gravity/gql-centered-873-20261212/BUILD.md": "d5ffa834552dc7842714111131671edf13122e21",
+    "verification/programmes/gravity/gql-centered-873-20261212/GQLCentered.lean": "305ad09258febb3ddc7ff1c262cf6c860a8a266d",
+    "verification/programmes/gravity/gql-centered-873-20261212/LEAN-CHECK.txt": "f9e3c2e428489bb60ac1f26d1cf29877e14eba7a",
+    "verification/programmes/gravity/gql-centered-873-20261212/PLAN-REVIEW.md": "14e488f211649ffbd2053a700575056d9688c488",
+    "verification/programmes/gravity/gql-centered-873-20261212/PLAN.md": "4c490728ede22c53eb1f313de3bd921366514dba",
+    "verification/programmes/gravity/gql-centered-873-20261212/RESULT.md": "8055d7a929cb574d0461858f92e03b7b829a9680",
+    "verification/programmes/gravity/gql-centered-873-20261212/lake-manifest.snapshot.json": "9ca69c0c9ae1693751eeebc8689313c42e5d638d",
+    "verification/programmes/gravity/gql-centered-873-20261212/RESULT-REVIEW.md": "77103fc79ef5c8172c48ffd2a9c1dae1813e3e67"
+  },
+  "matches_previous": true,
+  "merge_approval": false
+}

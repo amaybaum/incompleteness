@@ -1,0 +1,7 @@
+{"seq": 1, "kind": "preflight", "exit": 0, "wall_seconds": 0.104, "peak_kib": 86752, "source": "0cbc0b0e7948b1d29cfa64bdfb8302ab42b0a21eb874eb464c1dc48cb6718558"}
+{"seq": 2, "kind": "cache", "exit": 0, "wall_seconds": 3.474, "peak_kib": 960924, "source": "0cbc0b0e7948b1d29cfa64bdfb8302ab42b0a21eb874eb464c1dc48cb6718558"}
+{"seq": 3, "kind": "check", "exit": 1, "wall_seconds": 3.171, "peak_kib": 2832456, "source": "bf88692f7024210df231494e26a07014c162aa58acb7469b3ba3cc7fc1d21ce3"}
+{"seq": 4, "kind": "check", "exit": 1, "wall_seconds": 2.54, "peak_kib": 2840412, "source": "dd7876c12f3fe13eb79f22b790134f1c9b7f5ed58aec74c5924f1d06c8926fa1"}
+{"seq": 5, "kind": "check", "exit": 1, "wall_seconds": 2.545, "peak_kib": 2847484, "source": "e4bfcff3c701ed1581d3e7fb40369138bc2758e9e9048a8e008d082c6705e1de"}
+{"seq": 6, "kind": "check", "exit": 0, "wall_seconds": 2.344, "peak_kib": 2843732, "source": "da3be00d3c7bc0a84bbbdf34d74248936f8bb518aaa82960adbde5ca712e23af"}
+{"seq": 7, "kind": "check", "exit": 0, "wall_seconds": 2.757, "peak_kib": 2839220, "source": "da3be00d3c7bc0a84bbbdf34d74248936f8bb518aaa82960adbde5ca712e23af"}

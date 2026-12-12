@@ -1,0 +1,13 @@
+{
+  "branch": "research/matched-local-records-concentration-1838-20261210",
+  "head": "245812e7e94ed8c5fa768618b9106114e696a510",
+  "base": "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2",
+  "old": "dc0412d0647549972689c86da3d3cd36281dfe9a",
+  "files": {
+    "verification/programmes/oi-qm/reconstruction/matched-local-records-concentration-1838-20261210/PLAN-REVIEW.md": "8a42b451e0173f1ba74b83cf9b98b075b53e536b",
+    "verification/programmes/oi-qm/reconstruction/matched-local-records-concentration-1838-20261210/PLAN.md": "37f3f23905c68325d49fa0f6646562eccbc41f10",
+    "verification/programmes/oi-qm/reconstruction/matched-local-records-concentration-1838-20261210/RESULT-REVIEW.md": "b511658d037ea422f55f393d4bd25fd1b6f54a7e",
+    "verification/programmes/oi-qm/reconstruction/matched-local-records-concentration-1838-20261210/RESULT.md": "8f365d4b55afceacc931cd321d3cf5519dc5bba0",
+    "verification/programmes/oi-qm/reconstruction/matched-local-records-concentration-1838-20261210/SOURCE-CONTROL.md": "f36ad5e7cd10e7be8dfe31ccf3223661e7b73d93"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pr": "https://github.com/amaybaum/incompleteness/pull/1897",
+  "head": "245812e7e94ed8c5fa768618b9106114e696a510",
+  "merge": "88fbc0286486ae289896dbd8a7211d6e7ceeff17",
+  "parents": [
+    "7e2a6d61bce3b2aafc35b32a4bd5b574f03729b2",
+    "245812e7e94ed8c5fa768618b9106114e696a510"
+  ],
+  "tree": "586bde658175091950eb26175ee98acd78c7fec0",
+  "merged": "2026-12-12T06:24:08Z",
+  "commit_message": "Merge pull request #1897 from amaybaum/research/matched-local-records-concentration-1838-20261210\n\nPreserve the matched local records and concentration result with its five archived files. Owner amaybaum approved the normal merge at 245812e7e94ed8c5fa768618b9106114e696a510 on 2026-12-12. Decision on #1897, comment 7646270347.",
+  "exact_message": true,
+  "exact_files": true,
+  "main": "88fbc0286486ae289896dbd8a7211d6e7ceeff17"
+}

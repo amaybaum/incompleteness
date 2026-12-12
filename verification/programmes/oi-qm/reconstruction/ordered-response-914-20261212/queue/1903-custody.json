@@ -1,0 +1,18 @@
+{
+  "pr": 1903,
+  "head": "da237a3f1b551343fa639ca46ef9b73c3137f8b9",
+  "branch": "research/gql-873-20261212",
+  "against": "88fbc0286486ae289896dbd8a7211d6e7ceeff17",
+  "behind": 18,
+  "draft": true,
+  "state": "open",
+  "files": {
+    "verification/programmes/gravity/gql-873-20261212/PLAN-DECISION.md": "c540f5bdde3769a691dc862d04d71ba35bcba6ce",
+    "verification/programmes/gravity/gql-873-20261212/PLAN-r0.md": "f83dab8a92af9e7a771769458fc2771358458546",
+    "verification/programmes/gravity/gql-873-20261212/PLAN.md": "c0022b4246064d89c53a3bf589231f04b4554638",
+    "verification/programmes/gravity/gql-873-20261212/RESULT-REVIEW.md": "adc234cd514a281f77e6bc8e7403f919e162d3dd",
+    "verification/programmes/gravity/gql-873-20261212/RESULT.md": "198fb7743d01bd93ae5da2b2132d9ce0c1071db6"
+  },
+  "matches_previous": true,
+  "merge_approval": false
+}
