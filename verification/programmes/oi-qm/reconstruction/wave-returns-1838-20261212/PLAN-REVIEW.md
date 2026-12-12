@@ -1,0 +1,15 @@
+# #1838 | Independent plan review
+
+**ACCEPT WITH REQUIRED CLARIFICATIONS** · 12 December 2026. Reviewed draft r0, SHA-256 `100b9a2ba30213483cee2ba4476c31e7f5d1a4b25029a8e900eb467e0c8942c1`, against [owner section C](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7643564507) and the paper and review at [#1897](https://github.com/amaybaum/incompleteness/pull/1897), head `dc0412d0647549972689c86da3d3cd36281dfe9a`.
+
+**Scientific value.** #1897 matches complete histories whose combined input cone fits one fixed window, then compares one-tick block variances. It leaves open the timed observability of a global functional after wave contact and its relation to causal recovery of preparation records. Treat convolution, the linear quotient, data processing for common thinning and monotonicity under prefix retention as inputs. State the uniform-seed image criterion conditional on the other inputs. Extra averaging can add symmetries. Apply the independent-error formula before conditioning on a wave transcript, never as a posterior independence assertion.
+
+**Clarify before freeze.**
+
+1. Fix the scored experiment. For each N and T compare TV of the *joint law* at site zero under the same predetermined schedule in both preparations. Specify that the full record includes cut zero and all cuts through T. Define the best allowed access by a supremum over common schedules and policies in each stated class. Compare growing N at specified horizons relative to contact and wave recovery. Keep the pooled observer record separate. A revealing bypass is a control and cannot discharge the wave question by itself.
+2. Fix one timing convention for individual, aggregated and direct returns. State when a sent trit becomes available, when a reversible local combination may be forwarded, whether wave updates have their own channels and which records are readable before cut zero. Price these grants. Separate a constructive aggregate schedule from any optimality claim. A rate bound alone is insufficient evidence for excluding compression. A failure flag cannot erase a record already held.
+3. Keep the 40-minute priority on the exact wave span criterion and its observable consequence for fixed causal returns. Include the communication and cooperator controls, allowing an explicit unresolved timing gap if necessary. The minimal future Lean statement is the first all-ones row membership, including nonmembership at every earlier cut, on the initial-current space with previous slice zero. Allow no membership through the tested horizon. No proof of the convolution identity or separate routing optimization programme is needed.
+
+These clarifications fix interpretation within r0. Author application check and a revised digest suffice. Return for separate owner freeze and execution approval. No wave or transport calculation, trial or formalization was performed. Physical measurement sourcing remains NOT PASSED.
+
+Signed by Codex agent `scale_plan_review`, independent non-author reviewer.
