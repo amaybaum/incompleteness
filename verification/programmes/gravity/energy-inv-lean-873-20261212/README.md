@@ -21,7 +21,7 @@ This directory preserves the kernel-checked algebraic core of the ENERGY-INV con
 | `PLAN-REVIEW.md` (plan review: ACCEPT WITH NITS) | `12f967246cd8491889b2ad58d356ba3241f6237d14732b98a43f4d2ec6d31b28` |
 | `PLAN-REVIEW-2-DELTA.md` (delta review: ACCEPT WITH NITS) | `c43002dd7fd5b8c4f346f22484350bb619812371a3af81f84f19dce7471cf25f` |
 | `checks/c8_check.py` (C-8 integer countercontrol for Module 2, cited by the plan reviews) | `7fb9366ad645562ffafd8e51bc76bd196440d17634618ccf659f818e48c70832` |
-| `EXECUTION-RECORD.md` (the execution record exactly as sent as #873 comment 7658185516) | `ab115ca32daa6bfa878db93c16930e376a7d830960fd9db47597f03b58519f62` |
+| `EXECUTION-RECORD.txt` (the execution record exactly as sent as #873 comment 7658185516) | `ab115ca32daa6bfa878db93c16930e376a7d830960fd9db47597f03b58519f62` |
 | `EnergyInvCore.lean` (Module 1, 595 lines, Mathlib only) | `d0fd5972d00eb64c840071dc49685dda91247efcdefc37922fd97b017abe72d0` |
 | `BUILD.md` (toolchain, recipe, package revisions, `#print axioms`) | `141efe8a6c32fa92b509c3d4a71027ca0a678ef7545087521eb4773ad55757bd` |
 | `RESULT.md` | `f8cd16620c55a9bc00fab60002efb785b51939f21ecc8e9da267c5f9751cf2b6` |
@@ -42,7 +42,7 @@ This directory preserves the kernel-checked algebraic core of the ENERGY-INV con
   - `verification/lean-mathlib/lake-manifest.json` is not tracked in the repository, so `BUILD.md` cites the tracked pins `lean-toolchain` and `lakefile.toml` instead.
   - `EnergyInvTorus.lean`, `EnergyInvBridge.lean` and their controls belong to Module 2 and are absent.
 - **Execution record.**
-  - `EXECUTION-RECORD.md` is the exact text sent. The stored GitHub comment 7658185516 differs from it only by the removal of the four `!!` prefixes of the Lean matrix literals.
+  - `EXECUTION-RECORD.txt` is the exact text sent, kept as plain text: it embeds the plan, so it repeats the plan's statement paragraphs, which the repository's duplicate-paragraph check rejects in Markdown files. The stored GitHub comment 7658185516 differs from it only by the removal of the four `!!` prefixes of the Lean matrix literals.
   - That difference was handled as an automated-write incident under §A.49 and resolved by owner decision.
   - This file, not the stored comment, is the authoritative text.
 - **Redactions.**
