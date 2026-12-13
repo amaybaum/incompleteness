@@ -1,0 +1,37 @@
+# #914 · Can one extra choice on each side expose coherence between the five calibrated sectors?
+
+**Goal link (§A.47).** Decide whether the apparently classical observations in [#1933][cs] can belong to a demonstrably quantum experiment in which the failure of a common classical explanation is visible only across a larger choice of measurements. This screens a possible target for the [OI physical sector][target]. No change to the retired gain target. Proposed paper comparison only, pending owner approval.
+
+## Benchmark and question
+
+[Collins and Gisin][cg] give a quantum Bell violation beyond the reach of two-setting CHSH tests. Their example supplies the general benchmark. It does not supply the calibrated experiment below. [#1933][cs] forces a common five-word explanation for all Bob policies while Alice has only the old choices. It does not certify that the source has actually lost coherence between the five alternatives.
+
+Can a single finite-dimensional quantum realization extend the exact separate-bit experiment by **one binary setting per wing**, with a Bell-local model for every restriction to two settings per wing but no single Bell-local model for all five by five setting pairs? Can the distinction survive complete dephasing between the calibrated sectors? The controls below are required for attribution.
+
+## Fixed interface
+
+* Use one setting-independent bipartite state including ancillary systems. Both choices occur after distribution, independently of the source and each other, with full support. Use local binary POVMs on the same state, in arbitrary finite dimension. Every setting is an alternative on that trial. Do not first read or physically copy a word. No postselection, heralding, inter-wing channel or later rescue.
+* Keep Alice's four settings $t=0,1,2,3$ with outputs $A,B$ and Bob's four bit questions $j=0,1,2,3$ with outputs $0,1$. For each old pair use exactly $\Pr(B|t)=2/5$, $\Pr(0|j)=1/5$, and $\Pr(B,0|t,j)=\mathbf1_{\{j\in\{-t,3-t\}\}}/5$ modulo four. This fixes the old joint probabilities. Alice's new choice and Bob's new choice each return a sign. Their marginals and all new joint entries must come from the same realization. No extra cross tie, gain condition or physically available whole-word reader.
+* These are complete ideal binary records. Setting and schedule fields are fixed locally, and all failures, missing choices, escape and ancillary public flags outside the stipulated records have zero mass. Retain every start. A nonzero extra record breaks this comparison. Require no remote dependence of each complete local law. No conclusion for approximate calibration or for observed data stripped of accessible side information.
+
+## How to decide it
+
+1. **Admission, at most 8 minutes.** Check [Fine][fine], [Collins and Gisin][cg], [Pironio][pir], and the archived support and [Bell calibration results][finite] for the exact hypotheses. Do not count an inferred common word as an offered setting. Confirm the old calibration is feasible. Stop by citation if the answer already follows, or report a precise conflict if the comparison is ill-defined.
+2. **Matched control.** Allow arbitrary shared labels, memory, randomness and local disturbance, with one common law independent of both settings and product responses conditioned on the complete shared state. Reuse #1933's reduction of the old choices. Seek an exact feasibility test using the two new responses conditioned on each latent word, constrained by all mixed-setting observations. Retain every latent freedom left by the observed marginal sums. Do not infer independence of the two new outcomes given a word. A fresh hidden model per setting pair is inadmissible for the full table.
+3. **Quantum test.** Use the calibrated supports to look for an exact example or an obstruction. A pure coherent sum of matched sector vectors is an admissible starting case. A positive answer requires an explicit state, effects, all normalized probabilities or an exact generating formula, and a certificate of global infeasibility against the matched control. Certify locality on *every* two-by-two restriction by local couplings or all CHSH relabellings with positivity and consistent marginals. Reuse [the pointwise Lean inequality][lean] for necessity and Fine's theorem for sufficiency. A single CHSH violation misses the target. A negative answer requires an all-dimensions argument allowing mixed states, degeneracies, auxiliary entanglement and general binary effects. Failure of a chosen example is unresolved.
+4. **Coherence control.** Apply the nonselective map $\Omega\mapsto\sum_w(P_w\otimes I)\Omega(P_w\otimes I)$ using the four conclusive Alice supports and residual sector of #1933. Check which previously observed probabilities are preserved, including the pairs with just one new choice. Test the full-table obstruction against arbitrary states block diagonal in those sectors, allowing entanglement inside each block. Report separately what follows about the need for inter-sector coherence. A resource hidden within a sector or an unrelated appended pair must not be credited to coherence between sectors. This mathematical control grants no physical dephasing switch or instrument identity.
+
+## Scope and exit
+
+**60 minutes total** including admission, up to 35 minutes for analytical work with exact arithmetic, then up to 17 minutes for one independent non-author result review and any necessary correction. No numerical or setting search, formalization, physical trial or expansion of the menu. Stop once decided with the controls, when a necessary input is missing, or at the cap. Preserve scoped partial results. The new issue is the consistency of the full family of probabilities. Existing kernel inequalities cover individual tests. A reusable extension criterion would merit later Lean assessment only if it settles a scientific dependency.
+
+Distinguish a conditional quantum witness from a physical realization. Bell-local failure would exclude only the stated factorization. Measurement dependence, communication masked in observed marginals and more general no-signalling alternatives remain distinct. No inference to a unique quantum theory, a native [pair source][source], which-path mechanism, or scale-dependent classical limit. Classify each inference as derived in its stated model, requiring an additional premise, unresolved or incompatible within scope. Physical measurement sourcing remains **NOT PASSED**. P-C remains unresolved. All stops stand.
+
+[cs]: https://github.com/amaybaum/incompleteness/blob/7c35774d8fba16cd6ca192c0b792485e742f0a24/verification/programmes/oi-qm/reconstruction/causal-separation-914-20261213/RESULT.md#L19-L115
+[target]: https://github.com/amaybaum/incompleteness/issues/1169#issuecomment-6891338304
+[cg]: https://arxiv.org/abs/quant-ph/0306129
+[fine]: https://doi.org/10.1103/PhysRevLett.48.291
+[pir]: https://arxiv.org/abs/1402.6914
+[finite]: https://github.com/amaybaum/incompleteness/blob/5203a4dc4b4e8be444c2f3c83b987cff1e77abf4/verification/programmes/oi-qm/bell/finite-bell-calibration-1060-20261209/RESULT.md#L1-L19
+[lean]: https://github.com/amaybaum/incompleteness/blob/5203a4dc4b4e8be444c2f3c83b987cff1e77abf4/verification/programmes/oi-qm/reconstruction/compose-868-20261206/lean/ClassicalComposition.lean#L285-L301
+[source]: https://github.com/amaybaum/incompleteness/blob/5203a4dc4b4e8be444c2f3c83b987cff1e77abf4/verification/programmes/oi-qm/reconstruction/oi-qm-ext-1/pair-operation-source.md#L164-L178
