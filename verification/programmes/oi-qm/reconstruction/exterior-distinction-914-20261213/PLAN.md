@@ -1,0 +1,53 @@
+# [#914](https://github.com/amaybaum/incompleteness/issues/914) · When can anything outside the target tell that it was there?
+
+**Goal link ([§A.47][goal]).** For the highest priority, physical measurement sourcing, decide when ordinary matter can first acquire and use a distinction that the tested contact missed. Can waiting or combining records suffice, or must something change the interaction? This would locate a limit imposed by the dynamics and identify what an observer would have to supply to overcome it.
+
+**Plan only.** Recommend one analytical investigation after independent plan review, separate owner approval and freeze.
+
+## The unresolved pair
+
+In [#1926][loss], given the cut-3 indication, the earlier pulse $p$ distinguishes a stale cause from a fresh one. On old-positive stock both the pulse and the indication occur with a positive target and with vacancy. On **each** defective stock those alternatives agree through cut 5 at both flanks and both outward sites. Other matter could carry the distinction. [#1922][other] shows why a chosen output can miss other holders.
+
+Use the [missing-drive preparation][stock] because [omitting one term][drive] disables the clean write while leaving the outward drive in place. Keep the finite W2 line, its ends and all initial pairs exactly as specified there. Vary only the older slot at $O=(0,1,0)$ between $+1$ and $0$. On the earlier sign task one case requires “no” and vacancy permits no assertion. Here the primary test is whether those two starts affect other matter differently. [One acquisition][once] does not require dependable service, a reset or survival of the target.
+
+## Proposed theorem and test
+
+1. **First difference anywhere.** For *any* common initial complement of $O$, seek a necessary and sufficient local test for equality of the two-slot histories everywhere outside $O$ through arbitrary cut $H$. Compute from the vacancy trajectory alone. While the exterior still agrees, track the difference at $O$ under the common incoming drive. Find exactly when substituting the other current changes one of the six neighbouring updates. Reduce to thresholds in the sum of the five remaining face inputs at each neighbour. Check the separate lag, centred representatives, modular wrap and both time phases under the [rounded cubic rule][rule]. Require necessity, sufficiency and the first affected sites. A possible path or a comparison of two completed histories would not settle this target.
+2. **Can waiting help?** Reuse the [existing contact calculation][table] and [W2][w2] first. Decide whether they already imply a four-tick return of both *complete* missing-drive states, with every intervening exterior reading matched. Account for the gap, transverse sites, ends and exterior. Record any such consequence as reuse only. If neither return nor separation follows, leave this application open. No new trajectory. Reuse the clean write as a positive control and the [old-negative stock’s transverse emission][side] against any restriction to two rows.
+3. **Could an intervention help sooner?** Let $d$ be the nearest graph distance from $O$ at which a common initial pair differs from that stock. For every such completion derive the earliest allowed emission and subsequent arrival at distance $r\ge1$ from the joint requirements of incoming travel, lag phase, rounding and outward travel. Include spontaneous emission if found. Give a lower bound wherever sharpness is unproved. Keep $d$ variable, including nearby changes. Restoring the missing drive changes the apparatus.
+4. **One test of sharpness.** Distance 3 is the first shell leaving every initial input to $O$ and its six neighbours intact. Along the normal away from the wire vary just the common pair at $(0,4,0)$ over the native alphabet. Leave the drive missing. By symbolic inequalities seek a first mark at $J=(0,2,0)$ at 2, retained through 3, and a change it actually causes at $K=(0,3,0)$ at 3. These cuts test the shortest route from the older slot via two successive updates after it becomes current. Show all earlier readings, unequal rounded responses, matched remaining parents and no bypass, as in [#1922][use]. Test emission and later use separately. Include blank intervention, vacancy and the opposite target sign. Record disturbance relative to free evolution. Failure excludes only what is proved over this family and timing. No alternative probe search.
+
+## Scope of the limit
+
+At each completion match **all** initial surroundings, including helpers, timing, memory, earlier records and random seeds, across the two inputs. This is a paired comparison, with no distribution, perfect readiness or independence law inferred. An added pair can itself signal the preparation and costs both slots, location and phase. Check pooled decoding separately if its value is unknown to the reader. Give no free label or clock. A forward source and independent selection would need separate evidence.
+
+Allow every subsequent interaction of that matter under the same update, including adaptive motion, repeated contact, feedback, cooperating readers and compressed returns. Include every site outside $O$, even wire and transverse sites. A returning probe can change the threshold. Recheck it on the actual trajectory. An observer that occupies $O$, a correlated prior copy or an externally rewritten state needs its own comparison. Equality of the entire exterior bounds every use confined to it. Inequality supplies no joint reader. Require a physical trigger, available timing and a consequential act for a report. Only for the [stronger reliability task][service] score all attempts including missed, late, wrong, multiple and false assertions. No retroactive credit.
+
+## Reuse, review and stops
+
+* [ObsFound][auto] equates some record from some ready state with failure of holder autonomy on the full product. Resolve this fixed pair on the specified starts.
+* [MeasRec][rec] gives exact decoding iff equal holder values require equal labels. Test acquisition and retention at $J$ separately. For [MeasMove][move] check that $K$ gains a record after a positive delay and its new state factors through the earlier reader and holder. Screening can hold without mediation.
+* [ControlledQuotient][ctrl] gives agreement under every word if related states have equal visible values and every supplied permutation preserves the relation. Neither that menu nor such closure follows from a finite collision. Seek the equivalence in step 1 as a later Lean target for arbitrary horizons and complements. First isolate the rounded local conditions on paper. Formalizing the decoder again would leave reachability open.
+
+* **8 minutes from freeze** to check prior contact, product-orbit and kernel results. Reuse any settled part. Stop on full coverage, ill-defined matching or no new physical implication.
+* **42 minutes including writing** for one analytical record. Stop failed branches at the first missing condition. No simulations, enumeration, formalization or expanded construction. Record derived, incompatible within scope, additional premise needed and unresolved separately. Distinguish paper reasoning, existing kernel evidence and physical support.
+* **20 minutes** for one independent non-author result review, including any correction and recheck. Sign the verdict on the exact revision and digest. Challenge wrap, all-site closure, intervention timing, mediation and scope. Stop at 70 minutes total with any open findings explicit.
+
+No new premise or quantum exclusion. Physical measurement sourcing remains **NOT PASSED**, P-C unresolved. The parity test and #1838 stay parked. Stage 1, Node 3 and Q2R remain stopped.
+
+[goal]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/AGENTS.md#L1479-L1554
+[loss]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/fresh-contact-914-20261213/RESULT.md#L112-L124
+[other]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/native-recorder-914-20261213/RESULT.md#L137-L147
+[stock]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/fresh-contact-914-20261213/RESULT.md#L15-L23
+[drive]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/fresh-contact-914-20261213/RESULT.md#L50-L56
+[once]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/meas-status-914-20261207/STATUS.md#L13-L41
+[rule]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/native-recorder-914-20261213/RESULT.md#L44-L46
+[w2]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/substratum/structures-1597-1461-20261205/S1S2-RESULT.md#L13-L26
+[side]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/fresh-contact-914-20261213/RESULT.md#L94-L104
+[use]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/native-recorder-914-20261213/RESULT.md#L72-L92
+[service]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/reliable-observation-914-20261213/RESULT.md#L20-L40
+[auto]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206/lean/ObsFoundRecord.lean#L111-L163
+[rec]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/meas-rec-914-20261206/lean/MeasRec.lean#L21-L56
+[move]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/meas-move-914-20261207/lean/MeasMove.lean#L40-L54
+[ctrl]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/lean-mathlib/OIBridge/ControlledQuotient.lean#L118-L128
+[table]: https://github.com/amaybaum/incompleteness/blob/a137951a03744c246ef5ff298124dc85db5943ce/verification/programmes/oi-qm/reconstruction/fresh-contact-914-20261213/RESULT.md#L58-L104
