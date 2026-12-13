@@ -101,7 +101,7 @@ $$
 \le\tfrac54(1-\delta)-\tfrac98(4/5-2\delta)=\tfrac7{20}+\delta.
 $$
 On the support of $\Omega_g$, $S_g+T_{\bar g}$ acts as identity. The missing diagonal terms cost at most $\delta$ since $\|W\|\le1$. Each off-diagonal trace is bounded in modulus by $\sqrt{\operatorname{tr}(S_g\Omega_g)\operatorname{tr}(T_{\bar g}\Omega_g)}$, by Hilbert–Schmidt Cauchy–Schwarz applied to $S_g\sqrt{\Omega_g}$ and $T_{\bar g}\sqrt{\Omega_g}$ with $W$ a contraction. Cauchy–Schwarz over $g$ bounds both cross terms together by $2\sqrt{\delta(1-\delta)}$. Using $C=2/5$ and $2/5-7/20=1/20$ gives
-$
+$$
 \tfrac1{20}\le2\delta+2\sqrt{\delta(1-\delta)}\le2\delta+2\sqrt\delta,\qquad
 G\le 1-\tfrac5{16}(\sqrt{11/10}-1)^2<1 .
 $$
