@@ -1,0 +1,3 @@
+'PeriodicProfile.periodic_of_finite_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicProfile.rigid_of_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicProfile.W2.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
