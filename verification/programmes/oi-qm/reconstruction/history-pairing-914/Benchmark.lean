@@ -1,3 +1,4 @@
+import Pairing
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -159,6 +160,115 @@ theorem forced_product {weight u v w p q i j k l d e a b : Ω → ℝ}
   have h := discrepancy pos valid
   rw [hi, hj, hk, hl, hip, hjp, hkq, hlp, huu, hvv, hww, huv, huw, hv, hw, hd, he, hde] at h
   constructor <;> linarith only [h]
+
+/-! Instantiate the certificate with just the six local response words
+and six permutations needed for the fixed cells and the two switches.
+The two OldA bits are for (0,1) and (0,0). Bob's bits are for (*,*)
+and (3,*), in that order. The sign carried by the first contact selects
+a setting, never the response of its partner. -/
+
+structure Start where
+  a0 : Marks
+  a3 : Marks
+  x : Marks
+  b0 : Marks
+  b1 : Marks
+  y : Marks
+  oldOrder : Marks
+  newOrder : Marks
+  x0 : Bool
+  x1 : Bool
+
+noncomputable section
+
+def size (m : Marks) : ℝ := ones m
+def joint (u v : Marks) (r b : Bool) : ℝ :=
+  occ (true,b) (run false (r,r) u v)
+
+def U (s : Start) := size s.a3
+def V (s : Start) := size s.b0
+def W (s : Start) := size s.b1
+def P (s : Start) := size s.x
+def Q (s : Start) := size s.y
+def I (s : Start) := joint s.x s.b0 s.x0 true
+def J (s : Start) := joint s.x s.b1 s.x1 true
+def K (s : Start) := joint s.y s.a3 s.newOrder.2 true
+def L (s : Start) := joint s.x s.y s.newOrder.1 false
+
+def oldRead (reuse sign : Bool) (s : Start) : ℝ :=
+  occ (sign,true) (contacts reuse s.a0 (word s.b0 s.b1) s.oldOrder)
+def newRead (reuse sign : Bool) (s : Start) : ℝ :=
+  occ (sign,true) (contacts reuse s.y (word s.a3 s.x) s.newOrder)
+
+theorem size_count (m : Marks) : Count (size m) := by
+  unfold Count size
+  exact_mod_cast inventory_count m
+
+theorem valid_joint (u v : Marks) (r b : Bool) :
+    Joint (size u) (if b then size v else 2 - size v) (joint u v r b) := by
+  have hn : ones v ≤ 2 := by rcases inventory_count v with h|h|h <;> omega
+  have hh := fixed_joint u v r b
+  let n := if b then ones v else 2 - ones v
+  have hn' : (n : ℝ) = if b then size v else 2 - size v := by
+    cases b <;> simp [n, size, Nat.cast_sub hn]
+  rw [← hn']
+  have h : joint u v r b ≤ size u ∧ joint u v r b ≤ (n : ℝ) ∧
+      size u + (n : ℝ) ≤ joint u v r b + 2 := by
+    unfold size joint
+    exact_mod_cast hh
+  refine ⟨Nat.cast_nonneg _, h.1, h.2.1, ?_⟩
+  linarith only [h.2.2]
+
+theorem valid_start (reuse : Bool) (s : Start) :
+    Block (U s) (V s) (W s) (P s) (Q s) (I s) (J s) (K s) (L s)
+      (oldRead reuse true s) (oldRead reuse false s)
+      (newRead reuse true s) (newRead reuse false s) := by
+  refine ⟨size_count _, size_count _, size_count _, size_count _, size_count _,
+    valid_joint s.x s.b0 s.x0 true, valid_joint s.x s.b1 s.x1 true,
+    valid_joint s.y s.a3 s.newOrder.2 true, valid_joint s.x s.y s.newOrder.1 false,
+    ?_, ?_, Nat.cast_nonneg _, Nat.cast_nonneg _, ?_⟩
+  · exact Nat.cast_le.mpr (inventory reuse s.a0 s.b0 s.b1 s.oldOrder true)
+  · exact Nat.cast_le.mpr (inventory reuse s.a0 s.b0 s.b1 s.oldOrder false)
+  intro hu hp hq
+  unfold U P Q size at *
+  have hr := forced_both reuse s.y s.a3 s.x s.newOrder
+    (by exact_mod_cast hu) (by exact_mod_cast hp) (by exact_mod_cast hq)
+  unfold newRead
+  exact_mod_cast le_of_eq hr.symm
+
+end
+
+/-- Only measured fixed moments and the OldA switch enter. The same
+strict discrepancy holds for single use and for the second lookup. -/
+theorem from_contacts (reuse : Bool) (s : Ω → Start) {weight : Ω → ℝ}
+    (pos : ∀ t, 0 ≤ weight t)
+    (hi : avg weight (I ∘ s) = 2*(3/20))
+    (hj : avg weight (J ∘ s) = 2*(3/20))
+    (hk : avg weight (K ∘ s) = 2*(1/10))
+    (hl : avg weight (L ∘ s) = 2*(3/20))
+    (hip : avg weight (fun t => I (s t) * P (s t)) = 2*(3/20) + 2*(3/20)*(1/2))
+    (hjp : avg weight (fun t => J (s t) * P (s t)) = 2*(3/20) + 2*(3/20)*(1/2))
+    (hkq : avg weight (fun t => K (s t) * Q (s t)) = 2*(1/10) + 2*(1/10)*(1/2))
+    (hlp : avg weight (fun t => L (s t) * P (s t)) = 2*(3/20) + 2*(3/20)*(1/2))
+    (huu : avg weight (fun t => U (s t) * U (s t)) = 2*(2/5) + 2*(2/5)^2)
+    (hvv : avg weight (fun t => V (s t) * V (s t)) = 2*(1/5) + 2*(1/5)^2)
+    (hww : avg weight (fun t => W (s t) * W (s t)) = 2*(1/5) + 2*(1/5)^2)
+    (huv : avg weight (fun t => U (s t) * V (s t)) = 2*(1/5) + 2*(2/5)*(1/5))
+    (huw : avg weight (fun t => U (s t) * W (s t)) = 2*(1/5) + 2*(2/5)*(1/5))
+    (hv : avg weight (V ∘ s) = 2*(1/5)) (hw : avg weight (W ∘ s) = 2*(1/5))
+    (hd : avg weight (oldRead reuse true ∘ s) = 2*(1/5)) (he : avg weight (oldRead reuse false ∘ s) = 2*(1/5))
+    (hde : avg weight (fun t => oldRead reuse true (s t) * oldRead reuse false (s t)) = 2*(1/5)*(1/5)) :
+    1/20 ≤ avg weight (fun t => newRead reuse true (s t) * newRead reuse false (s t)) ∧
+    2*(1/10)*(3/20) + 1/50 ≤ avg weight (fun t => newRead reuse true (s t) * newRead reuse false (s t)) :=
+  forced_product (u := U ∘ s) (v := V ∘ s) (w := W ∘ s) (p := P ∘ s) (q := Q ∘ s)
+    (i := I ∘ s) (j := J ∘ s) (k := K ∘ s) (l := L ∘ s)
+    (a := newRead reuse true ∘ s) (b := newRead reuse false ∘ s)
+    (d := oldRead reuse true ∘ s) (e := oldRead reuse false ∘ s)
+    pos (fun t => valid_start reuse (s t))
+    hi hj hk hl hip hjp hkq hlp huu hvv hww huv huw hv hw hd he hde
+
+#print axioms valid_start
+#print axioms from_contacts
 
 #print axioms certificate
 #print axioms discrepancy
