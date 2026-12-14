@@ -68,3 +68,16 @@ Keep [the apparatus in Figs. 1–2](https://www.cpt.univ-mrs.fr/~verga/pdfs/Gran
 The common-intensity model of Eqs. 2–7 yields $\alpha\ge1$ for positive singles with the stated linear singles and product coincidence law. At one point the authors counted nine coincidences against at least 50 in that comparator, reporting $\alpha=0.18\pm0.06$ (one standard deviation). These are registered outcomes. Preserve the measured rates and uncertainty in [§3](PLAN.md). No imputed missing singles rate or exact ensemble expectation follows.
 
 The quantum reference already omits a same-cascade double. Preserve extra cascades. Require one detector rule across the Fig. 2 rates and the p. 177 diode control, allowing documented differences in inputs. Matching trigger and singles probabilities need not match full histories. Require the opposing output modulation and high visibility separately in the interferometer configuration. The joint weights, assignments, latency bounds and phase transfer needed to predict both are unavailable. There is no Bell comparison here.
+
+### Fixed pulses with one displaced gate
+
+For the clock control in [§5](PLAN.md), hold every input, edge and shaped STOP time fixed relative to its PM1 trigger after travel corrections. Keep the nominal raw interval $[0,w)$ on both arms as in [L3](L3.md). Move only the reflected STOP qualification window from $[0,w)$ to $[\delta,w+\delta)$, with $0<\delta<w/2$ in ns. Use separated gates with padding beyond $w+\delta$, ready service, one increment per qualifying arm and joint service exactly on two increments. Retain every start, including empty and dark gates, and log every out-of-window pulse. This control uses at most one STOP per arm.
+
+| Offered mass | Transmitted time | Reflected time | Qualified pair before | After |
+| --- | --- | --- | --- | --- |
+| $x$ | $w/2$ | $\delta/2$ | 11 | 10 |
+| $y$ | absent | $w+\delta/2$ | 00 | 01 |
+| $z$ | $w/2$ | $w/2$ | 11 | 11 |
+| $1-x-y-z$ | absent | absent | 00 | 00 |
+
+These are hypothetical nonnegative weights over all starts. The two singles rates and the coincidence rate change from $(x+z,x+z,x+z)$ to $(x+z,y+z,z)$. For $x=y>0$ the singles remain fixed while the coincidence rate drops by $x$. The first change is at local qualification. This example needs no earlier inhibition, avoids endpoint ties and assigns no such timing error to the experiment.
