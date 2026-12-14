@@ -1,0 +1,56 @@
+# Independent result review of detector preparation and recovery
+
+**ACCEPT the [consolidated result](RESULT.md) for separate owner consideration.** I found no material correction necessary at author commit `a84a3be50e5d175c9a0bdabb0db94eaa53fa5147`. The evidence supports conditional comparisons. A physical source for the preparation law and a joint calibration after a miss remain open.
+
+**Goal link (§A.47).** Under #914 with #1723, as an embedded observer changes through its own observations, what necessary restrictions govern which distinctions it can acquire, retain, combine and use together in subsequent physical actions?
+
+## What connects the two exposures
+
+I checked the [joint argument](MODEL.md) against the [registered tests](TESTS.md) and #1943. At a live site silent after the first balanced delivery the gap exceeds $L$. With the specified stable, isolated accumulator and retention fraction $r$, a new second edge occurs exactly when $L<g_i\le(1+r)L$. Subtracting the two fresh cumulative masses therefore works on the same class. It includes the site's contribution when both sites missed the first delivery. After a first singleton it counts switches **and** doubles. Writer recovery elsewhere drops out only while the delivery, threshold and timing assumptions survive. A population mean for $r$ cannot replace a history-dependent residual.
+
+At a reflected fresh setting the number of edges equals one plus the double indicator minus the miss indicator. This gives the opposite-port correction with the stated signs. At half retention, with one first edge and one edge at each reflected setting, the two low-dose events cannot overlap. The one-arm response, switch and second double then sum to the clean class mass. The [common error test](Joint.lean) correctly reserves three ordered fresh cells. The surplus short-only mass and the reversed marginal order each constrain the same allowance. In the example the separate eighths of disagreement require a quarter together. Sharpness uses freely divisible masses.
+
+I reconstructed both complete tables on the supplied finite stock. The quarter cuts and their reflections give new writes at the silent site, with masses per orientation of $1/4$ at the short wait and $1/8$ at the long wait. The disarmed writer leaves half the short blocks silent. At the long wait the recovered writer responds on every balanced block, giving $3/4$ pure repeats and $1/4$ doubles. Independent fair full addresses match the short table and give equal halves of switches and repeats at the long wait. The receiver 0 probabilities given each first orientation follow with timely one-for-one service. The extra analyzer, rejected modes and untouched B′ retain #1943's separate requirements. The half-life ratio, rearming and service are supplied throughout this example. The alternative retention and service controls each define their own comparison.
+
+## Checks on the six branches and two selected extensions
+
+* [L1](L1.md). The archived stocks and disjoint inner and outer donor pairs realize every pair of the stated local triples. Equality of a write bit with the opposite silence bit propagates along every supported path. Guaranteeing exactly one write with both orientations possible therefore requires restricting that product or supplying an additional resource. The four lag cells in the one-update comparison leave the loader unsourced. I checked the charge and work balance, the bypass and gain changes, and the two rank conventions at equality. In the independent interval class the predecessor maxima preserve the ranks. With shared gain the two cuts demand $k<1$ and $k\ge1$ respectively.
+* [L2](L2.md). The two trajectories for each orientation partition the same active-gap interval at equal speed. Their endpoints give the reported one-arm counts. The parity restriction follows from $x+y=k$ and $d=x-y$ when no unchanged position is available in the quota class. A global quota and a mixture of trains have different consequences. Neither invariant counting nor the earlier loading bounds determine the weights at release.
+* [S2](S2.md). The voltage difference between the capacitors decays at $2/(RC)$ and the dissipated energy is the decrease of $CD^2/4$. The missed adjustment at $z=1/3$ gives active gaps $23L/24$ and $13L/24$ after export. Both exceed $L/2$. Their partners cross both probe cuts or only the short cut respectively. I recover the count set $\{0,1\}$, the short switch counts four and one, and long double counts one and zero. The failed adjustment remains in the denominator. The two schedules now spend different times in some inventory intervals.
+* [L3](L3.md). In writer and silent-site order a short repeat must persist and a long switch requires a short switch. The allowed matrix has the stated sums, including empty rows. Dropping either order permits the separate ranges at consistent margins when subdivision is free. Full-dose nesting, sham drainage and holdoff need their own transfer checks. First misses, first doubles and unsupported mass stay in the accounting.
+* [L4](L4.md). Bracketing preserves both inclusive comparisons even at a single tie. Strictly different cuts expose an open interval containing a rational fraction. Countability then forces equality almost surely for a defect-free common scan. The remaining ties require an atomless cut. Every history still has a failing fraction. I checked the within-bin coupling bounds, unequal-gain extrema and the strict $1/16$ error margin at $\pi/3$ for the release orders.
+* [L5](L5.md). The bitwise conjunction requires matched pulse service and preserved marks under both continuations. At first readout $01$ only $2/8$ of the service histories accept both windows. Equal success masses $3/8$ require at least $1/8$ gain and $1/8$ loss. The changed pairing with the same individual acceptance rates permits zero change. This result needs joint timing information and a controller limited to available records. A timely helper can change the connection being tested.
+* [L6](L6.md). The signed inequalities use one route parameter across all scores. Independent enclosures give an outer test until the histories and errors join. Half retention at both waits with writer holdoff gives the stated matched tables and local probes. Selective drainage separates them under the sham conditions. The normalized occupation instrument includes no-click updates. Positivity of each refined effect and its complement gives the interference bound. Four deterministic distinguishable edge histories on actual routed photon inputs would force diagonality on that subspace. Classical full-dose controls cannot establish this transfer alone.
+* [S3](S3.md). A single pending writer pulse leaves the opposite lead unchanged. The two target rates on that lead differ by $1/4$, forcing at least $1/8$ discrepancy at one wait for any fixed opposite-address probability. I checked both pooled total variation formulas by summing the cellwise minima. With the specified independent delay transfer the lower bound is $\max(1/8,(1-U)/(4-2U))$. Long-only eligibility on the required mass is essential to the stated witness. Repeated pulses, coincidence qualification and the separate vacancy controls remain observable constraints.
+
+## Evidence and decision boundary
+
+I checked the [ledger](LEDGER.md) against the cited passages. Grangier, Roger and Aspect separate the shaped 9 ns gate comparison from the visibility scans. Pearson and Jackson use overlapping pulses and a local analyzer at B. The erratum text remains unavailable, so correction-sensitive claims remain withheld. Brida et al. monitor one interferometer output. Hloušek et al. distinguish 47.0(5) ns measured recovery from 40.2(4) ns fitted dead time for SPAD-2. Ziarkash et al. normalize to detected laser pulses and report 5.5 ns same-channel tagger dead time. Autebert et al. condition recovery on a detection. The Warszawski–Wiseman and Semenov models illustrate distinct detector updates. These sources supply no matched joint law for both waits, including misses and powered service.
+
+No reported result is left unreviewed. The finite implications in [BUILD](BUILD.md) are kernel checked. The apparatus mappings, examples, continuous arguments and identification of the tested events are analytical. I found no basis for an empirical fit, microscopic capture attribution, quantum-specific separation, Born-rule derivation or universal observer bound. The OI-superset objective stands. Physical measurement sourcing remains **NOT PASSED**. P-C remains unresolved. Claude remains suspended. All standing restrictions remain in force. This review grants no premise adoption, owner acceptance, preservation, publication or merge authority.
+
+## Provenance and independent replay
+
+All 25 Git blob IDs matched the readback for draft #1944 from base `975901a2389eb92faf7431d8ea0ca90fd183a85c`. The [approved plan](PLAN.md) has SHA-256 `e9455c6cb89098356824c6392ca58179a443b87916570a8b6190dd20798d4cc8`. The [archived plan review](PLAN-REVIEW.md) retains its original relative links. Use the direct plan link here.
+
+The run began on 14 December 2026 at 14:57:17 UTC. Registration of the tests preceded admission at 15:01:34 and release at 15:01:35. All six core reports preceded [selection](SELECTION.md) at 15:12:06. Only S2 and S3 followed. The author checkpoint preceded my appointment at 15:21:05 UTC.
+
+I replayed each retained source once using the pinned Lean 4.33.0 project, warnings as errors, two threads and serialized invocations. All source digests and all 25 axiom reports matched the author runs. The reports use only subsets of `propext`, `Classical.choice` and `Quot.sound`. I found no placeholder, new axiom or untrusted shortcut.
+
+| Module | Call | Seconds | Exit | Peak KiB | Source SHA-256 |
+|---|---:|---:|---:|---:|---|
+| L1 | 11 | 2.526 | 0 | 2471380 | `05091bf4f54be1c1fde96dab1e96d3a5c674e6a09918bdb7e0bb2f668fc9b4e6` |
+| L2 | 12 | 2.384 | 0 | 1671024 | `fd80a7dc280519d68822dd9558cbdea01d35768847004258a4b658d3b6f3cfa3` |
+| L3 | 13 | 3.395 | 0 | 2565868 | `8d0fb1c9a930c0630f5c8dd0ab1d48c96f6f1a824703b141dc28e06b9b4aeaf1` |
+| L4 | 14 | 2.694 | 0 | 2629344 | `ceb77c142b21e5f1e9edc55580fdc8ba0c6f18e1806f02025bc007e8067983ae` |
+| L5 | 15 | 3.061 | 0 | 2568320 | `a4cea5c4d37f3af5da2906a10332dc0b6de2346b26d6448a500028001989e659` |
+| L6 | 16 | 2.663 | 0 | 2513028 | `3c538927264b59983ddf2018f390c0f3dfe0e01d8984811773d7dfce32cab29e` |
+| Joint | 17 | 3.252 | 0 | 2554716 | `aa7251345d269d21984581d936929c4519c6f820344ca4aff1cf86f2fbeb7dce` |
+| S2 | 18 | 2.813 | 0 | 2568000 | `daa38b82284b89b87912ecc3e53cff9ca738309f89ea85ed5835570866310aa3` |
+| S3 | 19 | 3.503 | 0 | 2576520 | `46d1c4741a13e66fb10f5e5c1b59d9af117f54adf358eba1bf70b3b687f3d80b` |
+
+The nine replays took 26.291 seconds. With 26.811 seconds for preflight and authors, the 19 calls used 53.102 of 300 seconds. Peak reported memory was 2,629,344 KiB within 10 GiB. Review stayed within the 20-minute limit and the overall 90-minute ceiling.
+
+I had no role in plan authorship, plan review, scientific coordination, the six author branches, extensions or result authorship.
+
+**Signed** · Codex independent non-author result reviewer `readiness_result_review` · 2026-12-14 15:26:50 UTC
