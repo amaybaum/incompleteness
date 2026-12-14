@@ -416,3 +416,437 @@ theorem parity_control :
 #print axioms parity_control
 
 end L2
+
+/-!
+# First meetings and an exact common action code
+
+Use the same centred update as L2. The paired families u and v represent the
+two requests. A background may include arbitrary data-dependent preparation.
+Earlier signals are the actual inputs to a particular site update.
+-/
+namespace L2First
+open L2
+
+variable {X Y A I : Type}
+
+/-- The signal is independent of the request, or it is independent of the
+background for both requests. The disjunct may differ for every signal. -/
+def OneSource (u v : Y → ℤ) : Prop :=
+  (∀ i, v i = u i) ∨ (∀ i j, u i = u j ∧ v i = v j)
+
+/-- The selector displacement changes on this pair of backgrounds. -/
+def Changes (u v : Y → ℤ) (i j : Y) : Prop := v j - u j ≠ v i - u i
+
+/-- Actual variation on both axes of a four-start comparison. -/
+def Both (u v : Y → ℤ) (i j : Y) : Prop :=
+  (v i ≠ u i ∨ v j ≠ u j) ∧ (u i ≠ u j ∨ v i ≠ v j)
+
+theorem Changes.both {u v : Y → ℤ} {i j : Y} (h : Changes u v i j) :
+    Both u v i j := by
+  unfold Changes at h
+  unfold Both
+  omega
+
+theorem OneSource.stable {u v : Y → ℤ} {i j : Y} (h : OneSource u v) :
+    ¬ Changes u v i j := by
+  intro hm
+  obtain ⟨hs, hd⟩ := hm.both
+  rcases h with h | h
+  · exact hs.elim (fun a => a (h i)) (fun b => b (h j))
+  · exact hd.elim (fun a => a (h i j).1) (fun b => b (h i j).2)
+
+def parent (p : Neighbours X) (x y : X) :=
+  y = p.a x ∨ y = p.b x ∨ y = p.c x ∨ y = p.d x ∨ y = p.e x ∨ y = p.f x
+
+def cur (u : Y → State X ℤ) (x : X) (i : Y) := (u i).now x
+def old (u : Y → State X ℤ) (x : X) (i : Y) := (u i).lag x
+
+/-- A first meeting allows distinct parents to have different sources. -/
+def First (p : Neighbours X) (x : X) (u v : Y → State X ℤ) : Prop :=
+  OneSource (old u x) (old v x) ∧
+  ∀ y, parent p x y → OneSource (cur u y) (cur v y)
+
+/-- The integer lift matters at a neighbour. At the lag it suffices to
+compare residues since the lag bypasses rounding. -/
+def Varies (p : Neighbours X) (x : X) (u v : Y → State X ℤ) (i j : Y) : Prop :=
+  (¬ old v x j - old u x j ≡ old v x i - old u x i [ZMOD q]) ∨
+  ∃ y, parent p x y ∧ Changes (cur u y) (cur v y) i j
+
+theorem Varies.input {p : Neighbours X} {x : X} {u v : Y → State X ℤ} {i j : Y}
+    (h : Varies p x u v i j) :
+    Changes (old u x) (old v x) i j ∨
+    ∃ y, parent p x y ∧ Changes (cur u y) (cur v y) i j := by
+  rcases h with h | h
+  · left
+    intro e
+    exact h (by rw [e])
+  · exact Or.inr h
+
+theorem First.fixed {p : Neighbours X} {x : X} {u v : Y → State X ℤ} {i j : Y}
+    (h : First p x u v) : ¬ Varies p x u v i j := by
+  intro hv
+  rcases hv.input with hl | ⟨y, hy, hm⟩
+  · exact h.1.stable hl
+  · exact (h.2 y hy).stable hm
+
+def sumChange (p : Neighbours X) (x : X) (u v : Y → State X ℤ) (i : Y) :=
+  six p (v i).now x - six p (u i).now x
+
+def boxAt (p : Neighbours X) (x : X) (u v : Y → State X ℤ) (i : Y) : Box :=
+  ⟨sumChange p x u v i / 3 - (old v x i - old u x i), 1⟩
+
+/-- This variation survives aggregation, floor division and lag subtraction. -/
+def BiasChanges (p : Neighbours X) (x : X) (u v : Y → State X ℤ) (i j : Y) : Prop :=
+  ¬ (boxAt p x u v j).lo ≡ (boxAt p x u v i).lo [ZMOD q]
+
+theorem BiasChanges.varies {p : Neighbours X} {x : X} {u v : Y → State X ℤ} {i j : Y}
+    (hBias : BiasChanges p x u v i j) : Varies p x u v i j := by
+  by_contra h
+  have eqn (y) (hy : parent p x y) :
+      (v j).now y - (u j).now y = (v i).now y - (u i).now y := by
+    by_contra he
+    exact h (Or.inr ⟨y, hy, he⟩)
+  have ha := eqn (p.a x) (by simp [parent])
+  have hb := eqn (p.b x) (by simp [parent])
+  have hc := eqn (p.c x) (by simp [parent])
+  have hd := eqn (p.d x) (by simp [parent])
+  have he := eqn (p.e x) (by simp [parent])
+  have hf := eqn (p.f x) (by simp [parent])
+  have hs : sumChange p x u v j = sumChange p x u v i := by
+    unfold sumChange six
+    omega
+  have hl : old v x j - old u x j ≡ old v x i - old u x i [ZMOD q] := by
+    by_contra hne
+    exact h (Or.inl hne)
+  apply hBias
+  simp only [boxAt, hs]
+  exact hl.sub_left _
+
+theorem same_bias {p : Neighbours X} {x : X} {u v : Y → State X ℤ} {i j : Y}
+    (h : ¬ BiasChanges p x u v i j) :
+    Fits (boxAt p x u v i) ((step p (v j)).now x - (step p (u j)).now x) := by
+  have eqn : (boxAt p x u v j).lo ≡ (boxAt p x u v i).lo [ZMOD q] :=
+    Classical.byContradiction h
+  have hj : Fits (boxAt p x u v j) ((step p (v j)).now x - (step p (u j)).now x) :=
+    fixed_sum rfl Int.ModEq.rfl
+  obtain ⟨k, hk, hk', he⟩ := hj
+  exact ⟨k, hk, hk', he.trans (eqn.add_right k)⟩
+
+/-- A common code only needs three scored pairs. Zero and two opposite
+nonzero changes cannot all fit in two consecutive residues. -/
+theorem opposite {b : Box} {r s : ℤ} (w : b.width = 1)
+    (zero : Fits b (r-r)) (plus : Fits b (s-r)) (minus : Fits b (r-s)) :
+    r ≡ s [ZMOD q] := by
+  obtain ⟨i, hi, hi', ei⟩ := zero
+  obtain ⟨j, hj, hj', ej⟩ := plus
+  obtain ⟨k, hk, hk', ek⟩ := minus
+  obtain ⟨u, hu⟩ := Int.modEq_iff_add_fac.mp ei
+  obtain ⟨v, hv⟩ := Int.modEq_iff_add_fac.mp ej
+  obtain ⟨z, hz⟩ := Int.modEq_iff_add_fac.mp ek
+  unfold q at hu hv hz
+  have hij : i = j := by omega
+  rw [hij] at ei
+  exact Int.ModEq.add_right_cancel' (-r) (by simpa [sub_eq_add_neg] using ei.trans ej.symm)
+
+theorem corner (p : Neighbours X) (x : X) (u v : Y → State X ℤ) (i j k : Y)
+    (r s : ℤ) (different : ¬ r ≡ s [ZMOD q])
+    (diag : ((step p (u i)).now x ≡ r [ZMOD q]) ∧ ((step p (v i)).now x ≡ r [ZMOD q]))
+    (left : ((step p (u j)).now x ≡ s [ZMOD q]) ∧ ((step p (v j)).now x ≡ r [ZMOD q]))
+    (right : ((step p (u k)).now x ≡ r [ZMOD q]) ∧ ((step p (v k)).now x ≡ s [ZMOD q])) :
+    BiasChanges p x u v i j ∨ BiasChanges p x u v i k := by
+  by_contra h
+  have h0 : Fits (boxAt p x u v i) ((step p (v i)).now x - (step p (u i)).now x) :=
+    fixed_sum rfl Int.ModEq.rfl
+  have hj := same_bias (not_or.mp h).1
+  have hk := same_bias (not_or.mp h).2
+  exact different (opposite (b := boxAt p x u v i) rfl
+    (h0.transfer (diag.2.symm.sub diag.1.symm))
+    (hk.transfer (right.2.symm.sub right.1.symm))
+    (hj.transfer (left.2.symm.sub left.1.symm)))
+
+/-- The index set can specify any fixed set of sites and positive times,
+including a full pattern of timed emissions and silent slots. -/
+def during (p : Neighbours X) (u : Y → State X ℤ) (n : ℕ) (i : Y) :=
+  run p (u i) n
+
+def Exact (p : Neighbours X) (site : I → X) (delay : I → ℕ)
+    (u v : A × A → State X ℤ) (codeword : A → I → ℤ) : Prop :=
+  ∀ a b i, ((run p (u (a,b)) (delay i + 1)).now (site i) ≡ codeword a i [ZMOD q]) ∧
+           ((run p (v (a,b)) (delay i + 1)).now (site i) ≡ codeword b i [ZMOD q])
+
+def Distinct (codeword : A → I → ℤ) : Prop :=
+  ∀ a b, (∀ i, codeword a i ≡ codeword b i [ZMOD q]) → a = b
+
+variable {p : Neighbours X} {site : I → X} {delay : I → ℕ}
+  {u v : A × A → State X ℤ} {codeword : A → I → ℤ}
+
+theorem Exact.coordinate (h : Exact p site delay u v codeword) {a b : A} {i : I}
+    (hd : ¬ codeword a i ≡ codeword b i [ZMOD q]) :
+    BiasChanges p (site i) (during p u (delay i)) (during p v (delay i)) (a,a) (b,a) ∨
+    BiasChanges p (site i) (during p u (delay i)) (during p v (delay i)) (a,a) (a,b) :=
+  corner p (site i) (during p u (delay i)) (during p v (delay i))
+    (a,a) (b,a) (a,b) _ _ hd (h a a i) (h b a i) (h a b i)
+
+/-- If each event is a first meeting then all codewords coincide. -/
+theorem first_events (h : Exact p site delay u v codeword)
+    (hf : ∀ i, First p (site i) (during p u (delay i)) (during p v (delay i))) :
+    ∀ a b i, codeword a i ≡ codeword b i [ZMOD q] := by
+  intro a b i
+  by_contra hd
+  rcases h.coordinate hd with hl | hr
+  · exact (hf i).fixed hl.varies
+  · exact (hf i).fixed hr.varies
+
+/-- An independent source assignment on the initial pair of slices. -/
+def Released (U V : Y → State X ℤ) : Prop :=
+  ∀ x, OneSource (old U x) (old V x) ∧ OneSource (cur U x) (cur V x)
+
+/-- The position is one step earlier on a neighbour or two steps earlier
+at the output site. The prior current was produced after release. -/
+def Earlier (p : Neighbours X) (x : X) (n : ℕ) (U V : Y → State X ℤ) (i j : Y) : Prop :=
+  ∃ (m : ℕ) (y : X), m + 1 < n + 1 ∧
+    ((m + 1 = n ∧ parent p x y) ∨ (m + 2 = n ∧ y = x)) ∧
+    Changes (cur (during p U (m + 1)) y) (cur (during p V (m + 1)) y) i j ∧
+    Both (cur (during p U (m + 1)) y) (cur (during p V (m + 1)) y) i j
+
+theorem Varies.earlier {U V : Y → State X ℤ} {n : ℕ} {x : X} {i j : Y}
+    (h : Varies p x (during p U n) (during p V n) i j) (start : Released U V) :
+    Earlier p x n U V i j := by
+  rcases h.input with hlag | ⟨y, hy, hcur⟩
+  · cases n with
+    | zero => exact False.elim ((start x).1.stable hlag)
+    | succ n =>
+      cases n with
+      | zero => exact False.elim ((start x).2.stable hlag)
+      | succ m => exact ⟨m, x, by omega, Or.inr ⟨rfl, rfl⟩, hlag, hlag.both⟩
+  · cases n with
+    | zero => exact False.elim ((start y).2.stable hcur)
+    | succ m => exact ⟨m, y, by omega, Or.inl ⟨rfl, hy⟩, hcur, hcur.both⟩
+
+/-- Every differing coordinate of the common code requires a prior
+two-source current under separate initial carriers. -/
+theorem prior_required (h : Exact p site delay u v codeword) (start : Released u v)
+    {a b : A} {i : I} (hd : ¬ codeword a i ≡ codeword b i [ZMOD q]) :
+    Earlier p (site i) (delay i) u v (a,a) (b,a) ∨
+    Earlier p (site i) (delay i) u v (a,a) (a,b) :=
+  (h.coordinate hd).imp (fun l => l.varies.earlier start) (fun r => r.varies.earlier start)
+
+/-- An arbitrary exact code, including a code distinguished only by
+location or time, must contain a coordinate with a prior mixed input. -/
+theorem distributed (h : Exact p site delay u v codeword) (start : Released u v)
+    (sep : Distinct codeword) {a b : A} (hab : a ≠ b) :
+    ∃ i, (¬ codeword a i ≡ codeword b i [ZMOD q]) ∧
+      (Earlier p (site i) (delay i) u v (a,a) (b,a) ∨
+       Earlier p (site i) (delay i) u v (a,a) (a,b)) := by
+  have hex : ∃ i, ¬ codeword a i ≡ codeword b i [ZMOD q] := by
+    by_contra hn
+    exact hab (sep a b (fun i => Classical.byContradiction (fun hi => hn ⟨i, hi⟩)))
+  obtain ⟨i, hi⟩ := hex
+  exact ⟨i, hi, prior_required h start hi⟩
+
+#print axioms Changes.both
+#print axioms First.fixed
+#print axioms BiasChanges.varies
+#print axioms opposite
+#print axioms corner
+#print axioms Exact.coordinate
+#print axioms first_events
+#print axioms Varies.earlier
+#print axioms prior_required
+#print axioms distributed
+
+end L2First
+
+/-!
+A two-step test of sharpness on the infinite cubic lattice.
+All data and command positions are supplied on the initial current.
+-/
+
+namespace L5Cubic
+
+open L2
+
+abbrev Site := ℤ × ℤ × ℤ
+abbrev Bit := Fin 2
+
+def cubic : Neighbours Site :=
+  ⟨fun (x,y,z) => (x+1,y,z), fun (x,y,z) => (x-1,y,z),
+   fun (x,y,z) => (x,y+1,z), fun (x,y,z) => (x,y-1,z),
+   fun (x,y,z) => (x,y,z+1), fun (x,y,z) => (x,y,z-1)⟩
+
+def O : Site := (0,0,0)
+def D : Site := (1,1,0)
+
+def val (a : Bit) : ℤ := a.val
+
+def handoff (a b k : Bit) : State Site ℤ :=
+  ⟨fun _ => 0, fun x =>
+    if x = O then -val a
+    else if x = D ∨ x = (-1,0,1) ∨ x = (0,-1,-1) then val b
+    else if x = (2,0,0) ∨ x = (0,2,0) ∨ x = (0,0,2) then val k
+    else if x = (-2,0,0) ∨ x = (0,-2,0) ∨ x = (0,0,-2) then -val k
+    else 0⟩
+
+/-- At most one input controls any given initial position. -/
+theorem disjoint (x : Site) :
+    (∀ a b k, (handoff a b k).now x = (handoff a 0 0).now x) ∨
+    (∀ a b k, (handoff a b k).now x = (handoff 0 b 0).now x) ∨
+    (∀ a b k, (handoff a b k).now x = (handoff 0 0 k).now x) := by
+  by_cases h : x = O
+  · exact Or.inl (by intros; simp [handoff, h])
+  by_cases j : x = D ∨ x = (-1,0,1) ∨ x = (0,-1,-1)
+  · exact Or.inr (Or.inl (by intros; simp only [handoff, if_neg h, if_pos j]))
+  exact Or.inr (Or.inr (by intros; simp only [handoff, if_neg h, if_neg j]))
+
+theorem small (a b k : Bit) (x : Site) :
+    -1 ≤ (handoff a b k).now x ∧ (handoff a b k).now x ≤ 1 := by
+  simp only [handoff, val]
+  split_ifs <;> omega
+
+/-- The same integer displacement for every data pair, even before reduction. -/
+theorem shift (a b : Bit) (x : Site) :
+    (handoff a b 1).now x - (handoff a b 0).now x = (handoff 0 0 1).now x := by
+  simp only [handoff]
+  have hv : val 0 = 0 := rfl
+  split_ifs <;> omega
+
+theorem common_shift (a b : Bit) (x : Site) :
+    six cubic (handoff a b 1).now x - six cubic (handoff a b 0).now x =
+      six cubic (handoff 0 0 1).now x ∧
+    (handoff a b 1).lag x - (handoff a b 0).lag x = 0 := by
+  refine ⟨?_, rfl⟩
+  unfold six
+  rw [← shift a b, ← shift a b, ← shift a b, ← shift a b, ← shift a b, ← shift a b]
+  omega
+
+/-- Each diagonal serves exactly two axial parents. -/
+theorem stencil (a b k : Bit) :
+    let u := (handoff a b k).now
+    let pos := val b - val a + val k
+    let neg := val b - val a - val k
+    six cubic u (1,0,0) = pos ∧ six cubic u (-1,0,0) = neg ∧
+    six cubic u (0,1,0) = pos ∧ six cubic u (0,-1,0) = neg ∧
+    six cubic u (0,0,1) = pos ∧ six cubic u (0,0,-1) = neg := by
+  let A := val a
+  let B := val b
+  let K := val k
+  change K + -A + B + 0 + 0 + 0 = B - A + K ∧
+    -A + -K + 0 + 0 + B + 0 = B - A - K ∧
+    B + 0 + K + -A + 0 + 0 = B - A + K ∧
+    0 + 0 + -A + -K + 0 + B = B - A - K ∧
+    0 + B + 0 + 0 + K + -A = B - A + K ∧
+    0 + 0 + 0 + B + -A + -K = B - A - K
+  omega
+
+def answer (a b k : Bit) := if k = 0 then val a else val b
+
+theorem arithmetic : ∀ a b k : Bit,
+    let d := val k * (val b - val a)
+    native (val b - val a + val k) 0 + native (val b - val a - val k) 0 = d ∧
+    d - -val a = answer a b k ∧ native (3*d) (-val a) = answer a b k := by
+  decide
+
+/-- The lag retains both inputs. A three-component contrast already gives the
+answer. At the next tick the actual current of the origin gives it. -/
+theorem selection (a b k : Bit) :
+    let t := handoff a b k
+    let y := step cubic t
+    y.lag O = -val a ∧ y.lag D = val b ∧ y.now O = 0 ∧
+    y.now (1,0,0) + y.now (-1,0,0) - y.lag O = answer a b k ∧
+    six cubic y.now O = 3 * (val k * (val b - val a)) ∧
+    (run cubic t 2).now O = answer a b k := by
+  let u := handoff a b k
+  let y := step cubic u
+  let d := val k * (val b - val a)
+  obtain ⟨hx, hx', hy, hy', hz, hz'⟩ := stencil a b k
+  obtain ⟨hg, hd, ho⟩ := arithmetic a b k
+  have pair (i j : Site) (hi : six cubic u.now i = val b - val a + val k)
+      (hj : six cubic u.now j = val b - val a - val k) : y.now i + y.now j = d := by
+    change native (six cubic u.now i) 0 + native (six cubic u.now j) 0 = d
+    rw [hi, hj]
+    exact hg
+  have px := pair _ _ hx hx'
+  have py := pair _ _ hy hy'
+  have pz := pair _ _ hz hz'
+  have hs : six cubic y.now O = 3 * d := by
+    change y.now (1,0,0) + y.now (-1,0,0) + y.now (0,1,0) + y.now (0,-1,0) +
+      y.now (0,0,1) + y.now (0,0,-1) = 3 * d
+    omega
+  refine ⟨rfl, rfl, rfl, ?_, hs, ?_⟩
+  · change y.now (1,0,0) + y.now (-1,0,0) - -val a = answer a b k
+    rw [px]
+    exact hd
+  · change native (six cubic y.now O) (-val a) = answer a b k
+    rw [hs]
+    exact ho
+
+/-- Even the complete current slice, with the request separately known,
+can agree for two different required actions. -/
+theorem current_collision :
+    (step cubic (handoff 1 0 0)).now = (step cubic (handoff 0 0 0)).now := by
+  have ha (x : Site) : (handoff 1 0 0).now x = if x = O then -1 else 0 := by
+    simp [handoff, val]
+  have hz (x : Site) : (handoff 0 0 0).now x = 0 := by
+    simp [handoff, val]
+  funext x
+  have h : -1 ≤ six cubic (handoff 1 0 0).now x ∧ six cubic (handoff 1 0 0).now x ≤ 0 := by
+    rcases x with ⟨x,y,z⟩
+    simp only [six, cubic, ha, O, Prod.mk.injEq]
+    split_ifs <;> omega
+  have zero : six cubic (handoff 0 0 0).now x = 0 := by simp [six, hz]
+  change native (six cubic (handoff 1 0 0).now x) 0 =
+    native (six cubic (handoff 0 0 0).now x) 0
+  rw [zero]
+  unfold native centre drive q
+  omega
+
+theorem no_current_reader :
+    ¬ ∃ f : Bit → (Site → ℤ) → ℤ,
+      ∀ a b k, f k (step cubic (handoff a b k)).now = answer a b k := by
+  rintro ⟨f, h⟩
+  have h₁ := h 1 0 0
+  rw [current_collision, h 0 0 0] at h₁
+  exact (by decide : answer 0 0 0 ≠ answer 1 0 0) h₁
+
+/-- One step before the handoff, each stored current was already present
+up to sign in the same site's older slot. The interval is the centered code. -/
+theorem predecessor (a b k : Bit) (w : State Site ℤ)
+    (hw : ∀ x, -32768 ≤ w.lag x ∧ w.lag x < 32768) :
+    step cubic w = handoff a b k ↔
+      w.now = (fun _ => 0) ∧ ∀ x, w.lag x = -(handoff a b k).now x := by
+  constructor
+  · intro h
+    have hn : w.now = (fun _ => 0) := congrArg (fun s : State Site ℤ => s.lag) h
+    refine ⟨hn, ?_⟩
+    intro x
+    have he := congrArg (fun s : State Site ℤ => s.now x) h
+    change native (six cubic w.now x) (w.lag x) = (handoff a b k).now x at he
+    rw [hn] at he
+    change centre (0 - w.lag x) = (handoff a b k).now x at he
+    have := hw x
+    have := small a b k x
+    unfold centre q at he
+    omega
+  · rintro ⟨hn, hp⟩
+    unfold step
+    rw [hn]
+    apply congrArg (State.mk (fun _ : Site => (0 : ℤ)))
+    funext x
+    change centre (0 - w.lag x) = (handoff a b k).now x
+    rw [hp x]
+    have := small a b k x
+    unfold centre q
+    omega
+
+#print axioms disjoint
+#print axioms small
+#print axioms shift
+#print axioms common_shift
+#print axioms stencil
+#print axioms arithmetic
+#print axioms selection
+#print axioms current_collision
+#print axioms no_current_reader
+#print axioms predecessor
+
+end L5Cubic
