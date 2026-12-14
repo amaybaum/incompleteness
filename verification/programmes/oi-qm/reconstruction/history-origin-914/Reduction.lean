@@ -1,3 +1,4 @@
+import History
 import E2
 import Mathlib.Tactic.Ring
 
@@ -121,3 +122,272 @@ theorem missing :
 #print axioms missing
 
 end Drop
+
+/-!
+## Each single deletion leaves a positive floor
+
+The two single deletions use the same sum of squares, with opposite
+orientations. Here all products are probability masses including the guess.
+-/
+noncomputable section
+namespace Origin.OneSide
+
+open EarlyGuess EarlyGuess.Guess EarlyGuess.Setting
+open scoped RealInnerProductSpace
+set_option autoImplicit false
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {d : D E}
+
+/-- One block. Q,N and M,R are the two columns of the oriented fresh
+table. The opposite column must be orthogonal to each of C and D. -/
+theorem certificate (s T C D Q M N R : E)
+    (split : T = C + D) (whole : s = Q + M + (N + R))
+    (c0 : ⟪C,s⟫ = ‖C‖^2) (d0 : ⟪D,s⟫ = ‖D‖^2)
+    (cd : ⟪C,D⟫ = 0) (qn : ⟪Q,N⟫ = 0) (rm : ⟪R,M⟫ = 0)
+    (cm : ⟪C,M⟫ = 0) (cr : ⟪C,R⟫ = 0)
+    (dq : ⟪D,Q⟫ = 0) (dn : ⟪D,N⟫ = 0) :
+    0 ≤ 125*⟪C,s⟫ + 20*‖T‖^2 + 16*(‖Q‖^2 + ‖R‖^2) +
+      144*(‖M‖^2 + ‖N‖^2) - 160*⟪T,Q+M⟫ := by
+  have z := add_nonneg
+    (real_inner_self_nonneg (x := (5:ℝ) • C - (4:ℝ) • Q + (12:ℝ) • N))
+    (real_inner_self_nonneg (x := (10:ℝ) • D - (4:ℝ) • R - (12:ℝ) • M))
+  simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
+    real_inner_smul_left, real_inner_smul_right, real_inner_comm C Q,
+    real_inner_comm C N, real_inner_comm D R, real_inner_comm D M,
+    real_inner_comm Q N, real_inner_comm R M, qn, rm] at z
+  simp only [real_inner_self_eq_norm_sq] at z
+  rw [c0, split, norm_add_sq_real, cd, inner_add_left, inner_add_right,
+    inner_add_right, cm, dq]
+  simp only [whole, inner_add_right, cm, cr, dq, dn] at c0 d0
+  linarith only [z, c0, d0]
+
+def smallX (d : D E) (g : Guess) (t : Setting) (a : Bool) : ℝ :=
+  p d g fresh (pair t).1 a true + p d g fresh (pair t).2 a true
+
+def smallY (d : D E) (g : Guess) (t : Setting) (b : Bool) : ℝ :=
+  p d g t fresh true b
+
+def cost (d : D E) (g : Guess) : ℝ :=
+  16 * (p d g fresh fresh true true + p d g fresh fresh false false) +
+  144 * (p d g fresh fresh true false + p d g fresh fresh false true)
+
+theorem xOverlap (h : H d) (r : OldA d) (l : Cal d)
+    (g : Guess) (t : Setting) (ht : Old t) (a : Bool) :
+    ⟪A d g t,left d g fresh a⟫ = smallX d g t a := by
+  have hh (j : Setting) : ⟪B d g j,left d g fresh a⟫ = p d g fresh j a true := by
+    rw [B, col d g fresh j true, row d g fresh j a]
+    cases a <;> simp [inner_add_left, inner_add_right, cellDot h, p]
+  rw [decompose h r l t ht g, inner_add_left, hh, hh]
+  rfl
+
+theorem yOverlap (h : H d) (g : Guess) (t : Setting) (b : Bool) :
+    ⟪A d g t,right d g fresh b⟫ = smallY d g t b := by
+  rw [A, row d g t fresh true, col d g t fresh b]
+  cases b <;> simp [smallY, inner_add_left, inner_add_right, cellDot h, p]
+
+theorem oldMass (h : H d) (g : Guess) (t : Setting) :
+    ⟪A d g t,S d g⟫ = ‖A d g t‖^2 := by
+  rw [splitLeft d g t, inner_add_right, leftOrth h, add_zero, real_inner_self_eq_norm_sq]
+
+theorem complementX (h : H d) (r : OldA d) (l : Cal d)
+    (g : Guess) (t : Setting) (ht : Old t) (a : Bool) :
+    ⟪A d g t,left d g fresh (!a)⟫ = ‖A d g t‖^2 - smallX d g t a := by
+  rw [← xOverlap h r l g t ht a, ← oldMass h g t, splitLeft d g fresh, inner_add_right]
+  cases a <;> simp [A]
+
+theorem complementY (h : H d) (g : Guess) (t : Setting) (b : Bool) :
+    ⟪A d g t,right d g fresh (!b)⟫ = ‖A d g t‖^2 - smallY d g t b := by
+  rw [← yOverlap h g t b, ← oldMass h g t, splitRight d g fresh, inner_add_right]
+  cases b <;> simp [B]
+
+omit [InnerProductSpace ℝ E] in
+theorem leftSplit (d : D E) (g : Guess) (x y : Setting) (a b : Bool) :
+    left d g x a = c d g x y a b + c d g x y a (!b) := by
+  cases b <;> simp [row d g x y a, add_comm]
+
+omit [InnerProductSpace ℝ E] in
+theorem rightSplit (d : D E) (g : Guess) (x y : Setting) (a b : Bool) :
+    right d g y b = c d g x y a b + c d g x y (!a) b := by
+  cases a <;> simp [col d g x y b, add_comm]
+
+omit [InnerProductSpace ℝ E] in
+theorem leftTotal (d : D E) (g : Guess) (x : Setting) (a : Bool) :
+    S d g = left d g x a + left d g x (!a) := by
+  rw [splitLeft d g x]
+  cases a <;> simp [A, add_comm]
+
+omit [InnerProductSpace ℝ E] in
+theorem rightTotal (d : D E) (g : Guess) (x : Setting) (a : Bool) :
+    S d g = right d g x a + right d g x (!a) := by
+  rw [splitRight d g x]
+  cases a <;> simp [B, add_comm]
+
+/-- One direction of family B is sufficient, with arbitrary guesses
+and all other answers. Even the second Alice choice is fixed here. -/
+def BLink (d : D E) : Prop :=
+  ∀ g t, Old t → ∀ a a' b, ⟪c d g t fresh a b,c d g fresh fresh a' (!b)⟫ = 0
+
+theorem bBlock (h : H d) (l : Cal d) (old : OldA d) (lb : BLink d)
+    (g : Guess) (t : Setting) (ht : Old t) (a : Bool) :
+    0 ≤ 125*smallY d g t a + 20*‖A d g t‖^2 + cost d g -
+      160*(‖A d g t‖^2 - smallX d g t (!a)) := by
+  let f := c d g fresh fresh
+  have whole : S d g = f a a + f a (!a) + (f (!a) a + f (!a) (!a)) := by
+    rw [leftTotal d g fresh a, leftSplit d g fresh fresh a a,
+      leftSplit d g fresh fresh (!a) a]
+  have e := certificate (S d g) (A d g t)
+    (c d g t fresh true a) (c d g t fresh true (!a))
+    (f a a) (f a (!a)) (f (!a) a) (f (!a) (!a))
+    (leftSplit d g t fresh true a) whole
+    (cellTotal h _ _ _ _ _) (cellTotal h _ _ _ _ _)
+    (h _ _ _ _ _ _ _ (.inr (by simp)))
+    (h _ _ _ _ _ _ _ (.inl (by simp)))
+    (h _ _ _ _ _ _ _ (.inl (by simp)))
+    (lb g t ht true a a) (lb g t ht true (!a) a)
+    (by simpa only [Bool.not_not] using lb g t ht true a (!a))
+    (by simpa only [Bool.not_not] using lb g t ht true (!a) (!a))
+  have eo := complementX h old l g t ht (!a)
+  rw [Bool.not_not] at eo
+  unfold f at e
+  rw [cellTotal h, ← leftSplit d g fresh fresh a a, eo] at e
+  unfold cost smallY
+  unfold p at e ⊢
+  cases a <;> simp only [Bool.not_true, Bool.not_false] at e ⊢ <;> linarith only [e]
+
+/-- Resolve the correct old vector by grouping the two Bob members at
+the mixed Alice setting. This is a sum of measured cells. -/
+def bundle (d : D E) (g : Guess) (t : Setting) (a : Bool) : E :=
+  c d g fresh (pair t).1 a true + c d g fresh (pair t).2 a true
+
+theorem bundleSplit (h : H d) (l : Cal d) (old : OldA d) (g : Guess) (t : Setting)
+    (ht : Old t) (a : Bool) : A d g t = bundle d g t a + bundle d g t (!a) := by
+  rw [decompose h old l t ht, B, B, rightSplit d g fresh (pair t).1 a true,
+    rightSplit d g fresh (pair t).2 a true]
+  unfold bundle
+  exact add_add_add_comm _ _ _ _
+
+theorem bundleTotal (h : H d) (g : Guess) (t : Setting) (a : Bool) :
+    ⟪bundle d g t a,S d g⟫ = smallX d g t a := by
+  rw [bundle, inner_add_left, cellTotal h, cellTotal h]
+  rfl
+
+theorem bundleOrth (fa : FreshA d) (g : Guess) (t : Setting) (a : Bool) :
+    ⟪bundle d g t a,bundle d g t (!a)⟫ = 0 := by
+  have z (j k : Setting) : ⟪c d g fresh j a true, c d g fresh k (!a) true⟫ = 0 :=
+    fa _ _ _ _ _ _ _ (by simp)
+  simp only [bundle, inner_add_left, inner_add_right, z, add_zero]
+
+theorem bundleNorm (h : H d) (l : Cal d) (old : OldA d) (ob : OldB d)
+    (fa : FreshA d) (g : Guess) (t : Setting) (ht : Old t) (a : Bool) :
+    ⟪bundle d g t a,S d g⟫ = ‖bundle d g t a‖^2 := by
+  have z (j : Setting) (hj : Old j) (e : memberJ t j = 1) :
+      ⟪c d g fresh j a true,left d g t false⟫ = 0 := by
+    rw [row d g t j false, forbiddenLeft l t j ht hj e g, zero_add]
+    exact ob g fresh t j hj (.inr ⟨rfl,ht⟩) a true false false (by decide)
+  obtain ⟨hj,hk,_,ej,ek,_⟩ := pairSpec t ht
+  have cross : ⟪bundle d g t a,left d g t false⟫ = 0 := by
+    rw [bundle, inner_add_left, z _ hj ej, z _ hk ek, add_zero]
+  rw [splitLeft d g t, inner_add_right, cross, add_zero,
+    bundleSplit h l old g t ht a, inner_add_right, bundleOrth fa,
+    real_inner_self_eq_norm_sq, add_zero]
+
+theorem aBlock (h : H d) (l : Cal d) (old : OldA d) (ob : OldB d) (fa : FreshA d)
+    (g : Guess) (t : Setting) (ht : Old t) (a : Bool) :
+    0 ≤ 125*smallX d g t a + 20*‖A d g t‖^2 + cost d g -
+      160*(‖A d g t‖^2 - smallY d g t (!a)) := by
+  let f := c d g fresh fresh
+  have whole : S d g = f a a + f (!a) a + (f a (!a) + f (!a) (!a)) := by
+    rw [rightTotal d g fresh a, rightSplit d g fresh fresh a a,
+      rightSplit d g fresh fresh a (!a)]
+  have z (u v b : Bool) (e : u ≠ v) : ⟪bundle d g t u,f v b⟫ = 0 := by
+    unfold f
+    rw [bundle, inner_add_left, fa g _ fresh u true v b e, fa g _ fresh u true v b e, add_zero]
+  have e := certificate (S d g) (A d g t)
+    (bundle d g t a) (bundle d g t (!a)) (f a a) (f (!a) a) (f a (!a)) (f (!a) (!a))
+    (bundleSplit h l old g t ht a) whole
+    (bundleNorm h l old ob fa g t ht a) (bundleNorm h l old ob fa g t ht (!a))
+    (bundleOrth fa g t a)
+    (h _ _ _ _ _ _ _ (.inr (by simp)))
+    (h _ _ _ _ _ _ _ (.inr (by simp)))
+    (z a (!a) a (by simp)) (z a (!a) (!a) (by simp))
+    (z (!a) a a (by simp)) (z (!a) a (!a) (by simp))
+  have eo := complementY h g t (!a)
+  rw [Bool.not_not] at eo
+  unfold f at e
+  rw [bundleTotal h, ← rightSplit d g fresh fresh a a, eo] at e
+  unfold cost p
+  cases a <;> simp only [Bool.not_true, Bool.not_false] at e ⊢ <;> linarith only [e]
+
+omit [InnerProductSpace ℝ E] in
+theorem dominated (d : D E) (g : Guess) (x y : Setting) (a b : Bool) :
+    p d g x y a b ≤ q d x y a b := by
+  unfold q p
+  cases g
+  · exact le_add_of_nonneg_right (sq_nonneg _)
+  · exact le_add_of_nonneg_left (sq_nonneg _)
+
+omit [InnerProductSpace ℝ E] in
+theorem xCap (l : Cal d) :
+    smallX d g3 s3 false + smallX d g1 s1 true ≤ 1/5 := by
+  have x0 := (dominated d g3 fresh s0 false true).trans_eq (table l fresh s0).2.2.1
+  have x1 := (dominated d g3 fresh s1 false true).trans_eq (table l fresh s1).2.2.1
+  have x2 := (dominated d g1 fresh s2 true true).trans_eq (l.joint fresh s2)
+  have x3 := (dominated d g1 fresh s3 true true).trans_eq (l.joint fresh s3)
+  norm_num [target, bCount, index] at x0 x1 x2 x3
+  simp only [smallX, pair]
+  linarith only [x0, x1, x2, x3]
+
+omit [InnerProductSpace ℝ E] in
+theorem yCap (l : Cal d) :
+    smallY d g3 s3 true + smallY d g1 s1 false ≤ 1/5 := by
+  have y3 := (dominated d g3 s3 fresh true true).trans_eq (l.joint s3 fresh)
+  have y1 := (dominated d g1 s1 fresh true false).trans_eq (table l s1 fresh).2.1
+  norm_num [target, memberJ, aCount, index] at y3 y1
+  unfold smallY
+  linarith only [y3, y1]
+
+omit [InnerProductSpace ℝ E] in
+theorem costTotal (l : Cal d) : cost d g3 + cost d g1 = 16*(7/10) + 144*(3/10) := by
+  have m := agreeMass l
+  have n := l.total fresh fresh
+  unfold q at m n
+  unfold cost
+  linarith only [m, n]
+
+private theorem gap (h : H d) (l : Cal d)
+    (x y : ℝ) (hx : x ≤ 1/5) (hy : y ≤ 1/5)
+    (e : 0 ≤ 125*x + 20*(‖A d g3 s3‖^2 + ‖A d g1 s1‖^2) +
+       (cost d g3 + cost d g1) - 160*(‖A d g3 s3‖^2 + ‖A d g1 s1‖^2 - y)) :
+    3/640 ≤ 1 - G d := by
+  have top : ‖A d g3 s3‖^2 + ‖A d g1 s1‖^2 ≤ 4/5 := by
+    linarith only [aliceNorm h l s1 (by decide), aliceNorm h l s3 (by decide),
+      sq_nonneg ‖A d g1 s3‖, sq_nonneg ‖A d g3 s1‖]
+  linarith only [top, e, hx, hy, score h, costTotal l]
+
+/-- Full R minus A suffices. The proof needs only the displayed
+B links and the old Alice comparisons across old Bob choices. -/
+theorem withoutA (d : D E) (h : H d) (old : OldA d) (lb : BLink d) (l : Cal d) :
+    3/640 ≤ 1 - G d := by
+  apply gap h l _ _ (yCap l) (xCap l)
+  have u := bBlock h l old lb g3 s3 (by decide) true
+  have v := bBlock h l old lb g1 s1 (by decide) false
+  simp only [Bool.not_true, Bool.not_false] at u v
+  linarith only [u, v]
+
+/-- Full R minus B suffices. The two old members have to be
+combined inside the mixed Alice measurements. -/
+theorem withoutB (d : D E) (h : H d) (old : OldA d) (ob : OldB d)
+    (fa : FreshA d) (l : Cal d) : 3/640 ≤ 1 - G d := by
+  apply gap h l _ _ (xCap l) (yCap l)
+  have u := aBlock h l old ob fa g3 s3 (by decide) false
+  have v := aBlock h l old ob fa g1 s1 (by decide) true
+  simp only [Bool.not_true, Bool.not_false] at u v
+  linarith only [u, v]
+
+#check @withoutA
+#check @withoutB
+#print axioms certificate
+#print axioms withoutA
+#print axioms withoutB
+
+end Origin.OneSide
