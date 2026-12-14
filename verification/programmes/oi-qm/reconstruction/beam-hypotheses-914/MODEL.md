@@ -26,6 +26,8 @@ $$
 \le (m+\max(x,y))(u+v).
 $$
 
+The upper coefficient already follows from [#1942's finite service bound](https://github.com/amaybaum/incompleteness/blob/bbd9c42125e5b2f6e5d62a297e4ed0bc0dafbfb6/verification/programmes/oi-qm/reconstruction/detector-literature-914/L3.md#L22) on dividing the table by its positive total. With no gains, one minus the smaller later marginal equals the blank fraction plus the larger singleton fraction. Restore the original mass scale on both sides. The exact change above and the converse for a prescribed table and suppression budget below are the focus here.
+
 The middle expression uses measured masses at a common scale, including misses. For a cap $c\ge0$ on the mass converted, [`PairedResponse.fits_iff`](Joint.lean) proves exactly when **some earlier independent table** is possible in this unrestricted real-mass comparison.
 
 $$
