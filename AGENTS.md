@@ -13,6 +13,12 @@ is the document an agent loads at the start of a session. Keep it free of journa
 work-plan detail, per-cluster confidence figures, and engagement strategy: the repo is public, so
 anything added here is published whether or not it is typeset.
 
+Before drafting or reviewing an OI–QM plan, consult [the research guide (#1958)](https://github.com/amaybaum/incompleteness/issues/1958)
+and [the dependency index (#914)](https://github.com/amaybaum/incompleteness/issues/914). Check the
+relevant evidence and explain what changes the proposed test. After acceptance, the designated
+writer updates #1958 and checks whether its next breadth-first synthesis is due. Planning and
+synthesis confer no authority to execute or merge (§§A.45, A.47, A.50).
+
 The build has one entry point — `sh ./build.sh <papers…|--book>` — detailed in the build
 recipe below; dropped glyphs are a hard failure. There is no other build step.
 
