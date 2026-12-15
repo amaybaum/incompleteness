@@ -13,11 +13,12 @@ is the document an agent loads at the start of a session. Keep it free of journa
 work-plan detail, per-cluster confidence figures, and engagement strategy: the repo is public, so
 anything added here is published whether or not it is typeset.
 
-Before drafting or reviewing an OI–QM plan, consult [the research guide (#1958)](https://github.com/amaybaum/incompleteness/issues/1958)
-and [the dependency index (#914)](https://github.com/amaybaum/incompleteness/issues/914). Check the
-relevant evidence and explain what changes the proposed test. After acceptance, the designated
-writer updates #1958 and checks whether its next breadth-first synthesis is due. Planning and
-synthesis confer no authority to execute or merge (§§A.45, A.47, A.50).
+Before drafting or reviewing a research plan, follow the accountable Issue's links to dependency
+indexes and planning guides. Also search this repository for `is:issue is:open in:title "planning guide"`.
+Use each applicable guide's stated scope to identify prior results, check the evidence and explain
+what changes the proposed test. If no guide applies, continue from the accountable Issue and its
+sources. After acceptance, the designated writer updates the relevant guides and checks whether a
+synthesis is due. A guide grants no execution or merge authority (§§A.45, A.47, A.50).
 
 The build has one entry point — `sh ./build.sh <papers…|--book>` — detailed in the build
 recipe below; dropped glyphs are a hard failure. There is no other build step.
