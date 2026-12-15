@@ -1,0 +1,19 @@
+Preparation Geometry #1891 focused author check
+Frozen plan SHA-256 e20f50e129f39da25091e8b81c01e3a5aff03e9e7332b7c190bec2b8ecebbdd2
+PreparationGeometry.lean SHA-256 709cac358b3a0fba6a9f6956e9062e0f207745eeefc467f6b1ac8089f6875761
+lake-manifest.json SHA-256 acec4a1429929bed7c968ff5bd83ebfbe7bcc65d4d155bc84c56f923d3e1bd53
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Lake version 5.0.0-src+d8b1897 (Lean version 4.33.0)
+Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Command from the configured pinned project follows.
+
+lake env lean --root="$source_dir" -DwarningAsError=true "$source_dir/PreparationGeometry.lean"
+
+Successful invocation output follows.
+
+Lean check started 2026-12-10T21:01:04+00:00
+'PreparationGeometry.simultaneous_affine_image_iff_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreparationGeometry.card_affinePreimage_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean check finished 2026-12-10T21:01:07+00:00 wall=2.749s user=2.062s sys=1.103s peak_rss=2306384KiB status=0
+
+The first development invocation exited 1 on rewrite and finite-instance elaboration errors. It used 2.530s user and 1.688s system CPU. The successful invocation used 2.062s user and 1.103s system CPU. The total focused checking CPU was 7.383s over the two invocations.
