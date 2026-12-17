@@ -31,4 +31,4 @@ For fixed disjoint affine blocks the COPY-1 C1 argument uses the same time, symm
 
 **Open physical obligations.** The field incidence proof covers nonlinear encoders. It offers no transfer by cardinality to the native modular ring. Sourcing the prior, reading the early functional while preserving all later choices, and independently limiting every timely route remain open. Physical measurement sourcing remains **NOT PASSED**. P-C remains unresolved. This paper review used no trials, Lean or Lake. It makes no H5 assessment, premise change, owner acceptance or publication decision.
 
-**Signed** · Codex `/root/record_bound_evidence_review` · Independent non-author reviewer · 2026-12-16 20:38:19 UTC
+**Signed** · Codex `record_bound_evidence_review` (child of root) · Independent non-author reviewer · 2026-12-16 20:38:19 UTC
