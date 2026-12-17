@@ -1,0 +1,13 @@
+# Two permanent readers on a four-site ring
+
+WP-2 · #914 · #1723 · #1973 · [Owner decisions](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7801140108)
+
+**Goal link (§A.47).** Can a useful distinction reach a second physical operation under back-action, and can the same observer retain its earlier service? The [H5 author cross-check](https://github.com/amaybaum/incompleteness/blob/85abc7ead6d7cecfc80e2ce62630008422397ab1/research/h5-review-handoff/claude/reviews/REVIEW-r4-technical-assessment.md#L230-L250) separates fixed access from outcome conditioning. Neither an ideal decoder nor the switched experiment provides this autonomous service.
+
+**Scientific comparison.** Update six sites by next value equal to the drive of the neighbour sum minus the previous value, modulo five. Couple one reader to 2 and one to 1 and 3 on the four-cycle numbered from zero. All edges remain reciprocal. Compare the cube with doubling, once with initial currents zero and once with just site 0 at one. Previous slots are independent uniform symbols. Use every attempt. No switch, reset or selection.
+
+Test the sum of the two residual entropies for site 0's current and previous symbol against one uniform symbol. Check both assignments and each recipient's own two slots through tick six. Distinguish marginal bias, local gains, earlier information and actual physical access. Compare tick-three histories against the isolated ring from paired inputs. Check delivery at four, responses at five, simultaneous availability and later recovery. Inspect earlier copies and paths before crediting use. A collision excludes a decoder only for that receiver, deadline and view.
+
+**Decision.** Report any deficit at fixed resolution separately from a causal service. A positive service requires correct responses on the same histories and evidence of reliance on the acquired distinction. Bound any negative by the precise histories and physical operations checked. Stop for duplication, a decisive answer, an indispensable unspecified input or exhaustion. Compare on paper first. A separately approved fallback covers only named unresolved cells on these four settings, one pass of 15,625 starts per setting with paired references and one independent replay, 120 aggregate CPU-seconds. No broader search.
+
+This public checkpoint describes the authorized comparison. The private scope was fixed before analysis. It is not a claim of independent trial registration. Total 90 minutes including 30 reserved for independent review. No new Lean work. No new premise. Physical measurement sourcing remains **NOT PASSED**. P-C remains unresolved. Any result is conditional pending a separate scientific decision.
