@@ -1,0 +1,13 @@
+q=7 L=5 T<=16: control A [1.0, 1.0], counter B 2.000000 -> GREEN
+   roundsum  : max sum / log q = 0.895670 no violation in range (4, [2, 3], [1, 4], 1.069057, 0.673835)
+   roundsum3 : max sum / log q = 0.857580 no violation in range (14, [1, 2, 4], [3], 1.649285, 0.019488)
+q=11 L=4 T<=20: control A [1.0, 1.0], counter B 2.000000 -> GREEN
+   roundsum  : max sum / log q = 1.044558 EXCEEDS (4, [1, 2], [3], 2.179148, 0.325592)
+   roundsum3 : max sum / log q = 0.814658 no violation in range (4, [1, 2], [3], 1.736201, 0.217264)
+q=17 L=4 T<=20: control A [1.0, 1.0], counter B 2.000000 -> GREEN
+   roundsum  : max sum / log q = 1.030211 EXCEEDS (4, [2], [1, 3], 2.577165, 0.341643)
+   roundsum3 : max sum / log q = 0.833787 no violation in range (4, [2, 3], [1], 2.13198, 0.230316)
+q=31 L=3 T<=24: control A [1.0, 1.0], counter B 2.000000 -> GREEN
+   roundsum  : max sum / log q = 0.744376 no violation in range (9, [1], [2], 1.893814, 0.662363)
+   roundsum3 : max sum / log q = 1.120129 EXCEEDS (14, [1], [2], 3.277131, 0.569378)
+exit 0

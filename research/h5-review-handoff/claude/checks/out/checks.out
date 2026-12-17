@@ -1,0 +1,32 @@
+== 1. additive-kick qubit (Kochen-Specker statistics)
+  theta=0.300  P(+)=0.9777  cos^2(theta/2)=0.9777
+  theta=1.000  P(+)=0.7698  cos^2(theta/2)=0.7702
+  theta=1.571  P(+)=0.4999  cos^2(theta/2)=0.5000
+  theta=2.200  P(+)=0.2057  cos^2(theta/2)=0.2057
+== 2. one shared hidden unit vector, measured at two wings
+  x=0 y=0  E=-0.7071  -a.b=-0.7071  Bob marginal mean=+0.0008
+  x=0 y=1  E=-0.7073  -a.b=-0.7071  Bob marginal mean=+0.0008
+  x=1 y=0  E=-0.7067  -a.b=-0.7071  Bob marginal mean=+0.0006
+  x=1 y=1  E=+0.7069  -a.b=+0.7071  Bob marginal mean=-0.0003
+  |CHSH| = 2.8280   2*sqrt(2) = 2.8284
+== 3. same rule out of equilibrium: biased shared vector
+  Alice setting 0: Bob marginal mean = -0.5658
+  Alice setting 1: Bob marginal mean = +0.0002
+  Bob's marginal depends on Alice's setting => signalling when the hidden law is not uniform
+== 4. fine-grained uncertainty constant zeta and the CHSH ceiling 8*zeta-4
+  both conjugates known (pair-ready)     zeta=1.0000  CHSH ceiling=4.0000
+  stabilizer / toy bit                   zeta=0.7500  CHSH ceiling=2.0000
+  Euclidean ball (qubit)                 zeta=0.8536  CHSH ceiling=2.8284
+== 5. qutrit phase space: non-affine uniform law is not a quantum state
+  phase-point operators: Hermitian True  trace 1 True
+  affine line {(0,0),(0,1),(0,2)}    eigenvalues [-0.  0.  1.]
+  non-affine {(0,0),(1,0),(0,1)}     eigenvalues [-0.2931  0.4491  0.844 ]
+== 6. zeta for laws on a q x q phase space with point mass at most 1/q
+  q=2: classical-epistemic ceiling 0.7500   conjugate-basis quantum value 0.8536
+  q=3: classical-epistemic ceiling 0.6667   conjugate-basis quantum value 0.7887
+  q=5: classical-epistemic ceiling 0.6000   conjugate-basis quantum value 0.7236
+  q=7: classical-epistemic ceiling 0.5714   conjugate-basis quantum value 0.6890
+== 7. current-value records are isotropic under the additive step
+  all brackets of same-time current values vanish for t=0..12: True
+  bracket of c_0(t) with c_0(t-1) (two-time record): 2 (non-zero => not isotropic)
+exit 0
