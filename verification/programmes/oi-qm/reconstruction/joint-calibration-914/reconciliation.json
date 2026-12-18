@@ -1,0 +1,28 @@
+{
+  "bitmap_sha256": {
+    "H": "dc0f247f9ac84e68d3872da1950dacc709c1d4f86ef58061a0136736e19942d1",
+    "J": "86521a333193cfb4043b07eb525cbea90d97b5e81abdb677bbdf095db6c7060c",
+    "P": "a73855e0454c131b029aa5463d82a399b32fee1b34ed58ab053ed76eb0123bda",
+    "U": "074eac9bad1dacde315dfeb5d1f2be95401cb168f12c3bb965dbffd506b81aff",
+    "expanded": "86521a333193cfb4043b07eb525cbea90d97b5e81abdb677bbdf095db6c7060c",
+    "stage0": "a73855e0454c131b029aa5463d82a399b32fee1b34ed58ab053ed76eb0123bda",
+    "stage1": "074eac9bad1dacde315dfeb5d1f2be95401cb168f12c3bb965dbffd506b81aff",
+    "stage2": "86521a333193cfb4043b07eb525cbea90d97b5e81abdb677bbdf095db6c7060c",
+    "stage3": "86521a333193cfb4043b07eb525cbea90d97b5e81abdb677bbdf095db6c7060c",
+    "stage4": "86521a333193cfb4043b07eb525cbea90d97b5e81abdb677bbdf095db6c7060c"
+  },
+  "direct_joint": 0,
+  "drops": [
+    1953000,
+    125,
+    0,
+    0
+  ],
+  "first_effective_hit": null,
+  "first_empty": 2,
+  "joint_twelve_position_settings": 0,
+  "normalized_equal": true,
+  "raw_equal": true,
+  "representatives": 0,
+  "stage4_equal": true
+}
