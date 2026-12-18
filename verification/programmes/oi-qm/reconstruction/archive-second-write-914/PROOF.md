@@ -46,15 +46,15 @@ These nine constants can indeed be specified at preparation. Given the first fou
 
 Choose
 
-$
+$$
  (p,q,u,v,w,z,C,d,D)=(1,0,-1,0,1,0,2,2,0).
-$
+$$
 
 For example the original twelve symbols in the order
 
-$
+$$
  (b_{h1},a_{h2},b_H,a_R,b_F,a_{f2},b_{f1},a_{d1},b_{d2},a_{d3},b_{d4},a_{d5})
-$
+$$
 
 are $(-1,1,-1,-1,-1,0,0,0,2,0,-2,0)$. Indeed $(d2)_1=3$, $(d4)_1=2$, $(d3)_2=0$, yielding $d=2$ and $D=0$.
 
@@ -62,24 +62,24 @@ are $(-1,1,-1,-1,-1,0,0,0,2,0,-2,0)$. Indeed $(d2)_1=3$, $(d4)_1=2$, $(d3)_2=0$,
 
 **Polynomial certificate.** Write $t=g(x-1)$ and $r=g(x+1)+1$. Use $x=(r-1)^3-1$ and reduce powers by $r^5=r$ throughout. This is an identity of functions including zero. From §1,
 
-$
+$$
 \begin{aligned}
  s&=g(x)=2+r+3r^2+3r^3,\\
  f&=t=3+4r+3r^2+2r^3,\\
  h&=g(g(r+1)+1)-1=-t.
 \end{aligned}
-$
+$$
 
 For the tick-five check let $Y'=V+P_2=g(r+s)+r^2+2$. Then
 
-$
+$$
 \begin{aligned}
  Y'&=4r+r^3+3r^4,\\
  \alpha+h&=(Y')^3-r-t=2+2r+r^3-r^4,\\
  L+T&=(\alpha+h)^3-g(r+1)-1=1+r+2r^2+r^3,\\
  j&=(L+T)^3+t=4+3r^3 .
 \end{aligned}
-$
+$$
 
 All equalities follow by cubing and reducing. In the third line $P_2=g(r+1)-1$ and $T=-2$. Thus the archive currents at the three odd cuts are $-t$, $4+3r^3$ and $r$. Each is a permutation of $x$. The intervening lags supply the two other views. This proves H for the full joint support. It fails U because $B=r$ cannot equal $D$ on four distinct signals. Together with RELEASE this supplies two separate witnesses. Neither decides whether a third calibration could serve both.
 

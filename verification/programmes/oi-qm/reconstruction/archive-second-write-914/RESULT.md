@@ -1,8 +1,10 @@
-# Separate retention and release are attainable at equal preparation cost
+# Retention and release each require all twelve relevant preparation symbols
 
 F1-A · #914 · 17 December 2026 · Conditional analytical result for one fourteen-site installation
 
-**Joint feasibility remains open.** The cube dynamics can retain the old record at every required cut. It can also inscribe the new label at the actuator on time under a different calibration. Each of these two duties needs the same twelve fixed initial coordinates under the prescribed independent supply. The question left is about compatibility of their **values** under one evolution. There is no proof of a conflict.
+**Joint feasibility remains open.** One calibration preserves the first record at the archive through tick 7. A different calibration delivers the second signal to the actuator on time. Under the independent preparation rule each service needs every one of the twelve relevant stock positions fixed. The common price counts positions prepared in advance. It measures neither physical consumption nor a trade-off. Can the same **values** serve both duties?
+
+**Release alone permits complete clearing.** The U witness has $F_5=D=0$ for every first label. For any U solution the actuator at tick 7 carries only the second label in its relevant slot. Its other slot belongs to the independent sector, so this local pair conveys nothing about the first label. Only a **joint** solution would force a transient distinction at tick 5 between one exceptional first label and the other four. Such a solution has yet to be exhibited or ruled out.
 
 ## 1. Evidence and decisions
 
@@ -82,7 +84,7 @@ The middle steps use $P_2+C=g(h+w)$ and $P_2+p=g(r+w)$. The last equality occurs
 
 ## 3. A further restriction from the first arm's permutation
 
-The test in PROOF uses at most four free field parameters in each alternative. The ordering of the signals and the sign of a permutation allow one more elimination. Work in the normalized coordinates $q=z=0$, $v=1$ of PROOF §5. All symbols in this section refer to these coordinates. Write $\ell=C+d$. Now $p,u,\ell$ determine the maps
+The test in PROOF uses at most four free field parameters in each alternative. The additional nonzero-offset restriction at the end of PROOF §3 is a local check. The reconstruction below does not need it. The ordering of the signals and the sign of a permutation allow one more elimination. Work in the normalized coordinates $q=z=0$, $v=1$ of PROOF §5. All symbols in this section refer to these coordinates. Write $\ell=C+d$. Now $p,u,\ell$ determine the maps
 
 $$
  s=g(x)-1,\quad r=g(x+p)-u,\quad f=Q_{\ell}(s),\quad
@@ -139,4 +141,10 @@ For doubling, the old-label coefficients along either arm at distances 0, 1, 2 t
 - **Excluded within scope.** Joint service by uniform intermediate blanking at $D$, either aligned port for J, and reliable performance at the stated cuts below the proved preparation costs. Equal price establishes no general interchangeability or conflict.
 - **Unresolved.** Unrestricted J, physical production and repeated renewal of the calibrated states, actual utilization for action, vacancy and challenge responses, and a later independent choice. A permutation at the actuator certifies availability at the deadline. No downstream decoder or action was installed. The second signal is already in flight.
 
-These are local classical record tests under explicitly chosen finite and reversible dynamics. They make no such general assumption about OI, and no assumption of fundamental linearity. They establish no quantum incompatibility, operational qubit, quantum reconstruction or structural properness. The common coherent representation question in [#1981](https://github.com/amaybaum/incompleteness/pull/1981) has a surviving classical alternative. The physical origin of Feynman composition and Born selection remains open. Physical measurement sourcing remains **NOT PASSED**. P-C remains unresolved.
+**Mechanism and generality.** At a two-neighbour site the relation $V_{t+1}+V_{t-1}=g(W_t+W'_t)$ can also be read as $W_t+W'_t=g(V_{t+1}+V_{t-1})$ because the drive is its own inverse. This lets the equalities in FEEDBACK travel around the ring. Together with the release criterion and the need for the archive to take every value, these identities explain the conditional exception. Their use here depends on this wiring, clock and drive. The release criterion also uses the nonaffine drive on a prime alphabet. No corresponding general register law follows.
+
+**Histories.** The inputs have a positive classical distribution and the dynamics transports that distribution. A distinction disappearing from a local slot does not erase it globally. No interference observable or physical link to Feynman composition is established. The [separate common-representation test in #1981](https://github.com/amaybaum/incompleteness/blob/b63ffca1dd3253ff751c50cacbb6e2b2e7e1ab7b/verification/programmes/oi-qm/reconstruction/successive-returns-914/RESULT.md#L1-L7) retains a classical explanation. The physical selection of amplitudes, composition and Born weights remains open.
+
+**Evidence and limits · #914.** This is an independently reviewed analytical result in a specified finite, reversible classical model. The [signed non-author review](RESULT-REVIEW.md) covers the original five files at `78af3700c8609e214b97fd747f2edd8008628c31`. Its original confidentiality label and input identifiers describe the review at signing. The current presentation clarifies scope and repairs equation delimiters. The proofs and calibrations are unchanged. The review inputs and historical design links identify provenance. The argument uses the graph, definitions and derivations in this directory.
+
+There is no formal certification or exhaustive decision of J. Under #914, a joint witness checked on the full support or a complete exclusion with independently reconciled coverage would decide that question. Any broader claim about physical acquisition and use needs a sourced preparation and a demonstrated subsequent operation. No such work is authorized by this record. Finite total state, reversibility and microscopic linearity remain optional model assumptions. No quantum incompatibility, operational qubit, reconstruction or structural properness follows. Physical measurement sourcing remains **NOT PASSED**. P-C remains unresolved.
