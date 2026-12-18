@@ -1,0 +1,54 @@
+# One contact, two downstream tests
+
+**Goal link (§A.47).** For #914, #1958 and #1973 M1–M3, identify what an embedded observer could predict about a physical recombiner from sequential sign records. Independent admission cleared this conditional comparison. [Scope](SCOPE.md) sets the question. This is the common law and prediction record before evaluation of the reserved tests.
+
+## 1. The travelling system and the measurement
+
+Supply right-handed axes $e_0,e_1,e_2$ and two equal-frequency real oscillator pulses on separate, screened guides. At local junctions take canonical brackets $\{q_i,p_k\}=\delta_{ik}$ with all like brackets zero. Use a common action unit and a rotating frame. Define
+
+\[
+ J_i=(q_i^2+p_i^2)/2,\quad
+ s=( (J_1-J_2)/2,\ (q_1q_2+p_1p_2)/2,\ (q_1p_2-p_1q_2)/2).
+\]
+
+The last two squares sum to $J_1J_2$, so $|s|=(J_1+J_2)/2$. Use total action 2 unless testing loss. Differentiation gives $\{s_i,s_j\}=s_k$ for cyclic $(i,j,k)$, e.g. the $s_0$ flow turns the real pair on guide 1 clockwise at rate $1/2$ and on guide 2 counterclockwise at $1/2$. It sends $(s_1,s_2)$ through positive angle equal to integrated drive. In polar coordinates the second oscillator angle minus the first is the relative phase, undefined at either pole. The common angle cancels. For $s_2$ the equations for either real component are $\dot v_1=-v_2/2,\dot v_2=v_1/2$. They mix the guides by half the integrated drive, hence a drive $\pi/2$ splits a single input equally in action. With drive $-\pi/2$, the output difference divided by two is the incoming $s_1$. These rotations conserve total action by direct substitution, including at the poles.
+
+A pulse of action 2 on guide 1, a mixing drive $\gamma$ and differential drive $\phi$ prepare $(\cos\gamma,\sin\gamma\cos\phi,\sin\gamma\sin\phi)$. Independently ready locked pulses with $J_{1,2}=1\pm s_0$ and this relative angle have the same response. This supplies the four square inputs and the path experiments. There are two occupied arms in a balanced split. No controller couples separated guides away from the junctions. The phase standard, source and both quadratures are supplied.
+
+For a unit interrogation axis $n$ choose a fixed frame rotation $A_n$ carrying it to $e_0$. Use the identity for $e_0$, a drive $-\pi/2$ about $e_2$ for $e_1$, and precede that drive by $-\pi/2$ about $e_0$ for $e_2$. For the positive diagonal in the 01 plane use $-\pi/4$ about $e_2$. In that frame run a joint pulse with integrated Hamiltonian $u P s_0$, $\{X,P\}=1$. Then $P,s_0$ are constant, $X'=X+us_0$ and the relative angle advances by $uP$. The differential action drives the rail and the apparatus momentum rotates the pulse in the same contact. Modes remain distinct here. Apply the powered plate with integrated drive $j$ about $e_0$ and return by $A_n^{-1}$. In neutral mode bypass the drive to a matched dummy. Thus
+
+\[
+  s'=R_n(\theta)s,\quad
+  R_n(\theta)s=n(n\cdot s)+(s-n(n\cdot s))\cos\theta+(n\times s)\sin\theta,
+  \quad \theta=u\sigma+j_{\rm eff},
+\]
+where $P=\sigma$ and $j_{\rm eff}=j$ active or 0 neutral. C uses its own analyser $d$ and the same kind of meter at strength one. In particular C can physically recombine the waves then sense their output imbalance. Terminate both outputs after sensing. The port event is the latched differential declaration. This is a classical pulse detector, with no postulate that an energy fraction is a count or that one particle is absorbed.
+
+## 2. One priced supply and access convention
+
+Draw $j$ uniformly on $-a,-b,b,a$ with $a=\pi/3,\ b=\pi/6$. Independently supply a uniform generator rail on $[0,1]$. Compare it to the selected preset $t_j$ to make the plus sign, so $\lambda_{+j}=t_j/4,\ \lambda_{-j}=(1-t_j)/4$, $0\le t_j\le1,\ \sum t_j=2$. This is every joint law with the specified marginals by conditioning on the column. Use the same generator and presets across all programs, independent of the source key, protocol, queries and scan. Supply the two selector bits, four calibrated thresholds, addressing and sign copy, comparison residue, momentum setter, references, power, recoil supports and reset stock before each attempt. Cost includes precision, residual information and dumps. This is a realizability claim conditional on these resources, with no independent source of renewal.
+
+Supply a fresh $X_B$ uniform on $[-1,1]$ independent of **all** these variables jointly. C has its own uniform rail and fair momentum sign mutually independent and isolated from upstream, other attempts and query. A split stop sets a ready latch to the sign of the translated rail (zero positive), with a synchronous valid flag. Give it the full $[-2,2]$ travel, zero drift, and an equal-duration capture. Fire one of two exclusive terminal lines. A valid plus writes 0 and a valid minus writes 1 to an enabled ready load, with a write strobe even for 0. Hold both payload and validity. A failed, multiple, late or absent declaration has zero score. Keep all attempts and actual records. An unreported loss does not turn off a stop.
+
+* Launch at 0. B obtains the query at 1. Divide 1–2 into four equal slots for the frame, joint drive, active or dummy plate and inverse frame. Use integrated drives as above, rates four times the angles or strength, identity slots padded. Capture by 3. Both guides leave at 2, spend two equal units in transit and enter C at 4. C obtains an independent query then, with slots of length $1/4$ for the two frame pulses, contact and termination in 4–5. Charge each drive at its actual rate, sign and duration. Equalize the permitted C settings with both powered controls and dummy terminations, including the extra phase drive for the separate conjugate test. No simultaneous second read of the same pulse. C declares by 6. Each local clocked load acts by 7 and holds through 8.
+* Use sealed, timed one-way ports. Only the two modes and their fixed timing go from B to C. No incoming reference coherent with a hidden source tag. All mode controls and detectors commute with a common oscillator rotation. Supply a fresh randomized common origin if needed. Exclude external sampling of that angle. There is no feedback from the stop, plate controller or a comparator to either test. Shield preparation controls, input key, earlier copies, stop positions, work sources, support reactions, clock, residual rails and spent pulses behind closed outlets already before preparation. No returns between launches. The scorekeeper receives a one-way copy only. These are installed isolation conditions including early emissions, not consequences of the order of latching.
+* Only own query, sign, decoded answer, status and load are available locally by the deadlines. Supply delayed copies of both stations' records for comparison at 8. Pre-copy $\sigma$ without a tap on the moving rail, and $j$ at preparation, with gated local storage, matched loads and no access to the source key. Permit delivery at 9 or later of $\sigma$ and then also $j$ on priced lines. Only after both loads have latched, change routing to the comparator or a sealed shunt with the same termination and arrival time. Maintain a log at the destination. A blocked copy remains physical. Distinguish a cut at 8, the sign-labelled and fully labelled cuts, and any extra known setting. If accessible, include generator knowledge, schedule or residues. The inverse question for unknown presets requires an opaque sealed supply. A readout of the presets changes that question. No hidden barrier is inferred from the decision to omit data.
+
+## 3. Local calibration, complete predicted law and reserved interventions
+
+Integrating a translated uniform rail gives a plus probability $(1+w)/2$ for displacement $w\in[-1,1]$. On both B poles of every installed axis at $u=0,1$, expect sign means $\pm u$ in both modes, terminating before C. On each directly supplied C pole with B disconnected expect $\pm1$. Pair these with the accessible labels using the very same generator and the flags and writes above, suppressing inactive station outputs. Neither a B-to-C test nor a path fringe calibrates this law. Keep the equipment standards and all visible control and calibration records $K_m$ at cut $m$. Compare inverse predictions at equal $K_m$, equal declared controls and equal specified data there. A score projection alone omits some records.
+
+For signs $r,t=\pm1$ of B and C, the joint mass at fixed input, axes and branch is
+
+\[
+ p_{\sigma j}(r,t\mid s,n,d)=
+ \lambda_{\sigma j}(1+r u n\cdot s)(1+t d\cdot R_n(\theta)s)/4.
+\]
+
+This follows from independence of the translated rails given the branch and input. The C reaction occurs after its sensing coordinate is fixed. Each mass is positive or zero and the sum is one. Append deterministic copies, flags and writes. Sum over hidden labels and average over inputs last. For later choices multiply by the specified conditional choice probabilities and retain the earlier records. No order-changing feedforward. A mean rotation independent of the exit element, as in the [earlier fixed-program law](../sequential-measurement-914/LAW.md#L1), would fail for a correlated plate.
+
+**Predictions held for evaluation.** Use $u=1/2$ in active and matched bypass programs except where specified.
+
+1. On the square $s=(g_0e_0+g_1e_1)/\sqrt2$ with $g_i=(-1)^{x_i}$ and uniform independent bits and questions, substitute $n=e_y,d=e_z$. Predict the axial projection on a repeat, the rotated perpendicular projection on a cross, and the signed orthogonal projection on a separately paid $d=e_2$ run. Score the direct raw signs against the requested bits before any sorting. Flip a requested bit alone, holding all apparatus inputs fixed, and predict both writes by the translated rails. Include cut-wire controls. Repeat on the positive diagonal at strengths $1/2,1$ on the two stations and compare the equal-sign event between parity mixtures without source labels.
+2. For the balanced scan use $s=(0,\cos\phi,\sin\phi)$, B on $e_0$, C on $e_1$. Predict conditional C mean $\cos(\phi+\theta)$ for each branch, with B distributed by the joint formula. Reserve both output masses at $0,\pi/2,\pi,3\pi/2$, their full scan and the unmarked $u=0$ neutral reference. Supply full single arms separately for marker quality. For the validity controls substitute $s=0$ and $s=(1/2,0,0)$ after diverting action 1 from the second arm of a phase-zero split. Keep the same units, thresholds and declarations.
+3. Compare at each accessible cut using the joint mass, also with delayed copies shunted. Test the adequacy of each projection for predicting the port law. Normalize only groups of positive mass. Compare the exclusive-arm mixture with the two occupied modes. Neither late record sorting nor a phase convention change is a recovery operation on the departed pulse. No refitting or alternative stock outside this supply.
