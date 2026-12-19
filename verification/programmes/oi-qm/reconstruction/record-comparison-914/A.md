@@ -13,7 +13,7 @@ $$
 $$
 The first-sign laws at opposite poles have total variation $D$. Summing the cross table over $b$ gives the unsorted port law $(1+tVx)/2$, with visibility $V$ for $x=\cos\phi$ on the equator.
 
-**Conditional result.** Under the source and read assumptions below a common stochastic response for the two tables exists if and only if $D+V\le1$ (`Records.Source.region`).
+**Conditional result.** Under the source and read assumptions below a common stochastic response for the two tables exists if and only if $D+V\le1$ (`Records.Source.region`). Necessity follows from [`Records.necessary`](Incoming.lean#L109) applied to a matching response. For sufficiency, [`Records.Source.selector`](Selector.lean#L115) constructs the response and [`Records.Source.selector_exact`](Selector.lean#L129) verifies both tables under the stated calibration.
 
 * The input space is arbitrary. At point $i$ let $\lambda(i)$ be a unit vector. Each input law weights one common positive linear functional $L$ by $r_s(i)=[s\cdot\lambda(i)]_+$, with $L(r_s)=1$. The admissible functions include all used coordinates and responses and are closed under constants, addition, subtraction, products and strict positive thresholds. Only their integrals enter. `Integral.pair` instantiates the laws by a two-term weighted sum. That check does not model the continuous sphere.
 * All preparation information available to the response must be included in the incoming point. An auxiliary may be absorbed into the common response if its conditional law given the point is common. An auxiliary whose marginal alone is fixed can encode the preparation jointly with the point. In that case the density premise must be retested on the full input.
