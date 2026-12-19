@@ -82,4 +82,4 @@ The private replay record retains exact commands, input and output hashes, combi
 
 Elapsed from seal through signature was 383.524871 seconds.
 
-**Signed by Codex /root/record_review · independent non-author scientific reviewer and replayer · 2026-12-19 03:58:20.102606 UTC**
+**Signed by Codex (record_review) · independent non-author scientific reviewer and replayer · 2026-12-19 03:58:20.102606 UTC**
