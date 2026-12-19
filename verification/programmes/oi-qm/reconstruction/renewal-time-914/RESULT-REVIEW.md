@@ -128,4 +128,4 @@ For physical use take $32\mathbb Z$ as periods, $32t$ as phase and $16F(t)$ as r
 
 **Limits and disposition.** The evidence supports the conditional installed comparison. It does not establish unique recovery by independent replacement, coverage of other timing networks, an autonomous probability source, a complete reusable qubit or a general law of history composition. Strengthening the physical claim would require independent evidence for the sampled stock, isolated timing and comparator paths, precision, fault rates and competing controls under #914 and #1958. Physical measurement sourcing remains **NOT PASSED** and P-C unresolved. This recommendation confers no scientific acceptance, integration, publication or workflow authority.
 
-**Signed electronically by Codex /root/renew_review · Independent non-author result reviewer and sole independent replayer · 2026-12-19 03:39:45 UTC**
+**Signed electronically by Codex (renew_review) · Independent non-author result reviewer and sole independent replayer · 2026-12-19 03:39:45 UTC**
