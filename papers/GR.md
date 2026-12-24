@@ -1,7 +1,7 @@
 # ℏ, the Bekenstein-Hawking Entropy, and the Running-Vacuum Form of Dark Energy from the Cosmological Horizon
 
 **Author:** Alex Maybaum  
-**Date:** April 2026  
+**Date:** December 2026  
 **Status:** DRAFT PRE-PRINT  
 **Classification:** Theoretical Physics / Gravitation / Cosmology
 

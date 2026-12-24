@@ -2,7 +2,7 @@
 ### From Chemistry to Evolution
 
 **Author:** Alex Maybaum  
-**Date:** April 2026  
+**Date:** December 2026  
 **Status:** DRAFT PRE-PRINT  
 **Classification:** Theoretical Physics / Foundations / Astrobiology
 

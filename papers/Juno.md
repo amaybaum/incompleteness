@@ -1,7 +1,7 @@
 # A Neutrino Mixing Sum Rule from Octahedral Flavor Structure: 2 sin²θ₁₂ + sin²θ₂₃ = 7/6 + O(λ³)
 
 **Author:** Alex Maybaum  
-**Date:** July 2026
+**Date:** December 2026
 
 ***
 

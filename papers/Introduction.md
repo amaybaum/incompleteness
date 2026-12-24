@@ -1,7 +1,7 @@
 # Observational Incompleteness: From Deterministic Dynamics to Quantum Observations
 
 **Author:** Alex Maybaum  
-**Date:** November 2026  
+**Date:** December 2026  
 **Status:** DRAFT PRE-PRINT  
 **Classification:** Theoretical Physics / Foundations
 
