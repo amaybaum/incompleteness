@@ -5,7 +5,7 @@
 
 ## 10.1 What this chapter develops
 
-The framework's empirical content in Chapters 5 through 9 concentrates in fundamental physics. The chapters develop the framework's derivation of the Standard Model gauge group, the matter content, the gravitational sector, the JUNO neutrino prediction, the dark sector phenomenology, and the framework's position in the broader theoretical landscape. The empirical record is concentrated in the sectors of fundamental physics where the framework makes specific quantitative predictions.
+The framework's empirical content in Chapters 5 through 9 concentrates in fundamental physics. The chapters develop the framework's conditional derivation of the Standard Model gauge group, the matter content, the gravitational sector, the JUNO neutrino retrodiction, the dark sector phenomenology, and the framework's position in the broader theoretical landscape. The empirical record is concentrated in the sectors of fundamental physics where the framework makes specific quantitative predictions.
 
 This chapter traces conditional links from the selected physical branch to molecular chemistry. The orbital calculation uses the continuum, spin, statistics and atomic assumptions stated below. Nuclear binding, solvent behavior and reaction rates require further physical and material inputs.
 

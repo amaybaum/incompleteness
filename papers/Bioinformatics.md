@@ -2,7 +2,7 @@
 ### Hidden-Sector Memory and the Methodological Limits of Single-Cell Analysis
 
 **Author:** Alex Maybaum
-**Date:** May 2026
+**Date:** December 2026
 **Classification:** Computational Biology / Bioinformatics
 
 ---
@@ -113,7 +113,7 @@ Gene regulatory networks (GRNs) describe the directed influence of transcription
 
 Existing comparisons report low GRN inference accuracy in some settings [20]. Fernandez-de-Retana et al. [5] compare causal and correlational GRN methods under controlled benchmark conditions.
 
-Multiple comprehensive benchmarking studies have confirmed this pattern. McCalla et al. [21] evaluated 13 GRN inference methods on 7 published datasets using diverse gold standards; the methods rank similarly across gold standards, with no method showing decisive advantage. Nguyen et al. [22] benchmarked 15 methods on 139 simulated datasets and found extensive failure modes related to dropout rate and sparsity. The conclusion across the literature is consistent: GRN inference from single-cell data is hard, and current methods perform near baseline.
+Multiple comprehensive benchmarking studies have confirmed this pattern. McCalla et al. [21] evaluated 11 GRN inference methods on 7 published datasets using several types of gold standard; most methods recover experimentally derived interactions only modestly by global metrics, and methods that use prior knowledge perform best. Nguyen et al. [22] benchmarked 15 methods on 139 simulated datasets and found extensive failure modes related to dropout rate and sparsity. The conclusion across the literature is consistent: GRN inference from single-cell data is hard, and current methods perform near baseline.
 
 ### 3.2 A conditional limit on causal recovery
 
@@ -225,7 +225,7 @@ The empirical consequences are documentable. Static integration methods produce 
 
 ### 5.3 Emerging timescale-aware methods
 
-Recent methodological work has begun to address the timescale problem explicitly. The QuRIE-seq paper [8] used time-series sampling combined with MOFA+ factors to capture dynamics across modalities. Heyne et al. (2024) [41] introduced pseudotemporal integration of single-cell RNA-Seq and single-cell proteomics by mass spectrometry, building cell-state trajectories separately for each modality and aligning them through shared markers. The approach yields "time-dependent, nonlinear relationships between transcript and protein levels" that static methods cannot recover.
+Recent methodological work has begun to address the timescale problem explicitly. The QuRIE-seq paper [8] used time-series sampling combined with MOFA+ factors to capture dynamics across modalities. Barry et al. (2026) [41] introduced pseudotemporal integration of single-cell RNA-Seq and single-cell proteomics by mass spectrometry, building cell-state trajectories separately for each modality from its own markers and using the pseudotemporal order as the common axis. In cells after hypoxia they report an immediate transcriptomic response followed by delayed protein expression.
 
 MultiVelo [17] models chromatin and transcription with distinct switch times and reports benchmark performance on its studied systems.
 
@@ -302,7 +302,7 @@ A test of this hypothesis would compare prespecified maintenance-site patterns a
 
 ### 6.5 Methylation classification beyond CNS tumors
 
-Methylation-based approaches have been evaluated in additional settings, including sarcomas [46] and pan-cancer studies [47]. Each reported performance result uses its own reference set, validation design and target.
+Methylation-based approaches have been evaluated in additional settings, including sarcomas [46] and cancers of unknown primary site [47]. Each reported performance result uses its own reference set, validation design and target.
 
 An open prediction is whether changes in chromatin maintenance explain part of the variation in classification across tumors after controlling for reference coverage, tissue and purity.
 
@@ -386,7 +386,7 @@ The proposed comparisons span distinct mechanisms: MECP2 binding to methylated D
 
 Rett syndrome provides a case for comparing affected readouts. MECP2 binds methylated DNA. The extent and interpretation of global methylation changes in MECP2 loss-of-function remain open [60].
 
-Picard and Fagiolini [60] review unresolved effects of MeCP2 malfunction on DNA methylation. Qian et al. [59] studied restoration in a human neuronal model.
+Marano et al. [60] review unresolved effects of MeCP2 malfunction on DNA methylation. Qian et al. [59] studied restoration in a human neuronal model.
 
 Transcriptional changes described in MECP2 models include changes affecting long genes [61]. These results motivate paired measurement of methylation and transcriptome readouts under the specified conditions.
 
@@ -559,7 +559,7 @@ AI assistance in preparing this work is disclosed at\
 
 [3] G. Gorin, M. Fang, T. Chari, and L. Pachter, "RNA velocity unraveled," *PLOS Computational Biology* **18**, e1010492 (2022).
 
-[4] X. Yuan et al., "Inferring gene regulatory networks from single-cell multiome data using atlas-scale external data," *Nature Biotechnology* (2024). doi:10.1038/s41587-024-02182-7.
+[4] Q. Yuan and Z. Duren, "Inferring gene regulatory networks from single-cell multiome data using atlas-scale external data," *Nature Biotechnology* 43, 247–257 (2025). doi:10.1038/s41587-024-02182-7.
 
 [5] M. Fernandez-de-Retana, R. Sanchez-Corcuera, U. Zulaika, A. Bilbao-Jayo, and A. Almeida, "When Does Gene Regulatory Network Inference Break? A Controlled Diagnostic Study of Causal and Correlational Methods on Single-Cell Data," arXiv:2605.04930 (2026).
 
@@ -567,7 +567,7 @@ AI assistance in preparing this work is disclosed at\
 
 [7] K. Kedzierska et al., "Zero-shot evaluation reveals limitations of single-cell foundation models," *Genome Biology* 26, 101 (2025). doi:10.1186/s13059-025-03574-x.
 
-[8] M. Reimegård et al., "Single-cell intracellular epitope and transcript detection reveals signal transduction dynamics" (QuRIE-seq), *Cell Reports Methods* 1, 100165 (2021).
+[8] F. Rivello et al., "Single-cell intracellular epitope and transcript detection reveals signal transduction dynamics" (QuRIE-seq), *Cell Reports Methods* 1, 100070 (2021).
 
 [9] G. La Manno et al., "RNA velocity of single cells," *Nature* 560, 494–498 (2018).
 
@@ -577,29 +577,29 @@ AI assistance in preparing this work is disclosed at\
 
 [12] H. Cui et al., "DeepVelo: Deep Learning extends RNA velocity to multi-lineage systems with cell-specific kinetics," bioRxiv (2022).
 
-[13] L. Liang et al., "LatentVelo: structured latent gene expression dynamics for RNA velocity estimation," bioRxiv (2022).
+[13] S. Farrell, M. Mani, and S. Goyal, "Inferring single-cell transcriptomic dynamics with structured latent gene expression dynamics" (LatentVelo), *Cell Reports Methods* 3, 100581 (2023).
 
 [14] A. Gayoso et al., "Deep generative modeling of transcriptional dynamics for RNA velocity analysis in single cells" (veloVI), *Nature Methods* 21, 50–59 (2024).
 
-[15] L. Liang et al., "LatentVelo: structured latent gene expression dynamics," bioRxiv (2022).
+[15] S. Farrell, M. Mani, and S. Goyal, "Inferring single-cell transcriptomic dynamics with structured latent gene expression dynamics" (LatentVelo), *Cell Reports Methods* 3, 100581 (2023).
 
-[16] A. Gayoso et al., "veloVI: deep generative modeling of transcriptional dynamics," *Nature Methods* 21, 50–59 (2024).
+[16] A. Gayoso et al., "Deep generative modeling of transcriptional dynamics for RNA velocity analysis in single cells" (veloVI), *Nature Methods* 21, 50–59 (2024).
 
-[17] C. Li et al., "Multi-omic single-cell velocity models epigenome-transcriptome interactions and improves cell fate prediction" (MultiVelo), *Nature Biotechnology* 40, 1690–1698 (2022).
+[17] C. Li et al., "Multi-omic single-cell velocity models epigenome-transcriptome interactions and improves cell fate prediction" (MultiVelo), *Nature Biotechnology* 41, 387–398 (2023).
 
-[18] N. Yamanaka et al., "mmVelo: A deep generative model for estimating cell state-dependent dynamics across multiple modalities," bioRxiv (2024). doi:10.1101/2024.12.11.628059.
+[18] S. Nomura et al., "mmVelo: A deep generative model for estimating cell state-dependent dynamics across multiple modalities," bioRxiv (2024). doi:10.1101/2024.12.11.628059.
 
-[19] T. Tang et al., "MoFlow: Multi-omic relay velocity modeling uncovers dynamic chromatin-transcription regulation across cell states," *Nature Communications* (2025). doi:10.1038/s41467-025-67259-6.
+[19] A. Hong, S. Lee, and K. Kim, "Multi-omic relay velocity modeling uncovers dynamic chromatin-transcription regulation across cell states" (MoFlow), *Nature Communications* 17, 566 (2025). doi:10.1038/s41467-025-67259-6.
 
-[20] X. Yuan et al., "Inferring gene regulatory networks from single-cell multiome data using atlas-scale external data," *Nature Biotechnology* 42, 247–257 (2024).
+[20] Q. Yuan and Z. Duren, "Inferring gene regulatory networks from single-cell multiome data using atlas-scale external data," *Nature Biotechnology* 43, 247–257 (2025).
 
-[21] S. McCalla et al., "Comprehensive Benchmarking of Single-Cell Gene Regulatory Network Inference," *Genome Biology* 24, 21 (2023).
+[21] S. G. McCalla et al., "Identifying strengths and weaknesses of methods for computational network inference from single-cell RNA-seq data," *G3: Genes, Genomes, Genetics* 13, jkad004 (2023).
 
 [22] H. Nguyen et al., "A comprehensive survey of regulatory network inference methods using single cell RNA sequencing data," *Briefings in Bioinformatics* 22, bbaa190 (2021).
 
 [23] C. Bravo González-Blas et al., "SCENIC+: single-cell multiomic inference of enhancers and gene regulatory networks," *Nature Methods* 20, 1355–1367 (2023).
 
-[24] X. Yuan et al., "LINGER: Lifelong neural network for gene regulation from single-cell multiome data," *Nature Biotechnology* 42, 247–257 (2024).
+[24] Q. Yuan and Z. Duren, "Inferring gene regulatory networks from single-cell multiome data using atlas-scale external data" (LINGER), *Nature Biotechnology* 43, 247–257 (2025).
 
 [25] H. Cui et al., "scGPT: toward building a foundation model for single-cell multi-omics using generative AI," *Nature Methods* 21, 1470–1480 (2024).
 
@@ -633,7 +633,7 @@ AI assistance in preparing this work is disclosed at\
 
 [40] A. Gayoso et al., "Joint probabilistic modeling of single-cell multi-omic data with totalVI," *Nature Methods* 18, 272–282 (2021).
 
-[41] R. Heyne et al., "Resolving Single-Cell Gene Expression by Pseudotemporal Integration of Transcriptomic and Proteomic Datasets," *PLOS Computational Biology* (2024).
+[41] C. P. Barry et al., "Resolving Single-Cell Gene Expression by Pseudotemporal Integration of Transcriptomic and Proteomic Datasets," *Molecular & Cellular Proteomics* 25, 101475 (2026).
 
 [42] D. Capper et al., "DNA methylation-based classification of central nervous system tumours," *Nature* 555, 469–474 (2018).
 
@@ -645,7 +645,7 @@ AI assistance in preparing this work is disclosed at\
 
 [46] C. Koelsche et al., "Sarcoma classification by DNA methylation profiling," *Nature Communications* 12, 498 (2021).
 
-[47] M. Renaud et al., "Pan-cancer DNA methylation classification," *Genome Medicine* 14, 80 (2022).
+[47] S. Moran et al., "Epigenetic profiling to classify cancer of unknown primary: a multicentre, retrospective analysis," *Lancet Oncology* 17, 1386–1395 (2016).
 
 [48] P. C. Ng, S. Henikoff, "SIFT: predicting amino acid changes that affect protein function," *Nucleic Acids Research* 31, 3812–3814 (2003).
 
@@ -659,30 +659,26 @@ AI assistance in preparing this work is disclosed at\
 
 [53] J. Jumper et al., "Highly accurate protein structure prediction with AlphaFold," *Nature* 596, 583–589 (2021).
 
-[54] L. Geistlinger et al., "AlphaMissenseR: an integrated framework for investigating missense mutations in human protein-coding genes," *Bioinformatics* (2025). doi:10.1093/bioinformatics/btaf093.
+[54] T. N. Nguyen et al., "AlphaMissenseR: an integrated framework for investigating missense mutations in human protein-coding genes," *Bioinformatics Advances* 5, vbaf093 (2025). doi:10.1093/bioadv/vbaf093.
 
 [55] J. Guy et al., "Reversal of neurological defects in a mouse model of Rett syndrome," *Science* 315, 1143–1147 (2007).
 
 [56] D. C. Tarquinio et al., "The course of awake breathing disturbances across the lifespan in Rett syndrome," *Brain & Development* 40, 515–529 (2018).
 
-[57] S. Richards et al., "Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology," *Genetics in Medicine* 17, 405–423 (2015).
-
-[58] J. Kaufmann et al., "Expert Recommendations for Trofinetide Use in Individuals with Rett Syndrome," *Pediatric Neurology* (2024).
+[57] S. Richards et al., "Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology," *Genetics in Medicine* 17, 405–424 (2015).
 
 [59] J. Qian et al., "Multiplex epigenome editing of MECP2 to rescue Rett syndrome neurons," *Science Translational Medicine* 15, eadd4666 (2023).
 
-[60] N. Picard, M. Fagiolini, "Transcriptomic and Epigenomic Landscape in Rett Syndrome," *Genes* 12, 967 (2021).
+[60] D. Marano, S. Fioriniello, M. D'Esposito, and F. Della Ragione, "Transcriptomic and Epigenomic Landscape in Rett Syndrome," *Biomolecules* 11, 967 (2021).
 
 [61] H. W. Gabel et al., "Disruption of DNA-methylation-dependent long gene repression in Rett syndrome," *Nature* 522, 89–93 (2015).
 
 [62] J. C. Darnell et al., "FMRP stalls ribosomal translocation on mRNAs linked to synaptic function and autism," *Cell* 146, 247–261 (2011).
 
-[63] M. R. Sawicka et al., "FMRP has a cell-type-specific role in CA1 pyramidal neurons to regulate autism-related transcripts and circadian memory," *eLife* 8, e46919 (2019).
+[63] K. Sawicka et al., "FMRP has a cell-type-specific role in CA1 pyramidal neurons to regulate autism-related transcripts and circadian memory," *eLife* 8, e46919 (2019).
 
-[64] Y. Yi et al., "An autism-linked mutation disables phosphorylation control of UBE3A," *Cell* 162, 795–807 (2015).
+[64] J. J. Yi et al., "An autism-linked mutation disables phosphorylation control of UBE3A," *Cell* 162, 795–807 (2015).
 
-[65] R. C. Cuellar et al., "KMT2D and chromatin in development and disease," *Genes & Development* 36, 1083–1100 (2022).
-
-[66] G. Goldberg et al., "Distinct factors control histone variant H3.3 localization at specific genomic regions," *Cell* 140, 678–691 (2010).
+[66] A. D. Goldberg et al., "Distinct factors control histone variant H3.3 localization at specific genomic regions," *Cell* 140, 678–691 (2010).
 
 [67] U.S. prescribing information for trofinetide, [§12.1 Mechanism of Action](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=67e6f2d9-21f6-466f-9def-826c6a4b8257).

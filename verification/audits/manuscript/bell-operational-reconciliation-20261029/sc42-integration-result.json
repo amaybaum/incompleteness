@@ -1128,6 +1128,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Observer-emergent and horizon decoherence programs.** The ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: AI assistance in preparing this work is disclosed at\\..."
     },
     {
@@ -1137,6 +1141,14 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: Twenty-two Standard Model observables, seven gravitational-s..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **S — Structural prediction.** The framework's structural co..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **C — Conditional prediction.** The result follows given an ..."
     },
     {
       "ok": true,
@@ -1168,7 +1180,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: | 6 | Wolfenstein $A$ | $\\sqrt{2/3}$ | S | 1 | 1.2% (0.8$\\si..."
+      "predicate": "chapter line mirrored in FULL: | 6 | Wolfenstein $A$ | $\\sqrt{2/3}$ | S | 1 | 1.2% (0.6$\\si..."
     },
     {
       "ok": true,
@@ -1212,7 +1224,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: | 22 | $\\lambda(M_{\\text{Pl}}) = 0$ | structural | S | 1 | *..."
+      "predicate": "chapter line mirrored in FULL: | 22 | $\\lambda(M_{\\text{Pl}}) = 0$ | composite-Higgs branch..."
     },
     {
       "ok": true,
@@ -1220,7 +1232,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **Summary statistics.** Counts: 3 S + 7 C + 8 L + 1 M + 2 R ..."
+      "predicate": "chapter line mirrored in FULL: **Summary statistics.** Counts: 2 S + 8 C + 8 L + 1 M + 2 R ..."
     },
     {
       "ok": true,
@@ -1249,6 +1261,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: | G11 | Page curve | Nested trace-out, H-scramble (fails fro..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | G13 | Lorentz violation | Free dispersion $O((k\\epsilon)^2..."
     },
     {
       "ok": true,
@@ -1380,6 +1396,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Beyond the predictions with current empirical match, the fra..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: | F1 | BEC analogue-gravity mechanism test $\\mathcal F(r)=2r..."
     },
     {
@@ -1408,7 +1428,15 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: | F13 | Cross-charged boost-LV decoupling | $\\delta c \\sim \\..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The *rotational* Lorentz sector is deliberately **not** list..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Falsification conditions.** Each forward prediction has sp..."
     },
     {
       "ok": true,
@@ -1424,11 +1452,23 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: - F13 (cross-charged decoupling): observation of an inter-sp..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Current empirical comparisons.** The leading solar value g..."
     },
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **Proposed mechanism tests.** The chromatin studies motivate..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Closest single match.** Koide $Q = 2/3$ to better than 0.0..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Most consequential forward exposure.** The BEC analogue-gr..."
     },
     {
       "ok": true,
@@ -1768,7 +1808,15 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The combined derivations constitute the framework's full mat..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework's content is unusual. It combines a substantia..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Section C.2 engages objections about Bell's theorem and the ..."
     },
     {
       "ok": true,
@@ -1785,6 +1833,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *Not superdeterminism.* Determinism alone does not establish..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *No operational faster-than-light signal — but ontically par..."
     },
     {
       "ok": true,
@@ -1809,6 +1861,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: A proposed departure from standard quantum predictions requi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The Bong-Wiseman extended-Wigner-friend theorem.** Bong et..."
     },
     {
       "ok": true,
@@ -1936,6 +1992,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Heisenberg's microscope and Bell's theorem.* The microscope..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Step 1.* Under the canonical measure of Lemma 3 of Chapter ..."
     },
     {
@@ -2024,6 +2084,102 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Barandes, J. A. (2023). The Stochastic-Quantum Theorem. *arX..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Koide, Y. (1982). Fermion-boson two-body model of quarks and..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Bertini, N. R., Novaes, M. H., von Marttens, R., & Shapiro, ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Chen, C.-H., & Penington, G. (2024). A clock is just a way t..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Planck Collaboration (2020). Planck 2018 results. VI. Cosmol..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Verlinde, E. P. (2017). Emergent gravity and the dark univer..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Wilson-Gerow, J., Dugad, A., & Chen, Y. (2024). Decoherence ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Tao, Q., Tamura, K., Battistuzzi, F. U., & Kumar, S. (2019)...."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Zeng, L.-W., Comeron, J. M., Chen, B., & Kreitman, M. (1998)..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Prebet, T., Sun, Z., Figueroa, M. E., Ketterling, R., Melnic..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Lin, Y.-H., Lehle, J. D., & McCarrey, J. R. (2024). Source c..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Nicolas, D., Phillips, N. E., & Naef, F. (2017). What shapes..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Quintás-Cardama, A., Santos, F. P. S., & Garcia-Manero, G. (..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Tontsch-Grunt, U., Traexler, P.-E., Baum, A., Musa, H., Marz..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Ye, B. S., Chang, K. W., Kang, S., Jeon, S., & Chang, J. W. ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Zhang, X., Zegar, T., Lucas, A., Morrison-Smith, C., Knox, T..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Csendes, G., Sanz, G., Szalay, K. Z., & Szalai, B. (2025). B..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Kedzierska, K. Z., Crawford, L., Amini, A. P., & Lu, A. X. (..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Li, C., Virgilio, M. C., Collins, K. L., & Welch, J. D. (202..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: McKenna, A., Findlay, G. M., Gagnon, J. A., Horwitz, M. S., ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Roohani, Y., Huang, K., & Leskovec, J. (2024). Predicting tr..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Cao, J., Cogdell, R. J., Coker, D. F., Duan, H.-G., Hauer, J..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Lorenzoni, N., Lacroix, T., Lim, J., Tamascelli, D., Huelga,..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Landau, E. (1903). Über die Maximalordnung der Permutationen..."
     },
     {
@@ -2036,6 +2192,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: This book argues that the failures share a common diagnostic..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework developed in this book proposes a different ro..."
     },
     {
@@ -2045,6 +2205,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: These features — coupling, memory persistence, large capacit..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's central theorem says something more exact. T..."
     },
     {
       "ok": true,
@@ -2088,6 +2252,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The step from hidden degrees of freedom to a visible dynamic..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The evidence has a different role in each sector. The vacuum..."
     },
     {
@@ -2108,7 +2276,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The book makes one foundational commitment — that observatio..."
+      "predicate": "chapter line mirrored in FULL: Readers approaching the book with different interests will f..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: OI begins from the occurrence of observation and develops a ..."
     },
     {
       "ok": true,
@@ -2149,6 +2321,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The observer uses standard Kolmogorov probability. The injec..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: These lemmas contain no quantum postulates. The memory-beari..."
     },
     {
       "ok": true,
@@ -2332,6 +2508,18 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The cited causal-local indivisible **stochastic** constructi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: In a deterministic completion above the ceiling, no-signalin..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Readback theorem.** C4 is the condition that makes the OI ..."
     },
     {
@@ -2348,7 +2536,23 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The remaining qualification is localized. To identify the co..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The theorem answers one of three questions. Can deterministi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: An explanation of the quantum value has two parts: why corre..."
     },
     {
       "ok": true,
@@ -2357,6 +2561,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The dynamics in this regime is fully classical in character:..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: This is the regime closest to the historical picture of clas..."
     },
     {
       "ok": true,
@@ -2856,6 +3064,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Falsification is stratified accordingly.** The Level G4 × ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Gauge freedom supplies a form of observational incompletenes..."
     },
     {
@@ -2900,6 +3112,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's engagement with these theorems is not a sing..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Bell's theorem.** Bell's theorem binds directly on the det..."
     },
     {
@@ -2917,6 +3133,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework's PBR response must be stated conditionally. P..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **EPR, read correctly.** The EPR argument (Einstein, Podolsk..."
     },
     {
       "ok": true,
@@ -2964,6 +3184,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Contemporary observer-dependence programs.** The framework..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The exact result concerns a specified observation interface...."
     },
     {
@@ -2992,6 +3216,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Chapter 4 develops the framework's methodology: the derivati..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Chapter 9 develops the universality-class structure and the ..."
     },
     {
@@ -3005,6 +3233,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: Third, the framework *examines each no-go theorem's substant..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Fourth, the framework *pre-registers its falsification condi..."
     },
     {
       "ok": true,
@@ -3052,6 +3284,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Class C — conditional structural.** A prediction is C-clas..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework's predictions span the four layers. Layer 0 an..."
     },
     {
@@ -3060,11 +3296,23 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Why the classification matters.** A framework that classif..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework is a hidden-variable theory in the literal sen..."
     },
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The principle is straightforward to state. Each no-go theore..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: First, identify the theorem's structural assumption. Bell's ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Second, identify the level of the framework's hierarchy wher..."
     },
     {
       "ok": true,
@@ -3096,6 +3344,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The conditions are organized into three classes. Class A ide..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Class A — structural theorems.** The framework derives spe..."
     },
     {
@@ -3124,11 +3376,27 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Class B — retrodictions with stated inputs.** The framewor..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Class B-L (layered conditional, pending open derivations).*..."
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Class B-M (mass-chain inheritance).* These predictions inhe..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The Class B split is, in honest summary: one prediction is s..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The conditional law $a_0(z)=cH(z)/6$ is in tension with one ..."
     },
     {
       "ok": true,
@@ -3189,6 +3457,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The methodological discipline developed in this chapter — th..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Parts II and III apply the methodology to the framework's sp..."
     },
     {
       "ok": true,
@@ -3492,7 +3764,19 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Observed (PDG 2022): $A = 0.826^{+0.018}_{-0.015}$. Match: $..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The combination $|V_{cb}| = A\\lambda^2 = \\sqrt{2/3}/(2\\pi^2)..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Observed: $m_d/m_s = 0.0503 \\pm 0.0006$, the quotient of the..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: where $\\eta$ is the solution-specific CP-violating parameter..."
     },
     {
       "ok": true,
@@ -3508,7 +3792,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: Both predictions match observation to better than $0.01\\%$...."
+      "predicate": "chapter line mirrored in FULL: Both predictions match observation to better than $0.01\\%$, ..."
     },
     {
       "ok": true,
@@ -3528,6 +3812,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: | $m_d$ | $m_s/(2\\pi^2)$ | Layer 1 | $4.73$ MeV | $4.67^{+0...."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: | $m_u$ | $m_d \\times \\sqrt{2/9}$ | L (Layer 1 form; 2(b) al..."
     },
     {
@@ -3537,6 +3825,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The chain produces six masses from one empirical scale ($m_s..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The mechanism behind this relation is open, and the honest c..."
     },
     {
       "ok": true,
@@ -3612,11 +3904,43 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The structural prediction is $\\lambda(M_{\\text{Pl}}) = 0$. T..."
+      "predicate": "chapter line mirrored in FULL: **The Higgs mass.** A separate comparison completes the chap..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: | $m_u$ | $m_d \\sqrt{2/9}$ | $2.23$ MeV | $2.16 \\pm 0.49$ | ..."
+      "predicate": "chapter line mirrored in FULL: The extrapolated value follows from a published relation, co..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The same comparison can be stated as a Higgs mass. Setting $..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The condition has a history in the broader physics literatur..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | Wolfenstein $A$ | off-democratic projection | $\\sqrt{2/3} ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | $m_d/m_s$ | GST $\\lambda^2 = 1/(2\\pi^2)$ | $0.0507$ | $0.0..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | Jarlskog $J$ | $\\eta/(12\\pi^6)$ | $3.02 \\times 10^{-5}$ | ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | $m_d$ | $m_s/(2\\pi^2)$ | $4.73$ MeV | $4.67^{+0.48}_{-0.17..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | $m_u$ | $m_d \\sqrt{2/9}$ | $2.23$ MeV | $2.16^{+0.49}_{-0...."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | $m_b$ | Koide ($Q_{\\text{down}}$) | $4144$ MeV | $4180^{+3..."
     },
     {
       "ok": true,
@@ -3628,11 +3952,27 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: | $\\lambda(M_{\\text{Pl}})$ | composite-Higgs branch, tree-le..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | $m_H$ | RGE running from $\\lambda(M_{\\text{Pl}})=0$ | $130..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Footnotes: **[a]** The three gauge couplings at $M_Z$ are re..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: - **Category B — parameter-free predictions conditional on e..."
+      "predicate": "chapter line mirrored in FULL: - **Category A — independent empirical tests of structural i..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: - **Category B — retrodictions conditional on the empirical ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: - **Category D — band predictions at order-of-magnitude prec..."
     },
     {
       "ok": true,
@@ -3652,7 +3992,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: Chapter 8 develops the JUNO prediction in detail, as a focus..."
+      "predicate": "chapter line mirrored in FULL: Chapter 8 develops the JUNO comparison in detail, as a case ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Chapters 5 and 6 developed the framework's content in the St..."
     },
     {
       "ok": true,
@@ -4024,7 +4368,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The high-redshift test is Genzel et al., who report stacked ..."
+      "predicate": "chapter line mirrored in FULL: The high-redshift test is Genzel et al., who report rotation..."
     },
     {
       "ok": true,
@@ -4061,6 +4405,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: | $v_{\\rm flat}^4=GM_B cH/6$ | conditional baryonic Tully-Fi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: | $r_M(z)$ shrinkage | $\\propto 1/\\sqrt{H(z)}$, flatter oute..."
     },
     {
       "ok": true,
@@ -4376,6 +4724,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Section 9.8 develops adjacent observer-emergent literature: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The second axis is *gauge level*. Level G1 is the framework'..."
     },
     {
@@ -4568,6 +4920,22 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Similarly, the framework's twenty-two classified Standard Mo..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The de Sitter conjecture (no stable de Sitter vacua in strin..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's relationship to Beck's program is non-compet..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The framework's distinctive position within the reference ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The two frameworks agree on an unusual number of conclusions..."
     },
     {
@@ -4585,6 +4953,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **The DSW result.** In the stated interference protocol, fie..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The result has been confirmed and extended by independent gr..."
     },
     {
       "ok": true,
@@ -4640,7 +5012,27 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Maldacena on observer-essentiality.** Maldacena (2024) sho..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The observer-essentiality thesis converges with the framewor..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The frameworks differ in the source of the observer-relativi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Harlow-Usatyuk-Zhao on observer dependence.** Harlow, Usat..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The HUZ result shares the framework's starting point, that t..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The cumulative external convergence.** The DSW, CLPW, Mald..."
     },
     {
       "ok": true,
@@ -4652,11 +5044,19 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **External convergence and its scope.** The framework's univ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework's distinctive content — the substratum picture..."
     },
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **Forward pointers.** The remaining chapters develop the fra..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's empirical content in Chapters 5 through 9 co..."
     },
     {
       "ok": true,
@@ -5800,6 +6200,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *The falsification condition depends on the model.* The conv..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The result characterizes the scope of computation under the ..."
     },
     {
@@ -5861,6 +6265,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *Scope across bijections.* The characterization is the same ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Conditional predictions.* The reframing produces an empiric..."
     },
     {
       "ok": true,
@@ -5981,6 +6389,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: Chapter 18 §§18.2–18.4 discusses the physical interpretation..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The chapter's content is therefore the framework's positive ..."
     },
     {
       "ok": true,
@@ -6644,6 +7056,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Multi-timescale chromatin dynamics.* Single-molecule and si..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: These results motivate studying chromatin marks and measured..."
     },
     {
@@ -7164,6 +7580,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: Chapters 5 through 16 developed the framework's content wher..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Section 18.2 develops the framework's *account* of the Born ..."
     },
     {
@@ -7200,11 +7620,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **History-dependent corrections at late times.** Even after ..."
+      "predicate": "chapter line mirrored in FULL: **History-dependent corrections at late times.** If hidden r..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The conceptual content of the late-time correction is signif..."
+      "predicate": "chapter line mirrored in FULL: Quantum theory fixes the joint statistics of successive meas..."
     },
     {
       "ok": true,
@@ -7252,7 +7672,15 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's commitment to a deterministic substratum has..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Bell's theorem and the chosen nonlocality.** Bell does not..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: One proposed physical realization of that preparation-indexe..."
     },
     {
       "ok": true,
@@ -7312,11 +7740,15 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **The framework's statement.** [GR §8.4] uses the cosmologic..."
+      "predicate": "chapter line mirrored in FULL: Several quantum-gravity proposals — firewall scenarios, fuzz..."
     },
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The framework's statement.** [GR §8.4] uses the cosmologic..."
     },
     {
       "ok": true,
@@ -7468,11 +7900,19 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Mathematical observer is not equivalent to conscious entit..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Direction 1: Consciousness requires observation.* Any consc..."
     },
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *A finite substratum bounds information content.* A finite s..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: This chapter has developed the framework's distinctive forwa..."
     },
     {
       "ok": true,
@@ -7489,6 +7929,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **Cumulative case.** The framework's content across the empi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's evidential standard is agreement with observ..."
     },
     {
       "ok": true,
@@ -7664,7 +8108,15 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Assessment.** The meta-question is therefore not open pend..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Two results bear on this question. A symmetric-integration a..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Framework status.** Open. The sector-*differential* (inter..."
     },
     {
       "ok": true,
@@ -7745,6 +8197,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The inventory above therefore states the status of each prob..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The chapter's purpose is to make the framework's record on s..."
     },
     {
       "ok": true,
@@ -7869,6 +8325,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **GW250114.** A binary black-hole merger observed on January..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Higgs (in the framework).** The framework treats the Higgs..."
     },
     {
       "ok": true,
@@ -8020,7 +8480,19 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: A note on terminology. The phrase \"the framework's content\" ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The position the book argues will strike many readers as too..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The book has four parts and three appendices, organized from..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Readers approaching the book from start to finish — the fram..."
     },
     {
       "ok": true,

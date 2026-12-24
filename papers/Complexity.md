@@ -387,7 +387,7 @@ If a conformational record persists and influences later turnovers at fixed pres
 
 **Dispersed kinetics.** Stretched-exponential waits and lag correlations can arise by projection or mixing of Markov states with different rates [35]. Establishing C4 for a specified readout requires the conditional contrast of §7.3.
 
-**Photosynthetic energy transfer.** Engel et al. [23] reported oscillations in two-dimensional spectra of the FMO complex. Duan et al. [36] reported short electronic coherence in their spectroscopy. Cao and Plenio [37] study vibronic effects in a model. These results motivate separating electronic and vibrational contributions to the signals. The matched-present history contrast and its role in transport remain open.
+**Photosynthetic energy transfer.** Engel et al. [23] reported oscillations in two-dimensional spectra of the FMO complex. Duan et al. [36] reported short electronic coherence in their spectroscopy. Lorenzoni et al. [37] report, from simulations of a microscopic model with its vibrational environment, excitonic coherences that persist on picosecond timescales. These results motivate separating electronic and vibrational contributions to the signals. The matched-present history contrast and its role in transport remain open.
 
 **Cryptochrome radical-pair magnetoreception.** Behavioral responses to radiofrequency fields and long-lived radical pairs in cryptochrome preparations motivate a radical-pair mechanism [39, 40]. The measurements of Xu et al. [43] show magnetic sensitivity in vitro for European robin cryptochrome 4. The responsible receptor in vivo, the relevant coherence lifetime and a matched-present readback witness remain separate questions.
 
@@ -514,7 +514,7 @@ Device applications require a measured or modeled C4 contrast for accessible mem
 
 The cited device and enzyme experiments report system-specific observations about temporal correlations. The conditional implication is that a matched-present readback gap gives positive conditional mutual information on the accessible window [1, §2.3]. The observed correlations motivate this diagnostic and an attribution test.
 
-**Superconducting qubits.** Agarwal et al. [26] compare a TLS model with Markovian noise models for driven devices. White et al. [27] studied multi-time processes on superconducting processors. The cited QAOA and recovery studies [28, 41, 42] assess particular noise models, controls or recovery methods. Their comparisons support studying those methods under the reported conditions. The carrier and expected device gain need independent characterization in each application.
+**Superconducting qubits.** Agarwal et al. [26] compare a TLS model with Markovian noise models for driven devices. Giarmatzi et al. [27] characterised multi-time processes on superconducting processors. The cited QAOA and recovery studies [28, 41, 42] assess particular noise models, controls or recovery methods. Their comparisons support studying those methods under the reported conditions. The carrier and expected device gain need independent characterization in each application.
 
 **Single-molecule enzymology.** Edman and Rigler [29] report temporal structure in individual horseradish peroxidase molecules. Kou and Xie [30] describe turnover correlations in a model with slow conformational interconversion. This evidence motivates a conditional readback test at fixed present measured state.
 
@@ -569,13 +569,13 @@ AI assistance in preparing this work is disclosed at\
 
 [8] F. C. Adams, "The degree of fine-tuning in our universe — and others," *Phys. Rep.* **807**, 1 (2019).
 
-[9] A. Jaffe, R. L. Jaffe, and F. Wilczek, "Quark masses: an environmental impact statement," *Phys. Rev. D* **79**, 065014 (2009).
+[9] R. L. Jaffe, A. Jenkins, and I. Kimchi, "Quark masses: an environmental impact statement," *Phys. Rev. D* **79**, 065014 (2009).
 
 [10] E. Epelbaum, H. Krebs, T. A. Lähde, D. Lee, and U.-G. Meißner, "Viability of carbon-based life as a function of the light quark mass," *Phys. Rev. Lett.* **110**, 112502 (2013).
 
 [11] M. Quack, "How important is parity violation for molecular and biomolecular chirality?" *Angew. Chem. Int. Ed.* **41**, 4618 (2002).
 
-[12] P. Schwerdtfeger, "The search for parity violation in chiral molecules," in *Relativistic Methods for Chemists* (Springer, 2010).
+[12] P. Schwerdtfeger, "The search for parity violation in chiral molecules," in *Computational Spectroscopy* (Wiley-VCH, 2010), pp. 201–221.
 
 [13] K. Soai, T. Shibata, H. Morioka, and K. Choji, "Asymmetric autocatalysis and amplification of enantiomeric excess of a chiral molecule," *Nature* **378**, 767 (1995).
 
@@ -599,15 +599,15 @@ AI assistance in preparing this work is disclosed at\
 
 [23] G. S. Engel, T. R. Calhoun, E. L. Read, T.-K. Ahn, T. Mančal, Y.-C. Cheng, R. E. Blankenship, and G. R. Fleming, "Evidence for wavelike energy transfer through quantum coherence in photosynthetic systems," *Nature* **446**, 782 (2007).
 
-[24] J. P. Klinman, "An integrated model for enzyme catalysis," *FEBS Letters* **589**, 467 (2015).
+[24] J. P. Klinman, "An integrated model for enzyme catalysis emerges from studies of hydrogen tunneling," *Chem. Phys. Lett.* **471**, 179 (2009).
 
 [25] P. Roushan et al., "Spectroscopic signatures of localization with interacting photons in superconducting qubits," *Science* **358**, 1175 (2017).
 
-[26] A. Agarwal, L. P. Lindoy, D. Rocchetto, M. Sherbert, and I. Rungger, "Modelling non-Markovian noise in driven superconducting qubits," arXiv:2306.13021 (2023).
+[26] A. Agarwal, L. P. Lindoy, D. Lall, F. Jamet, and I. Rungger, "Modelling non-Markovian noise in driven superconducting qubits," arXiv:2306.13021 (2023).
 
-[27] G. A. L. White, C. D. Hill, F. A. Pollock, L. C. L. Hollenberg, and K. Modi, "Multi-time quantum process tomography of a superconducting qubit," arXiv:2308.00750 (2023).
+[27] C. Giarmatzi, T. Jones, A. Gilchrist, P. Pakkiam, A. Fedorov, and F. Costa, "Multi-time quantum process tomography on a superconducting qubit," *Quantum* **9**, 1952 (2025); arXiv:2308.00750.
 
-[28] J. Beinert, F. Burkard, J. Olle, D. S. Wang, and F. K. Wilhelm, "Ability of error correlations to improve the performance of variational quantum algorithms," *Phys. Rev. A* **107**, 042426 (2023).
+[28] J. Kattemölle and G. Burkard, "Ability of error correlations to improve the performance of variational quantum algorithms," *Phys. Rev. A* **107**, 042426 (2023).
 
 [29] L. Edman and R. Rigler, "Memory landscapes of single-enzyme molecules," *Proc. Natl. Acad. Sci. USA* **97**, 8266 (2000).
 
@@ -615,16 +615,16 @@ AI assistance in preparing this work is disclosed at\
 
 [31] D. C. Johnston, "Stretched exponential relaxation arising from a continuous sum of exponential decays," *Phys. Rev. B* **74**, 184430 (2006).
 
-[32] M. Mojzsis, G. Arrhenius, K. D. McKeegan, T. M. Harrison, A. P. Nutman, and C. R. L. Friend, "Evidence for life on Earth before 3,800 million years ago," *Nature* **384**, 55 (1996).
+[32] S. J. Mojzsis, G. Arrhenius, K. D. McKeegan, T. M. Harrison, A. P. Nutman, and C. R. L. Friend, "Evidence for life on Earth before 3,800 million years ago," *Nature* **384**, 55 (1996).
 [33] A. Maybaum, "The Substratum Construction: Reconstruction, the Substratum Gauge Group, and the Synthesis of Quantum Mechanics with General Relativity," (2026).
 
 [34] H. Sanabria et al., "Resolving dynamics and function of transient states in single enzyme molecules," *Nature Communications* **11**, 1231 (2020).
 
-[35] A. M. Berezhkovskii and D. E. Makarov, "Memory effects and static disorder reduce information in single-molecule signals," bioRxiv 2022.01.13.476256 (2022).
+[35] K. Song, D. E. Makarov, and E. Vouga, "Memory effects and static disorder reduce information in single-molecule signals," bioRxiv 2022.01.13.476256 (2022).
 
 [36] H.-G. Duan et al., "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer," *Proc. Natl. Acad. Sci. USA* **114**, 8493 (2017).
 
-[37] E. Cao and M. B. Plenio, "Full microscopic simulations uncover persistent quantum effects in primary photosynthesis," *Science Advances* (2025). doi:10.1126/sciadv.ady6751.
+[37] N. Lorenzoni et al., "Full microscopic simulations uncover persistent quantum effects in primary photosynthesis," *Science Advances* **11**, eady6751 (2025). doi:10.1126/sciadv.ady6751.
 
 [38] A. Maybaum, "Embedded Computation in the Incompleteness of Observation Framework: From Evolution to BQP and the P vs NP Question," (2026).
 

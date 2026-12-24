@@ -260,7 +260,7 @@ coherent interventions and composites is represented simultaneously by
 the standard quantum instrument theory (§3.4), and whether
 preparation-indexed Bell adjacency in the state-dependent cubic SM/GR
 graph supplies the required ontic parameter dependence with operational
-no-signaling (part of H-Bell, {[}Substratum §3.3{]}). Accordingly, the
+no-signaling (part of H-Bell, {[}Substratum §3.2{]}). Accordingly, the
 exact equivalence claim is at the finite observable-law level; universal
 Hilbert-space representability is not promoted into a uniqueness theorem
 for operational quantum mechanics entire. In particular one visible
@@ -272,7 +272,7 @@ Standard-Model sector is not by itself a Bell-violating completion under
 measurement independence; whether preparation-indexed Bell adjacency
 supplies the required ontic parameter dependence with operational
 no-signaling is part of the separate open hypothesis H-Bell of
-{[}Substratum §3.3{]}.
+{[}Substratum §3.2{]}.
 
 \hypertarget{introduction}{%
 \subsection{1. INTRODUCTION}\label{introduction}}
@@ -1596,11 +1596,12 @@ not what admits the framework's processes to it. What remains genuinely
 open is downstream: whether the ancilla-dilated representation can be
 made compatible with the passive \(\hat{H}\) across horizons (§3.4). The
 proof requires a finite-dimensional configuration space (Lemma 1); Calvo
-{[}13{]} extends the correspondence to infinite dimensions, but this is
-not required here. Pimenta {[}14{]} distinguishes P-divisible and
-P-indivisible stochastic-quantum dynamics: the correspondence is
-non-trivial only in the P-indivisible regime, which is precisely the
-regime produced by §2.3. An independent derivation using only
+{[}13{]} extends the correspondence to discrete configuration spaces
+with infinitely many elements and finds that continuous bases are not
+normalizable in it; neither is required here. Pimenta {[}14{]} compares
+divisible and indivisible dynamics for systems with two configurations
+and describes the correspondence as relying on indivisibility, the
+property obtained in §2.3. An independent derivation using only
 Stinespring's dilation theorem {[}15{]} and standard partial-trace
 properties {[}16{]} is given in §3.2; either route alone suffices for
 the representation of the transition data; the operational completion
@@ -1686,37 +1687,35 @@ independently reworked and generalized: the lift structure and its
 divisibility mechanics by Doukas {[}22{]}, the countable-dimension
 extension by Calvo {[}13{]}, the divisible/indivisible classification by
 Pimenta {[}14{]}, and the Tsirelson-bound result in a mainstream physics
-venue {[}24, forthcoming in Phys. Rev.~A{]} (a result for the
-causal-local indivisible construction of {[}24{]}, not for generic
-P-indivisibility). The strongest interpretive readings (deflation of the
-wave function, of entanglement) remain contested philosophical overlays
-on the mathematical core, which is all the framework requires. None of
-(i)--(iv) undercuts the framework's use of the correspondence to obtain
-Born-rule statistics and unitary evolution from the §2.3 process; they
-bound what may be claimed to follow \emph{from} it.
+venue {[}24{]} (a result for the causal-local indivisible construction
+of {[}24{]}, not for generic P-indivisibility). The strongest
+interpretive readings (deflation of the wave function, of entanglement)
+remain contested philosophical overlays on the mathematical core, which
+is all the framework requires. None of (i)--(iv) undercuts the
+framework's use of the correspondence to obtain Born-rule statistics and
+unitary evolution from the §2.3 process; they bound what may be claimed
+to follow \emph{from} it.
 
-\textbf{Independent corroboration of the trace-out mechanism.} The
-technical move from a deterministic substrate to non-Markovian visible
-dynamics via the trace-out of inaccessible degrees of freedom ---
-central to both routes --- is now established at theorem level in the
-open systems literature. Brandner {[}17, 18{]} proves that for
-autonomous linear evolution equations, integrating out inaccessible
-degrees of freedom (whether external environments or internal
-subsystems) yields well-defined non-Markovian visible dynamics in a
-controlled weak-memory regime, with explicit error bounds and a
-convergent perturbation scheme. This is the mathematical apparatus the
-present construction relies upon, derived independently for general open
-systems. Direct experimental demonstrations of the mechanism include
-Mehl et al.~{[}19{]}, who showed that hidden slow degrees of freedom in
-a colloidal system produce non-Markovian visible dynamics violating
-naive Markovian fluctuation theorems, and Gröblacher et al.~{[}20{]},
-who observed non-Markovian Brownian motion in a macroscopic
-micromechanical oscillator. On the quantum side, Kim {[}21{]} shows that
-monitored quantum systems are formally quantum hidden Markov models,
-with a rigorous correspondence to classical hidden Markov models for
-setups involving Haar-random unitaries and measurements --- the same
-formal structure as the stochastic-quantum bridge. The framework's
-central technical move is therefore standard rather than speculative.
+\textbf{The trace-out mechanism in the open-systems literature.} That
+eliminating inaccessible degrees of freedom in general induces memory in
+the visible dynamics is standard in the theory of open systems {[}3{]}.
+Brandner {[}17, 18{]} treats the regime in which this memory is weak:
+for autonomous linear evolution equations, the nonlocal equation is
+approximated by a time-local one with a time-independent generator, with
+explicit error bounds and a convergent perturbation scheme. The theorem
+bounds the error of a time-local description; it establishes neither
+P-indivisibility nor the readback condition used here. Experiments that
+show such effects include Mehl et al.~{[}19{]}, who found that a hidden
+slow colloidal particle changes the slope of the fluctuation relation
+for the apparent entropy production of the observed one, and Gröblacher
+et al.~{[}20{]}, who observed non-Markovian Brownian motion of a
+micromechanical oscillator. On the quantum side, Kim et al.~{[}21{]}
+treat inference on monitored quantum systems with a Markov structure as
+inference on quantum hidden Markov models, and prove that these coincide
+with classical hidden Markov models for certain setups, among them those
+with Haar-random unitaries and measurements. The trace-out step is
+therefore standard; the identification of a physical hidden sector is
+the framework's own.
 
 \textbf{From phase space to configuration space.} The transition
 probabilities \(T_{ij}\) are projections of the full phase-space flow
@@ -1883,6 +1882,37 @@ argument {[}67, §2{]}. In particular forcing for every \(N\ge4\) at
 inequality and the coefficient positivity of \(L_r\), and the
 non-forcing pairs at \(N=2,3\) are not stated in the sources checked,
 which cover those works in part; their novelty is provisional.
+
+\textbf{Quadratic shares in mechanisms.} The theorem above concerns
+record weights that sum to one without division; weights divided by
+their nonzero sum do so at every \(p\) and are not restricted by it. For
+relative frequencies in a mechanism, the following conditions give the
+square. A wave of unit norm is divided among separate arms \(j\) with
+amplitudes \(\psi_j\), \(\sum_j|\psi_j|^2=1\), and arm \(j\) holds a
+transverse phase-space set of volume \(|\psi_j|^\kappa\). Carriers
+launched with the undivided wave uniformly fill its transverse set, of
+volume one; the passage to the arms is one-to-one and preserves volume.
+The launched fraction held on arm \(j\) is then
+\(F_j\le|\psi_j|^\kappa\). If \(\kappa=2\) and no carrier is lost, both
+sides sum to one, so \(F_j=|\psi_j|^2\).
+
+Together these conditions are sufficient. Absence of loss is also
+necessary for these launched fractions, which then sum to one; the other
+conditions are not necessary at a given junction. For any \(\kappa\),
+and a passage that does not depend on the launch density, if a set
+\(A_j\) of positive volume leads to each arm with \(\psi_j\ne0\), the
+launch density \(|\psi_j|^2/|A_j|\) on \(A_j\) gives \(F_j=|\psi_j|^2\).
+Losing the same fraction on every arm preserves these shares among
+survivors; unequal fractions do not. For a divided wave at \(\kappa=2\),
+uniform filling, up to sets of volume zero, is necessary if the square
+is to hold for every lossless one-to-one volume-preserving map to the
+arms, not only for those that junctions realize, since such maps can
+exchange equal launch volumes of unequal content.
+
+Here the square is an input, through \(\kappa\) or the launch density.
+Reproducing the distribution \(|\psi_j|^2\) is distinct from deriving
+the Born rule, which would require that input to follow from the
+dynamics; for the substratum this is open.
 
 \textbf{Phase uniqueness from continuous-time data.} The relation
 \(T_{ij}(t) = |U_{ij}(t)|^2\) discards phase information at any single
@@ -2855,12 +2885,16 @@ content must be stated at the correct level. Bare finite OI
 representability is too broad to select the quantum Bell set: if the two
 wings are allowed to share globally coupled setting-dependent hidden
 dynamics, the same reversible response-table construction that realizes
-arbitrary finite stochastic laws also realizes PR-box behavior. That
-fact is not in tension with the exact unitary/Born representation of
-§3.4; a global stochastic law can be represented unitarily while failing
-the \emph{local subsystem} conditions of standard quantum mechanics. The
-selector in a Bell experiment is therefore causal locality, not
-representability.
+arbitrary finite stochastic laws also realizes PR-box behavior {[}77{]}.
+That fact is not in tension with the exact unitary/Born representation
+of §3.4; a global stochastic law can be represented unitarily while
+failing the \emph{local subsystem} conditions of standard quantum
+mechanics. What constrains the correlations in a Bell experiment is
+therefore causal locality, not representability, and causal locality
+does not select the quantum set: with nearest-neighbor coupling at every
+state, separated wings satisfy \(|S_{\rm CHSH}|\le2\) under the
+hypotheses of the Corollary below, and with unrestricted coupling the
+PR-box table is reached.
 
 \textbf{Coupling-graph causal cone.} Write the spatial substratum as
 \(S=\prod_{i\in V}S_i\), with \(V\) and each \(S_i\) finite, and define
@@ -3142,6 +3176,40 @@ nor an indivisible reduced law alone establishes it. Removing the
 screened local-intervention restrictions admits the unrestricted OI
 behavior class, including the PR negative control.
 
+\emph{Remark (weight above the ceiling).} Let the settings be
+\(a,b\in\{0,1\}\), let every run record \(q,r\in\{\pm1\}\), and let
+\(S\) be the sum of the four correlators with exactly one minus sign.
+
+Let \(\Omega\) fix both outcomes for every setting pair and satisfy
+(iv), and let \(N\) be the set of its values at which \(q\) depends on
+\(b\) for some \(a\), or \(r\) on \(a\) for some \(b\). The pointwise
+combination is \(\pm2\) outside \(N\) and at most \(4\) in modulus on
+\(N\), so \(|S|\le2+2\,p(N)\). No-signaling for every pre-setting
+ensemble, point ensembles included, would make \(N\) empty and give
+\(|S|\le2\). At \(|S|=2\sqrt2\), \(p(N)\ge\sqrt2-1\approx0.414\) for
+these two settings per wing, and further settings can only raise the
+least weight. Above the ceiling, operational no-signaling is therefore a
+condition on the ensemble, the setting procedures and the available
+readings, not on \(\varphi\) alone. Valentini {[}78{]} proves the
+related statement that deterministic theories which agree with quantum
+statistics in equilibrium in general permit signals outside it.
+
+This is a necessary condition and supplies no mechanism for
+no-signaling, which belongs to H-Bell.
+
+\textbf{Selection principles.} Information causality holds for classical
+and for quantum correlations {[}74{]}. It is therefore a restriction
+from above and does not explain how values above the ceiling \(2\) are
+reached. For two settings per wing it excludes
+\(|S_{\rm CHSH}|>2\sqrt2\) {[}74{]}. A generalized form, with correlated
+inputs, implies the Tsirelson--Landau--Masanes criterion in the scenario
+with two settings and two outcomes per wing {[}75{]}. With uniform
+marginals that criterion fixes the quantum correlators; with other
+marginals it is necessary but not sufficient, and according to a later
+preprint the principle does not exclude all non-quantum correlations in
+this scenario {[}76{]}. The principle is not derived here from the
+substratum dynamics.
+
 \hypertarget{the-characterization-theorem-necessity-of-the-conditions}{%
 \subsubsection{3.4 The Characterization Theorem: Necessity of the
 Conditions}\label{the-characterization-theorem-necessity-of-the-conditions}}
@@ -3272,9 +3340,9 @@ far. (Fast \emph{non-mixing} hidden dynamics evade the premise, not the
 theorem: conserved circulation retains records with no timescale
 separation, \texttt{fastbath\_probes.py}, §1.3.) The continuous-time
 extension to general Hamiltonian flow replaces the collision-model
-picture with the full ETH/dephasing condition; the relevant machinery
-for chaotic open quantum systems in the weak-memory regime is
-established in {[}3, 8, 17, 18{]}.
+picture with the full ETH/dephasing condition; methods for open systems
+are given in {[}3, 8{]}, and for linear evolution equations with weak
+memory in {[}17, 18{]}.
 
 \textbf{Theorem (C2 necessity, quantitative mixing form).} \emph{Let the
 hidden sector be a measurable space \(H\) with a reference probability
@@ -3404,15 +3472,16 @@ operational, dilated, and fixed-basis descriptions and is exact at that
 level; it does not by itself determine a coherent extension of the
 fixed-basis theory, and at least one conservative coherent extension
 preserves the fixed-basis theory exactly as a quotient while adding
-coherent structure not fixed by the equivalence. \emph{Remark ((C2)'s
-role: two theorems).} The history-memory characterization uses (C4) as
-the history-dependence witness, (C1) for hidden influence and (C3) for
-the quantitative capacity bound. In the canonical dilation the record
-persists, and the bath is static, with \(\tau_B = \infty\). The physical
-content of (C2) is the memory theorem above: observed conditional memory
-\(M_k > 0\) at an accessible order \(k\) keeps some realized hidden
-conditional at that coupling time at least
-\(\varepsilon_{\min}(M_k, n_V)\) from \(\pi_H\), and under the
+coherent structure not fixed by the equivalence.
+
+\emph{Remark ((C2)'s role: two theorems).} The history-memory
+characterization uses (C4) as the history-dependence witness, (C1) for
+hidden influence and (C3) for the quantitative capacity bound. In the
+canonical dilation the record persists, and the bath is static, with
+\(\tau_B = \infty\). The physical content of (C2) is the memory theorem
+above: observed conditional memory \(M_k > 0\) at an accessible order
+\(k\) keeps some realized hidden conditional at that coupling time at
+least \(\varepsilon_{\min}(M_k, n_V)\) from \(\pi_H\), and under the
 conditional-mixing hypothesis it lower-bounds the bath's mixing time.
 The structural equivalence and the physical-memory bound are distinct
 results with distinct hypotheses; (C1)--(C4) are not four necessities of
@@ -5247,8 +5316,9 @@ dynamical question of hidden-sector mixing recorded as ledger item (v)
 (§4.5); hidden-sector mixing is not the Bell-violation mechanism: the
 adopted Bell branch relinquishes ontic parameter independence (§3.3).
 Residual pre-division memory, if present, would appear as deviations
-from quantum multi-time predictions --- a falsifiable texture of the
-same standing as the residual dissipation \(\mathcal{D}\).
+from quantum multi-time predictions; neither its presence nor a lower
+bound on its size is derived, so its absence in an experiment does not
+contradict the framework.
 
 \emph{(iv) Classical P-indivisibility and quantum mechanics.} The
 representation clause is not a claim that all P-indivisible processes
@@ -5467,12 +5537,50 @@ input of that construction, and a derivation of the two-slit
 interference pattern from the substratum dynamics is open. Within the
 framework's ontology the Everettian measure problem does not arise: the
 system evolves as a single reality; ``branches'' are features of the
-compressed description. The Born rule, often treated as an independent
-postulate, is here part of the exact fixed-basis representation
-dictionary (\(S \iff D \iff Q_{\mathrm{fb}}\), §3.4), rather than an
-additional stochastic axiom. What remains open is the common coherent
-operational extension of that dictionary to all interventions and
-composites.
+compressed description. The Born form enters as the definition of the
+exact fixed-basis representation dictionary
+(\(S \iff D \iff Q_{\mathrm{fb}}\), §3.4); the construction does not
+select its quadratic exponent (§3.1). What remains open is the common
+coherent operational extension of that dictionary to all interventions
+and composites.
+
+\textbf{Exclusive detection and one quantum at two places.} One quantum
+is sent on two arms to two detectors. No influence connects the setting
+or the recording at one detector with the other before both answers are
+recorded, every run has an answer at each detector, and \(\lambda\)
+collects everything fixed before the settings, detector noise included,
+with a law independent of the settings (measurement independence, §3.3).
+No property of the dynamics beyond these is used.
+
+\emph{Phase references.} Let setting \(0\) be direct detection, let
+settings \(\alpha,\beta\) first add a reference wave on the respective
+arm, and let \(S(x,y)\) and \(D(x,y)\) be the fractions of all runs with
+no click and with two clicks. Then
+\[S(\alpha,\beta)\le S(\alpha,0)+S(0,\beta)+D(0,0),\] because for fixed
+answers a run silent at \(\alpha\) and \(\beta\) is silent at
+\((\alpha,0)\), silent at \((0,\beta)\), or clicks twice at \((0,0)\).
+This is an inequality of Clauser--Horne type {[}79{]}, in the
+one-quantum form of Banaszek and Wódkiewicz {[}80{]}. For equal arm
+amplitudes, lossless detectors, and references that add a mean number
+\(J\) of quanta to each arm without removing the quantum (the limit of a
+highly transmitting mirror) and match its relative phase, quantum theory
+gives \(S(\alpha,\beta)=2Je^{-2J}\),
+\(S(\alpha,0)=S(0,\beta)=\tfrac12Je^{-J}\) and \(D(0,0)=0\). The bound
+is exceeded by \(J(2e^{-2J}-e^{-J})\), positive for \(0<J<\ln2\) and at
+most \(0.109\).
+
+In this scheme the violation needs references that keep their relative
+phase; with more settings a shared reference is not needed {[}84{]}. The
+choice of outcomes matters: for the original homodyne observables of
+Tan, Walls and Collett at fixed reference strength a local model exists
+{[}81{]}. Where the arms are rejoined at one place, exclusive detection
+and interference have local models as well (compare {[}82, 83{]}): a
+wave on both arms, and a token on arm \(k\) with probability
+\(|\psi_k|^2\) that leaves each lossless junction by an exit drawn with
+the wave's local shares. Here the square is an input. With measurement
+independence and an answer in every run, violation of the inequality
+requires the ontic parameter dependence of §3.3. Whether the substratum
+dynamics produces exclusive detection is open.
 
 \textbf{Observer covariance and nested observers.} Different observer
 partitions \(V \subsetneq S\) yield their respective visible stochastic
@@ -5530,7 +5638,7 @@ complete state, and this epistemic limitation produces their respective
 reduced descriptions through the same mechanism in §2--§3. This gives an
 observer-relative interpretation of the common substratum and its
 marginal laws. It does not by itself resolve the full Frauchiger--Renner
-protocol: the proposed completion's operational probabilities,
+protocol {[}71{]}: the proposed completion's operational probabilities,
 probability-one certainty inferences, consistency and single-outcome
 premises must be assessed separately. Multiple partitions alone neither
 eliminate the joint law above nor establish failure of a
@@ -5624,13 +5732,22 @@ supplies the fixed-basis representation itself internally
 (\(S \iff D \iff Q_{\mathrm{fb}}\), §3.4), retaining the import for
 interpretation, the \(\leq n^3\) bound standing as the source's own
 result. The three earlier programs identified emergent QM as a
-legitimate research target; what the present framework adds is an exact
-finite-horizon representation equivalence,
-\(S \iff D \iff Q_{\mathrm{fb}}\), holding for every finite law, a
-characterization (ii) \(\iff\) (iii) whose conditions are diagnostics of
-a realization, (C4) coinciding with (ii) in every faithful realization
-(§3.4), and a constructive derivation chain that does not require
-independent quantization conditions or equilibrium ensembles.
+legitimate research target, and a deterministic basis is also used in 't
+Hooft's cellular-automaton interpretation {[}1{]}. The parts of the
+representation equivalence \(S \iff D \iff Q_{\mathrm{fb}}\) have close
+relatives in the literature. Gregoratti {[}72{]} constructs a
+deterministic, invertible, time-homogeneous dilation of every
+discrete-time Markov evolution on a finite state space. Egri et
+al.~{[}64{]} realize every finite-horizon law deterministically, without
+requiring reversibility. Barandes {[}73{]} shows that every stochastic
+matrix has a Born form and, with a bounded extra dimension, is a
+marginal of a unistochastic one. The equivalence of §3.4 covers every
+finite-horizon law, with or without memory, by one finite bijection for
+the whole horizon. It is combined here with a characterization (ii)
+\(\iff\) (iii) whose conditions are diagnostics of a realization, (C4)
+coinciding with (ii) in every faithful realization (§3.4), and with a
+derivation chain that requires neither independent quantization
+conditions nor equilibrium ensembles.
 
 \textbf{Relation to the post-2022 observer-essentiality wave.} A
 substantial body of work since 2022 has independently established that
@@ -5645,20 +5762,20 @@ von Neumann algebra of observables from type III to type II\(_1\), with
 a well-defined trace and a renormalized entropy defined up to a
 state-independent additive constant; Witten {[}36{]} presents that
 algebra as the algebra of observables along the observer's worldline.
-\textbf{Maldacena's recent dS observer-cancellation {[}37{]}}
-demonstrates that the unphysical phase of the de Sitter sphere partition
-function cancels exactly when the observer-with-clock degrees of freedom
-are properly incorporated, removing a long-standing obstruction to a
-clean dS thermodynamic interpretation. \textbf{Harlow, Usatyuk, and Zhao
-{[}38{]}} argue that the closed-universe Hilbert-space dimension is
-determined by the observer's degrees of freedom rather than being a free
-parameter; the \textbf{AAIL construction {[}39{]}} provides a
-complementary calculation in two-dimensional Jackiw-Teitelboim gravity
-in which the relevant dimension scales as \(d_{Ob} \cdot e^{2S_0}\).
-\textbf{DEHK partition-relativity {[}40{]}} establishes that the algebra
-of observables is partition-dependent and that physical predictions are
-encoded in equivalence classes under partition refinement, paralleling
-the present framework's commitment to partition-defined observation.
+\textbf{Maldacena's recent dS observer-cancellation {[}37{]}} shows that
+the unphysical phase of the de Sitter sphere partition function is
+mostly cancelled, with an overall minus sign remaining, when an observer
+with a clock is included in the quantity that counts states.
+\textbf{Harlow, Usatyuk, and Zhao {[}38{]}} argue that the Hilbert space
+of a closed universe without an observer is one-dimensional, and that
+what an observer sees in a closed universe is described approximately by
+quantum mechanics on a Hilbert space whose dimension is set by the
+observer's degrees of freedom; the \textbf{AAIL construction {[}39{]}}
+provides a complementary calculation in two-dimensional
+Jackiw-Teitelboim gravity in which the relevant dimension scales as
+\(d_{Ob} \cdot e^{2S_0}\). \textbf{De Vuyst, Eccles, Höhn, and Kirklin
+{[}40{]}} relate crossed-product algebras to quantum reference frames
+and argue that gravitational entropy depends on the observer.
 \textbf{Slagle and Preskill {[}41{]}} constructed an explicit
 emergent-QM model in which boundary quantum dynamics arise from a
 classical bulk lattice with stochastic dynamics, demonstrating the
@@ -5667,26 +5784,26 @@ long extra spatial dimension and explicit stochasticity.
 
 The present framework converges with these programs on the foundational
 substance --- observation is not external to physics; the algebra of
-observables depends on the observer; the partition structure carries
-physical content --- while differing in mechanism and scope. CLPW obtain
-a type II algebra by adding observer degrees of freedom to QFT; the
-present framework derives the characterization of embedded observation
-directly from the deterministic substratum. Its observable algebra on
-each finite region is the full matrix algebra on the region's
-configuration space, and its infinite-region completion is a quasilocal
-\(C^{*}\)-algebra with no state or representation selected (§3.4). No
-von Neumann closure of that algebra, no relation to CLPW's
+observables depends on the observer --- while differing in mechanism and
+scope. CLPW obtain a type II algebra by adding observer degrees of
+freedom to QFT; the present framework derives the characterization of
+embedded observation directly from the deterministic substratum. Its
+observable algebra on each finite region is the full matrix algebra on
+the region's configuration space, and its infinite-region completion is
+a quasilocal \(C^{*}\)-algebra with no state or representation selected
+(§3.4). No von Neumann closure of that algebra, no relation to CLPW's
 observer-dressed algebra and no identification of CLPW's entropy with a
 substratum quantity is derived; whether the construction reproduces
 CLPW's algebra and its entropy is open. Maldacena requires an explicit
 observer-with-clock; here the partition trace-out is the \emph{defining}
 operation, so the observer is present from the outset, but the de Sitter
 sphere partition function and its phase are not computed, and whether
-the trace-out reproduces the cancellation is open. HUZ argues that
-dimension is observer-determined; in the present framework the
-representation dimensions are finite counts fixed by the partition ---
-the permutation unitary acts on \(\mathcal{H}_V \otimes \mathcal{H}_H\),
-spanned by \(\mathcal{C}_V \times \mathcal{C}_H\) (§3.2) --- and AAIL's
+the trace-out reproduces the cancellation is open. HUZ obtain an
+observer-determined dimension for the approximate description of what
+the observer sees; in the present framework the representation
+dimensions are finite counts fixed by the partition --- the permutation
+unitary acts on \(\mathcal{H}_V \otimes \mathcal{H}_H\), spanned by
+\(\mathcal{C}_V \times \mathcal{C}_H\) (§3.2) --- and AAIL's
 \(d_{Ob} \cdot e^{2S_0}\) scaling is not derived. Slagle-Preskill
 demonstrates the logical possibility of QM-from-classical with an extra
 spatial dimension and stochastic dynamics; the present framework uses
@@ -5696,8 +5813,9 @@ finite horizon (\(S \iff D \iff Q_{\mathrm{fb}}\), §3.4). A
 continuous-time Hamiltonian law is additional structure (§3.2), and
 exact finite operational quantum mechanics follows only with the added
 principles of the quantum-complete extension (§3.4). The present
-framework's distinguishing feature is that it derives this content from
-a deterministic substratum.
+framework obtains the fixed-basis equivalence from a deterministic
+substratum; the added principles, on which operational quantum mechanics
+rests, are not derived from it here.
 
 Witten's Type II algebra programme defines a renormalized entropy,
 finite for semiclassical states and fixed up to a state-independent
@@ -5783,8 +5901,29 @@ physical identification of nature with its deterministic ontology. No
 ontology-level memory falsifier is established until the completed model
 supplies the constraint on eligible processes stated above.
 
-Laboratory tests of the characterization theorem may be possible in
-tabletop systems where the hidden sector capacity is tunable.
+Tabletop systems whose hidden sector has a tunable capacity can test
+bounds on memory and capacity for that system (§1.3, §2.3), together
+with the modelling assumptions that identify its hidden sector. They
+test neither the representation theorem nor the ontology.
+
+\textbf{Initial states as an input.} The reduced law is fixed by the
+dynamics, the partition and the joint preparation (§1.4), and no result
+of this paper derives the preparation. On a finite set a bijection maps
+the uniform law to itself. A region in a known configuration, a pointer
+ready to receive a record and a reference known to the observer each
+require a joint law that departs from the uniform one; {[}SM §4.1.3{]}
+bounds the departure that ready regions and retained copies consume.
+Item (iv) of the posit ledger below supplies a measure and by itself no
+such state, so readiness is a hypothesis to be stated with any result
+that uses it. Four properties of such a state are distinct: that the
+model admits it, that the dynamics reaches it from the states taken as
+typical, that a physical procedure prepares it, and that it stays
+available for as long as it is used. The first follows from the choice
+of configuration set; {[}SM §4.1.2{]} states what a preparation
+transfers in the wave-rule model; whether the substratum supplies the
+other three at accessible times is open. One limit holds for every
+preparation independent of the settings: \(|S_{\rm CHSH}|\le2\) under
+the hypotheses of the Corollary of §3.3.
 
 \textbf{The posit ledger.} The two-axiom presentation of §1.2 names the
 foundation's primitives; the full argument consumes more inputs than
@@ -6228,7 +6367,11 @@ S\iff D\iff Q_{\mathrm{fb}}.
 quantum representation, and every finite quantum record has a finite
 reversible realization. The representation statement is universal; it is
 not the selector. The content of observation incompleteness lies in
-history readback. C4 forces conditional memory and readout-relevant
+history readback, which is a condition on the realization: (C1)--(C3) do
+not imply (C4) (§1.3). On a finite reversible representative with a
+full-support visible prior, a non-deterministic visible step gives
+memory at some order below the recurrence time, not necessarily at an
+accessible one (§2.3). C4 forces conditional memory and readout-relevant
 hidden predictive structure in every faithful completion. C1 and C3 are
 necessary diagnostics of that mediation and its capacity, while
 C2-structural, the persistence of the record to readback, holds by
@@ -6293,6 +6436,52 @@ supplied (§3.4); whether an extended OI mechanism supplies it, which of
 the other conditions the substratum supplies, and a derivation of the
 kinematics are open, and none of these is a defect in the exact
 stochastic--quantum equivalence proved here.
+
+Three questions about the relation between embedded observation and
+quantum mechanics have different answers. \emph{Representation.}
+Deterministic realizations represent quantum statistics within the scope
+stated above, the quantum probabilities being supplied (§3.4). The
+representation exists for every finite stochastic law, so it excludes
+none.
+
+\emph{Selection by the basic assumptions.} The two axioms, the
+Definition and (C1)--(C4), with (C2) in its persistence form, do not
+imply operational quantum mechanics. Even with the kinematics of complex
+matrices granted, each of the five completion conditions fails in some
+qubit theory that satisfies the other four and realizes the same finite
+(C1)--(C4) process (§3.4; kernel: \texttt{five\_way\_minimality}, for
+each condition a theory with the other four, and
+\texttt{oi\_alone\_not\_qm}, one qubit theory that realizes the process
+and is not quantum). The mixing hypothesis (v) of §4.5 is not one of
+these assumptions. It conditions the timescale form of the
+(C2)-necessity direction and is no hypothesis of the characterization
+theorem (§3.4).
+
+\emph{Selection by the complete physical proposal.} Whether the posits
+of §4.5, taken together with a specified microscopic law and
+preparation, the mixing hypothesis, H-Bell and a physical source for the
+completion conditions, select quantum mechanics is unresolved. Assuming
+the five completion conditions gives an operational reconstruction of
+finite quantum mechanics, with the kinematics of complex matrices taken
+as given; it does not show that the substratum supplies the conditions
+(§3.4). One case is settled: if the coupling is nearest-neighbor at
+every state, then under the hypotheses of the Corollary of §3.3 every
+update of the second-order form gives \(|S_{\rm CHSH}|\le2\), whether or
+not it satisfies (v), and quantum values above \(2\) are excluded for
+wings outside the graph cone. The branch adopted in §3.3 lies outside
+this case.
+
+The open question has two sides. Can the physical conditions that make
+embedded observation possible both enforce the information restrictions
+and enable the nonclassical correlations characteristic of quantum
+mechanics? An account of the quantum value \(2\sqrt2\) has to establish,
+from compatible assumptions, both that correlations do not exceed it and
+that correlations above the ceiling \(2\) are attainable. A restriction
+that classical theory also satisfies, such as information causality
+{[}74{]} (§3.3), can contribute only to the first part. A microscopic
+law, a small number of independently justified physical principles, or
+the two together might supply the missing structure; none of these is
+established or excluded here.
 
 \hypertarget{code-and-data-availability}{%
 \subsection{Code and Data
@@ -6421,7 +6610,8 @@ stochastic processes,'' arXiv:2602.22095 (2026).
 \emph{Physics Physique Fizika} \textbf{1}, 195--200 (1964).
 
 {[}24{]} J. A. Barandes, M. Hasan, and D. Kagan, ``The CHSH Game,
-Tsirelson's Bound, and Causal Locality,'' arXiv:2512.18105 (2025).
+Tsirelson's Bound, and Causal Locality,'' \emph{Phys. Rev.~A}
+\textbf{114}, 022208 (2026); arXiv:2512.18105.
 
 {[}25{]} A. Fine, ``Hidden Variables, Joint Probability, and the Bell
 Inequalities,'' \emph{Phys. Rev.~Lett.} \textbf{48}, 291 (1982).
@@ -6477,8 +6667,11 @@ observers for gravity in a closed universe,'' \emph{JHEP} \textbf{02}
 gravitational path integral from an observer's point of view,''
 \emph{JHEP} \textbf{05} (2025) 059; arXiv:2501.02632.
 
-{[}40{]} L. Donnelly, L. Eccles, S. Hollands, T. Kibe, ``Partition
-relativity in algebraic quantum field theory,'' arXiv:2405.21010 (2024).
+{[}40{]} J. De Vuyst, S. Eccles, P. A. Höhn, and J. Kirklin,
+``Gravitational entropy is observer-dependent,'' \emph{JHEP} \textbf{07}
+(2025) 146; arXiv:2405.00114; ``Crossed products and quantum reference
+frames: on the observer-dependence of gravitational entropy,''
+\emph{JHEP} \textbf{07} (2025) 063; arXiv:2412.15502.
 
 {[}41{]} K. Slagle and J. Preskill, ``Emergent Quantum Mechanics at the
 Boundary of a Local Classical Lattice Model,'' \emph{Phys. Rev.~A}
@@ -6531,8 +6724,8 @@ derivation of quantum theory,'' \emph{Phys. Rev.~A} \textbf{84}, 012311
 
 {[}54{]} A. M. Gleason, ``Measures on the closed subspaces of a Hilbert
 space,'' \emph{J. Math. Mech.} \textbf{6}, 885 (1957); P. Busch,
-``Quantum states and generalized observables,'' \emph{Phys. Rev.~Lett.}
-\textbf{91}, 120403 (2003).
+``Quantum states and generalized observables: a simple proof of
+Gleason's theorem,'' \emph{Phys. Rev.~Lett.} \textbf{91}, 120403 (2003).
 
 {[}55{]} T. Heinosaari, O. Kerppo, L. Leppäjärvi, M. Plávala, ``Simple
 Information Processing Tasks with Unbounded Quantum Advantage,''
@@ -6600,5 +6793,59 @@ Rev.~E} \textbf{50}, 888--901 (1994).
 quantum chaos and eigenstate thermalization to statistical mechanics and
 thermodynamics,'' \emph{Adv. Phys.} \textbf{65}, 239--362 (2016).
 
+{[}71{]} D. Frauchiger and R. Renner, ``Quantum theory cannot
+consistently describe the use of itself,'' \emph{Nature Communications}
+\textbf{9}, 3711 (2018); arXiv:1604.07422.
+
+{[}72{]} M. Gregoratti, ``A universal dilation of discrete Markov
+evolutions,'' arXiv:math/0512393 (2005).
+
+{[}73{]} J. A. Barandes, ``The Born Representation Theorem and the
+Unistochastic Theorem,'' arXiv:2608.04354 (2026).
+
+{[}74{]} M. Pawłowski, T. Paterek, D. Kaszlikowski, V. Scarani, A.
+Winter, and M. Żukowski, ``Information Causality as a Physical
+Principle,'' \emph{Nature} \textbf{461}, 1101 (2009); arXiv:0905.2292.
+
+{[}75{]} M. Gachechiladze and N. Miklin, ``Information Causality
+Characterizes the Set of Quantum Correlations in the Simplest Bell
+Scenario,'' arXiv:2609.10508 (2026).
+
+{[}76{]} M. Pompili and M. Weilenmann, ``Information causality does not
+single out the set of quantum correlations,'' arXiv:2610.06604 (2026).
+
+{[}77{]} S. Popescu and D. Rohrlich, ``Quantum nonlocality as an
+axiom,'' \emph{Found. Phys.} \textbf{24}, 379--385 (1994).
+
+{[}78{]} A. Valentini, ``Signal-locality in hidden-variables theories,''
+\emph{Phys. Lett. A} \textbf{297}, 273--278 (2002);
+arXiv:quant-ph/0106098.
+
+{[}79{]} J. F. Clauser and M. A. Horne, ``Experimental consequences of
+objective local theories,'' \emph{Phys. Rev.~D} \textbf{10}, 526 (1974).
+
+{[}80{]} K. Banaszek and K. Wódkiewicz, ``Testing quantum nonlocality in
+phase space,'' \emph{Phys. Rev.~Lett.} \textbf{82}, 2009--2013 (1999);
+arXiv:quant-ph/9806068. See also S. M. Tan, D. F. Walls, and M. J.
+Collett, ``Nonlocality of a single photon,'' \emph{Phys. Rev.~Lett.}
+\textbf{66}, 252 (1991).
+
+{[}81{]} T. Das, M. Karczewski, A. Mandarino, M. Markiewicz, B.
+Woloncewicz, and M. Żukowski, ``Can single photon excitation of two
+spatially separated modes lead to a violation of Bell inequality via
+weak-field homodyne measurements?'', \emph{New J. Phys.} \textbf{23},
+073042 (2021); arXiv:2102.06689.
+
+{[}82{]} P. Blasiak, ``Is single-particle interference spooky?'',
+arXiv:1701.02552 (2017).
+
+{[}83{]} L. Catani, M. Leifer, D. Schmid, and R. W. Spekkens, ``Why
+interference phenomena do not capture the essence of quantum theory,''
+\emph{Quantum} \textbf{7}, 1119 (2023); arXiv:2111.13727.
+
+{[}84{]} J. B. Brask, R. Chaves, and N. Brunner, ``Testing nonlocality
+of a single photon without a shared reference frame,'' \emph{Phys.
+Rev.~A} \textbf{88}, 012111 (2013); arXiv:1212.2019.
+
 \end{document}
-% source-sha256: 354cb4363f0baa789ff56e29bb2c4a57ad415b73dfa22ace8ec8cdfc33597b3f
+% source-sha256: 2d3dfeba3bfcfd338ffaa7ed15f1acfa307ac1da735b1292b85b1a62643bf941

@@ -323,7 +323,7 @@ Three empirical examples motivate the analogy.
 
 (ii) *Bivalent chromatin states* (Bernstein et al. 2006). Marks associated with active and repressed transcription, H3K4me3 and H3K27me3, can coexist at lineage-control genes with low or poised expression. The measured state does not imply exact cancellation or an operator conservation law.
 
-(iii) *Multi-timescale chromatin dynamics* (Stasevich et al. 2014; Saxton et al. 2023). Single-molecule and single-cell measurements directly observe distinct dynamics on subsecond and minutes timescales for the same histone modifications on the same nucleosomes. Histone acetylation modulates transcriptional burst frequency rather than burst size (Nicolas-Phillips et al. 2018), a stochastic-emergent-output pattern consistent with the framework's prediction that emergent operators have specific functional relationships to substratum operators rather than being identical to them.
+(iii) *Multi-timescale chromatin dynamics* (Stasevich et al. 2014; Saxton et al. 2023). Single-molecule and single-cell measurements directly observe distinct dynamics on subsecond and minutes timescales for the same histone modifications on the same nucleosomes. Histone acetylation modulates transcriptional burst frequency rather than burst size (Nicolas et al. 2017), a stochastic-emergent-output pattern consistent with the framework's prediction that emergent operators have specific functional relationships to substratum operators rather than being identical to them.
 
 These studies motivate separating persistent molecular marks from measured expression. The correspondence with the formal operators of [SM §8.7] remains an analogy.
 
@@ -492,7 +492,7 @@ Alternative models of use-dependence, hysteresis, priming and chronotherapy prov
 
 **Prediction 22:** Resistance mutations far from the active site work by altering the *memory capacity* (C3) or *memory timescale* (C2) of the enzyme, not by blocking catalysis. *Test:* Normal mode analysis of resistance mutants — OI predicts changes in slowest modes, not catalytic modes.
 
-**Prediction 23:** Drug selectivity among family members (RGS, BTK, Abl) correlates with conformational dynamics, not binding-site sequence. Existing data on BTK inhibitor-specific regulatory effects (Joseph et al. 2020) and RGS4 selectivity (Blazer et al. 2010) already support this prediction.
+**Prediction 23:** Drug selectivity among family members (RGS, BTK, Abl) correlates with conformational dynamics, not binding-site sequence. Existing data on BTK inhibitor-specific regulatory effects (Joseph et al. 2020) and RGS4 selectivity (Blazer et al. 2010) motivate this prediction; neither study compares selectivity with measured conformational dynamics across family members.
 
 ### 11.10 Genetic disorder treatment
 
@@ -508,9 +508,9 @@ Alternative models of use-dependence, hysteresis, priming and chronotherapy prov
 
 The following published results motivate specific tests. Their designs and measured endpoints determine what they establish.
 
-**Resistance through dynamics, not catalysis (Prediction 22).** Taldaev et al. (PNAS, 2021) identified an Abl kinase imatinib-resistance mutation that preserves drug binding affinity but increases conformational dynamics — altering $\tau_B$, not $K_d$. The BTK T316A mutation (Joseph et al., eLife, 2020) causes resistance by shifting the conformational ensemble, not by blocking drug binding. Deep mutational scanning of Src (Chakraborty et al. 2024) found that 25–45% of resistance mutations for each inhibitor were unique to that inhibitor's conformational binding mode.
+**Resistance through dynamics, not catalysis (Prediction 22).** Lyczek et al. (PNAS, 2021) identified three clinical Abl kinase mutations that bind imatinib with near wild-type affinity but release it considerably faster; for one of them, NMR and molecular dynamics showed increased conformational dynamics of the kinase. The change is in the drug's residence time, not in $K_d$, and $\tau_B$ is not determined. The BTK T316A mutation (Joseph et al., eLife, 2020) shifts the conformational ensemble away from the autoinhibited form and still binds ibrutinib; the authors propose that the larger active population contributes to the resistance. Deep mutational scanning of Src (Chakraborty et al. 2024) found resistance mutations throughout the catalytic domain. About 25–45% of those for a given inhibitor were unique to it, which the authors attribute to different modes of conformation-selective inhibition. The mutations include a cluster at which mutations cause resistance by lowering inhibitor affinity and promoting hyperactivation of the kinase.
 
-**Selectivity through dynamics, not sequence (Prediction 23).** RGS4 allosteric inhibitor selectivity does not correlate with B-site sequence conservation (Blazer et al. 2010). Five different BTK active-site inhibitors produce five qualitatively different effects on distant regulatory domains of the *same* protein (Joseph et al. 2020).
+**Selectivity through dynamics, not sequence (Prediction 23).** Two related allosteric inhibitors of RGS4 are selective among RGS proteins, with potency order RGS4 > 19 = 16 > 8 ≫ 7 (Blazer et al. 2010). Of five BTK active-site inhibitors, ibrutinib and dasatinib disrupt the autoinhibited conformation of the regulatory domains, and three others leave it intact (Joseph et al. 2020).
 
 **Checkpoint responses (Prediction 2).** Chao et al. [15] reported phase-dependent checkpoint responses. Current cell-cycle state can account for some differences. A comparison at fixed present is needed to test the proposed Chk1 mechanism.
 
@@ -573,9 +573,9 @@ AI assistance in preparing this work is disclosed at\
 
 [2] J. Gunawardena, "A linear framework for time-scale separation in nonlinear biochemical systems," *PLoS ONE* **7**, e36321 (2012).
 
-[3] K. K. Bhatt et al., "Essential function of Chk1 can be uncoupled from DNA damage checkpoint and replication control," *PNAS* **105**, 20752 (2008).
+[3] D. Wilsker et al., "Essential function of Chk1 can be uncoupled from DNA damage checkpoint and replication control," *PNAS* **105**, 20752 (2008).
 
-[4] L. A. Parsels et al., "Gemcitabine sensitization by Chk1 inhibition correlates with inhibition of a Rad51 DNA damage response in pancreatic cancer cells," *Mol. Cancer Ther.* **8**, 45 (2009).
+[4] L. A. Parsels et al., "Gemcitabine sensitization by checkpoint kinase 1 inhibition correlates with inhibition of a Rad51 DNA damage response in pancreatic cancer cells," *Mol. Cancer Ther.* **8**, 45 (2009).
 
 [5] L. L. Blazer et al., "Reversible, allosteric small-molecule inhibitors of regulator of G protein signaling proteins," *Mol. Pharmacol.* **78**, 524 (2010).
 
@@ -583,9 +583,9 @@ AI assistance in preparing this work is disclosed at\
 
 [7] L. Edman and R. Rigler, "Memory landscapes of single-enzyme molecules," *PNAS* **97**, 8266 (2000).
 
-[8] R. E. Joseph et al., "Allosteric communication in BTK," *eLife* **9**, e60470 (2020).
+[8] R. E. Joseph et al., "Differential impact of BTK active site inhibitors on the conformational state of full-length BTK," *eLife* **9**, e60470 (2020).
 
-[9] A. Taldaev et al., "A kinetic view of imatinib resistance in chronic myeloid leukemia," *PNAS* **118**, e2106566118 (2021).
+[9] A. Lyczek et al., "Mutation in Abl kinase with altered drug-binding kinetics indicates a novel mechanism of imatinib resistance," *PNAS* **118**, e2111451118 (2021).
 
 [10] S. Horvath, "DNA methylation age of human tissues and cell types," *Genome Biol.* **14**, R115 (2013).
 
@@ -593,7 +593,7 @@ AI assistance in preparing this work is disclosed at\
 
 [12] H. X. Chao et al., "Evidence that the human cell cycle is a series of uncoupled, memoryless phases," *Mol. Syst. Biol.* **15**, e8604 (2019).
 
-[13] K. K. Bhatt et al., "Chk1-S is a splice variant and endogenous inhibitor of Chk1," *PNAS* **109**, 197 (2012).
+[13] N. Pabla, K. Bhatt, and Z. Dong, "Checkpoint kinase 1 (Chk1)-short is a splice variant and endogenous inhibitor of Chk1 that regulates cell cycle and DNA damage checkpoints," *PNAS* **109**, 197 (2012).
 
 [14] H. P. Lu, L. Xun, X. S. Xie, "Single-molecule enzymatic dynamics," *Science* **282**, 1877 (1998).
 
@@ -619,7 +619,7 @@ AI assistance in preparing this work is disclosed at\
 
 [25] Ye et al., focused ultrasound blood–brain barrier opening in Alzheimer's disease, [PubMed 39793012](https://pubmed.ncbi.nlm.nih.gov/39793012/).
 
-[26] S. Buckberry et al., “Transient naive reprogramming corrects hiPSC epigenetic memory,” [*Nature* (2023)](https://www.nature.com/articles/s41586-023-06424-7).
+[26] S. Buckberry et al., “Transient naive reprogramming corrects hiPS cells functionally and epigenetically,” [*Nature* (2023)](https://www.nature.com/articles/s41586-023-06424-7).
 
 [27] T. Prébet et al., US Leukemia Intergroup trial E1905, [PubMed 24663049](https://pubmed.ncbi.nlm.nih.gov/24663049/).
 

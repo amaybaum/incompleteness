@@ -2,7 +2,7 @@
 ### From Evolution to BQP and the P vs NP Question
 
 **Author:** Alex Maybaum
-**Date:** May 2026
+**Date:** December 2026
 **Status:** DRAFT PRE-PRINT
 **Classification:** Theoretical Physics / Foundations / Computational Complexity
 
@@ -137,7 +137,7 @@ The characterization of §4.3 concerns scalable uniform families of finite imple
 
 ### 4.6 The depth axis: residual dissipation, the correction fork, and the box
 
-§4.5 proposed a conditional width limit; on the depth axis the framework supplies a residue but no derived bound. The residual dissipation $\mathcal{D}$ ([Main], §3.2 and the scope remarks of §3.5) is a deviation from exact unitarity sourced by the cosmological partition itself, registered in [Main] as the framework's falsifiable residue. It has two parts: a bath-motion term of order $(\tau_S/\tau_B)^2 \sim 10^{-64}$ at the horizon ratio, and a frozen-bath term set by the spread of the bath-conditioned Hamiltonians, of order $\|V_{\text{int}}\|^2$ and independent of $\tau_B$, whose magnitude for the cosmological partition is not determined. An order estimate of one part is not a lower bound on $\mathcal{D}$. A cap on uncorrected coherent depth of order $1/\mathcal{D}$ would need a positive lower bound on $\mathcal{D}$ and an error model, and neither is supplied; with the bath-motion term alone, such a cap would lie near $10^{64}$ operations at the system's natural clock.
+§4.5 proposed a conditional width limit; on the depth axis the framework supplies a residue but no derived bound. The residual dissipation $\mathcal{D}$ ([Main], §3.2 and the scope remarks of §3.5) is a deviation from exact unitarity sourced by the cosmological partition itself, recorded in [Main] as a possible residue without a lower bound. It has two parts: a bath-motion term of order $(\tau_S/\tau_B)^2 \sim 10^{-64}$ at the horizon ratio, and a frozen-bath term set by the spread of the bath-conditioned Hamiltonians, of order $\|V_{\text{int}}\|^2$ and independent of $\tau_B$, whose magnitude for the cosmological partition is not determined. An order estimate of one part is not a lower bound on $\mathcal{D}$. A cap on uncorrected coherent depth of order $1/\mathcal{D}$ would need a positive lower bound on $\mathcal{D}$ and an error model, and neither is supplied; with the bath-motion term alone, such a cap would lie near $10^{64}$ operations at the system's natural clock.
 
 **The correction fork.** Whether quantum error correction removes any depth limit from $\mathcal{D}$ is open. The $\mathcal{D}$-channel is quasi-static — its conditioned Hamiltonian is static over the computation (correlation time $\sim\tau_B$, the Hubble-scale bath memory) — so it presents as a temporally static, largely common-mode coherent error. Such noise is correlated in time and across qubits, so the independence assumptions of the standard threshold theorem do not apply to it. Threshold theorems for correlated and Hamiltonian noise require a locality model and a bound on the coupling norm per location; neither is supplied, and the norm of the frozen-bath term is not determined. Calibration and dynamical decoupling address static coherent errors, and the bath-motion term lies some sixty orders below threshold, but no fault-tolerance verdict on $\mathcal{D}$ follows without an error model for the frozen-bath term.
 

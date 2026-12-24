@@ -182,7 +182,7 @@ Biology}\label{non-markovian-dynamics-in-computational-biology}}
 Single-Cell
 Analysis}\label{hidden-sector-memory-and-the-methodological-limits-of-single-cell-analysis}}
 
-\textbf{Author:} Alex Maybaum \textbf{Date:} May 2026
+\textbf{Author:} Alex Maybaum \textbf{Date:} December 2026
 \textbf{Classification:} Computational Biology / Bioinformatics
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -441,14 +441,14 @@ Existing comparisons report low GRN inference accuracy in some settings
 correlational GRN methods under controlled benchmark conditions.
 
 Multiple comprehensive benchmarking studies have confirmed this pattern.
-McCalla et al.~{[}21{]} evaluated 13 GRN inference methods on 7
-published datasets using diverse gold standards; the methods rank
-similarly across gold standards, with no method showing decisive
-advantage. Nguyen et al.~{[}22{]} benchmarked 15 methods on 139
-simulated datasets and found extensive failure modes related to dropout
-rate and sparsity. The conclusion across the literature is consistent:
-GRN inference from single-cell data is hard, and current methods perform
-near baseline.
+McCalla et al.~{[}21{]} evaluated 11 GRN inference methods on 7
+published datasets using several types of gold standard; most methods
+recover experimentally derived interactions only modestly by global
+metrics, and methods that use prior knowledge perform best. Nguyen et
+al.~{[}22{]} benchmarked 15 methods on 139 simulated datasets and found
+extensive failure modes related to dropout rate and sparsity. The
+conclusion across the literature is consistent: GRN inference from
+single-cell data is hard, and current methods perform near baseline.
 
 \hypertarget{a-conditional-limit-on-causal-recovery}{%
 \subsubsection{3.2 A conditional limit on causal
@@ -741,13 +741,13 @@ methods}\label{emerging-timescale-aware-methods}}
 
 Recent methodological work has begun to address the timescale problem
 explicitly. The QuRIE-seq paper {[}8{]} used time-series sampling
-combined with MOFA+ factors to capture dynamics across modalities. Heyne
-et al.~(2024) {[}41{]} introduced pseudotemporal integration of
+combined with MOFA+ factors to capture dynamics across modalities. Barry
+et al.~(2026) {[}41{]} introduced pseudotemporal integration of
 single-cell RNA-Seq and single-cell proteomics by mass spectrometry,
-building cell-state trajectories separately for each modality and
-aligning them through shared markers. The approach yields
-``time-dependent, nonlinear relationships between transcript and protein
-levels'' that static methods cannot recover.
+building cell-state trajectories separately for each modality from its
+own markers and using the pseudotemporal order as the common axis. In
+cells after hypoxia they report an immediate transcriptomic response
+followed by delayed protein expression.
 
 MultiVelo {[}17{]} models chromatin and transcription with distinct
 switch times and reports benchmark performance on its studied systems.
@@ -911,9 +911,9 @@ covariates.
 tumors}\label{methylation-classification-beyond-cns-tumors}}
 
 Methylation-based approaches have been evaluated in additional settings,
-including sarcomas {[}46{]} and pan-cancer studies {[}47{]}. Each
-reported performance result uses its own reference set, validation
-design and target.
+including sarcomas {[}46{]} and cancers of unknown primary site
+{[}47{]}. Each reported performance result uses its own reference set,
+validation design and target.
 
 An open prediction is whether changes in chromatin maintenance explain
 part of the variation in classification across tumors after controlling
@@ -1096,9 +1096,9 @@ Rett syndrome provides a case for comparing affected readouts. MECP2
 binds methylated DNA. The extent and interpretation of global
 methylation changes in MECP2 loss-of-function remain open {[}60{]}.
 
-Picard and Fagiolini {[}60{]} review unresolved effects of MeCP2
-malfunction on DNA methylation. Qian et al.~{[}59{]} studied restoration
-in a human neuronal model.
+Marano et al.~{[}60{]} review unresolved effects of MeCP2 malfunction on
+DNA methylation. Qian et al.~{[}59{]} studied restoration in a human
+neuronal model.
 
 Transcriptional changes described in MECP2 models include changes
 affecting long genes {[}61{]}. These results motivate paired measurement
@@ -1493,9 +1493,10 @@ companion paper (2026).
 unraveled,'' \emph{PLOS Computational Biology} \textbf{18}, e1010492
 (2022).
 
-{[}4{]} X. Yuan et al., ``Inferring gene regulatory networks from
+{[}4{]} Q. Yuan and Z. Duren, ``Inferring gene regulatory networks from
 single-cell multiome data using atlas-scale external data,''
-\emph{Nature Biotechnology} (2024). doi:10.1038/s41587-024-02182-7.
+\emph{Nature Biotechnology} 43, 247--257 (2025).
+doi:10.1038/s41587-024-02182-7.
 
 {[}5{]} M. Fernandez-de-Retana, R. Sanchez-Corcuera, U. Zulaika, A.
 Bilbao-Jayo, and A. Almeida, ``When Does Gene Regulatory Network
@@ -1510,9 +1511,9 @@ effect prediction does not yet outperform simple linear baselines,''
 of single-cell foundation models,'' \emph{Genome Biology} 26, 101
 (2025). doi:10.1186/s13059-025-03574-x.
 
-{[}8{]} M. Reimegård et al., ``Single-cell intracellular epitope and
+{[}8{]} F. Rivello et al., ``Single-cell intracellular epitope and
 transcript detection reveals signal transduction dynamics'' (QuRIE-seq),
-\emph{Cell Reports Methods} 1, 100165 (2021).
+\emph{Cell Reports Methods} 1, 100070 (2021).
 
 {[}9{]} G. La Manno et al., ``RNA velocity of single cells,''
 \emph{Nature} 560, 494--498 (2018).
@@ -1528,39 +1529,42 @@ kinetics underlie both mouse and human erythroid maturation,''
 {[}12{]} H. Cui et al., ``DeepVelo: Deep Learning extends RNA velocity
 to multi-lineage systems with cell-specific kinetics,'' bioRxiv (2022).
 
-{[}13{]} L. Liang et al., ``LatentVelo: structured latent gene
-expression dynamics for RNA velocity estimation,'' bioRxiv (2022).
+{[}13{]} S. Farrell, M. Mani, and S. Goyal, ``Inferring single-cell
+transcriptomic dynamics with structured latent gene expression
+dynamics'' (LatentVelo), \emph{Cell Reports Methods} 3, 100581 (2023).
 
 {[}14{]} A. Gayoso et al., ``Deep generative modeling of transcriptional
 dynamics for RNA velocity analysis in single cells'' (veloVI),
 \emph{Nature Methods} 21, 50--59 (2024).
 
-{[}15{]} L. Liang et al., ``LatentVelo: structured latent gene
-expression dynamics,'' bioRxiv (2022).
+{[}15{]} S. Farrell, M. Mani, and S. Goyal, ``Inferring single-cell
+transcriptomic dynamics with structured latent gene expression
+dynamics'' (LatentVelo), \emph{Cell Reports Methods} 3, 100581 (2023).
 
-{[}16{]} A. Gayoso et al., ``veloVI: deep generative modeling of
-transcriptional dynamics,'' \emph{Nature Methods} 21, 50--59 (2024).
+{[}16{]} A. Gayoso et al., ``Deep generative modeling of transcriptional
+dynamics for RNA velocity analysis in single cells'' (veloVI),
+\emph{Nature Methods} 21, 50--59 (2024).
 
 {[}17{]} C. Li et al., ``Multi-omic single-cell velocity models
 epigenome-transcriptome interactions and improves cell fate prediction''
-(MultiVelo), \emph{Nature Biotechnology} 40, 1690--1698 (2022).
+(MultiVelo), \emph{Nature Biotechnology} 41, 387--398 (2023).
 
-{[}18{]} N. Yamanaka et al., ``mmVelo: A deep generative model for
+{[}18{]} S. Nomura et al., ``mmVelo: A deep generative model for
 estimating cell state-dependent dynamics across multiple modalities,''
 bioRxiv (2024). doi:10.1101/2024.12.11.628059.
 
-{[}19{]} T. Tang et al., ``MoFlow: Multi-omic relay velocity modeling
-uncovers dynamic chromatin-transcription regulation across cell
-states,'' \emph{Nature Communications} (2025).
+{[}19{]} A. Hong, S. Lee, and K. Kim, ``Multi-omic relay velocity
+modeling uncovers dynamic chromatin-transcription regulation across cell
+states'' (MoFlow), \emph{Nature Communications} 17, 566 (2025).
 doi:10.1038/s41467-025-67259-6.
 
-{[}20{]} X. Yuan et al., ``Inferring gene regulatory networks from
+{[}20{]} Q. Yuan and Z. Duren, ``Inferring gene regulatory networks from
 single-cell multiome data using atlas-scale external data,''
-\emph{Nature Biotechnology} 42, 247--257 (2024).
+\emph{Nature Biotechnology} 43, 247--257 (2025).
 
-{[}21{]} S. McCalla et al., ``Comprehensive Benchmarking of Single-Cell
-Gene Regulatory Network Inference,'' \emph{Genome Biology} 24, 21
-(2023).
+{[}21{]} S. G. McCalla et al., ``Identifying strengths and weaknesses of
+methods for computational network inference from single-cell RNA-seq
+data,'' \emph{G3: Genes, Genomes, Genetics} 13, jkad004 (2023).
 
 {[}22{]} H. Nguyen et al., ``A comprehensive survey of regulatory
 network inference methods using single cell RNA sequencing data,''
@@ -1570,9 +1574,9 @@ network inference methods using single cell RNA sequencing data,''
 inference of enhancers and gene regulatory networks,'' \emph{Nature
 Methods} 20, 1355--1367 (2023).
 
-{[}24{]} X. Yuan et al., ``LINGER: Lifelong neural network for gene
-regulation from single-cell multiome data,'' \emph{Nature Biotechnology}
-42, 247--257 (2024).
+{[}24{]} Q. Yuan and Z. Duren, ``Inferring gene regulatory networks from
+single-cell multiome data using atlas-scale external data'' (LINGER),
+\emph{Nature Biotechnology} 43, 247--257 (2025).
 
 {[}25{]} H. Cui et al., ``scGPT: toward building a foundation model for
 single-cell multi-omics using generative AI,'' \emph{Nature Methods} 21,
@@ -1636,9 +1640,9 @@ compares and contrasts features of brain cell identity'' (LIGER),
 multi-omic data with totalVI,'' \emph{Nature Methods} 18, 272--282
 (2021).
 
-{[}41{]} R. Heyne et al., ``Resolving Single-Cell Gene Expression by
+{[}41{]} C. P. Barry et al., ``Resolving Single-Cell Gene Expression by
 Pseudotemporal Integration of Transcriptomic and Proteomic Datasets,''
-\emph{PLOS Computational Biology} (2024).
+\emph{Molecular \& Cellular Proteomics} 25, 101475 (2026).
 
 {[}42{]} D. Capper et al., ``DNA methylation-based classification of
 central nervous system tumours,'' \emph{Nature} 555, 469--474 (2018).
@@ -1659,8 +1663,9 @@ doi:10.1186/s40478-024-01728-9.
 {[}46{]} C. Koelsche et al., ``Sarcoma classification by DNA methylation
 profiling,'' \emph{Nature Communications} 12, 498 (2021).
 
-{[}47{]} M. Renaud et al., ``Pan-cancer DNA methylation
-classification,'' \emph{Genome Medicine} 14, 80 (2022).
+{[}47{]} S. Moran et al., ``Epigenetic profiling to classify cancer of
+unknown primary: a multicentre, retrospective analysis,'' \emph{Lancet
+Oncology} 17, 1386--1395 (2016).
 
 {[}48{]} P. C. Ng, S. Henikoff, ``SIFT: predicting amino acid changes
 that affect protein function,'' \emph{Nucleic Acids Research} 31,
@@ -1685,10 +1690,10 @@ effect prediction with AlphaMissense,'' \emph{Science} 381, eadg7492
 {[}53{]} J. Jumper et al., ``Highly accurate protein structure
 prediction with AlphaFold,'' \emph{Nature} 596, 583--589 (2021).
 
-{[}54{]} L. Geistlinger et al., ``AlphaMissenseR: an integrated
-framework for investigating missense mutations in human protein-coding
-genes,'' \emph{Bioinformatics} (2025).
-doi:10.1093/bioinformatics/btaf093.
+{[}54{]} T. N. Nguyen et al., ``AlphaMissenseR: an integrated framework
+for investigating missense mutations in human protein-coding genes,''
+\emph{Bioinformatics Advances} 5, vbaf093 (2025).
+doi:10.1093/bioadv/vbaf093.
 
 {[}55{]} J. Guy et al., ``Reversal of neurological defects in a mouse
 model of Rett syndrome,'' \emph{Science} 315, 1143--1147 (2007).
@@ -1701,18 +1706,15 @@ Development} 40, 515--529 (2018).
 interpretation of sequence variants: a joint consensus recommendation of
 the American College of Medical Genetics and Genomics and the
 Association for Molecular Pathology,'' \emph{Genetics in Medicine} 17,
-405--423 (2015).
-
-{[}58{]} J. Kaufmann et al., ``Expert Recommendations for Trofinetide
-Use in Individuals with Rett Syndrome,'' \emph{Pediatric Neurology}
-(2024).
+405--424 (2015).
 
 {[}59{]} J. Qian et al., ``Multiplex epigenome editing of MECP2 to
 rescue Rett syndrome neurons,'' \emph{Science Translational Medicine}
 15, eadd4666 (2023).
 
-{[}60{]} N. Picard, M. Fagiolini, ``Transcriptomic and Epigenomic
-Landscape in Rett Syndrome,'' \emph{Genes} 12, 967 (2021).
+{[}60{]} D. Marano, S. Fioriniello, M. D'Esposito, and F. Della Ragione,
+``Transcriptomic and Epigenomic Landscape in Rett Syndrome,''
+\emph{Biomolecules} 11, 967 (2021).
 
 {[}61{]} H. W. Gabel et al., ``Disruption of DNA-methylation-dependent
 long gene repression in Rett syndrome,'' \emph{Nature} 522, 89--93
@@ -1722,23 +1724,20 @@ long gene repression in Rett syndrome,'' \emph{Nature} 522, 89--93
 mRNAs linked to synaptic function and autism,'' \emph{Cell} 146,
 247--261 (2011).
 
-{[}63{]} M. R. Sawicka et al., ``FMRP has a cell-type-specific role in
-CA1 pyramidal neurons to regulate autism-related transcripts and
-circadian memory,'' \emph{eLife} 8, e46919 (2019).
+{[}63{]} K. Sawicka et al., ``FMRP has a cell-type-specific role in CA1
+pyramidal neurons to regulate autism-related transcripts and circadian
+memory,'' \emph{eLife} 8, e46919 (2019).
 
-{[}64{]} Y. Yi et al., ``An autism-linked mutation disables
+{[}64{]} J. J. Yi et al., ``An autism-linked mutation disables
 phosphorylation control of UBE3A,'' \emph{Cell} 162, 795--807 (2015).
 
-{[}65{]} R. C. Cuellar et al., ``KMT2D and chromatin in development and
-disease,'' \emph{Genes \& Development} 36, 1083--1100 (2022).
-
-{[}66{]} G. Goldberg et al., ``Distinct factors control histone variant
-H3.3 localization at specific genomic regions,'' \emph{Cell} 140,
-678--691 (2010).
+{[}66{]} A. D. Goldberg et al., ``Distinct factors control histone
+variant H3.3 localization at specific genomic regions,'' \emph{Cell}
+140, 678--691 (2010).
 
 {[}67{]} U.S. prescribing information for trofinetide,
 \href{https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=67e6f2d9-21f6-466f-9def-826c6a4b8257}{§12.1
 Mechanism of Action}.
 
 \end{document}
-% source-sha256: 2051c86b5c61559ecea8c92e0f0089cf13571c187880db4b88381d5f9bee25f9
+% source-sha256: ff64d42408c9f29a55116c0679c6b9c406fec924f74f8a10871a767ec2859b2c
