@@ -16,7 +16,7 @@
 
 \vfill
 
-{\normalsize First complete draft}
+{\normalsize Release 3.2.2}
 
 \vspace{0.3cm}
 
@@ -47,9 +47,9 @@
 
 This manuscript is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-This is a working manuscript representing the first complete draft of *The Incompleteness of Observation: A Unified Framework from Quantum Mechanics to Computational Biology*. The framework's authoritative technical content is in the companion papers (Zenodo DOI 10.5281/zenodo.19060318). For framework-internal derivations, the technical papers should be consulted as the primary references.
+This is the working manuscript of *The Incompleteness of Observation: A Unified Framework from Quantum Mechanics to Computational Biology*, release 3.2.2 (December 2026). The framework's authoritative technical content is in the companion papers (Zenodo DOI 10.5281/zenodo.19060318). For framework-internal derivations, the technical papers should be consulted as the primary references.
 
-Citation: Maybaum, A. (2026). *The Incompleteness of Observation: A Unified Framework from Quantum Mechanics to Computational Biology*. Working manuscript.
+Citation: Maybaum, A. (2026). *The Incompleteness of Observation: A Unified Framework from Quantum Mechanics to Computational Biology*. Working manuscript, release 3.2.2.
 
 ***
 

@@ -3,6 +3,7 @@
 ### A Unified Framework from Quantum Mechanics to Computational Biology
 
 **Author:** Alex Maybaum  
+**Release:** 3.2.2  
 **Date:** December 2026  
 **Classification:** Theoretical Physics / Foundations of Physics / Mathematical Biology / Philosophy of Science
 
