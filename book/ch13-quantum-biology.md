@@ -79,7 +79,7 @@ The exciton–vibration interface is a candidate memory architecture. An appropr
 
 **Proposed history test.** A vibrational record that changes later exciton-transfer laws at matched present would give conditional memory. Detectable distinguishability revival would require a comparison with specified initial preparations and readout.
 
-Duan et al. report short electronic coherence in their FMO spectroscopy ([Complexity §7.4]). Cao and Plenio model vibronic contributions to transfer. The model and spectroscopy provide separate information about candidate dynamics.
+Duan et al. report short electronic coherence in their FMO spectroscopy ([Complexity §7.4]). Lorenzoni et al. (2025) report, from simulations of a microscopic model with its vibrational environment, excitonic coherences that persist on picosecond timescales. The model and spectroscopy provide separate information about candidate dynamics.
 
 **Empirical implications.** Measurements across controlled vibrational preparations could help resolve electronic and vibronic contributions. The C4 test needs a specified measured state, histories and subsequent observable.
 

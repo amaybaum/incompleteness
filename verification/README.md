@@ -8,11 +8,15 @@ layers:
   and `papers/GR.md`, with **numerical probes** (Python 3) that instantiate every hypothesis and
   conclusion on the concrete operators, exactly in integer or rational arithmetic wherever the
   statements are integer identities.
-- **`lean-mathlib/`** — `OIBridge`, the Mathlib-based formal verification programme: 145 modules and,
-  at this commit, 3,135 named results, each printing its axiom dependencies (`propext`, `Classical.choice`,
-  `Quot.sound` and nothing else; no `sorry`, no `axiom`, no `native_decide`). It carries the
-  reconstruction theorems of `papers/GR.md` §3.3 and the OI → finite-QM completion classification,
-  and it is the project's main theorem-verification layer.
+- **`lean-mathlib/`** — `OIBridge`, the Mathlib-based formal verification programme. Its
+  [module index](lean-mathlib/OIBridge.lean) lists the imported proofs. They include the
+  reconstruction theorems of `papers/GR.md` §3.3 and the classification of finite operational
+  theories that realize the OI core. The proof files report axiom dependencies with
+  `#print axioms`. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+  The proofs exclude `sorry`, added axioms and `native_decide`.
+  At [checkpoint c437bbb](https://github.com/amaybaum/incompleteness/commit/c437bbb2af0a9e2cbe0deb1fabfd5591c9672d27),
+  the project reported 145 modules and 3,135 named results. Both counts refer only to that checkpoint.
+  The module index and the proof files are the current source.
 - **`coverage/LEDGER.json`** — the proof-coverage ledger: every canonical manuscript statement,
   the kernel theorem or probe that certifies it, its level (K3 exact / K2 / K1 / P probe / GAP),
   and the recorded delta between manuscript and formal statement. `tools/coverage_check.py`
@@ -61,7 +65,17 @@ location.
 
 ## The flagship result
 
-`OIBridge/GeneralCarrier.lean`, `main_result` — for every nonempty finite observable system:
+Two formal results answer different questions.
+
+The [representation theorem](lean-mathlib/OIBridge/Equivalence.lean)
+(`finite_horizon_equivalence`, `papers/Main.md` §3.4) states that, for a finite visible alphabet and
+every finite horizon, the stochastic laws, the visible marginals of finite reversible deterministic
+systems and the laws of finite-dimensional unitary systems with fixed-basis Born readout are one
+class. It holds for every such law and therefore selects none.
+
+The [classification theorem](lean-mathlib/OIBridge/GeneralCarrier.lean) (`main_result`)
+assumes complex matrix kinematics, tensor-product composites included. It characterizes the
+available operations on a nonempty finite system and its composites with finite ancillas.
 
     exact finite operational quantum mechanics
       ⟺  valid probabilities
@@ -72,15 +86,18 @@ location.
 
 Exactness means the available outcome families on the system and on every ancilla level are
 exactly the normalized finite Kraus instruments (`exactAll_iff_physical_general`). Both directions
-are kernel-internal with no external premise. Two of the five conditions are well-formedness
+are proved in Lean within that setting. Two of the five conditions are well-formedness
 requirements and three are substantive selection principles (`exactAll_iff_substantive`); each
 condition is independent of the other four and of the observation process, exhibited by a qubit
 theory realizing the sealed OI core that satisfies the other four and fails that one
-(`RankGapTheory.five_way_minimality`, witnesses `everywhereAvailable`, `countermodel`,
+([`five_way_minimality`](lean-mathlib/OIBridge/RankGapTheory.lean), witnesses `everywhereAvailable`, `countermodel`,
 `diagTheory`, `gapTheory`, `systemLoose`). Bare finite OI therefore does not select quantum
-mechanics (`oi_alone_not_qm`); the theorem classifies the OI-compatible completions and does not
-derive quantum mechanics from observation (`oi_compatible_classification`). The manuscript
-statement is `papers/GR.md` §3.3, *Theorem (operational-completion characterization)*.
+mechanics ([`oi_alone_not_qm`](lean-mathlib/OIBridge/GeneralCarrier.lean)). The theorem classifies
+the OI-compatible completions (`oi_compatible_classification`) and does not derive quantum mechanics
+from observation. Whether the full physical proposal supplies the kinematics and the required
+operations is open.
+See [Main §3.4](../papers/Main.md#34-the-characterization-theorem-necessity-of-the-conditions)
+and [GR §3.3](../papers/GR.md#33-gauge-fixing-and-the-dimensional-obstruction), *Theorem (operational-completion characterization)*.
 
 The three substantive principles are independent axes, not merely pairwise independent: every
 one of the eight patterns of holding and failing is realized by a well-formed theory carrying
@@ -169,8 +186,9 @@ of implementations or the observer architecture, none Lie-algebraic.
   discrete wave equation, stated over an arbitrary additive commutative group of field values
   with the spatial stencil abstract, so both the displayed nearest-neighbour form and the
   d-dimensional reading are instances.
-- `*_probe.py` — twenty-nine probe files, all run by CI. `gauge_certificates`, `structural_core`,
-  `staggered_relations`, `structural_chain`, `representation_bridge` and `time_reversal` are the
+- `*_probe.py` — the probe files; the CI workflow `.github/workflows/verify.yml` names those it
+  runs. `gauge_certificates`, `structural_core`, `staggered_relations`, `structural_chain`,
+  `representation_bridge` and `time_reversal` are the
   companions of the proof files above: every integer the Lean files submit to `decide` is
   recomputed by an independent construction. The rest instantiate the `OIBridge` theorems on
   explicit finite data — `bohr_frequency_probe.py` carries the F-series (F1–F81, one per

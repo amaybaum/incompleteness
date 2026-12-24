@@ -1,7 +1,7 @@
 # A Neutrino Mixing Sum Rule from Octahedral Flavor Structure: 2 sin²θ₁₂ + sin²θ₂₃ = 7/6 + O(λ³)
 
 **Author:** Alex Maybaum  
-**Date:** July 2026
+**Date:** December 2026
 
 ***
 
@@ -15,7 +15,7 @@ Discrete flavor symmetries yield characteristic correlations among the PMNS mixi
 
 ### 1.1 The result
 
-Tri-bimaximal mixing [1] was the leading description of the lepton mixing pattern until Daya Bay established a nonzero θ₁₃ [2]. The minimal modified patterns that followed — TM1 and TM2, each preserving one column of the TBM matrix — remain the benchmark correlations against which reactor-era precision data are analyzed [3, 4, 5, 6], and the first JUNO measurement has already sharpened this comparison, excluding TM2 at more than 3.5σ while leaving TM1 viable [9, 10]. Patterns in this class are typically derived from a discrete flavor symmetry postulated for the lepton sector. In this paper we present a TBM-deviation pattern of a different origin, with different — and sharper — testable consequences.
+Tri-bimaximal mixing [1] was the leading description of the lepton mixing pattern until Daya Bay established a nonzero θ₁₃ [2]. The minimal modified patterns that followed — TM1 and TM2, each preserving one column of the TBM matrix — remain the benchmark correlations against which reactor-era precision data are analyzed [3, 4, 5, 6], and the first JUNO measurement has already sharpened this comparison, excluding TM2 at more than 3.5σ while leaving TM1 viable [9, 10]. Patterns in this class are typically derived from a discrete flavor symmetry postulated for the lepton sector. In this paper we present a TBM-deviation pattern of a different origin, with different testable consequences.
 
 The first JUNO measurement of reactor neutrino oscillations [7] reports
 
@@ -64,7 +64,7 @@ The first T2K–NOvA joint analysis [24] has since sharpened $|\Delta m^2_{32}|$
 
 The lattice construction [18] belongs to a line of work on the role of observers in the emergence of quantum theory [19, 20, 21, 22]. The flavor calculation in Secs. 2–5 takes the simple-cubic flavor representation and the stated mixing inputs. Its comparison with data (Secs. 4–7) uses that pattern independently of the interpretation of the underlying lattice.
 
-On the Koide side specifically, an independent 2026 construction [23] reaches the same two numbers — the $\sqrt{2}$ amplitude from a rank-one coherence condition and $|\theta_0| = 2/9$ as a Berry-phase spectral sum $(3/2\pi^2)\sum_{3\nmid n} n^{-2}$ — by mechanisms external to the cubic-lattice structural data used here; the routes' coincidence on both numbers is noted.
+On the Koide side specifically, a 2026 effective construction [23] uses the same two numbers — the $\sqrt{2}$ amplitude from a rank-one coherence condition and $|\theta_0| = 2/9$ as a Berry-phase spectral sum $(3/2\pi^2)\sum_{3\nmid n} n^{-2}$ — by mechanisms external to the cubic-lattice structural data used here; there the rank-one condition is assumed and $2/9$ is a unit-normalized benchmark, so it is not an independent derivation.
 
 The remainder of this paper develops the technical content. Section 2 sets up the cubic-group structure and derives the perturbation scale. Section 3 computes the deviations from TBM at O(λ²) and derives the sum rule. Section 4 presents the predictions and compares them with JUNO, the post-JUNO global fit, and competing TM1/TM2 patterns. Section 5 covers the remaining angles. Section 6 addresses robustness. Section 7 discusses falsifiability under JUNO's projected long-term precision. Section 8 concludes.
 
@@ -124,7 +124,7 @@ A second geometric quantity will appear. The angle between any generation axis e
 
 **A = √(2/3) = 0.8165**
 
-agreeing with the PDG value A = 0.826 ± 0.012 at 0.8σ. The combination A² = 2/3 enters the inter-generation projection geometry, and A⁴ = 4/9 appears directly in the deviation Δ₁₃ below.
+agreeing with the PDG value $A = 0.826^{+0.018}_{-0.015}$ at 0.6σ. The combination A² = 2/3 enters the inter-generation projection geometry, and A⁴ = 4/9 appears directly in the deviation Δ₁₃ below.
 
 ### 2.3 The PMNS matrix in the Altarelli-Feruglio basis
 

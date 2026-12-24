@@ -237,7 +237,7 @@ These comparisons illustrate that epigenetic marks and phenotype can change diff
 
 *Bivalent chromatin states.* Bernstein et al. (2006) reported coexisting H3K4me3 and H3K27me3 at lineage-control loci with low or poised expression. The observation concerns the marks and expression, without a conservation or exact-cancellation result.
 
-*Multi-timescale chromatin dynamics.* Single-molecule and single-cell measurements directly observe distinct dynamics on subsecond and minutes timescales for the same histone modifications on the same nucleosomes (Stasevich et al. 2014; Saxton et al. 2023). Histone acetylation modulates transcriptional burst frequency rather than burst size (Nicolas-Phillips et al. 2018), a stochastic-emergent-output pattern consistent with the framework's prediction that emergent operators have specific functional relationships to substratum operators rather than being identical to them.
+*Multi-timescale chromatin dynamics.* Single-molecule and single-cell measurements directly observe distinct dynamics on subsecond and minutes timescales for the same histone modifications on the same nucleosomes (Stasevich et al. 2014; Saxton et al. 2023). Histone acetylation modulates transcriptional burst frequency rather than burst size (Nicolas et al. 2017), a stochastic-emergent-output pattern consistent with the framework's prediction that emergent operators have specific functional relationships to substratum operators rather than being identical to them.
 
 These results motivate studying chromatin marks and measured output separately.
 

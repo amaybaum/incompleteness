@@ -472,6 +472,6 @@ The biconditional is the framework's main characterization result. $\square$
 - B.6 establishes the gauge-theoretic derivation from cubic symmetry, fixing the framework's content on the SM gauge group structure.
 - B.7 establishes the lemma chain for the characterization theorem, fixing the framework's foundational claim.
 
-The combined derivations constitute the framework's full mathematical content as a derivation chain from the substratum-level structural commitments to the Standard Model, the gravitational sector, and the empirical predictions across the framework's domains. The appendix is therefore a complete technical reference for readers requiring the framework's mathematical content at full detail.
+The combined derivations constitute the framework's full mathematical content as conditional derivations from the substratum-level structural commitments, the empirical inputs and the named hypotheses to the Standard Model, the gravitational sector, and the empirical predictions across the framework's domains. The appendix is therefore a complete technical reference for readers requiring the framework's mathematical content at full detail.
 
 ***
