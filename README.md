@@ -164,7 +164,7 @@ The reader's guide is `book/README.md` (linked under *Start here*); the compiled
 
 ## Citation and archive
 
-The repository is archived on Zenodo under concept DOI **10.5281/zenodo.19060318**, which resolves to the latest version. For a claim tied to a particular release, cite that release's version DOI. The release archive includes the [supplementary conditional proofs](verification/README.md#supplementary-conditional-proofs-december-2026). It also includes the Lean record [`bounds-20261225`](verification/audits/foundations/bounds-20261225/README.md), which the SM and Main papers cite. It omits the other research records under `verification/programmes/` and the other audits under `verification/audits/`; some manuscripts cite these omitted records by path, and they are kept in this repository.
+The repository is archived on Zenodo under concept DOI **10.5281/zenodo.19060318**, which resolves to the latest version. For a claim tied to a particular release, cite that release's version DOI. The release archive contains every research record that the papers or the book cite, and the seventeen [supplementary records](verification/README.md#supplementary-conditional-proofs-december-2026) of December 2026. The other records under `verification/programmes/` and `verification/audits/` are kept in this repository.
 
 > Maybaum, A. (2026). *The Observational Incompleteness Framework*. Zenodo. https://doi.org/10.5281/zenodo.19060318
 

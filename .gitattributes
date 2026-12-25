@@ -1,13 +1,55 @@
-# Release archives (the GitHub zipball Zenodo deposits) omit the verification round records and
-# audits; they stay in the repository. The supplementary conditional Lean proofs of December 2026
-# (index in verification/README.md) and the Lean record cited by the SM and Main papers are included.
-verification/programmes/** export-ignore
-verification/programmes/oi-qm -export-ignore
-verification/programmes/oi-qm/reconstruction -export-ignore
-verification/programmes/oi-qm/reconstruction/*-1973-2026122[1-3] -export-ignore
-verification/programmes/oi-qm/reconstruction/*-1973-2026122[1-3]/** -export-ignore
-verification/audits/** export-ignore
-verification/audits/foundations -export-ignore
-verification/audits/foundations/bounds-20261225 -export-ignore
-verification/audits/foundations/bounds-20261225/** -export-ignore
+# Release archives (the GitHub archive that Zenodo deposits) contain every research record that the
+# papers or the book cite, and the seventeen supplementary records of December 2026. All other
+# records and audits stay in the repository.
 verification/infrastructure/round-* export-ignore
+
+# leave out everything in these folders ...
+verification/audits/* export-ignore
+verification/programmes/* export-ignore
+verification/audits/foundations/* export-ignore
+verification/audits/manuscript/* export-ignore
+verification/programmes/gravity/* export-ignore
+verification/programmes/gravity/drafts/* export-ignore
+verification/programmes/oi-qm/* export-ignore
+verification/programmes/oi-qm/approximation/* export-ignore
+verification/programmes/oi-qm/bell/* export-ignore
+verification/programmes/oi-qm/born/* export-ignore
+verification/programmes/oi-qm/reconstruction/* export-ignore
+verification/programmes/oi-qm/reversibility/* export-ignore
+
+# ... except the folders that hold an included record ...
+verification/audits/foundations -export-ignore
+verification/audits/manuscript -export-ignore
+verification/programmes/gravity -export-ignore
+verification/programmes/gravity/drafts -export-ignore
+verification/programmes/oi-qm -export-ignore
+verification/programmes/oi-qm/approximation -export-ignore
+verification/programmes/oi-qm/bell -export-ignore
+verification/programmes/oi-qm/born -export-ignore
+verification/programmes/oi-qm/reconstruction -export-ignore
+verification/programmes/oi-qm/reversibility -export-ignore
+
+# ... and the records themselves, one line each: cited by the papers or the book
+verification/audits/foundations/bounds-20261225 -export-ignore
+verification/audits/foundations/nr1-near-return-20261116 -export-ignore
+verification/audits/manuscript/hidden-state-identifiability-20261028 -export-ignore
+verification/audits/manuscript/multitime-predictive-recovery-20261028 -export-ignore
+verification/programmes/black-hole-information -export-ignore
+verification/programmes/gravity/btfr-z-20261119 -export-ignore
+verification/programmes/gravity/drafts/g3-coupling-feasibility-20261118 -export-ignore
+verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206 -export-ignore
+verification/programmes/oi-qm/bell/finite-bell-calibration-1060-20261209 -export-ignore
+verification/programmes/oi-qm/born/born-exp-lean-1059-20261206 -export-ignore
+verification/programmes/oi-qm/born/born-geom-1059-20261208 -export-ignore
+verification/programmes/oi-qm/born/born-mix-1059-20261205 -export-ignore
+verification/programmes/oi-qm/reconstruction/comp1-lean-bridge-868-20261209 -export-ignore
+verification/programmes/oi-qm/reconstruction/compose-868-20261206 -export-ignore
+verification/programmes/oi-qm/reconstruction/native-two-use-868-20261208 -export-ignore
+verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206 -export-ignore
+verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206 -export-ignore
+verification/programmes/oi-qm/reconstruction/two-operation-k2-868-20261209 -export-ignore
+verification/programmes/oi-qm/reversibility/rev-fr-1741-20261206 -export-ignore
+verification/programmes/oi-qm/reversibility/rev-iv-1741-20261207 -export-ignore
+verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207 -export-ignore
+# supplementary records
+verification/programmes/oi-qm/reconstruction/*-1973-2026122[1-3] -export-ignore
