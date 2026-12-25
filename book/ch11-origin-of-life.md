@@ -201,7 +201,7 @@ On the RNA-world hypothesis, early life used RNA-like architecture. The division
 
 ## 11.8 What remains genuinely open
 
-The framework's structural content on the origin of life is substantive but limited. The chapter has established that, given sustained replication, heritable variation and differential reproductive success under the relevant ecological conditions, Darwinian evolution can occur, that a replicator's heredity can realize C1–C4 at the molecular scale in the same structural sense that C1–C4 at the cosmological scale produces the memory-bearing dynamics quantum mechanics represents, and that the case for RNA-like architecture in the first replicators is empirical. What the framework does *not* address is the historical content of life's origin on Earth.
+The framework's structural content on the origin of life is substantive but limited. The chapter has established that, given sustained replication, heritable variation and differential reproductive success under the relevant ecological conditions, Darwinian evolution can occur, that a replicator's heredity can realize C1–C4 at the molecular scale in the structural sense of Chapter 1, and that the case for RNA-like architecture in the first replicators is empirical. What the framework does *not* address is the historical content of life's origin on Earth.
 
 **What the framework does not derive.**
 

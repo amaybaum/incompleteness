@@ -817,11 +817,15 @@ given observed non-Markovianity, since any realization of a non-Markov
 process carries differing past-conditionals. Realization --- a causal
 read-write cycle is proposed for the cosmological partition. The
 matched-seed write, retention and later readback by the same boundary
-degrees of freedom remain to be demonstrated. Separation --- (C1)--(C3)
-alone do not imply (C4): a tape-and-ledger realization of the fair coin
-satisfies all three with identically zero conditional memory on
-arbitrarily long accessible horizons (\texttt{review3\_probes.py};
-§2.3).)
+degrees of freedom remain to be demonstrated. Under the selected update
+with a uniform start on \(\mathbb Z^d\), an observer reading both slices
+on a finite lattice-convex region, one that contains every lattice point
+of its convex hull, has no readback gap at any order {[}SM §4.1.2{]};
+other updates, initial laws and observers are not covered. Separation
+--- (C1)--(C3) alone do not imply (C4): a tape-and-ledger realization of
+the fair coin satisfies all three with identically zero conditional
+memory on arbitrarily long accessible horizons
+(\texttt{review3\_probes.py}; §2.3).)
 
 \textbf{Theorem statement.} The claims divide into three exact layers
 and one explicitly conditional extension. \textbf{(1) Representation
@@ -915,11 +919,12 @@ posterior \(\mu_p\) through \(f_x(h) = \pi_V(\varphi(x,h))\), and
 next-step laws a total-variation distance \(\delta\) apart force
 posteriors at least \(\delta\) apart (kernel:
 \texttt{pushforward\_identity}, \texttt{distinguishability\_floor}, for
-a joint law of history, present and hidden state; reading a
-realization's time-\(t\) law as that joint law is a step not
-formalized). Hence a finite-horizon law has a memory witness at \(t\)
---- two positive-probability histories ending at the same \(x_t\) with
-different next-step laws, equivalently
+a joint law of history, present and hidden state;
+\texttt{OIBridge/TrajectoryMemory.lean} constructs a realization's
+time-\(t\) law as such a law (\texttt{next\_joint\_law}), for which the
+two clauses are not restated). Hence a finite-horizon law has a memory
+witness at \(t\) --- two positive-probability histories ending at the
+same \(x_t\) with different next-step laws, equivalently
 \(M_t := I(X_{<t}; X_{t+1} \mid X_t) > 0\) by the standard vanishing
 criterion for conditional mutual information, which is not formalized
 --- exactly when every faithful realization carries readout-relevant
@@ -1067,7 +1072,9 @@ hidden space, invariant law, bijection or period \(N\); \(n\) is any
 time after \(s\) at which its inequality holds. (NR) concerns a time
 that need not be accessible and then has no finite-window test; for the
 selected update of §3.2 on \(\mathbb{Z}^d\) no law that is not supported
-on periodic configurations is known to satisfy it.
+on periodic configurations is known to satisfy it, and the uniform law
+does not when both slices on a finite lattice-convex region are visible
+{[}SM §4.1.2{]}.
 
 \textbf{Lemma (stochastic inverse).} \emph{If a finite square stochastic
 matrix has a stochastic left or right inverse, then it is a permutation
@@ -1399,9 +1406,10 @@ characterization registers, is suppressed exponentially in
 \(\tau_S/\tau_B\) at every order \(k \geq 2\). The exclusion itself
 rests on reading (C2), in the C1--C4 selection condition (§1.2), in its
 timescale form (C2-slow), which \(\tau_B \ll \tau_S\) contradicts by
-definition when \(\tau_B\) is the mixing time of the coarse-grained
-description (§4.6, Scope (ii)); for the persistence form (C2-structural)
-and for (C4), the fast-bath chain gives suppression, not exclusion.
+definition when \(\tau_B\) is the correlation time of the coarse-grained
+description, an average over the invariant law (§4.6); for the
+persistence form (C2-structural) and for (C4), the fast-bath chain gives
+suppression, not exclusion.
 
 \textbf{Lemma (accessible conditional memory from readback).}
 \emph{Suppose the visible process has a gap at order \(k\) in the
@@ -3125,16 +3133,38 @@ site and a remote readout site at Euclidean distance \(d\) lattice
 spacings along \(\hat n\), \(\Delta t\) updates apart, with
 \(\Delta t/\sqrt3 < d \le \Delta t/\lVert\hat n\rVert_1\); the Corollary
 covers wings outside the graph cone, which contains the wave cone in
-every direction. This is not a no-go for the state-dependent-graph
-framework: {[}SM §3.1{]} permits \(G(x)\) to depend on the state, and
-its mod-\(q\) area-law proof is explicitly for uniform initial
-conditions. A measurement-independent Bell completion may therefore use
-preparation-indexed nonlocal edges while leaving the reference
-uniform/vacuum graph local; such edges are dependences present at some
-states and absent at others, so the update of this branch is not linear.
-What remains to be proved for this branch is the part of H-Bell that
-this analysis bears on: that the prepared graph family supplies the
+every direction. For the wings between the two cones an influence from a
+setting to the remote readout needs at most \(\sqrt3\) times the wave
+speed; in a Bell test with \(15.35\) km separation and \(3.0\,\mu\)s
+from setting to detection {[}88{]} it would need about \(17c\). If \(c\)
+is the wave speed, the laboratory moves at less than \(0.5c\) relative
+to the lattice, and fair sampling and measurement independence hold,
+such wings do not account for the reported violation. This is not a
+no-go for the state-dependent-graph framework: {[}SM §3.1{]} permits
+\(G(x)\) to depend on the state, and its mod-\(q\) area-law bound
+assumes a spatial Markov property of the law, which uniform initial
+conditions satisfy. A measurement-independent Bell completion may
+therefore use preparation-indexed nonlocal edges while leaving the
+reference uniform/vacuum graph local; such edges are dependences present
+at some states and absent at others, so the update of this branch is not
+linear. What remains to be proved for this branch is the part of H-Bell
+that this analysis bears on: that the prepared graph family supplies the
 required response dependence while preserving operational no-signaling.
+\emph{Range of the prepared edges.} On \(\mathbb Z^3\), if each \(F_i\)
+reads finitely many sites over all states (item (xiii)) in a
+translation-invariant pattern (item (xi)), all reading sets, the cells
+that switch an edge included, lie within one distance \(R\). Part (2) of
+the Corollary, under its other hypotheses, then gives
+\(|S_{\rm CHSH}|\le2\) for wings farther apart than \(R\) times the
+number of updates from setting to readout. When that number is bounded,
+such a law does not reproduce quantum statistics at all separations. If
+it reproduces those of the four-party test of {[}89{]} whenever
+successive measurements are connected at some fixed speed above that of
+ordinary signals, then, under measurement independence, its outcome
+statistics permit superluminal signaling. On a finite site set the range
+can cover the lattice; item (ix) limits the number of prepared
+connections, not their length. Whether a finite realization of H-Bell
+exists is open.
 
 \textbf{(b) Ontic measurement dependence --- recorded, not adopted.} If
 instead the pre-setting ensemble is allowed to depend on the settings,
@@ -4124,42 +4154,44 @@ available preparation followed by an available single-outcome operation
 at its level; (e) at every level \(n\) some available \(n\)-outcome
 family reads the ancilla, its \(k\)-th branch sending every product
 \(X \otimes Y\) to \(X \otimes P_k Y P_k\), with \(P_k\) the projector
-on the \(k\)-th ancilla state, a spectator-independence requirement that
-fixes the branch on every matrix (kernel:
-\texttt{readout\_is\_localLuders}); (f) an available preparation,
-followed by an available family at its level and by discarding the
-ancilla through the partial trace, induces an available family on the
-system. No rule imposes positivity or trace preservation or extends a
-system operation to a composite. The five conditions are: (i) valid
-probabilities (\texttt{CompositeOperationalValidity}): at every ancilla
-level each branch of an available family maps positive semidefinite
-matrices to positive semidefinite matrices, and the branches' traces sum
-to the input trace; (ii) trivial-ancilla consistency
-(\texttt{SystemToLevelOne}): every family available on the system is
-available at ancilla level one, with the one-state ancilla adjoined;
-(iii) inert spectators (\texttt{InertSpectatorCompositionality}): for
-every family available at an ancilla level, every finite spectator
-system and every relabelling of the spectator paired with that level's
-carrier as the carrier of another level, some family available at that
-other level acts on every product of a spectator matrix and a carrier
-matrix as the identity on the spectator factor and as the original
-branch on the other; (iv) full reversible control
-(\texttt{HasCompositeUnitaryControl}): conjugation by every unitary on
-the carrier of every ancilla level is available as a single-outcome
-operation; (v) iterated composition (\texttt{IteratedAncillaClosure}):
-attaching a fresh uniformly mixed ancilla of any positive size to the
-carrier of an ancilla level, applying a family available on the enlarged
-carrier relabelled as a higher level, and discarding the fresh ancilla
-gives a family available at the original level. On any nonempty finite
-carrier, the operational theories whose available families on the system
-and on every positive ancilla level are exactly the normalized finite
-Kraus instruments are precisely those satisfying (i)--(v), each
-independent of the others and of the C1--C4 process, witnessed on the
-qubit by theories realizing one fixed finite C1--C4 process (kernel:
-\texttt{five\_way\_minimality} in \texttt{OIBridge/RankGapTheory.lean},
-\texttt{oi\_alone\_not\_qm} in \texttt{OIBridge/GeneralCarrier.lean}),
-so that what the OI architecture must supply is named condition by
-condition rather than as one lifting hypothesis. Any exact-completion
+on the \(k\)-th ancilla state, a requirement on the statistics, the
+spectator and the returned ancilla state that fixes the branch on every
+matrix (kernel: \texttt{readout\_is\_localLuders}); (f) an available
+preparation, followed by an available family at its level and by
+discarding the ancilla through the partial trace, induces an available
+family on the system. No rule imposes positivity or trace preservation
+or extends a system operation to a composite. The five conditions are:
+(i) valid probabilities (\texttt{CompositeOperationalValidity}): at
+every ancilla level each branch of an available family maps positive
+semidefinite matrices to positive semidefinite matrices, and the
+branches' traces sum to the input trace; (ii) trivial-ancilla
+consistency (\texttt{SystemToLevelOne}): every family available on the
+system is available at ancilla level one, with the one-state ancilla
+adjoined; (iii) inert spectators
+(\texttt{InertSpectatorCompositionality}): for every family available at
+an ancilla level, every finite spectator system and every relabelling of
+the spectator paired with that level's carrier as the carrier of another
+level, some family available at that other level acts on every product
+of a spectator matrix and a carrier matrix as the identity on the
+spectator factor and as the original branch on the other; (iv) full
+reversible control (\texttt{HasCompositeUnitaryControl}): conjugation by
+every unitary on the carrier of every ancilla level is available as a
+single-outcome operation; (v) iterated composition
+(\texttt{IteratedAncillaClosure}): attaching a fresh uniformly mixed
+ancilla of any positive size to the carrier of an ancilla level,
+applying a family available on the enlarged carrier relabelled as a
+higher level, and discarding the fresh ancilla gives a family available
+at the original level. On any nonempty finite carrier, the operational
+theories whose available families on the system and on every positive
+ancilla level are exactly the normalized finite Kraus instruments are
+precisely those satisfying (i)--(v), each independent of the others and
+of the C1--C4 process, witnessed on the qubit by theories realizing one
+fixed finite C1--C4 process (kernel: \texttt{five\_way\_minimality} in
+\texttt{OIBridge/RankGapTheory.lean}, \texttt{oi\_alone\_not\_qm} in
+\texttt{OIBridge/GeneralCarrier.lean}), so that what the OI architecture
+must supply is named item by item, as the matrix kinematics, the six
+rules, including the returned state in rule (e), and the five
+conditions, rather than as one lifting hypothesis. Any exact-completion
 reconstruction beyond a fixed finite carrier must additionally show that
 its chosen completion retains finite predictive dimension; local
 tomography/composite completeness and all-level operational purification
@@ -4171,6 +4203,40 @@ completion with one-step own-wing setting interventions, readouts
 outside the other wing's cone and a \(\pm1\) outcome in every run is
 Bell-local. The framework's adopted Bell branch therefore requires ontic
 parameter dependence, with operational no-signaling required (§3.3).
+
+\emph{Remark (reading statistics and the returned state).} The
+statistics of a reading do not determine the state that it returns. In
+quantum theory the branches with effect \(E\) are the maps
+\(\rho\mapsto\Lambda(\sqrt E\rho\sqrt E)\) with \(\Lambda\) an arbitrary
+channel {[}85{]}, so a qubit reading with probabilities
+\((1\pm a\cdot x)/2\), \(|a|=1\), may return any pair \((m_+,m_-)\) of
+points of the Bloch ball {[}87, Corollary 1{]}. Repetition is certain
+exactly when \(m_\pm=\pm a\). The largest change of the probabilities
+\((1\pm b\cdot x)/2\), \(|b|=1\), of a later reading over all states is
+at least \(\tfrac12\sqrt{1-(a\cdot b)^2}\) {[}87, Example 1{]}, with
+equality exactly when \(m_\pm\cdot b=\pm a\cdot b\). Equality for every
+\(b\) in a set \(B\) is therefore equivalent to certain repetition if
+and only if \(a\in\operatorname{span}B\): if \(a\) lies in the span,
+\(w=m_+-a\) is orthogonal to \(a\) and \(|a+w|\le1\) gives \(w=0\),
+likewise for \(m_-\); otherwise the pair \(\pm Pa\), \(P\) the
+orthogonal projector onto the span, also gives equality.
+
+The returned state \(P_k\) in rule (e) is likewise not implied by the
+other requirements. Let the branches of rule (e) be replaced by
+\(X\otimes Y\mapsto\mathrm{tr}(P_kY)\,X\otimes\mathbb 1_n/n\). On
+nonempty carriers take as available the finite families of completely
+positive maps whose sum preserves the trace and of which at least one
+sends the identity matrix to a matrix of full rank, and as available
+preparations into levels \(n\ge1\) the trace-preserving completely
+positive maps with this property; at level \(0\) take every family and
+no preparation. Then (a)--(d), the replaced rule, (f) and (i)--(v) hold,
+and every positive-operator-valued measure has an available instrument.
+The pair \(\rho\mapsto P\rho P\),
+\(\rho\mapsto(\mathbb 1-P)\rho(\mathbb 1-P)\) with \(P\) a rank-one
+projector on a carrier of two or more states is not available, since it
+sends \(\mathbb 1\) to \(P\) and \(\mathbb 1-P\). The statements of this
+remark are not formalized. Whether the substratum supplies readings with
+the returned state of rule (e) is open ({[}SM §4.1.2--§4.1.3{]}).
 
 \textbf{Theorem (finite operational realization and gluing --- ε-form).}
 \emph{Fix a quantum experiment: a system of dimension \(d\) with an
@@ -4760,9 +4826,11 @@ claims, each with its exact status. (1)
 \(M_t > 0 \iff\) readout-relevant hidden predictive memory in every
 faithful completion --- proved: clauses (a)--(c) of the theorem below
 proved in the kernel for a joint law of history, present and hidden
-state, with the reading of a realization's time-\(t\) law as that joint
-law not formalized; the biconditional restates the pushforward identity
-(a), its converse applying (a) in one faithful completion, which exists
+state, with a realization's time-\(t\) law constructed as such a law and
+(c) proved for it (\texttt{next\_joint\_law},
+\texttt{trajectory\_memory}), (a) and (b) not restated for it; the
+biconditional restates the pushforward identity (a), its converse
+applying (a) in one faithful completion, which exists
 (\(S \Rightarrow D\)), and both directions using the vanishing criterion
 for conditional mutual information, which is not formalized. (3) No
 fixed finite classical carrier reproduces full qubit operational
@@ -4809,8 +4877,10 @@ histories \(p, p'\) sharing the endpoint \(x\), the observed gap obeys
 (kernel: \texttt{unavoidable\_hidden\_predictive\_memory},
 \texttt{distinguishability\_floor}, \texttt{capacity\_floor} in
 \texttt{OIBridge/HiddenMemory.lean}, for a joint law of history, present
-and hidden state; reading a realization's time-\(t\) law as that joint
-law is a step not formalized)
+and hidden state; \texttt{OIBridge/TrajectoryMemory.lean} constructs a
+realization's time-\(t\) law as such a law (\texttt{next\_joint\_law})
+and proves (c) for it (\texttt{trajectory\_memory}); (a) and (b) are not
+restated for it)
 
 \emph{Proof.} (a) Determinism makes \(X_{t+1}\) a function of
 \((X_t, H_t)\), so conditioning on \(p\) and pushing \(\mu_p\) through
@@ -5299,10 +5369,18 @@ instrument algebra: the general operational update for noncommuting
 interventions belongs to that algebra, reached, on a finite carrier
 within complex matrix kinematics taken as given, exactly under the
 operational completion conditions (§3.4); its extension to arbitrary
-coherent density matrices belongs to the operational bridge (§3.2). No
-independent measurement postulate is required for the represented
-statistics. Multi-time correlation functions of the passive law are
-standard calculations within the delivered formalism (\(\mathcal{H}_V\),
+coherent density matrices belongs to the operational bridge (§3.2). For
+a finite-dimensional quantum system, if projections satisfy
+\(\sum_kP_k=\mathbb 1\) and positive linear maps \(\mathcal I_k\) with
+trace-preserving sum leave every state supported in the range of \(P_k\)
+unchanged, then \(\mathcal I_k(\rho)=P_k\rho P_k\) (compare {[}86{]});
+repeatability alone does not suffice when \(\mathrm{rank}\,P_k\ge2\).
+The substratum is not shown to supply these hypotheses. No independent
+measurement postulate is required for the represented statistics.
+Outside this sector the outcome law of a reading does not fix the state
+that it returns (§3.4, remark on reading statistics and the returned
+state). Multi-time correlation functions of the passive law are standard
+calculations within the delivered formalism (\(\mathcal{H}_V\),
 \(U(t)\), Born rule); weak values and Leggett-Garg protocols are
 intervention-rooted and belong to the intervention dilation (§3.4
 Remark; §3.2 target) --- the delivered formalism underdetermines them.
@@ -5370,14 +5448,12 @@ nothing else, since existence, the per-time form on dimension \(n^2\),
 equivalence, and necessity are internal. Skepticism about the import
 therefore bears on the interpretation claims only; the framework's own
 results do not route through it. Beyond the textbook results {[}15,
-16{]}, two further external results are imported where they are used:
-the result of {[}55{]} that for every \(N\) some finite qubit
+16{]}, one further external result is imported where it is used: the
+result of {[}55{]} that for every \(N\) some finite qubit
 prepare-and-measure experiment has no \(N\)-state model reproducing it
 exactly, which supplies the unbounded-dimension half of the
-finite-substratum operational obstruction (§3.4), and canonical
-typicality {[}31{]}, which the structural observer-selection theorem of
-§4.6 uses. The premises collected in the posit ledger (§4.5) are
-declared inputs, not imports.
+finite-substratum operational obstruction (§3.4). The premises collected
+in the posit ledger (§4.5) are declared inputs, not imports.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -5470,24 +5546,25 @@ open; spatial isotropy enters as empirical input E4 (posit-ledger item
 
 \textbf{The two faces.} The characterization theorem and this lemma are
 two properties of the \emph{same} map \(T\): what it produces (its
-image: the quantum kinematics) and what it leaves invariant (its
-symmetry, under the lemma's hypothesis: contained in the transformations
-preserving the line \(\mathbb{R}n\), with no boosts). They are not
-opposite operations (generation versus limitation) but the \emph{same}
-operation, a projection of the observed statistics under information
-missing to the embedded observer; what differs is the \emph{type} of
-missing information. In the quantum case the missing information is the
-hidden-sector \emph{state}, which is dynamically resampled (the bath
-thermalizes) and therefore fluctuates; averaging over a fluctuating
-quantity is productive and yields the memory-bearing non-Markovian
-statistics that quantum mechanics represents. In the isotropy case the
-``missing'' information is the \emph{orientation} of the lattice
-constitution, a fixed global parameter that is not resampled; there is
-no ensemble to average over, and the observer's ignorance of the lattice
-axes is not a statistical mixture. The discriminant is whether the
-missing information fluctuates: fluctuating missingness is averaged into
+image: the finite visible laws, which fixed-basis quantum systems
+represent) and what it leaves invariant (its symmetry, under the lemma's
+hypothesis: contained in the transformations preserving the line
+\(\mathbb{R}n\), with no boosts). They are not opposite operations
+(generation versus limitation) but the \emph{same} operation, a
+projection of the observed statistics under information missing to the
+embedded observer; what differs is the \emph{type} of missing
+information. In the quantum case the missing information is the
+hidden-sector \emph{state}, which varies across preparations according
+to the fixed hidden prior; averaging over this ensemble is productive
+and yields the memory-bearing non-Markovian statistics that quantum
+mechanics represents. In the isotropy case the ``missing'' information
+is the \emph{orientation} of the lattice constitution, a fixed global
+parameter common to all preparations; there is no ensemble to average
+over, and the observer's ignorance of the lattice axes is not a
+statistical mixture. The discriminant is whether the missing information
+varies across the ensemble: varying missingness is averaged into
 emergent structure, fixed missingness is inherited. The quantum/isotropy
-contrast is attributed to fluctuating-versus-fixed missingness, not to a
+contrast is attributed to varying-versus-fixed missingness, not to a
 dichotomy of operations.
 
 Two qualifications bound this subsection. First, the lemma is
@@ -6028,29 +6105,29 @@ and not thirteen independent physical assumptions: (viii) is
 foundational and (ix)--(xi) and (xiii) are stated relative to it; (x)
 implies the bound of (ix) for \(G_\varphi^{\rm ref}\), and, under A5,
 for \(G_\varphi\); the second clause of (xi) depends on the
-identification of (viii) as well as on the rule; (xii) restricts no
-rule; and (xiv) enters only the Bell analysis of §3.3. Apart from
-(xiii), which makes the selected lattice model reversible, no item
-requires the dynamics to be reversible or irreversible; the Definition
-of §1.2 admits both. Part I of the companion methodology paper gives the
-complementary view: an eight-rung analysis of observational structure.
-The perspectival reading gives the proper-part locus. A successor map
-uses successive moments and a persisting locus, and preservation of
-registered distinctions implies injectivity on states with different
-registered content. The analysis takes per-moment finiteness of the
-visible configuration space from the finite-capacity clause of the
-Definition, item (xv), and iteration of one map from composition, item
-(xvi), and isolates recurrence (Axiom 2) as the one rung requiring a
-further axiom; items (iv)--(xiv) lie outside the layer it treats. The
-two accounts describe one structure --- the rung analysis counts what is
-\emph{recovered}, this ledger counts what is \emph{assumed} --- and
-agree on the substance, including that the injectivity recovery closes
-its hidden-sector margin on a finite representative by the
-eventual-image restriction and that visible finiteness is stipulated per
-moment rather than derived. The two-axiom statement remains correct
-about what is \emph{primitive}; this ledger states what is
-\emph{assumed}, and the framework's claims are conditional on the full
-list.
+identification of (viii) as well as on the rule; (xii), in the form
+formalized, restricts no rule; and (xiv) enters only the Bell analysis
+of §3.3. Apart from (xiii), which makes the selected lattice model
+reversible, no item requires the dynamics to be reversible or
+irreversible; the Definition of §1.2 admits both. Part I of the
+companion methodology paper gives the complementary view: an eight-rung
+analysis of observational structure. The perspectival reading gives the
+proper-part locus. A successor map uses successive moments and a
+persisting locus, and preservation of registered distinctions implies
+injectivity on states with different registered content. The analysis
+takes per-moment finiteness of the visible configuration space from the
+finite-capacity clause of the Definition, item (xv), and iteration of
+one map from composition, item (xvi), and isolates recurrence (Axiom 2)
+as the one rung requiring a further axiom; items (iv)--(xiv) lie outside
+the layer it treats. The two accounts describe one structure --- the
+rung analysis counts what is \emph{recovered}, this ledger counts what
+is \emph{assumed} --- and agree on the substance, including that the
+injectivity recovery closes its hidden-sector margin on a finite
+representative by the eventual-image restriction and that visible
+finiteness is stipulated per moment rather than derived. The two-axiom
+statement remains correct about what is \emph{primitive}; this ledger
+states what is \emph{assumed}, and the framework's claims are
+conditional on the full list.
 
 \textbf{Status ledger (theorems and conditions).} The table transcribes
 the standing status of each load-bearing claim of this paper's
@@ -6150,206 +6227,165 @@ derivation of the Born rule & §3.1 \\
 \subsubsection{4.6 Structural Exclusion of Observers from Fast-Mixing
 Regions}\label{structural-exclusion-of-observers-from-fast-mixing-regions}}
 
-An immediate corollary of (C1)--(C4) is a structural selection rule on
-where in a finite bijective \((S, \varphi)\) observers can exist. For
-such an \((S,\varphi)\) the rule is a theorem conditional on the
-effective-mixing hypothesis (EM) below and on the rate condition
-\(\tau_{\rm mix}\ll\tau_S\) stated in the observer-selection corollary;
-under (EM) it is derived from the framework's own definitions, with (C2)
-read in its timescale form (C2-slow) --- record persistence and readback
-being suppressed there, not excluded --- for the coarse-grained
-description that the effective channel generates (Scope (ii)), and
-without (EM) it is a conjectural application.
+Conditions (C1)--(C4), with (C2) read in its timescale form (C2-slow),
+give a selection rule on where in a finite bijective \((S, \varphi)\)
+observers can exist. The rule is conditional on the effective-mixing
+hypothesis (EM) below and on the rate condition
+\(\tau_{\rm mix}\ll\tau_S\), and it concerns the coarse-grained
+description that the effective channel generates (Scope (ii)); under the
+uniform-erosion hypothesis of §2.3, readback is suppressed there, not
+excluded.
 
-\textbf{Setup.} Let \(V\) be a partition with hidden sector
-\(B = S \setminus V\). Define the coupling-graph neighborhood
-\(\Sigma_{\text{loc}}(V)\) as the subset of \(S\) reached from \(V\) by
-at most \(\tau_S / \Delta t\) steps of \(\varphi\), where \(\Delta t\)
-is the update step. The exact Koopman operator of \(\varphi\) --- and of
-its restriction to any invariant subsystem --- is a permutation
-operator: unitary, with modulus-one spectrum and exact recurrence. It
-has no dissipative gap; exponential mixing cannot hold for it. Mixing,
-where it holds, is a property of a \emph{compression}: let
-\(\mathcal{K}_\Sigma := P_\Sigma\, \mathcal{U}_\varphi\, P_\Sigma\)
-denote the coarse-grained effective channel on the observable algebra of
-a local region \(\Sigma\). \textbf{Effective-mixing hypothesis (EM).}
-\emph{The local effective channel
-\(\mathcal{K}_{\Sigma_{\text{loc}}(V)}\) mixes, with mixing time
-\(\tau_{\text{mix}}(\Sigma_{\text{loc}}(V))\) set by its (dissipative)
-spectral gap.} (EM) is an explicit physical hypothesis --- motivated by
-local thermalization phenomenology, not derived from \(\varphi\) ---
-with the same status as the conditional-mixing curve of (C2).
+\textbf{Setup.} Let \(V\) be a finite visible region with hidden sector
+\(B = S \setminus V\), \(\mu\) a \(\varphi\)-invariant law (the counting
+law on a finite carrier), \(\Delta t\) the update step, and
+\(\Sigma\supseteq V\) a finite region fixed independently of \(\tau_S\).
+The exact Koopman operator \(\mathcal U_\varphi f=f\circ\varphi\) of a
+finite \(\varphi\) is a permutation operator, with modulus-one spectrum
+and exact recurrence. Mixing, where it holds, is a property of the
+\emph{compression}
+\(\mathcal{K}_\Sigma := P_\Sigma\, \mathcal{U}_\varphi\, P_\Sigma\),
+with \(P_\Sigma\) the \(\mu\)-conditional expectation onto functions of
+the content of \(\Sigma\). \textbf{Effective-mixing hypothesis (EM).}
+\emph{For some \(N\ge1\), \(\|\mathcal K_\Sigma^N g\|\le e^{-1}\|g\|\)
+in \(L^2(\mu)\) for every \(\mu\)-centred function \(g\) of \(\Sigma\).
+With the least such \(N\), \(\tau_{\rm mix}(\Sigma):=N\Delta t\).} A
+bound \(\|\mathcal K_\Sigma^n g\|\le Ce^{-n\Delta t/\tau}\|g\|\) with
+\(C\ge1\) gives (EM) with \(\tau_{\rm mix}<\tau(1+\ln C)+\Delta t\); a
+spectral gap gives such a bound with \(C\) depending on \(\Sigma\). If
+every function of \(V\) remains a function of \(\Sigma\) for \(r\)
+updates, \(\mathcal K_\Sigma^r\) preserves its norm, and
+\(\tau_{\rm mix}>r\Delta t\) unless every function of \(V\) is
+\(\mu\)-almost surely constant; for a region containing every place on
+which the content of \(V\) depends within \(\tau_S\) this gives
+\(\tau_{\rm mix}>\tau_S\). That a region satisfies (EM) at a given rate
+is a physical hypothesis, motivated by local thermalization
+phenomenology and not derived from \(\varphi\).
 
 \textbf{Theorem (structural observer selection --- conditional on
-(EM)).} Under the effective-mixing hypothesis, for any partition \(V\)
-of bounded coupling-graph diameter, the hidden-sector memory time of the
-coarse-grained description generated by iterating
-\(\mathcal{K}_{\Sigma_{\text{loc}}(V)}\) obeys \[
-\tau_B(V) \leq \tau_{\text{mix}}(\Sigma_{\text{loc}}(V)) + O(\varepsilon),
-\] where \(\varepsilon\) absorbs typical-set and finite-size
-corrections. In particular, if \(\Sigma_{\text{loc}}(V)\) is in its
-local equilibrium macrostate in the sense of canonical typicality
-{[}31{]}, \(\tau_B(V)\) is bounded by the local thermal decorrelation
-time.
+(EM)).} Under (EM), for every function \(f\) of \(V\), every function
+\(g\) of \(\Sigma\) and all \(n\), \[
+|\mu(g\,\mathcal K_\Sigma^n f)-\mu(g)\mu(f)|\le e^{-\lfloor n\Delta t/\tau_{\rm mix}(\Sigma)\rfloor}\,\|f\|\,\|g\|.
+\] Hence \(\tau_B(V)\le\tau_{\rm mix}(\Sigma)\), where \(\tau_B(V)\) is
+the time from which these correlations stay at or below
+\(e^{-1}\|f\|\|g\|\) in the description generated by iterating
+\(\mathcal K_\Sigma\).
 
-\emph{Proof.} Correlations between a \(V\)-localized observable \(f\)
-and a \(B\)-localized observable \(g\) at time \(t\) require information
-to propagate from \(V\) to \(B\) at time \(0\) and back to influence the
-\(V\)-correlated component of \(g\) at time \(t\). By the bounded
-per-step range of \(\varphi\) (its causal cone), this round trip stays
-within \(\Sigma_{\text{loc}}(V)\) for \(t \leq \tau_S\). In the
-description generated by iterating \(\mathcal{K}_{\Sigma_{\text{loc}}}\)
-the \(n\)-step channel is \(\mathcal{K}_{\Sigma_{\text{loc}}}^n\), and
-under (EM) its dissipative gap --- which on an equilibrium macrostate
-sets the local thermal decorrelation rate --- bounds the decay of such
-coarse-grained correlations exponentially at rate
-\(1/\tau_{\text{mix}}\); canonical typicality {[}31{]} supplies the
-local-equilibrium \emph{state}, not the temporal mixing, which is
-exactly what (EM) posits. Hence
-\(\tau_B(V) \leq \tau_{\text{mix}}(\Sigma_{\text{loc}}) + O(\varepsilon)\).
-\(\square\)
+\emph{Proof.} \(\mathcal K_\Sigma\) is a contraction, fixes constants
+and preserves means, so (EM) gives
+\(\|\mathcal K_\Sigma^n(f-\mu(f))\|\le e^{-\lfloor n/N\rfloor}\|f\|\).
+Apply the Cauchy--Schwarz inequality. \(\square\)
 
-\textbf{Corollary (anti-Boltzmann-brain).} A Boltzmann brain is by
-construction a local fluctuation within a neighborhood
-\(\Sigma_{\text{loc}}\) that is itself in local thermal equilibrium ---
-that is what ``fluctuation from equilibrium'' means. The exclusion is
-the conditional chain, in the coarse-grained description generated by
-iterating \(\mathcal{K}_{\Sigma_{\text{BB}}}\) (Scope (ii)): (EM)
-together with \(\tau_{\text{mix}}(\Sigma_{\text{BB}}) \ll \tau_S\)
-implies the candidate partition fails (C2-slow), and hence --- by the
-fast-bath erasure lemma of §2.3, under its uniform-erosion hypothesis
---- has its order-\(k\) readback gap suppressed as
-\(e^{-(k-1)\tau_S/\tau_B}\) for every \(k \geq 2\); that gap is what
-(C4), the condition the characterization actually requires, asserts. For
-a numeric illustration under a further generic-thermal estimate ---
-(GT): the region's effective-channel correlation time is set by the
-thermal scale, \(\sim \hbar/(k_B T_{\text{local}}) \cdot O(1)\), an
-estimate that fails for protected slow modes (conserved-quantity
-bottlenecks, activation barriers, glassy or critical slowing) --- the
-bound is at most \(\sim 10^{-12}\) s for temperatures warm enough to
-support structured matter. The illustration rides (GT); the exclusion
-itself rides only the chain. Any finite-information observer has
-\(\tau_S\) bounded below by its own internal processing time --- for
-biological or synthetic BBs of any currently-envisioned type,
-\(\tau_S \gtrsim 10^{-6}\) s. The slow form (C2-slow),
-\(\tau_S \ll \tau_B\), therefore fails by at least six orders of
-magnitude for any BB whose local environment satisfies (GT) --- and
-because (EM) posits genuine mixing rather than mere speed, the record
-the persistence form (C2-structural) requires is degraded with it:
-records are scrambled before readback up to a residue suppressed
-exponentially in \(\tau_S/\tau_{\text{mix}}\). The chain bounds the
-readback gap: by the fast-bath erasure lemma, the failure of (C2-slow)
-with uniform erosion bounds the order-\(k\) gap by
-\(\delta_0\, e^{-(k-1)\tau_S/\tau_B}\) for every \(k \geq 2\) ---
-Boltzmann-brain observers so described carry at most exponentially
-suppressed readback at those orders, and since they fail (C2-slow),
-within that description they are not observers in the sense of
-(C1)--(C4) with (C2) read in its timescale form; the fixed-basis quantum
-representation they trivially possess
-(\(S \iff D \iff Q_{\mathrm{fb}}\)) carries no discriminating content.
-The exclusion is structural, not measure-theoretic --- it follows from
-the incompatibility of (C2-slow) with fast-mixing local equilibrium, not
-from arguments about the ratio of BBs to ``ordinary'' observers in an
-anthropic sample.
+\emph{Verification.} For finite \(S\) the estimate and
+\(\tau_B(V)\le\tau_{\rm mix}(\Sigma)\) are proved in Lean under (EM) as
+stated
+(\texttt{verification/audits/foundations/bounds-20261225/lean/L2\_Main46.lean}:
+\texttt{corrected\_theorem}, \texttt{corrected\_tauB}); for infinite
+carriers the Lean proof assumes the standard \(L^2\) properties of
+\(P_\Sigma\). A mixing time read off the spectral gap alone does not
+bound \(\tau_B(V)\) (\texttt{printed\_theorem\_fails}): in a ring of
+five cells with two values under the rule of {[}SM §4.1{]} and the
+uniform law, all nontrivial eigenvalues of \(\mathcal K_\Sigma\) vanish,
+while a function of \(V\), the present value of one cell, and a function
+of \(\Sigma\) that reads only hidden values, the cell's previous value
+and its neighbours' present values, have correlation \(1\) after one
+update.
+
+\textbf{Corollary (anti-Boltzmann-brain).} A Boltzmann brain is a local
+fluctuation within a region \(\Sigma_{\text{BB}}\) in local thermal
+equilibrium. In the description generated by iterating
+\(\mathcal{K}_{\Sigma_{\text{BB}}}\), (EM) together with
+\(\tau_{\text{mix}}(\Sigma_{\text{BB}}) \ll \tau_S\) implies that the
+candidate fails (C2-slow), so that it is not an observer in the sense of
+(C1)--(C4) with (C2) read in its timescale form, \(\tau_B\) being the
+correlation time of the theorem, an average over \(\mu\). Under the
+uniform-erosion hypothesis of the fast-bath erasure lemma (§2.3), its
+order-\(k\) readback gap, which (C4) asserts, is suppressed as
+\(e^{-(k-1)\tau_S/\tau_B}\) for every \(k \geq 2\). The mixing rate does
+not supply that hypothesis: for events \(A\) of \(\Sigma_{\text{BB}}\)
+and \(B\) of \(V\) the theorem gives
+\(|\Pr(X_n\in B\mid X_0\in A)-\mu(B)|\le e^{-\lfloor n\Delta t/\tau_{\rm mix}\rfloor}\sqrt{\mu(B)/\mu(A)}\),
+which does not exclude that a fluctuation of weight \(\mu(A)\) retains a
+record for times of order \(\tau_{\rm mix}\ln(1/\mu(A))\). For a numeric
+illustration, let (GT) be the generic-thermal estimate that the region's
+mixing time is set by the thermal scale,
+\(\sim \hbar/(k_B T_{\text{local}}) \cdot O(1)\); it fails for protected
+slow modes (conserved-quantity bottlenecks, activation barriers, glassy
+or critical slowing). Under (GT), \(\tau_{\rm mix}\) is at most
+\(\sim 10^{-12}\) s at temperatures warm enough to support structured
+matter, against an internal processing time \(\tau_S \gtrsim 10^{-6}\) s
+for biological or synthetic BBs of any currently envisioned type, and
+(C2-slow) fails by at least six orders of magnitude. The exclusion rests
+on the conditional chain, not on (GT), and concerns that average; it is
+structural, not measure-theoretic: it uses no ratio of BBs to
+``ordinary'' observers in an anthropic sample.
 
 \textbf{Corollary (observer-selection rule, with its rate condition).}
-The theorem above bounds
-\(\tau_B(V)\le\tau_{\rm mix}(\Sigma_{\rm loc}(V))+O(\varepsilon)\),
-while (C2)-slow requires \(\tau_S\ll\tau_B\); those do not compose.
-Contradicting (C2-slow) additionally requires
-\(\tau_{\rm mix}\ll\tau_S\) --- the condition the Boltzmann-brain
-corollary states explicitly. A slowly mixing equilibrium with
-\(\tau_S\ll\tau_{\rm mix}\) is entirely compatible with
-\(\tau_S\ll\tau_B\le\tau_{\rm mix}\), so the valid form is that a
-sufficiently fast-mixing equilibrium supports no observer satisfying
-(C2) in its timescale form (C2-slow); for (C2-structural) and (C4) it
-gives suppression, not exclusion (§2.3). The de Sitter thermal scale
+In the description generated by \(\mathcal K_\Sigma\), a region that
+satisfies (EM) with \(\tau_{\rm mix}\ll\tau_S\) supports no observer
+satisfying (C2-slow), \(\tau_S\ll\tau_B\), with \(\tau_B\) the
+correlation time of the theorem, an average over \(\mu\); for (C4) it
+gives suppression, not exclusion, and that under the uniform-erosion
+hypothesis of §2.3. The rate condition is needed: a slowly mixing
+equilibrium with \(\tau_S\ll\tau_B\le\tau_{\rm mix}\) satisfies (EM) and
+(C2-slow) together. That a relevant equilibrium region mixes at the
+required rate is a physical hypothesis, to be established model by
+model. The de Sitter thermal scale
 \(\tau_{\rm thermal}\sim\hbar/(k_BT_{\rm GH})=2\pi/H\) motivates a
-Hubble-order estimate. Its relation to a laboratory partition's
-effective mixing time and readback remains open. For an equilibrium
-macrostate of a finite representative of \((S, \varphi)\), canonical
-typicality {[}31{]} implies that, for a fixed local subsystem and a
-shell of dimension large compared with the subsystem's, the reduced
-state of a typical pure state of the equilibrium shell (typical for the
-unitarily invariant measure on it) is close to the shell's marginal on
-the subsystem, its local equilibrium. A configuration microstate
-\(|s\rangle\) of \((S,\varphi)\) has on a subsystem \(\Sigma\) the pure
-reduced state \(|s_\Sigma\rangle\langle s_\Sigma|\), at trace distance
-at least \(1-\lambda_{\max}\) from that marginal, \(\lambda_{\max}\) its
-largest eigenvalue, so configuration microstates lie outside that
-typical set whenever \(\lambda_{\max}\) is small. For the uniform law on
-the shell the conclusion holds exactly and needs no typicality: the
-shell's marginal is that law's marginal. By the theorem --- under (EM)
-for each region's effective channel, in the coarse-grained description
-it generates --- \(\tau_B(V)\) is bounded by the local
-\(\tau_{\text{mix}}\) for every bounded-diameter partition \(V\). Under
-\(\tau_{\rm mix}\ll\tau_S\), no bounded-diameter partition supports
-(C2-slow) in that description. That every relevant equilibrium region
-satisfies (EM) at the required rate is itself a physical hypothesis, to
-be established model by model; the theorem converts it into the
-selection rule and does not supply it. In that description, with (C2)
-read in its timescale form, the framework's observers therefore occur
-only outside regions whose effective channel satisfies (EM) at
-\(\tau_{\rm mix}\ll\tau_S\). Within that description, observers exist
-where (C1)--(C4), with (C2) read as (C2-slow), are satisfiable, and
-(C1)--(C4), so read, are not satisfiable in the coarse-grained
-description of such a region.
+Hubble-order estimate; its relation to a laboratory partition's
+effective mixing time and readback remains open. The theorem averages
+over \(\mu\) and does not use canonical typicality {[}31{]}, which
+concerns typical pure states of an equilibrium shell: a configuration
+microstate has on \(\Sigma\) a pure reduced state at trace distance at
+least \(1-\lambda_{\max}\) from the shell's marginal, \(\lambda_{\max}\)
+its largest eigenvalue.
 
-\textbf{Scope.} The theorem uses bounded coupling, finiteness of \(S\),
-the canonical-typicality result {[}31{]}, and the effective-mixing
-hypothesis (EM) --- the last an additional conditional physical premise,
-established model by model; it does not follow from isotropy or
-bounded-coupling regularity. Of these inputs, the decay estimate for the
-iterated effective channel holds with finiteness of \(S\) replaced by
-the invariant-law condition (IL), assumed as a hypothesis of this
-estimate and not adopted: a normalized \(\varphi\)-invariant probability
-\(\mu\), \(P\) the \(\mu\)-conditional expectation onto the declared
-local observables of a finite readout support with a locally finite
-dependence cone, and (EM) stated for the \(\mu\)-centred observables of
-\(L^2(\mu)\). (IL) is a condition on a law on the whole carrier;
-finite-window data can test some of its consequences but cannot
-establish it, and do not distinguish it from a finite carrier's counting
-law. The \(O(\varepsilon)\) typical-set and finite-size corrections, the
-canonical-typicality clause and the exact recurrence of the Koopman
-operator of a finite permutation (Setup) are statements about the finite
-representative. Three scope notes. (i) \emph{Locality of \(V\).} The
-theorem assumes \(V\) has bounded coupling-graph diameter. Adversarially
-non-local partitions --- cherry-picking distant subsystems that happen
-to be correlated --- are excluded by that assumption; bounded coupling
-degree does not by itself bound the diameter of \(V\), and the finite
-response time of a physical observer motivates the assumption. (ii)
-\emph{Ergodicity.} The gap the argument needs belongs to the
-coarse-grained effective channel \(\mathcal{K}_\Sigma\), not to
-\(\varphi\) itself: the exact Koopman operator of a finite permutation
-has modulus-one spectrum and cannot mix, so no spectral gap on typical
-orbits of \(\varphi\) is available or assumed. A gap for
-\(\mathcal{K}_\Sigma\) is exactly the content of (EM) and does not
-follow from statistical isotropy or bounded-coupling regularity. The
-cycle structure of \(\varphi\) does not settle (EM), which concerns the
-one-step compression: a single cycle does not make the exact
-compressions relax (below), and orbits of length at most \(2\) do not
-prevent a gap (on four states with cells \(\{0,1\}\), \(\{2,3\}\), the
-transposition \((0\,2)\) gives \(\mathcal{K}_\Sigma\) with eigenvalues
-\(1\) and \(0\)). The exact linear rule of {[}SM §4.2{]}, whose largest
-energy shell for \(d\ge2\) splits into exponentially many cycles, is
-therefore not excluded by its cycle structure; whether it or the rounded
-bijection satisfies (EM) is open. The exact \(n\)-step compressions
-\(P_\Sigma\, \mathcal{U}_\varphi^n\, P_\Sigma\) are compressions of a
-permutation, recur, and need not equal \(\mathcal{K}_\Sigma^n\): for the
-cyclic shift on five states with a coarse variable marking one of them,
-they equal \(\mathcal{K}_\Sigma\) for \(1 \leq n \leq 4\) and the
-identity at \(n = 5\), while \(\mathcal{K}_\Sigma^n\) relaxes. The
-theorem and its two corollaries are therefore statements about the
-coarse-grained description generated by iterating
-\(\mathcal{K}_\Sigma\); that these iterates govern the exact
-compressions over the accessible window is not established, and the
-corollaries do not assert that the exact visible law carries no
-accessible memory. (iii) \emph{The cosmological realization.} The de
-Sitter horizon is thermal in the static-patch sense at Hawking
-temperature, but the globally expanding system is not in equilibrium
-with respect to any static-observer partition. The horizon expansion
-motivates \(\tau_B \sim H^{-1}\) as a proposed timescale for the
-cosmological application. A laboratory retention estimate requires the
+\textbf{Scope.} The decay estimate holds with finiteness of \(S\)
+replaced by the invariant-law condition (IL), assumed as a hypothesis of
+this estimate and not adopted: a normalized \(\varphi\)-invariant
+probability \(\mu\), with \(\Sigma\) a finite readout support with a
+locally finite dependence cone. (IL) is a condition on a law on the
+whole carrier; finite-window data can test some of its consequences but
+cannot establish it, and do not distinguish it from a finite carrier's
+counting law. The exact recurrence of the Koopman operator is a
+statement about the finite representative. (i) \emph{Locality of \(V\).}
+The rule is stated for \(V\) of bounded coupling-graph diameter inside a
+local \(\Sigma\), motivated by the finite response time of a physical
+observer; bounded coupling degree does not imply it, and partitions
+assembled from distant correlated subsystems are outside it. (ii)
+\emph{The iterated description.} (EM) concerns the one-step compression
+and does not follow from isotropy, bounded coupling or the cycle
+structure of \(\varphi\): on four states with cells \(\{0,1\}\),
+\(\{2,3\}\), the transposition \((0\,2)\) gives \(\mathcal{K}_\Sigma\)
+with eigenvalues \(1\) and \(0\). Iterating \(\mathcal K_\Sigma\)
+discards at each update what has left \(\Sigma\). The exact compressions
+\(P_\Sigma\, \mathcal{U}_\varphi^n\, P_\Sigma\) of a finite permutation
+recur and need not equal \(\mathcal{K}_\Sigma^n\): for the cyclic shift
+on five states with a coarse variable marking one of them, they equal
+\(\mathcal{K}_\Sigma\) for \(1 \leq n \leq 4\) and the identity at
+\(n = 5\), while \(\mathcal{K}_\Sigma^n\) relaxes. In general,
+therefore, the theorem and its corollaries do not assert that the exact
+visible law carries no accessible memory. For the exact linear rule of
+{[}SM §4.2{]}, \(\alpha\) a unit, under the uniform law on
+\(\mathbb Z^d\), (EM) holds on every finite region, with
+\(\tau_{\rm mix}\le2\ell\Delta t\) when \(\Sigma\) meets \(\ell\)
+lattice layers in some coordinate direction: \(\mathcal K_\Sigma\) sends
+a character to its image if that is supported in \(\Sigma\) and to zero
+otherwise, and by the layer count in {[}SM §4.1.2{]} no nonzero
+character stays in \(\Sigma\) for \(2\ell\) updates. If \(\Sigma\) is
+also lattice-convex, \(\Sigma=\mathbb Z^d\cap\mathrm{conv}\,\Sigma\),
+the iterates equal the exact compressions {[}SM §4.1.2{]}, and the
+estimate holds for the exact visible law without a mixing hypothesis.
+Without convexity it need not: for \(d=1\) and \(\alpha=1\),
+\(x_n(1)-x_n(-1)=x_1(n)-x_1(-n)-x_0(n-1)+x_0(1-n)\) relates, at every
+\(n\ge3\), the contents at two times of a region of six sites. For the
+rounded bijection no rate uniform in the region is known. (iii)
+\emph{The cosmological realization.} The de Sitter horizon is thermal in
+the static-patch sense at Hawking temperature, but the globally
+expanding system is not in equilibrium with respect to any
+static-observer partition. The horizon expansion motivates
+\(\tau_B \sim H^{-1}\) as a proposed timescale for the cosmological
+application. A laboratory retention estimate requires the
 effective-channel and preparation link to the laboratory partition.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -6446,7 +6482,10 @@ none.
 
 \emph{Selection by the basic assumptions.} The two axioms, the
 Definition and (C1)--(C4), with (C2) in its persistence form, do not
-imply operational quantum mechanics. Even with the kinematics of complex
+imply operational quantum mechanics. They give incomplete knowledge of
+the total state; a limit on the joint sharpness of observables, the
+exponent of the Born rule and CHSH values above \(2\) each require
+further input (§§3.1, 3.3, 3.4). Even with the kinematics of complex
 matrices granted, each of the five completion conditions fails in some
 qubit theory that satisfies the other four and realizes the same finite
 (C1)--(C4) process (§3.4; kernel: \texttt{five\_way\_minimality}, for
@@ -6847,5 +6886,23 @@ interference phenomena do not capture the essence of quantum theory,''
 of a single photon without a shared reference frame,'' \emph{Phys.
 Rev.~A} \textbf{88}, 012111 (2013); arXiv:1212.2019.
 
+{[}85{]} L. Leppäjärvi and M. Sedlák, ``Incompatibility of quantum
+instruments,'' arXiv:2212.11225 (2022; v2 2024), Example 1.
+
+{[}86{]} M. Kleinmann, ``Sequences of projective measurements in
+generalized probabilistic models,'' arXiv:1402.3583 (2014).
+
+{[}87{]} T. Heinosaari and M. M. Wolf, ``Non-disturbing quantum
+measurements,'' \emph{J. Math. Phys.} \textbf{51}, 092201 (2010);
+arXiv:1005.5659.
+
+{[}88{]} J. Yin et al., ``Bounding the speed of `spooky action at a
+distance','' \emph{Phys. Rev.~Lett.} \textbf{110}, 260407 (2013);
+arXiv:1303.0614.
+
+{[}89{]} J.-D. Bancal et al., ``Quantum non-locality based on
+finite-speed causal influences leads to superluminal signalling,''
+\emph{Nature Physics} \textbf{8}, 867--870 (2012); arXiv:1110.3795.
+
 \end{document}
-% source-sha256: e12e467045060fe5a7d7a4536f0389ceae6a01a4fd530d8ca60b47cff09cf5d1
+% source-sha256: 29a2e4e77ce421c96140ac843f6fb35260f92091e65d3495d8a23ccb3c5541a8

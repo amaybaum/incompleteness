@@ -50,7 +50,7 @@
 #   contains genuine transverse connection degrees of freedom, rather than only the pure-gradient
 #   microscopic U(1) image {U[phi]}.
 #
-# Absent that, 1/alpha_0 = 23.25 remains a valid calculation in the ambient staggered gauge EFT and
+# Absent that, 1/alpha_0 = 23.36 remains a valid calculation in the ambient staggered gauge EFT and
 # is not yet a derived native OI U(1) coupling.
 #
 # b438 (2026-08-27) THEN TESTED H-TRANSVERSE-LINK along the two routes b437 named as promising, and
@@ -340,7 +340,7 @@ verdict("GS7", all(CHECKS),
       "H-transverse-link (H-gauge-support): that the physical or coarse-grained OI gauge sector "
       "contains genuine transverse connection degrees of freedom rather than only the pure-gradient "
       "image {U[phi]}. It is NOT settled here and is not obviously false; the coarse-grained sector "
-      "need not have the microscopic image as its support. Under it, [SM §6.1]'s 1/alpha_0 = 23.25 "
+      "need not have the microscopic image as its support. Under it, [SM §6.1]'s 1/alpha_0 = 23.36 "
       "becomes a native OI U(1) coupling; without it, it remains a valid calculation in the ambient "
       "staggered gauge EFT")
 
@@ -529,7 +529,7 @@ verdict("GS13", all(CHECKS),
 #   H-Y-vertex: that observer connection enters the observer fermion operator with the same compact
 #     nearest-neighbour vertex and charge normalization used in [SM §6.1].
 # The second is not implied by the first: SOME curved observer U(1) connection existing does not
-# make its vacuum-polarization coefficient the 23.25 that §6.1 computes.
+# make its vacuum-polarization coefficient the 23.36 that §6.1 computes.
 
 def cmulq(x, y): return (x[0]*y[0] - x[1]*y[1], x[0]*y[1] + x[1]*y[0])
 def cconjq(x):   return (x[0], -x[1])
@@ -619,7 +619,7 @@ verdict("GS18", all(CHECKS),
       "H-Y-vertex: that observer connection must enter the observer fermion operator with the same "
       "compact nearest-neighbour vertex and charge normalization used in [SM §6.1]. The second "
       "does NOT follow from the first: the existence of some curved observer U(1) connection says "
-      "nothing about whether its vacuum-polarization coefficient is the 23.25 that §6.1 computes. "
+      "nothing about whether its vacuum-polarization coefficient is the 23.36 that §6.1 computes. "
       "Folding them together would be the error this check exists to prevent")
 
 print()

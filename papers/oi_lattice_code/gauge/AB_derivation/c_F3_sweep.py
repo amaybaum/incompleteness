@@ -1,3 +1,6 @@
+# STATUS: historical calculation, kept unchanged; review pending. It takes A*B = 48 as the expected
+# value. SM.md section 6.2.1 gives no infinite-volume value for A*B, so the output of this program
+# is not evidence for a claim of the papers.
 """
 c_F3 F³ refinement: sweep c_F3 over a 5-point grid at multiple N values
 and extract the continuum-limit sensitivity dA·B/dc_F3.

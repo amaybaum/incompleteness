@@ -5,6 +5,12 @@ gauge self-energy in the OI induced theory via the 9-topology
 decomposition (5 gluon + 4 ghost diagrams), with p²→0 extrapolation
 and lattice sizes N=6,8,10,12.
 
+## Status
+
+Historical calculation; review pending. References below to lines of SM.md are out of date, and
+SM.md §6.2.1 gives no infinite-volume value for A·B. The output is not evidence for a claim of the
+papers.
+
 ## TL;DR
 
 - **What this computes:** the strict-2-loop 1PI gauge self-energy in
