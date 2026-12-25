@@ -3,7 +3,7 @@ paper_pi_s.py — Paper's 1-loop staggered VP Π_s(0), from their formula.
     Π_s(0) = ∫d⁴q [cos²(q_μ)/D(q) - cos²(q_μ)·sin²(q_μ)/D(q)²]
     D(q) = Σ_ν sin²(q_ν) + m²
     spatial μ = 1,2,3 (average)
-Target: Π_s(0) → 0.3084 as N → ∞, giving 1/α_0 = 6·Π_s·4π = 23.25.
+Limit: Π_s(0) → 0.3099 as N → ∞ and then m → 0, giving 1/α_0 = 6·Π_s·4π = 23.36.
 """
 import numpy as np
 

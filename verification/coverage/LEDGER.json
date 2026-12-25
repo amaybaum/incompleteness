@@ -16,7 +16,7 @@
     {
       "id": "COMPUTATION:T-conditional-bqp-model",
       "paper": "papers/Computation.md",
-      "line": 104,
+      "line": 106,
       "kind": "Theorem",
       "label": "(conditional BQP model)",
       "fingerprint": "49e5716065a36cff",
@@ -30,7 +30,7 @@
     {
       "id": "COMPUTATION:C-entanglement-dimension",
       "paper": "papers/Computation.md",
-      "line": 130,
+      "line": 132,
       "kind": "Corollary",
       "label": "(entanglement dimension)",
       "fingerprint": "c85f3420a3223598",
@@ -58,7 +58,7 @@
     {
       "id": "GR:C-deep-sector-cardinality-gauge",
       "paper": "papers/GR.md",
-      "line": 136,
+      "line": 132,
       "kind": "Corollary",
       "label": "(deep-sector cardinality is gauge)",
       "fingerprint": "dd1ed6359a7e09e8",
@@ -72,7 +72,7 @@
     {
       "id": "GR:T-unnamed-b09a495a",
       "paper": "papers/GR.md",
-      "line": 675,
+      "line": 680,
       "kind": "Theorem",
       "label": "-level statement",
       "fingerprint": "b09a495aaaa74234",
@@ -86,7 +86,7 @@
     {
       "id": "GR:T-a.1",
       "paper": "papers/GR.md",
-      "line": 729,
+      "line": 734,
       "kind": "Theorem",
       "label": "A.1",
       "fingerprint": "6194ab9e0237ac5d",
@@ -100,7 +100,7 @@
     {
       "id": "GR:T-a.2",
       "paper": "papers/GR.md",
-      "line": 743,
+      "line": 748,
       "kind": "Theorem",
       "label": "A.2",
       "fingerprint": "9038fb0a71ad5428",
@@ -114,7 +114,7 @@
     {
       "id": "GR:C-a.3",
       "paper": "papers/GR.md",
-      "line": 749,
+      "line": 754,
       "kind": "Corollary",
       "label": "A.3",
       "fingerprint": "1de0ec7c16af7c08",
@@ -141,7 +141,7 @@
     {
       "id": "GR:C-a.4",
       "paper": "papers/GR.md",
-      "line": 753,
+      "line": 758,
       "kind": "Corollary",
       "label": "A.4",
       "fingerprint": "1de6d1709cded627",
@@ -155,7 +155,7 @@
     {
       "id": "GR:T-a.5",
       "paper": "papers/GR.md",
-      "line": 759,
+      "line": 764,
       "kind": "Theorem",
       "label": "A.5",
       "fingerprint": "22ff06f35cc31646",
@@ -169,7 +169,7 @@
     {
       "id": "GR:T-a.6",
       "paper": "papers/GR.md",
-      "line": 797,
+      "line": 784,
       "kind": "Theorem",
       "label": "A.6",
       "fingerprint": "fd35b8eacfa217f3",
@@ -183,7 +183,7 @@
     {
       "id": "GR:T-a.7",
       "paper": "papers/GR.md",
-      "line": 813,
+      "line": 798,
       "kind": "Theorem",
       "label": "A.7",
       "fingerprint": "9adc694ac24ef448",
@@ -197,12 +197,12 @@
     {
       "id": "GR:T-a.8",
       "paper": "papers/GR.md",
-      "line": 817,
+      "line": 806,
       "kind": "Theorem",
       "label": "A.8",
-      "fingerprint": "31eafe29b184a3bb",
+      "fingerprint": "1d9d4d7fb1ebda62",
       "area": "gr",
-      "assumptions": "see the statement",
+      "assumptions": "see the statement; H-scramble, which fails for every start from a definite configuration",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
@@ -211,7 +211,7 @@
     {
       "id": "GR:T-a.9",
       "paper": "papers/GR.md",
-      "line": 845,
+      "line": 842,
       "kind": "Theorem",
       "label": "A.9",
       "fingerprint": "e3222fa75753de02",
@@ -225,7 +225,7 @@
     {
       "id": "GR:L-b.1",
       "paper": "papers/GR.md",
-      "line": 885,
+      "line": 896,
       "kind": "Lemma",
       "label": "B.1",
       "fingerprint": "9823c9c7d9b1f85a",
@@ -239,7 +239,7 @@
     {
       "id": "GR:L-b.2",
       "paper": "papers/GR.md",
-      "line": 889,
+      "line": 900,
       "kind": "Lemma",
       "label": "B.2",
       "fingerprint": "12edf51115fb4eaa",
@@ -253,7 +253,7 @@
     {
       "id": "GR:L-b.3",
       "paper": "papers/GR.md",
-      "line": 893,
+      "line": 904,
       "kind": "Lemma",
       "label": "B.3",
       "fingerprint": "6359275cd006092a",
@@ -267,7 +267,7 @@
     {
       "id": "MAIN:D-unnamed-7c0166f8",
       "paper": "papers/Main.md",
-      "line": 44,
+      "line": 42,
       "kind": "Definition",
       "label": "",
       "fingerprint": "7c0166f8f003a402",
@@ -281,7 +281,7 @@
     {
       "id": "MAIN:L-1",
       "paper": "papers/Main.md",
-      "line": 46,
+      "line": 48,
       "kind": "Lemma",
       "label": "1",
       "fingerprint": "2f0552ed7e727e5a",
@@ -309,7 +309,7 @@
     {
       "id": "MAIN:L-3",
       "paper": "papers/Main.md",
-      "line": 54,
+      "line": 56,
       "kind": "Lemma",
       "label": "3",
       "fingerprint": "7f2d2582e8234e8a",
@@ -329,14 +329,14 @@
           "evidence": "invariance_does_not_select"
         }
       ],
-      "kernel": "K3",
-      "delta": "",
+      "kernel": "K2",
+      "delta": "the kernel shows that the uniform law attains the maximal entropy on a finite carrier; that no other law attains it, and the clause on finite cycles of an infinite carrier, are external",
       "note": "The scope wall is respected in both directions. REVERSIBILITY IS NOT DERIVED: the manuscript's own status remark calls the bijective substratum a representation choice recovered by a two-pronged argument one prong of which is empirical, so phi is a hypothesis (Equiv.Perm S) everywhere and no theorem concludes that the substratum is bijective; what IS proved from finiteness is the structural prong, injective_imp_bijective. And the selection principle is not silently upgraded to uniqueness: invariance_does_not_select is a THEOREM -- two disjoint nonempty invariant sets carry two distinct invariant probability laws -- with two_cycle_witness supplying the double transposition so it is not vacuous. Orbit uniqueness, invariance of the counting measure, and its entropy maximality are the other three clauses. The continuum analogue about Liouville measure was moved out of the lemma statement into its own following remark, so the lemma's formal obligation is now entirely finite and this entry's coverage is exact. The non-selection clause is discharged by invariance_does_not_select, which the probe checks exhaustively over all 873 permutations of up to six states (invariant-subspace dimension = cycle count) -- stronger for the framework than the continuum analogy, since it proves the phenomenon in the setting actually consumed downstream."
     },
     {
       "id": "MAIN:T-statement",
       "paper": "papers/Main.md",
-      "line": 80,
+      "line": 82,
       "kind": "Theorem",
       "label": "statement",
       "fingerprint": "3c67cf474feca971",
@@ -350,7 +350,7 @@
     {
       "id": "MAIN:L-partition-relativity-under-canonical-invariant",
       "paper": "papers/Main.md",
-      "line": 84,
+      "line": 86,
       "kind": "Lemma",
       "label": "(partition-relativity under the canonical invariant measure)",
       "fingerprint": "e30ad837c0f9b34d",
@@ -391,7 +391,7 @@
     {
       "id": "MAIN:L-stochastic-inverse",
       "paper": "papers/Main.md",
-      "line": 133,
+      "line": 135,
       "kind": "Lemma",
       "label": "(stochastic inverse)",
       "fingerprint": "fae6e45fd175f22c",
@@ -426,7 +426,7 @@
     {
       "id": "MAIN:T-history-readback-finite-recurrence-implies",
       "paper": "papers/Main.md",
-      "line": 137,
+      "line": 139,
       "kind": "Theorem",
       "label": "(history readback + finite recurrence implies indivisibility)",
       "fingerprint": "88428cc80fcebe48",
@@ -453,7 +453,7 @@
     {
       "id": "MAIN:T-overlap-return",
       "paper": "papers/Main.md",
-      "line": 143,
+      "line": 145,
       "kind": "Theorem",
       "label": "(overlap and return)",
       "fingerprint": "ab039975db4bdd77",
@@ -477,7 +477,7 @@
     {
       "id": "MAIN:L-fast-bath-erases-readback",
       "paper": "papers/Main.md",
-      "line": 159,
+      "line": 167,
       "kind": "Lemma",
       "label": "(fast bath erases readback)",
       "fingerprint": "78863869e1258fa3",
@@ -498,7 +498,7 @@
     {
       "id": "MAIN:L-accessible-conditional-memory-from-readback",
       "paper": "papers/Main.md",
-      "line": 167,
+      "line": 175,
       "kind": "Lemma",
       "label": "(accessible conditional memory from readback)",
       "fingerprint": "d8219030a30e750e",
@@ -519,7 +519,7 @@
     {
       "id": "MAIN:L-one-step-ancilla-dilation",
       "paper": "papers/Main.md",
-      "line": 206,
+      "line": 214,
       "kind": "Lemma",
       "label": "(one-step ancilla dilation)",
       "fingerprint": "caec1093862d7955",
@@ -562,7 +562,7 @@
     {
       "id": "MAIN:L-phase-locking",
       "paper": "papers/Main.md",
-      "line": 230,
+      "line": 248,
       "kind": "Lemma",
       "label": "(phase-locking)",
       "fingerprint": "803e6124ca9ff030",
@@ -602,7 +602,7 @@
     {
       "id": "MAIN:L-ancilla-marginal-reformulation",
       "paper": "papers/Main.md",
-      "line": 242,
+      "line": 266,
       "kind": "Lemma",
       "label": "(ancilla-marginal reformulation)",
       "fingerprint": "591acbb7bfdf5cd3",
@@ -623,7 +623,7 @@
     {
       "id": "MAIN:T-ancilla-marginal-phase-locking-certified",
       "paper": "papers/Main.md",
-      "line": 246,
+      "line": 270,
       "kind": "Theorem",
       "label": "(ancilla-marginal phase-locking; certified block structures)",
       "fingerprint": "a8bfb64ad16a145c",
@@ -644,7 +644,7 @@
     {
       "id": "MAIN:L-permutation-unitarity",
       "paper": "papers/Main.md",
-      "line": 264,
+      "line": 288,
       "kind": "Lemma",
       "label": "(permutation unitarity)",
       "fingerprint": "d9fa15aa060513b9",
@@ -678,7 +678,7 @@
     {
       "id": "MAIN:L-reverse-direction-scoped",
       "paper": "papers/Main.md",
-      "line": 270,
+      "line": 294,
       "kind": "Lemma",
       "label": "(Reverse direction, scoped)",
       "fingerprint": "fea0497e8ec4dd9c",
@@ -705,7 +705,7 @@
     {
       "id": "MAIN:T-born-form-representation-transition-probabilities",
       "paper": "papers/Main.md",
-      "line": 282,
+      "line": 306,
       "kind": "Theorem",
       "label": "(Born-form representation of the transition probabilities)",
       "fingerprint": "69fb04e6539179c8",
@@ -726,7 +726,7 @@
     {
       "id": "MAIN:L-1-boundary-bound",
       "paper": "papers/Main.md",
-      "line": 294,
+      "line": 318,
       "kind": "Lemma",
       "label": "1 (boundary bound)",
       "fingerprint": "f483bbbc56bff0dc",
@@ -765,7 +765,7 @@
     {
       "id": "MAIN:L-2-channel-normal-form",
       "paper": "papers/Main.md",
-      "line": 300,
+      "line": 324,
       "kind": "Lemma",
       "label": "2 (channel normal form)",
       "fingerprint": "1c9aa2f382bc9e75",
@@ -779,7 +779,7 @@
     {
       "id": "MAIN:T-separability-threshold",
       "paper": "papers/Main.md",
-      "line": 308,
+      "line": 332,
       "kind": "Theorem",
       "label": "(separability threshold)",
       "fingerprint": "0b2eb937cfe2d36b",
@@ -836,7 +836,7 @@
     {
       "id": "MAIN:C-1",
       "paper": "papers/Main.md",
-      "line": 312,
+      "line": 336,
       "kind": "Corollary",
       "label": "1",
       "fingerprint": "292a005a0ee074f5",
@@ -850,7 +850,7 @@
     {
       "id": "MAIN:C-2",
       "paper": "papers/Main.md",
-      "line": 314,
+      "line": 338,
       "kind": "Corollary",
       "label": "2",
       "fingerprint": "c14d367d99ca674a",
@@ -864,7 +864,7 @@
     {
       "id": "MAIN:L-diagonal-preservation",
       "paper": "papers/Main.md",
-      "line": 322,
+      "line": 346,
       "kind": "Lemma",
       "label": "(diagonal preservation)",
       "fingerprint": "b2a12a7e085be817",
@@ -895,7 +895,7 @@
     {
       "id": "MAIN:T-cp-indivisibility-framework-scope",
       "paper": "papers/Main.md",
-      "line": 326,
+      "line": 350,
       "kind": "Theorem",
       "label": "(CP-indivisibility, framework scope)",
       "fingerprint": "b440fd63f2584861",
@@ -916,7 +916,7 @@
     {
       "id": "MAIN:C-bell-lattice-obstruction-state-dependent",
       "paper": "papers/Main.md",
-      "line": 410,
+      "line": 440,
       "kind": "Corollary",
       "label": "(Bell–lattice obstruction and state-dependent escape)",
       "fingerprint": "abb09878cda3c205",
@@ -930,7 +930,7 @@
     {
       "id": "MAIN:L-non-permutation-witness",
       "paper": "papers/Main.md",
-      "line": 439,
+      "line": 473,
       "kind": "Lemma",
       "label": "(non-permutation witness)",
       "fingerprint": "03fb0792a2de9627",
@@ -957,7 +957,7 @@
     {
       "id": "MAIN:T-c2-necessity-quantitative-mixing-form",
       "paper": "papers/Main.md",
-      "line": 449,
+      "line": 491,
       "kind": "Theorem",
       "label": "(C2 necessity, quantitative mixing form)",
       "fingerprint": "1f167567abfe42c2",
@@ -978,7 +978,7 @@
     {
       "id": "MAIN:T-physical-memory-c2-process-form",
       "paper": "papers/Main.md",
-      "line": 463,
+      "line": 505,
       "kind": "Theorem",
       "label": "(physical memory: C2, process form)",
       "fingerprint": "093c9c6326a32f83",
@@ -999,7 +999,7 @@
     {
       "id": "MAIN:T-intervention-dilation-finite-classical-action",
       "paper": "papers/Main.md",
-      "line": 476,
+      "line": 519,
       "kind": "Theorem",
       "label": "(intervention dilation: the finite classical action-labelled comb)",
       "fingerprint": "e639740e89f576ed",
@@ -1038,7 +1038,7 @@
     {
       "id": "MAIN:P-no-horizon-independent-intervened-representation",
       "paper": "papers/Main.md",
-      "line": 488,
+      "line": 531,
       "kind": "Proposition",
       "label": "(no horizon-independent intervened representation)",
       "fingerprint": "546efbc4c09ea030",
@@ -1059,7 +1059,7 @@
     {
       "id": "MAIN:T-c3-necessity",
       "paper": "papers/Main.md",
-      "line": 500,
+      "line": 543,
       "kind": "Theorem",
       "label": "(C3 necessity)",
       "fingerprint": "851d788fb738c428",
@@ -1092,7 +1092,7 @@
     {
       "id": "MAIN:C-per-process-capacity-bound",
       "paper": "papers/Main.md",
-      "line": 508,
+      "line": 551,
       "kind": "Corollary",
       "label": "(per-process capacity bound)",
       "fingerprint": "cd4ddb4be1e0ed60",
@@ -1119,7 +1119,7 @@
     {
       "id": "MAIN:T-finite-horizon-process-dilation",
       "paper": "papers/Main.md",
-      "line": 512,
+      "line": 555,
       "kind": "Theorem",
       "label": "(finite-horizon process dilation)",
       "fingerprint": "14ba7415d84378ee",
@@ -1140,7 +1140,7 @@
     {
       "id": "MAIN:D-unitarily-evolving-qm",
       "paper": "papers/Main.md",
-      "line": 528,
+      "line": 563,
       "kind": "Definition",
       "label": "(unitarily evolving QM)",
       "fingerprint": "af4bd6ab0aee86ab",
@@ -1154,7 +1154,7 @@
     {
       "id": "MAIN:L-fixed-hat-h-form-realized",
       "paper": "papers/Main.md",
-      "line": 526,
+      "line": 569,
       "kind": "Lemma",
       "label": "(fixed-$\\hat{H}$ form for realized processes)",
       "fingerprint": "073a270ea5497b99",
@@ -1175,7 +1175,7 @@
     {
       "id": "MAIN:T-finite-horizon-stochastic-reversible-unitary",
       "paper": "papers/Main.md",
-      "line": 542,
+      "line": 585,
       "kind": "Theorem",
       "label": "(finite-horizon stochastic–reversible–unitary equivalence)",
       "fingerprint": "eb7422303f7624ea",
@@ -1214,7 +1214,7 @@
     {
       "id": "MAIN:T-finite-operational-realization-gluing-form",
       "paper": "papers/Main.md",
-      "line": 568,
+      "line": 607,
       "kind": "Theorem",
       "label": "(finite operational realization and gluing — ε-form)",
       "fingerprint": "63d633237a5ff991",
@@ -1235,7 +1235,7 @@
     {
       "id": "MAIN:T-uniform-continuum-realization-mutual-density",
       "paper": "papers/Main.md",
-      "line": 600,
+      "line": 639,
       "kind": "Theorem",
       "label": "(uniform continuum realization — mutual ε-density)",
       "fingerprint": "05c2ed3556fe962c",
@@ -1256,7 +1256,7 @@
     {
       "id": "MAIN:T-unavoidable-hidden-predictive-memory",
       "paper": "papers/Main.md",
-      "line": 598,
+      "line": 647,
       "kind": "Theorem",
       "label": "(unavoidable hidden predictive memory)",
       "fingerprint": "699b41247cfb4d89",
@@ -1297,14 +1297,14 @@
           ]
         }
       ],
-      "kernel": "K3",
-      "delta": "",
+      "kernel": "K2",
+      "delta": "clauses (a) and (b) are stated for a given joint law of history, present and hidden state; OIBridge/TrajectoryMemory.lean constructs that law for a realization (realization, next_joint_law) and proves clause (c) for it (trajectory_memory), but (a) and (b) are not restated for it",
       "note": "Closed in b448, rank 1 of the backlog, from P. ALL THREE CLAUSES: the pushforward identity, the distinguishability floor, and the capacity floor M_t <= I(X_<t; H_t | X_t) <= log2 |C_H|. Clause (c) required BUILDING A FINITE SHANNON LAYER, since Mathlib carries no entropy of a finite distribution, no mutual information, no conditional mutual information and no data-processing inequality; OIBridge/FiniteEntropy.lean supplies them from one analytic input, log x <= x - 1. Proving only M_t <= log2|C_H| would have been a different theorem wearing this one's name. The next visible value is DEFINED as the visible component of the bijection rather than assumed to be a function of the pair, so the Markov chain X_<t -> H_t -> X_{t+1} given X_t is a consequence and not a hypothesis. THIS THEOREM IS DELIBERATELY SEPARATE FROM THE EQUIVALENCE CHAIN and is not a lemma of it: the equivalence is existential and holds for Markov laws too, which is exactly why it cannot do this theorem's work. Each clause has a countercontrol removing the hypothesis its proof consumes — a stochastic channel for (a), a non-TV distance for (b), and a broken Markov chain for (c)."
     },
     {
       "id": "MAIN:T-canonical-predictive-quotient-purification-ingredient",
       "paper": "papers/Main.md",
-      "line": 616,
+      "line": 665,
       "kind": "Theorem",
       "label": "(canonical predictive quotient — a purification ingredient, substratum form)",
       "fingerprint": "9f4f8626d7c3bc87",
@@ -1325,7 +1325,7 @@
     {
       "id": "MAIN:L-rest-frame-selection",
       "paper": "papers/Main.md",
-      "line": 660,
+      "line": 709,
       "kind": "Lemma",
       "label": "(rest-frame selection)",
       "fingerprint": "990927d001224c55",
@@ -1339,7 +1339,7 @@
     {
       "id": "MAIN:C-boost-rotation-inequivalence",
       "paper": "papers/Main.md",
-      "line": 664,
+      "line": 713,
       "kind": "Corollary",
       "label": "(boost/rotation inequivalence)",
       "fingerprint": "c43feff7d5263a97",
@@ -1353,26 +1353,26 @@
     {
       "id": "MAIN:T-structural-observer-selection-conditional-em",
       "paper": "papers/Main.md",
-      "line": 742,
+      "line": 802,
       "kind": "Theorem",
       "label": "(structural observer selection — conditional on (EM))",
-      "fingerprint": "a07fa9599726f20e",
+      "fingerprint": "2e71bd02c3215d6d",
       "area": "oi-foundations",
-      "assumptions": "the effective-mixing hypothesis (EM) — EXPLICITLY CONDITIONAL; stated for the coarse-grained description generated by iterating the one-step effective channel (that its iterates govern the exact n-step compressions is not assumed); with bounded coupling degree (A3, in family form) and site factorization, posit-ledger items (ix) and (viii) of Main §4.5",
+      "assumptions": "the effective-mixing hypothesis (EM), a bound on the iterated compressed evolution that defines tau_mix — EXPLICITLY CONDITIONAL; the region Sigma is fixed independently of tau_S; stated for the description generated by iterating the one-step effective channel, as an average over the invariant law",
       "checks": [],
       "kernel": "GAP",
-      "delta": "not formalized",
-      "note": "The conditional form A_EM => conclusion is exactly the shape the kernel can certify while leaving (EM) external."
+      "delta": "proved in Lean for finite S, in a standalone core-only file outside the OIBridge library (verification/audits/foundations/bounds-20261225/lean/L2_Main46.lean: corrected_theorem, corrected_tauB), which this ledger's levels do not count; for infinite carriers the standard L2 properties of the conditional expectation are external",
+      "note": "(EM) is a hypothesis of the Lean statements."
     },
     {
       "id": "MAIN:C-anti-boltzmann-brain",
       "paper": "papers/Main.md",
-      "line": 750,
+      "line": 812,
       "kind": "Corollary",
       "label": "(anti-Boltzmann-brain)",
-      "fingerprint": "c6f15bd32bf1f7ae",
+      "fingerprint": "b1f23d78754ddaf2",
       "area": "oi-foundations",
-      "assumptions": "the structural observer selection theorem, hence (EM), and the uniform-erosion hypothesis of the fast-bath erasure lemma; stated for the coarse-grained description generated by iterating the effective channel",
+      "assumptions": "the structural observer selection theorem, hence (EM), and tau_mix << tau_S; the suppression of readback additionally needs the uniform-erosion hypothesis of the fast-bath erasure lemma; tau_B is an average over the invariant law; stated for the description generated by iterating the effective channel",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
@@ -1381,10 +1381,10 @@
     {
       "id": "MAIN:C-observer-selection-rule-rate-condition",
       "paper": "papers/Main.md",
-      "line": 762,
+      "line": 814,
       "kind": "Corollary",
       "label": "(observer-selection rule, with its rate condition)",
-      "fingerprint": "375f3d287641e4a7",
+      "fingerprint": "b735ef39a31f6de4",
       "area": "oi-foundations",
       "assumptions": "the observer-selection theorem plus its rate condition — the manuscript is explicit that the two bounds do NOT compose without it; stated for the coarse-grained description generated by iterating the effective channel",
       "checks": [],
@@ -1393,14 +1393,14 @@
       "note": ""
     },
     {
-      "id": "SM:L-unnamed-675607a6",
+      "id": "SM:L-unnamed-6928c011",
       "paper": "papers/SM.md",
       "line": 122,
       "kind": "Lemma",
-      "label": "",
-      "fingerprint": "675607a6c305eeb8",
+      "label": "(Area law)",
+      "fingerprint": "6928c011816fed33",
       "area": "sm",
-      "assumptions": "see the statement",
+      "assumptions": "(a) coupled oscillators with the stated covariance bounds (published theorem); (b) uniform law on slice pairs; (c) the stated conditional independence",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
@@ -1423,7 +1423,7 @@
     {
       "id": "SM:L-unnamed-09dbd62f",
       "paper": "papers/SM.md",
-      "line": 140,
+      "line": 154,
       "kind": "Lemma",
       "label": "",
       "fingerprint": "09dbd62f6326de13",
@@ -1437,7 +1437,7 @@
     {
       "id": "SM:C-unnamed-4733c148",
       "paper": "papers/SM.md",
-      "line": 210,
+      "line": 224,
       "kind": "Corollary",
       "label": "",
       "fingerprint": "4733c1484bbeed56",
@@ -1451,7 +1451,7 @@
     {
       "id": "SM:L-form-center-free-isotropic-linear",
       "paper": "papers/SM.md",
-      "line": 224,
+      "line": 238,
       "kind": "Lemma",
       "label": "(form of the center-free isotropic linear rule)",
       "fingerprint": "6ac0fb261a585259",
@@ -1465,7 +1465,7 @@
     {
       "id": "SM:T-1a-equivariant-finite-projection-preserves-spatial",
       "paper": "papers/SM.md",
-      "line": 242,
+      "line": 256,
       "kind": "Theorem",
       "label": "1a (equivariant finite projection preserves spatial symmetry)",
       "fingerprint": "f73b1c416fd4e3d7",
@@ -1486,7 +1486,7 @@
     {
       "id": "SM:L-1c-canonical-projection-resummed-kernel",
       "paper": "papers/SM.md",
-      "line": 252,
+      "line": 266,
       "kind": "Lemma",
       "label": "1c (canonical projection and the resummed kernel)",
       "fingerprint": "710232f3cf3eb471",
@@ -1507,7 +1507,7 @@
     {
       "id": "SM:C-1a-cubic-symmetry-forbids-quadratic-anisotropy",
       "paper": "papers/SM.md",
-      "line": 258,
+      "line": 272,
       "kind": "Corollary",
       "label": "1a (cubic symmetry FORBIDS quadratic anisotropy)",
       "fingerprint": "b577d9af1fafef2b",
@@ -1534,7 +1534,7 @@
     {
       "id": "SM:C-1b-when-normalized-adjacency-forced",
       "paper": "papers/SM.md",
-      "line": 270,
+      "line": 284,
       "kind": "Corollary",
       "label": "1b (when the normalized adjacency is forced)",
       "fingerprint": "f97a955a09311fd4",
@@ -1555,7 +1555,7 @@
     {
       "id": "SM:T-1-conditional-observer-level-lattice-klein",
       "paper": "papers/SM.md",
-      "line": 278,
+      "line": 292,
       "kind": "Theorem",
       "label": "1 (conditional observer-level lattice Klein--Gordon branch)",
       "fingerprint": "4d87a9a93518e79d",
@@ -1569,7 +1569,7 @@
     {
       "id": "SM:T-2",
       "paper": "papers/SM.md",
-      "line": 286,
+      "line": 342,
       "kind": "Theorem",
       "label": "2",
       "fingerprint": "a5e534dbd5ef0356",
@@ -1619,7 +1619,7 @@
     {
       "id": "SM:T-3",
       "paper": "papers/SM.md",
-      "line": 300,
+      "line": 358,
       "kind": "Theorem",
       "label": "3",
       "fingerprint": "cc625c5a5b0a4456",
@@ -1666,12 +1666,12 @@
     {
       "id": "SM:T-4-conditional-observer-level-mass-spectrum",
       "paper": "papers/SM.md",
-      "line": 318,
+      "line": 374,
       "kind": "Theorem",
       "label": "4 (conditional observer-level mass spectrum)",
-      "fingerprint": "04ec54617221ddeb",
+      "fingerprint": "376001be12130aaa",
       "area": "sm",
-      "assumptions": "see the statement",
+      "assumptions": "H-hop (one hop matrix for all signed link directions; assumed, not derived); real-diagonalizable M; the observer-level branch of Corollary 1b",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
@@ -1680,12 +1680,12 @@
     {
       "id": "SM:L-4a-one-cone-branch",
       "paper": "papers/SM.md",
-      "line": 328,
+      "line": 384,
       "kind": "Lemma",
       "label": "4a (one cone on the branch)",
       "fingerprint": "a416aa077ae5560b",
       "area": "sm",
-      "assumptions": "see the statement",
+      "assumptions": "the branch of Theorem 4, hence H-hop",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
@@ -1694,12 +1694,12 @@
     {
       "id": "SM:P-4b-symmetric-point-custodial-scalarity-component",
       "paper": "papers/SM.md",
-      "line": 332,
+      "line": 392,
       "kind": "Proposition",
       "label": "4b (symmetric-point custodial scalarity for a component-complete site observer)",
-      "fingerprint": "38f9d6f9ef6c79a2",
+      "fingerprint": "86bc8969e23c26fd",
       "area": "sm",
-      "assumptions": "see the statement",
+      "assumptions": "the hop-matrix hypotheses (H-hop and M = mu I6), assumed and not derived; identical independent component rule; counting measure; component-complete site observer, or H-blind",
       "checks": [],
       "kernel": "GAP",
       "delta": "not formalized",
@@ -1708,12 +1708,12 @@
     {
       "id": "SM:T-5-condensate-stabilizer-conditional-physical-reading",
       "paper": "papers/SM.md",
-      "line": 338,
+      "line": 398,
       "kind": "Theorem",
       "label": "5 (condensate stabilizer, conditional physical reading)",
-      "fingerprint": "ca3bd07272070a3d",
+      "fingerprint": "835f521e9e456bc2",
       "area": "sm",
-      "assumptions": "H-link with one carrier copy; H-cust — CONDITIONAL physical reading",
+      "assumptions": "H-link with one carrier copy; H-cust, which carries H-hop; distinct block values — CONDITIONAL physical reading; the stabilizer computation itself uses neither hop-matrix hypothesis",
       "checks": [
         {
           "kind": "probe",
@@ -1735,7 +1735,7 @@
     {
       "id": "SM:L-6a-operator-substitution-control",
       "paper": "papers/SM.md",
-      "line": 354,
+      "line": 414,
       "kind": "Lemma",
       "label": "6a (operator-substitution control)",
       "fingerprint": "5ab3090c6e07b225",
@@ -1749,7 +1749,7 @@
     {
       "id": "SM:T-6-conditional-link-carrier-count",
       "paper": "papers/SM.md",
-      "line": 364,
+      "line": 426,
       "kind": "Theorem",
       "label": "6 (conditional link-carrier count)",
       "fingerprint": "e72c821fb1b8238a",
@@ -1763,12 +1763,12 @@
     {
       "id": "SM:T-7-exact-link-representation-physical-reading",
       "paper": "papers/SM.md",
-      "line": 372,
+      "line": 434,
       "kind": "Theorem",
       "label": "7 (exact link representation; physical reading conditional)",
-      "fingerprint": "5f7524cdae3b7b4d",
+      "fingerprint": "397ea637d6fc9c71",
       "area": "sm",
-      "assumptions": "the d = 3 simple-cubic lattice; the cubic rotation group; the physical reading is CONDITIONAL on H-link; the reduction to the SM group additionally uses a specified charged matter action",
+      "assumptions": "the d = 3 simple-cubic lattice; the cubic rotation group; the physical reading is CONDITIONAL on H-link; the stabilizer reading on H-cust, which carries H-hop; the reduction to the SM group additionally uses a specified charged matter action",
       "checks": [
         {
           "kind": "lean",
@@ -1847,14 +1847,14 @@
           ]
         }
       ],
-      "kernel": "K3",
-      "delta": "",
-      "note": "KERNEL-PROVED, and the group object is certified rather than named. OIBridge/QuarterTurn.lean builds the cubic rotation group as S4 acting by CONJUGATION on its six four-cycles -- the six quarter turns, hence the six oriented axes -- so the orbit is S4/C4 with no quotient formalized (each stabilizer is the centralizer C4) and antipodality is canonical, q -> q^-1. THE NAME IS A THEOREM: isRot_iff proves the image of the action is EXACTLY the antipode-preserving permutations of the six signed links whose 3x3 signed-permutation matrix has determinant +1, detLink_eq_det ties that hand-written determinant to Mathlib's, card_sym counts the antipode-preserving group at 48 (O_h) and card_rot the rotations at 24 (O), and antiPerm_not_isRot certifies that the inversion -I -- the element separating them -- is absent. THE ACCEPTANCE GATE, character_gate, then proves pointwise that the fixed-link character is the manuscript's own (6, 0, 2, 0, 2); it fires before any representation theory is attached, its absence being what admitted a wrong S4-set once. THE REPRESENTATION rhoLinkQT g = permOp (linkAct g^-1) carries the inverse because permOp is an anti-homomorphism (permOp_mul). The three summands are bundled as Mathlib Subrepresentations TsubQT/EsubQT/AsubQT, so the conclusions are about Representation.character and not about restricted traces that resemble one. The five S4 characters -- A1 = 1, A2 = sign, E = fix3 - 1, T1 = sign * (fix4 - 1), T2 = fix4 - 1, T1 being standard-TENSOR-sign because a four-fold rotation is an ODD permutation -- are proved orthonormal (irr_orthonormal, 5x5 = 24 delta), and mult_link gives 24*(1,0,1,1,0) against the DERIVED chiLink rather than a transcribed table: no A2, no T2. character_rhoT_eq / character_rhoE_eq / character_rhoA_eq identify the three summands' characters through IdempotentTrace.trace_restrict_range, dimensions 3, 2, 1 come from trace_eq_finrank_range, and chiT_c4 pins the three-dimensional summand as T1 rather than T2 -- the two differ exactly at the four-fold class. Irreducibility over Q, not over an algebraically closed field, and in the strict sense: irreducible_rhoT / irreducible_rhoE / irreducible_rhoA assert Representation.IsIrreducible -- no proper nonzero subrepresentation -- not merely dim End = 1. Each self-inner-product is 24, so finrank_intertwiners gives an endomorphism algebra of dimension one over Q with no complexification; the step from there to irreducibility is Maschke, and Mathlib carries that implication only in the converse direction and only under [IsAlgClosed k]. OIBridge/Irreducibility.lean supplies the direction needed here without that hypothesis: Maschke gives every subrepresentation an invariant complement, the projection onto it along that complement is equivariant, and a one-dimensional endomorphism algebra forces that projection to be a single scalar, which a nonzero vector in each summand pins to 1 and to 0 at once unless one summand is zero. The probe's L6g is the countercontrol: the upper-triangular 2x2 algebra has a one-dimensional endomorphism algebra and a reducible module, so semisimplicity is load-bearing rather than decorative. The wrapper theorem_7_link bundles the rotation-group certificate, the gate, the three characters, the dimensions, the three irreducibility statements, and the TERMINAL EQUIVARIANT EQUIVALENCE decompEquiv : V6 = T1 + E + A1 given by v -> (P_T v, P_E v, P_A v). SCOPE: the file proves GEOMETRY. H-link appears only as the hypothesis of the separate, equivariant hlink_transport, and H-cust appears nowhere -- the probe's lint enforces both. CubicIsotropy's 48-element O_h is neither imported nor mentioned. SEPARATELY OPEN, as the A10 gap: the six-face/six-link equivariant identification, and OIBridge.lean's Cubic section, whose 72, 288 and 144 are statements about the two-subset action and carry no link-physics reading until re-established against linkAct."
+      "kernel": "K2",
+      "delta": "the kernel proves the decomposition 6 = 3 + 2 + 1 and its transport under H-link; that an equivariant condensate is block-scalar, and the stabilizer clause U(3) x U(2) x U(1) (SM Theorem 5), have no Lean statement",
+      "note": "DECOMPOSITION KERNEL-PROVED (scope in the delta), and the group object is certified rather than named. OIBridge/QuarterTurn.lean builds the cubic rotation group as S4 acting by CONJUGATION on its six four-cycles -- the six quarter turns, hence the six oriented axes -- so the orbit is S4/C4 with no quotient formalized (each stabilizer is the centralizer C4) and antipodality is canonical, q -> q^-1. THE NAME IS A THEOREM: isRot_iff proves the image of the action is EXACTLY the antipode-preserving permutations of the six signed links whose 3x3 signed-permutation matrix has determinant +1, detLink_eq_det ties that hand-written determinant to Mathlib's, card_sym counts the antipode-preserving group at 48 (O_h) and card_rot the rotations at 24 (O), and antiPerm_not_isRot certifies that the inversion -I -- the element separating them -- is absent. THE ACCEPTANCE GATE, character_gate, then proves pointwise that the fixed-link character is the manuscript's own (6, 0, 2, 0, 2); it fires before any representation theory is attached, its absence being what admitted a wrong S4-set once. THE REPRESENTATION rhoLinkQT g = permOp (linkAct g^-1) carries the inverse because permOp is an anti-homomorphism (permOp_mul). The three summands are bundled as Mathlib Subrepresentations TsubQT/EsubQT/AsubQT, so the conclusions are about Representation.character and not about restricted traces that resemble one. The five S4 characters -- A1 = 1, A2 = sign, E = fix3 - 1, T1 = sign * (fix4 - 1), T2 = fix4 - 1, T1 being standard-TENSOR-sign because a four-fold rotation is an ODD permutation -- are proved orthonormal (irr_orthonormal, 5x5 = 24 delta), and mult_link gives 24*(1,0,1,1,0) against the DERIVED chiLink rather than a transcribed table: no A2, no T2. character_rhoT_eq / character_rhoE_eq / character_rhoA_eq identify the three summands' characters through IdempotentTrace.trace_restrict_range, dimensions 3, 2, 1 come from trace_eq_finrank_range, and chiT_c4 pins the three-dimensional summand as T1 rather than T2 -- the two differ exactly at the four-fold class. Irreducibility over Q, not over an algebraically closed field, and in the strict sense: irreducible_rhoT / irreducible_rhoE / irreducible_rhoA assert Representation.IsIrreducible -- no proper nonzero subrepresentation -- not merely dim End = 1. Each self-inner-product is 24, so finrank_intertwiners gives an endomorphism algebra of dimension one over Q with no complexification; the step from there to irreducibility is Maschke, and Mathlib carries that implication only in the converse direction and only under [IsAlgClosed k]. OIBridge/Irreducibility.lean supplies the direction needed here without that hypothesis: Maschke gives every subrepresentation an invariant complement, the projection onto it along that complement is equivariant, and a one-dimensional endomorphism algebra forces that projection to be a single scalar, which a nonzero vector in each summand pins to 1 and to 0 at once unless one summand is zero. The probe's L6g is the countercontrol: the upper-triangular 2x2 algebra has a one-dimensional endomorphism algebra and a reducible module, so semisimplicity is load-bearing rather than decorative. The wrapper theorem_7_link bundles the rotation-group certificate, the gate, the three characters, the dimensions, the three irreducibility statements, and the TERMINAL EQUIVARIANT EQUIVALENCE decompEquiv : V6 = T1 + E + A1 given by v -> (P_T v, P_E v, P_A v). SCOPE: the file proves GEOMETRY. H-link appears only as the hypothesis of the separate, equivariant hlink_transport, and H-cust appears nowhere -- the probe's lint enforces both. CubicIsotropy's 48-element O_h is neither imported nor mentioned. SEPARATELY OPEN, as the A10 gap: the six-face/six-link equivariant identification, and OIBridge.lean's Cubic section, whose 72, 288 and 144 are statements about the two-subset action and carry no link-physics reading until re-established against linkAct."
     },
     {
       "id": "SM:T-7b",
       "paper": "papers/SM.md",
-      "line": 390,
+      "line": 450,
       "kind": "Theorem",
       "label": "7b",
       "fingerprint": "65e3fc77740e5557",
@@ -1868,10 +1868,10 @@
     {
       "id": "SM:T-8",
       "paper": "papers/SM.md",
-      "line": 432,
+      "line": 494,
       "kind": "Theorem",
       "label": "8",
-      "fingerprint": "b4e78dbf1aec8fb2",
+      "fingerprint": "1afd57b3d1a51247",
       "area": "sm",
       "assumptions": "the cubic group O acting on the four BZ corners",
       "checks": [
@@ -1903,7 +1903,7 @@
     {
       "id": "SM:T-8b",
       "paper": "papers/SM.md",
-      "line": 438,
+      "line": 500,
       "kind": "Theorem",
       "label": "8b",
       "fingerprint": "9666e97d071006fe",
@@ -1917,7 +1917,7 @@
     {
       "id": "SM:T-9",
       "paper": "papers/SM.md",
-      "line": 446,
+      "line": 510,
       "kind": "Theorem",
       "label": "9",
       "fingerprint": "5fc2a05ca9c46eb8",
@@ -1956,7 +1956,7 @@
     {
       "id": "SM:C-unnamed-39abc017",
       "paper": "papers/SM.md",
-      "line": 452,
+      "line": 516,
       "kind": "Corollary",
       "label": "",
       "fingerprint": "39abc0175a95fdda",
@@ -1970,10 +1970,10 @@
     {
       "id": "SM:T-10",
       "paper": "papers/SM.md",
-      "line": 454,
+      "line": 520,
       "kind": "Theorem",
       "label": "10",
-      "fingerprint": "e6bcc8eeed8fbb86",
+      "fingerprint": "eb567e8f9ccad00d",
       "area": "sm",
       "assumptions": "see the statement; hypercharge clause on the nonzero-Y_Q branch (exceptional branch Y_Q = 0)",
       "checks": [],
@@ -1984,7 +1984,7 @@
     {
       "id": "SM:T-11",
       "paper": "papers/SM.md",
-      "line": 462,
+      "line": 530,
       "kind": "Theorem",
       "label": "11",
       "fingerprint": "f47488bb1b7cb179",
@@ -1998,7 +1998,7 @@
     {
       "id": "SM:T-12",
       "paper": "papers/SM.md",
-      "line": 533,
+      "line": 601,
       "kind": "Theorem",
       "label": "12",
       "fingerprint": "94fb79de985592e2",
@@ -2019,7 +2019,7 @@
     {
       "id": "SM:T-13",
       "paper": "papers/SM.md",
-      "line": 541,
+      "line": 609,
       "kind": "Theorem",
       "label": "13",
       "fingerprint": "23e91a0f911eabb8",
@@ -2052,7 +2052,7 @@
     {
       "id": "SM:T-14",
       "paper": "papers/SM.md",
-      "line": 575,
+      "line": 641,
       "kind": "Theorem",
       "label": "14",
       "fingerprint": "959d3efbfb7341d9",
@@ -2066,7 +2066,7 @@
     {
       "id": "SM:P-14a",
       "paper": "papers/SM.md",
-      "line": 577,
+      "line": 645,
       "kind": "Proposition",
       "label": "14a",
       "fingerprint": "2288ba1f9977caa4",
@@ -2080,7 +2080,7 @@
     {
       "id": "SM:T-15",
       "paper": "papers/SM.md",
-      "line": 587,
+      "line": 655,
       "kind": "Theorem",
       "label": "15",
       "fingerprint": "2ae4229f337e2d0f",
@@ -2094,7 +2094,7 @@
     {
       "id": "SM:P-15a",
       "paper": "papers/SM.md",
-      "line": 591,
+      "line": 659,
       "kind": "Proposition",
       "label": "15a",
       "fingerprint": "bc386f3bb7a326b0",
@@ -2108,7 +2108,7 @@
     {
       "id": "SM:C-15b",
       "paper": "papers/SM.md",
-      "line": 597,
+      "line": 665,
       "kind": "Corollary",
       "label": "15b",
       "fingerprint": "755d83a4dab284a1",
@@ -2122,7 +2122,7 @@
     {
       "id": "SM:T-16",
       "paper": "papers/SM.md",
-      "line": 601,
+      "line": 669,
       "kind": "Theorem",
       "label": "16",
       "fingerprint": "49edbac40239ee5e",
@@ -2149,7 +2149,7 @@
     {
       "id": "SM:T-17",
       "paper": "papers/SM.md",
-      "line": 623,
+      "line": 691,
       "kind": "Theorem",
       "label": "17",
       "fingerprint": "d4ff945f3de05b59",
@@ -2180,7 +2180,7 @@
     {
       "id": "SM:T-18",
       "paper": "papers/SM.md",
-      "line": 631,
+      "line": 699,
       "kind": "Theorem",
       "label": "18",
       "fingerprint": "f16e5a756dd9aee2",
@@ -2194,7 +2194,7 @@
     {
       "id": "SM:T-19",
       "paper": "papers/SM.md",
-      "line": 639,
+      "line": 707,
       "kind": "Theorem",
       "label": "19",
       "fingerprint": "b499516c259fa512",
@@ -2221,7 +2221,7 @@
     {
       "id": "SM:P-20",
       "paper": "papers/SM.md",
-      "line": 645,
+      "line": 713,
       "kind": "Proposition",
       "label": "20",
       "fingerprint": "0ecbb951f7fb33b7",
@@ -2235,7 +2235,7 @@
     {
       "id": "SM:T-21",
       "paper": "papers/SM.md",
-      "line": 649,
+      "line": 717,
       "kind": "Theorem",
       "label": "21",
       "fingerprint": "f2236da0bec98ef3",
@@ -2249,10 +2249,10 @@
     {
       "id": "SM:T-22",
       "paper": "papers/SM.md",
-      "line": 1374,
+      "line": 1456,
       "kind": "Theorem",
       "label": "22",
-      "fingerprint": "66c883710a56ac79",
+      "fingerprint": "9dad101275291ad4",
       "area": "sm",
       "assumptions": "see the statement",
       "checks": [],
@@ -2263,7 +2263,7 @@
     {
       "id": "SM:C-unnamed-235f5cba",
       "paper": "papers/SM.md",
-      "line": 1386,
+      "line": 1468,
       "kind": "Corollary",
       "label": "",
       "fingerprint": "235f5cba7fc10e49",
@@ -2277,7 +2277,7 @@
     {
       "id": "STRUCTURE:D-9.1",
       "paper": "papers/Structure.md",
-      "line": 624,
+      "line": 607,
       "kind": "Definition",
       "label": "9.1",
       "fingerprint": "859bb4f3167b06c1",
@@ -2291,7 +2291,7 @@
     {
       "id": "STRUCTURE:D-9.2",
       "paper": "papers/Structure.md",
-      "line": 628,
+      "line": 612,
       "kind": "Definition",
       "label": "9.2",
       "fingerprint": "17514cb462546e40",
@@ -2305,7 +2305,7 @@
     {
       "id": "STRUCTURE:D-9.3",
       "paper": "papers/Structure.md",
-      "line": 635,
+      "line": 618,
       "kind": "Definition",
       "label": "9.3",
       "fingerprint": "45e3efa9b2e1987d",
@@ -2319,7 +2319,7 @@
     {
       "id": "STRUCTURE:D-9.4",
       "paper": "papers/Structure.md",
-      "line": 637,
+      "line": 621,
       "kind": "Definition",
       "label": "9.4",
       "fingerprint": "c1f7875add01be08",
@@ -2347,7 +2347,7 @@
     {
       "id": "STRUCTURE:C-9.6",
       "paper": "papers/Structure.md",
-      "line": 651,
+      "line": 635,
       "kind": "Corollary",
       "label": "9.6",
       "fingerprint": "ca91efd9ab5c080c",
@@ -2361,7 +2361,7 @@
     {
       "id": "STRUCTURE:P-9.7a",
       "paper": "papers/Structure.md",
-      "line": 659,
+      "line": 643,
       "kind": "Proposition",
       "label": "9.7a",
       "fingerprint": "b735edebf49d1666",
@@ -2412,7 +2412,7 @@
     {
       "id": "STRUCTURE:P-9.7b",
       "paper": "papers/Structure.md",
-      "line": 668,
+      "line": 652,
       "kind": "Proposition",
       "label": "9.7b",
       "fingerprint": "4af51e81aa0a8dd4",
@@ -2463,7 +2463,7 @@
     {
       "id": "STRUCTURE:C-9.8",
       "paper": "papers/Structure.md",
-      "line": 680,
+      "line": 664,
       "kind": "Corollary",
       "label": "9.8",
       "fingerprint": "b3b8ab680e2a1e42",
@@ -2490,7 +2490,7 @@
     {
       "id": "STRUCTURE:D-9.9",
       "paper": "papers/Structure.md",
-      "line": 712,
+      "line": 696,
       "kind": "Definition",
       "label": "9.9",
       "fingerprint": "2abe6d67e4247481",
@@ -2504,7 +2504,7 @@
     {
       "id": "STRUCTURE:P-9.10",
       "paper": "papers/Structure.md",
-      "line": 722,
+      "line": 707,
       "kind": "Proposition",
       "label": "9.10",
       "fingerprint": "dbd6efee2abea3bc",
@@ -2518,7 +2518,7 @@
     {
       "id": "STRUCTURE:C-9.11",
       "paper": "papers/Structure.md",
-      "line": 726,
+      "line": 711,
       "kind": "Corollary",
       "label": "9.11",
       "fingerprint": "b87569f89d74abf1",
@@ -2532,7 +2532,7 @@
     {
       "id": "SUBSTRATUM:L-23.0",
       "paper": "papers/Substratum.md",
-      "line": 189,
+      "line": 191,
       "kind": "Lemma",
       "label": "23.0",
       "fingerprint": "cf606fc3bea9ba6f",
@@ -2546,10 +2546,10 @@
     {
       "id": "SUBSTRATUM:T-23",
       "paper": "papers/Substratum.md",
-      "line": 193,
+      "line": 195,
       "kind": "Theorem",
       "label": "23",
-      "fingerprint": "c3a5a1e36d33cb51",
+      "fingerprint": "c3f8dcabe20fa695",
       "area": "reconstruction",
       "assumptions": "see the statement; the nearest-neighbor premise of Stage 2(b); gauge relation between realizations not asserted (generator completeness open)",
       "checks": [],
@@ -2560,7 +2560,7 @@
     {
       "id": "SUBSTRATUM:T-24",
       "paper": "papers/Substratum.md",
-      "line": 251,
+      "line": 245,
       "kind": "Theorem",
       "label": "24",
       "fingerprint": "8014bdd307e0a367",
@@ -2574,7 +2574,7 @@
     {
       "id": "SUBSTRATUM:C-effective-finiteness-gauge-class-transfer",
       "paper": "papers/Substratum.md",
-      "line": 263,
+      "line": 262,
       "kind": "Corollary",
       "label": "(effective finiteness and gauge-class transfer)",
       "fingerprint": "648be83aacf4d16b",
@@ -2588,7 +2588,7 @@
     {
       "id": "GR:T-bohr-frequency-completeness",
       "paper": "papers/GR.md",
-      "line": 172,
+      "line": 168,
       "kind": "Theorem",
       "label": "(Bohr-frequency completeness)",
       "fingerprint": "0f77516e175ca030",
@@ -2608,14 +2608,14 @@
           "evidence": "frequency recovery"
         }
       ],
-      "kernel": "K3",
-      "delta": "",
-      "note": "THIS THEOREM REPLACES A WITHDRAWN ONE. The statement that stood here -- matching transition probabilities force H' = D H D^dag -- was false on three counts, each now a permanent countercontrol: the energy origin H + E0 (kernel identity shift_modsq), the antiunitary reflection -conj(H), which conjugates U(t) entrywise (kernel identities reflect_conj/reflect_modsq), and, under the printed eigenvalue-only hypothesis, the C4 ring of [SM] Proposition 20, whose degenerate gaps let conj(H) through while its loop phase forbids diagonal conjugacy (probe F5) -- the corpus's own example, now cross-referenced in GR 3.3. What replaces it is exactly what the dimensional argument consumes: the probabilities determine the full Bohr-frequency set, and no dimensionless data of this kind can determine hbar. KERNEL-PROVED IN FULL, including the analytic step: the return-probability expansion (retProb_eq_sum_gaps), strict positivity of every gap coefficient with degenerate gaps allowed -- merged positives cannot cancel (ampR_pos) -- the |U_ij|^2 expansion over the same frequencies (normSq_expansion), and gap-set determination from equality of the probability families at every real time (gaps_determined), through Dedekind's linear independence of characters (Mathlib's linearIndependent_monoidHom on Multiplicative R -> C), with the injectivity of omega |-> e^{i omega t} pinned by evaluation at t = pi/(omega1 - omega2). No sampling, no truncation, no approximation. The two-branch reconstruction statement is printed separately as a conditional statement; its open hypothesis is the complete global sign-aware classification H-BG, and the homometric Golomb rulers {0,1,4,10,12,17} / {0,1,8,11,13,17} show the raw difference set cannot close it."
+      "kernel": "K2",
+      "delta": "the frequency theorem is stated for a positive double sum of exponentials; the expansion of every |U_ij|^2 is a separate kernel theorem (normSq_expansion), and joining the two at i = j with p_a = |V_ia|^2 is external; OIBridge/FrequencyMatching.lean derives equal amplitudes at every frequency from equal |U_ij|^2 (coefficients_by_frequency_determined), without concluding equal gap sets",
+      "note": "THIS THEOREM REPLACES A WITHDRAWN ONE. The statement that stood here -- matching transition probabilities force H' = D H D^dag -- was false on three counts, each now a permanent countercontrol: the energy origin H + E0 (kernel identity shift_modsq), the antiunitary reflection -conj(H), which conjugates U(t) entrywise (kernel identities reflect_conj/reflect_modsq), and, under the printed eigenvalue-only hypothesis, the C4 ring of [SM] Proposition 20, whose degenerate gaps let conj(H) through while its loop phase forbids diagonal conjugacy (probe F5) -- the corpus's own example, now cross-referenced in GR 3.3. What replaces it is exactly what the dimensional argument consumes: the probabilities determine the full Bohr-frequency set, and no dimensionless data of this kind can determine hbar. KERNEL-PROVED except for the joining step named in the delta, including the analytic step: the return-probability expansion (retProb_eq_sum_gaps), strict positivity of every gap coefficient with degenerate gaps allowed -- merged positives cannot cancel (ampR_pos) -- the |U_ij|^2 expansion over the same frequencies (normSq_expansion), and gap-set determination from equality of the probability families at every real time (gaps_determined), through Dedekind's linear independence of characters (Mathlib's linearIndependent_monoidHom on Multiplicative R -> C), with the injectivity of omega |-> e^{i omega t} pinned by evaluation at t = pi/(omega1 - omega2). No sampling, no truncation, no approximation. The two-branch reconstruction statement is printed separately as a conditional statement; its open hypothesis is the complete global sign-aware classification H-BG, and the homometric Golomb rulers {0,1,4,10,12,17} / {0,1,8,11,13,17} show the raw difference set cannot close it."
     },
     {
       "id": "GR:T-d-gauge-completeness-two-branch",
       "paper": "papers/GR.md",
-      "line": 178,
+      "line": 174,
       "kind": "Theorem",
       "label": "(D-gauge completeness, two-branch form)",
       "fingerprint": "67978921c7dfda22",
@@ -2681,7 +2681,7 @@
     {
       "id": "GR:C-operational-antiunitary-invariance",
       "paper": "papers/GR.md",
-      "line": 184,
+      "line": 180,
       "kind": "Corollary",
       "label": "(operational antiunitary invariance)",
       "fingerprint": "9c0bfd3fdfdff863",
@@ -2714,7 +2714,7 @@
     {
       "id": "GR:C-thermodynamic-orientation",
       "paper": "papers/GR.md",
-      "line": 188,
+      "line": 184,
       "kind": "Corollary",
       "label": "(thermodynamic orientation)",
       "fingerprint": "5dbea06c7b4712a7",
@@ -2753,7 +2753,7 @@
     {
       "id": "GR:T-coherent-completion-classification",
       "paper": "papers/GR.md",
-      "line": 198,
+      "line": 194,
       "kind": "Theorem",
       "label": "(coherent-completion classification)",
       "fingerprint": "d17a4353d86a8d99",
@@ -2801,7 +2801,7 @@
     {
       "id": "GR:T-operational-orientation-no-go",
       "paper": "papers/GR.md",
-      "line": 204,
+      "line": 200,
       "kind": "Theorem",
       "label": "(operational orientation no-go)",
       "fingerprint": "1bf40892d303a6c7",
@@ -2876,7 +2876,7 @@
     {
       "id": "GR:T-operational-completion-characterization",
       "paper": "papers/GR.md",
-      "line": 218,
+      "line": 215,
       "kind": "Theorem",
       "label": "(operational-completion characterization)",
       "fingerprint": "c3a2c4753a552fc8",
@@ -2960,7 +2960,7 @@
     {
       "id": "SUBSTRATUM:P-24.2",
       "paper": "papers/Substratum.md",
-      "line": 275,
+      "line": 274,
       "kind": "Proposition",
       "label": "24.2",
       "fingerprint": "fdb3b83d326656af",
@@ -2991,7 +2991,7 @@
     {
       "id": "SUBSTRATUM:P-24.3",
       "paper": "papers/Substratum.md",
-      "line": 301,
+      "line": 300,
       "kind": "Proposition",
       "label": "24.3",
       "fingerprint": "8737d2fb12a8b31b",
@@ -3005,7 +3005,7 @@
     {
       "id": "SUBSTRATUM:P-24.4",
       "paper": "papers/Substratum.md",
-      "line": 326,
+      "line": 325,
       "kind": "Proposition",
       "label": "24.4",
       "fingerprint": "d6f59841d88a2d55",
@@ -3019,7 +3019,7 @@
     {
       "id": "SUBSTRATUM:P-24.5",
       "paper": "papers/Substratum.md",
-      "line": 343,
+      "line": 342,
       "kind": "Proposition",
       "label": "24.5",
       "fingerprint": "0bab27ebe3d6d475",
@@ -3047,7 +3047,7 @@
     {
       "id": "SM:T-readiness-budget",
       "paper": "papers/SM.md",
-      "line": 312,
+      "line": 332,
       "kind": "Theorem",
       "label": "(readiness budget)",
       "fingerprint": "9df2e18b3112e6a9",
@@ -3057,6 +3057,62 @@
       "kernel": "GAP",
       "delta": "not formalized in the CI-gated bridge library; proved in Lean in the research record verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206/ (cone_budget, cone_budget_leap, cone_ready_cost, cone_budget_tight), compiled by that record's recipe and not built by CI",
       "note": ""
+    },
+    {
+      "id": "GR:P-entropy-bound-configuration-bijections",
+      "paper": "papers/GR.md",
+      "line": 834,
+      "kind": "Proposition",
+      "label": "(entropy bound for configuration bijections)",
+      "fingerprint": "16786cd0029bf2a1",
+      "area": "gr",
+      "assumptions": "a bijection of configurations; a bipartition aligned with the configuration coordinates; a pure initial state",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "not formalized",
+      "note": ""
+    },
+    {
+      "id": "SM:T-common-limiting-speed-under-h",
+      "paper": "papers/SM.md",
+      "line": 142,
+      "kind": "Theorem",
+      "label": "(common limiting speed, under H-weight)",
+      "fingerprint": "850875ac660a2281",
+      "area": "sm",
+      "assumptions": "the named hypothesis H-weight (a)-(d), not adopted, whose part (d) contains the required renormalization and effective-expansion properties as conditions; published results do not include scalars",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "only the symmetry step has Lean statements, in standalone files outside the OIBridge library (verification/audits/foundations/bounds-20261225/lean/L3A_HypercubicTensors.lean, L3B_SpinorSpeed.lean); the enumeration of operators, every perturbative order and the remainders have none",
+      "note": "The perturbative conclusion is conditional on (d)."
+    },
+    {
+      "id": "SM:P-incompatibility-free-fields",
+      "paper": "papers/SM.md",
+      "line": 148,
+      "kind": "Proposition",
+      "label": "(incompatibility for free fields)",
+      "fingerprint": "18e33d688c9725f4",
+      "area": "sm",
+      "assumptions": "see the statement",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "not formalized",
+      "note": ""
+    },
+    {
+      "id": "SM:T-no-return-into-convex-region",
+      "paper": "papers/SM.md",
+      "line": 322,
+      "kind": "Theorem",
+      "label": "(no return into a convex region)",
+      "fingerprint": "9a7db0293b412051",
+      "area": "sm",
+      "assumptions": "the linear update with alpha a unit on Z^d; independent uniform initial slices; a finite lattice-convex region read on two successive slices",
+      "checks": [],
+      "kernel": "GAP",
+      "delta": "proved in Lean, but in a standalone core-only file outside the OIBridge library (verification/audits/foundations/bounds-20261225/lean/NoReturn.lean: no_return_Zq), which this ledger's levels do not count; the convex hull is expressed there by averages of finite lists of points",
+      "note": "No kernel level is assigned: the file is not built by the release gate. Interventions acting outside V or depending on data other than its record are not covered."
     }
   ],
   "unattached": [
@@ -3232,7 +3288,7 @@
       "names": [
         "pushforward_identity"
       ],
-      "certifies": "pushforward_identity: for a joint law of history, present and hidden state, the next-step law is the pushforward of the hidden posterior through the readout. Main §1.5 and Main §3.4, Remark (what this strengthens) combine it with S_imp_D (OIBridge/Equivalence.lean), which supplies a faithful realization of every finite-horizon law, into a written result: M_t > 0 holds exactly when every faithful realization carries readout-relevant hidden predictive memory at t. Reading a realization's time-t law as that joint law, and the vanishing criterion for conditional mutual information, are proved on paper.",
+      "certifies": "pushforward_identity: for a joint law of history, present and hidden state, the next-step law is the pushforward of the hidden posterior through the readout. Main §1.5 and Main §3.4, Remark (what this strengthens) combine it with S_imp_D (OIBridge/Equivalence.lean), which supplies a faithful realization of every finite-horizon law, into a written result: M_t > 0 holds exactly when every faithful realization carries readout-relevant hidden predictive memory at t. The restatement of the clause for a realization's time-t law, which TrajectoryMemory.lean constructs (next_joint_law), and the vanishing criterion for conditional mutual information, are proved on paper.",
       "note": "Stated in Main as prose (§1.5) and as a remark after the unavoidable-hidden-predictive-memory theorem (§3.4), not as a bold-headed statement, so the census assigns it no row, and no ledger entry names it. Recorded here so that the result keeps an accountable ledger entry beside its written proof in Main; the Introduction explains it in plain words and cites Main for it."
     },
     {

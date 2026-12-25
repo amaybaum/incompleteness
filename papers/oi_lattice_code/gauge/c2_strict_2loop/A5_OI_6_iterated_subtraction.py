@@ -1,3 +1,6 @@
+# STATUS: historical calculation, kept unchanged; review pending. It takes A*B = 48 as the expected
+# value (C_2_TARGET = -128 = -48^2/2/9). SM.md section 6.2.1 gives no infinite-volume value for A*B, so
+# the output of this program is not evidence for a claim of the papers.
 """
 A5_OI_6_iterated_subtraction.py — Iterated-1-loop subtraction prescription.
 
