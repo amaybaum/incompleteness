@@ -36,6 +36,7 @@ mistaken for a verdict on the other.
 | The mapping the migration was planned from | [`MIGRATION-MANIFEST.md`](MIGRATION-MANIFEST.md) |
 | Where a **new** artifact goes | the programme/audit hierarchy — see [Where new artifacts go](#where-new-artifacts-go) below |
 | A specific round's freeze and its outcome | the round's own directory once migrated; until then, the root artifact named in the manifest |
+| The conditional proofs of December 2026 on measurement, access and composition | [Supplementary conditional proofs](#supplementary-conditional-proofs-december-2026) |
 | How to run the checks | [Running the checks](#running-the-checks), at the end of this file |
 
 **The research backlog and this file answer different questions, and the split is deliberate.**
@@ -255,6 +256,64 @@ modules, in the order the development grew:
 
 `verification/audits/operational/milestone-finite-quantum-instruments.md` records an earlier checkpoint of this
 programme as a status artifact.
+
+## Supplementary conditional proofs (December 2026)
+
+Seventeen records under `programmes/oi-qm/reconstruction/` hold 92 standalone Lean files with 2,068 theorem declarations, supporting lemmas included. They study single steps of an operational reconstruction: preparation, access to records, measurement and disturbance, steering, composition, and what a later record can reveal.
+
+They are a separate research layer:
+
+- **Conditional.** The operational inputs are hypotheses of the theorems or part of the definitions in each file. In many files they already contain part of the quantum formalism: a unit disk or ball of conditional means, complex amplitudes with squared weights, or finite Kraus rows. No record derives these inputs from the OI core or from a microscopic law, and none selects quantum mechanics.
+- **Not manuscript coverage.** They change no row of `coverage/LEDGER.json` and no count, premise or status.
+- **Mathematics, not interpretation.** Lean checks the formal statements. The physical reading in a record is prose. Many statements concern finite tables; extensions to general measures or continuous families are separate where a record says so.
+- **Checked by replay.** Each file imports only `Std`. Continuous integration does not build these files. A replay of all 92 with the pinned toolchain succeeded, and every printed axiom report stays within `propext`, `Classical.choice` and `Quot.sound`.
+
+Each record lists its files one by one with their scope and limits. Most declarations are supporting lemmas, and some elementary ones recur: more than 30 files prove again that a square is nonnegative. The number measures the size of the work, not its physical significance.
+
+| Record | Files | Declarations | Inputs left open, for example |
+| --- | --- | ---: | --- |
+| [Contact relations for spectra, spreading of a free packet, entropy capacity, visibility for three directions, momentum exchange](programmes/oi-qm/reconstruction/action-1973-20261221/PRESERVATION.md) | L1–L5 | 64 | availability and cost of the contacts, the noise law, the geometry |
+| [Sum laws for a shared action scale, doubling tests, completion of covariances, repeated evidence](programmes/oi-qm/reconstruction/composition-1973-20261221/PRESERVATION.md) | L6–L10 | 92 | the contact equations, joint delivery, independent replenishment |
+| [Energy budget and coefficient tests along a chain of doubled frequencies, transfer and moment bounds for one common stock, records formed before a later choice](programmes/oi-qm/reconstruction/sequential-1973-20261221/PRESERVATION.md) | L11–L15 | 115 | the energy budget and the contact equations, calibration, one common causal law |
+| [Bounds on preparation information, leakage and replenishment, joint records of two possible questions](programmes/oi-qm/reconstruction/access-1973-20261221/PRESERVATION.md) | L16–L20 | 137 | the cover and instrument premises, a common calibrated service |
+| [Joint readers, stored pairs, discrimination and visibility, eraser tables, exclusive outcomes](programmes/oi-qm/reconstruction/readout-1973-20261221/PRESERVATION.md) | L21–L25 | 121 | common calibration, the response law, the restricted tests, the coherent amplitudes (L24) |
+| [Detector calibration, attenuation, first effects, returned branches, counts under one common law](programmes/oi-qm/reconstruction/update-1973-20261221/PRESERVATION.md) | L26–L30 | 124 | the complex linear model with finite Kraus rows (L28, L29), the matched-mixture tests, one common assignment of responses |
+| [Quadratic response, two-mode geometry, the cost of changing a joint law](programmes/oi-qm/reconstruction/closure-1973-20261221/PRESERVATION.md) | L31–L35 | 141 | conservation in a balanced mixer for every pair of inputs, common phase symmetry, the unit ball, accessibility of every later record |
+| [Path knowledge and return: support inequalities, comparison costs, inspection bounds](programmes/oi-qm/reconstruction/boundary-1973-20261221/PRESERVATION.md) | L36–L40 | 151 | positivity, isolation, conditional independence where used |
+| [Retained information, steering and conditional Bell comparisons](programmes/oi-qm/reconstruction/steering-1973-20261222/PRESERVATION.md) | L41–L45 | 162 | a unit disk for the conditional means (L44, L45), affinity and transfer conditions, the source of the pairs |
+| [Reciprocal preparations and readers, return calibration](programmes/oi-qm/reconstruction/reciprocal-1973-20261222/PRESERVATION.md) | L46–L50 | 182 | equality with the polar in a common pairing and the upper bound on that pairing, the restricted menu |
+| [Two readings on one returned system, planar recognition](programmes/oi-qm/reconstruction/two-read-1973-20261222/PRESERVATION.md) | L51–L55 | 183 | the returned system, a transverse witness, the coverage condition, reciprocity of the reader |
+| [Least disturbance by a measurement, compatible records, a marked path and its return](programmes/oi-qm/reconstruction/disturbance-1973-20261222/PRESERVATION.md) | L56–L60 | 147 | calibration, bounded conditional variation, the amplitude rule |
+| [When two directional optima certify a sharp return](programmes/oi-qm/reconstruction/optimality-1973-20261222/PRESERVATION.md) | L61–L65 | 119 | rates calibrated on a given disk, the finite input sets |
+| [How much one delivery can reveal, guessing and trial work](programmes/oi-qm/reconstruction/capacity-1973-20261222/PRESERVATION.md) | L66–L70 | 66 | compatible flags, the work law, a guessing limit |
+| [Which questions one record can answer when the choice comes later](programmes/oi-qm/reconstruction/late-choice-1973-20261222/PRESERVATION.md) | L71–L77 | 87 | a record fixed before the choice, projection moments |
+| [Which distinctions survive a measurement, simulation from split records](programmes/oi-qm/reconstruction/embedded-choice-1973-20261223/PRESERVATION.md) | L78–L85 | 98 | the information restriction, measurable recoding, affine responses on a disk (L79) |
+| [What a later record can reveal, propagation of records, reference tests](programmes/oi-qm/reconstruction/historical-access-1973-20261223/PRESERVATION.md) | L86–L92 | 79 | the clock law, joint availability of the inputs, propagation by one edge per tick (L89) |
+
+The results that bear most directly on quantum reconstruction, with their hypotheses:
+
+- **Shape of the state space in a plane** ([L53](programmes/oi-qm/reconstruction/two-read-1973-20261222/lean/L53.lean), `oneReference`). The settings are a reference direction (1, 0) and all points (s, F(s)) with −1 < s < 1, for a positive function F. Every setting has a linear reader that gives it the value 1, and readings of allowed states stay between −1 and 1. The reader of the reference is the reference direction itself, the reference and every other setting read each other reciprocally, and the segment between each setting and its opposite is allowed. Then the allowed states form exactly an ellipse. Smoothness is not assumed. `axisExample` shows that a restricted set of settings does not suffice. The result is planar and gives no complex structure and no composite systems; the reciprocity is an assumption.
+- **The quantum Bell bound from a disk** ([L44](programmes/oi-qm/reconstruction/steering-1973-20261222/lean/L44.lean), `tsirelson`, `canonical`, `outside`). For each setting and outcome of the first wing, let the pair of conditional means of the second wing lie in a unit disk. Then the CHSH value is at most 2√2. If the average means of the second wing also do not depend on the first wing's setting, the value 2√2 fixes the table uniquely. Without the disk, the value 4 occurs with the same independence. The disk carries the quantum restriction and is an assumption.
+- **Setting dependence under a disk condition** ([L45](programmes/oi-qm/reconstruction/steering-1973-20261222/lean/L45.lean), `characterization`, `chsh`, `operationalCost`). In a finite mixture of product responses, let each wing's mean in every term depend on both settings, and in every term and for each fixed remote setting let the pair of means at the wing's own two settings lie in a unit disk. Then the CHSH value is still at most 2. The class excludes deterministic responses at both settings (`constantControl`), so it does not cover the general completions of Main §3.3.
+- **Information against return** ([L34](programmes/oi-qm/reconstruction/closure-1973-20261221/lean/L34.lean), `both`, `guessLimit`, `average`). On a three-dimensional unit ball of states, take a two-outcome reading whose branches are affine and positive and whose outcome probabilities sum to 1. If its first outcome has probabilities A and B at two opposite poles, the return fidelity, averaged over inputs with isotropic first and second moments, is at most (2 + √(1 − (A − B)²))/3. The more the reading distinguishes the poles, the worse the mean return can be at best. The ball is an assumption.
+- **A quadratic response** ([L31](programmes/oi-qm/reconstruction/closure-1973-20261221/lean/L31.lean), `characterized`, `saturated`). A response that is conserved by a linear balanced mixer for all pairs of inputs, does not depend on a common phase and is least at zero input is a constant plus a nonnegative quadratic form. A bounded response on the same unbounded domain is constant. The result therefore concerns intensities and is not a derivation of the Born rule.
+
+These results are not claimed to be new; a comparison with the literature is outstanding.
+
+To replay all files, put the `bin` directory of the Lean version named in [`lean-mathlib/lean-toolchain`](lean-mathlib/lean-toolchain) first on `PATH` and run, from the repository root or from the unpacked release archive:
+
+```sh
+unset LEAN_PATH; bad=0
+for f in verification/programmes/oi-qm/reconstruction/*-1973-2026122[1-3]/lean/L*.lean
+do out=$(lean -j1 "$f" 2>&1) || { echo "failed: $f"; bad=1; }
+  if printf '%s\n' "$out" | grep -q "sorry"; then echo "incomplete proof: $f"; bad=1; fi
+  if printf '%s\n' "$out" | tr -d '\n' | grep -o 'depends on axioms: \[[^]]*\]' |
+    sed 's/.*\[//; s/\]//' | tr ',' '\n' | tr -d ' ' |
+    grep -qvxE 'propext|Classical\.choice|Quot\.sound'; then echo "other axiom: $f"; bad=1; fi
+done; echo "problems: $bad"
+```
+
+The run takes about ten minutes on one core. Running a single file prints the axioms of each of its theorems.
 
 ## The external boundary
 

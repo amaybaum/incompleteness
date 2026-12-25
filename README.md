@@ -117,6 +117,8 @@ The verification suite is the authoritative place for machine-checked status. It
 - [`verification/lean-mathlib/`](verification/lean-mathlib/) — the Mathlib-based `OIBridge` theorem programme;
 - [`verification/coverage/`](verification/coverage/) — the manuscript-to-certificate coverage ledger.
 
+Two bodies of formal work are kept apart. **Manuscript verification** covers statements in the papers: the certificates are in the layers above or in a research record that the paper or the ledger cites. **Supplementary formal research** is the set of 17 records of December 2026 with standalone Lean proofs on preparation, measurement, disturbance, access and composition. No paper cites them, their theorems hold under operational hypotheses that OI does not derive, and they change no manuscript status; see [the index](verification/README.md#supplementary-conditional-proofs-december-2026).
+
 CI checks the proof layers, probes, coverage and governed receipts. Exact theorem counts and current obligations change as the programme advances, so this README intentionally does **not** hard-code those counts.
 
 The verification architecture and flagship formal results are described in `verification/README.md`, and planning and priorities are kept in GitHub Issues, under the rules of `AGENTS.md` §A.45; both are linked under *Start here*. `verification/ROADMAP.md` is the obligation queue as it stood at `9613b21c`, kept as a historical record. To run the zero-import checks, see [`verification/lean/VERIFYING.md`](verification/lean/VERIFYING.md); the narrower zero-import formalization roadmap is [`verification/lean/ROADMAP.md`](verification/lean/ROADMAP.md).
@@ -162,7 +164,7 @@ The reader's guide is `book/README.md` (linked under *Start here*); the compiled
 
 ## Citation and archive
 
-The repository is archived on Zenodo under concept DOI **10.5281/zenodo.19060318**, which resolves to the latest version. For a claim tied to a particular release, cite that release's version DOI. The release archive omits the research records and audits under `verification/programmes/` and `verification/audits/`; some manuscripts cite them by path, and they are kept in this repository.
+The repository is archived on Zenodo under concept DOI **10.5281/zenodo.19060318**, which resolves to the latest version. For a claim tied to a particular release, cite that release's version DOI. The release archive includes the [supplementary conditional proofs](verification/README.md#supplementary-conditional-proofs-december-2026). It omits the other research records under `verification/programmes/` and the audits under `verification/audits/`; some manuscripts cite these omitted records by path, and they are kept in this repository.
 
 > Maybaum, A. (2026). *The Observational Incompleteness Framework*. Zenodo. https://doi.org/10.5281/zenodo.19060318
 
