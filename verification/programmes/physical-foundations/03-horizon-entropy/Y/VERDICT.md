@@ -1,0 +1,6 @@
+# Verdict by the sealed criteria
+**2. Merging: close.** The first stop applies: none of the three motives, in its stated formal version, yields the constraint. The second stop doesn't: "evenly spread violations survive in every law" is false in one dimension. One law, one alphabet, acting energy and lasting motion heals every neutral start on even rings. But its rule names the violation, so it is a counterexample, not a success. More dimensions with all allowed states surviving: open.
+Weights: uniform counting on survivors is an extra assumption [X]. In law 6 itself, visible states of equal energy get different weights, and averaged rates between them don't balance. This touches GR's steps only for merging laws; the selected update is one-to-one.
+**3. Light: no success; useful clarification.** Net charge is excluded for single-valued curl fields and for bodies in calm surroundings. Whole-number charge needs an added cut; under the selected rule it is a convention. No listed principle prior to it forces "only curls". Ordinary contacts can break it.
+**Level:** models, stated classes, listed motives. Not OI.
+**Confidence:** steps in Lean, small cases exhaustive; assembly by hand. One AI family.

@@ -1,0 +1,10 @@
+'LA7.law1_forever' depends on axioms: [propext, Quot.sound]
+'LA7.fronts' depends on axioms: [propext, Quot.sound]
+'LA7.fronts_start' depends on axioms: [propext, Quot.sound]
+'LA7.not_entered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LA7.infinite_class' does not depend on any axioms
+'LA7.many_to_one' depends on axioms: [propext]
+'LA7.fluctuation' depends on axioms: [propext, Quot.sound]
+'LA7.no_hot_medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LA7.no_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0, 2.24 CPU s; LEAN lean used 137.16 of 150]

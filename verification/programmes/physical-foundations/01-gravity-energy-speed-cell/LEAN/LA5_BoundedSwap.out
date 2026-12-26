@@ -1,0 +1,10 @@
+'LA5.swap_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LA5.swap_bound' does not depend on any axioms
+'LA5.swap_invol' depends on axioms: [propext, Quot.sound]
+'LA5.react_kept' does not depend on any axioms
+'LA5.react_invol' depends on axioms: [propext, Quot.sound]
+'LA5.run_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LA5.works' depends on axioms: [propext]
+'LA5.blocked' depends on axioms: [propext]
+'LA5.no_correction' depends on axioms: [propext, Quot.sound]
+[exit 0, 1.48 CPU s; LEAN lean used 124.48 of 150]
