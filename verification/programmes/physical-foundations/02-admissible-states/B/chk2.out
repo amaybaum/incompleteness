@@ -1,0 +1,3 @@
+leak True |X| 12996 eventual image 36 after 2 ticks; constrained states 36 equal True
+leak False |X| 12996 eventual image 12996 after 0 ticks; constrained states 36 equal False
+[exit 0, 0.22 CPU s; B py used 1.84 of 25]
