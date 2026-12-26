@@ -1,0 +1,6 @@
+Reduced transcript. The full output (121 lines, sha256 1495740cb8598537fe5d0b11afa9433d16ce126e21a3668470608270a2f5b892) lists the archive's pending research-build
+runs by id, and R13 fails on any tracked file naming a pending run, so only its verdict and FAIL lines are kept.
+Lines kept, in order:
+
+
+(none: the run was stopped at its 600 s timeout during the self-test phase and printed no verdict)
