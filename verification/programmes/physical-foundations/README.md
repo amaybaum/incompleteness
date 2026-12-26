@@ -52,6 +52,16 @@ python3 verification/programmes/physical-foundations/replay.py --lean <Lean 4.33
 
 Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. The programs need numpy, sympy and mpmath. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
 
+## Plans and later reviews
+
+| Folder | Content |
+|---|---|
+| [`plans`](plans/) | The proposals for records 02, 03 and 04, as put to the owner before the start. They hold expectations, not results. Record 03 refutes one of them: the supposed general limit on the entropy gained per step of energy |
+| [`review/records`](review/records/REVIEW.md) | An independent review of this folder at `9aec1bdbb66de585bcd427f184ddf5a0ce156d2c`, where "W" is the reviewer's copy. Its twelve required corrections to the index and the J1 note are made |
+| [`review/gr-repair`](review/gr-repair/REVIEW.md) | An independent review of the proposed repairs in *GR* (#2058), with the reviewer's own derivation and program. Its five required corrections are made there. The program needs sympy and isn't part of `replay.py` |
+
+Both reviewers belong to the same AI family as the authors.
+
 ## Exposure and masking
 
 - The papers were read in copies whose passages with closed empirical content were masked. Apart from the masks the copies equal `papers/` at `14a17ffcd0384f27a8a16a89123baf3049d00510`, for *Main*, *SM*, *GR*, *Substratum* and *Structure*.
@@ -65,6 +75,7 @@ Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. T
 | Masked copies of the papers, and lists of their hashes | the papers are in the repository |
 | Working instructions (BRIEF.md), the run script and run logs, time marks, the owner's messages, drafts before the final reading and the script behind one reading | process records; the reports state the limits, resources and corrections. Some are still named in the SEAL files and readings |
 | One compiled Python cache file | made from B/loops.py in record 03 |
+| The plan of the whole programme, which also covers record 01 | it contains material that the owner keeps outside the repository, and the division of work with other investigations. Its scope is recorded on #2054 |
 | PDF versions of the reports | the same text as `REPORT.md` |
 
 The complete packages are kept outside the repository, unchanged. The addendum in record 01 and the two J1 files in record 04 aren't part of the packages. One file differs from its original: `01-gravity-energy-speed-cell/LEAN/cmp.py` had an absolute path on its second line, which is now `A3/`.
