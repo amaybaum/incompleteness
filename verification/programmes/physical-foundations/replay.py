@@ -5,6 +5,8 @@
 Expected last line: "30 Lean files, 63 programs, 17 stored outputs: ALL PASS".
 Lean: exit code 0, no error, no declared axiom, no sorry, axioms only propext, Quot.sound, Classical.choice.
 Programs: exit code 0. Stored outputs: same lines (order ignored for A3/graph.out).
+The hash seed is fixed: A3/graph.py prints the first five of several minimal input sets, and sets of equal
+size otherwise come out in random order. Its loops and counts don't depend on the seed.
 Needs numpy, sympy and mpmath. No file of the records is changed.
 """
 import argparse, os, re, shutil, subprocess, sys, tempfile
@@ -28,7 +30,7 @@ def one(job):
         if f.endswith('.lean'): cmd, cwd = [LEAN, '-j1', os.path.basename(f)], os.path.join(root, os.path.dirname(f))
         elif f in OWN: cmd, cwd = [sys.executable, '-c', CODE, os.path.basename(f)], os.path.join(root, os.path.dirname(f))
         else: cmd, cwd = [sys.executable, '-c', CODE, f] + ARG.get(f, []), root
-        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=dict(os.environ, OMP_NUM_THREADS='1'))
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=dict(os.environ, OMP_NUM_THREADS='1', PYTHONHASHSEED='1'))
         out, why = r.stdout + r.stderr, []
         if r.returncode: why.append('exit %d' % r.returncode)
         if f.endswith('.lean'):

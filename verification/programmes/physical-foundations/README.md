@@ -50,7 +50,7 @@ Each record holds a report and the folders of the agents who worked on it:
 python3 verification/programmes/physical-foundations/replay.py --lean <Lean 4.33.0 binary>
 ```
 
-Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. The programs need numpy, sympy and mpmath. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
+Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. The programs need numpy, sympy and mpmath. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. The script fixes Python's hash seed, because one printed list in record 01 (`A3/graph.py`) otherwise varies in order between runs; no conclusion depends on it. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
 
 ## Plans and later reviews
 
