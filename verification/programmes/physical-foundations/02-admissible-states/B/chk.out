@@ -1,0 +1,20 @@
+mutual 0 max|R|=6.084e-01 max|R-R0|=0.000e+00 max|x|=0.57
+mutual 100 max|R|=6.084e-01 max|R-R0|=5.884e-15 max|x|=0.39
+mutual 400 max|R|=6.084e-01 max|R-R0|=2.953e-14 max|x|=0.45
+cleaned 0 max|R|=6.084e-01 max|R-R0|=0.000e+00 max|x|=0.57
+cleaned 100 max|R|=7.526e-06 max|R-R0|=6.084e-01 max|x|=0.44
+cleaned 400 max|R|=3.999e-16 max|R-R0|=6.084e-01 max|x|=0.37
+one-way (links ignore matter) 0 max|R|=6.084e-01 max|R-R0|=0.000e+00 max|x|=0.57
+one-way (links ignore matter) 100 max|R|=6.102e-01 max|R-R0|=1.302e-01 max|x|=0.48
+one-way (links ignore matter) 400 max|R|=6.192e-01 max|R-R0|=7.540e-02 max|x|=0.38
+slow factor^400 =3.274e-15
+constrained start max|R|=4.3e-16
+mutual vs cleaned after 400 ticks: max diff 3.9e-13; mean E^2 now 0.0077, at start 0.0062
+energy register mu 0 t 0 max|R|=1.87e+01 max|R-R0|=0.00e+00 min e=-0.05 spread of e 2.87
+energy register mu 0 t 400 max|R|=1.87e+01 max|R-R0|=1.27e-13 min e=-0.45 spread of e 2.25
+energy register mu 0.08 t 0 max|R|=1.87e+01 max|R-R0|=0.00e+00 min e=-0.05 spread of e 2.87
+energy register mu 0.08 t 400 max|R|=2.84e-14 max|R-R0|=1.87e+01 min e=-0.45 spread of e 2.25
+fibres 27 {243} all sums zero True
+ring rule: starts 1208 not restored 0 worst ticks/L 0.5
+mean E^2 per link / background variance, sides 16,32,64: [0.0795 0.0819 0.0831]
+[exit 0, 1.62 CPU s; B py used 1.62 of 25]

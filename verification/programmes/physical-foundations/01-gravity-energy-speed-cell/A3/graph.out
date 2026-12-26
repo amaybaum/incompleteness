@@ -1,0 +1,107 @@
+CONTROL textbook chain loops: 0  artificial loop G->hbar found: [('G', 'hbar')]
+nodes 56 rules 37 edges 99
+
+== papers : simple loops 0  nodes on loops: []
+
+== papers + Substratum 369 read with T_cl : simple loops 1  nodes on loops: ['EFE', 'FL_DS', 'FL_LOC', 'T_CL']
+  smallest breaking node sets: [('EFE',), ('FL_DS',), ('FL_LOC',), ('T_CL',)]
+    EFE -> FL_DS -> T_CL -> FL_LOC -> EFE
+
+== papers + sizes : simple loops 5  nodes on loops: ['BETA_E', 'CS', 'EFE', 'EPSRATIO', 'FL_DS', 'GAP', 'HHAWK', 'HSLOPE', 'HSPEC', 'LB', 'RUN', 'T_U']
+  smallest breaking node sets: [('EPSRATIO',), ('GAP',)]
+    EPSRATIO -> HHAWK -> HSPEC -> HSLOPE -> GAP -> EPSRATIO
+    BETA_E -> GAP -> EPSRATIO -> HHAWK -> T_U -> EFE -> FL_DS -> BETA_E
+    BETA_E -> GAP -> EPSRATIO -> RUN -> CS -> EFE -> FL_DS -> BETA_E
+    CS -> LB -> HSPEC -> HSLOPE -> GAP -> EPSRATIO -> RUN -> CS
+    BETA_E -> GAP -> EPSRATIO -> RUN -> CS -> LB -> T_U -> EFE -> FL_DS -> BETA_E
+
+== papers + combined : simple loops 28  nodes on loops: ['BETA_E', 'CS', 'CUT', 'D3', 'DS', 'EFE', 'FL_DS', 'FL_LOC', 'G', 'GAP', 'HBAR', 'HSLOPE', 'HSPEC', 'LB', 'METRIC', 'PROPG', 'QFT', 'SPIN2', 'T_CL', 'T_U']
+  smallest breaking node sets: [('EFE', 'G'), ('EFE', 'HBAR')]
+    CS -> EFE -> CS
+    EFE -> FL_LOC -> EFE
+    EFE -> METRIC -> EFE
+    G -> HBAR -> G
+    CS -> EFE -> SPIN2 -> CS
+    BETA_E -> GAP -> HBAR -> G -> BETA_E
+    CS -> LB -> T_U -> EFE -> CS
+    D3 -> METRIC -> EFE -> PROPG -> D3
+    EFE -> FL_DS -> T_CL -> FL_LOC -> EFE
+    CS -> LB -> T_U -> EFE -> SPIN2 -> CS
+    BETA_E -> GAP -> HBAR -> T_U -> EFE -> FL_DS -> BETA_E
+    DS -> GAP -> HBAR -> T_U -> EFE -> METRIC -> DS
+    DS -> HSLOPE -> GAP -> HBAR -> T_U -> EFE -> METRIC -> DS
+    BETA_E -> GAP -> HBAR -> G -> T_CL -> FL_LOC -> EFE -> FL_DS -> BETA_E
+
+== all : simple loops 78  nodes on loops: ['BETA_E', 'CS', 'CUT', 'D3', 'DS', 'EFE', 'EPSRATIO', 'FL_DS', 'FL_LOC', 'G', 'GAP', 'HBAR', 'HHAWK', 'HSLOPE', 'HSPEC', 'LB', 'METRIC', 'PROPG', 'QFT', 'RUN', 'SPIN2', 'T_CL', 'T_U']
+  smallest breaking node sets: [('EFE', 'EPSRATIO', 'G'), ('EFE', 'EPSRATIO', 'HBAR'), ('EFE', 'G', 'GAP'), ('EFE', 'G', 'HSLOPE'), ('EFE', 'G', 'HSPEC'), ('EFE', 'GAP', 'HBAR'), ('EFE', 'HBAR', 'HSLOPE'), ('EFE', 'HBAR', 'HSPEC')]
+    CS -> EFE -> CS
+    EFE -> FL_LOC -> EFE
+    EFE -> METRIC -> EFE
+    G -> HBAR -> G
+    CS -> EFE -> SPIN2 -> CS
+    BETA_E -> GAP -> HBAR -> G -> BETA_E
+    CS -> LB -> T_U -> EFE -> CS
+    D3 -> METRIC -> EFE -> PROPG -> D3
+    EFE -> FL_DS -> T_CL -> FL_LOC -> EFE
+    CS -> LB -> T_U -> EFE -> SPIN2 -> CS
+    EPSRATIO -> HHAWK -> HSPEC -> HSLOPE -> GAP -> EPSRATIO
+    BETA_E -> GAP -> HBAR -> T_U -> EFE -> FL_DS -> BETA_E
+    DS -> GAP -> HBAR -> T_U -> EFE -> METRIC -> DS
+    BETA_E -> GAP -> EPSRATIO -> HHAWK -> T_U -> EFE -> FL_DS -> BETA_E
+
+Minimal inputs. Leaf nodes may always be assumed; target only by rules.
+  (papers graph with r25 counted as a claim: [('D3', 'METRIC', 'EFE', 'PROPG')] )
+
+Which single combined rules close a loop when added to the papers graph:
+   r25 METRIC <- ['CONE', 'D3', 'CURV'] : ['D3 -> METRIC -> EFE -> PROPG -> D3'] 1
+   c1 FL_LOC <- ['EFE'] : [] 0
+   c2 EFE <- ['FL_LOC', 'METRIC', 'CONS', 'SRC'] : [] 0
+   c3 FL_LOC <- ['T_CL', 'ETA_LOC'] : [] 0
+   c4 SPIN2 <- ['EFE'] : ['CS -> EFE -> SPIN2 -> CS', 'CS -> LB -> T_U -> EFE -> SPIN2 -> CS'] 2
+   c5 HBAR <- ['GAP', 'G', 'ETA_SPH'] : [] 0
+   c6 T_U <- ['LB', 'BW', 'VAC', 'HHAWK', 'HBAR'] : [] 0
+   c7 G <- ['ETA_LOC', 'HBAR'] : [] 0
+   c8 METRIC <- ['EFE'] : ['EFE -> METRIC -> EFE'] 1
+   c9 CS <- ['EFE', 'EXCH'] : ['CS -> EFE -> CS', 'CS -> LB -> T_U -> EFE -> CS'] 2
+   c10 ETA_LOC <- ['ETA_SPH', 'ISO'] : [] 0
+suspected cycle present in papers+combined: True
+  it needs combined rules: [['c4', 'c5', 'c6']]
+
+Minimal inputs (papers rules only)
+  GAP | also assumable: [] -> 6
+      16 ['DIFFEO', 'ETA_SPH', 'G', 'HCOUNT', 'HFRAME', 'HHAWK', 'HWEIGHT', 'IDENT', 'LOCLIFT', 'METRIC', 'MICROREV', 'NET', 'PRIOR', 'SHELL', 'TEVEN', 'VAC']
+      17 ['DIFFEO', 'ETA_SPH', 'G', 'HCOUNT', 'HFRAME', 'HHAWK', 'IDENT', 'LOCLIFT', 'METRIC', 'MICROREV', 'NET', 'PRIOR', 'SHELL', 'SOFTHYP', 'SPIN2', 'TEVEN', 'VAC']
+      18 ['DIFFEO', 'ETA_SPH', 'G', 'HBLIND', 'HCOUNT', 'HFRAME', 'HHAWK', 'HOP', 'IDENT', 'LOCLIFT', 'METRIC', 'MICROREV', 'NET', 'PRIOR', 'RUN', 'SHELL', 'TEVEN', 'VAC']
+      21 ['BW', 'CONS', 'CURV', 'ETA_LOC', 'ETA_SPH', 'G', 'HBAR_M', 'HCOUNT', 'HFRAME', 'HHAWK', 'HWEIGHT', 'IDENT', 'LOCLIFT', 'METRIC', 'MICROREV', 'NET', 'PRIOR', 'SHELL', 'SRC', 'TEVEN', 'VAC']
+      22 ['BW', 'CONS', 'CURV', 'ETA_LOC', 'ETA_SPH', 'G', 'HBAR_M', 'HCOUNT', 'HFRAME', 'HHAWK', 'IDENT', 'LOCLIFT', 'METRIC', 'MICROREV', 'NET', 'PRIOR', 'SHELL', 'SOFTHYP', 'SPIN2', 'SRC', 'TEVEN', 'VAC']
+  GAP | also assumable: ['FL_DS', 'HSLOPE', 'DS', 'DB'] -> 34
+      9 ['DB', 'DS', 'ETA_SPH', 'FL_DS', 'G', 'HCOUNT', 'HSLOPE', 'IDENT', 'SHELL']
+      9 ['DB', 'ETA_SPH', 'FL_DS', 'G', 'HCOUNT', 'HSLOPE', 'IDENT', 'METRIC', 'SHELL']
+      10 ['DB', 'DIFFEO', 'ETA_SPH', 'G', 'HCOUNT', 'HSLOPE', 'HWEIGHT', 'IDENT', 'METRIC', 'SHELL']
+      10 ['DS', 'ETA_SPH', 'FL_DS', 'G', 'HCOUNT', 'HSLOPE', 'IDENT', 'MICROREV', 'SHELL', 'TEVEN']
+      10 ['ETA_SPH', 'FL_DS', 'G', 'HCOUNT', 'HSLOPE', 'IDENT', 'METRIC', 'MICROREV', 'SHELL', 'TEVEN']
+  EFE | also assumable: [] -> 6
+      3 ['DIFFEO', 'HWEIGHT', 'METRIC']
+      4 ['DIFFEO', 'METRIC', 'SOFTHYP', 'SPIN2']
+      6 ['DIFFEO', 'HBLIND', 'HOP', 'METRIC', 'NET', 'RUN']
+      10 ['BW', 'CONS', 'CURV', 'ETA_LOC', 'HBAR_M', 'HHAWK', 'HWEIGHT', 'METRIC', 'SRC', 'VAC']
+      11 ['BW', 'CONS', 'CURV', 'ETA_LOC', 'HBAR_M', 'HHAWK', 'METRIC', 'SOFTHYP', 'SPIN2', 'SRC', 'VAC']
+  EFE | also assumable: ['CS', 'T_U'] -> 12
+      3 ['CS', 'DIFFEO', 'METRIC']
+      3 ['DIFFEO', 'HWEIGHT', 'METRIC']
+      4 ['DIFFEO', 'METRIC', 'SOFTHYP', 'SPIN2']
+      6 ['DIFFEO', 'HBLIND', 'HOP', 'METRIC', 'NET', 'RUN']
+      7 ['CONS', 'CS', 'CURV', 'ETA_LOC', 'METRIC', 'SRC', 'T_U']
+  CS | also assumable: [] -> 3
+      1 ['HWEIGHT']
+      2 ['SOFTHYP', 'SPIN2']
+      4 ['HBLIND', 'HOP', 'NET', 'RUN']
+  CS | also assumable: ['RUN'] -> 3
+      1 ['HWEIGHT']
+      2 ['SOFTHYP', 'SPIN2']
+      4 ['HBLIND', 'HOP', 'NET', 'RUN']
+  CS | also assumable: [] -> 3
+      1 ['HWEIGHT']
+      2 ['SOFTHYP', 'SPIN2']
+      4 ['HBLIND', 'HOP', 'NET', 'RUN']
+[exit 0, 0.10 CPU s; A3 py used 0.29 of 10]

@@ -1,0 +1,57 @@
+node,meaning,class
+NET,fixed cubic network and its rule,assumed
+METRIC,"smooth Lorentzian metric: geometry, signature, causal structure, light cone",imported
+CURV,network curvature converges to Ricci,assumed; fails for the hop metric (SM.md:164)
+CUT,horizon as visible/hidden cut,imported
+PRIOR,start law,assumed
+LOCLIFT,local continuous observer generator,assumed
+QFT,emergent quantum fields,"derived, conditional"
+DS,"exact de Sitter horizon, kappa = cH",assumed
+FL_DS,first law on the de Sitter horizon,imported
+FL_LOC,first law at every local horizon,same content as EFE (T1)
+G,Newton's constant,assumed (supplied)
+ETA_SPH,"entropy sigma per area eps^2, sphere average",assumed
+ETA_LOC,dS = eta dA with one eta at every local horizon,assumed
+ISO,eta independent of orientation,assumed; fails for the single-link count (GR.md:104)
+HCOUNT,whole energy-dependent hidden entropy is the boundary count; finite,assumed
+SHELL,conserved energy shell,assumed
+T_CL,classical horizon temperature,derived
+BETA_E,inverse-energy slope,derived
+MICROREV,reversible update with time reversal,assumed
+TEVEN,time-reversal-even coarse states,assumed
+DB,symmetric detailed balance,derived
+HSPEC,KMS / free-fall vacuum at the horizon,assumed
+HSLOPE,infrared slope = 2 pi c/kappa,assumed
+VAC,choice of the ground state,assumed
+HHAWK,dispersive robustness conditions (i)-(v),assumed
+HFRAME,network frame is comoving,assumed
+FFGROUND,cut-off modes in free-fall ground state,assumed
+SMOOTHH,"horizon smooth, cell much smaller than horizon",assumed
+IDENT,shell and detector transitions are the same,assumed
+GAP,relation 4 G hbar eta = c^3,"derived, conditional"
+HBAR_M,measured hbar,imported
+HBAR,hbar as an output,motivated; circular together with c7
+EPSRATIO,eps/sqrt(sigma) = 2 l_P,"derived, conditional"
+BH14,S = A/4 l_P^2,"derived, same relation as GAP"
+CONE,one long-wave cone per free field,derived
+HBLIND,observer blind to components,assumed
+HOP,one hop matrix,assumed
+RUN,speed splittings suppressed by (mass/cut-off)^2,motivated
+HWEIGHT,hypercubic Euclidean weight,assumed
+CS,one speed for interacting species,motivated; circular if taken from EFE
+LB,local boosts at the horizon,assumed
+BW,Bisognano-Wichmann form,assumed
+T_U,temperature hbar kappa/2 pi c,"derived, conditional"
+SRC,"energy-momentum sources geometry, equivalence principle",assumed (open G3)
+CONS,symmetric conserved energy-momentum,assumed
+DIFFEO,closure/uniqueness hypotheses,imported
+EFE,field equations; cosmological constant is a free constant,imported
+SPIN2,massless field with exactly two modes,"assumed, not available"
+SOFTHYP,"translations, rotations, long range, no instantaneous action, energy exchange",imported
+UC,universal coupling,"imported, conditional"
+EXCH,species exchange energy and momentum,imported
+EQUIP,equipartition with A/l_P^2 terms,assumed (GR.md:706)
+NEWTON,weak field,derived from G in
+PROPG,propagating gravity,motivated
+STABLE,stable matter,imported
+D3,three dimensions,motivated
