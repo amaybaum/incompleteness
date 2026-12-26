@@ -4,6 +4,10 @@
 
 **Standing.** Research records, not accepted results. No premise is adopted, changed or withdrawn here, and no claim of the papers changes status. Investigators, critics and readers all belong to one AI family. **There is no outside confirmation.** The reports are kept word for word, so "private" in them describes the day they were written.
 
+**Read together with [SUPPORT.md](SUPPORT.md).** It traces what the reports take from earlier notes, proves what the findings need, names the statements that remain unsupported, and gives a plan and an issue for each open verification gap. Where it differs from a report, it takes precedence.
+
+**Why these records are kept.** Their results are conditional or negative and aren't stated elsewhere in the repository: the slope of the horizon calibration is the first law in another form; three passages of *Substratum* are circular on their natural reading; no single principle was found for the four restrictions; equal couplings alone don't give one speed in the plain link models. Keeping the counterexamples, refuted expectations and reviews prevents the same routes from being tried again unknowingly. Keeping them establishes no claim.
+
 **Words.** *σ*: entropy of one boundary mode, which has area ε². *First law*: energy change = surface gravity × area change / (8πG), with factors of c. *J1*: in every exchange, the visible share of the energy that the lattice law conserves changes by exactly the mass change seen at the horizon, on the same clock.
 
 ## The four records
@@ -76,11 +80,14 @@ Both reviewers belong to the same AI family as the authors.
 | Working instructions (BRIEF.md), the run script and run logs, time marks, the owner's messages, drafts before the final reading and the script behind one reading | process records; the reports state the limits, resources and corrections. Some are still named in the SEAL files and readings |
 | One compiled Python cache file | made from B/loops.py in record 03 |
 | The plan of the whole programme, which also covers record 01 | it contains material that the owner keeps outside the repository, and the division of work with other investigations. Its scope is recorded on #2054 |
+| Earlier notes that some reports cite as "recorded" | not part of these four investigations. [SUPPORT.md](SUPPORT.md) proves what the findings need and lists the rest as unsupported |
 | PDF versions of the reports | the same text as `REPORT.md` |
 
 The complete packages are kept outside the repository, unchanged. The addendum in record 01 and the two J1 files in record 04 aren't part of the packages. One file differs from its original: `01-gravity-energy-speed-cell/LEAN/cmp.py` had an absolute path on its second line, which is now `A3/`.
 
 ## Outstanding
+
+Plans for the verification gaps are in [SUPPORT.md](SUPPORT.md), section 5.
 
 - **J1** at first order, and at second order for the finite-bath correction → #1068.
 - Smooth entropy below one mode, the reading of the cut, and what carries the horizon's energy in the lattice → #1068.
