@@ -34,7 +34,9 @@ def one(job):
         out, why = r.stdout + r.stderr, []
         if r.returncode: why.append('exit %d' % r.returncode)
         if f.endswith('.lean'):
-            if re.search(r'^\s*(private\s+)?axiom\s', open(os.path.join(root, f)).read(), re.M): why.append('declares an axiom')
+            src = open(os.path.join(root, f)).read()
+            if re.search(r'^\s*(@\[[^\]]*\]\s*)*((private|protected|noncomputable|unsafe)\s+)*axiom\s', src, re.M): why.append('declares an axiom')
+            if re.search(r'native_decide|\+native', src): why.append('native_decide')
             if re.search(r'(^|: )error', out) or 'sorry' in out: why.append('error or sorry')
             for m in re.findall(r"depends on axioms: \[([^\]]*)\]", out):
                 if not {a.strip() for a in m.split(',')} <= OK: why.append('axiom ' + m)

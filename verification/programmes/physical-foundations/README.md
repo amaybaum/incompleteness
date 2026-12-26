@@ -6,7 +6,7 @@
 
 **Read together with [SUPPORT.md](SUPPORT.md).** It traces what the reports take from earlier notes, proves what the findings need, names the statements that remain unsupported, and gives a plan and an issue for each open verification gap. Where it differs from a report, it takes precedence.
 
-**Why these records are kept.** Their results are conditional or negative and aren't stated elsewhere in the repository: the slope of the horizon calibration is the first law in another form; three passages of *Substratum* are circular on their natural reading; no single principle was found for the four restrictions; equal couplings alone don't give one speed in the plain link models. Keeping the counterexamples, refuted expectations and reviews prevents the same routes from being tried again unknowingly. Keeping them establishes no claim.
+**Why these records are kept.** Their results are conditional or negative and aren't stated elsewhere in the repository: once the area count is given, the slope of the horizon calibration is the first law in another form; three passages of *Substratum* contain a circular step on their natural reading; no single principle was found for the four restrictions; equal couplings alone don't give one speed in the plain link models. Keeping the counterexamples, refuted expectations and reviews prevents the same routes from being tried again unknowingly. Keeping them establishes no claim.
 
 **Words.** *σ*: entropy of one boundary mode, which has area ε². *First law*: energy change = surface gravity × area change / (8πG), with factors of c. *J1*: in every exchange, the visible share of the energy that the lattice law conserves changes by exactly the mass change seen at the horizon, on the same clock.
 
@@ -54,17 +54,19 @@ Each record holds a report and the folders of the agents who worked on it:
 python3 verification/programmes/physical-foundations/replay.py --lean <Lean 4.33.0 binary>
 ```
 
-Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. The programs need numpy, sympy and mpmath. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. The script fixes Python's hash seed, because one printed list in record 01 (`A3/graph.py`) otherwise varies in order between runs; no conclusion depends on it. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
+Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. The programs need numpy, sympy and mpmath. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. The script fixes Python's hash seed, because one printed list in record 01 (`A3/graph.py`) otherwise varies between runs, in order and in which of several equally large sets it shows; no conclusion depends on it. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
 
 ## Plans and later reviews
 
 | Folder | Content |
 |---|---|
-| [`plans`](plans/) | The proposals for records 02, 03 and 04, as put to the owner before the start. They hold expectations, not results. Record 03 refutes one of them: the supposed general limit on the entropy gained per step of energy |
+| [`plans`](plans/) | The proposals for records 02, 03 and 04, as put to the owner before the start. They hold expectations, not results. Where a plan and a report differ, the report counts. Refuted or corrected, among others: the supposed general limit on the entropy gained per step of energy, and that charge is zero at every place without a condition (record 03); that a violation acting like a background charge needs no special start, and that late symmetry breaking was untested (record 02) |
 | [`review/records`](review/records/REVIEW.md) | An independent review of this folder at `9aec1bdbb66de585bcd427f184ddf5a0ce156d2c`, where "W" is the reviewer's copy. Its twelve required corrections to the index and the J1 note are made |
+| [`review/records`, second review](review/records/REVIEW-2.md) | A second independent review, by a different reviewer, of everything changed since then: the corrections, the replay, the plans and `SUPPORT.md`. Its nine required corrections are made, and the reviewer [confirmed them](review/records/CONFIRM-2.md). "W", "W2" and "record" are the reviewer's copies |
 | [`review/gr-repair`](review/gr-repair/REVIEW.md) | An independent review of the proposed repairs in *GR* (#2058), with the reviewer's own derivation and program. Its five required corrections are made there. The program needs sympy and isn't part of `replay.py` |
+| [`review/gr-repair`, second review](review/gr-repair/second/REVIEW.md) | A second independent review of the corrected text at `0e9dc0090a8544cac6ba411d50bf79672ecd55eb`, by a different reviewer. Its one required correction in *GR* and three in the description of #2058 are made there. The reviewer's own derivation and its two programs are beside it; a third script, which only compared strings, was left out. The programs need sympy and aren't part of `replay.py` |
 
-Both reviewers belong to the same AI family as the authors.
+All four reviewers belong to the same AI family as the authors.
 
 ## Exposure and masking
 
