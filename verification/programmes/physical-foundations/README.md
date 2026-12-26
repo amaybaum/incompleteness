@@ -4,16 +4,16 @@
 
 **Standing.** Research records, not accepted results. No premise is adopted, changed or withdrawn here, and no claim of the papers changes status. Investigators, critics and readers all belong to one AI family. **There is no outside confirmation.** The reports are kept word for word, so "private" in them describes the day they were written.
 
-**Words.** *σ*: entropy of one boundary mode, which has area ε². *First law*: energy change = surface gravity × area change / (8πG), with factors of c. *J1*: in every exchange, the energy that the lattice law conserves changes by exactly the mass change seen at the horizon, on the same clock.
+**Words.** *σ*: entropy of one boundary mode, which has area ε². *First law*: energy change = surface gravity × area change / (8πG), with factors of c. *J1*: in every exchange, the visible share of the energy that the lattice law conserves changes by exactly the mass change seen at the horizon, on the same clock.
 
 ## The four records
 
 | Record | Question | Outcome | Main limits |
 |---|---|---|---|
-| [01](01-gravity-energy-speed-cell/REPORT.md) | Is the gravity argument circular? Can energy be read from outside? Do unequal couplings exclude one common speed? Does one cell size fit all uses? | *GR* has no circle: it relates ħ, G, ε and σ by one equation. Three passages of *Substratum* contain a circular step on their natural reading. Readable energy needs restricted starts and doesn't force one speed. Equal couplings alone don't give one speed. One cell size: undetermined | Free fields and an exact de Sitter horizon for the first answer; leading order for the speeds. Two statements are corrected in the [addendum](01-gravity-energy-speed-cell/ADDENDUM.md) |
-| [02](02-admissible-states/REPORT.md) | Does one principle explain why states are restricted? Is there one bounded law for matter and light? | **Negative.** No single principle was found for the four restrictions. Light's vacuum field equations hold for every start if only curls are read. No candidate law earned computation | The negative holds for the principles and candidates tested. It isn't a general impossibility theorem |
+| [01](01-gravity-energy-speed-cell/REPORT.md) | Is the gravity argument circular? Can energy be read from outside? Do unequal couplings exclude one common speed? Does one cell size fit all uses? | *GR* has no circle: it relates ħ, G, ε and σ by one equation. Three passages of *Substratum* contain a circular step on their natural reading. Readable energy needs restricted starts and doesn't force one speed. Unequal couplings don't exclude one speed. In the plain link models equal couplings alone don't give it either; for OI itself this is open. One cell size: undetermined | "No circle" was checked on a dependency table; how the papers' lines were read into it is argued, and the planned blind second entry wasn't done. That the relation needs no common speed holds for free fields on an exact de Sitter horizon. Leading order for the speeds. Two statements are corrected in the [addendum](01-gravity-energy-speed-cell/ADDENDUM.md) |
+| [02](02-admissible-states/REPORT.md) | Does one principle explain why states are restricted? Is there one bounded law for matter and light? | **Negative.** No single principle was found for the four restrictions. Light's vacuum field equations hold for every start if only curls are read. No candidate law earned computation | The negative holds for the principles and candidates tested. It isn't a general impossibility theorem. The result for light is for the selected rule with three numbers per cell and coefficient 1/3, without electric charge. Record 03 adds a condition to the statement that charge is zero at every place |
 | [03](03-horizon-entropy/REPORT.md) | Where does the energy-dependent horizon entropy come from? Can merging select states? Is there a reason that only curls are read? | Once the area count is given, the slope *GR* needs is equivalent to the horizon first law. That law stays an independent input. Merging is closed as an explanation for three motives. No independent reason for "only curls" | Other local laws on a closed surface, and other motives, are open |
-| [04](04-horizon-calibration/REPORT.md) | Does *GR*'s calibration describe one consistent system? | Yes, to first order at fixed Λ, under named conditions. *GR* doesn't show it. J1 is the main unproved one. No contradiction was found | J1 to J3 hold together only in a finite model with the first law put in by hand. H-slope, locality and smoothness below one mode weren't tested |
+| [04](04-horizon-calibration/REPORT.md) | Does *GR*'s calibration describe one consistent system? | It can, to first order at fixed Λ, under named conditions. *GR* doesn't show it. J1 is the main unproved one. No contradiction was found. In the version read, the tiny finite-bath correction in *GR* §2.3 is wrong for a probe at fixed Λ; the slope isn't affected | That J1 to J3 can hold together was shown only in a finite model with the first law put in by hand. H-slope, locality and smoothness below one mode weren't tested |
 
 [J1 at first order, second order and exactly](04-horizon-calibration/J1-ORDERS.md) was added after record 04. It separates what the three strengths of J1 give.
 
@@ -29,15 +29,16 @@
 | Every crossing link always counted at a fixed cut, together with the needed slope | Incompatible | 04 |
 | Independently switching modes near "all links active", together with the needed slope | Incompatible | 04 |
 
-None of the conclusions follows from the fundamental requirements of OI alone. That was not shown to be impossible.
+None of the conclusions was derived from the fundamental requirements of OI alone. That such a derivation is impossible was not shown.
 
 ## Where the evidence is
 
 Each record holds a report and the folders of the agents who worked on it:
 
 - `A` to `D`, `A1` to `A4`: investigators, with `REPORT.md`, `PROOFS.md`, programs and Lean files. `BFS.md` lists the routes considered first.
-- `C1`, `C2`, `E`, `F`, `X`, `Y`: critics. `OWN…` was written before they read the investigator's work; `REVIEW…` and `VERDICT` after it.
-- `CO`: the coordinator's own expectation, sealed before the start, and own programs.
+- `C1`, `C2`, `E`, `F`, `X`, `Y`: critics. `OWN…` was written before they opened the investigator's proofs and programs; `REVIEW…` and `VERDICT` after it. In record 01 the critics had already seen some of the findings, as the files say.
+- `CO`: the coordinator's own expectation, written before any result was seen, and own programs.
+- `LEAN`, `L`: later Lean files on the main statements, with a report on what they cover.
 - `FR`, `R`: a reader who took no part compared the draft report with the evidence. All required corrections are in the reports.
 - `RULES.md`, `SEAL`: the rules and stop conditions fixed before the start, with their hashes.
 
@@ -49,12 +50,12 @@ Each record holds a report and the folders of the agents who worked on it:
 python3 verification/programmes/physical-foundations/replay.py --lean <Lean 4.33.0 binary>
 ```
 
-Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
+Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. The programs need numpy, sympy and mpmath. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
 
 ## Exposure and masking
 
 - The papers were read in copies whose passages with closed empirical content were masked. Apart from the masks the copies equal `papers/` at `14a17ffcd0384f27a8a16a89123baf3049d00510`, for *Main*, *SM*, *GR*, *Substratum* and *Structure*.
-- Three investigators (two in record 01, one in record 04) opened parts of the unmasked *GR*, or its headings, before they had read the rule. For the lines read, a check found nothing closed. For the headings the record relies on the investigators' statements. The details are in the reports.
+- Three investigators (two in record 01, one in record 04) opened parts of the unmasked *GR*, or its headings, before they had read the rule; the one in record 04 also opened *Main*. For the lines read, a check found nothing closed. For the headings in record 01 the record relies on the investigator's statement. In record 04 the coordinator checked the log: only headings were seen, and some saved lines of *GR* contain nothing closed and were never opened. The details are in the reports.
 - The coordinator had once seen a report from Codex. The investigators had not, and none of it was passed to them. Nothing from Codex's current investigations was used.
 
 ## Left out
@@ -62,15 +63,18 @@ Expected last line: `30 Lean files, 63 programs, 17 stored outputs: ALL PASS`. L
 | Left out | Why |
 |---|---|
 | Masked copies of the papers, and lists of their hashes | the papers are in the repository |
-| Working instructions, run logs, the owner's messages, drafts before the final reading and the script behind one reading | process records; the reports state the limits, resources and corrections |
+| Working instructions (BRIEF.md), the run script and run logs, time marks, the owner's messages, drafts before the final reading and the script behind one reading | process records; the reports state the limits, resources and corrections. Some are still named in the SEAL files and readings |
+| One compiled Python cache file | made from B/loops.py in record 03 |
 | PDF versions of the reports | the same text as `REPORT.md` |
 
-The complete packages are kept outside the repository, unchanged. One file differs from its original: `01-gravity-energy-speed-cell/LEAN/cmp.py` had an absolute path on its second line, which is now `A3/`.
+The complete packages are kept outside the repository, unchanged. The addendum in record 01 and the two J1 files in record 04 aren't part of the packages. One file differs from its original: `01-gravity-energy-speed-cell/LEAN/cmp.py` had an absolute path on its second line, which is now `A3/`.
 
 ## Outstanding
 
 - **J1** at first order, and at second order for the finite-bath correction → #1068.
 - Smooth entropy below one mode, the reading of the cut, and what carries the horizon's energy in the lattice → #1068.
 - A return step at the horizon in classical gravity, and the slope condition H-slope → #1068.
+- One common speed under OI's own rule → [#2030](https://github.com/amaybaum/incompleteness/issues/2030).
+- Which microscopic variable carries the entropy σ → #1068.
 - The covariant step in *Substratum* → #1067.
 - Independent reasons for "only curls are read" and for the first law → #2054. No search for them is authorized.

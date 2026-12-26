@@ -3,7 +3,7 @@
     python3 replay.py --lean <path to the Lean 4.33.0 binary> [--jobs 4]
 
 Expected last line: "30 Lean files, 63 programs, 17 stored outputs: ALL PASS".
-Lean: exit code 0, no error, no sorry, axioms only propext, Quot.sound, Classical.choice.
+Lean: exit code 0, no error, no declared axiom, no sorry, axioms only propext, Quot.sound, Classical.choice.
 Programs: exit code 0. Stored outputs: same lines (order ignored for A3/graph.out).
 Needs numpy, sympy and mpmath. No file of the records is changed.
 """
@@ -32,6 +32,7 @@ def one(job):
         out, why = r.stdout + r.stderr, []
         if r.returncode: why.append('exit %d' % r.returncode)
         if f.endswith('.lean'):
+            if re.search(r'^\s*(private\s+)?axiom\s', open(os.path.join(root, f)).read(), re.M): why.append('declares an axiom')
             if re.search(r'(^|: )error', out) or 'sorry' in out: why.append('error or sorry')
             for m in re.findall(r"depends on axioms: \[([^\]]*)\]", out):
                 if not {a.strip() for a in m.split(',')} <= OK: why.append('axiom ' + m)
