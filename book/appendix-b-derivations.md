@@ -199,7 +199,7 @@ The unique combination of $c$, $G$, $\epsilon$ with dimensions of action is
 $$\hbar = \beta \frac{c^3 \epsilon^2}{G}$$
 with unknown dimensionless coefficient $\beta$.
 
-**Step 4: Thermal self-consistency.** On the H-count branch, with a finite counting model, a conserved energy shell and one boundary mode of entropy $\sigma$ per area $\epsilon^2$, the classical first law gives
+**Step 4: Thermal self-consistency.** On the H-count branch, with a finite counting model, a conserved energy shell, one boundary mode of entropy $\sigma$ per area $\epsilon^2$ and an exchanged energy that equals, to first order, the change of the mass seen at the horizon at fixed $\Lambda$ ([GR §2.3]), the classical first law gives
 $$k_B T_{\text{cl}} = \frac{c^2 \epsilon^2 \kappa}{8\pi G \sigma}$$
 containing no $\hbar$. This is computable entirely from classical-horizon thermodynamics with no reference to quantum mechanics.
 
