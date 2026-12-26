@@ -1,0 +1,10 @@
+control: reversibility over 20 ticks: PASS
+control: OSC120 classified periodic (w = 0, P = 120): PASS
+control: B12 reversed classified trigger at s = 14: PASS
+control: detector returns P = 3, w = (5, -3, 2) on a synthetic translate: PASS
+seeds run: 0..19999 (20000 of 20000)
+outcomes: trigger 20000, periodic 0, candidate (w != 0) 0, none within 300 ticks 0
+largest record-free depth among trigger outcomes: ticks 0..-18 (finite stage only)
+checker: checker control (translate passes, mutated translate fails C1): PASS
+checker: candidates: 0
+VERDICT: not found. No conclusion; this is not evidence for a positive answer. Nothing follows for positive Haar measure.
