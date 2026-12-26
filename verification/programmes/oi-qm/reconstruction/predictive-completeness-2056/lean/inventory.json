@@ -1,0 +1,517 @@
+{
+  "Bias": {
+    "attempts": [
+      "b01",
+      "b02"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "printed_axioms": {
+      "Bias.blend": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Bias.mixture": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Bias.pair_rank": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Bias.zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "bf7ff46faedbf157ec7ee4efb1755b3d8f6c59bdde145469d8df7645d174fe9d"
+  },
+  "Cardinality": {
+    "attempts": [
+      "sc_build_Cardinality",
+      "sc_check_Cardinality"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Witnesses"
+    ],
+    "printed_axioms": {
+      "Predict.Witnesses.full_totals": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.mixed_column": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.per_value": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.reconstruct_totals": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.small_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.small_witnesses": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "b67792be58c2665d8066d51375a91544f2fc401508595c829b62080fbec349d8"
+  },
+  "Controls": {
+    "attempts": [
+      "sc_build_Controls",
+      "sc_check_Controls"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Witnesses"
+    ],
+    "printed_axioms": {
+      "Predict.Witnesses.ch_safe": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.extra_safe": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.noisy_example": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.ns_not_safe": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.safe_checked": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "5103800b6c71c658e9f1d211229e5f50535787c476b074008ff5252e5b70d576"
+  },
+  "Flags": {
+    "attempts": [
+      "sc_build_Flags",
+      "sc_check_Flags"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Predict"
+    ],
+    "printed_axioms": {
+      "Predict.Branch.chsh_average": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Branch.flag_gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.endpoint_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.half_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.imperfect_chsh": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.imperfect_endpoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.imperfect_gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.population": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.population_checked": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "bbab9c24d13730502e7a1cce4fa3a104b7681338fa615e010c637486d9af2da7"
+  },
+  "Menu": {
+    "attempts": [
+      "m05",
+      "m06"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "printed_axioms": {
+      "Menu.build": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.criterion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.det": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.exchange": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.form_of_det": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.full_half": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.full_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.full_threshold": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.gram_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.gram_necessary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.gram_sufficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.half_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.pair_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.split": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.threshold": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.upper": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Menu.witness_half": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "7a94d421bd789a1ab454fcc9b8466cbb17babc279a75e9a5233cdcb56656160f"
+  },
+  "Predict": {
+    "attempts": [
+      "sc_build_Predict",
+      "sc_check_Predict"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "SignCut"
+    ],
+    "printed_axioms": {
+      "Predict.Branch.all_fixed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Branch.hits_independent": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Branch.local_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Branch.score_fixed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Predict.Branch.score_guess": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "bebbb6d48a92f4508725410dd3c91fdabefa07bde19b06877dc2181aae69a999"
+  },
+  "Rigidity": {
+    "attempts": [
+      "r02",
+      "r03"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Triples"
+    ],
+    "printed_axioms": {
+      "Rigidity.aligned": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Rigidity.deterministic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Rigidity.split": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "72f18911465911ff67b6804767610eb8ca36f57dd34e41bc3cf4c81b6bb97b38"
+  },
+  "SignCut": {
+    "attempts": [
+      "sc_build_SignCut",
+      "sc_check_SignCut"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "printed_axioms": {
+      "SignCut.attain": [],
+      "SignCut.cut_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SignCut.integer_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "b5c5707431ce2205327e4f28bd7c2c61da2088bc1b57e53368b1728de69aaf1c"
+  },
+  "Triples": {
+    "attempts": [
+      "t03",
+      "t04"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "printed_axioms": {
+      "Triples.aligned_loss": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.common": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.error_free": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.exception": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.guess": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.mark_gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.marked": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.minus": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.mixed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.other": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.plus": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.pooled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.rare": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.same": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.separate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Triples.side": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "194a2ef3bc120591bc973cd78edc1cf1301e1cf1fe7980b7a78828799ca6a1fc"
+  },
+  "Witnesses": {
+    "attempts": [
+      "sc_build_Witnesses",
+      "sc_check_Witnesses"
+    ],
+    "compile_exit": 0,
+    "imports": [
+      "Flags"
+    ],
+    "printed_axioms": {
+      "Predict.Witnesses.ch_cells": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.ch_values": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.extra_cells": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.extra_values": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.flag_cells": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.flag_values": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.half_cells": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.half_values": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.ns_cells": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Predict.Witnesses.ns_values": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "replay_exit": 0,
+    "sha256": "e2b84e84de449890c0a4e72f3ba0dd047ffc5ca5d619e5b3cb980d4dbe060070"
+  }
+}

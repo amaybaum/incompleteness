@@ -1,0 +1,13 @@
+{
+  "identity": "Codex agent first_amber",
+  "role": "A",
+  "history": "none",
+  "written": "2026-12-26T22:23:11.875592+00:00",
+  "sealed": "2026-12-26T22:23:18.984502+00:00",
+  "bytes": 19593,
+  "sha256": "a5b3c1e3f8bc169271a52abbd9d1c47b443b026908ca237d895fd800c343341e",
+  "inputs": {
+    "Brief-A.md": "d740615b1ac56286a6262787c0c776f5e86da1ef66417b1ec66ba7fa19033330"
+  },
+  "exposure": "Declaration in original return. Procedural blinding only."
+}
