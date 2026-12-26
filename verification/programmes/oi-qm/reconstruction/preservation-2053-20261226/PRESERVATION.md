@@ -25,3 +25,9 @@ A supplied finite comparator, native physical aggregation and physical generatio
 The Issue numbers above identify custodians and open obligations. Original archives and their receipt digests remain with the owner. They are acquisition history, never the sole evidence for a retained implication. Safe extracts and the mapping to archive members are the intended review objects. Do not rely on a raw log, historical acceptance, or membership in this directory as proof. No new experiment, proof run, novelty assessment, premise change or manuscript change is part of preservation.
 
 Before integration, audit every scientific dependency against the extracted sources, independently review the proposed record and omissions, repeat the reference trace at the exact head, check CI and seek a separate owner decision. Missing support must be supplied or the affected claim narrowed. Independent mathematical scrutiny, kernel coverage, operational interpretation, physical sourcing and owner verification remain distinct.
+
+## Reading this candidate
+
+Start with [limits and corrections](LIMITS.md), particularly the wrong digest in the first-decision critique. [Reproduction](REPRODUCTION.md) maps original arguments and non-author objections to the source, names the scope of every formal inventory and explains the external working layout. [Source map](SOURCES.tsv) gives archive members, retained paths, byte digests and conversion notes.
+
+[Dependencies and remediation](DEPENDENCIES.md) limits the claims proposed for retention, maps historical comparisons to their evidence and records what would resolve each outstanding check.

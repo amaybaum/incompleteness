@@ -1,0 +1,268 @@
+status	source	theorem	axioms
+inherited	prior/N1.lean	N1.colour_prev	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.colour_neighbour	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.colour_next	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.past_colour	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.history_congr	propext, Quot.sound
+inherited	prior/N1.lean	N1.history_sector	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.history_splice	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.target_splice	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.target_rectangle	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.cross_pair	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.no_exact_support	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.origin_no_exact	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.history_uniform	Quot.sound
+inherited	prior/N1.lean	N1.all_closed	none
+inherited	prior/N1.lean	N1.all_pairs	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.sorted_exact	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.sorted_not_closed	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.sector_view_splice	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.responses_splice	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.separate_closed	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.separate_no_exact	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.positive_iff_occurs	propext, Quot.sound
+inherited	prior/N1.lean	N1.no_exact_positive_support	propext, Classical.choice, Quot.sound
+inherited	prior/N1.lean	N1.all_pairs_positive	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.positive	none
+inherited	prior/Distill.lean	Distill.nonneg	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.mono	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.powers	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.cancel	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.chooseN	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.cross	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.chooseM	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.estimate	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.mass_pow	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.join_ok	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.row_ok	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.symmetry	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.walls	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.columns	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.distill	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.seed	propext, Classical.choice, Quot.sound
+inherited	prior/Distill.lean	Distill.support	propext, Classical.choice, Quot.sound
+inherited	prior/Dichotomy.lean	Trit.growth	propext, Classical.choice, Quot.sound
+inherited	prior/Dichotomy.lean	Trit.bound	propext, Classical.choice, Quot.sound
+inherited	prior/Dichotomy.lean	Trit.spectral	propext, Classical.choice, Quot.sound
+inherited	prior/Dichotomy.lean	Trit.dichotomy	propext, Classical.choice, Quot.sound
+inherited	prior/Join.lean	Join.plus3	propext
+inherited	prior/Join.lean	Join.minus3	propext
+inherited	prior/Join.lean	Join.pair_id	propext, Classical.choice, Quot.sound
+inherited	prior/Join.lean	Join.triple_id	propext, Classical.choice, Quot.sound
+inherited	prior/Join.lean	Join.nn	propext, Classical.choice, Quot.sound
+inherited	prior/Join.lean	Join.nnGrid	propext
+inherited	prior/Join.lean	Join.ready	propext, Classical.choice, Quot.sound
+inherited	prior/Join.lean	Join.prepare	propext, Classical.choice, Quot.sound
+inherited	prior/Threshold.lean	Edge.triangle_identity	propext, Classical.choice, Quot.sound
+inherited	prior/Threshold.lean	Edge.triangle_nn	propext, Classical.choice, Quot.sound
+inherited	prior/Threshold.lean	Edge.determinant_only	propext, Classical.choice, Quot.sound
+inherited	prior/Threshold.lean	Edge.triple_suffices	propext, Classical.choice, Quot.sound
+inherited	prior/Threshold.lean	Edge.strange_test	propext, Classical.choice, Quot.sound
+inherited	prior/Threshold.lean	Edge.support_unique	propext, Classical.choice, Quot.sound
+inherited	prior/Family.lean	Family.compare_id	propext, Classical.choice, Quot.sound
+inherited	prior/Family.lean	Family.total_id	propext
+inherited	prior/Family.lean	Family.update	propext, Classical.choice, Quot.sound
+inherited	prior/Family.lean	Family.cap	propext, Classical.choice, Quot.sound
+inherited	prior/Family.lean	Family.classification	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.sAdd	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.sMul	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.sStar	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.product	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.post	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.diagonal	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.off	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.upper	propext, Classical.choice, Quot.sound
+inherited	prior/Quantum.lean	Quantum.impossible	propext, Classical.choice, Quot.sound
+inherited	prior/Wigner.lean	Wigner.trace_eq	propext, Classical.choice, Quot.sound
+inherited	prior/Wigner.lean	Wigner.point	propext, Classical.choice, Quot.sound
+inherited	prior/Wigner.lean	Wigner.square_eq	propext, Classical.choice, Quot.sound
+inherited	prior/Wigner.lean	Wigner.det_eq	propext, Classical.choice, Quot.sound
+inherited	prior/Wigner.lean	Wigner.criterion	propext, Classical.choice, Quot.sound
+inherited	prior/Wigner.lean	Wigner.centre_bound	propext, Classical.choice, Quot.sound
+inherited	prior/Factor.lean	Factor.tri	propext
+inherited	prior/Factor.lean	Factor.gram_sq	propext
+inherited	prior/Factor.lean	Factor.gram_id	propext, Classical.choice, Quot.sound
+inherited	prior/Factor.lean	Factor.identity	propext, Classical.choice, Quot.sound
+inherited	prior/Factor.lean	Factor.wig_identity	propext, Classical.choice, Quot.sound
+inherited	prior/Factor.lean	Factor.gram_scale	propext, Classical.choice, Quot.sound
+inherited	prior/Factor.lean	Factor.gram_cancel	propext, Classical.choice, Quot.sound
+inherited	prior/Factor.lean	Factor.sq_zero	propext, Classical.choice, Quot.sound
+inherited	prior/Factor.lean	Factor.from_identity	propext, Classical.choice, Quot.sound
+inherited	prior/Factor.lean	Factor.positive	propext, Classical.choice, Quot.sound
+inherited	prior/Maximal.lean	Maximal.distinct	propext, Classical.choice, Quot.sound
+inherited	prior/Maximal.lean	Maximal.maximal	propext, Classical.choice, Quot.sound
+inherited	prior/Protocol.lean	Protocol.stable	propext, Classical.choice, Quot.sound
+inherited	prior/Protocol.lean	Protocol.nonnegative	propext, Classical.choice, Quot.sound
+inherited	prior/Protocol.lean	Protocol.converse	propext, Classical.choice, Quot.sound
+inherited	prior/Protocol.lean	Protocol.distillation_iff	propext, Classical.choice, Quot.sound
+inherited	prior/Tests.lean	Tests.raw_nn	propext, Classical.choice, Quot.sound
+inherited	prior/Tests.lean	Tests.suffices_for_tests	propext, Classical.choice, Quot.sound
+inherited	prior/Tests.lean	Tests.classification_iff	propext, Classical.choice, Quot.sound
+inherited	prior/Tests.lean	Tests.maximal_iff	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.cancel_row	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.central_row	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.cross_flat	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.centre_cross	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.cross_mass	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.centre_power	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.sq	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.norm_nn	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.norm_pos	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.filter_props	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.overtake	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.make_smooth	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.uniform_power	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.force_ordinary	propext, Classical.choice, Quot.sound
+inherited	prior/SplitFilter.lean	SplitFilter.filtered_growth	propext, Classical.choice, Quot.sound
+inherited	prior/Balanced.lean	Balanced.bound	propext, Classical.choice, Quot.sound
+inherited	prior/SplitAxis.lean	SplitAxis.balance	propext, Classical.choice, Quot.sound
+inherited	prior/SplitAxis.lean	SplitAxis.scale_effect	propext, Classical.choice, Quot.sound
+inherited	prior/SplitAxis.lean	SplitAxis.x_effect	propext, Classical.choice, Quot.sound
+inherited	prior/SplitAxis.lean	SplitAxis.y_effect	propext, Classical.choice, Quot.sound
+inherited	prior/SplitAxis.lean	SplitAxis.pass	propext, Classical.choice, Quot.sound
+inherited	prior/SplitAxis.lean	SplitAxis.powers	propext, Classical.choice, Quot.sound
+inherited	prior/SplitAxis.lean	SplitAxis.norm	propext, Classical.choice, Quot.sound
+inherited	prior/SplitAxis.lean	SplitAxis.step	propext, Classical.choice, Quot.sound
+inherited	prior/Compare.lean	SplitCompare.literal	propext
+inherited	prior/Compare.lean	SplitCompare.pair_central	propext, Classical.choice, Quot.sound
+inherited	prior/Compare.lean	SplitCompare.triple_central	propext, Classical.choice, Quot.sound
+inherited	prior/Compare.lean	SplitCompare.preserves	propext, Classical.choice, Quot.sound
+inherited	prior/Compare.lean	SplitCompare.rowbound	propext, Classical.choice, Quot.sound
+inherited	prior/Compare.lean	SplitCompare.score	propext, Classical.choice, Quot.sound
+inherited	prior/Compare.lean	SplitCompare.impossible	propext, Classical.choice, Quot.sound
+inherited	prior/Compare.lean	SplitCompare.cap_nonlin	propext, Classical.choice, Quot.sound
+inherited	prior/SplitClass.lean	SplitClass.cap_axis	propext, Classical.choice, Quot.sound
+inherited	prior/SplitClass.lean	SplitClass.cap	propext, Classical.choice, Quot.sound
+inherited	prior/SplitClass.lean	SplitClass.necessity	propext, Classical.choice, Quot.sound
+inherited	prior/SplitClass.lean	SplitClass.classification_iff	propext, Classical.choice, Quot.sound
+inherited	prior/SplitClass.lean	SplitClass.maximal_iff	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.grammar	propext
+inherited	prior/Generated.lean	Generated.all_products	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.countertest	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.mass_nn	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.sum_nn	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.scale_nn	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.blend_nn	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.out_nn	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.dot_nn	propext, Classical.choice, Quot.sound
+inherited	prior/Generated.lean	Generated.ordinary_passes	propext, Classical.choice, Quot.sound
+new	formal/Joint.lean	Joint.Same.of_perm	propext, Quot.sound
+new	formal/Joint.lean	Joint.Same.append_common	propext, Quot.sound
+new	formal/Joint.lean	Joint.Determines.test	none
+new	formal/Joint.lean	Joint.Determines.post	propext, Quot.sound
+new	formal/Joint.lean	Joint.Determines.fixed	propext
+new	formal/Joint.lean	Joint.sections_of_leg	propext, Quot.sound
+new	formal/Joint.lean	Joint.conditional	propext
+new	formal/Joint.lean	Joint.independent_iff	propext
+new	formal/Joint.lean	Joint.Robust.swap	propext
+new	formal/Joint.lean	Joint.Robust.sections	propext, Quot.sound
+new	formal/Joint.lean	Joint.Robust.exchange	propext, Quot.sound
+new	formal/Joint.lean	Joint.exchange_dichotomy	propext, Classical.choice, Quot.sound
+new	formal/Joint.lean	Joint.robust_iff	propext, Classical.choice, Quot.sound
+new	formal/Joint.lean	Joint.full_support_iff	propext, Quot.sound
+new	formal/JointN1.lean	JointN1.run_length	propext
+new	formal/JointN1.lean	JointN1.run_parallel	none
+new	formal/JointN1.lean	JointN1.factor	propext, Classical.choice, Quot.sound
+new	formal/JointN1.lean	JointN1.adaptive_sections	propext, Classical.choice, Quot.sound
+new	formal/JointN1.lean	JointN1.initial_mode_sections	propext, Classical.choice, Quot.sound
+new	formal/JointControls.lean	JointControls.product_count	propext, Quot.sound
+new	formal/JointControls.lean	JointControls.cell_balance	propext, Classical.choice, Quot.sound
+new	formal/JointControls.lean	JointControls.product_hiding_iff	propext, Classical.choice, Quot.sound
+new	formal/JointControls.lean	JointControls.effect_and_removal	none
+new	formal/JointControls.lean	JointControls.cut_either	propext
+new	formal/JointControls.lean	JointControls.fresh_counts	none
+new	formal/JointControls.lean	JointControls.coupled_counts	propext
+new	formal/JointControls.lean	JointControls.same_marginals	propext, Classical.choice, Quot.sound
+new	formal/JointControls.lean	JointControls.fixed_paths_different_joint	propext, Quot.sound
+new	formal/JointControls.lean	JointControls.conditional_failure	none
+new	formal/JointControls.lean	JointControls.recoupling_counter	propext, Classical.choice, Quot.sound
+new	formal/JointControls.lean	JointControls.source_counts	none
+new	formal/JointControls.lean	JointControls.clean_marginals	propext, Quot.sound
+new	check/Payload.lean	Payload.little	none
+new	check/Payload.lean	Payload.rule	propext, Quot.sound
+new	check/Window.lean	Window.step	Quot.sound
+new	check/Window.lean	Window.invert	propext, Quot.sound
+new	check/Window.lean	Window.possible	propext, Quot.sound
+new	check/Window.lean	Window.rebase	Quot.sound
+new	check/Window.lean	Window.path	propext, Quot.sound
+new	check/Access.lean	Access.real	propext, Quot.sound
+new	check/Access.lean	Access.agree	propext, Quot.sound
+new	check/Access.lean	Access.physical	propext, Quot.sound
+new	check/Access.lean	Access.reach_iff	propext, Quot.sound
+new	check/Access.lean	Access.full_iff	propext, Quot.sound
+new	check/Screen.lean	Screen.contain	propext, Quot.sound
+new	check/Screen.lean	Screen.reverse_step	propext, Quot.sound
+new	check/Screen.lean	Screen.back	propext, Quot.sound
+new	check/Screen.lean	Screen.conflict	propext, Quot.sound
+new	check/Screen.lean	Screen.no_mixture	propext, Quot.sound
+new	check/Recipient.lean	Recipient.notNested_iff	propext, Classical.choice, Quot.sound
+new	check/Recipient.lean	Recipient.perfect	none
+new	check/Recipient.lean	Recipient.cap	propext, Classical.choice, Quot.sound
+new	check/Recipient.lean	Recipient.averaged	propext, Classical.choice, Quot.sound
+new	check/Recipient.lean	Recipient.both_nested	none
+new	check/Recipient.lean	Recipient.sharp	none
+new	check/Recipient.lean	Recipient.relational	none
+new	check/Recipient.lean	Recipient.application	propext, Classical.choice, Quot.sound
+new	trit/Reduced.lean	Reduced.residual_id	propext, Classical.choice, Quot.sound
+new	trit/Reduced.lean	Reduced.residual_nn	propext, Classical.choice, Quot.sound
+new	trit/Reduced.lean	Reduced.ordinary_Q	propext, Classical.choice, Quot.sound
+new	trit/Reduced.lean	Reduced.triple_growth	propext, Classical.choice, Quot.sound
+new	trit/Reduced.lean	Reduced.detect	propext, Classical.choice, Quot.sound
+new	trit/Reduced.lean	Reduced.necessity	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.trace_inputs	propext, Quot.sound
+new	trit/Branches.lean	Branches.record_inputs	propext, Quot.sound
+new	trit/Branches.lean	Branches.gate_add	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.gate_scale	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.gate_comm	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.chain_one	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.chain_next	none
+new	trit/Branches.lean	Branches.split_filter	propext
+new	trit/Branches.lean	Branches.split_cycle	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.gate_cone	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.roll_cone	propext
+new	trit/Branches.lean	Branches.chain_cone	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.expand_grid	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.close_cone	propext, Classical.choice
+new	trit/Branches.lean	Branches.close_y	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.expand	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.nonneg	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.extract	propext, Classical.choice, Quot.sound
+new	trit/Branches.lean	Branches.reduced	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.abc	propext
+new	trit/Records.lean	Records.cell_mk	propext
+new	trit/Records.lean	Records.view	propext
+new	trit/Records.lean	Records.turn_cell	propext
+new	trit/Records.lean	Records.ext	propext, Quot.sound
+new	trit/Records.lean	Records.add0	propext
+new	trit/Records.lean	Records.assoc	none
+new	trit/Records.lean	Records.moved	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.roll_pull	propext, Quot.sound
+new	trit/Records.lean	Records.zero	propext
+new	trit/Records.lean	Records.X_move	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.swapped	propext, Quot.sound
+new	trit/Records.lean	Records.gate_move	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.readX_move	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.readY_move	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.cmp_move	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.offsets	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.compile	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.copies	propext
+new	trit/Records.lean	Records.chain_raw	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.mixed	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.expansion	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.extract	propext, Classical.choice, Quot.sound
+new	trit/Records.lean	Records.necessity	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.signed_value	propext
+new	trit/ProbeControl.lean	ProbeControl.moved_total	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.pair_shift	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.triple_shift	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.pair_signed	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.triple_signed	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.triple_point	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.fixed_row	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.fixed_grid	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.forward	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.reverse	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.point_side	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.signed_side	propext, Classical.choice, Quot.sound
+new	trit/ProbeControl.lean	ProbeControl.all_offsets	propext, Classical.choice, Quot.sound
