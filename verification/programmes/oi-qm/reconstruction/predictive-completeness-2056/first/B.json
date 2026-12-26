@@ -1,0 +1,13 @@
+{
+  "identity": "Codex agent first_birch",
+  "role": "B",
+  "history": "none",
+  "written": "2026-12-26T22:23:14.700821+00:00",
+  "sealed": "2026-12-26T22:23:18.985155+00:00",
+  "bytes": 19874,
+  "sha256": "bc8e89e9fe57ecf2706a66253367479f3111205db7b5f2614b42b278b3fedebb",
+  "inputs": {
+    "Brief-B.md": "09df4daca035c254e89e95fc24e5ee2c06fcfaf9b104813d7ee99383e0a22d73"
+  },
+  "exposure": "Declaration in original return. Procedural blinding only."
+}
