@@ -358,3 +358,4 @@ balanced	OI-2055/trit/Interface.lean	balanced/trit/Interface.lean	9e81f978030687
 balanced	OI-2055/trit/Normalize.lean	balanced/trit/Normalize.lean	54d2a6e5844bedf636f47cd64ac32098edcc282443929c71d15301a71afee378	exact
 balanced	OI-2055/trit/Phase.lean	balanced/trit/Phase.lean	8f990472c436281b6e9a735ccbcd432c0de87e30c7ab961b2cbe7424dd2bd6db	exact
 balanced	OI-2055/trit/ProductState.lean	balanced/trit/ProductState.lean	5b1add16b52e9ec13e9b9050f6652d42df03bddcedcb8495c508a3f243aaf1d6	exact
+structure	OI-structure-run/OI-structure-decision.md	structure/OI-structure-decision.md	cf5a6d369ae4c2d23f265c3b6281bfa6b2538b1ca5c03dd34492114d7de12d5f	exact
