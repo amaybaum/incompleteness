@@ -1,0 +1,51 @@
+source	theorem	axioms
+formal/N1.lean	N1.colour_prev	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.colour_neighbour	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.colour_next	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.past_colour	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.history_congr	propext, Quot.sound
+formal/N1.lean	N1.history_sector	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.history_splice	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.target_splice	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.target_rectangle	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.cross_pair	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.no_exact_support	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.origin_no_exact	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.history_uniform	Quot.sound
+formal/N1.lean	N1.all_closed	none
+formal/N1.lean	N1.all_pairs	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.sorted_exact	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.sorted_not_closed	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.sector_view_splice	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.responses_splice	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.separate_closed	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.separate_no_exact	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.positive_iff_occurs	propext, Quot.sound
+formal/N1.lean	N1.no_exact_positive_support	propext, Classical.choice, Quot.sound
+formal/N1.lean	N1.all_pairs_positive	propext, Classical.choice, Quot.sound
+bounds/Mask.lean	Mask.invert	propext, Quot.sound
+bounds/Mask.lean	Mask.tick	none
+bounds/Mask.lean	Mask.changed	propext, Quot.sound
+bounds/Mask.lean	Mask.extracts	propext, Quot.sound
+bounds/Mask.lean	Mask.outside	propext
+bounds/Mask.lean	Mask.retrieves	propext
+bounds/Mask.lean	Mask.recovers	propext, Quot.sound
+bounds/Mask.lean	Mask.isFree	propext, Quot.sound
+bounds/Mask.lean	Mask.unseen	propext, Quot.sound
+bounds/Mask.lean	Mask.late	propext, Classical.choice, Quot.sound
+bounds/Mask.lean	Mask.first	propext, Quot.sound
+bounds/Mask.lean	Mask.cardinal	none
+bounds/Mask.lean	Mask.localCount	none
+bounds/Mask.lean	Mask.exactErrors	propext, Classical.choice, Quot.sound
+bounds/Mask.lean	Mask.fibre	propext, Classical.choice, Quot.sound
+bounds/Mask.lean	Mask.one_sided	propext, Classical.choice, Quot.sound
+bounds/Mask.lean	Mask.visible_const	none
+bounds/Mask.lean	Mask.nonempty	propext
+bounds/Mask.lean	Mask.failure	propext, Classical.choice, Quot.sound
+bounds/Enclosing.lean	Enclosing.footprint	none
+bounds/Enclosing.lean	Enclosing.shift_origin	propext
+bounds/Enclosing.lean	Enclosing.cut_iff	propext
+bounds/Enclosing.lean	Enclosing.fromCut_read	propext, Quot.sound
+bounds/Enclosing.lean	Enclosing.nonvacuous	propext, Quot.sound
+bounds/Enclosing.lean	Enclosing.control	propext
+bounds/Enclosing.lean	Enclosing.every_word	propext, Quot.sound

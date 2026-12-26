@@ -1,0 +1,25 @@
+# Final reader’s report on #868 and #2045
+
+26 December 2026 · Independent non-author review for the owner
+
+**Finding.** I found no discrepancy blocking the two scoped information claims. The first decisive result concerns preparation from early data. The enclosing control defeats the same information bound in the other geometry. No complete apparatus or implication for the quantum boundary has been established.
+
+I read the blinding rule first and kept it in force. I compared the decision with the plan, execution scope, selection record, physical analysis, author record, three Lean sources, recorded audits and the critic’s assessment, reproduction source and output. I read the records without running the checks again. This review excludes subsequent packaging and resource accounting. Owner verification remains outstanding.
+
+## What the evidence decides
+
+**A · Preparation.** Both acceptance and the parity guess must be decided from ticks −1, 0 and 1 on the positive side of the first coordinate plane. This includes all 64 sites of the one-sided box and allows even joint processing. At fixed remaining starting entries, the five omitted entries can vary independently. The early trace and the origin at tick 3 are unchanged. The five neighbour values at tick 1 run through 32 assignments. For either value at I, seven give a zero gate and 25 give a one. Each accepted group therefore contributes seven or 25 errors. Fair independent starts give the stated conditional bounds on every positive branch. For the weaker conclusion excluding perfection with finite selectors, the relevant support condition is positive probability for every consistent finite assignment. A high I input at tick 1 has probability 1/2. Testing its effectiveness also uses exterior data. The effective high group has mass 5/32 and still gives each word conditional probability 1/4. A later decision using new data falls outside the exclusion.
+
+**Enclosing challenge.** The cube minus the origin plus (3,0,0) has the same 64 sites by count. All constraints fit. On the independent cut at ticks 0 and 1 the 11 plus 21 fixed entries gain one constraint because the earlier I value determines the omitted origin value at 0. Each case has mass 2⁻³³. The free origin and three negative axial entries at tick 1 give 16 relevant completions per case, all yielding (b,a). Pooling by parity gives 2⁻³² per class and discards 1 − 2⁻³¹ of attempts. This is a positive occurrence rate at the specified location. Rarity does not establish impossibility. The pooling is external, I is low at tick 1 throughout, and the unfiltered receiver law cannot be presumed on this selection.
+
+**B · Comparison.** Whole-history recombination covers every local path, including timing and memory within each colour. A separate acceptance condition in each colour gives rectangular support. Neither advertised support is rectangular. For externally grouped parity classes with the same unfiltered background, a single colour has the same law in both. A joint statistic can separate them. From the inherited disagreement probability 33,011/65,536, the external equality gap is 59,049/1,073,741,824. I did not rederive the inherited channel. No argument here excludes every possible distributed recipient or establishes physical use of that statistic.
+
+The two arrivals at R at ticks 6 and 7 coexist at 7. The critic checked the immediate previous-centre inputs at ticks 8 and 9, with 50 of 64 neighbour assignments complementing each record. At tick 10 the R update takes R[8] as previous centre and the I update takes R[9] as a neighbour. These are separate local links. The checks establish neither end-to-end mediation of a joint effect nor matched removal of the two paths.
+
+**C · Necessary loss.** No calibrated individual alternatives at the common deadline of tick 12, matched comparison and action, or common population after allowed recovery were demonstrated. Passive expiry of the local pair cannot establish necessary loss. Even a destructive revelation would already break hiding.
+
+**Complete counterexample.** None was verified. No single physical trial was shown to connect the enclosing control, the unfiltered signals and the analyst’s equality test. The evidence leaves the attainable region of guessing biases unresolved.
+
+## Formal boundary
+
+The audit records a successful rebuild and kernel replay of all three modules under Lean 4.33.0. The inventory lists 24 public theorems for N1, 19 for Mask and 7 for Enclosing, with only the reported standard axiom dependencies. The decisive statements are `N1.history_splice`, `Mask.fibre`, `Mask.one_sided`, `Enclosing.cut_iff`, `Enclosing.nonvacuous` and `Enclosing.control`. The finite list inequality is the lower bound. The two possible error counts supply the upper bound as well. Passage to the fair product law and interpretation of a usable physical operation remain separate arguments. The revised decision clarifies early selection, the support condition, the background law and the scope of the local update checks.

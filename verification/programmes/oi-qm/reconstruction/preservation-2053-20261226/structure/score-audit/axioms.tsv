@@ -1,0 +1,9 @@
+source	theorem	axioms
+check/Coaction.lean	Coaction.local_bound	none
+check/Coaction.lean	Coaction.universal	propext, Quot.sound
+check/Coaction.lean	Coaction.simultaneous	propext, Quot.sound
+check/Coaction.lean	Coaction.cost	propext, Quot.sound
+check/Coaction.lean	Coaction.exposed	none
+check/Coaction.lean	Coaction.boundary	none
+check/Coaction.lean	Coaction.accounting	none
+check/Coaction.lean	Coaction.exact_cost	propext, Quot.sound
