@@ -1,0 +1,9 @@
+c,h,a = 3705/7552 42/59 1853/2950
+PASS 0<c<1
+PASS cap probabilities >=0
+PASS on the edge h+a=1+p
+PASS antiderivatives
+PASS lower bound increasing in asin
+Bell part >= 0.34314422  p = 0.34000000
+PASS Bell part >= p (rational inequality)
+[cpu 0.412s rc=0]

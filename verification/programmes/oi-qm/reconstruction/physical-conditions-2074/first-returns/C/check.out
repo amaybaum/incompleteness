@@ -1,0 +1,10 @@
+R1 256 tables: |S|<=2+2*#dependences; S=4 with exactly 1 dependence: 8
+   uniform mix: signals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] link weights [Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(1, 4)] (eps/8=1/4)
+R3 one-shot inequality on 4000 random worlds, smallest slack 0
+R2 m=4 random start, signal |bias r| for wait n=0..6: ['8/99', '5/33', '1/33', '4/99', '0', '0', '0'] S=4 for every state
+R2 density 2*lambda: signal exactly 2^-(n+1), n=0..7
+R3 5-bit cyclic register, 8 rounds S=4 (excess/2, total signal given records, entropy): (Fraction(8, 1), Fraction(3, 1), 5.0)
+R3 budget on 1500 random 4-round worlds, smallest slack (numeric): 0.0
+R4 octagon: values of ||u+v||+||u-v|| at vertex pairs: {2*sqrt(2), 2}
+R4 E=(1,1,1,1/5): S=14/5, S^2<8: True
+[cpu 0.821s rc=0]

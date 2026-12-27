@@ -1,0 +1,5 @@
+(1, 0, 0) (0, 0, 1) max deviation 0.0054
+(1, 0, 0) (1, 0, 0) max deviation 0.0084
+(0.6, 0, 0.8) (0.48, 0.6, 0.64) max deviation 0.0027
+(0.8, 0, -0.6) (0, 1, 0) max deviation 0.0102
+[cpu 1.389s rc=0]
