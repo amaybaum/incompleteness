@@ -1,0 +1,6 @@
+# A. Can an observer's ignorance be inherited by everything it builds?
+An apparatus is made of the same uncertain world as the thing it measures. When does a law pass that uncertainty on, so that no device an inside observer can build can hold both of two alternative records, although each alone is attainable (a+b>1 as ALTERNATIVES, no record of the relation)?
+- Formalise: a set R of attainable distributions of (system, apparatus, environment), closed under the law and under what inside observers can do (choose among available devices, use records, discard, repeat, combine).
+- First test: a law that can erase/reset. If inside observers can bring a device to a known state (many states to one), does the limit fail at once? What if resetting only moves the uncertainty elsewhere, or if the reset itself needs a known state?
+- Look for: a necessary and sufficient condition on the law (or on law + start) for the limit to survive EVERY attainable device; one explicit law on each side. Include irreversible and nonlinear laws and unlimited size.
+- Stop: the limit holds only because it was written into the start. Then say which property of the start is needed and whether any law could generate it from generic starts.
