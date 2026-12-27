@@ -1,0 +1,6 @@
+# The coordinator's expectations, written before any calculation or return
+
+- **Exposure:** I know the general literature on dispersive Hawking radiation, and records 01 to 09.
+- **A.** For a flow that is exactly linear, the momentum form has x(k) = (ω − Ω(k))/(κk). The factor from passing k = 0 depends on ω/κ only, so I expect the exact slope, apart from pair creation by the time dependence of the high-k modes (condition iii). For a flow of finite width I expect a non-zero shift at zero frequency that vanishes as ε → 0 as a power of εκ and of the inverse width. So: *GR*'s "exact" isn't general.
+- **B.** If two systems exchange energy at equal frequency and the total energy is additive and conserved, both have the same ratio. A connected net of couplings gives one ratio. I expect a derivation from additivity, stationarity and connected couplings, and that *GR* doesn't state all three.
+- **C.** A count of links with finitely many directions has the density Σ w|n·v|, which is never the same for all n. So no such count depends on area alone. Spheres of different radius share one density, so the exact de Sitter calibration needs only the spherical family. Area alone is needed for local patches, rotating or deformed horizons.

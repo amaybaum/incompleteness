@@ -240,9 +240,9 @@ The structure of the derivation is therefore:
 
 The $\hbar$ being "derived" enters only in the second step (as an unknown to be determined), not in the first step (which provides the geometric input independent of $\hbar$). The derivation is therefore non-circular.
 
-**The lattice-KMS concern.** A related concern is that the KMS periodicity assumes a continuous spacetime, while the framework's substratum is a lattice of spacing $\sqrt{6\sigma}\, l_p$. The lattice introduces corrections to the KMS periodicity of order $(\epsilon\kappa/c^2)^2 \sim 10^{-122}$ at $\sigma = 1$ — far below any observable threshold.
+**The lattice-KMS concern.** A related concern is that the KMS periodicity assumes a continuous spacetime, while the framework's substratum is a lattice of spacing $\sqrt{6\sigma}\, l_p$. The lattice introduces corrections to the KMS periodicity, estimated at order $(\epsilon\kappa/c^2)^2 \sim 10^{-122}$ at $\sigma = 1$ for modes that enter at the cutoff in an adiabatic state ([GR §8.5]) — far below any observable threshold.
 
-The framework's response: trans-Planckian insensitivity (Jacobson, 't Hooft, Verlinde, and others) ensures the result is robust against UV modifications. The continuum KMS periodicity is the dominant contribution; the lattice corrections are negligible at the relevant scales. The gap equation is therefore consistent with the lattice structure rather than requiring strict continuum spacetime.
+The framework's response: results on dispersive Hawking radiation support robustness against UV modifications under the H-Hawking conditions, not all of which are derived ([GR §8.5]). Under them the continuum KMS periodicity is the dominant contribution and the lattice corrections are negligible at the relevant scales. The slope that the gap equation uses is assumed (H-slope, Chapter 7 §7.3). The gap equation is therefore consistent with the lattice structure rather than requiring strict continuum spacetime.
 
 ## C.11 The framework's epistemic status as a structural framework
 
