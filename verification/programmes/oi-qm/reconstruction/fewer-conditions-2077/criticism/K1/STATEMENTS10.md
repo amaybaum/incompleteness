@@ -1,0 +1,3 @@
+# K1, sheet 10 (at most 6 minutes; VERDICT10.md, at most 15 lines; paper only)
+Setting: QG/OUT/THEOREM.md (your changes are in). Claim **2.26**: principle 4 follows from 1, 2, 3, 5, 6, if states that no reading ever tells apart count as the same. Two proofs: B's (QG/B/REPORT4.md, with C's pages and result 18) and the other critic's (end of QG/K2/OWN9.md, five steps, with D2 of QG/K2/OWN2.md or VERDICT2.md, statement 2.11, and the published classification; without result 18).
+First think of a world violating only 4 (3 minutes), then check the five steps. Which proof stands, with which changes? Exact wording for the summary: is "five principles and a frame" right?

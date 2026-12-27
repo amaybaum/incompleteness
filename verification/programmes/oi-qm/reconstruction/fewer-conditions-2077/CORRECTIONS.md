@@ -44,3 +44,14 @@
 | 41 | R7/PROOF, consequence | scope | recording contacts don't select three: irreversible worlds exist in every dimension, even without entanglement; three comes from reversibility. "Nothing covert" must also cover procedures with a fresh partner | K1, K2 |
 | 42 | R8/PROOF | entries | "off" must hold for the whole linked pair, records also given the partner's result; hidden numbers are deviations from the span of products; every dimension other than two and three is excluded by reversibility through result 18, not by records | K1 |
 | 43 | K1/VERDICT4, "one insight in four wordings" | limits | doesn't apply to R8's premises: the real pair satisfies them, so they aren't local tomography in other words | K1 |
+| 44 | L/REPORT3 | "pure pair states are fixed by their joint local statistics: not found" | known: Chiribella, D'Ariano, Perinotti 0908.1583, Def. 33 and Lemma 17. For pure pair states it also implies that a sharp cell is unlinked (Lemma 19) | L |
+| 45 | statements of the two-theory result | novelty | real or complex without local tomography is known as an end point also from Tull 1804.02265, Cor. 9.3 (purification, dagger structure). Only our route can be new | L |
+| 46 | C/REPORT4, Theorem 7 | gap | the contact squared is used after one-cell corrections; those corrections must be allowed laws. Theorem 8 isn't touched: D has a shorter proof that avoids it | D |
+| 47 | C/REPORT4, Theorem 8 | premise to name | the same partner state must be neutral for both contacts | D |
+| 48 | R8, 1.27 | statement | records need only be stated for a free cell: "a pair stays a pair" and "nothing covert" give the rest. For an even number say "all hidden numbers are odd", not "exactly" | K2 |
+| 49 | R9/PROOF, step 4 | missing step | that the partner's answer agrees with the cell's answer for EVERY input: "they disagree" has probability 0 at a and a', so at c, so everywhere | K1 |
+| 50 | R9/PROOF, linked pairs | entries | "linked to nothing" also for a sharp partner beside a pair; the contact acts in the ordinary way given results on cell 2 | K1 |
+| 51 | R9/PROOF, "to be checked" | answer | that some start state makes no record doesn't follow from the rest: exact counterexample with real bits and pair laws of determinant one | K1 |
+| 52 | THEOREM, first draft, step 6 | gap | the contact must be undoable also while the cell is linked; products go to products by principle 3, not by visible statistics | K1, K2 |
+| 53 | THEOREM, first draft, step 8 | gap | principle 5 shows that hidden many-cell numbers never influence joint local readings, not that they are absent. Repaired by induction with step 6 | K1 |
+| 54 | THEOREM, first draft, steps 1 and 7, frame | wording | circular argument for the fixed centre; discrete case spelled out; why the body isn't larger; affine for linked systems beside fresh cells; antiunitary contacts on a tree | K1, K2 |

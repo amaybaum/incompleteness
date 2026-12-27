@@ -1,0 +1,11 @@
+4. one-cell laws that do nothing visible to a free cell: 1 (the identity: True )
+6. half turn about X : one-to-one square roots 2 ; keeping the answer to X : 0 ; mapping it to its opposite: 2
+6. half turn about Z : one-to-one square roots 2 ; keeping the answer to Z : 0 ; mapping it to its opposite: 2
+6. half turn about Y : one-to-one square roots 2 ; keeping the answer to Y : 0 ; mapping it to its opposite: 2
+pure states: pair 60 of them products 36 ; triple 1080
+3. triples with a sharp cell that is linked to the rest: 0
+5. pair states given a result on the third cell that aren't ordinary pair states: 0
+2. contact for each of X,Y,Z: undoable, answer kept, perfect record / none, off = nothing, reversed off = half turn: True
+linked pair: <XX>,<ZZ>,<YY> = 1 1 1 product +1; quantum bits: product -1
+covert world: S_X S_Z S_X S_Z on (x,z): True  on hidden w: flips always: True
+[cpu 0.091s rc=0]
