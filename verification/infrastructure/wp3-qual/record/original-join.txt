@@ -1,0 +1,20 @@
+import BudgetParallel
+import BudgetSerial
+
+namespace WP3
+
+theorem combineChain (a b r s u v cap : Nat) (ha : (a + r) + s ≤ u)
+    (hb : b ≤ v) (fits : u + v ≤ cap) : a + b ≤ cap :=
+  bounded a b u v cap (chain a r s u ha) hb fits
+
+theorem combineChoice (flag : Bool) (a b d u v cap : Nat)
+    (ha : a ≤ u) (hb : b ≤ u) (hd : d ≤ v) (fits : u + v ≤ cap) :
+    cond flag a b + d ≤ cap :=
+  bounded (cond flag a b) d u v cap (select flag a b u ha hb) hd fits
+
+theorem chooseOrJoin (flag : Bool) (a b u v c cap : Nat)
+    (ha : a ≤ u) (hb : b ≤ v) (fits : u + v ≤ cap) (hc : c ≤ cap) :
+    cond flag (a + b) c ≤ cap :=
+  select flag (a + b) c cap (bounded a b u v cap ha hb fits) hc
+
+end WP3

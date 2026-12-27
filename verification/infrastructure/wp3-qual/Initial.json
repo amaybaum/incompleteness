@@ -1,0 +1,89 @@
+{
+  "graph": {
+    "R1Debit": [
+      "Std"
+    ],
+    "R1Pair": [
+      "R1Debit"
+    ],
+    "BudgetParallel": [
+      "R1Pair"
+    ],
+    "BudgetSerial": [
+      "R1Pair"
+    ],
+    "BudgetJoin": [
+      "BudgetParallel",
+      "BudgetSerial"
+    ]
+  },
+  "targets": {
+    "R1.debit": {
+      "module": "R1Debit",
+      "statement": "∀ (paid left cap : Nat), paid + left ≤ cap → paid ≤ cap",
+      "axioms": []
+    },
+    "R1.combine": {
+      "module": "R1Debit",
+      "statement": "∀ (a b u v : Nat), a ≤ u → b ≤ v → a + b ≤ u + v",
+      "axioms": []
+    },
+    "R1.allocation": {
+      "module": "R1Pair",
+      "statement": "∀ (a b ra rb u v cap : Nat), a + ra ≤ u → b + rb ≤ v → u + v ≤ cap → a + b ≤ cap",
+      "axioms": []
+    },
+    "WP3.bounded": {
+      "module": "BudgetParallel",
+      "statement": "∀ (a b u v c : Nat), a ≤ u → b ≤ v → u + v ≤ c → a + b ≤ c",
+      "axioms": []
+    },
+    "WP3.extend": {
+      "module": "BudgetParallel",
+      "statement": "∀ (a b r u c : Nat), a + r ≤ u → b ≤ c → a + b ≤ u + c",
+      "axioms": []
+    },
+    "WP3.joinFour": {
+      "module": "BudgetParallel",
+      "statement": "∀ (a b c d m n cap : Nat), a + b ≤ m → c + d ≤ n → m + n ≤ cap → (a + b) + (c + d) ≤ cap",
+      "axioms": []
+    },
+    "WP3.chain": {
+      "module": "BudgetSerial",
+      "statement": "∀ (a r s cap : Nat), (a + r) + s ≤ cap → a ≤ cap",
+      "axioms": []
+    },
+    "WP3.narrow": {
+      "module": "BudgetSerial",
+      "statement": "∀ (a r c d : Nat), a + r ≤ c → c ≤ d → a ≤ d",
+      "axioms": []
+    },
+    "WP3.select": {
+      "module": "BudgetSerial",
+      "statement": "∀ (flag : Bool) (a b c : Nat), a ≤ c → b ≤ c → cond flag a b ≤ c",
+      "axioms": []
+    },
+    "WP3.combineChain": {
+      "module": "BudgetJoin",
+      "statement": "∀ (a b r s u v cap : Nat), (a + r) + s ≤ u → b ≤ v → u + v ≤ cap → a + b ≤ cap",
+      "axioms": []
+    },
+    "WP3.combineChoice": {
+      "module": "BudgetJoin",
+      "statement": "∀ (flag : Bool) (a b d u v cap : Nat), a ≤ u → b ≤ u → d ≤ v → u + v ≤ cap → cond flag a b + d ≤ cap",
+      "axioms": []
+    },
+    "WP3.chooseOrJoin": {
+      "module": "BudgetJoin",
+      "statement": "∀ (flag : Bool) (a b u v c cap : Nat), a ≤ u → b ≤ v → u + v ≤ cap → c ≤ cap → cond flag (a + b) c ≤ cap",
+      "axioms": []
+    }
+  },
+  "source": {
+    "R1Debit": "eb38e22a301ac70d50d9a18e24c71698ac7fd6b67c534c5adf6fd5e90e9af39f",
+    "R1Pair": "d31ef19b0b7ac313f60c3a5a01680f4015664e7b33b09847025b8492cae1e2d7",
+    "BudgetParallel": "327bb7c8ef771c69c794d03351374582ee704072a3228d48f724fe60919cfc2e",
+    "BudgetSerial": "74266d41d1882b956985fe590376bf77e4c31a9b7db1777c3be8e5e4855f28c4",
+    "BudgetJoin": "b1931a8082c0914e4b13ffad1804adb93942ad704b0ed11ef7a8b9487ef20951"
+  }
+}
