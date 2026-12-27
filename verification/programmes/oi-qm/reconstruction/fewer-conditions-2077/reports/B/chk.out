@@ -1,0 +1,12 @@
+dim M (complex pair) 16  dim V (quaternionic) 28  dim law algebra 36
+E: dim 12 fixed by turns of cell1 6  of cell2 6  of both 0
+products + one law step span 28
+rank of E->M coupling 12
+trace(M E)=0: True
+orbit dimension of a product 12 (HP^3: 12)
+turn of cell 1 moves F: True  F^4==F^2 (|F|<=1): True
+product A^2=4A True rank 4
+linked A^2=4A True rank 4
+correlations of the linked state [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, -1, 0], [0, 0, 0, 0, -1]]
+disc: [1xY, YxX]!=0: True
+[cpu 0.145s rc=0]

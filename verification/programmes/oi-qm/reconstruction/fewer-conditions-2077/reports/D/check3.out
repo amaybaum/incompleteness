@@ -1,0 +1,6 @@
+det 1
+Y13 z2 -> Y23: True ; Y13 -> z1 Y23: True
+killed by y1z2, J1, x1y2, z1y2: [True, True, True, True]
+y1x2 on it = +-2 Y23: True
+Y23 killed by J1,J2,x1y2,z1y2: [True, True, True, True]
+[cpu 0.075s rc=0]
