@@ -1,6 +1,8 @@
 # The six-principle theorem: one proof from start to end
 
-This page puts the pieces of round 2 together. It is a proof on paper. Steps marked **[Lean]** have their algebraic core machine-checked, not their physical reading. The Lean files work with rational numbers and take the facts found on paper in the same step as hypotheses. Steps marked **[published]** quote a theorem from the literature.
+This page puts the pieces of round 2 together. It is the proof on paper. **What it says about states and probabilities is also proved in Lean as a whole, without any published theorem as an input** (`LEAN.md` gives the statement, the hypotheses and the differences). What it says about laws is on paper only.
+
+The marks below belong to the proof on paper. Steps marked **[Lean]** have their algebraic core in the small Lean files of this directory. Those files work with rational numbers and take the facts found on paper in the same step as hypotheses. Steps marked **[published]** quote a theorem from the literature. The Lean proof of the whole takes another way there.
 
 ## Frame
 

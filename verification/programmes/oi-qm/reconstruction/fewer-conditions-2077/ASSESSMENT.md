@@ -22,7 +22,7 @@ Research of 27 December 2026, issue #2077, draft pull request #2078. It continue
 - **It isn't a derivation from observational incompleteness.** None of the six was shown to be forced by the observer being inside. Principle 2 is strong: a contact that records for one starting state, doesn't for another and can be undone is already how a quantum gate behaves.
 - **It isn't "the fewest principles".** Six principles stand on a frame of ordinary assumptions (section 3). Five are enough if two entries are added to the frame (result 49). Other reconstructions have about as many. What changed is the kind: no symmetry, no continuous law and no local tomography is assumed. Principle 6 is, for round cells, the same as "the number of parameters is odd". So the dimension is still chosen by one premise.
 - That real and complex quantum theory are the only solutions without local tomography is known from other premises (Höhn and Wever; Tull). New at most is the route.
-- The proof is on paper. It uses three published theorems: the classification for round cells, Wigner's theorem, and that unitary laws of linked pairs generate all unitary laws. Lean covers algebraic cores, not the whole.
+- **What is proved, and how.** The theorem on states and probabilities is proved in Lean as a whole, from the six principles and the frame, with no published theorem as an input (`LEAN.md`). That the laws reach every unitary law is proved on paper only. The proof on paper uses three published theorems: the classification for round cells, Wigner's theorem, and that unitary laws of linked pairs generate all unitary laws. No specialist has read either proof.
 
 ## 2. Which parts of quantum theory have been reconstructed?
 
@@ -102,7 +102,7 @@ The worlds show what each principle does; some of them break two principles. Tha
 | 42 | **Two theories.** Principles 1, 2, 3, 5 and "whatever looks like nothing is nothing" ⇒ for n ≥ 3 exactly n real or exactly n complex quantum bits | Two critics. It rests on result 18 and the published classification |
 | 43 | **From pairs to n cells without local tomography.** If every linked pair is an exact real pair with all its laws, and a pair stays a pair, the world is exactly n real quantum bits. Key fact: a pure state of a real pair is fixed by its joint local statistics | Two critics; key fact (known) and induction in Lean (abstract form). Its first, wider version was confirmed by one critic and refuted by the other: contacts that couple only one way reach too few states. Recording contacts always couple both ways |
 | 44 | **A second way without principle 3.** Records that leave a whole linked pair alone for the starting state without a record + "if both cells are sharp, the pair is their product" + principle 4 ⇒ for an odd number of parameters nothing is hidden | One critic, same proof found independently; algebraic core in Lean |
-| 45 | **Six principles ⇒ n complex quantum bits**, n ≥ 3, as in section 1. The plain form of principle 2 is enough: the opposite starting state, the neutral behaviour and the half turn follow | Both critics checked every part, and then the whole proof line by line. Their changes are in `THEOREM.md` |
+| 45 | **Six principles ⇒ n complex quantum bits**, n ≥ 3, as in section 1. The plain form of principle 2 is enough: the opposite starting state, the neutral behaviour and the half turn follow | Lean as a whole for states and probabilities (`LEAN.md`). Proof on paper: both critics checked every part, and then the whole line by line. Their changes are in `THEOREM.md` |
 | 46 | **Two questions force three numbers.** Round cells, pair fixed by joint local readings, two reversible recording contacts for different questions of one cell, neutral at the same partner state ⇒ three numbers for that cell, without any turning. There is a contact type for five numbers that shows nothing impossible in a pair; a ring of three cells then has a probability of −50927/273800 | One other investigator as critic, with a shorter proof; exact number recomputed |
 | 47 | **Toy bits** meet all six principles, read for their six sharp states; they fail only "every boundary state" in principle 1. So with three axes only, the list has at least two models: toy bits, and quantum bits limited to three axes | One other investigator as critic, with an own exact program over all 60 pure pairs and 1080 pure triples |
 | 48 | **Hidden states per cell.** If each half turn acts on the hidden states as a fixed table of chances, two half turns that make a turn by 2πk/N in lowest terms need at least N hidden states. The table must be the same at every use | One other investigator as critic, same proof found independently |
@@ -158,7 +158,9 @@ Reconstructions of quantum theory exist since Hardy (2001), Dakić and Brukner (
 | Pairs fixed locally + a pair stays a pair ⇒ n cells fixed locally | It's an abstract statement |
 | One pure cell forces a product, in any dimension; a linear law on cell states that keeps both balls sends products to products; averaging step of 33; abstract core of 31; core identities of 27 | The theorems as a whole |
 
-**No result is in Lean as a whole.** The table lists the cores. All files use rational numbers, integers or finite tables. Every step that quotes a published theorem is on paper only.
+**Result 45 is in Lean as a whole for states and probabilities** (`LEAN.md`): for every number of cells the states are exactly the density matrices, with the trace rule for one-cell readings. A model of quantum bits in Lean shows that the hypotheses don't contradict each other. This proof uses real and complex numbers and Mathlib, and quotes no published theorem.
+
+**No other result is in Lean as a whole.** The table lists their cores and those of the proof on paper. These files use rational numbers, integers or finite tables. For the other results, every step that quotes a published theorem is on paper only.
 
 ## 9. Shortest remaining path from observational incompleteness
 
@@ -197,10 +199,8 @@ The coordinator isn't blind: they had read public topic lists and earlier exchan
 
 ## 12. Recommended next step
 
-One further research round isn't the most useful step now. In this order:
+The full machine check of the main theorem is done (`LEAN.md`). No specialist was available for an outside check, so whether results 39, 41 and 45 are new stays open. The comparison to make is with Alfsen and Shultz's books and with the work on controlled laws.
 
-1. **Outside check.** A specialist in reconstructions of quantum theory should read `THEOREM.md` and compare results 39, 41 and 45 with Alfsen and Shultz's books and with the work on controlled laws. That decides whether they are new.
-2. **Full machine check.** Steps 1 to 6 of the theorem use only finite-dimensional geometry and could be formalised as a whole. Steps 7 and 8 would need the published classification as a stated input. This needs a Mathlib build in continuous integration.
-3. **One research question,** if research continues: does an observer inside a one-to-one world have records that can be undone, and a sharp starting state for which no record is made? The toy bits show that knowledge limits kept by the laws can give this in a small world. Whether being inside enforces such limits is open.
+**One research question** is left, if research continues: does an observer inside a one-to-one world have records that can be undone, and a sharp starting state for which no record is made? The toy bits show that knowledge limits kept by the laws can give this in a small world. Whether being inside enforces such limits is open.
 
-No premise should be adopted before the first point is settled.
+The Lean proof doesn't bear on this question. It shows what follows from the principles, not why they should hold. No premise is adopted.

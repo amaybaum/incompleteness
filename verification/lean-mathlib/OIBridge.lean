@@ -303,8 +303,14 @@ import OIBridge.CellsHidden
 import OIBridge.CellsKeep
 import OIBridge.CellsLaw
 import OIBridge.CellsMirror
+import OIBridge.CellsModel
 import OIBridge.CellsPauli
 import OIBridge.CellsPure
+import OIBridge.CellsQBits
+import OIBridge.CellsQPrin
+import OIBridge.CellsQSharp
+import OIBridge.CellsQWorld
+import OIBridge.CellsQu
 import OIBridge.CellsQuarter
 import OIBridge.CellsQuarterK
 import OIBridge.CellsReach
