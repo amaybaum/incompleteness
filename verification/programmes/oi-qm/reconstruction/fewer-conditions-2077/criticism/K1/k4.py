@@ -7,7 +7,7 @@ for m in (1,2,3):
     basis=[I,z]+[x(c*np.eye(m)[a]) for a in range(m) for c in (1,1j)]
     B=np.array([np.kron(a,b).ravel() for a in basis for b in basis]).T
     v,w=[rng.normal(size=m)+1j*rng.normal(size=m) for _ in 'ab']
-    g=np.kron(I,I)-2*np.kron(P,P); c=lambda U,A:U@A@U.conj().T
+    g=np.kron(I,I)-2*np.kron(P,P); c=lambda U,A:U@A @ U.conj().T
     s=[np.allclose(c(g,np.kron(x(v),I)),np.kron(x(v),z)),np.allclose(c(g,np.kron(x(v),x(w))),np.kron(x(1j*v),x(1j*w)))]
     th=0.7; U=np.eye(n*n)+(np.exp(1j*th)-1)*np.kron(P,P)
     res=0

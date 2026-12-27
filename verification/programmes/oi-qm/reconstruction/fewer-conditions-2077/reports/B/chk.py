@@ -65,8 +65,8 @@ g=[np.kron(X,X),np.kron(X,Y),np.kron(X,Z),np.kron(Y,I),np.kron(Z,I)]
 assert all((g[a]@g[b]+g[b]@g[a]==2*(a==b)*np.eye(4)).all() for a in range(5) for b in range(5))
 o=np.eye(4)
 prod=np.kron(o+g[0],o+g[1])              # 4 x projector, small Gaussian integers: floats exact
-S=(np.kron(o,o)-np.kron(g[3],g[3])-np.kron(g[4],g[4])-np.kron(X@Y@np.eye(2) if 0 else np.kron(X,I),np.kron(X,I)))
+S=(np.kron(o,o)-np.kron(g[3],g[3])-np.kron(g[4],g[4])-np.kron(X@Y @ np.eye(2) if 0 else np.kron(X,I),np.kron(X,I)))
 for n,A in (('product',prod),('linked',S)): print(n,'A^2=4A',(A@A==4*A).all(),'rank',int(round(np.trace(A).real))//4)
-C=[[int(round((np.trace(S@np.kron(a,b))/16).real)) for b in g] for a in g]; print('correlations of the linked state',C)
+C=[[int(round((np.trace(S @ np.kron(a,b))/16).real)) for b in g] for a in g]; print('correlations of the linked state',C)
 # ---- 3. d=2 in the complex pair: Y x V moves under a turn of cell 2 alone
 print('disc: [1xY, YxX]!=0:',(com(np.kron(I,Y),np.kron(Y,X))!=0).any())

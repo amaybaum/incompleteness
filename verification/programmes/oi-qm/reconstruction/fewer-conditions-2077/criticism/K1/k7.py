@@ -4,8 +4,8 @@ I=np.eye(2);X=np.array([[0,1],[1,0.]]);Y=np.array([[0,-1j],[1j,0]]);Z=np.diag([1
 def run(ref,v,s=1):   # ref: pair state 4x4; partner real pure v
     r=np.kron(ref,np.outer(v,v)); P0=np.diag([1,0.]);P1=np.diag([0,1.])
     g=np.kron(np.kron(P0,I),I)+np.kron(np.kron(P1,I),X)
-    o=(g@r@g.T).reshape(4,2,4,2); return np.einsum('aibi->ab',o)
-H=lambda r:np.trace(r@np.kron(J,J)).real
+    o=(g@r @ g.T).reshape(4,2,4,2); return np.einsum('aibi->ab',o)
+H=lambda r:np.trace(r @ np.kron(J,J)).real
 psi=np.array([1,0,0,1.])/2**.5; rho=np.outer(psi,psi)
 b=2**-.5
 for n,v in dict(r=[1,0],rp=[0,1],w=[b,b],wp=[b,-b]).items(): print("real pair, partner",n,"H before/after",round(H(rho),3),round(H(run(rho,np.array(v))),3))

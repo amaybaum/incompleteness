@@ -240,3 +240,4 @@ c52e78ed749106629a68d151190854d914aacacb4ebaec0fac20fb51ec109277  K1/VERDICT5.md
 8c74e86974112de7ec26e9bf5bc61742f7ee71bf730feb0b6e6e02c8842a897c  OUT/THEOREM.md
 053ddeff52d3c375449ae37706901b7ee5cd185eb293f5c1e2d41b164e7d0a91  OUT/LITERATURE.md
 c92de64767b9ee44d3fd00de612a00f933ece90908dd328ef12673f35592abb1  OUT/ASSESSMENT.md
+Note: in the published copies of criticism/K1/k4.py, criticism/K1/k7.py and reports/B/chk.py, spaces were added around the matrix product sign, because a repository check read it as an e-mail address. The programs are the same (compared as syntax trees).
