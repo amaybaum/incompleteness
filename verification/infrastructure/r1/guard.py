@@ -94,11 +94,13 @@ class Meter:
     def run(self, key, group, limit, cmd, cwd, env, read=(), cancel=False):
         # A non-refundable reservation before every fork. There is no sharing
         # of unused time with later workers in this batch.
+        require(0 < limit <= resource.getrlimit(resource.RLIMIT_CPU)[1], "inherited CPU limit")
         reserve = limit + 1
         require(key not in [j["id"] for j in self.rows], "duplicate ticket")
         require(self.left[group] >= reserve, "no allocation")
         self.left[group] -= reserve
         start = time.monotonic()
+        utc_start = time.time()
         report = cwd.parent / (key + ".txt")
         with report.open("xb") as log:
             pid = os.fork()
@@ -141,7 +143,7 @@ class Meter:
                     break
                 time.sleep(0.01)
         cpu = usage.ru_utime + usage.ru_stime
-        row = dict(id=key, group=group, cpu_hard_s=limit, reserved_s=reserve,
+        row = dict(id=key, utc_epoch=utc_start, group=group, cpu_hard_s=limit, reserved_s=reserve,
                    exit=os.waitstatus_to_exitcode(status), reason=reason,
                    soft_cpu_s=limit * 0.75, wall_s=time.monotonic() - start, user_s=usage.ru_utime,
                    system_s=usage.ru_stime, cpu_s=cpu, output_sha256=digest(report),

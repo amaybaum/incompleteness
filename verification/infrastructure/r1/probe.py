@@ -15,6 +15,9 @@ sys.path.insert(0, str(here))
 from guard import Meter, digest, hard, require
 from control import controls
 
+EXPECTED_PARENT = "9dddd49742d76290523112e0dec4d75ca5ff51fa"
+EXPECTED_PRIOR = "7577d191d64c214db0fe18f1592e145168cf03b679d2792b7285ace9b586d5a5"
+EXPECTED_PHASE = "clean"
 BRANCH = "ci/qm-r1-metered-verification"
 REPO = "amaybaum/incompleteness"
 BASE = "e32ddbdb21bfc13af19d3c0856761958b3ad71fc"
@@ -42,6 +45,9 @@ def bundle():
 
 def admit(event, attempt, ticket, used, now):
     p = event["pull_request"]
+    require(event["number"] == 2068 and event["sender"]["login"] == "amaybaum"
+            and os.environ["GITHUB_ACTOR"] == "amaybaum"
+            and os.environ["GITHUB_REF"] == "refs/pull/2068/merge", "identity")
     phase, head, source, expiry, previous = ticket.split()
     require(event["action"] in ("opened", "synchronize") and attempt == "1", "event")
     require(p["head"]["repo"]["full_name"] == REPO == p["base"]["repo"]["full_name"]
@@ -53,6 +59,8 @@ def admit(event, attempt, ticket, used, now):
             or (phase != "primary" and event["action"] == "synchronize"
                 and re.fullmatch("[0-9a-f]{64}", previous)), "parent")
     require(head not in used, "duplicate admission")
+    require(event["before"] == EXPECTED_PARENT and event["after"] == head
+            and previous == EXPECTED_PRIOR and phase == EXPECTED_PHASE, "series")
     used.add(head)
     return phase, previous
 
@@ -78,12 +86,24 @@ def inventory(text):
 
 def receipt(q):
     require(q.get("schema") == 1 and q.get("result") == "pass", "status")
-    require(set(q.get("inventory", {})) == set(TARGET), "incomplete")
-    require(q.get("replayed") == UNITS, "replay list")
-    require([r["id"] for r in q["jobs"]] == ["deny","overflow","cancel","version",
-            "build-R1Debit","check-R1Debit","build-R1Pair","check-R1Pair","inventory"],
-            "job sequence")
-    require(all(r["exit"] == 0 and r["reaped"] for r in q["jobs"][3:]), "exit")
+    require({"toolchain", "grant", "host", "ticket", "checkouts", "object_sha256",
+             "worker_controls", "admission_controls", "inventory", "replayed", "pins"} <= q.keys(),
+            "incomplete")
+    require(q["toolchain"] == PINS and q["pins"] == bundle()[1]
+            and q["host"]["RUN_ATTEMPT"] == "1" and q["host"]["JOB"] == "bridge"
+            and q["prior"] == EXPECTED_PRIOR and q["phase"] == EXPECTED_PHASE
+            and q["parent"] == EXPECTED_PARENT, "bad identity")
+    require(set(q["inventory"]) == set(TARGET) and len(q["checkouts"]) == 2, "coverage")
+    require(q["replayed"] == UNITS and set(q["object_sha256"]) == set(UNITS), "replay list")
+    require(q["worker_controls"] == q["admission_controls"] == q["distribution_check"]
+            == q["axiom_control"] == "pass", "missing control")
+    jobs = ["deny","overflow","cancel"] + [n+"-"+k for n in ["first","fresh"] for k in
+            ["version", "build-R1Debit","check-R1Debit","build-R1Pair","check-R1Pair","inventory"]]
+    require([r["id"] for r in q["jobs"]] == jobs, "job sequence")
+    limits = [1]*3 + [1,2,2,2,2,2]*2
+    require(all(r["reaped"] and r["cpu_s"] <= r["reserved_s"] == lim+1
+                and lim == r["cpu_hard_s"] for r,lim in zip(q["jobs"],limits)), "meter")
+    require(all(r["exit"] == 0 and not r["reason"] for r in q["jobs"][3:]), "exit")
 
 
 def refused(code, fn):
@@ -125,6 +145,28 @@ def main(out, meter):
     base = Path.home()/".elan/toolchains/leanprover--lean4---v4.33.0"
     require(len(PINS) == 6 and all(digest(base/f) == s for f,s in PINS.items()), "distribution")
     out["distribution_check"] = "pass"
+    require(resource.getrlimit(resource.RLIMIT_CPU)[1] == 2, "parent limits")
+    out.update(run_author=os.environ["GITHUB_ACTOR"], event_sender=event["sender"]["login"],
+               workflow_ref=os.environ["GITHUB_WORKFLOW_REF"], nonce=EXPECTED_PHASE+":"+out["head"],
+               parent=EXPECTED_PARENT, pull=event["number"], actions_ref=os.environ["GITHUB_REF"],
+               checkout=os.environ["GITHUB_SHA"], grant=dict(lean=34,other_workers=6,parent=3))
+    out["checkouts"] = []
+    for tag in ["first", "fresh"]:
+        replica = dict(tag=tag, replayed=[], diagnostics={}, object_sha256={})
+        out["checkouts"].append(replica)
+        verify(replica, meter, base, expected, files, tag == "first")
+    first, fresh = out["checkouts"]
+    for key in ["inventory", "replayed", "object_sha256", "axiom_control"]:
+        require(first[key] == fresh[key], "disagreement "+key)
+        out[key] = first[key]
+    out.update(result="pass", worker_controls=first["worker_controls"])
+    receipt(out)
+    for remove in ["toolchain", "grant", "host", "ticket", "checkouts", "object_sha256",
+                   "worker_controls", "admission_controls", "inventory", "replayed", "pins"]:
+        refused("incomplete", lambda: receipt({k:v for k,v in out.items() if k!=remove}))
+
+
+def verify(out, meter, base, expected, files, first):
     with tempfile.TemporaryDirectory() as tmp:
         parent = Path(tmp)
         inputs = parent/"src"
@@ -134,13 +176,15 @@ def main(out, meter):
         for name, value in files.items():
             (inputs/name).write_text(value)
         require(not list(work.iterdir()), "dirty output")
-        controls(meter, work)
-        out["worker_controls"] = "pass"
+        if first:
+            controls(meter, work)
+            out["worker_controls"] = "pass"
+        require(not list(work.iterdir()), "controls modified output")
         paths = ["/usr", "/lib", "/lib64", "/etc/ld.so.cache", "/dev/urandom", base, inputs]
         env = dict(LEAN_SYSROOT=str(base), LEAN_PATH=str(work), LEAN_NUM_THREADS="1",
                    LANG="C.UTF-8", HOME=str(work), TMPDIR=str(work))
         def run(key, seconds, exe, *argv):
-            row, output = meter.run(key, "lean", seconds, [str(base/"bin"/exe), *argv],
+            row, output = meter.run(out["tag"]+"-"+key, "lean", seconds, [str(base/"bin"/exe), *argv],
                                     work, env, paths)
             out["diagnostics"][key] = output[:6000]
             require(row["exit"] == 0 and not row["reason"], key)
@@ -155,7 +199,7 @@ def main(out, meter):
             require([a for a in text.splitlines() if a.startswith("replaying ")] ==
                     ["replaying "+mod], "unexpected replay scope")
             out["replayed"].append(mod)
-        raw = run("inventory", 4, "lean", "-j1", "-R", str(inputs), str(inputs/FY[2]))
+        raw = run("inventory", 2, "lean", "-j1", "-R", str(inputs), str(inputs/FY[2]))
         out["inventory"] = inventory(raw)
         bad = re.sub(r"^'R1.debit' .*", "'R1.debit' depends on axioms: [sorryAx]", raw, flags=re.M)
         refused("axiom", lambda: inventory(bad))
@@ -163,15 +207,15 @@ def main(out, meter):
         require(all(digest(inputs/f) == expected[f] for f in FY), "input mutation")
         require(all(digest(work/(m+".olean")) == out["object_sha256"][m] for m in UNITS),
                 "object mutation")
-        out["result"] = "pass"
-        receipt(out)
+        require(sorted(w.name for w in work.glob("*.olean")) == ["R1Debit.olean", "R1Pair.olean"],
+                "extra object")
 
 
 if __name__ == "__main__":
     start = time.monotonic()
     hard(resource.RLIMIT_CPU, 2)
     output = Path(os.environ["RUNNER_TEMP"])/"r1-receipt.json"
-    ledger = Meter({"lean": 19, "other": 6}, isolated=True)
+    ledger = Meter({"lean": 34, "other": 6}, isolated=True)
     q = dict(schema=1, start=utc(), result="incomplete", jobs=ledger.rows,
              host={k: os.environ.get("GITHUB_"+k) for k in
                    ("RUN_ID", "RUN_ATTEMPT", "SHA", "JOB", "EVENT_NAME", "WORKFLOW_SHA")})

@@ -23,7 +23,21 @@ print('checked')
                          work, {}, ["/usr", "/lib", "/lib64", "/etc/ld.so.cache"], cancel)
     a, note = run("deny", checks)
     require(a["exit"] == 0 and note.strip() == "checked", str(a) + note[:150])
-    b, _ = run("overflow", "while True: pass")
+    # One single-process ticket. A refused fork, then multiple live threads
+    # must still exhaust one shared user+system allowance.
+    stress = """
+import os, threading
+try: os.fork()
+except PermissionError: pass
+else: raise RuntimeError("forked")
+def busy():
+    while True: pass
+threading.Thread(target=busy, daemon=True).start()
+print("thread live", flush=True)
+busy()
+"""
+    b, trace = run("overflow", stress)
+    require(trace.strip() == "thread live", "thread control")
     require(b["exit"] in (-signal.SIGPROF, -signal.SIGKILL) and 0.5 < b["cpu_s"] <= 1.9 and not b["reason"],
             "hard CPU overrun did not stop")
     c, _ = run("cancel", "import time;time.sleep(90)", True)
