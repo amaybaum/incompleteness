@@ -1692,6 +1692,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The KMS periodicity is a *geometric* condition (Euclidean sm..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Two key gauge-theoretic results from Chapter 5 are presented..."
     },
     {
@@ -2061,6 +2065,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *Step 4.* The KMS periodicity $\\tau_K = 2\\pi c / \\kappa$ fol..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The crucial point.** The KMS periodicity does *not* assume..."
     },
     {
       "ok": true,

@@ -217,7 +217,7 @@ $$\boxed{\hbar = \frac{c^3 \epsilon^2}{4G\sigma}}$$
 
 The derivation is a gap equation: the ratio $\epsilon^2/\sigma$ is the free input, $\hbar$ is the output. The gap equation calibrates the action scale conditional on identifying the two transition slopes. Fixed-basis data alone leave the energy scale and the physical QFT reconstruction open.
 
-The KMS periodicity is a *geometric* condition (Euclidean smoothness at the horizon), not a quantum condition; it does not assume $\hbar$. The $\hbar$ enters only through the emergent QFT's *interpretation* of this periodicity as a temperature. The matching is therefore between a geometric quantity (periodicity) and an emergent quantity (temperature), not between two quantities that both assume $\hbar$.
+The KMS periodicity is a *geometric* condition (Euclidean smoothness at the horizon), not a quantum condition; it does not assume $\hbar$. The $\hbar$ enters only through the emergent QFT's *interpretation* of this periodicity as a temperature. The matching is therefore between the classical temperature $T_{\text{cl}}$, which contains no $\hbar$, and the emergent temperature $T_Q=\hbar/(k_B\tau_K)$, in which $\tau_K$ is geometric and $\hbar$ is the unknown.
 
 ## B.5 Anomaly cancellation and unique hypercharges
 
