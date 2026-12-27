@@ -1,0 +1,4 @@
+'exchange_needs_noncommuting' does not depend on any axioms
+'no_time_space_swap' depends on axioms: [propext, Quot.sound]
+'swap_ok_in_one_dim' depends on axioms: [propext, Quot.sound]
+[exit 0, 0.33 CPU s; D lean used 1.27 of 20]
