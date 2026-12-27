@@ -25,6 +25,8 @@
 
 [08](08-gr-corrections/CORRECTIONS.md) is the inventory and review of six further corrections in *GR* and the book.
 
+[09](09-gr-closing-text/CLOSING.md) is the inventory and review of the remaining small text corrections, with two versions of Ω_m for the owner's decision.
+
 [J1 at first order, second order and exactly](04-horizon-calibration/J1-ORDERS.md) was added after record 04. It separates what the three strengths of J1 give.
 
 ## What the conclusions rest on

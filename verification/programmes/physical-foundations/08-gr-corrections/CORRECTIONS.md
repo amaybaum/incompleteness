@@ -2,7 +2,7 @@
 
 **Goal link:** [#1067](https://github.com/amaybaum/incompleteness/issues/1067), [#1068](https://github.com/amaybaum/incompleteness/issues/1068). Branch `revision/gr-corrections-1067-20261227`. It builds on [#2065](https://github.com/amaybaum/incompleteness/pull/2065), which is on main (merge commit `042fdfeb112bd2232ababa96c4a95cda94954a27`).
 
-**Standing.** A proposal for the text, prepared with the owner's authorization of 27 December 2026. It is adopted only by a separate owner decision to merge. Author and readers belong to one AI family; there is no outside confirmation.
+**Standing.** Accepted by the owner, with version A of section 3, and on main since 27 December 2026 (merge commit `fd12f9fd654b5f058d2cf5cc433230a27fefd774`). Author and readers belong to one AI family; there is no outside confirmation.
 
 # 1. The corrections
 
@@ -45,7 +45,7 @@ Main says "any finite deterministic substratum" in line 638, but the theorem in 
 
 Stochastic and nonlinear are different things: a deterministic rule can be nonlinear, and a stochastic one can be linear on probabilities.
 
-**The scope was put to the owner, who accepted version A in principle on 27 December 2026.** The merge needs a separate approval of the exact commit. Kept with it: part (a) doesn't need fundamental determinism or a finite total system; part (b) keeps the finite system and the conserved energy shell through H-count as it is defined; stochastic and nonlinear are different; the symmetric rate ratio must be shown wherever the microreversibility argument doesn't apply. The whole calibration isn't claimed for arbitrary infinite or stochastic systems.
+**The scope was put to the owner, who accepted version A on 27 December 2026.** Kept with it: part (a) doesn't need fundamental determinism or a finite total system; part (b) keeps the finite system and the conserved energy shell through H-count as it is defined; stochastic and nonlinear are different; the symmetric rate ratio must be shown wherever the microreversibility argument doesn't apply. The whole calibration isn't claimed for arbitrary infinite or stochastic systems.
 
 | Version | What the paper then claims |
 |---|---|
@@ -94,7 +94,7 @@ Passed on the final text: history narration, repeated paragraphs, withdrawn clai
 
 # 8. Open points and their kind
 
-None of these is changed here. Each stays open in the issue named. V numbers are those of [SUPPORT.md](../SUPPORT.md), proposal numbers those of section 11 of [record 06](../06-gr-dependency-audit/REPORT.md).
+None of these is changed here. Each stays open in the issue named, except where [record 09](../09-gr-closing-text/CLOSING.md) settles it. V numbers are those of [SUPPORT.md](../SUPPORT.md), proposal numbers those of section 11 of [record 06](../06-gr-dependency-audit/REPORT.md).
 
 | Where | Open point | Kind | Issue |
 |---|---|---|---|

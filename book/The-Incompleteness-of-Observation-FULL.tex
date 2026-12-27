@@ -9242,10 +9242,12 @@ dynamics. The classical temperature uses the horizon first law and
 boundary count. The calibration of \(\hbar\), \(\epsilon\) and the
 \(1/4\) coefficient adds H-count, H-slope on identified transitions and
 symmetric detailed-balance rates. Interpreting the dark-sector budget
-requires a physical source and the supplied baryon fraction. The MOND
-scale and crossover require the de Sitter temperature, heat input and
-the imported factor from Verlinde. The interpolation profile and Hawking
-greybody factors require further dynamical results.
+requires a physical source and the supplied baryon fraction. The
+displacement account of the MOND scale and crossover requires the de
+Sitter temperature and the heat input; the values use the imported
+factor from Verlinde and do not contain the displaced entropy. The
+interpolation profile and Hawking greybody factors require further
+dynamical results.
 
 The action-scale relation holds for any horizon construction meeting its
 thermal and counting conditions. It gives
@@ -11497,9 +11499,12 @@ conditions of Chapter 7 §7.3, the dynamical form of the dissolution is
 conditional on the coupling theorem of {[}GR §6.2{]}, and the Type II
 running-vacuum form is not derived (Chapter 7 §7.8). The MOND
 acceleration scale \(a_0 = cH/6\) and the baryonic Tully-Fisher relation
-are Tier 2 results at Level G2, inheriting the conditions on the de
-Sitter temperature with the factor imported from Verlinde. The MOND
-interpolation steepness is Tier 3 at Level G3.
+are Tier 2 results at Level G2. Their displacement account inherits the
+conditions on the de Sitter temperature and the heat input \(Q=M_Bc^2\);
+the values use the factor imported from Verlinde and, for the
+Tully-Fisher relation, the deep-regime law, and do not contain the
+displaced entropy. The MOND interpolation steepness is Tier 3 at Level
+G3.
 
 \emph{Chapter 8 (JUNO and Neutrino Sector).} The leading solar and
 atmospheric angles use Condition 2, the separate normalization
@@ -15775,12 +15780,13 @@ Bekenstein-Hawking entropy bound (Chapter 7 §7.5) limits the information
 content of any region; the BQP characterization limits the computational
 power of any embedded observer under §14.4's model; the entropy bound
 follows from the framework's commitments at the substratum level, under
-the conditions of the horizon calibration (H-count, H-slope, H-frame,
-the H-Hawking conditions, local boost structure at the horizon and the
-symmetric detailed-balance rate ratio; {[}GR §8.5(b){]}), the
-computational bound from those commitments joined to the explicit model.
-The connection unifies the information-theoretic and computational
-bounds under a common structural framework.
+the conditions of the horizon calibration (H-count, H-slope on
+identified transitions and the symmetric detailed-balance rate ratio
+with the shell weights to first order, where H-frame, the H-Hawking
+conditions and local boost structure at the horizon support H-slope;
+{[}GR §8.5(b){]}), the computational bound from those commitments joined
+to the explicit model. The connection unifies the information-theoretic
+and computational bounds under a common structural framework.
 
 \emph{Connection to Deutsch's jump-to-universality concept.} The
 reframing also instantiates a specific structural pattern Deutsch
@@ -23748,13 +23754,18 @@ shows that the visible transition data from which the emergent QFT is
 reconstructed are fixed, up to \(\mathcal{O}(t/\tau_{BD})\), by these
 same \(V \times B\) dynamics; the matching does not use it, the
 identification of the two descriptions' transitions being part of
-H-slope. Temperature is a state property; two complete descriptions of
-the same modes cannot assign different temperatures without logical
-contradiction. The matching \(T_{\text{cl}}=T_Q\) identifies the slopes
+H-slope. Equality of the two temperatures does not follow from this
+alone. It requires that both descriptions refer to the same operational
+transitions and that their slopes agree there. H-slope assumes the
+identification of the transitions and their frequency slope; the slope
+on the classical side requires H-count and the symmetric
+detailed-balance rate ratio with the shell weights to first order ({[}GR
+§§2.3, 7.3{]}). The matching \(T_{\text{cl}}=T_Q\) identifies the slopes
 on the same transitions by \(\tau_K=\hbar\beta_E\), where
-\(\beta_E=(k_B T_{\text{cl}})^{-1}\). It requires H-count and H-slope,
-with the same operational transitions and the stated horizon conditions
-(Chapter 7 §7.3 and {[}GR §§2.3, 8.5{]}). This gives
+\(\beta_E=(k_B T_{\text{cl}})^{-1}\). It requires H-count, H-slope on
+the same operational transitions and the symmetric detailed-balance rate
+ratio; the horizon conditions support H-slope (Chapter 7 §7.3 and {[}GR
+§§2.3, 8.5{]}). This gives
 \[\frac{c^2 \epsilon^2 \kappa}{8\pi G \sigma} = \frac{\hbar \kappa}{2\pi c}\]
 
 For transition rates satisfying detailed balance,
@@ -23775,13 +23786,16 @@ action scale conditional on identifying the two transition slopes.
 Fixed-basis data alone leave the energy scale and the physical QFT
 reconstruction open.
 
-The KMS periodicity is a \emph{geometric} condition (Euclidean
-smoothness at the horizon), not a quantum condition; it does not assume
-\(\hbar\). The \(\hbar\) enters only through the emergent QFT's
-\emph{interpretation} of this periodicity as a temperature. The matching
-is therefore between a geometric quantity (periodicity) and an emergent
-quantity (temperature), not between two quantities that both assume
-\(\hbar\).
+The Euclidean period \(\tau_K\) is fixed by a \emph{geometric} condition
+(smoothness of the Wick-rotated metric at the horizon), not by a quantum
+condition, and it does not assume \(\hbar\). That the emergent state is
+KMS with this period does not follow from the geometry; it requires the
+H-Hawking conditions and H-spectrum. The \(\hbar\) enters only through
+the emergent QFT's \emph{interpretation} of this period as a
+temperature. The matching is therefore between the classical temperature
+\(T_{\text{cl}}\), which contains no \(\hbar\), and the emergent
+temperature \(T_Q=\hbar/(k_B\tau_K)\), in which \(\tau_K\) is geometric
+and \(\hbar\) is the unknown.
 
 \hypertarget{b.5-anomaly-cancellation-and-unique-hypercharges}{%
 \subsection{B.5 Anomaly cancellation and unique
@@ -25624,34 +25638,37 @@ dimensionless coefficient \(\beta\). This is a consistency check: the
 functional form is fixed by the matching of Step 4, which also fixes
 \(\beta\).
 
-\emph{Step 4.} The KMS periodicity \(\tau_K = 2\pi c / \kappa\) follows
+\emph{Step 4.} The Euclidean period \(\tau_K = 2\pi c / \kappa\) follows
 from Euclidean regularity of the metric at the horizon --- a
-\emph{geometric} condition, not a quantum one. The emergent QFT
-interprets this periodicity as a temperature
+\emph{geometric} condition, not a quantum one. That the emergent state
+is KMS with this period does not follow from the geometry; it requires
+the H-Hawking conditions and H-spectrum ({[}GR §2.3, §8.5{]}). The
+emergent QFT then interprets this period as a temperature
 \(T_Q = \hbar \kappa / (2\pi c k_B)\) with \(\hbar\) initially unknown.
 Matching \(T_Q\) to the classical temperature
 \(T_{\text{cl}} = c^2 \epsilon^2 \kappa / (8\pi G k_B \sigma)\), with
 \(\sigma\) the entropy of one boundary mode, fixes
 \(\beta = 1/(4\sigma)\).
 
-\textbf{The crucial point.} The KMS periodicity does \emph{not} assume
+\textbf{The crucial point.} The Euclidean period does \emph{not} assume
 \(\hbar\). (It does presuppose emergent local boost structure at the
 horizon --- a separate, declared dependency, {[}GR §8.5{]} --- which is
 a Lorentz-sector condition, not a quantum one.) It assumes the
 Wick-rotated metric is smooth at the horizon, which is a condition on
 the geometry (the imaginary-time geometry must close smoothly at the
 horizon to avoid a conical singularity). The \(\hbar\) enters only
-through the emergent QFT's interpretation of this periodicity as a
-temperature. The matching is between a \emph{geometric} quantity
-(periodicity) and an \emph{emergent} quantity (temperature), not between
-two quantities that both assume \(\hbar\).
+through the emergent QFT's interpretation of this period as a
+temperature. The matching is between the classical temperature
+\(T_{\text{cl}}\), which contains no \(\hbar\), and the emergent
+temperature \(T_Q=\hbar/(k_B\tau_K)\), in which \(\tau_K\) is
+\emph{geometric} and \(\hbar\) is the unknown.
 
-The structure of the derivation is therefore: - Geometry → KMS
-periodicity (no \(\hbar\) used). - Emergent QFT → temperature from KMS
-periodicity (with \(\hbar\) as unknown). - Classical-temperature
-matching → \(\hbar\) fixed in terms of \(\epsilon\) (conditional on
-H-slope, Chapter 7 §7.3, and the further conditions of {[}GR
-§8.5(b){]}).
+The structure of the derivation is therefore: - Geometry → Euclidean
+period (no \(\hbar\) used). - Emergent QFT, KMS with this period under
+the H-Hawking conditions and H-spectrum → temperature (with \(\hbar\) as
+unknown). - Classical-temperature matching → \(\hbar\) fixed in terms of
+\(\epsilon\) (conditional on H-slope, Chapter 7 §7.3, and the further
+conditions of {[}GR §8.5(b){]}).
 
 The \(\hbar\) being ``derived'' enters only in the second step (as an
 unknown to be determined), not in the first step (which provides the
@@ -27682,4 +27699,4 @@ convergence in proteins. In: V. Bryson \& H. J. Vogel (eds.),
 {[}Origin of the molecular clock hypothesis.{]}
 
 \end{document}
-% source-sha256: 16a59a83a25f86d710517533a30c1ea779590144371a9257601f7caac9745b39
+% source-sha256: d7632d01a812f521a861845cf74c2c86a66aad450c6b8629d929176025d7c58b

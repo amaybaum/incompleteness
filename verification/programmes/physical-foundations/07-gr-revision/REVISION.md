@@ -1,8 +1,8 @@
 # Revision of the horizon calibration in *GR* and the book: inventory and review
 
-**Goal link:** [#1067](https://github.com/amaybaum/incompleteness/issues/1067), [#1068](https://github.com/amaybaum/incompleteness/issues/1068). Draft [#2065](https://github.com/amaybaum/incompleteness/pull/2065).
+**Goal link:** [#1067](https://github.com/amaybaum/incompleteness/issues/1067), [#1068](https://github.com/amaybaum/incompleteness/issues/1068). Pull request [#2065](https://github.com/amaybaum/incompleteness/pull/2065).
 
-**Standing.** A proposal for the text, prepared with the owner's authorization of 27 December 2026. It is adopted only by a separate owner decision to merge. It rests on section 11 of [record 06](../06-gr-dependency-audit/REPORT.md). Author, reader and reviewer belong to one AI family; there is no outside confirmation.
+**Standing.** Accepted by the owner and on main since 27 December 2026 (merge commit `042fdfeb112bd2232ababa96c4a95cda94954a27`). It rests on section 11 of [record 06](../06-gr-dependency-audit/REPORT.md). Author, reader and reviewer belong to one AI family; there is no outside confirmation.
 
 # 1. In short
 
