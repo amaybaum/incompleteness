@@ -1,6 +1,6 @@
-# Physical foundations: records of five investigations, 26 and 27 December 2026
+# Physical foundations: records of six investigations, 26 and 27 December 2026
 
-**Goal link** · [#2054](https://github.com/amaybaum/incompleteness/issues/2054) (programme) and [#1068](https://github.com/amaybaum/incompleteness/issues/1068) (horizon calibration).
+**Goal link** · [#2054](https://github.com/amaybaum/incompleteness/issues/2054) (programme) and [#1068](https://github.com/amaybaum/incompleteness/issues/1068) (horizon calibration). Record 06: [#1067](https://github.com/amaybaum/incompleteness/issues/1067).
 
 **Standing.** Research records, not accepted results. No premise is adopted, changed or withdrawn here, and no claim of the papers changes status. Investigators, critics and readers all belong to one AI family. **There is no outside confirmation.** The reports are kept word for word, so "private" in them describes the day they were written.
 
@@ -10,7 +10,7 @@
 
 **Words.** *σ*: entropy of one boundary mode, which has area ε². *First law*: energy change = surface gravity × area change / (8πG), with factors of c. *J1*: in every exchange, the visible share of the energy that the lattice law conserves changes by exactly the mass change seen at the horizon, on the same clock.
 
-## The five records
+## The six records
 
 | Record | Question | Outcome | Main limits |
 |---|---|---|---|
@@ -19,6 +19,7 @@
 | [03](03-horizon-entropy/REPORT.md) | Where does the energy-dependent horizon entropy come from? Can merging select states? Is there a reason that only curls are read? | Once the area count is given, the slope *GR* needs is equivalent to the horizon first law. That law stays an independent input. Merging is closed as an explanation for three motives. No independent reason for "only curls" | Other local laws on a closed surface, and other motives, are open |
 | [04](04-horizon-calibration/REPORT.md) | Does *GR*'s calibration describe one consistent system? | It can, to first order at fixed Λ, under named conditions. *GR* doesn't show it. J1 is the main unproved one. No contradiction was found. In the version read, the tiny finite-bath correction in *GR* §2.3 is wrong for a probe at fixed Λ; the slope isn't affected | That J1 to J3 can hold together was shown only in a finite model with the first law put in by hand. H-slope, locality and smoothness below one mode weren't tested |
 | [05](05-calibration-necessity/REPORT.md) | Which conditions does the calibration of ħ need, and what does one ħ for all horizons force? | Finiteness of the total system, reversal symmetry and an interior without energy aren't needed. J1 is sufficient, but a weaker energy clause gives the same value. With thermal horizons and one ratio of energy to frequency for matter, the entropy must grow in proportion to the area. The first law, the energy bookkeeping and H-slope stay needed and underived | First law and thermal horizon states are textbook inputs. That an OI law meets even the weaker clause is open. Why the physical weight on hidden states should be the thermal one is open. Lean covers the algebra and the flow statement only |
+| [06](06-gr-dependency-audit/REPORT.md) | Are the dependencies in *GR* §§2 to 5 and 8.5 sound and accurately described? | No circle: ħ is a sound conditional derivation, and ħ, the cell size and the 1/4 are one relation. The weak place is the identification of counted and observed transitions: the two descriptions use different weights on the hidden states. The premise lists contain supports that aren't needed beside H-slope and leave out one scale for horizon probe and laboratory. The theorem in §8.5 omits the first law | Only one of three readings was blind; two readers had seen the findings of record 05. Lean covers the encoded table and simple algebra, not the reading of the text |
 
 [J1 at first order, second order and exactly](04-horizon-calibration/J1-ORDERS.md) was added after record 04. It separates what the three strengths of J1 give.
 
@@ -58,7 +59,7 @@ Each record holds a report and the folders of the agents who worked on it:
 python3 verification/programmes/physical-foundations/replay.py --lean <Lean 4.33.0 binary>
 ```
 
-Expected last line: `35 Lean files, 71 programs, 17 stored outputs: ALL PASS`. The programs need numpy, sympy and mpmath. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. The script fixes Python's hash seed, because one printed list in record 01 (`A3/graph.py`) otherwise varies between runs, in order and in which of several equally large sets it shows; no conclusion depends on it. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
+Expected last line: `38 Lean files, 73 programs, 19 stored outputs: ALL PASS`. The files of record 06 were replayed separately (`--record 06`); those of records 01 to 05 are unchanged since their last full replay. The programs need numpy, sympy and mpmath. Lean uses no Mathlib. The only axioms are `propext`, `Quot.sound` and `Classical.choice`. The run takes about half a minute on four cores. The script fixes Python's hash seed, because one printed list in record 01 (`A3/graph.py`) otherwise varies between runs, in order and in which of several equally large sets it shows; no conclusion depends on it. It checks that everything runs, that the Lean files are accepted and that the stored outputs come out again. It doesn't check the paper proofs or the physical reading.
 
 ## Plans and later reviews
 
@@ -70,7 +71,7 @@ Expected last line: `35 Lean files, 71 programs, 17 stored outputs: ALL PASS`. T
 | [`review/gr-repair`](review/gr-repair/REVIEW.md) | An independent review of the proposed repairs in *GR* (#2058), with the reviewer's own derivation and program. Its five required corrections are made there. The program needs sympy and isn't part of `replay.py` |
 | [`review/gr-repair`, second review](review/gr-repair/second/REVIEW.md) | A second independent review of the corrected text at `0e9dc0090a8544cac6ba411d50bf79672ecd55eb`, by a different reviewer. Its one required correction in *GR* and three in the description of #2058 are made there. The reviewer's own derivation and its two programs are beside it; a third script, which only compared strings, was left out. The programs need sympy and aren't part of `replay.py` |
 
-All four reviewers belong to the same AI family as the authors. They reviewed records 01 to 04. Record 05 has its own critic and final reader, in its folders `Y` and `K`.
+All four reviewers belong to the same AI family as the authors. They reviewed records 01 to 04. Record 05 has its own critic and final reader, in its folders `Y` and `K`. Record 06 has mutual criticism of its readers in `C` and a final review in `K`.
 
 ## Exposure and masking
 
@@ -102,4 +103,5 @@ Plans for the verification gaps are in [SUPPORT.md](SUPPORT.md), section 5.
 - One common speed under OI's own rule → [#2030](https://github.com/amaybaum/incompleteness/issues/2030).
 - Which microscopic variable carries the entropy σ → #1068.
 - The covariant step in *Substratum* → #1067.
+- The same hidden weights on both sides of a transition, one scale for horizon probe and laboratory, and the slope at zero frequency on a lattice (record 06) → #1068.
 - Independent reasons for "only curls are read" and for the first law → #2054. No search for them is authorized.
