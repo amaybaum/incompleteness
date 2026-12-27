@@ -1,8 +1,8 @@
-"""Replay every Lean file and every program of these four records in temporary copies.
+"""Replay every Lean file and every program of these five records in temporary copies.
 
     python3 replay.py --lean <path to the Lean 4.33.0 binary> [--jobs 4]
 
-Expected last line: "30 Lean files, 63 programs, 17 stored outputs: ALL PASS".
+Expected last line: "35 Lean files, 71 programs, 17 stored outputs: ALL PASS".
 Lean: exit code 0, no error, no declared axiom, no sorry, axioms only propext, Quot.sound, Classical.choice.
 Programs: exit code 0. Stored outputs: same lines (order ignored for A3/graph.out).
 The hash seed is fixed: A3/graph.py prints the first five of several minimal input sets, and sets of equal
