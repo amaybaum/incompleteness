@@ -1,0 +1,14 @@
+Sun Dec 27 04:53:02 UTC 2026 | lean Rev.lean
+Rev.lean:4:3: warning: Variable name `hθ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hθ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'rev_pair' does not depend on any axioms
+'rev_pair_energy' does not depend on any axioms
+'merging_balanced' depends on axioms: [propext]
+
+real	0m0.167s
+user	0m0.130s
+sys	0m0.054s
