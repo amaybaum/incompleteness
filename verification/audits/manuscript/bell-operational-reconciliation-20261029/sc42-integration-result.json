@@ -1688,7 +1688,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The derivation is a gap equation: $\\epsilon$ is the free geo..."
+      "predicate": "chapter line mirrored in FULL: The derivation is a gap equation: the ratio $\\epsilon^2/\\sig..."
     },
     {
       "ok": true,
@@ -4340,7 +4340,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The derivation has the structure of a gap equation: $\\epsilo..."
+      "predicate": "chapter line mirrored in FULL: The derivation has the structure of a gap equation: the rati..."
     },
     {
       "ok": true,
@@ -4357,6 +4357,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The result is, for a given $\\sigma$, the unique value of $\\e..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The self-consistency is algebraically equivalent to the ga..."
     },
     {
       "ok": true,
