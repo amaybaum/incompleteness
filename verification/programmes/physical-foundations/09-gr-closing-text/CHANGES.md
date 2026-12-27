@@ -6,7 +6,7 @@ Base: main at `fd12f9fd654b5f058d2cf5cc433230a27fefd774`. "Line" is the line in 
 
 **Before:** With the de Sitter temperature, the open heat input $Q=M_Bc^2$, and the factor $1/6$ imported from Verlinde, entropy displacement gives the conditional scale $a_0=cH/6$ and the deep-MOND Tully-Fisher relation.
 
-**After:** The entropy-displacement account uses the de Sitter temperature and the open heat input $Q=M_Bc^2$. The values of its conditional scale $a_0=cH/6$ and of the deep-MOND Tully-Fisher relation follow from $cH$, the factor $1/6$ imported from Verlinde and the assumed deep-regime law. They do not contain the displaced entropy, so a test of them does not by itself test the de Sitter temperature.
+**After:** The entropy-displacement account uses the de Sitter temperature and the open heat input $Q=M_Bc^2$. The values of its conditional scale $a_0=cH/6$ and of the deep-MOND Tully-Fisher relation follow from $cH$, the factor $1/6$ imported from Verlinde and, for the Tully-Fisher relation, the assumed deep-regime law. They do not contain the displaced entropy, so a test of them does not by itself test the de Sitter temperature.
 
 ## 2. `papers/GR.md`, line 12 · editorial
 
@@ -48,7 +48,7 @@ Base: main at `fd12f9fd654b5f058d2cf5cc433230a27fefd774`. "Line" is the line in 
 
 **Before:** Under the stated de Sitter and heat-transfer inputs, with the factor $1/6$ imported from Verlinde, the displacement model gives $a_0=cH/6$ and the deep-MOND Tully-Fisher relation.
 
-**After:** The displacement account uses the stated de Sitter and heat-transfer inputs. Its values, $a_0=cH/6$ and the deep-MOND Tully-Fisher relation, follow from $cH$, the factor $1/6$ imported from Verlinde and the assumed deep-regime law, so a test of them does not by itself test the de Sitter temperature.
+**After:** The displacement account uses the stated de Sitter and heat-transfer inputs. Its values, $a_0=cH/6$ and the deep-MOND Tully-Fisher relation, follow from $cH$, the factor $1/6$ imported from Verlinde and, for the Tully-Fisher relation, the assumed deep-regime law, so a test of them does not by itself test the de Sitter temperature.
 
 ## 9. `papers/GR.md`, line 567 · explanatory clarification
 
@@ -103,3 +103,81 @@ Base: main at `fd12f9fd654b5f058d2cf5cc433230a27fefd774`. "Line" is the line in 
 **Before:** The matching is between a *geometric* quantity (periodicity) and an *emergent* quantity (temperature), not between two quantities that both assume $\hbar$.
 
 **After:** The matching is between the classical temperature $T_{\text{cl}}$, which contains no $\hbar$, and the emergent temperature $T_Q=\hbar/(k_B\tau_K)$, in which $\tau_K$ is *geometric* and $\hbar$ is the unknown.
+
+## 18. `papers/GR.md`, line 56 · numerical consistency (Ω_m)
+
+**Before:** with $\dot H/H^2=-\tfrac32\Omega_m$ this is $\approx0.775\,\hbar H/(2\pi k_B)$ today — a $22\%$ effect,
+
+**After:** with $\dot H/H^2=-\tfrac32\Omega_m$ and $\Omega_m=0.315$ this is $\approx0.764\,\hbar H/(2\pi k_B)$ today — a $24\%$ effect,
+
+## 19. `papers/GR.md`, line 488 · numerical consistency (Ω_m)
+
+**Before:** §2.3 gives $T_A\approx0.775\,\hbar H/(2\pi k_B)$ today.
+
+**After:** §2.3 gives $T_A\approx0.764\,\hbar H/(2\pi k_B)$ today for $\Omega_m=0.315$.
+
+## 20. `papers/GR.md`, line 556 · numerical consistency (Ω_m)
+
+**Before:** With $\Omega_m\simeq0.3$ in the expansion law above,
+
+**After:** With $\Omega_m=0.315$ in the expansion law above,
+
+## 21. `papers/GR.md`, line 556 · numerical consistency (Ω_m)
+
+**Before:** would be $H_0/H(100)\simeq1/560$.
+
+**After:** would be $H_0/H(100)\simeq1/570$.
+
+## 22. `papers/GR.md`, line 536 · numerical consistency (Ω_m)
+
+**Before:** (record `verification/programmes/gravity/btfr-z-20261119/`). The test
+
+**After:** (record `verification/programmes/gravity/btfr-z-20261119/`). The registered calculation takes $\Omega_m=0.3153$ exactly, as its primary input; the other values that this section derives from the redshift law use the rounded $0.315$. The test
+
+## 23. `book/appendix-b-derivations.md`, line 210 · explanatory clarification
+
+**Before:** Temperature is a state property; two complete descriptions of the same modes cannot assign different temperatures without logical contradiction.
+
+**After:** Equality of the two temperatures does not follow from this alone. It requires that both descriptions refer to the same operational transitions and that their slopes agree there. H-slope assumes the identification of the transitions and their frequency slope; the slope on the classical side requires H-count and the symmetric detailed-balance rate ratio with the shell weights to first order ([GR §§2.3, 7.3]).
+
+## 24. `book/appendix-b-derivations.md`, line 210 · explanatory clarification
+
+**Before:** It requires H-count and H-slope, with the same operational transitions and the stated horizon conditions (Chapter 7 §7.3 and [GR §§2.3, 8.5]).
+
+**After:** It requires H-count, H-slope on the same operational transitions and the symmetric detailed-balance rate ratio; the horizon conditions support H-slope (Chapter 7 §7.3 and [GR §§2.3, 8.5]).
+
+## 25. `book/appendix-b-derivations.md`, line 220 · explanatory clarification
+
+**Before:** The KMS periodicity is a *geometric* condition (Euclidean smoothness at the horizon), not a quantum condition; it does not assume $\hbar$. The $\hbar$ enters only through the emergent QFT's *interpretation* of this periodicity as a temperature.
+
+**After:** The Euclidean period $\tau_K$ is fixed by a *geometric* condition (smoothness of the Wick-rotated metric at the horizon), not by a quantum condition, and it does not assume $\hbar$. That the emergent state is KMS with this period does not follow from the geometry; it requires the H-Hawking conditions and H-spectrum. The $\hbar$ enters only through the emergent QFT's *interpretation* of this period as a temperature.
+
+## 26. `book/appendix-c-objections.md`, line 232 · explanatory clarification
+
+**Before:** *Step 4.* The KMS periodicity $\tau_K = 2\pi c / \kappa$ follows from Euclidean regularity of the metric at the horizon — a *geometric* condition, not a quantum one. The emergent QFT interprets this periodicity as a temperature
+
+**After:** *Step 4.* The Euclidean period $\tau_K = 2\pi c / \kappa$ follows from Euclidean regularity of the metric at the horizon — a *geometric* condition, not a quantum one. That the emergent state is KMS with this period does not follow from the geometry; it requires the H-Hawking conditions and H-spectrum ([GR §2.3, §8.5]). The emergent QFT then interprets this period as a temperature
+
+## 27. `book/appendix-c-objections.md`, line 234 · explanatory clarification
+
+**Before:** **The crucial point.** The KMS periodicity does *not* assume $\hbar$.
+
+**After:** **The crucial point.** The Euclidean period does *not* assume $\hbar$.
+
+## 28. `book/appendix-c-objections.md`, line 234 · explanatory clarification
+
+**Before:** The $\hbar$ enters only through the emergent QFT's interpretation of this periodicity as a temperature.
+
+**After:** The $\hbar$ enters only through the emergent QFT's interpretation of this period as a temperature.
+
+## 29. `book/appendix-c-objections.md`, line 237 · explanatory clarification
+
+**Before:** - Geometry → KMS periodicity (no $\hbar$ used).
+
+**After:** - Geometry → Euclidean period (no $\hbar$ used).
+
+## 30. `book/appendix-c-objections.md`, line 238 · explanatory clarification
+
+**Before:** - Emergent QFT → temperature from KMS periodicity (with $\hbar$ as unknown).
+
+**After:** - Emergent QFT, KMS with this period under the H-Hawking conditions and H-spectrum → temperature (with $\hbar$ as unknown).

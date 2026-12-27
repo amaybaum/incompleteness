@@ -1692,7 +1692,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The KMS periodicity is a *geometric* condition (Euclidean sm..."
+      "predicate": "chapter line mirrored in FULL: The Euclidean period $\\tau_K$ is fixed by a *geometric* cond..."
     },
     {
       "ok": true,
@@ -2064,11 +2064,19 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: *Step 4.* The KMS periodicity $\\tau_K = 2\\pi c / \\kappa$ fol..."
+      "predicate": "chapter line mirrored in FULL: *Step 4.* The Euclidean period $\\tau_K = 2\\pi c / \\kappa$ fo..."
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: **The crucial point.** The KMS periodicity does *not* assume..."
+      "predicate": "chapter line mirrored in FULL: **The crucial point.** The Euclidean period does *not* assum..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: - Geometry → Euclidean period (no $\\hbar$ used)...."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: - Emergent QFT, KMS with this period under the H-Hawking con..."
     },
     {
       "ok": true,

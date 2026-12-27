@@ -1,6 +1,6 @@
-# Ω_m in *GR*: two versions for the owner's decision
+# Ω_m in *GR*: the versions put to the owner
 
-The text of *GR* is **not changed** on this point. It uses two values of Ω_m, both as supplied inputs of the flat background.
+**The owner chose version 1 on 27 December 2026.** *GR* now uses the rounded value 0.315 in every line that was open to the author; the closed lines were not looked at. The registered redshift test keeps its exact input 0.3153. The table and the versions below describe the text before that change, which used two values as supplied inputs of the flat background.
 
 | Line | What it says | Value behind it |
 |---|---|---|
