@@ -355,7 +355,7 @@ where $S_{\text{dS}} = A/(4\,l_p^2)$ is the Bekenstein-Hawking entropy of the de
 
 **Emergent QFT** (what local quantum measurements probe): Zero-point energy $\frac{1}{2}\hbar\omega$ per mode summed to the Planck cutoff gives $\rho_{\text{QFT}} \sim 10^{113}$ J/m$^3$ — a $\sim 10^{122}$ discrepancy with the observed value [6, 7, 8].
 
-### 6.2 Why gravity sees the classical value
+### 6.2 The gravitational source and the open coupling step
 
 The designated cosmological trace-out uses a supplied classical spacetime metric to define its causal partition. The proposed pre-trace-out coupling would obtain a local conserved source from the complete classical configurations. Deriving Einstein dynamics and the native stress or flux map belongs to G3 (§8.7).
 
