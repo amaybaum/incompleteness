@@ -1,0 +1,6 @@
+4 [(0, 1), (0, 2), (0, 3)] 120 of 120
+5 [(0, 1), (1, 2), (2, 3), (2, 4)] 496 of 496
+K^2=1, trace 0, symmetric: True True True
+conditional states pure: True
+complex pair in the disc: equal visible numbers: True
+[cpu 0.266s rc=0]

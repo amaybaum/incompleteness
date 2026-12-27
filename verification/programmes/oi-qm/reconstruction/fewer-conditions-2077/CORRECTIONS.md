@@ -32,3 +32,6 @@
 | 29 | coordinator's message of 21:38 UTC, "left as a conjecture" | too short | the conjecture is settled for qubits only, as a corollary of published theorems; systems of higher dimension stay open | K1 |
 | 30 | round 1, result 19 | selection of the complex pair by readable energy | not needed if pairs are fixed by joint local readings; its core is contained in Barnum, Müller, Ududec, Lemma 34 | L |
 | 31 | round 1, section 6.7 and result 21 | "no earlier version found" | the quantum case follows in one line from Cheng and Hall (1610.09302); hidden pair numbers with ball cells were studied by Dakić and Brukner (1307.3984) | L |
+| 32 | R6/PROOF.md | reading of the world | it's ordinary quantum theory of (m+1)-level systems read through only 1+2m of their numbers; the contact may even be continuous; it shows that free turning is needed for the number three, not for quantum theory as such, and not that ALL turns are needed | K1 |
+| 33 | B/PROOFS2.md Theorem CP | unstated | the map is defined on products only and need not compose; partner laws act the same on readings combined with the other cells; ordinary quantum partners are assumed | K1 |
+| 34 | B, Theorem M | one premise named | needs two: C1p given results on the partners, and OP including "do nothing" and mixtures. Together they are equivalent to local tomography of the pair | K1 |
