@@ -1,0 +1,8 @@
+# X7. Rotating horizons carry the action scale over to angular momentum (added after the first returns)
+**Inputs.** Rotating stationary horizon with angular velocity Ω (textbook first law: c²κ dA/8πG = dE − Ω dJ). A transition gives the probe energy e and angular momentum ℓ; its frequency is ω and its winding number about the axis is n (an integer: the wave returns to itself after a full turn). First-order clause for both e and ℓ; count slope s'(A) = η; thermal response of the rotating horizon −ln R = τ_K(ω − nΩ) (textbook, infrared; this is H-slope for a rotating horizon). ω, e, Ω on one clock.
+**Claim.** Put a = c³/(4Gη). Then e − Ωℓ = a(ω − nΩ). If the same transition is possible at two horizons with different Ω and the same η, then **e = aω and ℓ = a n separately**.
+**Proof.** −ln R = (8πGη/(c²κ))(e − Ωℓ) = (2πc/κ)(ω − nΩ). Divide. Subtract the relations for Ω₁ ≠ Ω₂: ℓ = a n; insert: e = aω. ∎ [PROVED, LEAN `rotation_splits`; inputs textbook]
+**Meaning.** The number that turns frequency into energy also is the unit of angular momentum, ℓ = ħ n. Energy bookkeeping alone doesn't give this. For the count it means: the hidden entropy must depend on E and J only through A, with one η, also for rotating horizons.
+**What it adds to the energy clause:** the horizon must book the lattice's conserved angular momentum too. A cubic lattice conserves no continuous angular momentum exactly. So the clause for ℓ is a further open condition [ARGUED].
+**Not claimed:** quantization of angular momentum from OI. The integer n is an input about waves.
+**Portable** here means that e, ω, ℓ, n belong to the probe. ω, e must be taken on the clock of the nonrotating frame far from the hole.
