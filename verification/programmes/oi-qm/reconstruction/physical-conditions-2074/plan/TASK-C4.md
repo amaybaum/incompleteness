@@ -1,0 +1,7 @@
+# C4 (last deeper task). Do undoable records supply the remote choice?
+C3 needs a turned three-member remote choice (put in by hand). D2 and K1: a faithful record that can be undone (a1,a2 and one more extreme state c restored) makes the pair state after recording non-divided. B2: with local tomography and a 3-ball, perfect undoing forces the correlations of a maximally linked pair.
+1. After T(c x r0), Alice (holding A) and Bob (holding the device B): which ensembles of Bob's states can Alice choose, using only readings of A that exist? Do undoable records force two-member choices in a second alternative, three-member ones, or turned ones? Give the weakest extra facts about A (three-outcome reading, sharp in-between readings from B2/R1: waiting and then reading).
+2. If A's sharp readings form a continuous family (disc: QF/R1/PROOF.md, not yet checked) does mixing of settings yield all three-member ensembles, so that silence then gives f=c+u.n for every record of B, including records B had not been assumed to be affine?
+3. Write ONE combined theorem with a minimal list of premises: undoable record + waiting (R1) + silence => affine records of the device, CHSH>2 and <=2sqrt2. Or show where it fails by an explicit world.
+4. Attack. Is anything assumed twice?
+You may read QF/D2/PROOFS.md, QF/K1/VERDICT.md, QF/B2/PROOFS.md, QF/R1/PROOF.md. Same rules and return format, into QF/C4 (meter letter C4; 20 s Lean, 20 s other). 12 minutes at most. Final message at most 250 words.

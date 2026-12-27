@@ -1,0 +1,15 @@
+PASS shared detector noise: exact quadratic click law, S=4
+PASS ... and every quadratic reading is silent
+PASS pair body: joint waiting and a non-local law both fix the singlet
+PASS ... products have singlet weight sin^2/2 <= 1/2
+PASS ... turning one member of a pair by a quarter turn gives the singlet
+PASS hand with third harmonic: reading and quarter-turned reading never both certain (FLOAT 1.008)
+PASS two carriers, v=3/4: 5/2 on selected runs, 9/4 on all runs
+PASS two carriers: efficiency threshold 4/(3+sqrt2)=0.906
+PASS total 1 on full beams only: s^4+2t^2-t^4=1 when s^2+t^2=1
+PASS ... third-order term 36/81=4/9
+PASS integer fields up to N: term 4/(4N^2)=1/N^2
+PASS undoing: V=2t/(1+t) inverts to t=V/(2-V); V=1 gives 2sqrt2
+PASS pair laws, first order: solution space has dimension 81-65=16 (rank modulo a prime)
+13 of 13
+[cpu 1.056s rc=0]
