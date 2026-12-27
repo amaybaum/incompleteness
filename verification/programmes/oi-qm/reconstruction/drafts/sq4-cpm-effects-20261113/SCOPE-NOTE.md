@@ -1,15 +1,10 @@
 # Scope of OA-2 E(b) and E1 in records on `main`: citing note for Finding CX-1
 
-**Standing.** A citing note for eight records on `main` that state OA-2 Theorem E(b), Corollary E1
-or OA-3 N4.3/N4.4. None of the eight is edited: each is pinned by blob or SHA-256 in another
-record. The note states the scope at which their statements are supported. Authority: owner
-amaybaum, #1169 comment 6894115930 (2026-11-15T12:11:24Z), "Confirmed, proceed as suggested", for
-the scope correction; and #1277 comment 6894228476 (2026-11-15T12:21:00Z), "Confirmed, proceed as
-suggested", for one citing note on `main` naming CX-1 and stating the narrower scope. The
-statements below are hand derivations [W]. Separate non-author reviews of the correction, not in the
-repository, are cited as provenance, not approval: r1 (2026-11-15, ACCEPT WITH CHANGES) re-derived
-CX-1 by hand and checked the scopes, blobs and quotations of this note; r2 (2026-11-15, ACCEPT WITH
-CHANGES) checked the changes r1 required and the static-label route.
+**Standing.** A citing note for ten records on `main` that state OA-2 Theorem E(b), Corollary E1
+or OA-3 N4.3/N4.4. None of the ten is edited: each is pinned by blob or SHA-256 in another
+record. The note states the scope at which their statements are supported. The statements below are
+hand derivations [W]. `PRESERVATION.md` in this directory states the authority, the reviews and the
+open gaps.
 
 SQ4 is a proof-dependency audit. It is not a refutation of OA-2 or OA-3 at the scope stated here,
 and not a physical no-go. No manuscript or book text cites E(b), E1, C-PM or OA-2, so no manuscript
@@ -52,11 +47,17 @@ then do not depend on the preparation.
   open (OA3:124–128), so neither form is established as the theorem. The statements below are used as
   premises only at the scope stated here (§A.46 item 7).
 
-## The eight records
+## The ten records
 
 Paths are relative to `verification/programmes/oi-qm/reconstruction/`, on `main` at
-`7ac74a4bbb2a9f62c76052def3e9da1e67ea70ac`. Each statement is quoted as written; "Scope" gives the
+`c6421e3afbcca482073ad90b1cc3a814cfcc0d55`. Each statement is quoted as written; "Scope" gives the
 reading at which it is supported.
+
+The list covers the current records. Earlier revisions and review texts in the same directories
+(`OA-2-REPORT.md` to r3, `OA-3-REPORT.md` to r3, `LEDGER-r1.md` to r8, the `REVIEW-*`, `DELTA-REVIEW-*`,
+`RESPONSE-*` and `NOTES-*` files, `TUNE-1-STEP3A-REVIEW.md` and the `review-trail/` directories) repeat
+some of these statements and are read at the same scope. OA-3's Theorem S for `G_SM` is not covered:
+it has its own conditions, and its proof states that the read it relies on uses no label cell (OA3:329).
 
 1. **`oa-2-20261112/OA-2-REPORT-r4.md`**, blob `8f8ddf73366deb1a2caa13d8c826744d1ba87607`.
    - :534, E(b) step 4: "It is preparation-noncontextual, because singleton indicators are
@@ -93,6 +94,9 @@ reading at which it is supported.
      heralded-composite effect class".
    - Scope: as for record 3.
 5. **`drafts/unified-ledger-20261114/LEDGER-r9.md`**, blob `7c69662ad04430a2554d07614dea0e3412b69b73`.
+   - :180, row B-QM-13: "Affine-class and G_SM prepare–measure fragments are simplex-embeddable under
+     named observer hypotheses", with the conditions "(H1), H-AR, (H3), (H4), (SP), (xiv)" for the
+     affine class.
    - :614: "Theorem E(b): for the affine class, under (H1), H-AR (additive, cell-aligned observers),
      (H3) no supplied control, (H4) nested records, (SP) spanning and ledger item (xiv), the
      prepare–measure fragment is simplex-embeddable."
@@ -100,8 +104,8 @@ reading at which it is supported.
    - :616: "By contraposition (inferred): within these records' hypotheses, a prepare–measure
      fragment that is not simplex-embeddable needs a rule outside the affine class or the failure of
      one listed hypothesis".
-   - Scope: :614–615 as for records 2 and 4. :616 holds with (H4′) among the listed hypotheses.
-     Under literal (H4) with held-at-use or single-tick typing, CX-1 is affine, meets every listed
+   - Scope: :180, for the affine class, and :614–615 as for records 2 and 4. :616 holds with (H4′)
+     among the listed hypotheses. Under literal (H4) with held-at-use or single-tick typing, CX-1 is affine, meets every listed
      hypothesis and is not simplex-embeddable.
 6. **`selection-discriminator-20261113/support/synthesis/SYNTHESIS-r3.md`**, blob
    `e68295098577f4ec28cdc52726e83395deee915f`.
@@ -120,6 +124,26 @@ reading at which it is supported.
    `20ee9b04844fa548a7845c7da655a7fd4a723196`.
    - :295–296: the same sentence as record 7.
    - Scope: as for record 7.
+9. **`native-apparatus-source-20261113/ASSESSMENT.md`**, blob
+   `6bc9bb7ff47748ae43ed9221c0df36537be2cb28`.
+   - :100: "OA-2's affine simplex result carries (H1), additive cell-aligned observers, (H3), (H4), (SP)
+     and (xiv)."
+   - Scope: (H4) is read as (H4′), or the heralds as ensemble-conditioned, with `Z₀` label-free. The
+     record cites the result to list its conditions, and its verdict does not rest on it.
+10. **`drafts/tune-1-20261111/TUNE-1-STEP3A-r3.md`**, blob
+    `7bbec04d7bee91673c3241e78a289bba28fb1ea5`.
+    - :187–188: "With the spanning hypothesis (SP), the prepare–measure fragment is
+      simplex-embeddable; without (SP), the model is still preparation-noncontextual."
+    - :388–389: "Under OA-2 Theorem E(b)'s hypotheses the affine class has a simplex-embeddable
+      prepare–measure fragment (OA2:550–556) [R-off]."
+    - :987–988: "TUNE-1's D4 complete-history record is the type OA-1 names MP-0b and meets OA-2's (H4)
+      [W; R-off]."
+    - The same conditions are restated at :579–580, :591–600, :629–632, :699–704, :708–709, :923–926,
+      :950–951 and :965–966.
+    - Scope: both halves use step 4, so both need `Z₀` label-free with (H4′) or ensemble-conditioned
+      heralds; CX-1 has no preparation-noncontextual model at all. MP-0b retention gives (H4′) when the
+      retained history covers the non-label record and stays available under C-PM. The record does not
+      check this for D4. It exhibits no member of its classes (:904), so no verdict of it changes.
 
 ## Pins that keep these records unedited
 
@@ -132,3 +156,5 @@ reading at which it is supported.
 | 5 | `drafts/unified-ledger-20261114/README.md` (SHA-256) |
 | 6 | `selection-discriminator-20261113/ARTIFACTS.sha256`, `RETENTION.json`, `SOURCES.md` |
 | 7, 8 | `native-apparatus-source-20261113/ARTIFACTS.sha256`, `RETENTION.json`, `EVIDENCE.md` |
+| 9 | `native-apparatus-source-20261113/ARTIFACTS.sha256` |
+| 10 | `drafts/tune-1-20261111/TUNE-1-STEP3A-PRESERVATION.md`; `native-apparatus-source-20261113/RETENTION.md` |

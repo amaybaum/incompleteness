@@ -1,15 +1,15 @@
 # SQ4 — accessible-effect dependency in OA-2 E(b) and OA-3 N4.3
 
-**Standing:** AUTHOR-SIDE / UNVERIFIED paper-only proof-dependency audit (ChatGPT, 2026-11-13), with the scope correction of §2.1–§2.2 and its consequences in §2–§5 (Claude Code, 2026-11-15). The scope correction is authorized by the owner (amaybaum, #1169 comment 6894115930, 2026-11-15T12:11:24Z, "Confirmed, proceed as suggested"; row #1277: "Write the narrow scope correction for the confirmed counterexample: (H4) restated for the label-free record, and a label-free Z₀. SQ4 stays a proof-dependency audit; it is not a refutation of OA-2/OA-3 or a physical no-go. The revised claim gets an independent review."). Finding CX-1 (§2.1) is a hand derivation [W], found by a separate non-author review and checked by an independent verification; the statements of §2.2 and `SCOPE-NOTE.md` have had separate non-author reviews of the correction, cited as provenance, not approval: r1 (2026-11-15, ACCEPT WITH CHANGES) re-derived CX-1 by hand and checked §2.2 and the note's blobs, quotations and scopes; r2 (2026-11-15, ACCEPT WITH CHANGES) checked the changes r1 required and the static-label route of §2.1; neither is in the repository, and this record carries the changes both require. This audit is **not** a refutation of OA-2 or OA-3 at the scope of §2.2, a physical no-go, a proof of a native quantum mechanism, or an instruction to revise the manuscripts; no manuscript cites E(b), E1 or OA-2. Requires an owner decision before any integration. No computation, Lean, experiment, frozen-record change, physical premise, board change, or merge.
+**Standing:** paper-only proof-dependency audit; hand derivations [W], not established (§A.46 items 1 and 7). `PRESERVATION.md` in this directory states the authority, the reviews, the verification status, the open gaps and the accountable Issue. This audit is **not** a refutation of OA-2 or OA-3 at the scope of §2.2, a physical no-go, a proof of a native quantum mechanism, or an instruction to revise the manuscripts; no manuscript cites E(b), E1 or OA-2. It contains no computation, Lean or experiment, edits no frozen record and adds no physical premise.
 
-**Question (SQ4, #1169 SYNTHESIS-r3 §7):** Do OA-2 E(b) step 4 and OA-3 N4.3 step 4 use a label-free-retention or effect-separation hypothesis that is not stated in their conditional classicality claims? If so, what is the weakest proof obligation, and what does not follow?
+**Question (SQ4, `SYNTHESIS-r3.md` §7, pinned below):** Do OA-2 E(b) step 4 and OA-3 N4.3 step 4 use a label-free-retention or effect-separation hypothesis that is not stated in their conditional classicality claims? If so, what is the weakest proof obligation, and what does not follow?
 
 **Pinned references.**
-- OA2: `verification/programmes/oi-qm/reconstruction/oa-2-20261112/OA-2-REPORT-r4.md` on `main` at `c3b5f37a354bb26437e2e0165c576a347a63c153`. Relevant lines OA2:95–118 (C-PM), 128–157 (E3, G3), 224–227 (closure), 242–278 (Proposition B), 483–504 (H1, H4, SP), 519–546 (E(b)), 577–605 (E1).
-- OA3: `verification/programmes/oi-qm/reconstruction/oa-3-20261112/OA-3-REPORT-r4.md` at the same main snapshot. Relevant OA3:99–126 (C-PM and V-ii effect classes), 405–416 (held-at-use vs ensemble heralds), 460–495 (N4.3, N4.4).
-- P0: `verification/programmes/oi-qm/reconstruction/drafts/rec-1-20261113/REC-1-P0-r3.md` on draft PR #1268 at `2a9f10bab2b7047f8bcc7b03bf8744f22efb066e`. Relevant N5/N6 (C3/C4), N8.2(b), §6 and AW-P0-2 (off main; accepted as O-U by ChatGPT review 5892912758, not established under §A.46 item 7).
-- Synthesis: `#1276 SYNTHESIS-r3.md` at `9eeee392fcfe7489fab3e007d95488ecf4a3eb13`, §6 T5 and §7 SQ4 (off main; model-reviewed ACCEPT 5896999231).
-- This audit does not assume the ongoing Claude C3 test's result and does not change its preregistration.
+- OA2: `verification/programmes/oi-qm/reconstruction/oa-2-20261112/OA-2-REPORT-r4.md` on `main`, blob `8f8ddf73366deb1a2caa13d8c826744d1ba87607` at `c3b5f37a354bb26437e2e0165c576a347a63c153` and at `c6421e3afbcca482073ad90b1cc3a814cfcc0d55`. Relevant lines OA2:95–118 (C-PM), 128–157 (E3, G3), 224–227 (closure), 242–278 (Proposition B), 483–504 (H1, H4, SP), 519–546 (E(b)), 577–605 (E1).
+- OA3: `verification/programmes/oi-qm/reconstruction/oa-3-20261112/OA-3-REPORT-r4.md`, blob `0a36fd05ba6931705ecdbb1de9962d58a307c1cb` at the same two commits. Relevant OA3:99–126 (C-PM and V-ii effect classes), 405–416 (held-at-use vs ensemble heralds), 460–495 (N4.3, N4.4).
+- Ledger items (`papers/Main.md`): OA-2 and OA-3 number them as at Main:724 of `c3b5f37a354bb26437e2e0165c576a347a63c153`. Total finiteness (ii) and linearity (vii) are not items of the ledger at Main:779 of `c6421e3afbcca482073ad90b1cc3a814cfcc0d55`; (xiii) and (xiv) are. Finite `S` and the affine rule (H1) are therefore hypotheses of the statements below, not listed posits.
+- P0: `verification/programmes/oi-qm/reconstruction/drafts/rec-1-20261113/REC-1-P0-r3.md` on draft PR #1268 at `2a9f10bab2b7047f8bcc7b03bf8744f22efb066e`, off `main`: N5/N6 (C3/C4), N8.2(b), §6 and AW-P0-2. Cited as provenance; no statement of this audit rests on it (§6).
+- Synthesis: `verification/programmes/oi-qm/reconstruction/selection-discriminator-20261113/support/synthesis/SYNTHESIS-r3.md` on `main`, blob `e68295098577f4ec28cdc52726e83395deee915f` at `c6421e3afbcca482073ad90b1cc3a814cfcc0d55`, §6 T5 and §7 SQ4: the origin of the question.
 
 ## 1. Exact proof interface
 
@@ -19,11 +19,11 @@ For the particular ontic model used in E(b), `ι(p) = law_p(Z₀)`. Preparation 
 
     for all e ∈ E_CPM, e(p) = e(q)  ==>  ι(p) = ι(q).
 
-Call this **SEP(P,E_CPM)**. This is an operational separation requirement, **not** an assertion that every individual singleton indicator of `Z₀` must be a permitted effect. It is sufficient, for example, that an admitted set of effects be informationally complete on the differences of the reachable laws. An even stronger sufficient condition is an effect-evaluation map injective on `W`. Under convex mixture closure, a full-rank effect matrix on `U` suffices.
+Call this **SEP(P,E_CPM)**. SEP is by definition preparation noncontextuality of the model `ι` on the admissible laws. It names what step 4 has to prove and is not a further or weaker hypothesis. It is **not** an assertion that every individual singleton indicator of `Z₀` must be a permitted effect. What carries content is a condition on the effects that implies it: for example, that the admitted effects separate the differences of the reachable laws, or, more strongly, that the effect-evaluation map is injective on `W`. Under convex mixture closure, a full-rank effect matrix on `U` suffices.
 
 By contrast **(SP)** in OA2 E(b) says `W = ℝ^U`, a state-span condition. It does not assert that `E_CPM` separates these laws. For a mathematical control, let `U={0,1}`, `P={δ₀,δ₁}` (and mixtures), but give the operational fragment only the null and unit effects. Then `W=ℝ²` satisfies SP, while `δ₀` and `δ₁` are operationally indistinguishable and `ι(δ₀) ≠ ι(δ₁)`. Thus SP alone does **not** validate the preparation-NC step for this chosen `ι`. This abstract control is **not** claimed to satisfy OA2's native physical hypotheses, and the trivial operational fragment has a one-point classical model. It diagnoses a logical nonimplication, **not** a counterexample to the theorem's conclusion. It lies outside C-PM's effect class, which contains every post-processing of held non-label records (OA2:114); the instance inside that class is Finding CX-1 (§2.1).
 
-The stronger hypothesis **(LF)** from P0 N5 ensures that the relevant measurement-stage records are jointly held in cells that do not hold preparation-stage labels. It supplies individual C-PM indicators and therefore SEP for the appropriate label-free ontic variable `Z_e`. LF is a **sufficient repair route**, not yet shown necessary for OA2 E(b) or OA3 N4.3. A different set of label-free effects could be separating without including joint singleton indicators.
+One condition that implies SEP is **label-free joint retention (LF)**: the relevant measurement-stage records are jointly held in cells that hold no preparation-stage label. A singleton indicator of such a record is then a post-processing of held non-label records, so C-PM admits it (OA2:114), and equal statistics give equal laws of the record. LF is **sufficient**; it is not shown necessary for OA2 E(b) or OA3 N4.3. A different set of label-free effects could be separating without including joint singleton indicators.
 
 ## 2. OA-2: theorem E(b), proof steps
 
@@ -46,7 +46,7 @@ The stronger hypothesis **(LF)** from P0 N5 ensures that the relevant measuremen
 - H-AR: `V`'s cells read at full resolution. (H3): one layout, no supplied control. (xiv): no measurement settings, so it holds trivially, as at OA3:423.
 - (H4) (OA2:502), literally: `V(2)` determines `r(1) = ℓ(2)` and `r(0) = 0`; `V(1)` determines `r(0)`. C-PM itself calls label cells held records (OA2:114, :451–452), so nothing in the text confines (H4) to the label-free record.
 - (SP) (OA2:535–536): `Z = (V(0), V(1), V(2))` and the label-free record `(r(0), r(1), r(2)) = (0, b, a + b)` are both injective in `(a, b)`, so their four point laws span `ℝ⁴`.
-- C-PM: `ℓ` is a label cell and is excluded from effects. Finiteness of `S` is the total-finiteness posit (ledger (ii), Main:724). No other premise enters.
+- C-PM: `ℓ` is a label cell and is excluded from effects. `S` is finite because the instance is; no posit of the ledger is used.
 
 **Effects.** Under single-tick or held-at-use typing an effect is a post-processing of the present `V` without `ℓ`, that is, of one `r(τ)`, `τ ≤ 2`. At `τ = 2` the value `b` of `r(1)` is held only in `ℓ`, and every function of `V(2)` without `ℓ` is a function of `a + b`; so "herald `r(1)`, then read `r(2)`" is not available. The available response functions span `{1, [u = 0], [v = 0]}`, of dimension 3 < 4, so Proposition B(i)'s hypothesis, `R` injective on `W` (OA2:244), fails.
 
@@ -66,7 +66,7 @@ The stronger hypothesis **(LF)** from P0 N5 ensures that the relevant measuremen
 - **E(b), held-at-use or single-tick typing.** Assume (H1), H-AR, (H3), (H4′), (xiv), C-PM and (SP). By (H4′) every available effect, heralded composites included, is a post-processing of `Z^{lf}` at the latest read, and the singleton indicators of `Z^{lf}` are post-processings of held non-label records, hence available (OA2:114). So `ι(s)` = law of `Z₀` under `s` is preparation-noncontextual (step 4), step 5 is unchanged, and the prepare–measure fragment is simplex-embeddable.
 - **E(b), ensemble-conditioned heralds.** Assume (H1), H-AR, (H3), (xiv), C-PM and (SP). Closure gives the composites `Π_τ [Z_τ^{lf} = z_τ]·(final read)`, the joint indicators of `Z^{lf}`, with (H4) redundant (OA-3 N4.3's route). The same conclusion follows.
 - **E1.** The generalized form holds with (H4′) for (H4) and `Z₀` label-free. Its contrapositive reads: keep (H4′), (SP) and (xiv); then a G3 escape requires settings that do not merely translate the joint label-free record. Literal (H4) without (H4′), under held-at-use or single-tick typing, is an exit within (H1) ∧ (H3), convention-imposed under cell-typed C-PM and excluded under C-PM′.
-- **Status.** [W]. Separate non-author reviews of this correction, not in the repository, are provenance, not approval or establishment (§A.46 items 1 and 7): r1 (2026-11-15, ACCEPT WITH CHANGES) re-derived CX-1 by hand and found the statements of this section true at their stated scope; r2 (2026-11-15, ACCEPT WITH CHANGES) checked the changes r1 required and the static-label route of §2.1. This section carries the changes both require. (H4′) is a named hypothesis of the theorem, not derived from OI's rules, and the choice of herald typing is open; neither form is established as the theorem.
+- **Status.** [W], not established (§A.46 items 1 and 7); the reviews are listed in `PRESERVATION.md`. (H4′) is a named hypothesis of the theorem, not derived from OI's rules, and the choice of herald typing is open; neither form is established as the theorem.
 
 ## 3. OA-3: N4.3 and N4.4
 
@@ -75,7 +75,7 @@ OA3 N4.3 replaces (H4) with an effect class (V-ii-H), adding heralded composites
 The **missing typed step to examine** is whether each such composite is an effect *of the prepared system* under C-PM, with all preparation-label reads removed, rather than an admitted **preparation herald** or an ensemble-conditioned statistic. OA3:410–416 itself separates held-at-use herald typing from ensemble conditioning. With held-at-use typing, OA3:474–475 says V-ii-H is retention-type, but does not on its own prove that all retained history values used for indicators are label-free C-PM effects.
 
 - If a reviewer exhibits a fully specified C-PM measurement-side realization of the needed separating effects for **every admitted preparation**, with no label leakage, N4.3 step 4 is discharged on its stated scope.
-- If not, N4.3's proof needs SEP (or a narrower physically justified access class) before its simplex conclusion can be invoked. The proof's step 5 still uses SP on the state side.
+- If not, N4.3 step 4 is not proved (SEP is its content), and a condition that implies it, such as (H4′) or a narrower physically justified access class, is needed before the simplex conclusion can be invoked. The proof's step 5 still uses SP on the state side.
 - N4.4's assertion that the V-ii-H effect cone is generated by joint indicators requires the same check of which joint indicators are **operationally permitted under C-PM**. “In the mathematical cone of all history functions” and “in the physically allowed effect cone” must not be identified without proof.
 - **Scope of N4.3 and N4.4 (§2.2).** With `Z₀` label-free, N4.3 holds under ensemble-conditioned heralds, and under held-at-use heralds when its retention convention is (H4′), for example MP-0b retention of the non-label record; retention held only in label cells does not supply the composites (CX-1). Under ensemble typing the N4.4 cone is generated by the joint indicators of `Z^{lf}`, not by `[Z = z]` with label coordinates. Under held-at-use typing with literal (H4), CX-1's cone is generated by the `u` and `v` marginals alone, and the cones of OA3:477–484 differ.
 
@@ -84,37 +84,30 @@ This is a **dependency gap**, not a claim that all heralded composites are forbi
 ## 4. Controls and limits
 
 1. **Do not infer theorem falsity from an unstated step alone.** A different simplex model may exist even when the particular `ι(s)=law(Z₀)` model is not preparation noncontextual. The two-state toy above illustrates this. CX-1 is a different case: it admits no preparation-noncontextual model at all, and it is confined to the readings named in §2.1.
-2. **Do not import a counterexample.** P0 N8.2(b)'s additive ring-conveyor gbit violates the R-lin/(xiii) class, and raw (SP) fails. It cannot refute OA2 E(b) or prove that native R-lin admits a gbit. It illustrates why full history and label-free measurement access must be distinguished.
-3. **Do not impose LF globally as an axiom.** P0 proves a conditional LF subclass result and returns O-U for the full class. The minimal theorem repair, if needed, may be SEP, a concrete construction, or a more precise reading of C-PM/V-ii-H.
+2. **Do not import a counterexample.** P0 (off `main`) reports an additive ring-conveyor gbit, N8.2(b), and places it outside the R-lin/(xiii) class with raw (SP) failing. On that report it bears neither on OA2 E(b) nor on native R-lin. This audit does not use it or check it.
+3. **Do not impose LF globally as an axiom.** LF is one sufficient condition (§1), named here as a hypothesis and not derived. The conditions §2.2 uses are (H4′), or ensemble-conditioned heralds.
 4. **Keep independent results:** OA2 E(a) translation, state-span ⇒ measurement-NC conditional step, and the model's reproduction of allowed effect statistics remain on their prior scope. No statement about all OI observers follows from this audit.
 5. **One-way logic only:** a sufficient separation condition yields NC for the candidate model, not its necessity in all simplex embeddings and not a native QM derivation.
 
-## 5. Decision-oriented disposition (AUTHOR-SIDE, unreviewed)
+## 5. Disposition
 
-**Tentative verdict: SCOPE / PROOF-DEPENDENCY CHECK REQUIRED**, not REVISE of already merged files and not a new physical theorem. SQ4's answer is yes: E(b) step 4 and N4.3 step 4 need the label-free typing of `Z₀` and, under held-at-use herald typing, the access hypothesis (H4′), not derived (outcome (B) below); under ensemble-conditioned heralds closure supplies the separating effects (outcome (A)). The herald typing is open (OA3:124–128), so neither form is established as the theorem (§2.2). The records on `main` keep their wording; `SCOPE-NOTE.md` in this directory cites them and states the scope at which they are supported, and they are used as premises only at that scope (§A.46 items 4 and 7).
+**SQ4's answer is yes.** E(b) step 4 and N4.3 step 4 need the label-free typing of `Z₀`. Under held-at-use herald typing they also need the access hypothesis (H4′), which is not derived. Under ensemble-conditioned heralds, closure supplies the separating effects. This is a scope and proof-dependency finding: it revises no file on `main` and is not a new physical theorem.
 
-The narrowest next paper question: **Does the original C-PM/H4 or C-PM/V-ii-H definition itself ensure SEP for the E(b)/N4.3 candidate ontic space for every admitted preparation, including adaptive settings, earlier heralds, their failure records and retained labels?** A reviewer must either:
+The herald typing is open (OA3:124–128), so neither form of §2.2 is established as the theorem. The records on `main` keep their wording. `SCOPE-NOTE.md` in this directory lists them and states the scope at which each is supported; they are used as premises only at that scope (§A.46 items 4 and 7).
 
-(A) exhibit a complete allowed-effect separation proof, with preparation/measurement timing and label exclusion; or
+**Open.**
+- Which herald typing E3 uses, held at use or ensemble-conditioned.
+- Whether (H4′) follows from anything OI derives. Here it is a named hypothesis, and using it as a premise needs its own decision under §A.29.
+- Whether the native R-lin/(xiii) rules reach a configuration of the CX-1 kind. That is a question about the actual rules, which this audit does not address.
 
-(B) identify a missing independent access condition, specifying whether it is already derived, an explicit conditional theorem hypothesis, or an added physical premise under §A.29; or
-
-(C) give a precise unresolved proof gap.
-
-No new OI computation is necessary for this audit. Claude's separate R-lin/(xiii) C3 investigation concerns actual rule reachability and cannot be assumed to answer the abstract OA2/OA3 proof-typing question.
-
-**Independent non-author review checklist:** verify C-PM label typing at OA2:103–118 and OA3:101–126; independently rederive the implication SEP ⇒ prep NC for the **specific** `ι` model; check that SP does not imply SEP; inspect whether (V-ii-H) already entails the required indicators without label leakage; separate within-horizon composition from postselection over disallowed labels; inspect the exact downstream use of N4.4/E1 and the finite-ring scope of OA3; check all source pins, and return ACCEPT / ACCEPT-WITH-CHANGES / REVISE. The author of this draft cannot count as its independent reviewer.
-
-## 6. Off-main support and source status (§A.42)
+## 6. Sources and off-`main` references (§A.42 item 8)
 
 | Source | Use | Classification |
 |---|---|---|
-| OA2 r4 and OA3 r4 on `main` at `c3b5f37a` | primary source text and proof claims | research records [R] on main, **not** established theorems (§A.46 item 7) |
-| P0 r3 at PR #1268 `2a9f10ba`, ChatGPT review 5892912758 | nearest prior evidence for C3/LF and AW-P0-2 | **support off main**, review-scoped; this audit's abstract separation lemma is independently argued and does not promote P0 |
-| SYNTHESIS-r3 on #1276 `9eeee392` | provenance of SQ4 and T5 | **provenance off main**; not a premise for the argument |
-| Claude's running C3 unit | none used | **not used**; results unavailable here |
-| Non-author review of #1277 (r1), 2026-11-15, not in the repository | origin of CX-1 and of the `Z₀`-typing witness | **provenance**: §2.1–§2.2 state the instance and every step, and use no content held only there |
-| Independent verification of the CX-1 counterexample (r1), 2026-11-15, not in the repository | check of CX-1; the MP-0b dependence and the settings-only variant | **provenance**: §2.1–§2.2 carry both and every step; CX-1 keeps [W] |
-| Owner decision, #1169 comment 6894115930 | authority for the scope correction | **provenance**: quoted in the Standing line; not a premise |
-
-**Next gates:** the separate non-author reviews of the correction, r1 and r2 (2026-11-15, both ACCEPT WITH CHANGES; r1 checked CX-1, §2.2 and `SCOPE-NOTE.md`, r2 the changes r1 required), are provenance, not approval; remaining are a follow-up ChatGPT review by a reviewer separate from the writer only when policy-compliant, and an explicit owner decision before any manuscript/established-claim change or integration.
+| OA2 r4 and OA3 r4, on `main` (blobs above) | the text audited and its proof claims | support on `main`; research records [R], not established theorems (§A.46 item 7) |
+| OA1 r4, `oa-1-20261112/OA-1-REPORT-r4.md` on `main`, blob `41a1fb79cc640f3b5347ce5071d43d089e967e24` | herald typing (:127, :131) and MP-0b (:554–555), cited as OA1 | support on `main`; research record [R] |
+| SYNTHESIS-r3, on `main` (blob above) | origin of SQ4 and T5 | on `main`; not a premise of the argument |
+| P0 r3, draft PR #1268 at `2a9f10ba`; review 5892912758 there | first statement of LF and of the step 4 dependency; N8.2(b), reported in §4 | **provenance**: §1 states LF and proves the one implication it is used for; §2.1–§2.2 use nothing from P0 |
+| Separate R-lin/(xiii) C3 investigation (#1268) | none | not used |
+| Reviews r1, r2 and the r2 addendum of 15 November 2026, not in the repository | origin of CX-1 and of the `Z₀`-typing witness; the MP-0b dependence, the settings-only variant and the static-label route | **provenance**: §2.1–§2.2 state each instance and every step |
+| Owner decisions, #1169 comment 6894115930 and #1277 comment 6894228476 | authority for the scope correction and the citing note | **provenance**; not premises |
