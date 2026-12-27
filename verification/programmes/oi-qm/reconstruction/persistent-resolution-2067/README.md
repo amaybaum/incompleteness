@@ -31,7 +31,7 @@ not reconstruct them from OI or establish quantum mechanics.
 
 ## First construction
 
-A cell is an integer k and a depth m. It stands for uniform measure on
+A cell consists of an integer $k$ and a nonnegative depth $m$. It stands for uniform measure on
 the half-open interval $[k2^{-m},(k+1)2^{-m})$. A record is observed only
 through that measure. Give the controller a target interval $[L,L+d)$
 with dyadic length $d=2^{-m}$. Supply successive binary digits of $L/d$
@@ -44,16 +44,15 @@ length $s_j$, on the left for a zero and on the right for a one.
 The missing mass fraction after depth $j$ is $2^{-j}$.
 Consequently, selecting the first head of a fair coin sequence, at
 index $j\ge1$, and returning just the new cell produces the desired
-uniform measure on averaging the cell decoder. The expected count of
+uniform measure when averaged over the returned cells. The expected count of
 additional digits is two. No zero-probability endpoint test is required.
 
 Preparation uses $d=1$ and $L=x-1/2$. A shift by $a$ reruns the same
 procedure on the translated current cell. Reflection of cell $k$ at
 fixed depth gives cell $-k-1$. The decoder is a restriction on access.
 It is essential to distinguish equality of future readings from equality
-of the laws of stored records. The precision of the input source, the
-treatment of timing and the action of repeated controls require separate
-checks.
+of the laws of stored records. In particular, access to the depth distinguishes a shift and
+its inverse from leaving the record alone.
 
 ## Verification scope
 
@@ -75,11 +74,11 @@ inequality. Pulses concerns the periodic obstruction and binary offset.
 The probability laws, embedding assumptions, continuous limits and
 interpretation are written arguments.
 
-**Replay status.** The opening Cells file passed a local kernel check.
-The Counts and Pulses proofs passed during development, but the executor
-disconnected before publication. Those two sources were recovered from
-the session. Treat them as awaiting replay at the published revision.
-The repository's routine CI does not run these files directly.
+**Author replay.** All three files passed Lean 4.33.0 with warnings
+treated as errors after fetching the published sources. All eight
+reports met the axiom restriction above. The script also passed with
+Node 24.22.3. The repository's routine CI does not run these files
+directly. Independent verification remains open.
 
 The script rejects any failed control before printing the result. Its
 expected counts are 3,136 truncated refinements, 1,216 three-operation

@@ -6,7 +6,40 @@ Each completed finite experiment reads and changes finitely many symbols
 almost surely. A read head, carry, comparison and first-head selection use
 finite control with unbounded tape and time. The controller receives the
 settings below. No particular OI lattice update is assumed to run these
-algorithms.
+algorithms. The infinitely long setting strings are external inputs.
+Finiteness of the edits refers to the prepared signal and its workspace.
+All arithmetic on finite prefixes uses floor-based integer and fractional
+parts even for negative values.
+
+## How the preparation condition gives persistent resolution
+
+In the general argument, let every protocol be a common statistical channel
+from the complete preparation record. Include any information carried by
+the surroundings. Allow an arbitrary number of subsequent measurements,
+renewals and computations. Assume a Borel kernel $x\mapsto P_x$ on one
+nonempty bounded open interval. Assume that each such preparation changes
+only finitely many countable-valued sites of a common random background,
+almost surely. Require exact common shifts in both directions on the entire
+real line. Put $D(x,y)=\sup_t|p_t(x)-p_t(y)|$ over binary
+test probabilities. Prepending shifts and their inverses implies that
+$D$ depends only on $y-x$.
+
+The [finite-change argument](REFERENCES.md#why-finite-changes-restrict-the-programs)
+gives one dominating probability on a countably generated space. Densities
+form a separable family in $L^1$ since rational simple functions on the
+countable cylinder algebra are dense. For any $\eta>0$, cover the preparation
+laws by countably many total variation balls of radius $\eta/3$. Their
+preimages are measurable because the total variation distance (TV) is a
+supremum over the countable algebra, by approximation under the sum of the
+two measures. One preimage $A$ has positive length. For $x,y\in A$,
+data processing gives $D(x,y)\le\mathrm{TV}(P_x,P_y)<2\eta/3$.
+
+The difference set $A-A$ contains an interval about zero since the length
+of $A\cap(A+h)$ tends to the length of $A$ by continuity of translations
+in $L^1$. By shift invariance all sufficiently close pairs therefore
+satisfy $D(x,y)<\eta$ uniformly over the whole line and all protocols.
+This derives persistent resolution at every positive advantage. It
+leaves the minimum separation for a given advantage model-dependent.
 
 ## One system with a continuing reference source
 
@@ -47,7 +80,7 @@ of the incoming cells. Induction, separately on each recorded branch, proves
 that every finite adaptive test has the same law as the corresponding
 experiment on a single sample $Z$ from $\mu_x$. This also covers events of
 the generated transcript by approximation. A shift followed by its
-negative and two reflections are identities for all permitted future tests.
+negative acts as the identity in every future test. So do two reflections.
 
 Simulation from $Z$ with a common channel bounds the probability gap by
 the total variation of $\mu_x$ and $\mu_y$. Dyadic thresholds approaching
@@ -138,7 +171,7 @@ background bits into one fixed bit gives infinitely many joint laws at
 pairwise TV distance $1/2$.
 
 For this unit-interval model, $\lfloor 2L\rfloor+1$ points of $[-L,L]$
-spaced one apart are pairwise perfectly distinguishable. The register
+spaced one apart have pairwise TV distance one. The register
 must have at least that many values even with common side data, by the
 conditional counting argument in the program bound. The integer in the
 discrete alternative uses $O(\log(2+L))$ bits, attaining the order of
@@ -189,7 +222,7 @@ $$
  F(x)=\max(-1/2,\min(1/2,x)).
 $$
 
-It fixes the blank but $F(1)\ne 2F(1/2)$. Every allowed future test still
-has the decoder interpretation. More generally, a forward control alone
+It fixes the blank and violates additivity since $F(1)\ne 2F(1/2)$.
+Every allowed future test still has the decoder interpretation. More generally, a forward control alone
 contracts $D$, so subdividing a segment into lengths below one gives an
 ordinary 1-Lipschitz map in this example. This bound allows nonlinear maps.
