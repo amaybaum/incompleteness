@@ -1,0 +1,70 @@
+to|from|kind|stated|line|quote|note
+C1|first-law|import|explicit|114|with $dE = (c^2 \kappa / 8\pi G)\,dA$|Einstein equations enter here; not derived in the text (178)
+C1|X-differential-count|reason|implicit|114|Thus $dS = \sigma\,dA/\epsilon^2$|needs constant sigma/epsilon^2 as area changes; the definition gives only an average
+C1|X-epsilon-definition|definition|explicit|114|is defined by $\epsilon^2 = A/N_{\rm modes}$|average area per mode
+C1|sigma|definition|explicit|114|each mode carrying the dimensionless entropy $\sigma$, in nats|free input
+X-epsilon-lattice-relation|single-link-reading|condition|explicit|120|Under H-link with the single-link reading|affects only lattice spacing
+C2|H-count:entropy-is-boundary-count|reason|explicit|58|entropy of the whole hidden sector at the shell scale is the boundary count|main physical input
+C2|H-count:area-is-state-property|reason|explicit|58|with the area $A$ a property of the state|link set of a fixed partition does not supply it (120)
+C2|H-count:deep-sector-silent|reason|explicit|58|the deep hidden sector contributing no energy-dependent multiplicity|share delta changes slope by 1-delta
+C2|H-count:energy-clause-first-order|reason|explicit|68|This gives the slope $\beta_E=s_H'(E)=\beta$ in the exchanged energy|assumption, open (66)
+C2|H-count:smooth-count|condition|explicit|72|H-count also assumes a count that varies smoothly below the energy|needed for a derivative
+C2|H-count:finite-total-system|condition|explicit|58|that the total system is finite|makes counting meaningful
+C2|first-law|import|explicit|64|The first law of this solution is $c^2\kappa\,dA/(8\pi G)=-dm$|same input as C1
+C2|X-SdS-at-horizon|condition|explicit|60|the geometry at the horizon is taken to be the Schwarzschild–de Sitter solution|only its first law is used for the slope
+C2|C1|check|explicit|58|k_BT_{\rm cl}$ — with no quantum mechanics, no KMS condition|same first law and count: not independent
+X-classical-rate-ratio|H-shell|reason|implicit|86|With $N_i=\Omega_H(E-e_i)$ this yields|line 102 calls H-shell not load-bearing
+X-classical-rate-ratio|C2|reason|explicit|86|taking the boundary-count value above under H-count|
+X-classical-rate-ratio|microreversibility|reason|explicit|86|time-reversal invariance and time-reversal-even coarse states give a bijection|
+X-classical-rate-ratio|T-even-coarse-states|condition|explicit|84|only when the coarse states are time-reversal even|
+X-tau_K|X-exact-dS-Killing-horizon|import|explicit|160|regularity of the Wick-rotated metric requires Euclidean period|geometric; contains no hbar
+C3|C2|reason|explicit|90|with $\beta_E$ at its H-count value|
+C3|H-slope:frequency-slope|reason|explicit|90|the single requirement is $-\partial_\omega\ln R_\omega|the state condition
+C3|H-slope:same-transitions|reason|explicit|160|the identification of the two descriptions' transitions being part of H-slope|at 86 a remaining qualification; at 90 part of the set-up
+C3|X-classical-rate-ratio|reason|explicit|90|Writing the classical shell rate ratio $R_E$ and the observer frequency response|rate route only
+C3|X-tau_K|reason|explicit|94|supplies an inverse time, $\tau_K=2\pi c/\kappa$|
+C3|X-universal-a|reason|explicit|94|for some universal $a_*$ with units of action|state route; assumes linearity
+C3|H-spectrum|reason|explicit|94|The emergent horizon state, conditional on H-spectrum|state route only; stronger than H-slope
+C3|H-frame|condition|explicit|104|H-slope on identified transitions, H-frame|not defined in the supplied text
+C3|H-Hawking|condition|explicit|160|satisfies it only under the H-Hawking conditions of §8.5|support for H-slope; no algebraic step uses it
+C3|local-boost-structure|condition|explicit|104|local boost structure and the symmetric detailed-balance rate ratio|no algebraic step uses it
+C3|symmetric-detailed-balance|condition|explicit|694|the symmetric detailed-balance rate ratio used above|used in rate route, not in state route
+C3|X-step3-dimensions|check|explicit|156|the dimensional argument below checks the form of that result|borrows Step 4's cancellation
+C3|X-step2-lemma|check|explicit|146|Steps 2 and 3 are consistency checks|the lemma does not bear on hbar
+C3|X-Jacobson-G|check|explicit|176|recovers $G_{\text{eff}} = G$, with $\sigma$ cancelling|algebraic restatement
+H-slope:frequency-slope|H-balance|support|explicit|102|H-spectrum $\Rightarrow$ H-balance $\Rightarrow$ H-slope|does not deliver same-transitions
+H-balance|H-spectrum|support|explicit|82|KMS implies this ratio|
+H-slope:frequency-slope|H-Hawking|support|explicit|662|support the calibration $\beta_E\hbar=\tau_K$|dispersive robustness
+H-slope:frequency-slope|local-boost-structure|support|explicit|648|carried by the KMS step below|partly rests on an unverified calculation (674)
+H-Hawking:smooth-geometry|X-scale-separation|support|explicit|674|Conditions (iv) and (v) are discharged by §4.1 and the scale separation|§4.1 not in supplied text
+X-scale-separation|C4|support|implicit|674|numerically, at $\sigma = 1$, $(\epsilon\kappa/c^2)^2 \approx 6 \times 10^{-122}$|size of epsilon comes from C4; weak feedback
+C4|C3|reason|explicit|676|purely algebraic given the $\hbar$ relation|
+C4|X-Planck-length-definition|definition|explicit|324|= 4\sigma\,l_p^2|
+C4|X-measured-hbar-is-calibrated-hbar|reason|implicit|124|fixes $\epsilon/\sqrt{\sigma}$ from the measured $\hbar$|needs C7 or universal a_* between horizon and laboratory
+C5|C4|reason|explicit|332|With $\epsilon=2\sqrt{\sigma}\,l_p$ from the stated calibration|
+C5|X-boundary-entropy-count|reason|explicit|644|The boundary entropy is $S = \sigma A/\epsilon^2$|fixes S itself, not only its change
+C5|first-law|import|explicit|336|Jacobson's Einstein-equation prefactor|supplies 8 pi
+C5|X-tau_K|reason|explicit|336|between the Euclidean KMS period (numerator|supplies 2 pi
+C5|X-spherical-average|condition|explicit|336|requires a sphere in the lattice frame or an equal area-averaged link density|single-link reading only
+C6|C3|reason|explicit|56|does not depend on which de Sitter $H$ calibrates it|kappa cancels
+C6|X-common-epsilon2-over-sigma|condition|explicit|42|the boundary counting ratio $\epsilon^2/\sigma$ therefore share the calibrated action scale|absent from the statement at 56
+C6|X-exact-dS-Killing-horizon|condition|explicit|56|stated as a calibration on an exact de Sitter horizon|FLRW not established
+C6|H-slope:at-each-horizon|reason|implicit|164|The common surface gravity $\kappa$ cancels|requires H-slope exactly at every kappa
+C7|H-balance|condition|explicit|90|Full H-balance is still required for the global statement|H-slope is not enough
+C7|X-connected-sector|condition|explicit|86|on a connected accessible sector $E_n=\hbar\omega_n+E_0$|
+C7|X-classical-rate-ratio|reason|explicit|86|Equating the two descriptions of the same observable rate ratio|quadratic terms are dropped
+C7|H-slope:same-transitions|reason|explicit|86|are the same operational transitions|open
+C7|H-count:energy-clause-second-order|condition|implicit|72|fixes neither the size nor the sign of the finite-reservoir correction|or another bound on b
+C7|X-universal-a|reason|explicit|94|the physical energy generator can only be $H_{\rm phys}=a_*\Omega_{\rm eff}$|state route puts linearity in
+C8|C3|reason|explicit|700|Part (b) uses the calibration $a_*=\tau_K/\beta_E$|
+C8|C4|reason|explicit|700|and §4–§5|
+C8|C5|reason|explicit|700|and §4–§5|
+C8|H-count|condition|explicit|648|H-count holds for the hidden sector of $\mathcal{S}$|
+C8|H-slope|condition|explicit|648|H-slope, H-frame and the H-Hawking conditions hold at its horizon|
+C8|H-frame|condition|explicit|648|H-slope, H-frame and the H-Hawking conditions hold at its horizon|apparently redundant given H-slope
+C8|H-Hawking|condition|explicit|648|H-slope, H-frame and the H-Hawking conditions hold at its horizon|apparently redundant given H-slope
+C8|local-boost-structure|condition|explicit|648|the emergent description has local boost structure there|apparently redundant given H-slope
+C8|symmetric-detailed-balance|condition|explicit|648|the symmetric detailed-balance rate ratio holds|
+C8|S1-S4|condition|explicit|698|For any substratum $\mathcal{S}$ satisfying S1–S4|S3 used; S1's number and S2 not used by (b)
+C8|C4-readback|condition|explicit|638|and C4 (history readback)|disclaimed at 52 and 662; missing from S2 at 688
+C8|first-law|import|implicit|636|uses the supplied first law and mode count|not in S1-S4
