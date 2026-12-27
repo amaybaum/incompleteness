@@ -1,0 +1,71 @@
+to|from|kind|stated|line|quote|note
+C1|first-law|import|explicit|114|with $dE = (c^2 \kappa / 8\pi G)\,dA$|Taken from general relativity; not derived here
+C1|count-density (S = sigma A/eps^2)|reason|explicit|114|Thus $dS = \sigma\,dA/\epsilon^2$|Needs a density constant while A varies
+C1|Clausius relation dE = T dS|reason|explicit|114|Jacobson [1] showed $dE = T\,dS$ applied to local causal horizons|
+C1|eps-definition|definition|explicit|114|is defined by $\epsilon^2 = A/N_{\rm modes}$|Mean density only
+C1|H-count|condition|explicit|642|which (b) uses, holds under H-count (§2.3)|Only for reading T_cl as an energy-shell temperature
+XTmicro (T_micro = T_cl)|C1|check|explicit|58|k_BT_{\rm micro}=(\partial s_H/\partial E)^{-1}=c^2\kappa\epsilon^2/(8\pi G\sigma)=k_BT_{\rm cl}|Same two inputs on both sides; not independent
+C2|H-count:boundary count is whole energy-dependent entropy|reason|explicit|58|is the boundary count, $s_H=\sigma A/\epsilon^2$ up to an energy-independent constant|Core input
+C2|H-count:energy clause, first order|reason|explicit|68|This gives the slope $\beta_E=s_H'(E)=\beta$ in the exchanged energy|
+C2|first-law|import|explicit|64|The slope uses only this first law|Via vacuum Einstein solution
+C2|H-count:deep sector silent|reason|explicit|58|deep hidden sector contributing no energy-dependent multiplicity|A share delta rescales the slope by 1-delta
+C2|H-count:area is a property of the state|reason|explicit|120|The dependence of the count on the state is part of H-count|Fixed link set gives zero change
+C2|H-count:smooth below one mode|reason|explicit|72|H-count also assumes a count that varies smoothly below the energy|
+C2|H-count:finite total system|condition|explicit|58|that the total system is finite|Slope formula does not visibly use it
+C2|same clock for e and m|reason|explicit|66|H-count identifies the two, on the same clock|
+XRE (classical rate ratio)|H-shell|reason|implicit|86|With $N_i=\Omega_H(E-e_i)$ this yields|Factorized shell; 102 calls H-shell not load-bearing
+XRE (classical rate ratio)|C2|reason|explicit|86|taking the boundary-count value above under H-count|
+XRE (classical rate ratio)|time-reversal invariance and even coarse states|reason|explicit|86|time-reversal invariance and time-reversal-even coarse states give a bijection|Gives symmetric ratio
+XRE (classical rate ratio)|weak boundary coupling|condition|explicit|58|If the boundary interaction is negligible at the shell scale|Pulls against C1 (line 76)
+C3|C2|reason|explicit|170|H-count gives the scalar inverse-energy slope $\beta_E$|
+C3|XRE (classical rate ratio)|reason|explicit|90|Writing the classical shell rate ratio $R_E$|
+C3|H-slope:value tau_K|reason|explicit|90|Only the infrared slope is load-bearing|
+C3|H-slope:same transitions|reason|explicit|160|the identification of the two descriptions' transitions being part of H-slope|Separate physical content from the slope value
+C3|universal a_*|reason|implicit|94|for some universal $a_*$ with units of action|Moves the horizon-probe slope to every system
+C3|H-frame|condition|explicit|104|H-slope on identified transitions, H-frame, the relevant H-Hawking horizon and frame conditions|Not used once H-slope is granted; H-frame never defined in the text
+C3|H-Hawking|condition|explicit|104|the relevant H-Hawking horizon and frame conditions (§8.5)|Supports H-slope, not a further step
+C3|local boost structure|condition|explicit|104|local boost structure and the symmetric detailed-balance rate ratio|Same remark
+C3|exact de Sitter|condition|explicit|56|therefore stated as a calibration on an exact de Sitter horizon|
+C3|H-spectrum|support|explicit|94|The emergent horizon state, conditional on H-spectrum, supplies an inverse time|Used only in the KMS route
+C3|XTmatch (T_cl = T_Q)|reason|explicit|160|this is $T_{\text{cl}}=T_Q$ for the calibration|Same equation as beta_E hbar = tau_K
+C3|XDim (dimensional form)|check|explicit|156|the dimensional argument below checks the form of that result|Selects quantities after the cancellation is known
+C3|XBoundary (boundary-only lemma)|check|explicit|146|so the lemma does not bear on $\hbar$|
+H-slope:value tau_K|H-balance|support|explicit|102|H-spectrum $\Rightarrow$ H-balance $\Rightarrow$ H-slope|
+H-balance|H-spectrum|support|explicit|82|KMS implies this ratio|
+H-slope:value tau_K|H-Hawking|support|explicit|160|satisfies it only under the H-Hawking conditions of §8.5|
+H-slope:value tau_K|Euclidean regularity of Killing horizon|import|explicit|160|regularity of the Wick-rotated metric requires Euclidean period|
+H-slope:value tau_K|coherent instrument lift|support|explicit|92|so H-slope requires the ancilla-carrying $Q_{\rm fb}$ form|Open lift; the only heavy link to section 3.3
+H-Hawking|local boost structure|support|explicit|662|The boost prerequisite is tied to the symmetric-point matching under H-blind|Running part rests on an unverified calculation
+C4|C3|reason|explicit|326|This is algebraically equivalent to the formula for $\hbar$|
+C4|Planck length|definition|explicit|324|\epsilon^2 = \frac{4\sigma\hbar G}{c^3} = 4\sigma\,l_p^2|
+XLat (eps_lat = sqrt(6 sigma) l_p)|C4|reason|explicit|120|with $\epsilon = 2\sqrt{\sigma}\,l_p$ (§4)|
+XLat (eps_lat = sqrt(6 sigma) l_p)|H-link, single-link reading, lattice sphere|condition|explicit|120|Under H-link with the single-link reading|
+XLat (eps_lat = sqrt(6 sigma) l_p)|mean density = response density|reason|implicit|120|The link count gives the mean density on the horizon sphere of the empty state|Lattice gives the mean; the slope needs the response
+C5|count-density (S = sigma A/eps^2)|reason|explicit|336|$\sigma A/\epsilon^2 = A / (4\,l_p^2)$ recovers the standard formula exactly|
+C5|C4|reason|explicit|332|With $\epsilon=2\sqrt{\sigma}\,l_p$ from the stated calibration|
+C5|H-slope|condition|explicit|336|conditional on H-slope (§3.2), H-count (§2.3), H-frame (§2.3)|Through C3
+C5|H-Hawking|condition|explicit|336|the H-Hawking conditions of §8.5|Through C3
+C5|equal area-averaged density|condition|explicit|336|requires a sphere in the lattice frame or an equal area-averaged link density|Lattice reading only
+XG (G_eff = G)|C3|check|explicit|176|recovers $G_{\text{eff}} = G$, with $\sigma$ cancelling|Same equation solved backwards
+C6|C3|reason|explicit|56|Because $\kappa$ cancels between|
+C6|common c, G, eps^2/sigma|condition|explicit|42|Calibrated horizons that share $c$, $G$, and the boundary counting ratio|Omitted in line 56
+C6|H-count and H-slope at every H|condition|implicit|156|independent of them at fixed counting density and common $c$ and $G$|
+C7|H-balance|condition|explicit|90|Full H-balance is still required for the global statement|
+C7|H-slope:same transitions|reason|explicit|86|the frequency-resolved detector transitions are the same operational transitions|
+C7|XRE (classical rate ratio)|reason|explicit|86|Equating the two descriptions of the same observable rate ratio|
+C7|connected accessible sector|condition|explicit|86|on a connected accessible sector $E_n=\hbar\omega_n+E_0$|
+C7|zero curvature in exchanged energy|reason|implicit|86|of second or higher order in the energies|Needed for an exact linear relation
+C8|H-count|condition|explicit|648|H-count holds for the hidden sector|Carries the first law
+C8|H-slope|condition|explicit|648|H-slope, H-frame and the H-Hawking conditions hold at its horizon|
+C8|H-frame|condition|explicit|648|H-slope, H-frame and the H-Hawking conditions hold at its horizon|Not visibly used beside H-slope
+C8|H-Hawking|condition|explicit|648|H-slope, H-frame and the H-Hawking conditions hold at its horizon|Not visibly used beside H-slope
+C8|local boost structure|condition|explicit|648|the emergent description has local boost structure there|"carried by the KMS step"
+C8|symmetric rate ratio|condition|explicit|648|the symmetric detailed-balance rate ratio holds|
+C8|Main C1-C4|condition|explicit|638|satisfying [Main]'s structural conditions C1 (non-trivial coupling)|C4 is disowned at 662 and undischarged at 52
+C8|C3|reason|explicit|700|Part (b) uses the calibration $a_*=\tau_K/\beta_E$|
+C8|C4|reason|explicit|700|with the thermal matching of §3.2, Step 4, and §4–§5|
+C8|C5|reason|explicit|700|with the thermal matching of §3.2, Step 4, and §4–§5|
+XU (U1-U3 from S1-S4)|first-law|condition|explicit|640|On the stated first-law and boundary-count inputs|Missing from S1-S4 and from the theorem at 698
+XNeed (scale cannot come from transition data)|dimensionless transition data|reason|explicit|188|so no amount of transition data fixes it|Section 3.3 gives this to section 3.2
+XOrient (thermal orientation, 3.3)|C2|reason|explicit|202|makes the counting-selected profile passive|Section 3.3 takes only the sign of beta_E
+XBoundary (boundary-only lemma)|H-BD|condition|explicit|132|Under H-BD and (FVB)|144 says it fails for the linear update shown in [Main]

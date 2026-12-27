@@ -1,0 +1,24 @@
+Sun Dec 27 04:53:02 UTC 2026 | python3 -I ren.py
+one price 10 root slope 0.13862944 ln4/10 0.13862944
+  E 50 undefined steps 10 min/max None
+  E 200 undefined steps 10 min/max None
+  E 800 undefined steps 10 min/max None
+  E 2900 undefined steps 10 min/max None
+9/11 root slope 0.13960071 ln4/10 0.13862944
+  E 50 undefined steps 7 min/max (-0.91629073, 2.48490665)
+  E 200 undefined steps 0 min/max (-1.40603885, 1.70574795)
+  E 800 undefined steps 0 min/max (0.0774221, 0.19880171)
+  E 2900 undefined steps 0 min/max (0.13959943, 0.13960197)
+9/10/11 root slope 0.13911286 ln4/10 0.13862944
+  E 50 undefined steps 0 min/max (-1.40876722, 1.62470538)
+  E 200 undefined steps 0 min/max (-0.02472702, 0.29616312)
+  E 800 undefined steps 0 min/max (0.13879689, 0.13944587)
+  E 2900 undefined steps 0 min/max (0.13911286, 0.13911286)
+silent 1.0000000000000027
+flat, no entropy 1.0000000000000027
+poly u^5 0.9999999999999822
+locked half 0.5000000000000013
+
+real	0m0.024s
+user	0m0.016s
+sys	0m0.007s

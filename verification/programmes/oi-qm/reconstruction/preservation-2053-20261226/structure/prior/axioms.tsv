@@ -1,0 +1,148 @@
+module	theorem	axioms
+N1	N1.colour_prev	propext, Classical.choice, Quot.sound
+N1	N1.colour_neighbour	propext, Classical.choice, Quot.sound
+N1	N1.colour_next	propext, Classical.choice, Quot.sound
+N1	N1.past_colour	propext, Classical.choice, Quot.sound
+N1	N1.history_congr	propext, Quot.sound
+N1	N1.history_sector	propext, Classical.choice, Quot.sound
+N1	N1.history_splice	propext, Classical.choice, Quot.sound
+N1	N1.target_splice	propext, Classical.choice, Quot.sound
+N1	N1.target_rectangle	propext, Classical.choice, Quot.sound
+N1	N1.cross_pair	propext, Classical.choice, Quot.sound
+N1	N1.no_exact_support	propext, Classical.choice, Quot.sound
+N1	N1.origin_no_exact	propext, Classical.choice, Quot.sound
+N1	N1.history_uniform	Quot.sound
+N1	N1.all_closed	none
+N1	N1.all_pairs	propext, Classical.choice, Quot.sound
+N1	N1.sorted_exact	propext, Classical.choice, Quot.sound
+N1	N1.sorted_not_closed	propext, Classical.choice, Quot.sound
+N1	N1.sector_view_splice	propext, Classical.choice, Quot.sound
+N1	N1.responses_splice	propext, Classical.choice, Quot.sound
+N1	N1.separate_closed	propext, Classical.choice, Quot.sound
+N1	N1.separate_no_exact	propext, Classical.choice, Quot.sound
+N1	N1.positive_iff_occurs	propext, Quot.sound
+N1	N1.no_exact_positive_support	propext, Classical.choice, Quot.sound
+N1	N1.all_pairs_positive	propext, Classical.choice, Quot.sound
+Distill	Distill.positive	none
+Distill	Distill.nonneg	propext, Classical.choice, Quot.sound
+Distill	Distill.mono	propext, Classical.choice, Quot.sound
+Distill	Distill.powers	propext, Classical.choice, Quot.sound
+Distill	Distill.cancel	propext, Classical.choice, Quot.sound
+Distill	Distill.chooseN	propext, Classical.choice, Quot.sound
+Distill	Distill.cross	propext, Classical.choice, Quot.sound
+Distill	Distill.chooseM	propext, Classical.choice, Quot.sound
+Distill	Distill.estimate	propext, Classical.choice, Quot.sound
+Distill	Distill.mass_pow	propext, Classical.choice, Quot.sound
+Distill	Distill.join_ok	propext, Classical.choice, Quot.sound
+Distill	Distill.row_ok	propext, Classical.choice, Quot.sound
+Distill	Distill.symmetry	propext, Classical.choice, Quot.sound
+Distill	Distill.walls	propext, Classical.choice, Quot.sound
+Distill	Distill.columns	propext, Classical.choice, Quot.sound
+Distill	Distill.distill	propext, Classical.choice, Quot.sound
+Distill	Distill.seed	propext, Classical.choice, Quot.sound
+Distill	Distill.support	propext, Classical.choice, Quot.sound
+Dichotomy	Trit.growth	propext, Classical.choice, Quot.sound
+Dichotomy	Trit.bound	propext, Classical.choice, Quot.sound
+Dichotomy	Trit.spectral	propext, Classical.choice, Quot.sound
+Dichotomy	Trit.dichotomy	propext, Classical.choice, Quot.sound
+Join	Join.plus3	propext
+Join	Join.minus3	propext
+Join	Join.pair_id	propext, Classical.choice, Quot.sound
+Join	Join.triple_id	propext, Classical.choice, Quot.sound
+Join	Join.nn	propext, Classical.choice, Quot.sound
+Join	Join.nnGrid	propext
+Join	Join.ready	propext, Classical.choice, Quot.sound
+Join	Join.prepare	propext, Classical.choice, Quot.sound
+Threshold	Edge.triangle_identity	propext, Classical.choice, Quot.sound
+Threshold	Edge.triangle_nn	propext, Classical.choice, Quot.sound
+Threshold	Edge.determinant_only	propext, Classical.choice, Quot.sound
+Threshold	Edge.triple_suffices	propext, Classical.choice, Quot.sound
+Threshold	Edge.strange_test	propext, Classical.choice, Quot.sound
+Threshold	Edge.support_unique	propext, Classical.choice, Quot.sound
+Family	Family.compare_id	propext, Classical.choice, Quot.sound
+Family	Family.total_id	propext
+Family	Family.update	propext, Classical.choice, Quot.sound
+Family	Family.cap	propext, Classical.choice, Quot.sound
+Family	Family.classification	propext, Classical.choice, Quot.sound
+Quantum	Quantum.sAdd	propext, Classical.choice, Quot.sound
+Quantum	Quantum.sMul	propext, Classical.choice, Quot.sound
+Quantum	Quantum.sStar	propext, Classical.choice, Quot.sound
+Quantum	Quantum.product	propext, Classical.choice, Quot.sound
+Quantum	Quantum.post	propext, Classical.choice, Quot.sound
+Quantum	Quantum.diagonal	propext, Classical.choice, Quot.sound
+Quantum	Quantum.off	propext, Classical.choice, Quot.sound
+Quantum	Quantum.upper	propext, Classical.choice, Quot.sound
+Quantum	Quantum.impossible	propext, Classical.choice, Quot.sound
+Wigner	Wigner.trace_eq	propext, Classical.choice, Quot.sound
+Wigner	Wigner.point	propext, Classical.choice, Quot.sound
+Wigner	Wigner.square_eq	propext, Classical.choice, Quot.sound
+Wigner	Wigner.det_eq	propext, Classical.choice, Quot.sound
+Wigner	Wigner.criterion	propext, Classical.choice, Quot.sound
+Wigner	Wigner.centre_bound	propext, Classical.choice, Quot.sound
+Factor	Factor.tri	propext
+Factor	Factor.gram_sq	propext
+Factor	Factor.gram_id	propext, Classical.choice, Quot.sound
+Factor	Factor.identity	propext, Classical.choice, Quot.sound
+Factor	Factor.wig_identity	propext, Classical.choice, Quot.sound
+Factor	Factor.gram_scale	propext, Classical.choice, Quot.sound
+Factor	Factor.gram_cancel	propext, Classical.choice, Quot.sound
+Factor	Factor.sq_zero	propext, Classical.choice, Quot.sound
+Factor	Factor.from_identity	propext, Classical.choice, Quot.sound
+Factor	Factor.positive	propext, Classical.choice, Quot.sound
+Maximal	Maximal.distinct	propext, Classical.choice, Quot.sound
+Maximal	Maximal.maximal	propext, Classical.choice, Quot.sound
+Protocol	Protocol.stable	propext, Classical.choice, Quot.sound
+Protocol	Protocol.nonnegative	propext, Classical.choice, Quot.sound
+Protocol	Protocol.converse	propext, Classical.choice, Quot.sound
+Protocol	Protocol.distillation_iff	propext, Classical.choice, Quot.sound
+Tests	Tests.raw_nn	propext, Classical.choice, Quot.sound
+Tests	Tests.suffices_for_tests	propext, Classical.choice, Quot.sound
+Tests	Tests.classification_iff	propext, Classical.choice, Quot.sound
+Tests	Tests.maximal_iff	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.cancel_row	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.central_row	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.cross_flat	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.centre_cross	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.cross_mass	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.centre_power	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.sq	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.norm_nn	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.norm_pos	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.filter_props	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.overtake	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.make_smooth	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.uniform_power	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.force_ordinary	propext, Classical.choice, Quot.sound
+SplitFilter	SplitFilter.filtered_growth	propext, Classical.choice, Quot.sound
+Balanced	Balanced.bound	propext, Classical.choice, Quot.sound
+SplitAxis	SplitAxis.balance	propext, Classical.choice, Quot.sound
+SplitAxis	SplitAxis.scale_effect	propext, Classical.choice, Quot.sound
+SplitAxis	SplitAxis.x_effect	propext, Classical.choice, Quot.sound
+SplitAxis	SplitAxis.y_effect	propext, Classical.choice, Quot.sound
+SplitAxis	SplitAxis.pass	propext, Classical.choice, Quot.sound
+SplitAxis	SplitAxis.powers	propext, Classical.choice, Quot.sound
+SplitAxis	SplitAxis.norm	propext, Classical.choice, Quot.sound
+SplitAxis	SplitAxis.step	propext, Classical.choice, Quot.sound
+Compare	SplitCompare.literal	propext
+Compare	SplitCompare.pair_central	propext, Classical.choice, Quot.sound
+Compare	SplitCompare.triple_central	propext, Classical.choice, Quot.sound
+Compare	SplitCompare.preserves	propext, Classical.choice, Quot.sound
+Compare	SplitCompare.rowbound	propext, Classical.choice, Quot.sound
+Compare	SplitCompare.score	propext, Classical.choice, Quot.sound
+Compare	SplitCompare.impossible	propext, Classical.choice, Quot.sound
+Compare	SplitCompare.cap_nonlin	propext, Classical.choice, Quot.sound
+SplitClass	SplitClass.cap_axis	propext, Classical.choice, Quot.sound
+SplitClass	SplitClass.cap	propext, Classical.choice, Quot.sound
+SplitClass	SplitClass.necessity	propext, Classical.choice, Quot.sound
+SplitClass	SplitClass.classification_iff	propext, Classical.choice, Quot.sound
+SplitClass	SplitClass.maximal_iff	propext, Classical.choice, Quot.sound
+Generated	Generated.grammar	propext
+Generated	Generated.all_products	propext, Classical.choice, Quot.sound
+Generated	Generated.countertest	propext, Classical.choice, Quot.sound
+Generated	Generated.mass_nn	propext, Classical.choice, Quot.sound
+Generated	Generated.sum_nn	propext, Classical.choice, Quot.sound
+Generated	Generated.scale_nn	propext, Classical.choice, Quot.sound
+Generated	Generated.blend_nn	propext, Classical.choice, Quot.sound
+Generated	Generated.out_nn	propext, Classical.choice, Quot.sound
+Generated	Generated.dot_nn	propext, Classical.choice, Quot.sound
+Generated	Generated.ordinary_passes	propext, Classical.choice, Quot.sound
