@@ -90,4 +90,4 @@ The gaps V17, V19 and V21 to V23 in [SUPPORT.md](../SUPPORT.md) stay open.
 
 # 7. Checks
 
-Passed on the final text: history narration, repeated paragraphs, withdrawn claims, stale builds, placement of files, the audit census, the kernel text guard, both builds. No guard or census entry is changed. No proof system was used; the corrections need only elementary algebra.
+Passed on the final text: history narration, repeated paragraphs, withdrawn claims, stale builds, placement of files, the audit census, the kernel text guard, both builds. No guard or census entry is changed. One stored check result was regenerated with its own tool: `sc42-integration-result.json` in the Bell audit quotes the beginning of every changed book line, and three of those lines changed here. Its verdict stays "PASS". No proof system was used; the corrections need only elementary algebra.
