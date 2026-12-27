@@ -112,5 +112,7 @@ The sixth, the chain of implications, is dealt with above. Three are incomplete 
 # 8. Checks and resources
 
 - Checks run on the final text, all passed: history narration, repeated paragraphs, withdrawn claims, stale builds, placement of files, both builds.
+- **One entry of the audit census was updated** (`verification/audit-census.json`). The census counts phrases in the papers. The revision removes the only use of "follows automatically" (H-energy), so the expected count is now zero. The census asks for this step itself: look again, then update the count together with the text. Its finding stays "clean".
+- **No guard was changed.** One guard requires the words "carried by H-slope together with the horizon and frame conditions" in *GR* line 52. The new sentence keeps them and adds what they left open: the horizon and frame conditions support H-slope.
 - Two participants: the author and R. No specialist was used.
 - Research computing: 0 of 180 seconds. No proof system was used; the corrections need only simple algebra. Two builds and the checks took a few seconds each and are counted separately, as are the checks on GitHub.

@@ -33,3 +33,13 @@ The question: is "The classical rates have the slope $\beta_E$ when the counts a
 Yes, correct and no stronger than GR line 102. "On these conditions" is right where "Thus" was not. One fix: the rate slope also needs the symmetric detailed-balance ratio, so write "The classical rates, with symmetric detailed balance, have the slope $\beta_E$ when…".
 
 The fix is adopted.
+
+## A further exchange: the sentence in *GR* line 52
+
+An existing repository check requires the words "carried by H-slope together with the horizon and frame conditions". The question was whether this sentence is correct and consistent with lines 90 and 104: "The action-scale calibration is carried by H-slope together with the horizon and frame conditions that support it, H-count and the symmetric detailed-balance rate ratio, without a readback premise."
+
+R first suggested an addition and then withdrew it. R's correction, word for word:
+
+> Correction to my last answer on line 52: don't append "Only H-slope itself enters the calibration." It is wrong as worded, since H-count and the symmetric detailed-balance ratio (with the shell weights) also enter. Your sentence is correct as you wrote it; use it without an addition. If you want one, use: "Of these, the horizon and frame conditions enter only through H-slope."
+
+The sentence is used without an addition.

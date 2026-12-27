@@ -30,7 +30,7 @@ Base: main at `3c7901f728bf20cdcfc157dc938e7dce6fd44c45`. "Line" is the line in 
 
 **Before:** The action-scale calibration is carried by H-slope together with the horizon and frame conditions and H-count, without a readback premise.
 
-**After:** The action-scale calibration is carried by H-count, H-slope and the symmetric detailed-balance rate ratio, without a readback premise.
+**After:** The action-scale calibration is carried by H-slope together with the horizon and frame conditions that support it, H-count and the symmetric detailed-balance rate ratio, without a readback premise.
 
 ## 6. `papers/GR.md`, line 86 · P2 · mathematical correction
 

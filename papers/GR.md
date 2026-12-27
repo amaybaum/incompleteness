@@ -49,7 +49,7 @@ Different observer worldlines can have different causal pasts. In the calibrated
 
 **(C3)** With one mode per area $\epsilon^2$, the boundary at $A\sim10^{52}$ m$^2$ has order $10^{122}$ modes at the one-nat calibration. This gives a large capacity relative to a chosen laboratory demand. The estimate uses the mode count and the laboratory register under comparison.
 
-**(C4)** Cosmological history readback would require a visible-history record written to the hidden sector to be routed back into future visible conditionals within the accessible window [Main §1.3]. **Not presently discharged.** The action-scale calibration is carried by H-count, H-slope and the symmetric detailed-balance rate ratio, without a readback premise.
+**(C4)** Cosmological history readback would require a visible-history record written to the hidden sector to be routed back into future visible conditionals within the accessible window [Main §1.3]. **Not presently discharged.** The action-scale calibration is carried by H-slope together with the horizon and frame conditions that support it, H-count and the symmetric detailed-balance rate ratio, without a readback premise.
 
 ### 2.3 Application
 
