@@ -27,6 +27,8 @@
 
 [09](09-gr-closing-text/CLOSING.md) is the inventory and review of the remaining small text corrections, with two versions of Ω_m for the owner's decision.
 
+[10](10-calibration-questions/TEXT-ROUND.md) holds three short investigations of the calibration of ħ, with their [report](10-calibration-questions/REPORT.md), and the inventory of the text changes that state the results. On a lattice the thermal slope isn't exact at zero frequency in general; one ratio of energy to frequency would follow from an exchange condition that isn't derived; no fixed count of finite range is independent of orientation.
+
 [J1 at first order, second order and exactly](04-horizon-calibration/J1-ORDERS.md) was added after record 04. It separates what the three strengths of J1 give.
 
 ## What the conclusions rest on
@@ -109,5 +111,8 @@ Plans for the verification gaps are in [SUPPORT.md](SUPPORT.md), section 5.
 - One common speed under OI's own rule → [#2030](https://github.com/amaybaum/incompleteness/issues/2030).
 - Which microscopic variable carries the entropy σ → #1068.
 - The covariant step in *Substratum* → #1067.
-- The same hidden weights on both sides of a transition, one scale for horizon probe and laboratory, and the slope at zero frequency on a lattice (record 06) → #1068.
+- The same hidden weights on both sides of a transition (record 06) → #1068.
+- Whether closed exchanges that conserve the counted energy link the horizon probe with laboratory matter, which would give one scale for both (records 06 and 10) → #1068.
+- The slope at zero frequency, and the state in which modes enter at the cutoff, for the substratum itself: three dimensions, interactions, new sites (records 06 and 10) → #1068.
+- An orientation-independent density with a local response, which Jacobson's local argument needs (record 10) → #1068.
 - Independent reasons for "only curls are read" and for the first law → #2054. No search for them is authorized.

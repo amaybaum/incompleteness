@@ -473,13 +473,14 @@ flat-FLRW apparent horizon the Hayward--Kodama surface gravity gives
 \(T_A=\frac{\hbar H}{2\pi k_B}\big|1+\dot H/(2H^2)\big|\), and for flat
 \(\Lambda\)CDM with \(\dot H/H^2=-\tfrac32\Omega_m\) and
 \(\Omega_m=0.315\) this is \(\approx0.764\,\hbar H/(2\pi k_B)\) today
---- a \(24\%\) effect, not Planck suppressed, and larger than the
-lattice-dispersion correction \(O((\epsilon H/c)^2)\sim10^{-122}\) at
-\(\sigma = 1\) by 121 orders of magnitude. The two must not be
-conflated. The gap equation below is therefore stated as a calibration
-on an exact de Sitter horizon, where \(R_{\rm event}=R_A=c/H\), the
-Killing structure exists, and the comoving frame is freely falling.
-Because \(\kappa\) cancels between
+--- a \(24\%\) effect, not Planck suppressed, and larger by 121 orders
+of magnitude than the lattice-dispersion correction
+\(O((\epsilon H/c)^2)\sim10^{-122}\) at \(\sigma = 1\), an estimate for
+modes that enter at the cutoff in an adiabatic state (§8.5). The two
+must not be conflated. The gap equation below is therefore stated as a
+calibration on an exact de Sitter horizon, where
+\(R_{\rm event}=R_A=c/H\), the Killing structure exists, and the
+comoving frame is freely falling. Because \(\kappa\) cancels between
 \(c^2\epsilon^2\kappa/(8\pi G\sigma)\) and \(\hbar\kappa/(2\pi c)\), the
 resulting \(\hbar=c^3\epsilon^2/(4G\sigma)\) does not depend on which de
 Sitter \(H\) calibrates it. Extending the argument to a genuinely
@@ -671,12 +672,14 @@ requirement is \(-\partial_\omega\ln R_\omega|_0=\tau_K\)
 first order exactly: with H-slope taken as exact, the finite-bath and
 lattice-dispersion corrections alter \(d\) and higher coefficients, not
 the linear IR action scale. The support that the H-Hawking conditions
-give to H-slope is approximate: §8.5 estimates a relative departure of
-the horizon temperature of order at most
-\(\tfrac19(\epsilon_{\rm lat}\kappa/c^2)^2\), and whether the departure
-vanishes at zero frequency is open. Statements at finite frequency
-across a connected spectrum require full H-balance. With energies
-measured from the lowest state, it gives
+give to H-slope is approximate. For modes that enter at the cutoff in an
+adiabatic state, §8.5 estimates a relative departure of the horizon
+temperature of order at most
+\(\tfrac19(\epsilon_{\rm lat}\kappa/c^2)^2\). In a free one-dimensional
+lattice model the departure does not in general vanish at zero
+frequency; whether it vanishes for the substratum is open (§8.5).
+Statements at finite frequency across a connected spectrum require full
+H-balance. With energies measured from the lowest state, it gives
 \(s_H(E)-s_H(E-e_n)=\tau_K\omega_n\). Under the second-order energy
 clause, division by \(\beta_E\) gives
 \(e_n+e_n^2/E_{\rm dS}+O(e_n^3)=\hbar\omega_n\), a relative correction
@@ -823,9 +826,24 @@ calibration fixes the action scale of transitions that meet these
 conditions at the horizon. Equating it with the \(\hbar\) of laboratory
 matter uses the universal \(a_*\) introduced above, one ratio of energy
 to frequency for the horizon probe and for all other matter, which is
-assumed. The finite representation admits different fixed hidden priors
-for the same update and partition. Selection of the physical slope
-remains an additional condition.
+assumed. An exchange process with each kind of matter would be
+sufficient for it. Let the probe \(P\) and the laboratory matter \(L\)
+have the ratios \(a_P\) and \(a_L\), and let a closed process with
+generator \(\Omega_P+\Omega_L+gW\) conserve the counted energy
+\(a_P\Omega_P+a_L\Omega_L+gX+O(g^2)\), where \(W\) is the coupling,
+\(X\) is the first-order part of the energy, and the states below are
+common eigenstates of \(\Omega_P\) and \(\Omega_L\). At first order in
+\(g\), \((h_m-h_n)W_{mn}=0\) between states with equal values of
+\(\Omega_P+\Omega_L\), where \(h_m\) is the value of
+\(a_P\Omega_P+a_L\Omega_L\) in state \(m\). If \(W\) moves a frequency
+\(\omega\neq0\) from \(P\) to \(L\) with nonzero amplitude, then
+\(a_P=a_L\). Contact with the same horizon is not sufficient, because
+the boundary reservoir can take up an energy difference. That such
+processes connect the probe with laboratory matter, and that the energy
+they conserve is the counted one, is not derived. The finite
+representation admits different fixed hidden priors for the same update
+and partition. Selection of the physical slope remains an additional
+condition.
 
 With the one-mode-per-area count and a positive counting scale
 \(\epsilon\), the finite horizon area \(A=4\pi c^2/H^2\) gives finitely
@@ -920,14 +938,31 @@ density depends on orientation: a local patch with normal \(\mathbf n\)
 has
 \(\eta(\mathbf n) = \sigma(\lvert n_1\rvert+\lvert n_2\rvert+\lvert n_3\rvert)/\epsilon_{\rm lat}^2\),
 equal to the spherical value \(\sigma/\epsilon^2\) only where
-\(\lvert n_1\rvert+\lvert n_2\rvert+\lvert n_3\rvert = \tfrac32\);
-whether the emergent description carries an orientation-independent
-density is open. (The entropy per mode, \(\sigma\), is a separate
-question: one mode per area \(\epsilon^2\) does not establish one nat
-per mode.) The matching scale \(\mu = M_{\text{Pl}}\) of {[}SM §6.2{]}
-is a convention into which this factor does not enter; matching at
-\(1/\epsilon_{\rm lat}\) instead shifts the fitted threshold parameters
-there ({[}SM §6.2{]}).
+\(\lvert n_1\rvert+\lvert n_2\rvert+\lvert n_3\rvert = \tfrac32\). No
+nonzero count of finite range that reads only which lattice sites lie
+inside the surface removes this dependence. If a count is a
+translation-invariant function of which lattice sites within a finite
+range lie inside the surface, and is zero where all or none of them do,
+its density at generic normals, extended to be homogeneous of degree
+one, is linear in \(\mathbf n\) on open cones. The length
+\(\lvert\mathbf n\rvert\) is linear on no open cone, so the density is
+not a nonzero constant on unit normals. The same holds for weighted
+links of any length, with density
+\(\sum_v w(v)\lvert\mathbf n\cdot v\rvert\) and
+\(\sum_v\lvert w(v)\rvert\,\lvert v\rvert<\infty\): this is the cosine
+transform of an even measure made of atoms, the transform is injective
+on even measures, and a nonzero constant is the transform of a uniform
+measure. On a sphere in the lattice frame every such count is
+proportional to the area at leading order, and the calibration uses only
+this case. A count of the sites within a fixed Euclidean distance of a
+curved surface also follows its area, but takes the area from the
+Euclidean metric and needs the distance as a further input. Whether the
+emergent description carries an orientation-independent density is open.
+(The entropy per mode, \(\sigma\), is a separate question: one mode per
+area \(\epsilon^2\) does not establish one nat per mode.) The matching
+scale \(\mu = M_{\text{Pl}}\) of {[}SM §6.2{]} is a convention into
+which this factor does not enter; matching at \(1/\epsilon_{\rm lat}\)
+instead shifts the fitted threshold parameters there ({[}SM §6.2{]}).
 
 \hypertarget{the-emergent-action-scale}{%
 \subsubsection{3.2 The emergent action
@@ -958,7 +993,8 @@ distance \(n\) of \(V\), and \(D_n\) is the remainder. Then, for every
 
 \emph{(b) Let \(\mathcal{C}_B\) denote the boundary modes, within the
 interaction range of \(H_{\text{int}}\), and \(\mathcal{C}_D\) the
-remainder of the hidden sector. Assume (FVB): for every
+remainder of the hidden sector. Assume (FVB), which every bijective
+\(\varphi\) satisfies: for every
 \((v, b) \in \mathcal{C}_V \times \mathcal{C}_B\), the map
 \(d \mapsto \varphi(v, b, d)\) is injective on \(\mathcal{C}_D\). Under
 H-BD and (FVB), for \(t = n\,\Delta t\),}
@@ -1268,7 +1304,14 @@ input and output are reversed. On a planar patch with unit normal
 between \(\tfrac{\sqrt3}{2}G\) and \(\tfrac32G\), so the relation holds
 for the area-averaged density of the spherical horizon (and on patches
 with \(\lvert n_1\rvert+\lvert n_2\rvert+\lvert n_3\rvert = \tfrac32\)),
-not patch by patch. The Gibbons-Hawking form {[}2{]}
+not patch by patch. Jacobson's local argument needs a density that is
+the same for every normal and a local response \(dS=\eta\,dA\). No count
+of finite range that reads only which lattice sites lie inside the
+surface supplies the first (§3.1). If the density of such a count is
+linear in \(\mathbf n\) on an open cone, a deformation of the patch that
+keeps its boundary and keeps all normals in that cone can change the
+area but does not change the count, at leading order. The
+Gibbons-Hawking form {[}2{]}
 \(k_B T_{\text{GH}} = \hbar \kappa / (2\pi c)\) enters as the KMS
 temperature of Step 4; the calibration relates the \(\hbar\) in it to
 \(\epsilon\) and \(\sigma\) through
@@ -1279,7 +1322,9 @@ that thermal periodicity of the Euclidean Green's functions is robust
 against UV modifications of the dispersion relation, with corrections at
 \(\mathcal{O}((\epsilon\kappa/c^2)^2)\) {[}3, 4{]}. For the cosmological
 horizon, \(\epsilon\kappa/c^2 = \epsilon H / c \sim 10^{-61}\) at
-\(\sigma = 1\), so lattice corrections are \(\sim 10^{-122}\).
+\(\sigma = 1\), so lattice corrections are estimated at
+\(\sim 10^{-122}\) for modes that enter at the cutoff in an adiabatic
+state (§8.5).
 
 \textbf{An independent necessity statement.} Einstein--Hilbert dynamics
 follows, given the single-cone condition stated below, from an external
@@ -3980,24 +4025,60 @@ product of the low-energy phase and group velocities; writing
 \(q=\tfrac1{24}(\tfrac13-\sum_i n_i^4)\), hence
 \(-a^2k^2/9\le v_{\rm ph}v_g/c^2-1\le0\) and \[
 \Big|\frac{\Delta T_H}{T_H}\Big|\;\lesssim\;\frac19\Big(\frac{\epsilon_{\rm lat}\kappa}{c^2}\Big)^2 .
-\] This holds under named conditions, not universally --- call them
-\textbf{H-Hawking}: (i) the preferred microscopic frame becomes the
-local freely falling horizon frame; (ii) cutoff-scale outgoing modes are
-in their freely falling ground state; (iii) cutoff dynamics is adiabatic
-relative to \(\kappa\); (iv) the observer dispersion is the normalized
-stable infrared branch; (v) the horizon geometry varies smoothly on
-scales \(\gg\epsilon\). Condition (iv) is met by the normalized
-observer-level branch adopted in {[}SM §4.1{]}, whose derivation from
-the substratum update is open there; condition (v) is discharged by the
-scale separation; condition (iii) is assumed; (i) and (ii) are open.
-With H-slope assumed exactly, \(\hbar=c^3\epsilon^2/(4G\sigma)\) and the
-\(1/4\) coefficient are exact infrared calibration relations. The
-H-Hawking conditions support H-slope only up to the Planck-suppressed
-departure estimated above, and no exact microscopic KMS theorem is
-available. The corrections to the free dispersion relation vanish as
-\(k\to0\). That alone does not decide whether the departure of the
-thermal slope vanishes at zero frequency for a lattice theory at fixed
-\(\kappa\), which is open. Second, the off-axis and isotropization
+\] This is an estimate, not a bound. It presumes that modes enter at the
+cutoff in an adiabatic state, and it holds under named conditions, not
+universally --- call them \textbf{H-Hawking}: (i) the preferred
+microscopic frame becomes the local freely falling horizon frame; (ii)
+cutoff-scale outgoing modes are in their freely falling ground state;
+(iii) cutoff dynamics is adiabatic relative to \(\kappa\); (iv) the
+observer dispersion is the normalized stable infrared branch; (v) the
+horizon geometry varies smoothly on scales \(\gg\epsilon\). Condition
+(iv) is met by the normalized observer-level branch adopted in {[}SM
+§4.1{]}, whose derivation from the substratum update is open there;
+condition (v) is discharged by the scale separation; condition (iii) is
+assumed; (i) and (ii) are open. With H-slope assumed exactly,
+\(\hbar=c^3\epsilon^2/(4G\sigma)\) and the \(1/4\) coefficient are exact
+infrared calibration relations. The H-Hawking conditions support H-slope
+only up to the Planck-suppressed departure estimated above, and no exact
+microscopic KMS theorem is available. The corrections to the free
+dispersion relation vanish as \(k\to0\), but the departure of the
+thermal slope does not in general vanish at zero frequency. Take a free
+massless field in one space dimension with
+\(\Omega(k)=(2/a)\sin(ka/2)\), lattice spacing \(a\) and \(c=1\), on a
+stationary flow \(v(x)\) with a horizon where \(v=-1\) and
+\(v'=\kappa\). For one chiral half,
+\((\partial_t+v\,\partial_x)\phi=-i\,\Omega(-i\partial_x)\phi\), on a
+flow exactly linear in \(x\), the slope is \(2\pi/\kappa\) at every
+frequency and spacing. On a smooth flow that tends to constant
+velocities on both sides, below \(-1\) inside the horizon and between
+\(-1\) and \(0\) outside, the relative shift of the slope at zero
+frequency is \(a^2(\kappa^2v''''-4\kappa v''v'''+3v''^3)/(144\kappa^4)\)
+at leading order, with the derivatives taken at the horizon; it can have
+either sign. This is a formal expansion without an error bound,
+confirmed numerically for one chiral half and for the full field,
+\((\partial_t+\partial_x v)(\partial_t+v\,\partial_x)\phi=-\Omega(-i\partial_x)^2\phi\).
+On exact de Sitter the departure for the full field depends on the state
+in which modes enter at the cutoff, which conditions (ii) and (iii) do
+not specify. Take a detector at rest at the centre whose sensitivity
+falls off smoothly below the zone edge \(k=\pi/a\). If each mode starts
+at the edge in the ground state of its instantaneous Hamiltonian, the
+relative shift of the slope is
+\(-(a\kappa/4)\sin\big(4\,\mathrm{Si}(\pi/2)/(a\kappa)\big)\) at leading
+order, with \(\mathrm{Si}\) the sine integral: it is of first order in
+\(a\kappa\) and has either sign. As in the \(\alpha\)-vacuum formula of
+§2.3, it is linear in the mixing amplitude. An abrupt cut at the edge
+adds a further term of first order. For a state that is adiabatic to all
+orders, a contour argument gives no shift at any power of \(a\kappa\),
+and the numerical shifts found are consistent with this. For de Sitter
+space with quartic superluminal dispersion, the departure seen by this
+detector is exponentially small in the ratio of the cutoff to \(H\)
+{[}62{]}; on black-hole flows the departure is controlled by the width
+of the region in which the flow is linear {[}63{]}. The calculations are
+in the research record
+\texttt{verification/programmes/physical-foundations/10-calibration-questions/}.
+For the substratum, in three dimensions, with interactions and with a
+rule for new sites as space expands, whether the departure vanishes at
+zero frequency is open. Second, the off-axis and isotropization
 corrections belong to the \(\mathcal{O}((\epsilon\kappa/c^2)^2)\) class
 already carried above; numerically, at \(\sigma = 1\),
 \((\epsilon\kappa/c^2)^2 \approx 6 \times 10^{-122}\) at the
@@ -5501,5 +5582,12 @@ arXiv:hep-th/0409024.
 entanglement,'' \emph{Commun. Math. Phys.} \textbf{265}, 95--117 (2006);
 arXiv:quant-ph/0407049.
 
+{[}62{]} X. Busch and R. Parentani, ``Dispersive fields in de Sitter
+space and event horizon thermodynamics,'' \emph{Phys. Rev.~D}
+\textbf{86}, 104033 (2012); arXiv:1207.5961.\\
+{[}63{]} A. Coutant, R. Parentani and S. Finazzi, ``Black hole radiation
+with short distance dispersion, an analytical S-matrix approach,''
+\emph{Phys. Rev.~D} \textbf{85}, 024021 (2012); arXiv:1108.1821.
+
 \end{document}
-% source-sha256: 432bf05ddd1fb048243dbeb416596b69043b8232e186f9e02a595b7c81337b0e
+% source-sha256: d0908d1f92bf19221a1611511b90d490dacd08e578aa8aa8c58aa40a788fe6d4

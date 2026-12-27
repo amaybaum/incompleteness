@@ -176,7 +176,7 @@ A deep-sector configuration that stays fixed still enters the boundary update, s
 
 **H-BD** (deep-sector influence bound; posited). *There is a map $\varphi^{VB}$ of $\mathcal{C}_V \times \mathcal{C}_B$ to itself such that, for every $(v, b)$, the $V \times B$ component of $\varphi(v, b, d)$ differs from $\varphi^{VB}(v, b)$ for at most a fraction $\Delta t/\tau_{BD}$ of $d \in \mathcal{C}_D$.*
 
-**Lemma B.4.2 (Factorization of transition probabilities).** *For an update under H-BD for which $d \mapsto \varphi(v, b, d)$ is injective on $\mathcal{C}_D$ for every $(v, b)$ (FVB), at $t = n\,\Delta t$,*
+**Lemma B.4.2 (Factorization of transition probabilities).** *For an update under H-BD for which $d \mapsto \varphi(v, b, d)$ is injective on $\mathcal{C}_D$ for every $(v, b)$ (FVB; satisfied by every bijective $\varphi$), at $t = n\,\Delta t$,*
 $$\sum_j \big|T_{ij}(t) - T^{(B)}_{ij}(t)\big| \leq \frac{2t}{\tau_{BD}}, \qquad T^{(B)}_{ij}(t) = \frac{1}{|\mathcal{C}_B|}\sum_{b \in \mathcal{C}_B} \delta_{x_j}[\pi_V((\varphi^{VB})^n(x_i, b))],$$
 *where $T^{(B)}_{ij}(t)$ depends only on the $V$-$B$ dynamics.*
 
