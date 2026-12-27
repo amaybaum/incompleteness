@@ -1672,6 +1672,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: On the exact de Sitter calibration, the emergent QFT of the ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The two temperatures are computed independently — $T_{\\text{..."
     },
     {
@@ -2053,6 +2057,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: *Step 3.* Dimensional analysis on $c$, $G$ and $\\epsilon$ gi..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Step 4.* The KMS periodicity $\\tau_K = 2\\pi c / \\kappa$ fol..."
     },
     {
       "ok": true,

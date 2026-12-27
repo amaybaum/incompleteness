@@ -1,6 +1,6 @@
 # Changes, one by one
 
-Base: main at `3c7901f728bf20cdcfc157dc938e7dce6fd44c45`. "Line" is the line in the base file. Every book change is made in the same words in `book/The-Incompleteness-of-Observation-FULL.md`. "P" numbers are those of section 11 of record 06.
+Base: main at `3c7901f728bf20cdcfc157dc938e7dce6fd44c45`. "Line" is the line in the base file. Every book change is made in the same words in `book/The-Incompleteness-of-Observation-FULL.md`. "P" numbers are those of section 11 of record 06; "KMS" and "spectrum" are explained in section 10 of the inventory.
 
 ## 1. `papers/GR.md`, line 12 · P11 · simplification
 
@@ -98,181 +98,217 @@ Base: main at `3c7901f728bf20cdcfc157dc938e7dce6fd44c45`. "Line" is the line in 
 
 **After:** with $\Delta E=E(\omega)$ measured from the reference level $e_i=0$, $E(0)=0$, and
 
-## 17. `papers/GR.md`, line 114 · P5 · correction of scope
+## 17. `papers/GR.md`, line 94 · KMS · correction of units and symbols
+
+**Before:** supplies an inverse time, $\tau_K=2\pi c/\kappa$.
+
+**After:** supplies a time, the KMS period $\tau_K=2\pi c/\kappa$.
+
+## 18. `papers/GR.md`, line 94 · spectrum · clarification of a mathematical condition
+
+**Before:** up to normalization, giving $\tau_K=\beta_Ea_*$ and
+
+**After:** up to normalization. If $\Omega_{\rm eff}$ has at least two distinct eigenvalues, as it does wherever there is an identified transition between levels of $\Omega_{\rm eff}$ with nonzero frequency, comparing their weights gives $\tau_K=\beta_Ea_*$ and
+
+## 19. `papers/GR.md`, line 98 · KMS · correction of units and symbols
+
+**Before:** The action scale is exactly the conversion between an inverse-energy temperature obtained classically under H-count and an inverse-time KMS period obtained independently of it.
+
+**After:** The action scale is exactly the conversion between $\beta_E$, an inverse energy obtained classically under H-count, and the KMS period $\tau_K$, a time obtained independently of it, so that $[\tau_K/\beta_E]=\text{energy}\times\text{time}$.
+
+## 20. `papers/GR.md`, line 160 · KMS · correction of units and symbols
+
+**Before:** requires Euclidean period $\beta = 2\pi c/\kappa$, giving
+
+**After:** requires Euclidean period $\tau_K = 2\pi c/\kappa$, giving
+
+## 21. `book/appendix-b-derivations.md`, line 206 · KMS · correction of units and symbols
+
+**Before:** requires Euclidean period $\beta = 2\pi c / \kappa$; any QFT
+
+**After:** requires Euclidean period $\tau_K = 2\pi c / \kappa$; any QFT
+
+## 22. `book/appendix-c-objections.md`, line 232 · KMS · correction of units and symbols
+
+**Before:** The KMS periodicity $\beta_E = 2\pi c / \kappa$ follows
+
+**After:** The KMS periodicity $\tau_K = 2\pi c / \kappa$ follows
+
+## 23. `papers/GR.md`, line 114 · P5 · correction of scope
 
 **Before:** Thus $dS = \sigma\,dA/\epsilon^2$. Equating:
 
 **After:** If this density is the same after a change of the area, $dS = \sigma\,dA/\epsilon^2$; for one system this response is part of H-count (§2.3). Equating:
 
-## 18. `papers/GR.md`, line 172 · P5 · correction of scope
+## 24. `papers/GR.md`, line 172 · P5 · correction of scope
 
 **Before:** The mode density $1/\epsilon^2$ in $\eta = \sigma/\epsilon^2$ is therefore not an independent physical ansatz but a consequence of the definition of $\epsilon$; $\sigma$ is a separate input,
 
 **After:** The average mode density $1/\epsilon^2$ in $\eta = \sigma/\epsilon^2$ is therefore not an independent physical ansatz but a consequence of the definition of $\epsilon$. The definition does not fix how the entropy responds when the area changes in an exchange; that response is part of H-count (§§2.3, 3.1). $\sigma$ is a separate input,
 
-## 19. `papers/GR.md`, line 336 · P11 · simplification
+## 25. `papers/GR.md`, line 336 · P11 · simplification
 
 **Before:** conditional on H-slope (§3.2), H-count (§2.3), H-frame (§2.3), the H-Hawking conditions of §8.5, local boost structure at the horizon and the symmetric detailed-balance rate ratio (§8.5). For the single-link
 
 **After:** conditional on H-slope and H-count (§2.3) and the symmetric detailed-balance rate ratio (§8.5). H-frame, the H-Hawking conditions of §8.5 and local boost structure at the horizon support H-slope. For the single-link
 
-## 20. `papers/GR.md`, line 338 · P11 · simplification
+## 26. `papers/GR.md`, line 338 · P11 · simplification
 
 **Before:** conditional on H-slope, H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio (§8.5), with no direct empirical test at present; the area comparison
 
 **After:** conditional on H-slope, H-count and the symmetric detailed-balance rate ratio (§8.5), with no direct empirical test at present; the area comparison
 
-## 21. `papers/GR.md`, line 338 · P7 · correction of scope
+## 27. `papers/GR.md`, line 338 · P7 · correction of scope
 
 **Before:** so any measurement of a horizon's radiation would fix it directly.
 
 **After:** so any measurement of a horizon's radiation would, with the first law, fix the thermodynamic coefficient. It would test the temperature normalization; the first law is assumed in the inference. It would not test the mode count, since the calibrated count gives $1/4$ for every $\epsilon$ and $\sigma$, and the identification of the counted entropy with the thermodynamic one belongs to H-count.
 
-## 22. `papers/GR.md`, line 636 · P11 · simplification
+## 28. `papers/GR.md`, line 636 · P11 · simplification
 
 **Before:** under H-count, H-slope, the horizon and frame conditions, local boost structure and symmetric detailed-balance rates. The G3 coupling
 
 **After:** under H-count, H-slope and symmetric detailed-balance rates. The G3 coupling
 
-## 23. `papers/GR.md`, line 638 · P12 · simplification
+## 29. `papers/GR.md`, line 638 · P12 · simplification
 
 **Before:** satisfying [Main]'s structural conditions C1 (non-trivial coupling), C2 (record persistence — slow bath $\tau_S \ll \tau_B$ the realization), C3 (sufficient memory capacity — $N_H \gg N_V$ the comfortable regime), and C4 (history readback).
 
 **After:** satisfying [Main]'s structural conditions C1 (non-trivial coupling), C2 (record persistence — slow bath $\tau_S \ll \tau_B$ the realization) and C3 (sufficient memory capacity — $N_H \gg N_V$ the comfortable regime). History readback C4 is a condition of the memory-bearing application (§2.2), and parts (a) and (b) do not use it.
 
-## 24. `papers/GR.md`, line 648 · P11 · simplification
+## 30. `papers/GR.md`, line 648 · P11 · simplification
 
 **Before:** If, in addition, H-count holds for the hidden sector of $\mathcal{S}$, H-slope, H-frame and the H-Hawking conditions hold at its horizon, the emergent description has local boost structure there (the boost-channel Lorentz-sector item of [Main §3.5], carried by the KMS step below) and the symmetric detailed-balance rate ratio holds (
 
 **After:** If, in addition, H-count holds for the hidden sector of $\mathcal{S}$, H-slope holds at its horizon on identified transitions for which the counts $N_i$ of §2.3 are, to first order, the shell weights, and the symmetric detailed-balance rate ratio holds (
 
-## 25. `papers/GR.md`, line 650 · P8 · clarification
+## 31. `papers/GR.md`, line 650 · P8 · clarification
 
 **Before:** where $\epsilon$ is the partition's discreteness scale and $\sigma$ the entropy per boundary mode (§3.2).
 
 **After:** where $\epsilon$ is the partition's discreteness scale and $\sigma$ the entropy per boundary mode (§3.2). This is the action scale of the transitions that meet the conditions; its equality with the $\hbar$ of laboratory matter uses the universal $a_*$ of §2.3.
 
-## 26. `papers/GR.md`, line 656 · P11 · simplification
+## 32. `papers/GR.md`, line 656 · P11 · simplification
 
 **Before:** so the conditional is itself a universality-class statement: any substratum in the class that meets them obtains (C1$'$)–(C3$'$).
 
 **After:** so the conditional is itself a universality-class statement: any substratum in the class that meets them obtains (C1$'$)–(C3$'$). H-frame, the H-Hawking conditions and local boost structure of the emergent description at the horizon (the boost-channel Lorentz-sector item of [Main §3.5], carried by the KMS step below) are the physical grounds for H-slope considered here.
 
-## 27. `papers/GR.md`, line 662 · P11 · simplification
+## 33. `papers/GR.md`, line 662 · P11 · simplification
 
 **Before:** On exact de Sitter, the H-Hawking and frame conditions, local boost structure and symmetric detailed-balance ratio support the calibration $\beta_E\hbar=\tau_K$. The boost prerequisite
 
 **After:** The symmetric detailed-balance ratio, with the shell weights to first order and H-count, gives the classical shell slope. On exact de Sitter, the H-Hawking and frame conditions and local boost structure support H-slope, and with it the calibration $\beta_E\hbar=\tau_K$. The boost prerequisite
 
-## 28. `papers/GR.md`, line 674 · P6 · correction of scope
+## 34. `papers/GR.md`, line 674 · P6 · correction of scope
 
 **Before:** The dispersive corrections vanish as $k\to0$, so $\hbar=c^3\epsilon^2/(4G\sigma)$ and the $1/4$ coefficient survive as an infrared thermal-calibration statement, with Planck-suppressed departures at finite frequency — not as an exact microscopic KMS theorem.
 
 **After:** With H-slope assumed exactly, $\hbar=c^3\epsilon^2/(4G\sigma)$ and the $1/4$ coefficient are exact infrared calibration relations. The H-Hawking conditions support H-slope only up to the Planck-suppressed departure estimated above, and no exact microscopic KMS theorem is available. The corrections to the free dispersion relation vanish as $k\to0$. That alone does not decide whether the departure of the thermal slope vanishes at zero frequency for a lattice theory at fixed $\kappa$, which is open.
 
-## 29. `papers/GR.md`, line 684 · P1 · mathematical correction
+## 35. `papers/GR.md`, line 684 · P1 · mathematical correction
 
 **Before:** The unconditional results (U1)–(U3) require the following structural conditions on the substratum:
 
 **After:** The results (U1)–(U3) take supplied inputs: the horizon first law for (U1), an entropy $\sigma$ per counted mode for (U1) and (U2), with $\epsilon^2$ and $\sigma$ unchanged as the area changes for (U1), and the two energy scales compared in (U3). They require the following structural conditions on the substratum:
 
-## 30. `papers/GR.md`, line 694 · P1 · mathematical correction
+## 36. `papers/GR.md`, line 694 · P1 · mathematical correction
 
 **Before:** (e.g., a substratum with stochastic dynamics) would still produce (U1)–(U3).
 
 **After:** (e.g., a substratum with stochastic dynamics) would still produce (U1)–(U3) with the same inputs.
 
-## 31. `papers/GR.md`, line 694 · P11 · simplification
+## 37. `papers/GR.md`, line 694 · P11 · simplification
 
 **Before:** supplied neither by S1–S4 nor by H-slope, H-frame and H-Hawking, and the calibration
 
 **After:** supplied neither by S1–S4 nor by H-slope, and the calibration
 
-## 32. `papers/GR.md`, line 698 · P1, P11 · mathematical correction; simplification
+## 38. `papers/GR.md`, line 698 · P1, P11 · mathematical correction; simplification
 
 **Before:** For any substratum $\mathcal{S}$ satisfying S1–S4, (U1)–(U3) follow with the same content as derived in this paper for OI's specific substratum; if in addition H-count holds for its hidden sector, H-slope, H-frame and the H-Hawking conditions hold at its horizon and the emergent description has local boost structure there, together with the symmetric
 
 **After:** For any substratum $\mathcal{S}$ satisfying S1–S4, with the horizon first law, an entropy $\sigma$ per counted mode, with $\epsilon^2$ and $\sigma$ unchanged as the area changes, and the two energy scales of (U3) supplied, (U1)–(U3) follow with the same content as derived in this paper for OI's specific substratum; if in addition H-count holds for its hidden sector and H-slope holds at its horizon on identified transitions for which the counts $N_i$ of §2.3 are, to first order, the shell weights, together with the symmetric
 
-## 33. `papers/GR.md`, line 700 · P1 · mathematical correction
+## 39. `papers/GR.md`, line 700 · P1 · mathematical correction
 
 **Before:** each step a part uses depends only on S1–S4 and the named conditions,
 
 **After:** each step a part uses depends only on S1–S4, the supplied inputs and the named conditions,
 
-## 34. `papers/GR.md`, line 704 · P7 · correction of scope
+## 40. `papers/GR.md`, line 704 · P7 · correction of scope
 
 **Before:** a direct empirical test of the $1/4$ coefficient, if one becomes available, would test the universality-class claim;
 
 **After:** a direct empirical test of the $1/4$ coefficient, if one becomes available, would test the horizon temperature normalization and the first law on which the calibration rests, not the mode count (§5);
 
-## 35. `papers/GR.md`, line 726 · P11 · simplification
+## 41. `papers/GR.md`, line 726 · P11 · simplification
 
 **Before:** matching the H-count and H-slope thermal slopes under the horizon, frame and detailed-balance conditions gives
 
 **After:** matching the H-count and H-slope thermal slopes with symmetric detailed-balance rates gives
 
-## 36. `book/ch07-gravity.md`, line 12 · P11 · simplification
+## 42. `book/ch07-gravity.md`, line 12 · P11 · simplification
 
 **Before:** conditional on the infrared detailed-balance slope of the horizon reservoir matching the Killing period (H-slope) together with H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio.
 
 **After:** conditional on the infrared detailed-balance slope of the horizon reservoir matching the Killing period (H-slope) together with H-count and the symmetric detailed-balance rate ratio; the horizon and frame conditions and local boost structure at the horizon support H-slope.
 
-## 37. `book/ch07-gravity.md`, line 14 · P11 · simplification
+## 43. `book/ch07-gravity.md`, line 14 · P11 · simplification
 
 **Before:** adds H-count, H-slope on identified transitions, the horizon and frame conditions, local boost structure, and symmetric detailed-balance rates. Interpreting
 
 **After:** adds H-count, H-slope on identified transitions and symmetric detailed-balance rates. Interpreting
 
-## 38. `book/ch07-gravity.md`, line 32 · P11, P8 · simplification; clarification
+## 44. `book/ch07-gravity.md`, line 32 · P11, P8 · simplification; clarification
 
 **Before:** The calibration uses H-count, H-slope on identified transitions, the horizon and frame conditions, local boost structure and symmetric detailed-balance rates. Cosmological readback
 
 **After:** The calibration uses H-count, H-slope on identified transitions and symmetric detailed-balance rates. The horizon and frame conditions and local boost structure are physical grounds for H-slope. Equating the calibrated action scale with the $\hbar$ of laboratory matter uses one ratio of energy to frequency for all matter, which is assumed [GR §2.3]. Cosmological readback
 
-## 39. `book/ch07-gravity.md`, line 50 · P3, P6 · correction of scope
+## 45. `book/ch07-gravity.md`, line 50 · P3, P6 · correction of scope
 
 **Before:** The calibration itself uses the infrared slope H-slope.
 
 **After:** The calibration itself uses the infrared slope H-slope, taken as exact. The support from the horizon conditions is approximate, up to a Planck-suppressed departure whose behaviour at zero frequency is open [GR §8.5].
 
-## 40. `book/ch07-gravity.md`, line 59 · P5 · correction of scope
+## 46. `book/ch07-gravity.md`, line 59 · P5 · correction of scope
 
 **Before:** This counting fixes $\epsilon$, the horizon area per boundary mode being $\epsilon^2$, rather than adding an ansatz about the mode density.
 
 **After:** This counting fixes $\epsilon$, the horizon area per boundary mode being $\epsilon^2$, rather than adding an ansatz about the average mode density. How the entropy responds when the area changes in an exchange is a separate input and part of H-count [GR §2.3].
 
-## 41. `book/ch07-gravity.md`, line 104 · P11 · simplification
+## 47. `book/ch07-gravity.md`, line 104 · P11 · simplification
 
 **Before:** conditional on H-slope, H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio ([GR §8.5]), with no direct empirical test at present. The coefficient follows from the Hawking-temperature normalization, so a measured horizon radiation spectrum would fix it.
 
 **After:** conditional on H-slope, H-count and the symmetric detailed-balance rate ratio ([GR §8.5]), with no direct empirical test at present. The coefficient follows from the Hawking-temperature normalization and the first law, so a measured horizon radiation spectrum would, with the first law, fix it. It would test the temperature normalization, not the first law or the mode count.
 
-## 42. `book/ch07-gravity.md`, line 106 · P11 · simplification
+## 48. `book/ch07-gravity.md`, line 106 · P11 · simplification
 
 **Before:** holding under H-slope together with H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio on the gap-equation chain
 
 **After:** holding under H-slope together with H-count and the symmetric detailed-balance rate ratio on the gap-equation chain
 
-## 43. `book/ch07-gravity.md`, line 290 · P11 · simplification
+## 49. `book/ch07-gravity.md`, line 290 · P11 · simplification
 
 **Before:** require H-count, H-slope on identified transitions and the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio; the physical
 
 **After:** require H-count, H-slope on identified transitions and the symmetric detailed-balance rate ratio; the physical
 
-## 44. `book/ch07-gravity.md`, line 52 · P3 · correction of scope
+## 50. `book/ch07-gravity.md`, line 52 · P3 · correction of scope
 
 **Before:** for the same operational transitions under H-count. Thus $\beta_E\hbar=\tau_K$, or
 
 **After:** for the same operational transitions under H-count. The classical rates, with symmetric detailed balance, have the slope $\beta_E$ when the counts are, to first order, the shell weights [GR §2.3]; which hidden weights realize the identification with the emergent transitions is open. On these conditions $\beta_E\hbar=\tau_K$, or
 
-## 45. `book/appendix-a-prediction-status.md`, line 116 · P11 · simplification
+## 51. `book/appendix-a-prediction-status.md`, line 116 · P11 · simplification
 
 **Before:** conditional on H-count, H-slope, H-frame, the H-Hawking conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio ([GR §8.5(b)]), that fixes
 
 **After:** conditional on H-count, H-slope and the symmetric detailed-balance rate ratio ([GR §8.5(b)]), that fixes
 
-## 46. `book/ch09-universality.md`, line 14 · P1 · mathematical correction
+## 52. `book/ch09-universality.md`, line 14 · P1 · mathematical correction
 
 **Before:** the classical horizon temperature of the boundary count and the finite counting of boundary modes unconditionally;
 

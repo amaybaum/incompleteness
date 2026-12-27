@@ -45,7 +45,7 @@ Main says "any finite deterministic substratum" in line 638, but the theorem in 
 
 Stochastic and nonlinear are different things: a deterministic rule can be nonlinear, and a stochastic one can be linear on probabilities.
 
-**For the owner's decision:**
+**The scope was put to the owner, who accepted version A in principle on 27 December 2026.** The merge needs a separate approval of the exact commit. Kept with it: part (a) doesn't need fundamental determinism or a finite total system; part (b) keeps the finite system and the conserved energy shell through H-count as it is defined; stochastic and nonlinear are different; the symmetric rate ratio must be shown wherever the microreversibility argument doesn't apply. The whole calibration isn't claimed for arbitrary infinite or stochastic systems.
 
 | Version | What the paper then claims |
 |---|---|
@@ -91,3 +91,23 @@ The gaps V17, V19 and V21 to V23 in [SUPPORT.md](../SUPPORT.md) stay open.
 # 7. Checks
 
 Passed on the final text: history narration, repeated paragraphs, withdrawn claims, stale builds, placement of files, the audit census, the kernel text guard, both builds. No guard or census entry is changed. One stored check result was regenerated with its own tool: `sc42-integration-result.json` in the Bell audit quotes the beginning of every changed book line, and three of those lines changed here. Its verdict stays "PASS". No proof system was used; the corrections need only elementary algebra.
+
+# 8. Open points and their kind
+
+None of these is changed here. Each stays open in the issue named. V numbers are those of [SUPPORT.md](../SUPPORT.md), proposal numbers those of section 11 of [record 06](../06-gr-dependency-audit/REPORT.md).
+
+| Where | Open point | Kind | Issue |
+|---|---|---|---|
+| *GR* 142 | The counterexample isn't a bijection | mathematical correction | #1067 |
+| *GR* 10, 26, 728 | A test of a₀ isn't a test of the de Sitter temperature | explanatory clarification | #1067 |
+| *GR* 674 | Condition (iii) of H-Hawking has no stated status | unresolved scientific obligation | #1068 |
+| *GR* 674 | Its reference to "§4.1" can't be traced | editorial inconsistency | #1067 |
+| *GR* 56, 488 and 532 | Ω_m = 0.30 in two places, 0.315 in the third | editorial inconsistency | #1067 |
+| *Structure* 450, *SM* 1474 | The longer list of conditions doesn't separate requirements from grounds | explanatory clarification | #1067 |
+| Proposals 9, 18 | State the hidden weights behind the identified transitions as a condition; whether one emergent description covers the shell weight | unresolved scientific obligation | #1068 |
+| Proposals 13, 14 | Present the present route and J1 as sufficient, not necessary | explanatory clarification | #1068 |
+| Proposals 15, 16, 17 | Where H-frame is defined; a bound on ε that doesn't use the calibration; the free ratio ε/√σ (done in part by #2066) | explanatory clarification | #1067 |
+| V17, V22 | Which hidden weight is physical, and why the same weight holds on both sides of "the same transitions" | unresolved scientific obligation | #1068 |
+| V19, V21 | One ratio of energy to frequency for all matter and all horizons | unresolved scientific obligation | #1068 |
+| V23 | The thermal slope at zero frequency on a lattice | unresolved scientific obligation | #1068 |
+| Correspondence of the counted and the emergent transitions and generators | Assumed on identified transitions, not derived | unresolved scientific obligation | #1068 |
