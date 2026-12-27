@@ -1,0 +1,22 @@
+1. dim{phi:so(d)->V linear, A phi(A)=0} ; dim Hom_SO(d)(L2,V)
+  d=2: 0 ; 0
+  d=3: 1 ; 1
+  d=4: 0 ; 0
+  d=5: 0 ; 0
+  d=6: 0 ; 0
+  d=7: 0 ; 0
+2. pairs: dimension of the space of linear conserved assignments
+  complex pair, g=su(4) -> joint local readings: 1
+  real pair, g=so(4) -> joint local: 0 ; with the relation number YY: 0
+  hidden-sign world (local, z*sigma sigma) -> joint local: 0 ; with further numbers: 2
+  both contacts, -> joint local: 0
+  no contact, g=turns only -> joint local: 2 (2: each cell its own scale)
+3. first order: (A driven by B, B driven by A)
+  complex X x X: (2, 2)  real Y x X: (2, 0)  hidden sign X x X z, unbiased: (0, 0) biased: (2, 2)
+  d=5 gamma cells, contact g1g2 x g3: action terms 2 visible reaction terms 0
+4. three cells, laws of 12 and 23 generate 63 of 63 directions
+5. d=5 gamma pair: generated directions 120 of 255; joint local readings 35, contained in them: False
+   one cell: linear conserved turns -> its 5 readings: 0  -> all 15 numbers of C^4: 1
+   types of the 120 directions: {'20': 10, '02': 10, '21': 50, '12': 50, 'other': 0}
+   readings reached from the 35 joint local ones: 135 ; common with directions: 0
+[cpu 0.134s rc=0]

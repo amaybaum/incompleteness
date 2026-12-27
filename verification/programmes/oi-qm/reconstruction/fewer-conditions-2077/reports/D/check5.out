@@ -1,0 +1,5 @@
+eigenvalues (integers expected) [np.float64(0.0), np.float64(2.0)]
+H^2=2H on the support: True
+pair 23 sees a hidden number: False
+first order effect of the triple contact on local numbers after rotating it into view: ['xzx']
+[cpu 0.078s rc=0]
