@@ -1,0 +1,8 @@
+4-ball hand: c(t)-cos^3 t = 0
+four anticommuting +-1 readings: True
+one unchanging quantum law moves X_t: True   X_t^2=1: True
+repeatable record of G0 wipes the other three: [True, True, True]
+state in second plane: max_t x_t = 1/2, boundary but nothing certain (C2 fails)
+quarter-turn world f^2+f(+pi/2)^2-1 = 0
+C1 world c=1.4x-0.4x^3: g(1)= 1  min slope on [-1,1]: 1/5  harmonics 1.1,-0.1: 0
+[cpu 1.475s rc=0]

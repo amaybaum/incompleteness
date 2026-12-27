@@ -1,0 +1,7 @@
+# A5 (fourth stage, open question 1). Do two numbers per cell, also after contacts, force exactly one further pair number?
+Critics' results on A4 (read QF/K1/VERDICT6.md, QF/K2/VERDICT6.md, QF/K1/VERDICT3.md): reversibility statement right, your proof had a gap, repaired by K1; k=4 reaches 2sqrt2 with a third cell and a record on it.
+Condition C: whatever happened to a pair, given any result on cell 2, all later behaviour of cell 1 (also towards fresh cells and through contacts) is fixed by its own two numbers (disc).
+1. Prove or refute in general, not only inside complex theory: disc cells + C + one non-local reversible law with composition => exactly one further pair number that can ever influence a joint local reading. Start: C given results on cell 2 says that all states conditioned on cell 2 are fixed by (1,x,p) of cell 1, so what can a further number do? (Is C then simply local tomography for conditional states? Does it already contradict k=1, or force k<=1? State precisely what C says for a pair number Y that no reading of ONE cell reveals.)
+2. The same with three numbers per cell (ball): what replaces "exactly one"? k=0 and complex theory? State which literature theorem you use, if any.
+3. If it works: the shortest premise list for "real pair" and for "complex pair".
+Same rules and return format, into QF/A5 (meter letter A5; 12 s Lean, 15 s other). 12 minutes at most. Final message at most 200 words.
