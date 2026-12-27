@@ -1,6 +1,6 @@
 # Changes, one by one
 
-Base: the text of draft #2065 at its head `bab2365d698277b526420378adc1c073ff2a1084`. "Line" is the line in that text. Every book change is made in the same words in `book/The-Incompleteness-of-Observation-FULL.md`. "Point" is the line of *GR* named in the authorization.
+Base: the text of #2065 at its merged head `bab2365d698277b526420378adc1c073ff2a1084`, which is the text on main. "Line" is the line in that text. Every book change is made in the same words in `book/The-Incompleteness-of-Observation-FULL.md`. "Point" is the line of *GR* named in the authorization.
 
 ## 1. `papers/GR.md`, line 50 · point 50 · numerical correction
 

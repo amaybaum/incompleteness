@@ -1,6 +1,6 @@
 # Six corrections in *GR* with the matching passages of the book
 
-**Goal link:** [#1067](https://github.com/amaybaum/incompleteness/issues/1067), [#1068](https://github.com/amaybaum/incompleteness/issues/1068). Branch `revision/gr-corrections-1067-20261227`. It builds on draft [#2065](https://github.com/amaybaum/incompleteness/pull/2065) and can only follow it.
+**Goal link:** [#1067](https://github.com/amaybaum/incompleteness/issues/1067), [#1068](https://github.com/amaybaum/incompleteness/issues/1068). Branch `revision/gr-corrections-1067-20261227`. It builds on [#2065](https://github.com/amaybaum/incompleteness/pull/2065), which is on main (merge commit `042fdfeb112bd2232ababa96c4a95cda94954a27`).
 
 **Standing.** A proposal for the text, prepared with the owner's authorization of 27 December 2026. It is adopted only by a separate owner decision to merge. Author and readers belong to one AI family; there is no outside confirmation.
 
