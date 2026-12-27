@@ -1,0 +1,7 @@
+# K1, sheet 8 (own work first in OWN8.md; then QG/R9/PROOF.md; then VERDICT8.md). At most 8 minutes; 3 s each. Try hard to break it.
+(Q) as in sheet 6. (CU) a cell in a sharp state is linked to nothing (also: sharp partner beside a pair).
+(Rec') For every sharp question a, a reversible contact g with a like partner (one-to-one and onto on pair states) that never changes the answer statistics of e_a, for any states of cell and partner; for ONE sharp partner state r the partner afterwards tells a from a' with certainty; for ONE sharp partner state w the partner afterwards is the same whether the cell was in a or a'.
+**1.28** Then (i) the opposite r' records too; (ii) at w and at w' the contact is a product: a symmetry B (B') of the cell that fixes a and a', and the partner comes out sharp; (iii) B'B^-1 is the half turn 2D_a - 1. So K is a ball and all turns are finite sequences of such contacts and their inverses (each with a fresh partner). "Off for every x" and "r and r'" needn't be assumed.
+**1.29** For a linked pair with hidden numbers H (0 on products): B'B^-1 is -1 on H, so results 1.25 to 1.27 hold with (Rec') in place of (Rec).
+**1.30** Is "for ONE w no record is made" a consequence of the rest? (V=U^-1U' without fixed sharp state.) Proof or counterexample if quick; else say open.
+Exact wording of principle 2 for the main summary. Are there fewer entries now, or only other ones?

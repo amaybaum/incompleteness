@@ -42,3 +42,5 @@
 | 39 | R7/PROOF | side remark | "(Q) makes the body smooth" isn't proved and isn't used (strictly convex and centrally symmetric follow) | K1, K2 |
 | 40 | R7/PROOF | entries | fresh partner cells available and in contact; reading the partner doesn't change the cell; "no continuous law is assumed" in place of "no continuity": the continuum of questions sits in (Q). Finitely many generic questions are enough (both critics, same idea) | K1, K2 |
 | 41 | R7/PROOF, consequence | scope | recording contacts don't select three: irreversible worlds exist in every dimension, even without entanglement; three comes from reversibility. "Nothing covert" must also cover procedures with a fresh partner | K1, K2 |
+| 42 | R8/PROOF | entries | "off" must hold for the whole linked pair, records also given the partner's result; hidden numbers are deviations from the span of products; every dimension other than two and three is excluded by reversibility through result 18, not by records | K1 |
+| 43 | K1/VERDICT4, "one insight in four wordings" | limits | doesn't apply to R8's premises: the real pair satisfies them, so they aren't local tomography in other words | K1 |
