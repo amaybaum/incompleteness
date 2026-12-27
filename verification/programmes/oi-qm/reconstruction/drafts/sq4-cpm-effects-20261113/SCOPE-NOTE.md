@@ -125,7 +125,7 @@ MP-0b-type retention (OA3:411–414).
    `e68295098577f4ec28cdc52726e83395deee915f`.
    - :93: "T5, a non-simplex-embeddable (G3) prepare–measure fragment (OBL-SP; OA-2 Corollary E1);"
    - :610: "P0 says this does not refute E(b), since N8.2(b) fails (SP)."
-   - :254, row 3d, in a table labelled "shown necessary per sub-row" (:246–247): "Settings that do more
+   - :254, row 3d, in a table labelled "shown necessary per sub-row" (:247): "Settings that do more
      than translate the joint held record", with the condition "Any rule, under (H4), (SP) and (xiv),
      G3 on the prepare–measure fragment (Corollary E1)".
    - The results are also used at :218–219, :302–306, :500–501 and :566–570.

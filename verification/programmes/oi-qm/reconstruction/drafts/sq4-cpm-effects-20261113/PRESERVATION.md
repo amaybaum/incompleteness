@@ -6,13 +6,13 @@
 hypotheses that a counterexample meets literally, in the readings named below, while the conclusion
 fails. OA-3 N4.3 step 4 and N4.4 use joint indicators of a record that includes label cells, without
 stating that these must be excluded; the counterexample does not refute them. `SYNTHESIS-r3.md` T5
-(:606–611) already records that step 4 presumes something unstated. No record on `main` gives the
+(:607–611) already records that step 4 presumes something unstated. No record on `main` gives the
 counterexample or the corrected scope. The records that carry the statements are pinned by digest and
 stay unedited, so the correction needs a record that cites them. The owner approved that form:
 "Confirmed, proceed as suggested" (`amaybaum`, 15 November 2026; #1169 comment 6894115930 for the scope
 correction, #1277 comment 6894228476 for one citing note on `main`). Preparing this record for landing
 was approved on 27 December 2026: "Yes, close those four and prepare #1277 for landing" (`amaybaum`,
-recorded at #1277 comment 8124396084, 15:57:51Z). The merge is a separate owner decision (§A.45 rule
+recorded at #1277 comment 8124396084, 15:57:49Z). The merge is a separate owner decision (§A.45 rule
 7).
 
 **Goal link (§A.47).** Correction of unsupported statements in records on `main`. It advances no
@@ -69,7 +69,8 @@ independent mathematical verification.
 | r2, 15 November 2026 | `aa23f214` | ACCEPT WITH CHANGES | as above |
 | r2 addendum, 15 November 2026 | `41dd6440` | ACCEPT | as above |
 | Landing review, 27 December 2026 | `eb1d04b7` | ACCEPT WITH CHANGES; twelve required changes, all applied, with its optional ones | `REVIEW.md` in this directory |
-| Confirmation of the changed files | the commit that adds `REVIEW.md` | recorded on #1277 | #1277 |
+| Confirmation of those changes, 27 December 2026 | `25651dfa` | CONFIRMED WITH NITS; three required corrections, applied, with its optional ones | recorded on #1277 |
+| Check of the last corrections | the commit after `25651dfa` | recorded on #1277 | recorded on #1277 |
 
 Because the texts of the first three are not retained, nothing here rests on them.
 
