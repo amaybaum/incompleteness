@@ -21,6 +21,14 @@
 | [05](05-calibration-necessity/REPORT.md) | Which conditions does the calibration of ħ need, and what does one ħ for all horizons force? | Finiteness of the total system, reversal symmetry and an interior without energy aren't needed. J1 is sufficient, but a weaker energy clause gives the same value. With thermal horizons and one ratio of energy to frequency for matter, the entropy must grow in proportion to the area. The first law, the energy bookkeeping and H-slope stay needed and underived | First law and thermal horizon states are textbook inputs. That an OI law meets even the weaker clause is open. Why the physical weight on hidden states should be the thermal one is open. Lean covers the algebra and the flow statement only |
 | [06](06-gr-dependency-audit/REPORT.md) | Are the dependencies in *GR* §§2 to 5 and 8.5 sound and accurately described? | No circle: ħ is a sound conditional derivation, and ħ, the cell size and the 1/4 are one relation. The weak place is the identification of counted and observed transitions: the two descriptions use different weights on the hidden states. The premise lists contain supports that aren't needed beside H-slope and leave out one scale for horizon probe and laboratory. The theorem in §8.5 omits the first law | Only one of three readings was blind; two readers had seen the findings of record 05. Lean covers the encoded table and simple algebra, not the reading of the text |
 
+[07](07-gr-revision/REVISION.md) is not an investigation. It is the inventory and review of the changes made to *GR* and the book after record 06.
+
+[08](08-gr-corrections/CORRECTIONS.md) is the inventory and review of six further corrections in *GR* and the book.
+
+[09](09-gr-closing-text/CLOSING.md) is the inventory and review of the remaining small text corrections, with two versions of Ω_m for the owner's decision.
+
+[10](10-calibration-questions/TEXT-ROUND.md) holds three short investigations of the calibration of ħ, with their [report](10-calibration-questions/REPORT.md), and the inventory of the text changes that state the results. On a lattice the thermal slope isn't exact at zero frequency in general; one ratio of energy to frequency would follow from an exchange condition that isn't derived; no fixed count of finite range is independent of orientation.
+
 [J1 at first order, second order and exactly](04-horizon-calibration/J1-ORDERS.md) was added after record 04. It separates what the three strengths of J1 give.
 
 ## What the conclusions rest on
@@ -103,5 +111,8 @@ Plans for the verification gaps are in [SUPPORT.md](SUPPORT.md), section 5.
 - One common speed under OI's own rule → [#2030](https://github.com/amaybaum/incompleteness/issues/2030).
 - Which microscopic variable carries the entropy σ → #1068.
 - The covariant step in *Substratum* → #1067.
-- The same hidden weights on both sides of a transition, one scale for horizon probe and laboratory, and the slope at zero frequency on a lattice (record 06) → #1068.
+- The same hidden weights on both sides of a transition (record 06) → #1068.
+- Whether closed exchanges that conserve the counted energy link the horizon probe with laboratory matter, which would give one scale for both (records 06 and 10) → #1068.
+- The slope at zero frequency, and the state in which modes enter at the cutoff, for the substratum itself: three dimensions, interactions, new sites (records 06 and 10) → #1068.
+- An orientation-independent density with a local response, which Jacobson's local argument needs (record 10) → #1068.
 - Independent reasons for "only curls are read" and for the first law → #2054. No search for them is authorized.

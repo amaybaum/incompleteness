@@ -1,0 +1,15 @@
+{
+  "identity": "Codex agent alignment_cedar",
+  "role": "C",
+  "history": "none",
+  "written": "2026-12-26T22:24:39.184524+00:00",
+  "sealed": "2026-12-26T22:24:44.597615+00:00",
+  "bytes": 9945,
+  "sha256": "497efc59a868b037037451775239dc9a7c412105e6bc2cf39cdaa3e94b56759d",
+  "inputs": {
+    "question.md": "db62066c7d205fb98dadcb0f785e7064e33e3637307a3cf034fea2e8bc22938a",
+    "A.md": "a5b3c1e3f8bc169271a52abbd9d1c47b443b026908ca237d895fd800c343341e",
+    "B.md": "bc8e89e9fe57ecf2706a66253367479f3111205db7b5f2614b42b278b3fedebb"
+  },
+  "exposure": "Declaration in original return. Procedural blinding only."
+}

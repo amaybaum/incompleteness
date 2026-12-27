@@ -1672,6 +1672,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: On the exact de Sitter calibration, the emergent QFT of the ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: The two temperatures are computed independently — $T_{\\text{..."
     },
     {
@@ -1684,7 +1688,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The derivation is a gap equation: $\\epsilon$ is the free geo..."
+      "predicate": "chapter line mirrored in FULL: The derivation is a gap equation: the ratio $\\epsilon^2/\\sig..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The Euclidean period $\\tau_K$ is fixed by a *geometric* cond..."
     },
     {
       "ok": true,
@@ -2056,11 +2064,31 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: *Step 4.* The Euclidean period $\\tau_K = 2\\pi c / \\kappa$ fo..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The crucial point.** The Euclidean period does *not* assum..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: - Geometry → Euclidean period (no $\\hbar$ used)...."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: - Emergent QFT, KMS with this period under the H-Hawking con..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: - Classical-temperature matching → $\\hbar$ fixed in terms of..."
     },
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **The lattice-KMS concern.** A related concern is that the K..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The framework's response: results on dispersive Hawking radi..."
     },
     {
       "ok": true,
@@ -4332,7 +4360,7 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The derivation has the structure of a gap equation: $\\epsilo..."
+      "predicate": "chapter line mirrored in FULL: The derivation has the structure of a gap equation: the rati..."
     },
     {
       "ok": true,
@@ -4349,6 +4377,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The result is, for a given $\\sigma$, the unique value of $\\e..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The self-consistency is algebraically equivalent to the ga..."
     },
     {
       "ok": true,
