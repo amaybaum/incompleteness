@@ -73,7 +73,12 @@ def check_job():
            if j["name"] == "WP3 restricted qualification" and j["status"] == "in_progress"]
     need(len(job) == 1 and runner == job[0]["runner_name"] == "GitHub Actions " + str(job[0]["runner_id"]),
          "ambiguous hosted identity")
-    return dict(run=run, attempt=1, job=job[0]["id"], runner=runner, base=pr["base"]["sha"],
+    merge = os.environ["GITHUB_SHA"]
+    commit = get("git/commits/" + merge)
+    parents = [p["sha"] for p in commit["parents"]]
+    need(commit["sha"] == merge and len(parents) == 2 and parents[1] == e["after"], "parent pair")
+    return dict(run=run, attempt=1, job=job[0]["id"], runner=runner,
+                base=parents[0], event_base=pr["base"]["sha"],
                 head=e["after"], merge=os.environ["GITHUB_SHA"], **CONFIG["ticket"])
 
 
@@ -82,6 +87,7 @@ def admit(key):
     prefix = "WP3 activation " + str(key["run"]) + "\n\n```json\n"
     for _ in range(46):
         comments = get("issues/2068/comments?per_page=100", 2500000)
+        need(len(comments) < 100, "comment pagination")
         matches = [c for c in comments if c["user"]["id"] == 7273571 and c["body"].startswith(prefix)]
         if matches:
             need(len(matches) == 1, "duplicate approval")
@@ -115,7 +121,7 @@ def main():
     cap = CONFIG["parent_cpu"]
     need(resource.getrlimit(resource.RLIMIT_CPU) == (cap, cap), "no outer limit")
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
-    signal.alarm(420)
+    signal.alarm(min(420, max(1, CONFIG["ticket"]["expires"] - int(time.time()) - 5)))
     need(sha(json.dumps(CONFIG["pins"], sort_keys=True).encode()) == CONFIG["ticket"]["pins"], "manifest")
     key = check_job()
     admit(key)
@@ -133,6 +139,15 @@ def main():
         if key["phase"] == "gate":
             import control
             control.controls(meter, scratch)
+            # One extra synthetic job exercises the kernel hard limit itself.
+            src = ("import signal,resource\n"
+                   "assert resource.getrlimit(resource.RLIMIT_CPU)==(1,1)\n"
+                   "signal.signal(signal.SIGPROF, signal.SIG_IGN)\n"
+                   "print('hard-limit',flush=True)\nwhile True: pass")
+            row, msg = meter.run("hard", "other", 1, [sys.executable, "-I", "-S", "-c", src],
+                                 scratch, {}, ["/usr", "/lib", "/lib64", "/etc/ld.so.cache"])
+            need(msg.strip() == "hard-limit" and row["exit"] == -signal.SIGKILL
+                 and not row["reason"] and 0.9 <= row["cpu_s"] < 2, "hard CPU enforcement")
             record["worker_policy"] = "fork and network denial, shared thread CPU stop, cancellation"
         else:
             import qualify

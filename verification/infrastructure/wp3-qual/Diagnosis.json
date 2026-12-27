@@ -1,0 +1,14 @@
+{
+  "diagnosed": "issuer used tested base in event-base field",
+  "gate": "not yet qualified",
+  "pre_worker_rejection": true,
+  "covered": [
+    "wrong event base",
+    "swapped parents",
+    "wrong synthetic merge"
+  ],
+  "host_base": "e32ddbdb21bfc13af19d3c0856761958b3ad71fc",
+  "tested_base": "fd12f9fd654b5f058d2cf5cc433230a27fefd774",
+  "first_debit": 11,
+  "remaining_contingencies_after_correction": 0
+}
