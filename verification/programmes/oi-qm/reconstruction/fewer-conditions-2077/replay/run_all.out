@@ -1,0 +1,63 @@
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+ok  ./coordinator/First.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./coordinator/Four.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./coordinator/Hidden.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./coordinator/Plain.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./coordinator/Records.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./coordinator/Second.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./coordinator/chk.py  
+ok  ./coordinator/chk2.py  
+ok  ./criticism/K1/k.py  
+ok  ./criticism/K1/k2.py  
+ok  ./criticism/K1/k4.py  
+ok  ./criticism/K1/k5.py  
+ok  ./criticism/K1/k6.py  
+ok  ./criticism/K1/k7.py  
+ok  ./criticism/K1/k8.py  
+ok  ./criticism/K2/k2.py  
+ok  ./criticism/K2/k26.py  
+ok  ./criticism/K2/k2b.py  
+ok  ./criticism/K2/k2c.py  
+ok  ./criticism/K2/k2e.py  
+ok  ./criticism/K2/k2f.py  
+ok  ./criticism/K2/k2g.py  
+ok  ./reports/B/B.lean  axioms: Quot.sound,propext
+ok  ./reports/B/B3.lean  axioms: Quot.sound,propext
+ok  ./reports/B/chk.py  
+ok  ./reports/B/chk2.py  
+ok  ./reports/B/chk3.py  
+ok  ./reports/B/chk4.py  
+ok  ./reports/B/chk5.py  
+ok  ./reports/C/C2.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/C/C2b.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/C/Core.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/C/check.py  
+ok  ./reports/C/check2.py  
+ok  ./reports/C/check3.py  
+ok  ./reports/C/check4.py  
+ok  ./reports/C/check4b.py  
+ok  ./reports/C/check4c.py  
+ok  ./reports/C/check5.py  
+ok  ./reports/D/D.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/D/D2.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/D/D3.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/D/check.py  
+ok  ./reports/D/check2.py  
+ok  ./reports/D/check2lib.py  
+ok  ./reports/D/check3.py  
+ok  ./reports/D/check4.py  
+ok  ./reports/D/check5.py  
+ok  ./reports/D/check6.py  
+ok  ./reports/D/check7.py  
+ok  ./reports/D/check8.py  
+ok  ./reports/E/E.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/E/E2.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/E/E3.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/E/E4.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/E/E4glue.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./reports/E/E5.lean  axioms: propext
+ok  ./reports/E/check.py  
+ok  ./reports/E/check2.py  
+ok  ./reports/E/check4.py  
+ok  ./reports/L/chk.py  
+files: 61  not ok: 0

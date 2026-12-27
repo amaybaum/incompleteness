@@ -55,3 +55,7 @@
 | 52 | THEOREM, first draft, step 6 | gap | the contact must be undoable also while the cell is linked; products go to products by principle 3, not by visible statistics | K1, K2 |
 | 53 | THEOREM, first draft, step 8 | gap | principle 5 shows that hidden many-cell numbers never influence joint local readings, not that they are absent. Repaired by induction with step 6 | K1 |
 | 54 | THEOREM, first draft, steps 1 and 7, frame | wording | circular argument for the fixed centre; discrete case spelled out; why the body isn't larger; affine for linked systems beside fresh cells; antiunitary contacts on a tree | K1, K2 |
+| 55 | B/REPORT4, K2/VERDICT9: principle 4 follows from the others | too wide | both proofs treat recording contacts only. It holds if every contact can be undone and indistinguishable states count as the same; open otherwise | K1 |
+| 56 | THEOREM, second version, step 6 | merging error | "cell 2 stays sharp" can't be repeated for all remaining cells; replaced by "cell 1 is sharp" | R |
+| 57 | assessment draft | frame incomplete; premises missing for result 48 and the three-question test; "not in Lean as wholes" misleading; known derivations of round cells missing | corrected | R |
+| 58 | E/REPORT4, toy bits | scope | they meet the principles read for their six sharp states; the Bell argument needs readings that act only on their own cells, and hidden states of pairs or of the whole aren't excluded | D |

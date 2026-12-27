@@ -1,9 +1,16 @@
-# Fewer physical conditions for quantum theory, round 2
+# Fewer physical conditions for quantum theory (round 2)
 
-**WIP / UNVERIFIED.** Research records for issue #2077, 27 December 2026. Not adopted premises, not manuscript text, not a governed round.
+Research record for issue #2077 and draft pull request #2078. It continues `physical-conditions-2074/` (issue #2074, draft pull request #2075). Nothing here is an adopted premise or manuscript text.
 
-**Goal link (§A.47)** · [#2077](https://github.com/amaybaum/incompleteness/issues/2077), for #1973 M1 to M4. Round 1: #2074, draft pull request #2075.
+**Read in this order:** `ASSESSMENT.md` (results, assumptions, counterexamples, open path), `THEOREM.md` (the main proof from start to end), `LITERATURE.md`, `CORRECTIONS.md`.
 
-`plan/` holds the common brief, rules, tasks and the coordinator's expectations, fixed by checksum before the start. Local paths were removed from the published copies.
+| Folder | Content |
+|---|---|
+| `plan/` | Brief, tasks, expectations; `SEAL.txt` with checksums taken before results were compared |
+| `reports/` | Investigators: L literature, B hidden relational information, C continuity of interaction, D three or more systems, E selection of complex quantum theory |
+| `criticism/` | Two critics, K1 and K2: statement sheets, their own proofs written first, verdicts |
+| `coordinator/` | The coordinator's proofs and Lean files, first draft of the main proof |
+| `final-reading/` | Report of the final reader, who took no part in the research |
+| `replay/` | `run_all.sh` reruns every Lean file (Lean 4.33.0, no Mathlib) and every program; `run_all.out` is its last output |
 
-`reports/L, B, C, D` are the first returns of four investigators (literature, hidden pair numbers, continuity, three and more systems); `coordinator/` holds the coordinator's own notes: two attempts at shorter premise lists and the prioritisation of 21:30 UTC. None of it has been criticised yet; two independent critics are at work. Wrong statements will be corrected in a list, not in the first returns.
+Reports, verdicts and proofs in the folders are kept as they were written. Where they differ from `ASSESSMENT.md`, `CORRECTIONS.md` says why. Statement numbers such as 2.12 belong to the critics' sheets; result numbers 23 to 49 belong to the assessment.

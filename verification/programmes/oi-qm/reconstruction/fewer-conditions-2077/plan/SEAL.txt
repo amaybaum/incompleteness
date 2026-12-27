@@ -222,3 +222,21 @@ a8a5ada3816abd49aaa0eb88fbfa86f055b1b7050a0e3d4d6e83b57b973984e0  D/check8.py
 e4c02864c74163705a1fdb58ab04830d14711bc7e88a8023c3c8653175dffc85  K1/STATEMENTS10.md
 FR/TASK.md: two characters replaced after sealing, because the publication filter refuses the mark
 b18df5e4b467de01e5925c3068a9f7875efb5f465f13a5ed4fc25fbf76170313  FR/TASK.md
+338d7c3c63cb7fdcaa2fbd0a0a2af67b974ef93817654c3fbde82c345b6178b2  FR/READING.md
+7d66c18b5311d8c298850387436bb75115a6941374b9aa151fc410e543649110  FR/TASK2.md
+1769f1a3f0f1ffe0da9f6a1d2feca75d1cbd4ee0cec9a71d57feb7933b4e9dbc  R9/THEOREM-v3.md
+4a6fe6581dc273b2985010a6f1e5655074365b0beb968d5183619e52f54432c8  K1/VERDICT10.md
+d7d88ef92d15b7bf1460a56b0819b796ab540c78d1111f0d4d0fb9a7591e778f  K2/VERDICT10.md
+447f151bfe938c2890add5cf3280baac6b3c9944c506aa391cc583305457225a  FR/READING2.md
+Note at the end: eight files were changed by their authors after their first checksum, most within minutes: E/REPORT.md, E/PROOFS.md, E/check.py, E/check.out (21:31:59), L/TASK2.md (21:33:35), K1/VERDICT4.md (21:44:35), K1/VERDICT5.md (21:47:00), FR/READING.md (22:05:28). The sealed earlier wording of these eight wasn't kept, so what changed can't be shown. All other checksums match. Checksums of the present files:
+2af3c2c448e290016db4082e948ce2a7fe6aff97b68f78ba7e1056116319dd83  E/REPORT.md
+41d47000efaf4ca26c65114a18c7308aaf40f7a39d14861c0c4d8174b7d2e9a1  E/PROOFS.md
+e19aa6352973fba297b4195b9f975fd585a08dc50de913dd0e5364640d366afb  E/check.py
+eea5cb5581d7669b6894c90f0fe197d9061d74b46479c0cf7ca4aad22bed313f  E/check.out
+4b8ce03f79eb3fee7d4cfe98329ee067707f974bf65357f18024c8aaab16664d  L/TASK2.md
+3fcdfafb89684e09aca669fcff37f739e175d507a2e3be34c79da61dc2c301b5  K1/VERDICT4.md
+c52e78ed749106629a68d151190854d914aacacb4ebaec0fac20fb51ec109277  K1/VERDICT5.md
+911a3fb8489841cc9b23e1e4acdf591e82eea7e43728c4e8ac0349db27367b9d  FR/READING.md
+8c74e86974112de7ec26e9bf5bc61742f7ee71bf730feb0b6e6e02c8842a897c  OUT/THEOREM.md
+053ddeff52d3c375449ae37706901b7ee5cd185eb293f5c1e2d41b164e7d0a91  OUT/LITERATURE.md
+c92de64767b9ee44d3fd00de612a00f933ece90908dd328ef12673f35592abb1  OUT/ASSESSMENT.md
